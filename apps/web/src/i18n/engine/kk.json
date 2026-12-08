@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "Аялдамаларды кері бағытта қосатын жол жоқ: {gap}.",
   "rail.track.storage_unreached": "Бұл тұрақ жолына ешбір пойыз жете алмайды: ол {station} бекетінде {tracks} бекет жолына қосылған, оған ешбір негізгі жол апармайды. Оны желі пайдаланатын бекет жолына немесе бағыттамамен желіге қосыңыз.",
   "api.simulation.demand_run_not_finished_design": "сұраныс есебі әлі аяқталған жоқ; бағыттар оның сапарларынан жобаланады",
+  "api.simulation.demand_run_not_finished_matrix": "сұраныс есебі әлі аяқталған жоқ; көлік матрицасы оның сапарларынан алынады",
   "api.simulation.line_design_no_options": "бұл бағыт жобасында сақтайтын нұсқа жоқ",
   "api.simulation.no_such_demand_run": "бұл жобада мұндай сұраныс есебі жоқ",
   "api.simulation.no_such_line_design": "бұл жобада мұндай бағыт жобасы жоқ"

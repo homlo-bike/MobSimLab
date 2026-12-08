@@ -291,6 +291,7 @@ export const id: Messages = {
   "drawing.street-setups": "pengaturan jalan",
   "drawing.junction-setups": "pengaturan persimpangan",
   "drawing.signal-corridors": "koridor sinyal",
+  "drawing.traffic-counts": "hitungan lalu lintas",
   "drawing.rail-timetable": "jadwal kereta",
   "drawing.preferences": "preferensi proyek",
   "drawing.costs": "pengaturan biaya",

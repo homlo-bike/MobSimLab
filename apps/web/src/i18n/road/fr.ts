@@ -238,4 +238,35 @@ export const roadFr = {
   "road.step.withoutPlan": "Sans le plan du corridor, pour comparer : {step}",
   "road.note.corridorLightsKept":
     "{corridor} : feux qui gardent leur propre programme, sans vert distinct pour la rue du corridor : {n}",
+  "road.bg": "Trafic de fond",
+  "road.bg.streets": "Pointes des rues",
+  "road.bg.demand": "Modèle de demande",
+  "road.bg.upload": "Matrice importée",
+  "road.bg.streetsNote": "Des voitures selon la pointe de chaque rue, sur des itinéraires aléatoires.",
+  "road.bg.demandNote":
+    "Les déplacements en voiture du calcul de demande choisi dans l’onglet Tableaux, pour chaque période de la journée.",
+  "road.bg.uploadNote": "La matrice voitures {name} de l’onglet SIG.",
+  "road.bg.counts":
+    "Les itinéraires sont ajustés aux comptages ({count}), et les voitures cherchent de nouveaux itinéraires en roulant.",
+  "road.bg.noCounts":
+    "L’onglet SIG n’a pas de comptage, la matrice est donc utilisée telle quelle. Les voitures cherchent de nouveaux itinéraires en roulant.",
+  "road.bg.noDemand":
+    "Choisissez un calcul de demande terminé dans l’onglet Tableaux pour utiliser le modèle de demande.",
+  "road.bg.unknownZones": "Paires de zones écartées car une zone est inconnue : {count}",
+  "road.bg.noZones": "La matrice n’a aucune paire entre des zones connues.",
+  "road.counts": "Comptages",
+  "road.counts.noneFound": "Aucun comptage n’a pu être placé sur les rues simulées.",
+  "road.counts.summary": "{share} % des comptages sont atteints (GEH sous {geh}).",
+  "road.counts.cars": "Voitures de la matrice : {matrix} ; après ajustement : {cars}.",
+  "road.counts.col.place": "Lieu",
+  "road.counts.col.window": "Heure",
+  "road.counts.col.counted": "Compté, voit./h",
+  "road.counts.col.run": "Calcul, voit./h",
+  "road.counts.notFound": "introuvable",
+  "road.counts.missing": "Comptages introuvables sur les rues simulées : {count}",
+  "road.counts.note":
+    "Le GEH compare voitures comptées et simulées par heure de sorte que petits et grands flux soient jugés de la même façon. TAG M3.1 demande un GEH sous 5 pour plus de 85 % des comptages.",
+  "road.note.matrixCut":
+    "La matrice demande plus de {max} voitures, donc {share} % de ses déplacements ont été gardés.",
+  "road.note.countsNotFound": "Comptages introuvables sur les rues simulées : {n}",
 } satisfies RoadMessages;

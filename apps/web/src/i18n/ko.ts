@@ -286,6 +286,7 @@ export const ko: Messages = {
   "drawing.street-setups": "도로 설정",
   "drawing.junction-setups": "교차로 설정",
   "drawing.signal-corridors": "신호 코리도",
+  "drawing.traffic-counts": "교통량 조사",
   "drawing.rail-timetable": "철도 시간표",
   "drawing.preferences": "프로젝트 환경설정",
   "drawing.costs": "비용 설정",

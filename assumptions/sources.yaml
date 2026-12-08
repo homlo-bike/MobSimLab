@@ -393,6 +393,24 @@
   retrieved: 2026-12-01
   checked_via: direct
 
+- id: sumo-routesampler
+  title: "Eclipse SUMO documentation, Tools/Turns: routeSampler.py (picks routes so that edge counts are met; GEH reported per count)"
+  publisher: Eclipse Foundation / DLR
+  url: https://sumo.dlr.de/docs/Tools/Turns.html#routesamplerpy
+  licence: EPL-2.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+
+- id: sumo-rerouting-device
+  title: "Eclipse SUMO documentation, Automatic Routing / Routing Device (device.rerouting.period, default adaptation of travel times while driving)"
+  publisher: Eclipse Foundation / DLR
+  url: https://sumo.dlr.de/docs/Demand/Automatic_Routing.html
+  licence: EPL-2.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: fhwa-ssam
   title: "Surrogate Safety Assessment Model and Validation: Final Report, FHWA-HRT-08-051 (SSAM; conflicts from simulated trajectories with time to collision of at most 1.5 s and post-encroachment time of at most 5 s)"
   publisher: US Federal Highway Administration

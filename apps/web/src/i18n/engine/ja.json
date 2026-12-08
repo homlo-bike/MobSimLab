@@ -624,6 +624,7 @@
   "rail.plan.no_track_return_at": "復路の方向に停車駅を結ぶ線路がありません：{gap}。",
   "rail.track.storage_unreached": "この留置線にはどの列車も入れません：{station} の {tracks} 番線につながっていますが、その番線に通じる本線がありません。路線が使う番線につなぐか、分岐器で本線につないでください。",
   "api.simulation.demand_run_not_finished_design": "需要計算がまだ終わっていません。路線はそのトリップから設計されます",
+  "api.simulation.demand_run_not_finished_matrix": "需要計算がまだ終わっていません。自動車OD表はそのトリップから作られます",
   "api.simulation.line_design_no_options": "この路線設計には保存できる案がありません",
   "api.simulation.no_such_demand_run": "このプロジェクトにその需要計算はありません",
   "api.simulation.no_such_line_design": "このプロジェクトにその路線設計はありません"

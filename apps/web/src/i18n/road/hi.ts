@@ -235,4 +235,32 @@ export const roadHi = {
   "road.step.withoutPlan": "कॉरिडोर योजना के बिना, तुलना के लिए: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: अपना प्रोग्राम रखने वाले सिग्नल, जिनमें कॉरिडोर की सड़क के लिए अलग हरा नहीं: {n}",
+  "road.bg": "पृष्ठभूमि ट्रैफ़िक",
+  "road.bg.streets": "सड़कों के शिखर",
+  "road.bg.demand": "माँग मॉडल",
+  "road.bg.upload": "अपलोड की गई मैट्रिक्स",
+  "road.bg.streetsNote": "हर सड़क के शिखर ट्रैफ़िक के अनुसार कारें, यादृच्छिक रास्तों पर।",
+  "road.bg.demandNote": "तालिकाएँ टैब में चुने गए माँग रन की कार यात्राएँ, दिन के हर हिस्से के लिए।",
+  "road.bg.uploadNote": "GIS टैब से कार मैट्रिक्स {name}।",
+  "road.bg.counts":
+    "रास्ते ट्रैफ़िक गिनतियों ({count}) के अनुसार बैठाए जाते हैं, और कारें चलते हुए नए रास्ते खोजती हैं।",
+  "road.bg.noCounts":
+    "GIS टैब में ट्रैफ़िक गिनतियाँ नहीं हैं, इसलिए मैट्रिक्स जैसी है वैसी उपयोग होती है। कारें चलते हुए नए रास्ते खोजती हैं।",
+  "road.bg.noDemand": "माँग मॉडल उपयोग करने के लिए तालिकाएँ टैब में पूरा हुआ माँग रन चुनें।",
+  "road.bg.unknownZones": "अज्ञात ज़ोन के कारण छोड़े गए ज़ोन जोड़े: {count}",
+  "road.bg.noZones": "मैट्रिक्स में ज्ञात ज़ोन के बीच कोई जोड़ा नहीं।",
+  "road.counts": "ट्रैफ़िक गिनतियाँ",
+  "road.counts.noneFound": "कोई गिनती सिमुलेट की गई सड़कों पर नहीं रखी जा सकी।",
+  "road.counts.summary": "{share}% गिनतियाँ पूरी हैं (GEH {geh} से कम)।",
+  "road.counts.cars": "मैट्रिक्स से कारें: {matrix}; बैठाने के बाद: {cars}।",
+  "road.counts.col.place": "स्थान",
+  "road.counts.col.window": "समय",
+  "road.counts.col.counted": "गिनी गई, कार/घं",
+  "road.counts.col.run": "रन, कार/घं",
+  "road.counts.notFound": "नहीं मिली",
+  "road.counts.missing": "सिमुलेट की गई सड़कों पर न मिली गिनतियाँ: {count}",
+  "road.counts.note":
+    "GEH गिनी और सिमुलेट की गई प्रति घंटा कारों की ऐसी तुलना करता है कि छोटे और बड़े प्रवाह एक जैसे आँके जाएँ। TAG M3.1 85% से अधिक गिनतियों में GEH 5 से कम माँगता है।",
+  "road.note.matrixCut": "मैट्रिक्स {max} से अधिक कारें माँगती है, इसलिए उसकी {share}% यात्राएँ रखी गईं।",
+  "road.note.countsNotFound": "सिमुलेट की गई सड़कों पर न मिली ट्रैफ़िक गिनतियाँ: {n}",
 } satisfies RoadMessages;

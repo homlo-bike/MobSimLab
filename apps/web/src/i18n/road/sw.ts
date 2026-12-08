@@ -239,4 +239,34 @@ export const roadSw = {
   "road.step.withoutPlan": "Bila mpango wa korido, kwa kulinganisha: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: taa zinazobaki na programu zao, bila kijani tofauti kwa barabara ya korido: {n}",
+  "road.bg": "Msongamano wa nyuma",
+  "road.bg.streets": "Vilele vya mitaa",
+  "road.bg.demand": "Modeli ya mahitaji",
+  "road.bg.upload": "Matriki iliyopakiwa",
+  "road.bg.streetsNote": "Magari kulingana na kilele cha kila mtaa, kwenye njia za nasibu.",
+  "road.bg.demandNote":
+    "Safari za magari za uendeshaji wa mahitaji uliochaguliwa kwenye kichupo cha Majedwali, kwa kila kipindi cha siku.",
+  "road.bg.uploadNote": "Matriki ya magari {name} kutoka kichupo cha GIS.",
+  "road.bg.counts":
+    "Njia zinalinganishwa na hesabu za magari ({count}), na magari hutafuta njia mpya yakiendesha.",
+  "road.bg.noCounts":
+    "Kichupo cha GIS hakina hesabu za magari, hivyo matriki inatumika kama ilivyo. Magari hutafuta njia mpya yakiendesha.",
+  "road.bg.noDemand":
+    "Chagua uendeshaji wa mahitaji uliokamilika kwenye kichupo cha Majedwali ili kutumia modeli ya mahitaji.",
+  "road.bg.unknownZones": "Jozi za maeneo zilizoachwa kwa sababu eneo halijulikani: {count}",
+  "road.bg.noZones": "Matriki haina jozi kati ya maeneo yanayojulikana.",
+  "road.counts": "Hesabu za magari",
+  "road.counts.noneFound": "Hakuna hesabu iliyoweza kuwekwa kwenye mitaa iliyoigwa.",
+  "road.counts.summary": "{share}% ya hesabu zimefikiwa (GEH chini ya {geh}).",
+  "road.counts.cars": "Magari kutoka matriki: {matrix}; baada ya kulinganisha: {cars}.",
+  "road.counts.col.place": "Mahali",
+  "road.counts.col.window": "Saa",
+  "road.counts.col.counted": "Yaliyohesabiwa, magari/saa",
+  "road.counts.col.run": "Uendeshaji, magari/saa",
+  "road.counts.notFound": "haikupatikana",
+  "road.counts.missing": "Hesabu zisizopatikana kwenye mitaa iliyoigwa: {count}",
+  "road.counts.note":
+    "GEH hulinganisha magari yaliyohesabiwa na yaliyoigwa kwa saa ili mitiririko midogo na mikubwa ipimwe sawa. TAG M3.1 inataka GEH chini ya 5 kwa zaidi ya 85% ya hesabu.",
+  "road.note.matrixCut": "Matriki inataka zaidi ya magari {max}, hivyo {share}% ya safari zake zimebaki.",
+  "road.note.countsNotFound": "Hesabu za magari zisizopatikana kwenye mitaa iliyoigwa: {n}",
 } satisfies RoadMessages;

@@ -234,4 +234,32 @@ export const roadVi = {
   "road.step.withoutPlan": "Không có kế hoạch hành lang, để so sánh: {step}",
   "road.note.corridorLightsKept":
     "{corridor}: đèn giữ chương trình riêng, không có pha xanh riêng cho đường hành lang: {n}",
+  "road.bg": "Giao thông nền",
+  "road.bg.streets": "Cao điểm của đường",
+  "road.bg.demand": "Mô hình nhu cầu",
+  "road.bg.upload": "Ma trận đã tải lên",
+  "road.bg.streetsNote": "Ô tô theo cao điểm của từng đường, trên các tuyến ngẫu nhiên.",
+  "road.bg.demandNote":
+    "Các chuyến ô tô của lần chạy nhu cầu chọn trong thẻ Bảng, cho từng khoảng trong ngày.",
+  "road.bg.uploadNote": "Ma trận ô tô {name} từ thẻ GIS.",
+  "road.bg.counts": "Tuyến được khớp với số đếm xe ({count}), và ô tô tìm tuyến mới khi đang chạy.",
+  "road.bg.noCounts":
+    "Thẻ GIS không có số đếm xe nên ma trận được dùng nguyên trạng. Ô tô tìm tuyến mới khi đang chạy.",
+  "road.bg.noDemand": "Chọn một lần chạy nhu cầu đã xong trong thẻ Bảng để dùng mô hình nhu cầu.",
+  "road.bg.unknownZones": "Cặp vùng bị bỏ vì có vùng không rõ: {count}",
+  "road.bg.noZones": "Ma trận không có cặp nào giữa các vùng đã biết.",
+  "road.counts": "Số đếm xe",
+  "road.counts.noneFound": "Không đặt được số đếm nào lên các đường mô phỏng.",
+  "road.counts.summary": "{share}% số đếm đạt (GEH dưới {geh}).",
+  "road.counts.cars": "Ô tô từ ma trận: {matrix}; sau khi khớp: {cars}.",
+  "road.counts.col.place": "Nơi",
+  "road.counts.col.window": "Giờ",
+  "road.counts.col.counted": "Đếm được, xe/giờ",
+  "road.counts.col.run": "Mô phỏng, xe/giờ",
+  "road.counts.notFound": "không tìm thấy",
+  "road.counts.missing": "Số đếm không tìm thấy trên đường mô phỏng: {count}",
+  "road.counts.note":
+    "GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau. TAG M3.1 yêu cầu GEH dưới 5 ở hơn 85% số đếm.",
+  "road.note.matrixCut": "Ma trận cần hơn {max} ô tô nên giữ {share}% số chuyến của nó.",
+  "road.note.countsNotFound": "Số đếm xe không tìm thấy trên đường mô phỏng: {n}",
 } satisfies RoadMessages;

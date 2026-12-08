@@ -743,7 +743,10 @@
     "road.signal_cycle_max_s": "Koridor sinyal planı: en uzun devre",
     "road.signal_min_green_s": "Koridor sinyal planı: bir fazın en kısa yeşili",
     "road.signal_intergreen_s": "Koridor sinyal planı: iki faz arasında sarı ve tüm kırmızı",
-    "road.green_wave_speed_kmh": "Koridor sinyal planı: otomobiller için yeşil dalga hızı"
+    "road.green_wave_speed_kmh": "Koridor sinyal planı: otomobiller için yeşil dalga hızı",
+    "road.matrix_connector_m": "Yol simülasyonu, matristen arka plan trafiği: bir bölgenin otomobilleri bölge merkezine bu uzaklıktaki sokaklarda başlar ve biter",
+    "road.reroute_period_s": "Yol simülasyonu, matristen arka plan trafiği: her otomobilin yolda daha hızlı bir rota arama sıklığı",
+    "road.count_geh_ok": "Yol simülasyonu, trafik sayımları: sayılan ve simüle edilen saatlik otomobiller arasındaki GEH bu değerin altındaysa sayım karşılanır"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",
