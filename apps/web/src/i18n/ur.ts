@@ -288,6 +288,7 @@ export const ur: Messages = {
   "drawing.railway": "ریلوے",
   "drawing.street-setups": "سڑکوں کی ترتیب",
   "drawing.junction-setups": "چوراہوں کی ترتیبات",
+  "drawing.signal-corridors": "سگنل کوریڈور",
   "drawing.rail-timetable": "ریل کا ٹائم ٹیبل",
   "drawing.preferences": "منصوبے کی ترجیحات",
   "drawing.costs": "لاگت کی ترتیبات",

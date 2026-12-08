@@ -7,6 +7,7 @@ import { MapDataPanel } from "../features/geodata/MapDataPanel";
 import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { lazyNamed } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
+import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 
 const DemandZoneEditor = lazyNamed(() => import("../features/demand/ZoneEditor"), "DemandZoneEditor");
 const RegionEditor = lazyNamed(() => import("../features/benefits/RegionEditor"), "RegionEditor");
@@ -140,6 +141,14 @@ export function GisTools({
             delays={delays}
             trafficSide={trafficSide}
             streetLines={savedStreet}
+            corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
+            onCorridorsChange={
+              editable
+                ? (corridors) => drawings.set("signal-corridors", { corridors } satisfies SignalCorridorsDoc)
+                : undefined
+            }
+            corridorLines={savedStreet as P<typeof StreetSetupEditor>["corridorLines"]}
+            prefs={preferences?.values}
           />
         </Suspense>
       )}

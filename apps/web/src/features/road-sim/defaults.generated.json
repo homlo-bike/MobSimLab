@@ -807,6 +807,161 @@
     ]
    }
   },
+  "road.signal_cycle_min_s": {
+   "label": "Corridor signal plan: shortest cycle",
+   "unit": "s",
+   "values": {
+    "*": [
+     30,
+     40,
+     60
+    ],
+    "bus": [
+     30,
+     40,
+     60
+    ],
+    "brt": [
+     30,
+     40,
+     60
+    ],
+    "trolleybus": [
+     30,
+     40,
+     60
+    ],
+    "intercity_bus": [
+     30,
+     40,
+     60
+    ]
+   }
+  },
+  "road.signal_cycle_max_s": {
+   "label": "Corridor signal plan: longest cycle",
+   "unit": "s",
+   "values": {
+    "*": [
+     90,
+     120,
+     150
+    ],
+    "bus": [
+     90,
+     120,
+     150
+    ],
+    "brt": [
+     90,
+     120,
+     150
+    ],
+    "trolleybus": [
+     90,
+     120,
+     150
+    ],
+    "intercity_bus": [
+     90,
+     120,
+     150
+    ]
+   }
+  },
+  "road.signal_min_green_s": {
+   "label": "Corridor signal plan: shortest green of a phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ],
+    "bus": [
+     5,
+     7,
+     10
+    ],
+    "brt": [
+     5,
+     7,
+     10
+    ],
+    "trolleybus": [
+     5,
+     7,
+     10
+    ],
+    "intercity_bus": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  "road.signal_intergreen_s": {
+   "label": "Corridor signal plan: yellow and all-red between two phases",
+   "unit": "s",
+   "values": {
+    "*": [
+     4,
+     5,
+     6
+    ],
+    "bus": [
+     4,
+     5,
+     6
+    ],
+    "brt": [
+     4,
+     5,
+     6
+    ],
+    "trolleybus": [
+     4,
+     5,
+     6
+    ],
+    "intercity_bus": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "road.green_wave_speed_kmh": {
+   "label": "Corridor signal plan: speed of the green wave for cars",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     35,
+     45,
+     50
+    ],
+    "bus": [
+     35,
+     45,
+     50
+    ],
+    "brt": [
+     35,
+     45,
+     50
+    ],
+    "trolleybus": [
+     35,
+     45,
+     50
+    ],
+    "intercity_bus": [
+     35,
+     45,
+     50
+    ]
+   }
+  },
   "road.conflict_ttc_s": {
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "unit": "s",

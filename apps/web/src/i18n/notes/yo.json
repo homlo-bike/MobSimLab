@@ -1294,6 +1294,11 @@
     "badc1fdb": "Àwọn arìnrìn-àjò mọyì iṣẹ́ tí wọ́n lè gbẹ́kẹ̀lé. Ẹ̀ka TAG A1.3 (apá 6.5) ń díye lé bí ìpẹ́ ṣe tàn kálẹ̀ nínú ìrìnnà gbogbogbò. A kà á nìkan ní ìfiwéra pẹ̀lú ìṣẹ̀lẹ̀ ìpìlẹ̀ tí ó ní ìdánwò ètò; yíyàn rẹ – kò yí padà nínú ìṣirò Monte Carlo.",
     "9187430c": "Ẹ̀ka TAG A1.3 (6.5.3) dámọ̀ràn 1.4 fún gbogbo èrèdí àti gbogbo ọ̀nà ìrìnnà gbogbogbò. TAG kò fún ní ààlà; ìsàlẹ̀ àti òkè jẹ́ ààlà MobSimLab, nǹkan bí ìdámẹ́ta ní ẹ̀gbẹ́ kọ̀ọ̀kan.",
     "b753537e": "Ẹ̀ka TAG A1.3 (6.5.5): fún ìrìnnà gbogbogbò tí kì í ṣe ọkọ̀ ojú irin, láìsí ẹ̀rí tó dára jù, iye àkókò ìdúró (2.0) pẹ̀lú àfikún 20 %, ìyẹn 2.4. Ìsàlẹ̀ ni iye àkókò ìdúró nìkan, òkè sì ni 2.5 ti ìrìnnà gbogbogbò (6.5.3); ààlà náà jẹ́ ti MobSimLab.",
-    "d05ece7d": "Ẹ̀ka TAG A1.3 (6.5.3), láti Passenger Demand Forecasting Handbook: ìpẹ́ àròpín níye tó ìlọ́po 2.5 àkókò nínú ọkọ̀. Àwọn ìfidípò ìwé náà fúnra rẹ̀ gẹ́gẹ́ bí irú ìṣàn kò sí ní gbangba; ìsàlẹ̀ àti òkè jẹ́ ààlà MobSimLab, ààbọ̀ ìṣẹ́jú ní ẹ̀gbẹ́ kọ̀ọ̀kan."
+    "d05ece7d": "Ẹ̀ka TAG A1.3 (6.5.3), láti Passenger Demand Forecasting Handbook: ìpẹ́ àròpín níye tó ìlọ́po 2.5 àkókò nínú ọkọ̀. Àwọn ìfidípò ìwé náà fúnra rẹ̀ gẹ́gẹ́ bí irú ìṣàn kò sí ní gbangba; ìsàlẹ̀ àti òkè jẹ́ ààlà MobSimLab, ààbọ̀ ìṣẹ́jú ní ẹ̀gbẹ́ kọ̀ọ̀kan.",
+    "8f302a64": "Ìyípo iná nílùú kì í sábà kéré sí ìṣẹ́jú-àáyá 30 sí 60, kí ìpele kọ̀ọ̀kan lè ní àwọ̀ ewé tó kéré jù rẹ̀, kí àwọn arìnrìn-àjò ẹsẹ̀ sì lè rékọjá; a máa ń gbé ìyípo Webster fún ìrìnnà díẹ̀ sókè dé iye yìí.",
+    "d90c7410": "Ìyípo tó gùn jù máa ń fi agbára díẹ̀ kún un, ó sì máa ń jẹ́ kí gbogbo ènìyàn dúró pẹ́; ọ̀pọ̀ ìlú máa ń dín ìyípo sí ìṣẹ́jú-àáyá 120, dé 150 ní oríta tó kún gan-an. A máa ń dín ìyípo Webster ti oríta tó súnmọ́ agbára rẹ̀ kù sí iye yìí.",
+    "b138e0d3": "Signal Timing Manual fún àwọ̀ ewé tó kéré jù ní ìṣẹ́jú-àáyá 5 sí 10, tó fún ọkọ̀ tó ń dúró láti bẹ̀rẹ̀ àti àwọn arìnrìn-àjò ẹsẹ̀ láti bẹ̀rẹ̀ sí í rékọjá; ìṣẹ́jú-àáyá 7 bá ọ̀pọ̀ òpópónà ìlú mu.",
+    "6619c978": "Ní km/h 50, òféèfé ìṣẹ́jú-àáyá 3 sí 4 àti pupa gbogbo ìṣẹ́jú-àáyá 1 sí 2 máa ń ṣí oríta sílẹ̀ kí ìpele tó kàn tó bẹ̀rẹ̀: nǹkan bí ìṣẹ́jú-àáyá 5 láàrin àwọ̀ ewé méjì.",
+    "e48520c1": "A máa ń ṣètò ìgbì àwọ̀ ewé díẹ̀ sí ìsàlẹ̀ òpin iyára, kí ọkọ̀ tí ó tẹ̀lé e lè bá àwọ̀ ewé: nǹkan bí km/h 45 ní òpópónà km/h 50. Ọ̀nà kọ̀ọ̀kan lè ṣètò iyára tirẹ̀."
   }
 }

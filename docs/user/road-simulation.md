@@ -95,6 +95,12 @@ A vehicle calls the lights when it is `road.tsp_detect_m` (100 m) before the sto
 
 All six values are in **Project preferences → Parameters** (search for "signal priority"). A run with a line that has priority also runs once more without any priority, with the same traffic, so it takes about twice as long. **Signal priority** in the results then shows each line's circuit, time saved per circuit, time lost at lights and departures on time, without → with priority; and each light that gave priority: how often it was called, how often it held the green (and for how many seconds in all), brought it sooner or inserted a phase, and the delay per car on each approach without → with priority, with the extra delay. In a run of both peaks each peak has its own.
 
+### Corridor signal plans
+
+A corridor with **Use this plan in road runs** (see [Green waves along a street](gis-streets.md#green-waves-along-a-street)) runs its lights on the plan: one common cycle, each light's greens and its offset. Turning phases and yellows stay as SUMO built them; a light without a green of its own for the corridor street and for the cross streets keeps its own program, and the run says so. The run is done once more without the plan, with the same traffic, so it takes longer.
+
+**Corridor** in the results then shows each line's time through the corridor each way, without → with the plan, and the time saved; each light's greens and offset, and the delay per car on the corridor street and on the cross streets, without → with the plan; and the time-space diagram with the plan's greens and the line vehicles' paths through the corridor in the run. Move the slider to see another part of the run.
+
 ### Both peaks in one run
 
 Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
@@ -152,6 +158,8 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 | `conflicts` | place with conflicts (GeoParquet), only when they were counted | `kind` (`junction`, `street`), `street`, `conflicts`, `rear_end`, `merging`, `crossing`, `other`, `lines`, `geometry` |
 | `priority_lines` | line with signal priority, only when a line has it | `line_index`, `line`, `priority_for` (`every_vehicle`, `late_vehicles`), `run_cycle_s`, `lost_signals_s`, `punctuality`, `mean_delay_s`, `trips_run`, each also with `without_` before it |
 | `priority_junctions` | approach of a light that gave priority (GeoParquet) | `junction_id`, `junction`, `calls`, `green_extended`, `green_extended_s`, `early_green`, `phases_inserted`, `junction_delay_s`, `without_junction_delay_s`, `approach`, `approach_from_deg`, `delay_s`, `without_delay_s`, `geometry` |
+| `corridor_lines` | line and direction through a corridor | `corridor`, `line_index`, `line`, `towards`, `passes`, `time_s`, `without_passes`, `without_time_s` |
+| `corridor_junctions` | light of a corridor (GeoParquet) | `corridor`, `cycle_s`, `order`, `junction`, `at_m`, `planned`, `offset_s`, `main_green_s`, `cross_green_s`, `main_delay_s`, `without_main_delay_s`, `cross_delay_s`, `without_cross_delay_s`, `geometry` |
 | `junctions` | lane group of a junction approach (GeoParquet) | `peak_from_s`, `peak_to_s`, `junction_id`, `junction`, `control` (`signal`, `give_way`, `stop`, `allway_stop`, `roundabout`), `junction_los`, `junction_delay_s`, `approach`, `approach_from_deg`, `turns` (`L`, `T`, `R`), `bus_lane`, `lanes`, `volume_pcph`, `capacity_pcph`, `vc`, `delay_s`, `queue_p95_m`, `los`, `geometry` |
 
 A run of both peaks has the junctions of both peaks in `junctions` (by `peak_from_s`), and the evening peak's other tables with `_peak2` after their name (`lines_peak2`, `events_peak2`, …).
@@ -165,4 +173,5 @@ A table with no rows is left out. Trajectories have one row per vehicle and repl
 - There is no live view while a run goes; the replay comes when it is done.
 - The junction report takes the HCM's base values for cars: it does not adjust capacity for lane width, slopes, parking, people crossing or heavy vehicles other than the line vehicles, and permitted turns at traffic lights (that give way to oncoming traffic in their green) get the green share without the wait for gaps.
 - Signal priority works with the lights' fixed plans as the run builds them; it does not model a light that adapts to traffic, and a vehicle calls on reaching the call distance, without a check-out detector after the stop line.
+- A corridor plan has two stages per light (the corridor street, then the cross streets) and fixed times; it does not adapt to traffic, and its cycle and splits come from the street setups' peak traffic, not from counts.
 - The run time target of NFR-PERF-04 has not been measured on a city-sized network yet.

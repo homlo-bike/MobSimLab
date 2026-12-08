@@ -220,13 +220,14 @@ def _approach(net: RoadNet, node: Any, edge: Any, inside: set[str]) -> Approach 
     )
 
 
-def select(net: RoadNet, routes: Iterable[Sequence[str]]) -> list[Junction]:
+def select(net: RoadNet, routes: Iterable[Sequence[str]], also: Iterable[str] = ()) -> list[Junction]:
     """The junctions the street line vehicles drive through that the report covers, with their approaches.
 
-    Inputs: the network and the edges of each line vehicle's route. A junction counts when it has traffic
-    lights, gives way, has stop signs or is a roundabout, and three or more streets meet there.
+    Inputs: the network and the edges of each line vehicle's route; ``also``: other junctions (node ids) to
+    cover, such as a corridor's. A junction counts when it has traffic lights, gives way, has stop signs or is
+    a roundabout, and three or more streets meet there.
     """
-    on_routes: set[str] = set()
+    on_routes: set[str] = {str(n) for n in also}
     for route in routes:
         for e0, e1 in zip(route, route[1:], strict=False):
             if net.has_edge(e0) and net.has_edge(e1):

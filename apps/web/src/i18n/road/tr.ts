@@ -218,4 +218,21 @@ export const roadTr = {
   "road.priority.note":
     "Aynı çalıştırma, aynı trafikle, sinyal önceliği olmadan bir kez daha yapıldı. Kazanılan süre: önceliksiz tur eksi öncelikli tur. Ek gecikme: öncelikle bir otomobilin o kolda ne kadar daha uzun beklediği, otomobil şeritleri üzerinden ortalama.",
   "road.step.withoutPriority": "Sinyal önceliği olmadan, karşılaştırma için: {step}",
+  "road.corridor": "Koridor {name}",
+  "road.corridor.summary": "{cycle} ortak devre, {km} km uzunluk.",
+  "road.corridor.lines": "Koridordan geçen hatlar",
+  "road.corridor.col.towards": "Yön",
+  "road.corridor.col.time": "Geçiş süresi, olmadan → ile",
+  "road.corridor.junctions": "Işıklar",
+  "road.corridor.col.greens": "Yeşil, ana / kesişen",
+  "road.corridor.col.offset": "Kayma",
+  "road.corridor.col.main": "Koridor sokağında gecikme, olmadan → ile",
+  "road.corridor.col.cross": "Kesişen sokaklarda gecikme, olmadan → ile",
+  "road.corridor.kept": "Kendi programını korur",
+  "road.corridor.from": "{time} itibarıyla",
+  "road.corridor.note":
+    "Aynı simülasyon aynı trafikle koridor planı olmadan bir kez daha yapıldı. Geçiş süresi: bir hattın araçlarının ilk ışıktan son ışığa ya da geri ortalama süresi. Gecikme: o ışığın yaklaşımlarında araba başına ortalama saniye.",
+  "road.step.withoutPlan": "Koridor planı olmadan, karşılaştırma için: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: kendi programını koruyan, koridor sokağı için ayrı yeşili olmayan ışıklar: {n}",
 } satisfies RoadMessages;

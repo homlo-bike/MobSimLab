@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Gedrängenutzen gegenüber dem Basisszenario: 1 gezählt, 0 nicht gezählt",
     "appraisal.reliability.count": "Zuverlässigkeitsnutzen gegenüber dem Basisszenario: 1 gezählt, 0 nicht gezählt",
     "appraisal.reliability.ratio": "Zuverlässigkeitsverhältnis: Wert der Standardabweichung der Verspätung zum Wert der mittleren Verspätung",
-    "appraisal.reliability.lateness_factor": "Wert einer Minute mittlerer Verspätung, in Minuten Fahrzeit an Bord"
+    "appraisal.reliability.lateness_factor": "Wert einer Minute mittlerer Verspätung, in Minuten Fahrzeit an Bord",
+    "road.signal_cycle_min_s": "Signalplan im Korridor: kürzester Umlauf",
+    "road.signal_cycle_max_s": "Signalplan im Korridor: längster Umlauf",
+    "road.signal_min_green_s": "Signalplan im Korridor: kürzestes Grün einer Phase",
+    "road.signal_intergreen_s": "Signalplan im Korridor: Gelb und Alles-Rot zwischen zwei Phasen",
+    "road.green_wave_speed_kmh": "Signalplan im Korridor: Geschwindigkeit der Grünen Welle für Autos"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

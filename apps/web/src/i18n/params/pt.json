@@ -738,7 +738,12 @@
     "appraisal.crowding.count": "Benefício de lotação em relação ao cenário base: 1 contado, 0 não contado",
     "appraisal.reliability.count": "Benefício de confiabilidade em relação ao cenário base: 1 contado, 0 não contado",
     "appraisal.reliability.ratio": "Razão de confiabilidade: valor do desvio padrão do atraso sobre o valor do atraso médio",
-    "appraisal.reliability.lateness_factor": "Valor de um minuto de atraso médio, em minutos de tempo a bordo"
+    "appraisal.reliability.lateness_factor": "Valor de um minuto de atraso médio, em minutos de tempo a bordo",
+    "road.signal_cycle_min_s": "Plano semafórico do corredor: ciclo mais curto",
+    "road.signal_cycle_max_s": "Plano semafórico do corredor: ciclo mais longo",
+    "road.signal_min_green_s": "Plano semafórico do corredor: verde mínimo de uma fase",
+    "road.signal_intergreen_s": "Plano semafórico do corredor: amarelo e vermelho geral entre duas fases",
+    "road.green_wave_speed_kmh": "Plano semafórico do corredor: velocidade da onda verde para carros"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

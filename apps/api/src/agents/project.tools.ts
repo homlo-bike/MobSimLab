@@ -37,6 +37,8 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
     "GIS tab, street setups: lanes, bus and bike lanes, separation and tram share per OpenStreetMap way",
   "junction-setups":
     "GIS tab, junction setups: traffic control per junction where the planner overrides OpenStreetMap",
+  "signal-corridors":
+    "GIS tab, signal corridors: traffic lights along a street on one common cycle with offsets for a green wave",
   "rail-timetable":
     "the trains of the railway's service lines as last published, which the journey planner rides",
   "gtfs-network": "existing networks imported from GTFS feeds, for the journey planner",
@@ -70,8 +72,7 @@ export const RESULT_TEXT: Record<ResultKind, string> = {
   "capacity-test": "the last capacity test run in the browser (Simulator tab)",
   "kept-answers":
     "the answers of the page's long calculations (railway built, timetables planned, schematic laid out)",
-  "test-archive":
-    "a summary of the system test of each network (lateness per line, planned trip times), for the appraisal's crowding and reliability against a base scenario",
+  "test-archive": "a summary of each network's capacity tests (Simulator tab), kept to compare networks",
 };
 
 /** Largest saved result unpacked for an agent, bytes of JSON text. */

@@ -850,6 +850,86 @@
       check: unverified
       rationale: "Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results."
 
+- key: road.signal_cycle_min_s
+  label: "Corridor signal plan: shortest cycle"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 30
+      central: 40
+      high: 60
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "City signal cycles rarely run below 30 to 60 s, so every phase gets its minimum green and people on foot can cross; Webster's cycle for light traffic is raised to this."
+
+- key: road.signal_cycle_max_s
+  label: "Corridor signal plan: longest cycle"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 90
+      central: 120
+      high: 150
+      basis: documented
+      sources: [nchrp-812, webster-1958]
+      check: unverified
+      rationale: "Longer cycles add little capacity and make everyone wait longer; most cities cap the cycle at 120 s, up to 150 s at very busy junctions. Webster's cycle for a junction near capacity is cut to this."
+
+- key: road.signal_min_green_s
+  label: "Corridor signal plan: shortest green of a phase"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 5
+      central: 7
+      high: 10
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "The Signal Timing Manual gives a minimum green of 5 to 10 s, enough for the queued cars to start and for people on foot to step off; 7 s fits most city streets."
+
+- key: road.signal_intergreen_s
+  label: "Corridor signal plan: yellow and all-red between two phases"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 4
+      central: 5
+      high: 6
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "At 50 km/h a yellow of 3 to 4 s and an all-red of 1 to 2 s clear the junction before the next phase starts: about 5 s between two greens."
+
+- key: road.green_wave_speed_kmh
+  label: "Corridor signal plan: speed of the green wave for cars"
+  group: Depots and streets
+  unit: km/h
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 35
+      central: 45
+      high: 50
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "A green wave is timed a little below the speed limit, so cars that keep to it meet green: about 45 km/h on a 50 km/h street. A corridor can set its own speed."
+
 - key: road.conflict_ttc_s
   label: "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict"
   group: Depots and streets

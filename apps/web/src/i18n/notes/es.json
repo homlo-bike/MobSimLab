@@ -1294,6 +1294,11 @@
     "badc1fdb": "Los viajeros valoran un servicio con el que pueden contar. La unidad TAG A1.3 (sección 6.5) valora la dispersión de los retrasos en el transporte público. Solo se cuenta frente a un escenario base con prueba del sistema; su elección: fija en la simulación de Monte Carlo.",
     "9187430c": "La unidad TAG A1.3 (6.5.3) recomienda 1,4 para todos los motivos y todos los modos de transporte público. TAG no da rango; el bajo y el alto son el margen de MobSimLab, alrededor de un tercio a cada lado.",
     "b753537e": "Unidad TAG A1.3 (6.5.5): para el transporte público distinto del tren, sin mejores datos, el valor del tiempo de espera (2,0) con un recargo del 20 %, 2,4. El bajo es el valor del tiempo de espera solo y el alto el 2,5 del transporte público (6.5.3); el rango es de MobSimLab.",
-    "d05ece7d": "Unidad TAG A1.3 (6.5.3), según el Passenger Demand Forecasting Handbook: el retraso medio vale 2,5 veces el tiempo a bordo. Los factores propios del manual por tipo de flujo no son públicos; el bajo y el alto son el margen de MobSimLab, medio minuto a cada lado."
+    "d05ece7d": "Unidad TAG A1.3 (6.5.3), según el Passenger Demand Forecasting Handbook: el retraso medio vale 2,5 veces el tiempo a bordo. Los factores propios del manual por tipo de flujo no son públicos; el bajo y el alto son el margen de MobSimLab, medio minuto a cada lado.",
+    "8f302a64": "En la ciudad los ciclos rara vez bajan de 30 a 60 s, para que cada fase tenga su verde mínimo y los peatones puedan cruzar; el ciclo de Webster para poco tráfico se eleva a este valor.",
+    "d90c7410": "Los ciclos más largos añaden poca capacidad y hacen esperar más a todos; la mayoría de las ciudades limitan el ciclo a 120 s, hasta 150 s en cruces muy cargados. El ciclo de Webster de un cruce cerca de su capacidad se recorta a este valor.",
+    "b138e0d3": "El Signal Timing Manual da un verde mínimo de 5 a 10 s, suficiente para que arranquen los coches en espera y los peatones empiecen a cruzar; 7 s sirven en la mayoría de las calles urbanas.",
+    "6619c978": "A 50 km/h, un ámbar de 3 a 4 s y un todo rojo de 1 a 2 s despejan el cruce antes de la fase siguiente: unos 5 s entre dos verdes.",
+    "e48520c1": "Una onda verde se calcula algo por debajo del límite de velocidad, para que los coches que la siguen encuentren verde: unos 45 km/h en una calle de 50 km/h. Un corredor puede fijar su propia velocidad."
   }
 }

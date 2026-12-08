@@ -223,4 +223,21 @@ export const roadUz = {
   "road.priority.note":
     "Xuddi shu modellashtirish xuddi shu harakat bilan svetofor ustuvorligisiz yana bir marta bajarildi. Tejalgan vaqt: ustuvorliksiz aylanma minus ustuvorlik bilan. Qoʻshimcha kechikish: ustuvorlik bilan avtomobil shu kirish yoʻlida qancha koʻproq kutadi, avtomobil boʻlaklari boʻyicha oʻrtacha.",
   "road.step.withoutPriority": "Taqqoslash uchun svetofor ustuvorligisiz: {step}",
+  "road.corridor": "Koridor {name}",
+  "road.corridor.summary": "Umumiy sikl {cycle}, uzunligi {km} km.",
+  "road.corridor.lines": "Koridordan oʻtadigan liniyalar",
+  "road.corridor.col.towards": "Tomon",
+  "road.corridor.col.time": "Oʻtish vaqti, rejasiz → reja bilan",
+  "road.corridor.junctions": "Svetoforlar",
+  "road.corridor.col.greens": "Yashil, asosiy / koʻndalang",
+  "road.corridor.col.offset": "Siljish",
+  "road.corridor.col.main": "Koridor koʻchasida kechikish, rejasiz → reja bilan",
+  "road.corridor.col.cross": "Koʻndalang koʻchalarda kechikish, rejasiz → reja bilan",
+  "road.corridor.kept": "Oʻz dasturini saqlaydi",
+  "road.corridor.from": "{time} dan",
+  "road.corridor.note":
+    "Xuddi shu simulyatsiya xuddi shu harakat bilan koridor rejasisiz yana bir bor bajarildi. Oʻtish vaqti: liniya transportining birinchi svetofordan oxirgisigacha yoki qaytishdagi oʻrtacha vaqti. Kechikish: shu svetofor kirish yoʻllarida bir avtomobilga oʻrtacha soniya.",
+  "road.step.withoutPlan": "Koridor rejasisiz, solishtirish uchun: {step}",
+  "road.note.corridorLightsKept":
+    "{corridor}: koridor koʻchasi uchun alohida yashili yoʻq, oʻz dasturini saqlaydigan svetoforlar: {n}",
 } satisfies RoadMessages;
