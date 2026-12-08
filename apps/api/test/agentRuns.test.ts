@@ -510,6 +510,46 @@ describe("calendar runs", () => {
   });
 });
 
+describe("demand runs", () => {
+  const built = (over: Record<string, unknown> = {}) => ({
+    bundle: JSON.stringify({ zones: [] }),
+    values: { "demand.area_buffer_m": 800 },
+    summary: { zones: 12, stops: 30, lines: 4 },
+    problem: null,
+    notes: [],
+    ...over,
+  });
+
+  it("are built from the project as the Demand section builds them, then started", async () => {
+    const demandRun = vi.fn(async () => built({ gbfsUrl: "https://bikes.example/gbfs.json" }));
+    const start = vi.fn(async () => detail({ kind: "demand" }));
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { demandRun } });
+    const r = await call("start_demand_run", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(start).toHaveBeenCalledWith(
+      expect.anything(),
+      PROJECT,
+      expect.objectContaining({
+        kind: "demand",
+        summary: { zones: 12, stops: 30, lines: 4 },
+        gbfsUrl: "https://bikes.example/gbfs.json",
+      }),
+      expect.objectContaining({ tool: "start_demand_run" }),
+    );
+    expect(r.json!.size).toEqual({ zones: 12, stops: 30, lines: 4 });
+  });
+
+  it("are refused as the page refuses them", async () => {
+    const demandRun = vi.fn(async () => built({ problem: "The network has no lines yet." }));
+    const start = vi.fn();
+    const { call } = await connect(["simulation:run"], { start }, {}, { projectRuns: { demandRun } });
+    const r = await call("start_demand_run", { project_id: PROJECT });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("The network has no lines yet.");
+    expect(start).not.toHaveBeenCalled();
+  });
+});
+
 describe("run files", () => {
   it("are listed with the replay and the road scenario", async () => {
     const fileList = vi.fn(async () => ({
