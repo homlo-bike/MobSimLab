@@ -1,0 +1,35 @@
+import type { storyEn } from "./en";
+
+/** am messages of the story map (#290); see ./en.ts. */
+export const storyAm: Record<keyof typeof storyEn, string> = {
+  "tab.story": "ታሪክ",
+  "drawing.story": "የታሪክ ካርታ",
+  "story.title": "የታሪክ ካርታ",
+  "story.intro":
+    "ፕሮጀክቱን እንደ ታሪክ ይንገሩ፦ እያንዳንዱ ምዕራፍ ካርታውን ወደ አንድ ቦታ ያንቀሳቅሳል፣ የተመረጡትን ንብርብሮችና ጽሑፍ ያሳያል። ለምክር ቤት ወይም ለሕዝብ በሙሉ ማያ ገጽ ያቅርቡት።",
+  "story.introView": "የፕሮጀክቱን ታሪክ ይመልከቱ፦ እያንዳንዱ ምዕራፍ ካርታውን ያንቀሳቅሳል ጽሑፉንም ያሳያል። በሙሉ ማያ ገጽ ያቅርቡት።",
+  "story.present": "አቅርብ",
+  "story.add": "ምዕራፍ ጨምር",
+  "story.full": "አንድ ታሪክ ቢበዛ {n} ምዕራፎች አሉት።",
+  "story.newTitle": "ምዕራፍ {n}",
+  "story.untitled": "ርዕስ የሌለው ምዕራፍ",
+  "story.empty": "ይህ ፕሮጀክት እስካሁን ታሪክ የለውም።",
+  "story.emptyEdit": "እስካሁን ምዕራፍ የለም። ካርታውን ታሪኩ ወደሚጀምርበት ያንቀሳቅሱ፣ በካርታ ንብርብሮች ንብርብሮችን ይምረጡ፣ ከዚያ ምዕራፍ ይጨምሩ።",
+  "story.chapters": "ምዕራፎች",
+  "story.edit": "ምዕራፍ",
+  "story.chapter": "ምዕራፍ",
+  "story.chapterTitle": "ርዕስ",
+  "story.text": "ጽሑፍ",
+  "story.textHint": "አዲስ አንቀጽ ለመጀመር ባዶ መስመር ይተዉ።",
+  "story.useView": "አሁን የሚታየውን የካርታ እይታ ተጠቀም",
+  "story.layersHint": "ምዕራፍ ክፍት እስካለ ድረስ የካርታ ንብርብሮች የሚያሳያቸውን ንብርብሮች ይወስናሉ።",
+  "story.moveUp": "ወደ ላይ",
+  "story.moveDown": "ወደ ታች",
+  "story.delete": "ሰርዝ",
+  "story.confirmDelete": "ምዕራፍ “{name}” ይሰረዝ?",
+  "story.stop": "ማቅረብ አቁም",
+  "story.counter": "ምዕራፍ {n} ከ{total}",
+  "story.previous": "ቀዳሚ",
+  "story.next": "ቀጣይ",
+  "story.end": "መጨረሻ",
+};

@@ -22,6 +22,7 @@ import { consoleRu } from "./console/ru";
 import { pluginsRu } from "./plugins/ru";
 import { mapLayersRu } from "./map-layers/ru";
 import { otherProjectsRu } from "./other-projects/ru";
+import { storyRu } from "./story/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -619,5 +620,6 @@ export const ru: Messages = {
   ...streetPhotosRu,
   ...mapLayersRu,
   ...otherProjectsRu,
+  ...storyRu,
   ...pluginAdminRu,
 };

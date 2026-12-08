@@ -1,13 +1,14 @@
 # Static viewer
 
 The static viewer is a website with no server that shows MobSimLab projects read-only. You can host it on
-Cloudflare Pages (or any static web host). Visitors pick a project and see four tabs:
+Cloudflare Pages (or any static web host). Visitors pick a project and see five tabs:
 
 - **Simulator**: the system test and the journey planner run in the browser. Runs saved in the project file
   (capacity tests, sweeps, road runs with their replays, calendar runs) show in the simulator's saved runs, as
   they do for a viewer on a MobSimLab server. New runs on the server's worker (road, calendar and demand runs)
   cannot be started here.
 - **Schematic**: the network map and strip maps, with SVG, PNG and print export.
+- **Story**: the project's [story map](story-map.md), chapter by chapter, and its full-screen presenter view.
 - **Tables**: every table of the Tables tab, computed from the project.
 - **Project preferences**: the values the project chose, read-only.
 

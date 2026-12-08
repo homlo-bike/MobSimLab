@@ -22,6 +22,7 @@ import { consoleEn } from "./console/en";
 import { pluginsEn } from "./plugins";
 import { mapLayersEn } from "./map-layers/en";
 import { otherProjectsEn } from "./other-projects/en";
+import { storyEn } from "./story/en";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
 
@@ -609,6 +610,7 @@ export const en = {
   ...streetPhotosEn,
   ...mapLayersEn,
   ...otherProjectsEn,
+  ...storyEn,
   ...pluginAdminEn,
 } as const;
 

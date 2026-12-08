@@ -2,7 +2,15 @@ import { useCallback, useEffect, useState } from "react";
 import { pluginTabs } from "../plugins/registry";
 
 /** The app's own project tabs, in the order the top bar shows them. */
-export const CORE_TABS = ["simulator", "create", "schematic", "gis", "tables", "preferences"] as const;
+export const CORE_TABS = [
+  "simulator",
+  "create",
+  "schematic",
+  "story",
+  "gis",
+  "tables",
+  "preferences",
+] as const;
 export type CoreTab = (typeof CORE_TABS)[number];
 /** A core tab, or the id of a tab a plugin adds (such as "cargo-bike"). */
 export type Tab = CoreTab | (string & {});

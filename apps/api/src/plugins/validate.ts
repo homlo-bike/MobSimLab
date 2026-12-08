@@ -340,7 +340,7 @@ export interface CodeItem {
 }
 
 /** The web app's own project tabs (apps/web/src/shell/route.ts); plugin tabs come after them. */
-const CORE_TABS = ["simulator", "create", "schematic", "gis", "tables", "preferences"];
+const CORE_TABS = ["simulator", "create", "schematic", "story", "gis", "tables", "preferences"];
 
 /** What a calculation's input kind needs among the permissions (ADR-0036 §5); `parameters` needs none. */
 export const INPUT_PERMISSION: Record<string, string> = {

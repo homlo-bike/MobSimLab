@@ -22,6 +22,7 @@ import { consoleIt } from "./console/it";
 import { pluginsIt } from "./plugins/it";
 import { mapLayersIt } from "./map-layers/it";
 import { otherProjectsIt } from "./other-projects/it";
+import { storyIt } from "./story/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -616,5 +617,6 @@ export const it: Messages = {
   ...streetPhotosIt,
   ...mapLayersIt,
   ...otherProjectsIt,
+  ...storyIt,
   ...pluginAdminIt,
 };

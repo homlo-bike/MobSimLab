@@ -495,7 +495,7 @@ describe("project workspace", () => {
       within(nav)
         .getAllByRole("link")
         .map((a) => a.textContent),
-    ).toEqual(["Simulator", "Create", "Schematic", "GIS", "Tables", "Preferences", "Cargo bike"]);
+    ).toEqual(["Simulator", "Create", "Schematic", "Story", "GIS", "Tables", "Preferences", "Cargo bike"]);
     fireEvent.click(within(nav).getByRole("link", { name: "Create" }));
     // The project plans trams only: Create offers the rail tools and no street route.
     expect(await screen.findByRole("complementary", { name: "Rail route" })).toBeTruthy();

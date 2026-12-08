@@ -22,6 +22,7 @@ import { consoleDe } from "./console/de";
 import { pluginsDe } from "./plugins/de";
 import { mapLayersDe } from "./map-layers/de";
 import { otherProjectsDe } from "./other-projects/de";
+import { storyDe } from "./story/de";
 import { streetPhotosDe } from "./street-photos/de";
 import { pluginAdminDe } from "./plugin-admin/de";
 import type { Messages } from "./en";
@@ -627,5 +628,6 @@ export const de: Messages = {
   ...streetPhotosDe,
   ...mapLayersDe,
   ...otherProjectsDe,
+  ...storyDe,
   ...pluginAdminDe,
 };

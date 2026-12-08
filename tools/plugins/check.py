@@ -44,7 +44,7 @@ MANIFEST = "mobsimlab-plugin.json"
 # Core mode ids that plugins may not reuse: the assumption library's modes plus the railway tool's.
 EXTRA_CORE_MODES = ["funicular"]
 # The web app's own project tabs (apps/web/src/shell/route.ts); plugin tabs come after them.
-CORE_TABS = ["simulator", "create", "schematic", "gis", "tables", "preferences"]
+CORE_TABS = ["simulator", "create", "schematic", "story", "gis", "tables", "preferences"]
 # The web app's own basemaps (apps/web/src/map/basemaps.ts); plugin basemaps come after them.
 CORE_BASEMAPS = ["openfreemap-positron", "openfreemap-liberty", "openfreemap-bright", "eox-s2cloudless-2016"]
 # The hosts the browser may load map tiles from: MAP_ORIGINS in apps/api/src/app.setup.ts (the CSP).

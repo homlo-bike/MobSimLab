@@ -104,3 +104,28 @@ describe("other projects shown as layers (#319)", () => {
     expect(schema.safeParse({ layers: Array.from({ length: 11 }, () => layer) }).success).toBe(false);
   });
 });
+
+describe("story map (#290)", () => {
+  const schema = DRAWING_KINDS.story.schema;
+  const chapter = {
+    id: "ch-1",
+    title: "Marjeh Square",
+    text: "The new tram stops here.",
+    view: { center: [36.3, 33.51], zoom: 15.5, bearing: -20, pitch: 45 },
+    layers: { visible: { "element:tracks": true, "base:esri": true }, opacity: { "base:esri": 0.6 } },
+  };
+
+  it("keeps the chapters as they were saved", () => {
+    const r = schema.safeParse({ chapters: [chapter] });
+    expect(r.success).toBe(true);
+    expect(r.data).toEqual({ chapters: [chapter] });
+  });
+
+  it("refuses a chapter without a view, a place off the earth, too long a text or too many chapters", () => {
+    expect(schema.safeParse({ chapters: [{ ...chapter, view: undefined }] }).success).toBe(false);
+    const far = { ...chapter, view: { ...chapter.view, center: [200, 33] } };
+    expect(schema.safeParse({ chapters: [far] }).success).toBe(false);
+    expect(schema.safeParse({ chapters: [{ ...chapter, text: "x".repeat(5001) }] }).success).toBe(false);
+    expect(schema.safeParse({ chapters: Array.from({ length: 101 }, () => chapter) }).success).toBe(false);
+  });
+});

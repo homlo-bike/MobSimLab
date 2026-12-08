@@ -1,0 +1,35 @@
+import type { storyEn } from "./en";
+
+/** zh messages of the story map (#290); see ./en.ts. */
+export const storyZh: Record<keyof typeof storyEn, string> = {
+  "tab.story": "故事",
+  "drawing.story": "故事地图",
+  "story.title": "故事地图",
+  "story.intro":
+    "把项目讲成一个故事：每一章把地图移到一个地方，显示为它选定的图层和一段文字。可全屏向议会或公众演示。",
+  "story.introView": "浏览项目的故事：每一章移动地图并显示其文字。可全屏演示。",
+  "story.present": "演示",
+  "story.add": "添加章节",
+  "story.full": "一个故事最多 {n} 章。",
+  "story.newTitle": "第 {n} 章",
+  "story.untitled": "无标题章节",
+  "story.empty": "此项目还没有故事。",
+  "story.emptyEdit": "还没有章节。把地图移到故事开始的地方，在“地图图层”中选择图层，然后添加章节。",
+  "story.chapters": "章节",
+  "story.edit": "章节",
+  "story.chapter": "章节",
+  "story.chapterTitle": "标题",
+  "story.text": "文字",
+  "story.textHint": "空一行即开始新段落。",
+  "story.useView": "使用当前地图视图",
+  "story.layersHint": "章节打开时，“地图图层”决定它显示哪些图层。",
+  "story.moveUp": "上移",
+  "story.moveDown": "下移",
+  "story.delete": "删除",
+  "story.confirmDelete": "删除章节“{name}”？",
+  "story.stop": "结束演示",
+  "story.counter": "第 {n} 章，共 {total} 章",
+  "story.previous": "上一章",
+  "story.next": "下一章",
+  "story.end": "结束",
+};

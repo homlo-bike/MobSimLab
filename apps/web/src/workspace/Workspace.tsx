@@ -98,6 +98,7 @@ import {
   PlayIcon,
   RedoIcon,
   SchematicIcon,
+  StoryIcon,
   SyncIcon,
   TableIcon,
   UndoIcon,
@@ -118,6 +119,14 @@ import { OtherModesLayer } from "./OtherModesLayer";
 import { OtherProjectLayers } from "./OtherProjectLayers";
 import { useOtherProjectRows } from "./OtherProjectsPanel";
 import type { OtherProjectsDoc } from "../features/other-projects/snapshot";
+import {
+  type Chapter,
+  chapterFrom,
+  chaptersOf,
+  showView,
+  type StoryDoc,
+  viewOf,
+} from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
 import type { CoreTab, Tab } from "../shell/route";
@@ -193,12 +202,15 @@ const StreetLayoutLayer = lazyNamed(
 const MapExports = lazyNamed(() => import("../features/schematic/MapExports"), "MapExports");
 const TrackImport = lazyNamed(() => import("../features/railways/TrackImport"), "TrackImport");
 const ProjectPreferences = lazyNamed(() => import("./ProjectPreferences"), "ProjectPreferences");
+const StoryPanel = lazyNamed(() => import("../features/story/StoryPanel"), "StoryPanel");
+const StoryPresenter = lazyNamed(() => import("../features/story/StoryPresenter"), "StoryPresenter");
 
 type IconFn = (p: { size?: number }) => ReactNode;
 const TAB_ICONS: Record<CoreTab, IconFn> = {
   simulator: PlayIcon,
   create: PenIcon,
   schematic: SchematicIcon,
+  story: StoryIcon,
   gis: LayersIcon,
   tables: TableIcon,
   preferences: GearIcon,
@@ -209,7 +221,7 @@ const PLUGIN_TABS = pluginTabs();
 const tabIcon = (x: Tab): IconFn =>
   TAB_ICONS[x as CoreTab] ?? VIEW_ICONS[PLUGIN_TABS.find((p) => p.id === x)?.view ?? ""] ?? LayersIcon;
 /** Tabs drawn over the map; the others are full pages. The plugins' tabs all use the map. */
-const MAP_TABS: readonly Tab[] = ["simulator", "create", "gis", ...PLUGIN_TABS.map((x) => x.id)];
+const MAP_TABS: readonly Tab[] = ["simulator", "create", "story", "gis", ...PLUGIN_TABS.map((x) => x.id)];
 const NO_SETUPS: StreetSetup[] = [];
 const NO_JUNCTIONS: JunctionSetup[] = [];
 const NO_STREET_LINES: SavedStreetLine[] = [];
@@ -302,6 +314,15 @@ export function Workspace({
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
   const [sim, setSim] = useState<SimView>("test");
+  // The story map (#290): the chapter open on the Story tab, whether it is being presented full screen, and the
+  // layer list changed while presenting or by someone who cannot edit (until another chapter opens).
+  const [storyPick, setStoryPickState] = useState<string | null>(null);
+  const [presenting, setPresenting] = useState(false);
+  const [storyLocal, setStoryLocal] = useState<LayerStack | null>(null);
+  const setStoryPick = useCallback((id: string | null) => {
+    setStoryPickState(id);
+    setStoryLocal(null);
+  }, []);
   // The group of tables shown in the Tables tab, and its scrolling area (back to the top on a change).
   const [tablesView, setTablesView] = useState("network");
   // The section chosen in each group of the Tables tab; a group opens on its first section.
@@ -892,7 +913,30 @@ export function Workspace({
     }),
     [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc],
   );
-  const stack = useMemo(() => asLayerStack(layerStack), [layerStack]);
+  const ownStack = useMemo(() => asLayerStack(layerStack), [layerStack]);
+  // The story map (#290): on the Story tab the chapter open shows its own layer list. Owners and Editors change
+  // that chapter's layers in Map layers; others (and anyone while presenting) change them until another chapter.
+  const storyDoc = drawings.doc<StoryDoc>("story");
+  const chapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
+  const storyChapter = tab === "story" ? (chapters.find((c) => c.id === storyPick) ?? null) : null;
+  const chapterStack = useMemo(
+    () => (storyChapter ? asLayerStack(storyChapter.layers) : null),
+    [storyChapter],
+  );
+  const stack = (storyChapter && storyLocal) ?? chapterStack ?? ownStack;
+  const saveChapters =
+    editable && drawings.loaded
+      ? (next: Chapter[]) => drawings.set("story", { chapters: next } satisfies StoryDoc)
+      : undefined;
+  const stackSink = useRef<((next: LayerStack) => void) | undefined>(undefined);
+  stackSink.current = storyChapter
+    ? saveChapters && !presenting
+      ? (next) => saveChapters(chapters.map((c) => (c.id === storyChapter.id ? { ...c, layers: next } : c)))
+      : setStoryLocal
+    : onLayerStack;
+  const canStack = Boolean(stackSink.current);
+  // The same function on every render, so the map does not lay out its layers again for nothing.
+  const onStack = useCallback((next: LayerStack) => stackSink.current?.(next), []);
   const elements = useMemo(() => projectElements(pinContent), [pinContent]);
   const pinned = useMemo(
     () => new Set(PINNABLE.filter((e) => elements.includes(e) && isOn(stack, `element:${e}`))),
@@ -916,9 +960,44 @@ export function Workspace({
     onDoc: editable && drawings.loaded ? (d) => drawings.set("other-projects", d) : undefined,
   });
   const stackState = useMemo(
-    () => (project && onLayerStack ? { stack, onStack: onLayerStack, elements, projects: otherRows } : null),
-    [project, onLayerStack, stack, elements, otherRows],
+    () => (project && canStack ? { stack, onStack, elements, projects: otherRows } : null),
+    [project, canStack, onStack, stack, elements, otherRows],
   );
+  // The map flies to the chapter opened, and again when its view is changed.
+  const chapterView = storyChapter ? JSON.stringify(storyChapter.view) : null;
+  useEffect(() => {
+    if (map && storyChapter) showView(map, storyChapter.view);
+    // The chapter's id and view say when to move; its title and text do not.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the chapter's id and view say when to move
+  }, [map, storyChapter?.id, chapterView]);
+  // The presenter view: the map fills the screen (the browser's full screen where it can) with the chapter over it.
+  const storyShown = presenting && storyChapter !== null;
+  const startStory = () => {
+    if (!storyChapter && chapters[0]) setStoryPick(chapters[0].id);
+    setPresenting(true);
+  };
+  useEffect(() => {
+    if (tab !== "story" || !chapters.length) setPresenting(false);
+  }, [tab, chapters.length]);
+  useEffect(() => {
+    if (!storyShown) return;
+    let full = false;
+    // Leaving the browser's full screen (Escape, or its own button) ends the presentation too.
+    const onChange = () => {
+      if (document.fullscreenElement) full = true;
+      else if (full) setPresenting(false);
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    if (document.fullscreenEnabled && !document.fullscreenElement)
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    const resize = requestAnimationFrame(() => map?.resize());
+    return () => {
+      cancelAnimationFrame(resize);
+      document.removeEventListener("fullscreenchange", onChange);
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      requestAnimationFrame(() => map?.resize());
+    };
+  }, [storyShown, map]);
   // Street lines saved before lines had ids get one, so their comments stay with them, and before lines had
   // colours a colour of their own, so lines of one mode can be told apart (Owners and Editors save).
   useEffect(() => {
@@ -1303,8 +1382,8 @@ export function Workspace({
       }),
   });
   const panelLabel =
-    tab === "simulator"
-      ? tabLabel("simulator")
+    tab === "simulator" || tab === "story"
+      ? tabLabel(tab)
       : tab === "create"
         ? chosen === "rail"
           ? t("create.rail")
@@ -1373,10 +1452,29 @@ export function Workspace({
       )}
       <main className="relative flex min-h-0 flex-1 flex-col overflow-clip md:flex-row">
         <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${onMap ? "" : "hidden"}`}>
-          <div className="relative min-h-0 flex-1">
+          <div
+            className={
+              storyShown
+                ? "fixed inset-0 z-[70] bg-white [&_.maplibregl-ctrl-top-right]:hidden"
+                : "relative min-h-0 flex-1"
+            }
+          >
             <LayerStackContext.Provider value={stackState}>
               <MapView onReady={setMap} legends={legends} />
             </LayerStackContext.Provider>
+            {storyShown && (
+              <Suspense fallback={null}>
+                <StoryPresenter
+                  chapters={chapters}
+                  index={Math.max(
+                    0,
+                    chapters.findIndex((c) => c.id === storyChapter?.id),
+                  )}
+                  onIndex={(i) => setStoryPick(chapters[i]?.id ?? null)}
+                  onClose={() => setPresenting(false)}
+                />
+              </Suspense>
+            )}
             {project && live.connected && <PeerOutlines map={map} peers={live.peers} nameOf={peerName} />}
             {project && live.connected && (
               <ShareWhere
@@ -1892,6 +1990,24 @@ export function Workspace({
                   accessResult={accessResult}
                   zoneMap={zoneMap}
                 />
+              )}
+              {tab === "story" && (
+                <Suspense fallback={null}>
+                  <StoryPanel
+                    chapters={chapters}
+                    picked={storyChapter?.id ?? null}
+                    onPick={setStoryPick}
+                    onPresent={startStory}
+                    onChapters={saveChapters}
+                    newChapter={map ? (title) => chapterFrom(viewOf(map), stack, title) : undefined}
+                    onUseView={
+                      map && saveChapters
+                        ? (id) =>
+                            saveChapters(chapters.map((c) => (c.id === id ? { ...c, view: viewOf(map) } : c)))
+                        : undefined
+                    }
+                  />
+                </Suspense>
               )}
             </div>
           </aside>
