@@ -720,7 +720,13 @@
     "demand.transit.crowding.full_multiplier": "Rozkład potoków: waga minuty jazdy, gdy wszystkie miejsca są zajęte",
     "demand.transit.crowding.max_multiplier": "Rozkład potoków: największa waga minuty jazdy w przepełnionym pojeździe",
     "demand.transit.crowding.rounds": "Rozkład potoków: rundy rozkładu z tłokiem (0 – bez)",
-    "street.stop_loading_areas": "Stanowiska przystanku autobusowego bez własnej wartości (autobusy przyjmujące pasażerów naraz)"
+    "street.stop_loading_areas": "Stanowiska przystanku autobusowego bez własnej wartości (autobusy przyjmujące pasażerów naraz)",
+    "road.junction_saturation_pcphpl": "Raport skrzyżowań: samochody, które pas przepuszcza na godzinę zielonego",
+    "road.junction_left_turn_factor": "Raport skrzyżowań: część natężenia nasycenia pasa do skrętu w lewo",
+    "road.junction_right_turn_factor": "Raport skrzyżowań: część natężenia nasycenia pasa do skrętu w prawo",
+    "road.junction_lost_time_s": "Raport skrzyżowań: czas zielonego tracony przy każdym zapaleniu zielonego",
+    "road.junction_bus_pce": "Raport skrzyżowań: ile samochodów liczy autobus lub tramwaj",
+    "road.junction_allway_headway_s": "Raport skrzyżowań: odstęp między dwoma samochodami odjeżdżającymi z jednego pasa skrzyżowania ze stopem na wszystkich wlotach"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

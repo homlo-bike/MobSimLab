@@ -440,6 +440,15 @@
   retrieved: 2026-10-27
   checked_via: none
 
+- id: hcm7-junctions
+  title: Highway Capacity Manual, 7th edition, signalised and unsignalised intersections and roundabouts (chapters 19 to 22)
+  publisher: Transportation Research Board
+  url: https://www.trb.org/Main/Blurbs/182013.aspx
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: rast06
   title: FGSV Richtlinien für die Anlage von Stadtstraßen (RASt 06), lane widths
   publisher: Forschungsgesellschaft für Straßen- und Verkehrswesen (FGSV)
