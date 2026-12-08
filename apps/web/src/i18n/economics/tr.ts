@@ -872,6 +872,30 @@ export const economicsTr = {
   "apr.conf.level.medium": "Orta",
   "apr.conf.level.low": "Düşük",
   "apr.conf.why": "{share} kontrol edilmemiş değerlere dayanıyor, özellikle: {inputs}",
+  "zmap.title": "Faydalar nereye düşüyor",
+  "zmap.note":
+    "Yolcu sayısı için seçilen talep hesabının talep bölgeleri, değerlendirmenin kullandığı biçimde. Kullanıcı faydası yolculukların başladığı bölgede sayılır (evden yapılan yolculuklarda ev); düşük ve yüksek değerler değerlendirmenin çekilişlerinden gelir. Erişim kazancı, toplu taşımayla 45 dakikada ulaşılabilen ek iş yerleri, okullar ve hastanelerdir.",
+  "zmap.measure": "Göster",
+  "zmap.m.benefit": "Yıllık kullanıcı faydası",
+  "zmap.m.perResident": "Kişi başına yıllık kullanıcı faydası",
+  "zmap.m.jobs": "Ulaşılabilir iş yerlerindeki kazanç",
+  "zmap.m.schools": "Ulaşılabilir okullardaki kazanç",
+  "zmap.m.hospitals": "Ulaşılabilir hastanelerdeki kazanç",
+  "zmap.case": "Durum",
+  "zmap.bands": "Her bölgenin gelir grubunu çerçevele",
+  "zmap.needAppraisal":
+    "Yolcu sayısı için bir talep hesabı seçilmiş değerlendirmeyi Tablolar sekmesinde açın; bu harita onu izler.",
+  "zmap.needAccess":
+    "İş yerleri, okullar ve hastanelerdeki kazancı haritalamak için yukarıda Fırsatlara erişim'i çalıştırın.",
+  "zmap.noZones":
+    "Talep hesabının bölgeleri şimdiki bölgeler değil; haritalamak için talep modelini yeniden çalıştırın.",
+  "zmap.legend": "Açıklama",
+  "zmap.legend.loss": "Kayıp",
+  "zmap.legend.none": "Değişiklik yok",
+  "zmap.legend.upTo": "{value} değerine kadar",
+  "zmap.unit.year": "Yıllık kullanıcı faydası, hesabın talebinde",
+  "zmap.unit.resident": "Kişi başına yıllık kullanıcı faydası",
+  "zmap.unit.reach": "45 dakikada daha fazla ulaşılabilir",
   "apr.gains.access.title": "Toplu taşımayla 45 dakikada erişim, gelir grubuna göre",
   "apr.gains.access.note":
     "Her grubun sakinlerinin ortalama erişimi, senaryodan önce → sonra, CBS sekmesindeki fırsatlara erişimden.",

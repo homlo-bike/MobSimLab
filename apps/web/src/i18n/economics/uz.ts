@@ -874,6 +874,30 @@ export const economicsUz = {
   "apr.conf.level.medium": "Oʻrtacha",
   "apr.conf.level.low": "Past",
   "apr.conf.why": "{share} tekshirilmagan qiymatlarga tayanadi, ayniqsa: {inputs}",
+  "zmap.title": "Foyda qayerga tushadi",
+  "zmap.note":
+    "Yoʻlovchilar soni uchun tanlangan talab hisobining talab hududlari, baholash uni qanday ishlatsa shunday. Yoʻlovchilar foydasi safarlar boshlanadigan hududda hisoblanadi (uydan safarlar uchun — uy); past va yuqori qiymatlar baholashning tasodifiy tanlovlaridan olinadi. Erishuvchanlik oʻsishi — jamoat transportida 45 daqiqada yetib boriladigan qoʻshimcha ish oʻrinlari, maktablar va kasalxonalar.",
+  "zmap.measure": "Koʻrsatish",
+  "zmap.m.benefit": "Yoʻlovchilarning yillik foydasi",
+  "zmap.m.perResident": "Bir aholiga yoʻlovchilarning yillik foydasi",
+  "zmap.m.jobs": "Yetib boriladigan ish oʻrinlari oʻsishi",
+  "zmap.m.schools": "Yetib boriladigan maktablar oʻsishi",
+  "zmap.m.hospitals": "Yetib boriladigan kasalxonalar oʻsishi",
+  "zmap.case": "Holat",
+  "zmap.bands": "Har bir hududning daromad guruhini chiziq bilan belgilash",
+  "zmap.needAppraisal":
+    "Yoʻlovchilar soni uchun talab hisobi tanlangan baholashni Jadvallar yorligʻida oching; bu xarita unga ergashadi.",
+  "zmap.needAccess":
+    "Ish oʻrinlari, maktablar va kasalxonalar oʻsishini koʻrsatish uchun yuqorida Imkoniyatlarga erishuvchanlikni ishga tushiring.",
+  "zmap.noZones":
+    "Talab hisobining hududlari joriy hududlar emas; ularni koʻrsatish uchun talab modelini qayta ishga tushiring.",
+  "zmap.legend": "Shartli belgilar",
+  "zmap.legend.loss": "Yoʻqotish",
+  "zmap.legend.none": "Oʻzgarish yoʻq",
+  "zmap.legend.upTo": "{value} gacha",
+  "zmap.unit.year": "Yoʻlovchilarning yillik foydasi, hisobdagi talab boʻyicha",
+  "zmap.unit.resident": "Bir aholiga yoʻlovchilarning yillik foydasi",
+  "zmap.unit.reach": "45 daqiqada koʻproq yetib boriladi",
   "apr.gains.access.title": "Jamoat transportida 45 daqiqada yetib borish, daromad guruhi bo‘yicha",
   "apr.gains.access.note":
     "Har bir guruh aholisining o‘rtacha yetib borishi, ssenariydan oldin → keyin, GIS yorlig‘idagi imkoniyatlarga yetib borishdan.",

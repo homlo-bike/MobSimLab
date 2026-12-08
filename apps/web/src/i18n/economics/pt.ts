@@ -881,6 +881,30 @@ export const economicsPt = {
   "apr.conf.level.medium": "Média",
   "apr.conf.level.low": "Baixa",
   "apr.conf.why": "{share} se apoia em valores não verificados, principalmente: {inputs}",
+  "zmap.title": "Onde os benefícios chegam",
+  "zmap.note":
+    "As zonas de demanda do cálculo de demanda escolhido para a demanda de passageiros, como a avaliação o usa. O benefício dos usuários conta na zona onde as viagens começam (a casa, para viagens a partir de casa); baixo e alto vêm dos sorteios da avaliação. Os ganhos de acesso são os empregos, escolas e hospitais a mais alcançáveis em 45 minutos por transporte público.",
+  "zmap.measure": "Mostrar",
+  "zmap.m.benefit": "Benefício dos usuários por ano",
+  "zmap.m.perResident": "Benefício dos usuários por morador por ano",
+  "zmap.m.jobs": "Ganho de empregos alcançáveis",
+  "zmap.m.schools": "Ganho de escolas alcançáveis",
+  "zmap.m.hospitals": "Ganho de hospitais alcançáveis",
+  "zmap.case": "Caso",
+  "zmap.bands": "Contornar a faixa de renda de cada zona",
+  "zmap.needAppraisal":
+    "Abra a avaliação na aba Tabelas com um cálculo de demanda escolhido para os passageiros; este mapa a acompanha.",
+  "zmap.needAccess":
+    "Execute Acesso a oportunidades acima para mapear o ganho de empregos, escolas e hospitais.",
+  "zmap.noZones":
+    "As zonas do cálculo de demanda não são as zonas atuais; execute o modelo de demanda de novo para mapeá-las.",
+  "zmap.legend": "Legenda",
+  "zmap.legend.loss": "Perda",
+  "zmap.legend.none": "Sem mudança",
+  "zmap.legend.upTo": "até {value}",
+  "zmap.unit.year": "Benefício dos usuários por ano, na demanda do cálculo",
+  "zmap.unit.resident": "Benefício dos usuários por morador por ano",
+  "zmap.unit.reach": "A mais alcançáveis em 45 minutos",
   "apr.gains.access.title": "Acesso em 45 minutos por transporte público, por faixa de renda",
   "apr.gains.access.note":
     "Alcance médio dos moradores de cada faixa, antes → depois do cenário, do acesso a oportunidades na aba SIG.",

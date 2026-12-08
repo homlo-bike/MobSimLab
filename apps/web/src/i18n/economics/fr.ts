@@ -890,6 +890,30 @@ export const economicsFr = {
   "apr.conf.level.medium": "Moyenne",
   "apr.conf.level.low": "Faible",
   "apr.conf.why": "{share} repose sur des valeurs non vérifiées, surtout : {inputs}",
+  "zmap.title": "Où arrivent les bénéfices",
+  "zmap.note":
+    "Les zones de demande du calcul de demande choisi pour la fréquentation, tel que l'évaluation l'utilise. Le bénéfice des usagers compte dans la zone où commencent les déplacements (le domicile, pour les déplacements depuis le domicile) ; bas et haut viennent des tirages de l'évaluation. Les gains d'accès sont les emplois, écoles et hôpitaux supplémentaires accessibles en 45 minutes en transport public.",
+  "zmap.measure": "Afficher",
+  "zmap.m.benefit": "Bénéfice des usagers par an",
+  "zmap.m.perResident": "Bénéfice des usagers par habitant et par an",
+  "zmap.m.jobs": "Gain d'emplois accessibles",
+  "zmap.m.schools": "Gain d'écoles accessibles",
+  "zmap.m.hospitals": "Gain d'hôpitaux accessibles",
+  "zmap.case": "Cas",
+  "zmap.bands": "Entourer la tranche de revenu de chaque zone",
+  "zmap.needAppraisal":
+    "Ouvrez l'évaluation dans l'onglet Tableaux avec un calcul de demande choisi pour la fréquentation ; cette carte la suit.",
+  "zmap.needAccess":
+    "Lancez Accès aux opportunités ci-dessus pour cartographier le gain d'emplois, d'écoles et d'hôpitaux.",
+  "zmap.noZones":
+    "Les zones du calcul de demande ne sont pas les zones actuelles ; relancez le modèle de demande pour les cartographier.",
+  "zmap.legend": "Légende",
+  "zmap.legend.loss": "Perte",
+  "zmap.legend.none": "Aucun changement",
+  "zmap.legend.upTo": "jusqu'à {value}",
+  "zmap.unit.year": "Bénéfice des usagers par an, à la demande du calcul",
+  "zmap.unit.resident": "Bénéfice des usagers par habitant et par an",
+  "zmap.unit.reach": "Plus accessibles en 45 minutes",
   "apr.gains.access.title": "Accès en 45 minutes en transport public, par tranche de revenu",
   "apr.gains.access.note":
     "Accès moyen des habitants de chaque tranche, avant → après le scénario, issu de l'accès aux opportunités dans l'onglet SIG.",

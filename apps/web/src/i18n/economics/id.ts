@@ -865,6 +865,30 @@ export const economicsId = {
   "apr.conf.level.medium": "Sedang",
   "apr.conf.level.low": "Rendah",
   "apr.conf.why": "{share} bertumpu pada nilai yang belum diperiksa, terutama: {inputs}",
+  "zmap.title": "Ke mana manfaat jatuh",
+  "zmap.note":
+    "Zona permintaan dari perhitungan permintaan yang dipilih untuk jumlah penumpang, seperti yang dipakai penilaian. Manfaat pengguna dihitung di zona tempat perjalanan dimulai (rumah, untuk perjalanan dari rumah); rendah dan tinggi berasal dari undian penilaian. Tambahan akses adalah lapangan kerja, sekolah, dan rumah sakit tambahan yang terjangkau dalam 45 menit dengan angkutan umum.",
+  "zmap.measure": "Tampilkan",
+  "zmap.m.benefit": "Manfaat pengguna per tahun",
+  "zmap.m.perResident": "Manfaat pengguna per penduduk per tahun",
+  "zmap.m.jobs": "Tambahan lapangan kerja terjangkau",
+  "zmap.m.schools": "Tambahan sekolah terjangkau",
+  "zmap.m.hospitals": "Tambahan rumah sakit terjangkau",
+  "zmap.case": "Kasus",
+  "zmap.bands": "Beri garis tepi kelompok pendapatan tiap zona",
+  "zmap.needAppraisal":
+    "Buka penilaian di tab Tabel dengan perhitungan permintaan yang dipilih untuk penumpang; peta ini mengikutinya.",
+  "zmap.needAccess":
+    "Jalankan Akses ke peluang di atas untuk memetakan tambahan lapangan kerja, sekolah, dan rumah sakit.",
+  "zmap.noZones":
+    "Zona perhitungan permintaan bukan zona saat ini; jalankan lagi model permintaan untuk memetakannya.",
+  "zmap.legend": "Keterangan",
+  "zmap.legend.loss": "Kerugian",
+  "zmap.legend.none": "Tidak berubah",
+  "zmap.legend.upTo": "hingga {value}",
+  "zmap.unit.year": "Manfaat pengguna per tahun, pada permintaan perhitungan",
+  "zmap.unit.resident": "Manfaat pengguna per penduduk per tahun",
+  "zmap.unit.reach": "Lebih banyak terjangkau dalam 45 menit",
   "apr.gains.access.title": "Akses dalam 45 menit dengan angkutan umum, menurut kelompok pendapatan",
   "apr.gains.access.note":
     "Rata-rata jangkauan penduduk setiap kelompok, sebelum → sesudah skenario, dari akses ke peluang di tab GIS.",

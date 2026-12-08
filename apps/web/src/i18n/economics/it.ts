@@ -881,6 +881,30 @@ export const economicsIt = {
   "apr.conf.level.medium": "Media",
   "apr.conf.level.low": "Bassa",
   "apr.conf.why": "Il {share} poggia su valori non verificati, soprattutto: {inputs}",
+  "zmap.title": "Dove arrivano i benefici",
+  "zmap.note":
+    "Le zone di domanda del calcolo della domanda scelto per i passeggeri, come lo usa la valutazione. Il beneficio degli utenti conta nella zona dove iniziano gli spostamenti (la casa, per gli spostamenti da casa); basso e alto vengono dalle estrazioni della valutazione. I guadagni di accesso sono i posti di lavoro, le scuole e gli ospedali in più raggiungibili in 45 minuti con il trasporto pubblico.",
+  "zmap.measure": "Mostra",
+  "zmap.m.benefit": "Beneficio degli utenti all'anno",
+  "zmap.m.perResident": "Beneficio degli utenti per residente all'anno",
+  "zmap.m.jobs": "Guadagno di posti di lavoro raggiungibili",
+  "zmap.m.schools": "Guadagno di scuole raggiungibili",
+  "zmap.m.hospitals": "Guadagno di ospedali raggiungibili",
+  "zmap.case": "Caso",
+  "zmap.bands": "Bordare la fascia di reddito di ogni zona",
+  "zmap.needAppraisal":
+    "Aprite la valutazione nella scheda Tabelle con un calcolo della domanda scelto per i passeggeri; questa mappa la segue.",
+  "zmap.needAccess":
+    "Eseguite Accesso alle opportunità qui sopra per mappare il guadagno di posti di lavoro, scuole e ospedali.",
+  "zmap.noZones":
+    "Le zone del calcolo della domanda non sono le zone attuali; rieseguite il modello di domanda per mapparle.",
+  "zmap.legend": "Legenda",
+  "zmap.legend.loss": "Perdita",
+  "zmap.legend.none": "Nessun cambiamento",
+  "zmap.legend.upTo": "fino a {value}",
+  "zmap.unit.year": "Beneficio degli utenti all'anno, alla domanda del calcolo",
+  "zmap.unit.resident": "Beneficio degli utenti per residente all'anno",
+  "zmap.unit.reach": "In più raggiungibili in 45 minuti",
   "apr.gains.access.title": "Accessibilità in 45 minuti con il trasporto pubblico, per fascia di reddito",
   "apr.gains.access.note":
     "Raggiungibilità media dei residenti di ogni fascia, prima → dopo lo scenario, dall'accesso alle opportunità nella scheda GIS.",

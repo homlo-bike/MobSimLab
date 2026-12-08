@@ -1344,6 +1344,8 @@ export interface AppraisalRow {
   /** Without the wider benefit (GDP growth): the core results. */
   enpvCore: Triple;
   bcrCore: Triple;
+  /** Present value of the users' benefit: the 10th, 50th and 90th percentile of the draws (the zone map, #315). */
+  user: Triple;
   err: Triple;
   fnpv: Triple;
   firr: Triple;
@@ -1621,6 +1623,7 @@ export function appraise(input: AppraisalInput, draws = 200, seed = 0xa9a1): App
       bcr: bcrs.length ? p10p50p90(bcrs) : [NaN, NaN, NaN],
       enpvCore: p10p50p90(res.map((r) => r.enpvCore)),
       bcrCore: bcrsCore.length ? p10p50p90(bcrsCore) : [NaN, NaN, NaN],
+      user: p10p50p90(res.map((r) => r.user)),
       err: p10p50p90(err),
       fnpv: p10p50p90(res.map((r) => r.fnpv)),
       firr: p10p50p90(firr),

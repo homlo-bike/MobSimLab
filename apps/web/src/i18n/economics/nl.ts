@@ -874,6 +874,30 @@ export const economicsNl = {
   "apr.conf.level.medium": "Middel",
   "apr.conf.level.low": "Laag",
   "apr.conf.why": "{share} rust op ongecontroleerde waarden, vooral: {inputs}",
+  "zmap.title": "Waar de baten terechtkomen",
+  "zmap.note":
+    "De vraagzones van de vraagberekening die voor de reizigersaantallen is gekozen, zoals de beoordeling die gebruikt. Het reizigersvoordeel telt in de zone waar de ritten beginnen (de woning, voor ritten van huis); laag en hoog komen uit de trekkingen van de beoordeling. Bereikbaarheidswinst is de extra banen, scholen en ziekenhuizen die binnen 45 minuten met het openbaar vervoer bereikbaar zijn.",
+  "zmap.measure": "Toon",
+  "zmap.m.benefit": "Reizigersvoordeel per jaar",
+  "zmap.m.perResident": "Reizigersvoordeel per inwoner per jaar",
+  "zmap.m.jobs": "Winst in bereikbare banen",
+  "zmap.m.schools": "Winst in bereikbare scholen",
+  "zmap.m.hospitals": "Winst in bereikbare ziekenhuizen",
+  "zmap.case": "Geval",
+  "zmap.bands": "Omlijn de inkomensgroep van elke zone",
+  "zmap.needAppraisal":
+    "Open de beoordeling in het tabblad Tabellen met een vraagberekening gekozen voor de reizigersaantallen; deze kaart volgt die.",
+  "zmap.needAccess":
+    "Voer hierboven Bereikbaarheid van bestemmingen uit om de winst in banen, scholen en ziekenhuizen te tonen.",
+  "zmap.noZones":
+    "De zones van de vraagberekening zijn niet de huidige zones; voer het vraagmodel opnieuw uit om ze te tonen.",
+  "zmap.legend": "Legenda",
+  "zmap.legend.loss": "Verlies",
+  "zmap.legend.none": "Geen verandering",
+  "zmap.legend.upTo": "tot {value}",
+  "zmap.unit.year": "Reizigersvoordeel per jaar, bij de vraag van de berekening",
+  "zmap.unit.resident": "Reizigersvoordeel per inwoner per jaar",
+  "zmap.unit.reach": "Meer bereikbaar binnen 45 minuten",
   "apr.gains.access.title": "Bereikbaarheid binnen 45 minuten met het ov, per inkomensgroep",
   "apr.gains.access.note":
     "Gemiddeld bereik van de bewoners van elke groep, voor → na het scenario, uit Bereikbaarheid van bestemmingen op het GIS-tabblad.",

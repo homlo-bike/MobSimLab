@@ -13,6 +13,13 @@ import type { Estimate as CostEstimate } from "../src/features/costs/model";
 import type { DemandRidership } from "../src/features/demand/ridership";
 import { AppraisalSection } from "../src/features/appraisal/AppraisalSection";
 import {
+  classOf,
+  gainClasses,
+  type ZoneMapInput,
+  zoneMapValues,
+  zoneScale,
+} from "../src/features/appraisal/zoneMap";
+import {
   appraisalLines,
   buildQuantities,
   countryFacts,
@@ -1998,5 +2005,153 @@ describe("confidence label links (#314)", () => {
       "appraisal.settings",
       "apr-set-appraisal.vot.commute",
     ]);
+  });
+});
+
+describe("where the benefits land (#315)", () => {
+  const ring = (x: number): [number, number][] => [
+    [x, 0],
+    [x + 1, 0],
+    [x + 1, 1],
+    [x, 1],
+    [x, 0],
+  ];
+  const RINGS = new Map([
+    ["a", ring(0)],
+    ["b", ring(1)],
+    ["c", ring(2)],
+  ]);
+  const INPUT: ZoneMapInput = {
+    zones: [
+      { id: "a", lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+      { id: "b", lonlat: [1.5, 0.5], people: 0, benefit: -10 },
+      { id: "c", lonlat: [2.5, 0.5], people: 2000, benefit: 0 },
+      // A zone of the run that is no longer drawn has no outline and is left out.
+      { id: "gone", lonlat: [9.5, 0.5], people: 500, benefit: 50 },
+    ],
+    days: 300,
+    k: [0.5, 1, 2],
+    currency: "EUR",
+    bands: { a: 2, b: null, c: 4 },
+  };
+
+  it("scales a weekday's benefit to a year with the lines' days and the appraisal's draws", () => {
+    // 1,000 of 1,500 a weekday on 300 days, 500 on 360 days: 320 days.
+    const s = zoneScale(
+      [
+        { userDay: 1000, days: 300 },
+        { userDay: 500, days: 360 },
+        { userDay: null, days: 365 },
+      ],
+      [80, 100, 150],
+    )!;
+    expect(s.days).toBeCloseTo(320, 9);
+    expect(s.k).toEqual([0.8, 1, 1.5]);
+    expect(zoneScale([{ userDay: 0, days: 300 }], [0, 0, 0])).toBeNull();
+  });
+
+  it("maps the users' benefit a year, total and per resident, at the low, medium and high case", () => {
+    const med = zoneMapValues(INPUT, RINGS, null, "benefit", 1);
+    expect(med.map((z) => [z.id, z.value, z.band])).toEqual([
+      ["a", 30_000, 2],
+      ["b", -3000, null],
+      ["c", 0, 4],
+    ]);
+    expect(zoneMapValues(INPUT, RINGS, null, "benefit", 0)[0]!.value).toBe(15_000);
+    expect(zoneMapValues(INPUT, RINGS, null, "benefit", 2)[0]!.value).toBe(60_000);
+    // Per resident: 30,000 over 1,000 people; a zone without residents has none.
+    expect(zoneMapValues(INPUT, RINGS, null, "perResident", 1).map((z) => z.value)).toEqual([30, null, 0]);
+  });
+
+  it("maps the gain in jobs reachable within 45 minutes from the access result", () => {
+    const r = (jobs: number) => ({ jobs: [0, jobs, 0], schools: [0, 2, 0], hospitals: [0, 1, 0] });
+    const access = {
+      zones: [
+        { id: "a", ring: ring(0) },
+        { id: "c", ring: ring(2) },
+      ],
+      before: [r(100), r(500)],
+      after: [r(350), r(500)],
+    };
+    expect(zoneMapValues(INPUT, RINGS, access, "jobs", 1).map((z) => z.value)).toEqual([250, null, 0]);
+    expect(zoneMapValues(INPUT, RINGS, null, "jobs", 1).every((z) => z.value === null)).toBe(true);
+  });
+
+  it("classes the gains in fifths, with losses and no change apart", () => {
+    const b = gainClasses([null, -5, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(b).toEqual([2, 4, 6, 8, 10]);
+    expect([-5, 0, 1, 2, 3, 10, 99].map((v) => classOf(v, b))).toEqual([-1, 0, 1, 1, 2, 5, 5]);
+    expect(classOf(null, b)).toBeNull();
+    // Equal values share one class.
+    expect(gainClasses([5, 5, 5])).toEqual([5]);
+    expect(gainClasses([0, -1])).toEqual([]);
+  });
+
+  it("hands the GIS tab the demand run's zones with their income bands and the draws' range", () => {
+    const onZoneMap = vi.fn();
+    render(
+      <AppraisalSection
+        costs={{ estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 }}
+        benefits={{ ...BENEFITS, gdpPerCapita: 10_000 }}
+        fares={null}
+        demand={{
+          ...DEMAND,
+          zones: [
+            { id: "a", lonlat: [0.5, 0.5], people: 1000, benefit: 100 },
+            { id: "b", lonlat: [9.5, 0.5], people: 1000, benefit: 300 },
+          ],
+        }}
+        regions={[{ id: "r", name: "r", ring: ring(0), source: "drawn", values: { gdpPerCapita: 4000 } }]}
+        onZoneMap={onZoneMap}
+        preferences={null}
+        doc={null}
+        draws={20}
+      />,
+    );
+    const m = onZoneMap.mock.calls.at(-1)![0] as ZoneMapInput;
+    expect(m.zones).toHaveLength(2);
+    expect(m.k[1]).toBe(1);
+    expect(m.k[0]).toBeLessThanOrEqual(1);
+    expect(m.k[2]).toBeGreaterThanOrEqual(1);
+    expect(m.days).toBeGreaterThan(0);
+    // Zone a is in a region at 0.4 of the country's GDP per person; zone b is in none.
+    expect(m.bands.b).toBeNull();
+    expect(m.bands.a).not.toBeNull();
+  });
+});
+
+describe("map of where the benefits land in the GIS tab (#315)", () => {
+  it("asks for the appraisal first, then shows the measure's legend and the income bands", async () => {
+    const { ZoneBenefitMap } = await import("../src/features/appraisal/ZoneBenefitMap");
+    const props = { map: null, access: null, timetable: null, preferences: null, doc: null };
+    const { rerender } = render(<ZoneBenefitMap {...props} input={null} />);
+    expect(screen.getByText(/Open the appraisal in the Tables tab/)).toBeTruthy();
+    const ring: [number, number][] = [
+      [0, 0],
+      [1, 0],
+      [1, 1],
+      [0, 1],
+      [0, 0],
+    ];
+    const input: ZoneMapInput = {
+      zones: [{ id: "z1", lonlat: [0.5, 0.5], people: 100, benefit: 10 }],
+      days: 300,
+      k: [0.5, 1, 2],
+      currency: "EUR",
+      bands: { z1: 1 },
+    };
+    rerender(
+      <ZoneBenefitMap
+        {...props}
+        input={input}
+        doc={{ source: "own", zones: [{ id: "z1", name: "Z1", ring, values: {} }] }}
+      />,
+    );
+    expect(screen.getByText("Users' benefit a year, at the demand of the run")).toBeTruthy();
+    expect(screen.getByText("up to €3.0K")).toBeTruthy();
+    fireEvent.click(screen.getByLabelText("Outline each zone's income band"));
+    expect(screen.getByText("Lowest")).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Show"), { target: { value: "jobs" } });
+    expect(screen.getByText(/Run Access to opportunities above/)).toBeTruthy();
   });
 });

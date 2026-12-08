@@ -884,6 +884,30 @@ export const economicsEs = {
   "apr.conf.level.medium": "Media",
   "apr.conf.level.low": "Baja",
   "apr.conf.why": "El {share} se apoya en valores sin comprobar, sobre todo: {inputs}",
+  "zmap.title": "Dónde llegan los beneficios",
+  "zmap.note":
+    "Las zonas de demanda del cálculo de demanda elegido para la demanda de viajeros, tal como lo usa la evaluación. El beneficio de los usuarios cuenta en la zona donde empiezan los viajes (el hogar, para los viajes desde casa); bajo y alto vienen de los sorteos de la evaluación. Las ganancias de acceso son los empleos, escuelas y hospitales adicionales alcanzables en 45 minutos en transporte público.",
+  "zmap.measure": "Mostrar",
+  "zmap.m.benefit": "Beneficio de los usuarios al año",
+  "zmap.m.perResident": "Beneficio de los usuarios por residente al año",
+  "zmap.m.jobs": "Ganancia de empleos alcanzables",
+  "zmap.m.schools": "Ganancia de escuelas alcanzables",
+  "zmap.m.hospitals": "Ganancia de hospitales alcanzables",
+  "zmap.case": "Caso",
+  "zmap.bands": "Marcar el borde con la franja de ingresos de cada zona",
+  "zmap.needAppraisal":
+    "Abra la evaluación en la pestaña Tablas con un cálculo de demanda elegido para los viajeros; este mapa la sigue.",
+  "zmap.needAccess":
+    "Ejecute Acceso a oportunidades arriba para mapear la ganancia de empleos, escuelas y hospitales.",
+  "zmap.noZones":
+    "Las zonas del cálculo de demanda no son las zonas actuales; vuelva a ejecutar el modelo de demanda para mapearlas.",
+  "zmap.legend": "Leyenda",
+  "zmap.legend.loss": "Pérdida",
+  "zmap.legend.none": "Sin cambio",
+  "zmap.legend.upTo": "hasta {value}",
+  "zmap.unit.year": "Beneficio de los usuarios al año, con la demanda del cálculo",
+  "zmap.unit.resident": "Beneficio de los usuarios por residente al año",
+  "zmap.unit.reach": "Más alcanzables en 45 minutos",
   "apr.gains.access.title": "Acceso en 45 minutos en transporte público, por tramo de ingreso",
   "apr.gains.access.note":
     "Alcance medio de los residentes de cada tramo, antes → después del escenario, del acceso a oportunidades en la pestaña SIG.",

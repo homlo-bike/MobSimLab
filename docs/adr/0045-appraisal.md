@@ -233,6 +233,15 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    below which GDP growth is off by default (ITF round table 140); the product owner decided on 2026-12-08 to
    keep it on for every project, so there is no size rule. A back-check of the construction cost against three
    finished UK schemes is in [R3](../research/r3-appraisal-back-check.md).
+   **Where the benefits land (issue #315).** The demand run's users' benefit by home zone (#306) is mapped in
+   the GIS tab, per zone and per resident, with the gain in jobs, schools and hospitals reachable within 45
+   minutes from the access result (#287), and the zone's income band as an optional outline. A weekday is
+   turned into a year with the lines' days a year, weighted by each line's share of the benefit. Low and high
+   scale every zone by the users' benefit's 10th and 90th percentile over its 50th in the appraisal's draws,
+   which the rows now keep (`AppraisalRow.user`). A zone's own share is not drawn, because the run gives one
+   split. The appraisal hands this to the workspace when it runs, so the map follows the demand run and the
+   draws the appraisal used. Zones are matched by id to the zones as drawn now; zones no longer drawn are left
+   out. Classes are fifths of the zones with a gain, with losses and no change shown apart.
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and

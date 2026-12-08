@@ -873,6 +873,30 @@ export const economicsSw = {
   "apr.conf.level.medium": "Wastani",
   "apr.conf.level.low": "Chini",
   "apr.conf.why": "{share} inategemea thamani ambazo hazijakaguliwa, hasa: {inputs}",
+  "zmap.title": "Manufaa yanaenda wapi",
+  "zmap.note":
+    "Kanda za mahitaji za hesabu ya mahitaji iliyochaguliwa kwa idadi ya abiria, kama tathmini inavyoitumia. Manufaa ya watumiaji huhesabiwa katika kanda ambako safari zinaanzia (nyumbani, kwa safari kutoka nyumbani); chini na juu hutoka kwenye sampuli za tathmini. Ongezeko la ufikiaji ni ajira, shule na hospitali za ziada zinazofikiwa ndani ya dakika 45 kwa usafiri wa umma.",
+  "zmap.measure": "Onyesha",
+  "zmap.m.benefit": "Manufaa ya watumiaji kwa mwaka",
+  "zmap.m.perResident": "Manufaa ya watumiaji kwa kila mkazi kwa mwaka",
+  "zmap.m.jobs": "Ongezeko la ajira zinazofikiwa",
+  "zmap.m.schools": "Ongezeko la shule zinazofikiwa",
+  "zmap.m.hospitals": "Ongezeko la hospitali zinazofikiwa",
+  "zmap.case": "Hali",
+  "zmap.bands": "Zungushia mstari kundi la kipato la kila kanda",
+  "zmap.needAppraisal":
+    "Fungua tathmini katika kichupo cha Majedwali ikiwa na hesabu ya mahitaji iliyochaguliwa kwa abiria; ramani hii inaifuata.",
+  "zmap.needAccess":
+    "Endesha Ufikiaji wa fursa hapo juu ili kuonyesha ongezeko la ajira, shule na hospitali kwenye ramani.",
+  "zmap.noZones":
+    "Kanda za hesabu ya mahitaji si kanda za sasa; endesha tena mfano wa mahitaji ili kuziweka kwenye ramani.",
+  "zmap.legend": "Ufunguo",
+  "zmap.legend.loss": "Hasara",
+  "zmap.legend.none": "Hakuna mabadiliko",
+  "zmap.legend.upTo": "hadi {value}",
+  "zmap.unit.year": "Manufaa ya watumiaji kwa mwaka, kwa mahitaji ya hesabu",
+  "zmap.unit.resident": "Manufaa ya watumiaji kwa kila mkazi kwa mwaka",
+  "zmap.unit.reach": "Zaidi zinazofikiwa ndani ya dakika 45",
   "apr.gains.access.title": "Ufikiaji ndani ya dakika 45 kwa usafiri wa umma, kwa kundi la kipato",
   "apr.gains.access.note":
     "Wastani wa ufikiaji wa wakazi wa kila kundi, kabla → baada ya hali, kutoka ufikiaji wa fursa kwenye kichupo cha GIS.",

@@ -1,4 +1,4 @@
-import { Fragment, useContext, useMemo } from "react";
+import { Fragment, useContext, useEffect, useMemo } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -28,6 +28,7 @@ import {
   ACCESS_BY_BAND,
   type AccessBand,
   accessByBand,
+  bandsOf,
   EQUITY_COUNT,
   EQUITY_ELASTICITY,
   whoGains,
@@ -36,6 +37,7 @@ import {
 } from "./equity";
 import type { AccessResult } from "../accessibility/AccessibilityAnalysis";
 import { type Relatable, relatable } from "./units";
+import { type ZoneMapInput, zoneScale } from "./zoneMap";
 import { type Confidence, confidence, CONFIDENCE_OF, type ConfidenceOf } from "./confidence";
 import type { Region } from "../benefits/regions";
 import {
@@ -115,6 +117,8 @@ interface Props {
   regions?: Region[];
   /** The last access-to-opportunities result of the GIS tab (#287), for access by income band. */
   access?: AccessResult | null;
+  /** Told what the GIS tab's map of where the benefits land needs (#315), null when there is nothing to map. */
+  onZoneMap?: (m: ZoneMapInput | null) => void;
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
   doc: AppraisalDoc | null;
@@ -160,6 +164,7 @@ export function AppraisalSection({
   demand,
   regions,
   access = null,
+  onZoneMap,
   preferences,
   onPreferences,
   doc,
@@ -210,6 +215,21 @@ export function AppraisalSection({
         : null,
     [demand?.zones, regions, benefits?.gdpPerCapita, country.quintiles, elasticity],
   );
+  // The map of where the benefits land (#315) follows this appraisal: its demand run, its draws and its bands.
+  const zoneMap = useMemo((): ZoneMapInput | null => {
+    const total = result?.rows.find((r) => r.id === "total");
+    const zs = demand?.zones;
+    if (!total || !zs?.length) return null;
+    const scale = zoneScale(lines, total.user);
+    if (!scale) return null;
+    const of = bandsOf(zoneIncomes(zs, regions ?? [], benefits?.gdpPerCapita), country.quintiles);
+    const bands: Record<string, number | null> = {};
+    zs.forEach((z, i) => {
+      if (z.id) bands[z.id] = of[i] ?? null;
+    });
+    return { zones: zs, ...scale, currency: demand?.appraisal?.currency ?? null, bands };
+  }, [result, demand, lines, regions, benefits?.gdpPerCapita, country.quintiles]);
+  useEffect(() => onZoneMap?.(zoneMap), [onZoneMap, zoneMap]);
   const accessBands = useMemo(
     () =>
       access

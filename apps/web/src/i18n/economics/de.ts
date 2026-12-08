@@ -886,6 +886,30 @@ export const economicsDe = {
   "apr.conf.level.medium": "Mittel",
   "apr.conf.level.low": "Niedrig",
   "apr.conf.why": "{share} beruht auf ungeprüften Werten, vor allem: {inputs}",
+  "zmap.title": "Wo der Nutzen ankommt",
+  "zmap.note":
+    "Die Nachfragezonen des für die Fahrgastzahlen gewählten Nachfragelaufs, wie die Bewertung ihn nutzt. Der Nutzen für die Fahrgäste zählt in der Zone, in der die Wege beginnen (bei Wegen von zu Hause die Wohnung); niedrig und hoch kommen aus den Ziehungen der Bewertung. Erreichbarkeitsgewinne sind die zusätzlichen Arbeitsplätze, Schulen und Krankenhäuser, die mit dem ÖPNV in 45 Minuten erreichbar sind.",
+  "zmap.measure": "Anzeigen",
+  "zmap.m.benefit": "Nutzen für die Fahrgäste pro Jahr",
+  "zmap.m.perResident": "Nutzen für die Fahrgäste je Einwohner und Jahr",
+  "zmap.m.jobs": "Gewinn an erreichbaren Arbeitsplätzen",
+  "zmap.m.schools": "Gewinn an erreichbaren Schulen",
+  "zmap.m.hospitals": "Gewinn an erreichbaren Krankenhäusern",
+  "zmap.case": "Fall",
+  "zmap.bands": "Einkommensgruppe jeder Zone umranden",
+  "zmap.needAppraisal":
+    "Öffnen Sie die Bewertung im Reiter Tabellen mit einem für die Fahrgastzahlen gewählten Nachfragelauf; diese Karte folgt ihr.",
+  "zmap.needAccess":
+    "Führen Sie oben Erreichbarkeit von Zielen aus, um den Gewinn an Arbeitsplätzen, Schulen und Krankenhäusern zu zeigen.",
+  "zmap.noZones":
+    "Die Zonen des Nachfragelaufs sind nicht die aktuellen Zonen; führen Sie das Nachfragemodell erneut aus, um sie zu zeigen.",
+  "zmap.legend": "Legende",
+  "zmap.legend.loss": "Verlust",
+  "zmap.legend.none": "Keine Änderung",
+  "zmap.legend.upTo": "bis {value}",
+  "zmap.unit.year": "Nutzen für die Fahrgäste pro Jahr, bei der Nachfrage des Laufs",
+  "zmap.unit.resident": "Nutzen für die Fahrgäste je Einwohner und Jahr",
+  "zmap.unit.reach": "Mehr in 45 Minuten erreichbar",
   "apr.gains.access.title": "Erreichbarkeit in 45 Minuten mit dem ÖPNV, nach Einkommensgruppe",
   "apr.gains.access.note":
     "Durchschnittliche Erreichbarkeit der Bewohner jeder Gruppe, vorher → nachher, aus „Erreichbarkeit von Zielen“ im GIS-Tab.",

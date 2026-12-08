@@ -74,6 +74,8 @@ export type TablesTabProps = {
   onBenefitEstimate: P<typeof BenefitTables>["onEstimate"];
   usedRidership: P<typeof AppraisalSection>["demand"];
   accessResult: P<typeof AppraisalSection>["access"];
+  /** Told what the GIS tab's map of where the benefits land needs (#315). */
+  onZoneMap?: P<typeof AppraisalSection>["onZoneMap"];
   demandRuns: P<typeof DemandSection>["runs"];
   lineDesigns: P<typeof LineDesign>["designs"];
   setups: P<typeof DemandSection>["streetSetups"];
@@ -128,6 +130,7 @@ export function TablesTab({
   onBenefitEstimate,
   usedRidership,
   accessResult,
+  onZoneMap,
   demandRuns,
   lineDesigns,
   setups,
@@ -350,6 +353,7 @@ export function TablesTab({
                         demand={usedRidership}
                         regions={regions}
                         access={accessResult}
+                        onZoneMap={onZoneMap}
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
                         doc={drawings.doc<AppraisalDoc>("appraisal")}

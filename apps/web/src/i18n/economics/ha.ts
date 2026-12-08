@@ -871,6 +871,30 @@ export const economicsHa = {
   "apr.conf.level.medium": "Matsakaici",
   "apr.conf.level.low": "Ƙasa",
   "apr.conf.why": "{share} ya dogara ne kan ƙimomin da ba a duba ba, musamman: {inputs}",
+  "zmap.title": "Ina fa'idodin ke sauka",
+  "zmap.note":
+    "Yankunan buƙata na lissafin buƙatar da aka zaɓa don yawan fasinjoji, kamar yadda kimantawar ke amfani da shi. Ana ƙirga fa'idar masu amfani a yankin da tafiye-tafiye ke farawa (gida, ga tafiye-tafiye daga gida); ƙasa da babba suna fitowa daga zaɓe-zaɓen kimantawa. Ƙarin samun dama shi ne ƙarin ayyuka, makarantu da asibitocin da ake kaiwa cikin minti 45 ta sufurin jama'a.",
+  "zmap.measure": "Nuna",
+  "zmap.m.benefit": "Fa'idar masu amfani a shekara",
+  "zmap.m.perResident": "Fa'idar masu amfani ga kowane mazauni a shekara",
+  "zmap.m.jobs": "Ƙarin ayyukan da ake kaiwa",
+  "zmap.m.schools": "Ƙarin makarantun da ake kaiwa",
+  "zmap.m.hospitals": "Ƙarin asibitocin da ake kaiwa",
+  "zmap.case": "Yanayi",
+  "zmap.bands": "Zana iyakar rukunin samun kuɗi na kowane yanki",
+  "zmap.needAppraisal":
+    "Buɗe kimantawar a shafin Tebura tare da lissafin buƙatar da aka zaɓa don fasinjoji; wannan taswirar tana bin ta.",
+  "zmap.needAccess":
+    "Gudanar da Samun dama ga damammaki a sama don nuna ƙarin ayyuka, makarantu da asibitoci a taswira.",
+  "zmap.noZones":
+    "Yankunan lissafin buƙata ba yankunan yanzu ba ne; sake gudanar da tsarin buƙata don nuna su a taswira.",
+  "zmap.legend": "Bayani",
+  "zmap.legend.loss": "Asara",
+  "zmap.legend.none": "Babu canji",
+  "zmap.legend.upTo": "har zuwa {value}",
+  "zmap.unit.year": "Fa'idar masu amfani a shekara, a buƙatar lissafin",
+  "zmap.unit.resident": "Fa'idar masu amfani ga kowane mazauni a shekara",
+  "zmap.unit.reach": "Ƙari da ake kaiwa cikin minti 45",
   "apr.gains.access.title": "Isa cikin minti 45 ta sufuri na jama'a, bisa rukunin kuɗin shiga",
   "apr.gains.access.note":
     "Matsakaicin isar mazaunan kowane rukuni, kafin → bayan yanayin, daga isa ga damammaki a shafin GIS.",
