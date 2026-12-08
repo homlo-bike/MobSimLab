@@ -1959,4 +1959,19 @@ export const editorsDe = {
   "acc.upload.noPoints": "Die Datei enthält keine Punkte.",
   "acc.upload.skipped":
     "{count} Features wurden ausgelassen: ohne Position, mehr als 10.000 Punkte oder mehr als 12 Kategorien.",
+  "street.priority": "Ampelvorrang",
+  "street.priority.off": "Aus",
+  "street.priority.always": "Für jedes Fahrzeug",
+  "street.priority.late": "Nur bei Verspätung",
+  "street.priority.actions": "Was die Ampel tun darf",
+  "street.priority.action.extend": "Grün verlängern",
+  "street.priority.action.early": "Früher Grün",
+  "street.priority.action.insert": "Zusätzliche Grünphase",
+  "setup.junction.priority": "Ampelvorrang für Straßenlinien",
+  "setup.junction.priority.lines": "Wie die Linien es festlegen",
+  "setup.junction.priority.own": "Eigene Einstellung",
+  "setup.junction.priority.off": "Hier aus",
+  "setup.junction.priority.detect": "Anmeldeabstand vor der Haltlinie",
+  "setup.junction.priority.note":
+    "Busse und Straßenbahnen von Linien mit Ampelvorrang melden sich bei dieser Ampel in einem festen Abstand vor der Haltlinie an. Leerer Abstand: der Wert aus der Bibliothek.",
 } satisfies EditorMessages;

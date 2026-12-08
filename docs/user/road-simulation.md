@@ -83,6 +83,18 @@ How capacity is worked out:
 
 All six values are in **Project preferences → Parameters** (search for "Junction report"). The report counts the period only; it is also in the Parquet download (`junctions`).
 
+### Signal priority
+
+Turn on **Signal priority** for a street line under _Service_ in the street line tool: the line's buses and trams then get priority at every traffic light on their route. Pick whether **every vehicle** asks for it or **only late ones**: a vehicle is late when it left its last stop more than `road.tsp_late_min` (2 min) after its timetable. In the GIS tab a junction can follow the lines, have its own setting, or be off (see [Signal priority at a junction](gis-streets.md#signal-priority-at-a-junction)).
+
+A vehicle calls the lights when it is `road.tsp_detect_m` (100 m) before the stop line, or the junction's own distance. The lights then do the first that fits, of the actions allowed:
+
+- **Hold the green:** the light is green for the vehicle; it stays green until the vehicle has gone through, at most `road.tsp_max_extension_s` (15 s) more per green.
+- **Green sooner:** the light is red and the vehicle's green comes next; the current phase ends early, after at least `road.tsp_min_green_s` (7 s) of green, once per phase.
+- **Extra green phase:** the vehicle's green is not next; after `road.tsp_min_green_s`, the lights go yellow (`road.tsp_yellow_s`, 3 s), give the vehicle's movement `road.tsp_insert_green_s` (8 s) of green, go yellow again and resume the phase that was cut short with the time it had left. At most once per cycle.
+
+All six values are in **Project preferences → Parameters** (search for "signal priority"). A run with a line that has priority also runs once more without any priority, with the same traffic, so it takes about twice as long. **Signal priority** in the results then shows each line's circuit, time saved per circuit, time lost at lights and departures on time, without → with priority; and each light that gave priority: how often it was called, how often it held the green (and for how many seconds in all), brought it sooner or inserted a phase, and the delay per car on each approach without → with priority, with the extra delay. In a run of both peaks each peak has its own.
+
 ### Both peaks in one run
 
 Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
@@ -138,6 +150,8 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 | `hotspots`     | place where time was lost (GeoParquet) | `kind` (`signal`, `street`, `junction`), `street`, `lost_s`, `lines`, `geometry`                                                                              |
 | `car_emissions` | the whole network (no street name), then each listed street | `street`, `emission_class`, `car_km`, `fuel_kg`, `co2_kg`, `nox_g`, `pm10_g` |
 | `conflicts` | place with conflicts (GeoParquet), only when they were counted | `kind` (`junction`, `street`), `street`, `conflicts`, `rear_end`, `merging`, `crossing`, `other`, `lines`, `geometry` |
+| `priority_lines` | line with signal priority, only when a line has it | `line_index`, `line`, `priority_for` (`every_vehicle`, `late_vehicles`), `run_cycle_s`, `lost_signals_s`, `punctuality`, `mean_delay_s`, `trips_run`, each also with `without_` before it |
+| `priority_junctions` | approach of a light that gave priority (GeoParquet) | `junction_id`, `junction`, `calls`, `green_extended`, `green_extended_s`, `early_green`, `phases_inserted`, `junction_delay_s`, `without_junction_delay_s`, `approach`, `approach_from_deg`, `delay_s`, `without_delay_s`, `geometry` |
 | `junctions` | lane group of a junction approach (GeoParquet) | `peak_from_s`, `peak_to_s`, `junction_id`, `junction`, `control` (`signal`, `give_way`, `stop`, `allway_stop`, `roundabout`), `junction_los`, `junction_delay_s`, `approach`, `approach_from_deg`, `turns` (`L`, `T`, `R`), `bus_lane`, `lanes`, `volume_pcph`, `capacity_pcph`, `vc`, `delay_s`, `queue_p95_m`, `los`, `geometry` |
 
 A run of both peaks has the junctions of both peaks in `junctions` (by `peak_from_s`), and the evening peak's other tables with `_peak2` after their name (`lines_peak2`, `events_peak2`, …).
@@ -150,4 +164,5 @@ A table with no rows is left out. Trajectories have one row per vehicle and repl
 - Background traffic follows the peak values per street, not origin–destination demand or traffic counts.
 - There is no live view while a run goes; the replay comes when it is done.
 - The junction report takes the HCM's base values for cars: it does not adjust capacity for lane width, slopes, parking, people crossing or heavy vehicles other than the line vehicles, and permitted turns at traffic lights (that give way to oncoming traffic in their green) get the green share without the wait for gaps.
+- Signal priority works with the lights' fixed plans as the run builds them; it does not model a light that adapts to traffic, and a vehicle calls on reaching the call distance, without a check-out detector after the stop line.
 - The run time target of NFR-PERF-04 has not been measured on a city-sized network yet.
