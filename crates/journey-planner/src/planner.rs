@@ -17,7 +17,7 @@ use std::collections::HashMap;
 use engine_msg::{msg, Msg};
 use serde::{Deserialize, Serialize};
 
-use crate::journey::{Journey, Leg, Place, WaitKind, WalkKind};
+use crate::journey::{Journey, Leg, ParkMode, Place, WaitKind, WalkKind};
 use crate::settings::Settings;
 use crate::timetable::{Route as RouteInfo, Timetable, Trip};
 
@@ -58,6 +58,20 @@ pub struct RoutedWalk {
     pub duration_s: u32,
 }
 
+/// A trip by car or bike from A to a station with parking (park and ride, bike and ride), routed along the
+/// streets. It is offered whatever the distance, besides the walks to the stops near A.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct RoutedPark {
+    pub stop_id: String,
+    pub mode: ParkMode,
+    /// Metres along the streets.
+    pub distance_m: f64,
+    /// Seconds driving or cycling, then parking and walking to the platform (`park_s` included).
+    pub duration_s: u32,
+    /// Seconds of `duration_s` spent parking and walking to the platform.
+    pub park_s: u32,
+}
+
 /// One walk at a change routed along the streets, from one stop to another.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RoutedTransfer {
@@ -86,6 +100,8 @@ pub struct RoutedWalks {
     /// Walks at a change between two stops. A walk the timetable fixes (a GTFS transfer with a minimum
     /// time) keeps that time; one between stops of a station adds the level change.
     pub transfers: Vec<RoutedTransfer>,
+    /// By car or bike from A to stations with parking.
+    pub park: Vec<RoutedPark>,
 }
 
 /// [`RoutedWalks`] by stop index: `(seconds, metres)`.
@@ -96,6 +112,8 @@ struct Routed {
     direct: Option<(u32, f64)>,
     /// By `(from, to)` stop index.
     transfers: HashMap<(usize, usize), (u32, f64)>,
+    /// By stop index: `(seconds, metres, parking seconds, mode)`.
+    park: Vec<Option<(u32, f64, u32, ParkMode)>>,
 }
 
 /// The same question asked every `step_s` from `start_s` to `end_s` (inclusive).
@@ -163,6 +181,9 @@ struct StopData {
     z: Option<f64>,
     change_s: u32,
     change_guaranteed: bool,
+    /// A journey may start, end, board or alight here: always, or with step-free journeys only at stops
+    /// whose `wheelchair_boarding` is 1.
+    usable: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -208,8 +229,20 @@ enum VLabel {
 #[derive(Debug, Clone, Copy)]
 enum FLabel {
     None,
-    Access { dur: u32, walk_m: f64 },
-    Walk { from: usize, foot: usize },
+    Access {
+        dur: u32,
+        walk_m: f64,
+    },
+    Park {
+        dur: u32,
+        m: f64,
+        park_s: u32,
+        mode: ParkMode,
+    },
+    Walk {
+        from: usize,
+        foot: usize,
+    },
 }
 
 /// The climb from height `a` to height `b`, when both are known.
@@ -452,6 +485,7 @@ impl Planner {
                 z: s.elevation_m.filter(|z| z.is_finite()),
                 change_s: settings.min_change_s,
                 change_guaranteed: false,
+                usable: !settings.step_free || s.wheelchair_boarding == Some(1),
             });
         }
         let mut lines = tt.routes.clone();
@@ -524,13 +558,22 @@ impl Planner {
             if ti < own_trips {
                 n_trips += 1;
             }
+            let usable: Vec<bool> = seq.iter().map(|&p| stops[p].usable).collect();
             by_seq.entry(seq).or_default().push(TripData {
                 trip_id: t.trip_id.clone(),
                 route,
                 arr,
                 dep,
-                board: st.iter().map(|s| s.pickup_type != 1).collect(),
-                alight: st.iter().map(|s| s.drop_off_type != 1).collect(),
+                board: st
+                    .iter()
+                    .zip(&usable)
+                    .map(|(s, &u)| s.pickup_type != 1 && u)
+                    .collect(),
+                alight: st
+                    .iter()
+                    .zip(&usable)
+                    .map(|(s, &u)| s.drop_off_type != 1 && u)
+                    .collect(),
             });
         }
 
@@ -776,8 +819,22 @@ impl Planner {
                 }
             }
         }
+        let mut park = vec![None; self.stops.len()];
+        for r in &w.park {
+            if let Some(&i) = index.get(r.stop_id.as_str()) {
+                if r.distance_m.is_finite() && r.distance_m >= 0.0 {
+                    park[i] = Some((
+                        r.duration_s,
+                        r.distance_m,
+                        r.park_s.min(r.duration_s),
+                        r.mode,
+                    ));
+                }
+            }
+        }
         Routed {
             transfers,
+            park,
             access: by_stop(&w.access),
             egress: by_stop(&w.egress),
             direct: w
@@ -1001,7 +1058,7 @@ impl Planner {
             .enumerate()
             .map(|(i, s)| {
                 let d = self.dist((s.x, s.y), dxy);
-                (d <= self.settings.max_access_m).then(|| {
+                (s.usable && d <= self.settings.max_access_m).then(|| {
                     routed.and_then(|r| r.egress[i]).unwrap_or((
                         self.settings.walk_s_rise(d, rise(s.z, b.z)),
                         self.settings.walk_m(d),
@@ -1018,6 +1075,9 @@ impl Planner {
         let mut best_f = vec![INF; n];
         let mut marked = vec![false; n];
         for (i, s) in self.stops.iter().enumerate() {
+            if !s.usable {
+                continue;
+            }
             let d = self.dist((s.x, s.y), oxy);
             if d <= self.settings.max_access_m {
                 let (dur, walk_m) = routed.and_then(|r| r.access[i]).unwrap_or((
@@ -1028,6 +1088,20 @@ impl Planner {
                 best_f[i] = t0 + dur;
                 lab_f[0][i] = FLabel::Access { dur, walk_m };
                 marked[i] = true;
+            }
+            // By car or bike to a station with parking, when that is sooner than walking.
+            if let Some((dur, m, park_s, mode)) = routed.and_then(|r| r.park[i]) {
+                if t0.saturating_add(dur) < tau_f[0][i] {
+                    tau_f[0][i] = t0 + dur;
+                    best_f[i] = t0 + dur;
+                    lab_f[0][i] = FLabel::Park {
+                        dur,
+                        m,
+                        park_s,
+                        mode,
+                    };
+                    marked[i] = true;
+                }
             }
         }
         for k in 1..=k_max {
@@ -1158,7 +1232,7 @@ impl Planner {
         let mut marked = vec![false; n];
         for (i, s) in self.stops.iter().enumerate() {
             let d = self.dist((s.x, s.y), oxy);
-            if d <= self.settings.max_access_m {
+            if s.usable && d <= self.settings.max_access_m {
                 let a = t0 + self.settings.walk_s(d);
                 prev_f[i] = a;
                 best_f[i] = a;
@@ -1281,6 +1355,23 @@ impl Planner {
                         });
                         break;
                     }
+                    FLabel::Park {
+                        dur,
+                        m,
+                        park_s,
+                        mode,
+                    } => {
+                        legs.push(Leg::ParkRide {
+                            mode,
+                            from: origin.clone(),
+                            to: self.stops[p].place.clone(),
+                            start_s: 0,
+                            end_s: dur,
+                            distance_m: m,
+                            park_s,
+                        });
+                        break;
+                    }
                     FLabel::Walk { from, foot } => {
                         let f = self.footpaths[from][foot];
                         let (dur, walk_m) = self.foot_walk(from, &f, routed);
@@ -1373,7 +1464,8 @@ impl Planner {
                 start_s,
                 end_s,
                 ..
-            } = &mut l
+            }
+            | Leg::ParkRide { start_s, end_s, .. } = &mut l
             {
                 let d = *end_s - *start_s;
                 *start_s = clock;

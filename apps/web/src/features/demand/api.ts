@@ -58,6 +58,8 @@ export interface DemandResult {
     attractions: Record<Purpose, number>;
     origins: Record<Mode, number>;
     destinations: Record<Mode, number>;
+    /** Users' benefit of the weekday by the zone where the trips are produced (#306); missing in older runs. */
+    user_benefit?: number;
   }[];
   desire_lines: ({ from: string; to: string } & Record<Mode, number>)[];
   /**
@@ -125,6 +127,12 @@ export interface DemandAppraisal {
   transit_person_km?: number;
   transit_hours?: number;
   value_of_time_per_hour?: number;
+  /**
+   * Minutes a weekday walked to, between and from the stops: by every public transport trip, and by the trips
+   * that would go by car without it (#305); absent for runs made before the health benefit.
+   */
+  transit_walk_minutes?: number;
+  car_switch_walk_minutes?: number;
 }
 
 /** How a run fits the observed data, the rounds it took and the values it fitted. */

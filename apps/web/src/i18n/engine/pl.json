@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "Przystanek pętli nie leży na drodze, z której można korzystać.",
   "street.error.no_bus_roads": "Brak w tym obszarze dróg, z których mogą korzystać autobusy.",
   "street.error.no_cycle_paths": "Brak w tym obszarze ulic lub dróg dostępnych dla rowerów.",
+  "street.error.no_drive_roads": "Na tym obszarze nie ma dróg dostępnych dla samochodów.",
   "street.error.no_point": "Brak punktu o identyfikatorze {id}",
   "street.error.no_walk_network": "Dla tego obszaru nie wczytano jeszcze sieci pieszej.",
   "street.error.no_walk_paths": "Brak w tym obszarze ulic lub dróg dostępnych dla pieszych.",

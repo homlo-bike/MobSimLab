@@ -180,6 +180,9 @@
     "journey.min_change_s": "経路検索：同じ停留所での最短乗換え時間",
     "journey.level_change_s": "経路検索：駅でホームを移るための追加時間（階段、エレベーター）",
     "journey.same_name_station_m": "この直線距離内の同名の停留所は 1 つの駅とする",
+    "journey.park_ride.max_m": "経路検索：パークアンドライド駅まで道路を走る最長距離",
+    "journey.park_ride.car_speed_kmh": "経路検索：パークアンドライド駅までの平均走行速度（交差点を含む）",
+    "journey.park_ride.parking_min": "経路検索：パークアンドライド駅で駐車してホームまで歩く時間（分）",
     "analysis.walk_rule_minutes": "徒歩基準：最寄りの停留所・駅までの最長徒歩、分（主要なカバー率指標）",
     "analysis.frequent_headway_min": "高頻度サービス：停留所を高頻度のみのカバー率に数える最長運転間隔",
     "walk.crossing_delay_s": "信号付き横断歩道での平均待ち時間",
@@ -702,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "全方向一時停止の交差点でのバスの予想待ち時間",
     "street.junction_wait_zebra_s": "歩行者優先の横断歩道の手前で減速してバスが失う時間",
     "street.zebra_person_hold_s": "横断歩道上の1人がバスを止める時間",
-    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合"
+    "street.mixed_traffic_signal_share": "幹線道路の交通による遅れのうち信号待ちの割合",
+    "appraisal.health.count": "公共交通への歩行による健康便益：1 計上、0 計上しない",
+    "appraisal.health.rr_walk": "週 168 分の歩行における全死因死亡の相対リスク（HEAT）",
+    "appraisal.health.rr_cap": "歩行がもたらしうる最小の相対リスク（健康便益の上限）",
+    "appraisal.health.mortality": "事業前の歩行者 1 人あたり年間死亡数（全死因・全年齢、子どもと 80 歳超は 0）",
+    "appraisal.health.trips_per_walker": "歩行者 1 人あたり 1 日のトリップ数（往復で 2）",
+    "appraisal.health.vsl": "EU における統計的生命価値（健康便益用）",
+    "appraisal.fuel_tax.duty": "車のトリップが転換したときに政府が失う 1 リットルあたりの燃料税（0：計上しない）",
+    "appraisal.fuel_tax.litres_per_km": "乗用車が 1 km に使う燃料（失われる燃料税用）",
+    "appraisal.equity.count": "利用者便益の公平性ウェイト：1 はウェイトなしの結果と並べて表示、0 は含めない",
+    "appraisal.equity.elasticity": "公平性ウェイトにおける所得の限界効用の弾力性"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
@@ -787,6 +800,12 @@
     "boardings per route-km a day": "1日の路線km当たり乗車数",
     "boardings per vehicle a day": "1日の運行車両当たり乗車数",
     "trips/bus-hour": "移動/バス時間",
-    "people/h": "人/時"
+    "people/h": "人/時",
+    "relative risk": "相対リスク",
+    "deaths per person a year": "1 人あたり年間死亡数",
+    "trips a day": "1 日あたりトリップ",
+    "US$ (2023, PPP)": "米ドル（2023、PPP）",
+    "US$ per litre (2023, PPP)": "米ドル/リットル（2023、PPP）",
+    "litres per car-km": "リットル/乗用車 km"
   }
 }

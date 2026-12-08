@@ -180,6 +180,9 @@
     "journey.min_change_s": "Onye na-ahazi njem: oge mgbanwe kacha nta n'otu ebe nkwụsị",
     "journey.level_change_s": "Onye na-ahazi njem: oge agbakwunyere iji gbanwee ikpo okwu n'ebe nkwụsị (steepụ, igwe mbuli elu)",
     "journey.same_name_station_m": "Ebe nkwụsị nwere otu aha n'ime anya ahịrị kwụ ọtọ a bụ otu ọdụ",
+    "journey.park_ride.max_m": "Onye nhazi njem: ịnya ụgbọ ala kacha ogologo n'okporo ụzọ ruo ọdụ dọba ụgbọ ka ị banye",
+    "journey.park_ride.car_speed_kmh": "Onye nhazi njem: ọsọ nkezi ịnya ụgbọ ala ruo ọdụ dọba ụgbọ ka ị banye, gụnyere nkwụsị n'ụzọ nzukọ",
+    "journey.park_ride.parking_min": "Onye nhazi njem: nkeji iji dọba ụgbọ ala ma jee ije ruo n'ikpo okwu n'ọdụ dọba ụgbọ ka ị banye",
     "analysis.walk_rule_minutes": "Iwu ije: ije ụkwụ kacha ogologo gaa ebe nkwụsị kacha nso, na nkeji (isi ihe nha mkpuchi)",
     "analysis.frequent_headway_min": "Ọrụ ugboro ugboro: oghere oge kacha ogologo ka ebe nkwụsị gụọ na mkpuchi ugboro ugboro naanị",
     "walk.crossing_delay_s": "Nkezi nchere n'ebe ngafe ndị ije nwere ọkụ",
@@ -702,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "Nchere a tụrụ anya nke bọs n'nkwụsị ebe a na-akwụsị n'akụkụ niile",
     "street.junction_wait_zebra_s": "Oge bọs na-efunahụ mgbe ọ na-ebelata ọsọ n'ihu ebe ngafe zebra ebe ndị na-eji ụkwụ na-ebu ụzọ",
     "street.zebra_person_hold_s": "Ogologo oge otu onye nọ n'ebe ngafe zebra na-ejide bọs",
-    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ"
+    "street.mixed_traffic_signal_share": "Akụkụ nke igbu oge n'okporo ụzọ isi nke bụ nchere n'ọkụ",
+    "appraisal.health.count": "Uru ahụike nke ịga ije gaa njem ọha: 1 agụrụ, 0 agụghị",
+    "appraisal.health.rr_walk": "Ihe egwu metụtara ịnwụ n'ihi ihe ọ bụla na nkeji 168 nke ịga ije kwa izu (HEAT)",
+    "appraisal.health.rr_cap": "Ihe egwu metụtara kacha ala ịga ije nwere ike iweta (oke uru ahụike)",
+    "appraisal.health.mortality": "Ọnwụ kwa afọ maka onye ọ bụla na-aga ije tupu ọrụ (ihe niile kpatara ya, afọ niile; ụmụaka na ndị gafere 80 bụ 0)",
+    "appraisal.health.trips_per_walker": "Njem kwa ụbọchị maka onye ọ bụla na-aga ije (abụọ maka ịga na ịlọta)",
+    "appraisal.health.vsl": "Uru ndụ mgbakọ na EU, maka uru ahụike",
+    "appraisal.fuel_tax.duty": "Ụtụ mmanụ kwa lita gọọmentị na-efu mgbe njem ụgbọala gbanwere (0: agụghị)",
+    "appraisal.fuel_tax.litres_per_km": "Mmanụ ụgbọala na-ere kwa kilomita, maka ụtụ furu efu",
+    "appraisal.equity.count": "Ibu nha anya n'uru ndị ọrụ: 1 egosiri n'akụkụ nsonaazụ na-enweghị ibu, 0 agụghị ya",
+    "appraisal.equity.elasticity": "Mgbanwe nke uru mgbakwunye nke ego mbata n'ibu nha anya"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",
@@ -787,6 +800,12 @@
     "boardings per route-km a day": "ịrịgo n'otu km ahịrị n'ụbọchị",
     "boardings per vehicle a day": "ịrịgo n'otu ụgbọ na-arụ ọrụ n'ụbọchị",
     "trips/bus-hour": "njem/elekere-ụgbọ",
-    "people/h": "mmadụ/awa"
+    "people/h": "mmadụ/awa",
+    "relative risk": "ihe egwu metụtara",
+    "deaths per person a year": "ọnwụ kwa mmadụ kwa afọ",
+    "trips a day": "njem kwa ụbọchị",
+    "US$ (2023, PPP)": "US$ (2023, PPP)",
+    "US$ per litre (2023, PPP)": "US$ kwa lita (2023, PPP)",
+    "litres per car-km": "lita kwa kilomita ụgbọala"
   }
 }

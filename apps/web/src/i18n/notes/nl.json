@@ -345,7 +345,12 @@
     "7cec7f07": "bouwkosten: aankoop van grond en vastgoed",
     "812b3bb1": "Resultaten: verplaatsingen die het ov slecht bedient",
     "cdd1449a": "lijnvoorstellen",
-    "292f4b43": "wegsimulatie: zebrapaden met voorrang"
+    "292f4b43": "wegsimulatie: zebrapaden met voorrang",
+    "d44bd526": "reisplanner: P+R",
+    "352f88c9": "reisplanner: fiets en ov",
+    "645d7843": "beoordeling: gezondheidsbaat",
+    "02807b7f": "beoordeling: gederfde brandstofaccijns",
+    "26f0b2fe": "beoordeling: wie wint er"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1247,6 +1252,19 @@
     "3dfd82c4": "Deurstromen van een BRT-voertuig, geteld uit gangbare indelingen, niet uit een brontabel: een geleede BRT-bus van 18 m met vier of vijf dubbele deuren heeft er 8 tot 10 (ongeveer 45 tot 55 per 100 m).",
     "a3f17a59": "Deurstromen van een streekbus, geteld uit gangbare indelingen, niet uit een brontabel: een of twee enkele deuren op een touringcar van 12 m geven 1 of 2 (ongeveer 8 tot 17 per 100 m).",
     "186a5c8f": "TCQSM hoofdstuk 6: instappen in een bus met vooraf betaald vervoerbewijs duurt ongeveer 2,25–2,75 s per reiziger per deurstroom. De wegsimulatie gebruikt dit voor straatlijnen waar buiten het voertuig wordt betaald.",
-    "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald."
+    "47d931eb": "TCQSM hoofdstuk 6: instappen via de voordeur terwijl men de chauffeur betaalt of een kaartje valideert duurt ongeveer 3–4,5 s per reiziger, afhankelijk van de betaalwijze. De wegsimulatie gebruikt dit voor straatlijnen waar in het voertuig wordt betaald.",
+    "6be53286": "Eén snelheid op elke straat die open is voor auto’s, kruispunten en verkeer inbegrepen: ongeveer 20 km/h in een druk stadscentrum, 30 km/h op stadsstraten, 45 km/h op hoofdwegen de stad uit.",
+    "b17a559e": "Een plek zoeken, parkeren en naar het perron lopen: een paar minuten bij een kleine parkeerplaats naast het station, tien of meer bij een grote.",
+    "97771411": "De meeste P+R-gebruikers rijden een paar kilometer tot ongeveer 10 km naar het station; weinigen rijden verder als een dichterbij station parkeerplaatsen heeft.",
+    "0a61b81b": "Reizigers die vroeger autoreden lopen naar en van hun haltes; regelmatig lopen verlaagt het risico om vroegtijdig te overlijden. TAG-eenheid A4.1 (paragraaf 3) en de WHO-HEAT-methode tellen dit als baat van vervoersprojecten. Uw keuze — vast in de Monte-Carlo-berekening.",
+    "708c1f24": "HEAT neemt het loopresultaat van de meta-analyse van Kelly e.a. (2014) over: 168 minuten lopen per week verlaagt het risico om aan een willekeurige oorzaak te overlijden met 11 % (relatief risico 0,89, 95 %-betrouwbaarheidsinterval 0,83 tot 0,96), en de daling groeit evenredig met de minuten. TAG A4.1 (3.2.11) gebruikt dezelfde studie. De cijfers zijn zoals ze vaak worden aangehaald; het artikel kon niet worden gelezen.",
+    "ddd643fd": "TAG A4.1 (3.2.11) begrenst de baat van lopen op een relatief risico van 0,70, naar HEAT, zodat een lange wandeling niet meer telt dan het bewijs ondersteunt. Toegepast op de gemiddelde loper.",
+    "2c00f19c": "Tabel 3.4 van TAG A4.1 geeft de sterftecijfers van Engeland naar leeftijd en geslacht (GBD 2015) en tabel 3.1 wie de looptrips maakt. De cijfers van 20 tot 80 jaar gewogen met die trips, en de trips van mensen onder 20 en boven 80 zonder baat (HEAT telt lopen voor volwassenen van 20 tot 74), geeft 0,0033 sterfgevallen per jaar per loper. De beoordeling schaalt dit met de sterfte onder volwassenen in het land (Wereldbank, kans om tussen 15 en 60 te overlijden) ten opzichte van het Verenigd Koninkrijk. Laag en hoog: jongere of oudere reizigers.",
+    "78762836": "TAG A4.1 (3.2.7) neemt aan dat 90 % van de looptrips deel is van een heen-en-terugreis, dus 100 trips worden gemaakt door 45 + 10 = 55 mensen, 1,82 trips elk. Minder trips per persoon verdelen hetzelfde lopen over meer mensen, elk verder van het plafond.",
+    "ea59db24": "Het Handboek externe kosten van vervoer (2019, bijlage A) gebruikt de OESO-waarde (2012) voor de EU27: 3,6 miljoen US$ in prijzen van 2005, bandbreedte 1,8 tot 5,4 miljoen, die ook HEAT gebruikt. Naar 2023 gebracht met de bbp-deflator van de VS (116,1 ÷ 77,4). De beoordeling draagt hem over naar het land van het project met de inkomenselasticiteit van de ongevalskosten; een eigen waarde vervangt beide.",
+    "fb0130d6": "Geen open bron geeft de brandstofaccijns van elk land, dus is die 0 totdat u de accijns van uw land per liter invult. Het is een overdracht, geen verlies voor de samenleving: de ENCW verandert niet, en het telt als kost voor de overheidsbegroting in de verhouding van de baten tot de nettokosten voor de overheid.",
+    "3b9e5ce2": "Een gemiddelde auto stoot 0,167 kg CO2e per km uit bij de uitlaat (DESNZ 2024) en een liter benzine of diesel ongeveer 2,1 tot 2,5 kg, dus ongeveer 0,07 liter per km. Oudere auto's en drukke straten verbruiken meer.",
+    "eede947a": "Een bedrag is meer waard voor een armer huishouden. Het Green Book staat toe voordelen te wegen naar het inkomen van wie ze krijgt, en vraagt de gewogen resultaten naast de ongewogen te tonen, nooit in hun plaats. Standaard uit; uw keuze — vast in de Monte-Carloberekening.",
+    "86649419": "Het Green Book (2026) weegt het voordeel van een groep met (mediaan inkomen van het land ÷ dat van de groep) tot de macht 1,25. De herziening van de discontovoet beveelt 1,25 aan: deskundigen zitten rond 1 en het Britse empirische bewijs rond 1,5, wat de lage en hoge waarde geeft."
   }
 }

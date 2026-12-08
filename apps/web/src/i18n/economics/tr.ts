@@ -802,6 +802,71 @@ export const economicsTr = {
   "apr.bd.carbonCar": "İklim: tasarruf edilen taşıt-km'nin sera gazları",
   "apr.bd.carbonService": "İklim: yeni hizmetin elektrik ve yakıt emisyonları",
   "apr.bd.carbonBuild": "İklim: hattın inşaatından kaynaklanan emisyonlar",
+  "apr.item.health": "Yürümenin sağlık faydası",
+  "apr.bd.health": "Sağlık: eskiden araba kullanan yolcular duraklara yürüyerek gidip geliyor (DSÖ HEAT)",
+  "apr.bd.healthOff": "Yürümenin sağlık faydası: sayılmıyor (proje tercihleri)",
+  "apr.col.health": "Sağlık",
+  "apr.bd.fuelTax": "Tasarruf edilen otomobil-km'den kaybedilen akaryakıt vergisi",
+  "apr.bd.fuelTaxNote":
+    "Bir transfer, ENBD'de yok: devletin net maliyetine oranda kamu bütçesi için bir maliyet. Akaryakıt vergisini girene kadar 0.",
+  "apr.note.noWalk":
+    "Bu talep çalıştırması, değerlendirme duraklara yürümeyi saymadan önce yapıldı, bu yüzden sağlık faydası boş. Saymak için talep modelini yeniden çalıştırın.",
+  "apr.group.health": "Yürümenin sağlık faydası ve kaybedilen akaryakıt vergisi",
+  "apr.choice.health.0": "Sayılmıyor",
+  "apr.choice.health.1": "Sayılıyor",
+  "apr.gains.title": "Kim kazanıyor",
+  "apr.gains.note":
+    "Talep hesabındaki kullanıcı faydası, yolculukların başladığı bölgenin gelirine göre (evden yapılan yolculuklarda ev). Bir bölgenin geliri, CBS sekmesinde girilen çevresindeki alanın kişi başına GSYH'sinin ülkeninkine oranıdır: anketlerden hane geliri değil, herkesin üretiminin ortalaması.",
+  "apr.gains.national":
+    "Gruplar ülkenin gelir beşte birlikleridir (Dünya Bankası): her bölge, ortalama geliri kendisininkine en yakın olan beşte birliğe girer.",
+  "apr.gains.area":
+    "Ülkenin gelir beşte birlikleri bilinmiyor, bu yüzden gruplar proje alanındaki nüfusun beşte birlikleridir, en düşük gelirden başlayarak.",
+  "apr.gains.none":
+    "Hiçbir bölge kişi başına GSYH'si olan bir alanda değil. Kullanıcı faydasını gelire göre bölmek için CBS sekmesinde alanlara kişi başına GSYH girin.",
+  "apr.gains.noZones":
+    "Bu talep hesabı kullanıcı faydasını bölgelere göre bölmüyor. Kimin kazandığını görmek için talep modelini yeniden çalıştırın.",
+  "apr.gains.lowestTwo":
+    "Kullanıcı faydasının {share} kadarı, insanların {people} kadarının yaşadığı en düşük iki gelir grubuna gidiyor.",
+  "apr.gains.col.band": "Gelir grubu",
+  "apr.gains.col.income": "Kişi başına GSYH'nin ülkeninkine oranı",
+  "apr.gains.col.people": "İnsanların payı",
+  "apr.gains.col.benefit": "İş günü başına kullanıcı faydası",
+  "apr.gains.col.benefitShare": "Faydadaki pay",
+  "apr.gains.col.score": "Fayda payı ÷ insan payı",
+  "apr.gains.col.grade": "TAG notu",
+  "apr.gains.col.weight": "Hakkaniyet ağırlığı",
+  "apr.gains.unknown": "Gelir girilmemiş",
+  "apr.gains.band.1": "En düşük",
+  "apr.gains.band.2": "İkinci",
+  "apr.gains.band.3": "Orta",
+  "apr.gains.band.4": "Dördüncü",
+  "apr.gains.band.5": "En yüksek",
+  "apr.gains.grade.3": "Büyük olumlu",
+  "apr.gains.grade.2": "Orta olumlu",
+  "apr.gains.grade.1": "Hafif olumlu",
+  "apr.gains.grade.0": "Nötr",
+  "apr.gains.grade.-1": "Hafif olumsuz",
+  "apr.gains.grade.-2": "Orta olumsuz",
+  "apr.gains.grade.-3": "Büyük olumsuz",
+  "apr.gains.gradeNote":
+    "TAG A4.2 notu: bir grubun faydadaki payı ile nüfustaki payının karşılaştırması; 5 puana kadar fark denk sayılır.",
+  "apr.gains.weighted":
+    "Hakkaniyet ağırlıklarıyla (Green Book, esneklik {e}): ENBD {weighted}, ağırlıksız {enpv} yanında. Ağırlıklar kullanıcı faydasını {factor} ile çarpar; geliri olmayan bölgeler 1 ağırlığını korur.",
+  "apr.group.equity": "Kim kazanıyor",
+  "apr.choice.equity.0": "Dahil değil",
+  "apr.choice.equity.1": "Sonuçların yanında gösterilir",
+  "apr.gains.access.title": "Toplu taşımayla 45 dakikada erişim, gelir grubuna göre",
+  "apr.gains.access.note":
+    "Her grubun sakinlerinin ortalama erişimi, senaryodan önce → sonra, CBS sekmesindeki fırsatlara erişimden.",
+  "apr.gains.access.none":
+    "Her grubun erişebildiği işleri, okulları ve hastaneleri eklemek için CBS sekmesinde Talep bölgeleri altında “{tool}” çalıştırın.",
+  "apr.gains.access.jobs": "İşler",
+  "apr.gains.access.schools": "Okullar",
+  "apr.gains.access.hospitals": "Hastaneler",
+  "apr.gains.access.gaining": "Daha çok işe erişen sakinler",
+  "apr.perLitreUnit": "litre başına {currency}",
+  "apr.healthOff": "kullanılmıyor: sağlık faydası sayılmıyor",
+  "apr.mortalityFactor": "× {factor}, ülkenin yetişkin ölümlülüğü Birleşik Krallık'ınkine göre",
   "apr.col.carbon": "İklim, net",
   "apr.carbon.tonnes":
     "Dönem boyunca sera gazları: net {net} t CO2e tasarruf ({car} t tasarruf edilen taşıt-km'den, eksi yeni hizmetin saldığı {service} t ve inşaatın {build} t); işletmenin ilk yılında yılda net {year} t.",

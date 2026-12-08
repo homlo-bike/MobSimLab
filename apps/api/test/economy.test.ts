@@ -64,6 +64,9 @@ function fakeWorldBank(fail: Set<number> = new Set()) {
     else if (u.includes("country/KEN/indicator/NE.CON.PRVT.PP.KD")) body = series([["2023", 2e11]], "KEN");
     else if (u.includes("country/KEN/indicator/SP.POP.TOTL")) body = series([["2023", 5e7]], "KEN");
     else if (u.includes("country/KEN/indicator/SI.DST.")) body = series([["2021", 20]], "KEN");
+    else if (u.includes("country/KEN/indicator/SP.DYN.AMRT.MA")) body = series([["2022", 300]], "KEN");
+    else if (u.includes("country/KEN/indicator/SP.DYN.AMRT.FE")) body = series([["2023", 200]], "KEN");
+    else if (u.includes("country/GBR/indicator/SP.DYN.AMRT.")) body = series([["2022", 70]], "GBR");
     else
       body = [
         {
@@ -242,10 +245,19 @@ describe("economy routes", () => {
       roadDeathsEu: { year: 2021, value: 5 },
       consumptionPpp: { year: 2023, value: 4000 },
       quintiles: { year: 2021, shares: [20, 20, 20, 20, 20] },
+      // Men and women averaged, the older year; the United Kingdom's for the library's death rates (#305).
+      adultMortality: { year: 2022, value: 250 },
+      adultMortalityUk: { year: 2022, value: 70 },
       grid: { year: 2024, kgPerKwh: 0.07525 },
     });
     const de2 = await http().get("/api/economy/appraisal?code=DEU").expect(200);
-    expect(de2.body).toMatchObject({ gdpPpp: null, roadDeaths: null, quintiles: null, grid: null });
+    expect(de2.body).toMatchObject({
+      gdpPpp: null,
+      roadDeaths: null,
+      quintiles: null,
+      adultMortality: null,
+      grid: null,
+    });
     await http().get("/api/economy/appraisal?code=ZZZ").expect(404);
 
     await http().get("/api/economy/indicators?code=ZZZ").expect(404);

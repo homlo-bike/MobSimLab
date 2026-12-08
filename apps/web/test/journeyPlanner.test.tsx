@@ -667,4 +667,116 @@ describe("JourneyPlanner panel", () => {
     expect(planWithWalks).not.toHaveBeenCalled();
     expect(screen.getByTestId("total").textContent).toBe("21 min");
   });
+
+  it("plans step-free journeys, drives to a park and ride station and shows the fare", async () => {
+    const { loader, calls } = fakeLoader();
+    const planWithWalks = vi.fn<(q: { time_s: number }, walks: RoutedWalks) => unknown>((q) => ({
+      query: q,
+      journeys: [journey(q.time_s)],
+    }));
+    const withWalks: PlannerLoader = async (tt, settings) => ({
+      ...(await loader(tt, settings)),
+      planWithWalks: planWithWalks as unknown as NonNullable<PlannerEngine["planWithWalks"]>,
+    });
+    const profiles: string[] = [];
+    const walk = (): WalkEngine => ({
+      setProfile: (p) => profiles.push(p),
+      addOsm: () => {},
+      setJunctions: () => {},
+      build: () => {},
+      ready: () => true,
+      heightCells: () => [],
+      setHeights: () => 0,
+      coverage: () => {
+        throw new Error("not asked");
+      },
+      catchment: () => ({ type: "FeatureCollection", features: [] }),
+      spacing: () => {
+        throw new Error("not asked");
+      },
+      walkPaths: (point, others) =>
+        others.map((o) => ({ distance_m: 5200, duration_s: 624, path: [point, o] })),
+      dispose: () => {},
+    });
+    const city = exampleCity([10, 50]);
+    const westfield = city.stops.find((s) => s.stop_name === "Westfield")!;
+    const central = city.stops.find((s) => s.stop_id === "central-r")!;
+    const part = (id: string, s: typeof westfield, features: string[]) => ({
+      id,
+      source: "rail" as const,
+      mode: "regional_rail",
+      platforms: 1,
+      level: null,
+      features: features as never,
+      lonlat: [s.stop_lon, s.stop_lat] as LonLat,
+    });
+    const stationNet = {
+      stations: [
+        {
+          key: "W",
+          name: "Westfield",
+          lonlat: [westfield.stop_lon, westfield.stop_lat] as LonLat,
+          parts: [part("rail:w", westfield, [])],
+        },
+        {
+          key: "C",
+          name: "Central",
+          lonlat: [central.stop_lon, central.stop_lat] as LonLat,
+          parts: [part("rail:c", central, ["elevator"])],
+        },
+      ],
+      lines: [],
+    };
+    const map = fakeMap();
+    render(
+      <JourneyPlanner
+        map={map.map}
+        loadPlanner={withWalks}
+        railLines={city}
+        loadWalk={async () => walk()}
+        fetchWalkTiles={async () => "<osm/>"}
+        stationNet={stationNet}
+        schematic={{ pins: {}, labels: {}, statuses: { W: ["park_and_ride"] } }}
+        fares={{ structure: "flat", values: { "fare.flat": 2 } }}
+        farePrices={{ currency: "EUR", perIntl: 0.8 }}
+      />,
+    );
+    // The drawn stations mark the stops beside them: Central has a lift, Westfield nothing recorded.
+    await waitFor(() => expect(calls.length).toBeGreaterThan(0));
+    const byName = (name: string) =>
+      calls
+        .at(-1)!
+        .timetable.stops.filter((s) => s.stop_name === name)
+        .map((s) => s.wheelchair_boarding);
+    expect(byName("Westfield")).toEqual([2]);
+    expect(
+      calls.at(-1)!.timetable.stops.find((s) => s.stop_id === "lines:central-r")?.wheelchair_boarding,
+    ).toBe(1);
+    // Step-free journeys only: the planner is compiled again with that setting.
+    fireEvent.click(screen.getByLabelText("Step-free journeys only"));
+    await waitFor(() => expect(calls.at(-1)!.settings?.step_free).toBe(true));
+    expect(screen.getByText(/A stop with nothing recorded counts as not step-free/)).toBeTruthy();
+
+    // By car: the drive from A goes to the park and ride station along the streets open to cars.
+    fireEvent.change(screen.getByLabelText("To the first station"), { target: { value: "car" } });
+    fireEvent.click(screen.getByRole("button", { name: /^A: / }));
+    act(() => map.click(offset([10, 50], -2600, -300)));
+    act(() => map.click(offset([10, 50], 300, 1650)));
+    await waitFor(() => expect(planWithWalks.mock.calls.some(([, w]) => w.park?.length)).toBe(true));
+    const park = planWithWalks.mock.calls.find(([, w]) => w.park?.length)![1].park!;
+    expect(park).toEqual([
+      {
+        stop_id: `lines:${westfield.stop_id}`,
+        mode: "car",
+        distance_m: 5200,
+        duration_s: 924,
+        park_s: 300,
+      },
+    ]);
+    expect(profiles).toContain("drive");
+
+    // One ticket at the flat fare, in the project's currency.
+    await waitFor(() => expect(screen.getByTestId("fare").textContent).toContain("€1.60"));
+    expect(screen.getByTestId("fare").textContent).toContain("changes free");
+  });
 });

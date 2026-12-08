@@ -7,6 +7,7 @@ import { withTrackInYard, YardControl } from "../src/features/railways/YardContr
 import {
   depotFit,
   depotGates,
+  fits,
   depotRules,
   moveLane,
   resizeLane,
@@ -90,6 +91,13 @@ const line = (mode: "bus" | "brt", length_m: number) =>
   ({ profile: { mode, length_m }, vehicle: null }) as unknown as SavedStreetLine;
 
 describe("Depot model", () => {
+  it("parks a slightly longer bus in a 12 m slot, as the depot step does (retest 2026-12-08)", () => {
+    const slot = { length_m: 12, width_m: 3.55 };
+    expect(fits({ length_m: 12.135, width_m: 2.55 }, slot)).toBe(true);
+    expect(fits({ length_m: 12.5, width_m: 2.55 }, slot)).toBe(false);
+    expect(fits({ length_m: 12, width_m: 3.4 }, slot)).toBe(false);
+  });
+
   it("drawing the outline again keeps only the slots that fit and moves a whole-outline zone with it", () => {
     const sq = (x0: number, y0: number, x1: number, y1: number): [number, number][] => [
       [x0, y0],

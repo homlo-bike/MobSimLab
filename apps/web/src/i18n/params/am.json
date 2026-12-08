@@ -180,6 +180,9 @@
     "journey.min_change_s": "የጉዞ እቅድ አውጪ፡ በአንድ ማቆሚያ ዝቅተኛ የለውጥ ጊዜ",
     "journey.level_change_s": "የጉዞ እቅድ አውጪ፡ በማቆሚያ መድረክ ለመቀየር ተጨማሪ ጊዜ (ደረጃዎች፣ ሊፍቶች)",
     "journey.same_name_station_m": "በዚህ የቀጥታ መስመር ርቀት ውስጥ ተመሳሳይ ስም ያላቸው ማቆሚያዎች አንድ ጣቢያ ናቸው",
+    "journey.park_ride.max_m": "የጉዞ እቅድ አውጪ፦ በመንገዶች ላይ ወደ መኪና ማቆሚያና መሳፈሪያ ጣቢያ ረጅሙ የመኪና ጉዞ",
+    "journey.park_ride.car_speed_kmh": "የጉዞ እቅድ አውጪ፦ ወደ መኪና ማቆሚያና መሳፈሪያ ጣቢያ አማካይ የመንዳት ፍጥነት፣ መገናኛዎችን ጨምሮ",
+    "journey.park_ride.parking_min": "የጉዞ እቅድ አውጪ፦ በመኪና ማቆሚያና መሳፈሪያ ጣቢያ መኪናውን አቁሞ ወደ መድረኩ ለመራመድ የሚወስዱ ደቂቃዎች",
     "analysis.walk_rule_minutes": "የእግር ደንብ፡ ወደ ቅርብ ማቆሚያ ከፍተኛ የእግር ጉዞ፣ በደቂቃ (ዋና የሽፋን መለኪያ)",
     "analysis.frequent_headway_min": "ተደጋጋሚ አገልግሎት፡ ማቆሚያ በተደጋጋሚ ሽፋን ብቻ እንዲቆጠር ከፍተኛ የጊዜ ልዩነት",
     "walk.crossing_delay_s": "በመብራት ባለው የእግረኛ መሻገሪያ አማካይ ጥበቃ",
@@ -702,7 +705,17 @@
     "street.junction_wait_all_way_stop_s": "አውቶቡስ ከሁሉም አቅጣጫ ቁም ባለበት መገናኛ የሚጠበቀው የመቆያ ጊዜ",
     "street.junction_wait_zebra_s": "እግረኞች ቅድሚያ ባላቸው መሻገሪያ ፊት ፍጥነት ሲቀንስ አውቶቡስ የሚያጣው ጊዜ",
     "street.zebra_person_hold_s": "በመሻገሪያ ላይ ያለ አንድ ሰው አውቶቡስን ለምን ያህል ጊዜ ያቆማል",
-    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ"
+    "street.mixed_traffic_signal_share": "በዋና መንገድ ትራፊክ ውስጥ ካለው መዘግየት በመብራት ላይ መጠበቅ የሆነው ድርሻ",
+    "appraisal.health.count": "ወደ ሕዝብ ትራንስፖርት በእግር የመሄድ የጤና ጥቅም፦ 1 ተቆጥሯል፣ 0 አልተቆጠረም",
+    "appraisal.health.rr_walk": "በሳምንት 168 ደቂቃ በእግር ሲኬድ በማንኛውም ምክንያት የመሞት አንጻራዊ ስጋት (HEAT)",
+    "appraisal.health.rr_cap": "የእግር ጉዞ ሊያመጣ የሚችለው ዝቅተኛው አንጻራዊ ስጋት (የጤና ጥቅም ጣሪያ)",
+    "appraisal.health.mortality": "ከፕሮጀክቱ በፊት በዓመት ለእያንዳንዱ እግረኛ የሚደርስ ሞት (ሁሉም ምክንያቶችና ዕድሜዎች፤ ሕፃናትና ከ80 በላይ 0)",
+    "appraisal.health.trips_per_walker": "ለእያንዳንዱ እግረኛ በቀን ጉዞዎች (ለመሄድና ለመመለስ ሁለት)",
+    "appraisal.health.vsl": "በአውሮፓ ኅብረት የስታቲስቲክስ ሕይወት ዋጋ፣ ለጤና ጥቅም",
+    "appraisal.fuel_tax.duty": "የመኪና ጉዞዎች ሲቀየሩ መንግሥት በሊትር የሚያጣው የነዳጅ ታክስ (0፦ አልተቆጠረም)",
+    "appraisal.fuel_tax.litres_per_km": "መኪና በኪሎ ሜትር የሚያቃጥለው ነዳጅ፣ ለጠፋው ታክስ",
+    "appraisal.equity.count": "በተጠቃሚዎች ጥቅም ላይ የፍትሐዊነት ክብደቶች፦ 1 ክብደት ከሌላቸው ውጤቶች ጎን ይታያል፣ 0 አልተቆጠረም",
+    "appraisal.equity.elasticity": "በፍትሐዊነት ክብደቶች ውስጥ የገቢ ኅዳግ ጠቀሜታ ተለዋዋጭነት"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",
@@ -787,6 +800,12 @@
     "boardings per route-km a day": "መሳፈሮች በመስመር-ኪ.ሜ በቀን",
     "boardings per vehicle a day": "መሳፈሮች በአገልግሎት ላይ ባለ ተሽከርካሪ በቀን",
     "trips/bus-hour": "ጉዞዎች/አውቶቡስ-ሰዓት",
-    "people/h": "ሰው/ሰዓት"
+    "people/h": "ሰው/ሰዓት",
+    "relative risk": "አንጻራዊ ስጋት",
+    "deaths per person a year": "በሰው በዓመት ሞት",
+    "trips a day": "በቀን ጉዞዎች",
+    "US$ (2023, PPP)": "US$ (2023፣ PPP)",
+    "US$ per litre (2023, PPP)": "US$ በሊትር (2023፣ PPP)",
+    "litres per car-km": "ሊትር በመኪና ኪሎ ሜትር"
   }
 }

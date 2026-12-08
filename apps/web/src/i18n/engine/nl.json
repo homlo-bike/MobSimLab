@@ -576,6 +576,7 @@
   "street.depot.terminal_off_road": "De eindhalte ligt niet aan een bruikbare weg.",
   "street.error.no_bus_roads": "Geen wegen in dit gebied die bussen mogen gebruiken.",
   "street.error.no_cycle_paths": "Geen straten of paden in dit gebied die open zijn voor fietsen.",
+  "street.error.no_drive_roads": "Geen wegen open voor auto's in dit gebied.",
   "street.error.no_point": "Geen punt met id {id}",
   "street.error.no_walk_network": "Voor dit gebied is nog geen loopnetwerk geladen.",
   "street.error.no_walk_paths": "Geen beloopbare straten of paden in dit gebied.",
