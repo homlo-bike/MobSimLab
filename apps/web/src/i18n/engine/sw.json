@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "mpangilio wa reli hauwezi kutumika: {errors}",
   "rail.plan.leaves_earlier": "{run} inaondoka mapema kwa {by} ili isigongane na treni nyingine.",
   "rail.plan.leaves_later": "{run} inaondoka baadaye kwa {by} ili isigongane na treni nyingine.",
+  "rail.plan.left_out_for_line": "imeachwa ili {line} iweze kusafiri",
   "rail.plan.line_error": "njia {line}: {error}",
   "rail.plan.next_train_late": "treni inayofuata kwenye {track} hairudi huko kwa wakati",
   "rail.plan.no_free_train": "Hakukuwa na treni huru ya kuanza baadhi ya safari: treni haziwezi kugeuka kwenye kituo cha mwisho kilichotajwa hapo juu, au majukwaa yake yamejaa. Ongeza kivuko cha reli kabla ya kituo cha mwisho ili treni zifike jukwaa la kuondokea, au reli ya maegesho iliyounganishwa nacho; reli ya maegesho inayofikia jukwaa la kuwasili pekee haisaidii.",

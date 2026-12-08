@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "die Gleisanlage kann nicht verwendet werden: {errors}",
   "rail.plan.leaves_earlier": "{run} fährt {by} früher ab, um einem anderen Zug auszuweichen.",
   "rail.plan.leaves_later": "{run} fährt {by} später ab, um einem anderen Zug auszuweichen.",
+  "rail.plan.left_out_for_line": "ausgelassen, damit {line} fahren kann",
   "rail.plan.line_error": "Linie {line}: {error}",
   "rail.plan.next_train_late": "der nächste Zug auf {track} ist nicht rechtzeitig dort zurück",
   "rail.plan.no_free_train": "Für einige Fahrten war kein Zug frei: Züge können an der oben genannten Endstation nicht wenden, oder ihre Bahnsteige sind belegt. Bauen Sie vor der Endstation einen Gleiswechsel ein, damit Züge den Abfahrtsbahnsteig erreichen, oder ein daran angeschlossenes Abstellgleis; ein Abstellgleis, das nur den Ankunftsbahnsteig erreicht, hilft nicht.",

@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "tata letak rel tidak dapat dipakai: {errors}",
   "rail.plan.leaves_earlier": "{run} berangkat {by} lebih awal agar tidak menghalangi kereta lain.",
   "rail.plan.leaves_later": "{run} berangkat {by} lebih lambat agar tidak menghalangi kereta lain.",
+  "rail.plan.left_out_for_line": "dilewati agar {line} dapat berjalan",
   "rail.plan.line_error": "jalur {line}: {error}",
   "rail.plan.next_train_late": "kereta berikutnya di {track} tidak kembali ke sana tepat waktu",
   "rail.plan.no_free_train": "Tidak ada kereta yang bebas untuk memulai beberapa perjalanan: kereta tidak dapat berbalik arah di terminal yang disebut di atas, atau peronnya penuh. Tambahkan penyeberangan rel sebelum terminal agar kereta mencapai peron keberangkatan, atau jalur simpan yang tersambung ke sana; jalur simpan yang hanya mencapai peron kedatangan tidak membantu.",
