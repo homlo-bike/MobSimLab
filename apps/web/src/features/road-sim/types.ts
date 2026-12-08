@@ -26,6 +26,11 @@ export interface RoadLine {
     hvac_kw: number;
   };
   dwell_s: number;
+  /**
+   * The dwell at each point of the circuit (index as `points`, a via point 0) in each hour from `hour_s`, from
+   * the people boarding and alighting (`dwells.ts`); absent: every stop takes `dwell_s`.
+   */
+  stop_dwells?: { hour_s: number; dwell_s: number[] }[];
   layover_s: number;
   /** The route points; `design: "bay"` on a stop built as a bus bay (the vehicle pulls off the lane there). */
   points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
@@ -136,6 +141,11 @@ export interface RoadLineResult {
   lost_traffic_s?: number;
   lost_signals_s?: number;
   back_in_depot?: number;
+  /**
+   * With dwells from passengers: the line's dwell, the average planned dwell at its stops in the period, and
+   * its longest stop. Absent when every stop took the line's dwell.
+   */
+  dwell?: { usual_s: number; mean_s: number; longest_s: number; stop: string };
   energy_use?: {
     kwh: number;
     km: number;

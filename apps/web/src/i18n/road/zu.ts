@@ -59,6 +59,8 @@ export const roadZu = {
   "road.kpi.energy": "Amandla",
   "road.kpi.lowest": "Ishaja yebhethri ephansi kakhulu",
   "road.kpi.ranOut": "Ishaja iphelile",
+  "road.kpi.dwell": "Ukuma eziteshini, okomzila / isilinganiso",
+  "road.kpi.longestDwell": "Ukuma okude kakhulu",
   "road.events": "Izehlakalo",
   "road.event.gridlock": "{line}, imoto {n}: ibambeke imizuzu emi-5 ngo-{time}",
   "road.event.energy_out": "{line}, imoto {n}: ishaja iphele ngo-{time}",

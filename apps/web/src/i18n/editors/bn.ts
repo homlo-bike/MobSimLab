@@ -488,6 +488,10 @@ export const editorsBn = {
   "street.service": "পরিষেবা",
   "street.dwell": "প্রতি স্টপে থামা",
   "street.layover": "প্রতি শেষ স্টপে বিরতি",
+  "street.doorChannels": "দরজার প্রবাহ (দরজা × পাশাপাশি মানুষ)",
+  "street.fareCollection": "ভাড়া দেওয়া হয়",
+  "street.fare.on_board": "গাড়িতে, সামনের দরজায়",
+  "street.fare.off_board": "গাড়ির বাইরে, সব দরজায়",
   "street.showRoads": "এই যান যে রাস্তা ব্যবহার করতে পারে তা দেখান",
   "street.greenWire": "(সবুজ: উপরের তার)",
   "street.rulesNote":

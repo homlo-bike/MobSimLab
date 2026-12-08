@@ -512,6 +512,10 @@ export const editorsTa = {
   "street.service": "சேவை",
   "street.dwell": "ஒவ்வொரு நிறுத்தத்திலும் நிற்றல்",
   "street.layover": "ஒவ்வொரு கடைசி நிறுத்தத்திலும் ஓய்வு",
+  "street.doorChannels": "கதவு ஓட்டங்கள் (கதவுகள் × அருகருகே நபர்கள்)",
+  "street.fareCollection": "கட்டணம் செலுத்துதல்",
+  "street.fare.on_board": "வாகனத்தில், முன் கதவில்",
+  "street.fare.off_board": "வாகனத்துக்கு வெளியே, எல்லா கதவுகளிலும்",
   "street.showRoads": "இந்த வாகனம் பயன்படுத்தக்கூடிய தெருக்களைக் காட்டு",
   "street.greenWire": "(பச்சை: மேல்நிலைக் கம்பி)",
   "street.rulesNote":

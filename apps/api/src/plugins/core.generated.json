@@ -1427,6 +1427,7 @@
     "depot.walkway_width_m",
     "dwell.alight_s_per_pax",
     "dwell.board_s_per_pax",
+    "dwell.board_s_per_pax_on_board_fare",
     "dwell.door_channels_per_100m",
     "dwell.door_open_close_s",
     "dwell.door_peaking",

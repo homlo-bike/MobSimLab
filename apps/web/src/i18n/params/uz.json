@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Oxirgi stansiya boʻgʻzida qarama-qarshi kelish va joʻnash orasidagi eng qisqa vaqt",
     "dwell.door_open_close_s": "Bekatda eshiklar ochilib-yopilish vaqti",
     "dwell.board_s_per_pax": "Har bir eshik oqimida bir yoʻlovchining chiqish vaqti",
+    "dwell.board_s_per_pax_on_board_fare": "Transportda yoʻl haqini toʻlovchi bir yoʻlovchining chiqish vaqti (old eshik)",
     "dwell.alight_s_per_pax": "Har bir eshik oqimida bir yoʻlovchining tushish vaqti",
     "capacity.occupancy_limit_share": "Tigʻiz soatda oʻtkazish qobiliyatidan foydalanishning tavsiya etilgan chegarasi (UIC 406)",
     "stability.runs": "Barqarorlik sinovida tasodifiy boshlangʻich kechikishlar bilan yurgizishlar soni",

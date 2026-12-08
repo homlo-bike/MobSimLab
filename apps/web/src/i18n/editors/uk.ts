@@ -535,6 +535,10 @@ export const editorsUk = {
   "street.service": "Рух",
   "street.dwell": "Стоянка на зупинці",
   "street.layover": "Розворот на кінцевій",
+  "street.doorChannels": "Дверні потоки (двері × люди поруч)",
+  "street.fareCollection": "Оплата проїзду",
+  "street.fare.on_board": "У салоні, біля передніх дверей",
+  "street.fare.off_board": "До посадки, через усі двері",
   "street.showRoads": "Показати дороги, доступні цьому транспортному засобу",
   "street.greenWire": " (зелене: контактна мережа)",
   "street.rulesNote":

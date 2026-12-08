@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Temps minimal entre une arrivée et un départ sécants dans le gril d'un terminus",
     "dwell.door_open_close_s": "Temps d'ouverture et de fermeture des portes pendant un arrêt",
     "dwell.board_s_per_pax": "Temps de montée par voyageur et par passage de porte",
+    "dwell.board_s_per_pax_on_board_fare": "Temps de montée par voyageur payant à bord (porte avant)",
     "dwell.alight_s_per_pax": "Temps de descente par voyageur et par passage de porte",
     "capacity.occupancy_limit_share": "Limite recommandée de consommation de capacité à l'heure de pointe (UIC 406)",
     "stability.runs": "Simulations avec retards primaires aléatoires dans le test de stabilité",

@@ -59,6 +59,8 @@ export const roadUk = {
   "road.kpi.energy": "Енергія",
   "road.kpi.lowest": "Найнижчий заряд батареї",
   "road.kpi.ranOut": "Розрядився",
+  "road.kpi.dwell": "Стоянка на зупинках, лінії / середня",
+  "road.kpi.longestDwell": "Найдовша стоянка",
   "road.events": "Події",
   "road.event.gridlock": "{line}, машина {n}: стояла 5 хвилин о {time}",
   "road.event.energy_out": "{line}, машина {n}: розрядилася о {time}",

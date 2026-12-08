@@ -59,7 +59,7 @@ flowchart LR
 
 ### 3.3 Dwell model
 
-Dwell = door open/close time + max over door channels of (alighting + boarding × per-passenger time), with per-passenger time depending on floor (low/high), fare collection (on-board, off-board), crowding factor, and number of door channels (from the vehicle's door definitions). Defaults from TCQSM, marked as assumptions. The passenger engine computes boarders/alighters and sends the dwell time to SUMO via `traci.vehicle.setStop(... duration)`.
+Dwell = door open/close time + max over door channels of (alighting + boarding × per-passenger time), with per-passenger time depending on floor (low/high), fare collection (on-board, off-board), crowding factor, and number of door channels (from the vehicle's door definitions). Defaults from TCQSM, marked as assumptions. The passenger engine computes boarders/alighters and sends the dwell time to SUMO via `traci.vehicle.setStop(... duration)`. In the road run (Phase 5) the app works the boarders and alighters out per stop and hour from the system test's passenger loads and the street line's door channels and fare collection (on board: front-door boarding at `dwell.board_s_per_pax_on_board_fare`; off board: all doors), and sends them as each line's `stop_dwells`; the worker writes them as the SUMO stops' `duration`, never below the line's dwell.
 
 ### 3.4 Trolleybuses and battery buses
 

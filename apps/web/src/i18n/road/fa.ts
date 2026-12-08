@@ -59,6 +59,8 @@ export const roadFa = {
   "road.kpi.energy": "انرژی",
   "road.kpi.lowest": "کمترین شارژ باتری",
   "road.kpi.ranOut": "شارژ تمام شد",
+  "road.kpi.dwell": "توقف در ایستگاه‌ها، خط / میانگین",
+  "road.kpi.longestDwell": "طولانی‌ترین توقف",
   "road.events": "رویدادها",
   "road.event.gridlock": "{line}، وسیله {n}: در {time} پنج دقیقه گیر کرد",
   "road.event.energy_out": "{line}، وسیله {n}: در {time} شارژش تمام شد",

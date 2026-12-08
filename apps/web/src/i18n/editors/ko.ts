@@ -465,6 +465,10 @@ export const editorsKo = {
   "street.service": "운행",
   "street.dwell": "정류장별 정차 시간",
   "street.layover": "종점별 회차 시간",
+  "street.doorChannels": "출입문 흐름(출입문 × 나란히 선 인원)",
+  "street.fareCollection": "요금 지불",
+  "street.fare.on_board": "차내, 앞문에서",
+  "street.fare.off_board": "차외, 모든 문에서",
   "street.showRoads": "이 차량이 다닐 수 있는 도로 표시",
   "street.greenWire": "(초록: 가선)",
   "street.rulesNote":

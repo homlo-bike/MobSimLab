@@ -58,6 +58,8 @@ export const roadAm = {
   "road.kpi.energy": "ኃይል",
   "road.kpi.lowest": "ዝቅተኛው የባትሪ ቻርጅ",
   "road.kpi.ranOut": "ቻርጅ አልቋል",
+  "road.kpi.dwell": "በፌርማታዎች ቆይታ፣ የመስመሩ / አማካይ",
+  "road.kpi.longestDwell": "ረጅሙ ቆይታ",
   "road.events": "ክስተቶች",
   "road.event.gridlock": "{line}፣ ተሽከርካሪ {n}፦ በ{time} ለ5 ደቂቃ ተጣብቋል",
   "road.event.energy_out": "{line}፣ ተሽከርካሪ {n}፦ በ{time} ቻርጅ አልቋል",

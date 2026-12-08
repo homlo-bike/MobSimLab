@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "أقل زمن بين وصول ومغادرة متقاطعين في عنق المحطة النهائية",
     "dwell.door_open_close_s": "زمن فتح الأبواب وإغلاقها أثناء التوقف",
     "dwell.board_s_per_pax": "زمن الصعود لكل راكب لكل تدفق باب",
+    "dwell.board_s_per_pax_on_board_fare": "زمن صعود الراكب الذي يدفع الأجرة داخل المركبة (الباب الأمامي)",
     "dwell.alight_s_per_pax": "زمن النزول لكل راكب لكل تدفق باب",
     "capacity.occupancy_limit_share": "الحد الموصى به لاستهلاك السعة في الذروة (UIC 406)",
     "stability.runs": "عدد التشغيلات بتأخيرات أولية عشوائية في اختبار الاستقرار",

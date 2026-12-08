@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "በመጨረሻ ማቆሚያ መግቢያ በሚጋጩ መድረሻና መነሻ መካከል ያለ ዝቅተኛ ጊዜ",
     "dwell.door_open_close_s": "በማቆሚያ በሮችን የመክፈትና የመዝጋት ጊዜ",
     "dwell.board_s_per_pax": "ለእያንዳንዱ ተሳፋሪ በእያንዳንዱ የበር ፍሰት የመሳፈሪያ ጊዜ",
+    "dwell.board_s_per_pax_on_board_fare": "በተሽከርካሪው ውስጥ ታሪፍ የሚከፍል ተሳፋሪ የመሳፈሪያ ጊዜ (የፊት በር)",
     "dwell.alight_s_per_pax": "ለእያንዳንዱ ተሳፋሪ በእያንዳንዱ የበር ፍሰት የመውረጃ ጊዜ",
     "capacity.occupancy_limit_share": "በጫፍ ሰዓት የሚመከር የአቅም አጠቃቀም ገደብ (UIC 406)",
     "stability.runs": "በመረጋጋት ሙከራ በዘፈቀደ የመጀመሪያ መዘግየቶች የሚደረጉ ሩጫዎች",

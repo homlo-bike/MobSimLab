@@ -59,6 +59,8 @@ export const roadKk = {
   "road.kpi.energy": "Энергия",
   "road.kpi.lowest": "Батареяның ең төмен заряды",
   "road.kpi.ranOut": "Заряды таусылды",
+  "road.kpi.dwell": "Аялдамадағы тұрақ, желінікі / орташа",
+  "road.kpi.longestDwell": "Ең ұзақ тұрақ",
   "road.events": "Оқиғалар",
   "road.event.gridlock": "{line}, көлік {n}: {time} кезінде 5 минут тұрып қалды",
   "road.event.energy_out": "{line}, көлік {n}: {time} кезінде заряды таусылды",

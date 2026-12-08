@@ -480,6 +480,10 @@ export const editorsAm = {
   "street.service": "አገልግሎት",
   "street.dwell": "በእያንዳንዱ ማቆሚያ ቆይታ",
   "street.layover": "በእያንዳንዱ የመጨረሻ ማቆሚያ እረፍት",
+  "street.doorChannels": "የበር ፍሰቶች (በሮች × ጎን ለጎን ሰዎች)",
+  "street.fareCollection": "ታሪፍ የሚከፈለው",
+  "street.fare.on_board": "በተሽከርካሪው ውስጥ፣ በፊት በር",
+  "street.fare.off_board": "ከተሽከርካሪው ውጭ፣ በሁሉም በሮች",
   "street.showRoads": "ይህ ተሽከርካሪ ሊጠቀምባቸው የሚችላቸውን መንገዶች አሳይ",
   "street.greenWire": "(አረንጓዴ፦ የላይ ሽቦ)",
   "street.rulesNote":

@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Waktu minimum antara kedatangan dan keberangkatan yang bersilangan di wesel terminal",
     "dwell.door_open_close_s": "Waktu buka dan tutup pintu saat berhenti",
     "dwell.board_s_per_pax": "Waktu naik per penumpang per aliran pintu",
+    "dwell.board_s_per_pax_on_board_fare": "Waktu naik per penumpang yang membayar tarif di dalam kendaraan (pintu depan)",
     "dwell.alight_s_per_pax": "Waktu turun per penumpang per aliran pintu",
     "capacity.occupancy_limit_share": "Batas penggunaan kapasitas yang disarankan pada jam sibuk (UIC 406)",
     "stability.runs": "Jumlah simulasi dengan keterlambatan primer acak dalam uji stabilitas",

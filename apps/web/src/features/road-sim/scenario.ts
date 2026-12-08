@@ -13,6 +13,7 @@ import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
 import { lineServiceDay, vehicleById } from "../street-lines/service";
 import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
+import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
 import type { Energy, RoadDepot, RoadLine, RoadScenario } from "./types";
 
@@ -196,8 +197,9 @@ export async function analysedDepots(
 
 /**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
- * before it. Lines the planner did not tick are left out without a message, and so are the depots only they
- * use. Depots without a layout are left out (their lines start and end on the street).
+ * before it, with each line's dwells from passengers when `stopDwells` gives them. Lines the planner did not
+ * tick are left out without a message, and so are the depots only they use. Depots without a layout are left
+ * out (their lines start and end on the street).
  */
 export function buildScenario(input: {
   lines: readonly SavedStreetLine[];
@@ -217,6 +219,17 @@ export function buildScenario(input: {
   picked?: (index: number) => boolean;
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
   engine: DepotReports | null;
+  /**
+   * The dwell at each stop of a line in each hour of the run from the people boarding and alighting
+   * (`dwells.ts`), or null to keep the line's dwell; absent: every line keeps its dwell.
+   */
+  stopDwells?: (
+    line: SavedStreetLine,
+    index: number,
+    road: RoadLine,
+    fromS: number,
+    toS: number,
+  ) => StopDwellHours | null;
 }): BuiltScenario {
   const { lines, prefs } = input;
   const laidOut = input.depots.filter((d) => (d.layout?.lanes.length ?? 0) > 0);
@@ -230,6 +243,8 @@ export function buildScenario(input: {
     const name = line.name || `Street line ${index + 1}`;
     if (typeof r === "string") skipped.push({ index, name, problem: r });
     else {
+      const dwells = input.stopDwells?.(line, index, r, input.from - input.warmup, input.to) ?? null;
+      if (dwells) r.stop_dwells = dwells;
       out.push(r);
       if (!r.depot) noDepot.push({ index, name });
     }

@@ -59,6 +59,8 @@ export const roadHa = {
   "road.kpi.energy": "Makamashi",
   "road.kpi.lowest": "Mafi ƙarancin cajin batir",
   "road.kpi.ranOut": "Caji ya ƙare",
+  "road.kpi.dwell": "Tsayawa a tashoshi, na layi / matsakaici",
+  "road.kpi.longestDwell": "Tsayawa mafi tsawo",
   "road.events": "Abubuwan da suka faru",
   "road.event.gridlock": "{line}, mota {n}: ta makale minti 5 a {time}",
   "road.event.energy_out": "{line}, mota {n}: caji ya ƙare a {time}",

@@ -473,6 +473,10 @@ export const editorsVi = {
   "street.service": "Dịch vụ",
   "street.dwell": "Thời gian dừng mỗi điểm",
   "street.layover": "Thời gian quay đầu mỗi bến cuối",
+  "street.doorChannels": "Luồng cửa (cửa × số người song song)",
+  "street.fareCollection": "Trả tiền vé",
+  "street.fare.on_board": "Trên xe, ở cửa trước",
+  "street.fare.off_board": "Ngoài xe, ở mọi cửa",
   "street.showRoads": "Hiển thị đường mà xe này có thể đi",
   "street.greenWire": " (xanh: dây điện trên cao)",
   "street.rulesNote":

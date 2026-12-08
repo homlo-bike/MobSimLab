@@ -61,6 +61,8 @@ export const roadTa = {
   "road.kpi.energy": "ஆற்றல்",
   "road.kpi.lowest": "குறைந்த பேட்டரி மின்னூட்டம்",
   "road.kpi.ranOut": "மின்னூட்டம் தீர்ந்தது",
+  "road.kpi.dwell": "நிறுத்தங்களில் நிற்கும் நேரம், வழித்தடம் / சராசரி",
+  "road.kpi.longestDwell": "மிக நீண்ட நிற்கும் நேரம்",
   "road.events": "நிகழ்வுகள்",
   "road.event.gridlock": "{line}, வாகனம் {n}: {time} இல் 5 நிமிடம் சிக்கியது",
   "road.event.energy_out": "{line}, வாகனம் {n}: {time} இல் மின்னூட்டம் தீர்ந்தது",

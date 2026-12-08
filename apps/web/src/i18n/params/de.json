@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Kürzeste Zeit zwischen einer Ankunft und einer kreuzenden Abfahrt im Gleisvorfeld einer Endstation",
     "dwell.door_open_close_s": "Öffnungs- und Schließzeit der Türen innerhalb eines Halts",
     "dwell.board_s_per_pax": "Einstiegszeit je Fahrgast und Türkanal",
+    "dwell.board_s_per_pax_on_board_fare": "Einstiegszeit je Fahrgast bei Fahrgeldzahlung im Fahrzeug (Vordertür)",
     "dwell.alight_s_per_pax": "Ausstiegszeit je Fahrgast und Türkanal",
     "capacity.occupancy_limit_share": "Empfohlene Grenze des Kapazitätsverbrauchs in der Spitzenstunde (UIC 406)",
     "stability.runs": "Durchläufe mit zufälligen Primärverspätungen im Stabilitätstest",

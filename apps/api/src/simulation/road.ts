@@ -58,6 +58,16 @@ const line = z
     color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
     vehicle,
     dwell_s: z.number().finite().min(0).max(3600),
+    /** Per hour from `hour_s`, the dwell at each point of the circuit from the people boarding and alighting. */
+    stop_dwells: z
+      .array(
+        z.object({
+          hour_s: z.number().finite().min(0).max(DAY),
+          dwell_s: z.array(z.number().finite().min(0).max(3600)).max(1000),
+        }),
+      )
+      .max(48)
+      .optional(),
     layover_s: z.number().finite().min(0).max(7200),
     /** The circuit's points from its first end stop; leg k runs from point k to point k + 1 (the last back to 0). */
     points: z
@@ -80,7 +90,11 @@ const line = z
     /** The shared depot the line's vehicles park in. */
     depot: id.nullable(),
   })
-  .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg");
+  .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg")
+  .refine(
+    (l) => (l.stop_dwells ?? []).every((h) => h.dwell_s.length === l.points.length),
+    "every point of a street line needs its dwell",
+  );
 
 const depot = z.object({
   id,

@@ -493,6 +493,10 @@ export const editorsKk = {
   "street.service": "Қызмет",
   "street.dwell": "Әр аялдамада тұру",
   "street.layover": "Әр соңғы аялдамада үзіліс",
+  "street.doorChannels": "Есік ағындары (есіктер × қатар тұрған адамдар)",
+  "street.fareCollection": "Жол ақысын төлеу",
+  "street.fare.on_board": "Көлік ішінде, алдыңғы есікте",
+  "street.fare.off_board": "Көліктен тыс, барлық есікте",
   "street.showRoads": "Осы көлік пайдалана алатын көшелерді көрсету",
   "street.greenWire": "(жасыл: түйіспе желісі)",
   "street.rulesNote":

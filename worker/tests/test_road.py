@@ -20,7 +20,7 @@ from mobsim_worker.jobs.road.osm import (
     mapped_signals,
     merge_tiles,
 )
-from mobsim_worker.jobs.road.service import blocks, planned_offsets
+from mobsim_worker.jobs.road.service import blocks, planned_offsets, stop_dwell
 from mobsim_worker.jobs.road.traffic import gap_capacity, intervals, way_rate
 
 H = 3600.0
@@ -234,6 +234,22 @@ def test_planned_times_add_the_line_dwell_at_each_stop() -> None:
     assert offs[0] == 0
     assert offs[1] == pytest.approx(legs[0] + dwell)
     assert cycle > sum(legs)
+
+
+def test_a_stop_takes_its_passenger_dwell_of_the_hour_and_never_less_than_the_line_dwell() -> None:
+    ln = line(0, "other")
+    assert stop_dwell(ln, 1, 7.2 * H) == 20.0
+    ln["stop_dwells"] = [
+        {"hour_s": 7 * H, "dwell_s": [25.0, 48.0, 10.0]},
+        {"hour_s": 8 * H, "dwell_s": [20.0, 33.0, 20.0]},
+    ]
+    assert stop_dwell(ln, 1, 7.5 * H) == 48.0
+    assert stop_dwell(ln, 1, 8.5 * H) == 33.0
+    # Below the line's dwell: the line's dwell.
+    assert stop_dwell(ln, 2, 7.5 * H) == 20.0
+    # Outside the hours given: the nearest hour.
+    assert stop_dwell(ln, 1, 6.9 * H) == 48.0
+    assert stop_dwell(ln, 1, 9.4 * H) == 33.0
 
 
 def test_each_departure_goes_to_the_vehicle_back_first() -> None:
@@ -714,6 +730,26 @@ def test_a_stop_built_as_a_bay_pulls_the_bus_off_the_lane(tmp_path: Path) -> Non
     assert 'parking="true"' in (tmp_path / "transit.rou.xml").read_text()
     ln_out = result["lines"][0]
     assert ln_out["problem"] is None and ln_out["trips_run"] == ln_out["trips"] > 0
+
+
+def test_busy_stops_take_their_passenger_dwell_and_the_line_reports_the_longest(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    ln["stop_dwells"] = [{"hour_s": h * H, "dwell_s": [30.0, 75.0, 40.0]} for h in (6, 7)]
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    routes = (tmp_path / "transit.rou.xml").read_text()
+    assert 'duration="75.0"' in routes and 'duration="20.0"' not in routes
+    out = result["lines"][0]
+    assert out["problem"] is None
+    assert out["dwell"]["usual_s"] == 20.0
+    assert out["dwell"]["longest_s"] == 75.0 and out["dwell"]["stop"] == "Middle"
+    assert 40.0 <= out["dwell"]["mean_s"] <= 75.0
 
 
 def test_every_node_gets_a_ground_height_from_its_nearest_neighbour() -> None:

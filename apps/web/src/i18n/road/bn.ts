@@ -59,6 +59,8 @@ export const roadBn = {
   "road.kpi.energy": "শক্তি",
   "road.kpi.lowest": "সর্বনিম্ন ব্যাটারি চার্জ",
   "road.kpi.ranOut": "চার্জ ফুরিয়েছে",
+  "road.kpi.dwell": "স্টপে থামা, লাইনের / গড়",
+  "road.kpi.longestDwell": "সবচেয়ে দীর্ঘ থামা",
   "road.events": "ঘটনা",
   "road.event.gridlock": "{line}, যান {n}: {time}-এ ৫ মিনিট আটকে ছিল",
   "road.event.energy_out": "{line}, যান {n}: {time}-এ চার্জ ফুরিয়েছে",

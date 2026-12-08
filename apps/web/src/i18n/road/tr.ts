@@ -59,6 +59,8 @@ export const roadTr = {
   "road.kpi.energy": "Enerji",
   "road.kpi.lowest": "En düşük batarya şarjı",
   "road.kpi.ranOut": "Şarjı bitti",
+  "road.kpi.dwell": "Duraklarda bekleme, hattın / ortalama",
+  "road.kpi.longestDwell": "En uzun bekleme",
   "road.events": "Olaylar",
   "road.event.gridlock": "{line}, araç {n}: {time} saatinde 5 dakika takıldı",
   "road.event.energy_out": "{line}, araç {n}: {time} saatinde şarjı bitti",

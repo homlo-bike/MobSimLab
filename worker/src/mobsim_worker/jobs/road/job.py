@@ -8,8 +8,9 @@ Steps, each reported as progress and each a point where a cancelled run stops:
    trolleybus energy (trolleybus wires charge while driving).
 4. **Run.** SUMO through libsumo (``sim.py``), with a replay of the street line vehicles.
 5. **Results.** Per line: punctuality, delays, bunching, circuit times and speed, time lost in traffic and at
-   signals, energy; for the run: events (gridlock, out of charge, not back in the depot), teleports (0) and
-   the places where the street line vehicles lost the most time (red lights, streets, junctions).
+   signals, energy, dwells from passengers; for the run: events (gridlock, out of charge, not back in the
+   depot), teleports (0) and the places where the street line vehicles lost the most time (red lights,
+   streets, junctions).
 
 Same inputs, seed and SUMO version give the same result (NFR-ACC-02): every random choice is seeded.
 """
@@ -96,6 +97,29 @@ def _pct(xs: list[float], q: float) -> float:
         return 0.0
     s = sorted(xs)
     return s[min(len(s) - 1, int(len(s) * q))]
+
+
+def dwell_summary(plan: service.LinePlan, usual: float, from_s: float, to_s: float) -> dict[str, Any]:
+    """The line's dwells from passengers: its own dwell, the average at its stops and its longest stop.
+
+    Over the stops planned to be left in the period (not the first stop of a trip, where the vehicle waits for
+    its departure anyway).
+    """
+    calls = [
+        s
+        for v in plan.vehicles
+        for s in v.stops
+        if not s.first and s.kind != "last" and from_s <= s.planned_dep < to_s
+    ]
+    if not calls:
+        return {"usual_s": usual, "mean_s": usual, "longest_s": usual, "stop": ""}
+    top = max(calls, key=lambda s: s.dwell)
+    return {
+        "usual_s": usual,
+        "mean_s": sum(s.dwell for s in calls) / len(calls),
+        "longest_s": top.dwell,
+        "stop": top.name,
+    }
 
 
 def line_results(
@@ -185,6 +209,8 @@ def line_results(
             ),
         }
     )
+    if line.get("stop_dwells"):
+        r["dwell"] = dwell_summary(plan, dwell, from_s, to_s)
     if plan.energy in ("battery", "trolleybus"):
         used = sum(w.consumed_wh - w.regenerated_wh for w in ws) / 1000.0
         km = sum(w.distance_m for w in ws) / 1000.0

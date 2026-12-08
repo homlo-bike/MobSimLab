@@ -497,6 +497,10 @@ export const editorsPt = {
   "street.service": "Serviço",
   "street.dwell": "Tempo por parada",
   "street.layover": "Regulação por terminal",
+  "street.doorChannels": "Canais de porta (portas × pessoas lado a lado)",
+  "street.fareCollection": "Pagamento da tarifa",
+  "street.fare.on_board": "A bordo, na porta da frente",
+  "street.fare.off_board": "Fora do veículo, em todas as portas",
   "street.showRoads": "Mostrar as vias que este veículo pode usar",
   "street.greenWire": "(verde: rede aérea)",
   "street.rulesNote":

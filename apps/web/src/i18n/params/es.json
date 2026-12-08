@@ -34,6 +34,7 @@
     "timetable.terminal_separation_s": "Tiempo mínimo entre una llegada y una salida que se cruzan en la playa de vías de una terminal",
     "dwell.door_open_close_s": "Tiempo de apertura y cierre de puertas dentro de una parada",
     "dwell.board_s_per_pax": "Tiempo de subida por pasajero y canal de puerta",
+    "dwell.board_s_per_pax_on_board_fare": "Tiempo de subida por pasajero que paga a bordo (puerta delantera)",
     "dwell.alight_s_per_pax": "Tiempo de bajada por pasajero y canal de puerta",
     "capacity.occupancy_limit_share": "Límite recomendado de consumo de capacidad en la hora punta (UIC 406)",
     "stability.runs": "Ejecuciones con retrasos primarios aleatorios en la prueba de estabilidad",

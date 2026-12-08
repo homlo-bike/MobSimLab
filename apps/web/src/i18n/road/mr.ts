@@ -59,6 +59,8 @@ export const roadMr = {
   "road.kpi.energy": "ऊर्जा",
   "road.kpi.lowest": "सर्वात कमी बॅटरी चार्ज",
   "road.kpi.ranOut": "चार्ज संपला",
+  "road.kpi.dwell": "थांब्यांवरील थांबा, मार्गाचा / सरासरी",
+  "road.kpi.longestDwell": "सर्वात लांब थांबा",
   "road.events": "घटना",
   "road.event.gridlock": "{line}, वाहन {n}: {time} वाजता 5 मिनिटे अडकले",
   "road.event.energy_out": "{line}, वाहन {n}: {time} वाजता चार्ज संपला",

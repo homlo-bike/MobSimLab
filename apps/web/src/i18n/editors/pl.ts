@@ -535,6 +535,10 @@ export const editorsPl = {
   "street.service": "Kursowanie",
   "street.dwell": "Postój na przystanku",
   "street.layover": "Nawrót na pętli",
+  "street.doorChannels": "Strumienie drzwiowe (drzwi × osoby obok siebie)",
+  "street.fareCollection": "Opłata za przejazd",
+  "street.fare.on_board": "W pojeździe, przy przednich drzwiach",
+  "street.fare.off_board": "Poza pojazdem, wszystkimi drzwiami",
   "street.showRoads": "Pokaż drogi dostępne dla tego pojazdu",
   "street.greenWire": " (zielone: sieć trakcyjna)",
   "street.rulesNote":

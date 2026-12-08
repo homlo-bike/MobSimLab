@@ -499,6 +499,10 @@ export const editorsUz = {
   "street.service": "Qatnov",
   "street.dwell": "Har bir bekatda turish",
   "street.layover": "Har bir oxirgi bekatda dam olish",
+  "street.doorChannels": "Eshik oqimlari (eshiklar × yonma-yon odamlar)",
+  "street.fareCollection": "Yoʻl haqini toʻlash",
+  "street.fare.on_board": "Transportda, old eshikda",
+  "street.fare.off_board": "Transportdan tashqarida, barcha eshiklarda",
   "street.showRoads": "Bu transport foydalana oladigan koʻchalarni koʻrsatish",
   "street.greenWire": "(yashil: kontakt tarmogʻi)",
   "street.rulesNote":

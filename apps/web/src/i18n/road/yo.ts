@@ -59,6 +59,8 @@ export const roadYo = {
   "road.kpi.energy": "Agbára",
   "road.kpi.lowest": "Agbára bátìrì tó kéré jù",
   "road.kpi.ranOut": "Agbára tán",
+  "road.kpi.dwell": "Ìdúró ní ibùdókọ̀, ti ọ̀nà / àròpín",
+  "road.kpi.longestDwell": "Ìdúró tó gùn jùlọ",
   "road.events": "Àwọn ìṣẹ̀lẹ̀",
   "road.event.gridlock": "{line}, ọkọ̀ {n}: ó há fún ìṣẹ́jú 5 ní {time}",
   "road.event.energy_out": "{line}, ọkọ̀ {n}: agbára tán ní {time}",

@@ -59,6 +59,8 @@ export const roadId = {
   "road.kpi.energy": "Energi",
   "road.kpi.lowest": "Muatan baterai terendah",
   "road.kpi.ranOut": "Kehabisan daya",
+  "road.kpi.dwell": "Waktu berhenti di halte, jalur / rata-rata",
+  "road.kpi.longestDwell": "Waktu berhenti terlama",
   "road.events": "Peristiwa",
   "road.event.gridlock": "{line}, kendaraan {n}: tertahan 5 menit pada {time}",
   "road.event.energy_out": "{line}, kendaraan {n}: kehabisan daya pada {time}",

@@ -59,6 +59,8 @@ export const roadKo = {
   "road.kpi.energy": "에너지",
   "road.kpi.lowest": "최저 배터리 충전량",
   "road.kpi.ranOut": "충전 소진",
+  "road.kpi.dwell": "정류장 정차 시간, 노선 / 평균",
+  "road.kpi.longestDwell": "가장 긴 정차 시간",
   "road.events": "이벤트",
   "road.event.gridlock": "{line}, 차량 {n}: {time}에 5분간 정체",
   "road.event.energy_out": "{line}, 차량 {n}: {time}에 충전 소진",

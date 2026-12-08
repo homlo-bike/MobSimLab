@@ -59,6 +59,8 @@ export const roadIg = {
   "road.kpi.energy": "Ike",
   "road.kpi.lowest": "Chaji batrị kacha ala",
   "road.kpi.ranOut": "Chaji gwụrụ",
+  "road.kpi.dwell": "Nkwụsị n'ọdụ, nke ahịrị / nkezi",
+  "road.kpi.longestDwell": "Nkwụsị kachasị ogologo",
   "road.events": "Ihe mere",
   "road.event.gridlock": "{line}, ụgbọ {n}: rapaara nkeji 5 na {time}",
   "road.event.energy_out": "{line}, ụgbọ {n}: chaji gwụrụ na {time}",
