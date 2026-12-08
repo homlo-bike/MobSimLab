@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Accisa sui carburanti al litro che lo Stato perde quando cambiano i viaggi in auto (0: non contata)",
     "appraisal.fuel_tax.litres_per_km": "Carburante consumato da un'auto per km, per l'accisa persa",
     "appraisal.equity.count": "Pesi di equità sul beneficio degli utenti: 1 mostrati accanto ai risultati non pesati, 0 non contati",
-    "appraisal.equity.elasticity": "Elasticità dell'utilità marginale del reddito nei pesi di equità"
+    "appraisal.equity.elasticity": "Elasticità dell'utilità marginale del reddito nei pesi di equità",
+    "appraisal.confidence.high_below": "Livello di affidabilità: alto quando meno di questa quota di un risultato poggia su valori non verificati",
+    "appraisal.confidence.low_from": "Livello di affidabilità: basso quando almeno questa quota di un risultato poggia su valori non verificati"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",

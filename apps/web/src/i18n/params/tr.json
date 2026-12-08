@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Araba yolculukları değiştiğinde devletin kaybettiği litre başına akaryakıt vergisi (0: sayılmaz)",
     "appraisal.fuel_tax.litres_per_km": "Bir otomobilin km başına yaktığı yakıt, kaybedilen vergi için",
     "appraisal.equity.count": "Kullanıcı faydasına hakkaniyet ağırlıkları: 1 ağırlıksız sonuçların yanında gösterilir, 0 dahil değil",
-    "appraisal.equity.elasticity": "Hakkaniyet ağırlıklarında gelirin marjinal faydasının esnekliği"
+    "appraisal.equity.elasticity": "Hakkaniyet ağırlıklarında gelirin marjinal faydasının esnekliği",
+    "appraisal.confidence.high_below": "Güven düzeyi: bir sonucun bu paydan azı kontrol edilmemiş değerlere dayandığında yüksek",
+    "appraisal.confidence.low_from": "Güven düzeyi: bir sonucun en az bu payı kontrol edilmemiş değerlere dayandığında düşük"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

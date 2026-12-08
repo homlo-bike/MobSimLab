@@ -350,7 +350,8 @@
     "352f88c9": "reisplanner: fiets en ov",
     "645d7843": "beoordeling: gezondheidsbaat",
     "02807b7f": "beoordeling: gederfde brandstofaccijns",
-    "26f0b2fe": "beoordeling: wie wint er"
+    "26f0b2fe": "beoordeling: wie wint er",
+    "04549c99": "beoordeling: betrouwbaarheidsniveaus"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Geen open bron geeft de brandstofaccijns van elk land, dus is die 0 totdat u de accijns van uw land per liter invult. Het is een overdracht, geen verlies voor de samenleving: de ENCW verandert niet, en het telt als kost voor de overheidsbegroting in de verhouding van de baten tot de nettokosten voor de overheid.",
     "3b9e5ce2": "Een gemiddelde auto stoot 0,167 kg CO2e per km uit bij de uitlaat (DESNZ 2024) en een liter benzine of diesel ongeveer 2,1 tot 2,5 kg, dus ongeveer 0,07 liter per km. Oudere auto's en drukke straten verbruiken meer.",
     "eede947a": "Een bedrag is meer waard voor een armer huishouden. Het Green Book staat toe voordelen te wegen naar het inkomen van wie ze krijgt, en vraagt de gewogen resultaten naast de ongewogen te tonen, nooit in hun plaats. Standaard uit; uw keuze — vast in de Monte-Carloberekening.",
-    "86649419": "Het Green Book (2026) weegt het voordeel van een groep met (mediaan inkomen van het land ÷ dat van de groep) tot de macht 1,25. De herziening van de discontovoet beveelt 1,25 aan: deskundigen zitten rond 1 en het Britse empirische bewijs rond 1,5, wat de lage en hoge waarde geeft."
+    "86649419": "Het Green Book (2026) weegt het voordeel van een groep met (mediaan inkomen van het land ÷ dat van de groep) tot de macht 1,25. De herziening van de discontovoet beveelt 1,25 aan: deskundigen zitten rond 1 en het Britse empirische bewijs rond 1,5, wat de lage en hoge waarde geeft.",
+    "b26f1abe": "Geen richtlijn legt een drempel vast. Een resultaat waarvan de onzekerheid voor minder dan een derde op ongecontroleerde waarden rust, steunt vooral op uw eigen gegevens en gelezen bronnen; pas het aandeel aan uw beoordeling aan.",
+    "7f9beb2c": "Geen richtlijn legt een drempel vast. Rust het grootste deel van de onzekerheid van een resultaat op ongecontroleerde standaardwaarden, dan zegt het resultaat meer over die waarden dan over het project; pas het aandeel aan uw beoordeling aan."
   }
 }

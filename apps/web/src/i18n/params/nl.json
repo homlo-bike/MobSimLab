@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Brandstofaccijns per liter die de overheid misloopt als autoritten overstappen (0: niet meegeteld)",
     "appraisal.fuel_tax.litres_per_km": "Brandstof die een auto per km verbruikt, voor de gederfde accijns",
     "appraisal.equity.count": "Verdelingsgewichten op het reizigersvoordeel: 1 naast de ongewogen resultaten getoond, 0 niet meegeteld",
-    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten"
+    "appraisal.equity.elasticity": "Elasticiteit van het marginale nut van inkomen in de verdelingsgewichten",
+    "appraisal.confidence.high_below": "Betrouwbaarheid: hoog als minder dan dit aandeel van een resultaat op ongecontroleerde waarden rust",
+    "appraisal.confidence.low_from": "Betrouwbaarheid: laag als ten minste dit aandeel van een resultaat op ongecontroleerde waarden rust"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

@@ -350,7 +350,8 @@
     "352f88c9": "mai tsara tafiya: ajiye keke ka hau",
     "645d7843": "kimantawa: fa'idar lafiya",
     "02807b7f": "kimantawa: harajin mai da aka rasa",
-    "26f0b2fe": "kimantawa: wa ke amfana"
+    "26f0b2fe": "kimantawa: wa ke amfana",
+    "04549c99": "kimantawa: matakan amincewa"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Babu wata buɗaɗɗiyar majiya da ke ba da harajin mai na kowace ƙasa, don haka 0 ne har sai kun shigar da harajin ƙasarku kan kowace lita. Canja wuri ne, ba asara ba ga al'umma: ba ya canza ENPV, kuma ana ƙirga shi a matsayin kuɗi ga kasafin gwamnati a cikin rabon fa'idoji da jimillar kuɗin gwamnati.",
     "3b9e5ce2": "Matsakaiciyar mota tana fitar da kg 0.167 na CO2e a kowace kilomita daga bututun hayaƙi (DESNZ 2024), lita ɗaya ta fetur ko dizal kuma kusan kg 2.1 zuwa 2.5, don haka kusan lita 0.07 a kowace kilomita. Tsofaffin motoci da tituna masu cunkoso suna ƙona fiye da haka.",
     "eede947a": "Kuɗi ɗaya yana da ƙima fiye ga gidan da ya fi talauci. Green Book tana ba da damar auna fa'idodi bisa kuɗin shigar waɗanda suka samu, kuma tana buƙatar a nuna sakamakon da aka auna kusa da wanda ba a auna ba, ba a madadinsa ba. A kashe ta tsohuwa; zaɓinku ne — ba ya canjawa a lissafin Monte Carlo.",
-    "86649419": "Green Book (2026) tana auna fa'idar rukuni da (tsakiyar kuɗin shigar ƙasa ÷ na rukunin) zuwa ƙarfin 1.25. Bitar ƙimar ragi ta ba da shawarar 1.25: ra'ayoyin masana suna kusa da 1, shaidun gwaji na Birtaniya kuma kusa da 1.5, waɗanda su ne ƙima mafi ƙasa da mafi sama."
+    "86649419": "Green Book (2026) tana auna fa'idar rukuni da (tsakiyar kuɗin shigar ƙasa ÷ na rukunin) zuwa ƙarfin 1.25. Bitar ƙimar ragi ta ba da shawarar 1.25: ra'ayoyin masana suna kusa da 1, shaidun gwaji na Birtaniya kuma kusa da 1.5, waɗanda su ne ƙima mafi ƙasa da mafi sama.",
+    "b26f1abe": "Babu jagorar da ta sanya iyaka. Sakamakon da ƙasa da kashi ɗaya cikin uku na rashin tabbacinsa ya dogara kan ƙimomin da babu wanda ya duba ya fi tsayawa kan bayananka da tushen da aka karanta; canja rabon don ya dace da bitarka.",
+    "7f9beb2c": "Babu jagorar da ta sanya iyaka. Idan yawancin rashin tabbacin sakamako ya dogara kan ƙimomin tsoho da ba a duba ba, sakamakon yana faɗin abu game da waɗannan ƙimomin fiye da aikin; canja rabon don ya dace da bitarka."
   }
 }

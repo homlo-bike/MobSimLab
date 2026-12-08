@@ -350,7 +350,8 @@
     "352f88c9": "onye nhazi njem: dọba ịnyịnya ígwè ma bata",
     "645d7843": "ntụle: uru ahụike",
     "02807b7f": "ntụle: ụtụ mmanụ furu efu",
-    "26f0b2fe": "ntụle: onye na-erite uru"
+    "26f0b2fe": "ntụle: onye na-erite uru",
+    "04549c99": "nyocha: ọkwa ntụkwasị obi"
   },
   "rationale": {
     "009596c6": "Ibu ntụaka EN 15663 maka ọrụ obodo/mpụga obodo; 6/m² dị ka mkpagide zuru oke.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Ọ dịghị isi mmalite mepere emepe na-enye ụtụ mmanụ nke mba ọ bụla, ya mere ọ bụ 0 ruo mgbe ị tinyere ụtụ mba gị kwa lita. Ọ bụ mbufe ego, ọ bụghị mfu nye ọha: ọ naghị agbanwe ENPV, a na-agụkwa ya dị ka ụgwọ maka mmefu ego ọha n'oke uru na ụgwọ zuru ezu nke gọọmentị.",
     "3b9e5ce2": "Ụgbọala nkịtị na-ewepụta kg 0.167 CO2e kwa kilomita site na ọkpọkọ anwụrụ (DESNZ 2024), otu lita petrol ma ọ bụ diesel dịkwa ihe dịka kg 2.1 ruo 2.5, ya bụ ihe dịka lita 0.07 kwa kilomita. Ụgbọala ochie na okporo ụzọ jupụtara na-ere karịa.",
     "eede947a": "Otu ego ahụ dị oke ọnụ ahịa karịa nye ezinụlọ dara ogbenye. Green Book na-ekwe ka e tụọ uru dịka ego mbata nke ndị natara ya, ma na-achọ ka e gosi nsonaazụ e tụrụ n'akụkụ ndị a na-atụghị, ọ bụghị n'ọnọdụ ha. Agbanyụrụ ya na mbụ; ọ bụ nhọrọ gị — ọ naghị agbanwe na ngụkọ Monte Carlo.",
-    "86649419": "Green Book (2026) na-atụ uru otu site na (ego mbata etiti mba ÷ nke otu ahụ) n'ike 1.25. Nyocha ọnụego mbelata ya na-atụ aro 1.25: echiche ndị ọkachamara dị nso 1, ihe akaebe nnwale Britain dịkwa nso 1.5, ndị bụ uru dị ala na nke dị elu."
+    "86649419": "Green Book (2026) na-atụ uru otu site na (ego mbata etiti mba ÷ nke otu ahụ) n'ike 1.25. Nyocha ọnụego mbelata ya na-atụ aro 1.25: echiche ndị ọkachamara dị nso 1, ihe akaebe nnwale Britain dịkwa nso 1.5, ndị bụ uru dị ala na nke dị elu.",
+    "b26f1abe": "Ọ dịghị nduzi nyere oke. Nsonaazụ nke ihe na-erughị otu ụzọ n'ime atọ nke ejighị n'aka ya dabere n'uru ndị ọ dịghị onye lere anya na-adabere ọkachasị na data gị na isi mmalite a gụrụ; gbanwee òkè ahụ ka o kwekọọ na nyocha gị.",
+    "7f9beb2c": "Ọ dịghị nduzi nyere oke. Mgbe ọtụtụ ejighị n'aka nke nsonaazụ dabere n'uru ndabara a na-elebabeghị anya, nsonaazụ ahụ na-ekwu karịa banyere uru ndị ahụ karịa banyere ọrụ ahụ; gbanwee òkè ahụ ka o kwekọọ na nyocha gị."
   }
 }

@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Imposto sobre combustível por litro que o governo perde quando as viagens de carro mudam (0: não contado)",
     "appraisal.fuel_tax.litres_per_km": "Combustível que um carro consome por km, para o imposto perdido",
     "appraisal.equity.count": "Pesos de equidade no benefício dos usuários: 1 mostrados ao lado dos resultados sem peso, 0 não contados",
-    "appraisal.equity.elasticity": "Elasticidade da utilidade marginal da renda nos pesos de equidade"
+    "appraisal.equity.elasticity": "Elasticidade da utilidade marginal da renda nos pesos de equidade",
+    "appraisal.confidence.high_below": "Nível de confiança: alto quando menos que esta parcela de um resultado se apoia em valores não verificados",
+    "appraisal.confidence.low_from": "Nível de confiança: baixo quando pelo menos esta parcela de um resultado se apoia em valores não verificados"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

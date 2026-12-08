@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "የመኪና ጉዞዎች ሲቀየሩ መንግሥት በሊትር የሚያጣው የነዳጅ ታክስ (0፦ አልተቆጠረም)",
     "appraisal.fuel_tax.litres_per_km": "መኪና በኪሎ ሜትር የሚያቃጥለው ነዳጅ፣ ለጠፋው ታክስ",
     "appraisal.equity.count": "በተጠቃሚዎች ጥቅም ላይ የፍትሐዊነት ክብደቶች፦ 1 ክብደት ከሌላቸው ውጤቶች ጎን ይታያል፣ 0 አልተቆጠረም",
-    "appraisal.equity.elasticity": "በፍትሐዊነት ክብደቶች ውስጥ የገቢ ኅዳግ ጠቀሜታ ተለዋዋጭነት"
+    "appraisal.equity.elasticity": "በፍትሐዊነት ክብደቶች ውስጥ የገቢ ኅዳግ ጠቀሜታ ተለዋዋጭነት",
+    "appraisal.confidence.high_below": "የእምነት ደረጃ፦ ከውጤቱ ከዚህ ድርሻ ያነሰው ባልተፈተሹ እሴቶች ላይ ሲመሠረት ከፍተኛ",
+    "appraisal.confidence.low_from": "የእምነት ደረጃ፦ ከውጤቱ ቢያንስ ይህ ድርሻ ባልተፈተሹ እሴቶች ላይ ሲመሠረት ዝቅተኛ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

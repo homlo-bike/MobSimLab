@@ -350,7 +350,8 @@
     "352f88c9": "planer podróży: rower i jedź",
     "645d7843": "ocena: korzyść zdrowotna",
     "02807b7f": "ocena: utracona akcyza paliwowa",
-    "26f0b2fe": "ocena: kto zyskuje"
+    "26f0b2fe": "ocena: kto zyskuje",
+    "04549c99": "ocena: poziomy wiarygodności"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Żadne otwarte źródło nie podaje akcyzy paliwowej dla każdego kraju, więc wynosi 0, dopóki nie wpiszesz akcyzy swojego kraju za litr. To transfer, nie strata dla społeczeństwa: nie zmienia ENPV i liczy się jako koszt dla budżetu publicznego we wskaźniku korzyści do kosztu netto dla państwa.",
     "3b9e5ce2": "Przeciętny samochód emituje 0,167 kg CO2e na km z rury wydechowej (DESNZ 2024), a litr benzyny lub oleju napędowego około 2,1–2,5 kg, czyli około 0,07 litra na km. Starsze auta i zakorkowane ulice spalają więcej.",
     "eede947a": "Ta sama kwota jest więcej warta dla uboższego gospodarstwa domowego. Green Book pozwala ważyć korzyści dochodem tych, którzy je otrzymują, i wymaga pokazywania wyników ważonych obok nieważonych, nigdy zamiast nich. Domyślnie wyłączone; Twój wybór — stały w obliczeniu Monte Carlo.",
-    "86649419": "Green Book (2026) waży korzyść grupy przez (mediana dochodu w kraju ÷ mediana grupy) do potęgi 1,25. Jego przegląd stopy dyskontowej zaleca 1,25: opinie ekspertów skupiają się wokół 1, a brytyjskie dane empiryczne wokół 1,5, co daje wartość niską i wysoką."
+    "86649419": "Green Book (2026) waży korzyść grupy przez (mediana dochodu w kraju ÷ mediana grupy) do potęgi 1,25. Jego przegląd stopy dyskontowej zaleca 1,25: opinie ekspertów skupiają się wokół 1, a brytyjskie dane empiryczne wokół 1,5, co daje wartość niską i wysoką.",
+    "b26f1abe": "Żaden poradnik nie ustala progu. Wynik, którego niepewność w mniej niż jednej trzeciej opiera się na wartościach, których nikt nie sprawdził, stoi głównie na Twoich danych i przeczytanych źródłach; dostosuj udział do swojego przeglądu.",
+    "7f9beb2c": "Żaden poradnik nie ustala progu. Gdy większość niepewności wyniku opiera się na niesprawdzonych wartościach domyślnych, wynik mówi więcej o tych wartościach niż o projekcie; dostosuj udział do swojego przeglądu."
   }
 }

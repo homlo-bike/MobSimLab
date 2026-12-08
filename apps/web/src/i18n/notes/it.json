@@ -350,7 +350,8 @@
     "352f88c9": "pianificatore di viaggio: bici più trasporto pubblico",
     "645d7843": "valutazione: beneficio per la salute",
     "02807b7f": "valutazione: accisa sui carburanti persa",
-    "26f0b2fe": "valutazione: chi ci guadagna"
+    "26f0b2fe": "valutazione: chi ci guadagna",
+    "04549c99": "valutazione: livelli di affidabilità"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Nessuna fonte aperta dà l'accisa sui carburanti di ogni paese, quindi è 0 finché non inserisci quella del tuo paese al litro. È un trasferimento, non una perdita per la società: non cambia il VANE e conta come costo per il bilancio pubblico nel rapporto tra benefici e costo netto per lo Stato.",
     "3b9e5ce2": "Un'auto media emette 0,167 kg di CO2e per km allo scarico (DESNZ 2024) e un litro di benzina o gasolio circa 2,1–2,5 kg, quindi circa 0,07 litri per km. Le auto più vecchie e le strade congestionate consumano di più.",
     "eede947a": "Una stessa somma vale di più per una famiglia più povera. Il Green Book consente di pesare i benefici secondo il reddito di chi li riceve e chiede di mostrare i risultati pesati accanto a quelli non pesati, mai al loro posto. Disattivato per impostazione predefinita; vostra scelta — fissa nel calcolo Monte Carlo.",
-    "86649419": "Il Green Book (2026) pesa il beneficio di un gruppo con (reddito mediano nazionale ÷ quello del gruppo) elevato a 1,25. La sua revisione del tasso di sconto raccomanda 1,25: i pareri degli esperti si collocano vicino a 1 e l'evidenza empirica britannica vicino a 1,5, che danno il valore basso e quello alto."
+    "86649419": "Il Green Book (2026) pesa il beneficio di un gruppo con (reddito mediano nazionale ÷ quello del gruppo) elevato a 1,25. La sua revisione del tasso di sconto raccomanda 1,25: i pareri degli esperti si collocano vicino a 1 e l'evidenza empirica britannica vicino a 1,5, che danno il valore basso e quello alto.",
+    "b26f1abe": "Nessuna guida fissa una soglia. Un risultato la cui incertezza poggia per meno di un terzo su valori che nessuno ha verificato si basa soprattutto sui vostri dati e su fonti lette; adattate la quota alla vostra revisione.",
+    "7f9beb2c": "Nessuna guida fissa una soglia. Quando la maggior parte dell'incertezza di un risultato poggia su valori predefiniti non verificati, il risultato dice più di quei valori che del progetto; adattate la quota alla vostra revisione."
   }
 }

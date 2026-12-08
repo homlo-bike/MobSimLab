@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "車のトリップが転換したときに政府が失う 1 リットルあたりの燃料税（0：計上しない）",
     "appraisal.fuel_tax.litres_per_km": "乗用車が 1 km に使う燃料（失われる燃料税用）",
     "appraisal.equity.count": "利用者便益の公平性ウェイト：1 はウェイトなしの結果と並べて表示、0 は含めない",
-    "appraisal.equity.elasticity": "公平性ウェイトにおける所得の限界効用の弾力性"
+    "appraisal.equity.elasticity": "公平性ウェイトにおける所得の限界効用の弾力性",
+    "appraisal.confidence.high_below": "信頼度：結果のうち未確認の値に依存する割合がこの値未満なら高",
+    "appraisal.confidence.low_from": "信頼度：結果のうち未確認の値に依存する割合がこの値以上なら低"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",

@@ -848,6 +848,23 @@ export const economicsId = {
   "apr.group.equity": "Siapa yang diuntungkan",
   "apr.choice.equity.0": "Tidak dihitung",
   "apr.choice.equity.1": "Ditampilkan di samping hasil",
+  "apr.group.confidence": "Tingkat keyakinan",
+  "apr.units.title": "Dalam satuan yang mudah dipahami",
+  "apr.units.perKm":
+    "pembangunan {value} per km jalur ({km} km), dibandingkan {low}–{high} untuk pekerjaan yang sama di pustaka biaya (dari Transit Costs Project)",
+  "apr.units.perTrip": "biaya ekonomi {value} per perjalanan",
+  "apr.units.perResident": "manfaat {value} per penduduk wilayah proyek per tahun",
+  "apr.units.tonnes": "{value} t CO2e dihemat per tahun",
+  "apr.conf.title": "Seberapa jauh hasil dapat dipercaya",
+  "apr.conf.note":
+    "Setiap masukan diagram tornado digeser dari nilai rendah ke nilai tinggi; tingkat ini menunjukkan berapa bagian perubahan hasil yang berasal dari nilai yang belum diperiksa siapa pun, dibandingkan nilai yang Anda masukkan atau yang sumbernya sudah dibaca. Nilai dari tabel biaya, perhitungan permintaan, dan tabel manfaat dihitung menurut porsi nilai yang sudah diperiksa atau milik Anda di tiap tabel.",
+  "apr.conf.col.result": "Hasil",
+  "apr.conf.col.level": "Keyakinan",
+  "apr.conf.col.why": "Alasan",
+  "apr.conf.level.high": "Tinggi",
+  "apr.conf.level.medium": "Sedang",
+  "apr.conf.level.low": "Rendah",
+  "apr.conf.why": "{share} bertumpu pada nilai yang belum diperiksa, terutama: {inputs}",
   "apr.gains.access.title": "Akses dalam 45 menit dengan angkutan umum, menurut kelompok pendapatan",
   "apr.gains.access.note":
     "Rata-rata jangkauan penduduk setiap kelompok, sebelum → sesudah skenario, dari akses ke peluang di tab GIS.",

@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "小汽车出行转移时政府每升损失的燃油税（0：不计入）",
     "appraisal.fuel_tax.litres_per_km": "小汽车每公里油耗，用于损失的燃油税",
     "appraisal.equity.count": "使用者效益的公平权重：1 与不加权结果并列显示，0 不计入",
-    "appraisal.equity.elasticity": "公平权重中收入边际效用的弹性"
+    "appraisal.equity.elasticity": "公平权重中收入边际效用的弹性",
+    "appraisal.confidence.high_below": "可信度等级：结果依赖未核查数值的比例低于此值时为高",
+    "appraisal.confidence.low_from": "可信度等级：结果依赖未核查数值的比例达到此值时为低"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

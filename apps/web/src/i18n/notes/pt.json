@@ -350,7 +350,8 @@
     "352f88c9": "planejador de viagens: bicicleta e transporte público",
     "645d7843": "avaliação: benefício de saúde",
     "02807b7f": "avaliação: imposto sobre combustível perdido",
-    "26f0b2fe": "avaliação: quem ganha"
+    "26f0b2fe": "avaliação: quem ganha",
+    "04549c99": "avaliação: níveis de confiança"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Nenhuma fonte aberta dá o imposto sobre combustível de cada país, por isso ele é 0 até que você informe o do seu país por litro. É uma transferência, não uma perda para a sociedade: não muda o VPLE e conta como custo para o orçamento público na razão dos benefícios ao custo líquido para o governo.",
     "3b9e5ce2": "Um carro médio emite 0,167 kg de CO2e por km no escapamento (DESNZ 2024) e um litro de gasolina ou diesel cerca de 2,1 a 2,5 kg, ou seja, cerca de 0,07 litro por km. Carros mais velhos e ruas congestionadas consomem mais.",
     "eede947a": "O mesmo valor em dinheiro vale mais para uma família mais pobre. O Green Book permite pesar os benefícios pela renda de quem os recebe e pede que os resultados ponderados sejam mostrados ao lado dos não ponderados, nunca no lugar deles. Desligado por padrão; sua escolha — fixa no cálculo de Monte Carlo.",
-    "86649419": "O Green Book (2026) pesa o benefício de um grupo por (renda mediana nacional ÷ a do grupo) elevada a 1,25. Sua revisão da taxa de desconto recomenda 1,25: as opiniões de especialistas ficam perto de 1 e a evidência empírica britânica perto de 1,5, o que dá os valores baixo e alto."
+    "86649419": "O Green Book (2026) pesa o benefício de um grupo por (renda mediana nacional ÷ a do grupo) elevada a 1,25. Sua revisão da taxa de desconto recomenda 1,25: as opiniões de especialistas ficam perto de 1 e a evidência empírica britânica perto de 1,5, o que dá os valores baixo e alto.",
+    "b26f1abe": "Nenhum guia fixa um limite. Um resultado cuja incerteza se apoia em menos de um terço em valores que ninguém verificou se baseia sobretudo nos seus dados e em fontes lidas; ajuste a parcela à sua revisão.",
+    "7f9beb2c": "Nenhum guia fixa um limite. Quando a maior parte da incerteza de um resultado se apoia em valores padrão não verificados, o resultado diz mais sobre esses valores do que sobre o projeto; ajuste a parcela à sua revisão."
   }
 }

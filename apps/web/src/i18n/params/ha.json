@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Harajin mai kan kowace lita da gwamnati ke rasawa idan tafiye-tafiyen mota suka sauya (0: ba a ƙirga ba)",
     "appraisal.fuel_tax.litres_per_km": "Man da mota ke ƙonawa a kowace kilomita, don harajin da aka rasa",
     "appraisal.equity.count": "Nauyin adalci kan fa'idar masu amfani: 1 ana nunawa kusa da sakamakon da ba shi da nauyi, 0 ba a ƙidaya ba",
-    "appraisal.equity.elasticity": "Sassaucin ƙarin amfanin kuɗin shiga a cikin nauyin adalci"
+    "appraisal.equity.elasticity": "Sassaucin ƙarin amfanin kuɗin shiga a cikin nauyin adalci",
+    "appraisal.confidence.high_below": "Matakin amincewa: babba idan ƙasa da wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba",
+    "appraisal.confidence.low_from": "Matakin amincewa: ƙasa idan aƙalla wannan rabo na sakamako ya dogara kan ƙimomin da ba a duba ba"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

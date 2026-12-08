@@ -350,7 +350,8 @@
     "352f88c9": "lập kế hoạch hành trình: gửi xe đạp và đi tiếp",
     "645d7843": "đánh giá: lợi ích sức khỏe",
     "02807b7f": "đánh giá: thuế nhiên liệu mất đi",
-    "26f0b2fe": "đánh giá: ai được lợi"
+    "26f0b2fe": "đánh giá: ai được lợi",
+    "04549c99": "thẩm định: mức độ tin cậy"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Không có nguồn mở nào cho thuế nhiên liệu của mọi quốc gia, nên nó bằng 0 cho đến khi bạn nhập thuế mỗi lít của nước mình. Đây là khoản chuyển giao, không phải tổn thất cho xã hội: nó không thay đổi ENPV và được tính là chi phí cho ngân sách công trong tỷ số lợi ích trên chi phí ròng của chính phủ.",
     "3b9e5ce2": "Một ô tô trung bình thải 0,167 kg CO2e mỗi km từ ống xả (DESNZ 2024) và một lít xăng hoặc dầu diesel khoảng 2,1 đến 2,5 kg, tức khoảng 0,07 lít mỗi km. Xe cũ hơn và đường tắc nghẽn đốt nhiều hơn.",
     "eede947a": "Cùng một số tiền có giá trị hơn với hộ nghèo hơn. Green Book cho phép gán trọng số cho lợi ích theo thu nhập của người nhận, và yêu cầu hiển thị kết quả có trọng số bên cạnh kết quả không trọng số, không bao giờ thay thế. Mặc định tắt; do bạn chọn — giữ cố định trong tính toán Monte Carlo.",
-    "86649419": "Green Book (2026) gán trọng số cho lợi ích của một nhóm bằng (thu nhập trung vị cả nước ÷ của nhóm) mũ 1,25. Bản rà soát tỷ lệ chiết khấu khuyến nghị 1,25: ý kiến chuyên gia quanh 1 và bằng chứng thực nghiệm của Anh quanh 1,5, là giá trị thấp và cao."
+    "86649419": "Green Book (2026) gán trọng số cho lợi ích của một nhóm bằng (thu nhập trung vị cả nước ÷ của nhóm) mũ 1,25. Bản rà soát tỷ lệ chiết khấu khuyến nghị 1,25: ý kiến chuyên gia quanh 1 và bằng chứng thực nghiệm của Anh quanh 1,5, là giá trị thấp và cao.",
+    "b26f1abe": "Không hướng dẫn nào đặt ngưỡng. Một kết quả có độ bất định dựa dưới một phần ba vào các giá trị chưa ai kiểm tra thì chủ yếu dựa trên dữ liệu của bạn và các nguồn đã đọc; hãy chỉnh tỷ lệ theo việc rà soát của bạn.",
+    "7f9beb2c": "Không hướng dẫn nào đặt ngưỡng. Khi phần lớn độ bất định của một kết quả dựa vào các giá trị mặc định chưa kiểm tra, kết quả nói về các giá trị đó nhiều hơn là về dự án; hãy chỉnh tỷ lệ theo việc rà soát của bạn."
   }
 }

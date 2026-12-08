@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Taxe sur les carburants par litre que l'État perd quand les trajets en voiture changent de mode (0 : non comptée)",
     "appraisal.fuel_tax.litres_per_km": "Carburant consommé par une voiture par km, pour la taxe sur les carburants perdue",
     "appraisal.equity.count": "Pondérations d'équité du bénéfice des usagers : 1 affichées à côté des résultats non pondérés, 0 non comptées",
-    "appraisal.equity.elasticity": "Élasticité de l'utilité marginale du revenu dans les pondérations d'équité"
+    "appraisal.equity.elasticity": "Élasticité de l'utilité marginale du revenu dans les pondérations d'équité",
+    "appraisal.confidence.high_below": "Niveau de confiance : élevé quand moins de cette part d'un résultat repose sur des valeurs non vérifiées",
+    "appraisal.confidence.low_from": "Niveau de confiance : faible quand au moins cette part d'un résultat repose sur des valeurs non vérifiées"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

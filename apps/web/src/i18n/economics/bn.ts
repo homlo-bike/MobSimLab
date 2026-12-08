@@ -832,6 +832,23 @@ export const economicsBn = {
   "apr.group.equity": "কে লাভবান হয়",
   "apr.choice.equity.0": "গণনা করা হয়নি",
   "apr.choice.equity.1": "ফলাফলের পাশে দেখানো",
+  "apr.group.confidence": "আস্থার স্তর",
+  "apr.units.title": "বোধগম্য এককে",
+  "apr.units.perKm":
+    "নির্মাণ লাইনের প্রতি কিমি {value} ({km} কিমি), খরচ গ্রন্থাগারে একই কাজের {low}–{high} এর তুলনায় (Transit Costs Project থেকে)",
+  "apr.units.perTrip": "প্রতি যাত্রায় অর্থনৈতিক খরচ {value}",
+  "apr.units.perResident": "প্রকল্প এলাকার প্রতি বাসিন্দার বছরে সুবিধা {value}",
+  "apr.units.tonnes": "বছরে {value} t CO2e সাশ্রয়",
+  "apr.conf.title": "ফলাফলে কতটা ভরসা করা যায়",
+  "apr.conf.note":
+    "টর্নেডো চার্টের প্রতিটি ইনপুট তার নিম্ন মান থেকে উচ্চ মানে সরানো হয়; স্তরটি বলে ফলাফলের পরিবর্তনের কতটা আসে এমন মান থেকে যা কেউ যাচাই করেনি, আর কতটা আসে আপনার দেওয়া বা উৎস পড়া হয়েছে এমন মান থেকে। খরচের সারণি, চাহিদার হিসাব ও সুবিধার সারণির মানগুলো প্রতিটি সারণিতে যাচাই করা বা আপনার নিজের মানের অংশ অনুযায়ী গোনা হয়।",
+  "apr.conf.col.result": "ফলাফল",
+  "apr.conf.col.level": "আস্থা",
+  "apr.conf.col.why": "কেন",
+  "apr.conf.level.high": "উচ্চ",
+  "apr.conf.level.medium": "মাঝারি",
+  "apr.conf.level.low": "নিম্ন",
+  "apr.conf.why": "{share} অযাচাইকৃত মানের ওপর নির্ভর করে, বিশেষত: {inputs}",
   "apr.gains.access.title": "গণপরিবহনে 45 মিনিটে পৌঁছানো, আয়ের দল অনুযায়ী",
   "apr.gains.access.note":
     "প্রতিটি দলের বাসিন্দাদের গড় নাগাল, পরিস্থিতির আগে → পরে, GIS ট্যাবের সুযোগে পৌঁছানো থেকে।",

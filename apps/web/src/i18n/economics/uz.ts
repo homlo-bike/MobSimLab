@@ -857,6 +857,23 @@ export const economicsUz = {
   "apr.group.equity": "Kim yutadi",
   "apr.choice.equity.0": "Hisobga olinmaydi",
   "apr.choice.equity.1": "Natijalar yonida ko‘rsatiladi",
+  "apr.group.confidence": "Ishonch darajalari",
+  "apr.units.title": "Tushunarli birliklarda",
+  "apr.units.perKm":
+    "qurilish liniyaning har km iga {value} ({km} km), xarajatlar kutubxonasidagi xuddi shunday ishlar uchun {low}–{high} ga qarshi (Transit Costs Project maʼlumotlari)",
+  "apr.units.perTrip": "har bir safarga iqtisodiy xarajat {value}",
+  "apr.units.perResident": "loyiha hududining har bir aholisiga yiliga {value} foyda",
+  "apr.units.tonnes": "yiliga {value} t CO2e tejaladi",
+  "apr.conf.title": "Natijalarga qanchalik ishonish mumkin",
+  "apr.conf.note":
+    "Tornado diagrammasining har bir kirish qiymati past qiymatidan yuqori qiymatiga suriladi; daraja natija oʻzgarishining qancha qismi hech kim tekshirmagan qiymatlardan, qancha qismi siz kiritgan yoki manbasi oʻqilgan qiymatlardan kelishini koʻrsatadi. Xarajat jadvallari, talab hisobi va foyda jadvallaridagi qiymatlar har bir jadvaldagi tekshirilgan yoki oʻz qiymatlaringiz ulushi boʻyicha hisoblanadi.",
+  "apr.conf.col.result": "Natija",
+  "apr.conf.col.level": "Ishonch",
+  "apr.conf.col.why": "Nega",
+  "apr.conf.level.high": "Yuqori",
+  "apr.conf.level.medium": "Oʻrtacha",
+  "apr.conf.level.low": "Past",
+  "apr.conf.why": "{share} tekshirilmagan qiymatlarga tayanadi, ayniqsa: {inputs}",
   "apr.gains.access.title": "Jamoat transportida 45 daqiqada yetib borish, daromad guruhi bo‘yicha",
   "apr.gains.access.note":
     "Har bir guruh aholisining o‘rtacha yetib borishi, ssenariydan oldin → keyin, GIS yorlig‘idagi imkoniyatlarga yetib borishdan.",

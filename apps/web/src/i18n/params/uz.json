@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Mashina safarlari o'zgarganda davlat litriga yo'qotadigan yoqilg'i aksizi (0: hisoblanmaydi)",
     "appraisal.fuel_tax.litres_per_km": "Avtomobil km ga yoqadigan yoqilg'i, yo'qotilgan aksiz uchun",
     "appraisal.equity.count": "Yo‘lovchilar foydasiga adolat vaznlari: 1 — vaznsiz natijalar yonida ko‘rsatiladi, 0 — hisobga olinmaydi",
-    "appraisal.equity.elasticity": "Adolat vaznlaridagi daromadning chekli foydaliligi elastikligi"
+    "appraisal.equity.elasticity": "Adolat vaznlaridagi daromadning chekli foydaliligi elastikligi",
+    "appraisal.confidence.high_below": "Ishonch darajasi: natijaning shu ulushidan kami tekshirilmagan qiymatlarga tayansa, yuqori",
+    "appraisal.confidence.low_from": "Ishonch darajasi: natijaning kamida shu ulushi tekshirilmagan qiymatlarga tayansa, past"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

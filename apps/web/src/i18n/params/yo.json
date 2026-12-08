@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Owó-orí epo fún lítà kan tí ìjọba pàdánù nígbà tí ìrìn-àjò ọkọ̀ bá yí padà (0: a kò kà á)",
     "appraisal.fuel_tax.litres_per_km": "Epo tí ọkọ̀ ń jó fún kìlómítà kan, fún owó-orí tí ó sọnù",
     "appraisal.equity.count": "Ìwọ̀n òdodo lórí àǹfààní àwọn olùlò: 1 a fi hàn lẹ́gbẹ̀ẹ́ àbájáde aláìní ìwọ̀n, 0 a kò kà á",
-    "appraisal.equity.elasticity": "Ìrọ̀rùn ìwúlò àfikún owó-wíwọlé nínú ìwọ̀n òdodo"
+    "appraisal.equity.elasticity": "Ìrọ̀rùn ìwúlò àfikún owó-wíwọlé nínú ìwọ̀n òdodo",
+    "appraisal.confidence.high_below": "Ìpele ìgbẹ́kẹ̀lé: gíga nígbà tí ó kéré sí ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò",
+    "appraisal.confidence.low_from": "Ìpele ìgbẹ́kẹ̀lé: kékeré nígbà tí ó kéré tán ìpín yìí ti àbájáde gbára lé iye tí a kò ṣàyẹ̀wò"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",

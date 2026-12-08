@@ -871,6 +871,23 @@ export const economicsPl = {
   "apr.group.equity": "Kto zyskuje",
   "apr.choice.equity.0": "Pominięte",
   "apr.choice.equity.1": "Pokazane obok wyników",
+  "apr.group.confidence": "Poziomy wiarygodności",
+  "apr.units.title": "W zrozumiałych jednostkach",
+  "apr.units.perKm":
+    "budowa {value} na km linii ({km} km), wobec {low}–{high} dla tych samych robót w bibliotece kosztów (z Transit Costs Project)",
+  "apr.units.perTrip": "koszt ekonomiczny {value} na podróż",
+  "apr.units.perResident": "korzyści {value} na mieszkańca obszaru projektu rocznie",
+  "apr.units.tonnes": "{value} t CO2e oszczędzone rocznie",
+  "apr.conf.title": "Na ile ufać wynikom",
+  "apr.conf.note":
+    "Każde wejście wykresu tornado przesuwa się od niskiej do wysokiej wartości; poziom mówi, jaka część zmiany wyniku pochodzi z wartości, których nikt nie sprawdził, wobec wartości wpisanych przez Ciebie lub ze źródeł przeczytanych. Wartości z tabel kosztów, obliczenia popytu i tabel korzyści liczą się według udziału sprawdzonych lub własnych wartości danej tabeli.",
+  "apr.conf.col.result": "Wynik",
+  "apr.conf.col.level": "Wiarygodność",
+  "apr.conf.col.why": "Dlaczego",
+  "apr.conf.level.high": "Wysoka",
+  "apr.conf.level.medium": "Średnia",
+  "apr.conf.level.low": "Niska",
+  "apr.conf.why": "{share} opiera się na niesprawdzonych wartościach, głównie: {inputs}",
   "apr.gains.access.title": "Dostępność w 45 minut transportem publicznym, według grupy dochodowej",
   "apr.gains.access.note":
     "Średni zasięg mieszkańców każdej grupy, przed → po scenariuszu, z dostępności celów w karcie GIS.",

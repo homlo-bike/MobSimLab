@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Thuế nhiên liệu mỗi lít mà chính phủ mất khi các chuyến ô tô chuyển đổi (0: không tính)",
     "appraisal.fuel_tax.litres_per_km": "Nhiên liệu ô tô đốt mỗi km, cho thuế mất đi",
     "appraisal.equity.count": "Trọng số công bằng trên lợi ích người sử dụng: 1 hiển thị bên cạnh kết quả không trọng số, 0 không tính",
-    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng"
+    "appraisal.equity.elasticity": "Độ co giãn của độ thỏa dụng biên của thu nhập trong trọng số công bằng",
+    "appraisal.confidence.high_below": "Mức tin cậy: cao khi ít hơn tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra",
+    "appraisal.confidence.low_from": "Mức tin cậy: thấp khi ít nhất tỷ lệ này của một kết quả dựa trên giá trị chưa kiểm tra"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

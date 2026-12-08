@@ -350,7 +350,8 @@
     "352f88c9": "planificador de viajes: bicicleta y transporte público",
     "645d7843": "evaluación: beneficio de salud",
     "02807b7f": "evaluación: impuesto sobre el combustible perdido",
-    "26f0b2fe": "evaluación: quién gana"
+    "26f0b2fe": "evaluación: quién gana",
+    "04549c99": "evaluación: niveles de confianza"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1265,6 +1266,8 @@
     "fb0130d6": "Ninguna fuente abierta da el impuesto sobre el combustible de cada país, así que es 0 hasta que introduzca el de su país por litro. Es una transferencia, no una pérdida para la sociedad: no cambia el VANE y cuenta como coste para el presupuesto público en la razón de beneficios al coste neto para el Estado.",
     "3b9e5ce2": "Un coche medio emite 0,167 kg de CO2e por km en el escape (DESNZ 2024) y un litro de gasolina o diésel unos 2,1 a 2,5 kg, es decir, unos 0,07 litros por km. Los coches más viejos y las calles congestionadas consumen más.",
     "eede947a": "Una misma cantidad de dinero vale más para un hogar más pobre. El Green Book permite ponderar los beneficios por el ingreso de quien los recibe y pide mostrar los resultados ponderados junto a los no ponderados, nunca en su lugar. Desactivado por defecto; su decisión — fija en el cálculo de Monte Carlo.",
-    "86649419": "El Green Book (2026) pondera el beneficio de un grupo por (ingreso mediano del país ÷ el del grupo) elevado a 1,25. Su revisión de la tasa de descuento recomienda 1,25: la opinión de expertos se sitúa cerca de 1 y la evidencia empírica británica cerca de 1,5, que dan el valor bajo y el alto."
+    "86649419": "El Green Book (2026) pondera el beneficio de un grupo por (ingreso mediano del país ÷ el del grupo) elevado a 1,25. Su revisión de la tasa de descuento recomienda 1,25: la opinión de expertos se sitúa cerca de 1 y la evidencia empírica británica cerca de 1,5, que dan el valor bajo y el alto.",
+    "b26f1abe": "Ninguna guía fija un umbral. Un resultado cuya incertidumbre se apoya en menos de un tercio en valores que nadie ha comprobado se basa sobre todo en sus propios datos y en fuentes leídas; ajuste la parte a su revisión.",
+    "7f9beb2c": "Ninguna guía fija un umbral. Cuando la mayor parte de la incertidumbre de un resultado se apoya en valores por defecto sin comprobar, el resultado dice más de esos valores que del proyecto; ajuste la parte a su revisión."
   }
 }

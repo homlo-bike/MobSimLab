@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Ụtụ mmanụ kwa lita gọọmentị na-efu mgbe njem ụgbọala gbanwere (0: agụghị)",
     "appraisal.fuel_tax.litres_per_km": "Mmanụ ụgbọala na-ere kwa kilomita, maka ụtụ furu efu",
     "appraisal.equity.count": "Ibu nha anya n'uru ndị ọrụ: 1 egosiri n'akụkụ nsonaazụ na-enweghị ibu, 0 agụghị ya",
-    "appraisal.equity.elasticity": "Mgbanwe nke uru mgbakwunye nke ego mbata n'ibu nha anya"
+    "appraisal.equity.elasticity": "Mgbanwe nke uru mgbakwunye nke ego mbata n'ibu nha anya",
+    "appraisal.confidence.high_below": "Ọkwa ntụkwasị obi: elu mgbe ihe na-erughị òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya",
+    "appraisal.confidence.low_from": "Ọkwa ntụkwasị obi: ala mgbe ọ dịkarịa ala òkè a nke nsonaazụ dabere n'uru a na-elebabeghị anya"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

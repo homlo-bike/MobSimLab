@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Mineralölsteuer je Liter, die dem Staat entgeht, wenn Autofahrten wechseln (0: nicht gezählt)",
     "appraisal.fuel_tax.litres_per_km": "Kraftstoff, den ein Pkw je km verbraucht, für die entgangene Mineralölsteuer",
     "appraisal.equity.count": "Verteilungsgewichte auf den Nutzen für die Fahrgäste: 1 neben den ungewichteten Ergebnissen gezeigt, 0 nicht berücksichtigt",
-    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten"
+    "appraisal.equity.elasticity": "Elastizität des Grenznutzens des Einkommens in den Verteilungsgewichten",
+    "appraisal.confidence.high_below": "Vertrauensstufe: hoch, wenn weniger als dieser Anteil eines Ergebnisses auf ungeprüften Werten beruht",
+    "appraisal.confidence.low_from": "Vertrauensstufe: niedrig, wenn mindestens dieser Anteil eines Ergebnisses auf ungeprüften Werten beruht"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

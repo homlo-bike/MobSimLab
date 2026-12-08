@@ -715,7 +715,9 @@
     "appraisal.fuel_tax.duty": "Intela kaphethiloli ngelitha ahulumeni ayilahlekelwayo lapho uhambo lwezimoto lushintsha (0: ayibalwa)",
     "appraisal.fuel_tax.litres_per_km": "Uphethiloli imoto ewushisayo ngekhilomitha, ngentela elahlekile",
     "appraisal.equity.count": "Izisindo zobulungiswa enzuzweni yabasebenzisi: 1 kuboniswa eduze kwemiphumela engenasisindo, 0 akubalwa",
-    "appraisal.equity.elasticity": "Ukuguquguquka kosizo olwengeziwe lweholo ezisindweni zobulungiswa"
+    "appraisal.equity.elasticity": "Ukuguquguquka kosizo olwengeziwe lweholo ezisindweni zobulungiswa",
+    "appraisal.confidence.high_below": "Izinga lokwethemba: liphezulu uma ngaphansi kwalesi sabelo somphumela kuncike kumanani angahlolwanga",
+    "appraisal.confidence.low_from": "Izinga lokwethemba: liphansi uma okungenani lesi sabelo somphumela kuncike kumanani angahlolwanga"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",
