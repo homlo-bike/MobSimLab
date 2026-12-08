@@ -6,6 +6,7 @@ import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
 import { liveUk } from "./live/uk";
 import { depotsUk } from "./depots/uk";
+import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
 import { tablesUk } from "./tables/uk";
 import { economicsUk } from "./economics/uk";
@@ -593,6 +594,7 @@ export const uk: Messages = {
   ...editorsUk,
   ...cargoBikeUk,
   ...depotsUk,
+  ...lineDesignUk,
   ...geodataUk,
   ...tablesUk,
   ...economicsUk,

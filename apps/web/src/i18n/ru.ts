@@ -6,6 +6,7 @@ import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
 import { liveRu } from "./live/ru";
 import { depotsRu } from "./depots/ru";
+import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
 import { tablesRu } from "./tables/ru";
 import { economicsRu } from "./economics/ru";
@@ -593,6 +594,7 @@ export const ru: Messages = {
   ...editorsRu,
   ...cargoBikeRu,
   ...depotsRu,
+  ...lineDesignRu,
   ...geodataRu,
   ...tablesRu,
   ...economicsRu,

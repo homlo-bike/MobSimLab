@@ -6,6 +6,7 @@ import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
 import { liveAm } from "./live/am";
 import { depotsAm } from "./depots/am";
+import { lineDesignAm } from "./line-design/am";
 import { geodataAm } from "./geodata/am";
 import { tablesAm } from "./tables/am";
 import { economicsAm } from "./economics/am";
@@ -573,6 +574,7 @@ export const am: Messages = {
   ...editorsAm,
   ...cargoBikeAm,
   ...depotsAm,
+  ...lineDesignAm,
   ...geodataAm,
   ...tablesAm,
   ...economicsAm,

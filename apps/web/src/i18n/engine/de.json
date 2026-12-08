@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "kein Gleis führt von {from} nach {to}",
   "rail.plan.no_track_outbound_at": "Kein Gleis verbindet die Halte in Fahrtrichtung der Linie: {gap}.",
   "rail.plan.no_track_return_at": "Kein Gleis verbindet die Halte in Gegenrichtung: {gap}.",
-  "rail.track.storage_unreached": "Kein Zug erreicht dieses Abstellgleis: Es schließt in {station} an Bahnhofsgleis {tracks} an, zu dem kein Streckengleis führt. Schließen Sie es an ein Bahnhofsgleis der Linie oder mit einer Weiche an die Strecke an."
+  "rail.track.storage_unreached": "Kein Zug erreicht dieses Abstellgleis: Es schließt in {station} an Bahnhofsgleis {tracks} an, zu dem kein Streckengleis führt. Schließen Sie es an ein Bahnhofsgleis der Linie oder mit einer Weiche an die Strecke an.",
+  "api.simulation.demand_run_not_finished_design": "der Nachfragelauf ist noch nicht fertig; Linien werden aus seinen Fahrten entworfen",
+  "api.simulation.line_design_no_options": "dieser Linienentwurf hat keine Optionen zum Speichern",
+  "api.simulation.no_such_demand_run": "kein solcher Nachfragelauf in diesem Projekt",
+  "api.simulation.no_such_line_design": "kein solcher Linienentwurf in diesem Projekt"
 }

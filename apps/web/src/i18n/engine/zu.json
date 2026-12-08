@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "akukho jantshi osuka e-{from} uya e-{to}",
   "rail.plan.no_track_outbound_at": "Akukho jantshi oxhuma izitobhi ohlangothini lolayini: {gap}.",
   "rail.plan.no_track_return_at": "Akukho jantshi oxhuma izitobhi ohlangothini lokubuya: {gap}.",
-  "rail.track.storage_unreached": "Asikho isitimela esingafika kulo jantshi lokugcina: lixhuma e-{station} kujantshi wesiteshi {tracks}, okungekho jantshi osebenzayo oholela kuwo. Lixhume kujantshi wesiteshi osetshenziswa umugqa, noma kumugqa ngeswishi."
+  "rail.track.storage_unreached": "Asikho isitimela esingafika kulo jantshi lokugcina: lixhuma e-{station} kujantshi wesiteshi {tracks}, okungekho jantshi osebenzayo oholela kuwo. Lixhume kujantshi wesiteshi osetshenziswa umugqa, noma kumugqa ngeswishi.",
+  "api.simulation.demand_run_not_finished_design": "ukusebenza kwesidingo akukaqedi; imizila iklanywa ngohambo lwakho",
+  "api.simulation.line_design_no_options": "lokhu kuklama imizila akunazo izinketho zokugcina",
+  "api.simulation.no_such_demand_run": "akukho ukusebenza kwesidingo okunjalo kule phrojekthi",
+  "api.simulation.no_such_line_design": "akukho ukuklama imizila okunjalo kule phrojekthi"
 }

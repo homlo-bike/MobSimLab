@@ -24,6 +24,7 @@ import type { Drawings } from "./useDrawings";
 
 const BenefitTables = lazyNamed(() => import("../features/benefits/BenefitTables"), "BenefitTables");
 const DemandSection = lazyNamed(() => import("../features/demand/DemandSection"), "DemandSection");
+const LineDesign = lazyNamed(() => import("../features/line-design/LineDesign"), "LineDesign");
 const CostTables = lazyNamed(() => import("../features/costs/CostTables"), "CostTables");
 const NetworkTables = lazyNamed(() => import("../features/tables/NetworkTables"), "NetworkTables");
 const TimetableTables = lazyNamed(() => import("../features/timetables/TimetableTables"), "TimetableTables");
@@ -73,6 +74,7 @@ export type TablesTabProps = {
   onBenefitEstimate: P<typeof BenefitTables>["onEstimate"];
   usedRidership: P<typeof AppraisalSection>["demand"];
   demandRuns: P<typeof DemandSection>["runs"];
+  lineDesigns: P<typeof LineDesign>["designs"];
   setups: P<typeof DemandSection>["streetSetups"];
   stopAccess: P<typeof DemandSection>["stopAccess"];
   benefitEst: P<typeof FareTables>["benefits"];
@@ -124,6 +126,7 @@ export function TablesTab({
   onBenefitEstimate,
   usedRidership,
   demandRuns,
+  lineDesigns,
   setups,
   stopAccess,
   benefitEst,
@@ -279,6 +282,17 @@ export function TablesTab({
                     <PluginCalculations
                       data={{ timetable: networkTimetable, streetLines: streetLines?.lines ?? [] }}
                     />
+                  </TablePart>
+                  <TablePart id="demand.design">
+                    <LoadingScreen>
+                      <LineDesign
+                        demandRuns={demandRuns}
+                        designs={lineDesigns}
+                        canRun={editable}
+                        currency={currency?.code ?? null}
+                        onScenariosSaved={(v) => drawings.remoteSaved("scenarios", v, null)}
+                      />
+                    </LoadingScreen>
                   </TablePart>
                 </div>
                 <div

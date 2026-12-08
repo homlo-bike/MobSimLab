@@ -6,6 +6,7 @@ import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
 import { liveFa } from "./live/fa";
 import { depotsFa } from "./depots/fa";
+import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
 import { tablesFa } from "./tables/fa";
 import { economicsFa } from "./economics/fa";
@@ -585,6 +586,7 @@ export const fa: Messages = {
   ...editorsFa,
   ...cargoBikeFa,
   ...depotsFa,
+  ...lineDesignFa,
   ...geodataFa,
   ...tablesFa,
   ...economicsFa,

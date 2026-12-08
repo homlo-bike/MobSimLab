@@ -6,6 +6,7 @@ import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
 import { liveNl } from "./live/nl";
 import { depotsNl } from "./depots/nl";
+import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
 import { tablesNl } from "./tables/nl";
 import { economicsNl } from "./economics/nl";
@@ -595,6 +596,7 @@ export const nl: Messages = {
   ...editorsNl,
   ...cargoBikeNl,
   ...depotsNl,
+  ...lineDesignNl,
   ...geodataNl,
   ...tablesNl,
   ...economicsNl,

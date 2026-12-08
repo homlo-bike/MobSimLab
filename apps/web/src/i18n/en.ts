@@ -3,6 +3,7 @@ import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
 import { liveEn } from "./live/en";
 import { depotsEn } from "./depots/en";
+import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
 import { tablesEn } from "./tables/en";
 import { economicsEn } from "./economics/en";
@@ -583,6 +584,7 @@ export const en = {
   ...editorsEn,
   ...cargoBikeEn,
   ...depotsEn,
+  ...lineDesignEn,
   ...geodataEn,
   ...tablesEn,
   ...economicsEn,

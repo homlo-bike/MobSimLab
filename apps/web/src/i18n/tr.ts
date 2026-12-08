@@ -6,6 +6,7 @@ import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
 import { liveTr } from "./live/tr";
 import { depotsTr } from "./depots/tr";
+import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
 import { tablesTr } from "./tables/tr";
 import { economicsTr } from "./economics/tr";
@@ -590,6 +591,7 @@ export const tr: Messages = {
   ...editorsTr,
   ...cargoBikeTr,
   ...depotsTr,
+  ...lineDesignTr,
   ...geodataTr,
   ...tablesTr,
   ...economicsTr,

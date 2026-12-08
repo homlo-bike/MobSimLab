@@ -8,6 +8,7 @@ import { projectRuns } from "../features/capacity/server";
 import { projectComments } from "../features/comments/api";
 import { commentNoticesApi } from "../features/comments/notices";
 import { projectDemandRuns } from "../features/demand/api";
+import { projectLineDesigns } from "../features/line-design/api";
 import { projectPopulation } from "../features/population/api";
 import { projectRoadRuns } from "../features/road-sim/api";
 import { projectResults } from "./results";
@@ -279,6 +280,8 @@ export function projectsApi(csrf: string) {
     calendarRuns: (id: string) => projectCalendarRuns(id, csrf),
     /** The project's demand model runs (AequilibraE) on the background worker, with their OD matrices. */
     demandRuns: (id: string) => projectDemandRuns(id, csrf),
+    /** The project's line designs (ADR-0049): lines and headways designed from a demand run, saved as scenarios. */
+    lineDesigns: (id: string) => projectLineDesigns(id, csrf),
     /** The project's population layers (GIS tab): imports, uploads, the layer the project uses. */
     population: (id: string) => projectPopulation(id, csrf),
     /** Comments on the project's objects: threads, replies, resolving. */

@@ -6,6 +6,7 @@ import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
 import { liveBn } from "./live/bn";
 import { depotsBn } from "./depots/bn";
+import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
 import { tablesBn } from "./tables/bn";
 import { economicsBn } from "./economics/bn";
@@ -584,6 +585,7 @@ export const bn: Messages = {
   ...editorsBn,
   ...cargoBikeBn,
   ...depotsBn,
+  ...lineDesignBn,
   ...geodataBn,
   ...tablesBn,
   ...economicsBn,

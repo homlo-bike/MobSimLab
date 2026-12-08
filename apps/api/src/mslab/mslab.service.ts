@@ -485,6 +485,8 @@ export class MslabService {
           ])
           .where("r.project_id", "=", id)
           .where("r.status", "in", [...FINISHED_RUN_STATUSES])
+          // Line designs (ADR-0049) are not carried: the options planners keep are saved as scenarios.
+          .where("r.kind", "in", [...RUN_KINDS])
           .orderBy("r.created_at")
           .execute();
         // The files the runs saved next to their results (a demand run's OD matrices), up to the size one file in
@@ -510,7 +512,7 @@ export class MslabService {
           runFileCount += saved.length;
           const run: RunFile = {
             id: r.id,
-            kind: r.kind,
+            kind: r.kind as RunFile["kind"],
             status: r.status as RunFile["status"],
             input: r.input,
             progress: r.progress ?? null,

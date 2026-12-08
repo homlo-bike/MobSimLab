@@ -6,6 +6,7 @@ import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
 import { liveDe } from "./live/de";
 import { depotsDe } from "./depots/de";
+import { lineDesignDe } from "./line-design/de";
 import { geodataDe } from "./geodata/de";
 import { tablesDe } from "./tables/de";
 import { economicsDe } from "./economics/de";
@@ -601,6 +602,7 @@ export const de: Messages = {
   ...editorsDe,
   ...cargoBikeDe,
   ...depotsDe,
+  ...lineDesignDe,
   ...geodataDe,
   ...tablesDe,
   ...economicsDe,

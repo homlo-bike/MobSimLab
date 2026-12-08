@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "kò sí ojú irin láti {from} sí {to}",
   "rail.plan.no_track_outbound_at": "Kò sí ojú irin tó so àwọn ibùdókọ̀ pọ̀ ní ìhà ìlà náà: {gap}.",
   "rail.plan.no_track_return_at": "Kò sí ojú irin tó so àwọn ibùdókọ̀ pọ̀ ní ìhà ìpadàbọ̀: {gap}.",
-  "rail.track.storage_unreached": "Kò sí ọkọ̀ ojú irin tó lè dé ọ̀nà ìpamọ́ yìí: ó so mọ́ ọ̀nà ibùdó {tracks} ní {station}, tí kò sí ọ̀nà ìrìn kankan tó lọ síbẹ̀. So ó mọ́ ọ̀nà ibùdó tí ọ̀nà náà ń lò, tàbí mọ́ ọ̀nà náà pẹ̀lú ìyípadà."
+  "rail.track.storage_unreached": "Kò sí ọkọ̀ ojú irin tó lè dé ọ̀nà ìpamọ́ yìí: ó so mọ́ ọ̀nà ibùdó {tracks} ní {station}, tí kò sí ọ̀nà ìrìn kankan tó lọ síbẹ̀. So ó mọ́ ọ̀nà ibùdó tí ọ̀nà náà ń lò, tàbí mọ́ ọ̀nà náà pẹ̀lú ìyípadà.",
+  "api.simulation.demand_run_not_finished_design": "ìṣiṣẹ́ ìbéèrè kò tíì parí; a ń ṣe àgbékalẹ̀ ọ̀nà láti inú ìrìn-àjò rẹ̀",
+  "api.simulation.line_design_no_options": "àgbékalẹ̀ ọ̀nà yìí kò ní àṣàyàn láti fi pamọ́",
+  "api.simulation.no_such_demand_run": "kò sí irú ìṣiṣẹ́ ìbéèrè bẹ́ẹ̀ nínú iṣẹ́ yìí",
+  "api.simulation.no_such_line_design": "kò sí irú àgbékalẹ̀ ọ̀nà bẹ́ẹ̀ nínú iṣẹ́ yìí"
 }

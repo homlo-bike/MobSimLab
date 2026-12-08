@@ -6,6 +6,7 @@ import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
 import { liveSw } from "./live/sw";
 import { depotsSw } from "./depots/sw";
+import { lineDesignSw } from "./line-design/sw";
 import { geodataSw } from "./geodata/sw";
 import { tablesSw } from "./tables/sw";
 import { economicsSw } from "./economics/sw";
@@ -590,6 +591,7 @@ export const sw: Messages = {
   ...editorsSw,
   ...cargoBikeSw,
   ...depotsSw,
+  ...lineDesignSw,
   ...geodataSw,
   ...tablesSw,
   ...economicsSw,

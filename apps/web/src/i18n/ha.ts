@@ -6,6 +6,7 @@ import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
 import { liveHa } from "./live/ha";
 import { depotsHa } from "./depots/ha";
+import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
 import { tablesHa } from "./tables/ha";
 import { economicsHa } from "./economics/ha";
@@ -591,6 +592,7 @@ export const ha: Messages = {
   ...editorsHa,
   ...cargoBikeHa,
   ...depotsHa,
+  ...lineDesignHa,
   ...geodataHa,
   ...tablesHa,
   ...economicsHa,

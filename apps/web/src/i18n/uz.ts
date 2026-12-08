@@ -6,6 +6,7 @@ import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
 import { liveUz } from "./live/uz";
 import { depotsUz } from "./depots/uz";
+import { lineDesignUz } from "./line-design/uz";
 import { geodataUz } from "./geodata/uz";
 import { tablesUz } from "./tables/uz";
 import { economicsUz } from "./economics/uz";
@@ -596,6 +597,7 @@ export const uz: Messages = {
   ...editorsUz,
   ...cargoBikeUz,
   ...depotsUz,
+  ...lineDesignUz,
   ...geodataUz,
   ...tablesUz,
   ...economicsUz,

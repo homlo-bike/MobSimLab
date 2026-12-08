@@ -6,6 +6,7 @@ import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
 import { liveZh } from "./live/zh";
 import { depotsZh } from "./depots/zh";
+import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
 import { tablesZh } from "./tables/zh";
 import { economicsZh } from "./economics/zh";
@@ -565,6 +566,7 @@ export const zh: Messages = {
   ...editorsZh,
   ...cargoBikeZh,
   ...depotsZh,
+  ...lineDesignZh,
   ...geodataZh,
   ...tablesZh,
   ...economicsZh,

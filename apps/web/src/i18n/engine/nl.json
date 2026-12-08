@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "geen spoor leidt van {from} naar {to}",
   "rail.plan.no_track_outbound_at": "Geen spoor verbindt de haltes in de richting van de lijn: {gap}.",
   "rail.plan.no_track_return_at": "Geen spoor verbindt de haltes in de terugrichting: {gap}.",
-  "rail.track.storage_unreached": "Geen trein kan dit opstelspoor bereiken: het sluit in {station} aan op stationsspoor {tracks}, waar geen doorgaand spoor naartoe leidt. Sluit het aan op een stationsspoor dat de lijn gebruikt, of met een wissel op de lijn."
+  "rail.track.storage_unreached": "Geen trein kan dit opstelspoor bereiken: het sluit in {station} aan op stationsspoor {tracks}, waar geen doorgaand spoor naartoe leidt. Sluit het aan op een stationsspoor dat de lijn gebruikt, of met een wissel op de lijn.",
+  "api.simulation.demand_run_not_finished_design": "de vraagberekening is nog niet klaar; lijnen worden ontworpen uit haar verplaatsingen",
+  "api.simulation.line_design_no_options": "dit lijnontwerp heeft geen opties om op te slaan",
+  "api.simulation.no_such_demand_run": "geen zo'n vraagberekening in dit project",
+  "api.simulation.no_such_line_design": "geen zo'n lijnontwerp in dit project"
 }

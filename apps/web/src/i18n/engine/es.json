@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "ninguna vía lleva de {from} a {to}",
   "rail.plan.no_track_outbound_at": "Ninguna vía une las paradas en el sentido de la línea: {gap}.",
   "rail.plan.no_track_return_at": "Ninguna vía une las paradas en el sentido de regreso: {gap}.",
-  "rail.track.storage_unreached": "Ningún tren puede llegar a esta vía de apartado: se une a {station} en la vía de estación {tracks}, a la que no llega ninguna vía de circulación. Únala a una vía de estación que use la línea, o a la línea con un desvío."
+  "rail.track.storage_unreached": "Ningún tren puede llegar a esta vía de apartado: se une a {station} en la vía de estación {tracks}, a la que no llega ninguna vía de circulación. Únala a una vía de estación que use la línea, o a la línea con un desvío.",
+  "api.simulation.demand_run_not_finished_design": "la ejecución de demanda no ha terminado; las líneas se diseñan a partir de sus viajes",
+  "api.simulation.line_design_no_options": "este diseño de líneas no tiene opciones que guardar",
+  "api.simulation.no_such_demand_run": "no existe esa ejecución de demanda en este proyecto",
+  "api.simulation.no_such_line_design": "no existe ese diseño de líneas en este proyecto"
 }

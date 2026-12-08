@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "{from} dan {to} ga hech bir yoʻl olib bormaydi",
   "rail.plan.no_track_outbound_at": "Hech bir rels yoʻli bekatlarni yoʻnalish tomonida ulamaydi: {gap}.",
   "rail.plan.no_track_return_at": "Hech bir rels yoʻli bekatlarni qaytish tomonida ulamaydi: {gap}.",
-  "rail.track.storage_unreached": "Hech bir poyezd bu turish yo'liga yeta olmaydi: u {station} da {tracks} stansiya yo'liga ulangan, unga hech bir asosiy yo'l olib bormaydi. Uni liniya foydalanadigan stansiya yo'liga yoki strelka bilan liniyaga ulang."
+  "rail.track.storage_unreached": "Hech bir poyezd bu turish yo'liga yeta olmaydi: u {station} da {tracks} stansiya yo'liga ulangan, unga hech bir asosiy yo'l olib bormaydi. Uni liniya foydalanadigan stansiya yo'liga yoki strelka bilan liniyaga ulang.",
+  "api.simulation.demand_run_not_finished_design": "talab hisobi hali tugamagan; yoʻnalishlar uning safarlaridan loyihalanadi",
+  "api.simulation.line_design_no_options": "bu yoʻnalish loyihasida saqlanadigan variant yoʻq",
+  "api.simulation.no_such_demand_run": "bu loyihada bunday talab hisobi yoʻq",
+  "api.simulation.no_such_line_design": "bu loyihada bunday yoʻnalish loyihasi yoʻq"
 }

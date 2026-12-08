@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "không có đường ray dẫn từ {from} đến {to}",
   "rail.plan.no_track_outbound_at": "Không có đường ray nối các điểm dừng theo chiều đi của tuyến: {gap}.",
   "rail.plan.no_track_return_at": "Không có đường ray nối các điểm dừng theo chiều về: {gap}.",
-  "rail.track.storage_unreached": "Không tàu nào tới được đường đỗ này: nó nối vào {station} ở đường ga {tracks}, nơi không có đường chạy nào dẫn tới. Hãy nối nó với một đường ga mà tuyến sử dụng, hoặc với tuyến bằng một ghi."
+  "rail.track.storage_unreached": "Không tàu nào tới được đường đỗ này: nó nối vào {station} ở đường ga {tracks}, nơi không có đường chạy nào dẫn tới. Hãy nối nó với một đường ga mà tuyến sử dụng, hoặc với tuyến bằng một ghi.",
+  "api.simulation.demand_run_not_finished_design": "lần chạy nhu cầu chưa xong; tuyến được thiết kế từ các chuyến đi của nó",
+  "api.simulation.line_design_no_options": "thiết kế tuyến này không có phương án nào để lưu",
+  "api.simulation.no_such_demand_run": "không có lần chạy nhu cầu như vậy trong dự án này",
+  "api.simulation.no_such_line_design": "không có thiết kế tuyến như vậy trong dự án này"
 }

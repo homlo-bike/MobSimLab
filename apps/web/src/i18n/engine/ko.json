@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "{from}에서 {to}(으)로 가는 선로가 없습니다",
   "rail.plan.no_track_outbound_at": "노선 방향으로 정류장을 잇는 선로가 없습니다: {gap}.",
   "rail.plan.no_track_return_at": "반대 방향으로 정류장을 잇는 선로가 없습니다: {gap}.",
-  "rail.track.storage_unreached": "어떤 열차도 이 유치선에 들어갈 수 없습니다: {station}의 {tracks}번 선에 연결되어 있지만 그 선으로 이어지는 본선이 없습니다. 노선이 쓰는 역 선로에 연결하거나 분기기로 본선에 연결하세요."
+  "rail.track.storage_unreached": "어떤 열차도 이 유치선에 들어갈 수 없습니다: {station}의 {tracks}번 선에 연결되어 있지만 그 선으로 이어지는 본선이 없습니다. 노선이 쓰는 역 선로에 연결하거나 분기기로 본선에 연결하세요.",
+  "api.simulation.demand_run_not_finished_design": "수요 실행이 아직 끝나지 않았습니다. 노선은 그 통행으로 설계됩니다",
+  "api.simulation.line_design_no_options": "이 노선 설계에는 저장할 안이 없습니다",
+  "api.simulation.no_such_demand_run": "이 프로젝트에 그런 수요 실행이 없습니다",
+  "api.simulation.no_such_line_design": "이 프로젝트에 그런 노선 설계가 없습니다"
 }

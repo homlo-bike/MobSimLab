@@ -6,6 +6,7 @@ import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
 import { liveMr } from "./live/mr";
 import { depotsMr } from "./depots/mr";
+import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
 import { tablesMr } from "./tables/mr";
 import { economicsMr } from "./economics/mr";
@@ -585,6 +586,7 @@ export const mr: Messages = {
   ...editorsMr,
   ...cargoBikeMr,
   ...depotsMr,
+  ...lineDesignMr,
   ...geodataMr,
   ...tablesMr,
   ...economicsMr,

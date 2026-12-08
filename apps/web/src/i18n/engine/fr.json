@@ -607,5 +607,9 @@
   "rail.plan.gap_no_track": "aucune voie ne mène de {from} à {to}",
   "rail.plan.no_track_outbound_at": "Aucune voie ne relie les arrêts dans le sens de la ligne : {gap}.",
   "rail.plan.no_track_return_at": "Aucune voie ne relie les arrêts dans le sens retour : {gap}.",
-  "rail.track.storage_unreached": "Aucun train ne peut atteindre cette voie de garage : elle se raccorde à {station} sur la voie {tracks}, à laquelle aucune voie de ligne ne mène. Raccordez-la à une voie de gare utilisée par la ligne, ou à la ligne par un aiguillage."
+  "rail.track.storage_unreached": "Aucun train ne peut atteindre cette voie de garage : elle se raccorde à {station} sur la voie {tracks}, à laquelle aucune voie de ligne ne mène. Raccordez-la à une voie de gare utilisée par la ligne, ou à la ligne par un aiguillage.",
+  "api.simulation.demand_run_not_finished_design": "le calcul de demande n'est pas terminé ; les lignes sont conçues à partir de ses déplacements",
+  "api.simulation.line_design_no_options": "cette conception de lignes n'a aucune option à enregistrer",
+  "api.simulation.no_such_demand_run": "aucun calcul de demande de ce type dans ce projet",
+  "api.simulation.no_such_line_design": "aucune conception de lignes de ce type dans ce projet"
 }
