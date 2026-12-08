@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "nie można użyć układu torów: {errors}",
   "rail.plan.leaves_earlier": "{run} odjeżdża wcześniej o {by}, aby nie kolidować z innym pociągiem.",
   "rail.plan.leaves_later": "{run} odjeżdża później o {by}, aby nie kolidować z innym pociągiem.",
+  "rail.plan.left_out_for_line": "pominięty, aby {line} mogła kursować",
   "rail.plan.line_error": "linia {line}: {error}",
   "rail.plan.next_train_late": "następny pociąg na torze {track} nie wraca tam na czas",
   "rail.plan.no_free_train": "Żaden pociąg nie był wolny, by rozpocząć niektóre kursy: pociągi nie mogą zawrócić na wymienionej wyżej stacji końcowej albo jej perony są zajęte. Dodaj przejazd międzytorowy przed stacją końcową, aby pociągi docierały do peronu odjazdowego, albo połączony z nim tor odstawczy; tor odstawczy, który dochodzi tylko do peronu przyjazdowego, nie pomaga.",

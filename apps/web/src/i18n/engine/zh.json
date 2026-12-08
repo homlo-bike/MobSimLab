@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "无法使用该轨道布置：{errors}",
   "rail.plan.leaves_earlier": "{run} 提前 {by} 发车，以避让另一列车。",
   "rail.plan.leaves_later": "{run} 推迟 {by} 发车，以避让另一列车。",
+  "rail.plan.left_out_for_line": "为让 {line} 运行而省去",
   "rail.plan.line_error": "线路 {line}：{error}",
   "rail.plan.next_train_late": "{track} 上的下一列车未能及时返回该处",
   "rail.plan.no_free_train": "部分班次没有空闲列车可以开行：列车无法在上述终点站折返，或其站台已满。请在终点站前设置渡线，使列车能到达出发站台，或设置与出发站台相连的停车线；只能到达到达站台的停车线没有帮助。",

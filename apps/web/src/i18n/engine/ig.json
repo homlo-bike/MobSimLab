@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "a pụghị iji nhazi ụzọ ígwè ahụ: {errors}",
   "rail.plan.leaves_earlier": "{run} na-apụ {by} tupu oge iji zere ụgbọ oloko ọzọ.",
   "rail.plan.leaves_later": "{run} na-apụ {by} mgbe oge gasịrị iji zere ụgbọ oloko ọzọ.",
+  "rail.plan.left_out_for_line": "ahapụrụ ya ka {line} wee nwee ike ịga",
   "rail.plan.line_error": "ahịrị {line}: {error}",
   "rail.plan.next_train_late": "ụgbọ oloko na-esote na {track} alaghachighị ebe ahụ n'oge",
   "rail.plan.no_free_train": "Enweghị ụgbọ oloko tọgbọrọ chakoo iji malite ụfọdụ njem: ụgbọ oloko enweghị ike ịtụgharị n'ọdụ ikpeazụ a kpọrọ aha n'elu, ma ọ bụ ikpo okwu ya jupụtara. Tinye ngafe tupu ọdụ ikpeazụ ka ụgbọ oloko ruo n'ikpo okwu mpụta, ma ọ bụ ụzọ ígwè nchekwa ejikọtara na ya; ụzọ ígwè nchekwa na-eru naanị n'ikpo okwu mbata anaghị enyere aka.",

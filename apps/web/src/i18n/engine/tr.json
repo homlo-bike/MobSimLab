@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "hat düzeni kullanılamıyor: {errors}",
   "rail.plan.leaves_earlier": "{run}, başka bir trenden uzak kalmak için {by} erken kalkıyor.",
   "rail.plan.leaves_later": "{run}, başka bir trenden uzak kalmak için {by} geç kalkıyor.",
+  "rail.plan.left_out_for_line": "{line} çalışabilsin diye çıkarıldı",
   "rail.plan.line_error": "hat {line}: {error}",
   "rail.plan.next_train_late": "sonraki tren zamanında oraya geri dönmüyor (hat: {track})",
   "rail.plan.no_free_train": "Bazı seferleri başlatmak için boş tren yoktu: trenler yukarıda adı geçen son durakta dönemiyor ya da peronları dolu. Trenlerin kalkış peronuna ulaşması için son duraktan önce bir geçiş makası ya da ona bağlı bir park hattı ekleyin; yalnızca varış peronuna ulaşan bir park hattı işe yaramaz.",

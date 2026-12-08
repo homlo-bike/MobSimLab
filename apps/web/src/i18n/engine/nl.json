@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "het sporenplan is niet bruikbaar: {errors}",
   "rail.plan.leaves_earlier": "{run} vertrekt {by} eerder om vrij te blijven van een andere trein.",
   "rail.plan.leaves_later": "{run} vertrekt {by} later om vrij te blijven van een andere trein.",
+  "rail.plan.left_out_for_line": "weggelaten zodat {line} kan rijden",
   "rail.plan.line_error": "lijn {line}: {error}",
   "rail.plan.next_train_late": "de volgende trein op {track} is daar niet op tijd terug",
   "rail.plan.no_free_train": "Er was geen trein vrij om sommige ritten te beginnen: treinen kunnen bij het hierboven genoemde eindpunt niet keren, of de perrons ervan zijn vol. Leg een overloopwissel vóór het eindpunt zodat treinen het vertrekperron bereiken, of een opstelspoor dat erop aansluit; een opstelspoor dat alleen het aankomstperron bereikt, helpt niet.",

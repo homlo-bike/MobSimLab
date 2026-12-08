@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "lo schema dei binari non è utilizzabile: {errors}",
   "rail.plan.leaves_earlier": "{run} parte {by} prima per non intralciare un altro treno.",
   "rail.plan.leaves_later": "{run} parte {by} dopo per non intralciare un altro treno.",
+  "rail.plan.left_out_for_line": "omessa perché {line} possa circolare",
   "rail.plan.line_error": "linea {line}: {error}",
   "rail.plan.next_train_late": "il treno successivo su {track} non vi ritorna in tempo",
   "rail.plan.no_free_train": "Nessun treno era libero per iniziare alcune corse: i treni non possono invertire al capolinea indicato sopra, oppure le sue banchine sono occupate. Aggiungi una comunicazione prima del capolinea così che i treni raggiungano la banchina di partenza, oppure un binario di ricovero collegato a essa; un binario di ricovero che raggiunge solo la banchina di arrivo non serve.",

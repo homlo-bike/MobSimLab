@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "không thể dùng bố trí đường ray: {errors}",
   "rail.plan.leaves_earlier": "{run} khởi hành sớm hơn {by} để tránh một đoàn tàu khác.",
   "rail.plan.leaves_later": "{run} khởi hành muộn hơn {by} để tránh một đoàn tàu khác.",
+  "rail.plan.left_out_for_line": "bỏ qua để {line} có thể chạy",
   "rail.plan.line_error": "tuyến {line}: {error}",
   "rail.plan.next_train_late": "đoàn tàu kế tiếp trên {track} không quay lại đó kịp giờ",
   "rail.plan.no_free_train": "Không có tàu rảnh để bắt đầu một số chuyến: tàu không thể quay đầu tại ga cuối nêu trên, hoặc các sân ga của nó đã đầy. Hãy thêm một đường chuyển tuyến (crossover) trước ga cuối để tàu đến được sân ga xuất phát, hoặc một đường ray đỗ tàu nối vào đó; đường ray đỗ tàu chỉ đến được sân ga đến thì không giúp được.",

@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "no se puede usar la disposición de vías: {errors}",
   "rail.plan.leaves_earlier": "{run} sale {by} antes para no coincidir con otro tren.",
   "rail.plan.leaves_later": "{run} sale {by} más tarde para no coincidir con otro tren.",
+  "rail.plan.left_out_for_line": "omitido para que {line} pueda circular",
   "rail.plan.line_error": "línea {line}: {error}",
   "rail.plan.next_train_late": "el siguiente tren en {track} no vuelve allí a tiempo",
   "rail.plan.no_free_train": "No había ningún tren libre para empezar algunos viajes: los trenes no pueden dar la vuelta en la terminal indicada arriba, o sus andenes están llenos. Añade un escape antes de la terminal para que los trenes lleguen al andén de salida, o una vía de estacionamiento unida a él; una vía de estacionamiento que solo llega al andén de llegada no sirve.",

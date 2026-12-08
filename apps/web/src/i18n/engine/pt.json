@@ -371,6 +371,7 @@
   "rail.plan.layout_unusable": "o traçado de vias não pode ser usado: {errors}",
   "rail.plan.leaves_earlier": "{run} parte {by} mais cedo para não interferir com outro trem.",
   "rail.plan.leaves_later": "{run} parte {by} mais tarde para não interferir com outro trem.",
+  "rail.plan.left_out_for_line": "omitida para que {line} possa circular",
   "rail.plan.line_error": "linha {line}: {error}",
   "rail.plan.next_train_late": "o próximo trem em {track} não volta para lá a tempo",
   "rail.plan.no_free_train": "Nenhum trem estava livre para iniciar algumas viagens: os trens não conseguem inverter a marcha no terminal indicado acima, ou as suas plataformas estão cheias. Adicione um travessão antes do terminal para que os trens cheguem à plataforma de partida, ou uma via de estacionamento ligada a ela; uma via de estacionamento que só chega à plataforma de chegada não ajuda.",
