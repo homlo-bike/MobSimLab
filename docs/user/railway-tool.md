@@ -89,7 +89,7 @@ A network drawn in a GIS tool does not have to be clicked in again. Choose **Tra
 
 ### Export alignments for civil and BIM tools
 
-With **Select and move** chosen and nothing selected, the panel has **Exchange with civil and BIM tools** with two buttons. They download the drawing for tools such as 12d, OpenRoads Designer, Carlson Civil and BIM viewers.
+In **Project preferences → Export**, the part **Exchange with civil and BIM tools** has two buttons. It shows once the railway has a track or a station. The buttons download the railway for tools such as 12d, OpenRoads Designer, Carlson Civil and BIM viewers.
 
 - **Export LandXML** writes a LandXML 1.2 file (`<project>-alignments.xml`). Each track is one alignment along its centre line (the middle between the two tracks of a double track), and each station track is a straight alignment of its own. The horizontal geometry is the straights, clothoids and circular arcs the tool fitted. Where the ground heights loaded, each alignment has a vertical profile of the rail top: PVIs with parabolic vertical curves. A `Feature` keeps what LandXML has no place for: single or double track, the track centre distance, and whether it is a station track.
 - **Export IFC 4.3** writes an IFC 4.3 file (`IFC4X3_ADD2`, `<project>-alignments.ifc`). It has the same alignments as `IfcAlignment`, with a horizontal layout and, where there are heights, a vertical layout. The railway is an `IfcRailway`. Each track is a railway part of type TRACK, positioned by its alignment. Each station is a railway part that holds its station tracks and its platforms (boxes of the platform's length, width and height).

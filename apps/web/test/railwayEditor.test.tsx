@@ -81,6 +81,7 @@ import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import { AlignmentExports } from "../src/features/railways/AlignmentExports";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
 import { drawingTiles } from "../src/features/railways/drawingTiles";
 import { tilesFor } from "../src/features/street-lines/tiles";
@@ -1171,7 +1172,7 @@ describe("Railway editor", () => {
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
   });
 
-  it("downloads the tracks as LandXML and IFC for civil and BIM tools (#291)", async () => {
+  it("downloads the tracks as LandXML and IFC for civil and BIM tools from Project preferences (#291)", async () => {
     const [saved] = addStation(lineAcross("tram"), [0, 0], {
       level: "street",
       sides: 2,
@@ -1180,19 +1181,15 @@ describe("Railway editor", () => {
       name: "Old Town",
     });
     const save = vi.fn();
-    const { map } = fakeMap();
     render(
-      <RailwayEditor
-        map={map}
-        fetchTile={() => Promise.reject(new Error("offline"))}
-        fetchHeights={(pts) => Promise.resolve(pts.map(() => 50))}
-        loadEngine={loadRailEngine}
-        initial={saved}
+      <AlignmentExports
+        railway={saved}
         projectName="Tram plan"
+        loadRail={loadRailEngine}
+        fetchHeights={(pts) => Promise.resolve(pts.map(() => 50))}
         save={save}
       />,
     );
-    await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
     fireEvent.click(screen.getByRole("button", { name: "Export LandXML" }));
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
     const [blob, name] = save.mock.calls[0]! as [Blob, string];
@@ -1201,10 +1198,20 @@ describe("Railway editor", () => {
     expect(xml).toContain("<Alignment ");
     // The ground heights loaded, so the tracks have their vertical profiles.
     expect(xml).toContain("<ProfAlign");
+    await waitFor(() =>
+      expect((screen.getByRole("button", { name: "Export IFC 4.3" }) as HTMLButtonElement).disabled).toBe(
+        false,
+      ),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Export IFC 4.3" }));
     await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
     expect(save.mock.calls[1]![1]).toBe("tram-plan-alignments.ifc");
     expect(await (save.mock.calls[1]![0] as Blob).text()).toContain("IFCALIGNMENT(");
+  });
+
+  it("offers no alignment export without tracks or stations", () => {
+    const { container } = render(<AlignmentExports railway={emptyNetwork("tram", ORIGIN)} projectName="" />);
+    expect(container.textContent).toBe("");
   });
 
   it("does not save a drawing repaired as it opens until the next change (B102)", async () => {
