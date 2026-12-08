@@ -6,6 +6,7 @@ import { cargoBikeIt } from "./cargo-bike/it";
 import { commentsIt } from "./comments/it";
 import { liveIt } from "./live/it";
 import { depotsIt } from "./depots/it";
+import { lineDesignIt } from "./line-design/it";
 import { geodataIt } from "./geodata/it";
 import { tablesIt } from "./tables/it";
 import { economicsIt } from "./economics/it";
@@ -288,6 +289,7 @@ export const it: Messages = {
   "drawing.railway": "la ferrovia",
   "drawing.street-setups": "le configurazioni stradali",
   "drawing.junction-setups": "le impostazioni degli incroci",
+  "drawing.signal-corridors": "i corridoi semaforici",
   "drawing.rail-timetable": "l'orario ferroviario",
   "drawing.preferences": "le preferenze del progetto",
   "drawing.costs": "le impostazioni dei costi",
@@ -399,6 +401,7 @@ export const it: Messages = {
   "prefs.demandStep.calibration": "Calibrazione",
   "prefs.demandAll": "Tutti i passi",
   "prefs.paramsTitle": "Tutti i parametri",
+  "prefs.importTitle": "Importa",
   "prefs.paramsIntro":
     "Ogni valore della libreria delle ipotesi. Imposta il tuo per tutti i modi o per un modo; il valore di un modo prevale su quello per tutti i modi. Il valore della libreria resta accanto.",
   "prefs.paramsElsewhere":
@@ -592,6 +595,7 @@ export const it: Messages = {
   ...editorsIt,
   ...cargoBikeIt,
   ...depotsIt,
+  ...lineDesignIt,
   ...geodataIt,
   ...tablesIt,
   ...economicsIt,

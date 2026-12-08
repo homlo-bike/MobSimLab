@@ -5,7 +5,7 @@ See how your street lines run in traffic: every bus, BRT vehicle and trolleybus 
 ## Start
 
 1. Open a project and click **Simulator** in the top bar, then **Road simulation**.
-2. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, or **Other** to type the times (at most 12 hours).
+2. Pick a **period**: morning peak 07:00–09:00, midday 11:00–13:00, evening peak 16:00–18:00, evening 20:00–22:00, **Morning and evening peaks** (07:00–09:00 and 16:00–18:00 in one run, see [Both peaks in one run](#both-peaks-in-one-run)), or **Other** to type the times (at most 12 hours).
 3. **Service before the period** (30 minutes by default, at most 120) runs the lines before the period starts, so the vehicles are spread along the lines when it does. Measures count the period only.
 4. **Random seed** (1 by default): the same seed, project and period give the same run.
 5. Owners and Editors click **Run on the server and save**. Viewers can open saved runs.
@@ -58,6 +58,53 @@ Each line shows, for the period:
 
 **Events** lists gridlocks, vehicles that ran out of charge and vehicles not back in the depot by the end, with the time.
 
+### Junctions on the lines
+
+Every run reports the junctions the street line vehicles drive through that have traffic lights, give way to a main road, have stop signs or are a roundabout, where three or more streets meet. Junctions without any rule (right before left) are left out.
+
+On the map each junction is a dot coloured by its worst level of service, with the letter on it: green A (free flow) to dark red F (more traffic than it can take). The table lists every approach (a street coming in, with the direction it comes from) and lane group: lanes with the same turns (↰ left, ↑ through, ↱ right), and bus lanes apart. Click a column heading to sort by it, and a junction's name to show it on the map.
+
+| Column | Meaning |
+| ------ | ------- |
+| Volume | Vehicles per hour through the junction from that lane group in the period, measured in the run. A bus or tram counts as `road.junction_bus_pce` cars (2). |
+| Capacity | Vehicles per hour the lane group can take, from the Highway Capacity Manual, 7th edition (see below). |
+| v/c | Volume over capacity. Above 1 the junction cannot take the traffic. |
+| Delay | Time each vehicle lost on the approach lanes and in the junction, on average, measured in the run. |
+| Queue (95 %) | The longest queue of standing vehicles on the lane group's lanes, from the stop line back, measured every 5 seconds; 95 % of the time it was no longer. |
+| LOS | Level of service from the delay, with the HCM's limits: A up to 10 s, B 20, C 35, D 55, E 80 at traffic lights; A up to 10 s, B 15, C 25, D 35, E 50 at give way, stop signs and roundabouts. F above, and F whenever v/c is above 1. |
+
+How capacity is worked out:
+
+- **Traffic lights:** saturation flow (`road.junction_saturation_pcphpl`, 1,900 cars an hour per lane) times the share of the time the movement actually had green or yellow in the run, less the time lost each time it turns green (`road.junction_lost_time_s`, 4 s). Left and right turns take `road.junction_left_turn_factor` (0.95) and `road.junction_right_turn_factor` (0.85) of it.
+- **Give way and stop signs:** each movement that waits gets the HCM gap acceptance capacity (equation 20-36) against the measured traffic of the movements it gives way to, with the HCM's critical and follow-up headways for cars.
+- **All-way stops:** one car per `road.junction_allway_headway_s` (4 s) per lane, a simplification of HCM chapter 21.
+- **Roundabouts:** the HCM entry capacity (chapter 22) against the measured traffic going round in front of the entry, for one or two circulating lanes.
+- A lane shared by several movements gets the capacity of their mix.
+
+All six values are in **Project preferences → Parameters** (search for "Junction report"). The report counts the period only; it is also in the Parquet download (`junctions`).
+
+### Signal priority
+
+Turn on **Signal priority** for a street line under _Service_ in the street line tool: the line's buses and trams then get priority at every traffic light on their route. Pick whether **every vehicle** asks for it or **only late ones**: a vehicle is late when it left its last stop more than `road.tsp_late_min` (2 min) after its timetable. In the GIS tab a junction can follow the lines, have its own setting, or be off (see [Signal priority at a junction](gis-streets.md#signal-priority-at-a-junction)).
+
+A vehicle calls the lights when it is `road.tsp_detect_m` (100 m) before the stop line, or the junction's own distance. The lights then do the first that fits, of the actions allowed:
+
+- **Hold the green:** the light is green for the vehicle; it stays green until the vehicle has gone through, at most `road.tsp_max_extension_s` (15 s) more per green.
+- **Green sooner:** the light is red and the vehicle's green comes next; the current phase ends early, after at least `road.tsp_min_green_s` (7 s) of green, once per phase.
+- **Extra green phase:** the vehicle's green is not next; after `road.tsp_min_green_s`, the lights go yellow (`road.tsp_yellow_s`, 3 s), give the vehicle's movement `road.tsp_insert_green_s` (8 s) of green, go yellow again and resume the phase that was cut short with the time it had left. At most once per cycle.
+
+All six values are in **Project preferences → Parameters** (search for "signal priority"). A run with a line that has priority also runs once more without any priority, with the same traffic, so it takes about twice as long. **Signal priority** in the results then shows each line's circuit, time saved per circuit, time lost at lights and departures on time, without → with priority; and each light that gave priority: how often it was called, how often it held the green (and for how many seconds in all), brought it sooner or inserted a phase, and the delay per car on each approach without → with priority, with the extra delay. In a run of both peaks each peak has its own.
+
+### Corridor signal plans
+
+A corridor with **Use this plan in road runs** (see [Green waves along a street](gis-streets.md#green-waves-along-a-street)) runs its lights on the plan: one common cycle, each light's greens and its offset. Turning phases and yellows stay as SUMO built them; a light without a green of its own for the corridor street and for the cross streets keeps its own program, and the run says so. The run is done once more without the plan, with the same traffic, so it takes longer.
+
+**Corridor** in the results then shows each line's time through the corridor each way, without → with the plan, and the time saved; each light's greens and offset, and the delay per car on the corridor street and on the cross streets, without → with the plan; and the time-space diagram with the plan's greens and the line vehicles' paths through the corridor in the run. Move the slider to see another part of the run.
+
+### Both peaks in one run
+
+Pick **Morning and evening peaks** to run 07:00–09:00 and 16:00–18:00 in one run on the same street network. Each peak gets its own departures, dwells from passengers, background traffic of that peak and its own service before it. The results show one peak at a time: switch between them with the two time buttons above the results. Every measure, the junctions and the map follow the peak shown. The replay shows the morning peak.
+
 ### Cars: fuel and exhaust
 
 Every run adds up what the background cars burn and emit: car-kilometres, fuel, CO₂, NOx and particles (PM10, from the exhaust and from tyres, brakes and the road surface), for the whole network and for the 20 streets with the most CO₂. Every car counts as one car of a single emission class of HBEFA 4.2, the model built into SUMO. The class is **Road simulation: emission class of the cars in background traffic** in **Project preferences → Parameters**; the default is a petrol car of Euro 4. Pick the class closest to the fleet of your city: an old fleet emits much more NOx and particles than a new one. Buses, trams and trolleybuses of the lines are not in these numbers; their energy is in each line's measures.
@@ -109,6 +156,13 @@ A finished run has **Download results as Parquet**: a zip of Apache Parquet tabl
 | `hotspots`     | place where time was lost (GeoParquet) | `kind` (`signal`, `street`, `junction`), `street`, `lost_s`, `lines`, `geometry`                                                                              |
 | `car_emissions` | the whole network (no street name), then each listed street | `street`, `emission_class`, `car_km`, `fuel_kg`, `co2_kg`, `nox_g`, `pm10_g` |
 | `conflicts` | place with conflicts (GeoParquet), only when they were counted | `kind` (`junction`, `street`), `street`, `conflicts`, `rear_end`, `merging`, `crossing`, `other`, `lines`, `geometry` |
+| `priority_lines` | line with signal priority, only when a line has it | `line_index`, `line`, `priority_for` (`every_vehicle`, `late_vehicles`), `run_cycle_s`, `lost_signals_s`, `punctuality`, `mean_delay_s`, `trips_run`, each also with `without_` before it |
+| `priority_junctions` | approach of a light that gave priority (GeoParquet) | `junction_id`, `junction`, `calls`, `green_extended`, `green_extended_s`, `early_green`, `phases_inserted`, `junction_delay_s`, `without_junction_delay_s`, `approach`, `approach_from_deg`, `delay_s`, `without_delay_s`, `geometry` |
+| `corridor_lines` | line and direction through a corridor | `corridor`, `line_index`, `line`, `towards`, `passes`, `time_s`, `without_passes`, `without_time_s` |
+| `corridor_junctions` | light of a corridor (GeoParquet) | `corridor`, `cycle_s`, `order`, `junction`, `at_m`, `planned`, `offset_s`, `main_green_s`, `cross_green_s`, `main_delay_s`, `without_main_delay_s`, `cross_delay_s`, `without_cross_delay_s`, `geometry` |
+| `junctions` | lane group of a junction approach (GeoParquet) | `peak_from_s`, `peak_to_s`, `junction_id`, `junction`, `control` (`signal`, `give_way`, `stop`, `allway_stop`, `roundabout`), `junction_los`, `junction_delay_s`, `approach`, `approach_from_deg`, `turns` (`L`, `T`, `R`), `bus_lane`, `lanes`, `volume_pcph`, `capacity_pcph`, `vc`, `delay_s`, `queue_p95_m`, `los`, `geometry` |
+
+A run of both peaks has the junctions of both peaks in `junctions` (by `peak_from_s`), and the evening peak's other tables with `_peak2` after their name (`lines_peak2`, `events_peak2`, …).
 
 A table with no rows is left out. Trajectories have one row per vehicle and replay frame: a few seconds apart, further apart for long runs with many vehicles. The files are not compressed: a day of a large network can reach tens of megabytes. They are written in your browser from the saved run. Single background cars are not in the tables, only their emissions. Stops are numbered in the order the vehicle serves them, without their names.
 
@@ -117,4 +171,7 @@ A table with no rows is left out. Trajectories have one row per vehicle and repl
 - Every departure of an hour gets the same number of passengers at a stop: there is no random variation between trips, and a late vehicle does not pick up the people who waited longer for it.
 - Background traffic follows the peak values per street, not origin–destination demand or traffic counts.
 - There is no live view while a run goes; the replay comes when it is done.
+- The junction report takes the HCM's base values for cars: it does not adjust capacity for lane width, slopes, parking, people crossing or heavy vehicles other than the line vehicles, and permitted turns at traffic lights (that give way to oncoming traffic in their green) get the green share without the wait for gaps.
+- Signal priority works with the lights' fixed plans as the run builds them; it does not model a light that adapts to traffic, and a vehicle calls on reaching the call distance, without a check-out detector after the stop line.
+- A corridor plan has two stages per light (the corridor street, then the cross streets) and fixed times; it does not adapt to traffic, and its cycle and splits come from the street setups' peak traffic, not from counts.
 - The run time target of NFR-PERF-04 has not been measured on a city-sized network yet.

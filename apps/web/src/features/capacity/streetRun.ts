@@ -71,6 +71,13 @@ export interface StreetLineResult {
   mean_delay_s: number;
   /** 95th percentile of the delay of stop departures in the period, s. */
   p95_delay_s: number;
+  /**
+   * Mean and standard deviation of the lateness of stop departures in the period over every run, s: the delay
+   * with early departures as on time (TAG unit A1.3, 6.5.6), for the reliability benefit (#304). Absent in
+   * results saved before they were kept.
+   */
+  mean_lateness_s?: number;
+  sd_lateness_s?: number;
   /** Average circuit time as run, s (with traffic, without waiting at the first stop). */
   run_cycle_s: number;
   /** Share of gaps between following vehicles shorter than half the planned gap (bunching). */
@@ -258,48 +265,358 @@ export function plannedOffsets(steps: Step[]): number[] {
   return planned;
 }
 
-/**
- * Purpose: run one street line's timetable through the period with traffic that varies from trip to trip.
- * Inputs: the line, its index among the project's street lines, the settings.
- * Output: the result, or null when the line cannot run (fewer than two stops, not routed, no service).
- */
-export function runStreetLine(
-  line: SavedStreetLine,
-  index: number,
-  p: StreetRunParams,
-): StreetLineResult | null {
+/** A street line ready to run: its circuit, departures and vehicles. */
+interface Prepared {
+  line: SavedStreetLine;
+  index: number;
+  steps: Step[];
+  deps: { at: number; headway: number }[];
+  inPeriod: { at: number; headway: number }[];
+  planned: number[];
+  vehicles: number;
+  /** The shared stop of each step (index into the stops), -1 at a via point. */
+  stopAt: number[];
+}
+
+/** A stop as the street lines share it: the stops of the lines with one name close together. */
+export interface SharedStop {
+  name: string;
+  /** Where it is (its first line's stop). */
+  at: LonLat;
+  /** Buses that can board at the same time. */
+  loading_areas: number;
+  /** Names of the lines that call there, in the project's order. */
+  lines: string[];
+}
+
+/** Bus queues at one stop in the period (all runs). */
+export interface StopResult extends SharedStop {
+  /** Buses that call in the period's busiest hour. */
+  per_hour: number;
+  /** Share of the buses that call in the period that wait for a loading area. */
+  queued_share: number;
+  /** Average wait for a loading area of the buses that wait, s. */
+  mean_wait_s: number;
+  /** Longest wait for a loading area, s. */
+  max_wait_s: number;
+  /** Most buses waiting behind the stop at once. */
+  longest_queue: number;
+}
+
+/** The street lines run together: each line's result and each shared stop's queues. */
+export interface StreetNetworkResult {
+  lines: StreetLineResult[];
+  stops: StopResult[];
+}
+
+/** Settings of the shared stops: the library's loading areas, and how far apart stops of one name may be. */
+export interface StopSettings {
+  /** Loading areas of a stop the planner gave none (`street.stop_loading_areas`). */
+  loading_areas: number;
+  /** Stops of the same name at most this far apart are one stop (`station.same_name_m`), m. */
+  same_name_m: number;
+}
+
+export const STOP_DEFAULTS: StopSettings = { loading_areas: 1, same_name_m: 150 };
+
+const normName = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Purpose: a stop's own number of loading areas, as the planner gave it in the street line tool. */
+function ownAreas(line: SavedStreetLine, pointIndex: number): number | null {
+  const n = line.points[pointIndex]?.loading_areas;
+  return typeof n === "number" && Number.isFinite(n) && n >= 1 ? Math.round(n) : null;
+}
+
+/** Purpose: a line's circuit, departures in the run's window and its vehicles; null when it cannot run. */
+function prepare(line: SavedStreetLine, index: number, p: StreetRunParams): Prepared | null {
   const steps = circuit(line);
   if (!steps) return null;
-  const start = p.from_s - p.warmup_s;
-  const end = p.to_s + p.recovery_s;
-  const deps = departures(line, start, end);
+  const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
   const inPeriod = deps.filter((d) => d.at >= p.from_s && d.at < p.to_s);
   if (!inPeriod.length) return null;
-  const firstStop = line.timing.dwellS + (steps.at(-1)!.end ? line.timing.layoverMin * 60 : 0);
-  // The planned offset of each step's departure from the trip's start.
   const planned = plannedOffsets(steps);
+  const headway = Math.min(...inPeriod.map((d) => d.headway));
+  const vehicles = Math.ceil(planned.at(-1)! / headway);
+  return { line, index, steps, deps, inPeriod, planned, vehicles, stopAt: [] };
+}
+
+/**
+ * Purpose: the stops the lines share: the stops of a name the planner gave (or the street's name) within
+ * `same_name_m` of each other are one stop; a stop without a name is its own. A stop's loading areas are the
+ * largest number given at any of its lines' stops, else the library's. Sets each line's `stopAt`.
+ */
+function shareStops(lines: Prepared[], s: StopSettings): SharedStop[] {
+  const stops: (SharedStop & { key: string | null; own: number | null })[] = [];
+  for (const l of lines) {
+    const n = l.line.view.points.length;
+    const startAt = Math.max(
+      0,
+      l.line.view.points.findIndex((p) => p.kind === "end_stop"),
+    );
+    l.stopAt = l.steps.map((step, k) => {
+      if (!step.stop) return -1;
+      const pi = (startAt + k + 1) % n;
+      const pt = l.line.view.points[pi]!;
+      const key = pt.name ? normName(pt.name) : null;
+      const own = ownAreas(l.line, pi);
+      let at = key ? stops.findIndex((x) => x.key === key && distanceM(x.at, step.at) <= s.same_name_m) : -1;
+      if (at < 0) {
+        at = stops.length;
+        stops.push({ name: step.name, at: step.at, loading_areas: 0, lines: [], key, own: null });
+      }
+      const st = stops[at]!;
+      if (own !== null) st.own = Math.max(st.own ?? 0, own);
+      if (!st.lines.includes(l.line.name)) st.lines.push(l.line.name);
+      return at;
+    });
+  }
+  return stops.map((st) => ({
+    name: st.name,
+    at: st.at,
+    lines: st.lines,
+    loading_areas: st.own ?? Math.max(1, Math.round(s.loading_areas)),
+  }));
+}
+
+/** A small binary heap of events by time, first in first out at the same time. */
+class Events<T> {
+  private h: { t: number; n: number; e: T }[] = [];
+  private n = 0;
+  get size() {
+    return this.h.length;
+  }
+  push(t: number, e: T) {
+    const h = this.h;
+    h.push({ t, n: this.n++, e });
+    let i = h.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (!this.less(h[i]!, h[p]!)) break;
+      [h[i], h[p]] = [h[p]!, h[i]!];
+      i = p;
+    }
+  }
+  pop(): { t: number; e: T } {
+    const h = this.h;
+    const top = h[0]!;
+    const last = h.pop()!;
+    if (h.length) {
+      h[0] = last;
+      let i = 0;
+      for (;;) {
+        const a = 2 * i + 1;
+        const b = a + 1;
+        let m = i;
+        if (a < h.length && this.less(h[a]!, h[m]!)) m = a;
+        if (b < h.length && this.less(h[b]!, h[m]!)) m = b;
+        if (m === i) break;
+        [h[i], h[m]] = [h[m]!, h[i]!];
+        i = m;
+      }
+    }
+    return top;
+  }
+  private less(x: { t: number; n: number }, y: { t: number; n: number }) {
+    return x.t < y.t || (x.t === y.t && x.n < y.n);
+  }
+}
+
+/** One bus's call at a shared stop: when it asked for a loading area and when it got one. */
+export interface StopCall {
+  stop: number;
+  asked: number;
+  got: number;
+}
+
+/**
+ * Purpose: run every line's departures together, so that buses of all lines meet at the stops they share.
+ * A bus at a stop boards in a free loading area, else queues behind the stop (first come, first served) until
+ * one is free; at an end stop it waits for its scheduled departure off the stop and comes in to board for the
+ * dwell before it. A departure from the first stop takes the line's vehicle that is back first; it boards
+ * there for the dwell before leaving. Each trip meets its own traffic: `factors[l][k]` for departure k of line
+ * l.
+ * Output: each line's trips in departure order, and every call at a stop.
+ */
+function runTogether(
+  lines: Prepared[],
+  stops: SharedStop[],
+  factors: number[][],
+): { trips: StreetTrip[][]; calls: StopCall[] } {
+  type Ev =
+    | { kind: "due"; l: number; k: number }
+    | { kind: "ready"; l: number }
+    | { kind: "arrive"; l: number; k: number; i: number }
+    | { kind: "ask"; l: number; k: number; i: number }
+    | { kind: "leave"; stop: number };
+  const ev = new Events<Ev>();
+  const trips: StreetTrip[][] = lines.map((l) => l.deps.map(() => null as unknown as StreetTrip));
+  const calls: StopCall[] = [];
+  const ready = lines.map((l) => new Array<number>(l.vehicles).fill(-Infinity));
+  const idle = lines.map((l) => new Array<boolean>(l.vehicles).fill(true));
+  const waiting: number[][] = lines.map(() => []);
+  const areas = stops.map((s) => s.loading_areas);
+  const inUse = stops.map(() => 0);
+  const queue: { l: number; k: number; i: number; asked: number }[][] = stops.map(() => []);
+  const slot = (l: number, i: number) => lines[l]!.stopAt[i]!;
+
+  lines.forEach((L, l) =>
+    L.deps.forEach((d, k) => ev.push(d.at - L.line.timing.dwellS, { kind: "due", l, k })),
+  );
+
+  /** Boards at step i (-1: the first stop before leaving) from `t`, and goes on. */
+  const board = (l: number, k: number, i: number, t: number) => {
+    const L = lines[l]!;
+    const trip = trips[l]![k]!;
+    const dwell = L.line.timing.dwellS;
+    if (i < 0) {
+      const dep = Math.max(t + dwell, trip.at);
+      trip.start = dep;
+      const first = slot(l, L.steps.length - 1);
+      if (first >= 0) ev.push(dep, { kind: "leave", stop: first });
+      ev.push(dep + L.steps[0]!.free_s + L.steps[0]!.traffic_s * factors[l]![k]!, {
+        kind: "arrive",
+        l,
+        k,
+        i: 0,
+      });
+      return;
+    }
+    const s = L.steps[i]!;
+    const dep = s.end ? Math.max(t + dwell, trip.at + L.planned[i]!) : t + s.stop_s;
+    trip.depart[i] = dep;
+    ev.push(dep, { kind: "leave", stop: slot(l, i) });
+    const n = L.steps[i + 1]!;
+    ev.push(dep + n.free_s + n.traffic_s * factors[l]![k]!, { kind: "arrive", l, k, i: i + 1 });
+  };
+
+  /** Asks for a loading area at step i (-1: the first stop) at `t`. */
+  const ask = (l: number, k: number, i: number, t: number) => {
+    const L = lines[l]!;
+    const at = i < 0 ? L.steps.length - 1 : i;
+    const st = slot(l, at);
+    // A line that starts at a via point boards there without a stop.
+    if (st < 0) board(l, k, i, t);
+    else if (inUse[st]! < areas[st]! && !queue[st]!.length) {
+      inUse[st]!++;
+      calls.push({ stop: st, asked: t, got: t });
+      board(l, k, i, t);
+    } else queue[st]!.push({ l, k, i, asked: t });
+  };
+
+  /** Starts the waiting departures of a line with the vehicles that are back. */
+  const dispatch = (l: number, t: number) => {
+    const L = lines[l]!;
+    while (waiting[l]!.length) {
+      let v = -1;
+      for (let x = 0; x < L.vehicles; x++)
+        if (idle[l]![x] && ready[l]![x]! <= t && (v < 0 || ready[l]![x]! < ready[l]![v]!)) v = x;
+      if (v < 0) return;
+      const k = waiting[l]!.shift()!;
+      idle[l]![v] = false;
+      trips[l]![k] = { vehicle: v, at: L.deps[k]!.at, start: 0, arrive: [], depart: [] };
+      ask(l, k, -1, t);
+    }
+  };
+
+  while (ev.size) {
+    const { t, e } = ev.pop();
+    if (e.kind === "due") {
+      waiting[e.l]!.push(e.k);
+      dispatch(e.l, t);
+    } else if (e.kind === "ready") dispatch(e.l, t);
+    else if (e.kind === "leave") {
+      inUse[e.stop]!--;
+      const next = queue[e.stop]!.shift();
+      if (next) {
+        inUse[e.stop]!++;
+        calls.push({ stop: e.stop, asked: next.asked, got: t });
+        board(next.l, next.k, next.i, t);
+      }
+    } else if (e.kind === "arrive") {
+      const L = lines[e.l]!;
+      const trip = trips[e.l]![e.k]!;
+      const s = L.steps[e.i]!;
+      trip.arrive[e.i] = t;
+      if (e.i === L.steps.length - 1) {
+        // Back at the first stop: ready for its next departure.
+        trip.depart[e.i] = t;
+        ready[e.l]![trip.vehicle] = t;
+        idle[e.l]![trip.vehicle] = true;
+        ev.push(t, { kind: "ready", l: e.l });
+      } else if (!s.stop) {
+        trip.depart[e.i] = t;
+        const n = L.steps[e.i + 1]!;
+        ev.push(t + n.free_s + n.traffic_s * factors[e.l]![e.k]!, {
+          kind: "arrive",
+          l: e.l,
+          k: e.k,
+          i: e.i + 1,
+        });
+      } else if (s.end) {
+        // Waits off the stop for its departure, and comes in to board for the dwell before it.
+        const come = Math.max(t, trip.at + L.planned[e.i]! - L.line.timing.dwellS);
+        if (come > t) ev.push(come, { kind: "ask", l: e.l, k: e.k, i: e.i });
+        else ask(e.l, e.k, e.i, t);
+      } else ask(e.l, e.k, e.i, t);
+    } else ask(e.l, e.k, e.i, t);
+  }
+  return { trips: trips.map((x) => x.filter(Boolean)), calls };
+}
+
+/** Purpose: the random source of run `r` of the line at `index` (the same as each line alone always had). */
+const lineRandom = (p: StreetRunParams, r: number, index: number) =>
+  random(p.seed * 7919 + r * 104729 + index * 31);
+
+/** Purpose: each departure's traffic factor, in departure order, from the line's random source. */
+const drawFactors = (l: Prepared, rnd: () => number) => l.deps.map(() => triangular(rnd(), TRAFFIC_FACTOR));
+
+/**
+ * Purpose: the trips of run `r` of the street lines run together (the replay shows run 0), by line index.
+ * Inputs: the lines with their index among the project's street lines, the settings, the shared stops'
+ * settings and the run.
+ */
+export function networkTrips(
+  streets: readonly { line: SavedStreetLine; index: number }[],
+  p: StreetRunParams,
+  s: StopSettings = STOP_DEFAULTS,
+  r = 0,
+): Map<number, StreetTrip[]> {
+  const lines = streets.flatMap(({ line, index }) => prepare(line, index, p) ?? []);
+  const stops = shareStops(lines, s);
+  const { trips } = runTogether(
+    lines,
+    stops,
+    lines.map((l) => drawFactors(l, lineRandom(p, r, l.index))),
+  );
+  return new Map(lines.map((l, i) => [l.index, trips[i]!]));
+}
+
+/** Purpose: a line's result from its trips in every run. */
+function lineResult(L: Prepared, runs: StreetTrip[][], p: StreetRunParams): StreetLineResult {
+  const { line, index, steps, planned, inPeriod } = L;
+  const end = p.to_s + p.recovery_s;
+  const firstStop = line.timing.dwellS + (steps.at(-1)!.end ? line.timing.layoverMin * 60 : 0);
   const cycle = planned.at(-1)!;
   const headway = Math.min(...inPeriod.map((d) => d.headway));
-  const vehicles = Math.ceil(cycle / headway);
-  const runCycleBase = cycle - firstStop;
-  // The busiest hour's departures.
   let perHour = 0;
   for (let h = Math.floor(p.from_s / 3600) * 3600; h < p.to_s; h += 3600)
     perHour = Math.max(perHour, inPeriod.filter((d) => d.at >= h && d.at < h + 3600).length);
-
   const delays: number[] = [];
   const residual: number[] = [];
   let gaps = 0;
   let bunched = 0;
   let cycles = 0;
   let cycleSum = 0;
-  const runs = Math.max(1, Math.round(p.stability_runs));
-  for (let r = 0; r < runs; r++) {
-    const rnd = random(p.seed * 7919 + r * 104729 + index * 31);
-    // Actual and planned departure times of every trip at every stop step.
+  for (const trips of runs) {
     const act: number[][] = steps.map(() => []);
     const plan: number[][] = steps.map(() => []);
-    for (const trip of runTrips(line, steps, deps, planned, vehicles, rnd)) {
+    for (const trip of trips) {
       cycles++;
       cycleSum += trip.arrive.at(-1)! - trip.start;
       for (let i = 0; i < steps.length - 1; i++) {
@@ -329,6 +646,9 @@ export function runStreetLine(
   const sorted = [...delays].sort((a, b) => a - b);
   const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
   const res = mean(residual);
+  const late = delays.map((d) => Math.max(0, d));
+  const lateMean = mean(late);
+  const lateSd = Math.sqrt(Math.max(0, mean(late.map((x) => x * x)) - lateMean * lateMean));
   return {
     index,
     name: line.name,
@@ -337,16 +657,101 @@ export function runStreetLine(
     per_hour: perHour,
     cycle_s: cycle,
     traffic_delay_s: steps.reduce((a, s) => a + s.traffic_s, 0),
-    vehicles,
+    vehicles: L.vehicles,
     trips: inPeriod.length,
     punctuality: delays.length ? delays.filter((d) => d <= p.late_threshold_s).length / delays.length : 1,
     mean_delay_s: Math.max(0, mean(delays)),
     p95_delay_s: Math.max(0, sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))] ?? 0),
-    run_cycle_s: cycles ? cycleSum / cycles : runCycleBase,
+    mean_lateness_s: lateMean,
+    sd_lateness_s: lateSd,
+    run_cycle_s: cycles ? cycleSum / cycles : cycle - firstStop,
     bunched_share: gaps ? bunched / gaps : 0,
     residual_delay_s: res,
     stable: res < p.residual_delay_s,
   };
+}
+
+/** Purpose: a stop's queues in the period from its calls in every run. */
+function stopResult(stop: SharedStop, calls: StopCall[][], p: StreetRunParams): StopResult {
+  const runs = Math.max(1, calls.length);
+  const inPeriod = calls.map((c) => c.filter((x) => x.asked >= p.from_s && x.asked < p.to_s));
+  let perHour = 0;
+  for (let h = Math.floor(p.from_s / 3600) * 3600; h < p.to_s; h += 3600) {
+    const n = inPeriod.reduce((a, c) => a + c.filter((x) => x.asked >= h && x.asked < h + 3600).length, 0);
+    perHour = Math.max(perHour, n / runs);
+  }
+  const all = inPeriod.flat();
+  const waits = all.map((x) => x.got - x.asked).filter((w) => w > 0.5);
+  // The most buses waiting at once: +1 when one asks and is not let in, −1 when it gets a loading area.
+  let longest = 0;
+  for (const c of inPeriod) {
+    const marks = c
+      .filter((x) => x.got - x.asked > 0.5)
+      .flatMap((x) => [
+        [x.asked, 1],
+        [x.got, -1],
+      ])
+      .sort((a, b) => a[0]! - b[0]! || a[1]! - b[1]!);
+    let n = 0;
+    for (const [, d] of marks) longest = Math.max(longest, (n += d!));
+  }
+  return {
+    ...stop,
+    per_hour: Math.round(perHour * 10) / 10,
+    queued_share: all.length ? waits.length / all.length : 0,
+    mean_wait_s: waits.length ? waits.reduce((a, b) => a + b, 0) / waits.length : 0,
+    max_wait_s: waits.length ? Math.max(...waits) : 0,
+    longest_queue: longest,
+  };
+}
+
+/**
+ * Purpose: run all the street lines' timetables through the period together, again and again with traffic
+ * that varies from trip to trip: buses of every line meet at the stops they share, board in the stop's
+ * loading areas and queue behind it when they are all taken.
+ * Inputs: the lines with their index among the project's street lines, the settings, the shared stops'
+ * settings. Output: the result of every line that can run, and the queues at every stop they call at.
+ */
+export function runStreetNetwork(
+  streets: readonly { line: SavedStreetLine; index: number }[],
+  p: StreetRunParams,
+  s: StopSettings = STOP_DEFAULTS,
+): StreetNetworkResult {
+  const lines = streets.flatMap(({ line, index }) => prepare(line, index, p) ?? []);
+  const stops = shareStops(lines, s);
+  const runs = Math.max(1, Math.round(p.stability_runs));
+  const tripsByLine: StreetTrip[][][] = lines.map(() => []);
+  const callsByStop: StopCall[][][] = stops.map(() => []);
+  for (let r = 0; r < runs; r++) {
+    const { trips, calls } = runTogether(
+      lines,
+      stops,
+      lines.map((l) => drawFactors(l, lineRandom(p, r, l.index))),
+    );
+    trips.forEach((t, i) => tripsByLine[i]!.push(t));
+    const mine = stops.map((): StopCall[] => []);
+    for (const c of calls) mine[c.stop]!.push(c);
+    mine.forEach((c, i) => callsByStop[i]!.push(c));
+  }
+  return {
+    lines: lines.map((l, i) => lineResult(l, tripsByLine[i]!, p)),
+    stops: stops.map((st, i) => stopResult(st, callsByStop[i]!, p)).filter((st) => st.per_hour > 0),
+  };
+}
+
+/**
+ * Purpose: run one street line's timetable through the period on its own, with traffic that varies from trip
+ * to trip (its buses still queue behind each other at a stop with all loading areas taken).
+ * Inputs: the line, its index among the project's street lines, the settings.
+ * Output: the result, or null when the line cannot run (fewer than two stops, not routed, no service).
+ */
+export function runStreetLine(
+  line: SavedStreetLine,
+  index: number,
+  p: StreetRunParams,
+  s: StopSettings = STOP_DEFAULTS,
+): StreetLineResult | null {
+  return runStreetNetwork([{ line, index }], p, s).lines[0] ?? null;
 }
 
 /**

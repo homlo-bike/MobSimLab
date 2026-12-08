@@ -7,8 +7,8 @@ use journey_planner::timetable::{
     FrequencyPattern, PatternStop, Period, PeriodKind, Route, Stop, StopTime, Transfer, Trip,
 };
 use journey_planner::{
-    Journey, Leg, Planner, ProfileQuery, Query, RoutedTransfer, RoutedWalk, RoutedWalks, Settings,
-    TimeMode, Timetable, WaitKind, WalkKind,
+    Journey, Leg, ParkMode, Planner, ProfileQuery, Query, RoutedPark, RoutedTransfer, RoutedWalk,
+    RoutedWalks, Settings, TimeMode, Timetable, WaitKind, WalkKind,
 };
 
 const H: u32 = 3600;
@@ -29,6 +29,7 @@ fn stop(id: &str, name: &str, x: f64, y: f64, parent: Option<&str>) -> Stop {
         parent_station: parent.map(Into::into),
         platform_code: None,
         elevation_m: None,
+        wheelchair_boarding: None,
     }
 }
 
@@ -133,6 +134,7 @@ fn kinds(j: &Journey) -> Vec<&'static str> {
                 ..
             } => "change_wait",
             Leg::Ride { .. } => "ride",
+            Leg::ParkRide { .. } => "park_ride",
         })
         .collect()
 }
@@ -797,4 +799,107 @@ fn a_change_time_fixed_by_the_timetable_is_not_replaced_by_the_streets() {
     };
     let j = p.plan_with_walks(&q, &walks).journeys.remove(0);
     assert_eq!(j.breakdown.transfer_walk_s, 300);
+}
+
+#[test]
+fn step_free_journeys_use_only_step_free_stops() {
+    // Central's metro platform is step-free, its tram stop is not; West, East and North are step-free.
+    let mut tt = network();
+    for s in &mut tt.stops {
+        s.wheelchair_boarding = Some(if s.stop_id == "c_t" { 2 } else { 1 });
+    }
+    let from = ll(0.0, -200.0);
+    let to = ll(2000.0, 3200.0);
+    let any = Planner::new(&tt, Settings::default());
+    let fast = depart(&any, from, to, 10 * H + 2 * M).remove(0);
+    assert!(fast
+        .legs
+        .iter()
+        .any(|l| matches!(l, Leg::Ride { route_id, .. } if route_id == "T1")));
+    let step_free = Planner::new(
+        &tt,
+        Settings {
+            step_free: true,
+            ..Settings::default()
+        },
+    );
+    // Without the tram stop the only way to North is the slower bus.
+    for j in depart(&step_free, from, to, 10 * H + 2 * M) {
+        assert_consistent(&j);
+        assert!(j.legs.iter().all(|l| match l {
+            Leg::Ride { route_id, .. } => route_id == "B9",
+            _ => true,
+        }));
+    }
+    // A stop of unknown access counts as not step-free.
+    tt.stops
+        .iter_mut()
+        .for_each(|s| s.wheelchair_boarding = None);
+    let unknown = Planner::new(
+        &tt,
+        Settings {
+            step_free: true,
+            ..Settings::default()
+        },
+    );
+    let p = depart(&unknown, from, to, 10 * H + 2 * M);
+    assert!(p.iter().all(|j| j.rides == 0));
+    assert!(unknown.reach(from, 10 * H).iter().all(Option::is_none));
+}
+
+#[test]
+fn park_and_ride_reaches_a_far_station_by_car() {
+    let p = Planner::new(&network(), Settings::default());
+    // 5 km west of West: too far to walk to any stop.
+    let q = Query {
+        from: ll(-5000.0, 0.0),
+        to: ll(4000.0, 300.0),
+        time_s: 10 * H,
+        mode: TimeMode::DepartAt,
+        from_elevation_m: None,
+        to_elevation_m: None,
+    };
+    assert!(p.plan(&q).walk_only);
+    let walks = RoutedWalks {
+        park: vec![RoutedPark {
+            stop_id: "s1".into(),
+            mode: ParkMode::Car,
+            distance_m: 6000.0,
+            duration_s: 900,
+            park_s: 300,
+        }],
+        ..RoutedWalks::default()
+    };
+    let plan = p.plan_with_walks(&q, &walks);
+    assert!(!plan.walk_only);
+    let j = &plan.journeys[0];
+    assert_consistent(j);
+    assert_eq!(kinds(j)[0], "park_ride");
+    match &j.legs[0] {
+        Leg::ParkRide {
+            mode,
+            start_s,
+            end_s,
+            distance_m,
+            park_s,
+            ..
+        } => {
+            assert_eq!(*mode, ParkMode::Car);
+            assert_eq!((*start_s, *end_s), (10 * H, 10 * H + 900));
+            assert_eq!((*distance_m, *park_s), (6000.0, 300));
+        }
+        l => panic!("not a park and ride leg: {l:?}"),
+    }
+    assert_eq!(j.breakdown.park_ride_s, 900);
+    assert_eq!(
+        j.walk_m.round(),
+        j.legs
+            .iter()
+            .map(|l| match l {
+                Leg::Walk { distance_m, .. } => *distance_m,
+                _ => 0.0,
+            })
+            .sum::<f64>()
+            .round()
+    );
 }

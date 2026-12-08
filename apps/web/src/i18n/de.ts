@@ -6,6 +6,7 @@ import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
 import { liveDe } from "./live/de";
 import { depotsDe } from "./depots/de";
+import { lineDesignDe } from "./line-design/de";
 import { geodataDe } from "./geodata/de";
 import { tablesDe } from "./tables/de";
 import { economicsDe } from "./economics/de";
@@ -294,6 +295,7 @@ export const de: Messages = {
   "drawing.railway": "die Bahnanlage",
   "drawing.street-setups": "die Straßeneinstellungen",
   "drawing.junction-setups": "die Knotenpunkteinstellungen",
+  "drawing.signal-corridors": "die Signalkorridore",
   "drawing.rail-timetable": "den Fahrplan der Bahnlinien",
   "drawing.preferences": "die Projekteinstellungen",
   "drawing.costs": "die Kosteneinstellungen",
@@ -405,6 +407,7 @@ export const de: Messages = {
   "prefs.demandStep.calibration": "Kalibrierung",
   "prefs.demandAll": "Alle Schritte",
   "prefs.paramsTitle": "Alle Parameter",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Jeder Wert der Annahmenbibliothek. Lege eigene Werte für alle Verkehrsmittel oder für ein Verkehrsmittel fest; ein Wert für ein Verkehrsmittel hat Vorrang vor dem für alle. Der Wert der Bibliothek steht jeweils daneben.",
   "prefs.paramsElsewhere":
@@ -603,6 +606,7 @@ export const de: Messages = {
   ...editorsDe,
   ...cargoBikeDe,
   ...depotsDe,
+  ...lineDesignDe,
   ...geodataDe,
   ...tablesDe,
   ...economicsDe,

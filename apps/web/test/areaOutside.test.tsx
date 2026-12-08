@@ -14,7 +14,9 @@ const area = [square(36.3, 33.5, 0.2)];
 
 describe("railLonLat", () => {
   it("puts the origin at itself and 100 km east within 1 km of the true point", () => {
-    expect(railLonLat([36.3, 33.5], 0, 0)).toEqual([36.3, 33.5]);
+    const [lon0, lat0] = railLonLat([36.3, 33.5], 0, 0);
+    expect(lon0).toBeCloseTo(36.3, 9);
+    expect(lat0).toBeCloseTo(33.5, 9);
     const [lon, lat] = railLonLat([36.3, 33.5], 100_000, 0);
     const kmPerDeg = (6378.137 * Math.PI) / 180;
     expect(Math.abs(lon - 36.3) * kmPerDeg * Math.cos((33.5 * Math.PI) / 180)).toBeCloseTo(100, 0);

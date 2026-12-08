@@ -6,6 +6,7 @@ import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
 import { liveMr } from "./live/mr";
 import { depotsMr } from "./depots/mr";
+import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
 import { tablesMr } from "./tables/mr";
 import { economicsMr } from "./economics/mr";
@@ -287,6 +288,7 @@ export const mr: Messages = {
   "drawing.railway": "रेल्वे",
   "drawing.street-setups": "रस्त्यांची रचना",
   "drawing.junction-setups": "चौकांची सेटिंग",
+  "drawing.signal-corridors": "सिग्नल कॉरिडॉर",
   "drawing.rail-timetable": "रेल्वे वेळापत्रक",
   "drawing.preferences": "प्रकल्पाची प्राधान्ये",
   "drawing.costs": "खर्च सेटिंग्ज",
@@ -397,6 +399,7 @@ export const mr: Messages = {
   "prefs.demandStep.calibration": "अंशांकन",
   "prefs.demandAll": "सर्व टप्पे",
   "prefs.paramsTitle": "सर्व पॅरामीटर",
+  "prefs.importTitle": "आयात",
   "prefs.paramsIntro":
     "गृहीतक ग्रंथालयातील प्रत्येक मूल्य. सर्व साधनांसाठी किंवा एका साधनासाठी तुमचे मूल्य द्या; एका साधनाचे मूल्य सर्व साधनांच्या मूल्यापेक्षा वरचढ ठरते. ग्रंथालयाचे मूल्य शेजारी दिसते.",
   "prefs.paramsElsewhere":
@@ -587,6 +590,7 @@ export const mr: Messages = {
   ...editorsMr,
   ...cargoBikeMr,
   ...depotsMr,
+  ...lineDesignMr,
   ...geodataMr,
   ...tablesMr,
   ...economicsMr,

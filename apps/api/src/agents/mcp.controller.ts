@@ -11,7 +11,11 @@ import { PluginCodeService } from "../plugins/code/code.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { ProjectsService } from "../projects/projects.service";
 import { RunsService } from "../simulation/runs.service";
+import { LineDesignService } from "../simulation/line-design.service";
 import { DrawnNetworkService } from "../simulation/drawn-network";
+import { MslabContentsService } from "../mslab/contents";
+import { ProjectResultsService } from "../projects/results";
+import { ProjectRunsService } from "../simulation/project-runs";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
 import { buildMcpServer } from "./mcp.tools";
@@ -40,9 +44,13 @@ export class McpController {
     private readonly access: AccessService,
     private readonly runs: RunsService,
     private readonly drawn: DrawnNetworkService,
+    private readonly designs: LineDesignService,
     private readonly projects: ProjectsService,
     private readonly plugins: PluginsService,
     private readonly pluginCode: PluginCodeService,
+    private readonly results: ProjectResultsService,
+    private readonly contents: MslabContentsService,
+    private readonly projectRuns: ProjectRunsService,
     private readonly limits: RateLimitService,
     @Inject(DATABASE) private readonly db: Database,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
@@ -90,8 +98,20 @@ export class McpController {
       scenarios: this.scenarios,
       analysis: this.analysis,
       access: this.access,
-      simulation: { runs: this.runs, projects: this.projects, drawn: this.drawn },
+      simulation: {
+        runs: this.runs,
+        projects: this.projects,
+        drawn: this.drawn,
+        designs: this.designs,
+        projectRuns: this.projectRuns,
+      },
       plugins: { plugins: this.plugins, code: this.pluginCode },
+      project: {
+        projects: this.projects,
+        results: this.results,
+        contents: this.contents,
+        plugins: this.plugins,
+      },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])
         .flat()

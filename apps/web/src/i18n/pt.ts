@@ -6,6 +6,7 @@ import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
 import { livePt } from "./live/pt";
 import { depotsPt } from "./depots/pt";
+import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
 import { tablesPt } from "./tables/pt";
 import { economicsPt } from "./economics/pt";
@@ -290,6 +291,7 @@ export const pt: Messages = {
   "drawing.railway": "a ferrovia",
   "drawing.street-setups": "as configurações de rua",
   "drawing.junction-setups": "as configurações dos cruzamentos",
+  "drawing.signal-corridors": "os corredores semafóricos",
   "drawing.rail-timetable": "o horário ferroviário",
   "drawing.preferences": "as preferências do projeto",
   "drawing.costs": "as definições de custos",
@@ -400,6 +402,7 @@ export const pt: Messages = {
   "prefs.demandStep.calibration": "Calibração",
   "prefs.demandAll": "Todos os passos",
   "prefs.paramsTitle": "Todos os parâmetros",
+  "prefs.importTitle": "Importar",
   "prefs.paramsIntro":
     "Cada valor da biblioteca de pressupostos. Defina o seu para todos os modos ou para um modo; o valor de um modo prevalece sobre o de todos os modos. O valor da biblioteca fica ao lado.",
   "prefs.paramsElsewhere":
@@ -595,6 +598,7 @@ export const pt: Messages = {
   ...editorsPt,
   ...cargoBikePt,
   ...depotsPt,
+  ...lineDesignPt,
   ...geodataPt,
   ...tablesPt,
   ...economicsPt,

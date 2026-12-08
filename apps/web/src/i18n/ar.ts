@@ -6,6 +6,7 @@ import { cargoBikeAr } from "./cargo-bike/ar";
 import { commentsAr } from "./comments/ar";
 import { liveAr } from "./live/ar";
 import { depotsAr } from "./depots/ar";
+import { lineDesignAr } from "./line-design/ar";
 import { geodataAr } from "./geodata/ar";
 import { tablesAr } from "./tables/ar";
 import { economicsAr } from "./economics/ar";
@@ -281,6 +282,7 @@ export const ar: Messages = {
   "drawing.railway": "السكة الحديدية",
   "drawing.street-setups": "إعدادات الشوارع",
   "drawing.junction-setups": "إعدادات التقاطعات",
+  "drawing.signal-corridors": "ممرات الإشارات",
   "drawing.rail-timetable": "جدول مواعيد القطارات",
   "drawing.preferences": "تفضيلات المشروع",
   "drawing.costs": "إعدادات التكاليف",
@@ -390,6 +392,7 @@ export const ar: Messages = {
   "prefs.demandStep.calibration": "المعايرة",
   "prefs.demandAll": "كل الخطوات",
   "prefs.paramsTitle": "كل المعاملات",
+  "prefs.importTitle": "استيراد",
   "prefs.paramsIntro":
     "كل قيمة في مكتبة الافتراضات. حدّد قيمتك لكل الأنماط أو لنمط واحد؛ قيمة النمط الواحد تتقدّم على قيمة كل الأنماط. تبقى قيمة المكتبة بجانب كل منها.",
   "prefs.paramsElsewhere":
@@ -579,6 +582,7 @@ export const ar: Messages = {
   ...editorsAr,
   ...cargoBikeAr,
   ...depotsAr,
+  ...lineDesignAr,
   ...geodataAr,
   ...tablesAr,
   ...economicsAr,

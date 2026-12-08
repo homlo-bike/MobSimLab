@@ -171,6 +171,18 @@ impl RailDesigner {
         serde_json::to_string(&Terrain::tile_points(x, y)).unwrap_or_else(|_| "[]".into())
     }
 
+    /// Purpose: the alignments of a LandXML 1.2 file as tracks to add (#291), in the local metres
+    /// of `origin_json` (JSON `[lon, lat]`, the drawing's origin) or, with "null", of the middle of
+    /// the file's alignments. The file must name its grid: UTM or one of the national grids of
+    /// `rail_design::exchange::grids`.
+    /// Output: JSON `rail_design::exchange::landxml_read::Imported`; Err (engine message) for a
+    /// file that is not LandXML, has no known grid or no alignments.
+    pub fn read_landxml(xml: &str, origin_json: &str) -> Result<String, JsValue> {
+        let origin: Option<[f64; 2]> = serde_json::from_str(origin_json).map_err(js)?;
+        let r = rail_design::exchange::landxml_read::read(xml, origin).map_err(|e| js_error(&e))?;
+        serde_json::to_string(&r).map_err(js).map_err(JsValue::from)
+    }
+
     /// Purpose: add a terrain tile's heights (JSON list of metres or null, in the order of
     /// [`RailDesigner::terrain_tile_points`]). Side effects: the next build gives the tracks
     /// vertical profiles over it.
@@ -453,6 +465,34 @@ impl RailDesigner {
         let r = rail_plan::station_reachable(topo, &format!("st{from}"), &format!("st{to}"))
             .map_err(|e| js_error(&e))?;
         serde_json::to_string(&r).map_err(js).map_err(JsValue::from)
+    }
+
+    /// Purpose: the last built design's alignments as a file for civil and BIM tools (#291):
+    /// `format` "landxml" (LandXML 1.2) or "ifc" (IFC 4.3, IFC4X3_ADD2), in the UTM zone of the
+    /// drawing's origin. `project` names the project in the file, `file_name` is the IFC header's,
+    /// `stamp` the time written (ISO 8601 `YYYY-MM-DDThh:mm:ss`).
+    /// Output: the file's text; Err before a build, with nothing to export or for another format.
+    pub fn export_alignments(
+        &self,
+        format: &str,
+        project: &str,
+        file_name: &str,
+        stamp: &str,
+    ) -> Result<String, JsValue> {
+        use rail_design::exchange::{collect, crs::Grid, ifc, landxml};
+        let nothing = || js_error(&engine_msg::msg!("rail.error.nothing_drawn"));
+        let d = self.design.as_ref().ok_or_else(nothing)?;
+        let ex = collect(d);
+        if ex.alignments.is_empty() {
+            return Err(nothing());
+        }
+        let grid = Grid::for_origin(ex.origin);
+        let (date, time) = stamp.split_once('T').unwrap_or((stamp, "00:00:00"));
+        match format {
+            "landxml" => Ok(landxml::write(&ex, &grid, project, date, time)),
+            "ifc" => Ok(ifc::write(&ex, &grid, project, file_name, stamp)),
+            other => Err(JsError::new(&format!("unknown export format {other}")).into()),
+        }
     }
 
     /// Purpose: a signal plan generated from the last built design (JSON list of document

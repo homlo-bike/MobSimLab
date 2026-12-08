@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Fragment, useContext, useEffect, useMemo } from "react";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -22,8 +22,26 @@ import {
 } from "./inputs";
 import type { EnergyEstimate } from "../energy/types";
 import { GRID, libraryRange, ownValue as energyOwn } from "../energy/params";
-import { TablePart } from "../tables/sections";
+import { TablePart, TablesGo } from "../tables/sections";
 import { type BackCheckRow, type BackCheckValue, ridershipBackCheck } from "./backcheck";
+import {
+  ACCESS_BY_BAND,
+  type AccessBand,
+  accessByBand,
+  bandsOf,
+  EQUITY_COUNT,
+  EQUITY_ELASTICITY,
+  whoGains,
+  type WhoGains,
+  zoneIncomes,
+} from "./equity";
+import type { AccessResult } from "../accessibility/AccessibilityAnalysis";
+import { type Relatable, relatable } from "./units";
+import { type ZoneMapInput, zoneScale } from "./zoneMap";
+import { type BaseInput, withBase } from "./vsBase";
+import { type Confidence, confidence, CONFIDENCE_OF, type ConfidenceOf } from "./confidence";
+import type { Region } from "../benefits/regions";
+import type { Scenario } from "../tables/scenarioModel";
 import {
   type Appraisal,
   type AppraisalDoc,
@@ -68,6 +86,13 @@ import {
   ROAD_DEATHS,
   TIME_METHOD,
   valueSource,
+  HEALTH,
+  HEALTH_COUNT,
+  CROWDING_COUNT,
+  RELIABILITY_COUNT,
+  type AppraisalInput,
+  mortalityFactor,
+  vslFactor,
 } from "./model";
 
 interface Props {
@@ -93,10 +118,21 @@ interface Props {
   fares: FareInput | null;
   /** The demand run picked for ridership, with its users' benefit and car-km saved. */
   demand: DemandRidership | null;
+  /** The planner's regions (GIS tab), for each zone's GDP per person in who gains (#306). */
+  regions?: Region[];
+  /** The last access-to-opportunities result of the GIS tab (#287), for access by income band. */
+  access?: AccessResult | null;
+  /** Told what the GIS tab's map of where the benefits land needs (#315), null when there is nothing to map. */
+  onZoneMap?: (m: ZoneMapInput | null) => void;
   preferences: PreferencesDoc | null;
   onPreferences?: (doc: PreferencesDoc) => void;
   doc: AppraisalDoc | null;
   onDoc?: (doc: AppraisalDoc) => void;
+  /**
+   * The saved scenarios, the archive of system tests and the design's network, for crowding and reliability
+   * against the base scenario picked in the settings (#304); null: not known.
+   */
+  tests?: Pick<BaseInput, "scenarios" | "archive" | "now"> | null;
   draws?: number;
 }
 
@@ -136,23 +172,38 @@ export function AppraisalSection({
   energy = null,
   facts = null,
   demand,
+  regions,
+  access = null,
+  onZoneMap,
   preferences,
   onPreferences,
   doc,
   onDoc,
+  tests = null,
   draws,
 }: Props) {
   const { t } = useI18n();
   const prefs = preferences?.values;
   const faresOwn = fares?.own;
-  const lines = useMemo(
+  const votHour = demand?.appraisal?.value_of_time_per_hour ?? null;
+  const baseId = doc?.base ?? null;
+  const { lines, reason: baseReason } = useMemo(
     () =>
-      withEnergyAndBuild(
-        appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
-        energy,
-        costs?.estimate ?? null,
+      withBase(
+        withEnergyAndBuild(
+          appraisalLines(costs?.estimate ?? null, benefits, demand, prefs, faresOwn),
+          energy,
+          costs?.estimate ?? null,
+        ),
+        {
+          base: baseId,
+          scenarios: tests?.scenarios ?? [],
+          archive: tests?.archive ?? null,
+          now: tests?.now ?? "",
+          votHour,
+        },
       ),
-    [costs?.estimate, benefits, demand, prefs, faresOwn, energy],
+    [costs?.estimate, benefits, demand, prefs, faresOwn, energy, baseId, tests, votHour],
   );
   const perIntl = costs?.perIntl ?? 1;
   const perUsd = costs?.perUsd ?? perIntl;
@@ -174,7 +225,62 @@ export function AppraisalSection({
     [lines, fares, prefs, perIntl, perUsd, income, country],
   );
   const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
+  const elasticity = paramValue(EQUITY_ELASTICITY, "*", prefs)[1];
+  const gains = useMemo(
+    () =>
+      demand?.zones
+        ? whoGains(
+            zoneIncomes(demand.zones, regions ?? [], benefits?.gdpPerCapita),
+            country.quintiles,
+            elasticity,
+          )
+        : null,
+    [demand?.zones, regions, benefits?.gdpPerCapita, country.quintiles, elasticity],
+  );
+  // The map of where the benefits land (#315) follows this appraisal: its demand run, its draws and its bands.
+  const zoneMap = useMemo((): ZoneMapInput | null => {
+    const total = result?.rows.find((r) => r.id === "total");
+    const zs = demand?.zones;
+    if (!total || !zs?.length) return null;
+    const scale = zoneScale(lines, total.user);
+    if (!scale) return null;
+    const of = bandsOf(zoneIncomes(zs, regions ?? [], benefits?.gdpPerCapita), country.quintiles);
+    const bands: Record<string, number | null> = {};
+    zs.forEach((z, i) => {
+      if (z.id) bands[z.id] = of[i] ?? null;
+    });
+    return { zones: zs, ...scale, currency: demand?.appraisal?.currency ?? null, bands };
+  }, [result, demand, lines, regions, benefits?.gdpPerCapita, country.quintiles]);
+  useEffect(() => onZoneMap?.(zoneMap), [onZoneMap, zoneMap]);
+  const accessBands = useMemo(
+    () =>
+      access
+        ? accessByBand(
+            access.zones,
+            access.before,
+            access.after,
+            regions ?? [],
+            benefits?.gdpPerCapita,
+            country.quintiles,
+          )
+        : null,
+    [access, regions, benefits?.gdpPerCapita, country.quintiles],
+  );
   const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
+  const conf = useMemo(
+    () => (result ? confidence(result, prefs, !!demand?.appraisal) : null),
+    [result, prefs, demand?.appraisal],
+  );
+  const units = useMemo(() => {
+    const tot = result?.rows.find((r) => r.id === "total");
+    if (!tot) return null;
+    const km = (costs?.estimate.lines ?? []).reduce((s, l) => s + Math.max(0, l.lengthKm), 0);
+    const sum = (i: number) => lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
+    const build: Triple = [sum(0), sum(1), sum(2)];
+    const trips = lines.reduce((s, l) => s + l.annual[1], 0);
+    const residents = demand?.zones ? demand.zones.reduce((s, z) => s + Math.max(0, z.people), 0) : null;
+    return relatable(tot.central, tot.timeline, km, build, trips, residents);
+  }, [result, costs?.estimate.lines, lines, demand?.zones]);
   const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
@@ -276,19 +382,33 @@ export function AppraisalSection({
                 fnpv: money(total.central.fnpv),
               })}
             </p>
+            {units && <UnitsLine u={units} money={money} />}
             {afford && <AffordabilityLine a={afford} money={money} />}
+            {conf && <ConfidenceTable c={conf} demand={!!demand?.appraisal} />}
             <Breakdown
               p={total.central}
               row={total}
               money={money}
               prefs={prefs}
               timeFromShares={timeFromShares}
+              baseReason={baseReason}
             />
             {prev && (
               <PreviousModes
                 rows={prev}
                 shares={prevShares(central, { country, prefs })!}
                 region={regionOf(country)!}
+                money={money}
+              />
+            )}
+            {demand?.appraisal && (
+              <WhoGainsTable
+                g={gains}
+                access={accessBands}
+                old={!demand.zones}
+                total={total.central}
+                weights={paramValue(EQUITY_COUNT, "*", prefs)[1] >= 0.5}
+                elasticity={elasticity}
                 money={money}
               />
             )}
@@ -334,7 +454,11 @@ export function AppraisalSection({
           income={income}
           editable={editable}
           setValue={setValue}
-          votHour={demand?.appraisal?.value_of_time_per_hour ?? null}
+          votHour={votHour}
+          scenarios={tests?.scenarios ?? []}
+          base={baseId}
+          onBase={onDoc ? (id) => onDoc({ ...(doc ?? {}), base: id }) : undefined}
+          baseReason={baseReason}
         />
       </TablePart>
     </section>
@@ -510,18 +634,34 @@ function Breakdown({
   money,
   prefs,
   timeFromShares = false,
+  baseReason = null,
 }: {
   p: Present;
   row: AppraisalRow;
   money: (v: number) => string;
   prefs: Record<string, number> | undefined;
   timeFromShares?: boolean;
+  /** Why crowding and reliability have no comparison with the base scenario (#304); null: compared. */
+  baseReason?: AppraisalInput["base"];
 }) {
   const { t } = useI18n();
-  const items: [string, number][] = [
+  const healthOn = paramValue(HEALTH_COUNT, "*", prefs)[1] >= 0.5;
+  // Crowding and reliability (#304): left out, or empty with the reason when there is nothing to compare.
+  const vsRow = (key: "crowding" | "reliability", on: boolean): [string, number | null] => [
+    !on
+      ? t(`apr.bd.${key}Off`)
+      : baseReason
+        ? `${t(`apr.bd.${key}`)} (${t(`apr.base.${baseReason}`)})`
+        : t(`apr.bd.${key}`),
+    on && !baseReason ? p[key] : null,
+  ];
+  const items: [string, number | null][] = [
     [t(timeFromShares ? "apr.bd.userPrev" : "apr.bd.user"), p.user],
     [t("apr.item.fares"), p.fares],
     [t("apr.bd.external"), p.external],
+    [t(healthOn ? "apr.bd.health" : "apr.bd.healthOff"), p.health],
+    vsRow("crowding", paramValue(CROWDING_COUNT, "*", prefs)[1] >= 0.5),
+    vsRow("reliability", paramValue(RELIABILITY_COUNT, "*", prefs)[1] >= 0.5),
     [t("apr.bd.carbonCar"), p.carbonCar],
     [t("apr.bd.carbonService"), -p.carbonService],
     ...(p.carbonBuild ? ([[t("apr.bd.carbonBuild"), -p.carbonBuild]] as [string, number][]) : []),
@@ -537,11 +677,11 @@ function Breakdown({
     ...(p.shadow ? ([[t("apr.item.shadow"), p.shadow, 0]] as [string, number, number][]) : []),
   ];
   const finTotal = costs.reduce((s, c) => s + (c[2] ?? 0), 0);
-  const line = ([label, v, fin]: [string, number, (number | null)?], bold = false) => (
+  const line = ([label, v, fin]: [string, number | null, (number | null)?], bold = false) => (
     <tr key={label} className={`border-b border-slate-100 ${bold ? "bg-slate-50 font-medium" : ""}`}>
       <td className={td}>{label}</td>
       <td className={num}>{fin === undefined ? "" : fin === null ? "–" : money(fin)}</td>
-      <td className={num}>{money(v)}</td>
+      <td className={num}>{v === null ? "–" : money(v)}</td>
     </tr>
   );
   return (
@@ -576,6 +716,14 @@ function Breakdown({
               </tr>
               {costs.map((x) => line(x))}
               {line([t("apr.costs"), p.costs, finTotal], true)}
+              <tr className="border-b border-slate-100">
+                <td className={td}>
+                  {t("apr.bd.fuelTax")}
+                  <span className="block text-xs text-slate-500">{t("apr.bd.fuelTaxNote")}</span>
+                </td>
+                <td className={num}></td>
+                <td className={num}>{money(p.fuelTax)}</td>
+              </tr>
               {p.wage !== 0 && (
                 <tr className="border-b border-slate-100">
                   <td className={`${td} text-xs text-slate-500`} colSpan={3}>
@@ -629,7 +777,7 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
       <details className="mt-3 text-sm">
         <summary className="cursor-pointer text-slate-700">{t("apr.asTable")}</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[66rem] text-sm">
+          <table className="w-full min-w-[74rem] text-sm">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className={th}>{t("apr.col.year")}</th>
@@ -640,6 +788,9 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                 <th className={`${th} text-right`}>{t("apr.col.user")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.fares")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.external")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.health")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.crowding")}</th>
+                <th className={`${th} text-right`}>{t("apr.col.reliability")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.carbon")}</th>
                 <th className={`${th} text-right`}>{t("apr.col.gdp")}</th>
               </tr>
@@ -663,6 +814,9 @@ function CashFlow({ a, base, money }: { a: Appraisal; base: Present; money: (v: 
                       y.user,
                       y.fares,
                       y.external,
+                      y.health,
+                      y.crowding,
+                      y.reliability,
                       y.carbonCar - y.carbonService - y.carbonBuild,
                       y.gdp,
                     ].map((v, i) => (
@@ -1162,6 +1316,10 @@ function Settings({
   editable,
   setValue,
   votHour = null,
+  scenarios = [],
+  base = null,
+  onBase,
+  baseReason = null,
 }: {
   prefs: Record<string, number> | undefined;
   perIntl: number;
@@ -1173,6 +1331,11 @@ function Settings({
   setValue: (id: string, v: number | null) => void;
   /** The demand run's one national value of time an hour (null without a run). */
   votHour?: number | null;
+  /** The saved scenarios, the one picked as the base for crowding and reliability (#304), and picking one. */
+  scenarios?: readonly Scenario[];
+  base?: string | null;
+  onBase?: (id: string | null) => void;
+  baseReason?: AppraisalInput["base"];
 }) {
   const { t } = useI18n();
   const used = socialRateKey(income);
@@ -1218,6 +1381,26 @@ function Settings({
               {g.title === "apr.group.discounting" ? (
                 <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
                   {t("apr.ratesByGuide")}
+                </span>
+              ) : g.title === "apr.group.crowdRel" ? (
+                <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-slate-500">
+                  <label>
+                    {t("apr.base.pick")}{" "}
+                    <select
+                      className="rounded border border-slate-300 bg-white px-1 py-0.5 text-xs text-slate-800"
+                      value={base ?? ""}
+                      disabled={!onBase}
+                      onChange={(e) => onBase?.(e.target.value || null)}
+                    >
+                      <option value="">{t("apr.base.noneOption")}</option>
+                      {scenarios.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>{" "}
+                  {baseReason ? t(`apr.base.${baseReason}`) : t("apr.base.compared")} {t("apr.base.how")}
                 </span>
               ) : null}
             </caption>
@@ -1283,6 +1466,10 @@ const CHOICES: Record<string, { values: number[]; of: (v: number) => number; tex
     text: "apr.carbonSet",
   },
   [BUILD_CARBON]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.buildCarbon" },
+  [HEALTH_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.health" },
+  [CROWDING_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.crowding" },
+  [RELIABILITY_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.reliability" },
+  [EQUITY_COUNT]: { values: [0, 1], of: (v) => (v >= 0.5 ? 1 : 0), text: "apr.choice.equity" },
   [TIME_METHOD]: { values: [1, 2], of: (v) => (v >= 1.5 ? 2 : 1), text: "apr.timeMethod" },
 };
 
@@ -1339,12 +1526,16 @@ function SettingRow({
         ? t("apr.perBusKmUnit", { currency: cur })
         : p.unit.includes("per trip")
           ? t("apr.perTripUnit", { currency: cur })
-          : t("apr.perCarKmUnit", { currency: cur })
+          : p.unit.includes("per litre")
+            ? t("apr.perLitreUnit", { currency: cur })
+            : p.unit.includes("per car-km")
+              ? t("apr.perCarKmUnit", { currency: cur })
+              : cur
     : paramUnit(language, p.unit);
   const modeName = mode === "*" ? "" : ` (${modeLabel(mode)})`;
   const choices = CHOICES[k];
   return (
-    <tr className="border-b border-slate-100">
+    <tr id={mode === "*" ? settingAnchor(k) : undefined} className="border-b border-slate-100">
       <td className={td}>
         {label}
         {modeName}
@@ -1429,6 +1620,25 @@ function settingNote(
     if (!country.gdpPpp || !country.gdpPppEu) return null;
     return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
   }
+  if (
+    k.startsWith("appraisal.health.") &&
+    k !== HEALTH_COUNT &&
+    paramValue(HEALTH_COUNT, "*", prefs)[1] < 0.5
+  )
+    return t("apr.healthOff");
+  if (k === HEALTH.vsl) {
+    if (typeof prefs?.[k] === "number") return t("apr.transferOwn");
+    if (!country.gdpPpp || !country.gdpPppEu) return null;
+    const f = vslFactor(central, { country, prefs });
+    return t("apr.transferNote", { factor: f.toFixed(2), value: money(paramValue(k, "*", prefs)[1] * f) });
+  }
+  if (
+    k === HEALTH.mortality &&
+    typeof prefs?.[k] !== "number" &&
+    country.adultMortality &&
+    country.adultMortalityUk
+  )
+    return t("apr.mortalityFactor", { factor: mortalityFactor({ country, prefs }).toFixed(2) });
   if (k === ROAD_DEATHS && country.roadDeaths && country.roadDeathsEu)
     return t("apr.roadDeathsFactor", { factor: deathsFactor(central, { country, prefs }).toFixed(2) });
   const set = carbonSetOf(paramValue(CARBON_SET, "*", prefs)[1]);
@@ -1471,6 +1681,155 @@ function Carbon({ p }: { p: Present }) {
   );
 }
 
+/** The name of each result in the confidence table: the labels the results already use. */
+const CONF_LABEL: Record<ConfidenceOf, MessageKey> = {
+  enpv: "apr.tile.enpv",
+  bcr: "apr.tile.bcr",
+  user: "apr.item.user",
+  external: "apr.item.external",
+  health: "apr.item.health",
+  crowding: "apr.item.crowding",
+  reliability: "apr.item.reliability",
+  carbon: "apr.item.carbon",
+  gdp: "apr.item.gdp",
+  fares: "apr.item.fares",
+  costs: "apr.costs",
+};
+
+/**
+ * Purpose: the confidence label of each headline result and benefit (#314): high, medium or low by the share
+ * of its uncertainty that rests on unchecked values, with the unchecked inputs that weigh most on it.
+ */
+function ConfidenceTable({ c, demand }: { c: Record<ConfidenceOf, Confidence | null>; demand: boolean }) {
+  const { t, language } = useI18n();
+  const go = useContext(TablesGo);
+  const label = (i: { name: string; label: string }) =>
+    hasMessage(`apr.in.${i.name}`)
+      ? t(`apr.in.${i.name}` as MessageKey)
+      : paramLabel(language, i.name, i.label);
+  // Each input links to where its values are (in the Tables tab only).
+  const input = (i: { name: string; label: string }) => {
+    if (!go) return label(i);
+    const [section, anchor] = confidenceTarget(i.name, demand);
+    return (
+      <button
+        type="button"
+        className="text-blue-700 underline underline-offset-2 hover:text-blue-900"
+        onClick={() => go(section, anchor)}
+      >
+        {label(i)}
+      </button>
+    );
+  };
+  const MARK = "\u0000";
+  const rows = CONFIDENCE_OF.filter((k) => c[k]);
+  if (!rows.length) return null;
+  return (
+    <section className={card} aria-labelledby="appraisal-confidence">
+      <h3 id="appraisal-confidence" className="caps m-0">
+        {t("apr.conf.title")}
+      </h3>
+      <p className="mt-1 mb-3 text-xs text-slate-500">{t("apr.conf.note")}</p>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[36rem] text-sm">
+          <thead>
+            <tr className="border-b border-slate-200">
+              <th className={th}>{t("apr.conf.col.result")}</th>
+              <th className={th}>{t("apr.conf.col.level")}</th>
+              <th className={th}>{t("apr.conf.col.why")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((k) => {
+              const x = c[k]!;
+              return (
+                <tr key={k} className="border-b border-slate-100">
+                  <td className={td}>{t(CONF_LABEL[k])}</td>
+                  <td className={td}>
+                    <span
+                      className={
+                        x.level === "high"
+                          ? "font-medium text-emerald-800"
+                          : x.level === "low"
+                            ? "font-medium text-amber-800"
+                            : "font-medium text-slate-800"
+                      }
+                    >
+                      {t(`apr.conf.level.${x.level}` as MessageKey)}
+                    </span>
+                  </td>
+                  <td className={td}>
+                    {(() => {
+                      const [before, after = ""] = t("apr.conf.why", {
+                        share: `${Math.round(x.unchecked * 100)} %`,
+                        inputs: MARK,
+                      }).split(MARK);
+                      return (
+                        <>
+                          {before}
+                          {x.inputs.length
+                            ? x.inputs.map((i, n) => (
+                                <Fragment key={i.name}>
+                                  {n ? ", " : null}
+                                  {input(i)}
+                                </Fragment>
+                              ))
+                            : "–"}
+                          {after}
+                        </>
+                      );
+                    })()}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** Anchor of a value's row in the appraisal settings (the confidence labels link to it). */
+const settingAnchor = (k: string) => `apr-set-${k}`;
+
+/**
+ * Purpose: where the values of a confidence label's input are: a section of the Tables tab and, for an appraisal
+ * value, its row in the settings.
+ */
+export function confidenceTarget(name: string, demand: boolean): [string, string | undefined] {
+  if (name === "input.opex") return ["costs.operating", undefined];
+  if (name.startsWith("input.") && name !== "input.gdp") return ["costs.construction", undefined];
+  if (name === "ridership") return [demand ? "demand.results" : "benefits.settings", undefined];
+  if (name === "input.gdp") return ["benefits.settings", undefined];
+  return ["appraisal.settings", settingAnchor(name)];
+}
+
+/**
+ * Purpose: relatable units next to the totals (#314): construction cost per km beside the cost library's range
+ * for the same works, the cost per trip, the benefit per resident a year and the tonnes CO2e saved a year.
+ */
+function UnitsLine({ u, money }: { u: Relatable; money: (v: number) => string }) {
+  const { t } = useI18n();
+  const parts = [
+    u.perKm &&
+      t("apr.units.perKm", {
+        value: money(u.perKm[1]),
+        low: money(u.perKm[0]),
+        high: money(u.perKm[2]),
+        km: u.km.toFixed(1),
+      }),
+    u.costPerTrip !== null && t("apr.units.perTrip", { value: money(u.costPerTrip) }),
+    u.benefitPerResident !== null && t("apr.units.perResident", { value: money(u.benefitPerResident) }),
+    t("apr.units.tonnes", { value: sig(Math.round(u.tonnesYear)) }),
+  ].filter(Boolean);
+  return (
+    <p className="mt-2 text-xs text-slate-600">
+      <span className="font-medium text-slate-800">{t("apr.units.title")}:</span> {parts.join(" · ")}
+    </p>
+  );
+}
+
 /**
  * Purpose: affordability next to the benefit-cost ratio (#313): the monthly cost of a daily commute on the
  * lines' average single fare as a share of consumption per person in each fifth of the population.
@@ -1490,6 +1849,167 @@ function AffordabilityLine({ a, money }: { a: Affordability; money: (v: number) 
         )
         .join(" · ")}
     </p>
+  );
+}
+
+/**
+ * Purpose: who gains (#306): the users' benefit by the income band of the zone where the trips start, with
+ * each band's share of the people and of the benefit, TAG A4.2's grade, the share reaching the two lowest
+ * bands, and, when the project shows them, the equity weights and the weighted ENPV beside the unweighted one.
+ */
+function WhoGainsTable({
+  g,
+  access,
+  old,
+  total,
+  weights,
+  elasticity,
+  money,
+}: {
+  g: WhoGains | null;
+  access: AccessBand[] | null;
+  old: boolean;
+  total: { enpv: number; user: number };
+  weights: boolean;
+  elasticity: number;
+  money: (v: number) => string;
+}) {
+  const { t } = useI18n();
+  const share = (v: number) => `${(v * 100).toFixed(0)} %`;
+  const notes = old
+    ? [t("apr.gains.noZones")]
+    : !g
+      ? []
+      : [
+          t("apr.gains.note"),
+          g.method === "none"
+            ? t("apr.gains.none")
+            : t(g.method === "national" ? "apr.gains.national" : "apr.gains.area"),
+        ];
+  const banded = g && g.method !== "none";
+  return (
+    <section className={card} aria-labelledby="appraisal-gains">
+      <h3 id="appraisal-gains" className="caps m-0">
+        {t("apr.gains.title")}
+      </h3>
+      {notes.map((n) => (
+        <p key={n} className="mt-1 text-xs text-slate-500">
+          {n}
+        </p>
+      ))}
+      {banded && g.lowestTwo !== null && (
+        <p className="mt-2 text-sm text-slate-800">
+          {t("apr.gains.lowestTwo", {
+            share: share(g.lowestTwo),
+            people: share(g.bands[0]!.peopleShare + g.bands[1]!.peopleShare),
+          })}
+        </p>
+      )}
+      {banded && (
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-sm">
+            <thead>
+              <tr className="border-b border-slate-200">
+                <th className={th}>{t("apr.gains.col.band")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.income")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.people")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.benefit")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.benefitShare")}</th>
+                <th className={`${th} text-right`}>{t("apr.gains.col.score")}</th>
+                <th className={th}>{t("apr.gains.col.grade")}</th>
+                {weights && <th className={`${th} text-right`}>{t("apr.gains.col.weight")}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {g.bands.map((b) => (
+                <tr key={b.band} className="border-b border-slate-100">
+                  <td className={td}>{t(`apr.gains.band.${b.band}` as MessageKey)}</td>
+                  <td className={num}>{b.ratio === null ? "–" : `× ${b.ratio.toFixed(2)}`}</td>
+                  <td className={num}>{share(b.peopleShare)}</td>
+                  <td className={num}>{money(b.benefit)}</td>
+                  <td className={num}>{share(b.benefitShare)}</td>
+                  <td className={num}>{Number.isFinite(b.score) ? b.score.toFixed(2) : "–"}</td>
+                  <td className={td}>{t(`apr.gains.grade.${b.grade}` as MessageKey)}</td>
+                  {weights && <td className={num}>{b.ratio === null ? "–" : b.weight.toFixed(2)}</td>}
+                </tr>
+              ))}
+              {(g.unknown.people > 0 || Math.abs(g.unknown.benefit) > 0) && (
+                <tr className="border-b border-slate-100 text-slate-500">
+                  <td className={td}>{t("apr.gains.unknown")}</td>
+                  <td className={num}>–</td>
+                  <td className={num}>{share(g.unknown.peopleShare)}</td>
+                  <td className={num}>{money(g.unknown.benefit)}</td>
+                  <td className={num}>{share(g.unknown.benefitShare)}</td>
+                  <td className={num}>–</td>
+                  <td className={td}>–</td>
+                  {weights && <td className={num}>1.00</td>}
+                </tr>
+              )}
+            </tbody>
+          </table>
+          <p className="mt-2 text-xs text-slate-500">{t("apr.gains.gradeNote")}</p>
+        </div>
+      )}
+      {banded && <AccessByBand rows={access} />}
+      {weights && g && (
+        <p className="mt-2 text-sm text-slate-800">
+          {t("apr.gains.weighted", {
+            e: elasticity.toFixed(2),
+            weighted: money(total.enpv + total.user * (g.weightFactor - 1)),
+            enpv: money(total.enpv),
+            factor: g.weightFactor.toFixed(2),
+          })}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/**
+ * Purpose: access to jobs, schools and hospitals within 45 minutes by income band, from the GIS tab's access
+ * to opportunities (#287): each band's residents' average reach before and after the scenario, and the
+ * residents who reach more jobs. Without a result, a line says where to run it.
+ */
+function AccessByBand({ rows }: { rows: AccessBand[] | null }) {
+  const { t } = useI18n();
+  const n = (v: number) => sig(Math.round(v));
+  if (!rows)
+    return (
+      <p className="mt-3 text-xs text-slate-500">{t("apr.gains.access.none", { tool: t("acc.title") })}</p>
+    );
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <p className="text-sm font-medium text-slate-800">{t("apr.gains.access.title")}</p>
+      <p className="mt-1 text-xs text-slate-500">{t("apr.gains.access.note")}</p>
+      <table className="mt-2 w-full min-w-[40rem] text-sm">
+        <thead>
+          <tr className="border-b border-slate-200">
+            <th className={th}>{t("apr.gains.col.band")}</th>
+            {ACCESS_BY_BAND.map((k) => (
+              <th key={k} className={`${th} text-right`}>
+                {t(`apr.gains.access.${k}` as MessageKey)}
+              </th>
+            ))}
+            <th className={`${th} text-right`}>{t("apr.gains.access.gaining")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.band} className={`border-b border-slate-100${r.band ? "" : " text-slate-500"}`}>
+              <td className={td}>
+                {t(r.band ? (`apr.gains.band.${r.band}` as MessageKey) : "apr.gains.unknown")}
+              </td>
+              {ACCESS_BY_BAND.map((k) => (
+                <td key={k} className={num}>
+                  {r.people > 0 ? `${n(r.before[k])} → ${n(r.after[k])}` : "–"}
+                </td>
+              ))}
+              <td className={num}>{r.people > 0 ? n(r.gainingJobs) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

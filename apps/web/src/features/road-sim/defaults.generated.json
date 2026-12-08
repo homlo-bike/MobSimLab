@@ -435,6 +435,533 @@
     ]
    }
   },
+  "road.junction_saturation_pcphpl": {
+   "label": "Junction report: cars a lane lets through an hour of green",
+   "unit": "cars/h/lane",
+   "values": {
+    "*": [
+     1700,
+     1900,
+     2000
+    ],
+    "bus": [
+     1700,
+     1900,
+     2000
+    ],
+    "brt": [
+     1700,
+     1900,
+     2000
+    ],
+    "trolleybus": [
+     1700,
+     1900,
+     2000
+    ],
+    "intercity_bus": [
+     1700,
+     1900,
+     2000
+    ]
+   }
+  },
+  "road.junction_left_turn_factor": {
+   "label": "Junction report: share of the saturation flow left by a lane turning left",
+   "unit": "factor",
+   "values": {
+    "*": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "bus": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "brt": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "trolleybus": [
+     0.9,
+     0.95,
+     1.0
+    ],
+    "intercity_bus": [
+     0.9,
+     0.95,
+     1.0
+    ]
+   }
+  },
+  "road.junction_right_turn_factor": {
+   "label": "Junction report: share of the saturation flow left by a lane turning right",
+   "unit": "factor",
+   "values": {
+    "*": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "bus": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "brt": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "trolleybus": [
+     0.75,
+     0.85,
+     0.95
+    ],
+    "intercity_bus": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "road.junction_lost_time_s": {
+   "label": "Junction report: green time lost each time a light turns green",
+   "unit": "s",
+   "values": {
+    "*": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "bus": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "brt": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "trolleybus": [
+     3.0,
+     4.0,
+     5.0
+    ],
+    "intercity_bus": [
+     3.0,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  "road.junction_bus_pce": {
+   "label": "Junction report: cars one bus or tram counts as",
+   "unit": "factor",
+   "values": {
+    "*": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "bus": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "brt": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "trolleybus": [
+     1.5,
+     2.0,
+     2.5
+    ],
+    "intercity_bus": [
+     1.5,
+     2.0,
+     2.5
+    ]
+   }
+  },
+  "road.junction_allway_headway_s": {
+   "label": "Junction report: time between two cars leaving an all-way stop from one lane",
+   "unit": "s",
+   "values": {
+    "*": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "bus": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "brt": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "trolleybus": [
+     3.5,
+     4.0,
+     5.0
+    ],
+    "intercity_bus": [
+     3.5,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  "road.tsp_detect_m": {
+   "label": "Signal priority: distance before the light at which a bus or tram calls",
+   "unit": "m",
+   "values": {
+    "*": [
+     50,
+     100,
+     150
+    ],
+    "bus": [
+     50,
+     100,
+     150
+    ],
+    "brt": [
+     50,
+     100,
+     150
+    ],
+    "trolleybus": [
+     50,
+     100,
+     150
+    ],
+    "intercity_bus": [
+     50,
+     100,
+     150
+    ]
+   }
+  },
+  "road.tsp_max_extension_s": {
+   "label": "Signal priority: longest green extension for one green",
+   "unit": "s",
+   "values": {
+    "*": [
+     10,
+     15,
+     20
+    ],
+    "bus": [
+     10,
+     15,
+     20
+    ],
+    "brt": [
+     10,
+     15,
+     20
+    ],
+    "trolleybus": [
+     10,
+     15,
+     20
+    ],
+    "intercity_bus": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  "road.tsp_min_green_s": {
+   "label": "Signal priority: shortest green left to the other movements when a red is cut short",
+   "unit": "s",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ],
+    "bus": [
+     5,
+     7,
+     10
+    ],
+    "brt": [
+     5,
+     7,
+     10
+    ],
+    "trolleybus": [
+     5,
+     7,
+     10
+    ],
+    "intercity_bus": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  "road.tsp_insert_green_s": {
+   "label": "Signal priority: green of an inserted phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     6,
+     8,
+     12
+    ],
+    "bus": [
+     6,
+     8,
+     12
+    ],
+    "brt": [
+     6,
+     8,
+     12
+    ],
+    "trolleybus": [
+     6,
+     8,
+     12
+    ],
+    "intercity_bus": [
+     6,
+     8,
+     12
+    ]
+   }
+  },
+  "road.tsp_yellow_s": {
+   "label": "Signal priority: yellow before and after an inserted phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     3,
+     3,
+     4
+    ],
+    "bus": [
+     3,
+     3,
+     4
+    ],
+    "brt": [
+     3,
+     3,
+     4
+    ],
+    "trolleybus": [
+     3,
+     3,
+     4
+    ],
+    "intercity_bus": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  "road.tsp_late_min": {
+   "label": "Signal priority: minutes late from which a vehicle counts as late",
+   "unit": "min",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ],
+    "bus": [
+     1,
+     2,
+     3
+    ],
+    "brt": [
+     1,
+     2,
+     3
+    ],
+    "trolleybus": [
+     1,
+     2,
+     3
+    ],
+    "intercity_bus": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "road.signal_cycle_min_s": {
+   "label": "Corridor signal plan: shortest cycle",
+   "unit": "s",
+   "values": {
+    "*": [
+     30,
+     40,
+     60
+    ],
+    "bus": [
+     30,
+     40,
+     60
+    ],
+    "brt": [
+     30,
+     40,
+     60
+    ],
+    "trolleybus": [
+     30,
+     40,
+     60
+    ],
+    "intercity_bus": [
+     30,
+     40,
+     60
+    ]
+   }
+  },
+  "road.signal_cycle_max_s": {
+   "label": "Corridor signal plan: longest cycle",
+   "unit": "s",
+   "values": {
+    "*": [
+     90,
+     120,
+     150
+    ],
+    "bus": [
+     90,
+     120,
+     150
+    ],
+    "brt": [
+     90,
+     120,
+     150
+    ],
+    "trolleybus": [
+     90,
+     120,
+     150
+    ],
+    "intercity_bus": [
+     90,
+     120,
+     150
+    ]
+   }
+  },
+  "road.signal_min_green_s": {
+   "label": "Corridor signal plan: shortest green of a phase",
+   "unit": "s",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ],
+    "bus": [
+     5,
+     7,
+     10
+    ],
+    "brt": [
+     5,
+     7,
+     10
+    ],
+    "trolleybus": [
+     5,
+     7,
+     10
+    ],
+    "intercity_bus": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  "road.signal_intergreen_s": {
+   "label": "Corridor signal plan: yellow and all-red between two phases",
+   "unit": "s",
+   "values": {
+    "*": [
+     4,
+     5,
+     6
+    ],
+    "bus": [
+     4,
+     5,
+     6
+    ],
+    "brt": [
+     4,
+     5,
+     6
+    ],
+    "trolleybus": [
+     4,
+     5,
+     6
+    ],
+    "intercity_bus": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "road.green_wave_speed_kmh": {
+   "label": "Corridor signal plan: speed of the green wave for cars",
+   "unit": "km/h",
+   "values": {
+    "*": [
+     35,
+     45,
+     50
+    ],
+    "bus": [
+     35,
+     45,
+     50
+    ],
+    "brt": [
+     35,
+     45,
+     50
+    ],
+    "trolleybus": [
+     35,
+     45,
+     50
+    ],
+    "intercity_bus": [
+     35,
+     45,
+     50
+    ]
+   }
+  },
   "road.conflict_ttc_s": {
    "label": "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict",
    "unit": "s",

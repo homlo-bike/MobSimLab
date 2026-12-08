@@ -6,6 +6,7 @@ import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
 import { liveFa } from "./live/fa";
 import { depotsFa } from "./depots/fa";
+import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
 import { tablesFa } from "./tables/fa";
 import { economicsFa } from "./economics/fa";
@@ -285,6 +286,7 @@ export const fa: Messages = {
   "drawing.railway": "راه‌آهن",
   "drawing.street-setups": "پیکربندی خیابان‌ها",
   "drawing.junction-setups": "تنظیمات تقاطع‌ها",
+  "drawing.signal-corridors": "کریدورهای چراغ",
   "drawing.rail-timetable": "جدول زمانی ریلی",
   "drawing.preferences": "ترجیحات پروژه",
   "drawing.costs": "تنظیمات هزینه",
@@ -395,6 +397,7 @@ export const fa: Messages = {
   "prefs.demandStep.calibration": "واسنجی",
   "prefs.demandAll": "همهٔ گام‌ها",
   "prefs.paramsTitle": "همه پارامترها",
+  "prefs.importTitle": "وارد کردن",
   "prefs.paramsIntro":
     "هر مقدار کتابخانهٔ فرض‌ها. مقدار خودتان را برای همهٔ شیوه‌ها یا یک شیوه بگذارید؛ مقدار یک شیوه بر مقدار همهٔ شیوه‌ها مقدم است. مقدار کتابخانه کنار هر یک می‌ماند.",
   "prefs.paramsElsewhere":
@@ -587,6 +590,7 @@ export const fa: Messages = {
   ...editorsFa,
   ...cargoBikeFa,
   ...depotsFa,
+  ...lineDesignFa,
   ...geodataFa,
   ...tablesFa,
   ...economicsFa,

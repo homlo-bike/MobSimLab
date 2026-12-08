@@ -16,13 +16,20 @@ import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
-import { defaultFareCollection, type FareCollection, MODE_ORDER, MODES, type Timing } from "./modes";
+import {
+  defaultFareCollection,
+  type FareCollection,
+  MODE_ORDER,
+  MODES,
+  PRIORITY_ACTIONS,
+  type Timing,
+} from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
-import type { LineView, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
+import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
 import { withUnit } from "../../i18n/units";
 
@@ -58,6 +65,8 @@ export interface PanelActions {
   setPointName: (id: number, name: string) => void;
   /** Facilities of a stop (step-free access, elevators and so on). */
   setPointFeatures: (id: number, features: string[]) => void;
+  /** Buses that can board at a stop at the same time; null for the library's number. */
+  setPointAreas: (id: number, areas: number | null) => void;
   deletePoint: (id: number) => void;
   optimise: () => void;
   clear: () => void;
@@ -68,6 +77,10 @@ export interface PanelActions {
   setDepotStops: (s: { out?: number; in?: number }) => void;
   setShowDepot: (v: boolean) => void;
   setShowRoads: (v: boolean) => void;
+  /** Draw the vehicle's swept path at the line's turns and stops, and list where it hits something (#292). */
+  setShowSwept: (v: boolean) => void;
+  /** Moves the map onto a spot (a problem that is not at one of the line's points). */
+  showAt: (at: LonLat) => void;
 }
 
 const RAIL_MODE: Record<string, MessageKey> = {
@@ -130,6 +143,11 @@ interface Props {
   /** The vehicle's door channels when the line sets none (`defaultDoorChannels`). */
   doorChannelsDefault?: number;
   showRoads: boolean;
+  /**
+   * The swept path check (#292): shown or not, still working out, what went wrong (or null), and the turns
+   * and stops where the body reaches over a kerb or into another lane.
+   */
+  swept?: { show: boolean; busy: boolean; error: string | null; checks: Check[] };
   /** Where the level crossings come from ("railway tool drawing"), or null when there is no railway. */
   crossingSource?: string | null;
   /** Whether the saved route shown is out of date, with Recalculate; null when it is not. */
@@ -137,6 +155,10 @@ interface Props {
   actions: PanelActions;
   /** Facilities of the stops by point id. */
   stopFeatures?: Record<number, string[]>;
+  /** Loading areas the planner gave the stops, by point id. */
+  stopAreas?: Record<number, number>;
+  /** Loading areas of a stop the planner gave none (`street.stop_loading_areas`). */
+  defaultAreas?: number;
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -285,7 +307,9 @@ export function LinePanel(props: Props) {
       ? [{ sev: "error" as const, text: t("rail.line.headwayMin") }]
       : []),
   ];
-  const checks = [...serviceChecks, ...lineChecks(view)].sort((x, y) => rank[x.sev] - rank[y.sev]);
+  const checks = [...serviceChecks, ...lineChecks(view), ...(props.swept?.checks ?? [])].sort(
+    (x, y) => rank[x.sev] - rank[y.sev],
+  );
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
   // A line with no points yet is not a problem of the project (the tab was only opened), so it reports nothing.
   const checksElsewhere = usePublishChecks(
@@ -294,7 +318,11 @@ export function LinePanel(props: Props) {
     (view.points.length === 0 ? [] : checks).map((c) => ({
       severity: c.sev === "warn" ? "warning" : c.sev,
       text: c.text,
-      ...(c.point !== undefined ? { onShow: () => a.select(c.point!) } : {}),
+      ...(c.at
+        ? { onShow: () => a.showAt(c.at!) }
+        : c.point !== undefined
+          ? { onShow: () => a.select(c.point!) }
+          : {}),
     })),
   );
   // "No slot fits" names the vehicle's length, so the planner sees why (a 13 m coach in 12 m slots).
@@ -512,6 +540,26 @@ export function LinePanel(props: Props) {
                         </select>
                       </label>
                     )}
+                    {p.kind !== "via" && (
+                      <label className="flex items-center gap-2 text-xs text-slate-600">
+                        {t("street.loadingAreas")}
+                        <input
+                          type="number"
+                          min={1}
+                          max={9}
+                          step={1}
+                          className="w-14 rounded border border-slate-300 px-1 py-0.5"
+                          placeholder={String(props.defaultAreas ?? 1)}
+                          title={t("street.loadingAreasHelp")}
+                          defaultValue={props.stopAreas?.[p.id] ?? ""}
+                          key={`${p.id}:${props.stopAreas?.[p.id] ?? ""}`}
+                          onBlur={(e) => {
+                            const n = Math.round(Number(e.target.value));
+                            a.setPointAreas(p.id, e.target.value !== "" && n >= 1 ? Math.min(9, n) : null);
+                          }}
+                        />
+                      </label>
+                    )}
                     <div className="flex items-center gap-1">
                       <span
                         role="group"
@@ -574,8 +622,11 @@ export function LinePanel(props: Props) {
             {checks.map((c) => (
               <li
                 key={c.text}
-                className={`flex gap-2 ${c.point !== undefined ? "cursor-pointer" : ""}`}
-                onClick={() => c.point !== undefined && a.select(c.point)}
+                className={`flex gap-2 ${c.point !== undefined || c.at ? "cursor-pointer" : ""}`}
+                onClick={() => {
+                  if (c.at) a.showAt(c.at);
+                  else if (c.point !== undefined) a.select(c.point);
+                }}
               >
                 <span className={`h-fit rounded px-1 text-[10px] font-bold uppercase ${CHIP[c.sev]}`}>
                   {sevLabel(t, c.sev)}
@@ -821,6 +872,50 @@ export function LinePanel(props: Props) {
                   ))}
                 </select>
               </label>
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.priority")}</span>
+                <select
+                  value={timing.signalPriority?.when ?? "off"}
+                  onChange={(e) => {
+                    const when = e.target.value as "off" | "always" | "late";
+                    a.setTiming({
+                      ...timing,
+                      signalPriority:
+                        when === "off"
+                          ? undefined
+                          : { when, actions: timing.signalPriority?.actions ?? [...PRIORITY_ACTIONS] },
+                    });
+                  }}
+                  className="rounded border border-slate-300 bg-slate-50 p-1"
+                >
+                  {(["off", "always", "late"] as const).map((w) => (
+                    <option key={w} value={w}>
+                      {t(`street.priority.${w}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {timing.signalPriority && (
+                <fieldset className="flex flex-wrap gap-x-3 gap-y-1 ps-2">
+                  <legend className="sr-only">{t("street.priority.actions")}</legend>
+                  {PRIORITY_ACTIONS.map((act) => (
+                    <label key={act} className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={timing.signalPriority!.actions.includes(act)}
+                        onChange={(e) => {
+                          const sp = timing.signalPriority!;
+                          const actions = e.target.checked
+                            ? PRIORITY_ACTIONS.filter((x) => x === act || sp.actions.includes(x))
+                            : sp.actions.filter((x) => x !== act);
+                          a.setTiming({ ...timing, signalPriority: { ...sp, actions } });
+                        }}
+                      />
+                      {t(`street.priority.action.${act}`)}
+                    </label>
+                  ))}
+                </fieldset>
+              )}
             </>
           )}
           <label className="flex items-center gap-2">
@@ -832,6 +927,29 @@ export function LinePanel(props: Props) {
             {t("street.showRoads")}
             {profile.mode === "trolleybus" ? ` ${t("street.greenWire")}` : ""}
           </label>
+          {props.swept && (
+            <div className="flex flex-col gap-1">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={props.swept.show}
+                  onChange={(e) => a.setShowSwept(e.target.checked)}
+                />
+                {t("street.swept.show")}
+              </label>
+              {props.swept.show && (
+                <p className="text-xs text-slate-500" role="status">
+                  {props.swept.busy
+                    ? t("street.swept.busy")
+                    : props.swept.error
+                      ? t("street.swept.failed", { error: props.swept.error })
+                      : props.swept.checks.length === 0
+                        ? t("street.swept.none")
+                        : t("street.swept.hint")}
+                </p>
+              )}
+            </div>
+          )}
           <p className="text-xs text-slate-500">{t("street.rulesNote")}</p>
         </Section>
       )}

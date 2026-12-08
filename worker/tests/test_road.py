@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -1034,3 +1035,228 @@ def test_a_vehicle_without_a_slot_leaves_by_the_gate_without_a_lap_of_the_yard(t
         first_street = next(i for i, e in enumerate(v.route) if e.lstrip("-") not in yard)
         assert all(e.lstrip("-") not in yard for e in v.route[first_street : first_street + 5])
         assert v.route[:first_street] == [f"-{gate}"]
+
+
+def test_junction_level_of_service_follows_the_hcm_limits_and_is_f_over_capacity() -> None:
+    from mobsim_worker.jobs.road.junctions import level  # noqa: PLC0415
+
+    assert level(10.0, 0.5, signal=True) == "A"
+    assert level(30.0, 0.5, signal=True) == "C"
+    assert level(30.0, 0.5, signal=False) == "D"
+    assert level(81.0, 0.5, signal=True) == "F"
+    assert level(51.0, 0.5, signal=False) == "F"
+    assert level(5.0, 1.05, signal=True) == "F"
+
+
+def test_gap_and_roundabout_capacity_fall_as_the_conflicting_flow_grows() -> None:
+    from mobsim_worker.jobs.road.junctions import gap_capacity, roundabout_capacity  # noqa: PLC0415
+
+    # HCM equation 20-36: a side street left turn (7.1 s, 3.5 s) against 500 veh/h, about 484 veh/h.
+    assert gap_capacity(500.0, 7.1, 3.5) == pytest.approx(484.5, abs=0.5)
+    assert gap_capacity(0.0, 6.2, 3.3) == pytest.approx(3600 / 3.3)
+    assert gap_capacity(1000.0, 6.5, 4.0) < gap_capacity(500.0, 6.5, 4.0)
+    assert roundabout_capacity(0.0, 1) == pytest.approx(1380.0)
+    assert roundabout_capacity(600.0, 1) == pytest.approx(1380.0 * math.exp(-1.02e-3 * 600))
+    assert roundabout_capacity(600.0, 2) == pytest.approx(1420.0 * math.exp(-0.85e-3 * 600))
+
+
+def test_junction_values_take_the_scenarios_and_keep_defaults_for_missing_or_bad_ones() -> None:
+    from mobsim_worker.jobs.road.junctions import JunctionValues  # noqa: PLC0415
+
+    v = JunctionValues.of({"saturation_pcphpl": 1800, "bus_pce": -1, "lost_s": "x"})
+    assert v.saturation_pcphpl == 1800.0
+    assert v.bus_pce == 2.0 and v.lost_s == 4.0
+    assert JunctionValues.of(None) == JunctionValues()
+
+
+def test_the_junction_report_covers_both_peaks_of_one_run(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "second": {"lines": [line(0, "battery")]},
+        "junction_report": {"saturation_pcphpl": 1900, "bus_pce": 2},
+    }
+    settings = {
+        "params": {
+            "from_s": 7 * H,
+            "to_s": 7.5 * H,
+            "warmup_s": 600,
+            "seed": 1,
+            "second": {"from_s": 7 * H, "to_s": 7.5 * H},
+        }
+    }
+    rec = Recorder()
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, replay = run_road(settings, scenario, tiles(), rec, str(tmp_path))
+    assert outcome == "done" and replay
+    assert rec.steps.count("planning") == 2
+    for res in (result, result["second"]):
+        js = res["junctions"]
+        assert js, "the line drives through junctions"
+        kinds = {j["kind"] for j in js}
+        assert kinds <= {"signal", "give_way", "stop", "allway_stop", "roundabout"}
+        assert "signal" in kinds
+        order = ["ABCDEF".index(j["los"]) for j in js]
+        assert order == sorted(order, reverse=True)
+        for j in js:
+            groups = [g for a in j["approaches"] for g in a["groups"]]
+            assert j["los"] == max(g["los"] for g in groups)
+            for g in groups:
+                assert g["capacity_pcph"] > 0 and g["volume_pcph"] >= 0 and g["delay_s"] >= 0
+                assert g["vc"] == pytest.approx(g["volume_pcph"] / g["capacity_pcph"], abs=1e-3)
+                assert set(g["turns"]) <= set("LTR") and g["turns"]
+        assert any(g["volume_pcph"] > 0 for j in js for a in j["approaches"] for g in a["groups"])
+    assert result["second"]["run"]["from_s"] == 7 * H
+
+
+def test_a_line_with_signal_priority_is_also_run_without_it_and_the_lights_count_what_they_gave(
+    tmp_path: Path,
+) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    ln = line(0, "battery")
+    ln["signal_priority"] = {"actions": ["extend", "early", "insert"], "when": "always"}
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()], "signal_priority": {"detect_m": 120}}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    outcome, result, replay = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done" and replay
+    assert (tmp_path / "without" / "stops.xml").exists()
+    pr = result["priority"]
+    row = pr["lines"][0]
+    assert row["index"] == 0 and row["when"] == "always"
+    assert row["run_cycle_s"] > 0 and row["without_run_cycle_s"] > 0
+    assert pr["junctions"], "the line passes a traffic light"
+    j = pr["junctions"][0]
+    assert j["calls"] > 0 and j["extended"] + j["early"] + j["inserted"] > 0
+    assert all(a["without_delay_s"] is not None for a in j["approaches"])
+    # Without a line asking for priority there is no second run.
+    (tmp_path / "b").mkdir()
+    _, plain, _ = run_road(
+        settings,
+        {**SCENARIO, "lines": [line(0, "battery")], "depots": [depot()]},
+        tiles(),
+        Recorder(),
+        str(tmp_path / "b"),
+    )
+    assert "priority" not in plain
+
+
+def test_a_corridor_plan_runs_its_lights_on_one_cycle_and_is_also_run_without_it(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+
+    # Lights at the middle crossing of Main Street (OSM) and at the next one east (set up in the GIS tab).
+    junctions = [{"nodes": [node_id(3, 2)], "signals": True, "control": "signals"}]
+    plan = {
+        "corridors": [
+            {
+                "name": "Main Street",
+                "cycle_s": 70,
+                "weight_a": 0.5,
+                "junctions": [
+                    {
+                        "nodes": [node_id(2, 2)],
+                        "main": [110, 111],
+                        "main_green_s": 40,
+                        "cross_green_s": 20,
+                        "offset_s": 0,
+                    },
+                    {
+                        "nodes": [node_id(3, 2)],
+                        "main": [111, 112],
+                        "main_green_s": 40,
+                        "cross_green_s": 20,
+                        "offset_s": 16,
+                    },
+                ],
+            }
+        ]
+    }
+    scenario = {
+        **SCENARIO,
+        "lines": [line(0, "battery")],
+        "depots": [depot()],
+        "junctions": junctions,
+        "signal_plan": plan,
+    }
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path))
+    assert outcome == "done"
+    assert (tmp_path / "corridors.add.xml").exists()
+    assert (tmp_path / "without_plan" / "stops.xml").exists()
+    (c,) = result["corridors"]
+    assert c["name"] == "Main Street" and c["cycle_s"] == 70
+    assert [j["offset_s"] for j in c["junctions"]] == [0, 16]
+    assert all(j["planned"] for j in c["junctions"])
+    for j in c["junctions"]:
+        green = sum(b - a for a, b in j["windows"])
+        # The yellows keep their time; the greens share what the cycle has over the plan's.
+        assert green == pytest.approx(j["main_green_s"], abs=4)
+        assert j["main_delay_s"] is not None and j["without_main_delay_s"] is not None
+    assert c["paths"], "the line drives along the corridor"
+    assert {p["dir"] for p in c["paths"]} == {"a", "b"}
+    assert c["lines"] and c["lines"][0]["time_s"] > 0 and c["lines"][0]["without_time_s"] is not None
+
+
+def test_a_corridor_light_starts_its_streets_green_at_its_offset_in_every_cycle(tmp_path: Path) -> None:
+    from road_fixture import node_id  # noqa: PLC0415
+
+    from mobsim_worker.jobs.road import corridor  # noqa: PLC0415
+    from mobsim_worker.jobs.road.network import _nodes_by_osm, sumo_binary  # noqa: PLC0415
+
+    _, net = _town_with_setup(tmp_path)
+    by_osm = _nodes_by_osm(net.net)
+    light = {
+        "nodes": [node_id(2, 2)],
+        "main": [110, 111],
+        "main_green_s": 30,
+        "cross_green_s": 20,
+        "offset_s": 17,
+    }
+    # A corridor needs two lights: a junction without lights, or the same light twice, leaves one.
+    for second in ({"nodes": [node_id(1, 1)]}, light):
+        plan = {"corridors": [{"name": "C", "cycle_s": 60, "junctions": [light, second]}]}
+        assert corridor.corridors_of(net, plan, by_osm) == []
+    import libsumo  # noqa: PLC0415
+
+    t0 = corridor.Timing("", "", "", (0, 0), (0, 0), frozenset({110, 111}), 30, 20, 17)
+    node = by_osm[str(node_id(2, 2))]
+    t0.tls = next(x.getTLSID() for x in node.getConnections() if x.getTLSID())
+    corr = corridor.Corridor("C", 60, 0.5, [t0])
+    assert corridor.build(net, [corr]) == []
+    assert t0.phases[0][1] != t0.phases[1][1] and sum(d for d, _ in t0.phases) == pytest.approx(60)
+    add = tmp_path / "c.add.xml"
+    assert corridor.write_programs([corr], str(add)) == 1
+    libsumo.start(
+        [
+            sumo_binary("sumo"),
+            "-n",
+            str(tmp_path / "town.net.xml"),
+            "-a",
+            str(add),
+            "--begin",
+            "1000",
+            "--no-step-log",
+        ]
+    )
+    try:
+        assert libsumo.trafficlight.getProgram(t0.tls) == corridor.PROGRAM
+        starts = []
+        last = None
+        for _ in range(150):
+            libsumo.simulationStep()
+            ph = libsumo.trafficlight.getPhase(t0.tls)
+            if ph == 0 and last not in (None, 0):
+                starts.append(libsumo.simulation.getTime() - 1)
+            last = ph
+        assert starts and all(s % 60 == 17 for s in starts)
+    finally:
+        libsumo.close()

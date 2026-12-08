@@ -16,7 +16,17 @@ import {
 } from "../simulation/params";
 import type { DrawnNetworkService } from "../simulation/drawn-network";
 import type { AgentVia, RunDetail, RunNetwork, RunsService, RunSummary } from "../simulation/runs.service";
+import {
+  DEFAULT_HEADWAYS_MIN,
+  DESIGN_MODES,
+  isDesignResult,
+  type LineDesignParams,
+} from "../simulation/line-design";
+import type { LineDesignService } from "../simulation/line-design.service";
+import type { ProjectRunsService } from "../simulation/project-runs";
+import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
+import { AgentRefusal } from "./raw";
 
 /**
  * Agent tools for simulation runs on the background worker (ADR-0035 §7, phase C): the rail capacity run of
@@ -35,6 +45,9 @@ export interface RunToolDeps {
   runs: RunsService;
   projects: ProjectsService;
   drawn: DrawnNetworkService;
+  designs: LineDesignService;
+  /** The page's own run builders on the server (road runs; absent in tests that do not use them). */
+  projectRuns?: ProjectRunsService;
 }
 
 /** What the tools need from the MCP server: the agent, and the scope-checking wrapper of mcp.tools.ts. */
@@ -45,11 +58,14 @@ export interface RunToolHost {
   connectionId: string;
   clientName: string;
   requestId: string | null;
-  run: <A>(scope: Scope, fn: (args: A) => Promise<unknown>) => (args: A) => Promise<CallToolResult>;
+  run: <A>(
+    scope: Scope | readonly Scope[],
+    fn: (args: A) => Promise<unknown>,
+  ) => (args: A) => Promise<CallToolResult>;
 }
 
 const projectId = z.uuid().describe("project id from list_projects");
-const runId = z.uuid().describe("run id from start_run, run_sweep or list_runs");
+const runId = z.uuid().describe("run id from start_run, run_sweep, design_line_network or list_runs");
 const text = z
   .string()
   .min(2)
@@ -128,6 +144,7 @@ function brief(r: RunSummary) {
     ...(r.design
       ? { design: r.design.design, variants: variantCount(r.design), objectives: r.objectives }
       : {}),
+    ...(r.lineDesignParams ? { line_design: r.lineDesignParams } : {}),
     error: r.error,
     cancel_requested: r.cancelRequested,
     started_by: r.agent ? `agent: ${r.agent}` : (r.createdBy?.displayName ?? null),
@@ -188,6 +205,39 @@ const point = (x: Point) => ({
  */
 export function summariseResult(r: RunDetail): unknown {
   if (r.result == null) return null;
+  if (r.kind === "line_design") {
+    const x = r.result;
+    if (!isDesignResult(x)) return x;
+    return {
+      currency: x.currency,
+      mode: x.mode,
+      keep_existing: x.keep_existing,
+      trips_a_day: x.trips,
+      trips_by_period: x.trips_by_period,
+      candidate_lines: x.candidates,
+      designs_scored: x.evaluated,
+      starting_network: x.reference,
+      notes: x.notes,
+      options: x.options.map((o) => ({
+        rank: o.rank,
+        score: o.score,
+        score_parts: o.parts,
+        metrics: o.metrics,
+        lines: o.lines.map((l) => ({
+          id: l.id,
+          stops: l.stops.length,
+          first_stop: l.stops[0],
+          last_stop: l.stops[l.stops.length - 1],
+          headway_min: l.headway_min,
+          length_km: l.length_km,
+          vehicles: l.vehicles,
+          operating_cost_year: l.operating_cost_year,
+        })),
+      })),
+      next: "Save the options you want as Tables tab scenarios with save_line_design_options; get detail 'full' for every stop of every line.",
+    };
+  }
+  if (r.kind !== "capacity" && r.kind !== "sweep") return r.result;
   if (r.kind === "capacity") {
     const c = r.result as CapacityResult;
     return {
@@ -284,10 +334,10 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "List projects",
       description:
-        "The projects the user is a member of, with the user's role. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
+        "The projects the user is a member of, with the user's role. Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
       annotations: read,
     },
-    run("simulation:run", async () => ({
+    run(["project:read", "simulation:run"], async () => ({
       projects: (await d.projects.list(actor, false)).map((x) => ({
         id: x.id,
         name: x.name,
@@ -306,7 +356,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "List simulation runs",
       description:
-        "The project's saved simulation runs (rail capacity runs and settings sweeps), newest first, with status and who started them.",
+        "The project's saved runs (rail capacity runs, settings sweeps, demand model runs, line designs, road and calendar runs), newest first, with kind, status and who started them.",
       inputSchema: { project_id: projectId },
       annotations: read,
     },
@@ -353,6 +403,128 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       },
     ),
   );
+
+  // The Simulator tab's road run's periods (features/road-sim/RoadSimulation.tsx).
+  const H = 3600;
+  const ROAD_PERIODS = {
+    am: { from_s: 7 * H, to_s: 9 * H },
+    midday: { from_s: 11 * H, to_s: 13 * H },
+    pm: { from_s: 16 * H, to_s: 18 * H },
+    evening: { from_s: 20 * H, to_s: 22 * H },
+    peaks: { from_s: 7 * H, to_s: 9 * H, second: { from_s: 16 * H, to_s: 18 * H } },
+  } as const;
+  if (d.projectRuns) {
+    const builder = d.projectRuns;
+    server.registerTool(
+      "start_road_run",
+      {
+        title: "Start a road run",
+        description:
+          "Runs the simulator tab's road run on the background worker and saves it with the project: the project's " +
+          "street lines with their depots, among the background traffic of the GIS tab's street and junction setups, " +
+          "in SUMO, for one period or both peaks. The run is built from the project as saved, exactly as the " +
+          "simulator tab's Run button builds it: depot layouts checked, the cars' emission class, and each line's " +
+          "dwells from passengers (the Tables tab's ridership estimate, the demand run picked for ridership, and the " +
+          "planner's own boardings). Returns at once with the lines left out and why; follow it with get_run_status " +
+          "(its result has each line's measures, the junction capacity report and, with count_conflicts, conflicts).",
+        inputSchema: {
+          project_id: projectId,
+          period: z
+            .enum(["am", "midday", "pm", "evening", "peaks", "custom"])
+            .default("am")
+            .describe(
+              "am 07–09, midday 11–13, pm 16–18, evening 20–22, peaks (07–09 and 16–18 in one run), or custom with from_s and to_s",
+            ),
+          from_s: z
+            .number()
+            .min(0)
+            .max(48 * H)
+            .optional()
+            .describe("custom period start, s after midnight"),
+          to_s: z
+            .number()
+            .min(0)
+            .max(48 * H)
+            .optional()
+            .describe("custom period end, s after midnight"),
+          warmup_min: z
+            .number()
+            .min(0)
+            .max(120)
+            .default(30)
+            .describe("service simulated before the period, so the lines are full when it starts"),
+          seed: z.number().int().min(0).max(2_147_483_647).default(1),
+          count_conflicts: z
+            .boolean()
+            .default(false)
+            .describe("also count the conflicts between vehicles (the run is slower)"),
+          lines: z
+            .array(z.string().min(1).max(200))
+            .max(500)
+            .optional()
+            .describe(
+              "only these street lines, by id (read_project_data kind street-lines; `#<index>` for a line saved without an id); without it, every line",
+            ),
+        },
+        annotations: write,
+      },
+      run(
+        "simulation:run",
+        async (a: {
+          project_id: string;
+          period: keyof typeof ROAD_PERIODS | "custom";
+          from_s?: number;
+          to_s?: number;
+          warmup_min: number;
+          seed: number;
+          count_conflicts: boolean;
+          lines?: string[];
+        }) => {
+          let window: { from_s: number; to_s: number; second?: { from_s: number; to_s: number } };
+          if (a.period === "custom") {
+            if (a.from_s === undefined || a.to_s === undefined)
+              throw new AgentRefusal("a custom period needs from_s and to_s");
+            window = { from_s: a.from_s, to_s: a.to_s };
+          } else window = ROAD_PERIODS[a.period];
+          // Started only where the user may: refused before the build for a Viewer.
+          await d.projects.authorize(actor, a.project_id, "edit");
+          const built = await builder.roadRun(actor, a.project_id, {
+            ...window,
+            warmup_s: Math.round(a.warmup_min * 60),
+            seed: a.seed,
+            conflicts: a.count_conflicts,
+            ...(a.lines ? { lines: a.lines } : {}),
+          });
+          if (a.lines && built.unknownLines.length)
+            throw new AgentRefusal(`the project has no street line ${built.unknownLines.join(", ")}`);
+          const params = roadParams.safeParse(built.params);
+          if (!params.success) throw new AgentRefusal(params.error.issues.map((i) => i.message).join("; "));
+          const scenario = roadScenario.safeParse(built.scenario);
+          if (!scenario.success)
+            throw new AgentRefusal(
+              built.skipped.length && !(built.scenario as { lines?: unknown[] }).lines?.length
+                ? `no street line can run: ${built.skipped.map((x) => `${x.name} (${x.problem})`).join("; ")}`
+                : `the road run is not valid: ${scenario.error.issues
+                    .slice(0, 5)
+                    .map((i) => `${i.path.join(".")}: ${i.message}`)
+                    .join("; ")}`,
+            );
+          const r = await d.runs.start(
+            actor,
+            a.project_id,
+            { kind: "road", params: params.data, scenario: scenario.data },
+            via("start_road_run"),
+          );
+          return {
+            ...started(r),
+            ...(built.skipped.length ? { lines_left_out: built.skipped } : {}),
+            ...(built.noDepot.length ? { lines_without_a_depot: built.noDepot } : {}),
+            ...(built.dwellNote ? { note: built.dwellNote } : {}),
+          };
+        },
+      ),
+    );
+  }
 
   server.registerTool(
     "run_sweep",
@@ -412,12 +584,124 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     ),
   );
 
+  const weight = z.number().finite().min(0).max(100);
+  server.registerTool(
+    "design_line_network",
+    {
+      title: "Design street lines and headways",
+      description:
+        "Designs bus-type street lines and their headways automatically from a finished demand run of the project (Tables tab → Demand → Design lines): candidate lines on the streets between the zones with the most car and public transport trips of the day, then a seeded genetic search for the sets of lines and headways that score best within a fleet limit (vehicles in service at the busiest time) and/or an operating cost limit a year. Each set is scored over the whole day (peak headways in the morning and evening peaks, off-peak headways in the other periods) on journey time, changes, coverage (trip ends within the walk to a stop) and operating cost, each from 0 (best) to 1, weighted as given. Runs on the background worker and keeps the best options; follow it with get_run_status, then save options with save_line_design_options. Returns at once.",
+      inputSchema: {
+        project_id: projectId,
+        demand_run_id: z.uuid().describe("a finished demand run of this project (list_runs, kind 'demand')"),
+        mode: z.enum(DESIGN_MODES).default("bus"),
+        keep_existing: z
+          .boolean()
+          .default(true)
+          .describe("true: keep the project's street lines and add new ones; false: design from scratch"),
+        fleet_limit: z.number().int().min(1).max(5000).nullable().default(null),
+        cost_limit: z
+          .number()
+          .finite()
+          .min(1)
+          .max(1e13)
+          .nullable()
+          .default(null)
+          .describe("operating cost a year of the new lines, project currency"),
+        headways_min: z
+          .array(z.number().finite().min(1).max(240))
+          .min(1)
+          .max(12)
+          .default(DEFAULT_HEADWAYS_MIN)
+          .describe("peak headways a line may have, minutes; off peak every twice as long"),
+        weights: z
+          .strictObject({
+            time: weight.default(1),
+            transfers: weight.default(1),
+            coverage: weight.default(1),
+            cost: weight.default(1),
+          })
+          .default({ time: 1, transfers: 1, coverage: 1, cost: 1 }),
+        options: z.number().int().min(1).max(10).default(5),
+        max_lines: z.number().int().min(1).max(40).default(12),
+        seed: z.number().int().min(0).max(2_147_483_647).default(1),
+      },
+      annotations: write,
+    },
+    run(
+      "simulation:run",
+      async (a: {
+        project_id: string;
+        demand_run_id: string;
+        mode: LineDesignParams["mode"];
+        keep_existing: boolean;
+        fleet_limit: number | null;
+        cost_limit: number | null;
+        headways_min: number[];
+        weights: LineDesignParams["weights"];
+        options: number;
+        max_lines: number;
+        seed: number;
+      }) => {
+        if (a.fleet_limit === null && a.cost_limit === null)
+          throw new Error("give fleet_limit, cost_limit or both");
+        if (a.weights.time + a.weights.transfers + a.weights.coverage + a.weights.cost <= 0)
+          throw new Error("at least one of the weights must be above 0");
+        const params: LineDesignParams = {
+          demandRunId: a.demand_run_id,
+          mode: a.mode,
+          keepExisting: a.keep_existing,
+          fleetLimit: a.fleet_limit,
+          costLimit: a.cost_limit,
+          headwaysMin: a.headways_min,
+          weights: a.weights,
+          options: a.options,
+          maxLines: a.max_lines,
+          seed: a.seed,
+        };
+        return started(
+          await d.runs.start(
+            actor,
+            a.project_id,
+            { kind: "line_design", params },
+            via("design_line_network"),
+          ),
+        );
+      },
+    ),
+  );
+
+  server.registerTool(
+    "save_line_design_options",
+    {
+      title: "Save line design options as scenarios",
+      description:
+        "Saves options of a finished line design (design_line_network) as Tables tab scenarios of the project, as the Save as scenario button does: each option becomes a copy of the project's railway and street lines with the option's lines added (or, for a design from scratch, in place of the street lines), routed on the streets. The project keeps at most 20 scenarios.",
+      inputSchema: {
+        project_id: projectId,
+        run_id: runId,
+        options: z.array(z.number().int().min(1).max(10)).min(1).max(10).describe("option ranks, 1 = best"),
+        names: z
+          .array(z.string().max(120))
+          .max(10)
+          .optional()
+          .describe("a name for each scenario, in the order of options"),
+      },
+      annotations: write,
+    },
+    run(
+      "simulation:run",
+      async (a: { project_id: string; run_id: string; options: number[]; names?: string[] }) =>
+        d.designs.saveOptions(actor, a.project_id, a.run_id, a.options, a.names),
+    ),
+  );
+
   server.registerTool(
     "get_run_status",
     {
       title: "Get a run's status and result",
       description:
-        "Status and progress of a saved run, and its result: summary gives the verdict, fleet and key figures per line (capacity run) or the Pareto front (sweep); full gives the whole result when it is small enough.",
+        "Status and progress of a saved run, and its result: summary gives the verdict, fleet and key figures per line (capacity run), the Pareto front (sweep) or the scored options with their lines (line design); full gives the whole result when it is small enough.",
       inputSchema: {
         project_id: projectId,
         run_id: runId,

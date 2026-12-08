@@ -20,8 +20,18 @@ export const roadParams = z
     seed: z.number().int().min(0).max(2_147_483_647).optional(),
     /** SUMO step length, s. */
     step_s: z.number().finite().min(0.1).max(1).optional(),
+    /** A second peak in the same run (a run of both peaks: the evening after the morning). */
+    second: z
+      .strictObject({
+        from_s: z.number().finite().min(0).max(DAY),
+        to_s: z.number().finite().min(0).max(DAY),
+      })
+      .refine((p) => p.to_s > p.from_s, "the second peak must end after it starts")
+      .refine((p) => p.to_s - p.from_s <= 4 * 3600, "a peak covers at most 4 hours")
+      .optional(),
   })
   .refine((p) => p.to_s > p.from_s, "the period must end after it starts")
+  .refine((p) => !p.second || p.second.from_s >= p.to_s, "the second peak must start after the first ends")
   .refine((p) => p.to_s - p.from_s <= 12 * 3600, "a road run covers at most 12 hours");
 export type RoadSettings = z.infer<typeof roadParams>;
 
@@ -89,6 +99,16 @@ const line = z
     pull_in: depotRun.nullable(),
     /** The shared depot the line's vehicles park in. */
     depot: id.nullable(),
+    /** Signal priority at the lights on the route: for every vehicle or only late ones, and the lights' actions. */
+    signal_priority: z
+      .strictObject({
+        when: z.enum(["always", "late"]),
+        actions: z
+          .array(z.enum(["extend", "early", "insert"]))
+          .min(1)
+          .max(3),
+      })
+      .optional(),
   })
   .refine((l) => l.legs.length === l.points.length, "every point of a street line needs its leg")
   .refine(
@@ -188,6 +208,17 @@ export const roadScenario = z.object({
         main: z.array(z.number().int()).max(50).optional(),
         priority_crossings: z.boolean().optional(),
         pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+        /** Signal priority here: off, or its own actions and call distance; absent: as the lines set it. */
+        signal_priority: z
+          .strictObject({
+            mode: z.enum(["off", "own"]),
+            actions: z
+              .array(z.enum(["extend", "early", "insert"]))
+              .max(3)
+              .optional(),
+            detect_m: z.number().min(10).max(500).optional(),
+          })
+          .optional(),
       }),
     )
     .max(50_000)
@@ -229,6 +260,60 @@ export const roadScenario = z.object({
       pet_s: z.number().min(0.1).max(10),
     })
     .optional(),
+  /** The junction report's HCM values (`road.junction_*`); absent: the worker's defaults. */
+  junction_report: z
+    .strictObject({
+      saturation_pcphpl: z.number().min(500).max(3000),
+      left_factor: z.number().min(0.1).max(1),
+      right_factor: z.number().min(0.1).max(1),
+      lost_s: z.number().min(0).max(15),
+      bus_pce: z.number().min(1).max(5),
+      allway_headway_s: z.number().min(1).max(10),
+    })
+    .optional(),
+  /** Signal priority values (`road.tsp_*`), s and m; absent: the worker's defaults. */
+  signal_priority: z
+    .strictObject({
+      detect_m: z.number().min(10).max(500),
+      max_extension_s: z.number().min(0).max(60),
+      min_green_s: z.number().min(0).max(60),
+      insert_green_s: z.number().min(1).max(60),
+      yellow_s: z.number().min(0).max(10),
+      late_s: z.number().min(0).max(1800),
+    })
+    .optional(),
+  /**
+   * The GIS tab's signal corridors used in this run, with their plans (#282): per junction its OSM nodes, the
+   * corridor street's OSM ways, its two greens and its offset in the common cycle, s.
+   */
+  signal_plan: z
+    .strictObject({
+      corridors: z
+        .array(
+          z.strictObject({
+            name: text(200),
+            cycle_s: z.number().min(10).max(300),
+            weight_a: z.number().min(0).max(1),
+            junctions: z
+              .array(
+                z.strictObject({
+                  nodes: z.array(z.number().int()).min(1).max(50),
+                  name: text(300).optional(),
+                  main: z.array(z.number().int()).max(12),
+                  main_green_s: z.number().min(0).max(300),
+                  cross_green_s: z.number().min(0).max(300),
+                  offset_s: z.number().min(0).max(300),
+                }),
+              )
+              .min(2)
+              .max(40),
+          }),
+        )
+        .max(50),
+    })
+    .optional(),
+  /** A run of both peaks: the second peak's lines, with their departures and dwells in that peak. */
+  second: z.object({ lines: z.array(line).max(200) }).optional(),
 });
 export type RoadScenario = z.infer<typeof roadScenario>;
 
@@ -262,7 +347,7 @@ export function tileOf(lon: number, lat: number): [number, number] {
  */
 export function roadTiles(s: RoadScenario): [number, number][] {
   const paths: [number, number][][] = [];
-  for (const l of s.lines) {
+  for (const l of [...s.lines, ...(s.second?.lines ?? [])]) {
     for (const leg of l.legs) paths.push(leg.coords);
     if (l.pull_out) paths.push(l.pull_out.coords);
     if (l.pull_in) paths.push(l.pull_in.coords);

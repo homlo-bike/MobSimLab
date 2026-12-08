@@ -2030,6 +2030,69 @@
    ]
   },
   {
+   "key": "demand.transit.crowding.start_load_factor",
+   "step": "assignment",
+   "label": "Public transport assignment: load factor at which crowding starts to weigh on the ride",
+   "unit": "share",
+   "values": [
+    0.3,
+    0.5,
+    0.8
+   ],
+   "basis": "educated-guess",
+   "sources": [
+    "wardman-whelan-2011",
+    "mobsimlab-derivation"
+   ]
+  },
+  {
+   "key": "demand.transit.crowding.full_multiplier",
+   "step": "assignment",
+   "label": "Public transport assignment: weight of a minute on board when every place is taken",
+   "unit": "×",
+   "values": [
+    1.4,
+    1.6,
+    2.0
+   ],
+   "basis": "documented",
+   "sources": [
+    "wardman-whelan-2011"
+   ]
+  },
+  {
+   "key": "demand.transit.crowding.max_multiplier",
+   "step": "assignment",
+   "label": "Public transport assignment: highest weight of a minute on board in an overfull vehicle",
+   "unit": "×",
+   "values": [
+    2.0,
+    2.5,
+    3.0
+   ],
+   "basis": "educated-guess",
+   "sources": [
+    "wardman-whelan-2011",
+    "mobsimlab-derivation"
+   ]
+  },
+  {
+   "key": "demand.transit.crowding.rounds",
+   "step": "assignment",
+   "label": "Public transport assignment: rounds of assignment with crowding (0 for none)",
+   "unit": "iterations",
+   "values": [
+    3,
+    5,
+    10
+   ],
+   "basis": "educated-guess",
+   "sources": [
+    "spiess-florian-1989",
+    "mobsimlab-derivation"
+   ]
+  },
+  {
    "key": "demand.calibration.max_iterations",
    "step": "calibration",
    "label": "Calibration: most runs of the whole model to fit the observed data",

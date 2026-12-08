@@ -6,6 +6,7 @@ import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
 import { liveZu } from "./live/zu";
 import { depotsZu } from "./depots/zu";
+import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
 import { tablesZu } from "./tables/zu";
 import { economicsZu } from "./economics/zu";
@@ -291,6 +292,7 @@ export const zu: Messages = {
   "drawing.railway": "ujantshi",
   "drawing.street-setups": "ukusethwa kwemigwaqo",
   "drawing.junction-setups": "izilungiselelo zezimpambano",
+  "drawing.signal-corridors": "amakhoridi amarobhothi",
   "drawing.rail-timetable": "uhlelo lwezikhathi lwesitimela",
   "drawing.preferences": "okuthandwayo kwephrojekthi",
   "drawing.costs": "izilungiselelo zezindleko",
@@ -405,6 +407,7 @@ export const zu: Messages = {
   "prefs.demandStep.calibration": "Ukulinganisa",
   "prefs.demandAll": "Zonke izinyathelo",
   "prefs.paramsTitle": "Wonke amapharamitha",
+  "prefs.importTitle": "Ngenisa",
   "prefs.paramsIntro":
     "Yonke inani lomtapo wemibono. Setha elakho lazo zonke izindlela noma indlela eyodwa; inani lendlela eyodwa liphambili kunelazo zonke. Inani lomtapo lihlala eceleni.",
   "prefs.paramsElsewhere":
@@ -600,6 +603,7 @@ export const zu: Messages = {
   ...editorsZu,
   ...cargoBikeZu,
   ...depotsZu,
+  ...lineDesignZu,
   ...geodataZu,
   ...tablesZu,
   ...economicsZu,

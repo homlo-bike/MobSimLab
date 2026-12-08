@@ -6,6 +6,7 @@ import { cargoBikeEs } from "./cargo-bike/es";
 import { commentsEs } from "./comments/es";
 import { liveEs } from "./live/es";
 import { depotsEs } from "./depots/es";
+import { lineDesignEs } from "./line-design/es";
 import { geodataEs } from "./geodata/es";
 import { tablesEs } from "./tables/es";
 import { economicsEs } from "./economics/es";
@@ -290,6 +291,7 @@ export const es: Messages = {
   "drawing.railway": "el ferrocarril",
   "drawing.street-setups": "la configuración de calles",
   "drawing.junction-setups": "los ajustes de los cruces",
+  "drawing.signal-corridors": "los corredores semafóricos",
   "drawing.rail-timetable": "el horario ferroviario",
   "drawing.preferences": "las preferencias del proyecto",
   "drawing.costs": "los ajustes de costes",
@@ -400,6 +402,7 @@ export const es: Messages = {
   "prefs.demandStep.calibration": "Calibración",
   "prefs.demandAll": "Todos los pasos",
   "prefs.paramsTitle": "Todos los parámetros",
+  "prefs.importTitle": "Importar",
   "prefs.paramsIntro":
     "Cada valor de la biblioteca de supuestos. Define el tuyo para todos los modos o para un modo; el valor de un modo prevalece sobre el de todos los modos. El valor de la biblioteca se muestra al lado.",
   "prefs.paramsElsewhere":
@@ -596,6 +599,7 @@ export const es: Messages = {
   ...editorsEs,
   ...cargoBikeEs,
   ...depotsEs,
+  ...lineDesignEs,
   ...geodataEs,
   ...tablesEs,
   ...economicsEs,

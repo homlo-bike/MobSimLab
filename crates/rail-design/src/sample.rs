@@ -46,6 +46,7 @@ fn track(id: u32, start: Anchor, end: Option<Anchor>, level: Level) -> Track {
         storage_role: None,
         renews_existing: false,
         single: Vec::new(),
+        design_profile: None,
     }
 }
 
@@ -211,6 +212,7 @@ pub fn sample(mode: RailMode, lon: f64, lat: f64) -> Network {
         x: q.p.x,
         y: q.p.y,
         radius_m: None,
+        transition_m: None,
         level: None,
     }];
     net.tracks.push(cross);

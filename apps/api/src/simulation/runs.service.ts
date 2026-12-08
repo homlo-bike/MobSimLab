@@ -9,6 +9,7 @@ import {
   Logger,
   Optional,
   NotFoundException,
+  type OnApplicationBootstrap,
   ServiceUnavailableException,
 } from "@nestjs/common";
 import { type Kysely, sql } from "kysely";
@@ -24,6 +25,8 @@ import { type JobState, RunQueue } from "./queue";
 import { MAX_ROAD_TILES, type RoadScenario, type RoadSettings, roadTiles, tileOf, withHeights } from "./road";
 import { TerrainService } from "../terrain/terrain.service";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
+import { type LineDesignParams, workerSettings } from "./line-design";
+import { type ProjectPrefs, projectValues } from "../agents/values";
 
 /** The network of a capacity run: the example metro, or the railway editor's topology with a lines file. */
 export type RunNetwork =
@@ -118,7 +121,17 @@ export interface NewCalendarRun {
   plan: CalendarPlan;
 }
 
-export type NewRun = NewCapacityRun | NewSweepRun | NewRoadRun | NewDemandRun | NewCalendarRun;
+/**
+ * A line design (ADR-0049): street lines and headways designed from a finished demand run of the project, for
+ * the trips of its whole day, within a fleet or operating cost limit, scored with the planner's weights.
+ */
+export interface NewLineDesignRun {
+  kind: "line_design";
+  params: LineDesignParams;
+}
+
+export type NewRun =
+  NewCapacityRun | NewSweepRun | NewRoadRun | NewDemandRun | NewCalendarRun | NewLineDesignRun;
 
 /** What the run list shows about a road run's network: its lines and depots, and how many street tiles. */
 export interface RoadNetworkSummary {
@@ -150,6 +163,7 @@ export interface RunSummary {
     | { kind: "files"; topologyName: string; linesName: string }
     | RoadNetworkSummary
     | ({ kind: "demand" } & DemandSummary)
+    | { kind: "line_design"; demandRunId: string }
     | { kind: "none" };
   /** Capacity runs and sweeps: their settings; road and calendar runs: theirs; null for demand runs. */
   params: CapacitySettings | RoadSettings | CalendarSettings | null;
@@ -159,6 +173,8 @@ export interface RunSummary {
   /** Sweeps only: the design and the objectives of the Pareto front. */
   design?: SweepDesign;
   objectives?: NewSweepRun["objectives"];
+  /** Line designs only: what the planner or agent asked for. */
+  lineDesignParams?: LineDesignParams;
   /** Name of the agent connection that started the run, or null when a person did. */
   agent: string | null;
   /** The overall verdict once the period has been planned and run. */
@@ -190,6 +206,9 @@ interface StoredInput {
   gbfsUrl?: string;
   /** Demand runs: the observed data the worker calibrates to. */
   observed?: ObservedDemand;
+  /** Line designs: what was asked for, and the worker's settings made from it (`workerSettings`). */
+  lineDesignParams?: LineDesignParams;
+  lineDesign?: Record<string, unknown>;
 }
 
 /** A file a run saved next to its result. */
@@ -303,6 +322,10 @@ function keptGbfs(body: string | null | undefined): KeptGbfs | null {
   }
 }
 
+/** Why a run whose streets were loading when the server stopped did not run. */
+export const RESTARTED_WHILE_LOADING =
+  "the server restarted while the run's streets were loading; run it again";
+
 /**
  * Simulation runs saved with a project (ADR-0003, ADR-0023). Owners and Editors start, stop, run again and
  * delete runs; every
@@ -310,7 +333,7 @@ function keptGbfs(body: string | null | undefined): KeptGbfs | null {
  * does the work and writes progress and the result to the run.
  */
 @Injectable()
-export class RunsService {
+export class RunsService implements OnApplicationBootstrap {
   private readonly log = new Logger("RunsService");
 
   constructor(
@@ -325,6 +348,27 @@ export class RunsService {
     // Absent in some tests: road runs are then flat (the worker says so).
     @Optional() private readonly terrain?: TerrainService,
   ) {}
+
+  /**
+   * Purpose: settle the demand and road runs whose streets were still loading when the server stopped. Their
+   * streets load in this process before they are queued, so after a restart nothing would ever take them: they
+   * stayed "queued" in Saved runs for good (Webtop retest, a demand run whose Overpass request timed out).
+   */
+  async onApplicationBootstrap(): Promise<void> {
+    try {
+      await this.db
+        .updateTable("simulation.run")
+        .set({ status: "failed", error: RESTARTED_WHILE_LOADING, finished_at: new Date(), progress: null })
+        .where("status", "=", "queued")
+        .where("job_id", "is", null)
+        .where("kind", "in", ["demand", "road"])
+        .execute();
+    } catch (e) {
+      this.log.warn(
+        `could not settle runs left loading their streets: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
 
   /**
    * Purpose: a road run's street tile with the ground height of its nodes (the project's imported terrain, else
@@ -360,26 +404,42 @@ export class RunsService {
           : null;
     const net =
       streets ??
-      (input.kind === "demand" || input.kind === "road" || input.network === null
-        ? { stored: { kind: "none" as const }, network: "", lines: "" }
-        : await this.resolveNetwork(projectId, input.network));
+      (input.kind === "line_design"
+        ? await this.designNetwork(projectId, input.params)
+        : input.kind === "demand" || input.kind === "road" || input.network === null
+          ? { stored: { kind: "none" as const }, network: "", lines: "" }
+          : await this.resolveNetwork(projectId, input.network));
     const stored: StoredInput =
-      input.kind === "demand"
+      input.kind === "line_design"
         ? {
             network: net.stored,
             params: null,
             sweep: false,
-            values: input.values,
-            ...(input.gbfsUrl ? { gbfsUrl: input.gbfsUrl } : {}),
-            ...(input.observed ? { observed: input.observed } : {}),
+            lineDesignParams: input.params,
+            lineDesign: workerSettings(
+              input.params,
+              projectValues(
+                (await this.projects.drawings(actor, projectId, "preferences")).preferences?.doc as
+                  ProjectPrefs | undefined,
+              ),
+            ),
           }
-        : {
-            network: net.stored,
-            params: input.params,
-            sweep: input.kind === "capacity" ? input.sweep : false,
-            ...(input.kind === "sweep" ? { design: input.design, objectives: input.objectives } : {}),
-            ...(input.kind === "calendar" ? { plan: input.plan } : {}),
-          };
+        : input.kind === "demand"
+          ? {
+              network: net.stored,
+              params: null,
+              sweep: false,
+              values: input.values,
+              ...(input.gbfsUrl ? { gbfsUrl: input.gbfsUrl } : {}),
+              ...(input.observed ? { observed: input.observed } : {}),
+            }
+          : {
+              network: net.stored,
+              params: input.params,
+              sweep: input.kind === "capacity" ? input.sweep : false,
+              ...(input.kind === "sweep" ? { design: input.design, objectives: input.objectives } : {}),
+              ...(input.kind === "calendar" ? { plan: input.plan } : {}),
+            };
     const id = await this.db.transaction().execute(async (tx) => {
       if (via) await this.holdToLimit(tx, via);
       else await this.holdUserToLimit(tx, actor.userId);
@@ -421,6 +481,7 @@ export class RunsService {
             // A demand run's values are many; the audit trail notes how many the project changed.
             ...(stored.values ? { values: Object.keys(stored.values).length } : {}),
             ...(stored.observed ? { observed: true } : {}),
+            ...(stored.lineDesignParams ? { lineDesign: stored.lineDesignParams } : {}),
             ...(via ? { agent: agentNote(via) } : {}),
           },
         },
@@ -948,9 +1009,31 @@ export class RunsService {
       .where("id", "=", n.runId)
       .executeTakeFirst();
     if (!r) throw new NotFoundException("the run to take the network from was not found in this project");
-    if ((r.input as StoredInput).network.kind === "demand")
-      throw new BadRequestException("a demand run has no railway network to run again");
+    const kind = (r.input as StoredInput).network.kind;
+    if (kind === "demand" || kind === "line_design")
+      throw new BadRequestException(`a ${kind.replace("_", " ")} run has no railway network to run again`);
     return { stored: (r.input as StoredInput).network, network: r.network, lines: r.lines };
+  }
+
+  /**
+   * Purpose: what a line design stores about its network: the demand run it is based on, which must be a
+   * finished demand run of the same project (404 when there is none, 400 when it is not finished). The worker
+   * reads that run's bundle, streets and trips when it starts.
+   */
+  private async designNetwork(
+    projectId: string,
+    p: LineDesignParams,
+  ): Promise<{ stored: StoredInput["network"]; network: string; lines: string }> {
+    const r = await this.db
+      .selectFrom("simulation.run")
+      .select(["kind", "status"])
+      .where("project_id", "=", projectId)
+      .where("id", "=", p.demandRunId)
+      .executeTakeFirst();
+    if (!r || r.kind !== "demand") throw new NotFoundException("no such demand run in this project");
+    if (r.status !== "done")
+      throw new BadRequestException("the demand run has not finished; lines are designed from its trips");
+    return { stored: { kind: "line_design", demandRunId: p.demandRunId }, network: "", lines: "" };
   }
 
   /**
@@ -1054,6 +1137,7 @@ export class RunsService {
       sweep: input.sweep,
       ...(input.design ? { design: input.design, objectives: input.objectives ?? [] } : {}),
       ...(input.plan ? { plan: shownPlan(input.plan) } : {}),
+      ...(input.lineDesignParams ? { lineDesignParams: input.lineDesignParams } : {}),
       agent: r.agent_name,
       verdict: typeof verdict === "string" ? verdict : null,
       error: r.error,

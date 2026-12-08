@@ -18,6 +18,11 @@ export interface DemandRidership {
   stops: Record<string, number>;
   /** The run's users' benefit and car-km saved, for the appraisal (null for runs made before it). */
   appraisal: DemandAppraisal | null;
+  /**
+   * Each zone's place, people and users' benefit of the weekday (by where the trips are produced), for who
+   * gains (#306); absent for runs made before the run split the benefit by zone.
+   */
+  zones?: { id?: string; lonlat: [number, number]; people: number; benefit: number }[];
   /** Weekday departures per line id in the run (null for runs made before the run kept its headways). */
   departures?: Record<string, number> | null;
   /**
@@ -27,6 +32,20 @@ export interface DemandRidership {
   frequency?: Record<string, number>;
   /** The frequency elasticity the factors used. */
   elasticity?: number;
+  /**
+   * The assignment's riders on board per line id: each stopping pattern's stop names and its riders on each
+   * section by period (`am`, `md`, `pm`, `ev`) and for the weekday (`day`), with the hours of each period
+   * (`nt` the night). Absent for runs read before the simulator used them.
+   */
+  sections?: Record<string, DemandSection[]>;
+  periodHours?: Record<string, number>;
+}
+
+/** One stopping pattern of a line as the demand run loaded it. */
+export interface DemandSection {
+  stops: string[];
+  /** Riders on board between consecutive stops, over each period and the weekday. */
+  load: Record<string, number[]>;
 }
 
 /** The periods the demand model assigns with a timetable (the night has none). */
@@ -98,8 +117,10 @@ export function demandRidership(
 ): DemandRidership {
   const lines: Record<string, number> = {};
   const stations: Record<string, Record<string, number>> = {};
+  const sections: Record<string, DemandSection[]> = {};
   const name = (sid: string) => result.transit.stops[sid]?.name ?? sid;
   for (const l of result.transit.lines) {
+    (sections[l.id] ??= []).push(...l.patterns.map((p) => ({ stops: p.stops.map(name), load: p.load })));
     const byStop: Record<string, number> = (stations[l.id] ??= {});
     let total = 0;
     for (const p of l.patterns) {
@@ -124,6 +145,24 @@ export function demandRidership(
     stations,
     stops,
     appraisal: result.appraisal ?? null,
+    sections,
+    periodHours: result.period_hours,
+    ...(result.zones.some((z) => z.user_benefit !== undefined)
+      ? {
+          zones: result.zones.flatMap((z) =>
+            !z.lonlat
+              ? []
+              : [
+                  {
+                    id: z.id,
+                    lonlat: z.lonlat,
+                    people: z.people ?? 0,
+                    benefit: z.user_benefit ?? 0,
+                  },
+                ],
+          ),
+        }
+      : {}),
     departures: result.transit.lines.some((l) => l.patterns.some((p) => p.headway_s))
       ? lineDepartures(result.transit.lines, result.period_hours)
       : null,

@@ -6,7 +6,8 @@ peak, midday, evening peak and evening; the night counts in the weekday total.
 Each period loops: skims → distribution → mode choice → road assignment → congested skims, averaging the car
 trips of successive rounds (method of successive averages) until they change by less than
 ``demand.feedback.gap`` or ``demand.feedback.max_iterations`` rounds have run. Public transport is then
-assigned by Spiess–Florian optimal strategies. Without observed data every result is marked uncalibrated.
+assigned by Spiess–Florian optimal strategies, in rounds that weigh crowded sections on lines with their
+places given. Without observed data every result is marked uncalibrated.
 """
 
 from __future__ import annotations
@@ -195,13 +196,13 @@ class DemandModel:
                 return "stopped", {}, []
             if self._progress("transit assignment", {"period": per}):
                 return "stopped", {}, []
-            pr.transit_edges = self._assign(graphs[per], bike_graphs.get(per), pr)
+            pr.transit_edges = self._assign(graphs[per], bike_graphs.get(per), pr, per, self.hours[per])
             results[per] = pr
             self.done_steps.append(per)
         # The night: free-flow roads and the evening's timetable; counted in the weekday total only.
         sk = self._skims("ev", ff_min, ff_km, walk_min, cycle_min)
         night = self._choose_all("nt", sk, ends, money)
-        night.transit_edges = self._assign(graphs["ev"], bike_graphs.get("ev"), night)
+        night.transit_edges = self._assign(graphs["ev"], bike_graphs.get("ev"), night, "ev", self.hours["nt"])
         results["nt"] = night
         result = self._result(
             results,
@@ -247,9 +248,44 @@ class DemandModel:
             transit_bike_available=None if tb is None else tb.available,
             shared_walk_min=None if self.shared is None else self.shared[0],
             shared_available=None if self.shared is None else self.shared[1],
+            transit_walk_min=ts.walk_min,
         )
 
-    def _assign(self, g: transit.TransitGraph, bike: transit.TransitGraph | None, pr: PeriodResult) -> Any:
+    def _assign(
+        self,
+        g: transit.TransitGraph,
+        bike: transit.TransitGraph | None,
+        pr: PeriodResult,
+        period: str,
+        hours: float,
+    ) -> Any:
+        """Public transport assignment with crowding (Spiess–Florian, method of successive averages).
+
+        The first round assigns without crowding. Each further round (``demand.transit.crowding.rounds``)
+        weighs the ride on every section by its load factor in the averaged loads so far
+        (``transit.crowding_weight``) and assigns again; the loads are the average of the rounds.
+        Lines without places are not weighed.
+        """
+        rounds = max(0, int(round(self.b.values["demand.transit.crowding.rounds"])))
+        places = transit.section_places(self.b, g.edges, period, hours)
+        out = self._assign_once(g, bike, pr)
+        if not rounds or not (places > 0).any():
+            return out
+        n = len(g.edges)
+        vol = out["volume"].to_numpy(dtype=np.float64).copy()
+        for k in range(1, rounds + 1):
+            lf = np.where(places > 0, vol[:n] / np.where(places > 0, places, 1.0), 0.0)
+            w = transit.crowding_weight(lf, self.b.values)
+            gk = transit.crowded(g, w)
+            bk = transit.crowded(bike, w) if bike is not None else None
+            nxt = self._assign_once(gk, bk, pr)["volume"].to_numpy(dtype=np.float64)
+            vol = vol + (nxt - vol) / (k + 1)
+        out["volume"] = vol
+        return out
+
+    def _assign_once(
+        self, g: transit.TransitGraph, bike: transit.TransitGraph | None, pr: PeriodResult
+    ) -> Any:
         """Public transport assignment: people with a bicycle on the bike-and-ride graph, others on ``g``."""
         od = pr.od["transit"]
         if bike is None or pr.transit_bike_od is None:
@@ -281,7 +317,10 @@ class DemandModel:
             def od_of(share: Floats, p: str = p, pa: Floats = pa) -> Floats:
                 return to_od(b, p, per, pa * share)
 
-            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of)
+            def home_of(share: Floats, pa: Floats = pa) -> Floats:
+                return (pa * share).sum(axis=1)
+
+            gains[p] = steps.gain(p, sk, money, b.values, ch, od_of, home_of)
             by_purpose[p] = {}
             for m in MODES:
                 trips = to_od(b, p, per, pa * ch.shares[m])
@@ -364,6 +403,12 @@ class DemandModel:
             pu: {m: round(sum(res[p].by_purpose[pu][m] for p in ALL_PERIODS), 1) for m in MODES}
             for pu in PURPOSES
         }
+        # Users' benefit of the weekday by the zone where the trips are produced (the home), #306.
+        benefit = np.zeros(len(z))
+        for per in ALL_PERIODS:
+            for g in res[per].gains.values():
+                if g.money_by_home is not None:
+                    benefit += g.money_by_home
         zones = []
         for i, zid in enumerate(z.ids):
             zones.append(
@@ -376,6 +421,7 @@ class DemandModel:
                     "attractions": {p: r1(ends.attractions[p][i]) for p in PURPOSES},
                     "origins": {m: r1(day[m][i, :].sum()) for m in MODES},
                     "destinations": {m: r1(day[m][:, i].sum()) for m in MODES},
+                    "user_benefit": round(float(benefit[i]), 2),
                 }
             )
         # Busiest public transport pairs between different zones (desire lines).
@@ -486,6 +532,9 @@ class DemandModel:
             "transit_trips": round(sum(day(p, "transit_trips") for p in PURPOSES), 1),
             "transit_person_km": round(sum(day(p, "transit_km") for p in PURPOSES), 1),
             "transit_hours": round(hours, 1),
+            # Minutes walked to, between and from the stops: by every rider and by those who would drive.
+            "transit_walk_minutes": round(sum(day(p, "transit_walk_min") for p in PURPOSES), 1),
+            "car_switch_walk_minutes": round(sum(day(p, "car_walk_min") for p in PURPOSES), 1),
             "value_of_time_per_hour": round(sum(day(p, "transit_money") for p in PURPOSES) / hours, 4)
             if hours > 0
             else 0.0,
@@ -535,6 +584,8 @@ class DemandModel:
                 out["headway_s"] = {p: pat.headway_s.get(p) for p in ("am", "md", "pm", "ev")}
                 for key in ("boardings", "alightings", "load"):
                     out[key] = {}
+                # Riders over places on each section, by period (none for a line without places).
+                out["load_factor"] = {}
                 day_on, day_off, day_load = np.zeros(n), np.zeros(n), np.zeros(max(n - 1, 0))
                 for per in ALL_PERIODS:
                     e = res[per].transit_edges
@@ -551,13 +602,27 @@ class DemandModel:
                         out["boardings"][per] = [round(float(x), 1) for x in on]
                         out["alightings"][per] = [round(float(x), 1) for x in off]
                         out["load"][per] = [round(float(x), 1) for x in load]
+                        hw = pat.headway_s.get(per)
+                        places = (
+                            self.hours[per] * 3600.0 / hw * line.capacity if line.capacity and hw else 0.0
+                        )
+                        if places > 0:
+                            out["load_factor"][per] = [round(float(x) / places, 3) for x in load]
                 out["boardings"]["day"] = [round(float(x), 1) for x in day_on]
                 out["alightings"]["day"] = [round(float(x), 1) for x in day_off]
                 out["load"]["day"] = [round(float(x), 1) for x in day_load]
                 np.add.at(stop_on, pat.stops, day_on)
                 np.add.at(stop_off, pat.stops, day_off)
                 pats.append(out)
-            lines.append({"id": line.id, "name": line.name, "mode": line.mode, "patterns": pats})
+            lines.append(
+                {
+                    "id": line.id,
+                    "name": line.name,
+                    "mode": line.mode,
+                    "capacity": line.capacity,
+                    "patterns": pats,
+                }
+            )
         stops = {
             sid: {
                 "name": t.stop_names[i],

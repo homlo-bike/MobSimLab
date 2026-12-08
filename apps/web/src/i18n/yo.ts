@@ -6,6 +6,7 @@ import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
 import { liveYo } from "./live/yo";
 import { depotsYo } from "./depots/yo";
+import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
 import { tablesYo } from "./tables/yo";
 import { economicsYo } from "./economics/yo";
@@ -286,6 +287,7 @@ export const yo: Messages = {
   "drawing.railway": "ọ̀nà ojú irin",
   "drawing.street-setups": "ètò òpópónà",
   "drawing.junction-setups": "ètò àwọn oríta",
+  "drawing.signal-corridors": "Àwọn kọ́rídọ̀ iná",
   "drawing.rail-timetable": "àkókò ìrìn ọkọ̀ ojú irin",
   "drawing.preferences": "àwọn àyànfẹ́ iṣẹ́ àkànṣe",
   "drawing.costs": "ètò iye owó",
@@ -397,6 +399,7 @@ export const yo: Messages = {
   "prefs.demandStep.calibration": "Ìṣàtúnṣe",
   "prefs.demandAll": "Gbogbo ìgbésẹ̀",
   "prefs.paramsTitle": "Gbogbo àwọn pàrámítà",
+  "prefs.importTitle": "Gbé wọlé",
   "prefs.paramsIntro":
     "Gbogbo iye inú ibi-ìkàwé àròsọ. Ṣètò tìrẹ fún gbogbo ọ̀nà tàbí fún ọ̀nà kan; iye ọ̀nà kan ló borí ti gbogbo ọ̀nà. Iye ibi-ìkàwé wà lẹ́gbẹ̀ẹ́.",
   "prefs.paramsElsewhere":
@@ -590,6 +593,7 @@ export const yo: Messages = {
   ...editorsYo,
   ...cargoBikeYo,
   ...depotsYo,
+  ...lineDesignYo,
   ...geodataYo,
   ...tablesYo,
   ...economicsYo,

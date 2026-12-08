@@ -6,6 +6,7 @@ import { cargoBikeFr } from "./cargo-bike/fr";
 import { commentsFr } from "./comments/fr";
 import { liveFr } from "./live/fr";
 import { depotsFr } from "./depots/fr";
+import { lineDesignFr } from "./line-design/fr";
 import { geodataFr } from "./geodata/fr";
 import { tablesFr } from "./tables/fr";
 import { economicsFr } from "./economics/fr";
@@ -291,6 +292,7 @@ export const fr: Messages = {
   "drawing.railway": "le réseau ferré",
   "drawing.street-setups": "les réglages des rues",
   "drawing.junction-setups": "les réglages des carrefours",
+  "drawing.signal-corridors": "les corridors de feux",
   "drawing.rail-timetable": "l'horaire ferroviaire",
   "drawing.preferences": "les préférences du projet",
   "drawing.costs": "les réglages des coûts",
@@ -402,6 +404,7 @@ export const fr: Messages = {
   "prefs.demandStep.calibration": "Calage",
   "prefs.demandAll": "Toutes les étapes",
   "prefs.paramsTitle": "Tous les paramètres",
+  "prefs.importTitle": "Importer",
   "prefs.paramsIntro":
     "Chaque valeur de la bibliothèque d'hypothèses. Définissez la vôtre pour tous les modes ou pour un mode ; une valeur pour un mode l'emporte sur celle pour tous les modes. La valeur de la bibliothèque reste affichée à côté.",
   "prefs.paramsElsewhere":
@@ -600,6 +603,7 @@ export const fr: Messages = {
   ...editorsFr,
   ...cargoBikeFr,
   ...depotsFr,
+  ...lineDesignFr,
   ...geodataFr,
   ...tablesFr,
   ...economicsFr,

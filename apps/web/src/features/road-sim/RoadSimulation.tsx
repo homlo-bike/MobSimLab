@@ -34,6 +34,10 @@ import type {
   RoadResult,
   RoadStep,
 } from "./types";
+import { JunctionTable } from "./JunctionReport";
+import { PriorityReport } from "./PriorityReport";
+import { CorridorReport } from "./CorridorReport";
+import type { SignalCorridor } from "../signal-plan/types";
 import { roadTables } from "./export";
 import { parquetFile } from "./parquet";
 import { zipFiles } from "../gis-export/formats";
@@ -50,10 +54,13 @@ const PERIODS = [
   { id: "pm", from: 16 * H, to: 18 * H },
   { id: "evening", from: 20 * H, to: 22 * H },
 ] as const;
+/** Both peaks in one run: the morning peak, then the evening peak as the run's second period. */
+const BOTH = { id: "peaks", from: 7 * H, to: 9 * H, second: { from: 16 * H, to: 18 * H } } as const;
 const NO_LINES: readonly SavedStreetLine[] = [];
 const NO_DEPOTS: readonly SavedDepot[] = [];
 const NO_SETUPS: readonly StreetSetup[] = [];
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
+const NO_CORRIDORS: readonly SignalCorridor[] = [];
 
 const pct = (x: number) => `${Math.round(x * 100)} %`;
 const mins = (s: number) => (s < 90 ? withUnit(Math.round(s), "s") : withUnit((s / 60).toFixed(1), "min"));
@@ -68,6 +75,8 @@ interface Props {
   setups?: readonly StreetSetup[];
   /** The GIS tab's junction setups (traffic lights per junction). */
   junctions?: readonly JunctionSetup[];
+  /** The GIS tab's signal corridors. */
+  corridors?: readonly SignalCorridor[];
   prefs?: PreferencesDoc["values"];
   /** The project's choices among the library's options (the cars' emission class). */
   prefChoices?: PreferencesDoc["choices"];
@@ -95,6 +104,7 @@ export function RoadSimulation({
   depots = NO_DEPOTS,
   setups = NO_SETUPS,
   junctions = NO_JUNCTIONS,
+  corridors = NO_CORRIDORS,
   prefs,
   prefChoices,
   visuals,
@@ -124,7 +134,9 @@ export function RoadSimulation({
   const keyOf = (index: number) => streetLines[index]?.id ?? `#${index}`;
   const picked = (index: number) => !unticked.has(keyOf(index));
 
+  const second = period === BOTH.id ? BOTH.second : undefined;
   const window = useMemo(() => {
+    if (period === BOTH.id) return { from: BOTH.from, to: BOTH.to };
     const p = PERIODS.find((x) => x.id === period);
     if (p) return { from: p.from, to: p.to };
     const a = parseClock(from);
@@ -264,11 +276,13 @@ export function RoadSimulation({
         depots,
         setups,
         junctions,
+        corridors,
         prefs,
         choices: prefChoices,
         conflicts,
         from: window.from,
         to: window.to,
+        second,
         warmup,
         picked,
         engine,
@@ -281,6 +295,7 @@ export function RoadSimulation({
           to_s: window.to,
           warmup_s: warmup,
           seed: Number.isFinite(s) && s >= 0 ? s : 1,
+          ...(second ? { second: { from_s: second.from, to_s: second.to } } : {}),
         },
         built.scenario,
       );
@@ -339,6 +354,18 @@ export function RoadSimulation({
               )}
             </button>
           ))}
+          <button
+            type="button"
+            role="radio"
+            className="chip"
+            aria-checked={period === BOTH.id}
+            onClick={() => setPeriod(BOTH.id)}
+          >
+            {t("road.period.peaks")}
+            <span className="text-xs font-normal text-slate-500">
+              {clock(BOTH.from)}–{clock(BOTH.to)}, {clock(BOTH.second.from)}–{clock(BOTH.second.to)}
+            </span>
+          </button>
         </div>
         {period === "custom" && (
           <div className="flex items-center gap-2">
@@ -476,7 +503,9 @@ export function RoadSimulation({
               when={when}
               title={(r) => (
                 <>
-                  {clock(r.params.from_s)}–{clock(r.params.to_s)} ·{" "}
+                  {clock(r.params.from_s)}–{clock(r.params.to_s)}
+                  {r.params.second &&
+                    `, ${clock(r.params.second.from_s)}–${clock(r.params.second.to_s)}`} ·{" "}
                   {r.network.lines.map((l) => l.name).join(", ")}
                 </>
               )}
@@ -596,6 +625,11 @@ export function RoadSimulation({
           name={`road-run-${clock(viewing.params.from_s)}-${clock(viewing.params.to_s)}`}
         />
       )}
+      {api && viewing?.status === "done" && result?.second && (
+        <p className="text-xs text-slate-600">
+          {t("road.replayFirstPeak", { from: clock(viewing.params.from_s), to: clock(viewing.params.to_s) })}
+        </p>
+      )}
       {api && viewing?.status === "done" && (
         <ReplayPlayer
           key={viewing.id}
@@ -671,6 +705,10 @@ function Progress({ step }: { step: RoadStep | null }) {
     text = t("road.step.simulating", { time: clock(step.t), share: pct(Math.min(1, share)) });
   } else if (step?.step === "streets") text = t("road.step.streets", { done: step.done, of: step.of });
   else if (step) text = t(`road.step.${step.step}`);
+  if (step?.step === "simulating" && step.without_priority)
+    text = t("road.step.withoutPriority", { step: text });
+  if (step?.step === "simulating" && step.without_plan) text = t("road.step.withoutPlan", { step: text });
+  if (step && "period" in step && step.period === 2) text = t("road.step.secondPeak", { step: text });
   return (
     <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
       <span
@@ -684,7 +722,7 @@ function Progress({ step }: { step: RoadStep | null }) {
 
 /** Purpose: what to improve, the run's summary, each line's measures and the events. */
 function Results({
-  result,
+  result: whole,
   prefs,
   map,
 }: {
@@ -693,14 +731,37 @@ function Results({
   map: MapLibreMap | null;
 }) {
   const { t } = useI18n();
+  // A run of both peaks shows one peak at a time; the network is the same for both.
+  const [peak, setPeak] = useState<1 | 2>(1);
+  const result = useMemo<RoadResult>(
+    () => (peak === 2 && whole.second ? { ...whole, ...whole.second, second: undefined } : whole),
+    [whole, peak],
+  );
   const r = result.run;
   const names = new Map(result.lines.map((l) => [l.index, l.name]));
   const findings = useMemo(() => (r ? roadFindings(result, prefs, t) : []), [r, result, prefs, t]);
   const show = map
     ? (at: LonLat) => map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 16.5) })
     : undefined;
+  const peaks = whole.second?.run && whole.run ? [whole.run, whole.second.run] : null;
   return (
     <div className="space-y-3">
+      {peaks && (
+        <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t("road.peakShown")}>
+          {peaks.map((p, i) => (
+            <button
+              key={i}
+              type="button"
+              role="radio"
+              className="chip"
+              aria-checked={peak === i + 1}
+              onClick={() => setPeak((i + 1) as 1 | 2)}
+            >
+              {clock(p.from_s)}–{clock(p.to_s)}
+            </button>
+          ))}
+        </div>
+      )}
       {r && <FindingsList findings={findings} onShow={show} />}
       {r && (
         <section className="rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm">
@@ -727,6 +788,13 @@ function Results({
       ))}
       {result.lines.map((l) => (
         <LineCard key={l.index} line={l} />
+      ))}
+      {result.junctions && result.junctions.length > 0 && (
+        <JunctionTable junctions={result.junctions} map={map} onShow={show} />
+      )}
+      {result.priority && <PriorityReport priority={result.priority} onShow={show} />}
+      {result.corridors?.map((c, i) => (
+        <CorridorReport key={i} corridor={c} lines={result.lines} onShow={show} />
       ))}
       {result.conflicts && <ConflictsTable conflicts={result.conflicts} names={names} onShow={show} />}
       {result.emissions && result.emissions.total.car_km > 0 && (

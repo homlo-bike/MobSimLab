@@ -209,6 +209,22 @@
       check: unverified
       rationale: "Buses and trams in the general traffic of a main road lose time in queues at signals and in jams; at peak, urban bus speeds in mixed traffic are commonly 20–50 % below those in a reserved lane (TCQSM bus running speed and lane type adjustments; HCM urban street speeds). The central 25 % is a planning value until the simulation measures it; set a bus or tram lane in the GIS tab to remove it."
 
+- key: street.stop_loading_areas
+  label: "Loading areas of a bus stop where the planner gave none (buses that can board at the same time)"
+  group: Depots and streets
+  unit: count
+  used_by: ["system test: street lines meeting at shared stops"]
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 1
+      high: 3
+      basis: documented
+      sources: [tcqsm3]
+      check: unverified
+      rationale: "A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins."
+
 - key: street.junction_wait_signals_s
   label: "Expected wait of a bus at traffic lights, per junction passed"
   group: Depots and streets
@@ -641,6 +657,278 @@
       sources: [tcqsm3, mobsimlab-derivation]
       check: unverified
       rationale: "TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs."
+
+- key: road.junction_saturation_pcphpl
+  label: "Junction report: cars a lane lets through an hour of green"
+  group: Depots and streets
+  unit: cars/h/lane
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1700
+      central: 1900
+      high: 2000
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM base saturation flow is 1,900 cars an hour per lane in a city of 250,000 people or more and 1,750 in smaller ones; narrow lanes, slopes and parking lower it. Capacity at lights is this times the share of the time with green."
+
+- key: road.junction_left_turn_factor
+  label: "Junction report: share of the saturation flow left by a lane turning left"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 0.9
+      central: 0.95
+      high: 1.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM saturation flow adjustment for a protected left turn: 0.95 for a lane of left turns alone. A turn that gives way to oncoming traffic loses more; the report counts it at this factor."
+
+- key: road.junction_right_turn_factor
+  label: "Junction report: share of the saturation flow left by a lane turning right"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 0.75
+      central: 0.85
+      high: 0.95
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM saturation flow adjustment for a right turn: 0.85 for a lane of right turns alone, lower where many people cross. Shared lanes get the capacity of their mix of turns."
+
+- key: road.junction_lost_time_s
+  label: "Junction report: green time lost each time a light turns green"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3.0
+      central: 4.0
+      high: 5.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM: about 2 s lost as the first cars start and 2 s of the yellow not used, 4 s per phase. Effective green is the green and yellow measured in the run less this each time it turns green."
+
+- key: road.junction_bus_pce
+  label: "Junction report: cars one bus or tram counts as"
+  group: Depots and streets
+  unit: factor
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 2.0
+      high: 2.5
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM counts a heavy vehicle as 2 passenger cars (1 plus its 1.0 adjustment) for capacity; long articulated buses take more room. Volumes and v/c count each street line vehicle at this value."
+
+- key: road.junction_allway_headway_s
+  label: "Junction report: time between two cars leaving an all-way stop from one lane"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3.5
+      central: 4.0
+      high: 5.0
+      basis: documented
+      sources: [hcm7-junctions]
+      check: unverified
+      rationale: "HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21."
+
+- key: road.tsp_detect_m
+  label: "Signal priority: distance before the light at which a bus or tram calls"
+  group: Depots and streets
+  unit: m
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 50
+      central: 100
+      high: 150
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "Detectors for bus priority sit far enough before the stop line to give the light time to act, usually 8 to 15 s of travel: about 100 m in city traffic. A junction can set its own distance."
+
+- key: road.tsp_max_extension_s
+  label: "Signal priority: longest green extension for one green"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 10
+      central: 15
+      high: 20
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "TCRP Report 118 and most signal priority systems limit a green extension to 10 to 20 s, so the cross traffic waits at most that much longer; 15 s is a common setting."
+
+- key: road.tsp_min_green_s
+  label: "Signal priority: shortest green left to the other movements when a red is cut short"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 5
+      central: 7
+      high: 10
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "An early green may not cut another movement's green below its minimum: about 7 s in cities (5 s on minor streets, 10 s where many people cross), so no one gets a green too short to use."
+
+- key: road.tsp_insert_green_s
+  label: "Signal priority: green of an inserted phase"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 6
+      central: 8
+      high: 12
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "An inserted phase only has to let the waiting bus or tram through: 6 to 12 s of green, then the cycle goes on where it was."
+
+- key: road.tsp_yellow_s
+  label: "Signal priority: yellow before and after an inserted phase"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 3
+      central: 3
+      high: 4
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "Yellow lasts 3 s in most cities at 50 km/h, up to 4 s on faster streets; an inserted phase gets the same yellow on both sides."
+
+- key: road.tsp_late_min
+  label: "Signal priority: minutes late from which a vehicle counts as late"
+  group: Depots and streets
+  unit: min
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 1
+      central: 2
+      high: 3
+      basis: documented
+      sources: [tcrp-118]
+      check: unverified
+      rationale: "Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results."
+
+- key: road.signal_cycle_min_s
+  label: "Corridor signal plan: shortest cycle"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 30
+      central: 40
+      high: 60
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "City signal cycles rarely run below 30 to 60 s, so every phase gets its minimum green and people on foot can cross; Webster's cycle for light traffic is raised to this."
+
+- key: road.signal_cycle_max_s
+  label: "Corridor signal plan: longest cycle"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 90
+      central: 120
+      high: 150
+      basis: documented
+      sources: [nchrp-812, webster-1958]
+      check: unverified
+      rationale: "Longer cycles add little capacity and make everyone wait longer; most cities cap the cycle at 120 s, up to 150 s at very busy junctions. Webster's cycle for a junction near capacity is cut to this."
+
+- key: road.signal_min_green_s
+  label: "Corridor signal plan: shortest green of a phase"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 5
+      central: 7
+      high: 10
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "The Signal Timing Manual gives a minimum green of 5 to 10 s, enough for the queued cars to start and for people on foot to step off; 7 s fits most city streets."
+
+- key: road.signal_intergreen_s
+  label: "Corridor signal plan: yellow and all-red between two phases"
+  group: Depots and streets
+  unit: s
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 4
+      central: 5
+      high: 6
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "At 50 km/h a yellow of 3 to 4 s and an all-red of 1 to 2 s clear the junction before the next phase starts: about 5 s between two greens."
+
+- key: road.green_wave_speed_kmh
+  label: "Corridor signal plan: speed of the green wave for cars"
+  group: Depots and streets
+  unit: km/h
+  used_by: [road simulation results]
+  values:
+    - context:
+        mode: "*"
+      low: 35
+      central: 45
+      high: 50
+      basis: documented
+      sources: [nchrp-812]
+      check: unverified
+      rationale: "A green wave is timed a little below the speed limit, so cars that keep to it meet green: about 45 km/h on a 50 km/h street. A corridor can set its own speed."
 
 - key: road.conflict_ttc_s
   label: "Road simulation conflicts: two vehicles closer than this time to a collision are in conflict"

@@ -19,6 +19,7 @@ const AccessibilityAnalysis = lazyNamed(
   () => import("../features/accessibility/AccessibilityAnalysis"),
   "AccessibilityAnalysis",
 );
+const ZoneBenefitMap = lazyNamed(() => import("../features/appraisal/ZoneBenefitMap"), "ZoneBenefitMap");
 const GisExport = lazyNamed(() => import("../features/gis-export/GisExport"), "GisExport");
 
 type P<C extends ElementType> = ComponentProps<C>;
@@ -48,6 +49,12 @@ export type GisPanelProps = {
   networkTimetable: P<typeof AccessibilityAnalysis>["timetable"];
   /** The project's population for the zones' people (absent: the shared WorldPop data). */
   benefitsApi?: P<typeof AccessibilityAnalysis>["api"];
+  /** Told each finished access result, for who gains in the appraisal. */
+  onAccess?: P<typeof AccessibilityAnalysis>["onResult"];
+  /** The last access result, for the gains on the map of where the benefits land (#315). */
+  accessResult?: P<typeof ZoneBenefitMap>["access"];
+  /** What the appraisal last handed over for that map (null until it has run with a demand run's zones). */
+  zoneMap?: P<typeof ZoneBenefitMap>["input"];
 };
 
 /**
@@ -75,10 +82,15 @@ export function GisPanel({
   roadRuns,
   networkTimetable,
   benefitsApi,
+  onAccess,
+  accessResult = null,
+  zoneMap = null,
 }: GisPanelProps) {
   const { t } = useI18n();
   // Access to opportunities, folded away until asked for like Walk to a stop.
   const [accessOpen, setAccessOpen] = useState(false);
+  // Where the benefits land (#315), folded away likewise.
+  const [benefitOpen, setBenefitOpen] = useState(false);
   return (
     <>
       {/* Walk to a stop is a demand analysis: it shows under Demand zones only. */}
@@ -138,6 +150,34 @@ export function GisPanel({
               regions={drawings.doc<RegionsDoc>("regions")?.regions ?? NO_REGIONS}
               country={drawings.doc<{ country?: string | null }>("costs")?.country ?? null}
               api={benefitsApi}
+              onResult={onAccess}
+            />
+          </LoadingScreen>
+        </div>
+      )}
+      {gis === "zones" && project && drawings.loaded && (
+        <div className="border-t border-slate-200 px-4 py-5 md:px-5">
+          <button
+            type="button"
+            aria-expanded={benefitOpen}
+            className="flex w-full items-center justify-between gap-2 text-start text-xs font-semibold tracking-wider text-slate-500 uppercase"
+            onClick={() => setBenefitOpen((o) => !o)}
+          >
+            {t("zmap.title")}
+            <span aria-hidden="true">{benefitOpen ? "▾" : "▸"}</span>
+          </button>
+        </div>
+      )}
+      {gis === "zones" && project && drawings.loaded && benefitOpen && (
+        <div className="px-4 pb-5 md:px-5">
+          <LoadingScreen>
+            <ZoneBenefitMap
+              map={map}
+              input={zoneMap}
+              access={accessResult}
+              timetable={networkTimetable}
+              preferences={preferences}
+              doc={drawings.doc<DemandWithDestinations>("demand")}
             />
           </LoadingScreen>
         </div>

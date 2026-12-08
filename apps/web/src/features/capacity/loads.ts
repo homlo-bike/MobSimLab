@@ -56,6 +56,8 @@ export interface LinkLoad {
   places: number;
   /** riders / places. */
   occupancy: number;
+  /** Riders on board each vehicle on the link (riders / vehicles of the hour); absent in older results. */
+  per_trip?: number;
 }
 
 export interface LineLoad {
@@ -69,10 +71,30 @@ export interface LineLoad {
   left_behind: number;
   /** Every link of the busiest hour, both directions (for the crowding map; absent in older results). */
   links?: LinkLoad[];
+  /**
+   * Every link in every hour of the period, both directions: the riders on it (for a part hour, its share)
+   * and riders over places (at most 10), for the crowding benefit (#304). Absent in older results.
+   */
+  period_links?: [number, number][];
+  /** Links of a vehicle's circuit: both directions, or once round a loop (absent: older results). */
+  circuit_links?: number;
   /** Stops without any boardings (no estimate and no number of the planner's). */
   missing: string[];
   /** A train line's longest stop, where busy stops make it longer than the line's usual dwell. */
   dwell?: { station: string; dwell_s: number; usual_s: number };
+  /**
+   * Where the riders on each link come from: `demand`, the demand model's public transport assignment with
+   * transfers and crowding; absent, the gravity split within the line.
+   */
+  source?: "demand";
+}
+
+/** Load factors above this are kept as this (no places on a link with riders has no finite one). */
+export const MAX_LOAD_FACTOR = 10;
+
+/** Purpose: the links a vehicle runs over in a circuit: each direction's stops less one, or a loop's stops. */
+export function circuitLinks(sequences: readonly string[][], loop: boolean): number {
+  return sequences.reduce((a, seq) => a + Math.max(0, loop ? seq.length : seq.length - 1), 0);
 }
 
 /** Purpose: the share of a weekday's boardings in the hour starting at `hourS`. */
@@ -196,6 +218,7 @@ export function lineLoad(
   let busiest: HourLoad | null = null;
   let busiestLinks: LinkLoad[] = [];
   let leftBehind = 0;
+  const periodLinks: [number, number][] = [];
   for (let h = Math.floor(fromS / 3600) * 3600; h < toS; h += 3600) {
     const part = (Math.min(toS, h + 3600) - Math.max(fromS, h)) / 3600;
     const f = hourFlows(line, hourBoardings(line, h, shares, day));
@@ -209,7 +232,16 @@ export function lineLoad(
       const seq = line.sequences[d]!;
       l.forEach((riders, i) => {
         const occupancy = places > 0 ? riders / places : riders > 0 ? Infinity : 0;
-        hourLinks.push({ from: seq[i]!, to: seq[(i + 1) % seq.length]!, riders, places, occupancy });
+        const vehicles = line.perHour(h);
+        periodLinks.push([riders * part, Math.min(MAX_LOAD_FACTOR, occupancy)]);
+        hourLinks.push({
+          from: seq[i]!,
+          to: seq[(i + 1) % seq.length]!,
+          riders,
+          places,
+          occupancy,
+          per_trip: vehicles > 0 ? riders / vehicles : 0,
+        });
         if (!best || occupancy > best.occupancy)
           best = {
             hour_s: h,
@@ -239,5 +271,117 @@ export function lineLoad(
     left_behind: leftBehind,
     missing,
     links: busiestLinks,
+    period_links: periodLinks,
+    circuit_links: circuitLinks(line.sequences, line.loop),
+  };
+}
+
+/** A line's riders on board as the demand model assigned them (`demand/ridership.ts` `sections`). */
+export interface DemandLoads {
+  /** Each stopping pattern: its stop names, and its riders on each section over each period and the weekday. */
+  patterns: readonly { stops: string[]; load: Record<string, number[]> }[];
+  /** Hours of each period of the run (`am`, `md`, `pm`, `ev`, and `nt` for the rest of the day). */
+  hours: Record<string, number>;
+  /** Each period's window, s after midnight. */
+  windows: Record<string, [number, number]>;
+  /** Factor on the riders for a change of frequency since the run (`withFrequency`), 1 for none. */
+  factor: number;
+}
+
+/**
+ * Purpose: riders on each section of a line in the hour starting at `hourS`, from the demand model's
+ * assignment: the period's riders on the section over the period's hours (the hours outside the four periods
+ * share what the weekday has beyond them). Sections that two patterns share add up.
+ * Output: per section (from, to), the riders in the hour.
+ */
+export function demandHourLinks(
+  d: DemandLoads,
+  hourS: number,
+): { from: string; to: string; riders: number }[] {
+  const mid = hourS + 1800;
+  const period = Object.keys(d.windows).find((p) => mid >= d.windows[p]![0] && mid < d.windows[p]![1]);
+  const named = Object.keys(d.windows);
+  const out = new Map<string, { from: string; to: string; riders: number }>();
+  for (const p of d.patterns) {
+    for (let k = 0; k + 1 < p.stops.length; k++) {
+      let riders: number;
+      if (period) {
+        const h = d.hours[period] ?? 0;
+        riders = h > 0 ? (p.load[period]?.[k] ?? 0) / h : 0;
+      } else {
+        const rest = (p.load.day?.[k] ?? 0) - named.reduce((a, q) => a + (p.load[q]?.[k] ?? 0), 0);
+        const h = d.hours.nt ?? 0;
+        riders = h > 0 ? Math.max(0, rest) / h : 0;
+      }
+      const from = p.stops[k]!;
+      const to = p.stops[k + 1]!;
+      const key = `${from}\u0000${to}`;
+      const was = out.get(key);
+      if (was) was.riders += riders * d.factor;
+      else out.set(key, { from, to, riders: riders * d.factor });
+    }
+  }
+  return [...out.values()];
+}
+
+/**
+ * Purpose: the load of one line through a period from the demand model's assignment (transfers between lines
+ * and crowding included): the riders on every section in each hour, per vehicle and against the places of the
+ * vehicles that run in the hour now; the busiest point of each hour, and who is left behind.
+ * Inputs: the line (its places and vehicles per hour; `daily` its weekday boardings), the demand run's loads,
+ * the period (s after midnight).
+ */
+export function demandLineLoad(
+  line: Pick<LoadLine, "id" | "name" | "capacity" | "perHour"> &
+    Partial<Pick<LoadLine, "sequences" | "loop">>,
+  daily: number,
+  d: DemandLoads,
+  fromS: number,
+  toS: number,
+): LineLoad {
+  let busiest: HourLoad | null = null;
+  let busiestLinks: LinkLoad[] = [];
+  let leftBehind = 0;
+  const periodLinks: [number, number][] = [];
+  for (let h = Math.floor(fromS / 3600) * 3600; h < toS; h += 3600) {
+    const part = (Math.min(toS, h + 3600) - Math.max(fromS, h)) / 3600;
+    const vehicles = line.perHour(h);
+    const places = vehicles * line.capacity;
+    let best: HourLoad | null = null;
+    const hourLinks: LinkLoad[] = [];
+    for (const { from, to, riders } of demandHourLinks(d, h)) {
+      const occupancy = places > 0 ? riders / places : riders > 0 ? Infinity : 0;
+      periodLinks.push([riders * part, Math.min(MAX_LOAD_FACTOR, occupancy)]);
+      hourLinks.push({
+        from,
+        to,
+        riders,
+        places,
+        occupancy,
+        per_trip: vehicles > 0 ? riders / vehicles : 0,
+      });
+      if (!best || occupancy > best.occupancy)
+        best = { hour_s: h, from, to, riders, places, occupancy, left_behind: Math.max(0, riders - places) };
+    }
+    if (best) {
+      const b = best as HourLoad;
+      leftBehind += b.left_behind * part;
+      if (!busiest || b.occupancy > busiest.occupancy) {
+        busiest = b;
+        busiestLinks = hourLinks;
+      }
+    }
+  }
+  return {
+    id: line.id,
+    name: line.name,
+    daily,
+    busiest,
+    left_behind: leftBehind,
+    missing: [],
+    links: busiestLinks,
+    period_links: periodLinks,
+    ...(line.sequences ? { circuit_links: circuitLinks(line.sequences, line.loop ?? false) } : {}),
+    source: "demand",
   };
 }

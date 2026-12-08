@@ -142,6 +142,51 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    buses per vehicle (Sida 2006: Dhaka); every other mode is 0, which shows "no reference set" rather than an
    invented range. A result outside the range is a note, not an error. Linked trips come from the demand run's
    public transport trips, shared by boardings, and are labelled apart from boardings.
+   **Health from walking and fuel tax lost (issue #305).** The demand run now also returns the minutes its
+   public transport trips walk to, between and from the stops (`transit_walk_minutes`, from the transit skims'
+   walk time) and the part of them walked by the trips that would go by car without public transport
+   (`car_switch_walk_minutes`), shared between the lines like the rest. The trips that switch from car are the
+   riders times the car's share of the previous modes (or, without them, the run's `car_trips_saved`), and
+   their walking the riders' minutes times the same share (or the run's own count). The WHO HEAT method, as
+   TAG unit A4.1 section 3 uses it, turns them into deaths prevented a year: the trips are made by trips ÷
+   `appraisal.health.trips_per_walker` people (1.82: TAG's 90 % of trips part of a return journey), each
+   walking their share on the line's weekday equivalents a year; each one's risk of dying falls by
+   (1 − `appraisal.health.rr_walk`, 0.89 for 168 minutes a week, Kelly et al. 2014) × weekly minutes ÷ 168, at most
+   by 1 − `appraisal.health.rr_cap` (0.70, TAG A4.1 3.2.11); times `appraisal.health.mortality` (0.0033 a year per
+   walker: TAG A4.1 table 3.4's death rates of England weighted by table 3.1's walking trips, children and the
+   over-80s at 0), scaled by the country's adult mortality ÷ the United Kingdom's (World Bank SP.DYN.AMRT.MA and
+   FE averaged). The deaths are valued at `appraisal.health.vsl` (the OECD's EU value that the EU handbook and
+   HEAT use, US$ 3.6 million at 2005 prices, 5.4 million in 2023), transferred to the country like the accident
+   cost with `appraisal.transfer.accidents`. The health benefit moves with ridership and ramp-up like the
+   vehicle-km saved, is its own row in the benefits, the cash flow and the tornado chart, and is switched off by
+   `appraisal.health.count`. The product owner chose to count it by default (2026-12-08), as a standard TAG item
+   that was missing, so projects with a new demand run gain a benefit; runs made before this change give no
+   walking and the appraisal says so. **Fuel tax lost** is the car-km saved × `appraisal.fuel_tax.litres_per_km`
+   × `appraisal.fuel_tax.duty` (0 by default, since no open source covers every country). It is a transfer: it
+   does not enter the ENPV, and in the ratio to the net cost to government it is added to the costs, as TAG A1.3
+   counts indirect tax revenue in the public accounts.
+
+   **Who gains (issue #306).** The demand run also returns each zone's users' benefit of the weekday by the
+   zone where the trips are produced (the home for home-based trips): the logsum change of each
+   production–attraction pair, summed by production zone, so the zones add up to `user_benefit`. A zone's
+   income is the GDP per person of the planner's region that contains its centroid (GIS tab) over the country's
+   GDP per person in the project's currency (the benefit tables' World Bank figure). The product owner chose
+   planner regions as the only source (2026-12-08): no open gridded GDP per person is read, so zones outside
+   every region with a GDP per person keep no income and are shown apart. GDP per person stands in for
+   household income, which the model does not have. With the country's World Bank income shares by fifth, a
+   zone goes to the fifth whose mean income (share × 5 against the country's mean) is nearest its own on a log
+   scale, so the bands are national as in TAG unit A4.2; without them, the zones with an income are cut into
+   fifths of the project area's people, poorest first. Each band shows its share of the people and of the
+   benefit, their ratio, and TAG A4.2 table 5's grade (within 5 percentage points: moderate; above: large;
+   below: slight; adverse for a loss); the headline is the share of the users' benefit produced in the two
+   lowest bands. **Equity weights** (`appraisal.equity.count`, off by default) follow the Green Book (2026):
+   a band's weight is (1 ÷ its GDP per person against the country's) ^ `appraisal.equity.elasticity` (1.25, the
+   Green Book discount rate review's μ; 1 and 1.5 as low and high), zones without an income keep 1, and the
+   weighted ENPV is the ENPV plus the present value of the users' benefit × (weighted ÷ unweighted − 1). It is
+   shown beside the unweighted ENPV, never in its place, and stays out of the Monte Carlo run and the tornado
+   chart. With a finished access-to-opportunities result from the GIS tab (issue #287), the card also shows each
+   band's residents' average jobs, schools and hospitals reachable within 45 minutes, before and after, and the
+   residents who reach more jobs; the access zones are banded by the same rule.
 3. **Results.** ENPV, ERR and BCR at the social discount rate, with the conversion factor on costs; FNPV and
    FIRR from fares and the operator's costs at the financial rate. Rates of return by bisection; none when the
    value does not change sign. Per line, per mode (with the shared items no line runs on yet) and in total, each on
@@ -173,6 +218,56 @@ World Bank income group instead of the EU guide's 5 % or 3 % (2026-11-16).
    of time together, up or down (`appraisal.test.growth_ridership`, `appraisal.test.growth_vot`, 0.5 percentage
    points a year each). The value of time figure follows the TAG uncertainty toolkit; the ridership figure is
    an estimate and is marked so in the library.
+   **Confidence labels and relatable units (issue #314).** Each headline result (ENPV, BCR) and each benefit and
+   cost row gets a label, high, medium or low, from the tornado's one-at-a-time swings: the share of the
+   result's swing that comes from inputs nobody checked. An input counts as checked when the planner entered
+   its value or its library entry is `check: read` or `secondary`; an input standing for a whole table (cost
+   tables, the demand run, the benefit tables) counts as that table's checked share, which
+   `tools/appraisal/export_defaults.py` works out from the library. Below `appraisal.confidence.high_below`
+   (0.3) unchecked the label is high, from `appraisal.confidence.low_from` (0.6) it is low. No guide sets these
+   thresholds; they are marked as estimates. The line under each label names the three inputs that weigh most
+   and links to where their values are. Next to the totals, the results show construction cost per km against
+   the cost library's low to high range for the same works (from the Transit Costs Project), the economic cost
+   per trip, the benefit per resident of the project area a year (the present value turned into an equal
+   yearly amount over the operating years) and the tonnes CO2e saved a year. The issue also asked for a size
+   below which GDP growth is off by default (ITF round table 140); the product owner decided on 2026-12-08 to
+   keep it on for every project, so there is no size rule. A back-check of the construction cost against three
+   finished UK schemes is in [R3](../research/r3-appraisal-back-check.md).
+   **Where the benefits land (issue #315).** The demand run's users' benefit by home zone (#306) is mapped in
+   the GIS tab, per zone and per resident, with the gain in jobs, schools and hospitals reachable within 45
+   minutes from the access result (#287), and the zone's income band as an optional outline. A weekday is
+   turned into a year with the lines' days a year, weighted by each line's share of the benefit. Low and high
+   scale every zone by the users' benefit's 10th and 90th percentile over its 50th in the appraisal's draws,
+   which the rows now keep (`AppraisalRow.user`). A zone's own share is not drawn, because the run gives one
+   split. The appraisal hands this to the workspace when it runs, so the map follows the demand run and the
+   draws the appraisal used. Zones are matched by id to the zones as drawn now; zones no longer drawn are left
+   out. Classes are fifths of the zones with a gain, with losses and no change shown apart.
+   **Crowding and reliability against a base scenario (issue #304).** Both need a comparison with the same lines
+   in another design, since "no public transport" has no crowding or lateness. The product owner chose on
+   2026-12-08 to compare with a saved scenario picked in the appraisal settings (`AppraisalDoc.base`), and to
+   have the simulation report the spread of lateness. The rail capacity run now gives each line the mean and
+   standard deviation of lateness over the calls of its stability runs (arrival delay, early counted as on time,
+   TAG A1.3 6.5.6) and the planned time of a trip; the street run gives the same from its stop departures. Each
+   finished system test with passenger loads keeps a summary by network (`test-archive`, keyed by the hash of
+   the railway and the street lines, at most 21 networks): per line, its boardings in the tested period (the
+   weekday's at each hour's share), the standard deviation of lateness, and for every link and hour the riders'
+   hours on board (riders × the trip's time over its links) with riders over places. The appraisal finds this
+   design's and the base scenario's summaries, which must cover the same period, and compares lines with the
+   same id. Crowding uses the demand model's weight of a minute on board by load factor
+   (`demand.transit.crowding.*`, Wardman and Whelan), as the product owner chose on 2026-12-08, so the
+   assignment and the appraisal agree: the extra hours a rider feels is the sum of rider-hours × (weight − 1)
+   over the boardings. TAG A5.3 (table 5) takes its crowding values from PDFH, which is not public; its 3.2.3
+   allows a judged scale. Reliability values the change in the standard deviation of lateness at
+   `appraisal.reliability.ratio` (1.4, TAG A1.3 6.5.3) × `appraisal.reliability.lateness_factor` (2.5 for rail
+   modes, 6.5.3; 2.4 for other public transport, 6.5.5) × the demand run's value of time. Both use the rule of a
+   half (TAG A5.3 3.2.4): the change per rider × the mean of the two designs' boardings. A weekday's benefit is
+   for the tested period only, turned into a year with the line's days and grown and ramped like the users'
+   benefit. Each is its own row in the present values, the cash flow and the chart, has its own switch
+   (`appraisal.crowding.count`, `appraisal.reliability.count`, counted by default) and, when there is a
+   comparison, tornado bars for its values. Without a base scenario, a test of both designs, the same period,
+   a common line or a value of time, the rows say which and stay empty, so existing projects keep their
+   results. TAG also values the mean lateness (6.5.4); the issue asked for the spread only, so the mean is
+   reported by the simulation but not valued.
 5. **Uncertainty.** Low, medium and high are the 10th, 50th and 90th percentile of 200 seeded draws: construction
    and operating cost from the cost tables' range, ridership from the benefit tables' range (the same draw as the
    fare revenue model, so fares and benefits move together), GDP growth, asset lives, value-of-time growth and

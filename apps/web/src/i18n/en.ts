@@ -3,6 +3,7 @@ import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
 import { liveEn } from "./live/en";
 import { depotsEn } from "./depots/en";
+import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
 import { tablesEn } from "./tables/en";
 import { economicsEn } from "./economics/en";
@@ -283,6 +284,7 @@ export const en = {
   "drawing.railway": "railway",
   "drawing.street-setups": "street setups",
   "drawing.junction-setups": "junction setups",
+  "drawing.signal-corridors": "signal corridors",
   "drawing.rail-timetable": "rail timetable",
   "drawing.preferences": "project preferences",
   "drawing.costs": "cost settings",
@@ -394,6 +396,7 @@ export const en = {
   "prefs.demandStep.calibration": "Calibration",
   "prefs.demandAll": "All steps",
   "prefs.paramsTitle": "All parameters",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Every value of the assumption library. Set your own for all modes or for one mode; a value for one mode wins over the one for all modes. The library's value stays beside each.",
   "prefs.paramsElsewhere":
@@ -585,6 +588,7 @@ export const en = {
   ...editorsEn,
   ...cargoBikeEn,
   ...depotsEn,
+  ...lineDesignEn,
   ...geodataEn,
   ...tablesEn,
   ...economicsEn,

@@ -17,7 +17,9 @@ export type ResultKind =
   | "cost-quantities"
   | "scenario-measures"
   | "capacity-test"
-  | "kept-answers";
+  | "kept-answers"
+  /** Summaries of the system test by network, for crowding and reliability against a base scenario (#304). */
+  | "test-archive";
 
 /** Format of a saved result's JSON; a newer app reads older ones, a result in an unknown one is worked out again. */
 const VERSION = 1;

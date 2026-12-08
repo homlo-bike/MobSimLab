@@ -6,6 +6,7 @@ import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
 import { liveBn } from "./live/bn";
 import { depotsBn } from "./depots/bn";
+import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
 import { tablesBn } from "./tables/bn";
 import { economicsBn } from "./economics/bn";
@@ -286,6 +287,7 @@ export const bn: Messages = {
   "drawing.railway": "রেলপথ",
   "drawing.street-setups": "রাস্তার বিন্যাস",
   "drawing.junction-setups": "মোড়ের সেটিং",
+  "drawing.signal-corridors": "সিগন্যাল করিডর",
   "drawing.rail-timetable": "রেলের সময়সূচি",
   "drawing.preferences": "প্রকল্পের পছন্দ",
   "drawing.costs": "খরচের সেটিংস",
@@ -397,6 +399,7 @@ export const bn: Messages = {
   "prefs.demandStep.calibration": "ক্রমাঙ্কন",
   "prefs.demandAll": "সব ধাপ",
   "prefs.paramsTitle": "সব প্যারামিটার",
+  "prefs.importTitle": "আমদানি",
   "prefs.paramsIntro":
     "অনুমান লাইব্রেরির প্রতিটি মান। সব মাধ্যম বা একটি মাধ্যমের জন্য নিজের মান দিন; একটি মাধ্যমের মান সব মাধ্যমের মানের চেয়ে অগ্রাধিকার পায়। লাইব্রেরির মান পাশে থাকে।",
   "prefs.paramsElsewhere":
@@ -586,6 +589,7 @@ export const bn: Messages = {
   ...editorsBn,
   ...cargoBikeBn,
   ...depotsBn,
+  ...lineDesignBn,
   ...geodataBn,
   ...tablesBn,
   ...economicsBn,

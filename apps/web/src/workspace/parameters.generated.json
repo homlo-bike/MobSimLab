@@ -3631,6 +3631,62 @@
    }
   },
   {
+   "id": "demand.transit.crowding.start_load_factor",
+   "label": "Public transport assignment: load factor at which crowding starts to weigh on the ride",
+   "group": "Demand",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.3,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.full_multiplier",
+   "label": "Public transport assignment: weight of a minute on board when every place is taken",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.4,
+     1.6,
+     2.0
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.max_multiplier",
+   "label": "Public transport assignment: highest weight of a minute on board in an overfull vehicle",
+   "group": "Demand",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "demand.transit.crowding.rounds",
+   "label": "Public transport assignment: rounds of assignment with crowding (0 for none)",
+   "group": "Demand",
+   "unit": "iterations",
+   "kind": "number",
+   "values": {
+    "*": [
+     3,
+     5,
+     10
+    ]
+   }
+  },
+  {
    "id": "demand.cycle.factor.track",
    "label": "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street",
    "group": "Demand",
@@ -3963,6 +4019,48 @@
      200,
      600,
      1000
+    ]
+   }
+  },
+  {
+   "id": "journey.park_ride.max_m",
+   "label": "Journey planner: longest drive along the streets to a park and ride station",
+   "group": "Demand",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     5000,
+     8000,
+     15000
+    ]
+   }
+  },
+  {
+   "id": "journey.park_ride.car_speed_kmh",
+   "label": "Journey planner: average driving speed to a park and ride station, junctions included",
+   "group": "Demand",
+   "unit": "km/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     20,
+     30,
+     45
+    ]
+   }
+  },
+  {
+   "id": "journey.park_ride.parking_min",
+   "label": "Journey planner: minutes to park the car and walk to the platform at a park and ride station",
+   "group": "Demand",
+   "unit": "min",
+   "kind": "number",
+   "values": {
+    "*": [
+     2,
+     5,
+     10
     ]
    }
   },
@@ -5551,6 +5649,20 @@
    }
   },
   {
+   "id": "street.stop_loading_areas",
+   "label": "Loading areas of a bus stop where the planner gave none (buses that can board at the same time)",
+   "group": "Depots and streets",
+   "unit": "count",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1,
+     3
+    ]
+   }
+  },
+  {
    "id": "street.junction_wait_signals_s",
    "label": "Expected wait of a bus at traffic lights, per junction passed",
    "group": "Depots and streets",
@@ -5921,6 +6033,244 @@
      0.05,
      0.1,
      0.2
+    ]
+   }
+  },
+  {
+   "id": "road.junction_saturation_pcphpl",
+   "label": "Junction report: cars a lane lets through an hour of green",
+   "group": "Depots and streets",
+   "unit": "cars/h/lane",
+   "kind": "number",
+   "values": {
+    "*": [
+     1700,
+     1900,
+     2000
+    ]
+   }
+  },
+  {
+   "id": "road.junction_left_turn_factor",
+   "label": "Junction report: share of the saturation flow left by a lane turning left",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.9,
+     0.95,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "road.junction_right_turn_factor",
+   "label": "Junction report: share of the saturation flow left by a lane turning right",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.75,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  {
+   "id": "road.junction_lost_time_s",
+   "label": "Junction report: green time lost each time a light turns green",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.0,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "road.junction_bus_pce",
+   "label": "Junction report: cars one bus or tram counts as",
+   "group": "Depots and streets",
+   "unit": "factor",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     2.0,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "road.junction_allway_headway_s",
+   "label": "Junction report: time between two cars leaving an all-way stop from one lane",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3.5,
+     4.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_detect_m",
+   "label": "Signal priority: distance before the light at which a bus or tram calls",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     50,
+     100,
+     150
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_max_extension_s",
+   "label": "Signal priority: longest green extension for one green",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_min_green_s",
+   "label": "Signal priority: shortest green left to the other movements when a red is cut short",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_insert_green_s",
+   "label": "Signal priority: green of an inserted phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     6,
+     8,
+     12
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_yellow_s",
+   "label": "Signal priority: yellow before and after an inserted phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     3,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "id": "road.tsp_late_min",
+   "label": "Signal priority: minutes late from which a vehicle counts as late",
+   "group": "Depots and streets",
+   "unit": "min",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "id": "road.signal_cycle_min_s",
+   "label": "Corridor signal plan: shortest cycle",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     30,
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "id": "road.signal_cycle_max_s",
+   "label": "Corridor signal plan: longest cycle",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     90,
+     120,
+     150
+    ]
+   }
+  },
+  {
+   "id": "road.signal_min_green_s",
+   "label": "Corridor signal plan: shortest green of a phase",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     5,
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "id": "road.signal_intergreen_s",
+   "label": "Corridor signal plan: yellow and all-red between two phases",
+   "group": "Depots and streets",
+   "unit": "s",
+   "kind": "number",
+   "values": {
+    "*": [
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  {
+   "id": "road.green_wave_speed_kmh",
+   "label": "Corridor signal plan: speed of the green wave for cars",
+   "group": "Depots and streets",
+   "unit": "km/h",
+   "kind": "number",
+   "values": {
+    "*": [
+     35,
+     45,
+     50
     ]
    }
   },
@@ -10466,6 +10816,265 @@
      950,
      950,
      950
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.count",
+   "label": "Health benefit of walking to public transport: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.rr_walk",
+   "label": "Relative risk of dying from any cause for 168 minutes of walking a week (HEAT)",
+   "group": "Appraisal",
+   "unit": "relative risk",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.83,
+     0.89,
+     0.96
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.rr_cap",
+   "label": "Lowest relative risk walking can bring (cap on the health benefit)",
+   "group": "Appraisal",
+   "unit": "relative risk",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.mortality",
+   "label": "Deaths a year per walker before the scheme (all causes, all ages, children and the over-80s counted as 0)",
+   "group": "Appraisal",
+   "unit": "deaths per person a year",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.0025,
+     0.0033,
+     0.0045
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.trips_per_walker",
+   "label": "Trips a day per walker (two for a return journey)",
+   "group": "Appraisal",
+   "unit": "trips a day",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     1.82,
+     2
+    ]
+   }
+  },
+  {
+   "id": "appraisal.health.vsl",
+   "label": "Value of a statistical life in the EU, for the health benefit",
+   "group": "Appraisal",
+   "unit": "US$ (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     2700000,
+     5400000,
+     8100000
+    ]
+   }
+  },
+  {
+   "id": "appraisal.fuel_tax.duty",
+   "label": "Fuel duty per litre the government loses when car trips switch (0: not counted)",
+   "group": "Appraisal",
+   "unit": "US$ per litre (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.fuel_tax.litres_per_km",
+   "label": "Fuel a car burns per km, for the fuel tax lost",
+   "group": "Appraisal",
+   "unit": "litres per car-km",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.05,
+     0.07,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.crowding.count",
+   "label": "Crowding benefit against the base scenario: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.count",
+   "label": "Reliability benefit against the base scenario: 1 counted, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.ratio",
+   "label": "Reliability ratio: value of the standard deviation of lateness over the value of average lateness",
+   "group": "Appraisal",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.0,
+     1.4,
+     1.8
+    ]
+   }
+  },
+  {
+   "id": "appraisal.reliability.lateness_factor",
+   "label": "Value of a minute of average lateness, in minutes of in-vehicle time",
+   "group": "Appraisal",
+   "unit": "×",
+   "kind": "number",
+   "values": {
+    "*": [
+     2.0,
+     2.4,
+     2.5
+    ],
+    "tram": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "light_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "metro": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "commuter_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "regional_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "long_distance_rail": [
+     2.0,
+     2.5,
+     3.0
+    ],
+    "high_speed_rail": [
+     2.0,
+     2.5,
+     3.0
+    ]
+   }
+  },
+  {
+   "id": "appraisal.equity.count",
+   "label": "Equity weights on the users' benefit: 1 shown beside the unweighted results, 0 left out",
+   "group": "Appraisal",
+   "unit": "category",
+   "kind": "number",
+   "values": {
+    "*": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "appraisal.equity.elasticity",
+   "label": "Elasticity of marginal utility of income in the equity weights",
+   "group": "Appraisal",
+   "unit": "ratio",
+   "kind": "number",
+   "values": {
+    "*": [
+     1,
+     1.25,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "appraisal.confidence.high_below",
+   "label": "Confidence label: high when less than this share of a result rests on unchecked values",
+   "group": "Appraisal",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.2,
+     0.3,
+     0.4
+    ]
+   }
+  },
+  {
+   "id": "appraisal.confidence.low_from",
+   "label": "Confidence label: low when at least this share of a result rests on unchecked values",
+   "group": "Appraisal",
+   "unit": "share",
+   "kind": "number",
+   "values": {
+    "*": [
+     0.5,
+     0.6,
+     0.7
     ]
    }
   },

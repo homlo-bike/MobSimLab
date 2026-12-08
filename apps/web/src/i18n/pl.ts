@@ -6,6 +6,7 @@ import { cargoBikePl } from "./cargo-bike/pl";
 import { commentsPl } from "./comments/pl";
 import { livePl } from "./live/pl";
 import { depotsPl } from "./depots/pl";
+import { lineDesignPl } from "./line-design/pl";
 import { geodataPl } from "./geodata/pl";
 import { tablesPl } from "./tables/pl";
 import { economicsPl } from "./economics/pl";
@@ -288,6 +289,7 @@ export const pl: Messages = {
   "drawing.railway": "kolej",
   "drawing.street-setups": "konfigurację ulic",
   "drawing.junction-setups": "ustawienia skrzyżowań",
+  "drawing.signal-corridors": "korytarze sygnalizacji",
   "drawing.rail-timetable": "rozkład kolejowy",
   "drawing.preferences": "preferencje projektu",
   "drawing.costs": "ustawienia kosztów",
@@ -399,6 +401,7 @@ export const pl: Messages = {
   "prefs.demandStep.calibration": "Kalibracja",
   "prefs.demandAll": "Wszystkie kroki",
   "prefs.paramsTitle": "Wszystkie parametry",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Każda wartość z biblioteki założeń. Ustaw własną dla wszystkich środków transportu lub dla jednego; wartość dla jednego ma pierwszeństwo przed wartością dla wszystkich. Wartość biblioteki widać obok.",
   "prefs.paramsElsewhere":
@@ -593,6 +596,7 @@ export const pl: Messages = {
   ...editorsPl,
   ...cargoBikePl,
   ...depotsPl,
+  ...lineDesignPl,
   ...geodataPl,
   ...tablesPl,
   ...economicsPl,

@@ -440,6 +440,15 @@
   retrieved: 2026-10-27
   checked_via: none
 
+- id: hcm7-junctions
+  title: Highway Capacity Manual, 7th edition, signalised and unsignalised intersections and roundabouts (chapters 19 to 22)
+  publisher: Transportation Research Board
+  url: https://www.trb.org/Main/Blurbs/182013.aspx
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: rast06
   title: FGSV Richtlinien für die Anlage von Stadtstraßen (RASt 06), lane widths
   publisher: Forschungsgesellschaft für Straßen- und Verkehrswesen (FGSV)
@@ -1047,6 +1056,15 @@
   retrieved: 2026-11-16
   checked_via: none
 
+- id: tcrp-118
+  title: TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority
+  publisher: Transportation Research Board
+  url: https://www.trb.org/Publications/Blurbs/160002.aspx
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+
 - id: tcrp-94
   title: "TCRP Report 94: Fare Policies, Structures and Technologies: Update (Transportation Research Board, 2003)"
   publisher: Transportation Research Board
@@ -1117,6 +1135,24 @@
   licence: © Elsevier; numbers cited as facts
   access: paywalled
   retrieved: 2026-11-16
+  checked_via: none
+
+- id: wardman-whelan-2011
+  title: "Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time"
+  publisher: Taylor & Francis
+  url: https://doi.org/10.1080/01441647.2010.519127
+  licence: © Taylor & Francis; numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
+- id: spiess-florian-1989
+  title: "Spiess, H. and Florian, M.: Optimal strategies: a new assignment model for transit networks, Transportation Research B 23(2), 83–102 (1989)"
+  publisher: Elsevier
+  url: https://doi.org/10.1016/0191-2615(89)90034-9
+  licence: © Elsevier; method cited
+  access: paywalled
+  retrieved: 2026-12-08
   checked_via: none
 
 - id: tag-m2
@@ -1316,6 +1352,24 @@
   retrieved: 2026-11-30
   checked_via: direct
 
+- id: uk-green-book-2026
+  title: "The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)"
+  publisher: HM Treasury
+  url: https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: uk-tag-a4-2-2024
+  title: "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
 - id: uk-tag-a1-1-2025
   title: "TAG unit A1.1 Cost-Benefit Analysis (May 2025): section 2.3, appraisal period ending 60 years after scheme opening"
   publisher: Department for Transport
@@ -1480,3 +1534,67 @@
   access: free
   retrieved: 2026-12-01
   checked_via: direct
+
+- id: uk-tag-a1-3-2026
+  title: "TAG unit A1.3 User and Provider Impacts (May 2026): section 6.5, public transport reliability; 6.5.2, reliability ratio as value of standard deviation of lateness over value of average lateness; 6.5.3, average lateness 2.5 times in-vehicle time and a ratio of 1.4 for all public transport; 6.5.5, lateness factor 2.4 for public transport other than rail; 6.5.6, early arrivals as on time"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a1-3-user-and-provider-impacts
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: uk-tag-a5-3-2025
+  title: "TAG unit A5.3 Rail Appraisal (November 2025): 3.2.2, PDFH values are the rail industry's and not endorsed; 3.2.3, crowding relief reported as journey quality, a sliding scale with sensitivity tests where evidence is limited; 3.2.4, rule of a half; table 5, value of crowding from PDFH v6.0 section B6 (not public)"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/webtag-tag-unit-a5-3-rail-appraisal-may-2018
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: uk-tag-a4-1-2022
+  title: "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70"
+  publisher: Department for Transport
+  url: https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal
+  licence: Open Government Licence v3.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: who-heat-2024
+  title: "WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132"
+  publisher: World Health Organization
+  url: https://www.who.int/europe/publications/i/item/9789289058377
+  licence: "CC BY-NC-SA 3.0 IGO"
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none
+  note: "The methods PDF (iris.who.int) and the Kelly et al. paper were not reachable from the build environment; the walking relative risk 0.89 per 168 minutes a week (95 % CI 0.83–0.96) is as widely quoted, unverified."
+
+- id: worldbank-adult-mortality
+  title: "World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)"
+  publisher: World Bank; United Nations Population Division
+  url: https://data.worldbank.org/indicator/SP.DYN.AMRT.MA
+  licence: CC BY 4.0
+  access: free
+  retrieved: 2026-12-08
+  checked_via: direct
+
+- id: webster-1958
+  title: "Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London"
+  publisher: Road Research Laboratory
+  url: https://trid.trb.org/view/113579
+  licence: numbers cited as facts
+  access: paywalled
+  retrieved: 2026-12-08
+  checked_via: none
+
+- id: nchrp-812
+  title: "NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)"
+  publisher: Transportation Research Board
+  url: https://doi.org/10.17226/22097
+  licence: © National Academy of Sciences; numbers cited as facts
+  access: free
+  retrieved: 2026-12-08
+  checked_via: none

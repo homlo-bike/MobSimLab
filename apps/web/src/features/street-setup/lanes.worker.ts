@@ -2,7 +2,7 @@
 /**
  * Lane and junction shapes (ADR-0047) in a Web Worker, so building them never holds up the map. The page
  * sends each street tile once (`tile`) and asks for the shapes of the tiles on screen with the setups
- * applied (`build`); the answer carries the same `id`.
+ * applied (`build`), or for a street line's swept paths on them (`swept`, #292); the answer carries the same `id`.
  */
 import init, { StreetGeometry } from "../../wasm/street-geometry/street_geometry_wasm.js";
 import type { LaneWorkerReply, LaneWorkerRequest } from "./lanes";
@@ -26,7 +26,10 @@ self.onmessage = async (e: MessageEvent<LaneWorkerRequest>) => {
         const xml = tiles.get(key);
         if (xml) g.add_osm(xml);
       }
-      reply({ id: req.id, json: g.ready() ? g.build(JSON.stringify(req.setups), req.side) : null });
+      if (!g.ready()) reply({ id: req.id, json: null });
+      else if (req.kind === "swept")
+        reply({ id: req.id, json: g.swept_paths(JSON.stringify(req.setups), req.side, req.input) });
+      else reply({ id: req.id, json: g.build(JSON.stringify(req.setups), req.side) });
     } finally {
       g.free();
     }

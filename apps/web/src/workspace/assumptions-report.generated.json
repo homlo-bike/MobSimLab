@@ -349,6 +349,12 @@
    "url": "https://www.trb.org/Main/Blurbs/182013.aspx",
    "access": "paywalled"
   },
+  "hcm7-junctions": {
+   "title": "Highway Capacity Manual, 7th edition, signalised and unsignalised intersections and roundabouts (chapters 19 to 22)",
+   "publisher": "Transportation Research Board",
+   "url": "https://www.trb.org/Main/Blurbs/182013.aspx",
+   "access": "paywalled"
+  },
   "idfm-cable-c1-cost": {
    "title": "Île-de-France Mobilités, Câble C1, combien coûtera ce projet ? (€138 M including the cabins)",
    "publisher": "Île-de-France Mobilités",
@@ -527,6 +533,12 @@
    "title": "NCHRP Report 716: Travel Demand Forecasting: Parameters and Techniques (2012): trip rates, friction factors, mode choice coefficients, time-of-day factors",
    "publisher": "Transportation Research Board",
    "url": "https://nap.nationalacademies.org/catalog/14665/travel-demand-forecasting-parameters-and-techniques",
+   "access": "free"
+  },
+  "nchrp-812": {
+   "title": "NCHRP Report 812: Signal Timing Manual, Second Edition (Transportation Research Board, 2015)",
+   "publisher": "Transportation Research Board",
+   "url": "https://doi.org/10.17226/22097",
    "access": "free"
   },
   "nhts-2017": {
@@ -715,6 +727,12 @@
    "url": "https://www.sida.se/",
    "access": "free"
   },
+  "spiess-florian-1989": {
+   "title": "Spiess, H. and Florian, M.: Optimal strategies: a new assignment model for transit networks, Transportation Research B 23(2), 83–102 (1989)",
+   "publisher": "Elsevier",
+   "url": "https://doi.org/10.1016/0191-2615(89)90034-9",
+   "access": "paywalled"
+  },
   "stvo": {
    "title": "Straßenverkehrs-Ordnung (StVO), Germany",
    "publisher": "Bundesministerium der Justiz / Bundesamt für Justiz",
@@ -761,6 +779,12 @@
    "title": "TCRP Report 165, Transit Capacity and Quality of Service Manual, 3rd edition (2013)",
    "publisher": "Transportation Research Board / National Academies Press",
    "url": "https://nap.nationalacademies.org/catalog/24766",
+   "access": "free"
+  },
+  "tcrp-118": {
+   "title": "TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority",
+   "publisher": "Transportation Research Board",
+   "url": "https://www.trb.org/Publications/Blurbs/160002.aspx",
    "access": "free"
   },
   "tcrp-238": {
@@ -883,6 +907,12 @@
    "url": "https://www.gov.uk/government/publications/dft-value-for-money-framework",
    "access": "free"
   },
+  "uk-green-book-2026": {
+   "title": "The Green Book (2026), HM Treasury: distributional analysis, distributional weighting: welfare weight of a group = (median equivalised income of the national population ÷ that of the group) ^ 1.25, weighted estimates shown alongside unweighted ones; Green Book Discount Rate Review: Technical Annexes, 8.5.28–8.5.29 (μ = 1.25, the UK empirical synthesis favours about 1.5, expert recommendations centre closer to 1)",
+   "publisher": "HM Treasury",
+   "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+   "access": "free"
+  },
   "uk-green-book-discount-review-2026": {
    "title": "Green Book Discount Rate Review: HM Treasury response (updated 28 October 2026): 3.00 % for years 1 to 30, 2.50 % for years 31 to 75, 2.25 % for years 76 to 125",
    "publisher": "HM Treasury",
@@ -899,6 +929,30 @@
    "title": "TAG unit A1.2 Scheme Costs (May 2025): table 6, stages of scheme development; table 7, recommended optimism bias uplifts (rail 56 %, 33 %, 30 %; roads 46 %, 23 %, 20 %); section 3.2, uplifts for the economic case only",
    "publisher": "Department for Transport",
    "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a1-2-scheme-costs",
+   "access": "free"
+  },
+  "uk-tag-a1-3-2026": {
+   "title": "TAG unit A1.3 User and Provider Impacts (May 2026): section 6.5, public transport reliability; 6.5.2, reliability ratio as value of standard deviation of lateness over value of average lateness; 6.5.3, average lateness 2.5 times in-vehicle time and a ratio of 1.4 for all public transport; 6.5.5, lateness factor 2.4 for public transport other than rail; 6.5.6, early arrivals as on time",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a1-3-user-and-provider-impacts",
+   "access": "free"
+  },
+  "uk-tag-a4-1-2022": {
+   "title": "TAG unit A4.1 Social Impact Appraisal (November 2022): section 3.2, physical activity impacts; table 3.1, age and gender split of walking trips; table 3.4, background mortality rates by age and gender (GBD 2015, England); 3.2.7, 90 % of trips part of a return journey; 3.2.11, relative risks from Kelly et al. (2014), walking capped at RR 0.70",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a4-1-social-impact-appraisal",
+   "access": "free"
+  },
+  "uk-tag-a4-2-2024": {
+   "title": "TAG unit A4.2 Distributional Impact Appraisal (May 2024): table 5, grading of distributional impacts by a group's share of the impact against its share of the population; 3.4.9, 5 % as a guide to a significant difference; analysis by income quintile",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/tag-unit-a4-2-distributional-impact-appraisal",
+   "access": "free"
+  },
+  "uk-tag-a5-3-2025": {
+   "title": "TAG unit A5.3 Rail Appraisal (November 2025): 3.2.2, PDFH values are the rail industry's and not endorsed; 3.2.3, crowding relief reported as journey quality, a sliding scale with sensitivity tests where evidence is limited; 3.2.4, rule of a half; table 5, value of crowding from PDFH v6.0 section B6 (not public)",
+   "publisher": "Department for Transport",
+   "url": "https://www.gov.uk/government/publications/webtag-tag-unit-a5-3-rail-appraisal-may-2018",
    "access": "free"
   },
   "uk-tag-discount-change-2026": {
@@ -979,6 +1033,18 @@
    "url": "https://doi.org/10.1016/j.tranpol.2004.05.001",
    "access": "paywalled"
   },
+  "wardman-whelan-2011": {
+   "title": "Wardman, M. and Whelan, G.: Twenty years of rail crowding valuation studies, Transport Reviews 31(3), 379–398 (2011): crowding multipliers of in-vehicle time",
+   "publisher": "Taylor & Francis",
+   "url": "https://doi.org/10.1080/01441647.2010.519127",
+   "access": "paywalled"
+  },
+  "webster-1958": {
+   "title": "Webster, F. V. (1958): Traffic Signal Settings. Road Research Technical Paper No. 39, HMSO, London",
+   "publisher": "Road Research Laboratory",
+   "url": "https://trid.trb.org/view/113579",
+   "access": "paywalled"
+  },
   "weta-kvichak-contract": {
    "title": "WETA awards US$32M contract for two new 400-passenger vessels",
    "publisher": "Mass Transit",
@@ -991,10 +1057,22 @@
    "url": "https://www.who.int/publications/i/item/9789241564182",
    "access": "free"
   },
+  "who-heat-2024": {
+   "title": "WHO Regional Office for Europe: Health economic assessment tool (HEAT) for walking and for cycling. Methods and user guide on physical activity, air pollution, road fatalities and carbon impact assessments: 2024 update; Kelly et al. (2014), Systematic review and meta-analysis of reduction in all-cause mortality from walking and cycling, IJBNPA 11:132",
+   "publisher": "World Health Organization",
+   "url": "https://www.who.int/europe/publications/i/item/9789289058377",
+   "access": "free"
+  },
   "who-noise-2018": {
    "title": "WHO Regional Office for Europe, Environmental Noise Guidelines for the European Region (2018)",
    "publisher": "World Health Organization",
    "url": "https://www.who.int/europe/publications/i/item/9789289053563",
+   "access": "free"
+  },
+  "worldbank-adult-mortality": {
+   "title": "World Bank World Development Indicators API: SP.DYN.AMRT.MA and SP.DYN.AMRT.FE (adult mortality rate, probability of dying between 15 and 60 per 1,000 adults) for the country and the United Kingdom (GBR)",
+   "publisher": "World Bank; United Nations Population Division",
+   "url": "https://data.worldbank.org/indicator/SP.DYN.AMRT.MA",
    "access": "free"
   },
   "worldbank-benefit-wdi": {
@@ -1296,7 +1374,8 @@
   "analysis.cycle_speed_kmh": {
    "used_by": [
     "15-minute city destination counts",
-    "agent tools"
+    "agent tools",
+    "journey planner bike and ride"
    ],
    "entries": [
     {
@@ -4559,6 +4638,318 @@
    "modes": {
     "*": 0,
     "bus": 1
+   }
+  },
+  "appraisal.health.count": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "who-heat-2024"
+     ],
+     "rationale": "Riders who used to drive walk to and from their stops; regular walking lowers the risk of dying early. TAG unit A4.1 (section 3) and the WHO HEAT method count this as a benefit of transport schemes. Your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.rr_walk": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "unverified",
+     "sources": [
+      "who-heat-2024",
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "HEAT takes the walking result of the meta-analysis by Kelly et al. (2014): 168 minutes of walking a week lower the risk of dying from any cause by 11 % (relative risk 0.89, 95 % confidence interval 0.83 to 0.96), and the reduction grows in proportion to the minutes. TAG A4.1 (3.2.11) uses the same study. The figures are as widely quoted; the paper was not reachable to read."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.rr_cap": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "TAG A4.1 (3.2.11) caps the benefit of walking at a relative risk of 0.70, following HEAT, so that a long walk does not count beyond what the evidence supports. Applied to the average walker."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.mortality": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "worldbank-adult-mortality"
+     ],
+     "rationale": "TAG A4.1 table 3.4 gives England's death rates by age and gender (GBD 2015) and table 3.1 who makes walking trips. Weighting the rates of ages 20 to 80 by those trips, and counting the trips of people under 20 and over 80 as no benefit (HEAT counts walking for adults 20 to 74), gives 0.0033 deaths a year per walker. The appraisal scales it by the country's adult mortality (World Bank, probability of dying between 15 and 60) against the United Kingdom's. Low and high: a younger or older population of riders."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.trips_per_walker": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a4-1-2022"
+     ],
+     "rationale": "TAG A4.1 (3.2.7) assumes 90 % of walking trips are part of a return journey, so 100 trips are made by 45 + 10 = 55 people, 1.82 trips each. Fewer trips per person spread the same walking over more people, each further from the cap."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.health.vsl": {
+   "used_by": [
+    "appraisal: health benefit"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "secondary",
+     "sources": [
+      "eu-external-costs-2019",
+      "oecd-vsl-2012"
+     ],
+     "rationale": "The Handbook on the external costs of transport (2019, annex A) uses the OECD (2012) value for the EU27: US$ 3.6 million at 2005 prices, range 1.8 to 5.4 million, which HEAT also uses. Raised to 2023 with the US GDP deflator (116.1 ÷ 77.4). The appraisal transfers it to the project's country with the income elasticity of the accident cost; a value of your own replaces both."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.fuel_tax.duty": {
+   "used_by": [
+    "appraisal: fuel tax lost"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "uk-tag-a4-1-2022",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No open source gives fuel duty for every country, so it is 0 until you enter your country's duty per litre. It is a transfer, not a loss to society: it does not change the ENPV, and counts as a cost to the public budget in the ratio of benefits to the net cost to government."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.fuel_tax.litres_per_km": {
+   "used_by": [
+    "appraisal: fuel tax lost"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "desnz-ghg-conversion-factors-2024-cars"
+     ],
+     "rationale": "An average car emits 0.167 kg CO2e per km at the exhaust (DESNZ 2024) and a litre of petrol or diesel about 2.1 to 2.5 kg, so about 0.07 litres per km. Older cars and congested streets burn more."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.crowding.count": {
+   "used_by": [
+    "appraisal: crowding benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a5-3-2025"
+     ],
+     "rationale": "A minute on board weighs more when the vehicle is crowded. TAG unit A5.3 (3.2.3, 3.2.4 and table 5) counts crowding relief as a journey quality benefit, with the rule of a half. The weights by load factor are the demand model's (demand.transit.crowding values), so the appraisal and the assignment agree. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.count": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026"
+     ],
+     "rationale": "Riders value a service they can count on. TAG unit A1.3 (section 6.5) values the spread of lateness on public transport. Counted only against a base scenario with a system test; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.ratio": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.3) recommends 1.4 for all purposes and all public transport modes. TAG gives no range; the low and high are MobSimLab's spread of about a third either side."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.reliability.lateness_factor": {
+   "used_by": [
+    "appraisal: reliability benefit"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.5): for public transport other than rail, without better evidence, the value of wait time (2.0) with a 20 % uplift, 2.4. The low is the value of wait time alone and the high the 2.5 for public transport (6.5.3); the range is MobSimLab's."
+    },
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-tag-a1-3-2026",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "TAG unit A1.3 (6.5.3), from the Passenger Demand Forecasting Handbook: average lateness is worth 2.5 times in-vehicle time. The handbook's own factors by flow are not public; the low and high are MobSimLab's spread of half a minute either side."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "tram": 1,
+    "light_rail": 1,
+    "metro": 1,
+    "commuter_rail": 1,
+    "regional_rail": 1,
+    "long_distance_rail": 1,
+    "high_speed_rail": 1
+   }
+  },
+  "appraisal.equity.count": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026",
+      "uk-tag-a4-2-2024"
+     ],
+     "rationale": "A unit of money is worth more to a poorer household. The Green Book lets an appraisal weight benefits by the income of who gets them, and asks for the weighted results to be shown beside the unweighted ones, never in their place. Off by default; your choice — kept fixed in the Monte Carlo run."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.equity.elasticity": {
+   "used_by": [
+    "appraisal: who gains"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "read",
+     "sources": [
+      "uk-green-book-2026"
+     ],
+     "rationale": "The Green Book (2026) weights a group's benefit by (national median income ÷ the group's) to the power 1.25. Its discount rate review recommends 1.25: expert views centre near 1 and the UK empirical evidence near 1.5, which give the low and high."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.confidence.high_below": {
+   "used_by": [
+    "appraisal: confidence labels"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No guide sets a threshold. A result whose uncertainty rests less than a third on values nobody has checked is mostly backed by your own data and read sources; change the share to suit your review."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "appraisal.confidence.low_from": {
+   "used_by": [
+    "appraisal: confidence labels"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "No guide sets a threshold. When most of a result's uncertainty rests on unchecked defaults, the result says more about the defaults than about the project; change the share to suit your review."
+    }
+   ],
+   "modes": {
+    "*": 0
    }
   },
   "benefit.uplift_inner_share": {
@@ -8540,6 +8931,81 @@
     "*": 0
    }
   },
+  "demand.transit.crowding.start_load_factor": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Load factor is riders over places (seats and standing). Riders mind the crowd once most seats are taken, about a third to a half of the places on buses and metro."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.full_multiplier": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011"
+     ],
+     "rationale": "Wardman and Whelan's review puts a standing minute at about 1.5 to 2 uncrowded minutes. The weight rises in a straight line from 1 at the start load factor to this value at a load factor of 1."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.max_multiplier": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "wardman-whelan-2011",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Beyond a load factor of 1 people are left behind rather than squeezed in, so the weight stops here and an overloaded line still carries riders with no other way."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "demand.transit.crowding.rounds": {
+   "used_by": [
+    "transit assignment: crowding"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "spiess-florian-1989",
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Each round weighs every section by its crowding and assigns again; the loads are averaged over the rounds, which settle in a few. 0 assigns once without crowding."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "demand.cycle.factor.track": {
    "used_by": [
     "cycling skims: perceived distance",
@@ -8635,6 +9101,7 @@
   },
   "demand.bike_ride.max_m": {
    "used_by": [
+    "journey planner bike and ride",
     "skims and transit assignment: bike-and-ride access for people with a bicycle"
    ],
    "entries": [
@@ -8671,6 +9138,7 @@
   },
   "demand.bike_ride.parking_min": {
    "used_by": [
+    "journey planner bike and ride",
     "skims and transit assignment: bike-and-ride access"
    ],
    "entries": [
@@ -12975,6 +13443,60 @@
     "*": 0
    }
   },
+  "journey.park_ride.max_m": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Most park and ride users drive a few kilometres to about 10 km to the station; few drive further when a nearer station has parking."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "journey.park_ride.car_speed_kmh": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "One speed on every street open to cars, with junctions and traffic included: about 20 km/h in a busy city centre, 30 km/h on urban streets, 45 km/h on main roads out of town."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "journey.park_ride.parking_min": {
+   "used_by": [
+    "journey planner park and ride"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Finding a space, parking and walking to the platform: a few minutes at a small car park beside the station, ten or more at a large one."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "operations.energy_reserve_share": {
    "used_by": [
     "block feasibility",
@@ -14208,6 +14730,24 @@
     "*": 0
    }
   },
+  "street.stop_loading_areas": {
+   "used_by": [
+    "system test: street lines meeting at shared stops"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3"
+     ],
+     "rationale": "A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
   "street.junction_wait_signals_s": {
    "used_by": [
     "street line running times and reliability check"
@@ -14725,6 +15265,313 @@
       "mobsimlab-derivation"
      ],
      "rationale": "TCQSM treats headway adherence with a coefficient of variation above about 0.4 as irregular, which corresponds to roughly one gap in ten under half the planned headway; from there passengers see vehicles arriving in pairs."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_saturation_pcphpl": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM base saturation flow is 1,900 cars an hour per lane in a city of 250,000 people or more and 1,750 in smaller ones; narrow lanes, slopes and parking lower it. Capacity at lights is this times the share of the time with green."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_left_turn_factor": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM saturation flow adjustment for a protected left turn: 0.95 for a lane of left turns alone. A turn that gives way to oncoming traffic loses more; the report counts it at this factor."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_right_turn_factor": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM saturation flow adjustment for a right turn: 0.85 for a lane of right turns alone, lower where many people cross. Shared lanes get the capacity of their mix of turns."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_lost_time_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM: about 2 s lost as the first cars start and 2 s of the yellow not used, 4 s per phase. Effective green is the green and yellow measured in the run less this each time it turns green."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_bus_pce": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM counts a heavy vehicle as 2 passenger cars (1 plus its 1.0 adjustment) for capacity; long articulated buses take more room. Volumes and v/c count each street line vehicle at this value."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.junction_allway_headway_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "hcm7-junctions"
+     ],
+     "rationale": "HCM all-way stops: departure headways of about 4 s when every approach is busy, 3.2 s with no conflicting traffic. The report takes one car per this time per lane, a simplification of chapter 21."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_detect_m": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Detectors for bus priority sit far enough before the stop line to give the light time to act, usually 8 to 15 s of travel: about 100 m in city traffic. A junction can set its own distance."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_max_extension_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "TCRP Report 118 and most signal priority systems limit a green extension to 10 to 20 s, so the cross traffic waits at most that much longer; 15 s is a common setting."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_min_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "An early green may not cut another movement's green below its minimum: about 7 s in cities (5 s on minor streets, 10 s where many people cross), so no one gets a green too short to use."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_insert_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "An inserted phase only has to let the waiting bus or tram through: 6 to 12 s of green, then the cycle goes on where it was."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_yellow_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Yellow lasts 3 s in most cities at 50 km/h, up to 4 s on faster streets; an inserted phase gets the same yellow on both sides."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.tsp_late_min": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcrp-118"
+     ],
+     "rationale": "Conditional priority usually serves vehicles running 1 to 3 minutes or more behind schedule, so on-time vehicles do not take green time from the cross traffic; 2 minutes matches the late limit of the results."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_cycle_min_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "City signal cycles rarely run below 30 to 60 s, so every phase gets its minimum green and people on foot can cross; Webster's cycle for light traffic is raised to this."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_cycle_max_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812",
+      "webster-1958"
+     ],
+     "rationale": "Longer cycles add little capacity and make everyone wait longer; most cities cap the cycle at 120 s, up to 150 s at very busy junctions. Webster's cycle for a junction near capacity is cut to this."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_min_green_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "The Signal Timing Manual gives a minimum green of 5 to 10 s, enough for the queued cars to start and for people on foot to step off; 7 s fits most city streets."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.signal_intergreen_s": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "At 50 km/h a yellow of 3 to 4 s and an all-red of 1 to 2 s clear the junction before the next phase starts: about 5 s between two greens."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "road.green_wave_speed_kmh": {
+   "used_by": [
+    "road simulation results"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "nchrp-812"
+     ],
+     "rationale": "A green wave is timed a little below the speed limit, so cars that keep to it meet green: about 45 km/h on a 50 km/h street. A corridor can set its own speed."
     }
    ],
    "modes": {

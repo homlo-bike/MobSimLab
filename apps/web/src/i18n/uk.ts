@@ -6,6 +6,7 @@ import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
 import { liveUk } from "./live/uk";
 import { depotsUk } from "./depots/uk";
+import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
 import { tablesUk } from "./tables/uk";
 import { economicsUk } from "./economics/uk";
@@ -289,6 +290,7 @@ export const uk: Messages = {
   "drawing.railway": "залізницю",
   "drawing.street-setups": "налаштування вулиць",
   "drawing.junction-setups": "налаштування перехресть",
+  "drawing.signal-corridors": "світлофорні коридори",
   "drawing.rail-timetable": "розклад залізниці",
   "drawing.preferences": "параметри проєкту",
   "drawing.costs": "налаштування витрат",
@@ -401,6 +403,7 @@ export const uk: Messages = {
   "prefs.demandStep.calibration": "Калібрування",
   "prefs.demandAll": "Усі кроки",
   "prefs.paramsTitle": "Усі параметри",
+  "prefs.importTitle": "Імпорт",
   "prefs.paramsIntro":
     "Кожне значення бібліотеки припущень. Задайте своє для всіх видів транспорту або для одного; значення для виду транспорту важливіше за значення для всіх. Значення бібліотеки показано поруч.",
   "prefs.paramsElsewhere":
@@ -595,6 +598,7 @@ export const uk: Messages = {
   ...editorsUk,
   ...cargoBikeUk,
   ...depotsUk,
+  ...lineDesignUk,
   ...geodataUk,
   ...tablesUk,
   ...economicsUk,

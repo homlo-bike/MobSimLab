@@ -63,6 +63,8 @@ export type SimulatorPanelProps = {
   fleet: P<typeof CapacityRun>["fleet"];
   setups: P<typeof RoadSimulation>["setups"];
   junctionSetups: P<typeof RoadSimulation>["junctions"];
+  /** The GIS tab's signal corridors. */
+  corridors: P<typeof RoadSimulation>["corridors"];
   calendarRuns: P<typeof CalendarRun>["api"];
   savedStreet: P<typeof CalendarRun>["streetLines"];
   tableFigures: P<typeof CalendarRun>["tables"];
@@ -98,6 +100,7 @@ export function SimulatorPanel({
   fleet,
   setups,
   junctionSetups,
+  corridors,
   calendarRuns,
   savedStreet,
   tableFigures,
@@ -148,6 +151,7 @@ export function SimulatorPanel({
             depots={depotsDoc?.depots}
             setups={setups}
             junctions={junctionSetups}
+            corridors={corridors}
             prefs={preferences?.values}
             prefChoices={preferences?.choices}
             visuals={preferences?.visuals}

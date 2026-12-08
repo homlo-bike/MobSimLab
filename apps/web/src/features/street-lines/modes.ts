@@ -33,6 +33,21 @@ export interface Timing {
   doorChannels?: number;
   /** How fares are paid, for the road run's dwell; absent: the mode's usual way (`defaultFareCollection`). */
   fareCollection?: FareCollection;
+  /**
+   * Signal priority at the traffic lights on the route in the road run: for every vehicle or only late ones,
+   * and the actions the lights may take. Absent: no priority.
+   */
+  signalPriority?: SignalPriority;
+}
+
+/** What a traffic light may do for a street line vehicle: stretch its green, bring it early, insert a phase. */
+export type PriorityAction = "extend" | "early" | "insert";
+export const PRIORITY_ACTIONS: readonly PriorityAction[] = ["extend", "early", "insert"];
+
+/** A street line's signal priority: which vehicles call, and what the lights may do for them. */
+export interface SignalPriority {
+  when: "always" | "late";
+  actions: PriorityAction[];
 }
 
 /**

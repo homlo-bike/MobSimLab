@@ -6,6 +6,7 @@ import { cargoBikeKo } from "./cargo-bike/ko";
 import { commentsKo } from "./comments/ko";
 import { liveKo } from "./live/ko";
 import { depotsKo } from "./depots/ko";
+import { lineDesignKo } from "./line-design/ko";
 import { geodataKo } from "./geodata/ko";
 import { tablesKo } from "./tables/ko";
 import { economicsKo } from "./economics/ko";
@@ -284,6 +285,7 @@ export const ko: Messages = {
   "drawing.railway": "철도",
   "drawing.street-setups": "도로 설정",
   "drawing.junction-setups": "교차로 설정",
+  "drawing.signal-corridors": "신호 코리도",
   "drawing.rail-timetable": "철도 시간표",
   "drawing.preferences": "프로젝트 환경설정",
   "drawing.costs": "비용 설정",
@@ -394,6 +396,7 @@ export const ko: Messages = {
   "prefs.demandStep.calibration": "보정",
   "prefs.demandAll": "모든 단계",
   "prefs.paramsTitle": "모든 매개변수",
+  "prefs.importTitle": "가져오기",
   "prefs.paramsIntro":
     "가정 라이브러리의 모든 값입니다. 모든 수단 또는 한 수단에 대해 직접 값을 정하세요. 한 수단의 값이 모든 수단의 값보다 우선합니다. 라이브러리 값은 옆에 표시됩니다.",
   "prefs.paramsElsewhere":
@@ -582,6 +585,7 @@ export const ko: Messages = {
   ...editorsKo,
   ...cargoBikeKo,
   ...depotsKo,
+  ...lineDesignKo,
   ...geodataKo,
   ...tablesKo,
   ...economicsKo,

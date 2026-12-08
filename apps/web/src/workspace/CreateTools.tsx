@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { freeLineName } from "../features/street-lines/lineName";
 import type { TrafficSide } from "../features/street-setup/lanes";
 import {
   type ComponentProps,
@@ -192,6 +193,7 @@ export function CreateTools({
             onLineChange={setLine}
             streetSetups={setups}
             delays={delays}
+            defaultAreas={paramNumber("street.stop_loading_areas", preferences?.values)}
             junctions={junctions}
             junctionTiming={junctionTiming}
             prefs={preferences?.values}
@@ -199,7 +201,11 @@ export function CreateTools({
             frame={frameStreet}
             onFramed={onStreetFramed}
             onSave={saveStreet}
-            defaultName={t("street.lineN", { n: editedStreet + 1 })}
+            defaultName={freeLineName(
+              (n) => t("street.lineN", { n }),
+              editedStreet + 1,
+              savedStreet.filter((_, i) => i !== editedStreet).map((l) => l.name),
+            )}
             defaultColor={
               withLineColors(savedStreet)[editedStreet]?.color ??
               nextLineColor(savedStreet.map((l) => l.color))

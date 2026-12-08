@@ -57,12 +57,66 @@ const junctionSetups = z
       main: z.array(z.number().int()).max(50).optional(),
       priority_crossings: z.boolean().optional(),
       pedestrians_per_hour: z.number().int().min(0).max(5000).optional(),
+      /** Signal priority for street lines here: off, or its own actions and call distance. */
+      signal_priority: z
+        .strictObject({
+          mode: z.enum(["off", "own"]),
+          actions: z
+            .array(z.enum(["extend", "early", "insert"]))
+            .max(3)
+            .optional(),
+          detect_m: z.number().min(10).max(500).optional(),
+        })
+        .optional(),
       lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
       /** Its streets' names, for the list (kept: an unknown key would be dropped). */
       name: z.string().max(300).optional(),
     }),
   )
   .max(50000);
+
+/**
+ * GIS tab signal corridors (#282): traffic lights picked in order along a street, with each junction's streets
+ * (OSM way, direction, lanes for cars coming in, cars an hour) for the plan, and how the green wave is timed:
+ * for cars at a speed or for a street line's vehicles, weighted between the two directions.
+ */
+const signalCorridors = z.looseObject({
+  corridors: z
+    .array(
+      z.looseObject({
+        id: z.string().min(1).max(60),
+        name: z.string().max(200),
+        junctions: z
+          .array(
+            z.looseObject({
+              nodes: z.array(z.number().int()).min(1).max(50),
+              lonlat: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+              name: z.string().max(300).optional(),
+              approaches: z
+                .array(
+                  z.looseObject({
+                    way: z.number().int(),
+                    bearing: z.number().min(0).max(360),
+                    lanes: z.number().int().min(0).max(12),
+                    cars_h: z.number().min(0).max(8000),
+                  }),
+                )
+                .max(12),
+            }),
+          )
+          .max(40),
+        wave: z.enum(["cars", "line"]),
+        speed_kmh: z.number().min(10).max(90).optional(),
+        /** The street line whose vehicles the wave is timed for (its id, else its name). */
+        line: z.string().max(200).optional(),
+        /** Weight of the direction from the first junction to the last, 0–1. */
+        weight_a: z.number().min(0).max(1),
+        /** Used in road runs. */
+        on: z.boolean(),
+      }),
+    )
+    .max(50),
+});
 
 /** Assumption library values the project changes, by assumption id (for example `street.mixed_traffic_delay_share`). */
 const preferences = z.looseObject({
@@ -467,6 +521,8 @@ export const DRAWING_KINDS = {
   "street-setups": { schema: streetSetups, schemaVersion: 1 },
   /** GIS tab junction setups: traffic control per junction, where the planner overrides OSM. */
   "junction-setups": { schema: junctionSetups, schemaVersion: 1 },
+  /** GIS tab signal corridors (#282): coordinated traffic lights along a street, with their green wave. */
+  "signal-corridors": { schema: signalCorridors, schemaVersion: 1 },
   /** The trains of the railway tool's service lines as last published, for the journey planner. */
   "rail-timetable": { schema: railTimetable, schemaVersion: 1 },
   /** Existing networks imported from GTFS feeds (GTFS plugin), for the journey planner. */

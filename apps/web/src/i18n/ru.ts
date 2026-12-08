@@ -6,6 +6,7 @@ import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
 import { liveRu } from "./live/ru";
 import { depotsRu } from "./depots/ru";
+import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
 import { tablesRu } from "./tables/ru";
 import { economicsRu } from "./economics/ru";
@@ -289,6 +290,7 @@ export const ru: Messages = {
   "drawing.railway": "железная дорога",
   "drawing.street-setups": "профили улиц",
   "drawing.junction-setups": "настройки перекрёстков",
+  "drawing.signal-corridors": "светофорные коридоры",
   "drawing.rail-timetable": "расписание поездов",
   "drawing.preferences": "параметры проекта",
   "drawing.costs": "настройки затрат",
@@ -401,6 +403,7 @@ export const ru: Messages = {
   "prefs.demandStep.calibration": "Калибровка",
   "prefs.demandAll": "Все шаги",
   "prefs.paramsTitle": "Все параметры",
+  "prefs.importTitle": "Импорт",
   "prefs.paramsIntro":
     "Каждое значение библиотеки допущений. Задайте своё для всех видов транспорта или для одного; значение для вида транспорта важнее значения для всех. Значение библиотеки показано рядом.",
   "prefs.paramsElsewhere":
@@ -595,6 +598,7 @@ export const ru: Messages = {
   ...editorsRu,
   ...cargoBikeRu,
   ...depotsRu,
+  ...lineDesignRu,
   ...geodataRu,
   ...tablesRu,
   ...economicsRu,

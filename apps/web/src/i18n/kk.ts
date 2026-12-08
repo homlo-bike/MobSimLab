@@ -6,6 +6,7 @@ import { cargoBikeKk } from "./cargo-bike/kk";
 import { commentsKk } from "./comments/kk";
 import { liveKk } from "./live/kk";
 import { depotsKk } from "./depots/kk";
+import { lineDesignKk } from "./line-design/kk";
 import { geodataKk } from "./geodata/kk";
 import { tablesKk } from "./tables/kk";
 import { economicsKk } from "./economics/kk";
@@ -287,6 +288,7 @@ export const kk: Messages = {
   "drawing.railway": "теміржол",
   "drawing.street-setups": "көше баптаулары",
   "drawing.junction-setups": "қиылыс баптаулары",
+  "drawing.signal-corridors": "бағдаршам дәліздері",
   "drawing.rail-timetable": "пойыз кестесі",
   "drawing.preferences": "жоба параметрлері",
   "drawing.costs": "шығын баптаулары",
@@ -397,6 +399,7 @@ export const kk: Messages = {
   "prefs.demandStep.calibration": "Калибрлеу",
   "prefs.demandAll": "Барлық қадамдар",
   "prefs.paramsTitle": "Барлық параметрлер",
+  "prefs.importTitle": "Импорттау",
   "prefs.paramsIntro":
     "Болжамдар кітапханасының әр мәні. Барлық көлік түрлеріне немесе біреуіне өз мәніңізді қойыңыз; бір түрдің мәні барлығына арналған мәннен басым. Кітапхана мәні қасында тұрады.",
   "prefs.paramsElsewhere":
@@ -592,6 +595,7 @@ export const kk: Messages = {
   ...editorsKk,
   ...cargoBikeKk,
   ...depotsKk,
+  ...lineDesignKk,
   ...geodataKk,
   ...tablesKk,
   ...economicsKk,

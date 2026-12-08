@@ -6,6 +6,7 @@ import { cargoBikeJa } from "./cargo-bike/ja";
 import { commentsJa } from "./comments/ja";
 import { liveJa } from "./live/ja";
 import { depotsJa } from "./depots/ja";
+import { lineDesignJa } from "./line-design/ja";
 import { geodataJa } from "./geodata/ja";
 import { tablesJa } from "./tables/ja";
 import { economicsJa } from "./economics/ja";
@@ -285,6 +286,7 @@ export const ja: Messages = {
   "drawing.railway": "鉄道",
   "drawing.street-setups": "道路設定",
   "drawing.junction-setups": "交差点の設定",
+  "drawing.signal-corridors": "信号コリドー",
   "drawing.rail-timetable": "鉄道時刻表",
   "drawing.preferences": "プロジェクト設定",
   "drawing.costs": "費用の設定",
@@ -395,6 +397,7 @@ export const ja: Messages = {
   "prefs.demandStep.calibration": "キャリブレーション",
   "prefs.demandAll": "すべての手順",
   "prefs.paramsTitle": "すべてのパラメータ",
+  "prefs.importTitle": "インポート",
   "prefs.paramsIntro":
     "前提値ライブラリのすべての値。全モード共通または特定モードの値を設定できます。特定モードの値が全モード共通の値より優先されます。ライブラリの値は横に表示されます。",
   "prefs.paramsElsewhere":
@@ -585,6 +588,7 @@ export const ja: Messages = {
   ...editorsJa,
   ...cargoBikeJa,
   ...depotsJa,
+  ...lineDesignJa,
   ...geodataJa,
   ...tablesJa,
   ...economicsJa,

@@ -6,9 +6,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json --noEmit && vite build && vite build -c vite.server.config.ts && vite build -c vite.compute.config.ts",
+    "build": "tsc -p tsconfig.json --noEmit && vite build && vite build -c vite.server.config.ts && vite build -c vite.report.config.ts && vite build -c vite.runs.config.ts && vite build -c vite.compute.config.ts",
     "build:server": "vite build -c vite.server.config.ts",
     "build:compute": "vite build -c vite.compute.config.ts",
+    "build:report": "vite build -c vite.report.config.ts",
+    "build:runs": "vite build -c vite.runs.config.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "build:visual": "node e2e/build-site.mjs",

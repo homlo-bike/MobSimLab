@@ -6,6 +6,7 @@ import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
 import { liveNl } from "./live/nl";
 import { depotsNl } from "./depots/nl";
+import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
 import { tablesNl } from "./tables/nl";
 import { economicsNl } from "./economics/nl";
@@ -290,6 +291,7 @@ export const nl: Messages = {
   "drawing.railway": "de spoorlijn",
   "drawing.street-setups": "de straatinstellingen",
   "drawing.junction-setups": "de kruispuntinstellingen",
+  "drawing.signal-corridors": "de verkeerslichtcorridors",
   "drawing.rail-timetable": "de dienstregeling van de spoorlijnen",
   "drawing.preferences": "de projectvoorkeuren",
   "drawing.costs": "de kosteninstellingen",
@@ -400,6 +402,7 @@ export const nl: Messages = {
   "prefs.demandStep.calibration": "Kalibratie",
   "prefs.demandAll": "Alle stappen",
   "prefs.paramsTitle": "Alle parameters",
+  "prefs.importTitle": "Importeren",
   "prefs.paramsIntro":
     "Elke waarde uit de aannamebibliotheek. Stel je eigen waarde in voor alle modaliteiten of voor één; een waarde voor één modaliteit gaat voor die voor alle. De waarde van de bibliotheek staat ernaast.",
   "prefs.paramsElsewhere":
@@ -597,6 +600,7 @@ export const nl: Messages = {
   ...editorsNl,
   ...cargoBikeNl,
   ...depotsNl,
+  ...lineDesignNl,
   ...geodataNl,
   ...tablesNl,
   ...economicsNl,

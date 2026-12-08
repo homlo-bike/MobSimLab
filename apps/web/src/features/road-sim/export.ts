@@ -4,12 +4,53 @@
  * places where time was lost. Tables with a place are GeoParquet (points in WGS 84).
  */
 import type { Column } from "./parquet";
-import type { Replay, RoadResult } from "./types";
+import type { JunctionGroup, JunctionReport, Replay, RoadResult } from "./types";
 
 export interface RoadTable {
   /** File name without extension. */
   name: string;
   columns: Column[];
+}
+
+/** A lane group of a junction approach, with its junction and the period it was measured in. */
+interface JunctionExportRow {
+  j: JunctionReport;
+  street: string;
+  fromDeg: number;
+  g: JunctionGroup;
+  run: RoadResult["run"];
+}
+
+function junctionRowsOf(js: JunctionReport[] | undefined, run: RoadResult["run"]): JunctionExportRow[] {
+  return (js ?? []).flatMap((j) =>
+    j.approaches.flatMap((a) => a.groups.map((g) => ({ j, street: a.street, fromDeg: a.from_deg, g, run }))),
+  );
+}
+
+/** The junction report, one row per lane group of an approach; null without rows. */
+function junctionTable(rows: JunctionExportRow[]): RoadTable | null {
+  if (!rows.length) return null;
+  return table("junctions", rows, {
+    peak_from_s: ["double", (r) => r.run?.from_s],
+    peak_to_s: ["double", (r) => r.run?.to_s],
+    junction_id: ["text", (r) => r.j.id],
+    junction: ["text", (r) => r.j.name || null],
+    control: ["text", (r) => r.j.kind],
+    junction_los: ["text", (r) => r.j.los],
+    junction_delay_s: ["double", (r) => r.j.delay_s],
+    approach: ["text", (r) => r.street],
+    approach_from_deg: ["int", (r) => r.fromDeg],
+    turns: ["text", (r) => r.g.turns],
+    bus_lane: ["text", (r) => (r.g.bus ? "yes" : "no")],
+    lanes: ["int", (r) => r.g.lanes],
+    volume_pcph: ["double", (r) => r.g.volume_pcph],
+    capacity_pcph: ["double", (r) => r.g.capacity_pcph],
+    vc: ["double", (r) => r.g.vc],
+    delay_s: ["double", (r) => r.g.delay_s],
+    queue_p95_m: ["double", (r) => r.g.queue_m],
+    los: ["text", (r) => r.g.los],
+    geometry: ["point", (r) => r.j.lonlat],
+  });
 }
 
 const STOP_KINDS = ["along", "first", "back_at_first"] as const;
@@ -36,10 +77,28 @@ function table<R>(
 /**
  * Purpose: the tables of a road run.
  * Inputs: the run's result; its replay (the vehicles' tracks and stop times), or null when it has none.
- * Output: `lines`, `events`, `hotspots`, and with a replay `trajectories` and `stop_times`. Times are seconds
- * after midnight. Tables with no rows are left out.
+ * Output: `lines`, `events`, `hotspots`, `junctions`, `priority_lines` and `priority_junctions` (runs with
+ * signal priority), `corridor_lines` and `corridor_junctions` (runs with corridor signal plans), and with a replay `trajectories` and `stop_times`. A run
+ * of both peaks adds the second peak's tables with `_peak2` after their name; its junctions are in `junctions`
+ * with their peak. Times are seconds after midnight. Tables with no rows are left out.
  */
 export function roadTables(result: RoadResult, replay: Replay | null): RoadTable[] {
+  const second = result.second;
+  if (second) {
+    const first = roadTables({ ...result, second: undefined }, replay);
+    const own = roadTables({ ...result, ...second, second: undefined }, null).filter(
+      (t) => t.name !== "junctions",
+    );
+    const both = junctionTable([
+      ...junctionRowsOf(result.junctions, result.run),
+      ...junctionRowsOf(second.junctions, second.run),
+    ]);
+    return [
+      ...first.filter((t) => t.name !== "junctions"),
+      ...(both ? [both] : []),
+      ...own.map((t) => ({ ...t, name: `${t.name}_peak2` })),
+    ];
+  }
   const lineName = new Map(result.lines.map((l) => [l.index, l.name]));
   const tables: RoadTable[] = [
     table("lines", result.lines, {
@@ -117,6 +176,91 @@ export function roadTables(result: RoadResult, replay: Replay | null): RoadTable
         co2_kg: ["double", (x) => x.co2_kg],
         nox_g: ["double", (x) => x.nox_g],
         pm10_g: ["double", (x) => x.pm_g],
+      }),
+    );
+  }
+  const junctions = junctionTable(junctionRowsOf(result.junctions, result.run));
+  if (junctions) tables.push(junctions);
+  const prio = result.priority;
+  if (prio?.lines.length) {
+    // Signal priority: each line with and without it, and each approach of a light that gave it.
+    tables.push(
+      table("priority_lines", prio.lines, {
+        line_index: ["int", (l) => l.index],
+        line: ["text", (l) => l.name],
+        priority_for: ["text", (l) => (l.when === "late" ? "late_vehicles" : "every_vehicle")],
+        run_cycle_s: ["double", (l) => l.run_cycle_s],
+        without_run_cycle_s: ["double", (l) => l.without_run_cycle_s],
+        lost_signals_s: ["double", (l) => l.lost_signals_s],
+        without_lost_signals_s: ["double", (l) => l.without_lost_signals_s],
+        punctuality: ["double", (l) => l.punctuality],
+        without_punctuality: ["double", (l) => l.without_punctuality],
+        mean_delay_s: ["double", (l) => l.mean_delay_s],
+        without_mean_delay_s: ["double", (l) => l.without_mean_delay_s],
+        trips_run: ["int", (l) => l.trips_run],
+        without_trips_run: ["int", (l) => l.without_trips_run],
+      }),
+    );
+  }
+  const corridors = result.corridors ?? [];
+  const corridorLines = corridors.flatMap((c) => c.lines.map((l) => ({ c, l })));
+  if (corridorLines.length) {
+    // Corridor signal plans: each line's time through each corridor, each way, with and without the plan.
+    tables.push(
+      table("corridor_lines", corridorLines, {
+        corridor: ["text", (r) => r.c.name],
+        line_index: ["int", (r) => r.l.index],
+        line: ["text", (r) => r.l.name],
+        towards: [
+          "text",
+          (r) => (r.l.dir === "a" ? r.c.junctions.at(-1)?.name : r.c.junctions[0]?.name) || null,
+        ],
+        passes: ["int", (r) => r.l.passes],
+        time_s: ["double", (r) => r.l.time_s],
+        without_passes: ["int", (r) => r.l.without_passes],
+        without_time_s: ["double", (r) => r.l.without_time_s],
+      }),
+    );
+  }
+  const corridorJunctions = corridors.flatMap((c) => c.junctions.map((j, i) => ({ c, j, i })));
+  if (corridorJunctions.length) {
+    tables.push(
+      table("corridor_junctions", corridorJunctions, {
+        corridor: ["text", (r) => r.c.name],
+        cycle_s: ["double", (r) => r.c.cycle_s],
+        order: ["int", (r) => r.i + 1],
+        junction: ["text", (r) => r.j.name || null],
+        at_m: ["double", (r) => r.j.at_m],
+        planned: ["text", (r) => (r.j.planned ? "yes" : "no")],
+        offset_s: ["double", (r) => r.j.offset_s],
+        main_green_s: ["double", (r) => r.j.main_green_s],
+        cross_green_s: ["double", (r) => r.j.cross_green_s],
+        main_delay_s: ["double", (r) => r.j.main_delay_s],
+        without_main_delay_s: ["double", (r) => r.j.without_main_delay_s],
+        cross_delay_s: ["double", (r) => r.j.cross_delay_s],
+        without_cross_delay_s: ["double", (r) => r.j.without_cross_delay_s],
+        geometry: ["point", (r) => r.j.lonlat],
+      }),
+    );
+  }
+  const prioRows = (prio?.junctions ?? []).flatMap((j) => j.approaches.map((a) => ({ j, a })));
+  if (prioRows.length) {
+    tables.push(
+      table("priority_junctions", prioRows, {
+        junction_id: ["text", (r) => r.j.id],
+        junction: ["text", (r) => r.j.name || null],
+        calls: ["int", (r) => r.j.calls],
+        green_extended: ["int", (r) => r.j.extended],
+        green_extended_s: ["double", (r) => r.j.extended_s],
+        early_green: ["int", (r) => r.j.early],
+        phases_inserted: ["int", (r) => r.j.inserted],
+        junction_delay_s: ["double", (r) => r.j.delay_s],
+        without_junction_delay_s: ["double", (r) => r.j.without_delay_s],
+        approach: ["text", (r) => r.a.street],
+        approach_from_deg: ["int", (r) => r.a.from_deg],
+        delay_s: ["double", (r) => r.a.delay_s],
+        without_delay_s: ["double", (r) => r.a.without_delay_s],
+        geometry: ["point", (r) => r.j.lonlat],
       }),
     );
   }

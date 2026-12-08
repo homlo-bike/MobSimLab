@@ -6,6 +6,7 @@ import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
 import { liveTa } from "./live/ta";
 import { depotsTa } from "./depots/ta";
+import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
 import { tablesTa } from "./tables/ta";
 import { economicsTa } from "./economics/ta";
@@ -290,6 +291,7 @@ export const ta: Messages = {
   "drawing.railway": "ரயில்பாதை",
   "drawing.street-setups": "தெரு அமைப்புகள்",
   "drawing.junction-setups": "சந்திப்பு அமைப்புகள்",
+  "drawing.signal-corridors": "சிக்னல் தாழ்வாரங்கள்",
   "drawing.rail-timetable": "ரயில் கால அட்டவணை",
   "drawing.preferences": "திட்ட விருப்பங்கள்",
   "drawing.costs": "செலவு அமைப்புகள்",
@@ -403,6 +405,7 @@ export const ta: Messages = {
   "prefs.demandStep.calibration": "அளவுத்திருத்தம்",
   "prefs.demandAll": "எல்லாப் படிகளும்",
   "prefs.paramsTitle": "அனைத்து அளவுருக்கள்",
+  "prefs.importTitle": "இறக்குமதி",
   "prefs.paramsIntro":
     "அனுமான நூலகத்தின் ஒவ்வொரு மதிப்பும். அனைத்து முறைகளுக்கும் அல்லது ஒரு முறைக்கும் உங்கள் மதிப்பை அமைக்கவும்; ஒரு முறையின் மதிப்பு அனைத்துக்குமான மதிப்பை விட முன்னுரிமை பெறும். நூலக மதிப்பு அருகில் இருக்கும்.",
   "prefs.paramsElsewhere":
@@ -600,6 +603,7 @@ export const ta: Messages = {
   ...editorsTa,
   ...cargoBikeTa,
   ...depotsTa,
+  ...lineDesignTa,
   ...geodataTa,
   ...tablesTa,
   ...economicsTa,

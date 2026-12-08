@@ -3,6 +3,8 @@
  * window, depot runs and vehicle; the depots the lines use with their driving network and a slot per vehicle
  * (the depot layout engine's `analyse`); the GIS tab's street setup and traffic peaks; the project values.
  */
+import { planOf } from "../signal-plan/compute";
+import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
@@ -15,7 +17,7 @@ import type { JunctionSetup, StreetSetup } from "../street-setup/types";
 import { LIBRARY_PARAMS, paramLibrary, type PreferencesDoc } from "../../workspace/preferences";
 import type { StopDwellHours } from "./dwells";
 import { central } from "./params";
-import type { Energy, RoadDepot, RoadLine, RoadScenario } from "./types";
+import type { Energy, RoadDepot, RoadLine, RoadScenario, SignalPlan } from "./types";
 
 /** Why a street line is left out of the road run. */
 export type LineProblem = "notRouted" | "noService";
@@ -112,6 +114,10 @@ export function roadLine(
     pull_out: trip("pull_out"),
     pull_in: trip("pull_in"),
     depot: line.depotId && depotIds.has(line.depotId) ? line.depotId : null,
+    // Signal priority at the lights on the route, when the line asks for it with at least one action.
+    ...(t.signalPriority?.actions.length
+      ? { signal_priority: { when: t.signalPriority.when, actions: [...t.signalPriority.actions] } }
+      : {}),
   };
 }
 
@@ -196,6 +202,37 @@ export async function analysedDepots(
 }
 
 /**
+ * Purpose: the corridors used in road runs with their plans (`signal_plan`), or nothing when none is.
+ * Each junction carries its OSM nodes, the corridor street's ways, its two greens and its offset.
+ */
+export function signalPlan(
+  corridors: readonly SignalCorridor[],
+  lines: readonly SavedStreetLine[],
+  prefs: PreferencesDoc["values"] | undefined,
+): { signal_plan?: SignalPlan } {
+  const out: SignalPlan["corridors"] = [];
+  for (const c of corridors) {
+    if (!c.on) continue;
+    const plan = planOf(c, lines, prefs);
+    if (!plan) continue;
+    out.push({
+      name: c.name,
+      cycle_s: plan.cycle_s,
+      weight_a: c.weight_a,
+      junctions: plan.junctions.map((j, i) => ({
+        nodes: c.junctions[i]!.nodes,
+        ...(c.junctions[i]!.name ? { name: c.junctions[i]!.name } : {}),
+        main: j.main,
+        main_green_s: j.main_green_s,
+        cross_green_s: j.cross_green_s,
+        offset_s: j.offset_s,
+      })),
+    });
+  }
+  return out.length ? { signal_plan: { corridors: out } } : {};
+}
+
+/**
  * Purpose: the whole scenario of a road run for the period `[from, to)` with `warmup` seconds of service
  * before it, with each line's dwells from passengers when `stopDwells` gives them. Lines the planner did not
  * tick are left out without a message, and so are the depots only they use. Depots without a layout are left
@@ -207,6 +244,8 @@ export function buildScenario(input: {
   setups: readonly StreetSetup[];
   /** The GIS tab's junction setups: traffic lights given to or taken from junctions. */
   junctions?: readonly JunctionSetup[];
+  /** The GIS tab's signal corridors; those used in road runs go with their plans. */
+  corridors?: readonly SignalCorridor[];
   prefs: PreferencesDoc["values"] | undefined;
   /** The project's choices among the library's options (the cars' emission class); absent: the library's. */
   choices?: PreferencesDoc["choices"];
@@ -215,6 +254,11 @@ export function buildScenario(input: {
   from: number;
   to: number;
   warmup: number;
+  /**
+   * A second peak in the same run (the evening when `[from, to)` is the morning): its lines with their
+   * departures and dwells in `[second.from, second.to)`; the run reports both.
+   */
+  second?: { from: number; to: number };
   /** The lines the planner ticked, by their index in `lines`; left out, every line runs. */
   picked?: (index: number) => boolean;
   /** Null for a preview: which lines run and which depots they use, without the depots' networks. */
@@ -237,19 +281,26 @@ export function buildScenario(input: {
   const out: RoadLine[] = [];
   const skipped: BuiltScenario["skipped"] = [];
   const noDepot: BuiltScenario["noDepot"] = [];
-  lines.forEach((line, index) => {
-    if (input.picked && !input.picked(index)) return;
-    const r = roadLine(line, index, input.from - input.warmup, input.to, prefs, ids);
-    const name = line.name || `Street line ${index + 1}`;
-    if (typeof r === "string") skipped.push({ index, name, problem: r });
-    else {
-      const dwells = input.stopDwells?.(line, index, r, input.from - input.warmup, input.to) ?? null;
-      if (dwells) r.stop_dwells = dwells;
-      out.push(r);
-      if (!r.depot) noDepot.push({ index, name });
-    }
-  });
-  const used = new Set(out.map((l) => l.depot).filter((d): d is string => d !== null));
+  const linesOf = (from: number, to: number, report: boolean): RoadLine[] => {
+    const these: RoadLine[] = [];
+    lines.forEach((line, index) => {
+      if (input.picked && !input.picked(index)) return;
+      const r = roadLine(line, index, from - input.warmup, to, prefs, ids);
+      const name = line.name || `Street line ${index + 1}`;
+      if (typeof r === "string") {
+        if (report) skipped.push({ index, name, problem: r });
+      } else {
+        const dwells = input.stopDwells?.(line, index, r, from - input.warmup, to) ?? null;
+        if (dwells) r.stop_dwells = dwells;
+        these.push(r);
+        if (report && !r.depot) noDepot.push({ index, name });
+      }
+    });
+    return these;
+  };
+  out.push(...linesOf(input.from, input.to, true));
+  const second = input.second ? linesOf(input.second.from, input.second.to, false) : [];
+  const used = new Set([...out, ...second].map((l) => l.depot).filter((d): d is string => d !== null));
   const engine = input.engine;
   const depots = engine
     ? laidOut.filter((d) => used.has(d.id)).map((d) => roadDepot(d, lines, prefs, engine))
@@ -278,6 +329,7 @@ export function buildScenario(input: {
         ...(typeof j.pedestrians_per_hour === "number"
           ? { pedestrians_per_hour: j.pedestrians_per_hour }
           : {}),
+        ...(j.signal_priority ? { signal_priority: j.signal_priority } : {}),
       })),
       traffic: {
         defaults: {
@@ -293,6 +345,24 @@ export function buildScenario(input: {
       trolley_charge_kw: central("road.trolley_wire_charge_kw", "*", prefs),
       crossing_pedestrians_per_hour: central("road.crossing_pedestrians_per_hour", "*", prefs),
       car_emission_class: carEmissionClass(input.choices),
+      junction_report: {
+        saturation_pcphpl: central("road.junction_saturation_pcphpl", "*", prefs),
+        left_factor: central("road.junction_left_turn_factor", "*", prefs),
+        right_factor: central("road.junction_right_turn_factor", "*", prefs),
+        lost_s: central("road.junction_lost_time_s", "*", prefs),
+        bus_pce: central("road.junction_bus_pce", "*", prefs),
+        allway_headway_s: central("road.junction_allway_headway_s", "*", prefs),
+      },
+      signal_priority: {
+        detect_m: central("road.tsp_detect_m", "*", prefs),
+        max_extension_s: central("road.tsp_max_extension_s", "*", prefs),
+        min_green_s: central("road.tsp_min_green_s", "*", prefs),
+        insert_green_s: central("road.tsp_insert_green_s", "*", prefs),
+        yellow_s: central("road.tsp_yellow_s", "*", prefs),
+        late_s: central("road.tsp_late_min", "*", prefs) * 60,
+      },
+      ...signalPlan(input.corridors ?? [], input.lines, prefs),
+      ...(second.length ? { second: { lines: second } } : {}),
       ...(input.conflicts
         ? {
             conflicts: {

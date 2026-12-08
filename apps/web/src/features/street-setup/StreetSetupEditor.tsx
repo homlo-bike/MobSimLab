@@ -55,11 +55,23 @@ import {
   type Verdict,
   verdicts,
 } from "./model";
-import type { JunctionControl, JunctionSetup, StreetInfo, StreetInfoLoader, StreetSetup } from "./types";
+import type {
+  JunctionControl,
+  JunctionPriority,
+  JunctionSetup,
+  StreetInfo,
+  StreetInfoLoader,
+  StreetSetup,
+} from "./types";
 import { reroutedLines, type Reroute } from "./reroutes";
 import type { LineView, LonLat } from "../street-lines/types";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { central } from "../road-sim/params";
+import type { PreferencesDoc } from "../../workspace/preferences";
+import type { SavedStreetLine } from "../street-lines/saved";
+import { CorridorForm, CorridorList } from "../signal-plan/CorridorPanel";
+import { approachesOf } from "../signal-plan/inputs";
+import type { SignalCorridor } from "../signal-plan/types";
 
 interface Props {
   /** The map; `null` until it has loaded. */
@@ -88,11 +100,21 @@ interface Props {
   trafficSide?: TrafficSide;
   /** The project's saved street lines, to warn before a change sends one round a street. */
   streetLines?: readonly { name: string; view: LineView }[];
+  /** The project's signal corridors (#282). */
+  corridors?: readonly SignalCorridor[];
+  /** Told about every change of the corridors. */
+  onCorridorsChange?: (corridors: SignalCorridor[]) => void;
+  /** The street lines a corridor's green wave may follow. */
+  corridorLines?: readonly Pick<SavedStreetLine, "id" | "name" | "view" | "timing">[];
+  /** The project's own values (Project preferences), for the corridors' plans. */
+  prefs?: PreferencesDoc["values"];
 }
 
 const NO_LINES: readonly { name: string; view: LineView }[] = [];
 
 const NO_JUNCTIONS: readonly JunctionSetup[] = [];
+const NO_CORRIDORS: readonly SignalCorridor[] = [];
+const NO_CORRIDOR_LINES: readonly Pick<SavedStreetLine, "id" | "name" | "view" | "timing">[] = [];
 
 /** A junction tapped on the map (from the lane shapes): its OSM nodes and ways, and OSM's lights. */
 interface PickedJunction {
@@ -163,6 +185,10 @@ export function StreetSetupEditor({
   loadLanes = loadLaneEngine,
   trafficSide = "right",
   streetLines = NO_LINES,
+  corridors = NO_CORRIDORS,
+  onCorridorsChange,
+  corridorLines = NO_CORRIDOR_LINES,
+  prefs,
 }: Props) {
   // Streets selected on the map (Shift, Ctrl or Cmd adds one), in the order they were tapped; one shows its own
   // panel, several the settings they share.
@@ -171,6 +197,9 @@ export function StreetSetupEditor({
   const setSelected = (way: number | null) => setStreets(way === null ? [] : [way]);
   // Junctions selected on the map (one or more), in the order they were tapped.
   const [picked, setPicked] = useState<PickedJunction[]>([]);
+  // The signal corridor whose panel is open.
+  const [openCorridor, setOpenCorridor] = useState<string | null>(null);
+  const corridor = corridors.find((c) => c.id === openCorridor) ?? null;
   const { t, tn } = useI18n();
 
   // The streets on screen, drawn as every map tab draws them (features/street-layout), with the setups as they
@@ -206,9 +235,9 @@ export function StreetSetupEditor({
     if (map)
       selectJunction(
         map,
-        picked.map((j) => j.key),
+        corridor ? corridor.junctions.map((j) => junctionKey(j.nodes)) : picked.map((j) => j.key),
       );
-  }, [map, picked, drawn]);
+  }, [map, picked, drawn, corridor]);
 
   // Shift-click adds junctions and streets to the selection, so box zoom must not take Shift.
   useShiftClickSelect(map);
@@ -218,6 +247,7 @@ export function StreetSetupEditor({
   useEffect(() => {
     if (!map) return;
     const onClick = (ev: MapMouseEvent) => {
+      setOpenCorridor(null);
       const hit = map.getLayer(JUNCTION_LAYER)
         ? map
             .queryRenderedFeatures(ev.point, { layers: [JUNCTION_LAYER] })
@@ -332,6 +362,56 @@ export function StreetSetupEditor({
     if (found) onJunctionsChange(next);
   }, [editable, onJunctionsChange, drawn, infos, junctions]);
 
+  // A corridor junction's streets (lanes and cars coming in) follow the street layout as it is drawn now, so the
+  // plan follows the setups; junctions not drawn keep what they had.
+  useEffect(() => {
+    if (!editable || !onCorridorsChange || !drawn?.g || drawn.setups !== setups || !corridors.length) return;
+    const g = drawn.g;
+    let changed = false;
+    const next = corridors.map((c) => {
+      let own = false;
+      const js = c.junctions.map((j) => {
+        const shape = g.junctions.find((x) => x.nodes.some((n) => j.nodes.includes(n)));
+        if (!shape?.approaches?.length) return j;
+        const approaches = approachesOf(shape, g, infos, setups);
+        if (JSON.stringify(approaches) === JSON.stringify(j.approaches)) return j;
+        own = true;
+        return { ...j, approaches };
+      });
+      if (!own) return c;
+      changed = true;
+      return { ...c, junctions: js };
+    });
+    if (changed) onCorridorsChange(next);
+  }, [editable, onCorridorsChange, drawn, setups, infos, corridors]);
+
+  /** A new corridor of the selected junctions, in the order they were picked, opened. */
+  const makeCorridor = () => {
+    if (!onCorridorsChange || picked.length < 2) return;
+    const g = drawn?.g;
+    const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const made: SignalCorridor = {
+      id,
+      name: t("corridor.newName", { n: corridors.length + 1 }),
+      junctions: picked.map((j) => {
+        const shape = shapeOf(j);
+        const name = nameOf(j);
+        return {
+          nodes: j.nodes,
+          lonlat: j.lonlat,
+          ...(name ? { name } : {}),
+          approaches: shape && g ? approachesOf(shape, g, infos, setups) : [],
+        };
+      }),
+      wave: "cars",
+      weight_a: 0.5,
+      on: true,
+    };
+    onCorridorsChange([...corridors, made]);
+    setPicked([]);
+    setOpenCorridor(id);
+  };
+
   /** The drawn shape of a selected junction (its streets, OSM's control and the street ends), once drawn. */
   const shapeOf = (j: { nodes: readonly number[] }): JunctionGeometry | undefined =>
     drawn?.g?.junctions.find((x) => x.nodes.some((n) => j.nodes.includes(n)));
@@ -441,7 +521,20 @@ export function StreetSetupEditor({
         </div>
       )}
 
-      {picked.length > 0 ? (
+      {corridor ? (
+        <CorridorForm
+          corridor={corridor}
+          lines={corridorLines}
+          prefs={prefs}
+          editable={editable && !!onCorridorsChange}
+          onChange={(c) => onCorridorsChange?.(corridors.map((x) => (x.id === c.id ? c : x)))}
+          onDelete={() => {
+            onCorridorsChange?.(corridors.filter((x) => x.id !== corridor.id));
+            setOpenCorridor(null);
+          }}
+          onClose={() => setOpenCorridor(null)}
+        />
+      ) : picked.length > 0 ? (
         <JunctionForm
           picked={picked.map((j) => {
             const shape = shapeOf(j);
@@ -478,6 +571,20 @@ export function StreetSetupEditor({
           onSet={changeJunctions}
           onUnselect={(key) => setPicked((p) => p.filter((j) => j.key !== key))}
           onClose={() => setPicked([])}
+          corridor={
+            picked.length >= 2 && editable && onCorridorsChange
+              ? {
+                  ok: picked.every(
+                    (j) =>
+                      controlOf(
+                        junctionSetupOf(junctions, j.nodes),
+                        shapeOf(j)?.osm_control ?? (j.osmSignals ? "signals" : "none"),
+                      ) === "signals",
+                  ),
+                  make: makeCorridor,
+                }
+              : null
+          }
         />
       ) : streets.length > 1 ? (
         <MultiStreetForm
@@ -586,6 +693,28 @@ export function StreetSetupEditor({
           </ul>
         )}
       </section>
+
+      <CorridorList
+        corridors={corridors}
+        open={openCorridor}
+        onOpen={(id) => {
+          setPicked([]);
+          setSelected(null);
+          setOpenCorridor(id);
+          const c = corridors.find((x) => x.id === id);
+          if (map && c?.junctions.length) {
+            const lons = c.junctions.map((j) => j.lonlat[0]);
+            const lats = c.junctions.map((j) => j.lonlat[1]);
+            map.fitBounds(
+              [
+                [Math.min(...lons), Math.min(...lats)],
+                [Math.max(...lons), Math.max(...lats)],
+              ],
+              { padding: 60, maxZoom: LANE_MIN_ZOOM + 1 },
+            );
+          }
+        }}
+      />
     </div>
   );
 
@@ -644,12 +773,15 @@ function JunctionForm({
   onSet,
   onUnselect,
   onClose,
+  corridor,
 }: {
   picked: JunctionRow[];
   editable: boolean;
   onSet: (patch: JunctionPatch) => void;
   onUnselect: (key: string) => void;
   onClose: () => void;
+  /** Two or more junctions picked: whether all have lights, and making a signal corridor of them. */
+  corridor?: { ok: boolean; make: () => void } | null;
 }) {
   const { t } = useI18n();
   const one = picked.length === 1 ? picked[0]! : null;
@@ -842,12 +974,142 @@ function JunctionForm({
           </span>
         </label>
       )}
+      {lights && (
+        <JunctionPriorityForm
+          value={same((j) => JSON.stringify(j.setup?.signal_priority ?? null))}
+          editable={editable}
+          onSet={(p) => onSet({ signal_priority: p })}
+        />
+      )}
       {!one && (control === null || crossings === null) && (
         <p className="text-sm text-slate-700">{t("setup.junction.differ", { count: picked.length })}</p>
       )}
       <p className="text-sm text-slate-700">{t("setup.junction.note")}</p>
+      {corridor && (
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            className="btn min-h-11 self-start"
+            disabled={!corridor.ok}
+            onClick={corridor.make}
+          >
+            {t("corridor.make")}
+          </button>
+          <p className="text-xs text-slate-500">
+            {corridor.ok ? t("corridor.makeNote") : t("corridor.makeLights")}
+          </p>
+        </div>
+      )}
       {editable && <p className="text-xs text-slate-500">{t("setup.junction.more")}</p>}
     </section>
+  );
+}
+
+const PRIORITY_ACTIONS = ["extend", "early", "insert"] as const;
+
+/**
+ * Purpose: the signal priority of the selected junctions' lights for street lines in the road run: as each line
+ * sets it, off, or their own actions and detection distance. `value` is the setups' priority as JSON (null
+ * while they differ).
+ */
+function JunctionPriorityForm({
+  value,
+  editable,
+  onSet,
+}: {
+  value: string | null;
+  editable: boolean;
+  onSet: (p: JunctionPriority | null) => void;
+}) {
+  const { t } = useI18n();
+  const p = value === null ? undefined : (JSON.parse(value) as JunctionPriority | null);
+  const mode = p === undefined ? null : (p?.mode ?? "lines");
+  const typical = central("road.tsp_detect_m", "*", undefined);
+  const own = p?.mode === "own" ? p : null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="caps">{t("setup.junction.priority")}</span>
+      <div
+        role="group"
+        aria-label={t("setup.junction.priority")}
+        className="seg [&>button]:min-h-11 [&>button]:min-w-0 [&>button]:py-1 [&>button]:leading-tight [&>button]:whitespace-normal"
+      >
+        <button
+          type="button"
+          aria-pressed={mode === "lines"}
+          disabled={!editable}
+          onClick={() => onSet(null)}
+        >
+          {t("setup.junction.priority.lines")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "own"}
+          disabled={!editable}
+          onClick={() => onSet({ mode: "own", actions: [...PRIORITY_ACTIONS] })}
+        >
+          {t("setup.junction.priority.own")}
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "off"}
+          disabled={!editable}
+          onClick={() => onSet({ mode: "off" })}
+        >
+          {t("setup.junction.priority.off")}
+        </button>
+      </div>
+      {own && (
+        <>
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+            {PRIORITY_ACTIONS.map((a) => (
+              <label key={a} className="flex min-h-11 items-center gap-1.5">
+                <input
+                  type="checkbox"
+                  disabled={!editable}
+                  checked={own.actions?.includes(a) ?? false}
+                  onChange={(ev) => {
+                    const actions = ev.target.checked
+                      ? PRIORITY_ACTIONS.filter((x) => x === a || own.actions?.includes(x))
+                      : (own.actions ?? []).filter((x) => x !== a);
+                    onSet({ ...own, actions });
+                  }}
+                />
+                {t(`street.priority.action.${a}`)}
+              </label>
+            ))}
+          </div>
+          <label className="flex items-center gap-1.5 text-sm">
+            <span className="min-w-0 flex-1">{t("setup.junction.priority.detect")}</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={10}
+              max={500}
+              step={10}
+              disabled={!editable}
+              className="input min-h-11 w-24 tabular-nums"
+              placeholder={String(typical)}
+              value={own.detect_m ?? ""}
+              onChange={(ev) => {
+                const n = Number(ev.target.value);
+                const rest: JunctionPriority = {
+                  mode: "own",
+                  ...(own.actions ? { actions: own.actions } : {}),
+                };
+                onSet(
+                  ev.target.value === "" || !Number.isFinite(n)
+                    ? rest
+                    : { ...rest, detect_m: Math.min(500, Math.max(10, n)) },
+                );
+              }}
+            />
+            <span className="shrink-0 text-xs text-slate-500">m</span>
+          </label>
+        </>
+      )}
+      <p className="text-xs text-slate-500">{t("setup.junction.priority.note")}</p>
+    </div>
   );
 }
 

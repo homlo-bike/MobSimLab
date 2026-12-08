@@ -15,6 +15,10 @@ import { paramValue } from "../benefits/params";
 import { inRing, type LonLat, type Region, regionAt, ringAreaM2, ringCentre } from "../benefits/regions";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import type { Section } from "../street-setup/types";
+import { paramValue as costParam } from "../costs/params";
+import { engineLines } from "../railways/serviceLines";
+import type { Network } from "../railways/types";
+import type { SavedStreetLine } from "../street-lines/saved";
 import { demandValue } from "./params";
 import { type DemandZone, type ZoneField, type ZoneValues, zoneCentre, zoneKm2 } from "./zones";
 
@@ -98,7 +102,35 @@ export interface BundleLine {
   id: string;
   name: string;
   mode: string;
+  /** Places in one vehicle, for crowding in the assignment; absent when unknown (crowding is not weighed). */
+  capacity?: number;
   patterns: BundlePattern[];
+}
+
+/** Places per vehicle by published route id (`street:<index>`, `rail:<line id>`). */
+export type LineCapacities = Readonly<Record<string, number>>;
+
+/**
+ * Purpose: the places in one vehicle of each drawn line, by published route id, as the system test's passenger
+ * loads count them: a rail line's train places times its units, a street line its mode's
+ * `mode.vehicle_capacity`. Cable car and ferry lines have none.
+ */
+export function lineCapacities(
+  railway: Network | null | undefined,
+  streetLines: readonly SavedStreetLine[],
+  values: Record<string, number> | undefined,
+): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (railway)
+    for (const l of engineLines(railway, railway.lines ?? [], values)) {
+      const places = l.vehicle.capacity * l.units;
+      if (places > 0) out[`rail:${l.id}`] = places;
+    }
+  streetLines.forEach((l, i) => {
+    const places = costParam("mode.vehicle_capacity", l.profile.mode, values)[1];
+    if (places > 0) out[`street:${i}`] = places;
+  });
+  return out;
 }
 
 export interface BundleTransit {
@@ -116,7 +148,11 @@ const MIN_HEADWAY_S = 30;
  * period. Trips with the same stops in the same order form one pattern; a frequency pattern counts its
  * departures in each period.
  */
-export function transitOf(tt: Timetable | null, prefs: PreferencesDoc | null | undefined): BundleTransit {
+export function transitOf(
+  tt: Timetable | null,
+  prefs: PreferencesDoc | null | undefined,
+  capacities: LineCapacities = {},
+): BundleTransit {
   if (!tt) return { stops: [], lines: [], catchment_m: {} };
   const windows = periodWindows(prefs);
   const routes = new Map(tt.routes.map((r) => [r.route_id, r]));
@@ -194,8 +230,15 @@ export function transitOf(tt: Timetable | null, prefs: PreferencesDoc | null | u
       patterns.push({ stops: a.stops, run_s: a.run.map((x) => Math.round((x / a.n) * 10) / 10), headway_s });
       for (const s of a.stops) used.set(s, r.mode);
     }
+    const capacity = capacities[routeId];
     if (patterns.length)
-      lines.push({ id: routeId, name: r.route_short_name || routeId, mode: r.mode, patterns });
+      lines.push({
+        id: routeId,
+        name: r.route_short_name || routeId,
+        mode: r.mode,
+        ...(capacity && capacity > 0 ? { capacity } : {}),
+        patterns,
+      });
   }
   const stops: BundleStop[] = tt.stops
     .filter((s) => used.has(s.stop_id))

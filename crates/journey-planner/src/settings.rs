@@ -41,6 +41,8 @@ pub struct Settings {
     pub service_id: Option<String>,
     /// How far before an arrive-by time the search for a departure starts, in seconds.
     pub arrive_by_window_s: u32,
+    /// Step-free journeys: board, alight, start and end only at stops whose `wheelchair_boarding` is 1.
+    pub step_free: bool,
 }
 
 impl Default for Settings {
@@ -58,6 +60,7 @@ impl Default for Settings {
             max_rides: 5,
             service_id: None,
             arrive_by_window_s: 6 * 3600,
+            step_free: false,
         }
     }
 }

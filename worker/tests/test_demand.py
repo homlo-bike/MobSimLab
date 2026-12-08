@@ -13,7 +13,7 @@ import pytest
 
 aeq = pytest.importorskip("aequilibrae")
 
-from mobsim_worker.demand import steps  # noqa: E402
+from mobsim_worker.demand import steps, transit  # noqa: E402
 from mobsim_worker.demand.inputs import InputError, Values, library_values, parse_bundle  # noqa: E402
 from mobsim_worker.demand.model import ATTRIBUTION, run_demand  # noqa: E402
 
@@ -221,6 +221,13 @@ def test_values_the_tram_against_no_public_transport(run: tuple[str, dict[str, A
     # Their door-to-door time and its value, for the time saving by previous mode: minutes, not hours.
     assert 1 < a["transit_hours"] * 60 / a["transit_trips"] < 180
     assert a["value_of_time_per_hour"] > 0
+    # Riders walk to and from the stops; those who would drive walk part of those minutes (#305).
+    assert 0 < a["transit_walk_minutes"] / a["transit_trips"] < 60
+    assert 0 < a["car_switch_walk_minutes"] < a["transit_walk_minutes"]
+    # The users' benefit split by the zone where the trips are produced adds up to the whole (#306).
+    by_zone = [z["user_benefit"] for z in result["zones"]]
+    assert sum(by_zone) == pytest.approx(a["user_benefit"], rel=1e-3)
+    assert max(by_zone) > 0
     # Nobody in the town depends on the tram alone: everyone can walk.
     assert a["no_alternative_trips"] == pytest.approx(0, abs=1e-6)
 
@@ -605,3 +612,67 @@ def test_reads_the_observed_data() -> None:
         with pytest.raises(InputError):
             parse_observed(bad)
     assert geh(100, 100) == 0 and geh(150, 100) == pytest.approx(math.sqrt(2 * 50**2 / 250))
+
+
+def two_lines(tram_places: float | None) -> dict[str, Any]:
+    """The town with a much slower bus beside the tram on its stops, and the tram's places per vehicle."""
+    b = town()
+    tram = b["transit"]["lines"][0]
+    tram["capacity"] = tram_places
+    hw = tram["patterns"][0]["headway_s"]
+    b["transit"]["lines"].append(
+        {
+            "id": "B2",
+            "name": "Bus 2",
+            "mode": "bus",
+            "capacity": 1000,
+            "patterns": [
+                {"stops": ["s0", "s1", "s2", "s3"], "run_s": [600, 600, 600], "headway_s": hw},
+                {"stops": ["s3", "s2", "s1", "s0"], "run_s": [600, 600, 600], "headway_s": hw},
+            ],
+        }
+    )
+    return b
+
+
+def riders(result: dict[str, Any], line: str) -> float:
+    """Riders on board over the morning peak's sections of a line, both ways."""
+    ln = next(x for x in result["transit"]["lines"] if x["id"] == line)
+    return sum(sum(p["load"]["am"]) for p in ln["patterns"])
+
+
+def test_crowding_weight_rises_past_the_start_and_stops_at_the_top() -> None:
+    v = library_values()
+    w = transit.crowding_weight(np.array([0.0, v["demand.transit.crowding.start_load_factor"], 1.0, 50.0]), v)
+    assert w[0] == pytest.approx(1.0) and w[1] == pytest.approx(1.0)
+    assert w[2] == pytest.approx(v["demand.transit.crowding.full_multiplier"])
+    assert w[3] == pytest.approx(v["demand.transit.crowding.max_multiplier"])
+
+
+def test_a_full_tram_sends_riders_to_the_bus_beside_it() -> None:
+    # The little town fills few places, so weigh crowding strongly to see it at work.
+    strong = {
+        "demand.transit.crowding.start_load_factor": 0.0,
+        "demand.transit.crowding.full_multiplier": 40.0,
+        "demand.transit.crowding.max_multiplier": 40.0,
+    }
+    plain = run_demand(
+        json.dumps(two_lines(1)), {"values": {**strong, "demand.transit.crowding.rounds": 0}}, Recorder()
+    )[1]
+    crowded = run_demand(json.dumps(two_lines(1)), {"values": strong}, Recorder())[1]
+    # Without crowding the much faster tram takes every rider; with it, the full tram loses some to the bus.
+    assert riders(plain, "T1") > 0 and riders(plain, "B2") == pytest.approx(0, abs=1e-6)
+    assert riders(crowded, "B2") > 0
+    assert riders(crowded, "T1") < riders(plain, "T1")
+
+
+def test_gives_the_load_factor_of_each_section() -> None:
+    r = run_demand(json.dumps(two_lines(100)), {"values": {}}, Recorder())[1]
+    tram = next(x for x in r["transit"]["lines"] if x["id"] == "T1")
+    assert tram["capacity"] == 100
+    p = tram["patterns"][0]
+    places = r["period_hours"]["am"] * 3600 / p["headway_s"]["am"] * 100
+    assert p["load_factor"]["am"] == pytest.approx([x / places for x in p["load"]["am"]], abs=1e-3)
+    # Without places the line has no load factor and crowding leaves it alone.
+    plain = run_demand(json.dumps(town()), {"values": {}}, Recorder())[1]
+    assert plain["transit"]["lines"][0]["patterns"][0]["load_factor"] == {}

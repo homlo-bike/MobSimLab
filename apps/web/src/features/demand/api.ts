@@ -27,6 +27,11 @@ export interface PatternLoads {
   load: Record<string, number[]>;
   /** The headway in each period the run used, s (null without service); absent in runs made before it. */
   headway_s?: Record<string, number | null>;
+  /**
+   * Riders over places on each section, by period, for a line whose places the run was given; absent in runs
+   * made before crowding was weighed.
+   */
+  load_factor?: Record<string, number[]>;
 }
 
 /** The result of a demand run (worker `DemandModel._result`). */
@@ -58,6 +63,8 @@ export interface DemandResult {
     attractions: Record<Purpose, number>;
     origins: Record<Mode, number>;
     destinations: Record<Mode, number>;
+    /** Users' benefit of the weekday by the zone where the trips are produced (#306); missing in older runs. */
+    user_benefit?: number;
   }[];
   desire_lines: ({ from: string; to: string } & Record<Mode, number>)[];
   /**
@@ -78,7 +85,14 @@ export interface DemandResult {
   }[];
   road: { columns: string[]; links: [number, number, number, number][]; rgap: Record<string, number> };
   transit: {
-    lines: { id: string; name: string; mode: string; patterns: PatternLoads[] }[];
+    lines: {
+      id: string;
+      name: string;
+      mode: string;
+      /** Places per vehicle the run weighed crowding with (null or absent: none). */
+      capacity?: number | null;
+      patterns: PatternLoads[];
+    }[];
     stops: Record<string, { name: string; boardings: number; alightings: number }>;
   };
   /** What the catchment effects did over the weekday (cycle lanes, bike and ride, shared bikes, steps). */
@@ -125,6 +139,12 @@ export interface DemandAppraisal {
   transit_person_km?: number;
   transit_hours?: number;
   value_of_time_per_hour?: number;
+  /**
+   * Minutes a weekday walked to, between and from the stops: by every public transport trip, and by the trips
+   * that would go by car without it (#305); absent for runs made before the health benefit.
+   */
+  transit_walk_minutes?: number;
+  car_switch_walk_minutes?: number;
 }
 
 /** How a run fits the observed data, the rounds it took and the values it fitted. */

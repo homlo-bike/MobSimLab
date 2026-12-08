@@ -6,6 +6,7 @@ import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
 import { liveUz } from "./live/uz";
 import { depotsUz } from "./depots/uz";
+import { lineDesignUz } from "./line-design/uz";
 import { geodataUz } from "./geodata/uz";
 import { tablesUz } from "./tables/uz";
 import { economicsUz } from "./economics/uz";
@@ -290,6 +291,7 @@ export const uz: Messages = {
   "drawing.railway": "temir yoʻl",
   "drawing.street-setups": "koʻchalar sozlamasi",
   "drawing.junction-setups": "chorraha sozlamalari",
+  "drawing.signal-corridors": "svetofor koridorlari",
   "drawing.rail-timetable": "poyezdlar jadvali",
   "drawing.preferences": "loyiha sozlamalari",
   "drawing.costs": "xarajat sozlamalari",
@@ -402,6 +404,7 @@ export const uz: Messages = {
   "prefs.demandStep.calibration": "Kalibrlash",
   "prefs.demandAll": "Barcha bosqichlar",
   "prefs.paramsTitle": "Barcha parametrlar",
+  "prefs.importTitle": "Import",
   "prefs.paramsIntro":
     "Farazlar kutubxonasining har bir qiymati. Barcha transport turlari yoki bittasi uchun o'z qiymatingizni bering; bitta turning qiymati barchasinikidan ustun. Kutubxona qiymati yonida turadi.",
   "prefs.paramsElsewhere":
@@ -598,6 +601,7 @@ export const uz: Messages = {
   ...editorsUz,
   ...cargoBikeUz,
   ...depotsUz,
+  ...lineDesignUz,
   ...geodataUz,
   ...tablesUz,
   ...economicsUz,

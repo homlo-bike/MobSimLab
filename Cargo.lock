@@ -1644,6 +1644,7 @@ name = "rail-design"
 version = "0.1.0"
 dependencies = [
  "engine-msg",
+ "quick-xml",
  "serde",
  "serde_json",
 ]
@@ -2127,6 +2128,7 @@ name = "street-geometry"
 version = "0.1.0"
 dependencies = [
  "abstutil",
+ "depot-layout",
  "geom",
  "osm2streets",
  "serde",

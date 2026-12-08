@@ -64,7 +64,7 @@ The Track tool stays on after a track is finished, ready for the next one. (Afte
 
 After drawing, select the track to change it:
 
-- Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius or level, or to remove it.
+- Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius, its transition length or level, or to remove it. An empty radius takes the largest that fits; an empty transition length takes the one the mode's rules give for the radius and speed, and 0 gives an arc without transition curves.
 - Drag the square handles to make the straight out of a station or switch longer or shorter.
 - Drag a free end onto a connection point, or onto the free end of another track, to connect it.
 - Where an end joins a station, **Start joins** and **End joins** in the panel change which station tracks it joins at that station end, for example from tracks 1–2 to tracks 2–3, without drawing the track again. Only station tracks no other track joins there are offered. Changing a track from single to double (or back) moves each station end to as many station tracks: the ones it joined and the free one beside them. A double track that still joins only one station track is joined to neither there, and the design check says so.
@@ -78,14 +78,37 @@ For the cost estimate in the Tables tab ([Cost tables](cost-tables.md)), a track
 
 ### Import track geometry
 
-A network drawn in a GIS tool does not have to be clicked in again. Choose **Track** (T), set single or double track, level, electrification and use, and click **Import track geometry…** in the panel. Pick a GeoJSON (`.geojson`, `.json`), KML (`.kml`) or KMZ (`.kmz`) file with coordinates in degrees (WGS 84).
+A network drawn in a GIS tool does not have to be clicked in again. In **Project preferences → Import**, under **Railway**, set single or double track, level, electrification and use, and click **Import track geometry…**. These are the same settings for new tracks as the railway tool's **Track** (T) panel. Pick a GeoJSON (`.geojson`, `.json`), KML (`.kml`) or KMZ (`.kmz`) file with coordinates in degrees (WGS 84).
 
 - Every line of the file becomes one track with free ends and the settings you chose. GeoJSON LineString and MultiLineString and KML LineString (also in a MultiGeometry) and `gx:Track` are read. A track takes the name of its feature or placemark.
 - Points and polygons are passed over: stations and switches are not created. Place stations on the imported tracks and join track ends yourself.
 - The line's vertices become the track's corner points. Vertices that change the course by less than 5 m are left out, and the note after the import says how many were kept.
 - The tool fits a curve at each corner point. A curve that the file draws with many short segments comes out as many short curves, which can be tighter than the drawn line and show up in the checks as radii below the minimum. Remove corner points there or set a radius.
-- If nothing is drawn yet, the drawing moves to where the file is, and the map shows the imported tracks.
+- If nothing is drawn yet, the drawing moves to where the file is. Open the railway tool to see and work on the imported tracks.
 - Limits: 50 MB, 2,000 lines, 20,000 corner points after thinning. Heights in the file are not used; the track takes its level from the setting and its heights from the terrain.
+
+### Import LandXML alignments
+
+A railway designed in a civil design tool can be brought in with its curves and heights. In **Project preferences → Import**, under **Railway**, set the settings for new tracks and click **Import LandXML…**. Pick a LandXML 1.2 file (`.xml`).
+
+- Each alignment of the file becomes one track with free ends. Its straights, arcs and clothoids become corner points: the point where the straights on either side meet, with the arc's radius and the clothoids' length as the point's radius and transition length.
+- Where the alignment has a vertical profile (PVIs with parabolic or circular vertical curves), the track keeps it as fixed design heights: the rail top follows the file, not the ground, and the checks warn where it is steeper than the mode allows. If you later change the track's length, the profile is stretched along it.
+- Single or double track comes from the file where it was exported by MobSimLab, otherwise from the settings. Level, electrification and use come from the settings. Station track alignments of MobSimLab's own export are left out, since stations are not created.
+- The file must name its coordinate system with an EPSG code (`CoordinateSystem` with `epsgCode`, an `EPSG:` name or a WKT with an EPSG authority). Grid lengths are turned into true metres with the grid's scale factor. Supported:
+  - UTM on WGS 84 (EPSG:32601–32660 north, 32701–32760 south) and ETRS89 (25828–25838), with Germany's 6-digit zone variants (4647, 5650), and Australia's MGA zones (GDA94 28348–28358, GDA2020 7846–7859), and Italy's RDN2008 UTM zones (6707–6709)
+  - Germany Gauss-Krüger zones 2–5 (31466–31469), Austria (31254–31256), Italy Monte Mario (3003, 3004)
+  - Finland (3067), Sweden (3006), Poland (2180), Greece (2100), Great Britain (27700), France Lambert-93 (2154), Belgium (3812, 31370), Netherlands (28992), and Switzerland (2056, 21781)
+- If nothing is drawn yet, the drawing moves to where the file is. Limits: 50 MB and 2,000 alignments.
+
+### Export alignments for civil and BIM tools
+
+In **Project preferences → Export**, the part **Exchange with civil and BIM tools** has two buttons. It shows once the railway has a track or a station. The buttons download the railway for tools such as 12d, OpenRoads Designer, Carlson Civil and BIM viewers.
+
+- **Export LandXML** writes a LandXML 1.2 file (`<project>-alignments.xml`). Each track is one alignment along its centre line (the middle between the two tracks of a double track), and each station track is a straight alignment of its own. The horizontal geometry is the straights, clothoids and circular arcs the tool fitted. Where the ground heights loaded, each alignment has a vertical profile of the rail top: PVIs with parabolic vertical curves. A `Feature` keeps what LandXML has no place for: single or double track, the track centre distance, and whether it is a station track.
+- **Export IFC 4.3** writes an IFC 4.3 file (`IFC4X3_ADD2`, `<project>-alignments.ifc`). It has the same alignments as `IfcAlignment`, with a horizontal layout and, where there are heights, a vertical layout. The railway is an `IfcRailway`. Each track is a railway part of type TRACK, positioned by its alignment. Each station is a railway part that holds its station tracks and its platforms (boxes of the platform's length, width and height).
+- Both files are in the UTM zone of the drawing's origin on WGS 84, for example EPSG:32633. LandXML gives grid coordinates, and its lengths and radii are grid lengths: the true length times the zone's scale factor there, about 0.9996 to 1.0004. The IFC file keeps the drawing's true metres and georeferences them with a map conversion to the UTM zone. That conversion is exact at the origin and within a few centimetres for 5 km around it.
+- Before the file is made, the ground heights the drawing needs are loaded. If they do not load, the file is still made without vertical profiles and a note says why.
+- Heights are metres above sea level (the geoid) from the terrain source.
 
 ## Heights and gradients
 

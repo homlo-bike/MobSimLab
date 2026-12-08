@@ -6,6 +6,7 @@ import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
 import { liveTr } from "./live/tr";
 import { depotsTr } from "./depots/tr";
+import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
 import { tablesTr } from "./tables/tr";
 import { economicsTr } from "./economics/tr";
@@ -288,6 +289,7 @@ export const tr: Messages = {
   "drawing.railway": "demiryolu",
   "drawing.street-setups": "sokak düzenleri",
   "drawing.junction-setups": "kavşak ayarları",
+  "drawing.signal-corridors": "sinyal koridorları",
   "drawing.rail-timetable": "tren tarifesi",
   "drawing.preferences": "proje tercihleri",
   "drawing.costs": "maliyet ayarları",
@@ -398,6 +400,7 @@ export const tr: Messages = {
   "prefs.demandStep.calibration": "Kalibrasyon",
   "prefs.demandAll": "Tüm adımlar",
   "prefs.paramsTitle": "Tüm parametreler",
+  "prefs.importTitle": "İçe aktar",
   "prefs.paramsIntro":
     "Varsayım kütüphanesinin her değeri. Tüm türler veya tek bir tür için kendi değerinizi girin; bir türün değeri tüm türler için olandan önce gelir. Kütüphanenin değeri yanında kalır.",
   "prefs.paramsElsewhere":
@@ -592,6 +595,7 @@ export const tr: Messages = {
   ...editorsTr,
   ...cargoBikeTr,
   ...depotsTr,
+  ...lineDesignTr,
   ...geodataTr,
   ...tablesTr,
   ...economicsTr,

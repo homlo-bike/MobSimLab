@@ -68,6 +68,19 @@ describe("road run settings", () => {
     expect(roadParams.safeParse({ from_s: 25200, to_s: 32400, warmup_s: 1800, seed: 3 }).success).toBe(true);
   });
 
+  it("takes a second peak after the first, and refuses one that overlaps it or ends before it starts", () => {
+    const morning = { from_s: 7 * 3600, to_s: 9 * 3600 };
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 16 * 3600, to_s: 18 * 3600 } }).success).toBe(
+      true,
+    );
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 8 * 3600, to_s: 10 * 3600 } }).success).toBe(
+      false,
+    );
+    expect(roadParams.safeParse({ ...morning, second: { from_s: 18 * 3600, to_s: 16 * 3600 } }).success).toBe(
+      false,
+    );
+  });
+
   it("refuses a period that ends before it starts or is longer than 12 hours", () => {
     expect(roadParams.safeParse({ from_s: 32400, to_s: 25200 }).success).toBe(false);
     expect(roadParams.safeParse({ from_s: 0, to_s: 13 * 3600 }).success).toBe(false);
@@ -95,6 +108,23 @@ describe("road scenario", () => {
     );
   });
 
+  it("takes the junction report's values and the second peak's lines, and refuses values out of range", () => {
+    const values = {
+      saturation_pcphpl: 1900,
+      left_factor: 0.95,
+      right_factor: 0.85,
+      lost_s: 4,
+      bus_pce: 2,
+      allway_headway_s: 4,
+    };
+    const ok = { ...scenario(), junction_report: values, second: { lines: scenario().lines } };
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    expect(roadScenario.safeParse({ ...ok, junction_report: { ...values, left_factor: 2 } }).success).toBe(
+      false,
+    );
+    expect(roadScenario.safeParse({ ...ok, junction_report: { ...values, extra: 1 } }).success).toBe(false);
+  });
+
   it("takes each line's dwells from passengers with one per point", () => {
     const ok = scenario();
     const n = ok.lines[0]!.points.length;
@@ -105,6 +135,52 @@ describe("road scenario", () => {
     const bad = scenario();
     (bad.lines[0] as Record<string, unknown>).stop_dwells = [{ hour_s: 7 * 3600, dwell_s: [30] }];
     expect(roadScenario.safeParse(bad).success).toBe(false);
+  });
+
+  it("takes signal priority for lines and junctions with its values, and refuses unknown actions", () => {
+    const values = {
+      detect_m: 100,
+      max_extension_s: 15,
+      min_green_s: 7,
+      insert_green_s: 8,
+      yellow_s: 3,
+      late_s: 120,
+    };
+    const ok = { ...scenario(), signal_priority: values };
+    (ok.lines[0] as Record<string, unknown>).signal_priority = { when: "late", actions: ["extend", "early"] };
+    (ok as Record<string, unknown>).junctions = [
+      { nodes: [1], signal_priority: { mode: "own", actions: ["insert"], detect_m: 80 } },
+      { nodes: [2], signal_priority: { mode: "off" } },
+    ];
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    const bad = structuredClone(ok);
+    (bad.lines[0] as Record<string, unknown>).signal_priority = { when: "late", actions: ["skip"] };
+    expect(roadScenario.safeParse(bad).success).toBe(false);
+    expect(roadScenario.safeParse({ ...ok, signal_priority: { ...values, detect_m: 5 } }).success).toBe(
+      false,
+    );
+  });
+
+  it("takes the corridors' signal plans, and refuses a corridor of one junction or an unknown field", () => {
+    const junction = (n: number, offset: number) => ({
+      nodes: [n],
+      main: [10, 11],
+      main_green_s: 40,
+      cross_green_s: 24,
+      offset_s: offset,
+    });
+    const corridor = {
+      name: "Main",
+      cycle_s: 74,
+      weight_a: 0.5,
+      junctions: [junction(1, 0), junction(2, 18)],
+    };
+    const ok = { ...scenario(), signal_plan: { corridors: [corridor] } };
+    expect(roadScenario.safeParse(ok).success).toBe(true);
+    const one = { ...corridor, junctions: [junction(1, 0)] };
+    expect(roadScenario.safeParse({ ...ok, signal_plan: { corridors: [one] } }).success).toBe(false);
+    const extra = { ...corridor, colour: "red" };
+    expect(roadScenario.safeParse({ ...ok, signal_plan: { corridors: [extra] } }).success).toBe(false);
   });
 
   it("needs a leg for every point and at least one line", () => {

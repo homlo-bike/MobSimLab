@@ -6,6 +6,7 @@ import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
 import { liveVi } from "./live/vi";
 import { depotsVi } from "./depots/vi";
+import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
 import { tablesVi } from "./tables/vi";
 import { economicsVi } from "./economics/vi";
@@ -286,6 +287,7 @@ export const vi: Messages = {
   "drawing.railway": "đường sắt",
   "drawing.street-setups": "cấu hình đường phố",
   "drawing.junction-setups": "thiết lập nút giao",
+  "drawing.signal-corridors": "hành lang tín hiệu",
   "drawing.rail-timetable": "lịch tàu",
   "drawing.preferences": "tùy chọn dự án",
   "drawing.costs": "cài đặt chi phí",
@@ -397,6 +399,7 @@ export const vi: Messages = {
   "prefs.demandStep.calibration": "Hiệu chỉnh",
   "prefs.demandAll": "Tất cả các bước",
   "prefs.paramsTitle": "Tất cả tham số",
+  "prefs.importTitle": "Nhập",
   "prefs.paramsIntro":
     "Mọi giá trị trong thư viện giả định. Đặt giá trị của bạn cho mọi phương thức hoặc cho một phương thức; giá trị của một phương thức được ưu tiên hơn giá trị cho mọi phương thức. Giá trị thư viện hiển thị bên cạnh.",
   "prefs.paramsElsewhere":
@@ -587,6 +590,7 @@ export const vi: Messages = {
   ...editorsVi,
   ...cargoBikeVi,
   ...depotsVi,
+  ...lineDesignVi,
   ...geodataVi,
   ...tablesVi,
   ...economicsVi,

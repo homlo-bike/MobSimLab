@@ -5,6 +5,10 @@ import { RateLimitService } from "../iam/rate-limit.service";
 import { StreetNetworkModule } from "../street-network/street-network.module";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { PluginsModule } from "../plugins/plugins.module";
+import { MslabContentsService } from "../mslab/contents";
+import { ProjectResultsService } from "../projects/results";
+import { BenefitsModule } from "../benefits/benefits.module";
+import { ProjectRunsService } from "../simulation/project-runs";
 import { SimulationModule } from "../simulation/simulation.module";
 import { AccessService } from "./access.service";
 import { AgentsController } from "./agents.controller";
@@ -20,7 +24,7 @@ import { ScenariosService } from "./scenarios.service";
  * the analyses agents run. MobSimLab never calls a model; agents connect from outside.
  */
 @Module({
-  imports: [StreetNetworkModule, SimulationModule, PluginsModule],
+  imports: [StreetNetworkModule, SimulationModule, PluginsModule, BenefitsModule],
   controllers: [McpController, OAuthController, AgentsController],
   providers: [
     AuditService,
@@ -31,6 +35,9 @@ import { ScenariosService } from "./scenarios.service";
     AnalysisService,
     AccessService,
     NetworkService,
+    ProjectResultsService,
+    MslabContentsService,
+    ProjectRunsService,
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },
   ],
 })

@@ -2300,6 +2300,81 @@
         Transit is commonly called competitive within about 1.5 times the car time and poor beyond about 2 times;
         pairs with no public transport path at all are always listed.
 
+- key: demand.transit.crowding.start_load_factor
+  label: "Public transport assignment: load factor at which crowding starts to weigh on the ride"
+  group: Demand
+  unit: share
+  used_by:
+    - "transit assignment: crowding"
+  values:
+    - context:
+        mode: "*"
+      low: 0.3
+      central: 0.5
+      high: 0.8
+      basis: educated-guess
+      sources:
+        - wardman-whelan-2011
+        - mobsimlab-derivation
+      check: unverified
+      rationale: "Load factor is riders over places (seats and standing). Riders mind the crowd once most seats are taken, about a third to a half of the places on buses and metro."
+
+- key: demand.transit.crowding.full_multiplier
+  label: "Public transport assignment: weight of a minute on board when every place is taken"
+  group: Demand
+  unit: ×
+  used_by:
+    - "transit assignment: crowding"
+  values:
+    - context:
+        mode: "*"
+      low: 1.4
+      central: 1.6
+      high: 2.0
+      basis: documented
+      sources:
+        - wardman-whelan-2011
+      check: unverified
+      rationale: "Wardman and Whelan's review puts a standing minute at about 1.5 to 2 uncrowded minutes. The weight rises in a straight line from 1 at the start load factor to this value at a load factor of 1."
+
+- key: demand.transit.crowding.max_multiplier
+  label: "Public transport assignment: highest weight of a minute on board in an overfull vehicle"
+  group: Demand
+  unit: ×
+  used_by:
+    - "transit assignment: crowding"
+  values:
+    - context:
+        mode: "*"
+      low: 2.0
+      central: 2.5
+      high: 3.0
+      basis: educated-guess
+      sources:
+        - wardman-whelan-2011
+        - mobsimlab-derivation
+      check: unverified
+      rationale: "Beyond a load factor of 1 people are left behind rather than squeezed in, so the weight stops here and an overloaded line still carries riders with no other way."
+
+- key: demand.transit.crowding.rounds
+  label: "Public transport assignment: rounds of assignment with crowding (0 for none)"
+  group: Demand
+  unit: iterations
+  used_by:
+    - "transit assignment: crowding"
+  values:
+    - context:
+        mode: "*"
+      low: 3
+      central: 5
+      high: 10
+      basis: educated-guess
+      sources:
+        - spiess-florian-1989
+        - mobsimlab-derivation
+      check: unverified
+      rationale: "Each round weighs every section by its crowding and assigns again; the loads are averaged over the rounds, which settle in a few. 0 assigns once without crowding."
+
 - key: demand.cycle.factor.track
   label: "Catchment: a metre on a separate cycle track counts as this much of a metre on a plain street"
   group: Demand
@@ -2398,6 +2473,7 @@
   group: Demand
   unit: m
   used_by:
+    - "journey planner bike and ride"
     - "skims and transit assignment: bike-and-ride access for people with a bicycle"
   values:
     - context:
@@ -2434,6 +2510,7 @@
   group: Demand
   unit: min
   used_by:
+    - "journey planner bike and ride"
     - "skims and transit assignment: bike-and-ride access"
   values:
     - context:

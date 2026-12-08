@@ -6,6 +6,7 @@ import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
 import { liveHa } from "./live/ha";
 import { depotsHa } from "./depots/ha";
+import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
 import { tablesHa } from "./tables/ha";
 import { economicsHa } from "./economics/ha";
@@ -288,6 +289,7 @@ export const ha: Messages = {
   "drawing.railway": "layin dogo",
   "drawing.street-setups": "tsarin tituna",
   "drawing.junction-setups": "saitunan mahaɗu",
+  "drawing.signal-corridors": "hanyoyin wucewa na fitilu",
   "drawing.rail-timetable": "jadawalin jirgin ƙasa",
   "drawing.preferences": "zaɓuɓɓukan aiki",
   "drawing.costs": "saitunan kuɗi",
@@ -400,6 +402,7 @@ export const ha: Messages = {
   "prefs.demandStep.calibration": "Daidaitawa",
   "prefs.demandAll": "Duk matakai",
   "prefs.paramsTitle": "Duk sigogi",
+  "prefs.importTitle": "Shigo da",
   "prefs.paramsIntro":
     "Kowace ƙima ta ɗakin zato. Saka naka don duk hanyoyi ko don hanya ɗaya; ƙimar hanya ɗaya ta fi ta duk hanyoyi. Ƙimar ɗakin tana gefe.",
   "prefs.paramsElsewhere":
@@ -593,6 +596,7 @@ export const ha: Messages = {
   ...editorsHa,
   ...cargoBikeHa,
   ...depotsHa,
+  ...lineDesignHa,
   ...geodataHa,
   ...tablesHa,
   ...economicsHa,

@@ -61,6 +61,20 @@ flowchart LR
 
 Dwell = door open/close time + max over door channels of (alighting + boarding × per-passenger time), with per-passenger time depending on floor (low/high), fare collection (on-board, off-board), crowding factor, and number of door channels (from the vehicle's door definitions). Defaults from TCQSM, marked as assumptions. The passenger engine computes boarders/alighters and sends the dwell time to SUMO via `traci.vehicle.setStop(... duration)`. In the road run (Phase 5) the app works the boarders and alighters out per stop and hour from the system test's passenger loads and the street line's door channels and fare collection (on board: front-door boarding at `dwell.board_s_per_pax_on_board_fare`; off board: all doors), and sends them as each line's `stop_dwells`; the worker writes them as the SUMO stops' `duration`, never below the line's dwell.
 
+### 3.3a Junction capacity report
+
+The road run reports every junction the transit vehicles drive through that is signalised, priority (give way), priority-stop, all-way stop or part of a roundabout (`worker/.../jobs/road/junctions.py`). Per approach and lane group (lanes with the same movements; bus-only lanes apart): volume, delay and the 95th percentile queue are **measured** in the SUMO run (`laneData` with internal lanes over `[from_s, to_s)`, a second `laneData` for the line `vType`s to count them at `road.junction_bus_pce`; queues sampled every 5 s per step hook in `run_sumo`); capacity is **HCM 7th edition**: signals from the green and yellow time sampled per link index less `road.junction_lost_time_s` per green start × saturation flow × turn factors; give way and stop from the gap acceptance capacity (eq. 20-36) against the measured flow of the prohibiting links (`node.forbids`); all-way stop from a fixed headway; roundabouts from eq. 22-1/22-2 against the circulating flow. Shared lanes combine their movements harmonically by volume. LOS from HCM exhibits 19-8 and 20-2/22-8, F when v/c > 1. Result `junctions`, worst first.
+
+A run may carry `params.second` and `scenario.second.lines`: after the first period the worker runs the second on the same network (`_run_period`, own planning, background traffic, SUMO run and results in `result.second`, no replay).
+
+### 3.3b Transit signal priority
+
+`worker/.../jobs/road/priority.py` gives street line vehicles priority at fixed-time SUMO lights (TCRP Report 118 practice), as a step hook beside the junction sampler. Rules come from each line (`signal_priority {when: always|late, actions}`) with per-junction overrides from the GIS setups (`mode off|own`, own actions and call distance, OSM nodes mapped to tls ids). Each step, every active line vehicle's next light (`getNextTLS`) within the call distance calls once per approach; a late-only line calls only when its last passed stop departed more than `late_s` after the plan. The light answers with the first allowed action: green extension (`setPhaseDuration`, capped per green), early green (cut the current phase to the remaining minimum green, when the vehicle's green phase is next) or phase insertion (yellow, the vehicle's link green for `insert_green_s`, yellow, then the interrupted phase resumes with its remaining time; once per cycle) via `setRedYellowGreenState`. When any line has priority, `_run_period` runs the period again without it in `without/` (own laneData and tripinfo) and `priority.summary` compares lines (circuit, lost at signals, punctuality) and signalised junctions (calls, actions, volume-weighted car-lane delay per approach). Result `priority`; Parquet `priority_lines`, `priority_junctions`.
+
+### 3.3c Corridor signal plans
+
+The web app plans a corridor (`apps/web/src/features/signal-plan/plan.ts`): two stages per junction, Webster's cycle per junction within the library's limits, the corridor's common cycle the longest of them, green splits by critical flow ratio, and offsets by coordinate descent over whole seconds on the direction-weighted green bands (cars at a set speed, or a street line's running and dwell times). The scenario carries `signal_plan.corridors[]` (nodes, `main` OSM ways, greens, offset). `worker/.../jobs/road/corridor.py` maps each junction to its SUMO tls, sorts its phases into main, cross and between stages by the links from the main ways, rotates and scales them to the plan and writes a `corridor` program with the offset (`corridors.add.xml`). Lights with a stage missing keep their program (note `road.note.corridorLightsKept`). The run records the line vehicles' paths along each corridor, then runs again without the plan in `without_plan/`; `corridor.summary` compares each line's time through each way and the car delay on the main and cross approaches. Result `corridors`; Parquet `corridor_lines`, `corridor_junctions`.
+
 ### 3.4 Trolleybuses and battery buses
 
 Trolleybus edges carry wire availability; off-wire sections use battery. SUMO's battery device (`device.battery`) with our vehicle energy parameters; charging stations at depots and terminals (`chargingStation`). Running out of energy is a run event and the vehicle stops (no magic recharge).
@@ -157,7 +171,8 @@ Generated layout is a set of persistent objects (slots, aisles) that users can e
 
 Built (ADR-0043): a depot is shared by every street line whose mode it takes and whose vehicle fits a slot;
 road depots take bus, BRT, trolleybus and intercity bus (trams use track depots, §4.6). Lanes are
-drive-through (first in, first out); straight bays have two-way aisles, angled bays (60°, 45°) one-way aisles.
+drive-through (first in, first out), or dead ends where vehicles back in or back out (#292), which the network
+gives as a two-way lane edge to the closed end; straight bays have two-way aisles, angled bays (60°, 45°) one-way aisles.
 The Create tab's depot tool draws the depot and saves it as the drawing kind `depots`
 (`contracts/depot.schema.json`); `crates/depot-layout` lays it out, checks the swept path into and out of each
 lane, builds the driving network from the entrances to the exits, gives every vehicle of the lines a slot and

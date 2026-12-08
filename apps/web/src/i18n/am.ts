@@ -6,6 +6,7 @@ import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
 import { liveAm } from "./live/am";
 import { depotsAm } from "./depots/am";
+import { lineDesignAm } from "./line-design/am";
 import { geodataAm } from "./geodata/am";
 import { tablesAm } from "./tables/am";
 import { economicsAm } from "./economics/am";
@@ -280,6 +281,7 @@ export const am: Messages = {
   "drawing.railway": "የባቡር መስመር",
   "drawing.street-setups": "የመንገድ ቅንብሮች",
   "drawing.junction-setups": "የመገናኛ ቅንብሮች",
+  "drawing.signal-corridors": "የመብራት ኮሪደሮች",
   "drawing.rail-timetable": "የባቡር የጊዜ ሰሌዳ",
   "drawing.preferences": "የፕሮጀክት ምርጫዎች",
   "drawing.costs": "የወጪ ቅንብሮች",
@@ -388,6 +390,7 @@ export const am: Messages = {
   "prefs.demandStep.calibration": "ማስተካከያ",
   "prefs.demandAll": "ሁሉም ደረጃዎች",
   "prefs.paramsTitle": "ሁሉም መለኪያዎች",
+  "prefs.importTitle": "አስገባ",
   "prefs.paramsIntro":
     "የግምት ቤተ-መጻሕፍት እያንዳንዱ እሴት። ለሁሉም ዘዴዎች ወይም ለአንድ ዘዴ የራስዎን እሴት ያስቀምጡ፤ የአንድ ዘዴ እሴት ከሁሉም ዘዴዎች እሴት ይቀድማል። የቤተ-መጻሕፍቱ እሴት ከጎኑ ይቆያል።",
   "prefs.paramsElsewhere":
@@ -575,6 +578,7 @@ export const am: Messages = {
   ...editorsAm,
   ...cargoBikeAm,
   ...depotsAm,
+  ...lineDesignAm,
   ...geodataAm,
   ...tablesAm,
   ...economicsAm,

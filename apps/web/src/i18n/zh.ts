@@ -6,6 +6,7 @@ import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
 import { liveZh } from "./live/zh";
 import { depotsZh } from "./depots/zh";
+import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
 import { tablesZh } from "./tables/zh";
 import { economicsZh } from "./economics/zh";
@@ -279,6 +280,7 @@ export const zh: Messages = {
   "drawing.railway": "铁路",
   "drawing.street-setups": "街道设置",
   "drawing.junction-setups": "路口设置",
+  "drawing.signal-corridors": "信号走廊",
   "drawing.rail-timetable": "铁路时刻表",
   "drawing.preferences": "项目偏好设置",
   "drawing.costs": "费用设置",
@@ -384,6 +386,7 @@ export const zh: Messages = {
   "prefs.demandStep.calibration": "校准",
   "prefs.demandAll": "全部步骤",
   "prefs.paramsTitle": "全部参数",
+  "prefs.importTitle": "导入",
   "prefs.paramsIntro":
     "假设库中的每个值。可为所有方式或单一方式设置自己的值；单一方式的值优先于所有方式的值。库中的值显示在旁边。",
   "prefs.paramsElsewhere":
@@ -567,6 +570,7 @@ export const zh: Messages = {
   ...editorsZh,
   ...cargoBikeZh,
   ...depotsZh,
+  ...lineDesignZh,
   ...geodataZh,
   ...tablesZh,
   ...economicsZh,

@@ -6,6 +6,7 @@ import { cargoBikeTe } from "./cargo-bike/te";
 import { commentsTe } from "./comments/te";
 import { liveTe } from "./live/te";
 import { depotsTe } from "./depots/te";
+import { lineDesignTe } from "./line-design/te";
 import { geodataTe } from "./geodata/te";
 import { tablesTe } from "./tables/te";
 import { economicsTe } from "./economics/te";
@@ -288,6 +289,7 @@ export const te: Messages = {
   "drawing.railway": "రైల్వే",
   "drawing.street-setups": "వీధి అమరికలు",
   "drawing.junction-setups": "కూడళ్ల సెట్టింగ్‌లు",
+  "drawing.signal-corridors": "సిగ్నల్ కారిడార్లు",
   "drawing.rail-timetable": "రైలు సమయపట్టిక",
   "drawing.preferences": "ప్రాజెక్టు ప్రాధాన్యతలు",
   "drawing.costs": "ఖర్చు సెట్టింగ్‌లు",
@@ -398,6 +400,7 @@ export const te: Messages = {
   "prefs.demandStep.calibration": "క్రమాంకనం",
   "prefs.demandAll": "అన్ని దశలు",
   "prefs.paramsTitle": "అన్ని పరామితులు",
+  "prefs.importTitle": "దిగుమతి",
   "prefs.paramsIntro":
     "అంచనాల లైబ్రరీలోని ప్రతి విలువ. అన్ని రవాణా విధానాలకు లేదా ఒక విధానానికి మీ విలువ ఇవ్వండి; ఒక విధానపు విలువ అన్నింటి విలువ కంటే ముందుంటుంది. లైబ్రరీ విలువ పక్కనే ఉంటుంది.",
   "prefs.paramsElsewhere":
@@ -589,6 +592,7 @@ export const te: Messages = {
   ...editorsTe,
   ...cargoBikeTe,
   ...depotsTe,
+  ...lineDesignTe,
   ...geodataTe,
   ...tablesTe,
   ...economicsTe,

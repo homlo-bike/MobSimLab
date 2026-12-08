@@ -10,11 +10,12 @@ import { hashToken } from "../auth/session.service";
 
 /** Scopes an agent can be granted (ADR-0035 §2). */
 export const SCOPES = {
-  "project:read": "Read your agent scenarios: stops, lines, service levels and validation results",
+  "project:read":
+    "Read your agent scenarios (stops, lines, service levels and validation results) and your projects: everything they have saved, their results, value history and assumptions report",
   "analysis:run": "Run analyses: stop spacing, walk coverage, catchments, journeys and benchmarks",
   "scenario:write": "Create agent scenarios and change them (never the base network, sharing or users)",
   "simulation:run":
-    "Read your projects' saved simulation runs, and start, stop and rerun rail capacity runs and settings sweeps where you are an Owner or Editor",
+    "Read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps and road runs where you are an Owner or Editor",
 } as const;
 export type Scope = keyof typeof SCOPES;
 export const SCOPE_IDS = Object.keys(SCOPES) as Scope[];

@@ -6,6 +6,7 @@ import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
 import { liveIg } from "./live/ig";
 import { depotsIg } from "./depots/ig";
+import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
 import { tablesIg } from "./tables/ig";
 import { economicsIg } from "./economics/ig";
@@ -288,6 +289,7 @@ export const ig: Messages = {
   "drawing.railway": "ụzọ ụgbọ oloko",
   "drawing.street-setups": "nhazi okporo ụzọ",
   "drawing.junction-setups": "ntọala nkwụkọ ụzọ",
+  "drawing.signal-corridors": "kọridọ ọkụ",
   "drawing.rail-timetable": "usoro oge ụgbọ oloko",
   "drawing.preferences": "mmasị ọrụ",
   "drawing.costs": "ntọala ego",
@@ -400,6 +402,7 @@ export const ig: Messages = {
   "prefs.demandStep.calibration": "Nhazi",
   "prefs.demandAll": "Nzọụkwụ niile",
   "prefs.paramsTitle": "Paramita niile",
+  "prefs.importTitle": "Bubata",
   "prefs.paramsIntro":
     "Uru ọ bụla nke ọbá echiche. Tọọ nke gị maka ụzọ niile ma ọ bụ otu ụzọ; uru otu ụzọ na-akarị nke ụzọ niile. Uru ọbá ahụ na-anọ n'akụkụ.",
   "prefs.paramsElsewhere":
@@ -593,6 +596,7 @@ export const ig: Messages = {
   ...editorsIg,
   ...cargoBikeIg,
   ...depotsIg,
+  ...lineDesignIg,
   ...geodataIg,
   ...tablesIg,
   ...economicsIg,

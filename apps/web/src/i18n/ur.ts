@@ -6,6 +6,7 @@ import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
 import { liveUr } from "./live/ur";
 import { depotsUr } from "./depots/ur";
+import { lineDesignUr } from "./line-design/ur";
 import { geodataUr } from "./geodata/ur";
 import { tablesUr } from "./tables/ur";
 import { economicsUr } from "./economics/ur";
@@ -288,6 +289,7 @@ export const ur: Messages = {
   "drawing.railway": "ریلوے",
   "drawing.street-setups": "سڑکوں کی ترتیب",
   "drawing.junction-setups": "چوراہوں کی ترتیبات",
+  "drawing.signal-corridors": "سگنل کوریڈور",
   "drawing.rail-timetable": "ریل کا ٹائم ٹیبل",
   "drawing.preferences": "منصوبے کی ترجیحات",
   "drawing.costs": "لاگت کی ترتیبات",
@@ -399,6 +401,7 @@ export const ur: Messages = {
   "prefs.demandStep.calibration": "انشانکن",
   "prefs.demandAll": "تمام قدم",
   "prefs.paramsTitle": "تمام پیرامیٹر",
+  "prefs.importTitle": "درآمد",
   "prefs.paramsIntro":
     "مفروضات کی لائبریری کی ہر قدر۔ تمام طریقوں یا ایک طریقے کے لیے اپنی قدر رکھیں؛ ایک طریقے کی قدر تمام طریقوں والی پر فوقیت رکھتی ہے۔ لائبریری کی قدر ساتھ رہتی ہے۔",
   "prefs.paramsElsewhere":
@@ -593,6 +596,7 @@ export const ur: Messages = {
   ...editorsUr,
   ...cargoBikeUr,
   ...depotsUr,
+  ...lineDesignUr,
   ...geodataUr,
   ...tablesUr,
   ...economicsUr,

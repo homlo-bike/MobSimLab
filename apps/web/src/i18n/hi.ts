@@ -6,6 +6,7 @@ import { cargoBikeHi } from "./cargo-bike/hi";
 import { commentsHi } from "./comments/hi";
 import { liveHi } from "./live/hi";
 import { depotsHi } from "./depots/hi";
+import { lineDesignHi } from "./line-design/hi";
 import { geodataHi } from "./geodata/hi";
 import { tablesHi } from "./tables/hi";
 import { economicsHi } from "./economics/hi";
@@ -288,6 +289,7 @@ export const hi: Messages = {
   "drawing.railway": "रेलवे",
   "drawing.street-setups": "सड़क सेटअप",
   "drawing.junction-setups": "चौराहों की सेटिंग",
+  "drawing.signal-corridors": "सिग्नल कॉरिडोर",
   "drawing.rail-timetable": "रेल समय-सारणी",
   "drawing.preferences": "प्रोजेक्ट प्राथमिकताएँ",
   "drawing.costs": "लागत सेटिंग्स",
@@ -398,6 +400,7 @@ export const hi: Messages = {
   "prefs.demandStep.calibration": "अंशांकन",
   "prefs.demandAll": "सभी चरण",
   "prefs.paramsTitle": "सभी पैरामीटर",
+  "prefs.importTitle": "आयात",
   "prefs.paramsIntro":
     "मान्यता लाइब्रेरी का हर मान। सभी साधनों या एक साधन के लिए अपना मान रखें; एक साधन का मान सभी साधनों वाले मान से ऊपर है। लाइब्रेरी का मान साथ में दिखता है।",
   "prefs.paramsElsewhere":
@@ -590,6 +593,7 @@ export const hi: Messages = {
   ...editorsHi,
   ...cargoBikeHi,
   ...depotsHi,
+  ...lineDesignHi,
   ...geodataHi,
   ...tablesHi,
   ...economicsHi,

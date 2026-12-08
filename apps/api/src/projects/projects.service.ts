@@ -582,6 +582,42 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: which drawings a project the caller may read has saved, without their documents: kind, version,
+   * when and by whom last saved, and size of the document as JSON text. Kinds never saved are absent.
+   */
+  async drawingList(
+    actor: ProjectActor,
+    id: string,
+  ): Promise<(Omit<ProjectDrawing, "doc"> & { bytes: number })[]> {
+    await this.load(actor, id, "read");
+    const rows = await this.db
+      .selectFrom("project.drawing as d")
+      .leftJoin("iam.user as du", "du.id", "d.updated_by")
+      .select([
+        "d.kind",
+        "d.schema_version",
+        "d.version",
+        "d.updated_at",
+        "d.updated_by",
+        "du.display_name as updated_by_name",
+        sql<number>`octet_length(d.doc::text)`.as("bytes"),
+      ])
+      .where("d.project_id", "=", id)
+      .orderBy("d.kind")
+      .execute();
+    return rows
+      .filter((r) => Object.hasOwn(DRAWING_KINDS, r.kind))
+      .map((r) => ({
+        kind: r.kind as DrawingKind,
+        schemaVersion: r.schema_version,
+        version: r.version,
+        updatedAt: r.updated_at.toISOString(),
+        updatedBy: r.updated_by ? { id: r.updated_by, displayName: r.updated_by_name } : null,
+        bytes: Number(r.bytes),
+      }));
+  }
+
+  /**
    * Purpose: save one drawing of a project. Owners and Editors (05 §3.2).
    * Inputs: the kind, the whole document (already checked against its outline), and `baseVersion`: the version
    * the caller started from, or null when the caller has never seen a saved drawing of this kind.

@@ -6,6 +6,7 @@ import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
 import { liveId } from "./live/id";
 import { depotsId } from "./depots/id";
+import { lineDesignId } from "./line-design/id";
 import { geodataId } from "./geodata/id";
 import { tablesId } from "./tables/id";
 import { economicsId } from "./economics/id";
@@ -289,6 +290,7 @@ export const id: Messages = {
   "drawing.railway": "jalur kereta",
   "drawing.street-setups": "pengaturan jalan",
   "drawing.junction-setups": "pengaturan persimpangan",
+  "drawing.signal-corridors": "koridor sinyal",
   "drawing.rail-timetable": "jadwal kereta",
   "drawing.preferences": "preferensi proyek",
   "drawing.costs": "pengaturan biaya",
@@ -401,6 +403,7 @@ export const id: Messages = {
   "prefs.demandStep.calibration": "Kalibrasi",
   "prefs.demandAll": "Semua langkah",
   "prefs.paramsTitle": "Semua parameter",
+  "prefs.importTitle": "Impor",
   "prefs.paramsIntro":
     "Setiap nilai pustaka asumsi. Tetapkan nilai Anda untuk semua moda atau untuk satu moda; nilai satu moda mengalahkan nilai untuk semua moda. Nilai pustaka tetap di sampingnya.",
   "prefs.paramsElsewhere":
@@ -594,6 +597,7 @@ export const id: Messages = {
   ...editorsId,
   ...cargoBikeId,
   ...depotsId,
+  ...lineDesignId,
   ...geodataId,
   ...tablesId,
   ...economicsId,

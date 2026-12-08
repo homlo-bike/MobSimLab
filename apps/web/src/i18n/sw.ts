@@ -6,6 +6,7 @@ import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
 import { liveSw } from "./live/sw";
 import { depotsSw } from "./depots/sw";
+import { lineDesignSw } from "./line-design/sw";
 import { geodataSw } from "./geodata/sw";
 import { tablesSw } from "./tables/sw";
 import { economicsSw } from "./economics/sw";
@@ -287,6 +288,7 @@ export const sw: Messages = {
   "drawing.railway": "reli",
   "drawing.street-setups": "mipangilio ya barabara",
   "drawing.junction-setups": "mipangilio ya makutano",
+  "drawing.signal-corridors": "korido za taa",
   "drawing.rail-timetable": "ratiba ya reli",
   "drawing.preferences": "mapendeleo ya mradi",
   "drawing.costs": "mipangilio ya gharama",
@@ -399,6 +401,7 @@ export const sw: Messages = {
   "prefs.demandStep.calibration": "Urekebishaji",
   "prefs.demandAll": "Hatua zote",
   "prefs.paramsTitle": "Vigezo vyote",
+  "prefs.importTitle": "Leta",
   "prefs.paramsIntro":
     "Kila thamani ya maktaba ya dhana. Weka yako kwa njia zote au kwa njia moja; thamani ya njia moja inatangulia ile ya njia zote. Thamani ya maktaba hubaki kando.",
   "prefs.paramsElsewhere":
@@ -592,6 +595,7 @@ export const sw: Messages = {
   ...editorsSw,
   ...cargoBikeSw,
   ...depotsSw,
+  ...lineDesignSw,
   ...geodataSw,
   ...tablesSw,
   ...economicsSw,
