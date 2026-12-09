@@ -12,6 +12,8 @@ import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { applyPatch, MAX_PATCH_OPS, PatchError, patchOp, type PatchOp } from "./json-patch";
 import { AgentRefusal, Raw } from "./raw";
+import { registerDepotTools } from "./depot.tools";
+import { registerGisTools } from "./gis.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -435,6 +437,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   const runs = d.projectRuns;
   if (runs) registerRailTools(h, { projectRuns: runs });
   if (runs) registerLayoutTools(h, { projectRuns: runs });
+  if (runs) registerDepotTools(h, { projectRuns: runs });
+  registerGisTools(h, { projects: d.projects, ...(runs ? { projectRuns: runs } : {}) });
   if (runs) {
     const lonlat = z
       .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
@@ -479,6 +483,15 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         .max(1439 + 1440)
         .optional()
         .describe("minutes after midnight; past midnight is more than 1440"),
+      depot: z
+        .string()
+        .trim()
+        .min(1)
+        .max(120)
+        .optional()
+        .describe(
+          "the road depot the line pulls out of and in to: a depot's id or name (read_depots), auto (the closest the vehicle fits; new lines start with it) or none",
+        ),
     };
     const baseVersion = z
       .number()
@@ -500,6 +513,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       off_peak_headway_min?: number;
       first_departure_min?: number;
       last_departure_min?: number;
+      depot?: string;
     };
     const change = async (action: StreetLineAsk["action"], a: LineArgs, tool: string) => {
       const ask: StreetLineAsk = {
@@ -513,6 +527,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(a.off_peak_headway_min !== undefined ? { offPeakHeadwayMin: a.off_peak_headway_min } : {}),
         ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
         ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
+        ...(a.depot !== undefined ? { depot: a.depot } : {}),
       };
       let r;
       try {
