@@ -525,6 +525,12 @@ export const editorsUk = {
   "rail.takeover.button": "Взяти ({count})",
   "rail.takeover.done":
     "Взято як колії: {count} ліній, {km} км. Тепер їх можна редагувати як намальовані колії.",
+  "rail.takeover.places": "Також перенести станції та стрілки",
+  "rail.takeover.placesSummary": "Разом із ними: станцій — {stations}, стрілок — {switches} з OSM.",
+  "rail.takeover.noRoom": "Немає місця між стрілками для цих станцій: {names}.",
+  "rail.takeover.donePlaces": "Зі станціями ({stations}) і стрілками ({switches}).",
+  "rail.takeover.threeWay":
+    "Ця стрілка та сусідня замінюють трійну стрілку з OpenStreetMap, якої немає в каталозі. Перевірте їх.",
   "rail.edit.joinModes":
     "Колії різних видів транспорту не можна з'єднати в одну колію. Спершу задайте обом однаковий вид.",
   "rail.tool.split": "Розділити або з'єднати колію",

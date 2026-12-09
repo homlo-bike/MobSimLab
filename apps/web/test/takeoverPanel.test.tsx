@@ -3,7 +3,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { describe, expect, it, vi } from "vitest";
 import type { RailEditorEngine } from "../src/features/railways/editorEngine";
 import { TakeoverPanel } from "../src/features/railways/TakeoverPanel";
-import type { Network, TakeoverFilter, TakeoverLine } from "../src/features/railways/types";
+import type { Network, TakeoverFilter, TakeoverLine, TakeoverPlan } from "../src/features/railways/types";
 
 function line(way: number, over: Partial<TakeoverLine> = {}): TakeoverLine {
   return {
@@ -57,6 +57,14 @@ function fakeMap() {
 
 const doc: Network = { origin: [7, 50.9], mode: "regional_rail", stations: [], tracks: [], switches: [] };
 
+const plan: TakeoverPlan = {
+  tracks: [],
+  stations: [],
+  switches: [],
+  slips: [],
+  stations_left_out: ["Mill Lane"],
+};
+
 describe("Take over existing railway panel", () => {
   it("reads the area's railways once, filters, draws, leaves out a clicked line and takes the rest over", async () => {
     const asked: TakeoverFilter[] = [];
@@ -71,6 +79,7 @@ describe("Take over existing railway panel", () => {
         ];
         return all.filter((l) => f.statuses?.includes(l.status) ?? true);
       }),
+      takeoverPlan: vi.fn(async (_o: unknown, ls: TakeoverLine[]) => ({ ...plan, of: ls.length })),
     } as unknown as RailEditorEngine;
     const fetchArea = vi.fn(async () => "<osm/>");
     const onTakeOver = vi.fn();
@@ -101,8 +110,25 @@ describe("Take over existing railway panel", () => {
     handlers[0]!({ features: [{ properties: { key: 2 } }] });
     await screen.findByText("Lines: 1 · 1.0 km · double track: 1");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
+    // Stations and switches come along: the lines run on through junctions, and the plan is counted.
+    expect(asked.every((f) => f.through)).toBe(true);
+    await screen.findByText("With them: 0 stations and 0 switches from OSM.");
+    expect(screen.getByText("No room between switches for these stations: Mill Lane.")).toBeTruthy();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Take over (1)" })).toHaveProperty("disabled", false),
+    );
     fireEvent.click(screen.getByRole("button", { name: "Take over (1)" }));
-    expect(onTakeOver).toHaveBeenCalledWith([expect.objectContaining({ ways: [1] })], "tram");
+    expect(onTakeOver).toHaveBeenLastCalledWith(
+      [expect.objectContaining({ ways: [1] })],
+      "tram",
+      expect.objectContaining({ of: 1 }),
+    );
+    // Without them: tracks only, and lines from junction to junction.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Also take over stations and switches" }));
+    await waitFor(() => expect(asked.at(-1)?.through).toBe(false));
+    await screen.findByText("Lines: 1 · 1.0 km · double track: 1");
+    fireEvent.click(screen.getByRole("button", { name: "Take over (1)" }));
+    expect(onTakeOver).toHaveBeenLastCalledWith([expect.objectContaining({ ways: [1] })], "tram", null);
     // Unticking a status asks the engine again without it.
     fireEvent.click(screen.getByRole("checkbox", { name: "Disused" }));
     await waitFor(() => expect(asked.at(-1)?.statuses).not.toContain("disused"));

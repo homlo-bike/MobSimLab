@@ -501,6 +501,12 @@ export const editorsDe = {
   "rail.takeover.button": "Übernehmen ({count})",
   "rail.takeover.done":
     "Als Gleise übernommen: {count} Strecken, {km} km. Sie lassen sich jetzt wie gezeichnete Gleise bearbeiten.",
+  "rail.takeover.places": "Bahnhöfe und Weichen mit übernehmen",
+  "rail.takeover.placesSummary": "Dazu: {stations} Bahnhöfe und {switches} Weichen aus OSM.",
+  "rail.takeover.noRoom": "Kein Platz zwischen den Weichen für diese Bahnhöfe: {names}.",
+  "rail.takeover.donePlaces": "Mit {stations} Bahnhöfen und {switches} Weichen.",
+  "rail.takeover.threeWay":
+    "Diese Weiche und die daneben stehen für eine Dreiwegweiche in OpenStreetMap, die der Katalog nicht hat. Bitte prüfen.",
   "rail.edit.joinModes":
     "Gleise verschiedener Betriebsarten können nicht zu einem Gleis verbunden werden. Geben Sie beiden zuerst dieselbe Betriebsart.",
   "rail.tool.split": "Gleis teilen oder verbinden",

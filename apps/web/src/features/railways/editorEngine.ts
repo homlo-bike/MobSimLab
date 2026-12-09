@@ -28,6 +28,7 @@ import {
   type TrackHit,
   TakeoverFilter,
   TakeoverLine,
+  TakeoverPlan,
 } from "./types";
 
 /** The engine of the railway editor: what `RailEngine` does, asked for and answered later. */
@@ -50,6 +51,8 @@ export interface RailEditorEngine {
     area: readonly (readonly LonLat[])[],
     filter: TakeoverFilter,
   ): Promise<TakeoverLine[]>;
+  /** The stations, switches and tracks a take-over of these lines makes (`RailEngine.takeoverPlan`). */
+  takeoverPlan(origin: LonLat, lines: readonly TakeoverLine[]): Promise<TakeoverPlan>;
   signalAnchor(at: LonLat, maxM: number): Promise<SignalAt | null>;
   /** Whether trains can run from one station to another on the last build; rejects on errors. */
   reachable(
@@ -217,6 +220,10 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
           true,
         ),
       ) as TakeoverLine[],
+    takeoverPlan: async ([lon, lat], lines) =>
+      JSON.parse(
+        await call({ method: "takeover_plan", args: [lon, lat, JSON.stringify(lines)] }, true),
+      ) as TakeoverPlan,
     signalAnchor: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "signal_anchor", args: [lon, lat, maxM] }, true)) as SignalAt | null,
     reachable: async (from, to) => JSON.parse(await call({ method: "reachable", args: [from, to] })),
@@ -308,6 +315,17 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
     chainage: (track, at) => soon(() => e.chainage(track, at)),
     existingSnap: (at, maxM) => soon(() => e.existingSnap(at, maxM)),
     takeoverLines: (origin, area, filter) => soon(() => e.takeoverLines?.(origin, area, filter) ?? []),
+    takeoverPlan: (origin, lines) =>
+      soon(
+        () =>
+          e.takeoverPlan?.(origin, lines) ?? {
+            tracks: [],
+            stations: [],
+            switches: [],
+            slips: [],
+            stations_left_out: [],
+          },
+      ),
     signalAnchor: (at, maxM) => soon(() => e.signalAnchor(at, maxM)),
     reachable: (from, to) => soon(() => e.reachable(from, to)),
     networkCheck: (lines) => soon(() => e.networkCheck?.(lines) ?? []),

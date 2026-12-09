@@ -497,6 +497,12 @@ export const editorsIt = {
   "rail.takeover.button": "Rileva ({count})",
   "rail.takeover.done":
     "Rilevate come binari: {count} linee, {km} km. Ora si modificano come binari disegnati.",
+  "rail.takeover.places": "Riprendi anche stazioni e deviatoi",
+  "rail.takeover.placesSummary": "Con esse: {stations} stazioni e {switches} deviatoi da OSM.",
+  "rail.takeover.noRoom": "Nessuno spazio tra i deviatoi per queste stazioni: {names}.",
+  "rail.takeover.donePlaces": "Con {stations} stazioni e {switches} deviatoi.",
+  "rail.takeover.threeWay":
+    "Questo deviatoio e quello accanto rappresentano un deviatoio triplo di OpenStreetMap, che il catalogo non ha. Controllali.",
   "rail.edit.joinModes":
     "Binari di modi diversi non possono essere uniti in un unico binario. Assegna prima a entrambi lo stesso modo.",
   "rail.tool.split": "Dividi o unisci binario",

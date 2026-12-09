@@ -465,6 +465,12 @@ export const editorsFa = {
   "rail.takeover.button": "تحویل گرفتن ({count})",
   "rail.takeover.done":
     "به‌صورت خط تحویل گرفته شد: {count} خط، {km} کیلومتر. اکنون مانند خط‌های ترسیم‌شده ویرایش می‌شوند.",
+  "rail.takeover.places": "ایستگاه‌ها و سوزن‌ها را هم منتقل کن",
+  "rail.takeover.placesSummary": "همراه با آن‌ها: {stations} ایستگاه و {switches} سوزن از OSM.",
+  "rail.takeover.noRoom": "بین سوزن‌ها برای این ایستگاه‌ها جا نیست: {names}.",
+  "rail.takeover.donePlaces": "با {stations} ایستگاه و {switches} سوزن.",
+  "rail.takeover.threeWay":
+    "این سوزن و سوزن کناری آن به‌جای یک سوزن سه‌راهه در OpenStreetMap هستند که در کاتالوگ نیست. آن‌ها را بررسی کنید.",
   "rail.edit.joinModes": "خط‌هایی با نوع متفاوت را نمی‌توان به یک خط تبدیل کرد. ابتدا به هر دو یک نوع بدهید.",
   "rail.tool.split": "تقسیم یا اتصال خط",
   "rail.hint.split":

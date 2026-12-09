@@ -491,6 +491,12 @@ export const editorsNl = {
   "rail.takeover.button": "Overnemen ({count})",
   "rail.takeover.done":
     "Als sporen overgenomen: {count} lijnen, {km} km. Ze zijn nu te bewerken als getekende sporen.",
+  "rail.takeover.places": "Ook stations en wissels overnemen",
+  "rail.takeover.placesSummary": "Daarbij: {stations} stations en {switches} wissels uit OSM.",
+  "rail.takeover.noRoom": "Geen ruimte tussen de wissels voor deze stations: {names}.",
+  "rail.takeover.donePlaces": "Met {stations} stations en {switches} wissels.",
+  "rail.takeover.threeWay":
+    "Deze wissel en de wissel ernaast staan voor een driewegwissel in OpenStreetMap, die de catalogus niet heeft. Controleer ze.",
   "rail.edit.joinModes":
     "Sporen van verschillende modaliteiten kunnen niet tot één spoor worden gekoppeld. Geef beide eerst dezelfde modaliteit.",
   "rail.tool.split": "Spoor splitsen of koppelen",

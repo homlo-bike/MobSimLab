@@ -497,6 +497,13 @@ export const editorsZu = {
   "rail.takeover.button": "Thatha ({count})",
   "rail.takeover.done":
     "Kuthathwe njengojantshi: imizila engu-{count}, {km} km. Manje kungahlelwa njengojantshi abadwetshiwe.",
+  "rail.takeover.places": "Thatha neziteshi nezishintshi zomzila",
+  "rail.takeover.placesSummary":
+    "Kanye nazo: iziteshi ezingu-{stations} nezishintshi ezingu-{switches} ezivela ku-OSM.",
+  "rail.takeover.noRoom": "Ayikho indawo phakathi kwezishintshi yalezi ziteshi: {names}.",
+  "rail.takeover.donePlaces": "Neziteshi ezingu-{stations} nezishintshi ezingu-{switches}.",
+  "rail.takeover.threeWay":
+    "Lesi sishintshi nesiseduze naso simele isishintshi esinezindlela ezintathu ku-OpenStreetMap esingekho kukhathalogi. Zihlole.",
   "rail.edit.joinModes":
     "Ojantshi bezinhlobo ezihlukene abakwazi ukuxhunywa babe ujantshi owodwa. Qala unikeze bobabili uhlobo olufanayo.",
   "rail.tool.split": "Hlukanisa noma uxhume ujantshi",

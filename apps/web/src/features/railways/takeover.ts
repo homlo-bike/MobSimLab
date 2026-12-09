@@ -1,10 +1,25 @@
 /**
  * Taking existing railways from OpenStreetMap over as project tracks: the lines the engine found
  * (`RailEngine.takeoverLines`) become ordinary tracks, each with the OSM ways it came from, so the OSM background
- * is no longer drawn or joined under it, and a record of what OSM said and what the mode fills in.
+ * is no longer drawn or joined under it, and a record of what OSM said and what the mode fills in. With stations
+ * and switches, the engine's plan (`RailEngine.takeoverPlan`) also gives the stations and switches OSM has on
+ * them, and the tracks are cut at the stations and start at the switches.
  */
-import { nextId } from "./doc";
-import type { Network, Power, RailMode, TakeoverLine, Track } from "./types";
+import { fallbackStationName, nextId } from "./doc";
+import type {
+  Anchor,
+  Network,
+  Power,
+  RailMode,
+  RailView,
+  Slip,
+  Station,
+  Switch,
+  TakeoverEnd,
+  TakeoverLine,
+  TakeoverPlan,
+  Track,
+} from "./types";
 
 /** OSM statuses, in the order the filter shows them. */
 export const TAKEOVER_STATUSES = ["active", "construction", "disused", "abandoned", "preserved"] as const;
@@ -25,6 +40,40 @@ export function takenWays(doc: Network): Set<number> {
   return new Set(doc.tracks.flatMap((t) => t.osm_ways ?? []));
 }
 
+/** Purpose: a line's track as taken over (id, ends, corners, level and nodes still to be set by the caller). */
+function lineTrack(l: TakeoverLine, m: RailMode, doc: Network, today: string): Omit<Track, "id"> {
+  return {
+    name: l.name.slice(0, 120),
+    start: { type: "free", x: l.start[0], y: l.start[1] },
+    end: { type: "free", x: l.end[0], y: l.end[1] },
+    points: l.corners.map((c) => ({
+      x: c.x,
+      y: c.y,
+      ...(c.radius_m > 0 ? { radius_m: Math.round(c.radius_m) } : {}),
+      ...(c.level ? { level: c.level } : {}),
+    })),
+    tracks: l.tracks,
+    level: l.level,
+    power: powerOf(l.electrified),
+    use: l.service === "siding" || l.service === "yard" ? "storage" : "running",
+    bed: "auto",
+    lead_start_m: 30,
+    lead_end_m: 30,
+    ...(m !== doc.mode ? { mode: m } : {}),
+    existing_track: "keep",
+    osm_ways: l.ways,
+    osm_source: {
+      nodes: l.nodes,
+      taken: today,
+      status: l.status,
+      guessed: l.guessed,
+      max_offset_m: Math.round(l.max_offset_m * 10) / 10,
+      maxspeed_kmh: l.maxspeed_kmh,
+      gauge_mm: l.gauge_mm,
+    },
+  };
+}
+
 /**
  * Purpose: add existing lines to a drawing as tracks.
  * Inputs: the drawing, the lines, the mode for all of them (null: each line's mode proposed from OSM) and the day
@@ -39,41 +88,141 @@ export function takeOver(
   today: string,
 ): { doc: Network; ids: number[] } {
   let id = nextId(doc);
-  const tracks: Track[] = lines.map((l) => {
-    const m = mode ?? l.mode;
+  const tracks: Track[] = lines.map((l) => ({ id: id++, ...lineTrack(l, mode ?? l.mode, doc, today) }));
+  return { doc: { ...doc, tracks: [...doc.tracks, ...tracks] }, ids: tracks.map((t) => t.id) };
+}
+
+/** What a take-over with stations and switches made, for the planner's note. */
+export interface TakeoverMade {
+  stations: number;
+  switches: number;
+  /** Names (or OSM node ids) of the stations left out for want of room between switches. */
+  leftOut: string[];
+}
+
+/**
+ * Purpose: add existing lines to a drawing as tracks with the stations and switches OSM has on them.
+ * Inputs: the drawing, the lines, the engine's plan for them (`RailEngine.takeoverPlan`), the mode for all (null:
+ * each line's own), the day (YYYY-MM-DD), and the project's turnout for a mode (null: the plan's, the mode's
+ * default). Output: the new drawing, the new tracks' ids and what was made. Each planned track is its line's
+ * track ({@link takeOver}) with the plan's ends, corners, level and nodes; stations are named from OSM (or given a
+ * free name), count as existing structures and carry the line's mode; switches sit on the planned tracks, and the
+ * two turnouts of an OSM three-way switch are marked for the planner to check.
+ */
+export function takeOverWithPlan(
+  doc: Network,
+  lines: readonly TakeoverLine[],
+  plan: TakeoverPlan,
+  mode: RailMode | null,
+  today: string,
+  turnoutFor: (m: RailMode) => string | null = () => null,
+): { doc: Network; ids: number[]; made: TakeoverMade } {
+  let id = nextId(doc);
+  const names: string[] = [];
+  const stations: Station[] = plan.stations.map((s) => {
+    const name = (s.name || fallbackStationName(doc, names)).slice(0, 120);
+    names.push(name);
+    const m = mode ?? s.mode;
     return {
       id: id++,
-      name: l.name.slice(0, 120),
-      start: { type: "free", x: l.start[0], y: l.start[1] },
-      end: { type: "free", x: l.end[0], y: l.end[1] },
-      points: l.corners.map((c) => ({
-        x: c.x,
-        y: c.y,
-        ...(c.radius_m > 0 ? { radius_m: Math.round(c.radius_m) } : {}),
-        ...(c.level ? { level: c.level } : {}),
-      })),
-      tracks: l.tracks,
-      level: l.level,
-      power: powerOf(l.electrified),
-      use: l.service === "siding" || l.service === "yard" ? "storage" : "running",
-      bed: "auto",
-      lead_start_m: 30,
-      lead_end_m: 30,
+      name,
+      x: s.x,
+      y: s.y,
+      rotation_deg: Math.round(s.rotation_deg * 100) / 100,
+      level: s.level,
+      side_platforms: s.side_platforms,
+      island_platforms: s.island_platforms,
+      platform_length_m: s.platform_length_m,
       ...(m !== doc.mode ? { mode: m } : {}),
-      existing_track: "keep",
-      osm_ways: l.ways,
-      osm_source: {
-        nodes: l.nodes,
-        taken: today,
-        status: l.status,
-        guessed: l.guessed,
-        max_offset_m: Math.round(l.max_offset_m * 10) / 10,
-        maxspeed_kmh: l.maxspeed_kmh,
-        gauge_mm: l.gauge_mm,
-      },
+      existing: true,
     };
   });
-  return { doc: { ...doc, tracks: [...doc.tracks, ...tracks] }, ids: tracks.map((t) => t.id) };
+  const trackIds = plan.tracks.map(() => id++);
+  const switchIds = plan.switches.map(() => id++);
+  const anchor = (e: TakeoverEnd): Anchor =>
+    e.type === "free"
+      ? { type: "free", x: e.x, y: e.y }
+      : e.type === "station"
+        ? { type: "station", station: stations[e.station]!.id, end: e.end, tracks: e.tracks }
+        : { type: "switch", switch: switchIds[e.switch]!, leg: 0 };
+  const tracks: Track[] = plan.tracks.flatMap((p, i) => {
+    const l = lines[p.line];
+    if (!l) return [];
+    const t = lineTrack(l, mode ?? l.mode, doc, today);
+    return [
+      {
+        ...t,
+        id: trackIds[i]!,
+        start: anchor(p.start),
+        end: anchor(p.end),
+        points: p.corners.map((c) => ({
+          x: c.x,
+          y: c.y,
+          ...(c.radius_m > 0 ? { radius_m: Math.round(c.radius_m) } : {}),
+          ...(c.level ? { level: c.level } : {}),
+        })),
+        level: p.level,
+        osm_source: { ...t.osm_source!, nodes: p.nodes.length ? p.nodes : l.nodes },
+      },
+    ];
+  });
+  const switches: Switch[] = plan.switches.map((w, i) => {
+    const on = plan.tracks[w.track];
+    const l = on ? lines[on.line] : undefined;
+    return {
+      id: switchIds[i]!,
+      kind: w.kind,
+      track: trackIds[w.track]!,
+      s: Math.max(0, Math.round(w.s * 10) / 10),
+      element: turnoutFor(mode ?? l?.mode ?? doc.mode) ?? w.element,
+      side: w.side,
+      direction: w.direction,
+      flip: w.flip,
+      ...(w.three_way ? { osm_three_way: true } : {}),
+    };
+  });
+  return {
+    doc: {
+      ...doc,
+      stations: [...doc.stations, ...stations],
+      tracks: [...doc.tracks, ...tracks],
+      switches: [...doc.switches, ...switches],
+    },
+    ids: tracks.map((t) => t.id),
+    made: { stations: stations.length, switches: switches.length, leftOut: plan.stations_left_out },
+  };
+}
+
+/**
+ * Purpose: the slips OSM tags at diamond crossings, once a build has found the crossings: each goes into the
+ * diamond within 15 m of its node where both tracks are single, with the catalogue's single or double slip for the
+ * crossing's mode (else the first of that kind). Output: the slips to add (none for crossings that have one).
+ */
+export function slipsAt(
+  view: Pick<RailView, "crossings" | "slip_elements" | "slips">,
+  pending: readonly TakeoverPlan["slips"][number][],
+): Slip[] {
+  const out: Slip[] = [];
+  const used = new Set(view.slips.map((s) => s.crossing));
+  for (const p of pending) {
+    const kx = 111_320 * Math.cos((p.lonlat[1] * Math.PI) / 180);
+    const near = view.crossings
+      .filter((c) => c.kind === "diamond" && c.single_tracks && !used.has(c.id))
+      .map((c) => ({
+        c,
+        d: Math.hypot((c.lonlat[0] - p.lonlat[0]) * kx, (c.lonlat[1] - p.lonlat[1]) * 110_574),
+      }))
+      .filter((x) => x.d <= 15)
+      .sort((a, b) => a.d - b.d)[0];
+    if (!near) continue;
+    const kind = p.double ? "double_slip" : "single_slip";
+    const of = view.slip_elements.filter((e) => e.element === kind);
+    const el = of.find((e) => e.typical_modes.includes(near.c.modes[0])) ?? of[0];
+    if (!el) continue;
+    used.add(near.c.id);
+    out.push({ crossing: near.c.id, element: el.id, ...(p.double ? {} : { side: 0 }) });
+  }
+  return out;
 }
 
 /** What a selection of lines holds and how much of it OSM tags, for the preview. */

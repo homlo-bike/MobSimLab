@@ -471,6 +471,12 @@ export const editorsTr = {
   "rail.takeover.button": "Devral ({count})",
   "rail.takeover.done":
     "Hat olarak devralındı: {count} hat, {km} km. Artık çizilmiş hatlar gibi düzenlenebilir.",
+  "rail.takeover.places": "İstasyonları ve makasları da devral",
+  "rail.takeover.placesSummary": "Bunlarla birlikte: OSM'den {stations} istasyon ve {switches} makas.",
+  "rail.takeover.noRoom": "Bu istasyonlar için makaslar arasında yer yok: {names}.",
+  "rail.takeover.donePlaces": "{stations} istasyon ve {switches} makasla birlikte.",
+  "rail.takeover.threeWay":
+    "Bu makas ve yanındaki, OpenStreetMap'teki katalogda olmayan bir üçlü makası temsil ediyor. Lütfen kontrol edin.",
   "rail.edit.joinModes": "Farklı türdeki hatlar tek hatta birleştirilemez. Önce ikisine aynı türü verin.",
   "rail.tool.split": "Hattı böl veya birleştir",
   "rail.hint.split":

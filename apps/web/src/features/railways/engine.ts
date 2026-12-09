@@ -12,6 +12,7 @@ import type {
   RailView,
   ServicePublication,
   TakeoverLine,
+  TakeoverPlan,
 } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
@@ -108,6 +109,8 @@ export const loadRailEngine: RailEngineLoader = async () => {
       JSON.parse(
         d().takeover_lines(lon, lat, JSON.stringify(area), JSON.stringify(filter)),
       ) as TakeoverLine[],
+    takeoverPlan: ([lon, lat], lines) =>
+      JSON.parse(d().takeover_plan(lon, lat, JSON.stringify(lines))) as TakeoverPlan,
     setStreetSetups: (s) => {
       const j = JSON.stringify(s);
       c.change(`setups\u0000${j}`, (e) => e.set_street_setups(j));

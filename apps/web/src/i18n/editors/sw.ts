@@ -486,6 +486,12 @@ export const editorsSw = {
   "rail.takeover.button": "Chukua ({count})",
   "rail.takeover.done":
     "Zimechukuliwa kama njia: laini {count}, km {km}. Sasa zinahaririwa kama njia zilizochorwa.",
+  "rail.takeover.places": "Chukua pia stesheni na swichi",
+  "rail.takeover.placesSummary": "Pamoja nazo: stesheni {stations} na swichi {switches} kutoka OSM.",
+  "rail.takeover.noRoom": "Hakuna nafasi kati ya swichi kwa stesheni hizi: {names}.",
+  "rail.takeover.donePlaces": "Pamoja na stesheni {stations} na swichi {switches}.",
+  "rail.takeover.threeWay":
+    "Swichi hii na iliyo kando yake zinawakilisha swichi ya njia tatu katika OpenStreetMap ambayo katalogi haina. Zikague.",
   "rail.edit.joinModes":
     "Njia za aina tofauti haziwezi kuunganishwa kuwa njia moja. Kwanza zipe zote aina moja.",
   "rail.tool.split": "Gawanya au unganisha njia",

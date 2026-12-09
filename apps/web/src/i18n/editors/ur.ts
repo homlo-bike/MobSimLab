@@ -482,6 +482,12 @@ export const editorsUr = {
   "rail.takeover.button": "اپنائیں ({count})",
   "rail.takeover.done":
     "پٹریوں کے طور پر اپنائی گئیں: {count} لائنیں، {km} کلومیٹر۔ اب انہیں بنائی گئی پٹریوں کی طرح بدلا جا سکتا ہے۔",
+  "rail.takeover.places": "اسٹیشن اور کانٹے بھی منتقل کریں",
+  "rail.takeover.placesSummary": "ان کے ساتھ: OSM سے {stations} اسٹیشن اور {switches} کانٹے۔",
+  "rail.takeover.noRoom": "ان اسٹیشنوں کے لیے کانٹوں کے درمیان جگہ نہیں: {names}۔",
+  "rail.takeover.donePlaces": "{stations} اسٹیشنوں اور {switches} کانٹوں کے ساتھ۔",
+  "rail.takeover.threeWay":
+    "یہ کانٹا اور اس کے ساتھ والا OpenStreetMap کے ایک تین راہی کانٹے کی جگہ ہیں جو کیٹلاگ میں نہیں۔ انہیں جانچیں۔",
   "rail.edit.joinModes": "مختلف موڈ کی پٹریاں ایک پٹری میں نہیں جوڑی جا سکتیں۔ پہلے دونوں کو ایک ہی موڈ دیں۔",
   "rail.tool.split": "پٹری تقسیم یا جوڑیں",
   "rail.hint.split":

@@ -467,6 +467,12 @@ export const editorsVi = {
   "rail.takeover.button": "Tiếp nhận ({count})",
   "rail.takeover.done":
     "Đã tiếp nhận thành đường ray: {count} tuyến, {km} km. Giờ có thể sửa như đường ray đã vẽ.",
+  "rail.takeover.places": "Tiếp nhận cả nhà ga và ghi",
+  "rail.takeover.placesSummary": "Kèm theo: {stations} nhà ga và {switches} ghi từ OSM.",
+  "rail.takeover.noRoom": "Không đủ chỗ giữa các ghi cho những nhà ga này: {names}.",
+  "rail.takeover.donePlaces": "Cùng {stations} nhà ga và {switches} ghi.",
+  "rail.takeover.threeWay":
+    "Ghi này và ghi bên cạnh thay cho một ghi ba ngả trong OpenStreetMap mà danh mục không có. Hãy kiểm tra chúng.",
   "rail.edit.joinModes":
     "Không thể nối các đường ray khác loại hình thành một đường ray. Hãy đặt cùng loại hình cho cả hai trước.",
   "rail.tool.split": "Tách hoặc nối đường ray",

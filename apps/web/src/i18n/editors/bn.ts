@@ -482,6 +482,12 @@ export const editorsBn = {
   "rail.takeover.button": "গ্রহণ করুন ({count})",
   "rail.takeover.done":
     "লাইন হিসেবে গৃহীত: {count}টি লাইন, {km} কিমি। এখন আঁকা লাইনের মতো সম্পাদনা করা যায়।",
+  "rail.takeover.places": "স্টেশন ও পয়েন্টও নিন",
+  "rail.takeover.placesSummary": "সঙ্গে: OSM থেকে {stations}টি স্টেশন ও {switches}টি পয়েন্ট।",
+  "rail.takeover.noRoom": "এই স্টেশনগুলোর জন্য পয়েন্টের মাঝে জায়গা নেই: {names}।",
+  "rail.takeover.donePlaces": "{stations}টি স্টেশন ও {switches}টি পয়েন্টসহ।",
+  "rail.takeover.threeWay":
+    "এই পয়েন্ট ও পাশেরটি OpenStreetMap-এর একটি তিনমুখী পয়েন্টের বদলে, যা ক্যাটালগে নেই। এগুলো যাচাই করুন।",
   "rail.edit.joinModes": "ভিন্ন মোডের লাইন এক লাইনে যুক্ত করা যায় না। আগে দুটিকে একই মোড দিন।",
   "rail.tool.split": "লাইন ভাগ বা যুক্ত করুন",
   "rail.hint.split":
