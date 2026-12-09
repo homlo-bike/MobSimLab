@@ -11,6 +11,9 @@ export const workspaceUiTa = {
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
   "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",
+  "checks.customGroup": "உங்கள் சொந்த விதிகள்",
+  "checks.customMin": "{rule}: {what} {value}, குறைந்தபட்சம் {limit}-ஐ விடக் குறைவு.",
+  "checks.customMax": "{rule}: {what} {value}, அதிகபட்சம் {limit}-ஐ விட அதிகம்.",
   "checkRule.brt_corridor": "BRT வழித்தட அமைப்பு",
   "checks.brtSide":
     "{line}: பேருந்துப் பாதை விளிம்புகளை ஒட்டிச் செல்கிறது, அங்கு திரும்பும், நிறுத்திய வாகனங்களும் சரக்கு இறக்கமும் இடையூறு செய்கின்றன. BRT Standard சாலையின் நடுவிலுள்ள பாதைக்கு அதிக மதிப்பெண் தருகிறது.",

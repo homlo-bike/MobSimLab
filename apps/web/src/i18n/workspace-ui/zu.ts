@@ -11,6 +11,9 @@ export const workspaceUiZu = {
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
+  "checks.customGroup": "Imithetho yakho",
+  "checks.customMin": "{rule}: {what} ngu-{value}, ngaphansi kobuncane obungu-{limit}.",
+  "checks.customMax": "{rule}: {what} ngu-{value}, ngaphezu kobukhulu obungu-{limit}.",
   "checkRule.brt_corridor": "Ukwakheka kwendlela ye-BRT",
   "checks.brtSide":
     "{line}: umzila wamabhasi uhamba eceleni konqenqema, lapho izimoto ezijikayo nezimisiwe nokulethwa kwempahla kuphazamisa khona. I-BRT Standard inika umzila ophakathi nomgwaqo amaphuzu aphezulu.",

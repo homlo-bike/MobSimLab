@@ -11,6 +11,9 @@ export const workspaceUiUz = {
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checks.customGroup": "O‘z qoidalaringiz",
+  "checks.customMin": "{rule}: {what} {value}, eng kam {limit} dan kam.",
+  "checks.customMax": "{rule}: {what} {value}, eng ko‘p {limit} dan ko‘p.",
   "checkRule.brt_corridor": "BRT yo‘lagining joylashuvi",
   "checks.brtSide":
     "{line}: avtobus yo‘lagi bordyurlar bo‘ylab o‘tadi, u yerda buriluvchi va to‘xtab turgan transport hamda yetkazib berish xalaqit beradi. BRT Standard yo‘l o‘rtasidagi yo‘lakka eng yuqori ball beradi.",
