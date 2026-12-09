@@ -746,7 +746,13 @@
     "road.green_wave_speed_kmh": "Tsarin fitilu na hanya: saurin raƙuman kore ga motoci",
     "road.matrix_connector_m": "Kwaikwayon titi, zirga-zirgar baya daga matrix: motocin yanki suna farawa suna ƙarewa a titunan da ke cikin wannan nisa daga tsakiyar yankin",
     "road.reroute_period_s": "Kwaikwayon titi, zirga-zirgar baya daga matrix: sau nawa kowace mota ke neman hanya mafi sauri yayin tuƙi",
-    "road.count_geh_ok": "Kwaikwayon titi, ƙidayar zirga-zirga: ƙidaya ta cika idan GEH tsakanin motocin da aka ƙidaya da na kwaikwayo a awa ya gaza wannan ƙima"
+    "road.count_geh_ok": "Kwaikwayon titi, ƙidayar zirga-zirga: ƙidaya ta cika idan GEH tsakanin motocin da aka ƙidaya da na kwaikwayo a awa ya gaza wannan ƙima",
+    "street.stop_junction_clearance_m": "Layukan titi: yi gargaɗi idan tasha ta fi wannan kusa da mahaɗar gaba",
+    "analysis.transfer_walk_max_m": "Bincike: tafiya mafi tsawo tsakanin tashoshi mafi kusa na layuka biyu da suka haɗu, don sauya layi",
+    "platform.min_radius_m": "Mafi ƙarancin radius na layin dogo a gefen dandali",
+    "street.stop_berth_extra_m": "Tsawon tasha: tsawon gefen hanya da kowane bas ke buƙata fiye da tsawonsa",
+    "street.vehicle_floor_height_mm": "Tsayin benen bas a ƙofofi sama da titi",
+    "street.stop_max_step_mm": "Hawa ba tare da mataki ba: mataki mafi girma tsakanin gefen hanya da benen bas"
   },
   "units": {
     "US$ million each (2023, PPP)": "miliyan US$ kowanne (2023, PPP)",

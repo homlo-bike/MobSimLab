@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} é construída para vias que se cruzam a {ratio} ({angle}). Estas vias cruzam-se a {actual_ratio} ({actual_angle}): altere o ângulo entre elas.",
   "rail.station.double_track_narrows": "Em {station} a via dupla funciona como via única: as vias de um lado ligam às vias {a} da estação e as do outro lado às vias {b}, por isso só a via {through} atravessa e os comboios dos dois sentidos partilham-na. Ligue os dois lados às mesmas duas vias da estação.",
   "rail.station.platform_short": "{station}: a plataforma {platform} é demasiado curta para um trem {train} mais {tolerance} de tolerância de parada.",
+  "rail.station.platform_curved": "{station}: a via junto à plataforma curva com raio {radius}, abaixo de {min}: o vão entre as portas do comboio e a borda da plataforma é largo demais para embarcar com segurança e sem degrau. Coloque a plataforma numa via mais reta.",
   "rail.station.terminus_no_crossover_ahead": "{station}: a extremidade da frente é um terminal sem travessão na aproximação: os trens não podem mudar de via para inverter a marcha.",
   "rail.station.terminus_no_crossover_rear": "{station}: a extremidade de trás é um terminal sem travessão na aproximação: os trens não podem mudar de via para inverter a marcha.",
   "rail.station.track_unreached": "Nenhuma via liga à via {track} de {station} em qualquer das pontas, por isso nenhum comboio chega à sua plataforma. Ligue-a à linha ou retire-a da estação.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Só as paradas têm lado.",
   "street.line.stop_closed": "O perfil de rua da aba SIG fecha {street} aos ônibus e nenhuma outra rua está perto. Mova a parada ou dê uma faixa aos ônibus em {street}.",
   "street.line.stop_moved": "O perfil de rua da aba SIG fecha {from} aos ônibus, então esta parada é atendida a partir de {to}, a {distance}. Mova a parada ou dê uma faixa aos ônibus em {from}.",
+  "street.line.stop_near_junction": "Esta paragem está apenas a {distance} antes do cruzamento seguinte, menos de {limit}: um veículo parado aqui bloqueia o cruzamento ou as vias de viragem. Recue a paragem ou passe-a para depois do cruzamento.",
   "street.line.stop_not_by_road": "Esta parada não fica junto a uma via utilizável.",
   "street.line.turning_detour": "A manobra de retorno acrescenta {extra} ({length} em vez de {direct}). Considere colocar a parada terminal onde o veículo possa manobrar: um terminal de ônibus, uma alça de retorno, uma rotatória ou um quarteirão que ele possa contornar.",
   "street.line.two_stops": "Uma linha precisa de pelo menos duas paradas. Transforme pontos em paradas.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "a execução de demanda ainda não terminou; a matriz de carros vem das suas viagens",
   "api.simulation.line_design_no_options": "este projeto de linhas não tem opções para salvar",
   "api.simulation.no_such_demand_run": "não existe essa execução de demanda neste projeto",
-  "api.simulation.no_such_line_design": "não existe esse projeto de linhas neste projeto"
+  "api.simulation.no_such_line_design": "não existe esse projeto de linhas neste projeto",
+  "api.tokens.unknown": "este token de API é desconhecido, expirou ou foi revogado",
+  "api.tokens.lacks_permission": "este token de API não tem a permissão necessária",
+  "api.tokens.read_only": "este token de API só pode ler projetos",
+  "api.tokens.no_manage": "este token de API não pode gerir projetos (membros, partilha, arquivo ou eliminação)",
+  "api.tokens.tick_permission": "marque pelo menos uma permissão",
+  "api.tokens.choose_projects": "escolha todos os projetos ou pelo menos um projeto",
+  "api.tokens.only_member_projects": "um token só pode alcançar projetos de que é membro",
+  "api.tokens.not_found": "este token de API não existe"
 }

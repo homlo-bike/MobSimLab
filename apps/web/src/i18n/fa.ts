@@ -4,7 +4,12 @@ import { calendarFa } from "./calendar/fa";
 import { editorsFa } from "./editors/fa";
 import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
+import { apiTokensFa } from "./api-tokens/fa";
 import { liveFa } from "./live/fa";
+import { agentExtrasFa } from "./agent-extras/fa";
+import { agentSessionsFa } from "./agent-sessions/fa";
+import { agentChatFa } from "./agent-chat/fa";
+import { agentAdminFa } from "./agent-admin/fa";
 import { depotsFa } from "./depots/fa";
 import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
@@ -386,6 +391,25 @@ export const fa: Messages = {
   "prefs.checkAsFound": "همان‌طور که بررسی می‌یابد",
   "prefs.checkOff": "خاموش",
   "prefs.checkRecommendation": "توصیه",
+  "prefs.customTitle": "قواعد خودتان",
+  "prefs.customIntro":
+    "قواعدی که پروژه خودش می‌سازد: چه چیزی سنجیده شود، برای کدام شیوه، کمینه یا بیشینه، و بررسی‌ها تخلف را چگونه نشان دهند.",
+  "prefs.customName": "نام قاعده",
+  "prefs.customMeasure": "سنجه",
+  "prefs.customMeasure.stop_spacing": "فاصله میان ایستگاه‌های پیاپی",
+  "prefs.customMeasure.line_length": "طول خط",
+  "prefs.customMeasure.platform_length": "طول سکو",
+  "prefs.customMeasure.stop_length": "طول ایستگاه",
+  "prefs.customMeasure.kerb_height": "ارتفاع لبه",
+  "prefs.customMode": "شیوه",
+  "prefs.customAllModes": "همه شیوه‌ها",
+  "prefs.customBound": "کمینه یا بیشینه",
+  "prefs.customAtLeast": "دست‌کم",
+  "prefs.customAtMost": "حداکثر",
+  "prefs.customLimit": "حد",
+  "prefs.customSeverity": "نمایش به‌صورت",
+  "prefs.customDelete": "حذف قاعده",
+  "prefs.customAdd": "افزودن قاعده",
   "prefs.rulesNoRailMode":
     "پروژه هیچ شیوهٔ ریلی‌ای به کار نمی‌برد، بنابراین مقدار طراحی ریلی برای تنظیم وجود ندارد.",
   "prefs.spacingMin": "کمترین",
@@ -609,7 +633,12 @@ export const fa: Messages = {
   ...fleetFa,
   ...timetablesFa,
   ...commentsFa,
+  ...apiTokensFa,
   ...liveFa,
+  ...agentExtrasFa,
+  ...agentSessionsFa,
+  ...agentChatFa,
+  ...agentAdminFa,
   ...mslabFa,
   ...areaFa,
   ...workspaceUiFa,

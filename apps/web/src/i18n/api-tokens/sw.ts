@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (sw). */
+export const apiTokensSw = {
+  "apiTokens.tab": "Tokeni za API",
+  "apiTokens.intro":
+    "Tokeni za API huruhusu hati za amri kuita API ya mfumo huu. Tokeni hutumia haki zako, zikiwa na mipaka ya ruhusa na miradi uliyochagua, na huacha kufanya kazi inapoisha muda, inapobatilishwa, au usipokuwa tena Owner au Admin.",
+  "apiTokens.reference": "Marejeo ya API",
+  "apiTokens.new": "Tokeni mpya ya API",
+  "apiTokens.permissions": "Ruhusa",
+  "apiTokens.perm.projects:read": "Kusoma miradi",
+  "apiTokens.perm.projects:write": "Kuhariri miradi",
+  "apiTokens.perm.projects:manage": "Kusimamia miradi (kuunda, wanachama, kushiriki, kufuta)",
+  "apiTokens.perm.agents:assign": "Kusimamia na kugawa mawakala wa AI",
+  "apiTokens.perm.users:manage": "Kusimamia watumiaji",
+  "apiTokens.perm.plugins:manage": "Kusimamia programu-jalizi na tabaka za ramani",
+  "apiTokens.perm.audit:read": "Kusoma kumbukumbu ya ukaguzi",
+  "apiTokens.projects": "Miradi",
+  "apiTokens.allProjects": "Miradi yote ambayo mimi ni mwanachama",
+  "apiTokens.chosenProjects": "Miradi hii pekee",
+  "apiTokens.allShort": "Yote",
+  "apiTokens.expiresIn": "Inaisha baada ya (siku)",
+  "apiTokens.create": "Unda tokeni",
+  "apiTokens.none": "Bado hakuna tokeni za API.",
+  "apiTokens.col.madeBy": "Imeundwa na",
+  "apiTokens.col.expires": "Inaisha",
+  "apiTokens.col.lastUsed": "Ilitumika mwisho",
+  "apiTokens.col.state": "Hali",
+  "apiTokens.never": "Kamwe",
+  "apiTokens.state.live": "Hai",
+  "apiTokens.state.expired": "Imeisha muda",
+  "apiTokens.state.revoked": "Imebatilishwa",
+  "apiTokens.state.maker_lost": "Muundaji si msimamizi tena",
+  "apiTokens.revoke": "Batilisha",
+  "apiTokens.confirmRevoke": "Batilisha {name}? Hati zinazoitumia zitaacha kufanya kazi mara moja.",
+} satisfies ApiTokensMessages;

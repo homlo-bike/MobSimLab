@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useI18n, withNodes } from "../i18n/i18n";
 import { get, type Me, send } from "../session/api";
 import { engineErrorText } from "../i18n/engine";
+import { type SessionChoice, SessionProject, sessionProjectIds, sessionUnchosen } from "./SessionProject";
 
 interface Details {
   client: { name: string; uri: string | null; redirectHost: string; verified: boolean };
@@ -22,6 +23,8 @@ export function ConsentPage({ me }: { me: Me | null }) {
   const [kept, setKept] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // The projects the session works in (or an account session); chosen on purpose, never by default.
+  const [project, setProject] = useState<SessionChoice>([]);
   const signedIn = Boolean(me?.user);
 
   useEffect(() => {
@@ -43,7 +46,7 @@ export function ConsentPage({ me }: { me: Me | null }) {
         "POST",
         `/api/agents/consent/${encodeURIComponent(request)}`,
         me?.csrfToken ?? "",
-        { approve, scopes: kept },
+        approve ? { approve, scopes: kept, projectIds: sessionProjectIds(project) } : { approve },
       );
       window.location.assign(r.redirect);
     } catch (e) {
@@ -104,12 +107,15 @@ export function ConsentPage({ me }: { me: Me | null }) {
                 </label>
               ))}
               <p className="mt-2 text-slate-600">{t("consent.limits")}</p>
+              <div className="mt-3">
+                <SessionProject value={project} onChange={setProject} />
+              </div>
             </fieldset>
           )}
           <div className="flex gap-2">
             <button
               type="button"
-              disabled={busy || !d.allowed || kept.length === 0}
+              disabled={busy || !d.allowed || kept.length === 0 || sessionUnchosen(project)}
               onClick={() => void answer(true)}
               className="rounded bg-blue-700 px-3 py-1 text-white disabled:opacity-50"
             >

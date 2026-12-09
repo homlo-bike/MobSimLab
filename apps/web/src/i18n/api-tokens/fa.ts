@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (fa). */
+export const apiTokensFa = {
+  "apiTokens.tab": "توکن‌های API",
+  "apiTokens.intro":
+    "توکن‌های API به اسکریپت‌ها اجازه می‌دهند API این نمونه را فراخوانی کنند. هر توکن با حقوق شما و محدود به مجوزها و پروژه‌هایی که علامت می‌زنید کار می‌کند و با انقضا، لغو یا وقتی دیگر Owner یا Admin نباشید از کار می‌افتد.",
+  "apiTokens.reference": "مرجع API",
+  "apiTokens.new": "توکن API جدید",
+  "apiTokens.permissions": "مجوزها",
+  "apiTokens.perm.projects:read": "خواندن پروژه‌ها",
+  "apiTokens.perm.projects:write": "ویرایش پروژه‌ها",
+  "apiTokens.perm.projects:manage": "مدیریت پروژه‌ها (ایجاد، اعضا، اشتراک‌گذاری، حذف)",
+  "apiTokens.perm.agents:assign": "مدیریت و تخصیص عامل‌های هوش مصنوعی",
+  "apiTokens.perm.users:manage": "مدیریت کاربران",
+  "apiTokens.perm.plugins:manage": "مدیریت افزونه‌ها و لایه‌های نقشه",
+  "apiTokens.perm.audit:read": "خواندن گزارش ممیزی",
+  "apiTokens.projects": "پروژه‌ها",
+  "apiTokens.allProjects": "همه پروژه‌هایی که عضو آن‌ها هستم",
+  "apiTokens.chosenProjects": "فقط این پروژه‌ها",
+  "apiTokens.allShort": "همه",
+  "apiTokens.expiresIn": "انقضا پس از (روز)",
+  "apiTokens.create": "ساخت توکن",
+  "apiTokens.none": "هنوز توکن API وجود ندارد.",
+  "apiTokens.col.madeBy": "سازنده",
+  "apiTokens.col.expires": "انقضا",
+  "apiTokens.col.lastUsed": "آخرین استفاده",
+  "apiTokens.col.state": "وضعیت",
+  "apiTokens.never": "هرگز",
+  "apiTokens.state.live": "فعال",
+  "apiTokens.state.expired": "منقضی",
+  "apiTokens.state.revoked": "لغوشده",
+  "apiTokens.state.maker_lost": "سازنده دیگر مدیر نیست",
+  "apiTokens.revoke": "لغو",
+  "apiTokens.confirmRevoke": "{name} لغو شود؟ اسکریپت‌هایی که از آن استفاده می‌کنند فوراً از کار می‌افتند.",
+} satisfies ApiTokensMessages;

@@ -4,7 +4,12 @@ import { calendarYo } from "./calendar/yo";
 import { editorsYo } from "./editors/yo";
 import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
+import { apiTokensYo } from "./api-tokens/yo";
 import { liveYo } from "./live/yo";
+import { agentExtrasYo } from "./agent-extras/yo";
+import { agentSessionsYo } from "./agent-sessions/yo";
+import { agentChatYo } from "./agent-chat/yo";
+import { agentAdminYo } from "./agent-admin/yo";
 import { depotsYo } from "./depots/yo";
 import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
@@ -388,6 +393,25 @@ export const yo: Messages = {
   "prefs.checkAsFound": "Bí àyẹ̀wò ṣe rí i",
   "prefs.checkOff": "Ó ti pa",
   "prefs.checkRecommendation": "Ìmọ̀ràn",
+  "prefs.customTitle": "Àwọn òfin tirẹ",
+  "prefs.customIntro":
+    "Àwọn òfin tí iṣẹ́ àkànṣe ń ṣe fúnra rẹ̀: ohun tí a ó wọ̀n, fún irú ọkọ̀ wo, ìwọ̀n tó kéré jùlọ tàbí tó ga jùlọ, àti bí àwọn àyẹ̀wò ṣe ń fi ìrúfin hàn.",
+  "prefs.customName": "Orúkọ òfin",
+  "prefs.customMeasure": "Ìwọ̀n",
+  "prefs.customMeasure.stop_spacing": "Ìjìnnà láàárín àwọn ibùdó tó tẹ̀lé ara wọn",
+  "prefs.customMeasure.line_length": "Gígùn ọ̀nà",
+  "prefs.customMeasure.platform_length": "Gígùn pèpéle",
+  "prefs.customMeasure.stop_length": "Gígùn ibùdó",
+  "prefs.customMeasure.kerb_height": "Gíga etí ọ̀nà",
+  "prefs.customMode": "Irú ọkọ̀",
+  "prefs.customAllModes": "Gbogbo irú",
+  "prefs.customBound": "Tó kéré jùlọ tàbí tó ga jùlọ",
+  "prefs.customAtLeast": "Ó kéré tán",
+  "prefs.customAtMost": "Ó pọ̀ jù tán",
+  "prefs.customLimit": "Ààlà",
+  "prefs.customSeverity": "Tí a fi hàn bí",
+  "prefs.customDelete": "Pa òfin rẹ́",
+  "prefs.customAdd": "Fi òfin kún un",
   "prefs.rulesNoRailMode":
     "Iṣẹ́ àkànṣe náà kò lo ọ̀nà ọkọ̀ ojú irin kankan, nítorí náà kò sí iye àwòṣe ọkọ̀ ojú irin láti ṣètò.",
   "prefs.spacingMin": "Tó kúrú jù",
@@ -612,7 +636,12 @@ export const yo: Messages = {
   ...fleetYo,
   ...timetablesYo,
   ...commentsYo,
+  ...apiTokensYo,
   ...liveYo,
+  ...agentExtrasYo,
+  ...agentSessionsYo,
+  ...agentChatYo,
+  ...agentAdminYo,
   ...mslabYo,
   ...areaYo,
   ...workspaceUiYo,

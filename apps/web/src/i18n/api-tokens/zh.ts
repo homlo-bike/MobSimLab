@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (zh). */
+export const apiTokensZh = {
+  "apiTokens.tab": "API 令牌",
+  "apiTokens.intro":
+    "API 令牌让脚本调用此实例的 API。令牌以你的权限运行，仅限你勾选的权限和项目；过期、被撤销或你不再是 Owner 或 Admin 时即失效。",
+  "apiTokens.reference": "API 参考",
+  "apiTokens.new": "新建 API 令牌",
+  "apiTokens.permissions": "权限",
+  "apiTokens.perm.projects:read": "读取项目",
+  "apiTokens.perm.projects:write": "编辑项目",
+  "apiTokens.perm.projects:manage": "管理项目（创建、成员、共享、删除）",
+  "apiTokens.perm.agents:assign": "管理和分配 AI 代理",
+  "apiTokens.perm.users:manage": "管理用户",
+  "apiTokens.perm.plugins:manage": "管理插件和地图图层",
+  "apiTokens.perm.audit:read": "读取审计日志",
+  "apiTokens.projects": "项目",
+  "apiTokens.allProjects": "我所在的所有项目",
+  "apiTokens.chosenProjects": "仅这些项目",
+  "apiTokens.allShort": "全部",
+  "apiTokens.expiresIn": "有效期（天）",
+  "apiTokens.create": "创建令牌",
+  "apiTokens.none": "还没有 API 令牌。",
+  "apiTokens.col.madeBy": "创建者",
+  "apiTokens.col.expires": "到期",
+  "apiTokens.col.lastUsed": "最后使用",
+  "apiTokens.col.state": "状态",
+  "apiTokens.never": "从未",
+  "apiTokens.state.live": "有效",
+  "apiTokens.state.expired": "已过期",
+  "apiTokens.state.revoked": "已撤销",
+  "apiTokens.state.maker_lost": "创建者已不是管理员",
+  "apiTokens.revoke": "撤销",
+  "apiTokens.confirmRevoke": "撤销 {name}？使用它的脚本将立即失效。",
+} satisfies ApiTokensMessages;

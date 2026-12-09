@@ -1,7 +1,12 @@
 import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
+import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
+import { agentExtrasEn } from "./agent-extras/en";
+import { agentSessionsEn } from "./agent-sessions/en";
+import { agentChatEn } from "./agent-chat/en";
+import { agentAdminEn } from "./agent-admin/en";
 import { depotsEn } from "./depots/en";
 import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
@@ -385,6 +390,25 @@ export const en = {
   "prefs.checkAsFound": "As the check finds it",
   "prefs.checkOff": "Off",
   "prefs.checkRecommendation": "Recommendation",
+  "prefs.customTitle": "Your own rules",
+  "prefs.customIntro":
+    "Rules the project makes itself: what to measure, for which mode, the minimum or maximum, and how Checks shows a break of it.",
+  "prefs.customName": "Name of the rule",
+  "prefs.customMeasure": "Measure",
+  "prefs.customMeasure.stop_spacing": "Distance between consecutive stops",
+  "prefs.customMeasure.line_length": "Line length",
+  "prefs.customMeasure.platform_length": "Platform length",
+  "prefs.customMeasure.stop_length": "Stop length",
+  "prefs.customMeasure.kerb_height": "Kerb height",
+  "prefs.customMode": "Mode",
+  "prefs.customAllModes": "Every mode",
+  "prefs.customBound": "Minimum or maximum",
+  "prefs.customAtLeast": "At least",
+  "prefs.customAtMost": "At most",
+  "prefs.customLimit": "Limit",
+  "prefs.customSeverity": "Shown as",
+  "prefs.customDelete": "Delete rule",
+  "prefs.customAdd": "Add a rule",
   "prefs.rulesNoRailMode": "The project uses no rail mode, so there are no rail design values to set.",
   "prefs.spacingMin": "Shortest",
   "prefs.spacingMax": "Longest",
@@ -606,7 +630,12 @@ export const en = {
   ...fleetEn,
   ...timetablesEn,
   ...commentsEn,
+  ...apiTokensEn,
   ...liveEn,
+  ...agentExtrasEn,
+  ...agentSessionsEn,
+  ...agentChatEn,
+  ...agentAdminEn,
   ...mslabEn,
   ...areaEn,
   ...workspaceUiEn,

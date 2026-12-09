@@ -4,7 +4,12 @@ import { calendarKk } from "./calendar/kk";
 import { editorsKk } from "./editors/kk";
 import { cargoBikeKk } from "./cargo-bike/kk";
 import { commentsKk } from "./comments/kk";
+import { apiTokensKk } from "./api-tokens/kk";
 import { liveKk } from "./live/kk";
+import { agentExtrasKk } from "./agent-extras/kk";
+import { agentSessionsKk } from "./agent-sessions/kk";
+import { agentChatKk } from "./agent-chat/kk";
+import { agentAdminKk } from "./agent-admin/kk";
 import { depotsKk } from "./depots/kk";
 import { lineDesignKk } from "./line-design/kk";
 import { geodataKk } from "./geodata/kk";
@@ -388,6 +393,25 @@ export const kk: Messages = {
   "prefs.checkAsFound": "Тексеру тапқандай",
   "prefs.checkOff": "Өшірулі",
   "prefs.checkRecommendation": "Ұсыныс",
+  "prefs.customTitle": "Өз ережелеріңіз",
+  "prefs.customIntro":
+    "Жоба өзі жасайтын ережелер: не өлшенеді, қай көлік түрі үшін, ең аз не ең көп мән және тексерулер бұзылуды қалай көрсетеді.",
+  "prefs.customName": "Ереже атауы",
+  "prefs.customMeasure": "Өлшем",
+  "prefs.customMeasure.stop_spacing": "Қатар аялдамалар арасындағы қашықтық",
+  "prefs.customMeasure.line_length": "Бағыт ұзындығы",
+  "prefs.customMeasure.platform_length": "Платформа ұзындығы",
+  "prefs.customMeasure.stop_length": "Аялдама ұзындығы",
+  "prefs.customMeasure.kerb_height": "Жиек биіктігі",
+  "prefs.customMode": "Көлік түрі",
+  "prefs.customAllModes": "Барлық түрлер",
+  "prefs.customBound": "Ең аз не ең көп",
+  "prefs.customAtLeast": "Кемінде",
+  "prefs.customAtMost": "Ең көбі",
+  "prefs.customLimit": "Шек",
+  "prefs.customSeverity": "Көрсетілуі",
+  "prefs.customDelete": "Ережені жою",
+  "prefs.customAdd": "Ереже қосу",
   "prefs.rulesNoRailMode":
     "Жоба ешбір рельсті көлік түрін пайдаланбайды, сондықтан орнатылатын рельс жобалау мәндері жоқ.",
   "prefs.spacingMin": "Ең қысқа",
@@ -614,7 +638,12 @@ export const kk: Messages = {
   ...fleetKk,
   ...timetablesKk,
   ...commentsKk,
+  ...apiTokensKk,
   ...liveKk,
+  ...agentExtrasKk,
+  ...agentSessionsKk,
+  ...agentChatKk,
+  ...agentAdminKk,
   ...mslabKk,
   ...areaKk,
   ...workspaceUiKk,

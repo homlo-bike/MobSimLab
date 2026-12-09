@@ -1,5 +1,5 @@
 import { type DynamicModule, Module } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
+import { APP_GUARD, DiscoveryModule } from "@nestjs/core";
 import { AgentsModule } from "./agents/agents.module";
 import { AdminController } from "./admin/admin.controller";
 import { UsersService } from "./admin/users.service";
@@ -20,7 +20,7 @@ import { CommentsService } from "./comments/comments.service";
 import { LiveController } from "./collab/live.controller";
 import { LiveGateway } from "./collab/live.gateway";
 import { ComputeGateway } from "./compute/compute.gateway";
-import { LiveHub } from "./collab/live.hub";
+import { LiveModule } from "./collab/live.module";
 import { OidcService } from "./auth/oidc.service";
 import { PictureService } from "./auth/picture.service";
 import { SessionService } from "./auth/session.service";
@@ -58,6 +58,9 @@ import { MslabService } from "./mslab/mslab.service";
 import { MslabMapService } from "./mslab/map-data";
 import { SimulationModule } from "./simulation/simulation.module";
 import { ToolRunner } from "./tool-runner/runner";
+import { OpenApiController } from "./openapi/openapi.controller";
+import { ApiTokensController } from "./admin/api-tokens.controller";
+import { ApiTokenService } from "./iam/api-token.service";
 
 /** Root module. Every route passes the global AccessGuard. */
 @Module({})
@@ -71,7 +74,9 @@ export class AppModule {
       module: AppModule,
       imports: [
         ConfigModule.forRoot(config),
+        DiscoveryModule,
         LoggingModule,
+        LiveModule,
         StreetNetworkModule,
         GeodataModule,
         TerrainModule,
@@ -104,9 +109,12 @@ export class AppModule {
         ProjectAreaController,
         AreaEstimateController,
         ProjectResultsController,
+        OpenApiController,
+        ApiTokensController,
       ],
       providers: [
         AuditService,
+        ApiTokenService,
         AuthService,
         CredentialsAtRest,
         BasemapsService,
@@ -116,7 +124,6 @@ export class AppModule {
         StreetPhotosService,
         { provide: PanoramaxClient, useFactory: () => new PanoramaxClient() },
         CommentsService,
-        LiveHub,
         LiveGateway,
         ComputeGateway,
         OidcService,

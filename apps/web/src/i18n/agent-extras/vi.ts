@@ -1,0 +1,48 @@
+import type { AgentExtrasMessages } from "./en";
+
+/** Agent extras messages (vi). */
+export const agentExtrasVi = {
+  "agentx.settings": "Cài đặt",
+  "agentx.projects": "Dự án",
+  "agentx.accessHelp":
+    "Những gì tác tử này được làm trong các dự án của bạn. Nó không bao giờ có nhiều quyền hơn vai trò của chính bạn. Chỉ đọc: đọc, nhưng không thay đổi gì và không bắt đầu lượt chạy nào. Ẩn: không thấy dự án. Các dự án do tác tử tự tạo vẫn mở cho nó.",
+  "agentx.default": "Dự án khác",
+  "agentx.access.write": "Dùng và thay đổi",
+  "agentx.access.read": "Chỉ đọc",
+  "agentx.access.none": "Ẩn",
+  "agentx.addProject": "Chọn một dự án",
+  "agentx.add": "Thêm",
+  "agentx.remove": "Bỏ",
+  "agentx.limits": "Giới hạn mỗi ngày",
+  "agentx.runsPerDay": "Lượt chạy mỗi ngày",
+  "agentx.computePerDay": "Phút xử lý mỗi ngày",
+  "agentx.noLimit": "Không giới hạn",
+  "agentx.used": "Trong 24 giờ qua: {runs} lượt chạy, {minutes} phút xử lý.",
+  "agentx.save": "Lưu",
+  "agentx.saved": "Đã lưu.",
+  "agentx.access.propose": "Đề xuất thay đổi",
+  "agentx.proposeHelp":
+    "Đề xuất thay đổi: những gì tác tử thay đổi trong các phần đã lưu của dự án sẽ chờ dưới dạng đề xuất để bạn chấp nhận hoặc từ chối. Các thay đổi khác bị từ chối.",
+  "agentx.changes": "Thay đổi",
+  "agentx.noChanges": "Tác tử này không thay đổi gì trong 30 ngày qua.",
+  "agentx.session": "{project}, từ {from} đến {to}",
+  "agentx.sessionParts": "Đã thay đổi: {parts}",
+  "agentx.undo": "Hoàn tác",
+  "agentx.undone": "Đã hoàn tác",
+  "agentx.undoConflict": "Ai đó đã lưu {parts} sau tác tử. Vẫn hoàn tác sẽ thay cả những thay đổi sau đó.",
+  "agentx.undoAnyway": "Vẫn hoàn tác",
+  "agentx.undoDone": "Đã hoàn tác: {parts}.",
+  "agentx.proposals": "Đề xuất từ tác tử",
+  "agentx.proposal": "{client} đề xuất thay đổi cho {project}",
+  "agentx.more": "Thay đổi khác không hiển thị: {count}",
+  "agentx.partConflict": "Ai đó đã lưu phần này kể từ khi tác tử bắt đầu từ nó.",
+  "agentx.accept": "Chấp nhận",
+  "agentx.reject": "Từ chối",
+  "agentx.acceptConflict":
+    "Ai đó đã lưu {parts} kể từ khi tác tử bắt đầu. Vẫn chấp nhận sẽ thay những thay đổi đó.",
+  "agentx.acceptAnyway": "Vẫn chấp nhận",
+  "agentx.acceptDone": "Đã lưu: {parts}.",
+  "agentx.rejected": "Đã từ chối. Không có gì được lưu.",
+  "agentx.op.added": "đã thêm",
+  "agentx.op.removed": "đã bỏ",
+} satisfies AgentExtrasMessages;

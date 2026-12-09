@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { agentAccess } from "./agent-call";
 import { gunzipSync } from "node:zlib";
 import { z } from "zod";
 import type { MslabContentsService } from "../mslab/contents";
@@ -433,7 +434,10 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           previous_version: a.base_version,
           bytes,
           updated_at: saved.updatedAt,
-          note: "Saved. Everyone with the project open now sees this version; the change is in the project's audit trail.",
+          note:
+            agentAccess(a.project_id) === "propose"
+              ? "Saved in your proposal for this project, which its person reviews and accepts or rejects in MobSimLab; you read your proposal's version from now on, others still see the saved one."
+              : "Saved. Everyone with the project open now sees this version; the change is in the project's audit trail.",
         };
       },
     ),

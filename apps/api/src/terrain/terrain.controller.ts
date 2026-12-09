@@ -19,6 +19,7 @@ import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { Requires } from "../iam/requires";
 import { BUILDING_SOURCE, MAX_SAMPLES, TerrainService, type LonLat, mainSource } from "./terrain.service";
 import { parseNamed as parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const lonLat = z.tuple([z.number().min(-180).max(180), z.number().min(-89.999).max(89.999)]);
 const pointsBody = z.object({
@@ -45,6 +46,7 @@ const profileBody = z.object({
  * buildings come from the project's imports where they cover the points (ADR-0046). `source` is the least
  * accurate source used; `sources` lists every one.
  */
+@ApiTag("Terrain", "Heights, height profiles and water depths.")
 @Controller("api/terrain")
 export class TerrainController {
   constructor(
@@ -62,6 +64,13 @@ export class TerrainController {
    * saved project file carries them and the checks work without the depth service.
    */
   @Post("depths")
+  @ApiDoc({
+    summary: "Water depths at points from the GEBCO grid, for the ferry route checks",
+    description: "Inputs: { points: [[lon, lat], ...] }.",
+    returns:
+      "{ depthsM: (number | null)[] (metres below sea level; land is negative), source }; 503 when depths are turned off on this instance. With `projectId` (a project the caller can read), depths the project already asked for come from the project and new ones are kept with it, so a saved project file carries them and the checks work without the depth service.",
+    body: depthsBody,
+  })
   @HttpCode(200)
   @Requires("instance.read")
   async depths(@Body() body: unknown, @Req() req: MslRequest) {
@@ -90,6 +99,12 @@ export class TerrainController {
    * Inputs: { points: [[lon, lat], ...] }. Output: { elevationsM: (number | null)[], source }.
    */
   @Post("points")
+  @ApiDoc({
+    summary: "Heights at points, without resampling",
+    description: "Inputs: { points: [[lon, lat], ...] }.",
+    returns: "{ elevationsM: (number | null)[], source }.",
+    body: pointsBody,
+  })
   @HttpCode(200)
   @Requires("instance.read")
   async points(@Body() body: unknown, @Req() req: MslRequest) {
@@ -112,6 +127,13 @@ export class TerrainController {
    * With `buildings`, each line also lists the OpenStreetMap buildings it passes over (cable car clearance).
    */
   @Post("profile")
+  @ApiDoc({
+    summary: "Height profiles of lines, sampled every `spacingM` metres (default 50) and at every vertex",
+    description: "Inputs: { lines: [[[lon, lat], ...], ...], spacingM?, buildings? }.",
+    returns:
+      "{ spacingM, lines: [{ lengthM, samples: [{ distM, lon, lat, elevationM | null }], buildings?: [{ fromM, toM, heightM, estimated, osmId }] }], source, buildingSource? }. With `buildings`, each line also lists the OpenStreetMap buildings it passes over (cable car clearance).",
+    body: profileBody,
+  })
   @HttpCode(200)
   @Requires("instance.read")
   async profile(@Body() body: unknown, @Req() req: MslRequest) {

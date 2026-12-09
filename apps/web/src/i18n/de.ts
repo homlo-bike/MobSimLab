@@ -4,7 +4,12 @@ import { calendarDe } from "./calendar/de";
 import { editorsDe } from "./editors/de";
 import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
+import { apiTokensDe } from "./api-tokens/de";
 import { liveDe } from "./live/de";
+import { agentExtrasDe } from "./agent-extras/de";
+import { agentSessionsDe } from "./agent-sessions/de";
+import { agentChatDe } from "./agent-chat/de";
+import { agentAdminDe } from "./agent-admin/de";
 import { depotsDe } from "./depots/de";
 import { lineDesignDe } from "./line-design/de";
 import { geodataDe } from "./geodata/de";
@@ -396,6 +401,25 @@ export const de: Messages = {
   "prefs.checkAsFound": "Wie die Prüfung es findet",
   "prefs.checkOff": "Aus",
   "prefs.checkRecommendation": "Empfehlung",
+  "prefs.customTitle": "Eigene Regeln",
+  "prefs.customIntro":
+    "Regeln, die das Projekt selbst festlegt: was gemessen wird, für welches Verkehrsmittel, Minimum oder Maximum und wie die Prüfungen eine Verletzung zeigen.",
+  "prefs.customName": "Name der Regel",
+  "prefs.customMeasure": "Messgröße",
+  "prefs.customMeasure.stop_spacing": "Abstand zwischen aufeinanderfolgenden Haltestellen",
+  "prefs.customMeasure.line_length": "Linienlänge",
+  "prefs.customMeasure.platform_length": "Bahnsteiglänge",
+  "prefs.customMeasure.stop_length": "Haltestellenlänge",
+  "prefs.customMeasure.kerb_height": "Bordhöhe",
+  "prefs.customMode": "Verkehrsmittel",
+  "prefs.customAllModes": "Alle Verkehrsmittel",
+  "prefs.customBound": "Minimum oder Maximum",
+  "prefs.customAtLeast": "Mindestens",
+  "prefs.customAtMost": "Höchstens",
+  "prefs.customLimit": "Grenzwert",
+  "prefs.customSeverity": "Angezeigt als",
+  "prefs.customDelete": "Regel löschen",
+  "prefs.customAdd": "Regel hinzufügen",
   "prefs.rulesNoRailMode":
     "Das Projekt nutzt keine Schienenverkehrsart, daher gibt es keine Schienen-Entwurfswerte.",
   "prefs.spacingMin": "Kürzester",
@@ -625,7 +649,12 @@ export const de: Messages = {
   ...fleetDe,
   ...timetablesDe,
   ...commentsDe,
+  ...apiTokensDe,
   ...liveDe,
+  ...agentExtrasDe,
+  ...agentSessionsDe,
+  ...agentChatDe,
+  ...agentAdminDe,
   ...mslabDe,
   ...areaDe,
   ...workspaceUiDe,

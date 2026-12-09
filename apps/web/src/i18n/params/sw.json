@@ -746,7 +746,13 @@
     "road.green_wave_speed_kmh": "Mpango wa taa wa korido: kasi ya wimbi la kijani kwa magari",
     "road.matrix_connector_m": "Uigaji wa barabara, msongamano wa nyuma kutoka matriki: magari ya eneo huanza na kumalizia kwenye mitaa ndani ya umbali huu kutoka katikati ya eneo",
     "road.reroute_period_s": "Uigaji wa barabara, msongamano wa nyuma kutoka matriki: kila gari hutafuta njia ya haraka zaidi likiendesha mara ngapi",
-    "road.count_geh_ok": "Uigaji wa barabara, hesabu za magari: hesabu imefikiwa GEH kati ya magari yaliyohesabiwa na yaliyoigwa kwa saa ikiwa chini ya thamani hii"
+    "road.count_geh_ok": "Uigaji wa barabara, hesabu za magari: hesabu imefikiwa GEH kati ya magari yaliyohesabiwa na yaliyoigwa kwa saa ikiwa chini ya thamani hii",
+    "street.stop_junction_clearance_m": "Njia za barabarani: onya kituo kikiwa karibu zaidi ya hiki na makutano yanayofuata",
+    "analysis.transfer_walk_max_m": "Ukaguzi: umbali mrefu zaidi wa kutembea kati ya vituo vya karibu zaidi vya njia mbili zinazokatiza, ili kubadilisha",
+    "platform.min_radius_m": "Nusu kipenyo kidogo zaidi cha reli kando ya jukwaa",
+    "street.stop_berth_extra_m": "Urefu wa kituo: urefu wa ukingo kila basi unaohitaji zaidi ya urefu wake",
+    "street.vehicle_floor_height_mm": "Kimo cha sakafu ya basi milangoni juu ya barabara",
+    "street.stop_max_step_mm": "Kupanda bila ngazi: ngazi kubwa zaidi kati ya ukingo na sakafu ya basi"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

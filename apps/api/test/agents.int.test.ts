@@ -5,6 +5,7 @@ import { Test } from "@nestjs/testing";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { OTHER_PROJECT } from "../src/agents/agent-call";
 import { KEEP_ALIVE_MS } from "../src/agents/keep-alive";
 import { mcpKeepAlive } from "../src/agents/mcp.controller";
 import { TILE_SOURCE, type TileSource } from "../src/agents/network.service";
@@ -99,12 +100,19 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       get: (p: string) => request(server()).get(p).set("Cookie", b.cookie),
       post: (p: string, body: object = {}) => w(request(server()).post(p)).send(body),
       put: (p: string, body: object) => w(request(server()).put(p)).send(body),
+      patch: (p: string, body: object) => w(request(server()).patch(p)).send(body),
       del: (p: string) => w(request(server()).delete(p)),
     };
   };
 
-  /** Run the browser half of the OAuth flow for `sub` and return the code exchange response. */
-  async function connect(sub: string, scope?: string) {
+  /** The project the agent sessions of these tests work in (one project per session, migration 0035). */
+  let home = "";
+
+  /**
+   * Run the browser half of the OAuth flow for `sub`, for a session in `projects` (null: an account session), and
+   * return the code exchange response.
+   */
+  async function connect(sub: string, scope?: string, projects: string[] | null = [home]) {
     const { verifier, challenge } = pkce();
     const q = new URLSearchParams({
       response_type: "code",
@@ -122,7 +130,10 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(consentUrl.pathname).toBe("/agents/consent");
     const id = consentUrl.searchParams.get("request")!;
     const details = await as(sub).get(`/api/agents/consent/${encodeURIComponent(id)}`);
-    const decision = await as(sub).post(`/api/agents/consent/${encodeURIComponent(id)}`, { approve: true });
+    const decision = await as(sub).post(`/api/agents/consent/${encodeURIComponent(id)}`, {
+      approve: true,
+      projectIds: projects,
+    });
     return { details, decision, verifier };
   }
 
@@ -170,6 +181,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     await app.init();
     await login("alice");
     await as("alice").post("/api/setup/finish");
+    home = (await as("alice").post("/api/projects", { name: "Agent home", modes: ["bus", "metro"] })).body
+      .project.id as string;
   }, 180_000);
 
   afterAll(async () => {
@@ -283,11 +296,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "read_street_layout",
         "set_street_setup",
         "set_junction_setup",
-        "create_project",
         "change_project",
-        "duplicate_project",
         "archive_project",
-        "import_project_file",
         "get_project_area",
         "set_project_area",
         "refresh_map_data",
@@ -297,6 +307,11 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "resolve_comment",
         "list_new_comments",
         "mark_comments_read",
+        "read_live_project",
+        "read_chat_messages",
+        "send_chat_message",
+        "edit_chat_message",
+        "delete_chat_message",
         "view_map",
         "read_depots",
         "set_depot",
@@ -386,8 +401,24 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "start_run",
         "suggest_stop_locations",
         "validate_scenario",
+        "wait_for_run",
         "walk_catchment",
+        "compare_project_scenarios",
+        "write_report",
       ].sort(),
+    );
+  });
+
+  it("gives an account session only the tools that list, create, copy and open projects", async () => {
+    const t = await tokenFor(null);
+    const r = await mcp(t, "tools/list");
+    const names = (r.body.result.tools as { name: string }[]).map((x) => x.name).sort();
+    expect(names).toEqual(["create_project", "duplicate_project", "import_project_file", "list_projects"]);
+    const listed = await tool(t, "list_projects");
+    expect(listed.json.projects.map((p: { id: string }) => p.id)).toContain(home);
+    const list = await as("alice").get("/api/agents/connections");
+    expect(list.body.connections.map((x: { projects: unknown }) => x.projects)).toEqual(
+      expect.arrayContaining([null, [{ id: home, name: "Agent home" }]]),
     );
   });
 
@@ -498,10 +529,18 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     await tool(tokens.access_token, "delete_agent_scenario", { scenario_id: made.json.id });
   });
 
-  it("links a scenario to a project, whose values its analyses then use", async () => {
+  /** A fresh access token of alice for a session in `projects`. */
+  async function tokenFor(projects: string[] | null): Promise<string> {
+    const c = await connect("alice", undefined, projects);
+    const code = new URL(c.decision.body.redirect).searchParams.get("code")!;
+    return (await exchange(code, c.verifier)).body.access_token as string;
+  }
+
+  it("links a session's scenarios to its project, whose values their analyses then use", async () => {
     const proj = await as("alice").post("/api/projects", { name: "Agent values", modes: ["bus", "metro"] });
     expect(proj.status).toBe(201);
     const pid = proj.body.project.id as string;
+    const t = await tokenFor([pid]);
     const saved = await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
       doc: {
         values: { "demand.walk_speed_kmh": 3.6, "mode.max_speed_kmh.metro": 60, "mode.dwell_s": 25 },
@@ -510,62 +549,179 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       baseVersion: null,
     });
     expect(saved.status).toBe(200);
-    const c = await tool(tokens.access_token, "create_scenario", { name: "Linked", project_id: pid });
+    // The scenario belongs to the session's project without being told.
+    const c = await tool(t, "create_scenario", { name: "Linked" });
     expect(c.error).toBe(false);
     expect(c.json.project_id).toBe(pid);
-    const v = await tool(tokens.access_token, "get_assumptions", { scenario_id: c.json.id });
+    const v = await tool(t, "get_assumptions", { scenario_id: c.json.id });
     expect(v.json.project_id).toBe(pid);
     expect(v.json.walk_speed_kmh).toBe(3.6);
     expect(v.json.modes.metro.max_speed_kmh).toBe(60);
     expect(v.json.modes.metro.colour).toBe("#123456");
     expect(v.json.modes.bus.dwell_s).toBe(25);
-    // Unlinked again, the library's values apply.
-    await tool(tokens.access_token, "apply_changes", {
+    // It stays in the session's project, and sessions of other projects do not see it.
+    const unlink = await tool(t, "apply_changes", {
       scenario_id: c.json.id,
       changes: [{ op: "set_project", project_id: null }],
     });
-    const lib = await tool(tokens.access_token, "get_assumptions", { scenario_id: c.json.id });
-    expect(lib.json.project_id).toBeNull();
-    expect(lib.json.walk_speed_kmh).not.toBe(3.6);
-    // A project the user cannot read is refused.
-    const no = await tool(tokens.access_token, "create_scenario", {
+    expect(unlink.error).toBe(true);
+    expect(unlink.text).toBe(OTHER_PROJECT);
+    const no = await tool(t, "create_scenario", {
       name: "Nope",
       project_id: "00000000-0000-4000-8000-000000000000",
     });
     expect(no.error).toBe(true);
-    await tool(tokens.access_token, "delete_agent_scenario", { scenario_id: c.json.id });
+    expect((await tool(tokens.access_token, "get_scenario", { scenario_id: c.json.id })).error).toBe(true);
+    const ids = (await tool(tokens.access_token, "list_scenarios")).json.scenarios.map(
+      (x: { id: string }) => x.id,
+    );
+    expect(ids).not.toContain(c.json.id);
+    await tool(t, "delete_agent_scenario", { scenario_id: c.json.id });
   });
 
   it("reads a project's saved parts and value history as its members see them", async () => {
     const proj = await as("alice").post("/api/projects", { name: "Agent reads", modes: ["metro"] });
     const pid = proj.body.project.id as string;
+    const t = await tokenFor([pid]);
     const saved = await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
       doc: { values: { "mode.dwell_s": 25 }, reasons: { "mode.dwell_s": "busy stations" } },
       baseVersion: null,
     });
     expect(saved.status).toBe(200);
-    const p = await tool(tokens.access_token, "get_project", { project_id: pid });
+    const p = await tool(t, "get_project", { project_id: pid });
     expect(p.error).toBe(false);
     expect(p.json.project.name).toBe("Agent reads");
     const prefs = p.json.saved_parts.find((x: { kind: string }) => x.kind === "preferences");
     expect(prefs.version).toBe(1);
     expect(prefs.bytes).toBeGreaterThan(10);
     expect(p.json.parts_never_saved).toContain("railway");
-    const doc = await tool(tokens.access_token, "read_project_data", {
+    const doc = await tool(t, "read_project_data", {
       project_id: pid,
       kind: "preferences",
       path: ["values", "mode.dwell_s"],
     });
     expect(doc.json.value).toBe(25);
-    const h = await tool(tokens.access_token, "get_value_history", { project_id: pid });
+    const h = await tool(t, "get_value_history", { project_id: pid });
     expect(h.json.changes[0]).toMatchObject({ value_id: "mode.dwell_s" });
-    const none = await tool(tokens.access_token, "read_project_result", { project_id: pid, kind: "noise" });
+    const none = await tool(t, "read_project_result", { project_id: pid, kind: "noise" });
     expect(none.json.saved).toBe(false);
-    // A project the user cannot read is refused.
-    const no = await tool(tokens.access_token, "get_project", {
+    // Another project is refused: the session works in its own only.
+    const no = await tool(t, "get_project", {
       project_id: "00000000-0000-4000-8000-000000000000",
     });
     expect(no.error).toBe(true);
+  });
+
+  it("keeps a private chat between a person and their agents in a project", async () => {
+    const posted = await as("alice").post(`/api/projects/${home}/agent-chat`, {
+      text: "Check the bus stops",
+    });
+    expect(posted.status).toBe(201);
+    const read = await tool(tokens.access_token, "read_chat_messages", { project_id: home });
+    expect(read.json.messages.at(-1)).toMatchObject({ from: "your person", text: "Check the bus stops" });
+    const sent = await tool(tokens.access_token, "send_chat_message", {
+      project_id: home,
+      text: "Two are too close",
+    });
+    expect(sent.error).toBe(false);
+    const list = await as("alice").get(`/api/projects/${home}/agent-chat?after=${read.json.last_id}`);
+    expect(list.body.messages).toEqual([
+      expect.objectContaining({ author: "agent", agentName: "Claude", body: "Two are too close" }),
+    ]);
+    // Another project's chat is out of this session's reach.
+    const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
+      .project.id as string;
+    const refused = await tool(tokens.access_token, "read_chat_messages", { project_id: other });
+    expect(refused.error).toBe(true);
+    expect(refused.text).toBe(OTHER_PROJECT);
+    expect((await as("alice").get(`/api/projects/${other}/agent-chat`)).body.messages).toEqual([]);
+  });
+
+  it("opens the shared tab to every member, keeps private tabs private, and carries mentions", async () => {
+    await login("bea");
+    const su = await db.superuser();
+    await su.query(
+      "UPDATE iam.user SET status = 'active', instance_role = 'user' WHERE email = 'bea@example.org'",
+    );
+    await su.end();
+    await login("bea");
+    expect(
+      (
+        await as("alice").post(`/api/projects/${home}/members`, {
+          email: "bea@example.org",
+          role: "commenter",
+        })
+      ).status,
+    ).toBe(201);
+    const url = `/api/projects/${home}/agent-chat`;
+    // Closed: each person's shared tab is their own.
+    const closed = await as("bea").get(url);
+    expect(closed.status).toBe(200);
+    expect(closed.body.shared).toBe(false);
+    expect(closed.body.messages).toEqual([]);
+    // Only Owners open it.
+    expect((await as("bea").put(`${url}/shared`, { shared: true })).status).toBe(403);
+    expect((await as("alice").put(`${url}/shared`, { shared: true })).status).toBe(200);
+    const open = await as("bea").get(url);
+    expect(open.body).toMatchObject({ shared: true, canShare: false, canWriteShared: true });
+    expect(open.body.messages.some((m: { body: string }) => m.body === "Check the bus stops")).toBe(true);
+    const alice = open.body.participants.people.find((p: { name: string }) => p.name !== "") as {
+      id: string;
+    };
+    expect(alice).toBeDefined();
+    // Bea mentions Alice's agent; the agent sees it as another member's message directed at it.
+    const agentId = (await as("alice").get(url)).body.agents[0].id as string;
+    const mention = await as("bea").post(url, {
+      text: "@Claude please look at stop 4",
+      mentions: { people: [], agents: [agentId] },
+    });
+    expect(mention.status).toBe(201);
+    // A mention of someone outside the chat is refused.
+    expect(
+      (
+        await as("bea").post(url, {
+          text: "@nobody",
+          mentions: { people: ["00000000-0000-4000-8000-000000000009"], agents: [] },
+        })
+      ).status,
+    ).toBe(400);
+    // Alice writes privately to her agent; Bea never sees it, and Bea cannot write to Alice's agent.
+    expect((await as("alice").post(url, { text: "Just between us", to: agentId })).status).toBe(201);
+    expect((await as("bea").post(url, { text: "Sneaky", to: agentId })).status).toBe(400);
+    const beaSees = (await as("bea").get(url)).body.messages.map((m: { body: string }) => m.body);
+    expect(beaSees).toContain("@Claude please look at stop 4");
+    expect(beaSees).not.toContain("Just between us");
+    // Bea edits her own message, not Alice's; an Owner deletes Bea's message in the project-wide chat.
+    const beaMsg = mention.body.message.id as string;
+    const edited = await as("bea").patch(`${url}/${beaMsg}`, { text: "@Claude please look at stop 5" });
+    expect(edited.status).toBe(200);
+    expect(edited.body.message).toMatchObject({ body: "@Claude please look at stop 5", canEdit: true });
+    expect(edited.body.message.editedAt).not.toBeNull();
+    const aliceFirst = open.body.messages.find((m: { body: string }) => m.body === "Check the bus stops").id;
+    expect((await as("bea").patch(`${url}/${aliceFirst}`, { text: "changed" })).status).toBe(403);
+    expect((await as("bea").del(`${url}/${aliceFirst}`)).status).toBe(403);
+    expect((await as("alice").del(`${url}/${beaMsg}`)).status).toBe(200);
+    const gone = (await as("bea").get(url)).body.messages.find((m: { id: string }) => m.id === beaMsg);
+    expect(gone).toMatchObject({ deleted: true, body: "" });
+    // Changes since a time come with the newer messages, so open windows update edited and deleted ones.
+    const since = (await as("bea").get(url)).body;
+    expect((await as("bea").post(url, { text: "again" })).status).toBe(201);
+    expect((await as("alice").del(`${url}/${aliceFirst}`)).status).toBe(200);
+    const next = await as("bea").get(
+      `${url}?after=${since.messages.at(-1).id}&since=${encodeURIComponent(since.now)}`,
+    );
+    expect(next.body.messages.map((m: { body: string }) => m.body)).toEqual(["again"]);
+    expect(next.body.changes.map((m: { id: string }) => m.id)).toEqual([aliceFirst]);
+    // A writer is held to a number of messages a minute.
+    let status = 201;
+    for (let i = 0; i < 25 && status === 201; i++)
+      status = (await as("bea").post(url, { text: `n${i}` })).status;
+    expect(status).toBe(429);
+    // The new member's message shows in Alice's view with Bea's name; closing the tab hides it again.
+    expect((await as("alice").put(`${url}/shared`, { shared: false })).status).toBe(200);
+    expect((await as("alice").get(url)).body.messages.map((m: { body: string }) => m.body)).not.toContain(
+      "@Claude please look at stop 4",
+    );
   });
 
   it("refuses a bad batch as a whole", async () => {
@@ -796,6 +952,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       name: "CI",
       scopes: ["project:read", "scenario:write"],
       expiresInDays: 30,
+      projectIds: [home],
     });
     expect(pat.status).toBe(201);
     expect(pat.body.token).toMatch(/^msl_pat_/);
@@ -828,6 +985,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       name: "demote test",
       scopes: ["project:read"],
       expiresInDays: 1,
+      projectIds: [home],
     });
     await login("victor");
     const sql = await db.superuser();
@@ -849,7 +1007,9 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     ).searchParams.get("request")!;
     await login("victor");
     expect((await as("victor").get(`/api/agents/consent/${id}`)).body.allowed).toBe(false);
-    expect((await as("victor").post(`/api/agents/consent/${id}`, { approve: true })).status).toBe(403);
+    expect(
+      (await as("victor").post(`/api/agents/consent/${id}`, { approve: true, projectIds: null })).status,
+    ).toBe(403);
     expect((await mcp(pat.body.token, "tools/list")).status).toBe(200);
     await sql.query("UPDATE iam.user SET instance_role = 'viewer' WHERE email = 'alice@example.org'");
     expect((await mcp(pat.body.token, "tools/list")).status).toBe(401);

@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} ist für Gleise gebaut, die sich mit {ratio} ({angle}) kreuzen. Diese Gleise kreuzen sich mit {actual_ratio} ({actual_angle}): Ändern Sie den Winkel zwischen ihnen.",
   "rail.station.double_track_narrows": "Durch {station} wirkt das zweigleisige Gleis wie ein eingleisiges: Die Gleise auf der einen Seite schließen an die Bahnhofsgleise {a} an, die auf der anderen Seite an {b}, also führt nur Bahnhofsgleis {through} durch, und Züge beider Richtungen teilen es sich. Schließen Sie beide Seiten an dieselben zwei Bahnhofsgleise an.",
   "rail.station.platform_short": "{station}: Bahnsteig {platform} ist zu kurz für einen Zug ({train}) plus {tolerance} Haltetoleranz.",
+  "rail.station.platform_curved": "{station}: Das Gleis am Bahnsteig liegt in einem Bogen mit Radius {radius}, unter {min}: Der Spalt zwischen Zugtüren und Bahnsteigkante ist zu breit für sicheres, stufenloses Einsteigen. Legen Sie den Bahnsteig an ein geraderes Gleis.",
   "rail.station.terminus_no_crossover_ahead": "{station}: Das vordere Ende ist ein Endpunkt ohne Gleiswechsel in der Zufahrt: Züge können nicht das Gleis wechseln, um zu wenden.",
   "rail.station.terminus_no_crossover_rear": "{station}: Das hintere Ende ist ein Endpunkt ohne Gleiswechsel in der Zufahrt: Züge können nicht das Gleis wechseln, um zu wenden.",
   "rail.station.track_unreached": "An Bahnhofsgleis {track} in {station} schließt an keinem Ende ein Gleis an, daher erreicht kein Zug seinen Bahnsteig. Schließen Sie es an die Strecke an oder lassen Sie es im Bahnhof weg.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Nur Haltestellen haben eine Seite.",
   "street.line.stop_closed": "Das Straßenlayout im GIS-Tab sperrt {street} für Busse, und keine andere Straße ist nah. Verschieben Sie die Haltestelle oder geben Sie Bussen eine Spur in {street}.",
   "street.line.stop_moved": "Das Straßenlayout im GIS-Tab sperrt {from} für Busse, daher wird diese Haltestelle von {to} aus bedient, {distance} entfernt. Verschieben Sie die Haltestelle oder geben Sie Bussen eine Spur in {from}.",
+  "street.line.stop_near_junction": "Diese Haltestelle liegt nur {distance} vor der nächsten Kreuzung, näher als {limit}: Ein hier haltendes Fahrzeug blockiert die Kreuzung oder die Abbiegespuren. Verschieben Sie die Haltestelle zurück oder hinter die Kreuzung.",
   "street.line.stop_not_by_road": "Diese Haltestelle liegt nicht an einer befahrbaren Straße.",
   "street.line.turning_detour": "Das Wenden kostet zusätzlich {extra} ({length} statt {direct}). Legen Sie die Endhaltestelle möglichst dorthin, wo das Fahrzeug wenden kann: an einen Busbahnhof, eine Wendeschleife, einen Kreisverkehr oder einen Block, den es umfahren kann.",
   "street.line.two_stops": "Eine Linie braucht mindestens zwei Haltestellen. Machen Sie Punkte zu Haltestellen.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "der Nachfragelauf ist noch nicht fertig; die Automatrix kommt aus seinen Fahrten",
   "api.simulation.line_design_no_options": "dieser Linienentwurf hat keine Optionen zum Speichern",
   "api.simulation.no_such_demand_run": "kein solcher Nachfragelauf in diesem Projekt",
-  "api.simulation.no_such_line_design": "kein solcher Linienentwurf in diesem Projekt"
+  "api.simulation.no_such_line_design": "kein solcher Linienentwurf in diesem Projekt",
+  "api.tokens.unknown": "dieses API-Token ist unbekannt, abgelaufen oder widerrufen",
+  "api.tokens.lacks_permission": "dieses API-Token hat nicht die dafür nötige Berechtigung",
+  "api.tokens.read_only": "dieses API-Token darf Projekte nur lesen",
+  "api.tokens.no_manage": "dieses API-Token darf Projekte nicht verwalten (Mitglieder, Freigabe, Archivieren oder Löschen)",
+  "api.tokens.tick_permission": "haken Sie mindestens eine Berechtigung an",
+  "api.tokens.choose_projects": "wählen Sie alle Projekte oder mindestens ein Projekt",
+  "api.tokens.only_member_projects": "ein Token kann nur Projekte erreichen, in denen Sie Mitglied sind",
+  "api.tokens.not_found": "dieses API-Token gibt es nicht"
 }

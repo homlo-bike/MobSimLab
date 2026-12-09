@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fitShape, type Peer, type Shape } from "../src/collab/live";
+import { fitReport, fitShape, type Peer, type Shape, shapeBounds, useLive } from "../src/collab/live";
+import { reportedKind } from "../src/collab/ShareReport";
 import { PeerOutlines, peerFeatures } from "../src/collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../src/collab/PeopleBar";
 import { type Drawing, DrawingConflict, type DrawingKind } from "../src/projects/drawings";
@@ -31,6 +32,23 @@ describe("people in a project", () => {
     expect(people[0]!.windows.map((w) => w.id)).toEqual(["d", "a"]);
   });
 
+  it("shows an agent as itself, the caller's own agent too, with the person it works for", () => {
+    const agent = { ...peer("agent:c1", "me", "Me"), agent: { client: "Claude", tool: "add_rail_track" } };
+    const people = peopleOf([peer("a", "u1", "Ana"), agent, peer("b", "me", "Me")], "me");
+    expect(people.map((p) => p.key)).toEqual(["agent:c1", "u1"]);
+    render(
+      <PeopleBar
+        people={people}
+        projectId="p1"
+        place={() => ({ where: "Create · Railway", selected: null })}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("people-bar"));
+    const list = screen.getByTestId("people-list");
+    expect(list.textContent).toContain("Claude, agent for Me");
+    expect(list.textContent).toContain("Last tool: add_rail_track");
+  });
+
   it("shows three pictures, then +N, and the list of everyone with where they are", () => {
     const people = peopleOf(
       ["Ana", "Ben", "Chloé", "Dawit", "Emeka"].map((n, i) =>
@@ -59,6 +77,49 @@ describe("people in a project", () => {
     expect(list.textContent).toContain("Emeka");
     expect(list.textContent).toContain("Create · Railway (s4)");
     expect(list.textContent).toContain("Selected: Station Marjeh");
+  });
+
+  it("goes to where a person or an agent works when chosen in the list", () => {
+    const shape: Shape = {
+      type: "FeatureCollection",
+      features: [
+        { type: "Feature", properties: {}, geometry: { type: "Point", coordinates: [4.9, 52.3] } },
+        {
+          type: "Feature",
+          properties: {},
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [4.8, 52.4],
+              [5, 52.2],
+            ],
+          },
+        },
+      ],
+    };
+    const agent = {
+      ...peer("agent:c1", "u1", "Ana", { tab: "create", view: "rail", object: null, shape }),
+      agent: { client: "Claude", tool: "add_rail_track" },
+    };
+    const onGo = vi.fn();
+    render(
+      <PeopleBar
+        people={peopleOf([agent, peer("b", "u2", "Ben")], null)}
+        projectId="p1"
+        place={() => ({ where: "Create", selected: null })}
+        onGo={onGo}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("people-bar"));
+    // Ben has told nothing of where he is yet: only the agent can be gone to.
+    const go = screen.getAllByTestId("people-go");
+    expect(go).toHaveLength(1);
+    expect(go[0]!.getAttribute("title")).toBe("Go to where Claude, agent for Ana is working");
+    fireEvent.click(go[0]!);
+    expect(onGo).toHaveBeenCalledWith(agent);
+    expect(screen.queryByTestId("people-list")).toBeNull();
+    expect(shapeBounds(shape)).toEqual([4.8, 52.2, 5, 52.4]);
+    expect(shapeBounds(null)).toBeNull();
   });
 
   it("shows nothing while nobody else is there", () => {
@@ -138,6 +199,32 @@ describe("outlines of what the others selected", () => {
     handlers.styledata!();
     expect(layers.at(-1)!.id).toBe("live-peers-name");
     expect(sources.get("live-peers")!.setData).toHaveBeenCalled();
+  });
+});
+
+describe("what the page tells the agents in the project", () => {
+  it("sends every line of the console, and keeps a report under the server's limit", () => {
+    const line = { id: 1, at: 1, source: "x", text: "t", times: 1 };
+    expect(reportedKind({ ...line, kind: "tool" })).toBe("tool");
+    expect(reportedKind({ ...line, kind: "log", log: { origin: "server", level: "warn" } })).toBe("log-warn");
+    const items = Array.from({ length: 400 }, (_, i) => ({
+      severity: "warning" as const,
+      text: `${i} `.repeat(200),
+    }));
+    const r = fitReport({
+      checks: [{ source: "street", label: "Street lines", live: true, items }],
+      messages: Array.from({ length: 80 }, (_, i) => ({
+        at: i,
+        kind: "error",
+        source: "s",
+        text: "m",
+        times: 1,
+      })),
+    });
+    expect(new TextEncoder().encode(JSON.stringify(r)).length).toBeLessThanOrEqual(30_000);
+    expect(r.checks[0]!.items[0]!.text.length).toBeLessThanOrEqual(300);
+    // The newest messages are kept.
+    expect(r.messages.at(-1)!.at).toBe(79);
   });
 });
 
@@ -263,5 +350,24 @@ describe("drawings someone else saved", () => {
     act(() => h.result.current.remoteSaved("railway", 6, "Ana Kovač"));
     await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1, 9] }));
     expect(h.result.current.canUndo).toBe(false);
+  });
+});
+
+describe("the live connection's chat pings", () => {
+  it("counts each ping that the agents chat changed", () => {
+    const handlers: Record<string, (...a: unknown[]) => void> = {};
+    const socket = {
+      connected: true,
+      on: (e: string, f: (...a: unknown[]) => void) => (handlers[e] = f),
+      emit: vi.fn(),
+      removeAllListeners: vi.fn(),
+      disconnect: vi.fn(),
+    };
+    const connect = () => socket as never;
+    const h = renderHook(() => useLive("p1", true, () => {}, connect));
+    expect(h.result.current.chatPing).toBe(0);
+    act(() => handlers.chat!());
+    act(() => handlers.chat!());
+    expect(h.result.current.chatPing).toBe(2);
   });
 });

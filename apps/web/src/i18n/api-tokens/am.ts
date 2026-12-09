@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (am). */
+export const apiTokensAm = {
+  "apiTokens.tab": "የAPI ቶከኖች",
+  "apiTokens.intro":
+    "የAPI ቶከኖች ስክሪፕቶች የዚህን ኢንስታንስ API እንዲጠሩ ያስችላሉ። ቶከኑ በእርስዎ መብቶች ይሠራል፣ ምልክት ባደረጉባቸው ፈቃዶችና ፕሮጀክቶች ብቻ የተገደበ ሲሆን፣ ጊዜው ሲያልፍ፣ ሲሰረዝ ወይም እርስዎ Owner ወይም Admin መሆንዎ ሲያበቃ መሥራት ያቆማል።",
+  "apiTokens.reference": "የAPI ማጣቀሻ",
+  "apiTokens.new": "አዲስ የAPI ቶከን",
+  "apiTokens.permissions": "ፈቃዶች",
+  "apiTokens.perm.projects:read": "ፕሮጀክቶችን ማንበብ",
+  "apiTokens.perm.projects:write": "ፕሮጀክቶችን ማርትዕ",
+  "apiTokens.perm.projects:manage": "ፕሮጀክቶችን ማስተዳደር (መፍጠር፣ አባላት፣ ማጋራት፣ መሰረዝ)",
+  "apiTokens.perm.agents:assign": "የAI ወኪሎችን ማስተዳደርና መመደብ",
+  "apiTokens.perm.users:manage": "ተጠቃሚዎችን ማስተዳደር",
+  "apiTokens.perm.plugins:manage": "ተሰኪዎችንና የካርታ ንብርብሮችን ማስተዳደር",
+  "apiTokens.perm.audit:read": "የኦዲት ምዝገባን ማንበብ",
+  "apiTokens.projects": "ፕሮጀክቶች",
+  "apiTokens.allProjects": "አባል የሆንኩባቸው ሁሉም ፕሮጀክቶች",
+  "apiTokens.chosenProjects": "እነዚህ ፕሮጀክቶች ብቻ",
+  "apiTokens.allShort": "ሁሉም",
+  "apiTokens.expiresIn": "ጊዜው የሚያበቃው ከ(ቀናት) በኋላ",
+  "apiTokens.create": "ቶከን ፍጠር",
+  "apiTokens.none": "እስካሁን የAPI ቶከን የለም።",
+  "apiTokens.col.madeBy": "የፈጠረው",
+  "apiTokens.col.expires": "ያበቃል",
+  "apiTokens.col.lastUsed": "መጨረሻ የተጠቀመበት",
+  "apiTokens.col.state": "ሁኔታ",
+  "apiTokens.never": "በጭራሽ",
+  "apiTokens.state.live": "ንቁ",
+  "apiTokens.state.expired": "ጊዜው ያለፈበት",
+  "apiTokens.state.revoked": "የተሰረዘ",
+  "apiTokens.state.maker_lost": "ፈጣሪው አስተዳዳሪ አይደለም",
+  "apiTokens.revoke": "ሰርዝ",
+  "apiTokens.confirmRevoke": "{name} ይሰረዝ? የሚጠቀሙት ስክሪፕቶች ወዲያውኑ መሥራት ያቆማሉ።",
+} satisfies ApiTokensMessages;

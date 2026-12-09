@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (hi). */
+export const apiTokensHi = {
+  "apiTokens.tab": "API टोकन",
+  "apiTokens.intro":
+    "API टोकन स्क्रिप्ट को इस इंस्टेंस की API कॉल करने देते हैं। टोकन आपके अधिकारों के साथ काम करता है, जो चुनी गई अनुमतियों और परियोजनाओं तक सीमित हैं, और समाप्त होने, रद्द होने या आपके Owner या Admin न रहने पर काम करना बंद कर देता है।",
+  "apiTokens.reference": "API संदर्भ",
+  "apiTokens.new": "नया API टोकन",
+  "apiTokens.permissions": "अनुमतियाँ",
+  "apiTokens.perm.projects:read": "परियोजनाएँ पढ़ें",
+  "apiTokens.perm.projects:write": "परियोजनाएँ संपादित करें",
+  "apiTokens.perm.projects:manage": "परियोजनाएँ प्रबंधित करें (बनाना, सदस्य, साझा करना, हटाना)",
+  "apiTokens.perm.agents:assign": "AI एजेंट प्रबंधित और असाइन करें",
+  "apiTokens.perm.users:manage": "उपयोगकर्ता प्रबंधित करें",
+  "apiTokens.perm.plugins:manage": "प्लगइन और मानचित्र परतें प्रबंधित करें",
+  "apiTokens.perm.audit:read": "ऑडिट लॉग पढ़ें",
+  "apiTokens.projects": "परियोजनाएँ",
+  "apiTokens.allProjects": "वे सभी परियोजनाएँ जिनका मैं सदस्य हूँ",
+  "apiTokens.chosenProjects": "केवल ये परियोजनाएँ",
+  "apiTokens.allShort": "सभी",
+  "apiTokens.expiresIn": "इतने दिनों बाद समाप्त",
+  "apiTokens.create": "टोकन बनाएँ",
+  "apiTokens.none": "अभी कोई API टोकन नहीं।",
+  "apiTokens.col.madeBy": "बनाने वाले",
+  "apiTokens.col.expires": "समाप्ति",
+  "apiTokens.col.lastUsed": "अंतिम उपयोग",
+  "apiTokens.col.state": "स्थिति",
+  "apiTokens.never": "कभी नहीं",
+  "apiTokens.state.live": "सक्रिय",
+  "apiTokens.state.expired": "समाप्त",
+  "apiTokens.state.revoked": "रद्द",
+  "apiTokens.state.maker_lost": "बनाने वाला अब एडमिन नहीं है",
+  "apiTokens.revoke": "रद्द करें",
+  "apiTokens.confirmRevoke": "{name} रद्द करें? इसका उपयोग करने वाली स्क्रिप्ट तुरंत काम करना बंद कर देंगी।",
+} satisfies ApiTokensMessages;

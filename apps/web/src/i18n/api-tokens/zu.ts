@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (zu). */
+export const apiTokensZu = {
+  "apiTokens.tab": "Amathokheni e-API",
+  "apiTokens.intro":
+    "Amathokheni e-API avumela imibhalo ukubiza i-API yalesi sibonelo. Ithokheni isebenza ngamalungelo akho, ikhawulelwe ezimvumeni nasemaphrojekthini owakhethayo, futhi iyeka ukusebenza uma iphelelwe yisikhathi, ihoxisiwe, noma ungaseyena u-Owner noma u-Admin.",
+  "apiTokens.reference": "Ireferensi ye-API",
+  "apiTokens.new": "Ithokheni entsha ye-API",
+  "apiTokens.permissions": "Izimvume",
+  "apiTokens.perm.projects:read": "Funda amaphrojekthi",
+  "apiTokens.perm.projects:write": "Hlela amaphrojekthi",
+  "apiTokens.perm.projects:manage": "Phatha amaphrojekthi (dala, amalungu, ukwabelana, susa)",
+  "apiTokens.perm.agents:assign": "Phatha futhi unikeze ama-ejenti e-AI",
+  "apiTokens.perm.users:manage": "Phatha abasebenzisi",
+  "apiTokens.perm.plugins:manage": "Phatha ama-plugin nezendlalelo zemephu",
+  "apiTokens.perm.audit:read": "Funda ilogi yokucwaninga",
+  "apiTokens.projects": "Amaphrojekthi",
+  "apiTokens.allProjects": "Wonke amaphrojekthi engiyilungu lawo",
+  "apiTokens.chosenProjects": "Lawa maphrojekthi kuphela",
+  "apiTokens.allShort": "Konke",
+  "apiTokens.expiresIn": "Iphelelwa ngemuva kwezinsuku",
+  "apiTokens.create": "Dala ithokheni",
+  "apiTokens.none": "Awekho amathokheni e-API okwamanje.",
+  "apiTokens.col.madeBy": "Idalwe ngu",
+  "apiTokens.col.expires": "Iphelelwa",
+  "apiTokens.col.lastUsed": "Isetshenziswe ekugcineni",
+  "apiTokens.col.state": "Isimo",
+  "apiTokens.never": "Akukaze",
+  "apiTokens.state.live": "Iyasebenza",
+  "apiTokens.state.expired": "Iphelelwe yisikhathi",
+  "apiTokens.state.revoked": "Ihoxisiwe",
+  "apiTokens.state.maker_lost": "Umdali akaseyena umlawuli",
+  "apiTokens.revoke": "Hoxisa",
+  "apiTokens.confirmRevoke": "Hoxisa {name}? Imibhalo eyisebenzisayo izoyeka ukusebenza ngokushesha.",
+} satisfies ApiTokensMessages;
