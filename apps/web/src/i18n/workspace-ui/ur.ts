@@ -10,6 +10,9 @@ export const workspaceUiUr = {
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checkRule.transfer_walk": "تبدیلی کے لیے پیدل فاصلہ",
+  "checks.transferWalk":
+    "{a} اور {b} ایک دوسرے کو کاٹتی ہیں، مگر ان کے قریب ترین اسٹاپ، {from} اور {to}، {distance} دور ہیں، {limit} سے زیادہ: لائن بدلنے والے دور تک پیدل چلتے ہیں۔ دونوں لائنوں کا ایک ایک اسٹاپ کراسنگ کے قریب رکھیں۔",
   "checks.spacingShort":
     "{line}: اسٹاپ {from} اور {to} کے درمیان {distance} کا فاصلہ ہے، جو کم ترین فاصلے {limit} سے کم ہے۔",
   "checks.spacingLong":

@@ -11,6 +11,9 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checkRule.transfer_walk": "Umsteigeweg",
+  "checks.transferWalk":
+    "{a} und {b} kreuzen sich, aber ihre nächsten Haltestellen, {from} und {to}, liegen {distance} auseinander, weiter als {limit}: Umsteigende laufen weit. Legen Sie eine Haltestelle jeder Linie nahe der Kreuzung an.",
   "checks.spacingShort":
     "{line}: Die Haltestellen {from} und {to} liegen {distance} auseinander, näher als der kürzeste Abstand von {limit}.",
   "checks.spacingLong":

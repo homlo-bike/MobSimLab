@@ -10,6 +10,9 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checkRule.transfer_walk": "বদলের জন্য হাঁটা",
+  "checks.transferWalk":
+    "{a} ও {b} একে অপরকে অতিক্রম করে, কিন্তু তাদের নিকটতম স্টপ {from} ও {to} {distance} দূরে, {limit}-এর বেশি: লাইন বদলাতে যাত্রীদের অনেক হাঁটতে হয়। ক্রসিংয়ের কাছে প্রতিটি লাইনের একটি স্টপ রাখুন।",
   "checks.spacingShort":
     "{line}: স্টপ {from} ও {to}-এর দূরত্ব {distance}, যা সর্বনিম্ন দূরত্ব {limit}-এর চেয়ে কম।",
   "checks.spacingLong":

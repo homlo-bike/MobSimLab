@@ -11,6 +11,9 @@ export const workspaceUiKk = {
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checkRule.transfer_walk": "Ауысуға жаяу жол",
+  "checks.transferWalk":
+    "{a} мен {b} қиылысады, бірақ олардың ең жақын аялдамалары, {from} мен {to}, {distance} қашықтықта, {limit} мәнінен көп: ауысатындар алыс жаяу жүреді. Қиылыс маңына әр бағыттың аялдамасын қойыңыз.",
   "checks.spacingShort":
     "{line}: {from} және {to} аялдамаларының арасы {distance}, бұл ең қысқа қашықтық {limit} мәнінен жақын.",
   "checks.spacingLong":

@@ -10,6 +10,9 @@ export const workspaceUiAm = {
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
+  "checkRule.transfer_walk": "የመቀየሪያ የእግር መንገድ",
+  "checks.transferWalk":
+    "{a} እና {b} ይገናኛሉ፣ ግን ቅርብ ማቆሚያዎቻቸው {from} እና {to} በ{distance} ይራራቃሉ፣ ከ{limit} በላይ፦ መስመር የሚቀይሩ ሩቅ ይሄዳሉ። በመገናኛው አጠገብ ለእያንዳንዱ መስመር ማቆሚያ ያድርጉ።",
   "checks.spacingShort": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከአጭሩ ርቀት {limit} ይቀርባሉ።",
   "checks.spacingLong": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከረጅሙ ርቀት {limit} ይርቃሉ።",
   "checkRule.curve_radius": "የኩርባ ራዲየስ",

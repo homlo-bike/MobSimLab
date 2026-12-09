@@ -11,6 +11,9 @@ export const workspaceUiUz = {
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checkRule.transfer_walk": "Almashishda piyoda yo‘l",
+  "checks.transferWalk":
+    "{a} va {b} kesishadi, lekin ularning eng yaqin bekatlari, {from} va {to}, {distance} uzoqlikda, {limit} dan ko‘p: yo‘nalish almashtiruvchilar uzoq yuradi. Kesishma yoniga har bir yo‘nalishning bekatini qo‘ying.",
   "checks.spacingShort":
     "{line}: {from} va {to} bekatlari orasi {distance}, bu eng qisqa oraliq {limit} dan yaqin.",
   "checks.spacingLong":
