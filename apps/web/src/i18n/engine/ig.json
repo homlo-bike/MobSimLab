@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "E wuru {slip} maka ụzọ ígwè na-agafe na {ratio} ({angle}). Ụzọ ígwè ndị a na-agafe na {actual_ratio} ({actual_angle}): gbanwee akụkụ dị n'etiti ha.",
   "rail.station.double_track_narrows": "Na {station} ụzọ abụọ na-arụ ọrụ dị ka otu ụzọ: ụzọ ndị dị n'otu akụkụ na-ejikọ na ụzọ ọdụ {a}, ndị nke ọzọ na {b}, ya mere naanị ụzọ ọdụ {through} na-agafe, ụgbọ oloko nke ụzọ abụọ ahụ na-ekerịta ya. Jikọọ akụkụ abụọ ahụ na otu ụzọ ọdụ abụọ ahụ.",
   "rail.station.platform_short": "{station}: ikpo okwu {platform} dị mkpụmkpụ nke ukwuu maka ụgbọ oloko {train} gbakwunyere ndidi nkwụsị {tolerance}.",
+  "rail.station.platform_curved": "{station}: ụzọ ụgbọ oloko dị n'akụkụ ikpo okwu na-ehulata na radius {radius}, dị n'okpuru {min}: oghere dị n'etiti ọnụ ụzọ ụgbọ oloko na nsọtụ ikpo okwu sara mbara nke ukwuu maka ịbanye n'enweghị nsogbu na enweghị steepụ. Tinye ikpo okwu n'ụzọ kwụ ọtọ karị.",
   "rail.station.terminus_no_crossover_ahead": "Njedebe n'ihu nke {station} bụ ọdụ ikpeazụ na-enweghị ngafe n'ọbịbịa: ụgbọ oloko enweghị ike ịgbanwe ụzọ ígwè iji laghachi.",
   "rail.station.terminus_no_crossover_rear": "Njedebe azụ nke {station} bụ ọdụ ikpeazụ na-enweghị ngafe n'ọbịbịa: ụgbọ oloko enweghị ike ịgbanwe ụzọ ígwè iji laghachi.",
   "rail.station.track_unreached": "Ọ dịghị ụzọ jikọrọ na ụzọ ọdụ {track} na {station} na nsọtụ ọ bụla, ya mere ọ dịghị ụgbọ oloko na-eru n'ikpo ya. Jikọọ ya na ahịrị ma ọ bụ wepụ ya n'ọdụ.",

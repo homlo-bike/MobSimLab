@@ -11,6 +11,25 @@ export const workspaceUiZu = {
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
+  "checkRule.brt_corridor": "Ukwakheka kwendlela ye-BRT",
+  "checks.brtSide":
+    "{line}: umzila wamabhasi uhamba eceleni konqenqema, lapho izimoto ezijikayo nezimisiwe nokulethwa kwempahla kuphazamisa khona. I-BRT Standard inika umzila ophakathi nomgwaqo amaphuzu aphezulu.",
+  "checks.brtNoPassing":
+    "{line}: iziteshi azinawo umzila wokudlula, ngakho ibhasi eliseplatifomu libambezela amabhasi angemuva futhi izinsizakalo ezisheshayo azikwazi ukudlula. I-BRT Standard incoma imizila yokudlula eziteshini.",
+  "checkRule.stop_length": "Ubude besitobhi bezindawo zaso zokulayisha",
+  "checkRule.step_free_stops": "Ukungena ngaphandle kwesitebhisi ezitobhini",
+  "checks.stopShort":
+    "{line}: isitobhi {stop} singu-{length} ubude, kodwa izindawo zokulayisha ezingu-{areas} zezimoto ezingu-{vehicle} zidinga u-{need}. Amabhasi alinda emzileni ngemuva kwesitobhi.",
+  "checks.stopStepUp":
+    "{line}: isitobhi {stop}: unqenqema luphakeme ngo-{kerb}, phansi emotweni ngu-{floor}, isinyathelo esikhuphukayo esingu-{step}, ngaphezu kuka-{limit}. Phakamisa unqenqema ukuze kungenwe ngaphandle kwesitebhisi.",
+  "checks.stopStepDown":
+    "{line}: isitobhi {stop}: unqenqema luphakeme ngo-{kerb}, ngo-{step} ngaphezu kwaphansi emotweni okungu-{floor}, ngaphezu kuka-{limit}. Yehlisa unqenqema, kungenjalo iminyango ngeke ivuleke phezu kwalo.",
+  "checkRule.platform_width": "Ububanzi beplatifomu",
+  "checkRule.platform_alignment": "Amaplatifomu emagobeni noma emithambekweni",
+  "checks.platformWidthSide":
+    "{mode}: amaplatifomu aseceleni abanzi ngo-{width}, mancane kunobuncane obungu-{min} ({stations}). Abalindile bayaminyana endaweni eyingozi onqenqemeni. Wandise kuMithetho yokuklama.",
+  "checks.platformWidthIsland":
+    "{mode}: amaplatifomu esiqhingi abanzi ngo-{width}, mancane kunobuncane obungu-{min} ({stations}). Abalindile bayaminyana ezindaweni eziyingozi emaphethelweni. Wandise kuMithetho yokuklama.",
   "checkRule.transfer_walk": "Ukuhamba ngezinyawo ukushintsha",
   "checks.transferWalk":
     "I-{a} ne-{b} ziyaphambana, kodwa izitobhi zazo eziseduze, {from} no-{to}, zihlukene ngo-{distance}, ngaphezu kuka-{limit}: abashintsha imizila bahamba kude. Beka isitobhi somzila ngamunye eduze kwendawo ezihlangana kuyo.",

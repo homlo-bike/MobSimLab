@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} {ratio} ({angle}) burchak ostida kesishadigan yoʻllar uchun qurilgan. Bu yoʻllar {actual_ratio} ({actual_angle}) burchak ostida kesishadi: ular orasidagi burchakni oʻzgartiring.",
   "rail.station.double_track_narrows": "{station} stansiyasida ikki yo‘l bir yo‘l kabi ishlaydi: bir tomondagi yo‘llar {a} stansiya yo‘llariga, ikkinchi tomondagilar {b} ga ulanadi, shuning uchun faqat {through} stansiya yo‘li o‘tadi va ikkala yo‘nalish poyezdlari uni bo‘lishadi. Ikkala tomonni ham o‘sha ikki stansiya yo‘liga ulang.",
   "rail.station.platform_short": "{station}: {platform} platformasi poyezd ({train}) va {tolerance} toʻxtash zaxirasi uchun juda qisqa.",
+  "rail.station.platform_curved": "{station}: platforma yonidagi yo‘l {radius} radiusda buriladi, {min} dan kichik: poyezd eshiklari bilan platforma cheti orasidagi tirqish zinasiz xavfsiz chiqish uchun juda keng. Platformani to‘g‘riroq yo‘lga qo‘ying.",
   "rail.station.terminus_no_crossover_ahead": "{station}: oldingi uchi oxirgi stansiya, yaqinlashishda oʻtish yoʻli yoʻq: poyezdlar qaytish uchun yoʻlni almashtira olmaydi.",
   "rail.station.terminus_no_crossover_rear": "{station}: orqa uchi oxirgi stansiya, yaqinlashishda oʻtish yoʻli yoʻq: poyezdlar qaytish uchun yoʻlni almashtira olmaydi.",
   "rail.station.track_unreached": "{station} stansiyasidagi {track} stansiya yo‘liga hech bir uchidan hech qanday yo‘l ulanmaydi, shuning uchun hech bir poyezd uning platformasiga yetmaydi. Uni liniyaga ulang yoki stansiyadan olib tashlang.",

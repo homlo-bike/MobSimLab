@@ -356,7 +356,10 @@
     "04549c99": "thẩm định: mức độ tin cậy",
     "d70e623e": "thẩm định: lợi ích bớt đông đúc",
     "8947db2d": "thẩm định: lợi ích độ tin cậy",
-    "1a185e53": "kiểm tra quãng đi bộ chuyển tuyến"
+    "1a185e53": "kiểm tra quãng đi bộ chuyển tuyến",
+    "b6150b53": "kiểm tra sân ga trên đường cong hoặc dốc",
+    "cc693d4f": "kiểm tra chiều dài điểm dừng",
+    "e0851404": "kiểm tra lên xe không bậc"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1305,6 +1308,13 @@
     "3cb72455": "Thiết bị định tuyến lại của SUMO cho mỗi ô tô chọn lại tuyến theo thời gian đi đã thấy, nên ô tô rời khỏi con đường có một làn đã giao cho xe buýt. Mỗi 60 giây là phổ biến cho đường đô thị; 0 tắt định tuyến lại khi đang chạy.",
     "7c8bf643": "TAG M3.1 yêu cầu hơn 85% lưu lượng đếm được có GEH dưới 5 để chấp nhận mô hình năm cơ sở. GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau.",
     "09c0284d": "Xe buýt dừng tại điểm dừng ngay trước giao lộ chắn giao lộ hoặc làn rẽ. Hướng dẫn thiết kế đường phố đặt điểm dừng trước giao lộ lùi sau vạch dừng ít nhất một chiều dài xe buýt, hoặc sau giao lộ. 0 tắt kiểm tra.",
-    "f22a31ac": "Nơi hai tuyến cắt nhau, hành khách chuyển tại các điểm dừng gần nhất, và đi bộ hơn vài trăm mét làm mất hành khách. Điểm dừng của cả hai tuyến gần chỗ giao nhau giữ quãng chuyển ngắn."
+    "f22a31ac": "Nơi hai tuyến cắt nhau, hành khách chuyển tại các điểm dừng gần nhất, và đi bộ hơn vài trăm mét làm mất hành khách. Điểm dừng của cả hai tuyến gần chỗ giao nhau giữ quãng chuyển ngắn.",
+    "56485a4b": "TSI INF đặt sân ga mới cạnh đường ray có bán kính ít nhất 300 m: ở đường cong gắt hơn, khe hở giữa cửa và mép sân ga quá rộng để lên tàu an toàn, không bậc. Điều khoản cần kiểm tra.",
+    "2b99d742": "Trên đường cong, cửa giữa hoặc hai đầu tàu điện lệch khỏi mép sân ga. Điểm dừng tốt nhất trên đoạn thẳng; dưới khoảng 150 m khe hở quá rộng cho xe lăn.",
+    "1865497d": "Mỗi vị trí đón khách dài bằng xe buýt cộng vài mét để vào và ra phía sau xe phía trước; điểm dừng cần như vậy cho mỗi vị trí.",
+    "e1e8ff82": "Xe buýt đô thị sàn thấp, xe điện bánh hơi và phần lớn xe BRT có sàn khoảng 320 đến 360 mm ở cửa.",
+    "163ccd31": "Xe khách đường dài có sàn cao với bậc ở cửa; xe liên tỉnh cửa thấp khoảng 340 mm.",
+    "3453908d": "Xe buýt sàn thấp có chức năng hạ thấp hạ cửa khoảng 70 mm; với vỉa nâng khoảng 160 đến 180 mm, bậc còn lại vượt bằng một tấm dốc ngắn.",
+    "742ffc18": "BRT Standard đòi hỏi lên xe ngang sân đỗ: sân đỗ cao bằng sàn xe buýt, chỉ có khe hở nhỏ."
   }
 }

@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} は {ratio}（{angle}）で交差する線路用です。これらの線路は {actual_ratio}（{actual_angle}）で交差しています：線路間の角度を変えてください。",
   "rail.station.double_track_narrows": "{station}では複線が単線として働いています。片側の線路は駅の{a}番線に、反対側は{b}番線につながっているため、通り抜けられるのは{through}番線だけで、両方向の列車がそれを共用します。両側を同じ2本の番線につないでください。",
   "rail.station.platform_short": "{station}：ホーム {platform} は、{train} の列車に停止位置の許容差 {tolerance} を加えた長さには短すぎます。",
+  "rail.station.platform_curved": "{station}：ホームに沿った線路が半径 {radius} の曲線で、{min} を下回っています。列車のドアとホーム端の隙間が広すぎ、段差なく安全に乗降できません。ホームをより直線の線路に置いてください。",
   "rail.station.terminus_no_crossover_ahead": "{station} の前方側の端は、手前に渡り線のない終端です：列車は折り返すために転線できません。",
   "rail.station.terminus_no_crossover_rear": "{station} の後方側の端は、手前に渡り線のない終端です：列車は折り返すために転線できません。",
   "rail.station.track_unreached": "{station}の{track}番線にはどちらの端にも線路がつながっておらず、列車はそのホームに着けません。線路につなぐか、駅から外してください。",
