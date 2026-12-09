@@ -457,6 +457,37 @@ export const editorsId = {
   "rail.tool.changeover": "Peralihan sistem",
   "rail.tool.pan": "Geser peta",
   "rail.tool.line": "Buat layanan",
+  "rail.edit.joinModes":
+    "Jalur dengan moda berbeda tidak dapat disambung menjadi satu jalur. Beri keduanya moda yang sama dulu.",
+  "rail.tool.split": "Pisah atau sambung jalur",
+  "rail.hint.split":
+    "Klik jalur untuk memisahkannya di situ, atau klik tempat dua jalur bertemu ujung ke ujung untuk menyambungnya.",
+  "rail.edit.splitDone":
+    "Jalur {a} dipisah menjadi dua: bagian setelah pemisahan adalah jalur {b}. Kereta tetap bisa lewat.",
+  "rail.edit.joinDone": "Jalur {a} dan {b} disambung menjadi jalur {a}.",
+  "rail.edit.singlesDone": "Jalur {a} kini menjadi dua jalur tunggal, {a} dan {b}, yang dapat dijauhkan.",
+  "rail.edit.makeSingles": "Jadikan dua jalur tunggal",
+  "rail.edit.makeSinglesHelp":
+    "Ubah jalur ganda ini menjadi dua jalur tunggal berdampingan, satu untuk setiap sepur.",
+  "rail.edit.clickTrack":
+    "Klik jalur untuk memisahkannya, atau tempat dua jalur bertemu untuk menyambungnya.",
+  "rail.edit.unknownTrack": "Jalur itu belum diperiksa. Coba lagi sebentar lagi.",
+  "rail.edit.splitOnCurve": "Jalur hanya dapat dipisah di bagian lurus, minimal 5 m dari lengkung.",
+  "rail.edit.splitNearEnd":
+    "Terlalu dekat dengan ujung jalur: pisahkan minimal 5 m dari ujung dan sambungan stasiun.",
+  "rail.edit.splitOnRamp": "Jalur tidak dapat dipisah di tanjakan antar level.",
+  "rail.edit.splitInSwitch": "Jalur tidak dapat dipisah dalam jarak 5 m dari wesel atau perlintasan sepur.",
+  "rail.edit.splitInSingle": "Jalur tidak dapat dipisah dalam jarak 5 m dari bagian jalur tunggal.",
+  "rail.edit.joinNoEnds": "Jalur-jalur ini tidak bertemu ujung ke ujung.",
+  "rail.edit.joinTrackCount":
+    "Jalur tunggal tidak dapat disambung ke jalur ganda. Beri keduanya jumlah sepur yang sama dulu.",
+  "rail.edit.notDouble": "Hanya jalur ganda yang dapat dijadikan dua jalur tunggal.",
+  "rail.edit.singlesSwitches": "Hapus dulu perlintasan sepur dan percabangan ganda di jalur ini.",
+  "rail.edit.singlesStretches": "Hapus dulu bagian jalur tunggal pada jalur ini.",
+  "rail.edit.singlesSwitchEnd":
+    "Jalur yang berawal atau berakhir di wesel tidak dapat dijadikan dua jalur tunggal.",
+  "rail.edit.singlesStationEnd":
+    "Ujung stasiun tidak punya sepur stasiun untuk setiap sepur. Tambahkan dulu sepur stasiun di sana.",
   "rail.osmUnauthorised": "Masuk untuk memuat jalur kereta yang ada.",
   "rail.osmInvalidTile": "Ubin tidak valid",
   "rail.osmUnavailable": "Data jalur kereta OpenStreetMap saat ini tidak tersedia.",

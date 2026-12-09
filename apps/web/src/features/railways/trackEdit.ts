@@ -1,0 +1,587 @@
+/**
+ * Track editing beyond points and settings: split a track in two, join two tracks that meet end to end, and make a
+ * double track into two single tracks. Each works on the document and the last build's view, and moves what sits on
+ * the track (switches, the planner's signals, single-track stretches, accepted findings, yards, vertical profile)
+ * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
+ */
+import { nextId } from "./doc";
+import type {
+  AcceptedFinding,
+  Anchor,
+  ConnectionView,
+  CrossingView,
+  Level,
+  LonLat,
+  Network,
+  Pi,
+  RailView,
+  Signal,
+  SignalAt,
+  SignalKey,
+  Track,
+  TrackView,
+} from "./types";
+
+/** Nearest a split may come to a curve, a switch or a track end, m: room for the ends to be told apart. */
+export const SPLIT_CLEAR_M = 5;
+/** Two free ends this close meet and can be joined, m (the engine's `ENDS_MEET_M`). */
+export const ENDS_MEET_M = 0.5;
+
+/** Why an edit could not be made, as a message key. */
+export type TrackEditError =
+  | "rail.edit.unknownTrack"
+  | "rail.edit.splitOnCurve"
+  | "rail.edit.splitNearEnd"
+  | "rail.edit.splitOnRamp"
+  | "rail.edit.splitInSwitch"
+  | "rail.edit.splitInSingle"
+  | "rail.edit.joinNoEnds"
+  | "rail.edit.joinTrackCount"
+  | "rail.edit.joinModes"
+  | "rail.edit.notDouble"
+  | "rail.edit.singlesSwitches"
+  | "rail.edit.singlesStretches"
+  | "rail.edit.singlesSwitchEnd"
+  | "rail.edit.singlesStationEnd";
+
+/** A changed document and the ids of the tracks it made or kept, or why it could not be changed. */
+export type TrackEditResult = { doc: Network; ids: number[] } | { error: TrackEditError };
+
+type XY = [number, number];
+
+/** What of the last build an edit needs. */
+export interface EditView {
+  tracks: TrackView[];
+  switches: { id: number; track: number; s0: number; s1: number }[];
+  connections?: ConnectionView[];
+  /** Line track centre distance of the track's mode, m (double to two single tracks). */
+  spacing?: (track: number) => number;
+}
+
+/** Purpose: what of a build's view the edits need; the track spacing is that of each track's mode. */
+export function editViewOf(v: RailView): EditView {
+  return {
+    tracks: v.tracks,
+    switches: v.switches,
+    connections: v.connections,
+    spacing: (id) => {
+      const mode = v.tracks.find((t) => t.id === id)?.mode;
+      return (mode ? v.modes[mode]?.params.track_centre_m : undefined) ?? v.params.track_centre_m;
+    },
+  };
+}
+
+/** Purpose: a polyline's points with their chainage from its start. */
+function measured(pts: XY[]): { p: XY; s: number }[] {
+  let s = 0;
+  return pts.map((p, i) => {
+    if (i > 0) s += Math.hypot(p[0] - pts[i - 1]![0], p[1] - pts[i - 1]![1]);
+    return { p, s };
+  });
+}
+
+/** Purpose: the point at chainage `s` on a measured polyline and the unit direction there. */
+function pointAt(line: { p: XY; s: number }[], s: number): { p: XY; dir: XY } {
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1]!;
+    const b = line[i]!;
+    if (s <= b.s || i === line.length - 1) {
+      const len = b.s - a.s || 1;
+      const u = Math.min(1, Math.max(0, (s - a.s) / len));
+      const dir: XY = [(b.p[0] - a.p[0]) / len, (b.p[1] - a.p[1]) / len];
+      return { p: [a.p[0] + (b.p[0] - a.p[0]) * u, a.p[1] + (b.p[1] - a.p[1]) * u], dir };
+    }
+  }
+  const only = line[0]?.p ?? [0, 0];
+  return { p: only, dir: [1, 0] };
+}
+
+/** Purpose: the chainage of the point of a measured polyline nearest to `q`. */
+function chainageOf(line: { p: XY; s: number }[], q: XY): number {
+  let best = Infinity;
+  let at = 0;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1]!;
+    const b = line[i]!;
+    const dx = b.p[0] - a.p[0];
+    const dy = b.p[1] - a.p[1];
+    const l2 = dx * dx + dy * dy;
+    const u = l2 > 0 ? Math.min(1, Math.max(0, ((q[0] - a.p[0]) * dx + (q[1] - a.p[1]) * dy) / l2)) : 0;
+    const d = Math.hypot(a.p[0] + dx * u - q[0], a.p[1] + dy * u - q[1]);
+    if (d < best) {
+      best = d;
+      at = a.s + (b.s - a.s) * u;
+    }
+  }
+  return at;
+}
+
+/** Purpose: the level at a chainage of a built track, or null on a ramp. */
+function levelAt(v: TrackView, s: number): Level | null {
+  const z = v.levels.find((l) => s >= l.from_m && s <= l.to_m);
+  return !z || z.level === "ramp" ? null : z.level;
+}
+
+/** Purpose: whether a signal place is on a track, and its chainage there. */
+function onTrack(at: SignalAt, id: number): at is Extract<SignalAt, { type: "track" }> {
+  return at.type === "track" && at.track === id;
+}
+
+/** Purpose: the document with one track replaced by others (in its place in the list). */
+function replaceTrack(doc: Network, id: number, by: Track[]): Track[] {
+  return doc.tracks.flatMap((t) => (t.id === id ? by : [t]));
+}
+
+/**
+ * Purpose: split a track in two at a chainage, on a straight and level stretch.
+ * Inputs: the document, the last build's view, the track's id, the chainage on its centre line (m), and the
+ * conversion from degrees to local metres. Output: the document with the track ending at the split and a new track
+ * (next id) carrying on from there with the same settings and the rest of the points, or why not: on or near a
+ * curve, a ramp, a switch, a single-track stretch or the track's ends.
+ */
+export function splitTrack(
+  doc: Network,
+  view: EditView,
+  id: number,
+  s: number,
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const t = doc.tracks.find((x) => x.id === id);
+  const v = view.tracks.find((x) => x.id === id);
+  if (!t || !v) return { error: "rail.edit.unknownTrack" };
+  const leadIn = t.start.type === "free" ? 0 : t.lead_start_m;
+  const leadOut = t.end && t.end.type !== "free" ? t.lead_end_m : 0;
+  if (s < leadIn + SPLIT_CLEAR_M || s > v.length_m - leadOut - SPLIT_CLEAR_M)
+    return { error: "rail.edit.splitNearEnd" };
+  if (v.curves.some((c) => c.s0_m !== undefined && s > c.s0_m - SPLIT_CLEAR_M && s < c.s1_m! + SPLIT_CLEAR_M))
+    return { error: "rail.edit.splitOnCurve" };
+  const level = levelAt(v, s);
+  if (!level) return { error: "rail.edit.splitOnRamp" };
+  if (view.switches.some((w) => w.track === id && s > w.s0 - SPLIT_CLEAR_M && s < w.s1 + SPLIT_CLEAR_M))
+    return { error: "rail.edit.splitInSwitch" };
+  if ((t.single ?? []).some(([a, b]) => s > a - SPLIT_CLEAR_M && s < b + SPLIT_CLEAR_M))
+    return { error: "rail.edit.splitInSingle" };
+
+  const line = measured(v.centre.map(toLocal));
+  // The centre line's samples measure the chainage the engine gives; scale for the small difference.
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  const at = pointAt(line, s / scale).p;
+  const newId = nextId(doc);
+  // The planner's points before the split stay; those after it go to the new track.
+  const piS = v.pi_s ?? [];
+  let cut = 0;
+  let last = -Infinity;
+  t.points.forEach((_, i) => {
+    const ps = piS[i] ?? last;
+    last = ps;
+    if (ps < s) cut = i + 1;
+  });
+  const end: Anchor = { type: "free", x: at[0], y: at[1], level };
+  const first: Track = {
+    ...t,
+    points: t.points.slice(0, cut),
+    end,
+    lead_end_m: 30,
+    radius_end_m: null,
+    single: (t.single ?? []).filter(([, b]) => b < s),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, 0, s) : t.design_profile,
+  };
+  const second: Track = {
+    ...t,
+    id: newId,
+    start: { type: "free", x: at[0], y: at[1], level },
+    points: t.points.slice(cut),
+    lead_start_m: 30,
+    radius_start_m: null,
+    single: (t.single ?? []).filter(([a]) => a > s).map(([a, b]) => [a - s, b - s] as [number, number]),
+    design_profile: t.design_profile ? cutProfile(t.design_profile, s, v.length_m) : t.design_profile,
+  };
+  if (!first.single?.length) delete first.single;
+  if (!second.single?.length) delete second.single;
+  const after = (at2: SignalAt): SignalAt =>
+    onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: at2.s - s } : at2;
+  const findingS = (f: AcceptedFinding) => chainageOf(line, [f.x, f.y]) * scale;
+  const out: Network = {
+    ...doc,
+    tracks: replaceTrack(doc, id, [first, second]),
+    switches: doc.switches.map((w) => (w.track === id && w.s > s ? { ...w, track: newId, s: w.s - s } : w)),
+    ...(doc.signals ? { signals: doc.signals.map((g): Signal => ({ ...g, at: after(g.at) })) } : {}),
+    ...(doc.signals_removed
+      ? { signals_removed: doc.signals_removed.map((k): SignalKey => ({ ...k, at: after(k.at) })) }
+      : {}),
+    ...(doc.accepted
+      ? {
+          accepted: doc.accepted.map((f) => (f.track === id && findingS(f) > s ? { ...f, track: newId } : f)),
+        }
+      : {}),
+    ...(doc.yards
+      ? { yards: doc.yards.map((y) => (y.tracks.includes(id) ? { ...y, tracks: [...y.tracks, newId] } : y)) }
+      : {}),
+  };
+  return { doc: out, ids: [id, newId] };
+}
+
+/** Purpose: the part of a design profile between two chainages, measured from the first. */
+function cutProfile(
+  p: NonNullable<Track["design_profile"]>,
+  from: number,
+  to: number,
+): NonNullable<Track["design_profile"]> {
+  // The profile's chainages are stretched onto the track as fitted: take them as the track's.
+  const k = p.length_m > 0 ? 1 : 0;
+  const z = (s: number) => {
+    const v = p.pvis;
+    if (!v.length) return 0;
+    if (s <= v[0]!.s_m) return v[0]!.z_m;
+    for (let i = 1; i < v.length; i++)
+      if (s <= v[i]!.s_m) {
+        const a = v[i - 1]!;
+        const b = v[i]!;
+        return a.z_m + ((b.z_m - a.z_m) * (s - a.s_m)) / (b.s_m - a.s_m || 1);
+      }
+    return v[v.length - 1]!.z_m;
+  };
+  const inner = p.pvis
+    .filter((q) => q.s_m > from && q.s_m < to)
+    .map((q) => ({ ...q, s_m: (q.s_m - from) * k }));
+  return {
+    length_m: to - from,
+    pvis: [{ s_m: 0, z_m: z(from), curve_m: 0 }, ...inner, { s_m: to - from, z_m: z(to), curve_m: 0 }],
+  };
+}
+
+/** A free end of a track: which track, which end (0 start, 1 end), where. */
+export interface FreeEnd {
+  track: number;
+  end: 0 | 1;
+  at: XY;
+}
+
+/** Purpose: the free ends of the document's tracks. */
+export function freeEnds(doc: Network): FreeEnd[] {
+  return doc.tracks.flatMap((t): FreeEnd[] => [
+    ...(t.start.type === "free" ? [{ track: t.id, end: 0 as const, at: [t.start.x, t.start.y] as XY }] : []),
+    ...(t.end?.type === "free" ? [{ track: t.id, end: 1 as const, at: [t.end.x, t.end.y] as XY }] : []),
+  ]);
+}
+
+/**
+ * Purpose: the pair of tracks meeting end to end nearest to a point (within `maxM`): the end of the first and the
+ * start of the second at one place. Output: their ids in running order, or null.
+ */
+export function meetingAt(doc: Network, at: XY, maxM: number): [number, number] | null {
+  const ends = freeEnds(doc).filter((e) => Math.hypot(e.at[0] - at[0], e.at[1] - at[1]) <= maxM);
+  for (const a of ends)
+    for (const b of ends)
+      if (
+        a.end === 1 &&
+        b.end === 0 &&
+        a.track !== b.track &&
+        Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) <= ENDS_MEET_M
+      )
+        return [a.track, b.track];
+  return null;
+}
+
+/**
+ * Purpose: join two tracks that meet end to end (the end of `a` on the start of `b`) into one: `a` keeps its id and
+ * settings, takes `b`'s points (each with its level) and end, and everything on `b` moves onto it.
+ * Output: the changed document, or why not (the ends do not meet, or the numbers of tracks differ).
+ */
+export function joinTracks(
+  doc: Network,
+  view: EditView,
+  a: number,
+  b: number,
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const ta = doc.tracks.find((x) => x.id === a);
+  const tb = doc.tracks.find((x) => x.id === b);
+  const va = view.tracks.find((x) => x.id === a);
+  const vb = view.tracks.find((x) => x.id === b);
+  if (!ta || !tb || !va || !vb) return { error: "rail.edit.unknownTrack" };
+  if (
+    ta.end?.type !== "free" ||
+    tb.start.type !== "free" ||
+    Math.hypot(ta.end.x - tb.start.x, ta.end.y - tb.start.y) > ENDS_MEET_M
+  )
+    return { error: "rail.edit.joinNoEnds" };
+  if (ta.tracks !== tb.tracks) return { error: "rail.edit.joinTrackCount" };
+  // One track has one railway system.
+  if (va.mode !== vb.mode) return { error: "rail.edit.joinModes" };
+  const shift = va.length_m;
+  // The directions into and out of the joint: from a's last point (or its start), to b's first (or its end).
+  const ca = va.centre.map(toLocal);
+  const cb = vb.centre.map(toLocal);
+  const lastA: XY = ta.points.length
+    ? [ta.points.at(-1)!.x, ta.points.at(-1)!.y]
+    : (ca[0] ?? [ta.end.x, ta.end.y]);
+  const firstB: XY = tb.points.length
+    ? [tb.points[0]!.x, tb.points[0]!.y]
+    : (cb.at(-1) ?? [tb.start.x, tb.start.y]);
+  const joint: XY = [ta.end.x, ta.end.y];
+  const da = Math.atan2(joint[1] - lastA[1], joint[0] - lastA[0]);
+  const db = Math.atan2(firstB[1] - joint[1], firstB[0] - joint[0]);
+  const bend = Math.abs(Math.atan2(Math.sin(db - da), Math.cos(db - da)));
+  const levelA = ta.end.level ?? ta.level;
+  const levelB = tb.start.level ?? tb.level;
+  // b's points keep their own level: where b's track level differs from a's, it is written on them.
+  const pointsB: Pi[] = tb.points.map((p) =>
+    p.level || tb.level === ta.level ? p : { ...p, level: tb.level },
+  );
+  const keepJoint = bend > (0.1 * Math.PI) / 180 || levelA !== levelB;
+  const points: Pi[] = [
+    ...ta.points,
+    ...(keepJoint ? [{ x: joint[0], y: joint[1], ...(levelB !== ta.level ? { level: levelB } : {}) }] : []),
+    ...pointsB,
+  ];
+  const joined: Track = {
+    ...ta,
+    points,
+    end: tb.end,
+    lead_end_m: tb.lead_end_m,
+    radius_end_m: tb.radius_end_m ?? null,
+    single: [
+      ...(ta.single ?? []),
+      ...(tb.single ?? []).map(([x, y]) => [x + shift, y + shift] as [number, number]),
+    ],
+    design_profile:
+      ta.design_profile && tb.design_profile
+        ? {
+            length_m: shift + vb.length_m,
+            pvis: [
+              ...ta.design_profile.pvis,
+              ...tb.design_profile.pvis.map((q) => ({ ...q, s_m: q.s_m + shift })),
+            ],
+          }
+        : null,
+  };
+  if (!joined.single?.length) delete joined.single;
+  if (!joined.design_profile) delete joined.design_profile;
+  const onto = (at: SignalAt): SignalAt => (onTrack(at, b) ? { ...at, track: a, s: at.s + shift } : at);
+  const out: Network = {
+    ...doc,
+    tracks: replaceTrack(doc, a, [joined]).filter((t) => t.id !== b),
+    switches: doc.switches.map((w) => (w.track === b ? { ...w, track: a, s: w.s + shift } : w)),
+    ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: onto(g.at) })) } : {}),
+    ...(doc.signals_removed
+      ? { signals_removed: doc.signals_removed.map((k) => ({ ...k, at: onto(k.at) })) }
+      : {}),
+    ...(doc.accepted ? { accepted: doc.accepted.map((f) => (f.track === b ? { ...f, track: a } : f)) } : {}),
+    ...(doc.yards
+      ? {
+          yards: doc.yards.map((y) =>
+            y.tracks.includes(b) ? { ...y, tracks: [...new Set(y.tracks.map((x) => (x === b ? a : x)))] } : y,
+          ),
+        }
+      : {}),
+  };
+  return { doc: out, ids: [a] };
+}
+
+/**
+ * Purpose: make a double track into two single tracks side by side, each on its own line of the double track, so
+ * they can be moved apart. The left line keeps the id. Curves keep their place: each line's radius is the centre
+ * line's fitted radius less or more half the track spacing. A station end goes to the station track nearest each
+ * line. Output: the changed document, or why not (not double, crossovers or junctions on it, single-track stretches,
+ * or an end at a switch).
+ */
+export function doubleToSingles(
+  doc: Network,
+  view: EditView,
+  id: number,
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const t = doc.tracks.find((x) => x.id === id);
+  const v = view.tracks.find((x) => x.id === id);
+  if (!t || !v) return { error: "rail.edit.unknownTrack" };
+  if (t.tracks !== 2) return { error: "rail.edit.notDouble" };
+  const on = doc.switches.filter((w) => w.track === id);
+  if (on.some((w) => w.kind !== "turnout")) return { error: "rail.edit.singlesSwitches" };
+  if (t.single?.length) return { error: "rail.edit.singlesStretches" };
+  if (t.start.type === "switch" || t.end?.type === "switch") return { error: "rail.edit.singlesSwitchEnd" };
+  const half = (view.spacing?.(id) ?? 4) / 2;
+  const centre = measured(v.centre.map(toLocal));
+  const scale = centre.length ? v.length_m / (centre[centre.length - 1]!.s || 1) : 1;
+  // Vertices of the centre line's tangent polygon: the start, the straight lead out of a station, the planner's
+  // points, the lead into a station, the end.
+  const endXY = (a: Anchor | null, atEnd: boolean): XY => {
+    if (a?.type === "free") return [a.x, a.y];
+    const q = atEnd ? centre[centre.length - 1] : centre[0];
+    return q ? q.p : [0, 0];
+  };
+  const leadOf = (a: Anchor | null, from: XY, lead: number): XY[] => {
+    if (!a || a.type !== "station") return [];
+    const c = (view.connections ?? []).find(
+      (x) =>
+        x.anchor.type === "station" &&
+        x.anchor.station === a.station &&
+        x.anchor.end === a.end &&
+        x.anchor.tracks.join() === a.tracks.join(),
+    );
+    if (!c) return [];
+    // A compass bearing, clockwise from north: the way a track leaves the connection.
+    const b = (c.bearing_deg * Math.PI) / 180;
+    return [[from[0] + Math.sin(b) * Math.max(1, lead), from[1] + Math.cos(b) * Math.max(1, lead)]];
+  };
+  const startP = endXY(t.start, false);
+  const endP = endXY(t.end, true);
+  const leadS = leadOf(t.start, startP, t.lead_start_m);
+  const leadE = leadOf(t.end, endP, t.lead_end_m);
+  const verts: XY[] = [startP, ...leadS, ...t.points.map((p): XY => [p.x, p.y]), ...leadE, endP];
+  const first = 1 + leadS.length;
+  // Offset each tangent by `o` (left positive) and meet the neighbours' offset tangents at the points.
+  const offset = (o: number): XY[] =>
+    verts.map((p, i) => {
+      const prev = verts[i - 1];
+      const next = verts[i + 1];
+      const nIn = prev ? normal(prev, p) : null;
+      const nOut = next ? normal(p, next) : null;
+      if (!nIn || !nOut) {
+        const n = (nIn ?? nOut)!;
+        return [p[0] + n[0] * o, p[1] + n[1] * o];
+      }
+      // The point on both offset lines: along the bisector, o / cos(half the deflection).
+      const bx = nIn[0] + nOut[0];
+      const by = nIn[1] + nOut[1];
+      const k = nIn[0] * bx + nIn[1] * by || 1;
+      return [p[0] + (bx * o) / k, p[1] + (by * o) / k];
+    });
+  const left = offset(half);
+  const right = offset(-half);
+  const curveOf = (i: number) => v.curves.find((c) => c.pi === i);
+  const linePoints = (pts: XY[], o: number): Pi[] =>
+    t.points.map((p, i) => {
+      const c = curveOf(i);
+      // A left turn (positive deflection): the left line runs inside, on a smaller radius.
+      const r = c ? Math.max(1, c.radius_m - Math.sign(c.deflection_deg) * o) : p.radius_m;
+      return { ...p, x: pts[i + first]![0], y: pts[i + first]![1], ...(r ? { radius_m: r } : {}) };
+    });
+  // A station end: the station track whose connection lies nearest the line's end.
+  const stationEnd = (a: Anchor, at: XY): Anchor | { error: TrackEditError } => {
+    if (a.type !== "station") return a.type === "free" ? { ...a, x: at[0], y: at[1] } : a;
+    const options = (view.connections ?? []).filter(
+      (c) =>
+        c.anchor.type === "station" &&
+        c.anchor.station === a.station &&
+        c.anchor.end === a.end &&
+        c.anchor.tracks.length === 1 &&
+        a.tracks.includes(c.anchor.tracks[0]!),
+    );
+    let best: ConnectionView | null = null;
+    let d = Infinity;
+    for (const c of options) {
+      const p = toLocal(c.lonlat);
+      const e = Math.hypot(p[0] - at[0], p[1] - at[1]);
+      if (e < d) {
+        d = e;
+        best = c;
+      }
+    }
+    return best ? best.anchor : { error: "rail.edit.singlesStationEnd" };
+  };
+  const n = verts.length - 1;
+  const ends = [
+    stationEnd(t.start, left[0]!),
+    t.end ? stationEnd(t.end, left[n]!) : null,
+    stationEnd(t.start, right[0]!),
+    t.end ? stationEnd(t.end, right[n]!) : null,
+  ];
+  for (const e of ends) if (e && "error" in e) return { error: e.error };
+  const [ls, le, rs, re] = ends as (Anchor | null)[];
+  const dirs = t.directions ?? [];
+  const newId = nextId(doc);
+  const base = { ...t, tracks: 1 as const };
+  delete base.single;
+  const leftTrack: Track = {
+    ...base,
+    start: ls!,
+    end: le ?? null,
+    points: linePoints(left, half),
+    // Right-hand running: the left track of a double track runs against the drawing direction.
+    directions: [dirs[0] ?? "back"],
+  };
+  const rightTrack: Track = {
+    ...base,
+    id: newId,
+    start: rs!,
+    end: re ?? null,
+    points: linePoints(right, -half),
+    directions: [dirs[1] ?? "forward"],
+  };
+  // On a curve, a line's chainage differs from the centre line's: shorter inside, longer outside.
+  const lineS = (s: number, o: number) => {
+    let d = 0;
+    for (const c of v.curves) {
+      if (c.s0_m === undefined || c.s1_m === undefined || s <= c.s0_m) continue;
+      const part = Math.min(1, (s - c.s0_m) / (c.s1_m - c.s0_m || 1));
+      d += ((c.deflection_deg * Math.PI) / 180) * part;
+    }
+    return Math.max(0, s - o * d);
+  };
+  const lineOf = (line: number) => (line === 0 ? { id, o: half } : { id: newId, o: -half });
+  const moveAt = (at: SignalAt): SignalAt => {
+    if (!onTrack(at, id)) return at;
+    const l = lineOf(at.line);
+    return { ...at, track: l.id, line: 0, s: lineS(at.s, l.o) };
+  };
+  const findingLine = (f: AcceptedFinding) => {
+    const s = chainageOf(centre, [f.x, f.y]) * scale;
+    const p = pointAt(centre, s / scale);
+    const side = (f.x - p.p[0]) * -p.dir[1] + (f.y - p.p[1]) * p.dir[0];
+    return side >= 0 ? id : newId;
+  };
+  const out: Network = {
+    ...doc,
+    tracks: replaceTrack(doc, id, [leftTrack, rightTrack]),
+    // A turnout sits on the line on its side.
+    switches: doc.switches.map((w) => {
+      if (w.track !== id) return w;
+      const l = lineOf(w.side === 1 ? 0 : 1);
+      return { ...w, track: l.id, s: lineS(w.s, l.o) };
+    }),
+    ...(doc.signals ? { signals: doc.signals.map((g) => ({ ...g, at: moveAt(g.at) })) } : {}),
+    ...(doc.signals_removed
+      ? { signals_removed: doc.signals_removed.map((k) => ({ ...k, at: moveAt(k.at) })) }
+      : {}),
+    ...(doc.accepted
+      ? { accepted: doc.accepted.map((f) => (f.track === id ? { ...f, track: findingLine(f) } : f)) }
+      : {}),
+    ...(doc.yards
+      ? { yards: doc.yards.map((y) => (y.tracks.includes(id) ? { ...y, tracks: [...y.tracks, newId] } : y)) }
+      : {}),
+  };
+  return { doc: out, ids: [id, newId] };
+}
+
+/** Purpose: the unit normal to the left of the line from `a` to `b`. */
+function normal(a: XY, b: XY): XY {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const l = Math.hypot(dx, dy) || 1;
+  return [-dy / l, dx / l];
+}
+
+/**
+ * Purpose: the planner's slips after an edit changed the crossings' ids (they name their tracks): each slip goes to
+ * the crossing now at its place (within 2 m). Inputs: the document after the edit, the crossings before and after.
+ */
+export function remapSlips(
+  doc: Network,
+  before: CrossingView[],
+  after: CrossingView[],
+  toLocal: (ll: LonLat) => XY,
+): Network {
+  if (!doc.slips?.length) return doc;
+  const slips = doc.slips.map((sl) => {
+    const was = before.find((c) => c.id === sl.crossing);
+    if (!was || after.some((c) => c.id === sl.crossing)) return sl;
+    const p = toLocal(was.lonlat);
+    const now = after.find((c) => {
+      const q = toLocal(c.lonlat);
+      return Math.hypot(q[0] - p[0], q[1] - p[1]) < 2;
+    });
+    return now ? { ...sl, crossing: now.id } : sl;
+  });
+  return slips.every((sl, i) => sl === doc.slips![i]) ? doc : { ...doc, slips };
+}

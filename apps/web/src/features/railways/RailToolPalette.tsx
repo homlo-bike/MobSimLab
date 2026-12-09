@@ -9,6 +9,7 @@ const TOOLS: { id: RailTool; label: MessageKey; key: string; icon: string }[] = 
   { id: "turnout", label: "rail.tool.turnout", key: "B", icon: "M6 21V3m0 10c0-4 4-6 12-10" },
   { id: "crossover", label: "rail.tool.crossover", key: "X", icon: "M6 21V3m12 18V3M6 17l12-10" },
   { id: "signal", label: "rail.tool.signal", key: "G", icon: "M12 21v-9m-3-9h6v9H9zM12 6v.01M12 9v.01" },
+  { id: "split", label: "rail.tool.split", key: "K", icon: "M3 12h7m4 0h7M10 7v10m4-10v10" },
   {
     id: "changeover",
     label: "rail.tool.changeover",

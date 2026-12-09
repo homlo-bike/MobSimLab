@@ -471,6 +471,42 @@ export const editorsDe = {
   "rail.tool.changeover": "Systemwechsel",
   "rail.tool.pan": "Verschieben",
   "rail.tool.line": "Linie anlegen",
+  "rail.edit.joinModes":
+    "Gleise verschiedener Betriebsarten können nicht zu einem Gleis verbunden werden. Geben Sie beiden zuerst dieselbe Betriebsart.",
+  "rail.tool.split": "Gleis teilen oder verbinden",
+  "rail.hint.split":
+    "Klicken Sie auf ein Gleis, um es dort zu teilen, oder dort, wo zwei Gleise Ende an Ende treffen, um sie zu verbinden.",
+  "rail.edit.splitDone":
+    "Gleis {a} geteilt: Der Teil nach der Teilung ist Gleis {b}. Züge fahren weiter durch.",
+  "rail.edit.joinDone": "Gleise {a} und {b} zu Gleis {a} verbunden.",
+  "rail.edit.singlesDone":
+    "Gleis {a} ist jetzt zwei eingleisige Strecken, {a} und {b}, die auseinandergerückt werden können.",
+  "rail.edit.makeSingles": "In zwei Einzelgleise teilen",
+  "rail.edit.makeSinglesHelp":
+    "Dieses zweigleisige Gleis in zwei nebeneinanderliegende Einzelgleise teilen, eines je Richtungsgleis.",
+  "rail.edit.clickTrack":
+    "Klicken Sie auf ein Gleis, um es zu teilen, oder dort, wo zwei Gleise treffen, um sie zu verbinden.",
+  "rail.edit.unknownTrack": "Dieses Gleis ist noch nicht geprüft. Versuchen Sie es gleich noch einmal.",
+  "rail.edit.splitOnCurve":
+    "Ein Gleis kann nur auf einer Geraden geteilt werden, mindestens 5 m von einem Bogen entfernt.",
+  "rail.edit.splitNearEnd":
+    "Zu nah am Gleisende: Teilen Sie mindestens 5 m von den Enden und Bahnhofsausfahrten entfernt.",
+  "rail.edit.splitOnRamp": "Ein Gleis kann nicht auf einer Rampe zwischen Ebenen geteilt werden.",
+  "rail.edit.splitInSwitch":
+    "Ein Gleis kann nicht innerhalb von 5 m an einer Weiche oder einem Gleiswechsel geteilt werden.",
+  "rail.edit.splitInSingle":
+    "Ein Gleis kann nicht innerhalb von 5 m an einem eingleisigen Abschnitt geteilt werden.",
+  "rail.edit.joinNoEnds": "Diese Gleise treffen nicht Ende an Ende.",
+  "rail.edit.joinTrackCount":
+    "Ein eingleisiges Gleis kann nicht mit einem zweigleisigen verbunden werden. Geben Sie beiden zuerst dieselbe Gleisanzahl.",
+  "rail.edit.notDouble": "Nur ein zweigleisiges Gleis kann in zwei Einzelgleise geteilt werden.",
+  "rail.edit.singlesSwitches":
+    "Entfernen Sie zuerst die Gleiswechsel und doppelten Abzweige auf diesem Gleis.",
+  "rail.edit.singlesStretches": "Entfernen Sie zuerst die eingleisigen Abschnitte dieses Gleises.",
+  "rail.edit.singlesSwitchEnd":
+    "Ein Gleis, das an einer Weiche beginnt oder endet, kann nicht in zwei Einzelgleise geteilt werden.",
+  "rail.edit.singlesStationEnd":
+    "Ein Bahnhofsende hat nicht für jedes Richtungsgleis ein eigenes Bahnhofsgleis. Fügen Sie dort zuerst Bahnhofsgleise hinzu.",
   "rail.osmUnauthorised": "Melden Sie sich an, um bestehende Bahnen zu laden.",
   "rail.osmInvalidTile": "Ungültige Kachel",
   "rail.osmUnavailable": "Bahnen aus OpenStreetMap sind gerade nicht verfügbar.",
