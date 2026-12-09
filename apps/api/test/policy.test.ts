@@ -29,6 +29,7 @@ describe("permission policy", () => {
       "agents.connect": "owner,admin,user",
       "agents.manage": "owner,admin",
       "plugins.manage": "owner,admin",
+      "tokens.manage": "owner,admin",
     });
   });
 

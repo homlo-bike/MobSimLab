@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "obliczenie popytu jeszcze się nie skończyło; macierz aut pochodzi z jego podróży",
   "api.simulation.line_design_no_options": "ten projekt linii nie ma opcji do zapisania",
   "api.simulation.no_such_demand_run": "nie ma takiego obliczenia popytu w tym projekcie",
-  "api.simulation.no_such_line_design": "nie ma takiego projektu linii w tym projekcie"
+  "api.simulation.no_such_line_design": "nie ma takiego projektu linii w tym projekcie",
+  "api.tokens.unknown": "ten token API jest nieznany, wygasł lub został unieważniony",
+  "api.tokens.lacks_permission": "ten token API nie ma wymaganego uprawnienia",
+  "api.tokens.read_only": "ten token API może tylko odczytywać projekty",
+  "api.tokens.no_manage": "ten token API nie może zarządzać projektami (członkowie, udostępnianie, archiwizacja lub usuwanie)",
+  "api.tokens.tick_permission": "zaznacz co najmniej jedno uprawnienie",
+  "api.tokens.choose_projects": "wybierz wszystkie projekty lub co najmniej jeden projekt",
+  "api.tokens.only_member_projects": "token może sięgać tylko projektów, których jesteś członkiem",
+  "api.tokens.not_found": "nie ma takiego tokenu API"
 }

@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "de vraagberekening is nog niet klaar; de automatrix komt uit haar ritten",
   "api.simulation.line_design_no_options": "dit lijnontwerp heeft geen opties om op te slaan",
   "api.simulation.no_such_demand_run": "geen zo'n vraagberekening in dit project",
-  "api.simulation.no_such_line_design": "geen zo'n lijnontwerp in dit project"
+  "api.simulation.no_such_line_design": "geen zo'n lijnontwerp in dit project",
+  "api.tokens.unknown": "dit API-token is onbekend, verlopen of ingetrokken",
+  "api.tokens.lacks_permission": "dit API-token heeft niet het benodigde recht",
+  "api.tokens.read_only": "dit API-token mag projecten alleen lezen",
+  "api.tokens.no_manage": "dit API-token mag geen projecten beheren (leden, delen, archiveren of verwijderen)",
+  "api.tokens.tick_permission": "vink minstens één recht aan",
+  "api.tokens.choose_projects": "kies alle projecten of minstens één project",
+  "api.tokens.only_member_projects": "een token kan alleen projecten bereiken waarvan je lid bent",
+  "api.tokens.not_found": "dit API-token bestaat niet"
 }

@@ -173,6 +173,7 @@ const ACTION_TEXT: Record<string, string> = {
   "agents.connect": "Owners, Admins and Users",
   "agents.manage": "Owners and Admins",
   "plugins.manage": "Owners and Admins",
+  "tokens.manage": "Owners and Admins, signed in (never with an API token)",
 };
 
 /** Purpose: the operation object of one route on one path. */

@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (mr). */
+export const apiTokensMr = {
+  "apiTokens.tab": "API टोकन",
+  "apiTokens.intro":
+    "API टोकनमुळे स्क्रिप्ट या इन्स्टन्सची API कॉल करू शकतात. टोकन तुमच्या अधिकारांनी काम करतो, जे निवडलेल्या परवानग्या आणि प्रकल्पांपुरते मर्यादित आहेत, आणि मुदत संपल्यावर, रद्द केल्यावर किंवा तुम्ही Owner किंवा Admin न राहिल्यास काम करणे थांबवतो.",
+  "apiTokens.reference": "API संदर्भ",
+  "apiTokens.new": "नवीन API टोकन",
+  "apiTokens.permissions": "परवानग्या",
+  "apiTokens.perm.projects:read": "प्रकल्प वाचा",
+  "apiTokens.perm.projects:write": "प्रकल्प संपादित करा",
+  "apiTokens.perm.projects:manage": "प्रकल्प व्यवस्थापित करा (तयार करणे, सदस्य, शेअरिंग, हटवणे)",
+  "apiTokens.perm.agents:assign": "AI एजंट व्यवस्थापित आणि नियुक्त करा",
+  "apiTokens.perm.users:manage": "वापरकर्ते व्यवस्थापित करा",
+  "apiTokens.perm.plugins:manage": "प्लगइन आणि नकाशा स्तर व्यवस्थापित करा",
+  "apiTokens.perm.audit:read": "ऑडिट लॉग वाचा",
+  "apiTokens.projects": "प्रकल्प",
+  "apiTokens.allProjects": "मी सदस्य असलेले सर्व प्रकल्प",
+  "apiTokens.chosenProjects": "फक्त हे प्रकल्प",
+  "apiTokens.allShort": "सर्व",
+  "apiTokens.expiresIn": "इतक्या दिवसांनी मुदत संपते",
+  "apiTokens.create": "टोकन तयार करा",
+  "apiTokens.none": "अद्याप API टोकन नाहीत.",
+  "apiTokens.col.madeBy": "तयार करणारे",
+  "apiTokens.col.expires": "मुदत",
+  "apiTokens.col.lastUsed": "शेवटचा वापर",
+  "apiTokens.col.state": "स्थिती",
+  "apiTokens.never": "कधीही नाही",
+  "apiTokens.state.live": "सक्रिय",
+  "apiTokens.state.expired": "मुदत संपली",
+  "apiTokens.state.revoked": "रद्द",
+  "apiTokens.state.maker_lost": "तयार करणारा आता अॅडमिन नाही",
+  "apiTokens.revoke": "रद्द करा",
+  "apiTokens.confirmRevoke": "{name} रद्द करायचे? ते वापरणाऱ्या स्क्रिप्ट लगेच काम करणे थांबवतील.",
+} satisfies ApiTokensMessages;

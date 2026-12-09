@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ur). */
+export const apiTokensUr = {
+  "apiTokens.tab": "API ٹوکن",
+  "apiTokens.intro":
+    "API ٹوکن اسکرپٹس کو اس انسٹینس کی API کال کرنے دیتے ہیں۔ ٹوکن آپ کے حقوق کے ساتھ کام کرتا ہے، جو منتخب اجازتوں اور پراجیکٹس تک محدود ہیں، اور میعاد ختم ہونے، منسوخ ہونے یا آپ کے Owner یا Admin نہ رہنے پر کام کرنا بند کر دیتا ہے۔",
+  "apiTokens.reference": "API حوالہ",
+  "apiTokens.new": "نیا API ٹوکن",
+  "apiTokens.permissions": "اجازتیں",
+  "apiTokens.perm.projects:read": "پراجیکٹس پڑھیں",
+  "apiTokens.perm.projects:write": "پراجیکٹس میں ترمیم کریں",
+  "apiTokens.perm.projects:manage": "پراجیکٹس کا انتظام (بنانا، اراکین، شیئرنگ، حذف)",
+  "apiTokens.perm.agents:assign": "AI ایجنٹس کا انتظام اور تفویض",
+  "apiTokens.perm.users:manage": "صارفین کا انتظام",
+  "apiTokens.perm.plugins:manage": "پلگ انز اور نقشہ تہوں کا انتظام",
+  "apiTokens.perm.audit:read": "آڈٹ لاگ پڑھیں",
+  "apiTokens.projects": "پراجیکٹس",
+  "apiTokens.allProjects": "وہ تمام پراجیکٹس جن کا میں رکن ہوں",
+  "apiTokens.chosenProjects": "صرف یہ پراجیکٹس",
+  "apiTokens.allShort": "تمام",
+  "apiTokens.expiresIn": "میعاد ختم ہونے کی مدت (دن)",
+  "apiTokens.create": "ٹوکن بنائیں",
+  "apiTokens.none": "ابھی کوئی API ٹوکن نہیں۔",
+  "apiTokens.col.madeBy": "بنانے والا",
+  "apiTokens.col.expires": "میعاد",
+  "apiTokens.col.lastUsed": "آخری استعمال",
+  "apiTokens.col.state": "حالت",
+  "apiTokens.never": "کبھی نہیں",
+  "apiTokens.state.live": "فعال",
+  "apiTokens.state.expired": "میعاد ختم",
+  "apiTokens.state.revoked": "منسوخ",
+  "apiTokens.state.maker_lost": "بنانے والا اب ایڈمن نہیں",
+  "apiTokens.revoke": "منسوخ کریں",
+  "apiTokens.confirmRevoke": "{name} منسوخ کریں؟ اسے استعمال کرنے والے اسکرپٹس فوراً کام کرنا بند کر دیں گے۔",
+} satisfies ApiTokensMessages;

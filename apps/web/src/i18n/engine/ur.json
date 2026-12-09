@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "طلب رن ابھی مکمل نہیں ہوا؛ کار میٹرکس اس کے سفروں سے آتا ہے",
   "api.simulation.line_design_no_options": "اس لائن ڈیزائن میں محفوظ کرنے کے لیے کوئی آپشن نہیں",
   "api.simulation.no_such_demand_run": "اس پروجیکٹ میں ایسا کوئی طلب رن نہیں",
-  "api.simulation.no_such_line_design": "اس پروجیکٹ میں ایسا کوئی لائن ڈیزائن نہیں"
+  "api.simulation.no_such_line_design": "اس پروجیکٹ میں ایسا کوئی لائن ڈیزائن نہیں",
+  "api.tokens.unknown": "یہ API ٹوکن نامعلوم، میعاد ختم یا منسوخ ہے",
+  "api.tokens.lacks_permission": "اس API ٹوکن کے پاس مطلوبہ اجازت نہیں",
+  "api.tokens.read_only": "یہ API ٹوکن صرف پراجیکٹس پڑھ سکتا ہے",
+  "api.tokens.no_manage": "یہ API ٹوکن پراجیکٹس کا انتظام نہیں کر سکتا (اراکین، شیئرنگ، آرکائیو یا حذف)",
+  "api.tokens.tick_permission": "کم از کم ایک اجازت منتخب کریں",
+  "api.tokens.choose_projects": "تمام پراجیکٹس یا کم از کم ایک پراجیکٹ منتخب کریں",
+  "api.tokens.only_member_projects": "ٹوکن صرف ان پراجیکٹس تک پہنچ سکتا ہے جن کے آپ رکن ہیں",
+  "api.tokens.not_found": "ایسا کوئی API ٹوکن نہیں"
 }

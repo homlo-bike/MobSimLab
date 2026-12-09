@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "hitungan permintaan belum selesai; matriks mobil berasal dari perjalanannya",
   "api.simulation.line_design_no_options": "rancangan trayek ini tidak punya opsi untuk disimpan",
   "api.simulation.no_such_demand_run": "tidak ada proses permintaan seperti itu di proyek ini",
-  "api.simulation.no_such_line_design": "tidak ada rancangan trayek seperti itu di proyek ini"
+  "api.simulation.no_such_line_design": "tidak ada rancangan trayek seperti itu di proyek ini",
+  "api.tokens.unknown": "token API ini tidak dikenal, kedaluwarsa, atau dicabut",
+  "api.tokens.lacks_permission": "token API ini tidak memiliki izin yang diperlukan",
+  "api.tokens.read_only": "token API ini hanya boleh membaca proyek",
+  "api.tokens.no_manage": "token API ini tidak boleh mengelola proyek (anggota, berbagi, mengarsipkan, atau menghapus)",
+  "api.tokens.tick_permission": "centang setidaknya satu izin",
+  "api.tokens.choose_projects": "pilih semua proyek atau setidaknya satu proyek",
+  "api.tokens.only_member_projects": "token hanya dapat menjangkau proyek tempat Anda menjadi anggota",
+  "api.tokens.not_found": "token API itu tidak ada"
 }

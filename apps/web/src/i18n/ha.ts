@@ -4,6 +4,7 @@ import { calendarHa } from "./calendar/ha";
 import { editorsHa } from "./editors/ha";
 import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
+import { apiTokensHa } from "./api-tokens/ha";
 import { liveHa } from "./live/ha";
 import { agentExtrasHa } from "./agent-extras/ha";
 import { depotsHa } from "./depots/ha";
@@ -635,6 +636,7 @@ export const ha: Messages = {
   ...fleetHa,
   ...timetablesHa,
   ...commentsHa,
+  ...apiTokensHa,
   ...liveHa,
   ...agentExtrasHa,
   ...mslabHa,

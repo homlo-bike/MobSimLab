@@ -4,6 +4,7 @@ import { calendarZu } from "./calendar/zu";
 import { editorsZu } from "./editors/zu";
 import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
+import { apiTokensZu } from "./api-tokens/zu";
 import { liveZu } from "./live/zu";
 import { agentExtrasZu } from "./agent-extras/zu";
 import { depotsZu } from "./depots/zu";
@@ -642,6 +643,7 @@ export const zu: Messages = {
   ...fleetZu,
   ...timetablesZu,
   ...commentsZu,
+  ...apiTokensZu,
   ...liveZu,
   ...agentExtrasZu,
   ...mslabZu,

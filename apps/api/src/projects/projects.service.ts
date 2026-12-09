@@ -29,6 +29,7 @@ import {
 } from "../db/database";
 import { DRAWING_KINDS, type DrawingKind } from "./drawings";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON, type ValueState, valueChanges } from "./value-history";
+import { checkTokenProject, grantTokenProject, tokenSeesProject } from "../iam/api-tokens";
 
 /** Who is acting, with what they need for the audit record. */
 export interface ProjectActor {
@@ -189,7 +190,9 @@ export class ProjectsService {
     return rows.flatMap((r) => {
       const role = effectiveRole(actor.role, r.my_role);
       // An agent connection does not see the projects its person hid from it (ADR-0035, agent extras).
-      return role && agentAccess(r.id) !== "none" ? [this.summary(r, role, false)] : [];
+      return role && agentAccess(r.id) !== "none" && tokenSeesProject(r.id)
+        ? [this.summary(r, role, false)]
+        : [];
     });
   }
 
@@ -216,7 +219,9 @@ export class ProjectsService {
       .orderBy("p.updated_at", "desc")
       .limit(500)
       .execute();
-    return rows.filter((r) => agentAccess(r.id) !== "none").map((r) => this.summary(r, role, true));
+    return rows
+      .filter((r) => agentAccess(r.id) !== "none" && tokenSeesProject(r.id))
+      .map((r) => this.summary(r, role, true));
   }
 
   /** Purpose: one project the caller may read (as a member, or any signed-in person when public). 404 otherwise. */
@@ -261,6 +266,7 @@ export class ProjectsService {
         tx,
       );
       await grantMadeProject(tx, p.id);
+      await grantTokenProject(tx, p.id);
       return p.id;
     });
     return this.get(actor, id);
@@ -344,6 +350,7 @@ export class ProjectsService {
       await this.log(actor, id, "project.duplicated", null, { copyId: p.id }, tx);
       await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
       await grantMadeProject(tx, p.id);
+      await grantTokenProject(tx, p.id);
       return p.id;
     });
     return this.get(actor, newId);
@@ -1067,6 +1074,8 @@ export class ProjectsService {
         ? effectiveRole(actor.role, "viewer")
         : null;
     if (!allows(role, "read") || !role) throw new NotFoundException("project not found");
+    // A script's API token is held to its own projects and permissions (iam/api-tokens.ts).
+    checkTokenProject(id, action === "comment" ? "comment" : action);
     if (!allows(role, action)) throw new ForbiddenException("your role on this project does not allow this");
     // An agent connection is also held to what its person allowed it in this project (ADR-0035, agent extras).
     const agent = agentAccess(id);

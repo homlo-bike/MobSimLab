@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "lần chạy nhu cầu chưa xong; ma trận ô tô lấy từ các chuyến của nó",
   "api.simulation.line_design_no_options": "thiết kế tuyến này không có phương án nào để lưu",
   "api.simulation.no_such_demand_run": "không có lần chạy nhu cầu như vậy trong dự án này",
-  "api.simulation.no_such_line_design": "không có thiết kế tuyến như vậy trong dự án này"
+  "api.simulation.no_such_line_design": "không có thiết kế tuyến như vậy trong dự án này",
+  "api.tokens.unknown": "mã API này không xác định, đã hết hạn hoặc đã bị thu hồi",
+  "api.tokens.lacks_permission": "mã API này không có quyền cần thiết",
+  "api.tokens.read_only": "mã API này chỉ được đọc dự án",
+  "api.tokens.no_manage": "mã API này không được quản lý dự án (thành viên, chia sẻ, lưu trữ hoặc xóa)",
+  "api.tokens.tick_permission": "hãy đánh dấu ít nhất một quyền",
+  "api.tokens.choose_projects": "hãy chọn mọi dự án hoặc ít nhất một dự án",
+  "api.tokens.only_member_projects": "mã chỉ có thể truy cập các dự án bạn là thành viên",
+  "api.tokens.not_found": "không có mã API này"
 }

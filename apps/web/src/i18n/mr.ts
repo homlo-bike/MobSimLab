@@ -4,6 +4,7 @@ import { calendarMr } from "./calendar/mr";
 import { editorsMr } from "./editors/mr";
 import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
+import { apiTokensMr } from "./api-tokens/mr";
 import { liveMr } from "./live/mr";
 import { agentExtrasMr } from "./agent-extras/mr";
 import { depotsMr } from "./depots/mr";
@@ -629,6 +630,7 @@ export const mr: Messages = {
   ...fleetMr,
   ...timetablesMr,
   ...commentsMr,
+  ...apiTokensMr,
   ...liveMr,
   ...agentExtrasMr,
   ...mslabMr,

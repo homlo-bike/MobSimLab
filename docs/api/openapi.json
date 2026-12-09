@@ -11,6 +11,10 @@
   },
   "tags": [
     {
+      "name": "Administration: API tokens",
+      "description": "Tokens for scripts that call this API, made by Owners and Admins."
+    },
+    {
       "name": "Administration: users",
       "description": "Users, sign-up rules, group mappings and the audit log."
     },
@@ -190,6 +194,187 @@
           }
         },
         "security": []
+      }
+    },
+    "/api/admin/api-tokens": {
+      "get": {
+        "operationId": "ApiTokens_list",
+        "tags": [
+          "Administration: API tokens"
+        ],
+        "summary": "List API tokens",
+        "description": "Every token of the instance, newest first, whoever made it. The tokens themselves are never shown again.\n\nWho may call it: Owners and Admins, signed in (never with an API token).",
+        "x-mobsimlab-action": "tokens.manage",
+        "responses": {
+          "200": {
+            "description": "`{ tokens, permissions, defaultDays, maxDays }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "ApiTokens_create",
+        "tags": [
+          "Administration: API tokens"
+        ],
+        "summary": "Make an API token",
+        "description": "`projects` is `\"all\"` (every project you are a member of) or the ids of chosen projects you are a member of. The token acts with your rights, capped by its permissions. `expiresInDays` defaults to 90 and is at most 365.\n\nWho may call it: Owners and Admins, signed in (never with an API token).",
+        "x-mobsimlab-action": "tokens.manage",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "permissions": {
+                    "minItems": 1,
+                    "maxItems": 7,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "projects:read",
+                        "projects:write",
+                        "projects:manage",
+                        "agents:assign",
+                        "users:manage",
+                        "plugins:manage",
+                        "audit:read"
+                      ]
+                    }
+                  },
+                  "projects": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "const": "all"
+                      },
+                      {
+                        "maxItems": 200,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      }
+                    ]
+                  },
+                  "expiresInDays": {
+                    "default": 90,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 365
+                  }
+                },
+                "required": [
+                  "name",
+                  "permissions",
+                  "projects"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "`{ token, row }`. The token is shown only in this answer.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/admin/api-tokens/{id}": {
+      "delete": {
+        "operationId": "ApiTokens_revoke",
+        "tags": [
+          "Administration: API tokens"
+        ],
+        "summary": "Revoke an API token",
+        "description": "Scripts using it are refused from their next request.\n\nWho may call it: Owners and Admins, signed in (never with an API token).",
+        "x-mobsimlab-action": "tokens.manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
       }
     },
     "/api/admin/audit": {

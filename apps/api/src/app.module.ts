@@ -59,6 +59,8 @@ import { MslabMapService } from "./mslab/map-data";
 import { SimulationModule } from "./simulation/simulation.module";
 import { ToolRunner } from "./tool-runner/runner";
 import { OpenApiController } from "./openapi/openapi.controller";
+import { ApiTokensController } from "./admin/api-tokens.controller";
+import { ApiTokenService } from "./iam/api-token.service";
 
 /** Root module. Every route passes the global AccessGuard. */
 @Module({})
@@ -107,9 +109,11 @@ export class AppModule {
         AreaEstimateController,
         ProjectResultsController,
         OpenApiController,
+        ApiTokensController,
       ],
       providers: [
         AuditService,
+        ApiTokenService,
         AuthService,
         CredentialsAtRest,
         BasemapsService,

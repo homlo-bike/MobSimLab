@@ -5,6 +5,7 @@
 How to sign in, send changes and read errors: [README.md](README.md). The same reference as OpenAPI 3.1:
 [openapi.json](openapi.json), also served by every instance at `/api/openapi.json`.
 
+- [Administration: API tokens](#administration-api-tokens)
 - [Administration: users](#administration-users)
 - [AI agents](#ai-agents)
 - [AI agents: OAuth](#ai-agents-oauth)
@@ -29,6 +30,53 @@ How to sign in, send changes and read errors: [README.md](README.md). The same r
 - [Simulation runs](#simulation-runs)
 - [Street photos](#street-photos)
 - [Terrain](#terrain)
+
+## Administration: API tokens
+
+Tokens for scripts that call this API, made by Owners and Admins.
+
+### `GET /api/admin/api-tokens`
+
+List API tokens
+
+Every token of the instance, newest first, whoever made it. The tokens themselves are never shown again.
+
+Who may call it: Owners and Admins, signed in (never with an API token).
+
+Answer `200` (application/json): `{ tokens, permissions, defaultDays, maxDays }`.
+
+### `POST /api/admin/api-tokens`
+
+Make an API token
+
+`projects` is `"all"` (every project you are a member of) or the ids of chosen projects you are a member of. The token acts with your rights, capped by its permissions. `expiresInDays` defaults to 90 and is at most 365.
+
+Who may call it: Owners and Admins, signed in (never with an API token).
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `name` | string | yes |  |
+| `permissions` | "projects:read" \\| "projects:write" \\| "projects:manage" \\| "agents:assign" \\| "users:manage" \\| "plugins:manage" \\| "audit:read"[] | yes |  |
+| `projects` | "all" \\| string[] | yes |  |
+| `expiresInDays` | integer | no |  |
+
+Answer `201` (application/json): `{ token, row }`. The token is shown only in this answer.
+
+### `DELETE /api/admin/api-tokens/{id}`
+
+Revoke an API token
+
+Scripts using it are refused from their next request.
+
+Who may call it: Owners and Admins, signed in (never with an API token).
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
 
 ## Administration: users
 
