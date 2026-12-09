@@ -11,6 +11,9 @@ export const workspaceUiEs = {
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",
+  "checks.customGroup": "Reglas propias",
+  "checks.customMin": "{rule}: {what} es {value}, menos que el mínimo de {limit}.",
+  "checks.customMax": "{rule}: {what} es {value}, más que el máximo de {limit}.",
   "checkRule.brt_corridor": "Trazado del corredor BRT",
   "checks.brtSide":
     "{line}: el carril bus va junto a los bordillos, donde estorban los giros, el estacionamiento y las entregas. El BRT Standard puntúa mejor un carril en el centro de la calzada.",

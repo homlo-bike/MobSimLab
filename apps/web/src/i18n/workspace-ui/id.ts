@@ -11,6 +11,9 @@ export const workspaceUiId = {
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
+  "checks.customGroup": "Aturan sendiri",
+  "checks.customMin": "{rule}: {what} adalah {value}, kurang dari minimum {limit}.",
+  "checks.customMax": "{rule}: {what} adalah {value}, lebih dari maksimum {limit}.",
   "checkRule.brt_corridor": "Tata letak koridor BRT",
   "checks.brtSide":
     "{line}: jalur bus berada di sepanjang tepi jalan, tempat kendaraan berbelok, parkir, dan bongkar muat mengganggu. BRT Standard memberi nilai tertinggi untuk jalur di tengah jalan.",

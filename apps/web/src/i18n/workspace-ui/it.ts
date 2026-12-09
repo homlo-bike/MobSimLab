@@ -11,6 +11,9 @@ export const workspaceUiIt = {
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checks.customGroup": "Regole proprie",
+  "checks.customMin": "{rule}: {what} è {value}, meno del minimo di {limit}.",
+  "checks.customMax": "{rule}: {what} è {value}, più del massimo di {limit}.",
   "checkRule.brt_corridor": "Assetto del corridoio BRT",
   "checks.brtSide":
     "{line}: la corsia corre lungo i marciapiedi, dove svolte, sosta e consegne la ostacolano. Il BRT Standard premia di più una corsia al centro della strada.",

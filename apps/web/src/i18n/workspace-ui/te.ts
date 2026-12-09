@@ -11,6 +11,9 @@ export const workspaceUiTe = {
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
+  "checks.customGroup": "మీ సొంత నియమాలు",
+  "checks.customMin": "{rule}: {what} {value}, కనిష్ఠం {limit} కంటే తక్కువ.",
+  "checks.customMax": "{rule}: {what} {value}, గరిష్ఠం {limit} కంటే ఎక్కువ.",
   "checkRule.brt_corridor": "BRT కారిడార్ అమరిక",
   "checks.brtSide":
     "{line}: బస్‌వే కర్బ్‌ల వెంట వెళ్తుంది, అక్కడ మలుపు తిరిగే, నిలిపిన వాహనాలు, డెలివరీలు అడ్డుపడతాయి. BRT Standard రోడ్డు మధ్యలో ఉన్న బస్‌వేకు అత్యధిక మార్కులు ఇస్తుంది.",

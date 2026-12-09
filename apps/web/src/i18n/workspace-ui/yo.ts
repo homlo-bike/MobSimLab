@@ -10,6 +10,9 @@ export const workspaceUiYo = {
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
   "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",
+  "checks.customGroup": "Àwọn òfin tirẹ",
+  "checks.customMin": "{rule}: {what} jẹ́ {value}, ó kéré ju ìwọ̀n tó kéré jùlọ ti {limit} lọ.",
+  "checks.customMax": "{rule}: {what} jẹ́ {value}, ó ju ìwọ̀n tó ga jùlọ ti {limit} lọ.",
   "checkRule.brt_corridor": "Ìṣètò ọ̀nà BRT",
   "checks.brtSide":
     "{line}: ọ̀nà bọ́ọ̀sì ń lọ lẹ́gbẹ̀ẹ́ etí ọ̀nà, níbi tí ọkọ̀ tó ń yípo, tó ń dúró àti ìfijíṣẹ́ ń dí i lọ́wọ́. BRT Standard ń fún ọ̀nà bọ́ọ̀sì ní àárín ọ̀nà ní àmì tó ga jùlọ.",

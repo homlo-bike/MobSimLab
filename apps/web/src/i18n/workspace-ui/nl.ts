@@ -11,6 +11,9 @@ export const workspaceUiNl = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checks.customGroup": "Eigen regels",
+  "checks.customMin": "{rule}: {what} is {value}, minder dan het minimum van {limit}.",
+  "checks.customMax": "{rule}: {what} is {value}, meer dan het maximum van {limit}.",
   "checkRule.brt_corridor": "Inrichting van de BRT-corridor",
   "checks.brtSide":
     "{line}: de busbaan ligt langs de stoeprand, waar afslaand en parkerend verkeer en bevoorrading in de weg zitten. De BRT Standard scoort een busbaan in het midden van de weg het hoogst.",

@@ -11,6 +11,9 @@ export const workspaceUiUk = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
+  "checks.customGroup": "Власні правила",
+  "checks.customMin": "{rule}: {what} — {value}, менше за мінімум {limit}.",
+  "checks.customMax": "{rule}: {what} — {value}, більше за максимум {limit}.",
   "checkRule.brt_corridor": "Устрій коридору BRT",
   "checks.brtSide":
     "{line}: автобусна смуга йде вздовж бордюрів, де заважають машини, що повертають чи паркуються, і доставка. BRT Standard найвище оцінює смугу посередині дороги.",

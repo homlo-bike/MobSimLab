@@ -11,6 +11,9 @@ export const workspaceUiTr = {
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checks.customGroup": "Kendi kurallarınız",
+  "checks.customMin": "{rule}: {what} {value}, en az {limit} değerinden düşük.",
+  "checks.customMax": "{rule}: {what} {value}, en çok {limit} değerinden yüksek.",
   "checkRule.brt_corridor": "BRT koridoru düzeni",
   "checks.brtSide":
     "{line}: otobüs yolu bordürler boyunca gidiyor; dönen ve park eden araçlar ile teslimatlar engel oluyor. BRT Standard yolun ortasındaki otobüs yoluna en yüksek puanı verir.",

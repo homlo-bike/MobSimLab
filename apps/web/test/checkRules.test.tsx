@@ -28,6 +28,12 @@ import { transferFindings } from "../src/features/walk/transferChecks";
 import { platformWidthFindings } from "../src/features/railways/platformWidth";
 import { stopBuildFindings } from "../src/features/street-lines/stopBuildChecks";
 import { brtFindings } from "../src/features/street-lines/brtChecks";
+import {
+  type CustomRule,
+  customFindings,
+  customRulesFrom,
+  withCustomRules,
+} from "../src/workspace/customRules";
 
 afterEach(cleanup);
 
@@ -394,5 +400,62 @@ describe("BRT corridor", () => {
       { line: "L1", issue: "side_running" },
       { line: "L1", issue: "no_passing_lanes" },
     ]);
+  });
+});
+
+describe("custom rules", () => {
+  const station = (id: number, x: number, length: number) => ({
+    id,
+    name: `S${id}`,
+    x,
+    y: 0,
+    platform_length_m: length,
+  });
+  const railway = {
+    mode: "tram",
+    stations: [station(1, 0, 30), station(2, 300, 45), station(3, 1500, 45)],
+    lines: [{ id: "T1", name: "T1", stations: [1, 2, 3] }],
+  } as unknown as Network;
+  const rule = (over: Partial<CustomRule>): CustomRule => ({
+    id: "r1",
+    name: "Own",
+    measure: "stop_spacing",
+    mode: "*",
+    bound: "min",
+    limit: 400,
+    severity: "error",
+    ...over,
+  });
+
+  it("keeps well-formed rules from the preferences and drops the rest", () => {
+    const doc = { customRules: [rule({}), { id: "x", measure: "nonsense" }] };
+    expect(customRulesFrom(doc)).toEqual([rule({})]);
+    expect(withCustomRules({ values: {}, customRules: [rule({})] }, []).customRules).toBeUndefined();
+  });
+
+  it("flags the elements that break a minimum or a maximum, for the rule's mode only", () => {
+    expect(customFindings([rule({})], null, railway).map((f) => [f.what.from, f.what.to])).toEqual([
+      ["S1", "S2"],
+    ]);
+    expect(customFindings([rule({ mode: "metro" })], null, railway)).toEqual([]);
+    const long = customFindings([rule({ measure: "line_length", bound: "max", limit: 1 })], null, railway);
+    expect(long.map((f) => [f.what.line, f.value])).toEqual([["T1", 1.5]]);
+    const short = customFindings([rule({ measure: "platform_length", limit: 40 })], null, railway);
+    expect(short.map((f) => f.what.station)).toEqual(["S1"]);
+  });
+
+  it("lets the planner add a rule in Design rules", () => {
+    const onPreferences = vi.fn();
+    render(
+      <DesignRulesSection
+        projectModes={["tram"]}
+        preferences={null}
+        editable
+        onPreferences={onPreferences}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: MESSAGES_EN["prefs.customAdd"] }));
+    const doc = onPreferences.mock.calls[0]![0] as PreferencesDoc;
+    expect(customRulesFrom(doc)).toHaveLength(1);
   });
 });

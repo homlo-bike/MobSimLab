@@ -11,6 +11,9 @@ export const workspaceUiMr = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
+  "checks.customGroup": "स्वतःचे नियम",
+  "checks.customMin": "{rule}: {what} {value} आहे, किमान {limit} पेक्षा कमी.",
+  "checks.customMax": "{rule}: {what} {value} आहे, कमाल {limit} पेक्षा जास्त.",
   "checkRule.brt_corridor": "BRT मार्गिकेची रचना",
   "checks.brtSide":
     "{line}: बस मार्गिका कडेलगत जाते, जिथे वळणारी व उभी वाहने आणि माल पोहोचवणे अडथळा आणतात. BRT Standard रस्त्याच्या मध्यभागी असलेल्या मार्गिकेला सर्वाधिक गुण देते.",

@@ -11,6 +11,9 @@ export const workspaceUiFr = {
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checks.customGroup": "Vos propres règles",
+  "checks.customMin": "{rule} : {what} vaut {value}, moins que le minimum de {limit}.",
+  "checks.customMax": "{rule} : {what} vaut {value}, plus que le maximum de {limit}.",
   "checkRule.brt_corridor": "Aménagement du corridor BHNS",
   "checks.brtSide":
     "{line} : le site propre longe les trottoirs, où gênent les véhicules qui tournent ou stationnent et les livraisons. Le BRT Standard note le mieux un site propre au milieu de la chaussée.",

@@ -11,6 +11,9 @@ export const workspaceUiHa = {
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checks.customGroup": "Dokokinka",
+  "checks.customMin": "{rule}: {what} shine {value}, ƙasa da mafi ƙanƙanta na {limit}.",
+  "checks.customMax": "{rule}: {what} shine {value}, fiye da mafi girma na {limit}.",
   "checkRule.brt_corridor": "Tsarin hanyar BRT",
   "checks.brtSide":
     "{line}: hanyar bas tana gefen hanya, inda motocin da ke juyawa ko ajiye mota da masu kawo kaya ke hana. BRT Standard tana ba hanyar bas a tsakiyar titi maki mafi girma.",

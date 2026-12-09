@@ -11,6 +11,9 @@ export const workspaceUiPt = {
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
+  "checks.customGroup": "Regras próprias",
+  "checks.customMin": "{rule}: {what} é {value}, menos que o mínimo de {limit}.",
+  "checks.customMax": "{rule}: {what} é {value}, mais que o máximo de {limit}.",
   "checkRule.brt_corridor": "Traçado do corredor BRT",
   "checks.brtSide":
     "{line}: o corredor segue junto aos passeios, onde estorvam viragens, estacionamento e cargas e descargas. O BRT Standard pontua melhor um corredor no meio da via.",
