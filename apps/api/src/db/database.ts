@@ -154,10 +154,14 @@ export interface DB {
     expires_at: Date | null;
     revoked_at: Date | null;
     default_access: Generated<"write" | "read" | "none">;
-    /** The one project this agent session works in, or null for an account session (migration 0035). */
-    project_id: string | null;
+    /** A session in the projects of agent.session_project, or an account session (migration 0035). */
+    session: Generated<"account" | "projects">;
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
+  };
+  "agent.session_project": {
+    connection_id: string;
+    project_id: string;
   };
   "agent.connection_project": {
     connection_id: string;

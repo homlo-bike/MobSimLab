@@ -108,10 +108,10 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
   let home = "";
 
   /**
-   * Run the browser half of the OAuth flow for `sub`, for a session in `project` (null: an account session), and
+   * Run the browser half of the OAuth flow for `sub`, for a session in `projects` (null: an account session), and
    * return the code exchange response.
    */
-  async function connect(sub: string, scope?: string, project: string | null = home) {
+  async function connect(sub: string, scope?: string, projects: string[] | null = [home]) {
     const { verifier, challenge } = pkce();
     const q = new URLSearchParams({
       response_type: "code",
@@ -131,7 +131,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     const details = await as(sub).get(`/api/agents/consent/${encodeURIComponent(id)}`);
     const decision = await as(sub).post(`/api/agents/consent/${encodeURIComponent(id)}`, {
       approve: true,
-      projectId: project,
+      projectIds: projects,
     });
     return { details, decision, verifier };
   }
@@ -396,8 +396,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     const listed = await tool(t, "list_projects");
     expect(listed.json.projects.map((p: { id: string }) => p.id)).toContain(home);
     const list = await as("alice").get("/api/agents/connections");
-    expect(list.body.connections.map((x: { project: unknown }) => x.project)).toEqual(
-      expect.arrayContaining([null, { id: home, name: "Agent home" }]),
+    expect(list.body.connections.map((x: { projects: unknown }) => x.projects)).toEqual(
+      expect.arrayContaining([null, [{ id: home, name: "Agent home" }]]),
     );
   });
 
@@ -508,9 +508,9 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     await tool(tokens.access_token, "delete_agent_scenario", { scenario_id: made.json.id });
   });
 
-  /** A fresh access token of alice for a session in `project`. */
-  async function tokenFor(project: string | null): Promise<string> {
-    const c = await connect("alice", undefined, project);
+  /** A fresh access token of alice for a session in `projects`. */
+  async function tokenFor(projects: string[] | null): Promise<string> {
+    const c = await connect("alice", undefined, projects);
     const code = new URL(c.decision.body.redirect).searchParams.get("code")!;
     return (await exchange(code, c.verifier)).body.access_token as string;
   }
@@ -519,7 +519,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     const proj = await as("alice").post("/api/projects", { name: "Agent values", modes: ["bus", "metro"] });
     expect(proj.status).toBe(201);
     const pid = proj.body.project.id as string;
-    const t = await tokenFor(pid);
+    const t = await tokenFor([pid]);
     const saved = await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
       doc: {
         values: { "demand.walk_speed_kmh": 3.6, "mode.max_speed_kmh.metro": 60, "mode.dwell_s": 25 },
@@ -561,7 +561,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
   it("reads a project's saved parts and value history as its members see them", async () => {
     const proj = await as("alice").post("/api/projects", { name: "Agent reads", modes: ["metro"] });
     const pid = proj.body.project.id as string;
-    const t = await tokenFor(pid);
+    const t = await tokenFor([pid]);
     const saved = await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
       doc: { values: { "mode.dwell_s": 25 }, reasons: { "mode.dwell_s": "busy stations" } },
       baseVersion: null,
@@ -819,7 +819,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       name: "CI",
       scopes: ["project:read", "scenario:write"],
       expiresInDays: 30,
-      projectId: home,
+      projectIds: [home],
     });
     expect(pat.status).toBe(201);
     expect(pat.body.token).toMatch(/^msl_pat_/);
@@ -852,7 +852,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       name: "demote test",
       scopes: ["project:read"],
       expiresInDays: 1,
-      projectId: home,
+      projectIds: [home],
     });
     await login("victor");
     const sql = await db.superuser();
@@ -875,7 +875,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     await login("victor");
     expect((await as("victor").get(`/api/agents/consent/${id}`)).body.allowed).toBe(false);
     expect(
-      (await as("victor").post(`/api/agents/consent/${id}`, { approve: true, projectId: null })).status,
+      (await as("victor").post(`/api/agents/consent/${id}`, { approve: true, projectIds: null })).status,
     ).toBe(403);
     expect((await mcp(pat.body.token, "tools/list")).status).toBe(200);
     await sql.query("UPDATE iam.user SET instance_role = 'viewer' WHERE email = 'alice@example.org'");

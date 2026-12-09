@@ -67,14 +67,14 @@ export interface ToolDeps {
   requestId?: string;
 }
 
-/** The tools of an account session (an agent connection without a project): list, create, copy and open projects. */
+/** The tools of an account session (an agent connection without projects): list, create, copy and open projects. */
 export const ACCOUNT_TOOLS: ReadonlySet<string> = new Set([
   "list_projects",
   "create_project",
   "duplicate_project",
   "import_project_file",
 ]);
-/** Tools that make a new project, which a session bound to one project may not use. */
+/** Tools that make a new project, which a projects session may not use. */
 export const MAKES_PROJECTS: ReadonlySet<string> = new Set([
   "create_project",
   "duplicate_project",
@@ -176,8 +176,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. Each session " +
-        "works in the one project its person chose when connecting it (list_projects shows it) and reaches no " +
-        "other; to work in another project, ask your person to connect a session there. An account session " +
+        "works in the projects its person ticked when connecting it (list_projects shows them; name project_id " +
+        "when creating a scenario in one of several) and reaches no other; to work in another project, ask your " +
+        "person to connect a session that includes it. An account session " +
         "(no project) can only list, create, copy and open project files. " +
         `Tool set ${TOOLS_VERSION}.`,
     },
@@ -211,23 +212,26 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       return tool;
     };
   }
-  // One project per agent session (migration 0035). A session bound to a project gets every tool, each held to that
-  // project (and the shared services refuse every other, agent-call.ts); it cannot make new projects. An account
+  // Agent sessions in chosen projects (migration 0035). A projects session gets every tool, each held to its
+  // projects (and the shared services refuse every other, agent-call.ts); it cannot make new projects. An account
   // session gets only the tools that list, create, copy and open projects, and reads no project's data. A server
   // built without a session kind (tests) is not limited here.
-  if (p.projectId !== undefined) {
-    const bound = p.projectId;
+  if (p.sessionProjects !== undefined) {
+    const session = p.sessionProjects === null ? null : new Set(p.sessionProjects);
     const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
     (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
       ...a: unknown[]
     ) => {
       const name = a[0] as string;
-      if (bound === null ? !ACCOUNT_TOOLS.has(name) : MAKES_PROJECTS.has(name)) return undefined;
+      if (session === null ? !ACCOUNT_TOOLS.has(name) : MAKES_PROJECTS.has(name)) return undefined;
       const handler = a[a.length - 1];
-      if (bound === null || typeof handler !== "function") return inner(...a);
+      if (session === null || typeof handler !== "function") return inner(...a);
       const guarded = (args: unknown, extra: unknown) => {
         const other = Object.entries((args ?? {}) as Record<string, unknown>).find(
-          ([k, v]) => (k === "project_id" || k.endsWith("_project_id")) && v !== undefined && v !== bound,
+          ([k, v]) =>
+            (k === "project_id" || k.endsWith("_project_id")) &&
+            v !== undefined &&
+            !(typeof v === "string" && session.has(v)),
         );
         if (other) return { content: [{ type: "text" as const, text: OTHER_PROJECT }], isError: true };
         return (handler as (a: unknown, e: unknown) => unknown)(args, extra);

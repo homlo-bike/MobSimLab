@@ -48,10 +48,10 @@ export interface AgentPrincipal {
   /** Projects with their own access setting, by project id. */
   projectAccess?: Record<string, ProjectAccess>;
   /**
-   * The one project this agent session works in, or null for an account session (migration 0035). Always set for a
+   * The projects this agent session works in, or null for an account session (migration 0035). Always set for a
    * token; left out only by tests that build a server without a session kind.
    */
-  projectId?: string | null;
+  sessionProjects?: string[] | null;
 }
 
 /** What the person set for one agent connection (ADR-0035, agent extras). */
@@ -77,6 +77,8 @@ export interface TokenResponse {
 
 /** Throttle for last-used updates. */
 const TOUCH_MS = 60_000;
+/** Most projects one agent session may work in. */
+export const MAX_SESSION_PROJECTS = 50;
 /** Self-registered clients nobody connected within this time are deleted (see removeUnusedClients). */
 export const UNUSED_CLIENT_MS = 24 * 3600 * 1000;
 
@@ -310,7 +312,7 @@ export class OAuthService {
    * Purpose: the user's answer on the consent screen. Approval creates (or updates) the connection and an
    * authorization code; both answers end the request.
    * Inputs: request id, the user, approve or not, the scopes the user kept (a subset of those asked), and the
-   * project the session works in (null: an account session, which may only list, create, copy and open project
+   * projects the session works in (null: an account session, which may only list, create, copy and open project
    * files). Output: the URL to send the browser back to the client. Side effects: audit record on approval.
    */
   async decide(
@@ -324,7 +326,7 @@ export class OAuthService {
     },
     approve: boolean,
     keep?: string[],
-    projectId: string | null = null,
+    projectIds: string[] | null = null,
   ): Promise<string> {
     const r = await this.db
       .deleteFrom("agent.consent_request")
@@ -349,7 +351,7 @@ export class OAuthService {
       throw new OAuthError("access_denied", "Only Editors and above can connect AI agents.", 403);
     const scopes = (keep ?? r.scopes).filter((s): s is Scope => r.scopes.includes(s));
     if (scopes.length === 0) throw new OAuthError("invalid_scope", "Keep at least one permission.");
-    await this.mustBeMember(user.userId, projectId);
+    const session = await this.sessionOf(user.userId, projectIds);
     const client = await this.db
       .selectFrom("agent.client")
       .select(["id", "name"])
@@ -357,14 +359,17 @@ export class OAuthService {
       .executeTakeFirstOrThrow();
     const code = newToken("code");
     await this.db.transaction().execute(async (tx) => {
-      const existing = await tx
-        .selectFrom("agent.connection")
-        .select("id")
-        .where("user_id", "=", user.userId)
-        .where("client_id", "=", client.id)
-        .where("project_id", projectId ? "=" : "is", projectId)
-        .where("revoked_at", "is", null)
-        .executeTakeFirst();
+      // An account session of the same app is reused; a projects session is a new connection each time.
+      const existing = session
+        ? undefined
+        : await tx
+            .selectFrom("agent.connection")
+            .select("id")
+            .where("user_id", "=", user.userId)
+            .where("client_id", "=", client.id)
+            .where("session", "=", "account")
+            .where("revoked_at", "is", null)
+            .executeTakeFirst();
       const connectionId = existing
         ? (
             await tx
@@ -383,11 +388,16 @@ export class OAuthService {
                 kind: "oauth",
                 name: client.name,
                 scopes,
-                project_id: projectId,
+                session: session ? "projects" : "account",
               })
               .returning("id")
               .executeTakeFirstOrThrow()
           ).id;
+      if (session && !existing)
+        await tx
+          .insertInto("agent.session_project")
+          .values(session.map((project_id) => ({ connection_id: connectionId, project_id })))
+          .execute();
       await tx
         .insertInto("agent.token")
         .values({
@@ -409,7 +419,7 @@ export class OAuthService {
           actorId: user.userId,
           actorIpHash: user.ipHash,
           requestId: user.requestId,
-          after: { client: client.name, client_id: client.id, scopes, project: projectId },
+          after: { client: client.name, client_id: client.id, scopes, projects: session },
         },
         tx,
       );
@@ -620,9 +630,9 @@ export class OAuthService {
     name: string,
     scopes: Scope[],
     expiresInDays: number,
-    projectId: string | null = null,
+    projectIds: string[] | null = null,
   ): Promise<{ id: string; token: string; expiresAt: string }> {
-    await this.mustBeMember(user.userId, projectId);
+    const session = await this.sessionOf(user.userId, projectIds);
     const token = newToken("pat");
     const expires = new Date(Date.now() + expiresInDays * 86_400_000);
     const id = await this.db.transaction().execute(async (tx) => {
@@ -635,10 +645,15 @@ export class OAuthService {
           name,
           scopes,
           expires_at: expires,
-          project_id: projectId,
+          session: session ? "projects" : "account",
         })
         .returning("id")
         .executeTakeFirstOrThrow();
+      if (session)
+        await tx
+          .insertInto("agent.session_project")
+          .values(session.map((project_id) => ({ connection_id: c.id, project_id })))
+          .execute();
       await tx
         .insertInto("agent.token")
         .values({
@@ -660,7 +675,7 @@ export class OAuthService {
           actorId: user.userId,
           actorIpHash: user.ipHash,
           requestId: user.requestId,
-          after: { name, scopes, expires_at: expires.toISOString(), project: projectId },
+          after: { name, scopes, expires_at: expires.toISOString(), projects: session },
         },
         tx,
       );
@@ -670,22 +685,30 @@ export class OAuthService {
   }
 
   /**
-   * Purpose: refuse a session bound to a project the person is not a member of (a public project they may only
-   * look at included), or one that is deleted. Nothing to check for an account session (null).
+   * Purpose: the projects a new session works in, checked: each one a project the person is a member of (not one
+   * they may only look at because it is public) and not deleted, at most MAX_SESSION_PROJECTS. Null stays null (an
+   * account session). Throws OAuthError 400 otherwise.
    */
-  private async mustBeMember(userId: string, projectId: string | null): Promise<void> {
-    if (projectId === null) return;
-    const m = /^[0-9a-f-]{36}$/i.test(projectId)
-      ? await this.db
-          .selectFrom("project.member as m")
-          .innerJoin("project.project as p", "p.id", "m.project_id")
-          .select("m.project_id")
-          .where("m.user_id", "=", userId)
-          .where("m.project_id", "=", projectId)
-          .where("p.deleted_at", "is", null)
-          .executeTakeFirst()
-      : undefined;
-    if (!m) throw new OAuthError("invalid_request", "Choose a project you are a member of.", 400);
+  private async sessionOf(userId: string, projectIds: string[] | null): Promise<string[] | null> {
+    if (projectIds === null) return null;
+    const ids = [...new Set(projectIds)];
+    if (
+      ids.length === 0 ||
+      ids.length > MAX_SESSION_PROJECTS ||
+      !ids.every((x) => /^[0-9a-f-]{36}$/i.test(x))
+    )
+      throw new OAuthError("invalid_request", `Choose 1 to ${MAX_SESSION_PROJECTS} of your projects.`, 400);
+    const rows = await this.db
+      .selectFrom("project.member as m")
+      .innerJoin("project.project as p", "p.id", "m.project_id")
+      .select("m.project_id")
+      .where("m.user_id", "=", userId)
+      .where("m.project_id", "in", ids)
+      .where("p.deleted_at", "is", null)
+      .execute();
+    if (rows.length !== ids.length)
+      throw new OAuthError("invalid_request", "Choose projects you are a member of.", 400);
+    return ids;
   }
 
   /**
@@ -709,7 +732,7 @@ export class OAuthService {
         "c.last_used_at",
         "c.expires_at as c_exp",
         "c.default_access",
-        "c.project_id",
+        "c.session",
       ])
       .select(["t.expires_at", "u.instance_role", "u.status", "k.name as client_name"])
       .where("t.token_hash", "=", tokenHash(token))
@@ -740,7 +763,16 @@ export class OAuthService {
       string,
       ProjectAccess
     >;
-    const bound = row.project_id;
+    const bound =
+      row.session === "projects"
+        ? (
+            await this.db
+              .selectFrom("agent.session_project")
+              .select("project_id")
+              .where("connection_id", "=", row.id)
+              .execute()
+          ).map((r) => r.project_id)
+        : null;
     return {
       userId: row.user_id,
       role: row.instance_role,
@@ -748,10 +780,10 @@ export class OAuthService {
       clientName: row.client_name ?? row.name,
       clientId: row.client_id,
       scopes: row.scopes.filter((s): s is Scope => SCOPE_IDS.includes(s as Scope)),
-      // A session bound to a project reaches that project only, with the access its person set (default_access).
+      // A projects session reaches its projects only, each with the access its person set for it.
       defaultAccess: bound ? "none" : row.default_access,
-      projectAccess: bound ? { [bound]: row.default_access } : own,
-      projectId: bound,
+      projectAccess: bound ? Object.fromEntries(bound.map((id) => [id, own[id] ?? row.default_access])) : own,
+      sessionProjects: bound,
     };
   }
 
@@ -762,7 +794,7 @@ export class OAuthService {
   async connectionSettings(userId: string, connectionId: string) {
     const c = await this.db
       .selectFrom("agent.connection")
-      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "project_id"])
+      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "session"])
       .where("id", "=", connectionId)
       .where("user_id", "=", userId)
       .where("revoked_at", "is", null)
@@ -776,21 +808,30 @@ export class OAuthService {
       .where("p.deleted_at", "is", null)
       .orderBy("p.name")
       .execute();
-    const bound = c.project_id
-      ? await this.db
-          .selectFrom("project.project")
-          .select(["id", "name"])
-          .where("id", "=", c.project_id)
-          .executeTakeFirst()
-      : undefined;
+    // A projects session lists each of its projects with its access (its own setting, or the default).
+    const session =
+      c.session === "projects"
+        ? await this.db
+            .selectFrom("agent.session_project as s")
+            .innerJoin("project.project as p", "p.id", "s.project_id")
+            .select(["s.project_id", "p.name"])
+            .where("s.connection_id", "=", c.id)
+            .where("p.deleted_at", "is", null)
+            .orderBy("p.name")
+            .execute()
+        : null;
+    const own = new Map(projects.map((r) => [r.project_id, r.access]));
     return {
-      /**
-       * The project the session works in (its access is `defaultAccess`), or null for an account session, which
-       * only lists, creates, copies and opens project files.
-       */
-      project: bound ? { id: bound.id, name: bound.name } : null,
+      /** A session in some projects (each listed in `projects`), or an account session. */
+      session: c.session,
       defaultAccess: c.default_access,
-      projects: projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
+      projects: session
+        ? session.map((r) => ({
+            projectId: r.project_id,
+            name: r.name,
+            access: own.get(r.project_id) ?? c.default_access,
+          }))
+        : projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
       runsPerDay: c.runs_per_day,
       computeMinutesPerDay: c.compute_minutes_per_day,
       used: await agentUsage(this.db, c.id),
@@ -821,27 +862,28 @@ export class OAuthService {
         .where("id", "=", connectionId)
         .execute();
       await tx.deleteFrom("agent.connection_project").where("connection_id", "=", connectionId).execute();
-      // Only projects the person is a member of can have their own setting; a session bound to one project has
-      // none (its access is the default).
-      const mine =
-        next.projects.length && !before.project
-          ? new Set(
-              (
-                await tx
-                  .selectFrom("project.member")
-                  .select("project_id")
-                  .where("user_id", "=", meta.userId)
-                  .where(
-                    "project_id",
-                    "in",
-                    next.projects.map((x) => x.projectId),
-                  )
-                  .execute()
-              ).map((r) => r.project_id),
-            )
-          : new Set<string>();
+      // Only projects the person is a member of can have their own setting, and for a projects session only its
+      // own projects.
+      const inSession =
+        before.session === "projects" ? new Set(before.projects.map((p) => p.projectId)) : null;
+      const mine = next.projects.length
+        ? new Set(
+            (
+              await tx
+                .selectFrom("project.member")
+                .select("project_id")
+                .where("user_id", "=", meta.userId)
+                .where(
+                  "project_id",
+                  "in",
+                  next.projects.map((x) => x.projectId),
+                )
+                .execute()
+            ).map((r) => r.project_id),
+          )
+        : new Set<string>();
       const rows = next.projects
-        .filter((x) => mine.has(x.projectId))
+        .filter((x) => mine.has(x.projectId) && (!inSession || inSession.has(x.projectId)))
         .map((x) => ({ connection_id: connectionId, project_id: x.projectId, access: x.access }));
       if (rows.length) await tx.insertInto("agent.connection_project").values(rows).execute();
     });
@@ -870,8 +912,7 @@ export class OAuthService {
     const rows = await this.db
       .selectFrom("agent.connection as c")
       .leftJoin("agent.client as k", "k.id", "c.client_id")
-      .leftJoin("project.project as p", "p.id", "c.project_id")
-      .select(["c.project_id", "p.name as project_name"])
+      .select("c.session")
       .select([
         "c.id",
         "c.kind",
@@ -887,6 +928,22 @@ export class OAuthService {
       .where((eb) => eb.or([eb("c.expires_at", "is", null), eb("c.expires_at", ">", new Date())]))
       .orderBy("c.created_at", "desc")
       .execute();
+    // The projects of each projects session, by connection.
+    const sessions = new Map<string, { id: string; name: string }[]>();
+    const sessionIds = rows.filter((r) => r.session === "projects").map((r) => r.id);
+    if (sessionIds.length)
+      for (const r of await this.db
+        .selectFrom("agent.session_project as s")
+        .innerJoin("project.project as p", "p.id", "s.project_id")
+        .select(["s.connection_id", "s.project_id", "p.name"])
+        .where("s.connection_id", "in", sessionIds)
+        .where("p.deleted_at", "is", null)
+        .orderBy("p.name")
+        .execute())
+        sessions.set(r.connection_id, [
+          ...(sessions.get(r.connection_id) ?? []),
+          { id: r.project_id, name: r.name },
+        ]);
     const { rows: actions } = await sql<{
       at: Date;
       action: string;
@@ -899,8 +956,8 @@ export class OAuthService {
       id: r.id,
       kind: r.kind,
       name: r.name,
-      /** The project the session works in, or null for an account session. */
-      project: r.project_id ? { id: r.project_id, name: r.project_name } : null,
+      /** The projects the session works in, or null for an account session. */
+      projects: r.session === "projects" ? (sessions.get(r.id) ?? []) : null,
       clientUri: r.client_uri,
       scopes: r.scopes,
       createdAt: r.created_at,

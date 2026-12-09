@@ -156,8 +156,8 @@ export async function showAgentAt(
       .executeTakeFirst();
     for (const c of calls) {
       const projectId = c.arguments.project_id;
-      // A session works in its own project only; a call naming another is refused and shows nowhere.
-      if (p.projectId !== undefined && p.projectId !== projectId) continue;
+      // A session works in its own projects only; a call naming another is refused and shows nowhere.
+      if (p.sessionProjects !== undefined && !(p.sessionProjects ?? []).includes(projectId)) continue;
       try {
         await projects.authorize(
           { userId: p.userId, role: p.role, ipHash: null, requestId: null },

@@ -20,10 +20,10 @@ export interface AgentCall {
   /** Projects with their own setting, by project id. */
   projects: Map<string, ProjectAccess>;
   /**
-   * The one project this agent session works in, or null for an account session, which may only list, create, copy
-   * and open project files (migration 0035). A bound session's other projects are `none`.
+   * The projects this agent session works in, or null for an account session, which may only list, create, copy and
+   * open project files (migration 0035). Every other project is `none` for a projects session.
    */
-  project?: string | null;
+  session?: readonly string[] | null;
   /** Aborted when the agent's request ends (it hung up), so a tool that waits can stop waiting. */
   signal?: AbortSignal;
 }
@@ -48,16 +48,16 @@ export function agentAccess(projectId: string): ProjectAccess | null {
 }
 
 /**
- * Purpose: the project the current agent session is bound to: a project id, null for an account session, or
- * undefined when no agent is calling (a person in the web app) or the call sets no session kind (some tests).
+ * Purpose: the projects the current agent session works in: their ids, null for an account session, or undefined
+ * when no agent is calling (a person in the web app) or the call sets no session kind (some tests).
  */
-export function agentProject(): string | null | undefined {
-  return store.getStore()?.project;
+export function agentSession(): readonly string[] | null | undefined {
+  return store.getStore()?.session;
 }
 
-/** Why an agent session is refused another project or a scenario of another project. */
+/** Why an agent session is refused a project outside it, or a scenario of one. */
 export const OTHER_PROJECT =
-  "this agent session works in one project only; to work in another project, connect a new session to that project";
+  "this agent session works only in the projects its person chose when connecting it; to work in another project, ask them to connect a session for it";
 /** Why an account session is refused project data. */
 export const ACCOUNT_SESSION =
   "this is an account session: it may only list, create, copy and open project files; to work in a project, connect a session to that project";

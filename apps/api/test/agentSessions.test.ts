@@ -12,6 +12,7 @@ type Loose = any;
 const PROJECT = "11111111-1111-4111-8111-111111111111";
 const COMMENT = "33333333-3333-4333-8333-333333333333";
 const OTHER = "22222222-2222-4222-8222-222222222222";
+const SECOND = "44444444-4444-4444-8444-444444444444";
 
 const summary = (over: Record<string, unknown> = {}) => ({
   id: PROJECT,
@@ -32,7 +33,7 @@ const summary = (over: Record<string, unknown> = {}) => ({
 
 async function connect(
   scopes: AgentPrincipal["scopes"],
-  over: { listing?: boolean; role?: AgentPrincipal["role"]; projectId?: string | null } = {},
+  over: { listing?: boolean; role?: AgentPrincipal["role"]; sessionProjects?: string[] | null } = {},
 ) {
   const principal: AgentPrincipal = {
     userId: "u1",
@@ -41,7 +42,7 @@ async function connect(
     clientName: "Claude",
     clientId: "client",
     scopes,
-    ...(over.projectId !== undefined ? { projectId: over.projectId } : {}),
+    ...(over.sessionProjects !== undefined ? { sessionProjects: over.sessionProjects } : {}),
   };
   const projects = {
     create: vi.fn(async (_a: unknown, input: Record<string, unknown>) => summary(input)),
@@ -101,9 +102,9 @@ async function connect(
   return { client, call, projects, area, comments, mslab };
 }
 
-describe("one project per agent session", () => {
+describe("agent sessions in chosen projects", () => {
   it("gives an account session only the tools that list, create, copy and open projects", async () => {
-    const s = await connect(["project:read", "project:write"], { listing: true, projectId: null });
+    const s = await connect(["project:read", "project:write"], { listing: true, sessionProjects: null });
     const names = (await s.client.listTools()).tools.map((t) => t.name);
     expect(names.length).toBeGreaterThan(0);
     for (const n of names) expect(ACCOUNT_TOOLS.has(n)).toBe(true);
@@ -115,19 +116,24 @@ describe("one project per agent session", () => {
     expect(s.comments.list).not.toHaveBeenCalled();
   });
 
-  it("holds a bound session to its project, without tools that make projects", async () => {
-    const s = await connect(["project:read", "project:write"], { listing: true, projectId: PROJECT });
+  it("holds a session to its projects, without tools that make projects", async () => {
+    const s = await connect(["project:read", "project:write"], {
+      listing: true,
+      sessionProjects: [PROJECT, SECOND],
+    });
     const names = (await s.client.listTools()).tools.map((t) => t.name);
     expect(names).toEqual(expect.arrayContaining(["list_comments", "change_project", "archive_project"]));
     for (const n of ["create_project", "duplicate_project", "import_project_file"])
       expect(names).not.toContain(n);
     const other = await s.call("list_comments", { project_id: OTHER });
     expect(other.isError).toBe(true);
-    expect(other.text).toMatch(/one project only/);
+    expect(other.text).toMatch(/only in the projects its person chose/);
     expect(s.comments.list).not.toHaveBeenCalled();
     const own = await s.call("list_comments", { project_id: PROJECT });
     expect(own.isError).toBe(false);
     expect(s.comments.list).toHaveBeenCalledTimes(1);
+    // Every project of the session works.
+    expect((await s.call("list_comments", { project_id: SECOND })).isError).toBe(false);
   });
 
   it("leaves a server built without a session kind alone (tests and the web app's own use)", async () => {

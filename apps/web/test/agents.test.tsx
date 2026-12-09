@@ -34,7 +34,14 @@ describe("agent consent page", () => {
       vi.fn(async (url: string, init?: RequestInit) => {
         calls.push({ url, init });
         if (url === "/api/projects")
-          return new Response(JSON.stringify({ projects: [{ id: "p1", name: "Tram study" }] }));
+          return new Response(
+            JSON.stringify({
+              projects: [
+                { id: "p1", name: "Tram study" },
+                { id: "p2", name: "Bus study" },
+              ],
+            }),
+          );
         if (!init?.method)
           return new Response(
             JSON.stringify({
@@ -53,11 +60,12 @@ describe("agent consent page", () => {
     render(<ConsentPage me={me} />);
     await screen.findByText("Claude");
     fireEvent.click(screen.getByRole("checkbox", { name: "Write" }));
-    // The session's project is chosen on purpose: no project, no Allow.
+    // The session's projects are chosen on purpose: no project, no Allow. Several can be ticked.
     const allow = screen.getByRole("button", { name: "Allow" }) as HTMLButtonElement;
     expect(allow.disabled).toBe(true);
-    await screen.findByRole("option", { name: "Tram study" });
-    fireEvent.change(screen.getByTestId("session-project"), { target: { value: "p1" } });
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Tram study" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Bus study" }));
+    expect(allow.disabled).toBe(false);
     fireEvent.click(allow);
     const posted = () => calls.find((c) => c.init?.method === "POST");
     await waitFor(() => expect(posted()).toBeDefined());
@@ -65,7 +73,7 @@ describe("agent consent page", () => {
     expect(JSON.parse(String(posted()?.init?.body))).toEqual({
       approve: true,
       scopes: ["project:read"],
-      projectId: "p1",
+      projectIds: ["p1", "p2"],
     });
   });
 });
@@ -135,7 +143,7 @@ describe("AI agents panel (#341)", () => {
     lastUsedAt: null,
     expiresAt: null,
     recentActions: [],
-    project: null,
+    projects: null,
   };
   const serve = () => {
     const calls: { url: string; method: string }[] = [];
@@ -226,8 +234,9 @@ describe("AI agents panel (#341)", () => {
     await panel();
     fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
     expect(screen.getByText("Account session: lists, creates, copies and opens projects only")).toBeTruthy();
-    await screen.findByRole("option", { name: "Tram study" });
-    fireEvent.change(screen.getByTestId("session-project"), { target: { value: "account" } });
+    const create = screen.getByRole("button", { name: "Create" }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    fireEvent.click(screen.getByRole("checkbox", { name: "No project: account session" }));
     fireEvent.click(screen.getByRole("button", { name: "Create" }));
     await screen.findByText("msl_pat_secret");
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
@@ -240,6 +249,7 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
   it("shows the connection's project access and daily limits and saves them", async () => {
     const puts: unknown[] = [];
     let settings = {
+      session: "account",
       defaultAccess: "write",
       projects: [{ projectId: "p1", name: "Damascus", access: "read" }],
       runsPerDay: null as number | null,
@@ -300,5 +310,35 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
       runsPerDay: 5,
       computeMinutesPerDay: null,
     });
+  });
+  it("lists a projects session's own projects, each with a setting, and adds or removes none", async () => {
+    const settings = {
+      session: "projects",
+      defaultAccess: "none",
+      projects: [
+        { projectId: "p1", name: "Damascus", access: "write" },
+        { projectId: "p3", name: "Syria rail", access: "read" },
+      ],
+      runsPerDay: null,
+      computeMinutesPerDay: null,
+      used: { runs: 0, computeMinutes: 0 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (url.endsWith("/settings")) return json(settings);
+        if (url === "/api/projects") return json({ projects: [{ id: "p2", name: "Beirut" }] });
+        return json({});
+      }),
+    );
+    const { ConnectionSettings } = await import("../src/agents/ConnectionSettings");
+    render(<ConnectionSettings connectionId="c1" csrfToken="csrf" />);
+    await screen.findByText("Syria rail");
+    expect(screen.getByTestId("bound-projects")).toBeTruthy();
+    expect((screen.getByRole("combobox", { name: "Syria rail" }) as HTMLSelectElement).value).toBe("read");
+    expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Other projects" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
   });
 });
