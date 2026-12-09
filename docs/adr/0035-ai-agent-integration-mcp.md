@@ -286,6 +286,8 @@ Tool set 0.49.0 adds the Tables tab's own settings (`tables.tools.ts`): `read_ta
 
 Tool set 0.50.0 adds the GIS tab's other projects layers (`layers.tools.ts`): the snapshot is taken by the bundle's `otherProjectSnapshot` with the tab's own `takeSnapshot`, from the drawings of a project the user can read, and saved in this project's `other-projects` drawing from the version read.
 
+Tool set 0.51.0 adds the Create tab's plugin line tools (`kits.tools.ts`): the bundle's `pluginLineEdit` builds a cable car or ferry line with the mode kits' WebAssembly module, now part of the bundle, and saves it with the editors' own `spanSaved` and `waterSaved` (`apps/web/src/kits/lineSave.ts`), so the journey planner and noise map read the same line. The terrain profiles, water crossings and depths it needs are data calls answered by the API's terrain, street network and GEBCO services, as the page's routes answer them. The service zone estimate is worked out but not saved, as the page keeps a zone on the device.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

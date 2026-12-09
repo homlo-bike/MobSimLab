@@ -43,6 +43,6 @@ import { TerrainService } from "./terrain.service";
       },
     },
   ],
-  exports: [TerrainService],
+  exports: [TerrainService, GebcoClient],
 })
 export class TerrainModule {}
