@@ -132,6 +132,10 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `check_design_rules` | The Checks panel for the saved street lines, railway and depots: each finding with what it is about, where it is and its design rule, shown as the project's rule settings want it, and the rules for the project's modes with their setting and guideline. Optionally one street line, its swept paths, or the findings of rules turned off | project:read |
 | `list_project_plugins` | The plugins installed on this MobSimLab as Project preferences → Plugins lists them: what each adds, its permissions, whether the project uses it and in which version | project:read |
 | `set_project_plugin` | Turns a plugin on or off for a project, optionally in one of its installed versions (project Owners) | project:write |
+| `read_story` | The Story tab's story map: its chapters in order with their title, text, map view and map layers | project:read |
+| `set_story_chapter`, `remove_story_chapter` | Adds a chapter or changes one (title, text, map view, map layers, position), or removes one, as the Story panel does | project:write |
+| `read_schematic` | The Schematic tab's diagram: each station where the layout puts it, whether it was moved, its label place, name rotation and statuses; the lines, tariff zones and landmarks, and the toolbar's switches | project:read |
+| `change_schematic` | Moves stations on the diagram or back to the layout, places labels, rotates names, sets station statuses, draws tariff zones and landmarks, sets the toolbar's switches, or resets the layout, as the Schematic tab does | project:write |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
@@ -217,6 +221,10 @@ With **project:write** an agent sets the project's own assumption values, each w
 ### Design rules
 
 `check_design_rules` gives an agent the same findings as the Checks panel: the street line tool's checks of every saved street line (and, when asked, its swept paths at turns and stops), the railway tool's checks of the railway, and the depot tool's checks. Each finding names the design rule it belongs to, such as curve radius, platform length or dedicated lanes, with the guideline it cites. It is shown as your project's rule settings say: a rule turned off is left out, and a rule set to error, warning or recommendation shows that way. With **project:write** an agent can change those settings with `set_project_values`, as **Project preferences → Design rules** does.
+
+### Story and schematic
+
+An agent can write the story map that presents a project: each chapter has a title, a text, the map view it moves to and the map layers it shows. It can also lay out the schematic: positions are in metres east and north of the diagram's origin, and `read_schematic` gives the typical section length the diagram steps in. Moving a station lays the others out again around it, as dragging it in the Schematic tab does.
 
 ### Agents in a shared project
 

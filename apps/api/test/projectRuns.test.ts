@@ -1759,3 +1759,92 @@ describe.skipIf(!projectRunsBuilt())("the design checks an agent reads", () => {
     expect(r.rules.map((x) => x.id)).toContain("curve_radius");
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the schematic an agent reads and changes", () => {
+  const GRID = gridOsm();
+  const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  const streets = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === 8510 && Number(args[1]) === 5556 ? GRID : EMPTY;
+  };
+  const points = [
+    { lonlat: [7.0, 50.0], name: "West" },
+    { lonlat: [7.004, 50.0], name: "Middle" },
+    { lonlat: [7.008, 50.004], name: "East" },
+  ];
+  type Done = {
+    doc: Record<string, unknown> | null;
+    unit_m: number;
+    stations: {
+      key: string;
+      name: string;
+      at: [number, number];
+      moved: boolean;
+      label?: number;
+      statuses?: string[];
+    }[];
+    areas: { id: string; name: string }[];
+    settings: Record<string, unknown>;
+  };
+
+  it("lists the diagram's stations, and moves one, places a label, sets a status and adds a zone", async () => {
+    const lines = (
+      await buildInThread<{ doc: unknown }>(
+        "streetLineChange",
+        [
+          { "street-lines": null, preferences: null },
+          { action: "add", name: "Ring", mode: "brt", points },
+        ],
+        streets,
+      )
+    ).doc;
+    const docs = { "street-lines": lines, preferences: null, schematic: null };
+    const read = await buildInThread<Done>("schematicEdit", [docs, [], { action: "read" }], streets);
+    expect(read.doc).toBeNull();
+    expect(read.stations.length).toBeGreaterThanOrEqual(3);
+    expect(read.unit_m).toBeGreaterThan(0);
+    const middle = read.stations.find((s) => s.name === "Middle")!;
+    const to: [number, number] = [middle.at[0] + 200, middle.at[1] + 300];
+    const set = await buildInThread<Done>(
+      "schematicEdit",
+      [
+        docs,
+        [],
+        {
+          action: "set",
+          move: { Middle: to },
+          labels: { West: 2 },
+          statuses: { East: ["airport"] },
+          switches: { curves: false },
+          areas: [
+            {
+              name: "Zone A",
+              kind: "zone",
+              color: "#336699",
+              points: [
+                [0, 0],
+                [500, 0],
+                [500, 500],
+              ],
+            },
+          ],
+        },
+      ],
+      streets,
+    );
+    expect(set.doc).toMatchObject({ pins: { [middle.key]: to }, curves: false, showAreas: true });
+    expect(set.stations.find((s) => s.name === "Middle")).toMatchObject({ at: to, moved: true });
+    expect(set.stations.find((s) => s.name === "West")).toMatchObject({ label: 2 });
+    expect(set.stations.find((s) => s.name === "East")).toMatchObject({ statuses: ["airport"] });
+    expect(set.areas.map((a) => a.name)).toEqual(["Zone A"]);
+    const back = await buildInThread<Done>(
+      "schematicEdit",
+      [{ ...docs, schematic: set.doc }, [], { action: "set", move: { Middle: null } }],
+      streets,
+    );
+    expect(back.stations.find((s) => s.name === "Middle")!.moved).toBe(false);
+    await expect(
+      buildInThread("schematicEdit", [docs, [], { action: "set", labels: { Nowhere: 1 } }], streets),
+    ).rejects.toThrow(/no station Nowhere/);
+  });
+});

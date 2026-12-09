@@ -278,6 +278,8 @@ Tool set 0.31.0 adds Project preferences and the fleet (`prefs.tools.ts`): `read
 
 Tool set 0.44.0 adds Project preferences → Plugins (`plugin.tools.ts`): `list_project_plugins` and `set_project_plugin`, through `PluginsService.forProject` and `setForProject` with the agent recorded; turning a plugin on or off stays with project Owners, and a plugin an Admin turned off stays off.
 
+Tool set 0.47.0 adds the Story and Schematic tabs. `story.tools.ts` (`read_story`, `set_story_chapter`, `remove_story_chapter`) changes the `story` drawing in the API from the version read. `schematic.tools.ts` (`read_schematic`, `change_schematic`) goes through the bundle's `schematicEdit` (`apps/web/src/server/schematicEdit.ts`), which builds the diagram's network with `schematicNetwork` and lays it out with the tab's own `layout`, so an agent reads each station where the tab draws it and changes the same `schematic` fields the tab does.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):
