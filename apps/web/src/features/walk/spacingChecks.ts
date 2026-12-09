@@ -74,21 +74,29 @@ function finding(
   return null;
 }
 
+/** Two consecutive stops of a line, and the distance between them. */
+export interface StopPair {
+  line: string;
+  /** Library mode of the line (or of the first station, on the railway). */
+  mode: string;
+  from: string;
+  to: string;
+  /** Distance between the two stops, m. */
+  distanceM: number;
+}
+
 /**
- * Purpose: the stop pairs of the project's street lines and railway service lines that are closer or further apart
- * than their mode's range. Street lines are measured along their routed legs (both directions; a pair served the
- * same way in both is listed once); service lines straight between stations, as the GIS tab's stop spacing does.
- * Inputs: the saved street lines and railway, the project's preference values. Output: the findings, in line order.
+ * Purpose: the consecutive stop pairs of the project's street lines and railway service lines. Street lines are
+ * measured along their routed legs (both directions; a pair served the same way in both is listed once), past via
+ * points; service lines straight between stations, as the GIS tab's stop spacing does.
+ * Inputs: the saved street lines and railway. Output: the pairs, in line order.
  */
-export function spacingFindings(
+export function stopPairs(
   streetLines: StreetLinesDoc | null | undefined,
   railway: Network | null | undefined,
-  values: Readonly<Record<string, number>> | null | undefined,
-): SpacingFinding[] {
-  const out: SpacingFinding[] = [];
+): StopPair[] {
+  const out: StopPair[] = [];
   for (const [i, l] of (streetLines?.lines ?? []).entries()) {
-    const range = spacingRange(l.profile.mode, values);
-    if (!range) continue;
     const v = l.view;
     const points = new Map(v.points.map((p) => [p.id, p]));
     const name = l.name || `${i + 1}`;
@@ -112,8 +120,13 @@ export function spacingFindings(
           const key = [Math.min(a.id, to.id), Math.max(a.id, to.id)].join(":");
           if (!seen.has(key)) {
             seen.add(key);
-            const f = finding(name, a.name || `${a.seq + 1}`, to.name || `${to.seq + 1}`, along, range);
-            if (f) out.push(f);
+            out.push({
+              line: name,
+              mode: l.profile.mode,
+              from: a.name || `${a.seq + 1}`,
+              to: to.name || `${to.seq + 1}`,
+              distanceM: along,
+            });
           }
         }
         last = to.id;
@@ -128,18 +141,32 @@ export function spacingFindings(
       for (let k = 1; k < st.length; k++) {
         const a = st[k - 1]!;
         const b = st[k]!;
-        const range = spacingRange(a.mode ?? railway.mode, values);
-        if (!range) continue;
-        const f = finding(
-          l.name || l.id,
-          a.name || `${a.id}`,
-          b.name || `${b.id}`,
-          Math.hypot(b.x - a.x, b.y - a.y),
-          range,
-        );
-        if (f) out.push(f);
+        out.push({
+          line: l.name || l.id,
+          mode: a.mode ?? railway.mode,
+          from: a.name || `${a.id}`,
+          to: b.name || `${b.id}`,
+          distanceM: Math.hypot(b.x - a.x, b.y - a.y),
+        });
       }
     }
   }
   return out;
+}
+
+/**
+ * Purpose: the stop pairs of the project's street lines and railway service lines that are closer or further apart
+ * than their mode's range (`stopPairs`). Inputs: the saved street lines and railway, the project's preference
+ * values. Output: the findings, in line order.
+ */
+export function spacingFindings(
+  streetLines: StreetLinesDoc | null | undefined,
+  railway: Network | null | undefined,
+  values: Readonly<Record<string, number>> | null | undefined,
+): SpacingFinding[] {
+  return stopPairs(streetLines, railway).flatMap((p) => {
+    const range = spacingRange(p.mode, values);
+    const f = range && finding(p.line, p.from, p.to, p.distanceM, range);
+    return f ? [f] : [];
+  });
 }

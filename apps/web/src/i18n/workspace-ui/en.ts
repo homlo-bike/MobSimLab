@@ -11,6 +11,9 @@ export const workspaceUiEn = {
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",
+  "checks.customGroup": "Your own rules",
+  "checks.customMin": "{rule}: {what} is {value}, less than the minimum of {limit}.",
+  "checks.customMax": "{rule}: {what} is {value}, more than the maximum of {limit}.",
   "checkRule.brt_corridor": "BRT corridor layout",
   "checks.brtSide":
     "{line}: the busway runs along the kerbs, where turning and parking traffic and deliveries get in the way. The BRT Standard scores a busway in the middle of the road highest.",

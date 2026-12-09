@@ -1,7 +1,7 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
+import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
 import { waitPoll } from "../src/agents/extras.tools";
 import type { AppConfig } from "../src/config/env";
 import { createApp, testConfig } from "./support/app";
@@ -74,6 +74,11 @@ describe("agent connection settings", () => {
       ...body,
     });
   const AM = { from_s: 7 * 3600, to_s: 9 * 3600 };
+  const saved = async (pid: string, kind: string) =>
+    (await as("alice").get(`/api/projects/${pid}/drawings?kind=${kind}`)).body.drawings[kind] as
+      { version: number; doc: Record<string, unknown> } | undefined;
+  const agentEdit = (token: string, pid: string, kind: string, base: number | null, doc: object) =>
+    tool(token, "edit_project_data", { project_id: pid, kind, base_version: base, doc });
 
   beforeAll(async () => {
     db = await startDatabase();
@@ -278,5 +283,145 @@ describe("agent connection settings", () => {
     });
     expect(unknown.error).toBe(true);
     expect(unknown.text).toContain("no such run");
+  });
+
+  it("keeps what an agent changed and undoes a whole session in one go", async () => {
+    const pid = await project("Undo");
+    const put = (kind: string, doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/${kind}`, { doc, baseVersion });
+    expect((await put("preferences", { values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 40 } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "benefits", null, { formulas: { riders: "1" } })).error).toBe(
+      false,
+    );
+
+    const h = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
+    expect(h.status).toBe(200);
+    expect(h.body.sessions).toHaveLength(1);
+    const session = h.body.sessions[0];
+    expect(session).toMatchObject({
+      projectId: pid,
+      projectName: "Undo",
+      tools: ["edit_project_data"],
+      undone: false,
+    });
+    expect(session.parts).toEqual(
+      expect.arrayContaining([
+        { kind: "preferences", saves: 2 },
+        { kind: "benefits", saves: 1 },
+      ]),
+    );
+
+    // Someone saved preferences since: nothing is undone until the person says to undo anyway.
+    expect((await put("preferences", { values: { "mode.dwell_s": 45 } }, 3)).status).toBe(200);
+    const undo = (force?: boolean) =>
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, force ? { force } : {});
+    const held = await undo();
+    expect(held.status).toBe(200);
+    expect(held.body.undone).toEqual([]);
+    expect(held.body.conflicts).toEqual([expect.objectContaining({ kind: "preferences", version: 4 })]);
+    expect(await saved(pid, "benefits")).toBeDefined();
+
+    const done = await undo(true);
+    expect(done.body.undone.sort()).toEqual(["benefits", "preferences"]);
+    const prefs = await saved(pid, "preferences");
+    expect(prefs?.doc).toEqual({ values: { "mode.dwell_s": 20 } });
+    expect(prefs?.version).toBe(5);
+    // A part the agent saved for the first time is taken away again.
+    expect(await saved(pid, "benefits")).toBeUndefined();
+    const after = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
+    expect(after.body.sessions[0].undone).toBe(true);
+    expect((await undo()).body.undone).toEqual([]);
+    expect(
+      (await as("alice").post("/api/agents/changes/00000000-0000-4000-8000-000000000000/undo", {})).status,
+    ).toBe(404);
+    const sql = await db.superuser();
+    const audit = await sql.query(
+      "SELECT after FROM audit.record WHERE action = 'agent.session_undone' AND project_id = $1",
+      [pid],
+    );
+    await sql.end();
+    expect(audit.rows[0].after).toMatchObject({ session: session.sessionId, forced: true });
+  });
+
+  it("saves an agent's changes as a proposal the person accepts or rejects", async () => {
+    const pid = await project("Proposals");
+    const put = (doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/preferences`, { doc, baseVersion });
+    expect((await put({ values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+
+    const first = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } });
+    expect(first.error).toBe(false);
+    expect(first.json.version).toBe(2);
+    expect(first.json.note).toContain("proposal");
+    // The agent reads its proposal; everyone else still sees the saved part.
+    const read = await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" });
+    expect(read.json).toMatchObject({ version: 2, value: { values: { "mode.dwell_s": 30 } } });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 1,
+      doc: { values: { "mode.dwell_s": 20 } },
+    });
+    expect(
+      (await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 35 } })).json.version,
+    ).toBe(3);
+    const stale = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 1 } });
+    expect(stale.error).toBe(true);
+    // Changes that cannot be proposed are refused, with why.
+    const details = await tool(a.token, "change_project", { project_id: pid, name: "Renamed" });
+    expect(details.error).toBe(true);
+    expect(details.text).toBe(NOT_PROPOSABLE);
+    expect(
+      (await tool(a.token, "list_projects")).json.projects.find((p: { id: string }) => p.id === pid)
+        .agent_access,
+    ).toBe("propose");
+
+    const list = await as("alice").get("/api/agents/proposals");
+    expect(list.body.proposals).toHaveLength(1);
+    const p = list.body.proposals[0];
+    expect(p).toMatchObject({ projectId: pid, projectName: "Proposals", connectionId: a.id });
+    expect(p.parts).toEqual([
+      expect.objectContaining({
+        kind: "preferences",
+        conflict: false,
+        tools: ["edit_project_data"],
+        changes: [{ path: "values › mode.dwell_s", op: "changed", before: "20", after: "35" }],
+      }),
+    ]);
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["preferences"], conflicts: [] });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 2,
+      doc: { values: { "mode.dwell_s": 35 } },
+    });
+    expect((await as("alice").get("/api/agents/proposals")).body.proposals).toEqual([]);
+
+    // A new proposal; the person saves meanwhile, so accepting asks first; rejecting saves nothing.
+    expect((await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 50 } })).error).toBe(
+      false,
+    );
+    expect((await put({ values: { "mode.dwell_s": 25 } }, 2)).status).toBe(200);
+    const second = (await as("alice").get("/api/agents/proposals")).body.proposals[0];
+    expect(second.parts[0].conflict).toBe(true);
+    const asks = await as("alice").post(`/api/agents/proposals/${second.id}/accept`, {});
+    expect(asks.body.saved).toEqual([]);
+    expect(asks.body.conflicts[0]).toMatchObject({ kind: "preferences", version: 3 });
+    expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(200);
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 3,
+      doc: { values: { "mode.dwell_s": 25 } },
+    });
+    // With the proposal gone the agent reads the saved part again.
+    expect(
+      (await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" })).json.version,
+    ).toBe(3);
+    expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
   });
 });
