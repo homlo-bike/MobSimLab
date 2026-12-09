@@ -388,6 +388,9 @@ export const ja: Messages = {
   "prefs.checkRecommendation": "推奨",
   "prefs.rulesNoRailMode":
     "このプロジェクトは鉄道モードを使用していないため、設定する鉄道の設計値はありません。",
+  "prefs.spacingMin": "最短",
+  "prefs.spacingMax": "最長",
+  "prefs.spacingLibrary": "前提ライブラリ: {low}–{high} m",
   "prefs.rulesLibrary": "前提値ライブラリ：{value} {unit}",
   "prefs.rulesLibraryRange": "前提値ライブラリ：{value} {unit}（範囲 {low}–{high}）",
   "prefs.demandTitle": "需要モデル",

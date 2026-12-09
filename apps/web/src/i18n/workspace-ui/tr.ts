@@ -9,6 +9,11 @@ export const workspaceUiTr = {
     "Henüz denetlenecek bir şey yok. Bir hat, demiryolu ya da depo çizin, denetimleri burada görünür.",
   "checks.lastOpened": "son açıldığındaki haliyle",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
+  "checkRule.stop_spacing": "Durak aralığı",
+  "checks.spacingShort":
+    "{line}: {from} ve {to} durakları arasında {distance} var; bu, en kısa aralık olan {limit} değerinden daha yakın.",
+  "checks.spacingLong":
+    "{line}: {from} ve {to} durakları arasında {distance} var; bu, en uzun aralık olan {limit} değerinden daha uzak.",
   "checkRule.curve_radius": "Kurp yarıçapı",
   "checkRule.gradient": "En büyük eğim",
   "checkRule.platform_length": "En uzun tren için peron uzunluğu",

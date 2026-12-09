@@ -392,6 +392,9 @@ export const sw: Messages = {
   "prefs.checkRecommendation": "Pendekezo",
   "prefs.rulesNoRailMode":
     "Mradi hautumii njia yoyote ya reli, kwa hiyo hakuna thamani za usanifu wa reli za kuweka.",
+  "prefs.spacingMin": "Fupi zaidi",
+  "prefs.spacingMax": "Ndefu zaidi",
+  "prefs.spacingLibrary": "Maktaba ya dhana: {low}–{high} m",
   "prefs.rulesLibrary": "Maktaba ya dhana: {value} {unit}",
   "prefs.rulesLibraryRange": "Maktaba ya dhana: {value} {unit} (kiwango {low}–{high})",
   "prefs.demandTitle": "Muundo wa mahitaji",

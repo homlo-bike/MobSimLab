@@ -394,6 +394,9 @@ export const uk: Messages = {
   "prefs.checkRecommendation": "Рекомендація",
   "prefs.rulesNoRailMode":
     "Проєкт не використовує жодного рейкового виду транспорту, тож рейкових проєктних значень для налаштування немає.",
+  "prefs.spacingMin": "Найменша",
+  "prefs.spacingMax": "Найбільша",
+  "prefs.spacingLibrary": "Бібліотека припущень: {low}–{high} м",
   "prefs.rulesLibrary": "Бібліотека припущень: {value} {unit}",
   "prefs.rulesLibraryRange": "Бібліотека припущень: {value} {unit} (діапазон {low}–{high})",
   "prefs.demandTitle": "Модель попиту",

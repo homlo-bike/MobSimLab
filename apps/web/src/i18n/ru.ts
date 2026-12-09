@@ -394,6 +394,9 @@ export const ru: Messages = {
   "prefs.checkRecommendation": "Рекомендация",
   "prefs.rulesNoRailMode":
     "В проекте нет рельсового вида транспорта, поэтому рельсовые проектные значения задавать не нужно.",
+  "prefs.spacingMin": "Наименьшее",
+  "prefs.spacingMax": "Наибольшее",
+  "prefs.spacingLibrary": "Библиотека допущений: {low}–{high} м",
   "prefs.rulesLibrary": "Библиотека допущений: {value} {unit}",
   "prefs.rulesLibraryRange": "Библиотека допущений: {value} {unit} (диапазон {low}–{high})",
   "prefs.demandTitle": "Модель спроса",

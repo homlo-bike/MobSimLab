@@ -9,6 +9,11 @@ export const workspaceUiId = {
     "Belum ada yang perlu diperiksa. Gambar jalur, rel, atau depo dan pemeriksaannya akan muncul di sini.",
   "checks.lastOpened": "seperti saat terakhir dibuka",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
+  "checkRule.stop_spacing": "Jarak antarhalte",
+  "checks.spacingShort":
+    "{line}: halte {from} dan {to} berjarak {distance}, lebih dekat dari jarak terpendek {limit}.",
+  "checks.spacingLong":
+    "{line}: halte {from} dan {to} berjarak {distance}, lebih jauh dari jarak terpanjang {limit}.",
   "checkRule.curve_radius": "Jari-jari lengkung",
   "checkRule.gradient": "Kelandaian maksimum",
   "checkRule.platform_length": "Panjang peron untuk kereta terpanjang",

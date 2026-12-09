@@ -393,6 +393,9 @@ export const es: Messages = {
   "prefs.checkRecommendation": "Recomendación",
   "prefs.rulesNoRailMode":
     "El proyecto no usa ningún modo ferroviario, así que no hay valores de diseño ferroviario que fijar.",
+  "prefs.spacingMin": "Mínima",
+  "prefs.spacingMax": "Máxima",
+  "prefs.spacingLibrary": "Biblioteca de supuestos: {low}–{high} m",
   "prefs.rulesLibrary": "Biblioteca de supuestos: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteca de supuestos: {value} {unit} (intervalo {low}–{high})",
   "prefs.demandTitle": "Modelo de demanda",
