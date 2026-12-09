@@ -17,6 +17,7 @@ import {
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { designChecks as checkDesign, type DesignChecksAsk, type DesignChecksDone } from "./designChecks";
+import { schematicChange, type SchematicAsk, type SchematicDone } from "./schematicEdit";
 import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
 import { preferencesChange, type PreferencesAsk, type PreferencesDone } from "./preferencesEdit";
 import { corridorChange, type CorridorAsk, type CorridorDone } from "./corridorEdit";
@@ -2443,6 +2444,31 @@ export async function designChecks(
       }),
     ),
   );
+}
+
+/**
+ * Purpose: the Schematic tab for an agent (`schematicEdit.ts`): the diagram's stations where the layout puts them,
+ * and the planner's edits read or changed. Output: the schematic to save (null for a read) and the diagram now.
+ * Throws with a message for the agent.
+ */
+export async function schematicEdit(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: SchematicAsk,
+): Promise<SchematicDone> {
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const plugin = Object.values(pluginLinesOn(docs))
+      .map((x) => x.line)
+      .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+    const net = schematicNetwork(
+      (docs.railway ?? null) as Network | null,
+      (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+      plugin,
+      prefs?.values,
+    );
+    return schematicChange(net, (docs.schematic ?? null) as SchematicDoc | null, ask);
+  });
 }
 
 /**

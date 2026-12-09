@@ -128,6 +128,10 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         corridors: [{ ask }],
       };
     }),
+    schematicEdit: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 9) throw new ConflictException("someone else saved this drawing");
+      return { version: ask.action === "read" ? 9 : 10, stations: [], ask };
+    }),
     designChecks: vi.fn(async (_a: unknown, _id: string, ask: unknown) => ({
       rules: [],
       findings: [{ ask }],
@@ -906,5 +910,85 @@ describe("design checks tool", () => {
     const r = await ro.call("check_design_rules", { project_id: PROJECT, line: "Ring", swept: true });
     expect(r.json).toMatchObject({ findings: [{ ask: { line: "Ring", swept: true } }] });
     expect(ro.projectRuns.designChecks).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("story tools", () => {
+  it("adds, changes, moves and removes chapters from the version read", async () => {
+    const { call, projects } = await connect(["project:write", "project:read"]);
+    expect((await call("read_story", { project_id: PROJECT })).json).toEqual({ version: null, chapters: [] });
+    const view = { center: [7, 50], zoom: 14 };
+    const one = await call("set_story_chapter", {
+      project_id: PROJECT,
+      base_version: null,
+      title: "Today",
+      text: "The bus is slow.",
+      view,
+      layers: { visible: { tracks: false } },
+    });
+    expect(one.json).toMatchObject({ saved: true, kind: "story", version: 1 });
+    const two = await call("set_story_chapter", {
+      project_id: PROJECT,
+      base_version: 1,
+      title: "The tram",
+      view,
+    });
+    expect(two.json.chapters.map((c: Loose) => c.title)).toEqual(["Today", "The tram"]);
+    const moved = await call("set_story_chapter", {
+      project_id: PROJECT,
+      base_version: 2,
+      chapter: "the tram",
+      text: "It is fast.",
+      position: 1,
+    });
+    expect(moved.json.chapters.map((c: Loose) => c.title)).toEqual(["The tram", "Today"]);
+    const read = await call("read_story", { project_id: PROJECT });
+    expect(read.json.chapters[0]).toMatchObject({
+      title: "The tram",
+      text: "It is fast.",
+      view: { center: [7, 50], zoom: 14, bearing: 0, pitch: 0 },
+      layers: { visible: { tracks: false } },
+    });
+    expect((projects.saveDrawing.mock.calls[0] as unknown as [Loose])[0]).toMatchObject({
+      agent: { tool: "set_story_chapter" },
+    });
+    const gone = await call("remove_story_chapter", {
+      project_id: PROJECT,
+      base_version: 3,
+      chapter: "Today",
+    });
+    expect(gone.json.chapters).toHaveLength(1);
+    const stale = await call("remove_story_chapter", {
+      project_id: PROJECT,
+      base_version: 3,
+      chapter: "The tram",
+    });
+    expect(stale.text).toContain("nothing was saved");
+    const missing = await call("set_story_chapter", {
+      project_id: PROJECT,
+      base_version: 4,
+      title: "No view",
+    });
+    expect(missing.text).toContain("needs title and view");
+  });
+});
+
+describe("schematic tools", () => {
+  it("reads the diagram and changes it with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_schematic", { project_id: PROJECT, search: "Ring" });
+    expect(r.json).toMatchObject({ version: 9, ask: { action: "read", search: "Ring" } });
+    const s = await call("change_schematic", {
+      project_id: PROJECT,
+      base_version: 9,
+      move: { Middle: [100, 200] },
+      labels: { West: 2 },
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "schematic", version: 10 });
+    const [actor, , ask] = projectRuns.schematicEdit.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "change_schematic" } });
+    expect(ask).toEqual({ action: "set", move: { Middle: [100, 200] }, labels: { West: 2 } });
+    const stale = await call("change_schematic", { project_id: PROJECT, base_version: 8, reset: true });
+    expect(stale.text).toContain("nothing was saved");
   });
 });

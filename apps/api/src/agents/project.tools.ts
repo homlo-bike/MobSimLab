@@ -16,6 +16,8 @@ import { registerDepotTools } from "./depot.tools";
 import { registerGisTools } from "./gis.tools";
 import { registerPrefsTools } from "./prefs.tools";
 import { registerChecksTools } from "./checks.tools";
+import { registerStoryTools } from "./story.tools";
+import { registerSchematicTools } from "./schematic.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -442,7 +444,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   if (runs) registerDepotTools(h, { projectRuns: runs });
   if (runs) registerPrefsTools(h, { projectRuns: runs });
   if (runs) registerChecksTools(h, { projectRuns: runs });
+  if (runs) registerSchematicTools(h, { projectRuns: runs });
   registerGisTools(h, { projects: d.projects, ...(runs ? { projectRuns: runs } : {}) });
+  registerStoryTools(h, { projects: d.projects });
   if (runs) {
     const lonlat = z
       .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
