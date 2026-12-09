@@ -5,6 +5,7 @@ import { editorsPt } from "./editors/pt";
 import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
 import { livePt } from "./live/pt";
+import { agentExtrasPt } from "./agent-extras/pt";
 import { depotsPt } from "./depots/pt";
 import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
@@ -618,6 +619,7 @@ export const pt: Messages = {
   ...timetablesPt,
   ...commentsPt,
   ...livePt,
+  ...agentExtrasPt,
   ...mslabPt,
   ...areaPt,
   ...workspaceUiPt,

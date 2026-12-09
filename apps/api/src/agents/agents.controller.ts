@@ -19,10 +19,22 @@ import { AnalysisService } from "./analysis.service";
 import { withValues } from "./values";
 import { NetworkError } from "./network.service";
 import { type Scope, SCOPE_IDS, SCOPES } from "./oauth";
-import { OAuthService } from "./oauth.service";
+import { MAX_PROJECT_SETTINGS, OAuthService } from "./oauth.service";
+import { PROJECT_ACCESS, type ProjectAccess } from "./agent-call";
 import { summarise, validate } from "./scenario";
 import { ScenarioError, ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
+
+const access = z.enum(PROJECT_ACCESS as [ProjectAccess, ...ProjectAccess[]]);
+const settingsBody = z.strictObject({
+  defaultAccess: access,
+  projects: z
+    .array(z.strictObject({ projectId: z.uuid(), access }))
+    .max(MAX_PROJECT_SETTINGS)
+    .refine((v) => new Set(v.map((x) => x.projectId)).size === v.length, "each project once"),
+  runsPerDay: z.number().int().min(0).max(10_000).nullable(),
+  computeMinutesPerDay: z.number().int().min(0).max(100_000).nullable(),
+});
 
 const patBody = z.object({
   name: z.string().trim().min(1).max(100),
@@ -87,6 +99,35 @@ export class AgentsController {
     )
       throw new NotFoundException();
     return { ok: true };
+  }
+
+  /**
+   * Purpose: what one of the user's connections may do (ADR-0035, agent extras): which projects it may use and how, its
+   * daily run limits, and what it ran in the last 24 hours.
+   */
+  @Get("connections/:id/settings")
+  @Requires("agents.connect")
+  async connectionSettings(@Param("id") id: string, @Req() req: MslRequest) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new NotFoundException();
+    const s = await this.oauth.connectionSettings(req.session!.actor.userId, id);
+    if (!s) throw new NotFoundException();
+    return s;
+  }
+
+  /**
+   * Purpose: set what one of the user's connections may do. Body `{ defaultAccess, projects: [{ projectId,
+   * access }], runsPerDay, computeMinutesPerDay }`; access is write, read or none, a limit null for none.
+   */
+  @Put("connections/:id/settings")
+  @Requires("agents.connect")
+  async setConnectionSettings(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new NotFoundException();
+    const b = settingsBody.safeParse(body);
+    if (!b.success)
+      throw new HttpException(b.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "), 400);
+    const s = await this.oauth.setConnectionSettings(this.meta(req), id, b.data);
+    if (!s) throw new NotFoundException();
+    return s;
   }
 
   /** Purpose: create a personal access token. Body `{ name, scopes, expiresInDays }`. The token is shown once. */

@@ -5,6 +5,7 @@ import { editorsRu } from "./editors/ru";
 import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
 import { liveRu } from "./live/ru";
+import { agentExtrasRu } from "./agent-extras/ru";
 import { depotsRu } from "./depots/ru";
 import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
@@ -618,6 +619,7 @@ export const ru: Messages = {
   ...timetablesRu,
   ...commentsRu,
   ...liveRu,
+  ...agentExtrasRu,
   ...mslabRu,
   ...areaRu,
   ...workspaceUiRu,

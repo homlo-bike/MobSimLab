@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { grantMadeProject } from "../agents/agent-call";
 import { promisify } from "node:util";
 import { gunzip as gunzipCb, gzip as gzipCb } from "node:zlib";
 import { readFileSync } from "node:fs";
@@ -935,6 +936,7 @@ export class MslabService {
               .insertInto("project.member")
               .values({ project_id: p.id, user_id: actor.userId, role: "owner", added_by: actor.userId })
               .execute();
+            await grantMadeProject(tx, p.id);
             for (const d of drawings)
               await tx
                 .insertInto("project.drawing")
