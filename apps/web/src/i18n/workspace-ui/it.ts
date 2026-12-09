@@ -9,6 +9,11 @@ export const workspaceUiIt = {
     "Ancora niente da controllare. Disegna una linea, una ferrovia o un deposito e i suoi controlli appariranno qui.",
   "checks.lastOpened": "come all’ultima apertura",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
+  "checkRule.stop_spacing": "Distanza tra le fermate",
+  "checks.spacingShort":
+    "{line}: le fermate {from} e {to} distano {distance}, meno della distanza minima di {limit}.",
+  "checks.spacingLong":
+    "{line}: le fermate {from} e {to} distano {distance}, più della distanza massima di {limit}.",
   "checkRule.curve_radius": "Raggio di curva",
   "checkRule.gradient": "Pendenza massima",
   "checkRule.platform_length": "Lunghezza della banchina per il treno più lungo",

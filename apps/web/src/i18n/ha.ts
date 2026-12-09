@@ -393,6 +393,9 @@ export const ha: Messages = {
   "prefs.checkRecommendation": "Shawara",
   "prefs.rulesNoRailMode":
     "Aikin ba ya amfani da kowace hanyar layin dogo, don haka babu ƙimomin ƙirar layin dogo da za a saita.",
+  "prefs.spacingMin": "Mafi gajarta",
+  "prefs.spacingMax": "Mafi tsawo",
+  "prefs.spacingLibrary": "Ɗakin zato: {low}–{high} m",
   "prefs.rulesLibrary": "Ɗakin zato: {value} {unit}",
   "prefs.rulesLibraryRange": "Ɗakin zato: {value} {unit} (iyaka {low}–{high})",
   "prefs.demandTitle": "Tsarin buƙatar tafiya",

@@ -395,6 +395,9 @@ export const uz: Messages = {
   "prefs.checkRecommendation": "Tavsiya",
   "prefs.rulesNoRailMode":
     "Loyiha hech qanday temir yo‘l turidan foydalanmaydi, shuning uchun belgilanadigan temir yo‘l loyiha qiymatlari yo‘q.",
+  "prefs.spacingMin": "Eng qisqa",
+  "prefs.spacingMax": "Eng uzun",
+  "prefs.spacingLibrary": "Farazlar kutubxonasi: {low}–{high} m",
   "prefs.rulesLibrary": "Farazlar kutubxonasi: {value} {unit}",
   "prefs.rulesLibraryRange": "Farazlar kutubxonasi: {value} {unit} (oraliq {low}–{high})",
   "prefs.demandTitle": "Talab modeli",

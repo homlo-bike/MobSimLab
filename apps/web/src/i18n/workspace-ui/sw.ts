@@ -8,6 +8,11 @@ export const workspaceUiSw = {
   "checks.none": "Bado hakuna cha kukagua. Chora laini, reli au bohari na ukaguzi wake utaonekana hapa.",
   "checks.lastOpened": "kama ilivyokuwa ilipofunguliwa mwisho",
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
+  "checkRule.stop_spacing": "Umbali kati ya vituo",
+  "checks.spacingShort":
+    "{line}: vituo {from} na {to} viko umbali wa {distance}, karibu kuliko umbali mfupi zaidi wa {limit}.",
+  "checks.spacingLong":
+    "{line}: vituo {from} na {to} viko umbali wa {distance}, mbali kuliko umbali mrefu zaidi wa {limit}.",
   "checkRule.curve_radius": "Kipenyo cha kona",
   "checkRule.gradient": "Mteremko mkubwa zaidi",
   "checkRule.platform_length": "Urefu wa jukwaa kwa treni ndefu zaidi",

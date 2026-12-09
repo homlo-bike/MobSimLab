@@ -9,6 +9,11 @@ export const workspaceUiFr = {
     "Rien à vérifier pour l’instant. Dessinez une ligne, une voie ferrée ou un dépôt et ses vérifications apparaîtront ici.",
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
+  "checkRule.stop_spacing": "Interdistance des arrêts",
+  "checks.spacingShort":
+    "{line} : les arrêts {from} et {to} sont à {distance}, plus proches que l'interdistance minimale de {limit}.",
+  "checks.spacingLong":
+    "{line} : les arrêts {from} et {to} sont à {distance}, plus éloignés que l'interdistance maximale de {limit}.",
   "checkRule.curve_radius": "Rayon de courbe",
   "checkRule.gradient": "Déclivité maximale",
   "checkRule.platform_length": "Longueur de quai pour le train le plus long",

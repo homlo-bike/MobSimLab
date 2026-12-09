@@ -390,6 +390,9 @@ export const yo: Messages = {
   "prefs.checkRecommendation": "Ìmọ̀ràn",
   "prefs.rulesNoRailMode":
     "Iṣẹ́ àkànṣe náà kò lo ọ̀nà ọkọ̀ ojú irin kankan, nítorí náà kò sí iye àwòṣe ọkọ̀ ojú irin láti ṣètò.",
+  "prefs.spacingMin": "Tó kúrú jù",
+  "prefs.spacingMax": "Tó gùn jù",
+  "prefs.spacingLibrary": "Ibi ìkówèésí àròsọ: {low}–{high} m",
   "prefs.rulesLibrary": "Ilé ìkàwé àròsọ: {value} {unit}",
   "prefs.rulesLibraryRange": "Ilé ìkàwé àròsọ: {value} {unit} (ìwọ̀n {low}–{high})",
   "prefs.demandTitle": "Àwòṣe ìbéèrè ìrìn-àjò",

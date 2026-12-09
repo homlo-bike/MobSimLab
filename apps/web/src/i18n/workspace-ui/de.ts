@@ -9,6 +9,11 @@ export const workspaceUiDe = {
     "Noch nichts zu prüfen. Zeichnen Sie eine Linie, eine Bahnstrecke oder ein Depot, dann erscheinen die Prüfungen hier.",
   "checks.lastOpened": "Stand beim letzten Öffnen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
+  "checkRule.stop_spacing": "Haltestellenabstand",
+  "checks.spacingShort":
+    "{line}: Die Haltestellen {from} und {to} liegen {distance} auseinander, näher als der kürzeste Abstand von {limit}.",
+  "checks.spacingLong":
+    "{line}: Die Haltestellen {from} und {to} liegen {distance} auseinander, weiter als der längste Abstand von {limit}.",
   "checkRule.curve_radius": "Bogenhalbmesser",
   "checkRule.gradient": "Größte Längsneigung",
   "checkRule.platform_length": "Bahnsteiglänge für den längsten Zug",
