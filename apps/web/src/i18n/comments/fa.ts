@@ -78,6 +78,8 @@ export const commentsFa = {
   "comments.kind.street": "خیابان",
   "comments.group.map-pin": "سنجاق‌های نقشه",
   "comments.group.street": "خیابان‌ها",
+  "comments.kind.junction": "تقاطع",
+  "comments.group.junction": "تقاطع‌ها",
   "comments.pin.new": "سنجاق نظر تازه",
   "comments.pin.close": "بستن",
   "comments.pin.add": "افزودن سنجاق نظر",

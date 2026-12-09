@@ -5,7 +5,7 @@ import type { CommentsApi, ProjectComment } from "../src/features/comments/api";
 import { CommentsProvider } from "../src/features/comments/Comments";
 import { CommentsPanel } from "../src/features/comments/CommentsPanel";
 import { focusCommentObject, pendingCommentFocus } from "../src/features/comments/focus";
-import { MapComments, pinName, placedObjects } from "../src/features/comments/MapComments";
+import { junctionCommentId, MapComments, pinName, placedObjects } from "../src/features/comments/MapComments";
 import { isOn, ownerOf } from "../src/map/layerStack";
 import { projectElements } from "../src/workspace/PinnedLayers";
 
@@ -133,6 +133,14 @@ describe("comments placed on the map", () => {
     ]);
     expect(pinName("Line one\nline two")).toBe("Line one");
     expect(pinName("x".repeat(60))).toHaveLength(48);
+  });
+
+  it("keeps a junction's comments by its OSM nodes, smallest first, as many as fit in an id", () => {
+    expect(junctionCommentId([305, 12, 9001])).toBe("12,305,9001");
+    const many = Array.from({ length: 20 }, (_, i) => 1_000_000_000 + i);
+    const id = junctionCommentId(many);
+    expect(id.length).toBeLessThanOrEqual(100);
+    expect(id.startsWith("1000000000,1000000001")).toBe(true);
   });
 
   it("draws the markers on the map and takes them away when switched off", async () => {

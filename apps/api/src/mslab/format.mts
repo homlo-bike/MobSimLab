@@ -13,7 +13,7 @@
  *   runs/<id>/replay.json.gz   a road run's replay (gzipped JSON), when it has one
  *   runs/<id>/files/<name>     (1.5) a file the run saved next to its result: a demand run's OD matrices (od.omx)
  *   collab/comments.json       (1.5) the comments on the project's objects and their replies, names kept as text;
- *                              (1.7) map pins and comments on streets, with their points
+ *                              (1.7) map pins and comments on streets and junctions, with their points
  *   history/values.json        (1.5) the history of changed values: who, when, from what to what, and why
  *   map/area.json              (1.1, optional) the project area and the tiles the map data covers
  *   map/<kind>/<x>-<y>.<ext>   (1.1, optional) one zoom-14 OpenStreetMap tile as the street network API serves it
@@ -255,11 +255,11 @@ export interface CommentsFile {
     /** The agent session that wrote it for `author`, by its client's name (format 1.7); absent when a person did. */
     agent?: string | null;
     /**
-     * Where a map pin or street thread is, WGS84 longitude and latitude (format 1.7); only on the
+     * Where a map pin, street or junction thread is, WGS84 longitude and latitude (format 1.7); only on the
      * first comment of such a thread.
      */
     at?: [number, number];
-    /** The name a street thread is listed by (format 1.7). */
+    /** The name a street or junction thread is listed by (format 1.7). */
     label?: string;
   }[];
 }
@@ -638,7 +638,7 @@ export const COMMENTS_SCHEMA = {
           // Format 1.7: written only when a thread is dismissed or archived, or an agent wrote the comment.
           status: { type: "string", enum: ["open", "resolved", "dismissed", "archived"] },
           agent: nameOrNull,
-          // Format 1.7: a map pin or street thread's point and the name it is listed by.
+          // Format 1.7: a map pin, street or junction thread's point and the name it is listed by.
           at: {
             type: "array",
             prefixItems: [

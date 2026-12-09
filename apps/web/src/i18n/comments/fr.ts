@@ -79,6 +79,8 @@ export const commentsFr = {
   "comments.kind.street": "Rue",
   "comments.group.map-pin": "Épingles sur la carte",
   "comments.group.street": "Rues",
+  "comments.kind.junction": "Carrefour",
+  "comments.group.junction": "Carrefours",
   "comments.pin.new": "Nouvelle épingle de commentaire",
   "comments.pin.close": "Fermer",
   "comments.pin.add": "Ajouter une épingle de commentaire",

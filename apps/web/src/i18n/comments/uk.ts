@@ -78,6 +78,8 @@ export const commentsUk = {
   "comments.kind.street": "Вулиця",
   "comments.group.map-pin": "Мітки на мапі",
   "comments.group.street": "Вулиці",
+  "comments.kind.junction": "Перехрестя",
+  "comments.group.junction": "Перехрестя",
   "comments.pin.new": "Нова мітка з коментарем",
   "comments.pin.close": "Закрити",
   "comments.pin.add": "Додати мітку з коментарем",

@@ -78,6 +78,8 @@ export const commentsKo = {
   "comments.kind.street": "도로",
   "comments.group.map-pin": "지도 핀",
   "comments.group.street": "도로",
+  "comments.kind.junction": "교차로",
+  "comments.group.junction": "교차로",
   "comments.pin.new": "새 댓글 핀",
   "comments.pin.close": "닫기",
   "comments.pin.add": "댓글 핀 추가",

@@ -78,6 +78,8 @@ export const commentsRu = {
   "comments.kind.street": "Улица",
   "comments.group.map-pin": "Метки на карте",
   "comments.group.street": "Улицы",
+  "comments.kind.junction": "Перекрёсток",
+  "comments.group.junction": "Перекрёстки",
   "comments.pin.new": "Новая метка с комментарием",
   "comments.pin.close": "Закрыть",
   "comments.pin.add": "Добавить метку с комментарием",

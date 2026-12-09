@@ -1,19 +1,29 @@
 import { get, send } from "../../session/api";
 
 /**
- * Objects a comment can be on (apps/api/src/comments/comments.service.ts). The last two are placed on the map: a
- * map pin and an OpenStreetMap street (id: the way id); their threads keep the point they are at.
+ * Objects a comment can be on (apps/api/src/comments/comments.service.ts). The last three are placed on the map:
+ * a map pin, an OpenStreetMap street (id: the way id) and a junction (id: its OSM node ids, smallest first, joined
+ * by commas); their threads keep the point they are at.
  */
 export type CommentObjectType =
-  "station" | "track" | "switch" | "signal" | "street-line" | "service-line" | "depot" | "map-pin" | "street";
+  | "station"
+  | "track"
+  | "switch"
+  | "signal"
+  | "street-line"
+  | "service-line"
+  | "depot"
+  | "map-pin"
+  | "street"
+  | "junction";
 
 /** Objects placed on the map: a new thread on one sends the point it is at. */
-export const PLACED_TYPES: readonly CommentObjectType[] = ["map-pin", "street"];
+export const PLACED_TYPES: readonly CommentObjectType[] = ["map-pin", "street", "junction"];
 
 /** A point, WGS84 longitude and latitude. */
 export type CommentPoint = [number, number];
 
-/** Where a new thread on a map pin or street is, and the name it is listed by. */
+/** Where a new thread on a map pin, street or junction is, and the name it is listed by. */
 export interface CommentPlace {
   at: CommentPoint;
   label?: string;
@@ -59,9 +69,9 @@ export interface ProjectComment {
   mentions?: CommentMentions;
   /** It @-mentions the reader. */
   toReader?: boolean;
-  /** Where a map pin or street thread is; null or absent otherwise and on replies. */
+  /** Where a map pin, street or junction thread is; null or absent otherwise and on replies. */
   at?: CommentPoint | null;
-  /** The name a street thread is listed by. */
+  /** The name a street or junction thread is listed by. */
   label?: string | null;
   /** Opened from a .mslab file: who wrote and resolved it are the names the file kept. Absent from older APIs. */
   fromFile?: boolean;
@@ -82,7 +92,7 @@ export function projectComments(projectId: string, csrf: string) {
       body: string;
       parentId?: string;
       mentions?: CommentMentions;
-      /** A new map pin or street thread: where it is (a pin's id is made by the server). */
+      /** A new map pin, street or junction thread: where it is (a pin's id is made by the server). */
       at?: CommentPoint;
       label?: string;
     }) => send<{ comment: ProjectComment }>("POST", base, csrf, body).then((r) => r.comment),

@@ -78,6 +78,8 @@ export const commentsUr = {
   "comments.kind.street": "سڑک",
   "comments.group.map-pin": "نقشے کے پن",
   "comments.group.street": "سڑکیں",
+  "comments.kind.junction": "چوراہا",
+  "comments.group.junction": "چوراہے",
   "comments.pin.new": "نیا تبصرہ پن",
   "comments.pin.close": "بند کریں",
   "comments.pin.add": "تبصرہ پن شامل کریں",

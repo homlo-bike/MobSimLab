@@ -6739,7 +6739,8 @@
                       "service-line",
                       "depot",
                       "map-pin",
-                      "street"
+                      "street",
+                      "junction"
                     ]
                   },
                   "objectId": {

@@ -78,6 +78,8 @@ export const commentsIg = {
   "comments.kind.street": "Okporo ụzọ",
   "comments.group.map-pin": "Ntụtụ maapụ",
   "comments.group.street": "Okporo ụzọ",
+  "comments.kind.junction": "Nkwụkọ ụzọ",
+  "comments.group.junction": "Nkwụkọ ụzọ",
   "comments.pin.new": "Ntụtụ nkọwa ọhụrụ",
   "comments.pin.close": "Mechie",
   "comments.pin.add": "Tinye ntụtụ nkọwa",

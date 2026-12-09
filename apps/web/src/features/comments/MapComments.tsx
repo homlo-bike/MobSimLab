@@ -17,21 +17,36 @@ export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
 const SOURCE = "cm-places";
 
 /** What each kind of placed object is called. */
-export const PLACED_KIND: Record<"map-pin" | "street", MessageKey> = {
+export const PLACED_KIND: Record<"map-pin" | "street" | "junction", MessageKey> = {
   "map-pin": "comments.kind.map-pin",
   street: "comments.kind.street",
+  junction: "comments.kind.junction",
 };
+
+/**
+ * Purpose: the id a junction's comments are kept by: its OSM node ids, smallest first, joined by commas, as many
+ * as fit in an id (a big cluster of nodes keeps its smallest).
+ */
+export function junctionCommentId(nodes: readonly number[]): string {
+  let out = "";
+  for (const n of [...nodes].sort((a, b) => a - b)) {
+    const next = out ? `${out},${n}` : String(n);
+    if (next.length > 100) break;
+    out = next;
+  }
+  return out;
+}
 
 const OPEN = "#f59e0b";
 const CLOSED = "#94a3b8";
 const STREET = "#1d4ed8";
 
-/** One object placed on the map with comment threads: a map pin or a street. */
+/** One object placed on the map with comment threads: a map pin, a street or a junction. */
 export interface PlacedObject {
   type: CommentObjectType;
   id: string;
   at: CommentPoint;
-  /** The street's name, when kept. */
+  /** The street's or junction's name, when kept. */
   label: string | null;
   /** The first comment of its oldest thread, for a pin's name. */
   first: string;
@@ -75,7 +90,7 @@ export function pinName(text: string): string {
 type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "new"; at: CommentPoint };
 
 /**
- * Purpose: the comments placed on the map (map pins and streets), drawn as a layer
+ * Purpose: the comments placed on the map (map pins, streets and junctions), drawn as a layer
  * Map layers switches (`element:comments`), with a card to read and answer the threads of the one tapped, and for
  * those who may comment a button to drop a new pin. Viewers see the pins and read them. Renders nothing outside a
  * comments provider (the static viewer).

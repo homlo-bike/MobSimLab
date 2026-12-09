@@ -78,6 +78,8 @@ export const commentsAr = {
   "comments.kind.street": "شارع",
   "comments.group.map-pin": "دبابيس الخريطة",
   "comments.group.street": "الشوارع",
+  "comments.kind.junction": "تقاطع",
+  "comments.group.junction": "التقاطعات",
   "comments.pin.new": "دبوس تعليق جديد",
   "comments.pin.close": "إغلاق",
   "comments.pin.add": "إضافة دبوس تعليق",

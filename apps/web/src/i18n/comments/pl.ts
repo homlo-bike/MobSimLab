@@ -78,6 +78,8 @@ export const commentsPl = {
   "comments.kind.street": "Ulica",
   "comments.group.map-pin": "Pinezki na mapie",
   "comments.group.street": "Ulice",
+  "comments.kind.junction": "Skrzyżowanie",
+  "comments.group.junction": "Skrzyżowania",
   "comments.pin.new": "Nowa pinezka z komentarzem",
   "comments.pin.close": "Zamknij",
   "comments.pin.add": "Dodaj pinezkę z komentarzem",

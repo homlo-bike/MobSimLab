@@ -25,6 +25,7 @@ const GROUPS: { type: CommentObjectType; label: MessageKey }[] = [
   { type: "depot", label: "comments.group.depot" },
   { type: "map-pin", label: "comments.group.map-pin" },
   { type: "street", label: "comments.group.street" },
+  { type: "junction", label: "comments.group.junction" },
 ];
 
 /**

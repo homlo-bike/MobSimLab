@@ -78,6 +78,8 @@ export const commentsKk = {
   "comments.kind.street": "Көше",
   "comments.group.map-pin": "Картадағы белгілер",
   "comments.group.street": "Көшелер",
+  "comments.kind.junction": "Қиылыс",
+  "comments.group.junction": "Қиылыстар",
   "comments.pin.new": "Жаңа пікір белгісі",
   "comments.pin.close": "Жабу",
   "comments.pin.add": "Пікір белгісін қосу",

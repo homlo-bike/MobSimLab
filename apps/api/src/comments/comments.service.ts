@@ -21,8 +21,8 @@ const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 /**
  * Objects a comment can be on (10 §1.2): the railway tool's stations, tracks, switches and signals, the street
  * lines, the railway tool's service lines and the depots. Ids are the ids those editors give their objects.
- * Placed on the map (migration 0039): a map pin (its id made by the server) and an OpenStreetMap street (the way's
- * id). These keep a point, so they show where they were whatever the map data says now.
+ * Placed on the map (migration 0039): a map pin (its id made by the server), an OpenStreetMap street (the way's
+ * id) and a junction (its OSM node ids, smallest first, joined by commas). These keep a point, so they show where they were whatever the map data says now.
  */
 export const COMMENT_OBJECT_TYPES = [
   "station",
@@ -34,20 +34,23 @@ export const COMMENT_OBJECT_TYPES = [
   "depot",
   "map-pin",
   "street",
+  "junction",
 ] as const;
 export type CommentObjectType = (typeof COMMENT_OBJECT_TYPES)[number];
 
 /** Objects placed on the map: a new thread on one gives the point it is at. */
-export const PLACED_OBJECT_TYPES: readonly CommentObjectType[] = ["map-pin", "street"];
+export const PLACED_OBJECT_TYPES: readonly CommentObjectType[] = ["map-pin", "street", "junction"];
 
-/** Ids a street must have: an OSM way id. */
+/** Ids a street or junction must have: an OSM way id, or OSM node ids joined by commas. */
 const PLACED_ID: Partial<Record<CommentObjectType, RegExp>> = {
   street: /^[1-9][0-9]{0,18}$/,
+  junction: /^[1-9][0-9]{0,18}(,[1-9][0-9]{0,18})*$/,
 };
 
-/** Refusal of a new pin or street thread without its point, or a street id that is not an OSM way. */
-export const NEEDS_POINT = "a map pin or street comment needs the point it is at";
-export const BAD_STREET_ID = "a street is known by its OpenStreetMap way id";
+/** Refusal of a new pin, street or junction thread without its point, or an id that is not OSM's. */
+export const NEEDS_POINT = "a map pin, street or junction comment needs the point it is at";
+export const BAD_STREET_ID =
+  "a street is known by its OpenStreetMap way id, a junction by its node ids joined by commas";
 
 /** A point, WGS84 longitude and latitude. */
 export type CommentPoint = [number, number];
@@ -94,9 +97,9 @@ export interface ProjectComment {
   mentions: CommentMentions;
   /** It @-mentions the reader (the person, or the reading agent session). */
   toReader: boolean;
-  /** Where a map pin or street thread is (WGS84 longitude, latitude); null otherwise and on replies. */
+  /** Where a map pin, street or junction thread is (WGS84 longitude, latitude); null otherwise and on replies. */
   at: CommentPoint | null;
-  /** The name a street thread is listed by (the street's name); null otherwise. */
+  /** The name a street or junction thread is listed by (the street names); null otherwise. */
   label: string | null;
   /** Opened from a .mslab file: its author and resolver are the names the file kept (`fileAuthor`, `fileResolvedBy`). */
   fromFile: boolean;
@@ -179,8 +182,8 @@ export class CommentsService {
 
   /**
    * Purpose: add a comment: a new thread on an object, or a reply to a thread (`parentId`, its first comment).
-   * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin or street
-   * gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.
+   * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin, street or
+   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.
    * Audit `comment.added`.
    */
   async add(

@@ -80,6 +80,8 @@ export const commentsNl = {
   "comments.kind.street": "Straat",
   "comments.group.map-pin": "Kaartspelden",
   "comments.group.street": "Straten",
+  "comments.kind.junction": "Kruispunt",
+  "comments.group.junction": "Kruispunten",
   "comments.pin.new": "Nieuwe opmerkingsspeld",
   "comments.pin.close": "Sluiten",
   "comments.pin.add": "Opmerkingsspeld toevoegen",

@@ -78,6 +78,8 @@ export const commentsJa = {
   "comments.kind.street": "道路",
   "comments.group.map-pin": "地図ピン",
   "comments.group.street": "道路",
+  "comments.kind.junction": "交差点",
+  "comments.group.junction": "交差点",
   "comments.pin.new": "新しいコメントピン",
   "comments.pin.close": "閉じる",
   "comments.pin.add": "コメントピンを追加",
