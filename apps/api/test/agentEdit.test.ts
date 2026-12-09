@@ -132,6 +132,10 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
       if (ask.action !== "read" && base !== 9) throw new ConflictException("someone else saved this drawing");
       return { version: ask.action === "read" ? 9 : 10, stations: [], ask };
     }),
+    tableSettings: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 2) throw new ConflictException("someone else saved this drawing");
+      return { versions: { fares: ask.action === "read" ? 2 : 3 }, ask };
+    }),
     designChecks: vi.fn(async (_a: unknown, _id: string, ask: unknown) => ({
       rules: [],
       findings: [{ ask }],
@@ -989,6 +993,29 @@ describe("schematic tools", () => {
     expect(actor).toMatchObject({ agent: { tool: "change_schematic" } });
     expect(ask).toEqual({ action: "set", move: { Middle: [100, 200] }, labels: { West: 2 } });
     const stale = await call("change_schematic", { project_id: PROJECT, base_version: 8, reset: true });
+    expect(stale.text).toContain("nothing was saved");
+  });
+});
+
+describe("Tables settings tools", () => {
+  it("reads and sets one table's settings with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    expect((await call("read_table_settings", { project_id: PROJECT })).json).toMatchObject({
+      versions: { fares: 2 },
+    });
+    const s = await call("set_table_settings", {
+      project_id: PROJECT,
+      table: "fares",
+      base_version: 2,
+      structure: "flat",
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "fares", versions: { fares: 3 } });
+    const [actor, , ask] = projectRuns.tableSettings.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "set_table_settings" } });
+    expect(ask).toEqual({ action: "set", table: "fares", structure: "flat" });
+    const costs = await call("set_table_settings", { project_id: PROJECT, table: "costs", base_version: 2 });
+    expect(costs.text).toContain("costs needs country");
+    const stale = await call("set_table_settings", { project_id: PROJECT, table: "fares", base_version: 1 });
     expect(stale.text).toContain("nothing was saved");
   });
 });
