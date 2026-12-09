@@ -5,6 +5,7 @@ import { editorsMr } from "./editors/mr";
 import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
 import { liveMr } from "./live/mr";
+import { agentExtrasMr } from "./agent-extras/mr";
 import { depotsMr } from "./depots/mr";
 import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
@@ -610,6 +611,7 @@ export const mr: Messages = {
   ...timetablesMr,
   ...commentsMr,
   ...liveMr,
+  ...agentExtrasMr,
   ...mslabMr,
   ...areaMr,
   ...workspaceUiMr,

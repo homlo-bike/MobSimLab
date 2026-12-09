@@ -357,6 +357,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "start_run",
         "suggest_stop_locations",
         "validate_scenario",
+        "wait_for_run",
         "walk_catchment",
       ].sort(),
     );
