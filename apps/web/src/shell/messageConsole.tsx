@@ -534,6 +534,7 @@ export function MessageConsole({
   const setChatOpen = agentChat?.setOpen;
   useEffect(() => setChatOpen?.(chatOpen), [setChatOpen, chatOpen]);
   const fresh = comments?.notices.total ?? 0;
+  const mentioned = comments?.notices.mentions ?? 0;
   const checks = useCheckCounts();
   const ids = useId();
   const list = useRef<HTMLOListElement>(null);
@@ -679,7 +680,11 @@ export function MessageConsole({
               id={`${ids}-comments`}
               aria-selected={tab === "comments"}
               aria-controls={`${ids}-comments-panel`}
-              aria-label={fresh > 0 ? tn("comments.newCount", fresh) : t("console.comments")}
+              aria-label={
+                fresh > 0
+                  ? `${tn("comments.newCount", fresh)}${mentioned > 0 ? `, ${tn("comments.mentionCount", mentioned)}` : ""}`
+                  : t("console.comments")
+              }
               className={tabClass(tab === "comments")}
               onClick={() => choose("comments")}
             >
@@ -689,6 +694,14 @@ export function MessageConsole({
               >
                 {fresh > 99 ? "99+" : fresh}
               </span>
+              {mentioned > 0 && (
+                <span
+                  className="rounded-full bg-amber-500 px-2 text-xs font-normal text-white tabular-nums"
+                  data-testid="console-comments-mentions"
+                >
+                  @{mentioned > 99 ? "99+" : mentioned}
+                </span>
+              )}
             </button>
           )}
           {agentChat && (

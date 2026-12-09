@@ -30,6 +30,7 @@ describe("checks of every mode", () => {
     const markRead = vi.fn();
     const notices: CommentNotices = {
       total: 1,
+      mentions: 0,
       comments: [
         {
           id: "c1",

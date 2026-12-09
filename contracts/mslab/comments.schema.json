@@ -98,6 +98,22 @@
               "null"
             ],
             "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved",
+              "dismissed",
+              "archived"
+            ]
+          },
+          "agent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
           }
         }
       }

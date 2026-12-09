@@ -176,6 +176,14 @@ export class LiveHub {
       });
   }
 
+  /**
+   * Purpose: tell everyone with a project open that its comments changed (added, edited, given a status or
+   * deleted), so their pages read them again at once. The ping carries no comment: each page reads what it may.
+   */
+  comments(projectId: string): void {
+    this.server?.to(projectRoom(projectId)).emit("comments");
+  }
+
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */
   async isHere(projectId: string, userId: string): Promise<boolean> {
     const server = this.server;
