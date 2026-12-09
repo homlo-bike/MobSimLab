@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CommentsApi, ProjectComment } from "../src/features/comments/api";
 import { CommentsProvider } from "../src/features/comments/Comments";
 import { CommentsPanel } from "../src/features/comments/CommentsPanel";
+import { focusCommentObject, pendingCommentFocus } from "../src/features/comments/focus";
 import { MapComments, pinName, placedObjects } from "../src/features/comments/MapComments";
 import { isOn, ownerOf } from "../src/map/layerStack";
 import { projectElements } from "../src/workspace/PinnedLayers";
@@ -190,15 +191,22 @@ describe("comments placed on the map", () => {
     expect(screen.getByText("Viewers can read comments but not write them.")).toBeTruthy();
   });
 
-  it("opens a pin the console asks for", async () => {
-    const api = fakeApi([comment({})]);
+  it("opens a pin or street the console asks for, and takes the request", async () => {
+    const api = fakeApi([
+      comment({}),
+      comment({ id: "c2", objectType: "street", objectId: "123", label: "Baghdad St" }),
+    ]);
     const m = fakeMap();
-    render(
-      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
-        <MapComments map={m.map} visible focus={{ type: "map-pin", id: "p1", n: 1 }} />
-      </CommentsProvider>,
-    );
+    setup(api, m);
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    act(() => focusCommentObject("street", "123"));
+    expect(await screen.findByRole("heading", { name: "Baghdad St" })).toBeTruthy();
+    expect(pendingCommentFocus()).toBeNull();
+    act(() => focusCommentObject("map-pin", "p1"));
     expect(await screen.findByRole("heading", { name: "A bus shelter here?" })).toBeTruthy();
+    // Requests for other objects are left for their tools.
+    act(() => focusCommentObject("station", "7"));
+    expect(pendingCommentFocus()).toMatchObject({ type: "station" });
   });
 
   it("is a row of Map layers, on until switched off, and listed in the Comments panel", async () => {

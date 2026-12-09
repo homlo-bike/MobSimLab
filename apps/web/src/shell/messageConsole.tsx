@@ -16,7 +16,7 @@ import { tNow, useI18n } from "../i18n/i18n";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
 import { CheckList, useCheckCounts } from "./CheckList";
-import { type CommentNoticeProps, CommentNoticeList } from "./CommentNoticeList";
+import { CommentsTab, type CommentsTabProps } from "../features/comments/CommentsTab";
 import type { AgentChat } from "../features/agent-chat/chat";
 import { AgentChatPanel } from "../features/agent-chat/AgentChatPanel";
 
@@ -509,15 +509,15 @@ function storedOpen(): boolean {
  * Purpose: the message console docked under the map: the messages of the kinds chosen in App settings, newest at
  * the bottom, with the time, kind and source of each. Clear empties it; the arrow folds it to its header line; its
  * top edge is dragged (or moved with the arrow keys) to make it taller or shorter, and the height is kept.
- * A Checks tab lists the live checks of every tool and a Comments tab the new comments (`comments`, left out where
- * there are none to follow).
+ * A Checks tab lists the live checks of every tool and a Comments tab every comment thread of the open project and
+ * the new comments of the person's other projects (`comments`, left out where there are none to follow).
  * Renders nothing while the console is off.
  */
 export function MessageConsole({
   comments,
   agentChat,
 }: {
-  comments?: CommentNoticeProps;
+  comments?: CommentsTabProps;
   /** The person's chat with their agents in the project (the Agents tab), when they have one. */
   agentChat?: AgentChat | null;
 } = {}) {
@@ -788,22 +788,7 @@ export function MessageConsole({
           aria-labelledby={`${ids}-comments`}
           className="min-h-0 flex-1 overflow-y-auto pb-1"
         >
-          {comments.notices.comments.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-slate-500">{t("console.noComments")}</p>
-          ) : (
-            <>
-              <div className="flex justify-end px-3 pt-1">
-                <button
-                  type="button"
-                  className="rounded px-1.5 py-0.5 text-xs text-blue-700 hover:bg-slate-100"
-                  onClick={() => comments.notices.markRead({ all: true })}
-                >
-                  {t("comments.markAllRead")}
-                </button>
-              </div>
-              <CommentNoticeList {...comments} />
-            </>
-          )}
+          <CommentsTab {...comments} />
         </div>
       )}
       {open && tab === "messages" && (

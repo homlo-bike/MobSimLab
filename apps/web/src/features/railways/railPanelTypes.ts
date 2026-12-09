@@ -45,6 +45,8 @@ export interface RailPanelActions {
   /** Rename a station and the stations next to it; a name used farther away gets a number. */
   renameStation: (id: number, name: string) => void;
   fit: () => void;
+  /** Bring the map onto these places (a service line's stations), close in on one. */
+  fitPlaces: (points: LonLat[]) => void;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
 }
