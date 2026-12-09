@@ -38,6 +38,7 @@ export const mapLayersKo: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "차고지",
   "layers.element.streetSetups": "도로 설정",
   "layers.element.regions": "지역",
+  "layers.element.comments": "지도 위 댓글",
   "layers.helper.buildings": "기반 시설 근처 건물",
   "layers.helper.streets": "노선이 지나는 도로",
   "layers.tag.street": "도로 구성",

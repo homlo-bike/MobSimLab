@@ -92,9 +92,7 @@ export function CommentsTab({
 
   const kinds = useMemo(() => [...new Set(rows.map((r) => r.root.objectType))], [rows]);
   const nameOf = (c: ProjectComment) =>
-    (c as ProjectComment & { label?: string | null }).label ??
-    labelOf?.(c.objectType, c.objectId) ??
-    t(COMMENT_KIND[c.objectType] ?? "comments.title");
+    c.label ?? labelOf?.(c.objectType, c.objectId) ?? t(COMMENT_KIND[c.objectType] ?? "comments.title");
   const q = query.trim().toLocaleLowerCase();
   const shown = rows.filter((r) => {
     if (status !== "all" && r.status !== status) return false;

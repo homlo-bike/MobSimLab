@@ -58,6 +58,8 @@ export function baseDefaults(imageryIds: readonly string[]): string[] {
 
 /** The kinds of thing a project holds, each a row of its own. */
 export const ELEMENTS = [
+  // Comments placed on the map, on top of what they are about.
+  "comments",
   "stops",
   "stations",
   "serviceLines",
@@ -110,7 +112,8 @@ export const MARKS = ["errors", "warnings"] as const;
 
 /**
  * The backdrop layers of each element, which the row owns: they move and fade with it. The network backdrop
- * (workspace/OtherModesLayer, ids `om-`) and the elements it does not draw (workspace/PinnedLayers, ids `pin-`).
+ * (workspace/OtherModesLayer, ids `om-`), the elements it does not draw (workspace/PinnedLayers, ids `pin-`) and the
+ * comments placed on the map (features/comments/MapComments, ids `cm-`).
  */
 export const ELEMENT_LAYERS: Record<Element, readonly string[]> = {
   stops: ["om-stop-shapes", "om-stop-shape-edges", "om-stops", "om-kit-stops"],
@@ -121,6 +124,8 @@ export const ELEMENT_LAYERS: Record<Element, readonly string[]> = {
   vehicles: ["fv-links", "fv-homes", "fv-homes-label"],
   streetSetups: ["pin-street-setups"],
   regions: ["pin-regions-fill", "pin-regions-line"],
+  // Map pins and comments on streets (features/comments/MapComments).
+  comments: ["cm-places", "cm-places-count"],
 };
 
 /** The tools' own layers of each element, hidden with it (they move with their tool's row). */
@@ -134,6 +139,7 @@ const ELEMENT_TOOL_LAYERS: Record<Element, RegExp | null> = {
   vehicles: null,
   streetSetups: /^ss-/,
   regions: null,
+  comments: null,
 };
 
 /** Layer id prefix of each helper layer (workspace/HelperLayers). */
