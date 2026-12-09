@@ -5,7 +5,16 @@ import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Trac
 
 /** Railway editing tools, as in the mockup. */
 export type RailTool =
-  "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "split" | "changeover" | "pan" | "line";
+  | "select"
+  | "station"
+  | "track"
+  | "turnout"
+  | "crossover"
+  | "signal"
+  | "split"
+  | "changeover"
+  | "pan"
+  | "line";
 
 /** Settings for the next track drawn. */
 export interface NewTrackOpts {
