@@ -456,6 +456,15 @@ const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "prefe
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
 
+/** What the schematic tools read. */
+const SCHEMATIC_DOCS = [
+  "railway",
+  "street-lines",
+  "plugin-lines",
+  "preferences",
+  "fleet",
+  "schematic",
+] as const;
 /** What the fleet tools read. */
 const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
 
@@ -1137,6 +1146,45 @@ export class ProjectRunsService {
     if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
       throw new BadRequestException("the drawing is too large to save");
     const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
+    return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
+  }
+  /**
+   * Purpose: the Schematic tab for an agent (the bundle's `schematicEdit`): the diagram's stations where the layout
+   * puts them, or the planner's edits changed and saved from the version read here. A read is open to every member; a change
+   * to Owners and Editors. Throws: the projects service's refusal (404, 403, 409); 400 when refused.
+   */
+  async schematicEdit(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all.schematic?.version ?? null;
+    if (!reading && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(SCHEMATIC_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: { doc: unknown } & Record<string, unknown>;
+    try {
+      done = await buildInThread("schematicEdit", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the schematic could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { doc: next, ...rest } = done;
+    if (!next) return { version: have, updatedAt: all.schematic?.updatedAt ?? null, ...rest };
+    const doc = DRAWING_KINDS.schematic.schema.parse(next);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "schematic", doc, baseVersion);
     return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
 
