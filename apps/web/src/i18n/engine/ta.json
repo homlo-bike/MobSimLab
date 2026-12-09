@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "உங்கள் சொந்தக் கருத்துகளை மட்டுமே நீக்க முடியும்",
   "api.comments.only_edit_own_comments": "உங்கள் சொந்தக் கருத்துகளை மட்டுமே திருத்த முடியும்",
   "api.comments.only_whole_thread_resolved": "முழு உரையாடல் இழையை மட்டுமே தீர்க்கப்பட்டதாகக் குறிக்க முடியும்",
+  "api.comments.only_whole_thread_status": "முழு உரையாடல் இழைக்கு மட்டுமே நிலை உண்டு",
   "api.comments.project_too_many_comments": "இந்தத் திட்டத்தில் மிக அதிகமான கருத்துகள் உள்ளன",
   "api.comments.reply_first_comment_thread": "உரையாடல் இழையின் முதல் கருத்துக்குப் பதிலளியுங்கள்",
   "api.economy.world_bank_unavailable": "World Bank தரவு இப்போது கிடைக்கவில்லை",

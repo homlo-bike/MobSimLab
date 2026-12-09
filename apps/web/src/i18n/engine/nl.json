@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "je kunt alleen je eigen opmerkingen verwijderen",
   "api.comments.only_edit_own_comments": "je kunt alleen je eigen opmerkingen bewerken",
   "api.comments.only_whole_thread_resolved": "alleen een hele discussie kan worden afgerond",
+  "api.comments.only_whole_thread_status": "alleen een hele draad heeft een status",
   "api.comments.project_too_many_comments": "dit project heeft te veel opmerkingen",
   "api.comments.reply_first_comment_thread": "reageer op de eerste opmerking van de discussie",
   "api.economy.world_bank_unavailable": "Gegevens van de World Bank zijn nu niet beschikbaar",

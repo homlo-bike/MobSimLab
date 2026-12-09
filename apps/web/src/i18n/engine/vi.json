@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "bạn chỉ có thể xóa bình luận của chính mình",
   "api.comments.only_edit_own_comments": "bạn chỉ có thể sửa bình luận của chính mình",
   "api.comments.only_whole_thread_resolved": "chỉ có thể đánh dấu đã giải quyết cho cả chuỗi bình luận",
+  "api.comments.only_whole_thread_status": "chỉ cả chuỗi thảo luận mới có trạng thái",
   "api.comments.project_too_many_comments": "dự án này có quá nhiều bình luận",
   "api.comments.reply_first_comment_thread": "hãy trả lời bình luận đầu tiên của chuỗi",
   "api.economy.world_bank_unavailable": "Dữ liệu World Bank hiện không khả dụng",

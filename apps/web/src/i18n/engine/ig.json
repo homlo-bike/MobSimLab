@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "ị nwere ike ihichapụ naanị nkọwa nke gị",
   "api.comments.only_edit_own_comments": "ị nwere ike idezi naanị nkọwa nke gị",
   "api.comments.only_whole_thread_resolved": "naanị mkparịta ụka niile ka a pụrụ idozi",
+  "api.comments.only_whole_thread_status": "ọ bụ naanị eriri mkparịta ụka zuru ezu nwere ọnọdụ",
   "api.comments.project_too_many_comments": "ọrụ a nwere nkọwa karịrị akarị",
   "api.comments.reply_first_comment_thread": "zaa nkọwa mbụ nke mkparịta ụka ahụ",
   "api.economy.world_bank_unavailable": "Data World Bank adịghị ugbu a",
