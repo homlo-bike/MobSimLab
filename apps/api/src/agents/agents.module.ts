@@ -17,6 +17,8 @@ import { ProjectResultsService } from "../projects/results";
 import { BenefitsModule } from "../benefits/benefits.module";
 import { EconomyModule } from "../economy/economy.module";
 import { AreaFactsService } from "../projects/area-facts";
+import { ProjectAreaService } from "../projects/area.service";
+import { CommentsService } from "../comments/comments.service";
 import { TerrainModule } from "../terrain/terrain.module";
 import { ProjectRunsService } from "../simulation/project-runs";
 import { SimulationModule } from "../simulation/simulation.module";
@@ -64,6 +66,9 @@ import { ScenariosService } from "./scenarios.service";
     ToolRunner,
     ProjectRunsService,
     AreaFactsService,
+    // Projects, their area and comments as agents change them (manage.tools.ts).
+    ProjectAreaService,
+    CommentsService,
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },
   ],
 })

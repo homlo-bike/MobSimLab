@@ -980,7 +980,11 @@ export class ProjectsService {
         actorIpHash: actor.ipHash,
         requestId: actor.requestId,
         before,
-        after,
+        // An agent acting for the person is named on every change it makes (ADR-0035).
+        after:
+          actor.agent && after && typeof after === "object" && !Array.isArray(after) && !("agent" in after)
+            ? { ...after, agent: actor.agent }
+            : after,
       },
       tx,
     );
