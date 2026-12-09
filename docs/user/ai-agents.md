@@ -266,6 +266,14 @@ With **Propose changes**, what the agent saves to the project's saved parts is n
 
 `wait_for_run` (simulation:run) waits until one run, or all of up to 20 runs, of a project finish and then answers with each run's status and result summary, as `get_run_status` gives it. It answers after `timeout_s` seconds at the latest (default 50, at most 600) with where each run stands, and the agent calls it again to keep waiting. Many AI apps end a tool call after about a minute, so the default stays under that.
 
+### Comparing scenarios
+
+`compare_project_scenarios` (project:read) gives the Tables tab's **Compare scenarios** table in one call: the current design and each scenario saved in the Tables tab side by side, with lines, route km, track km, stations, stops, km in tunnel and on bridges, fleet, vehicles in service, vehicle-km a year, places an hour, and the medium construction and yearly operating cost in the project's currency. It adds, from the benefit tables, the weekday riders of all lines (low, medium and high) and the people and jobs within walking reach of the stations and stops. Riders come from the benefit tables' formulas for every design, not from a demand run, so the designs are counted alike. Each scenario's figures come with their change from the current design in percent. It works everything out from the saved data as the page does, so it takes a few minutes, longer with many scenarios.
+
+### Write-ups
+
+`write_report` (project:read) makes a short report as one HTML file, which opens in any browser and prints to PDF: a title, a summary, and sections with text, a table and a map of the project, drawn as `view_map` draws it. The agent fills the tables with figures from the other tools. The file goes back to the agent, which hands it to you; it is not saved in MobSimLab. At most 40 sections, 8 maps and 300 rows a table.
+
 ## How the walk is measured
 
 Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled _street length proxy_); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
