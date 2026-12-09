@@ -16,6 +16,8 @@ import {
   generate_layout,
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
+import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
+import { preferencesChange, type PreferencesAsk, type PreferencesDone } from "./preferencesEdit";
 import { corridorChange, type CorridorAsk, type CorridorDone } from "./corridorEdit";
 import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import { depotChange, type DepotEditAsk, type DepotEditDone } from "./depotEdit";
@@ -2370,6 +2372,30 @@ export async function fileImport(
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
   );
+}
+
+/**
+ * Purpose: the fleet for an agent (`fleetEdit.ts`), with the project's vehicles and plugins in force: read it, or
+ * add, change or remove fleet vehicles or an own vehicle type. Output: the fleet to save (null for a read) and
+ * the fleet as it is now. Throws with a message for the agent.
+ */
+export async function fleetEdit(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: FleetAsk,
+): Promise<FleetDone> {
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const depots = ((docs.depots as { depots?: { id: string }[] } | null)?.depots ?? []).map((d) => d.id);
+  return inProject(prefs, docs.fleet, plugins, async () => fleetChange(docs.fleet ?? null, depots, ask));
+}
+
+/**
+ * Purpose: Project preferences for an agent (`preferencesEdit.ts`): read the library's parameters with the
+ * project's values, or change values and the other sections as the page does. Output: the preferences to save
+ * (null for a read) and what was read or changed. Throws with a message for the agent.
+ */
+export async function projectPreferences(docs: ProjectDocs, ask: PreferencesAsk): Promise<PreferencesDone> {
+  return preferencesChange((docs.preferences ?? null) as PreferencesDoc | null, ask);
 }
 
 /**
