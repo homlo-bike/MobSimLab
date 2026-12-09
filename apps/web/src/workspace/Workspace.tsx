@@ -482,7 +482,6 @@ export function Workspace({
     () => (typeof api.commentNotices === "function" ? api.commentNotices() : null),
     [api],
   );
-  const notices = useCommentNotices(noticesApi);
   const roadRuns = useMemo(
     () => (projectKey && typeof api.roadRuns === "function" ? api.roadRuns(projectKey) : null),
     [api, projectKey],
@@ -550,6 +549,8 @@ export function Workspace({
       : (x.by?.displayName ?? null);
     drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
   });
+  // New comments and replies on all the person's projects; read again when this project's comments change.
+  const notices = useCommentNotices(noticesApi, live.commentsPing);
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
   const people = useMemo(() => peopleOf(live.peers, userId), [live.peers, userId]);
@@ -2117,8 +2118,9 @@ export function Workspace({
           <CommentsProvider
             api={commentsApi}
             canComment={project ? can.comment(project) : false}
-            isOwner={project ? can.manage(project) : false}
+            canModerate={project ? can.moderateComments(project) : false}
             userId={userId}
+            ping={live.commentsPing}
           >
             <ChecksProvider
               key={projectId}

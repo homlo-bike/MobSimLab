@@ -14,24 +14,36 @@ import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
-import { COMMENT_OBJECT_TYPES, CommentsService } from "./comments.service";
+import {
+  COMMENT_OBJECT_TYPES,
+  COMMENT_STATUSES,
+  CommentsService,
+  MAX_COMMENT_MENTIONS,
+} from "./comments.service";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 /** Plain text with line breaks; the web app shows it as text, never as HTML. */
 const body = z.string().trim().min(1, "a comment needs some text").max(4000);
+/** The people (user ids) and agent sessions a comment @-mentions. */
+const mentions = z.strictObject({
+  people: z.array(uuid).max(MAX_COMMENT_MENTIONS),
+  agents: z.array(uuid).max(MAX_COMMENT_MENTIONS),
+});
 const addBody = z.strictObject({
   objectType: z.enum(COMMENT_OBJECT_TYPES),
   objectId: z.string().trim().min(1).max(100),
   body,
   parentId: uuid.optional(),
+  mentions: mentions.optional(),
 });
-const editBody = z.strictObject({ body });
+const editBody = z.strictObject({ body, mentions: mentions.optional() });
 const resolveBody = z.strictObject({ resolved: z.boolean() });
+const statusBody = z.strictObject({ status: z.enum(COMMENT_STATUSES) });
 
 /**
- * Comments on project objects (10 §1.2): list, add, edit, resolve and delete. Project roles are checked in
+ * Comments on project objects (10 §1.2): list, add, edit, give a status (resolve, dismiss, archive) and delete. Project roles are checked in
  * CommentsService; instance roles by the global guard.
  */
 @ApiTag("Comments", "Comments on a project's objects.")
@@ -53,15 +65,26 @@ export class CommentsController {
     };
   }
 
-  /** Purpose: every comment of the project, oldest first. */
+  /**
+   * Purpose: every comment of the project, oldest first, and who can be @-mentioned in them (`participants`: the
+   * members and their agent sessions in the project).
+   */
   @Get()
-  @ApiDoc({ summary: "Every comment of the project, oldest first" })
+  @ApiDoc({ summary: "Every comment of the project, oldest first, and who can be @-mentioned" })
   @Requires("projects.read")
   async list(@Param("id") id: string, @Req() req: MslRequest) {
-    return { comments: await this.comments.list(this.actor(req), parse(uuid, id)) };
+    const actor = this.actor(req);
+    const project = parse(uuid, id);
+    return {
+      comments: await this.comments.list(actor, project),
+      participants: await this.comments.participants(actor, project),
+    };
   }
 
-  /** Purpose: start a thread on an object or reply to one. Body: `{ objectType, objectId, body, parentId? }`. */
+  /**
+   * Purpose: start a thread on an object or reply to one.
+   * Body: `{ objectType, objectId, body, parentId?, mentions? }`.
+   */
   @Post()
   @ApiDoc({
     summary: "Start a thread on an object or reply to one",
@@ -72,7 +95,7 @@ export class CommentsController {
     return { comment: await this.comments.add(this.actor(req), parse(uuid, id), parse(addBody, b)) };
   }
 
-  /** Purpose: change the text of one's own comment. Body: `{ body }`. */
+  /** Purpose: change the text of one's own comment, and who it @-mentions. Body: `{ body, mentions? }`. */
   @Patch(":commentId")
   @ApiDoc({
     summary: "Change the text of one's own comment",
@@ -85,9 +108,33 @@ export class CommentsController {
     @Body() b: unknown,
     @Req() req: MslRequest,
   ) {
-    const { body: text } = parse(editBody, b);
+    const { body: text, mentions: m } = parse(editBody, b);
     return {
-      comment: await this.comments.edit(this.actor(req), parse(uuid, id), parse(uuid, commentId), text),
+      comment: await this.comments.edit(this.actor(req), parse(uuid, id), parse(uuid, commentId), text, m),
+    };
+  }
+
+  /** Purpose: set a thread's status: open, resolved, dismissed or archived. Body: `{ status }`. */
+  @Put(":commentId/status")
+  @ApiDoc({
+    summary: "Set a thread's status: open, resolved, dismissed or archived",
+    body: statusBody,
+  })
+  @Requires("projects.read")
+  async status(
+    @Param("id") id: string,
+    @Param("commentId") commentId: string,
+    @Body() b: unknown,
+    @Req() req: MslRequest,
+  ) {
+    const { status } = parse(statusBody, b);
+    return {
+      comment: await this.comments.setStatus(
+        this.actor(req),
+        parse(uuid, id),
+        parse(uuid, commentId),
+        status,
+      ),
     };
   }
 
@@ -131,8 +178,8 @@ const readBody = z.union([
 ]);
 
 /**
- * The notices of new comments and replies on the caller's projects, for the bell in a project's top bar: list
- * them and mark them read.
+ * The notices of new comments and replies on the caller's projects, for the Comments tab of the message console:
+ * list them (with how many @-mention the caller) and mark them read.
  */
 @ApiTag("Comments", "Comments on a project's objects.")
 @Controller("api/comments")
@@ -145,7 +192,7 @@ export class CommentNoticesController {
     return s.actor.userId;
   }
 
-  /** Purpose: the caller's new comments, newest first, and how many there are. */
+  /** Purpose: the caller's new comments, newest first, how many there are and how many @-mention the caller. */
   @Get("new")
   @ApiDoc({ summary: "The caller's new comments, newest first, and how many there are" })
   @Requires("projects.read")

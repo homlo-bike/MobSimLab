@@ -137,3 +137,14 @@ project works without downloading it again.
   extract, elevation, population, live tiles) are left out, largest first, until the file fits packed and
   unpacked. The entries kept are copied packed as they are and the manifest is written again without the files
   left out, so every checksum still holds. The project then offers the missing kinds for download.
+
+## Format 1.7.0 (2026-12-09)
+
+- A comment thread has a status (migration 0038): open, resolved, dismissed (closed without action) or archived
+  (hidden from its object). A comment names the agent session that wrote it for its person, by its client's name.
+- `collab/comments.json` gains two optional fields: `status`, written only for a dismissed or archived thread (a
+  thread with `resolvedAt` and no `status` is resolved, any other open), and `agent`, written only for a comment an
+  agent wrote. Opening the file keeps both (`collab.comment.status`, `agent_name`).
+- Only a file holding one of them is saved as 1.7.0, so older readers still open the rest. Who a comment
+  @-mentions is not saved: the people and agent sessions may not exist where the file is opened, and the text
+  keeps the "@Name". `tools/static-site/add-projects.mjs` reads 1.0 to 1.7.

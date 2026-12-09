@@ -51,12 +51,12 @@ const ALLOWED = [
 ];
 const UUID = /^[0-9a-fA-F-]{36}$/;
 /**
- * The format versions this viewer reads: 1.x up to 1.6 (1.2 adds the saved results, results/; 1.3 the project
+ * The format versions this viewer reads: 1.x up to 1.7 (1.2 adds the saved results, results/; 1.3 the project
  * area's polygons; 1.4 the map tiles in one archive per kind, map/<kind>.pmtiles, read by byte range; 1.5 the
- * comments, the history of changed values and the runs' own files, and 1.6 the fetched data in fetched/, none of
- * which the viewer shows).
+ * comments, the history of changed values and the runs' own files, 1.6 the fetched data in fetched/, and 1.7 the
+ * comment threads' status and agent names, none of which the viewer shows).
  */
-const READS = [1, 6];
+const READS = [1, 7];
 
 class FileError extends Error {}
 

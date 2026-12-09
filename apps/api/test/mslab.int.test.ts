@@ -357,6 +357,41 @@ describe("mslab project files", () => {
     expect(first.resolvedAt).not.toBeNull();
     expect(first.fileResolvedBy).toBe(first.fileAuthor);
     expect(got.find((x) => x.parentId !== null)!.parentId).toBe(first.id);
+    expect(first).toMatchObject({ status: "resolved", agent: null });
+
+    // A dismissed thread and a comment an agent wrote need format 1.7, and come back as they were.
+    const su2 = await db.superuser();
+    try {
+      await su2.query("UPDATE collab.comment SET status = 'dismissed', agent_name = 'Claude' WHERE id = $1", [
+        thread,
+      ]);
+    } finally {
+      await su2.end();
+    }
+    const file2 = (await as("alice").download(`/api/projects/${source}/mslab`)).body as Buffer;
+    const inFile2 = readZip(file2, {
+      zipBytes: 1e9,
+      entries: 1000,
+      fileBytes: 1e9,
+      totalBytes: 1e9,
+      maxRatio: 1e9,
+    });
+    expect(JSON.parse(inFile2.get("manifest.json")!.toString()).formatVersion).toBe("1.7.0");
+    const opened2 = await as("bob").upload("/api/projects/import", file2);
+    expect(opened2.status).toBe(201);
+    const got2 = (await as("bob").get(`/api/projects/${opened2.body.project.id}/comments`)).body.comments;
+    expect(got2.find((x: { parentId: string | null }) => x.parentId === null)).toMatchObject({
+      status: "dismissed",
+      agent: { name: "Claude" },
+    });
+    const su3 = await db.superuser();
+    try {
+      await su3.query("UPDATE collab.comment SET status = 'resolved', agent_name = NULL WHERE id = $1", [
+        thread,
+      ]);
+    } finally {
+      await su3.end();
+    }
 
     // The history of changed values shows read-only, as it came from the file.
     const history = (await as("bob").get(`/api/projects/${id}/value-history/file`)).body.history;

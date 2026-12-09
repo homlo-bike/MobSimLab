@@ -59,4 +59,20 @@ export const commentsIt = {
   "comments.kind.service-line": "Linea ferroviaria",
   "comments.kind.street-line": "Linea stradale",
   "comments.kind.depot": "Deposito",
+  "comments.dismiss": "Ignora",
+  "comments.archive": "Archivia",
+  "comments.dismissedBy": "Ignorato da {name}",
+  "comments.archivedBy": "Archiviato da {name}",
+  "comments.archivedHere.one": "{count} discussione archiviata, elencata nella scheda Commenti della console",
+  "comments.archivedHere.other":
+    "{count} discussioni archiviate, elencate nella scheda Commenti della console",
+  "comments.agentOf": "{agent} · agente di {person}",
+  "comments.mentionList": "Persone e agenti da menzionare",
+  "comments.mentionCount.one": "{count} ti menziona",
+  "comments.mentionCount.other": "{count} ti menzionano",
+  "comments.viewersTitle": "Commenti dei lettori",
+  "comments.viewersHelp":
+    "I lettori possono sempre leggere i commenti. Attiva questa opzione per permettere loro anche di scrivere commenti e risposte e di cambiare lo stato di una discussione.",
+  "comments.viewersLabel": "I lettori possono commentare",
+  "comments.viewersOwners": "Solo i proprietari del progetto cambiano questa impostazione.",
 } satisfies CommentsMessages;

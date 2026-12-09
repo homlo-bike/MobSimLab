@@ -60,6 +60,21 @@ export const commentsEn = {
   "comments.kind.service-line": "Rail service line",
   "comments.kind.street-line": "Street line",
   "comments.kind.depot": "Depot",
+  "comments.dismiss": "Dismiss",
+  "comments.archive": "Archive",
+  "comments.dismissedBy": "Dismissed by {name}",
+  "comments.archivedBy": "Archived by {name}",
+  "comments.archivedHere.one": "{count} archived thread, listed in the Comments tab of the console",
+  "comments.archivedHere.other": "{count} archived threads, listed in the Comments tab of the console",
+  "comments.agentOf": "{agent} · agent of {person}",
+  "comments.mentionList": "People and agents to mention",
+  "comments.mentionCount.one": "{count} mentions you",
+  "comments.mentionCount.other": "{count} mention you",
+  "comments.viewersTitle": "Comments by Viewers",
+  "comments.viewersHelp":
+    "Viewers can always read the comments. Turn this on to let them write comments and replies too, and change a thread's status.",
+  "comments.viewersLabel": "Viewers may comment",
+  "comments.viewersOwners": "Only the project's Owners change this.",
 };
 
 /** A language's comment messages: every key of the English ones. */
