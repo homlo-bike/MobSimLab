@@ -9,6 +9,7 @@ export const workspaceUiSw = {
   "checks.lastOpened": "kama ilivyokuwa ilipofunguliwa mwisho",
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
+  "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
   "checks.spacingShort":
     "{line}: vituo {from} na {to} viko umbali wa {distance}, karibu kuliko umbali mfupi zaidi wa {limit}.",
   "checks.spacingLong":

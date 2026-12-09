@@ -10,6 +10,7 @@ export const workspaceUiTe = {
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
+  "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
   "checks.spacingShort":
     "{line}: స్టాప్‌లు {from}, {to} మధ్య {distance} దూరం ఉంది, ఇది కనిష్ఠ దూరం {limit} కంటే తక్కువ.",
   "checks.spacingLong":

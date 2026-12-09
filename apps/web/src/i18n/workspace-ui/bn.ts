@@ -9,6 +9,7 @@ export const workspaceUiBn = {
   "checks.lastOpened": "শেষবার খোলার সময়ের মতো",
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
+  "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
   "checks.spacingShort":
     "{line}: স্টপ {from} ও {to}-এর দূরত্ব {distance}, যা সর্বনিম্ন দূরত্ব {limit}-এর চেয়ে কম।",
   "checks.spacingLong":

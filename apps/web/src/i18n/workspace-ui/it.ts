@@ -10,6 +10,7 @@ export const workspaceUiIt = {
   "checks.lastOpened": "come all’ultima apertura",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
+  "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
   "checks.spacingShort":
     "{line}: le fermate {from} e {to} distano {distance}, meno della distanza minima di {limit}.",
   "checks.spacingLong":

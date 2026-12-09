@@ -2467,6 +2467,25 @@
    ]
   },
   {
+   "id": "stop_near_junction",
+   "label": "Stop just before a junction",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "street.line.stop_near_junction"
+   ],
+   "fields": [],
+   "cite": "Global Street Design Guide; TCQSM",
+   "sources": [
+    "gdci-gsdg",
+    "tcqsm3"
+   ]
+  },
+  {
    "id": "line_directness",
    "label": "Direct route",
    "modes": [

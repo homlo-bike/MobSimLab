@@ -10,6 +10,7 @@ export const workspaceUiRu = {
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
+  "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
   "checks.spacingShort":
     "{line}: остановки {from} и {to} находятся в {distance} друг от друга — ближе наименьшего расстояния {limit}.",
   "checks.spacingLong":

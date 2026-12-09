@@ -10,6 +10,7 @@ export const workspaceUiVi = {
   "checks.lastOpened": "như lần mở gần nhất",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
+  "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
   "checks.spacingShort":
     "{line}: điểm dừng {from} và {to} cách nhau {distance}, gần hơn khoảng cách ngắn nhất {limit}.",
   "checks.spacingLong":

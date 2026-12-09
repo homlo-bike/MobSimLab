@@ -10,6 +10,7 @@ export const workspaceUiPt = {
   "checks.lastOpened": "como na última abertura",
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
+  "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
   "checks.spacingShort":
     "{line}: as paragens {from} e {to} estão a {distance}, mais perto do que a distância mínima de {limit}.",
   "checks.spacingLong":

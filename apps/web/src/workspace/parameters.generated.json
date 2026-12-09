@@ -5831,6 +5831,20 @@
    }
   },
   {
+   "id": "street.stop_junction_clearance_m",
+   "label": "Street lines: warn when a stop is closer than this to the junction ahead",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     15,
+     20,
+     30
+    ]
+   }
+  },
+  {
    "id": "track.running_side",
    "label": "Running side for new double track",
    "group": "Depots and streets",

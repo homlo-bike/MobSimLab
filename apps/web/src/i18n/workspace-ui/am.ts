@@ -9,6 +9,7 @@ export const workspaceUiAm = {
   "checks.lastOpened": "ለመጨረሻ ጊዜ ሲከፈት እንደነበረው",
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
+  "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
   "checks.spacingShort": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከአጭሩ ርቀት {limit} ይቀርባሉ።",
   "checks.spacingLong": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከረጅሙ ርቀት {limit} ይርቃሉ።",
   "checkRule.curve_radius": "የኩርባ ራዲየስ",

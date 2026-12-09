@@ -10,6 +10,7 @@ export const workspaceUiIg = {
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
+  "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
   "checks.spacingShort":
     "{line}: ebe nkwụsị {from} na {to} dị {distance} iche, ha dị nso karịa oghere kacha nso nke {limit}.",
   "checks.spacingLong":

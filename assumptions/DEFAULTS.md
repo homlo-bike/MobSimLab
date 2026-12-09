@@ -2656,6 +2656,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 500 | 1000 | 2000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km. |
 
+### Street lines: warn when a stop is closer than this to the junction ahead
+
+`street.stop_junction_clearance_m` · unit: m · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 15 | 20 | 30 | educated-guess | unverified | [gdci-gsdg](#src-gdci-gsdg), [tcqsm3](#src-tcqsm3) | A bus standing at a stop just before a junction blocks the junction or the lanes turning into it, and hides people crossing in front of it. International street design guidance places near-side stops back from the stop line by at least a bus length or more; far-side stops, past the junction, avoid it. 0 turns the check off. |
+
 ### Running side for new double track
 
 `track.running_side` · unit: side · used by: new double track, signal placement

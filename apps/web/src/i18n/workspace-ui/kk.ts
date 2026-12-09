@@ -10,6 +10,7 @@ export const workspaceUiKk = {
   "checks.lastOpened": "соңғы рет ашылғандағыдай",
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
+  "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
   "checks.spacingShort":
     "{line}: {from} және {to} аялдамаларының арасы {distance}, бұл ең қысқа қашықтық {limit} мәнінен жақын.",
   "checks.spacingLong":

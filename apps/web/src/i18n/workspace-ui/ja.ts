@@ -10,6 +10,7 @@ export const workspaceUiJa = {
   "checks.lastOpened": "最後に開いたときの状態",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
+  "checkRule.stop_near_junction": "交差点直前の停留所",
   "checks.spacingShort":
     "{line}: 停留所 {from} と {to} の間隔は {distance} で、最短間隔 {limit} より短いです。",
   "checks.spacingLong":
