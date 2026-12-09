@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} dibuat untuk rel yang bersilangan pada {ratio} ({angle}). Rel-rel ini bersilangan pada {actual_ratio} ({actual_angle}): ubah sudut di antara keduanya.",
   "rail.station.double_track_narrows": "Di {station} jalur ganda berfungsi seperti jalur tunggal: rel di satu sisi tersambung ke rel stasiun {a} dan di sisi lain ke {b}, sehingga hanya rel stasiun {through} yang tembus dan kereta dari kedua arah memakainya bersama. Sambungkan kedua sisi ke dua rel stasiun yang sama.",
   "rail.station.platform_short": "{station}: peron {platform} terlalu pendek untuk kereta {train} ditambah toleransi berhenti {tolerance}.",
+  "rail.station.platform_curved": "{station}: rel di sepanjang peron melengkung dengan jari-jari {radius}, di bawah {min}: celah antara pintu kereta dan tepi peron terlalu lebar untuk naik dengan aman tanpa anak tangga. Letakkan peron di rel yang lebih lurus.",
   "rail.station.terminus_no_crossover_ahead": "Ujung depan {station} adalah terminus tanpa penyeberangan rel pada pendekatannya: kereta tidak dapat berpindah rel untuk berbalik arah.",
   "rail.station.terminus_no_crossover_rear": "Ujung belakang {station} adalah terminus tanpa penyeberangan rel pada pendekatannya: kereta tidak dapat berpindah rel untuk berbalik arah.",
   "rail.station.track_unreached": "Tidak ada rel yang tersambung ke rel stasiun {track} di {station} di ujung mana pun, sehingga tidak ada kereta yang mencapai peronnya. Sambungkan ke jalur atau hapus dari stasiun.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Hanya halte yang memiliki sisi.",
   "street.line.stop_closed": "Tata letak jalan di tab GIS menutup {street} untuk bus dan tidak ada jalan lain di dekatnya. Pindahkan halte atau beri bus lajur di {street}.",
   "street.line.stop_moved": "Tata letak jalan di tab GIS menutup {from} untuk bus, jadi halte ini dilayani dari {to}, berjarak {distance}. Pindahkan halte atau beri bus lajur di {from}.",
+  "street.line.stop_near_junction": "Halte ini hanya {distance} sebelum persimpangan di depan, lebih dekat dari {limit}: kendaraan yang berhenti di sini menghalangi persimpangan atau lajur belok. Pindahkan halte mundur, atau ke seberang persimpangan.",
   "street.line.stop_not_by_road": "Halte ini tidak berada di samping jalan yang dapat dilalui.",
   "street.line.turning_detour": "Berbalik arah menambah {extra} ({length}, bukan {direct}). Pertimbangkan meletakkan halte ujung di tempat kendaraan dapat berbalik: terminal bus, putaran balik, bundaran, atau blok yang dapat dikelilinginya.",
   "street.line.two_stops": "Trayek memerlukan setidaknya dua halte. Jadikan titik sebagai halte.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "hitungan permintaan belum selesai; matriks mobil berasal dari perjalanannya",
   "api.simulation.line_design_no_options": "rancangan trayek ini tidak punya opsi untuk disimpan",
   "api.simulation.no_such_demand_run": "tidak ada proses permintaan seperti itu di proyek ini",
-  "api.simulation.no_such_line_design": "tidak ada rancangan trayek seperti itu di proyek ini"
+  "api.simulation.no_such_line_design": "tidak ada rancangan trayek seperti itu di proyek ini",
+  "api.tokens.unknown": "token API ini tidak dikenal, kedaluwarsa, atau dicabut",
+  "api.tokens.lacks_permission": "token API ini tidak memiliki izin yang diperlukan",
+  "api.tokens.read_only": "token API ini hanya boleh membaca proyek",
+  "api.tokens.no_manage": "token API ini tidak boleh mengelola proyek (anggota, berbagi, mengarsipkan, atau menghapus)",
+  "api.tokens.tick_permission": "centang setidaknya satu izin",
+  "api.tokens.choose_projects": "pilih semua proyek atau setidaknya satu proyek",
+  "api.tokens.only_member_projects": "token hanya dapat menjangkau proyek tempat Anda menjadi anggota",
+  "api.tokens.not_found": "token API itu tidak ada"
 }

@@ -1787,6 +1787,17 @@ export const editorsJa = {
   "street.loadingAreas": "乗降場所",
   "street.loadingAreasHelp":
     "この停留所で同時に乗降できるバスの台数。空欄：ライブラリの値。路線が停留所を共有する場合は最大の数を使います。",
+  "street.stopLength": "長さ (m)",
+  "street.stopLengthHelp":
+    "縁石に沿った停留所の長さ。空欄：チェックしません。乗降場所に必要な長さより短いとチェックが警告します。",
+  "street.kerbHeight": "縁石の高さ (mm)",
+  "street.brtRunning": "バス専用レーン",
+  "street.brtRunningUnset": "未設定",
+  "street.brtRunningMedian": "道路中央",
+  "street.brtRunningSide": "縁石沿い",
+  "street.brtPassingLanes": "駅の追い越し車線",
+  "street.kerbHeightHelp":
+    "車道からの縁石またはホームの高さ。空欄：チェックしません。車両の床までの段差が段差なし乗降には大きすぎるとチェックが警告します。",
   "capacity.street.together":
     "すべての道路路線が一緒に運行しました。異なる路線のバスが共有停留所で出会い、乗降場所がすべて埋まると列に並びます。",
   "acc.title": "目的地へのアクセス",

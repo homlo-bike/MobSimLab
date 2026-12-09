@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "An gina {slip} ne ga dogayen da ke haɗuwa a {ratio} ({angle}). Waɗannan dogaye suna haɗuwa a {actual_ratio} ({actual_angle}): canza kusurwar da ke tsakaninsu.",
   "rail.station.double_track_narrows": "A {station} hanya biyu tana aiki kamar hanya ɗaya: hanyoyin gefe ɗaya suna haɗuwa da hanyoyin tasha {a}, na ɗaya gefen kuma da {b}, don haka hanyar tasha {through} kaɗai ke wucewa kuma jiragen ɓangarorin biyu suna raba ta. Haɗa ɓangarorin biyu da hanyoyin tasha biyu iri ɗaya.",
   "rail.station.platform_short": "{station}: dandamali {platform} ya yi gajere ga jirgin ƙasa {train} tare da jurewar tsayawa ta {tolerance}.",
+  "rail.station.platform_curved": "{station}: layin dogo da ke gefen dandali yana lanƙwasa da radius {radius}, ƙasa da {min}: tazarar da ke tsakanin ƙofofin jirgi da gefen dandali ta yi faɗi sosai don hawa lafiya ba tare da mataki ba. Sanya dandalin a kan layi mafi miƙewa.",
   "rail.station.terminus_no_crossover_ahead": "Ƙarshen gaba na {station} tashar ƙarshe ce ba tare da makunnin ketarewa a kusanci ba: jiragen ƙasa ba za su iya canza dogo don juyawa ba.",
   "rail.station.terminus_no_crossover_rear": "Ƙarshen baya na {station} tashar ƙarshe ce ba tare da makunnin ketarewa a kusanci ba: jiragen ƙasa ba za su iya canza dogo don juyawa ba.",
   "rail.station.track_unreached": "Babu hanyar da ke haɗuwa da hanyar tasha {track} a {station} a kowane ƙarshe, don haka babu jirgin da ke isa dandalinta. Haɗa ta da layi ko cire ta daga tashar.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Tashoshi kawai ke da gefe.",
   "street.line.stop_closed": "Tsarin titi a shafin GIS yana rufe {street} ga bas kuma babu wani titi kusa. Matsar da tashar ko ba bas hanya a {street}.",
   "street.line.stop_moved": "Tsarin titi a shafin GIS yana rufe {from} ga bas, don haka ana hidimar wannan tasha daga {to}, nisan {distance}. Matsar da tashar ko ba bas hanya a {from}.",
+  "street.line.stop_near_junction": "Wannan tasha tana da nisan {distance} kawai kafin mahaɗar gaba, ƙasa da {limit}: abin hawa da ya tsaya a nan yana toshe mahaɗar ko hanyoyin juyawa. Mayar da tashar baya, ko bayan mahaɗar.",
   "street.line.stop_not_by_road": "Wannan tasha ba ta kusa da titin da ake iya amfani da shi.",
   "street.line.turning_detour": "Juyawa yana ƙara {extra} ({length} maimakon {direct}). Yi la'akari da sanya tashar ƙarshe inda abin hawa zai iya juyawa: tashar bas, madaukin juyawa, kewaye ko unguwar da zai iya zagayawa.",
   "street.line.two_stops": "Layi yana buƙatar aƙalla tashoshi biyu. Mai da wurare zuwa tashoshi.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "lissafin buƙata bai kammala ba tukuna; matrix na motoci yana fitowa daga tafiye-tafiyensa",
   "api.simulation.line_design_no_options": "wannan tsarin hanya ba shi da zaɓuɓɓukan da za a ajiye",
   "api.simulation.no_such_demand_run": "babu irin wannan aikin buƙata a wannan aikin",
-  "api.simulation.no_such_line_design": "babu irin wannan tsarin hanya a wannan aikin"
+  "api.simulation.no_such_line_design": "babu irin wannan tsarin hanya a wannan aikin",
+  "api.tokens.unknown": "wannan alamar API ba a san ta ba, wa'adinta ya ƙare ko an soke ta",
+  "api.tokens.lacks_permission": "wannan alamar API ba ta da izinin da ake buƙata",
+  "api.tokens.read_only": "wannan alamar API tana iya karanta ayyuka kawai",
+  "api.tokens.no_manage": "wannan alamar API ba za ta iya sarrafa ayyuka ba (mambobi, rabawa, ajiyewa ko sharewa)",
+  "api.tokens.tick_permission": "zaɓi aƙalla izini ɗaya",
+  "api.tokens.choose_projects": "zaɓi duk ayyuka ko aƙalla aiki ɗaya",
+  "api.tokens.only_member_projects": "alama tana iya kaiwa ga ayyukan da kake memba kawai",
+  "api.tokens.not_found": "babu irin wannan alamar API"
 }

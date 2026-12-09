@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} được chế tạo cho đường ray giao nhau ở {ratio} ({angle}). Các đường ray này giao nhau ở {actual_ratio} ({actual_angle}): hãy thay đổi góc giữa chúng.",
   "rail.station.double_track_narrows": "Qua {station}, đường đôi hoạt động như đường đơn: các đường ray một phía nối vào đường ga {a}, phía kia nối vào {b}, nên chỉ đường ga {through} chạy thông và tàu hai chiều dùng chung. Hãy nối cả hai phía vào cùng hai đường ga.",
   "rail.station.platform_short": "{station}: sân ga {platform} quá ngắn cho đoàn tàu {train} cộng dung sai dừng {tolerance}.",
+  "rail.station.platform_curved": "{station}: đường ray dọc sân ga cong với bán kính {radius}, nhỏ hơn {min}: khe hở giữa cửa tàu và mép sân ga quá rộng để lên tàu an toàn, không bậc. Hãy đặt sân ga trên đoạn ray thẳng hơn.",
   "rail.station.terminus_no_crossover_ahead": "Đầu phía trước của {station} là ga cụt không có đường chuyển tuyến (crossover) trên đoạn tiếp cận: tàu không thể đổi đường ray để quay đầu.",
   "rail.station.terminus_no_crossover_rear": "Đầu phía sau của {station} là ga cụt không có đường chuyển tuyến (crossover) trên đoạn tiếp cận: tàu không thể đổi đường ray để quay đầu.",
   "rail.station.track_unreached": "Không đường ray nào nối vào đường ga {track} ở {station} ở cả hai đầu, nên không tàu nào tới được sân ga của nó. Hãy nối nó vào tuyến hoặc bỏ khỏi ga.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Chỉ điểm dừng mới có phía.",
   "street.line.stop_closed": "Bố cục phố trong thẻ GIS đóng {street} với xe buýt và không có phố nào khác gần đó. Hãy di chuyển điểm dừng hoặc dành làn cho xe buýt trên {street}.",
   "street.line.stop_moved": "Bố cục phố trong thẻ GIS đóng {from} với xe buýt, nên điểm dừng này được phục vụ từ {to}, cách {distance}. Hãy di chuyển điểm dừng hoặc dành làn cho xe buýt trên {from}.",
+  "street.line.stop_near_junction": "Điểm dừng này chỉ cách giao lộ phía trước {distance}, gần hơn {limit}: xe dừng ở đây chắn giao lộ hoặc làn rẽ. Hãy dời điểm dừng lùi lại, hoặc qua khỏi giao lộ.",
   "street.line.stop_not_by_road": "Điểm dừng này không nằm cạnh đường mà xe đi được.",
   "street.line.turning_detour": "Việc quay đầu làm tăng thêm {extra} ({length} thay vì {direct}). Hãy cân nhắc đặt bến cuối ở nơi xe quay đầu được: bến xe, vòng quay đầu, vòng xuyến hoặc một khối nhà xe có thể chạy vòng quanh.",
   "street.line.two_stops": "Một tuyến cần ít nhất hai điểm dừng. Hãy chuyển các điểm thành điểm dừng.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "lần chạy nhu cầu chưa xong; ma trận ô tô lấy từ các chuyến của nó",
   "api.simulation.line_design_no_options": "thiết kế tuyến này không có phương án nào để lưu",
   "api.simulation.no_such_demand_run": "không có lần chạy nhu cầu như vậy trong dự án này",
-  "api.simulation.no_such_line_design": "không có thiết kế tuyến như vậy trong dự án này"
+  "api.simulation.no_such_line_design": "không có thiết kế tuyến như vậy trong dự án này",
+  "api.tokens.unknown": "mã API này không xác định, đã hết hạn hoặc đã bị thu hồi",
+  "api.tokens.lacks_permission": "mã API này không có quyền cần thiết",
+  "api.tokens.read_only": "mã API này chỉ được đọc dự án",
+  "api.tokens.no_manage": "mã API này không được quản lý dự án (thành viên, chia sẻ, lưu trữ hoặc xóa)",
+  "api.tokens.tick_permission": "hãy đánh dấu ít nhất một quyền",
+  "api.tokens.choose_projects": "hãy chọn mọi dự án hoặc ít nhất một dự án",
+  "api.tokens.only_member_projects": "mã chỉ có thể truy cập các dự án bạn là thành viên",
+  "api.tokens.not_found": "không có mã API này"
 }

@@ -4,7 +4,12 @@ import { calendarVi } from "./calendar/vi";
 import { editorsVi } from "./editors/vi";
 import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
+import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
+import { agentExtrasVi } from "./agent-extras/vi";
+import { agentSessionsVi } from "./agent-sessions/vi";
+import { agentChatVi } from "./agent-chat/vi";
+import { agentAdminVi } from "./agent-admin/vi";
 import { depotsVi } from "./depots/vi";
 import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
@@ -388,6 +393,25 @@ export const vi: Messages = {
   "prefs.checkAsFound": "Như kiểm tra phát hiện",
   "prefs.checkOff": "Tắt",
   "prefs.checkRecommendation": "Khuyến nghị",
+  "prefs.customTitle": "Quy tắc riêng",
+  "prefs.customIntro":
+    "Quy tắc dự án tự đặt: đo gì, cho phương thức nào, giá trị tối thiểu hoặc tối đa, và kiểm tra hiển thị vi phạm thế nào.",
+  "prefs.customName": "Tên quy tắc",
+  "prefs.customMeasure": "Đại lượng",
+  "prefs.customMeasure.stop_spacing": "Khoảng cách giữa các điểm dừng liên tiếp",
+  "prefs.customMeasure.line_length": "Chiều dài tuyến",
+  "prefs.customMeasure.platform_length": "Chiều dài sân ga",
+  "prefs.customMeasure.stop_length": "Chiều dài điểm dừng",
+  "prefs.customMeasure.kerb_height": "Chiều cao vỉa",
+  "prefs.customMode": "Phương thức",
+  "prefs.customAllModes": "Mọi phương thức",
+  "prefs.customBound": "Tối thiểu hoặc tối đa",
+  "prefs.customAtLeast": "Ít nhất",
+  "prefs.customAtMost": "Nhiều nhất",
+  "prefs.customLimit": "Giới hạn",
+  "prefs.customSeverity": "Hiển thị là",
+  "prefs.customDelete": "Xóa quy tắc",
+  "prefs.customAdd": "Thêm quy tắc",
   "prefs.rulesNoRailMode":
     "Dự án không dùng phương thức đường sắt nào, nên không có giá trị thiết kế đường sắt để đặt.",
   "prefs.spacingMin": "Ngắn nhất",
@@ -609,7 +633,12 @@ export const vi: Messages = {
   ...fleetVi,
   ...timetablesVi,
   ...commentsVi,
+  ...apiTokensVi,
   ...liveVi,
+  ...agentExtrasVi,
+  ...agentSessionsVi,
+  ...agentChatVi,
+  ...agentAdminVi,
   ...mslabVi,
   ...areaVi,
   ...workspaceUiVi,

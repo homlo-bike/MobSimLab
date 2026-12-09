@@ -355,7 +355,11 @@
     "08129c5c": "test du système : lignes routières se rencontrant aux arrêts communs",
     "04549c99": "évaluation : niveaux de confiance",
     "d70e623e": "évaluation : gain d'affluence",
-    "8947db2d": "évaluation : gain de fiabilité"
+    "8947db2d": "évaluation : gain de fiabilité",
+    "1a185e53": "vérification de la marche de correspondance",
+    "b6150b53": "vérification des quais en courbe ou en pente",
+    "cc693d4f": "vérification de la longueur d'arrêt",
+    "e0851404": "vérification de la montée de plain-pied"
   },
   "rationale": {
     "009596c6": "Charges de référence de l'EN 15663 pour le service urbain et suburbain ; 6/m² en charge écrasante.",
@@ -1302,6 +1306,15 @@
     "e48520c1": "Une onde verte est calée un peu sous la vitesse limite, pour que les voitures qui la suivent aient le vert : environ 45 km/h dans une rue à 50 km/h. Un corridor peut fixer sa propre vitesse.",
     "298bcb1f": "Les connecteurs de zone représentent les rues où commencent et finissent les déplacements d’une zone. Environ 300 m couvrent quelques îlots autour du centre d’une zone urbaine ; si aucune rue ouverte aux voitures n’est aussi proche, les trois plus proches sont prises. Prendre plus pour de grandes zones rurales.",
     "3cb72455": "Le dispositif de réacheminement de SUMO permet à chaque voiture de choisir à nouveau son itinéraire d’après les temps de parcours observés, si bien que les voitures quittent une rue dont une voie a été donnée aux bus. Toutes les 60 s est courant en ville ; 0 désactive le réacheminement en roulant.",
-    "7c8bf643": "TAG M3.1 demande que plus de 85 % des flux comptés aient un GEH inférieur à 5 pour accepter un modèle de l’année de base. Le GEH compare voitures comptées et simulées par heure de sorte que petits et grands flux soient jugés de la même façon."
+    "7c8bf643": "TAG M3.1 demande que plus de 85 % des flux comptés aient un GEH inférieur à 5 pour accepter un modèle de l’année de base. Le GEH compare voitures comptées et simulées par heure de sorte que petits et grands flux soient jugés de la même façon.",
+    "09c0284d": "Un bus arrêté juste avant un carrefour le bloque, ou bloque les voies de tourne-à-gauche et à droite. Les guides d'aménagement des rues placent les arrêts avant le carrefour au moins une longueur de bus en retrait de la ligne d'arrêt, ou après le carrefour. 0 désactive la vérification.",
+    "f22a31ac": "Là où deux lignes se croisent, les voyageurs changent à leurs arrêts les plus proches, et une marche de plus de quelques centaines de mètres fait perdre des voyageurs. Des arrêts des deux lignes près du croisement gardent la correspondance courte.",
+    "56485a4b": "La STI INF place les nouveaux quais le long de voies d'au moins 300 m de rayon : dans des courbes plus serrées, la lacune entre les portes et le bord du quai est trop large pour monter en sécurité et de plain-pied. Article à vérifier.",
+    "2b99d742": "En courbe, les portes du milieu ou les extrémités d'un tram s'écartent du bord du quai. Les arrêts sont mieux en alignement droit ; sous environ 150 m, les lacunes sont trop larges pour les fauteuils roulants.",
+    "1865497d": "Chaque poste à quai est aussi long que le bus plus quelques mètres pour entrer et sortir derrière le bus de devant ; l'arrêt en a besoin pour chaque poste.",
+    "e1e8ff82": "Les bus urbains à plancher bas, les trolleybus et la plupart des véhicules BHNS ont un plancher d'environ 320 à 360 mm aux portes.",
+    "163ccd31": "Les autocars ont un plancher haut avec des marches à la porte ; les interurbains à entrée basse environ 340 mm.",
+    "3453908d": "Un bus à plancher bas avec agenouillement abaisse sa porte d'environ 70 mm ; avec une bordure rehaussée d'environ 160 à 180 mm, la marche restante se franchit par une courte rampe.",
+    "742ffc18": "Le BRT Standard attend un embarquement de plain-pied : le quai à la hauteur du plancher du bus, avec seulement une petite lacune."
   }
 }

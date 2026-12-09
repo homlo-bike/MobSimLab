@@ -1,10 +1,15 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type SessionChoice, SessionProject, sessionProjectIds, sessionUnchosen } from "./SessionProject";
 import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer";
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
+import { AgentChanges } from "./AgentChanges";
+import { ConnectionSettings } from "./ConnectionSettings";
+import { AgentOffers } from "./AgentOffers";
+import { Proposals } from "./Proposals";
 
 /** A registered OAuth client, as Admins see it. */
 interface AgentClient {
@@ -28,6 +33,8 @@ interface Connection {
   lastUsedAt: string | null;
   expiresAt: string | null;
   recentActions: { at: string; action: string; tool: string | null }[];
+  /** The projects the session works in, or null for an account session. */
+  projects: { id: string; name: string }[] | null;
 }
 
 interface ScenarioRow {
@@ -50,7 +57,8 @@ const when = (s: string | null) => (s ? formatDateTime(s) : tNow("agents.never")
 /**
  * AI agents (ADR-0035): how to connect Claude or another MCP client, the connected agents with their recent
  * actions and a disconnect button, personal access tokens, the scenarios agents made (shown on the map with
- * their 15-minute walk catchment), and for Admins the client registration switch.
+ * their 15-minute walk catchment), the agents Admins set up for the person to accept, and for Admins the client
+ * registration switch.
  */
 export function AgentsPanel({
   role,
@@ -70,9 +78,17 @@ export function AgentsPanel({
   const [registration, setRegistration] = useState<boolean | null>(null);
   const [clients, setClients] = useState<AgentClient[]>([]);
   const [newToken, setNewToken] = useState<string | null>(null);
+  // Where the new token was made: the token form, or accepting an agent an Admin set up.
+  const [tokenFrom, setTokenFrom] = useState<"pat" | "offer">("pat");
   const [copied, setCopied] = useState(false);
   // The connection or client whose removal waits for a second click, asked in its own row.
   const [asking, setAsking] = useState<string | null>(null);
+  // The connection whose settings (projects, daily limits) are open.
+  const [opened, setOpened] = useState<string | null>(null);
+  // The projects a new token's session works in, or an account session; chosen on purpose.
+  const [tokenProject, setTokenProject] = useState<SessionChoice>([]);
+  // The connection whose changes (with undo) are open.
+  const [changesOf, setChangesOf] = useState<string | null>(null);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const admin = role === "owner" || role === "admin";
@@ -117,8 +133,10 @@ export function AgentsPanel({
         name: String(f.get("name") ?? ""),
         scopes,
         expiresInDays: Number(f.get("days") ?? 30),
+        projectIds: sessionProjectIds(tokenProject),
       });
       setNewToken(r.token);
+      setTokenFrom("pat");
       setCopied(false);
       await reload();
     });
@@ -142,6 +160,27 @@ export function AgentsPanel({
     onClose();
   };
 
+  /** The token just made, shown once, with a button to copy it. */
+  const tokenBox = (token: string) => (
+    <p className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
+      {t("agents.copyNow")} <code className="select-all break-all">{token}</code>{" "}
+      <button
+        type="button"
+        className="btn"
+        onClick={() => {
+          // Without clipboard access (plain http, or permission refused) the token stays selectable.
+          navigator.clipboard?.writeText(token).then(
+            () => setCopied(true),
+            () => setCopied(false),
+          );
+        }}
+      >
+        {t("depot.copy")}
+      </button>{" "}
+      <span role="status">{copied && t("share.copied")}</span>
+    </p>
+  );
+
   return (
     <Dialog title={t("user.agents")} onClose={close} width="max-w-2xl">
       <div className="space-y-6 text-sm">
@@ -160,6 +199,20 @@ export function AgentsPanel({
             </code>
           </section>
         )}
+        {allowed && <Proposals csrfToken={csrfToken} />}
+        {allowed && (
+          <AgentOffers
+            csrfToken={csrfToken}
+            run={run}
+            onToken={async (token) => {
+              setNewToken(token);
+              setTokenFrom("offer");
+              setCopied(false);
+              await reload();
+            }}
+          />
+        )}
+        {allowed && newToken && tokenFrom === "offer" && tokenBox(newToken)}
         {allowed && (
           <section aria-label={t("agents.connected")}>
             <h3 className="caps mb-2">{t("agents.connectedTitle")}</h3>
@@ -178,6 +231,22 @@ export function AgentsPanel({
                     <button
                       type="button"
                       className="btn ms-auto"
+                      aria-expanded={changesOf === c.id}
+                      onClick={() => setChangesOf(changesOf === c.id ? null : c.id)}
+                    >
+                      {t("agentx.changes")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      aria-expanded={opened === c.id}
+                      onClick={() => setOpened(opened === c.id ? null : c.id)}
+                    >
+                      {t("agentx.settings")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
                       aria-expanded={asking === c.id}
                       onClick={() => setAsking(asking === c.id ? null : c.id)}
                     >
@@ -199,10 +268,17 @@ export function AgentsPanel({
                       }}
                     />
                   )}
+                  <div className="font-medium" data-testid="connection-project">
+                    {c.projects
+                      ? t("session.inProject", { projects: c.projects.map((x) => x.name).join(", ") })
+                      : t("session.accountBadge")}
+                  </div>
                   <div className="text-slate-600">
                     {t("agents.lastUsed", { scopes: c.scopes.join(", "), when: when(c.lastUsedAt) })}
                     {c.expiresAt && t("agents.expires", { when: when(c.expiresAt) })}
                   </div>
+                  {opened === c.id && <ConnectionSettings connectionId={c.id} csrfToken={csrfToken} />}
+                  {changesOf === c.id && <AgentChanges connectionId={c.id} csrfToken={csrfToken} />}
                   {c.recentActions.length > 0 && (
                     <div className="text-slate-600">
                       {t("agents.recent", {
@@ -218,25 +294,7 @@ export function AgentsPanel({
         {allowed && info && (
           <section aria-label={t("agents.pat")}>
             <h3 className="caps mb-2">{t("agents.patTitle")}</h3>
-            {newToken && (
-              <p className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
-                {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>{" "}
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    // Without clipboard access (plain http, or permission refused) the token stays selectable.
-                    navigator.clipboard?.writeText(newToken).then(
-                      () => setCopied(true),
-                      () => setCopied(false),
-                    );
-                  }}
-                >
-                  {t("depot.copy")}
-                </button>{" "}
-                <span role="status">{copied && t("share.copied")}</span>
-              </p>
-            )}
+            {newToken && tokenFrom === "pat" && tokenBox(newToken)}
             <form onSubmit={createToken} className="flex flex-wrap items-center gap-3">
               <input name="name" required placeholder={t("agents.name")} className="input min-w-0 flex-1" />
               {info.scopes.map((s) => (
@@ -249,7 +307,10 @@ export function AgentsPanel({
                 {t("agents.days")}
                 <input name="days" type="number" min={1} max={365} defaultValue={30} className="input w-20" />
               </label>
-              <button type="submit" className="btn btn-pri">
+              <div className="w-full">
+                <SessionProject value={tokenProject} onChange={setTokenProject} />
+              </div>
+              <button type="submit" className="btn btn-pri" disabled={sessionUnchosen(tokenProject)}>
                 {t("agents.create")}
               </button>
             </form>

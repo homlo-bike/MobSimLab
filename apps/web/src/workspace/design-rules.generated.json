@@ -962,6 +962,70 @@
    }
   },
   {
+   "field": "platform_min_radius_m",
+   "label": "Smallest radius of track along a platform",
+   "unit": "m",
+   "engine": true,
+   "modes": {
+    "tram": {
+     "key": "platform.min_radius_m",
+     "values": [
+      100,
+      150,
+      300
+     ]
+    },
+    "light_rail": {
+     "key": "platform.min_radius_m",
+     "values": [
+      100,
+      150,
+      300
+     ]
+    },
+    "metro": {
+     "key": "platform.min_radius_m",
+     "values": [
+      300,
+      300,
+      500
+     ]
+    },
+    "commuter_rail": {
+     "key": "platform.min_radius_m",
+     "values": [
+      300,
+      300,
+      500
+     ]
+    },
+    "regional_rail": {
+     "key": "platform.min_radius_m",
+     "values": [
+      300,
+      300,
+      500
+     ]
+    },
+    "long_distance_rail": {
+     "key": "platform.min_radius_m",
+     "values": [
+      300,
+      300,
+      500
+     ]
+    },
+    "high_speed_rail": {
+     "key": "platform.min_radius_m",
+     "values": [
+      300,
+      300,
+      500
+     ]
+    }
+   }
+  },
+  {
    "field": "acceleration_ms2",
    "label": "Acceleration (initial, at low speed)",
    "unit": "m/s²",
@@ -1825,6 +1889,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -1877,6 +1942,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -1929,6 +1995,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -1981,6 +2048,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -2033,6 +2101,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -2085,6 +2154,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -2137,6 +2207,7 @@
    "platform_edge_offset_m": "platform.edge_offset_m",
    "platform_height_mm": "mode.platform_height_mm",
    "platform_length_m": "mode.platform_length_m",
+   "platform_min_radius_m": "platform.min_radius_m",
    "policy_headway_offpeak_min": "timetable.policy_headway_offpeak_min",
    "policy_headway_peak_min": "timetable.policy_headway_peak_min",
    "recommended_radius_m": "mode.recommended_curve_radius_m",
@@ -2188,6 +2259,31 @@
    ],
    "messages": [
     "web.stop_spacing"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "transfer_walk",
+   "label": "Transfer walk",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus",
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "web.transfer_walk"
    ],
    "fields": [],
    "cite": "TCQSM",
@@ -2266,6 +2362,54 @@
    "fields": [
     "platform_length_m",
     "stopping_tolerance_m"
+   ],
+   "cite": "EU TSI INF",
+   "sources": [
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "platform_width",
+   "label": "Platform width",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "web.platform_width"
+   ],
+   "fields": [
+    "side_platform_width_m",
+    "island_platform_width_m"
+   ],
+   "cite": "EU TSI PRM",
+   "sources": [
+    "tsi-prm"
+   ]
+  },
+  {
+   "id": "platform_alignment",
+   "label": "Platforms on curves or slopes",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.station.platform_curved",
+    "rail.terrain.station_street_falls"
+   ],
+   "fields": [
+    "platform_min_radius_m"
    ],
    "cite": "EU TSI INF",
    "sources": [
@@ -2464,6 +2608,76 @@
    "sources": [
     "tcqsm3",
     "gdci-gsdg"
+   ]
+  },
+  {
+   "id": "stop_near_junction",
+   "label": "Stop just before a junction",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "street.line.stop_near_junction"
+   ],
+   "fields": [],
+   "cite": "Global Street Design Guide; TCQSM",
+   "sources": [
+    "gdci-gsdg",
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "stop_length",
+   "label": "Stop length for its loading areas",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "web.stop_length"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "step_free_stops",
+   "label": "Step-free boarding at stops",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "web.stop_step"
+   ],
+   "fields": [],
+   "cite": "BRT Standard",
+   "sources": [
+    "itdp-brt-standard"
+   ]
+  },
+  {
+   "id": "brt_corridor",
+   "label": "BRT corridor layout",
+   "modes": [
+    "brt"
+   ],
+   "messages": [
+    "web.brt_corridor"
+   ],
+   "fields": [],
+   "cite": "BRT Standard",
+   "sources": [
+    "itdp-brt-standard"
    ]
   },
   {

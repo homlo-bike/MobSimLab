@@ -9,6 +9,32 @@ export const workspaceUiZh = {
   "checks.lastOpened": "上次打开时的状态",
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
+  "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checks.customGroup": "自定义规则",
+  "checks.customMin": "{rule}：{what} 为 {value}，低于最小值 {limit}。",
+  "checks.customMax": "{rule}：{what} 为 {value}，高于最大值 {limit}。",
+  "checkRule.brt_corridor": "BRT 走廊布局",
+  "checks.brtSide":
+    "{line}：专用道沿路缘设置，转弯、停车车辆和装卸货会造成干扰。BRT Standard 对道路中央的专用道评分最高。",
+  "checks.brtNoPassing":
+    "{line}：车站没有超车道，站台上的公交会阻挡后车，快线也无法超车。BRT Standard 建议在车站设置超车道。",
+  "checkRule.stop_length": "站点长度与上下客车位",
+  "checkRule.step_free_stops": "站点无台阶上下车",
+  "checks.stopShort":
+    "{line}：站点 {stop} 长 {length}，但 {areas} 个上下客车位（车长 {vehicle}）需要 {need}。公交车会在站后车道排队。",
+  "checks.stopStepUp":
+    "{line}：站点 {stop}：路缘高 {kerb}，车辆地板 {floor}，向上台阶 {step}，超过 {limit}。请加高路缘以实现无台阶上下车。",
+  "checks.stopStepDown":
+    "{line}：站点 {stop}：路缘高 {kerb}，比车辆地板 {floor} 高 {step}，超过 {limit}。请降低路缘，否则车门无法在其上方打开。",
+  "checkRule.platform_width": "站台宽度",
+  "checkRule.platform_alignment": "曲线或坡道上的站台",
+  "checks.platformWidthSide":
+    "{mode}：侧式站台宽 {width}，小于最小值 {min}（{stations}）。候车乘客挤在站台边缘的危险区。请在设计规则中加宽。",
+  "checks.platformWidthIsland":
+    "{mode}：岛式站台宽 {width}，小于最小值 {min}（{stations}）。候车乘客挤在站台边缘的危险区。请在设计规则中加宽。",
+  "checkRule.transfer_walk": "换乘步行距离",
+  "checks.transferWalk":
+    "{a} 与 {b} 相交，但两者最近的站点 {from} 和 {to} 相距 {distance}，超过 {limit}：换乘乘客需步行很远。请在交叉处附近为两条线路各设一个站点。",
   "checks.spacingShort": "{line}：站点 {from} 与 {to} 相距 {distance}，小于最短站间距 {limit}。",
   "checks.spacingLong": "{line}：站点 {from} 与 {to} 相距 {distance}，大于最长站间距 {limit}。",
   "checkRule.curve_radius": "曲线半径",

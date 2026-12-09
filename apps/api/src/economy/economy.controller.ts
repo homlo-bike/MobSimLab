@@ -8,6 +8,7 @@ import { WorldBankError } from "../gateway/worldbank.client";
 import { Requires } from "../iam/requires";
 import { COUNTRY_SOURCE, EconomyService, namesCountry } from "./economy.service";
 import { parseNamed as parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const atQuery = z.object({
   lon: z.coerce.number().min(-180).max(180),
@@ -27,6 +28,7 @@ const codeQuery = z.object({ code: z.string().regex(/^[A-Za-z]{2,3}$/), project:
  * location from the OpenStreetMap boundaries, and the World Bank's indicators for it. Members only:
  * uncached answers cost requests to the providers.
  */
+@ApiTag("Economy and benefits", "Country figures, population and areas for costs, benefits and appraisal.")
 @Controller("api/economy")
 export class EconomyController {
   constructor(
@@ -40,6 +42,12 @@ export class EconomyController {
    * Inputs: ?lon=&lat=. Output: { iso3, iso2, name (null codes at sea), source }.
    */
   @Get("country-at")
+  @ApiDoc({
+    summary: "The country a point lies in",
+    description: "Inputs: ?lon=&lat=.",
+    returns: "{ iso3, iso2, name (null codes at sea), source }.",
+    query: atQuery,
+  })
   @Requires("instance.read")
   async countryAt(@Query() q: unknown, @Req() req: MslRequest) {
     const { lon, lat, project } = parse(atQuery, q);
@@ -65,6 +73,11 @@ export class EconomyController {
 
   /** Purpose: the countries the World Bank has data for. Output: { countries: [{ iso3, iso2, name }] }. */
   @Get("countries")
+  @ApiDoc({
+    summary: "The countries the World Bank has data for",
+    returns: "{ countries: [{ iso3, iso2, name }] }.",
+    query: projectQuery,
+  })
   @Requires("instance.read")
   async countries(@Query() q: unknown, @Req() req: MslRequest) {
     const { project } = parse(projectQuery, q);
@@ -80,6 +93,12 @@ export class EconomyController {
    * Output: CountryEconomy (economy.service.ts).
    */
   @Get("indicators")
+  @ApiDoc({
+    summary: "A country's PPP conversion factor, exchange rate and the US GDP deflator",
+    description: "Inputs: ?code=DEU (ISO alpha-2 or alpha-3)&base=2023 (price base year of the unit costs).",
+    returns: "CountryEconomy.",
+    query: economyQuery,
+  })
   @Requires("instance.read")
   async indicators(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, base, project } = parse(economyQuery, q);
@@ -95,6 +114,13 @@ export class EconomyController {
    * Inputs: ?code=SYR (ISO alpha-2 or alpha-3). Output: AppraisalFacts (economy.service.ts).
    */
   @Get("appraisal")
+  @ApiDoc({
+    summary: "What the appraisal fits to a country",
+    description:
+      "GDP per capita at PPP and road deaths compared with the EU's, household consumption per person, income shares by fifth and the grid's emission intensity. Query: `code`, ISO alpha-2 or alpha-3.",
+    returns: "AppraisalFacts.",
+    query: codeQuery,
+  })
   @Requires("instance.read")
   async appraisal(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, project } = parse(codeQuery, q);

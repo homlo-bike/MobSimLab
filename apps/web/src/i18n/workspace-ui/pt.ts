@@ -10,6 +10,32 @@ export const workspaceUiPt = {
   "checks.lastOpened": "como na última abertura",
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
+  "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
+  "checks.customGroup": "Regras próprias",
+  "checks.customMin": "{rule}: {what} é {value}, menos que o mínimo de {limit}.",
+  "checks.customMax": "{rule}: {what} é {value}, mais que o máximo de {limit}.",
+  "checkRule.brt_corridor": "Traçado do corredor BRT",
+  "checks.brtSide":
+    "{line}: o corredor segue junto aos passeios, onde estorvam viragens, estacionamento e cargas e descargas. O BRT Standard pontua melhor um corredor no meio da via.",
+  "checks.brtNoPassing":
+    "{line}: as estações não têm faixa de ultrapassagem, por isso um autocarro na plataforma retém os de trás e os serviços expressos não podem ultrapassar. O BRT Standard recomenda faixas de ultrapassagem nas estações.",
+  "checkRule.stop_length": "Comprimento da paragem para as suas zonas de embarque",
+  "checkRule.step_free_stops": "Embarque sem degrau nas paragens",
+  "checks.stopShort":
+    "{line}: a paragem {stop} tem {length}, mas {areas} zonas de embarque para veículos de {vehicle} precisam de {need}. Os autocarros esperam na via atrás da paragem.",
+  "checks.stopStepUp":
+    "{line}: paragem {stop}: o lancil tem {kerb} e o piso do veículo {floor}, um degrau a subir de {step}, mais de {limit}. Suba o lancil para embarcar sem degrau.",
+  "checks.stopStepDown":
+    "{line}: paragem {stop}: o lancil tem {kerb}, {step} acima do piso do veículo de {floor}, mais de {limit}. Baixe o lancil, senão as portas não abrem por cima dele.",
+  "checkRule.platform_width": "Largura da plataforma",
+  "checkRule.platform_alignment": "Plataformas em curva ou inclinação",
+  "checks.platformWidthSide":
+    "{mode}: as plataformas laterais têm {width} de largura, menos que o mínimo de {min} ({stations}). Quem espera aglomera-se na zona de perigo junto à borda. Alargue-as em Regras de projeto.",
+  "checks.platformWidthIsland":
+    "{mode}: as plataformas centrais têm {width} de largura, menos que o mínimo de {min} ({stations}). Quem espera aglomera-se nas zonas de perigo junto às bordas. Alargue-as em Regras de projeto.",
+  "checkRule.transfer_walk": "Percurso a pé no transbordo",
+  "checks.transferWalk":
+    "{a} e {b} cruzam-se, mas as suas paragens mais próximas, {from} e {to}, estão a {distance}, mais de {limit}: quem faz transbordo anda muito. Ponha uma paragem de cada linha perto do cruzamento.",
   "checks.spacingShort":
     "{line}: as paragens {from} e {to} estão a {distance}, mais perto do que a distância mínima de {limit}.",
   "checks.spacingLong":

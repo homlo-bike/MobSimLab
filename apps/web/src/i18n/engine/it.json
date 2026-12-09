@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} è costruito per binari che si incrociano con tangente {ratio} ({angle}). Questi binari si incrociano con {actual_ratio} ({actual_angle}): cambia l'angolo tra di essi.",
   "rail.station.double_track_narrows": "A {station} il doppio binario funziona come binario unico: i binari da un lato raggiungono i binari {a} della stazione e quelli dall’altro lato i binari {b}, quindi solo il binario {through} attraversa la stazione e i treni dei due sensi lo condividono. Collegate entrambi i lati agli stessi due binari di stazione.",
   "rail.station.platform_short": "{station}: la banchina {platform} è troppo corta per un treno {train} più {tolerance} di tolleranza di arresto.",
+  "rail.station.platform_curved": "{station}: il binario lungo il marciapiede è in curva con raggio {radius}, sotto {min}: lo spazio tra le porte del treno e il bordo del marciapiede è troppo largo per salire in sicurezza e senza gradino. Metti il marciapiede su un binario più dritto.",
   "rail.station.terminus_no_crossover_ahead": "L'estremità anteriore di {station} è un capolinea senza comunicazione in avvicinamento: i treni non possono cambiare binario per invertire la marcia.",
   "rail.station.terminus_no_crossover_rear": "L'estremità posteriore di {station} è un capolinea senza comunicazione in avvicinamento: i treni non possono cambiare binario per invertire la marcia.",
   "rail.station.track_unreached": "Nessun binario raggiunge il binario {track} di {station} da nessuna delle due estremità, quindi nessun treno arriva al suo marciapiede. Collegatelo alla linea o toglietelo dalla stazione.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Solo le fermate hanno un lato.",
   "street.line.stop_closed": "Il profilo stradale della scheda GIS chiude {street} ai bus e nessun'altra strada è vicina. Spostate la fermata o date una corsia ai bus in {street}.",
   "street.line.stop_moved": "Il profilo stradale della scheda GIS chiude {from} ai bus, quindi questa fermata è servita da {to}, a {distance}. Spostate la fermata o date una corsia ai bus in {from}.",
+  "street.line.stop_near_junction": "Questa fermata è solo {distance} prima dell'incrocio successivo, meno di {limit}: un veicolo fermo qui blocca l'incrocio o le corsie di svolta. Sposta la fermata indietro o dopo l'incrocio.",
   "street.line.stop_not_by_road": "Questa fermata non è accanto a una strada utilizzabile.",
   "street.line.turning_detour": "L'inversione aggiunge {extra} ({length} invece di {direct}). Valuta di mettere il capolinea dove il veicolo può girare: un'autostazione, un anello di inversione, una rotatoria o un isolato attorno a cui può girare.",
   "street.line.two_stops": "Una linea richiede almeno due fermate. Trasforma dei punti in fermate.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "il calcolo di domanda non è finito; la matrice auto viene dai suoi spostamenti",
   "api.simulation.line_design_no_options": "questo progetto di linee non ha opzioni da salvare",
   "api.simulation.no_such_demand_run": "nessun calcolo della domanda di questo tipo in questo progetto",
-  "api.simulation.no_such_line_design": "nessun progetto di linee di questo tipo in questo progetto"
+  "api.simulation.no_such_line_design": "nessun progetto di linee di questo tipo in questo progetto",
+  "api.tokens.unknown": "questo token API è sconosciuto, scaduto o revocato",
+  "api.tokens.lacks_permission": "questo token API non ha il permesso necessario",
+  "api.tokens.read_only": "questo token API può solo leggere i progetti",
+  "api.tokens.no_manage": "questo token API non può gestire i progetti (membri, condivisione, archiviazione o eliminazione)",
+  "api.tokens.tick_permission": "spunta almeno un permesso",
+  "api.tokens.choose_projects": "scegli tutti i progetti o almeno un progetto",
+  "api.tokens.only_member_projects": "un token può raggiungere solo i progetti di cui sei membro",
+  "api.tokens.not_found": "questo token API non esiste"
 }
