@@ -6,6 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { Resvg } from "@resvg/resvg-js";
 import {
   BadRequestException,
+  ConflictException,
   Inject,
   Injectable,
   Optional,
@@ -25,6 +26,7 @@ import { StreetNetworkService } from "../street-network/street-network.service";
 import { wasmDir } from "../agents/wasm";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
+import { DRAWING_KINDS, MAX_DRAWING_BYTES } from "../projects/drawings";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
@@ -43,6 +45,7 @@ const RAIL = "rail_design_wasm_bg.wasm";
 const PLANNER = "journey_planner_wasm_bg.wasm";
 const ENERGY = "energy_wasm_bg.wasm";
 const GTFS = "gtfs_wasm_bg.wasm";
+const STREETS = "street_routing_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -75,6 +78,37 @@ export interface RoadRunBuilt {
   noDepot: { index: number; name: string }[];
   unknownLines: string[];
   dwellNote: string | null;
+}
+
+/** A street line change (apps/web/src/server/projectRuns.ts `StreetLineAsk`). */
+export interface StreetLineAsk {
+  action: "add" | "change" | "remove";
+  line?: string;
+  name?: string;
+  mode?: "bus" | "brt" | "trolleybus" | "intercity_bus";
+  color?: string | null;
+  points?: { lonlat: [number, number]; kind?: "via" | "stop" | "end_stop"; name?: string | null }[];
+  headwayMin?: number;
+  offPeakHeadwayMin?: number;
+  firstMin?: number;
+  lastMin?: number;
+}
+
+/** The line a street line change gives (apps/web/src/server/projectRuns.ts `StreetLineDone`). */
+export interface StreetLineDone {
+  doc: unknown;
+  line: Record<string, unknown> | null;
+  checks: { severity: string; text: string }[];
+  unrouted: { legs: number; depotRuns: number; straightM: number } | null;
+}
+
+/** A street line change as saved. */
+export interface StreetLineSaved {
+  version: number;
+  updatedAt: string;
+  line: StreetLineDone["line"];
+  checks: StreetLineDone["checks"];
+  unrouted: StreetLineDone["unrouted"];
 }
 
 /** The page's data calls a build makes, by name. */
@@ -112,6 +146,7 @@ const api = {
   heights: call("heights"),
   appraisal: call("appraisal"),
   water: call("water"),
+  streetTile: call("streetTile"),
 };
 (async () => {
   try {
@@ -122,6 +157,7 @@ const api = {
       readFileSync(workerData.planner),
       readFileSync(workerData.energy),
       readFileSync(workerData.gtfs),
+      readFileSync(workerData.streets),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -138,7 +174,9 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS].every((f) => existsSync(join(projectRunsDir(), f)));
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS].every((f) =>
+    existsSync(join(projectRunsDir(), f)),
+  );
 }
 
 /**
@@ -162,6 +200,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       planner: join(dir, PLANNER),
       energy: join(dir, ENERGY),
       gtfs: join(dir, GTFS),
+      streets: join(dir, STREETS),
       fn,
       args,
     },
@@ -474,6 +513,11 @@ export class ProjectRunsService {
         case "water": {
           const [w, so, e, n] = (args[0] as number[]).map(Number);
           return JSON.parse(await this.streets.water([w!, so!, e!, n!], projectId)) as unknown;
+        }
+        case "streetTile": {
+          const [x, y] = [Number(args[0]), Number(args[1])];
+          const main = (await this.details?.isMain(projectId, x, y)) ?? false;
+          return await this.streets.tile(x, y, projectId, undefined, main);
         }
         case "population":
           return this.benefits.population(args[0] as { id: string; ring: [number, number][] }[]);
@@ -861,6 +905,56 @@ export class ProjectRunsService {
         `the map could not be drawn as a PNG: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+  }
+
+  /**
+   * Purpose: add, change or remove one street line of the project as the street line tool does (the bundle's
+   * `streetLineChange`: the mode's vehicle, the project's street rules, the points routed on the streets by the
+   * tool's engine), and save the project's street lines.
+   * Inputs: the caller (Owner or Editor, with the agent acting for them), the project, the change, and the version
+   * of the street lines the caller read (null when none were saved).
+   * Output: the saved version, the line as routed and the tool's checks of it.
+   * Throws: the projects service's refusal (404, 403, 409 when someone saved first); 400 when the change could
+   * not be made; 503 when the bundle is missing.
+   */
+  async streetLineChange(
+    actor: ProjectActor,
+    projectId: string,
+    ask: StreetLineAsk,
+    baseVersion: number | null,
+  ): Promise<StreetLineSaved> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all["street-lines"]?.version ?? null;
+    if (have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = {
+      "street-lines": all["street-lines"]?.doc ?? null,
+      preferences: all.preferences?.doc ?? null,
+    };
+    let done: StreetLineDone;
+    try {
+      done = await buildInThread<StreetLineDone>("streetLineChange", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the street line could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const doc = DRAWING_KINDS["street-lines"].schema.parse(done.doc);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "street-lines", doc, baseVersion);
+    return {
+      version: saved.version,
+      updatedAt: saved.updatedAt,
+      line: done.line,
+      checks: done.checks,
+      unrouted: done.unrouted,
+    };
   }
 
   /**

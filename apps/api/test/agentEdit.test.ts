@@ -1,6 +1,11 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { ConflictException, ForbiddenException, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  NotFoundException,
+} from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { applyPatch, PatchError, parsePointer } from "../src/agents/json-patch";
 import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
@@ -75,11 +80,31 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
       };
     }),
   };
+  const projectRuns = {
+    streetLineChange: vi.fn(
+      async (_a: unknown, id: string, ask: { action: string; line?: string }, base: number | null) => {
+        known(id);
+        if (base !== 3)
+          throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+        if (ask.line === "Nope")
+          throw new BadRequestException(
+            'the street line could not be changed: the project has no street line "Nope"',
+          );
+        return {
+          version: 4,
+          updatedAt: "2026-12-09T08:00:00.000Z",
+          line: ask.action === "remove" ? null : { id: "l1", name: "Ring", mode: "bus", stops: 3 },
+          checks: [{ severity: "warn", text: "Point 2: far from a street" }],
+          unrouted: null,
+        };
+      },
+    ),
+  };
   const deps = {
     scenarios: {},
     analysis: {},
     access: {},
-    project: { projects, results: {}, contents: {}, plugins: {} },
+    project: { projects, results: {}, contents: {}, plugins: {}, projectRuns },
     instanceName: "Test",
     listing: over.listing ?? false,
   } as unknown as ToolDeps;
@@ -93,7 +118,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     const text = r.content[0]?.text ?? "";
     return { isError: r.isError ?? false, text, json: r.isError ? null : (JSON.parse(text) as Loose) };
   };
-  return { client, call, projects, store };
+  return { client, call, projects, store, projectRuns };
 }
 
 describe("JSON Patch", () => {
@@ -274,5 +299,75 @@ describe("edit_project_data", () => {
       patch: [{ op: "replace", path: "/mode", value: "tram" }],
     });
     expect(other.text).toContain("Project not found");
+  });
+});
+
+describe("street line tools", () => {
+  const points = [{ lonlat: [7, 50] }, { lonlat: [7.004, 50] }];
+
+  it("are listed only with the project:write permission", async () => {
+    const read = await connect(["project:read"], { listing: true });
+    const names = (await read.client.listTools()).tools.map((t) => t.name);
+    expect(names).not.toContain("add_street_line");
+    const write = await connect(["project:write"], { listing: true });
+    expect((await write.client.listTools()).tools.map((t) => t.name)).toEqual(
+      expect.arrayContaining(["add_street_line", "change_street_line", "remove_street_line"]),
+    );
+  });
+
+  it("add, change and remove a line with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const added = await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      name: "Ring",
+      mode: "brt",
+      points,
+      headway_min: 6,
+    });
+    expect(added.isError).toBe(false);
+    expect(added.json).toMatchObject({
+      saved: true,
+      kind: "street-lines",
+      version: 4,
+      line: { name: "Ring" },
+    });
+    expect(added.json.checks[0].text).toContain("far from a street");
+    const [actor, , ask, base] = projectRuns.streetLineChange.mock.calls[0]!;
+    expect(actor).toMatchObject({ agent: { client: "Claude", tool: "add_street_line" } });
+    expect(ask).toEqual({ action: "add", name: "Ring", mode: "brt", points, headwayMin: 6 });
+    expect(base).toBe(3);
+    const changed = await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      off_peak_headway_min: 20,
+      last_departure_min: 1500,
+    });
+    expect(projectRuns.streetLineChange.mock.calls[1]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      offPeakHeadwayMin: 20,
+      lastMin: 1500,
+    });
+    expect(changed.json.version).toBe(4);
+    const removed = await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "Ring" });
+    expect(removed.json.line).toBeUndefined();
+    expect(removed.json.note).toContain("Removed");
+  });
+
+  it("refuse a stale version, an unknown line and a line of one point", async () => {
+    const { call } = await connect(["project:write"]);
+    const stale = await call("add_street_line", { project_id: PROJECT, base_version: 2, points });
+    expect(stale.isError).toBe(true);
+    expect(stale.text).toContain("someone saved the street lines since base_version");
+    const nope = await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "Nope" });
+    expect(nope.text).toContain('no street line "Nope"');
+    const short = await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      points: [points[0]],
+    });
+    expect(short.isError).toBe(true);
   });
 });
