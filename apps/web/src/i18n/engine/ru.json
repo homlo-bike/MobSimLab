@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "удалять можно только свои комментарии",
   "api.comments.only_edit_own_comments": "изменять можно только свои комментарии",
   "api.comments.only_whole_thread_resolved": "решённым можно отметить только всё обсуждение целиком",
+  "api.comments.only_whole_thread_status": "статус есть только у всей ветки обсуждения",
   "api.comments.project_too_many_comments": "в этом проекте слишком много комментариев",
   "api.comments.reply_first_comment_thread": "отвечайте на первый комментарий обсуждения",
   "api.economy.world_bank_unavailable": "Данные World Bank сейчас недоступны",
