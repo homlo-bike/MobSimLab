@@ -340,11 +340,15 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "List projects",
       description:
-        "The projects the user is a member of, with the user's role. Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
+        "The projects the user is a member of, with the user's role (which archived: their archived projects; which public: public projects they are not a member of, read-only). Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
+      inputSchema: { which: z.enum(["mine", "archived", "public"]).optional().describe("default mine") },
       annotations: read,
     },
-    run(["project:read", "simulation:run"], async () => ({
-      projects: (await d.projects.list(actor, false)).map((x) => ({
+    run(["project:read", "simulation:run"], async (a: { which?: "mine" | "archived" | "public" }) => ({
+      projects: (a.which === "public"
+        ? await d.projects.listPublic(actor)
+        : await d.projects.list(actor, a.which === "archived")
+      ).map((x) => ({
         id: x.id,
         name: x.name,
         description: x.description,

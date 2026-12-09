@@ -1,4 +1,10 @@
-import { Readable } from "node:stream";
+import { randomUUID } from "node:crypto";
+import { createWriteStream } from "node:fs";
+import { rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { Readable, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { z } from "zod";
 import {
   NotPublicError,
@@ -162,4 +168,36 @@ export async function streamAgentFile(
     ? Readable.fromWeb(res.body as import("node:stream/web").ReadableStream<Uint8Array>)
     : Readable.from([]);
   return { name: f.name ?? nameOf(url, fallbackName), body };
+}
+
+/**
+ * Purpose: an agent's file written to a temporary file, at most `max` bytes, for imports that open a file from
+ * disk (a .mslab project of up to a gigabyte). Output: its name, path and size; `remove` deletes it.
+ * Throws AgentFileError when it is larger or the download stops.
+ */
+export async function saveAgentFile(
+  f: AgentFile,
+  max: number,
+  fallbackName: string,
+  o: FileFetchOptions = {},
+): Promise<{ name: string; file: string; bytes: number; remove: () => Promise<void> }> {
+  const { name, body } = await streamAgentFile(f, fallbackName, o);
+  const file = join(tmpdir(), `msl-agent-${randomUUID()}`);
+  const remove = () => rm(file, { force: true });
+  let bytes = 0;
+  const limit = new Transform({
+    transform(chunk: Buffer, _enc, done) {
+      bytes += chunk.length;
+      if (bytes > max) done(new AgentFileError(`the file is larger than ${Math.round(max / 1e6)} MB`));
+      else done(null, chunk);
+    },
+  });
+  try {
+    await pipeline(body, limit, createWriteStream(file));
+  } catch (e) {
+    await remove();
+    if (e instanceof AgentFileError) throw e;
+    throw new AgentFileError("the download stopped before the end");
+  }
+  return { name, file, bytes, remove };
 }
