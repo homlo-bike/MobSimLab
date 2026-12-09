@@ -70,7 +70,7 @@ describe("check rules library", () => {
     doc = withCheckSetting(doc, "curve_radius", null);
     expect(doc.checks).toBeUndefined();
     // Unknown rules and settings from an old or edited file are left out.
-    expect(checkSettingsFrom({ values: {}, checks: { nope: "off", gradient: "loud" } })).toEqual({});
+    expect(checkSettingsFrom({ checks: { nope: "off", gradient: "loud" } })).toEqual({});
   });
 });
 
