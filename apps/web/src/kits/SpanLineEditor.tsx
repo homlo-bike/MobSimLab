@@ -9,7 +9,15 @@ import { tNow, useI18n } from "../i18n/i18n";
 import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
-import { loadKits, spanSystem } from "./engine";
+import { loadKits } from "./engine";
+import {
+  SPAN_TERRAIN_SPACING_M,
+  type SpanDoc,
+  type SpanDocStation,
+  spanSaved,
+  spanSystemOf,
+  withTerrain,
+} from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
 import { Issues, Stat } from "./Issues";
@@ -22,78 +30,22 @@ import {
   setKitColor,
   stationElement,
 } from "./mapLayers";
-import { fetchProfiles, sectionGround, type TerrainProfiles } from "../terrain/terrain";
+import { fetchProfiles, type TerrainProfiles } from "../terrain/terrain";
 import { ProfileView } from "./ProfileView";
 import type { SavedPluginLine } from "./saved";
-import type {
-  GroundSample,
-  Kits,
-  KitsLoader,
-  LonLat,
-  SpanStation,
-  SpanView,
-  StationKind,
-  TowerInput,
-} from "./types";
+import type { Kits, KitsLoader, LonLat, SpanView, StationKind, TowerInput } from "./types";
 import { engineErrorText } from "../i18n/engine";
 
 const PREFIX = "spans";
 
-/** What the planner drew, saved with the project (on this device for an editor without `onSave`). */
-export interface SpanDoc {
-  name: string;
-  mode: string;
-  system: string;
-  stations: DocStation[];
-  /** Per section: `null` for automatic towers, else the planner's towers. */
-  towers: (TowerInput[] | null)[];
-  /** Planner's line speed and cabin interval, over the parameter values. */
-  lineSpeed: number | null;
-  interval: number | null;
-  /** Planner's longest span between supports for the automatic towers, over the parameter value. */
-  maxSpan?: number | null;
-  /** Ground from the terrain model and OpenStreetMap buildings (default); false for typed heights only. */
-  terrain?: boolean;
-}
-
-/** A station of the drawing: `elevation_typed` marks a height the planner typed over the terrain's. */
-type DocStation = SpanStation & { elevation_typed?: boolean };
-
-/** Terrain spacing along a section: ropeway spans are short, so closer than the 50 m default. */
-const TERRAIN_SPACING_M = 25;
+export type { SpanDoc } from "./lineSave";
+export { withTerrain } from "./lineSave";
 
 /** Loads terrain profiles for the sections; the API by default, a stub in tests. */
 export type TerrainLoader = (lines: LonLat[][]) => Promise<TerrainProfiles>;
 
 const defaultTerrain: TerrainLoader = (lines) =>
-  fetchProfiles(lines, { spacingM: TERRAIN_SPACING_M, buildings: true });
-
-/**
- * Purpose: the kit's stations and ground from the drawing and the terrain: a station without a typed
- * height stands on the terrain; each section's ground follows the terrain and the buildings under it.
- * Inputs: the stations, the terrain profiles of the sections (or null), the section lengths the kit
- * measures. Output: stations with heights, and ground samples per section (null without terrain).
- */
-export function withTerrain(
-  stations: DocStation[],
-  terrain: TerrainProfiles | null,
-  lengths: number[],
-): { stations: SpanStation[]; ground: (GroundSample[] | null)[] } {
-  if (!terrain || terrain.lines.length !== Math.max(0, stations.length - 1)) {
-    return { stations, ground: [] };
-  }
-  const at = (i: number) => {
-    const line = i < terrain.lines.length ? terrain.lines[i] : terrain.lines[i - 1];
-    const s = i < terrain.lines.length ? line?.samples[0] : line?.samples[line.samples.length - 1];
-    return s?.elevationM ?? 0;
-  };
-  return {
-    stations: stations.map((s, i) =>
-      s.elevation_typed ? s : { ...s, elevation_m: Math.round(at(i) * 10) / 10 },
-    ),
-    ground: terrain.lines.map((l, i) => sectionGround(l, lengths[i] ?? l.lengthM)),
-  };
-}
+  fetchProfiles(lines, { spacingM: SPAN_TERRAIN_SPACING_M, buildings: true });
 
 type Tool = "add" | "select";
 
@@ -212,19 +164,9 @@ export function SpanLineEditor({
     [doc.mode, doc.system, preferences],
   );
   const system = useMemo(
-    () =>
-      spanSystem(
-        doc.system,
-        m?.operation === "shuttle" ? "reversible" : "continuous",
-        values,
-        {
-          ...(doc.lineSpeed ? { line_speed_ms: doc.lineSpeed } : {}),
-          ...(doc.interval ? { cabin_interval_s: doc.interval } : {}),
-          ...(doc.maxSpan ? { max_span_m: doc.maxSpan } : {}),
-        },
-        m?.parameterPrefix ?? "ropeway",
-      ),
-    [doc.system, doc.lineSpeed, doc.interval, doc.maxSpan, m?.operation, m?.parameterPrefix, values],
+    () => spanSystemOf(doc, values, m),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the system follows these fields of the drawing only
+    [doc.system, doc.lineSpeed, doc.interval, doc.maxSpan, m, values],
   );
 
   // Terrain and buildings under each section, fetched when the stations move.
@@ -294,52 +236,10 @@ export function SpanLineEditor({
   useEffect(() => {
     // Until the kit is loaded there is nothing new to say about the line.
     if (!view) return;
-    let line: PluginLineInput | null = null;
-    if (view.stops.length >= 2) {
-      const stops = view.stops.map((s) => ({
-        name: doc.stations[s.station]?.name || tNow("cable.station", { n: s.station + 1 }),
-        lonlat: doc.stations[s.station]!.lonlat,
-      }));
-      const fwd = view.stops.map((s, k) => ({ stop: k, run_s: s.run_s, dwell_s: s.dwell_s }));
-      const n = fwd.length;
-      const bwd = fwd.map((_, k) => ({
-        stop: n - 1 - k,
-        run_s: k === 0 ? 0 : fwd[n - k]!.run_s,
-        dwell_s: fwd[n - 1 - k]!.dwell_s,
-      }));
-      line = {
-        id: lineId ?? tool.id,
-        name: doc.name,
-        mode: doc.mode,
-        color,
-        stops,
-        directions: [fwd, bwd],
-        headwayS: Math.max(60, view.headway_s),
-      };
-    }
-    changed.current?.(line);
-    save.current?.({
-      kit: "straight-spans",
-      doc,
-      line,
-      noise:
-        doc.stations.length >= 2
-          ? {
-              kit: "straight-spans",
-              mode: doc.mode,
-              system: doc.system,
-              operation: system.operation,
-              headway_s: view.headway_s,
-              trip_time_s: view.trip_time_s,
-              stations: doc.stations.map((s) => ({ lonlat: s.lonlat, kind: s.kind })),
-              station_height_m: system.station_rope_height_m,
-              towers: view.sections.flatMap((x) =>
-                x.towers.map((tw) => ({ lonlat: tw.lonlat, height_m: tw.height_m })),
-              ),
-            }
-          : null,
-    });
-  }, [view, doc, color, tool.id, lineId, system.operation, system.station_rope_height_m]);
+    const saved = spanSaved(doc, view, system, color, lineId ?? tool.id);
+    changed.current?.(saved.line);
+    save.current?.(saved);
+  }, [view, doc, color, tool.id, lineId, system]);
 
   // Map layers.
   useEffect(() => {
@@ -423,7 +323,7 @@ export function SpanLineEditor({
     };
   }, [map]);
 
-  const update = (i: number, patch: Partial<DocStation>) =>
+  const update = (i: number, patch: Partial<SpanDocStation>) =>
     setDoc((d) => ({ ...d, stations: d.stations.map((s, k) => (k === i ? { ...s, ...patch } : s)) }));
   const setTowers = (i: number, t: TowerInput[] | null) =>
     setDoc((d) => {

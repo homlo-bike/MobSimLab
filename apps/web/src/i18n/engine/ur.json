@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "آپ صرف اپنے تبصرے حذف کر سکتے ہیں",
   "api.comments.only_edit_own_comments": "آپ صرف اپنے تبصرے بدل سکتے ہیں",
   "api.comments.only_whole_thread_resolved": "صرف پوری گفتگو ہی حل شدہ کی جا سکتی ہے",
+  "api.comments.only_whole_thread_status": "حیثیت صرف پورے تھریڈ کی ہوتی ہے",
   "api.comments.project_too_many_comments": "اس منصوبے میں بہت زیادہ تبصرے ہیں",
   "api.comments.reply_first_comment_thread": "گفتگو کے پہلے تبصرے کا جواب دیں",
   "api.economy.world_bank_unavailable": "World Bank کا ڈیٹا اس وقت دستیاب نہیں",

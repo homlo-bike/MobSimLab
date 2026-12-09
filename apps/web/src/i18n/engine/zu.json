@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "ungasusa amazwana akho kuphela",
   "api.comments.only_edit_own_comments": "ungahlela amazwana akho kuphela",
   "api.comments.only_whole_thread_resolved": "ingxoxo yonke kuphela engaxazululwa",
+  "api.comments.only_whole_thread_status": "yinjwabulo yonke kuphela enesimo",
   "api.comments.project_too_many_comments": "le phrojekthi inamazwana amaningi kakhulu",
   "api.comments.reply_first_comment_thread": "phendula amazwana okuqala engxoxo",
   "api.economy.world_bank_unavailable": "Idatha ye-World Bank ayitholakali okwamanje",

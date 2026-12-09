@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "Anda hanya dapat menghapus komentar Anda sendiri",
   "api.comments.only_edit_own_comments": "Anda hanya dapat mengedit komentar Anda sendiri",
   "api.comments.only_whole_thread_resolved": "hanya seluruh utas yang dapat diselesaikan",
+  "api.comments.only_whole_thread_status": "hanya seluruh utas yang memiliki status",
   "api.comments.project_too_many_comments": "proyek ini memiliki terlalu banyak komentar",
   "api.comments.reply_first_comment_thread": "balas komentar pertama dalam utas",
   "api.economy.world_bank_unavailable": "Data World Bank sedang tidak tersedia",

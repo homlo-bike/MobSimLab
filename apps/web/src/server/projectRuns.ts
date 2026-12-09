@@ -17,6 +17,9 @@ import {
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { designChecks as checkDesign, type DesignChecksAsk, type DesignChecksDone } from "./designChecks";
+import { countsOf, takeSnapshot, type Snapshot } from "../features/other-projects/snapshot";
+import type { Drawing, DrawingKind } from "../projects/drawings";
+import { tableChange, type TableAsk, type TableDocs } from "./tableSettings";
 import { schematicChange, type SchematicAsk, type SchematicDone } from "./schematicEdit";
 import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
 import { preferencesChange, type PreferencesAsk, type PreferencesDone } from "./preferencesEdit";
@@ -27,6 +30,23 @@ import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
 import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
 import { initSync as initGtfs } from "../wasm/gtfs/gtfs_wasm.js";
+import {
+  build_span_line,
+  build_water_line,
+  estimate_zone,
+  initSync as initKits,
+  simulate_zone,
+} from "../wasm/mode-kits/mode_kits_wasm.js";
+import {
+  type PluginLineFns,
+  pluginLineChange,
+  type PluginLinesAsk,
+  type PluginLinesDone,
+} from "./pluginLines";
+import type { PluginLinesDoc } from "../kits/saved";
+import { SPAN_TERRAIN_SPACING_M } from "../kits/lineSave";
+import type { Surroundings, WaterBridge, WaterLock } from "../kits/types";
+import type { TerrainProfiles } from "../terrain/terrain";
 import { demandTiles, MAX_DEMAND_TILES } from "../features/demand/api";
 import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../features/demand/bundle";
 import { observedForRun } from "../features/demand/Calibration";
@@ -247,6 +267,7 @@ import {
   pluginsOfProject,
   pluginTools,
   type ProjectPlugin,
+  projectValues,
   setActivePlugins,
 } from "../plugins/registry";
 import { calendarFrom, serviceDayFor, weekendOf } from "../workspace/calendar";
@@ -267,6 +288,7 @@ let energyReady = false;
 let gtfsReady = false;
 let streetsReady = false;
 let geometryReady = false;
+let kitsReady = false;
 
 /**
  * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
@@ -282,6 +304,7 @@ export function initEngines(
   gtfs?: Uint8Array,
   streets?: Uint8Array,
   geometry?: Uint8Array,
+  kits?: Uint8Array,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
@@ -297,6 +320,8 @@ export function initEngines(
   streetsReady ||= !!streets;
   if (geometry && !geometryReady) initGeometry({ module: geometry });
   geometryReady ||= !!geometry;
+  if (kits && !kitsReady) initKits({ module: kits });
+  kitsReady ||= !!kits;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -2573,6 +2598,39 @@ export async function designChecks(
 }
 
 /**
+ * Purpose: a snapshot of another project for the GIS tab's other projects layers, as the tab takes it
+ * (`takeSnapshot`: its railway built with the railway engine, its lines, stops and depots). Inputs: the other
+ * project's drawings as the API returns them. Output: the snapshot and what it holds.
+ */
+export async function otherProjectSnapshot(
+  drawings: Partial<Record<DrawingKind, Drawing>>,
+): Promise<{ snapshot: Snapshot; counts: ReturnType<typeof countsOf> }> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const snapshot = await takeSnapshot(drawings);
+  return { snapshot, counts: countsOf(snapshot) };
+}
+
+/**
+ * Purpose: the Tables tab's own settings for an agent (`tableSettings.ts`): the cost tables' country, fares,
+ * benefit formulas and boardings, and the appraisal's own criteria. Output: the kind and document to save (null
+ * for a read) and the settings now. Throws with a message for the agent.
+ */
+export async function tableSettings(
+  docs: ProjectDocs,
+  ask: TableAsk,
+): Promise<ReturnType<typeof tableChange>> {
+  return tableChange(
+    {
+      costs: (docs.costs ?? null) as TableDocs["costs"],
+      fares: (docs.fares ?? null) as TableDocs["fares"],
+      benefits: (docs.benefits ?? null) as TableDocs["benefits"],
+      appraisal: (docs.appraisal ?? null) as TableDocs["appraisal"],
+    },
+    ask,
+  );
+}
+
+/**
  * Purpose: the Schematic tab for an agent (`schematicEdit.ts`): the diagram's stations where the layout puts them,
  * and the planner's edits read or changed. Output: the schematic to save (null for a read) and the diagram now.
  * Throws with a message for the agent.
@@ -2664,4 +2722,56 @@ export async function streetLayout(
   return ask.action === "read"
     ? readLayout(ask, setups, junctions, side, api)
     : changeLayout(ask, setups, junctions, side, api);
+}
+
+/** The page's data calls the plugin line tools make: terrain profiles, water and its crossings, depths. */
+export interface PluginLineApi extends WaterApi {
+  /** Terrain profiles of lines at a spacing, with the OpenStreetMap buildings each passes over. */
+  profiles(lines: LonLat[][], spacingM: number, buildings: boolean): Promise<TerrainProfiles>;
+  /** OpenStreetMap bridges and locks of a box. */
+  waterCrossings(box: WaterBox): Promise<{ bridges: WaterBridge[]; locks: WaterLock[] }>;
+  /** GEBCO depths at points, kept with the project. */
+  depths(points: LonLat[]): Promise<(number | null)[]>;
+}
+
+/**
+ * Purpose: the Create tab's cable car, ferry and service zone tools for an agent (`pluginLines.ts`), with the
+ * project's plugins and parameter values in force: read the lines, draw or change one, remove one, or estimate a
+ * zone. Output: the "plugin-lines" drawing to save (null when nothing is saved) and what was read or built.
+ * Throws when the mode kits were not loaded, or with a message for the agent.
+ */
+export async function pluginLineEdit(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: PluginLinesAsk,
+  api: PluginLineApi,
+): Promise<PluginLinesDone> {
+  if (!kitsReady) throw new Error("the mode kits were not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const fns: PluginLineFns = {
+      kits: {
+        buildSpanLine: (l) => JSON.parse(build_span_line(JSON.stringify(l))),
+        buildWaterLine: (l) => JSON.parse(build_water_line(JSON.stringify(l))),
+        estimateZone: (z) => JSON.parse(estimate_zone(JSON.stringify(z))),
+        simulateZone: (d) => JSON.parse(simulate_zone(JSON.stringify(d))),
+      },
+      tools: pluginTools(),
+      values: (mode, context) => projectValues(mode, context, prefs?.values),
+      profiles: (lines) => api.profiles(lines, SPAN_TERRAIN_SPACING_M, true),
+      surroundings: async (box): Promise<Omit<Surroundings, "depths">> => {
+        const [water, crossings] = await Promise.all([api.water(box), api.waterCrossings(box)]);
+        return {
+          bbox: box,
+          areas: water.areas,
+          sea: water.sea,
+          rivers: water.rivers.map((r) => r.line),
+          bridges: crossings.bridges,
+          locks: crossings.locks,
+        };
+      },
+      depths: (points) => api.depths(points),
+    };
+    return pluginLineChange((docs["plugin-lines"] ?? null) as PluginLinesDoc | null, ask, fns);
+  });
 }
