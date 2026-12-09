@@ -40,6 +40,7 @@ export const mapLayersUz: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Parklar",
   "layers.element.streetSetups": "Ko‘cha sozlamalari",
   "layers.element.regions": "Hududlar",
+  "layers.element.comments": "Xaritadagi izohlar",
   "layers.helper.buildings": "Infratuzilmaga yaqin binolar",
   "layers.helper.streets": "Yo'nalishlar foydalanadigan ko'chalar",
   "layers.tag.street": "Ko‘cha tuzilishi",

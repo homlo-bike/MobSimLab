@@ -40,6 +40,7 @@ export const mapLayersKk: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Парктер",
   "layers.element.streetSetups": "Көше баптаулары",
   "layers.element.regions": "Аймақтар",
+  "layers.element.comments": "Картадағы пікірлер",
   "layers.helper.buildings": "Инфрақұрылымға жақын ғимараттар",
   "layers.helper.streets": "Желілер жүретін көшелер",
   "layers.tag.street": "Көше құрылымы",

@@ -40,6 +40,7 @@ export const mapLayersYo: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Àwọn ibùdó",
   "layers.element.streetSetups": "Ètò òpópónà",
   "layers.element.regions": "Àwọn agbègbè",
+  "layers.element.comments": "Àwọn àsọyé lórí máàpù",
   "layers.helper.buildings": "Àwọn ilé nítòsí ohun amáyédẹrùn",
   "layers.helper.streets": "Àwọn òpópónà tí àwọn ọ̀nà ń lò",
   "layers.tag.street": "Ìṣètò òpópónà",

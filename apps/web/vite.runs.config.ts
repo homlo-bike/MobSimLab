@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 
 /**
  * The page's run builders and table calculations the API runs itself (apps/web/src/server/projectRuns.ts): one ES
- * module for Node, with the depot layout, rail design, journey planner, energy, GTFS, street and mode kit engines' WebAssembly files next to it, in
+ * module for Node, with the depot layout, rail design, journey planner, energy, GTFS, street, mode kit and noise engines' WebAssembly files next to it, in
  * apps/api/wasm/project-runs. The API loads it in a
  * worker thread (apps/api/src/simulation/project-runs.ts) for agents' runs, so they are the runs the page starts.
  */
@@ -19,6 +19,7 @@ const geometry = fileURLToPath(
 const streets = fileURLToPath(
   new URL("./src/wasm/street-routing/street_routing_wasm_bg.wasm", import.meta.url),
 );
+const noise = fileURLToPath(new URL("./src/wasm/noise/noise_wasm_bg.wasm", import.meta.url));
 const kits = fileURLToPath(new URL("./src/wasm/mode-kits/mode_kits_wasm_bg.wasm", import.meta.url));
 const planner = fileURLToPath(
   new URL("./src/wasm/journey-planner/journey_planner_wasm_bg.wasm", import.meta.url),
@@ -50,6 +51,7 @@ export default defineConfig({
         copyFileSync(streets, `${out}/street_routing_wasm_bg.wasm`);
         copyFileSync(geometry, `${out}/street_geometry_wasm_bg.wasm`);
         copyFileSync(kits, `${out}/mode_kits_wasm_bg.wasm`);
+        copyFileSync(noise, `${out}/noise_wasm_bg.wasm`);
       },
     },
   ],

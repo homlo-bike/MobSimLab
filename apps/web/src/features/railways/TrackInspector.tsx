@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { AcceptFindings } from "./AcceptFindings";
 import { useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
 import { withTrackCount } from "./trackEnds";
+import { TurnoutSwapOffer } from "./TurnoutSwapOffer";
 import { YardControl } from "./YardControl";
 import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
 import { field, input, levelOpts, ModeRow, Notes, Remove, Row, Section, Segmented } from "./panelControls";
@@ -10,6 +12,7 @@ import type { RailPanelProps as Props } from "./railPanelTypes";
 import type {
   ExistingTrack,
   Power,
+  RailMode,
   StorageRole,
   Structure,
   Track,
@@ -43,6 +46,8 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
   const tv = view.tracks.find((x) => x.id === t.id);
   const set = (f: (x: Track) => Track) => a.setDoc(update(doc, "tracks", t.id, f));
   const pi = sel?.pi !== undefined ? t.points[sel.pi] : undefined;
+  // The railway system the planner just chose for a track, while its turnouts are offered for a swap.
+  const [swap, setSwap] = useState<{ track: number; mode: RailMode } | null>(null);
   return (
     <Section title={t.name || tr("rail.trackN", { id: t.id })}>
       <input
@@ -52,7 +57,23 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         onChange={(e) => set((x) => ({ ...x, name: e.target.value }))}
         className={field}
       />
-      <ModeRow value={tv?.mode ?? t.mode ?? doc.mode} onChange={(m) => set((x) => ({ ...x, mode: m }))} />
+      <ModeRow
+        value={tv?.mode ?? t.mode ?? doc.mode}
+        onChange={(m) => {
+          set((x) => ({ ...x, mode: m }));
+          setSwap({ track: t.id, mode: m });
+        }}
+      />
+      {swap?.track === t.id && (
+        <TurnoutSwapOffer
+          track={t.id}
+          mode={swap.mode}
+          doc={doc}
+          view={view}
+          setDoc={a.setDoc}
+          onDone={() => setSwap(null)}
+        />
+      )}
       {tv && (
         <p className="text-xs text-slate-600">
           {fmtM(tv.length_m)} · {tv.tracks === 2 ? tr("rail.doubleTrack") : tr("rail.singleTrack")}

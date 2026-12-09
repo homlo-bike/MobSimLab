@@ -37,6 +37,7 @@ export const mapLayersZh: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "车场",
   "layers.element.streetSetups": "街道设置",
   "layers.element.regions": "区域",
+  "layers.element.comments": "地图上的评论",
   "layers.helper.buildings": "靠近基础设施的建筑",
   "layers.helper.streets": "线路使用的街道",
   "layers.tag.street": "街道布局",

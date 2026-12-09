@@ -406,6 +406,11 @@ export const editorsBn = {
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
   "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
   "rail.say.doubleOnly": "ক্রসওভার দুটি সমান্তরাল লাইন যুক্ত করে। দ্বৈত লাইন বেছে নিন।",
+  "rail.swap.offer":
+    "{track} এখন {mode}। এই লাইনে এমন টার্নআউট ও ক্রসওভার যা {mode}-এর ডিফল্ট টার্নআউট ({element}) নয়: {count}।",
+  "rail.swap.replace": "ডিফল্ট দিয়ে বদলান",
+  "rail.swap.keep": "যেমন আছে রাখুন",
+  "rail.swap.done": "{track}: টার্নআউট ও ক্রসওভার {element} দিয়ে বদলানো হয়েছে।",
   "rail.say.crossoverNoRoom":
     "এই ক্রসওভারের জন্য {need} মি সোজা ডাবল লাইন দরকার; এখানে সোজা অংশ {have} মি। আরও লম্বা সোজা অংশে ক্লিক করুন।",
   "rail.under.track": "{station} · লাইন {a}",

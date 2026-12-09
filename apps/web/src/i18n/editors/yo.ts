@@ -389,6 +389,11 @@ export const editorsYo = {
   "rail.say.clickTrackSwitch": "Tẹ ojú irin láti gbé ìyípadà sí.",
   "rail.say.straightOnly": "A ń gbé àwọn ìyípadà àkójọ sórí ojú irin títọ́. Tẹ apá títọ́ kan.",
   "rail.say.doubleOnly": "Àwọn ìkọjá ń so ojú irin méjì tó jọra pọ̀. Yan ojú irin méjì.",
+  "rail.swap.offer":
+    "{track} ti di {mode} báyìí. Àwọn ìyípadà àti ìkọjá lórí ojú irin yìí tí kì í ṣe ìyípadà àtilẹ̀wá ti {mode} ({element}): {count}.",
+  "rail.swap.replace": "Fi àtilẹ̀wá rọ́pò",
+  "rail.swap.keep": "Fi wọ́n sílẹ̀ bí wọ́n ṣe wà",
+  "rail.swap.done": "{track}: a ti fi {element} rọ́pò àwọn ìyípadà àti ìkọjá.",
   "rail.say.crossoverNoRoom":
     "Ìsopọ̀ ọ̀nà yìí nílò {need} m ọ̀nà méjì tó tọ́; apá tó tọ́ níbí jẹ́ {have} m. Tẹ apá tó tọ́ tó gùn ju.",
   "rail.under.track": "{station} · ojú irin {a}",
