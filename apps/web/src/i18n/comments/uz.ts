@@ -74,4 +74,12 @@ export const commentsUz = {
     "Kuzatuvchilar izohlarni doim oʻqiy oladi. Ular izoh va javob yozishi hamda muhokama holatini oʻzgartirishi uchun buni yoqing.",
   "comments.viewersLabel": "Kuzatuvchilar izoh qoldira oladi",
   "comments.viewersOwners": "Buni faqat loyiha egalari oʻzgartiradi.",
+  "comments.kind.map-pin": "Xarita belgisi",
+  "comments.kind.street": "Koʻcha",
+  "comments.group.map-pin": "Xarita belgilari",
+  "comments.group.street": "Koʻchalar",
+  "comments.pin.new": "Yangi izoh belgisi",
+  "comments.pin.close": "Yopish",
+  "comments.pin.add": "Izoh belgisini qoʻshish",
+  "comments.pin.placing": "Belgi qoʻyiladigan joyga xaritada bosing (toʻxtatish uchun Esc)",
 } satisfies CommentsMessages;

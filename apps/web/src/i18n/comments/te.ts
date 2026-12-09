@@ -74,4 +74,12 @@ export const commentsTe = {
     "వీక్షకులు ఎప్పుడైనా వ్యాఖ్యలు చదవగలరు. వారు వ్యాఖ్యలు, జవాబులు రాయడానికి, చర్చ స్థితిని మార్చడానికి దీన్ని ఆన్ చేయండి.",
   "comments.viewersLabel": "వీక్షకులు వ్యాఖ్యానించవచ్చు",
   "comments.viewersOwners": "దీన్ని ప్రాజెక్ట్ యజమానులు మాత్రమే మారుస్తారు.",
+  "comments.kind.map-pin": "మ్యాప్ పిన్",
+  "comments.kind.street": "వీధి",
+  "comments.group.map-pin": "మ్యాప్ పిన్‌లు",
+  "comments.group.street": "వీధులు",
+  "comments.pin.new": "కొత్త వ్యాఖ్య పిన్",
+  "comments.pin.close": "మూసివేయి",
+  "comments.pin.add": "వ్యాఖ్య పిన్ జోడించండి",
+  "comments.pin.placing": "పిన్ ఉంచాల్సిన చోట మ్యాప్‌పై నొక్కండి (ఆపడానికి Esc)",
 } satisfies CommentsMessages;

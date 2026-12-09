@@ -75,4 +75,12 @@ export const commentsIt = {
     "I lettori possono sempre leggere i commenti. Attiva questa opzione per permettere loro anche di scrivere commenti e risposte e di cambiare lo stato di una discussione.",
   "comments.viewersLabel": "I lettori possono commentare",
   "comments.viewersOwners": "Solo i proprietari del progetto cambiano questa impostazione.",
+  "comments.kind.map-pin": "Puntina sulla mappa",
+  "comments.kind.street": "Strada",
+  "comments.group.map-pin": "Puntine sulla mappa",
+  "comments.group.street": "Strade",
+  "comments.pin.new": "Nuova puntina di commento",
+  "comments.pin.close": "Chiudi",
+  "comments.pin.add": "Aggiungi una puntina di commento",
+  "comments.pin.placing": "Tocca la mappa dove va la puntina (Esc per smettere)",
 } satisfies CommentsMessages;

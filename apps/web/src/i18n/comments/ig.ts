@@ -74,4 +74,12 @@ export const commentsIg = {
     "Ndị na-ele nwere ike ịgụ nkọwa mgbe niile. Gbanye nke a ka ha nwekwaa ike ide nkọwa na nzaghachi, ma gbanwee ọnọdụ mkparịta ụka.",
   "comments.viewersLabel": "Ndị na-ele nwere ike ịkọ nkọwa",
   "comments.viewersOwners": "Naanị ndị nwe ọrụ a na-agbanwe nke a.",
+  "comments.kind.map-pin": "Ntụtụ maapụ",
+  "comments.kind.street": "Okporo ụzọ",
+  "comments.group.map-pin": "Ntụtụ maapụ",
+  "comments.group.street": "Okporo ụzọ",
+  "comments.pin.new": "Ntụtụ nkọwa ọhụrụ",
+  "comments.pin.close": "Mechie",
+  "comments.pin.add": "Tinye ntụtụ nkọwa",
+  "comments.pin.placing": "Pịa maapụ ebe ntụtụ ga-aga (Esc iji kwụsị)",
 } satisfies CommentsMessages;

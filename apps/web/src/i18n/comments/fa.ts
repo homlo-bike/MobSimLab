@@ -74,4 +74,12 @@ export const commentsFa = {
     "بینندگان همیشه می‌توانند نظرها را بخوانند. این را روشن کنید تا بتوانند نظر و پاسخ هم بنویسند و وضعیت گفت‌وگو را تغییر دهند.",
   "comments.viewersLabel": "بینندگان می‌توانند نظر بدهند",
   "comments.viewersOwners": "فقط مالکان پروژه این را تغییر می‌دهند.",
+  "comments.kind.map-pin": "سنجاق نقشه",
+  "comments.kind.street": "خیابان",
+  "comments.group.map-pin": "سنجاق‌های نقشه",
+  "comments.group.street": "خیابان‌ها",
+  "comments.pin.new": "سنجاق نظر تازه",
+  "comments.pin.close": "بستن",
+  "comments.pin.add": "افزودن سنجاق نظر",
+  "comments.pin.placing": "جایی از نقشه را که سنجاق باید باشد لمس کنید (Esc برای توقف)",
 } satisfies CommentsMessages;

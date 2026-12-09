@@ -74,4 +74,12 @@ export const commentsVi = {
     "Người xem luôn có thể đọc bình luận. Bật tùy chọn này để họ cũng có thể viết bình luận, trả lời và đổi trạng thái của thảo luận.",
   "comments.viewersLabel": "Người xem được bình luận",
   "comments.viewersOwners": "Chỉ chủ sở hữu dự án thay đổi được.",
+  "comments.kind.map-pin": "Ghim bản đồ",
+  "comments.kind.street": "Đường phố",
+  "comments.group.map-pin": "Ghim bản đồ",
+  "comments.group.street": "Đường phố",
+  "comments.pin.new": "Ghim bình luận mới",
+  "comments.pin.close": "Đóng",
+  "comments.pin.add": "Thêm ghim bình luận",
+  "comments.pin.placing": "Chạm vào bản đồ nơi đặt ghim (Esc để dừng)",
 } satisfies CommentsMessages;

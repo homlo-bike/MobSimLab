@@ -350,4 +350,49 @@ describe("comments", () => {
       await su.end();
     }
   });
+
+  it("puts map pins and street comments at their points, and checks street ids", async () => {
+    const pin = await as("bob").post(url(), {
+      objectType: "map-pin",
+      objectId: "anything",
+      body: "A crossing here?",
+      at: [36.29, 33.51],
+    });
+    expect(pin.status).toBe(201);
+    expect(pin.body.comment).toMatchObject({ objectType: "map-pin", at: [36.29, 33.51], label: null });
+    // The server makes a pin's id.
+    expect(pin.body.comment.objectId).not.toBe("anything");
+    expect(pin.body.comment.objectId).toMatch(/^[0-9a-f-]{36}$/);
+    const reply = await as("bob").post(url(), {
+      objectType: "map-pin",
+      objectId: "x",
+      body: "Yes",
+      parentId: pin.body.comment.id,
+      at: [0, 0],
+    });
+    expect(reply.status).toBe(201);
+    expect(reply.body.comment).toMatchObject({ objectId: pin.body.comment.objectId, at: null });
+
+    // A pin or street needs its point; a street its OSM way id; a point must be on the globe.
+    expect((await as("bob").post(url(), { objectType: "map-pin", objectId: "p", body: "hi" })).status).toBe(
+      400,
+    );
+    for (const objectId of ["abc", "0", "12:3", "-5"])
+      expect(
+        (await as("bob").post(url(), { objectType: "street", objectId, body: "hi", at: [1, 1] })).status,
+      ).toBe(400);
+    expect(
+      (await as("bob").post(url(), { objectType: "map-pin", objectId: "p", body: "hi", at: [200, 1] }))
+        .status,
+    ).toBe(400);
+    // Viewers read them.
+    const list = (await as("dave").get(url())).body.comments as {
+      id: string;
+      objectType: string;
+      at: unknown;
+    }[];
+    expect(list.find((c) => c.id === pin.body.comment.id)?.at).toEqual([36.29, 33.51]);
+    // Other comments have no point.
+    expect(list.find((c) => c.objectType === "depot")).toMatchObject({ at: null, label: null });
+  });
 });

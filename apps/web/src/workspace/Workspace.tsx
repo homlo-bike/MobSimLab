@@ -191,6 +191,7 @@ import { useAgentChat } from "../features/agent-chat/chat";
 import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
+import { MapComments } from "../features/comments/MapComments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
 import { commentableObjects, CommentsPanel } from "../features/comments/CommentsPanel";
 import {
@@ -946,8 +947,9 @@ export function Workspace({
       junctions: junctionSetups,
       regions,
       depots: depotsDoc?.depots ?? NO_DEPOTS,
+      comments: !!commentsApi,
     }),
-    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc],
+    [railway, railLines, savedStreet, pluginSaved, setups, junctionSetups, regions, depotsDoc, commentsApi],
   );
   const ownStack = useMemo(() => asLayerStack(layerStack), [layerStack]);
   // The story map (#290): on the Story tab the chapter open shows its own layer list. Owners and Editors change
@@ -1571,6 +1573,15 @@ export function Workspace({
                 fleet={fleetRaw ? fleet : null}
                 prefs={preferences?.values}
                 railway={railway}
+              />
+            )}
+            {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it,
+              except on the Create tab's editors, which take the taps. */}
+            {project && drawings.loaded && onMap && (
+              <MapComments
+                map={map}
+                visible={isOn(stack, "element:comments")}
+                clickable={!(tab === "create" && editable)}
               />
             )}
             {project && drawings.loaded && pinned.size > 0 && (

@@ -74,4 +74,12 @@ export const commentsTr = {
     "İzleyiciler yorumları her zaman okuyabilir. Yorum ve yanıt yazabilmeleri ve bir konuşmanın durumunu değiştirebilmeleri için bunu açın.",
   "comments.viewersLabel": "İzleyiciler yorum yapabilir",
   "comments.viewersOwners": "Bunu yalnızca projenin sahipleri değiştirir.",
+  "comments.kind.map-pin": "Harita iğnesi",
+  "comments.kind.street": "Sokak",
+  "comments.group.map-pin": "Harita iğneleri",
+  "comments.group.street": "Sokaklar",
+  "comments.pin.new": "Yeni yorum iğnesi",
+  "comments.pin.close": "Kapat",
+  "comments.pin.add": "Yorum iğnesi ekle",
+  "comments.pin.placing": "İğnenin konacağı yere haritada dokunun (durdurmak için Esc)",
 } satisfies CommentsMessages;

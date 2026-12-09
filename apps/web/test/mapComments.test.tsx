@@ -1,0 +1,237 @@
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { Map as MapLibreMap } from "maplibre-gl";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { CommentsApi, ProjectComment } from "../src/features/comments/api";
+import { CommentsProvider } from "../src/features/comments/Comments";
+import { CommentsPanel } from "../src/features/comments/CommentsPanel";
+import { MapComments, pinName, placedObjects } from "../src/features/comments/MapComments";
+import { isOn, ownerOf } from "../src/map/layerStack";
+import { projectElements } from "../src/workspace/PinnedLayers";
+
+afterEach(cleanup);
+
+const comment = (over: Partial<ProjectComment>): ProjectComment => ({
+  id: "c1",
+  objectType: "map-pin",
+  objectId: "p1",
+  parentId: null,
+  body: "A bus shelter here?",
+  author: { id: "u2", displayName: "Carol" },
+  createdAt: "2026-12-09T10:00:00.000Z",
+  editedAt: null,
+  resolvedAt: null,
+  resolvedBy: null,
+  at: [36.3, 33.5],
+  label: null,
+  ...over,
+});
+
+/** A comments API kept in memory; a new pin gets its id here, as the server makes it. */
+function fakeApi(initial: ProjectComment[]) {
+  let rows = [...initial];
+  let n = 0;
+  const api = {
+    list: vi.fn(async () => ({ comments: rows, participants: { people: [], agents: [] } })),
+    add: vi.fn(async (b: Parameters<CommentsApi["add"]>[0]) => {
+      n++;
+      const c = comment({
+        ...b,
+        id: `new${n}`,
+        objectId: b.objectType === "map-pin" && !b.parentId ? `pin${n}` : b.objectId,
+        parentId: b.parentId ?? null,
+        at: b.parentId ? null : (b.at ?? null),
+        author: { id: "u1", displayName: "Me" },
+      });
+      rows = [...rows, c];
+      return c;
+    }),
+    edit: vi.fn(),
+    resolve: vi.fn(),
+    setStatus: vi.fn(),
+    remove: vi.fn(),
+  };
+  return api as unknown as CommentsApi & { add: typeof api.add };
+}
+
+/** A stand-in for the MapLibre map: its sources, layers and click listeners. */
+function fakeMap() {
+  const sources = new Map<string, { data: unknown; setData: (d: unknown) => void }>();
+  const layers = new Set<string>();
+  const handlers: { ev: string; layer?: string; fn: (e: unknown) => void; once?: boolean }[] = [];
+  const canvas = { style: { cursor: "" } };
+  const map = {
+    addSource: (id: string, s: { data: unknown }) => {
+      const src = { data: s.data, setData: (d: unknown) => (src.data = d) };
+      sources.set(id, src);
+    },
+    getSource: (id: string) => sources.get(id),
+    removeSource: (id: string) => sources.delete(id),
+    addLayer: (l: { id: string }) => layers.add(l.id),
+    getLayer: (id: string) => (layers.has(id) ? { id } : undefined),
+    removeLayer: (id: string) => layers.delete(id),
+    getCanvas: () => canvas,
+    on: (ev: string, a: unknown, b?: unknown) =>
+      typeof a === "string"
+        ? handlers.push({ ev, layer: a, fn: b as (e: unknown) => void })
+        : handlers.push({ ev, fn: a as (e: unknown) => void }),
+    once: (ev: string, fn: (e: unknown) => void) => handlers.push({ ev, fn, once: true }),
+    off: (ev: string, a: unknown, b?: unknown) => {
+      const fn = (typeof a === "string" ? b : a) as (e: unknown) => void;
+      const i = handlers.findIndex((h) => h.ev === ev && h.fn === fn);
+      if (i >= 0) handlers.splice(i, 1);
+    },
+  };
+  return {
+    map: map as unknown as MapLibreMap,
+    sources,
+    layers,
+    canvas,
+    /** A tap on the map, on a marker when `feature` is given. */
+    click(lngLat: [number, number], feature?: Record<string, unknown>) {
+      for (const h of [...handlers]) {
+        if (h.ev !== "click") continue;
+        if (h.layer && !feature) continue;
+        if (h.once) handlers.splice(handlers.indexOf(h), 1);
+        h.fn({
+          lngLat: { lng: lngLat[0], lat: lngLat[1] },
+          features: feature ? [{ properties: feature }] : [],
+        });
+      }
+    },
+  };
+}
+
+function setup(api: CommentsApi, m: ReturnType<typeof fakeMap>, opts: { canComment?: boolean } = {}) {
+  return render(
+    <CommentsProvider api={api} canComment={opts.canComment ?? true} canModerate={false} userId="u1">
+      <MapComments map={m.map} visible />
+    </CommentsProvider>,
+  );
+}
+
+describe("comments placed on the map", () => {
+  it("lists each pin or street once at its thread's point, leaving out archived threads", () => {
+    const placed = placedObjects([
+      comment({}),
+      comment({ id: "c2", parentId: "c1", at: null, body: "Yes" }),
+      comment({ id: "c3", body: "Second thread", resolvedAt: "2026-12-09T11:00:00.000Z" }),
+      comment({ id: "c4", objectType: "street", objectId: "123", at: [36.31, 33.51], label: "Baghdad St" }),
+      comment({ id: "c5", objectType: "map-pin", objectId: "p9", status: "archived" }),
+      comment({ id: "c6", objectType: "station", objectId: "7", at: null }),
+    ]);
+    expect(placed).toEqual([
+      { type: "map-pin", id: "p1", at: [36.3, 33.5], label: null, first: "A bus shelter here?", open: 1 },
+      {
+        type: "street",
+        id: "123",
+        at: [36.31, 33.51],
+        label: "Baghdad St",
+        first: "A bus shelter here?",
+        open: 1,
+      },
+    ]);
+    expect(pinName("Line one\nline two")).toBe("Line one");
+    expect(pinName("x".repeat(60))).toHaveLength(48);
+  });
+
+  it("draws the markers on the map and takes them away when switched off", async () => {
+    const api = fakeApi([comment({})]);
+    const m = fakeMap();
+    const view = setup(api, m);
+    await waitFor(() =>
+      expect(
+        (m.sources.get("cm-places")?.data as { features: unknown[] } | undefined)?.features,
+      ).toHaveLength(1),
+    );
+    expect(m.layers.has("cm-places")).toBe(true);
+    view.rerender(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible={false} />
+      </CommentsProvider>,
+    );
+    expect(m.layers.size).toBe(0);
+    expect(m.sources.has("cm-places")).toBe(false);
+  });
+
+  it("drops a new pin where the map is tapped and opens it once its comment is written", async () => {
+    const api = fakeApi([]);
+    const m = fakeMap();
+    setup(api, m);
+    fireEvent.click(await screen.findByRole("button", { name: "Add a comment pin" }));
+    expect(m.canvas.style.cursor).toBe("crosshair");
+    act(() => m.click([36.2, 33.4]));
+    expect(screen.getByRole("heading", { name: "New comment pin" })).toBeTruthy();
+    fireEvent.change(screen.getByPlaceholderText("Write a comment…"), {
+      target: { value: "Crossing needed" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+      expect(api.add).toHaveBeenCalledWith({
+        objectType: "map-pin",
+        objectId: "new",
+        body: "Crossing needed",
+        at: [36.2, 33.4],
+      }),
+    );
+    // The card now shows the pin the server made, named by its first comment.
+    expect(await screen.findByRole("heading", { name: "Crossing needed" })).toBeTruthy();
+    expect(screen.getAllByText("Crossing needed").length).toBeGreaterThan(1);
+  });
+
+  it("lets Viewers open and read a pin, without a button to add one", async () => {
+    const api = fakeApi([comment({ objectType: "street", objectId: "123", label: "Baghdad St" })]);
+    const m = fakeMap();
+    setup(api, m, { canComment: false });
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    expect(screen.queryByRole("button", { name: "Add a comment pin" })).toBeNull();
+    act(() => m.click([36.3, 33.5], { type: "street", id: "123" }));
+    expect(screen.getByRole("heading", { name: "Baghdad St" })).toBeTruthy();
+    expect(screen.getByText("A bus shelter here?")).toBeTruthy();
+    expect(screen.getByText("Viewers can read comments but not write them.")).toBeTruthy();
+  });
+
+  it("opens a pin the console asks for", async () => {
+    const api = fakeApi([comment({})]);
+    const m = fakeMap();
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <MapComments map={m.map} visible focus={{ type: "map-pin", id: "p1", n: 1 }} />
+      </CommentsProvider>,
+    );
+    expect(await screen.findByRole("heading", { name: "A bus shelter here?" })).toBeTruthy();
+  });
+
+  it("is a row of Map layers, on until switched off, and listed in the Comments panel", async () => {
+    expect(ownerOf("cm-places")).toBe("element:comments");
+    expect(isOn({}, "element:comments")).toBe(true);
+    const content = {
+      railway: null,
+      streetLines: [],
+      pluginLines: {},
+      setups: [],
+      junctions: [],
+      regions: [],
+    };
+    expect(projectElements({ ...content, comments: true })).toContain("comments");
+    expect(projectElements(content)).not.toContain("comments");
+    const api = fakeApi([comment({ objectType: "street", objectId: "123", label: "Baghdad St" })]);
+    render(
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
+        <CommentsPanel objects={[]} />
+      </CommentsProvider>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Baghdad St/ }));
+    fireEvent.change(screen.getByPlaceholderText("Write a comment…"), { target: { value: "Narrow" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+      expect(api.add).toHaveBeenCalledWith(
+        expect.objectContaining({
+          objectType: "street",
+          objectId: "123",
+          at: [36.3, 33.5],
+          label: "Baghdad St",
+        }),
+      ),
+    );
+  });
+});

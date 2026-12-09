@@ -76,4 +76,12 @@ export const commentsNl = {
     "Kijkers kunnen de opmerkingen altijd lezen. Zet dit aan om ze ook opmerkingen en antwoorden te laten schrijven en de status van een discussie te laten wijzigen.",
   "comments.viewersLabel": "Kijkers mogen opmerkingen plaatsen",
   "comments.viewersOwners": "Alleen de eigenaars van het project wijzigen dit.",
+  "comments.kind.map-pin": "Kaartspeld",
+  "comments.kind.street": "Straat",
+  "comments.group.map-pin": "Kaartspelden",
+  "comments.group.street": "Straten",
+  "comments.pin.new": "Nieuwe opmerkingsspeld",
+  "comments.pin.close": "Sluiten",
+  "comments.pin.add": "Opmerkingsspeld toevoegen",
+  "comments.pin.placing": "Tik op de kaart waar de speld moet komen (Esc om te stoppen)",
 } satisfies CommentsMessages;

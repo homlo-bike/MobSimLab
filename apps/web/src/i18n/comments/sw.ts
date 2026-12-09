@@ -74,4 +74,12 @@ export const commentsSw = {
     "Watazamaji wanaweza kusoma maoni kila wakati. Washa hili ili waweze pia kuandika maoni na majibu, na kubadilisha hali ya mjadala.",
   "comments.viewersLabel": "Watazamaji wanaweza kutoa maoni",
   "comments.viewersOwners": "Ni wamiliki wa mradi pekee wanaobadilisha hili.",
+  "comments.kind.map-pin": "Pini ya ramani",
+  "comments.kind.street": "Barabara",
+  "comments.group.map-pin": "Pini za ramani",
+  "comments.group.street": "Barabara",
+  "comments.pin.new": "Pini mpya ya maoni",
+  "comments.pin.close": "Funga",
+  "comments.pin.add": "Ongeza pini ya maoni",
+  "comments.pin.placing": "Gusa ramani mahali pini itakapowekwa (Esc kusimamisha)",
 } satisfies CommentsMessages;

@@ -13,6 +13,7 @@ import { mentionables, mentionsIn } from "../agent-chat/AgentChatPanel";
 import {
   type CommentMentions,
   type CommentObjectType,
+  type CommentPlace,
   type CommentParticipants,
   type CommentsApi,
   type CommentStatus,
@@ -156,7 +157,19 @@ export function CommentBadge({ type, id }: { type: CommentObjectType; id: string
  * Open threads come first; resolved and dismissed ones stay folded until asked for; archived ones show only in the
  * console's Comments tab. Nothing renders outside a provider.
  */
-export function ObjectComments({ type, id }: { type: CommentObjectType; id: string | number }) {
+export function ObjectComments({
+  type,
+  id,
+  place,
+  onAdded,
+}: {
+  type: CommentObjectType;
+  id: string | number;
+  /** A map pin, street or street strip: where a new thread on it is, and the name it is listed by. */
+  place?: CommentPlace;
+  /** Told the first comment of a thread started here (a new map pin gets its id from the server). */
+  onAdded?: (c: ProjectComment) => void;
+}) {
   const { t, tn } = useI18n();
   const ctx = useContext(Ctx);
   const [showResolved, setShowResolved] = useState(false);
@@ -203,7 +216,11 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
           label={t("comments.new")}
           submit={t("comments.post")}
           onSubmit={(body, mentions) =>
-            ctx.run((a) => a.add({ objectType: type, objectId, body, ...withMentions(mentions) }))
+            ctx.run((a) =>
+              a
+                .add({ objectType: type, objectId, body, ...withMentions(mentions), ...(place ?? {}) })
+                .then((c) => onAdded?.(c)),
+            )
           }
         />
       ) : (

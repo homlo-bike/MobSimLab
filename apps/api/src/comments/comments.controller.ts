@@ -37,6 +37,10 @@ const addBody = z.strictObject({
   body,
   parentId: uuid.optional(),
   mentions: mentions.optional(),
+  /** Where a new map pin or street thread is: WGS84 longitude and latitude. */
+  at: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(),
+  /** The name a street thread is listed by. */
+  label: z.string().trim().max(200).optional(),
 });
 const editBody = z.strictObject({ body, mentions: mentions.optional() });
 const resolveBody = z.strictObject({ resolved: z.boolean() });
@@ -83,7 +87,8 @@ export class CommentsController {
 
   /**
    * Purpose: start a thread on an object or reply to one.
-   * Body: `{ objectType, objectId, body, parentId?, mentions? }`.
+   * Body: `{ objectType, objectId, body, parentId?, mentions?, at?, label? }`; `at` is needed for a new map pin,
+   * street thread.
    */
   @Post()
   @ApiDoc({

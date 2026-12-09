@@ -74,4 +74,12 @@ export const commentsKo = {
     "뷰어는 언제나 댓글을 읽을 수 있습니다. 이 옵션을 켜면 댓글과 답글을 쓰고 스레드 상태도 바꿀 수 있습니다.",
   "comments.viewersLabel": "뷰어 댓글 허용",
   "comments.viewersOwners": "프로젝트 소유자만 변경할 수 있습니다.",
+  "comments.kind.map-pin": "지도 핀",
+  "comments.kind.street": "도로",
+  "comments.group.map-pin": "지도 핀",
+  "comments.group.street": "도로",
+  "comments.pin.new": "새 댓글 핀",
+  "comments.pin.close": "닫기",
+  "comments.pin.add": "댓글 핀 추가",
+  "comments.pin.placing": "핀을 놓을 곳을 지도에서 누르세요 (그만두려면 Esc)",
 } satisfies CommentsMessages;

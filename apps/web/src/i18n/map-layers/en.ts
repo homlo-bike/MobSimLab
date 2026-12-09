@@ -41,6 +41,7 @@ export const mapLayersEn = {
   "layers.element.depots": "Depots",
   "layers.element.streetSetups": "Street setups",
   "layers.element.regions": "Regions",
+  "layers.element.comments": "Comments on the map",
   "layers.helper.buildings": "Buildings near infrastructure",
   "layers.helper.streets": "Streets used by service lines",
   "layers.tag.street": "Street layout",

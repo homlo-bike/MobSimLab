@@ -38,6 +38,7 @@ import {
   COMMENT_OBJECT_TYPES,
   COMMENT_STATUSES,
   MAX_COMMENTS_PER_PROJECT,
+  PLACED_OBJECT_TYPES,
 } from "../comments/comments.service";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
@@ -238,6 +239,8 @@ const commentsFile = z.object({
         resolvedBy: nameOrNull,
         status: z.enum(COMMENT_STATUSES).optional(),
         agent: nameOrNull.optional(),
+        at: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]).optional(),
+        label: z.string().min(1).max(200).optional(),
       }),
     )
     .max(MAX_COMMENTS_PER_PROJECT),
@@ -566,6 +569,9 @@ export class MslabService {
             "c.file_resolved_by",
             "c.status",
             "c.agent_name",
+            "c.lng",
+            "c.lat",
+            "c.object_label",
             "a.display_name as author_name",
             "rb.display_name as resolved_by_name",
           ])
@@ -590,11 +596,15 @@ export class MslabService {
                 : null,
               ...(c.status === "dismissed" || c.status === "archived" ? { status: c.status } : {}),
               ...(c.agent_name ? { agent: c.agent_name.slice(0, 200) } : {}),
+              ...(c.lng !== null && c.lat !== null ? { at: [c.lng, c.lat] as [number, number] } : {}),
+              ...(c.object_label ? { label: c.object_label } : {}),
             })),
           };
           add(FILES.comments, comments);
           commentCount = rows.length;
-          commentExtras = comments.comments.some((c) => c.status !== undefined || c.agent !== undefined);
+          commentExtras = comments.comments.some(
+            (c) => c.status !== undefined || c.agent !== undefined || c.at !== undefined,
+          );
         }
       }
       // The history of changed values (format 1.5), newest first: the project's own changes, then the history it
@@ -865,6 +875,9 @@ export class MslabService {
               if (
                 c.parentId === null &&
                 (COMMENT_OBJECT_TYPES as readonly string[]).includes(c.objectType) &&
+                // A map pin or street thread only shows where its point is.
+                (c.at !== undefined ||
+                  !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
                 c.body.trim()
               ) {
                 comments.push(c);
@@ -1050,6 +1063,9 @@ export class MslabService {
                         : "resolved"
                       : "open",
                   agent_name: c.agent?.trim() ? c.agent.trim().slice(0, 200) : null,
+                  ...(c.parentId === null && c.at
+                    ? { lng: c.at[0], lat: c.at[1], object_label: c.label?.trim() || null }
+                    : {}),
                 })
                 .returning("id")
                 .executeTakeFirstOrThrow();

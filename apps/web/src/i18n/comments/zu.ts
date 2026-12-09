@@ -75,4 +75,12 @@ export const commentsZu = {
     "Izibukeli zingahlala zifunda amazwana. Vula lokhu ukuze nazo zikwazi ukubhala amazwana nezimpendulo, futhi zishintshe isimo sengxoxo.",
   "comments.viewersLabel": "Izibukeli zingaphawula",
   "comments.viewersOwners": "Abanikazi bephrojekthi kuphela abashintsha lokhu.",
+  "comments.kind.map-pin": "Iphini lebalazwe",
+  "comments.kind.street": "Umgwaqo",
+  "comments.group.map-pin": "Amaphini ebalazwe",
+  "comments.group.street": "Imigwaqo",
+  "comments.pin.new": "Iphini lokuphawula elisha",
+  "comments.pin.close": "Vala",
+  "comments.pin.add": "Engeza iphini lokuphawula",
+  "comments.pin.placing": "Thepha ibalazwe lapho iphini lizoya khona (Esc ukuze ume)",
 } satisfies CommentsMessages;

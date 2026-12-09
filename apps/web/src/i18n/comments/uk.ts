@@ -74,4 +74,12 @@ export const commentsUk = {
     "Глядачі завжди можуть читати коментарі. Увімкніть це, щоб вони могли також писати коментарі й відповіді та змінювати статус обговорення.",
   "comments.viewersLabel": "Глядачі можуть коментувати",
   "comments.viewersOwners": "Це змінюють лише власники проєкту.",
+  "comments.kind.map-pin": "Мітка на мапі",
+  "comments.kind.street": "Вулиця",
+  "comments.group.map-pin": "Мітки на мапі",
+  "comments.group.street": "Вулиці",
+  "comments.pin.new": "Нова мітка з коментарем",
+  "comments.pin.close": "Закрити",
+  "comments.pin.add": "Додати мітку з коментарем",
+  "comments.pin.placing": "Торкніться мапи там, де буде мітка (Esc — скасувати)",
 } satisfies CommentsMessages;

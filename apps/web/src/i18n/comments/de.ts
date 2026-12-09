@@ -74,4 +74,12 @@ export const commentsDe = {
     "Betrachter können die Kommentare immer lesen. Schalten Sie dies ein, damit sie auch Kommentare und Antworten schreiben und den Status einer Diskussion ändern können.",
   "comments.viewersLabel": "Betrachter dürfen kommentieren",
   "comments.viewersOwners": "Nur die Eigentümer des Projekts ändern das.",
+  "comments.kind.map-pin": "Kartennadel",
+  "comments.kind.street": "Straße",
+  "comments.group.map-pin": "Kartennadeln",
+  "comments.group.street": "Straßen",
+  "comments.pin.new": "Neue Kommentarnadel",
+  "comments.pin.close": "Schließen",
+  "comments.pin.add": "Kommentarnadel setzen",
+  "comments.pin.placing": "Tippen Sie auf die Karte, wo die Nadel hin soll (Esc zum Abbrechen)",
 } satisfies CommentsMessages;

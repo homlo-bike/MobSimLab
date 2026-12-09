@@ -321,7 +321,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
         title: "Add comment",
         description:
           "Start a comment thread on a station, track, switch, signal, street line, service line or depot of a " +
-          "project, or reply to one (parent_id: the thread's first comment), as the Comments panel does. It is " +
+          "project, on an OpenStreetMap street (object_id: the way id) or as a new " +
+          "map pin (object_type map-pin; its id is made for it), or reply to one (parent_id: the thread's first comment), as the Comments panel does. It is " +
           "written for your person and shown as yours, and the project's members are told; @-mention members " +
           "and agent sessions with mention_people and mention_agents. Owners, Editors and Commenters (and " +
           "Viewers when the project lets them comment).",
@@ -335,12 +336,23 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
             .max(100)
             .optional()
             .describe(
-              "the object's id as its editor gives it (read_project_data); needed unless parent_id is given",
+              "the object's id as its editor gives it (read_project_data); needed unless parent_id is given " +
+                "or it is a new map pin",
             ),
           body,
           parent_id: commentId.optional(),
           mention_people: mentionPeople,
           mention_agents: mentionAgents,
+          at: z
+            .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+            .optional()
+            .describe("[longitude, latitude]: needed for a new map pin or street thread"),
+          label: z
+            .string()
+            .trim()
+            .max(200)
+            .optional()
+            .describe("the street's name, to list a street thread by"),
         },
         annotations: write,
       },
@@ -354,8 +366,10 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
           parent_id?: string;
           mention_people?: string[];
           mention_agents?: string[];
+          at?: [number, number];
+          label?: string;
         }) => {
-          if (!a.parent_id && (!a.object_type || !a.object_id))
+          if (!a.parent_id && (!a.object_type || (!a.object_id && a.object_type !== "map-pin")))
             throw new ManageToolError("give object_type and object_id, or parent_id to reply");
           return {
             comment: await comments.add(as("add_comment"), a.project_id, {
@@ -364,6 +378,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
               body: a.body,
               ...(a.parent_id ? { parentId: a.parent_id } : {}),
               mentions: { people: a.mention_people ?? [], agents: a.mention_agents ?? [] },
+              ...(a.at ? { at: a.at } : {}),
+              ...(a.label ? { label: a.label } : {}),
             }),
           };
         },

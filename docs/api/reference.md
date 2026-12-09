@@ -1120,11 +1120,13 @@ Body (JSON):
 
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
-| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" | yes |  |
+| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" | yes |  |
 | `objectId` | string | yes |  |
 | `body` | string | yes |  |
 | `parentId` | string | no |  |
 | `mentions` | object | no |  |
+| `at` | any[] | no |  |
+| `label` | string | no |  |
 
 Answer `201` (application/json): OK.
 

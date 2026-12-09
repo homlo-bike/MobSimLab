@@ -74,4 +74,12 @@ export const commentsKk = {
     "Көрушілер пікірлерді әрқашан оқи алады. Олар пікірлер мен жауаптар жазып, талқылау күйін де өзгерте алуы үшін мұны қосыңыз.",
   "comments.viewersLabel": "Көрушілер пікір қалдыра алады",
   "comments.viewersOwners": "Мұны тек жобаның иелері өзгертеді.",
+  "comments.kind.map-pin": "Картадағы белгі",
+  "comments.kind.street": "Көше",
+  "comments.group.map-pin": "Картадағы белгілер",
+  "comments.group.street": "Көшелер",
+  "comments.pin.new": "Жаңа пікір белгісі",
+  "comments.pin.close": "Жабу",
+  "comments.pin.add": "Пікір белгісін қосу",
+  "comments.pin.placing": "Белгі қойылатын жерді картадан түртіңіз (тоқтату үшін Esc)",
 } satisfies CommentsMessages;

@@ -39,6 +39,7 @@ export const mapLayersFa: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "پارکینگ‌ها",
   "layers.element.streetSetups": "تنظیمات خیابان",
   "layers.element.regions": "مناطق",
+  "layers.element.comments": "نظرها روی نقشه",
   "layers.helper.buildings": "ساختمان‌های نزدیک زیرساخت",
   "layers.helper.streets": "خیابان‌هایی که خط‌ها از آن‌ها می‌گذرند",
   "layers.tag.street": "چیدمان خیابان",

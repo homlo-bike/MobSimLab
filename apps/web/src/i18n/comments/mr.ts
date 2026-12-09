@@ -74,4 +74,12 @@ export const commentsMr = {
     "दर्शक टिप्पण्या नेहमी वाचू शकतात. त्यांना टिप्पण्या आणि उत्तरे लिहिता यावीत आणि चर्चेची स्थिती बदलता यावी यासाठी हे चालू करा.",
   "comments.viewersLabel": "दर्शक टिप्पणी करू शकतात",
   "comments.viewersOwners": "हे फक्त प्रकल्पाचे मालक बदलतात.",
+  "comments.kind.map-pin": "नकाशा पिन",
+  "comments.kind.street": "रस्ता",
+  "comments.group.map-pin": "नकाशा पिन",
+  "comments.group.street": "रस्ते",
+  "comments.pin.new": "नवीन टिप्पणी पिन",
+  "comments.pin.close": "बंद करा",
+  "comments.pin.add": "टिप्पणी पिन जोडा",
+  "comments.pin.placing": "पिन जिथे लावायची तिथे नकाशावर टॅप करा (थांबवण्यासाठी Esc)",
 } satisfies CommentsMessages;

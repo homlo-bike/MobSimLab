@@ -74,4 +74,12 @@ export const commentsEs = {
     "Los lectores siempre pueden leer los comentarios. Activa esta opción para que también puedan escribir comentarios y respuestas, y cambiar el estado de una conversación.",
   "comments.viewersLabel": "Los lectores pueden comentar",
   "comments.viewersOwners": "Solo los propietarios del proyecto cambian esto.",
+  "comments.kind.map-pin": "Chincheta del mapa",
+  "comments.kind.street": "Calle",
+  "comments.group.map-pin": "Chinchetas del mapa",
+  "comments.group.street": "Calles",
+  "comments.pin.new": "Nueva chincheta de comentario",
+  "comments.pin.close": "Cerrar",
+  "comments.pin.add": "Añadir una chincheta de comentario",
+  "comments.pin.placing": "Toque el mapa donde va la chincheta (Esc para salir)",
 } satisfies CommentsMessages;

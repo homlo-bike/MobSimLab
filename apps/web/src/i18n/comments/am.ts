@@ -74,4 +74,12 @@ export const commentsAm = {
     "ተመልካቾች አስተያየቶችን ሁልጊዜ ማንበብ ይችላሉ። አስተያየቶችንና ምላሾችን እንዲጽፉ እና የውይይት ሁኔታን እንዲቀይሩ ይህን ያብሩ።",
   "comments.viewersLabel": "ተመልካቾች አስተያየት መስጠት ይችላሉ",
   "comments.viewersOwners": "ይህን የሚቀይሩት የፕሮጀክቱ ባለቤቶች ብቻ ናቸው።",
+  "comments.kind.map-pin": "የካርታ ምልክት",
+  "comments.kind.street": "መንገድ",
+  "comments.group.map-pin": "የካርታ ምልክቶች",
+  "comments.group.street": "መንገዶች",
+  "comments.pin.new": "አዲስ የአስተያየት ምልክት",
+  "comments.pin.close": "ዝጋ",
+  "comments.pin.add": "የአስተያየት ምልክት ያክሉ",
+  "comments.pin.placing": "ምልክቱ የሚቀመጥበትን ካርታ ላይ ይንኩ (ለማቆም Esc)",
 } satisfies CommentsMessages;

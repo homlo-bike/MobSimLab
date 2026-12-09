@@ -74,4 +74,12 @@ export const commentsJa = {
     "閲覧者はいつでもコメントを読めます。オンにすると、コメントや返信を書いたり、スレッドの状態を変えたりもできるようになります。",
   "comments.viewersLabel": "閲覧者のコメントを許可",
   "comments.viewersOwners": "変更できるのはプロジェクトの所有者だけです。",
+  "comments.kind.map-pin": "地図ピン",
+  "comments.kind.street": "道路",
+  "comments.group.map-pin": "地図ピン",
+  "comments.group.street": "道路",
+  "comments.pin.new": "新しいコメントピン",
+  "comments.pin.close": "閉じる",
+  "comments.pin.add": "コメントピンを追加",
+  "comments.pin.placing": "ピンを置く場所を地図上でタップ（Escで中止）",
 } satisfies CommentsMessages;
