@@ -35,7 +35,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.32.0";
+export const TOOLS_VERSION = "0.33.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -1026,7 +1026,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       },
       d.simulation,
     );
-  // ---- The agent extras: waiting for runs (extras.tools.ts) ----------------------------------------
+  // ---- The agent extras: waiting for runs, comparing scenarios, write-ups (extras.tools.ts) ----------------------------------------
   registerExtraTools(
     {
       server,
@@ -1037,7 +1037,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       requestId: d.requestId ?? null,
       run,
     },
-    { ...(d.simulation ? { runs: d.simulation.runs } : {}) },
+    {
+      ...(d.simulation ? { runs: d.simulation.runs } : {}),
+      ...(d.project?.projectRuns ? { projectRuns: d.project.projectRuns, projects: d.project.projects } : {}),
+    },
   );
   // ---- A project's saved data (project.tools.ts) -------------------------------------------------
   if (d.project)
