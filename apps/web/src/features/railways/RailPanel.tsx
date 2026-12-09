@@ -316,6 +316,7 @@ export function RailPanel(props: Props) {
           view={view}
           setDoc={a.setDoc}
           show={a.showIssue}
+          fitPlaces={a.fitPlaces}
           checksInMenu={checksElsewhere}
           {...props.service}
         />

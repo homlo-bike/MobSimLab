@@ -1,5 +1,5 @@
 import type { GeoJSONSource, Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from "maplibre-gl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import {
@@ -10,6 +10,7 @@ import {
   statusOf,
 } from "./api";
 import { ObjectComments, useProjectComments } from "./Comments";
+import { useCommentFocus } from "./focus";
 
 /** Map layer ids of the comments placed on the map (layerStack `element:comments`). */
 export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
@@ -84,15 +85,12 @@ export function MapComments({
   map,
   visible,
   clickable = true,
-  focus,
 }: {
   map: MapLibreMap | null;
   /** The Map layers switch: the markers show. */
   visible: boolean;
   /** Tapping a marker opens it (off where a tool on the map takes the taps). */
   clickable?: boolean;
-  /** An object to open, as the console's Comments tab asks (changes each time it asks). */
-  focus?: { type: CommentObjectType; id: string; n: number } | null;
 }) {
   const { t } = useI18n();
   const ctx = useProjectComments();
@@ -194,13 +192,13 @@ export function MapComments({
     };
   }, [map, placing]);
 
-  // The console's Comments tab asks to open a pin (the map is flown there by the tab).
-  const lastFocus = useRef(0);
+  // The console's Comments tab asks to open a pin or street (it flies the map there itself).
+  const { focus, done } = useCommentFocus(PLACED_TYPES);
   useEffect(() => {
-    if (!focus || focus.n === lastFocus.current || !PLACED_TYPES.includes(focus.type)) return;
-    lastFocus.current = focus.n;
+    if (!focus || !on) return;
     setCard({ kind: "object", type: focus.type, id: focus.id });
-  }, [focus]);
+    done(focus.n);
+  }, [focus, done, on]);
 
   if (!ctx) return null;
   const shown = card?.kind === "object" ? placed.find((o) => o.type === card.type && o.id === card.id) : null;

@@ -106,6 +106,7 @@ import { drawingTiles } from "./drawingTiles";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
+import { useCommentFocus } from "../comments/focus";
 import {
   type ConsoleKind,
   useConsoleMessage,
@@ -221,6 +222,9 @@ interface Props {
 }
 
 export type { Selection } from "./editorState";
+
+/** The objects of the railway tool a comment chosen in the console can bring up. */
+const RAIL_FOCUS = ["station", "track", "switch", "signal", "service-line"] as const;
 
 /** The default calendar (its day types' usual peaks). */
 const NO_CALENDAR: ServiceCalendar = {};
@@ -1104,6 +1108,32 @@ export function RailwayEditor({
     branchOf,
   });
 
+  // A comment chosen in the console's Comments tab: select its station, track, switch or signal and bring the map
+  // onto it; for a service line, the select tool, whose panel opens the line and fits the map to it.
+  const { focus: railFocus, done: railFocusDone } = useCommentFocus(RAIL_FOCUS);
+  useEffect(() => {
+    if (!railFocus || !view || !doc) return;
+    if (railFocus.type === "service-line") {
+      if (tool !== "select" && tool !== "line") toolChange.current("select");
+      return;
+    }
+    railFocusDone(railFocus.n);
+    const id = Number(railFocus.id);
+    if (!Number.isFinite(id)) return;
+    if (tool !== "select") toolChange.current("select");
+    setSel({ id });
+    const centre = (t?: { centre: LonLat[] }) => (t ? t.centre[Math.floor(t.centre.length / 2)] : undefined);
+    const place =
+      railFocus.type === "station"
+        ? view.stations.find((x) => x.id === id)?.lonlat
+        : railFocus.type === "track"
+          ? centre(view.tracks.find((x) => x.id === id))
+          : railFocus.type === "switch"
+            ? centre(view.tracks.find((x) => x.id === view.switches.find((w) => w.id === id)?.track))
+            : view.signals.find((x) => x.id === id)?.lonlat;
+    if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+  }, [railFocus, railFocusDone, view, doc, tool, map]);
+
   // Publishing: plan the service lines on the drawn track (timetable planner) for the journey planner. It runs
   // in steps (build the track, then each day type with lines), letting the page draw the progress bar between
   // them, and ends with what came out or why it failed.
@@ -1303,6 +1333,20 @@ export function RailwayEditor({
       setDoc(resetSignals(doc));
       setSel(null);
       setNote(tNow("rail.signalsReset"));
+    },
+    fitPlaces: (points: LonLat[]) => {
+      if (!map || points.length === 0) return;
+      if (points.length === 1)
+        return void map.easeTo({ center: points[0]!, zoom: Math.max(map.getZoom(), 16) });
+      const lon = points.map((p) => p[0]);
+      const lat = points.map((p) => p[1]);
+      map.fitBounds(
+        [
+          [Math.min(...lon), Math.min(...lat)],
+          [Math.max(...lon), Math.max(...lat)],
+        ],
+        { padding: 60, maxZoom: 16 },
+      );
     },
     fit: () => {
       const b = view?.bbox;
