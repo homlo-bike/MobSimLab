@@ -18,6 +18,7 @@ import { can } from "../iam/policy";
 import type { ProjectActor } from "../projects/projects.service";
 import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const messageId = z.string().regex(/^\d{1,18}$/);
@@ -46,6 +47,10 @@ const sharedBody = z.strictObject({ shared: z.boolean() });
  * reads it and writes to it (the shared tab and a private tab with each of the person's agent sessions), and
  * Project preferences open the shared tab to every member and their agents. Agents use the MCP tools instead.
  */
+@ApiTag(
+  "AI agents: chat",
+  "The agents chat of a project: the shared tab and each person's private tabs with their agents.",
+)
 @Controller("api/projects/:id/agent-chat")
 export class AgentChatController {
   constructor(
@@ -73,6 +78,14 @@ export class AgentChatController {
    * the person's agent sessions in the project (one private tab each), and whether the shared tab is open to
    * everyone and what the person may do there.
    */
+  @ApiDoc({
+    summary: "The agents chat the caller sees in a project",
+    description:
+      "Oldest first, at most 200 messages. Query: `after` a message id for newer ones only, `before` a message id for older ones, `since` a time for messages edited or deleted since then (`changes`).",
+    query: listQuery,
+    returns:
+      "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.",
+  })
   @Get()
   @Requires("projects.read")
   async list(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
@@ -90,6 +103,12 @@ export class AgentChatController {
   }
 
   /** Purpose: the person writes in the shared tab or to one agent session. Body `{ text, to?, mentions? }`. */
+  @ApiDoc({
+    summary: "Write in the shared tab or to one of the caller's agent sessions",
+    description: "At most 20 messages a minute per person in a project (429).",
+    body: postBody,
+    returns: "`{ message }`.",
+  })
   @Post()
   @Requires("projects.read")
   async post(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
@@ -108,6 +127,7 @@ export class AgentChatController {
   }
 
   /** Purpose: the person edits one of their own messages. Body `{ text }`. */
+  @ApiDoc({ summary: "Edit one of the caller's own messages", body: editBody, returns: "`{ message }`." })
   @Patch(":messageId")
   @Requires("projects.read")
   async edit(
@@ -129,6 +149,11 @@ export class AgentChatController {
   }
 
   /** Purpose: the person deletes one of their own messages, or as an Owner any of a project-wide chat. */
+  @ApiDoc({
+    summary: "Delete one of the caller's own messages",
+    description: "A project Owner may delete any message of a chat open to everyone.",
+    returns: "`{ deleted }`, the message id.",
+  })
   @Delete(":messageId")
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Param("messageId") msg: string, @Req() req: MslRequest) {
@@ -138,6 +163,12 @@ export class AgentChatController {
   }
 
   /** Purpose: open the shared tab to every member and their agents, or close it. Body `{ shared }`. Owners. */
+  @ApiDoc({
+    summary: "Open the shared tab to every member and their agents, or close it",
+    description: "Project Owners.",
+    body: sharedBody,
+    returns: "`{ shared }`.",
+  })
   @Put("shared")
   @Requires("projects.read")
   async setShared(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {

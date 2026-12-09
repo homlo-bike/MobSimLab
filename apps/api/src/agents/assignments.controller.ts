@@ -12,6 +12,7 @@ import {
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 import { AssignmentsService } from "./assignments.service";
 import { type Scope, SCOPE_IDS } from "./oauth";
 import { MAX_SESSION_PROJECTS, OAuthError } from "./oauth.service";
@@ -47,6 +48,7 @@ function badRequest(e: z.ZodError): HttpException {
  * `POST /api/agents/admin/assignments`, `GET /api/agents/admin/groups`.
  * The person: `GET /api/agents/offers`, `POST /api/agents/offers/:id/accept`, `POST /api/agents/offers/:id/decline`.
  */
+@ApiTag("AI agents", "The agent endpoint, agent connections, tokens, changes and proposals.")
 @Controller("api/agents")
 export class AssignmentsController {
   constructor(
@@ -63,6 +65,10 @@ export class AssignmentsController {
   }
 
   /** Purpose: every connected agent of the instance and the person it belongs to (Admins). */
+  @ApiDoc({
+    summary: "Every connected agent of the instance and the person it belongs to",
+    description: "Admins.",
+  })
   @Get("admin/connections")
   @Requires("agents.manage")
   async allConnections() {
@@ -70,6 +76,7 @@ export class AssignmentsController {
   }
 
   /** Purpose: the agents Admins set up, with how people answered (Admins). */
+  @ApiDoc({ summary: "The agents Admins set up, with how people answered", description: "Admins." })
   @Get("admin/assignments")
   @Requires("agents.manage")
   async list() {
@@ -77,6 +84,10 @@ export class AssignmentsController {
   }
 
   /** Purpose: group names to pick from when setting up an agent for a group (Admins). */
+  @ApiDoc({
+    summary: "Group names to pick from when setting up an agent for a group",
+    description: "Admins.",
+  })
   @Get("admin/groups")
   @Requires("agents.manage")
   async groups() {
@@ -87,6 +98,12 @@ export class AssignmentsController {
    * Purpose: set up an agent for one person or a group (Admins). Body `{ name, scopes, expiresInDays, userId, group }`
    * with exactly one of userId and group. No token is made: each person accepts it in Connected agents.
    */
+  @ApiDoc({
+    summary: "Set up an agent for one person or a group",
+    description:
+      "Admins. Exactly one of `userId` and `group`. No token is made: each person accepts it in Connected agents.",
+    body: createBody,
+  })
   @Post("admin/assignments")
   @Requires("agents.manage")
   async create(@Body() body: unknown, @Req() req: MslRequest) {
@@ -101,6 +118,10 @@ export class AssignmentsController {
   }
 
   /** Purpose: the agents Admins set up for the caller that wait for their answer. */
+  @ApiDoc({
+    summary: "The agents Admins set up for the caller that wait for their answer",
+    returns: "`{ offers }`.",
+  })
   @Get("offers")
   @Requires("agents.connect")
   async offers(@Req() req: MslRequest) {
@@ -111,6 +132,12 @@ export class AssignmentsController {
    * Purpose: accept an agent an Admin set up. Body `{ projectIds }` (null for an account session). Output: the personal
    * access token, shown once, as for `POST /api/agents/tokens`.
    */
+  @ApiDoc({
+    summary: "Accept an agent an Admin set up",
+    description: "`projectIds` are the projects its session works in, or null for an account session.",
+    body: acceptBody,
+    returns: "The personal access token, shown once, as for `POST /api/agents/tokens`.",
+  })
   @Post("offers/:id/accept")
   @Requires("agents.connect")
   async accept(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
@@ -128,6 +155,7 @@ export class AssignmentsController {
   }
 
   /** Purpose: decline an agent an Admin set up. */
+  @ApiDoc({ summary: "Decline an agent an Admin set up" })
   @Post("offers/:id/decline")
   @Requires("agents.connect")
   @HttpCode(200)
