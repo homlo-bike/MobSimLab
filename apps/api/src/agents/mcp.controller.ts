@@ -21,6 +21,8 @@ import { GeodataService } from "../geodata/geodata.service";
 import { BenefitsService } from "../benefits/benefits.service";
 import { ProjectDataCache } from "../projects/data-cache";
 import { PopulationLayersService } from "../population/layers.service";
+import { CommentsService } from "../comments/comments.service";
+import { ProjectAreaService } from "../projects/area.service";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
 import { buildMcpServer } from "./mcp.tools";
@@ -63,6 +65,8 @@ export class McpController {
     @Optional() private readonly geodata?: GeodataService,
     @Optional() private readonly layers?: PopulationLayersService,
     @Optional() private readonly benefits?: BenefitsService,
+    @Optional() private readonly area?: ProjectAreaService,
+    @Optional() private readonly comments?: CommentsService,
     @Optional() private readonly kept?: ProjectDataCache,
   ) {}
 
@@ -137,6 +141,12 @@ export class McpController {
               },
             }
           : {}),
+      },
+      manage: {
+        projects: this.projects,
+        ...(this.area ? { area: this.area } : {}),
+        ...(this.comments ? { comments: this.comments } : {}),
+        ...(this.mslab ? { mslab: this.mslab } : {}),
       },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])
