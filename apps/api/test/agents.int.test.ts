@@ -602,7 +602,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     });
     expect(posted.status).toBe(201);
     const read = await tool(tokens.access_token, "read_chat_messages", { project_id: home });
-    expect(read.json.messages.at(-1)).toMatchObject({ from: "person", text: "Check the bus stops" });
+    expect(read.json.messages.at(-1)).toMatchObject({ from: "your person", text: "Check the bus stops" });
     const sent = await tool(tokens.access_token, "send_chat_message", {
       project_id: home,
       text: "Two are too close",
