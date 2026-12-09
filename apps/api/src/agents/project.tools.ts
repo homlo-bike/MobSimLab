@@ -194,6 +194,16 @@ export function exported(uri: string, file: ExportedFile | null, none: string): 
         ? { uri, mimeType: file.type, text: file.data as string }
         : { uri, mimeType: file.type, blob: Buffer.from(file.data as Uint8Array).toString("base64") },
     },
+    // A picture is also given as an image, so an agent that sees images looks at it.
+    ...(file.type === "image/png" && !text
+      ? [
+          {
+            type: "image" as const,
+            data: Buffer.from(file.data as Uint8Array).toString("base64"),
+            mimeType: "image/png",
+          },
+        ]
+      : []),
   ]);
 }
 

@@ -23,6 +23,7 @@ import { ProjectDataCache } from "../projects/data-cache";
 import { PopulationLayersService } from "../population/layers.service";
 import { CommentsService } from "../comments/comments.service";
 import { ProjectAreaService } from "../projects/area.service";
+import { BasemapsService } from "../basemaps/basemaps.service";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
 import { buildMcpServer } from "./mcp.tools";
@@ -67,6 +68,7 @@ export class McpController {
     @Optional() private readonly benefits?: BenefitsService,
     @Optional() private readonly area?: ProjectAreaService,
     @Optional() private readonly comments?: CommentsService,
+    @Optional() private readonly basemaps?: BasemapsService,
     @Optional() private readonly kept?: ProjectDataCache,
   ) {}
 
@@ -148,6 +150,7 @@ export class McpController {
         ...(this.comments ? { comments: this.comments } : {}),
         ...(this.mslab ? { mslab: this.mslab } : {}),
       },
+      view: { projectRuns: this.projectRuns, ...(this.basemaps ? { basemaps: this.basemaps } : {}) },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])
         .flat()
