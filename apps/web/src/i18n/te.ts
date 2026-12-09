@@ -7,6 +7,7 @@ import { commentsTe } from "./comments/te";
 import { apiTokensTe } from "./api-tokens/te";
 import { liveTe } from "./live/te";
 import { agentExtrasTe } from "./agent-extras/te";
+import { agentSessionsTe } from "./agent-sessions/te";
 import { depotsTe } from "./depots/te";
 import { lineDesignTe } from "./line-design/te";
 import { geodataTe } from "./geodata/te";
@@ -635,6 +636,7 @@ export const te: Messages = {
   ...apiTokensTe,
   ...liveTe,
   ...agentExtrasTe,
+  ...agentSessionsTe,
   ...mslabTe,
   ...areaTe,
   ...workspaceUiTe,

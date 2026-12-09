@@ -7,6 +7,8 @@ type Access = "write" | "propose" | "read" | "none";
 
 /** What the person set for one agent connection, as the API gives it (ADR-0035, agent extras). */
 interface Settings {
+  /** A session in some projects (each listed in `projects`, and no others), or an account session. */
+  session: "account" | "projects";
   defaultAccess: Access;
   projects: { projectId: string; name: string; access: Access }[];
   runsPerDay: number | null;
@@ -78,6 +80,7 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
     setStatus(null);
     setS({ ...s, ...next });
   };
+  const bound = s.session === "projects";
   const listed = new Set(s.projects.map((p) => p.projectId));
   const save = async () => {
     setError(null);
@@ -116,7 +119,9 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
         <h4 className="caps">{t("agentx.projects")}</h4>
         <p className="text-slate-600">{t("agentx.accessHelp")}</p>
         <p className="text-slate-600">{t("agentx.proposeHelp")}</p>
-        <ul className="space-y-1">
+        {/* A projects session lists exactly its own projects, each with a setting; adding or removing one changes
+            the projects the session reaches (at least one stays). */}
+        <ul className="space-y-1" data-testid={bound ? "bound-projects" : undefined}>
           {s.projects.map((p) => (
             <li key={p.projectId} className="flex flex-wrap items-center gap-2">
               <span className="min-w-0 flex-1 truncate">{p.name}</span>
@@ -131,16 +136,19 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
               <button
                 type="button"
                 className="btn"
+                disabled={bound && s.projects.length <= 1}
                 onClick={() => change({ projects: s.projects.filter((x) => x.projectId !== p.projectId) })}
               >
                 {t("agentx.remove")}
               </button>
             </li>
           ))}
-          <li className="flex flex-wrap items-center gap-2">
-            <span className="min-w-0 flex-1">{t("agentx.default")}</span>
-            {accessSelect(s.defaultAccess, (a) => change({ defaultAccess: a }), t("agentx.default"))}
-          </li>
+          {!bound && (
+            <li className="flex flex-wrap items-center gap-2">
+              <span className="min-w-0 flex-1">{t("agentx.default")}</span>
+              {accessSelect(s.defaultAccess, (a) => change({ defaultAccess: a }), t("agentx.default"))}
+            </li>
+          )}
         </ul>
         <div className="flex flex-wrap items-center gap-2">
           <select
@@ -168,7 +176,12 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
               change({
                 projects: [
                   ...s.projects,
-                  { projectId: p.id, name: p.name, access: s.defaultAccess === "write" ? "read" : "write" },
+                  {
+                    projectId: p.id,
+                    name: p.name,
+                    // A session's new project starts as its others did; elsewhere, as the opposite of Other projects.
+                    access: bound ? s.defaultAccess : s.defaultAccess === "write" ? "read" : "write",
+                  },
                 ],
               });
               setAdding("");

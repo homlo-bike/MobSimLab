@@ -7,6 +7,7 @@ import { commentsPl } from "./comments/pl";
 import { apiTokensPl } from "./api-tokens/pl";
 import { livePl } from "./live/pl";
 import { agentExtrasPl } from "./agent-extras/pl";
+import { agentSessionsPl } from "./agent-sessions/pl";
 import { depotsPl } from "./depots/pl";
 import { lineDesignPl } from "./line-design/pl";
 import { geodataPl } from "./geodata/pl";
@@ -639,6 +640,7 @@ export const pl: Messages = {
   ...apiTokensPl,
   ...livePl,
   ...agentExtrasPl,
+  ...agentSessionsPl,
   ...mslabPl,
   ...areaPl,
   ...workspaceUiPl,

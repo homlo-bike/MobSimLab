@@ -7,6 +7,7 @@ import { commentsAr } from "./comments/ar";
 import { apiTokensAr } from "./api-tokens/ar";
 import { liveAr } from "./live/ar";
 import { agentExtrasAr } from "./agent-extras/ar";
+import { agentSessionsAr } from "./agent-sessions/ar";
 import { depotsAr } from "./depots/ar";
 import { lineDesignAr } from "./line-design/ar";
 import { geodataAr } from "./geodata/ar";
@@ -624,6 +625,7 @@ export const ar: Messages = {
   ...apiTokensAr,
   ...liveAr,
   ...agentExtrasAr,
+  ...agentSessionsAr,
   ...mslabAr,
   ...areaAr,
   ...workspaceUiAr,

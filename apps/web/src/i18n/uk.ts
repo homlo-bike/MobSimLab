@@ -7,6 +7,7 @@ import { commentsUk } from "./comments/uk";
 import { apiTokensUk } from "./api-tokens/uk";
 import { liveUk } from "./live/uk";
 import { agentExtrasUk } from "./agent-extras/uk";
+import { agentSessionsUk } from "./agent-sessions/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
@@ -641,6 +642,7 @@ export const uk: Messages = {
   ...apiTokensUk,
   ...liveUk,
   ...agentExtrasUk,
+  ...agentSessionsUk,
   ...mslabUk,
   ...areaUk,
   ...workspaceUiUk,

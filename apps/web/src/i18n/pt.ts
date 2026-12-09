@@ -7,6 +7,7 @@ import { commentsPt } from "./comments/pt";
 import { apiTokensPt } from "./api-tokens/pt";
 import { livePt } from "./live/pt";
 import { agentExtrasPt } from "./agent-extras/pt";
+import { agentSessionsPt } from "./agent-sessions/pt";
 import { depotsPt } from "./depots/pt";
 import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
@@ -641,6 +642,7 @@ export const pt: Messages = {
   ...apiTokensPt,
   ...livePt,
   ...agentExtrasPt,
+  ...agentSessionsPt,
   ...mslabPt,
   ...areaPt,
   ...workspaceUiPt,

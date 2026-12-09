@@ -7,6 +7,7 @@ import { commentsUr } from "./comments/ur";
 import { apiTokensUr } from "./api-tokens/ur";
 import { liveUr } from "./live/ur";
 import { agentExtrasUr } from "./agent-extras/ur";
+import { agentSessionsUr } from "./agent-sessions/ur";
 import { depotsUr } from "./depots/ur";
 import { lineDesignUr } from "./line-design/ur";
 import { geodataUr } from "./geodata/ur";
@@ -639,6 +640,7 @@ export const ur: Messages = {
   ...apiTokensUr,
   ...liveUr,
   ...agentExtrasUr,
+  ...agentSessionsUr,
   ...mslabUr,
   ...areaUr,
   ...workspaceUiUr,

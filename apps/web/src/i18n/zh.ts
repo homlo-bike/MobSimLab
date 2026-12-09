@@ -7,6 +7,7 @@ import { commentsZh } from "./comments/zh";
 import { apiTokensZh } from "./api-tokens/zh";
 import { liveZh } from "./live/zh";
 import { agentExtrasZh } from "./agent-extras/zh";
+import { agentSessionsZh } from "./agent-sessions/zh";
 import { depotsZh } from "./depots/zh";
 import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
@@ -612,6 +613,7 @@ export const zh: Messages = {
   ...apiTokensZh,
   ...liveZh,
   ...agentExtrasZh,
+  ...agentSessionsZh,
   ...mslabZh,
   ...areaZh,
   ...workspaceUiZh,

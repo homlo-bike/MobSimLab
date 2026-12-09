@@ -1,5 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type SessionChoice, SessionProject, sessionProjectIds, sessionUnchosen } from "./SessionProject";
 import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer";
@@ -31,6 +32,8 @@ interface Connection {
   lastUsedAt: string | null;
   expiresAt: string | null;
   recentActions: { at: string; action: string; tool: string | null }[];
+  /** The projects the session works in, or null for an account session. */
+  projects: { id: string; name: string }[] | null;
 }
 
 interface ScenarioRow {
@@ -78,6 +81,8 @@ export function AgentsPanel({
   const [asking, setAsking] = useState<string | null>(null);
   // The connection whose settings (projects, daily limits) are open.
   const [opened, setOpened] = useState<string | null>(null);
+  // The projects a new token's session works in, or an account session; chosen on purpose.
+  const [tokenProject, setTokenProject] = useState<SessionChoice>([]);
   // The connection whose changes (with undo) are open.
   const [changesOf, setChangesOf] = useState<string | null>(null);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
@@ -124,6 +129,7 @@ export function AgentsPanel({
         name: String(f.get("name") ?? ""),
         scopes,
         expiresInDays: Number(f.get("days") ?? 30),
+        projectIds: sessionProjectIds(tokenProject),
       });
       setNewToken(r.token);
       setCopied(false);
@@ -223,6 +229,11 @@ export function AgentsPanel({
                       }}
                     />
                   )}
+                  <div className="font-medium" data-testid="connection-project">
+                    {c.projects
+                      ? t("session.inProject", { projects: c.projects.map((x) => x.name).join(", ") })
+                      : t("session.accountBadge")}
+                  </div>
                   <div className="text-slate-600">
                     {t("agents.lastUsed", { scopes: c.scopes.join(", "), when: when(c.lastUsedAt) })}
                     {c.expiresAt && t("agents.expires", { when: when(c.expiresAt) })}
@@ -275,7 +286,10 @@ export function AgentsPanel({
                 {t("agents.days")}
                 <input name="days" type="number" min={1} max={365} defaultValue={30} className="input w-20" />
               </label>
-              <button type="submit" className="btn btn-pri">
+              <div className="w-full">
+                <SessionProject value={tokenProject} onChange={setTokenProject} />
+              </div>
+              <button type="submit" className="btn btn-pri" disabled={sessionUnchosen(tokenProject)}>
                 {t("agents.create")}
               </button>
             </form>
