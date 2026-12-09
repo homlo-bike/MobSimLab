@@ -3368,7 +3368,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 1.2 | 2.5 | 5 | documented | secondary | [nr-plain-line-renewals-2013-14](#src-nr-plain-line-renewals-2013-14), [trafikverket-track-renewal-cost](#src-trafikverket-track-renewal-cost), [mobsimlab-derivation](#src-mobsimlab-derivation) | A track the planner marks as an existing railway to renew: new rails, sleepers and ballast on the existing formation, like for like. The formation, power and signalling stay, and its tunnels, bridges and viaducts are costed as refurbished. Counted with the railway systems, as track is. Network Rail renewed plain line track for about £0.91 million per track-km in 2013/14, and a Trafikverket study gives about SEK 7.6 million per track-km (1999–2016): about US$ 2–3.5 million per double-track route-km at 2023 PPP. Low values for rails and sleepers only, high values for short possessions and much drainage work. |
+| all | 1.2 | 2.5 | 5 | documented | secondary | [nr-plain-line-renewals-2013-14](#src-nr-plain-line-renewals-2013-14), [trafikverket-track-renewal-cost](#src-trafikverket-track-renewal-cost), [mobsimlab-derivation](#src-mobsimlab-derivation) | An existing railway renewed like for like: new rails, sleepers and ballast on the existing formation; the formation, power and signalling stay. Network Rail renewed plain line track for about £0.91 million per track-km (2013/14) and Trafikverket gives about SEK 7.6 million per track-km (1999–2016): about US$ 2–3.5 million per double-track route-km at 2023 PPP. |
 
 ### Upgrading an existing railway's formation and curves, double track
 
@@ -3376,7 +3376,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 1.5 | 3 | 7 | documented | secondary | [eib-warsaw-gdynia-e65](#src-eib-warsaw-gdynia-e65), [mobsimlab-derivation](#src-mobsimlab-derivation) | A track the planner marks as an existing railway to upgrade for higher speed or axle load: the formation strengthened, drainage renewed, curves eased and level crossings closed, at grade. The new track, power, signalling and communications are costed on top as railway systems, and its tunnels, bridges and viaducts as refurbished. Together with those, about US$ 11 million per route-km (central): the same order as the Warsaw–Gdynia upgrade (E65, about 350 km with some realignments), about €2.7 billion all in or €7.7 million per route-km in 2008. About two fifths of new civil works at grade. |
+| all | 1.5 | 3 | 7 | documented | secondary | [eib-warsaw-gdynia-e65](#src-eib-warsaw-gdynia-e65), [mobsimlab-derivation](#src-mobsimlab-derivation) | An existing railway upgraded at grade: formation strengthened, drainage renewed, curves eased and level crossings closed. The new track, power and signalling are costed as railway systems. With them about US$ 11 million per route-km, the same order as the Warsaw–Gdynia upgrade (E65, about €7.7 million per route-km in 2008). |
 
 ### Switch or crossing, each
 
