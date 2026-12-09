@@ -438,6 +438,8 @@ const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "prefe
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
 
+/** The Tables tab's settings an agent reads and changes. */
+const TABLE_DOCS = ["costs", "fares", "benefits", "appraisal"] as const;
 /** What the schematic tools read. */
 const SCHEMATIC_DOCS = [
   "railway",
@@ -1103,6 +1105,50 @@ export class ProjectRunsService {
     const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
     return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
+  /**
+   * Purpose: the Tables tab's own settings for an agent (the bundle's `tableSettings`): read the cost tables'
+   * country, the fares, the benefit formulas and boardings and the appraisal's own criteria with each one's
+   * version, or change one table's settings and save it from the version read. A read is open to every member; a
+   * change to Owners and Editors. Throws: the projects service's refusal (404, 403, 409); 400 when refused.
+   */
+  async tableSettings(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string; table?: string },
+    baseVersion: number | null,
+  ): Promise<Record<string, unknown>> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const kind = (reading ? null : ask.table) as (typeof TABLE_DOCS)[number] | null;
+    if (kind && !TABLE_DOCS.includes(kind)) throw new BadRequestException(`no table ${String(kind)}`);
+    if (kind && (all[kind]?.version ?? null) !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: all[kind]?.version ?? null,
+      });
+    const docs = Object.fromEntries(TABLE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    let done: { kind: string | null; doc: unknown } & Record<string, unknown>;
+    try {
+      done = await buildInThread("tableSettings", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the table settings could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { doc: next, ...withKind } = done;
+    const rest: Record<string, unknown> = { ...withKind };
+    delete rest.kind;
+    const versions = Object.fromEntries(TABLE_DOCS.map((k) => [k, all[k]?.version ?? null]));
+    if (!kind || !next) return { versions, ...rest };
+    const doc = DRAWING_KINDS[kind].schema.parse(next);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, kind, doc, baseVersion);
+    return { versions: { ...versions, [kind]: saved.version }, ...rest };
+  }
+
   /**
    * Purpose: the Schematic tab for an agent (the bundle's `schematicEdit`): the diagram's stations where the layout
    * puts them, or the planner's edits changed and saved from the version read here. A read is open to every member; a change

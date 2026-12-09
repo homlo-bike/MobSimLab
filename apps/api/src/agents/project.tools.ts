@@ -18,6 +18,7 @@ import { registerPrefsTools } from "./prefs.tools";
 import { registerChecksTools } from "./checks.tools";
 import { registerStoryTools } from "./story.tools";
 import { registerSchematicTools } from "./schematic.tools";
+import { registerTablesTools } from "./tables.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -445,6 +446,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   if (runs) registerPrefsTools(h, { projectRuns: runs });
   if (runs) registerChecksTools(h, { projectRuns: runs });
   if (runs) registerSchematicTools(h, { projectRuns: runs });
+  if (runs) registerTablesTools(h, { projectRuns: runs });
   registerGisTools(h, { projects: d.projects, ...(runs ? { projectRuns: runs } : {}) });
   registerStoryTools(h, { projects: d.projects });
   if (runs) {

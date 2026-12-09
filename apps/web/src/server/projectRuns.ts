@@ -17,6 +17,7 @@ import {
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { designChecks as checkDesign, type DesignChecksAsk, type DesignChecksDone } from "./designChecks";
+import { tableChange, type TableAsk, type TableDocs } from "./tableSettings";
 import { schematicChange, type SchematicAsk, type SchematicDone } from "./schematicEdit";
 import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
 import { preferencesChange, type PreferencesAsk, type PreferencesDone } from "./preferencesEdit";
@@ -2444,6 +2445,26 @@ export async function designChecks(
         },
       }),
     ),
+  );
+}
+
+/**
+ * Purpose: the Tables tab's own settings for an agent (`tableSettings.ts`): the cost tables' country, fares,
+ * benefit formulas and boardings, and the appraisal's own criteria. Output: the kind and document to save (null
+ * for a read) and the settings now. Throws with a message for the agent.
+ */
+export async function tableSettings(
+  docs: ProjectDocs,
+  ask: TableAsk,
+): Promise<ReturnType<typeof tableChange>> {
+  return tableChange(
+    {
+      costs: (docs.costs ?? null) as TableDocs["costs"],
+      fares: (docs.fares ?? null) as TableDocs["fares"],
+      benefits: (docs.benefits ?? null) as TableDocs["benefits"],
+      appraisal: (docs.appraisal ?? null) as TableDocs["appraisal"],
+    },
+    ask,
   );
 }
 
