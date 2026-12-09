@@ -3,7 +3,7 @@ import { GeofabrikClient, regionsCovering, regionsHolding } from "../src/gateway
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
-import { clipTo, GeodataReader, holds, toElement } from "../src/geodata/geodata-reader";
+import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
 import type { GeodataService } from "../src/geodata/geodata.service";
 import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
@@ -231,6 +231,16 @@ describe("imported rows as Overpass elements", () => {
     // Wholly outside, or only touching an edge: not from the import.
     expect(clipTo([0, 0, 2, 2], [3, 3, 4, 4])).toBeNull();
     expect(clipTo([0, 0, 2, 2], [2, 0, 3, 1])).toBeNull();
+  });
+});
+
+describe("overview of existing railways", () => {
+  it("reads kind and status as the railway tiles do", () => {
+    expect(railKind("tram", null)).toEqual({ kind: "tram", status: "active" });
+    expect(railKind("disused", "light_rail")).toEqual({ kind: "light_rail", status: "disused" });
+    // A former line whose kind is not said was a railway.
+    expect(railKind("abandoned", null)).toEqual({ kind: "rail", status: "abandoned" });
+    expect(railKind("construction", "platform")).toEqual({ kind: "rail", status: "construction" });
   });
 });
 
