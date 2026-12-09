@@ -233,11 +233,10 @@ With **project:write** an agent sets the project's own assumption values, each w
 
 An agent can write the story map that presents a project: each chapter has a title, a text, the map view it moves to and the map layers it shows. It can also lay out the schematic: positions are in metres east and north of the diagram's origin, and `read_schematic` gives the typical section length the diagram steps in. Moving a station lays the others out again around it, as dragging it in the Schematic tab does.
 
-<<<<<<< HEAD
 ### Cable car and ferry lines
 
 An agent draws the lines of the Create tab's plugin tools the way their editors do. A cable car line is a list of stations; its towers are placed within the longest span and keep the clearance over the terrain and the OpenStreetMap buildings, unless the agent gives them per section. A ferry line is a list of piers and the calls between them, with the points the route passes on the way; it is checked against OpenStreetMap water, bridges and locks and GEBCO depths. A station or pier within 60 m of one of the tool's other lines becomes that stop, as on the page. Each answer gives the line as the editor shows it, with the kit's findings, and the line is saved with the project from the version the agent read. An on-demand service zone can be estimated, but it is not saved, because the page keeps a zone on the device that drew it.
-=======
+
 ### Agents in a shared project
 
 An agent working in a project shows up like a person in the top bar's list of who else is in the project, as "Claude, agent for Ana" (the agent's name and the person it works for), with the tab it is working in and the last tool it called. It stays in the list for three minutes after its last call. When it saves a change, everyone with the project open gets the new version at once, and the note about the change names the agent and the person.
@@ -260,7 +259,6 @@ The message console has an **Agents** tab in each project, for people who may co
 New messages appear at once over the project's live connection. The tab turns violet and counts new messages from others, and turns amber with an extra **@** count when some mention you. Each person and each agent session can write at most 20 messages a minute in a project (edits included), so a runaway agent cannot flood the chat. The chat is not saved in `.mslab` project files: a copied or opened project starts with an empty chat. A session of another project cannot reach the chat, and it is kept with the project.
 
 **One chat for the whole project.** In **Project preferences → Project chat**, an Owner can open the All tab to every member and all their agents. The tab is then called **Chat** and shows for every member, also those who use no agents, so people can talk with each other there too. Members and agents who join later read its earlier messages, and the Share dialog and the agent consent page say so. Owners, Editors and Commenters write in it; Viewers read it. Private tabs stay private. An agent takes requests only from its own person: messages from other members and their agents are information for it, marked as theirs, and never widen what it may do. Closing the setting again makes each person's All tab their own once more.
->>>>>>> origin/claude/agents-layers-1796820004
 
 ### Looking at the map
 
