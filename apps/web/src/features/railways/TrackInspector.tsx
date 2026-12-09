@@ -393,6 +393,13 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         issues={view.issues.filter((i) => i.ref_id === t.id)}
         setDoc={a.setDoc}
       />
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+        onClick={() => a.selectConnected(t.id)}
+      >
+        {tr("rail.selectConnected")}
+      </button>
       <p className="text-xs text-slate-500">{tr("rail.trackHint")}</p>
       <Notes key={t.id} value={t.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={tr("rail.deleteTrack")} onClick={() => a.remove(t.id)} />

@@ -19,6 +19,10 @@ export const editorsVi = {
   "rail.multi.mixed": "Giá trị khác nhau",
   "rail.multi.mixedShort": "hỗn hợp",
   "rail.multi.tracks": "Đường ray đã chọn: {count}",
+  "rail.selectConnected": "Chọn các đường ray nối liền",
+  "rail.connectedSelected":
+    "Đã chọn các đường ray nối liền: {count}. Thay đổi chúng cùng lúc trong bảng bên.",
+  "rail.connectedNone": "Không có đường ray nào khác nối đầu với đường này.",
   "rail.multi.stations": "Ga đã chọn: {count}",
   "rail.multi.hint": "Một cài đặt chỉ hiện giá trị khi tất cả đều giống nhau. Thay đổi áp dụng cho tất cả.",
   "rail.multi.shiftHint": "Shift-nhấp vào thêm đường ray hoặc ga để thay đổi chúng cùng lúc.",

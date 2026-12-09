@@ -19,6 +19,9 @@ export const editorsPt = {
   "rail.multi.mixed": "Valores diferentes",
   "rail.multi.mixedShort": "misto",
   "rail.multi.tracks": "Vias selecionadas: {count}",
+  "rail.selectConnected": "Selecionar vias ligadas",
+  "rail.connectedSelected": "Vias ligadas selecionadas: {count}. Altere-as em conjunto no painel lateral.",
+  "rail.connectedNone": "Nenhuma outra via está ligada a esta pelas extremidades.",
   "rail.multi.stations": "Estações selecionadas: {count}",
   "rail.multi.hint":
     "Uma definição mostra o valor quando todos têm o mesmo. Uma alteração aplica-se a todos.",

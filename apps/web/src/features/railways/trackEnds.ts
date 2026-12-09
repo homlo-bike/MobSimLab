@@ -294,3 +294,59 @@ export function withTrackCount(t: Track, n: 1 | 2, connections: readonly Connect
   if (n === 1) delete out.single;
   return out;
 }
+
+/**
+ * Purpose: every track joined end to end with track `id`, `id` first: through free ends at the same point,
+ * through a station from one end to the other on a shared station track, and through a switch to the track it
+ * sits on and the tracks leaving its legs. Used to pick a whole line at once (for example to change its mode).
+ */
+export function connectedTracks(doc: Network, id: number): number[] {
+  if (!doc.tracks.some((t) => t.id === id)) return [];
+  const ends = (t: Track) => [t.start, t.end].filter((a): a is Anchor => !!a);
+  // Free ends by the grid cell they fall in, station ends by station, switch legs by the track the switch is on.
+  const cell = (x: number, y: number) => `${Math.floor(x / SAME_M)},${Math.floor(y / SAME_M)}`;
+  const free = new Map<string, { track: number; x: number; y: number }[]>();
+  const atStation = new Map<number, { track: number; end: number; tracks: number[] }[]>();
+  const hostOf = new Map(doc.switches.map((s) => [s.id, s.track]));
+  const links = new Map<number, Set<number>>(doc.tracks.map((t) => [t.id, new Set<number>()]));
+  const link = (a: number, b: number) => {
+    if (a === b || !links.has(a) || !links.has(b)) return;
+    links.get(a)!.add(b);
+    links.get(b)!.add(a);
+  };
+  for (const t of doc.tracks)
+    for (const a of ends(t)) {
+      if (a.type === "free") {
+        const k = cell(a.x, a.y);
+        free.set(k, [...(free.get(k) ?? []), { track: t.id, x: a.x, y: a.y }]);
+      } else if (a.type === "station") {
+        atStation.set(a.station, [...(atStation.get(a.station) ?? []), { track: t.id, ...a }]);
+      } else {
+        const host = hostOf.get(a.switch);
+        if (host !== undefined) link(t.id, host);
+      }
+    }
+  for (const list of free.values())
+    for (const p of list) {
+      const cx = Math.floor(p.x / SAME_M);
+      const cy = Math.floor(p.y / SAME_M);
+      for (let dx = -1; dx <= 1; dx++)
+        for (let dy = -1; dy <= 1; dy++)
+          for (const q of free.get(`${cx + dx},${cy + dy}`) ?? [])
+            if (Math.hypot(p.x - q.x, p.y - q.y) < SAME_M) link(p.track, q.track);
+    }
+  // Through a station: in at one end and out at the other on a station track both use.
+  for (const list of atStation.values())
+    for (const p of list)
+      for (const q of list)
+        if (p.end !== q.end && p.tracks.some((k) => q.tracks.includes(k))) link(p.track, q.track);
+  const out = [id];
+  const seen = new Set(out);
+  for (let i = 0; i < out.length; i++)
+    for (const n of links.get(out[i]!)!)
+      if (!seen.has(n)) {
+        seen.add(n);
+        out.push(n);
+      }
+  return out;
+}

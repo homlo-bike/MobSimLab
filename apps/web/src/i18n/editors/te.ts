@@ -20,6 +20,9 @@ export const editorsTe = {
   "rail.multi.mixed": "వేర్వేరు విలువలు",
   "rail.multi.mixedShort": "మిశ్రమం",
   "rail.multi.tracks": "ఎంచుకున్న ట్రాక్‌లు: {count}",
+  "rail.selectConnected": "అనుసంధానమైన ట్రాక్‌లను ఎంచుకోండి",
+  "rail.connectedSelected": "ఎంచుకున్న అనుసంధాన ట్రాక్‌లు: {count}. వాటిని పక్క ప్యానెల్‌లో కలిసి మార్చండి.",
+  "rail.connectedNone": "దీని చివరకు మరే ట్రాక్ కలవలేదు.",
   "rail.multi.stations": "ఎంచుకున్న స్టేషన్లు: {count}",
   "rail.multi.hint":
     "అన్నిటికీ ఒకే విలువ ఉంటేనే సెట్టింగ్ దాన్ని చూపిస్తుంది. మార్పు అన్నిటికీ వర్తిస్తుంది.",

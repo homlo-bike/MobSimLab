@@ -21,6 +21,9 @@ export const editorsUk = {
   "rail.multi.mixed": "Різні значення",
   "rail.multi.mixedShort": "різні",
   "rail.multi.tracks": "Вибрано колій: {count}",
+  "rail.selectConnected": "Вибрати з’єднані колії",
+  "rail.connectedSelected": "Вибрано з’єднаних колій: {count}. Змініть їх разом на бічній панелі.",
+  "rail.connectedNone": "Жодна інша колія не примикає до цієї.",
   "rail.multi.stations": "Вибрано станцій: {count}",
   "rail.multi.hint":
     "Налаштування показує значення, коли в усіх воно однакове. Зміна застосовується до всіх.",
