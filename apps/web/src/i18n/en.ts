@@ -4,6 +4,7 @@ import { commentsEn } from "./comments/en";
 import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
 import { agentExtrasEn } from "./agent-extras/en";
+import { agentSessionsEn } from "./agent-sessions/en";
 import { depotsEn } from "./depots/en";
 import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
@@ -630,6 +631,7 @@ export const en = {
   ...apiTokensEn,
   ...liveEn,
   ...agentExtrasEn,
+  ...agentSessionsEn,
   ...mslabEn,
   ...areaEn,
   ...workspaceUiEn,

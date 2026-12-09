@@ -7,6 +7,7 @@ import { commentsZu } from "./comments/zu";
 import { apiTokensZu } from "./api-tokens/zu";
 import { liveZu } from "./live/zu";
 import { agentExtrasZu } from "./agent-extras/zu";
+import { agentSessionsZu } from "./agent-sessions/zu";
 import { depotsZu } from "./depots/zu";
 import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
@@ -646,6 +647,7 @@ export const zu: Messages = {
   ...apiTokensZu,
   ...liveZu,
   ...agentExtrasZu,
+  ...agentSessionsZu,
   ...mslabZu,
   ...areaZu,
   ...workspaceUiZu,

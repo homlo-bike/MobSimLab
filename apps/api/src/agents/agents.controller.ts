@@ -19,7 +19,7 @@ import { AnalysisService } from "./analysis.service";
 import { withValues } from "./values";
 import { NetworkError } from "./network.service";
 import { type Scope, SCOPE_IDS, SCOPES } from "./oauth";
-import { MAX_PROJECT_SETTINGS, OAuthService } from "./oauth.service";
+import { MAX_PROJECT_SETTINGS, MAX_SESSION_PROJECTS, OAuthError, OAuthService } from "./oauth.service";
 import { PROJECT_ACCESS, type ProjectAccess } from "./agent-call";
 import { AgentEditsService } from "./edits.service";
 import { summarise, validate } from "./scenario";
@@ -49,6 +49,8 @@ const patBody = z.object({
   name: z.string().trim().min(1).max(100),
   scopes: z.array(z.enum(SCOPE_IDS as [Scope, ...Scope[]])).min(1),
   expiresInDays: z.number().int().min(1).max(365),
+  /** The projects the token's session works in, or null for an account session (chosen on purpose). */
+  projectIds: z.array(z.uuid()).min(1).max(MAX_SESSION_PROJECTS).nullable(),
 });
 
 /**
@@ -245,7 +247,18 @@ export class AgentsController {
     const b = patBody.safeParse(body);
     if (!b.success)
       throw new HttpException(b.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "), 400);
-    return this.oauth.createPat(this.meta(req), b.data.name, b.data.scopes, b.data.expiresInDays);
+    try {
+      return await this.oauth.createPat(
+        this.meta(req),
+        b.data.name,
+        b.data.scopes,
+        b.data.expiresInDays,
+        b.data.projectIds,
+      );
+    } catch (e) {
+      if (e instanceof OAuthError) throw new HttpException(e.description, e.status);
+      throw e;
+    }
   }
 
   /** Purpose: agent settings of the instance (Admins). */
