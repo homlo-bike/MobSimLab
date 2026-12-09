@@ -164,6 +164,10 @@ export interface DB {
     project_id: string;
     user_id: string;
     connection_id: string | null;
+    /** Null: the shared chat; a connection id: the private chat with that agent session. */
+    channel_id: string | null;
+    mention_users: ColumnType<string[], string[] | undefined, string[]>;
+    mention_agents: ColumnType<string[], string[] | undefined, string[]>;
     author: "person" | "agent";
     agent_name: string | null;
     body: string;
@@ -217,6 +221,8 @@ export interface DB {
     deleted_at: Date | null;
     /** Polygons the planner drew as the project area (projects/area-polygons.ts `AreaPolygon[]`). */
     area_polygons: ColumnType<unknown, string | undefined, string>;
+    /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
+    agent_chat_shared: Generated<boolean>;
   };
   "project.data_cache": {
     project_id: string;

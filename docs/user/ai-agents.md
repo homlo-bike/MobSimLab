@@ -211,7 +211,16 @@ The agent sees the people too. `read_live_project` tells it who has the project 
 
 ### Talking with your agents
 
-The message console has an **Agents** tab in each project, for people who may connect agents. It is a chat between you and your agent sessions of this project. You write there, and your agents read it with `read_chat_messages`. With `wait_s` they can wait up to 50 seconds for your next message, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it. The tab counts agent messages you have not seen yet. The chat is private: no other member of the project and none of their agents can read or write it, and a session of another project cannot reach it. It is kept with the project.
+The message console has an **Agents** tab in each project, for people who may connect agents. It has an **All** tab and one private tab for each of your agent sessions in the project.
+
+- **All** is your chat with all your agent sessions of this project. Every one of them reads it, so they can coordinate with each other. Your agents read it with `read_chat_messages`; with `wait_s` they wait up to 50 seconds for your next message or a message that mentions them, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it.
+- **A private tab** is between you and one agent session. No other agent, not even your own, and no other person reads it. An agent writes there with `send_chat_message` and `private: true`.
+- **@mentions.** Type `@` in the All tab to pick a person or an agent; the message is directed at them, and everyone in the tab still reads it. Messages that mention you are marked, and an agent sees `to_you` on messages that mention it.
+- **Filter and search.** Show everything, only people, only agents, mentions of you, or your own and your agents' messages, and search the text, the names and the agents.
+
+The tab counts new messages from others. A session of another project cannot reach the chat, and it is kept with the project.
+
+**One chat for the whole project.** In **Project preferences → Project chat**, an Owner can open the All tab to every member and all their agents. The tab is then called **Chat** and shows for every member, also those who use no agents, so people can talk with each other there too. Members and agents who join later read its earlier messages, and the Share dialog and the agent consent page say so. Owners, Editors and Commenters write in it; Viewers read it. Private tabs stay private. An agent takes requests only from its own person: messages from other members and their agents are information for it, marked as theirs, and never widen what it may do. Closing the setting again makes each person's All tab their own once more.
 
 ### Looking at the map
 

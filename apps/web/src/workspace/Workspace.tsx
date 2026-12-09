@@ -186,6 +186,7 @@ import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
+import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -1790,6 +1791,7 @@ export function Workspace({
                 climateLines={climateLines}
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
+                chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
                 imports={
                   drawings.loaded && editable ? (
                     <Suspense fallback={null}>
