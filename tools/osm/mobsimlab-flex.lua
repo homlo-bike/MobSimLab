@@ -107,13 +107,14 @@ function osm2pgsql.process_way(o)
     })
     structure(o, 'road')
   end
-  if t.railway and M.rail.values[t.railway] then
+  if t.railway and (M.rail.values[t.railway] or M.rail.statuses[t.railway]) then
     T.rail:insert({
       tags = t, railway = t.railway, name = t.name,
       bridge = t.bridge ~= nil and t.bridge ~= 'no', tunnel = t.tunnel ~= nil and t.tunnel ~= 'no', layer = int(t.layer),
       geom = o:as_linestring(),
     })
-    structure(o, 'rail')
+    -- Structures are what carries traffic today: a line in use.
+    if M.rail.values[t.railway] then structure(o, 'rail') end
   end
   if o.is_closed then
     if t.building and t.building ~= 'no' then

@@ -246,14 +246,15 @@ impl RailDesigner {
         let nodes: HashMap<i64, [f64; 2]> =
             data.nodes.iter().map(|n| (n.id, [n.lon, n.lat])).collect();
         for w in &data.ways {
-            let coords: Vec<[f64; 2]> = w
+            let (ids, coords): (Vec<i64>, Vec<[f64; 2]>) = w
                 .nodes
                 .iter()
-                .filter_map(|n| nodes.get(n).copied())
-                .collect();
-            let Some(r) = rail_from_osm(w.id, &w.tags, coords) else {
+                .filter_map(|n| nodes.get(n).map(|c| (*n, *c)))
+                .unzip();
+            let Some(mut r) = rail_from_osm(w.id, &w.tags, coords) else {
                 continue;
             };
+            r.nodes = ids;
             if self
                 .rails
                 .get(&w.id)

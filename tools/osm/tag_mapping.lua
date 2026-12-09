@@ -2,9 +2,10 @@
 -- Pure data: which tags select a feature class and which tags are kept as columns.
 -- Reviewed like any other data file. Version 1 adds the places the benefit tables count (kindergartens,
 -- doctors, healthcare=*), the coastline (sea for the Schematic tab), bridges and tunnels, and planned roads
--- (proposed, construction) when an import asks for them.
+-- (proposed, construction) when an import asks for them. Version 2 keeps railways under construction, disused,
+-- abandoned and preserved, so the overview of existing railways shows the same lines as the railway tiles.
 return {
-  version = 1,
+  version = 2,
   road = {
     key = 'highway',
     exclude = { proposed = true, construction = true, abandoned = true, platform = true, raceway = true },
@@ -16,6 +17,8 @@ return {
     values = { rail = true, light_rail = true, subway = true, tram = true, narrow_gauge = true,
                monorail = true, funicular = true },
     keep = { 'usage', 'service', 'gauge', 'electrified', 'voltage', 'frequency', 'maxspeed', 'tracks' },
+    -- Lines not in use as `railway=<status>` (the kind in `<status>=<kind>`): kept with their status.
+    statuses = { construction = true, disused = true, abandoned = true, preserved = true },
   },
   pt = {
     -- (key, value or true for any value)

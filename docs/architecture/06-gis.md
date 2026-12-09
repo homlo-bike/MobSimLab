@@ -25,7 +25,7 @@ Both paths end in the same normalised tables, so the rest of the system does not
 | Class | Main OSM tags | Table |
 |-------|---------------|-------|
 | Roads | `highway=*` (excluding `proposed`, `construction` unless enabled) | `geo.osm_way_road` |
-| Railways | `railway=rail|light_rail|subway|tram|narrow_gauge|monorail|funicular` with `usage`, `service`, `gauge`, `electrified`, `voltage`, `maxspeed` | `geo.osm_way_rail` |
+| Railways | `railway=rail|light_rail|subway|tram|narrow_gauge|monorail|funicular`, and lines not in use (`railway=construction|disused|abandoned|preserved`, tag mapping v2) with `usage`, `service`, `gauge`, `electrified`, `voltage`, `maxspeed` | `geo.osm_way_rail` |
 | Buildings | `building=*`, `building:levels`, `height` | `geo.osm_building` |
 | Waterways / water | `waterway=*`, `natural=water`, `water=*` | `geo.osm_water` |
 | Parking | `amenity=parking`, `parking=*`, `capacity` | `geo.osm_poi` (class=parking) |
