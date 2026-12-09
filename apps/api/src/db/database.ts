@@ -169,6 +169,24 @@ export interface DB {
     body: string;
     created_at: Generated<Date>;
   };
+  /** Agents an Admin set up for a person or a group, waiting for each person to accept them (migration 0037). */
+  "agent.assignment": {
+    id: Generated<string>;
+    name: string;
+    scopes: ColumnType<string[], string[], string[]>;
+    expires_in_days: number;
+    user_id: string | null;
+    group_value: string | null;
+    created_by: string;
+    created_at: Generated<Date>;
+  };
+  "agent.assignment_answer": {
+    assignment_id: string;
+    user_id: string;
+    answer: "accepted" | "declined";
+    connection_id: string | null;
+    answered_at: Generated<Date>;
+  };
   "agent.session_project": {
     connection_id: string;
     project_id: string;

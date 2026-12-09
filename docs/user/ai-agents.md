@@ -33,6 +33,16 @@ Agents connected before sessions had a project are account sessions now. Connect
 
 Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes, the projects its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
+## Agents an Admin sets up for you
+
+An Owner or Admin can set up an agent for one person, or for everyone in a group from the sign-in provider, under **Administration → Agents**. They choose its name, scopes and how many days its token lasts (1 to 365). Setting it up makes no token: the agent waits under **Agents set up for you** in the Connected agents window of each person it is for. Click **Accept**, tick the projects its session works in (only your own projects) or an account session, and click **Accept and show the token**. The token is shown once, to you only; from then on it is one of your personal access tokens, and you can change its settings or disconnect it like any other. **Decline** removes the offer.
+
+The Admin never sees the token, so the agent can do only what you may do, and only in projects you chose. An agent set up for a group reaches whoever is in the group when they open Connected agents, including people who join the group later, and each person who accepts gets an agent of their own.
+
+**Administration → Agents** also lists every connected agent of the instance: its name, the app or token, the person it belongs to, how many projects its session works in (not their names), its scopes, when it was last used and, for one an Admin set up, who set it up. Below are the agents Admins have set up and how many people accepted or declined each.
+
+The same actions are in the REST API: `GET /api/agents/admin/connections`, `GET` and `POST /api/agents/admin/assignments` (body `{ name, scopes, expiresInDays, userId, group }`, with exactly one of `userId` and `group`) and `GET /api/agents/admin/groups` for Admins; `GET /api/agents/offers`, `POST /api/agents/offers/:id/accept` (body `{ projectIds }`, `null` for an account session) and `POST /api/agents/offers/:id/decline` for the person.
+
 ## What agents can do
 
 An agent sees only the tools its connection's scopes allow; the others are not listed. When it connects, the server gives MobSimLab's version and build as its version (for example `2026.11.3-alpha+1dc3df1`, the same as in **About**), so a report can say which build the numbers come from.

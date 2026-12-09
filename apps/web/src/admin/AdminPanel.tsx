@@ -2,6 +2,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { PluginsAdmin } from "./PluginsAdmin";
+import { AgentsAdmin } from "./AgentsAdmin";
 import { engineErrorText } from "../i18n/engine";
 
 export const ROLES = ["owner", "admin", "user", "viewer", "restricted"] as const;
@@ -44,13 +45,13 @@ interface AuditRecord {
   reason: string | null;
 }
 
-type Tab = "users" | "signup" | "plugins" | "audit";
+type Tab = "users" | "signup" | "agents" | "plugins" | "audit";
 
 /** Purpose: a role's name for the admin lists. */
 const roleName = (r: string) => tNow(`admin.role.${r as Role}`);
 
 /**
- * Administration (05 §4): users, sign-up rules with group mappings, and the audit log.
+ * Administration (05 §4): users, sign-up rules with group mappings, agents, plugins and the audit log.
  * Shown to Owners and Admins. Admins are not offered the Owner and Admin roles; the API enforces this too.
  */
 export function AdminPanel({
@@ -90,6 +91,7 @@ export function AdminPanel({
             [
               ["users", t("admin.users")],
               ["signup", t("admin.signup")],
+              ["agents", t("agentAdmin.tab")],
               ["plugins", t("admin.plugins")],
               ["audit", t("admin.audit")],
             ] as const
@@ -118,6 +120,7 @@ export function AdminPanel({
       <div className="flex-1 overflow-auto p-4">
         {tab === "users" && <Users {...props} />}
         {tab === "signup" && <SignUpRules {...props} />}
+        {tab === "agents" && <AgentsAdmin csrfToken={csrfToken} run={run} />}
         {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
         {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
       </div>

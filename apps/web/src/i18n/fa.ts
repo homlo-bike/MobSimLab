@@ -8,6 +8,7 @@ import { liveFa } from "./live/fa";
 import { agentExtrasFa } from "./agent-extras/fa";
 import { agentSessionsFa } from "./agent-sessions/fa";
 import { agentChatFa } from "./agent-chat/fa";
+import { agentAdminFa } from "./agent-admin/fa";
 import { depotsFa } from "./depots/fa";
 import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
@@ -616,6 +617,7 @@ export const fa: Messages = {
   ...agentExtrasFa,
   ...agentSessionsFa,
   ...agentChatFa,
+  ...agentAdminFa,
   ...mslabFa,
   ...areaFa,
   ...workspaceUiFa,

@@ -26,6 +26,8 @@ import { ProjectRunsService } from "../simulation/project-runs";
 import { SimulationModule } from "../simulation/simulation.module";
 import { AccessService } from "./access.service";
 import { AgentsController } from "./agents.controller";
+import { AssignmentsController } from "./assignments.controller";
+import { AssignmentsService } from "./assignments.service";
 import { AgentChatController } from "./chat.controller";
 import { AgentChatService } from "./chat.service";
 import { AnalysisService } from "./analysis.service";
@@ -51,12 +53,13 @@ import { ScenariosService } from "./scenarios.service";
     PopulationModule,
     PopulationLayersModule,
   ],
-  controllers: [McpController, OAuthController, AgentsController, AgentChatController],
+  controllers: [McpController, OAuthController, AgentsController, AgentChatController, AssignmentsController],
   providers: [
     AuditService,
     SessionService,
     RateLimitService,
     OAuthService,
+    AssignmentsService,
     ScenariosService,
     AgentChatService,
     AnalysisService,

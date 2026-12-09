@@ -7,6 +7,7 @@ import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer"
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
 import { ConnectionSettings } from "./ConnectionSettings";
+import { AgentOffers } from "./AgentOffers";
 
 /** A registered OAuth client, as Admins see it. */
 interface AgentClient {
@@ -54,7 +55,8 @@ const when = (s: string | null) => (s ? formatDateTime(s) : tNow("agents.never")
 /**
  * AI agents (ADR-0035): how to connect Claude or another MCP client, the connected agents with their recent
  * actions and a disconnect button, personal access tokens, the scenarios agents made (shown on the map with
- * their 15-minute walk catchment), and for Admins the client registration switch.
+ * their 15-minute walk catchment), the agents Admins set up for the person to accept, and for Admins the client
+ * registration switch.
  */
 export function AgentsPanel({
   role,
@@ -74,6 +76,8 @@ export function AgentsPanel({
   const [registration, setRegistration] = useState<boolean | null>(null);
   const [clients, setClients] = useState<AgentClient[]>([]);
   const [newToken, setNewToken] = useState<string | null>(null);
+  // Where the new token was made: the token form, or accepting an agent an Admin set up.
+  const [tokenFrom, setTokenFrom] = useState<"pat" | "offer">("pat");
   const [copied, setCopied] = useState(false);
   // The connection or client whose removal waits for a second click, asked in its own row.
   const [asking, setAsking] = useState<string | null>(null);
@@ -128,6 +132,7 @@ export function AgentsPanel({
         projectIds: sessionProjectIds(tokenProject),
       });
       setNewToken(r.token);
+      setTokenFrom("pat");
       setCopied(false);
       await reload();
     });
@@ -151,6 +156,27 @@ export function AgentsPanel({
     onClose();
   };
 
+  /** The token just made, shown once, with a button to copy it. */
+  const tokenBox = (token: string) => (
+    <p className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
+      {t("agents.copyNow")} <code className="select-all break-all">{token}</code>{" "}
+      <button
+        type="button"
+        className="btn"
+        onClick={() => {
+          // Without clipboard access (plain http, or permission refused) the token stays selectable.
+          navigator.clipboard?.writeText(token).then(
+            () => setCopied(true),
+            () => setCopied(false),
+          );
+        }}
+      >
+        {t("depot.copy")}
+      </button>{" "}
+      <span role="status">{copied && t("share.copied")}</span>
+    </p>
+  );
+
   return (
     <Dialog title={t("user.agents")} onClose={close} width="max-w-2xl">
       <div className="space-y-6 text-sm">
@@ -169,6 +195,19 @@ export function AgentsPanel({
             </code>
           </section>
         )}
+        {allowed && (
+          <AgentOffers
+            csrfToken={csrfToken}
+            run={run}
+            onToken={async (token) => {
+              setNewToken(token);
+              setTokenFrom("offer");
+              setCopied(false);
+              await reload();
+            }}
+          />
+        )}
+        {allowed && newToken && tokenFrom === "offer" && tokenBox(newToken)}
         {allowed && (
           <section aria-label={t("agents.connected")}>
             <h3 className="caps mb-2">{t("agents.connectedTitle")}</h3>
@@ -241,25 +280,7 @@ export function AgentsPanel({
         {allowed && info && (
           <section aria-label={t("agents.pat")}>
             <h3 className="caps mb-2">{t("agents.patTitle")}</h3>
-            {newToken && (
-              <p className="mb-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
-                {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>{" "}
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => {
-                    // Without clipboard access (plain http, or permission refused) the token stays selectable.
-                    navigator.clipboard?.writeText(newToken).then(
-                      () => setCopied(true),
-                      () => setCopied(false),
-                    );
-                  }}
-                >
-                  {t("depot.copy")}
-                </button>{" "}
-                <span role="status">{copied && t("share.copied")}</span>
-              </p>
-            )}
+            {newToken && tokenFrom === "pat" && tokenBox(newToken)}
             <form onSubmit={createToken} className="flex flex-wrap items-center gap-3">
               <input name="name" required placeholder={t("agents.name")} className="input min-w-0 flex-1" />
               {info.scopes.map((s) => (
