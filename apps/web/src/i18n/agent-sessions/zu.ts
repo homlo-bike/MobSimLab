@@ -2,11 +2,11 @@ import type { AgentSessionsMessages } from "./en";
 
 /** Agent session messages (zu). */
 export const agentSessionsZu = {
-  "session.project": "Iphrojekthi",
-  "session.choose": "Khetha iphrojekthi",
+  "session.project": "Amaphrojekthi lo menzeli asebenza kuwo",
+  "session.choose": "Khetha iphrojekthi eyodwa noma ngaphezulu",
   "session.account": "Ayikho iphrojekthi: iseshini ye-akhawunti",
   "session.help":
-    "Umenzeli usebenza kule phrojekthi eyodwa kuphela futhi akafinyeleli kwamanye amaphrojekthi akho. Iseshini ye-akhawunti ayifundi phrojekthi: ingakwazi kuphela ukubala, ukwakha, ukukopisha nokuvula amafayela ephrojekthi. Ukuze usebenze kwenye iphrojekthi, xhuma iseshini entsha lapho.",
-  "session.inProject": "Iphrojekthi: {project}",
+    "Umenzeli usebenza kuphela kumaphrojekthi owakhethile futhi akafinyeleli kwamanye. Iseshini ye-akhawunti ayifundi phrojekthi: ingakwazi kuphela ukubala, ukwakha, ukukopisha nokuvula amafayela ephrojekthi.",
+  "session.inProject": "Amaphrojekthi: {projects}",
   "session.accountBadge": "Iseshini ye-akhawunti: ibala, yakha, ikopisha futhi ivule amaphrojekthi kuphela",
 } satisfies AgentSessionsMessages;

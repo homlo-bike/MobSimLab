@@ -50,15 +50,15 @@ describe("agent connection settings", () => {
     return { error: result.isError === true, text, json: result.isError ? null : JSON.parse(text) };
   }
   /**
-   * A personal access token of alice with every scope, and its connection id: a session bound to `projectId`, or an
+   * A personal access token of alice with every scope, and its connection id: a session in `projectIds`, or an
    * account session (null).
    */
-  async function agent(projectId: string | null) {
+  async function agent(projectIds: string[] | null) {
     const r = await as("alice").post("/api/agents/tokens", {
       name: `agent ${rpcId}`,
       scopes: ["project:read", "project:write", "simulation:run"],
       expiresInDays: 1,
-      projectId,
+      projectIds,
     });
     expect(r.status).toBe(201);
     return { token: r.body.token as string, id: r.body.id as string };
@@ -109,7 +109,7 @@ describe("agent connection settings", () => {
       projects: [{ projectId: open, access: "write" }],
     });
     expect(set.status).toBe(200);
-    expect(set.body.project).toBeNull();
+    expect(set.body.session).toBe("account");
     expect(set.body.defaultAccess).toBe("none");
     expect(set.body.used).toEqual({ runs: 0, computeMinutes: 0 });
     const ids = (await tool(a.token, "list_projects")).json.projects.map((p: { id: string }) => p.id);
@@ -142,18 +142,31 @@ describe("agent connection settings", () => {
     expect(audit.rows[0].after.defaultAccess).toBe("none");
   });
 
-  it("holds a session to its one project, read only when its person says so", async () => {
+  it("holds a session to its projects, each read only when its person says so", async () => {
     const readOnly = await project("Read only for agents");
+    const open = await project("Also in the session");
     const other = await project("Another project");
-    const a = await agent(readOnly);
-    const set = await settings(a.id, { defaultAccess: "read" });
+    const a = await agent([readOnly, open]);
+    const set = await settings(a.id, {
+      projects: [
+        { projectId: readOnly, access: "read" },
+        { projectId: other, access: "write" },
+      ],
+    });
     expect(set.status).toBe(200);
-    expect(set.body.project).toEqual({ id: readOnly, name: "Read only for agents" });
+    expect(set.body.session).toBe("projects");
+    // Only the session's own projects have a setting; the other project is not added to it.
+    expect(set.body.projects).toEqual([
+      { projectId: open, name: "Also in the session", access: "write" },
+      { projectId: readOnly, name: "Read only for agents", access: "read" },
+    ]);
 
     const listed = (await tool(a.token, "list_projects")).json.projects;
-    expect(listed.map((p: { id: string }) => p.id)).toEqual([readOnly]);
-    expect(listed[0].agent_access).toBe("read");
-    expect(listed[0].can_start_runs).toBe(false);
+    expect(listed.map((p: { id: string }) => p.id).sort()).toEqual([readOnly, open].sort());
+    expect((await tool(a.token, "get_project", { project_id: open })).error).toBe(false);
+    const ro = listed.find((p: { id: string }) => p.id === readOnly);
+    expect(ro.agent_access).toBe("read");
+    expect(ro.can_start_runs).toBe(false);
     expect((await tool(a.token, "get_project", { project_id: readOnly })).error).toBe(false);
     const elsewhere = await tool(a.token, "get_project", { project_id: other });
     expect(elsewhere.error).toBe(true);
@@ -176,7 +189,7 @@ describe("agent connection settings", () => {
     expect(run.text).toBe(READ_ONLY);
     // A bound session makes no projects.
     expect((await tool(a.token, "create_project", { name: "Nope", modes: ["bus"] })).error).toBe(true);
-    expect((await settings(a.id, { defaultAccess: "write" })).status).toBe(200);
+    expect((await settings(a.id, { projects: [{ projectId: readOnly, access: "write" }] })).status).toBe(200);
     const edit = await tool(a.token, "edit_project_data", {
       project_id: readOnly,
       kind: "preferences",
@@ -186,12 +199,12 @@ describe("agent connection settings", () => {
     expect(edit.error).toBe(false);
   });
 
-  it("refuses a session for a project its person is not a member of", async () => {
+  it("refuses a session for a project its person is not a member of, and one without its choice", async () => {
     const r = await as("alice").post("/api/agents/tokens", {
       name: "elsewhere",
       scopes: ["project:read"],
       expiresInDays: 1,
-      projectId: "00000000-0000-4000-8000-000000000001",
+      projectIds: ["00000000-0000-4000-8000-000000000001"],
     });
     expect(r.status).toBe(400);
     const none = await as("alice").post("/api/agents/tokens", {
@@ -218,7 +231,7 @@ describe("agent connection settings", () => {
 
   it("holds an agent to its daily run limit", async () => {
     const pid = await project("Daily limit");
-    const a = await agent(pid);
+    const a = await agent([pid]);
     expect((await settings(a.id, { runsPerDay: 1 })).status).toBe(200);
     const start = () =>
       tool(a.token, "start_run", { project_id: pid, network: { kind: "example" }, params: AM });
@@ -241,7 +254,7 @@ describe("agent connection settings", () => {
   it("waits for runs to finish instead of being asked again and again", async () => {
     waitPoll.everyMs = 100;
     const pid = await project("Waiting");
-    const a = await agent(pid);
+    const a = await agent([pid]);
     const r = await tool(a.token, "start_run", { project_id: pid, network: { kind: "example" }, params: AM });
     const id = r.json.run.id as string;
     // No worker here: the run stays queued, so the wait ends at its timeout.

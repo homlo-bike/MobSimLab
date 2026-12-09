@@ -16,7 +16,7 @@ import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { AuthRateLimit } from "../iam/rate-limit.service";
 import { CrossOrigin, Public, Requires } from "../iam/requires";
-import { OAuthError, OAuthService } from "./oauth.service";
+import { MAX_SESSION_PROJECTS, OAuthError, OAuthService } from "./oauth.service";
 import { SCOPE_IDS, SCOPES } from "./oauth";
 
 /**
@@ -129,14 +129,14 @@ export class OAuthController {
       .object({
         approve: z.boolean(),
         scopes: z.array(z.enum(SCOPE_IDS as [string, ...string[]])).optional(),
-        // The project the session works in, or null for an account session; needed to approve.
-        projectId: z.uuid().nullable().optional(),
+        // The projects the session works in, or null for an account session; needed to approve.
+        projectIds: z.array(z.uuid()).min(1).max(MAX_SESSION_PROJECTS).nullable().optional(),
       })
-      .refine((x) => !x.approve || x.projectId !== undefined)
+      .refine((x) => !x.approve || x.projectIds !== undefined)
       .safeParse(body);
     if (!b.success)
       throw new HttpException(
-        "approve (boolean) is required, and projectId (a project or null) to approve",
+        "approve (boolean) is required, and projectIds (projects, or null for an account session) to approve",
         400,
       );
     const s = req.session!;
@@ -152,7 +152,7 @@ export class OAuthController {
         },
         b.data.approve,
         b.data.scopes,
-        b.data.projectId ?? null,
+        b.data.projectIds ?? null,
       ),
     }));
   }

@@ -1,4 +1,4 @@
-import { ACCOUNT_SESSION, agentProject, OTHER_PROJECT } from "./agent-call";
+import { ACCOUNT_SESSION, agentSession, OTHER_PROJECT } from "./agent-call";
 import { sql } from "kysely";
 import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
@@ -99,11 +99,11 @@ export class ScenariosService {
 
   /**
    * Purpose: the user's scenarios, newest change first. An agent session sees only the scenarios linked to its
-   * project, and an account session none (migration 0035).
+   * projects, and an account session none (migration 0035).
    */
   async list(userId: string) {
-    const bound = agentProject();
-    if (bound === null) return [];
+    const session = agentSession();
+    if (session === null || session?.length === 0) return [];
     let q = this.db
       .selectFrom("agent.scenario")
       .select([
@@ -120,7 +120,7 @@ export class ScenariosService {
       .where("owner_id", "=", userId)
       .orderBy("updated_at", "desc")
       .limit(MAX_SCENARIOS);
-    if (bound !== undefined) q = q.where(sql<string>`doc->>'project_id'`, "=", bound);
+    if (session !== undefined) q = q.where(sql<string>`doc->>'project_id'`, "in", [...session]);
     return q.execute();
   }
 
@@ -134,10 +134,11 @@ export class ScenariosService {
       .where("owner_id", "=", userId)
       .executeTakeFirst();
     if (!r) throw new ScenarioError(`no scenario ${id}`, 404);
-    // An agent session reaches only the scenarios of its own project (an account session none), as if the others
+    // An agent session reaches only the scenarios of its own projects (an account session none), as if the others
     // did not exist.
-    const bound = agentProject();
-    if (bound !== undefined && (r.doc as ScenarioDoc).project_id !== bound)
+    const session = agentSession();
+    const linked = (r.doc as ScenarioDoc).project_id;
+    if (session !== undefined && !(linked && session?.includes(linked)))
       throw new ScenarioError(`no scenario ${id}`, 404);
     return { ...r, doc: r.doc as ScenarioDoc };
   }
@@ -157,12 +158,17 @@ export class ScenariosService {
       .executeTakeFirstOrThrow();
     if (Number(count.n) >= MAX_SCENARIOS)
       throw new ScenarioError(`at most ${MAX_SCENARIOS} scenarios; delete some first`, 409);
-    // An agent session's scenarios belong to its project.
-    const bound = agentProject();
-    if (bound === null) throw new ScenarioError(ACCOUNT_SESSION, 403);
-    if (bound !== undefined) {
-      if (projectId !== undefined && projectId !== bound) throw new ScenarioError(OTHER_PROJECT, 403);
-      projectId = bound;
+    // An agent session's scenarios belong to one of its projects: the one named, the parent's, or its only one.
+    const session = agentSession();
+    if (session === null) throw new ScenarioError(ACCOUNT_SESSION, 403);
+    if (session !== undefined) {
+      if (projectId !== undefined && !session.includes(projectId))
+        throw new ScenarioError(OTHER_PROJECT, 403);
+      if (projectId === undefined && !parentId) {
+        if (session.length !== 1)
+          throw new ScenarioError("name project_id: one of the projects this session works in", 400);
+        projectId = session[0];
+      }
     }
     const base = parentId ? (await this.get(a.userId, parentId)).doc : EMPTY_DOC;
     const doc = projectId ? { ...base, project_id: projectId } : base;
@@ -211,9 +217,10 @@ export class ScenariosService {
         409,
       );
     const next = applyChanges(cur.doc, changes);
-    // An agent session's scenario stays in its project.
-    const bound = agentProject();
-    if (bound !== undefined && next.project_id !== bound) throw new ScenarioError(OTHER_PROJECT, 403);
+    // An agent session's scenario stays in its projects.
+    const session = agentSession();
+    if (session !== undefined && !(next.project_id && session?.includes(next.project_id)))
+      throw new ScenarioError(OTHER_PROJECT, 403);
     // Rail and tram running times use the linked project's values.
     await this.useProject(a, next);
     const doc = await this.network.route(next);

@@ -354,7 +354,7 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
       name: `${sub} runs`,
       scopes: ["simulation:run"],
       expiresInDays: 1,
-      projectId: project,
+      projectIds: [project],
     });
     expect(r.status).toBe(201);
     return r.body.token as string;
@@ -427,7 +427,7 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
       name: "dave runs",
       scopes: ["simulation:run"],
       expiresInDays: 1,
-      projectId: project,
+      projectIds: [project],
     });
     expect(outsider.status).toBe(400);
 

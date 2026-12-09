@@ -19,7 +19,7 @@ import { AnalysisService } from "./analysis.service";
 import { withValues } from "./values";
 import { NetworkError } from "./network.service";
 import { type Scope, SCOPE_IDS, SCOPES } from "./oauth";
-import { MAX_PROJECT_SETTINGS, OAuthError, OAuthService } from "./oauth.service";
+import { MAX_PROJECT_SETTINGS, MAX_SESSION_PROJECTS, OAuthError, OAuthService } from "./oauth.service";
 import { PROJECT_ACCESS, type ProjectAccess } from "./agent-call";
 import { summarise, validate } from "./scenario";
 import { ScenarioError, ScenariosService } from "./scenarios.service";
@@ -40,8 +40,8 @@ const patBody = z.object({
   name: z.string().trim().min(1).max(100),
   scopes: z.array(z.enum(SCOPE_IDS as [Scope, ...Scope[]])).min(1),
   expiresInDays: z.number().int().min(1).max(365),
-  /** The project the token's session works in, or null for an account session (chosen on purpose). */
-  projectId: z.uuid().nullable(),
+  /** The projects the token's session works in, or null for an account session (chosen on purpose). */
+  projectIds: z.array(z.uuid()).min(1).max(MAX_SESSION_PROJECTS).nullable(),
 });
 
 /**
@@ -145,7 +145,7 @@ export class AgentsController {
         b.data.name,
         b.data.scopes,
         b.data.expiresInDays,
-        b.data.projectId,
+        b.data.projectIds,
       );
     } catch (e) {
       if (e instanceof OAuthError) throw new HttpException(e.description, e.status);

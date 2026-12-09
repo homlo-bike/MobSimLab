@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useI18n, withNodes } from "../i18n/i18n";
 import { get, type Me, send } from "../session/api";
 import { engineErrorText } from "../i18n/engine";
-import { type SessionChoice, SessionProject, sessionProjectId } from "./SessionProject";
+import { type SessionChoice, SessionProject, sessionProjectIds, sessionUnchosen } from "./SessionProject";
 
 interface Details {
   client: { name: string; uri: string | null; redirectHost: string; verified: boolean };
@@ -23,8 +23,8 @@ export function ConsentPage({ me }: { me: Me | null }) {
   const [kept, setKept] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // The project the session works in (or an account session); chosen on purpose, never by default.
-  const [project, setProject] = useState<SessionChoice>("");
+  // The projects the session works in (or an account session); chosen on purpose, never by default.
+  const [project, setProject] = useState<SessionChoice>([]);
   const signedIn = Boolean(me?.user);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export function ConsentPage({ me }: { me: Me | null }) {
         "POST",
         `/api/agents/consent/${encodeURIComponent(request)}`,
         me?.csrfToken ?? "",
-        approve ? { approve, scopes: kept, projectId: sessionProjectId(project) } : { approve },
+        approve ? { approve, scopes: kept, projectIds: sessionProjectIds(project) } : { approve },
       );
       window.location.assign(r.redirect);
     } catch (e) {
@@ -115,7 +115,7 @@ export function ConsentPage({ me }: { me: Me | null }) {
           <div className="flex gap-2">
             <button
               type="button"
-              disabled={busy || !d.allowed || kept.length === 0 || project === ""}
+              disabled={busy || !d.allowed || kept.length === 0 || sessionUnchosen(project)}
               onClick={() => void answer(true)}
               className="rounded bg-blue-700 px-3 py-1 text-white disabled:opacity-50"
             >
