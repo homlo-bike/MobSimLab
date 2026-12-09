@@ -1819,6 +1819,17 @@ export const editorsYo = {
   "street.loadingAreas": "Àyè ìgbéèrò",
   "street.loadingAreasHelp":
     "Iye bọ́ọ̀sì tí ó lè gbé èrò ní ibùdókọ̀ yìí ní àkókò kan náà. Òfo: iye ilé-ìkàwé. Bí àwọn ọ̀nà bá pín ibùdókọ̀, iye tó tóbi jù ni a ń kà.",
+  "street.stopLength": "Gígùn (m)",
+  "street.stopLengthHelp":
+    "Gígùn ibùdó lẹ́gbẹ̀ẹ́ etí ọ̀nà. Òfo: a kò ṣàyẹ̀wò. Àwọn àyẹ̀wò ń kìlọ̀ tí ó bá kúrú ju ohun tí àwọn ààyè ìwọlé nílò.",
+  "street.kerbHeight": "Gíga etí ọ̀nà (mm)",
+  "street.brtRunning": "Ọ̀nà bọ́ọ̀sì",
+  "street.brtRunningUnset": "Kò tíì ṣètò",
+  "street.brtRunningMedian": "Ní àárín ọ̀nà",
+  "street.brtRunningSide": "Lẹ́gbẹ̀ẹ́ etí ọ̀nà",
+  "street.brtPassingLanes": "Ọ̀nà ìkọjá ní àwọn ibùdó",
+  "street.kerbHeightHelp":
+    "Gíga etí ọ̀nà tàbí pèpéle lókè ojú pópó. Òfo: a kò ṣàyẹ̀wò. Àwọn àyẹ̀wò ń kìlọ̀ tí àtẹ̀gùn dé ilẹ̀ ọkọ̀ bá ga jù fún wíwọlé láìsí àtẹ̀gùn.",
   "capacity.street.together":
     "Gbogbo ọ̀nà òpópónà ṣiṣẹ́ pọ̀: bọ́ọ̀sì ọ̀nà ọ̀tọ̀ọ̀tọ̀ ń pàdé ní ibùdókọ̀ tí wọ́n pín, wọ́n sì ń tò sí ìlà nígbà tí gbogbo àyè ìgbéèrò bá kún.",
   "acc.title": "Ìráyè sí àwọn ibi",

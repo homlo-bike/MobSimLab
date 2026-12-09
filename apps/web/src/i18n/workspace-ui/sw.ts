@@ -10,6 +10,25 @@ export const workspaceUiSw = {
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checkRule.brt_corridor": "Mpangilio wa ukanda wa BRT",
+  "checks.brtSide":
+    "{line}: njia ya mabasi inapita kando ya kingo, ambapo magari yanayogeuka, yanayoegeshwa na usafirishaji huzuia. BRT Standard hupa alama za juu njia iliyo katikati ya barabara.",
+  "checks.brtNoPassing":
+    "{line}: vituo havina njia ya kupita, hivyo basi lililo jukwaani huchelewesha mabasi ya nyuma na huduma za haraka haziwezi kupita. BRT Standard inapendekeza njia za kupita vituoni.",
+  "checkRule.stop_length": "Urefu wa kituo kwa maeneo yake ya kupakia",
+  "checkRule.step_free_stops": "Kupanda bila ngazi vituoni",
+  "checks.stopShort":
+    "{line}: kituo {stop} kina urefu wa {length}, lakini maeneo {areas} ya kupakia kwa magari ya {vehicle} yanahitaji {need}. Mabasi husubiri kwenye njia nyuma ya kituo.",
+  "checks.stopStepUp":
+    "{line}: kituo {stop}: ukingo una kimo cha {kerb} na sakafu ya gari {floor}, ngazi ya kupanda ya {step}, zaidi ya {limit}. Inua ukingo kwa kupanda bila ngazi.",
+  "checks.stopStepDown":
+    "{line}: kituo {stop}: ukingo una kimo cha {kerb}, {step} juu ya sakafu ya gari ya {floor}, zaidi ya {limit}. Shusha ukingo, la sivyo milango haiwezi kufunguka juu yake.",
+  "checkRule.platform_width": "Upana wa jukwaa",
+  "checkRule.platform_alignment": "Majukwaa kwenye mikunjo au miteremko",
+  "checks.platformWidthSide":
+    "{mode}: majukwaa ya pembeni yana upana wa {width}, chini ya kiwango cha chini cha {min} ({stations}). Wanaosubiri hujazana katika eneo la hatari ukingoni. Yapanue katika Kanuni za usanifu.",
+  "checks.platformWidthIsland":
+    "{mode}: majukwaa ya kisiwa yana upana wa {width}, chini ya kiwango cha chini cha {min} ({stations}). Wanaosubiri hujazana katika maeneo ya hatari kando. Yapanue katika Kanuni za usanifu.",
   "checkRule.transfer_walk": "Kutembea kubadilisha usafiri",
   "checks.transferWalk":
     "{a} na {b} zinakatiza, lakini vituo vyao vilivyo karibu zaidi, {from} na {to}, viko {distance} mbali, zaidi ya {limit}: wanaobadilisha njia hutembea mbali. Weka kituo cha kila njia karibu na makutano.",

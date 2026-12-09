@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} est conçu pour des voies se croisant à {ratio} ({angle}). Ces voies se croisent à {actual_ratio} ({actual_angle}) : modifiez l'angle entre elles.",
   "rail.station.double_track_narrows": "À {station}, la double voie fonctionne comme une voie unique : les voies d’un côté rejoignent les voies {a} de la gare et celles de l’autre côté les voies {b}, donc seule la voie {through} traverse la gare et les trains des deux sens la partagent. Raccordez les deux côtés aux deux mêmes voies de gare.",
   "rail.station.platform_short": "{station} : le quai {platform} est trop court pour un train {train} plus {tolerance} de tolérance d'arrêt.",
+  "rail.station.platform_curved": "{station} : la voie le long du quai est en courbe de rayon {radius}, inférieur à {min} : la lacune entre les portes du train et le bord du quai est trop large pour monter en sécurité et de plain-pied. Placez le quai sur une voie plus droite.",
   "rail.station.terminus_no_crossover_ahead": "{station} : l'extrémité avant est un terminus sans communication en approche : les trains ne peuvent pas changer de voie pour faire demi-tour.",
   "rail.station.terminus_no_crossover_rear": "{station} : l'extrémité arrière est un terminus sans communication en approche : les trains ne peuvent pas changer de voie pour faire demi-tour.",
   "rail.station.track_unreached": "Aucune voie ne rejoint la voie {track} de {station} à l’une ou l’autre extrémité : aucun train ne peut atteindre son quai. Raccordez-la à la ligne ou retirez-la de la gare.",
