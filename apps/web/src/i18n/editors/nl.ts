@@ -414,6 +414,11 @@ export const editorsNl = {
   "rail.say.clickTrackSwitch": "Klik op een spoor om een wissel te plaatsen.",
   "rail.say.straightOnly": "Cataloguswissels liggen op recht spoor. Klik op een recht stuk.",
   "rail.say.doubleOnly": "Overloopwissels verbinden twee evenwijdige sporen. Kies dubbelspoor.",
+  "rail.swap.offer":
+    "{track} is nu {mode}. Wissels en overloopwissels op dit spoor die niet de standaardwissel voor {mode} ({element}) zijn: {count}.",
+  "rail.swap.replace": "Vervangen door de standaard",
+  "rail.swap.keep": "Laten zoals ze zijn",
+  "rail.swap.done": "{track}: wissels en overloopwissels vervangen door {element}.",
   "rail.say.crossoverNoRoom":
     "Deze overloopwissel heeft {need} m recht dubbelspoor nodig; het rechte stuk hier is {have} m. Klik op een langer recht stuk.",
   "rail.under.track": "{station} · spoor {a}",

@@ -39,6 +39,7 @@ export const mapLayersRu: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Парки",
   "layers.element.streetSetups": "Настройки улиц",
   "layers.element.regions": "Районы",
+  "layers.element.comments": "Комментарии на карте",
   "layers.helper.buildings": "Здания у инфраструктуры",
   "layers.helper.streets": "Улицы, используемые линиями",
   "layers.tag.street": "Профиль улиц",

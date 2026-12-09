@@ -233,3 +233,66 @@ describe.skipIf(!projectRunsBuilt())("the plugin line tools an agent uses", () =
     expect(z.notes.join(" ")).toMatch(/not saved/);
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the noise map an agent works out", () => {
+  it("works out the map of the current design's cable car as the panel keeps it", async () => {
+    const set = await buildInThread<Done>(
+      "pluginLineEdit",
+      [
+        docs(null),
+        [],
+        {
+          action: "set_cable_car",
+          tool: "cable-car",
+          terrain: false,
+          stations: [{ lonlat: [8.5, 47.37] }, { lonlat: [8.51, 47.375] }],
+        },
+      ],
+      data([]),
+    );
+    const calls: string[] = [];
+    const noise = await buildInThread<{
+      saved: string | null;
+      inputs: string | null;
+      summary: { level: string; design: { lden: { from_db: number } }; grid: unknown; notes: string[] };
+    }>(
+      "noiseMap",
+      [
+        {
+          "plugin-lines": set.doc,
+          preferences: null,
+          fleet: null,
+          "street-lines": null,
+          railway: null,
+          scenarios: null,
+        },
+        [],
+        { level: "planned", terrain: false },
+      ],
+      async (name) => {
+        calls.push(name);
+        throw new Error(`unexpected data call ${name}`);
+      },
+    );
+    expect(calls).toEqual([]);
+    expect(noise.inputs).toMatch(/^[0-9a-f]{16}$/);
+    expect(noise.summary.level).toBe("planned");
+    expect(noise.summary.design.lden.from_db).toBe(55);
+    expect(noise.summary.grid).not.toBeNull();
+    const kept = JSON.parse(noise.saved!) as { version: number; value: { choices: { mainId: string } } };
+    expect(kept.version).toBe(1);
+    expect(kept.value.choices.mainId).toBe("current");
+
+    await expect(
+      buildInThread(
+        "noiseMap",
+        [
+          { "plugin-lines": null, preferences: null, scenarios: null },
+          [],
+          { level: "planned", scenario: "nope" },
+        ],
+        async () => null,
+      ),
+    ).rejects.toThrow(/no scenario nope/);
+  });
+});

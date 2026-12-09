@@ -36,7 +36,7 @@ const WAY_END_M: f64 = 5.0;
 const JOIN_ANGLE_DEG: f64 = 15.0;
 
 /// An existing railway track from OpenStreetMap (one OSM way).
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct ExistingRail {
     /// OSM way id.
     pub way: i64,
@@ -67,8 +67,34 @@ pub struct ExistingRail {
     /// Height layer: 0 at ground; positive on a bridge, negative in a tunnel.
     #[serde(default)]
     pub layer: i8,
+    /// `usage`: `main`, `branch`, `industrial`, `military`, `tourism`, `test`, or empty.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub usage: String,
+    /// Number of tracks the way stands for (`tracks`); `None` when not said (usually one).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tracks: Option<u8>,
+    /// Usual running direction along the way (`railway:preferred_direction`): `forward`, `backward`,
+    /// `both`, or empty.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub preferred_direction: String,
+    /// On an embankment (`embankment`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub embankment: bool,
+    /// In a cutting (`cutting`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub cutting: bool,
+    /// Names in other languages (`name:<lang>`), by language code.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub names: BTreeMap<String, String>,
+    /// OSM node ids along the way, one per point of `coords` (empty when not known).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub nodes: Vec<i64>,
     /// Shape, `[lon, lat]` degrees.
     pub coords: Vec<[f64; 2]>,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
 }
 
 /// Railway kinds read from OSM.
@@ -90,6 +116,30 @@ fn numbers(v: Option<&String>) -> Vec<f64> {
             .collect()
     })
     .unwrap_or_default()
+}
+
+/// Purpose: a speed from an OSM `maxspeed` value, km/h: a number in km/h, or with ` mph` or ` knots`
+/// converted; the first of several (`;`). None for `none`, `signals`, zone codes and the like.
+pub fn speed_kmh(v: &str) -> Option<f64> {
+    let first = v.split(';').next()?.trim();
+    let (num, factor) = if let Some(n) = first.strip_suffix("mph") {
+        (n, 1.609_344)
+    } else if let Some(n) = first.strip_suffix("knots") {
+        (n, 1.852)
+    } else if let Some(n) = first.strip_suffix("km/h") {
+        (n, 1.0)
+    } else {
+        (first, 1.0)
+    };
+    num.trim()
+        .parse::<f64>()
+        .ok()
+        .filter(|x| *x > 0.0)
+        .map(|x| x * factor)
+}
+
+fn tag_yes(v: Option<&String>) -> bool {
+    v.is_some_and(|v| v != "no")
 }
 
 /// Purpose: an existing railway from an OSM way's tags and shape, or None when the way is not a
@@ -141,9 +191,28 @@ pub fn rail_from_osm(
         gauge_mm: numbers(tags.get("gauge")),
         electrified: tags.get("electrified").cloned().unwrap_or_default(),
         voltage_v: numbers(tags.get("voltage")).first().copied(),
-        maxspeed_kmh: numbers(tags.get("maxspeed")).first().copied(),
+        maxspeed_kmh: tags.get("maxspeed").and_then(|v| speed_kmh(v)),
         service: tags.get("service").cloned().unwrap_or_default(),
         layer,
+        usage: tags.get("usage").cloned().unwrap_or_default(),
+        tracks: tags
+            .get("tracks")
+            .and_then(|v| v.trim().parse::<u8>().ok())
+            .filter(|n| *n > 0),
+        preferred_direction: tags
+            .get("railway:preferred_direction")
+            .cloned()
+            .unwrap_or_default(),
+        embankment: tag_yes(tags.get("embankment")),
+        cutting: tag_yes(tags.get("cutting")),
+        names: tags
+            .iter()
+            .filter_map(|(k, v)| {
+                let lang = k.strip_prefix("name:")?;
+                (!lang.is_empty() && !lang.contains(':')).then(|| (lang.to_string(), v.clone()))
+            })
+            .collect(),
+        nodes: Vec::new(),
         coords,
     })
 }
@@ -682,6 +751,33 @@ mod tests {
         assert_eq!(r.gauge_mm, vec![1435.0, 1000.0]);
         assert_eq!((r.layer, r.level()), (1, Level::Elevated));
         assert_eq!(r.mode(), RailMode::LightRail);
+        assert_eq!(r.maxspeed_kmh, Some(60.0));
+        let more = osm(
+            11,
+            &[
+                ("railway", "rail"),
+                ("maxspeed", "75 mph"),
+                ("usage", "main"),
+                ("tracks", "2"),
+                ("railway:preferred_direction", "forward"),
+                ("cutting", "yes"),
+                ("embankment", "no"),
+                ("name:en", "Hejaz Railway"),
+                ("name:ar", "سكة حديد الحجاز"),
+                ("name:etymology:wikidata", "Q1"),
+            ],
+            &[(0.0, 0.0), (10.0, 0.0)],
+        );
+        assert!((more.maxspeed_kmh.unwrap() - 120.7).abs() < 0.1);
+        assert_eq!(more.usage, "main");
+        assert_eq!(more.tracks, Some(2));
+        assert_eq!(more.preferred_direction, "forward");
+        assert!(more.cutting && !more.embankment);
+        assert_eq!(more.names.len(), 2);
+        assert_eq!(more.names["en"], "Hejaz Railway");
+        assert_eq!(speed_kmh("none"), None);
+        assert_eq!(speed_kmh("80;60"), Some(80.0));
+        assert_eq!(speed_kmh("100 km/h"), Some(100.0));
         // A former line whose track is gone is kept, as the kind it had (a railway when not said).
         let former = osm(8, &[("railway", "abandoned")], &[(0.0, 0.0), (10.0, 0.0)]);
         assert_eq!(

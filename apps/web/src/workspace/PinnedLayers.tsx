@@ -103,6 +103,8 @@ export interface ProjectContent {
   regions: readonly Region[];
   /** The road depots (their outlines are drawn by the network backdrop). */
   depots?: readonly unknown[];
+  /** The project has comments, so map pins and street comments can be shown (features/comments/MapComments). */
+  comments?: boolean;
 }
 
 /** Purpose: the elements the project has something in, so the layer list offers only those (map/layerStack order). */
@@ -119,6 +121,7 @@ export function projectElements(c: ProjectContent): Element[] {
       (c.depots?.length ?? 0) > 0 && c.streetLines.some((l) => !l.depot && (l.depotId || l.depotAuto)),
     streetSetups: c.setups.some((s) => s.at) || c.junctions.length > 0,
     regions: c.regions.length > 0,
+    comments: !!c.comments,
   };
   return ELEMENTS.filter((id) => has[id]);
 }

@@ -288,6 +288,8 @@ Tool set 0.50.0 adds the GIS tab's other projects layers (`layers.tools.ts`): th
 
 Tool set 0.51.0 adds the Create tab's plugin line tools (`kits.tools.ts`): the bundle's `pluginLineEdit` builds a cable car or ferry line with the mode kits' WebAssembly module, now part of the bundle, and saves it with the editors' own `spanSaved` and `waterSaved` (`apps/web/src/kits/lineSave.ts`), so the journey planner and noise map read the same line. The terrain profiles, water crossings and depths it needs are data calls answered by the API's terrain, street network and GEBCO services, as the page's routes answer them. The service zone estimate is worked out but not saved, as the page keeps a zone on the device.
 
+Tool set 0.52.0 adds `compute_noise_map` (`noise.tools.ts`): the Noise map panel's calculation moved to `features/noise/compute.ts`, which the panel and the bundle's `noiseMap` both run, with the noise engine's WebAssembly module now in the bundle. The building tiles, heights and population grid are data calls answered by the API's own services, and the result is kept as the panel keeps it (saved result `noise`, with the panel's input fingerprint), so the page shows the agent's map as its own.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

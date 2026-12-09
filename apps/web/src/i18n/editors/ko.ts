@@ -382,6 +382,10 @@ export const editorsKo = {
   "rail.say.clickTrackSwitch": "선로를 클릭해 분기기를 배치하세요.",
   "rail.say.straightOnly": "카탈로그 분기기는 직선 구간에 놓입니다. 직선 부분을 클릭하세요.",
   "rail.say.doubleOnly": "건넘선은 나란한 두 선로를 연결합니다. 복선을 선택하세요.",
+  "rail.swap.offer": "{track}: 이제 {mode}입니다. {mode} 기본 분기({element})가 아닌 분기와 건넘선: {count}.",
+  "rail.swap.replace": "기본값으로 바꾸기",
+  "rail.swap.keep": "그대로 두기",
+  "rail.swap.done": "{track}: 분기와 건넘선을 {element}(으)로 바꿨습니다.",
   "rail.say.crossoverNoRoom":
     "이 건넘선에는 {need} m의 직선 복선이 필요합니다. 여기 직선은 {have} m입니다. 더 긴 직선 구간을 클릭하세요.",
   "rail.under.track": "{station} · {a}번 선",

@@ -414,6 +414,11 @@ export const editorsPt = {
   "rail.say.clickTrackSwitch": "Clique em uma via para colocar um AMV.",
   "rail.say.straightOnly": "Os AMVs do catálogo ficam em via reta. Clique em um trecho reto.",
   "rail.say.doubleOnly": "Travessões ligam duas vias paralelas. Escolha uma via dupla.",
+  "rail.swap.offer":
+    "{track} agora é {mode}. AMVs e travessões nesta via que não são o AMV padrão de {mode} ({element}): {count}.",
+  "rail.swap.replace": "Substituir pelo padrão",
+  "rail.swap.keep": "Manter como estão",
+  "rail.swap.done": "{track}: AMVs e travessões substituídos por {element}.",
   "rail.say.crossoverNoRoom":
     "Esta comunicação precisa de {need} m de via dupla em reta; a reta aqui tem {have} m. Clique numa parte reta mais longa.",
   "rail.under.track": "{station} · via {a}",

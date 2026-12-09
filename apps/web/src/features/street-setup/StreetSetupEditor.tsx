@@ -9,6 +9,8 @@ import { DEFAULT_SERVICE_DAY, projectServiceDay } from "../journey-planner/netwo
 import { useStreetLayout } from "../street-layout/useStreetLayout";
 import { CrossSection } from "./CrossSection";
 import { SectionEditor } from "./SectionEditor";
+import { ObjectComments } from "../comments/Comments";
+import { junctionCommentId } from "../comments/MapComments";
 import { sectionsFromInfo, sectionsFromLanes } from "./sections";
 import { addsToSelection, toggleSelection } from "./selection";
 import { useShiftClickSelect } from "../../map/shiftClick";
@@ -650,6 +652,27 @@ export function StreetSetupEditor({
           counts={counts.counts}
           editable={editable && !!onCountsChange}
           onChange={(next) => onCountsChange?.({ ...counts, counts: next })}
+        />
+      )}
+      {/* Comments on the street (its OpenStreetMap way), kept with its point so they outlast new map data. */}
+      {!corridor && info && streets.length === 1 && (
+        <ObjectComments
+          key={`comments-${info.way}`}
+          type="street"
+          id={info.way}
+          place={{ at: middleOf(info), label: info.name || t("setup.streetNum", { way: info.way }) }}
+        />
+      )}
+      {/* Comments on the junction (its OSM nodes), kept with its point. */}
+      {!corridor && picked.length === 1 && (
+        <ObjectComments
+          key={`comments-${picked[0]!.key}`}
+          type="junction"
+          id={junctionCommentId(picked[0]!.nodes)}
+          place={{
+            at: [picked[0]!.lonlat[0], picked[0]!.lonlat[1]],
+            label: nameOf(picked[0]!) || t("comments.kind.junction"),
+          }}
         />
       )}
       {!corridor && picked.length === 1 && (
@@ -1579,4 +1602,10 @@ function Legend() {
       ))}
     </ul>
   );
+}
+
+/** Purpose: the point halfway along a street's drawn shape, where its comments are kept. */
+function middleOf(info: StreetInfo): [number, number] {
+  const c = info.coords[Math.floor(info.coords.length / 2)] ?? info.coords[0]!;
+  return [c[0], c[1]];
 }

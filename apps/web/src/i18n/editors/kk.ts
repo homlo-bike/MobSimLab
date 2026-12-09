@@ -408,6 +408,11 @@ export const editorsKk = {
   "rail.say.clickTrackSwitch": "Бағыттама қою үшін жолды басыңыз.",
   "rail.say.straightOnly": "Каталог бағыттамалары түзу жолға қойылады. Түзу бөлікті басыңыз.",
   "rail.say.doubleOnly": "Өтпе жол екі параллель жолды байланыстырады. Екі жолды желіні таңдаңыз.",
+  "rail.swap.offer":
+    "{track} енді {mode}. Осы жолдағы {mode} үшін әдепкі бағыттама ({element}) емес бағыттамалар мен өтпе жолдар: {count}.",
+  "rail.swap.replace": "Әдепкімен ауыстыру",
+  "rail.swap.keep": "Сол күйінде қалдыру",
+  "rail.swap.done": "{track}: бағыттамалар мен өтпе жолдар {element} етіп ауыстырылды.",
   "rail.say.crossoverNoRoom":
     "Бұл айқасқан өткелге {need} м түзу қос жол қажет; мұндағы түзу бөлік {have} м. Ұзынырақ түзу бөлікті басыңыз.",
   "rail.under.track": "{station} · {a}-жол",
