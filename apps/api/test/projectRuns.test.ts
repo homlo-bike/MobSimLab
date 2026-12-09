@@ -1456,3 +1456,117 @@ describe.skipIf(!projectRunsBuilt())("the signal corridors an agent makes", () =
     ).rejects.toThrow("same junction");
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the project values and fleet an agent changes", () => {
+  const none = async (name: string) => {
+    throw new Error(`unexpected data call ${name}`);
+  };
+  type Param = {
+    key: string;
+    kind: string;
+    library: Record<string, unknown>;
+    project: Record<string, unknown>;
+  };
+  type Prefs = {
+    doc: Record<string, unknown> | null;
+    params?: Param[];
+    changed?: string[];
+    settings?: Record<string, unknown>;
+  };
+
+  it("reads the library's values and sets the project's own, with a reason", async () => {
+    const read = await buildInThread<Prefs>(
+      "projectPreferences",
+      [{ preferences: null }, { action: "read" }],
+      none,
+    );
+    expect(read.doc).toBeNull();
+    const p = read.params!.find(
+      (x) => x.kind === "number" && Array.isArray(x.library["*"] ?? Object.values(x.library)[0]),
+    )!;
+    expect(p).toBeDefined();
+    const mode = "*" in p.library ? undefined : Object.keys(p.library)[0];
+    const set = await buildInThread<Prefs>(
+      "projectPreferences",
+      [
+        { preferences: null },
+        {
+          action: "set",
+          values: [{ key: p.key, ...(mode ? { mode } : {}), value: 1.5, reason: "local survey" }],
+          currency: "CHF",
+          simulation_years: { first: 2030, last: 2060 },
+        },
+      ],
+      none,
+    );
+    expect(set.doc).not.toBeNull();
+    expect(set.changed!.length).toBeGreaterThan(0);
+    expect(set.settings!.currency).toBe("CHF");
+    const again = await buildInThread<Prefs>(
+      "projectPreferences",
+      [{ preferences: set.doc }, { action: "read", changed_only: true }],
+      none,
+    );
+    const mine = again.params!.find((x) => x.key === p.key)!;
+    expect(Object.values(mine.project)).toContain(1.5);
+  });
+
+  it("refuses a parameter the library does not have", async () => {
+    await expect(
+      buildInThread(
+        "projectPreferences",
+        [{ preferences: null }, { action: "set", values: [{ key: "no.such.key", value: 1 }] }],
+        none,
+      ),
+    ).rejects.toThrow();
+  });
+
+  type Fleet = {
+    doc: { units: { id: string; number: string; status: string }[] } | null;
+    fleet: {
+      units: { id: string; number: string; status: string }[];
+      by_vehicle: { vehicle: string; count: number; active: number }[];
+    };
+    catalogue?: { id: string; mode: string }[];
+    added?: number;
+  };
+  const docs = (fleet: unknown) => ({ fleet, depots: null, preferences: null });
+
+  it("adds, changes and removes fleet vehicles", async () => {
+    const read = await buildInThread<Fleet>(
+      "fleetEdit",
+      [docs(null), [], { action: "read", catalogue: true }],
+      none,
+    );
+    const vehicle = read.catalogue![0]!.id;
+    const add = await buildInThread<Fleet>(
+      "fleetEdit",
+      [docs(null), [], { action: "add_units", vehicle, count: 3, first_number: "101", year: 2028 }],
+      none,
+    );
+    expect(add.added).toBe(3);
+    expect(add.fleet.units.map((u) => u.number)).toEqual(["101", "102", "103"]);
+    const change = await buildInThread<Fleet>(
+      "fleetEdit",
+      [docs(add.doc), [], { action: "change_units", units: ["102"], status: "reserve" }],
+      none,
+    );
+    expect(change.fleet.by_vehicle[0]).toMatchObject({ vehicle, count: 3, active: 2 });
+    const remove = await buildInThread<Fleet>(
+      "fleetEdit",
+      [docs(change.doc), [], { action: "remove_units", units: ["101"] }],
+      none,
+    );
+    expect(remove.fleet.units.map((u) => u.number)).toEqual(["102", "103"]);
+  });
+
+  it("refuses a vehicle type the project does not have", async () => {
+    await expect(
+      buildInThread(
+        "fleetEdit",
+        [docs(null), [], { action: "add_units", vehicle: "no-such-tram", count: 1, first_number: "1" }],
+        none,
+      ),
+    ).rejects.toThrow(/no-such-tram/);
+  });
+});
