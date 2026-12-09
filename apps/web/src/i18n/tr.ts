@@ -383,6 +383,17 @@ export const tr: Messages = {
     "Demiryolu düzenleyicisinin çizimleri her raylı tür için denetlediği değerler. Bu proje için bir değeri değiştirin ya da varsayımlar kitaplığındakini koruyun.",
   "prefs.rulesMode": "Raylı tür",
   "prefs.rulesChanged": "{count} değiştirildi",
+  "prefs.checksTitle": "Denetimler",
+  "prefs.checksIntro":
+    "Denetimler panelinin projenin ulaşım türleri için sınadığı tasarım kuralları ve dayandıkları kılavuzlar. Bir kuralı kapatın ya da bulgularını her zaman hata, uyarı veya öneri olarak gösterin.",
+  "prefs.checkAsFound": "Denetimin bulduğu gibi",
+  "prefs.checkOff": "Kapalı",
+  "prefs.checkRecommendation": "Öneri",
+  "prefs.rulesNoRailMode":
+    "Proje hiçbir raylı ulaşım türü kullanmıyor, bu nedenle ayarlanacak raylı tasarım değeri yok.",
+  "prefs.spacingMin": "En kısa",
+  "prefs.spacingMax": "En uzun",
+  "prefs.spacingLibrary": "Varsayım kütüphanesi: {low}–{high} m",
   "prefs.rulesLibrary": "Varsayımlar kitaplığı: {value} {unit}",
   "prefs.rulesLibraryRange": "Varsayımlar kitaplığı: {value} {unit} (aralık {low}–{high})",
   "prefs.demandTitle": "Talep modeli",

@@ -384,6 +384,17 @@ export const sw: Messages = {
     "Thamani ambazo kihariri cha reli hukagua michoro dhidi yake, kwa kila aina ya reli. Badilisha thamani kwa mradi huu, au baki na ile ya maktaba ya dhana.",
   "prefs.rulesMode": "Aina ya reli",
   "prefs.rulesChanged": "zilizobadilishwa: {count}",
+  "prefs.checksTitle": "Ukaguzi",
+  "prefs.checksIntro":
+    "Kanuni za usanifu ambazo paneli ya Ukaguzi hupima kwa njia za usafiri za mradi, pamoja na miongozo zinakotoka. Zima kanuni, au onyesha matokeo yake kila mara kama makosa, maonyo au mapendekezo.",
+  "prefs.checkAsFound": "Kama ukaguzi unavyopata",
+  "prefs.checkOff": "Imezimwa",
+  "prefs.checkRecommendation": "Pendekezo",
+  "prefs.rulesNoRailMode":
+    "Mradi hautumii njia yoyote ya reli, kwa hiyo hakuna thamani za usanifu wa reli za kuweka.",
+  "prefs.spacingMin": "Fupi zaidi",
+  "prefs.spacingMax": "Ndefu zaidi",
+  "prefs.spacingLibrary": "Maktaba ya dhana: {low}–{high} m",
   "prefs.rulesLibrary": "Maktaba ya dhana: {value} {unit}",
   "prefs.rulesLibraryRange": "Maktaba ya dhana: {value} {unit} (kiwango {low}–{high})",
   "prefs.demandTitle": "Muundo wa mahitaji",

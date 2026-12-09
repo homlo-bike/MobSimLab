@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { type CheckSetting, ruledSeverity } from "../workspace/checkRules";
 
 /** How serious a check is. */
 export type CheckSeverity = "error" | "warning" | "info" | "ok";
@@ -20,6 +21,11 @@ export interface CheckItem {
   detail?: string;
   /** Shows the place or element the check is about (only while its tool is open). */
   onShow?: () => void;
+  /**
+   * The design rule the finding comes from (checkRules.ts), so the project can turn it off or choose how it shows,
+   * and the list names the guideline. Absent: not a design rule (the drawing cannot be built or run like this).
+   */
+  rule?: string;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -51,8 +57,11 @@ const ChecksContext = createContext<Store | null>(null);
 export function ChecksProvider({
   children,
   onReopen,
+  settings,
 }: {
   children: ReactNode;
+  /** The project's check settings by rule id (Project preferences → Design rules → Checks). */
+  settings?: Readonly<Record<string, CheckSetting>>;
   /** Opens a tool (by its checks' source, and which of its drawings) so a check of it can be shown. */
   onReopen?: (source: string, context: string | undefined) => void;
 }) {
@@ -97,11 +106,34 @@ export function ChecksProvider({
     };
     opener.current?.(g.source, g.context);
   }, []);
+  // The project's settings: a rule turned off is left out, and its errors and warnings show as the project chose.
+  const shown = useMemo(() => applyCheckSettings(groups, settings), [groups, settings]);
   const store = useMemo(
-    () => ({ publish, retire, groups, reopen: onReopen ? reopen : null }),
-    [publish, retire, groups, reopen, onReopen],
+    () => ({ publish, retire, groups: shown, reopen: onReopen ? reopen : null }),
+    [publish, retire, shown, reopen, onReopen],
   );
   return <ChecksContext.Provider value={store}>{children}</ChecksContext.Provider>;
+}
+
+/**
+ * Purpose: the tools' checks as the project wants them shown: the findings of a rule turned off are left out, and the
+ * errors and warnings of a rule with its own severity show with it. Groups and items without a setting are unchanged.
+ */
+export function applyCheckSettings(
+  groups: CheckGroup[],
+  settings: Readonly<Record<string, CheckSetting>> | undefined,
+): CheckGroup[] {
+  if (!settings || Object.keys(settings).length === 0) return groups;
+  return groups.map((g) => {
+    if (!g.items.some((i) => i.rule && settings[i.rule])) return g;
+    const items: CheckItem[] = [];
+    for (const i of g.items) {
+      const severity = ruledSeverity(i.rule, i.severity, settings);
+      if (severity === null) continue;
+      items.push(severity === i.severity ? i : { ...i, severity: severity as CheckSeverity });
+    }
+    return { ...g, items };
+  });
 }
 
 /** Purpose: the checks of every tool, for the notifications button; empty outside a project. */
@@ -132,7 +164,9 @@ export function usePublishChecks(
   // The links change on every render; the latest are used when a check is clicked.
   const latest = useRef(items);
   latest.current = items;
-  const key = JSON.stringify(items.map((i) => [i.severity, i.text, i.detail ?? "", Boolean(i.onShow)]));
+  const key = JSON.stringify(
+    items.map((i) => [i.severity, i.text, i.detail ?? "", Boolean(i.onShow), i.rule ?? ""]),
+  );
   useEffect(() => {
     if (!publish) return;
     publish(

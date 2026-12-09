@@ -386,6 +386,17 @@ export const id: Messages = {
     "Nilai yang dipakai editor rel untuk memeriksa gambar, untuk setiap moda rel. Ubah nilai untuk proyek ini, atau tetap gunakan nilai pustaka asumsi.",
   "prefs.rulesMode": "Moda rel",
   "prefs.rulesChanged": "{count} diubah",
+  "prefs.checksTitle": "Pemeriksaan",
+  "prefs.checksIntro":
+    "Aturan desain yang diuji panel Pemeriksaan untuk moda proyek, beserta pedoman asalnya. Matikan aturan, atau selalu tampilkan temuannya sebagai galat, peringatan, atau rekomendasi.",
+  "prefs.checkAsFound": "Sesuai temuan pemeriksaan",
+  "prefs.checkOff": "Mati",
+  "prefs.checkRecommendation": "Rekomendasi",
+  "prefs.rulesNoRailMode":
+    "Proyek tidak memakai moda rel apa pun, jadi tidak ada nilai desain rel yang perlu diatur.",
+  "prefs.spacingMin": "Terpendek",
+  "prefs.spacingMax": "Terpanjang",
+  "prefs.spacingLibrary": "Pustaka asumsi: {low}–{high} m",
   "prefs.rulesLibrary": "Pustaka asumsi: {value} {unit}",
   "prefs.rulesLibraryRange": "Pustaka asumsi: {value} {unit} (rentang {low}–{high})",
   "prefs.demandTitle": "Model permintaan",

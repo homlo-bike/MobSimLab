@@ -380,6 +380,17 @@ export const ja: Messages = {
     "鉄道エディターが図面を確認する際の値（鉄道モードごと）。このプロジェクト用に値を変更するか、前提値ライブラリの値のままにします。",
   "prefs.rulesMode": "鉄道モード",
   "prefs.rulesChanged": "{count} 件変更",
+  "prefs.checksTitle": "チェック",
+  "prefs.checksIntro":
+    "チェックパネルがプロジェクトの交通モードについて検証する設計ルールと、その出典となるガイドライン。ルールをオフにするか、指摘を常にエラー、警告、推奨として表示します。",
+  "prefs.checkAsFound": "チェックの判定どおり",
+  "prefs.checkOff": "オフ",
+  "prefs.checkRecommendation": "推奨",
+  "prefs.rulesNoRailMode":
+    "このプロジェクトは鉄道モードを使用していないため、設定する鉄道の設計値はありません。",
+  "prefs.spacingMin": "最短",
+  "prefs.spacingMax": "最長",
+  "prefs.spacingLibrary": "前提ライブラリ: {low}–{high} m",
   "prefs.rulesLibrary": "前提値ライブラリ：{value} {unit}",
   "prefs.rulesLibraryRange": "前提値ライブラリ：{value} {unit}（範囲 {low}–{high}）",
   "prefs.demandTitle": "需要モデル",

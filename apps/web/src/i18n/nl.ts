@@ -385,6 +385,17 @@ export const nl: Messages = {
     "De waarden waaraan de spoorwegeditor tekeningen toetst, per railvervoerswijze. Wijzig een waarde voor dit project of houd die van de aannamebibliotheek.",
   "prefs.rulesMode": "Railvervoerswijze",
   "prefs.rulesChanged": "{count} gewijzigd",
+  "prefs.checksTitle": "Controles",
+  "prefs.checksIntro":
+    "De ontwerpregels die het controlepaneel test voor de vervoerswijzen van het project, met de richtlijnen waar ze vandaan komen. Zet een regel uit, of toon de bevindingen altijd als fouten, waarschuwingen of aanbevelingen.",
+  "prefs.checkAsFound": "Zoals de controle het vindt",
+  "prefs.checkOff": "Uit",
+  "prefs.checkRecommendation": "Aanbeveling",
+  "prefs.rulesNoRailMode":
+    "Het project gebruikt geen spoorvervoerswijze, dus er zijn geen ontwerpwaarden voor spoor in te stellen.",
+  "prefs.spacingMin": "Kortste",
+  "prefs.spacingMax": "Langste",
+  "prefs.spacingLibrary": "Aannamebibliotheek: {low}–{high} m",
   "prefs.rulesLibrary": "Aannamebibliotheek: {value} {unit}",
   "prefs.rulesLibraryRange": "Aannamebibliotheek: {value} {unit} (bereik {low}–{high})",
   "prefs.demandTitle": "Vraagmodel",

@@ -384,6 +384,17 @@ export const it: Messages = {
     "I valori con cui l'editor ferroviario controlla i disegni, per ogni modo ferroviario. Modifica un valore per questo progetto o mantieni quello della libreria delle ipotesi.",
   "prefs.rulesMode": "Modo ferroviario",
   "prefs.rulesChanged": "{count} modificati",
+  "prefs.checksTitle": "Controlli",
+  "prefs.checksIntro":
+    "Le regole di progettazione che il pannello Controlli verifica per i modi del progetto, con le linee guida da cui provengono. Disattiva una regola, oppure mostra sempre i suoi rilievi come errori, avvisi o raccomandazioni.",
+  "prefs.checkAsFound": "Come la rileva il controllo",
+  "prefs.checkOff": "Disattivata",
+  "prefs.checkRecommendation": "Raccomandazione",
+  "prefs.rulesNoRailMode":
+    "Il progetto non usa alcun modo ferroviario, quindi non ci sono valori di progettazione ferroviaria da impostare.",
+  "prefs.spacingMin": "Minima",
+  "prefs.spacingMax": "Massima",
+  "prefs.spacingLibrary": "Libreria delle ipotesi: {low}–{high} m",
   "prefs.rulesLibrary": "Libreria delle ipotesi: {value} {unit}",
   "prefs.rulesLibraryRange": "Libreria delle ipotesi: {value} {unit} (intervallo {low}–{high})",
   "prefs.demandTitle": "Modello di domanda",
