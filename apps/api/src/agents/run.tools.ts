@@ -341,7 +341,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     {
       title: "List projects",
       description:
-        "The projects the user is a member of, with the user's role (which archived: their archived projects; which public: public projects they are not a member of, read-only). Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
+        "The projects the user is a member of, with the user's role and what this connection may do there (agent_access: write; propose, where changes to saved parts go to a proposal the person reviews; or read) (which archived: their archived projects; which public: public projects they are not a member of, read-only). Read a project's saved data with get_project and read_project_data. Simulation runs belong to a project: every member sees them, Owners and Editors start and stop them.",
       inputSchema: { which: z.enum(["mine", "archived", "public"]).optional().describe("default mine") },
       annotations: read,
     },
@@ -356,7 +356,8 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         area: x.areaName,
         modes: x.modes,
         my_role: x.myRole,
-        // What the person allowed this connection in the project (Connected agents): write or read.
+        // What the person allowed this connection in the project (Connected agents): write, propose (changes to
+        // saved parts go to a proposal the person accepts) or read.
         agent_access: agentAccess(x.id) ?? "write",
         can_start_runs: (x.myRole === "owner" || x.myRole === "editor") && agentAccess(x.id) !== "read",
         updated_at: x.updatedAt,

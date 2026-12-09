@@ -1,5 +1,5 @@
 /**
- * English messages of the agent extras in Connected agents (ADR-0035, agent extras): what a connection may do, its
+ * English messages of the agent extras in Connected agents (ADR-0035 §9): what a connection may do, its
  * changes with undo, and its proposals. Merged into each language's dictionary; every language has its own
  * file next to this one.
  */
@@ -22,6 +22,32 @@ export const agentExtrasEn = {
   "agentx.used": "In the last 24 hours: {runs} runs, {minutes} worker minutes.",
   "agentx.save": "Save",
   "agentx.saved": "Saved.",
+  "agentx.access.propose": "Propose changes",
+  "agentx.proposeHelp":
+    "Propose changes: what the agent changes in the project's saved parts waits as a proposal for you to accept or reject. Other changes are refused.",
+  "agentx.changes": "Changes",
+  "agentx.noChanges": "This agent changed nothing in the last 30 days.",
+  "agentx.session": "{project}, {from} to {to}",
+  "agentx.sessionParts": "Changed: {parts}",
+  "agentx.undo": "Undo",
+  "agentx.undone": "Undone",
+  "agentx.undoConflict":
+    "Someone saved {parts} after the agent. Undo anyway also replaces those later changes.",
+  "agentx.undoAnyway": "Undo anyway",
+  "agentx.undoDone": "Undone: {parts}.",
+  "agentx.proposals": "Proposals from agents",
+  "agentx.proposal": "{client} proposes changes to {project}",
+  "agentx.more": "More changes not shown: {count}",
+  "agentx.partConflict": "Someone saved this since the agent started from it.",
+  "agentx.accept": "Accept",
+  "agentx.reject": "Reject",
+  "agentx.acceptConflict":
+    "Someone saved {parts} since the agent started. Accept anyway replaces those changes.",
+  "agentx.acceptAnyway": "Accept anyway",
+  "agentx.acceptDone": "Saved: {parts}.",
+  "agentx.rejected": "Rejected. Nothing was saved.",
+  "agentx.op.added": "added",
+  "agentx.op.removed": "removed",
 };
 
 /** A language's agent extras messages: every key of the English ones. */

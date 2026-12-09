@@ -1,4 +1,5 @@
 import { BadRequestException, Inject, Injectable, Optional } from "@nestjs/common";
+import { refuseWhenProposing } from "../agents/agent-call";
 import { sql } from "kysely";
 import { z } from "zod";
 import { DATABASE, type Database } from "../db/database";
@@ -185,6 +186,7 @@ export class ProjectAreaService {
    */
   async refresh(actor: ProjectActor, projectId: string): Promise<AreaImport[]> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     return this.queueImports(actor, projectId, true);
   }
 

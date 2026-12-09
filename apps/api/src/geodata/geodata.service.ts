@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { refuseWhenProposing } from "../agents/agent-call";
 import { createWriteStream } from "node:fs";
 import { mkdir, open, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -290,6 +291,7 @@ export class GeodataService implements OnApplicationBootstrap {
     o: { method: "overpass" | "geofabrik"; region?: string; planned: boolean },
   ): Promise<ImportRun> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
     if (km2 > this.settings.maxAreaKm2)
@@ -331,6 +333,7 @@ export class GeodataService implements OnApplicationBootstrap {
     o: { fileName: string; planned: boolean },
   ): Promise<ImportRun> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
     if (km2 > this.settings.maxAreaKm2)
@@ -368,6 +371,7 @@ export class GeodataService implements OnApplicationBootstrap {
     o: { method: "overpass" | "geofabrik" | "upload"; planned: boolean; source: Record<string, unknown> },
   ): Promise<ImportRun | null> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await projectArea(this.db, projectId);
     if (!area) return null;
     await mkdir(this.dirs.uploads, { recursive: true });
@@ -391,6 +395,7 @@ export class GeodataService implements OnApplicationBootstrap {
   /** Purpose: queue a Copernicus GLO-30 import of the project area. */
   async startDem(actor: ProjectActor, projectId: string): Promise<ImportRun> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
     if (km2 > this.settings.dem.maxAreaKm2)
@@ -420,6 +425,7 @@ export class GeodataService implements OnApplicationBootstrap {
     },
   ): Promise<ImportRun> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await this.requireArea(projectId);
     const km2 = polygonsKm2(area.polygons);
     if (km2 > this.settings.dem.maxAreaKm2)
@@ -450,6 +456,7 @@ export class GeodataService implements OnApplicationBootstrap {
   /** Purpose: cancel a queued or running import. Already finished imports are left as they are. */
   async cancel(actor: ProjectActor, projectId: string, importId: string): Promise<ImportRun> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const { rows } = await sql<Row>`
       UPDATE geo.import SET status = CASE WHEN status = 'queued' THEN 'cancelled' ELSE status END,
         finished_at = CASE WHEN status = 'queued' THEN now() ELSE finished_at END
@@ -469,6 +476,7 @@ export class GeodataService implements OnApplicationBootstrap {
    */
   async remove(actor: ProjectActor, projectId: string, importId: string): Promise<void> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const { rows } = await sql<{ status: ImportStatus }>`
       SELECT status FROM geo.import WHERE id = ${importId} AND project_id = ${projectId}`.execute(this.db);
     if (!rows[0]) throw new NotFoundException("import not found");

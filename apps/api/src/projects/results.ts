@@ -1,4 +1,5 @@
 import { createGunzip } from "node:zlib";
+import { refuseWhenProposing } from "../agents/agent-call";
 import {
   BadRequestException,
   Controller,
@@ -161,6 +162,7 @@ export class ProjectResultsService {
     if (unpacked === "too-large") throw new BadRequestException("The result is too large");
     return this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
+      refuseWhenProposing(projectId);
       const row = await tx
         .insertInto("project.result")
         .values({ project_id: projectId, kind, inputs, body, computed_by: actor.userId })
@@ -187,6 +189,7 @@ export class ProjectResultsService {
   async remove(actor: ProjectActor, projectId: string, kind: ResultKind): Promise<boolean> {
     return this.db.transaction().execute(async (tx) => {
       await this.projects.access(actor, projectId, "edit", tx, true);
+      refuseWhenProposing(projectId);
       const r = await tx
         .deleteFrom("project.result")
         .where("project_id", "=", projectId)

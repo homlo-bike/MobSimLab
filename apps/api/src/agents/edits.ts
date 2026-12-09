@@ -1,0 +1,238 @@
+import { randomUUID } from "node:crypto";
+import { sql } from "kysely";
+import type { Database } from "../db/database";
+
+/**
+ * What agents change in a project's saved parts (ADR-0035, agent extras): each save kept with the document it
+ * replaced, grouped into sessions for one-click undo, and the drafts of agents that propose their changes. The
+ * projects service calls these inside its own transaction, so a save and its record are one.
+ */
+
+/** Saves of one connection in one project this close together belong to one session. */
+export const SESSION_GAP_MIN = 30;
+/** How long changes are kept for undo. */
+export const KEEP_EDITS_DAYS = 30;
+
+/**
+ * Purpose: record an agent's save of a project part with the document it replaced.
+ * Inputs: the transaction of the save; who saved (the connection, its person and tool), the project, the part,
+ * and the part before (null when never saved) and its new version.
+ * Side effects: one `agent.edit` row (and the connection's rows older than KEEP_EDITS_DAYS deleted), in the connection's session in the project (a new session when its last
+ * save there is more than SESSION_GAP_MIN minutes ago).
+ */
+export async function recordEdit(
+  tx: Database,
+  e: {
+    connectionId: string;
+    userId: string;
+    projectId: string;
+    kind: string;
+    tool: string;
+    before: { version: number; doc: unknown } | null;
+    afterVersion: number;
+  },
+): Promise<void> {
+  // Older changes are no longer kept for undo.
+  await tx
+    .deleteFrom("agent.edit")
+    .where("connection_id", "=", e.connectionId)
+    .where("at", "<", sql<Date>`now() - make_interval(days => ${KEEP_EDITS_DAYS})`)
+    .execute();
+  const last = await tx
+    .selectFrom("agent.edit")
+    .select("session_id")
+    .where("connection_id", "=", e.connectionId)
+    .where("project_id", "=", e.projectId)
+    .where("undone_at", "is", null)
+    .where("at", ">", sql<Date>`now() - make_interval(mins => ${SESSION_GAP_MIN})`)
+    .orderBy("id", "desc")
+    .limit(1)
+    .executeTakeFirst();
+  await tx
+    .insertInto("agent.edit")
+    .values({
+      connection_id: e.connectionId,
+      user_id: e.userId,
+      project_id: e.projectId,
+      session_id: last?.session_id ?? randomUUID(),
+      kind: e.kind,
+      tool: e.tool,
+      before_version: e.before?.version ?? null,
+      before_doc: e.before ? JSON.stringify(e.before.doc) : null,
+      after_version: e.afterVersion,
+    })
+    .execute();
+}
+
+/** One part of an agent's open proposal, as the agent reads it in place of the saved part. */
+export interface DraftPart {
+  kind: string;
+  version: number;
+  doc: unknown;
+  updatedAt: Date;
+}
+
+/** Purpose: the parts of a connection's open proposal for a project (none when it has none). */
+export async function draftParts(
+  db: Database,
+  connectionId: string,
+  projectId: string,
+): Promise<DraftPart[]> {
+  const rows = await db
+    .selectFrom("agent.proposal as p")
+    .innerJoin("agent.proposal_part as x", "x.proposal_id", "p.id")
+    .select(["x.kind", "x.version", "x.doc", "x.updated_at"])
+    .where("p.connection_id", "=", connectionId)
+    .where("p.project_id", "=", projectId)
+    .where("p.status", "=", "open")
+    .execute();
+  return rows.map((r) => ({ kind: r.kind, version: r.version, doc: r.doc, updatedAt: r.updated_at }));
+}
+
+/**
+ * Purpose: save an agent's change of a project part into its open proposal for the project instead of the
+ * project (opening one when there is none).
+ * Inputs: the transaction; the agent, the project, the part, the whole new document, the version the agent
+ * started from, and the part as saved now (null when never saved).
+ * Output: the proposal's new version of the part, or "conflict" when the agent did not start from the version
+ * it would read (the proposal's, or the saved one while the proposal has not changed the part).
+ */
+export async function proposeDraft(
+  tx: Database,
+  e: {
+    connectionId: string;
+    userId: string;
+    clientName: string;
+    projectId: string;
+    kind: string;
+    tool: string;
+    doc: unknown;
+    baseVersion: number | null;
+    saved: { version: number } | null;
+  },
+): Promise<{ version: number; proposalId: string } | "conflict"> {
+  await sql`SELECT pg_advisory_xact_lock(hashtext(${"agent-proposal:" + e.connectionId + ":" + e.projectId}))`.execute(
+    tx,
+  );
+  let p = await tx
+    .selectFrom("agent.proposal")
+    .select("id")
+    .where("connection_id", "=", e.connectionId)
+    .where("project_id", "=", e.projectId)
+    .where("status", "=", "open")
+    .executeTakeFirst();
+  const part = p
+    ? await tx
+        .selectFrom("agent.proposal_part")
+        .select(["version", "base_version", "tools"])
+        .where("proposal_id", "=", p.id)
+        .where("kind", "=", e.kind)
+        .executeTakeFirst()
+    : undefined;
+  const expected = part ? part.version : (e.saved?.version ?? null);
+  if (expected !== e.baseVersion) return "conflict";
+  if (!p)
+    p = await tx
+      .insertInto("agent.proposal")
+      .values({
+        connection_id: e.connectionId,
+        user_id: e.userId,
+        project_id: e.projectId,
+        client_name: e.clientName,
+      })
+      .returning("id")
+      .executeTakeFirstOrThrow();
+  const version = (expected ?? 0) + 1;
+  const tools = [...new Set([...(part?.tools ?? []), e.tool])].slice(0, 50);
+  if (part)
+    await tx
+      .updateTable("agent.proposal_part")
+      .set({ version, doc: JSON.stringify(e.doc), tools, updated_at: new Date() })
+      .where("proposal_id", "=", p.id)
+      .where("kind", "=", e.kind)
+      .execute();
+  else
+    await tx
+      .insertInto("agent.proposal_part")
+      .values({
+        proposal_id: p.id,
+        kind: e.kind,
+        base_version: e.saved?.version ?? null,
+        version,
+        doc: JSON.stringify(e.doc),
+        tools,
+      })
+      .execute();
+  await tx.updateTable("agent.proposal").set({ updated_at: new Date() }).where("id", "=", p.id).execute();
+  return { version, proposalId: p.id };
+}
+
+/** One difference between two versions of a document, for people reviewing an agent's change. */
+export interface DiffEntry {
+  /** Where, as readable steps: `lines › id L3 › headway_min`. */
+  path: string;
+  op: "added" | "removed" | "changed";
+  /** Short JSON of the value before and after (cut at SHOWN chars). */
+  before?: string;
+  after?: string;
+}
+
+const SHOWN = 120;
+const short = (v: unknown) => {
+  const t = JSON.stringify(v) ?? "null";
+  return t.length > SHOWN ? `${t.slice(0, SHOWN - 1)}…` : t;
+};
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+/** An array whose items all have a string or number `id`, matched by it rather than by position. */
+const byId = (v: unknown[]) =>
+  v.length > 0 &&
+  v.every((x) => isObj(x) && (typeof x.id === "string" || typeof x.id === "number")) &&
+  new Set(v.map((x) => (x as { id: unknown }).id)).size === v.length;
+
+/**
+ * Purpose: what changed from document a to document b, as a list people can read: objects key by key, arrays
+ * of objects with ids by id (an item's name, when it has one, is shown with its id), other arrays by position.
+ * Inputs: the two documents (null for a part never saved), the most entries to list.
+ * Output: the entries, and how many there were in all.
+ */
+export function jsonDiff(a: unknown, b: unknown, max = 200): { entries: DiffEntry[]; total: number } {
+  const entries: DiffEntry[] = [];
+  let total = 0;
+  const push = (e: DiffEntry) => {
+    total++;
+    if (entries.length < max) entries.push(e);
+  };
+  const label = (x: Record<string, unknown>) =>
+    `id ${String(x.id)}${typeof x.name === "string" && x.name ? ` (${x.name.slice(0, 40)})` : ""}`;
+  const walk = (x: unknown, y: unknown, path: string[]) => {
+    const at = path.join(" › ") || "(whole document)";
+    if (JSON.stringify(x) === JSON.stringify(y)) return;
+    if (x === undefined) return push({ path: at, op: "added", after: short(y) });
+    if (y === undefined) return push({ path: at, op: "removed", before: short(x) });
+    if (isObj(x) && isObj(y)) {
+      for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) walk(x[k], y[k], [...path, k]);
+      return;
+    }
+    if (Array.isArray(x) && Array.isArray(y)) {
+      if (byId(x) && byId(y)) {
+        const xs = new Map(x.map((v) => [(v as { id: unknown }).id, v as Record<string, unknown>]));
+        const ys = new Map(y.map((v) => [(v as { id: unknown }).id, v as Record<string, unknown>]));
+        for (const [id, v] of xs) {
+          const w = ys.get(id);
+          if (w === undefined)
+            push({ path: [...path, label(v)].join(" › "), op: "removed", before: short(v) });
+          else walk(v, w, [...path, label(w)]);
+        }
+        for (const [id, w] of ys)
+          if (!xs.has(id)) push({ path: [...path, label(w)].join(" › "), op: "added", after: short(w) });
+        return;
+      }
+      for (let i = 0; i < Math.max(x.length, y.length); i++) walk(x[i], y[i], [...path, String(i)]);
+      return;
+    }
+    push({ path: at, op: "changed", before: short(x), after: short(y) });
+  };
+  walk(a ?? undefined, b ?? undefined, []);
+  return { entries, total };
+}
