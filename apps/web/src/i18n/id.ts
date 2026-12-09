@@ -5,6 +5,7 @@ import { editorsId } from "./editors/id";
 import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
 import { liveId } from "./live/id";
+import { agentExtrasId } from "./agent-extras/id";
 import { depotsId } from "./depots/id";
 import { lineDesignId } from "./line-design/id";
 import { geodataId } from "./geodata/id";
@@ -392,8 +393,30 @@ export const id: Messages = {
   "prefs.checkAsFound": "Sesuai temuan pemeriksaan",
   "prefs.checkOff": "Mati",
   "prefs.checkRecommendation": "Rekomendasi",
+  "prefs.customTitle": "Aturan sendiri",
+  "prefs.customIntro":
+    "Aturan yang dibuat proyek sendiri: apa yang diukur, untuk moda apa, minimum atau maksimum, dan bagaimana pemeriksaan menampilkan pelanggarannya.",
+  "prefs.customName": "Nama aturan",
+  "prefs.customMeasure": "Ukuran",
+  "prefs.customMeasure.stop_spacing": "Jarak antarhalte berurutan",
+  "prefs.customMeasure.line_length": "Panjang jalur",
+  "prefs.customMeasure.platform_length": "Panjang peron",
+  "prefs.customMeasure.stop_length": "Panjang halte",
+  "prefs.customMeasure.kerb_height": "Tinggi trotoar",
+  "prefs.customMode": "Moda",
+  "prefs.customAllModes": "Semua moda",
+  "prefs.customBound": "Minimum atau maksimum",
+  "prefs.customAtLeast": "Sekurang-kurangnya",
+  "prefs.customAtMost": "Paling banyak",
+  "prefs.customLimit": "Batas",
+  "prefs.customSeverity": "Ditampilkan sebagai",
+  "prefs.customDelete": "Hapus aturan",
+  "prefs.customAdd": "Tambah aturan",
   "prefs.rulesNoRailMode":
     "Proyek tidak memakai moda rel apa pun, jadi tidak ada nilai desain rel yang perlu diatur.",
+  "prefs.spacingMin": "Terpendek",
+  "prefs.spacingMax": "Terpanjang",
+  "prefs.spacingLibrary": "Pustaka asumsi: {low}–{high} m",
   "prefs.rulesLibrary": "Pustaka asumsi: {value} {unit}",
   "prefs.rulesLibraryRange": "Pustaka asumsi: {value} {unit} (rentang {low}–{high})",
   "prefs.demandTitle": "Model permintaan",
@@ -614,6 +637,7 @@ export const id: Messages = {
   ...timetablesId,
   ...commentsId,
   ...liveId,
+  ...agentExtrasId,
   ...mslabId,
   ...areaId,
   ...workspaceUiId,

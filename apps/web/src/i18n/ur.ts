@@ -5,6 +5,7 @@ import { editorsUr } from "./editors/ur";
 import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
 import { liveUr } from "./live/ur";
+import { agentExtrasUr } from "./agent-extras/ur";
 import { depotsUr } from "./depots/ur";
 import { lineDesignUr } from "./line-design/ur";
 import { geodataUr } from "./geodata/ur";
@@ -390,8 +391,30 @@ export const ur: Messages = {
   "prefs.checkAsFound": "جیسا جانچ پاتی ہے",
   "prefs.checkOff": "بند",
   "prefs.checkRecommendation": "سفارش",
+  "prefs.customTitle": "اپنے اصول",
+  "prefs.customIntro":
+    "وہ اصول جو منصوبہ خود بناتا ہے: کیا ناپنا ہے، کس ذریعے کے لیے، کم از کم یا زیادہ سے زیادہ، اور جانچ خلاف ورزی کیسے دکھائے۔",
+  "prefs.customName": "اصول کا نام",
+  "prefs.customMeasure": "پیمانہ",
+  "prefs.customMeasure.stop_spacing": "لگاتار اسٹاپوں کے درمیان فاصلہ",
+  "prefs.customMeasure.line_length": "لائن کی لمبائی",
+  "prefs.customMeasure.platform_length": "پلیٹ فارم کی لمبائی",
+  "prefs.customMeasure.stop_length": "اسٹاپ کی لمبائی",
+  "prefs.customMeasure.kerb_height": "کرب کی اونچائی",
+  "prefs.customMode": "ذریعہ",
+  "prefs.customAllModes": "تمام ذرائع",
+  "prefs.customBound": "کم از کم یا زیادہ سے زیادہ",
+  "prefs.customAtLeast": "کم از کم",
+  "prefs.customAtMost": "زیادہ سے زیادہ",
+  "prefs.customLimit": "حد",
+  "prefs.customSeverity": "اس طرح دکھائیں",
+  "prefs.customDelete": "اصول حذف کریں",
+  "prefs.customAdd": "اصول شامل کریں",
   "prefs.rulesNoRailMode":
     "منصوبہ کوئی ریل ذریعہ استعمال نہیں کرتا، اس لیے طے کرنے کے لیے کوئی ریل ڈیزائن اقدار نہیں ہیں۔",
+  "prefs.spacingMin": "کم ترین",
+  "prefs.spacingMax": "زیادہ ترین",
+  "prefs.spacingLibrary": "مفروضات کی لائبریری: {low}–{high} میٹر",
   "prefs.rulesLibrary": "مفروضات کی لائبریری: {value} {unit}",
   "prefs.rulesLibraryRange": "مفروضات کی لائبریری: {value} {unit} (حد {low}–{high})",
   "prefs.demandTitle": "طلب کا ماڈل",
@@ -613,6 +636,7 @@ export const ur: Messages = {
   ...timetablesUr,
   ...commentsUr,
   ...liveUr,
+  ...agentExtrasUr,
   ...mslabUr,
   ...areaUr,
   ...workspaceUiUr,

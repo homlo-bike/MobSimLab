@@ -9,6 +9,36 @@ export const workspaceUiKo = {
     "아직 검사할 항목이 없습니다. 노선, 철도 또는 차고지를 그리면 검사 결과가 여기에 표시됩니다.",
   "checks.lastOpened": "마지막으로 열었을 때 기준",
   "checks.ruleDetail": "규칙: {rule} · {cite}",
+  "checkRule.stop_spacing": "정류장 간격",
+  "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checks.customGroup": "자체 규칙",
+  "checks.customMin": "{rule}: {what}은(는) {value}로 최솟값 {limit}보다 작습니다.",
+  "checks.customMax": "{rule}: {what}은(는) {value}로 최댓값 {limit}보다 큽니다.",
+  "checkRule.brt_corridor": "BRT 회랑 배치",
+  "checks.brtSide":
+    "{line}: 전용로가 연석 쪽에 있어 회전·주차 차량과 화물 하역이 방해합니다. BRT Standard는 도로 중앙의 전용로에 가장 높은 점수를 줍니다.",
+  "checks.brtNoPassing":
+    "{line}: 정거장에 추월 차로가 없어 승강장의 버스가 뒤 버스를 막고 급행 노선이 추월할 수 없습니다. BRT Standard는 정거장 추월 차로를 권장합니다.",
+  "checkRule.stop_length": "승하차 구역에 대한 정류장 길이",
+  "checkRule.step_free_stops": "정류장의 단차 없는 승차",
+  "checks.stopShort":
+    "{line}: 정류장 {stop}의 길이는 {length}이지만 {vehicle} 차량의 승하차 구역 {areas}곳에는 {need}가 필요합니다. 버스가 정류장 뒤 차로에 줄을 섭니다.",
+  "checks.stopStepUp":
+    "{line}: 정류장 {stop}: 연석 높이 {kerb}, 차량 바닥 {floor}, 오르는 단차 {step}로 {limit}를 넘습니다. 단차 없는 승차를 위해 연석을 높이세요.",
+  "checks.stopStepDown":
+    "{line}: 정류장 {stop}: 연석 높이 {kerb}가 차량 바닥 {floor}보다 {step} 높아 {limit}를 넘습니다. 연석을 낮추지 않으면 문이 그 위로 열리지 않습니다.",
+  "checkRule.platform_width": "승강장 폭",
+  "checkRule.platform_alignment": "곡선이나 경사 위 승강장",
+  "checks.platformWidthSide":
+    "{mode}: 상대식 승강장 폭 {width}이 최소 {min}보다 좁습니다({stations}). 기다리는 사람들이 가장자리 위험 구역에 몰립니다. 설계 규칙에서 넓히세요.",
+  "checks.platformWidthIsland":
+    "{mode}: 섬식 승강장 폭 {width}이 최소 {min}보다 좁습니다({stations}). 기다리는 사람들이 양쪽 가장자리 위험 구역에 몰립니다. 설계 규칙에서 넓히세요.",
+  "checkRule.transfer_walk": "환승 보행 거리",
+  "checks.transferWalk":
+    "{a}와 {b}는 교차하지만 가장 가까운 정류장 {from}와 {to}가 {distance} 떨어져 있어 {limit}보다 멉니다. 환승하는 승객이 멀리 걸어야 합니다. 교차 지점 근처에 두 노선의 정류장을 두세요.",
+  "checks.spacingShort":
+    "{line}: 정류장 {from}와 {to} 사이가 {distance}로, 최소 간격 {limit}보다 가깝습니다.",
+  "checks.spacingLong": "{line}: 정류장 {from}와 {to} 사이가 {distance}로, 최대 간격 {limit}보다 멉니다.",
   "checkRule.curve_radius": "곡선 반경",
   "checkRule.gradient": "최대 기울기",
   "checkRule.platform_length": "가장 긴 열차를 위한 승강장 길이",

@@ -1,0 +1,115 @@
+import { AsyncLocalStorage } from "node:async_hooks";
+import { ForbiddenException } from "@nestjs/common";
+import { sql } from "kysely";
+import type { Database } from "../db/database";
+
+/**
+ * The agent connection a request runs for (ADR-0035, agent extras), kept for the whole MCP request so the shared services
+ * hold the agent to what its person allowed without every tool passing it on: which projects it may use and how.
+ * Requests of people in the web app run without one, so nothing changes for them.
+ */
+
+/**
+ * What an agent connection may do in a project: change it, propose changes to its saved parts for the person to
+ * accept, only read it, or not see it. The person's own role on the project still applies.
+ */
+export type ProjectAccess = "write" | "propose" | "read" | "none";
+export const PROJECT_ACCESS: readonly ProjectAccess[] = ["write", "propose", "read", "none"];
+
+export interface AgentCall {
+  connectionId: string;
+  userId: string;
+  /** Access to projects without their own setting. */
+  defaultAccess: ProjectAccess;
+  /** Projects with their own setting, by project id. */
+  projects: Map<string, ProjectAccess>;
+  /** Aborted when the agent's request ends (it hung up), so a tool that waits can stop waiting. */
+  signal?: AbortSignal;
+}
+
+const store = new AsyncLocalStorage<AgentCall>();
+
+/** Purpose: run `fn` for an agent connection; the services called from it see the connection's limits. */
+export function withAgentCall<T>(call: AgentCall, fn: () => T): T {
+  return store.run(call, fn);
+}
+
+/** Purpose: the agent connection the current request runs for, or undefined for a person in the web app. */
+export function agentCall(): AgentCall | undefined {
+  return store.getStore();
+}
+
+/** Purpose: the current agent connection's access to a project, or null when no agent is calling. */
+export function agentAccess(projectId: string): ProjectAccess | null {
+  const c = store.getStore();
+  if (!c) return null;
+  return c.projects.get(projectId) ?? c.defaultAccess;
+}
+
+/** Why an agent connection is refused a project, said so the agent can tell its person what to change. */
+export const NO_ACCESS =
+  "this agent connection may not use this project; the person who connected it can allow it under Connected agents";
+export const NOT_PROPOSABLE =
+  "this agent connection proposes its changes to this project for review, and only changes to the project's saved parts (lines, railway, depots, preferences and the like) can be proposed; the person who connected it can allow direct changes under Connected agents";
+export const READ_ONLY =
+  "this agent connection may only read this project; the person who connected it can allow changes under Connected agents";
+
+/**
+ * Purpose: refuse a change that cannot go into a proposal (map data, population layers, the project's details,
+ * area or saved results) when the current agent connection proposes its changes to this project.
+ */
+export function refuseWhenProposing(projectId: string): void {
+  if (agentAccess(projectId) === "propose") throw new ForbiddenException(NOT_PROPOSABLE);
+}
+
+/**
+ * Purpose: let the current agent connection use a project it has just made (create, copy, open a .mslab file)
+ * when its other projects are read-only or hidden. Inputs: the transaction the project is made in, its id.
+ * Side effects: a `write` row for the project, and the same in the request's own settings. Nothing without an
+ * agent, or when the connection may change projects anyway.
+ */
+export async function grantMadeProject(db: Database, projectId: string): Promise<void> {
+  const c = store.getStore();
+  if (!c || c.defaultAccess === "write") return;
+  await db
+    .insertInto("agent.connection_project")
+    .values({ connection_id: c.connectionId, project_id: projectId, access: "write" })
+    .onConflict((oc) => oc.columns(["connection_id", "project_id"]).doUpdateSet({ access: "write" }))
+    .execute();
+  c.projects.set(projectId, "write");
+}
+
+/**
+ * Purpose: the projects the current agent connection may see, for queries over many projects (the comment bell):
+ * `only` these, or all `except` these. Null when no agent is calling or it sees every project.
+ */
+export function agentProjectFilter(): { only: string[] } | { except: string[] } | null {
+  const c = store.getStore();
+  if (!c) return null;
+  const listed = [...c.projects];
+  if (c.defaultAccess === "none") return { only: listed.filter(([, a]) => a !== "none").map(([id]) => id) };
+  const hidden = listed.filter(([, a]) => a === "none").map(([id]) => id);
+  return hidden.length ? { except: hidden } : null;
+}
+
+/**
+ * Purpose: what an agent connection ran on the background worker in the last 24 hours (ADR-0035, agent extras): runs started,
+ * and worker minutes of those runs (a run still going counts up to now).
+ */
+export async function agentUsage(
+  db: Database,
+  connectionId: string,
+): Promise<{ runs: number; computeMinutes: number }> {
+  const { rows } = await sql<{ runs: string; seconds: string | null }>`
+    SELECT count(*)::text AS runs,
+      sum(extract(epoch FROM coalesce(finished_at, now()) - started_at))::text AS seconds
+    FROM simulation.run
+    WHERE agent_connection_id = ${connectionId}::uuid AND created_at > now() - interval '24 hours'`.execute(
+    db,
+  );
+  const r = rows[0];
+  return {
+    runs: Number(r?.runs ?? 0),
+    computeMinutes: Math.round((Number(r?.seconds ?? 0) / 60) * 10) / 10,
+  };
+}

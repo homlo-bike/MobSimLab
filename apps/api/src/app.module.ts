@@ -20,7 +20,7 @@ import { CommentsService } from "./comments/comments.service";
 import { LiveController } from "./collab/live.controller";
 import { LiveGateway } from "./collab/live.gateway";
 import { ComputeGateway } from "./compute/compute.gateway";
-import { LiveHub } from "./collab/live.hub";
+import { LiveModule } from "./collab/live.module";
 import { OidcService } from "./auth/oidc.service";
 import { PictureService } from "./auth/picture.service";
 import { SessionService } from "./auth/session.service";
@@ -72,6 +72,7 @@ export class AppModule {
       imports: [
         ConfigModule.forRoot(config),
         LoggingModule,
+        LiveModule,
         StreetNetworkModule,
         GeodataModule,
         TerrainModule,
@@ -116,7 +117,6 @@ export class AppModule {
         StreetPhotosService,
         { provide: PanoramaxClient, useFactory: () => new PanoramaxClient() },
         CommentsService,
-        LiveHub,
         LiveGateway,
         ComputeGateway,
         OidcService,

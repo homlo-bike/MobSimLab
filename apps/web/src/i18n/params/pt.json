@@ -746,7 +746,13 @@
     "road.green_wave_speed_kmh": "Plano semafórico do corredor: velocidade da onda verde para carros",
     "road.matrix_connector_m": "Simulação viária, tráfego de fundo de uma matriz: os carros de uma zona partem e chegam em ruas a esta distância do centro da zona",
     "road.reroute_period_s": "Simulação viária, tráfego de fundo de uma matriz: com que frequência cada carro procura uma rota mais rápida enquanto circula",
-    "road.count_geh_ok": "Simulação viária, contagens: uma contagem é atingida quando o GEH entre carros contados e simulados por hora fica abaixo deste valor"
+    "road.count_geh_ok": "Simulação viária, contagens: uma contagem é atingida quando o GEH entre carros contados e simulados por hora fica abaixo deste valor",
+    "street.stop_junction_clearance_m": "Linhas de rua: avisar quando uma paragem está mais perto do que isto do cruzamento seguinte",
+    "analysis.transfer_walk_max_m": "Verificações: percurso a pé mais longo entre as paragens mais próximas de duas linhas que se cruzam, para transbordar",
+    "platform.min_radius_m": "Raio mínimo da via junto a uma plataforma",
+    "street.stop_berth_extra_m": "Comprimento da paragem: lancil que cada autocarro precisa além do próprio comprimento",
+    "street.vehicle_floor_height_mm": "Altura do piso do autocarro nas portas acima da via",
+    "street.stop_max_step_mm": "Embarque sem degrau: maior degrau entre o lancil e o piso do autocarro"
   },
   "units": {
     "US$ million each (2023, PPP)": "milhões de US$ cada (2023, PPC)",

@@ -19,10 +19,27 @@ import { AnalysisService } from "./analysis.service";
 import { withValues } from "./values";
 import { NetworkError } from "./network.service";
 import { type Scope, SCOPE_IDS, SCOPES } from "./oauth";
-import { OAuthService } from "./oauth.service";
+import { MAX_PROJECT_SETTINGS, OAuthService } from "./oauth.service";
+import { PROJECT_ACCESS, type ProjectAccess } from "./agent-call";
+import { AgentEditsService } from "./edits.service";
 import { summarise, validate } from "./scenario";
 import { ScenarioError, ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
+
+const access = z.enum(PROJECT_ACCESS as [ProjectAccess, ...ProjectAccess[]]);
+const settingsBody = z.strictObject({
+  defaultAccess: access,
+  projects: z
+    .array(z.strictObject({ projectId: z.uuid(), access }))
+    .max(MAX_PROJECT_SETTINGS)
+    .refine((v) => new Set(v.map((x) => x.projectId)).size === v.length, "each project once"),
+  runsPerDay: z.number().int().min(0).max(10_000).nullable(),
+  computeMinutesPerDay: z.number().int().min(0).max(100_000).nullable(),
+});
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/** Purpose: the `force` flag of an undo or accept body (false when absent). */
+const forceOf = (body: unknown) => (body as { force?: unknown } | null)?.force === true;
 
 const patBody = z.object({
   name: z.string().trim().min(1).max(100),
@@ -42,6 +59,7 @@ export class AgentsController {
     private readonly scenarios: ScenariosService,
     private readonly analysis: AnalysisService,
     private readonly sessions: SessionService,
+    private readonly edits: AgentEditsService,
   ) {}
 
   private meta(req: MslRequest) {
@@ -87,6 +105,93 @@ export class AgentsController {
     )
       throw new NotFoundException();
     return { ok: true };
+  }
+
+  /**
+   * Purpose: what one of the user's connections may do (ADR-0035, agent extras): which projects it may use and how, its
+   * daily run limits, and what it ran in the last 24 hours.
+   */
+  @Get("connections/:id/settings")
+  @Requires("agents.connect")
+  async connectionSettings(@Param("id") id: string, @Req() req: MslRequest) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new NotFoundException();
+    const s = await this.oauth.connectionSettings(req.session!.actor.userId, id);
+    if (!s) throw new NotFoundException();
+    return s;
+  }
+
+  /**
+   * Purpose: set what one of the user's connections may do. Body `{ defaultAccess, projects: [{ projectId,
+   * access }], runsPerDay, computeMinutesPerDay }`; access is write, read or none, a limit null for none.
+   */
+  @Put("connections/:id/settings")
+  @Requires("agents.connect")
+  async setConnectionSettings(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    if (!/^[0-9a-f-]{36}$/i.test(id)) throw new NotFoundException();
+    const b = settingsBody.safeParse(body);
+    if (!b.success)
+      throw new HttpException(b.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "), 400);
+    const s = await this.oauth.setConnectionSettings(this.meta(req), id, b.data);
+    if (!s) throw new NotFoundException();
+    return s;
+  }
+
+  /** Purpose: the sessions of changes one of the user's connections made, newest first, for undo. */
+  @Get("connections/:id/changes")
+  @Requires("agents.connect")
+  async changes(@Param("id") id: string, @Req() req: MslRequest) {
+    if (!UUID.test(id)) throw new NotFoundException();
+    const sessions = await this.edits.history(req.session!.actor.userId, id);
+    if (!sessions) throw new NotFoundException();
+    return { sessions };
+  }
+
+  /**
+   * Purpose: undo every change of one session of an agent. Body `{ force? }`: with force, also parts someone
+   * saved since. Answers `{ undone, conflicts }`; with conflicts and no force nothing was undone.
+   */
+  @Post("changes/:session/undo")
+  @Requires("agents.connect")
+  @HttpCode(200)
+  async undo(@Param("session") session: string, @Body() body: unknown, @Req() req: MslRequest) {
+    if (!UUID.test(session)) throw new NotFoundException();
+    const r = await this.edits.undo(this.person(req), session, forceOf(body));
+    if (!r) throw new NotFoundException();
+    return r;
+  }
+
+  /** Purpose: the user's open proposals from agents, with what each changes. */
+  @Get("proposals")
+  @Requires("agents.connect")
+  async proposals(@Req() req: MslRequest) {
+    return { proposals: await this.edits.proposals(req.session!.actor.userId) };
+  }
+
+  /**
+   * Purpose: accept a proposal: its parts are saved as the user's change. Body `{ force? }`. Answers
+   * `{ saved, conflicts }`; with conflicts and no force nothing was saved.
+   */
+  @Post("proposals/:id/accept")
+  @Requires("agents.connect")
+  @HttpCode(200)
+  async accept(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    if (!UUID.test(id)) throw new NotFoundException();
+    const r = await this.edits.accept(this.person(req), id, forceOf(body));
+    if (!r) throw new NotFoundException();
+    return r;
+  }
+
+  /** Purpose: reject a proposal; nothing is saved. */
+  @Post("proposals/:id/reject")
+  @Requires("agents.connect")
+  @HttpCode(200)
+  async reject(@Param("id") id: string, @Req() req: MslRequest) {
+    if (!UUID.test(id) || !(await this.edits.reject(this.person(req), id))) throw new NotFoundException();
+    return { ok: true };
+  }
+
+  private person(req: MslRequest) {
+    return { ...this.meta(req), role: req.session!.actor.role };
   }
 
   /** Purpose: create a personal access token. Body `{ name, scopes, expiresInDays }`. The token is shown once. */

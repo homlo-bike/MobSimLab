@@ -5,6 +5,7 @@ import { editorsHa } from "./editors/ha";
 import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
 import { liveHa } from "./live/ha";
+import { agentExtrasHa } from "./agent-extras/ha";
 import { depotsHa } from "./depots/ha";
 import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
@@ -391,8 +392,30 @@ export const ha: Messages = {
   "prefs.checkAsFound": "Kamar yadda bincike ya samu",
   "prefs.checkOff": "A kashe",
   "prefs.checkRecommendation": "Shawara",
+  "prefs.customTitle": "Dokokinka",
+  "prefs.customIntro":
+    "Dokokin da aikin ke yi wa kansa: abin da za a auna, don wane yanayin sufuri, mafi ƙanƙanta ko mafi girma, da yadda bincike ke nuna karya ta.",
+  "prefs.customName": "Sunan doka",
+  "prefs.customMeasure": "Ma'auni",
+  "prefs.customMeasure.stop_spacing": "Nisa tsakanin tashoshi masu bin juna",
+  "prefs.customMeasure.line_length": "Tsawon layi",
+  "prefs.customMeasure.platform_length": "Tsawon dandali",
+  "prefs.customMeasure.stop_length": "Tsawon tasha",
+  "prefs.customMeasure.kerb_height": "Tsayin gefen hanya",
+  "prefs.customMode": "Yanayin sufuri",
+  "prefs.customAllModes": "Duk yanayi",
+  "prefs.customBound": "Mafi ƙanƙanta ko mafi girma",
+  "prefs.customAtLeast": "Aƙalla",
+  "prefs.customAtMost": "Aƙalla bai wuce ba",
+  "prefs.customLimit": "Iyaka",
+  "prefs.customSeverity": "Ana nuna shi a matsayin",
+  "prefs.customDelete": "Share doka",
+  "prefs.customAdd": "Ƙara doka",
   "prefs.rulesNoRailMode":
     "Aikin ba ya amfani da kowace hanyar layin dogo, don haka babu ƙimomin ƙirar layin dogo da za a saita.",
+  "prefs.spacingMin": "Mafi gajarta",
+  "prefs.spacingMax": "Mafi tsawo",
+  "prefs.spacingLibrary": "Ɗakin zato: {low}–{high} m",
   "prefs.rulesLibrary": "Ɗakin zato: {value} {unit}",
   "prefs.rulesLibraryRange": "Ɗakin zato: {value} {unit} (iyaka {low}–{high})",
   "prefs.demandTitle": "Tsarin buƙatar tafiya",
@@ -613,6 +636,7 @@ export const ha: Messages = {
   ...timetablesHa,
   ...commentsHa,
   ...liveHa,
+  ...agentExtrasHa,
   ...mslabHa,
   ...areaHa,
   ...workspaceUiHa,

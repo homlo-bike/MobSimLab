@@ -4136,6 +4136,20 @@
    }
   },
   {
+   "id": "analysis.transfer_walk_max_m",
+   "label": "Checks: longest walk between the nearest stops of two lines that cross, to change between them",
+   "group": "Analysis",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     100,
+     200,
+     400
+    ]
+   }
+  },
+  {
    "id": "analysis.station_grouping_m",
    "label": "Station grouping: stops and stations closer than this are one stop or station and share a name",
    "group": "Analysis",
@@ -5047,6 +5061,30 @@
    }
   },
   {
+   "id": "platform.min_radius_m",
+   "label": "Smallest radius of track along a platform",
+   "group": "Infrastructure standards",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     300,
+     300,
+     500
+    ],
+    "tram": [
+     100,
+     150,
+     300
+    ],
+    "light_rail": [
+     100,
+     150,
+     300
+    ]
+   }
+  },
+  {
    "id": "platform.edge_offset_m",
    "label": "Distance from track centre to the platform edge",
    "group": "Infrastructure standards",
@@ -5663,6 +5701,58 @@
    }
   },
   {
+   "id": "street.stop_berth_extra_m",
+   "label": "Stop length: kerb length each bus needs beyond its own length",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     2,
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "street.vehicle_floor_height_mm",
+   "label": "Bus floor height at the doors above the road",
+   "group": "Depots and streets",
+   "unit": "mm",
+   "kind": "number",
+   "values": {
+    "*": [
+     320,
+     340,
+     360
+    ],
+    "intercity_bus": [
+     340,
+     900,
+     1100
+    ]
+   }
+  },
+  {
+   "id": "street.stop_max_step_mm",
+   "label": "Step-free boarding: largest step between the kerb and the bus floor",
+   "group": "Depots and streets",
+   "unit": "mm",
+   "kind": "number",
+   "values": {
+    "*": [
+     150,
+     200,
+     230
+    ],
+    "brt": [
+     0,
+     40,
+     50
+    ]
+   }
+  },
+  {
    "id": "street.junction_wait_signals_s",
    "label": "Expected wait of a bus at traffic lights, per junction passed",
    "group": "Depots and streets",
@@ -5827,6 +5917,20 @@
      500,
      1000,
      2000
+    ]
+   }
+  },
+  {
+   "id": "street.stop_junction_clearance_m",
+   "label": "Street lines: warn when a stop is closer than this to the junction ahead",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     15,
+     20,
+     30
     ]
    }
   },

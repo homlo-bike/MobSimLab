@@ -9,6 +9,37 @@ export const workspaceUiHa = {
     "Babu abin da za a bincika tukuna. Zana layi, layin dogo ko tasha, binciken sa zai bayyana a nan.",
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
+  "checkRule.stop_spacing": "Tazarar tasha",
+  "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checks.customGroup": "Dokokinka",
+  "checks.customMin": "{rule}: {what} shine {value}, ƙasa da mafi ƙanƙanta na {limit}.",
+  "checks.customMax": "{rule}: {what} shine {value}, fiye da mafi girma na {limit}.",
+  "checkRule.brt_corridor": "Tsarin hanyar BRT",
+  "checks.brtSide":
+    "{line}: hanyar bas tana gefen hanya, inda motocin da ke juyawa ko ajiye mota da masu kawo kaya ke hana. BRT Standard tana ba hanyar bas a tsakiyar titi maki mafi girma.",
+  "checks.brtNoPassing":
+    "{line}: tashoshi ba su da hanyar wucewa, don haka bas a dandali yana tsayar da na baya kuma sabis na gaggawa ba za su iya wucewa ba. BRT Standard tana ba da shawarar hanyoyin wucewa a tashoshi.",
+  "checkRule.stop_length": "Tsawon tasha don wuraren lodinta",
+  "checkRule.step_free_stops": "Hawa ba tare da mataki ba a tashoshi",
+  "checks.stopShort":
+    "{line}: tasha {stop} tana da tsawon {length}, amma wuraren lodi {areas} na motoci masu tsawon {vehicle} suna buƙatar {need}. Bas-bas suna jira a layi a bayan tashar.",
+  "checks.stopStepUp":
+    "{line}: tasha {stop}: gefen hanya yana da tsayin {kerb}, benen abin hawa {floor}, matakin hawa na {step}, fiye da {limit}. Ɗaga gefen hanya don hawa ba tare da mataki ba.",
+  "checks.stopStepDown":
+    "{line}: tasha {stop}: gefen hanya yana da tsayin {kerb}, {step} sama da benen abin hawa na {floor}, fiye da {limit}. Rage gefen hanya, in ba haka ba ƙofofi ba za su buɗe a samansa ba.",
+  "checkRule.platform_width": "Faɗin dandali",
+  "checkRule.platform_alignment": "Dandali a kan lanƙwasa ko gangare",
+  "checks.platformWidthSide":
+    "{mode}: dandalin gefe faɗinsu {width}, ƙasa da mafi ƙarancin {min} ({stations}). Masu jira suna cunkushe a yankin haɗari a gefe. Faɗaɗa su a Dokokin zane.",
+  "checks.platformWidthIsland":
+    "{mode}: dandalin tsibiri faɗinsu {width}, ƙasa da mafi ƙarancin {min} ({stations}). Masu jira suna cunkushe a yankunan haɗari a gefuna. Faɗaɗa su a Dokokin zane.",
+  "checkRule.transfer_walk": "Tafiya don sauya layi",
+  "checks.transferWalk":
+    "{a} da {b} sun haɗu, amma tashoshinsu mafi kusa, {from} da {to}, suna da nisan {distance}, fiye da {limit}: masu sauya layi suna tafiya mai nisa. Sanya tashar kowane layi kusa da mahaɗar.",
+  "checks.spacingShort":
+    "{line}: tashoshin {from} da {to} suna da nisan {distance}, sun fi kusa da mafi gajeren tazara na {limit}.",
+  "checks.spacingLong":
+    "{line}: tashoshin {from} da {to} suna da nisan {distance}, sun fi nisa da mafi tsawon tazara na {limit}.",
   "checkRule.curve_radius": "Rabin diamita na lanƙwasa",
   "checkRule.gradient": "Mafi girman gangare",
   "checkRule.platform_length": "Tsawon dandamali ga jirgin ƙasa mafi tsawo",

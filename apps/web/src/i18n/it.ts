@@ -5,6 +5,7 @@ import { editorsIt } from "./editors/it";
 import { cargoBikeIt } from "./cargo-bike/it";
 import { commentsIt } from "./comments/it";
 import { liveIt } from "./live/it";
+import { agentExtrasIt } from "./agent-extras/it";
 import { depotsIt } from "./depots/it";
 import { lineDesignIt } from "./line-design/it";
 import { geodataIt } from "./geodata/it";
@@ -390,8 +391,30 @@ export const it: Messages = {
   "prefs.checkAsFound": "Come la rileva il controllo",
   "prefs.checkOff": "Disattivata",
   "prefs.checkRecommendation": "Raccomandazione",
+  "prefs.customTitle": "Regole proprie",
+  "prefs.customIntro":
+    "Regole che il progetto crea da sé: cosa misurare, per quale modo, il minimo o il massimo e come i controlli mostrano una violazione.",
+  "prefs.customName": "Nome della regola",
+  "prefs.customMeasure": "Misura",
+  "prefs.customMeasure.stop_spacing": "Distanza tra fermate consecutive",
+  "prefs.customMeasure.line_length": "Lunghezza della linea",
+  "prefs.customMeasure.platform_length": "Lunghezza del marciapiede",
+  "prefs.customMeasure.stop_length": "Lunghezza della fermata",
+  "prefs.customMeasure.kerb_height": "Altezza del cordolo",
+  "prefs.customMode": "Modo",
+  "prefs.customAllModes": "Tutti i modi",
+  "prefs.customBound": "Minimo o massimo",
+  "prefs.customAtLeast": "Almeno",
+  "prefs.customAtMost": "Al massimo",
+  "prefs.customLimit": "Limite",
+  "prefs.customSeverity": "Mostrato come",
+  "prefs.customDelete": "Elimina regola",
+  "prefs.customAdd": "Aggiungi una regola",
   "prefs.rulesNoRailMode":
     "Il progetto non usa alcun modo ferroviario, quindi non ci sono valori di progettazione ferroviaria da impostare.",
+  "prefs.spacingMin": "Minima",
+  "prefs.spacingMax": "Massima",
+  "prefs.spacingLibrary": "Libreria delle ipotesi: {low}–{high} m",
   "prefs.rulesLibrary": "Libreria delle ipotesi: {value} {unit}",
   "prefs.rulesLibraryRange": "Libreria delle ipotesi: {value} {unit} (intervallo {low}–{high})",
   "prefs.demandTitle": "Modello di domanda",
@@ -612,6 +635,7 @@ export const it: Messages = {
   ...timetablesIt,
   ...commentsIt,
   ...liveIt,
+  ...agentExtrasIt,
   ...mslabIt,
   ...areaIt,
   ...workspaceUiIt,

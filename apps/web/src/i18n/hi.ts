@@ -5,6 +5,7 @@ import { editorsHi } from "./editors/hi";
 import { cargoBikeHi } from "./cargo-bike/hi";
 import { commentsHi } from "./comments/hi";
 import { liveHi } from "./live/hi";
+import { agentExtrasHi } from "./agent-extras/hi";
 import { depotsHi } from "./depots/hi";
 import { lineDesignHi } from "./line-design/hi";
 import { geodataHi } from "./geodata/hi";
@@ -389,8 +390,30 @@ export const hi: Messages = {
   "prefs.checkAsFound": "जैसा जाँच पाती है",
   "prefs.checkOff": "बंद",
   "prefs.checkRecommendation": "सुझाव",
+  "prefs.customTitle": "अपने नियम",
+  "prefs.customIntro":
+    "परियोजना के अपने बनाए नियम: क्या मापना है, किस साधन के लिए, न्यूनतम या अधिकतम, और जाँचें उल्लंघन कैसे दिखाएँ।",
+  "prefs.customName": "नियम का नाम",
+  "prefs.customMeasure": "माप",
+  "prefs.customMeasure.stop_spacing": "लगातार स्टॉप के बीच की दूरी",
+  "prefs.customMeasure.line_length": "लाइन की लंबाई",
+  "prefs.customMeasure.platform_length": "प्लेटफ़ॉर्म की लंबाई",
+  "prefs.customMeasure.stop_length": "स्टॉप की लंबाई",
+  "prefs.customMeasure.kerb_height": "कर्ब ऊँचाई",
+  "prefs.customMode": "साधन",
+  "prefs.customAllModes": "सभी साधन",
+  "prefs.customBound": "न्यूनतम या अधिकतम",
+  "prefs.customAtLeast": "कम से कम",
+  "prefs.customAtMost": "अधिक से अधिक",
+  "prefs.customLimit": "सीमा",
+  "prefs.customSeverity": "इस रूप में दिखाएँ",
+  "prefs.customDelete": "नियम हटाएँ",
+  "prefs.customAdd": "नियम जोड़ें",
   "prefs.rulesNoRailMode":
     "परियोजना कोई रेल साधन उपयोग नहीं करती, इसलिए तय करने के लिए कोई रेल डिज़ाइन मान नहीं हैं।",
+  "prefs.spacingMin": "न्यूनतम",
+  "prefs.spacingMax": "अधिकतम",
+  "prefs.spacingLibrary": "मान्यता पुस्तकालय: {low}–{high} मी",
   "prefs.rulesLibrary": "धारणा पुस्तकालय: {value} {unit}",
   "prefs.rulesLibraryRange": "धारणा पुस्तकालय: {value} {unit} (सीमा {low}–{high})",
   "prefs.demandTitle": "मांग मॉडल",
@@ -610,6 +633,7 @@ export const hi: Messages = {
   ...timetablesHi,
   ...commentsHi,
   ...liveHi,
+  ...agentExtrasHi,
   ...mslabHi,
   ...areaHi,
   ...workspaceUiHi,
