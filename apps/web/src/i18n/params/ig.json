@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Atụmatụ ọkụ nke okporo ụzọ: ọsọ ebili mmiri akwụkwọ ndụ maka ụgbọ ala",
     "road.matrix_connector_m": "Ịme ihe ka okporo ụzọ, okporo ụzọ ndabere site na matrix: ụgbọ ala mpaghara na-amalite ma na-akwụsị n'okporo ụzọ dị n'ime anya a site n'etiti mpaghara",
     "road.reroute_period_s": "Ịme ihe ka okporo ụzọ, okporo ụzọ ndabere site na matrix: ugboro ole ụgbọ ala ọ bụla na-achọ ụzọ ka ngwa mgbe ọ na-aga",
-    "road.count_geh_ok": "Ịme ihe ka okporo ụzọ, ọgụgụ okporo ụzọ: ọgụgụ zuru mgbe GEH n'etiti ụgbọ ala a gụrụ na nke e mere ka ha kwa elekere dị n'okpuru uru a"
+    "road.count_geh_ok": "Ịme ihe ka okporo ụzọ, ọgụgụ okporo ụzọ: ọgụgụ zuru mgbe GEH n'etiti ụgbọ ala a gụrụ na nke e mere ka ha kwa elekere dị n'okpuru uru a",
+    "street.stop_junction_clearance_m": "Ụzọ okporo ámá: dọọ aka ná ntị mgbe ebe nkwụsị dị nso karịa nke a na nkwụkọ ụzọ dị n'ihu",
+    "analysis.transfer_walk_max_m": "Nlele: ije ụkwụ kachasị ogologo n'etiti ebe nkwụsị kacha nso nke ụzọ abụọ na-agafe, iji gbanwee"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

@@ -46,6 +46,10 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     if (id !== PROJECT && id !== VIEWER) throw new NotFoundException("Project not found");
   };
   const projects = {
+    access: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      if (id === VIEWER) throw new ForbiddenException("your role on this project does not allow this");
+    }),
     drawings: vi.fn(async (_a: unknown, id: string, kind: string) => {
       known(id);
       const s = store[kind];
@@ -114,6 +118,22 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         line_problems: [],
         terrain: "Terrain heights are unavailable",
         catalogue: { turnouts: [{ mode: "tram", id: "tram-r50" }], switches: [] },
+      };
+    }),
+    signalCorridors: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 2) throw new ConflictException("someone else saved this drawing");
+      return {
+        version: ask.action === "read" ? 2 : 3,
+        updatedAt: "2026-12-09T00:00:00Z",
+        corridors: [{ ask }],
+      };
+    }),
+    depotEdit: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 3) throw new ConflictException("someone else saved this drawing");
+      return {
+        version: ask.action === "read" ? 3 : 4,
+        updatedAt: "2026-12-09T00:00:00Z",
+        depots: [{ id: "dp1", name: "North", ask }],
       };
     }),
     streetLayoutRead: vi.fn(async (_a: unknown, id: string, ask: unknown) => {
@@ -666,5 +686,141 @@ describe("street layout tools", () => {
     expect(
       (await ro.call("set_junction_setup", { project_id: PROJECT, at: [7, 50], reset: true })).isError,
     ).toBe(true);
+  });
+});
+
+describe("depot tools", () => {
+  it("read depots, and make, change a lane of and remove one, with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_depots", { project_id: PROJECT, sizing: true });
+    expect(r.json).toMatchObject({ version: 3, depots: [{ ask: { action: "read", sizing: true } }] });
+    const s = await call("set_depot", {
+      project_id: PROJECT,
+      base_version: 3,
+      name: "North",
+      outline: [
+        [7, 50],
+        [7.001, 50],
+        [7.001, 50.001],
+      ],
+      gates: [{ kind: "both", at: [7.0005, 50] }],
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "depots", version: 4 });
+    const [actor, , ask] = projectRuns.depotEdit.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "set_depot" } });
+    expect(ask).toMatchObject({ action: "set", name: "North" });
+    expect(ask).not.toHaveProperty("zones");
+    const lane = await call("change_depot_lane", {
+      project_id: PROJECT,
+      base_version: 3,
+      depot: "dp1",
+      lane: "l1",
+      slots: 2,
+    });
+    expect(lane.json.depots[0].ask).toEqual({ action: "lane", depot: "dp1", lane: "l1", slots: 2 });
+    const stale = await call("remove_depot", { project_id: PROJECT, base_version: 2, depot: "dp1" });
+    expect(stale.text).toContain("nothing was saved");
+    const ro = await connect(["project:read"], { listing: true });
+    expect((await ro.client.listTools()).tools.map((t) => t.name)).not.toContain("set_depot");
+  });
+});
+
+describe("GIS tools: corridors, regions and zone values", () => {
+  it("make a signal corridor, with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    expect((await call("read_signal_corridors", { project_id: PROJECT })).json.version).toBe(2);
+    const s = await call("set_signal_corridor", {
+      project_id: PROJECT,
+      base_version: 2,
+      name: "Main",
+      junctions: [
+        [7, 50],
+        [7.002, 50],
+      ],
+      wave: "cars",
+      speed_kmh: 45,
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "signal-corridors", version: 3 });
+    const [actor, , ask] = projectRuns.signalCorridors.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "set_signal_corridor" } });
+    expect(ask).toMatchObject({ action: "set", name: "Main", speed_kmh: 45 });
+    expect(
+      (await call("remove_signal_corridor", { project_id: PROJECT, base_version: 1, corridor: "x" })).text,
+    ).toContain("nothing was saved");
+  });
+
+  it("draw a region, change its values and remove it", async () => {
+    const { call, store } = await connect(["project:write"]);
+    const ring = [
+      [7, 50],
+      [7.01, 50],
+      [7.01, 50.01],
+    ];
+    const a = await call("add_region", {
+      project_id: PROJECT,
+      base_version: null,
+      name: "Old town",
+      ring,
+      values: { landUse: "mixed", jobs: 1200 },
+    });
+    expect(a.json).toMatchObject({ saved: true, kind: "regions", version: 1, region: { name: "Old town" } });
+    const saved = store.regions!.doc as Loose;
+    expect(saved.regions[0]).toMatchObject({ source: "drawn", values: { landUse: "mixed", jobs: 1200 } });
+    expect(saved.regions[0].ring).toHaveLength(4);
+    const c = await call("change_region", {
+      project_id: PROJECT,
+      base_version: 1,
+      region: "old town",
+      values: { jobs: null, populationDensity: 8000 },
+    });
+    expect(c.json.region.values).toEqual({ landUse: "mixed", populationDensity: 8000 });
+    expect(
+      (await call("change_region", { project_id: PROJECT, base_version: 2, region: "nowhere", name: "x" }))
+        .text,
+    ).toContain("no region nowhere");
+    expect(
+      (await call("remove_region", { project_id: PROJECT, base_version: 1, region: "Old town" })).text,
+    ).toContain("nothing was saved");
+    const r = await call("remove_region", { project_id: PROJECT, base_version: 2, region: "Old town" });
+    expect(r.json.version).toBe(3);
+    expect((store.regions!.doc as Loose).regions).toEqual([]);
+  });
+
+  it("set demand zone values on automatic zones and on own zones", async () => {
+    const { call, store } = await connect(["project:write"]);
+    const s = await call("set_zone_values", {
+      project_id: PROJECT,
+      base_version: null,
+      zones: [{ zone: "h8.12.-4", values: { population: 900, cbd: true } }],
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "demand", zones_set: 1 });
+    expect((store.demand!.doc as Loose).autoValues).toEqual({ "h8.12.-4": { population: 900, cbd: true } });
+    const cleared = await call("set_zone_values", {
+      project_id: PROJECT,
+      base_version: 1,
+      zones: [{ zone: "h8.12.-4", values: { population: null, cbd: null } }],
+    });
+    expect(cleared.isError).toBe(false);
+    expect((store.demand!.doc as Loose).autoValues).toEqual({});
+    expect(
+      (
+        await call("set_zone_values", {
+          project_id: PROJECT,
+          base_version: 2,
+          zones: [{ zone: "z1", values: {} }],
+        })
+      ).text,
+    ).toContain("not an automatic zone");
+    store.demand = {
+      doc: { source: "own", zones: [{ id: "z1", name: "A", ring: [], values: { population: 5 } }] },
+      version: 2,
+    };
+    const own = await call("set_zone_values", {
+      project_id: PROJECT,
+      base_version: 2,
+      zones: [{ zone: "z1", values: { workers: 3 } }],
+    });
+    expect(own.isError).toBe(false);
+    expect((store.demand!.doc as Loose).zones[0].values).toEqual({ population: 5, workers: 3 });
   });
 });

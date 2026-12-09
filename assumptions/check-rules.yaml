@@ -36,6 +36,28 @@
   sources: [tcqsm3]
   check: unverified
 
+- id: transfer_walk
+  label: Transfer walk
+  modes:
+    [
+      bus,
+      brt,
+      trolleybus,
+      intercity_bus,
+      tram,
+      light_rail,
+      metro,
+      commuter_rail,
+      regional_rail,
+      long_distance_rail,
+      high_speed_rail,
+    ]
+  messages:
+    - web.transfer_walk
+  cite: TCQSM
+  sources: [tcqsm3]
+  check: unverified
+
 - id: curve_radius
   label: Curve radius
   modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
@@ -166,6 +188,15 @@
     - street.line.mixed_traffic_along_more
   cite: TCQSM; Global Street Design Guide
   sources: [tcqsm3, gdci-gsdg]
+  check: unverified
+
+- id: stop_near_junction
+  label: Stop just before a junction
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - street.line.stop_near_junction
+  cite: Global Street Design Guide; TCQSM
+  sources: [gdci-gsdg, tcqsm3]
   check: unverified
 
 - id: line_directness
