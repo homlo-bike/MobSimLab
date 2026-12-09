@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "видаляти можна лише власні коментарі",
   "api.comments.only_edit_own_comments": "редагувати можна лише власні коментарі",
   "api.comments.only_whole_thread_resolved": "позначити вирішеним можна лише все обговорення",
+  "api.comments.only_whole_thread_status": "статус має лише вся гілка обговорення",
   "api.comments.project_too_many_comments": "у цьому проєкті забагато коментарів",
   "api.comments.reply_first_comment_thread": "відповідайте на перший коментар обговорення",
   "api.economy.world_bank_unavailable": "Дані World Bank зараз недоступні",

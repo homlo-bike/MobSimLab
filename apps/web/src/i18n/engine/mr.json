@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "तुम्ही फक्त तुमच्या स्वतःच्या टिप्पण्या हटवू शकता",
   "api.comments.only_edit_own_comments": "तुम्ही फक्त तुमच्या स्वतःच्या टिप्पण्या संपादित करू शकता",
   "api.comments.only_whole_thread_resolved": "फक्त संपूर्ण धागा निकाली काढता येतो",
+  "api.comments.only_whole_thread_status": "स्थिती फक्त संपूर्ण चर्चा-धाग्याची असते",
   "api.comments.project_too_many_comments": "या प्रकल्पात खूप टिप्पण्या आहेत",
   "api.comments.reply_first_comment_thread": "धाग्यातील पहिल्या टिप्पणीला उत्तर द्या",
   "api.economy.world_bank_unavailable": "World Bank ची माहिती सध्या उपलब्ध नाही",

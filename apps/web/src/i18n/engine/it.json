@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "puoi eliminare solo i tuoi commenti",
   "api.comments.only_edit_own_comments": "puoi modificare solo i tuoi commenti",
   "api.comments.only_whole_thread_resolved": "si può risolvere solo un'intera discussione",
+  "api.comments.only_whole_thread_status": "solo un'intera discussione ha uno stato",
   "api.comments.project_too_many_comments": "questo progetto ha troppi commenti",
   "api.comments.reply_first_comment_thread": "rispondi al primo commento della discussione",
   "api.economy.world_bank_unavailable": "I dati della World Bank non sono disponibili al momento",

@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "আপনি শুধু নিজের মন্তব্য মুছতে পারেন",
   "api.comments.only_edit_own_comments": "আপনি শুধু নিজের মন্তব্য সম্পাদনা করতে পারেন",
   "api.comments.only_whole_thread_resolved": "শুধু পুরো থ্রেড সমাধান করা যায়",
+  "api.comments.only_whole_thread_status": "শুধু পুরো আলোচনা-সূত্রেরই অবস্থা থাকে",
   "api.comments.project_too_many_comments": "এই প্রকল্পে অনেক বেশি মন্তব্য আছে",
   "api.comments.reply_first_comment_thread": "থ্রেডের প্রথম মন্তব্যের উত্তর দিন",
   "api.economy.world_bank_unavailable": "World Bank-এর তথ্য এখন পাওয়া যাচ্ছে না",

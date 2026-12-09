@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "àwọn àròyé tìrẹ nìkan ni o lè pa rẹ́",
   "api.comments.only_edit_own_comments": "àwọn àròyé tìrẹ nìkan ni o lè ṣàtúnṣe",
   "api.comments.only_whole_thread_resolved": "gbogbo ọ̀wọ́ ìjíròrò nìkan ni a lè yanjú",
+  "api.comments.only_whole_thread_status": "gbogbo okùn ìjíròrò nìkan ló ní ipò",
   "api.comments.project_too_many_comments": "iṣẹ́ àkànṣe yìí ní àròyé jù",
   "api.comments.reply_first_comment_thread": "fèsì sí àròyé àkọ́kọ́ ti ọ̀wọ́ ìjíròrò náà",
   "api.economy.world_bank_unavailable": "Ìwífún World Bank kò sí lárọ̀ọ́wọ́tó báyìí",
