@@ -664,6 +664,7 @@ pub fn build_with_choice(
     crate::street_running::street_running(&mut design, streets);
     crate::street::level_crossings(&mut design, streets);
     crate::terrain::profiles(&mut design, terrain);
+    join_levels(&mut design);
     crate::signal::check(&mut design);
     // Signals follow the design: generated on every build, with the planner's changes on top.
     let t = crate::topology::topology(&design);
@@ -985,6 +986,11 @@ pub fn ends_met(dz: &Design) -> std::collections::BTreeSet<(u32, u8)> {
 /// Purpose: the track with a higher id than `id` whose free end meets the free end of `id` at `at`
 /// (see `ends_met`), so a meeting is judged once.
 fn met_by(dz: &Design, id: u32, at: P2) -> Option<u32> {
+    met_end(dz, id, at).map(|(u, _)| u)
+}
+
+/// Purpose: as [`met_by`], with the end of that track: `(track id, 0 start / 1 end)`.
+fn met_end(dz: &Design, id: u32, at: P2) -> Option<(u32, u8)> {
     dz.network.tracks.iter().find_map(|u| {
         if u.id <= id {
             return None;
@@ -996,11 +1002,126 @@ fn met_by(dz: &Design, id: u32, at: P2) -> Option<u32> {
                     if dz.ends_met.contains(&(u.id, e))
                         && P2::new(*x, *y).dist(at) <= ENDS_MEET_M =>
                 {
-                    Some(u.id)
+                    Some((u.id, e))
                 }
                 _ => None,
             })
     })
+}
+
+/// Rail tops fixed by imported design profiles may differ by this much where two tracks join, m:
+/// rounding of the given heights. A larger step cannot be run over.
+pub const JOIN_HEIGHT_TOLERANCE_M: f64 = 0.1;
+
+/// Purpose: the level at the start (`end` 0) or end (1) of a track; on a ramp running into that
+/// end, the level the ramp reaches there.
+fn end_level(g: &crate::alignment::TrackGeo, end: u8) -> crate::model::Level {
+    let z = g.zone_at(if end == 0 { 0.0 } else { g.length });
+    match (z.level, z.ramp) {
+        (Some(l), _) => l,
+        (None, Some(r)) if end == 0 => g.ramps[r].from,
+        (None, Some(r)) => g.ramps[r].to,
+        _ => crate::model::Level::Street,
+    }
+}
+
+/// Purpose: check that tracks are at one height where they join: free ends that meet (see
+/// `ends_met`) and tracks that start or end at a switch. Different levels at the join (a bridge
+/// meeting street-level track, a tunnel end meeting a surface end) are an error with the height
+/// difference; on one level, rail tops fixed by an imported design profile that differ by more than
+/// [`JOIN_HEIGHT_TOLERANCE_M`] are too. Run after the profiles. Side effects: appends to `dz.issues`.
+fn join_levels(dz: &mut Design) {
+    use crate::geom::nearest;
+    let mut iss: Vec<Issue> = Vec::new();
+    let rail = |id: u32, s: f64| dz.heights.tracks.get(&id).map(|p| p.rail_at(s));
+    let designed = |id: u32| dz.doc_track(id).is_some_and(|t| t.design_profile.is_some());
+    for t in &dz.network.tracks {
+        let Some(g) = dz.track(t.id) else {
+            continue;
+        };
+        for (e, a) in [(0u8, Some(&t.start)), (1u8, t.end.as_ref())] {
+            let Some(a) = a else { continue };
+            let s = if e == 0 { 0.0 } else { g.length };
+            let Some(at) = (if e == 0 {
+                g.centre.first()
+            } else {
+                g.centre.last()
+            })
+            .map(|q| q.p) else {
+                continue;
+            };
+            // The other side of the join: its track, chainage and level.
+            let (other, os, ol, switch) = match a {
+                Anchor::Free { .. } if dz.ends_met.contains(&(t.id, e)) => {
+                    let Some((u, f)) = met_end(dz, t.id, at) else {
+                        continue;
+                    };
+                    let Some(ug) = dz.track(u) else { continue };
+                    (
+                        u,
+                        if f == 0 { 0.0 } else { ug.length },
+                        end_level(ug, f),
+                        false,
+                    )
+                }
+                Anchor::Switch { switch, .. } => {
+                    let Some(sw) = dz.switch(*switch) else {
+                        continue;
+                    };
+                    let Some(pg) = dz.track(sw.track) else {
+                        continue;
+                    };
+                    let Some(n) = nearest(&pg.centre, at) else {
+                        continue;
+                    };
+                    // On a ramp: the switch's own finding says so.
+                    let Some(l) = pg.level_at(n.s) else { continue };
+                    (sw.track, n.s, l, true)
+                }
+                _ => continue,
+            };
+            let here = end_level(g, e);
+            if here != ol {
+                let dh = here.height_m(dz.track_params(t.id)) - ol.height_m(dz.track_params(other));
+                let key = if switch {
+                    "rail.track.join_level_differs_switch"
+                } else {
+                    "rail.track.join_level_differs_track"
+                };
+                iss.push(Issue::error(
+                    crate::issue::Msg::new(key)
+                        .arg("level", here.label_msg())
+                        .arg("other_level", ol.label_msg())
+                        .arg("height", format!("{:.1} m", dh.abs())),
+                    Some(at),
+                    t.id,
+                ));
+                continue;
+            }
+            if !(designed(t.id) || designed(other)) {
+                continue;
+            }
+            let (Some(za), Some(zb)) = (rail(t.id, s), rail(other, os)) else {
+                continue;
+            };
+            if (za - zb).abs() > JOIN_HEIGHT_TOLERANCE_M {
+                let key = if switch {
+                    "rail.track.join_height_differs_switch"
+                } else {
+                    "rail.track.join_height_differs_track"
+                };
+                iss.push(Issue::error(
+                    crate::issue::Msg::new(key)
+                        .arg("height", format!("{:.2} m", (za - zb).abs()))
+                        .arg("here", format!("{za:.2} m"))
+                        .arg("there", format!("{zb:.2} m")),
+                    Some(at),
+                    t.id,
+                ));
+            }
+        }
+    }
+    dz.issues.extend(iss);
 }
 
 fn validate(dz: &mut Design, draft: Option<u32>) {
@@ -1989,6 +2110,100 @@ mod tests {
             )]
         );
         assert_eq!(systems(RailMode::RegionalRail), vec![]);
+    }
+
+    fn join_errors(dz: &Design) -> Vec<(String, String)> {
+        dz.issues
+            .iter()
+            .filter(|i| i.msg.key.starts_with("rail.track.join_") && i.msg.key.contains("differs"))
+            .inspect(|i| assert_eq!(i.severity, Severity::Error))
+            .map(|i| (i.msg.key.clone(), i.text.clone()))
+            .collect()
+    }
+
+    fn flat_profile(length_m: f64, z_m: f64) -> crate::model::DesignProfile {
+        crate::model::DesignProfile {
+            length_m,
+            pvis: vec![crate::model::DesignPvi {
+                s_m: 0.0,
+                z_m,
+                curve_m: 0.0,
+            }],
+        }
+    }
+
+    #[test]
+    fn tracks_meeting_end_to_end_on_different_levels_are_an_error() {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (400.0, 0.0), (900.0, 0.0), None));
+        assert_eq!(join_errors(&build(&net, None)), vec![]);
+        // A bridge meeting street-level track: one error, with the height difference.
+        let mut bridge = net.clone();
+        bridge.tracks[1].level = Level::Elevated;
+        let dz = build(&bridge, None);
+        let errs = join_errors(&dz);
+        assert_eq!(errs.len(), 1, "{errs:?}");
+        assert_eq!(errs[0].0, "rail.track.join_level_differs_track");
+        let h = Level::Elevated.height_m(dz.track_params(2));
+        assert!(errs[0].1.contains(&format!("{h:.1} m apart")), "{errs:?}");
+        // A tunnel end meeting a surface end.
+        let mut tunnel = net.clone();
+        tunnel.tracks[0].level = Level::Underground;
+        let errs = join_errors(&build(&tunnel, None));
+        assert_eq!(errs.len(), 1, "{errs:?}");
+        assert!(errs[0].1.contains("Underground") || errs[0].1.contains("underground"));
+        // A track that ramps down to the other's level before the join is fine.
+        let mut ramped = bridge.clone();
+        ramped.tracks[1].start = Anchor::Free {
+            x: 400.0,
+            y: 0.0,
+            level: Some(Level::Street),
+        };
+        assert_eq!(join_errors(&build(&ramped, None)), vec![]);
+    }
+
+    #[test]
+    fn design_heights_that_differ_at_a_join_are_an_error() {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (400.0, 0.0), (900.0, 0.0), None));
+        net.tracks[0].design_profile = Some(flat_profile(400.0, 100.0));
+        net.tracks[1].design_profile = Some(flat_profile(500.0, 100.05));
+        assert_eq!(join_errors(&build(&net, None)), vec![]);
+        net.tracks[1].design_profile = Some(flat_profile(500.0, 101.5));
+        let errs = join_errors(&build(&net, None));
+        assert_eq!(errs.len(), 1, "{errs:?}");
+        assert_eq!(errs[0].0, "rail.track.join_height_differs_track");
+        assert!(errs[0].1.contains("1.50 m"), "{errs:?}");
+
+        // A track off a switch whose design height is not the main track's there.
+        let mut sw = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        sw.tracks.push(straight(1, (0.0, 0.0), (3000.0, 0.0), None));
+        sw.switches.push(crate::model::Switch {
+            id: 2,
+            kind: SwitchKind::Turnout,
+            track: 1,
+            s: 1000.0,
+            element: "db-ew-500-1-12".into(),
+            side: -1,
+            direction: 1,
+            flip: false,
+        });
+        let mut b = straight(3, (0.0, 0.0), (2000.0, -60.0), None);
+        b.start = Anchor::Switch { switch: 2, leg: 0 };
+        sw.tracks.push(b);
+        sw.tracks[0].design_profile = Some(flat_profile(3000.0, 200.0));
+        let dz = build(&sw, None);
+        let errs = join_errors(&dz);
+        assert!(errs.is_empty(), "{errs:?}");
+        sw.tracks[1].design_profile = Some(flat_profile(1000.0, 203.0));
+        let errs = join_errors(&build(&sw, None));
+        assert_eq!(errs.len(), 1, "{errs:?}");
+        assert_eq!(errs[0].0, "rail.track.join_height_differs_switch");
+        assert!(errs[0].1.contains("3.00 m"), "{errs:?}");
     }
 
     #[test]
