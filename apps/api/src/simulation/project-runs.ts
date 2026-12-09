@@ -28,7 +28,7 @@ import { ProjectResultsService } from "../projects/results";
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
  * (MCP `start_road_run`, `start_calendar_run`, `start_demand_run` and the Tables tab tools): the code is the web app's own (apps/web/src/server/projectRuns.ts),
- * bundled for Node with the depot layout, rail design, journey planner and energy engines into `<wasm dir>/project-runs` by
+ * bundled for Node with the depot layout, rail design, journey planner, energy and GTFS engines into `<wasm dir>/project-runs` by
  * `vite build -c vite.runs.config.ts`. Each build runs in a worker thread
  * of its own, so the seconds a large network takes do not hold other requests. The data the page asks the API
  * for over HTTP (country figures, population, the buildings and places of a tile, terrain heights) the thread asks
@@ -41,6 +41,7 @@ const DEPOT = "depot_layout_wasm_bg.wasm";
 const RAIL = "rail_design_wasm_bg.wasm";
 const PLANNER = "journey_planner_wasm_bg.wasm";
 const ENERGY = "energy_wasm_bg.wasm";
+const GTFS = "gtfs_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -118,6 +119,7 @@ const api = {
       readFileSync(workerData.rail),
       readFileSync(workerData.planner),
       readFileSync(workerData.energy),
+      readFileSync(workerData.gtfs),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -134,7 +136,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY].every((f) => existsSync(join(projectRunsDir(), f)));
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS].every((f) => existsSync(join(projectRunsDir(), f)));
 }
 
 /**
@@ -157,6 +159,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       rail: join(dir, RAIL),
       planner: join(dir, PLANNER),
       energy: join(dir, ENERGY),
+      gtfs: join(dir, GTFS),
       fn,
       args,
     },
@@ -310,6 +313,19 @@ export interface AppraisalTablesBuilt {
 
 /** Drawing kinds the network's GIS export and the railway's alignments read. */
 const EXPORT_DOCS = ["railway", "street-lines", "rail-timetable", "depots", "preferences", "fleet"] as const;
+
+/** Drawing kinds the timetable downloads read. */
+const TIMETABLE_DOCS = [...EXPORT_DOCS, "plugin-lines"] as const;
+
+/** Drawing kinds the demand zones read. */
+const ZONE_DOCS = [
+  "street-lines",
+  "rail-timetable",
+  "plugin-lines",
+  "preferences",
+  "fleet",
+  "demand",
+] as const;
 
 /** A file the page would download, made on the server (apps/web/src/server/projectRuns.ts `ExportedFile`). */
 export interface ExportedFile {
@@ -670,17 +686,19 @@ export class ProjectRunsService {
     actor: ProjectActor,
     projectId: string,
     fn: string,
-    format: string,
+    args: unknown[],
     what: string,
+    kinds: readonly string[] = EXPORT_DOCS,
+    named = true,
   ): Promise<ExportedFile | null> {
     const project = await this.projects.get(actor, projectId);
     const all = await this.projects.drawings(actor, projectId);
-    const docs = Object.fromEntries(EXPORT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const docs = Object.fromEntries(kinds.map((k) => [k, all[k as keyof typeof all]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     try {
       const f = await buildInThread<ExportedFile | null>(
         fn,
-        [docs, plugins, project.name, format],
+        [docs, plugins, ...(named ? [project.name] : []), ...args],
         this.data(projectId),
       );
       // Bytes come back from the thread as a Uint8Array of its own.
@@ -705,7 +723,7 @@ export class ProjectRunsService {
     projectId: string,
     format: "gpkg" | "shp" | "geojson" | "kml",
   ): Promise<ExportedFile | null> {
-    return this.exportOf(actor, projectId, "gisExport", format, "the network's GIS export");
+    return this.exportOf(actor, projectId, "gisExport", [format], "the network's GIS export");
   }
 
   /**
@@ -720,7 +738,39 @@ export class ProjectRunsService {
     projectId: string,
     format: "landxml" | "ifc",
   ): Promise<ExportedFile | null> {
-    return this.exportOf(actor, projectId, "alignmentExport", format, "the railway's alignments");
+    return this.exportOf(actor, projectId, "alignmentExport", [format], "the railway's alignments");
+  }
+
+  /**
+   * Purpose: the Tables tab's timetable downloads as the page makes them: every stop time as CSV, or the project's
+   * GTFS feed of all day types for a year from today with the calendar's holidays and weekend.
+   * Inputs: the caller (must be able to read the project), the project, the format and the feed's agency and time
+   * zone. Output: the file, or null when no line runs.
+   * Throws: the projects service's refusal; 400 when the export failed; 503 when the bundle is missing.
+   */
+  async timetableExport(
+    actor: ProjectActor,
+    projectId: string,
+    format: "csv" | "gtfs",
+    feed: { agencyUrl: string; timezone: string },
+  ): Promise<ExportedFile | null> {
+    return this.exportOf(
+      actor,
+      projectId,
+      "timetableExport",
+      [format, feed],
+      "the timetables",
+      TIMETABLE_DOCS,
+    );
+  }
+
+  /**
+   * Purpose: the Demand section's zones as the page downloads them (GeoJSON).
+   * Inputs: the caller (must be able to read the project) and the project. Output: the file, or null without zones.
+   * Throws: the projects service's refusal; 400 when the export failed; 503 when the bundle is missing.
+   */
+  async demandZonesExport(actor: ProjectActor, projectId: string): Promise<ExportedFile | null> {
+    return this.exportOf(actor, projectId, "demandZonesExport", [], "the demand zones", ZONE_DOCS, false);
   }
 
   /**
