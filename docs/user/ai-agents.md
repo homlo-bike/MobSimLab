@@ -97,6 +97,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `import_project_file` | Opens a .mslab file as a new project, as Open file does, and lists what could not be taken | project:write |
 | `get_project_area` | The project area's polygons, what they hold against the limit and when its map data was downloaded | project:read |
 | `set_project_area`, `refresh_map_data` | Sets the project area's polygons and queues its map data imports, or downloads the map data again, as the area window does | project:write |
+| `read_live_project` | Who has a project open now: each window's tab, tool and selection, and the checks and console lines it shows | project:read |
 | `list_comments`, `list_new_comments` | A project's comments, or the new comments on your projects (the bell), with `mark_comments_read` to mark them read | project:read |
 | `add_comment`, `edit_comment`, `resolve_comment` | Starts a comment thread on a station, track, switch, signal, line or depot, replies to one, changes a comment the agent wrote, or resolves or reopens a thread, as the Comments panel does | project:write |
 | `view_map` | A picture of a part of a project's map for the agent to look at: the network, the streets (bridges, tunnels, tram rails), an agent scenario and points it marks, on a plain map or over aerial imagery, with a coordinate grid and a scale bar | project:read |
@@ -196,6 +197,14 @@ With **project:write** an agent sets the project's own assumption values, each w
 ### Design rules
 
 `check_design_rules` gives an agent the same findings as the Checks panel: the street line tool's checks of every saved street line (and, when asked, its swept paths at turns and stops), the railway tool's checks of the railway, and the depot tool's checks. Each finding names the design rule it belongs to, such as curve radius, platform length or dedicated lanes, with the guideline it cites. It is shown as your project's rule settings say: a rule turned off is left out, and a rule set to error, warning or recommendation shows that way. With **project:write** an agent can change those settings with `set_project_values`, as **Project preferences → Design rules** does.
+
+### Agents in a shared project
+
+An agent working in a project shows up like a person in the top bar's list of who else is in the project, as "Claude, agent for Ana" (the agent's name and the person it works for), with the tab it is working in and the last tool it called. It stays in the list for three minutes after its last call. When it saves a change, everyone with the project open gets the new version at once, and the note about the change names the agent and the person.
+
+Choose a person or an agent in the list to go to where they are working: the page opens their tab and tool and the map zooms to what they have selected. For an agent, that is the places its last call named (the stops of a line, a point, an area), which the map also marks in the agent's colour.
+
+The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them). It reads the message console's lines since the project was opened only of the person it works for: another person's console can hold what only they may see. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
 
 ### Looking at the map
 
