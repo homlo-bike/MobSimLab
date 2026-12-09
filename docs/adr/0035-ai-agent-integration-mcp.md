@@ -282,6 +282,8 @@ Tool set 0.47.0 adds the Story and Schematic tabs. `story.tools.ts` (`read_story
 
 Tool set 0.48.0 brings the stop spacing rule (#535) to agents. `check_design_rules` lists it (part `stop_spacing`, with the Checks panel's `spacingFindings`). A scenario linked to a project uses the project's own stop spacing range (`check.stop_spacing_min_m.<mode>`, `check.stop_spacing_max_m.<mode>`) in its analyses, and its rule settings (`useChecks`). `suggest_stop_locations` scores each suggestion against the rule (`stopRules`): the gaps along the route to the line's stops either side, against the range, shown as the rule setting wants it.
 
+Tool set 0.49.0 adds the Tables tab's own settings (`tables.tools.ts`): `read_table_settings` and `set_table_settings` through the bundle's `tableSettings` (`apps/web/src/server/tableSettings.ts`). It checks fare keys against the fare tables' parameters, formulas with the benefit editor's `formulaProblem`, and own criteria against the built-in ones. The API saves the one table's kind (`costs`, `fares`, `benefits` or `appraisal`) from the version read.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

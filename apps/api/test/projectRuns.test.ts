@@ -1860,3 +1860,50 @@ describe.skipIf(!projectRunsBuilt())("the schematic an agent reads and changes",
     ).rejects.toThrow(/no station Nowhere/);
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the Tables settings an agent changes", () => {
+  const none = async (name: string) => {
+    throw new Error(`unexpected data call ${name}`);
+  };
+  const empty = { costs: null, fares: null, benefits: null, appraisal: null };
+  type Read = {
+    kind: string | null;
+    doc: Record<string, unknown> | null;
+    fares: { fare_values: { key: string }[]; values: Record<string, number> };
+    benefits: { formulas: { id: string; default: string; own: string | null }[] };
+    appraisal: { criteria: { id: string; name: string; scores: Record<string, number> }[] };
+  };
+  const step = (docs: Record<string, unknown>, ask: Record<string, unknown>) =>
+    buildInThread<Read>("tableSettings", [docs, ask], none);
+
+  it("reads the settings, and sets fares, a formula and an own criterion", async () => {
+    const read = await step(empty, { action: "read" });
+    expect(read.doc).toBeNull();
+    const key = read.fares.fare_values[0]!.key;
+    const fares = await step(empty, {
+      action: "set",
+      table: "fares",
+      structure: "zonal",
+      values: { [key]: 2.5 },
+    });
+    expect(fares).toMatchObject({ kind: "fares", doc: { structure: "zonal", values: { [key]: 2.5 } } });
+    const f = read.benefits.formulas[0]!;
+    const own = `(${f.default}) * 1.1`;
+    const ben = await step(empty, { action: "set", table: "benefits", formulas: { [f.id]: own } });
+    expect(ben.benefits.formulas[0]!.own).toBe(own);
+    await expect(
+      step(empty, { action: "set", table: "benefits", formulas: { [f.id]: "no_such_var * 2" } }),
+    ).rejects.toThrow(new RegExp(f.id));
+    const app = await step(empty, {
+      action: "set",
+      table: "appraisal",
+      criteria: [{ name: "Heritage impact", weight: 2, higher: false, scores: { "Tram 1": 3 } }],
+    });
+    expect(app.appraisal.criteria).toEqual([
+      expect.objectContaining({ name: "Heritage impact", scores: { "Tram 1": 3 } }),
+    ]);
+    await expect(step(empty, { action: "set", table: "fares", values: { "no.such": 1 } })).rejects.toThrow(
+      /no fare value no.such/,
+    );
+  });
+});
