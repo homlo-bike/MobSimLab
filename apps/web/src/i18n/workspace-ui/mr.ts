@@ -11,6 +11,12 @@ export const workspaceUiMr = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
+  "checkRule.platform_width": "फलाटाची रुंदी",
+  "checkRule.platform_alignment": "वळणावर किंवा उतारावर फलाट",
+  "checks.platformWidthSide":
+    "{mode}: बाजूचे फलाट {width} रुंद आहेत, किमान {min} पेक्षा अरुंद ({stations}). वाट पाहणारे कडेच्या धोकादायक भागात गर्दी करतात. रचना नियमांत त्यांना रुंद करा.",
+  "checks.platformWidthIsland":
+    "{mode}: बेट फलाट {width} रुंद आहेत, किमान {min} पेक्षा अरुंद ({stations}). वाट पाहणारे कडांच्या धोकादायक भागात गर्दी करतात. रचना नियमांत त्यांना रुंद करा.",
   "checkRule.transfer_walk": "बदलासाठी चालणे",
   "checks.transferWalk":
     "{a} आणि {b} एकमेकांना छेदतात, पण त्यांचे सर्वात जवळचे थांबे, {from} आणि {to}, {distance} अंतरावर आहेत, {limit} पेक्षा जास्त: मार्ग बदलणाऱ्यांना खूप चालावे लागते. छेदनबिंदूजवळ प्रत्येक मार्गाचा एक थांबा ठेवा.",

@@ -11,6 +11,12 @@ export const workspaceUiFr = {
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checkRule.platform_width": "Largeur de quai",
+  "checkRule.platform_alignment": "Quais en courbe ou en pente",
+  "checks.platformWidthSide":
+    "{mode} : les quais latéraux font {width} de large, moins que le minimum de {min} ({stations}). Les voyageurs en attente se pressent dans la zone dangereuse du bord. Élargissez-les dans Règles de conception.",
+  "checks.platformWidthIsland":
+    "{mode} : les quais centraux font {width} de large, moins que le minimum de {min} ({stations}). Les voyageurs en attente se pressent dans les zones dangereuses des bords. Élargissez-les dans Règles de conception.",
   "checkRule.transfer_walk": "Marche de correspondance",
   "checks.transferWalk":
     "{a} et {b} se croisent, mais leurs arrêts les plus proches, {from} et {to}, sont à {distance}, plus de {limit} : la correspondance oblige à marcher loin. Placez un arrêt de chaque ligne près du croisement.",

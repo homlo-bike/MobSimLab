@@ -11,6 +11,12 @@ export const workspaceUiKo = {
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checkRule.platform_width": "승강장 폭",
+  "checkRule.platform_alignment": "곡선이나 경사 위 승강장",
+  "checks.platformWidthSide":
+    "{mode}: 상대식 승강장 폭 {width}이 최소 {min}보다 좁습니다({stations}). 기다리는 사람들이 가장자리 위험 구역에 몰립니다. 설계 규칙에서 넓히세요.",
+  "checks.platformWidthIsland":
+    "{mode}: 섬식 승강장 폭 {width}이 최소 {min}보다 좁습니다({stations}). 기다리는 사람들이 양쪽 가장자리 위험 구역에 몰립니다. 설계 규칙에서 넓히세요.",
   "checkRule.transfer_walk": "환승 보행 거리",
   "checks.transferWalk":
     "{a}와 {b}는 교차하지만 가장 가까운 정류장 {from}와 {to}가 {distance} 떨어져 있어 {limit}보다 멉니다. 환승하는 승객이 멀리 걸어야 합니다. 교차 지점 근처에 두 노선의 정류장을 두세요.",

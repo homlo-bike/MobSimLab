@@ -11,6 +11,12 @@ export const workspaceUiTr = {
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checkRule.platform_width": "Peron genişliği",
+  "checkRule.platform_alignment": "Kurpta veya eğimde peronlar",
+  "checks.platformWidthSide":
+    "{mode}: yan peronlar {width} genişliğinde, en az {min} değerinden dar ({stations}). Bekleyenler kenardaki tehlike alanına sıkışır. Tasarım kurallarında genişletin.",
+  "checks.platformWidthIsland":
+    "{mode}: ada peronlar {width} genişliğinde, en az {min} değerinden dar ({stations}). Bekleyenler kenarlardaki tehlike alanlarına sıkışır. Tasarım kurallarında genişletin.",
   "checkRule.transfer_walk": "Aktarma yürüyüşü",
   "checks.transferWalk":
     "{a} ile {b} kesişiyor, ancak en yakın durakları {from} ile {to} arasında {distance} var, {limit} değerinden fazla: hat değiştirenler uzun yürür. Kesişmenin yakınına her hattın bir durağını koyun.",

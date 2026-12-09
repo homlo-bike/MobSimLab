@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} ist für Gleise gebaut, die sich mit {ratio} ({angle}) kreuzen. Diese Gleise kreuzen sich mit {actual_ratio} ({actual_angle}): Ändern Sie den Winkel zwischen ihnen.",
   "rail.station.double_track_narrows": "Durch {station} wirkt das zweigleisige Gleis wie ein eingleisiges: Die Gleise auf der einen Seite schließen an die Bahnhofsgleise {a} an, die auf der anderen Seite an {b}, also führt nur Bahnhofsgleis {through} durch, und Züge beider Richtungen teilen es sich. Schließen Sie beide Seiten an dieselben zwei Bahnhofsgleise an.",
   "rail.station.platform_short": "{station}: Bahnsteig {platform} ist zu kurz für einen Zug ({train}) plus {tolerance} Haltetoleranz.",
+  "rail.station.platform_curved": "{station}: Das Gleis am Bahnsteig liegt in einem Bogen mit Radius {radius}, unter {min}: Der Spalt zwischen Zugtüren und Bahnsteigkante ist zu breit für sicheres, stufenloses Einsteigen. Legen Sie den Bahnsteig an ein geraderes Gleis.",
   "rail.station.terminus_no_crossover_ahead": "{station}: Das vordere Ende ist ein Endpunkt ohne Gleiswechsel in der Zufahrt: Züge können nicht das Gleis wechseln, um zu wenden.",
   "rail.station.terminus_no_crossover_rear": "{station}: Das hintere Ende ist ein Endpunkt ohne Gleiswechsel in der Zufahrt: Züge können nicht das Gleis wechseln, um zu wenden.",
   "rail.station.track_unreached": "An Bahnhofsgleis {track} in {station} schließt an keinem Ende ein Gleis an, daher erreicht kein Zug seinen Bahnsteig. Schließen Sie es an die Strecke an oder lassen Sie es im Bahnhof weg.",

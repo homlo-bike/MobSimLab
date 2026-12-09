@@ -10,6 +10,12 @@ export const workspaceUiUr = {
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checkRule.platform_width": "پلیٹ فارم کی چوڑائی",
+  "checkRule.platform_alignment": "موڑ یا ڈھلوان پر پلیٹ فارم",
+  "checks.platformWidthSide":
+    "{mode}: سائیڈ پلیٹ فارم {width} چوڑے ہیں، کم از کم {min} سے تنگ ({stations})۔ انتظار کرنے والے کنارے کے خطرے والے حصے میں جمع ہوتے ہیں۔ انہیں ڈیزائن کے اصولوں میں چوڑا کریں۔",
+  "checks.platformWidthIsland":
+    "{mode}: آئی لینڈ پلیٹ فارم {width} چوڑے ہیں، کم از کم {min} سے تنگ ({stations})۔ انتظار کرنے والے کناروں کے خطرے والے حصوں میں جمع ہوتے ہیں۔ انہیں ڈیزائن کے اصولوں میں چوڑا کریں۔",
   "checkRule.transfer_walk": "تبدیلی کے لیے پیدل فاصلہ",
   "checks.transferWalk":
     "{a} اور {b} ایک دوسرے کو کاٹتی ہیں، مگر ان کے قریب ترین اسٹاپ، {from} اور {to}، {distance} دور ہیں، {limit} سے زیادہ: لائن بدلنے والے دور تک پیدل چلتے ہیں۔ دونوں لائنوں کا ایک ایک اسٹاپ کراسنگ کے قریب رکھیں۔",

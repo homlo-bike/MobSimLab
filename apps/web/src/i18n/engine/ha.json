@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "An gina {slip} ne ga dogayen da ke haɗuwa a {ratio} ({angle}). Waɗannan dogaye suna haɗuwa a {actual_ratio} ({actual_angle}): canza kusurwar da ke tsakaninsu.",
   "rail.station.double_track_narrows": "A {station} hanya biyu tana aiki kamar hanya ɗaya: hanyoyin gefe ɗaya suna haɗuwa da hanyoyin tasha {a}, na ɗaya gefen kuma da {b}, don haka hanyar tasha {through} kaɗai ke wucewa kuma jiragen ɓangarorin biyu suna raba ta. Haɗa ɓangarorin biyu da hanyoyin tasha biyu iri ɗaya.",
   "rail.station.platform_short": "{station}: dandamali {platform} ya yi gajere ga jirgin ƙasa {train} tare da jurewar tsayawa ta {tolerance}.",
+  "rail.station.platform_curved": "{station}: layin dogo da ke gefen dandali yana lanƙwasa da radius {radius}, ƙasa da {min}: tazarar da ke tsakanin ƙofofin jirgi da gefen dandali ta yi faɗi sosai don hawa lafiya ba tare da mataki ba. Sanya dandalin a kan layi mafi miƙewa.",
   "rail.station.terminus_no_crossover_ahead": "Ƙarshen gaba na {station} tashar ƙarshe ce ba tare da makunnin ketarewa a kusanci ba: jiragen ƙasa ba za su iya canza dogo don juyawa ba.",
   "rail.station.terminus_no_crossover_rear": "Ƙarshen baya na {station} tashar ƙarshe ce ba tare da makunnin ketarewa a kusanci ba: jiragen ƙasa ba za su iya canza dogo don juyawa ba.",
   "rail.station.track_unreached": "Babu hanyar da ke haɗuwa da hanyar tasha {track} a {station} a kowane ƙarshe, don haka babu jirgin da ke isa dandalinta. Haɗa ta da layi ko cire ta daga tashar.",

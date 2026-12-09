@@ -11,6 +11,12 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checkRule.platform_width": "Bahnsteigbreite",
+  "checkRule.platform_alignment": "Bahnsteige in Bögen oder Neigungen",
+  "checks.platformWidthSide":
+    "{mode}: Seitenbahnsteige sind {width} breit, schmaler als das Minimum von {min} ({stations}). Wartende drängen sich im Gefahrenbereich an der Kante. Verbreitern Sie sie in den Entwurfsregeln.",
+  "checks.platformWidthIsland":
+    "{mode}: Mittelbahnsteige sind {width} breit, schmaler als das Minimum von {min} ({stations}). Wartende drängen sich in den Gefahrenbereichen an den Kanten. Verbreitern Sie sie in den Entwurfsregeln.",
   "checkRule.transfer_walk": "Umsteigeweg",
   "checks.transferWalk":
     "{a} und {b} kreuzen sich, aber ihre nächsten Haltestellen, {from} und {to}, liegen {distance} auseinander, weiter als {limit}: Umsteigende laufen weit. Legen Sie eine Haltestelle jeder Linie nahe der Kreuzung an.",

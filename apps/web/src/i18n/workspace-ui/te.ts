@@ -11,6 +11,12 @@ export const workspaceUiTe = {
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
+  "checkRule.platform_width": "ప్లాట్‌ఫామ్ వెడల్పు",
+  "checkRule.platform_alignment": "వంపు లేదా వాలుపై ప్లాట్‌ఫామ్‌లు",
+  "checks.platformWidthSide":
+    "{mode}: పక్క ప్లాట్‌ఫామ్‌ల వెడల్పు {width}, కనీసం {min} కంటే తక్కువ ({stations}). వేచి ఉన్నవారు అంచు వద్ద ప్రమాద ప్రాంతంలో గుమికూడతారు. డిజైన్ నియమాల్లో వెడల్పు పెంచండి.",
+  "checks.platformWidthIsland":
+    "{mode}: ఐలాండ్ ప్లాట్‌ఫామ్‌ల వెడల్పు {width}, కనీసం {min} కంటే తక్కువ ({stations}). వేచి ఉన్నవారు అంచుల వద్ద ప్రమాద ప్రాంతాల్లో గుమికూడతారు. డిజైన్ నియమాల్లో వెడల్పు పెంచండి.",
   "checkRule.transfer_walk": "మార్పు కోసం నడక",
   "checks.transferWalk":
     "{a} మరియు {b} ఒకదానినొకటి దాటుతాయి, కానీ వాటి దగ్గరి స్టాప్‌లు {from} మరియు {to} {distance} దూరంలో ఉన్నాయి, {limit} కంటే ఎక్కువ: లైన్ మారేవారు చాలా నడవాలి. దాటే చోట దగ్గర ప్రతి లైన్‌కు ఒక స్టాప్ పెట్టండి.",

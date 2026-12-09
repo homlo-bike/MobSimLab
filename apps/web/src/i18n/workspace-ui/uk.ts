@@ -11,6 +11,12 @@ export const workspaceUiUk = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
+  "checkRule.platform_width": "Ширина платформи",
+  "checkRule.platform_alignment": "Платформи на кривих і схилах",
+  "checks.platformWidthSide":
+    "{mode}: бічні платформи завширшки {width}, вужчі за мінімум {min} ({stations}). Ті, хто чекає, тиснуться в небезпечній зоні біля краю. Розширте їх у правилах проєктування.",
+  "checks.platformWidthIsland":
+    "{mode}: острівні платформи завширшки {width}, вужчі за мінімум {min} ({stations}). Ті, хто чекає, тиснуться в небезпечних зонах біля країв. Розширте їх у правилах проєктування.",
   "checkRule.transfer_walk": "Піша пересадка",
   "checks.transferWalk":
     "{a} і {b} перетинаються, але їхні найближчі зупинки, {from} і {to}, за {distance} одна від одної, далі за {limit}: тим, хто пересідає, далеко йти. Поставте зупинку кожної лінії біля перетину.",

@@ -11,6 +11,12 @@ export const workspaceUiEn = {
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",
+  "checkRule.platform_width": "Platform width",
+  "checkRule.platform_alignment": "Platforms on curves or slopes",
+  "checks.platformWidthSide":
+    "{mode}: side platforms are {width} wide, narrower than the minimum of {min} ({stations}). People waiting crowd the danger area at the edge. Widen them in Design rules.",
+  "checks.platformWidthIsland":
+    "{mode}: island platforms are {width} wide, narrower than the minimum of {min} ({stations}). People waiting crowd the danger areas at the edges. Widen them in Design rules.",
   "checkRule.transfer_walk": "Transfer walk",
   "checks.transferWalk":
     "{a} and {b} cross, but their nearest stops, {from} and {to}, are {distance} apart, further than {limit}: riders changing lines walk far. Put a stop of each line near the crossing.",

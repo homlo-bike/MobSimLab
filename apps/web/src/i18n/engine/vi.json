@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} được chế tạo cho đường ray giao nhau ở {ratio} ({angle}). Các đường ray này giao nhau ở {actual_ratio} ({actual_angle}): hãy thay đổi góc giữa chúng.",
   "rail.station.double_track_narrows": "Qua {station}, đường đôi hoạt động như đường đơn: các đường ray một phía nối vào đường ga {a}, phía kia nối vào {b}, nên chỉ đường ga {through} chạy thông và tàu hai chiều dùng chung. Hãy nối cả hai phía vào cùng hai đường ga.",
   "rail.station.platform_short": "{station}: sân ga {platform} quá ngắn cho đoàn tàu {train} cộng dung sai dừng {tolerance}.",
+  "rail.station.platform_curved": "{station}: đường ray dọc sân ga cong với bán kính {radius}, nhỏ hơn {min}: khe hở giữa cửa tàu và mép sân ga quá rộng để lên tàu an toàn, không bậc. Hãy đặt sân ga trên đoạn ray thẳng hơn.",
   "rail.station.terminus_no_crossover_ahead": "Đầu phía trước của {station} là ga cụt không có đường chuyển tuyến (crossover) trên đoạn tiếp cận: tàu không thể đổi đường ray để quay đầu.",
   "rail.station.terminus_no_crossover_rear": "Đầu phía sau của {station} là ga cụt không có đường chuyển tuyến (crossover) trên đoạn tiếp cận: tàu không thể đổi đường ray để quay đầu.",
   "rail.station.track_unreached": "Không đường ray nào nối vào đường ga {track} ở {station} ở cả hai đầu, nên không tàu nào tới được sân ga của nó. Hãy nối nó vào tuyến hoặc bỏ khỏi ga.",

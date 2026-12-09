@@ -11,6 +11,12 @@ export const workspaceUiRu = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
   "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
+  "checkRule.platform_width": "Ширина платформы",
+  "checkRule.platform_alignment": "Платформы на кривых и уклонах",
+  "checks.platformWidthSide":
+    "{mode}: боковые платформы шириной {width}, уже минимума {min} ({stations}). Ожидающие толпятся в опасной зоне у края. Расширьте их в правилах проектирования.",
+  "checks.platformWidthIsland":
+    "{mode}: островные платформы шириной {width}, уже минимума {min} ({stations}). Ожидающие толпятся в опасных зонах у краёв. Расширьте их в правилах проектирования.",
   "checkRule.transfer_walk": "Пешая пересадка",
   "checks.transferWalk":
     "{a} и {b} пересекаются, но их ближайшие остановки, {from} и {to}, в {distance} друг от друга, дальше {limit}: пересаживающимся далеко идти. Поставьте остановку каждой линии у пересечения.",

@@ -10,6 +10,12 @@ export const workspaceUiHi = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checkRule.platform_width": "प्लेटफ़ॉर्म की चौड़ाई",
+  "checkRule.platform_alignment": "मोड़ या ढलान पर प्लेटफ़ॉर्म",
+  "checks.platformWidthSide":
+    "{mode}: साइड प्लेटफ़ॉर्म {width} चौड़े हैं, न्यूनतम {min} से कम ({stations})। प्रतीक्षा करने वाले किनारे के खतरे वाले क्षेत्र में भीड़ लगाते हैं। इन्हें डिज़ाइन नियमों में चौड़ा करें।",
+  "checks.platformWidthIsland":
+    "{mode}: आइलैंड प्लेटफ़ॉर्म {width} चौड़े हैं, न्यूनतम {min} से कम ({stations})। प्रतीक्षा करने वाले किनारों के खतरे वाले क्षेत्रों में भीड़ लगाते हैं। इन्हें डिज़ाइन नियमों में चौड़ा करें।",
   "checkRule.transfer_walk": "बदलाव के लिए पैदल दूरी",
   "checks.transferWalk":
     "{a} और {b} एक-दूसरे को काटती हैं, पर उनके सबसे पास के स्टॉप, {from} और {to}, {distance} दूर हैं, {limit} से अधिक: लाइन बदलने वाले दूर तक चलते हैं। दोनों लाइनों का एक-एक स्टॉप क्रॉसिंग के पास रखें।",

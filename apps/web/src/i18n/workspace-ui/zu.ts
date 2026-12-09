@@ -11,6 +11,12 @@ export const workspaceUiZu = {
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
+  "checkRule.platform_width": "Ububanzi beplatifomu",
+  "checkRule.platform_alignment": "Amaplatifomu emagobeni noma emithambekweni",
+  "checks.platformWidthSide":
+    "{mode}: amaplatifomu aseceleni abanzi ngo-{width}, mancane kunobuncane obungu-{min} ({stations}). Abalindile bayaminyana endaweni eyingozi onqenqemeni. Wandise kuMithetho yokuklama.",
+  "checks.platformWidthIsland":
+    "{mode}: amaplatifomu esiqhingi abanzi ngo-{width}, mancane kunobuncane obungu-{min} ({stations}). Abalindile bayaminyana ezindaweni eziyingozi emaphethelweni. Wandise kuMithetho yokuklama.",
   "checkRule.transfer_walk": "Ukuhamba ngezinyawo ukushintsha",
   "checks.transferWalk":
     "I-{a} ne-{b} ziyaphambana, kodwa izitobhi zazo eziseduze, {from} no-{to}, zihlukene ngo-{distance}, ngaphezu kuka-{limit}: abashintsha imizila bahamba kude. Beka isitobhi somzila ngamunye eduze kwendawo ezihlangana kuyo.",

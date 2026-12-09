@@ -11,6 +11,12 @@ export const workspaceUiJa = {
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",
+  "checkRule.platform_width": "ホームの幅",
+  "checkRule.platform_alignment": "曲線や勾配上のホーム",
+  "checks.platformWidthSide":
+    "{mode}：相対式ホームの幅 {width} は最小値 {min} より狭いです（{stations}）。待つ人がホーム端の危険区域に押し出されます。設計ルールで広げてください。",
+  "checks.platformWidthIsland":
+    "{mode}：島式ホームの幅 {width} は最小値 {min} より狭いです（{stations}）。待つ人が両端の危険区域に押し出されます。設計ルールで広げてください。",
   "checkRule.transfer_walk": "乗り換えの徒歩距離",
   "checks.transferWalk":
     "{a} と {b} は交差していますが、最も近い停留所 {from} と {to} は {distance} 離れており、{limit} を超えています。乗り換える人が長く歩きます。交差地点の近くに両路線の停留所を置いてください。",

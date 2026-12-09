@@ -11,6 +11,12 @@ export const workspaceUiPt = {
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
+  "checkRule.platform_width": "Largura da plataforma",
+  "checkRule.platform_alignment": "Plataformas em curva ou inclinação",
+  "checks.platformWidthSide":
+    "{mode}: as plataformas laterais têm {width} de largura, menos que o mínimo de {min} ({stations}). Quem espera aglomera-se na zona de perigo junto à borda. Alargue-as em Regras de projeto.",
+  "checks.platformWidthIsland":
+    "{mode}: as plataformas centrais têm {width} de largura, menos que o mínimo de {min} ({stations}). Quem espera aglomera-se nas zonas de perigo junto às bordas. Alargue-as em Regras de projeto.",
   "checkRule.transfer_walk": "Percurso a pé no transbordo",
   "checks.transferWalk":
     "{a} e {b} cruzam-se, mas as suas paragens mais próximas, {from} e {to}, estão a {distance}, mais de {limit}: quem faz transbordo anda muito. Ponha uma paragem de cada linha perto do cruzamento.",

@@ -59,6 +59,7 @@ RULES: dict[str, str | tuple[str, str, str]] = {
     "island_platform_width_m": "platform.island_width_m",
     "platform_edge_offset_m": "platform.edge_offset_m",
     "stopping_tolerance_m": "platform.stopping_tolerance_m",
+    "platform_min_radius_m": "platform.min_radius_m",
     "acceleration_ms2": "mode.acceleration_ms2",
     "service_braking_ms2": "mode.service_braking_ms2",
 }

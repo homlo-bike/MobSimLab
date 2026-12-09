@@ -11,6 +11,12 @@ export const workspaceUiVi = {
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checkRule.platform_width": "Chiều rộng sân ga",
+  "checkRule.platform_alignment": "Sân ga trên đường cong hoặc dốc",
+  "checks.platformWidthSide":
+    "{mode}: sân ga bên rộng {width}, hẹp hơn mức tối thiểu {min} ({stations}). Người chờ chen vào vùng nguy hiểm ở mép. Hãy nới rộng trong Quy tắc thiết kế.",
+  "checks.platformWidthIsland":
+    "{mode}: sân ga đảo rộng {width}, hẹp hơn mức tối thiểu {min} ({stations}). Người chờ chen vào vùng nguy hiểm ở hai mép. Hãy nới rộng trong Quy tắc thiết kế.",
   "checkRule.transfer_walk": "Quãng đi bộ chuyển tuyến",
   "checks.transferWalk":
     "{a} và {b} cắt nhau, nhưng hai điểm dừng gần nhất, {from} và {to}, cách nhau {distance}, xa hơn {limit}: người chuyển tuyến phải đi bộ xa. Hãy đặt điểm dừng của mỗi tuyến gần chỗ giao nhau.",

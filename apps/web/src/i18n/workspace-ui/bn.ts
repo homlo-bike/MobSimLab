@@ -10,6 +10,12 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checkRule.platform_width": "প্ল্যাটফর্মের প্রস্থ",
+  "checkRule.platform_alignment": "বাঁক বা ঢালে প্ল্যাটফর্ম",
+  "checks.platformWidthSide":
+    "{mode}: পাশের প্ল্যাটফর্ম {width} চওড়া, ন্যূনতম {min}-এর চেয়ে সরু ({stations})। অপেক্ষমাণরা কিনারার বিপদ এলাকায় ভিড় করেন। নকশার নিয়মে এগুলো চওড়া করুন।",
+  "checks.platformWidthIsland":
+    "{mode}: দ্বীপ প্ল্যাটফর্ম {width} চওড়া, ন্যূনতম {min}-এর চেয়ে সরু ({stations})। অপেক্ষমাণরা কিনারার বিপদ এলাকায় ভিড় করেন। নকশার নিয়মে এগুলো চওড়া করুন।",
   "checkRule.transfer_walk": "বদলের জন্য হাঁটা",
   "checks.transferWalk":
     "{a} ও {b} একে অপরকে অতিক্রম করে, কিন্তু তাদের নিকটতম স্টপ {from} ও {to} {distance} দূরে, {limit}-এর বেশি: লাইন বদলাতে যাত্রীদের অনেক হাঁটতে হয়। ক্রসিংয়ের কাছে প্রতিটি লাইনের একটি স্টপ রাখুন।",

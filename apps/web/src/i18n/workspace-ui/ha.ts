@@ -11,6 +11,12 @@ export const workspaceUiHa = {
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checkRule.platform_width": "Faɗin dandali",
+  "checkRule.platform_alignment": "Dandali a kan lanƙwasa ko gangare",
+  "checks.platformWidthSide":
+    "{mode}: dandalin gefe faɗinsu {width}, ƙasa da mafi ƙarancin {min} ({stations}). Masu jira suna cunkushe a yankin haɗari a gefe. Faɗaɗa su a Dokokin zane.",
+  "checks.platformWidthIsland":
+    "{mode}: dandalin tsibiri faɗinsu {width}, ƙasa da mafi ƙarancin {min} ({stations}). Masu jira suna cunkushe a yankunan haɗari a gefuna. Faɗaɗa su a Dokokin zane.",
   "checkRule.transfer_walk": "Tafiya don sauya layi",
   "checks.transferWalk":
     "{a} da {b} sun haɗu, amma tashoshinsu mafi kusa, {from} da {to}, suna da nisan {distance}, fiye da {limit}: masu sauya layi suna tafiya mai nisa. Sanya tashar kowane layi kusa da mahaɗar.",

@@ -10,6 +10,12 @@ export const workspaceUiYo = {
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
   "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",
+  "checkRule.platform_width": "Fífẹ̀ pèpéle",
+  "checkRule.platform_alignment": "Pèpéle lórí ìyípo tàbí ìtẹ̀sí",
+  "checks.platformWidthSide":
+    "{mode}: fífẹ̀ àwọn pèpéle ẹ̀gbẹ́ jẹ́ {width}, ó kéré ju {min} tó kéré jùlọ ({stations}). Àwọn tó ń dúró ń kó ara jọ sí agbègbè ewu ní etí. Fẹ̀ wọ́n nínú Àwọn òfin àpẹẹrẹ.",
+  "checks.platformWidthIsland":
+    "{mode}: fífẹ̀ àwọn pèpéle àárín jẹ́ {width}, ó kéré ju {min} tó kéré jùlọ ({stations}). Àwọn tó ń dúró ń kó ara jọ sí àwọn agbègbè ewu ní etí. Fẹ̀ wọ́n nínú Àwọn òfin àpẹẹrẹ.",
   "checkRule.transfer_walk": "Ìrìn láti pààrọ̀ ọkọ̀",
   "checks.transferWalk":
     "{a} àti {b} pàdé, ṣùgbọ́n àwọn ibùdó wọn tó súnmọ́ jùlọ, {from} àti {to}, jìnnà ní {distance}, ju {limit} lọ: àwọn tó ń pààrọ̀ ọkọ̀ ń rìn jìnnà. Fi ibùdó ọ̀nà kọ̀ọ̀kan sí ẹ̀gbẹ́ ibi tí wọ́n ti pàdé.",
