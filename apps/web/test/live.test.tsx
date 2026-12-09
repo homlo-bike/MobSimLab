@@ -31,6 +31,23 @@ describe("people in a project", () => {
     expect(people[0]!.windows.map((w) => w.id)).toEqual(["d", "a"]);
   });
 
+  it("shows an agent as itself, the caller's own agent too, with the person it works for", () => {
+    const agent = { ...peer("agent:c1", "me", "Me"), agent: { client: "Claude", tool: "add_rail_track" } };
+    const people = peopleOf([peer("a", "u1", "Ana"), agent, peer("b", "me", "Me")], "me");
+    expect(people.map((p) => p.key)).toEqual(["agent:c1", "u1"]);
+    render(
+      <PeopleBar
+        people={people}
+        projectId="p1"
+        place={() => ({ where: "Create · Railway", selected: null })}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("people-bar"));
+    const list = screen.getByTestId("people-list");
+    expect(list.textContent).toContain("Claude, agent for Me");
+    expect(list.textContent).toContain("Last tool: add_rail_track");
+  });
+
   it("shows three pictures, then +N, and the list of everyone with where they are", () => {
     const people = peopleOf(
       ["Ana", "Ben", "Chloé", "Dawit", "Emeka"].map((n, i) =>

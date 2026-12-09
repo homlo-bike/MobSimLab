@@ -26,6 +26,8 @@ import { ProjectAreaService } from "../projects/area.service";
 import { BasemapsService } from "../basemaps/basemaps.service";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
+import { LiveHub } from "../collab/live.hub";
+import { showAgentAt } from "./live";
 import { buildMcpServer } from "./mcp.tools";
 import { SCOPE_IDS } from "./oauth";
 import { OAuthService } from "./oauth.service";
@@ -70,6 +72,7 @@ export class McpController {
     @Optional() private readonly comments?: CommentsService,
     @Optional() private readonly basemaps?: BasemapsService,
     @Optional() private readonly kept?: ProjectDataCache,
+    @Optional() private readonly live?: LiveHub,
   ) {}
 
   /** Purpose: handle one MCP message (POST); GET and DELETE are answered 405 in stateless mode. */
@@ -109,6 +112,8 @@ export class McpController {
         .json({ jsonrpc: "2.0", error: { code: -32000, message: "Too many requests" }, id: null });
       return;
     }
+    // The agent shows in the projects its calls name, like a person (ADR-0035).
+    void showAgentAt(this.live, this.db, this.projects, principal, req.body);
     const inst = await this.db.selectFrom("iam.instance").select("name").executeTakeFirstOrThrow();
     const server = buildMcpServer(principal, {
       scenarios: this.scenarios,

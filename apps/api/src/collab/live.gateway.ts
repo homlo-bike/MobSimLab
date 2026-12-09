@@ -163,7 +163,11 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     await socket.join(projectRoom(projectId));
     const sockets = await socket.nsp.in(projectRoom(projectId)).fetchSockets();
     socket.to(projectRoom(projectId)).emit("peer", peer(socket));
-    return { ok: true, me: socket.id, peers: sockets.filter((s) => s.id !== socket.id).map(peer) };
+    return {
+      ok: true,
+      me: socket.id,
+      peers: [...sockets.filter((s) => s.id !== socket.id).map(peer), ...this.hub.agentPeers(projectId)],
+    };
   }
 
   /** Purpose: take where the person is now and pass it on to the others in the project. */

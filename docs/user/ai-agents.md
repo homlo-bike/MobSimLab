@@ -184,6 +184,10 @@ An agent hands a file in one of two ways: in the call, as text or as base64 for 
 
 With **project:write** an agent creates, copies, renames and archives projects, opens .mslab files and sets the project area, with your rights: it may create projects only when your role on this MobSimLab may, and change a project only where you are an Owner or Editor (archiving: Owner). It reads and writes comments where you may comment. Comments it writes are in your name, and the audit trail names the agent. Agents do not change members, sharing or visibility, and do not delete projects or comments; those stay with people.
 
+### Agents in a shared project
+
+An agent working in a project shows up like a person in the top bar's list of who else is in the project, as "Claude, agent for Ana" (the agent's name and the person it works for), with the tab it is working in and the last tool it called. It stays in the list for three minutes after its last call. When it saves a change, everyone with the project open gets the new version at once, and the note about the change names the agent and the person.
+
 ### Looking at the map
 
 Agents that can see images (Claude can) look at the map with `view_map`, for example to check where a tram stop fits: whether the street is wide enough, what is next to it, where people would walk from. The picture shows the project's lines, stations and stops, the streets from OpenStreetMap, the agent's own scenario and up to 50 numbered points it marks, north up, with longitudes and latitudes at the edges. With `background` aerial it is drawn over Esri World Imagery, only when an Admin has set it up under **Admin**; the imagery is fetched for the picture and not kept. `export_schematic_map` in PNG also gives the schematic as a picture.

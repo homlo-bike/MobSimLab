@@ -529,7 +529,11 @@ export function Workspace({
   const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
     if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
     savedBy.current.set(x.kind, x.by?.id ?? null);
-    drawings.remoteSaved(x.kind as DrawingKind, x.version, x.by?.displayName ?? null);
+    // A save an agent made names the agent and the person it works for.
+    const who = x.agent
+      ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
+      : (x.by?.displayName ?? null);
+    drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
   });
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);

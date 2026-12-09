@@ -68,6 +68,16 @@ export interface Peer {
   /** The profile picture's version (`/api/projects/:id/people/:userId/picture?v=`), or null when there is none. */
   picture: string | null;
   where: Where | null;
+  /** An AI agent working for the person (ADR-0035), shown as itself: its client's name and its last tool. */
+  agent?: AgentLabel;
+}
+
+/** An agent connection as the others see it. */
+export interface AgentLabel {
+  /** The agent's client or token name, such as "Claude". */
+  client: string;
+  /** The tool it called last. */
+  tool: string;
 }
 
 /** A drawing someone saved, so the others load it. */
@@ -76,4 +86,6 @@ export interface Saved {
   version: number;
   by: { id: string; displayName: string | null } | null;
   at: string;
+  /** The agent that saved it for `by`, when one did. */
+  agent?: AgentLabel;
 }

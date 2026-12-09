@@ -45,6 +45,14 @@ export interface Peer {
   /** The profile picture's version, or null when there is none. */
   picture: string | null;
   where: Where | null;
+  /** An AI agent working for the person, shown as itself (its client's name and the tool it called last). */
+  agent?: AgentLabel;
+}
+
+/** An agent connection as the others see it. */
+export interface AgentLabel {
+  client: string;
+  tool: string;
 }
 
 /** A drawing someone saved. */
@@ -53,6 +61,8 @@ export interface Saved {
   version: number;
   by: { id: string; displayName: string | null } | null;
   at: string;
+  /** The agent that saved it for `by`, when one did. */
+  agent?: AgentLabel;
 }
 
 /** What `join` answers. */

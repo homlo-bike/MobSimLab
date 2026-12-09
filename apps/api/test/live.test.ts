@@ -7,6 +7,7 @@ import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cookieValue, LIVE_PATH, LiveGateway } from "../src/collab/live.gateway";
 import { LiveHub } from "../src/collab/live.hub";
+import { toolWhere } from "../src/agents/live";
 import { SessionService } from "../src/auth/session.service";
 import { APP_CONFIG } from "../src/config/config.module";
 import { DATABASE } from "../src/db/database";
@@ -203,6 +204,42 @@ describe("live connection of a shared project", () => {
     expect(benHeard).toBe(false);
   });
 
+  it("shows an agent at work like a person, to those who join later too, until it goes idle", async () => {
+    hub.agentIdleMs = 300;
+    {
+      const ana = open("ana");
+      await connected(ana);
+      await join(ana, P1);
+      const arrived = next<{ id: string; agent?: { client: string; tool: string }; where: unknown }>(
+        ana,
+        "peer",
+      );
+      hub.agentActive(P1, {
+        connectionId: "c1",
+        client: "Claude",
+        userId: users.ben!.userId,
+        name: "Ben",
+        tool: "set_cable_car_line",
+        where: toolWhere("set_cable_car_line", {}),
+      });
+      const agent = await arrived;
+      expect(agent).toMatchObject({
+        id: "agent:c1",
+        name: "Ben",
+        agent: { client: "Claude", tool: "set_cable_car_line" },
+        where: { tab: "create", view: null },
+      });
+      const ben = open("ben");
+      await connected(ben);
+      expect((await join(ben, P1)).peers).toEqual(
+        expect.arrayContaining([expect.objectContaining({ id: "agent:c1" })]),
+      );
+      const left = next<{ id: string }>(ana, "left");
+      expect((await left).id).toBe("agent:c1");
+      expect(hub.agentPeers(P1)).toEqual([]);
+    }
+  });
+
   it("closes the windows of a person removed from the project", async () => {
     const ben = open("ben");
     await connected(ben);
@@ -212,6 +249,20 @@ describe("live connection of a shared project", () => {
     hub.kick(P1, users.ben!.userId);
     await gone;
     expect(await hub.isHere(P1, users.ben!.userId)).toBe(false);
+  });
+});
+
+describe("where an agent's tool works", () => {
+  it("follows the tool's name, and the kind of a saved part it edits", () => {
+    expect(toolWhere("add_rail_track", {})).toMatchObject({ tab: "create", view: "rail" });
+    expect(toolWhere("compute_noise_map", {})).toMatchObject({ tab: "gis" });
+    expect(toolWhere("set_story_chapter", {})).toMatchObject({ tab: "story" });
+    expect(toolWhere("start_road_run", {})).toMatchObject({ tab: "simulator", view: "road" });
+    expect(toolWhere("edit_project_data", { kind: "street-lines" })).toMatchObject({
+      tab: "create",
+      view: "street",
+    });
+    expect(toolWhere("get_project", {})).toBeNull();
   });
 });
 

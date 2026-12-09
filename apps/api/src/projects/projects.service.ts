@@ -716,7 +716,13 @@ export class ProjectsService {
         .executeTakeFirstOrThrow(),
     );
     // Everyone with the project open loads the new version (10 §1.2 change feed).
-    this.live?.saved(id, { kind, version: saved.version, by: saved.updatedBy, at: saved.updatedAt });
+    this.live?.saved(id, {
+      kind,
+      version: saved.version,
+      by: saved.updatedBy,
+      at: saved.updatedAt,
+      ...(actor.agent ? { agent: { client: actor.agent.client, tool: actor.agent.tool } } : {}),
+    });
     return saved;
   }
 
