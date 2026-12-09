@@ -59,6 +59,7 @@ A point sits where you click, on the nearest street the vehicle may use. Each ti
 - **Route points:** the circuit in order with the length of each leg. The arrow back to point 1 is the closing leg.
 - **Checks:** problems first, then advice. Click a check to select the point it is about. Findings that come from a design rule (buses in road traffic, a stop just before a junction, a direct route, the swept path) name the rule and its guideline; turn a rule off, or choose how its findings show, under **Project preferences → Design rules per mode → Checks**.
 - **Stop just before a junction:** a stop closer than 20 m (`street.stop_junction_clearance_m`), along the street, to the junction ahead is warned about: a vehicle standing there blocks the junction or the lanes turning into it. Move the stop back, or past the junction. 0 turns the check off.
+- **Transfer walk:** where two of the project's lines cross (street lines and railway service lines), the checks warn when their nearest stops are more than 200 m apart (`analysis.transfer_walk_max_m`): riders changing lines walk far. Put a stop of each line near the crossing.
 - **Directness** (under _Reliability_): for a line with two end stops, each direction's length over the straight distance between its end stops, such as `1.18× Hamra → Antelias`. Above 1.4 the checks warn that riders going end to end take a long way round; straighten the route or split it into two lines. Circular lines and lines whose end stops are less than 1 km apart are not checked.
 
 ## Rules the router follows

@@ -10,6 +10,9 @@ export const workspaceUiAr = {
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
+  "checkRule.transfer_walk": "مسافة المشي للتحويل",
+  "checks.transferWalk":
+    "يتقاطع {a} و{b}، لكن أقرب محطتين لهما، {from} و{to}، تبعدان {distance}، أكثر من {limit}: يمشي المحوّلون مسافة طويلة. ضع محطة لكل خط قرب التقاطع.",
   "checks.spacingShort": "{line}: المحطتان {from} و{to} تبعدان {distance}، أقرب من أقصر مسافة وهي {limit}.",
   "checks.spacingLong": "{line}: المحطتان {from} و{to} تبعدان {distance}، أبعد من أطول مسافة وهي {limit}.",
   "checkRule.curve_radius": "نصف قطر المنحنى",

@@ -1015,6 +1015,7 @@
     "analysis.suggest_speed_kmh",
     "analysis.suggest_transfer_weight",
     "analysis.suggest_trips_per_person",
+    "analysis.transfer_walk_max_m",
     "analysis.walk_rule_minutes",
     "appraisal.affordability.trips_month",
     "appraisal.backcheck.boardings_per_route_km",

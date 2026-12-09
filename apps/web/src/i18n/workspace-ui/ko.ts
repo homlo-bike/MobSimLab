@@ -11,6 +11,9 @@ export const workspaceUiKo = {
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checkRule.transfer_walk": "환승 보행 거리",
+  "checks.transferWalk":
+    "{a}와 {b}는 교차하지만 가장 가까운 정류장 {from}와 {to}가 {distance} 떨어져 있어 {limit}보다 멉니다. 환승하는 승객이 멀리 걸어야 합니다. 교차 지점 근처에 두 노선의 정류장을 두세요.",
   "checks.spacingShort":
     "{line}: 정류장 {from}와 {to} 사이가 {distance}로, 최소 간격 {limit}보다 가깝습니다.",
   "checks.spacingLong": "{line}: 정류장 {from}와 {to} 사이가 {distance}로, 최대 간격 {limit}보다 멉니다.",

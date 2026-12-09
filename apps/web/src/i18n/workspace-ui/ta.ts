@@ -11,6 +11,9 @@ export const workspaceUiTa = {
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
   "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",
+  "checkRule.transfer_walk": "மாற்றத்துக்கான நடை",
+  "checks.transferWalk":
+    "{a}, {b} ஒன்றையொன்று கடக்கின்றன, ஆனால் அவற்றின் அருகிலுள்ள நிறுத்தங்கள் {from}, {to} {distance} தொலைவில் உள்ளன, {limit}-ஐ விட அதிகம்: வழி மாறுபவர்கள் நீண்ட தூரம் நடக்கிறார்கள். கடக்கும் இடத்தருகே ஒவ்வொரு வழிக்கும் ஒரு நிறுத்தம் வையுங்கள்.",
   "checks.spacingShort":
     "{line}: நிறுத்தங்கள் {from}, {to} இடையே {distance} தூரம் உள்ளது; இது குறைந்தபட்ச தூரமான {limit}-ஐ விடக் குறைவு.",
   "checks.spacingLong":

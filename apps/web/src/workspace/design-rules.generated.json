@@ -2196,6 +2196,31 @@
    ]
   },
   {
+   "id": "transfer_walk",
+   "label": "Transfer walk",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus",
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "web.transfer_walk"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
    "id": "curve_radius",
    "label": "Curve radius",
    "modes": [

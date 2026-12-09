@@ -1807,6 +1807,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 12 | 15 | 18 | documented | unverified | [moreno-2021](#src-moreno-2021), [mobsimlab-derivation](#src-mobsimlab-derivation) | Average urban cycling speed door to door, with waits at junctions folded in, as used for the bicycle variant of the 15-minute city (Moreno et al. 2021 count destinations within 15 minutes on foot or by bicycle). 12 km/h is a cautious value for older or casual riders, 18 km/h a commuter on a fast cycle network. Signalised crossings add walk.crossing_delay_s on top, as for walking. |
 
+### Checks: longest walk between the nearest stops of two lines that cross, to change between them
+
+`analysis.transfer_walk_max_m` · unit: m · used by: transfer walk check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 100 | 200 | 400 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Where two lines cross, riders change between them at their nearest stops. Transit capacity guidance treats walks of a few hundred metres between platforms or stops as a burden that loses riders; stops of both lines close to the crossing, ideally at one stop or station, keep the change short. The demand model still lets riders walk up to demand.transit.transfer_max_m. |
+
 ### Station grouping: stops and stations closer than this are one stop or station and share a name
 
 `analysis.station_grouping_m` · unit: m · used by: stop and station names in the railway editor, street line station groups, renaming stops and stations

@@ -4136,6 +4136,20 @@
    }
   },
   {
+   "id": "analysis.transfer_walk_max_m",
+   "label": "Checks: longest walk between the nearest stops of two lines that cross, to change between them",
+   "group": "Analysis",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     100,
+     200,
+     400
+    ]
+   }
+  },
+  {
    "id": "analysis.station_grouping_m",
    "label": "Station grouping: stops and stations closer than this are one stop or station and share a name",
    "group": "Analysis",
