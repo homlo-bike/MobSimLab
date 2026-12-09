@@ -498,6 +498,8 @@
     "cost.station.cutting": "Stazione in trincea aperta",
     "cost.station.refurbish": "Riqualificazione di una stazione esistente, cadauna",
     "cost.civil.refurbish_structure_per_km": "Riqualificazione di galleria, ponte o viadotto esistente, doppio binario",
+    "cost.track_renewal_per_km": "Rinnovo del binario di una ferrovia esistente, doppio binario",
+    "cost.civil.track_upgrade_per_km": "Potenziamento di piattaforma e curve di una ferrovia esistente, doppio binario",
     "cost.switch_each": "Deviatoio o incrocio, cadauno",
     "cost.depot_per_train_m": "Deposito e ricovero per metro di flotta ferroviaria",
     "cost.depot_per_bus": "Deposito autobus, per autobus",

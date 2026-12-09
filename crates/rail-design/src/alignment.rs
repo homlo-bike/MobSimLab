@@ -942,6 +942,7 @@ mod tests {
             mode: None,
             storage_role: None,
             renews_existing: false,
+            existing_track: None,
             single: Vec::new(),
             design_profile: None,
         }

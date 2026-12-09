@@ -293,6 +293,8 @@ export const tablesEs = {
   "cost.x.stations.underground": "Estaciones subterráneas",
   "cost.x.stations.underground2": "Estaciones subterráneas, profundas",
   "cost.x.stations.cutting": "Estaciones en trinchera",
+  "cost.x.renewed": "{what}, renovada",
+  "cost.x.upgraded": "{what}, mejorada",
   "cost.x.refurbished": "{what}, rehabilitado",
   "cost.x.trains": "{train} × {units}, trenes de {m} m",
   "cost.x.depotFleet": "Cochera y estacionamiento para la flota",
@@ -314,6 +316,8 @@ export const tablesEs = {
   "cost.x.ofOperating": "Parte del coste de operación",
   "cost.note.noTrains": "{name}: aún sin trenes, cochera ni servicio costeados: {why}",
   "cost.note.unpublished": "no se pudo publicar la línea.",
+  "cost.note.keptTracks":
+    "Ferrocarril existente que se mantiene tal cual, sin coste de construcción: {km} km.",
   "cost.note.noLines":
     "El ferrocarril aún no tiene líneas, así que no tiene costes de flota, cochera ni servicio.",
   "cost.unit.km": "km",

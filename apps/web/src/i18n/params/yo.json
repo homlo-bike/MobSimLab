@@ -498,6 +498,8 @@
     "cost.station.cutting": "Ibùdó nínú kòtò ṣíṣí",
     "cost.station.refurbish": "Àtúnṣe ilé ibùdó tó wà tẹ́lẹ̀, ọ̀kọ̀ọ̀kan",
     "cost.civil.refurbish_structure_per_km": "Àtúnṣe ihò ojú ọ̀nà, afárá tàbí viaduct tó wà tẹ́lẹ̀, ọ̀nà méjì",
+    "cost.track_renewal_per_km": "Àtúnṣe ojú irin ọ̀nà ojú irin tó wà tẹ́lẹ̀, ọ̀nà méjì",
+    "cost.civil.track_upgrade_per_km": "Ìgbéga ìpìlẹ̀ àti títẹ̀ ọ̀nà ojú irin tó wà tẹ́lẹ̀, ọ̀nà méjì",
     "cost.switch_each": "Ìsopọ̀ tàbí ìkọjá, ọ̀kọ̀ọ̀kan",
     "cost.depot_per_train_m": "Ibùdó ọkọ̀ àti ibi ìdúró fún mítà kọ̀ọ̀kan ti àwọn ọkọ̀ ojú irin",
     "cost.depot_per_bus": "Ibùdó bọ́ọ̀sì fún bọ́ọ̀sì kọ̀ọ̀kan",

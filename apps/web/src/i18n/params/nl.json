@@ -498,6 +498,8 @@
     "cost.station.cutting": "Station in een open uitgraving",
     "cost.station.refurbish": "Renovatie van een bestaand stationsbouwwerk, per stuk",
     "cost.civil.refurbish_structure_per_km": "Renovatie van een bestaande tunnel, brug of viaduct, dubbelspoor",
+    "cost.track_renewal_per_km": "Spoorvernieuwing van een bestaande spoorlijn, dubbelspoor",
+    "cost.civil.track_upgrade_per_km": "Opwaardering van onderbouw en bogen van een bestaande spoorlijn, dubbelspoor",
     "cost.switch_each": "Wissel of kruising, per stuk",
     "cost.depot_per_train_m": "Stalling en opstelterrein per meter spoorvloot",
     "cost.depot_per_bus": "Busstalling per bus",

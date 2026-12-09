@@ -498,6 +498,8 @@
     "cost.station.cutting": "開削の切通し内の駅",
     "cost.station.refurbish": "既存駅構造物の改修（1駅あたり）",
     "cost.civil.refurbish_structure_per_km": "既存トンネル・橋梁・高架橋の改修（複線）",
+    "cost.track_renewal_per_km": "既存鉄道の軌道更新（複線）",
+    "cost.civil.track_upgrade_per_km": "既存鉄道の路盤・曲線改良（複線）",
     "cost.switch_each": "分岐器または交差、1か所あたり",
     "cost.depot_per_train_m": "鉄道車両1 m あたりの車庫と留置",
     "cost.depot_per_bus": "バス1台あたりのバス車庫",

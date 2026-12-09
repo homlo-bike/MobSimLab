@@ -498,6 +498,8 @@
     "cost.station.cutting": "Stasiun di galian terbuka",
     "cost.station.refurbish": "Renovasi struktur stasiun yang ada, per unit",
     "cost.civil.refurbish_structure_per_km": "Renovasi terowongan, jembatan atau viaduk yang ada, jalur ganda",
+    "cost.track_renewal_per_km": "Pembaruan rel jalur kereta yang ada, jalur ganda",
+    "cost.civil.track_upgrade_per_km": "Peningkatan badan jalan dan lengkung jalur kereta yang ada, jalur ganda",
     "cost.switch_each": "Wesel atau persilangan, per buah",
     "cost.depot_per_train_m": "Depo dan tempat parkir per meter armada rel",
     "cost.depot_per_bus": "Depo bus per bus",

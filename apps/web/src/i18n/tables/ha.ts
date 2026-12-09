@@ -290,6 +290,8 @@ export const tablesHa = {
   "cost.x.stations.underground": "Tashoshin ƙarƙashin ƙasa",
   "cost.x.stations.underground2": "Tashoshin ƙarƙashin ƙasa, masu zurfi",
   "cost.x.stations.cutting": "Tashoshi a cikin rami",
+  "cost.x.renewed": "{what}, an sabunta",
+  "cost.x.upgraded": "{what}, an inganta",
   "cost.x.refurbished": "{what}, an gyara",
   "cost.x.trains": "{train} × {units}, jirage na m {m}",
   "cost.x.depotFleet": "Wurin ajiye motoci da filin ajiya don rukunin motoci",
@@ -311,6 +313,7 @@ export const tablesHa = {
   "cost.x.ofOperating": "rabon kuɗin gudanarwa",
   "cost.note.noTrains": "{name}: babu kuɗin jirage, wurin ajiye motoci ko hidima tukuna: {why}",
   "cost.note.unpublished": "Ba a iya buga layin ba.",
+  "cost.note.keptTracks": "Layin dogo da ke akwai da aka bar shi yadda yake, babu kuɗin gini: {km} km.",
   "cost.note.noLines":
     "Layin dogo ba shi da layuka tukuna, don haka babu kuɗin rukunin motoci, wurin ajiye motoci ko hidima.",
   "cost.unit.km": "km",

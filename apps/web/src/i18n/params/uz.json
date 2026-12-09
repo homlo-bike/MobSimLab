@@ -498,6 +498,8 @@
     "cost.station.cutting": "Ochiq oʻyiqdagi bekat",
     "cost.station.refurbish": "Mavjud bekat inshootini taʼmirlash, har biri",
     "cost.civil.refurbish_structure_per_km": "Mavjud tunnel, koʻprik yoki viadukni taʼmirlash, ikki rels yoʻlli",
+    "cost.track_renewal_per_km": "Mavjud temir yoʻl yoʻlini yangilash, ikki rels yoʻlli",
+    "cost.civil.track_upgrade_per_km": "Mavjud temir yoʻl yer polotnosi va egriliklarini modernizatsiya qilish, ikki rels yoʻlli",
     "cost.switch_each": "Tutashuv yoki kesishma, har biri",
     "cost.depot_per_train_m": "Temir yoʻl parkining har metri uchun depo va turish joyi",
     "cost.depot_per_bus": "Har bir avtobus uchun avtobus deposi",

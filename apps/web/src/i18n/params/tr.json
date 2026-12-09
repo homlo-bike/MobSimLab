@@ -498,6 +498,8 @@
     "cost.station.cutting": "Açık yarmada istasyon",
     "cost.station.refurbish": "Mevcut istasyon yapısının yenilenmesi, adet başına",
     "cost.civil.refurbish_structure_per_km": "Mevcut tünel, köprü veya viyadüğün yenilenmesi, çift hat",
+    "cost.track_renewal_per_km": "Mevcut demiryolunun yol yenilemesi, çift hat",
+    "cost.civil.track_upgrade_per_km": "Mevcut demiryolunun altyapı ve kurp iyileştirmesi, çift hat",
     "cost.switch_each": "Makas veya kruvazman, adet başına",
     "cost.depot_per_train_m": "Raylı filonun metresi başına depo ve park",
     "cost.depot_per_bus": "Otobüs başına otobüs deposu",

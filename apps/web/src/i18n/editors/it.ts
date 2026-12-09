@@ -218,11 +218,22 @@ export const editorsIt = {
   "rail.tunnel.tbm": "Galleria scavata con TBM",
   "rail.structure": "Sopraelevata su",
   "rail.existingStructure": "Riutilizza una struttura esistente",
-  "rail.renewsExisting": "Rinnova una ferrovia esistente",
+  "rail.renewsExisting": "Sostituisce una ferrovia esistente",
   "rail.renewsExistingHint":
     "Il binario sostituisce la ferrovia esistente sullo stesso tracciato: sovrapporsi a essa non è un errore, quindi nessun avviso lo segnala.",
   "rail.existingStructureHint":
     "Gallerie, ponti e viadotti esistono già (come una vecchia galleria ferroviaria) e sono stimati come riqualificazione.",
+  "rail.construction": "Costruzione",
+  "rail.construction.new": "Nuova",
+  "rail.construction.keep": "Mantieni",
+  "rail.construction.renew": "Rinnova",
+  "rail.construction.upgrade": "Potenzia",
+  "rail.construction.newHint": "Costruita ex novo e stimata come nuova costruzione.",
+  "rail.construction.keepHint": "Una ferrovia esistente mantenuta com’è: nessun costo di costruzione.",
+  "rail.construction.renewHint":
+    "Una ferrovia esistente rinnovata a pari prestazioni: rotaie, traverse e ballast nuovi; le opere riqualificate.",
+  "rail.construction.upgradeHint":
+    "Una ferrovia esistente potenziata: piattaforma rinforzata e curve addolcite, binario, segnalamento e alimentazione nuovi; le opere riqualificate.",
   "rail.existingStation": "In una struttura esistente",
   "rail.existingStationHint":
     "Il cassone o l’atrio della stazione esiste già; si stimano riqualificazione e allestimento.",

@@ -498,6 +498,8 @@
     "cost.station.cutting": "Ашық ойықтағы станция",
     "cost.station.refurbish": "Бар станция құрылысын жөндеу, әрқайсысы",
     "cost.civil.refurbish_structure_per_km": "Бар туннельді, көпірді не виадукты жөндеу, қос жол",
+    "cost.track_renewal_per_km": "Бар теміржолдың жолын жаңарту, қос жол",
+    "cost.civil.track_upgrade_per_km": "Бар теміржолдың негізі мен қисықтарын жетілдіру, қос жол",
     "cost.switch_each": "Түйіспе немесе қиылыс, әрқайсысы",
     "cost.depot_per_train_m": "Темір жол паркінің әр метріне депо және тұрақ",
     "cost.depot_per_bus": "Әр автобусқа автобус деподы",

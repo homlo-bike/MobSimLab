@@ -287,6 +287,8 @@ export const tablesIg = {
   "cost.x.stations.underground": "Ọdụ n'okpuru ala",
   "cost.x.stations.underground2": "Ọdụ n'okpuru ala, miri emi",
   "cost.x.stations.cutting": "Ọdụ dị n'ime ọwa",
+  "cost.x.renewed": "{what}, e megharịrị",
+  "cost.x.upgraded": "{what}, e kwalitere",
   "cost.x.refurbished": "{what}, emeziri ọhụrụ",
   "cost.x.trains": "{train} × {units}, ụgbọ oloko {m} m",
   "cost.x.depotFleet": "Ebe ndọba ụgbọ na ebe nchekwa maka ụgbọ niile",
@@ -308,6 +310,7 @@ export const tablesIg = {
   "cost.x.ofOperating": "òkè nke ego ọrụ",
   "cost.note.noTrains": "{name}: enwebeghị ego ụgbọ oloko, ebe ndọba ụgbọ ma ọ bụ ọrụ njem: {why}",
   "cost.note.unpublished": "Enweghị ike ibipụta ahịrị ahụ.",
+  "cost.note.keptTracks": "Ụzọ ụgbọ oloko dị adị a hapụrụ ka ọ dị, na-enweghị ọnụ iwu: {km} km.",
   "cost.note.noLines":
     "Ụzọ ígwè enwebeghị ahịrị, ya mere enweghị ego ụgbọ niile, ebe ndọba ụgbọ ma ọ bụ ọrụ njem.",
   "cost.unit.km": "km",

@@ -287,6 +287,8 @@ export const tablesYo = {
   "cost.x.stations.underground": "Àwọn ibùdókọ̀ abẹ́lẹ̀",
   "cost.x.stations.underground2": "Àwọn ibùdókọ̀ abẹ́lẹ̀, jíjìn",
   "cost.x.stations.cutting": "Àwọn ibùdó nínú kòtò",
+  "cost.x.renewed": "{what}, a ṣe àtúnṣe ojú irin",
+  "cost.x.upgraded": "{what}, a gbé e ga",
   "cost.x.refurbished": "{what}, tí a tún ṣe",
   "cost.x.trains": "{train} × {units}, ọkọ̀ ojú irin {m} m",
   "cost.x.depotFleet": "Ibùdó ọkọ̀ àti ibi ìdúró fún àwọn ọkọ̀",
@@ -308,6 +310,7 @@ export const tablesYo = {
   "cost.x.ofOperating": "ìpín ti iye owó iṣẹ́",
   "cost.note.noTrains": "{name}: kò sí iye owó fún ọkọ̀ ojú irin, ibùdó ọkọ̀ tàbí iṣẹ́ ìrìnnà síbẹ̀: {why}",
   "cost.note.unpublished": "A kò lè tẹ ìlà náà jáde.",
+  "cost.note.keptTracks": "Ojú irin tó wà tẹ́lẹ̀ tí a fi sílẹ̀ bó ṣe wà, láìsí owó ìkọ́lé: {km} km.",
   "cost.note.noLines":
     "Ojú irin kò ní ìlà síbẹ̀, nítorí náà kò sí iye owó fún àwọn ọkọ̀, ibùdó ọkọ̀ tàbí iṣẹ́ ìrìnnà.",
   "cost.unit.km": "km",

@@ -218,11 +218,22 @@ export const editorsNl = {
   "rail.tunnel.tbm": "Geboorde tunnel (TBM)",
   "rail.structure": "Verhoogd op",
   "rail.existingStructure": "Hergebruikt een bestaand kunstwerk",
-  "rail.renewsExisting": "Vernieuwt een bestaande spoorlijn",
+  "rail.renewsExisting": "Vervangt een bestaande spoorlijn",
   "rail.renewsExistingHint":
     "Het spoor vervangt de bestaande spoorlijn op hetzelfde tracé: erop liggen is geen fout, dus geen waarschuwing meldt dat.",
   "rail.existingStructureHint":
     "De tunnels, bruggen en viaducten bestaan al (zoals een oude spoortunnel) en worden als renovatie gerekend.",
+  "rail.construction": "Aanleg",
+  "rail.construction.new": "Nieuw",
+  "rail.construction.keep": "Behouden",
+  "rail.construction.renew": "Vernieuwen",
+  "rail.construction.upgrade": "Opwaarderen",
+  "rail.construction.newHint": "Nieuw gebouwd en gerekend als nieuwbouw.",
+  "rail.construction.keepHint": "Een bestaande spoorlijn die blijft zoals hij is: geen bouwkosten.",
+  "rail.construction.renewHint":
+    "Een bestaande spoorlijn gelijkwaardig vernieuwd: nieuwe rails, dwarsliggers en ballast; de kunstwerken gerenoveerd.",
+  "rail.construction.upgradeHint":
+    "Een bestaande spoorlijn opgewaardeerd: sterkere onderbouw en ruimere bogen, nieuw spoor, beveiliging en voeding; de kunstwerken gerenoveerd.",
   "rail.existingStation": "In een bestaand bouwwerk",
   "rail.existingStationHint": "De stationsbak of -hal bestaat al; gerekend worden renovatie en afbouw.",
   "rail.structure.auto": "Automatisch (verhoogde baan voor tram en metro, viaduct voor hoofdlijnen)",

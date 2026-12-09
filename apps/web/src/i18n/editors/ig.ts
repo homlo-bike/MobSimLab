@@ -199,11 +199,22 @@ export const editorsIg = {
   "rail.tunnel.tbm": "Ọwara igwe gwuru (TBM)",
   "rail.structure": "E bulitere ya n'elu",
   "rail.existingStructure": "Na-eji ihe owuwu dị adị eme ihe ọzọ",
-  "rail.renewsExisting": "Na-emezigharị ụzọ ụgbọ oloko dị adị",
+  "rail.renewsExisting": "Ọ na-anọchi ụzọ ụgbọ oloko dị adị",
   "rail.renewsExistingHint":
     "Ụzọ a na-anọchi ụzọ ụgbọ oloko dị adị n'otu ụzọ ahụ: ịnọ n'elu ya abụghị njehie, ya mere enweghị ịdọ aka na ntị.",
   "rail.existingStructureHint":
     "Ọwara, akwa mmiri na viaduct ya adịlarịị (dịka ọwara ụgbọ okporo ígwè ochie), a na-agụ ha dịka imezi ọhụrụ.",
+  "rail.construction": "Iwu",
+  "rail.construction.new": "Ọhụrụ",
+  "rail.construction.keep": "Debe",
+  "rail.construction.renew": "Megharịa",
+  "rail.construction.upgrade": "Kwalite",
+  "rail.construction.newHint": "E wuru ya ọhụrụ, a gụkwara ọnụ ya dịka iwu ọhụrụ.",
+  "rail.construction.keepHint": "Ụzọ ụgbọ oloko dị adị a hapụrụ ka ọ dị: enweghị ọnụ iwu.",
+  "rail.construction.renewHint":
+    "Ụzọ ụgbọ oloko dị adị e megharịrị otu ahụ: ụzọ igwe, osisi na nkume ọhụrụ; e meziri ihe owuwu ya.",
+  "rail.construction.upgradeHint":
+    "Ụzọ ụgbọ oloko dị adị e kwalitere: ntọala siri ike na ngbagọ sara mbara, ụzọ, mgbama na ọkụ ọhụrụ; e meziri ihe owuwu ya.",
   "rail.existingStation": "N'ime ihe owuwu dị adị",
   "rail.existingStationHint": "Igbe ma ọ bụ ụlọ nzukọ ọdụ ahụ adịlarịị; a na-agụ imezi na ịkwadebe ya.",
   "rail.structure.auto": "Akpaghị aka (ụzọ dị elu maka tram na metro, akwa mmiri ogologo maka ahịrị ndị isi)",

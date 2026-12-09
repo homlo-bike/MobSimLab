@@ -293,6 +293,8 @@ export const tablesSw = {
   "cost.x.stations.underground": "Stesheni za chini ya ardhi",
   "cost.x.stations.underground2": "Stesheni za chini ya ardhi, za kina",
   "cost.x.stations.cutting": "Vituo ndani ya mtaro",
+  "cost.x.renewed": "{what}, imefanywa upya",
+  "cost.x.upgraded": "{what}, imeboreshwa",
   "cost.x.refurbished": "{what}, imekarabatiwa",
   "cost.x.trains": "{train} × {units}, treni za m {m}",
   "cost.x.depotFleet": "Karakana na maegesho ya kundi la magari",
@@ -314,6 +316,7 @@ export const tablesSw = {
   "cost.x.ofOperating": "sehemu ya gharama ya uendeshaji",
   "cost.note.noTrains": "{name}: bado hakuna gharama ya treni, karakana au huduma: {why}",
   "cost.note.unpublished": "Njia haikuweza kuchapishwa.",
+  "cost.note.keptTracks": "Reli iliyopo inayobaki kama ilivyo, bila gharama ya ujenzi: km {km}.",
   "cost.note.noLines":
     "Reli bado haina njia, kwa hiyo hakuna gharama ya kundi la magari, karakana au huduma.",
   "cost.unit.km": "km",

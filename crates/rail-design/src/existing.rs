@@ -469,7 +469,7 @@ pub fn check(dz: &mut Design) {
         .network
         .tracks
         .iter()
-        .filter(|t| t.renews_existing)
+        .filter(|t| t.renews_existing || t.existing_track.is_some())
         .map(|t| t.id)
         .collect();
     for g in &dz.tracks {
@@ -588,7 +588,7 @@ mod tests {
     use super::*;
     use crate::design::build_with_osm;
     use crate::issue::Severity;
-    use crate::model::{Bed, Network, Power, Track, TrackUse};
+    use crate::model::{Bed, ExistingTrack, Network, Power, Track, TrackUse};
     use crate::proj::LocalTm;
 
     const ORIGIN: [f64; 2] = [7.0, 50.9];
@@ -625,6 +625,7 @@ mod tests {
             mode: None,
             storage_role: None,
             renews_existing: false,
+            existing_track: None,
             single: Vec::new(),
             design_profile: None,
         });
@@ -799,9 +800,27 @@ mod tests {
         for t in &mut renewed.tracks {
             t.renews_existing = true;
         }
-        let dz = build_with_osm(&renewed, None, &[], &[on]);
+        let dz = build_with_osm(&renewed, None, &[], std::slice::from_ref(&on));
         assert!(!texts(&dz, Severity::Warning)
             .iter()
             .any(|t| t.contains("lies on top of the existing")));
+        // So does a track that is the existing line, kept, renewed or upgraded.
+        for how in [
+            ExistingTrack::Keep,
+            ExistingTrack::Renew,
+            ExistingTrack::Upgrade,
+        ] {
+            let mut existing = net.clone();
+            for t in &mut existing.tracks {
+                t.existing_track = Some(how);
+            }
+            let dz = build_with_osm(&existing, None, &[], std::slice::from_ref(&on));
+            assert!(
+                !texts(&dz, Severity::Warning)
+                    .iter()
+                    .any(|t| t.contains("lies on top of the existing")),
+                "{how:?}"
+            );
+        }
     }
 }

@@ -217,11 +217,22 @@ export const editorsHa = {
   "rail.tunnel.tbm": "Ramin da injin ya haƙa (TBM)",
   "rail.structure": "An ɗaga shi a kan",
   "rail.existingStructure": "Yana sake amfani da tsarin da ke akwai",
-  "rail.renewsExisting": "Yana sabunta layin dogo da ke akwai",
+  "rail.renewsExisting": "Yana maye gurbin layin dogo da ke akwai",
   "rail.renewsExistingHint":
     "Layin yana maye gurbin layin dogo da ke akwai a hanya ɗaya: kasancewa a kansa ba kuskure ba ne, don haka babu gargaɗi.",
   "rail.existingStructureHint":
     "Ramukansa, gadoji da gadojin sama suna nan tun da (kamar tsohon ramin jirgin ƙasa), ana lissafin kuɗin gyara.",
+  "rail.construction": "Gini",
+  "rail.construction.new": "Sabo",
+  "rail.construction.keep": "Ajiye",
+  "rail.construction.renew": "Sabunta",
+  "rail.construction.upgrade": "Ingantawa",
+  "rail.construction.newHint": "Ana gina shi sabo kuma ana kirga kuɗinsa a matsayin sabon gini.",
+  "rail.construction.keepHint": "Layin dogo da ke akwai da aka bar shi yadda yake: babu kuɗin gini.",
+  "rail.construction.renewHint":
+    "Layin dogo da ke akwai da aka sabunta kamar yadda yake: sababbin dogo, katakai da tsakuwa; an gyara gine-ginensa.",
+  "rail.construction.upgradeHint":
+    "Layin dogo da ke akwai da aka inganta: ƙaƙƙarfan tushe da lanƙwasa masu faɗi, sabon dogo, siginoni da wuta; an gyara gine-ginensa.",
   "rail.existingStation": "A cikin tsarin da ke akwai",
   "rail.existingStationHint": "Akwatin tasha ko zauren yana nan; ana lissafin gyara da kayan aiki.",
   "rail.structure.auto": "Na atomatik (hanya mai tsayi don tram da metro, babbar gada don manyan layuka)",

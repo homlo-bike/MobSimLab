@@ -498,6 +498,8 @@
     "cost.station.cutting": "Station im offenen Einschnitt",
     "cost.station.refurbish": "Sanierung eines vorhandenen Stationsbauwerks, je Stück",
     "cost.civil.refurbish_structure_per_km": "Sanierung eines vorhandenen Tunnels, einer Brücke oder eines Viadukts, zweigleisig",
+    "cost.track_renewal_per_km": "Gleiserneuerung einer bestehenden Bahn, zweigleisig",
+    "cost.civil.track_upgrade_per_km": "Ausbau von Unterbau und Bögen einer bestehenden Bahn, zweigleisig",
     "cost.switch_each": "Weiche oder Kreuzung, je Stück",
     "cost.depot_per_train_m": "Betriebshof und Abstellung je Meter Bahnflotte",
     "cost.depot_per_bus": "Busbetriebshof je Bus",

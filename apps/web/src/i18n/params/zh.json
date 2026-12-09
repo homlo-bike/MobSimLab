@@ -498,6 +498,8 @@
     "cost.station.cutting": "开放路堑内车站",
     "cost.station.refurbish": "翻新现有车站结构（每座）",
     "cost.civil.refurbish_structure_per_km": "翻新现有隧道、桥梁或高架桥（双线）",
+    "cost.track_renewal_per_km": "既有铁路轨道更新（双线）",
+    "cost.civil.track_upgrade_per_km": "既有铁路路基和曲线改造（双线）",
     "cost.switch_each": "道岔或交叉，每个",
     "cost.depot_per_train_m": "每米铁路车队的车辆段和停车场",
     "cost.depot_per_bus": "每辆公交车的公交车场",

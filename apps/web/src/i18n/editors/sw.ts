@@ -216,11 +216,22 @@ export const editorsSw = {
   "rail.tunnel.tbm": "Handaki lililotobolewa (TBM)",
   "rail.structure": "Imeinuliwa juu ya",
   "rail.existingStructure": "Inatumia tena muundo uliopo",
-  "rail.renewsExisting": "Inakarabati reli iliyopo",
+  "rail.renewsExisting": "Inachukua nafasi ya reli iliyopo",
   "rail.renewsExistingHint":
     "Njia hii inachukua nafasi ya reli iliyopo kwenye mkondo uleule: kuwa juu yake si kosa, kwa hiyo hakuna onyo.",
   "rail.existingStructureHint":
     "Mahandaki, madaraja na viaduct zake tayari zipo (kama handaki la zamani la reli) na gharama ni ya ukarabati.",
+  "rail.construction": "Ujenzi",
+  "rail.construction.new": "Mpya",
+  "rail.construction.keep": "Hifadhi",
+  "rail.construction.renew": "Fanya upya",
+  "rail.construction.upgrade": "Boresha",
+  "rail.construction.newHint": "Hujengwa upya na gharama yake huhesabiwa kama ujenzi mpya.",
+  "rail.construction.keepHint": "Reli iliyopo inayobaki kama ilivyo: hakuna gharama ya ujenzi.",
+  "rail.construction.renewHint":
+    "Reli iliyopo inayofanywa upya kwa kiwango kilekile: reli, mataruma na kokoto mpya; miundo yake hukarabatiwa.",
+  "rail.construction.upgradeHint":
+    "Reli iliyopo inayoboreshwa: msingi imara na kona pana, njia, ishara na umeme mpya; miundo yake hukarabatiwa.",
   "rail.existingStation": "Ndani ya muundo uliopo",
   "rail.existingStationHint":
     "Sanduku au ukumbi wa kituo tayari upo; gharama ni ya ukarabati na kuweka vifaa.",

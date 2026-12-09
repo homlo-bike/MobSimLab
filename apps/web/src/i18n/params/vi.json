@@ -498,6 +498,8 @@
     "cost.station.cutting": "Ga trong hào hở",
     "cost.station.refurbish": "Cải tạo kết cấu nhà ga hiện có, mỗi ga",
     "cost.civil.refurbish_structure_per_km": "Cải tạo hầm, cầu hoặc cầu cạn hiện có, đường đôi",
+    "cost.track_renewal_per_km": "Thay mới đường ray của đường sắt hiện có, đường đôi",
+    "cost.civil.track_upgrade_per_km": "Nâng cấp nền đường và đường cong của đường sắt hiện có, đường đôi",
     "cost.switch_each": "Ghi hoặc giao cắt, mỗi cái",
     "cost.depot_per_train_m": "Depot và bãi đỗ mỗi mét đoàn xe đường sắt",
     "cost.depot_per_bus": "Depot xe buýt mỗi xe buýt",
