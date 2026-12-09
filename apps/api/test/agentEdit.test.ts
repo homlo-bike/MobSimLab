@@ -1,0 +1,278 @@
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { ConflictException, ForbiddenException, NotFoundException } from "@nestjs/common";
+import { describe, expect, it, vi } from "vitest";
+import { applyPatch, PatchError, parsePointer } from "../src/agents/json-patch";
+import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
+import type { AgentPrincipal } from "../src/agents/oauth.service";
+
+// Tool answers are JSON; the tests read into them freely.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Loose = any;
+
+const PROJECT = "11111111-1111-4111-8111-111111111111";
+const OTHER = "33333333-3333-4333-8333-333333333333";
+const VIEWER = "44444444-4444-4444-8444-444444444444";
+
+const RAILWAY = {
+  origin: [36.3, 33.5],
+  mode: "metro",
+  stations: [
+    { id: 1, name: "Central" },
+    { id: 2, name: "Harbour" },
+  ],
+  tracks: [{ id: 1, from: 1, to: 2 }],
+  switches: [],
+};
+
+async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boolean; raceTo?: number } = {}) {
+  const principal: AgentPrincipal = {
+    userId: "u1",
+    role: "user",
+    connectionId: "c1",
+    clientName: "Claude",
+    clientId: "client",
+    scopes,
+  };
+  const store: Record<string, { doc: unknown; version: number }> = {
+    railway: { doc: structuredClone(RAILWAY), version: 7 },
+  };
+  const known = (id: string) => {
+    if (id !== PROJECT && id !== VIEWER) throw new NotFoundException("Project not found");
+  };
+  const projects = {
+    drawings: vi.fn(async (_a: unknown, id: string, kind: string) => {
+      known(id);
+      const s = store[kind];
+      if (!s) return {};
+      return {
+        [kind]: {
+          kind,
+          schemaVersion: 1,
+          doc: structuredClone(s.doc),
+          version: s.version,
+          updatedAt: "2026-12-02T00:00:00.000Z",
+          updatedBy: { id: "u2", displayName: "Ana" },
+        },
+      };
+    }),
+    saveDrawing: vi.fn(async (_a: unknown, id: string, kind: string, doc: unknown, base: number | null) => {
+      known(id);
+      if (id === VIEWER) throw new ForbiddenException("your role on this project does not allow this");
+      if (over.raceTo !== undefined)
+        throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+      const cur = store[kind];
+      if ((cur?.version ?? null) !== base)
+        throw new ConflictException("someone else saved this drawing since you opened it");
+      store[kind] = { doc, version: (cur?.version ?? 0) + 1 };
+      return {
+        kind,
+        schemaVersion: 1,
+        doc,
+        version: store[kind].version,
+        updatedAt: "2026-12-09T08:00:00.000Z",
+        updatedBy: { id: "u1", displayName: "Me" },
+      };
+    }),
+  };
+  const deps = {
+    scenarios: {},
+    analysis: {},
+    access: {},
+    project: { projects, results: {}, contents: {}, plugins: {} },
+    instanceName: "Test",
+    listing: over.listing ?? false,
+  } as unknown as ToolDeps;
+  const server = buildMcpServer(principal, deps);
+  const [a, b] = InMemoryTransport.createLinkedPair();
+  await server.connect(a);
+  const client = new Client({ name: "test", version: "1" });
+  await client.connect(b);
+  const call = async (name: string, args: Record<string, unknown> = {}) => {
+    const r = (await client.callTool({ name, arguments: args })) as { content: Loose[]; isError?: boolean };
+    const text = r.content[0]?.text ?? "";
+    return { isError: r.isError ?? false, text, json: r.isError ? null : (JSON.parse(text) as Loose) };
+  };
+  return { client, call, projects, store };
+}
+
+describe("JSON Patch", () => {
+  const doc = { a: [1, 2, 3], b: { "c/d": 1, "e~f": 2 } };
+
+  it("reads JSON Pointers with their escapes", () => {
+    expect(parsePointer("")).toEqual([]);
+    expect(parsePointer("/b/c~1d")).toEqual(["b", "c/d"]);
+    expect(parsePointer("/b/e~0f")).toEqual(["b", "e~f"]);
+    expect(() => parsePointer("a")).toThrow(PatchError);
+    expect(() => parsePointer("/__proto__/x")).toThrow(PatchError);
+  });
+
+  it("applies each operation to a copy", () => {
+    const out = applyPatch(doc, [
+      { op: "add", path: "/a/1", value: 9 },
+      { op: "add", path: "/a/-", value: 4 },
+      { op: "remove", path: "/a/0" },
+      { op: "replace", path: "/b/c~1d", value: 5 },
+      { op: "copy", from: "/b/e~0f", path: "/g" },
+      { op: "move", from: "/g", path: "/h" },
+      { op: "test", path: "/h", value: 2 },
+    ]);
+    expect(out).toEqual({ a: [9, 2, 3, 4], b: { "c/d": 5, "e~f": 2 }, h: 2 });
+    expect(doc).toEqual({ a: [1, 2, 3], b: { "c/d": 1, "e~f": 2 } });
+  });
+
+  it("names the operation that fails and changes nothing", () => {
+    expect(() =>
+      applyPatch(doc, [
+        { op: "replace", path: "/a/0", value: 0 },
+        { op: "remove", path: "/a/7" },
+      ]),
+    ).toThrow("operation 1 (remove): /a/7: position 7 is past the end of a list of 3");
+    expect(() => applyPatch(doc, [{ op: "test", path: "/a/0", value: 2 }])).toThrow(
+      "does not hold the tested value",
+    );
+    expect(() => applyPatch(doc, [{ op: "replace", path: "/x", value: 1 }])).toThrow(
+      "/x is not in the document",
+    );
+    expect(() => applyPatch(doc, [{ op: "move", from: "/b", path: "/b/z" }])).toThrow("into itself");
+    expect(doc.a).toEqual([1, 2, 3]);
+  });
+
+  it("never writes to an object's prototype", () => {
+    expect(() => applyPatch({}, [{ op: "add", path: "/__proto__/polluted", value: 1 }])).toThrow(PatchError);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+});
+
+describe("edit_project_data", () => {
+  it("is listed only with the project:write permission", async () => {
+    const read = await connect(["project:read"], { listing: true });
+    expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("edit_project_data");
+    const write = await connect(["project:write"], { listing: true });
+    expect((await write.client.listTools()).tools.map((t) => t.name)).toContain("edit_project_data");
+    const unlisted = await connect(["project:read"]);
+    const r = await unlisted.call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Main" }],
+    });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("project:write");
+  });
+
+  it("saves a patch as a new version and records the agent", async () => {
+    const { call, projects, store } = await connect(["project:write"]);
+    const r = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/stations/0/name", value: "Main" }],
+    });
+    expect(r.isError).toBe(false);
+    expect(r.json).toMatchObject({ kind: "railway", saved: true, version: 8, previous_version: 7 });
+    expect((store.railway!.doc as typeof RAILWAY).stations[0]!.name).toBe("Main");
+    const [actor, , , , base] = projects.saveDrawing.mock.calls[0]!;
+    expect(actor).toMatchObject({
+      userId: "u1",
+      agent: { connectionId: "c1", client: "Claude", tool: "edit_project_data" },
+    });
+    expect(base).toBe(7);
+  });
+
+  it("saves a whole document for a part never saved", async () => {
+    const { call, store } = await connect(["project:write"]);
+    const r = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "depots",
+      base_version: null,
+      doc: { depots: [] },
+    });
+    expect(r.json).toMatchObject({ kind: "depots", version: 1 });
+    expect(store.depots!.doc).toEqual({ depots: [] });
+  });
+
+  it("refuses a stale version, a patch on nothing and both or neither of patch and doc", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    const stale = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 6,
+      patch: [{ op: "remove", path: "/stations/1" }],
+    });
+    expect(stale.isError).toBe(true);
+    expect(stale.text).toContain("railway is at version 7");
+    const never = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "depots",
+      base_version: 3,
+      doc: { depots: [] },
+    });
+    expect(never.text).toContain("pass base_version null");
+    const patchNothing = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "depots",
+      base_version: null,
+      patch: [{ op: "add", path: "/depots", value: [] }],
+    });
+    expect(patchNothing.text).toContain("send the whole doc instead");
+    const both = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      doc: RAILWAY,
+      patch: [{ op: "remove", path: "/stations/1" }],
+    });
+    expect(both.text).toContain("send either patch or doc");
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+  });
+
+  it("refuses a patch that cannot be applied and a document that does not fit its outline", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    const bad = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "remove", path: "/stations/5" }],
+    });
+    expect(bad.isError).toBe(true);
+    expect(bad.text).toContain("the patch was not applied: operation 0 (remove)");
+    const outline = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "remove", path: "/tracks" }],
+    });
+    expect(outline.isError).toBe(true);
+    expect(outline.text).toContain("does not fit its outline");
+    expect(outline.text).toContain("tracks");
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+  });
+
+  it("refuses when someone saves first, and where the user may not edit", async () => {
+    const race = await connect(["project:write"], { raceTo: 8 });
+    const r = await race.call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/mode", value: "tram" }],
+    });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("someone saved railway while this change was made");
+    const { call } = await connect(["project:write"]);
+    const viewer = await call("edit_project_data", {
+      project_id: VIEWER,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/mode", value: "tram" }],
+    });
+    expect(viewer.text).toContain("does not allow this");
+    const other = await call("edit_project_data", {
+      project_id: OTHER,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "replace", path: "/mode", value: "tram" }],
+    });
+    expect(other.text).toContain("Project not found");
+  });
+});

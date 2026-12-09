@@ -195,7 +195,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     );
     // The hint names every scope, so agents that follow it can also reach simulation runs.
     expect(r.headers["www-authenticate"]).toContain(
-      'scope="project:read analysis:run scenario:write simulation:run"',
+      'scope="project:read analysis:run scenario:write simulation:run project:write"',
     );
   });
 
@@ -228,7 +228,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     // The wrong verifier did not burn the code, so the right one still works once.
     expect(ok.status).toBe(200);
     expect(ok.body.token_type).toBe("Bearer");
-    expect(ok.body.scope).toBe("project:read analysis:run scenario:write simulation:run");
+    expect(ok.body.scope).toBe("project:read analysis:run scenario:write simulation:run project:write");
     tokens = ok.body;
     const again = await exchange(code, verifier);
     expect(again.body.error).toBe("invalid_grant");
@@ -254,6 +254,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "delete_agent_scenario",
         "design_line_network",
         "diff_scenarios",
+        "edit_project_data",
         "export_demand_zones",
         "export_gtfs",
         "export_network_gis",
