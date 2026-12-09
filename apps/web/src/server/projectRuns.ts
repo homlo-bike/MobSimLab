@@ -151,6 +151,7 @@ import { accessByScenario, spendingFrom } from "../features/benefits/run";
 import { loadWasmReach } from "../features/journey-planner/engine";
 import { withDemandRidership } from "../features/demand/ridership";
 import { tNow } from "../i18n/i18n";
+import { type RailEditAsk, type RailEditDone, railwayChange, railwayCheck } from "./railEdit";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
 import { chosenCurrency, convertTo, type ProjectCurrency, RATE_PREF } from "../features/costs/currency";
@@ -2167,3 +2168,41 @@ const NO_LINE_ROUTE: LineView = {
   level_crossings: [],
   crossing_wait_s: 0,
 };
+
+/**
+ * Purpose: change the project's railway as the railway tool does, for an agent (`railEdit.ts`), with the project's
+ * rail rules, vehicles and plugins in force. Output: the new railway to save, the id made and the tool's findings.
+ * Throws when the rail engine was not loaded, or with a message for the agent.
+ */
+export async function railwayEdit(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: RailEditAsk,
+  api: Pick<CostApi, "heights">,
+): Promise<RailEditDone> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      railwayChange((docs.railway ?? null) as Network | null, prefs, ask, (points) => api.heights(points)),
+    ),
+  );
+}
+
+/**
+ * Purpose: the railway tool's checks of the project's saved railway, for an agent. Output: null without a railway.
+ * Throws when the rail engine was not loaded.
+ */
+export async function railwayChecks(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  api: Pick<CostApi, "heights">,
+): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      railwayCheck((docs.railway ?? null) as Network | null, (points) => api.heights(points)),
+    ),
+  );
+}
