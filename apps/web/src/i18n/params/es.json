@@ -748,7 +748,11 @@
     "road.reroute_period_s": "Simulación vial, tráfico de fondo desde una matriz: cada cuánto busca cada coche una ruta más rápida mientras circula",
     "road.count_geh_ok": "Simulación vial, aforos: un aforo se cumple cuando el GEH entre coches contados y simulados por hora queda por debajo de este valor",
     "street.stop_junction_clearance_m": "Líneas de calle: avisar cuando una parada está más cerca que esto del cruce siguiente",
-    "analysis.transfer_walk_max_m": "Comprobaciones: recorrido a pie más largo entre las paradas más cercanas de dos líneas que se cruzan, para hacer trasbordo"
+    "analysis.transfer_walk_max_m": "Comprobaciones: recorrido a pie más largo entre las paradas más cercanas de dos líneas que se cruzan, para hacer trasbordo",
+    "platform.min_radius_m": "Radio mínimo de la vía junto a un andén",
+    "street.stop_berth_extra_m": "Longitud de la parada: bordillo que necesita cada autobús además de su propia longitud",
+    "street.vehicle_floor_height_mm": "Altura del piso del autobús en las puertas sobre la calzada",
+    "street.stop_max_step_mm": "Subida sin escalón: mayor escalón entre el bordillo y el piso del autobús"
   },
   "units": {
     "US$ million each (2023, PPP)": "millones de US$ cada uno (2023, PPA)",

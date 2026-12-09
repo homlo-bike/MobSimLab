@@ -1861,6 +1861,17 @@ export const editorsId = {
   "street.loadingAreas": "Tempat naik turun",
   "street.loadingAreasHelp":
     "Jumlah bus yang dapat menaikkan penumpang bersamaan di halte ini. Kosong: nilai pustaka. Jika beberapa layanan berbagi halte, angka terbesar yang dipakai.",
+  "street.stopLength": "Panjang (m)",
+  "street.stopLengthHelp":
+    "Panjang halte di sepanjang trotoar. Kosong: tidak diperiksa. Pemeriksaan memperingatkan bila lebih pendek dari kebutuhan area naik-turun.",
+  "street.kerbHeight": "Tinggi trotoar (mm)",
+  "street.brtRunning": "Jalur bus",
+  "street.brtRunningUnset": "Belum diatur",
+  "street.brtRunningMedian": "Di tengah jalan",
+  "street.brtRunningSide": "Di sepanjang tepi jalan",
+  "street.brtPassingLanes": "Lajur mendahului di stasiun",
+  "street.kerbHeightHelp":
+    "Tinggi trotoar atau peron di atas jalan. Kosong: tidak diperiksa. Pemeriksaan memperingatkan bila undakan ke lantai kendaraan terlalu besar untuk naik tanpa anak tangga.",
   "capacity.street.together":
     "Semua layanan jalan berjalan bersama: bus dari layanan berbeda bertemu di halte bersama dan mengantre saat semua tempat naik turun terisi.",
   "acc.title": "Akses ke tujuan",

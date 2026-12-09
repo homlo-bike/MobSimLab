@@ -1084,6 +1084,15 @@
   retrieved: 2026-11-16
   checked_via: none
 
+- id: itdp-brt-standard
+  title: "ITDP, The BRT Standard (2024 edition): scoring of busway alignment, platform-level boarding and the gap between bus and platform"
+  publisher: Institute for Transportation and Development Policy
+  url: https://itdp.org/library/standards-and-guides/the-bus-rapid-transit-standard/
+  licence: © ITDP; numbers cited as facts
+  access: free
+  retrieved: 2026-12-09
+  checked_via: search-snippet
+
 - id: tcrp-118
   title: TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority
   publisher: Transportation Research Board

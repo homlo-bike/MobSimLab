@@ -77,6 +77,11 @@ impl StationGeo {
     pub fn point(&self, a: f64, n: f64) -> P2 {
         self.centre.add(self.u.mul(a)).add(self.v.mul(n))
     }
+    /// Purpose: the smallest radius of the track along the platforms, m. Station tracks are straight
+    /// (ADR-0030 point 2), so this is infinite until stations can be curved.
+    pub fn platform_radius_m(&self) -> f64 {
+        f64::INFINITY
+    }
     /// Purpose: the connection point for an end and a set of station tracks, if it exists.
     pub fn connection(&self, end: u8, tracks: &[usize]) -> Option<&Connection> {
         self.connections

@@ -1907,6 +1907,17 @@ export const editorsZu = {
   "street.loadingAreas": "Izindawo zokulayisha",
   "street.loadingAreasHelp":
     "Amabhasi angalayisha abagibeli kulesi siteshi ngesikhathi esisodwa. Akunalutho: inani lomtapo. Uma imigqa yabelana ngesiteshi, kubalwa inombolo enkulu kakhulu.",
+  "street.stopLength": "Ubude (m)",
+  "street.stopLengthHelp":
+    "Ubude besitobhi eceleni konqenqema. Akunalutho: akuhlolwa. Ukuhlola kuyaxwayisa uma sifushane kunalokho okudingwa yizindawo zokulayisha.",
+  "street.kerbHeight": "Ukuphakama konqenqema (mm)",
+  "street.brtRunning": "Umzila wamabhasi",
+  "street.brtRunningUnset": "Akusethiwe",
+  "street.brtRunningMedian": "Phakathi nomgwaqo",
+  "street.brtRunningSide": "Eceleni konqenqema",
+  "street.brtPassingLanes": "Imizila yokudlula eziteshini",
+  "street.kerbHeightHelp":
+    "Ukuphakama konqenqema noma kweplatifomu ngaphezu komgwaqo. Akunalutho: akuhlolwa. Ukuhlola kuyaxwayisa uma isinyathelo esiya phansi emotweni sikhulu kakhulu ukuze ungene ngaphandle kwesitebhisi.",
   "capacity.street.together":
     "Yonke imigqa yemigwaqo yahamba ndawonye: amabhasi emigqa ehlukene ahlangana eziteshini ezabelwanayo futhi ame emgqeni lapho zonke izindawo zokulayisha zigcwele.",
   "acc.title": "Ukufinyelela ezindaweni",

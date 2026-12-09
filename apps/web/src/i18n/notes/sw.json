@@ -356,7 +356,10 @@
     "04549c99": "tathmini: viwango vya uhakika",
     "d70e623e": "tathmini: faida ya msongamano mdogo",
     "8947db2d": "tathmini: faida ya kutegemewa",
-    "1a185e53": "ukaguzi wa kutembea kubadilisha usafiri"
+    "1a185e53": "ukaguzi wa kutembea kubadilisha usafiri",
+    "b6150b53": "ukaguzi wa majukwaa kwenye mikunjo au miteremko",
+    "cc693d4f": "ukaguzi wa urefu wa kituo",
+    "e0851404": "ukaguzi wa kupanda bila ngazi"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1305,6 +1308,13 @@
     "3cb72455": "Kifaa cha kubadili njia cha SUMO huruhusu kila gari kuchagua njia upya kwa nyakati za safari lilizoona, hivyo magari huhama mtaa ambao njia moja imepewa mabasi. Kila sekunde 60 ni kawaida kwa mitaa ya mjini; 0 huzima kubadili njia ukiendesha.",
     "7c8bf643": "TAG M3.1 inataka zaidi ya 85% ya mitiririko iliyohesabiwa iwe na GEH chini ya 5 ili modeli ya mwaka wa msingi ikubaliwe. GEH hulinganisha magari yaliyohesabiwa na yaliyoigwa kwa saa ili mitiririko midogo na mikubwa ipimwe sawa.",
     "09c0284d": "Basi linalosimama kituoni kabla tu ya makutano huyaziba au huziba njia za kugeuka. Miongozo ya usanifu wa barabara huweka vituo vya kabla ya makutano angalau urefu wa basi nyuma ya mstari wa kusimama, au baada ya makutano. 0 huzima ukaguzi.",
-    "f22a31ac": "Njia mbili zinapokatiza, abiria hubadilisha kwenye vituo vilivyo karibu zaidi, na kutembea zaidi ya mita mia kadhaa hupoteza abiria. Vituo vya njia zote mbili karibu na makutano huweka ubadilishaji mfupi."
+    "f22a31ac": "Njia mbili zinapokatiza, abiria hubadilisha kwenye vituo vilivyo karibu zaidi, na kutembea zaidi ya mita mia kadhaa hupoteza abiria. Vituo vya njia zote mbili karibu na makutano huweka ubadilishaji mfupi.",
+    "56485a4b": "TSI INF huweka majukwaa mapya kando ya reli zenye nusu kipenyo cha angalau m 300: kwenye mikunjo mikali zaidi pengo kati ya milango na ukingo wa jukwaa ni pana mno kupanda kwa usalama bila ngazi. Kifungu kinahitaji kuthibitishwa.",
+    "2b99d742": "Kwenye mikunjo milango ya katikati au ncha za tramu hujitenga na ukingo wa jukwaa. Vituo ni bora kwenye reli iliyonyooka; chini ya takriban m 150 mapengo ni mapana mno kwa viti vya magurudumu.",
+    "1865497d": "Kila eneo la kupakia ni urefu wa basi pamoja na mita chache za kuingia na kutoka nyuma ya basi la mbele; kituo kinahitaji hivyo kwa kila eneo.",
+    "e1e8ff82": "Mabasi ya mjini ya sakafu ya chini, mabasi ya umeme ya waya na magari mengi ya BRT yana sakafu ya takriban mm 320 hadi 360 milangoni.",
+    "163ccd31": "Mabasi ya safari yana sakafu ya juu yenye ngazi mlangoni; mabasi ya mikoani ya kuingia chini takriban mm 340.",
+    "3453908d": "Basi la sakafu ya chini linaloinama hushusha mlango wake kwa takriban mm 70; kwa ukingo ulioinuliwa wa takriban mm 160 hadi 180, ngazi iliyobaki huvukwa kwa njia fupi ya mteremko.",
+    "742ffc18": "BRT Standard inatarajia kupanda kwa kiwango cha jukwaa: jukwaa kwenye kimo cha sakafu ya basi, na pengo dogo tu."
   }
 }

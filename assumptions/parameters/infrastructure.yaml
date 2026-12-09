@@ -633,6 +633,31 @@
       check: unverified
       rationale: Slower vehicles allow a steeper cant ramp, about 1:300 (BOStrab-TrR, figure to be checked).
 
+- key: platform.min_radius_m
+  label: Smallest radius of track along a platform
+  group: Infrastructure standards
+  unit: m
+  used_by: [platforms on curves or slopes check]
+  values:
+    - context:
+        mode: "*"
+      low: 300
+      central: 300
+      high: 500
+      basis: cited
+      sources: [tsi-inf]
+      check: unverified
+      rationale: "TSI INF places new platforms beside track of at least 300 m radius: on sharper curves the gap between the doors and the platform edge is too wide for safe, step-free boarding. Clause to be checked."
+    - context:
+        mode: [tram, light_rail]
+      low: 100
+      central: 150
+      high: 300
+      basis: educated-guess
+      sources: [mobsimlab-derivation]
+      check: unverified
+      rationale: "On curves the middle doors or the ends of a tram swing away from the platform edge. Stops are best on straight track; below about 150 m the gaps are too wide for wheelchairs."
+
 - key: platform.edge_offset_m
   label: Distance from track centre to the platform edge
   group: Infrastructure standards

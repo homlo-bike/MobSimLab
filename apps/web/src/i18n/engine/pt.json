@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} é construída para vias que se cruzam a {ratio} ({angle}). Estas vias cruzam-se a {actual_ratio} ({actual_angle}): altere o ângulo entre elas.",
   "rail.station.double_track_narrows": "Em {station} a via dupla funciona como via única: as vias de um lado ligam às vias {a} da estação e as do outro lado às vias {b}, por isso só a via {through} atravessa e os comboios dos dois sentidos partilham-na. Ligue os dois lados às mesmas duas vias da estação.",
   "rail.station.platform_short": "{station}: a plataforma {platform} é demasiado curta para um trem {train} mais {tolerance} de tolerância de parada.",
+  "rail.station.platform_curved": "{station}: a via junto à plataforma curva com raio {radius}, abaixo de {min}: o vão entre as portas do comboio e a borda da plataforma é largo demais para embarcar com segurança e sem degrau. Coloque a plataforma numa via mais reta.",
   "rail.station.terminus_no_crossover_ahead": "{station}: a extremidade da frente é um terminal sem travessão na aproximação: os trens não podem mudar de via para inverter a marcha.",
   "rail.station.terminus_no_crossover_rear": "{station}: a extremidade de trás é um terminal sem travessão na aproximação: os trens não podem mudar de via para inverter a marcha.",
   "rail.station.track_unreached": "Nenhuma via liga à via {track} de {station} em qualquer das pontas, por isso nenhum comboio chega à sua plataforma. Ligue-a à linha ou retire-a da estação.",

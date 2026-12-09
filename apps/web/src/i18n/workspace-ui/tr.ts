@@ -11,6 +11,25 @@ export const workspaceUiTr = {
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checkRule.brt_corridor": "BRT koridoru düzeni",
+  "checks.brtSide":
+    "{line}: otobüs yolu bordürler boyunca gidiyor; dönen ve park eden araçlar ile teslimatlar engel oluyor. BRT Standard yolun ortasındaki otobüs yoluna en yüksek puanı verir.",
+  "checks.brtNoPassing":
+    "{line}: istasyonlarda geçiş şeridi yok, bu yüzden perondaki otobüs arkadakileri bekletir ve ekspres seferler geçemez. BRT Standard istasyonlarda geçiş şeritleri önerir.",
+  "checkRule.stop_length": "Yükleme yerleri için durak uzunluğu",
+  "checkRule.step_free_stops": "Duraklarda basamaksız biniş",
+  "checks.stopShort":
+    "{line}: {stop} durağı {length} uzunluğunda, ancak {vehicle} araçlar için {areas} yükleme yeri {need} gerektirir. Otobüsler durağın arkasındaki şeritte kuyruk olur.",
+  "checks.stopStepUp":
+    "{line}: {stop} durağı: bordür {kerb} yüksekliğinde, araç tabanı {floor}, yukarı basamak {step}, {limit} değerinden fazla. Basamaksız biniş için bordürü yükseltin.",
+  "checks.stopStepDown":
+    "{line}: {stop} durağı: bordür {kerb} yüksekliğinde, {floor} araç tabanından {step} yukarıda, {limit} değerinden fazla. Bordürü alçaltın, yoksa kapılar üzerinde açılamaz.",
+  "checkRule.platform_width": "Peron genişliği",
+  "checkRule.platform_alignment": "Kurpta veya eğimde peronlar",
+  "checks.platformWidthSide":
+    "{mode}: yan peronlar {width} genişliğinde, en az {min} değerinden dar ({stations}). Bekleyenler kenardaki tehlike alanına sıkışır. Tasarım kurallarında genişletin.",
+  "checks.platformWidthIsland":
+    "{mode}: ada peronlar {width} genişliğinde, en az {min} değerinden dar ({stations}). Bekleyenler kenarlardaki tehlike alanlarına sıkışır. Tasarım kurallarında genişletin.",
   "checkRule.transfer_walk": "Aktarma yürüyüşü",
   "checks.transferWalk":
     "{a} ile {b} kesişiyor, ancak en yakın durakları {from} ile {to} arasında {distance} var, {limit} değerinden fazla: hat değiştirenler uzun yürür. Kesişmenin yakınına her hattın bir durağını koyun.",

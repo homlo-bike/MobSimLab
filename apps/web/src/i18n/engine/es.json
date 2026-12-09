@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} está hecho para vías que se cruzan a {ratio} ({angle}). Estas vías se cruzan a {actual_ratio} ({actual_angle}): cambia el ángulo entre ellas.",
   "rail.station.double_track_narrows": "En {station} la vía doble funciona como vía única: las vías de un lado llegan a las vías {a} de la estación y las del otro lado a las vías {b}, así que solo la vía {through} atraviesa la estación y los trenes de ambos sentidos la comparten. Conecte ambos lados a las mismas dos vías de la estación.",
   "rail.station.platform_short": "{station}: el andén {platform} es demasiado corto para un tren {train} más {tolerance} de tolerancia de parada.",
+  "rail.station.platform_curved": "{station}: la vía junto al andén describe una curva de radio {radius}, menor que {min}: el hueco entre las puertas del tren y el borde del andén es demasiado ancho para subir con seguridad y sin escalón. Sitúe el andén en una vía más recta.",
   "rail.station.terminus_no_crossover_ahead": "El extremo delantero de {station} es una terminal sin escape en la aproximación: los trenes no pueden cambiar de vía para volver.",
   "rail.station.terminus_no_crossover_rear": "El extremo trasero de {station} es una terminal sin escape en la aproximación: los trenes no pueden cambiar de vía para volver.",
   "rail.station.track_unreached": "Ninguna vía llega a la vía {track} de {station} por ningún extremo, así que ningún tren alcanza su andén. Conéctela a la línea o quítela de la estación.",

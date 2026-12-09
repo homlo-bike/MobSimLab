@@ -28,6 +28,7 @@ import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
+import type { BrtLayout } from "./saved";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
 import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
@@ -50,6 +51,8 @@ const CHIP: Record<Severity, string> = {
 export interface PanelActions {
   setName: (name: string) => void;
   setColor: (color: string) => void;
+  /** BRT lines: set how the busway is laid out. */
+  setBrtLayout: (layout: BrtLayout) => void;
   setMode: (mode: Mode) => void;
   setProfile: (p: VehicleProfile) => void;
   /** A catalogue vehicle by id, or null for the mode's typical vehicle. */
@@ -67,6 +70,8 @@ export interface PanelActions {
   setPointFeatures: (id: number, features: string[]) => void;
   /** Buses that can board at a stop at the same time; null for the library's number. */
   setPointAreas: (id: number, areas: number | null) => void;
+  /** Set a stop's length (m) or kerb height (mm); null clears it. */
+  setPointBuild: (id: number, field: keyof StopBuild, value: number | null) => void;
   deletePoint: (id: number) => void;
   optimise: () => void;
   clear: () => void;
@@ -120,6 +125,8 @@ interface Props {
   lineName: string;
   /** The line's colour (#rrggbb). */
   lineColor: string;
+  /** BRT lines: how the busway is laid out. */
+  brtLayout?: BrtLayout;
   view: LineView;
   profile: VehicleProfile;
   timing: Timing;
@@ -155,6 +162,8 @@ interface Props {
   actions: PanelActions;
   /** Facilities of the stops by point id. */
   stopFeatures?: Record<number, string[]>;
+  /** Length and kerb height the planner gave the stops, by point id. */
+  stopBuild?: Record<number, StopBuild>;
   /** Loading areas the planner gave the stops, by point id. */
   stopAreas?: Record<number, number>;
   /** Loading areas of a stop the planner gave none (`street.stop_loading_areas`). */
@@ -431,6 +440,35 @@ export function LinePanel(props: Props) {
             {t("street.doorsBoth")}
           </label>
         )}
+        {profile.mode === "brt" && (
+          <label className="flex items-center gap-2 text-xs text-slate-600">
+            {t("street.brtRunning")}
+            <select
+              className="rounded border border-slate-300 bg-white p-0.5"
+              value={props.brtLayout?.running ?? ""}
+              onChange={(e) => {
+                const rest = { ...props.brtLayout };
+                delete rest.running;
+                const v = e.target.value;
+                a.setBrtLayout(v === "median" || v === "side" ? { ...rest, running: v } : rest);
+              }}
+            >
+              <option value="">{t("street.brtRunningUnset")}</option>
+              <option value="median">{t("street.brtRunningMedian")}</option>
+              <option value="side">{t("street.brtRunningSide")}</option>
+            </select>
+          </label>
+        )}
+        {profile.mode === "brt" && (
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={props.brtLayout?.passing_lanes ?? false}
+              onChange={(e) => a.setBrtLayout({ ...props.brtLayout, passing_lanes: e.target.checked })}
+            />
+            {t("street.brtPassingLanes")}
+          </label>
+        )}
       </div>
 
       {view.points.length >= 2 && <Reliability view={view} />}
@@ -560,6 +598,28 @@ export function LinePanel(props: Props) {
                           }}
                         />
                       </label>
+                    )}
+                    {p.kind !== "via" && (
+                      <StopBuildField
+                        id={p.id}
+                        field="length_m"
+                        label={t("street.stopLength")}
+                        help={t("street.stopLengthHelp")}
+                        max={200}
+                        value={props.stopBuild?.[p.id]?.length_m}
+                        actions={a}
+                      />
+                    )}
+                    {p.kind !== "via" && (
+                      <StopBuildField
+                        id={p.id}
+                        field="kerb_height_mm"
+                        label={t("street.kerbHeight")}
+                        help={t("street.kerbHeightHelp")}
+                        max={1500}
+                        value={props.stopBuild?.[p.id]?.kerb_height_mm}
+                        actions={a}
+                      />
                     )}
                     <div className="flex items-center gap-1">
                       <span
@@ -979,5 +1039,50 @@ function StopSide({ id, actions: a, t }: { id: number; actions: PanelActions; t:
         {t("street.sideSwitch")}
       </button>
     </div>
+  );
+}
+
+/** A stop's length and kerb height as the planner set them (`SavedPoint.length_m`, `kerb_height_mm`). */
+export interface StopBuild {
+  length_m?: number;
+  kerb_height_mm?: number;
+}
+
+/** Purpose: a number field for a stop's length or kerb height; empty clears it. */
+function StopBuildField({
+  id,
+  field,
+  label,
+  help,
+  max,
+  value,
+  actions,
+}: {
+  id: number;
+  field: keyof StopBuild;
+  label: string;
+  help: string;
+  max: number;
+  value: number | undefined;
+  actions: PanelActions;
+}) {
+  return (
+    <label className="flex items-center gap-2 text-xs text-slate-600">
+      {label}
+      <input
+        type="number"
+        min={0}
+        max={max}
+        step={1}
+        className="w-16 rounded border border-slate-300 px-1 py-0.5"
+        title={help}
+        defaultValue={value ?? ""}
+        key={`${id}:${value ?? ""}`}
+        onBlur={(e) => {
+          const n = Math.round(Number(e.target.value));
+          actions.setPointBuild(id, field, e.target.value !== "" && n >= 0 ? Math.min(max, n) : null);
+        }}
+      />
+    </label>
   );
 }

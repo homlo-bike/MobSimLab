@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip}, {ratio} ({angle}) açıyla kesişen hatlar için yapılmıştır. Bu hatlar {actual_ratio} ({actual_angle}) açıyla kesişiyor: aralarındaki açıyı değiştirin.",
   "rail.station.double_track_narrows": "{station} boyunca çift hat tek hat gibi çalışıyor: bir taraftaki hatlar istasyon hatları {a}'ya, diğer taraftakiler {b}'ye bağlanıyor, bu yüzden yalnızca istasyon hattı {through} geçiyor ve iki yönün trenleri onu paylaşıyor. İki tarafı da aynı iki istasyon hattına bağlayın.",
   "rail.station.platform_short": "{station}: peron {platform}, bir {train} treni artı {tolerance} durma toleransı için çok kısa.",
+  "rail.station.platform_curved": "{station}: peron boyunca hat {radius} yarıçapla kıvrılıyor, {min} değerinin altında: tren kapıları ile peron kenarı arasındaki boşluk güvenli ve basamaksız biniş için fazla geniş. Peronu daha düz bir hatta koyun.",
   "rail.station.terminus_no_crossover_ahead": "{station}: ön uç, yaklaşımında geçiş makası olmayan bir son durak; trenler geri dönmek için hat değiştiremez.",
   "rail.station.terminus_no_crossover_rear": "{station}: arka uç, yaklaşımında geçiş makası olmayan bir son durak; trenler geri dönmek için hat değiştiremez.",
   "rail.station.track_unreached": "{station} istasyonundaki {track} numaralı istasyon hattına iki uçtan da hat bağlanmıyor, bu yüzden hiçbir tren perona ulaşamıyor. Onu hatta bağlayın ya da istasyondan çıkarın.",

@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} is gebouwd voor sporen die elkaar kruisen onder {ratio} ({angle}). Deze sporen kruisen onder {actual_ratio} ({actual_angle}): wijzig de hoek tussen beide.",
   "rail.station.double_track_narrows": "Door {station} werkt het dubbelspoor als enkelspoor: de sporen aan de ene kant sluiten aan op stationssporen {a} en die aan de andere kant op {b}, dus alleen stationsspoor {through} loopt door en treinen van beide richtingen delen het. Sluit beide kanten aan op dezelfde twee stationssporen.",
   "rail.station.platform_short": "{station}: perron {platform} is te kort voor een trein van het type {train} plus {tolerance} stoptolerantie.",
+  "rail.station.platform_curved": "{station}: het spoor langs het perron ligt in een boog met straal {radius}, kleiner dan {min}: de spleet tussen de treindeuren en de perronrand is te breed om veilig en drempelloos in te stappen. Leg het perron aan rechter spoor.",
   "rail.station.terminus_no_crossover_ahead": "{station}: het voorste einde is een eindpunt zonder overloopwissel op de nadering: treinen kunnen niet van spoor wisselen om te keren.",
   "rail.station.terminus_no_crossover_rear": "{station}: het achterste einde is een eindpunt zonder overloopwissel op de nadering: treinen kunnen niet van spoor wisselen om te keren.",
   "rail.station.track_unreached": "Geen spoor sluit aan weerszijden aan op stationsspoor {track} in {station}, dus geen trein bereikt het perron. Sluit het aan op de lijn of laat het weg uit het station.",

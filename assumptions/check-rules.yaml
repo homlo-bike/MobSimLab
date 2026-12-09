@@ -93,6 +93,27 @@
   sources: [tsi-inf]
   check: unverified
 
+- id: platform_width
+  label: Platform width
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - web.platform_width
+  fields: [side_platform_width_m, island_platform_width_m]
+  cite: EU TSI PRM
+  sources: [tsi-prm]
+  check: unverified
+
+- id: platform_alignment
+  label: Platforms on curves or slopes
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.station.platform_curved
+    - rail.terrain.station_street_falls
+  fields: [platform_min_radius_m]
+  cite: EU TSI INF
+  sources: [tsi-inf]
+  check: unverified
+
 - id: track_clearance
   label: Distance between tracks
   modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
@@ -197,6 +218,33 @@
     - street.line.stop_near_junction
   cite: Global Street Design Guide; TCQSM
   sources: [gdci-gsdg, tcqsm3]
+  check: unverified
+
+- id: stop_length
+  label: Stop length for its loading areas
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - web.stop_length
+  cite: TCQSM
+  sources: [tcqsm3]
+  check: unverified
+
+- id: step_free_stops
+  label: Step-free boarding at stops
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - web.stop_step
+  cite: BRT Standard
+  sources: [itdp-brt-standard]
+  check: unverified
+
+- id: brt_corridor
+  label: BRT corridor layout
+  modes: [brt]
+  messages:
+    - web.brt_corridor
+  cite: BRT Standard
+  sources: [itdp-brt-standard]
   check: unverified
 
 - id: line_directness

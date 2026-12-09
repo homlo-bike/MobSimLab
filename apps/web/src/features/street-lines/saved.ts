@@ -17,6 +17,18 @@ export interface SavedPoint {
   design?: StopDesign;
   /** Buses that can board at the stop at the same time; absent: the library's `street.stop_loading_areas`. */
   loading_areas?: number;
+  /** Length of the stop along the kerb, m; absent: not set (the stop length check skips it). */
+  length_m?: number;
+  /** Height of the kerb or platform above the road, mm; absent: not set (the step-free boarding check skips it). */
+  kerb_height_mm?: number;
+}
+
+/** How a BRT line's busway is laid out. */
+export interface BrtLayout {
+  /** In the middle of the road, or along the kerbs; absent: not set. */
+  running?: "median" | "side";
+  /** Stations have a passing lane, so buses can overtake a bus standing at the platform. */
+  passing_lanes?: boolean;
 }
 
 /** One street line: what the planner drew and set, plus the route last computed from it. */
@@ -41,6 +53,8 @@ export interface SavedStreetLine {
    * `depotId` and chosen again when the line or the depots change. New lines start with it.
    */
   depotAuto?: boolean;
+  /** BRT lines: how the busway is laid out (for the BRT corridor check); absent when not set. */
+  brt?: BrtLayout;
   /** The terminals the depot runs serve, as indexes into `points`. */
   depotStops: { out?: number; in?: number };
   /**

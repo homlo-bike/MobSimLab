@@ -748,7 +748,11 @@
     "road.reroute_period_s": "Symulacja drogowa, ruch tła z macierzy: jak często każde auto szuka w czasie jazdy szybszej trasy",
     "road.count_geh_ok": "Symulacja drogowa, pomiary ruchu: pomiar jest spełniony, gdy GEH między policzonymi a symulowanymi autami na godzinę jest poniżej tej wartości",
     "street.stop_junction_clearance_m": "Linie uliczne: ostrzegaj, gdy przystanek jest bliżej niż to od skrzyżowania przed nim",
-    "analysis.transfer_walk_max_m": "Kontrole: najdłuższe dojście między najbliższymi przystankami dwóch krzyżujących się linii przy przesiadce"
+    "analysis.transfer_walk_max_m": "Kontrole: najdłuższe dojście między najbliższymi przystankami dwóch krzyżujących się linii przy przesiadce",
+    "platform.min_radius_m": "Najmniejszy promień toru wzdłuż peronu",
+    "street.stop_berth_extra_m": "Długość przystanku: długość krawężnika potrzebna każdemu autobusowi poza jego własną długością",
+    "street.vehicle_floor_height_mm": "Wysokość podłogi autobusu przy drzwiach nad jezdnią",
+    "street.stop_max_step_mm": "Wsiadanie bez stopni: największy stopień między krawężnikiem a podłogą autobusu"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",

@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} dibuat untuk rel yang bersilangan pada {ratio} ({angle}). Rel-rel ini bersilangan pada {actual_ratio} ({actual_angle}): ubah sudut di antara keduanya.",
   "rail.station.double_track_narrows": "Di {station} jalur ganda berfungsi seperti jalur tunggal: rel di satu sisi tersambung ke rel stasiun {a} dan di sisi lain ke {b}, sehingga hanya rel stasiun {through} yang tembus dan kereta dari kedua arah memakainya bersama. Sambungkan kedua sisi ke dua rel stasiun yang sama.",
   "rail.station.platform_short": "{station}: peron {platform} terlalu pendek untuk kereta {train} ditambah toleransi berhenti {tolerance}.",
+  "rail.station.platform_curved": "{station}: rel di sepanjang peron melengkung dengan jari-jari {radius}, di bawah {min}: celah antara pintu kereta dan tepi peron terlalu lebar untuk naik dengan aman tanpa anak tangga. Letakkan peron di rel yang lebih lurus.",
   "rail.station.terminus_no_crossover_ahead": "Ujung depan {station} adalah terminus tanpa penyeberangan rel pada pendekatannya: kereta tidak dapat berpindah rel untuk berbalik arah.",
   "rail.station.terminus_no_crossover_rear": "Ujung belakang {station} adalah terminus tanpa penyeberangan rel pada pendekatannya: kereta tidak dapat berpindah rel untuk berbalik arah.",
   "rail.station.track_unreached": "Tidak ada rel yang tersambung ke rel stasiun {track} di {station} di ujung mana pun, sehingga tidak ada kereta yang mencapai peronnya. Sambungkan ke jalur atau hapus dari stasiun.",
