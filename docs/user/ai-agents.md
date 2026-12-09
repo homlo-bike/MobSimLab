@@ -106,6 +106,10 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `set_signal_corridor`, `remove_signal_corridor` | Makes or changes a signal corridor (its junctions along a street, whose travel the wave follows, the speed, the weight of each direction, on or off), or removes one | project:write |
 | `add_region`, `change_region`, `remove_region` | Draws a region by hand, changes a region's name, outline or values (land use, land value, tax revenue, density, jobs, GDP per person, employment), or removes one | project:write |
 | `set_zone_values` | Gives demand zones their own values (people, workers, jobs, schools, hospitals, visits, parking cost, centre zone) | project:write |
+| `read_project_values` | Project preferences: each assumption with the library's low, central and high values and the project's own values and reasons (by group, search or only changed ones), plus the currency, vehicle types and switches in use, the calendar, simulation years, visuals and saved files | project:read |
+| `set_project_values` | Sets the project's own assumption values with a reason, or clears them back to the library, and changes the currency, vehicle types and switches in use, the default turnout, the calendar (country, region, holidays), simulation years, visuals and which files are kept, as Project preferences does | project:write |
+| `read_fleet` | The fleet: each vehicle with its fleet number, home depot, year and status, counts per type, numbers used twice, own vehicle types, and when asked every vehicle type the project can use | project:read |
+| `change_fleet` | Adds vehicles of a type numbered on from a first number, changes vehicles (depot, year, status, number), removes vehicles, or removes an own vehicle type, as Project preferences → Vehicles does | project:write |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
@@ -183,6 +187,10 @@ An agent hands a file in one of two ways: in the call, as text or as base64 for 
 ### Projects and comments
 
 With **project:write** an agent creates, copies, renames and archives projects, opens .mslab files and sets the project area, with your rights: it may create projects only when your role on this MobSimLab may, and change a project only where you are an Owner or Editor (archiving: Owner). It reads and writes comments where you may comment. Comments it writes are in your name, and the audit trail names the agent. Agents do not change members, sharing or visibility, and do not delete projects or comments; those stay with people.
+
+### Project preferences and the fleet
+
+With **project:write** an agent sets the project's own assumption values, each with the reason you would give on the page, and the other parts of Project preferences. A value outside the library's low to high range is allowed and flagged, as on the page. It manages the fleet the same way: it adds vehicles with fleet numbers, home depot, year and status, and changes or removes them. New vehicle types come in with `import_vehicles`. Both save from the version the agent read, so a change someone made in the meantime is never overwritten.
 
 ### Agents in a shared project
 
