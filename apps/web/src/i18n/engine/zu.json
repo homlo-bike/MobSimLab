@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Izitobhi kuphela ezinohlangothi.",
   "street.line.stop_closed": "Ukwakheka komgwaqo kuthebhu ye-GIS kuvala {street} kumabhasi futhi awukho omunye umgwaqo eduze. Susa isiteshi noma unikeze amabhasi umzila ku-{street}.",
   "street.line.stop_moved": "Ukwakheka komgwaqo kuthebhu ye-GIS kuvala {from} kumabhasi, ngakho lesi siteshi sisetshenziswa kusuka ku-{to}, ibanga elingu-{distance}. Susa isiteshi noma unikeze amabhasi umzila ku-{from}.",
+  "street.line.stop_near_junction": "Lesi sitobhi singu-{distance} kuphela ngaphambi kwempambanompilo elandelayo, siseduze kuno-{limit}: imoto emi lapha ivimba impambanompilo noma imizila yokujika. Hambisa isitobhi emuva, noma ngale kwempambanompilo.",
   "street.line.stop_not_by_road": "Lesi sitobhi asikho eduze nomgwaqo osebenzisekayo.",
   "street.line.turning_detour": "Ukuphenduka kwengeza u-{extra} (u-{length} esikhundleni sika-{direct}). Cabanga ngokubeka isitobhi sokugcina lapho imoto ingaphenduka khona: isiteshi samabhasi, indlela yokuphenduka ezungezayo, isiyingi noma ibhulokhi engayizungeza.",
   "street.line.two_stops": "Ulayini udinga okungenani izitobhi ezimbili. Yenza amaphuzu abe yizitobhi.",

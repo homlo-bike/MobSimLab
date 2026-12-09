@@ -355,7 +355,8 @@
     "08129c5c": "kiểm tra hệ thống: các tuyến đường phố gặp nhau tại điểm dừng chung",
     "04549c99": "thẩm định: mức độ tin cậy",
     "d70e623e": "thẩm định: lợi ích bớt đông đúc",
-    "8947db2d": "thẩm định: lợi ích độ tin cậy"
+    "8947db2d": "thẩm định: lợi ích độ tin cậy",
+    "1a185e53": "kiểm tra quãng đi bộ chuyển tuyến"
   },
   "rationale": {
     "009596c6": "Tải trọng tham chiếu theo EN 15663 cho dịch vụ đô thị/ngoại ô; 6/m² là mức chật cứng.",
@@ -1302,6 +1303,8 @@
     "e48520c1": "Làn sóng xanh đặt thấp hơn tốc độ giới hạn một chút để ô tô đi theo nó gặp đèn xanh: khoảng 45 km/h trên đường 50 km/h. Mỗi hành lang có thể đặt tốc độ riêng.",
     "298bcb1f": "Đầu nối vùng đại diện cho các đường nơi chuyến đi của một vùng bắt đầu và kết thúc. Khoảng 300 m bao vài khối nhà quanh tâm một vùng đô thị; nếu không có đường cho ô tô gần như vậy thì lấy ba đường gần nhất. Dùng giá trị lớn hơn cho vùng nông thôn rộng.",
     "3cb72455": "Thiết bị định tuyến lại của SUMO cho mỗi ô tô chọn lại tuyến theo thời gian đi đã thấy, nên ô tô rời khỏi con đường có một làn đã giao cho xe buýt. Mỗi 60 giây là phổ biến cho đường đô thị; 0 tắt định tuyến lại khi đang chạy.",
-    "7c8bf643": "TAG M3.1 yêu cầu hơn 85% lưu lượng đếm được có GEH dưới 5 để chấp nhận mô hình năm cơ sở. GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau."
+    "7c8bf643": "TAG M3.1 yêu cầu hơn 85% lưu lượng đếm được có GEH dưới 5 để chấp nhận mô hình năm cơ sở. GEH so sánh ô tô đếm được và mô phỏng mỗi giờ sao cho lưu lượng nhỏ và lớn được đánh giá như nhau.",
+    "09c0284d": "Xe buýt dừng tại điểm dừng ngay trước giao lộ chắn giao lộ hoặc làn rẽ. Hướng dẫn thiết kế đường phố đặt điểm dừng trước giao lộ lùi sau vạch dừng ít nhất một chiều dài xe buýt, hoặc sau giao lộ. 0 tắt kiểm tra.",
+    "f22a31ac": "Nơi hai tuyến cắt nhau, hành khách chuyển tại các điểm dừng gần nhất, và đi bộ hơn vài trăm mét làm mất hành khách. Điểm dừng của cả hai tuyến gần chỗ giao nhau giữ quãng chuyển ngắn."
   }
 }

@@ -10,6 +10,10 @@ export const workspaceUiFa = {
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
+  "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
+  "checkRule.transfer_walk": "پیاده‌روی برای تعویض خط",
+  "checks.transferWalk":
+    "{a} و {b} یکدیگر را قطع می‌کنند، اما نزدیک‌ترین ایستگاه‌هایشان، {from} و {to}، {distance} از هم فاصله دارند، بیش از {limit}: مسافرانی که خط عوض می‌کنند راه زیادی پیاده می‌روند. نزدیک محل تقاطع برای هر خط ایستگاهی بگذارید.",
   "checks.spacingShort":
     "{line}: ایستگاه‌های {from} و {to} {distance} از هم فاصله دارند، نزدیک‌تر از کمترین فاصلهٔ {limit}.",
   "checks.spacingLong":

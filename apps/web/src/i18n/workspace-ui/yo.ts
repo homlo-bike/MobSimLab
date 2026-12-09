@@ -9,6 +9,10 @@ export const workspaceUiYo = {
   "checks.lastOpened": "bí ó ṣe wà nígbà tí a ṣí i kẹ́yìn",
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
+  "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",
+  "checkRule.transfer_walk": "Ìrìn láti pààrọ̀ ọkọ̀",
+  "checks.transferWalk":
+    "{a} àti {b} pàdé, ṣùgbọ́n àwọn ibùdó wọn tó súnmọ́ jùlọ, {from} àti {to}, jìnnà ní {distance}, ju {limit} lọ: àwọn tó ń pààrọ̀ ọkọ̀ ń rìn jìnnà. Fi ibùdó ọ̀nà kọ̀ọ̀kan sí ẹ̀gbẹ́ ibi tí wọ́n ti pàdé.",
   "checks.spacingShort":
     "{line}: ibùdó {from} àti {to} jìnnà sí ara wọn ní {distance}, wọ́n súnmọ́ ju àyè tó kúrú jù lọ ti {limit}.",
   "checks.spacingLong":

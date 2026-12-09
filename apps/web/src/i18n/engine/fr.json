@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Seuls les arrêts ont un côté.",
   "street.line.stop_closed": "Le profil de rue de l'onglet SIG ferme {street} aux bus et aucune autre rue n'est proche. Déplacez l'arrêt ou donnez une voie aux bus dans {street}.",
   "street.line.stop_moved": "Le profil de rue de l'onglet SIG ferme {from} aux bus, cet arrêt est donc desservi depuis {to}, à {distance}. Déplacez l'arrêt ou donnez une voie aux bus dans {from}.",
+  "street.line.stop_near_junction": "Cet arrêt n'est qu'à {distance} avant le carrefour suivant, moins de {limit} : un véhicule arrêté ici bloque le carrefour ou les voies de tourne-à-gauche et à droite. Reculez l'arrêt ou placez-le après le carrefour.",
   "street.line.stop_not_by_road": "Cet arrêt n'est pas à côté d'une route utilisable.",
   "street.line.turning_detour": "Le demi-tour ajoute {extra} ({length} au lieu de {direct}). Envisagez de placer le terminus là où le véhicule peut faire demi-tour : gare routière, boucle de retournement, giratoire ou pâté de maisons dont il peut faire le tour.",
   "street.line.two_stops": "Une ligne demande au moins deux arrêts. Transformez des points en arrêts.",
