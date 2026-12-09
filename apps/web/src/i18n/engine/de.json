@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "Sie können nur Ihre eigenen Kommentare löschen",
   "api.comments.only_edit_own_comments": "Sie können nur Ihre eigenen Kommentare bearbeiten",
   "api.comments.only_whole_thread_resolved": "nur ein ganzer Thread kann erledigt werden",
+  "api.comments.only_whole_thread_status": "nur ein ganzer Thread hat einen Status",
   "api.comments.project_too_many_comments": "dieses Projekt hat zu viele Kommentare",
   "api.comments.reply_first_comment_thread": "antworten Sie auf den ersten Kommentar des Threads",
   "api.economy.world_bank_unavailable": "Daten der World Bank sind gerade nicht verfügbar",

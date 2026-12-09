@@ -282,6 +282,12 @@ Tool set 0.47.0 adds the Story and Schematic tabs. `story.tools.ts` (`read_story
 
 Tool set 0.48.0 brings the stop spacing rule (#535) to agents. `check_design_rules` lists it (part `stop_spacing`, with the Checks panel's `spacingFindings`). A scenario linked to a project uses the project's own stop spacing range (`check.stop_spacing_min_m.<mode>`, `check.stop_spacing_max_m.<mode>`) in its analyses, and its rule settings (`useChecks`). `suggest_stop_locations` scores each suggestion against the rule (`stopRules`): the gaps along the route to the line's stops either side, against the range, shown as the rule setting wants it.
 
+Tool set 0.49.0 adds the Tables tab's own settings (`tables.tools.ts`): `read_table_settings` and `set_table_settings` through the bundle's `tableSettings` (`apps/web/src/server/tableSettings.ts`). It checks fare keys against the fare tables' parameters, formulas with the benefit editor's `formulaProblem`, and own criteria against the built-in ones. The API saves the one table's kind (`costs`, `fares`, `benefits` or `appraisal`) from the version read.
+
+Tool set 0.50.0 adds the GIS tab's other projects layers (`layers.tools.ts`): the snapshot is taken by the bundle's `otherProjectSnapshot` with the tab's own `takeSnapshot`, from the drawings of a project the user can read, and saved in this project's `other-projects` drawing from the version read.
+
+Tool set 0.51.0 adds the Create tab's plugin line tools (`kits.tools.ts`): the bundle's `pluginLineEdit` builds a cable car or ferry line with the mode kits' WebAssembly module, now part of the bundle, and saves it with the editors' own `spanSaved` and `waterSaved` (`apps/web/src/kits/lineSave.ts`), so the journey planner and noise map read the same line. The terrain profiles, water crossings and depths it needs are data calls answered by the API's terrain, street network and GEBCO services, as the page's routes answer them. The service zone estimate is worked out but not saved, as the page keeps a zone on the device.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

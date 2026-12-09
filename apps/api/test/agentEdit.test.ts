@@ -132,6 +132,15 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
       if (ask.action !== "read" && base !== 9) throw new ConflictException("someone else saved this drawing");
       return { version: ask.action === "read" ? 9 : 10, stations: [], ask };
     }),
+    tableSettings: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 2) throw new ConflictException("someone else saved this drawing");
+      return { versions: { fares: ask.action === "read" ? 2 : 3 }, ask };
+    }),
+    otherProjectSnapshot: vi.fn(async (_a: unknown, id: string) => ({
+      name: `Project ${id.slice(0, 4)}`,
+      snapshot: { lines: [], stops: [], depots: [], tracks: [] },
+      counts: { lines: 0, stops: 0, stations: 0, depots: 0 },
+    })),
     designChecks: vi.fn(async (_a: unknown, _id: string, ask: unknown) => ({
       rules: [],
       findings: [{ ask }],
@@ -990,5 +999,76 @@ describe("schematic tools", () => {
     expect(ask).toEqual({ action: "set", move: { Middle: [100, 200] }, labels: { West: 2 } });
     const stale = await call("change_schematic", { project_id: PROJECT, base_version: 8, reset: true });
     expect(stale.text).toContain("nothing was saved");
+  });
+});
+
+describe("Tables settings tools", () => {
+  it("reads and sets one table's settings with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    expect((await call("read_table_settings", { project_id: PROJECT })).json).toMatchObject({
+      versions: { fares: 2 },
+    });
+    const s = await call("set_table_settings", {
+      project_id: PROJECT,
+      table: "fares",
+      base_version: 2,
+      structure: "flat",
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "fares", versions: { fares: 3 } });
+    const [actor, , ask] = projectRuns.tableSettings.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "set_table_settings" } });
+    expect(ask).toEqual({ action: "set", table: "fares", structure: "flat" });
+    const costs = await call("set_table_settings", { project_id: PROJECT, table: "costs", base_version: 2 });
+    expect(costs.text).toContain("costs needs country");
+    const stale = await call("set_table_settings", { project_id: PROJECT, table: "fares", base_version: 1 });
+    expect(stale.text).toContain("nothing was saved");
+  });
+});
+
+describe("other project layer tools", () => {
+  it("shows another project, changes what shows, refreshes and removes it", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const add = await call("add_other_project_layer", {
+      project_id: PROJECT,
+      base_version: null,
+      other_project_id: VIEWER,
+      show: { depots: false },
+    });
+    expect(add.json).toMatchObject({
+      saved: true,
+      version: 1,
+      layers: [{ project_id: VIEWER, show: { lines: true, depots: false } }],
+    });
+    const changed = await call("change_other_project_layer", {
+      project_id: PROJECT,
+      base_version: 1,
+      other_project_id: VIEWER,
+      show: { tracks: false },
+    });
+    expect(changed.json.layers[0].show).toEqual({ lines: true, stops: true, depots: false, tracks: false });
+    const again = await call("add_other_project_layer", {
+      project_id: PROJECT,
+      base_version: 2,
+      other_project_id: VIEWER,
+    });
+    expect(again.json.layers).toHaveLength(1);
+    expect(again.json.layers[0].show.tracks).toBe(false);
+    expect(projectRuns.otherProjectSnapshot).toHaveBeenCalledTimes(2);
+    const self = await call("add_other_project_layer", {
+      project_id: PROJECT,
+      base_version: 3,
+      other_project_id: PROJECT,
+    });
+    expect(self.text).toContain("cannot show itself");
+    const gone = await call("remove_other_project_layer", {
+      project_id: PROJECT,
+      base_version: 3,
+      other_project_id: VIEWER,
+    });
+    expect(gone.json.layers).toEqual([]);
+    expect((await call("read_other_project_layers", { project_id: PROJECT })).json).toEqual({
+      version: 4,
+      layers: [],
+    });
   });
 });

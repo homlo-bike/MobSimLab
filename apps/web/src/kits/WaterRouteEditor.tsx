@@ -9,7 +9,8 @@ import { tNow, useI18n } from "../i18n/i18n";
 import { useConsoleMessage } from "../shell/messageConsole";
 import type { PluginLineInput } from "../features/journey-planner/network";
 import { contextLabel, findMode, projectValues, type PluginTool } from "../plugins/registry";
-import { loadKits, vesselType } from "./engine";
+import { loadKits } from "./engine";
+import { type WaterDoc, waterSaved, waterSettingsOf } from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
 import { Issues, Stat } from "./Issues";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
@@ -23,7 +24,7 @@ import {
   stationElement,
 } from "./mapLayers";
 import type { SavedPluginLine } from "./saved";
-import type { Kits, KitsLoader, LonLat, Pier, SpeedZone, Surroundings, WaterCall, WaterView } from "./types";
+import type { Kits, KitsLoader, LonLat, Pier, Surroundings, WaterView } from "./types";
 import {
   type DepthFetcher,
   depthKey,
@@ -36,20 +37,7 @@ import { engineErrorText } from "../i18n/engine";
 
 const PREFIX = "water";
 
-/** What the planner drew, saved with the project (on this device for an editor without `onSave`). */
-export interface WaterDoc {
-  name: string;
-  mode: string;
-  vessel: string;
-  piers: Pier[];
-  calls: WaterCall[];
-  zones: SpeedZone[];
-  headwayMin: number;
-  /** Planner's overrides, over the parameter values. */
-  layoverS: number | null;
-  paxPerCall: number | null;
-  speedKn: number | null;
-}
+export type { WaterDoc } from "./lineSave";
 
 type Tool = "pier" | "via" | "zone";
 
@@ -164,12 +152,11 @@ export function WaterRouteEditor({
     () => projectValues(doc.mode, doc.vessel, preferences),
     [doc.mode, doc.vessel, preferences],
   );
-  const vessel = useMemo(
-    () => vesselType(doc.vessel, values, doc.speedKn ? { service_speed_kn: doc.speedKn } : {}),
-    [doc.vessel, doc.speedKn, values],
+  const { vessel, layover, pax } = useMemo(
+    () => waterSettingsOf(doc, values),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the settings follow these fields of the drawing only
+    [doc.vessel, doc.speedKn, doc.layoverS, doc.paxPerCall, values],
   );
-  const layover = doc.layoverS ?? values["ferry.layover_s"] ?? 300;
-  const pax = doc.paxPerCall ?? Math.round(vessel.capacity * (values["ferry.pax_per_call_share"] ?? 0.5));
 
   // The route checks' surroundings: OpenStreetMap water, bridges and locks around the piers and via points,
   // fetched again when the line moves into another hundredth of a degree.
@@ -255,64 +242,9 @@ export function WaterRouteEditor({
   useEffect(() => {
     // Until the kit is loaded there is nothing new to say about the line.
     if (!view) return;
-    const order = doc.calls.map((c) => c.pier);
-    const n = order.length;
-    let line: PluginLineInput | null = null;
-    if (view.directions.length >= 2) {
-      const stops = order.map((p) => ({
-        name: doc.piers[p]?.name || tNow("ferry.pier", { n: p + 1 }),
-        lonlat: doc.piers[p]!.lonlat,
-      }));
-      // Stops are the calls in order; the backward direction visits them in reverse.
-      const fwd = view.directions[0]!.map((s, k) => ({ stop: k, run_s: s.run_s, dwell_s: s.dwell_s }));
-      const bwd = view.directions[1]!.map((s, k) => ({
-        stop: n - 1 - k,
-        run_s: s.run_s,
-        dwell_s: s.dwell_s,
-      }));
-      line = {
-        id: lineId ?? tool.id,
-        name: doc.name,
-        mode: doc.mode,
-        color,
-        stops,
-        directions: [fwd, bwd],
-        headwayS: doc.headwayMin * 60,
-      };
-    }
-    changed.current?.(line);
-    // Time a vessel lies at each pier per round trip: the dwell of each call both ways, the layover at the ends.
-    const docked = doc.piers.map(() => 0);
-    const at = (k: number, s: number) => {
-      const p = order[k];
-      if (p !== undefined && p < docked.length) docked[p]! += s;
-    };
-    if (view.directions.length >= 2 && n >= 2) {
-      view.directions[0]!.forEach((s, k) => at(k, s.dwell_s));
-      view.directions[1]!.forEach((s, k) => at(n - 1 - k, s.dwell_s));
-      at(0, view.layover_first_s);
-      at(n - 1, view.layover_last_s);
-    }
-    save.current?.({
-      kit: "water-route",
-      doc,
-      line,
-      noise:
-        view.legs.length && doc.headwayMin > 0
-          ? {
-              kit: "water-route",
-              mode: doc.mode,
-              vessel: doc.vessel,
-              headway_s: doc.headwayMin * 60,
-              legs: view.legs.map((l) => ({ path: l.path, length_m: l.length_m, time_s: l.time_s })),
-              berths: doc.piers.map((p, i) => ({
-                lonlat: p.lonlat,
-                name: p.name || tNow("ferry.pier", { n: i + 1 }),
-                docked_s: docked[i]!,
-              })),
-            }
-          : null,
-    });
+    const saved = waterSaved(doc, view, color, lineId ?? tool.id);
+    changed.current?.(saved.line);
+    save.current?.(saved);
   }, [view, doc, color, tool.id, lineId]);
 
   useEffect(() => {

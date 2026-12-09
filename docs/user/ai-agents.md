@@ -136,6 +136,13 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `set_story_chapter`, `remove_story_chapter` | Adds a chapter or changes one (title, text, map view, map layers, position), or removes one, as the Story panel does | project:write |
 | `read_schematic` | The Schematic tab's diagram: each station where the layout puts it, whether it was moved, its label place, name rotation and statuses; the lines, tariff zones and landmarks, and the toolbar's switches | project:read |
 | `change_schematic` | Moves stations on the diagram or back to the layout, places labels, rotates names, sets station statuses, draws tariff zones and landmarks, sets the toolbar's switches, or resets the layout, as the Schematic tab does | project:write |
+| `read_table_settings` | The Tables tab's own settings: the cost tables' country, the fare structure and fare values, the benefit formulas and own boardings, the appraisal's own criteria and base scenario | project:read |
+| `set_table_settings` | Changes one table's own settings as its panel does: the cost country, the fare structure and values, a benefit formula (checked as the editor checks it) or boardings, own appraisal criteria and their scores, or the base scenario | project:write |
+| `read_other_project_layers` | The other projects the GIS tab shows read-only on the map, which of their elements show, and when each snapshot was taken | project:read |
+| `add_other_project_layer`, `change_other_project_layer`, `remove_other_project_layer` | Shows another project you can view as a layer (a snapshot of its lines, stops, depots and tracks, taken again for one already shown), chooses which elements show, or stops showing it | project:write |
+| `read_plugin_lines` | The Create tab's plugin tools the project has on (cable car, ferry, service zone), with their modes and systems or vessel types, and each cable car and ferry line built as its editor shows it: stations or piers, towers and clearances, running time, headway, capacity, and the kit's findings | project:read |
+| `set_cable_car_line`, `set_ferry_line`, `remove_plugin_line` | Draws or changes a cable car line (stations, towers, line speed, cabin interval, longest span, over the terrain and buildings) or a ferry line (piers, calls with their via points, speed zones, headway, layover, passengers, checked against water, bridges, locks and depths), or removes one, as the editors do | project:write |
+| `estimate_service_zone` | The service zone tool's estimate for an on-demand zone (vehicles needed, wait, ride and door-to-door time, vehicle hours and kilometres) and, when asked, a simulated service day. Not saved, because the page keeps a zone on the device that drew it | project:read |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
@@ -225,6 +232,10 @@ With **project:write** an agent sets the project's own assumption values, each w
 ### Story and schematic
 
 An agent can write the story map that presents a project: each chapter has a title, a text, the map view it moves to and the map layers it shows. It can also lay out the schematic: positions are in metres east and north of the diagram's origin, and `read_schematic` gives the typical section length the diagram steps in. Moving a station lays the others out again around it, as dragging it in the Schematic tab does.
+
+### Cable car and ferry lines
+
+An agent draws the lines of the Create tab's plugin tools the way their editors do. A cable car line is a list of stations; its towers are placed within the longest span and keep the clearance over the terrain and the OpenStreetMap buildings, unless the agent gives them per section. A ferry line is a list of piers and the calls between them, with the points the route passes on the way; it is checked against OpenStreetMap water, bridges and locks and GEBCO depths. A station or pier within 60 m of one of the tool's other lines becomes that stop, as on the page. Each answer gives the line as the editor shows it, with the kit's findings, and the line is saved with the project from the version the agent read. An on-demand service zone can be estimated, but it is not saved, because the page keeps a zone on the device that drew it.
 
 ### Agents in a shared project
 
