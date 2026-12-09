@@ -75,4 +75,12 @@ export const commentsFr = {
     "Les lecteurs peuvent toujours lire les commentaires. Activez cette option pour qu’ils puissent aussi écrire des commentaires et des réponses, et changer le statut d’une discussion.",
   "comments.viewersLabel": "Les lecteurs peuvent commenter",
   "comments.viewersOwners": "Seuls les propriétaires du projet modifient ce réglage.",
+  "comments.kind.map-pin": "Épingle sur la carte",
+  "comments.kind.street": "Rue",
+  "comments.group.map-pin": "Épingles sur la carte",
+  "comments.group.street": "Rues",
+  "comments.pin.new": "Nouvelle épingle de commentaire",
+  "comments.pin.close": "Fermer",
+  "comments.pin.add": "Ajouter une épingle de commentaire",
+  "comments.pin.placing": "Touchez la carte à l’endroit de l’épingle (Échap pour arrêter)",
 } satisfies CommentsMessages;

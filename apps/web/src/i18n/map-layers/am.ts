@@ -37,6 +37,7 @@ export const mapLayersAm: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "ማቆሚያ ጣቢያዎች",
   "layers.element.streetSetups": "የመንገድ ቅንብሮች",
   "layers.element.regions": "ክልሎች",
+  "layers.element.comments": "በካርታው ላይ ያሉ አስተያየቶች",
   "layers.helper.buildings": "በመሠረተ ልማት አቅራቢያ ያሉ ሕንፃዎች",
   "layers.helper.streets": "መስመሮች የሚጠቀሙባቸው መንገዶች",
   "layers.tag.street": "የመንገድ አቀማመጥ",

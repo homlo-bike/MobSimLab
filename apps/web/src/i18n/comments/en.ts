@@ -75,6 +75,14 @@ export const commentsEn = {
     "Viewers can always read the comments. Turn this on to let them write comments and replies too, and change a thread's status.",
   "comments.viewersLabel": "Viewers may comment",
   "comments.viewersOwners": "Only the project's Owners change this.",
+  "comments.kind.map-pin": "Map pin",
+  "comments.kind.street": "Street",
+  "comments.group.map-pin": "Map pins",
+  "comments.group.street": "Streets",
+  "comments.pin.new": "New comment pin",
+  "comments.pin.close": "Close",
+  "comments.pin.add": "Add a comment pin",
+  "comments.pin.placing": "Tap the map where the pin goes (Esc to stop)",
 };
 
 /** A language's comment messages: every key of the English ones. */

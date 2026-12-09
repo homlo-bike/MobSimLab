@@ -74,4 +74,12 @@ export const commentsPl = {
     "Przeglądający zawsze mogą czytać komentarze. Włącz tę opcję, aby mogli też pisać komentarze i odpowiedzi oraz zmieniać status wątku.",
   "comments.viewersLabel": "Przeglądający mogą komentować",
   "comments.viewersOwners": "Zmieniają to tylko właściciele projektu.",
+  "comments.kind.map-pin": "Pinezka na mapie",
+  "comments.kind.street": "Ulica",
+  "comments.group.map-pin": "Pinezki na mapie",
+  "comments.group.street": "Ulice",
+  "comments.pin.new": "Nowa pinezka z komentarzem",
+  "comments.pin.close": "Zamknij",
+  "comments.pin.add": "Dodaj pinezkę z komentarzem",
+  "comments.pin.placing": "Stuknij mapę w miejscu pinezki (Esc, aby przerwać)",
 } satisfies CommentsMessages;

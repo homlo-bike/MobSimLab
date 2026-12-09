@@ -74,4 +74,12 @@ export const commentsHa = {
     "Masu kallo za su iya karanta sharhi koyaushe. Kunna wannan don su iya rubuta sharhi da amsoshi, su kuma canza matsayin tattaunawa.",
   "comments.viewersLabel": "Masu kallo za su iya yin sharhi",
   "comments.viewersOwners": "Mamallakan aikin ne kaɗai ke canza wannan.",
+  "comments.kind.map-pin": "Alamar taswira",
+  "comments.kind.street": "Titi",
+  "comments.group.map-pin": "Alamomin taswira",
+  "comments.group.street": "Tituna",
+  "comments.pin.new": "Sabuwar alamar sharhi",
+  "comments.pin.close": "Rufe",
+  "comments.pin.add": "Ƙara alamar sharhi",
+  "comments.pin.placing": "Taɓa taswira inda alamar za ta tafi (Esc don tsayawa)",
 } satisfies CommentsMessages;

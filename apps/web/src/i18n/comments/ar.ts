@@ -74,4 +74,12 @@ export const commentsAr = {
     "يستطيع المشاهدون دائمًا قراءة التعليقات. فعّل هذا الخيار ليتمكنوا أيضًا من كتابة التعليقات والردود وتغيير حالة المناقشة.",
   "comments.viewersLabel": "يمكن للمشاهدين التعليق",
   "comments.viewersOwners": "لا يغيّر هذا إلا مالكو المشروع.",
+  "comments.kind.map-pin": "دبوس على الخريطة",
+  "comments.kind.street": "شارع",
+  "comments.group.map-pin": "دبابيس الخريطة",
+  "comments.group.street": "الشوارع",
+  "comments.pin.new": "دبوس تعليق جديد",
+  "comments.pin.close": "إغلاق",
+  "comments.pin.add": "إضافة دبوس تعليق",
+  "comments.pin.placing": "انقر على الخريطة حيث تريد وضع الدبوس (Esc للإيقاف)",
 } satisfies CommentsMessages;

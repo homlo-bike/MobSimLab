@@ -74,4 +74,12 @@ export const commentsId = {
     "Pemirsa selalu dapat membaca komentar. Aktifkan ini agar mereka juga dapat menulis komentar dan balasan, serta mengubah status diskusi.",
   "comments.viewersLabel": "Pemirsa boleh berkomentar",
   "comments.viewersOwners": "Hanya Pemilik proyek yang mengubah ini.",
+  "comments.kind.map-pin": "Pin peta",
+  "comments.kind.street": "Jalan",
+  "comments.group.map-pin": "Pin peta",
+  "comments.group.street": "Jalan",
+  "comments.pin.new": "Pin komentar baru",
+  "comments.pin.close": "Tutup",
+  "comments.pin.add": "Tambah pin komentar",
+  "comments.pin.placing": "Ketuk peta di tempat pin akan diletakkan (Esc untuk berhenti)",
 } satisfies CommentsMessages;

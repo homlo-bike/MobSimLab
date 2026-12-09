@@ -1,0 +1,271 @@
+import type { GeoJSONSource, Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from "maplibre-gl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useI18n } from "../../i18n/i18n";
+import type { MessageKey } from "../../i18n/messages";
+import {
+  type CommentObjectType,
+  type CommentPoint,
+  PLACED_TYPES,
+  type ProjectComment,
+  statusOf,
+} from "./api";
+import { ObjectComments, useProjectComments } from "./Comments";
+
+/** Map layer ids of the comments placed on the map (layerStack `element:comments`). */
+export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
+const SOURCE = "cm-places";
+
+/** What each kind of placed object is called. */
+export const PLACED_KIND: Record<"map-pin" | "street", MessageKey> = {
+  "map-pin": "comments.kind.map-pin",
+  street: "comments.kind.street",
+};
+
+const OPEN = "#f59e0b";
+const CLOSED = "#94a3b8";
+const STREET = "#1d4ed8";
+
+/** One object placed on the map with comment threads: a map pin or a street. */
+export interface PlacedObject {
+  type: CommentObjectType;
+  id: string;
+  at: CommentPoint;
+  /** The street's name, when kept. */
+  label: string | null;
+  /** The first comment of its oldest thread, for a pin's name. */
+  first: string;
+  /** Threads not resolved, dismissed or archived. */
+  open: number;
+}
+
+/**
+ * Purpose: the objects placed on the map that have threads not archived, one per object at the point of its oldest
+ * thread. Inputs: the project's comments. Archived threads leave the map, as they leave their object.
+ */
+export function placedObjects(comments: readonly ProjectComment[]): PlacedObject[] {
+  const out = new Map<string, PlacedObject>();
+  for (const c of comments) {
+    if (c.parentId || !c.at || !PLACED_TYPES.includes(c.objectType)) continue;
+    const status = statusOf(c);
+    if (status === "archived") continue;
+    const k = `${c.objectType}:${c.objectId}`;
+    const o = out.get(k) ?? {
+      type: c.objectType,
+      id: c.objectId,
+      at: c.at,
+      label: c.label ?? null,
+      first: c.body,
+      open: 0,
+    };
+    if (status === "open") o.open++;
+    if (!o.label && c.label) o.label = c.label;
+    out.set(k, o);
+  }
+  return [...out.values()];
+}
+
+/** Purpose: a short name of a pin from its first comment. */
+export function pinName(text: string): string {
+  const line = text.trim().split("\n")[0] ?? "";
+  return line.length > 48 ? `${line.slice(0, 47)}…` : line;
+}
+
+/** What the card on the map shows: a placed object's threads, or a new pin being written. */
+type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "new"; at: CommentPoint };
+
+/**
+ * Purpose: the comments placed on the map (map pins and streets), drawn as a layer
+ * Map layers switches (`element:comments`), with a card to read and answer the threads of the one tapped, and for
+ * those who may comment a button to drop a new pin. Viewers see the pins and read them. Renders nothing outside a
+ * comments provider (the static viewer).
+ * Side effects: adds and removes the `cm-` source and layers on the map and listens to its clicks.
+ */
+export function MapComments({
+  map,
+  visible,
+  clickable = true,
+  focus,
+}: {
+  map: MapLibreMap | null;
+  /** The Map layers switch: the markers show. */
+  visible: boolean;
+  /** Tapping a marker opens it (off where a tool on the map takes the taps). */
+  clickable?: boolean;
+  /** An object to open, as the console's Comments tab asks (changes each time it asks). */
+  focus?: { type: CommentObjectType; id: string; n: number } | null;
+}) {
+  const { t } = useI18n();
+  const ctx = useProjectComments();
+  const comments = ctx?.comments;
+  const on = !!ctx;
+  const placed = useMemo(() => placedObjects(comments ?? []), [comments]);
+  const [card, setCard] = useState<Card | null>(null);
+  const [placing, setPlacing] = useState(false);
+
+  const data = useMemo(
+    () => ({
+      type: "FeatureCollection" as const,
+      features: placed.map((o) => ({
+        type: "Feature" as const,
+        geometry: { type: "Point" as const, coordinates: o.at },
+        properties: {
+          type: o.type,
+          id: o.id,
+          open: o.open,
+          count: o.open > 0 ? String(o.open) : "",
+          color: o.open > 0 ? OPEN : CLOSED,
+          stroke: o.type === "map-pin" ? "#ffffff" : STREET,
+        },
+      })),
+    }),
+    [placed],
+  );
+
+  // The markers, while switched on.
+  useEffect(() => {
+    if (!map || !visible || !on) return;
+    if (!map.getSource(SOURCE)) map.addSource(SOURCE, { type: "geojson", data: data as never });
+    else (map.getSource(SOURCE) as GeoJSONSource).setData(data as never);
+    if (!map.getLayer("cm-places"))
+      map.addLayer({
+        id: "cm-places",
+        type: "circle",
+        source: SOURCE,
+        paint: {
+          "circle-color": ["get", "color"],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 6, 16, 9],
+          "circle-stroke-color": ["get", "stroke"],
+          "circle-stroke-width": 2.5,
+        },
+      });
+    if (!map.getLayer("cm-places-count"))
+      map.addLayer({
+        id: "cm-places-count",
+        type: "symbol",
+        source: SOURCE,
+        layout: { "text-field": ["get", "count"], "text-size": 11, "text-allow-overlap": true },
+        paint: { "text-color": "#111827" },
+      });
+  }, [map, visible, on, data]);
+  useEffect(() => {
+    if (!map || !visible || !on) return;
+    return () => {
+      for (const id of [...MAP_COMMENT_LAYERS].reverse()) if (map.getLayer(id)) map.removeLayer(id);
+      if (map.getSource(SOURCE)) map.removeSource(SOURCE);
+    };
+  }, [map, visible, on]);
+
+  // Tap a marker to open its threads.
+  useEffect(() => {
+    if (!map || !visible || !clickable || !on) return;
+    const open = (e: MapLayerMouseEvent) => {
+      const p = e.features?.[0]?.properties;
+      if (p && typeof p.type === "string" && typeof p.id === "string")
+        setCard({ kind: "object", type: p.type as CommentObjectType, id: p.id });
+    };
+    const enter = () => (map.getCanvas().style.cursor = "pointer");
+    const leave = () => (map.getCanvas().style.cursor = "");
+    map.on("click", "cm-places", open);
+    map.on("mouseenter", "cm-places", enter);
+    map.on("mouseleave", "cm-places", leave);
+    return () => {
+      map.off("click", "cm-places", open);
+      map.off("mouseenter", "cm-places", enter);
+      map.off("mouseleave", "cm-places", leave);
+    };
+  }, [map, visible, clickable, on]);
+
+  // Dropping a pin: the next tap on the map says where.
+  useEffect(() => {
+    if (!map || !placing) return;
+    const canvas = map.getCanvas();
+    canvas.style.cursor = "crosshair";
+    const drop = (e: MapMouseEvent) => {
+      setCard({ kind: "new", at: [e.lngLat.lng, e.lngLat.lat] });
+      setPlacing(false);
+    };
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setPlacing(false);
+    map.once("click", drop);
+    window.addEventListener("keydown", esc);
+    return () => {
+      map.off("click", drop);
+      window.removeEventListener("keydown", esc);
+      canvas.style.cursor = "";
+    };
+  }, [map, placing]);
+
+  // The console's Comments tab asks to open a pin (the map is flown there by the tab).
+  const lastFocus = useRef(0);
+  useEffect(() => {
+    if (!focus || focus.n === lastFocus.current || !PLACED_TYPES.includes(focus.type)) return;
+    lastFocus.current = focus.n;
+    setCard({ kind: "object", type: focus.type, id: focus.id });
+  }, [focus]);
+
+  if (!ctx) return null;
+  const shown = card?.kind === "object" ? placed.find((o) => o.type === card.type && o.id === card.id) : null;
+  // A pin whose threads were all deleted or archived leaves the map, and its card closes.
+  const cardOpen = card?.kind === "new" || !!shown;
+  const title =
+    card?.kind === "new"
+      ? t("comments.pin.new")
+      : shown
+        ? shown.type === "map-pin"
+          ? pinName(shown.first) || t(PLACED_KIND["map-pin"])
+          : (shown.label ?? t(PLACED_KIND[shown.type as keyof typeof PLACED_KIND]))
+        : "";
+
+  return (
+    <div className="pointer-events-none absolute start-2 bottom-9 z-10 flex w-[min(22rem,calc(100%-1rem))] flex-col items-start gap-2">
+      {cardOpen && (
+        <section
+          aria-label={title}
+          className="pointer-events-auto flex max-h-[50vh] w-full flex-col gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-lg"
+        >
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate font-semibold">{title}</h3>
+              {shown && (
+                <p className="text-xs text-slate-500">
+                  {t(PLACED_KIND[shown.type as keyof typeof PLACED_KIND])}
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              className="icon-btn -mt-1 -me-1"
+              aria-label={t("comments.pin.close")}
+              onClick={() => setCard(null)}
+            >
+              ✕
+            </button>
+          </div>
+          {card?.kind === "new" ? (
+            <ObjectComments
+              type="map-pin"
+              id="new"
+              place={{ at: card.at }}
+              onAdded={(c) => setCard({ kind: "object", type: "map-pin", id: c.objectId })}
+            />
+          ) : shown ? (
+            <ObjectComments
+              type={shown.type}
+              id={shown.id}
+              place={{ at: shown.at, ...(shown.label ? { label: shown.label } : {}) }}
+            />
+          ) : null}
+        </section>
+      )}
+      {ctx.canComment && (
+        <button
+          type="button"
+          aria-pressed={placing}
+          className="btn pointer-events-auto min-h-10 bg-white text-sm shadow aria-pressed:bg-amber-100"
+          onClick={() => setPlacing((p) => !p)}
+        >
+          {placing ? t("comments.pin.placing") : t("comments.pin.add")}
+        </button>
+      )}
+    </div>
+  );
+}

@@ -74,4 +74,12 @@ export const commentsHi = {
     "दर्शक टिप्पणियाँ हमेशा पढ़ सकते हैं। इसे चालू करें ताकि वे टिप्पणियाँ और जवाब भी लिख सकें और चर्चा की स्थिति बदल सकें।",
   "comments.viewersLabel": "दर्शक टिप्पणी कर सकते हैं",
   "comments.viewersOwners": "इसे केवल प्रोजेक्ट के मालिक बदलते हैं।",
+  "comments.kind.map-pin": "मानचित्र पिन",
+  "comments.kind.street": "सड़क",
+  "comments.group.map-pin": "मानचित्र पिन",
+  "comments.group.street": "सड़कें",
+  "comments.pin.new": "नया टिप्पणी पिन",
+  "comments.pin.close": "बंद करें",
+  "comments.pin.add": "टिप्पणी पिन जोड़ें",
+  "comments.pin.placing": "मानचित्र पर वहाँ टैप करें जहाँ पिन लगाना है (रोकने के लिए Esc)",
 } satisfies CommentsMessages;

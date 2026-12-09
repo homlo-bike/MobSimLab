@@ -74,4 +74,12 @@ export const commentsPt = {
     "Leitores sempre podem ler os comentários. Ative esta opção para que também possam escrever comentários e respostas, e mudar o estado de uma conversa.",
   "comments.viewersLabel": "Leitores podem comentar",
   "comments.viewersOwners": "Só os proprietários do projeto alteram isto.",
+  "comments.kind.map-pin": "Alfinete no mapa",
+  "comments.kind.street": "Rua",
+  "comments.group.map-pin": "Alfinetes no mapa",
+  "comments.group.street": "Ruas",
+  "comments.pin.new": "Novo alfinete de comentário",
+  "comments.pin.close": "Fechar",
+  "comments.pin.add": "Adicionar um alfinete de comentário",
+  "comments.pin.placing": "Toque no mapa onde fica o alfinete (Esc para parar)",
 } satisfies CommentsMessages;

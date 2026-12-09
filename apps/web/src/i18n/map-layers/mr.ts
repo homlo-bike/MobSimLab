@@ -38,6 +38,7 @@ export const mapLayersMr: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "आगार",
   "layers.element.streetSetups": "रस्ता सेटअप",
   "layers.element.regions": "प्रदेश",
+  "layers.element.comments": "नकाशावरील टिप्पण्या",
   "layers.helper.buildings": "पायाभूत सुविधांजवळील इमारती",
   "layers.helper.streets": "मार्गिका वापरत असलेले रस्ते",
   "layers.tag.street": "रस्त्याची रचना",

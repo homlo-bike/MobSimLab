@@ -39,6 +39,7 @@ export const mapLayersBn: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "ডিপো",
   "layers.element.streetSetups": "রাস্তার সেটআপ",
   "layers.element.regions": "অঞ্চল",
+  "layers.element.comments": "মানচিত্রে মন্তব্য",
   "layers.helper.buildings": "অবকাঠামোর কাছের ভবন",
   "layers.helper.streets": "লাইনগুলোর ব্যবহৃত রাস্তা",
   "layers.tag.street": "রাস্তার বিন্যাস",

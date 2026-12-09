@@ -40,6 +40,7 @@ export const mapLayersHa: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Tashoshin ajiye",
   "layers.element.streetSetups": "Saitin tituna",
   "layers.element.regions": "Yankuna",
+  "layers.element.comments": "Sharhi a kan taswira",
   "layers.helper.buildings": "Gine-gine kusa da ababen more rayuwa",
   "layers.helper.streets": "Titunan da hanyoyi ke amfani da su",
   "layers.tag.street": "Tsarin tituna",

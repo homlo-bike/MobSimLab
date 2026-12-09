@@ -40,6 +40,7 @@ export const mapLayersTr: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Garajlar",
   "layers.element.streetSetups": "Sokak ayarları",
   "layers.element.regions": "Bölgeler",
+  "layers.element.comments": "Haritadaki yorumlar",
   "layers.helper.buildings": "Altyapıya yakın binalar",
   "layers.helper.streets": "Hatların kullandığı sokaklar",
   "layers.tag.street": "Sokak düzeni",

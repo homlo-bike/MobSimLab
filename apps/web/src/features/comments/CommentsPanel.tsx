@@ -5,7 +5,8 @@ import type { DepotsDoc } from "../depots/types";
 import type { Network } from "../railways/types";
 import type { StreetLinesDoc } from "../street-lines/saved";
 import type { CommentObjectType } from "./api";
-import { ObjectComments, objectKey, useOpenThreads } from "./Comments";
+import { ObjectComments, objectKey, useOpenThreads, useProjectComments } from "./Comments";
+import { pinName, placedObjects } from "./MapComments";
 
 /** One object a comment can be on, as the panel lists it. */
 export interface CommentableObject {
@@ -22,6 +23,8 @@ const GROUPS: { type: CommentObjectType; label: MessageKey }[] = [
   { type: "service-line", label: "comments.group.service-line" },
   { type: "street-line", label: "comments.group.street-line" },
   { type: "depot", label: "comments.group.depot" },
+  { type: "map-pin", label: "comments.group.map-pin" },
+  { type: "street", label: "comments.group.street" },
 ];
 
 /**
@@ -57,9 +60,23 @@ export function commentableObjects(
  * Purpose: comments for people who cannot open the editors (Commenters and Viewers): the objects with open
  * threads, and a choice of any object of the project to read its threads or start one.
  */
-export function CommentsPanel({ objects }: { objects: CommentableObject[] }) {
+export function CommentsPanel({ objects: drawn }: { objects: CommentableObject[] }) {
   const { t } = useI18n();
   const open = useOpenThreads();
+  // The map pins and commented streets too, by the point they keep.
+  const comments = useProjectComments()?.comments;
+  const placed = useMemo(() => placedObjects(comments ?? []), [comments]);
+  const objects = useMemo<CommentableObject[]>(
+    () => [
+      ...drawn,
+      ...placed.map((o) => ({
+        type: o.type,
+        id: o.id,
+        label: o.type === "map-pin" ? pinName(o.first) || t("comments.kind.map-pin") : (o.label ?? o.id),
+      })),
+    ],
+    [drawn, placed, t],
+  );
   const [chosen, setChosen] = useState<string>("");
   const byKey = useMemo(() => new Map(objects.map((o) => [objectKey(o.type, o.id), o])), [objects]);
   const withThreads = objects.filter((o) => open.has(objectKey(o.type, o.id)));
@@ -132,11 +149,20 @@ export function CommentsPanel({ objects }: { objects: CommentableObject[] }) {
           {current && (
             <div>
               <p className="font-medium">{current.label}</p>
-              <ObjectComments type={current.type} id={current.id} />
+              <ObjectComments type={current.type} id={current.id} place={placeOf(placed, current)} />
             </div>
           )}
         </>
       )}
     </section>
   );
+}
+
+/** Purpose: where a new thread on a map pin or street listed here goes: the point of its threads. */
+function placeOf(
+  placed: ReturnType<typeof placedObjects>,
+  o: CommentableObject,
+): { at: [number, number]; label?: string } | undefined {
+  const p = placed.find((x) => x.type === o.type && x.id === o.id);
+  return p ? { at: p.at, ...(p.label ? { label: p.label } : {}) } : undefined;
 }

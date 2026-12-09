@@ -74,4 +74,12 @@ export const commentsYo = {
     "Àwọn olùwò lè ka àròyé nígbà gbogbo. Tan èyí kí wọ́n lè kọ àròyé àti èsì pẹ̀lú, kí wọ́n sì yí ipò ìjíròrò padà.",
   "comments.viewersLabel": "Àwọn olùwò lè sọ àròyé",
   "comments.viewersOwners": "Àwọn olùní iṣẹ́ akanṣe nìkan ló ń yí èyí padà.",
+  "comments.kind.map-pin": "Pínì máàpù",
+  "comments.kind.street": "Òpópónà",
+  "comments.group.map-pin": "Àwọn pínì máàpù",
+  "comments.group.street": "Àwọn òpópónà",
+  "comments.pin.new": "Pínì àsọyé tuntun",
+  "comments.pin.close": "Pa á dé",
+  "comments.pin.add": "Fi pínì àsọyé kún un",
+  "comments.pin.placing": "Tẹ máàpù níbi tí pínì náà yóò wà (Esc láti dúró)",
 } satisfies CommentsMessages;
