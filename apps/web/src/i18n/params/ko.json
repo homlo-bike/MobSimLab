@@ -748,7 +748,8 @@
     "road.reroute_period_s": "도로 시뮬레이션, 행렬 기반 배경 교통: 각 승용차가 주행 중 더 빠른 경로를 찾는 간격",
     "road.count_geh_ok": "도로 시뮬레이션, 교통량 조사: 조사와 모의 시간당 승용차의 GEH가 이 값보다 작으면 충족",
     "street.stop_junction_clearance_m": "도로 노선: 정류장이 앞 교차로에 이 값보다 가까우면 경고",
-    "analysis.transfer_walk_max_m": "점검: 교차하는 두 노선의 가장 가까운 정류장 사이 환승을 위한 최대 보행 거리"
+    "analysis.transfer_walk_max_m": "점검: 교차하는 두 노선의 가장 가까운 정류장 사이 환승을 위한 최대 보행 거리",
+    "platform.min_radius_m": "승강장을 따라가는 선로의 최소 반경"
   },
   "units": {
     "US$ million each (2023, PPP)": "백만 달러/대(2023, PPP)",

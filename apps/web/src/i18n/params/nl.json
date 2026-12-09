@@ -748,7 +748,8 @@
     "road.reroute_period_s": "Wegsimulatie, achtergrondverkeer uit een matrix: hoe vaak elke auto onderweg een snellere route zoekt",
     "road.count_geh_ok": "Wegsimulatie, verkeerstellingen: een telling is gehaald als de GEH tussen getelde en gesimuleerde auto’s per uur onder deze waarde ligt",
     "street.stop_junction_clearance_m": "Straatlijnen: waarschuwen als een halte dichter dan dit bij het kruispunt ervoor ligt",
-    "analysis.transfer_walk_max_m": "Controles: langste looproute tussen de dichtstbijzijnde haltes van twee kruisende lijnen, om over te stappen"
+    "analysis.transfer_walk_max_m": "Controles: langste looproute tussen de dichtstbijzijnde haltes van twee kruisende lijnen, om over te stappen",
+    "platform.min_radius_m": "Kleinste boogstraal van het spoor langs een perron"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ per stuk (2023, KKP)",

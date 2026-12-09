@@ -356,7 +356,8 @@
     "04549c99": "ukuhlola: amazinga okwethemba",
     "d70e623e": "ukuhlola: inzuzo yokuminyana okuncane",
     "8947db2d": "ukuhlola: inzuzo yokuthembeka",
-    "1a185e53": "ukuhlola ukuhamba ukushintsha"
+    "1a185e53": "ukuhlola ukuhamba ukushintsha",
+    "b6150b53": "ukuhlola amaplatifomu emagobeni noma emithambekweni"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1305,6 +1306,8 @@
     "3cb72455": "Idivayisi ye-SUMO yokushintsha umzila ivumela imoto ngayinye ukuthi iphinde ikhethe umzila wayo ngezikhathi zohambo eyazibonayo, ngakho izimoto zisuka emgwaqweni lapho umzila owodwa unikezwe amabhasi. Njalo ngemizuzwana engu-60 kuvamile emigwaqweni yasedolobheni; u-0 uvala ukushintsha umzila ngesikhathi uhamba.",
     "7c8bf643": "I-TAG M3.1 ifuna ukuthi ngaphezu kuka-85% wokugeleza okubaliwe kube ne-GEH engaphansi kuka-5 ukuze imodeli yonyaka oyisisekelo yamukelwe. I-GEH iqhathanisa izimoto ezibaliwe nezilingisiwe ngehora ukuze ukugeleza okuncane nokukhulu kwahlulelwe ngokufanayo.",
     "09c0284d": "Ibhasi elimi esitobhini ngaphambi kwempambanompilo liyayivimba noma livimbe imizila yokujika. Imihlahlandlela yokuklama imigwaqo ibeka izitobhi ezingaphambi kwempambanompilo okungenani ubude bebhasi elilodwa ngemuva komugqa wokuma, noma ngale kwempambanompilo. U-0 uvala ukuhlola.",
-    "f22a31ac": "Lapho imizila emibili iphambana khona, abagibeli bashintsha ezitobhini eziseduze, futhi ukuhamba ngaphezu kwamamitha ambalwa angamakhulu kulahlekisa abagibeli. Izitobhi zemizila yomibili eduze kwendawo ephambana kuyo zigcina ukushintsha kufushane."
+    "f22a31ac": "Lapho imizila emibili iphambana khona, abagibeli bashintsha ezitobhini eziseduze, futhi ukuhamba ngaphezu kwamamitha ambalwa angamakhulu kulahlekisa abagibeli. Izitobhi zemizila yomibili eduze kwendawo ephambana kuyo zigcina ukushintsha kufushane.",
+    "56485a4b": "I-TSI INF ibeka amaplatifomu amasha eceleni kukajantshi onerediyasi okungenani engu-300 m: emagobeni aqinile igebe phakathi kweminyango nonqenqema lweplatifomu libanzi kakhulu ukuze kugitshelwe ngokuphepha ngaphandle kwesitebhisi. Isigatshana sidinga ukuhlolwa.",
+    "2b99d742": "Emagobeni iminyango ephakathi noma iziphetho zethilamu ziyasuka onqenqemeni lweplatifomu. Izitobhi zingcono kujantshi oqondile; ngaphansi kwangu-150 m amagebe abanzi kakhulu ezihlalweni zabakhubazekile."
   }
 }

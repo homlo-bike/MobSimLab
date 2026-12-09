@@ -748,7 +748,8 @@
     "road.reroute_period_s": "Mô phỏng đường phố, giao thông nền từ ma trận: mỗi ô tô tìm tuyến nhanh hơn khi đang chạy sau bao lâu",
     "road.count_geh_ok": "Mô phỏng đường phố, đếm xe: một lần đếm đạt khi GEH giữa ô tô đếm được và mô phỏng mỗi giờ dưới giá trị này",
     "street.stop_junction_clearance_m": "Tuyến đường phố: cảnh báo khi điểm dừng gần giao lộ phía trước hơn giá trị này",
-    "analysis.transfer_walk_max_m": "Kiểm tra: quãng đi bộ dài nhất giữa các điểm dừng gần nhất của hai tuyến cắt nhau để chuyển tuyến"
+    "analysis.transfer_walk_max_m": "Kiểm tra: quãng đi bộ dài nhất giữa các điểm dừng gần nhất của hai tuyến cắt nhau để chuyển tuyến",
+    "platform.min_radius_m": "Bán kính nhỏ nhất của đường ray dọc sân ga"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

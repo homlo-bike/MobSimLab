@@ -356,7 +356,8 @@
     "04549c99": "avaliação: níveis de confiança",
     "d70e623e": "avaliação: benefício de lotação",
     "8947db2d": "avaliação: benefício de confiabilidade",
-    "1a185e53": "verificação do percurso de transbordo"
+    "1a185e53": "verificação do percurso de transbordo",
+    "b6150b53": "verificação de plataformas em curva ou inclinação"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1305,6 +1306,8 @@
     "3cb72455": "O dispositivo de reencaminhamento do SUMO deixa cada carro escolher de novo a rota pelos tempos de viagem que viu, de modo que os carros deixam uma rua onde uma faixa passou para os ônibus. A cada 60 s é comum em ruas urbanas; 0 desliga o reencaminhamento em movimento.",
     "7c8bf643": "A TAG M3.1 pede que mais de 85% dos fluxos contados tenham GEH abaixo de 5 para aceitar um modelo do ano-base. O GEH compara carros contados e simulados por hora de modo que fluxos pequenos e grandes sejam julgados por igual.",
     "09c0284d": "Um autocarro parado numa paragem logo antes de um cruzamento bloqueia-o ou bloqueia as vias de viragem. Os guias de desenho de ruas colocam as paragens antes do cruzamento pelo menos um autocarro atrás da linha de paragem, ou depois do cruzamento. 0 desliga a verificação.",
-    "f22a31ac": "Onde duas linhas se cruzam, os passageiros transbordam nas paragens mais próximas, e um percurso a pé de mais de umas centenas de metros faz perder passageiros. Paragens de ambas as linhas perto do cruzamento mantêm o transbordo curto."
+    "f22a31ac": "Onde duas linhas se cruzam, os passageiros transbordam nas paragens mais próximas, e um percurso a pé de mais de umas centenas de metros faz perder passageiros. Paragens de ambas as linhas perto do cruzamento mantêm o transbordo curto.",
+    "56485a4b": "A ETI INF coloca as plataformas novas junto a vias com pelo menos 300 m de raio: em curvas mais apertadas o vão entre as portas e a borda da plataforma é largo demais para embarcar com segurança e sem degrau. Secção a verificar.",
+    "2b99d742": "Nas curvas, as portas do meio ou as extremidades de um elétrico afastam-se da borda da plataforma. As paragens ficam melhor em reta; abaixo de cerca de 150 m os vãos são largos demais para cadeiras de rodas."
   }
 }

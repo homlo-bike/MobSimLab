@@ -356,7 +356,8 @@
     "04549c99": "ocena: poziomy wiarygodności",
     "d70e623e": "ocena: korzyść z mniejszego tłoku",
     "8947db2d": "ocena: korzyść z niezawodności",
-    "1a185e53": "kontrola dojścia przy przesiadce"
+    "1a185e53": "kontrola dojścia przy przesiadce",
+    "b6150b53": "kontrola peronów na łukach lub spadkach"
   },
   "rationale": {
     "009596c6": "Obciążenia odniesienia wg EN 15663 dla komunikacji miejskiej i podmiejskiej; 6/m² jako stan maksymalnego zatłoczenia.",
@@ -1305,6 +1306,8 @@
     "3cb72455": "Urządzenie zmiany trasy w SUMO pozwala każdemu autu ponownie wybrać trasę według zaobserwowanych czasów przejazdu, więc auta omijają ulicę, na której pas oddano autobusom. Co 60 s to częsty wybór na ulicach miejskich; 0 wyłącza zmianę trasy w czasie jazdy.",
     "7c8bf643": "TAG M3.1 wymaga, by ponad 85% policzonych potoków miało GEH poniżej 5, aby przyjąć model roku bazowego. GEH porównuje policzone i symulowane auta na godzinę tak, by małe i duże potoki oceniać jednakowo.",
     "09c0284d": "Autobus stojący na przystanku tuż przed skrzyżowaniem blokuje je lub pasy do skrętu. Wytyczne projektowania ulic umieszczają przystanki przed skrzyżowaniem co najmniej długość autobusu za linią zatrzymania albo za skrzyżowaniem. 0 wyłącza kontrolę.",
-    "f22a31ac": "Gdzie dwie linie się krzyżują, pasażerowie przesiadają się na najbliższych przystankach, a dojście dłuższe niż kilkaset metrów zniechęca pasażerów. Przystanki obu linii blisko skrzyżowania skracają przesiadkę."
+    "f22a31ac": "Gdzie dwie linie się krzyżują, pasażerowie przesiadają się na najbliższych przystankach, a dojście dłuższe niż kilkaset metrów zniechęca pasażerów. Przystanki obu linii blisko skrzyżowania skracają przesiadkę.",
+    "56485a4b": "TSI INF lokalizuje nowe perony przy torach o promieniu co najmniej 300 m: na ostrzejszych łukach szczelina między drzwiami a krawędzią peronu jest zbyt szeroka do bezpiecznego wsiadania bez stopnia. Punkt do sprawdzenia.",
+    "2b99d742": "Na łukach środkowe drzwi lub końce tramwaju odsuwają się od krawędzi peronu. Przystanki najlepiej lokować na prostej; poniżej około 150 m szczeliny są zbyt szerokie dla wózków."
   }
 }

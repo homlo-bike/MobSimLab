@@ -356,7 +356,8 @@
     "04549c99": "değerlendirme: güven düzeyleri",
     "d70e623e": "değerlendirme: kalabalık faydası",
     "8947db2d": "değerlendirme: güvenilirlik faydası",
-    "1a185e53": "aktarma yürüyüşü kontrolü"
+    "1a185e53": "aktarma yürüyüşü kontrolü",
+    "b6150b53": "kurpta veya eğimde peron kontrolü"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1305,6 +1306,8 @@
     "3cb72455": "SUMO'nun yeniden rotalama cihazı her otomobilin gördüğü yolculuk sürelerine göre rotasını yeniden seçmesini sağlar; böylece otomobiller bir şeridi otobüslere verilen sokaktan uzaklaşır. Şehir sokakları için her 60 s yaygındır; 0 yolda yeniden rotalamayı kapatır.",
     "7c8bf643": "TAG M3.1, bir baz yıl modelinin kabulü için sayılan akımların %85'inden fazlasının GEH değerinin 5'in altında olmasını ister. GEH, küçük ve büyük akımlar aynı biçimde değerlendirilsin diye sayılan ve simüle edilen saatlik otomobilleri karşılaştırır.",
     "09c0284d": "Kavşaktan hemen önceki durakta duran otobüs kavşağı veya dönüş şeritlerini kapatır. Sokak tasarım kılavuzları kavşak önü durakları dur çizgisinden en az bir otobüs boyu geriye ya da kavşağın ötesine koyar. 0 kontrolü kapatır.",
-    "f22a31ac": "İki hattın kesiştiği yerde yolcular en yakın duraklarda aktarma yapar ve birkaç yüz metreden uzun yürüyüş yolcu kaybettirir. Kesişmenin yakınında iki hattın da durağı aktarmayı kısa tutar."
+    "f22a31ac": "İki hattın kesiştiği yerde yolcular en yakın duraklarda aktarma yapar ve birkaç yüz metreden uzun yürüyüş yolcu kaybettirir. Kesişmenin yakınında iki hattın da durağı aktarmayı kısa tutar.",
+    "56485a4b": "TSI INF yeni peronları en az 300 m yarıçaplı hatların yanına koyar: daha keskin kurplarda kapılar ile peron kenarı arasındaki boşluk güvenli ve basamaksız biniş için fazla geniştir. Madde kontrol edilmeli.",
+    "2b99d742": "Kurplarda tramvayın orta kapıları veya uçları peron kenarından uzaklaşır. Duraklar en iyi düz hatta olur; yaklaşık 150 m'nin altında boşluklar tekerlekli sandalye için fazla geniştir."
   }
 }

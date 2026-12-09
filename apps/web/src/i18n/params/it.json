@@ -748,7 +748,8 @@
     "road.reroute_period_s": "Simulazione stradale, traffico di fondo da una matrice: ogni quanto ogni auto cerca un percorso più rapido durante la marcia",
     "road.count_geh_ok": "Simulazione stradale, conteggi: un conteggio è rispettato quando il GEH tra auto contate e simulate all’ora è sotto questo valore",
     "street.stop_junction_clearance_m": "Linee su strada: avvisa quando una fermata è più vicina di così all'incrocio successivo",
-    "analysis.transfer_walk_max_m": "Controlli: percorso a piedi più lungo tra le fermate più vicine di due linee che si incrociano, per cambiare"
+    "analysis.transfer_walk_max_m": "Controlli: percorso a piedi più lungo tra le fermate più vicine di due linee che si incrociano, per cambiare",
+    "platform.min_radius_m": "Raggio minimo del binario lungo un marciapiede"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni di US$ cad. (2023, PPA)",
