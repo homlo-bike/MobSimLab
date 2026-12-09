@@ -292,6 +292,8 @@ export const tablesTa = {
   "cost.x.stations.underground": "நிலத்தடி நிலையங்கள்",
   "cost.x.stations.underground2": "நிலத்தடி நிலையங்கள், ஆழமானவை",
   "cost.x.stations.cutting": "வெட்டில் உள்ள நிலையங்கள்",
+  "cost.x.renewed": "{what}, பாதை புதுப்பிக்கப்பட்டது",
+  "cost.x.upgraded": "{what}, மேம்படுத்தப்பட்டது",
   "cost.x.refurbished": "{what}, புதுப்பிக்கப்பட்டது",
   "cost.x.trains": "{train} × {units}, {m} மீ. ரயில்கள்",
   "cost.x.depotFleet": "வாகனத் தொகுப்புக்குப் பணிமனை மற்றும் நிறுத்துமிடம்",
@@ -313,6 +315,7 @@ export const tablesTa = {
   "cost.x.ofOperating": "இயக்கச் செலவின் பங்கு",
   "cost.note.noTrains": "{name}: இன்னும் ரயில்கள், பணிமனை அல்லது சேவைக்குச் செலவு கணக்கிடப்படவில்லை: {why}",
   "cost.note.unpublished": "வழித்தடத்தை வெளியிட முடியவில்லை.",
+  "cost.note.keptTracks": "கட்டுமானச் செலவின்றி அப்படியே வைக்கப்படும் இருக்கும் ரயில்பாதை: {km} கி.மீ.",
   "cost.note.noLines":
     "ரயிலுக்கு இன்னும் வழித்தடங்கள் இல்லை, எனவே வாகனத் தொகுப்பு, பணிமனை அல்லது சேவைச் செலவு இல்லை.",
   "cost.unit.km": "கி.மீ.",

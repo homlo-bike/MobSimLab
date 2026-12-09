@@ -193,6 +193,14 @@ export const editorsIt = {
   "rail.signalName": "Nome del segnale",
   "rail.turnRound": "Inverti direzione (F)",
   "rail.deleteSignal": "Elimina segnale (Canc)",
+  "rail.changeover": "Punto di cambio di sistema",
+  "rail.changeover.joins": "Sistemi che si collegano qui: {modes}",
+  "rail.changeover.name": "Nome del punto di cambio di sistema",
+  "rail.changeover.modes": "Sistemi ferroviari che possono passare",
+  "rail.changeover.modesHint": "Nessuno selezionato: ogni sistema ferroviario che si collega qui.",
+  "rail.changeover.vehicles": "Veicoli che possono passare",
+  "rail.changeover.vehiclesHint": "Nessuno selezionato: qualsiasi veicolo di questi sistemi ferroviari.",
+  "rail.deleteChangeover": "Elimina punto di cambio (Canc)",
   "rail.deleteStation": "Elimina stazione (Canc)",
   "rail.deleteTrack": "Elimina binario (Canc)",
   "rail.deleteSwitch": "Elimina deviatoio (Canc)",
@@ -222,11 +230,22 @@ export const editorsIt = {
   "rail.tunnel.tbm": "Galleria scavata con TBM",
   "rail.structure": "Sopraelevata su",
   "rail.existingStructure": "Riutilizza una struttura esistente",
-  "rail.renewsExisting": "Rinnova una ferrovia esistente",
+  "rail.renewsExisting": "Sostituisce una ferrovia esistente",
   "rail.renewsExistingHint":
     "Il binario sostituisce la ferrovia esistente sullo stesso tracciato: sovrapporsi a essa non è un errore, quindi nessun avviso lo segnala.",
   "rail.existingStructureHint":
     "Gallerie, ponti e viadotti esistono già (come una vecchia galleria ferroviaria) e sono stimati come riqualificazione.",
+  "rail.construction": "Costruzione",
+  "rail.construction.new": "Nuova",
+  "rail.construction.keep": "Mantieni",
+  "rail.construction.renew": "Rinnova",
+  "rail.construction.upgrade": "Potenzia",
+  "rail.construction.newHint": "Costruita ex novo e stimata come nuova costruzione.",
+  "rail.construction.keepHint": "Una ferrovia esistente mantenuta com’è: nessun costo di costruzione.",
+  "rail.construction.renewHint":
+    "Una ferrovia esistente rinnovata a pari prestazioni: rotaie, traverse e ballast nuovi; le opere riqualificate.",
+  "rail.construction.upgradeHint":
+    "Una ferrovia esistente potenziata: piattaforma rinforzata e curve addolcite, binario, segnalamento e alimentazione nuovi; le opere riqualificate.",
   "rail.existingStation": "In una struttura esistente",
   "rail.existingStationHint":
     "Il cassone o l’atrio della stazione esiste già; si stimano riqualificazione e allestimento.",
@@ -385,6 +404,8 @@ export const editorsIt = {
     "Parte del doppio binario costruita come un solo binario che i treni usano in entrambi i sensi, come un ponte stretto. Una comunicazione a ogni estremità collega i due binari; il tratto resta a una lunghezza di comunicazione dalle estremità del binario.",
   "rail.hint.crossover": "Fai clic su un doppio binario per posizionare una comunicazione.",
   "rail.hint.signal": "Fai clic su un binario per posizionare un segnale. F inverte il segnale selezionato.",
+  "rail.hint.changeover":
+    "Fai clic dove binari di due sistemi ferroviari si collegano di proposito (per esempio un collegamento tram-treno) per segnare un punto di cambio di sistema.",
   "rail.hint.pan": "Trascina per spostare la mappa.",
   "rail.hint.line":
     "Fai clic sulle stazioni nell'ordine in cui il treno ferma. Invio o Esc completa il servizio.",
@@ -444,6 +465,7 @@ export const editorsIt = {
   "rail.tool.turnout": "Diramazione",
   "rail.tool.crossover": "Comunicazione",
   "rail.tool.signal": "Segnale",
+  "rail.tool.changeover": "Cambio di sistema",
   "rail.tool.pan": "Sposta la mappa",
   "rail.tool.line": "Crea servizio",
   "rail.edit.joinModes":

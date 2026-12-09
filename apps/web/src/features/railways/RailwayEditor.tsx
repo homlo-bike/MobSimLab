@@ -124,6 +124,7 @@ const HINTS: Record<RailTool, MessageKey> = {
   crossover: "rail.hint.crossover",
   signal: "rail.hint.signal",
   split: "rail.hint.split",
+  changeover: "rail.hint.changeover",
   pan: "rail.hint.pan",
   line: "rail.hint.line",
 };
@@ -670,6 +671,7 @@ export function RailwayEditor({
     const features = [
       ...(view?.layers.tracks.features ?? []),
       ...(view?.layers.signals.features ?? []).filter((f) => f.geometry.type === "LineString"),
+      ...(view?.layers.markers.features ?? []).filter((f) => f.properties.kind === "changeover"),
     ].filter((f) => sel && (f.properties.ref === sel.id || !!sel.more?.includes(f.properties.ref as number)));
     return { type: "FeatureCollection", features };
   }, [view, sel]);
@@ -681,7 +683,8 @@ export function RailwayEditor({
   const shared = useMemo(() => {
     if (!sel || !doc || !view) return null;
     const kind = kindOf(doc, sel.id, sigs(view));
-    if (!kind) return null;
+    // Changeover points are not among the objects others see or comment on.
+    if (!kind || kind === "changeover") return null;
     const ids = new Set([sel.id, ...(sel.more ?? [])]);
     const features = (["tracks", "platforms", "signals"] as const).flatMap((l) =>
       view.layers[l].features.filter((f) => ids.has(f.properties.ref as number)),

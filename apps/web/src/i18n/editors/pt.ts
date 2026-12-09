@@ -191,6 +191,14 @@ export const editorsPt = {
   "rail.signalName": "Nome do sinal",
   "rail.turnRound": "Inverter sentido (F)",
   "rail.deleteSignal": "Excluir sinal (Del)",
+  "rail.changeover": "Ponto de mudança de sistema",
+  "rail.changeover.joins": "Sistemas que se ligam aqui: {modes}",
+  "rail.changeover.name": "Nome do ponto de mudança de sistema",
+  "rail.changeover.modes": "Sistemas ferroviários que podem passar",
+  "rail.changeover.modesHint": "Nenhum marcado: qualquer sistema ferroviário que se liga aqui.",
+  "rail.changeover.vehicles": "Veículos que podem passar",
+  "rail.changeover.vehiclesHint": "Nenhum marcado: qualquer veículo destes sistemas ferroviários.",
+  "rail.deleteChangeover": "Eliminar ponto de mudança (Del)",
   "rail.deleteStation": "Excluir estação (Del)",
   "rail.deleteTrack": "Excluir via (Del)",
   "rail.deleteSwitch": "Excluir AMV (Del)",
@@ -221,11 +229,22 @@ export const editorsPt = {
   "rail.tunnel.tbm": "Túnel escavado com TBM",
   "rail.structure": "Elevado sobre",
   "rail.existingStructure": "Reutiliza uma estrutura existente",
-  "rail.renewsExisting": "Renova uma ferrovia existente",
+  "rail.renewsExisting": "Substitui uma ferrovia existente",
   "rail.renewsExistingHint":
     "A via substitui a ferrovia existente no mesmo traçado: sobrepor-se a ela não é um erro, por isso nenhum aviso o indica.",
   "rail.existingStructureHint":
     "Os seus túneis, pontes e viadutos já existem (como um antigo túnel ferroviário) e são orçados como reabilitação.",
+  "rail.construction": "Construção",
+  "rail.construction.new": "Nova",
+  "rail.construction.keep": "Manter",
+  "rail.construction.renew": "Renovar",
+  "rail.construction.upgrade": "Modernizar",
+  "rail.construction.newHint": "Construída de raiz e orçada como construção nova.",
+  "rail.construction.keepHint": "Uma ferrovia existente mantida como está: sem custo de construção.",
+  "rail.construction.renewHint":
+    "Uma ferrovia existente renovada por igual: carris, dormentes e balastro novos; as suas estruturas reabilitadas.",
+  "rail.construction.upgradeHint":
+    "Uma ferrovia existente modernizada: plataforma reforçada e curvas suavizadas, via, sinalização e energia novas; as suas estruturas reabilitadas.",
   "rail.existingStation": "Numa estrutura existente",
   "rail.existingStationHint":
     "A caixa ou o átrio da estação já existe; orça-se a reabilitação e o equipamento.",
@@ -383,6 +402,8 @@ export const editorsPt = {
     "Parte da via dupla construída como uma só via que os comboios usam nos dois sentidos, como uma ponte estreita. Uma comunicação em cada extremo liga as duas vias; o trecho fica a um comprimento de comunicação das pontas da via.",
   "rail.hint.crossover": "Clique em uma via dupla para colocar um travessão.",
   "rail.hint.signal": "Clique em uma via para colocar um sinal. F inverte o sentido do sinal selecionado.",
+  "rail.hint.changeover":
+    "Clique onde vias de dois sistemas ferroviários se ligam de propósito (por exemplo, uma ligação tram-train) para marcar um ponto de mudança de sistema.",
   "rail.hint.pan": "Arraste para mover o mapa.",
   "rail.hint.line":
     "Clique nas estações da linha na ordem em que os trens param nelas. Enter ou Esc conclui a linha.",
@@ -438,6 +459,7 @@ export const editorsPt = {
   "rail.tool.turnout": "AMV",
   "rail.tool.crossover": "Travessão",
   "rail.tool.signal": "Sinal",
+  "rail.tool.changeover": "Mudança de sistema",
   "rail.tool.pan": "Mover mapa",
   "rail.tool.line": "Criar linha de serviço",
   "rail.edit.joinModes":

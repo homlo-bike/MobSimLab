@@ -291,6 +291,8 @@ export const tablesDe = {
   "cost.x.stations.underground": "Stationen unterirdisch",
   "cost.x.stations.underground2": "Stationen unterirdisch, tief",
   "cost.x.stations.cutting": "Stationen im Einschnitt",
+  "cost.x.renewed": "{what}, erneuert",
+  "cost.x.upgraded": "{what}, ausgebaut",
   "cost.x.refurbished": "{what}, saniert",
   "cost.x.trains": "{train} × {units}, Züge von {m} m",
   "cost.x.depotFleet": "Betriebshof und Abstellung für die Flotte",
@@ -312,6 +314,7 @@ export const tablesDe = {
   "cost.x.ofOperating": "Anteil an den Betriebskosten",
   "cost.note.noTrains": "{name}: noch keine Züge, kein Betriebshof und kein Angebot berechnet: {why}",
   "cost.note.unpublished": "die Linie konnte nicht veröffentlicht werden.",
+  "cost.note.keptTracks": "Bestehende Bahn, die bleibt, wie sie ist, ohne Baukosten: {km} km.",
   "cost.note.noLines":
     "Die Bahn hat noch keine Linien, daher keine Kosten für Flotte, Betriebshof oder Angebot.",
   "cost.unit.km": "km",

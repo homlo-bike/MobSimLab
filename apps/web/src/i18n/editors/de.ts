@@ -193,6 +193,14 @@ export const editorsDe = {
   "rail.signalName": "Signalname",
   "rail.turnRound": "Umdrehen (F)",
   "rail.deleteSignal": "Signal löschen (Entf)",
+  "rail.changeover": "Systemwechselpunkt",
+  "rail.changeover.joins": "Hier treffen sich: {modes}",
+  "rail.changeover.name": "Name des Systemwechselpunkts",
+  "rail.changeover.modes": "Bahnsysteme, die durchfahren dürfen",
+  "rail.changeover.modesHint": "Nichts angekreuzt: jedes Bahnsystem, das hier anschließt.",
+  "rail.changeover.vehicles": "Fahrzeuge, die durchfahren dürfen",
+  "rail.changeover.vehiclesHint": "Nichts angekreuzt: jedes Fahrzeug dieser Bahnsysteme.",
+  "rail.deleteChangeover": "Systemwechselpunkt löschen (Entf)",
   "rail.deleteStation": "Station löschen (Entf)",
   "rail.deleteTrack": "Gleis löschen (Entf)",
   "rail.deleteSwitch": "Weiche löschen (Entf)",
@@ -222,11 +230,22 @@ export const editorsDe = {
   "rail.tunnel.tbm": "Schildvortrieb (TBM)",
   "rail.structure": "Hochlage auf",
   "rail.existingStructure": "Nutzt ein vorhandenes Bauwerk",
-  "rail.renewsExisting": "Erneuert eine bestehende Bahnstrecke",
+  "rail.renewsExisting": "Ersetzt eine bestehende Bahnstrecke",
   "rail.renewsExistingHint":
     "Das Gleis ersetzt die bestehende Bahn auf derselben Trasse: dass es auf ihr liegt, ist kein Fehler, also warnt keine Prüfung davor.",
   "rail.existingStructureHint":
     "Seine Tunnel, Brücken und Viadukte gibt es schon (etwa ein alter Eisenbahntunnel); sie werden als Sanierung gerechnet.",
+  "rail.construction": "Bau",
+  "rail.construction.new": "Neu",
+  "rail.construction.keep": "Behalten",
+  "rail.construction.renew": "Erneuern",
+  "rail.construction.upgrade": "Ausbauen",
+  "rail.construction.newHint": "Neu gebaut und als Neubau gerechnet.",
+  "rail.construction.keepHint": "Eine bestehende Bahn, die bleibt, wie sie ist: keine Baukosten.",
+  "rail.construction.renewHint":
+    "Eine bestehende Bahn, gleichwertig erneuert: neue Schienen, Schwellen und Schotter; ihre Bauwerke saniert.",
+  "rail.construction.upgradeHint":
+    "Eine bestehende Bahn, ausgebaut: tragfähigerer Unterbau und weitere Bögen, neues Gleis, neue Signaltechnik und Energieversorgung; ihre Bauwerke saniert.",
   "rail.existingStation": "In einem vorhandenen Bauwerk",
   "rail.existingStationHint":
     "Stationskasten oder Halle gibt es schon; gerechnet werden Sanierung und Ausbau.",
@@ -386,6 +405,8 @@ export const editorsDe = {
     "Teil der zweigleisigen Strecke, der als ein Gleis gebaut wird, das Züge in beide Richtungen nutzen, etwa eine schmale Brücke. Ein Gleiswechsel an jedem Ende verbindet die beiden Gleise; der Abschnitt hält eine Gleiswechsellänge Abstand zu den Enden des Gleises.",
   "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
+  "rail.hint.changeover":
+    "Klicken Sie dort, wo Gleise zweier Bahnsysteme absichtlich zusammentreffen (zum Beispiel bei einer Stadtbahn-Verknüpfung), um einen Systemwechselpunkt zu setzen.",
   "rail.hint.pan": "Ziehe, um die Karte zu verschieben.",
   "rail.hint.line":
     "Klicken Sie die Stationen der Linie in der Reihenfolge an, in der die Züge halten. Enter oder Esc beendet die Linie.",
@@ -447,6 +468,7 @@ export const editorsDe = {
   "rail.tool.turnout": "Weiche",
   "rail.tool.crossover": "Gleiswechsel",
   "rail.tool.signal": "Signal",
+  "rail.tool.changeover": "Systemwechsel",
   "rail.tool.pan": "Verschieben",
   "rail.tool.line": "Linie anlegen",
   "rail.edit.joinModes":

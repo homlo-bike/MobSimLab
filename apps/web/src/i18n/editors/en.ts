@@ -201,6 +201,14 @@ export const editorsEn = {
   "rail.signalName": "Signal name",
   "rail.turnRound": "Turn round (F)",
   "rail.deleteSignal": "Delete signal (Del)",
+  "rail.changeover": "System changeover point",
+  "rail.changeover.joins": "Railway systems that join here: {modes}",
+  "rail.changeover.name": "Changeover point name",
+  "rail.changeover.modes": "Railway systems that may pass",
+  "rail.changeover.modesHint": "None ticked: every railway system that joins here.",
+  "rail.changeover.vehicles": "Vehicles that may pass",
+  "rail.changeover.vehiclesHint": "None ticked: any vehicle of these railway systems.",
+  "rail.deleteChangeover": "Delete changeover point (Del)",
   "rail.deleteStation": "Delete station (Del)",
   "rail.deleteTrack": "Delete track (Del)",
   "rail.deleteSwitch": "Delete switch (Del)",
@@ -233,11 +241,22 @@ export const editorsEn = {
   "rail.landToBuyHint":
     "The track runs outside public roads: the cost tables add the land along it (not in tunnels or on bridges) and under the stations it reaches above ground, with compensation for buildings.",
   "rail.existingStructure": "Re-uses an existing structure",
-  "rail.renewsExisting": "Renews an existing railway",
+  "rail.renewsExisting": "Replaces an existing railway",
   "rail.renewsExistingHint":
     "The track replaces the existing railway on the same alignment: lying on top of it is no mistake, so no warning says so.",
   "rail.existingStructureHint":
     "Its tunnels, bridges and viaducts already exist (such as an old railway tunnel) and are costed as refurbished.",
+  "rail.construction": "Construction",
+  "rail.construction.new": "New",
+  "rail.construction.keep": "Keep",
+  "rail.construction.renew": "Renew",
+  "rail.construction.upgrade": "Upgrade",
+  "rail.construction.newHint": "Built new and costed as new construction.",
+  "rail.construction.keepHint": "An existing railway kept as it is: no construction cost.",
+  "rail.construction.renewHint":
+    "An existing railway renewed like for like: new rails, sleepers and ballast; its structures refurbished.",
+  "rail.construction.upgradeHint":
+    "An existing railway upgraded: stronger formation and eased curves, new track, signalling and power; its structures refurbished.",
   "rail.existingStation": "In an existing structure",
   "rail.existingStationHint":
     "The station box or hall already exists and is costed as refurbished and fitted out.",
@@ -396,6 +415,8 @@ export const editorsEn = {
     "Part of the double track built as one track that trains use both ways, such as a narrow bridge. A crossover at each end joins the two tracks; the stretch keeps a crossover's length clear of the track's ends.",
   "rail.hint.crossover": "Click on a double track to place a crossover.",
   "rail.hint.signal": "Click on a track to place a signal. F turns the selected signal round.",
+  "rail.hint.changeover":
+    "Click where tracks of two railway systems join on purpose (for example a tram-train link) to mark a system changeover point.",
   "rail.hint.pan": "Drag to move the map.",
   "rail.hint.line":
     "Click the stations of the line in the order trains call at them. Enter or Esc finishes the line.",
@@ -450,6 +471,7 @@ export const editorsEn = {
   "rail.tool.turnout": "Turnout",
   "rail.tool.crossover": "Crossover",
   "rail.tool.signal": "Signal",
+  "rail.tool.changeover": "System changeover",
   "rail.tool.pan": "Pan",
   "rail.tool.line": "Create service line",
   "rail.edit.joinModes":

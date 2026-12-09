@@ -192,6 +192,14 @@ export const editorsNl = {
   "rail.signalName": "Naam van het sein",
   "rail.turnRound": "Omdraaien (F)",
   "rail.deleteSignal": "Sein verwijderen (Del)",
+  "rail.changeover": "Systeemwisselpunt",
+  "rail.changeover.joins": "Systemen die hier aansluiten: {modes}",
+  "rail.changeover.name": "Naam van het systeemwisselpunt",
+  "rail.changeover.modes": "Spoorwegsystemen die mogen passeren",
+  "rail.changeover.modesHint": "Niets aangevinkt: elk spoorwegsysteem dat hier aansluit.",
+  "rail.changeover.vehicles": "Voertuigen die mogen passeren",
+  "rail.changeover.vehiclesHint": "Niets aangevinkt: elk voertuig van deze spoorwegsystemen.",
+  "rail.deleteChangeover": "Systeemwisselpunt verwijderen (Del)",
   "rail.deleteStation": "Station verwijderen (Del)",
   "rail.deleteTrack": "Spoor verwijderen (Del)",
   "rail.deleteSwitch": "Wissel verwijderen (Del)",
@@ -221,11 +229,22 @@ export const editorsNl = {
   "rail.tunnel.tbm": "Geboorde tunnel (TBM)",
   "rail.structure": "Verhoogd op",
   "rail.existingStructure": "Hergebruikt een bestaand kunstwerk",
-  "rail.renewsExisting": "Vernieuwt een bestaande spoorlijn",
+  "rail.renewsExisting": "Vervangt een bestaande spoorlijn",
   "rail.renewsExistingHint":
     "Het spoor vervangt de bestaande spoorlijn op hetzelfde tracé: erop liggen is geen fout, dus geen waarschuwing meldt dat.",
   "rail.existingStructureHint":
     "De tunnels, bruggen en viaducten bestaan al (zoals een oude spoortunnel) en worden als renovatie gerekend.",
+  "rail.construction": "Aanleg",
+  "rail.construction.new": "Nieuw",
+  "rail.construction.keep": "Behouden",
+  "rail.construction.renew": "Vernieuwen",
+  "rail.construction.upgrade": "Opwaarderen",
+  "rail.construction.newHint": "Nieuw gebouwd en gerekend als nieuwbouw.",
+  "rail.construction.keepHint": "Een bestaande spoorlijn die blijft zoals hij is: geen bouwkosten.",
+  "rail.construction.renewHint":
+    "Een bestaande spoorlijn gelijkwaardig vernieuwd: nieuwe rails, dwarsliggers en ballast; de kunstwerken gerenoveerd.",
+  "rail.construction.upgradeHint":
+    "Een bestaande spoorlijn opgewaardeerd: sterkere onderbouw en ruimere bogen, nieuw spoor, beveiliging en voeding; de kunstwerken gerenoveerd.",
   "rail.existingStation": "In een bestaand bouwwerk",
   "rail.existingStationHint": "De stationsbak of -hal bestaat al; gerekend worden renovatie en afbouw.",
   "rail.structure.auto": "Automatisch (verhoogde baan voor tram en metro, viaduct voor hoofdlijnen)",
@@ -383,6 +402,8 @@ export const editorsNl = {
     "Deel van het dubbelspoor dat als één spoor wordt gebouwd dat treinen in beide richtingen gebruiken, zoals een smalle brug. Een overloopwissel aan elk einde verbindt de twee sporen; het stuk blijft een overlooplengte van de einden van het spoor.",
   "rail.hint.crossover": "Klik op dubbelspoor om een overloopwissel te plaatsen.",
   "rail.hint.signal": "Klik op een spoor om een sein te plaatsen. F draait het gekozen sein om.",
+  "rail.hint.changeover":
+    "Klik waar sporen van twee spoorwegsystemen bewust op elkaar aansluiten (bijvoorbeeld een tramtreinverbinding) om een systeemwisselpunt te markeren.",
   "rail.hint.pan": "Sleep om de kaart te verschuiven.",
   "rail.hint.line":
     "Klik de stations van de lijn aan in de volgorde waarin de treinen er stoppen. Enter of Esc rondt de lijn af.",
@@ -438,6 +459,7 @@ export const editorsNl = {
   "rail.tool.turnout": "Wissel",
   "rail.tool.crossover": "Overloopwissel",
   "rail.tool.signal": "Sein",
+  "rail.tool.changeover": "Systeemwissel",
   "rail.tool.pan": "Verschuiven",
   "rail.tool.line": "Dienstlijn maken",
   "rail.edit.joinModes":

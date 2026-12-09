@@ -982,25 +982,128 @@ pub fn ends_met(dz: &Design) -> std::collections::BTreeSet<(u32, u8)> {
     out
 }
 
-/// Purpose: the track with a higher id than `id` whose free end meets the free end of `id` at `at`
-/// (see `ends_met`), so a meeting is judged once.
-fn met_by(dz: &Design, id: u32, at: P2) -> Option<u32> {
-    dz.network.tracks.iter().find_map(|u| {
-        if u.id <= id {
-            return None;
-        }
-        [(0u8, Some(&u.start)), (1u8, u.end.as_ref())]
-            .into_iter()
-            .find_map(|(e, a)| match a {
-                Some(Anchor::Free { x, y, .. })
-                    if dz.ends_met.contains(&(u.id, e))
-                        && P2::new(*x, *y).dist(at) <= ENDS_MEET_M =>
-                {
-                    Some(u.id)
+/// How near a system changeover point a join of two railway systems must be to be marked by it, m.
+pub const CHANGEOVER_M: f64 = 25.0;
+
+/// What a track joins at a join of two railway systems.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum JoinWhat {
+    /// A station of the other system.
+    Station,
+    /// A switch on a track of the other system.
+    Switch,
+    /// The free end of a track of the other system.
+    Track,
+}
+
+/// A place where a track joins a station, switch or track of another railway system.
+#[derive(Debug, Clone, PartialEq)]
+pub struct SystemJoin {
+    /// The joining track.
+    pub track: u32,
+    /// Its railway system.
+    pub mode: RailMode,
+    /// The railway system it joins.
+    pub other: RailMode,
+    /// What it joins.
+    pub what: JoinWhat,
+    /// Where, local metres.
+    pub at: P2,
+}
+
+/// Purpose: every place where a track joins a station, switch or track of another railway system:
+/// an end at a station or switch of another mode, or a free end on the free end of a track of
+/// another mode (one join for the pair, on the track with the higher id).
+/// Inputs: the built design, and the track being drawn (its free ends join nothing yet).
+pub fn system_joins(dz: &Design, draft: Option<u32>) -> Vec<SystemJoin> {
+    let net = &dz.network;
+    let mut out = Vec::new();
+    let mut free: Vec<(u32, RailMode, P2)> = Vec::new();
+    for t in &net.tracks {
+        let Some(g) = dz.track(t.id) else {
+            continue;
+        };
+        let mode = dz.track_mode(t.id);
+        for (e, a, q) in [
+            (0u8, Some(&t.start), g.centre.first()),
+            (1u8, t.end.as_ref(), g.centre.last()),
+        ] {
+            let (Some(a), Some(q)) = (a, q) else {
+                continue;
+            };
+            let (other, what) = match a {
+                Anchor::Station { station, .. } => (
+                    net.stations
+                        .iter()
+                        .find(|s| s.id == *station)
+                        .map(|s| dz.station_mode(s)),
+                    JoinWhat::Station,
+                ),
+                Anchor::Switch { switch, .. } => (
+                    dz.switch(*switch).map(|s| dz.track_mode(s.track)),
+                    JoinWhat::Switch,
+                ),
+                Anchor::Free { .. } => {
+                    if draft != Some(t.id) && dz.ends_met.contains(&(t.id, e)) {
+                        free.push((t.id, mode, q.p));
+                    }
+                    continue;
                 }
-                _ => None,
-            })
-    })
+            };
+            if let Some(other) = other.filter(|o| *o != mode) {
+                out.push(SystemJoin {
+                    track: t.id,
+                    mode,
+                    other,
+                    what,
+                    at: q.p,
+                });
+            }
+        }
+    }
+    for (i, a) in free.iter().enumerate() {
+        for b in &free[i + 1..] {
+            if a.0 != b.0 && a.1 != b.1 && a.2.dist(b.2) <= ENDS_MEET_M {
+                let (t, o) = if a.0 > b.0 { (a, b) } else { (b, a) };
+                out.push(SystemJoin {
+                    track: t.0,
+                    mode: t.1,
+                    other: o.1,
+                    what: JoinWhat::Track,
+                    at: t.2,
+                });
+            }
+        }
+    }
+    out
+}
+
+/// Purpose: the system changeover point that marks a join of two railway systems at `p`, if any
+/// (the nearest one within [`CHANGEOVER_M`]).
+pub fn changeover_at(net: &Network, p: P2) -> Option<&crate::model::Changeover> {
+    net.changeovers
+        .iter()
+        .map(|c| (c, P2::new(c.x, c.y).dist(p)))
+        .filter(|(_, d)| *d < CHANGEOVER_M)
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(c, _)| c)
+}
+
+/// Purpose: the railway systems that join at a system changeover point (empty when none do there),
+/// in the order of [`RailMode`].
+pub fn changeover_modes(
+    dz: &Design,
+    c: &crate::model::Changeover,
+    draft: Option<u32>,
+) -> Vec<RailMode> {
+    let mut modes: Vec<RailMode> = system_joins(dz, draft)
+        .into_iter()
+        .filter(|j| changeover_at(&dz.network, j.at).is_some_and(|m| m.id == c.id))
+        .flat_map(|j| [j.mode, j.other])
+        .collect();
+    modes.sort();
+    modes.dedup();
+    modes
 }
 
 fn validate(dz: &mut Design, draft: Option<u32>) {
@@ -1107,65 +1210,62 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 t.id,
             ));
         }
-        // A track joins a station or switch of another railway system, or meets the free end of a
-        // track of another one (once, from the track with the lower id).
-        let tm = dz.track_mode(t.id);
-        for (e, a) in [(0u8, Some(&t.start)), (1u8, t.end.as_ref())] {
-            let Some(a) = a else { continue };
-            let (other, what) = match a {
-                Anchor::Station { station, .. } => (
-                    net.stations
-                        .iter()
-                        .find(|s| s.id == *station)
-                        .map(|s| dz.station_mode(s)),
-                    "station",
+    }
+    // A track joins a station, switch or track of another railway system: on purpose at a system
+    // changeover point the planner marked, else a warning. A different gauge is an error either way.
+    for j in system_joins(dz, draft) {
+        let (pt, po) = (dz.params_for(j.mode), dz.params_for(j.other));
+        let (mode, other) = (j.mode.label_msg(), j.other.label_msg());
+        let text = match j.what {
+            JoinWhat::Station => msg!(
+                "rail.track.joins_other_system_station",
+                mode = mode,
+                other = other
+            ),
+            JoinWhat::Switch => msg!(
+                "rail.track.joins_other_system_switch",
+                mode = mode,
+                other = other
+            ),
+            JoinWhat::Track => msg!(
+                "rail.track.joins_other_system_track",
+                mode = mode,
+                other = other
+            ),
+        };
+        if (pt.gauge_mm - po.gauge_mm).abs() > 0.5 {
+            iss.push(Issue::error(
+                msg!(
+                    "rail.track.joins_other_gauge",
+                    joins = text,
+                    gauge = pt.gauge_mm.to_string(),
+                    other_gauge = po.gauge_mm.to_string()
                 ),
-                Anchor::Switch { switch, .. } => {
-                    (dz.switch(*switch).map(|s| dz.track_mode(s.track)), "switch")
-                }
-                Anchor::Free { x, y, .. } if dz.ends_met.contains(&(t.id, e)) => (
-                    met_by(dz, t.id, P2::new(*x, *y)).map(|u| dz.track_mode(u)),
-                    "track",
+                Some(j.at),
+                j.track,
+            ));
+        } else if changeover_at(&net, j.at).is_some() {
+            iss.push(Issue::info(
+                msg!(
+                    "rail.track.joins_other_system_marked",
+                    mode = j.mode.label_msg(),
+                    other = j.other.label_msg()
                 ),
-                Anchor::Free { .. } => (None, ""),
-            };
-            let Some(om) = other.filter(|om| *om != tm) else {
-                continue;
-            };
-            let (pt, po) = (dz.params_for(tm), dz.params_for(om));
-            let text = if what == "station" {
-                msg!(
-                    "rail.track.joins_other_system_station",
-                    mode = tm.label_msg(),
-                    other = om.label_msg()
-                )
-            } else if what == "track" {
-                msg!(
-                    "rail.track.joins_other_system_track",
-                    mode = tm.label_msg(),
-                    other = om.label_msg()
-                )
-            } else {
-                msg!(
-                    "rail.track.joins_other_system_switch",
-                    mode = tm.label_msg(),
-                    other = om.label_msg()
-                )
-            };
-            if (pt.gauge_mm - po.gauge_mm).abs() > 0.5 {
-                iss.push(Issue::error(
-                    msg!(
-                        "rail.track.joins_other_gauge",
-                        joins = text,
-                        gauge = pt.gauge_mm.to_string(),
-                        other_gauge = po.gauge_mm.to_string()
-                    ),
-                    g.centre.first().map(|q| q.p),
-                    t.id,
-                ));
-            } else {
-                iss.push(Issue::warning(text, g.centre.first().map(|q| q.p), t.id));
-            }
+                Some(j.at),
+                Some(j.track),
+            ));
+        } else {
+            iss.push(Issue::warning(text, Some(j.at), j.track));
+        }
+    }
+    // A changeover point where no tracks of two systems join does nothing.
+    for c in &net.changeovers {
+        if changeover_modes(dz, c, draft).is_empty() {
+            iss.push(Issue::warning(
+                msg!("rail.changeover.no_join"),
+                Some(P2::new(c.x, c.y)),
+                c.id,
+            ));
         }
     }
     // A running track that arrives on station tracks no track leaves at the other end: zoomed out,
@@ -1923,6 +2023,7 @@ mod tests {
             mode,
             storage_role: None,
             renews_existing: false,
+            existing_track: None,
             single: Vec::new(),
             design_profile: None,
         }
@@ -2440,6 +2541,137 @@ mod tests {
                 off_track(end)
             );
         }
+    }
+
+    #[test]
+    fn a_marked_changeover_turns_a_join_of_two_systems_into_information() {
+        use crate::model::Changeover;
+        let key = |dz: &Design, k: &str| {
+            dz.issues
+                .iter()
+                .filter(|i| i.msg.key == k)
+                .map(|i| i.severity)
+                .collect::<Vec<_>>()
+        };
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks
+            .push(straight(1, (-400.0, 0.0), (0.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (0.0, 0.0), (400.0, 0.0), Some(RailMode::Tram)));
+        // Free ends of two systems that meet: a warning, on one of the two tracks.
+        let dz = build(&net, None);
+        assert_eq!(
+            key(&dz, "rail.track.joins_other_system_track"),
+            [Severity::Warning]
+        );
+        let j = system_joins(&dz, None);
+        assert_eq!(j.len(), 1);
+        assert_eq!(
+            (j[0].track, j[0].mode, j[0].other, j[0].what),
+            (2, RailMode::Tram, RailMode::RegionalRail, JoinWhat::Track)
+        );
+        // Marked as a changeover point: information instead.
+        net.changeovers.push(Changeover {
+            id: 3,
+            name: "Tram-train link".into(),
+            x: 8.0,
+            y: 2.0,
+            modes: vec![RailMode::Tram, RailMode::RegionalRail],
+            vehicles: vec![],
+        });
+        assert_eq!(net.next_id(), 4);
+        let dz = build(&net, None);
+        assert!(key(&dz, "rail.track.joins_other_system_track").is_empty());
+        assert_eq!(
+            key(&dz, "rail.track.joins_other_system_marked"),
+            [Severity::Info]
+        );
+        assert!(key(&dz, "rail.changeover.no_join").is_empty());
+        let mut both = vec![RailMode::Tram, RailMode::RegionalRail];
+        both.sort();
+        assert_eq!(changeover_modes(&dz, &net.changeovers[0], None), both);
+        // The view lists it with the systems that join there.
+        let v = crate::view::view(&dz);
+        assert_eq!(v["changeovers"][0]["id"], 3);
+        assert_eq!(v["changeovers"][0]["joins"].as_array().unwrap().len(), 2);
+        // A different gauge stays an error, marked or not.
+        let mut narrow = net.clone();
+        let mut p = defaults().mode(RailMode::RegionalRail).clone();
+        p.gauge_mm = 1000.0;
+        narrow.params = Some(p);
+        let dz = build(&narrow, None);
+        assert_eq!(key(&dz, "rail.track.joins_other_gauge"), [Severity::Error]);
+        assert!(key(&dz, "rail.track.joins_other_system_marked").is_empty());
+        // A changeover point away from any join does nothing, and says so.
+        net.changeovers[0].x = 200.0;
+        net.changeovers[0].y = 100.0;
+        let dz = build(&net, None);
+        assert_eq!(
+            key(&dz, "rail.track.joins_other_system_track"),
+            [Severity::Warning]
+        );
+        assert_eq!(key(&dz, "rail.changeover.no_join"), [Severity::Warning]);
+        // It round-trips through the saved document, and is left out when there is none.
+        let back: Network = serde_json::from_value(serde_json::to_value(&net).unwrap()).unwrap();
+        assert_eq!(back.changeovers, net.changeovers);
+        net.changeovers.clear();
+        assert!(serde_json::to_value(&net)
+            .unwrap()
+            .get("changeovers")
+            .is_none());
+    }
+
+    #[test]
+    fn a_track_joining_a_station_of_another_system_at_a_changeover_is_information() {
+        use crate::model::{Changeover, Station};
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.stations.push(Station {
+            id: 1,
+            name: "Hub".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 0.0,
+            level: Level::Street,
+            side_platforms: 2,
+            island_platforms: 0,
+            platform_length_m: 120.0,
+            mode: None,
+        });
+        let mut t = straight(2, (0.0, 0.0), (500.0, 0.0), Some(RailMode::Tram));
+        t.start = Anchor::Station {
+            station: 1,
+            end: 1,
+            tracks: vec![0],
+        };
+        net.tracks.push(t);
+        let dz = build(&net, None);
+        let j = system_joins(&dz, None);
+        assert_eq!(j.len(), 1);
+        assert_eq!(j[0].what, JoinWhat::Station);
+        assert!(dz
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.track.joins_other_system_station"
+                && i.severity == Severity::Warning));
+        net.changeovers.push(Changeover {
+            id: 3,
+            name: String::new(),
+            x: j[0].at.x,
+            y: j[0].at.y,
+            modes: vec![],
+            vehicles: vec!["some-tram-train".into()],
+        });
+        let dz = build(&net, None);
+        assert!(!dz
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.track.joins_other_system_station"));
+        assert!(dz
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.track.joins_other_system_marked"
+                && i.severity == Severity::Info
+                && i.ref_id == Some(2)));
     }
 
     #[test]

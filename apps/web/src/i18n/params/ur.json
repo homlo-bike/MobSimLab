@@ -498,6 +498,8 @@
     "cost.station.cutting": "کھلی کٹنگ میں اسٹیشن",
     "cost.station.refurbish": "موجودہ اسٹیشن ڈھانچے کی تجدید، فی اسٹیشن",
     "cost.civil.refurbish_structure_per_km": "موجودہ سرنگ، پل یا وایاڈکٹ کی تجدید، دوہری پٹری",
+    "cost.track_renewal_per_km": "موجودہ ریلوے کی پٹری کی تجدید، دوہری پٹری",
+    "cost.civil.track_upgrade_per_km": "موجودہ ریلوے کی بنیاد اور موڑوں کا اپ گریڈ، دوہری پٹری",
     "cost.switch_each": "سوئچ یا کراسنگ، فی عدد",
     "cost.depot_per_train_m": "ریل بیڑے کے فی میٹر ڈپو اور پارکنگ",
     "cost.depot_per_bus": "فی بس بس ڈپو",

@@ -22,6 +22,10 @@ export type StorageRole = "layover" | "overnight" | "both";
 export type Bed = "auto" | "ballast" | "embedded";
 /** How underground stretches are built; auto: cut and cover on the first level, TBM on the second. */
 export type TunnelMethod = "auto" | "cut_and_cover" | "tbm";
+
+/** What the project does to an existing railway a track is (cost estimate): keep, renew or upgrade. */
+export type ExistingTrack = "keep" | "renew" | "upgrade";
+
 /** What carries elevated stretches; auto: elevated guideway for tram, light rail and metro, else viaduct. */
 export type Structure = "auto" | "elevated" | "viaduct" | "bridge";
 export type SwitchKind = "turnout" | "double_junction" | "crossover" | "scissors";
@@ -120,8 +124,14 @@ export interface Track {
   mode?: RailMode | null;
   /** Storage tracks: what trains stand there for; absent = not set (inferred). */
   storage_role?: StorageRole | null;
-  /** The track renews an existing railway on the same alignment: no warning that it lies on top of it. */
+  /** The track is built new on the alignment of an existing railway it replaces: no warning that it lies on top of it. */
   renews_existing?: boolean;
+  /**
+   * The track is an existing railway, and what the project does to it (cost estimate and appraisal): kept as it is
+   * (no construction cost), renewed like for like, or upgraded. It lies on the existing line on purpose, and its
+   * structures count as existing. Absent = new construction.
+   */
+  existing_track?: ExistingTrack;
   /**
    * Double track: stretches built as one track that trains use both ways (a single-track bridge), by their
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
@@ -178,6 +188,22 @@ export interface Signal {
   speed_kmh?: number | null;
 }
 
+/**
+ * A system changeover point: a place where tracks of two railway systems join on purpose (a tram-train link),
+ * with what may pass it. There, a join of two systems is information instead of a warning.
+ */
+export interface Changeover {
+  id: number;
+  name: string;
+  /** Local metres east and north. */
+  x: number;
+  y: number;
+  /** Railway systems whose trains may pass; empty or absent: those of the tracks that join here. */
+  modes?: RailMode[];
+  /** Catalogue vehicles (ids) that may pass; empty or absent: any vehicle of those systems. */
+  vehicles?: string[];
+}
+
 export interface Network {
   origin: LonLat;
   mode: RailMode;
@@ -203,6 +229,8 @@ export interface Network {
   lines?: ServiceLine[] | null;
   /** Findings the planner accepted, each with a reason; they then count as information. */
   accepted?: AcceptedFinding[];
+  /** System changeover points: where the planner joins tracks of two railway systems on purpose. */
+  changeovers?: Changeover[];
   /** The highest id the drawing ever gave, kept while it is above every id in use, so no id is given twice. */
   last_id?: number;
 }
@@ -574,6 +602,12 @@ export interface TurnoutOption {
 }
 
 /** Two tracks crossing; a same-level crossing is a conflict one train at a time may occupy. */
+export interface ChangeoverView {
+  id: number;
+  lonlat: LonLat;
+  joins: RailMode[];
+}
+
 export interface CrossingView {
   id: string;
   kind: "diamond" | "gradeseparated" | "clash";
@@ -705,6 +739,8 @@ export interface RailView {
   /** Design values and catalogue of every mode in the drawing. */
   modes: Partial<Record<RailMode, { params: ModeParams; turnouts: TurnoutOption[] }>>;
   crossings: CrossingView[];
+  /** System changeover points, with the railway systems that join at each (none: it marks no join). */
+  changeovers?: ChangeoverView[];
   level_crossings: LevelCrossingView[];
   signals: SignalView[];
   street_running: StreetRunningView[];

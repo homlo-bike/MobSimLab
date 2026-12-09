@@ -193,6 +193,14 @@ export const editorsZu = {
   "rail.signalName": "Igama lesiginali",
   "rail.turnRound": "Phendula (F)",
   "rail.deleteSignal": "Susa isiginali (Del)",
+  "rail.changeover": "Indawo yokushintsha uhlelo",
+  "rail.changeover.joins": "Izinhlelo ezihlangana lapha: {modes}",
+  "rail.changeover.name": "Igama lendawo yokushintsha uhlelo",
+  "rail.changeover.modes": "Izinhlelo zikajantshi ezivunyelwe ukudlula",
+  "rail.changeover.modesHint": "Akukho okukhethiwe: noma yiluphi uhlelo lukajantshi oluhlangana lapha.",
+  "rail.changeover.vehicles": "Izimoto ezivunyelwe ukudlula",
+  "rail.changeover.vehiclesHint": "Akukho okukhethiwe: noma yisiphi isimoto salezi zinhlelo zikajantshi.",
+  "rail.deleteChangeover": "Susa indawo yokushintsha uhlelo (Del)",
   "rail.deleteStation": "Susa isiteshi (Del)",
   "rail.deleteTrack": "Susa ujantshi (Del)",
   "rail.deleteSwitch": "Susa isishintshi (Del)",
@@ -223,11 +231,22 @@ export const editorsZu = {
   "rail.tunnel.tbm": "Umhubhe obhobozwe ngomshini (TBM)",
   "rail.structure": "Kuphakanyiswe phezu kwe-",
   "rail.existingStructure": "Isebenzisa kabusha isakhiwo esikhona",
-  "rail.renewsExisting": "Ivuselela ujantshi okhona",
+  "rail.renewsExisting": "Ithatha indawo kajantshi okhona",
   "rail.renewsExistingHint":
     "Lo mzila uthatha indawo kajantshi okhona emzileni ofanayo: ukuba phezu kwawo akulona iphutha, ngakho asikho isexwayiso.",
   "rail.existingStructureHint":
     "Imihubhe yawo, amabhuloho nama-viaduct sekukhona (njengomhubhe wesitimela omdala) futhi kubalwa njengokulungiswa.",
+  "rail.construction": "Ukwakha",
+  "rail.construction.new": "Okusha",
+  "rail.construction.keep": "Gcina",
+  "rail.construction.renew": "Vuselela",
+  "rail.construction.upgrade": "Thuthukisa",
+  "rail.construction.newHint": "Kwakhiwa kabusha futhi kubalwa njengokwakha okusha.",
+  "rail.construction.keepHint": "Ujantshi okhona ugcinwa unjalo: azikho izindleko zokwakha.",
+  "rail.construction.renewHint":
+    "Ujantshi okhona uvuselelwa ngendlela efanayo: izinsimbi, izilili namatshe amasha; izakhiwo zawo ziyalungiswa.",
+  "rail.construction.upgradeHint":
+    "Ujantshi okhona uthuthukiswa: isisekelo esiqinile namajika abanzi, umzila, amasiginali nogesi okusha; izakhiwo zawo ziyalungiswa.",
   "rail.existingStation": "Esakhiweni esikhona",
   "rail.existingStationHint":
     "Ibhokisi noma ihholo lesiteshi sekukhona; kubalwa ukulungiswa nokufakwa kwemishini.",
@@ -388,6 +407,8 @@ export const editorsZu = {
     "Ingxenye yomzila ophindiwe eyakhiwa njengomzila owodwa izitimela ezisebenzisa ezinhlangothini zombili, njengebhuloho elincane. Isiwela ekugcineni ngakunye sixhuma imizila emibili; ingxenye ihlala ibanga lobude besiwela elilodwa ukusuka emaphethelweni omzila.",
   "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
+  "rail.hint.changeover":
+    "Chofoza lapho ujantshi wezinhlelo ezimbili zikajantshi uhlangana ngamabomu (isibonelo uxhumano lwe-tram nesitimela) ukuze umake indawo yokushintsha uhlelo.",
   "rail.hint.pan": "Donsa ukuze uhambise imephu.",
   "rail.hint.line":
     "Chofoza iziteshi zomugqa ngokulandelana izitimela ezima ngakho. U-Enter noma u-Esc uqeda umugqa.",
@@ -444,6 +465,7 @@ export const editorsZu = {
   "rail.tool.turnout": "Isishintshi",
   "rail.tool.crossover": "Isiwela",
   "rail.tool.signal": "Isiginali",
+  "rail.tool.changeover": "Ukushintsha kohlelo",
   "rail.tool.pan": "Hambisa imephu",
   "rail.tool.line": "Dala umugqa wesevisi",
   "rail.edit.joinModes":
