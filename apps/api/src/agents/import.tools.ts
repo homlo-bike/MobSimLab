@@ -576,7 +576,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
         description:
           "Add an OpenStreetMap area as a region of the project, as GIS → Regions' import does: its outline and " +
           "name, with the values given (each one left out keeps the sourced data in the benefit tables). An area " +
-          "already imported is not added again. Change a region's values later with edit_project_data (regions). " +
+          "already imported is not added again. Change a region's values later with change_region. " +
           "Owners and Editors.",
         inputSchema: {
           project_id: projectId,

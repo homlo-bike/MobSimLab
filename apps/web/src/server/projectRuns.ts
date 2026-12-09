@@ -10,7 +10,15 @@
  * asks the API for (country figures, population, buildings and places of a tile, terrain heights) the thread asks
  * the API for.
  */
-import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot_layout_wasm.js";
+import {
+  initSync as initDepot,
+  analyse_depot,
+  generate_layout,
+  size_depot,
+} from "../wasm/depot-layout/depot_layout_wasm.js";
+import { corridorChange, type CorridorAsk, type CorridorDone } from "./corridorEdit";
+import type { SignalCorridorsDoc } from "../features/signal-plan/types";
+import { depotChange, type DepotEditAsk, type DepotEditDone } from "./depotEdit";
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
 import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
@@ -301,6 +309,7 @@ export interface ProjectDocs {
   scenarios?: unknown;
   "gtfs-network"?: unknown;
   "traffic-counts"?: unknown;
+  "signal-corridors"?: unknown;
 }
 
 /** What a road run asks for, as the Simulator tab's form has it. */
@@ -2018,6 +2027,8 @@ export interface StreetLineAsk {
   offPeakHeadwayMin?: number;
   firstMin?: number;
   lastMin?: number;
+  /** The shared road depot: a depot's id or name, "auto" (the closest the vehicle fits) or "none". */
+  depot?: string;
 }
 
 /** What a street line change gives: the whole new document to save, and the line as routed. */
@@ -2200,6 +2211,22 @@ export async function streetLineChange(
     if (reroute) delete line.routedWith;
     doc.lines[at] = line;
   }
+  if (ask.depot !== undefined) {
+    const depots = (docs.depots as { depots?: { id: string; name: string }[] } | null)?.depots ?? [];
+    const key = ask.depot.trim();
+    if (key === "auto") line.depotAuto = true;
+    else if (key === "none") Object.assign(line, { depot: null, depotId: null, depotAuto: false });
+    else {
+      const named = depots.filter((d) => d.id === key || d.name.trim().toLowerCase() === key.toLowerCase());
+      if (named.length !== 1)
+        throw new Error(
+          `${named.length ? "several" : "no"} depots match "${key}"; the project's depots: ${depots.map((d) => `${d.id} (${d.name})`).join(", ") || "none"}`,
+        );
+      Object.assign(line, { depot: null, depotId: named[0]!.id, depotAuto: false });
+    }
+    // The depot runs are worked out again when the line is next opened.
+    delete line.routedWith;
+  }
   if (reroute) {
     line.view = await routeOnStreets(line, api);
     delete line.routedWith;
@@ -2261,6 +2288,34 @@ export async function railwayEdit(
 }
 
 /**
+ * Purpose: the Create tab's depot tool for an agent (`depotEdit.ts`): read the depots with the tool's checks, or
+ * make, change, lay out or remove one, with the project's street lines, vehicles and values. Output: the depots
+ * document to save (null for a read) and the depots as they are now. Throws when the depot engine was not
+ * loaded, or with a message for the agent.
+ */
+export async function depotEdit(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: DepotEditAsk,
+): Promise<DepotEditDone> {
+  if (!depotReady) throw new Error("the depot engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () =>
+    depotChange(
+      (docs.depots ?? null) as DepotsDoc | null,
+      ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[],
+      prefs,
+      {
+        generate: (input) => JSON.parse(generate_layout(JSON.stringify(input))),
+        analyse: (input) => JSON.parse(analyse_depot(JSON.stringify(input))),
+        size: (input) => JSON.parse(size_depot(JSON.stringify(input))),
+      },
+      ask,
+    ),
+  );
+}
+
+/**
  * Purpose: the railway tool's checks of the project's saved railway, for an agent. Output: null without a railway.
  * Throws when the rail engine was not loaded.
  */
@@ -2314,6 +2369,30 @@ export async function fileImport(
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
+  );
+}
+
+/**
+ * Purpose: the GIS tab's signal corridors for an agent (`corridorEdit.ts`): read them with their plans, or make,
+ * change or remove one, its junctions picked on the street layout with the project's setups and driving side.
+ * Output: the corridors document to save (null for a read) and the corridors with their plans. Throws when the
+ * street engines were not loaded, or with a message for the agent.
+ */
+export async function signalCorridors(
+  docs: ProjectDocs,
+  ask: CorridorAsk,
+  api: Pick<StreetTileApi, "streetTile">,
+): Promise<CorridorDone> {
+  if (!streetsReady || !geometryReady) throw new Error("the street engines were not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return corridorChange(
+    (docs["signal-corridors"] ?? null) as SignalCorridorsDoc | null,
+    ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[],
+    (docs["street-setups"] ?? []) as StreetSetup[],
+    prefs,
+    streetRulesFrom(prefs).traffic_side,
+    api,
+    ask,
   );
 }
 

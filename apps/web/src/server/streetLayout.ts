@@ -151,7 +151,7 @@ function metres(a: LonLat, b: LonLat): number {
 }
 
 /** Purpose: the zoom-14 street tiles covering a box, refused past `MAX_LAYOUT_TILES`. */
-function tilesOf([w, s, e, n]: [number, number, number, number]): [number, number][] {
+export function tilesOf([w, s, e, n]: [number, number, number, number]): [number, number][] {
   if (!(w < e && s < n))
     throw new Error("bbox must be [west, south, east, north] with west < east and south < north");
   const out: [number, number][] = [];
@@ -173,7 +173,7 @@ function roundabouts(xml: string): Set<number> {
 }
 
 /** Purpose: the middle of a flat ring `[lon, lat, …]`. */
-function middle(ring: readonly number[]): LonLat {
+export function middle(ring: readonly number[]): LonLat {
   let x = 0;
   let y = 0;
   const n = Math.max(1, ring.length / 2);
@@ -185,14 +185,14 @@ function middle(ring: readonly number[]): LonLat {
 }
 
 /** Everything a read or change loads: the tiles' streets, lanes and junctions with the setups applied. */
-interface Loaded {
+export interface Loaded {
   infos: Map<number, StreetInfo>;
   rounds: Set<number>;
   geometry: LaneGeometry | null;
 }
 
 /** Purpose: load the street tiles and build what the editor shows from them. */
-async function load(
+export async function load(
   tiles: [number, number][],
   setups: readonly StreetSetup[],
   side: "right" | "left",
@@ -293,7 +293,7 @@ function junctionOf(j: JunctionGeometry, l: Loaded, setups: readonly JunctionSet
 }
 
 /** Purpose: the junction nearest a point (within 60 m), with traffic control possible. */
-function nearestJunction(l: Loaded, at: LonLat): JunctionGeometry {
+export function nearestJunction(l: Loaded, at: LonLat): JunctionGeometry {
   let best: JunctionGeometry | null = null;
   let d = Infinity;
   for (const j of l.geometry?.junctions ?? []) {
