@@ -5,6 +5,7 @@ import { editorsIg } from "./editors/ig";
 import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
 import { liveIg } from "./live/ig";
+import { agentExtrasIg } from "./agent-extras/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
@@ -391,8 +392,30 @@ export const ig: Messages = {
   "prefs.checkAsFound": "Dị ka nlele chọtara ya",
   "prefs.checkOff": "Agbanyụọla",
   "prefs.checkRecommendation": "Ndụmọdụ",
+  "prefs.customTitle": "Iwu nke gị",
+  "prefs.customIntro":
+    "Iwu ọrụ ahụ na-eme n'onwe ya: ihe a ga-atụ, maka ụdị njem ole, nke kacha nta ma ọ bụ nke kacha elu, na otú nlele si egosi mmebi ya.",
+  "prefs.customName": "Aha iwu",
+  "prefs.customMeasure": "Ihe a na-atụ",
+  "prefs.customMeasure.stop_spacing": "Anya n'etiti ebe nkwụsị na-esochi ibe ha",
+  "prefs.customMeasure.line_length": "Ogologo ụzọ",
+  "prefs.customMeasure.platform_length": "Ogologo ikpo okwu",
+  "prefs.customMeasure.stop_length": "Ogologo ebe nkwụsị",
+  "prefs.customMeasure.kerb_height": "Ịdị elu nsọtụ",
+  "prefs.customMode": "Ụdị njem",
+  "prefs.customAllModes": "Ụdị niile",
+  "prefs.customBound": "Nke kacha nta ma ọ bụ nke kacha elu",
+  "prefs.customAtLeast": "Opekata mpe",
+  "prefs.customAtMost": "Kacha nke",
+  "prefs.customLimit": "Oke",
+  "prefs.customSeverity": "Egosiri dị ka",
+  "prefs.customDelete": "Hichapụ iwu",
+  "prefs.customAdd": "Tinye iwu",
   "prefs.rulesNoRailMode":
     "Ọrụ ahụ anaghị eji ụzọ ụgbọ okporo ígwè ọ bụla, ya mere enweghị ụkpụrụ nhazi okporo ígwè a ga-edozi.",
+  "prefs.spacingMin": "Kacha nso",
+  "prefs.spacingMax": "Kacha anya",
+  "prefs.spacingLibrary": "Ọbá echiche: {low}–{high} m",
   "prefs.rulesLibrary": "Ọbá akwụkwọ echiche: {value} {unit}",
   "prefs.rulesLibraryRange": "Ọbá akwụkwọ echiche: {value} {unit} (oke {low}–{high})",
   "prefs.demandTitle": "Ụdị ọchịchọ njem",
@@ -613,6 +636,7 @@ export const ig: Messages = {
   ...timetablesIg,
   ...commentsIg,
   ...liveIg,
+  ...agentExtrasIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

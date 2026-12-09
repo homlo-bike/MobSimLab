@@ -1,0 +1,380 @@
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import request from "supertest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { NO_ACCESS, NOT_PROPOSABLE, READ_ONLY } from "../src/agents/agent-call";
+import { waitPoll } from "../src/agents/extras.tools";
+import type { AppConfig } from "../src/config/env";
+import { createApp, testConfig } from "./support/app";
+import { startDatabase, type TestDatabase } from "./support/database";
+import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
+
+/**
+ * Integration: what a person allows each agent connection (ADR-0035, agent extras): which projects it may use and how,
+ * its daily run limits, and waiting for runs. Runs stay queued here (no worker), which is all these need.
+ */
+describe("agent connection settings", () => {
+  let db: TestDatabase;
+  let idp: TestIdp;
+  let app: NestExpressApplication;
+  let config: AppConfig;
+  const browsers: Record<string, { cookie: string; csrf: string }> = {};
+  const server = () => app.getHttpServer();
+
+  async function login(sub: string) {
+    const res = await signIn(app, idp, sub);
+    const cookie = `msl_session=${cookieValue(res, "msl_session")}`;
+    const me = (await request(server()).get("/api/auth/me").set("Cookie", cookie)).body;
+    browsers[sub] = { cookie, csrf: me.csrfToken };
+  }
+  const as = (sub: string) => {
+    const b = browsers[sub]!;
+    const w = (r: request.Test) =>
+      r.set("Cookie", b.cookie).set("Origin", config.publicUrl.origin).set("X-CSRF-Token", b.csrf);
+    return {
+      get: (p: string) => request(server()).get(p).set("Cookie", b.cookie),
+      post: (p: string, body: object = {}) => w(request(server()).post(p)).send(body),
+      put: (p: string, body: object) => w(request(server()).put(p)).send(body),
+    };
+  };
+  let rpcId = 1;
+  async function tool(token: string, name: string, args: object = {}) {
+    const r = await request(server())
+      .post("/mcp")
+      .set("Authorization", `Bearer ${token}`)
+      .set("Accept", "application/json, text/event-stream")
+      .set("Content-Type", "application/json")
+      .send({ jsonrpc: "2.0", id: rpcId++, method: "tools/call", params: { name, arguments: args } });
+    expect(r.status).toBe(200);
+    const result = r.body.result as { content: { text: string }[]; isError?: boolean };
+    const text = result.content[0]?.text ?? "";
+    return { error: result.isError === true, text, json: result.isError ? null : JSON.parse(text) };
+  }
+  /** A personal access token of alice with every scope, and its connection id. */
+  async function agent() {
+    const r = await as("alice").post("/api/agents/tokens", {
+      name: `agent ${rpcId}`,
+      scopes: ["project:read", "project:write", "simulation:run"],
+      expiresInDays: 1,
+    });
+    expect(r.status).toBe(201);
+    return { token: r.body.token as string, id: r.body.id as string };
+  }
+  const project = async (name: string) =>
+    (await as("alice").post("/api/projects", { name, modes: ["metro"] })).body.project.id as string;
+  const settings = (id: string, body: object) =>
+    as("alice").put(`/api/agents/connections/${id}/settings`, {
+      defaultAccess: "write",
+      projects: [],
+      runsPerDay: null,
+      computeMinutesPerDay: null,
+      ...body,
+    });
+  const AM = { from_s: 7 * 3600, to_s: 9 * 3600 };
+  const saved = async (pid: string, kind: string) =>
+    (await as("alice").get(`/api/projects/${pid}/drawings?kind=${kind}`)).body.drawings[kind] as
+      { version: number; doc: Record<string, unknown> } | undefined;
+  const agentEdit = (token: string, pid: string, kind: string, base: number | null, doc: object) =>
+    tool(token, "edit_project_data", { project_id: pid, kind, base_version: base, doc });
+
+  beforeAll(async () => {
+    db = await startDatabase();
+    idp = await startIdp();
+    config = testConfig({
+      db: { host: db.host, port: db.port, name: "mobsimlab" },
+      secrets: { ...testConfig().secrets, db_app_password: db.appPassword },
+      oidc: { issuer: idp.issuer, clientId: "mobsimlab", allowInsecureHttp: true },
+    });
+    app = await createApp(config);
+    await login("alice");
+    await as("alice").post("/api/setup/finish");
+  }, 180_000);
+
+  afterAll(async () => {
+    await app?.close();
+    await idp?.server.stop();
+    await db?.container.stop();
+  });
+
+  it("holds an agent to the projects its person allows, and how", async () => {
+    const open = await project("Open to agents");
+    const readOnly = await project("Read only for agents");
+    const hidden = await project("Hidden from agents");
+    const a = await agent();
+    // By default an agent uses every project as the person's role allows.
+    const all = await tool(a.token, "list_projects");
+    expect(all.json.projects.map((p: { id: string }) => p.id)).toEqual(
+      expect.arrayContaining([open, readOnly, hidden]),
+    );
+
+    const set = await settings(a.id, {
+      defaultAccess: "none",
+      projects: [
+        { projectId: open, access: "write" },
+        { projectId: readOnly, access: "read" },
+      ],
+    });
+    expect(set.status).toBe(200);
+    expect(set.body.defaultAccess).toBe("none");
+    expect(set.body.projects).toHaveLength(2);
+    expect(set.body.used).toEqual({ runs: 0, computeMinutes: 0 });
+
+    const listed = await tool(a.token, "list_projects");
+    const ids = listed.json.projects.map((p: { id: string }) => p.id);
+    expect(ids).toContain(open);
+    expect(ids).toContain(readOnly);
+    expect(ids).not.toContain(hidden);
+    const ro = listed.json.projects.find((p: { id: string }) => p.id === readOnly);
+    expect(ro.agent_access).toBe("read");
+    expect(ro.can_start_runs).toBe(false);
+
+    const no = await tool(a.token, "get_project", { project_id: hidden });
+    expect(no.error).toBe(true);
+    expect(no.text).toBe(NO_ACCESS);
+    expect((await tool(a.token, "get_project", { project_id: readOnly })).error).toBe(false);
+    const edit = (pid: string) =>
+      tool(a.token, "edit_project_data", {
+        project_id: pid,
+        kind: "preferences",
+        base_version: null,
+        doc: { values: { "mode.dwell_s": 30 } },
+      });
+    const refused = await edit(readOnly);
+    expect(refused.error).toBe(true);
+    expect(refused.text).toBe(READ_ONLY);
+    const run = await tool(a.token, "start_run", {
+      project_id: readOnly,
+      network: { kind: "example" },
+      params: AM,
+    });
+    expect(run.error).toBe(true);
+    expect(run.text).toBe(READ_ONLY);
+    expect((await edit(open)).error).toBe(false);
+
+    // A project the agent makes itself is open to it, even when its others are hidden.
+    const made = await tool(a.token, "create_project", { name: "Made by the agent", modes: ["bus"] });
+    expect(made.error).toBe(false);
+    const mid = made.json.project.id as string;
+    expect((await tool(a.token, "get_project", { project_id: mid })).error).toBe(false);
+    const after = await as("alice").get(`/api/agents/connections/${a.id}/settings`);
+    expect(after.body.projects).toContainEqual({
+      projectId: mid,
+      name: "Made by the agent",
+      access: "write",
+    });
+
+    // The person is not held to the agent's settings, and the change is in the audit trail.
+    expect((await as("alice").get(`/api/projects/${hidden}`)).status).toBe(200);
+    const sql = await db.superuser();
+    const audit = await sql.query(
+      "SELECT after FROM audit.record WHERE action = 'agent.settings_changed' AND object_id = $1",
+      [a.id],
+    );
+    await sql.end();
+    expect(audit.rows[0].after.defaultAccess).toBe("none");
+  });
+
+  it("refuses settings for projects of others and connections of others", async () => {
+    const a = await agent();
+    const bad = await settings(a.id, { defaultAccess: "everything" });
+    expect(bad.status).toBe(400);
+    const nobody = await settings("00000000-0000-4000-8000-000000000000", {});
+    expect(nobody.status).toBe(404);
+    // A project id the person is not a member of gets no setting.
+    const s = await settings(a.id, {
+      projects: [{ projectId: "00000000-0000-4000-8000-000000000001", access: "read" }],
+    });
+    expect(s.status).toBe(200);
+    expect(s.body.projects).toEqual([]);
+  });
+
+  it("holds an agent to its daily run limit", async () => {
+    const pid = await project("Daily limit");
+    const a = await agent();
+    expect((await settings(a.id, { runsPerDay: 1 })).status).toBe(200);
+    const start = () =>
+      tool(a.token, "start_run", { project_id: pid, network: { kind: "example" }, params: AM });
+    const first = await start();
+    expect(first.error).toBe(false);
+    await tool(a.token, "cancel_run", { project_id: pid, run_id: first.json.run.id });
+    const second = await start();
+    expect(second.error).toBe(true);
+    expect(second.text).toContain("daily limit is 1");
+    expect((await as("alice").get(`/api/agents/connections/${a.id}/settings`)).body.used.runs).toBe(1);
+    // A compute limit of 0 minutes stops every run.
+    expect((await settings(a.id, { computeMinutesPerDay: 0 })).status).toBe(200);
+    const third = await start();
+    expect(third.error).toBe(true);
+    expect(third.text).toContain("worker minutes");
+    expect((await settings(a.id, {})).status).toBe(200);
+    expect((await start()).error).toBe(false);
+  });
+
+  it("waits for runs to finish instead of being asked again and again", async () => {
+    waitPoll.everyMs = 100;
+    const pid = await project("Waiting");
+    const a = await agent();
+    const r = await tool(a.token, "start_run", { project_id: pid, network: { kind: "example" }, params: AM });
+    const id = r.json.run.id as string;
+    // No worker here: the run stays queued, so the wait ends at its timeout.
+    const t0 = Date.now();
+    const still = await tool(a.token, "wait_for_run", { project_id: pid, run_ids: [id], timeout_s: 1 });
+    expect(Date.now() - t0).toBeGreaterThanOrEqual(900);
+    expect(still.json.finished).toBe(false);
+    expect(still.json.runs[0].run.status).toBe("queued");
+    expect(still.json.note).toContain("call wait_for_run again");
+    // A run that ends while the agent waits answers the wait at once.
+    const waiting = tool(a.token, "wait_for_run", { project_id: pid, run_ids: [id], timeout_s: 30 });
+    await new Promise((ok) => setTimeout(ok, 300));
+    await as("alice").post(`/api/projects/${pid}/simulation-runs/${id}/cancel`);
+    const done = await waiting;
+    expect(done.json.finished).toBe(true);
+    expect(done.json.waited_s).toBeLessThan(10);
+    expect(done.json.runs[0].run.status).toBe("cancelled");
+    const unknown = await tool(a.token, "wait_for_run", {
+      project_id: pid,
+      run_ids: ["00000000-0000-4000-8000-000000000000"],
+    });
+    expect(unknown.error).toBe(true);
+    expect(unknown.text).toContain("no such run");
+  });
+
+  it("keeps what an agent changed and undoes a whole session in one go", async () => {
+    const pid = await project("Undo");
+    const put = (kind: string, doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/${kind}`, { doc, baseVersion });
+    expect((await put("preferences", { values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent();
+    expect((await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 40 } })).error).toBe(
+      false,
+    );
+    expect((await agentEdit(a.token, pid, "benefits", null, { formulas: { riders: "1" } })).error).toBe(
+      false,
+    );
+
+    const h = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
+    expect(h.status).toBe(200);
+    expect(h.body.sessions).toHaveLength(1);
+    const session = h.body.sessions[0];
+    expect(session).toMatchObject({
+      projectId: pid,
+      projectName: "Undo",
+      tools: ["edit_project_data"],
+      undone: false,
+    });
+    expect(session.parts).toEqual(
+      expect.arrayContaining([
+        { kind: "preferences", saves: 2 },
+        { kind: "benefits", saves: 1 },
+      ]),
+    );
+
+    // Someone saved preferences since: nothing is undone until the person says to undo anyway.
+    expect((await put("preferences", { values: { "mode.dwell_s": 45 } }, 3)).status).toBe(200);
+    const undo = (force?: boolean) =>
+      as("alice").post(`/api/agents/changes/${session.sessionId}/undo`, force ? { force } : {});
+    const held = await undo();
+    expect(held.status).toBe(200);
+    expect(held.body.undone).toEqual([]);
+    expect(held.body.conflicts).toEqual([expect.objectContaining({ kind: "preferences", version: 4 })]);
+    expect(await saved(pid, "benefits")).toBeDefined();
+
+    const done = await undo(true);
+    expect(done.body.undone.sort()).toEqual(["benefits", "preferences"]);
+    const prefs = await saved(pid, "preferences");
+    expect(prefs?.doc).toEqual({ values: { "mode.dwell_s": 20 } });
+    expect(prefs?.version).toBe(5);
+    // A part the agent saved for the first time is taken away again.
+    expect(await saved(pid, "benefits")).toBeUndefined();
+    const after = await as("alice").get(`/api/agents/connections/${a.id}/changes`);
+    expect(after.body.sessions[0].undone).toBe(true);
+    expect((await undo()).body.undone).toEqual([]);
+    expect(
+      (await as("alice").post("/api/agents/changes/00000000-0000-4000-8000-000000000000/undo", {})).status,
+    ).toBe(404);
+    const sql = await db.superuser();
+    const audit = await sql.query(
+      "SELECT after FROM audit.record WHERE action = 'agent.session_undone' AND project_id = $1",
+      [pid],
+    );
+    await sql.end();
+    expect(audit.rows[0].after).toMatchObject({ session: session.sessionId, forced: true });
+  });
+
+  it("saves an agent's changes as a proposal the person accepts or rejects", async () => {
+    const pid = await project("Proposals");
+    const put = (doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/preferences`, { doc, baseVersion });
+    expect((await put({ values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const a = await agent();
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+
+    const first = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } });
+    expect(first.error).toBe(false);
+    expect(first.json.version).toBe(2);
+    expect(first.json.note).toContain("proposal");
+    // The agent reads its proposal; everyone else still sees the saved part.
+    const read = await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" });
+    expect(read.json).toMatchObject({ version: 2, value: { values: { "mode.dwell_s": 30 } } });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 1,
+      doc: { values: { "mode.dwell_s": 20 } },
+    });
+    expect(
+      (await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 35 } })).json.version,
+    ).toBe(3);
+    const stale = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 1 } });
+    expect(stale.error).toBe(true);
+    // Changes that cannot be proposed are refused, with why.
+    const details = await tool(a.token, "change_project", { project_id: pid, name: "Renamed" });
+    expect(details.error).toBe(true);
+    expect(details.text).toBe(NOT_PROPOSABLE);
+    expect(
+      (await tool(a.token, "list_projects")).json.projects.find((p: { id: string }) => p.id === pid)
+        .agent_access,
+    ).toBe("propose");
+
+    const list = await as("alice").get("/api/agents/proposals");
+    expect(list.body.proposals).toHaveLength(1);
+    const p = list.body.proposals[0];
+    expect(p).toMatchObject({ projectId: pid, projectName: "Proposals", connectionId: a.id });
+    expect(p.parts).toEqual([
+      expect.objectContaining({
+        kind: "preferences",
+        conflict: false,
+        tools: ["edit_project_data"],
+        changes: [{ path: "values › mode.dwell_s", op: "changed", before: "20", after: "35" }],
+      }),
+    ]);
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["preferences"], conflicts: [] });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 2,
+      doc: { values: { "mode.dwell_s": 35 } },
+    });
+    expect((await as("alice").get("/api/agents/proposals")).body.proposals).toEqual([]);
+
+    // A new proposal; the person saves meanwhile, so accepting asks first; rejecting saves nothing.
+    expect((await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 50 } })).error).toBe(
+      false,
+    );
+    expect((await put({ values: { "mode.dwell_s": 25 } }, 2)).status).toBe(200);
+    const second = (await as("alice").get("/api/agents/proposals")).body.proposals[0];
+    expect(second.parts[0].conflict).toBe(true);
+    const asks = await as("alice").post(`/api/agents/proposals/${second.id}/accept`, {});
+    expect(asks.body.saved).toEqual([]);
+    expect(asks.body.conflicts[0]).toMatchObject({ kind: "preferences", version: 3 });
+    expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(200);
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 3,
+      doc: { values: { "mode.dwell_s": 25 } },
+    });
+    // With the proposal gone the agent reads the saved part again.
+    expect(
+      (await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" })).json.version,
+    ).toBe(3);
+    expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
+  });
+});

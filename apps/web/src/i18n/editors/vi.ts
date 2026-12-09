@@ -1812,6 +1812,17 @@ export const editorsVi = {
   "street.loadingAreas": "Chỗ đón khách",
   "street.loadingAreasHelp":
     "Số xe buýt có thể đón khách cùng lúc tại điểm dừng này. Để trống: giá trị của thư viện. Khi nhiều tuyến dùng chung điểm dừng, lấy số lớn nhất.",
+  "street.stopLength": "Chiều dài (m)",
+  "street.stopLengthHelp":
+    "Chiều dài điểm dừng dọc mép vỉa hè. Để trống: không kiểm tra. Kiểm tra cảnh báo khi ngắn hơn mức các vị trí đón khách cần.",
+  "street.kerbHeight": "Chiều cao vỉa (mm)",
+  "street.brtRunning": "Làn xe buýt",
+  "street.brtRunningUnset": "Chưa đặt",
+  "street.brtRunningMedian": "Giữa đường",
+  "street.brtRunningSide": "Dọc mép đường",
+  "street.brtPassingLanes": "Làn vượt tại nhà ga",
+  "street.kerbHeightHelp":
+    "Chiều cao mép vỉa hoặc sân đỗ so với mặt đường. Để trống: không kiểm tra. Kiểm tra cảnh báo khi bậc lên sàn xe quá cao để lên xe không bậc.",
   "capacity.street.together":
     "Mọi tuyến đường phố chạy cùng nhau: xe buýt của các tuyến khác nhau gặp nhau tại điểm dừng chung và xếp hàng khi mọi chỗ đón khách đều đã có xe.",
   "acc.title": "Khả năng tiếp cận điểm đến",

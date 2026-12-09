@@ -5,6 +5,7 @@ import { editorsUk } from "./editors/uk";
 import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
 import { liveUk } from "./live/uk";
+import { agentExtrasUk } from "./agent-extras/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
@@ -392,8 +393,30 @@ export const uk: Messages = {
   "prefs.checkAsFound": "Як визначає перевірка",
   "prefs.checkOff": "Вимкнено",
   "prefs.checkRecommendation": "Рекомендація",
+  "prefs.customTitle": "Власні правила",
+  "prefs.customIntro":
+    "Правила, які проєкт створює сам: що вимірювати, для якого виду транспорту, мінімум чи максимум і як перевірки показують порушення.",
+  "prefs.customName": "Назва правила",
+  "prefs.customMeasure": "Величина",
+  "prefs.customMeasure.stop_spacing": "Відстань між сусідніми зупинками",
+  "prefs.customMeasure.line_length": "Довжина лінії",
+  "prefs.customMeasure.platform_length": "Довжина платформи",
+  "prefs.customMeasure.stop_length": "Довжина зупинки",
+  "prefs.customMeasure.kerb_height": "Висота бордюру",
+  "prefs.customMode": "Вид транспорту",
+  "prefs.customAllModes": "Усі види",
+  "prefs.customBound": "Мінімум чи максимум",
+  "prefs.customAtLeast": "Не менше",
+  "prefs.customAtMost": "Не більше",
+  "prefs.customLimit": "Межа",
+  "prefs.customSeverity": "Показувати як",
+  "prefs.customDelete": "Видалити правило",
+  "prefs.customAdd": "Додати правило",
   "prefs.rulesNoRailMode":
     "Проєкт не використовує жодного рейкового виду транспорту, тож рейкових проєктних значень для налаштування немає.",
+  "prefs.spacingMin": "Найменша",
+  "prefs.spacingMax": "Найбільша",
+  "prefs.spacingLibrary": "Бібліотека припущень: {low}–{high} м",
   "prefs.rulesLibrary": "Бібліотека припущень: {value} {unit}",
   "prefs.rulesLibraryRange": "Бібліотека припущень: {value} {unit} (діапазон {low}–{high})",
   "prefs.demandTitle": "Модель попиту",
@@ -615,6 +638,7 @@ export const uk: Messages = {
   ...timetablesUk,
   ...commentsUk,
   ...liveUk,
+  ...agentExtrasUk,
   ...mslabUk,
   ...areaUk,
   ...workspaceUiUk,

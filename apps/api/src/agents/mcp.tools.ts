@@ -16,6 +16,7 @@ import { registerViewTools, type ViewToolDeps } from "./view.tools";
 import { registerProjectTools, type ProjectToolDeps } from "./project.tools";
 import { Raw } from "./raw";
 import { registerRunTools, type RunToolDeps } from "./run.tools";
+import { registerExtraTools } from "./extras.tools";
 import type { AgentPrincipal } from "./oauth.service";
 import type { Scope } from "./oauth";
 import {
@@ -34,7 +35,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.33.0";
+export const TOOLS_VERSION = "0.44.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -155,7 +156,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "switches in use, the calendar, simulation years, visuals, saved files) with read_project_values and " +
         "set_project_values, and the fleet with read_fleet and change_fleet; check street lines, the railway and " +
         "depots against the design rules as the Checks panel does with check_design_rules (each project chooses " +
-        "how each rule shows, with set_project_values' checks); " +
+        "how each rule shows, with set_project_values' checks). People with the project open see you " +
+        "in its top bar like another person, and on the map at the places your calls name; read_live_project tells " +
+        "you who is there, what they have selected and the checks their pages show and your person's console lines, so you can " +
+        "work along with them; " +
         "see and turn on or off the plugins a project uses with list_project_plugins and set_project_plugin; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
@@ -1026,6 +1030,22 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       },
       d.simulation,
     );
+  // ---- The agent extras: waiting for runs, comparing scenarios, write-ups (extras.tools.ts) ----------------------------------------
+  registerExtraTools(
+    {
+      server,
+      userId: p.userId,
+      role: p.role,
+      connectionId: p.connectionId,
+      clientName: p.clientName,
+      requestId: d.requestId ?? null,
+      run,
+    },
+    {
+      ...(d.simulation ? { runs: d.simulation.runs } : {}),
+      ...(d.project?.projectRuns ? { projectRuns: d.project.projectRuns, projects: d.project.projects } : {}),
+    },
+  );
   // ---- A project's saved data (project.tools.ts) -------------------------------------------------
   if (d.project)
     registerProjectTools(

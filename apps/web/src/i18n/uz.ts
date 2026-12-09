@@ -5,6 +5,7 @@ import { editorsUz } from "./editors/uz";
 import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
 import { liveUz } from "./live/uz";
+import { agentExtrasUz } from "./agent-extras/uz";
 import { depotsUz } from "./depots/uz";
 import { lineDesignUz } from "./line-design/uz";
 import { geodataUz } from "./geodata/uz";
@@ -393,8 +394,30 @@ export const uz: Messages = {
   "prefs.checkAsFound": "Tekshiruv topganidek",
   "prefs.checkOff": "O‘chiq",
   "prefs.checkRecommendation": "Tavsiya",
+  "prefs.customTitle": "O‘z qoidalaringiz",
+  "prefs.customIntro":
+    "Loyiha o‘zi tuzadigan qoidalar: nima o‘lchanadi, qaysi transport turi uchun, eng kam yoki eng ko‘p qiymat va tekshiruvlar buzilishni qanday ko‘rsatadi.",
+  "prefs.customName": "Qoida nomi",
+  "prefs.customMeasure": "O‘lchov",
+  "prefs.customMeasure.stop_spacing": "Ketma-ket bekatlar orasidagi masofa",
+  "prefs.customMeasure.line_length": "Yo‘nalish uzunligi",
+  "prefs.customMeasure.platform_length": "Platforma uzunligi",
+  "prefs.customMeasure.stop_length": "Bekat uzunligi",
+  "prefs.customMeasure.kerb_height": "Bordyur balandligi",
+  "prefs.customMode": "Transport turi",
+  "prefs.customAllModes": "Barcha turlar",
+  "prefs.customBound": "Eng kam yoki eng ko‘p",
+  "prefs.customAtLeast": "Kamida",
+  "prefs.customAtMost": "Ko‘pi bilan",
+  "prefs.customLimit": "Chegara",
+  "prefs.customSeverity": "Qanday ko‘rsatiladi",
+  "prefs.customDelete": "Qoidani o‘chirish",
+  "prefs.customAdd": "Qoida qo‘shish",
   "prefs.rulesNoRailMode":
     "Loyiha hech qanday temir yo‘l turidan foydalanmaydi, shuning uchun belgilanadigan temir yo‘l loyiha qiymatlari yo‘q.",
+  "prefs.spacingMin": "Eng qisqa",
+  "prefs.spacingMax": "Eng uzun",
+  "prefs.spacingLibrary": "Farazlar kutubxonasi: {low}–{high} m",
   "prefs.rulesLibrary": "Farazlar kutubxonasi: {value} {unit}",
   "prefs.rulesLibraryRange": "Farazlar kutubxonasi: {value} {unit} (oraliq {low}–{high})",
   "prefs.demandTitle": "Talab modeli",
@@ -618,6 +641,7 @@ export const uz: Messages = {
   ...timetablesUz,
   ...commentsUz,
   ...liveUz,
+  ...agentExtrasUz,
   ...mslabUz,
   ...areaUz,
   ...workspaceUiUz,

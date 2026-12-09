@@ -5,6 +5,7 @@ import { editorsMr } from "./editors/mr";
 import { cargoBikeMr } from "./cargo-bike/mr";
 import { commentsMr } from "./comments/mr";
 import { liveMr } from "./live/mr";
+import { agentExtrasMr } from "./agent-extras/mr";
 import { depotsMr } from "./depots/mr";
 import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
@@ -388,8 +389,30 @@ export const mr: Messages = {
   "prefs.checkAsFound": "तपासणीला जसे आढळते तसे",
   "prefs.checkOff": "बंद",
   "prefs.checkRecommendation": "शिफारस",
+  "prefs.customTitle": "स्वतःचे नियम",
+  "prefs.customIntro":
+    "प्रकल्प स्वतः बनवतो ते नियम: काय मोजायचे, कोणत्या साधनासाठी, किमान किंवा कमाल, आणि तपासण्या उल्लंघन कसे दाखवतात.",
+  "prefs.customName": "नियमाचे नाव",
+  "prefs.customMeasure": "मोजमाप",
+  "prefs.customMeasure.stop_spacing": "लागोपाठच्या थांब्यांमधील अंतर",
+  "prefs.customMeasure.line_length": "मार्गाची लांबी",
+  "prefs.customMeasure.platform_length": "फलाटाची लांबी",
+  "prefs.customMeasure.stop_length": "थांब्याची लांबी",
+  "prefs.customMeasure.kerb_height": "कडेची उंची",
+  "prefs.customMode": "साधन",
+  "prefs.customAllModes": "सर्व साधने",
+  "prefs.customBound": "किमान किंवा कमाल",
+  "prefs.customAtLeast": "किमान",
+  "prefs.customAtMost": "कमाल",
+  "prefs.customLimit": "मर्यादा",
+  "prefs.customSeverity": "असे दाखवा",
+  "prefs.customDelete": "नियम हटवा",
+  "prefs.customAdd": "नियम जोडा",
   "prefs.rulesNoRailMode":
     "प्रकल्प कोणताही रेल्वे प्रकार वापरत नाही, त्यामुळे ठरवण्यासाठी रेल्वे रचना मूल्ये नाहीत.",
+  "prefs.spacingMin": "किमान",
+  "prefs.spacingMax": "कमाल",
+  "prefs.spacingLibrary": "गृहीतक ग्रंथालय: {low}–{high} मी",
   "prefs.rulesLibrary": "गृहीतकांचे ग्रंथालय: {value} {unit}",
   "prefs.rulesLibraryRange": "गृहीतकांचे ग्रंथालय: {value} {unit} (श्रेणी {low}–{high})",
   "prefs.demandTitle": "मागणी मॉडेल",
@@ -607,6 +630,7 @@ export const mr: Messages = {
   ...timetablesMr,
   ...commentsMr,
   ...liveMr,
+  ...agentExtrasMr,
   ...mslabMr,
   ...areaMr,
   ...workspaceUiMr,

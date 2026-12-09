@@ -5,6 +5,9 @@ import { get, send } from "../session/api";
 import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer";
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
+import { AgentChanges } from "./AgentChanges";
+import { ConnectionSettings } from "./ConnectionSettings";
+import { Proposals } from "./Proposals";
 
 /** A registered OAuth client, as Admins see it. */
 interface AgentClient {
@@ -73,6 +76,10 @@ export function AgentsPanel({
   const [copied, setCopied] = useState(false);
   // The connection or client whose removal waits for a second click, asked in its own row.
   const [asking, setAsking] = useState<string | null>(null);
+  // The connection whose settings (projects, daily limits) are open.
+  const [opened, setOpened] = useState<string | null>(null);
+  // The connection whose changes (with undo) are open.
+  const [changesOf, setChangesOf] = useState<string | null>(null);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const admin = role === "owner" || role === "admin";
@@ -160,6 +167,7 @@ export function AgentsPanel({
             </code>
           </section>
         )}
+        {allowed && <Proposals csrfToken={csrfToken} />}
         {allowed && (
           <section aria-label={t("agents.connected")}>
             <h3 className="caps mb-2">{t("agents.connectedTitle")}</h3>
@@ -178,6 +186,22 @@ export function AgentsPanel({
                     <button
                       type="button"
                       className="btn ms-auto"
+                      aria-expanded={changesOf === c.id}
+                      onClick={() => setChangesOf(changesOf === c.id ? null : c.id)}
+                    >
+                      {t("agentx.changes")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      aria-expanded={opened === c.id}
+                      onClick={() => setOpened(opened === c.id ? null : c.id)}
+                    >
+                      {t("agentx.settings")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
                       aria-expanded={asking === c.id}
                       onClick={() => setAsking(asking === c.id ? null : c.id)}
                     >
@@ -203,6 +227,8 @@ export function AgentsPanel({
                     {t("agents.lastUsed", { scopes: c.scopes.join(", "), when: when(c.lastUsedAt) })}
                     {c.expiresAt && t("agents.expires", { when: when(c.expiresAt) })}
                   </div>
+                  {opened === c.id && <ConnectionSettings connectionId={c.id} csrfToken={csrfToken} />}
+                  {changesOf === c.id && <AgentChanges connectionId={c.id} csrfToken={csrfToken} />}
                   {c.recentActions.length > 0 && (
                     <div className="text-slate-600">
                       {t("agents.recent", {

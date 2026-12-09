@@ -1,0 +1,48 @@
+import type { AgentExtrasMessages } from "./en";
+
+/** Agent extras messages (ar). */
+export const agentExtrasAr = {
+  "agentx.settings": "الإعدادات",
+  "agentx.projects": "المشاريع",
+  "agentx.accessHelp":
+    "ما يمكن لهذا الوكيل فعله في مشاريعك. لا يحصل أبدًا على أكثر من دورك أنت. قراءة فقط: يقرأ، لكنه لا يغيّر شيئًا ولا يبدأ أي تشغيل. مخفي: لا يرى المشروع. المشاريع التي ينشئها الوكيل بنفسه تبقى مفتوحة له.",
+  "agentx.default": "مشاريع أخرى",
+  "agentx.access.write": "استخدام وتعديل",
+  "agentx.access.read": "قراءة فقط",
+  "agentx.access.none": "مخفي",
+  "agentx.addProject": "اختر مشروعًا",
+  "agentx.add": "إضافة",
+  "agentx.remove": "إزالة",
+  "agentx.limits": "الحدود اليومية",
+  "agentx.runsPerDay": "عمليات التشغيل في اليوم",
+  "agentx.computePerDay": "دقائق المعالج في اليوم",
+  "agentx.noLimit": "بلا حد",
+  "agentx.used": "في آخر 24 ساعة: {runs} عمليات تشغيل، {minutes} دقيقة معالج.",
+  "agentx.save": "حفظ",
+  "agentx.saved": "تم الحفظ.",
+  "agentx.access.propose": "اقتراح التغييرات",
+  "agentx.proposeHelp":
+    "اقتراح التغييرات: ما يغيّره الوكيل في الأجزاء المحفوظة من المشروع ينتظر كاقتراح تقبله أو ترفضه. تُرفض التغييرات الأخرى.",
+  "agentx.changes": "التغييرات",
+  "agentx.noChanges": "لم يغيّر هذا الوكيل شيئًا في آخر 30 يومًا.",
+  "agentx.session": "{project}، من {from} إلى {to}",
+  "agentx.sessionParts": "تم تغيير: {parts}",
+  "agentx.undo": "تراجع",
+  "agentx.undone": "تم التراجع",
+  "agentx.undoConflict":
+    "حفظ أحدهم {parts} بعد الوكيل. «تراجع على أي حال» يستبدل تلك التغييرات اللاحقة أيضًا.",
+  "agentx.undoAnyway": "تراجع على أي حال",
+  "agentx.undoDone": "تم التراجع: {parts}.",
+  "agentx.proposals": "اقتراحات من الوكلاء",
+  "agentx.proposal": "يقترح {client} تغييرات على {project}",
+  "agentx.more": "تغييرات أخرى غير معروضة: {count}",
+  "agentx.partConflict": "حفظ أحدهم هذا منذ أن بدأ الوكيل منه.",
+  "agentx.accept": "قبول",
+  "agentx.reject": "رفض",
+  "agentx.acceptConflict": "حفظ أحدهم {parts} منذ أن بدأ الوكيل. «قبول على أي حال» يستبدل تلك التغييرات.",
+  "agentx.acceptAnyway": "قبول على أي حال",
+  "agentx.acceptDone": "تم الحفظ: {parts}.",
+  "agentx.rejected": "تم الرفض. لم يُحفظ شيء.",
+  "agentx.op.added": "أُضيف",
+  "agentx.op.removed": "أُزيل",
+} satisfies AgentExtrasMessages;

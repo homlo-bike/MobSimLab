@@ -9,6 +9,37 @@ export const workspaceUiNl = {
     "Nog niets te controleren. Teken een lijn, een spoorlijn of een depot en de controles verschijnen hier.",
   "checks.lastOpened": "stand bij laatste keer openen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
+  "checkRule.stop_spacing": "Halteafstand",
+  "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checks.customGroup": "Eigen regels",
+  "checks.customMin": "{rule}: {what} is {value}, minder dan het minimum van {limit}.",
+  "checks.customMax": "{rule}: {what} is {value}, meer dan het maximum van {limit}.",
+  "checkRule.brt_corridor": "Inrichting van de BRT-corridor",
+  "checks.brtSide":
+    "{line}: de busbaan ligt langs de stoeprand, waar afslaand en parkerend verkeer en bevoorrading in de weg zitten. De BRT Standard scoort een busbaan in het midden van de weg het hoogst.",
+  "checks.brtNoPassing":
+    "{line}: de stations hebben geen inhaalstrook, dus een bus aan het perron houdt de bussen erachter op en sneldiensten kunnen niet inhalen. De BRT Standard raadt inhaalstroken bij stations aan.",
+  "checkRule.stop_length": "Haltelengte voor haar halteplaatsen",
+  "checkRule.step_free_stops": "Drempelloos instappen bij haltes",
+  "checks.stopShort":
+    "{line}: halte {stop} is {length} lang, maar {areas} halteplaatsen voor voertuigen van {vehicle} hebben {need} nodig. Bussen wachten in de rijstrook achter de halte.",
+  "checks.stopStepUp":
+    "{line}: halte {stop}: de rand is {kerb} hoog en de vloer {floor}, een opstap van {step}, meer dan {limit}. Verhoog de rand voor drempelloos instappen.",
+  "checks.stopStepDown":
+    "{line}: halte {stop}: de rand is {kerb} hoog, {step} boven de vloer van {floor}, meer dan {limit}. Verlaag de rand, anders kunnen de deuren er niet boven open.",
+  "checkRule.platform_width": "Perronbreedte",
+  "checkRule.platform_alignment": "Perrons in bochten of op hellingen",
+  "checks.platformWidthSide":
+    "{mode}: zijperrons zijn {width} breed, smaller dan het minimum van {min} ({stations}). Wachtenden staan in de gevarenzone langs de rand. Verbreed ze in Ontwerpregels.",
+  "checks.platformWidthIsland":
+    "{mode}: eilandperrons zijn {width} breed, smaller dan het minimum van {min} ({stations}). Wachtenden staan in de gevarenzones langs de randen. Verbreed ze in Ontwerpregels.",
+  "checkRule.transfer_walk": "Overstaploopafstand",
+  "checks.transferWalk":
+    "{a} en {b} kruisen elkaar, maar hun dichtstbijzijnde haltes, {from} en {to}, liggen {distance} uit elkaar, verder dan {limit}: overstappers lopen ver. Leg van elke lijn een halte bij de kruising.",
+  "checks.spacingShort":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, dichter dan de kortste afstand van {limit}.",
+  "checks.spacingLong":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, verder dan de langste afstand van {limit}.",
   "checkRule.curve_radius": "Boogstraal",
   "checkRule.gradient": "Maximale helling",
   "checkRule.platform_length": "Perronlengte voor de langste trein",

@@ -6,6 +6,7 @@ import {
   NotFoundException,
   type OnModuleInit,
 } from "@nestjs/common";
+import { refuseWhenProposing } from "../agents/agent-call";
 import { type Selectable, sql } from "kysely";
 import { z } from "zod";
 import {
@@ -335,6 +336,7 @@ export class PopulationLayersService implements OnModuleInit {
     origin?: AreaImportOrigin,
   ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     const area = await projectArea(this.db, projectId);
     if (!area)
       throw new BadRequestException(
@@ -431,6 +433,7 @@ export class PopulationLayersService implements OnModuleInit {
     bytes: Buffer,
   ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
     if (bytes.length > this.settings.maxUploadBytes)
       throw new BadRequestException(
         `The file is larger than ${Math.round(this.settings.maxUploadBytes / 1024 / 1024)} MB`,

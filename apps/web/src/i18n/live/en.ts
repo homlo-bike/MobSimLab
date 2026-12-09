@@ -6,6 +6,9 @@ export const liveEn = {
   "live.title": "Also in this project",
   "live.people": "Also in this project: {count}",
   "live.selected": "Selected: {object}",
+  "live.agentFor": "{client}, agent for {name}",
+  "live.agentTool": "Last tool: {tool}",
+  "live.goTo": "Go to where {name} is working",
   "live.otherData": "project data",
   "live.changed": "{who} saved a new version ({drawing}). It is shown now.",
 };

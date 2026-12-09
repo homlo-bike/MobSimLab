@@ -107,6 +107,13 @@ import {
 import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
+import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
+import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
+import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
+import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
+import { BrtChecks } from "../features/street-lines/BrtChecks";
+import { CustomRuleChecks } from "./CustomRuleChecks";
+import { customRulesFrom } from "./customRules";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -168,10 +175,18 @@ import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
-import { LiveSelectionContext, type Peer, peerColor, type Selected, useLive } from "../collab/live";
+import {
+  LiveSelectionContext,
+  type Peer,
+  peerColor,
+  type Selected,
+  shapeBounds,
+  useLive,
+} from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
+import { ShareReport } from "../collab/ShareReport";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -527,7 +542,11 @@ export function Workspace({
   const live = useLive(projectId, !STATIC_VIEWER && !!project, (x) => {
     if (!DRAWING_KINDS.has(x.kind as DrawingKind)) return;
     savedBy.current.set(x.kind, x.by?.id ?? null);
-    drawings.remoteSaved(x.kind as DrawingKind, x.version, x.by?.displayName ?? null);
+    // A save an agent made names the agent and the person it works for.
+    const who = x.agent
+      ? t("live.agentFor", { client: x.agent.client, name: x.by?.displayName || t("save.someone") })
+      : (x.by?.displayName ?? null);
+    drawings.remoteSaved(x.kind as DrawingKind, x.version, who);
   });
   // The object selected in the tool in use, which the others see outlined on the map.
   const [selected, setSelected] = useState<Selected | null>(null);
@@ -848,6 +867,7 @@ export function Workspace({
   const currency = currencyState.currency;
   const delays: DelayShares = useByValue(delaysFrom, preferences);
   const designValues: Record<string, number> = useByValue(designValuesFrom, preferences);
+  const customRules = useByValue(customRulesFrom, preferences);
   // The project's weekday service day (Calendar and years): the tools' peak windows, and the first and last
   // departure of lines without their own. Set before the tools render; back to the default when the project closes.
   const weekday: ServiceDay = useByValue((p) => serviceDayFor(calendarFrom(p), "weekday"), preferences);
@@ -1041,6 +1061,10 @@ export function Workspace({
   /** Purpose: open the tool a check in the bell belongs to (Create tab), so the check can show its element. */
   const reopenCheck = (source: string) => {
     if (source === "project-area") return onTab("preferences");
+    // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
+    if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
+    if (source === "platform-width" || source === "custom-rules") return onTab("preferences");
+    if (source === "stop-length" || source === "stop-step" || source === "brt-corridor") return onTab("gis");
     if (tab !== "create") onTab("create");
     if (source === "street") {
       const i = savedStreet.findIndex((l) => l.id === lastStreetLine.current);
@@ -1165,6 +1189,34 @@ export function Workspace({
     />
   );
 
+  // Go to where another person or an agent works: their tab and tool or view, and the map to their selection or to
+  // the place the agent's tool works on.
+  const goToPeer = (p: Peer) => {
+    const w = p.where;
+    if (!w) return;
+    if ((projectTabs as readonly string[]).includes(w.tab)) onTab(w.tab as Tab);
+    if (w.view) {
+      if (
+        w.tab === "create" &&
+        (["street", "rail", "depots"].includes(w.view) || PLUGIN_TOOLS.some((x) => x.id === w.view))
+      )
+        setBuild(w.view);
+      else if (w.tab === "simulator" && ["test", "journey", "road", "calendar"].includes(w.view))
+        setSim(w.view as SimView);
+      else if (w.tab === "gis" && ["streets", "regions", "zones", "population", "data"].includes(w.view))
+        setGis(w.view as GisView);
+    }
+    const b = shapeBounds(w.shape);
+    if (map && b)
+      map.fitBounds(
+        [
+          [b[0], b[1]],
+          [b[2], b[3]],
+        ],
+        { padding: 80, maxZoom: 16 },
+      );
+  };
+
   // Where another person is, in words: the tab and the tool or view in it, and the name of what they selected.
   const peerPlace = useCallback(
     (p: Peer) => {
@@ -1232,7 +1284,7 @@ export function Workspace({
                 </button>
               </>
             )}
-            <PeopleBar people={people} projectId={projectId} place={peerPlace} />
+            <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
           </>
@@ -2064,6 +2116,8 @@ export function Workspace({
                 <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
                 <CalcJob projectId={projectId} />
+                {/* The agents in the project read the checks and console messages this page shows. */}
+                {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
                 {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
                 {project && !STATIC_VIEWER && (
@@ -2078,6 +2132,26 @@ export function Workspace({
                         : undefined
                     }
                   />
+                )}
+                {project && (
+                  <StopSpacingChecks
+                    streetLines={streetLines}
+                    railway={railway}
+                    values={preferences?.values}
+                  />
+                )}
+                {project && (
+                  <TransferWalkChecks
+                    streetLines={streetLines}
+                    railway={railway}
+                    values={preferences?.values}
+                  />
+                )}
+                {project && <PlatformWidthChecks railway={railway} values={designValues} />}
+                {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
+                {project && <BrtChecks streetLines={streetLines} />}
+                {project && (
+                  <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
                 )}
                 {areaView && (
                   <AreaChecks

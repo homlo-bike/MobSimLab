@@ -8,6 +8,35 @@ export const workspaceUiAm = {
   "checks.none": "ገና የሚፈተሽ የለም። መስመር፣ የባቡር ሐዲድ ወይም ዴፖ ይሳሉ፣ ፍተሻዎቹ እዚህ ይታያሉ።",
   "checks.lastOpened": "ለመጨረሻ ጊዜ ሲከፈት እንደነበረው",
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
+  "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
+  "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
+  "checks.customGroup": "የራስዎ ደንቦች",
+  "checks.customMin": "{rule}፦ {what} {value} ነው፣ ከዝቅተኛው {limit} ያነሰ።",
+  "checks.customMax": "{rule}፦ {what} {value} ነው፣ ከከፍተኛው {limit} የበለጠ።",
+  "checkRule.brt_corridor": "የBRT ኮሪደር አቀማመጥ",
+  "checks.brtSide":
+    "{line}፦ የአውቶቡስ መስመሩ በጠርዞቹ በኩል ይሄዳል፣ የሚታጠፉ እና የሚቆሙ ተሽከርካሪዎች እና ዕቃ ማውረድ ያደናቅፉታል። BRT Standard በመንገዱ መሀል ላለ መስመር ከፍተኛ ነጥብ ይሰጣል።",
+  "checks.brtNoPassing":
+    "{line}፦ ጣቢያዎቹ ማለፊያ መስመር የላቸውም፣ ስለዚህ በመድረኩ ያለ አውቶቡስ ከኋላው ያሉትን ያዘገያል እና ፈጣን አገልግሎቶች ማለፍ አይችሉም። BRT Standard በጣቢያዎች ማለፊያ መስመሮችን ይመክራል።",
+  "checkRule.stop_length": "የማቆሚያ ርዝመት ለመጫኛ ቦታዎቹ",
+  "checkRule.step_free_stops": "በማቆሚያዎች ያለ ደረጃ መሳፈር",
+  "checks.stopShort":
+    "{line}፦ ማቆሚያ {stop} ርዝመቱ {length} ነው፣ ግን ለ{vehicle} ተሽከርካሪዎች {areas} የመጫኛ ቦታዎች {need} ያስፈልጋቸዋል። አውቶቡሶች ከማቆሚያው ጀርባ ባለው መስመር ይሰለፋሉ።",
+  "checks.stopStepUp":
+    "{line}፦ ማቆሚያ {stop}፦ ጠርዙ {kerb} ከፍታ፣ የተሽከርካሪው ወለል {floor}፣ የ{step} ወደ ላይ ደረጃ፣ ከ{limit} በላይ። ያለ ደረጃ ለመሳፈር ጠርዙን ያሳድጉ።",
+  "checks.stopStepDown":
+    "{line}፦ ማቆሚያ {stop}፦ ጠርዙ {kerb} ከፍታ፣ ከ{floor} የተሽከርካሪ ወለል በ{step} ይበልጣል፣ ከ{limit} በላይ። ጠርዙን ዝቅ ያድርጉ፣ አለበለዚያ በሮቹ በላዩ ሊከፈቱ አይችሉም።",
+  "checkRule.platform_width": "የመድረክ ስፋት",
+  "checkRule.platform_alignment": "በኩርባ ወይም ቁልቁለት ላይ ያሉ መድረኮች",
+  "checks.platformWidthSide":
+    "{mode}፦ የጎን መድረኮች ስፋት {width} ነው፣ ከዝቅተኛው {min} ያነሰ ({stations})። የሚጠብቁ ሰዎች በጠርዙ አደገኛ ቦታ ይጨናነቃሉ። በዲዛይን ደንቦች ውስጥ ያስፉዋቸው።",
+  "checks.platformWidthIsland":
+    "{mode}፦ የደሴት መድረኮች ስፋት {width} ነው፣ ከዝቅተኛው {min} ያነሰ ({stations})። የሚጠብቁ ሰዎች በጠርዞቹ አደገኛ ቦታዎች ይጨናነቃሉ። በዲዛይን ደንቦች ውስጥ ያስፉዋቸው።",
+  "checkRule.transfer_walk": "የመቀየሪያ የእግር መንገድ",
+  "checks.transferWalk":
+    "{a} እና {b} ይገናኛሉ፣ ግን ቅርብ ማቆሚያዎቻቸው {from} እና {to} በ{distance} ይራራቃሉ፣ ከ{limit} በላይ፦ መስመር የሚቀይሩ ሩቅ ይሄዳሉ። በመገናኛው አጠገብ ለእያንዳንዱ መስመር ማቆሚያ ያድርጉ።",
+  "checks.spacingShort": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከአጭሩ ርቀት {limit} ይቀርባሉ።",
+  "checks.spacingLong": "{line}፦ ማቆሚያዎች {from} እና {to} በ{distance} ይራራቃሉ፤ ከረጅሙ ርቀት {limit} ይርቃሉ።",
   "checkRule.curve_radius": "የኩርባ ራዲየስ",
   "checkRule.gradient": "ከፍተኛ ተዳፋት",
   "checkRule.platform_length": "ለረጅሙ ባቡር የመድረክ ርዝመት",

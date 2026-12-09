@@ -5,6 +5,7 @@ import { editorsJa } from "./editors/ja";
 import { cargoBikeJa } from "./cargo-bike/ja";
 import { commentsJa } from "./comments/ja";
 import { liveJa } from "./live/ja";
+import { agentExtrasJa } from "./agent-extras/ja";
 import { depotsJa } from "./depots/ja";
 import { lineDesignJa } from "./line-design/ja";
 import { geodataJa } from "./geodata/ja";
@@ -386,8 +387,30 @@ export const ja: Messages = {
   "prefs.checkAsFound": "チェックの判定どおり",
   "prefs.checkOff": "オフ",
   "prefs.checkRecommendation": "推奨",
+  "prefs.customTitle": "独自のルール",
+  "prefs.customIntro":
+    "プロジェクトが自分で作るルール：何を測るか、どの交通手段か、最小値か最大値か、違反をチェックでどう表示するか。",
+  "prefs.customName": "ルール名",
+  "prefs.customMeasure": "測定項目",
+  "prefs.customMeasure.stop_spacing": "隣り合う停留所の間隔",
+  "prefs.customMeasure.line_length": "路線の長さ",
+  "prefs.customMeasure.platform_length": "ホームの長さ",
+  "prefs.customMeasure.stop_length": "停留所の長さ",
+  "prefs.customMeasure.kerb_height": "縁石の高さ",
+  "prefs.customMode": "交通手段",
+  "prefs.customAllModes": "すべての交通手段",
+  "prefs.customBound": "最小または最大",
+  "prefs.customAtLeast": "以上",
+  "prefs.customAtMost": "以下",
+  "prefs.customLimit": "限度",
+  "prefs.customSeverity": "表示",
+  "prefs.customDelete": "ルールを削除",
+  "prefs.customAdd": "ルールを追加",
   "prefs.rulesNoRailMode":
     "このプロジェクトは鉄道モードを使用していないため、設定する鉄道の設計値はありません。",
+  "prefs.spacingMin": "最短",
+  "prefs.spacingMax": "最長",
+  "prefs.spacingLibrary": "前提ライブラリ: {low}–{high} m",
   "prefs.rulesLibrary": "前提値ライブラリ：{value} {unit}",
   "prefs.rulesLibraryRange": "前提値ライブラリ：{value} {unit}（範囲 {low}–{high}）",
   "prefs.demandTitle": "需要モデル",
@@ -605,6 +628,7 @@ export const ja: Messages = {
   ...timetablesJa,
   ...commentsJa,
   ...liveJa,
+  ...agentExtrasJa,
   ...mslabJa,
   ...areaJa,
   ...workspaceUiJa,

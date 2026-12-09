@@ -355,7 +355,11 @@
     "08129c5c": "test del sistema: linee stradali che si incontrano alle fermate condivise",
     "04549c99": "valutazione: livelli di affidabilità",
     "d70e623e": "valutazione: beneficio di affollamento",
-    "8947db2d": "valutazione: beneficio di affidabilità"
+    "8947db2d": "valutazione: beneficio di affidabilità",
+    "1a185e53": "controllo del percorso di interscambio",
+    "b6150b53": "controllo dei marciapiedi in curva o in pendenza",
+    "cc693d4f": "controllo della lunghezza della fermata",
+    "e0851404": "controllo della salita senza gradino"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1302,6 +1306,15 @@
     "e48520c1": "Un’onda verde si calcola poco sotto il limite di velocità, così le auto che la seguono trovano verde: circa 45 km/h su una strada a 50 km/h. Un corridoio può fissare una velocità propria.",
     "298bcb1f": "I connettori di zona rappresentano le strade dove iniziano e finiscono gli spostamenti di una zona. Circa 300 m coprono alcuni isolati attorno al centro di una zona urbana; se nessuna strada con auto è così vicina, si prendono le tre più vicine. Usare di più per grandi zone rurali.",
     "3cb72455": "Il dispositivo di reinstradamento di SUMO fa scegliere di nuovo a ogni auto il percorso in base ai tempi di viaggio osservati, così le auto lasciano una strada dove una corsia è passata agli autobus. Ogni 60 s è comune in città; 0 disattiva il reinstradamento durante la marcia.",
-    "7c8bf643": "TAG M3.1 chiede che oltre l’85% dei flussi contati abbia un GEH inferiore a 5 per accettare un modello dell’anno base. Il GEH confronta auto contate e simulate all’ora in modo che flussi piccoli e grandi siano giudicati allo stesso modo."
+    "7c8bf643": "TAG M3.1 chiede che oltre l’85% dei flussi contati abbia un GEH inferiore a 5 per accettare un modello dell’anno base. Il GEH confronta auto contate e simulate all’ora in modo che flussi piccoli e grandi siano giudicati allo stesso modo.",
+    "09c0284d": "Un autobus fermo a una fermata subito prima di un incrocio lo blocca o blocca le corsie di svolta. Le linee guida di progettazione stradale pongono le fermate prima dell'incrocio almeno una lunghezza di autobus dietro la linea di arresto, o dopo l'incrocio. 0 disattiva il controllo.",
+    "f22a31ac": "Dove due linee si incrociano, i passeggeri cambiano alle fermate più vicine, e un percorso a piedi di più di qualche centinaio di metri fa perdere passeggeri. Fermate di entrambe le linee vicino all'incrocio mantengono breve il cambio.",
+    "56485a4b": "La STI INF pone i nuovi marciapiedi lungo binari con raggio di almeno 300 m: in curve più strette lo spazio tra le porte e il bordo del marciapiede è troppo largo per salire in sicurezza e senza gradino. Punto da verificare.",
+    "2b99d742": "In curva le porte centrali o le estremità di un tram si allontanano dal bordo del marciapiede. Le fermate stanno meglio in rettilineo; sotto circa 150 m gli spazi sono troppo larghi per le sedie a rotelle.",
+    "1865497d": "Ogni stallo è lungo quanto l'autobus più qualche metro per entrare e uscire dietro quello davanti; la fermata ne ha bisogno per ogni stallo.",
+    "e1e8ff82": "Autobus urbani a pianale ribassato, filobus e la maggior parte dei veicoli BRT hanno un pianale di circa 320–360 mm alle porte.",
+    "163ccd31": "I pullman hanno pianale alto con gradini alla porta; gli interurbani low-entry circa 340 mm.",
+    "3453908d": "Un autobus a pianale ribassato con inginocchiamento abbassa la porta di circa 70 mm; con un cordolo rialzato di circa 160–180 mm il gradino rimanente si supera con una breve pedana.",
+    "742ffc18": "Il BRT Standard prevede l'imbarco a raso: la banchina all'altezza del pianale dell'autobus, con solo un piccolo spazio."
   }
 }

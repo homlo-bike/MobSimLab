@@ -9,6 +9,37 @@ export const workspaceUiFr = {
     "Rien à vérifier pour l’instant. Dessinez une ligne, une voie ferrée ou un dépôt et ses vérifications apparaîtront ici.",
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
+  "checkRule.stop_spacing": "Interdistance des arrêts",
+  "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checks.customGroup": "Vos propres règles",
+  "checks.customMin": "{rule} : {what} vaut {value}, moins que le minimum de {limit}.",
+  "checks.customMax": "{rule} : {what} vaut {value}, plus que le maximum de {limit}.",
+  "checkRule.brt_corridor": "Aménagement du corridor BHNS",
+  "checks.brtSide":
+    "{line} : le site propre longe les trottoirs, où gênent les véhicules qui tournent ou stationnent et les livraisons. Le BRT Standard note le mieux un site propre au milieu de la chaussée.",
+  "checks.brtNoPassing":
+    "{line} : les stations n'ont pas de voie de dépassement, donc un bus à quai retient ceux qui suivent et les services express ne peuvent pas doubler. Le BRT Standard recommande des voies de dépassement aux stations.",
+  "checkRule.stop_length": "Longueur de l'arrêt pour ses postes à quai",
+  "checkRule.step_free_stops": "Montée de plain-pied aux arrêts",
+  "checks.stopShort":
+    "{line} : l'arrêt {stop} mesure {length}, mais {areas} postes à quai pour des véhicules de {vehicle} demandent {need}. Les bus attendent dans la voie derrière l'arrêt.",
+  "checks.stopStepUp":
+    "{line} : arrêt {stop} : la bordure fait {kerb} et le plancher {floor}, une marche à monter de {step}, plus de {limit}. Rehaussez la bordure pour monter de plain-pied.",
+  "checks.stopStepDown":
+    "{line} : arrêt {stop} : la bordure fait {kerb}, {step} au-dessus du plancher de {floor}, plus de {limit}. Abaissez la bordure, sinon les portes ne peuvent pas s'ouvrir au-dessus.",
+  "checkRule.platform_width": "Largeur de quai",
+  "checkRule.platform_alignment": "Quais en courbe ou en pente",
+  "checks.platformWidthSide":
+    "{mode} : les quais latéraux font {width} de large, moins que le minimum de {min} ({stations}). Les voyageurs en attente se pressent dans la zone dangereuse du bord. Élargissez-les dans Règles de conception.",
+  "checks.platformWidthIsland":
+    "{mode} : les quais centraux font {width} de large, moins que le minimum de {min} ({stations}). Les voyageurs en attente se pressent dans les zones dangereuses des bords. Élargissez-les dans Règles de conception.",
+  "checkRule.transfer_walk": "Marche de correspondance",
+  "checks.transferWalk":
+    "{a} et {b} se croisent, mais leurs arrêts les plus proches, {from} et {to}, sont à {distance}, plus de {limit} : la correspondance oblige à marcher loin. Placez un arrêt de chaque ligne près du croisement.",
+  "checks.spacingShort":
+    "{line} : les arrêts {from} et {to} sont à {distance}, plus proches que l'interdistance minimale de {limit}.",
+  "checks.spacingLong":
+    "{line} : les arrêts {from} et {to} sont à {distance}, plus éloignés que l'interdistance maximale de {limit}.",
   "checkRule.curve_radius": "Rayon de courbe",
   "checkRule.gradient": "Déclivité maximale",
   "checkRule.platform_length": "Longueur de quai pour le train le plus long",

@@ -5,6 +5,7 @@ import { editorsZh } from "./editors/zh";
 import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
 import { liveZh } from "./live/zh";
+import { agentExtrasZh } from "./agent-extras/zh";
 import { depotsZh } from "./depots/zh";
 import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
@@ -375,7 +376,29 @@ export const zh: Messages = {
   "prefs.checkAsFound": "按检查结果",
   "prefs.checkOff": "关闭",
   "prefs.checkRecommendation": "建议",
+  "prefs.customTitle": "自定义规则",
+  "prefs.customIntro":
+    "项目自行制定的规则：测量什么、适用于哪种方式、最小值或最大值，以及检查如何显示违反情况。",
+  "prefs.customName": "规则名称",
+  "prefs.customMeasure": "度量",
+  "prefs.customMeasure.stop_spacing": "相邻站点间距",
+  "prefs.customMeasure.line_length": "线路长度",
+  "prefs.customMeasure.platform_length": "站台长度",
+  "prefs.customMeasure.stop_length": "站点长度",
+  "prefs.customMeasure.kerb_height": "路缘高度",
+  "prefs.customMode": "交通方式",
+  "prefs.customAllModes": "所有方式",
+  "prefs.customBound": "最小值或最大值",
+  "prefs.customAtLeast": "至少",
+  "prefs.customAtMost": "至多",
+  "prefs.customLimit": "限值",
+  "prefs.customSeverity": "显示为",
+  "prefs.customDelete": "删除规则",
+  "prefs.customAdd": "添加规则",
   "prefs.rulesNoRailMode": "本项目未使用轨道交通方式，因此没有需要设置的轨道设计值。",
+  "prefs.spacingMin": "最短",
+  "prefs.spacingMax": "最长",
+  "prefs.spacingLibrary": "假设库：{low}–{high} 米",
   "prefs.rulesLibrary": "假设库：{value} {unit}",
   "prefs.rulesLibraryRange": "假设库：{value} {unit}（范围 {low}–{high}）",
   "prefs.demandTitle": "需求模型",
@@ -586,6 +609,7 @@ export const zh: Messages = {
   ...timetablesZh,
   ...commentsZh,
   ...liveZh,
+  ...agentExtrasZh,
   ...mslabZh,
   ...areaZh,
   ...workspaceUiZh,

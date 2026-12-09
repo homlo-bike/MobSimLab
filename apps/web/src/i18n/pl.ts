@@ -5,6 +5,7 @@ import { editorsPl } from "./editors/pl";
 import { cargoBikePl } from "./cargo-bike/pl";
 import { commentsPl } from "./comments/pl";
 import { livePl } from "./live/pl";
+import { agentExtrasPl } from "./agent-extras/pl";
 import { depotsPl } from "./depots/pl";
 import { lineDesignPl } from "./line-design/pl";
 import { geodataPl } from "./geodata/pl";
@@ -390,8 +391,30 @@ export const pl: Messages = {
   "prefs.checkAsFound": "Tak, jak wykryje kontrola",
   "prefs.checkOff": "Wyłączona",
   "prefs.checkRecommendation": "Zalecenie",
+  "prefs.customTitle": "Własne zasady",
+  "prefs.customIntro":
+    "Zasady, które projekt tworzy sam: co mierzyć, dla jakiego środka transportu, minimum lub maksimum i jak kontrole pokazują naruszenie.",
+  "prefs.customName": "Nazwa zasady",
+  "prefs.customMeasure": "Miara",
+  "prefs.customMeasure.stop_spacing": "Odległość między kolejnymi przystankami",
+  "prefs.customMeasure.line_length": "Długość linii",
+  "prefs.customMeasure.platform_length": "Długość peronu",
+  "prefs.customMeasure.stop_length": "Długość przystanku",
+  "prefs.customMeasure.kerb_height": "Wysokość krawężnika",
+  "prefs.customMode": "Środek transportu",
+  "prefs.customAllModes": "Wszystkie środki",
+  "prefs.customBound": "Minimum lub maksimum",
+  "prefs.customAtLeast": "Co najmniej",
+  "prefs.customAtMost": "Co najwyżej",
+  "prefs.customLimit": "Limit",
+  "prefs.customSeverity": "Pokazywane jako",
+  "prefs.customDelete": "Usuń zasadę",
+  "prefs.customAdd": "Dodaj zasadę",
   "prefs.rulesNoRailMode":
     "Projekt nie używa żadnego rodzaju transportu szynowego, więc nie ma wartości projektowych kolei do ustawienia.",
+  "prefs.spacingMin": "Najkrótsza",
+  "prefs.spacingMax": "Najdłuższa",
+  "prefs.spacingLibrary": "Biblioteka założeń: {low}–{high} m",
   "prefs.rulesLibrary": "Biblioteka założeń: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteka założeń: {value} {unit} (zakres {low}–{high})",
   "prefs.demandTitle": "Model popytu",
@@ -613,6 +636,7 @@ export const pl: Messages = {
   ...timetablesPl,
   ...commentsPl,
   ...livePl,
+  ...agentExtrasPl,
   ...mslabPl,
   ...areaPl,
   ...workspaceUiPl,
