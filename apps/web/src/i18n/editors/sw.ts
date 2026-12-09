@@ -190,6 +190,14 @@ export const editorsSw = {
   "rail.signalName": "Jina la ishara",
   "rail.turnRound": "Geuza (F)",
   "rail.deleteSignal": "Futa ishara (Del)",
+  "rail.changeover": "Kituo cha badiliko la mfumo",
+  "rail.changeover.joins": "Mifumo inayokutana hapa: {modes}",
+  "rail.changeover.name": "Jina la kituo cha badiliko la mfumo",
+  "rail.changeover.modes": "Mifumo ya reli inayoruhusiwa kupita",
+  "rail.changeover.modesHint": "Hakuna kilichochaguliwa: kila mfumo wa reli unaoungana hapa.",
+  "rail.changeover.vehicles": "Magari yanayoruhusiwa kupita",
+  "rail.changeover.vehiclesHint": "Hakuna kilichochaguliwa: gari lolote la mifumo hii ya reli.",
+  "rail.deleteChangeover": "Futa kituo cha badiliko la mfumo (Del)",
   "rail.deleteStation": "Futa stesheni (Del)",
   "rail.deleteTrack": "Futa reli (Del)",
   "rail.deleteSwitch": "Futa swichi (Del)",
@@ -220,11 +228,22 @@ export const editorsSw = {
   "rail.tunnel.tbm": "Handaki lililotobolewa (TBM)",
   "rail.structure": "Imeinuliwa juu ya",
   "rail.existingStructure": "Inatumia tena muundo uliopo",
-  "rail.renewsExisting": "Inakarabati reli iliyopo",
+  "rail.renewsExisting": "Inachukua nafasi ya reli iliyopo",
   "rail.renewsExistingHint":
     "Njia hii inachukua nafasi ya reli iliyopo kwenye mkondo uleule: kuwa juu yake si kosa, kwa hiyo hakuna onyo.",
   "rail.existingStructureHint":
     "Mahandaki, madaraja na viaduct zake tayari zipo (kama handaki la zamani la reli) na gharama ni ya ukarabati.",
+  "rail.construction": "Ujenzi",
+  "rail.construction.new": "Mpya",
+  "rail.construction.keep": "Hifadhi",
+  "rail.construction.renew": "Fanya upya",
+  "rail.construction.upgrade": "Boresha",
+  "rail.construction.newHint": "Hujengwa upya na gharama yake huhesabiwa kama ujenzi mpya.",
+  "rail.construction.keepHint": "Reli iliyopo inayobaki kama ilivyo: hakuna gharama ya ujenzi.",
+  "rail.construction.renewHint":
+    "Reli iliyopo inayofanywa upya kwa kiwango kilekile: reli, mataruma na kokoto mpya; miundo yake hukarabatiwa.",
+  "rail.construction.upgradeHint":
+    "Reli iliyopo inayoboreshwa: msingi imara na kona pana, njia, ishara na umeme mpya; miundo yake hukarabatiwa.",
   "rail.existingStation": "Ndani ya muundo uliopo",
   "rail.existingStationHint":
     "Sanduku au ukumbi wa kituo tayari upo; gharama ni ya ukarabati na kuweka vifaa.",
@@ -381,6 +400,8 @@ export const editorsSw = {
     "Sehemu ya njia mbili inayojengwa kama njia moja ambayo treni hutumia pande zote mbili, kama daraja jembamba. Kivuko katika kila mwisho huunganisha njia mbili; sehemu hii hukaa umbali wa urefu wa kivuko kutoka miisho ya njia.",
   "rail.hint.crossover": "Bofya kwenye reli mbili kuweka kivuko cha reli.",
   "rail.hint.signal": "Bofya kwenye reli kuweka ishara. F huigeuza ishara iliyochaguliwa.",
+  "rail.hint.changeover":
+    "Bofya mahali ambapo reli za mifumo miwili ya reli zinaungana kwa makusudi (kwa mfano kiungo cha tramu-treni) ili kuweka kituo cha badiliko la mfumo.",
   "rail.hint.pan": "Buruta kusogeza ramani.",
   "rail.hint.line": "Bofya stesheni za njia kwa mpangilio ambao treni husimama. Enter au Esc humaliza njia.",
   "rail.engineFailed": "Injini ya reli haikuanza: {error}",
@@ -433,6 +454,7 @@ export const editorsSw = {
   "rail.tool.turnout": "Swichi",
   "rail.tool.crossover": "Kivuko cha reli",
   "rail.tool.signal": "Ishara",
+  "rail.tool.changeover": "Badiliko la mfumo",
   "rail.tool.pan": "Sogeza ramani",
   "rail.tool.line": "Unda njia ya huduma",
   "rail.edit.joinModes":

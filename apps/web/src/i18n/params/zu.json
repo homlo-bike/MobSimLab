@@ -498,6 +498,8 @@
     "cost.station.cutting": "Isiteshi emseleni ovulekile",
     "cost.station.refurbish": "Ukulungiswa kwesakhiwo sesiteshi esikhona, ngasinye",
     "cost.civil.refurbish_structure_per_km": "Ukulungiswa komhubhe, ibhuloho noma i-viaduct ekhona, umzila ophindwe kabili",
+    "cost.track_renewal_per_km": "Ukuvuselelwa komzila kajantshi okhona, umzila ophindwe kabili",
+    "cost.civil.track_upgrade_per_km": "Ukuthuthukiswa kwesisekelo namajika kajantshi okhona, umzila ophindwe kabili",
     "cost.switch_each": "Isihlanganiso noma indawo yokuwela, ngayinye",
     "cost.depot_per_train_m": "Idepho nendawo yokupaka ngemitha ngayinye yezimoto zesitimela",
     "cost.depot_per_bus": "Idepho yamabhasi ngebhasi ngalinye",

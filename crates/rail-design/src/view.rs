@@ -696,6 +696,20 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             json!({"kind": kind, "z": 4, "ref": c.tracks[1]}),
         );
     }
+    // System changeover points, with the railway systems that join at each.
+    let mut changeovers = Vec::new();
+    for c in &net.changeovers {
+        let p = P2::new(c.x, c.y);
+        ly.point(
+            "markers",
+            p,
+            json!({"kind": "changeover", "z": 5, "ref": c.id, "name": c.name}),
+        );
+        changeovers.push(json!({
+            "id": c.id, "lonlat": ly.ll(p),
+            "joins": crate::design::changeover_modes(dz, c, None),
+        }));
+    }
 
     // Level crossings: the street surface across the sleepers (rails stay on top), the stop
     // lines road vehicles wait behind and, where the crossing has them, the barriers.
@@ -1206,6 +1220,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         "turnouts": turnouts(dz.mode, &dz.switch_choice),
         "modes": dz.modes.iter().map(|(m, p)| (m.id().to_string(), json!({"params": p, "turnouts": turnouts(*m, &dz.switch_choice)}))).collect::<Map<String, Value>>(),
         "crossings": crossings,
+        "changeovers": changeovers,
         "level_crossings": level_crossings,
         "signals": signal_list,
         "street_running": street_running,

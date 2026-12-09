@@ -516,6 +516,53 @@
         repairs, drainage, ventilation, fire safety and bearings instead of a new structure. About a seventh of a
         new cut and cover tunnel; high values for long-disused or damaged structures."
 
+- key: cost.track_renewal_per_km
+  label: Renewing an existing railway's track, double track
+  group: Cost
+  unit: US$ million per route-km (2023, PPP)
+  used_by:
+    - "construction cost: railway systems"
+  values:
+    - context:
+        mode: "*"
+      low: 1.2
+      central: 2.5
+      high: 5
+      basis: documented
+      sources:
+        - nr-plain-line-renewals-2013-14
+        - trafikverket-track-renewal-cost
+        - mobsimlab-derivation
+      check: secondary
+      rationale:
+        "An existing railway renewed like for like: new rails, sleepers and ballast on the existing formation;
+        the formation, power and signalling stay. Network Rail renewed plain line track for about £0.91 million
+        per track-km (2013/14) and Trafikverket gives about SEK 7.6 million per track-km (1999–2016): about
+        US$ 2–3.5 million per double-track route-km at 2023 PPP."
+
+- key: cost.civil.track_upgrade_per_km
+  label: Upgrading an existing railway's formation and curves, double track
+  group: Cost
+  unit: US$ million per route-km (2023, PPP)
+  used_by:
+    - "construction cost: civil works"
+  values:
+    - context:
+        mode: "*"
+      low: 1.5
+      central: 3
+      high: 7
+      basis: documented
+      sources:
+        - eib-warsaw-gdynia-e65
+        - mobsimlab-derivation
+      check: secondary
+      rationale:
+        "An existing railway upgraded at grade: formation strengthened, drainage renewed, curves eased and level
+        crossings closed. The new track, power and signalling are costed as railway systems. With them about
+        US$ 11 million per route-km, the same order as the Warsaw–Gdynia upgrade (E65, about €7.7 million per
+        route-km in 2008)."
+
 - key: cost.switch_each
   label: Switch or crossing, each
   group: Cost

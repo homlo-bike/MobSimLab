@@ -188,6 +188,15 @@ export const editorsId = {
   "rail.signalName": "Nama sinyal",
   "rail.turnRound": "Balik arah (F)",
   "rail.deleteSignal": "Hapus sinyal (Del)",
+  "rail.changeover": "Titik peralihan sistem",
+  "rail.changeover.joins": "Sistem yang bertemu di sini: {modes}",
+  "rail.changeover.name": "Nama titik peralihan sistem",
+  "rail.changeover.modes": "Sistem perkeretaapian yang boleh melintas",
+  "rail.changeover.modesHint":
+    "Tidak ada yang dicentang: setiap sistem perkeretaapian yang tersambung di sini.",
+  "rail.changeover.vehicles": "Kendaraan yang boleh melintas",
+  "rail.changeover.vehiclesHint": "Tidak ada yang dicentang: kendaraan apa pun dari sistem-sistem ini.",
+  "rail.deleteChangeover": "Hapus titik peralihan sistem (Del)",
   "rail.deleteStation": "Hapus stasiun (Del)",
   "rail.deleteTrack": "Hapus rel (Del)",
   "rail.deleteSwitch": "Hapus wesel (Del)",
@@ -217,11 +226,22 @@ export const editorsId = {
   "rail.tunnel.tbm": "Terowongan bor (TBM)",
   "rail.structure": "Ditinggikan di atas",
   "rail.existingStructure": "Memakai ulang struktur yang ada",
-  "rail.renewsExisting": "Memperbarui jalur kereta yang ada",
+  "rail.renewsExisting": "Menggantikan jalur kereta yang ada",
   "rail.renewsExistingHint":
     "Jalur ini menggantikan jalur kereta yang ada di trase yang sama: berada di atasnya bukan kesalahan, jadi tidak ada peringatan.",
   "rail.existingStructureHint":
     "Terowongan, jembatan, dan viaduknya sudah ada (misalnya terowongan kereta lama) dan dihitung sebagai renovasi.",
+  "rail.construction": "Konstruksi",
+  "rail.construction.new": "Baru",
+  "rail.construction.keep": "Pertahankan",
+  "rail.construction.renew": "Perbarui",
+  "rail.construction.upgrade": "Tingkatkan",
+  "rail.construction.newHint": "Dibangun baru dan dihitung sebagai konstruksi baru.",
+  "rail.construction.keepHint": "Jalur kereta yang ada dipertahankan apa adanya: tanpa biaya konstruksi.",
+  "rail.construction.renewHint":
+    "Jalur kereta yang ada diperbarui setara: rel, bantalan, dan balas baru; strukturnya direnovasi.",
+  "rail.construction.upgradeHint":
+    "Jalur kereta yang ada ditingkatkan: badan jalan diperkuat dan lengkung diperlebar, rel, persinyalan, dan daya baru; strukturnya direnovasi.",
   "rail.existingStation": "Di struktur yang ada",
   "rail.existingStationHint":
     "Kotak atau aula stasiun sudah ada dan dihitung sebagai renovasi dan pelengkapan.",
@@ -378,6 +398,8 @@ export const editorsId = {
     "Bagian jalur ganda yang dibangun sebagai satu jalur yang dipakai kereta dua arah, misalnya jembatan sempit. Wesel silang di tiap ujung menghubungkan kedua jalur; petak ini berjarak sepanjang satu wesel silang dari ujung jalur.",
   "rail.hint.crossover": "Klik jalur ganda untuk menempatkan penyeberangan rel.",
   "rail.hint.signal": "Klik rel untuk menempatkan sinyal. F membalik arah sinyal yang dipilih.",
+  "rail.hint.changeover":
+    "Klik di tempat rel dari dua sistem perkeretaapian sengaja tersambung (misalnya sambungan tram-kereta) untuk menandai titik peralihan sistem.",
   "rail.hint.pan": "Seret untuk menggeser peta.",
   "rail.hint.line": "Klik stasiun sesuai urutan kereta berhenti. Enter atau Esc menyelesaikan layanan.",
   "rail.engineFailed": "Mesin rel tidak dapat dimulai: {error}",
@@ -432,6 +454,7 @@ export const editorsId = {
   "rail.tool.turnout": "Percabangan",
   "rail.tool.crossover": "Penyeberangan rel",
   "rail.tool.signal": "Sinyal",
+  "rail.tool.changeover": "Peralihan sistem",
   "rail.tool.pan": "Geser peta",
   "rail.tool.line": "Buat layanan",
   "rail.edit.joinModes":

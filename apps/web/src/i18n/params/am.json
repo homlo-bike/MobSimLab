@@ -498,6 +498,8 @@
     "cost.station.cutting": "በክፍት ቁፋሮ ውስጥ ያለ ጣቢያ",
     "cost.station.refurbish": "ነባር የጣቢያ መዋቅር ማደስ፣ በእያንዳንዱ",
     "cost.civil.refurbish_structure_per_km": "ነባር ዋሻ፣ ድልድይ ወይም ቪያዳክት ማደስ፣ ድርብ ሐዲድ",
+    "cost.track_renewal_per_km": "የነባር የባቡር መስመር ሐዲድ ማደስ፣ ድርብ ሐዲድ",
+    "cost.civil.track_upgrade_per_km": "የነባር የባቡር መስመር መሠረትና ኩርባዎች ማሻሻል፣ ድርብ ሐዲድ",
     "cost.switch_each": "መጋጠሚያ ወይም መሻገሪያ፣ እያንዳንዱ",
     "cost.depot_per_train_m": "በባቡር የተሽከርካሪ ብዛት በሜትር ዴፖ እና ማቆሚያ",
     "cost.depot_per_bus": "በአውቶቡስ የአውቶቡስ ዴፖ",

@@ -498,6 +498,8 @@
     "cost.station.cutting": "খোলা কাটিংয়ে স্টেশন",
     "cost.station.refurbish": "বিদ্যমান স্টেশন কাঠামো সংস্কার, প্রতিটি",
     "cost.civil.refurbish_structure_per_km": "বিদ্যমান সুড়ঙ্গ, সেতু বা ভায়াডাক্ট সংস্কার, ডাবল ট্র্যাক",
+    "cost.track_renewal_per_km": "বিদ্যমান রেলপথের ট্র্যাক নবায়ন, ডাবল ট্র্যাক",
+    "cost.civil.track_upgrade_per_km": "বিদ্যমান রেলপথের ভিত্তি ও বাঁক উন্নয়ন, ডাবল ট্র্যাক",
     "cost.switch_each": "সংযোগ বা ক্রসিং, প্রতিটি",
     "cost.depot_per_train_m": "রেল বহরের প্রতি মিটারে ডিপো ও রাখার জায়গা",
     "cost.depot_per_bus": "প্রতি বাসে বাস ডিপো",

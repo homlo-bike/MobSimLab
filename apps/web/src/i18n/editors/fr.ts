@@ -193,6 +193,14 @@ export const editorsFr = {
   "rail.signalName": "Nom du signal",
   "rail.turnRound": "Retourner (F)",
   "rail.deleteSignal": "Supprimer le signal (Suppr)",
+  "rail.changeover": "Point de changement de système",
+  "rail.changeover.joins": "Systèmes qui se rejoignent ici : {modes}",
+  "rail.changeover.name": "Nom du point de changement de système",
+  "rail.changeover.modes": "Systèmes ferroviaires autorisés à passer",
+  "rail.changeover.modesHint": "Rien de coché : tout système ferroviaire qui se raccorde ici.",
+  "rail.changeover.vehicles": "Véhicules autorisés à passer",
+  "rail.changeover.vehiclesHint": "Rien de coché : tout véhicule de ces systèmes ferroviaires.",
+  "rail.deleteChangeover": "Supprimer le point de changement (Suppr)",
   "rail.deleteStation": "Supprimer la station (Suppr)",
   "rail.deleteTrack": "Supprimer la voie (Suppr)",
   "rail.deleteSwitch": "Supprimer l’aiguillage (Suppr)",
@@ -222,11 +230,23 @@ export const editorsFr = {
   "rail.tunnel.tbm": "Tunnel au tunnelier (TBM)",
   "rail.structure": "Surélevé sur",
   "rail.existingStructure": "Réutilise un ouvrage existant",
-  "rail.renewsExisting": "Renouvelle une voie ferrée existante",
+  "rail.renewsExisting": "Remplace une voie ferrée existante",
   "rail.renewsExistingHint":
     "La voie remplace la voie existante sur le même tracé : se superposer à elle n’est pas une erreur, aucun avertissement ne le signale donc.",
   "rail.existingStructureHint":
     "Ses tunnels, ponts et viaducs existent déjà (comme un ancien tunnel ferroviaire) et sont chiffrés en réhabilitation.",
+  "rail.construction": "Construction",
+  "rail.construction.new": "Neuve",
+  "rail.construction.keep": "Conserver",
+  "rail.construction.renew": "Renouveler",
+  "rail.construction.upgrade": "Moderniser",
+  "rail.construction.newHint": "Construite à neuf et chiffrée comme construction neuve.",
+  "rail.construction.keepHint":
+    "Une voie ferrée existante conservée telle quelle : aucun coût de construction.",
+  "rail.construction.renewHint":
+    "Une voie ferrée existante renouvelée à l’identique : rails, traverses et ballast neufs ; ses ouvrages réhabilités.",
+  "rail.construction.upgradeHint":
+    "Une voie ferrée existante modernisée : plateforme renforcée et courbes adoucies, voie, signalisation et alimentation neuves ; ses ouvrages réhabilités.",
   "rail.existingStation": "Dans un ouvrage existant",
   "rail.existingStationHint":
     "La boîte ou le hall de la station existe déjà ; on chiffre sa réhabilitation et son aménagement.",
@@ -386,6 +406,8 @@ export const editorsFr = {
     "Partie de la double voie construite en une seule voie que les trains empruntent dans les deux sens, comme un pont étroit. Une communication à chaque extrémité relie les deux voies ; le tronçon reste à une longueur de communication des extrémités de la voie.",
   "rail.hint.crossover": "Cliquez sur une voie double pour placer une communication.",
   "rail.hint.signal": "Cliquez sur une voie pour placer un signal. F retourne le signal sélectionné.",
+  "rail.hint.changeover":
+    "Cliquez là où des voies de deux systèmes ferroviaires se rejoignent volontairement (par exemple un raccordement tram-train) pour marquer un point de changement de système.",
   "rail.hint.pan": "Faites glisser pour déplacer la carte.",
   "rail.hint.line":
     "Cliquez sur les stations de la ligne dans l’ordre où les trains les desservent. Entrée ou Échap termine la ligne.",
@@ -447,6 +469,7 @@ export const editorsFr = {
   "rail.tool.turnout": "Aiguillage",
   "rail.tool.crossover": "Communication",
   "rail.tool.signal": "Signal",
+  "rail.tool.changeover": "Changement de système",
   "rail.tool.pan": "Déplacer la carte",
   "rail.tool.line": "Créer une ligne",
   "rail.edit.joinModes":

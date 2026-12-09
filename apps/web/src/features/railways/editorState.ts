@@ -70,6 +70,7 @@ export type Dragging =
   /** `offset` is null until the engine has said where on its track the switch was taken hold of. */
   | { kind: "switch"; id: number; track: number; offset: number | null }
   | { kind: "signal"; id: number }
+  | { kind: "changeover"; id: number; dx: number; dy: number }
   /** A corner point of a track, added where the selected track was taken hold of (B071). */
   | { kind: "point"; id: number; index: number }
   | { kind: "end" }
