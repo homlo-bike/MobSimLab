@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "需求运行尚未完成；汽车矩阵来自其出行",
   "api.simulation.line_design_no_options": "此线路设计没有可保存的方案",
   "api.simulation.no_such_demand_run": "此项目中没有该需求运算",
-  "api.simulation.no_such_line_design": "此项目中没有该线路设计"
+  "api.simulation.no_such_line_design": "此项目中没有该线路设计",
+  "api.tokens.unknown": "此 API 令牌未知、已过期或已撤销",
+  "api.tokens.lacks_permission": "此 API 令牌没有所需的权限",
+  "api.tokens.read_only": "此 API 令牌只能读取项目",
+  "api.tokens.no_manage": "此 API 令牌不能管理项目（成员、共享、归档或删除）",
+  "api.tokens.tick_permission": "请至少勾选一项权限",
+  "api.tokens.choose_projects": "请选择所有项目或至少一个项目",
+  "api.tokens.only_member_projects": "令牌只能访问你所在的项目",
+  "api.tokens.not_found": "没有这个 API 令牌"
 }

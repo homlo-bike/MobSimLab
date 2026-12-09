@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (yo). */
+export const apiTokensYo = {
+  "apiTokens.tab": "Àmì API",
+  "apiTokens.intro":
+    "Àmì API jẹ́ kí àwọn skript pe API ti ètò yìí. Àmì kan ń ṣiṣẹ́ pẹ̀lú ẹ̀tọ́ rẹ, tí a fi mọ́ àwọn ìyọ̀ǹda àti iṣẹ́ akanṣe tí o yàn, ó sì dáwọ́ dúró nígbà tí àkókò rẹ̀ bá tán, tí a bá fagilé e, tàbí tí o kò bá jẹ́ Owner tàbí Admin mọ́.",
+  "apiTokens.reference": "Ìtọ́kasí API",
+  "apiTokens.new": "Àmì API tuntun",
+  "apiTokens.permissions": "Àwọn ìyọ̀ǹda",
+  "apiTokens.perm.projects:read": "Ka àwọn iṣẹ́ akanṣe",
+  "apiTokens.perm.projects:write": "Ṣàtúnṣe àwọn iṣẹ́ akanṣe",
+  "apiTokens.perm.projects:manage": "Ṣàkóso àwọn iṣẹ́ akanṣe (ṣẹ̀dá, ọmọ ẹgbẹ́, pínpín, pa rẹ́)",
+  "apiTokens.perm.agents:assign": "Ṣàkóso àti yan àwọn aṣojú AI",
+  "apiTokens.perm.users:manage": "Ṣàkóso àwọn olùmúlò",
+  "apiTokens.perm.plugins:manage": "Ṣàkóso àwọn plugin àti ìpele máàpù",
+  "apiTokens.perm.audit:read": "Ka ìwé àyẹ̀wò",
+  "apiTokens.projects": "Àwọn iṣẹ́ akanṣe",
+  "apiTokens.allProjects": "Gbogbo iṣẹ́ akanṣe tí mo jẹ́ ọmọ ẹgbẹ́",
+  "apiTokens.chosenProjects": "Àwọn iṣẹ́ akanṣe wọ̀nyí nìkan",
+  "apiTokens.allShort": "Gbogbo",
+  "apiTokens.expiresIn": "Ó máa tán lẹ́yìn (ọjọ́)",
+  "apiTokens.create": "Ṣẹ̀dá àmì",
+  "apiTokens.none": "Kò sí àmì API síbẹ̀.",
+  "apiTokens.col.madeBy": "Ẹni tó ṣẹ̀dá",
+  "apiTokens.col.expires": "Ìparí",
+  "apiTokens.col.lastUsed": "Ìlò tó kẹ́yìn",
+  "apiTokens.col.state": "Ipò",
+  "apiTokens.never": "Rárá",
+  "apiTokens.state.live": "Ń ṣiṣẹ́",
+  "apiTokens.state.expired": "Ti tán",
+  "apiTokens.state.revoked": "Ti fagilé",
+  "apiTokens.state.maker_lost": "Ẹni tó ṣẹ̀dá kì í ṣe admin mọ́",
+  "apiTokens.revoke": "Fagilé",
+  "apiTokens.confirmRevoke": "Fagilé {name}? Àwọn skript tó ń lò ó máa dáwọ́ dúró lẹ́sẹ̀kẹsẹ̀.",
+} satisfies ApiTokensMessages;

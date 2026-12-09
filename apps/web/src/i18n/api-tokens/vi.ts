@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (vi). */
+export const apiTokensVi = {
+  "apiTokens.tab": "Mã API",
+  "apiTokens.intro":
+    "Mã API cho phép tập lệnh gọi API của phiên bản này. Mã hoạt động với quyền của bạn, giới hạn trong các quyền và dự án bạn đánh dấu, và ngừng hoạt động khi hết hạn, bị thu hồi hoặc khi bạn không còn là Owner hay Admin.",
+  "apiTokens.reference": "Tài liệu API",
+  "apiTokens.new": "Mã API mới",
+  "apiTokens.permissions": "Quyền",
+  "apiTokens.perm.projects:read": "Đọc dự án",
+  "apiTokens.perm.projects:write": "Sửa dự án",
+  "apiTokens.perm.projects:manage": "Quản lý dự án (tạo, thành viên, chia sẻ, xóa)",
+  "apiTokens.perm.agents:assign": "Quản lý và giao tác tử AI",
+  "apiTokens.perm.users:manage": "Quản lý người dùng",
+  "apiTokens.perm.plugins:manage": "Quản lý plugin và lớp bản đồ",
+  "apiTokens.perm.audit:read": "Đọc nhật ký kiểm toán",
+  "apiTokens.projects": "Dự án",
+  "apiTokens.allProjects": "Mọi dự án tôi là thành viên",
+  "apiTokens.chosenProjects": "Chỉ các dự án này",
+  "apiTokens.allShort": "Tất cả",
+  "apiTokens.expiresIn": "Hết hạn sau (ngày)",
+  "apiTokens.create": "Tạo mã",
+  "apiTokens.none": "Chưa có mã API.",
+  "apiTokens.col.madeBy": "Người tạo",
+  "apiTokens.col.expires": "Hết hạn",
+  "apiTokens.col.lastUsed": "Lần dùng cuối",
+  "apiTokens.col.state": "Trạng thái",
+  "apiTokens.never": "Chưa bao giờ",
+  "apiTokens.state.live": "Hoạt động",
+  "apiTokens.state.expired": "Hết hạn",
+  "apiTokens.state.revoked": "Đã thu hồi",
+  "apiTokens.state.maker_lost": "Người tạo không còn là quản trị viên",
+  "apiTokens.revoke": "Thu hồi",
+  "apiTokens.confirmRevoke": "Thu hồi {name}? Các tập lệnh dùng mã này sẽ ngừng hoạt động ngay.",
+} satisfies ApiTokensMessages;

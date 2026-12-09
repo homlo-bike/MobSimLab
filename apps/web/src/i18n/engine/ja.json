@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "需要計算がまだ終わっていません。自動車OD表はそのトリップから作られます",
   "api.simulation.line_design_no_options": "この路線設計には保存できる案がありません",
   "api.simulation.no_such_demand_run": "このプロジェクトにその需要計算はありません",
-  "api.simulation.no_such_line_design": "このプロジェクトにその路線設計はありません"
+  "api.simulation.no_such_line_design": "このプロジェクトにその路線設計はありません",
+  "api.tokens.unknown": "このAPIトークンは不明、期限切れ、または取り消されています",
+  "api.tokens.lacks_permission": "このAPIトークンには必要な権限がありません",
+  "api.tokens.read_only": "このAPIトークンはプロジェクトの読み取りのみできます",
+  "api.tokens.no_manage": "このAPIトークンはプロジェクトを管理できません（メンバー、共有、アーカイブ、削除）",
+  "api.tokens.tick_permission": "権限を少なくとも1つチェックしてください",
+  "api.tokens.choose_projects": "すべてのプロジェクトか、少なくとも1つのプロジェクトを選んでください",
+  "api.tokens.only_member_projects": "トークンが使えるのは、あなたがメンバーのプロジェクトだけです",
+  "api.tokens.not_found": "そのAPIトークンはありません"
 }

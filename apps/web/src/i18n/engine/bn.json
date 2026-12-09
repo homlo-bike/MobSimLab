@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "চাহিদা রান এখনো শেষ হয়নি; গাড়ির ম্যাট্রিক্স তার যাত্রা থেকে আসে",
   "api.simulation.line_design_no_options": "এই লাইন নকশায় সংরক্ষণের মতো কোনো বিকল্প নেই",
   "api.simulation.no_such_demand_run": "এই প্রকল্পে এমন কোনো চাহিদা রান নেই",
-  "api.simulation.no_such_line_design": "এই প্রকল্পে এমন কোনো লাইন নকশা নেই"
+  "api.simulation.no_such_line_design": "এই প্রকল্পে এমন কোনো লাইন নকশা নেই",
+  "api.tokens.unknown": "এই API টোকেন অজানা, মেয়াদোত্তীর্ণ বা বাতিল",
+  "api.tokens.lacks_permission": "এই API টোকেনের প্রয়োজনীয় অনুমতি নেই",
+  "api.tokens.read_only": "এই API টোকেন শুধু প্রকল্প পড়তে পারে",
+  "api.tokens.no_manage": "এই API টোকেন প্রকল্প পরিচালনা করতে পারে না (সদস্য, শেয়ার, সংরক্ষণাগার বা মুছে ফেলা)",
+  "api.tokens.tick_permission": "অন্তত একটি অনুমতিতে টিক দিন",
+  "api.tokens.choose_projects": "সব প্রকল্প বা অন্তত একটি প্রকল্প বেছে নিন",
+  "api.tokens.only_member_projects": "টোকেন শুধু সেই প্রকল্পে পৌঁছাতে পারে যার আপনি সদস্য",
+  "api.tokens.not_found": "এমন কোনো API টোকেন নেই"
 }

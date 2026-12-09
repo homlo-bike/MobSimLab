@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "le calcul de demande n’est pas terminé ; la matrice voitures vient de ses déplacements",
   "api.simulation.line_design_no_options": "cette conception de lignes n'a aucune option à enregistrer",
   "api.simulation.no_such_demand_run": "aucun calcul de demande de ce type dans ce projet",
-  "api.simulation.no_such_line_design": "aucune conception de lignes de ce type dans ce projet"
+  "api.simulation.no_such_line_design": "aucune conception de lignes de ce type dans ce projet",
+  "api.tokens.unknown": "ce jeton d'API est inconnu, expiré ou révoqué",
+  "api.tokens.lacks_permission": "ce jeton d'API n'a pas l'autorisation nécessaire",
+  "api.tokens.read_only": "ce jeton d'API peut seulement lire les projets",
+  "api.tokens.no_manage": "ce jeton d'API ne peut pas gérer les projets (membres, partage, archivage ou suppression)",
+  "api.tokens.tick_permission": "cochez au moins une autorisation",
+  "api.tokens.choose_projects": "choisissez tous les projets ou au moins un projet",
+  "api.tokens.only_member_projects": "un jeton ne peut atteindre que les projets dont vous êtes membre",
+  "api.tokens.not_found": "ce jeton d'API n'existe pas"
 }

@@ -11,7 +11,9 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readdirSync,
+  readFileSync,
   realpathSync,
   rmSync,
   writeFileSync,
@@ -39,6 +41,49 @@ mkdirSync(out, { recursive: true });
 log("app: API, web app, migrations, OSM style");
 rmSync(join(out, "app"), { recursive: true, force: true });
 cpSync(resolve(values.app), join(out, "app"), { recursive: true, verbatimSymlinks: true });
+
+// The app's packages are installed on Linux (release-desktop.yml, app job), so a package that ships its native
+// binary as one package per platform only has Linux's there. Add this platform's from the npm registry, at the
+// version the app has. @resvg/resvg-js renders agent SVG exports as PNG (apps/api/src/simulation/project-runs.ts).
+const NATIVE = {
+  "@resvg/resvg-js": {
+    "darwin-arm64": "darwin-arm64",
+    "darwin-x64": "darwin-x64",
+    "linux-arm64": "linux-arm64-gnu",
+    "linux-x64": "linux-x64-gnu",
+    "win32-arm64": "win32-arm64-msvc",
+    "win32-x64": "win32-x64-msvc",
+  },
+};
+for (const [pkg, suffixes] of Object.entries(NATIVE)) {
+  const modules = join(out, "app", "api", "node_modules");
+  const suffix = suffixes[`${process.platform}-${process.arch}`];
+  if (!suffix) throw new Error(`${pkg} has no native package for ${process.platform}-${process.arch}`);
+  const target = `${pkg}-${suffix}`;
+  if (existsSync(join(modules, target, "package.json"))) continue;
+  const { version } = JSON.parse(readFileSync(join(modules, pkg, "package.json"), "utf8"));
+  const tmp = mkdtempSync(join(tmpdir(), "native-"));
+  log(`app: adding ${target}@${version}`);
+  // Installed into an empty folder, then copied: npm never touches the app's own node_modules.
+  execFileSync(
+    "npm",
+    [
+      "install",
+      "--no-save",
+      "--no-package-lock",
+      "--ignore-scripts",
+      "--prefix",
+      tmp,
+      `${target}@${version}`,
+    ],
+    {
+      stdio: "inherit",
+      shell: win,
+    },
+  );
+  cpSync(join(tmp, "node_modules", ...target.split("/")), join(modules, target), { recursive: true });
+  rmSync(tmp, { recursive: true, force: true });
+}
 
 log(`node: ${process.version}`);
 rmSync(join(out, "node"), { recursive: true, force: true });

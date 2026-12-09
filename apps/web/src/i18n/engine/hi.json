@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "माँग रन अभी पूरा नहीं हुआ; कार मैट्रिक्स उसकी यात्राओं से आती है",
   "api.simulation.line_design_no_options": "इस लाइन डिज़ाइन में सहेजने के लिए कोई विकल्प नहीं है",
   "api.simulation.no_such_demand_run": "इस प्रोजेक्ट में ऐसा कोई मांग रन नहीं है",
-  "api.simulation.no_such_line_design": "इस प्रोजेक्ट में ऐसा कोई लाइन डिज़ाइन नहीं है"
+  "api.simulation.no_such_line_design": "इस प्रोजेक्ट में ऐसा कोई लाइन डिज़ाइन नहीं है",
+  "api.tokens.unknown": "यह API टोकन अज्ञात, समाप्त या रद्द है",
+  "api.tokens.lacks_permission": "इस API टोकन के पास आवश्यक अनुमति नहीं है",
+  "api.tokens.read_only": "यह API टोकन केवल परियोजनाएँ पढ़ सकता है",
+  "api.tokens.no_manage": "यह API टोकन परियोजनाएँ प्रबंधित नहीं कर सकता (सदस्य, साझा करना, संग्रह या हटाना)",
+  "api.tokens.tick_permission": "कम से कम एक अनुमति चुनें",
+  "api.tokens.choose_projects": "सभी परियोजनाएँ या कम से कम एक परियोजना चुनें",
+  "api.tokens.only_member_projects": "टोकन केवल उन परियोजनाओं तक पहुँच सकता है जिनके आप सदस्य हैं",
+  "api.tokens.not_found": "ऐसा कोई API टोकन नहीं है"
 }

@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ja). */
+export const apiTokensJa = {
+  "apiTokens.tab": "APIトークン",
+  "apiTokens.intro":
+    "APIトークンを使うと、スクリプトからこのインスタンスのAPIを呼び出せます。トークンはあなたの権限で動作し、チェックした権限とプロジェクトに限られます。期限切れ、取り消し、またはあなたがOwnerやAdminでなくなると使えなくなります。",
+  "apiTokens.reference": "APIリファレンス",
+  "apiTokens.new": "新しいAPIトークン",
+  "apiTokens.permissions": "権限",
+  "apiTokens.perm.projects:read": "プロジェクトを読む",
+  "apiTokens.perm.projects:write": "プロジェクトを編集",
+  "apiTokens.perm.projects:manage": "プロジェクトを管理（作成、メンバー、共有、削除）",
+  "apiTokens.perm.agents:assign": "AIエージェントの管理と割り当て",
+  "apiTokens.perm.users:manage": "ユーザーを管理",
+  "apiTokens.perm.plugins:manage": "プラグインと地図レイヤーを管理",
+  "apiTokens.perm.audit:read": "監査ログを読む",
+  "apiTokens.projects": "プロジェクト",
+  "apiTokens.allProjects": "自分がメンバーのすべてのプロジェクト",
+  "apiTokens.chosenProjects": "これらのプロジェクトのみ",
+  "apiTokens.allShort": "すべて",
+  "apiTokens.expiresIn": "有効期限（日）",
+  "apiTokens.create": "トークンを作成",
+  "apiTokens.none": "APIトークンはまだありません。",
+  "apiTokens.col.madeBy": "作成者",
+  "apiTokens.col.expires": "期限",
+  "apiTokens.col.lastUsed": "最終使用",
+  "apiTokens.col.state": "状態",
+  "apiTokens.never": "なし",
+  "apiTokens.state.live": "有効",
+  "apiTokens.state.expired": "期限切れ",
+  "apiTokens.state.revoked": "取り消し済み",
+  "apiTokens.state.maker_lost": "作成者が管理者ではなくなりました",
+  "apiTokens.revoke": "取り消す",
+  "apiTokens.confirmRevoke": "{name}を取り消しますか？使用中のスクリプトはすぐに動かなくなります。",
+} satisfies ApiTokensMessages;

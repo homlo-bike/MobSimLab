@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "የፍላጎት ስሌቱ ገና አላለቀም፤ የመኪና ማትሪክሱ ከጉዞዎቹ ይመጣል",
   "api.simulation.line_design_no_options": "ይህ የመስመር ንድፍ የሚቀመጥ አማራጭ የለውም",
   "api.simulation.no_such_demand_run": "በዚህ ፕሮጀክት ውስጥ እንደዚህ ያለ የፍላጎት ሩጫ የለም",
-  "api.simulation.no_such_line_design": "በዚህ ፕሮጀክት ውስጥ እንደዚህ ያለ የመስመር ንድፍ የለም"
+  "api.simulation.no_such_line_design": "በዚህ ፕሮጀክት ውስጥ እንደዚህ ያለ የመስመር ንድፍ የለም",
+  "api.tokens.unknown": "ይህ የAPI ቶከን የማይታወቅ፣ ጊዜው ያለፈበት ወይም የተሰረዘ ነው",
+  "api.tokens.lacks_permission": "ይህ የAPI ቶከን የሚያስፈልገው ፈቃድ የለውም",
+  "api.tokens.read_only": "ይህ የAPI ቶከን ፕሮጀክቶችን ማንበብ ብቻ ይችላል",
+  "api.tokens.no_manage": "ይህ የAPI ቶከን ፕሮጀክቶችን ማስተዳደር አይችልም (አባላት፣ ማጋራት፣ ማህደር ወይም መሰረዝ)",
+  "api.tokens.tick_permission": "ቢያንስ አንድ ፈቃድ ምልክት ያድርጉ",
+  "api.tokens.choose_projects": "ሁሉንም ፕሮጀክቶች ወይም ቢያንስ አንድ ፕሮጀክት ይምረጡ",
+  "api.tokens.only_member_projects": "ቶከን መድረስ የሚችለው አባል በሆኑባቸው ፕሮጀክቶች ብቻ ነው",
+  "api.tokens.not_found": "እንዲህ ያለ የAPI ቶከን የለም"
 }

@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ru). */
+export const apiTokensRu = {
+  "apiTokens.tab": "API-токены",
+  "apiTokens.intro":
+    "API-токены позволяют скриптам вызывать API этого экземпляра. Токен действует с вашими правами, ограниченными отмеченными разрешениями и проектами, и перестаёт работать, когда истекает, отзывается или вы перестаёте быть Owner или Admin.",
+  "apiTokens.reference": "Справочник API",
+  "apiTokens.new": "Новый API-токен",
+  "apiTokens.permissions": "Разрешения",
+  "apiTokens.perm.projects:read": "Чтение проектов",
+  "apiTokens.perm.projects:write": "Изменение проектов",
+  "apiTokens.perm.projects:manage": "Управление проектами (создание, участники, доступ, удаление)",
+  "apiTokens.perm.agents:assign": "Управление ИИ-агентами и их назначение",
+  "apiTokens.perm.users:manage": "Управление пользователями",
+  "apiTokens.perm.plugins:manage": "Управление плагинами и слоями карты",
+  "apiTokens.perm.audit:read": "Чтение журнала аудита",
+  "apiTokens.projects": "Проекты",
+  "apiTokens.allProjects": "Все проекты, в которых я участвую",
+  "apiTokens.chosenProjects": "Только эти проекты",
+  "apiTokens.allShort": "Все",
+  "apiTokens.expiresIn": "Истекает через (дней)",
+  "apiTokens.create": "Создать токен",
+  "apiTokens.none": "API-токенов пока нет.",
+  "apiTokens.col.madeBy": "Создал",
+  "apiTokens.col.expires": "Истекает",
+  "apiTokens.col.lastUsed": "Последнее использование",
+  "apiTokens.col.state": "Состояние",
+  "apiTokens.never": "Никогда",
+  "apiTokens.state.live": "Активен",
+  "apiTokens.state.expired": "Истёк",
+  "apiTokens.state.revoked": "Отозван",
+  "apiTokens.state.maker_lost": "Создатель больше не админ",
+  "apiTokens.revoke": "Отозвать",
+  "apiTokens.confirmRevoke": "Отозвать {name}? Скрипты, использующие его, сразу перестанут работать.",
+} satisfies ApiTokensMessages;

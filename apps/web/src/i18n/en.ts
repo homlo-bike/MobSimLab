@@ -1,6 +1,7 @@
 import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
+import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
 import { agentExtrasEn } from "./agent-extras/en";
 import { depotsEn } from "./depots/en";
@@ -626,6 +627,7 @@ export const en = {
   ...fleetEn,
   ...timetablesEn,
   ...commentsEn,
+  ...apiTokensEn,
   ...liveEn,
   ...agentExtrasEn,
   ...mslabEn,

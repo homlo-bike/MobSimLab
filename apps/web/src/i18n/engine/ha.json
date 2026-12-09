@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "lissafin buƙata bai kammala ba tukuna; matrix na motoci yana fitowa daga tafiye-tafiyensa",
   "api.simulation.line_design_no_options": "wannan tsarin hanya ba shi da zaɓuɓɓukan da za a ajiye",
   "api.simulation.no_such_demand_run": "babu irin wannan aikin buƙata a wannan aikin",
-  "api.simulation.no_such_line_design": "babu irin wannan tsarin hanya a wannan aikin"
+  "api.simulation.no_such_line_design": "babu irin wannan tsarin hanya a wannan aikin",
+  "api.tokens.unknown": "wannan alamar API ba a san ta ba, wa'adinta ya ƙare ko an soke ta",
+  "api.tokens.lacks_permission": "wannan alamar API ba ta da izinin da ake buƙata",
+  "api.tokens.read_only": "wannan alamar API tana iya karanta ayyuka kawai",
+  "api.tokens.no_manage": "wannan alamar API ba za ta iya sarrafa ayyuka ba (mambobi, rabawa, ajiyewa ko sharewa)",
+  "api.tokens.tick_permission": "zaɓi aƙalla izini ɗaya",
+  "api.tokens.choose_projects": "zaɓi duk ayyuka ko aƙalla aiki ɗaya",
+  "api.tokens.only_member_projects": "alama tana iya kaiwa ga ayyukan da kake memba kawai",
+  "api.tokens.not_found": "babu irin wannan alamar API"
 }
