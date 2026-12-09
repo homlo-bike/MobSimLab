@@ -81,6 +81,14 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `list_population_layers` | The Population panel's layers, which one is primary, and the import choices and limits | project:read |
 | `import_population`, `upload_population_file` | Adds a WorldPop or GHSL layer for the project area, or your own GeoTIFF, GeoJSON or CSV population | project:write |
 | `change_population_layer`, `set_primary_population_layer`, `remove_population_layer` | Changes a layer's details, chooses the primary layer, or deletes a layer | project:write |
+| `find_osm_areas` | The OpenStreetMap areas (boundaries, neighbourhoods, named places) containing a point, as GIS → Regions' import lists them | project:read |
+| `add_osm_region` | Adds one of those areas as a region of the project, with its own values (land use, land value, tax, population density, jobs, GDP, employment) | project:write |
+| `import_gtfs_feed` | Adds a GTFS feed as the Journey planner's import does (the busiest Wednesday unless a date is given) | project:write |
+| `import_rail_tracks` | Adds the lines of a GeoJSON, KML or KMZ file, or LandXML alignments, to the railway as tracks | project:write |
+| `import_demand_zones`, `import_destinations` | Your own demand zones, or the destinations the accessibility analysis counts, from GeoJSON | project:write |
+| `import_observed_counts` | Observed boardings for the demand model's calibration, from CSV | project:write |
+| `import_traffic_counts`, `import_car_matrix` | Traffic counts per street or junction, or the car matrix of road runs, from CSV | project:write |
+| `import_vehicles` | Your own vehicles from JSON vehicle files, checked as Project preferences → Vehicles checks them | project:write |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
@@ -151,7 +159,7 @@ The railway tools change the railway the way the Create tab's railway tool does,
 
 ### Importing data
 
-With **project:write** an agent imports data into a project the way the GIS tab does, in projects where you are an Owner or Editor: OpenStreetMap and ground heights for the project area, and population layers. Imports that take a while run in the background, as from the page; the agent follows them with `get_map_data_status` or `list_population_layers`. The limits are the page's: the project area's size, and each file type's largest file.
+With **project:write** an agent imports data into a project the way the page does, in projects where you are an Owner or Editor: OpenStreetMap and ground heights for the project area, population layers, regions from OpenStreetMap areas, and the files the other panels take (GTFS feeds, railway tracks, demand zones, destinations, observed and traffic counts, a car matrix and own vehicles). Each file is read with the page's own reader, with the same checks and notes, and saved as from the page: everyone with the project open sees it, and the audit trail names the agent. Imports that take a while run in the background, as from the page; the agent follows them with `get_map_data_status` or `list_population_layers`. The limits are the page's: the project area's size, and each file type's largest file.
 
 An agent hands a file in one of two ways: in the call, as text or as base64 for a binary file (at most 20 MB), or as a public https link that MobSimLab downloads, for example a Geofabrik extract or a published GTFS feed. A link is downloaded only from a public server: links to addresses inside your network, to plain http, or that redirect to such an address are refused, and every download has a size limit and a 15-minute time limit.
 

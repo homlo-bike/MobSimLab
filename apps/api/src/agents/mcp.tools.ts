@@ -128,7 +128,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "tool's catalogue), and publish its timetable with publish_rail_timetable; everyone with the project open " +
         "sees the change. Import map data and population as the GIS tab does with get_map_data_status, import_osm, " +
         "import_elevation, cancel_ and remove_map_data_import, list_population_layers, import_population, " +
-        "upload_population_file, change_population_layer, set_primary_population_layer and remove_population_layer; " +
+        "upload_population_file, change_population_layer, set_primary_population_layer and remove_population_layer, " +
+        "regions from OpenStreetMap with find_osm_areas and add_osm_region, and the panels' files with " +
+        "import_gtfs_feed, import_rail_tracks, import_demand_zones, import_destinations, import_observed_counts, " +
+        "import_traffic_counts, import_car_matrix and import_vehicles; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +

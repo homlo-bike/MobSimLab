@@ -145,12 +145,58 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     setPrimary: vi.fn(async () => [{ id: LAYER, primary: true }]),
     remove: vi.fn(async () => undefined),
   };
-  const fetchImpl = fakeFetch({ "https://download.example.org/city.osm.pbf": { body: "pbf" } });
+  const fetchImpl = fakeFetch({
+    "https://download.example.org/city.osm.pbf": { body: "pbf" },
+    "https://feeds.example.org/city-gtfs.zip": { body: "PK" },
+  });
+  const projectRuns = {
+    fileImport: vi.fn(async (_a: unknown, id: string, ask: { kind: string }) => {
+      known(id);
+      if (ask.kind === "demand_zones")
+        throw new BadRequestException("the file could not be imported: The file is not JSON");
+      return {
+        target: "traffic-counts",
+        version: 3,
+        updatedAt: "2026-12-09T09:00:00.000Z",
+        read: { counts: 2 },
+        notes: ["2 counts read"],
+      };
+    }),
+  };
+  const regionDoc: { regions: { id: string; osmId?: string }[] } = { regions: [] };
+  const projectsSvc = {
+    access: vi.fn(async (_a: unknown, id: string) => known(id)),
+    drawings: vi.fn(async () => ({ regions: { doc: structuredClone(regionDoc), version: 2 } })),
+    saveDrawing: vi.fn(async (_a: unknown, _id: string, _k: string, doc: typeof regionDoc) => {
+      regionDoc.regions = doc.regions;
+      return { version: 3 };
+    }),
+  };
+  const area = {
+    id: "r123",
+    name: "Old Town",
+    kind: "suburb",
+    adminLevel: 10,
+    ring: [
+      [36.29, 33.5],
+      [36.31, 33.5],
+      [36.31, 33.52],
+      [36.29, 33.5],
+    ],
+    areaKm2: 3.2,
+  };
+  const benefits = { areasAt: vi.fn(async () => [area]) };
   const deps = {
     scenarios: {},
     analysis: {},
     access: {},
-    imports: { geodata, layers, files: { fetchImpl } },
+    imports: {
+      geodata,
+      layers,
+      projectRuns,
+      regions: { benefits, projects: projectsSvc },
+      files: { fetchImpl },
+    },
     instanceName: "Test",
     listing: over.listing ?? false,
   } as unknown as ToolDeps;
@@ -164,7 +210,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     const t = r.content[0]?.text ?? "";
     return { isError: r.isError ?? false, text: t, json: r.isError ? null : (JSON.parse(t) as Loose) };
   };
-  return { client, call, geodata, layers };
+  return { client, call, geodata, layers, projectRuns, projectsSvc, benefits };
 }
 
 describe("import tools", () => {
@@ -268,5 +314,90 @@ describe("import tools", () => {
     expect((await call("get_map_data_status", { project_id: PROJECT })).json).toMatchObject({
       canImport: true,
     });
+  });
+});
+
+describe("file import and region tools", () => {
+  it("send the file's bytes and settings to the page's reader, with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const r = await call("import_traffic_counts", {
+      project_id: PROJECT,
+      file: { name: "counts.csv", content: "Main St,street,36.3,33.5,N,07:00,08:00,420" },
+    });
+    expect(r.json).toMatchObject({ saved: true, kind: "traffic-counts", version: 3, read: { counts: 2 } });
+    const [actor, , ask] = projectRuns.fileImport.mock.calls[0] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "import_traffic_counts" } });
+    expect(ask.kind).toBe("traffic_counts");
+    expect(Buffer.from(ask.file.bytes).toString()).toContain("Main St");
+    await call("import_gtfs_feed", {
+      project_id: PROJECT,
+      file: { url: "https://feeds.example.org/city-gtfs.zip" },
+      date: "2026-03-04",
+    });
+    const gtfs = (projectRuns.fileImport.mock.calls[1] as unknown as [unknown, string, Loose])[2];
+    expect(gtfs).toMatchObject({ kind: "gtfs", date: "2026-03-04", file: { name: "city-gtfs.zip" } });
+    await call("import_rail_tracks", {
+      project_id: PROJECT,
+      file: { name: "line.geojson", content: "{}" },
+      tracks: 1,
+      level: "elevated",
+    });
+    expect((projectRuns.fileImport.mock.calls[2] as unknown as [unknown, string, Loose])[2]).toMatchObject({
+      kind: "rail_tracks",
+      tracks: 1,
+      level: "elevated",
+    });
+    await call("import_vehicles", {
+      project_id: PROJECT,
+      files: [
+        { name: "a.json", content: "{}" },
+        { name: "b.json", content: "[]" },
+      ],
+    });
+    expect(
+      (projectRuns.fileImport.mock.calls[3] as unknown as [unknown, string, Loose])[2].files,
+    ).toHaveLength(2);
+    const bad = await call("import_demand_zones", {
+      project_id: PROJECT,
+      file: { name: "z.geojson", content: "x" },
+    });
+    expect(bad.isError).toBe(true);
+    expect(bad.text).toContain("not JSON");
+  });
+
+  it("find OpenStreetMap areas and add one as a region once", async () => {
+    const { call, projectsSvc } = await connect(["project:write", "project:read"]);
+    const found = await call("find_osm_areas", { project_id: PROJECT, lonlat: [36.3, 33.51] });
+    expect(found.json.areas).toEqual([
+      { id: "r123", name: "Old Town", kind: "suburb", admin_level: 10, area_km2: 3.2, outline_points: 4 },
+    ]);
+    const added = await call("add_osm_region", {
+      project_id: PROJECT,
+      lonlat: [36.3, 33.51],
+      osm_id: "r123",
+      values: { populationDensity: 12000, landUse: "residential" },
+    });
+    expect(added.json).toMatchObject({
+      added: true,
+      region: {
+        name: "Old Town",
+        osm_id: "r123",
+        values: { populationDensity: 12000, landUse: "residential" },
+      },
+      version: 3,
+    });
+    const [actor, , kind, doc, base] = projectsSvc.saveDrawing.mock.calls[0] as unknown as Loose[];
+    expect(actor).toMatchObject({ agent: { tool: "add_osm_region" } });
+    expect(kind).toBe("regions");
+    expect(base).toBe(2);
+    expect(doc.regions[0]).toMatchObject({ source: "osm", osmId: "r123", ring: expect.any(Array) });
+    const again = await call("add_osm_region", {
+      project_id: PROJECT,
+      lonlat: [36.3, 33.51],
+      osm_id: "r123",
+    });
+    expect(again.json.added).toBe(false);
+    const none = await call("add_osm_region", { project_id: PROJECT, lonlat: [36.3, 33.51], osm_id: "r9" });
+    expect(none.text).toContain("r123 Old Town");
   });
 });

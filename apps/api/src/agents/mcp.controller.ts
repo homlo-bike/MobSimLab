@@ -18,6 +18,8 @@ import { MslabService } from "../mslab/mslab.service";
 import { ProjectResultsService } from "../projects/results";
 import { ProjectRunsService } from "../simulation/project-runs";
 import { GeodataService } from "../geodata/geodata.service";
+import { BenefitsService } from "../benefits/benefits.service";
+import { ProjectDataCache } from "../projects/data-cache";
 import { PopulationLayersService } from "../population/layers.service";
 import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
@@ -60,6 +62,8 @@ export class McpController {
     @Optional() private readonly mslab?: MslabService,
     @Optional() private readonly geodata?: GeodataService,
     @Optional() private readonly layers?: PopulationLayersService,
+    @Optional() private readonly benefits?: BenefitsService,
+    @Optional() private readonly kept?: ProjectDataCache,
   ) {}
 
   /** Purpose: handle one MCP message (POST); GET and DELETE are answered 405 in stateless mode. */
@@ -123,6 +127,16 @@ export class McpController {
       imports: {
         ...(this.geodata ? { geodata: this.geodata } : {}),
         ...(this.layers ? { layers: this.layers } : {}),
+        projectRuns: this.projectRuns,
+        ...(this.benefits
+          ? {
+              regions: {
+                benefits: this.benefits,
+                projects: this.projects,
+                ...(this.kept ? { kept: this.kept } : {}),
+              },
+            }
+          : {}),
       },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])
