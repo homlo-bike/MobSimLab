@@ -128,6 +128,17 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         corridors: [{ ask }],
       };
     }),
+    projectPreferences: vi.fn(
+      async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+        if (ask.action !== "read" && base !== 5)
+          throw new ConflictException("someone else saved this drawing");
+        return { version: ask.action === "read" ? 5 : 6, updatedAt: "2026-12-09T00:00:00Z", changed: [ask] };
+      },
+    ),
+    fleetEdit: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 7) throw new ConflictException("someone else saved this drawing");
+      return { version: ask.action === "read" ? 7 : 8, updatedAt: "2026-12-09T00:00:00Z", fleet: { ask } };
+    }),
     depotEdit: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
       if (ask.action !== "read" && base !== 3) throw new ConflictException("someone else saved this drawing");
       return {
@@ -822,5 +833,62 @@ describe("GIS tools: corridors, regions and zone values", () => {
     });
     expect(own.isError).toBe(false);
     expect((store.demand!.doc as Loose).zones[0].values).toEqual({ population: 5, workers: 3 });
+  });
+});
+
+describe("project values and fleet tools", () => {
+  it("read and set project values, with the agent recorded and stale saves refused", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_project_values", { project_id: PROJECT, search: "dwell" });
+    expect(r.json).toMatchObject({ version: 5, changed: [{ action: "read", search: "dwell" }] });
+    const s = await call("set_project_values", {
+      project_id: PROJECT,
+      base_version: 5,
+      values: [{ key: "dwell.base_s", value: 20, reason: "survey" }],
+      currency: "CHF",
+    });
+    expect(s.json).toMatchObject({ saved: true, version: 6 });
+    const [actor, , ask] = projectRuns.projectPreferences.mock.calls[1] as unknown as [
+      unknown,
+      string,
+      Loose,
+    ];
+    expect(actor).toMatchObject({ agent: { tool: "set_project_values" } });
+    expect(ask).toMatchObject({ action: "set", currency: "CHF" });
+    const stale = await call("set_project_values", { project_id: PROJECT, base_version: 4, currency: "EUR" });
+    expect(stale.text).toContain("nothing was saved");
+  });
+
+  it("read and change the fleet; a change names what it needs", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_fleet", { project_id: PROJECT, catalogue: true });
+    expect(r.json).toMatchObject({ version: 7, fleet: { ask: { action: "read", catalogue: true } } });
+    const add = await call("change_fleet", {
+      project_id: PROJECT,
+      base_version: 7,
+      action: "add_units",
+      vehicle: "tram-a",
+      count: 4,
+      first_number: "201",
+    });
+    expect(add.json).toMatchObject({ saved: true, kind: "fleet", version: 8 });
+    const [actor, , ask] = projectRuns.fleetEdit.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "change_fleet" } });
+    expect(ask).toEqual({ action: "add_units", vehicle: "tram-a", count: 4, first_number: "201" });
+    const missing = await call("change_fleet", {
+      project_id: PROJECT,
+      base_version: 7,
+      action: "remove_units",
+    });
+    expect(missing.text).toContain("remove_units needs units");
+    const stale = await call("change_fleet", {
+      project_id: PROJECT,
+      base_version: 6,
+      action: "remove_units",
+      units: ["201"],
+    });
+    expect(stale.text).toContain("nothing was saved");
+    const ro = await connect(["project:read"], { listing: true });
+    expect((await ro.client.listTools()).tools.map((t) => t.name)).not.toContain("change_fleet");
   });
 });
