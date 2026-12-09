@@ -101,6 +101,11 @@ import { paramValue as costParam } from "../features/costs/params";
 import { TERMINAL_WAIT_PREF } from "../workspace/editedElsewhere";
 import { activePlugins } from "../plugins/registry";
 import { zonesToGeoJson } from "../features/demand/zones";
+import { roadTables } from "../features/road-sim/export";
+import { parquetFile } from "../features/road-sim/parquet";
+import type { Replay, RoadResult } from "../features/road-sim/types";
+import { zipFiles } from "../features/gis-export/formats";
+import { clock } from "../features/journey-planner/format";
 import {
   fareEstimate,
   type FareEstimate,
@@ -1374,6 +1379,36 @@ export async function demandZonesExport(
     if (!zones.length) return null;
     return { name: "zones.geojson", type: "application/geo+json", data: zonesToGeoJson(zones), note: null };
   });
+}
+
+/**
+ * Purpose: a finished road run's results as the Simulator tab downloads them: a zip of Parquet tables
+ * (`roadTables`), with the vehicles from the replay when there is one.
+ * Inputs: the run's result, its replay as JSON text (or null), and the run's period (s from midnight).
+ * Output: the file. No side effects.
+ */
+export function roadParquet(
+  result: RoadResult,
+  replayText: string | null,
+  period: { from_s: number; to_s: number },
+): ExportedFile {
+  let replay: Replay | null = null;
+  let note: string | null = null;
+  if (replayText)
+    try {
+      replay = JSON.parse(replayText) as Replay;
+    } catch {
+      note = "the replay could not be read: the trajectories and stop_times tables are left out";
+    }
+  else note = "the run has no replay: the trajectories and stop_times tables are left out";
+  const files: Record<string, Uint8Array> = {};
+  for (const table of roadTables(result, replay)) files[`${table.name}.parquet`] = parquetFile(table.columns);
+  return {
+    name: fileName(`road-run-${clock(period.from_s)}-${clock(period.to_s)}-parquet`, "zip"),
+    type: "application/zip",
+    data: zipFiles(files),
+    note,
+  };
 }
 
 /** What a calendar run asks for, as the Simulator tab's calendar run form has it. */

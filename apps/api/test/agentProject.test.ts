@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
@@ -28,7 +29,7 @@ const RAILWAY = {
 
 async function connect(
   scopes: AgentPrincipal["scopes"],
-  over: { bigDoc?: unknown; listing?: boolean; noTables?: boolean } = {},
+  over: { bigDoc?: unknown; listing?: boolean; noTables?: boolean; mslab?: unknown } = {},
 ) {
   const principal: AgentPrincipal = {
     userId: "u1",
@@ -295,7 +296,14 @@ async function connect(
     scenarios: {},
     analysis: {},
     access: {},
-    project: { projects, results, contents, plugins, ...(over.noTables ? {} : { projectRuns }) },
+    project: {
+      projects,
+      results,
+      contents,
+      plugins,
+      ...(over.noTables ? {} : { projectRuns }),
+      ...(over.mslab ? { mslab: over.mslab } : {}),
+    },
     instanceName: "Test",
     listing: over.listing ?? false,
   } as unknown as ToolDeps;
@@ -549,6 +557,47 @@ describe("Tables tab tools", () => {
     expect(feed).toEqual({ agencyUrl: "https://mobsimlab.org", timezone: "Asia/Damascus" });
     const zones = await call("export_demand_zones", { project_id: PROJECT });
     expect(zones.json).toMatchObject({ file_name: "zones.geojson", media_type: "application/geo+json" });
+  });
+
+  it("save the project as a .mslab file with what the agent chose", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "mslab-"));
+    const path = join(dir, "p.mslab");
+    writeFileSync(path, Buffer.from([0x50, 0x4b, 5, 6]));
+    const done = vi.fn(async () => undefined);
+    const exportFn = vi.fn(async () => ({ fileName: "Metro.mslab", bytes: 4, path, done }));
+    const { call, client } = await connect(["project:read"], { mslab: { export: exportFn } });
+    const r = await call("export_project_file", {
+      project_id: PROJECT,
+      runs: true,
+      leave_out: ["elevation"],
+    });
+    expect(r.json).toEqual({
+      file_name: "Metro.mslab",
+      media_type: "application/vnd.mobsimlab.project+zip",
+      bytes: 4,
+    });
+    expect(r.content[1].resource).toMatchObject({ blob: "UEsFBg==" });
+    expect(exportFn).toHaveBeenCalledWith(
+      expect.anything(),
+      PROJECT,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      expect.objectContaining({ elevation: false, facts: true, osm: true }),
+    );
+    expect(done).toHaveBeenCalled();
+    // Too large for an agent: refused, and the file is still removed.
+    const big = vi.fn(async () => ({ fileName: "Metro.mslab", bytes: 30 * 1024 * 1024, path, done }));
+    const other = await connect(["project:read"], { mslab: { export: big } });
+    const refused = await other.call("export_project_file", { project_id: PROJECT });
+    expect(refused.isError).toBe(true);
+    expect(refused.text).toContain("leave out");
+    expect(done).toHaveBeenCalledTimes(2);
+    expect((await client.listTools()).tools.map((t) => t.name)).toContain("export_project_file");
+    rmSync(dir, { recursive: true, force: true });
   });
 
   it("are not offered where the server cannot work them out", async () => {

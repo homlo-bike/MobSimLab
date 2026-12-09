@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { z } from "zod";
 import type { MslabContentsService } from "../mslab/contents";
@@ -5,6 +6,8 @@ import type { PluginsService } from "../plugins/plugins.service";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
 import type { ExportedFile, ProjectRunsService } from "../simulation/project-runs";
+import type { MslabService } from "../mslab/mslab.service";
+import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { AgentRefusal, Raw } from "./raw";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -27,7 +30,24 @@ export interface ProjectToolDeps {
   projectRuns?: ProjectRunsService;
   /** This instance's public address (the GTFS feed's agency). */
   instanceUrl?: string;
+  /** The project's Save as file (export_project_file); absent: the tool is not offered. */
+  mslab?: MslabService;
 }
+
+/** Largest .mslab file an agent is sent, bytes; a larger one is downloaded in MobSimLab. */
+export const MAX_PROJECT_FILE_BYTES = 20 * 1024 * 1024;
+
+/** The kinds of fetched and imported data a .mslab file can carry (apps/api/src/mslab/fetched.ts). */
+const FETCHED_KINDS = [
+  "facts",
+  "economy",
+  "otherFetched",
+  "liveTiles",
+  "elevation",
+  "population",
+  "uploads",
+  "osm",
+] as const;
 
 /** What each saved part of a project holds, for the agent (apps/api/src/projects/drawings.ts). */
 export const DRAWING_TEXT: Record<DrawingKind, string> = {
@@ -712,6 +732,84 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           await tables.demandZonesExport(actor, a.project_id),
           "The project has no demand zones: it has no stops to put them round.",
         ),
+      ),
+    );
+  }
+
+  if (d.mslab) {
+    const mslab = d.mslab;
+    server.registerTool(
+      "export_project_file",
+      {
+        title: "Save the project as a file",
+        description:
+          "The project as a .mslab file, as the project's Save as file makes it: its drawings, settings and saved " +
+          "data, with what you choose: the finished simulation runs, the map data of the project area for the " +
+          "static viewer (may take minutes), the tools' results, the project's own vehicles and fleet, comments, the " +
+          "history of changed values, and each kind of fetched and imported data. Members only (not public " +
+          `viewers). The file is attached; at most ${MAX_PROJECT_FILE_BYTES / 1024 / 1024} MB, so leave out the ` +
+          "runs, the map or fetched data when it is larger.",
+        inputSchema: {
+          project_id: projectId,
+          runs: z.boolean().default(false).describe("add the finished simulation runs"),
+          map: z.boolean().default(false).describe("add the project area's map data for the static viewer"),
+          results: z.boolean().default(true).describe("add the results the tools worked out"),
+          vehicles: z.boolean().default(true).describe("add the project's own vehicles and fleet"),
+          comments: z.boolean().default(true),
+          history: z.boolean().default(true).describe("add the history of changed values"),
+          leave_out: z
+            .array(z.enum(FETCHED_KINDS))
+            .max(FETCHED_KINDS.length)
+            .default([])
+            .describe(
+              "kinds of fetched and imported data to leave out: facts (country, holidays, climate), economy, " +
+                "otherFetched, liveTiles, elevation, population, uploads, osm",
+            ),
+        },
+        annotations: read,
+      },
+      run(
+        "project:read",
+        async (a: {
+          project_id: string;
+          runs: boolean;
+          map: boolean;
+          results: boolean;
+          vehicles: boolean;
+          comments: boolean;
+          history: boolean;
+          leave_out: (typeof FETCHED_KINDS)[number][];
+        }) => {
+          const fetched = Object.fromEntries(
+            FETCHED_KINDS.map((k) => [k, !a.leave_out.includes(k)]),
+          ) as Record<(typeof FETCHED_KINDS)[number], boolean>;
+          const saved = await mslab.export(
+            actor,
+            a.project_id,
+            a.runs,
+            a.map,
+            a.results,
+            a.vehicles,
+            a.comments,
+            a.history,
+            fetched,
+          );
+          try {
+            if (saved.bytes > MAX_PROJECT_FILE_BYTES)
+              throw new AgentRefusal(
+                `the .mslab file is ${saved.bytes} bytes, more than an agent can take (${MAX_PROJECT_FILE_BYTES}): ` +
+                  "leave out the runs, the map or fetched data, or save it in MobSimLab",
+              );
+            const data = new Uint8Array(await readFile(saved.path));
+            return exported(
+              `mobsimlab://projects/${a.project_id}/exports/project.mslab`,
+              { name: saved.fileName, type: MSLAB_MEDIA_TYPE, data, note: null },
+              "",
+            );
+          } finally {
+            await saved.done();
+          }
+        },
       ),
     );
   }

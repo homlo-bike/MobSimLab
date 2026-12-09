@@ -1,4 +1,4 @@
-import { All, Controller, Inject, Logger, Req, Res } from "@nestjs/common";
+import { All, Controller, Inject, Logger, Optional, Req, Res } from "@nestjs/common";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import type { Response } from "express";
 import type { MslRequest } from "../auth/session.service";
@@ -14,6 +14,7 @@ import { RunsService } from "../simulation/runs.service";
 import { LineDesignService } from "../simulation/line-design.service";
 import { DrawnNetworkService } from "../simulation/drawn-network";
 import { MslabContentsService } from "../mslab/contents";
+import { MslabService } from "../mslab/mslab.service";
 import { ProjectResultsService } from "../projects/results";
 import { ProjectRunsService } from "../simulation/project-runs";
 import { AccessService } from "./access.service";
@@ -54,6 +55,7 @@ export class McpController {
     private readonly limits: RateLimitService,
     @Inject(DATABASE) private readonly db: Database,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
+    @Optional() private readonly mslab?: MslabService,
   ) {}
 
   /** Purpose: handle one MCP message (POST); GET and DELETE are answered 405 in stateless mode. */
@@ -112,6 +114,7 @@ export class McpController {
         contents: this.contents,
         plugins: this.plugins,
         projectRuns: this.projectRuns,
+        ...(this.mslab ? { mslab: this.mslab } : {}),
       },
       instanceName: inst.name,
       listing: ([req.body] as unknown[])

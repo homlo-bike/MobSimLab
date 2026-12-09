@@ -1,6 +1,6 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { HttpException, HttpStatus } from "@nestjs/common";
+import { BadRequestException, HttpException, HttpStatus } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
@@ -547,6 +547,42 @@ describe("demand runs", () => {
     expect(r.isError).toBe(true);
     expect(r.text).toContain("The network has no lines yet.");
     expect(start).not.toHaveBeenCalled();
+  });
+});
+
+describe("a road run's Parquet tables", () => {
+  it("come back as an attached zip", async () => {
+    const roadParquet = vi.fn(async () => ({
+      name: "road-run-07-00-09-00-parquet.zip",
+      type: "application/zip",
+      data: new Uint8Array([0x50, 0x4b, 3, 4]),
+      note: null,
+    }));
+    const { client } = await connect(["simulation:run"], {}, {}, { projectRuns: { roadParquet } });
+    const r = (await client.callTool({
+      name: "export_road_run_parquet",
+      arguments: { project_id: PROJECT, run_id: RUN },
+    })) as {
+      content: { text?: string; resource?: { blob?: string; mimeType?: string } }[];
+      isError?: boolean;
+    };
+    expect(r.isError ?? false).toBe(false);
+    expect(JSON.parse(r.content[0]!.text!)).toMatchObject({
+      file_name: "road-run-07-00-09-00-parquet.zip",
+      bytes: 4,
+    });
+    expect(r.content[1]!.resource).toMatchObject({ mimeType: "application/zip", blob: "UEsDBA==" });
+    expect(roadParquet).toHaveBeenCalledWith(expect.anything(), PROJECT, RUN);
+  });
+
+  it("are refused for a run that is not a finished road run", async () => {
+    const roadParquet = vi.fn(async () => {
+      throw new BadRequestException("no such road run");
+    });
+    const { call } = await connect(["simulation:run"], {}, {}, { projectRuns: { roadParquet } });
+    const r = await call("export_road_run_parquet", { project_id: PROJECT, run_id: RUN });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain("no such road run");
   });
 });
 

@@ -417,6 +417,76 @@ describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported 
   }, 120_000);
 });
 
+describe.skipIf(!projectRunsBuilt())("a road run's Parquet tables made on the server", () => {
+  const RESULT = {
+    notes: [],
+    lines: [
+      {
+        index: 0,
+        name: "7",
+        mode: "bus",
+        color: "#b91c1c",
+        energy: "battery",
+        problem: null,
+        notes: [],
+        vehicles: 2,
+        cycle_s: 1800,
+        circuit_m: 8200,
+        trips: 12,
+        trips_run: 11,
+        mean_delay_s: 42.5,
+      },
+    ],
+    events: [{ kind: "gridlock", t: 30_000, vehicle: "0.1", line: 0, lonlat: [36.3, 33.51] }],
+    hotspots: [{ kind: "signal", name: "", lonlat: [36.31, 33.52], lost_s: 900, lines: [0] }],
+    network: null,
+    traffic: null,
+    run: null,
+  };
+  const REPLAY = {
+    version: 1,
+    begin: 28_800,
+    frame_s: 2,
+    frames: 10,
+    lines: [{ index: 0, name: "7", color: "#b91c1c", mode: "bus" }],
+    vehicles: [
+      {
+        id: "0.1",
+        line: 0,
+        number: 1,
+        slot_out: null,
+        slot_in: null,
+        f0: 3,
+        s: [3_630_000, 3_351_000, 90, 30, 80, 3_630_100, 3_351_000, 90, 32.5, -1],
+        st: [28_800, 28_805, 28_830, 1, 29_400, -1, -1, 0],
+      },
+    ],
+    events: [],
+  };
+  const PERIOD = { from_s: 7 * 3600, to_s: 9 * 3600 };
+
+  it("zips every table as Parquet, the vehicles' with the replay", async () => {
+    const r = await buildInThread<File>(
+      "roadParquet",
+      [RESULT, JSON.stringify(REPLAY), PERIOD],
+      costData([]),
+    );
+    expect(r!.name).toBe("road-run-07-00-09-00-parquet.zip");
+    expect(r!.note).toBeNull();
+    const zip = unzip(Buffer.from(r!.data as Uint8Array));
+    expect([...zip.keys()]).toEqual(expect.arrayContaining(["lines.parquet", "trajectories.parquet"]));
+    expect(zip.get("lines.parquet")!.subarray(0, 4).toString()).toBe("PAR1");
+  });
+
+  it("leaves the vehicles out without a replay, and says so", async () => {
+    const r = await buildInThread<File>("roadParquet", [RESULT, null, PERIOD], costData([]));
+    const zip = unzip(Buffer.from(r!.data as Uint8Array));
+    expect(zip.has("lines.parquet")).toBe(true);
+    expect(zip.has("trajectories.parquet")).toBe(false);
+    expect(r!.note).toContain("no replay");
+  });
+});
+
 type Calendar = {
   network: { kind: string; topology: string; lines: string } | null;
   params: unknown;

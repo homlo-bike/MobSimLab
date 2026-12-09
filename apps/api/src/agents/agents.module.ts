@@ -6,6 +6,12 @@ import { StreetNetworkModule } from "../street-network/street-network.module";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { PluginsModule } from "../plugins/plugins.module";
 import { MslabContentsService } from "../mslab/contents";
+import { MslabService } from "../mslab/mslab.service";
+import { MslabMapService } from "../mslab/map-data";
+import { MslabFetchedService } from "../mslab/fetched";
+import { ToolRunner } from "../tool-runner/runner";
+import { GeodataModule } from "../geodata/geodata.module";
+import { PopulationModule } from "../population/population.module";
 import { ProjectResultsService } from "../projects/results";
 import { BenefitsModule } from "../benefits/benefits.module";
 import { EconomyModule } from "../economy/economy.module";
@@ -34,6 +40,8 @@ import { ScenariosService } from "./scenarios.service";
     BenefitsModule,
     EconomyModule,
     TerrainModule,
+    GeodataModule,
+    PopulationModule,
   ],
   controllers: [McpController, OAuthController, AgentsController],
   providers: [
@@ -47,6 +55,11 @@ import { ScenariosService } from "./scenarios.service";
     NetworkService,
     ProjectResultsService,
     MslabContentsService,
+    // The .mslab file an agent saves (export_project_file), as the project's Save as file makes it.
+    MslabService,
+    MslabMapService,
+    MslabFetchedService,
+    ToolRunner,
     ProjectRunsService,
     AreaFactsService,
     { provide: TILE_SOURCE, useExisting: StreetNetworkService },

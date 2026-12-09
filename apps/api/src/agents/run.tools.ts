@@ -29,7 +29,7 @@ import { demandBody } from "../simulation/runs.controller";
 import { roadParams, roadScenario } from "../simulation/road";
 import type { Scope } from "./oauth";
 import { AgentRefusal, Raw } from "./raw";
-import { deliver, pick } from "./project.tools";
+import { deliver, exported, pick } from "./project.tools";
 
 /**
  * Agent tools for simulation runs on the background worker (ADR-0035 §7, phase C): the rail capacity run of
@@ -730,6 +730,31 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       },
     ),
   );
+
+  if (d.projectRuns) {
+    const builds = d.projectRuns;
+    server.registerTool(
+      "export_road_run_parquet",
+      {
+        title: "Download a road run's Parquet tables",
+        description:
+          "A finished road run's results as the Simulator tab downloads them: a zip of Parquet tables (lines, events, " +
+          "hotspots, junctions and the counts fit, and with the run's replay the vehicles' trajectories and stop " +
+          `times), attached as a file. At most ${MAX_RUN_FILE_BYTES / 1024 / 1024} MB.`,
+        inputSchema: { project_id: projectId, run_id: runId },
+        annotations: read,
+      },
+      run("simulation:run", async (a: { project_id: string; run_id: string }) => {
+        const f = await builds.roadParquet(actor, a.project_id, a.run_id);
+        const bytes = typeof f.data === "string" ? Buffer.byteLength(f.data) : f.data.length;
+        if (bytes > MAX_RUN_FILE_BYTES)
+          throw new AgentRefusal(
+            `${f.name} is ${bytes} bytes, more than an agent can take (${MAX_RUN_FILE_BYTES}); download it in MobSimLab`,
+          );
+        return exported(`mobsimlab://projects/${a.project_id}/runs/${a.run_id}/${f.name}`, f, "");
+      }),
+    );
+  }
 
   server.registerTool(
     "run_sweep",
