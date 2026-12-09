@@ -899,6 +899,33 @@
   retrieved: 2026-11-09
   checked_via: search-snippet
 
+- id: nr-plain-line-renewals-2013-14
+  title: "Network Rail: track renewals 2013/14 summary: 699 km of plain line track renewed for £634 million, about £908,000 per km"
+  publisher: Network Rail
+  url: https://cdn.prgloo.com/media/download/e8289973fbba474c92aa4b71a5216d60
+  licence: © Network Rail; numbers cited as facts
+  access: free
+  retrieved: 2026-12-09
+  checked_via: search-snippet
+
+- id: trafikverket-track-renewal-cost
+  title: "Trafikverket: The economic impact of cumulative tonnes on railway infrastructure: track renewal cost about SEK 7.60 million per track-km (sample 1999–2016)"
+  publisher: Trafikverket (Swedish Transport Administration)
+  url: https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_004301_004400/Publikation_004327/The%20economic%20impact%20of%20cumulative%20tonnes%20on%20railway%20infrastructure_slutgiltig.pdf
+  licence: © Trafikverket; numbers cited as facts
+  access: free
+  retrieved: 2026-12-09
+  checked_via: search-snippet
+
+- id: eib-warsaw-gdynia-e65
+  title: "European Investment Bank: Warsaw-Gdynia Rail Rehabilitation TEN (20060581): modernisation of about 350 km of the existing E65 line with some realignments, total cost about EUR 2,700 million"
+  publisher: European Investment Bank
+  url: https://www.eib.org/en/projects/pipelines/all/20060581
+  licence: © European Investment Bank; numbers cited as facts
+  access: free
+  retrieved: 2026-12-09
+  checked_via: direct
+
 - id: uic-hsr-cost
   title: "UIC study on high-speed rail financing: average construction cost about €45.5 million per km (as reported by Railway PRO)"
   publisher: Railway PRO (reporting a UIC study)

@@ -498,6 +498,8 @@
     "cost.station.cutting": "개착 절토 구간 역",
     "cost.station.refurbish": "기존 역 구조물 개보수, 개소당",
     "cost.civil.refurbish_structure_per_km": "기존 터널·교량·고가교 개보수, 복선",
+    "cost.track_renewal_per_km": "기존 철도 궤도 갱신, 복선",
+    "cost.civil.track_upgrade_per_km": "기존 철도 노반·곡선 개량, 복선",
     "cost.switch_each": "분기기 또는 교차, 개당",
     "cost.depot_per_train_m": "철도 차량 1m당 차고지와 유치선",
     "cost.depot_per_bus": "버스 1대당 버스 차고지",

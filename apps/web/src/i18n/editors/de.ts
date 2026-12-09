@@ -218,11 +218,22 @@ export const editorsDe = {
   "rail.tunnel.tbm": "Schildvortrieb (TBM)",
   "rail.structure": "Hochlage auf",
   "rail.existingStructure": "Nutzt ein vorhandenes Bauwerk",
-  "rail.renewsExisting": "Erneuert eine bestehende Bahnstrecke",
+  "rail.renewsExisting": "Ersetzt eine bestehende Bahnstrecke",
   "rail.renewsExistingHint":
     "Das Gleis ersetzt die bestehende Bahn auf derselben Trasse: dass es auf ihr liegt, ist kein Fehler, also warnt keine Prüfung davor.",
   "rail.existingStructureHint":
     "Seine Tunnel, Brücken und Viadukte gibt es schon (etwa ein alter Eisenbahntunnel); sie werden als Sanierung gerechnet.",
+  "rail.construction": "Bau",
+  "rail.construction.new": "Neu",
+  "rail.construction.keep": "Behalten",
+  "rail.construction.renew": "Erneuern",
+  "rail.construction.upgrade": "Ausbauen",
+  "rail.construction.newHint": "Neu gebaut und als Neubau gerechnet.",
+  "rail.construction.keepHint": "Eine bestehende Bahn, die bleibt, wie sie ist: keine Baukosten.",
+  "rail.construction.renewHint":
+    "Eine bestehende Bahn, gleichwertig erneuert: neue Schienen, Schwellen und Schotter; ihre Bauwerke saniert.",
+  "rail.construction.upgradeHint":
+    "Eine bestehende Bahn, ausgebaut: tragfähigerer Unterbau und weitere Bögen, neues Gleis, neue Signaltechnik und Energieversorgung; ihre Bauwerke saniert.",
   "rail.existingStation": "In einem vorhandenen Bauwerk",
   "rail.existingStationHint":
     "Stationskasten oder Halle gibt es schon; gerechnet werden Sanierung und Ausbau.",

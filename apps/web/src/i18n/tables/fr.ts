@@ -295,6 +295,8 @@ export const tablesFr = {
   "cost.x.stations.underground": "Gares souterraines",
   "cost.x.stations.underground2": "Gares souterraines, profondes",
   "cost.x.stations.cutting": "Stations en tranchée",
+  "cost.x.renewed": "{what}, renouvelée",
+  "cost.x.upgraded": "{what}, modernisée",
   "cost.x.refurbished": "{what}, réhabilité",
   "cost.x.trains": "{train} × {units}, trains de {m} m",
   "cost.x.depotFleet": "Dépôt et remisage pour le parc",
@@ -316,6 +318,8 @@ export const tablesFr = {
   "cost.x.ofOperating": "Part du coût d’exploitation",
   "cost.note.noTrains": "{name} : pas encore de trains, de dépôt ni de service chiffrés : {why}",
   "cost.note.unpublished": "la ligne n’a pas pu être publiée.",
+  "cost.note.keptTracks":
+    "Voie ferrée existante conservée telle quelle, sans coût de construction : {km} km.",
   "cost.note.noLines":
     "La voie ferrée n’a pas encore de lignes, donc pas de coûts de parc, de dépôt ni de service.",
   "cost.unit.km": "km",

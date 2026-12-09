@@ -201,11 +201,22 @@ export const editorsVi = {
   "rail.tunnel.tbm": "Hầm khoan (TBM)",
   "rail.structure": "Nâng cao trên",
   "rail.existingStructure": "Tận dụng kết cấu hiện có",
-  "rail.renewsExisting": "Cải tạo một tuyến đường sắt hiện có",
+  "rail.renewsExisting": "Thay thế một tuyến đường sắt hiện có",
   "rail.renewsExistingHint":
     "Đường ray này thay thế tuyến hiện có trên cùng hướng tuyến: nằm chồng lên nó không phải lỗi, nên không có cảnh báo.",
   "rail.existingStructureHint":
     "Hầm, cầu và cầu cạn đã có sẵn (như một hầm đường sắt cũ) và được tính chi phí cải tạo.",
+  "rail.construction": "Xây dựng",
+  "rail.construction.new": "Mới",
+  "rail.construction.keep": "Giữ nguyên",
+  "rail.construction.renew": "Thay mới",
+  "rail.construction.upgrade": "Nâng cấp",
+  "rail.construction.newHint": "Xây mới và tính chi phí như công trình mới.",
+  "rail.construction.keepHint": "Đường sắt hiện có được giữ nguyên: không có chi phí xây dựng.",
+  "rail.construction.renewHint":
+    "Đường sắt hiện có được thay mới tương đương: ray, tà vẹt và đá ba lát mới; các công trình được cải tạo.",
+  "rail.construction.upgradeHint":
+    "Đường sắt hiện có được nâng cấp: nền đường gia cố và đường cong mở rộng, đường ray, tín hiệu và cấp điện mới; các công trình được cải tạo.",
   "rail.existingStation": "Trong kết cấu hiện có",
   "rail.existingStationHint": "Hộp ga hoặc sảnh ga đã có sẵn; tính chi phí cải tạo và trang bị.",
   "rail.structure.auto": "Tự động (đường trên cao cho tàu điện và metro, cầu cạn cho tuyến chính)",

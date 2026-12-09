@@ -230,11 +230,22 @@ export const editorsEn = {
   "rail.landToBuyHint":
     "The track runs outside public roads: the cost tables add the land along it (not in tunnels or on bridges) and under the stations it reaches above ground, with compensation for buildings.",
   "rail.existingStructure": "Re-uses an existing structure",
-  "rail.renewsExisting": "Renews an existing railway",
+  "rail.renewsExisting": "Replaces an existing railway",
   "rail.renewsExistingHint":
     "The track replaces the existing railway on the same alignment: lying on top of it is no mistake, so no warning says so.",
   "rail.existingStructureHint":
     "Its tunnels, bridges and viaducts already exist (such as an old railway tunnel) and are costed as refurbished.",
+  "rail.construction": "Construction",
+  "rail.construction.new": "New",
+  "rail.construction.keep": "Keep",
+  "rail.construction.renew": "Renew",
+  "rail.construction.upgrade": "Upgrade",
+  "rail.construction.newHint": "Built new and costed as new construction.",
+  "rail.construction.keepHint": "An existing railway kept as it is: no construction cost.",
+  "rail.construction.renewHint":
+    "An existing railway renewed like for like: new rails, sleepers and ballast; its structures refurbished.",
+  "rail.construction.upgradeHint":
+    "An existing railway upgraded: stronger formation and eased curves, new track, signalling and power; its structures refurbished.",
   "rail.existingStation": "In an existing structure",
   "rail.existingStationHint":
     "The station box or hall already exists and is costed as refurbished and fitted out.",

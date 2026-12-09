@@ -293,6 +293,8 @@ export const tablesUz = {
   "cost.x.stations.underground": "Yer osti stansiyalari",
   "cost.x.stations.underground2": "Yer osti stansiyalari, chuqur",
   "cost.x.stations.cutting": "O‘yiqdagi bekatlar",
+  "cost.x.renewed": "{what}, yangilangan",
+  "cost.x.upgraded": "{what}, modernizatsiya qilingan",
   "cost.x.refurbished": "{what}, ta’mirlangan",
   "cost.x.trains": "{train} × {units}, {m} m li poyezdlar",
   "cost.x.depotFleet": "Park uchun depo va turish joyi",
@@ -314,6 +316,7 @@ export const tablesUz = {
   "cost.x.ofOperating": "ekspluatatsiya xarajatidagi ulush",
   "cost.note.noTrains": "{name}: hali poyezdlar, depo yoki xizmat uchun xarajat hisoblanmagan: {why}",
   "cost.note.unpublished": "Yoʻnalishni eʼlon qilib boʻlmadi.",
+  "cost.note.keptTracks": "Qurilish xarajatisiz boricha qoladigan mavjud temir yoʻl: {km} km.",
   "cost.note.noLines":
     "Temir yoʻlda hali yoʻnalishlar yoʻq, shuning uchun park, depo yoki xizmat xarajati yoʻq.",
   "cost.unit.km": "km",

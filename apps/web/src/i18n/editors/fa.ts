@@ -201,11 +201,22 @@ export const editorsFa = {
   "rail.tunnel.tbm": "تونل حفاری‌شده (TBM)",
   "rail.structure": "مرتفع روی",
   "rail.existingStructure": "از سازهٔ موجود دوباره استفاده می‌کند",
-  "rail.renewsExisting": "نوسازی یک راه‌آهن موجود",
+  "rail.renewsExisting": "جایگزین یک راه‌آهن موجود می‌شود",
   "rail.renewsExistingHint":
     "این خط جایگزین راه‌آهن موجود در همان مسیر می‌شود: قرار گرفتن روی آن اشتباه نیست، پس هشداری درباره‌اش داده نمی‌شود.",
   "rail.existingStructureHint":
     "تونل‌ها، پل‌ها و پل‌راه‌های آن از پیش هستند (مثل تونل قدیمی راه‌آهن) و هزینهٔ بازسازی برایشان حساب می‌شود.",
+  "rail.construction": "ساخت",
+  "rail.construction.new": "جدید",
+  "rail.construction.keep": "نگه‌داشتن",
+  "rail.construction.renew": "نوسازی",
+  "rail.construction.upgrade": "ارتقا",
+  "rail.construction.newHint": "نو ساخته می‌شود و هزینه‌اش مانند ساخت جدید حساب می‌شود.",
+  "rail.construction.keepHint": "راه‌آهن موجودی که همان‌طور می‌ماند: بدون هزینهٔ ساخت.",
+  "rail.construction.renewHint":
+    "راه‌آهن موجودی که همسان نوسازی می‌شود: ریل، تراورس و بالاست نو؛ سازه‌هایش بازسازی می‌شوند.",
+  "rail.construction.upgradeHint":
+    "راه‌آهن موجودی که ارتقا می‌یابد: بستر محکم‌تر و قوس‌های بازتر، خط، علائم و برق نو؛ سازه‌هایش بازسازی می‌شوند.",
   "rail.existingStation": "در سازهٔ موجود",
   "rail.existingStationHint": "جعبه یا سالن ایستگاه از پیش هست و هزینهٔ بازسازی و تجهیز آن حساب می‌شود.",
   "rail.structure.auto": "خودکار (مسیر مرتفع برای تراموا و مترو، پل‌راه برای خطوط اصلی)",

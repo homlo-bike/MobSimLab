@@ -3362,6 +3362,22 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 4 | 10 | 30 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A track the planner marks as re-using an existing structure (such as an old railway tunnel): lining repairs, drainage, ventilation, fire safety and bearings instead of a new structure. About a seventh of a new cut and cover tunnel; high values for long-disused or damaged structures. |
 
+### Renewing an existing railway's track, double track
+
+`cost.track_renewal_per_km` · unit: US$ million per route-km (2023, PPP) · used by: construction cost: railway systems
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.2 | 2.5 | 5 | documented | secondary | [nr-plain-line-renewals-2013-14](#src-nr-plain-line-renewals-2013-14), [trafikverket-track-renewal-cost](#src-trafikverket-track-renewal-cost), [mobsimlab-derivation](#src-mobsimlab-derivation) | A track the planner marks as an existing railway to renew: new rails, sleepers and ballast on the existing formation, like for like. The formation, power and signalling stay, and its tunnels, bridges and viaducts are costed as refurbished. Counted with the railway systems, as track is. Network Rail renewed plain line track for about £0.91 million per track-km in 2013/14, and a Trafikverket study gives about SEK 7.6 million per track-km (1999–2016): about US$ 2–3.5 million per double-track route-km at 2023 PPP. Low values for rails and sleepers only, high values for short possessions and much drainage work. |
+
+### Upgrading an existing railway's formation and curves, double track
+
+`cost.civil.track_upgrade_per_km` · unit: US$ million per route-km (2023, PPP) · used by: construction cost: civil works
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 1.5 | 3 | 7 | documented | secondary | [eib-warsaw-gdynia-e65](#src-eib-warsaw-gdynia-e65), [mobsimlab-derivation](#src-mobsimlab-derivation) | A track the planner marks as an existing railway to upgrade for higher speed or axle load: the formation strengthened, drainage renewed, curves eased and level crossings closed, at grade. The new track, power, signalling and communications are costed on top as railway systems, and its tunnels, bridges and viaducts as refurbished. Together with those, about US$ 11 million per route-km (central): the same order as the Warsaw–Gdynia upgrade (E65, about 350 km with some realignments), about €2.7 billion all in or €7.7 million per route-km in 2008. About two fifths of new civil works at grade. |
+
 ### Switch or crossing, each
 
 `cost.switch_each` · unit: US$ million each (2023, PPP) · used by: construction cost: railway systems
@@ -5669,6 +5685,9 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-itdp-pnft"></a>`itdp-pnft` | [ITDP, People Near Frequent Transit (share of people living within 500 m of transit running at least every 15 minutes)](https://www.itdp.org/rapid-transit-database/) | free | © ITDP; numbers cited as facts | 2026-11-02 | none |
 | <a id="src-transit-costs-project"></a>`transit-costs-project` | [Transit Costs Project (NYU Marron Institute): Final Report and construction cost database, costs per km in 2023 PPP dollars by construction method](https://transitcosts.com/final-report/) | free | © Transit Costs Project; numbers cited as facts | 2026-11-09 | search-snippet |
 | <a id="src-worldbank-china-hsr"></a>`worldbank-china-hsr` | [World Bank: High-Speed Railways in China: A Look at Construction Costs (China Transport Topics No. 9, 2014)](https://www.worldbank.org/en/news/press-release/2014/07/10/cost-of-high-speed-rail-in-china-one-third-lower-than-in-other-countries) | free | CC BY 3.0 IGO | 2026-11-09 | search-snippet |
+| <a id="src-nr-plain-line-renewals-2013-14"></a>`nr-plain-line-renewals-2013-14` | [Network Rail: track renewals 2013/14 summary: 699 km of plain line track renewed for £634 million, about £908,000 per km](https://cdn.prgloo.com/media/download/e8289973fbba474c92aa4b71a5216d60) | free | © Network Rail; numbers cited as facts | 2026-12-09 | search-snippet |
+| <a id="src-trafikverket-track-renewal-cost"></a>`trafikverket-track-renewal-cost` | [Trafikverket: The economic impact of cumulative tonnes on railway infrastructure: track renewal cost about SEK 7.60 million per track-km (sample 1999–2016)](https://fudinfo.trafikverket.se/fudinfoexternwebb/Publikationer/Publikationer_004301_004400/Publikation_004327/The%20economic%20impact%20of%20cumulative%20tonnes%20on%20railway%20infrastructure_slutgiltig.pdf) | free | © Trafikverket; numbers cited as facts | 2026-12-09 | search-snippet |
+| <a id="src-eib-warsaw-gdynia-e65"></a>`eib-warsaw-gdynia-e65` | [European Investment Bank: Warsaw-Gdynia Rail Rehabilitation TEN (20060581): modernisation of about 350 km of the existing E65 line with some realignments, total cost about EUR 2,700 million](https://www.eib.org/en/projects/pipelines/all/20060581) | free | © European Investment Bank; numbers cited as facts | 2026-12-09 | direct |
 | <a id="src-uic-hsr-cost"></a>`uic-hsr-cost` | [UIC study on high-speed rail financing: average construction cost about €45.5 million per km (as reported by Railway PRO)](https://www.railwaypro.com/wp/study-high-speed-rail-lines-cost-an-average-of-eur-45-5-million-per-kilometer/) | free | © Railway PRO; numbers cited as facts | 2026-11-09 | search-snippet |
 | <a id="src-fta-relative-costs"></a>`fta-relative-costs` | [City of Toronto, Executive Committee background file CC20.1 appendix 3.7, quoting the US FTA on relative costs of surface, elevated and underground transit](https://www.toronto.ca/legdocs/mmis/2012/cc/bgrd/CC20_1_app3_7.pdf) | free | © City of Toronto; numbers cited as facts | 2026-11-09 | search-snippet |
 | <a id="src-railwaypro-besancon"></a>`railwaypro-besancon` | [Railway PRO: France: Besançon inaugurates “low cost” tram line (€254 million for 14.5 km; French average €25–30 million per km)](https://railwaypro.com/wp/france-besancon-inaugurates-low-cost-tram-line) | free | © Railway PRO; numbers cited as facts | 2026-11-09 | search-snippet |

@@ -498,6 +498,8 @@
     "cost.station.cutting": "Estação em trincheira aberta",
     "cost.station.refurbish": "Reabilitação de uma estrutura de estação existente, cada",
     "cost.civil.refurbish_structure_per_km": "Reabilitação de túnel, ponte ou viaduto existente, via dupla",
+    "cost.track_renewal_per_km": "Renovação da via de uma ferrovia existente, via dupla",
+    "cost.civil.track_upgrade_per_km": "Modernização da plataforma e das curvas de uma ferrovia existente, via dupla",
     "cost.switch_each": "AMV ou cruzamento, cada",
     "cost.depot_per_train_m": "Pátio e estacionamento por metro de frota ferroviária",
     "cost.depot_per_bus": "Garagem de ônibus por ônibus",

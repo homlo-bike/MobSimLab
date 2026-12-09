@@ -215,11 +215,22 @@ export const editorsKk = {
   "rail.tunnel.tbm": "Бұрғыланған туннель (TBM)",
   "rail.structure": "Көтерілген негіз",
   "rail.existingStructure": "Бар құрылысты қайта пайдаланады",
-  "rail.renewsExisting": "Бар темір жолды жаңартады",
+  "rail.renewsExisting": "Бар теміржолды ауыстырады",
   "rail.renewsExistingHint":
     "Жол сол трассадағы бар темір жолдың орнын басады: оның үстінде жатуы қате емес, сондықтан ескерту берілмейді.",
   "rail.existingStructureHint":
     "Оның туннельдері, көпірлері мен виадуктары бар (мысалы, ескі темір жол туннелі), жөндеу ретінде есептеледі.",
+  "rail.construction": "Құрылыс",
+  "rail.construction.new": "Жаңа",
+  "rail.construction.keep": "Сақтау",
+  "rail.construction.renew": "Жаңарту",
+  "rail.construction.upgrade": "Жетілдіру",
+  "rail.construction.newHint": "Жаңадан салынады және жаңа құрылыс ретінде есептеледі.",
+  "rail.construction.keepHint": "Бар теміржол сол күйінде қалады: құрылыс құны жоқ.",
+  "rail.construction.renewHint":
+    "Бар теміржол сол деңгейде жаңартылады: жаңа рельстер, шпалдар мен балласт; құрылыстары жөнделеді.",
+  "rail.construction.upgradeHint":
+    "Бар теміржол жетілдіріледі: берік негіз бен кеңейтілген қисықтар, жаңа жол, сигнализация мен қуат; құрылыстары жөнделеді.",
   "rail.existingStation": "Бар құрылыста",
   "rail.existingStationHint": "Бекет қорабы не залы бар; жөндеу мен жабдықтау ретінде есептеледі.",
   "rail.structure.auto": "Автоматты (трамвай мен метроға эстакада, магистральдарға виадук)",

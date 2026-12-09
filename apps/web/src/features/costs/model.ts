@@ -223,6 +223,10 @@ const CIVIL_PARAM: Record<StructureCategory, string> = {
 
 /** Refurbishing an existing tunnel, bridge or viaduct a track re-uses, per route-km. */
 const REFURBISH_STRUCTURE = "cost.civil.refurbish_structure_per_km";
+/** Renewing an existing railway's track like for like (rails, sleepers, ballast), per route-km. */
+const TRACK_RENEWAL = "cost.track_renewal_per_km";
+/** Upgrading an existing railway's formation and curves, per route-km (new track and systems on top). */
+const TRACK_UPGRADE = "cost.civil.track_upgrade_per_km";
 /** Refurbishing and fitting out an existing station structure, per station. */
 const REFURBISH_STATION = "cost.station.refurbish";
 
@@ -390,9 +394,17 @@ export function estimate(input: EstimateInput): Estimate {
   const trackUsers = (id: number) => [...tracksOf].filter(([, ts]) => ts.has(id)).map(([l]) => l);
   if (railway && view) {
     const single = v("cost.single_track_share", "*");
+    /** Route-km of existing railway kept as it is, at no construction cost. */
+    let keptKm = 0;
     for (const tv of view.tracks) {
       const doc = railway.tracks.find((t) => t.id === tv.id);
       if (!doc) continue;
+      // An existing railway kept as it is costs nothing to build; its upkeep stays in the operating costs.
+      const ex = doc.existing_track;
+      if (ex === "keep") {
+        keptKm += tv.length_m / 1000;
+        continue;
+      }
       const mode = tv.mode;
       const factor: Triple = tv.tracks === 2 ? [1, 1, 1] : single;
       const name = doc.name || t("tbl.trackName", { id: doc.id });
@@ -406,15 +418,27 @@ export function estimate(input: EstimateInput): Estimate {
         byStructure.set(s, (byStructure.get(s) ?? 0) + Math.max(0, z.to_m - z.from_m) / 1000);
       }
       if (!tv.levels.length) byStructure.set(structureOf(doc.level, doc, mode), tv.length_m / 1000);
-      // A track through an existing tunnel, bridge or viaduct pays for refurbishing it, not for a new one.
+      // A track through an existing tunnel, bridge or viaduct pays for refurbishing it, not for a new one. An
+      // existing railway's structures exist; at grade, an upgrade rebuilds its formation and curves, and a
+      // renewal leaves them as they are.
       const reused = t("cost.x.refurbished", { what });
+      const upgraded = t("cost.x.upgraded", { what });
+      const users = [{ quantity: tv.length_m / 1000, lines: trackUsers(tv.id) }];
       for (const [s, lenKm] of byStructure) {
-        const p = doc.existing && s !== "at_grade" ? REFURBISH_STRUCTURE : CIVIL_PARAM[s];
+        const p =
+          s !== "at_grade" && (doc.existing || ex)
+            ? REFURBISH_STRUCTURE
+            : ex === "upgrade"
+              ? TRACK_UPGRADE
+              : ex === "renew"
+                ? null
+                : CIVIL_PARAM[s];
+        if (!p) continue;
         add(
           s,
           mode,
           null,
-          p === REFURBISH_STRUCTURE ? reused : what,
+          p === REFURBISH_STRUCTURE ? reused : p === TRACK_UPGRADE ? upgraded : what,
           lenKm,
           t("cost.unit.km"),
           p,
@@ -422,20 +446,39 @@ export function estimate(input: EstimateInput): Estimate {
           [{ quantity: lenKm, lines: trackUsers(tv.id) }],
         );
       }
-      add(
-        "systems",
-        mode,
-        null,
-        what,
-        tv.length_m / 1000,
-        t("cost.unit.km"),
-        "cost.systems_per_km",
-        mul(prod(v("cost.systems_per_km", mode), factor), ppp * 1e6),
-        [{ quantity: tv.length_m / 1000, lines: trackUsers(tv.id) }],
-      );
+      // A renewal replaces the track like for like and leaves the power and signalling; new and upgraded
+      // track get new track, power, signalling and communications.
+      if (ex === "renew")
+        add(
+          "systems",
+          mode,
+          null,
+          t("cost.x.renewed", { what }),
+          tv.length_m / 1000,
+          t("cost.unit.km"),
+          TRACK_RENEWAL,
+          mul(prod(v(TRACK_RENEWAL, mode), factor), ppp * 1e6),
+          users,
+        );
+      else
+        add(
+          "systems",
+          mode,
+          null,
+          ex === "upgrade" ? upgraded : what,
+          tv.length_m / 1000,
+          t("cost.unit.km"),
+          "cost.systems_per_km",
+          mul(prod(v("cost.systems_per_km", mode), factor), ppp * 1e6),
+          users,
+        );
     }
+    if (keptKm > 0) notes.push(t("cost.note.keptTracks", { km: Math.round(keptKm * 10) / 10 }));
     const switchesByMode = new Map<string, { n: number; parts: { quantity: number; lines: string[] }[] }>();
+    // Switches on an existing railway kept as it is stay too.
+    const kept = new Set(railway.tracks.filter((d) => d.existing_track === "keep").map((d) => d.id));
     for (const sw of view.switches) {
+      if (kept.has(sw.track)) continue;
       const mode = view.tracks.find((t) => t.id === sw.track)?.mode ?? railway.mode;
       const e = switchesByMode.get(mode) ?? { n: 0, parts: [] };
       e.n += 1;

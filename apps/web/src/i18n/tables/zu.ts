@@ -293,6 +293,8 @@ export const tablesZu = {
   "cost.x.stations.underground": "Iziteshi ezingaphansi komhlaba",
   "cost.x.stations.underground2": "Iziteshi ezingaphansi komhlaba, ezijulile",
   "cost.x.stations.cutting": "Iziteshi emseleni",
+  "cost.x.renewed": "{what}, kuvuselelwe",
+  "cost.x.upgraded": "{what}, kuthuthukisiwe",
   "cost.x.refurbished": "{what}, kulungisiwe",
   "cost.x.trains": "{train} × {units}, izitimela ezingu-{m} m",
   "cost.x.depotFleet": "Idepho nendawo yokupaka yezimoto",
@@ -314,6 +316,7 @@ export const tablesZu = {
   "cost.x.ofOperating": "isabelo sezindleko zokusebenza",
   "cost.note.noTrains": "{name}: azikabalwa izindleko zezitimela, idepho noma isevisi: {why}",
   "cost.note.unpublished": "Umzila awukwazanga ukushicilelwa.",
+  "cost.note.keptTracks": "Ujantshi okhona ogcinwa unjalo, ngaphandle kwezindleko zokwakha: {km} km.",
   "cost.note.noLines":
     "Isitimela asikabi nayo imizila, ngakho azikho izindleko zezimoto, idepho noma isevisi.",
   "cost.unit.km": "km",

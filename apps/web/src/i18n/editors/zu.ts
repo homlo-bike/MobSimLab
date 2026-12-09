@@ -220,11 +220,22 @@ export const editorsZu = {
   "rail.tunnel.tbm": "Umhubhe obhobozwe ngomshini (TBM)",
   "rail.structure": "Kuphakanyiswe phezu kwe-",
   "rail.existingStructure": "Isebenzisa kabusha isakhiwo esikhona",
-  "rail.renewsExisting": "Ivuselela ujantshi okhona",
+  "rail.renewsExisting": "Ithatha indawo kajantshi okhona",
   "rail.renewsExistingHint":
     "Lo mzila uthatha indawo kajantshi okhona emzileni ofanayo: ukuba phezu kwawo akulona iphutha, ngakho asikho isexwayiso.",
   "rail.existingStructureHint":
     "Imihubhe yawo, amabhuloho nama-viaduct sekukhona (njengomhubhe wesitimela omdala) futhi kubalwa njengokulungiswa.",
+  "rail.construction": "Ukwakha",
+  "rail.construction.new": "Okusha",
+  "rail.construction.keep": "Gcina",
+  "rail.construction.renew": "Vuselela",
+  "rail.construction.upgrade": "Thuthukisa",
+  "rail.construction.newHint": "Kwakhiwa kabusha futhi kubalwa njengokwakha okusha.",
+  "rail.construction.keepHint": "Ujantshi okhona ugcinwa unjalo: azikho izindleko zokwakha.",
+  "rail.construction.renewHint":
+    "Ujantshi okhona uvuselelwa ngendlela efanayo: izinsimbi, izilili namatshe amasha; izakhiwo zawo ziyalungiswa.",
+  "rail.construction.upgradeHint":
+    "Ujantshi okhona uthuthukiswa: isisekelo esiqinile namajika abanzi, umzila, amasiginali nogesi okusha; izakhiwo zawo ziyalungiswa.",
   "rail.existingStation": "Esakhiweni esikhona",
   "rail.existingStationHint":
     "Ibhokisi noma ihholo lesiteshi sekukhona; kubalwa ukulungiswa nokufakwa kwemishini.",

@@ -214,11 +214,22 @@ export const editorsId = {
   "rail.tunnel.tbm": "Terowongan bor (TBM)",
   "rail.structure": "Ditinggikan di atas",
   "rail.existingStructure": "Memakai ulang struktur yang ada",
-  "rail.renewsExisting": "Memperbarui jalur kereta yang ada",
+  "rail.renewsExisting": "Menggantikan jalur kereta yang ada",
   "rail.renewsExistingHint":
     "Jalur ini menggantikan jalur kereta yang ada di trase yang sama: berada di atasnya bukan kesalahan, jadi tidak ada peringatan.",
   "rail.existingStructureHint":
     "Terowongan, jembatan, dan viaduknya sudah ada (misalnya terowongan kereta lama) dan dihitung sebagai renovasi.",
+  "rail.construction": "Konstruksi",
+  "rail.construction.new": "Baru",
+  "rail.construction.keep": "Pertahankan",
+  "rail.construction.renew": "Perbarui",
+  "rail.construction.upgrade": "Tingkatkan",
+  "rail.construction.newHint": "Dibangun baru dan dihitung sebagai konstruksi baru.",
+  "rail.construction.keepHint": "Jalur kereta yang ada dipertahankan apa adanya: tanpa biaya konstruksi.",
+  "rail.construction.renewHint":
+    "Jalur kereta yang ada diperbarui setara: rel, bantalan, dan balas baru; strukturnya direnovasi.",
+  "rail.construction.upgradeHint":
+    "Jalur kereta yang ada ditingkatkan: badan jalan diperkuat dan lengkung diperlebar, rel, persinyalan, dan daya baru; strukturnya direnovasi.",
   "rail.existingStation": "Di struktur yang ada",
   "rail.existingStationHint":
     "Kotak atau aula stasiun sudah ada dan dihitung sebagai renovasi dan pelengkapan.",

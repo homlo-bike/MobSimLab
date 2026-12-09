@@ -215,11 +215,22 @@ export const editorsUr = {
   "rail.tunnel.tbm": "مشین سے کھودی گئی سرنگ (TBM)",
   "rail.structure": "بلند کس پر",
   "rail.existingStructure": "موجودہ ڈھانچہ دوبارہ استعمال کرتا ہے",
-  "rail.renewsExisting": "موجودہ ریلوے کی تجدید",
+  "rail.renewsExisting": "موجودہ ریلوے کی جگہ لیتی ہے",
   "rail.renewsExistingHint":
     "یہ ٹریک اسی راستے پر موجودہ ریلوے کی جگہ لیتا ہے: اس کے اوپر ہونا غلطی نہیں، اس لیے کوئی انتباہ نہیں دیا جاتا۔",
   "rail.existingStructureHint":
     "اس کی سرنگیں، پل اور وایاڈکٹ پہلے سے موجود ہیں (جیسے پرانی ریلوے سرنگ) اور تجدید کی لاگت لگتی ہے۔",
+  "rail.construction": "تعمیر",
+  "rail.construction.new": "نیا",
+  "rail.construction.keep": "برقرار رکھیں",
+  "rail.construction.renew": "تجدید",
+  "rail.construction.upgrade": "اپ گریڈ",
+  "rail.construction.newHint": "نیا بنایا جاتا ہے اور نئی تعمیر کے طور پر لاگت شمار ہوتی ہے۔",
+  "rail.construction.keepHint": "موجودہ ریلوے جیسی ہے ویسی رکھی جاتی ہے: کوئی تعمیراتی لاگت نہیں۔",
+  "rail.construction.renewHint":
+    "موجودہ ریلوے کی یکساں تجدید: نئی پٹریاں، سلیپر اور بجری؛ اس کے ڈھانچوں کی تجدید۔",
+  "rail.construction.upgradeHint":
+    "موجودہ ریلوے کا اپ گریڈ: مضبوط بنیاد اور کھلے موڑ، نئی پٹری، سگنلنگ اور بجلی؛ اس کے ڈھانچوں کی تجدید۔",
   "rail.existingStation": "موجودہ ڈھانچے میں",
   "rail.existingStationHint": "اسٹیشن باکس یا ہال پہلے سے موجود ہے؛ تجدید اور تنصیب کی لاگت لگتی ہے۔",
   "rail.structure.auto": "خودکار (ٹرام اور میٹرو کے لیے بلند راستہ، مرکزی لائنوں کے لیے وایاڈکٹ)",

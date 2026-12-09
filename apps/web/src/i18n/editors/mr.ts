@@ -215,11 +215,22 @@ export const editorsMr = {
   "rail.tunnel.tbm": "बोअर केलेला बोगदा (TBM)",
   "rail.structure": "उंचावर कशावर",
   "rail.existingStructure": "विद्यमान रचना पुन्हा वापरते",
-  "rail.renewsExisting": "अस्तित्वातील रेल्वेमार्गाचे नूतनीकरण",
+  "rail.renewsExisting": "विद्यमान रेल्वेची जागा घेते",
   "rail.renewsExistingHint":
     "हा ट्रॅक त्याच मार्गावरील अस्तित्वातील रेल्वेमार्गाची जागा घेतो: त्यावर असणे ही चूक नाही, म्हणून कोणताही इशारा दिला जात नाही.",
   "rail.existingStructureHint":
     "त्याचे बोगदे, पूल आणि व्हायाडक्ट आधीच आहेत (जसे जुना रेल्वे बोगदा) आणि नूतनीकरण म्हणून खर्च धरला जातो.",
+  "rail.construction": "बांधकाम",
+  "rail.construction.new": "नवीन",
+  "rail.construction.keep": "ठेवा",
+  "rail.construction.renew": "नूतनीकरण",
+  "rail.construction.upgrade": "सुधारणा",
+  "rail.construction.newHint": "नव्याने बांधले जाते आणि नवीन बांधकाम म्हणून खर्च मोजला जातो.",
+  "rail.construction.keepHint": "विद्यमान रेल्वे जशी आहे तशी ठेवली जाते: बांधकाम खर्च नाही.",
+  "rail.construction.renewHint":
+    "विद्यमान रेल्वेचे समान नूतनीकरण: नवीन रूळ, स्लीपर आणि खडी; तिच्या संरचना नूतनीकृत.",
+  "rail.construction.upgradeHint":
+    "विद्यमान रेल्वेची सुधारणा: मजबूत पाया आणि रुंद वळणे, नवीन मार्ग, सिग्नलिंग आणि वीज; तिच्या संरचना नूतनीकृत.",
   "rail.existingStation": "विद्यमान रचनेत",
   "rail.existingStationHint": "स्थानकाचा बॉक्स किंवा हॉल आधीच आहे; नूतनीकरण व सज्जतेचा खर्च धरला जातो.",
   "rail.structure.auto": "आपोआप (ट्राम व मेट्रोसाठी उन्नत मार्ग, मुख्य मार्गांसाठी व्हायाडक्ट)",

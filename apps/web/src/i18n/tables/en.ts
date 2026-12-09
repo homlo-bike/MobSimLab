@@ -314,6 +314,8 @@ export const tablesEn = {
   "cost.x.stations.underground": "Stations underground",
   "cost.x.stations.underground2": "Stations underground, deep",
   "cost.x.stations.cutting": "Stations in a cutting",
+  "cost.x.renewed": "{what}, renewed",
+  "cost.x.upgraded": "{what}, upgraded",
   "cost.x.refurbished": "{what}, refurbished",
   "cost.x.trains": "{train} × {units}, {m} m trains",
   "cost.x.depotFleet": "Depot and stabling for the fleet",
@@ -339,6 +341,7 @@ export const tablesEn = {
   "cost.x.ofOperating": "Share of the operating cost",
   "cost.note.noTrains": "{name}: no trains, depot or service costed yet: {why}",
   "cost.note.unpublished": "the line could not be published.",
+  "cost.note.keptTracks": "Existing railway kept as it is, with no construction cost: {km} km.",
   "cost.note.noLines": "The railway has no service lines yet, so it has no fleet, depot or service costs.",
 
   // Units of cost items.
