@@ -204,11 +204,22 @@ export const editorsTr = {
   "rail.tunnel.tbm": "TBM ile delinmiş tünel",
   "rail.structure": "Yükseltildiği yapı",
   "rail.existingStructure": "Mevcut bir yapıyı yeniden kullanır",
-  "rail.renewsExisting": "Mevcut bir demiryolunu yeniler",
+  "rail.renewsExisting": "Mevcut bir demiryolunun yerini alır",
   "rail.renewsExistingHint":
     "Hat, aynı güzergâhtaki mevcut demiryolunun yerini alır: onun üzerinde olması hata değildir, bu yüzden uyarı verilmez.",
   "rail.existingStructureHint":
     "Tünelleri, köprüleri ve viyadükleri zaten var (eski bir demiryolu tüneli gibi) ve yenileme olarak maliyetlendirilir.",
+  "rail.construction": "Yapım",
+  "rail.construction.new": "Yeni",
+  "rail.construction.keep": "Koru",
+  "rail.construction.renew": "Yenile",
+  "rail.construction.upgrade": "İyileştir",
+  "rail.construction.newHint": "Yeni yapılır ve yeni yapım olarak maliyetlendirilir.",
+  "rail.construction.keepHint": "Olduğu gibi korunan mevcut demiryolu: yapım maliyeti yok.",
+  "rail.construction.renewHint":
+    "Aynı standartta yenilenen mevcut demiryolu: yeni ray, travers ve balast; yapıları yenilenir.",
+  "rail.construction.upgradeHint":
+    "İyileştirilen mevcut demiryolu: güçlendirilmiş altyapı ve genişletilmiş kurplar, yeni yol, sinyalizasyon ve enerji; yapıları yenilenir.",
   "rail.existingStation": "Mevcut bir yapıda",
   "rail.existingStationHint": "İstasyon kutusu veya holü zaten var; yenileme ve donatım maliyeti hesaplanır.",
   "rail.structure.auto": "Otomatik (tramvay ve metro için yükseltilmiş hat, ana hatlar için viyadük)",

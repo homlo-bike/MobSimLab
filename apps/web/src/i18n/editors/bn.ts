@@ -218,11 +218,22 @@ export const editorsBn = {
   "rail.tunnel.tbm": "বোরড টানেল (TBM)",
   "rail.structure": "উঁচুতে যার উপর",
   "rail.existingStructure": "বিদ্যমান কাঠামো পুনরায় ব্যবহার করে",
-  "rail.renewsExisting": "বিদ্যমান রেলপথ নবায়ন করে",
+  "rail.renewsExisting": "বিদ্যমান রেলপথ প্রতিস্থাপন করে",
   "rail.renewsExistingHint":
     "ট্র্যাকটি একই পথে বিদ্যমান রেলপথের জায়গা নেয়: তার ওপরে থাকা ভুল নয়, তাই কোনো সতর্কতা দেখানো হয় না।",
   "rail.existingStructureHint":
     "এর সুড়ঙ্গ, সেতু ও ভায়াডাক্ট আগে থেকেই আছে (যেমন পুরোনো রেল সুড়ঙ্গ) এবং সংস্কারের খরচ ধরা হয়।",
+  "rail.construction": "নির্মাণ",
+  "rail.construction.new": "নতুন",
+  "rail.construction.keep": "রাখা",
+  "rail.construction.renew": "নবায়ন",
+  "rail.construction.upgrade": "উন্নয়ন",
+  "rail.construction.newHint": "নতুন নির্মিত, নতুন নির্মাণ হিসেবে খরচ ধরা হয়।",
+  "rail.construction.keepHint": "বিদ্যমান রেলপথ যেমন আছে তেমন রাখা হয়: কোনো নির্মাণ খরচ নেই।",
+  "rail.construction.renewHint":
+    "বিদ্যমান রেলপথ একই রকমভাবে নবায়ন: নতুন রেল, স্লিপার ও ব্যালাস্ট; কাঠামো সংস্কার।",
+  "rail.construction.upgradeHint":
+    "বিদ্যমান রেলপথের উন্নয়ন: মজবুত ভিত্তি ও প্রশস্ত বাঁক, নতুন ট্র্যাক, সিগন্যালিং ও বিদ্যুৎ; কাঠামো সংস্কার।",
   "rail.existingStation": "বিদ্যমান কাঠামোর মধ্যে",
   "rail.existingStationHint": "স্টেশন বক্স বা হল আগে থেকেই আছে; সংস্কার ও সজ্জার খরচ ধরা হয়।",
   "rail.structure.auto": "স্বয়ংক্রিয় (ট্রাম ও মেট্রোর জন্য এলিভেটেড পথ, প্রধান লাইনের জন্য ভায়াডাক্ট)",

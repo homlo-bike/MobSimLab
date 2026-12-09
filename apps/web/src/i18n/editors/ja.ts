@@ -202,11 +202,22 @@ export const editorsJa = {
   "rail.tunnel.tbm": "シールドトンネル（TBM）",
   "rail.structure": "高架の構造",
   "rail.existingStructure": "既存構造物を再利用",
-  "rail.renewsExisting": "既存の鉄道を更新",
+  "rail.renewsExisting": "既存の鉄道を置き換え",
   "rail.renewsExistingHint":
     "この線路は同じ線形の既存鉄道を置き換えます。重なっているのは誤りではないため、警告は出ません。",
   "rail.existingStructureHint":
     "トンネル・橋梁・高架橋は既にあり（旧鉄道トンネルなど）、改修費として計上します。",
+  "rail.construction": "施工",
+  "rail.construction.new": "新設",
+  "rail.construction.keep": "現状維持",
+  "rail.construction.renew": "更新",
+  "rail.construction.upgrade": "改良",
+  "rail.construction.newHint": "新たに建設し、新設として費用を計上します。",
+  "rail.construction.keepHint": "既存の鉄道をそのまま使います。建設費はかかりません。",
+  "rail.construction.renewHint":
+    "既存の鉄道を同等に更新します。レール・まくらぎ・道床を新しくし、構造物は改修します。",
+  "rail.construction.upgradeHint":
+    "既存の鉄道を改良します。路盤を強化して曲線を緩和し、軌道・信号・電力を新しくし、構造物は改修します。",
   "rail.existingStation": "既存構造物内",
   "rail.existingStationHint": "駅の躯体やホールは既にあり、改修と設備工事の費用として計上します。",
   "rail.structure.auto": "自動（路面電車と地下鉄は高架橋、本線は高架橋梁）",

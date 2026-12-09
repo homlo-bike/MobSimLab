@@ -10,6 +10,7 @@ import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
 import { field, input, levelOpts, ModeRow, Notes, Remove, Row, Section, Segmented } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
 import type {
+  ExistingTrack,
   Power,
   RailMode,
   StorageRole,
@@ -32,6 +33,9 @@ const TUNNEL_OPTS: TunnelMethod[] = ["auto", "cut_and_cover", "tbm"];
 
 /** Structures for a track's elevated stretches (cost estimate). */
 const STRUCTURE_OPTS: Structure[] = ["auto", "elevated", "viaduct", "bridge"];
+
+/** How a track is costed: built new, or an existing railway kept, renewed or upgraded. */
+const CONSTRUCTION: ("new" | ExistingTrack)[] = ["new", "keep", "renew", "upgrade"];
 
 /** What trains stand on a storage track for. */
 const STORAGE_ROLES: StorageRole[] = ["layover", "overnight", "both"];
@@ -210,7 +214,8 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
           </select>
         </Row>
       )}
-      {tv?.levels.some((z) => z.level !== "street") && (
+      <Construction t={t} set={set} />
+      {!t.existing_track && tv?.levels.some((z) => z.level !== "street") && (
         <label className="flex items-start gap-2">
           <input
             type="checkbox"
@@ -224,18 +229,20 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
           </span>
         </label>
       )}
-      <label className="flex items-start gap-2">
-        <input
-          type="checkbox"
-          className="mt-1"
-          checked={!!t.renews_existing}
-          onChange={(e) => set((x) => ({ ...x, renews_existing: e.target.checked || undefined }))}
-        />
-        <span>
-          {tr("rail.renewsExisting")}
-          <span className="block text-xs text-slate-600">{tr("rail.renewsExistingHint")}</span>
-        </span>
-      </label>
+      {!t.existing_track && (
+        <label className="flex items-start gap-2">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={!!t.renews_existing}
+            onChange={(e) => set((x) => ({ ...x, renews_existing: e.target.checked || undefined }))}
+          />
+          <span>
+            {tr("rail.renewsExisting")}
+            <span className="block text-xs text-slate-600">{tr("rail.renewsExistingHint")}</span>
+          </span>
+        </label>
+      )}
       <label className="flex items-start gap-2">
         <input
           type="checkbox"
@@ -569,6 +576,28 @@ function SingleStretches({
         {tr("rail.single.add")}
       </button>
       <span className="text-xs text-slate-600">{tr("rail.single.hint")}</span>
+    </div>
+  );
+}
+
+/**
+ * Purpose: whether a track is built new or is an existing railway, and then whether the project keeps it (no
+ * construction cost), renews it or upgrades it. An existing track lies on the existing line on purpose and its
+ * tunnels, bridges and viaducts exist, so the checkboxes for those are not offered with it.
+ */
+function Construction({ t, set }: { t: Track; set: (f: (x: Track) => Track) => void }) {
+  const { t: tr } = useI18n();
+  const value = t.existing_track ?? "new";
+  return (
+    <div className="space-y-1">
+      <span className="text-slate-700">{tr("rail.construction")}</span>
+      <Segmented
+        label={tr("rail.construction")}
+        value={value}
+        options={CONSTRUCTION.map((id) => ({ id, label: tr(`rail.construction.${id}`) }))}
+        onChange={(v) => set((x) => ({ ...x, existing_track: v === "new" ? undefined : v }))}
+      />
+      <p className="text-xs text-slate-600">{tr(`rail.construction.${value}Hint`)}</p>
     </div>
   );
 }

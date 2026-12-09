@@ -222,11 +222,23 @@ export const editorsFr = {
   "rail.tunnel.tbm": "Tunnel au tunnelier (TBM)",
   "rail.structure": "Surélevé sur",
   "rail.existingStructure": "Réutilise un ouvrage existant",
-  "rail.renewsExisting": "Renouvelle une voie ferrée existante",
+  "rail.renewsExisting": "Remplace une voie ferrée existante",
   "rail.renewsExistingHint":
     "La voie remplace la voie existante sur le même tracé : se superposer à elle n’est pas une erreur, aucun avertissement ne le signale donc.",
   "rail.existingStructureHint":
     "Ses tunnels, ponts et viaducs existent déjà (comme un ancien tunnel ferroviaire) et sont chiffrés en réhabilitation.",
+  "rail.construction": "Construction",
+  "rail.construction.new": "Neuve",
+  "rail.construction.keep": "Conserver",
+  "rail.construction.renew": "Renouveler",
+  "rail.construction.upgrade": "Moderniser",
+  "rail.construction.newHint": "Construite à neuf et chiffrée comme construction neuve.",
+  "rail.construction.keepHint":
+    "Une voie ferrée existante conservée telle quelle : aucun coût de construction.",
+  "rail.construction.renewHint":
+    "Une voie ferrée existante renouvelée à l’identique : rails, traverses et ballast neufs ; ses ouvrages réhabilités.",
+  "rail.construction.upgradeHint":
+    "Une voie ferrée existante modernisée : plateforme renforcée et courbes adoucies, voie, signalisation et alimentation neuves ; ses ouvrages réhabilités.",
   "rail.existingStation": "Dans un ouvrage existant",
   "rail.existingStationHint":
     "La boîte ou le hall de la station existe déjà ; on chiffre sa réhabilitation et son aménagement.",

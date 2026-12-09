@@ -220,11 +220,22 @@ export const editorsUz = {
   "rail.tunnel.tbm": "Burg‘ulangan tunnel (TBM)",
   "rail.structure": "Ko‘tarilgan asos",
   "rail.existingStructure": "Mavjud inshootdan qayta foydalanadi",
-  "rail.renewsExisting": "Mavjud temir yo‘lni yangilaydi",
+  "rail.renewsExisting": "Mavjud temir yoʻl oʻrnini egallaydi",
   "rail.renewsExistingHint":
     "Yo‘l o‘sha trassadagi mavjud temir yo‘l o‘rnini egallaydi: uning ustida yotishi xato emas, shuning uchun ogohlantirish berilmaydi.",
   "rail.existingStructureHint":
     "Uning tunnellari, ko‘priklari va viaduklari allaqachon bor (masalan, eski temir yo‘l tunneli) va ta’mir sifatida hisoblanadi.",
+  "rail.construction": "Qurilish",
+  "rail.construction.new": "Yangi",
+  "rail.construction.keep": "Saqlash",
+  "rail.construction.renew": "Yangilash",
+  "rail.construction.upgrade": "Modernizatsiya",
+  "rail.construction.newHint": "Yangidan quriladi va yangi qurilish sifatida hisoblanadi.",
+  "rail.construction.keepHint": "Mavjud temir yoʻl boricha qoladi: qurilish xarajati yoʻq.",
+  "rail.construction.renewHint":
+    "Mavjud temir yoʻl teng darajada yangilanadi: yangi rels, shpal va ballast; inshootlari taʼmirlanadi.",
+  "rail.construction.upgradeHint":
+    "Mavjud temir yoʻl modernizatsiya qilinadi: mustahkam yer polotnosi va yumshoq egriliklar, yangi yoʻl, signalizatsiya va quvvat; inshootlari taʼmirlanadi.",
   "rail.existingStation": "Mavjud inshootda",
   "rail.existingStationHint": "Bekat qutisi yoki zali allaqachon bor; ta’mir va jihozlash hisoblanadi.",
   "rail.structure.auto": "Avto (tramvay va metro uchun estakada, magistrallar uchun viaduk)",

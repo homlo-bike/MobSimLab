@@ -498,6 +498,8 @@
     "cost.station.cutting": "Kituo ndani ya mtaro wazi",
     "cost.station.refurbish": "Ukarabati wa muundo wa kituo uliopo, kila kimoja",
     "cost.civil.refurbish_structure_per_km": "Ukarabati wa handaki, daraja au viaduct iliyopo, njia mbili",
+    "cost.track_renewal_per_km": "Kufanya upya njia ya reli iliyopo, njia mbili",
+    "cost.civil.track_upgrade_per_km": "Kuboresha msingi na kona za reli iliyopo, njia mbili",
     "cost.switch_each": "Makutano au kivuko, kila moja",
     "cost.depot_per_train_m": "Karakana na maegesho kwa kila mita ya kundi la magari la reli",
     "cost.depot_per_bus": "Karakana ya mabasi kwa kila basi",

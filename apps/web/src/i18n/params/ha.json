@@ -498,6 +498,8 @@
     "cost.station.cutting": "Tasha a cikin rami a buɗe",
     "cost.station.refurbish": "Gyaran tsarin tasha da ke akwai, kowanne",
     "cost.civil.refurbish_structure_per_km": "Gyaran rami, gada ko gadar sama da ke akwai, dogo biyu",
+    "cost.track_renewal_per_km": "Sabunta dogon layin dogo da ke akwai, dogo biyu",
+    "cost.civil.track_upgrade_per_km": "Inganta tushe da lanƙwasar layin dogo da ke akwai, dogo biyu",
     "cost.switch_each": "Mahaɗa ko mashiga, kowanne",
     "cost.depot_per_train_m": "Wurin ajiye motoci da filin ajiya kowace mita na rukunin motocin layin dogo",
     "cost.depot_per_bus": "Wurin ajiye bas kowace bas",

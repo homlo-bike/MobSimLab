@@ -498,6 +498,8 @@
     "cost.station.cutting": "Station en tranchée ouverte",
     "cost.station.refurbish": "Réhabilitation d’une station existante, l’unité",
     "cost.civil.refurbish_structure_per_km": "Réhabilitation d’un tunnel, pont ou viaduc existant, double voie",
+    "cost.track_renewal_per_km": "Renouvellement de la voie d’une ligne existante, double voie",
+    "cost.civil.track_upgrade_per_km": "Modernisation de la plateforme et des courbes d’une ligne existante, double voie",
     "cost.switch_each": "Aiguillage ou traversée, l’unité",
     "cost.depot_per_train_m": "Dépôt et remisage par mètre de parc ferroviaire",
     "cost.depot_per_bus": "Dépôt de bus par bus",

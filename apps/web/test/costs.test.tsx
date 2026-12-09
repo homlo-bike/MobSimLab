@@ -291,6 +291,45 @@ describe("estimate", () => {
     );
   });
 
+  it("costs an existing railway kept, renewed or upgraded", () => {
+    const run = (how?: "keep" | "renew" | "upgrade") =>
+      estimate({
+        railway: railway(how ? { existing_track: how } : {}),
+        view: railView(),
+        reports: { M1: REPORT },
+        streetLines: [],
+        prefs: {},
+        prices: UNIT,
+      });
+    const v = (key: string) => libraryValue(key, "metro")[1] * 1e6;
+    const amount = (e: ReturnType<typeof run>, cat: string) =>
+      sum(e.items.filter((x) => x.category === cat).map((x) => x.amount))[1];
+    const kept = run("keep");
+    // Kept as it is: no civil works, track, systems or switches; a note says how much was kept.
+    for (const cat of ["at_grade", "ramp", "tbm", "systems", "switches"]) expect(amount(kept, cat)).toBe(0);
+    expect(kept.notes.some((n) => n.includes("kept as it is") && n.includes("2 km"))).toBe(true);
+    // Renewed: new track over the whole 2 km (with the systems, as track is), structures refurbished, nothing
+    // at grade, and the switch renewed.
+    const renewed = run("renew");
+    expect(amount(renewed, "systems")).toBeCloseTo(2 * v("cost.track_renewal_per_km"));
+    expect(renewed.items.find((x) => x.param === "cost.track_renewal_per_km")!.label).toMatch(/, renewed$/);
+    expect(amount(renewed, "tbm")).toBeCloseTo(1.3 * v("cost.civil.refurbish_structure_per_km"));
+    expect(amount(renewed, "ramp")).toBeCloseTo(0.2 * v("cost.civil.refurbish_structure_per_km"));
+    expect(amount(renewed, "at_grade")).toBe(0);
+    expect(amount(renewed, "switches")).toBeCloseTo(amount(run(), "switches"));
+    // Upgraded: the formation at grade upgraded, new systems, structures refurbished.
+    const upgraded = run("upgrade");
+    expect(amount(upgraded, "at_grade")).toBeCloseTo(0.5 * v("cost.civil.track_upgrade_per_km"));
+    expect(amount(upgraded, "systems")).toBeCloseTo(2 * v("cost.systems_per_km"));
+    expect(amount(upgraded, "tbm")).toBeCloseTo(1.3 * v("cost.civil.refurbish_structure_per_km"));
+    // New construction costs most, then upgrade, then renewal, then keeping.
+    const total = (e: ReturnType<typeof run>) =>
+      sum(e.items.filter((x) => x.category !== "vehicles").map((x) => x.amount))[1];
+    expect(total(run())).toBeGreaterThan(total(upgraded));
+    expect(total(upgraded)).toBeGreaterThan(total(renewed));
+    expect(total(renewed)).toBeGreaterThan(total(kept));
+  });
+
   it("buys the land along a marked track and under its stations above ground (#333)", () => {
     const view = railView();
     view.tracks[0]!.centre = [
