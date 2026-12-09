@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "la ejecución de demanda no ha terminado; la matriz de coches sale de sus viajes",
   "api.simulation.line_design_no_options": "este diseño de líneas no tiene opciones que guardar",
   "api.simulation.no_such_demand_run": "no existe esa ejecución de demanda en este proyecto",
-  "api.simulation.no_such_line_design": "no existe ese diseño de líneas en este proyecto"
+  "api.simulation.no_such_line_design": "no existe ese diseño de líneas en este proyecto",
+  "api.tokens.unknown": "este token de API es desconocido, ha caducado o se ha revocado",
+  "api.tokens.lacks_permission": "este token de API no tiene el permiso necesario",
+  "api.tokens.read_only": "este token de API solo puede leer proyectos",
+  "api.tokens.no_manage": "este token de API no puede gestionar proyectos (miembros, compartir, archivar o eliminar)",
+  "api.tokens.tick_permission": "marca al menos un permiso",
+  "api.tokens.choose_projects": "elige todos los proyectos o al menos uno",
+  "api.tokens.only_member_projects": "un token solo puede llegar a proyectos de los que eres miembro",
+  "api.tokens.not_found": "no existe ese token de API"
 }

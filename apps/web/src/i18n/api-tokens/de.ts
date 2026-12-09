@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (de). */
+export const apiTokensDe = {
+  "apiTokens.tab": "API-Tokens",
+  "apiTokens.intro":
+    "Mit API-Tokens rufen Skripte die API dieser Instanz auf. Ein Token handelt mit Ihren Rechten, beschränkt auf die angehakten Berechtigungen und Projekte, und funktioniert nicht mehr, wenn es abläuft, widerrufen wird oder Sie nicht mehr Owner oder Admin sind.",
+  "apiTokens.reference": "API-Referenz",
+  "apiTokens.new": "Neues API-Token",
+  "apiTokens.permissions": "Berechtigungen",
+  "apiTokens.perm.projects:read": "Projekte lesen",
+  "apiTokens.perm.projects:write": "Projekte bearbeiten",
+  "apiTokens.perm.projects:manage": "Projekte verwalten (anlegen, Mitglieder, Freigabe, löschen)",
+  "apiTokens.perm.agents:assign": "KI-Agenten verwalten und zuweisen",
+  "apiTokens.perm.users:manage": "Benutzer verwalten",
+  "apiTokens.perm.plugins:manage": "Plugins und Kartenebenen verwalten",
+  "apiTokens.perm.audit:read": "Audit-Log lesen",
+  "apiTokens.projects": "Projekte",
+  "apiTokens.allProjects": "Alle Projekte, in denen ich Mitglied bin",
+  "apiTokens.chosenProjects": "Nur diese Projekte",
+  "apiTokens.allShort": "Alle",
+  "apiTokens.expiresIn": "Läuft ab nach (Tagen)",
+  "apiTokens.create": "Token erstellen",
+  "apiTokens.none": "Noch keine API-Tokens.",
+  "apiTokens.col.madeBy": "Erstellt von",
+  "apiTokens.col.expires": "Läuft ab",
+  "apiTokens.col.lastUsed": "Zuletzt verwendet",
+  "apiTokens.col.state": "Status",
+  "apiTokens.never": "Nie",
+  "apiTokens.state.live": "Aktiv",
+  "apiTokens.state.expired": "Abgelaufen",
+  "apiTokens.state.revoked": "Widerrufen",
+  "apiTokens.state.maker_lost": "Ersteller ist kein Admin mehr",
+  "apiTokens.revoke": "Widerrufen",
+  "apiTokens.confirmRevoke": "{name} widerrufen? Skripte, die es nutzen, funktionieren sofort nicht mehr.",
+} satisfies ApiTokensMessages;

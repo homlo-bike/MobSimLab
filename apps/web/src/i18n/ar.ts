@@ -4,6 +4,7 @@ import { calendarAr } from "./calendar/ar";
 import { editorsAr } from "./editors/ar";
 import { cargoBikeAr } from "./cargo-bike/ar";
 import { commentsAr } from "./comments/ar";
+import { apiTokensAr } from "./api-tokens/ar";
 import { liveAr } from "./live/ar";
 import { agentExtrasAr } from "./agent-extras/ar";
 import { depotsAr } from "./depots/ar";
@@ -620,6 +621,7 @@ export const ar: Messages = {
   ...fleetAr,
   ...timetablesAr,
   ...commentsAr,
+  ...apiTokensAr,
   ...liveAr,
   ...agentExtrasAr,
   ...mslabAr,
