@@ -6,6 +6,7 @@ import { cargoBikeJa } from "./cargo-bike/ja";
 import { commentsJa } from "./comments/ja";
 import { liveJa } from "./live/ja";
 import { agentExtrasJa } from "./agent-extras/ja";
+import { agentSessionsJa } from "./agent-sessions/ja";
 import { depotsJa } from "./depots/ja";
 import { lineDesignJa } from "./line-design/ja";
 import { geodataJa } from "./geodata/ja";
@@ -610,6 +611,7 @@ export const ja: Messages = {
   ...commentsJa,
   ...liveJa,
   ...agentExtrasJa,
+  ...agentSessionsJa,
   ...mslabJa,
   ...areaJa,
   ...workspaceUiJa,

@@ -32,10 +32,11 @@ import {
 import { ScenarioError, type ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
+import { OTHER_PROJECT } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.40.0";
+export const TOOLS_VERSION = "0.41.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -65,6 +66,20 @@ export interface ToolDeps {
   instanceUrl?: string;
   requestId?: string;
 }
+
+/** The tools of an account session (an agent connection without a project): list, create, copy and open projects. */
+export const ACCOUNT_TOOLS: ReadonlySet<string> = new Set([
+  "list_projects",
+  "create_project",
+  "duplicate_project",
+  "import_project_file",
+]);
+/** Tools that make a new project, which a session bound to one project may not use. */
+export const MAKES_PROJECTS: ReadonlySet<string> = new Set([
+  "create_project",
+  "duplicate_project",
+  "import_project_file",
+]);
 
 /** A tool refused for missing scope or a bad request; shown to the agent as a tool error. */
 class ToolRefusal extends Error {}
@@ -160,7 +175,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "work along with them; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
-        "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +
+        "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. Each session " +
+        "works in the one project its person chose when connecting it (list_projects shows it) and reaches no " +
+        "other; to work in another project, ask your person to connect a session there. An account session " +
+        "(no project) can only list, create, copy and open project files. " +
         `Tool set ${TOOLS_VERSION}.`,
     },
   );
@@ -191,6 +209,32 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       const s = typeof handler === "function" ? scopeOf.get(handler) : undefined;
       if (s && !has(s)) tool.disable();
       return tool;
+    };
+  }
+  // One project per agent session (migration 0035). A session bound to a project gets every tool, each held to that
+  // project (and the shared services refuse every other, agent-call.ts); it cannot make new projects. An account
+  // session gets only the tools that list, create, copy and open projects, and reads no project's data. A server
+  // built without a session kind (tests) is not limited here.
+  if (p.projectId !== undefined) {
+    const bound = p.projectId;
+    const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+    (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
+      ...a: unknown[]
+    ) => {
+      const name = a[0] as string;
+      if (bound === null ? !ACCOUNT_TOOLS.has(name) : MAKES_PROJECTS.has(name)) return undefined;
+      const handler = a[a.length - 1];
+      if (bound === null || typeof handler !== "function") return inner(...a);
+      const guarded = (args: unknown, extra: unknown) => {
+        const other = Object.entries((args ?? {}) as Record<string, unknown>).find(
+          ([k, v]) => (k === "project_id" || k.endsWith("_project_id")) && v !== undefined && v !== bound,
+        );
+        if (other) return { content: [{ type: "text" as const, text: OTHER_PROJECT }], isError: true };
+        return (handler as (a: unknown, e: unknown) => unknown)(args, extra);
+      };
+      const s = scopeOf.get(handler);
+      if (s) scopeOf.set(guarded, s);
+      return inner(...a.slice(0, -1), guarded);
     };
   }
   const actor = (tool: string) => ({

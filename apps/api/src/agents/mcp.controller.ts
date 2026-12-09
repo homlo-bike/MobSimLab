@@ -190,6 +190,7 @@ export class McpController {
           userId: principal.userId,
           defaultAccess: principal.defaultAccess ?? "write",
           projects: new Map(Object.entries(principal.projectAccess ?? {})),
+          ...(principal.projectId !== undefined ? { project: principal.projectId } : {}),
           signal: ended.signal,
         },
         async () => {

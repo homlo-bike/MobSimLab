@@ -1,3 +1,5 @@
+import { ACCOUNT_SESSION, agentProject, OTHER_PROJECT } from "./agent-call";
+import { sql } from "kysely";
 import { createHash } from "node:crypto";
 import { Inject, Injectable } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
@@ -95,9 +97,14 @@ export class ScenariosService {
     return this.network.route(row.doc);
   }
 
-  /** Purpose: the user's scenarios, newest change first. */
+  /**
+   * Purpose: the user's scenarios, newest change first. An agent session sees only the scenarios linked to its
+   * project, and an account session none (migration 0035).
+   */
   async list(userId: string) {
-    return this.db
+    const bound = agentProject();
+    if (bound === null) return [];
+    let q = this.db
       .selectFrom("agent.scenario")
       .select([
         "id",
@@ -112,8 +119,9 @@ export class ScenariosService {
       ])
       .where("owner_id", "=", userId)
       .orderBy("updated_at", "desc")
-      .limit(MAX_SCENARIOS)
-      .execute();
+      .limit(MAX_SCENARIOS);
+    if (bound !== undefined) q = q.where(sql<string>`doc->>'project_id'`, "=", bound);
+    return q.execute();
   }
 
   /** Purpose: one of the user's scenarios. Throws ScenarioError 404. */
@@ -126,6 +134,11 @@ export class ScenariosService {
       .where("owner_id", "=", userId)
       .executeTakeFirst();
     if (!r) throw new ScenarioError(`no scenario ${id}`, 404);
+    // An agent session reaches only the scenarios of its own project (an account session none), as if the others
+    // did not exist.
+    const bound = agentProject();
+    if (bound !== undefined && (r.doc as ScenarioDoc).project_id !== bound)
+      throw new ScenarioError(`no scenario ${id}`, 404);
     return { ...r, doc: r.doc as ScenarioDoc };
   }
 
@@ -144,6 +157,13 @@ export class ScenariosService {
       .executeTakeFirstOrThrow();
     if (Number(count.n) >= MAX_SCENARIOS)
       throw new ScenarioError(`at most ${MAX_SCENARIOS} scenarios; delete some first`, 409);
+    // An agent session's scenarios belong to its project.
+    const bound = agentProject();
+    if (bound === null) throw new ScenarioError(ACCOUNT_SESSION, 403);
+    if (bound !== undefined) {
+      if (projectId !== undefined && projectId !== bound) throw new ScenarioError(OTHER_PROJECT, 403);
+      projectId = bound;
+    }
     const base = parentId ? (await this.get(a.userId, parentId)).doc : EMPTY_DOC;
     const doc = projectId ? { ...base, project_id: projectId } : base;
     // The user must be able to read the project the scenario is linked to.
@@ -191,6 +211,9 @@ export class ScenariosService {
         409,
       );
     const next = applyChanges(cur.doc, changes);
+    // An agent session's scenario stays in its project.
+    const bound = agentProject();
+    if (bound !== undefined && next.project_id !== bound) throw new ScenarioError(OTHER_PROJECT, 403);
     // Rail and tram running times use the linked project's values.
     await this.useProject(a, next);
     const doc = await this.network.route(next);

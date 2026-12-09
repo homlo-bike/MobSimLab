@@ -154,6 +154,8 @@ export interface DB {
     expires_at: Date | null;
     revoked_at: Date | null;
     default_access: Generated<"write" | "read" | "none">;
+    /** The one project this agent session works in, or null for an account session (migration 0035). */
+    project_id: string | null;
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
   };

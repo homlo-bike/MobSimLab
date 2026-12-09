@@ -129,9 +129,16 @@ export class OAuthController {
       .object({
         approve: z.boolean(),
         scopes: z.array(z.enum(SCOPE_IDS as [string, ...string[]])).optional(),
+        // The project the session works in, or null for an account session; needed to approve.
+        projectId: z.uuid().nullable().optional(),
       })
+      .refine((x) => !x.approve || x.projectId !== undefined)
       .safeParse(body);
-    if (!b.success) throw new HttpException("approve (boolean) is required", 400);
+    if (!b.success)
+      throw new HttpException(
+        "approve (boolean) is required, and projectId (a project or null) to approve",
+        400,
+      );
     const s = req.session!;
     return this.oauthCall(async () => ({
       redirect: await this.oauth.decide(
@@ -145,6 +152,7 @@ export class OAuthController {
         },
         b.data.approve,
         b.data.scopes,
+        b.data.projectId ?? null,
       ),
     }));
   }

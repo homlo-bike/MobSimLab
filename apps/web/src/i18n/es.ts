@@ -6,6 +6,7 @@ import { cargoBikeEs } from "./cargo-bike/es";
 import { commentsEs } from "./comments/es";
 import { liveEs } from "./live/es";
 import { agentExtrasEs } from "./agent-extras/es";
+import { agentSessionsEs } from "./agent-sessions/es";
 import { depotsEs } from "./depots/es";
 import { lineDesignEs } from "./line-design/es";
 import { geodataEs } from "./geodata/es";
@@ -621,6 +622,7 @@ export const es: Messages = {
   ...commentsEs,
   ...liveEs,
   ...agentExtrasEs,
+  ...agentSessionsEs,
   ...mslabEs,
   ...areaEs,
   ...workspaceUiEs,

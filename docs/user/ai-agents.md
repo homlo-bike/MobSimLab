@@ -16,14 +16,22 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
    - **scenario:write**: create agent scenarios and change them. Never the base network, sharing, users or settings.
    - **simulation:run**: read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps and road runs in projects where you are an Owner or Editor.
    - **project:write**: change what your projects have saved (lines, railway, depots, fleet, zones, fares, preferences and the other parts) in projects where you are an Owner or Editor. Never members, sharing or deleting a project.
-     Untick what you do not want and click **Allow**.
+     Untick what you do not want, choose the **Project** the agent works in, and click **Allow**.
 4. Ask Claude, for example: _"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."_
 
 The instance must be reachable from the AI app over HTTPS. For an instance on a private network, use a client that runs inside that network (for example Claude Code on your computer) or a personal access token from a script.
 
+### One project per session
+
+Each agent session works in one project, as a chat in a project does on claude.ai. When you connect an agent (or create a token), you choose the project it works in. The agent then reaches that project only: tools refuse any other project, `list_projects` shows just this one, the comment bell has only its comments, and it sees only the agent scenarios of this project. Nothing the agent reads in one project, such as a comment someone wrote, can make it change another. To work in another project, connect a new session there: Claude lets you add the connector again, and each connection shows its project under **Connected agents**.
+
+Instead of a project you can choose **No project: account session**. An account session reads no project. It can only list your projects, create a project, copy one and open a `.mslab` file (`list_projects`, `create_project`, `duplicate_project`, `import_project_file`). To work in the new project, connect a session to it.
+
+Agents connected before sessions had a project are account sessions now. Connect them again and choose a project to let them work in it.
+
 ## Personal access tokens (scripts, CI)
 
-Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes, the project its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
 ## What agents can do
 
@@ -228,7 +236,7 @@ A line is measured again when the drawing changes.
 
 In **Connected agents**, **Settings** next to a connection sets what that agent may do. It takes effect on the agent's next call, and every change is in the audit trail.
 
-- **Projects:** each project can be **Use and change**, **Read only** or **Hidden** for the agent, and **Other projects** sets the rest. Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
+- **Projects:** a session that works in one project has one setting, what it may do there: **Use and change**, **Read only** or **Hidden** (the session can then do nothing until you change it back). For an account session, each project can be **Use and change**, **Read only** or **Hidden**, and **Other projects** sets the rest; this decides which projects it lists and may copy. Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
 - **Daily limits:** the most runs the agent may start on the background worker in 24 hours, and the most worker minutes its runs of the last 24 hours may use. Leave a field empty for no limit. The window shows what the agent used in the last 24 hours. A run already going is not stopped when the limit is reached; the next one is refused with the reason. The limit of 2 runs at once applies either way.
 
 ### Waiting for runs

@@ -33,6 +33,8 @@ describe("agent consent page", () => {
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
         calls.push({ url, init });
+        if (url === "/api/projects")
+          return new Response(JSON.stringify({ projects: [{ id: "p1", name: "Tram study" }] }));
         if (!init?.method)
           return new Response(
             JSON.stringify({
@@ -51,10 +53,20 @@ describe("agent consent page", () => {
     render(<ConsentPage me={me} />);
     await screen.findByText("Claude");
     fireEvent.click(screen.getByRole("checkbox", { name: "Write" }));
-    fireEvent.click(screen.getByRole("button", { name: "Allow" }));
-    await waitFor(() => expect(calls).toHaveLength(2));
-    expect(calls[1]?.url).toBe("/api/agents/consent/msl_cr_abc");
-    expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({ approve: true, scopes: ["project:read"] });
+    // The session's project is chosen on purpose: no project, no Allow.
+    const allow = screen.getByRole("button", { name: "Allow" }) as HTMLButtonElement;
+    expect(allow.disabled).toBe(true);
+    await screen.findByRole("option", { name: "Tram study" });
+    fireEvent.change(screen.getByTestId("session-project"), { target: { value: "p1" } });
+    fireEvent.click(allow);
+    const posted = () => calls.find((c) => c.init?.method === "POST");
+    await waitFor(() => expect(posted()).toBeDefined());
+    expect(posted()?.url).toBe("/api/agents/consent/msl_cr_abc");
+    expect(JSON.parse(String(posted()?.init?.body))).toEqual({
+      approve: true,
+      scopes: ["project:read"],
+      projectId: "p1",
+    });
   });
 });
 
@@ -123,6 +135,7 @@ describe("AI agents panel (#341)", () => {
     lastUsedAt: null,
     expiresAt: null,
     recentActions: [],
+    project: null,
   };
   const serve = () => {
     const calls: { url: string; method: string }[] = [];
@@ -138,6 +151,7 @@ describe("AI agents panel (#341)", () => {
           return json({});
         }
         if (method === "POST") return json({ token: "msl_pat_secret" });
+        if (url === "/api/projects") return json({ projects: [{ id: "p1", name: "Tram study" }] });
         if (url.endsWith("/info"))
           return json({ mcpUrl: "https://x/mcp", scopes: [{ id: "scenario:read", label: "Read" }] });
         if (url.endsWith("/connections")) return json({ connections });
@@ -211,6 +225,9 @@ describe("AI agents panel (#341)", () => {
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
     await panel();
     fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
+    expect(screen.getByText("Account session: lists, creates, copies and opens projects only")).toBeTruthy();
+    await screen.findByRole("option", { name: "Tram study" });
+    fireEvent.change(screen.getByTestId("session-project"), { target: { value: "account" } });
     fireEvent.click(screen.getByRole("button", { name: "Create" }));
     await screen.findByText("msl_pat_secret");
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));

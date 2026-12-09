@@ -19,6 +19,11 @@ export interface AgentCall {
   defaultAccess: ProjectAccess;
   /** Projects with their own setting, by project id. */
   projects: Map<string, ProjectAccess>;
+  /**
+   * The one project this agent session works in, or null for an account session, which may only list, create, copy
+   * and open project files (migration 0035). A bound session's other projects are `none`.
+   */
+  project?: string | null;
   /** Aborted when the agent's request ends (it hung up), so a tool that waits can stop waiting. */
   signal?: AbortSignal;
 }
@@ -41,6 +46,21 @@ export function agentAccess(projectId: string): ProjectAccess | null {
   if (!c) return null;
   return c.projects.get(projectId) ?? c.defaultAccess;
 }
+
+/**
+ * Purpose: the project the current agent session is bound to: a project id, null for an account session, or
+ * undefined when no agent is calling (a person in the web app) or the call sets no session kind (some tests).
+ */
+export function agentProject(): string | null | undefined {
+  return store.getStore()?.project;
+}
+
+/** Why an agent session is refused another project or a scenario of another project. */
+export const OTHER_PROJECT =
+  "this agent session works in one project only; to work in another project, connect a new session to that project";
+/** Why an account session is refused project data. */
+export const ACCOUNT_SESSION =
+  "this is an account session: it may only list, create, copy and open project files; to work in a project, connect a session to that project";
 
 /** Why an agent connection is refused a project, said so the agent can tell its person what to change. */
 export const NO_ACCESS =

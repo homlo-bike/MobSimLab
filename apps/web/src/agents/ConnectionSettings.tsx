@@ -7,6 +7,8 @@ type Access = "write" | "read" | "none";
 
 /** What the person set for one agent connection, as the API gives it (ADR-0035, agent extras). */
 interface Settings {
+  /** The project the session works in (its access is `defaultAccess`), or null for an account session. */
+  project: { id: string; name: string } | null;
   defaultAccess: Access;
   projects: { projectId: string; name: string; access: Access }[];
   runsPerDay: number | null;
@@ -115,7 +117,14 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
       <section aria-label={t("agentx.projects")} className="space-y-2">
         <h4 className="caps">{t("agentx.projects")}</h4>
         <p className="text-slate-600">{t("agentx.accessHelp")}</p>
-        <ul className="space-y-1">
+        {/* A session bound to one project has one setting: what it may do there. */}
+        {s.project && (
+          <div className="flex flex-wrap items-center gap-2" data-testid="bound-project">
+            <span className="min-w-0 flex-1 truncate">{s.project.name}</span>
+            {accessSelect(s.defaultAccess, (a) => change({ defaultAccess: a }), s.project.name)}
+          </div>
+        )}
+        <ul className={s.project ? "hidden" : "space-y-1"}>
           {s.projects.map((p) => (
             <li key={p.projectId} className="flex flex-wrap items-center gap-2">
               <span className="min-w-0 flex-1 truncate">{p.name}</span>
@@ -141,7 +150,7 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
             {accessSelect(s.defaultAccess, (a) => change({ defaultAccess: a }), t("agentx.default"))}
           </li>
         </ul>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className={s.project ? "hidden" : "flex flex-wrap items-center gap-2"}>
           <select
             className={`${select} min-w-0 flex-1`}
             aria-label={t("agentx.addProject")}

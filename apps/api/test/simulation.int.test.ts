@@ -348,11 +348,13 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
 
   // ---- AI agents (ADR-0035 §7) ---------------------------------------------------------------------
   let rpcId = 1;
+  /** A personal access token of `sub` for a session in the test project. */
   async function agentToken(sub: string): Promise<string> {
     const r = await as(sub).post("/api/agents/tokens", {
       name: `${sub} runs`,
       scopes: ["simulation:run"],
       expiresInDays: 1,
+      projectId: project,
     });
     expect(r.status).toBe(201);
     return r.body.token as string;
@@ -420,8 +422,14 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     });
     expect(refused.error).toBe(true);
     expect(refused.text).toContain("role");
-    const outsider = await agentToken("dave");
-    expect((await tool(outsider, "list_runs", { project_id: project })).text).toContain("not found");
+    // Someone outside the project cannot even make a session for it.
+    const outsider = await as("dave").post("/api/agents/tokens", {
+      name: "dave runs",
+      scopes: ["simulation:run"],
+      expiresInDays: 1,
+      projectId: project,
+    });
+    expect(outsider.status).toBe(400);
 
     await stopWorker();
     const token = await agentToken("alice");

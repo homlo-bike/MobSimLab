@@ -6,6 +6,7 @@ import { cargoBikePl } from "./cargo-bike/pl";
 import { commentsPl } from "./comments/pl";
 import { livePl } from "./live/pl";
 import { agentExtrasPl } from "./agent-extras/pl";
+import { agentSessionsPl } from "./agent-sessions/pl";
 import { depotsPl } from "./depots/pl";
 import { lineDesignPl } from "./line-design/pl";
 import { geodataPl } from "./geodata/pl";
@@ -618,6 +619,7 @@ export const pl: Messages = {
   ...commentsPl,
   ...livePl,
   ...agentExtrasPl,
+  ...agentSessionsPl,
   ...mslabPl,
   ...areaPl,
   ...workspaceUiPl,

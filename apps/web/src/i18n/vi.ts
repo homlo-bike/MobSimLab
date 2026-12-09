@@ -6,6 +6,7 @@ import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
 import { liveVi } from "./live/vi";
 import { agentExtrasVi } from "./agent-extras/vi";
+import { agentSessionsVi } from "./agent-sessions/vi";
 import { depotsVi } from "./depots/vi";
 import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
@@ -612,6 +613,7 @@ export const vi: Messages = {
   ...commentsVi,
   ...liveVi,
   ...agentExtrasVi,
+  ...agentSessionsVi,
   ...mslabVi,
   ...areaVi,
   ...workspaceUiVi,

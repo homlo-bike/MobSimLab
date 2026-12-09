@@ -47,6 +47,11 @@ export interface AgentPrincipal {
   defaultAccess?: ProjectAccess;
   /** Projects with their own access setting, by project id. */
   projectAccess?: Record<string, ProjectAccess>;
+  /**
+   * The one project this agent session works in, or null for an account session (migration 0035). Always set for a
+   * token; left out only by tests that build a server without a session kind.
+   */
+  projectId?: string | null;
 }
 
 /** What the person set for one agent connection (ADR-0035, agent extras). */
@@ -304,8 +309,9 @@ export class OAuthService {
   /**
    * Purpose: the user's answer on the consent screen. Approval creates (or updates) the connection and an
    * authorization code; both answers end the request.
-   * Inputs: request id, the user, approve or not, the scopes the user kept (a subset of those asked).
-   * Output: the URL to send the browser back to the client. Side effects: audit record on approval.
+   * Inputs: request id, the user, approve or not, the scopes the user kept (a subset of those asked), and the
+   * project the session works in (null: an account session, which may only list, create, copy and open project
+   * files). Output: the URL to send the browser back to the client. Side effects: audit record on approval.
    */
   async decide(
     id: string,
@@ -318,6 +324,7 @@ export class OAuthService {
     },
     approve: boolean,
     keep?: string[],
+    projectId: string | null = null,
   ): Promise<string> {
     const r = await this.db
       .deleteFrom("agent.consent_request")
@@ -342,6 +349,7 @@ export class OAuthService {
       throw new OAuthError("access_denied", "Only Editors and above can connect AI agents.", 403);
     const scopes = (keep ?? r.scopes).filter((s): s is Scope => r.scopes.includes(s));
     if (scopes.length === 0) throw new OAuthError("invalid_scope", "Keep at least one permission.");
+    await this.mustBeMember(user.userId, projectId);
     const client = await this.db
       .selectFrom("agent.client")
       .select(["id", "name"])
@@ -354,6 +362,7 @@ export class OAuthService {
         .select("id")
         .where("user_id", "=", user.userId)
         .where("client_id", "=", client.id)
+        .where("project_id", projectId ? "=" : "is", projectId)
         .where("revoked_at", "is", null)
         .executeTakeFirst();
       const connectionId = existing
@@ -374,6 +383,7 @@ export class OAuthService {
                 kind: "oauth",
                 name: client.name,
                 scopes,
+                project_id: projectId,
               })
               .returning("id")
               .executeTakeFirstOrThrow()
@@ -399,7 +409,7 @@ export class OAuthService {
           actorId: user.userId,
           actorIpHash: user.ipHash,
           requestId: user.requestId,
-          after: { client: client.name, client_id: client.id, scopes },
+          after: { client: client.name, client_id: client.id, scopes, project: projectId },
         },
         tx,
       );
@@ -610,13 +620,23 @@ export class OAuthService {
     name: string,
     scopes: Scope[],
     expiresInDays: number,
+    projectId: string | null = null,
   ): Promise<{ id: string; token: string; expiresAt: string }> {
+    await this.mustBeMember(user.userId, projectId);
     const token = newToken("pat");
     const expires = new Date(Date.now() + expiresInDays * 86_400_000);
     const id = await this.db.transaction().execute(async (tx) => {
       const c = await tx
         .insertInto("agent.connection")
-        .values({ user_id: user.userId, client_id: null, kind: "pat", name, scopes, expires_at: expires })
+        .values({
+          user_id: user.userId,
+          client_id: null,
+          kind: "pat",
+          name,
+          scopes,
+          expires_at: expires,
+          project_id: projectId,
+        })
         .returning("id")
         .executeTakeFirstOrThrow();
       await tx
@@ -640,13 +660,32 @@ export class OAuthService {
           actorId: user.userId,
           actorIpHash: user.ipHash,
           requestId: user.requestId,
-          after: { name, scopes, expires_at: expires.toISOString() },
+          after: { name, scopes, expires_at: expires.toISOString(), project: projectId },
         },
         tx,
       );
       return c.id;
     });
     return { id, token, expiresAt: expires.toISOString() };
+  }
+
+  /**
+   * Purpose: refuse a session bound to a project the person is not a member of (a public project they may only
+   * look at included), or one that is deleted. Nothing to check for an account session (null).
+   */
+  private async mustBeMember(userId: string, projectId: string | null): Promise<void> {
+    if (projectId === null) return;
+    const m = /^[0-9a-f-]{36}$/i.test(projectId)
+      ? await this.db
+          .selectFrom("project.member as m")
+          .innerJoin("project.project as p", "p.id", "m.project_id")
+          .select("m.project_id")
+          .where("m.user_id", "=", userId)
+          .where("m.project_id", "=", projectId)
+          .where("p.deleted_at", "is", null)
+          .executeTakeFirst()
+      : undefined;
+    if (!m) throw new OAuthError("invalid_request", "Choose a project you are a member of.", 400);
   }
 
   /**
@@ -670,6 +709,7 @@ export class OAuthService {
         "c.last_used_at",
         "c.expires_at as c_exp",
         "c.default_access",
+        "c.project_id",
       ])
       .select(["t.expires_at", "u.instance_role", "u.status", "k.name as client_name"])
       .where("t.token_hash", "=", tokenHash(token))
@@ -696,6 +736,11 @@ export class OAuthService {
       .select(["project_id", "access"])
       .where("connection_id", "=", row.id)
       .execute();
+    const own = Object.fromEntries(projects.map((r) => [r.project_id, r.access])) as Record<
+      string,
+      ProjectAccess
+    >;
+    const bound = row.project_id;
     return {
       userId: row.user_id,
       role: row.instance_role,
@@ -703,8 +748,10 @@ export class OAuthService {
       clientName: row.client_name ?? row.name,
       clientId: row.client_id,
       scopes: row.scopes.filter((s): s is Scope => SCOPE_IDS.includes(s as Scope)),
-      defaultAccess: row.default_access,
-      projectAccess: Object.fromEntries(projects.map((r) => [r.project_id, r.access])),
+      // A session bound to a project reaches that project only, with the access its person set (default_access).
+      defaultAccess: bound ? "none" : row.default_access,
+      projectAccess: bound ? { [bound]: row.default_access } : own,
+      projectId: bound,
     };
   }
 
@@ -715,7 +762,7 @@ export class OAuthService {
   async connectionSettings(userId: string, connectionId: string) {
     const c = await this.db
       .selectFrom("agent.connection")
-      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day"])
+      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "project_id"])
       .where("id", "=", connectionId)
       .where("user_id", "=", userId)
       .where("revoked_at", "is", null)
@@ -729,7 +776,19 @@ export class OAuthService {
       .where("p.deleted_at", "is", null)
       .orderBy("p.name")
       .execute();
+    const bound = c.project_id
+      ? await this.db
+          .selectFrom("project.project")
+          .select(["id", "name"])
+          .where("id", "=", c.project_id)
+          .executeTakeFirst()
+      : undefined;
     return {
+      /**
+       * The project the session works in (its access is `defaultAccess`), or null for an account session, which
+       * only lists, creates, copies and opens project files.
+       */
+      project: bound ? { id: bound.id, name: bound.name } : null,
       defaultAccess: c.default_access,
       projects: projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
       runsPerDay: c.runs_per_day,
@@ -762,23 +821,25 @@ export class OAuthService {
         .where("id", "=", connectionId)
         .execute();
       await tx.deleteFrom("agent.connection_project").where("connection_id", "=", connectionId).execute();
-      // Only projects the person is a member of can have their own setting.
-      const mine = next.projects.length
-        ? new Set(
-            (
-              await tx
-                .selectFrom("project.member")
-                .select("project_id")
-                .where("user_id", "=", meta.userId)
-                .where(
-                  "project_id",
-                  "in",
-                  next.projects.map((x) => x.projectId),
-                )
-                .execute()
-            ).map((r) => r.project_id),
-          )
-        : new Set<string>();
+      // Only projects the person is a member of can have their own setting; a session bound to one project has
+      // none (its access is the default).
+      const mine =
+        next.projects.length && !before.project
+          ? new Set(
+              (
+                await tx
+                  .selectFrom("project.member")
+                  .select("project_id")
+                  .where("user_id", "=", meta.userId)
+                  .where(
+                    "project_id",
+                    "in",
+                    next.projects.map((x) => x.projectId),
+                  )
+                  .execute()
+              ).map((r) => r.project_id),
+            )
+          : new Set<string>();
       const rows = next.projects
         .filter((x) => mine.has(x.projectId))
         .map((x) => ({ connection_id: connectionId, project_id: x.projectId, access: x.access }));
@@ -809,6 +870,8 @@ export class OAuthService {
     const rows = await this.db
       .selectFrom("agent.connection as c")
       .leftJoin("agent.client as k", "k.id", "c.client_id")
+      .leftJoin("project.project as p", "p.id", "c.project_id")
+      .select(["c.project_id", "p.name as project_name"])
       .select([
         "c.id",
         "c.kind",
@@ -836,6 +899,8 @@ export class OAuthService {
       id: r.id,
       kind: r.kind,
       name: r.name,
+      /** The project the session works in, or null for an account session. */
+      project: r.project_id ? { id: r.project_id, name: r.project_name } : null,
       clientUri: r.client_uri,
       scopes: r.scopes,
       createdAt: r.created_at,
