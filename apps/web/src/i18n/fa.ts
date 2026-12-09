@@ -5,6 +5,7 @@ import { editorsFa } from "./editors/fa";
 import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
 import { liveFa } from "./live/fa";
+import { agentExtrasFa } from "./agent-extras/fa";
 import { depotsFa } from "./depots/fa";
 import { lineDesignFa } from "./line-design/fa";
 import { geodataFa } from "./geodata/fa";
@@ -610,6 +611,7 @@ export const fa: Messages = {
   ...timetablesFa,
   ...commentsFa,
   ...liveFa,
+  ...agentExtrasFa,
   ...mslabFa,
   ...areaFa,
   ...workspaceUiFa,

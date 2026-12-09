@@ -8,6 +8,7 @@ import {
   Optional,
 } from "@nestjs/common";
 import { sql } from "kysely";
+import { agentAccess, grantMadeProject, NO_ACCESS, READ_ONLY } from "../agents/agent-call";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { LiveHub } from "../collab/live.hub";
 import {
@@ -178,7 +179,8 @@ export class ProjectsService {
       .execute();
     return rows.flatMap((r) => {
       const role = effectiveRole(actor.role, r.my_role);
-      return role ? [this.summary(r, role, false)] : [];
+      // An agent connection does not see the projects its person hid from it (ADR-0035, agent extras).
+      return role && agentAccess(r.id) !== "none" ? [this.summary(r, role, false)] : [];
     });
   }
 
@@ -205,7 +207,7 @@ export class ProjectsService {
       .orderBy("p.updated_at", "desc")
       .limit(500)
       .execute();
-    return rows.map((r) => this.summary(r, role, true));
+    return rows.filter((r) => agentAccess(r.id) !== "none").map((r) => this.summary(r, role, true));
   }
 
   /** Purpose: one project the caller may read (as a member, or any signed-in person when public). 404 otherwise. */
@@ -249,6 +251,7 @@ export class ProjectsService {
         { name: input.name, modes: input.modes ?? [] },
         tx,
       );
+      await grantMadeProject(tx, p.id);
       return p.id;
     });
     return this.get(actor, id);
@@ -330,6 +333,7 @@ export class ProjectsService {
         FROM project.plugin WHERE project_id = ${id}::uuid`.execute(tx);
       await this.log(actor, id, "project.duplicated", null, { copyId: p.id }, tx);
       await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
+      await grantMadeProject(tx, p.id);
       return p.id;
     });
     return this.get(actor, newId);
@@ -910,6 +914,10 @@ export class ProjectsService {
         : null;
     if (!allows(role, "read") || !role) throw new NotFoundException("project not found");
     if (!allows(role, action)) throw new ForbiddenException("your role on this project does not allow this");
+    // An agent connection is also held to what its person allowed it in this project (ADR-0035, agent extras).
+    const agent = agentAccess(id);
+    if (agent === "none") throw new ForbiddenException(NO_ACCESS);
+    if (agent === "read" && action !== "read") throw new ForbiddenException(READ_ONLY);
     return { row, role, viaPublic };
   }
 

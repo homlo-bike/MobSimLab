@@ -215,6 +215,17 @@ A line is measured again when the drawing changes.
 - Admins can switch off **Let AI apps register themselves**; then no new app can register, and apps already registered or connected keep working until disconnected.
 - Admins see the **Registered AI apps** with how many agents each has connected, and can **Remove** an app none is connected through; it must register again to connect.
 
+## What each connection may do
+
+In **Connected agents**, **Settings** next to a connection sets what that agent may do. It takes effect on the agent's next call, and every change is in the audit trail.
+
+- **Projects:** each project can be **Use and change**, **Read only** or **Hidden** for the agent, and **Other projects** sets the rest. Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
+- **Daily limits:** the most runs the agent may start on the background worker in 24 hours, and the most worker minutes its runs of the last 24 hours may use. Leave a field empty for no limit. The window shows what the agent used in the last 24 hours. A run already going is not stopped when the limit is reached; the next one is refused with the reason. The limit of 2 runs at once applies either way.
+
+### Waiting for runs
+
+`wait_for_run` (simulation:run) waits until one run, or all of up to 20 runs, of a project finish and then answers with each run's status and result summary, as `get_run_status` gives it. It answers after `timeout_s` seconds at the latest (default 50, at most 600) with where each run stands, and the agent calls it again to keep waiting. Many AI apps end a tool call after about a minute, so the default stays under that.
+
 ## How the walk is measured
 
 Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled _street length proxy_); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
@@ -226,7 +237,7 @@ Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways 
 - In `plan_journey`, walks to and between stops are still straight-line distance × 1.3 (as in the [journey planner](journey-planner.md)).
 - `export_gtfs` writes a weekday feed in which each line runs at its headways (one template trip per direction and period, repeated by `frequencies.txt`). It uses the GTFS plugin's exporter. The agent gives the time zone; the agency is the scenario name and this instance unless set. The feed is not run through the MobilityData GTFS Validator.
 - A street analysis loads at most 64 street tiles (about 12 km × 12 km). When the study area, or the box round the stops, is larger, as for a national rail line, `coverage_report`, `find_coverage_gaps`, `walk_catchment` and `suggest_stop_locations` load only the streets within walking reach of the stops. Walks from the stops are measured as with the whole area, and the result says so in `streets_loaded`. Demand further from a stop is then counted only if the agent gives demand points; with the street-length stand-in, shares are of the surroundings of the stops. `accessibility_to_destinations` still needs an area within the limit.
-- Each agent connection may have 2 runs queued or running at once; a third is refused until one finishes or is stopped. People starting runs in the simulator tab are not counted.
+- Each agent connection may have 2 runs queued or running at once; a third is refused until one finishes or is stopped. People starting runs in the simulator tab are not counted. You can also set daily limits per connection (see [What each connection may do](#what-each-connection-may-do)).
 - Agents run the rail capacity run, sweeps of its settings and line designs. Headways are swept per line with `start_run`'s `sweep_headways`, as in the simulator tab. A KPI catalogue for runs, experiments over several scenarios and `compare_results` wait until scenarios can be simulated on the worker.
-- MobSimLab answers agents with one response per call, so progress is read with `get_run_status`, not pushed as MCP progress notifications.
+- MobSimLab answers agents with one response per call, so progress is read with `get_run_status`, not pushed as MCP progress notifications. To be told when a run finishes, an agent waits with `wait_for_run`.
 - At most 200 scenarios per user, 2000 stops and 100 lines per scenario; calls are rate limited per connection.

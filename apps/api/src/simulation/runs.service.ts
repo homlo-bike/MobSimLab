@@ -1,4 +1,5 @@
 import { createGzip } from "node:zlib";
+import { agentUsage } from "../agents/agent-call";
 import {
   BadRequestException,
   ConflictException,
@@ -652,6 +653,31 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   /**
+   * Purpose: where some runs of a project stand, without their results: for an agent waiting on them
+   * (wait_for_run), which asks every few seconds. Output: the runs found, in the order asked; ids of other
+   * projects' runs are left out.
+   */
+  async statuses(
+    actor: ProjectActor,
+    projectId: string,
+    runIds: string[],
+  ): Promise<(RunSummary & { progress: unknown })[]> {
+    await this.projects.authorize(actor, projectId, "read");
+    if (!runIds.length) return [];
+    const rows = await this.query()
+      .select("r.progress")
+      .where("r.project_id", "=", projectId)
+      .where("r.id", "in", runIds)
+      .execute();
+    await this.reconcile(rows);
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    return runIds.flatMap((id) => {
+      const r = byId.get(id);
+      return r ? [{ ...this.summary(r), progress: r.progress ?? null }] : [];
+    });
+  }
+
+  /**
    * Purpose: what a run saved besides its result: its files (name, media type, size), whether it has a replay
    * and its size, and, for a road run, the size of the scenario it ran. 404 when the run is not in the project.
    */
@@ -1110,6 +1136,24 @@ export class RunsService implements OnApplicationBootstrap {
     if (Number(open.n) >= via.maxOpen)
       throw new HttpException(
         `this agent connection already has ${open.n} runs queued or running (the limit is ${via.maxOpen}); wait for one to finish or cancel one`,
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    // The daily limits its person set (ADR-0035, agent extras): runs started, and worker minutes, in the last 24 hours.
+    const c = await tx
+      .selectFrom("agent.connection")
+      .select(["runs_per_day", "compute_minutes_per_day"])
+      .where("id", "=", via.connectionId)
+      .executeTakeFirst();
+    if (!c || (c.runs_per_day === null && c.compute_minutes_per_day === null)) return;
+    const used = await agentUsage(tx, via.connectionId);
+    if (c.runs_per_day !== null && used.runs >= c.runs_per_day)
+      throw new HttpException(
+        `this agent connection started ${used.runs} runs in the last 24 hours, and its daily limit is ${c.runs_per_day}; the person who connected it can change the limit under Connected agents`,
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    if (c.compute_minutes_per_day !== null && used.computeMinutes >= c.compute_minutes_per_day)
+      throw new HttpException(
+        `this agent connection's runs of the last 24 hours used ${used.computeMinutes} worker minutes, and its daily limit is ${c.compute_minutes_per_day}; the person who connected it can change the limit under Connected agents`,
         HttpStatus.TOO_MANY_REQUESTS,
       );
   }

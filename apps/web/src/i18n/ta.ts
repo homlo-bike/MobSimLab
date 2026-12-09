@@ -5,6 +5,7 @@ import { editorsTa } from "./editors/ta";
 import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
 import { liveTa } from "./live/ta";
+import { agentExtrasTa } from "./agent-extras/ta";
 import { depotsTa } from "./depots/ta";
 import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
@@ -623,6 +624,7 @@ export const ta: Messages = {
   ...timetablesTa,
   ...commentsTa,
   ...liveTa,
+  ...agentExtrasTa,
   ...mslabTa,
   ...areaTa,
   ...workspaceUiTa,

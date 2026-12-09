@@ -218,3 +218,70 @@ describe("AI agents panel (#341)", () => {
     await screen.findByText("Copied");
   });
 });
+
+describe("what an agent connection may do (ADR-0035, agent extras)", () => {
+  it("shows the connection's project access and daily limits and saves them", async () => {
+    const puts: unknown[] = [];
+    let settings = {
+      defaultAccess: "write",
+      projects: [{ projectId: "p1", name: "Damascus", access: "read" }],
+      runsPerDay: null as number | null,
+      computeMinutesPerDay: 120 as number | null,
+      used: { runs: 3, computeMinutes: 12.5 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "PUT") {
+          const body = JSON.parse(String(init.body));
+          puts.push(body);
+          settings = { ...settings, ...body, projects: [{ ...settings.projects[0]!, access: "none" }] };
+          return json(settings);
+        }
+        if (url.endsWith("/settings")) return json(settings);
+        if (url === "/api/projects")
+          return json({
+            projects: [
+              { id: "p1", name: "Damascus" },
+              { id: "p2", name: "Beirut" },
+            ],
+          });
+        return json({});
+      }),
+    );
+    const { ConnectionSettings } = await import("../src/agents/ConnectionSettings");
+    render(<ConnectionSettings connectionId="c1" csrfToken="csrf" />);
+    await screen.findByText("Damascus");
+    expect(screen.getByText("In the last 24 hours: 3 runs, 12.5 worker minutes.")).toBeTruthy();
+    expect((screen.getByRole("spinbutton", { name: "Worker minutes a day" }) as HTMLInputElement).value).toBe(
+      "120",
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: "Damascus" }), { target: { value: "none" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Other projects" }), { target: { value: "read" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Runs a day" }), { target: { value: "5" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Worker minutes a day" }), {
+      target: { value: "" },
+    });
+    // Only projects without their own setting can be added.
+    const add = screen.getByRole("combobox", { name: "Choose a project" });
+    expect([...add.querySelectorAll("option")].map((o) => o.textContent)).toEqual([
+      "Choose a project",
+      "Beirut",
+    ]);
+    fireEvent.change(add, { target: { value: "p2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Saved.");
+    expect(puts[0]).toEqual({
+      defaultAccess: "read",
+      projects: [
+        { projectId: "p1", access: "none" },
+        // With other projects read only, an added project starts as use and change.
+        { projectId: "p2", access: "write" },
+      ],
+      runsPerDay: 5,
+      computeMinutesPerDay: null,
+    });
+  });
+});

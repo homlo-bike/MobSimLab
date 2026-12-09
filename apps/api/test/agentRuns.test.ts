@@ -251,6 +251,7 @@ describe("run tools", () => {
         "get_run_status",
         "cancel_run",
         "rerun",
+        "wait_for_run",
       ]),
     );
   });

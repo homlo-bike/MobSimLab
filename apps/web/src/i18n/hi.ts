@@ -5,6 +5,7 @@ import { editorsHi } from "./editors/hi";
 import { cargoBikeHi } from "./cargo-bike/hi";
 import { commentsHi } from "./comments/hi";
 import { liveHi } from "./live/hi";
+import { agentExtrasHi } from "./agent-extras/hi";
 import { depotsHi } from "./depots/hi";
 import { lineDesignHi } from "./line-design/hi";
 import { geodataHi } from "./geodata/hi";
@@ -613,6 +614,7 @@ export const hi: Messages = {
   ...timetablesHi,
   ...commentsHi,
   ...liveHi,
+  ...agentExtrasHi,
   ...mslabHi,
   ...areaHi,
   ...workspaceUiHi,

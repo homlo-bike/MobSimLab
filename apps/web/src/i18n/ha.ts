@@ -5,6 +5,7 @@ import { editorsHa } from "./editors/ha";
 import { cargoBikeHa } from "./cargo-bike/ha";
 import { commentsHa } from "./comments/ha";
 import { liveHa } from "./live/ha";
+import { agentExtrasHa } from "./agent-extras/ha";
 import { depotsHa } from "./depots/ha";
 import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
@@ -616,6 +617,7 @@ export const ha: Messages = {
   ...timetablesHa,
   ...commentsHa,
   ...liveHa,
+  ...agentExtrasHa,
   ...mslabHa,
   ...areaHa,
   ...workspaceUiHa,

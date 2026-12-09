@@ -5,9 +5,13 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import { agentProjectFilter } from "../agents/agent-call";
 import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+
+/** A project id no project has, so an empty list of projects still makes valid SQL. */
+const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 
 /**
  * Objects a comment can be on (10 §1.2): the railway tool's stations, tracks, switches and signals, the street
@@ -237,6 +241,7 @@ export class CommentsService {
    * Output: up to `MAX_NOTICES`, newest first, and the total (capped at `NOTICE_COUNT_CAP`). Reads only.
    */
   async notices(userId: string): Promise<{ total: number; comments: CommentNotice[] }> {
+    const seen = agentProjectFilter();
     const base = this.db
       .selectFrom("collab.comment as c")
       .innerJoin("project.member as m", (j) =>
@@ -245,6 +250,13 @@ export class CommentsService {
       .innerJoin("project.project as p", "p.id", "c.project_id")
       .where("p.deleted_at", "is", null)
       .where("p.archived_at", "is", null)
+      // An agent connection does not hear of projects its person hid from it (ADR-0035, agent extras).
+      .$if(seen !== null && "only" in seen, (q) =>
+        q.where("c.project_id", "in", [...(seen as { only: string[] }).only, NO_PROJECT]),
+      )
+      .$if(seen !== null && "except" in seen, (q) =>
+        q.where("c.project_id", "not in", (seen as { except: string[] }).except),
+      )
       .where((eb) => eb.or([eb("c.author_id", "is", null), eb("c.author_id", "!=", userId)]))
       .whereRef("c.created_at", ">", "m.created_at")
       .where("c.created_at", ">", sql<Date>`now() - make_interval(days => ${NOTICE_DAYS})`)
@@ -322,6 +334,7 @@ export class CommentsService {
       ids = [...new Set([...ids, ...rest.map((r) => r.id)])];
     }
     if (ids.length === 0) return;
+    const seen = agentProjectFilter();
     const allowed = await this.db
       .selectFrom("collab.comment as c")
       .innerJoin("project.member as m", (j) =>
@@ -329,6 +342,12 @@ export class CommentsService {
       )
       .select("c.id")
       .where("c.id", "in", ids)
+      .$if(seen !== null && "only" in seen, (q) =>
+        q.where("c.project_id", "in", [...(seen as { only: string[] }).only, NO_PROJECT]),
+      )
+      .$if(seen !== null && "except" in seen, (q) =>
+        q.where("c.project_id", "not in", (seen as { except: string[] }).except),
+      )
       .execute();
     if (allowed.length === 0) return;
     await this.db

@@ -5,6 +5,7 @@ import { editorsIg } from "./editors/ig";
 import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
 import { liveIg } from "./live/ig";
+import { agentExtrasIg } from "./agent-extras/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
@@ -616,6 +617,7 @@ export const ig: Messages = {
   ...timetablesIg,
   ...commentsIg,
   ...liveIg,
+  ...agentExtrasIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

@@ -5,6 +5,7 @@ import { editorsNl } from "./editors/nl";
 import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
 import { liveNl } from "./live/nl";
+import { agentExtrasNl } from "./agent-extras/nl";
 import { depotsNl } from "./depots/nl";
 import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
@@ -620,6 +621,7 @@ export const nl: Messages = {
   ...timetablesNl,
   ...commentsNl,
   ...liveNl,
+  ...agentExtrasNl,
   ...mslabNl,
   ...areaNl,
   ...workspaceUiNl,

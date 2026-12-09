@@ -5,6 +5,7 @@ import { editorsTr } from "./editors/tr";
 import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
 import { liveTr } from "./live/tr";
+import { agentExtrasTr } from "./agent-extras/tr";
 import { depotsTr } from "./depots/tr";
 import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
@@ -615,6 +616,7 @@ export const tr: Messages = {
   ...timetablesTr,
   ...commentsTr,
   ...liveTr,
+  ...agentExtrasTr,
   ...mslabTr,
   ...areaTr,
   ...workspaceUiTr,

@@ -20,6 +20,7 @@ import {
   tokenHash,
   validRedirectUri,
 } from "./oauth";
+import { agentUsage, type ProjectAccess } from "./agent-call";
 
 /** An OAuth error (RFC 6749 §5.2 / RFC 7591 §3.2.2) with its HTTP status. */
 export class OAuthError extends Error {
@@ -42,7 +43,24 @@ export interface AgentPrincipal {
   /** OAuth client id, or null for a personal access token. */
   clientId: string | null;
   scopes: Scope[];
+  /** Access to projects without their own setting (ADR-0035, agent extras); write when absent. */
+  defaultAccess?: ProjectAccess;
+  /** Projects with their own access setting, by project id. */
+  projectAccess?: Record<string, ProjectAccess>;
 }
+
+/** What the person set for one agent connection (ADR-0035, agent extras). */
+export interface ConnectionSettings {
+  defaultAccess: ProjectAccess;
+  projects: { projectId: string; access: ProjectAccess }[];
+  /** Most runs started in 24 hours, or null for no limit. */
+  runsPerDay: number | null;
+  /** Most worker minutes of the runs started in 24 hours, or null for no limit. */
+  computeMinutesPerDay: number | null;
+}
+
+/** Most projects with their own setting on one connection. */
+export const MAX_PROJECT_SETTINGS = 500;
 
 export interface TokenResponse {
   access_token: string;
@@ -651,6 +669,7 @@ export class OAuthService {
         "c.scopes",
         "c.last_used_at",
         "c.expires_at as c_exp",
+        "c.default_access",
       ])
       .select(["t.expires_at", "u.instance_role", "u.status", "k.name as client_name"])
       .where("t.token_hash", "=", tokenHash(token))
@@ -672,6 +691,11 @@ export class OAuthService {
           .where("id", "=", row.client_id)
           .execute();
     }
+    const projects = await this.db
+      .selectFrom("agent.connection_project")
+      .select(["project_id", "access"])
+      .where("connection_id", "=", row.id)
+      .execute();
     return {
       userId: row.user_id,
       role: row.instance_role,
@@ -679,7 +703,105 @@ export class OAuthService {
       clientName: row.client_name ?? row.name,
       clientId: row.client_id,
       scopes: row.scopes.filter((s): s is Scope => SCOPE_IDS.includes(s as Scope)),
+      defaultAccess: row.default_access,
+      projectAccess: Object.fromEntries(projects.map((r) => [r.project_id, r.access])),
     };
+  }
+
+  /**
+   * Purpose: what one of the user's live connections may do (ADR-0035, agent extras): project access and daily run limits,
+   * with what it used in the last 24 hours. Output: null when the connection is not the user's or is gone.
+   */
+  async connectionSettings(userId: string, connectionId: string) {
+    const c = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day"])
+      .where("id", "=", connectionId)
+      .where("user_id", "=", userId)
+      .where("revoked_at", "is", null)
+      .executeTakeFirst();
+    if (!c) return null;
+    const projects = await this.db
+      .selectFrom("agent.connection_project as a")
+      .innerJoin("project.project as p", "p.id", "a.project_id")
+      .select(["a.project_id", "a.access", "p.name"])
+      .where("a.connection_id", "=", c.id)
+      .where("p.deleted_at", "is", null)
+      .orderBy("p.name")
+      .execute();
+    return {
+      defaultAccess: c.default_access,
+      projects: projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
+      runsPerDay: c.runs_per_day,
+      computeMinutesPerDay: c.compute_minutes_per_day,
+      used: await agentUsage(this.db, c.id),
+    };
+  }
+
+  /**
+   * Purpose: set what one of the user's live connections may do. Projects not listed lose their own setting.
+   * Output: the settings as connectionSettings gives them, or null when the connection is not the user's.
+   * Side effects: audit `agent.settings_changed` with the settings before and after; the agent is held to the
+   * new ones from its next call.
+   */
+  async setConnectionSettings(
+    meta: { userId: string; ipHash: string | null; requestId: string | null },
+    connectionId: string,
+    next: ConnectionSettings,
+  ) {
+    const before = await this.connectionSettings(meta.userId, connectionId);
+    if (!before) return null;
+    await this.db.transaction().execute(async (tx) => {
+      await tx
+        .updateTable("agent.connection")
+        .set({
+          default_access: next.defaultAccess,
+          runs_per_day: next.runsPerDay,
+          compute_minutes_per_day: next.computeMinutesPerDay,
+        })
+        .where("id", "=", connectionId)
+        .execute();
+      await tx.deleteFrom("agent.connection_project").where("connection_id", "=", connectionId).execute();
+      // Only projects the person is a member of can have their own setting.
+      const mine = next.projects.length
+        ? new Set(
+            (
+              await tx
+                .selectFrom("project.member")
+                .select("project_id")
+                .where("user_id", "=", meta.userId)
+                .where(
+                  "project_id",
+                  "in",
+                  next.projects.map((x) => x.projectId),
+                )
+                .execute()
+            ).map((r) => r.project_id),
+          )
+        : new Set<string>();
+      const rows = next.projects
+        .filter((x) => mine.has(x.projectId))
+        .map((x) => ({ connection_id: connectionId, project_id: x.projectId, access: x.access }));
+      if (rows.length) await tx.insertInto("agent.connection_project").values(rows).execute();
+    });
+    const after = await this.connectionSettings(meta.userId, connectionId);
+    const brief = (v: NonNullable<typeof before>) => ({
+      defaultAccess: v.defaultAccess,
+      projects: v.projects.map((x) => ({ project: x.projectId, access: x.access })),
+      runsPerDay: v.runsPerDay,
+      computeMinutesPerDay: v.computeMinutesPerDay,
+    });
+    await this.audit.append({
+      action: "agent.settings_changed",
+      objectType: "agent_connection",
+      objectId: connectionId,
+      actorId: meta.userId,
+      actorIpHash: meta.ipHash,
+      requestId: meta.requestId,
+      before: brief(before),
+      after: after ? brief(after) : null,
+    });
+    return after;
   }
 
   /** Purpose: the user's connections with recent agent actions, for the Connected agents page. */

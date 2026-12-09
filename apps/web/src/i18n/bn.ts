@@ -5,6 +5,7 @@ import { editorsBn } from "./editors/bn";
 import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
 import { liveBn } from "./live/bn";
+import { agentExtrasBn } from "./agent-extras/bn";
 import { depotsBn } from "./depots/bn";
 import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
@@ -609,6 +610,7 @@ export const bn: Messages = {
   ...timetablesBn,
   ...commentsBn,
   ...liveBn,
+  ...agentExtrasBn,
   ...mslabBn,
   ...areaBn,
   ...workspaceUiBn,

@@ -2,6 +2,7 @@ import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
 import { liveEn } from "./live/en";
+import { agentExtrasEn } from "./agent-extras/en";
 import { depotsEn } from "./depots/en";
 import { lineDesignEn } from "./line-design/en";
 import { geodataEn } from "./geodata/en";
@@ -607,6 +608,7 @@ export const en = {
   ...timetablesEn,
   ...commentsEn,
   ...liveEn,
+  ...agentExtrasEn,
   ...mslabEn,
   ...areaEn,
   ...workspaceUiEn,

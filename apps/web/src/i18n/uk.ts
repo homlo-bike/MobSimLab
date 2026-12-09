@@ -5,6 +5,7 @@ import { editorsUk } from "./editors/uk";
 import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
 import { liveUk } from "./live/uk";
+import { agentExtrasUk } from "./agent-extras/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
@@ -618,6 +619,7 @@ export const uk: Messages = {
   ...timetablesUk,
   ...commentsUk,
   ...liveUk,
+  ...agentExtrasUk,
   ...mslabUk,
   ...areaUk,
   ...workspaceUiUk,
