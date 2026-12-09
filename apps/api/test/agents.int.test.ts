@@ -255,6 +255,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "design_line_network",
         "diff_scenarios",
         "export_gtfs",
+        "export_network_gis",
+        "export_rail_alignments",
         "find_coverage_gaps",
         "get_appraisal",
         "get_assumptions",
