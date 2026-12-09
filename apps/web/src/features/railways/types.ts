@@ -22,6 +22,10 @@ export type StorageRole = "layover" | "overnight" | "both";
 export type Bed = "auto" | "ballast" | "embedded";
 /** How underground stretches are built; auto: cut and cover on the first level, TBM on the second. */
 export type TunnelMethod = "auto" | "cut_and_cover" | "tbm";
+
+/** What the project does to an existing railway a track is (cost estimate): keep, renew or upgrade. */
+export type ExistingTrack = "keep" | "renew" | "upgrade";
+
 /** What carries elevated stretches; auto: elevated guideway for tram, light rail and metro, else viaduct. */
 export type Structure = "auto" | "elevated" | "viaduct" | "bridge";
 export type SwitchKind = "turnout" | "double_junction" | "crossover" | "scissors";
@@ -120,8 +124,14 @@ export interface Track {
   mode?: RailMode | null;
   /** Storage tracks: what trains stand there for; absent = not set (inferred). */
   storage_role?: StorageRole | null;
-  /** The track renews an existing railway on the same alignment: no warning that it lies on top of it. */
+  /** The track is built new on the alignment of an existing railway it replaces: no warning that it lies on top of it. */
   renews_existing?: boolean;
+  /**
+   * The track is an existing railway, and what the project does to it (cost estimate and appraisal): kept as it is
+   * (no construction cost), renewed like for like, or upgraded. It lies on the existing line on purpose, and its
+   * structures count as existing. Absent = new construction.
+   */
+  existing_track?: ExistingTrack;
   /**
    * Double track: stretches built as one track that trains use both ways (a single-track bridge), by their
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).

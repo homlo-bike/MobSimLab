@@ -7160,6 +7160,34 @@
    }
   },
   {
+   "id": "cost.track_renewal_per_km",
+   "label": "Renewing an existing railway's track, double track",
+   "group": "Cost",
+   "unit": "US$ million per route-km (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.2,
+     2.5,
+     5
+    ]
+   }
+  },
+  {
+   "id": "cost.civil.track_upgrade_per_km",
+   "label": "Upgrading an existing railway's formation and curves, double track",
+   "group": "Cost",
+   "unit": "US$ million per route-km (2023, PPP)",
+   "kind": "number",
+   "values": {
+    "*": [
+     1.5,
+     3,
+     7
+    ]
+   }
+  },
+  {
    "id": "cost.switch_each",
    "label": "Switch or crossing, each",
    "group": "Cost",

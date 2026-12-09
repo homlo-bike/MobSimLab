@@ -498,6 +498,8 @@
     "cost.station.cutting": "محطة في خندق مكشوف",
     "cost.station.refurbish": "تجديد منشأة محطة قائمة، للواحدة",
     "cost.civil.refurbish_structure_per_km": "تجديد نفق أو جسر قائم، خط مزدوج",
+    "cost.track_renewal_per_km": "تجديد سكة خط حديدي قائم، خط مزدوج",
+    "cost.civil.track_upgrade_per_km": "تطوير قاعدة ومنحنيات خط حديدي قائم، خط مزدوج",
     "cost.switch_each": "تحويلة أو تقاطع، لكل وحدة",
     "cost.depot_per_train_m": "مرأب ومواقف لكل متر من أسطول السكك",
     "cost.depot_per_bus": "مرأب حافلات لكل حافلة",

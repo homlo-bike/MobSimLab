@@ -287,6 +287,8 @@ export const tablesId = {
   "cost.x.stations.underground": "Stasiun bawah tanah",
   "cost.x.stations.underground2": "Stasiun bawah tanah, dalam",
   "cost.x.stations.cutting": "Stasiun di galian",
+  "cost.x.renewed": "{what}, diperbarui",
+  "cost.x.upgraded": "{what}, ditingkatkan",
   "cost.x.refurbished": "{what}, direnovasi",
   "cost.x.trains": "{train} × {units}, kereta {m} m",
   "cost.x.depotFleet": "Depo dan tempat parkir armada",
@@ -308,6 +310,7 @@ export const tablesId = {
   "cost.x.ofOperating": "Bagian dari biaya operasi",
   "cost.note.noTrains": "{name}: belum ada biaya kereta, depo, atau layanan: {why}",
   "cost.note.unpublished": "jalur tidak dapat diterbitkan.",
+  "cost.note.keptTracks": "Jalur kereta yang ada dipertahankan apa adanya, tanpa biaya konstruksi: {km} km.",
   "cost.note.noLines":
     "Jalur kereta belum punya jalur layanan, jadi belum ada biaya armada, depo, atau layanan.",
   "cost.unit.km": "km",

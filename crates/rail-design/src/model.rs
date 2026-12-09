@@ -412,6 +412,10 @@ pub struct Track {
     /// plan, not a mistake (Syria test, N1 rebuilds the old line).
     #[serde(default, skip_serializing_if = "is_false")]
     pub renews_existing: bool,
+    /// The track is an existing railway, kept, renewed or upgraded (cost estimate): like
+    /// `renews_existing`, lying on top of the existing line is the plan. `None` is new construction.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub existing_track: Option<ExistingTrack>,
     /// Stretches of a double track built as one track that trains use both ways (a single-track
     /// bridge), by their chainages on the centre line, m: a crossover at each end leads the
     /// right track onto the left one (Syria test, B091).
@@ -482,6 +486,18 @@ impl DesignProfile {
 
 fn is_false(v: &bool) -> bool {
     !*v
+}
+
+/// What the project does to an existing railway that a track is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ExistingTrack {
+    /// Kept as it is: no construction cost.
+    Keep,
+    /// Renewed like for like.
+    Renew,
+    /// Upgraded for higher speed or axle load.
+    Upgrade,
 }
 
 /// What a storage track is for.

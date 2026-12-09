@@ -498,6 +498,8 @@
     "cost.station.cutting": "Ọdụ n'ime ọwa mepere emepe",
     "cost.station.refurbish": "Imezi ọhụrụ nke ụlọ ọdụ dị adị, nke ọ bụla",
     "cost.civil.refurbish_structure_per_km": "Imezi ọhụrụ nke ọwara, akwa mmiri ma ọ bụ viaduct dị adị, ụzọ abụọ",
+    "cost.track_renewal_per_km": "Imegharị ụzọ igwe nke ụzọ ụgbọ oloko dị adị, ụzọ abụọ",
+    "cost.civil.track_upgrade_per_km": "Ikwalite ntọala na ngbagọ nke ụzọ ụgbọ oloko dị adị, ụzọ abụọ",
     "cost.switch_each": "Njikọ ma ọ bụ ngafe, nke ọ bụla",
     "cost.depot_per_train_m": "Ebe ndọba ụgbọ na ebe nchekwa kwa mita nke ụgbọ ụzọ ígwè niile",
     "cost.depot_per_bus": "Ebe ndọba bọs kwa bọs",

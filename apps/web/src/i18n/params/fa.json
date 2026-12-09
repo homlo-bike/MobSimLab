@@ -498,6 +498,8 @@
     "cost.station.cutting": "ایستگاه در ترانشهٔ باز",
     "cost.station.refurbish": "بازسازی سازهٔ ایستگاه موجود، هر عدد",
     "cost.civil.refurbish_structure_per_km": "بازسازی تونل، پل یا پل‌راه موجود، دوخطه",
+    "cost.track_renewal_per_km": "نوسازی خط یک راه‌آهن موجود، دوخطه",
+    "cost.civil.track_upgrade_per_km": "ارتقای بستر و قوس‌های یک راه‌آهن موجود، دوخطه",
     "cost.switch_each": "سوزن یا تقاطع، هر عدد",
     "cost.depot_per_train_m": "پارکینگ و توقفگاه به ازای هر متر ناوگان ریلی",
     "cost.depot_per_bus": "پارکینگ اتوبوس به ازای هر اتوبوس",

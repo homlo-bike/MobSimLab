@@ -498,6 +498,8 @@
     "cost.station.cutting": "Stacja w otwartym wykopie",
     "cost.station.refurbish": "Remont istniejącej konstrukcji stacji, za sztukę",
     "cost.civil.refurbish_structure_per_km": "Remont istniejącego tunelu, mostu lub wiaduktu, dwutorowy",
+    "cost.track_renewal_per_km": "Odnowa toru istniejącej linii kolejowej, dwutorowa",
+    "cost.civil.track_upgrade_per_km": "Modernizacja podtorza i łuków istniejącej linii kolejowej, dwutorowa",
     "cost.switch_each": "Rozjazd lub skrzyżowanie torów, za sztukę",
     "cost.depot_per_train_m": "Zajezdnia i postój na metr taboru kolejowego",
     "cost.depot_per_bus": "Zajezdnia autobusowa na autobus",

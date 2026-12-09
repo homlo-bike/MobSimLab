@@ -205,11 +205,22 @@ export const editorsYo = {
   "rail.tunnel.tbm": "Ihò tí ẹ̀rọ gbẹ́ (TBM)",
   "rail.structure": "Gbé sókè lórí",
   "rail.existingStructure": "Ń tún lo ilé tó wà tẹ́lẹ̀",
-  "rail.renewsExisting": "Ń tún ojú irin tó wà tẹ́lẹ̀ ṣe",
+  "rail.renewsExisting": "Ó rọ́pò ojú irin tó wà tẹ́lẹ̀",
   "rail.renewsExistingHint":
     "Ọ̀nà yìí rọ́pò ojú irin tó wà tẹ́lẹ̀ ní ipa ọ̀nà kan náà: wíwà lórí rẹ̀ kì í ṣe àṣìṣe, nítorí náà kò sí ìkìlọ̀.",
   "rail.existingStructureHint":
     "Àwọn ihò ojú ọ̀nà, afárá àti viaduct rẹ̀ ti wà tẹ́lẹ̀ (bí ihò ojú irin àtijọ́), a sì ń ka iye owó àtúnṣe.",
+  "rail.construction": "Ìkọ́lé",
+  "rail.construction.new": "Tuntun",
+  "rail.construction.keep": "Fi sílẹ̀",
+  "rail.construction.renew": "Ṣe àtúnṣe",
+  "rail.construction.upgrade": "Ṣe ìgbéga",
+  "rail.construction.newHint": "A kọ́ ọ tuntun, a sì ṣírò owó rẹ̀ bí ìkọ́lé tuntun.",
+  "rail.construction.keepHint": "Ojú irin tó wà tẹ́lẹ̀ tí a fi sílẹ̀ bó ṣe wà: kò sí owó ìkọ́lé.",
+  "rail.construction.renewHint":
+    "Ojú irin tó wà tẹ́lẹ̀ tí a ṣe àtúnṣe rẹ̀ bákan náà: irin, igi àbẹ́lẹ̀ àti òkúta tuntun; a tún àwọn ilé rẹ̀ ṣe.",
+  "rail.construction.upgradeHint":
+    "Ojú irin tó wà tẹ́lẹ̀ tí a gbé ga: ìpìlẹ̀ tó lágbára àti títẹ̀ tó gbòòrò, ojú irin, àmì àti iná tuntun; a tún àwọn ilé rẹ̀ ṣe.",
   "rail.existingStation": "Nínú ilé tó wà tẹ́lẹ̀",
   "rail.existingStationHint": "Àpótí tàbí gbọ̀ngàn ibùdó ti wà tẹ́lẹ̀; a ń ka iye àtúnṣe àti ìpèsè ohun èlò.",
   "rail.structure.auto": "Aládàáṣe (ọ̀nà gíga fún tram àti metro, afárá gígùn fún àwọn ìlà pàtàkì)",

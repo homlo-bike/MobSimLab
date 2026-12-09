@@ -221,11 +221,22 @@ export const editorsPt = {
   "rail.tunnel.tbm": "Túnel escavado com TBM",
   "rail.structure": "Elevado sobre",
   "rail.existingStructure": "Reutiliza uma estrutura existente",
-  "rail.renewsExisting": "Renova uma ferrovia existente",
+  "rail.renewsExisting": "Substitui uma ferrovia existente",
   "rail.renewsExistingHint":
     "A via substitui a ferrovia existente no mesmo traçado: sobrepor-se a ela não é um erro, por isso nenhum aviso o indica.",
   "rail.existingStructureHint":
     "Os seus túneis, pontes e viadutos já existem (como um antigo túnel ferroviário) e são orçados como reabilitação.",
+  "rail.construction": "Construção",
+  "rail.construction.new": "Nova",
+  "rail.construction.keep": "Manter",
+  "rail.construction.renew": "Renovar",
+  "rail.construction.upgrade": "Modernizar",
+  "rail.construction.newHint": "Construída de raiz e orçada como construção nova.",
+  "rail.construction.keepHint": "Uma ferrovia existente mantida como está: sem custo de construção.",
+  "rail.construction.renewHint":
+    "Uma ferrovia existente renovada por igual: carris, dormentes e balastro novos; as suas estruturas reabilitadas.",
+  "rail.construction.upgradeHint":
+    "Uma ferrovia existente modernizada: plataforma reforçada e curvas suavizadas, via, sinalização e energia novas; as suas estruturas reabilitadas.",
   "rail.existingStation": "Numa estrutura existente",
   "rail.existingStationHint":
     "A caixa ou o átrio da estação já existe; orça-se a reabilitação e o equipamento.",

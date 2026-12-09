@@ -219,11 +219,22 @@ export const editorsHi = {
   "rail.tunnel.tbm": "बोर की गई सुरंग (TBM)",
   "rail.structure": "ऊँचाई पर किस पर",
   "rail.existingStructure": "मौजूदा संरचना का पुन: उपयोग",
-  "rail.renewsExisting": "मौजूदा रेलमार्ग का नवीनीकरण",
+  "rail.renewsExisting": "मौजूदा रेलवे की जगह लेता है",
   "rail.renewsExistingHint":
     "यह ट्रैक उसी मार्ग पर मौजूदा रेलमार्ग की जगह लेता है: उसके ऊपर होना गलती नहीं, इसलिए कोई चेतावनी नहीं दी जाती।",
   "rail.existingStructureHint":
     "इसकी सुरंगें, पुल और वायडक्ट पहले से हैं (जैसे पुरानी रेल सुरंग) और नवीनीकरण की लागत गिनी जाती है।",
+  "rail.construction": "निर्माण",
+  "rail.construction.new": "नया",
+  "rail.construction.keep": "रखें",
+  "rail.construction.renew": "नवीनीकरण",
+  "rail.construction.upgrade": "उन्नयन",
+  "rail.construction.newHint": "नया बनाया जाता है और नए निर्माण के रूप में लागत गिनी जाती है।",
+  "rail.construction.keepHint": "मौजूदा रेलवे जैसी है वैसी रखी जाती है: कोई निर्माण लागत नहीं।",
+  "rail.construction.renewHint":
+    "मौजूदा रेलवे का समान नवीनीकरण: नई पटरियाँ, स्लीपर और गिट्टी; उसकी संरचनाएँ नवीनीकृत।",
+  "rail.construction.upgradeHint":
+    "मौजूदा रेलवे का उन्नयन: मज़बूत आधार और चौड़े मोड़, नई पटरी, सिग्नलिंग और बिजली; उसकी संरचनाएँ नवीनीकृत।",
   "rail.existingStation": "मौजूदा संरचना में",
   "rail.existingStationHint": "स्टेशन बॉक्स या हॉल पहले से है; नवीनीकरण और साज-सज्जा की लागत गिनी जाती है।",
   "rail.structure.auto": "स्वचालित (ट्राम और मेट्रो के लिए एलिवेटेड मार्ग, मुख्य लाइनों के लिए वायडक्ट)",

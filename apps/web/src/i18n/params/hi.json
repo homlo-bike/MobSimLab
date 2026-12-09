@@ -498,6 +498,8 @@
     "cost.station.cutting": "खुली कटिंग में स्टेशन",
     "cost.station.refurbish": "मौजूदा स्टेशन संरचना का नवीनीकरण, प्रति स्टेशन",
     "cost.civil.refurbish_structure_per_km": "मौजूदा सुरंग, पुल या वायडक्ट का नवीनीकरण, दोहरी पटरी",
+    "cost.track_renewal_per_km": "मौजूदा रेलवे की पटरी का नवीनीकरण, दोहरी पटरी",
+    "cost.civil.track_upgrade_per_km": "मौजूदा रेलवे के आधार और मोड़ों का उन्नयन, दोहरी पटरी",
     "cost.switch_each": "स्विच या क्रॉसिंग, प्रति नग",
     "cost.depot_per_train_m": "रेल बेड़े के प्रति मीटर डिपो और ठहराव",
     "cost.depot_per_bus": "प्रति बस बस डिपो",

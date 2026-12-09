@@ -252,11 +252,22 @@ export const editorsUk = {
   "rail.tunnel.tbm": "Щитовий тунель (ТПМК)",
   "rail.structure": "Піднято на",
   "rail.existingStructure": "Використовує наявну споруду",
-  "rail.renewsExisting": "Оновлює наявну залізницю",
+  "rail.renewsExisting": "Замінює наявну залізницю",
   "rail.renewsExistingHint":
     "Колія замінює наявну залізницю на тій самій трасі: те, що вона лежить поверх неї, не помилка, тож попередження немає.",
   "rail.existingStructureHint":
     "Його тунелі, мости й віадуки вже є (наприклад, старий залізничний тунель) і рахуються як реконструкція.",
+  "rail.construction": "Будівництво",
+  "rail.construction.new": "Нова",
+  "rail.construction.keep": "Зберегти",
+  "rail.construction.renew": "Оновити",
+  "rail.construction.upgrade": "Модернізувати",
+  "rail.construction.newHint": "Будується заново й рахується як нове будівництво.",
+  "rail.construction.keepHint": "Наявна залізниця лишається як є: без витрат на будівництво.",
+  "rail.construction.renewHint":
+    "Наявна залізниця оновлюється рівноцінно: нові рейки, шпали та баласт; її споруди реконструюються.",
+  "rail.construction.upgradeHint":
+    "Наявна залізниця модернізується: посилене земляне полотно й пологіші криві, нова колія, сигналізація та живлення; її споруди реконструюються.",
   "rail.existingStation": "У наявній споруді",
   "rail.existingStationHint": "Коробка чи зал станції вже є; рахуються реконструкція й оснащення.",
   "rail.structure.auto": "Авто (естакада для трамвая й метро, віадук для магістралей)",

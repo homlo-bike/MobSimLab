@@ -251,11 +251,22 @@ export const editorsPl = {
   "rail.tunnel.tbm": "Tunel drążony (TBM)",
   "rail.structure": "Wyniesione na",
   "rail.existingStructure": "Wykorzystuje istniejącą konstrukcję",
-  "rail.renewsExisting": "Odnawia istniejącą linię kolejową",
+  "rail.renewsExisting": "Zastępuje istniejącą linię kolejową",
   "rail.renewsExistingHint":
     "Tor zastępuje istniejącą linię na tej samej trasie: leżenie na niej nie jest błędem, więc żadne ostrzeżenie o tym nie mówi.",
   "rail.existingStructureHint":
     "Jego tunele, mosty i wiadukty już istnieją (np. stary tunel kolejowy) i są liczone jako remont.",
+  "rail.construction": "Budowa",
+  "rail.construction.new": "Nowy",
+  "rail.construction.keep": "Zachowaj",
+  "rail.construction.renew": "Odnów",
+  "rail.construction.upgrade": "Modernizuj",
+  "rail.construction.newHint": "Budowany od nowa i liczony jako nowa budowa.",
+  "rail.construction.keepHint": "Istniejąca linia kolejowa zachowana bez zmian: bez kosztów budowy.",
+  "rail.construction.renewHint":
+    "Istniejąca linia kolejowa odnowiona w tym samym standardzie: nowe szyny, podkłady i podsypka; jej obiekty wyremontowane.",
+  "rail.construction.upgradeHint":
+    "Istniejąca linia kolejowa zmodernizowana: wzmocnione podtorze i łagodniejsze łuki, nowy tor, sterowanie ruchem i zasilanie; jej obiekty wyremontowane.",
   "rail.existingStation": "W istniejącej konstrukcji",
   "rail.existingStationHint": "Komora lub hala stacji już istnieje; liczony jest remont i wyposażenie.",
   "rail.structure.auto": "Automatycznie (estakada dla tramwaju i metra, wiadukt dla linii głównych)",

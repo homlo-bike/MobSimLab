@@ -182,7 +182,8 @@ const BUILD_OF: Record<string, BuildKind> = {
 
 /**
  * Purpose: what each line builds for the construction carbon: km of new line by structure and new stations
- * by level, from the cost tables' items. Re-used structures and stations (refurbished) are left out. Items of
+ * by level, from the cost tables' items. Re-used structures and stations (refurbished) and existing railways
+ * kept, renewed or upgraded are left out. Items of
  * one line count for it; items a mode shares go to its lines by vehicle-km, as their cost does, or to
  * `:<mode>` when no line of the mode runs. Output: line id → kind → quantity. No side effects.
  */

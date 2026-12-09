@@ -297,6 +297,8 @@ export const tablesRu = {
   "cost.x.stations.underground": "Станции подземные",
   "cost.x.stations.underground2": "Станции подземные, глубокие",
   "cost.x.stations.cutting": "Станции в выемке",
+  "cost.x.renewed": "{what}, обновление",
+  "cost.x.upgraded": "{what}, модернизация",
   "cost.x.refurbished": "{what}, реконструкция",
   "cost.x.trains": "{train} × {units}, поезда по {m} м",
   "cost.x.depotFleet": "Депо и отстой для парка",
@@ -318,6 +320,8 @@ export const tablesRu = {
   "cost.x.ofOperating": "Доля эксплуатационных затрат",
   "cost.note.noTrains": "{name}: поезда, депо и обслуживание ещё не оценены: {why}",
   "cost.note.unpublished": "линию не удалось опубликовать.",
+  "cost.note.keptTracks":
+    "Существующая железная дорога остаётся как есть, без затрат на строительство: {km} км.",
   "cost.note.noLines": "У железной дороги пока нет линий, поэтому нет затрат на парк, депо и обслуживание.",
   "cost.unit.km": "км",
   "cost.unit.each": "шт.",
