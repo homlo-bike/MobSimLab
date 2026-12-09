@@ -16,6 +16,8 @@ export const SCOPES = {
   "scenario:write": "Create agent scenarios and change them (never the base network, sharing or users)",
   "simulation:run":
     "Read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps, road, calendar and demand runs where you are an Owner or Editor",
+  "project:write":
+    "Change what your projects have saved (lines, railway, depots, fleet, zones, fares, preferences and the other parts) where you are an Owner or Editor; never members, sharing or deleting a project",
 } as const;
 export type Scope = keyof typeof SCOPES;
 export const SCOPE_IDS = Object.keys(SCOPES) as Scope[];

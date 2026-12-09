@@ -3,12 +3,14 @@ import { gunzipSync } from "node:zlib";
 import { z } from "zod";
 import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
-import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
+import { ConflictException } from "@nestjs/common";
+import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
 import type { ExportedFile, ProjectRunsService } from "../simulation/project-runs";
 import type { MslabService } from "../mslab/mslab.service";
 import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
+import { applyPatch, MAX_PATCH_OPS, PatchError, patchOp, type PatchOp } from "./json-patch";
 import { AgentRefusal, Raw } from "./raw";
 import { assumptionsReport, type ReportLine } from "./report";
 import { MAX_FULL_RESULT_CHARS, type RunToolHost } from "./run.tools";
@@ -302,6 +304,119 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       const uri = `mobsimlab://projects/${a.project_id}/data/${a.kind}.json`;
       return deliver(uri, about, pick(got.doc, a.path));
     }),
+  );
+
+  server.registerTool(
+    "edit_project_data",
+    {
+      title: "Edit project data",
+      description:
+        "Change one saved part of a project, as its editor in the web app saves it. Read the part first with " +
+        "read_project_data and pass its version as base_version (null for a part the project has never saved). Send " +
+        "either patch, a JSON Patch (RFC 6902: add, remove, replace, move, copy, test, with JSON Pointer paths such as " +
+        '"/lines/0/name"), or doc, the whole new document. The part is checked against its outline, saved as a new ' +
+        "version, recorded in the project's audit trail with this agent's name, and loaded by everyone who has the " +
+        "project open. If someone saved the part since base_version, nothing is saved: read it again and redo the " +
+        "change. Owners and Editors of the project only. Keep the document's own fields and ids; give new objects " +
+        "ids not used yet in the document.",
+      inputSchema: {
+        project_id: projectId,
+        kind: z.enum(drawingKinds).describe("the part to change"),
+        base_version: z
+          .number()
+          .int()
+          .min(1)
+          .nullable()
+          .describe("the version read_project_data gave; null when the part was never saved"),
+        patch: z
+          .array(patchOp)
+          .min(1)
+          .max(MAX_PATCH_OPS)
+          .optional()
+          .describe("JSON Patch operations applied to the saved document, in order"),
+        doc: z.unknown().optional().describe("the whole new document, instead of patch"),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
+    },
+    run(
+      "project:write",
+      async (a: {
+        project_id: string;
+        kind: DrawingKind;
+        base_version: number | null;
+        patch?: PatchOp[];
+        doc?: unknown;
+      }) => {
+        if ((a.patch === undefined) === (a.doc === undefined))
+          throw new ProjectToolError("send either patch or doc, not both and not neither");
+        const got = (await d.projects.drawings(actor, a.project_id, a.kind))[a.kind];
+        if ((got?.version ?? null) !== a.base_version)
+          throw new ProjectToolError(
+            got
+              ? `${a.kind} is at version ${got.version}, saved ${got.updatedAt} by ${got.updatedBy?.displayName ?? "someone"}, not ${a.base_version ?? "never saved"}; read it again with read_project_data and redo the change`
+              : `the project has never saved ${a.kind}; pass base_version null`,
+          );
+        let next: unknown;
+        if (a.patch) {
+          if (!got)
+            throw new ProjectToolError(`the project has never saved ${a.kind}; send the whole doc instead`);
+          try {
+            next = applyPatch(got.doc, a.patch);
+          } catch (e) {
+            if (e instanceof PatchError)
+              throw new ProjectToolError(`the patch was not applied: ${e.message}`);
+            throw e;
+          }
+        } else next = a.doc;
+        const checked = (DRAWING_KINDS[a.kind].schema as z.ZodType<unknown>).safeParse(next);
+        if (!checked.success)
+          throw new ProjectToolError(
+            `the ${a.kind} document does not fit its outline, so it was not saved: ` +
+              checked.error.issues
+                .slice(0, 5)
+                .map((i) => `${i.path.length ? i.path.join("/") : "(document)"}: ${i.message}`)
+                .join("; "),
+          );
+        const bytes = Buffer.byteLength(JSON.stringify(checked.data));
+        if (bytes > MAX_DRAWING_BYTES)
+          throw new ProjectToolError(
+            `the ${a.kind} document would be ${bytes} bytes, more than the ${MAX_DRAWING_BYTES} a part may hold`,
+          );
+        let saved;
+        try {
+          saved = await d.projects.saveDrawing(
+            {
+              ...actor,
+              agent: { connectionId: h.connectionId, client: h.clientName, tool: "edit_project_data" },
+            },
+            a.project_id,
+            a.kind,
+            checked.data,
+            a.base_version,
+          );
+        } catch (e) {
+          if (e instanceof ConflictException)
+            throw new ProjectToolError(
+              `someone saved ${a.kind} while this change was made, so it was not saved; read it again with read_project_data and redo the change`,
+            );
+          throw e;
+        }
+        return {
+          kind: a.kind,
+          saved: true,
+          version: saved.version,
+          previous_version: a.base_version,
+          bytes,
+          updated_at: saved.updatedAt,
+          note: "Saved. Everyone with the project open now sees this version; the change is in the project's audit trail.",
+        };
+      },
+    ),
   );
 
   server.registerTool(

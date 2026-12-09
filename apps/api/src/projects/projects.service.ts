@@ -26,6 +26,8 @@ export interface ProjectActor {
   role: InstanceRole;
   ipHash: string | null;
   requestId: string | null;
+  /** The agent connection acting for the person (ADR-0035), for the audit trail; absent when they act themselves. */
+  agent?: { connectionId: string; client: string; tool: string };
 }
 
 /** Someone the share dialog suggests while the Owner types. */
@@ -623,7 +625,7 @@ export class ProjectsService {
    * the caller started from, or null when the caller has never seen a saved drawing of this kind.
    * Output: the saved drawing with its new version.
    * Side effects: replaces the document and bumps its version and the project's `updated_at`; audit
-   * `project.drawing_saved` (kind, versions and size, not the document), and for the preferences one
+   * `project.drawing_saved` (kind, versions and size, not the document, and the agent when one saved it), and for the preferences one
    * `project.value_changed` or `project.value_reason` per value changed (who, when, old, new, reason). 409 with the current drawing when
    * someone else saved since `baseVersion` (10 §1.2), so the caller can choose whose drawing to keep.
    */
@@ -680,7 +682,12 @@ export class ProjectsService {
         id,
         "project.drawing_saved",
         cur ? { kind, version: cur.version } : null,
-        { kind, version: (cur?.version ?? 0) + 1, bytes: Buffer.byteLength(json) },
+        {
+          kind,
+          version: (cur?.version ?? 0) + 1,
+          bytes: Buffer.byteLength(json),
+          ...(actor.agent ? { agent: actor.agent } : {}),
+        },
         tx,
       );
       if (kind === "preferences")
