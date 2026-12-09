@@ -11,6 +11,11 @@ export const workspaceUiHa = {
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checkRule.brt_corridor": "Tsarin hanyar BRT",
+  "checks.brtSide":
+    "{line}: hanyar bas tana gefen hanya, inda motocin da ke juyawa ko ajiye mota da masu kawo kaya ke hana. BRT Standard tana ba hanyar bas a tsakiyar titi maki mafi girma.",
+  "checks.brtNoPassing":
+    "{line}: tashoshi ba su da hanyar wucewa, don haka bas a dandali yana tsayar da na baya kuma sabis na gaggawa ba za su iya wucewa ba. BRT Standard tana ba da shawarar hanyoyin wucewa a tashoshi.",
   "checkRule.stop_length": "Tsawon tasha don wuraren lodinta",
   "checkRule.step_free_stops": "Hawa ba tare da mataki ba a tashoshi",
   "checks.stopShort":

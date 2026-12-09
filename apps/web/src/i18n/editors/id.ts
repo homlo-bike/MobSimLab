@@ -1865,6 +1865,11 @@ export const editorsId = {
   "street.stopLengthHelp":
     "Panjang halte di sepanjang trotoar. Kosong: tidak diperiksa. Pemeriksaan memperingatkan bila lebih pendek dari kebutuhan area naik-turun.",
   "street.kerbHeight": "Tinggi trotoar (mm)",
+  "street.brtRunning": "Jalur bus",
+  "street.brtRunningUnset": "Belum diatur",
+  "street.brtRunningMedian": "Di tengah jalan",
+  "street.brtRunningSide": "Di sepanjang tepi jalan",
+  "street.brtPassingLanes": "Lajur mendahului di stasiun",
   "street.kerbHeightHelp":
     "Tinggi trotoar atau peron di atas jalan. Kosong: tidak diperiksa. Pemeriksaan memperingatkan bila undakan ke lantai kendaraan terlalu besar untuk naik tanpa anak tangga.",
   "capacity.street.together":

@@ -11,6 +11,11 @@ export const workspaceUiKk = {
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checkRule.brt_corridor": "BRT дәлізінің орналасуы",
+  "checks.brtSide":
+    "{line}: автобус жолағы жиектер бойымен өтеді, онда бұрылатын және тұрақтаған көліктер мен жеткізу кедергі келтіреді. BRT Standard жолдың ортасындағы жолаққа ең жоғары балл береді.",
+  "checks.brtNoPassing":
+    "{line}: станцияларда басып озу жолағы жоқ, сондықтан платформадағы автобус артындағыларды ұстайды, ал экспресс қызметтер озып өте алмайды. BRT Standard станцияларда басып озу жолақтарын ұсынады.",
   "checkRule.stop_length": "Отырғызу орындарына арналған аялдама ұзындығы",
   "checkRule.step_free_stops": "Аялдамаларда баспалдақсыз отыру",
   "checks.stopShort":

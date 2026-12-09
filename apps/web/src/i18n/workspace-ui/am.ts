@@ -10,6 +10,11 @@ export const workspaceUiAm = {
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
+  "checkRule.brt_corridor": "የBRT ኮሪደር አቀማመጥ",
+  "checks.brtSide":
+    "{line}፦ የአውቶቡስ መስመሩ በጠርዞቹ በኩል ይሄዳል፣ የሚታጠፉ እና የሚቆሙ ተሽከርካሪዎች እና ዕቃ ማውረድ ያደናቅፉታል። BRT Standard በመንገዱ መሀል ላለ መስመር ከፍተኛ ነጥብ ይሰጣል።",
+  "checks.brtNoPassing":
+    "{line}፦ ጣቢያዎቹ ማለፊያ መስመር የላቸውም፣ ስለዚህ በመድረኩ ያለ አውቶቡስ ከኋላው ያሉትን ያዘገያል እና ፈጣን አገልግሎቶች ማለፍ አይችሉም። BRT Standard በጣቢያዎች ማለፊያ መስመሮችን ይመክራል።",
   "checkRule.stop_length": "የማቆሚያ ርዝመት ለመጫኛ ቦታዎቹ",
   "checkRule.step_free_stops": "በማቆሚያዎች ያለ ደረጃ መሳፈር",
   "checks.stopShort":

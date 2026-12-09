@@ -11,6 +11,11 @@ export const workspaceUiIg = {
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
   "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
+  "checkRule.brt_corridor": "Nhazi okporo BRT",
+  "checks.brtSide":
+    "{line}: ụzọ bọs na-agafe n'akụkụ nsọtụ, ebe ụgbọ na-atụgharị, na-adọba na nnyefe ibu na-egbochi. BRT Standard na-enye ụzọ bọs dị n'etiti okporo ámá akara kachasị elu.",
+  "checks.brtNoPassing":
+    "{line}: ọdụ enweghị ụzọ ngafe, ya mere bọs nọ n'ikpo okwu na-egbochi ndị dị n'azụ ya, ọrụ ngwa ngwa enweghịkwa ike ịgafe. BRT Standard na-atụ aro ụzọ ngafe n'ọdụ.",
   "checkRule.stop_length": "Ogologo ebe nkwụsị maka ebe ịbanye ya",
   "checkRule.step_free_stops": "Ịbanye n'enweghị steepụ n'ebe nkwụsị",
   "checks.stopShort":

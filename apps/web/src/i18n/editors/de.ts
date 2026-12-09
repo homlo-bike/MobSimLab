@@ -1897,6 +1897,11 @@ export const editorsDe = {
   "street.stopLengthHelp":
     "Länge der Haltestelle entlang der Bordsteinkante. Leer: nicht geprüft. Die Prüfungen warnen, wenn sie kürzer ist, als die Halteplätze brauchen.",
   "street.kerbHeight": "Bordhöhe (mm)",
+  "street.brtRunning": "Busspur",
+  "street.brtRunningUnset": "Nicht gesetzt",
+  "street.brtRunningMedian": "In Straßenmitte",
+  "street.brtRunningSide": "Am Fahrbahnrand",
+  "street.brtPassingLanes": "Überholspuren an Stationen",
   "street.kerbHeightHelp":
     "Höhe des Bordsteins oder Bahnsteigs über der Fahrbahn. Leer: nicht geprüft. Die Prüfungen warnen, wenn die Stufe zum Fahrzeugboden für stufenloses Einsteigen zu groß ist.",
   "capacity.street.together":

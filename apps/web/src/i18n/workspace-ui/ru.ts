@@ -11,6 +11,11 @@ export const workspaceUiRu = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
   "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
+  "checkRule.brt_corridor": "Устройство коридора BRT",
+  "checks.brtSide":
+    "{line}: выделенная полоса идёт вдоль бордюров, где мешают поворачивающие и паркующиеся машины и доставка. BRT Standard выше всего оценивает полосу посреди дороги.",
+  "checks.brtNoPassing":
+    "{line}: у станций нет полосы обгона, поэтому автобус у платформы задерживает следующие, а экспрессы не могут обогнать. BRT Standard рекомендует полосы обгона у станций.",
   "checkRule.stop_length": "Длина остановки для её мест посадки",
   "checkRule.step_free_stops": "Посадка без ступенек на остановках",
   "checks.stopShort":

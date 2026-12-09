@@ -1926,6 +1926,11 @@ export const editorsUk = {
   "street.stopLengthHelp":
     "Довжина зупинки вздовж бордюру. Порожньо: не перевіряється. Перевірки попереджають, коли вона коротша, ніж потрібно місцям посадки.",
   "street.kerbHeight": "Висота бордюру (мм)",
+  "street.brtRunning": "Автобусна смуга",
+  "street.brtRunningUnset": "Не задано",
+  "street.brtRunningMedian": "Посередині дороги",
+  "street.brtRunningSide": "Уздовж бордюрів",
+  "street.brtPassingLanes": "Смуги обгону на станціях",
   "street.kerbHeightHelp":
     "Висота бордюру або платформи над проїжджою частиною. Порожньо: не перевіряється. Перевірки попереджають, коли сходинка до підлоги машини завелика для посадки без сходинок.",
   "capacity.street.together":

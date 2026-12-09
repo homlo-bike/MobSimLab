@@ -1850,6 +1850,11 @@ export const editorsTe = {
   "street.stopLengthHelp":
     "కర్బ్ వెంట స్టాప్ పొడవు. ఖాళీ: తనిఖీ చేయదు. లోడింగ్ ప్రాంతాలకు కావలసిన దానికంటే చిన్నదైతే తనిఖీలు హెచ్చరిస్తాయి.",
   "street.kerbHeight": "కర్బ్ ఎత్తు (మి.మీ)",
+  "street.brtRunning": "బస్‌వే",
+  "street.brtRunningUnset": "సెట్ చేయలేదు",
+  "street.brtRunningMedian": "రోడ్డు మధ్యలో",
+  "street.brtRunningSide": "కర్బ్‌ల వెంట",
+  "street.brtPassingLanes": "స్టేషన్ల వద్ద దాటే లేన్లు",
   "street.kerbHeightHelp":
     "రోడ్డు పైన కర్బ్ లేదా ప్లాట్‌ఫామ్ ఎత్తు. ఖాళీ: తనిఖీ చేయదు. వాహన నేల వరకు మెట్టు మెట్టు లేకుండా ఎక్కడానికి చాలా పెద్దదైతే తనిఖీలు హెచ్చరిస్తాయి.",
   "capacity.street.together":

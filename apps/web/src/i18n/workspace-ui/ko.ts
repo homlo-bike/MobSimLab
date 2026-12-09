@@ -11,6 +11,11 @@ export const workspaceUiKo = {
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checkRule.brt_corridor": "BRT 회랑 배치",
+  "checks.brtSide":
+    "{line}: 전용로가 연석 쪽에 있어 회전·주차 차량과 화물 하역이 방해합니다. BRT Standard는 도로 중앙의 전용로에 가장 높은 점수를 줍니다.",
+  "checks.brtNoPassing":
+    "{line}: 정거장에 추월 차로가 없어 승강장의 버스가 뒤 버스를 막고 급행 노선이 추월할 수 없습니다. BRT Standard는 정거장 추월 차로를 권장합니다.",
   "checkRule.stop_length": "승하차 구역에 대한 정류장 길이",
   "checkRule.step_free_stops": "정류장의 단차 없는 승차",
   "checks.stopShort":

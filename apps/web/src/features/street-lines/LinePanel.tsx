@@ -28,6 +28,7 @@ import { vehicleById, vehiclesFor } from "./service";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
+import type { BrtLayout } from "./saved";
 import { lineChecks, nearestTerminal, type Check, type Severity } from "./summary";
 import type { LineView, LonLat, Mode, PointKind, StopDesign, VehicleProfile } from "./types";
 import { AUTO_DEPOT, type FitProblem } from "../depots/model";
@@ -50,6 +51,8 @@ const CHIP: Record<Severity, string> = {
 export interface PanelActions {
   setName: (name: string) => void;
   setColor: (color: string) => void;
+  /** BRT lines: set how the busway is laid out. */
+  setBrtLayout: (layout: BrtLayout) => void;
   setMode: (mode: Mode) => void;
   setProfile: (p: VehicleProfile) => void;
   /** A catalogue vehicle by id, or null for the mode's typical vehicle. */
@@ -122,6 +125,8 @@ interface Props {
   lineName: string;
   /** The line's colour (#rrggbb). */
   lineColor: string;
+  /** BRT lines: how the busway is laid out. */
+  brtLayout?: BrtLayout;
   view: LineView;
   profile: VehicleProfile;
   timing: Timing;
@@ -433,6 +438,35 @@ export function LinePanel(props: Props) {
               onChange={(e) => a.setProfile({ ...profile, doors_both_sides: e.target.checked })}
             />
             {t("street.doorsBoth")}
+          </label>
+        )}
+        {profile.mode === "brt" && (
+          <label className="flex items-center gap-2 text-xs text-slate-600">
+            {t("street.brtRunning")}
+            <select
+              className="rounded border border-slate-300 bg-white p-0.5"
+              value={props.brtLayout?.running ?? ""}
+              onChange={(e) => {
+                const rest = { ...props.brtLayout };
+                delete rest.running;
+                const v = e.target.value;
+                a.setBrtLayout(v === "median" || v === "side" ? { ...rest, running: v } : rest);
+              }}
+            >
+              <option value="">{t("street.brtRunningUnset")}</option>
+              <option value="median">{t("street.brtRunningMedian")}</option>
+              <option value="side">{t("street.brtRunningSide")}</option>
+            </select>
+          </label>
+        )}
+        {profile.mode === "brt" && (
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={props.brtLayout?.passing_lanes ?? false}
+              onChange={(e) => a.setBrtLayout({ ...props.brtLayout, passing_lanes: e.target.checked })}
+            />
+            {t("street.brtPassingLanes")}
           </label>
         )}
       </div>

@@ -10,6 +10,11 @@ export const workspaceUiZh = {
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checkRule.brt_corridor": "BRT 走廊布局",
+  "checks.brtSide":
+    "{line}：专用道沿路缘设置，转弯、停车车辆和装卸货会造成干扰。BRT Standard 对道路中央的专用道评分最高。",
+  "checks.brtNoPassing":
+    "{line}：车站没有超车道，站台上的公交会阻挡后车，快线也无法超车。BRT Standard 建议在车站设置超车道。",
   "checkRule.stop_length": "站点长度与上下客车位",
   "checkRule.step_free_stops": "站点无台阶上下车",
   "checks.stopShort":

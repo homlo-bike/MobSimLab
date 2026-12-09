@@ -1843,6 +1843,11 @@ export const editorsMr = {
   "street.stopLengthHelp":
     "कडेलगत थांब्याची लांबी. रिकामे: तपासले जात नाही. चढ-उतार जागांना लागणाऱ्यापेक्षा लहान असल्यास तपासण्या सावध करतात.",
   "street.kerbHeight": "कडेची उंची (मिमी)",
+  "street.brtRunning": "बस मार्गिका",
+  "street.brtRunningUnset": "ठरवलेले नाही",
+  "street.brtRunningMedian": "रस्त्याच्या मध्यभागी",
+  "street.brtRunningSide": "कडेलगत",
+  "street.brtPassingLanes": "स्थानकांवर ओलांडण्याच्या मार्गिका",
   "street.kerbHeightHelp":
     "रस्त्यावरून कडेची किंवा फलाटाची उंची. रिकामे: तपासले जात नाही. वाहनाच्या तळापर्यंतची पायरी पायरीशिवाय चढण्यासाठी खूप मोठी असल्यास तपासण्या सावध करतात.",
   "capacity.street.together":

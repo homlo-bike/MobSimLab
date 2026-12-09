@@ -11,6 +11,11 @@ export const workspaceUiPt = {
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
+  "checkRule.brt_corridor": "Traçado do corredor BRT",
+  "checks.brtSide":
+    "{line}: o corredor segue junto aos passeios, onde estorvam viragens, estacionamento e cargas e descargas. O BRT Standard pontua melhor um corredor no meio da via.",
+  "checks.brtNoPassing":
+    "{line}: as estações não têm faixa de ultrapassagem, por isso um autocarro na plataforma retém os de trás e os serviços expressos não podem ultrapassar. O BRT Standard recomenda faixas de ultrapassagem nas estações.",
   "checkRule.stop_length": "Comprimento da paragem para as suas zonas de embarque",
   "checkRule.step_free_stops": "Embarque sem degrau nas paragens",
   "checks.stopShort":

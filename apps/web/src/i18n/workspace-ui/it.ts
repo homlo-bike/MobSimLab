@@ -11,6 +11,11 @@ export const workspaceUiIt = {
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checkRule.brt_corridor": "Assetto del corridoio BRT",
+  "checks.brtSide":
+    "{line}: la corsia corre lungo i marciapiedi, dove svolte, sosta e consegne la ostacolano. Il BRT Standard premia di più una corsia al centro della strada.",
+  "checks.brtNoPassing":
+    "{line}: le stazioni non hanno corsia di sorpasso, quindi un autobus in banchina trattiene quelli dietro e i servizi espressi non possono sorpassare. Il BRT Standard raccomanda corsie di sorpasso alle stazioni.",
   "checkRule.stop_length": "Lunghezza della fermata per i suoi stalli",
   "checkRule.step_free_stops": "Salita senza gradino alle fermate",
   "checks.stopShort":

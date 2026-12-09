@@ -10,6 +10,11 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checkRule.brt_corridor": "BRT করিডোরের বিন্যাস",
+  "checks.brtSide":
+    "{line}: বাসপথ কার্ব বরাবর চলে, যেখানে বাঁক নেওয়া ও পার্ক করা যান এবং ডেলিভারি বাধা দেয়। BRT Standard রাস্তার মাঝখানের বাসপথকে সর্বোচ্চ নম্বর দেয়।",
+  "checks.brtNoPassing":
+    "{line}: স্টেশনে ওভারটেকিং লেন নেই, তাই প্ল্যাটফর্মে দাঁড়ানো বাস পিছনের বাসগুলোকে আটকে রাখে এবং এক্সপ্রেস সেবা পেরোতে পারে না। BRT Standard স্টেশনে ওভারটেকিং লেনের পরামর্শ দেয়।",
   "checkRule.stop_length": "লোডিং জায়গার জন্য স্টপের দৈর্ঘ্য",
   "checkRule.step_free_stops": "স্টপে ধাপহীন ওঠা",
   "checks.stopShort":

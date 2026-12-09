@@ -1874,6 +1874,11 @@ export const editorsNl = {
   "street.stopLengthHelp":
     "Lengte van de halte langs de stoeprand. Leeg: niet gecontroleerd. De controles waarschuwen als die korter is dan de halteplaatsen nodig hebben.",
   "street.kerbHeight": "Perronhoogte (mm)",
+  "street.brtRunning": "Busbaan",
+  "street.brtRunningUnset": "Niet ingesteld",
+  "street.brtRunningMedian": "In het midden van de weg",
+  "street.brtRunningSide": "Langs de stoeprand",
+  "street.brtPassingLanes": "Inhaalstroken bij stations",
   "street.kerbHeightHelp":
     "Hoogte van de stoeprand of het perron boven de rijbaan. Leeg: niet gecontroleerd. De controles waarschuwen als de stap naar de vloer te groot is om drempelloos in te stappen.",
   "capacity.street.together":

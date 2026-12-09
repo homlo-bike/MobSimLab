@@ -10,6 +10,11 @@ export const workspaceUiHi = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checkRule.brt_corridor": "BRT गलियारे का लेआउट",
+  "checks.brtSide":
+    "{line}: बस मार्ग कर्ब के साथ चलता है, जहाँ मुड़ने और खड़े होने वाले वाहन और डिलीवरी बाधा डालते हैं। BRT Standard सड़क के बीच के बस मार्ग को सबसे अधिक अंक देता है।",
+  "checks.brtNoPassing":
+    "{line}: स्टेशनों पर ओवरटेक लेन नहीं है, इसलिए प्लेटफ़ॉर्म पर खड़ी बस पीछे की बसों को रोकती है और एक्सप्रेस सेवाएँ आगे नहीं निकल सकतीं। BRT Standard स्टेशनों पर ओवरटेक लेन की सलाह देता है।",
   "checkRule.stop_length": "लोडिंग स्थानों के लिए स्टॉप की लंबाई",
   "checkRule.step_free_stops": "स्टॉप पर बिना सीढ़ी चढ़ना",
   "checks.stopShort":

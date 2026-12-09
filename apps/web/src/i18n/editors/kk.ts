@@ -1865,6 +1865,11 @@ export const editorsKk = {
   "street.stopLengthHelp":
     "Аялдаманың жиек бойындағы ұзындығы. Бос: тексерілмейді. Отырғызу орындарына қажеттіден қысқа болса, тексерулер ескертеді.",
   "street.kerbHeight": "Жиек биіктігі (мм)",
+  "street.brtRunning": "Автобус жолағы",
+  "street.brtRunningUnset": "Орнатылмаған",
+  "street.brtRunningMedian": "Жолдың ортасында",
+  "street.brtRunningSide": "Жиектер бойымен",
+  "street.brtPassingLanes": "Станцияларда басып озу жолақтары",
   "street.kerbHeightHelp":
     "Жиектің не платформаның жолдан биіктігі. Бос: тексерілмейді. Көлік еденіне дейінгі баспалдақ баспалдақсыз отыруға тым үлкен болса, тексерулер ескертеді.",
   "capacity.street.together":

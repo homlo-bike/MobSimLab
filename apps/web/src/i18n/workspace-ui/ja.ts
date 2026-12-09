@@ -11,6 +11,11 @@ export const workspaceUiJa = {
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",
+  "checkRule.brt_corridor": "BRT 回廊の配置",
+  "checks.brtSide":
+    "{line}：専用レーンが縁石沿いにあり、右左折車、駐車車両、荷さばきが妨げになります。BRT Standard は道路中央の専用レーンを最も高く評価します。",
+  "checks.brtNoPassing":
+    "{line}：駅に追い越し車線がないため、ホームに停まるバスが後続を止め、急行便が追い越せません。BRT Standard は駅での追い越し車線を勧めています。",
   "checkRule.stop_length": "乗降場所に対する停留所の長さ",
   "checkRule.step_free_stops": "停留所での段差なし乗降",
   "checks.stopShort":

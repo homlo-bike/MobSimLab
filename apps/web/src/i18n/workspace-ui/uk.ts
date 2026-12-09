@@ -11,6 +11,11 @@ export const workspaceUiUk = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
+  "checkRule.brt_corridor": "Устрій коридору BRT",
+  "checks.brtSide":
+    "{line}: автобусна смуга йде вздовж бордюрів, де заважають машини, що повертають чи паркуються, і доставка. BRT Standard найвище оцінює смугу посередині дороги.",
+  "checks.brtNoPassing":
+    "{line}: станції не мають смуги обгону, тож автобус біля платформи затримує наступні, а експреси не можуть обігнати. BRT Standard радить смуги обгону на станціях.",
   "checkRule.stop_length": "Довжина зупинки для її місць посадки",
   "checkRule.step_free_stops": "Посадка без сходинок на зупинках",
   "checks.stopShort":

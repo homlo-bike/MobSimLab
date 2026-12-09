@@ -11,6 +11,11 @@ export const workspaceUiFr = {
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checkRule.brt_corridor": "Aménagement du corridor BHNS",
+  "checks.brtSide":
+    "{line} : le site propre longe les trottoirs, où gênent les véhicules qui tournent ou stationnent et les livraisons. Le BRT Standard note le mieux un site propre au milieu de la chaussée.",
+  "checks.brtNoPassing":
+    "{line} : les stations n'ont pas de voie de dépassement, donc un bus à quai retient ceux qui suivent et les services express ne peuvent pas doubler. Le BRT Standard recommande des voies de dépassement aux stations.",
   "checkRule.stop_length": "Longueur de l'arrêt pour ses postes à quai",
   "checkRule.step_free_stops": "Montée de plain-pied aux arrêts",
   "checks.stopShort":

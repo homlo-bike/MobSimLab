@@ -1885,6 +1885,11 @@ export const editorsEs = {
   "street.stopLengthHelp":
     "Longitud de la parada a lo largo del bordillo. Vacío: no se comprueba. Las comprobaciones avisan si es más corta de lo que necesitan las zonas de carga.",
   "street.kerbHeight": "Altura del bordillo (mm)",
+  "street.brtRunning": "Carril bus",
+  "street.brtRunningUnset": "Sin definir",
+  "street.brtRunningMedian": "En el centro de la calzada",
+  "street.brtRunningSide": "Junto a los bordillos",
+  "street.brtPassingLanes": "Carriles de adelantamiento en las estaciones",
   "street.kerbHeightHelp":
     "Altura del bordillo o andén sobre la calzada. Vacío: no se comprueba. Las comprobaciones avisan si el escalón hasta el piso del vehículo es demasiado alto para subir sin escalón.",
   "capacity.street.together":

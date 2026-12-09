@@ -1823,6 +1823,11 @@ export const editorsYo = {
   "street.stopLengthHelp":
     "Gígùn ibùdó lẹ́gbẹ̀ẹ́ etí ọ̀nà. Òfo: a kò ṣàyẹ̀wò. Àwọn àyẹ̀wò ń kìlọ̀ tí ó bá kúrú ju ohun tí àwọn ààyè ìwọlé nílò.",
   "street.kerbHeight": "Gíga etí ọ̀nà (mm)",
+  "street.brtRunning": "Ọ̀nà bọ́ọ̀sì",
+  "street.brtRunningUnset": "Kò tíì ṣètò",
+  "street.brtRunningMedian": "Ní àárín ọ̀nà",
+  "street.brtRunningSide": "Lẹ́gbẹ̀ẹ́ etí ọ̀nà",
+  "street.brtPassingLanes": "Ọ̀nà ìkọjá ní àwọn ibùdó",
   "street.kerbHeightHelp":
     "Gíga etí ọ̀nà tàbí pèpéle lókè ojú pópó. Òfo: a kò ṣàyẹ̀wò. Àwọn àyẹ̀wò ń kìlọ̀ tí àtẹ̀gùn dé ilẹ̀ ọkọ̀ bá ga jù fún wíwọlé láìsí àtẹ̀gùn.",
   "capacity.street.together":

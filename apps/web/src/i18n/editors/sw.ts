@@ -1874,6 +1874,11 @@ export const editorsSw = {
   "street.stopLengthHelp":
     "Urefu wa kituo kando ya ukingo. Tupu: hakikaguliwi. Ukaguzi huonya kikiwa kifupi kuliko maeneo ya kupakia yanavyohitaji.",
   "street.kerbHeight": "Kimo cha ukingo (mm)",
+  "street.brtRunning": "Njia ya mabasi",
+  "street.brtRunningUnset": "Haijawekwa",
+  "street.brtRunningMedian": "Katikati ya barabara",
+  "street.brtRunningSide": "Kando ya kingo",
+  "street.brtPassingLanes": "Njia za kupita vituoni",
   "street.kerbHeightHelp":
     "Kimo cha ukingo au jukwaa juu ya barabara. Tupu: hakikaguliwi. Ukaguzi huonya ngazi hadi sakafu ya gari ikiwa kubwa mno kupanda bila ngazi.",
   "capacity.street.together":

@@ -23,6 +23,14 @@ export interface SavedPoint {
   kerb_height_mm?: number;
 }
 
+/** How a BRT line's busway is laid out. */
+export interface BrtLayout {
+  /** In the middle of the road, or along the kerbs; absent: not set. */
+  running?: "median" | "side";
+  /** Stations have a passing lane, so buses can overtake a bus standing at the platform. */
+  passing_lanes?: boolean;
+}
+
 /** One street line: what the planner drew and set, plus the route last computed from it. */
 export interface SavedStreetLine {
   /** Stable id, so comments stay on the line when lines before it are deleted; absent on lines saved before ids. */
@@ -45,6 +53,8 @@ export interface SavedStreetLine {
    * `depotId` and chosen again when the line or the depots change. New lines start with it.
    */
   depotAuto?: boolean;
+  /** BRT lines: how the busway is laid out (for the BRT corridor check); absent when not set. */
+  brt?: BrtLayout;
   /** The terminals the depot runs serve, as indexes into `points`. */
   depotStops: { out?: number; in?: number };
   /**

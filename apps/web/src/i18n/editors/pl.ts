@@ -1935,6 +1935,11 @@ export const editorsPl = {
   "street.stopLengthHelp":
     "Długość przystanku wzdłuż krawężnika. Puste: bez kontroli. Kontrole ostrzegają, gdy jest krótszy, niż potrzebują stanowiska.",
   "street.kerbHeight": "Wysokość krawężnika (mm)",
+  "street.brtRunning": "Buspas",
+  "street.brtRunningUnset": "Nie ustawiono",
+  "street.brtRunningMedian": "Na środku jezdni",
+  "street.brtRunningSide": "Przy krawężnikach",
+  "street.brtPassingLanes": "Pasy do wyprzedzania na stacjach",
   "street.kerbHeightHelp":
     "Wysokość krawężnika lub peronu nad jezdnią. Puste: bez kontroli. Kontrole ostrzegają, gdy stopień do podłogi pojazdu jest za duży do wsiadania bez stopni.",
   "capacity.street.together":

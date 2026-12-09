@@ -11,6 +11,11 @@ export const workspaceUiVi = {
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checkRule.brt_corridor": "Bố trí hành lang BRT",
+  "checks.brtSide":
+    "{line}: làn xe buýt chạy dọc mép đường, nơi xe rẽ, xe đỗ và giao hàng gây cản trở. BRT Standard chấm điểm cao nhất cho làn ở giữa đường.",
+  "checks.brtNoPassing":
+    "{line}: các nhà ga không có làn vượt, nên xe đang đỗ ở sân ga giữ chân xe phía sau và tuyến tốc hành không vượt được. BRT Standard khuyến nghị làn vượt tại nhà ga.",
   "checkRule.stop_length": "Chiều dài điểm dừng cho các vị trí đón khách",
   "checkRule.step_free_stops": "Lên xe không bậc tại điểm dừng",
   "checks.stopShort":

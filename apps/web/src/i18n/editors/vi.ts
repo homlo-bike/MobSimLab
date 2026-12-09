@@ -1816,6 +1816,11 @@ export const editorsVi = {
   "street.stopLengthHelp":
     "Chiều dài điểm dừng dọc mép vỉa hè. Để trống: không kiểm tra. Kiểm tra cảnh báo khi ngắn hơn mức các vị trí đón khách cần.",
   "street.kerbHeight": "Chiều cao vỉa (mm)",
+  "street.brtRunning": "Làn xe buýt",
+  "street.brtRunningUnset": "Chưa đặt",
+  "street.brtRunningMedian": "Giữa đường",
+  "street.brtRunningSide": "Dọc mép đường",
+  "street.brtPassingLanes": "Làn vượt tại nhà ga",
   "street.kerbHeightHelp":
     "Chiều cao mép vỉa hoặc sân đỗ so với mặt đường. Để trống: không kiểm tra. Kiểm tra cảnh báo khi bậc lên sàn xe quá cao để lên xe không bậc.",
   "capacity.street.together":

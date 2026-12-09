@@ -1791,6 +1791,11 @@ export const editorsJa = {
   "street.stopLengthHelp":
     "縁石に沿った停留所の長さ。空欄：チェックしません。乗降場所に必要な長さより短いとチェックが警告します。",
   "street.kerbHeight": "縁石の高さ (mm)",
+  "street.brtRunning": "バス専用レーン",
+  "street.brtRunningUnset": "未設定",
+  "street.brtRunningMedian": "道路中央",
+  "street.brtRunningSide": "縁石沿い",
+  "street.brtPassingLanes": "駅の追い越し車線",
   "street.kerbHeightHelp":
     "車道からの縁石またはホームの高さ。空欄：チェックしません。車両の床までの段差が段差なし乗降には大きすぎるとチェックが警告します。",
   "capacity.street.together":
