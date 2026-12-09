@@ -10,6 +10,14 @@ export const workspaceUiHi = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checkRule.stop_length": "लोडिंग स्थानों के लिए स्टॉप की लंबाई",
+  "checkRule.step_free_stops": "स्टॉप पर बिना सीढ़ी चढ़ना",
+  "checks.stopShort":
+    "{line}: स्टॉप {stop} की लंबाई {length} है, पर {vehicle} वाहनों के {areas} लोडिंग स्थानों को {need} चाहिए। बसें स्टॉप के पीछे लेन में कतार लगाती हैं।",
+  "checks.stopStepUp":
+    "{line}: स्टॉप {stop}: कर्ब {kerb} ऊँचा है और वाहन का फ़र्श {floor}, ऊपर का कदम {step}, {limit} से अधिक। बिना सीढ़ी चढ़ने के लिए कर्ब ऊँचा करें।",
+  "checks.stopStepDown":
+    "{line}: स्टॉप {stop}: कर्ब {kerb} ऊँचा है, वाहन के {floor} फ़र्श से {step} ऊपर, {limit} से अधिक। कर्ब नीचा करें, वरना दरवाज़े उसके ऊपर नहीं खुल सकते।",
   "checkRule.platform_width": "प्लेटफ़ॉर्म की चौड़ाई",
   "checkRule.platform_alignment": "मोड़ या ढलान पर प्लेटफ़ॉर्म",
   "checks.platformWidthSide":

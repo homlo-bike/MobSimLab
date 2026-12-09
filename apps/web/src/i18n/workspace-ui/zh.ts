@@ -10,6 +10,14 @@ export const workspaceUiZh = {
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checkRule.stop_length": "站点长度与上下客车位",
+  "checkRule.step_free_stops": "站点无台阶上下车",
+  "checks.stopShort":
+    "{line}：站点 {stop} 长 {length}，但 {areas} 个上下客车位（车长 {vehicle}）需要 {need}。公交车会在站后车道排队。",
+  "checks.stopStepUp":
+    "{line}：站点 {stop}：路缘高 {kerb}，车辆地板 {floor}，向上台阶 {step}，超过 {limit}。请加高路缘以实现无台阶上下车。",
+  "checks.stopStepDown":
+    "{line}：站点 {stop}：路缘高 {kerb}，比车辆地板 {floor} 高 {step}，超过 {limit}。请降低路缘，否则车门无法在其上方打开。",
   "checkRule.platform_width": "站台宽度",
   "checkRule.platform_alignment": "曲线或坡道上的站台",
   "checks.platformWidthSide":

@@ -11,6 +11,14 @@ export const workspaceUiTe = {
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
+  "checkRule.stop_length": "లోడింగ్ ప్రాంతాలకు స్టాప్ పొడవు",
+  "checkRule.step_free_stops": "స్టాప్‌ల వద్ద మెట్టు లేకుండా ఎక్కడం",
+  "checks.stopShort":
+    "{line}: స్టాప్ {stop} పొడవు {length}, కానీ {vehicle} వాహనాల {areas} లోడింగ్ ప్రాంతాలకు {need} కావాలి. బస్సులు స్టాప్ వెనుక లేన్‌లో వరుసగా నిలుస్తాయి.",
+  "checks.stopStepUp":
+    "{line}: స్టాప్ {stop}: కర్బ్ ఎత్తు {kerb}, వాహన నేల {floor}, పైకి మెట్టు {step}, {limit} కంటే ఎక్కువ. మెట్టు లేకుండా ఎక్కడానికి కర్బ్‌ను ఎత్తండి.",
+  "checks.stopStepDown":
+    "{line}: స్టాప్ {stop}: కర్బ్ ఎత్తు {kerb}, వాహన నేల {floor} కంటే {step} పైన, {limit} కంటే ఎక్కువ. కర్బ్‌ను తగ్గించండి, లేకపోతే తలుపులు దానిపై తెరుచుకోవు.",
   "checkRule.platform_width": "ప్లాట్‌ఫామ్ వెడల్పు",
   "checkRule.platform_alignment": "వంపు లేదా వాలుపై ప్లాట్‌ఫామ్‌లు",
   "checks.platformWidthSide":

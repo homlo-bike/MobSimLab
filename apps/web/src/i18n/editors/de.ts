@@ -1893,6 +1893,12 @@ export const editorsDe = {
   "street.loadingAreas": "Halteplätze",
   "street.loadingAreasHelp":
     "Busse, die an dieser Haltestelle gleichzeitig Fahrgäste aufnehmen können. Leer: der Wert der Bibliothek. Teilen sich Linien die Haltestelle, zählt die größte Zahl.",
+  "street.stopLength": "Länge (m)",
+  "street.stopLengthHelp":
+    "Länge der Haltestelle entlang der Bordsteinkante. Leer: nicht geprüft. Die Prüfungen warnen, wenn sie kürzer ist, als die Halteplätze brauchen.",
+  "street.kerbHeight": "Bordhöhe (mm)",
+  "street.kerbHeightHelp":
+    "Höhe des Bordsteins oder Bahnsteigs über der Fahrbahn. Leer: nicht geprüft. Die Prüfungen warnen, wenn die Stufe zum Fahrzeugboden für stufenloses Einsteigen zu groß ist.",
   "capacity.street.together":
     "Alle Straßenlinien fuhren zusammen: Busse verschiedener Linien treffen sich an gemeinsamen Haltestellen und stauen sich, wenn alle Halteplätze belegt sind.",
   "acc.title": "Erreichbarkeit von Zielen",

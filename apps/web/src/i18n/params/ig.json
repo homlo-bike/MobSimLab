@@ -749,7 +749,10 @@
     "road.count_geh_ok": "Ịme ihe ka okporo ụzọ, ọgụgụ okporo ụzọ: ọgụgụ zuru mgbe GEH n'etiti ụgbọ ala a gụrụ na nke e mere ka ha kwa elekere dị n'okpuru uru a",
     "street.stop_junction_clearance_m": "Ụzọ okporo ámá: dọọ aka ná ntị mgbe ebe nkwụsị dị nso karịa nke a na nkwụkọ ụzọ dị n'ihu",
     "analysis.transfer_walk_max_m": "Nlele: ije ụkwụ kachasị ogologo n'etiti ebe nkwụsị kacha nso nke ụzọ abụọ na-agafe, iji gbanwee",
-    "platform.min_radius_m": "Radius kacha nta nke ụzọ ụgbọ oloko n'akụkụ ikpo okwu"
+    "platform.min_radius_m": "Radius kacha nta nke ụzọ ụgbọ oloko n'akụkụ ikpo okwu",
+    "street.stop_berth_extra_m": "Ogologo ebe nkwụsị: ogologo nsọtụ nke bọs ọ bụla chọrọ karịa ogologo nke ya",
+    "street.vehicle_floor_height_mm": "Ịdị elu ala bọs n'ọnụ ụzọ karịa okporo ámá",
+    "street.stop_max_step_mm": "Ịbanye n'enweghị steepụ: steepụ kachasị ibu n'etiti nsọtụ na ala bọs"
   },
   "units": {
     "US$ million each (2023, PPP)": "nde US$ nke ọ bụla (2023, PPP)",

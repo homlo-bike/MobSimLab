@@ -11,6 +11,14 @@ export const workspaceUiKo = {
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checkRule.stop_length": "승하차 구역에 대한 정류장 길이",
+  "checkRule.step_free_stops": "정류장의 단차 없는 승차",
+  "checks.stopShort":
+    "{line}: 정류장 {stop}의 길이는 {length}이지만 {vehicle} 차량의 승하차 구역 {areas}곳에는 {need}가 필요합니다. 버스가 정류장 뒤 차로에 줄을 섭니다.",
+  "checks.stopStepUp":
+    "{line}: 정류장 {stop}: 연석 높이 {kerb}, 차량 바닥 {floor}, 오르는 단차 {step}로 {limit}를 넘습니다. 단차 없는 승차를 위해 연석을 높이세요.",
+  "checks.stopStepDown":
+    "{line}: 정류장 {stop}: 연석 높이 {kerb}가 차량 바닥 {floor}보다 {step} 높아 {limit}를 넘습니다. 연석을 낮추지 않으면 문이 그 위로 열리지 않습니다.",
   "checkRule.platform_width": "승강장 폭",
   "checkRule.platform_alignment": "곡선이나 경사 위 승강장",
   "checks.platformWidthSide":

@@ -11,6 +11,14 @@ export const workspaceUiId = {
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
+  "checkRule.stop_length": "Panjang halte untuk area naik-turunnya",
+  "checkRule.step_free_stops": "Naik tanpa anak tangga di halte",
+  "checks.stopShort":
+    "{line}: halte {stop} panjangnya {length}, tetapi {areas} area naik-turun untuk kendaraan {vehicle} membutuhkan {need}. Bus mengantre di lajur di belakang halte.",
+  "checks.stopStepUp":
+    "{line}: halte {stop}: tinggi trotoar {kerb} dan lantai kendaraan {floor}, undakan naik {step}, lebih dari {limit}. Tinggikan trotoar untuk naik tanpa anak tangga.",
+  "checks.stopStepDown":
+    "{line}: halte {stop}: tinggi trotoar {kerb}, {step} di atas lantai kendaraan {floor}, lebih dari {limit}. Rendahkan trotoar, atau pintu tidak bisa terbuka di atasnya.",
   "checkRule.platform_width": "Lebar peron",
   "checkRule.platform_alignment": "Peron di tikungan atau tanjakan",
   "checks.platformWidthSide":

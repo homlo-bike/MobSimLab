@@ -11,6 +11,14 @@ export const workspaceUiNl = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checkRule.stop_length": "Haltelengte voor haar halteplaatsen",
+  "checkRule.step_free_stops": "Drempelloos instappen bij haltes",
+  "checks.stopShort":
+    "{line}: halte {stop} is {length} lang, maar {areas} halteplaatsen voor voertuigen van {vehicle} hebben {need} nodig. Bussen wachten in de rijstrook achter de halte.",
+  "checks.stopStepUp":
+    "{line}: halte {stop}: de rand is {kerb} hoog en de vloer {floor}, een opstap van {step}, meer dan {limit}. Verhoog de rand voor drempelloos instappen.",
+  "checks.stopStepDown":
+    "{line}: halte {stop}: de rand is {kerb} hoog, {step} boven de vloer van {floor}, meer dan {limit}. Verlaag de rand, anders kunnen de deuren er niet boven open.",
   "checkRule.platform_width": "Perronbreedte",
   "checkRule.platform_alignment": "Perrons in bochten of op hellingen",
   "checks.platformWidthSide":

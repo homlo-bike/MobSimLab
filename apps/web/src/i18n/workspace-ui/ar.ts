@@ -10,6 +10,14 @@ export const workspaceUiAr = {
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
+  "checkRule.stop_length": "طول المحطة لمواقف الصعود فيها",
+  "checkRule.step_free_stops": "الصعود بلا درج في المحطات",
+  "checks.stopShort":
+    "{line}: طول المحطة {stop} هو {length}، لكن {areas} مواقف صعود لمركبات طولها {vehicle} تحتاج {need}. تنتظر الحافلات في المسار خلف المحطة.",
+  "checks.stopStepUp":
+    "{line}: المحطة {stop}: ارتفاع الرصيف {kerb} وأرضية المركبة {floor}، درجة صعود قدرها {step}، أكثر من {limit}. ارفع الرصيف للصعود بلا درج.",
+  "checks.stopStepDown":
+    "{line}: المحطة {stop}: ارتفاع الرصيف {kerb}، أعلى بـ{step} من أرضية المركبة البالغة {floor}، أكثر من {limit}. اخفض الرصيف، وإلا فلن تنفتح الأبواب فوقه.",
   "checkRule.platform_width": "عرض الرصيف",
   "checkRule.platform_alignment": "أرصفة على منحنيات أو منحدرات",
   "checks.platformWidthSide":

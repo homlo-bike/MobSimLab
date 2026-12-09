@@ -10,6 +10,14 @@ export const workspaceUiYo = {
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
   "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",
+  "checkRule.stop_length": "Gígùn ibùdó fún àwọn ààyè ìwọlé rẹ̀",
+  "checkRule.step_free_stops": "Wíwọlé láìsí àtẹ̀gùn ní ibùdó",
+  "checks.stopShort":
+    "{line}: ibùdó {stop} gùn ní {length}, ṣùgbọ́n ààyè ìwọlé {areas} fún ọkọ̀ tó gùn ní {vehicle} nílò {need}. Àwọn bọ́ọ̀sì ń dúró ní ọ̀nà lẹ́yìn ibùdó.",
+  "checks.stopStepUp":
+    "{line}: ibùdó {stop}: etí ọ̀nà ga ní {kerb}, ilẹ̀ ọkọ̀ {floor}, àtẹ̀gùn sókè ti {step}, ju {limit} lọ. Gbé etí ọ̀nà sókè fún wíwọlé láìsí àtẹ̀gùn.",
+  "checks.stopStepDown":
+    "{line}: ibùdó {stop}: etí ọ̀nà ga ní {kerb}, {step} lókè ilẹ̀ ọkọ̀ ti {floor}, ju {limit} lọ. Rẹ etí ọ̀nà sílẹ̀, bí bẹ́ẹ̀ kọ́ ilẹ̀kùn kò ní ṣí lórí rẹ̀.",
   "checkRule.platform_width": "Fífẹ̀ pèpéle",
   "checkRule.platform_alignment": "Pèpéle lórí ìyípo tàbí ìtẹ̀sí",
   "checks.platformWidthSide":

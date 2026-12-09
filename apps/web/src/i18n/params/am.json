@@ -749,7 +749,10 @@
     "road.count_geh_ok": "የመንገድ ማስመሰል፣ የትራፊክ ቆጠራ፦ በተቆጠሩና በተመሰሉ በሰዓት መኪኖች መካከል ያለው GEH ከዚህ እሴት በታች ሲሆን ቆጠራው ተሟልቷል",
     "street.stop_junction_clearance_m": "የመንገድ መስመሮች፦ ማቆሚያ ከፊት ካለው መገናኛ ከዚህ በላይ ሲቀርብ አስጠንቅቅ",
     "analysis.transfer_walk_max_m": "ፍተሻዎች፦ ለመቀየር በሚገናኙ ሁለት መስመሮች ቅርብ ማቆሚያዎች መካከል ያለው ረጅሙ የእግር መንገድ",
-    "platform.min_radius_m": "ከመድረክ ጎን ያለው ሀዲድ ትንሹ ራዲየስ"
+    "platform.min_radius_m": "ከመድረክ ጎን ያለው ሀዲድ ትንሹ ራዲየስ",
+    "street.stop_berth_extra_m": "የማቆሚያ ርዝመት፦ እያንዳንዱ አውቶቡስ ከራሱ ርዝመት በላይ የሚፈልገው የጠርዝ ርዝመት",
+    "street.vehicle_floor_height_mm": "በበሮቹ ላይ የአውቶቡሱ ወለል ከመንገዱ ያለው ከፍታ",
+    "street.stop_max_step_mm": "ያለ ደረጃ መሳፈር፦ በጠርዙ እና በአውቶቡሱ ወለል መካከል ያለው ትልቁ ደረጃ"
   },
   "units": {
     "US$ million each (2023, PPP)": "ሚሊዮን US$ እያንዳንዱ (2023፣ PPP)",

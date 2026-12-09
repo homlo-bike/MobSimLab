@@ -357,7 +357,9 @@
     "d70e623e": "avaliação: benefício de lotação",
     "8947db2d": "avaliação: benefício de confiabilidade",
     "1a185e53": "verificação do percurso de transbordo",
-    "b6150b53": "verificação de plataformas em curva ou inclinação"
+    "b6150b53": "verificação de plataformas em curva ou inclinação",
+    "cc693d4f": "verificação do comprimento da paragem",
+    "e0851404": "verificação do embarque sem degrau"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Um autocarro parado numa paragem logo antes de um cruzamento bloqueia-o ou bloqueia as vias de viragem. Os guias de desenho de ruas colocam as paragens antes do cruzamento pelo menos um autocarro atrás da linha de paragem, ou depois do cruzamento. 0 desliga a verificação.",
     "f22a31ac": "Onde duas linhas se cruzam, os passageiros transbordam nas paragens mais próximas, e um percurso a pé de mais de umas centenas de metros faz perder passageiros. Paragens de ambas as linhas perto do cruzamento mantêm o transbordo curto.",
     "56485a4b": "A ETI INF coloca as plataformas novas junto a vias com pelo menos 300 m de raio: em curvas mais apertadas o vão entre as portas e a borda da plataforma é largo demais para embarcar com segurança e sem degrau. Secção a verificar.",
-    "2b99d742": "Nas curvas, as portas do meio ou as extremidades de um elétrico afastam-se da borda da plataforma. As paragens ficam melhor em reta; abaixo de cerca de 150 m os vãos são largos demais para cadeiras de rodas."
+    "2b99d742": "Nas curvas, as portas do meio ou as extremidades de um elétrico afastam-se da borda da plataforma. As paragens ficam melhor em reta; abaixo de cerca de 150 m os vãos são largos demais para cadeiras de rodas.",
+    "1865497d": "Cada zona de embarque tem o comprimento do autocarro mais alguns metros para entrar e sair atrás do da frente; a paragem precisa disso por cada zona.",
+    "e1e8ff82": "Os autocarros urbanos de piso rebaixado, os troleicarros e a maioria dos veículos BRT têm um piso de cerca de 320 a 360 mm nas portas.",
+    "163ccd31": "Os autocarros de turismo têm piso alto com degraus na porta; os interurbanos de entrada baixa cerca de 340 mm.",
+    "3453908d": "Um autocarro de piso rebaixado com ajoelhamento baixa a porta cerca de 70 mm; com um lancil elevado de 160 a 180 mm, o degrau restante vence-se com uma rampa curta.",
+    "742ffc18": "O BRT Standard espera embarque ao nível: a plataforma à altura do piso do autocarro, com apenas um pequeno vão."
   }
 }

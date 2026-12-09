@@ -11,6 +11,14 @@ export const workspaceUiHa = {
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
   "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checkRule.stop_length": "Tsawon tasha don wuraren lodinta",
+  "checkRule.step_free_stops": "Hawa ba tare da mataki ba a tashoshi",
+  "checks.stopShort":
+    "{line}: tasha {stop} tana da tsawon {length}, amma wuraren lodi {areas} na motoci masu tsawon {vehicle} suna buƙatar {need}. Bas-bas suna jira a layi a bayan tashar.",
+  "checks.stopStepUp":
+    "{line}: tasha {stop}: gefen hanya yana da tsayin {kerb}, benen abin hawa {floor}, matakin hawa na {step}, fiye da {limit}. Ɗaga gefen hanya don hawa ba tare da mataki ba.",
+  "checks.stopStepDown":
+    "{line}: tasha {stop}: gefen hanya yana da tsayin {kerb}, {step} sama da benen abin hawa na {floor}, fiye da {limit}. Rage gefen hanya, in ba haka ba ƙofofi ba za su buɗe a samansa ba.",
   "checkRule.platform_width": "Faɗin dandali",
   "checkRule.platform_alignment": "Dandali a kan lanƙwasa ko gangare",
   "checks.platformWidthSide":

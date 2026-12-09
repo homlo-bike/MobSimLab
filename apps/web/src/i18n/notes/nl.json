@@ -357,7 +357,9 @@
     "d70e623e": "beoordeling: baat van minder drukte",
     "8947db2d": "beoordeling: baat van betrouwbaarheid",
     "1a185e53": "controle van de overstaploopafstand",
-    "b6150b53": "controle van perrons in bochten of op hellingen"
+    "b6150b53": "controle van perrons in bochten of op hellingen",
+    "cc693d4f": "controle van de haltelengte",
+    "e0851404": "controle van drempelloos instappen"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Een bus die vlak voor een kruispunt aan een halte staat, blokkeert het kruispunt of de afslagstroken. Richtlijnen voor straatontwerp leggen haltes vóór het kruispunt minstens een buslengte achter de stopstreep, of voorbij het kruispunt. 0 zet de controle uit.",
     "f22a31ac": "Waar twee lijnen kruisen, stappen reizigers over bij hun dichtstbijzijnde haltes, en een looproute van meer dan een paar honderd meter kost reizigers. Haltes van beide lijnen dicht bij de kruising houden de overstap kort.",
     "56485a4b": "De TSI INF legt nieuwe perrons aan sporen met minstens 300 m boogstraal: in krappere bochten is de spleet tussen deuren en perronrand te breed om veilig en drempelloos in te stappen. Artikel te controleren.",
-    "2b99d742": "In bochten zwaaien de middelste deuren of de uiteinden van een tram weg van de perronrand. Haltes liggen het best op recht spoor; onder ongeveer 150 m zijn de spleten te breed voor rolstoelen."
+    "2b99d742": "In bochten zwaaien de middelste deuren of de uiteinden van een tram weg van de perronrand. Haltes liggen het best op recht spoor; onder ongeveer 150 m zijn de spleten te breed voor rolstoelen.",
+    "1865497d": "Elke halteplaats is zo lang als de bus plus enkele meters om achter de voorste bus in en uit te voegen; een halte heeft dat voor elke halteplaats nodig.",
+    "e1e8ff82": "Lagevloer-stadsbussen, trolleybussen en de meeste BRT-voertuigen hebben bij de deuren een vloer van ongeveer 320 tot 360 mm.",
+    "163ccd31": "Touringcars hebben hoge vloeren met treden in de deur; low-entry streekbussen ongeveer 340 mm.",
+    "3453908d": "Een knielende lagevloerbus laat zijn deur ongeveer 70 mm zakken; met een verhoogde rand van ongeveer 160 tot 180 mm overbrugt een korte oprijplaat de resterende stap.",
+    "742ffc18": "De BRT Standard verwacht instappen op perronhoogte: het perron op de hoogte van de busvloer, met slechts een kleine spleet."
   }
 }

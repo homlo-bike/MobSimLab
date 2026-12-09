@@ -11,6 +11,14 @@ export const workspaceUiPl = {
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checkRule.stop_length": "Długość przystanku dla jego stanowisk",
+  "checkRule.step_free_stops": "Wsiadanie bez stopni na przystankach",
+  "checks.stopShort":
+    "{line}: przystanek {stop} ma {length}, ale {areas} stanowisk dla pojazdów długości {vehicle} potrzebuje {need}. Autobusy czekają na pasie za przystankiem.",
+  "checks.stopStepUp":
+    "{line}: przystanek {stop}: krawężnik ma {kerb}, podłoga pojazdu {floor}, stopień w górę {step}, więcej niż {limit}. Podnieś krawężnik, aby wsiadać bez stopni.",
+  "checks.stopStepDown":
+    "{line}: przystanek {stop}: krawężnik ma {kerb}, {step} ponad podłogą pojazdu {floor}, więcej niż {limit}. Obniż krawężnik, inaczej drzwi nie otworzą się nad nim.",
   "checkRule.platform_width": "Szerokość peronu",
   "checkRule.platform_alignment": "Perony na łukach lub spadkach",
   "checks.platformWidthSide":

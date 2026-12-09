@@ -11,6 +11,14 @@ export const workspaceUiFr = {
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
   "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checkRule.stop_length": "Longueur de l'arrêt pour ses postes à quai",
+  "checkRule.step_free_stops": "Montée de plain-pied aux arrêts",
+  "checks.stopShort":
+    "{line} : l'arrêt {stop} mesure {length}, mais {areas} postes à quai pour des véhicules de {vehicle} demandent {need}. Les bus attendent dans la voie derrière l'arrêt.",
+  "checks.stopStepUp":
+    "{line} : arrêt {stop} : la bordure fait {kerb} et le plancher {floor}, une marche à monter de {step}, plus de {limit}. Rehaussez la bordure pour monter de plain-pied.",
+  "checks.stopStepDown":
+    "{line} : arrêt {stop} : la bordure fait {kerb}, {step} au-dessus du plancher de {floor}, plus de {limit}. Abaissez la bordure, sinon les portes ne peuvent pas s'ouvrir au-dessus.",
   "checkRule.platform_width": "Largeur de quai",
   "checkRule.platform_alignment": "Quais en courbe ou en pente",
   "checks.platformWidthSide":

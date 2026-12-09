@@ -6,7 +6,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { hashText } from "../../projects/inputKey";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import { fetchMainTiles, fetchStreetTile, loadWasmEngine } from "./engine";
-import { LinePanel, type PanelActions } from "./LinePanel";
+import { LinePanel, type PanelActions, type StopBuild } from "./LinePanel";
 import {
   drawLine,
   drawOtherLines,
@@ -34,6 +34,7 @@ import {
   routeKey,
   type RouteSurroundings,
   routesMore,
+  type SavedPoint,
   type SavedStreetLine,
   streetLineColor,
   unroutedParts,
@@ -320,6 +321,12 @@ export function StreetLineEditor({
       (savedRoute0?.points ?? []).flatMap((p, i) => (p.loading_areas ? [[i + 1, p.loading_areas]] : [])),
     ),
   );
+  // Length and kerb height the planner gave the stops, by point id, saved with the points.
+  const [stopBuild, setStopBuild] = useState<Record<number, StopBuild>>(() =>
+    Object.fromEntries(
+      (savedRoute0?.points ?? []).flatMap((p, i) => (buildOf(p) ? [[i + 1, buildOf(p)!]] : [])),
+    ),
+  );
   // A saved line still to be routed again shows as saved until its streets have loaded, and cannot be changed
   // before: with the streets unavailable, the panel showed "No points yet" for a line of 62 points (B094).
   const [waiting, setWaiting] = useState(savedRoute0 === null && (initial?.points.length ?? 0) > 0);
@@ -584,6 +591,8 @@ export function StreetLineEditor({
           const n = p.loading_areas;
           setStopAreas((m) => ({ ...m, [id]: n }));
         }
+        const b = buildOf(p);
+        if (id !== undefined && b) setStopBuild((m) => ({ ...m, [id]: b }));
         if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
       });
       if (saved.depot) v = e.setDepot(saved.depot);
@@ -1254,6 +1263,7 @@ export function StreetLineEditor({
             ...(p.kind !== "via" && stopFeatures[p.id]?.length ? { features: stopFeatures[p.id] } : {}),
             ...(p.kind !== "via" && p.design === "bay" ? { design: p.design } : {}),
             ...(p.kind !== "via" && stopAreas[p.id] ? { loading_areas: stopAreas[p.id] } : {}),
+            ...(p.kind !== "via" ? stopBuild[p.id] : {}),
           })),
           depot: depotId ? null : view.depot,
           ...(depotId ? { depotId } : {}),
@@ -1362,6 +1372,15 @@ export function StreetLineEditor({
         delete rest[id];
         return n === null ? rest : { ...rest, [id]: n };
       }),
+    setPointBuild: (id, field, value) =>
+      setStopBuild((m) => {
+        const own: StopBuild = { ...m[id] };
+        if (value === null) delete own[field];
+        else own[field] = value;
+        const rest = { ...m };
+        delete rest[id];
+        return Object.keys(own).length ? { ...rest, [id]: own } : rest;
+      }),
     setMode: (m) => {
       if (!engine.current || !rules) return;
       setVehicle(null);
@@ -1447,6 +1466,7 @@ export function StreetLineEditor({
       actions={actions}
       stopFeatures={stopFeatures}
       stopAreas={stopAreas}
+      stopBuild={stopBuild}
       defaultAreas={defaultAreas}
     />
   );
@@ -1493,4 +1513,13 @@ function StreetConsoleMessages({
   useConsoleMessage("error", source, statusFailed ? status : null);
   useConsoleMessage("error", source, error);
   return null;
+}
+
+/** Purpose: a saved stop's length and kerb height, or null when the planner set neither. */
+function buildOf(p: SavedPoint): StopBuild | null {
+  const b: StopBuild = {
+    ...(p.length_m !== undefined ? { length_m: p.length_m } : {}),
+    ...(p.kerb_height_mm !== undefined ? { kerb_height_mm: p.kerb_height_mm } : {}),
+  };
+  return Object.keys(b).length ? b : null;
 }

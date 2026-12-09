@@ -110,6 +110,7 @@ import { checkSettingsFrom } from "./checkRules";
 import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
 import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
 import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
+import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -1047,6 +1048,7 @@ export function Workspace({
     // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
     if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
     if (source === "platform-width") return onTab("preferences");
+    if (source === "stop-length" || source === "stop-step") return onTab("gis");
     if (tab !== "create") onTab("create");
     if (source === "street") {
       const i = savedStreet.findIndex((l) => l.id === lastStreetLine.current);
@@ -2100,6 +2102,7 @@ export function Workspace({
                   />
                 )}
                 {project && <PlatformWidthChecks railway={railway} values={designValues} />}
+                {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
                 {areaView && (
                   <AreaChecks
                     polygons={areaView.polygons}

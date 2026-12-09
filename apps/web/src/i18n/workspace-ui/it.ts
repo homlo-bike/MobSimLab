@@ -11,6 +11,14 @@ export const workspaceUiIt = {
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checkRule.stop_length": "Lunghezza della fermata per i suoi stalli",
+  "checkRule.step_free_stops": "Salita senza gradino alle fermate",
+  "checks.stopShort":
+    "{line}: la fermata {stop} è lunga {length}, ma {areas} stalli per veicoli di {vehicle} richiedono {need}. Gli autobus si accodano nella corsia dietro la fermata.",
+  "checks.stopStepUp":
+    "{line}: fermata {stop}: il cordolo è alto {kerb} e il pianale {floor}, un gradino in salita di {step}, più di {limit}. Alza il cordolo per salire senza gradino.",
+  "checks.stopStepDown":
+    "{line}: fermata {stop}: il cordolo è alto {kerb}, {step} sopra il pianale di {floor}, più di {limit}. Abbassa il cordolo, o le porte non possono aprirsi sopra.",
   "checkRule.platform_width": "Larghezza del marciapiede",
   "checkRule.platform_alignment": "Marciapiedi in curva o in pendenza",
   "checks.platformWidthSide":

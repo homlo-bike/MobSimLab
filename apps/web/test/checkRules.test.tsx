@@ -26,6 +26,7 @@ import { spacingGuidance } from "../src/features/walk/model";
 import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/walk/spacingChecks";
 import { transferFindings } from "../src/features/walk/transferChecks";
 import { platformWidthFindings } from "../src/features/railways/platformWidth";
+import { stopBuildFindings } from "../src/features/street-lines/stopBuildChecks";
 
 afterEach(cleanup);
 
@@ -333,5 +334,42 @@ describe("platform width", () => {
     ]);
     // Metro's side platforms and tram's island platforms are only checked where the railway has them.
     expect(platformWidthFindings(railway, { "metro.island_platform_width_m": 2 })).toEqual([]);
+  });
+});
+
+describe("stop length and step-free boarding", () => {
+  const doc = (mode: string, points: Record<string, unknown>[]) =>
+    ({
+      lines: [
+        {
+          name: "B1",
+          profile: { mode, length_m: 12 },
+          points: points.map((p) => ({ lonlat: [0, 0], kind: "stop", name: "A", ...p })),
+          view: { points: [] },
+        },
+      ],
+    }) as unknown as StreetLinesDoc;
+
+  it("skips stops whose length and kerb height are not set", () => {
+    expect(stopBuildFindings(doc("bus", [{}]), undefined)).toEqual([]);
+  });
+
+  it("flags a stop shorter than its loading areas need", () => {
+    const [f] = stopBuildFindings(doc("bus", [{ length_m: 20, loading_areas: 2 }]), undefined);
+    expect(f).toMatchObject({ kind: "length", areas: 2, vehicleM: 12 });
+    expect(f?.kind === "length" && f.needM).toBeGreaterThan(24);
+    expect(stopBuildFindings(doc("bus", [{ length_m: 40, loading_areas: 2 }]), undefined)).toEqual([]);
+  });
+
+  it("asks for level boarding at BRT stops, a small step at bus stops", () => {
+    // A 180 mm kerb leaves a step a bus may have, but not a BRT vehicle.
+    expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 180 }]), undefined)).toEqual([]);
+    expect(stopBuildFindings(doc("brt", [{ kerb_height_mm: 180 }]), undefined)).toMatchObject([
+      { kind: "step", kerbMm: 180 },
+    ]);
+    // A kerb far above the floor is flagged too.
+    expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 600 }]), undefined)[0]).toMatchObject({
+      kind: "step",
+    });
   });
 });

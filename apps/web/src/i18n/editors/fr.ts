@@ -1900,6 +1900,12 @@ export const editorsFr = {
   "street.loadingAreas": "Postes à quai",
   "street.loadingAreasHelp":
     "Bus pouvant prendre des voyageurs à cet arrêt en même temps. Vide : la valeur de la bibliothèque. Si des lignes partagent l’arrêt, le plus grand nombre compte.",
+  "street.stopLength": "Longueur (m)",
+  "street.stopLengthHelp":
+    "Longueur de l'arrêt le long de la bordure. Vide : non vérifié. Les vérifications avertissent si elle est plus courte que ce qu'il faut aux postes à quai.",
+  "street.kerbHeight": "Hauteur de bordure (mm)",
+  "street.kerbHeightHelp":
+    "Hauteur de la bordure ou du quai au-dessus de la chaussée. Vide : non vérifié. Les vérifications avertissent si la marche jusqu'au plancher est trop haute pour monter de plain-pied.",
   "capacity.street.together":
     "Toutes les lignes routières ont roulé ensemble : les bus de lignes différentes se croisent aux arrêts communs et font la queue quand tous les postes à quai sont pris.",
   "acc.title": "Accès aux destinations",

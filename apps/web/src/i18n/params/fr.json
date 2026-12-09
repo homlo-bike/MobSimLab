@@ -749,7 +749,10 @@
     "road.count_geh_ok": "Simulation routière, comptages : un comptage est atteint quand le GEH entre voitures comptées et simulées par heure est sous cette valeur",
     "street.stop_junction_clearance_m": "Lignes de rue : avertir quand un arrêt est plus près que ceci du carrefour suivant",
     "analysis.transfer_walk_max_m": "Vérifications : plus longue marche entre les arrêts les plus proches de deux lignes qui se croisent, pour la correspondance",
-    "platform.min_radius_m": "Plus petit rayon de la voie le long d'un quai"
+    "platform.min_radius_m": "Plus petit rayon de la voie le long d'un quai",
+    "street.stop_berth_extra_m": "Longueur de l'arrêt : bordure nécessaire à chaque bus au-delà de sa propre longueur",
+    "street.vehicle_floor_height_mm": "Hauteur du plancher du bus aux portes au-dessus de la chaussée",
+    "street.stop_max_step_mm": "Montée de plain-pied : plus grande marche entre la bordure et le plancher du bus"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

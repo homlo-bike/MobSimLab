@@ -1784,6 +1784,12 @@ export const editorsKo = {
   "street.loadingAreas": "승하차 자리",
   "street.loadingAreasHelp":
     "이 정류장에서 동시에 승객을 태울 수 있는 버스 수. 비우면 라이브러리 값. 여러 노선이 정류장을 함께 쓰면 가장 큰 수를 씁니다.",
+  "street.stopLength": "길이 (m)",
+  "street.stopLengthHelp":
+    "연석을 따라간 정류장 길이. 비움: 점검하지 않음. 승하차 구역에 필요한 길이보다 짧으면 점검이 경고합니다.",
+  "street.kerbHeight": "연석 높이 (mm)",
+  "street.kerbHeightHelp":
+    "차도에서 연석이나 승강장까지의 높이. 비움: 점검하지 않음. 차량 바닥까지의 단차가 단차 없는 승차에 너무 크면 점검이 경고합니다.",
   "capacity.street.together":
     "모든 도로 노선이 함께 운행했습니다. 다른 노선의 버스가 공유 정류장에서 만나고 승하차 자리가 모두 차면 줄을 섭니다.",
   "acc.title": "목적지 접근성",

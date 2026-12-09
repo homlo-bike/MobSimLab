@@ -1881,6 +1881,12 @@ export const editorsEs = {
   "street.loadingAreas": "Plazas de parada",
   "street.loadingAreasHelp":
     "Autobuses que pueden cargar viajeros en esta parada a la vez. Vacío: el valor de la biblioteca. Si varias líneas comparten la parada, cuenta el número mayor.",
+  "street.stopLength": "Longitud (m)",
+  "street.stopLengthHelp":
+    "Longitud de la parada a lo largo del bordillo. Vacío: no se comprueba. Las comprobaciones avisan si es más corta de lo que necesitan las zonas de carga.",
+  "street.kerbHeight": "Altura del bordillo (mm)",
+  "street.kerbHeightHelp":
+    "Altura del bordillo o andén sobre la calzada. Vacío: no se comprueba. Las comprobaciones avisan si el escalón hasta el piso del vehículo es demasiado alto para subir sin escalón.",
   "capacity.street.together":
     "Todas las líneas de calle circularon juntas: los autobuses de distintas líneas coinciden en las paradas compartidas y hacen cola cuando todas las plazas están ocupadas.",
   "acc.title": "Acceso a oportunidades",

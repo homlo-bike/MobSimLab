@@ -11,6 +11,14 @@ export const workspaceUiIg = {
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
   "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
+  "checkRule.stop_length": "Ogologo ebe nkwụsị maka ebe ịbanye ya",
+  "checkRule.step_free_stops": "Ịbanye n'enweghị steepụ n'ebe nkwụsị",
+  "checks.stopShort":
+    "{line}: ebe nkwụsị {stop} dị ogologo {length}, mana ebe ịbanye {areas} maka ụgbọ dị {vehicle} chọrọ {need}. Bọs na-eche n'ụzọ n'azụ ebe nkwụsị.",
+  "checks.stopStepUp":
+    "{line}: ebe nkwụsị {stop}: nsọtụ dị elu {kerb}, ala ụgbọ {floor}, steepụ ịrị elu nke {step}, karịa {limit}. Welie nsọtụ maka ịbanye n'enweghị steepụ.",
+  "checks.stopStepDown":
+    "{line}: ebe nkwụsị {stop}: nsọtụ dị elu {kerb}, {step} karịa ala ụgbọ nke {floor}, karịa {limit}. Wedata nsọtụ, ma ọ bụghị ya ọnụ ụzọ agaghị emeghe n'elu ya.",
   "checkRule.platform_width": "Obosara ikpo okwu",
   "checkRule.platform_alignment": "Ikpo okwu n'ebe ehulata ma ọ bụ mgbada",
   "checks.platformWidthSide":

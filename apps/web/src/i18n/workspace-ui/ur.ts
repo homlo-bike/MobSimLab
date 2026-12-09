@@ -10,6 +10,14 @@ export const workspaceUiUr = {
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checkRule.stop_length": "لوڈنگ جگہوں کے لیے اسٹاپ کی لمبائی",
+  "checkRule.step_free_stops": "اسٹاپوں پر بغیر سیڑھی سوار ہونا",
+  "checks.stopShort":
+    "{line}: اسٹاپ {stop} کی لمبائی {length} ہے، مگر {vehicle} گاڑیوں کی {areas} لوڈنگ جگہوں کو {need} چاہیے۔ بسیں اسٹاپ کے پیچھے لین میں قطار بناتی ہیں۔",
+  "checks.stopStepUp":
+    "{line}: اسٹاپ {stop}: کرب {kerb} اونچا ہے اور گاڑی کا فرش {floor}، اوپر کا قدم {step}، {limit} سے زیادہ۔ بغیر سیڑھی سوار ہونے کے لیے کرب اونچا کریں۔",
+  "checks.stopStepDown":
+    "{line}: اسٹاپ {stop}: کرب {kerb} اونچا ہے، گاڑی کے {floor} فرش سے {step} اوپر، {limit} سے زیادہ۔ کرب نیچا کریں، ورنہ دروازے اس کے اوپر نہیں کھل سکتے۔",
   "checkRule.platform_width": "پلیٹ فارم کی چوڑائی",
   "checkRule.platform_alignment": "موڑ یا ڈھلوان پر پلیٹ فارم",
   "checks.platformWidthSide":

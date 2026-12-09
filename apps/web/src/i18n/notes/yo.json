@@ -357,7 +357,9 @@
     "d70e623e": "ìgbéléwọ̀n: àǹfààní èrò tí ó dínkù",
     "8947db2d": "ìgbéléwọ̀n: àǹfààní ìgbẹ́kẹ̀lé",
     "1a185e53": "àyẹ̀wò ìrìn ìpààrọ̀",
-    "b6150b53": "àyẹ̀wò pèpéle lórí ìyípo tàbí ìtẹ̀sí"
+    "b6150b53": "àyẹ̀wò pèpéle lórí ìyípo tàbí ìtẹ̀sí",
+    "cc693d4f": "àyẹ̀wò gígùn ibùdó",
+    "e0851404": "àyẹ̀wò wíwọlé láìsí àtẹ̀gùn"
   },
   "rationale": {
     "009596c6": "Ẹrù ìtọ́kasí EN 15663 fún iṣẹ́ ìlú àti ìgbèríko ìlú; 6/m² gẹ́gẹ́ bí ìkún tó pọ̀ jù (crush).",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Bọ́ọ̀sì tó dúró ní ibùdó ṣáájú ìkóríta ń dí i tàbí àwọn ọ̀nà ìyípo. Àwọn ìtọ́sọ́nà àpẹẹrẹ ojú pópó ń gbé àwọn ibùdó ṣáájú ìkóríta sẹ́yìn ìlà ìdúró ní ó kéré tán gígùn bọ́ọ̀sì kan, tàbí kọjá ìkóríta. 0 ń pa àyẹ̀wò náà.",
     "f22a31ac": "Níbi tí ọ̀nà méjì ti pàdé, àwọn èrò ń pààrọ̀ ní àwọn ibùdó wọn tó súnmọ́ jùlọ, ìrìn tó ju ọgọ́rùn-ún mítà díẹ̀ lọ sì ń lé èrò lọ. Àwọn ibùdó ọ̀nà méjèèjì nítòsí ìkóríta ń jẹ́ kí ìpààrọ̀ kúrú.",
     "56485a4b": "TSI INF ń gbé àwọn pèpéle tuntun sí ẹ̀gbẹ́ ọ̀nà irin tí rédíọ̀sì rẹ̀ kò kéré ju 300 m: lórí ìyípo tó le jù, àlàfo láàárín ilẹ̀kùn àti etí pèpéle fẹ̀ jù fún wíwọlé láìléwu láìsí àtẹ̀gùn. Ìpín náà nílò àyẹ̀wò.",
-    "2b99d742": "Lórí ìyípo, àwọn ilẹ̀kùn àárín tàbí àwọn òpin ọkọ̀ tram ń yà kúrò ní etí pèpéle. Àwọn ibùdó dára jù lórí ọ̀nà irin tó tọ́; ní ìsàlẹ̀ nǹkan bí 150 m, àwọn àlàfo fẹ̀ jù fún kẹ̀kẹ́ arọ."
+    "2b99d742": "Lórí ìyípo, àwọn ilẹ̀kùn àárín tàbí àwọn òpin ọkọ̀ tram ń yà kúrò ní etí pèpéle. Àwọn ibùdó dára jù lórí ọ̀nà irin tó tọ́; ní ìsàlẹ̀ nǹkan bí 150 m, àwọn àlàfo fẹ̀ jù fún kẹ̀kẹ́ arọ.",
+    "1865497d": "Ààyè ìwọlé kọ̀ọ̀kan gùn tó bọ́ọ̀sì pẹ̀lú mítà díẹ̀ láti wọlé àti jáde lẹ́yìn bọ́ọ̀sì iwájú; ibùdó nílò èyí fún ààyè kọ̀ọ̀kan.",
+    "e1e8ff82": "Àwọn bọ́ọ̀sì ìlú onílẹ̀ kékeré, trolleybus àti ọ̀pọ̀ ọkọ̀ BRT ní ilẹ̀ tó tó 320 sí 360 mm ní ẹnu ilẹ̀kùn.",
+    "163ccd31": "Àwọn ọkọ̀ ìrìnàjò ní ilẹ̀ gíga pẹ̀lú àtẹ̀gùn ní ẹnu ilẹ̀kùn; àwọn bọ́ọ̀sì àárín ìlú onílé ìwọlé kékeré tó 340 mm.",
+    "3453908d": "Bọ́ọ̀sì onílẹ̀ kékeré tó ń kúnlẹ̀ ń rẹ ilẹ̀kùn rẹ̀ sílẹ̀ ní nǹkan bí 70 mm; pẹ̀lú etí ọ̀nà tí a gbé sókè ní nǹkan bí 160 sí 180 mm, àtẹ̀gùn tó kù ni rámpù kúkúrú ń kọjá.",
+    "742ffc18": "BRT Standard ń retí wíwọlé ní ìpele pèpéle: pèpéle ní gíga ilẹ̀ bọ́ọ̀sì, pẹ̀lú àlàfo kékeré nìkan."
   }
 }

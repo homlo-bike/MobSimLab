@@ -2577,6 +2577,32 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 1 | 1 | 3 | documented | unverified | [tcqsm3](#src-tcqsm3) | A loading area is the kerb space for one bus to board (TCQSM chapter 6). Most stops have one; busy shared stops often two or three. A stop's own number in the street line tool wins. |
 
+### Stop length: kerb length each bus needs beyond its own length
+
+`street.stop_berth_extra_m` · unit: m · used by: stop length check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 2 | 3 | 5 | documented | unverified | [tcqsm3](#src-tcqsm3) | Each loading area of a stop is as long as the bus plus a few metres to pull in and out behind the bus in front; a stop needs that for every loading area. |
+
+### Bus floor height at the doors above the road
+
+`street.vehicle_floor_height_mm` · unit: mm · used by: step-free boarding check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 320 | 340 | 360 | documented | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Low-floor city buses, trolleybuses and most BRT vehicles have a floor of about 320 to 360 mm at the doors. |
+| intercity_bus | 340 | 900 | 1100 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Coaches have high floors with steps inside the door; low-entry intercity buses about 340 mm. |
+
+### Step-free boarding: largest step between the kerb and the bus floor
+
+`street.stop_max_step_mm` · unit: mm · used by: step-free boarding check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 150 | 200 | 230 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | A kneeling low-floor bus lowers its door by about 70 mm; with a raised kerb of about 160 to 180 mm the step left is small enough for a short ramp. |
+| brt | 0 | 40 | 50 | documented | unverified | [itdp-brt-standard](#src-itdp-brt-standard) | The BRT Standard expects platform-level boarding: the platform at the height of the bus floor, with only a small gap. |
+
 ### Expected wait of a bus at traffic lights, per junction passed
 
 `street.junction_wait_signals_s` · unit: s · used by: street line running times and reliability check
@@ -5663,6 +5689,7 @@ and rationale per attribute: [`switches.yaml`](switches.yaml); geometry model:
 | <a id="src-worldbank-benefit-wdi"></a>`worldbank-benefit-wdi` | [World Bank World Development Indicators API: NY.GDP.PCAP.CN (GDP per capita, local currency), SL.EMP.TOTL.SP.ZS (employment to population ratio 15+), SP.POP.0014.TO.ZS (population 0–14), SP.POP.TOTL (population)](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) | free | CC BY 4.0 | 2026-11-09 | none |
 | <a id="src-paulley-2006"></a>`paulley-2006` | [Paulley, Balcombe, Mackett, Titheridge, Preston, Wardman, Shires, White: The demand for public transport: The effects of fares, quality of service, income and car ownership (Transport Policy 13(4), 295–306, 2006)](https://doi.org/10.1016/j.tranpol.2005.12.004) | paywalled | © Elsevier; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-litman-transit-elasticities"></a>`litman-transit-elasticities` | [Litman: Transit Price Elasticities and Cross-Elasticities (Victoria Transport Policy Institute, updated regularly)](https://www.vtpi.org/tranelas.pdf) | free | © VTPI; numbers cited as facts | 2026-11-16 | none |
+| <a id="src-itdp-brt-standard"></a>`itdp-brt-standard` | [ITDP, The BRT Standard (2024 edition): scoring of busway alignment, platform-level boarding and the gap between bus and platform](https://itdp.org/library/standards-and-guides/the-bus-rapid-transit-standard/) | free | © ITDP; numbers cited as facts | 2026-12-09 | search-snippet |
 | <a id="src-tcrp-118"></a>`tcrp-118` | [TCRP Report 118, Bus Rapid Transit Practitioner's Guide (2007), transit signal priority](https://www.trb.org/Publications/Blurbs/160002.aspx) | free | © National Academy of Sciences; numbers cited as facts | 2026-12-08 | none |
 | <a id="src-tcrp-94"></a>`tcrp-94` | [TCRP Report 94: Fare Policies, Structures and Technologies: Update (Transportation Research Board, 2003)](https://doi.org/10.17226/21948) | free | © National Academy of Sciences; numbers cited as facts | 2026-11-16 | none |
 | <a id="src-nchrp-716"></a>`nchrp-716` | [NCHRP Report 716: Travel Demand Forecasting: Parameters and Techniques (2012): trip rates, friction factors, mode choice coefficients, time-of-day factors](https://nap.nationalacademies.org/catalog/14665/travel-demand-forecasting-parameters-and-techniques) | free | © National Academy of Sciences; numbers cited as facts | 2026-11-16 | none |

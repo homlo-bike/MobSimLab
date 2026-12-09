@@ -11,6 +11,14 @@ export const workspaceUiEs = {
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",
+  "checkRule.stop_length": "Longitud de la parada para sus zonas de carga",
+  "checkRule.step_free_stops": "Subida sin escalón en las paradas",
+  "checks.stopShort":
+    "{line}: la parada {stop} mide {length}, pero {areas} zonas de carga para vehículos de {vehicle} necesitan {need}. Los autobuses esperan en el carril detrás de la parada.",
+  "checks.stopStepUp":
+    "{line}: parada {stop}: el bordillo mide {kerb} y el piso del vehículo {floor}, un escalón de subida de {step}, más de {limit}. Eleve el bordillo para subir sin escalón.",
+  "checks.stopStepDown":
+    "{line}: parada {stop}: el bordillo mide {kerb}, {step} por encima del piso del vehículo de {floor}, más de {limit}. Baje el bordillo, o las puertas no podrán abrirse sobre él.",
   "checkRule.platform_width": "Anchura del andén",
   "checkRule.platform_alignment": "Andenes en curva o en pendiente",
   "checks.platformWidthSide":

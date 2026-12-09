@@ -11,6 +11,14 @@ export const workspaceUiEn = {
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",
+  "checkRule.stop_length": "Stop length for its loading areas",
+  "checkRule.step_free_stops": "Step-free boarding at stops",
+  "checks.stopShort":
+    "{line}: stop {stop} is {length} long, but {areas} loading areas for {vehicle} vehicles need {need}. Buses queue in the lane behind the stop.",
+  "checks.stopStepUp":
+    "{line}: stop {stop}: the kerb is {kerb} high and the vehicle floor {floor}, a step up of {step}, more than {limit}. Raise the kerb for step-free boarding.",
+  "checks.stopStepDown":
+    "{line}: stop {stop}: the kerb is {kerb} high, {step} above the vehicle floor of {floor}, more than {limit}. Lower the kerb, or the doors cannot open over it.",
   "checkRule.platform_width": "Platform width",
   "checkRule.platform_alignment": "Platforms on curves or slopes",
   "checks.platformWidthSide":

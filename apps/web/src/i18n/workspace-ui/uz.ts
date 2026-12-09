@@ -11,6 +11,14 @@ export const workspaceUiUz = {
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checkRule.stop_length": "Yuklash joylari uchun bekat uzunligi",
+  "checkRule.step_free_stops": "Bekatlarda zinasiz chiqish",
+  "checks.stopShort":
+    "{line}: {stop} bekati {length} uzun, lekin {vehicle} transport uchun {areas} yuklash joyiga {need} kerak. Avtobuslar bekat orqasidagi yo‘lakda navbat kutadi.",
+  "checks.stopStepUp":
+    "{line}: {stop} bekati: bordyur {kerb} baland, transport poli {floor}, yuqoriga pog‘ona {step}, {limit} dan ko‘p. Zinasiz chiqish uchun bordyurni ko‘taring.",
+  "checks.stopStepDown":
+    "{line}: {stop} bekati: bordyur {kerb} baland, transportning {floor} polidan {step} yuqori, {limit} dan ko‘p. Bordyurni pasaytiring, aks holda eshiklar uning ustida ochilmaydi.",
   "checkRule.platform_width": "Platforma kengligi",
   "checkRule.platform_alignment": "Burilish yoki qiyalikdagi platformalar",
   "checks.platformWidthSide":

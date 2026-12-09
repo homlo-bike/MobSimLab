@@ -11,6 +11,14 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checkRule.stop_length": "Haltestellenlänge für ihre Halteplätze",
+  "checkRule.step_free_stops": "Stufenloses Einsteigen an Haltestellen",
+  "checks.stopShort":
+    "{line}: Haltestelle {stop} ist {length} lang, aber {areas} Halteplätze für Fahrzeuge von {vehicle} brauchen {need}. Busse stauen sich in der Spur hinter der Haltestelle.",
+  "checks.stopStepUp":
+    "{line}: Haltestelle {stop}: Der Bord ist {kerb} hoch, der Fahrzeugboden {floor}, eine Stufe von {step} nach oben, mehr als {limit}. Erhöhen Sie den Bord für stufenloses Einsteigen.",
+  "checks.stopStepDown":
+    "{line}: Haltestelle {stop}: Der Bord ist {kerb} hoch, {step} über dem Fahrzeugboden von {floor}, mehr als {limit}. Senken Sie den Bord, sonst lassen sich die Türen nicht darüber öffnen.",
   "checkRule.platform_width": "Bahnsteigbreite",
   "checkRule.platform_alignment": "Bahnsteige in Bögen oder Neigungen",
   "checks.platformWidthSide":

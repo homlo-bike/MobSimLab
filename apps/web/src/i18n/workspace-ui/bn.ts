@@ -10,6 +10,14 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checkRule.stop_length": "লোডিং জায়গার জন্য স্টপের দৈর্ঘ্য",
+  "checkRule.step_free_stops": "স্টপে ধাপহীন ওঠা",
+  "checks.stopShort":
+    "{line}: স্টপ {stop} {length} লম্বা, কিন্তু {vehicle} যানের {areas}টি লোডিং জায়গার জন্য {need} দরকার। বাস স্টপের পিছনের লেনে সারি দেয়।",
+  "checks.stopStepUp":
+    "{line}: স্টপ {stop}: কার্ব {kerb} উঁচু, যানের মেঝে {floor}, উপরে ওঠার ধাপ {step}, {limit}-এর বেশি। ধাপহীন ওঠার জন্য কার্ব উঁচু করুন।",
+  "checks.stopStepDown":
+    "{line}: স্টপ {stop}: কার্ব {kerb} উঁচু, যানের {floor} মেঝের চেয়ে {step} উপরে, {limit}-এর বেশি। কার্ব নিচু করুন, নইলে দরজা এর উপর খুলতে পারবে না।",
   "checkRule.platform_width": "প্ল্যাটফর্মের প্রস্থ",
   "checkRule.platform_alignment": "বাঁক বা ঢালে প্ল্যাটফর্ম",
   "checks.platformWidthSide":
