@@ -38,6 +38,10 @@ export interface Project {
   visibility: "private" | "public";
   /** The agents chat's shared tab is open to every member and their agents; absent from older servers. */
   agentChatShared?: boolean;
+  /** The project's Owners let its Viewers comment; absent from older servers. */
+  viewersComment?: boolean;
+  /** The caller may comment on the project's objects (a Viewer too while Viewers may); absent from older servers. */
+  canComment?: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;
@@ -108,7 +112,9 @@ export function shelfOf(p: Pick<Project, "myRole" | "viaPublic">): Shelf {
 export const can = {
   edit: (p: Pick<Project, "myRole">) => p.myRole === "owner" || p.myRole === "editor",
   manage: (p: Pick<Project, "myRole">) => p.myRole === "owner",
-  comment: (p: Pick<Project, "myRole">) => p.myRole !== "viewer",
+  comment: (p: Pick<Project, "myRole" | "canComment">) => p.canComment ?? p.myRole !== "viewer",
+  /** Owners and Editors delete anyone's comments. */
+  moderateComments: (p: Pick<Project, "myRole">) => p.myRole === "owner" || p.myRole === "editor",
 };
 
 /** One piece of the network for the buildings check: a line, a stop or station, or a street line's route. */
@@ -184,6 +190,11 @@ export function projectsApi(csrf: string) {
         visibility,
         ...(visibility === "public" && { licenceAccepted: true }),
       }).then((r) => r.project),
+    /** Let the project's Viewers comment on its objects, or stop them. Owners only. */
+    setViewersComment: (id: string, allowed: boolean) =>
+      send<{ project: Project }>("PUT", `${one(id)}/viewers-comment`, csrf, { allowed }).then(
+        (r) => r.project,
+      ),
     /** The plugins the project can use, with whether each is on (ADR-0036 §9). */
     plugins: (id: string) =>
       get<{ plugins?: ProjectPlugin[]; limits?: PluginLimits }>(`${one(id)}/plugins`).then((r) => {

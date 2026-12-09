@@ -4,10 +4,13 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  Optional,
 } from "@nestjs/common";
-import { agentProjectFilter } from "../agents/agent-call";
-import { sql } from "kysely";
-import { DATABASE, type Database } from "../db/database";
+import { agentCall, agentProjectFilter } from "../agents/agent-call";
+import { type ExpressionBuilder, sql } from "kysely";
+import { LiveHub } from "../collab/live.hub";
+import { DATABASE, type Database, type DB } from "../db/database";
+import { type Participants, projectParticipants } from "../projects/participants";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { narrowToToken } from "../iam/api-tokens";
 
@@ -29,10 +32,28 @@ export const COMMENT_OBJECT_TYPES = [
 ] as const;
 export type CommentObjectType = (typeof COMMENT_OBJECT_TYPES)[number];
 
+/**
+ * The status of a thread, kept on its first comment (migration 0038): open; resolved (dealt with); dismissed (closed
+ * without action); archived (hidden from its object, still listed in the Comments tab).
+ */
+export const COMMENT_STATUSES = ["open", "resolved", "dismissed", "archived"] as const;
+export type CommentStatus = (typeof COMMENT_STATUSES)[number];
+
+/** Most people and agent sessions one comment can @-mention. */
+export const MAX_COMMENT_MENTIONS = 50;
+/** Refusal of an @-mention of someone who is not a member or agent session of the project. */
+export const NOT_IN_PROJECT = "you can only mention the project's members and their agent sessions in it";
+
+/** Who a comment @-mentions: people (user ids) and agent sessions (connection ids). */
+export interface CommentMentions {
+  people: string[];
+  agents: string[];
+}
+
 /** Most comments a project can hold, so one project cannot fill the database. */
 export const MAX_COMMENTS_PER_PROJECT = 20_000;
 
-/** One comment as the web app sees it. Replies carry `parentId`; only a thread's first comment can be resolved. */
+/** One comment as the web app sees it. Replies carry `parentId`; only a thread's first comment has a status. */
 export interface ProjectComment {
   id: string;
   objectType: CommentObjectType;
@@ -40,10 +61,19 @@ export interface ProjectComment {
   parentId: string | null;
   body: string;
   author: { id: string; displayName: string | null } | null;
+  /** The agent session that wrote it for `author` (its client's name), or null when the person wrote it. */
+  agent: { name: string } | null;
   createdAt: string;
   editedAt: string | null;
+  /** The thread's status (a reply is always open). */
+  status: CommentStatus;
+  /** When and by whom the status last left open (resolved, dismissed or archived); null while open. */
   resolvedAt: string | null;
   resolvedBy: { id: string; displayName: string | null } | null;
+  /** Who it @-mentions. */
+  mentions: CommentMentions;
+  /** It @-mentions the reader (the person, or the reading agent session). */
+  toReader: boolean;
   /** Opened from a .mslab file: its author and resolver are the names the file kept (`fileAuthor`, `fileResolvedBy`). */
   fromFile: boolean;
   fileAuthor: string | null;
@@ -57,7 +87,7 @@ export const MAX_NOTICES = 50;
 /** The count of new comments stops here; the bell shows "99+" well before. */
 export const NOTICE_COUNT_CAP = 1000;
 
-/** A new comment or reply on one of the caller's projects, for the bell (`GET /api/comments/new`). */
+/** A new comment or reply on one of the caller's projects, for the console (`GET /api/comments/new`). */
 export interface CommentNotice extends ProjectComment {
   projectId: string;
   projectName: string;
@@ -75,6 +105,7 @@ export class CommentsService {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
+    @Optional() private readonly live?: LiveHub,
   ) {}
 
   /** Purpose: every comment of a project the caller may read, oldest first. */
@@ -86,7 +117,40 @@ export class CommentsService {
       .orderBy("c.id")
       .limit(MAX_COMMENTS_PER_PROJECT)
       .execute();
-    return rows.map((r) => this.comment(r));
+    return rows.map((r) => this.comment(r, actor));
+  }
+
+  /**
+   * Purpose: who can be @-mentioned in a project's comments: its members and their live agent sessions in it.
+   * Anyone who may read the project. Reads only.
+   */
+  async participants(actor: ProjectActor, projectId: string): Promise<Participants> {
+    await this.projects.access(actor, projectId, "read");
+    return projectParticipants(this.db, projectId);
+  }
+
+  /** Purpose: the given mentions without repeats, refused unless all are members or agent sessions of the project. */
+  private async checkMentions(
+    db: Database,
+    projectId: string,
+    m?: CommentMentions,
+  ): Promise<CommentMentions> {
+    const people = [...new Set(m?.people ?? [])];
+    const agents = [...new Set(m?.agents ?? [])];
+    if (!people.length && !agents.length) return { people, agents };
+    if (people.length + agents.length > MAX_COMMENT_MENTIONS) throw new BadRequestException(NOT_IN_PROJECT);
+    const all = await projectParticipants(db, projectId);
+    if (
+      !people.every((id) => all.people.some((x) => x.id === id)) ||
+      !agents.every((id) => all.agents.some((x) => x.id === id))
+    )
+      throw new BadRequestException(NOT_IN_PROJECT);
+    return { people, agents };
+  }
+
+  /** Purpose: tell everyone with the project open that its comments changed, so their pages read them again. */
+  private changed(projectId: string): void {
+    this.live?.comments(projectId);
   }
 
   /**
@@ -96,10 +160,17 @@ export class CommentsService {
   async add(
     actor: ProjectActor,
     projectId: string,
-    input: { objectType: CommentObjectType; objectId: string; body: string; parentId?: string },
+    input: {
+      objectType: CommentObjectType;
+      objectId: string;
+      body: string;
+      parentId?: string;
+      mentions?: CommentMentions;
+    },
   ): Promise<ProjectComment> {
     const id = await this.db.transaction().execute(async (tx) => {
-      await this.projects.access(actor, projectId, "comment", tx, true);
+      await this.projects.commentAccess(actor, projectId, tx, true);
+      const mentions = await this.checkMentions(tx, projectId, input.mentions);
       let objectType = input.objectType;
       let objectId = input.objectId;
       if (input.parentId) {
@@ -127,6 +198,10 @@ export class CommentsService {
           edited_at: null,
           resolved_at: null,
           resolved_by: null,
+          connection_id: actor.agent?.connectionId ?? null,
+          agent_name: actor.agent ? actor.agent.client.slice(0, 200) || "agent" : null,
+          mention_users: mentions.people,
+          mention_agents: mentions.agents,
         })
         .returning("id")
         .executeTakeFirstOrThrow();
@@ -135,23 +210,46 @@ export class CommentsService {
         projectId,
         "comment.added",
         null,
-        { id: c.id, objectType, objectId, parentId: input.parentId ?? null, length: input.body.length },
+        {
+          id: c.id,
+          objectType,
+          objectId,
+          parentId: input.parentId ?? null,
+          length: input.body.length,
+          mentions: mentions.people.length + mentions.agents.length,
+        },
         tx,
       );
       return c.id;
     });
-    return this.one(projectId, id);
+    this.changed(projectId);
+    return this.one(projectId, id, actor);
   }
 
-  /** Purpose: change the text of one's own comment. The author only, while they may still comment. */
-  async edit(actor: ProjectActor, projectId: string, id: string, body: string): Promise<ProjectComment> {
+  /**
+   * Purpose: change the text of one's own comment, and with `mentions` who it @-mentions. The author only, while
+   * they may still comment; a comment an agent wrote is its session's to change, not its person's.
+   */
+  async edit(
+    actor: ProjectActor,
+    projectId: string,
+    id: string,
+    body: string,
+    mentions?: CommentMentions,
+  ): Promise<ProjectComment> {
     await this.db.transaction().execute(async (tx) => {
-      await this.projects.access(actor, projectId, "comment", tx, true);
+      await this.projects.commentAccess(actor, projectId, tx, true);
       const c = await this.row(tx, projectId, id);
-      if (c.author_id !== actor.userId) throw new ForbiddenException("you can only edit your own comments");
+      if (c.author_id !== actor.userId || c.connection_id !== (actor.agent?.connectionId ?? null))
+        throw new ForbiddenException("you can only edit your own comments");
+      const m = mentions ? await this.checkMentions(tx, projectId, mentions) : null;
       await tx
         .updateTable("collab.comment")
-        .set({ body, edited_at: new Date() })
+        .set({
+          body,
+          edited_at: new Date(),
+          ...(m ? { mention_users: m.people, mention_agents: m.agents } : {}),
+        })
         .where("id", "=", id)
         .execute();
       await this.projects.logProject(
@@ -163,12 +261,12 @@ export class CommentsService {
         tx,
       );
     });
-    return this.one(projectId, id);
+    this.changed(projectId);
+    return this.one(projectId, id, actor);
   }
 
   /**
-   * Purpose: mark a thread resolved, or open it again. Anyone who may comment. `id` must be the thread's first
-   * comment. Audit `comment.resolved` or `comment.reopened`.
+   * Purpose: mark a thread resolved, or open it again (`setStatus` with resolved or open).
    */
   async resolve(
     actor: ProjectActor,
@@ -176,41 +274,57 @@ export class CommentsService {
     id: string,
     resolved: boolean,
   ): Promise<ProjectComment> {
+    return this.setStatus(actor, projectId, id, resolved ? "resolved" : "open");
+  }
+
+  /**
+   * Purpose: set a thread's status: open, resolved, dismissed or archived. Anyone who may comment. `id` must be the
+   * thread's first comment. Audit `comment.resolved`, `comment.dismissed`, `comment.archived` or `comment.reopened`.
+   */
+  async setStatus(
+    actor: ProjectActor,
+    projectId: string,
+    id: string,
+    status: CommentStatus,
+  ): Promise<ProjectComment> {
+    let changed = false;
     await this.db.transaction().execute(async (tx) => {
-      await this.projects.access(actor, projectId, "comment", tx, true);
+      await this.projects.commentAccess(actor, projectId, tx, true);
       const c = await this.row(tx, projectId, id);
-      if (c.parent_id) throw new BadRequestException("only a whole thread can be resolved");
-      if ((c.resolved_at !== null) === resolved) return;
+      if (c.parent_id) throw new BadRequestException("only a whole thread has a status");
+      if (c.status === status) return;
+      changed = true;
       await tx
         .updateTable("collab.comment")
         .set(
-          resolved
-            ? { resolved_at: new Date(), resolved_by: actor.userId, file_resolved_by: null }
-            : { resolved_at: null, resolved_by: null, file_resolved_by: null },
+          status === "open"
+            ? { status, resolved_at: null, resolved_by: null, file_resolved_by: null }
+            : { status, resolved_at: new Date(), resolved_by: actor.userId, file_resolved_by: null },
         )
         .where("id", "=", id)
         .execute();
       await this.projects.logProject(
         actor,
         projectId,
-        resolved ? "comment.resolved" : "comment.reopened",
-        null,
-        { id, objectType: c.object_type, objectId: c.object_id },
+        status === "open" ? "comment.reopened" : `comment.${status}`,
+        { id, status: c.status },
+        { id, objectType: c.object_type, objectId: c.object_id, status },
         tx,
       );
     });
-    return this.one(projectId, id);
+    if (changed) this.changed(projectId);
+    return this.one(projectId, id, actor);
   }
 
   /**
-   * Purpose: delete a comment. Its author (while they may comment) or the project's Owner. Deleting a thread's
-   * first comment deletes its replies. Audit `comment.deleted` with the number of replies removed.
+   * Purpose: delete a comment. Its author (while they may comment) or the project's Owners and Editors. Deleting a
+   * thread's first comment deletes its replies. Audit `comment.deleted` with the number of replies removed.
    */
   async remove(actor: ProjectActor, projectId: string, id: string): Promise<void> {
     await this.db.transaction().execute(async (tx) => {
-      const role = await this.projects.access(actor, projectId, "comment", tx, true);
+      const role = await this.projects.commentAccess(actor, projectId, tx, true);
       const c = await this.row(tx, projectId, id);
-      if (c.author_id !== actor.userId && role !== "owner")
+      if (c.author_id !== actor.userId && role !== "owner" && role !== "editor")
         throw new ForbiddenException("you can only delete your own comments");
       const replies = await tx
         .selectFrom("collab.comment")
@@ -233,6 +347,7 @@ export class CommentsService {
         tx,
       );
     });
+    this.changed(projectId);
   }
 
   /**
@@ -241,8 +356,9 @@ export class CommentsService {
    * the bin or archived are left out, and so are public projects the caller only opens through their link.
    * Output: up to `MAX_NOTICES`, newest first, and the total (capped at `NOTICE_COUNT_CAP`). Reads only.
    */
-  async notices(userId: string): Promise<{ total: number; comments: CommentNotice[] }> {
+  async notices(userId: string): Promise<{ total: number; mentions: number; comments: CommentNotice[] }> {
     const seen = narrowToToken(agentProjectFilter());
+    const me = agentCall()?.connectionId ?? null;
     const base = this.db
       .selectFrom("collab.comment as c")
       .innerJoin("project.member as m", (j) =>
@@ -258,7 +374,7 @@ export class CommentsService {
       .$if(seen !== null && "except" in seen, (q) =>
         q.where("c.project_id", "not in", (seen as { except: string[] }).except),
       )
-      .where((eb) => eb.or([eb("c.author_id", "is", null), eb("c.author_id", "!=", userId)]))
+      .where((eb) => this.byOthers(eb, userId, me))
       .whereRef("c.created_at", ">", "m.created_at")
       .where("c.created_at", ">", sql<Date>`now() - make_interval(days => ${NOTICE_DAYS})`)
       .where((eb) =>
@@ -274,6 +390,20 @@ export class CommentsService {
       );
     const counted = await this.db
       .selectFrom(base.select("c.id").limit(NOTICE_COUNT_CAP).as("x"))
+      .select((eb) => eb.fn.countAll<number>().as("n"))
+      .executeTakeFirstOrThrow();
+    const mentioned = await this.db
+      .selectFrom(
+        base
+          .select("c.id")
+          .where(
+            me
+              ? sql<boolean>`${me}::uuid = ANY(c.mention_agents)`
+              : sql<boolean>`${userId}::uuid = ANY(c.mention_users)`,
+          )
+          .limit(NOTICE_COUNT_CAP)
+          .as("x"),
+      )
       .select((eb) => eb.fn.countAll<number>().as("n"))
       .executeTakeFirstOrThrow();
     const rows = await base
@@ -297,15 +427,21 @@ export class CommentsService {
         "c.from_file",
         "c.file_author",
         "c.file_resolved_by",
+        "c.status",
+        "c.agent_name",
+        "c.mention_users",
+        "c.mention_agents",
       ])
       .orderBy("c.created_at", "desc")
       .orderBy("c.id", "desc")
       .limit(MAX_NOTICES)
       .execute();
+    const reader = { userId, agent: me };
     return {
       total: Number(counted.n),
+      mentions: Number(mentioned.n),
       comments: rows.map((r) => ({
-        ...this.comment(r),
+        ...this.comment(r, reader),
         projectId: r.project_id,
         projectName: r.project_name,
       })),
@@ -327,7 +463,7 @@ export class CommentsService {
           j.onRef("m.project_id", "=", "c.project_id").on("m.user_id", "=", userId),
         )
         .select("c.id")
-        .where((eb) => eb.or([eb("c.author_id", "is", null), eb("c.author_id", "!=", userId)]))
+        .where((eb) => this.byOthers(eb, userId, agentCall()?.connectionId ?? null))
         .whereRef("c.created_at", ">", "m.created_at")
         .where("c.created_at", ">", sql<Date>`now() - make_interval(days => ${NOTICE_DAYS})`)
         .limit(NOTICE_COUNT_CAP)
@@ -360,12 +496,30 @@ export class CommentsService {
 
   // ---------------------------------------------------------------------------------------------------------
 
-  private async one(projectId: string, id: string): Promise<ProjectComment> {
+  /**
+   * Purpose: the condition "written by someone other than the reader": by another person, or by an agent session
+   * (one of the reader's own agents too, unless that session is the reader).
+   */
+  private byOthers(
+    eb: ExpressionBuilder<{ c: DB["collab.comment"] }, "c">,
+    userId: string,
+    agent: string | null,
+  ) {
+    return eb.or([
+      eb("c.author_id", "is", null),
+      eb("c.author_id", "!=", userId),
+      agent
+        ? eb.and([eb("c.connection_id", "is not", null), eb("c.connection_id", "!=", agent)])
+        : eb("c.connection_id", "is not", null),
+    ]);
+  }
+
+  private async one(projectId: string, id: string, actor: ProjectActor): Promise<ProjectComment> {
     const r = await this.query(this.db)
       .where("c.project_id", "=", projectId)
       .where("c.id", "=", id)
       .executeTakeFirstOrThrow();
-    return this.comment(r);
+    return this.comment(r, actor);
   }
 
   private async row(db: Database, projectId: string, id: string) {
@@ -400,26 +554,38 @@ export class CommentsService {
         "c.from_file",
         "c.file_author",
         "c.file_resolved_by",
+        "c.status",
+        "c.agent_name",
+        "c.mention_users",
+        "c.mention_agents",
       ]);
   }
 
-  private comment(r: {
-    id: string;
-    object_type: string;
-    object_id: string;
-    parent_id: string | null;
-    body: string;
-    author_id: string | null;
-    created_at: Date;
-    edited_at: Date | null;
-    resolved_at: Date | null;
-    resolved_by: string | null;
-    author_name: string | null;
-    resolved_by_name: string | null;
-    from_file: boolean;
-    file_author: string | null;
-    file_resolved_by: string | null;
-  }): ProjectComment {
+  private comment(
+    r: {
+      id: string;
+      object_type: string;
+      object_id: string;
+      parent_id: string | null;
+      body: string;
+      author_id: string | null;
+      created_at: Date;
+      edited_at: Date | null;
+      resolved_at: Date | null;
+      resolved_by: string | null;
+      author_name: string | null;
+      resolved_by_name: string | null;
+      from_file: boolean;
+      file_author: string | null;
+      file_resolved_by: string | null;
+      status: CommentStatus;
+      agent_name: string | null;
+      mention_users: string[];
+      mention_agents: string[];
+    },
+    reader: ProjectActor | { userId: string; agent: string | null },
+  ): ProjectComment {
+    const agent = "role" in reader ? (reader.agent?.connectionId ?? null) : reader.agent;
     return {
       id: r.id,
       objectType: r.object_type as CommentObjectType,
@@ -427,10 +593,14 @@ export class CommentsService {
       parentId: r.parent_id,
       body: r.body,
       author: r.author_id ? { id: r.author_id, displayName: r.author_name } : null,
+      agent: r.agent_name ? { name: r.agent_name } : null,
       createdAt: r.created_at.toISOString(),
       editedAt: iso(r.edited_at),
+      status: r.status,
       resolvedAt: iso(r.resolved_at),
       resolvedBy: r.resolved_by ? { id: r.resolved_by, displayName: r.resolved_by_name } : null,
+      mentions: { people: r.mention_users, agents: r.mention_agents },
+      toReader: agent ? r.mention_agents.includes(agent) : r.mention_users.includes(reader.userId),
       fromFile: r.from_file,
       fileAuthor: r.file_author,
       fileResolvedBy: r.file_resolved_by,

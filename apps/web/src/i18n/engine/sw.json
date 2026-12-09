@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "unaweza kufuta maoni yako mwenyewe pekee",
   "api.comments.only_edit_own_comments": "unaweza kuhariri maoni yako mwenyewe pekee",
   "api.comments.only_whole_thread_resolved": "ni mazungumzo yote pekee yanayoweza kutatuliwa",
+  "api.comments.only_whole_thread_status": "ni mazungumzo yote tu yenye hali",
   "api.comments.project_too_many_comments": "mradi huu una maoni mengi mno",
   "api.comments.reply_first_comment_thread": "jibu maoni ya kwanza ya mazungumzo",
   "api.economy.world_bank_unavailable": "Data ya World Bank haipatikani kwa sasa",

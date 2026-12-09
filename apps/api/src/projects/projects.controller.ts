@@ -70,6 +70,7 @@ const deleteBody = z.strictObject({ confirmName: z.string().max(200) });
 const addMemberBody = z.strictObject({ email: z.email().max(320), role: memberRole });
 const roleBody = z.strictObject({ role: memberRole });
 const suggestQuery = z.strictObject({ q: z.string().trim().min(2).max(100) });
+const viewersCommentBody = z.strictObject({ allowed: z.boolean() });
 const visibilityBody = z.strictObject({
   visibility: z.enum(PROJECT_VISIBILITIES),
   licenceAccepted: z.boolean().optional(),
@@ -363,5 +364,19 @@ export class ProjectsController {
         b.licenceAccepted === true,
       ),
     };
+  }
+
+  /** Purpose: let the project's Viewers comment on its objects, or stop them (Owners). Body: `{ allowed }`. */
+  @Put(":id/viewers-comment")
+  @ApiDoc({
+    summary: "Let the project's Viewers comment on its objects, or stop them (Owners)",
+    body: viewersCommentBody,
+  })
+  @Requires("projects.read")
+  async setViewersComment(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(viewersCommentBody, body);
+    const project = parse(uuid, id);
+    await this.projects.setViewersComment(this.actor(req), project, b.allowed);
+    return { project: await this.projects.get(this.actor(req), project) };
   }
 }

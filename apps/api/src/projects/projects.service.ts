@@ -67,6 +67,10 @@ export interface ProjectSummary {
   visibility: ProjectVisibility;
   /** The agents chat's shared tab is open to every member and their agents: new members see its history. */
   agentChatShared: boolean;
+  /** The project's Owners let its Viewers comment (Project preferences). */
+  viewersComment: boolean;
+  /** The caller may comment on the project's objects: their role, or a Viewer while Viewers may comment. */
+  canComment: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;
@@ -150,6 +154,22 @@ const ALLOWED: Record<ProjectAction, readonly ProjectRole[]> = {
 };
 
 /**
+ * Purpose: whether someone may comment on a project's objects: Owners, Editors and Commenters; and a member whose
+ * project role is Viewer while the project lets Viewers comment, unless their instance role keeps them read-only.
+ * Someone who only opens a public project never comments.
+ */
+export function mayComment(
+  role: ProjectRole | null,
+  viaPublic: boolean,
+  instance: InstanceRole,
+  viewersComment: boolean,
+): boolean {
+  if (!role) return false;
+  if (role !== "viewer") return ALLOWED.comment.includes(role);
+  return viewersComment && !viaPublic && instance !== "viewer" && instance !== "restricted";
+}
+
+/**
  * Purpose: effective project role, the intersection of the instance role ceiling and the project role (05 §3.2).
  * An instance Viewer stays read-only on any project; a Restricted user has no project access.
  */
@@ -193,7 +213,7 @@ export class ProjectsService {
       const role = effectiveRole(actor.role, r.my_role);
       // An agent connection does not see the projects its person hid from it (ADR-0035, agent extras).
       return role && agentAccess(r.id) !== "none" && tokenSeesProject(r.id)
-        ? [this.summary(r, role, false)]
+        ? [this.summary(r, role, false, actor.role)]
         : [];
     });
   }
@@ -223,13 +243,13 @@ export class ProjectsService {
       .execute();
     return rows
       .filter((r) => agentAccess(r.id) !== "none" && tokenSeesProject(r.id))
-      .map((r) => this.summary(r, role, true));
+      .map((r) => this.summary(r, role, true, actor.role));
   }
 
   /** Purpose: one project the caller may read (as a member, or any signed-in person when public). 404 otherwise. */
   async get(actor: ProjectActor, id: string): Promise<ProjectSummary> {
     const { row, role, viaPublic } = await this.load(actor, id, "read");
-    return this.summary(row, role, viaPublic);
+    return this.summary(row, role, viaPublic, actor.role);
   }
 
   /**
@@ -603,6 +623,35 @@ export class ProjectsService {
         "project.agent_chat_shared_changed",
         { shared: row.agent_chat_shared },
         { shared },
+        tx,
+      );
+    });
+  }
+
+  /**
+   * Purpose: let the project's Viewers comment on its objects, or stop them (Project preferences). Owners only.
+   * Side effects: audit `project.viewers_comment_changed` when it changes.
+   */
+  async setViewersComment(actor: ProjectActor, id: string, allowed: boolean): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const row = await tx
+        .selectFrom("project.project")
+        .select("viewers_comment")
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.viewers_comment === allowed) return;
+      await tx
+        .updateTable("project.project")
+        .set({ viewers_comment: allowed })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.viewers_comment_changed",
+        { allowed: row.viewers_comment },
+        { allowed },
         tx,
       );
     });
@@ -1044,6 +1093,7 @@ export class ProjectsService {
         "p.modes",
         "p.visibility",
         "p.agent_chat_shared",
+        "p.viewers_comment",
         "p.created_at",
         "p.updated_at",
         "p.archived_at",
@@ -1073,6 +1123,20 @@ export class ProjectsService {
     return (await this.load(actor, id, action, db, lock)).role;
   }
 
+  /**
+   * Purpose: check that the caller may comment on a project's objects: Owners, Editors and Commenters, and its
+   * member Viewers while the project lets Viewers comment (Project preferences). Same answers as `access`.
+   * Output: the caller's effective role.
+   */
+  async commentAccess(
+    actor: ProjectActor,
+    id: string,
+    db: Database = this.db,
+    lock = false,
+  ): Promise<ProjectRole> {
+    return (await this.load(actor, id, "comment", db, lock, true)).role;
+  }
+
   /** Purpose: append to a project's audit chain, for other services acting on the project. */
   async logProject(
     actor: ProjectActor,
@@ -1096,6 +1160,7 @@ export class ProjectsService {
     action: ProjectAction,
     db: Database = this.db,
     lock = false,
+    viewersMayComment = false,
   ) {
     let q = this.baseQuery(db)
       .leftJoin("project.member as me", (j) =>
@@ -1115,7 +1180,12 @@ export class ProjectsService {
     if (!allows(role, "read") || !role) throw new NotFoundException("project not found");
     // A script's API token is held to its own projects and permissions (iam/api-tokens.ts).
     checkTokenProject(id, action === "comment" ? "comment" : action);
-    if (!allows(role, action)) throw new ForbiddenException("your role on this project does not allow this");
+    const allowed =
+      allows(role, action) ||
+      (viewersMayComment &&
+        action === "comment" &&
+        mayComment(role, viaPublic, actor.role, row.viewers_comment));
+    if (!allowed) throw new ForbiddenException("your role on this project does not allow this");
     // An agent connection is also held to what its person allowed it in this project (ADR-0035, agent extras).
     const agent = agentAccess(id);
     if (agent === "none") throw new ForbiddenException(NO_ACCESS);
@@ -1145,6 +1215,7 @@ export class ProjectsService {
       modes: string[];
       visibility: ProjectVisibility;
       agent_chat_shared: boolean;
+      viewers_comment: boolean;
       created_at: Date;
       updated_at: Date;
       archived_at: Date | null;
@@ -1155,6 +1226,7 @@ export class ProjectsService {
     },
     role: ProjectRole,
     viaPublic: boolean,
+    instance: InstanceRole,
   ): ProjectSummary {
     return {
       id: r.id,
@@ -1168,6 +1240,8 @@ export class ProjectsService {
       memberCount: Number(r.member_count),
       visibility: r.visibility,
       agentChatShared: r.agent_chat_shared,
+      viewersComment: r.viewers_comment,
+      canComment: mayComment(role, viaPublic, instance, r.viewers_comment),
       createdAt: r.created_at.toISOString(),
       updatedAt: r.updated_at.toISOString(),
       archivedAt: iso(r.archived_at),

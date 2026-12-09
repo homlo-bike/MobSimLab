@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "لا يمكنك حذف إلا تعليقاتك",
   "api.comments.only_edit_own_comments": "لا يمكنك تعديل إلا تعليقاتك",
   "api.comments.only_whole_thread_resolved": "لا يمكن حل إلا مناقشة كاملة",
+  "api.comments.only_whole_thread_status": "الحالة تخص سلسلة النقاش كاملة فقط",
   "api.comments.project_too_many_comments": "في هذا المشروع تعليقات كثيرة جدًا",
   "api.comments.reply_first_comment_thread": "ردّ على التعليق الأول في المناقشة",
   "api.economy.world_bank_unavailable": "بيانات World Bank غير متاحة حاليًا",

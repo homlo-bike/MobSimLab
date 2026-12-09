@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "sharhinka kawai za ka iya sharewa",
   "api.comments.only_edit_own_comments": "sharhinka kawai za ka iya gyarawa",
   "api.comments.only_whole_thread_resolved": "dukan zare ne kawai ake iya warwarewa",
+  "api.comments.only_whole_thread_status": "cikakken zaren tattaunawa ne kawai ke da matsayi",
   "api.comments.project_too_many_comments": "wannan aiki yana da sharhi da yawa",
   "api.comments.reply_first_comment_thread": "ba da amsa ga sharhin farko na zaren",
   "api.economy.world_bank_unavailable": "Bayanan World Bank ba sa samuwa a yanzu",

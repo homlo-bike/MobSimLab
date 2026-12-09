@@ -1,3 +1,4 @@
+import { ViewersCommentSetting } from "../features/comments/ViewersComment";
 import {
   type FormEvent,
   type MutableRefObject,
@@ -464,6 +465,19 @@ export function ProjectPreferences({
     },
     ...(chatSharing
       ? [{ id: "chat", group: "project", title: "agentChat.sharedTitle", node: chatSharing } as const]
+      : []),
+    // Older servers do not know the setting (the field is absent from the project).
+    ...(typeof api.setViewersComment === "function" && project.viewersComment !== undefined
+      ? [
+          {
+            id: "viewers-comment",
+            group: "project",
+            title: "comments.viewersTitle",
+            node: (
+              <ViewersCommentSetting project={project} onChange={api.setViewersComment} onSaved={onSaved} />
+            ),
+          } as const,
+        ]
       : []),
     ...(imports
       ? [{ id: "import", group: "project", title: "prefs.importTitle", node: imports } as const]

@@ -65,14 +65,15 @@ async function connect(
   };
   const comments = {
     list: vi.fn(async () => [{ id: COMMENT, body: "Move this stop" }]),
+    participants: vi.fn(async () => ({ people: [{ id: "u2", name: "Bo" }], agents: [] })),
     add: vi.fn(async (_a: unknown, _p: string, input: Record<string, unknown>) => ({
       id: COMMENT,
       ...input,
     })),
     edit: vi.fn(async (_a: unknown, _p: string, id: string, body: string) => ({ id, body })),
-    resolve: vi.fn(async (_a: unknown, _p: string, id: string, resolved: boolean) => {
+    setStatus: vi.fn(async (_a: unknown, _p: string, id: string, status: string) => {
       if (id !== COMMENT) throw new ForbiddenException("reply to the first comment of the thread");
-      return { id, resolved };
+      return { id, status };
     }),
     notices: vi.fn(async () => ({ total: 1, comments: [{ id: COMMENT }] })),
     markRead: vi.fn(async () => undefined),
@@ -197,9 +198,11 @@ describe("project and comment tools", () => {
     expect(r.json.imports).toEqual([{ kind: "osm", status: "queued" }]);
   });
 
-  it("list, add, reply to, edit and resolve comments, and read the bell", async () => {
+  it("list, add, reply to, edit and resolve comments, and read the new ones", async () => {
     const { call, comments } = await connect(["project:read", "project:write"]);
-    expect((await call("list_comments", { project_id: PROJECT })).json.comments).toHaveLength(1);
+    const listed = (await call("list_comments", { project_id: PROJECT })).json;
+    expect(listed.comments).toHaveLength(1);
+    expect(listed.participants.people).toEqual([{ id: "u2", name: "Bo" }]);
     expect((await call("add_comment", { project_id: PROJECT, body: "Hi" })).text).toContain("object_type");
     const add = await call("add_comment", {
       project_id: PROJECT,
@@ -208,14 +211,33 @@ describe("project and comment tools", () => {
       body: "Move this stop 50 m north",
     });
     expect(add.json.comment).toMatchObject({ objectType: "station", objectId: "st-1" });
-    await call("add_comment", { project_id: PROJECT, body: "Agreed", parent_id: COMMENT });
-    expect(comments.add.mock.calls[1]?.[2]).toMatchObject({ parentId: COMMENT, body: "Agreed" });
+    await call("add_comment", {
+      project_id: PROJECT,
+      body: "Agreed @Bo",
+      parent_id: COMMENT,
+      mention_people: ["00000000-0000-4000-8000-000000000002"],
+    });
+    expect(comments.add.mock.calls[1]?.[2]).toMatchObject({
+      parentId: COMMENT,
+      body: "Agreed @Bo",
+      mentions: { people: ["00000000-0000-4000-8000-000000000002"], agents: [] },
+    });
+    // The comment names the agent that wrote it.
+    expect(comments.add.mock.calls[1]?.[0]).toMatchObject({ agent: { tool: "add_comment" } });
     expect(
       (await call("edit_comment", { project_id: PROJECT, comment_id: COMMENT, body: "x" })).isError,
     ).toBe(false);
     expect(
-      (await call("resolve_comment", { project_id: PROJECT, comment_id: COMMENT })).json.comment.resolved,
-    ).toBe(true);
+      (await call("resolve_comment", { project_id: PROJECT, comment_id: COMMENT })).json.comment.status,
+    ).toBe("resolved");
+    expect(
+      (await call("resolve_comment", { project_id: PROJECT, comment_id: COMMENT, status: "dismissed" })).json
+        .comment.status,
+    ).toBe("dismissed");
+    expect(
+      (await call("resolve_comment", { project_id: PROJECT, comment_id: COMMENT, resolved: false })).json
+        .comment.status,
+    ).toBe("open");
     expect((await call("list_new_comments")).json.total).toBe(1);
     expect((await call("mark_comments_read", {})).isError).toBe(true);
     expect((await call("mark_comments_read", { all: true })).json.marked).toBe("all");
