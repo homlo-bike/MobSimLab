@@ -444,6 +444,15 @@ const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
 /** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
 const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
 
+/** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
+const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
+
+/** What the fleet tools read. */
+const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
+
+/** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
+const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
+
 const MAP_DOCS = ["railway", "street-lines", "plugin-lines", "preferences", "fleet", "schematic"] as const;
 
 /** Font the PNG's text is drawn with where the map's own (the system's sans-serif) is not installed. */

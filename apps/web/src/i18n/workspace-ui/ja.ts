@@ -9,6 +9,15 @@ export const workspaceUiJa = {
     "まだチェックする項目はありません。路線、鉄道、車庫を描くと、そのチェックがここに表示されます。",
   "checks.lastOpened": "最後に開いたときの状態",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
+  "checkRule.stop_spacing": "停留所間隔",
+  "checkRule.stop_near_junction": "交差点直前の停留所",
+  "checkRule.transfer_walk": "乗り換えの徒歩距離",
+  "checks.transferWalk":
+    "{a} と {b} は交差していますが、最も近い停留所 {from} と {to} は {distance} 離れており、{limit} を超えています。乗り換える人が長く歩きます。交差地点の近くに両路線の停留所を置いてください。",
+  "checks.spacingShort":
+    "{line}: 停留所 {from} と {to} の間隔は {distance} で、最短間隔 {limit} より短いです。",
+  "checks.spacingLong":
+    "{line}: 停留所 {from} と {to} の間隔は {distance} で、最長間隔 {limit} より長いです。",
   "checkRule.curve_radius": "曲線半径",
   "checkRule.gradient": "最急勾配",
   "checkRule.platform_length": "最長編成に必要なホーム長",

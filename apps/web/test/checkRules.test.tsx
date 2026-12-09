@@ -20,6 +20,11 @@ import {
 } from "../src/workspace/checkRules";
 import { DesignRulesSection } from "../src/workspace/DesignRules";
 import type { PreferencesDoc } from "../src/workspace/preferences";
+import type { Network } from "../src/features/railways/types";
+import type { StreetLinesDoc } from "../src/features/street-lines/saved";
+import { spacingGuidance } from "../src/features/walk/model";
+import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/walk/spacingChecks";
+import { transferFindings } from "../src/features/walk/transferChecks";
 
 afterEach(cleanup);
 
@@ -161,5 +166,139 @@ describe("Design rules page", () => {
       />,
     );
     expect((screen.getByLabelText("Curve radius") as HTMLSelectElement).disabled).toBe(true);
+  });
+});
+
+describe("stop spacing", () => {
+  const station = (id: number, x: number) => ({ id, name: `S${id}`, x, y: 0 });
+  const railway = {
+    mode: "tram",
+    stations: [station(1, 0), station(2, 100), station(3, 600), station(4, 3000)],
+    lines: [{ id: "T1", name: "T1", stations: [1, 2, 3, 4] }],
+  } as unknown as Network;
+
+  it("uses the project's range where it set one, else the library's", () => {
+    const lib = spacingGuidance("bus")!;
+    expect(spacingRange("bus", undefined)).toEqual([lib[0], lib[2]]);
+    expect(spacingRange("bus", { [`${SPACING_PREF.min}.bus`]: 150 })).toEqual([150, lib[2]]);
+    expect(spacingRange("nope", undefined)).toBeNull();
+  });
+
+  it("flags stops closer or further apart than the mode's range, a warning when far outside", () => {
+    const [min, max] = spacingRange("tram", undefined)!;
+    const found = spacingFindings(null, railway, undefined);
+    // 100 m is below half the tram's shortest spacing; 500 m is inside; 2,400 m is far above the longest.
+    expect(found.map((f) => [f.from, f.to, f.flag, f.far])).toEqual([
+      ["S1", "S2", "short", 100 < min / 2],
+      ["S3", "S4", "long", 2400 > max * 2],
+    ]);
+    // A project that accepts 2.5 km between tram stops sees no long gap.
+    expect(
+      spacingFindings(null, railway, { [`${SPACING_PREF.max}.tram`]: 2500 }).filter((f) => f.flag === "long"),
+    ).toEqual([]);
+  });
+
+  it("measures street lines along their legs, past via points", () => {
+    const point = (id: number, kind: string, name: string) => ({ id, seq: id, kind, name, lonlat: [0, 0] });
+    const doc = {
+      lines: [
+        {
+          name: "B1",
+          profile: { mode: "bus" },
+          view: {
+            points: [
+              point(1, "stop", "A"),
+              point(2, "via", ""),
+              point(3, "stop", "B"),
+              point(4, "stop", "C"),
+            ],
+            legs: [
+              { from: 1, to: 2, length_m: 60, status: "ok" },
+              { from: 2, to: 3, length_m: 60, status: "ok" },
+              { from: 3, to: 4, length_m: 400, status: "ok" },
+            ],
+            directions: [{ direction: 0, stops: [1, 3, 4], legs: [0, 1, 2] }],
+          },
+        },
+      ],
+    } as unknown as StreetLinesDoc;
+    expect(spacingFindings(doc, null, undefined).map((f) => [f.line, f.from, f.to, f.distanceM])).toEqual([
+      ["B1", "A", "B", 120],
+    ]);
+  });
+
+  it("lets the project set a mode's range and go back to the library's", () => {
+    let doc: PreferencesDoc | null = null;
+    const onPreferences = vi.fn((d: PreferencesDoc) => (doc = d));
+    const view = () => (
+      <DesignRulesSection projectModes={["bus"]} preferences={doc} editable onPreferences={onPreferences} />
+    );
+    const { rerender } = render(view());
+    fireEvent.change(screen.getByLabelText("Bus: Shortest"), { target: { value: "200" } });
+    expect(doc!.values[`${SPACING_PREF.min}.bus`]).toBe(200);
+    rerender(view());
+    fireEvent.click(screen.getByRole("button", { name: "Use the library value" }));
+    expect(doc!.values[`${SPACING_PREF.min}.bus`]).toBeUndefined();
+  });
+});
+
+describe("transfer walk", () => {
+  const station = (id: number, x: number, y: number) => ({ id, name: `S${id}`, x, y });
+  // An east-west line along y = 0 and a north-south line along x = 1000, crossing at (1000, 0).
+  const railway = (nsStops: [number, number][]) =>
+    ({
+      mode: "tram",
+      origin: [10, 50],
+      stations: [
+        station(1, 0, 0),
+        station(2, 900, 0),
+        station(3, 2000, 0),
+        ...nsStops.map(([x, y], k) => station(10 + k, x, y)),
+      ],
+      lines: [
+        { id: "EW", name: "EW", stations: [1, 2, 3] },
+        { id: "NS", name: "NS", stations: nsStops.map((_, k) => 10 + k) },
+      ],
+    }) as unknown as Network;
+
+  it("flags crossing lines whose nearest stops are further apart than the limit", () => {
+    // NS stops 600 m north and south of the crossing: the nearest pair, S2 and S10, is far apart.
+    const found = transferFindings(
+      null,
+      railway([
+        [1000, -600],
+        [1000, 600],
+      ]),
+      200,
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ a: "EW", b: "NS", from: "S2" });
+    expect(found[0]!.distanceM).toBeGreaterThan(200);
+  });
+
+  it("leaves lines alone that have stops near the crossing, or do not cross", () => {
+    // A NS stop 50 m from S2.
+    expect(
+      transferFindings(
+        null,
+        railway([
+          [1000, -600],
+          [950, 0],
+          [1000, 600],
+        ]),
+        200,
+      ),
+    ).toEqual([]);
+    // A NS line that stays north of the EW line.
+    expect(
+      transferFindings(
+        null,
+        railway([
+          [1000, 300],
+          [1000, 900],
+        ]),
+        200,
+      ),
+    ).toEqual([]);
   });
 });

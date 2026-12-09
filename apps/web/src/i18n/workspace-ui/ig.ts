@@ -9,6 +9,15 @@ export const workspaceUiIg = {
     "Ọ dịbeghị ihe a ga-enyocha. See ahịrị, ụzọ ụgbọ oloko ma ọ bụ ebe nchekwa ụgbọ, nlele ya ga-apụta ebe a.",
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
+  "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
+  "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
+  "checkRule.transfer_walk": "Ije ụkwụ mgbanwe ụgbọ",
+  "checks.transferWalk":
+    "{a} na {b} na-agafe onwe ha, mana ebe nkwụsị ha kacha nso, {from} na {to}, dị {distance}, karịa {limit}: ndị na-agbanwe ụzọ na-eje ije ogologo. Tinye ebe nkwụsị nke ụzọ ọ bụla n'akụkụ ebe ha gafere.",
+  "checks.spacingShort":
+    "{line}: ebe nkwụsị {from} na {to} dị {distance} iche, ha dị nso karịa oghere kacha nso nke {limit}.",
+  "checks.spacingLong":
+    "{line}: ebe nkwụsị {from} na {to} dị {distance} iche, ha dị anya karịa oghere kacha anya nke {limit}.",
   "checkRule.curve_radius": "Radiọs nke ngbanwe",
   "checkRule.gradient": "Mkpọda kachasị",
   "checkRule.platform_length": "Ogologo ikpo okwu maka ụgbọ okporo ígwè kacha ogologo",

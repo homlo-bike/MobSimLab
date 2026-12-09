@@ -1807,6 +1807,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 |---|---|---|---|---|---|---|---|
 | all | 12 | 15 | 18 | documented | unverified | [moreno-2021](#src-moreno-2021), [mobsimlab-derivation](#src-mobsimlab-derivation) | Average urban cycling speed door to door, with waits at junctions folded in, as used for the bicycle variant of the 15-minute city (Moreno et al. 2021 count destinations within 15 minutes on foot or by bicycle). 12 km/h is a cautious value for older or casual riders, 18 km/h a commuter on a fast cycle network. Signalised crossings add walk.crossing_delay_s on top, as for walking. |
 
+### Checks: longest walk between the nearest stops of two lines that cross, to change between them
+
+`analysis.transfer_walk_max_m` · unit: m · used by: transfer walk check
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 100 | 200 | 400 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Where two lines cross, riders change at their nearest stops, and a walk of more than a few hundred metres loses riders. Stops of both lines close to the crossing keep the change short. |
+
 ### Station grouping: stops and stations closer than this are one stop or station and share a name
 
 `analysis.station_grouping_m` · unit: m · used by: stop and station names in the railway editor, street line station groups, renaming stops and stations
@@ -2655,6 +2663,14 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
 | all | 500 | 1000 | 2000 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km. |
+
+### Street lines: warn when a stop is closer than this to the junction ahead
+
+`street.stop_junction_clearance_m` · unit: m · used by: street line checks
+
+| Context | Low | Central | High | Basis | Check | Sources | Rationale |
+|---|---|---|---|---|---|---|---|
+| all | 15 | 20 | 30 | educated-guess | unverified | [gdci-gsdg](#src-gdci-gsdg), [tcqsm3](#src-tcqsm3) | A bus standing at a stop just before a junction blocks it or the lanes turning into it. Street design guidance places near-side stops at least a bus length back from the stop line, or past the junction. 0 turns the check off. |
 
 ### Running side for new double track
 

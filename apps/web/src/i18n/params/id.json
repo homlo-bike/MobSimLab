@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Rencana sinyal koridor: kecepatan gelombang hijau untuk mobil",
     "road.matrix_connector_m": "Simulasi jalan, lalu lintas latar dari matriks: mobil suatu zona berangkat dan tiba di jalan dalam jarak ini dari pusat zona",
     "road.reroute_period_s": "Simulasi jalan, lalu lintas latar dari matriks: seberapa sering tiap mobil mencari rute lebih cepat saat berkendara",
-    "road.count_geh_ok": "Simulasi jalan, hitungan lalu lintas: hitungan terpenuhi bila GEH antara mobil terhitung dan tersimulasi per jam di bawah nilai ini"
+    "road.count_geh_ok": "Simulasi jalan, hitungan lalu lintas: hitungan terpenuhi bila GEH antara mobil terhitung dan tersimulasi per jam di bawah nilai ini",
+    "street.stop_junction_clearance_m": "Jalur jalan: beri peringatan bila halte lebih dekat dari ini ke persimpangan di depan",
+    "analysis.transfer_walk_max_m": "Pemeriksaan: jalan kaki terpanjang antara halte terdekat dua jalur yang bersilangan, untuk berganti"
   },
   "units": {
     "US$ million each (2023, PPP)": "juta US$ per unit (2023, PPP)",

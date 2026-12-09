@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Plan de feux du corridor : vitesse de l’onde verte pour les voitures",
     "road.matrix_connector_m": "Simulation routière, trafic de fond depuis une matrice : les voitures d’une zone partent et arrivent sur des rues à cette distance du centre de la zone",
     "road.reroute_period_s": "Simulation routière, trafic de fond depuis une matrice : fréquence à laquelle chaque voiture cherche un itinéraire plus rapide en roulant",
-    "road.count_geh_ok": "Simulation routière, comptages : un comptage est atteint quand le GEH entre voitures comptées et simulées par heure est sous cette valeur"
+    "road.count_geh_ok": "Simulation routière, comptages : un comptage est atteint quand le GEH entre voitures comptées et simulées par heure est sous cette valeur",
+    "street.stop_junction_clearance_m": "Lignes de rue : avertir quand un arrêt est plus près que ceci du carrefour suivant",
+    "analysis.transfer_walk_max_m": "Vérifications : plus longue marche entre les arrêts les plus proches de deux lignes qui se croisent, pour la correspondance"
   },
   "units": {
     "US$ million each (2023, PPP)": "M US$ l'unité (2023, PPA)",

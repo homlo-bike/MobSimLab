@@ -2171,6 +2171,56 @@
  },
  "checks": [
   {
+   "id": "stop_spacing",
+   "label": "Stop spacing",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus",
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "web.stop_spacing"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "transfer_walk",
+   "label": "Transfer walk",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus",
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "web.transfer_walk"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
    "id": "curve_radius",
    "label": "Curve radius",
    "modes": [
@@ -2439,6 +2489,25 @@
    "sources": [
     "tcqsm3",
     "gdci-gsdg"
+   ]
+  },
+  {
+   "id": "stop_near_junction",
+   "label": "Stop just before a junction",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "street.line.stop_near_junction"
+   ],
+   "fields": [],
+   "cite": "Global Street Design Guide; TCQSM",
+   "sources": [
+    "gdci-gsdg",
+    "tcqsm3"
    ]
   },
   {

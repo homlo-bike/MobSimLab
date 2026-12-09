@@ -486,6 +486,7 @@
   "street.line.side_stops_only": "Only stops have a side.",
   "street.line.stop_closed": "The street layout in the GIS tab closes {street} to buses and no other street is near. Move the stop, or give buses a lane on {street}.",
   "street.line.stop_moved": "The street layout in the GIS tab closes {from} to buses, so this stop is served from {to}, {distance} away. Move the stop, or give buses a lane on {from}.",
+  "street.line.stop_near_junction": "This stop is only {distance} before the junction ahead, closer than {limit}: a vehicle standing here blocks the junction or the lanes turning into it. Move the stop back, or past the junction.",
   "street.line.stop_not_by_road": "This stop is not next to a usable road.",
   "street.line.turning_detour": "Turning round adds {extra} ({length} instead of {direct}). Consider putting the end stop where the vehicle can turn: a bus station, turning loop, roundabout or a block it can drive round.",
   "street.line.two_stops": "A line needs at least two stops. Promote points to stops.",

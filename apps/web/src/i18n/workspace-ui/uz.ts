@@ -9,6 +9,15 @@ export const workspaceUiUz = {
     "Hozircha tekshiradigan narsa yoʻq. Liniya, temir yoʻl yoki depo chizing, uning tekshiruvlari shu yerda chiqadi.",
   "checks.lastOpened": "oxirgi marta ochilgandagidek",
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
+  "checkRule.stop_spacing": "Bekatlar oralig‘i",
+  "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checkRule.transfer_walk": "Almashishda piyoda yo‘l",
+  "checks.transferWalk":
+    "{a} va {b} kesishadi, lekin ularning eng yaqin bekatlari, {from} va {to}, {distance} uzoqlikda, {limit} dan ko‘p: yo‘nalish almashtiruvchilar uzoq yuradi. Kesishma yoniga har bir yo‘nalishning bekatini qo‘ying.",
+  "checks.spacingShort":
+    "{line}: {from} va {to} bekatlari orasi {distance}, bu eng qisqa oraliq {limit} dan yaqin.",
+  "checks.spacingLong":
+    "{line}: {from} va {to} bekatlari orasi {distance}, bu eng uzun oraliq {limit} dan uzoq.",
   "checkRule.curve_radius": "Egrilik radiusi",
   "checkRule.gradient": "Eng katta nishablik",
   "checkRule.platform_length": "Eng uzun poyezd uchun platforma uzunligi",

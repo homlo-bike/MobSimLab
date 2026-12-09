@@ -9,6 +9,15 @@ export const workspaceUiVi = {
     "Chưa có gì để kiểm tra. Hãy vẽ một tuyến, đường sắt hoặc depot, kết quả kiểm tra sẽ hiện ở đây.",
   "checks.lastOpened": "như lần mở gần nhất",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
+  "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
+  "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checkRule.transfer_walk": "Quãng đi bộ chuyển tuyến",
+  "checks.transferWalk":
+    "{a} và {b} cắt nhau, nhưng hai điểm dừng gần nhất, {from} và {to}, cách nhau {distance}, xa hơn {limit}: người chuyển tuyến phải đi bộ xa. Hãy đặt điểm dừng của mỗi tuyến gần chỗ giao nhau.",
+  "checks.spacingShort":
+    "{line}: điểm dừng {from} và {to} cách nhau {distance}, gần hơn khoảng cách ngắn nhất {limit}.",
+  "checks.spacingLong":
+    "{line}: điểm dừng {from} và {to} cách nhau {distance}, xa hơn khoảng cách dài nhất {limit}.",
   "checkRule.curve_radius": "Bán kính đường cong",
   "checkRule.gradient": "Độ dốc tối đa",
   "checkRule.platform_length": "Chiều dài sân ga cho đoàn tàu dài nhất",

@@ -9,6 +9,15 @@ export const workspaceUiZu = {
     "Akukho okokuhlola okwamanje. Dweba ulayini, ujantshi noma idepho, ukuhlola kwakho kuzovela lapha.",
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
+  "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
+  "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
+  "checkRule.transfer_walk": "Ukuhamba ngezinyawo ukushintsha",
+  "checks.transferWalk":
+    "I-{a} ne-{b} ziyaphambana, kodwa izitobhi zazo eziseduze, {from} no-{to}, zihlukene ngo-{distance}, ngaphezu kuka-{limit}: abashintsha imizila bahamba kude. Beka isitobhi somzila ngamunye eduze kwendawo ezihlangana kuyo.",
+  "checks.spacingShort":
+    "{line}: izitobhi {from} no-{to} ziqhelelene ngo-{distance}, zisondelene kunebanga elifushane kakhulu lika-{limit}.",
+  "checks.spacingLong":
+    "{line}: izitobhi {from} no-{to} ziqhelelene ngo-{distance}, zikude kunebanga elide kakhulu lika-{limit}.",
   "checkRule.curve_radius": "Irediyasi yejika",
   "checkRule.gradient": "Ukuthambeka okukhulu",
   "checkRule.platform_length": "Ubude benkundla yesitimela eside kakhulu",

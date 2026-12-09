@@ -8,6 +8,15 @@ export const workspaceUiUr = {
   "checks.none": "ابھی جانچنے کو کچھ نہیں۔ کوئی لائن، ریلوے یا ڈپو بنائیں، اس کی جانچیں یہاں نظر آئیں گی۔",
   "checks.lastOpened": "جیسا آخری بار کھولنے پر تھا",
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
+  "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
+  "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checkRule.transfer_walk": "تبدیلی کے لیے پیدل فاصلہ",
+  "checks.transferWalk":
+    "{a} اور {b} ایک دوسرے کو کاٹتی ہیں، مگر ان کے قریب ترین اسٹاپ، {from} اور {to}، {distance} دور ہیں، {limit} سے زیادہ: لائن بدلنے والے دور تک پیدل چلتے ہیں۔ دونوں لائنوں کا ایک ایک اسٹاپ کراسنگ کے قریب رکھیں۔",
+  "checks.spacingShort":
+    "{line}: اسٹاپ {from} اور {to} کے درمیان {distance} کا فاصلہ ہے، جو کم ترین فاصلے {limit} سے کم ہے۔",
+  "checks.spacingLong":
+    "{line}: اسٹاپ {from} اور {to} کے درمیان {distance} کا فاصلہ ہے، جو زیادہ ترین فاصلے {limit} سے زیادہ ہے۔",
   "checkRule.curve_radius": "موڑ کا نصف قطر",
   "checkRule.gradient": "زیادہ سے زیادہ ڈھلان",
   "checkRule.platform_length": "سب سے لمبی ٹرین کے لیے پلیٹ فارم کی لمبائی",

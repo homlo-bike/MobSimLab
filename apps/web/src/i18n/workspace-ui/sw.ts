@@ -8,6 +8,15 @@ export const workspaceUiSw = {
   "checks.none": "Bado hakuna cha kukagua. Chora laini, reli au bohari na ukaguzi wake utaonekana hapa.",
   "checks.lastOpened": "kama ilivyokuwa ilipofunguliwa mwisho",
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
+  "checkRule.stop_spacing": "Umbali kati ya vituo",
+  "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checkRule.transfer_walk": "Kutembea kubadilisha usafiri",
+  "checks.transferWalk":
+    "{a} na {b} zinakatiza, lakini vituo vyao vilivyo karibu zaidi, {from} na {to}, viko {distance} mbali, zaidi ya {limit}: wanaobadilisha njia hutembea mbali. Weka kituo cha kila njia karibu na makutano.",
+  "checks.spacingShort":
+    "{line}: vituo {from} na {to} viko umbali wa {distance}, karibu kuliko umbali mfupi zaidi wa {limit}.",
+  "checks.spacingLong":
+    "{line}: vituo {from} na {to} viko umbali wa {distance}, mbali kuliko umbali mrefu zaidi wa {limit}.",
   "checkRule.curve_radius": "Kipenyo cha kona",
   "checkRule.gradient": "Mteremko mkubwa zaidi",
   "checkRule.platform_length": "Urefu wa jukwaa kwa treni ndefu zaidi",

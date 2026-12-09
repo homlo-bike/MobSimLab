@@ -9,6 +9,15 @@ export const workspaceUiNl = {
     "Nog niets te controleren. Teken een lijn, een spoorlijn of een depot en de controles verschijnen hier.",
   "checks.lastOpened": "stand bij laatste keer openen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
+  "checkRule.stop_spacing": "Halteafstand",
+  "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checkRule.transfer_walk": "Overstaploopafstand",
+  "checks.transferWalk":
+    "{a} en {b} kruisen elkaar, maar hun dichtstbijzijnde haltes, {from} en {to}, liggen {distance} uit elkaar, verder dan {limit}: overstappers lopen ver. Leg van elke lijn een halte bij de kruising.",
+  "checks.spacingShort":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, dichter dan de kortste afstand van {limit}.",
+  "checks.spacingLong":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, verder dan de langste afstand van {limit}.",
   "checkRule.curve_radius": "Boogstraal",
   "checkRule.gradient": "Maximale helling",
   "checkRule.platform_length": "Perronlengte voor de langste trein",

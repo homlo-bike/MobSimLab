@@ -9,6 +9,15 @@ export const workspaceUiDe = {
     "Noch nichts zu prüfen. Zeichnen Sie eine Linie, eine Bahnstrecke oder ein Depot, dann erscheinen die Prüfungen hier.",
   "checks.lastOpened": "Stand beim letzten Öffnen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
+  "checkRule.stop_spacing": "Haltestellenabstand",
+  "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checkRule.transfer_walk": "Umsteigeweg",
+  "checks.transferWalk":
+    "{a} und {b} kreuzen sich, aber ihre nächsten Haltestellen, {from} und {to}, liegen {distance} auseinander, weiter als {limit}: Umsteigende laufen weit. Legen Sie eine Haltestelle jeder Linie nahe der Kreuzung an.",
+  "checks.spacingShort":
+    "{line}: Die Haltestellen {from} und {to} liegen {distance} auseinander, näher als der kürzeste Abstand von {limit}.",
+  "checks.spacingLong":
+    "{line}: Die Haltestellen {from} und {to} liegen {distance} auseinander, weiter als der längste Abstand von {limit}.",
   "checkRule.curve_radius": "Bogenhalbmesser",
   "checkRule.gradient": "Größte Längsneigung",
   "checkRule.platform_length": "Bahnsteiglänge für den längsten Zug",

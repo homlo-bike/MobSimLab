@@ -9,6 +9,15 @@ export const workspaceUiMr = {
     "अजून तपासण्यासारखे काही नाही. एखादी लाइन, रेल्वे किंवा डेपो काढा, त्याच्या तपासण्या इथे दिसतील.",
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
+  "checkRule.stop_spacing": "थांब्यांमधील अंतर",
+  "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
+  "checkRule.transfer_walk": "बदलासाठी चालणे",
+  "checks.transferWalk":
+    "{a} आणि {b} एकमेकांना छेदतात, पण त्यांचे सर्वात जवळचे थांबे, {from} आणि {to}, {distance} अंतरावर आहेत, {limit} पेक्षा जास्त: मार्ग बदलणाऱ्यांना खूप चालावे लागते. छेदनबिंदूजवळ प्रत्येक मार्गाचा एक थांबा ठेवा.",
+  "checks.spacingShort":
+    "{line}: थांबे {from} आणि {to} यांच्यात {distance} अंतर आहे, जे किमान अंतर {limit} पेक्षा कमी आहे.",
+  "checks.spacingLong":
+    "{line}: थांबे {from} आणि {to} यांच्यात {distance} अंतर आहे, जे कमाल अंतर {limit} पेक्षा जास्त आहे.",
   "checkRule.curve_radius": "वळणाची त्रिज्या",
   "checkRule.gradient": "कमाल चढ-उतार",
   "checkRule.platform_length": "सर्वात लांब गाडीसाठी फलाटाची लांबी",

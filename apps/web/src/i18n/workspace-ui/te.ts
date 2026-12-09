@@ -9,6 +9,15 @@ export const workspaceUiTe = {
     "ఇంకా తనిఖీ చేయడానికి ఏమీ లేదు. ఒక లైన్, రైల్వే లేదా డిపో గీయండి, దాని తనిఖీలు ఇక్కడ కనిపిస్తాయి.",
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
+  "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
+  "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
+  "checkRule.transfer_walk": "మార్పు కోసం నడక",
+  "checks.transferWalk":
+    "{a} మరియు {b} ఒకదానినొకటి దాటుతాయి, కానీ వాటి దగ్గరి స్టాప్‌లు {from} మరియు {to} {distance} దూరంలో ఉన్నాయి, {limit} కంటే ఎక్కువ: లైన్ మారేవారు చాలా నడవాలి. దాటే చోట దగ్గర ప్రతి లైన్‌కు ఒక స్టాప్ పెట్టండి.",
+  "checks.spacingShort":
+    "{line}: స్టాప్‌లు {from}, {to} మధ్య {distance} దూరం ఉంది, ఇది కనిష్ఠ దూరం {limit} కంటే తక్కువ.",
+  "checks.spacingLong":
+    "{line}: స్టాప్‌లు {from}, {to} మధ్య {distance} దూరం ఉంది, ఇది గరిష్ఠ దూరం {limit} కంటే ఎక్కువ.",
   "checkRule.curve_radius": "వంపు వ్యాసార్ధం",
   "checkRule.gradient": "గరిష్ఠ వాలు",
   "checkRule.platform_length": "పొడవైన రైలుకు ప్లాట్‌ఫాం పొడవు",

@@ -9,6 +9,15 @@ export const workspaceUiRu = {
     "Пока нечего проверять. Нарисуйте линию, железную дорогу или депо, и проверки появятся здесь.",
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
+  "checkRule.stop_spacing": "Расстояние между остановками",
+  "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
+  "checkRule.transfer_walk": "Пешая пересадка",
+  "checks.transferWalk":
+    "{a} и {b} пересекаются, но их ближайшие остановки, {from} и {to}, в {distance} друг от друга, дальше {limit}: пересаживающимся далеко идти. Поставьте остановку каждой линии у пересечения.",
+  "checks.spacingShort":
+    "{line}: остановки {from} и {to} находятся в {distance} друг от друга — ближе наименьшего расстояния {limit}.",
+  "checks.spacingLong":
+    "{line}: остановки {from} и {to} находятся в {distance} друг от друга — дальше наибольшего расстояния {limit}.",
   "checkRule.curve_radius": "Радиус кривой",
   "checkRule.gradient": "Максимальный уклон",
   "checkRule.platform_length": "Длина платформы для самого длинного поезда",

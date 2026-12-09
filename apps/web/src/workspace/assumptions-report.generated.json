@@ -331,6 +331,12 @@
    "url": "http://m.jianbiaoku.com/webarbs/book/1027/1073495.shtml",
    "access": "free"
   },
+  "gdci-gsdg": {
+   "title": "Global Designing Cities Initiative (NACTO), Global Street Design Guide (2016)",
+   "publisher": "Global Designing Cities Initiative / Island Press",
+   "url": "https://globaldesigningcities.org/publication/global-street-design-guide/",
+   "access": "free"
+  },
   "hanser-weichen": {
    "title": "Textbook excerpt on turnout geometry (Weichen-Grundformen table: 54/60-500-1:12, rigid frog, tangent length 20.797 m, 60 km/h diverging, 160/230 km/h through), ISBN 978-3-446-44894-0",
    "publisher": "Carl Hanser Verlag",
@@ -1398,6 +1404,24 @@
       "mobsimlab-derivation"
      ],
      "rationale": "Average urban cycling speed door to door, with waits at junctions folded in, as used for the bicycle variant of the 15-minute city (Moreno et al. 2021 count destinations within 15 minutes on foot or by bicycle). 12 km/h is a cautious value for older or casual riders, 18 km/h a commuter on a fast cycle network. Signalised crossings add walk.crossing_delay_s on top, as for walking."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "analysis.transfer_walk_max_m": {
+   "used_by": [
+    "transfer walk check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3"
+     ],
+     "rationale": "Where two lines cross, riders change at their nearest stops, and a walk of more than a few hundred metres loses riders. Stops of both lines close to the crossing keep the change short."
     }
    ],
    "modes": {
@@ -14984,6 +15008,25 @@
       "mobsimlab-derivation"
      ],
      "rationale": "On short lines one block is a large share of the straight distance, so the ratio says little; the check leaves out end stops closer than about 1 km."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.stop_junction_clearance_m": {
+   "used_by": [
+    "street line checks"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "gdci-gsdg",
+      "tcqsm3"
+     ],
+     "rationale": "A bus standing at a stop just before a junction blocks it or the lanes turning into it. Street design guidance places near-side stops at least a bus length back from the stop line, or past the junction. 0 turns the check off."
     }
    ],
    "modes": {

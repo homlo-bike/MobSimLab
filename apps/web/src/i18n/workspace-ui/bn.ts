@@ -8,6 +8,15 @@ export const workspaceUiBn = {
   "checks.none": "এখনও পরীক্ষার কিছু নেই। একটি লাইন, রেলপথ বা ডিপো আঁকুন, তার পরীক্ষাগুলো এখানে দেখা যাবে।",
   "checks.lastOpened": "শেষবার খোলার সময়ের মতো",
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
+  "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
+  "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checkRule.transfer_walk": "বদলের জন্য হাঁটা",
+  "checks.transferWalk":
+    "{a} ও {b} একে অপরকে অতিক্রম করে, কিন্তু তাদের নিকটতম স্টপ {from} ও {to} {distance} দূরে, {limit}-এর বেশি: লাইন বদলাতে যাত্রীদের অনেক হাঁটতে হয়। ক্রসিংয়ের কাছে প্রতিটি লাইনের একটি স্টপ রাখুন।",
+  "checks.spacingShort":
+    "{line}: স্টপ {from} ও {to}-এর দূরত্ব {distance}, যা সর্বনিম্ন দূরত্ব {limit}-এর চেয়ে কম।",
+  "checks.spacingLong":
+    "{line}: স্টপ {from} ও {to}-এর দূরত্ব {distance}, যা সর্বোচ্চ দূরত্ব {limit}-এর চেয়ে বেশি।",
   "checkRule.curve_radius": "বাঁকের ব্যাসার্ধ",
   "checkRule.gradient": "সর্বোচ্চ ঢাল",
   "checkRule.platform_length": "দীর্ঘতম ট্রেনের জন্য প্ল্যাটফর্মের দৈর্ঘ্য",

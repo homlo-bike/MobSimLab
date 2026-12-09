@@ -8,6 +8,15 @@ export const workspaceUiHi = {
   "checks.none": "अभी जाँचने को कुछ नहीं है। कोई लाइन, रेलवे या डिपो बनाइए, उसकी जाँचें यहाँ दिखेंगी।",
   "checks.lastOpened": "पिछली बार खोलने के समय जैसी",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
+  "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
+  "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checkRule.transfer_walk": "बदलाव के लिए पैदल दूरी",
+  "checks.transferWalk":
+    "{a} और {b} एक-दूसरे को काटती हैं, पर उनके सबसे पास के स्टॉप, {from} और {to}, {distance} दूर हैं, {limit} से अधिक: लाइन बदलने वाले दूर तक चलते हैं। दोनों लाइनों का एक-एक स्टॉप क्रॉसिंग के पास रखें।",
+  "checks.spacingShort":
+    "{line}: स्टॉप {from} और {to} के बीच {distance} की दूरी है, जो न्यूनतम दूरी {limit} से कम है।",
+  "checks.spacingLong":
+    "{line}: स्टॉप {from} और {to} के बीच {distance} की दूरी है, जो अधिकतम दूरी {limit} से अधिक है।",
   "checkRule.curve_radius": "वक्र त्रिज्या",
   "checkRule.gradient": "अधिकतम ढलान",
   "checkRule.platform_length": "सबसे लंबी ट्रेन के लिए प्लेटफ़ॉर्म की लंबाई",

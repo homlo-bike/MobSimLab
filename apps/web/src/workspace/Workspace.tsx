@@ -107,6 +107,8 @@ import {
 import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
+import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
+import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -1041,6 +1043,8 @@ export function Workspace({
   /** Purpose: open the tool a check in the bell belongs to (Create tab), so the check can show its element. */
   const reopenCheck = (source: string) => {
     if (source === "project-area") return onTab("preferences");
+    // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
+    if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
     if (tab !== "create") onTab("create");
     if (source === "street") {
       const i = savedStreet.findIndex((l) => l.id === lastStreetLine.current);
@@ -2077,6 +2081,20 @@ export function Workspace({
                         ? (d: PreferencesDoc) => drawings.set("preferences", d)
                         : undefined
                     }
+                  />
+                )}
+                {project && (
+                  <StopSpacingChecks
+                    streetLines={streetLines}
+                    railway={railway}
+                    values={preferences?.values}
+                  />
+                )}
+                {project && (
+                  <TransferWalkChecks
+                    streetLines={streetLines}
+                    railway={railway}
+                    values={preferences?.values}
                   />
                 )}
                 {areaView && (
