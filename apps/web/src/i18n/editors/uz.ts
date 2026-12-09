@@ -402,6 +402,11 @@ export const editorsUz = {
   "rail.say.clickTrackSwitch": "Strelka qoʻyish uchun yoʻlni bosing.",
   "rail.say.straightOnly": "Katalog strelkalari toʻgʻri yoʻlga qoʻyiladi. Toʻgʻri qismni bosing.",
   "rail.say.doubleOnly": "Oʻtish yoʻli ikki parallel yoʻlni bogʻlaydi. Ikki yoʻlli liniyani tanlang.",
+  "rail.swap.offer":
+    "{track} endi {mode}. Bu yoʻldagi {mode} uchun standart strelkali oʻtkazgich ({element}) boʻlmagan strelkali oʻtkazgichlar va oʻtish yoʻllari: {count}.",
+  "rail.swap.replace": "Standart bilan almashtirish",
+  "rail.swap.keep": "Oʻz holicha qoldirish",
+  "rail.swap.done": "{track}: strelkali oʻtkazgichlar va oʻtish yoʻllari {element} bilan almashtirildi.",
   "rail.say.crossoverNoRoom":
     "Bu o'tish strelkasiga {need} m to'g'ri ikki yo'lli qism kerak; bu yerdagi to'g'ri qism {have} m. Uzunroq to'g'ri qismni bosing.",
   "rail.under.track": "{station} · {a}-yo‘l",

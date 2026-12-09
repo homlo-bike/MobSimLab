@@ -383,6 +383,11 @@ export const editorsTr = {
   "rail.say.clickTrackSwitch": "Makas yerleştirmek için bir raya tıklayın.",
   "rail.say.straightOnly": "Katalog makasları düz bölüme oturur. Düz bir kısma tıklayın.",
   "rail.say.doubleOnly": "Geçiş makası iki paralel rayı bağlar. Çift hat seçin.",
+  "rail.swap.offer":
+    "{track} artık {mode}. Bu hattaki, {mode} için varsayılan ayrılma ({element}) olmayan ayrılma ve geçiş makasları: {count}.",
+  "rail.swap.replace": "Varsayılanla değiştir",
+  "rail.swap.keep": "Olduğu gibi bırak",
+  "rail.swap.done": "{track}: ayrılma ve geçiş makasları {element} ile değiştirildi.",
   "rail.say.crossoverNoRoom":
     "Bu makas bağlantısı {need} m düz çift hat gerektirir; buradaki düz kısım {have} m. Daha uzun bir düz kısma tıklayın.",
   "rail.under.track": "{station} · hat {a}",
