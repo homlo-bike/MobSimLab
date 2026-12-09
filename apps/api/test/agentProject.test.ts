@@ -180,6 +180,12 @@ async function connect(
     };
   };
   const projectRuns = {
+    schematicMap: vi.fn(async (_a: unknown, id: string, ask: { line: string | null; format: string }) => {
+      known(id);
+      return ask.format === "svg"
+        ? { name: "p.svg", type: "image/svg+xml", data: "<svg/>", note: null }
+        : { name: "p-t1.png", type: "image/png", data: new Uint8Array([0x89, 0x50]), note: null };
+    }),
     timetableExport: vi.fn(async (_a: unknown, id: string, format: string, feed: unknown) => {
       known(id);
       return format === "csv"
@@ -348,6 +354,7 @@ describe("project tools", () => {
         "export_rail_alignments",
         "export_timetables",
         "export_demand_zones",
+        "export_schematic_map",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -598,6 +605,19 @@ describe("Tables tab tools", () => {
     expect(done).toHaveBeenCalledTimes(2);
     expect((await client.listTools()).tools.map((t) => t.name)).toContain("export_project_file");
     rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("export the schematic network map or a line's strip map", async () => {
+    const { call } = await connect(["project:read"]);
+    const svg = await call("export_schematic_map", { project_id: PROJECT });
+    expect(svg.json).toMatchObject({ file_name: "p.svg", media_type: "image/svg+xml" });
+    expect(svg.content[1].resource).toMatchObject({
+      uri: `mobsimlab://projects/${PROJECT}/exports/network-map.svg`,
+      text: "<svg/>",
+    });
+    const png = await call("export_schematic_map", { project_id: PROJECT, line: "rail:t1", format: "png" });
+    expect(png.content[1].resource).toMatchObject({ mimeType: "image/png", blob: "iVA=" });
+    expect(png.json).toMatchObject({ file_name: "p-t1.png", bytes: 2 });
   });
 
   it("are not offered where the server cannot work them out", async () => {

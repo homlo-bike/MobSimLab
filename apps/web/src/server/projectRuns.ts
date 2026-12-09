@@ -106,6 +106,24 @@ import { parquetFile } from "../features/road-sim/parquet";
 import type { Replay, RoadResult } from "../features/road-sim/types";
 import { zipFiles } from "../features/gis-export/formats";
 import { clock } from "../features/journey-planner/format";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NetworkMap } from "../features/schematic/NetworkMap";
+import { StripMap } from "../features/schematic/StripMap";
+import { EMPTY_SCHEMATIC, LABEL_SIZE, labelSizeOf } from "../features/schematic/common";
+import {
+  type LineProfile,
+  pluginVehicleFacts,
+  profilePoints,
+  withPluginVehicles,
+  withRailDetails,
+} from "../features/schematic/details";
+import { MIN_NAME_PX, pngScale } from "../features/schematic/export";
+import { waterBox, type WaterBox, type WaterShapes } from "../features/schematic/water";
+import type { RailBuild } from "../features/tables/railBuild";
+import { RAIL_MODES } from "../features/railways/modes";
+import { MODES as STREET_MODES } from "../features/street-lines/modes";
+import { findMode } from "../plugins/registry";
 import {
   fareEstimate,
   type FareEstimate,
@@ -1409,6 +1427,185 @@ export function roadParquet(
     data: zipFiles(files),
     note,
   };
+}
+
+/** The page's data call for the water round the network (sea, lakes and rivers from OpenStreetMap). */
+export interface WaterApi {
+  water(box: WaterBox): Promise<WaterShapes>;
+}
+
+/**
+ * Purpose: the SVG markup React renders for a map as the file the page saves (`svgText`): only the `<svg>`
+ * element, with the namespace, without the app's classes and styles, the selection rings and click targets
+ * (`data-ui`), and with the light colour of every dark-mode colour.
+ */
+export function standaloneSvg(markup: string): string {
+  const start = markup.indexOf("<svg");
+  const end = markup.lastIndexOf("</svg>");
+  if (start < 0 || end < 0) throw new Error("the map was not drawn");
+  const svg = markup.slice(start, end + 6);
+  // Drop each element marked data-ui with everything inside it (React's markup is well formed).
+  let out = "";
+  let skip = 0;
+  const tag = /<(\/?)([a-zA-Z][\w:-]*)([^>]*?)(\/?)>/g;
+  let at = 0;
+  for (let m = tag.exec(svg); m; m = tag.exec(svg)) {
+    const [whole, close, , attrs, selfClose] = m;
+    if (!skip) out += svg.slice(at, m.index);
+    at = m.index + whole.length;
+    if (skip) {
+      if (close) skip--;
+      else if (!selfClose) skip++;
+      continue;
+    }
+    if (!close && /\sdata-ui=/.test(attrs!)) {
+      if (!selfClose) skip = 1;
+      continue;
+    }
+    out += whole;
+  }
+  out += svg.slice(at);
+  const text = out
+    .replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"')
+    .replace(/\s(class|style)="[^"]*"/g, "")
+    .replace(/var\(--[\w-]+,\s*([^)]+)\)/g, "$1");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n${text}`;
+}
+
+/** What a map export asks for: the network map (`line` null) or a line's strip map, as SVG or PNG. */
+export interface MapAsk {
+  line: string | null;
+  format: "svg" | "png";
+}
+
+/** A map drawn on the server: the SVG, and for a PNG the scale the API draws it at. */
+export interface MapDrawn extends ExportedFile {
+  /** For a PNG: the drawing's size in CSS pixels and the scale to draw it at; the API makes the image. */
+  png?: { width: number; height: number; scale: number; namePx: number };
+}
+
+/**
+ * Purpose: the Schematic tab's network map or a line's strip map as Project preferences' Export section draws it:
+ * the planner's layout, layers, tariff zones and landmarks, the railway's details from the engine with its terrain
+ * heights, the line's height profile, and the water round the network, as SVG. For a PNG the SVG comes back with
+ * the size and scale to draw it at (twice its size, or more so names are 10 px; less for a very large map), as
+ * the page draws it; the API turns it into the image.
+ * Inputs: the project's documents, its plugins, its name, what to draw, and the data calls (terrain heights,
+ * water). Output: the map, or null when the project has no lines. Throws, naming the lines, when it has not the
+ * line asked for.
+ */
+export async function schematicMap(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  projectName: string,
+  ask: MapAsk,
+  api: Pick<CostApi, "heights"> & WaterApi,
+): Promise<MapDrawn | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const values = prefs?.values;
+  const railway = (docs.railway ?? null) as Network | null;
+  const doc = (docs.schematic as SchematicDoc | null | undefined) ?? EMPTY_SCHEMATIC;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, async () => {
+      const notes: string[] = [];
+      const saved = pluginLinesOn(docs);
+      const plugin = Object.values(saved)
+        .map((x) => x.line)
+        .filter((l): l is PluginLineInput => l !== null && l !== undefined);
+      const base = withPluginVehicles(
+        schematicNetwork(railway, (docs["street-lines"] ?? null) as StreetLinesDoc | null, plugin, values),
+        pluginVehicleFacts(saved, values),
+      );
+      if (!base.lines.length) return null;
+      // The railway's details, built with its terrain heights as the Schematic tab builds it.
+      let build: RailBuild | null = null;
+      if (railway?.tracks.length) {
+        const built = await builtRail(docs, plugins, api);
+        if (built.rail) build = { ...built.rail, terrain: "ready" };
+        else {
+          const e = await loadRailEngine();
+          try {
+            build = { view: e.build(railway, null), reports: {}, terrain: "failed" };
+          } finally {
+            e.dispose();
+          }
+          if (built.note) notes.push(built.note);
+        }
+      }
+      const net = withRailDetails(base, railway, build);
+      const line = ask.line === null ? null : (net.lines.find((l) => l.id === ask.line) ?? null);
+      if (ask.line !== null && !line)
+        throw new Error(
+          `the project has no line ${ask.line}; its lines are ${net.lines.map((l) => `${l.id} (${l.name})`).join(", ")}`,
+        );
+
+      // The strip map's height profile, and the network map's water.
+      let profile: LineProfile | null = null;
+      if (line?.paths.length) {
+        const { points, d, stationD } = profilePoints(line.paths);
+        const h = await api.heights(points).catch(() => {
+          notes.push("the ground heights did not load: the height profile is flat");
+          return points.map(() => null);
+        });
+        profile = { d, h, stationD };
+      }
+      let water: WaterShapes | null = null;
+      if (!line && doc.water !== false) {
+        const box = waterBox(base.stations.map((st) => st.lonlat));
+        if (box)
+          water = await api.water(box).catch((e: unknown) => {
+            notes.push(`the water did not load (${errorText(e)}): the map is drawn without it`);
+            return null;
+          });
+      }
+
+      const modeLabel = (mode: string) => {
+        const rail = RAIL_MODES.find((m) => m.id === mode);
+        if (rail) return tNow(rail.label);
+        const street = STREET_MODES[mode as keyof typeof STREET_MODES];
+        if (street) return tNow(street.label);
+        return findMode(mode)?.mode.label ?? mode;
+      };
+      const svgRef = { current: null };
+      const element = line
+        ? createElement(StripMap, { svgRef, net, line, doc, profile, zoom: 1, modeLabel, title: projectName })
+        : createElement(NetworkMap, {
+            svgRef,
+            net,
+            doc,
+            hidden: new Set(doc.hidden ?? []),
+            zoom: 1,
+            editable: false,
+            onDoc: () => {},
+            title: projectName,
+            modeLabel,
+            selected: null,
+            onSelect: () => {},
+            onLine: () => {},
+            water,
+            draft: null,
+            onDraft: () => {},
+            selectedArea: null,
+          });
+      const svg = standaloneSvg(renderToStaticMarkup(element));
+      const title = line ? `${projectName} ${line.name}` : projectName;
+      const note = notes.length ? notes.join("; ") : null;
+      if (ask.format === "svg")
+        return { name: fileName(title, "svg"), type: "image/svg+xml", data: svg, note };
+      const width = Number(/<svg[^>]*\swidth="(\d+(?:\.\d+)?)"/.exec(svg)?.[1]) || 1200;
+      const height = Number(/<svg[^>]*\sheight="(\d+(?:\.\d+)?)"/.exec(svg)?.[1]) || 800;
+      const namePx = line ? LABEL_SIZE : labelSizeOf(doc);
+      const scale = pngScale(width, height, Math.max(2, MIN_NAME_PX / namePx));
+      return {
+        name: fileName(title, "png"),
+        type: "image/png",
+        data: svg,
+        note,
+        png: { width, height, scale, namePx },
+      };
+    }),
+  );
 }
 
 /** What a calendar run asks for, as the Simulator tab's calendar run form has it. */

@@ -120,7 +120,7 @@ LABEL org.opencontainers.image.source="https://github.com/homlo-bike/MobSimLab" 
 # client libraries (libX11, libXext, libXrender, libGL) and libexpat, which the wheel does not bundle; nothing
 # draws on a screen, they only have to load.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates xz-utils curl osmium-tool osm2pgsql \
-      libatomic1 libx11-6 libxext6 libxrender1 libgl1 libexpat1 \
+      libatomic1 libx11-6 libxext6 libxrender1 libgl1 libexpat1 fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
 
 # s6-overlay (ISC). Each archive is checked against the checksum published with the release.

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { buildInThread, projectRunsBuilt } from "../src/simulation/project-runs";
+import { buildInThread, projectRunsBuilt, svgToPng } from "../src/simulation/project-runs";
 import { calendarParams, calendarPlan } from "../src/simulation/calendar";
 import { roadScenario, roadParams } from "../src/simulation/road";
 import { demandBody } from "../src/simulation/runs.controller";
@@ -485,6 +485,66 @@ describe.skipIf(!projectRunsBuilt())("a road run's Parquet tables made on the se
     expect(zip.has("trajectories.parquet")).toBe(false);
     expect(r!.note).toContain("no replay");
   });
+});
+
+describe.skipIf(!projectRunsBuilt())("the Schematic tab's maps drawn on the server", () => {
+  const mapData = (calls: string[]) => async (name: string, args: unknown[]) => {
+    calls.push(name);
+    if (name === "water") return { areas: [], rivers: [], sea: [] };
+    return costData([])(name, args);
+  };
+  type Map = File & { png?: { width: number; height: number; scale: number; namePx: number } };
+
+  it("draws the network map as a stand-alone SVG, with the water round it", async () => {
+    const calls: string[] = [];
+    const docs = exampleDocs();
+    const r = await buildInThread<Map>(
+      "schematicMap",
+      [docs, [], "Damascus", { line: null, format: "svg" }],
+      mapData(calls),
+    );
+    expect(r!.name).toBe("damascus.svg");
+    const svg = r!.data as string;
+    expect(
+      svg.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg"'),
+    ).toBe(true);
+    // As the page's file: no click targets, app classes or dark-mode colours.
+    expect(svg).not.toMatch(/data-ui|class=|var\(--/);
+    const stations = (docs.railway as { stations: { name: string }[] }).stations;
+    expect(svg).toContain(stations[0]!.name);
+    expect(calls).toContain("water");
+  }, 240_000);
+
+  it("draws a line's strip map with its height profile, and the PNG at twice its size", async () => {
+    const calls: string[] = [];
+    const docs = exampleDocs();
+    const id = `rail:${(docs.railway as { lines: { id: string }[] }).lines[0]!.id}`;
+    const r = await buildInThread<Map>(
+      "schematicMap",
+      [docs, [], "Damascus", { line: id, format: "png" }],
+      mapData(calls),
+    );
+    expect(r!.name).toMatch(/^damascus-.+\.png$/);
+    expect(r!.png!.scale).toBe(2);
+    expect(calls).toContain("heights");
+    expect(calls).not.toContain("water");
+    const png = svgToPng(r!.data as string, r!.png!.scale);
+    expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
+    expect(Buffer.from(png).readUInt32BE(16)).toBe(Math.round(r!.png!.width * 2));
+  }, 240_000);
+
+  it("names the project's lines when asked for one it has not", async () => {
+    await expect(
+      buildInThread(
+        "schematicMap",
+        [exampleDocs(), [], "Damascus", { line: "rail:nope", format: "svg" }],
+        mapData([]),
+      ),
+    ).rejects.toThrow(/no line rail:nope; its lines are rail:/);
+    expect(
+      await buildInThread("schematicMap", [{}, [], "Empty", { line: null, format: "svg" }], mapData([])),
+    ).toBeNull();
+  }, 240_000);
 });
 
 type Calendar = {
