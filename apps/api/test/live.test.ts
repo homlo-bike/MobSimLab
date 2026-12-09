@@ -7,6 +7,8 @@ import { io as connect, type Socket as ClientSocket } from "socket.io-client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cookieValue, LIVE_PATH, LiveGateway } from "../src/collab/live.gateway";
 import { LiveHub } from "../src/collab/live.hub";
+import { argsShape, placeOf, toolWhere } from "../src/agents/live";
+import { registerLiveTools } from "../src/agents/live.tools";
 import { SessionService } from "../src/auth/session.service";
 import { APP_CONFIG } from "../src/config/config.module";
 import { DATABASE } from "../src/db/database";
@@ -203,6 +205,42 @@ describe("live connection of a shared project", () => {
     expect(benHeard).toBe(false);
   });
 
+  it("shows an agent at work like a person, to those who join later too, until it goes idle", async () => {
+    hub.agentIdleMs = 300;
+    {
+      const ana = open("ana");
+      await connected(ana);
+      await join(ana, P1);
+      const arrived = next<{ id: string; agent?: { client: string; tool: string }; where: unknown }>(
+        ana,
+        "peer",
+      );
+      hub.agentActive(P1, {
+        connectionId: "c1",
+        client: "Claude",
+        userId: users.ben!.userId,
+        name: "Ben",
+        tool: "set_cable_car_line",
+        where: toolWhere("set_cable_car_line", {}),
+      });
+      const agent = await arrived;
+      expect(agent).toMatchObject({
+        id: "agent:c1",
+        name: "Ben",
+        agent: { client: "Claude", tool: "set_cable_car_line" },
+        where: { tab: "create", view: null },
+      });
+      const ben = open("ben");
+      await connected(ben);
+      expect((await join(ben, P1)).peers).toEqual(
+        expect.arrayContaining([expect.objectContaining({ id: "agent:c1" })]),
+      );
+      const left = next<{ id: string }>(ana, "left");
+      expect((await left).id).toBe("agent:c1");
+      expect(hub.agentPeers(P1)).toEqual([]);
+    }
+  });
+
   it("closes the windows of a person removed from the project", async () => {
     const ben = open("ben");
     await connected(ben);
@@ -212,6 +250,153 @@ describe("live connection of a shared project", () => {
     hub.kick(P1, users.ben!.userId);
     await gone;
     expect(await hub.isHere(P1, users.ben!.userId)).toBe(false);
+  });
+});
+
+describe("what agents read of a project's pages", () => {
+  it("keeps each window's checks and messages for agents, not passed on to the others", async () => {
+    const ana = open("ana");
+    const ben = open("ben");
+    await Promise.all([connected(ana), connected(ben)]);
+    await join(ana, P1);
+    await join(ben, P1);
+    let heard = 0;
+    ana.on("peer", () => heard++);
+    const report = {
+      checks: [
+        {
+          source: "street",
+          label: "Street lines",
+          live: true,
+          items: [{ severity: "warning", text: "Stops 120 m apart", rule: "stop_spacing" }],
+        },
+      ],
+      messages: [{ at: 1, kind: "error", source: "Rail", text: "The track cannot be built", times: 1 }],
+    };
+    ben.emit("where", {
+      tab: "create",
+      view: "street",
+      object: { type: "street-line", id: "l1" },
+      shape: null,
+    });
+    ben.emit("report", report);
+    ben.emit("report", { checks: "nope", messages: [] });
+    await new Promise((r) => setTimeout(r, 100));
+    const people = await hub.people(P1);
+    const b = people.find((p) => p.peer.userId === users.ben!.userId)!;
+    expect(b.peer.where).toMatchObject({ tab: "create", view: "street", object: { id: "l1" } });
+    expect(b.report).toEqual(report);
+    expect(people.find((p) => p.peer.userId === users.ana!.userId)?.report).toBeNull();
+    // The report is not a move: only the "where" reached Ana.
+    expect(heard).toBe(1);
+    expect(await hub.people(P2)).toEqual([]);
+  });
+
+  it("answers read_live_project with the people, their windows and what their pages show", async () => {
+    const ben = open("ben");
+    const ana = open("ana");
+    await Promise.all([connected(ben), connected(ana)]);
+    await join(ben, P1);
+    await join(ana, P1);
+    const line = { at: 0, kind: "log-error", source: "server", text: "secret", times: 1 };
+    ben.emit("report", { checks: [], messages: [line] });
+    ana.emit("report", {
+      checks: [],
+      messages: [{ at: 0, kind: "warning", source: "x", text: "y", times: 2 }],
+    });
+    await new Promise((r) => setTimeout(r, 100));
+    hub.agentActive(P1, {
+      connectionId: "c1",
+      client: "Claude",
+      userId: users.ana!.userId,
+      name: "Ana",
+      tool: "add_rail_track",
+      ...placeOf("add_rail_track", {
+        points: [
+          [4.9, 52.37],
+          [4.91, 52.38],
+        ],
+      }),
+    });
+    let handler: ((a: { project_id: string }) => Promise<unknown>) | null = null;
+    registerLiveTools(
+      {
+        server: { registerTool: (_n: string, _d: unknown, f: typeof handler) => (handler = f) },
+        userId: users.ana!.userId,
+        role: "user",
+        connectionId: "c1",
+        clientName: "Claude",
+        requestId: null,
+        run: (_s: string, f: unknown) => f,
+      } as never,
+      { projects: projects as never, live: hub },
+    );
+    const out = (await handler!({ project_id: P1 })) as {
+      people: { name: string; you?: boolean; agent?: unknown; windows: Record<string, unknown>[] }[];
+    };
+    // Only the console of the person the agent works for: Ben's lines stay his.
+    const benOut = out.people.find((p) => p.name === "Ben")!;
+    expect(benOut.windows[0]).toMatchObject({ checks: [] });
+    expect(benOut.windows[0]!.messages).toBeUndefined();
+    const anaOut = out.people.find((p) => p.name === "Ana" && !p.agent)!;
+    expect(anaOut.windows[0]).toMatchObject({
+      messages: [{ kind: "warning", text: "y", times: 2, at: "1970-01-01T00:00:00.000Z" }],
+    });
+    const me = out.people.find((p) => p.you)!;
+    expect(me.agent).toEqual({ client: "Claude", last_tool: "add_rail_track" });
+    expect(me.windows[0]).toMatchObject({
+      tab: "create",
+      view: "rail",
+      selected_bbox: [4.9, 52.37, 4.91, 52.38],
+    });
+    await expect(handler!({ project_id: P2.replace("2222-4222", "3333-4333") })).rejects.toThrow();
+  });
+});
+
+describe("where an agent's tool works", () => {
+  it("outlines the places a call names, and keeps the agent's tab for a tool of none", () => {
+    expect(argsShape({ project_id: "x" })).toBeNull();
+    const s = argsShape({
+      stops: [{ lon: 4.9, lat: 52.3 }],
+      near: [5, 52],
+      bbox: [4, 51, 5, 52],
+      hours: [7, 9],
+    });
+    expect(s?.features.map((f) => f.geometry.type).sort()).toEqual(["Point", "Point", "Point", "Polygon"]);
+    const many = argsShape({ ring: Array.from({ length: 1000 }, (_, i) => [4 + i / 1000, 52]) });
+    expect(many!.features.length).toBeLessThanOrEqual(200);
+    expect(placeOf("view_map", { center: [4.9, 52.3] }).where).toBeNull();
+    hub.agentActive(P1, {
+      connectionId: "c",
+      client: "C",
+      userId: "u",
+      name: null,
+      tool: "add_rail_track",
+      ...placeOf("add_rail_track", {}),
+    });
+    hub.agentActive(P1, {
+      connectionId: "c",
+      client: "C",
+      userId: "u",
+      name: null,
+      tool: "view_map",
+      ...placeOf("view_map", { center: [4.9, 52.3] }),
+    });
+    const w = hub.agentPeers(P1)[0]!.where!;
+    expect(w).toMatchObject({ tab: "create", view: "rail" });
+    expect(w.shape?.features[0]?.geometry).toEqual({ type: "Point", coordinates: [4.9, 52.3] });
+  });
+
+  it("follows the tool's name, and the kind of a saved part it edits", () => {
+    expect(toolWhere("add_rail_track", {})).toMatchObject({ tab: "create", view: "rail" });
+    expect(toolWhere("compute_noise_map", {})).toMatchObject({ tab: "gis" });
+    expect(toolWhere("set_story_chapter", {})).toMatchObject({ tab: "story" });
+    expect(toolWhere("start_road_run", {})).toMatchObject({ tab: "simulator", view: "road" });
+    expect(toolWhere("edit_project_data", { kind: "street-lines" })).toMatchObject({
+      tab: "create",
+      view: "street",
+    });
+    expect(toolWhere("get_project", {})).toBeNull();
   });
 });
 
