@@ -185,7 +185,22 @@ import { setProjectServiceDay } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
 import { passengerDwells } from "../features/road-sim/dwells";
 import { analysedDepots, buildScenario } from "../features/road-sim/scenario";
-import type { SavedStreetLine, StreetLinesDoc } from "../features/street-lines/saved";
+import {
+  newLineId,
+  nextLineColor,
+  type SavedPoint,
+  type SavedStreetLine,
+  type StreetLinesDoc,
+  type UnroutedParts,
+  unroutedParts,
+} from "../features/street-lines/saved";
+import { loadWasmEngine } from "../features/street-lines/engine";
+import { DEFAULT_TIMING, fullTiming } from "../features/street-lines/modes";
+import { lineChecks, lineStats } from "../features/street-lines/summary";
+import { tileX, tileY } from "../features/street-lines/tiles";
+import type { LineView, Mode, PointKind } from "../features/street-lines/types";
+import { distanceM } from "../map/geo";
+import { initSync as initStreets } from "../wasm/street-routing/street_routing_wasm.js";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { lineToolId } from "../kits/saved";
 import {
@@ -202,6 +217,7 @@ import {
   designValuesFrom,
   type PreferencesDoc,
   sameNameStationM,
+  streetRulesFrom,
   switchChoiceFrom,
 } from "../workspace/preferences";
 
@@ -210,6 +226,7 @@ let railReady = false;
 let plannerReady = false;
 let energyReady = false;
 let gtfsReady = false;
+let streetsReady = false;
 
 /**
  * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
@@ -223,6 +240,7 @@ export function initEngines(
   planner?: Uint8Array,
   energy?: Uint8Array,
   gtfs?: Uint8Array,
+  streets?: Uint8Array,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
@@ -234,6 +252,8 @@ export function initEngines(
   energyReady ||= !!energy;
   if (gtfs && !gtfsReady) initGtfs({ module: gtfs });
   gtfsReady ||= !!gtfs;
+  if (streets && !streetsReady) initStreets({ module: streets });
+  streetsReady ||= !!streets;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -1896,3 +1916,254 @@ export async function demandRun(
     };
   });
 }
+
+/** Reads the street tiles the street line tool loads, from the API (`GET /api/street-network/tiles`). */
+export interface StreetTileApi {
+  /** OSM XML of tile x/y at zoom 14; the main roads only where the project holds the tile at main roads. */
+  streetTile(x: number, y: number): Promise<string>;
+}
+
+/** One point of a street line an agent places, in order. */
+export interface StreetPointAsk {
+  lonlat: LonLat;
+  /** Absent: the first and last points are end stops, the others stops. */
+  kind?: PointKind;
+  name?: string | null;
+}
+
+/** A change to the project's street lines an agent asks for, as the street line tool makes it. */
+export interface StreetLineAsk {
+  action: "add" | "change" | "remove";
+  /** The line to change or remove: its id, or its name when no other line has it. */
+  line?: string;
+  name?: string;
+  mode?: Mode;
+  /** #rrggbb; null: the mode's colour. */
+  color?: string | null;
+  /** Every point of the line in order; given, the line is routed again on the streets. */
+  points?: StreetPointAsk[];
+  headwayMin?: number;
+  offPeakHeadwayMin?: number;
+  firstMin?: number;
+  lastMin?: number;
+}
+
+/** What a street line change gives: the whole new document to save, and the line as routed. */
+export interface StreetLineDone {
+  doc: StreetLinesDoc;
+  /** The line added or changed; null for one removed. */
+  line: {
+    id: string;
+    name: string;
+    mode: Mode;
+    points: number;
+    stops: number;
+    length_km: number;
+    circuit_min: number;
+    peak_headway_min: number;
+    off_peak_headway_min: number;
+    vehicles_in_peak: number;
+  } | null;
+  /** The tool's checks of the route, worst first, as its Checks list shows them. */
+  checks: { severity: string; text: string }[];
+  /** What the route leaves out (no street found between two points); null when every part was found. */
+  unrouted: UnroutedParts | null;
+}
+
+/** Most street tiles loaded to route one line an agent asks for. */
+export const MAX_AGENT_LINE_TILES = 150;
+
+/** Purpose: the street tiles round straight lines between a line's points, with the tiles next to them. */
+function tilesRound(points: readonly LonLat[]): [number, number][] {
+  const keys = new Set<string>();
+  const add = ([lon, lat]: LonLat) => {
+    const [x, y] = [tileX(lon), tileY(lat)];
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) keys.add(`${x + dx}/${y + dy}`);
+  };
+  points.forEach((c, i) => {
+    add(c);
+    const next = points[i + 1];
+    if (!next) return;
+    const steps = Math.ceil(distanceM(c, next) / 800);
+    for (let k = 1; k < steps; k++)
+      add([c[0] + ((next[0] - c[0]) * k) / steps, c[1] + ((next[1] - c[1]) * k) / steps]);
+  });
+  return [...keys].map((k) => k.split("/").map(Number) as [number, number]);
+}
+
+/** Purpose: a line's route on the streets, from an engine of its own with the tiles round its points loaded. */
+async function routeOnStreets(line: SavedStreetLine, api: StreetTileApi): Promise<LineView> {
+  const tiles = tilesRound(line.points.map((p) => p.lonlat));
+  if (tiles.length > MAX_AGENT_LINE_TILES)
+    throw new Error(
+      `the line spans ${tiles.length} street areas, more than the ${MAX_AGENT_LINE_TILES} one change may load; add it in shorter parts or draw it in the street line tool`,
+    );
+  const e = await loadWasmEngine();
+  try {
+    const xml: string[] = [];
+    let next = 0;
+    const worker = async () => {
+      while (next < tiles.length) {
+        const [x, y] = tiles[next++]!;
+        xml.push(await api.streetTile(x, y));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, tiles.length) }, worker));
+    for (const t of xml) e.addOsm(t);
+    e.rebuild();
+    e.setSettings(line.profile, line.rules);
+    let v = e.view();
+    line.points.forEach((p, i) => {
+      v = e.insertPoint(i, p.lonlat, p.kind);
+      const id = v.points[i]?.id;
+      if (id !== undefined && p.name) v = e.setName(id, p.name);
+      if (id !== undefined && p.design && p.design !== "curbside") v = e.setDesign(id, p.design);
+    });
+    if (line.depot) v = e.setDepot(line.depot);
+    return v;
+  } finally {
+    e.dispose();
+  }
+}
+
+/**
+ * Purpose: add, change or remove one of the project's street lines as the street line tool does, for an agent:
+ * a new line takes its mode's vehicle profile and the project's street rules, its points are placed in order on
+ * the streets round them and routed by the tool's own engine, and the result is the whole new document to save.
+ * The line keeps no route fingerprint, so the street line tool works its route out again with the project's
+ * street setups, junctions, delays, level crossings and depot when it is next opened (as for suggested lines).
+ * Errors: a message for the agent when the line is not found, has fewer than two points or a value is wrong.
+ */
+export async function streetLineChange(
+  docs: ProjectDocs,
+  ask: StreetLineAsk,
+  api: StreetTileApi,
+): Promise<StreetLineDone> {
+  const doc = structuredClone((docs["street-lines"] as StreetLinesDoc | undefined) ?? { lines: [] });
+  doc.lines ??= [];
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const find = (): number => {
+    const key = ask.line?.trim();
+    if (!key) throw new Error("say which line: its id or its name");
+    const byId = doc.lines.findIndex((l) => l.id === key);
+    if (byId >= 0) return byId;
+    const named = doc.lines.flatMap((l, i) => (l.name.trim().toLowerCase() === key.toLowerCase() ? [i] : []));
+    if (named.length === 1) return named[0]!;
+    const list = doc.lines.map((l) => `${l.name} (${l.id ?? "no id"})`).join(", ") || "none";
+    throw new Error(
+      named.length > 1
+        ? `${named.length} street lines are called "${key}"; give the id. Lines: ${list}`
+        : `the project has no street line "${key}"; its street lines are: ${list}`,
+    );
+  };
+  if (ask.action === "remove") {
+    doc.lines.splice(find(), 1);
+    return { doc, line: null, checks: [], unrouted: null };
+  }
+  if (ask.color && !/^#[0-9a-fA-F]{6}$/.test(ask.color))
+    throw new Error("color is #rrggbb, for example #1d4ed8");
+  const points = ask.points?.map((p, i, all): SavedPoint => ({
+    lonlat: p.lonlat,
+    kind: p.kind ?? (i === 0 || i === all.length - 1 ? "end_stop" : "stop"),
+    name: p.name?.trim() || null,
+  }));
+  if (points && points.length < 2) throw new Error("a street line needs at least two points");
+  const e = await loadWasmEngine();
+  const defaults = { profile: (m: Mode) => e.defaultProfile(m), rules: e.defaultRules() };
+  e.dispose();
+  const rules = { ...defaults.rules, ...streetRulesFrom(prefs) };
+  let line: SavedStreetLine;
+  // Only a line whose points or vehicle changed is routed again: a new name, colour or timetable keeps the
+  // route the street line tool worked out with everything round it.
+  let reroute = true;
+  if (ask.action === "add") {
+    if (!points) throw new Error("a new street line needs its points");
+    const mode = ask.mode ?? "bus";
+    const headwayMin = ask.headwayMin ?? DEFAULT_TIMING.headwayMin;
+    line = {
+      id: newLineId(),
+      name: ask.name?.trim() || `Line ${doc.lines.length + 1}`,
+      ...(ask.color !== undefined
+        ? { color: ask.color }
+        : { color: nextLineColor(doc.lines.map((l) => l.color)) }),
+      profile: defaults.profile(mode),
+      vehicle: null,
+      rules,
+      timing: {
+        ...DEFAULT_TIMING,
+        headwayMin,
+        offPeakHeadwayMin: ask.offPeakHeadwayMin ?? headwayMin * 2,
+        ...(ask.firstMin !== undefined ? { firstMin: ask.firstMin } : {}),
+        ...(ask.lastMin !== undefined ? { lastMin: ask.lastMin } : {}),
+      },
+      points,
+      depot: null,
+      depotAuto: true,
+      depotStops: {},
+      view: NO_LINE_ROUTE,
+    };
+    doc.lines.push(line);
+  } else {
+    const at = find();
+    const old = doc.lines[at]!;
+    const timing = fullTiming(old.timing);
+    reroute =
+      !!points || (ask.mode !== undefined && ask.mode !== old.profile.mode) || !old.view.points.length;
+    line = {
+      ...old,
+      ...(ask.name?.trim() ? { name: ask.name.trim() } : {}),
+      ...(ask.color !== undefined ? { color: ask.color } : {}),
+      ...(ask.mode !== undefined && ask.mode !== old.profile.mode
+        ? { profile: defaults.profile(ask.mode), vehicle: null }
+        : {}),
+      timing: {
+        ...timing,
+        ...(ask.headwayMin !== undefined ? { headwayMin: ask.headwayMin } : {}),
+        ...(ask.offPeakHeadwayMin !== undefined ? { offPeakHeadwayMin: ask.offPeakHeadwayMin } : {}),
+        ...(ask.firstMin !== undefined ? { firstMin: ask.firstMin } : {}),
+        ...(ask.lastMin !== undefined ? { lastMin: ask.lastMin } : {}),
+      },
+      ...(points ? { points, depotStops: {} } : {}),
+    };
+    if (reroute) delete line.routedWith;
+    doc.lines[at] = line;
+  }
+  if (reroute) {
+    line.view = await routeOnStreets(line, api);
+    delete line.routedWith;
+  }
+  const t = fullTiming(line.timing);
+  const s = lineStats(line.view, t);
+  return {
+    doc,
+    line: {
+      id: line.id!,
+      name: line.name,
+      mode: line.profile.mode,
+      points: line.points.length,
+      stops: line.points.filter((p) => p.kind !== "via").length,
+      length_km: Math.round(line.view.length_m / 10) / 100,
+      circuit_min: Math.round(s.cycleMin * 10) / 10,
+      peak_headway_min: t.headwayMin,
+      off_peak_headway_min: t.offPeakHeadwayMin,
+      vehicles_in_peak: s.vehicles,
+    },
+    checks: lineChecks(line.view).map((c) => ({ severity: c.sev, text: c.text })),
+    unrouted: unroutedParts(line.view),
+  };
+}
+
+/** A street line not routed yet. */
+const NO_LINE_ROUTE: LineView = {
+  points: [],
+  legs: [],
+  directions: [],
+  station_groups: [],
+  depot: null,
+  depot_trips: [],
+  issues: [],
+  length_m: 0,
+  time_s: 0,
+  level_crossings: [],
+  crossing_wait_s: 0,
+};

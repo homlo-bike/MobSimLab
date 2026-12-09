@@ -6,7 +6,7 @@ import type { PluginsService } from "../plugins/plugins.service";
 import { ConflictException } from "@nestjs/common";
 import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
-import type { ExportedFile, ProjectRunsService } from "../simulation/project-runs";
+import type { ExportedFile, ProjectRunsService, StreetLineAsk } from "../simulation/project-runs";
 import type { MslabService } from "../mslab/mslab.service";
 import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
@@ -418,6 +418,205 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       },
     ),
   );
+
+  // ---- Street lines, as the street line tool draws them (batch 5) ----------------------------------
+  const runs = d.projectRuns;
+  if (runs) {
+    const lonlat = z
+      .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+      .describe("[longitude, latitude]");
+    const streetPoint = z.strictObject({
+      lonlat,
+      kind: z
+        .enum(["stop", "end_stop", "via"])
+        .optional()
+        .describe(
+          "stop, end_stop (a terminus) or via (shapes the route, no stop); default: first and last end_stop, the rest stop",
+        ),
+      name: z
+        .string()
+        .trim()
+        .max(120)
+        .nullable()
+        .optional()
+        .describe("the stop's name; default: the street's"),
+    });
+    const lineFields = {
+      name: z.string().trim().min(1).max(120).optional(),
+      mode: z.enum(["bus", "brt", "trolleybus", "intercity_bus"]).optional(),
+      color: z
+        .string()
+        .regex(/^#[0-9a-fA-F]{6}$/)
+        .nullable()
+        .optional()
+        .describe("#rrggbb; null for the mode's colour"),
+      headway_min: z.number().min(1).max(240).optional().describe("minutes between departures in the peaks"),
+      off_peak_headway_min: z
+        .number()
+        .min(1)
+        .max(480)
+        .optional()
+        .describe("minutes between departures off peak"),
+      first_departure_min: z.number().int().min(0).max(1439).optional().describe("minutes after midnight"),
+      last_departure_min: z
+        .number()
+        .int()
+        .min(0)
+        .max(1439 + 1440)
+        .optional()
+        .describe("minutes after midnight; past midnight is more than 1440"),
+    };
+    const baseVersion = z
+      .number()
+      .int()
+      .min(1)
+      .nullable()
+      .describe(
+        "the version of street-lines that get_project or read_project_data gave; null when none were saved",
+      );
+    type LineArgs = {
+      project_id: string;
+      base_version: number | null;
+      line?: string;
+      name?: string;
+      mode?: StreetLineAsk["mode"];
+      color?: string | null;
+      points?: NonNullable<StreetLineAsk["points"]>;
+      headway_min?: number;
+      off_peak_headway_min?: number;
+      first_departure_min?: number;
+      last_departure_min?: number;
+    };
+    const change = async (action: StreetLineAsk["action"], a: LineArgs, tool: string) => {
+      const ask: StreetLineAsk = {
+        action,
+        ...(a.line !== undefined ? { line: a.line } : {}),
+        ...(a.name !== undefined ? { name: a.name } : {}),
+        ...(a.mode !== undefined ? { mode: a.mode } : {}),
+        ...(a.color !== undefined ? { color: a.color } : {}),
+        ...(a.points !== undefined ? { points: a.points } : {}),
+        ...(a.headway_min !== undefined ? { headwayMin: a.headway_min } : {}),
+        ...(a.off_peak_headway_min !== undefined ? { offPeakHeadwayMin: a.off_peak_headway_min } : {}),
+        ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
+        ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
+      };
+      let r;
+      try {
+        r = await runs.streetLineChange(
+          { ...actor, agent: { connectionId: h.connectionId, client: h.clientName, tool } },
+          a.project_id,
+          ask,
+          a.base_version,
+        );
+      } catch (e) {
+        if (e instanceof ConflictException)
+          throw new ProjectToolError(
+            "someone saved the street lines since base_version, so nothing was saved; read street-lines again (get_project gives its version) and redo the change",
+          );
+        throw e;
+      }
+      return {
+        saved: true,
+        kind: "street-lines",
+        version: r.version,
+        previous_version: a.base_version,
+        updated_at: r.updatedAt,
+        ...(r.line ? { line: r.line } : {}),
+        checks: r.checks,
+        unrouted: r.unrouted,
+        note:
+          action === "remove"
+            ? "Removed. Everyone with the project open now sees the change; it is in the project's audit trail."
+            : "Saved, routed on the streets by the street line tool's engine. When the line is next opened in the street line tool, its route is worked out again with the project's street setups, junctions, delays, level crossings and depot. Everyone with the project open sees the change; it is in the project's audit trail.",
+      };
+    };
+    const write = {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    } as const;
+
+    server.registerTool(
+      "add_street_line",
+      {
+        title: "Add street line",
+        description:
+          "Add a bus, BRT, trolleybus or intercity bus line to a project, as the Create tab's street line tool does: " +
+          "the mode's typical vehicle, the project's street rules (driving side, stop grouping, detour and directness " +
+          "checks), and the points placed in order on the nearest streets and routed by the tool's own engine on " +
+          "OpenStreetMap streets (the project's import where it has one). A line is a closed circuit: it runs through the " +
+          "points in order and the last is routed back to the first. Give the stops of both directions in order (out, " +
+          "then back), with end stops at the turning points; the way from the last point back to the first has no stops." +
+          " Owners and Editors; saves the project's street-lines part as a new version.",
+        inputSchema: {
+          project_id: projectId,
+          base_version: baseVersion,
+          points: z.array(streetPoint).min(2).max(300).describe("the line's stops and via points, in order"),
+          ...lineFields,
+        },
+        annotations: write,
+      },
+      run("project:write", (a: LineArgs) => change("add", a, "add_street_line")),
+    );
+
+    server.registerTool(
+      "change_street_line",
+      {
+        title: "Change street line",
+        description:
+          "Change one street line of a project: its name, colour, mode, headways and service hours, and with points " +
+          "all of its points in order (then it is routed again on the streets, as in the street line tool). A change " +
+          "of only the name, colour or timetable keeps the route. Owners and Editors; saves the project's " +
+          "street-lines part as a new version.",
+        inputSchema: {
+          project_id: projectId,
+          base_version: baseVersion,
+          line: z
+            .string()
+            .trim()
+            .min(1)
+            .max(120)
+            .describe("the line's id, or its name when no other line has it"),
+          points: z
+            .array(streetPoint)
+            .min(2)
+            .max(300)
+            .optional()
+            .describe("every point of the line, in order"),
+          ...lineFields,
+        },
+        annotations: write,
+      },
+      run("project:write", (a: LineArgs) => change("change", a, "change_street_line")),
+    );
+
+    server.registerTool(
+      "remove_street_line",
+      {
+        title: "Remove street line",
+        description:
+          "Remove one street line from a project. Owners and Editors; saves the project's street-lines part as a new version.",
+        inputSchema: {
+          project_id: projectId,
+          base_version: baseVersion,
+          line: z
+            .string()
+            .trim()
+            .min(1)
+            .max(120)
+            .describe("the line's id, or its name when no other line has it"),
+        },
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: true,
+          idempotentHint: false,
+          openWorldHint: false,
+        },
+      },
+      run("project:write", (a: LineArgs) => change("remove", a, "remove_street_line")),
+    );
+  }
 
   server.registerTool(
     "read_project_result",

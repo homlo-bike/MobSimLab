@@ -637,3 +637,153 @@ describe.skipIf(!projectRunsBuilt())(
     }, 300_000);
   },
 );
+
+/** Purpose: OSM XML of a grid of two-way residential streets, `n` by `n`, 0.002° apart, from lon 7, lat 50. */
+function gridOsm(n = 6): string {
+  const nodes: string[] = [];
+  const ways: string[] = [];
+  const id = (i: number, j: number) => 1 + i * n + j;
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++)
+      nodes.push(
+        `<node id="${id(i, j)}" lat="${(50 + i * 0.002).toFixed(4)}" lon="${(7 + j * 0.002).toFixed(4)}"/>`,
+      );
+  let w = 1000;
+  for (let i = 0; i < n; i++) {
+    const row = Array.from({ length: n }, (_, j) => `<nd ref="${id(i, j)}"/>`).join("");
+    const col = Array.from({ length: n }, (_, j) => `<nd ref="${id(j, i)}"/>`).join("");
+    ways.push(`<way id="${w++}">${row}<tag k="highway" v="residential"/><tag k="name" v="Row ${i}"/></way>`);
+    ways.push(
+      `<way id="${w++}">${col}<tag k="highway" v="residential"/><tag k="name" v="Column ${i}"/></way>`,
+    );
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?><osm version="0.6">${nodes.join("")}${ways.join("")}</osm>`;
+}
+
+describe.skipIf(!projectRunsBuilt())("street lines an agent adds, changes and removes", () => {
+  const GRID = gridOsm();
+  const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  // Tile 14 of lon 7.005, lat 50.005; every other tile is empty.
+  const [tx, ty] = [8510, 5556];
+  const streets = (asked: string[]) => async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    asked.push(`${String(args[0])}/${String(args[1])}`);
+    return Number(args[0]) === tx && Number(args[1]) === ty ? GRID : EMPTY;
+  };
+  type Done = {
+    doc: {
+      lines: {
+        id: string;
+        name: string;
+        profile: { mode: string };
+        points: { kind: string }[];
+        view: { legs: { status: string }[]; length_m: number };
+        routedWith?: string;
+        timing: { headwayMin: number; offPeakHeadwayMin: number };
+      }[];
+    };
+    line: {
+      id: string;
+      name: string;
+      mode: string;
+      stops: number;
+      length_km: number;
+      vehicles_in_peak: number;
+    } | null;
+    checks: { severity: string; text: string }[];
+    unrouted: unknown;
+  };
+  const points = [{ lonlat: [7.0, 50.0] }, { lonlat: [7.004, 50.0] }, { lonlat: [7.008, 50.004] }];
+
+  it("adds a line routed on the streets with the mode's vehicle and the project's rules", async () => {
+    const asked: string[] = [];
+    const r = await buildInThread<Done>(
+      "streetLineChange",
+      [
+        { "street-lines": null, preferences: null },
+        { action: "add", name: "Ring", mode: "brt", points, headwayMin: 6 },
+      ],
+      streets(asked),
+    );
+    expect(asked).toContain(`${tx}/${ty}`);
+    const line = r.doc.lines[0]!;
+    expect(line.name).toBe("Ring");
+    expect(line.profile.mode).toBe("brt");
+    expect(line.points.map((p) => p.kind)).toEqual(["end_stop", "stop", "end_stop"]);
+    expect(line.timing).toMatchObject({ headwayMin: 6, offPeakHeadwayMin: 12 });
+    expect(line.view.legs).toHaveLength(3);
+    expect(line.view.legs.every((l) => l.status !== "error")).toBe(true);
+    expect(line.view.length_m).toBeGreaterThan(1500);
+    expect(line.routedWith).toBeUndefined();
+    expect(r.line).toMatchObject({ name: "Ring", mode: "brt", stops: 3 });
+    expect(r.line!.vehicles_in_peak).toBeGreaterThan(0);
+    expect(r.unrouted).toBeNull();
+  });
+
+  it("changes a line's timetable without routing it again, and its points with routing", async () => {
+    const added = await buildInThread<Done>(
+      "streetLineChange",
+      [
+        { "street-lines": null, preferences: null },
+        { action: "add", name: "Ring", points },
+      ],
+      streets([]),
+    );
+    const docs = { "street-lines": added.doc, preferences: null };
+    const asked: string[] = [];
+    const timed = await buildInThread<Done>(
+      "streetLineChange",
+      [docs, { action: "change", line: "ring", headwayMin: 15, name: "Ring West" }],
+      streets(asked),
+    );
+    expect(asked).toEqual([]);
+    expect(timed.doc.lines[0]).toMatchObject({ name: "Ring West", timing: { headwayMin: 15 } });
+    expect(timed.doc.lines[0]!.view).toEqual(added.doc.lines[0]!.view);
+    const moved = await buildInThread<Done>(
+      "streetLineChange",
+      [
+        docs,
+        {
+          action: "change",
+          line: added.line!.id,
+          points: [...points, { lonlat: [7.0, 50.008], kind: "via" }],
+        },
+      ],
+      streets(asked),
+    );
+    expect(asked.length).toBeGreaterThan(0);
+    expect(moved.doc.lines[0]!.points.map((p) => p.kind)).toEqual(["end_stop", "stop", "stop", "via"]);
+    expect(moved.doc.lines[0]!.view.legs).toHaveLength(4);
+  });
+
+  it("removes a line, and names the lines there are when one is not found", async () => {
+    const added = await buildInThread<Done>(
+      "streetLineChange",
+      [
+        { "street-lines": null, preferences: null },
+        { action: "add", name: "Ring", points },
+      ],
+      streets([]),
+    );
+    const docs = { "street-lines": added.doc, preferences: null };
+    const gone = await buildInThread<Done>(
+      "streetLineChange",
+      [docs, { action: "remove", line: "Ring" }],
+      streets([]),
+    );
+    expect(gone.doc.lines).toEqual([]);
+    expect(gone.line).toBeNull();
+    await expect(
+      buildInThread("streetLineChange", [docs, { action: "remove", line: "Line 9" }], streets([])),
+    ).rejects.toThrow(
+      `the project has no street line "Line 9"; its street lines are: Ring (${added.line!.id})`,
+    );
+    await expect(
+      buildInThread(
+        "streetLineChange",
+        [docs, { action: "add", points: [{ lonlat: [7, 50] }] }],
+        streets([]),
+      ),
+    ).rejects.toThrow("at least two points");
+  });
+});
