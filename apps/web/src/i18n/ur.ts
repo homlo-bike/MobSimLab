@@ -8,6 +8,7 @@ import { liveUr } from "./live/ur";
 import { agentExtrasUr } from "./agent-extras/ur";
 import { agentSessionsUr } from "./agent-sessions/ur";
 import { agentChatUr } from "./agent-chat/ur";
+import { agentAdminUr } from "./agent-admin/ur";
 import { depotsUr } from "./depots/ur";
 import { lineDesignUr } from "./line-design/ur";
 import { geodataUr } from "./geodata/ur";
@@ -641,6 +642,7 @@ export const ur: Messages = {
   ...agentExtrasUr,
   ...agentSessionsUr,
   ...agentChatUr,
+  ...agentAdminUr,
   ...mslabUr,
   ...areaUr,
   ...workspaceUiUr,

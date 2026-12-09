@@ -8,6 +8,7 @@ import { liveHa } from "./live/ha";
 import { agentExtrasHa } from "./agent-extras/ha";
 import { agentSessionsHa } from "./agent-sessions/ha";
 import { agentChatHa } from "./agent-chat/ha";
+import { agentAdminHa } from "./agent-admin/ha";
 import { depotsHa } from "./depots/ha";
 import { lineDesignHa } from "./line-design/ha";
 import { geodataHa } from "./geodata/ha";
@@ -641,6 +642,7 @@ export const ha: Messages = {
   ...agentExtrasHa,
   ...agentSessionsHa,
   ...agentChatHa,
+  ...agentAdminHa,
   ...mslabHa,
   ...areaHa,
   ...workspaceUiHa,

@@ -8,6 +8,7 @@ import { liveDe } from "./live/de";
 import { agentExtrasDe } from "./agent-extras/de";
 import { agentSessionsDe } from "./agent-sessions/de";
 import { agentChatDe } from "./agent-chat/de";
+import { agentAdminDe } from "./agent-admin/de";
 import { depotsDe } from "./depots/de";
 import { lineDesignDe } from "./line-design/de";
 import { geodataDe } from "./geodata/de";
@@ -651,6 +652,7 @@ export const de: Messages = {
   ...agentExtrasDe,
   ...agentSessionsDe,
   ...agentChatDe,
+  ...agentAdminDe,
   ...mslabDe,
   ...areaDe,
   ...workspaceUiDe,

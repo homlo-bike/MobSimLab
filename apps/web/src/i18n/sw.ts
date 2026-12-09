@@ -8,6 +8,7 @@ import { liveSw } from "./live/sw";
 import { agentExtrasSw } from "./agent-extras/sw";
 import { agentSessionsSw } from "./agent-sessions/sw";
 import { agentChatSw } from "./agent-chat/sw";
+import { agentAdminSw } from "./agent-admin/sw";
 import { depotsSw } from "./depots/sw";
 import { lineDesignSw } from "./line-design/sw";
 import { geodataSw } from "./geodata/sw";
@@ -640,6 +641,7 @@ export const sw: Messages = {
   ...agentExtrasSw,
   ...agentSessionsSw,
   ...agentChatSw,
+  ...agentAdminSw,
   ...mslabSw,
   ...areaSw,
   ...workspaceUiSw,
