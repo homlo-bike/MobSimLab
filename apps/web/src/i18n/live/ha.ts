@@ -7,6 +7,7 @@ export const liveHa = {
   "live.selected": "Zaɓaɓɓe: {object}",
   "live.agentFor": "{client}, wakilin {name}",
   "live.agentTool": "Kayan aiki na ƙarshe: {tool}",
+  "live.goTo": "Je inda {name} ke aiki",
   "live.otherData": "bayanan aiki",
   "live.changed": "An adana sabon juyi ({drawing}) daga {who}. Ana nuna shi yanzu.",
 } satisfies LiveMessages;

@@ -12,6 +12,10 @@ import { io, type Socket } from "socket.io-client";
 const LIVE_PATH = "/api/live";
 /** Where the person is sent at most this often, ms; the last place always goes. */
 const SEND_EVERY_MS = 250;
+/** The page's checks and messages are sent at most this often, ms; the last report always goes. */
+const REPORT_EVERY_MS = 2000;
+/** The server takes reports up to 32 kB; the page keeps below that. */
+export const MAX_REPORT_BYTES = 30_000;
 
 /** A map outline: plain GeoJSON features in longitude and latitude. */
 export interface Shape {
@@ -65,6 +69,23 @@ export interface Saved {
   agent?: AgentLabel;
 }
 
+/** One check as the page shows it, for the agents in the project. */
+export interface ReportCheck {
+  severity: "error" | "warning" | "info" | "ok";
+  text: string;
+  detail?: string;
+  rule?: string;
+}
+
+/**
+ * What the page shows of the project's checks and its console's lines, so the agents working in the
+ * project read what the person sees (ADR-0035).
+ */
+export interface Report {
+  checks: { source: string; label: string; live: boolean; items: ReportCheck[] }[];
+  messages: { at: number; kind: string; source: string; text: string; times: number }[];
+}
+
 /** What `join` answers. */
 type Joined = { ok: true; me: string; peers: Peer[] } | { ok: false; error: string };
 
@@ -99,6 +120,23 @@ export function useLive(
     at: 0,
   });
 
+  const report = useRef<{ json: string; sentJson: string; timer?: number; at: number }>({
+    json: "null",
+    sentJson: "null",
+    at: 0,
+  });
+
+  const flushReport = useCallback(() => {
+    const r = report.current;
+    window.clearTimeout(r.timer);
+    r.timer = undefined;
+    const s = socket.current;
+    if (!s?.connected || r.json === "null" || r.json === r.sentJson) return;
+    s.emit("report", JSON.parse(r.json));
+    r.sentJson = r.json;
+    r.at = Date.now();
+  }, []);
+
   const flush = useCallback(() => {
     const l = last.current;
     window.clearTimeout(l.timer);
@@ -122,7 +160,9 @@ export function useLive(
         setPeers(r.peers);
         // A new connection knows nothing of where this person is.
         l.sentJson = "null";
+        report.current.sentJson = "null";
         flush();
+        flushReport();
       });
     });
     s.on("disconnect", () => {
@@ -132,15 +172,17 @@ export function useLive(
     s.on("peer", (p: Peer) => setPeers((ps) => [...ps.filter((x) => x.id !== p.id), p]));
     s.on("left", ({ id }: { id: string }) => setPeers((ps) => ps.filter((x) => x.id !== id)));
     s.on("saved", (x: Saved) => saved.current(x));
+    const r = report.current;
     return () => {
       window.clearTimeout(l.timer);
+      window.clearTimeout(r.timer);
       s.removeAllListeners();
       s.disconnect();
       socket.current = null;
       setConnected(false);
       setPeers([]);
     };
-  }, [projectId, enabled, connect, flush]);
+  }, [projectId, enabled, connect, flush, flushReport]);
 
   /** Purpose: tell the others where this person is now; sent at most every quarter second. */
   const send = useCallback(
@@ -157,7 +199,77 @@ export function useLive(
     [flush],
   );
 
-  return { peers, connected, send };
+  /** Purpose: tell the agents in the project what the page's checks and console say; sent at most every 2 s. */
+  const sendReport = useCallback(
+    (next: Report) => {
+      const r = report.current;
+      const json = JSON.stringify(next);
+      if (json === r.json) return;
+      r.json = json;
+      if (r.timer !== undefined) return;
+      r.timer = window.setTimeout(flushReport, Math.max(0, r.at + REPORT_EVERY_MS - Date.now()));
+    },
+    [flushReport],
+  );
+
+  return { peers, connected, send, sendReport };
+}
+
+/**
+ * Purpose: a report small enough to send: the newest messages and each group's first checks are kept, the rest
+ * dropped, texts cut to 300 characters.
+ */
+export function fitReport(report: Report, maxBytes = MAX_REPORT_BYTES): Report {
+  const cut = (x: string) => (x.length > 300 ? `${x.slice(0, 299)}…` : x);
+  let perGroup = 100;
+  let messages = 50;
+  for (;;) {
+    const out: Report = {
+      checks: report.checks.slice(0, 40).map((g) => ({
+        source: cut(g.source),
+        label: cut(g.label),
+        live: g.live,
+        items: g.items.slice(0, perGroup).map((i) => ({
+          severity: i.severity,
+          text: cut(i.text),
+          ...(i.detail ? { detail: cut(i.detail) } : {}),
+          ...(i.rule ? { rule: cut(i.rule) } : {}),
+        })),
+      })),
+      messages: report.messages
+        .slice(-messages)
+        .map((m) => ({ ...m, source: cut(m.source), text: cut(m.text) })),
+    };
+    if (
+      new TextEncoder().encode(JSON.stringify(out)).length <= maxBytes ||
+      (perGroup === 0 && messages === 0)
+    )
+      return out;
+    perGroup = Math.floor(perGroup / 2);
+    messages = Math.floor(messages / 2);
+  }
+}
+
+/** Purpose: the corners of an outline, [west, south, east, north], or null when it has no positions. */
+export function shapeBounds(shape: Shape | null | undefined): [number, number, number, number] | null {
+  if (!shape) return null;
+  let w = Infinity,
+    s = Infinity,
+    e = -Infinity,
+    n = -Infinity;
+  const walk = (c: unknown): void => {
+    if (!Array.isArray(c)) return;
+    if (typeof c[0] === "number" && typeof c[1] === "number") {
+      w = Math.min(w, c[0]);
+      e = Math.max(e, c[0]);
+      s = Math.min(s, c[1]);
+      n = Math.max(n, c[1]);
+      return;
+    }
+    c.forEach(walk);
+  };
+  for (const f of shape.features) walk(f.geometry.coordinates);
+  return Number.isFinite(w) ? [w, s, e, n] : null;
 }
 
 /** What a tool tells the project about the object selected in it. */

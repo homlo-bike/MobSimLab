@@ -14,7 +14,7 @@ import type { AppConfig } from "../config/env";
 import { can } from "../iam/policy";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { LiveHub, projectRoom } from "./live.hub";
-import { type Peer, type Where, whereBody } from "./live.types";
+import { type Peer, type Report, reportBody, type Where, whereBody } from "./live.types";
 
 /** Where the browser connects: under /api, so reverse proxies that pass the API pass this too. */
 export const LIVE_PATH = "/api/live";
@@ -23,6 +23,8 @@ export const RECHECK_MS = 5 * 60 * 1000;
 /** At most this many updates of where a person is, per connection and window; more are dropped. */
 const WHERE_PER_WINDOW = 20;
 const WHERE_WINDOW_MS = 5000;
+/** At most this many reports of checks and messages per connection and window (the page sends one every 2 s). */
+const REPORTS_PER_WINDOW = 6;
 
 /** What the server keeps on each connection. */
 interface LiveData {
@@ -34,8 +36,11 @@ interface LiveData {
   picture: string | null;
   projectId: string | null;
   where: Where | null;
-  /** Updates of `where` in the current window, and when it started. */
+  /** What the page shows of the project's checks and console lines, for agents (LiveHub.people). */
+  report: Report | null;
+  /** Updates of `where` and reports in the current window, and when it started. */
   count: number;
+  reports: number;
   windowAt: number;
   timer?: ReturnType<typeof setInterval>;
 }
@@ -123,7 +128,9 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
       picture: user?.picture_hash ?? null,
       projectId: null,
       where: null,
+      report: null,
       count: 0,
+      reports: 0,
       windowAt: Date.now(),
     };
     socket.data = data;
@@ -137,6 +144,7 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
       void this.join(socket, projectId).then(reply, () => reply({ ok: false, error: "not found" }));
     });
     socket.on("where", (body: unknown) => this.where(socket, body));
+    socket.on("report", (body: unknown) => this.report(socket, body));
     data.timer = setInterval(() => void this.recheck(socket), RECHECK_MS);
   }
 
@@ -160,6 +168,7 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     }
     data.projectId = projectId;
     data.where = null;
+    data.report = null;
     await socket.join(projectRoom(projectId));
     const sockets = await socket.nsp.in(projectRoom(projectId)).fetchSockets();
     socket.to(projectRoom(projectId)).emit("peer", peer(socket));
@@ -174,11 +183,7 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
   private where(socket: Socket, raw: unknown): void {
     const data = socket.data as LiveData;
     if (!data.projectId) return;
-    const now = Date.now();
-    if (now - data.windowAt > WHERE_WINDOW_MS) {
-      data.windowAt = now;
-      data.count = 0;
-    }
+    this.window(data);
     if (++data.count > WHERE_PER_WINDOW) return;
     const parsed = whereBody.safeParse(raw);
     if (!parsed.success) return;
@@ -186,6 +191,29 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
     // Not volatile (as cursor moves are in some whiteboards): a selection is not followed by another move, so a
     // dropped one would leave the others with a stale outline. The browser sends at most four a second.
     socket.to(projectRoom(data.projectId)).emit("peer", peer(socket));
+  }
+
+  /** Purpose: start a new window of the rate limits when the last one is over. */
+  private window(data: LiveData): void {
+    const now = Date.now();
+    if (now - data.windowAt > WHERE_WINDOW_MS) {
+      data.windowAt = now;
+      data.count = 0;
+      data.reports = 0;
+    }
+  }
+
+  /**
+   * Purpose: keep what the page shows of the project's checks and console lines, for the agents in
+   * the project (read_live_project). Not passed on to the other people: their pages show them their own.
+   */
+  private report(socket: Socket, raw: unknown): void {
+    const data = socket.data as LiveData;
+    if (!data.projectId) return;
+    this.window(data);
+    if (++data.reports > REPORTS_PER_WINDOW) return;
+    const parsed = reportBody.safeParse(raw);
+    if (parsed.success) data.report = parsed.data;
   }
 
   /** Purpose: close a connection whose session ended or whose project access was taken away. */

@@ -202,6 +202,13 @@ export function useMessageConsole(): Pick<Store, "on" | "post" | "kinds"> {
   return useContext(ConsoleContext) ?? OFF;
 }
 
+/** Purpose: the console's lines while it is on (empty while it is off or outside a MessageConsoleProvider). */
+export function useConsoleEntries(): readonly ConsoleEntry[] {
+  const store = useContext(ConsoleContext);
+  return store?.on ? store.entries : NONE;
+}
+const NONE: readonly ConsoleEntry[] = [];
+
 /**
  * Purpose: show a notice that holds while its condition does (results out of date, a save that clashed) in the
  * console, with its buttons. The line is added each time the text changes; its buttons work until the text

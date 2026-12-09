@@ -51,16 +51,21 @@ export function peopleOf(peers: readonly Peer[], me: string | null): Person[] {
  * each ringed in the colour of the person's outline on the map, then "+N" for the rest. Any of them opens the list
  * of everyone with where they are (tab, tool, the object they have selected). Nothing shows while nobody else is
  * there.
- * Inputs: the people, the project (for their pictures), and `place`, which says where a window is in words.
+ * A person or agent in the list takes the page to where they work (their tab and tool, and the map to their
+ * selection or the place the agent's tool works on).
+ * Inputs: the people, the project (for their pictures), `place`, which says where a window is in words, and
+ * `onGo`, which takes the page to a window's place.
  */
 export function PeopleBar({
   people,
   projectId,
   place,
+  onGo,
 }: {
   people: readonly Person[];
   projectId: string;
   place: (p: Peer) => { where: string; selected: string | null };
+  onGo?: (p: Peer) => void;
 }) {
   const { t } = useI18n();
   const [at, setAt] = useState<ReturnType<typeof anchorOf> | null>(null);
@@ -119,36 +124,62 @@ export function PeopleBar({
             </div>
             <ul className="m-0 flex list-none flex-col p-0 pb-1" data-testid="people-list">
               {people.map((p) => (
-                <li key={p.key} className="flex items-start gap-2.5 px-3 py-1.5">
-                  <span className="mt-0.5 rounded-full p-[2px]" style={{ backgroundColor: peerColor(p.key) }}>
-                    <Avatar
-                      name={nameOf(p)}
-                      picture={p.picture}
-                      src={pictureOf(p.userId)}
-                      className="h-8 w-8 text-xs"
-                    />
-                  </span>
-                  <span className="min-w-0 flex-1 text-sm break-words">
-                    <span className="block font-medium">{nameOf(p)}</span>
-                    {p.agent && (
-                      <span className="block text-xs text-slate-500">
-                        {t("live.agentTool", { tool: p.agent.tool })}
-                      </span>
-                    )}
-                    {p.windows.map((w) => {
-                      const { where, selected } = place(w);
-                      return (
-                        <span key={w.id} className="block text-xs text-slate-600">
-                          {where}
-                          {selected && (
-                            <span className="block text-slate-500">
-                              {t("live.selected", { object: selected })}
+                <li key={p.key}>
+                  {(() => {
+                    const go = onGo ? p.windows.find((w) => w.where) : undefined;
+                    const body = (
+                      <>
+                        <span
+                          className="mt-0.5 rounded-full p-[2px]"
+                          style={{ backgroundColor: peerColor(p.key) }}
+                        >
+                          <Avatar
+                            name={nameOf(p)}
+                            picture={p.picture}
+                            src={pictureOf(p.userId)}
+                            className="h-8 w-8 text-xs"
+                          />
+                        </span>
+                        <span className="min-w-0 flex-1 text-sm break-words">
+                          <span className="block font-medium">{nameOf(p)}</span>
+                          {p.agent && (
+                            <span className="block text-xs text-slate-500">
+                              {t("live.agentTool", { tool: p.agent.tool })}
                             </span>
                           )}
+                          {p.windows.map((w) => {
+                            const { where, selected } = place(w);
+                            return (
+                              <span key={w.id} className="block text-xs text-slate-600">
+                                {where}
+                                {selected && (
+                                  <span className="block text-slate-500">
+                                    {t("live.selected", { object: selected })}
+                                  </span>
+                                )}
+                              </span>
+                            );
+                          })}
                         </span>
-                      );
-                    })}
-                  </span>
+                      </>
+                    );
+                    return go ? (
+                      <button
+                        type="button"
+                        className="flex w-full items-start gap-2.5 px-3 py-1.5 text-start hover:bg-slate-100"
+                        title={t("live.goTo", { name: nameOf(p) })}
+                        data-testid="people-go"
+                        onClick={() => {
+                          setAt(null);
+                          onGo?.(go);
+                        }}
+                      >
+                        {body}
+                      </button>
+                    ) : (
+                      <div className="flex items-start gap-2.5 px-3 py-1.5">{body}</div>
+                    );
+                  })()}
                 </li>
               ))}
             </ul>

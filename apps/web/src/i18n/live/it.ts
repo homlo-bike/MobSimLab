@@ -7,6 +7,7 @@ export const liveIt = {
   "live.selected": "Selezionato: {object}",
   "live.agentFor": "{client}, agente per {name}",
   "live.agentTool": "Ultimo strumento: {tool}",
+  "live.goTo": "Vai dove sta lavorando {name}",
   "live.otherData": "dati del progetto",
   "live.changed": "{who} ha salvato una nuova versione ({drawing}). Ora è visualizzata.",
 } satisfies LiveMessages;

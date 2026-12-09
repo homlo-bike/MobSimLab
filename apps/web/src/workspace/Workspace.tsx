@@ -170,10 +170,18 @@ import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
-import { LiveSelectionContext, type Peer, peerColor, type Selected, useLive } from "../collab/live";
+import {
+  LiveSelectionContext,
+  type Peer,
+  peerColor,
+  type Selected,
+  shapeBounds,
+  useLive,
+} from "../collab/live";
 import { PeerOutlines } from "../collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
+import { ShareReport } from "../collab/ShareReport";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -1173,6 +1181,34 @@ export function Workspace({
     />
   );
 
+  // Go to where another person or an agent works: their tab and tool or view, and the map to their selection or to
+  // the place the agent's tool works on.
+  const goToPeer = (p: Peer) => {
+    const w = p.where;
+    if (!w) return;
+    if ((projectTabs as readonly string[]).includes(w.tab)) onTab(w.tab as Tab);
+    if (w.view) {
+      if (
+        w.tab === "create" &&
+        (["street", "rail", "depots"].includes(w.view) || PLUGIN_TOOLS.some((x) => x.id === w.view))
+      )
+        setBuild(w.view);
+      else if (w.tab === "simulator" && ["test", "journey", "road", "calendar"].includes(w.view))
+        setSim(w.view as SimView);
+      else if (w.tab === "gis" && ["streets", "regions", "zones", "population", "data"].includes(w.view))
+        setGis(w.view as GisView);
+    }
+    const b = shapeBounds(w.shape);
+    if (map && b)
+      map.fitBounds(
+        [
+          [b[0], b[1]],
+          [b[2], b[3]],
+        ],
+        { padding: 80, maxZoom: 16 },
+      );
+  };
+
   // Where another person is, in words: the tab and the tool or view in it, and the name of what they selected.
   const peerPlace = useCallback(
     (p: Peer) => {
@@ -1240,7 +1276,7 @@ export function Workspace({
                 </button>
               </>
             )}
-            <PeopleBar people={people} projectId={projectId} place={peerPlace} />
+            <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
           </>
@@ -2072,6 +2108,8 @@ export function Workspace({
                 <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
                 <CalcJob projectId={projectId} />
+                {/* The agents in the project read the checks and console messages this page shows. */}
+                {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
                 {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
                 {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
                 {project && !STATIC_VIEWER && (

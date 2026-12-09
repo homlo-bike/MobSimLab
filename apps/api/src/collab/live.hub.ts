@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Server } from "socket.io";
-import type { AgentLabel, Peer, Saved, Where } from "./live.types";
+import type { AgentLabel, Peer, Report, Saved, Where } from "./live.types";
 
 /** The Socket.IO room of a project: everyone who has it open. */
 export const projectRoom = (projectId: string) => `project:${projectId}`;
@@ -23,6 +23,8 @@ export interface AgentAt {
   tool: string;
   /** Where its tool works in the project's tabs, or null when the tool belongs to none. */
   where: Where | null;
+  /** The places the call's arguments name, outlined on the map, or null. */
+  shape?: Where["shape"];
 }
 
 /** The peer id of an agent connection (people's are Socket.IO ids, which never look like this). */
@@ -56,6 +58,16 @@ const KIND_WHERE: Record<string, [string, string | null]> = {
 export function kindWhere(kind: string): Where | null {
   const w = KIND_WHERE[kind];
   return w ? { tab: w[0], view: w[1], object: null, shape: null } : null;
+}
+
+/**
+ * Purpose: where an agent is shown after a call. A tool that belongs to no tab keeps the tab the agent was last
+ * seen in (the GIS tab, the first time) and, when it names places, shows those.
+ */
+function placed(a: AgentAt, before: Where | null): Where | null {
+  if (a.where) return a.where;
+  if (!a.shape) return before;
+  return { ...(before ?? { tab: "gis", view: null, object: null }), shape: a.shape };
 }
 
 @Injectable()
@@ -93,8 +105,7 @@ export class LiveHub {
       userId: a.userId,
       name: a.name,
       picture: null,
-      // A tool that belongs to no tab keeps the place the agent was last seen at.
-      where: a.where ?? before?.peer.where ?? null,
+      where: placed(a, before?.peer.where ?? null),
       agent: label,
     };
     const timer = setTimeout(() => {
@@ -110,6 +121,39 @@ export class LiveHub {
   /** Purpose: the agents at work in a project now, for someone who joins it. */
   agentPeers(projectId: string): Peer[] {
     return [...(this.agents.get(projectId)?.values() ?? [])].map((x) => x.peer);
+  }
+
+  /**
+   * Purpose: everyone in a project now, for an agent (read_live_project): each window people have it open in, with
+   * where they are and what their page shows of the checks and console lines, then the agents at
+   * work there.
+   */
+  async people(projectId: string): Promise<{ peer: Peer; report: Report | null }[]> {
+    const sockets = this.server ? await this.server.in(projectRoom(projectId)).fetchSockets() : [];
+    const windows = sockets.flatMap((s) => {
+      const d = s.data as Partial<{
+        userId: string;
+        name: string | null;
+        picture: string | null;
+        projectId: string | null;
+        where: Where | null;
+        report: Report | null;
+      }>;
+      if (!d.userId || d.projectId !== projectId) return [];
+      return [
+        {
+          peer: {
+            id: s.id,
+            userId: d.userId,
+            name: d.name ?? null,
+            picture: d.picture ?? null,
+            where: d.where ?? null,
+          },
+          report: d.report ?? null,
+        },
+      ];
+    });
+    return [...windows, ...this.agentPeers(projectId).map((peer) => ({ peer, report: null }))];
   }
 
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */

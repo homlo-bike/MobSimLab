@@ -59,6 +59,51 @@ export const whereBody = z.strictObject({
 
 export type Where = z.output<typeof whereBody>;
 
+/** Largest report of a page's checks and messages kept, as JSON text, bytes. */
+export const MAX_REPORT_BYTES = 32 * 1024;
+const text = z.string().max(400);
+
+/**
+ * What a page shows of the project's checks and its console's lines, kept for the agents working in
+ * the project (ADR-0035). Replaced by each new report of the same window.
+ */
+export const reportBody = z
+  .strictObject({
+    checks: z
+      .array(
+        z.strictObject({
+          source: text,
+          label: text,
+          live: z.boolean(),
+          items: z
+            .array(
+              z.strictObject({
+                severity: z.enum(["error", "warning", "info", "ok"]),
+                text,
+                detail: text.optional(),
+                rule: text.optional(),
+              }),
+            )
+            .max(200),
+        }),
+      )
+      .max(60),
+    messages: z
+      .array(
+        z.strictObject({
+          at: z.number().int().nonnegative(),
+          kind: z.string().max(40),
+          source: text,
+          text,
+          times: z.number().int().positive(),
+        }),
+      )
+      .max(100),
+  })
+  .refine((r) => Buffer.byteLength(JSON.stringify(r)) <= MAX_REPORT_BYTES, "report too large");
+
+export type Report = z.output<typeof reportBody>;
+
 /** One person in a project, as the others see them. */
 export interface Peer {
   /** The connection (a person can have the project open in two windows). */

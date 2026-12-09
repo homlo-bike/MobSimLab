@@ -297,6 +297,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "resolve_comment",
         "list_new_comments",
         "mark_comments_read",
+        "read_live_project",
         "view_map",
         "read_depots",
         "set_depot",

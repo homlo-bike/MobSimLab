@@ -7,6 +7,7 @@ export const liveHi = {
   "live.selected": "चुना गया: {object}",
   "live.agentFor": "{client}, {name} का एजेंट",
   "live.agentTool": "अंतिम टूल: {tool}",
+  "live.goTo": "वहाँ जाएँ जहाँ {name} काम कर रहे हैं",
   "live.otherData": "प्रोजेक्ट डेटा",
   "live.changed": "{who} ने नया संस्करण सहेजा ({drawing})। अब वही दिख रहा है।",
 } satisfies LiveMessages;

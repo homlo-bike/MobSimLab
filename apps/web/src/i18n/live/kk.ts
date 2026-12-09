@@ -7,6 +7,7 @@ export const liveKk = {
   "live.selected": "Таңдалған: {object}",
   "live.agentFor": "{client}, {name} агенті",
   "live.agentTool": "Соңғы құрал: {tool}",
+  "live.goTo": "{name} жұмыс істеп жатқан жерге өту",
   "live.otherData": "жоба деректері",
   "live.changed": "{who} жаңа нұсқаны сақтады ({drawing}). Қазір сол көрсетілуде.",
 } satisfies LiveMessages;

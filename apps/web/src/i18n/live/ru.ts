@@ -7,6 +7,7 @@ export const liveRu = {
   "live.selected": "Выбрано: {object}",
   "live.agentFor": "{client}, агент пользователя {name}",
   "live.agentTool": "Последний инструмент: {tool}",
+  "live.goTo": "Перейти туда, где работает {name}",
   "live.otherData": "данные проекта",
   "live.changed": "Сохранена новая версия ({drawing}), автор: {who}. Она показана сейчас.",
 } satisfies LiveMessages;

@@ -154,6 +154,7 @@ export class McpController {
         ...(this.area ? { area: this.area } : {}),
         ...(this.comments ? { comments: this.comments } : {}),
         ...(this.mslab ? { mslab: this.mslab } : {}),
+        ...(this.live ? { live: this.live } : {}),
       },
       view: { projectRuns: this.projectRuns, ...(this.basemaps ? { basemaps: this.basemaps } : {}) },
       instanceName: inst.name,
