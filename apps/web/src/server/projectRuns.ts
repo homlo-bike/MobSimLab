@@ -44,6 +44,15 @@ import {
   type PluginLinesDone,
 } from "./pluginLines";
 import type { PluginLinesDoc } from "../kits/saved";
+import { NoiseEstimator, initSync as initNoise } from "../wasm/noise/noise_wasm.js";
+import { computeNoise } from "../features/noise/compute";
+import { engineRunner } from "../features/noise/engine";
+import { pluginSources } from "../features/noise/sources";
+import type { NoiseBuilding } from "../features/noise/types";
+import { fetchPopulationOver, type PopulationAnswer as PeopleGrid } from "../features/noise/population";
+import { resultToJson } from "../projects/results";
+import type { ScenariosDoc } from "../features/tables/scenarioModel";
+import { CURRENT, type NoiseMapAsk, noiseChoices, noiseInputs, noiseSummary } from "./noiseRun";
 import { SPAN_TERRAIN_SPACING_M } from "../kits/lineSave";
 import type { Surroundings, WaterBridge, WaterLock } from "../kits/types";
 import type { TerrainProfiles } from "../terrain/terrain";
@@ -289,6 +298,7 @@ let gtfsReady = false;
 let streetsReady = false;
 let geometryReady = false;
 let kitsReady = false;
+let noiseReady = false;
 
 /**
  * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
@@ -305,6 +315,7 @@ export function initEngines(
   streets?: Uint8Array,
   geometry?: Uint8Array,
   kits?: Uint8Array,
+  noise?: Uint8Array,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
@@ -322,6 +333,8 @@ export function initEngines(
   geometryReady ||= !!geometry;
   if (kits && !kitsReady) initKits({ module: kits });
   kitsReady ||= !!kits;
+  if (noise && !noiseReady) initNoise({ module: noise });
+  noiseReady ||= !!noise;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -2774,4 +2787,102 @@ export async function pluginLineEdit(
     };
     return pluginLineChange((docs["plugin-lines"] ?? null) as PluginLinesDoc | null, ask, fns);
   });
+}
+
+/** The page's data calls the noise map makes. */
+export interface NoiseApi extends Pick<CostApi, "heights"> {
+  /** OpenStreetMap buildings of a zoom-14 tile, from the project's import. */
+  buildingTile(x: number, y: number): Promise<NoiseBuilding[]>;
+  /** People per cell over a box: the project's population layer, else WorldPop. */
+  populationGrid(bbox: [number, number, number, number]): Promise<PeopleGrid>;
+}
+
+/** The noise engine in this thread, one estimator per estimate. */
+const noiseRunner = engineRunner(async () => {
+  const n = new NoiseEstimator();
+  return {
+    estimate: (input) => JSON.parse(n.estimate(JSON.stringify(input))),
+    image: (indicator, fromDb, alpha) => n.image(indicator, fromDb, alpha),
+    levels: (indicator) => n.levels(indicator),
+    dispose: () => n.free(),
+  };
+});
+
+/** What the noise map for an agent gives back: the result to keep, its fingerprint, and the summary. */
+export interface NoiseMapDone {
+  /** The panel's saved result as its JSON text (projects/results.ts), or null when nothing was worked out. */
+  saved: string | null;
+  inputs: string | null;
+  summary: unknown;
+  error?: string;
+}
+
+/**
+ * Purpose: the GIS tab's Noise map for an agent (`noiseRun.ts`), worked out by the panel's own calculation with
+ * the project's rail rules, plugins and values in force: the current design or a Tables tab scenario at a level
+ * of detail, compared to another when asked, with the buildings, terrain and people the panel loads.
+ * Output: the result as the panel keeps it, its fingerprint, and a summary. Throws when the noise engine was
+ * not loaded, or with a message for the agent.
+ */
+export async function noiseMap(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: NoiseMapAsk,
+  api: NoiseApi,
+): Promise<NoiseMapDone> {
+  if (!noiseReady) throw new Error("the noise engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const scenarios = ((docs.scenarios ?? null) as ScenariosDoc | null)?.scenarios ?? [];
+  const streetLines = (docs["street-lines"] ?? null) as StreetLinesDoc | null;
+  const railway = (docs.railway ?? null) as Network | null;
+  const pluginLines = pluginLinesOn(docs);
+  const choices = noiseChoices(ask);
+  const design = (id: string) => {
+    if (id === CURRENT) return { name: tNow("noise.currentDesign"), design: { streetLines, railway } };
+    const s = scenarios.find((x) => x.id === id);
+    if (!s)
+      throw new Error(
+        `no scenario ${id}; give "current" or one of: ${scenarios.map((x) => `${x.id} (${x.name})`).join(", ") || "none saved"}`,
+      );
+    return { name: s.name, design: { streetLines: s.streetLines, railway: s.railway } };
+  };
+  const main = design(choices.mainId);
+  const other = choices.otherId ? design(choices.otherId) : null;
+  // Cable car and ferry lines are saved with the project, not with a scenario: they belong to the current design.
+  const pointsOf = (id: string) => (id === CURRENT ? pluginSources(pluginLines) : []);
+  const mainPoints = pointsOf(choices.mainId);
+  const otherPoints = other ? pointsOf(choices.otherId) : [];
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, async () => {
+      const done = await computeNoise(
+        {
+          main: { ...main, points: mainPoints },
+          other: other ? { ...other, points: otherPoints } : null,
+          level: choices.level,
+          withBuildings: choices.withBuildings,
+          withTerrain: choices.withTerrain,
+          preferences: prefs?.values,
+        },
+        {
+          loadRail: loadRailEngine,
+          fetchTile: (x, y) => api.buildingTile(x, y),
+          fetchTerrain: (points) => api.heights(points),
+          railHeights: (points) => api.heights(points),
+          runNoise: noiseRunner,
+          roadRun: async (side) => ask.runs?.[side] ?? null,
+          people: (box, near) => fetchPopulationOver(box, near, (b) => api.populationGrid(b)),
+        },
+      );
+      if ("error" in done) return { saved: null, inputs: null, summary: null, error: done.error };
+      const inputs = noiseInputs(
+        choices,
+        main.design,
+        other?.design ?? null,
+        pluginLines,
+        mainPoints.length > 0 || otherPoints.length > 0,
+        prefs?.values,
+      );
+      return { saved: resultToJson({ result: done, choices }), inputs, summary: noiseSummary(done) };
+    }),
+  );
 }
