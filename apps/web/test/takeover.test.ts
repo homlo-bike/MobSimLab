@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { loadRailEngine } from "../src/features/railways/engine";
-import { powerOf, summary, takeOver, takenWays } from "../src/features/railways/takeover";
+import { powerOf, summary, takeOver, takeOverWithPlan, takenWays } from "../src/features/railways/takeover";
 import type { Network, RailEngine } from "../src/features/railways/types";
 
 beforeAll(async () => {
@@ -137,5 +137,73 @@ describe("taking existing railways over", () => {
       takeOver(empty(), lines, "tram", "2026-12-09").doc.tracks.every((t) => t.mode === "tram" || !t.mode),
     ).toBe(true);
     expect(powerOf("rail")).toBe("third_rail");
+  });
+});
+
+describe("taking stations and switches over with the lines", () => {
+  let e: RailEngine;
+  beforeAll(async () => {
+    e = await loadRailEngine();
+    // A main line west to east (nodes 100…140, every 100 m), a branch leaving it at x = 1000 to the north-east,
+    // and a station at x = 2500 with a side platform on each side of the line.
+    const pts = (x0: number, x1: number, y: number): [number, number][] => {
+      const out: [number, number][] = [];
+      for (let x = x0; x <= x1; x += 100) out.push([x, y]);
+      return out;
+    };
+    const main = { railway: "rail", name: "Valley Line" };
+    const xml = osm([
+      [1, 100, main, pts(0, 4000, 0)],
+      [9, 900, { railway: "platform" }, pts(2400, 2600, -4)],
+      [8, 800, { railway: "platform" }, pts(2400, 2600, 4)],
+    ]);
+    // The branch starts on node 110 (x = 1000), tagged as a switch, and leaves to the north at 1 in 9, as a
+    // turnout does; then the station node.
+    const arc: string[] = [];
+    const refs = ['<nd ref="110"/>'];
+    for (let k = 1; k <= 20; k++) {
+      const [lon, lat] = deg(1000 + 100 * k, (100 * k) / 9);
+      arc.push(`<node id="${700 + k}" lat="${lat}" lon="${lon}"/>`);
+      refs.push(`<nd ref="${700 + k}"/>`);
+    }
+    const [slon, slat] = deg(2500, -30);
+    const extra =
+      arc.join("") +
+      `<node id="799" lat="${slat}" lon="${slon}"><tag k="railway" v="station"/><tag k="name" v="Mill Lane"/></node>` +
+      `<way id="2">${refs.join("")}<tag k="railway" v="rail"/></way>`;
+    e.addRailTile(
+      xml
+        .replace(/<node id="110" ([^/]*)\/>/, '<node id="110" $1><tag k="railway" v="switch"/></node>')
+        .replace("</osm>", `${extra}</osm>`),
+    );
+  });
+
+  it("cuts the line at the station, starts the branch at a turnout and builds without broken joins", () => {
+    const lines = e.takeoverLines!(ORIGIN, [], { through: true });
+    expect(lines.map((l) => l.ways)).toEqual([[1], [2]]);
+    const plan = e.takeoverPlan!(ORIGIN, lines);
+    expect(plan.stations).toHaveLength(1);
+    // OSM has a platform on each side, but one track runs there: a station with one side platform.
+    expect(plan.stations[0]).toMatchObject({
+      name: "Mill Lane",
+      side_platforms: 1,
+      platforms_from_osm: true,
+    });
+    expect(plan.stations[0]!.platform_length_m).toBe(200);
+    expect(plan.switches).toHaveLength(1);
+    expect(plan.switches[0]).toMatchObject({ kind: "turnout", side: 1, direction: 1 });
+    const r = takeOverWithPlan(empty(), lines, plan, null, "2026-12-09");
+    expect(r.made).toEqual({ stations: 1, switches: 1, leftOut: [] });
+    expect(r.doc.stations[0]).toMatchObject({ name: "Mill Lane", existing: true });
+    // The main line in two parts at the station, the branch from the turnout.
+    expect(r.doc.tracks).toHaveLength(3);
+    const [before, after, branch] = r.doc.tracks;
+    expect(before!.end).toMatchObject({ type: "station", end: 0 });
+    expect(after!.start).toMatchObject({ type: "station", end: 1 });
+    expect(branch!.start).toEqual({ type: "switch", switch: r.doc.switches[0]!.id, leg: 0 });
+    expect(r.doc.switches[0]!.track).toBe(before!.id);
+    const view = e.build(r.doc, null)!;
+    const errors = view.issues.filter((i) => i.severity === "error");
+    expect(errors.map((i) => [i.ref_id, i.text])).toEqual([]);
   });
 });

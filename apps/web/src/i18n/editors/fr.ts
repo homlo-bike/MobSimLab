@@ -501,6 +501,12 @@ export const editorsFr = {
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
     "Reprises comme voies : {count} lignes, {km} km. Elles se modifient maintenant comme des voies dessinées.",
+  "rail.takeover.places": "Reprendre aussi les gares et les aiguillages",
+  "rail.takeover.placesSummary": "Avec : {stations} gares et {switches} aiguillages d’OSM.",
+  "rail.takeover.noRoom": "Pas de place entre les aiguillages pour ces gares : {names}.",
+  "rail.takeover.donePlaces": "Avec {stations} gares et {switches} aiguillages.",
+  "rail.takeover.threeWay":
+    "Cet aiguillage et son voisin représentent un aiguillage triple d’OpenStreetMap, absent du catalogue. Vérifiez-les.",
   "rail.edit.joinModes":
     "Des voies de modes différents ne peuvent pas être raccordées en une seule. Donnez d'abord aux deux le même mode.",
   "rail.tool.split": "Couper ou raccorder une voie",

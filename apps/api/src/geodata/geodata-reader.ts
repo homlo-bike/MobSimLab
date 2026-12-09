@@ -209,6 +209,13 @@ export const TILE_FILTERS = {
   rail: [
     "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
   ],
+  /** Railways with their stations, halts and platforms, for taking existing railways over (`railAreaXml`). */
+  railArea: [
+    "w/railway=rail,light_rail,tram,subway,narrow_gauge,monorail,funicular,construction,disused,abandoned,preserved",
+    "n/railway=station,halt",
+    "w/railway=platform",
+    "w/public_transport=platform",
+  ],
 } as const;
 
 const TILE_MAX_BYTES = 256 * 1024 * 1024;
@@ -310,13 +317,14 @@ export class GeodataReader {
   }
 
   /**
-   * Purpose: OSM XML of every railway of the project's import (all statuses, with their nodes' tags), for taking
-   * existing railways over as project tracks; null when the project has no OSM import. Whole ways are kept where they
+   * Purpose: OSM XML of every railway of the project's import (all statuses, with their nodes' tags: switches),
+   * with its stations, halts and platforms, for taking existing railways over as project tracks, stations and
+   * switches; null when the project has no OSM import. Whole ways are kept where they
    * cross the edge of the area, as the extract holds them.
    */
   async railAreaXml(projectId: string): Promise<string | null> {
     const hit = await this.osmFor(projectId, [-180, -90, 180, 90]);
-    return hit ? this.tileXml(projectId, "rail", hit.run.bbox) : null;
+    return hit ? this.tileXml(projectId, "railArea", hit.run.bbox) : null;
   }
 
   /**

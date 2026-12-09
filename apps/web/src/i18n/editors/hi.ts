@@ -484,6 +484,12 @@ export const editorsHi = {
   "rail.takeover.button": "अपनाएँ ({count})",
   "rail.takeover.done":
     "ट्रैक के रूप में अपनाई गईं: {count} लाइनें, {km} किमी। अब इन्हें बनाए गए ट्रैक की तरह बदला जा सकता है।",
+  "rail.takeover.places": "स्टेशन और कांटे भी लें",
+  "rail.takeover.placesSummary": "इनके साथ: OSM से {stations} स्टेशन और {switches} कांटे।",
+  "rail.takeover.noRoom": "इन स्टेशनों के लिए कांटों के बीच जगह नहीं है: {names}।",
+  "rail.takeover.donePlaces": "{stations} स्टेशनों और {switches} कांटों के साथ।",
+  "rail.takeover.threeWay":
+    "यह कांटा और इसके बगल वाला OpenStreetMap के एक तीन-रास्ता कांटे के स्थान पर हैं, जो कैटलॉग में नहीं है। इन्हें जांचें।",
   "rail.edit.joinModes": "अलग-अलग मोड के ट्रैक एक ट्रैक में नहीं जोड़े जा सकते। पहले दोनों को एक ही मोड दें।",
   "rail.tool.split": "ट्रैक विभाजित या जोड़ें",
   "rail.hint.split":

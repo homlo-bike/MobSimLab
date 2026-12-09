@@ -502,6 +502,12 @@ export const editorsTa = {
   "rail.takeover.button": "ஏற்றுக்கொள் ({count})",
   "rail.takeover.done":
     "தடங்களாக ஏற்கப்பட்டன: {count} பாதைகள், {km} கிமீ. இப்போது வரைந்த தடங்களைப் போல் திருத்தலாம்.",
+  "rail.takeover.places": "நிலையங்களையும் தடமாற்றிகளையும் எடுத்துக்கொள்",
+  "rail.takeover.placesSummary": "அவற்றுடன்: OSM இலிருந்து {stations} நிலையங்கள், {switches} தடமாற்றிகள்.",
+  "rail.takeover.noRoom": "இந்த நிலையங்களுக்குத் தடமாற்றிகளுக்கு இடையே இடமில்லை: {names}.",
+  "rail.takeover.donePlaces": "{stations} நிலையங்கள், {switches} தடமாற்றிகளுடன்.",
+  "rail.takeover.threeWay":
+    "இந்தத் தடமாற்றியும் அருகிலுள்ளதும் OpenStreetMap இல் உள்ள, பட்டியலில் இல்லாத மூவழித் தடமாற்றிக்குப் பதிலாக உள்ளன. அவற்றைச் சரிபார்க்கவும்.",
   "rail.edit.joinModes":
     "வெவ்வேறு வகைத் தடங்களை ஒரே தடமாக இணைக்க முடியாது. முதலில் இரண்டுக்கும் ஒரே வகையைக் கொடுங்கள்.",
   "rail.tool.split": "தடத்தைப் பிரி அல்லது இணை",

@@ -517,6 +517,12 @@ export const editorsAr = {
   "rail.takeover.more": "غير مدرجة: {count} خطوط أخرى (كلها على الخريطة).",
   "rail.takeover.button": "استلام ({count})",
   "rail.takeover.done": "استُلمت كمسارات: {count} خطوط، {km} كم. يمكن الآن تحريرها كالمسارات المرسومة.",
+  "rail.takeover.places": "تحويل المحطات والمحولات أيضًا",
+  "rail.takeover.placesSummary": "ومعها: {stations} محطة و{switches} محولة من OSM.",
+  "rail.takeover.noRoom": "لا مكان بين المحولات لهذه المحطات: {names}.",
+  "rail.takeover.donePlaces": "مع {stations} محطة و{switches} محولة.",
+  "rail.takeover.threeWay":
+    "هذه المحولة والتي بجانبها تمثلان محولة ثلاثية في OpenStreetMap غير موجودة في الكتالوج. تحقق منهما.",
   "rail.edit.joinModes": "لا يمكن وصل مسارات من أنماط مختلفة في مسار واحد. اجعل لكليهما النمط نفسه أولًا.",
   "rail.tool.split": "تقسيم المسار أو وصله",
   "rail.hint.split": "انقر على مسار لتقسيمه في ذلك الموضع، أو حيث يلتقي مساران طرفًا بطرف لوصلهما.",

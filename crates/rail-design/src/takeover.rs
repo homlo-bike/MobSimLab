@@ -23,7 +23,9 @@
 //!   ends, and every corner point carries its level. Structures shorter than `MIN_STRUCTURE_M`
 //!   (a culvert, a road over the line) stay at street level.
 //!
-//! Stations and switches are added by other steps of the take-over.
+//! Stations and switches are added from the lines by [`crate::takeover_plan`]: with
+//! [`Filter::through`] set, lines run on through junctions so that the ways leaving them become
+//! branches off a switch.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -69,6 +71,11 @@ pub struct Filter {
     /// Only these OSM ways (a planner's selection); empty takes all.
     #[serde(default)]
     pub ways: Vec<i64>,
+    /// Lines run on through junctions (the straightest two ways of the same kind carry on), so
+    /// that the other ways there become branches off a switch on them: for taking over stations
+    /// and switches too ([`crate::takeover_plan`]).
+    #[serde(default)]
+    pub through: bool,
 }
 
 impl Filter {
@@ -79,7 +86,7 @@ impl Filter {
 }
 
 /// A corner point of a fitted line.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, serde::Deserialize)]
 pub struct Corner {
     /// m east.
     pub x: f64,
@@ -89,7 +96,7 @@ pub struct Corner {
     /// level.
     pub radius_m: f64,
     /// Level from this point on (set on every point when the line changes level).
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub level: Option<Level>,
 }
 
@@ -100,6 +107,9 @@ pub struct Line {
     pub ways: Vec<i64>,
     /// OSM nodes along the line, in order (of the first track for a double track).
     pub nodes: Vec<i64>,
+    /// A double track's second track's OSM nodes, in the line's order; empty for one track.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub nodes_other: Vec<i64>,
     /// OSM `railway` kind of the line.
     pub kind: String,
     /// `active`, `construction`, `disused`, `abandoned` or `preserved`.
@@ -235,9 +245,24 @@ type RawLine = (Vec<P2>, Vec<i64>, Vec<i64>, usize, Vec<ExistingRail>);
 /// A chain of pieces: (piece index, reversed) in running order.
 type Chain = Vec<(usize, bool)>;
 
+/// Purpose: the direction a piece leaves a node by: towards its point about 20 m from that end.
+fn leaving(p: &Piece, at_end: bool) -> P2 {
+    let n = p.pts.len();
+    let o = if at_end { p.pts[n - 1] } else { p.pts[0] };
+    let mut q = o;
+    for k in 1..n {
+        q = if at_end { p.pts[n - 1 - k] } else { p.pts[k] };
+        if q.dist(o) >= 20.0 {
+            break;
+        }
+    }
+    q.sub(o).unit()
+}
+
 /// Purpose: chain pieces end to end through nodes where exactly two piece ends meet and both are
-/// the same kind of railway.
-fn chains(ps: &[Piece], rails: &[ExistingRail]) -> Vec<Chain> {
+/// the same kind of railway; with `through`, also through junctions: there the two ends of the
+/// same kind that turn least (under 45°) carry on, then the next two, and the rest end there.
+fn chains(ps: &[Piece], rails: &[ExistingRail], through: bool) -> Vec<Chain> {
     let mut at: HashMap<i64, Vec<(usize, bool)>> = HashMap::new();
     for (i, p) in ps.iter().enumerate() {
         if let (Some(a), Some(b)) = (p.nodes.first(), p.nodes.last()) {
@@ -245,22 +270,51 @@ fn chains(ps: &[Piece], rails: &[ExistingRail]) -> Vec<Chain> {
             at.entry(*b).or_default().push((i, true));
         }
     }
+    // The piece end that carries on from each piece end.
+    let mut pair: HashMap<(usize, bool), (usize, bool)> = HashMap::new();
+    let mut nodes: Vec<&i64> = at.keys().collect();
+    nodes.sort();
+    for n in nodes {
+        let here = &at[n];
+        let same = |x: &(usize, bool), y: &(usize, bool)| {
+            x.0 != y.0 && same_line(&rails[ps[x.0].rail], &rails[ps[y.0].rail])
+        };
+        if here.len() == 2 {
+            if same(&here[0], &here[1]) {
+                pair.insert(here[0], here[1]);
+                pair.insert(here[1], here[0]);
+            }
+            continue;
+        }
+        if !through {
+            continue;
+        }
+        let dirs: Vec<P2> = here.iter().map(|&(i, e)| leaving(&ps[i], e)).collect();
+        let mut cands: Vec<(f64, usize, usize)> = vec![];
+        for a in 0..here.len() {
+            for b in a + 1..here.len() {
+                // Straight on: the two leave in opposite directions.
+                let turn = (-dirs[a].dot(dirs[b])).clamp(-1.0, 1.0).acos();
+                if same(&here[a], &here[b]) && turn < std::f64::consts::FRAC_PI_4 {
+                    cands.push((turn, a, b));
+                }
+            }
+        }
+        cands.sort_by(|x, y| x.0.total_cmp(&y.0));
+        let mut taken = vec![false; here.len()];
+        for (_, a, b) in cands {
+            if !taken[a] && !taken[b] {
+                taken[a] = true;
+                taken[b] = true;
+                pair.insert(here[a], here[b]);
+                pair.insert(here[b], here[a]);
+            }
+        }
+    }
     // The piece that carries on from piece `i` at its end `at_end`, and whether it is entered at
     // its own end.
-    let next = |i: usize, at_end: bool| -> Option<(usize, bool)> {
-        let p = &ps[i];
-        let n = if at_end {
-            p.nodes.last()
-        } else {
-            p.nodes.first()
-        }?;
-        let here = at.get(n)?;
-        if here.len() != 2 {
-            return None;
-        }
-        let other = here.iter().find(|(j, e)| (*j, *e) != (i, at_end))?;
-        (other.0 != i && same_line(&rails[p.rail], &rails[ps[other.0].rail])).then_some(*other)
-    };
+    let next =
+        |i: usize, at_end: bool| -> Option<(usize, bool)> { pair.get(&(i, at_end)).copied() };
     let mut used = vec![false; ps.len()];
     let mut out = vec![];
     for i in 0..ps.len() {
@@ -331,7 +385,7 @@ fn chain_line(
 }
 
 /// Purpose: the length of a polyline, m.
-fn length(pts: &[P2]) -> f64 {
+pub(crate) fn length(pts: &[P2]) -> f64 {
     pts.windows(2).map(|w| w[0].dist(w[1])).sum()
 }
 
@@ -362,7 +416,7 @@ fn resample(pts: &[P2], step: f64) -> Vec<P2> {
 }
 
 /// Purpose: the distance from a point to a polyline, m.
-fn dist_to(line: &[P2], q: P2) -> f64 {
+pub(crate) fn dist_to(line: &[P2], q: P2) -> f64 {
     line.windows(2)
         .map(|w| {
             let d = w[1].sub(w[0]);
@@ -378,7 +432,7 @@ fn dist_to(line: &[P2], q: P2) -> f64 {
 }
 
 /// Purpose: the nearest point on a polyline to `q`, and the direction of the polyline there.
-fn nearest(line: &[P2], q: P2) -> (P2, P2) {
+pub(crate) fn nearest(line: &[P2], q: P2) -> (P2, P2) {
     let mut best = (f64::INFINITY, line[0], P2::new(1.0, 0.0));
     for w in line.windows(2) {
         let d = w[1].sub(w[0]);
@@ -669,7 +723,7 @@ fn short_structures_level(parts: &[ExistingRail]) -> Vec<ExistingRail> {
 }
 
 /// Purpose: the point `s` m along a polyline.
-fn point_at(line: &[P2], s: f64) -> P2 {
+pub(crate) fn point_at(line: &[P2], s: f64) -> P2 {
     let mut at = 0.0;
     for w in line.windows(2) {
         let d = w[0].dist(w[1]);
@@ -682,7 +736,7 @@ fn point_at(line: &[P2], s: f64) -> P2 {
 }
 
 /// Purpose: how far along a polyline its nearest point to `q` is, m.
-fn chainage_of(line: &[P2], q: P2) -> f64 {
+pub(crate) fn chainage_of(line: &[P2], q: P2) -> f64 {
     let (mut best, mut at, mut out) = (f64::INFINITY, 0.0, 0.0);
     for w in line.windows(2) {
         let d = w[1].sub(w[0]);
@@ -848,7 +902,7 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
         .filter(|&i| filter.keeps(&rails[i]))
         .collect();
     let ps = pieces(rails, &keep, tm);
-    let cs = chains(&ps, rails);
+    let cs = chains(&ps, rails, filter.through);
     let mut raw: Vec<RawLine> = cs
         .iter()
         .map(|c| {
@@ -892,21 +946,24 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
             continue;
         }
         let r = &rails[raw[i].3];
-        let (centre, ways, tracks) = match partner.get(&i) {
+        let (centre, ways, tracks, nodes_other) = match partner.get(&i) {
             Some(&(j, rev)) => {
                 done.insert(j);
                 let mut b = raw[j].0.clone();
+                let mut other = raw[j].1.clone();
                 if rev {
                     b.reverse();
+                    other.reverse();
                 }
                 let mut ways = raw[i].2.clone();
                 ways.extend(raw[j].2.iter().copied());
-                (midway(&raw[i].0, &b), ways, 2u8)
+                (midway(&raw[i].0, &b), ways, 2u8, other)
             }
             None => (
                 raw[i].0.clone(),
                 raw[i].2.clone(),
                 r.tracks.unwrap_or(1).clamp(1, 2),
+                vec![],
             ),
         };
         if centre.len() < 2 {
@@ -932,6 +989,7 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
         out.push(Line {
             ways,
             nodes: raw[i].1.clone(),
+            nodes_other,
             kind: r.kind.clone(),
             status: r.status.clone(),
             service: r.service.clone(),

@@ -490,6 +490,13 @@ export const editorsPt = {
   "rail.takeover.more": "Não listadas: mais {count} linhas (todas no mapa).",
   "rail.takeover.button": "Assumir ({count})",
   "rail.takeover.done": "Assumidas como vias: {count} linhas, {km} km. Agora editam-se como vias desenhadas.",
+  "rail.takeover.places": "Assumir também estações e aparelhos de mudança de via",
+  "rail.takeover.placesSummary":
+    "Com elas: {stations} estações e {switches} aparelhos de mudança de via do OSM.",
+  "rail.takeover.noRoom": "Sem espaço entre os aparelhos de mudança de via para estas estações: {names}.",
+  "rail.takeover.donePlaces": "Com {stations} estações e {switches} aparelhos de mudança de via.",
+  "rail.takeover.threeWay":
+    "Este aparelho de mudança de via e o vizinho representam um aparelho triplo do OpenStreetMap, que o catálogo não tem. Verifique-os.",
   "rail.edit.joinModes":
     "Vias de modos diferentes não podem ser unidas numa só via. Dê primeiro às duas o mesmo modo.",
   "rail.tool.split": "Dividir ou unir via",

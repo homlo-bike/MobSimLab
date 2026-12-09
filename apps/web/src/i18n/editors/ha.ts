@@ -484,6 +484,12 @@ export const editorsHa = {
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":
     "An karɓa a matsayin layuka: layuka {count}, km {km}. Yanzu ana iya gyara su kamar layukan da aka zana.",
+  "rail.takeover.places": "Ka karɓi tashoshi da maɓallan hanya ma",
+  "rail.takeover.placesSummary": "Tare da su: tashoshi {stations} da maɓallan hanya {switches} daga OSM.",
+  "rail.takeover.noRoom": "Babu wuri tsakanin maɓallan hanya don waɗannan tashoshi: {names}.",
+  "rail.takeover.donePlaces": "Tare da tashoshi {stations} da maɓallan hanya {switches}.",
+  "rail.takeover.threeWay":
+    "Wannan maɓallin hanya da na kusa da shi suna wakiltar maɓallin hanya mai hanyoyi uku a OpenStreetMap wanda babu a kundin. Ka duba su.",
   "rail.edit.joinModes":
     "Ba za a iya haɗa layuka masu yanayi daban-daban su zama layi ɗaya ba. Fara ba su yanayi iri ɗaya.",
   "rail.tool.split": "Raba ko haɗa layin dogo",

@@ -45,6 +45,8 @@ pub struct RailDesigner {
     street_list: Vec<Street>,
     rails: BTreeMap<i64, ExistingRail>,
     rail_list: Vec<ExistingRail>,
+    /// Stations, platforms and switches of the railway tiles, for taking them over.
+    osm_features: rail_design::takeover_plan::OsmFeatures,
     values: BTreeMap<String, f64>,
     switch_choice: SwitchChoice,
     terrain: Terrain,
@@ -73,6 +75,7 @@ impl RailDesigner {
             street_list: Vec::new(),
             rails: BTreeMap::new(),
             rail_list: Vec::new(),
+            osm_features: Default::default(),
             values: BTreeMap::new(),
             switch_choice: SwitchChoice::default(),
             terrain: Terrain::new(),
@@ -245,12 +248,19 @@ impl RailDesigner {
         let data = street_routing::osm::parse_osm_xml(xml).map_err(|e| js_error(&e))?;
         let nodes: HashMap<i64, [f64; 2]> =
             data.nodes.iter().map(|n| (n.id, [n.lon, n.lat])).collect();
+        for n in &data.nodes {
+            if n.tags.contains_key("railway") {
+                self.osm_features
+                    .add(n.id, true, &n.tags, &[[n.lon, n.lat]]);
+            }
+        }
         for w in &data.ways {
             let (ids, coords): (Vec<i64>, Vec<[f64; 2]>) = w
                 .nodes
                 .iter()
                 .filter_map(|n| nodes.get(n).map(|c| (*n, *c)))
                 .unzip();
+            self.osm_features.add(w.id, false, &w.tags, &coords);
             let Some(mut r) = rail_from_osm(w.id, &w.tags, coords) else {
                 continue;
             };
@@ -303,10 +313,28 @@ impl RailDesigner {
         Ok(serde_json::Value::from(out).to_string())
     }
 
+    /// Purpose: the stations, switches and tracks of a take-over (see
+    /// `rail_design::takeover_plan`). Inputs: the drawing's origin and the chosen lines as JSON
+    /// (as `takeover_lines` gave them, read with `through`). Output: JSON
+    /// `{tracks, stations, switches, slips, stations_left_out}` in the drawing's local metres.
+    pub fn takeover_plan(
+        &self,
+        origin_lon: f64,
+        origin_lat: f64,
+        lines: &str,
+    ) -> Result<String, JsValue> {
+        let tm = LocalTm::new(origin_lon, origin_lat);
+        let lines: Vec<rail_design::takeover_plan::PlanLine> =
+            serde_json::from_str(lines).map_err(js)?;
+        let p = rail_design::takeover_plan::plan(&lines, &self.rail_list, &self.osm_features, &tm);
+        serde_json::to_string(&p).map_err(js).map_err(JsValue::from)
+    }
+
     /// Purpose: forget all existing railways. Side effects: the next build has none.
     pub fn clear_rails(&mut self) {
         self.rails.clear();
         self.rail_list.clear();
+        self.osm_features.clear();
     }
 
     /// Purpose: the nearest point on an existing railway within `max_m` metres, to snap a track
