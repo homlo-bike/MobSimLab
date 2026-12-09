@@ -40,6 +40,7 @@ export const mapLayersZu: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Iziteshi zokupaka",
   "layers.element.streetSetups": "Ukusethwa kwemigwaqo",
   "layers.element.regions": "Izifunda",
+  "layers.element.comments": "Okuphawuliwe ebalazweni",
   "layers.helper.buildings": "Izakhiwo eziseduze nengqalasizinda",
   "layers.helper.streets": "Imigwaqo esetshenziswa yimizila",
   "layers.tag.street": "Isakhiwo somgwaqo",

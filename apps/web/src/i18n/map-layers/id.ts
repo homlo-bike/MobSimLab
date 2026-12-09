@@ -40,6 +40,7 @@ export const mapLayersId: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Depo",
   "layers.element.streetSetups": "Pengaturan jalan",
   "layers.element.regions": "Wilayah",
+  "layers.element.comments": "Komentar di peta",
   "layers.helper.buildings": "Bangunan dekat infrastruktur",
   "layers.helper.streets": "Jalan yang dipakai trayek",
   "layers.tag.street": "Tata letak jalan",

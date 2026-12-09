@@ -38,6 +38,7 @@ export const mapLayersJa: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "車庫",
   "layers.element.streetSetups": "道路設定",
   "layers.element.regions": "地域",
+  "layers.element.comments": "地図上のコメント",
   "layers.helper.buildings": "インフラ近くの建物",
   "layers.helper.streets": "系統が通る道路",
   "layers.tag.street": "道路構成",

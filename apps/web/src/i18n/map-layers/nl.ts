@@ -40,6 +40,7 @@ export const mapLayersNl: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Stallingen",
   "layers.element.streetSetups": "Straatinstellingen",
   "layers.element.regions": "Regio's",
+  "layers.element.comments": "Opmerkingen op de kaart",
   "layers.helper.buildings": "Gebouwen bij infrastructuur",
   "layers.helper.streets": "Straten gebruikt door lijnen",
   "layers.tag.street": "Straatindeling",

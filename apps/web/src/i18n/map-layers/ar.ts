@@ -38,6 +38,7 @@ export const mapLayersAr: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "المرائب",
   "layers.element.streetSetups": "إعدادات الشوارع",
   "layers.element.regions": "المناطق",
+  "layers.element.comments": "التعليقات على الخريطة",
   "layers.helper.buildings": "مبانٍ قرب البنية التحتية",
   "layers.helper.streets": "شوارع تستخدمها الخطوط",
   "layers.tag.street": "تخطيط الشوارع",

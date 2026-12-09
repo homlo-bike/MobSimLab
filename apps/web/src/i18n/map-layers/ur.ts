@@ -39,6 +39,7 @@ export const mapLayersUr: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "ڈپو",
   "layers.element.streetSetups": "سڑک کی ترتیبات",
   "layers.element.regions": "علاقے",
+  "layers.element.comments": "نقشے پر تبصرے",
   "layers.helper.buildings": "بنیادی ڈھانچے کے قریب عمارتیں",
   "layers.helper.streets": "لائنوں کی استعمال کردہ سڑکیں",
   "layers.tag.street": "سڑک کا خاکہ",

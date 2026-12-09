@@ -228,7 +228,7 @@ describe("geodata import", () => {
     expect(overview.body.features).toEqual([
       expect.objectContaining({
         geometry: expect.objectContaining({ type: "LineString" }),
-        properties: expect.objectContaining({ way: 103 }),
+        properties: expect.objectContaining({ way: 103, kind: "tram", status: "active" }),
       }),
     ]);
     // Nothing of that came from Overpass.
