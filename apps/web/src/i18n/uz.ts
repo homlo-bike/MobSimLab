@@ -4,6 +4,7 @@ import { calendarUz } from "./calendar/uz";
 import { editorsUz } from "./editors/uz";
 import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
+import { apiTokensUz } from "./api-tokens/uz";
 import { liveUz } from "./live/uz";
 import { agentExtrasUz } from "./agent-extras/uz";
 import { depotsUz } from "./depots/uz";
@@ -640,6 +641,7 @@ export const uz: Messages = {
   ...fleetUz,
   ...timetablesUz,
   ...commentsUz,
+  ...apiTokensUz,
   ...liveUz,
   ...agentExtrasUz,
   ...mslabUz,

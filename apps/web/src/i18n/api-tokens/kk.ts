@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (kk). */
+export const apiTokensKk = {
+  "apiTokens.tab": "API токендері",
+  "apiTokens.intro":
+    "API токендері скрипттерге осы данананың API-ін шақыруға мүмкіндік береді. Токен сіздің құқықтарыңызбен, белгіленген рұқсаттар мен жобалармен шектеліп жұмыс істейді және мерзімі өткенде, қайтарылғанда немесе сіз енді Owner не Admin болмағанда жұмысын тоқтатады.",
+  "apiTokens.reference": "API анықтамасы",
+  "apiTokens.new": "Жаңа API токені",
+  "apiTokens.permissions": "Рұқсаттар",
+  "apiTokens.perm.projects:read": "Жобаларды оқу",
+  "apiTokens.perm.projects:write": "Жобаларды өңдеу",
+  "apiTokens.perm.projects:manage": "Жобаларды басқару (құру, мүшелер, бөлісу, жою)",
+  "apiTokens.perm.agents:assign": "ЖИ агенттерін басқару және тағайындау",
+  "apiTokens.perm.users:manage": "Пайдаланушыларды басқару",
+  "apiTokens.perm.plugins:manage": "Плагиндер мен карта қабаттарын басқару",
+  "apiTokens.perm.audit:read": "Аудит журналын оқу",
+  "apiTokens.projects": "Жобалар",
+  "apiTokens.allProjects": "Мен мүше болған барлық жобалар",
+  "apiTokens.chosenProjects": "Тек осы жобалар",
+  "apiTokens.allShort": "Барлығы",
+  "apiTokens.expiresIn": "Мерзімі (күннен кейін)",
+  "apiTokens.create": "Токен жасау",
+  "apiTokens.none": "Әзірге API токендері жоқ.",
+  "apiTokens.col.madeBy": "Жасаған",
+  "apiTokens.col.expires": "Мерзімі",
+  "apiTokens.col.lastUsed": "Соңғы қолданыс",
+  "apiTokens.col.state": "Күйі",
+  "apiTokens.never": "Ешқашан",
+  "apiTokens.state.live": "Белсенді",
+  "apiTokens.state.expired": "Мерзімі өткен",
+  "apiTokens.state.revoked": "Қайтарылған",
+  "apiTokens.state.maker_lost": "Жасаушы енді әкімші емес",
+  "apiTokens.revoke": "Қайтарып алу",
+  "apiTokens.confirmRevoke": "{name} қайтарылсын ба? Оны қолданатын скрипттер бірден тоқтайды.",
+} satisfies ApiTokensMessages;

@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "talep çalıştırması henüz bitmedi; otomobil matrisi onun yolculuklarından gelir",
   "api.simulation.line_design_no_options": "bu hat tasarımında kaydedilecek seçenek yok",
   "api.simulation.no_such_demand_run": "bu projede böyle bir talep çalışması yok",
-  "api.simulation.no_such_line_design": "bu projede böyle bir hat tasarımı yok"
+  "api.simulation.no_such_line_design": "bu projede böyle bir hat tasarımı yok",
+  "api.tokens.unknown": "bu API belirteci bilinmiyor, süresi dolmuş veya iptal edilmiş",
+  "api.tokens.lacks_permission": "bu API belirtecinin gereken izni yok",
+  "api.tokens.read_only": "bu API belirteci projeleri yalnızca okuyabilir",
+  "api.tokens.no_manage": "bu API belirteci projeleri yönetemez (üyeler, paylaşım, arşivleme veya silme)",
+  "api.tokens.tick_permission": "en az bir izin işaretleyin",
+  "api.tokens.choose_projects": "tüm projeleri veya en az bir projeyi seçin",
+  "api.tokens.only_member_projects": "bir belirteç yalnızca üyesi olduğunuz projelere erişebilir",
+  "api.tokens.not_found": "böyle bir API belirteci yok"
 }

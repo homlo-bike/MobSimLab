@@ -23,6 +23,7 @@ import { RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
 import { LineDesignService } from "./line-design.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const inputName = z.string().trim().min(1).max(200);
@@ -139,6 +140,7 @@ const fileName = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/);
  * Simulation runs of a project, run by the background worker and saved with the project. Project roles are
  * checked in RunsService (Owners and Editors start and stop runs, every member reads them).
  */
+@ApiTag("Simulation runs", "Background simulation runs of a project and their results.")
 @Controller("api/projects/:id/simulation-runs")
 export class RunsController {
   constructor(
@@ -160,6 +162,7 @@ export class RunsController {
 
   /** Purpose: the project's saved runs, newest first. */
   @Get()
+  @ApiDoc({ summary: "The project's saved runs, newest first" })
   @Requires("projects.read")
   async list(@Param("id") id: string, @Req() req: MslRequest) {
     return { runs: await this.runs.list(this.actor(req), parse(uuid, id)) };
@@ -174,6 +177,12 @@ export class RunsController {
    * `{ kind: "line_design", params }` for street lines and headways designed from a demand run (ADR-0049).
    */
   @Post()
+  @ApiDoc({
+    summary: "Start a run on the background worker",
+    description:
+      'Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run.',
+    body: startBody,
+  })
   @Requires("projects.read")
   async start(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(startBody, body);
@@ -182,6 +191,7 @@ export class RunsController {
 
   /** Purpose: one run with its progress and result. */
   @Get(":runId")
+  @ApiDoc({ summary: "One run with its progress and result" })
   @Requires("projects.read")
   async get(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {
     return { run: await this.runs.get(this.actor(req), parse(uuid, id), parse(uuid, runId)) };
@@ -189,6 +199,11 @@ export class RunsController {
 
   /** Purpose: download a file a run saved next to its result (a demand run's `od.omx`). */
   @Get(":runId/files/:name")
+  @ApiDoc({
+    summary: "Download a file a run saved next to its result (a demand run's `od.omx`)",
+    returns: "The file, as an attachment.",
+    response: "binary",
+  })
   @Requires("projects.read")
   async file(
     @Param("id") id: string,
@@ -214,6 +229,11 @@ export class RunsController {
    * `pack_replay`). Sent as stored with `Content-Encoding: gzip`, so the browser unpacks it.
    */
   @Get(":runId/replay")
+  @ApiDoc({
+    summary: "The replay of a road run",
+    description: "Gzipped JSON with the street line vehicles' positions, sent with `Content-Encoding: gzip`.",
+    response: "binary",
+  })
   @Requires("projects.read")
   async replay(
     @Param("id") id: string,
@@ -230,6 +250,7 @@ export class RunsController {
 
   /** Purpose: the scenario a road run ran, as JSON (`RoadScenario`, ./road.ts). */
   @Get(":runId/scenario")
+  @ApiDoc({ summary: "The scenario a road run ran, as JSON" })
   @Requires("projects.read")
   async scenario(
     @Param("id") id: string,
@@ -248,6 +269,11 @@ export class RunsController {
    * names?: [name] }`. Output: the scenarios made and the scenarios drawing's new version.
    */
   @Post(":runId/line-design/save")
+  @ApiDoc({
+    summary: "Save options of a finished line design as Tables tab scenarios",
+    returns: "The scenarios made and the scenarios drawing's new version.",
+    body: saveOptionsBody,
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async saveDesign(
@@ -268,6 +294,7 @@ export class RunsController {
 
   /** Purpose: run a saved run again with the same network and settings, replacing its result. */
   @Post(":runId/rerun")
+  @ApiDoc({ summary: "Run a saved run again with the same network and settings, replacing its result" })
   @HttpCode(200)
   @Requires("projects.read")
   async rerun(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {
@@ -276,6 +303,7 @@ export class RunsController {
 
   /** Purpose: delete a saved run for everyone (a run that is still going is stopped). */
   @Delete(":runId")
+  @ApiDoc({ summary: "Delete a saved run for everyone (a run that is still going is stopped)" })
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {
     await this.runs.remove(this.actor(req), parse(uuid, id), parse(uuid, runId));
@@ -284,6 +312,7 @@ export class RunsController {
 
   /** Purpose: stop a queued or running run. */
   @Post(":runId/cancel")
+  @ApiDoc({ summary: "Stop a queued or running run" })
   @HttpCode(200)
   @Requires("projects.read")
   async cancel(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {

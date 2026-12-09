@@ -72,6 +72,7 @@ import {
   MslabFetchedService,
   parseFetched,
 } from "./fetched";
+import { grantTokenProject } from "../iam/api-tokens";
 
 // Off the main thread, so a large project file does not hold up other requests while it is packed.
 const gunzip = promisify(gunzipCb);
@@ -937,6 +938,7 @@ export class MslabService {
               .values({ project_id: p.id, user_id: actor.userId, role: "owner", added_by: actor.userId })
               .execute();
             await grantMadeProject(tx, p.id);
+            await grantTokenProject(tx, p.id);
             for (const d of drawings)
               await tx
                 .insertInto("project.drawing")

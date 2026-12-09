@@ -23,6 +23,7 @@ import { MapLayersService } from "./map-layers.service";
 import { isXyzTemplate, MAX_ZOOM } from "./ogc";
 import { keyInQuery, serviceUrlAllowed } from "./ogc.client";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** A secret is one line: no line breaks or other control characters. */
 const secret = z
@@ -128,10 +129,13 @@ function rethrow(e: unknown): never {
   throw e;
 }
 
+const hiddenBody = z.strictObject({ hidden: z.boolean() });
+
 /**
  * WMS and WMTS map layers (bundled plugin `org.mobsimlab.ogc-layers`, docs/architecture/06-gis.md §8): Admins add
  * services with their sign-in details; members' maps get the tiles here, so browsers never see those details.
  */
+@ApiTag("Basemaps and map layers", "Keyed basemaps and the WMS, WMTS and XYZ layers Admins add.")
 @Controller("api")
 export class MapLayersController {
   constructor(
@@ -152,6 +156,10 @@ export class MapLayersController {
 
   /** Purpose: the services Admins added, with their layers; passwords and keys never come back. */
   @Get("admin/map-layers")
+  @ApiDoc({
+    summary: "The services Admins added, with their layers",
+    description: "Passwords and keys never come back.",
+  })
   @Requires("plugins.manage")
   async list() {
     return { services: await this.layers.list() };
@@ -159,6 +167,11 @@ export class MapLayersController {
 
   /** Purpose: read a service's layers before adding it. Body: `{ kind, url, auth, maxzoom? }` (maxzoom for XYZ). Nothing is stored. */
   @Post("admin/map-layers/inspect")
+  @ApiDoc({
+    summary: "Read a service's layers before adding it",
+    description: "Nothing is stored.",
+    body: inspectBody,
+  })
   @HttpCode(200)
   @Requires("plugins.manage")
   async inspect(@Body() body: unknown) {
@@ -172,6 +185,10 @@ export class MapLayersController {
 
   /** Purpose: add a service with the picked layers. Body: `{ kind, url, auth, name, attribution, showAs, layers, maxzoom? }`. */
   @Post("admin/map-layers")
+  @ApiDoc({
+    summary: "Add a service with the picked layers",
+    body: addBody,
+  })
   @Requires("plugins.manage")
   async add(@Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(addBody, body);
@@ -184,6 +201,7 @@ export class MapLayersController {
 
   /** Purpose: remove a service; its layers leave the maps. */
   @Delete("admin/map-layers/:id")
+  @ApiDoc({ summary: "Remove a service", description: "Its layers leave the maps." })
   @Requires("plugins.manage")
   async remove(@Param("id") id: string, @Req() req: MslRequest) {
     return { services: await this.layers.remove(this.actor(req), parse(uuid, id)) };
@@ -191,14 +209,20 @@ export class MapLayersController {
 
   /** Purpose: hide a service from the maps, or show it again. Body: `{ hidden }`. */
   @Put("admin/map-layers/:id/hidden")
+  @ApiDoc({ summary: "Hide a service from the maps, or show it again", body: hiddenBody })
   @Requires("plugins.manage")
   async hide(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
-    const b = parse(z.strictObject({ hidden: z.boolean() }), body);
+    const b = parse(hiddenBody, body);
     return { services: await this.layers.setHidden(this.actor(req), parse(uuid, id), b.hidden) };
   }
 
   /** Purpose: one tile of an added layer, fetched with the service's sign-in details and never saved. */
   @Get("map-layers/:service/:index/tiles/:z/:x/:y")
+  @ApiDoc({
+    summary: "One tile of an added layer, fetched with the service's sign-in details and never saved",
+    returns: "The tile, as the service sent it.",
+    response: "tile",
+  })
   @Requires("instance.read")
   async tile(
     @Param("service") service: string,

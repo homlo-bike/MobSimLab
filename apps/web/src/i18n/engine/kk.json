@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "сұраныс есебі әлі аяқталған жоқ; көлік матрицасы оның сапарларынан алынады",
   "api.simulation.line_design_no_options": "бұл бағыт жобасында сақтайтын нұсқа жоқ",
   "api.simulation.no_such_demand_run": "бұл жобада мұндай сұраныс есебі жоқ",
-  "api.simulation.no_such_line_design": "бұл жобада мұндай бағыт жобасы жоқ"
+  "api.simulation.no_such_line_design": "бұл жобада мұндай бағыт жобасы жоқ",
+  "api.tokens.unknown": "бұл API токені белгісіз, мерзімі өткен немесе қайтарылған",
+  "api.tokens.lacks_permission": "бұл API токенінде қажетті рұқсат жоқ",
+  "api.tokens.read_only": "бұл API токені жобаларды тек оқи алады",
+  "api.tokens.no_manage": "бұл API токені жобаларды басқара алмайды (мүшелер, бөлісу, мұрағаттау немесе жою)",
+  "api.tokens.tick_permission": "кемінде бір рұқсатты белгілеңіз",
+  "api.tokens.choose_projects": "барлық жобаларды немесе кемінде бір жобаны таңдаңыз",
+  "api.tokens.only_member_projects": "токен тек сіз мүше болған жобаларға қол жеткізе алады",
+  "api.tokens.not_found": "мұндай API токені жоқ"
 }

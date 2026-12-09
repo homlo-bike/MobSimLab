@@ -11,6 +11,8 @@ import helmet from "helmet";
 import type { AppConfig } from "./config/env";
 import { compressResponses } from "./compress";
 import { requestLogContext } from "./logging/context";
+import { apiTokenScope, bearerApiToken, tokenAllows } from "./iam/api-tokens";
+import { ApiTokenService } from "./iam/api-token.service";
 import { LOGGER } from "./logging/logger";
 import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
@@ -116,10 +118,19 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // A .mslab project file (ADR-0021) is uploaded as the raw file, up to MOBSIMLAB_MSLAB_MAX_MB (at most 1 GB),
   // written to a temporary file rather than memory; the sandboxed reader checks it.
   const sessions = app.get(SessionService);
+  const apiTokens = app.get(ApiTokenService);
   app.use(
     "/api/projects/import",
     // The route's own checks (AccessGuard), made before a byte is written (code review S3).
     mslabUpload(mslabMaxBytes(), async (req) => {
+      // A script's API token: no cookie, so no origin or CSRF check; the token must open projects.create.
+      const apiToken = bearerApiToken(req.header("authorization"));
+      if (apiToken) {
+        const t = await apiTokens.resolve(apiToken);
+        if (!t || !can(t.actor, "projects.create") || !tokenAllows(t.call.permissions, "projects.create"))
+          return null;
+        return t.actor.userId;
+      }
       const token = (req.cookies as Record<string, string> | undefined)?.[sessions.cookieName];
       const session = token ? await sessions.resolve(token) : null;
       if (!session || !can(session.actor, "projects.create")) return null;
@@ -137,6 +148,8 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // After the body parsers, whose stream callbacks would lose the context: every log entry of the request
   // carries its request ID (ADR-0022).
   app.use(requestLogContext);
+  // Where the access guard keeps the API token a script called with, for the project services (iam/api-tokens.ts).
+  app.use(apiTokenScope);
 }
 
 /**

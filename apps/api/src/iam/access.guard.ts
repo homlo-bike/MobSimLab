@@ -16,6 +16,8 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { addToLogContext, currentLogContext } from "../logging/context";
 import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
+import { ApiTokenService } from "./api-token.service";
+import { bearerApiToken, setApiTokenCall, tokenAllows } from "./api-tokens";
 import { type Action, can } from "./policy";
 import { RATE_LIMIT_KEY, RateLimitService } from "./rate-limit.service";
 import { BEARER_KEY, CROSS_ORIGIN_KEY, PUBLIC_KEY, REQUIRES_KEY } from "./requires";
@@ -31,6 +33,10 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
  * 4. enforces `@Requires(action)` through the policy table. Routes with neither `@Requires` nor `@Public`
  *    are refused (and a test fails the build);
  * 5. applies the per-user write rate limit to state-changing requests.
+ *
+ * A request with an API token (`Authorization: Bearer msl_api_…`, docs/api/README.md) is not a browser's: its
+ * cookies are ignored, so neither the origin check nor the CSRF token applies. It acts as the token's maker,
+ * capped by the token's permissions and projects; a bad token is refused, never treated as signed out.
  */
 @Injectable()
 export class AccessGuard implements CanActivate {
@@ -41,6 +47,7 @@ export class AccessGuard implements CanActivate {
     private readonly reflector: Reflector,
     private readonly sessions: SessionService,
     private readonly limits: RateLimitService,
+    private readonly apiTokens: ApiTokenService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
   ) {}
 
@@ -64,6 +71,8 @@ export class AccessGuard implements CanActivate {
       this.reflector.getAllAndOverride<boolean>(CROSS_ORIGIN_KEY, targets)
     )
       return true;
+    const apiToken = bearerApiToken(req.header("authorization"));
+    if (apiToken) return this.withApiToken(ctx, req, apiToken, targets);
     const token = (req.cookies as Record<string, string> | undefined)?.[this.sessions.cookieName];
     req.session = token ? ((await this.sessions.resolve(token)) ?? undefined) : undefined;
     addToLogContext({ userId: req.session?.actor.userId });
@@ -88,6 +97,44 @@ export class AccessGuard implements CanActivate {
     }
     if (unsafe) {
       await this.limit(ctx, `write:${req.session.actor.userId}`, this.config.rateLimits.writesPerMinute);
+    }
+    return true;
+  }
+
+  /**
+   * Purpose: the checks for a request made with an API token. The route's action must be one the token's
+   * permissions open and its maker's role allows; project routes are then held to the token's projects by the
+   * project services (iam/api-tokens.ts).
+   */
+  private async withApiToken(
+    ctx: ExecutionContext,
+    req: MslRequest,
+    raw: string,
+    targets: Parameters<Reflector["getAllAndOverride"]>[1],
+  ): Promise<boolean> {
+    if (this.reflector.getAllAndOverride<boolean>(PUBLIC_KEY, targets)) return true;
+    const t = await this.apiTokens.resolve(raw);
+    if (!t) {
+      this.refused(req, "unknown, expired or revoked API token");
+      throw new UnauthorizedException("this API token is unknown, expired or revoked");
+    }
+    req.session = {
+      tokenHash: Buffer.alloc(0),
+      actor: t.actor,
+      email: t.email,
+      displayName: t.displayName,
+      apiToken: { id: t.call.id, name: t.call.name },
+    };
+    setApiTokenCall(t.call);
+    addToLogContext({ userId: t.actor.userId, apiTokenId: t.call.id });
+    const action = this.reflector.getAllAndOverride<Action>(REQUIRES_KEY, targets);
+    if (!action) throw new ForbiddenException("route has no permission declaration");
+    if (!tokenAllows(t.call.permissions, action) || !can(t.actor, action)) {
+      this.refused(req, `API token ${t.call.id} lacks ${action}`);
+      throw new ForbiddenException("this API token does not have the permission this needs");
+    }
+    if (!SAFE_METHODS.has(req.method)) {
+      await this.limit(ctx, `write:${t.actor.userId}`, this.config.rateLimits.writesPerMinute);
     }
     return true;
   }

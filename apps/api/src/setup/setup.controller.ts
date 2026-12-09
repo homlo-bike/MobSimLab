@@ -16,6 +16,7 @@ import type { MslRequest } from "../auth/session.service";
 import { SessionService } from "../auth/session.service";
 import { DATABASE, type Database } from "../db/database";
 import { Requires } from "../iam/requires";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const instanceSchema = z.strictObject({ name: z.string().trim().min(1).max(100) });
 
@@ -23,6 +24,7 @@ const instanceSchema = z.strictObject({ name: z.string().trim().min(1).max(100) 
  * Setup wizard (05 §3.1): the instance name, then "Finish setup", which lets other users in. The wizard's other
  * steps (sign-up rules and group mappings, basemaps) use the Administration API, so they need nothing here.
  */
+@ApiTag("Setup", "The first-run setup wizard.")
 @Controller("api/setup")
 export class SetupController {
   constructor(
@@ -33,6 +35,7 @@ export class SetupController {
 
   /** Purpose: wizard state. */
   @Get()
+  @ApiDoc({ summary: "The setup wizard's state" })
   @Requires("setup.manage")
   async state() {
     return this.db
@@ -43,6 +46,11 @@ export class SetupController {
 
   /** Purpose: set the instance name while in setup mode. Input: `{ name }`. */
   @Put("instance")
+  @ApiDoc({
+    summary: "Set the instance name while in setup mode",
+    description: "Inputs: `{ name }`.",
+    body: instanceSchema,
+  })
   @Requires("setup.manage")
   async setInstance(@Body() body: unknown, @Req() req: MslRequest) {
     const parsed = instanceSchema.safeParse(body);
@@ -73,6 +81,7 @@ export class SetupController {
 
   /** Purpose: finish setup. Other users can sign in from now on. */
   @Post("finish")
+  @ApiDoc({ summary: "Finish setup", description: "Other users can sign in from now on." })
   @HttpCode(200)
   @Requires("setup.manage")
   async finish(@Req() req: MslRequest) {

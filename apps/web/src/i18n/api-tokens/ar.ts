@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ar). */
+export const apiTokensAr = {
+  "apiTokens.tab": "رموز API",
+  "apiTokens.intro":
+    "تتيح رموز API للبرامج النصية استدعاء API هذا المثيل. يعمل الرمز بصلاحياتك، مقيدًا بالأذونات والمشاريع التي تحددها، ويتوقف عن العمل عند انتهاء صلاحيته أو إلغائه أو عندما لا تعود Owner أو Admin.",
+  "apiTokens.reference": "مرجع API",
+  "apiTokens.new": "رمز API جديد",
+  "apiTokens.permissions": "الأذونات",
+  "apiTokens.perm.projects:read": "قراءة المشاريع",
+  "apiTokens.perm.projects:write": "تعديل المشاريع",
+  "apiTokens.perm.projects:manage": "إدارة المشاريع (إنشاء، أعضاء، مشاركة، حذف)",
+  "apiTokens.perm.agents:assign": "إدارة وكلاء الذكاء الاصطناعي وتعيينهم",
+  "apiTokens.perm.users:manage": "إدارة المستخدمين",
+  "apiTokens.perm.plugins:manage": "إدارة الإضافات وطبقات الخريطة",
+  "apiTokens.perm.audit:read": "قراءة سجل التدقيق",
+  "apiTokens.projects": "المشاريع",
+  "apiTokens.allProjects": "كل المشاريع التي أنا عضو فيها",
+  "apiTokens.chosenProjects": "هذه المشاريع فقط",
+  "apiTokens.allShort": "الكل",
+  "apiTokens.expiresIn": "تنتهي صلاحيته بعد (أيام)",
+  "apiTokens.create": "إنشاء الرمز",
+  "apiTokens.none": "لا توجد رموز API بعد.",
+  "apiTokens.col.madeBy": "أنشأه",
+  "apiTokens.col.expires": "تنتهي",
+  "apiTokens.col.lastUsed": "آخر استخدام",
+  "apiTokens.col.state": "الحالة",
+  "apiTokens.never": "أبدًا",
+  "apiTokens.state.live": "نشط",
+  "apiTokens.state.expired": "منتهي الصلاحية",
+  "apiTokens.state.revoked": "ملغى",
+  "apiTokens.state.maker_lost": "المنشئ لم يعد مسؤولًا",
+  "apiTokens.revoke": "إلغاء",
+  "apiTokens.confirmRevoke": "إلغاء {name}؟ تتوقف البرامج النصية التي تستخدمه عن العمل فورًا.",
+} satisfies ApiTokensMessages;

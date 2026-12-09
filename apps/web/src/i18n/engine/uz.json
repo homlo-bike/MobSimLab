@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "talab hisobi hali tugamadi; avtomobil matritsasi uning safarlaridan olinadi",
   "api.simulation.line_design_no_options": "bu yoʻnalish loyihasida saqlanadigan variant yoʻq",
   "api.simulation.no_such_demand_run": "bu loyihada bunday talab hisobi yoʻq",
-  "api.simulation.no_such_line_design": "bu loyihada bunday yoʻnalish loyihasi yoʻq"
+  "api.simulation.no_such_line_design": "bu loyihada bunday yoʻnalish loyihasi yoʻq",
+  "api.tokens.unknown": "bu API tokeni noma'lum, muddati o'tgan yoki bekor qilingan",
+  "api.tokens.lacks_permission": "bu API tokenida kerakli ruxsat yo'q",
+  "api.tokens.read_only": "bu API tokeni loyihalarni faqat o'qiy oladi",
+  "api.tokens.no_manage": "bu API tokeni loyihalarni boshqara olmaydi (a'zolar, ulashish, arxivlash yoki o'chirish)",
+  "api.tokens.tick_permission": "kamida bitta ruxsatni belgilang",
+  "api.tokens.choose_projects": "barcha loyihalarni yoki kamida bitta loyihani tanlang",
+  "api.tokens.only_member_projects": "token faqat siz a'zo bo'lgan loyihalarga yeta oladi",
+  "api.tokens.not_found": "bunday API tokeni yo'q"
 }

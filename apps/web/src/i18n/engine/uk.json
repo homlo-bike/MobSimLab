@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "розрахунок попиту ще не завершено; матриця авто береться з його поїздок",
   "api.simulation.line_design_no_options": "у цьому проєкті маршрутів немає варіантів для збереження",
   "api.simulation.no_such_demand_run": "такого розрахунку попиту в цьому проєкті немає",
-  "api.simulation.no_such_line_design": "такого проєкту маршрутів у цьому проєкті немає"
+  "api.simulation.no_such_line_design": "такого проєкту маршрутів у цьому проєкті немає",
+  "api.tokens.unknown": "цей API-токен невідомий, сплив або відкликаний",
+  "api.tokens.lacks_permission": "цей API-токен не має потрібного дозволу",
+  "api.tokens.read_only": "цей API-токен може лише читати проєкти",
+  "api.tokens.no_manage": "цей API-токен не може керувати проєктами (учасники, доступ, архівування чи видалення)",
+  "api.tokens.tick_permission": "позначте хоча б один дозвіл",
+  "api.tokens.choose_projects": "виберіть усі проєкти або хоча б один проєкт",
+  "api.tokens.only_member_projects": "токен може мати доступ лише до проєктів, учасником яких ви є",
+  "api.tokens.not_found": "такого API-токена немає"
 }

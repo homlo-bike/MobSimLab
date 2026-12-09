@@ -5,6 +5,14 @@
  * A text here must be exactly the English text the code throws, with `{name}` where a value goes in.
  */
 export const API_MESSAGES: Record<string, string> = {
+  "api.tokens.unknown": "this API token is unknown, expired or revoked",
+  "api.tokens.lacks_permission": "this API token does not have the permission this needs",
+  "api.tokens.read_only": "this API token may only read projects",
+  "api.tokens.no_manage": "this API token may not manage projects (members, sharing, archiving or deleting)",
+  "api.tokens.tick_permission": "tick at least one permission",
+  "api.tokens.choose_projects": "choose all projects or at least one project",
+  "api.tokens.only_member_projects": "a token can only reach projects you are a member of",
+  "api.tokens.not_found": "no such API token",
   "api.admin.group_already_mapped": "this group is already mapped",
   "api.admin.user_not_waiting_approval": "user is not waiting for approval",
   "api.admin.only_active_users_changed": "only active users can be changed",

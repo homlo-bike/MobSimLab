@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "расчёт спроса ещё не завершён; матрица машин берётся из его поездок",
   "api.simulation.line_design_no_options": "в этом проекте маршрутов нет вариантов для сохранения",
   "api.simulation.no_such_demand_run": "такого расчёта спроса в этом проекте нет",
-  "api.simulation.no_such_line_design": "такого проекта маршрутов в этом проекте нет"
+  "api.simulation.no_such_line_design": "такого проекта маршрутов в этом проекте нет",
+  "api.tokens.unknown": "этот API-токен неизвестен, истёк или отозван",
+  "api.tokens.lacks_permission": "у этого API-токена нет нужного разрешения",
+  "api.tokens.read_only": "этот API-токен может только читать проекты",
+  "api.tokens.no_manage": "этот API-токен не может управлять проектами (участники, доступ, архивирование или удаление)",
+  "api.tokens.tick_permission": "отметьте хотя бы одно разрешение",
+  "api.tokens.choose_projects": "выберите все проекты или хотя бы один проект",
+  "api.tokens.only_member_projects": "токен может получать доступ только к проектам, в которых вы участвуете",
+  "api.tokens.not_found": "такого API-токена нет"
 }

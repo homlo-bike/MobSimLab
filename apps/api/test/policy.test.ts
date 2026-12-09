@@ -4,6 +4,7 @@ import { AppModule } from "../src/app.module";
 import { INSTANCE_ROLES } from "../src/db/database";
 import { ACTIONS, type Actor, can, POLICY } from "../src/iam/policy";
 import { PUBLIC_KEY, REQUIRES_KEY } from "../src/iam/requires";
+import { controllersOf } from "../src/openapi/spec";
 import { testConfig } from "./support/app";
 
 const actor = (role: Actor["role"], status: Actor["status"] = "active"): Actor => ({
@@ -28,6 +29,7 @@ describe("permission policy", () => {
       "agents.connect": "owner,admin,user",
       "agents.manage": "owner,admin",
       "plugins.manage": "owner,admin",
+      "tokens.manage": "owner,admin",
     });
   });
 
@@ -43,8 +45,8 @@ describe("permission policy", () => {
     expect(Object.keys(POLICY).sort()).toEqual([...ACTIONS].sort());
   });
 
-  it("every route declares @Requires or @Public", () => {
-    const controllers = AppModule.forRoot(testConfig()).controllers ?? [];
+  it("every route, in feature modules too, declares @Requires or @Public", () => {
+    const controllers = controllersOf(AppModule.forRoot(testConfig()));
     const routes: string[] = [];
     const missing: string[] = [];
     for (const c of controllers) {

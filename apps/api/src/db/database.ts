@@ -123,6 +123,23 @@ export interface DB {
     instance_role: MappableRole;
     created_at: Generated<Date>;
   };
+  "iam.api_token": {
+    id: Generated<string>;
+    token_hash: Buffer;
+    name: string;
+    created_by: string;
+    permissions: ColumnType<string[], string[], string[]>;
+    all_projects: boolean;
+    created_at: Generated<Date>;
+    expires_at: Date;
+    last_used_at: Date | null;
+    revoked_at: Date | null;
+    revoked_by: string | null;
+  };
+  "iam.api_token_project": {
+    token_id: string;
+    project_id: string;
+  };
   "agent.client": {
     id: string;
     name: string;

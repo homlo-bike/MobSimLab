@@ -4,6 +4,7 @@ import { calendarSw } from "./calendar/sw";
 import { editorsSw } from "./editors/sw";
 import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
+import { apiTokensSw } from "./api-tokens/sw";
 import { liveSw } from "./live/sw";
 import { agentExtrasSw } from "./agent-extras/sw";
 import { depotsSw } from "./depots/sw";
@@ -634,6 +635,7 @@ export const sw: Messages = {
   ...fleetSw,
   ...timetablesSw,
   ...commentsSw,
+  ...apiTokensSw,
   ...liveSw,
   ...agentExtrasSw,
   ...mslabSw,

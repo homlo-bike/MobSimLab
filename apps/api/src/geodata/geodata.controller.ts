@@ -19,6 +19,7 @@ import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
 import { GeodataService } from "./geodata.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const osmBody = z.strictObject({
@@ -40,6 +41,7 @@ const demUploadQuery = z.object({
  * OpenStreetMap and elevation imported per project area (06-gis §2 and §4, ADR-0046). Every member reads the
  * import state; Owners and Editors start, cancel and remove imports (checked in GeodataService).
  */
+@ApiTag("Map data imports", "OpenStreetMap and elevation imports of a project.")
 @Controller("api/projects/:id/geodata")
 export class GeodataController {
   constructor(
@@ -60,6 +62,7 @@ export class GeodataController {
 
   /** Purpose: the project area, the current and latest import of each kind, and the limits. */
   @Get()
+  @ApiDoc({ summary: "The project area, the current and latest import of each kind, and the limits" })
   @Requires("projects.read")
   async status(@Param("id") id: string, @Req() req: MslRequest) {
     return this.geodata.status(this.actor(req), parse(uuid, id));
@@ -67,6 +70,9 @@ export class GeodataController {
 
   /** Purpose: the Geofabrik regions an import of the project area downloads (one per country it needs). */
   @Get("geofabrik-regions")
+  @ApiDoc({
+    summary: "The Geofabrik regions an import of the project area downloads (one per country it needs)",
+  })
   @Requires("projects.read")
   async regions(@Param("id") id: string, @Req() req: MslRequest) {
     try {
@@ -79,6 +85,10 @@ export class GeodataController {
 
   /** Purpose: start an OpenStreetMap import. Body: `{ method: "overpass" | "geofabrik", region?, planned? }`. */
   @Post("osm")
+  @ApiDoc({
+    summary: "Start an OpenStreetMap import",
+    body: osmBody,
+  })
   @Requires("projects.read")
   async osm(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return { import: await this.geodata.startOsm(this.actor(req), parse(uuid, id), parse(osmBody, body)) };
@@ -89,6 +99,12 @@ export class GeodataController {
    * Query: `name` (the file name, for the record) and `planned=true` to keep planned roads.
    */
   @Post("osm/upload")
+  @ApiDoc({
+    summary: "Import an uploaded `.osm.pbf` file",
+    description:
+      "Body: the file as application/octet-stream. Query: `name` (the file name) and `planned=true` to keep planned roads.",
+    request: "binary",
+  })
   @Requires("projects.read")
   async osmUpload(
     @Param("id") id: string,
@@ -107,6 +123,7 @@ export class GeodataController {
 
   /** Purpose: start a Copernicus GLO-30 elevation import. */
   @Post("dem")
+  @ApiDoc({ summary: "Start a Copernicus GLO-30 elevation import" })
   @Requires("projects.read")
   async dem(@Param("id") id: string, @Req() req: MslRequest) {
     return { import: await this.geodata.startDem(this.actor(req), parse(uuid, id)) };
@@ -119,6 +136,13 @@ export class GeodataController {
    * `licence` and `accuracy` (vertical accuracy, metres), kept as the grid's Source record.
    */
   @Post("dem/upload")
+  @ApiDoc({
+    summary: "Import one's own elevation GeoTIFF",
+    description:
+      "Body: the GeoTIFF as application/octet-stream. It wins over GLO-30 where it has heights. Query: `name` (required), and optionally `crs`, `source`, `licence` and `accuracy` (vertical, metres).",
+    request: "binary",
+    query: demUploadQuery,
+  })
   @Requires("projects.read")
   async demUpload(
     @Param("id") id: string,
@@ -140,6 +164,7 @@ export class GeodataController {
 
   /** Purpose: cancel a queued or running import. */
   @Post("imports/:importId/cancel")
+  @ApiDoc({ summary: "Cancel a queued or running import" })
   @HttpCode(200)
   @Requires("projects.read")
   async cancel(@Param("id") id: string, @Param("importId") importId: string, @Req() req: MslRequest) {
@@ -148,6 +173,7 @@ export class GeodataController {
 
   /** Purpose: remove an import and its data (such as the planner's own elevation grid). */
   @Delete("imports/:importId")
+  @ApiDoc({ summary: "Remove an import and its data (such as the planner's own elevation grid)" })
   @HttpCode(204)
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Param("importId") importId: string, @Req() req: MslRequest) {

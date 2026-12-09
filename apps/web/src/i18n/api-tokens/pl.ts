@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (pl). */
+export const apiTokensPl = {
+  "apiTokens.tab": "Tokeny API",
+  "apiTokens.intro":
+    "Tokeny API pozwalają skryptom wywoływać API tej instancji. Token działa z Twoimi uprawnieniami, ograniczonymi do zaznaczonych uprawnień i projektów, i przestaje działać, gdy wygaśnie, zostanie unieważniony lub gdy przestaniesz być Ownerem lub Adminem.",
+  "apiTokens.reference": "Dokumentacja API",
+  "apiTokens.new": "Nowy token API",
+  "apiTokens.permissions": "Uprawnienia",
+  "apiTokens.perm.projects:read": "Odczyt projektów",
+  "apiTokens.perm.projects:write": "Edycja projektów",
+  "apiTokens.perm.projects:manage": "Zarządzanie projektami (tworzenie, członkowie, udostępnianie, usuwanie)",
+  "apiTokens.perm.agents:assign": "Zarządzanie agentami AI i ich przydzielanie",
+  "apiTokens.perm.users:manage": "Zarządzanie użytkownikami",
+  "apiTokens.perm.plugins:manage": "Zarządzanie wtyczkami i warstwami mapy",
+  "apiTokens.perm.audit:read": "Odczyt dziennika audytu",
+  "apiTokens.projects": "Projekty",
+  "apiTokens.allProjects": "Wszystkie projekty, których jestem członkiem",
+  "apiTokens.chosenProjects": "Tylko te projekty",
+  "apiTokens.allShort": "Wszystkie",
+  "apiTokens.expiresIn": "Wygasa po (dniach)",
+  "apiTokens.create": "Utwórz token",
+  "apiTokens.none": "Brak tokenów API.",
+  "apiTokens.col.madeBy": "Utworzył",
+  "apiTokens.col.expires": "Wygasa",
+  "apiTokens.col.lastUsed": "Ostatnio użyty",
+  "apiTokens.col.state": "Stan",
+  "apiTokens.never": "Nigdy",
+  "apiTokens.state.live": "Aktywny",
+  "apiTokens.state.expired": "Wygasł",
+  "apiTokens.state.revoked": "Unieważniony",
+  "apiTokens.state.maker_lost": "Twórca nie jest już adminem",
+  "apiTokens.revoke": "Unieważnij",
+  "apiTokens.confirmRevoke": "Unieważnić {name}? Skrypty, które go używają, od razu przestaną działać.",
+} satisfies ApiTokensMessages;

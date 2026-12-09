@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ig). */
+export const apiTokensIg = {
+  "apiTokens.tab": "Akara API",
+  "apiTokens.intro":
+    "Akara API na-enye skript ohere ịkpọ API nke ntọala a. Akara na-arụ ọrụ site n'ikike gị, nke a kpachiri na ikike na ọrụ ndị ị họọrọ, ma ọ na-akwụsị ịrụ ọrụ mgbe oge ya gwụrụ, e wepụrụ ya, ma ọ bụ ị bụghị Owner ma ọ bụ Admin ọzọ.",
+  "apiTokens.reference": "Ntụaka API",
+  "apiTokens.new": "Akara API ọhụrụ",
+  "apiTokens.permissions": "Ikike",
+  "apiTokens.perm.projects:read": "Ịgụ ọrụ",
+  "apiTokens.perm.projects:write": "Idezi ọrụ",
+  "apiTokens.perm.projects:manage": "Ijikwa ọrụ (imepụta, ndị otu, ịkekọrịta, ihichapụ)",
+  "apiTokens.perm.agents:assign": "Ijikwa na ikenye ndị nnọchite AI",
+  "apiTokens.perm.users:manage": "Ijikwa ndị ọrụ",
+  "apiTokens.perm.plugins:manage": "Ijikwa plugin na akwa maapụ",
+  "apiTokens.perm.audit:read": "Ịgụ ndekọ nyocha",
+  "apiTokens.projects": "Ọrụ",
+  "apiTokens.allProjects": "Ọrụ niile m bụ onye otu",
+  "apiTokens.chosenProjects": "Naanị ọrụ ndị a",
+  "apiTokens.allShort": "Niile",
+  "apiTokens.expiresIn": "Ọ na-agwụ mgbe (ụbọchị)",
+  "apiTokens.create": "Mepụta akara",
+  "apiTokens.none": "Enweghị akara API ugbu a.",
+  "apiTokens.col.madeBy": "Onye mepụtara",
+  "apiTokens.col.expires": "Ọ na-agwụ",
+  "apiTokens.col.lastUsed": "Ojiji ikpeazụ",
+  "apiTokens.col.state": "Ọnọdụ",
+  "apiTokens.never": "Ọ dịghị mgbe",
+  "apiTokens.state.live": "Na-arụ ọrụ",
+  "apiTokens.state.expired": "Oge agwụla",
+  "apiTokens.state.revoked": "E wepụrụ",
+  "apiTokens.state.maker_lost": "Onye mepụtara abụghịzi admin",
+  "apiTokens.revoke": "Wepụ",
+  "apiTokens.confirmRevoke": "Wepụ {name}? Skript ndị na-eji ya ga-akwụsị ozugbo.",
+} satisfies ApiTokensMessages;

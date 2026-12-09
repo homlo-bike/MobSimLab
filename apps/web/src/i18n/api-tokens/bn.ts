@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (bn). */
+export const apiTokensBn = {
+  "apiTokens.tab": "API টোকেন",
+  "apiTokens.intro":
+    "API টোকেন স্ক্রিপ্টকে এই ইনস্ট্যান্সের API কল করতে দেয়। টোকেন আপনার অধিকার নিয়ে কাজ করে, যা টিক দেওয়া অনুমতি ও প্রকল্পে সীমিত, এবং মেয়াদ শেষ হলে, বাতিল হলে বা আপনি আর Owner বা Admin না থাকলে কাজ বন্ধ করে।",
+  "apiTokens.reference": "API রেফারেন্স",
+  "apiTokens.new": "নতুন API টোকেন",
+  "apiTokens.permissions": "অনুমতি",
+  "apiTokens.perm.projects:read": "প্রকল্প পড়া",
+  "apiTokens.perm.projects:write": "প্রকল্প সম্পাদনা",
+  "apiTokens.perm.projects:manage": "প্রকল্প পরিচালনা (তৈরি, সদস্য, শেয়ার, মুছে ফেলা)",
+  "apiTokens.perm.agents:assign": "AI এজেন্ট পরিচালনা ও নিয়োগ",
+  "apiTokens.perm.users:manage": "ব্যবহারকারী পরিচালনা",
+  "apiTokens.perm.plugins:manage": "প্লাগইন ও মানচিত্র স্তর পরিচালনা",
+  "apiTokens.perm.audit:read": "অডিট লগ পড়া",
+  "apiTokens.projects": "প্রকল্প",
+  "apiTokens.allProjects": "যেসব প্রকল্পের আমি সদস্য তার সবগুলো",
+  "apiTokens.chosenProjects": "শুধু এই প্রকল্পগুলো",
+  "apiTokens.allShort": "সব",
+  "apiTokens.expiresIn": "মেয়াদ শেষ হবে (দিন পরে)",
+  "apiTokens.create": "টোকেন তৈরি করুন",
+  "apiTokens.none": "এখনও কোনো API টোকেন নেই।",
+  "apiTokens.col.madeBy": "তৈরি করেছেন",
+  "apiTokens.col.expires": "মেয়াদ",
+  "apiTokens.col.lastUsed": "শেষ ব্যবহার",
+  "apiTokens.col.state": "অবস্থা",
+  "apiTokens.never": "কখনও না",
+  "apiTokens.state.live": "সক্রিয়",
+  "apiTokens.state.expired": "মেয়াদোত্তীর্ণ",
+  "apiTokens.state.revoked": "বাতিল",
+  "apiTokens.state.maker_lost": "নির্মাতা আর অ্যাডমিন নন",
+  "apiTokens.revoke": "বাতিল করুন",
+  "apiTokens.confirmRevoke": "{name} বাতিল করবেন? এটি ব্যবহারকারী স্ক্রিপ্ট সঙ্গে সঙ্গে কাজ বন্ধ করবে।",
+} satisfies ApiTokensMessages;

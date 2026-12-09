@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "ọrụ ọchịchọ agwụbeghị; matrix ụgbọ ala si na njem ya",
   "api.simulation.line_design_no_options": "nhazi ụzọ a enweghị nhọrọ a ga-echekwa",
   "api.simulation.no_such_demand_run": "enweghị ọrụ ihe achọrọ dị otú ahụ n'ọrụ a",
-  "api.simulation.no_such_line_design": "enweghị nhazi ụzọ dị otú ahụ n'ọrụ a"
+  "api.simulation.no_such_line_design": "enweghị nhazi ụzọ dị otú ahụ n'ọrụ a",
+  "api.tokens.unknown": "amaghị akara API a, oge ya agwụla ma ọ bụ e wepụrụ ya",
+  "api.tokens.lacks_permission": "akara API a enweghị ikike achọrọ",
+  "api.tokens.read_only": "akara API a nwere ike ịgụ ọrụ naanị",
+  "api.tokens.no_manage": "akara API a enweghị ike ijikwa ọrụ (ndị otu, ịkekọrịta, idebe ma ọ bụ ihichapụ)",
+  "api.tokens.tick_permission": "họrọ opekata mpe otu ikike",
+  "api.tokens.choose_projects": "họrọ ọrụ niile ma ọ bụ opekata mpe otu ọrụ",
+  "api.tokens.only_member_projects": "akara nwere ike iru naanị ọrụ ị bụ onye otu",
+  "api.tokens.not_found": "enweghị akara API dị otú ahụ"
 }

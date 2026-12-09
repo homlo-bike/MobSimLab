@@ -4,6 +4,7 @@ import { calendarEs } from "./calendar/es";
 import { editorsEs } from "./editors/es";
 import { cargoBikeEs } from "./cargo-bike/es";
 import { commentsEs } from "./comments/es";
+import { apiTokensEs } from "./api-tokens/es";
 import { liveEs } from "./live/es";
 import { agentExtrasEs } from "./agent-extras/es";
 import { depotsEs } from "./depots/es";
@@ -638,6 +639,7 @@ export const es: Messages = {
   ...fleetEs,
   ...timetablesEs,
   ...commentsEs,
+  ...apiTokensEs,
   ...liveEs,
   ...agentExtrasEs,
   ...mslabEs,

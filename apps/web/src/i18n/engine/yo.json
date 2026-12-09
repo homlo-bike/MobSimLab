@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "ìṣirò ìbéèrè kò tíì parí; matrix ọkọ̀ ń wá láti inú ìrìn rẹ̀",
   "api.simulation.line_design_no_options": "àgbékalẹ̀ ọ̀nà yìí kò ní àṣàyàn láti fi pamọ́",
   "api.simulation.no_such_demand_run": "kò sí irú ìṣiṣẹ́ ìbéèrè bẹ́ẹ̀ nínú iṣẹ́ yìí",
-  "api.simulation.no_such_line_design": "kò sí irú àgbékalẹ̀ ọ̀nà bẹ́ẹ̀ nínú iṣẹ́ yìí"
+  "api.simulation.no_such_line_design": "kò sí irú àgbékalẹ̀ ọ̀nà bẹ́ẹ̀ nínú iṣẹ́ yìí",
+  "api.tokens.unknown": "àmì API yìí kò jẹ́ mímọ̀, àkókò rẹ̀ ti tán tàbí a ti fagilé e",
+  "api.tokens.lacks_permission": "àmì API yìí kò ní ìyọ̀ǹda tó yẹ",
+  "api.tokens.read_only": "àmì API yìí lè ka àwọn iṣẹ́ akanṣe nìkan",
+  "api.tokens.no_manage": "àmì API yìí kò lè ṣàkóso àwọn iṣẹ́ akanṣe (ọmọ ẹgbẹ́, pínpín, ìpamọ́ tàbí píparẹ́)",
+  "api.tokens.tick_permission": "yan ó kéré tán ìyọ̀ǹda kan",
+  "api.tokens.choose_projects": "yan gbogbo iṣẹ́ akanṣe tàbí ó kéré tán ọ̀kan",
+  "api.tokens.only_member_projects": "àmì lè dé ọ̀dọ̀ iṣẹ́ akanṣe tí o jẹ́ ọmọ ẹgbẹ́ nìkan",
+  "api.tokens.not_found": "kò sí àmì API bẹ́ẹ̀"
 }

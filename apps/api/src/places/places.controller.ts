@@ -3,6 +3,7 @@ import { z } from "zod";
 import { GeocoderError, PhotonClient } from "../gateway/photon.client";
 import { Waiting } from "../gateway/waiting";
 import { Requires } from "../iam/requires";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** Where the place names come from, shown under the results (C-09). */
 export const PLACES_SOURCE = {
@@ -39,6 +40,7 @@ export function settlementsFirst<T extends { name: string; lonLat: [number, numb
  * The map's place search: towns, streets, stations and addresses from OpenStreetMap through the Photon
  * geocoder. Members only: uncached searches cost requests to the provider.
  */
+@ApiTag("Places", "Searching for places by name.")
 @Controller("api/places")
 export class PlacesController {
   /** Each person's share of the requests to the geocoder. */
@@ -52,6 +54,13 @@ export class PlacesController {
    * Amman found only a street there, not the town near Damascus; Syria test, bug 45). Output: { places: [{ name, context, kind, lonLat, bbox }], source }.
    */
   @Get("search")
+  @ApiDoc({
+    summary: "Places matching a text, best first, nearer the map centre when given",
+    description:
+      "Query: `q`, `lang`, `lon`, `lat` (the map centre), `limit`, and `areas=1` to list towns and regions first.",
+    returns: "{ places: [{ name, context, kind, lonLat, bbox }], source }.",
+    query: searchQuery,
+  })
   @Requires("instance.read")
   async search(@Query() query: unknown) {
     const r = searchQuery.safeParse(query);

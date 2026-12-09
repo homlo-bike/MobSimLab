@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "uendeshaji wa mahitaji haujakamilika; matriki ya magari hutoka kwenye safari zake",
   "api.simulation.line_design_no_options": "ubunifu huu wa njia hauna chaguo za kuhifadhi",
   "api.simulation.no_such_demand_run": "hakuna uendeshaji wa mahitaji kama huo katika mradi huu",
-  "api.simulation.no_such_line_design": "hakuna ubunifu wa njia kama huo katika mradi huu"
+  "api.simulation.no_such_line_design": "hakuna ubunifu wa njia kama huo katika mradi huu",
+  "api.tokens.unknown": "tokeni hii ya API haijulikani, imeisha muda au imebatilishwa",
+  "api.tokens.lacks_permission": "tokeni hii ya API haina ruhusa inayohitajika",
+  "api.tokens.read_only": "tokeni hii ya API inaweza kusoma miradi pekee",
+  "api.tokens.no_manage": "tokeni hii ya API haiwezi kusimamia miradi (wanachama, kushiriki, kuhifadhi au kufuta)",
+  "api.tokens.tick_permission": "chagua angalau ruhusa moja",
+  "api.tokens.choose_projects": "chagua miradi yote au angalau mradi mmoja",
+  "api.tokens.only_member_projects": "tokeni inaweza kufikia tu miradi ambayo wewe ni mwanachama",
+  "api.tokens.not_found": "hakuna tokeni hiyo ya API"
 }

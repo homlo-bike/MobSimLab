@@ -22,6 +22,7 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { DATABASE, type Database } from "../db/database";
 import { Requires } from "../iam/requires";
 import { type ProjectActor, ProjectsService } from "./projects.service";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** Largest saved result accepted, compressed. Matches the body limit of the route (app.setup.ts). */
 export const MAX_RESULT_BYTES = 64 * 1024 * 1024;
@@ -203,6 +204,7 @@ export class ProjectResultsService {
 const uuid = z.uuid();
 
 /** The saved results of a project: every member reads them, Owners and Editors replace them. */
+@ApiTag("Saved results", "Results the browser worked out and saved with a project.")
 @Controller("api/projects/:id/results")
 export class ProjectResultsController {
   constructor(
@@ -234,6 +236,7 @@ export class ProjectResultsController {
 
   /** Purpose: the project's saved results: kind, input fingerprint, when worked out and size. */
   @Get()
+  @ApiDoc({ summary: "The project's saved results: kind, input fingerprint, when worked out and size" })
   @Requires("projects.read")
   async list(@Param("id") id: string, @Req() req: MslRequest) {
     return { results: await this.results.list(this.actor(req), this.id(id)) };
@@ -244,6 +247,11 @@ export class ProjectResultsController {
    * `X-Computed-At`; 404 when there is none.
    */
   @Get(":kind")
+  @ApiDoc({
+    summary: "One saved result, gzipped as it was sent",
+    description: "Headers `X-Inputs` (its input fingerprint) and `X-Computed-At`. 404 when there is none.",
+    response: "binary",
+  })
   @Requires("projects.read")
   async get(
     @Param("id") id: string,
@@ -262,6 +270,13 @@ export class ProjectResultsController {
 
   /** Purpose: save a newly worked out result (raw gzip body, `?inputs=` its fingerprint). Answers when. */
   @Put(":kind")
+  @ApiDoc({
+    summary: "Save a newly worked out result",
+    description:
+      "Body: the gzipped result as application/octet-stream. Query: `inputs`, its input fingerprint.",
+    returns: "When it was saved.",
+    request: "binary",
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async set(
@@ -284,6 +299,7 @@ export class ProjectResultsController {
 
   /** Purpose: forget a saved result. */
   @Delete(":kind")
+  @ApiDoc({ summary: "Forget a saved result" })
   @HttpCode(204)
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Param("kind") kind: string, @Req() req: MslRequest): Promise<void> {

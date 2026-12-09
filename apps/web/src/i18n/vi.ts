@@ -4,6 +4,7 @@ import { calendarVi } from "./calendar/vi";
 import { editorsVi } from "./editors/vi";
 import { cargoBikeVi } from "./cargo-bike/vi";
 import { commentsVi } from "./comments/vi";
+import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
 import { agentExtrasVi } from "./agent-extras/vi";
 import { depotsVi } from "./depots/vi";
@@ -629,6 +630,7 @@ export const vi: Messages = {
   ...fleetVi,
   ...timetablesVi,
   ...commentsVi,
+  ...apiTokensVi,
   ...liveVi,
   ...agentExtrasVi,
   ...mslabVi,

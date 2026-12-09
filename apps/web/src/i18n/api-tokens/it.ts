@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (it). */
+export const apiTokensIt = {
+  "apiTokens.tab": "Token API",
+  "apiTokens.intro":
+    "I token API permettono agli script di chiamare l'API di questa istanza. Un token agisce con i tuoi diritti, limitati ai permessi e ai progetti spuntati, e smette di funzionare quando scade, viene revocato o non sei più Owner o Admin.",
+  "apiTokens.reference": "Riferimento API",
+  "apiTokens.new": "Nuovo token API",
+  "apiTokens.permissions": "Permessi",
+  "apiTokens.perm.projects:read": "Leggere i progetti",
+  "apiTokens.perm.projects:write": "Modificare i progetti",
+  "apiTokens.perm.projects:manage": "Gestire i progetti (creare, membri, condivisione, eliminare)",
+  "apiTokens.perm.agents:assign": "Gestire e assegnare gli agenti IA",
+  "apiTokens.perm.users:manage": "Gestire gli utenti",
+  "apiTokens.perm.plugins:manage": "Gestire plugin e livelli di mappa",
+  "apiTokens.perm.audit:read": "Leggere il registro di audit",
+  "apiTokens.projects": "Progetti",
+  "apiTokens.allProjects": "Tutti i progetti di cui sono membro",
+  "apiTokens.chosenProjects": "Solo questi progetti",
+  "apiTokens.allShort": "Tutti",
+  "apiTokens.expiresIn": "Scade dopo (giorni)",
+  "apiTokens.create": "Crea token",
+  "apiTokens.none": "Nessun token API.",
+  "apiTokens.col.madeBy": "Creato da",
+  "apiTokens.col.expires": "Scade",
+  "apiTokens.col.lastUsed": "Ultimo uso",
+  "apiTokens.col.state": "Stato",
+  "apiTokens.never": "Mai",
+  "apiTokens.state.live": "Attivo",
+  "apiTokens.state.expired": "Scaduto",
+  "apiTokens.state.revoked": "Revocato",
+  "apiTokens.state.maker_lost": "Il creatore non è più admin",
+  "apiTokens.revoke": "Revoca",
+  "apiTokens.confirmRevoke": "Revocare {name}? Gli script che lo usano smettono subito di funzionare.",
+} satisfies ApiTokensMessages;

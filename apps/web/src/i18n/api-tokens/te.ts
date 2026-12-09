@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (te). */
+export const apiTokensTe = {
+  "apiTokens.tab": "API టోకెన్‌లు",
+  "apiTokens.intro":
+    "API టోకెన్‌లు స్క్రిప్ట్‌లను ఈ ఇన్‌స్టెన్స్ API‌ని పిలవనిస్తాయి. టోకెన్ మీ హక్కులతో, మీరు ఎంచుకున్న అనుమతులు మరియు ప్రాజెక్ట్‌లకు పరిమితమై పనిచేస్తుంది; గడువు ముగిసినప్పుడు, రద్దు చేసినప్పుడు లేదా మీరు ఇక Owner లేదా Admin కానప్పుడు పనిచేయడం ఆపుతుంది.",
+  "apiTokens.reference": "API సూచిక",
+  "apiTokens.new": "కొత్త API టోకెన్",
+  "apiTokens.permissions": "అనుమతులు",
+  "apiTokens.perm.projects:read": "ప్రాజెక్ట్‌లను చదవడం",
+  "apiTokens.perm.projects:write": "ప్రాజెక్ట్‌లను సవరించడం",
+  "apiTokens.perm.projects:manage": "ప్రాజెక్ట్‌ల నిర్వహణ (సృష్టి, సభ్యులు, భాగస్వామ్యం, తొలగింపు)",
+  "apiTokens.perm.agents:assign": "AI ఏజెంట్‌ల నిర్వహణ మరియు కేటాయింపు",
+  "apiTokens.perm.users:manage": "వినియోగదారుల నిర్వహణ",
+  "apiTokens.perm.plugins:manage": "ప్లగిన్‌లు మరియు మ్యాప్ లేయర్‌ల నిర్వహణ",
+  "apiTokens.perm.audit:read": "ఆడిట్ లాగ్ చదవడం",
+  "apiTokens.projects": "ప్రాజెక్ట్‌లు",
+  "apiTokens.allProjects": "నేను సభ్యుడిగా ఉన్న అన్ని ప్రాజెక్ట్‌లు",
+  "apiTokens.chosenProjects": "ఈ ప్రాజెక్ట్‌లు మాత్రమే",
+  "apiTokens.allShort": "అన్నీ",
+  "apiTokens.expiresIn": "గడువు (రోజుల తర్వాత)",
+  "apiTokens.create": "టోకెన్ సృష్టించు",
+  "apiTokens.none": "ఇంకా API టోకెన్‌లు లేవు.",
+  "apiTokens.col.madeBy": "సృష్టించినవారు",
+  "apiTokens.col.expires": "గడువు",
+  "apiTokens.col.lastUsed": "చివరి వినియోగం",
+  "apiTokens.col.state": "స్థితి",
+  "apiTokens.never": "ఎప్పుడూ కాదు",
+  "apiTokens.state.live": "సక్రియం",
+  "apiTokens.state.expired": "గడువు ముగిసింది",
+  "apiTokens.state.revoked": "రద్దు చేయబడింది",
+  "apiTokens.state.maker_lost": "సృష్టించినవారు ఇక అడ్మిన్ కాదు",
+  "apiTokens.revoke": "రద్దు చేయి",
+  "apiTokens.confirmRevoke": "{name} రద్దు చేయాలా? దీన్ని ఉపయోగించే స్క్రిప్ట్‌లు వెంటనే పనిచేయడం ఆపుతాయి.",
+} satisfies ApiTokensMessages;

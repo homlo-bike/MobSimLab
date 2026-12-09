@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "اجرای تقاضا هنوز تمام نشده؛ ماتریس خودرو از سفرهای آن می‌آید",
   "api.simulation.line_design_no_options": "این طراحی خط گزینه‌ای برای ذخیره ندارد",
   "api.simulation.no_such_demand_run": "چنین اجرای تقاضایی در این پروژه نیست",
-  "api.simulation.no_such_line_design": "چنین طراحی خطی در این پروژه نیست"
+  "api.simulation.no_such_line_design": "چنین طراحی خطی در این پروژه نیست",
+  "api.tokens.unknown": "این توکن API ناشناخته، منقضی یا لغوشده است",
+  "api.tokens.lacks_permission": "این توکن API مجوز لازم را ندارد",
+  "api.tokens.read_only": "این توکن API فقط می‌تواند پروژه‌ها را بخواند",
+  "api.tokens.no_manage": "این توکن API نمی‌تواند پروژه‌ها را مدیریت کند (اعضا، اشتراک‌گذاری، بایگانی یا حذف)",
+  "api.tokens.tick_permission": "دست‌کم یک مجوز را علامت بزنید",
+  "api.tokens.choose_projects": "همه پروژه‌ها یا دست‌کم یک پروژه را انتخاب کنید",
+  "api.tokens.only_member_projects": "توکن فقط به پروژه‌هایی می‌رسد که شما عضو آن‌ها هستید",
+  "api.tokens.not_found": "چنین توکن API وجود ندارد"
 }

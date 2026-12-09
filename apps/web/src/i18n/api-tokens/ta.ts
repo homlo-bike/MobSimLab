@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ta). */
+export const apiTokensTa = {
+  "apiTokens.tab": "API டோக்கன்கள்",
+  "apiTokens.intro":
+    "API டோக்கன்கள் ஸ்கிரிப்டுகள் இந்த நிகழ்வின் API-ஐ அழைக்க அனுமதிக்கின்றன. டோக்கன் உங்கள் உரிமைகளுடன், நீங்கள் தேர்ந்தெடுத்த அனுமதிகள் மற்றும் திட்டங்களுக்கு மட்டுப்படுத்தப்பட்டு செயல்படும்; காலாவதியானால், ரத்து செய்யப்பட்டால் அல்லது நீங்கள் Owner அல்லது Admin ஆக இல்லாவிட்டால் வேலை செய்யாது.",
+  "apiTokens.reference": "API குறிப்பு",
+  "apiTokens.new": "புதிய API டோக்கன்",
+  "apiTokens.permissions": "அனுமதிகள்",
+  "apiTokens.perm.projects:read": "திட்டங்களைப் படித்தல்",
+  "apiTokens.perm.projects:write": "திட்டங்களைத் திருத்துதல்",
+  "apiTokens.perm.projects:manage": "திட்டங்களை நிர்வகித்தல் (உருவாக்கு, உறுப்பினர்கள், பகிர்வு, நீக்கு)",
+  "apiTokens.perm.agents:assign": "AI முகவர்களை நிர்வகித்து ஒதுக்குதல்",
+  "apiTokens.perm.users:manage": "பயனர்களை நிர்வகித்தல்",
+  "apiTokens.perm.plugins:manage": "செருகுநிரல்கள் மற்றும் வரைபட அடுக்குகளை நிர்வகித்தல்",
+  "apiTokens.perm.audit:read": "தணிக்கைப் பதிவைப் படித்தல்",
+  "apiTokens.projects": "திட்டங்கள்",
+  "apiTokens.allProjects": "நான் உறுப்பினராக உள்ள அனைத்துத் திட்டங்களும்",
+  "apiTokens.chosenProjects": "இந்தத் திட்டங்கள் மட்டும்",
+  "apiTokens.allShort": "அனைத்தும்",
+  "apiTokens.expiresIn": "காலாவதி (நாட்களுக்குப் பின்)",
+  "apiTokens.create": "டோக்கனை உருவாக்கு",
+  "apiTokens.none": "இன்னும் API டோக்கன்கள் இல்லை.",
+  "apiTokens.col.madeBy": "உருவாக்கியவர்",
+  "apiTokens.col.expires": "காலாவதி",
+  "apiTokens.col.lastUsed": "கடைசிப் பயன்பாடு",
+  "apiTokens.col.state": "நிலை",
+  "apiTokens.never": "ஒருபோதும் இல்லை",
+  "apiTokens.state.live": "செயலில்",
+  "apiTokens.state.expired": "காலாவதியானது",
+  "apiTokens.state.revoked": "ரத்து செய்யப்பட்டது",
+  "apiTokens.state.maker_lost": "உருவாக்கியவர் இனி நிர்வாகி அல்ல",
+  "apiTokens.revoke": "ரத்து செய்",
+  "apiTokens.confirmRevoke": "{name} ரத்து செய்யவா? இதைப் பயன்படுத்தும் ஸ்கிரிப்டுகள் உடனே வேலை செய்யாது.",
+} satisfies ApiTokensMessages;

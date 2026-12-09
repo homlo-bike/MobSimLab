@@ -4,6 +4,7 @@ import { calendarFr } from "./calendar/fr";
 import { editorsFr } from "./editors/fr";
 import { cargoBikeFr } from "./cargo-bike/fr";
 import { commentsFr } from "./comments/fr";
+import { apiTokensFr } from "./api-tokens/fr";
 import { liveFr } from "./live/fr";
 import { agentExtrasFr } from "./agent-extras/fr";
 import { depotsFr } from "./depots/fr";
@@ -642,6 +643,7 @@ export const fr: Messages = {
   ...fleetFr,
   ...timetablesFr,
   ...commentsFr,
+  ...apiTokensFr,
   ...liveFr,
   ...agentExtrasFr,
   ...mslabFr,

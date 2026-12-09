@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "لم ينتهِ تشغيل الطلب بعد؛ مصفوفة السيارات تأتي من رحلاته",
   "api.simulation.line_design_no_options": "لا يحتوي تصميم الخطوط هذا على خيارات للحفظ",
   "api.simulation.no_such_demand_run": "لا يوجد تشغيل طلب كهذا في هذا المشروع",
-  "api.simulation.no_such_line_design": "لا يوجد تصميم خطوط كهذا في هذا المشروع"
+  "api.simulation.no_such_line_design": "لا يوجد تصميم خطوط كهذا في هذا المشروع",
+  "api.tokens.unknown": "رمز API هذا غير معروف أو منتهي الصلاحية أو ملغى",
+  "api.tokens.lacks_permission": "لا يملك رمز API هذا الإذن المطلوب",
+  "api.tokens.read_only": "يمكن لرمز API هذا قراءة المشاريع فقط",
+  "api.tokens.no_manage": "لا يمكن لرمز API هذا إدارة المشاريع (الأعضاء أو المشاركة أو الأرشفة أو الحذف)",
+  "api.tokens.tick_permission": "حدد إذنًا واحدًا على الأقل",
+  "api.tokens.choose_projects": "اختر كل المشاريع أو مشروعًا واحدًا على الأقل",
+  "api.tokens.only_member_projects": "لا يصل الرمز إلا إلى المشاريع التي أنت عضو فيها",
+  "api.tokens.not_found": "لا يوجد رمز API بهذا المعرّف"
 }

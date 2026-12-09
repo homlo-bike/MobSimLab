@@ -16,10 +16,12 @@ import { parse } from "../http/parse";
 import { Requires } from "../iam/requires";
 import { ProjectsService } from "../projects/projects.service";
 import { LiveHub } from "./live.hub";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 
 /** What the people bar of a shared project loads besides the live connection (apps/api/src/collab). */
+@ApiTag("Projects", "Projects, their members, sharing, saved drawings and value history.")
 @Controller("api/projects/:id/people")
 export class LiveController {
   constructor(
@@ -36,6 +38,13 @@ export class LiveController {
    * keep it.
    */
   @Get(":userId/picture")
+  @ApiDoc({
+    summary: "The profile picture of someone in a project, for the people bar",
+    description:
+      "Only for those who may read the project, and only of its members or of someone who has it open now (a visitor of a public project): a picture of anyone else on the instance is 404. The address carries the picture's version (`?v=`), so the browser may keep it.",
+    returns: "The image.",
+    response: "image",
+  })
   @Requires("projects.read")
   async picture(
     @Param("id") id: string,

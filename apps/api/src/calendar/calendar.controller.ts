@@ -6,6 +6,7 @@ import { z } from "zod";
 import { NagerClient, NagerError } from "../gateway/nager.client";
 import { OpenMeteoClient, OpenMeteoError } from "../gateway/openmeteo.client";
 import { Requires } from "../iam/requires";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const holidaysQuery = z.object({
   country: z.string().regex(/^[A-Za-z]{2}$/),
@@ -35,6 +36,7 @@ export const HOLIDAY_SOURCE = { name: "Nager.Date", url: "https://date.nager.at/
  * copy and the planner's changes in its preferences. Members only: uncached answers cost requests to the
  * providers.
  */
+@ApiTag("Calendar", "Climate and public holidays for day types.")
 @Controller("api/calendar")
 export class CalendarController {
   constructor(
@@ -63,6 +65,13 @@ export class CalendarController {
    * Output: { lat, lon, from_year, to_year, months: [{ mean_c, max_c, min_c, max_sd_c, min_sd_c }] ×12, source }.
    */
   @Get("climate")
+  @ApiDoc({
+    summary: "The monthly climate (1991–2020) at the project's location, for weather day types",
+    description: "Inputs: ?lat=52.52&lon=13.41 (rounded to 0.1° before the request).",
+    returns:
+      "{ lat, lon, from_year, to_year, months: [{ mean_c, max_c, min_c, max_sd_c, min_sd_c }] ×12, source }.",
+    query: climateQuery,
+  })
   @Requires("instance.read")
   async climate(@Query() q: unknown, @Req() req: MslRequest) {
     const r = climateQuery.safeParse(q);
@@ -89,6 +98,12 @@ export class CalendarController {
    * Output: { country, year, holidays: [{ date, localName, name, regions }], source }.
    */
   @Get("holidays")
+  @ApiDoc({
+    summary: "A country's public holidays in a year",
+    description: "Inputs: ?country=DE (ISO alpha-2)&year=2027.",
+    returns: "{ country, year, holidays: [{ date, localName, name, regions }], source }.",
+    query: holidaysQuery,
+  })
   @Requires("instance.read")
   async holidays(@Query() q: unknown, @Req() req: MslRequest) {
     const r = holidaysQuery.safeParse(q);

@@ -23,6 +23,7 @@ import { Requires } from "../iam/requires";
 import { mayManage } from "../iam/roles";
 import { type AdminActor, UsersService } from "./users.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const listQuery = z.strictObject({
@@ -62,6 +63,7 @@ const auditQuery = z.strictObject({
  * Administration API (05 §3.2, §4): users, sign-up rules, group mappings and the audit log.
  * Owners and Admins only; only an Owner may create, change or remove Owners and Admins.
  */
+@ApiTag("Administration: users", "Users, sign-up rules, group mappings and the audit log.")
 @Controller("api/admin")
 export class AdminController {
   constructor(
@@ -84,6 +86,11 @@ export class AdminController {
 
   /** Purpose: list users. Query: `status` (pending, active, deleted), `q` (search text). */
   @Get("users")
+  @ApiDoc({
+    summary: "List users",
+    description: "Query: `status` (pending, active, deleted), `q` (search text).",
+    query: listQuery,
+  })
   @Requires("users.manage")
   async listUsers(@Query() query: unknown) {
     return { users: await this.users.list(parse(listQuery, query)) };
@@ -91,6 +98,7 @@ export class AdminController {
 
   /** Purpose: approve a pending user. Body: `{ role? }`. */
   @Post("users/:id/approve")
+  @ApiDoc({ summary: "Approve a pending user", body: approveBody })
   @HttpCode(200)
   @Requires("users.manage")
   async approve(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
@@ -100,6 +108,7 @@ export class AdminController {
 
   /** Purpose: change role and/or pin. Body: `{ role?, roleOverride? }`. */
   @Patch("users/:id")
+  @ApiDoc({ summary: "Change a user's role, or pin it against group mappings", body: updateBody })
   @Requires("users.manage")
   async update(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     await this.users.update(this.actor(req), parse(uuid, id), parse(updateBody, body));
@@ -108,6 +117,10 @@ export class AdminController {
 
   /** Purpose: delete a user or reject a pending one. Body: `{ reason? }`. */
   @Delete("users/:id")
+  @ApiDoc({
+    summary: "Delete a user or reject a pending one",
+    body: deleteBody,
+  })
   @Requires("users.manage")
   async remove(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     await this.users.remove(this.actor(req), parse(uuid, id), parse(deleteBody, body).reason ?? null);
@@ -116,6 +129,7 @@ export class AdminController {
 
   /** Purpose: auto-registration rules. */
   @Get("registration")
+  @ApiDoc({ summary: "The auto-registration rules" })
   @Requires("users.manage")
   async registration() {
     const i = await this.db
@@ -132,6 +146,7 @@ export class AdminController {
 
   /** Purpose: set the auto-registration rules. Body: all four fields of `GET registration`. */
   @Put("registration")
+  @ApiDoc({ summary: "Set the auto-registration rules", body: registrationBody })
   @Requires("users.manage")
   async setRegistration(@Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(registrationBody, body);
@@ -170,6 +185,7 @@ export class AdminController {
 
   /** Purpose: list group mappings. */
   @Get("group-mappings")
+  @ApiDoc({ summary: "List group mappings" })
   @Requires("users.manage")
   async mappings() {
     const rows = await this.db
@@ -182,6 +198,11 @@ export class AdminController {
 
   /** Purpose: add a mapping. Body: `{ group, role, issuer? }`. Only an Owner may map a group to Admin. */
   @Post("group-mappings")
+  @ApiDoc({
+    summary: "Map a sign-in provider group to a role",
+    description: "Only an Owner may map a group to Admin.",
+    body: mappingBody,
+  })
   @Requires("users.manage")
   async addMapping(@Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(mappingBody, body);
@@ -213,6 +234,10 @@ export class AdminController {
 
   /** Purpose: remove a mapping. Users keep their current role until their next sign-in. */
   @Delete("group-mappings/:id")
+  @ApiDoc({
+    summary: "Remove a group mapping",
+    description: "Users keep their current role until their next sign-in.",
+  })
   @Requires("users.manage")
   async removeMapping(@Param("id") id: string, @Req() req: MslRequest) {
     const a = this.actor(req);
@@ -248,6 +273,12 @@ export class AdminController {
    * Query: `before` (sequence number), `limit` (max 200). Output: records and `brokenAt` (null if intact).
    */
   @Get("audit")
+  @ApiDoc({
+    summary: "Page through the audit log, newest first, and verify its chain",
+    description: "Query: `before` (sequence number), `limit` (max 200).",
+    returns: "Records and `brokenAt` (null if intact).",
+    query: auditQuery,
+  })
   @Requires("audit.read")
   async auditLog(@Query() query: unknown) {
     const q = parse(auditQuery, query);
