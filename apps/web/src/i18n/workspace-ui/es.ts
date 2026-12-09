@@ -10,6 +10,10 @@ export const workspaceUiEs = {
   "checks.lastOpened": "según la última vez abierto",
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
+  "checkRule.stop_near_junction": "Parada justo antes de un cruce",
+  "checkRule.transfer_walk": "Recorrido a pie de trasbordo",
+  "checks.transferWalk":
+    "{a} y {b} se cruzan, pero sus paradas más cercanas, {from} y {to}, están a {distance}, más de {limit}: quien hace trasbordo camina mucho. Ponga una parada de cada línea cerca del cruce.",
   "checks.spacingShort":
     "{line}: las paradas {from} y {to} están a {distance}, más cerca que la distancia mínima de {limit}.",
   "checks.spacingLong":

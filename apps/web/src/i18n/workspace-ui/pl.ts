@@ -10,6 +10,10 @@ export const workspaceUiPl = {
   "checks.lastOpened": "stan z ostatniego otwarcia",
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
+  "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checkRule.transfer_walk": "Dojście przy przesiadce",
+  "checks.transferWalk":
+    "{a} i {b} krzyżują się, ale ich najbliższe przystanki, {from} i {to}, dzieli {distance}, więcej niż {limit}: przesiadający się idą daleko. Umieść przystanek każdej linii blisko skrzyżowania.",
   "checks.spacingShort":
     "{line}: przystanki {from} i {to} dzieli {distance}, mniej niż najkrótsza odległość {limit}.",
   "checks.spacingLong":

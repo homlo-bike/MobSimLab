@@ -9,6 +9,10 @@ export const workspaceUiZh = {
   "checks.lastOpened": "上次打开时的状态",
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
+  "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checkRule.transfer_walk": "换乘步行距离",
+  "checks.transferWalk":
+    "{a} 与 {b} 相交，但两者最近的站点 {from} 和 {to} 相距 {distance}，超过 {limit}：换乘乘客需步行很远。请在交叉处附近为两条线路各设一个站点。",
   "checks.spacingShort": "{line}：站点 {from} 与 {to} 相距 {distance}，小于最短站间距 {limit}。",
   "checks.spacingLong": "{line}：站点 {from} 与 {to} 相距 {distance}，大于最长站间距 {limit}。",
   "checkRule.curve_radius": "曲线半径",

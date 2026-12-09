@@ -355,7 +355,8 @@
     "08129c5c": "gwajin tsari: layukan titi suna haɗuwa a tashoshin da aka raba",
     "04549c99": "kimantawa: matakan amincewa",
     "d70e623e": "kimantawa: amfanin ƙarancin cunkoso",
-    "8947db2d": "kimantawa: amfanin amincewa"
+    "8947db2d": "kimantawa: amfanin amincewa",
+    "1a185e53": "binciken tafiyar sauya layi"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1302,6 +1303,8 @@
     "e48520c1": "Ana saita raƙuman kore ƙasa kaɗan da iyakar gudu, don motocin da suka bi shi su sami kore: kusan km/h 45 a titin km/h 50. Kowace hanya na iya saita nata gudun.",
     "298bcb1f": "Masu haɗa yanki suna wakiltar titunan da tafiye-tafiyen yanki ke farawa da ƙarewa. Kusan m 300 tana rufe ƴan unguwanni kewaye da tsakiyar yankin birni; idan babu titin mota kusa haka, ana ɗaukar mafi kusa uku. Yi amfani da fiye ga manyan yankunan karkara.",
     "3cb72455": "Na'urar sake hanya ta SUMO tana bar kowace mota ta sake zaɓar hanyarta daga lokutan tafiya da ta gani, don haka motoci suna barin titin da aka ba bas hanya ɗaya. Kowane daƙiƙa 60 ya saba a titunan birni; 0 yana kashe sake hanya yayin tuƙi.",
-    "7c8bf643": "TAG M3.1 tana buƙatar sama da 85% na kwararar da aka ƙidaya su sami GEH ƙasa da 5 don karɓar samfurin shekarar tushe. GEH tana kwatanta motocin da aka ƙidaya da na kwaikwayo a awa ta yadda ƙanana da manyan kwarara a yi musu hukunci ɗaya."
+    "7c8bf643": "TAG M3.1 tana buƙatar sama da 85% na kwararar da aka ƙidaya su sami GEH ƙasa da 5 don karɓar samfurin shekarar tushe. GEH tana kwatanta motocin da aka ƙidaya da na kwaikwayo a awa ta yadda ƙanana da manyan kwarara a yi musu hukunci ɗaya.",
+    "09c0284d": "Bas da ya tsaya a tasha kafin mahaɗa yana toshe ta ko hanyoyin juyawa. Jagororin zanen titi suna sanya tashoshin kafin mahaɗa aƙalla tsawon bas ɗaya a bayan layin tsayawa, ko bayan mahaɗar. 0 yana kashe binciken.",
+    "f22a31ac": "Inda layuka biyu suka haɗu, fasinjoji suna sauyawa a tashoshinsu mafi kusa, kuma tafiyar fiye da mitoci ɗari kaɗan tana rage fasinjoji. Tashoshin layukan biyu kusa da mahaɗar suna rage tafiyar sauyawa."
   }
 }

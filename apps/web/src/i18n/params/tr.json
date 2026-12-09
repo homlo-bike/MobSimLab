@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Koridor sinyal planı: otomobiller için yeşil dalga hızı",
     "road.matrix_connector_m": "Yol simülasyonu, matristen arka plan trafiği: bir bölgenin otomobilleri bölge merkezine bu uzaklıktaki sokaklarda başlar ve biter",
     "road.reroute_period_s": "Yol simülasyonu, matristen arka plan trafiği: her otomobilin yolda daha hızlı bir rota arama sıklığı",
-    "road.count_geh_ok": "Yol simülasyonu, trafik sayımları: sayılan ve simüle edilen saatlik otomobiller arasındaki GEH bu değerin altındaysa sayım karşılanır"
+    "road.count_geh_ok": "Yol simülasyonu, trafik sayımları: sayılan ve simüle edilen saatlik otomobiller arasındaki GEH bu değerin altındaysa sayım karşılanır",
+    "street.stop_junction_clearance_m": "Sokak hatları: durak öndeki kavşağa bundan yakınsa uyar",
+    "analysis.transfer_walk_max_m": "Kontroller: kesişen iki hattın en yakın durakları arasında aktarma için en uzun yürüme"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

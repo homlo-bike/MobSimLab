@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Tashoshi kawai ke da gefe.",
   "street.line.stop_closed": "Tsarin titi a shafin GIS yana rufe {street} ga bas kuma babu wani titi kusa. Matsar da tashar ko ba bas hanya a {street}.",
   "street.line.stop_moved": "Tsarin titi a shafin GIS yana rufe {from} ga bas, don haka ana hidimar wannan tasha daga {to}, nisan {distance}. Matsar da tashar ko ba bas hanya a {from}.",
+  "street.line.stop_near_junction": "Wannan tasha tana da nisan {distance} kawai kafin mahaɗar gaba, ƙasa da {limit}: abin hawa da ya tsaya a nan yana toshe mahaɗar ko hanyoyin juyawa. Mayar da tashar baya, ko bayan mahaɗar.",
   "street.line.stop_not_by_road": "Wannan tasha ba ta kusa da titin da ake iya amfani da shi.",
   "street.line.turning_detour": "Juyawa yana ƙara {extra} ({length} maimakon {direct}). Yi la'akari da sanya tashar ƙarshe inda abin hawa zai iya juyawa: tashar bas, madaukin juyawa, kewaye ko unguwar da zai iya zagayawa.",
   "street.line.two_stops": "Layi yana buƙatar aƙalla tashoshi biyu. Mai da wurare zuwa tashoshi.",

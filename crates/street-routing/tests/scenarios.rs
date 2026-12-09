@@ -1361,3 +1361,41 @@ fn junctions_on_the_route_add_their_expected_wait_to_running_time() {
     let j = line.view(&g).legs[0].junction_waits;
     assert_eq!((j.signals, j.stops), (1, 1));
 }
+
+#[test]
+fn a_stop_just_before_a_junction_is_warned_about() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 20.0, -5.0, PointKind::EndStop);
+    // Eastbound along Row 0: 10 m before the junction with Col 1.
+    let near = add(&mut line, &g, 190.0, -5.0, PointKind::Stop);
+    // Mid-block, 100 m from the junction ahead.
+    let clear = add(&mut line, &g, 300.0, -5.0, PointKind::Stop);
+    add(&mut line, &g, 580.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    let warned = |id: u32| {
+        v.points.iter().find(|p| p.id == id).and_then(|p| {
+            p.message_msg
+                .as_ref()
+                .filter(|m| m.key == "street.line.stop_near_junction")
+        })
+    };
+    let m = warned(near).expect("stop 10 m before the junction is warned about");
+    assert!(m.english().contains("10 m"), "{}", m.english());
+    assert!(warned(clear).is_none());
+
+    // A clearance of 0 turns the check off.
+    let rules = RoutingRules {
+        stop_junction_clearance_m: 0.0,
+        ..RoutingRules::default()
+    };
+    let mut line = StreetLine::new(bus(), rules);
+    add(&mut line, &g, 20.0, -5.0, PointKind::EndStop);
+    add(&mut line, &g, 190.0, -5.0, PointKind::Stop);
+    add(&mut line, &g, 580.0, -5.0, PointKind::EndStop);
+    let v = line.view(&g);
+    assert!(!v.points.iter().any(|p| p
+        .message_msg
+        .as_ref()
+        .is_some_and(|m| m.key == "street.line.stop_near_junction")));
+}

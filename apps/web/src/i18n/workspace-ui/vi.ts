@@ -10,6 +10,10 @@ export const workspaceUiVi = {
   "checks.lastOpened": "như lần mở gần nhất",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
+  "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checkRule.transfer_walk": "Quãng đi bộ chuyển tuyến",
+  "checks.transferWalk":
+    "{a} và {b} cắt nhau, nhưng hai điểm dừng gần nhất, {from} và {to}, cách nhau {distance}, xa hơn {limit}: người chuyển tuyến phải đi bộ xa. Hãy đặt điểm dừng của mỗi tuyến gần chỗ giao nhau.",
   "checks.spacingShort":
     "{line}: điểm dừng {from} và {to} cách nhau {distance}, gần hơn khoảng cách ngắn nhất {limit}.",
   "checks.spacingLong":

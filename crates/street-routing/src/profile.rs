@@ -87,6 +87,16 @@ pub struct RoutingRules {
     /// directness (`street.directness_min_m`).
     #[serde(default = "default_directness_min_m")]
     pub directness_min_m: f64,
+    /// Warn when a stop is closer than this (metres, along the street) to the junction ahead of it, where a
+    /// standing vehicle blocks the junction or its turn lanes (`street.stop_junction_clearance_m`); 0 turns
+    /// the check off.
+    #[serde(default = "default_stop_junction_clearance_m")]
+    pub stop_junction_clearance_m: f64,
+}
+
+/// Purpose: the library's central `street.stop_junction_clearance_m`, for rules saved before it existed.
+fn default_stop_junction_clearance_m() -> f64 {
+    20.0
 }
 
 /// Purpose: the library's central `street.directness_warn_ratio`, for rules saved before it existed.
@@ -109,6 +119,7 @@ impl Default for RoutingRules {
             max_snap_m: 150.0,
             directness_warn_ratio: default_directness_warn_ratio(),
             directness_min_m: default_directness_min_m(),
+            stop_junction_clearance_m: default_stop_junction_clearance_m(),
         }
     }
 }

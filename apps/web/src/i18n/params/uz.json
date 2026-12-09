@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Koridor svetofor rejasi: avtomobillar uchun yashil toʻlqin tezligi",
     "road.matrix_connector_m": "Koʻcha simulyatsiyasi, matritsadan fon harakati: zona avtomobillari zona markazidan shu masofadagi koʻchalarda boshlanadi va tugaydi",
     "road.reroute_period_s": "Koʻcha simulyatsiyasi, matritsadan fon harakati: har bir avtomobil yoʻlda qanchalik tez-tez tezroq yoʻnalish izlaydi",
-    "road.count_geh_ok": "Koʻcha simulyatsiyasi, harakat sanoqlari: sanalgan va simulyatsiya qilingan soatlik avtomobillar oʻrtasidagi GEH shu qiymatdan past boʻlsa, sanoq bajarilgan"
+    "road.count_geh_ok": "Koʻcha simulyatsiyasi, harakat sanoqlari: sanalgan va simulyatsiya qilingan soatlik avtomobillar oʻrtasidagi GEH shu qiymatdan past boʻlsa, sanoq bajarilgan",
+    "street.stop_junction_clearance_m": "Ko‘cha yo‘nalishlari: bekat oldindagi chorrahaga bundan yaqin bo‘lsa ogohlantirish",
+    "analysis.transfer_walk_max_m": "Tekshiruvlar: kesishuvchi ikki yo‘nalishning eng yaqin bekatlari orasida almashish uchun eng uzun piyoda yo‘l"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

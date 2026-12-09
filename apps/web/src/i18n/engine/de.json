@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Nur Haltestellen haben eine Seite.",
   "street.line.stop_closed": "Das Straßenlayout im GIS-Tab sperrt {street} für Busse, und keine andere Straße ist nah. Verschieben Sie die Haltestelle oder geben Sie Bussen eine Spur in {street}.",
   "street.line.stop_moved": "Das Straßenlayout im GIS-Tab sperrt {from} für Busse, daher wird diese Haltestelle von {to} aus bedient, {distance} entfernt. Verschieben Sie die Haltestelle oder geben Sie Bussen eine Spur in {from}.",
+  "street.line.stop_near_junction": "Diese Haltestelle liegt nur {distance} vor der nächsten Kreuzung, näher als {limit}: Ein hier haltendes Fahrzeug blockiert die Kreuzung oder die Abbiegespuren. Verschieben Sie die Haltestelle zurück oder hinter die Kreuzung.",
   "street.line.stop_not_by_road": "Diese Haltestelle liegt nicht an einer befahrbaren Straße.",
   "street.line.turning_detour": "Das Wenden kostet zusätzlich {extra} ({length} statt {direct}). Legen Sie die Endhaltestelle möglichst dorthin, wo das Fahrzeug wenden kann: an einen Busbahnhof, eine Wendeschleife, einen Kreisverkehr oder einen Block, den es umfahren kann.",
   "street.line.two_stops": "Eine Linie braucht mindestens zwei Haltestellen. Machen Sie Punkte zu Haltestellen.",

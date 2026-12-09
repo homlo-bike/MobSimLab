@@ -337,7 +337,7 @@ impl JunctionWaitView {
 }
 
 /// Purpose: whether a node is a junction: streets lead from it to at least three other nodes.
-fn is_junction(g: &RoadGraph, n: u32) -> bool {
+pub(crate) fn is_junction(g: &RoadGraph, n: u32) -> bool {
     let mut next: HashSet<u32> = HashSet::new();
     for &a in &g.out[n as usize] {
         next.insert(g.arcs[a as usize].to);

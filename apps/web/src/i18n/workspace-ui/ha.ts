@@ -10,6 +10,10 @@ export const workspaceUiHa = {
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",
+  "checkRule.stop_near_junction": "Tasha kusa da mahaɗa",
+  "checkRule.transfer_walk": "Tafiya don sauya layi",
+  "checks.transferWalk":
+    "{a} da {b} sun haɗu, amma tashoshinsu mafi kusa, {from} da {to}, suna da nisan {distance}, fiye da {limit}: masu sauya layi suna tafiya mai nisa. Sanya tashar kowane layi kusa da mahaɗar.",
   "checks.spacingShort":
     "{line}: tashoshin {from} da {to} suna da nisan {distance}, sun fi kusa da mafi gajeren tazara na {limit}.",
   "checks.spacingLong":

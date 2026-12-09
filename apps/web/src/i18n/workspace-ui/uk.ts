@@ -10,6 +10,10 @@ export const workspaceUiUk = {
   "checks.lastOpened": "станом на останнє відкриття",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
+  "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
+  "checkRule.transfer_walk": "Піша пересадка",
+  "checks.transferWalk":
+    "{a} і {b} перетинаються, але їхні найближчі зупинки, {from} і {to}, за {distance} одна від одної, далі за {limit}: тим, хто пересідає, далеко йти. Поставте зупинку кожної лінії біля перетину.",
   "checks.spacingShort":
     "{line}: зупинки {from} і {to} розташовані за {distance} одна від одної — ближче за найменшу відстань {limit}.",
   "checks.spacingLong":

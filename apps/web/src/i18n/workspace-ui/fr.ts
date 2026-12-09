@@ -10,6 +10,10 @@ export const workspaceUiFr = {
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
+  "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
+  "checkRule.transfer_walk": "Marche de correspondance",
+  "checks.transferWalk":
+    "{a} et {b} se croisent, mais leurs arrêts les plus proches, {from} et {to}, sont à {distance}, plus de {limit} : la correspondance oblige à marcher loin. Placez un arrêt de chaque ligne près du croisement.",
   "checks.spacingShort":
     "{line} : les arrêts {from} et {to} sont à {distance}, plus proches que l'interdistance minimale de {limit}.",
   "checks.spacingLong":

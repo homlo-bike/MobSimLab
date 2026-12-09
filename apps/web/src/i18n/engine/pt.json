@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Só as paradas têm lado.",
   "street.line.stop_closed": "O perfil de rua da aba SIG fecha {street} aos ônibus e nenhuma outra rua está perto. Mova a parada ou dê uma faixa aos ônibus em {street}.",
   "street.line.stop_moved": "O perfil de rua da aba SIG fecha {from} aos ônibus, então esta parada é atendida a partir de {to}, a {distance}. Mova a parada ou dê uma faixa aos ônibus em {from}.",
+  "street.line.stop_near_junction": "Esta paragem está apenas a {distance} antes do cruzamento seguinte, menos de {limit}: um veículo parado aqui bloqueia o cruzamento ou as vias de viragem. Recue a paragem ou passe-a para depois do cruzamento.",
   "street.line.stop_not_by_road": "Esta parada não fica junto a uma via utilizável.",
   "street.line.turning_detour": "A manobra de retorno acrescenta {extra} ({length} em vez de {direct}). Considere colocar a parada terminal onde o veículo possa manobrar: um terminal de ônibus, uma alça de retorno, uma rotatória ou um quarteirão que ele possa contornar.",
   "street.line.two_stops": "Uma linha precisa de pelo menos duas paradas. Transforme pontos em paradas.",

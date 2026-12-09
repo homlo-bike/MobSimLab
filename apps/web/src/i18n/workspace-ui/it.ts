@@ -10,6 +10,10 @@ export const workspaceUiIt = {
   "checks.lastOpened": "come all’ultima apertura",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
+  "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checkRule.transfer_walk": "Percorso a piedi di interscambio",
+  "checks.transferWalk":
+    "{a} e {b} si incrociano, ma le loro fermate più vicine, {from} e {to}, distano {distance}, più di {limit}: chi cambia linea cammina molto. Metti una fermata di ciascuna linea vicino all'incrocio.",
   "checks.spacingShort":
     "{line}: le fermate {from} e {to} distano {distance}, meno della distanza minima di {limit}.",
   "checks.spacingLong":

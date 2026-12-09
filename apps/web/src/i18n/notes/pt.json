@@ -355,7 +355,8 @@
     "08129c5c": "teste do sistema: linhas de rua que se encontram em paradas compartilhadas",
     "04549c99": "avaliação: níveis de confiança",
     "d70e623e": "avaliação: benefício de lotação",
-    "8947db2d": "avaliação: benefício de confiabilidade"
+    "8947db2d": "avaliação: benefício de confiabilidade",
+    "1a185e53": "verificação do percurso de transbordo"
   },
   "rationale": {
     "009596c6": "Cargas de referência da EN 15663 para serviço urbano/suburbano; 6/m² como lotação de esmagamento.",
@@ -1302,6 +1303,8 @@
     "e48520c1": "Uma onda verde é calculada um pouco abaixo do limite de velocidade, para os carros que a seguem encontrarem verde: cerca de 45 km/h numa rua de 50 km/h. Um corredor pode definir a sua própria velocidade.",
     "298bcb1f": "Os conectores de zona representam as ruas onde começam e terminam as viagens de uma zona. Cerca de 300 m cobrem alguns quarteirões em torno do centro de uma zona urbana; se nenhuma rua com carros estiver tão perto, usam-se as três mais próximas. Use mais para zonas rurais grandes.",
     "3cb72455": "O dispositivo de reencaminhamento do SUMO deixa cada carro escolher de novo a rota pelos tempos de viagem que viu, de modo que os carros deixam uma rua onde uma faixa passou para os ônibus. A cada 60 s é comum em ruas urbanas; 0 desliga o reencaminhamento em movimento.",
-    "7c8bf643": "A TAG M3.1 pede que mais de 85% dos fluxos contados tenham GEH abaixo de 5 para aceitar um modelo do ano-base. O GEH compara carros contados e simulados por hora de modo que fluxos pequenos e grandes sejam julgados por igual."
+    "7c8bf643": "A TAG M3.1 pede que mais de 85% dos fluxos contados tenham GEH abaixo de 5 para aceitar um modelo do ano-base. O GEH compara carros contados e simulados por hora de modo que fluxos pequenos e grandes sejam julgados por igual.",
+    "09c0284d": "Um autocarro parado numa paragem logo antes de um cruzamento bloqueia-o ou bloqueia as vias de viragem. Os guias de desenho de ruas colocam as paragens antes do cruzamento pelo menos um autocarro atrás da linha de paragem, ou depois do cruzamento. 0 desliga a verificação.",
+    "f22a31ac": "Onde duas linhas se cruzam, os passageiros transbordam nas paragens mais próximas, e um percurso a pé de mais de umas centenas de metros faz perder passageiros. Paragens de ambas as linhas perto do cruzamento mantêm o transbordo curto."
   }
 }

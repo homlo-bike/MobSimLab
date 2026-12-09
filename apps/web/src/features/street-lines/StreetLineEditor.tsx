@@ -237,7 +237,12 @@ interface Props {
 export type ProjectRules = Partial<
   Pick<
     RoutingRules,
-    "traffic_side" | "grouping_distance_m" | "detour_warn_m" | "directness_warn_ratio" | "directness_min_m"
+    | "traffic_side"
+    | "grouping_distance_m"
+    | "detour_warn_m"
+    | "directness_warn_ratio"
+    | "directness_min_m"
+    | "stop_junction_clearance_m"
   >
 >;
 

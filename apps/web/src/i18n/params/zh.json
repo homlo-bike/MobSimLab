@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "走廊信号配时：汽车绿波速度",
     "road.matrix_connector_m": "道路仿真，来自矩阵的背景交通：一个小区的汽车在距小区中心此距离内的道路上出发和到达",
     "road.reroute_period_s": "道路仿真，来自矩阵的背景交通：每辆车行驶中寻找更快路线的间隔",
-    "road.count_geh_ok": "道路仿真，交通量观测：观测与仿真每小时车辆数之间的 GEH 低于此值即视为满足"
+    "road.count_geh_ok": "道路仿真，交通量观测：观测与仿真每小时车辆数之间的 GEH 低于此值即视为满足",
+    "street.stop_junction_clearance_m": "道路线路：站点距前方路口小于此值时发出警告",
+    "analysis.transfer_walk_max_m": "检查：两条相交线路最近站点之间换乘的最长步行距离"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万美元/台（2023，PPP）",

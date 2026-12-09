@@ -24,6 +24,7 @@ import type { Network } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { spacingGuidance } from "../src/features/walk/model";
 import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/walk/spacingChecks";
+import { transferFindings } from "../src/features/walk/transferChecks";
 
 afterEach(cleanup);
 
@@ -238,5 +239,66 @@ describe("stop spacing", () => {
     rerender(view());
     fireEvent.click(screen.getByRole("button", { name: "Use the library value" }));
     expect(doc!.values[`${SPACING_PREF.min}.bus`]).toBeUndefined();
+  });
+});
+
+describe("transfer walk", () => {
+  const station = (id: number, x: number, y: number) => ({ id, name: `S${id}`, x, y });
+  // An east-west line along y = 0 and a north-south line along x = 1000, crossing at (1000, 0).
+  const railway = (nsStops: [number, number][]) =>
+    ({
+      mode: "tram",
+      origin: [10, 50],
+      stations: [
+        station(1, 0, 0),
+        station(2, 900, 0),
+        station(3, 2000, 0),
+        ...nsStops.map(([x, y], k) => station(10 + k, x, y)),
+      ],
+      lines: [
+        { id: "EW", name: "EW", stations: [1, 2, 3] },
+        { id: "NS", name: "NS", stations: nsStops.map((_, k) => 10 + k) },
+      ],
+    }) as unknown as Network;
+
+  it("flags crossing lines whose nearest stops are further apart than the limit", () => {
+    // NS stops 600 m north and south of the crossing: the nearest pair, S2 and S10, is far apart.
+    const found = transferFindings(
+      null,
+      railway([
+        [1000, -600],
+        [1000, 600],
+      ]),
+      200,
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ a: "EW", b: "NS", from: "S2" });
+    expect(found[0]!.distanceM).toBeGreaterThan(200);
+  });
+
+  it("leaves lines alone that have stops near the crossing, or do not cross", () => {
+    // A NS stop 50 m from S2.
+    expect(
+      transferFindings(
+        null,
+        railway([
+          [1000, -600],
+          [950, 0],
+          [1000, 600],
+        ]),
+        200,
+      ),
+    ).toEqual([]);
+    // A NS line that stays north of the EW line.
+    expect(
+      transferFindings(
+        null,
+        railway([
+          [1000, 300],
+          [1000, 900],
+        ]),
+        200,
+      ),
+    ).toEqual([]);
   });
 });

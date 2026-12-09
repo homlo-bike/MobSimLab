@@ -184,6 +184,7 @@ export function draftLine(
     max_snap_m: 150,
     directness_warn_ratio: r.directness_warn_ratio,
     directness_min_m: r.directness_min_m,
+    stop_junction_clearance_m: r.stop_junction_clearance_m,
   };
   return {
     id: newLineId(),

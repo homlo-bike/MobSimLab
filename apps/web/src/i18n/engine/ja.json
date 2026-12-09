@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "側を持つのは停留所だけです。",
   "street.line.stop_closed": "GIS タブの道路構成が {street} をバス通行止めにしており、近くに他の道路がありません。停留所を移動するか、{street} にバスの車線を設けてください。",
   "street.line.stop_moved": "GIS タブの道路構成が {from} をバス通行止めにしているため、この停留所は {distance} 離れた {to} から発着します。停留所を移動するか、{from} にバスの車線を設けてください。",
+  "street.line.stop_near_junction": "この停留所は前方の交差点の手前わずか {distance} で、{limit} より近いです。ここに停車した車両が交差点や右左折車線をふさぎます。停留所を手前に下げるか、交差点の先へ移してください。",
   "street.line.stop_not_by_road": "この停留所は通行可能な道路に面していません。",
   "street.line.turning_detour": "転回のために {extra} 余計にかかります（直行なら {direct} のところ {length}）。車両が転回できる場所（バスターミナル、転回ループ、ラウンドアバウト、周回できる街区）に終点を置くことを検討してください。",
   "street.line.two_stops": "系統には少なくとも 2 つの停留所が必要です。点を停留所に変更してください。",

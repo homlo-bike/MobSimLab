@@ -58,6 +58,8 @@ export interface RoutingRules {
   directness_warn_ratio?: number;
   /** Directions whose end stops are closer than this (m, straight) are not checked for directness. */
   directness_min_m?: number;
+  /** Warn when a stop is closer than this (m, along the street) to the junction ahead; 0 turns it off. */
+  stop_junction_clearance_m?: number;
 }
 
 export interface PointView {

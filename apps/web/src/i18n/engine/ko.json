@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "도로의 어느 쪽인지는 정류장에만 지정할 수 있습니다.",
   "street.line.stop_closed": "GIS 탭의 도로 구성이 {street}을(를) 버스에 막았고 가까운 다른 도로가 없습니다. 정류장을 옮기거나 {street}에 버스 차로를 두세요.",
   "street.line.stop_moved": "GIS 탭의 도로 구성이 {from}을(를) 버스에 막아 이 정류장은 {distance} 떨어진 {to}에서 운영됩니다. 정류장을 옮기거나 {from}에 버스 차로를 두세요.",
+  "street.line.stop_near_junction": "이 정류장은 앞 교차로에서 {distance}밖에 떨어져 있지 않아 {limit}보다 가깝습니다. 여기 정차한 차량이 교차로나 회전 차로를 막습니다. 정류장을 뒤로 옮기거나 교차로 너머로 옮기세요.",
   "street.line.stop_not_by_road": "이 정류장은 이용할 수 있는 도로 옆에 있지 않습니다.",
   "street.line.turning_detour": "회차로 {extra}이(가) 늘어납니다({direct} 대신 {length}). 차량이 회차할 수 있는 곳에 종점 정류장을 두는 것을 고려하세요: 버스 터미널, 회차 루프, 회전 교차로 또는 돌아 나올 수 있는 블록.",
   "street.line.two_stops": "노선에는 정류장이 최소 2개 필요합니다. 점을 정류장으로 바꾸세요.",
