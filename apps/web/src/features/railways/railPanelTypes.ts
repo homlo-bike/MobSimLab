@@ -49,6 +49,8 @@ export interface RailPanelActions {
   fitPlaces: (points: LonLat[]) => void;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
+  /** Select every track joined end to end with this one, and say how many in the message console. */
+  selectConnected: (id: number) => void;
 }
 
 /** What the railway side panel and its inspectors are given. */

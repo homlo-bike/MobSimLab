@@ -19,6 +19,10 @@ export const editorsSw = {
   "rail.multi.mixed": "Thamani tofauti",
   "rail.multi.mixedShort": "mchanganyiko",
   "rail.multi.tracks": "Reli zilizochaguliwa: {count}",
+  "rail.selectConnected": "Chagua njia zilizounganishwa",
+  "rail.connectedSelected":
+    "Njia zilizounganishwa zimechaguliwa: {count}. Zibadilishe pamoja kwenye paneli ya pembeni.",
+  "rail.connectedNone": "Hakuna njia nyingine iliyounganishwa mwisho kwa mwisho na hii.",
   "rail.multi.stations": "Vituo vilivyochaguliwa: {count}",
   "rail.multi.hint": "Mpangilio huonyesha thamani yake zote zikiwa sawa. Badiliko linatumika kwa zote.",
   "rail.multi.shiftHint": "Bofya kwa Shift reli au vituo zaidi ili kuvibadilisha pamoja.",
