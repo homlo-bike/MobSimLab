@@ -179,7 +179,53 @@ async function connect(
       notes: ["one note of the build"],
     };
   };
+  const fig = (k: number) => ({
+    lines: 2 * k,
+    railKm: 10 * k,
+    trackKm: 20 * k,
+    streetKm: 5,
+    stations: 8 * k,
+    stops: 12,
+    tunnelKm: 0,
+    bridgeKm: 1,
+    fleet: 10 * k,
+    inService: 8 * k,
+    kmPerYear: 1_000_000 * k,
+    capacityPerHour: 6000 * k,
+    construction: 400_000_000 * k,
+    operating: 20_000_000 * k,
+  });
   const projectRuns = {
+    scenarioComparison: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        designs: [
+          {
+            id: null,
+            name: null,
+            savedAt: null,
+            figures: fig(1),
+            riders: [800, 1000, 1200],
+            coverage: { people: 40_000, jobs: 10_000 },
+          },
+          {
+            id: "s1",
+            name: "Longer line",
+            savedAt: "2026-12-08T10:00:00Z",
+            figures: fig(1.5),
+            riders: [1000, 1250.4, 1500],
+            coverage: { people: 50_000, jobs: 10_000 },
+          },
+        ],
+        currency: "SYP",
+        rate: 10,
+        notes: ["Longer line: one note"],
+      };
+    }),
+    mapView: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return { svg: '<svg xmlns="http://www.w3.org/2000/svg"><circle r="3"/></svg>', notes: [], counts: {} };
+    }),
     schematicMap: vi.fn(async (_a: unknown, id: string, ask: { line: string | null; format: string }) => {
       known(id);
       return ask.format === "svg"
@@ -631,6 +677,90 @@ describe("Tables tab tools", () => {
     expect(names).not.toContain("get_appraisal");
     expect(names).not.toContain("export_network_gis");
     expect(names).not.toContain("export_timetables");
+    expect(names).not.toContain("compare_project_scenarios");
+    expect(names).not.toContain("write_report");
+  });
+});
+
+describe("agent extras: comparing scenarios and write-ups (ADR-0035, agent extras)", () => {
+  it("compare the current design with the saved scenarios in one table, with the change in percent", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("compare_project_scenarios", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json!.currency).toBe("SYP");
+    expect(r.json!.units.construction).toBe("SYP");
+    expect(r.json!.units.operating).toBe("SYP a year");
+    const [now, longer] = r.json!.designs;
+    expect(now.design).toBe("current design");
+    expect(now.change_pct).toBeUndefined();
+    expect(longer).toMatchObject({
+      design: "Longer line",
+      scenario_id: "s1",
+      figures: { railKm: 15, construction: 600_000_000 },
+    });
+    // Unchanged figures are left out of the change.
+    expect(longer.change_pct).toEqual(expect.objectContaining({ railKm: 50, fleet: 50 }));
+    expect(longer.change_pct.stops).toBeUndefined();
+    expect(longer.riders_per_weekday).toEqual({ low: 1000, medium: 1250, high: 1500 });
+    expect(longer.within_walking_reach).toEqual({ people: 50_000, jobs: 10_000 });
+    expect(longer.change_pct).toEqual(
+      expect.objectContaining({ riders_medium: 25, people_within_reach: 25 }),
+    );
+    expect(longer.change_pct.jobs_within_reach).toBeUndefined();
+    expect(r.json!.notes).toEqual(["Longer line: one note"]);
+  });
+
+  it("write a report as one HTML file with escaped text, tables and maps inside", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("write_report", {
+      project_id: PROJECT,
+      title: "Tram <b>options</b>",
+      summary: "The longer line carries more & costs more.",
+      sections: [
+        {
+          heading: "Where",
+          paragraphs: ["<script>alert(1)</script>"],
+          map: { center: [36.3, 33.5], caption: "Centre" },
+        },
+        {
+          heading: "Figures",
+          table: {
+            caption: "Designs",
+            columns: ["Design", "Route km"],
+            rows: [
+              ["Current", 10],
+              ["Longer", 15000],
+            ],
+          },
+        },
+      ],
+    });
+    expect(r.isError).toBe(false);
+    expect(r.json).toMatchObject({ file_name: "Tram boptionsb.html", media_type: "text/html" });
+    const html = r.content[1].resource.text as string;
+    expect(html.startsWith("<!DOCTYPE html>")).toBe(true);
+    expect(html).toContain("<title>Tram &lt;b&gt;options&lt;/b&gt;</title>");
+    expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(html).not.toContain("<script");
+    expect(html).toContain("more &amp; costs more");
+    expect(html).toContain('<td class="n">15,000</td>');
+    expect(html).toContain('src="data:image/svg+xml;base64,');
+    expect(html).toContain("<figcaption>Centre</figcaption>");
+    expect(html).toContain("OpenStreetMap contributors");
+    expect(html).toContain("Metro");
+    const many = await call("write_report", {
+      project_id: PROJECT,
+      title: "Maps",
+      sections: Array.from({ length: 9 }, (_, i) => ({ heading: `M${i}`, map: { center: [36.3, 33.5] } })),
+    });
+    expect(many.isError).toBe(true);
+    expect(many.text).toContain("at most 8 maps");
+    const noPlace = await call("write_report", {
+      project_id: PROJECT,
+      title: "Maps",
+      sections: [{ heading: "M", map: {} }],
+    });
+    expect(noPlace.text).toContain("needs center");
   });
 });
 

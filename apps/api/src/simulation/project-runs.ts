@@ -326,8 +326,26 @@ export interface CostTablesBuilt {
   notes: string[];
 }
 
+/** What the scenario comparison works out (apps/web/src/server/projectRuns.ts `ScenarioComparisonBuilt`). */
+export interface ScenarioComparisonBuilt {
+  designs: {
+    id: string | null;
+    name: string | null;
+    savedAt: string | null;
+    figures: Record<string, number>;
+    riders: [number, number, number] | null;
+    coverage: { people: number; jobs: number } | null;
+  }[];
+  currency: string;
+  rate: number;
+  notes: string[];
+}
+
 /** Drawing kinds the benefit tables read (with the cost tables' own). */
 const BENEFIT_DOCS = [...COST_DOCS, "rail-timetable", "benefits", "demand"] as const;
+
+/** Drawing kinds the scenario comparison reads: the benefit tables' own and the saved scenarios. */
+const SCENARIO_DOCS = [...BENEFIT_DOCS, "scenarios"] as const;
 
 /** What the benefit tables work out (apps/web/src/server/projectRuns.ts `BenefitTablesBuilt`). */
 export interface BenefitTablesBuilt {
@@ -682,6 +700,33 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the cost estimate could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out from the project's
+   * saved data, with each design's weekday riders and walking coverage from the benefit tables: the current
+   * design and each saved scenario, each railway built with its terrain heights, with the medium costs in the
+   * project's currency (ADR-0035, agent extras). Takes minutes: the benefit tables run once per design.
+   * Inputs: the caller (must be able to read the project) and the project.
+   * Throws: the projects service's refusal; 400 when the comparison failed; 503 when the bundle is missing.
+   */
+  async scenarioComparison(actor: ProjectActor, projectId: string): Promise<ScenarioComparisonBuilt> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(SCENARIO_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    const areaCountry = await this.areaCountry(projectId);
+    try {
+      return await buildInThread<ScenarioComparisonBuilt>(
+        "scenarioComparison",
+        [docs, plugins, areaCountry],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the scenario comparison could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }

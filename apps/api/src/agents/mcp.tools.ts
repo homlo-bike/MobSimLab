@@ -1079,7 +1079,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       },
       d.simulation,
     );
-  // ---- The agent extras: waiting for runs (extras.tools.ts) ----------------------------------------
+  // ---- The agent extras: waiting for runs, comparing scenarios, write-ups (extras.tools.ts) ----------------------------------------
   registerExtraTools(
     {
       server,
@@ -1090,7 +1090,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       requestId: d.requestId ?? null,
       run,
     },
-    { ...(d.simulation ? { runs: d.simulation.runs } : {}) },
+    {
+      ...(d.simulation ? { runs: d.simulation.runs } : {}),
+      ...(d.project?.projectRuns ? { projectRuns: d.project.projectRuns, projects: d.project.projects } : {}),
+    },
   );
   // ---- A project's saved data (project.tools.ts) -------------------------------------------------
   if (d.project)
