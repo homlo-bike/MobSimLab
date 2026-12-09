@@ -1,4 +1,6 @@
 import { useI18n } from "../i18n/i18n";
+import type { MessageKey } from "../i18n/messages";
+import { checkRule } from "../workspace/checkRules";
 import { type CheckGroup, type CheckSeverity, useCheckGroups, useReopenCheck } from "./checks";
 
 const DOT: Record<CheckSeverity, string> = {
@@ -49,6 +51,14 @@ export function CheckList({ onPick, menu = false }: { onPick?: () => void; menu?
                     <span className="min-w-0 flex-1 text-sm font-normal break-words">
                       {i.text}
                       {i.detail && <span className="block text-xs text-slate-500">{i.detail}</span>}
+                      {i.rule && checkRule(i.rule) && (
+                        <span className="block text-xs text-slate-500">
+                          {t("checks.ruleDetail", {
+                            rule: t(`checkRule.${i.rule}` as MessageKey),
+                            cite: checkRule(i.rule)!.cite,
+                          })}
+                        </span>
+                      )}
                     </span>
                   </>
                 );
