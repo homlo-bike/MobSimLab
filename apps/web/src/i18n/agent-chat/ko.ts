@@ -40,4 +40,14 @@ export const agentChatKo = {
     "이 프로젝트의 채팅은 모든 구성원에게 열려 있습니다. 여기서 추가한 사람도 이전 메시지를 읽습니다.",
   "agentChat.newAgentNote":
     "선택한 각 프로젝트에서 에이전트는 에이전트 채팅의 전체 탭을 이전 메시지까지 읽고, Owner가 연 곳에서는 모두의 메시지도 읽습니다. 다른 에이전트의 비공개 탭은 절대 읽지 않습니다.",
+  "agentChat.loadOlder": "이전 메시지 불러오기",
+  "agentChat.deleted": "삭제된 메시지",
+  "agentChat.editLabel": "메시지 편집",
+  "agentChat.saveEdit": "저장",
+  "agentChat.cancelEdit": "취소",
+  "agentChat.edited": "(편집됨)",
+  "agentChat.edit": "편집",
+  "agentChat.deleteConfirm": "이 메시지를 삭제할까요? 내용이 모두에게서 사라집니다.",
+  "agentChat.delete": "삭제",
+  "agentChat.mentionCount": "나를 언급 {count}개",
 } satisfies AgentChatMessages;

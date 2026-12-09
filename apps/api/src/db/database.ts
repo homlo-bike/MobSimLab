@@ -168,6 +168,10 @@ export interface DB {
     channel_id: string | null;
     mention_users: ColumnType<string[], string[] | undefined, string[]>;
     mention_agents: ColumnType<string[], string[] | undefined, string[]>;
+    edited_at: Date | null;
+    deleted_at: Date | null;
+    deleted_by: string | null;
+    changed_at: Date | null;
     author: "person" | "agent";
     agent_name: string | null;
     body: string;

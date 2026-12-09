@@ -41,4 +41,14 @@ export const agentChatUk = {
     "Чат проєкту відкритий усім учасникам: додані тут люди теж прочитають попередні повідомлення.",
   "agentChat.newAgentNote":
     "У кожному позначеному проєкті агент читає вкладку «Усі» чату агентів, зокрема попередні повідомлення, а там, де Owner її відкрили, — повідомлення всіх. Особисті вкладки інших агентів він ніколи не читає.",
+  "agentChat.loadOlder": "Завантажити давніші",
+  "agentChat.deleted": "Повідомлення видалено",
+  "agentChat.editLabel": "Змінити повідомлення",
+  "agentChat.saveEdit": "Зберегти",
+  "agentChat.cancelEdit": "Скасувати",
+  "agentChat.edited": "(змінено)",
+  "agentChat.edit": "Змінити",
+  "agentChat.deleteConfirm": "Видалити це повідомлення? Його текст зникне в усіх.",
+  "agentChat.delete": "Видалити",
+  "agentChat.mentionCount": "Згадок про вас: {count}",
 } satisfies AgentChatMessages;

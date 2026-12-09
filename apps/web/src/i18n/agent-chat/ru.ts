@@ -40,4 +40,14 @@ export const agentChatRu = {
     "Чат проекта открыт всем участникам: добавленные здесь люди тоже прочтут прежние сообщения.",
   "agentChat.newAgentNote":
     "В каждом отмеченном проекте агент читает вкладку «Все» чата агентов, включая прежние сообщения, а там, где Owner её открыли, — сообщения всех. Личные вкладки других агентов он никогда не читает.",
+  "agentChat.loadOlder": "Загрузить более ранние",
+  "agentChat.deleted": "Сообщение удалено",
+  "agentChat.editLabel": "Изменить сообщение",
+  "agentChat.saveEdit": "Сохранить",
+  "agentChat.cancelEdit": "Отмена",
+  "agentChat.edited": "(изменено)",
+  "agentChat.edit": "Изменить",
+  "agentChat.deleteConfirm": "Удалить это сообщение? Его текст исчезнет у всех.",
+  "agentChat.delete": "Удалить",
+  "agentChat.mentionCount": "Упоминаний вас: {count}",
 } satisfies AgentChatMessages;

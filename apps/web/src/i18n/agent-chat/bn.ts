@@ -40,4 +40,14 @@ export const agentChatBn = {
     "এই প্রকল্পের চ্যাট সব সদস্যের জন্য খোলা: এখানে যোগ করা মানুষ আগের বার্তাও পড়বে।",
   "agentChat.newAgentNote":
     "প্রতিটি বেছে নেওয়া প্রকল্পে এজেন্ট এজেন্ট চ্যাটের সব ট্যাব আগের বার্তাসহ পড়ে, আর যেখানে Owner খুলেছেন, সবার বার্তা। অন্য এজেন্টের ব্যক্তিগত ট্যাব সে কখনো পড়ে না।",
+  "agentChat.loadOlder": "পুরোনো বার্তা লোড করুন",
+  "agentChat.deleted": "বার্তা মুছে ফেলা হয়েছে",
+  "agentChat.editLabel": "বার্তা সম্পাদনা করুন",
+  "agentChat.saveEdit": "সংরক্ষণ",
+  "agentChat.cancelEdit": "বাতিল",
+  "agentChat.edited": "(সম্পাদিত)",
+  "agentChat.edit": "সম্পাদনা",
+  "agentChat.deleteConfirm": "এই বার্তা মুছবেন? এর লেখা সবার জন্য সরে যাবে।",
+  "agentChat.delete": "মুছুন",
+  "agentChat.mentionCount": "{count}টিতে আপনার উল্লেখ",
 } satisfies AgentChatMessages;

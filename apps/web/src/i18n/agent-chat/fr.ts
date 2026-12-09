@@ -42,4 +42,14 @@ export const agentChatFr = {
     "La discussion de ce projet est ouverte à tous les membres : les personnes ajoutées ici lisent aussi les messages précédents.",
   "agentChat.newAgentNote":
     "Dans chaque projet coché, l’agent lit l’onglet Tous de la discussion des agents, messages précédents compris, et, là où les Owners l’ont ouvert, les messages de tous. Il ne lit jamais l’onglet privé d’un autre agent.",
+  "agentChat.loadOlder": "Charger les messages plus anciens",
+  "agentChat.deleted": "Message supprimé",
+  "agentChat.editLabel": "Modifier le message",
+  "agentChat.saveEdit": "Enregistrer",
+  "agentChat.cancelEdit": "Annuler",
+  "agentChat.edited": "(modifié)",
+  "agentChat.edit": "Modifier",
+  "agentChat.deleteConfirm": "Supprimer ce message ? Son texte est retiré pour tous.",
+  "agentChat.delete": "Supprimer",
+  "agentChat.mentionCount": "{count} vous mentionnent",
 } satisfies AgentChatMessages;

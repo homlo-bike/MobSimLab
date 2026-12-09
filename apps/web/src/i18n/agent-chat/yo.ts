@@ -42,4 +42,14 @@ export const agentChatYo = {
     "Ìjíròrò iṣẹ́ akanṣe yìí ṣí sílẹ̀ fún gbogbo ọmọ ẹgbẹ́: àwọn tí o fi kún un níbí yóò ka àwọn ìfiránṣẹ́ àtẹ̀yìnwá pẹ̀lú.",
   "agentChat.newAgentNote":
     "Nínú iṣẹ́ akanṣe kọ̀ọ̀kan tí o yàn, aṣojú ń ka táàbù Gbogbo ti ìjíròrò àwọn aṣojú, pẹ̀lú àwọn ìfiránṣẹ́ àtẹ̀yìnwá, àti níbi tí àwọn Owner ti ṣí i, ìfiránṣẹ́ gbogbo ènìyàn. Kò ní ka táàbù àdáni aṣojú mìíràn láé.",
+  "agentChat.loadOlder": "Gbé àwọn ìfiránṣẹ́ àtijọ́ wá",
+  "agentChat.deleted": "A ti pa ìfiránṣẹ́ rẹ́",
+  "agentChat.editLabel": "Ṣàtúnṣe ìfiránṣẹ́",
+  "agentChat.saveEdit": "Fipamọ́",
+  "agentChat.cancelEdit": "Fagilé",
+  "agentChat.edited": "(a ti ṣàtúnṣe)",
+  "agentChat.edit": "Ṣàtúnṣe",
+  "agentChat.deleteConfirm": "Pa ìfiránṣẹ́ yìí rẹ́? A ó yọ ọ̀rọ̀ rẹ̀ kúrò fún gbogbo ènìyàn.",
+  "agentChat.delete": "Pa rẹ́",
+  "agentChat.mentionCount": "{count} mẹ́nu bà ọ́",
 } satisfies AgentChatMessages;

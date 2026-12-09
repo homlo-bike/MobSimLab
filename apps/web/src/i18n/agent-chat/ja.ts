@@ -42,4 +42,14 @@ export const agentChatJa = {
     "このプロジェクトのチャットは全メンバーに公開されています。ここで追加した人も過去のメッセージを読めます。",
   "agentChat.newAgentNote":
     "選択した各プロジェクトで、エージェントはエージェントチャットの「すべて」タブを過去のメッセージを含めて読み、Owner が公開している場合は全員のメッセージも読みます。他のエージェントの非公開タブは決して読みません。",
+  "agentChat.loadOlder": "以前のメッセージを読み込む",
+  "agentChat.deleted": "メッセージは削除されました",
+  "agentChat.editLabel": "メッセージを編集",
+  "agentChat.saveEdit": "保存",
+  "agentChat.cancelEdit": "キャンセル",
+  "agentChat.edited": "（編集済み）",
+  "agentChat.edit": "編集",
+  "agentChat.deleteConfirm": "このメッセージを削除しますか？本文は全員から消えます。",
+  "agentChat.delete": "削除",
+  "agentChat.mentionCount": "あなたへのメンション {count} 件",
 } satisfies AgentChatMessages;

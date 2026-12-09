@@ -1,4 +1,13 @@
-import { BadRequestException, ForbiddenException, Inject, Injectable } from "@nestjs/common";
+import {
+  BadRequestException,
+  ForbiddenException,
+  HttpException,
+  Inject,
+  Injectable,
+  NotFoundException,
+  Optional,
+} from "@nestjs/common";
+import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 
@@ -8,6 +17,13 @@ export const MAX_CHAT_CHARS = 4000;
 const PAGE = 200;
 /** Refusal when the person writes privately to a session that is not one of their agents in the project. */
 export const NOT_YOUR_AGENT = "that agent session does not work for you in this project";
+/** Messages one person, or one agent session, may write a minute (edits included). */
+export const CHAT_PER_MINUTE = 20;
+/** Refusal past CHAT_PER_MINUTE. */
+export const TOO_FAST = `at most ${CHAT_PER_MINUTE} chat messages a minute; wait a moment and write again`;
+/** Refusal to edit or delete a message the reader may not change. */
+export const NOT_YOURS =
+  "you can only change your own messages (an Owner can delete any in a project-wide chat)";
 /** Refusal for someone who is not a member of the project. */
 export const MEMBERS_ONLY = "the agents chat is for the project's members";
 /** Most people and agent sessions one message can @-mention. */
@@ -43,12 +59,39 @@ export interface ChatMessage {
   mine: boolean;
   /** Null: the shared chat; else the agent session of the reader's private chat with it. */
   channel: string | null;
+  /** The text; empty once deleted. */
   body: string;
   /** Who it is directed at. */
   mentions: Mentions;
   /** It @-mentions the reader (the person, or the reading agent session). */
   toReader: boolean;
   at: string;
+  /** When its writer last edited it, or null. */
+  editedAt: string | null;
+  /** It was deleted (by its writer or a project Owner); only that it was is shown. */
+  deleted: boolean;
+  /** The reader wrote it (the person themselves, or this agent session) and may edit it. */
+  canEdit: boolean;
+  /** The reader may delete it: their own, or as an Owner any message of a project-wide chat. */
+  canDelete: boolean;
+}
+
+/** One page of the chat: the messages, whether older ones remain, and the server's time for `since`. */
+export interface ChatPage {
+  messages: ChatMessage[];
+  /** Messages older than the first one given remain (load them with `before`). */
+  hasOlder: boolean;
+  /** Messages already given that were edited or deleted since `since`. */
+  changes: ChatMessage[];
+  /** The server's time: the next read's `since`. */
+  now: string;
+}
+
+/** Which part of the chat to read: the newest page, after an id, before an id; and changes since a time. */
+export interface ChatRange {
+  after?: string | null;
+  before?: string | null;
+  since?: string | null;
 }
 
 /** One of the person's agent sessions in a project: it has a private chat with them there. */
@@ -85,6 +128,7 @@ export class AgentChatService {
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
+    @Optional() private readonly live?: LiveHub,
   ) {}
 
   /** Purpose: refuse non-members and give the project's shared setting and the reader's role. */
@@ -121,25 +165,15 @@ export class AgentChatService {
     };
   }
 
-  /**
-   * Purpose: the chat the reader sees in a project, oldest first: the latest 200, or those after a message id. The
-   * shared tab (the reader's own, or everyone's when the project opened it) and the reader's private chats; an
-   * agent session sees only its own private chat. Throws: the project service's refusal, or a non-member's.
-   */
-  async list(
-    actor: ProjectActor,
-    projectId: string,
-    after: string | null,
-    reader: ChatReader,
-  ): Promise<ChatMessage[]> {
-    const { shared } = await this.gate(actor, projectId, reader);
-    const me = actor.userId;
-    let q = this.db
+  /** Purpose: the messages the reader sees in a project, with their writer's name, as a query to narrow. */
+  private visible(projectId: string, shared: boolean, me: string, reader: ChatReader) {
+    return this.db
       .selectFrom("agent.chat_message as m")
       .leftJoin("iam.user as u", "u.id", "m.user_id")
       .select([
         "m.id",
         "m.user_id",
+        "m.connection_id",
         "m.author",
         "m.agent_name",
         "m.channel_id",
@@ -147,6 +181,8 @@ export class AgentChatService {
         "m.mention_users",
         "m.mention_agents",
         "m.created_at",
+        "m.edited_at",
+        "m.deleted_at",
       ])
       .select("u.display_name")
       .where("m.project_id", "=", projectId)
@@ -161,23 +197,207 @@ export class AgentChatService {
           ]),
         ]),
       );
-    if (after && /^\d{1,18}$/.test(after)) q = q.where("m.id", ">", after);
-    const rows = await q.orderBy("m.id", "desc").limit(PAGE).execute();
-    return rows.reverse().map((r) => ({
+  }
+
+  /** Purpose: a stored message as the reader sees it, with what the reader may do to it. */
+  private shape(
+    r: {
+      id: string;
+      user_id: string;
+      connection_id: string | null;
+      author: "person" | "agent";
+      agent_name: string | null;
+      channel_id: string | null;
+      body: string;
+      mention_users: string[];
+      mention_agents: string[];
+      created_at: Date;
+      edited_at: Date | null;
+      deleted_at: Date | null;
+      display_name: string | null;
+    },
+    me: string,
+    reader: ChatReader,
+    moderator: boolean,
+  ): ChatMessage {
+    const own =
+      reader.agentConnectionId !== undefined
+        ? r.connection_id === reader.agentConnectionId
+        : r.user_id === me && r.author === "person";
+    const deleted = r.deleted_at !== null;
+    return {
       id: String(r.id),
       author: r.author,
       agentName: r.agent_name,
       personName: r.display_name ?? "",
       mine: r.user_id === me,
       channel: r.channel_id,
-      body: r.body,
+      body: deleted ? "" : r.body,
       mentions: { people: r.mention_users, agents: r.mention_agents },
       toReader:
         reader.agentConnectionId !== undefined
           ? r.mention_agents.includes(reader.agentConnectionId)
           : r.mention_users.includes(me),
       at: r.created_at.toISOString(),
-    }));
+      editedAt: r.edited_at ? r.edited_at.toISOString() : null,
+      deleted,
+      canEdit: own && !deleted,
+      canDelete: !deleted && (own || (moderator && r.channel_id === null)),
+    };
+  }
+
+  /**
+   * Purpose: the chat the reader sees in a project, oldest first: the newest 200, the 200 after a message id, or
+   * the 200 before one (to load older messages); with `since`, also the given messages edited or deleted since.
+   * The shared tab (the reader's own, or everyone's when the project opened it) and the reader's private chats; an
+   * agent session sees only its own private chat. Throws: the project service's refusal, or a non-member's.
+   */
+  async page(
+    actor: ProjectActor,
+    projectId: string,
+    range: ChatRange,
+    reader: ChatReader,
+  ): Promise<ChatPage> {
+    const { shared, role } = await this.gate(actor, projectId, reader);
+    const me = actor.userId;
+    const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
+    const id = (v?: string | null) => (v && /^\d{1,18}$/.test(v) ? v : null);
+    const now = new Date();
+    let q = this.visible(projectId, shared, me, reader);
+    const after = id(range.after);
+    const before = id(range.before);
+    if (after) q = q.where("m.id", ">", after);
+    if (before) q = q.where("m.id", "<", before);
+    const rows = await (after ? q.orderBy("m.id", "asc") : q.orderBy("m.id", "desc"))
+      .limit(PAGE + 1)
+      .execute();
+    const more = rows.length > PAGE;
+    const kept = rows.slice(0, PAGE);
+    if (!after) kept.reverse();
+    let changes: ChatMessage[] = [];
+    const since = range.since ? new Date(range.since) : null;
+    if (since && !Number.isNaN(since.getTime()) && after) {
+      const changed = await this.visible(projectId, shared, me, reader)
+        .where("m.changed_at", ">", since)
+        .where("m.id", "<=", after)
+        .orderBy("m.id")
+        .limit(PAGE)
+        .execute();
+      changes = changed.map((r) => this.shape(r, me, reader, moderator));
+    }
+    return {
+      messages: kept.map((r) => this.shape(r, me, reader, moderator)),
+      // After an id the page grows toward the newest; otherwise more rows mean older ones remain.
+      hasOlder: after ? false : more,
+      changes,
+      now: now.toISOString(),
+    };
+  }
+
+  /** Purpose: the reader's chat, oldest first: the newest 200 or the 200 after a message id (agent tools). */
+  async list(
+    actor: ProjectActor,
+    projectId: string,
+    after: string | null,
+    reader: ChatReader,
+  ): Promise<ChatMessage[]> {
+    return (await this.page(actor, projectId, { after }, reader)).messages;
+  }
+
+  /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */
+  private async rateLimit(projectId: string, userId: string, agentId: string | undefined): Promise<void> {
+    const since = new Date(Date.now() - 60_000);
+    const r = await this.db
+      .selectFrom("agent.chat_message")
+      .select((eb) => eb.fn.countAll<string>().as("n"))
+      .where("user_id", "=", userId)
+      .where("project_id", "=", projectId)
+      .where((eb) =>
+        agentId !== undefined
+          ? eb("connection_id", "=", agentId)
+          : eb.and([eb("connection_id", "is", null), eb("author", "=", "person")]),
+      )
+      .where((eb) => eb.or([eb("created_at", ">", since), eb("edited_at", ">", since)]))
+      .executeTakeFirst();
+    if (Number(r?.n ?? 0) >= CHAT_PER_MINUTE) throw new HttpException(TOO_FAST, 429);
+  }
+
+  /** Purpose: ping the windows that see a message: everyone in a project-wide chat, else the person's own. */
+  private ping(projectId: string, userId: string, channel: string | null, shared: boolean): void {
+    this.live?.chat(projectId, channel === null && shared ? null : userId);
+  }
+
+  /**
+   * Purpose: edit one of the reader's own messages (a person's own, or this agent session's).
+   * Output: the message. Side effects: the new text, `edited_at`; the readers' windows are pinged.
+   * Throws: 404 for a message the reader does not see; 403 for one they may not edit; 429 when writing too fast.
+   */
+  async edit(
+    actor: ProjectActor,
+    projectId: string,
+    messageId: string,
+    body: string,
+    reader: ChatReader,
+  ): Promise<ChatMessage> {
+    const { shared } = await this.gate(actor, projectId, reader);
+    const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
+    if (!this.shape(msg, actor.userId, reader, false).canEdit) throw new ForbiddenException(NOT_YOURS);
+    await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
+    const at = new Date();
+    await this.db
+      .updateTable("agent.chat_message")
+      .set({ body: body.trim().slice(0, MAX_CHAT_CHARS), edited_at: at, changed_at: at })
+      .where("id", "=", messageId)
+      .execute();
+    this.ping(projectId, actor.userId, msg.channel_id, shared);
+    return this.shape(
+      await this.one(projectId, shared, actor.userId, reader, messageId),
+      actor.userId,
+      reader,
+      false,
+    );
+  }
+
+  /**
+   * Purpose: delete a message: the reader's own, or, for an Owner, any message of a project-wide chat (moderation,
+   * audited as `project.chat_message_deleted`). The text is removed; readers see that a message was deleted.
+   * Throws: 404 for a message the reader does not see; 403 for one they may not delete.
+   */
+  async remove(actor: ProjectActor, projectId: string, messageId: string, reader: ChatReader): Promise<void> {
+    const { shared, role } = await this.gate(actor, projectId, reader);
+    const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
+    const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
+    const seen = this.shape(msg, actor.userId, reader, moderator);
+    if (!seen.canDelete) throw new ForbiddenException(NOT_YOURS);
+    const at = new Date();
+    await this.db.transaction().execute(async (tx) => {
+      await tx
+        .updateTable("agent.chat_message")
+        .set({ body: "", deleted_at: at, deleted_by: actor.userId, changed_at: at })
+        .where("id", "=", messageId)
+        .execute();
+      // An Owner deleting someone else's message leaves a trace; the text is not kept.
+      if (msg.user_id !== actor.userId)
+        await this.projects.logProject(
+          actor,
+          projectId,
+          "project.chat_message_deleted",
+          { message: String(msg.id), writer: msg.user_id, agent: msg.agent_name },
+          null,
+          tx,
+        );
+    });
+    this.ping(projectId, actor.userId, msg.channel_id, shared);
+  }
+
+  /** Purpose: one message the reader sees, or 404. */
+  private async one(projectId: string, shared: boolean, me: string, reader: ChatReader, messageId: string) {
+    if (!/^\d{1,18}$/.test(messageId)) throw new NotFoundException("no such message");
+    const r = await this.visible(projectId, shared, me, reader)
+      .where("m.id", "=", messageId)
+      .executeTakeFirst();
+    if (!r) throw new NotFoundException("no such message");
+    return r;
   }
 
   /**
@@ -283,6 +503,7 @@ export class AgentChatService {
       )
         throw new BadRequestException(NOT_IN_CHAT);
     }
+    await this.rateLimit(projectId, actor.userId, agentId);
     const text = body.trim().slice(0, MAX_CHAT_CHARS);
     const r = await this.db
       .insertInto("agent.chat_message")
@@ -297,38 +518,21 @@ export class AgentChatService {
         agent_name: agentId !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
         body: text,
       })
-      .returning([
-        "id",
-        "author",
-        "agent_name",
-        "channel_id",
-        "body",
-        "mention_users",
-        "mention_agents",
-        "created_at",
-      ])
+      .returning("id")
       .executeTakeFirstOrThrow();
-    const u = await this.db
-      .selectFrom("iam.user")
-      .select("display_name")
-      .where("id", "=", actor.userId)
-      .executeTakeFirst();
-    return {
-      id: String(r.id),
-      author: r.author,
-      agentName: r.agent_name,
-      personName: u?.display_name ?? "",
-      mine: true,
-      channel: r.channel_id,
-      body: r.body,
-      mentions: { people: r.mention_users, agents: r.mention_agents },
-      toReader: false,
-      at: r.created_at.toISOString(),
-    };
+    this.ping(projectId, actor.userId, channel, shared);
+    return this.shape(
+      await this.one(projectId, shared, actor.userId, reader, String(r.id)),
+      actor.userId,
+      reader,
+      false,
+    );
   }
 
   /** Purpose: open or close the shared tab to every member and their agents. Owners only (audited). */
-  setShared(actor: ProjectActor, projectId: string, shared: boolean): Promise<void> {
-    return this.projects.setAgentChatShared(actor, projectId, shared);
+  async setShared(actor: ProjectActor, projectId: string, shared: boolean): Promise<void> {
+    await this.projects.setAgentChatShared(actor, projectId, shared);
+    // Who sees the All tab changed: every window reads its chat again.
+    this.live?.chat(projectId, null);
   }
 }

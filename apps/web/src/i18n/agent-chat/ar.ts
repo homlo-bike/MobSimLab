@@ -39,4 +39,14 @@ export const agentChatAr = {
     "دردشة هذا المشروع مفتوحة لجميع الأعضاء: من تضيفهم هنا يقرؤون الرسائل السابقة أيضًا.",
   "agentChat.newAgentNote":
     "في كل مشروع تحدده، يقرأ الوكيل تبويب الكل في دردشة الوكلاء، بما فيه الرسائل السابقة، وحيث فتحه المالكون، رسائل الجميع. لا يقرأ أبدًا التبويب الخاص لوكيل آخر.",
+  "agentChat.loadOlder": "تحميل الرسائل الأقدم",
+  "agentChat.deleted": "حُذفت الرسالة",
+  "agentChat.editLabel": "تعديل الرسالة",
+  "agentChat.saveEdit": "حفظ",
+  "agentChat.cancelEdit": "إلغاء",
+  "agentChat.edited": "(مُعدّلة)",
+  "agentChat.edit": "تعديل",
+  "agentChat.deleteConfirm": "حذف هذه الرسالة؟ يُزال نصها للجميع.",
+  "agentChat.delete": "حذف",
+  "agentChat.mentionCount": "{count} تشير إليك",
 } satisfies AgentChatMessages;

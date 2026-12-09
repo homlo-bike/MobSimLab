@@ -38,4 +38,14 @@ export const agentChatZh = {
   "agentChat.newMemberNote": "本项目的聊天对所有成员开放：在此添加的人也能阅读以前的消息。",
   "agentChat.newAgentNote":
     "在你勾选的每个项目中，智能体会阅读智能体聊天的“全部”标签页（包括以前的消息）；在 Owner 已开放的项目中，还会读到所有人的消息。它从不阅读其他智能体的私密标签页。",
+  "agentChat.loadOlder": "加载更早的消息",
+  "agentChat.deleted": "消息已删除",
+  "agentChat.editLabel": "编辑消息",
+  "agentChat.saveEdit": "保存",
+  "agentChat.cancelEdit": "取消",
+  "agentChat.edited": "（已编辑）",
+  "agentChat.edit": "编辑",
+  "agentChat.deleteConfirm": "删除这条消息？其内容将对所有人移除。",
+  "agentChat.delete": "删除",
+  "agentChat.mentionCount": "{count} 条提及你",
 } satisfies AgentChatMessages;

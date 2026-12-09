@@ -26,6 +26,10 @@ function setup() {
       mentions: { people: [], agents: o.toAgents ?? [] },
       toReader: false,
       at: new Date(0).toISOString(),
+      editedAt: null as string | null,
+      deleted: false,
+      canEdit: author === "agent",
+      canDelete: author === "agent",
     };
     messages.push(m);
     return m;
@@ -40,6 +44,17 @@ function setup() {
         )
         .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") })),
     ),
+    edit: vi.fn(async (_a: unknown, _p: string, id: string, body: string) => {
+      const m = messages.find((x) => x.id === id)!;
+      Object.assign(m, { body, editedAt: new Date(1).toISOString() });
+      return m;
+    }),
+    remove: vi.fn(async (_a: unknown, _p: string, id: string) => {
+      Object.assign(
+        messages.find((x) => x.id === id)!,
+        { body: "", deleted: true },
+      );
+    }),
     participants: vi.fn(async () => ({ people: [{ id: "u1", name: "Ali" }], agents: [] })),
     post: vi.fn(
       async (
@@ -81,7 +96,12 @@ type Read = {
 describe("the agents chat", () => {
   it("reads the chat after a message, and writes as the session", async () => {
     const { handlers, chat, add } = setup();
-    expect([...handlers.keys()].sort()).toEqual(["read_chat_messages", "send_chat_message"]);
+    expect([...handlers.keys()].sort()).toEqual([
+      "delete_chat_message",
+      "edit_chat_message",
+      "read_chat_messages",
+      "send_chat_message",
+    ]);
     add("person", "Please check the tram stops");
     const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0 })) as Read;
     expect(r.messages).toEqual([
@@ -167,5 +187,26 @@ describe("the agents chat", () => {
     const got2 = (await waiting2) as Read;
     expect(got2.messages.map((m) => m.text)).toEqual(["chatting", "@Claude a question"]);
     chatPoll.everyMs = 2000;
+  });
+
+  it("edits and deletes the session's own messages", async () => {
+    const { handlers, chat } = setup();
+    const sent = (await handlers.get("send_chat_message")!({ project_id: P, text: "Stop 4 is fine" })) as {
+      sent: { id: string };
+    };
+    const edited = (await handlers.get("edit_chat_message")!({
+      project_id: P,
+      message_id: sent.sent.id,
+      text: "Stop 4 is too close",
+    })) as { edited: { text: string; edited?: boolean } };
+    expect(edited.edited).toMatchObject({ text: "Stop 4 is too close", edited: true });
+    expect(chat.edit).toHaveBeenCalledWith(expect.anything(), P, sent.sent.id, "Stop 4 is too close", {
+      agentConnectionId: "c1",
+    });
+    await handlers.get("delete_chat_message")!({ project_id: P, message_id: sent.sent.id });
+    const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0 })) as {
+      messages: { text: string; deleted?: boolean }[];
+    };
+    expect(r.messages.at(-1)).toMatchObject({ text: "", deleted: true });
   });
 });

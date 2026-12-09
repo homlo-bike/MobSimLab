@@ -100,6 +100,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       get: (p: string) => request(server()).get(p).set("Cookie", b.cookie),
       post: (p: string, body: object = {}) => w(request(server()).post(p)).send(body),
       put: (p: string, body: object) => w(request(server()).put(p)).send(body),
+      patch: (p: string, body: object) => w(request(server()).patch(p)).send(body),
       del: (p: string) => w(request(server()).delete(p)),
     };
   };
@@ -309,6 +310,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "read_live_project",
         "read_chat_messages",
         "send_chat_message",
+        "edit_chat_message",
+        "delete_chat_message",
         "view_map",
         "read_depots",
         "set_depot",
@@ -672,6 +675,32 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     const beaSees = (await as("bea").get(url)).body.messages.map((m: { body: string }) => m.body);
     expect(beaSees).toContain("@Claude please look at stop 4");
     expect(beaSees).not.toContain("Just between us");
+    // Bea edits her own message, not Alice's; an Owner deletes Bea's message in the project-wide chat.
+    const beaMsg = mention.body.message.id as string;
+    const edited = await as("bea").patch(`${url}/${beaMsg}`, { text: "@Claude please look at stop 5" });
+    expect(edited.status).toBe(200);
+    expect(edited.body.message).toMatchObject({ body: "@Claude please look at stop 5", canEdit: true });
+    expect(edited.body.message.editedAt).not.toBeNull();
+    const aliceFirst = open.body.messages.find((m: { body: string }) => m.body === "Check the bus stops").id;
+    expect((await as("bea").patch(`${url}/${aliceFirst}`, { text: "changed" })).status).toBe(403);
+    expect((await as("bea").del(`${url}/${aliceFirst}`)).status).toBe(403);
+    expect((await as("alice").del(`${url}/${beaMsg}`)).status).toBe(200);
+    const gone = (await as("bea").get(url)).body.messages.find((m: { id: string }) => m.id === beaMsg);
+    expect(gone).toMatchObject({ deleted: true, body: "" });
+    // Changes since a time come with the newer messages, so open windows update edited and deleted ones.
+    const since = (await as("bea").get(url)).body;
+    expect((await as("bea").post(url, { text: "again" })).status).toBe(201);
+    expect((await as("alice").del(`${url}/${aliceFirst}`)).status).toBe(200);
+    const next = await as("bea").get(
+      `${url}?after=${since.messages.at(-1).id}&since=${encodeURIComponent(since.now)}`,
+    );
+    expect(next.body.messages.map((m: { body: string }) => m.body)).toEqual(["again"]);
+    expect(next.body.changes.map((m: { id: string }) => m.id)).toEqual([aliceFirst]);
+    // A writer is held to a number of messages a minute.
+    let status = 201;
+    for (let i = 0; i < 25 && status === 201; i++)
+      status = (await as("bea").post(url, { text: `n${i}` })).status;
+    expect(status).toBe(429);
     // The new member's message shows in Alice's view with Bea's name; closing the tab hides it again.
     expect((await as("alice").put(`${url}/shared`, { shared: false })).status).toBe(200);
     expect((await as("alice").get(url)).body.messages.map((m: { body: string }) => m.body)).not.toContain(

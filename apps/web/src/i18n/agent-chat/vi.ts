@@ -40,4 +40,14 @@ export const agentChatVi = {
     "Trò chuyện của dự án này mở cho mọi thành viên: người bạn thêm ở đây cũng đọc được tin nhắn trước.",
   "agentChat.newAgentNote":
     "Trong mỗi dự án bạn chọn, tác tử đọc thẻ Tất cả của trò chuyện tác tử, kể cả tin nhắn trước, và nơi Owner đã mở, tin nhắn của mọi người. Nó không bao giờ đọc thẻ riêng của tác tử khác.",
+  "agentChat.loadOlder": "Tải tin nhắn cũ hơn",
+  "agentChat.deleted": "Tin nhắn đã bị xóa",
+  "agentChat.editLabel": "Sửa tin nhắn",
+  "agentChat.saveEdit": "Lưu",
+  "agentChat.cancelEdit": "Hủy",
+  "agentChat.edited": "(đã sửa)",
+  "agentChat.edit": "Sửa",
+  "agentChat.deleteConfirm": "Xóa tin nhắn này? Nội dung sẽ bị gỡ với mọi người.",
+  "agentChat.delete": "Xóa",
+  "agentChat.mentionCount": "{count} nhắc đến bạn",
 } satisfies AgentChatMessages;

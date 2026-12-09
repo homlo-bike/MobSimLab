@@ -42,4 +42,14 @@ export const agentChatKk = {
     "Бұл жобаның чаты барлық мүшелерге ашық: мұнда қосқан адамдар бұрынғы хабарларды да оқиды.",
   "agentChat.newAgentNote":
     "Белгіленген әр жобада агент агенттер чатының «Барлығы» қойындысын бұрынғы хабарлармен оқиды, ал Owner ашқан жерде бәрінің хабарларын оқиды. Басқа агенттің жеке қойындысын ешқашан оқымайды.",
+  "agentChat.loadOlder": "Ескі хабарларды жүктеу",
+  "agentChat.deleted": "Хабар жойылды",
+  "agentChat.editLabel": "Хабарды өңдеу",
+  "agentChat.saveEdit": "Сақтау",
+  "agentChat.cancelEdit": "Болдырмау",
+  "agentChat.edited": "(өңделген)",
+  "agentChat.edit": "Өңдеу",
+  "agentChat.deleteConfirm": "Бұл хабарды жою керек пе? Мәтіні бәрінен жойылады.",
+  "agentChat.delete": "Жою",
+  "agentChat.mentionCount": "Сізді атаған: {count}",
 } satisfies AgentChatMessages;

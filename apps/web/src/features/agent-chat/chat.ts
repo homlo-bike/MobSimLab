@@ -19,6 +19,14 @@ export interface AgentChatMessage {
   /** It @-mentions the reader. */
   toReader: boolean;
   at: string;
+  /** When its writer last edited it. */
+  editedAt: string | null;
+  /** It was deleted; its text is gone. */
+  deleted: boolean;
+  /** The reader wrote it and may edit it. */
+  canEdit: boolean;
+  /** The reader may delete it (their own, or as an Owner any in a project-wide chat). */
+  canDelete: boolean;
 }
 
 /** Who takes part in the shared tab, for @-mentions. */
@@ -47,14 +55,27 @@ export interface ChatAgent {
   name: string;
 }
 
+/** One read of the chat: messages, whether older ones remain, the messages changed since, and the server time. */
+export interface ChatRead extends ChatInfo {
+  messages: AgentChatMessage[];
+  hasOlder: boolean;
+  changes: AgentChatMessage[];
+  now: string;
+}
+
 /** Purpose: the API of the person's chat with their agents in a project. Every write sends the CSRF token. */
 export function agentChatApi(projectId: string, csrf: string) {
   const base = `/api/projects/${encodeURIComponent(projectId)}/agent-chat`;
+  const query = (q: Record<string, string | null | undefined>) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(q)) if (v) p.set(k, v);
+    const t = p.toString();
+    return t ? `${base}?${t}` : base;
+  };
   return {
-    list: (after: string | null) =>
-      get<{ messages: AgentChatMessage[] } & ChatInfo>(
-        after ? `${base}?after=${encodeURIComponent(after)}` : base,
-      ),
+    /** The newest messages, those after an id (with changes since a time), or those before an id. */
+    list: (after: string | null, since?: string | null, before?: string | null) =>
+      get<ChatRead>(query({ after, since: after ? since : null, before })),
     /** `to`: null for the shared chat, an agent session's id for the private chat with it. */
     post: (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) =>
       send<{ message: AgentChatMessage }>("POST", base, csrf, {
@@ -62,26 +83,45 @@ export function agentChatApi(projectId: string, csrf: string) {
         to,
         ...(mentions ? { mentions } : {}),
       }),
+    edit: (id: string, text: string) =>
+      send<{ message: AgentChatMessage }>("PATCH", `${base}/${encodeURIComponent(id)}`, csrf, { text }),
+    remove: (id: string) => send<void>("DELETE", `${base}/${encodeURIComponent(id)}`, csrf),
     /** Open the shared tab to every member and their agents, or close it (Owners). */
     setShared: (shared: boolean) => send<{ shared: boolean }>("PUT", `${base}/shared`, csrf, { shared }),
   };
 }
 export type AgentChatApi = ReturnType<typeof agentChatApi>;
 
-/** How often the chat is asked for new messages while the Agents tab is open, and while it is not, ms. */
-export const CHAT_POLL_MS = { open: 4000, closed: 20_000 };
+/**
+ * How often the chat is read while the Agents tab is open and while it is not, ms. With the live connection up,
+ * a ping reads it at once and these only catch a missed ping.
+ */
+export const CHAT_POLL_MS = { open: 4000, closed: 20_000, live: 60_000 };
 
 /** What the console's Agents tab knows of the chat. */
 export interface AgentChat extends ChatInfo {
   messages: AgentChatMessage[];
   /** Messages of others since the person last looked at the tab. */
   unseen: number;
+  /** Of those, the ones that @-mention the person. */
+  unseenMentions: number;
+  /** Older messages remain to load. */
+  hasOlder: boolean;
+  loadOlder: () => Promise<void>;
   /** Write to the shared tab (`to` null, with its @-mentions) or privately to one agent session. */
   send: (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) => Promise<void>;
+  edit: (id: string, text: string) => Promise<void>;
+  remove: (id: string) => Promise<void>;
   /** Open the shared tab to everyone, or close it (Owners); the chat is read again. */
   setShared: (shared: boolean) => Promise<void>;
   /** The tab is open (asks more often) and what is in it is seen. */
   setOpen: (open: boolean) => void;
+}
+
+/** The live connection of the project: a counter that grows with each chat ping, and whether it is up. */
+export interface ChatLive {
+  ping: number;
+  connected: boolean;
 }
 
 const NO_INFO: ChatInfo = {
@@ -95,14 +135,30 @@ const NO_INFO: ChatInfo = {
 
 const seenKey = (projectId: string) => `msl.agentChat.seen.${projectId}`;
 
+/** Purpose: messages merged by id (a newer copy replaces an older one), oldest first, at most `max`. */
+function merge(
+  a: readonly AgentChatMessage[],
+  b: readonly AgentChatMessage[],
+  max = 2000,
+): AgentChatMessage[] {
+  const by = new Map(a.map((m) => [m.id, m]));
+  for (const m of b) by.set(m.id, m);
+  return [...by.values()].sort((x, y) => Number(x.id) - Number(y.id)).slice(-max);
+}
+
 /**
- * Purpose: follow the person's chat with their agents in a project for the console's Agents tab: the messages, a
- * count of agent messages not seen yet, and sending. Null when there is no chat (no API, or the person may not
- * use agents: the server says no and the tab is not shown).
+ * Purpose: follow the project's agents chat for the console's Agents tab: the messages (new ones at once when the
+ * live connection pings, edits and deletions too), older ones on request, counts of new messages and mentions,
+ * and writing, editing and deleting. Null when there is no chat (no API, or the server says no).
  */
-export function useAgentChat(api: AgentChatApi | null, projectId: string): AgentChat | null {
+export function useAgentChat(
+  api: AgentChatApi | null,
+  projectId: string,
+  live: ChatLive = { ping: 0, connected: false },
+): AgentChat | null {
   const [messages, setMessages] = useState<AgentChatMessage[]>([]);
   const [info, setInfo] = useState<ChatInfo>(NO_INFO);
+  const [hasOlder, setHasOlder] = useState(false);
   const [available, setAvailable] = useState(false);
   const [open, setOpenState] = useState(false);
   const [seen, setSeen] = useState<string>(() => {
@@ -113,10 +169,12 @@ export function useAgentChat(api: AgentChatApi | null, projectId: string): Agent
     }
   });
   const last = useRef<string | null>(null);
+  const since = useRef<string | null>(null);
+  const first = useRef<string | null>(null);
   const fetchNew = useCallback(async () => {
     if (!api) return;
     try {
-      const r = await api.list(last.current);
+      const r = await api.list(last.current, since.current);
       setAvailable(true);
       setInfo({
         agents: r.agents ?? [],
@@ -126,25 +184,36 @@ export function useAgentChat(api: AgentChatApi | null, projectId: string): Agent
         canWriteShared: r.canWriteShared !== false,
         canUseAgents: r.canUseAgents !== false,
       });
-      if (r.messages.length) {
-        last.current = r.messages.at(-1)!.id;
-        setMessages((m) => [...m, ...r.messages.filter((x) => !m.some((y) => y.id === x.id))].slice(-500));
+      since.current = r.now ?? null;
+      if (last.current === null) {
+        setHasOlder(!!r.hasOlder);
+        first.current = r.messages[0]?.id ?? null;
       }
+      if (r.messages.length) last.current = r.messages.at(-1)!.id;
+      if (r.messages.length || r.changes?.length)
+        setMessages((m) => merge(merge(m, r.changes ?? []), r.messages));
     } catch {
       // No chat for this person (403), or the server is away for a moment: try again later.
     }
   }, [api]);
-  useEffect(() => {
+  const restart = useCallback(() => {
     last.current = null;
+    since.current = null;
+    first.current = null;
     setMessages([]);
+    setHasOlder(false);
+  }, []);
+  useEffect(() => {
+    restart();
     setAvailable(false);
-  }, [api]);
+  }, [api, restart]);
   useEffect(() => {
     if (!api) return;
     void fetchNew();
-    const timer = window.setInterval(() => void fetchNew(), open ? CHAT_POLL_MS.open : CHAT_POLL_MS.closed);
+    const every = live.connected ? CHAT_POLL_MS.live : open ? CHAT_POLL_MS.open : CHAT_POLL_MS.closed;
+    const timer = window.setInterval(() => void fetchNew(), every);
     return () => window.clearInterval(timer);
-  }, [api, open, fetchNew]);
+  }, [api, open, fetchNew, live.connected, live.ping]);
   const newest = messages.at(-1)?.id ?? "0";
   useEffect(() => {
     if (!open || newest === "0" || Number(newest) <= Number(seen)) return;
@@ -155,11 +224,38 @@ export function useAgentChat(api: AgentChatApi | null, projectId: string): Agent
       // Storage blocked: the count starts again next time.
     }
   }, [open, newest, seen, projectId]);
+  const loadOlder = useCallback(async () => {
+    if (!api || !first.current) return;
+    const r = await api.list(null, null, first.current);
+    setHasOlder(!!r.hasOlder);
+    if (r.messages.length) {
+      first.current = r.messages[0]!.id;
+      setMessages((m) => merge(r.messages, m, 10_000));
+    }
+  }, [api]);
   const sendText = useCallback(
     async (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) => {
       if (!api) return;
       const r = await api.post(text, to, mentions);
-      setMessages((m) => (m.some((x) => x.id === r.message.id) ? m : [...m, r.message]));
+      setMessages((m) => merge(m, [r.message]));
+    },
+    [api],
+  );
+  const edit = useCallback(
+    async (id: string, text: string) => {
+      if (!api) return;
+      const r = await api.edit(id, text);
+      setMessages((m) => merge(m, [r.message]));
+    },
+    [api],
+  );
+  const remove = useCallback(
+    async (id: string) => {
+      if (!api) return;
+      await api.remove(id);
+      setMessages((m) =>
+        m.map((x) => (x.id === id ? { ...x, body: "", deleted: true, canEdit: false, canDelete: false } : x)),
+      );
     },
     [api],
   );
@@ -168,18 +264,25 @@ export function useAgentChat(api: AgentChatApi | null, projectId: string): Agent
       if (!api) return;
       await api.setShared(shared);
       // Who is in the shared tab changed: read it from the start.
-      last.current = null;
-      setMessages([]);
+      restart();
       await fetchNew();
     },
-    [api, fetchNew],
+    [api, fetchNew, restart],
   );
   if (!api || !available) return null;
+  const fresh = messages.filter(
+    (m) => !m.deleted && !(m.author === "person" && m.mine) && Number(m.id) > Number(seen),
+  );
   return {
     ...info,
     messages,
-    unseen: messages.filter((m) => !(m.author === "person" && m.mine) && Number(m.id) > Number(seen)).length,
+    unseen: fresh.length,
+    unseenMentions: fresh.filter((m) => m.toReader).length,
+    hasOlder,
+    loadOlder,
     send: sendText,
+    edit,
+    remove,
     setShared,
     setOpen: setOpenState,
   };

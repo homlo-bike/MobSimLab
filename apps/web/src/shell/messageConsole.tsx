@@ -700,12 +700,12 @@ export function MessageConsole({
               aria-controls={`${ids}-agents-panel`}
               aria-label={
                 agentChat.unseen > 0
-                  ? t(agentChat.shared ? "agentChat.newCountShared" : "agentChat.newCount", {
+                  ? `${t(agentChat.shared ? "agentChat.newCountShared" : "agentChat.newCount", {
                       count: agentChat.unseen,
-                    })
+                    })}${agentChat.unseenMentions > 0 ? `, ${t("agentChat.mentionCount", { count: agentChat.unseenMentions })}` : ""}`
                   : t(agentChat.shared ? "agentChat.tabShared" : "agentChat.tab")
               }
-              className={tabClass(tab === "agents")}
+              className={`${tabClass(tab === "agents")} ${agentChat.unseenMentions > 0 ? "text-amber-800" : agentChat.unseen > 0 ? "text-violet-800" : ""}`}
               onClick={() => choose("agents")}
               data-testid="console-agents-tab"
             >
@@ -715,6 +715,14 @@ export function MessageConsole({
               >
                 {agentChat.unseen > 99 ? "99+" : agentChat.unseen}
               </span>
+              {agentChat.unseenMentions > 0 && (
+                <span
+                  className="rounded-full bg-amber-500 px-2 text-xs font-normal text-white tabular-nums"
+                  data-testid="console-agents-mentions"
+                >
+                  @{agentChat.unseenMentions > 99 ? "99+" : agentChat.unseenMentions}
+                </span>
+              )}
             </button>
           )}
         </div>

@@ -1,4 +1,16 @@
-import { Body, Controller, ForbiddenException, Get, Param, Post, Put, Query, Req } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Delete,
+  ForbiddenException,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  Req,
+} from "@nestjs/common";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
@@ -8,12 +20,13 @@ import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
 import { parse } from "../http/parse";
 
 const uuid = z.uuid();
+const messageId = z.string().regex(/^\d{1,18}$/);
 const listQuery = z.object({
-  after: z
-    .string()
-    .regex(/^\d{1,18}$/)
-    .optional(),
+  after: messageId.optional(),
+  before: messageId.optional(),
+  since: z.iso.datetime().optional(),
 });
+const editBody = z.strictObject({ text: z.string().trim().min(1).max(MAX_CHAT_CHARS) });
 const postBody = z.object({
   text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
   /** Absent or null: the shared tab; an agent session's id: the private chat with it. */
@@ -69,7 +82,7 @@ export class AgentChatController {
     const reader = this.reader(req);
     const state = await this.chat.state(actor, projectId, reader);
     return {
-      messages: await this.chat.list(actor, projectId, q.after ?? null, reader),
+      ...(await this.chat.page(actor, projectId, q, reader)),
       agents: state.canUseAgents ? await this.chat.agents(actor, projectId) : [],
       participants: await this.chat.participants(actor, projectId, reader),
       ...state,
@@ -92,6 +105,36 @@ export class AgentChatController {
         b.mentions,
       ),
     };
+  }
+
+  /** Purpose: the person edits one of their own messages. Body `{ text }`. */
+  @Patch(":messageId")
+  @Requires("projects.read")
+  async edit(
+    @Param("id") id: string,
+    @Param("messageId") msg: string,
+    @Body() body: unknown,
+    @Req() req: MslRequest,
+  ) {
+    const b = parse(editBody, body);
+    return {
+      message: await this.chat.edit(
+        this.actor(req),
+        parse(uuid, id),
+        parse(messageId, msg),
+        b.text,
+        this.reader(req),
+      ),
+    };
+  }
+
+  /** Purpose: the person deletes one of their own messages, or as an Owner any of a project-wide chat. */
+  @Delete(":messageId")
+  @Requires("projects.read")
+  async remove(@Param("id") id: string, @Param("messageId") msg: string, @Req() req: MslRequest) {
+    const m = parse(messageId, msg);
+    await this.chat.remove(this.actor(req), parse(uuid, id), m, this.reader(req));
+    return { deleted: m };
   }
 
   /** Purpose: open the shared tab to every member and their agents, or close it. Body `{ shared }`. Owners. */

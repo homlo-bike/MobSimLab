@@ -41,4 +41,14 @@ export const agentChatId = {
     "Obrolan proyek ini terbuka untuk semua anggota: orang yang Anda tambahkan di sini juga membaca pesan sebelumnya.",
   "agentChat.newAgentNote":
     "Di setiap proyek yang Anda centang, agen membaca tab Semua obrolan agen, termasuk pesan sebelumnya, dan di proyek yang dibuka Owner, pesan semua orang. Agen tidak pernah membaca tab pribadi agen lain.",
+  "agentChat.loadOlder": "Muat pesan lebih lama",
+  "agentChat.deleted": "Pesan dihapus",
+  "agentChat.editLabel": "Sunting pesan",
+  "agentChat.saveEdit": "Simpan",
+  "agentChat.cancelEdit": "Batal",
+  "agentChat.edited": "(disunting)",
+  "agentChat.edit": "Sunting",
+  "agentChat.deleteConfirm": "Hapus pesan ini? Teksnya dihapus untuk semua orang.",
+  "agentChat.delete": "Hapus",
+  "agentChat.mentionCount": "{count} menyebut Anda",
 } satisfies AgentChatMessages;
