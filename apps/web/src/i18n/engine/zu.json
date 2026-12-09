@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "ukusebenza kwesidingo akukaqedi; imatrix yezimoto ivela ohambweni lwakho",
   "api.simulation.line_design_no_options": "lokhu kuklama imizila akunazo izinketho zokugcina",
   "api.simulation.no_such_demand_run": "akukho ukusebenza kwesidingo okunjalo kule phrojekthi",
-  "api.simulation.no_such_line_design": "akukho ukuklama imizila okunjalo kule phrojekthi"
+  "api.simulation.no_such_line_design": "akukho ukuklama imizila okunjalo kule phrojekthi",
+  "api.tokens.unknown": "le thokheni ye-API ayaziwa, iphelelwe yisikhathi noma ihoxisiwe",
+  "api.tokens.lacks_permission": "le thokheni ye-API ayinayo imvume edingekayo",
+  "api.tokens.read_only": "le thokheni ye-API ingafunda amaphrojekthi kuphela",
+  "api.tokens.no_manage": "le thokheni ye-API ayikwazi ukuphatha amaphrojekthi (amalungu, ukwabelana, ukugcina noma ukususa)",
+  "api.tokens.tick_permission": "khetha okungenani imvume eyodwa",
+  "api.tokens.choose_projects": "khetha wonke amaphrojekthi noma okungenani iphrojekthi eyodwa",
+  "api.tokens.only_member_projects": "ithokheni ingafinyelela kuphela amaphrojekthi oyilungu lawo",
+  "api.tokens.not_found": "ayikho ithokheni ye-API enjalo"
 }

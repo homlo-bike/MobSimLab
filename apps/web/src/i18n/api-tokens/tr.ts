@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (tr). */
+export const apiTokensTr = {
+  "apiTokens.tab": "API belirteçleri",
+  "apiTokens.intro":
+    "API belirteçleri, betiklerin bu örneğin API'sini çağırmasını sağlar. Bir belirteç sizin yetkilerinizle, işaretlediğiniz izinler ve projelerle sınırlı olarak çalışır; süresi dolduğunda, iptal edildiğinde veya artık Owner ya da Admin olmadığınızda çalışmayı durdurur.",
+  "apiTokens.reference": "API başvurusu",
+  "apiTokens.new": "Yeni API belirteci",
+  "apiTokens.permissions": "İzinler",
+  "apiTokens.perm.projects:read": "Projeleri okuma",
+  "apiTokens.perm.projects:write": "Projeleri düzenleme",
+  "apiTokens.perm.projects:manage": "Projeleri yönetme (oluşturma, üyeler, paylaşım, silme)",
+  "apiTokens.perm.agents:assign": "Yapay zekâ ajanlarını yönetme ve atama",
+  "apiTokens.perm.users:manage": "Kullanıcıları yönetme",
+  "apiTokens.perm.plugins:manage": "Eklentileri ve harita katmanlarını yönetme",
+  "apiTokens.perm.audit:read": "Denetim günlüğünü okuma",
+  "apiTokens.projects": "Projeler",
+  "apiTokens.allProjects": "Üyesi olduğum tüm projeler",
+  "apiTokens.chosenProjects": "Yalnızca bu projeler",
+  "apiTokens.allShort": "Tümü",
+  "apiTokens.expiresIn": "Şu kadar gün sonra sona erer",
+  "apiTokens.create": "Belirteç oluştur",
+  "apiTokens.none": "Henüz API belirteci yok.",
+  "apiTokens.col.madeBy": "Oluşturan",
+  "apiTokens.col.expires": "Sona erme",
+  "apiTokens.col.lastUsed": "Son kullanım",
+  "apiTokens.col.state": "Durum",
+  "apiTokens.never": "Hiç",
+  "apiTokens.state.live": "Etkin",
+  "apiTokens.state.expired": "Süresi doldu",
+  "apiTokens.state.revoked": "İptal edildi",
+  "apiTokens.state.maker_lost": "Oluşturan artık admin değil",
+  "apiTokens.revoke": "İptal et",
+  "apiTokens.confirmRevoke": "{name} iptal edilsin mi? Onu kullanan betikler hemen çalışmayı durdurur.",
+} satisfies ApiTokensMessages;

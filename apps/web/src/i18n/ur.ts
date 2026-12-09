@@ -4,6 +4,7 @@ import { calendarUr } from "./calendar/ur";
 import { editorsUr } from "./editors/ur";
 import { cargoBikeUr } from "./cargo-bike/ur";
 import { commentsUr } from "./comments/ur";
+import { apiTokensUr } from "./api-tokens/ur";
 import { liveUr } from "./live/ur";
 import { agentExtrasUr } from "./agent-extras/ur";
 import { agentSessionsUr } from "./agent-sessions/ur";
@@ -638,6 +639,7 @@ export const ur: Messages = {
   ...fleetUr,
   ...timetablesUr,
   ...commentsUr,
+  ...apiTokensUr,
   ...liveUr,
   ...agentExtrasUr,
   ...agentSessionsUr,

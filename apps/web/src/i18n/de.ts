@@ -4,6 +4,7 @@ import { calendarDe } from "./calendar/de";
 import { editorsDe } from "./editors/de";
 import { cargoBikeDe } from "./cargo-bike/de";
 import { commentsDe } from "./comments/de";
+import { apiTokensDe } from "./api-tokens/de";
 import { liveDe } from "./live/de";
 import { agentExtrasDe } from "./agent-extras/de";
 import { agentSessionsDe } from "./agent-sessions/de";
@@ -648,6 +649,7 @@ export const de: Messages = {
   ...fleetDe,
   ...timetablesDe,
   ...commentsDe,
+  ...apiTokensDe,
   ...liveDe,
   ...agentExtrasDe,
   ...agentSessionsDe,

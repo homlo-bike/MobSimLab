@@ -4,6 +4,7 @@ import { calendarTe } from "./calendar/te";
 import { editorsTe } from "./editors/te";
 import { cargoBikeTe } from "./cargo-bike/te";
 import { commentsTe } from "./comments/te";
+import { apiTokensTe } from "./api-tokens/te";
 import { liveTe } from "./live/te";
 import { agentExtrasTe } from "./agent-extras/te";
 import { agentSessionsTe } from "./agent-sessions/te";
@@ -634,6 +635,7 @@ export const te: Messages = {
   ...fleetTe,
   ...timetablesTe,
   ...commentsTe,
+  ...apiTokensTe,
   ...liveTe,
   ...agentExtrasTe,
   ...agentSessionsTe,

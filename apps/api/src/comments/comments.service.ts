@@ -9,6 +9,7 @@ import { agentProjectFilter } from "../agents/agent-call";
 import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { narrowToToken } from "../iam/api-tokens";
 
 /** A project id no project has, so an empty list of projects still makes valid SQL. */
 const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
@@ -241,7 +242,7 @@ export class CommentsService {
    * Output: up to `MAX_NOTICES`, newest first, and the total (capped at `NOTICE_COUNT_CAP`). Reads only.
    */
   async notices(userId: string): Promise<{ total: number; comments: CommentNotice[] }> {
-    const seen = agentProjectFilter();
+    const seen = narrowToToken(agentProjectFilter());
     const base = this.db
       .selectFrom("collab.comment as c")
       .innerJoin("project.member as m", (j) =>
@@ -334,7 +335,7 @@ export class CommentsService {
       ids = [...new Set([...ids, ...rest.map((r) => r.id)])];
     }
     if (ids.length === 0) return;
-    const seen = agentProjectFilter();
+    const seen = narrowToToken(agentProjectFilter());
     const allowed = await this.db
       .selectFrom("collab.comment as c")
       .innerJoin("project.member as m", (j) =>

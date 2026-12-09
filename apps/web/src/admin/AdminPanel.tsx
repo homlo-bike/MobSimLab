@@ -3,6 +3,7 @@ import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { PluginsAdmin } from "./PluginsAdmin";
 import { AgentsAdmin } from "./AgentsAdmin";
+import { ApiTokensAdmin } from "./ApiTokensAdmin";
 import { engineErrorText } from "../i18n/engine";
 
 export const ROLES = ["owner", "admin", "user", "viewer", "restricted"] as const;
@@ -45,7 +46,7 @@ interface AuditRecord {
   reason: string | null;
 }
 
-type Tab = "users" | "signup" | "agents" | "plugins" | "audit";
+type Tab = "users" | "signup" | "agents" | "plugins" | "tokens" | "audit";
 
 /** Purpose: a role's name for the admin lists. */
 const roleName = (r: string) => tNow(`admin.role.${r as Role}`);
@@ -93,6 +94,7 @@ export function AdminPanel({
               ["signup", t("admin.signup")],
               ["agents", t("agentAdmin.tab")],
               ["plugins", t("admin.plugins")],
+              ["tokens", t("apiTokens.tab")],
               ["audit", t("admin.audit")],
             ] as const
           ).map(([id, label]) => (
@@ -122,6 +124,7 @@ export function AdminPanel({
         {tab === "signup" && <SignUpRules {...props} />}
         {tab === "agents" && <AgentsAdmin csrfToken={csrfToken} run={run} />}
         {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
+        {tab === "tokens" && <ApiTokensAdmin csrfToken={csrfToken} run={run} />}
         {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
       </div>
     </section>

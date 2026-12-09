@@ -19,6 +19,7 @@ import { Public, Requires } from "../iam/requires";
 import { PluginCodeError, PluginCodeService, safePath } from "./code/code.service";
 import { type PluginActor, PluginsService } from "./plugins.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const pluginId = z
@@ -87,6 +88,7 @@ function packageBody(body: unknown): Buffer {
  * Plugins API (ADR-0036 §9). Admins and Owners install and remove plugin packages and manage trusted publisher
  * keys; any project member sees a project's plugins and the project's Owner turns them on or off.
  */
+@ApiTag("Plugins", "Installing plugins (Admins) and using them in projects.")
 @Controller("api")
 export class PluginsController {
   constructor(
@@ -108,6 +110,7 @@ export class PluginsController {
 
   /** Purpose: bundled and installed plugins, trusted keys and whether unsigned plugins are allowed. */
   @Get("admin/plugins")
+  @ApiDoc({ summary: "Bundled and installed plugins, trusted keys and whether unsigned plugins are allowed" })
   @Requires("plugins.manage")
   async list() {
     return this.plugins.adminList();
@@ -115,6 +118,11 @@ export class PluginsController {
 
   /** Purpose: check a `.msplugin` package without installing it. Body: the file (application/octet-stream). */
   @Post("admin/plugins/inspect")
+  @ApiDoc({
+    summary: "Check a `.msplugin` package without installing it",
+    description: "Body: the package file as application/octet-stream.",
+    request: "binary",
+  })
   @HttpCode(200)
   @Requires("plugins.manage")
   async inspect(@Body() body: unknown, @Req() req: MslRequest) {
@@ -123,6 +131,12 @@ export class PluginsController {
 
   /** Purpose: install a `.msplugin` package. Body: the file. 400 `{ problems }` when it cannot be installed. */
   @Post("admin/plugins")
+  @ApiDoc({
+    summary: "Install a `.msplugin` package",
+    description:
+      "Body: the package file as application/octet-stream. 400 `{ problems }` when it cannot be installed.",
+    request: "binary",
+  })
   @Requires("plugins.manage")
   async install(@Body() body: unknown, @Req() req: MslRequest) {
     return { plugin: await this.plugins.install(this.actor(req), packageBody(body)) };
@@ -130,6 +144,11 @@ export class PluginsController {
 
   /** Purpose: remove an installed version. Body: `{ force? }`; 409 `{ projects }` when projects use it. */
   @Delete("admin/plugins/:id/:version")
+  @ApiDoc({
+    summary: "Remove an installed version",
+    description: "409 `{ projects }` when projects use it.",
+    body: uninstallBody,
+  })
   @Requires("plugins.manage")
   async uninstall(
     @Param("id") id: string,
@@ -144,6 +163,11 @@ export class PluginsController {
 
   /** Purpose: turn a plugin on or off for the whole instance. Body: `{ enabled }`. Output: `{ off }`. */
   @Put("admin/plugins/:id/enabled")
+  @ApiDoc({
+    summary: "Turn a plugin on or off for the whole instance",
+    returns: "`{ off }`.",
+    body: onBody,
+  })
   @Requires("plugins.manage")
   async setOn(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const { enabled } = parse(onBody, body);
@@ -152,6 +176,10 @@ export class PluginsController {
 
   /** Purpose: trust a publisher's public key. Body: `{ name, publicKey }` (PEM, ECDSA P-256 or Ed25519). */
   @Post("admin/plugin-keys")
+  @ApiDoc({
+    summary: "Trust a publisher's public key",
+    body: keyBody,
+  })
   @Requires("plugins.manage")
   async addKey(@Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(keyBody, body);
@@ -160,6 +188,7 @@ export class PluginsController {
 
   /** Purpose: stop trusting a key. */
   @Delete("admin/plugin-keys/:id")
+  @ApiDoc({ summary: "Stop trusting a key" })
   @Requires("plugins.manage")
   async removeKey(@Param("id") id: string, @Req() req: MslRequest) {
     await this.plugins.removeKey(this.actor(req), parse(uuid, id));
@@ -168,6 +197,10 @@ export class PluginsController {
 
   /** Purpose: allow unsigned plugins (Owners, development mode only). Body: `{ allowUnsigned }`. */
   @Put("admin/plugin-settings")
+  @ApiDoc({
+    summary: "Allow unsigned plugins (Owners, development mode only)",
+    body: settingsBody,
+  })
   @Requires("plugins.manage")
   async settings(@Body() body: unknown, @Req() req: MslRequest) {
     await this.plugins.setAllowUnsigned(this.actor(req), parse(settingsBody, body).allowUnsigned);
@@ -176,6 +209,10 @@ export class PluginsController {
 
   /** Purpose: set the memory and time limits of plugin code. Body: `{ memoryMb, timeS }`. */
   @Put("admin/plugin-limits")
+  @ApiDoc({
+    summary: "Set the memory and time limits of plugin code",
+    body: limitsBody,
+  })
   @Requires("plugins.manage")
   async setLimits(@Body() body: unknown, @Req() req: MslRequest) {
     return { limits: await this.plugins.setLimits(this.actor(req), parse(limitsBody, body)) };
@@ -186,6 +223,10 @@ export class PluginsController {
    * runs plugin code with.
    */
   @Get("projects/:id/plugins")
+  @ApiDoc({
+    summary:
+      "The plugins a project can use, with whether each is on and its version, and the limits the browser runs plugin code with",
+  })
   @Requires("projects.read")
   async forProject(@Param("id") id: string, @Req() req: MslRequest) {
     const [plugins, limits] = await Promise.all([
@@ -200,6 +241,12 @@ export class PluginsController {
    * `…/code/<component path>/glue.js` or `…/glue.core.wasm`. Project members.
    */
   @Get("projects/:id/plugins/:pluginId/code/*path")
+  @ApiDoc({
+    summary: "A compiled file of an enabled plugin's component",
+    description:
+      "For the browser's plugin host: `…/code/<component path>/glue.js` or `…/glue.core.wasm`. Project members only.",
+    response: "binary",
+  })
   @Requires("projects.read")
   async codeFile(
     @Param("id") id: string,
@@ -232,6 +279,14 @@ export class PluginsController {
    * files in base64) or `{ ok: false, error, crashed, logs }`, as the page's plugin host answers.
    */
   @Post("projects/:id/plugins/:pluginId/run")
+  @ApiDoc({
+    summary: "Run one call of an enabled plugin's code on the server",
+    description:
+      "In the sandboxed tool runner, with the instance's memory and time limits. Project members only. Body: `{ world, id, input?, files? (base64), options? }`.",
+    returns:
+      "`{ ok: true, value, logs }` (value: the JSON text a calculation or importer returned, or the exporter's files in base64) or `{ ok: false, error, crashed, logs }`, as the page's plugin host answers.",
+    body: runBody,
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async runCode(
@@ -271,6 +326,7 @@ export class PluginsController {
 
   /** Purpose: a file of an installed plugin's tab page, by package hash (see PluginCodeService.uiFile). */
   @Get("plugin-ui/:sha/*path")
+  @ApiDoc({ summary: "A file of an installed plugin's tab page, by package hash", response: "binary" })
   @Public()
   async uiFile(
     @Param("sha") hash: string,
@@ -285,6 +341,10 @@ export class PluginsController {
 
   /** Purpose: turn a plugin on or off for a project (project Owners). Body: `{ enabled, version? }`. */
   @Put("projects/:id/plugins/:pluginId")
+  @ApiDoc({
+    summary: "Turn a plugin on or off for a project (project Owners)",
+    body: projectBody,
+  })
   @Requires("projects.read")
   async setForProject(
     @Param("id") id: string,

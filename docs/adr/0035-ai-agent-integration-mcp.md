@@ -276,6 +276,8 @@ Tool set 0.30.0 adds the rest of the GIS tab's editors (`gis.tools.ts`): signal 
 
 Tool set 0.31.0 adds Project preferences and the fleet (`prefs.tools.ts`): `read_project_values` and `set_project_values` through the bundle's `projectPreferences` (`apps/web/src/server/preferencesEdit.ts`, which reads the assumption library with the project's values and changes them with the page's `withPref`, `withChoice` and `paramPrefId`, plus the currency, vehicles and switches in use, the calendar, simulation years, visuals and saved files), and `read_fleet` and `change_fleet` through the bundle's `fleetEdit` (`apps/web/src/server/fleetEdit.ts`, with the Vehicles section's `withNewUnits`, `withUnit`, `withoutUnits` and `withoutOwnVehicle`). The API saves the preferences and fleet kinds from the version read.
 
+Tool set 0.44.0 adds Project preferences → Plugins (`plugin.tools.ts`): `list_project_plugins` and `set_project_plugin`, through `PluginsService.forProject` and `setForProject` with the agent recorded; turning a plugin on or off stays with project Owners, and a plugin an Admin turned off stays off.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

@@ -21,6 +21,7 @@ import { MSLAB_MEDIA_TYPE, MSLAB_ZIP_LIMITS } from "./format.mts";
 import { MslabContentsService } from "./contents";
 import { MslabService } from "./mslab.service";
 import { MslabUpload, mslabMaxBytes } from "./upload";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const exportQuery = z.strictObject({
@@ -43,6 +44,7 @@ const exportQuery = z.strictObject({
 /**
  * `.mslab` project files (ADR-0021): save a project as a file, and open a file as a new project.
  */
+@ApiTag("Project files", "Opening and downloading .mslab project files.")
 @Controller("api/projects")
 export class MslabController {
   constructor(
@@ -71,6 +73,14 @@ export class MslabController {
    * `elevation`, `population`, `uploads` and `osm` `=false` leave out that kind of fetched or imported data (format 1.6).
    */
   @Get(":id/mslab")
+  @ApiDoc({
+    summary: "Download the project as a `.mslab` file",
+    description:
+      "Query: `runs=true` adds the finished simulation runs; `map=true` adds the map data of the project area for the static viewer (format 1.1; may take minutes when the OpenStreetMap tiles are not cached); `results=false` leaves out the results the tools worked out and `vehicles=false` the project's own vehicles and fleet; `comments=false` and `history=false` leave out the comments and the history of changed values (format 1.5); `facts`, `economy`, `otherFetched`, `liveTiles`, `elevation`, `population`, `uploads` and `osm` `=false` leave out that kind of fetched or imported data (format 1.6).",
+    returns: "The `.mslab` file, as an attachment.",
+    response: "binary",
+    query: exportQuery,
+  })
   @Requires("projects.read")
   async export(
     @Param("id") id: string,
@@ -121,6 +131,10 @@ export class MslabController {
    * project files). Output: `{ rows: SavedDataRow[] }` with size, count, date and source.
    */
   @Get(":id/mslab/contents")
+  @ApiDoc({
+    summary: "What the project holds of each kind of data a `.mslab` file can carry",
+    returns: "`{ rows: SavedDataRow[] }` with size, count, date and source.",
+  })
   @Requires("projects.read")
   async savedContents(@Param("id") id: string, @Req() req: MslRequest) {
     const pid = uuid.safeParse(id);
@@ -133,6 +147,11 @@ export class MslabController {
    * file over it (the data is offered for download afterwards). Output: `{ maxBytes, maxUnpackedBytes }`.
    */
   @Get("import/limits")
+  @ApiDoc({
+    summary: "The largest `.mslab` file this instance opens",
+    description: "So a client can leave out the largest data of a file over it.",
+    returns: "`{ maxBytes, maxUnpackedBytes }`.",
+  })
   @Requires("projects.create")
   limits() {
     return { maxBytes: mslabMaxBytes(), maxUnpackedBytes: MSLAB_ZIP_LIMITS.totalBytes };
@@ -143,6 +162,14 @@ export class MslabController {
    * MOBSIMLAB_MSLAB_MAX_MB, at most 1 GB, written to a temporary file by `mslabUpload`). Output: `{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.
    */
   @Post("import")
+  @ApiDoc({
+    summary: "Open a `.mslab` file as a new project owned by the caller",
+    description:
+      "Body: the file as application/octet-stream, at most the instance's limit (`GET /api/projects/import/limits`, never over 1 GB).",
+    request: "binary",
+    returns:
+      "`{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.",
+  })
   @Requires("projects.create")
   async import(@Body() body: unknown, @Req() req: MslRequest) {
     if (!(body instanceof MslabUpload) || body.bytes === 0)

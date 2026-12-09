@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (ko). */
+export const apiTokensKo = {
+  "apiTokens.tab": "API 토큰",
+  "apiTokens.intro":
+    "API 토큰으로 스크립트가 이 인스턴스의 API를 호출할 수 있습니다. 토큰은 사용자의 권한으로 동작하되 선택한 권한과 프로젝트로 제한되며, 만료되거나 취소되거나 사용자가 더 이상 Owner 또는 Admin이 아니면 작동을 멈춥니다.",
+  "apiTokens.reference": "API 참조",
+  "apiTokens.new": "새 API 토큰",
+  "apiTokens.permissions": "권한",
+  "apiTokens.perm.projects:read": "프로젝트 읽기",
+  "apiTokens.perm.projects:write": "프로젝트 편집",
+  "apiTokens.perm.projects:manage": "프로젝트 관리(생성, 구성원, 공유, 삭제)",
+  "apiTokens.perm.agents:assign": "AI 에이전트 관리 및 할당",
+  "apiTokens.perm.users:manage": "사용자 관리",
+  "apiTokens.perm.plugins:manage": "플러그인 및 지도 레이어 관리",
+  "apiTokens.perm.audit:read": "감사 로그 읽기",
+  "apiTokens.projects": "프로젝트",
+  "apiTokens.allProjects": "내가 구성원인 모든 프로젝트",
+  "apiTokens.chosenProjects": "이 프로젝트만",
+  "apiTokens.allShort": "전체",
+  "apiTokens.expiresIn": "만료 기간(일)",
+  "apiTokens.create": "토큰 만들기",
+  "apiTokens.none": "아직 API 토큰이 없습니다.",
+  "apiTokens.col.madeBy": "만든 사람",
+  "apiTokens.col.expires": "만료",
+  "apiTokens.col.lastUsed": "마지막 사용",
+  "apiTokens.col.state": "상태",
+  "apiTokens.never": "없음",
+  "apiTokens.state.live": "활성",
+  "apiTokens.state.expired": "만료됨",
+  "apiTokens.state.revoked": "취소됨",
+  "apiTokens.state.maker_lost": "만든 사람이 더 이상 관리자가 아님",
+  "apiTokens.revoke": "취소",
+  "apiTokens.confirmRevoke": "{name}을(를) 취소할까요? 이를 사용하는 스크립트는 즉시 작동을 멈춥니다.",
+} satisfies ApiTokensMessages;
