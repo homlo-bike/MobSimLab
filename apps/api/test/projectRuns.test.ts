@@ -1687,6 +1687,18 @@ describe.skipIf(!projectRunsBuilt())("the design checks an agent reads", () => {
     expect(error.findings[0]!.rule).toBe("line_directness");
   });
 
+  it("checks stop spacing against the project's own range of the line's mode", async () => {
+    const lines = await ring();
+    const prefs = { values: { "check.stop_spacing_min_m.brt": 5000, "check.stop_spacing_max_m.brt": 8000 } };
+    const r = await check({ "street-lines": lines, preferences: prefs }, { parts: ["stop_spacing"] });
+    const spacing = r.findings.filter((f) => f.rule === "stop_spacing");
+    expect(spacing.length).toBeGreaterThan(0);
+    expect(spacing[0]).toMatchObject({ part: "stop_spacing", about: "Ring", severity: "warning" });
+    expect(r.rules.find((x) => x.id === "stop_spacing")).toMatchObject({ found: spacing.length });
+    const fine = await check({ "street-lines": lines, preferences: null }, { parts: ["stop_spacing"] });
+    expect(fine.findings.filter((f) => f.severity === "warning")).toEqual([]);
+  });
+
   it("checks one line's swept paths, and refuses a line the project does not have", async () => {
     const lines = await ring();
     const r = await check({ "street-lines": lines, preferences: null }, { line: "ring", swept: true });

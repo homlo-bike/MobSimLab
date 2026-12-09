@@ -2399,6 +2399,7 @@ export async function designChecks(
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       checkDesign(lines, prefs, ask, {
+        railwayDoc: (docs.railway ?? null) as Network | null,
         railway: async () => {
           if (!railReady) throw new Error("the rail engine was not loaded");
           const r = await railwayCheck((docs.railway ?? null) as Network | null, prefs, (p) =>

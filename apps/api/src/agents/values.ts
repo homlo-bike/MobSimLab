@@ -17,9 +17,18 @@ type ModeRow = AgentValues["modes"]["bus"];
 export interface ProjectPrefs {
   values?: Record<string, unknown>;
   choices?: Record<string, unknown>;
+  /** How Checks shows each design rule: off, error, warning or info (absent: as found). */
+  checks?: Record<string, unknown>;
 }
 
-const store = new AsyncLocalStorage<{ values: AgentValues; track: ProjectTrack | null }>();
+/** How the project shows one design rule's findings (Project preferences → Design rules). */
+export type RuleSetting = "off" | "error" | "warning" | "info";
+
+const store = new AsyncLocalStorage<{
+  values: AgentValues;
+  track: ProjectTrack | null;
+  checks?: Record<string, RuleSetting>;
+}>();
 
 /** Purpose: the values of the current tool call: a linked project's, else the library's. */
 export function values(): AgentValues {
@@ -41,6 +50,22 @@ export function useValues(v: AgentValues): void {
 export function useLibraryValues(): void {
   useValues(DEFAULTS);
   useTrack(null);
+  useChecks(null);
+}
+
+/** Purpose: the linked project's design rule settings in the current tool call (empty: every rule as found). */
+export function ruleSettings(): Record<string, RuleSetting> {
+  return store.getStore()?.checks ?? {};
+}
+
+/** Purpose: use this project's design rule settings for the rest of the current `withValues` call. */
+export function useChecks(prefs: ProjectPrefs | null | undefined): void {
+  const s = store.getStore();
+  if (!s) return;
+  const out: Record<string, RuleSetting> = {};
+  for (const [id, v] of Object.entries(prefs?.checks ?? {}))
+    if (v === "off" || v === "error" || v === "warning" || v === "info") out[id] = v;
+  s.checks = out;
 }
 
 /**
@@ -98,6 +123,21 @@ export function projectValues(prefs: ProjectPrefs | null | undefined): AgentValu
         const zeroOk = field.endsWith("_share") || field === "dwell_s" || field === "layover_min";
         if (v !== undefined && (v > 0 || zeroOk)) (row as Record<string, unknown>)[field] = v;
       }
+    }
+    // The project's own stop spacing range (Project preferences → Design rules, rule stop_spacing), as the
+    // Checks panel's spacingRange takes it: shortest and longest where set, the library's otherwise.
+    const own = (k: string) => {
+      const v = nums[`${k}.${mode}`];
+      return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : undefined;
+    };
+    const ownMin = own("check.stop_spacing_min_m");
+    const ownMax = own("check.stop_spacing_max_m");
+    if (ownMin !== undefined || ownMax !== undefined) {
+      const [lo, mid, hi] = row.stop_spacing_m as [number, number, number];
+      const a = ownMin ?? lo;
+      const b = ownMax ?? hi;
+      const [min, max] = [Math.min(a, b), Math.max(a, b)];
+      row.stop_spacing_m = [min, Math.min(max, Math.max(min, mid)), max];
     }
     modes[mode] = row;
   }

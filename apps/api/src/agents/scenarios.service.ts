@@ -6,7 +6,7 @@ import { ProjectsService } from "../projects/projects.service";
 import { NetworkService } from "./network.service";
 import { applyChanges, type Change, EMPTY_DOC, type ScenarioDoc } from "./scenario";
 import { projectTrack } from "./project-track";
-import { type ProjectPrefs, projectValues, useLibraryValues, useTrack, useValues } from "./values";
+import { type ProjectPrefs, projectValues, useChecks, useLibraryValues, useTrack, useValues } from "./values";
 
 /** Who changes a scenario: a user in the web app, or a user through an agent connection. */
 export interface Actor {
@@ -77,6 +77,7 @@ export class ScenariosService {
       doc.project_id,
     );
     useValues(projectValues(drawings.preferences?.doc as ProjectPrefs | undefined));
+    useChecks(drawings.preferences?.doc as ProjectPrefs | undefined);
     // Rail and tram lines without a geometry of their own follow the project's drawn track.
     useTrack(projectTrack(drawings.railway?.doc));
   }

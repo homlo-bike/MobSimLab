@@ -7,6 +7,10 @@ import { tNow } from "../i18n/i18n";
 import type { LonLat } from "../features/street-lines/types";
 import type { SavedStreetLine } from "../features/street-lines/saved";
 import { lineChecks, type Check } from "../features/street-lines/summary";
+import type { StreetLinesDoc } from "../features/street-lines/saved";
+import type { Network } from "../features/railways/types";
+import { spacingFindings } from "../features/walk/spacingChecks";
+import { formatLength } from "../features/street-lines/geojson";
 import { sweptChecks, sweptInput, sweptTiles } from "../features/street-lines/swept";
 import type { SweptOutput } from "../features/street-setup/lanes";
 import { depotRules, lineVehicle } from "../features/depots/model";
@@ -22,7 +26,7 @@ import {
 import type { PreferencesDoc } from "../workspace/preferences";
 
 /** The tools whose checks an agent can ask for. */
-export const CHECK_PARTS = ["street_lines", "railway", "depots"] as const;
+export const CHECK_PARTS = ["street_lines", "railway", "depots", "stop_spacing"] as const;
 export type CheckPart = (typeof CHECK_PARTS)[number];
 
 /** Most street tiles the swept path check of one call loads. */
@@ -97,6 +101,8 @@ export interface RawFinding extends Omit<DesignFinding, "severity" | "found_as" 
 
 /** What the check needs from outside: the railway and depot tools' findings, and the swept path engine. */
 export interface DesignCheckFns {
+  /** The saved railway, for the stop spacing of its service lines. */
+  railwayDoc: Network | null;
   railway: () => Promise<{ findings: RawFinding[]; notes: string[] } | null>;
   depots: () => Promise<{ name: string; id: string; issues: { severity: string; message: string }[] }[]>;
   swept: (tiles: string[], input: ReturnType<typeof sweptInput>) => Promise<SweptOutput>;
@@ -197,7 +203,7 @@ export async function designChecks(
   ask: DesignChecksAsk,
   fns: DesignCheckFns,
 ): Promise<DesignChecksDone> {
-  const parts = new Set<CheckPart>(ask.line ? ["street_lines"] : (ask.parts ?? CHECK_PARTS));
+  const parts = new Set<CheckPart>(ask.line ? ["street_lines", "stop_spacing"] : (ask.parts ?? CHECK_PARTS));
   const raw: RawFinding[] = [];
   const notes: string[] = [];
   if (parts.has("street_lines")) {
@@ -211,6 +217,29 @@ export async function designChecks(
       raw.push(...r.findings);
       notes.push(...r.notes);
     }
+  }
+  if (parts.has("stop_spacing")) {
+    // Stop spacing (design rule stop_spacing), as the Checks panel lists it: a recommendation, or a warning below
+    // half the shortest or above twice the longest spacing of the line's mode.
+    const only = ask.line ? pickLine(lines, ask.line) : null;
+    for (const f of spacingFindings(
+      { lines: only ? [only] : [...lines] } as StreetLinesDoc,
+      only ? null : fns.railwayDoc,
+      prefs?.values,
+    ))
+      raw.push({
+        part: "stop_spacing",
+        about: f.line,
+        severity: f.far ? "warning" : "info",
+        text: tNow(f.flag === "short" ? "checks.spacingShort" : "checks.spacingLong", {
+          line: f.line,
+          from: f.from,
+          to: f.to,
+          distance: formatLength(f.distanceM),
+          limit: formatLength(f.limitM),
+        }),
+        rule: "stop_spacing",
+      });
   }
   if (parts.has("depots"))
     for (const d of await fns.depots())
