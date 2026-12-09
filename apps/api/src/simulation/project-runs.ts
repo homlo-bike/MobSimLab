@@ -93,6 +93,7 @@ export interface StreetLineAsk {
   offPeakHeadwayMin?: number;
   firstMin?: number;
   lastMin?: number;
+  depot?: string;
 }
 
 /** The line a street line change gives (apps/web/src/server/projectRuns.ts `StreetLineDone`). */
@@ -431,6 +432,9 @@ export interface StreetLayoutChange {
 
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
+
+/** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
+const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
 
 const MAP_DOCS = ["railway", "street-lines", "plugin-lines", "preferences", "fleet", "schematic"] as const;
 
@@ -1019,6 +1023,7 @@ export class ProjectRunsService {
     const docs = {
       "street-lines": all["street-lines"]?.doc ?? null,
       preferences: all.preferences?.doc ?? null,
+      depots: all.depots?.doc ?? null,
     };
     let done: StreetLineDone;
     try {
@@ -1039,6 +1044,52 @@ export class ProjectRunsService {
       line: done.line,
       checks: done.checks,
       unrouted: done.unrouted,
+    };
+  }
+
+  /**
+   * Purpose: the Create tab's depot tool for an agent (the bundle's `depotEdit`): read the depots with the tool's
+   * checks, or make, change, lay out or remove one and save the depots from the version read here. A read is open
+   * to every member; a change to Owners and Editors.
+   * Output: the depots as they are now (with the saved version after a change).
+   * Throws: the projects service's refusal (404, 403, 409); 400 when the step could not be done.
+   */
+  async depotEdit(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null; depots: unknown; layout_issues?: unknown }> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all.depots?.version ?? null;
+    if (!reading && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(DEPOT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: { doc: unknown; depots: unknown; layout_issues?: unknown };
+    try {
+      done = await buildInThread("depotEdit", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the depot step could not be done: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    if (!done.doc) return { version: have, updatedAt: all.depots?.updatedAt ?? null, depots: done.depots };
+    const doc = DRAWING_KINDS.depots.schema.parse(done.doc);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "depots", doc, baseVersion);
+    return {
+      version: saved.version,
+      updatedAt: saved.updatedAt,
+      depots: done.depots,
+      ...(done.layout_issues ? { layout_issues: done.layout_issues } : {}),
     };
   }
 

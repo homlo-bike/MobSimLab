@@ -116,6 +116,14 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         catalogue: { turnouts: [{ mode: "tram", id: "tram-r50" }], switches: [] },
       };
     }),
+    depotEdit: vi.fn(async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
+      if (ask.action !== "read" && base !== 3) throw new ConflictException("someone else saved this drawing");
+      return {
+        version: ask.action === "read" ? 3 : 4,
+        updatedAt: "2026-12-09T00:00:00Z",
+        depots: [{ id: "dp1", name: "North", ask }],
+      };
+    }),
     streetLayoutRead: vi.fn(async (_a: unknown, id: string, ask: unknown) => {
       known(id);
       return { streets: [{ way: 7, name: "Main St", bridge: true }], junctions: [], ask };
@@ -666,5 +674,41 @@ describe("street layout tools", () => {
     expect(
       (await ro.call("set_junction_setup", { project_id: PROJECT, at: [7, 50], reset: true })).isError,
     ).toBe(true);
+  });
+});
+
+describe("depot tools", () => {
+  it("read depots, and make, change a lane of and remove one, with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_depots", { project_id: PROJECT, sizing: true });
+    expect(r.json).toMatchObject({ version: 3, depots: [{ ask: { action: "read", sizing: true } }] });
+    const s = await call("set_depot", {
+      project_id: PROJECT,
+      base_version: 3,
+      name: "North",
+      outline: [
+        [7, 50],
+        [7.001, 50],
+        [7.001, 50.001],
+      ],
+      gates: [{ kind: "both", at: [7.0005, 50] }],
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "depots", version: 4 });
+    const [actor, , ask] = projectRuns.depotEdit.mock.calls[1] as unknown as [unknown, string, Loose];
+    expect(actor).toMatchObject({ agent: { tool: "set_depot" } });
+    expect(ask).toMatchObject({ action: "set", name: "North" });
+    expect(ask).not.toHaveProperty("zones");
+    const lane = await call("change_depot_lane", {
+      project_id: PROJECT,
+      base_version: 3,
+      depot: "dp1",
+      lane: "l1",
+      slots: 2,
+    });
+    expect(lane.json.depots[0].ask).toEqual({ action: "lane", depot: "dp1", lane: "l1", slots: 2 });
+    const stale = await call("remove_depot", { project_id: PROJECT, base_version: 2, depot: "dp1" });
+    expect(stale.text).toContain("nothing was saved");
+    const ro = await connect(["project:read"], { listing: true });
+    expect((await ro.client.listTools()).tools.map((t) => t.name)).not.toContain("set_depot");
   });
 });

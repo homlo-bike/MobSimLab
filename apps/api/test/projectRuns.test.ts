@@ -756,6 +756,45 @@ describe.skipIf(!projectRunsBuilt())("street lines an agent adds, changes and re
     expect(moved.doc.lines[0]!.view.legs).toHaveLength(4);
   });
 
+  it("sets the depot a line uses, by id or name, or back to auto", async () => {
+    const added = await buildInThread<Done>(
+      "streetLineChange",
+      [
+        { "street-lines": null, preferences: null },
+        { action: "add", name: "Ring", points },
+      ],
+      streets([]),
+    );
+    const depots = {
+      depots: [
+        { id: "dp1", name: "North", modes: ["bus"], boundary: [], gates: [], zones: [], layout: null },
+      ],
+    };
+    const docs = { "street-lines": added.doc, preferences: null, depots };
+    const set = await buildInThread<{ doc: { lines: Record<string, unknown>[] } }>(
+      "streetLineChange",
+      [docs, { action: "change", line: "Ring", depot: "north" }],
+      streets([]),
+    );
+    expect(set.doc.lines[0]).toMatchObject({ depotId: "dp1", depotAuto: false });
+    const auto = await buildInThread<{ doc: { lines: Record<string, unknown>[] } }>(
+      "streetLineChange",
+      [
+        { ...docs, "street-lines": set.doc },
+        { action: "change", line: "Ring", depot: "auto" },
+      ],
+      streets([]),
+    );
+    expect(auto.doc.lines[0]!.depotAuto).toBe(true);
+    await expect(
+      buildInThread(
+        "streetLineChange",
+        [docs, { action: "change", line: "Ring", depot: "South" }],
+        streets([]),
+      ),
+    ).rejects.toThrow("no depots match");
+  });
+
   it("removes a line, and names the lines there are when one is not found", async () => {
     const added = await buildInThread<Done>(
       "streetLineChange",
@@ -1262,5 +1301,76 @@ describe.skipIf(!projectRunsBuilt())("the map an agent looks at", () => {
     );
     expect(v.counts.streets).toBeUndefined();
     expect(v.notes[0]).toContain("smaller area");
+  });
+});
+
+describe.skipIf(!projectRunsBuilt())("the depots an agent makes and changes", () => {
+  const none = async (name: string) => {
+    throw new Error(`unexpected data call ${name}`);
+  };
+  // A 120 m × 80 m plot at 7.0 E, 50.0 N, with its gate on the south side.
+  const o: [number, number] = [7.0, 50.0];
+  const at = (x: number, y: number): [number, number] => [
+    o[0] + x / (111_320 * Math.cos((o[1] * Math.PI) / 180)),
+    o[1] + y / 111_320,
+  ];
+  const outline = [at(0, 0), at(120, 0), at(120, 80), at(0, 80)];
+  type Depot = {
+    id: string;
+    name: string;
+    area_m2: number;
+    gates: { kind: string }[];
+    zones: { kind: string }[];
+    layout: { lanes: { id: string; slots: number; entry: [number, number] }[] } | null;
+    checks: { issues: { severity: string; message: string }[]; slots: { parking: number } } | null;
+    sizing?: { area_m2: number } | null;
+  };
+  type Done = { doc: { depots: Depot[] } | null; depots: Depot[]; layout_issues?: unknown[] };
+
+  it("makes a depot laid out by Auto layout, with the tool's checks", async () => {
+    const r = await buildInThread<Done>(
+      "depotEdit",
+      [
+        { depots: null, "street-lines": null, preferences: null, fleet: null },
+        [],
+        { action: "set", name: "North", outline, gates: [{ kind: "both", at: at(60, -3) }] },
+      ],
+      none,
+    );
+    const d = r.depots[0]!;
+    expect(d.name).toBe("North");
+    expect(d.area_m2).toBeGreaterThan(9000);
+    expect(d.zones.map((z) => z.kind)).toEqual(["parking"]);
+    expect(d.layout!.lanes.length).toBeGreaterThan(0);
+    expect(d.checks!.slots.parking).toBeGreaterThan(10);
+    expect(r.doc!.depots).toHaveLength(1);
+
+    // Read with Dynamic sizing; then shrink a lane, then remove the depot.
+    const docs = { depots: r.doc, "street-lines": null, preferences: null, fleet: null };
+    const read = await buildInThread<Done>("depotEdit", [docs, [], { action: "read", sizing: true }], none);
+    expect(read.doc).toBeNull();
+    expect(read.depots[0]!).toHaveProperty("sizing");
+    const lane = d.layout!.lanes[0]!;
+    const fewer = await buildInThread<Done>(
+      "depotEdit",
+      [docs, [], { action: "lane", depot: "north", lane: lane.id, slots: 1 }],
+      none,
+    );
+    expect(fewer.depots[0]!.layout!.lanes.find((l) => l.id === lane.id)!.slots).toBe(1);
+    const gone = await buildInThread<Done>("depotEdit", [docs, [], { action: "remove", depot: d.id }], none);
+    expect(gone.doc!.depots).toEqual([]);
+  });
+
+  it("refuses what the tool would not do, saying why", async () => {
+    const empty = { depots: null, "street-lines": null, preferences: null, fleet: null };
+    await expect(buildInThread("depotEdit", [empty, [], { action: "set", name: "X" }], none)).rejects.toThrow(
+      "needs its outline",
+    );
+    await expect(buildInThread("depotEdit", [empty, [], { action: "set", outline }], none)).rejects.toThrow(
+      "at least one gate",
+    );
+    await expect(
+      buildInThread("depotEdit", [empty, [], { action: "remove", depot: "x" }], none),
+    ).rejects.toThrow("no depot x");
   });
 });
