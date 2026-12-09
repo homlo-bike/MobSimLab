@@ -11,6 +11,9 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checks.customGroup": "Eigene Regeln",
+  "checks.customMin": "{rule}: {what} ist {value}, weniger als das Minimum von {limit}.",
+  "checks.customMax": "{rule}: {what} ist {value}, mehr als das Maximum von {limit}.",
   "checkRule.brt_corridor": "Anlage des BRT-Korridors",
   "checks.brtSide":
     "{line}: Die Busspur liegt am Fahrbahnrand, wo abbiegender und parkender Verkehr und Lieferungen stören. Der BRT Standard bewertet eine Busspur in Straßenmitte am besten.",

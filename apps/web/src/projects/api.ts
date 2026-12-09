@@ -36,6 +36,8 @@ export interface Project {
   memberCount: number;
   /** Private: only members open it. Public: anyone signed in to this MobSimLab opens it read-only. */
   visibility: "private" | "public";
+  /** The agents chat's shared tab is open to every member and their agents; absent from older servers. */
+  agentChatShared?: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;

@@ -69,6 +69,9 @@ export function SessionProject({
         </label>
       </div>
       <span className="mt-1 block text-slate-600">{t("session.help")}</span>
+      <span className="mt-1 block text-slate-600" data-testid="session-chat-note">
+        {t("agentChat.newAgentNote")}
+      </span>
     </fieldset>
   );
 }

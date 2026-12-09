@@ -11,6 +11,9 @@ export const workspaceUiJa = {
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",
+  "checks.customGroup": "独自のルール",
+  "checks.customMin": "{rule}：{what} は {value} で、最小値 {limit} を下回っています。",
+  "checks.customMax": "{rule}：{what} は {value} で、最大値 {limit} を超えています。",
   "checkRule.brt_corridor": "BRT 回廊の配置",
   "checks.brtSide":
     "{line}：専用レーンが縁石沿いにあり、右左折車、駐車車両、荷さばきが妨げになります。BRT Standard は道路中央の専用レーンを最も高く評価します。",

@@ -25,6 +25,7 @@ import { TerrainModule } from "../terrain/terrain.module";
 import { ProjectRunsService } from "../simulation/project-runs";
 import { SimulationModule } from "../simulation/simulation.module";
 import { AccessService } from "./access.service";
+import { AgentEditsService } from "./edits.service";
 import { AgentsController } from "./agents.controller";
 import { AssignmentsController } from "./assignments.controller";
 import { AssignmentsService } from "./assignments.service";
@@ -64,6 +65,8 @@ import { ScenariosService } from "./scenarios.service";
     AgentChatService,
     AnalysisService,
     AccessService,
+    // What agents changed, with undo, and their proposals (Connected agents).
+    AgentEditsService,
     NetworkService,
     ProjectResultsService,
     MslabContentsService,

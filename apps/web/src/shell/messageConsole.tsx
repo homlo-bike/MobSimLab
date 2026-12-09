@@ -700,14 +700,16 @@ export function MessageConsole({
               aria-controls={`${ids}-agents-panel`}
               aria-label={
                 agentChat.unseen > 0
-                  ? t("agentChat.newCount", { count: agentChat.unseen })
-                  : t("agentChat.tab")
+                  ? t(agentChat.shared ? "agentChat.newCountShared" : "agentChat.newCount", {
+                      count: agentChat.unseen,
+                    })
+                  : t(agentChat.shared ? "agentChat.tabShared" : "agentChat.tab")
               }
               className={tabClass(tab === "agents")}
               onClick={() => choose("agents")}
               data-testid="console-agents-tab"
             >
-              {t("agentChat.tab")}
+              {t(agentChat.shared ? "agentChat.tabShared" : "agentChat.tab")}
               <span
                 className={`rounded-full px-2 text-xs font-normal tabular-nums ${agentChat.unseen > 0 ? "bg-violet-600 text-white" : "bg-slate-200 text-slate-700"}`}
               >

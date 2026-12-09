@@ -6,8 +6,10 @@ import { get, send } from "../session/api";
 import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer";
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
+import { AgentChanges } from "./AgentChanges";
 import { ConnectionSettings } from "./ConnectionSettings";
 import { AgentOffers } from "./AgentOffers";
+import { Proposals } from "./Proposals";
 
 /** A registered OAuth client, as Admins see it. */
 interface AgentClient {
@@ -85,6 +87,8 @@ export function AgentsPanel({
   const [opened, setOpened] = useState<string | null>(null);
   // The projects a new token's session works in, or an account session; chosen on purpose.
   const [tokenProject, setTokenProject] = useState<SessionChoice>([]);
+  // The connection whose changes (with undo) are open.
+  const [changesOf, setChangesOf] = useState<string | null>(null);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const admin = role === "owner" || role === "admin";
@@ -195,6 +199,7 @@ export function AgentsPanel({
             </code>
           </section>
         )}
+        {allowed && <Proposals csrfToken={csrfToken} />}
         {allowed && (
           <AgentOffers
             csrfToken={csrfToken}
@@ -226,6 +231,14 @@ export function AgentsPanel({
                     <button
                       type="button"
                       className="btn ms-auto"
+                      aria-expanded={changesOf === c.id}
+                      onClick={() => setChangesOf(changesOf === c.id ? null : c.id)}
+                    >
+                      {t("agentx.changes")}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
                       aria-expanded={opened === c.id}
                       onClick={() => setOpened(opened === c.id ? null : c.id)}
                     >
@@ -265,6 +278,7 @@ export function AgentsPanel({
                     {c.expiresAt && t("agents.expires", { when: when(c.expiresAt) })}
                   </div>
                   {opened === c.id && <ConnectionSettings connectionId={c.id} csrfToken={csrfToken} />}
+                  {changesOf === c.id && <AgentChanges connectionId={c.id} csrfToken={csrfToken} />}
                   {c.recentActions.length > 0 && (
                     <div className="text-slate-600">
                       {t("agents.recent", {

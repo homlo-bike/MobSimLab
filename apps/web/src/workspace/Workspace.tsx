@@ -112,6 +112,8 @@ import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
 import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
 import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
+import { CustomRuleChecks } from "./CustomRuleChecks";
+import { customRulesFrom } from "./customRules";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -186,6 +188,7 @@ import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
 import { useAgentChat } from "../features/agent-chat/chat";
+import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -872,6 +875,7 @@ export function Workspace({
   const currency = currencyState.currency;
   const delays: DelayShares = useByValue(delaysFrom, preferences);
   const designValues: Record<string, number> = useByValue(designValuesFrom, preferences);
+  const customRules = useByValue(customRulesFrom, preferences);
   // The project's weekday service day (Calendar and years): the tools' peak windows, and the first and last
   // departure of lines without their own. Set before the tools render; back to the default when the project closes.
   const weekday: ServiceDay = useByValue((p) => serviceDayFor(calendarFrom(p), "weekday"), preferences);
@@ -1067,7 +1071,7 @@ export function Workspace({
     if (source === "project-area") return onTab("preferences");
     // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
     if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
-    if (source === "platform-width") return onTab("preferences");
+    if (source === "platform-width" || source === "custom-rules") return onTab("preferences");
     if (source === "stop-length" || source === "stop-step" || source === "brt-corridor") return onTab("gis");
     if (tab !== "create") onTab("create");
     if (source === "street") {
@@ -1790,6 +1794,7 @@ export function Workspace({
                 climateLines={climateLines}
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
+                chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
                 imports={
                   drawings.loaded && editable ? (
                     <Suspense fallback={null}>
@@ -2154,6 +2159,9 @@ export function Workspace({
                 {project && <PlatformWidthChecks railway={railway} values={designValues} />}
                 {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
                 {project && <BrtChecks streetLines={streetLines} />}
+                {project && (
+                  <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
+                )}
                 {areaView && (
                   <AreaChecks
                     polygons={areaView.polygons}

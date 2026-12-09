@@ -3,7 +3,7 @@ import { useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import { get, send } from "../session/api";
 
-type Access = "write" | "read" | "none";
+type Access = "write" | "propose" | "read" | "none";
 
 /** What the person set for one agent connection, as the API gives it (ADR-0035, agent extras). */
 interface Settings {
@@ -21,7 +21,7 @@ interface ProjectRow {
   name: string;
 }
 
-const ACCESS: Access[] = ["write", "read", "none"];
+const ACCESS: Access[] = ["write", "propose", "read", "none"];
 const select = "min-h-9 rounded border border-slate-300 bg-white px-2";
 
 /** Purpose: a whole number from a limit field, or null when it is empty (no limit). */
@@ -118,6 +118,7 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
       <section aria-label={t("agentx.projects")} className="space-y-2">
         <h4 className="caps">{t("agentx.projects")}</h4>
         <p className="text-slate-600">{t("agentx.accessHelp")}</p>
+        <p className="text-slate-600">{t("agentx.proposeHelp")}</p>
         {/* A projects session lists exactly its own projects: each has a setting, none is added or removed. */}
         <ul className="space-y-1" data-testid={bound ? "bound-projects" : undefined}>
           {s.projects.map((p) => (

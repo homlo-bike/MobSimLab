@@ -8,7 +8,16 @@ import {
   Optional,
 } from "@nestjs/common";
 import { sql } from "kysely";
-import { agentAccess, grantMadeProject, NO_ACCESS, READ_ONLY } from "../agents/agent-call";
+import { draftParts, proposeDraft, recordEdit } from "../agents/edits";
+import {
+  agentAccess,
+  agentCall,
+  grantMadeProject,
+  NO_ACCESS,
+  NOT_PROPOSABLE,
+  READ_ONLY,
+  refuseWhenProposing,
+} from "../agents/agent-call";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { LiveHub } from "../collab/live.hub";
 import {
@@ -55,6 +64,8 @@ export interface ProjectSummary {
   memberCount: number;
   /** Private: only members open it. Public: anyone signed in to this instance can open it read-only. */
   visibility: ProjectVisibility;
+  /** The agents chat's shared tab is open to every member and their agents: new members see its history. */
+  agentChatShared: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;
@@ -265,6 +276,7 @@ export class ProjectsService {
   ): Promise<ProjectSummary> {
     await this.db.transaction().execute(async (tx) => {
       const { row } = await this.load(actor, id, "edit", tx, true);
+      refuseWhenProposing(id);
       const before = {
         name: row.name,
         description: row.description,
@@ -560,6 +572,36 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: open the shared tab of the agents chat to every member and all their agent sessions in the project, or
+   * close it again so each person's shared tab is their own (ADR-0035, migration 0036). Owners only.
+   * Side effects: audit `project.agent_chat_shared_changed` when it changes.
+   */
+  async setAgentChatShared(actor: ProjectActor, id: string, shared: boolean): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const row = await tx
+        .selectFrom("project.project")
+        .select("agent_chat_shared")
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.agent_chat_shared === shared) return;
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_shared: shared })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.agent_chat_shared_changed",
+        { shared: row.agent_chat_shared },
+        { shared },
+        tx,
+      );
+    });
+  }
+
+  /**
    * Purpose: check that the caller may perform `action` on a project, for other modules' project routes
    * (simulation runs). Same answers as the project routes: 404 when the caller cannot read it, 403 when the
    * role does not allow the action. Output: the caller's effective role.
@@ -584,6 +626,17 @@ export class ProjectsService {
     const out: Partial<Record<DrawingKind, ProjectDrawing>> = {};
     for (const r of rows)
       if (Object.hasOwn(DRAWING_KINDS, r.kind)) out[r.kind as DrawingKind] = this.drawing(r);
+    // An agent that proposes its changes reads its proposal's parts in place of the saved ones.
+    for (const d of await this.drafts(id))
+      if (Object.hasOwn(DRAWING_KINDS, d.kind) && (!kind || d.kind === kind))
+        out[d.kind as DrawingKind] = {
+          kind: d.kind as DrawingKind,
+          schemaVersion: DRAWING_KINDS[d.kind as DrawingKind].schemaVersion,
+          doc: d.doc,
+          version: d.version,
+          updatedAt: d.updatedAt.toISOString(),
+          updatedBy: { id: actor.userId, displayName: null },
+        };
     return out;
   }
 
@@ -611,8 +664,21 @@ export class ProjectsService {
       .where("d.project_id", "=", id)
       .orderBy("d.kind")
       .execute();
+    const drafts = new Map((await this.drafts(id)).map((d) => [d.kind, d]));
+    for (const d of drafts.values())
+      if (!rows.some((r) => r.kind === d.kind))
+        rows.push({
+          kind: d.kind,
+          schema_version: 1,
+          version: d.version,
+          updated_at: d.updatedAt,
+          updated_by: actor.userId,
+          updated_by_name: null,
+          bytes: 0,
+        });
     return rows
       .filter((r) => Object.hasOwn(DRAWING_KINDS, r.kind))
+      .map((r) => (drafts.get(r.kind) ? { ...r, ...this.draftRow(drafts.get(r.kind)!, actor.userId) } : r))
       .map((r) => ({
         kind: r.kind as DrawingKind,
         schemaVersion: r.schema_version,
@@ -641,6 +707,9 @@ export class ProjectsService {
     baseVersion: number | null,
   ): Promise<ProjectDrawing> {
     const json = JSON.stringify(doc);
+    // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
+    if (actor.agent && agentAccess(id) === "propose")
+      return this.proposeDrawing(actor, id, kind, doc, baseVersion);
     await this.db.transaction().execute(async (tx) => {
       await this.load(actor, id, "edit", tx, true);
       const cur = await this.drawingQuery(tx)
@@ -681,6 +750,17 @@ export class ProjectsService {
           })
           .execute();
       await tx.updateTable("project.project").set({ updated_at: now }).where("id", "=", id).execute();
+      // What an agent changes is kept with what it replaced, so its person can undo it.
+      if (actor.agent)
+        await recordEdit(tx, {
+          connectionId: actor.agent.connectionId,
+          userId: actor.userId,
+          projectId: id,
+          kind,
+          tool: actor.agent.tool,
+          before: cur ? { version: cur.version, doc: cur.doc } : null,
+          afterVersion: (cur?.version ?? 0) + 1,
+        });
       await this.log(
         actor,
         id,
@@ -728,6 +808,95 @@ export class ProjectsService {
       ...(actor.agent ? { agent: { client: actor.agent.client, tool: actor.agent.tool } } : {}),
     });
     return saved;
+  }
+
+  /**
+   * Purpose: save an agent's change of a part into its open proposal for the project, not the project
+   * (ADR-0035, agent extras). Same checks as saveDrawing: role, and the version the agent started from, which is
+   * the proposal's own version of the part once the proposal has changed it.
+   * Output: the part as the agent now reads it, with the proposal's version. Side effects: audit
+   * `project.drawing_proposed` (kind, versions, size and the agent); nobody else's view changes.
+   */
+  private async proposeDrawing(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    doc: unknown,
+    baseVersion: number | null,
+  ): Promise<ProjectDrawing> {
+    const agent = actor.agent!;
+    const json = JSON.stringify(doc);
+    const version = await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "edit", tx);
+      const cur = await this.drawingQuery(tx)
+        .where("d.project_id", "=", id)
+        .where("d.kind", "=", kind)
+        .executeTakeFirst();
+      const r = await proposeDraft(tx, {
+        connectionId: agent.connectionId,
+        userId: actor.userId,
+        clientName: agent.client,
+        projectId: id,
+        kind,
+        tool: agent.tool,
+        doc,
+        baseVersion,
+        saved: cur ? { version: cur.version } : null,
+      });
+      if (r === "conflict")
+        throw new ConflictException({
+          message: "someone else saved this drawing since you opened it",
+          current: null,
+        });
+      await this.log(
+        actor,
+        id,
+        "project.drawing_proposed",
+        null,
+        { kind, proposal: r.proposalId, version: r.version, bytes: Buffer.byteLength(json), agent },
+        tx,
+      );
+      return r.version;
+    });
+    return {
+      kind,
+      schemaVersion: DRAWING_KINDS[kind].schemaVersion,
+      doc,
+      version,
+      updatedAt: new Date().toISOString(),
+      updatedBy: { id: actor.userId, displayName: null },
+    };
+  }
+
+  /**
+   * Purpose: take a part away again that an agent saved for the first time, when its person undoes the agent's
+   * session (the project then has the part as before: never saved). Owners and Editors.
+   * Inputs: the part, and the version it must still be at (null: whatever it is at).
+   * Output: false when the part is at another version (someone saved since). Side effects: deletes the part and
+   * audit `project.drawing_removed`; windows with the project open keep their copy until they load it again.
+   */
+  async removeDrawing(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    expectedVersion: number | null,
+  ): Promise<boolean> {
+    const removed = await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "edit", tx, true);
+      const cur = await tx
+        .selectFrom("project.drawing")
+        .select("version")
+        .where("project_id", "=", id)
+        .where("kind", "=", kind)
+        .executeTakeFirst();
+      if (!cur) return true;
+      if (expectedVersion !== null && cur.version !== expectedVersion) return false;
+      await tx.deleteFrom("project.drawing").where("project_id", "=", id).where("kind", "=", kind).execute();
+      await tx.updateTable("project.project").set({ updated_at: new Date() }).where("id", "=", id).execute();
+      await this.log(actor, id, "project.drawing_removed", { kind, version: cur.version }, null, tx);
+      return true;
+    });
+    return removed;
   }
 
   /**
@@ -802,6 +971,23 @@ export class ProjectsService {
 
   // ---------------------------------------------------------------------------------------------------------
 
+  /** Purpose: the open proposal's parts of the agent calling, when it proposes its changes to this project. */
+  private async drafts(id: string) {
+    const call = agentCall();
+    if (!call || agentAccess(id) !== "propose") return [];
+    return draftParts(this.db, call.connectionId, id);
+  }
+
+  private draftRow(d: { version: number; doc: unknown; updatedAt: Date }, userId: string) {
+    return {
+      version: d.version,
+      updated_at: d.updatedAt,
+      updated_by: userId,
+      updated_by_name: null,
+      bytes: Buffer.byteLength(JSON.stringify(d.doc)),
+    };
+  }
+
   private drawingQuery(db: Database) {
     return db
       .selectFrom("project.drawing as d")
@@ -850,6 +1036,7 @@ export class ProjectsService {
         "p.area_name",
         "p.modes",
         "p.visibility",
+        "p.agent_chat_shared",
         "p.created_at",
         "p.updated_at",
         "p.archived_at",
@@ -924,6 +1111,8 @@ export class ProjectsService {
     const agent = agentAccess(id);
     if (agent === "none") throw new ForbiddenException(NO_ACCESS);
     if (agent === "read" && action !== "read") throw new ForbiddenException(READ_ONLY);
+    // Settings only the Owner changes cannot be proposed; saved parts go to the proposal (saveDrawing).
+    if (agent === "propose" && action === "manage") throw new ForbiddenException(NOT_PROPOSABLE);
     return { row, role, viaPublic };
   }
 
@@ -946,6 +1135,7 @@ export class ProjectsService {
       area_name: string | null;
       modes: string[];
       visibility: ProjectVisibility;
+      agent_chat_shared: boolean;
       created_at: Date;
       updated_at: Date;
       archived_at: Date | null;
@@ -968,6 +1158,7 @@ export class ProjectsService {
       owner: { id: r.owner_id, displayName: r.owner_name },
       memberCount: Number(r.member_count),
       visibility: r.visibility,
+      agentChatShared: r.agent_chat_shared,
       createdAt: r.created_at.toISOString(),
       updatedAt: r.updated_at.toISOString(),
       archivedAt: iso(r.archived_at),

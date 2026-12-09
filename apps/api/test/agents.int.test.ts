@@ -618,6 +618,67 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect((await as("alice").get(`/api/projects/${other}/agent-chat`)).body.messages).toEqual([]);
   });
 
+  it("opens the shared tab to every member, keeps private tabs private, and carries mentions", async () => {
+    await login("bea");
+    const su = await db.superuser();
+    await su.query(
+      "UPDATE iam.user SET status = 'active', instance_role = 'user' WHERE email = 'bea@example.org'",
+    );
+    await su.end();
+    await login("bea");
+    expect(
+      (
+        await as("alice").post(`/api/projects/${home}/members`, {
+          email: "bea@example.org",
+          role: "commenter",
+        })
+      ).status,
+    ).toBe(201);
+    const url = `/api/projects/${home}/agent-chat`;
+    // Closed: each person's shared tab is their own.
+    const closed = await as("bea").get(url);
+    expect(closed.status).toBe(200);
+    expect(closed.body.shared).toBe(false);
+    expect(closed.body.messages).toEqual([]);
+    // Only Owners open it.
+    expect((await as("bea").put(`${url}/shared`, { shared: true })).status).toBe(403);
+    expect((await as("alice").put(`${url}/shared`, { shared: true })).status).toBe(200);
+    const open = await as("bea").get(url);
+    expect(open.body).toMatchObject({ shared: true, canShare: false, canWriteShared: true });
+    expect(open.body.messages.some((m: { body: string }) => m.body === "Check the bus stops")).toBe(true);
+    const alice = open.body.participants.people.find((p: { name: string }) => p.name !== "") as {
+      id: string;
+    };
+    expect(alice).toBeDefined();
+    // Bea mentions Alice's agent; the agent sees it as another member's message directed at it.
+    const agentId = (await as("alice").get(url)).body.agents[0].id as string;
+    const mention = await as("bea").post(url, {
+      text: "@Claude please look at stop 4",
+      mentions: { people: [], agents: [agentId] },
+    });
+    expect(mention.status).toBe(201);
+    // A mention of someone outside the chat is refused.
+    expect(
+      (
+        await as("bea").post(url, {
+          text: "@nobody",
+          mentions: { people: ["00000000-0000-4000-8000-000000000009"], agents: [] },
+        })
+      ).status,
+    ).toBe(400);
+    // Alice writes privately to her agent; Bea never sees it, and Bea cannot write to Alice's agent.
+    expect((await as("alice").post(url, { text: "Just between us", to: agentId })).status).toBe(201);
+    expect((await as("bea").post(url, { text: "Sneaky", to: agentId })).status).toBe(400);
+    const beaSees = (await as("bea").get(url)).body.messages.map((m: { body: string }) => m.body);
+    expect(beaSees).toContain("@Claude please look at stop 4");
+    expect(beaSees).not.toContain("Just between us");
+    // The new member's message shows in Alice's view with Bea's name; closing the tab hides it again.
+    expect((await as("alice").put(`${url}/shared`, { shared: false })).status).toBe(200);
+    expect((await as("alice").get(url)).body.messages.map((m: { body: string }) => m.body)).not.toContain(
+      "@Claude please look at stop 4",
+    );
+  });
+
   it("refuses a bad batch as a whole", async () => {
     const r = await tool(tokens.access_token, "apply_changes", {
       scenario_id: scenario,

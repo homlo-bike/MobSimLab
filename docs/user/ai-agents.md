@@ -221,7 +221,16 @@ The agent sees the people too. `read_live_project` tells it who has the project 
 
 ### Talking with your agents
 
-The message console has an **Agents** tab in each project, for people who may connect agents. It is a chat between you and your agent sessions of this project. You write there, and your agents read it with `read_chat_messages`. With `wait_s` they can wait up to 50 seconds for your next message, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it. The tab counts agent messages you have not seen yet. The chat is private: no other member of the project and none of their agents can read or write it, and a session of another project cannot reach it. It is kept with the project.
+The message console has an **Agents** tab in each project, for people who may connect agents. It has an **All** tab and one private tab for each of your agent sessions in the project.
+
+- **All** is your chat with all your agent sessions of this project. Every one of them reads it, so they can coordinate with each other. Your agents read it with `read_chat_messages`; with `wait_s` they wait up to 50 seconds for your next message or a message that mentions them, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it.
+- **A private tab** is between you and one agent session. No other agent, not even your own, and no other person reads it. An agent writes there with `send_chat_message` and `private: true`.
+- **@mentions.** Type `@` in the All tab to pick a person or an agent; the message is directed at them, and everyone in the tab still reads it. Messages that mention you are marked, and an agent sees `to_you` on messages that mention it.
+- **Filter and search.** Show everything, only people, only agents, mentions of you, or your own and your agents' messages, and search the text, the names and the agents.
+
+The tab counts new messages from others. A session of another project cannot reach the chat, and it is kept with the project.
+
+**One chat for the whole project.** In **Project preferences → Project chat**, an Owner can open the All tab to every member and all their agents. The tab is then called **Chat** and shows for every member, also those who use no agents, so people can talk with each other there too. Members and agents who join later read its earlier messages, and the Share dialog and the agent consent page say so. Owners, Editors and Commenters write in it; Viewers read it. Private tabs stay private. An agent takes requests only from its own person: messages from other members and their agents are information for it, marked as theirs, and never widen what it may do. Closing the setting again makes each person's All tab their own once more.
 
 ### Looking at the map
 
@@ -250,8 +259,16 @@ A line is measured again when the drawing changes.
 
 In **Connected agents**, **Settings** next to a connection sets what that agent may do. It takes effect on the agent's next call, and every change is in the audit trail.
 
-- **Projects:** a session in chosen projects lists exactly those, each with its own setting: **Use and change**, **Read only** or **Hidden** (the session can then do nothing there until you change it back); you cannot add or remove projects of a session. For an account session, each project can be **Use and change**, **Read only** or **Hidden**, and **Other projects** sets the rest; this decides which projects it lists and may copy. Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
+- **Projects:** each project can be **Use and change**, **Propose changes**, **Read only** or **Hidden** for the agent. A session in chosen projects lists exactly those, each with its own setting (Hidden: the session can then do nothing there until you change it back); you cannot add or remove projects of a session. For an account session, **Other projects** sets the rest; this decides which projects it lists and may copy. Propose changes: see [Proposals](#proposals). Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
 - **Daily limits:** the most runs the agent may start on the background worker in 24 hours, and the most worker minutes its runs of the last 24 hours may use. Leave a field empty for no limit. The window shows what the agent used in the last 24 hours. A run already going is not stopped when the limit is reached; the next one is refused with the reason. The limit of 2 runs at once applies either way.
+
+### Undoing what an agent changed
+
+**Changes** next to a connection lists what the agent changed in the project's saved parts (railway, street lines, timetable, cost settings and the other parts the editors save) in the last 30 days. Saves in one project with no more than 30 minutes between them form one session. **Undo** puts every part the session changed back to what it was before the session's first save; a part the agent saved for the first time is removed. When someone saved one of those parts after the agent, Undo first names the parts and asks; **Undo anyway** also replaces those later changes. An undo is saved as your change and is in the audit trail. Other things an agent does, such as comments, runs, imported data or new projects, are not in this list; they are in the audit trail.
+
+### Proposals
+
+With **Propose changes**, what the agent saves to the project's saved parts is not saved but kept as a proposal, one per connection and project, which the agent can keep changing. The agent itself sees its proposed version when it reads the project, so it can build on it. Other changes, such as comments, imports, settings or project data that are not saved parts, are refused with the reason; it may still start runs. Open proposals are shown at the top of **AI agents**, with what each part would change. **Accept** saves the proposal as your change; **Reject** drops it. When someone saved a part since the agent started from it, Accept first asks, and **Accept anyway** replaces those changes.
 
 ### Waiting for runs
 

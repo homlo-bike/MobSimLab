@@ -10,6 +10,9 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checks.customGroup": "নিজের নিয়ম",
+  "checks.customMin": "{rule}: {what} হলো {value}, ন্যূনতম {limit}-এর চেয়ে কম।",
+  "checks.customMax": "{rule}: {what} হলো {value}, সর্বোচ্চ {limit}-এর চেয়ে বেশি।",
   "checkRule.brt_corridor": "BRT করিডোরের বিন্যাস",
   "checks.brtSide":
     "{line}: বাসপথ কার্ব বরাবর চলে, যেখানে বাঁক নেওয়া ও পার্ক করা যান এবং ডেলিভারি বাধা দেয়। BRT Standard রাস্তার মাঝখানের বাসপথকে সর্বোচ্চ নম্বর দেয়।",
