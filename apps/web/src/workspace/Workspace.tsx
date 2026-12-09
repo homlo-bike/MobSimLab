@@ -187,6 +187,8 @@ import { PeerOutlines } from "../collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
+import { useAgentChat } from "../features/agent-chat/chat";
+import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -825,6 +827,16 @@ export function Workspace({
     },
     [projectId, onOpenProject],
   );
+  // The person's chat with their AI agents in this project, for the console's Agents tab.
+  const chatApi = useMemo(
+    () => (!STATIC_VIEWER && typeof api.agentChat === "function" ? api.agentChat(projectId) : null),
+    [api, projectId],
+  );
+  const chatLive = useMemo(
+    () => ({ ping: live.chatPing, connected: live.connected }),
+    [live.chatPing, live.connected],
+  );
+  const agentChat = useAgentChat(chatApi, projectId, chatLive);
   // The new comments for the console's Comments tab (App settings), where comments can be followed.
   const consoleComments = noticesApi
     ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
@@ -1762,7 +1774,7 @@ export function Workspace({
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          {onMap && <MessageConsole comments={consoleComments} />}
+          {onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
         </div>
 
         {!onMap && project && tab === "preferences" && (
@@ -1786,6 +1798,7 @@ export function Workspace({
                 climateLines={climateLines}
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
+                chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
                 imports={
                   drawings.loaded && editable ? (
                     <Suspense fallback={null}>
@@ -2078,7 +2091,7 @@ export function Workspace({
         />
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
-      {!onMap && <MessageConsole comments={consoleComments} />}
+      {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}

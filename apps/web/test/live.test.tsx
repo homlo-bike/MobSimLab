@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fitReport, fitShape, type Peer, type Shape, shapeBounds } from "../src/collab/live";
+import { fitReport, fitShape, type Peer, type Shape, shapeBounds, useLive } from "../src/collab/live";
 import { reportedKind } from "../src/collab/ShareReport";
 import { PeerOutlines, peerFeatures } from "../src/collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../src/collab/PeopleBar";
@@ -350,5 +350,24 @@ describe("drawings someone else saved", () => {
     act(() => h.result.current.remoteSaved("railway", 6, "Ana Kovač"));
     await waitFor(() => expect(h.result.current.doc("railway")).toEqual({ stations: [1, 9] }));
     expect(h.result.current.canUndo).toBe(false);
+  });
+});
+
+describe("the live connection's chat pings", () => {
+  it("counts each ping that the agents chat changed", () => {
+    const handlers: Record<string, (...a: unknown[]) => void> = {};
+    const socket = {
+      connected: true,
+      on: (e: string, f: (...a: unknown[]) => void) => (handlers[e] = f),
+      emit: vi.fn(),
+      removeAllListeners: vi.fn(),
+      disconnect: vi.fn(),
+    };
+    const connect = () => socket as never;
+    const h = renderHook(() => useLive("p1", true, () => {}, connect));
+    expect(h.result.current.chatPing).toBe(0);
+    act(() => handlers.chat!());
+    act(() => handlers.chat!());
+    expect(h.result.current.chatPing).toBe(2);
   });
 });

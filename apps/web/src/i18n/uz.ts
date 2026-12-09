@@ -8,6 +8,8 @@ import { apiTokensUz } from "./api-tokens/uz";
 import { liveUz } from "./live/uz";
 import { agentExtrasUz } from "./agent-extras/uz";
 import { agentSessionsUz } from "./agent-sessions/uz";
+import { agentChatUz } from "./agent-chat/uz";
+import { agentAdminUz } from "./agent-admin/uz";
 import { depotsUz } from "./depots/uz";
 import { lineDesignUz } from "./line-design/uz";
 import { geodataUz } from "./geodata/uz";
@@ -646,6 +648,8 @@ export const uz: Messages = {
   ...liveUz,
   ...agentExtrasUz,
   ...agentSessionsUz,
+  ...agentChatUz,
+  ...agentAdminUz,
   ...mslabUz,
   ...areaUz,
   ...workspaceUiUz,

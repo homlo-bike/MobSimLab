@@ -8,6 +8,8 @@ import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
 import { agentExtrasVi } from "./agent-extras/vi";
 import { agentSessionsVi } from "./agent-sessions/vi";
+import { agentChatVi } from "./agent-chat/vi";
+import { agentAdminVi } from "./agent-admin/vi";
 import { depotsVi } from "./depots/vi";
 import { lineDesignVi } from "./line-design/vi";
 import { geodataVi } from "./geodata/vi";
@@ -635,6 +637,8 @@ export const vi: Messages = {
   ...liveVi,
   ...agentExtrasVi,
   ...agentSessionsVi,
+  ...agentChatVi,
+  ...agentAdminVi,
   ...mslabVi,
   ...areaVi,
   ...workspaceUiVi,

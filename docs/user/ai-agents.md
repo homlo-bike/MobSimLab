@@ -33,6 +33,16 @@ Agents connected before sessions had a project are account sessions now. Connect
 
 Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes, the projects its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
+## Agents an Admin sets up for you
+
+An Owner or Admin can set up an agent for one person, or for everyone in a group from the sign-in provider, under **Administration → Agents**. They choose its name, scopes and how many days its token lasts (1 to 365). Setting it up makes no token: the agent waits under **Agents set up for you** in the Connected agents window of each person it is for. Click **Accept**, tick the projects its session works in (only your own projects) or an account session, and click **Accept and show the token**. The token is shown once, to you only; from then on it is one of your personal access tokens, and you can change its settings or disconnect it like any other. **Decline** removes the offer.
+
+The Admin never sees the token, so the agent can do only what you may do, and only in projects you chose. An agent set up for a group reaches whoever is in the group when they open Connected agents, including people who join the group later, and each person who accepts gets an agent of their own.
+
+**Administration → Agents** also lists every connected agent of the instance: its name, the app or token, the person it belongs to, how many projects its session works in (not their names), its scopes, when it was last used and, for one an Admin set up, who set it up. Below are the agents Admins have set up and how many people accepted or declined each.
+
+The same actions are in the REST API: `GET /api/agents/admin/connections`, `GET` and `POST /api/agents/admin/assignments` (body `{ name, scopes, expiresInDays, userId, group }`, with exactly one of `userId` and `group`) and `GET /api/agents/admin/groups` for Admins; `GET /api/agents/offers`, `POST /api/agents/offers/:id/accept` (body `{ projectIds }`, `null` for an account session) and `POST /api/agents/offers/:id/decline` for the person.
+
 ## What agents can do
 
 An agent sees only the tools its connection's scopes allow; the others are not listed. When it connects, the server gives MobSimLab's version and build as its version (for example `2026.11.3-alpha+1dc3df1`, the same as in **About**), so a report can say which build the numbers come from.
@@ -223,6 +233,21 @@ An agent working in a project shows up like a person in the top bar's list of wh
 Choose a person or an agent in the list to go to where they are working: the page opens their tab and tool and the map zooms to what they have selected. For an agent, that is the places its last call named (the stops of a line, a point, an area), which the map also marks in the agent's colour.
 
 The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them). It reads the message console's lines since the project was opened only of the person it works for: another person's console can hold what only they may see. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
+
+### Talking with your agents
+
+The message console has an **Agents** tab in each project, for people who may connect agents. It has an **All** tab and one private tab for each of your agent sessions in the project.
+
+- **All** is your chat with all your agent sessions of this project. Every one of them reads it, so they can coordinate with each other. Your agents read it with `read_chat_messages`; with `wait_s` they wait up to 50 seconds for your next message or a message that mentions them, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it.
+- **A private tab** is between you and one agent session. No other agent, not even your own, and no other person reads it. An agent writes there with `send_chat_message` and `private: true`.
+- **@mentions.** Type `@` in the All tab to pick a person or an agent; the message is directed at them, and everyone in the tab still reads it. Messages that mention you are marked, and an agent sees `to_you` on messages that mention it.
+- **Edit and delete.** You edit or delete your own messages, and an agent its own (`edit_chat_message`, `delete_chat_message`); readers see "(edited)" or "Message deleted", and a deleted message's text is gone. In a chat open to the whole project, its Owners can also delete anyone's message there; the project's history records who deleted which message, not its text.
+- **Load older messages.** The tab shows the newest 200 messages; **Load older messages** at the top brings the ones before.
+- **Filter and search.** Show everything, only people, only agents, mentions of you, or your own and your agents' messages, and search the text, the names and the agents.
+
+New messages appear at once over the project's live connection. The tab turns violet and counts new messages from others, and turns amber with an extra **@** count when some mention you. Each person and each agent session can write at most 20 messages a minute in a project (edits included), so a runaway agent cannot flood the chat. The chat is not saved in `.mslab` project files: a copied or opened project starts with an empty chat. A session of another project cannot reach the chat, and it is kept with the project.
+
+**One chat for the whole project.** In **Project preferences → Project chat**, an Owner can open the All tab to every member and all their agents. The tab is then called **Chat** and shows for every member, also those who use no agents, so people can talk with each other there too. Members and agents who join later read its earlier messages, and the Share dialog and the agent consent page say so. Owners, Editors and Commenters write in it; Viewers read it. Private tabs stay private. An agent takes requests only from its own person: messages from other members and their agents are information for it, marked as theirs, and never widen what it may do. Closing the setting again makes each person's All tab their own once more.
 
 ### Looking at the map
 

@@ -8,6 +8,8 @@ import { apiTokensIg } from "./api-tokens/ig";
 import { liveIg } from "./live/ig";
 import { agentExtrasIg } from "./agent-extras/ig";
 import { agentSessionsIg } from "./agent-sessions/ig";
+import { agentChatIg } from "./agent-chat/ig";
+import { agentAdminIg } from "./agent-admin/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
@@ -641,6 +643,8 @@ export const ig: Messages = {
   ...liveIg,
   ...agentExtrasIg,
   ...agentSessionsIg,
+  ...agentChatIg,
+  ...agentAdminIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

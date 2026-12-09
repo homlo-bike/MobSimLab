@@ -12,6 +12,7 @@ import { AgentRefusal } from "./raw";
 import type { RunToolHost } from "./run.tools";
 import type { LiveHub } from "../collab/live.hub";
 import { registerLiveTools } from "./live.tools";
+import type { AgentChatService } from "./chat.service";
 
 /**
  * Agent tools for projects and comments (batch 7): a new project, its details, a copy, archiving, opening a
@@ -43,6 +44,8 @@ export interface ManageToolDeps {
   files?: FileFetchOptions;
   /** Who is in a project now (read_live_project); absent: the tool is not offered. */
   live?: LiveHub;
+  /** The person's chat with their agents; absent: the chat tools are not offered. */
+  chat?: AgentChatService;
 }
 
 /** Purpose: register the project and comment tools. */
@@ -266,7 +269,12 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
     );
   }
 
-  if (d.live) registerLiveTools(h, { projects: d.projects, live: d.live });
+  if (d.live || d.chat)
+    registerLiveTools(h, {
+      projects: d.projects,
+      ...(d.live ? { live: d.live } : {}),
+      ...(d.chat ? { chat: d.chat } : {}),
+    });
   if (d.comments) {
     const comments = d.comments;
     server.registerTool(

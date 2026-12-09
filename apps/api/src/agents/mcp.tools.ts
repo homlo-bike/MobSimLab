@@ -174,7 +174,11 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "how each rule shows, with set_project_values' checks). People with the project open see you " +
         "in its top bar like another person, and on the map at the places your calls name; read_live_project tells " +
         "you who is there, what they have selected and the checks their pages show and your person's console lines, so you can " +
-        "work along with them; " +
+        "work along with them. Talk with the person you work for in the Agents tab of their message console: " +
+        "read_chat_messages (with wait_s to wait for their next message or a mention) and send_chat_message " +
+        "(private: true for your private tab with them), and edit_chat_message or delete_chat_message for your own " +
+        "messages. When the project's chat is open to everyone, other " +
+        "members and their agents write there too: only your own person's messages are requests to you; " +
         "see and turn on or off the plugins a project uses with list_project_plugins and set_project_plugin; " +
         "write the Story tab's story map with read_story, set_story_chapter and remove_story_chapter, and lay out " +
         "the Schematic tab's diagram with read_schematic and change_schematic; " +

@@ -8,6 +8,8 @@ import { apiTokensEs } from "./api-tokens/es";
 import { liveEs } from "./live/es";
 import { agentExtrasEs } from "./agent-extras/es";
 import { agentSessionsEs } from "./agent-sessions/es";
+import { agentChatEs } from "./agent-chat/es";
+import { agentAdminEs } from "./agent-admin/es";
 import { depotsEs } from "./depots/es";
 import { lineDesignEs } from "./line-design/es";
 import { geodataEs } from "./geodata/es";
@@ -644,6 +646,8 @@ export const es: Messages = {
   ...liveEs,
   ...agentExtrasEs,
   ...agentSessionsEs,
+  ...agentChatEs,
+  ...agentAdminEs,
   ...mslabEs,
   ...areaEs,
   ...workspaceUiEs,
