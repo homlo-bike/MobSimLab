@@ -1095,3 +1095,108 @@ describe.skipIf(!projectRunsBuilt())("files an agent imports, read as the page r
     await expect(imp(docs, { kind: "gtfs", file: file("f.zip", "PK") })).rejects.toThrow();
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the street layout an agent reads and changes", () => {
+  // The grid of the street line tests, with a bridge, a roundabout way and traffic lights at node 8.
+  const GRID = gridOsm()
+    .replace(
+      '<tag k="name" v="Row 0"/>',
+      '<tag k="name" v="Row 0"/><tag k="bridge" v="yes"/><tag k="layer" v="1"/>',
+    )
+    .replace('<tag k="name" v="Column 0"/>', '<tag k="name" v="Column 0"/><tag k="junction" v="roundabout"/>')
+    .replace(/<node id="8" ([^/]*)\/>/, '<node id="8" $1><tag k="highway" v="traffic_signals"/></node>');
+  const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  const [tx, ty] = [8510, 5556];
+  const data = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === tx && Number(args[1]) === ty ? GRID : EMPTY;
+  };
+  type Street = {
+    way: number;
+    name: string;
+    bridge: boolean;
+    layer: number;
+    roundabout: boolean;
+    at: [number, number];
+    effective: { traffic_lanes: number; bus_lane: boolean };
+    lanes?: unknown[];
+    verdicts?: unknown[];
+  };
+  type Junction = {
+    nodes: number[];
+    at: [number, number];
+    osm_control: string;
+    control: string;
+    crossing: boolean;
+  };
+  const BOX = [7.0, 50.0, 7.012, 50.012];
+
+  it("reads streets with bridges and roundabouts, and junctions with OSM's control", async () => {
+    const r = await buildInThread<{ streets: Street[]; junctions: Junction[]; driving_side: string }>(
+      "streetLayout",
+      [{}, { action: "read", bbox: BOX, include_lanes: true }],
+      data,
+    );
+    expect(r.driving_side).toBe("right");
+    const row0 = r.streets.find((s) => s.name === "Row 0")!;
+    expect(row0).toMatchObject({ bridge: true, layer: 1, roundabout: false });
+    expect(row0.lanes!.length).toBeGreaterThan(0);
+    expect(r.streets.find((s) => s.name === "Column 0")!.roundabout).toBe(true);
+    expect(r.junctions.length).toBeGreaterThan(0);
+    expect(r.junctions.some((j) => j.nodes.includes(8) && j.osm_control === "signals")).toBe(true);
+    await expect(
+      buildInThread("streetLayout", [{}, { action: "read", bbox: [6.9, 49.9, 7.2, 50.2] }], data),
+    ).rejects.toThrow("street tiles");
+  });
+
+  it("changes a street and a junction as the editor does", async () => {
+    const read = await buildInThread<{ streets: Street[]; junctions: Junction[] }>(
+      "streetLayout",
+      [{}, { action: "read", bbox: BOX }],
+      data,
+    );
+    const row2 = read.streets.find((s) => s.name === "Row 2")!;
+    const st = await buildInThread<{ target: string; doc: { way: number }[]; street: Street }>(
+      "streetLayout",
+      [{}, { action: "set_street", way: row2.way, at: row2.at, traffic_lanes: 1, bus_lane: true }],
+      data,
+    );
+    expect(st.target).toBe("street-setups");
+    expect(st.doc).toEqual([
+      expect.objectContaining({ way: row2.way, traffic_lanes: 1, bus_lane: true, name: "Row 2" }),
+    ]);
+    expect(st.street.effective).toMatchObject({ traffic_lanes: 1, bus_lane: true });
+    expect(st.street.verdicts!.length).toBeGreaterThan(0);
+    const custom = await buildInThread<{ doc: { sections?: unknown[] }[] }>(
+      "streetLayout",
+      [
+        { "street-setups": st.doc },
+        { action: "set_street", way: row2.way, at: row2.at, template: "centreBus" },
+      ],
+      data,
+    );
+    expect(custom.doc[0]!.sections!.length).toBeGreaterThan(2);
+    await expect(
+      buildInThread(
+        "streetLayout",
+        [{}, { action: "set_street", way: row2.way, at: row2.at, sections: [{ kind: "lane", width: 3 }] }],
+        data,
+      ),
+    ).rejects.toThrow("needs users");
+    const j = read.junctions.find((x) => x.nodes.includes(8))!;
+    const js = await buildInThread<{ target: string; doc: { control: string }[]; junction: Junction }>(
+      "streetLayout",
+      [{}, { action: "set_junction", at: j.at, control: "all_way_stop" }],
+      data,
+    );
+    expect(js.target).toBe("junction-setups");
+    expect(js.doc[0]).toMatchObject({ control: "all_way_stop" });
+    expect(js.junction).toMatchObject({ osm_control: "signals", control: "all_way_stop" });
+    const back = await buildInThread<{ doc: unknown[] }>(
+      "streetLayout",
+      [{ "junction-setups": js.doc }, { action: "set_junction", at: j.at, reset: true }],
+      data,
+    );
+    expect(back.doc).toEqual([]);
+  });
+});

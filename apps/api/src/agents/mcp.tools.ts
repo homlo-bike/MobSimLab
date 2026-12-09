@@ -32,7 +32,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.25.0";
+export const TOOLS_VERSION = "0.26.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -131,7 +131,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "upload_population_file, change_population_layer, set_primary_population_layer and remove_population_layer, " +
         "regions from OpenStreetMap with find_osm_areas and add_osm_region, and the panels' files with " +
         "import_gtfs_feed, import_rail_tracks, import_demand_zones, import_destinations, import_observed_counts, " +
-        "import_traffic_counts, import_car_matrix and import_vehicles; " +
+        "import_traffic_counts, import_car_matrix and import_vehicles; read the streets and junctions of an area " +
+        "as the street setup shows them (bridges, tunnels, roundabouts, lanes, control) with read_street_layout, and " +
+        "change them with set_street_setup and set_junction_setup; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +

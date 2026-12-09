@@ -153,6 +153,13 @@ import { withDemandRidership } from "../features/demand/ridership";
 import { tNow } from "../i18n/i18n";
 import { type FileImportAsk, type FileImportDone, importFile } from "./importFiles";
 import {
+  changeLayout,
+  readLayout,
+  type StreetLayoutAsk,
+  type StreetLayoutChange,
+  type StreetLayoutRead,
+} from "./streetLayout";
+import {
   type RailEditAsk,
   type RailEditDone,
   type RailPublishDone,
@@ -210,6 +217,7 @@ import { tileX, tileY } from "../features/street-lines/tiles";
 import type { LineView, Mode, PointKind } from "../features/street-lines/types";
 import { distanceM } from "../map/geo";
 import { initSync as initStreets } from "../wasm/street-routing/street_routing_wasm.js";
+import { initSync as initGeometry } from "../wasm/street-geometry/street_geometry_wasm.js";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { lineToolId } from "../kits/saved";
 import {
@@ -236,6 +244,7 @@ let plannerReady = false;
 let energyReady = false;
 let gtfsReady = false;
 let streetsReady = false;
+let geometryReady = false;
 
 /**
  * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
@@ -250,6 +259,7 @@ export function initEngines(
   energy?: Uint8Array,
   gtfs?: Uint8Array,
   streets?: Uint8Array,
+  geometry?: Uint8Array,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
@@ -263,6 +273,8 @@ export function initEngines(
   gtfsReady ||= !!gtfs;
   if (streets && !streetsReady) initStreets({ module: streets });
   streetsReady ||= !!streets;
+  if (geometry && !geometryReady) initGeometry({ module: geometry });
+  geometryReady ||= !!geometry;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -2254,4 +2266,25 @@ export async function fileImport(
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
   );
+}
+
+/**
+ * Purpose: the GIS tab's street setup for an agent (`streetLayout.ts`): read the streets and junctions of a box as
+ * the editor shows them, or change a street's or a junction's setup as the editor does, with the project's
+ * driving side. Output: what was read, or the setups document to save with the street or junction as it is now.
+ * Throws when the street engines were not loaded, or with a message for the agent.
+ */
+export async function streetLayout(
+  docs: ProjectDocs,
+  ask: StreetLayoutAsk,
+  api: Pick<StreetTileApi, "streetTile">,
+): Promise<StreetLayoutRead | StreetLayoutChange> {
+  if (!streetsReady || !geometryReady) throw new Error("the street engines were not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const side = streetRulesFrom(prefs).traffic_side;
+  const setups = (docs["street-setups"] ?? []) as StreetSetup[];
+  const junctions = (docs["junction-setups"] ?? []) as JunctionSetup[];
+  return ask.action === "read"
+    ? readLayout(ask, setups, junctions, side, api)
+    : changeLayout(ask, setups, junctions, side, api);
 }

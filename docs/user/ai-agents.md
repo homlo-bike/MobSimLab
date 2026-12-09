@@ -89,6 +89,9 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `import_observed_counts` | Observed boardings for the demand model's calibration, from CSV | project:write |
 | `import_traffic_counts`, `import_car_matrix` | Traffic counts per street or junction, or the car matrix of road runs, from CSV | project:write |
 | `import_vehicles` | Your own vehicles from JSON vehicle files, checked as Project preferences → Vehicles checks them | project:write |
+| `read_street_layout` | The streets and junctions of an area as GIS → Streets shows them: each street's class, lanes, width, one-way, speed, bus and bike lanes, tram, bridge, tunnel, layer and roundabout, and each junction's control, with your setups applied | project:read |
+| `set_street_setup` | Changes a street's layout as the street setup editor does: lanes, one-way, bus and bike lanes, tram, peak cars, or a custom cross section | project:write |
+| `set_junction_setup` | Changes a junction's control as the junction setup does: lights, stops, main road, priority crossings, people walking, signal priority | project:write |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
