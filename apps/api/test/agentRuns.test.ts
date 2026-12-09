@@ -577,12 +577,12 @@ describe("a road run's Parquet tables", () => {
 
   it("are refused for a run that is not a finished road run", async () => {
     const roadParquet = vi.fn(async () => {
-      throw new BadRequestException("this is not a road run");
+      throw new BadRequestException("no such road run");
     });
     const { call } = await connect(["simulation:run"], {}, {}, { projectRuns: { roadParquet } });
     const r = await call("export_road_run_parquet", { project_id: PROJECT, run_id: RUN });
     expect(r.isError).toBe(true);
-    expect(r.text).toContain("not a road run");
+    expect(r.text).toContain("no such road run");
   });
 });
 
