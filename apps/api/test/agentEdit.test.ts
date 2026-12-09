@@ -547,7 +547,10 @@ describe("railway tools", () => {
       lines: [{ key: 501 }],
       osm_changes: [{ track: 4, deleted: [77] }],
     });
-    expect(projectRuns.railwayExisting.mock.calls[0]![2]).toEqual({ statuses: ["active"], limit: 50 });
+    expect((projectRuns.railwayExisting.mock.calls[0] as unknown[])[2]).toEqual({
+      statuses: ["active"],
+      limit: 50,
+    });
     const r = await call("take_over_existing_railways", {
       project_id: PROJECT,
       base_version: 5,
