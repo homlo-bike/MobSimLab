@@ -11,6 +11,9 @@ export const workspaceUiKk = {
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checks.customGroup": "Өз ережелеріңіз",
+  "checks.customMin": "{rule}: {what} {value}, ең аз {limit} мәнінен аз.",
+  "checks.customMax": "{rule}: {what} {value}, ең көп {limit} мәнінен көп.",
   "checkRule.brt_corridor": "BRT дәлізінің орналасуы",
   "checks.brtSide":
     "{line}: автобус жолағы жиектер бойымен өтеді, онда бұрылатын және тұрақтаған көліктер мен жеткізу кедергі келтіреді. BRT Standard жолдың ортасындағы жолаққа ең жоғары балл береді.",

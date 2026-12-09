@@ -10,6 +10,9 @@ export const workspaceUiAr = {
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
+  "checks.customGroup": "قواعدك الخاصة",
+  "checks.customMin": "{rule}: {what} يساوي {value}، أقل من الحد الأدنى {limit}.",
+  "checks.customMax": "{rule}: {what} يساوي {value}، أكثر من الحد الأقصى {limit}.",
   "checkRule.brt_corridor": "تخطيط ممر BRT",
   "checks.brtSide":
     "{line}: يمتد مسار الحافلات بمحاذاة الأرصفة، حيث تعيقه المركبات المنعطفة والمتوقفة وعمليات التوصيل. يمنح BRT Standard أعلى الدرجات لمسار في وسط الطريق.",
