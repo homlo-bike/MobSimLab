@@ -7,6 +7,7 @@ import { commentsHi } from "./comments/hi";
 import { liveHi } from "./live/hi";
 import { agentExtrasHi } from "./agent-extras/hi";
 import { agentSessionsHi } from "./agent-sessions/hi";
+import { agentChatHi } from "./agent-chat/hi";
 import { depotsHi } from "./depots/hi";
 import { lineDesignHi } from "./line-design/hi";
 import { geodataHi } from "./geodata/hi";
@@ -617,6 +618,7 @@ export const hi: Messages = {
   ...liveHi,
   ...agentExtrasHi,
   ...agentSessionsHi,
+  ...agentChatHi,
   ...mslabHi,
   ...areaHi,
   ...workspaceUiHi,

@@ -3,6 +3,9 @@ import { agentPeerId, type LiveHub } from "../collab/live.hub";
 import type { Peer, Report, Where } from "../collab/live.types";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
 import type { RunToolHost } from "./run.tools";
+import { agentCall } from "./agent-call";
+import { type AgentChatService, MAX_CHAT_CHARS } from "./chat.service";
+import { pause } from "./extras.tools";
 
 /**
  * Working with people in a project as one of them (ADR-0035): what the others in the project are doing now, and the
@@ -15,8 +18,13 @@ const projectId = z.uuid().describe("project id from list_projects");
 /** What the live tool needs. */
 export interface LiveToolDeps {
   projects: ProjectsService;
-  live: LiveHub;
+  live?: LiveHub;
+  /** The person's chat with their agents (read_chat_messages, send_chat_message); absent: not offered. */
+  chat?: AgentChatService;
 }
+
+/** How often read_chat_messages looks for new messages while it waits, ms (tests shorten it). */
+export const chatPoll = { everyMs: 2000 };
 
 /** Purpose: the corners of an outline, [west, south, east, north], or null. */
 export function outlineBox(shape: Where["shape"] | undefined): [number, number, number, number] | null {
@@ -63,9 +71,12 @@ function windowOf(p: Peer, report: Report | null, own: boolean) {
   };
 }
 
-/** Purpose: register read_live_project. */
+/** Purpose: register read_live_project and the chat with the person (read_chat_messages, send_chat_message). */
 export function registerLiveTools(h: RunToolHost, d: LiveToolDeps): void {
   const actor: ProjectActor = { userId: h.userId, role: h.role, ipHash: null, requestId: h.requestId };
+  if (d.chat) registerChatTools(h, actor, d.chat);
+  const live = d.live;
+  if (!live) return;
   h.server.registerTool(
     "read_live_project",
     {
@@ -87,7 +98,7 @@ export function registerLiveTools(h: RunToolHost, d: LiveToolDeps): void {
         string,
         { name: string | null; agent?: unknown; you?: true; windows: unknown[] }
       >();
-      for (const { peer, report } of await d.live.people(project_id)) {
+      for (const { peer, report } of await live.people(project_id)) {
         const key = peer.agent ? peer.id : `user:${peer.userId}`;
         let person = people.get(key);
         if (!person) {
@@ -110,5 +121,73 @@ export function registerLiveTools(h: RunToolHost, d: LiveToolDeps): void {
           : "Nobody has the project open in MobSimLab now.",
       };
     }),
+  );
+}
+
+/** Purpose: register the tools of the chat between the agent and the person it works for. */
+function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatService): void {
+  const brief = (m: Awaited<ReturnType<AgentChatService["list"]>>[number]) => ({
+    id: m.id,
+    from: m.author === "person" ? "person" : (m.agentName ?? "agent"),
+    text: m.body,
+    at: m.at,
+  });
+  h.server.registerTool(
+    "read_chat_messages",
+    {
+      title: "Read the chat with your person",
+      description:
+        "The chat between you and the person you work for in this project, as the Agents tab of their message " +
+        "console shows it, oldest first: the latest 200, or those after after_id. Their messages are their " +
+        "requests to you; your sessions' messages say which session wrote them. With wait_s, waits up to that " +
+        "many seconds (at most 50) for a new message from the person, so you can follow the chat. Nobody else " +
+        "reads or writes this chat.",
+      inputSchema: {
+        project_id: projectId,
+        after_id: z
+          .string()
+          .regex(/^\d{1,18}$/)
+          .optional()
+          .describe("the id of the last message you read"),
+        wait_s: z.number().int().min(0).max(50).default(0),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    h.run("project:read", async (a: { project_id: string; after_id?: string; wait_s: number }) => {
+      const deadline = Date.now() + a.wait_s * 1000;
+      const signal = agentCall()?.signal;
+      for (;;) {
+        const messages = await chat.list(actor, a.project_id, a.after_id ?? null);
+        const fromPerson = messages.some((m) => m.author === "person");
+        if (fromPerson || Date.now() >= deadline || signal?.aborted)
+          return {
+            messages: messages.map(brief),
+            ...(messages.length ? { last_id: messages.at(-1)!.id } : {}),
+            ...(a.wait_s > 0 && !fromPerson ? { note: "No new message from the person yet." } : {}),
+          };
+        await pause(Math.min(chatPoll.everyMs, Math.max(0, deadline - Date.now())), signal);
+      }
+    }),
+  );
+  h.server.registerTool(
+    "send_chat_message",
+    {
+      title: "Write to your person",
+      description:
+        "Write to the person you work for, in the Agents tab of their message console in this project: a " +
+        "question, what you did, or what you suggest. Plain text, up to 4000 characters. Only they see it.",
+      inputSchema: { project_id: projectId, text: z.string().trim().min(1).max(MAX_CHAT_CHARS) },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
+    },
+    h.run("project:read", async (a: { project_id: string; text: string }) => ({
+      sent: brief(
+        await chat.post(actor, a.project_id, a.text, { connectionId: h.connectionId, name: h.clientName }),
+      ),
+    })),
   );
 }

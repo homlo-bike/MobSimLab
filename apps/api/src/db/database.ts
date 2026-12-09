@@ -159,6 +159,16 @@ export interface DB {
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
   };
+  "agent.chat_message": {
+    id: Generated<string>;
+    project_id: string;
+    user_id: string;
+    connection_id: string | null;
+    author: "person" | "agent";
+    agent_name: string | null;
+    body: string;
+    created_at: Generated<Date>;
+  };
   "agent.connection_project": {
     connection_id: string;
     project_id: string;

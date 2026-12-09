@@ -17,6 +17,8 @@ import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger"
 import type { MessageKey } from "../i18n/messages";
 import { CheckList, useCheckCounts } from "./CheckList";
 import { type CommentNoticeProps, CommentNoticeList } from "./CommentNoticeList";
+import type { AgentChat } from "../features/agent-chat/chat";
+import { AgentChatPanel } from "../features/agent-chat/AgentChatPanel";
 
 /** The kinds of message the console shows, in the order App settings lists them. */
 export const CONSOLE_KINDS = ["tool", "suggestion", "warning", "system", "error", "agent"] as const;
@@ -476,12 +478,12 @@ function storedHeight(): number {
     return CONSOLE_HEIGHT;
   }
 }
-type Tab = "messages" | "checks" | "comments";
+type Tab = "messages" | "checks" | "comments" | "agents";
 
 function storedTab(): Tab {
   try {
     const v = localStorage.getItem(TAB_KEY);
-    return v === "checks" || v === "comments" ? v : "messages";
+    return v === "checks" || v === "comments" || v === "agents" ? v : "messages";
   } catch {
     return "messages";
   }
@@ -511,14 +513,26 @@ function storedOpen(): boolean {
  * there are none to follow).
  * Renders nothing while the console is off.
  */
-export function MessageConsole({ comments }: { comments?: CommentNoticeProps } = {}) {
+export function MessageConsole({
+  comments,
+  agentChat,
+}: {
+  comments?: CommentNoticeProps;
+  /** The person's chat with their agents in the project (the Agents tab), when they have one. */
+  agentChat?: AgentChat | null;
+} = {}) {
   const { t, tn, language } = useI18n();
   const store = useContext(ConsoleContext);
   const [open, setOpen] = useState(storedOpen);
   const [height, setHeight] = useState(storedHeight);
   const box = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState(storedTab);
-  const tab: Tab = picked === "comments" && !comments ? "messages" : picked;
+  const tab: Tab =
+    (picked === "comments" && !comments) || (picked === "agents" && !agentChat) ? "messages" : picked;
+  // The chat is asked for news more often while its tab is open, and what it shows counts as seen.
+  const chatOpen = open && tab === "agents";
+  const setChatOpen = agentChat?.setOpen;
+  useEffect(() => setChatOpen?.(chatOpen), [setChatOpen, chatOpen]);
   const fresh = comments?.notices.total ?? 0;
   const checks = useCheckCounts();
   const ids = useId();
@@ -677,8 +691,42 @@ export function MessageConsole({ comments }: { comments?: CommentNoticeProps } =
               </span>
             </button>
           )}
+          {agentChat && (
+            <button
+              type="button"
+              role="tab"
+              id={`${ids}-agents`}
+              aria-selected={tab === "agents"}
+              aria-controls={`${ids}-agents-panel`}
+              aria-label={
+                agentChat.unseen > 0
+                  ? t("agentChat.newCount", { count: agentChat.unseen })
+                  : t("agentChat.tab")
+              }
+              className={tabClass(tab === "agents")}
+              onClick={() => choose("agents")}
+              data-testid="console-agents-tab"
+            >
+              {t("agentChat.tab")}
+              <span
+                className={`rounded-full px-2 text-xs font-normal tabular-nums ${agentChat.unseen > 0 ? "bg-violet-600 text-white" : "bg-slate-200 text-slate-700"}`}
+              >
+                {agentChat.unseen > 99 ? "99+" : agentChat.unseen}
+              </span>
+            </button>
+          )}
         </div>
         <span className="flex-1" />
+        {open && tab === "agents" && agentChat && (
+          <div
+            role="tabpanel"
+            id={`${ids}-agents-panel`}
+            aria-labelledby={`${ids}-agents`}
+            className="flex min-h-0 flex-1 flex-col"
+          >
+            <AgentChatPanel chat={agentChat} />
+          </div>
+        )}
         {open && tab === "messages" && (
           <button
             type="button"

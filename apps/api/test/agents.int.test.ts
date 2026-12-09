@@ -307,6 +307,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "list_new_comments",
         "mark_comments_read",
         "read_live_project",
+        "read_chat_messages",
+        "send_chat_message",
         "view_map",
         "read_depots",
         "set_depot",
@@ -589,6 +591,31 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       project_id: "00000000-0000-4000-8000-000000000000",
     });
     expect(no.error).toBe(true);
+  });
+
+  it("keeps a private chat between a person and their agents in a project", async () => {
+    const posted = await as("alice").post(`/api/projects/${home}/agent-chat`, {
+      text: "Check the bus stops",
+    });
+    expect(posted.status).toBe(201);
+    const read = await tool(tokens.access_token, "read_chat_messages", { project_id: home });
+    expect(read.json.messages.at(-1)).toMatchObject({ from: "person", text: "Check the bus stops" });
+    const sent = await tool(tokens.access_token, "send_chat_message", {
+      project_id: home,
+      text: "Two are too close",
+    });
+    expect(sent.error).toBe(false);
+    const list = await as("alice").get(`/api/projects/${home}/agent-chat?after=${read.json.last_id}`);
+    expect(list.body.messages).toEqual([
+      expect.objectContaining({ author: "agent", agentName: "Claude", body: "Two are too close" }),
+    ]);
+    // Another project's chat is out of this session's reach.
+    const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
+      .project.id as string;
+    const refused = await tool(tokens.access_token, "read_chat_messages", { project_id: other });
+    expect(refused.error).toBe(true);
+    expect(refused.text).toBe(OTHER_PROJECT);
+    expect((await as("alice").get(`/api/projects/${other}/agent-chat`)).body.messages).toEqual([]);
   });
 
   it("refuses a bad batch as a whole", async () => {

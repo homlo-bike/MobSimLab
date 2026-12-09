@@ -7,6 +7,7 @@ import { commentsIt } from "./comments/it";
 import { liveIt } from "./live/it";
 import { agentExtrasIt } from "./agent-extras/it";
 import { agentSessionsIt } from "./agent-sessions/it";
+import { agentChatIt } from "./agent-chat/it";
 import { depotsIt } from "./depots/it";
 import { lineDesignIt } from "./line-design/it";
 import { geodataIt } from "./geodata/it";
@@ -619,6 +620,7 @@ export const it: Messages = {
   ...liveIt,
   ...agentExtrasIt,
   ...agentSessionsIt,
+  ...agentChatIt,
   ...mslabIt,
   ...areaIt,
   ...workspaceUiIt,

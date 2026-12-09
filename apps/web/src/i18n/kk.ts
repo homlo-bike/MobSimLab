@@ -7,6 +7,7 @@ import { commentsKk } from "./comments/kk";
 import { liveKk } from "./live/kk";
 import { agentExtrasKk } from "./agent-extras/kk";
 import { agentSessionsKk } from "./agent-sessions/kk";
+import { agentChatKk } from "./agent-chat/kk";
 import { depotsKk } from "./depots/kk";
 import { lineDesignKk } from "./line-design/kk";
 import { geodataKk } from "./geodata/kk";
@@ -619,6 +620,7 @@ export const kk: Messages = {
   ...liveKk,
   ...agentExtrasKk,
   ...agentSessionsKk,
+  ...agentChatKk,
   ...mslabKk,
   ...areaKk,
   ...workspaceUiKk,

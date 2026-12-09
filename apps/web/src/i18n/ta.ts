@@ -7,6 +7,7 @@ import { commentsTa } from "./comments/ta";
 import { liveTa } from "./live/ta";
 import { agentExtrasTa } from "./agent-extras/ta";
 import { agentSessionsTa } from "./agent-sessions/ta";
+import { agentChatTa } from "./agent-chat/ta";
 import { depotsTa } from "./depots/ta";
 import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
@@ -627,6 +628,7 @@ export const ta: Messages = {
   ...liveTa,
   ...agentExtrasTa,
   ...agentSessionsTa,
+  ...agentChatTa,
   ...mslabTa,
   ...areaTa,
   ...workspaceUiTa,

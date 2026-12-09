@@ -209,6 +209,10 @@ Choose a person or an agent in the list to go to where they are working: the pag
 
 The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them). It reads the message console's lines since the project was opened only of the person it works for: another person's console can hold what only they may see. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
 
+### Talking with your agents
+
+The message console has an **Agents** tab in each project, for people who may connect agents. It is a chat between you and your agent sessions of this project. You write there, and your agents read it with `read_chat_messages`. With `wait_s` they can wait up to 50 seconds for your next message, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it. The tab counts agent messages you have not seen yet. The chat is private: no other member of the project and none of their agents can read or write it, and a session of another project cannot reach it. It is kept with the project.
+
 ### Looking at the map
 
 Agents that can see images (Claude can) look at the map with `view_map`, for example to check where a tram stop fits: whether the street is wide enough, what is next to it, where people would walk from. The picture shows the project's lines, stations and stops, the streets from OpenStreetMap, the agent's own scenario and up to 50 numbered points it marks, north up, with longitudes and latitudes at the edges. With `background` aerial it is drawn over Esri World Imagery, only when an Admin has set it up under **Admin**; the imagery is fetched for the picture and not kept. `export_schematic_map` in PNG also gives the schematic as a picture.

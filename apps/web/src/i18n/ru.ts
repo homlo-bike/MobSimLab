@@ -7,6 +7,7 @@ import { commentsRu } from "./comments/ru";
 import { liveRu } from "./live/ru";
 import { agentExtrasRu } from "./agent-extras/ru";
 import { agentSessionsRu } from "./agent-sessions/ru";
+import { agentChatRu } from "./agent-chat/ru";
 import { depotsRu } from "./depots/ru";
 import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
@@ -622,6 +623,7 @@ export const ru: Messages = {
   ...liveRu,
   ...agentExtrasRu,
   ...agentSessionsRu,
+  ...agentChatRu,
   ...mslabRu,
   ...areaRu,
   ...workspaceUiRu,

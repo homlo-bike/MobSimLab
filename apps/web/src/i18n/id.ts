@@ -7,6 +7,7 @@ import { commentsId } from "./comments/id";
 import { liveId } from "./live/id";
 import { agentExtrasId } from "./agent-extras/id";
 import { agentSessionsId } from "./agent-sessions/id";
+import { agentChatId } from "./agent-chat/id";
 import { depotsId } from "./depots/id";
 import { lineDesignId } from "./line-design/id";
 import { geodataId } from "./geodata/id";
@@ -621,6 +622,7 @@ export const id: Messages = {
   ...liveId,
   ...agentExtrasId,
   ...agentSessionsId,
+  ...agentChatId,
   ...mslabId,
   ...areaId,
   ...workspaceUiId,

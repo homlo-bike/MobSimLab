@@ -41,7 +41,7 @@ const ENDED: readonly RunStatus[] = ["done", "failed", "cancelled"];
 const projectId = z.uuid().describe("project id from list_projects");
 
 /** Purpose: wait `ms`, or less when the agent hangs up. */
-function pause(ms: number, signal?: AbortSignal): Promise<void> {
+export function pause(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
     if (signal?.aborted) return resolve();
     const t = setTimeout(done, ms);

@@ -185,6 +185,7 @@ import { PeerOutlines } from "../collab/PeerOutlines";
 import { PeopleBar, peopleOf } from "../collab/PeopleBar";
 import { ShareWhere } from "../collab/ShareWhere";
 import { ShareReport } from "../collab/ShareReport";
+import { useAgentChat } from "../features/agent-chat/chat";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
 import { ObjectComments, objectKey } from "../features/comments/Comments";
@@ -823,6 +824,12 @@ export function Workspace({
     },
     [projectId, onOpenProject],
   );
+  // The person's chat with their AI agents in this project, for the console's Agents tab.
+  const chatApi = useMemo(
+    () => (!STATIC_VIEWER && typeof api.agentChat === "function" ? api.agentChat(projectId) : null),
+    [api, projectId],
+  );
+  const agentChat = useAgentChat(chatApi, projectId);
   // The new comments for the console's Comments tab (App settings), where comments can be followed.
   const consoleComments = noticesApi
     ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
@@ -1759,7 +1766,7 @@ export function Workspace({
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
-          {onMap && <MessageConsole comments={consoleComments} />}
+          {onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
         </div>
 
         {!onMap && project && tab === "preferences" && (
@@ -2075,7 +2082,7 @@ export function Workspace({
         />
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
-      {!onMap && <MessageConsole comments={consoleComments} />}
+      {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
       <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}

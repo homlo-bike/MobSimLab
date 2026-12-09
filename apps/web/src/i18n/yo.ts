@@ -7,6 +7,7 @@ import { commentsYo } from "./comments/yo";
 import { liveYo } from "./live/yo";
 import { agentExtrasYo } from "./agent-extras/yo";
 import { agentSessionsYo } from "./agent-sessions/yo";
+import { agentChatYo } from "./agent-chat/yo";
 import { depotsYo } from "./depots/yo";
 import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
@@ -617,6 +618,7 @@ export const yo: Messages = {
   ...liveYo,
   ...agentExtrasYo,
   ...agentSessionsYo,
+  ...agentChatYo,
   ...mslabYo,
   ...areaYo,
   ...workspaceUiYo,
