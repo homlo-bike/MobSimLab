@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
 import { Resvg } from "@resvg/resvg-js";
 import {
   BadRequestException,
@@ -17,6 +17,7 @@ import { EconomyService, namesCountry } from "../economy/economy.service";
 import { AreaFactsService } from "../projects/area-facts";
 import { projectArea } from "../projects/project-area";
 import { GebcoClient } from "../gateway/gebco.client";
+import { PopulationService } from "../population/population.service";
 import { TerrainService } from "../terrain/terrain.service";
 import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
@@ -49,6 +50,7 @@ const GTFS = "gtfs_wasm_bg.wasm";
 const STREETS = "street_routing_wasm_bg.wasm";
 const GEOMETRY = "street_geometry_wasm_bg.wasm";
 const KITS = "mode_kits_wasm_bg.wasm";
+const NOISE = "noise_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -196,6 +198,7 @@ const api = {
   waterCrossings: call("waterCrossings"),
   profiles: call("profiles"),
   depths: call("depths"),
+  populationGrid: call("populationGrid"),
   streetTile: call("streetTile"),
 };
 (async () => {
@@ -210,6 +213,7 @@ const api = {
       readFileSync(workerData.streets),
       readFileSync(workerData.geometry),
       readFileSync(workerData.kits),
+      readFileSync(workerData.noise),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -226,7 +230,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY, KITS].every((f) =>
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY, KITS, NOISE].every((f) =>
     existsSync(join(projectRunsDir(), f)),
   );
 }
@@ -255,6 +259,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       streets: join(dir, STREETS),
       geometry: join(dir, GEOMETRY),
       kits: join(dir, KITS),
+      noise: join(dir, NOISE),
       fn,
       args,
     },
@@ -478,6 +483,8 @@ const SCHEMATIC_DOCS = [
 ] as const;
 /** What the fleet tools read. */
 const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
+/** What the noise map reads: the designs, the scenarios, the cable car and ferry lines and the values. */
+const NOISE_DOCS = ["street-lines", "railway", "plugin-lines", "scenarios", "preferences", "fleet"] as const;
 /** What the plugin line tools read: the lines, and the values and vehicles of the project. */
 const PLUGIN_LINE_DOCS = ["plugin-lines", "preferences", "fleet"] as const;
 
@@ -582,6 +589,7 @@ export class ProjectRunsService {
     @Optional() @Inject(DATABASE) private readonly db?: Database,
     @Optional() private readonly results?: ProjectResultsService,
     @Optional() private readonly gebco?: GebcoClient | null,
+    @Optional() private readonly people?: PopulationService,
   ) {}
 
   /** Purpose: a figure kept with the project as the page's route keeps it (live without the cache). */
@@ -694,6 +702,12 @@ export class ProjectRunsService {
             for (const [k, v] of fresh) have.set(k, v);
           }
           return keys.map((k) => JSON.parse(have.get(k) ?? "null") as number | null);
+        }
+        case "populationGrid": {
+          // As the project's population grid route answers the page's noise map.
+          if (!this.people) throw new Error("population data is not available");
+          const b = (args[0] as number[]).map(Number) as [number, number, number, number];
+          return await this.people.gridFor(b, projectId);
         }
         case "streetTile": {
           const [x, y] = [Number(args[0]), Number(args[1])];
@@ -1205,6 +1219,86 @@ export class ProjectRunsService {
     const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
     return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
+  /**
+   * Purpose: the GIS tab's Noise map for an agent (the bundle's `noiseMap`): the current design or a scenario at
+   * a level of detail, compared to another when asked, worked out as the panel works it out and kept with the
+   * project as the panel keeps it, so it shows on the page. Owners and Editors (as the panel saves it).
+   * Inputs: the caller, the project, the panel's choices (`run_ids` for the simulated level).
+   * Output: the summary, and whether the map was kept. Throws: the projects service's refusal (404, 403); 400
+   * when refused or nothing can be computed; 503 when the bundle is missing.
+   */
+  async noiseMap(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { level: string; run_ids?: [string, string]; compare?: string | null },
+  ): Promise<Record<string, unknown>> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(NOISE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let runs: [unknown, unknown] | undefined;
+    if (ask.level === "simulated") {
+      const ids = ask.run_ids ?? ["", ""];
+      if (!ids[0] || (ask.compare && !ids[1]))
+        throw new BadRequestException(
+          "the simulated level needs a finished road run for the design (and one for the design compared to); list_runs gives them",
+        );
+      const one = async (id: string) => {
+        if (!id) return null;
+        const run = await this.runs.get(actor, projectId, id);
+        if (run.kind !== "road" || run.status !== "done")
+          throw new BadRequestException(`run ${id} is not a finished road run`);
+        const replay = await this.runs
+          .replay(actor, projectId, id)
+          .then(
+            (b) =>
+              JSON.parse(gunzipSync(b, { maxOutputLength: MAX_ARCHIVE_TEXT }).toString("utf8")) as unknown,
+          )
+          .catch(() => {
+            throw new BadRequestException(
+              `run ${id} has no replay of its vehicles, which the simulated level needs`,
+            );
+          });
+        const scenario = JSON.parse(await this.runs.roadScenario(actor, projectId, id)) as unknown;
+        const params = run.params as { from_s: number; to_s: number };
+        return {
+          name: `road run ${id}`,
+          scenario,
+          replay,
+          params: { from_s: params.from_s, to_s: params.to_s },
+        };
+      };
+      runs = [await one(ids[0]), await one(ids[1])];
+    }
+    let done: { saved: string | null; inputs: string | null; summary: unknown; error?: string };
+    try {
+      done = await buildInThread("noiseMap", [docs, plugins, { ...ask, runs }], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the noise map could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    if (done.error || !done.saved || done.inputs === null)
+      throw new BadRequestException(done.error ?? "nothing to compute");
+    let kept: string | null = null;
+    if (this.results)
+      try {
+        const r = await this.results.set(
+          actor,
+          projectId,
+          "noise",
+          done.inputs,
+          gzipSync(Buffer.from(done.saved)),
+        );
+        kept = r.computedAt.toISOString();
+      } catch (e) {
+        if (!(e instanceof BadRequestException)) throw e;
+        return { saved: false, not_saved_because: e.message, ...(done.summary as object) };
+      }
+    return { saved: kept !== null, computed_at: kept, ...(done.summary as object) };
+  }
+
   /**
    * Purpose: the Create tab's cable car, ferry and service zone tools for an agent (the bundle's
    * `pluginLineEdit`): read the lines, draw, change or remove one and save the "plugin-lines" drawing from the
