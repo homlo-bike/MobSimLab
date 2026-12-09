@@ -181,7 +181,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. Each session " +
         "works in the projects its person ticked when connecting it (list_projects shows them; name project_id " +
         "when creating a scenario in one of several) and reaches no other; to work in another project, ask your " +
-        "person to connect a session that includes it. An account session " +
+        "person to add it to this session in its settings. An account session " +
         "(no project) can only list, create, copy and open project files. " +
         `Tool set ${TOOLS_VERSION}.`,
     },
