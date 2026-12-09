@@ -774,6 +774,41 @@ export class ProjectRunsService {
   }
 
   /**
+   * Purpose: a finished road run's results as the Simulator tab downloads them: a zip of Parquet tables, with the
+   * vehicles' trajectories and stop times from the replay when the run has one.
+   * Inputs: the caller (must be able to read the project), the project and the run.
+   * Throws: the runs service's refusal or 404; 400 when the run is not a finished road run or the file failed;
+   * 503 when the bundle is missing.
+   */
+  async roadParquet(actor: ProjectActor, projectId: string, runId: string): Promise<ExportedFile> {
+    const run = await this.runs.get(actor, projectId, runId);
+    if (run.kind !== "road") throw new BadRequestException("this is not a road run");
+    if (run.status !== "done" || !run.result)
+      throw new BadRequestException(
+        `the road run is ${run.status}: only a finished run has tables to download`,
+      );
+    // No replay, or one too large: the tables without the vehicles, as on the page.
+    const replay = await this.runs
+      .replay(actor, projectId, runId)
+      .then((b) => gunzipSync(b, { maxOutputLength: MAX_ARCHIVE_TEXT }).toString("utf8"))
+      .catch(() => null);
+    const params = run.params as { from_s: number; to_s: number };
+    try {
+      const f = await buildInThread<ExportedFile>(
+        "roadParquet",
+        [run.result, replay, { from_s: params.from_s, to_s: params.to_s }],
+        this.data(projectId),
+      );
+      return { ...f, data: typeof f.data === "string" ? f.data : new Uint8Array(f.data) };
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the road run's Parquet tables could not be made: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
    * Purpose: a calendar run of the project, built as the Simulator tab's calendar run builds it: the Tables tab's
    * figures from the saved data, each day type's rail service, the day counts of the project calendar with its
    * climate, and the drawn railway for the worker's rail runs; ready for `RunsService.start`.
