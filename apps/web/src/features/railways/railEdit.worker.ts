@@ -25,6 +25,7 @@ export type EditCall =
   | { method: "add_street_tile" | "add_rail_tile"; args: [xml: string] }
   | { method: "set_street_setups" | "set_values" | "set_switch_choice"; args: [json: string] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
+  | { method: "takeover_lines"; args: [lon: number, lat: number, area: string, filter: string] }
   | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
 
 /** A build's answer: the view's JSON text without its layers, and what changed in the layers. */
@@ -61,6 +62,8 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): str
       return d.nearest_track(...call.args);
     case "existing_snap":
       return d.existing_snap(...call.args);
+    case "takeover_lines":
+      return d.takeover_lines(...call.args);
     case "signal_anchor":
       return d.signal_anchor(...call.args);
     case "chainage":

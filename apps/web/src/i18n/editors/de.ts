@@ -471,6 +471,36 @@ export const editorsDe = {
   "rail.tool.changeover": "Systemwechsel",
   "rail.tool.pan": "Verschieben",
   "rail.tool.line": "Linie anlegen",
+  "rail.tool.takeover": "Bestehende Bahn übernehmen",
+  "rail.hint.takeover":
+    "Die bestehenden Bahnen des Projektgebiets werden angezeigt. Klicken Sie auf eine Strecke, um sie aus- oder wieder einzuschließen, und übernehmen Sie sie dann im Seitenbereich.",
+  "rail.takeover.title": "Bestehende Bahn übernehmen",
+  "rail.takeover.loading": "Bahnen des Projektgebiets werden gelesen…",
+  "rail.takeover.noImport":
+    "Das Projekt hat noch keinen OpenStreetMap-Import. Importieren Sie zuerst die Kartendaten des Projektgebiets.",
+  "rail.takeover.status": "Status",
+  "rail.takeover.kind": "Art",
+  "rail.takeover.kind.rail": "Eisenbahn",
+  "rail.takeover.kind.narrow_gauge": "Schmalspur",
+  "rail.takeover.kind.light_rail": "Stadtbahn",
+  "rail.takeover.kind.tram": "Straßenbahn",
+  "rail.takeover.kind.subway": "U-Bahn",
+  "rail.takeover.status.active": "In Betrieb",
+  "rail.takeover.status.construction": "Im Bau",
+  "rail.takeover.status.disused": "Stillgelegt",
+  "rail.takeover.status.abandoned": "Abgebaut",
+  "rail.takeover.status.preserved": "Museumsbahn",
+  "rail.takeover.summary": "Strecken: {lines} · {km} km · zweigleisig: {double}",
+  "rail.takeover.quality":
+    "Aus OSM: Geschwindigkeit auf {speed}, Spurweite auf {gauge} und Stromsystem auf {power} der Länge; der Rest kommt aus der Betriebsart. Die angepassten Bögen liegen höchstens {offset} m von OSM entfernt.",
+  "rail.takeover.mode": "Betriebsart",
+  "rail.takeover.modeFromOsm": "Aus OSM vorgeschlagen, je Strecke",
+  "rail.takeover.clickHint":
+    "Klicken Sie auf eine Strecke in der Karte, um sie aus- oder wieder einzuschließen.",
+  "rail.takeover.more": "Nicht aufgeführt: {count} weitere Strecken (alle in der Karte gezeigt).",
+  "rail.takeover.button": "Übernehmen ({count})",
+  "rail.takeover.done":
+    "Als Gleise übernommen: {count} Strecken, {km} km. Sie lassen sich jetzt wie gezeichnete Gleise bearbeiten.",
   "rail.edit.joinModes":
     "Gleise verschiedener Betriebsarten können nicht zu einem Gleis verbunden werden. Geben Sie beiden zuerst dieselbe Betriebsart.",
   "rail.tool.split": "Gleis teilen oder verbinden",

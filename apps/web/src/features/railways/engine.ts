@@ -11,6 +11,7 @@ import type {
   RailEngineLoader,
   RailView,
   ServicePublication,
+  TakeoverLine,
 } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
@@ -103,6 +104,10 @@ export const loadRailEngine: RailEngineLoader = async () => {
       c.change(terrainToken(x, y, h), (e) => e.add_terrain_tile(x, y, h));
     },
     existingSnap: ([lon, lat], maxM) => JSON.parse(d().existing_snap(lon, lat, maxM)),
+    takeoverLines: ([lon, lat], area, filter) =>
+      JSON.parse(
+        d().takeover_lines(lon, lat, JSON.stringify(area), JSON.stringify(filter)),
+      ) as TakeoverLine[],
     setStreetSetups: (s) => {
       const j = JSON.stringify(s);
       c.change(`setups\u0000${j}`, (e) => e.set_street_setups(j));
@@ -378,6 +383,17 @@ export const fetchRailOverview = async (b: [number, number, number, number]): Pr
   );
   if (!res.ok) throw new Error(tNow("rail.osmUnavailable"));
   return (await res.json()) as FeatureCollection;
+};
+
+/**
+ * Purpose: fetch every railway of the project's OpenStreetMap import as OSM XML, to take existing railways over;
+ * null when the project has no import (or in the static viewer).
+ */
+export const fetchRailArea = async (): Promise<string | null> => {
+  const res = await fetch(withProject("/api/street-network/rail-area"));
+  if (res.status === 204 || res.status === 404) return null;
+  if (!res.ok) throw new Error(tNow("rail.osmUnavailable"));
+  return res.text();
 };
 
 /** Purpose: fetch one railway tile from the API (existing OSM railways, cached server-side). */

@@ -1462,6 +1462,18 @@ Who may call it: Owners, Admins, Users and Viewers.
 
 Answer `200` (application/json): `{ places: [{ id, kind, lonlat, name? }] }`; 502 or 504 when OpenStreetMap is unavailable.
 
+### `GET /api/street-network/rail-area`
+
+OSM XML with every railway of the project's OpenStreetMap import
+
+Who may call it: Owners, Admins, Users and Viewers.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `project` | query | string | no |  |
+
+Answer `200` (application/xml): OSM XML; 204 when the project has no import.
+
 ### `GET /api/street-network/rail-overview`
 
 The existing railways of the project's OpenStreetMap import inside a box, simplified

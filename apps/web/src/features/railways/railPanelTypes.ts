@@ -12,6 +12,7 @@ export type RailTool =
   | "crossover"
   | "signal"
   | "split"
+  | "takeover"
   | "changeover"
   | "pan"
   | "line";
@@ -69,6 +70,8 @@ export interface RailPanelActions {
 export interface RailPanelProps {
   /** Existing railways from OpenStreetMap are loaded (app setting). */
   existingRailways?: boolean;
+  /** The "Take over existing railway" tool's panel, shown while that tool is in hand. */
+  takeover?: React.ReactNode;
   doc: Network;
   view: RailView;
   tool: RailTool;

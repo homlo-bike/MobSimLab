@@ -52,6 +52,7 @@ fn double(id: u32, a: (u32, Vec<usize>), b: (u32, Vec<usize>)) -> Track {
         mode: None,
         storage_role: None,
         renews_existing: false,
+        osm_ways: Vec::new(),
         existing_track: None,
         single: Vec::new(),
         design_profile: None,

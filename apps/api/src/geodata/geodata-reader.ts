@@ -310,6 +310,16 @@ export class GeodataReader {
   }
 
   /**
+   * Purpose: OSM XML of every railway of the project's import (all statuses, with their nodes' tags), for taking
+   * existing railways over as project tracks; null when the project has no OSM import. Whole ways are kept where they
+   * cross the edge of the area, as the extract holds them.
+   */
+  async railAreaXml(projectId: string): Promise<string | null> {
+    const hit = await this.osmFor(projectId, [-180, -90, 180, 90]);
+    return hit ? this.tileXml(projectId, "rail", hit.run.bbox) : null;
+  }
+
+  /**
    * Purpose: the railway lines of the project's import inside a box, each simplified to `tolDeg` degrees, as GeoJSON
    * features `{kind, status, name, service, usage, way}`: the overview of existing railways when the map shows more than the
    * railway editor loads tiles for. Null when the project has no import over the box.

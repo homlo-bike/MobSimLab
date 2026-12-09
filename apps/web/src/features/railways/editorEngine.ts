@@ -26,6 +26,8 @@ import {
   type SignalAt,
   type SwitchChoice,
   type TrackHit,
+  TakeoverFilter,
+  TakeoverLine,
 } from "./types";
 
 /** The engine of the railway editor: what `RailEngine` does, asked for and answered later. */
@@ -42,6 +44,12 @@ export interface RailEditorEngine {
   /** Chainage on a track nearest to a position (NaN when the track is unknown). */
   chainage(track: number, at: LonLat): Promise<number>;
   existingSnap(at: LonLat, maxM: number): Promise<ExistingSnap | null>;
+  /** The existing railways held, as lines to take over as tracks (`RailEngine.takeoverLines`). */
+  takeoverLines(
+    origin: LonLat,
+    area: readonly (readonly LonLat[])[],
+    filter: TakeoverFilter,
+  ): Promise<TakeoverLine[]>;
   signalAnchor(at: LonLat, maxM: number): Promise<SignalAt | null>;
   /** Whether trains can run from one station to another on the last build; rejects on errors. */
   reachable(
@@ -202,6 +210,13 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
             await call({ method: "existing_snap", args: [lon, lat, maxM] }, true),
           ) as ExistingSnap | null)
         : null,
+    takeoverLines: async ([lon, lat], area, filter) =>
+      JSON.parse(
+        await call(
+          { method: "takeover_lines", args: [lon, lat, JSON.stringify(area), JSON.stringify(filter)] },
+          true,
+        ),
+      ) as TakeoverLine[],
     signalAnchor: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "signal_anchor", args: [lon, lat, maxM] }, true)) as SignalAt | null,
     reachable: async (from, to) => JSON.parse(await call({ method: "reachable", args: [from, to] })),
@@ -292,6 +307,7 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
     nearestTrack: (at, maxM) => soon(() => e.nearestTrack(at, maxM)),
     chainage: (track, at) => soon(() => e.chainage(track, at)),
     existingSnap: (at, maxM) => soon(() => e.existingSnap(at, maxM)),
+    takeoverLines: (origin, area, filter) => soon(() => e.takeoverLines?.(origin, area, filter) ?? []),
     signalAnchor: (at, maxM) => soon(() => e.signalAnchor(at, maxM)),
     reachable: (from, to) => soon(() => e.reachable(from, to)),
     networkCheck: (lines) => soon(() => e.networkCheck?.(lines) ?? []),

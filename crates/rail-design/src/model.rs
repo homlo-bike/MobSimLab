@@ -438,6 +438,10 @@ pub struct Track {
     /// plan, not a mistake (Syria test, N1 rebuilds the old line).
     #[serde(default, skip_serializing_if = "is_false")]
     pub renews_existing: bool,
+    /// OpenStreetMap ways the track was taken over from: they are no longer drawn or joined as
+    /// existing railways, since the track is them now.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub osm_ways: Vec<i64>,
     /// The track is an existing railway, kept, renewed or upgraded (cost estimate): like
     /// `renews_existing`, lying on top of the existing line is the plan. `None` is new construction.
     #[serde(default, skip_serializing_if = "Option::is_none")]

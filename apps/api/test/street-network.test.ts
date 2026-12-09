@@ -279,6 +279,8 @@ describe("street tiles", () => {
       covered: false,
       features: [],
     });
+    // Taking railways over reads the project's import only: none without one.
+    expect(await new StreetNetworkService(overpass).railArea("p1")).toBeNull();
     // A country fits in one box; the water's 1° limit stays as it was.
     expect(parseBbox("35.5,32.25,42.5,37.5", 12)).toEqual([35.5, 32.25, 42.5, 37.5]);
     expect(() => parseBbox("35.5,32.3,48.4,37.4", 12)).toThrow(/12°/);

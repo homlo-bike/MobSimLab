@@ -461,10 +461,18 @@ pub struct Join {
     pub p: P2,
 }
 
-/// Purpose: existing railways in the design's local frame.
+/// Purpose: existing railways in the design's local frame, without the ways taken over as tracks.
 pub fn locate(dz: &Design, rails: &[ExistingRail]) -> Vec<ExistingGeo> {
+    // Ways taken over as tracks are the tracks now.
+    let taken: std::collections::BTreeSet<i64> = dz
+        .network
+        .tracks
+        .iter()
+        .flat_map(|t| t.osm_ways.iter().copied())
+        .collect();
     rails
         .iter()
+        .filter(|r| !taken.contains(&r.way))
         .map(|r| {
             let pts: Vec<P2> = r.coords.iter().map(|c| dz.proj.to_xy(c[0], c[1])).collect();
             let bbox = BBox::of(pts.iter().copied());
@@ -863,6 +871,7 @@ mod tests {
             mode: None,
             storage_role: None,
             renews_existing: false,
+            osm_ways: Vec::new(),
             existing_track: None,
             single: Vec::new(),
             design_profile: None,
@@ -1054,6 +1063,14 @@ mod tests {
         // Drawn on top of an existing line.
         let on = osm(9, &MAINLINE, &[(-200.0, 0.5), (200.0, 0.5)]);
         let dz = build_with_osm(&net, None, &[], std::slice::from_ref(&on));
+        // Taken over from that way, the track is the way: no warning, and it is not drawn twice.
+        let mut taken = net.clone();
+        taken.tracks[0].osm_ways = vec![9];
+        let t = build_with_osm(&taken, None, &[], std::slice::from_ref(&on));
+        assert!(t.existing.is_empty());
+        assert!(!texts(&t, Severity::Warning)
+            .iter()
+            .any(|t| t.contains("lies on top of the existing")));
         let w = texts(&dz, Severity::Warning);
         assert!(
             w.iter()
