@@ -11,6 +11,9 @@ export const workspaceUiFa = {
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
+  "checks.customGroup": "قواعد خودتان",
+  "checks.customMin": "{rule}: {what} برابر {value} است، کمتر از کمینه {limit}.",
+  "checks.customMax": "{rule}: {what} برابر {value} است، بیشتر از بیشینه {limit}.",
   "checkRule.brt_corridor": "چیدمان دالان BRT",
   "checks.brtSide":
     "{line}: خط ویژه کنار لبه‌ها است، جایی که خودروهای در حال گردش و پارک و بارگیری مزاحمند. BRT Standard بالاترین امتیاز را به خط ویژه در میانه خیابان می‌دهد.",

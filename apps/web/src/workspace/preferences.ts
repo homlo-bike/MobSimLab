@@ -7,6 +7,7 @@ import paramsData from "./parameters.generated.json";
 import libraryData from "../features/walk/defaults.generated.json";
 import type { SavedDataId } from "./savedFiles";
 import type { CheckSetting } from "./checkRules";
+import type { CustomRule } from "./customRules";
 
 /**
  * The project's preferences document (drawing kind `preferences`): assumption library values the project
@@ -42,6 +43,8 @@ export interface PreferencesDoc {
    * as the tool finds them.
    */
   checks?: Record<string, CheckSetting>;
+  /** Design rules the project made itself (Project preferences → Design rules per mode → Checks). */
+  customRules?: CustomRule[];
 }
 
 /** What a vehicle is doing in the road simulation's replay, which gives its colour. */

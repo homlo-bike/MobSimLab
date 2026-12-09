@@ -10,6 +10,9 @@ export const workspaceUiAm = {
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
+  "checks.customGroup": "የራስዎ ደንቦች",
+  "checks.customMin": "{rule}፦ {what} {value} ነው፣ ከዝቅተኛው {limit} ያነሰ።",
+  "checks.customMax": "{rule}፦ {what} {value} ነው፣ ከከፍተኛው {limit} የበለጠ።",
   "checkRule.brt_corridor": "የBRT ኮሪደር አቀማመጥ",
   "checks.brtSide":
     "{line}፦ የአውቶቡስ መስመሩ በጠርዞቹ በኩል ይሄዳል፣ የሚታጠፉ እና የሚቆሙ ተሽከርካሪዎች እና ዕቃ ማውረድ ያደናቅፉታል። BRT Standard በመንገዱ መሀል ላለ መስመር ከፍተኛ ነጥብ ይሰጣል።",

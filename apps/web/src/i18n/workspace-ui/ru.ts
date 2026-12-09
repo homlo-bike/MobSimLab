@@ -11,6 +11,9 @@ export const workspaceUiRu = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
   "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
+  "checks.customGroup": "Свои правила",
+  "checks.customMin": "{rule}: {what} — {value}, меньше минимума {limit}.",
+  "checks.customMax": "{rule}: {what} — {value}, больше максимума {limit}.",
   "checkRule.brt_corridor": "Устройство коридора BRT",
   "checks.brtSide":
     "{line}: выделенная полоса идёт вдоль бордюров, где мешают поворачивающие и паркующиеся машины и доставка. BRT Standard выше всего оценивает полосу посреди дороги.",

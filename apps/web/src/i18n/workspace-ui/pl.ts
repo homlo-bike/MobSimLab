@@ -11,6 +11,9 @@ export const workspaceUiPl = {
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checks.customGroup": "Własne zasady",
+  "checks.customMin": "{rule}: {what} wynosi {value}, mniej niż minimum {limit}.",
+  "checks.customMax": "{rule}: {what} wynosi {value}, więcej niż maksimum {limit}.",
   "checkRule.brt_corridor": "Układ korytarza BRT",
   "checks.brtSide":
     "{line}: buspas biegnie przy krawężnikach, gdzie przeszkadzają skręcające i parkujące pojazdy oraz dostawy. BRT Standard najwyżej ocenia buspas na środku jezdni.",
