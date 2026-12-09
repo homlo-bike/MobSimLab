@@ -10,6 +10,7 @@ import { values, withValues } from "./values";
 import { KPI_CATALOGUE_VERSION, KPIS } from "./kpis";
 import { NetworkError } from "./network.service";
 import { registerPluginTools, type PluginToolDeps } from "./plugin.tools";
+import { registerImportTools, type ImportToolDeps } from "./import.tools";
 import { registerProjectTools, type ProjectToolDeps } from "./project.tools";
 import { Raw } from "./raw";
 import { registerRunTools, type RunToolDeps } from "./run.tools";
@@ -31,7 +32,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.24.0";
+export const TOOLS_VERSION = "0.25.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -48,6 +49,8 @@ export interface ToolDeps {
   plugins?: Pick<PluginToolDeps, "plugins" | "code">;
   /** A project's saved data, results, value history and assumptions report (project.tools.ts). */
   project?: ProjectToolDeps;
+  /** Imports of map data and population (import.tools.ts). */
+  imports?: ImportToolDeps;
   instanceName: string;
   /** The request lists tools (`tools/list`): tools out of the connection's scopes are left out. */
   listing?: boolean;
@@ -123,7 +126,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "set_rail_slip, accept_ and withdraw_rail_finding and add_, change_ and remove_rail_service_line, made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +
         "tool's catalogue), and publish its timetable with publish_rail_timetable; everyone with the project open " +
-        "sees the change. Every " +
+        "sees the change. Import map data and population as the GIS tab does with get_map_data_status, import_osm, " +
+        "import_elevation, cancel_ and remove_map_data_import, list_population_layers, import_population, " +
+        "upload_population_file, change_population_layer, set_primary_population_layer and remove_population_layer; " +
+        "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +
         `Tool set ${TOOLS_VERSION}.`,
@@ -1005,6 +1011,20 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         run,
       },
       { ...d.project, instanceUrl: d.instanceUrl },
+    );
+  // ---- Imports of map data and population (import.tools.ts) ----------------------------------------
+  if (d.imports)
+    registerImportTools(
+      {
+        server,
+        userId: p.userId,
+        role: p.role,
+        connectionId: p.connectionId,
+        clientName: p.clientName,
+        requestId: d.requestId ?? null,
+        run,
+      },
+      d.imports,
     );
   // ---- Calculations of installed plugins (plugin.tools.ts) ----------------------------------------
   if (d.plugins)
