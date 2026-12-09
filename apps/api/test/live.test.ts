@@ -294,9 +294,13 @@ describe("what agents read of a project's pages", () => {
 
   it("answers read_live_project with the people, their windows and what their pages show", async () => {
     const ben = open("ben");
-    await connected(ben);
+    const ana = open("ana");
+    await Promise.all([connected(ben), connected(ana)]);
     await join(ben, P1);
-    ben.emit("report", {
+    await join(ana, P1);
+    const line = { at: 0, kind: "log-error", source: "server", text: "secret", times: 1 };
+    ben.emit("report", { checks: [], messages: [line] });
+    ana.emit("report", {
       checks: [],
       messages: [{ at: 0, kind: "warning", source: "x", text: "y", times: 2 }],
     });
@@ -330,8 +334,12 @@ describe("what agents read of a project's pages", () => {
     const out = (await handler!({ project_id: P1 })) as {
       people: { name: string; you?: boolean; agent?: unknown; windows: Record<string, unknown>[] }[];
     };
+    // Only the console of the person the agent works for: Ben's lines stay his.
     const benOut = out.people.find((p) => p.name === "Ben")!;
-    expect(benOut.windows[0]).toMatchObject({
+    expect(benOut.windows[0]).toMatchObject({ checks: [] });
+    expect(benOut.windows[0]!.messages).toBeUndefined();
+    const anaOut = out.people.find((p) => p.name === "Ana" && !p.agent)!;
+    expect(anaOut.windows[0]).toMatchObject({
       messages: [{ kind: "warning", text: "y", times: 2, at: "1970-01-01T00:00:00.000Z" }],
     });
     const me = out.people.find((p) => p.you)!;

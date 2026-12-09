@@ -199,7 +199,7 @@ An agent working in a project shows up like a person in the top bar's list of wh
 
 Choose a person or an agent in the list to go to where they are working: the page opens their tab and tool and the map zooms to what they have selected. For an agent, that is the places its last call named (the stops of a line, a point, an area), which the map also marks in the agent's colour.
 
-The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them) and the message console's lines since the project was opened. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
+The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them). It reads the message console's lines since the project was opened only of the person it works for: another person's console can hold what only they may see. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
 
 ### Looking at the map
 

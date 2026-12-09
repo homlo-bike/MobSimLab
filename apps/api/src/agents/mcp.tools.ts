@@ -155,7 +155,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "switches in use, the calendar, simulation years, visuals, saved files) with read_project_values and " +
         "set_project_values, and the fleet with read_fleet and change_fleet. People with the project open see you " +
         "in its top bar like another person, and on the map at the places your calls name; read_live_project tells " +
-        "you who is there, what they have selected and the checks and console lines their pages show, so you can " +
+        "you who is there, what they have selected and the checks their pages show and your person's console lines, so you can " +
         "work along with them; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
