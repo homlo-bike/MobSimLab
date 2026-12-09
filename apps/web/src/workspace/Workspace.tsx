@@ -191,7 +191,9 @@ import { useAgentChat } from "../features/agent-chat/chat";
 import { AgentChatSharing } from "../features/agent-chat/AgentChatPanel";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { CommentsProvider } from "../features/comments/Comments";
-import { ObjectComments, objectKey } from "../features/comments/Comments";
+import { type CommentStop, ObjectComments, objectKey } from "../features/comments/Comments";
+import type { ProjectComment } from "../features/comments/api";
+import { focusCommentObject } from "../features/comments/focus";
 import { commentableObjects, CommentsPanel } from "../features/comments/CommentsPanel";
 import {
   type CommentNotice,
@@ -839,8 +841,42 @@ export function Workspace({
   );
   const agentChat = useAgentChat(chatApi, projectId, chatLive);
   // The new comments for the console's Comments tab (App settings), where comments can be followed.
+  // The stops a rail or street service line's comments can name with "#": the line's stations, or its stops.
+  const lineStops = useCallback(
+    (type: CommentNotice["objectType"], id: string): CommentStop[] | null => {
+      if (type === "service-line") {
+        const line = railway?.lines?.find((l) => l.id === id);
+        if (!line) return null;
+        return [...new Set(line.stations)].flatMap((sid) => {
+          const st = railway?.stations.find((x) => x.id === sid);
+          return st ? [{ name: st.name?.trim() || t("rail.stationN", { id: sid }), station: sid }] : [];
+        });
+      }
+      if (type === "street-line") {
+        const line = streetLines?.lines.find((l) => l.id === id);
+        if (!line) return null;
+        let n = 0;
+        return line.points.flatMap((p) =>
+          p.kind === "via" ? [] : [{ name: p.name?.trim() || t("comments.stopN", { n: ++n }), at: p.lonlat }],
+        );
+      }
+      return null;
+    },
+    [railway, streetLines, t],
+  );
+  const openStopRef = useRef<((st: CommentStop) => void) | null>(null);
+  // Choosing a thread there shows its object (openComment, set further down once the tools' state is known).
+  const openCommentRef = useRef<((c: ProjectComment) => void) | null>(null);
   const consoleComments = noticesApi
-    ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }
+    ? {
+        notices,
+        onOpenNotice: openNotice,
+        objectLabel: noticeLabel,
+        projectId,
+        labelOf: (type: CommentNotice["objectType"], id: string) =>
+          commentLabels.get(objectKey(type, id)) ?? null,
+        onOpenObject: (c: ProjectComment) => openCommentRef.current?.(c),
+      }
     : undefined;
   // While an object's comments are open, its new comments count as read.
   const { comments: noticeList, markRead } = notices;
@@ -1071,6 +1107,64 @@ export function Workspace({
   const lastStreetLine = useRef<string | null>(null);
   if (editedStreet !== null && savedStreet[editedStreet]?.id)
     lastStreetLine.current = savedStreet[editedStreet]!.id!;
+  // Where the map flies once a map tab is open, for a comment with a place of its own (a map pin, a street).
+  const flyLater = useRef<[number, number] | null>(null);
+  useEffect(() => {
+    const at = flyLater.current;
+    if (!at || !map || !onMap) return;
+    flyLater.current = null;
+    map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 17) });
+  }, [map, onMap, tab]);
+  /**
+   * Purpose: show the object of a comment chosen in the console's Comments tab: the Create tab with the object's
+   * edit tool, the object selected and the map on it. A comment with a place of its own (`at`) flies the map
+   * there. People who cannot edit get the object's comments in a window instead.
+   */
+  openCommentRef.current = (c: ProjectComment) => {
+    const type = c.objectType;
+    const id = c.objectId;
+    const at = (c as ProjectComment & { at?: [number, number] | null }).at;
+    if (at) {
+      flyLater.current = at;
+      if (onMap && map) {
+        flyLater.current = null;
+        map.flyTo({ center: at, zoom: Math.max(map.getZoom(), 17) });
+      } else onTab("gis");
+      focusCommentObject(type, id);
+      return;
+    }
+    if (!editable) return setCommentsOf({ type, id });
+    if (tab !== "create") onTab("create");
+    if (type === "street-line") {
+      const i = savedStreet.findIndex((l) => l.id === id);
+      setBuild("street");
+      // Opening the line brings the map onto it.
+      if (i >= 0) switchStreet(i);
+      return;
+    }
+    setBuild(type === "depot" ? "depots" : "rail");
+    focusCommentObject(type, id);
+  };
+  /**
+   * Purpose: show a stop a service line's comment names with "#": a street stop on the map, a station selected in
+   * the railway tool (for people who may open it).
+   */
+  openStopRef.current = (st: CommentStop) => {
+    if (st.at) {
+      setCommentsOf(null);
+      if (onMap && map) map.flyTo({ center: st.at, zoom: Math.max(map.getZoom(), 17) });
+      else {
+        flyLater.current = st.at;
+        onTab("create");
+      }
+      return;
+    }
+    if (st.station === undefined || !editable) return;
+    setCommentsOf(null);
+    if (tab !== "create") onTab("create");
+    setBuild("rail");
+    focusCommentObject("station", st.station);
+  };
   /** Purpose: open the tool a check in the bell belongs to (Create tab), so the check can show its element. */
   const reopenCheck = (source: string) => {
     if (source === "project-area") return onTab("preferences");
@@ -2121,6 +2215,8 @@ export function Workspace({
             canModerate={project ? can.moderateComments(project) : false}
             userId={userId}
             ping={live.commentsPing}
+            stopsOf={lineStops}
+            onStop={(st) => openStopRef.current?.(st)}
           >
             <ChecksProvider
               key={projectId}

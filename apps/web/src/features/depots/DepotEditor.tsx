@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
 import { CommentBadge, ObjectComments } from "../comments/Comments";
+import { useCommentFocus } from "../comments/focus";
 import { usePublishChecks } from "../../shell/checks";
 import type { MessageKey } from "../../i18n/messages";
 import type { PreferencesDoc } from "../../workspace/preferences";
@@ -96,6 +97,9 @@ interface Props {
   loadEngine?: DepotEngineLoader;
 }
 
+/** The object type a comment chosen in the console brings up here. */
+const DEPOT_FOCUS = ["depot"] as const;
+
 /**
  * Purpose: the road depot tool (07-simulation §7): depots shared by all bus, BRT, trolleybus and intercity
  * bus lines. The planner draws the outline, places entrance and exit gates on it, draws zones (parking,
@@ -131,6 +135,25 @@ export function DepotEditor({
   const [sizing, setSizing] = useState<Sizing | null>(null);
   const [busy, setBusy] = useState<MessageKey | null>(null);
   const lane = selected?.layout?.lanes.find((l) => l.id === laneId) ?? null;
+  // A comment on a depot chosen in the console: open the depot and bring the map onto its outline.
+  const { focus, done } = useCommentFocus(DEPOT_FOCUS);
+  useEffect(() => {
+    if (!focus) return;
+    done(focus.n);
+    const d = depots.find((x) => x.id === focus.id);
+    if (!d) return;
+    setSelectedId(d.id);
+    if (!map || d.boundary.length === 0) return;
+    const lon = d.boundary.map((p) => p[0]);
+    const lat = d.boundary.map((p) => p[1]);
+    map.fitBounds(
+      [
+        [Math.min(...lon), Math.min(...lat)],
+        [Math.max(...lon), Math.max(...lat)],
+      ],
+      { padding: 60, maxZoom: 18 },
+    );
+  }, [focus, done, depots, map]);
 
   useEffect(() => {
     let alive = true;

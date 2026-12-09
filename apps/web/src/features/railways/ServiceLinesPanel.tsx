@@ -1,6 +1,7 @@
 import { useEngineText } from "../../i18n/engine";
 import { useEffect, useState } from "react";
 import { CommentBadge, ObjectComments } from "../comments/Comments";
+import { useCommentFocus } from "../comments/focus";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import { fmtM, fmtTime } from "./modes";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
@@ -70,6 +71,8 @@ interface Props {
   picking: string | null;
   setPicking: (id: string | null) => void;
   show: (at: LonLat | null, ref: number | null) => void;
+  /** Bring the map onto a line's stations (a comment on it was chosen in the console). */
+  fitPlaces?: (points: LonLat[]) => void;
   /** The project's design rules (Project preferences) as `<mode>.<field>`; the library's when absent. */
   designValues?: Readonly<Record<string, number>> | null;
   /** The project's preference values (timetable values a line takes unless it sets its own). */
@@ -84,6 +87,8 @@ interface Props {
 
 /** The default calendar (its day types' usual peaks). */
 const NO_CALENDAR: ServiceCalendar = {};
+/** The object type a comment chosen in the console brings up here. */
+const LINE_FOCUS = ["service-line"] as const;
 
 /** Purpose: a time of day from seconds after midnight, such as 07:00. */
 const clock = (s: number) =>
@@ -114,6 +119,7 @@ export function ServiceLinesPanel({
   picking,
   setPicking,
   show,
+  fitPlaces,
   designValues = null,
   prefValues = null,
   calendar = NO_CALENDAR,
@@ -132,6 +138,30 @@ export function ServiceLinesPanel({
     (n, r) => n + (r.unplaced?.length ?? 0) + (r.shifted?.length ?? 0),
     0,
   );
+
+  // A comment on a line chosen in the console: open the line here, where its comments are, and fit the map to it.
+  const { focus, done } = useCommentFocus(LINE_FOCUS);
+  useEffect(() => {
+    if (!focus) return;
+    done(focus.n);
+    const line = doc.lines?.find((l) => l.id === focus.id);
+    if (!line) return;
+    setOpen(line.id);
+    fitPlaces?.(
+      line.stations.flatMap((id) => {
+        const st = view.stations.find((x) => x.id === id);
+        return st ? [st.lonlat] : [];
+      }),
+    );
+    // After the line has opened, so its comments are in view.
+    window.setTimeout(
+      () =>
+        document
+          .querySelector(`[data-service-line="${CSS.escape(line.id)}"]`)
+          ?.scrollIntoView?.({ block: "nearest" }),
+      0,
+    );
+  }, [focus, done, doc.lines, view.stations, fitPlaces]);
 
   // The line whose stops are being picked on the map is the one open here.
   useEffect(() => {
@@ -170,7 +200,7 @@ export function ServiceLinesPanel({
           const r = report(l.id);
           const problem = lineProblem(doc, l);
           return (
-            <li key={l.id} className="rounded border border-slate-200">
+            <li key={l.id} className="rounded border border-slate-200" data-service-line={l.id}>
               <button
                 type="button"
                 aria-expanded={open === l.id}
