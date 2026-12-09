@@ -10,6 +10,7 @@ export const workspaceUiId = {
   "checks.lastOpened": "seperti saat terakhir dibuka",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
+  "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
   "checks.spacingShort":
     "{line}: halte {from} dan {to} berjarak {distance}, lebih dekat dari jarak terpendek {limit}.",
   "checks.spacingLong":

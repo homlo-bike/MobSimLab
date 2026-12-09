@@ -10,6 +10,7 @@ export const workspaceUiPl = {
   "checks.lastOpened": "stan z ostatniego otwarcia",
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
+  "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
   "checks.spacingShort":
     "{line}: przystanki {from} i {to} dzieli {distance}, mniej niż najkrótsza odległość {limit}.",
   "checks.spacingLong":

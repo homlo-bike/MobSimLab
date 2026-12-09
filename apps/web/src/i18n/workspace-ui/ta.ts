@@ -10,6 +10,7 @@ export const workspaceUiTa = {
   "checks.lastOpened": "கடைசியாகத் திறந்தபோது இருந்தபடி",
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
+  "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",
   "checks.spacingShort":
     "{line}: நிறுத்தங்கள் {from}, {to} இடையே {distance} தூரம் உள்ளது; இது குறைந்தபட்ச தூரமான {limit}-ஐ விடக் குறைவு.",
   "checks.spacingLong":

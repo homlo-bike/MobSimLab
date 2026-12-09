@@ -168,6 +168,15 @@
   sources: [tcqsm3, gdci-gsdg]
   check: unverified
 
+- id: stop_near_junction
+  label: Stop just before a junction
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - street.line.stop_near_junction
+  cite: Global Street Design Guide; TCQSM
+  sources: [gdci-gsdg, tcqsm3]
+  check: unverified
+
 - id: line_directness
   label: Direct route
   modes: [bus, brt, trolleybus, intercity_bus]

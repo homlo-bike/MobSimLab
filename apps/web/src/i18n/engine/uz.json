@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Faqat bekatlarning tomoni boʻladi.",
   "street.line.stop_closed": "GAT yorligʻidagi koʻcha tuzilmasi {street} koʻchasini avtobuslarga yopadi va yaqinda boshqa koʻcha yoʻq. Bekatni koʻchiring yoki {street} da avtobuslarga yoʻlak bering.",
   "street.line.stop_moved": "GAT yorligʻidagi koʻcha tuzilmasi {from} koʻchasini avtobuslarga yopadi, shuning uchun bu bekatga {distance} uzoqlikdagi {to} orqali xizmat koʻrsatiladi. Bekatni koʻchiring yoki {from} da avtobuslarga yoʻlak bering.",
+  "street.line.stop_near_junction": "Bu bekat oldindagi chorrahadan atigi {distance} oldin, {limit} dan yaqin: bu yerda turgan transport chorrahani yoki burilish yo‘laklarini to‘sadi. Bekatni orqaga yoki chorrahadan keyinga suring.",
   "street.line.stop_not_by_road": "Bu bekat foydalanish mumkin boʻlgan yoʻl yonida emas.",
   "street.line.turning_detour": "Orqaga aylanish {extra} qoʻshadi ({direct} oʻrniga {length}). Oxirgi bekatni transport burila oladigan joyga qoʻyishni koʻrib chiqing: avtobus stansiyasi, aylanma yoʻl, aylanma harakatli chorraha yoki aylanib oʻtish mumkin boʻlgan kvartal.",
   "street.line.two_stops": "Liniyaga kamida ikkita bekat kerak. Nuqtalarni bekatga aylantiring.",

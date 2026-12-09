@@ -9,6 +9,7 @@ export const workspaceUiYo = {
   "checks.lastOpened": "bí ó ṣe wà nígbà tí a ṣí i kẹ́yìn",
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
+  "checkRule.stop_near_junction": "Ibùdó tó súnmọ́ ìkóríta",
   "checks.spacingShort":
     "{line}: ibùdó {from} àti {to} jìnnà sí ara wọn ní {distance}, wọ́n súnmọ́ ju àyè tó kúrú jù lọ ti {limit}.",
   "checks.spacingLong":

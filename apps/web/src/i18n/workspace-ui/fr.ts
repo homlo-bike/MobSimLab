@@ -10,6 +10,7 @@ export const workspaceUiFr = {
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
+  "checkRule.stop_near_junction": "Arrêt juste avant un carrefour",
   "checks.spacingShort":
     "{line} : les arrêts {from} et {to} sont à {distance}, plus proches que l'interdistance minimale de {limit}.",
   "checks.spacingLong":

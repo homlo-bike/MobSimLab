@@ -10,6 +10,7 @@ export const workspaceUiEn = {
   "checks.lastOpened": "as when last open",
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
+  "checkRule.stop_near_junction": "Stop just before a junction",
   "checks.spacingShort":
     "{line}: stops {from} and {to} are {distance} apart, closer than the shortest spacing of {limit}.",
   "checks.spacingLong":

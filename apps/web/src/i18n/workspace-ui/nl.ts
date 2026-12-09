@@ -10,6 +10,7 @@ export const workspaceUiNl = {
   "checks.lastOpened": "stand bij laatste keer openen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
+  "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
   "checks.spacingShort":
     "{line}: haltes {from} en {to} liggen {distance} uit elkaar, dichter dan de kortste afstand van {limit}.",
   "checks.spacingLong":

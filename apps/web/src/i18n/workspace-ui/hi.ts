@@ -9,6 +9,7 @@ export const workspaceUiHi = {
   "checks.lastOpened": "पिछली बार खोलने के समय जैसी",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
+  "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
   "checks.spacingShort":
     "{line}: स्टॉप {from} और {to} के बीच {distance} की दूरी है, जो न्यूनतम दूरी {limit} से कम है।",
   "checks.spacingLong":

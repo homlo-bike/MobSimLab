@@ -10,6 +10,7 @@ export const workspaceUiMr = {
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
+  "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
   "checks.spacingShort":
     "{line}: थांबे {from} आणि {to} यांच्यात {distance} अंतर आहे, जे किमान अंतर {limit} पेक्षा कमी आहे.",
   "checks.spacingLong":

@@ -10,6 +10,7 @@ export const workspaceUiFa = {
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
+  "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
   "checks.spacingShort":
     "{line}: ایستگاه‌های {from} و {to} {distance} از هم فاصله دارند، نزدیک‌تر از کمترین فاصلهٔ {limit}.",
   "checks.spacingLong":

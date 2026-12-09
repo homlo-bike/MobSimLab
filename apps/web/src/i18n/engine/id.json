@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Hanya halte yang memiliki sisi.",
   "street.line.stop_closed": "Tata letak jalan di tab GIS menutup {street} untuk bus dan tidak ada jalan lain di dekatnya. Pindahkan halte atau beri bus lajur di {street}.",
   "street.line.stop_moved": "Tata letak jalan di tab GIS menutup {from} untuk bus, jadi halte ini dilayani dari {to}, berjarak {distance}. Pindahkan halte atau beri bus lajur di {from}.",
+  "street.line.stop_near_junction": "Halte ini hanya {distance} sebelum persimpangan di depan, lebih dekat dari {limit}: kendaraan yang berhenti di sini menghalangi persimpangan atau lajur belok. Pindahkan halte mundur, atau ke seberang persimpangan.",
   "street.line.stop_not_by_road": "Halte ini tidak berada di samping jalan yang dapat dilalui.",
   "street.line.turning_detour": "Berbalik arah menambah {extra} ({length}, bukan {direct}). Pertimbangkan meletakkan halte ujung di tempat kendaraan dapat berbalik: terminal bus, putaran balik, bundaran, atau blok yang dapat dikelilinginya.",
   "street.line.two_stops": "Trayek memerlukan setidaknya dua halte. Jadikan titik sebagai halte.",

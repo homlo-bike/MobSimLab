@@ -10,6 +10,7 @@ export const workspaceUiZu = {
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
+  "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
   "checks.spacingShort":
     "{line}: izitobhi {from} no-{to} ziqhelelene ngo-{distance}, zisondelene kunebanga elifushane kakhulu lika-{limit}.",
   "checks.spacingLong":

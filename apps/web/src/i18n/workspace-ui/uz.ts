@@ -10,6 +10,7 @@ export const workspaceUiUz = {
   "checks.lastOpened": "oxirgi marta ochilgandagidek",
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
+  "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
   "checks.spacingShort":
     "{line}: {from} va {to} bekatlari orasi {distance}, bu eng qisqa oraliq {limit} dan yaqin.",
   "checks.spacingLong":

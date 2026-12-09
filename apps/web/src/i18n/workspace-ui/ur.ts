@@ -9,6 +9,7 @@ export const workspaceUiUr = {
   "checks.lastOpened": "جیسا آخری بار کھولنے پر تھا",
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
+  "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
   "checks.spacingShort":
     "{line}: اسٹاپ {from} اور {to} کے درمیان {distance} کا فاصلہ ہے، جو کم ترین فاصلے {limit} سے کم ہے۔",
   "checks.spacingLong":

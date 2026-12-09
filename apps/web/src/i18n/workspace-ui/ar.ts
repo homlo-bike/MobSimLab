@@ -9,6 +9,7 @@ export const workspaceUiAr = {
   "checks.lastOpened": "كما كانت عند آخر فتح",
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
+  "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
   "checks.spacingShort": "{line}: المحطتان {from} و{to} تبعدان {distance}، أقرب من أقصر مسافة وهي {limit}.",
   "checks.spacingLong": "{line}: المحطتان {from} و{to} تبعدان {distance}، أبعد من أطول مسافة وهي {limit}.",
   "checkRule.curve_radius": "نصف قطر المنحنى",

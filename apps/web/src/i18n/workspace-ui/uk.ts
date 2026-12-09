@@ -10,6 +10,7 @@ export const workspaceUiUk = {
   "checks.lastOpened": "станом на останнє відкриття",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
+  "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
   "checks.spacingShort":
     "{line}: зупинки {from} і {to} розташовані за {distance} одна від одної — ближче за найменшу відстань {limit}.",
   "checks.spacingLong":
