@@ -1,5 +1,6 @@
 import { ObjectComments } from "../comments/Comments";
 import { usePublishChecks } from "../../shell/checks";
+import { ruleOfMessage } from "../../workspace/checkRules";
 import { useEngineText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import { signalById } from "./doc";
@@ -84,6 +85,7 @@ export function RailPanel(props: Props) {
         text: issueText(i),
         ...(detail(i) ? { detail: detail(i) } : {}),
         ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
+        ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
       })),
     ],
   );
