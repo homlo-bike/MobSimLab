@@ -2264,8 +2264,8 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 300 | 300 | 500 | cited | unverified | [tsi-inf](#src-tsi-inf) | TSI INF places new platforms beside track of at least 300 m radius: on a sharper curve the gap between the train's doors and the platform edge becomes too wide for safe, step-free boarding. Clause to be checked. |
-| tram, light_rail | 100 | 150 | 300 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | Low-floor trams are short and run close to the platform, but on curves the middle doors or the ends swing away from the edge; stops are best on straight track, and a radius under about 150 m leaves gaps too wide for wheelchairs. |
+| all | 300 | 300 | 500 | cited | unverified | [tsi-inf](#src-tsi-inf) | TSI INF places new platforms beside track of at least 300 m radius: on sharper curves the gap between the doors and the platform edge is too wide for safe, step-free boarding. Clause to be checked. |
+| tram, light_rail | 100 | 150 | 300 | educated-guess | unverified | [mobsimlab-derivation](#src-mobsimlab-derivation) | On curves the middle doors or the ends of a tram swing away from the platform edge. Stops are best on straight track; below about 150 m the gaps are too wide for wheelchairs. |
 
 ### Distance from track centre to the platform edge
 

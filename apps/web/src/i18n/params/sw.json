@@ -748,7 +748,8 @@
     "road.reroute_period_s": "Uigaji wa barabara, msongamano wa nyuma kutoka matriki: kila gari hutafuta njia ya haraka zaidi likiendesha mara ngapi",
     "road.count_geh_ok": "Uigaji wa barabara, hesabu za magari: hesabu imefikiwa GEH kati ya magari yaliyohesabiwa na yaliyoigwa kwa saa ikiwa chini ya thamani hii",
     "street.stop_junction_clearance_m": "Njia za barabarani: onya kituo kikiwa karibu zaidi ya hiki na makutano yanayofuata",
-    "analysis.transfer_walk_max_m": "Ukaguzi: umbali mrefu zaidi wa kutembea kati ya vituo vya karibu zaidi vya njia mbili zinazokatiza, ili kubadilisha"
+    "analysis.transfer_walk_max_m": "Ukaguzi: umbali mrefu zaidi wa kutembea kati ya vituo vya karibu zaidi vya njia mbili zinazokatiza, ili kubadilisha",
+    "platform.min_radius_m": "Nusu kipenyo kidogo zaidi cha reli kando ya jukwaa"
   },
   "units": {
     "US$ million each (2023, PPP)": "milioni US$ kila kimoja (2023, PPP)",

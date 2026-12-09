@@ -356,7 +356,8 @@
     "04549c99": "valutazione: livelli di affidabilità",
     "d70e623e": "valutazione: beneficio di affollamento",
     "8947db2d": "valutazione: beneficio di affidabilità",
-    "1a185e53": "controllo del percorso di interscambio"
+    "1a185e53": "controllo del percorso di interscambio",
+    "b6150b53": "controllo dei marciapiedi in curva o in pendenza"
   },
   "rationale": {
     "009596c6": "Carichi di riferimento EN 15663 per il servizio urbano/suburbano; 6/m² come carico di punta eccezionale.",
@@ -1305,6 +1306,8 @@
     "3cb72455": "Il dispositivo di reinstradamento di SUMO fa scegliere di nuovo a ogni auto il percorso in base ai tempi di viaggio osservati, così le auto lasciano una strada dove una corsia è passata agli autobus. Ogni 60 s è comune in città; 0 disattiva il reinstradamento durante la marcia.",
     "7c8bf643": "TAG M3.1 chiede che oltre l’85% dei flussi contati abbia un GEH inferiore a 5 per accettare un modello dell’anno base. Il GEH confronta auto contate e simulate all’ora in modo che flussi piccoli e grandi siano giudicati allo stesso modo.",
     "09c0284d": "Un autobus fermo a una fermata subito prima di un incrocio lo blocca o blocca le corsie di svolta. Le linee guida di progettazione stradale pongono le fermate prima dell'incrocio almeno una lunghezza di autobus dietro la linea di arresto, o dopo l'incrocio. 0 disattiva il controllo.",
-    "f22a31ac": "Dove due linee si incrociano, i passeggeri cambiano alle fermate più vicine, e un percorso a piedi di più di qualche centinaio di metri fa perdere passeggeri. Fermate di entrambe le linee vicino all'incrocio mantengono breve il cambio."
+    "f22a31ac": "Dove due linee si incrociano, i passeggeri cambiano alle fermate più vicine, e un percorso a piedi di più di qualche centinaio di metri fa perdere passeggeri. Fermate di entrambe le linee vicino all'incrocio mantengono breve il cambio.",
+    "56485a4b": "La STI INF pone i nuovi marciapiedi lungo binari con raggio di almeno 300 m: in curve più strette lo spazio tra le porte e il bordo del marciapiede è troppo largo per salire in sicurezza e senza gradino. Punto da verificare.",
+    "2b99d742": "In curva le porte centrali o le estremità di un tram si allontanano dal bordo del marciapiede. Le fermate stanno meglio in rettilineo; sotto circa 150 m gli spazi sono troppo larghi per le sedie a rotelle."
   }
 }

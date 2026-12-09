@@ -356,7 +356,8 @@
     "04549c99": "baholash: ishonch darajalari",
     "d70e623e": "baholash: kamroq tirbandlik foydasi",
     "8947db2d": "baholash: ishonchlilik foydasi",
-    "1a185e53": "almashish piyoda yo‘li tekshiruvi"
+    "1a185e53": "almashish piyoda yo‘li tekshiruvi",
+    "b6150b53": "burilish yoki qiyalikdagi platformalar tekshiruvi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1305,6 +1306,8 @@
     "3cb72455": "SUMO ning qayta yoʻnaltirish qurilmasi har bir avtomobilga koʻrgan yoʻl vaqtlariga qarab yoʻnalishini qayta tanlash imkonini beradi, shuning uchun bir yoʻlagi avtobuslarga berilgan koʻchadan avtomobillar ketadi. Shahar koʻchalari uchun har 60 s keng tarqalgan; 0 yoʻlda qayta yoʻnaltirishni oʻchiradi.",
     "7c8bf643": "TAG M3.1 bazaviy yil modelini qabul qilish uchun sanalgan oqimlarning 85% dan ortigʻida GEH 5 dan past boʻlishini talab qiladi. GEH sanalgan va simulyatsiya qilingan soatlik avtomobillarni kichik va katta oqimlar bir xil baholanadigan qilib solishtiradi.",
     "09c0284d": "Chorraha oldidagi bekatda turgan avtobus chorrahani yoki burilish yo‘laklarini to‘sadi. Ko‘cha loyihalash qo‘llanmalari chorraha oldidagi bekatlarni to‘xtash chizig‘idan kamida bir avtobus uzunligi orqaga yoki chorrahadan keyin qo‘yadi. 0 tekshiruvni o‘chiradi.",
-    "f22a31ac": "Ikki yo‘nalish kesishgan joyda yo‘lovchilar eng yaqin bekatlarda almashadi, bir necha yuz metrdan ortiq piyoda yo‘l yo‘lovchilarni yo‘qotadi. Kesishma yonida ikkala yo‘nalish bekatlari almashishni qisqa qiladi."
+    "f22a31ac": "Ikki yo‘nalish kesishgan joyda yo‘lovchilar eng yaqin bekatlarda almashadi, bir necha yuz metrdan ortiq piyoda yo‘l yo‘lovchilarni yo‘qotadi. Kesishma yonida ikkala yo‘nalish bekatlari almashishni qisqa qiladi.",
+    "56485a4b": "TSI INF yangi platformalarni radiusi kamida 300 m bo‘lgan yo‘l yoniga qo‘yadi: keskinroq burilishlarda eshiklar bilan platforma cheti orasidagi tirqish zinasiz xavfsiz chiqish uchun juda keng. Band tekshirilishi kerak.",
+    "2b99d742": "Burilishlarda tramvayning o‘rta eshiklari yoki uchlari platforma chetidan uzoqlashadi. Bekatlar to‘g‘ri yo‘lda yaxshiroq; taxminan 150 m dan kichikda tirqishlar nogironlar aravachasi uchun juda keng."
   }
 }
