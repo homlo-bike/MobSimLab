@@ -410,6 +410,11 @@ export const editorsDe = {
     "Katalogweichen liegen auf geradem Gleis. Klicken Sie auf einen geraden Abschnitt.",
   "rail.say.doubleOnly":
     "Gleiswechsel verbinden zwei parallele Gleise. Wählen Sie eine zweigleisige Strecke.",
+  "rail.swap.offer":
+    "{track} ist jetzt {mode}. Weichen und Gleiswechsel darauf, die nicht die Standardweiche für {mode} ({element}) sind: {count}.",
+  "rail.swap.replace": "Durch die Standardweiche ersetzen",
+  "rail.swap.keep": "Beibehalten",
+  "rail.swap.done": "{track}: Weichen und Gleiswechsel durch {element} ersetzt.",
   "rail.say.crossoverNoRoom":
     "Dieser Gleiswechsel braucht {need} m gerades Doppelgleis; die Gerade hier hat {have} m. Klicken Sie auf ein längeres gerades Stück.",
   "rail.under.track": "{station} · Gleis {a}",

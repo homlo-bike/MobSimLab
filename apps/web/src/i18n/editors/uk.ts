@@ -437,6 +437,11 @@ export const editorsUk = {
   "rail.say.clickTrackSwitch": "Клацніть колію, щоб розмістити стрілку.",
   "rail.say.straightOnly": "Стрілки з каталогу розміщують на прямій ділянці. Клацніть пряму частину.",
   "rail.say.doubleOnly": "З'їзд з'єднує дві паралельні колії. Виберіть двоколійну ділянку.",
+  "rail.swap.offer":
+    "{track} тепер {mode}. Відгалуження та з'їзди на цій колії, що відрізняються від стандартного відгалуження для {mode} ({element}): {count}.",
+  "rail.swap.replace": "Замінити стандартним",
+  "rail.swap.keep": "Залишити як є",
+  "rail.swap.done": "{track}: відгалуження та з'їзди замінено на {element}.",
   "rail.say.crossoverNoRoom":
     "Цьому з'їзду потрібно {need} м прямої двоколійної ділянки; пряма тут має {have} м. Клацніть довшу пряму ділянку.",
   "rail.under.track": "{station} · колія {a}",
