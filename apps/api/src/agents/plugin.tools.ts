@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PluginCodeError, type PluginCodeService } from "../plugins/code/code.service";
-import type { PluginsService } from "../plugins/plugins.service";
+import type { PluginsService, ProjectPlugin } from "../plugins/plugins.service";
 import type { CodeItem } from "../plugins/validate";
 import type { ProjectActor } from "../projects/projects.service";
 import type { AnalysisService } from "./analysis.service";
@@ -137,6 +137,80 @@ export function registerPluginTools(h: RunToolHost, d: PluginToolDeps): void {
           if (e instanceof PluginCodeError) throw new NetworkError(e.message);
           throw e;
         }
+      },
+    ),
+  );
+
+  // ---- Project preferences → Plugins: which plugins the project uses -----------------------------------------
+  const brief = (p: ProjectPlugin) => ({
+    id: p.id,
+    name: p.name,
+    description: p.description,
+    publisher: p.publisher.name,
+    bundled: p.bundled,
+    enabled: p.enabled,
+    version: p.version,
+    ...(p.bundled ? {} : { versions: p.versions }),
+    permissions: p.permissions,
+    contributes: p.contributes,
+    ...(p.missing
+      ? { missing: "the version the project uses is no longer installed, so the plugin is off" }
+      : {}),
+    ...(p.instanceOff ? { turned_off_by_admin: true } : {}),
+  });
+
+  server.registerTool(
+    "list_project_plugins",
+    {
+      title: "List project plugins",
+      description:
+        "The plugins installed on this MobSimLab as Project preferences → Plugins lists them for a project: each " +
+        "with what it adds (modes, tools, parameters, calculations, map layers, importers, exporters, tabs), its " +
+        "permissions, whether the project turned it on, and the version it uses.",
+      inputSchema: { project_id: z.uuid().describe("project id from list_projects") },
+      annotations: read,
+    },
+    run("project:read", async ({ project_id }: { project_id: string }) => ({
+      plugins: (await d.plugins.forProject(actor, project_id)).map(brief),
+    })),
+  );
+
+  server.registerTool(
+    "set_project_plugin",
+    {
+      title: "Turn a plugin on or off",
+      description:
+        "Turn an installed plugin on or off for a project, as Project preferences → Plugins does, optionally in " +
+        "one of its installed versions. What it drew stays in the project while it is off. A plugin an Admin " +
+        "turned off cannot be turned on. Project Owners only.",
+      inputSchema: {
+        project_id: z.uuid().describe("project id from list_projects"),
+        plugin: z.string().min(1).max(120).describe("plugin id from list_project_plugins"),
+        enabled: z.boolean(),
+        version: z.string().max(40).optional(),
+      },
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    run(
+      "project:write",
+      async (a: { project_id: string; plugin: string; enabled: boolean; version?: string }) => {
+        const list = await d.plugins.setForProject(
+          {
+            ...actor,
+            agent: { connectionId: h.connectionId, client: h.clientName, tool: "set_project_plugin" },
+          },
+          a.project_id,
+          a.plugin,
+          a.enabled,
+          a.version,
+        );
+        const p = list.find((x) => x.id === a.plugin);
+        return { saved: true, plugin: p ? brief(p) : null };
       },
     ),
   );
