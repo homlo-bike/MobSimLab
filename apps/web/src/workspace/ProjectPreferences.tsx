@@ -67,6 +67,7 @@ export function ProjectPreferences({
   mapExports = null,
   onRecalculate = null,
   onTab,
+  chatSharing = null,
 }: {
   api: ProjectsApi;
   project: Project;
@@ -101,6 +102,8 @@ export function ProjectPreferences({
   onRecalculate?: (() => void) | null;
   /** Open another tab (the Update links of Saved project files). */
   onTab?: (tab: Tab) => void;
+  /** The Project chat section: whether the agents chat has one shared tab for every member and their agents. */
+  chatSharing?: ReactNode;
 }) {
   const { t } = useI18n();
   const editable = can.edit(project);
@@ -459,6 +462,9 @@ export function ProjectPreferences({
         />
       ),
     },
+    ...(chatSharing
+      ? [{ id: "chat", group: "project", title: "agentChat.sharedTitle", node: chatSharing } as const]
+      : []),
     ...(imports
       ? [{ id: "import", group: "project", title: "prefs.importTitle", node: imports } as const]
       : []),

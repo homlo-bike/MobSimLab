@@ -526,6 +526,11 @@ export function ShareDialog({
           </button>
         </form>
       )}
+      {owner && project.agentChatShared && (
+        <p className="mt-2 text-sm text-slate-600" data-testid="share-chat-history">
+          {t("agentChat.newMemberNote")}
+        </p>
+      )}
       <ErrorLine error={error} />
       <div className="caps mt-5 mb-1">{t("share.people")}</div>
       {!members && !error && <p className="py-3 text-sm text-slate-500">{t("common.loading")}</p>}

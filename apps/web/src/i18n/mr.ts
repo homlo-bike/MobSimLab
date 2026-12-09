@@ -8,6 +8,8 @@ import { apiTokensMr } from "./api-tokens/mr";
 import { liveMr } from "./live/mr";
 import { agentExtrasMr } from "./agent-extras/mr";
 import { agentSessionsMr } from "./agent-sessions/mr";
+import { agentChatMr } from "./agent-chat/mr";
+import { agentAdminMr } from "./agent-admin/mr";
 import { depotsMr } from "./depots/mr";
 import { lineDesignMr } from "./line-design/mr";
 import { geodataMr } from "./geodata/mr";
@@ -635,6 +637,8 @@ export const mr: Messages = {
   ...liveMr,
   ...agentExtrasMr,
   ...agentSessionsMr,
+  ...agentChatMr,
+  ...agentAdminMr,
   ...mslabMr,
   ...areaMr,
   ...workspaceUiMr,

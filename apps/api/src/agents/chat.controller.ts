@@ -1,0 +1,179 @@
+import {
+  Body,
+  Controller,
+  Delete,
+  ForbiddenException,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Put,
+  Query,
+  Req,
+} from "@nestjs/common";
+import { z } from "zod";
+import { type MslRequest, SessionService } from "../auth/session.service";
+import { Requires } from "../iam/requires";
+import { can } from "../iam/policy";
+import type { ProjectActor } from "../projects/projects.service";
+import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
+import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
+
+const uuid = z.uuid();
+const messageId = z.string().regex(/^\d{1,18}$/);
+const listQuery = z.object({
+  after: messageId.optional(),
+  before: messageId.optional(),
+  since: z.iso.datetime().optional(),
+});
+const editBody = z.strictObject({ text: z.string().trim().min(1).max(MAX_CHAT_CHARS) });
+const postBody = z.object({
+  text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
+  /** Absent or null: the shared tab; an agent session's id: the private chat with it. */
+  to: z.uuid().nullable().optional(),
+  /** The people (user ids) and agent sessions the message @-mentions, in the shared tab. */
+  mentions: z
+    .strictObject({
+      people: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
+      agents: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
+    })
+    .optional(),
+});
+const sharedBody = z.strictObject({ shared: z.boolean() });
+
+/**
+ * The person's side of the agents chat of a project (ADR-0035, migration 0036): the message console's Agents tab
+ * reads it and writes to it (the shared tab and a private tab with each of the person's agent sessions), and
+ * Project preferences open the shared tab to every member and their agents. Agents use the MCP tools instead.
+ */
+@ApiTag(
+  "AI agents: chat",
+  "The agents chat of a project: the shared tab and each person's private tabs with their agents.",
+)
+@Controller("api/projects/:id/agent-chat")
+export class AgentChatController {
+  constructor(
+    private readonly chat: AgentChatService,
+    private readonly sessions: SessionService,
+  ) {}
+
+  private actor(req: MslRequest): ProjectActor {
+    const s = req.session;
+    if (!s) throw new ForbiddenException();
+    return {
+      userId: s.actor.userId,
+      role: s.actor.role,
+      ipHash: this.sessions.ipHash(req.ip),
+      requestId: req.requestId ?? null,
+    };
+  }
+
+  private reader(req: MslRequest) {
+    return { canUseAgents: can(req.session?.actor ?? null, "agents.connect") };
+  }
+
+  /**
+   * Purpose: the chat the person sees in the project, oldest first (`after` a message id for the newer ones only),
+   * the person's agent sessions in the project (one private tab each), and whether the shared tab is open to
+   * everyone and what the person may do there.
+   */
+  @ApiDoc({
+    summary: "The agents chat the caller sees in a project",
+    description:
+      "Oldest first, at most 200 messages. Query: `after` a message id for newer ones only, `before` a message id for older ones, `since` a time for messages edited or deleted since then (`changes`).",
+    query: listQuery,
+    returns:
+      "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.",
+  })
+  @Get()
+  @Requires("projects.read")
+  async list(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
+    const q = parse(listQuery, query);
+    const actor = this.actor(req);
+    const projectId = parse(uuid, id);
+    const reader = this.reader(req);
+    const state = await this.chat.state(actor, projectId, reader);
+    return {
+      ...(await this.chat.page(actor, projectId, q, reader)),
+      agents: state.canUseAgents ? await this.chat.agents(actor, projectId) : [],
+      participants: await this.chat.participants(actor, projectId, reader),
+      ...state,
+    };
+  }
+
+  /** Purpose: the person writes in the shared tab or to one agent session. Body `{ text, to?, mentions? }`. */
+  @ApiDoc({
+    summary: "Write in the shared tab or to one of the caller's agent sessions",
+    description: "At most 20 messages a minute per person in a project (429).",
+    body: postBody,
+    returns: "`{ message }`.",
+  })
+  @Post()
+  @Requires("projects.read")
+  async post(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(postBody, body);
+    return {
+      message: await this.chat.post(
+        this.actor(req),
+        parse(uuid, id),
+        b.text,
+        this.reader(req),
+        null,
+        b.to ?? null,
+        b.mentions,
+      ),
+    };
+  }
+
+  /** Purpose: the person edits one of their own messages. Body `{ text }`. */
+  @ApiDoc({ summary: "Edit one of the caller's own messages", body: editBody, returns: "`{ message }`." })
+  @Patch(":messageId")
+  @Requires("projects.read")
+  async edit(
+    @Param("id") id: string,
+    @Param("messageId") msg: string,
+    @Body() body: unknown,
+    @Req() req: MslRequest,
+  ) {
+    const b = parse(editBody, body);
+    return {
+      message: await this.chat.edit(
+        this.actor(req),
+        parse(uuid, id),
+        parse(messageId, msg),
+        b.text,
+        this.reader(req),
+      ),
+    };
+  }
+
+  /** Purpose: the person deletes one of their own messages, or as an Owner any of a project-wide chat. */
+  @ApiDoc({
+    summary: "Delete one of the caller's own messages",
+    description: "A project Owner may delete any message of a chat open to everyone.",
+    returns: "`{ deleted }`, the message id.",
+  })
+  @Delete(":messageId")
+  @Requires("projects.read")
+  async remove(@Param("id") id: string, @Param("messageId") msg: string, @Req() req: MslRequest) {
+    const m = parse(messageId, msg);
+    await this.chat.remove(this.actor(req), parse(uuid, id), m, this.reader(req));
+    return { deleted: m };
+  }
+
+  /** Purpose: open the shared tab to every member and their agents, or close it. Body `{ shared }`. Owners. */
+  @ApiDoc({
+    summary: "Open the shared tab to every member and their agents, or close it",
+    description: "Project Owners.",
+    body: sharedBody,
+    returns: "`{ shared }`.",
+  })
+  @Put("shared")
+  @Requires("projects.read")
+  async setShared(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(sharedBody, body);
+    await this.chat.setShared(this.actor(req), parse(uuid, id), b.shared);
+    return { shared: b.shared };
+  }
+}

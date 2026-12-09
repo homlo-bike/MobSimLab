@@ -8,6 +8,8 @@ import { apiTokensKo } from "./api-tokens/ko";
 import { liveKo } from "./live/ko";
 import { agentExtrasKo } from "./agent-extras/ko";
 import { agentSessionsKo } from "./agent-sessions/ko";
+import { agentChatKo } from "./agent-chat/ko";
+import { agentAdminKo } from "./agent-admin/ko";
 import { depotsKo } from "./depots/ko";
 import { lineDesignKo } from "./line-design/ko";
 import { geodataKo } from "./geodata/ko";
@@ -629,6 +631,8 @@ export const ko: Messages = {
   ...liveKo,
   ...agentExtrasKo,
   ...agentSessionsKo,
+  ...agentChatKo,
+  ...agentAdminKo,
   ...mslabKo,
   ...areaKo,
   ...workspaceUiKo,

@@ -8,6 +8,8 @@ import { apiTokensTr } from "./api-tokens/tr";
 import { liveTr } from "./live/tr";
 import { agentExtrasTr } from "./agent-extras/tr";
 import { agentSessionsTr } from "./agent-sessions/tr";
+import { agentChatTr } from "./agent-chat/tr";
+import { agentAdminTr } from "./agent-admin/tr";
 import { depotsTr } from "./depots/tr";
 import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
@@ -640,6 +642,8 @@ export const tr: Messages = {
   ...liveTr,
   ...agentExtrasTr,
   ...agentSessionsTr,
+  ...agentChatTr,
+  ...agentAdminTr,
   ...mslabTr,
   ...areaTr,
   ...workspaceUiTr,

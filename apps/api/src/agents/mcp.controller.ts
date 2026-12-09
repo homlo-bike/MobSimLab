@@ -28,6 +28,7 @@ import { AccessService } from "./access.service";
 import { AnalysisService } from "./analysis.service";
 import { LiveHub } from "../collab/live.hub";
 import { showAgentAt } from "./live";
+import { AgentChatService } from "./chat.service";
 import { buildMcpServer } from "./mcp.tools";
 import { SCOPE_IDS } from "./oauth";
 import { OAuthService } from "./oauth.service";
@@ -75,6 +76,7 @@ export class McpController {
     @Optional() private readonly comments?: CommentsService,
     @Optional() private readonly basemaps?: BasemapsService,
     @Optional() private readonly kept?: ProjectDataCache,
+    @Optional() private readonly chat?: AgentChatService,
     @Optional() private readonly live?: LiveHub,
   ) {}
 
@@ -163,6 +165,7 @@ export class McpController {
         ...(this.comments ? { comments: this.comments } : {}),
         ...(this.mslab ? { mslab: this.mslab } : {}),
         ...(this.live ? { live: this.live } : {}),
+        ...(this.chat ? { chat: this.chat } : {}),
       },
       view: { projectRuns: this.projectRuns, ...(this.basemaps ? { basemaps: this.basemaps } : {}) },
       instanceName: inst.name,

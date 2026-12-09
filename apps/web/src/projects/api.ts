@@ -7,6 +7,7 @@ import { get, send } from "../session/api";
 import { projectRuns } from "../features/capacity/server";
 import { projectComments } from "../features/comments/api";
 import { commentNoticesApi } from "../features/comments/notices";
+import { agentChatApi } from "../features/agent-chat/chat";
 import { projectDemandRuns } from "../features/demand/api";
 import { projectLineDesigns } from "../features/line-design/api";
 import { projectPopulation } from "../features/population/api";
@@ -35,6 +36,8 @@ export interface Project {
   memberCount: number;
   /** Private: only members open it. Public: anyone signed in to this MobSimLab opens it read-only. */
   visibility: "private" | "public";
+  /** The agents chat's shared tab is open to every member and their agents; absent from older servers. */
+  agentChatShared?: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;
@@ -288,6 +291,8 @@ export function projectsApi(csrf: string) {
     comments: (id: string) => projectComments(id, csrf),
     /** The new comments and replies on the caller's projects, for the bell. */
     commentNotices: () => commentNoticesApi(csrf),
+    /** The person's chat with their AI agents in the project (the console's Agents tab). */
+    agentChat: (id: string) => agentChatApi(id, csrf),
     /** The project area from OpenStreetMap regions, and the imports its saving queues. */
     area: (id: string) => projectAreaApi(id, csrf),
     /** What a drawn area would hold, before the project exists (New project, Select area). */

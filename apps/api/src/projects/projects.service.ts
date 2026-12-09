@@ -65,6 +65,8 @@ export interface ProjectSummary {
   memberCount: number;
   /** Private: only members open it. Public: anyone signed in to this instance can open it read-only. */
   visibility: ProjectVisibility;
+  /** The agents chat's shared tab is open to every member and their agents: new members see its history. */
+  agentChatShared: boolean;
   createdAt: string;
   updatedAt: string;
   archivedAt: string | null;
@@ -577,6 +579,36 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: open the shared tab of the agents chat to every member and all their agent sessions in the project, or
+   * close it again so each person's shared tab is their own (ADR-0035, migration 0036). Owners only.
+   * Side effects: audit `project.agent_chat_shared_changed` when it changes.
+   */
+  async setAgentChatShared(actor: ProjectActor, id: string, shared: boolean): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const row = await tx
+        .selectFrom("project.project")
+        .select("agent_chat_shared")
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.agent_chat_shared === shared) return;
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_shared: shared })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.agent_chat_shared_changed",
+        { shared: row.agent_chat_shared },
+        { shared },
+        tx,
+      );
+    });
+  }
+
+  /**
    * Purpose: check that the caller may perform `action` on a project, for other modules' project routes
    * (simulation runs). Same answers as the project routes: 404 when the caller cannot read it, 403 when the
    * role does not allow the action. Output: the caller's effective role.
@@ -1011,6 +1043,7 @@ export class ProjectsService {
         "p.area_name",
         "p.modes",
         "p.visibility",
+        "p.agent_chat_shared",
         "p.created_at",
         "p.updated_at",
         "p.archived_at",
@@ -1111,6 +1144,7 @@ export class ProjectsService {
       area_name: string | null;
       modes: string[];
       visibility: ProjectVisibility;
+      agent_chat_shared: boolean;
       created_at: Date;
       updated_at: Date;
       archived_at: Date | null;
@@ -1133,6 +1167,7 @@ export class ProjectsService {
       owner: { id: r.owner_id, displayName: r.owner_name },
       memberCount: Number(r.member_count),
       visibility: r.visibility,
+      agentChatShared: r.agent_chat_shared,
       createdAt: r.created_at.toISOString(),
       updatedAt: r.updated_at.toISOString(),
       archivedAt: iso(r.archived_at),

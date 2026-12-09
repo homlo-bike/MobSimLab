@@ -8,6 +8,8 @@ import { apiTokensUk } from "./api-tokens/uk";
 import { liveUk } from "./live/uk";
 import { agentExtrasUk } from "./agent-extras/uk";
 import { agentSessionsUk } from "./agent-sessions/uk";
+import { agentChatUk } from "./agent-chat/uk";
+import { agentAdminUk } from "./agent-admin/uk";
 import { depotsUk } from "./depots/uk";
 import { lineDesignUk } from "./line-design/uk";
 import { geodataUk } from "./geodata/uk";
@@ -643,6 +645,8 @@ export const uk: Messages = {
   ...liveUk,
   ...agentExtrasUk,
   ...agentSessionsUk,
+  ...agentChatUk,
+  ...agentAdminUk,
   ...mslabUk,
   ...areaUk,
   ...workspaceUiUk,

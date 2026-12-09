@@ -156,6 +156,26 @@ export class LiveHub {
     return [...windows, ...this.agentPeers(projectId).map((peer) => ({ peer, report: null }))];
   }
 
+  /**
+   * Purpose: tell the windows that show a project's agents chat that it changed, so they read it at once
+   * (ADR-0035, migration 0036). The ping carries no message: each window reads what its person may see. `userId`
+   * limits it to one person's windows (their own chat or a private tab); null pings everyone in the project.
+   */
+  chat(projectId: string, userId: string | null): void {
+    const server = this.server;
+    if (!server) return;
+    if (userId === null) {
+      server.to(projectRoom(projectId)).emit("chat");
+      return;
+    }
+    void server
+      .in(projectRoom(projectId))
+      .fetchSockets()
+      .then((sockets) => {
+        for (const s of sockets) if ((s.data as { userId?: string }).userId === userId) s.emit("chat");
+      });
+  }
+
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */
   async isHere(projectId: string, userId: string): Promise<boolean> {
     const server = this.server;

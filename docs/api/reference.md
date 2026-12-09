@@ -8,6 +8,7 @@ How to sign in, send changes and read errors: [README.md](README.md). The same r
 - [Administration: API tokens](#administration-api-tokens)
 - [Administration: users](#administration-users)
 - [AI agents](#ai-agents)
+- [AI agents: chat](#ai-agents-chat)
 - [AI agents: OAuth](#ai-agents-oauth)
 - [Basemaps and map layers](#basemaps-and-map-layers)
 - [Calendar](#calendar)
@@ -250,6 +251,56 @@ Who may call it: Owners, Admins and Users.
 
 Answer `200` (application/json): OK.
 
+### `GET /api/agents/admin/assignments`
+
+The agents Admins set up, with how people answered
+
+Admins.
+
+Who may call it: Owners and Admins.
+
+Answer `200` (application/json): OK.
+
+### `POST /api/agents/admin/assignments`
+
+Set up an agent for one person or a group
+
+Admins. Exactly one of `userId` and `group`. No token is made: each person accepts it in Connected agents.
+
+Who may call it: Owners and Admins.
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `name` | string | yes |  |
+| `scopes` | "project:read" \\| "analysis:run" \\| "scenario:write" \\| "simulation:run" \\| "project:write"[] | yes |  |
+| `expiresInDays` | integer | yes |  |
+| `userId` | string \\| null | yes |  |
+| `group` | string \\| null | yes |  |
+
+Answer `201` (application/json): OK.
+
+### `GET /api/agents/admin/connections`
+
+Every connected agent of the instance and the person it belongs to
+
+Admins.
+
+Who may call it: Owners and Admins.
+
+Answer `200` (application/json): OK.
+
+### `GET /api/agents/admin/groups`
+
+Group names to pick from when setting up an agent for a group
+
+Admins.
+
+Who may call it: Owners and Admins.
+
+Answer `200` (application/json): OK.
+
 ### `POST /api/agents/changes/{session}/undo`
 
 Undo every change of one session of an agent
@@ -368,6 +419,46 @@ Answer `200` (application/json): OK.
 Scopes with labels and the MCP endpoint URL to paste into an AI app
 
 Who may call it: Owners, Admins and Users.
+
+Answer `200` (application/json): OK.
+
+### `GET /api/agents/offers`
+
+The agents Admins set up for the caller that wait for their answer
+
+Who may call it: Owners, Admins and Users.
+
+Answer `200` (application/json): `{ offers }`.
+
+### `POST /api/agents/offers/{id}/accept`
+
+Accept an agent an Admin set up
+
+`projectIds` are the projects its session works in, or null for an account session.
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `projectIds` | string[] \\| null | yes |  |
+
+Answer `201` (application/json): The personal access token, shown once, as for `POST /api/agents/tokens`.
+
+### `POST /api/agents/offers/{id}/decline`
+
+Decline an agent an Admin set up
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
 
 Answer `200` (application/json): OK.
 
@@ -530,6 +621,103 @@ POST one MCP JSON-RPC message. GET and DELETE answer 405 (stateless). The tools 
 Needs an agent access token (Bearer).
 
 Answer `200` (application/json): OK.
+
+## AI agents: chat
+
+The agents chat of a project: the shared tab and each person's private tabs with their agents.
+
+### `GET /api/projects/{id}/agent-chat`
+
+The agents chat the caller sees in a project
+
+Oldest first, at most 200 messages. Query: `after` a message id for newer ones only, `before` a message id for older ones, `since` a time for messages edited or deleted since then (`changes`).
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `after` | query | string | no |  |
+| `before` | query | string | no |  |
+| `since` | query | string | no |  |
+
+Answer `200` (application/json): `{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.
+
+### `POST /api/projects/{id}/agent-chat`
+
+Write in the shared tab or to one of the caller's agent sessions
+
+At most 20 messages a minute per person in a project (429).
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `text` | string | yes |  |
+| `to` | string \\| null | no |  |
+| `mentions` | object | no |  |
+
+Answer `201` (application/json): `{ message }`.
+
+### `PATCH /api/projects/{id}/agent-chat/{messageId}`
+
+Edit one of the caller's own messages
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `messageId` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `text` | string | yes |  |
+
+Answer `200` (application/json): `{ message }`.
+
+### `DELETE /api/projects/{id}/agent-chat/{messageId}`
+
+Delete one of the caller's own messages
+
+A project Owner may delete any message of a chat open to everyone.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `messageId` | path | string | yes |  |
+
+Answer `200` (application/json): `{ deleted }`, the message id.
+
+### `PUT /api/projects/{id}/agent-chat/shared`
+
+Open the shared tab to every member and their agents, or close it
+
+Project Owners.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `shared` | boolean | yes |  |
+
+Answer `200` (application/json): `{ shared }`.
 
 ## AI agents: OAuth
 

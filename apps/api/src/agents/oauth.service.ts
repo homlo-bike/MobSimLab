@@ -631,6 +631,8 @@ export class OAuthService {
     scopes: Scope[],
     expiresInDays: number,
     projectIds: string[] | null = null,
+    /** More writes that must happen with the token or not at all (an Admin's assignment being accepted). */
+    alsoIn?: (tx: Database, connectionId: string) => Promise<void>,
   ): Promise<{ id: string; token: string; expiresAt: string }> {
     const session = await this.sessionOf(user.userId, projectIds);
     const token = newToken("pat");
@@ -679,6 +681,7 @@ export class OAuthService {
         },
         tx,
       );
+      if (alsoIn) await alsoIn(tx, c.id);
       return c.id;
     });
     return { id, token, expiresAt: expires.toISOString() };
