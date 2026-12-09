@@ -1,0 +1,419 @@
+import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useI18n } from "../../i18n/i18n";
+import { engineErrorText } from "../../i18n/engine";
+import type { AgentChat, AgentChatMessage, ChatParticipants } from "./chat";
+
+/** What the filter shows. */
+type Filter = "all" | "people" | "agents" | "toMe" | "mine";
+const FILTERS: Filter[] = ["all", "people", "agents", "toMe", "mine"];
+
+/** One name that can be @-mentioned: a person or an agent session. */
+interface Mentionable {
+  kind: "person" | "agent";
+  id: string;
+  name: string;
+  /** For an agent: whose it is. */
+  of?: string;
+}
+
+/** Purpose: everyone in the shared tab who can be @-mentioned, longest names first (so "@Ann Lee" wins over "@Ann"). */
+export function mentionables(p: ChatParticipants): Mentionable[] {
+  return [
+    ...p.people.filter((x) => x.name).map((x) => ({ kind: "person" as const, id: x.id, name: x.name })),
+    ...p.agents.map((x) => ({ kind: "agent" as const, id: x.id, name: x.name, of: x.personName })),
+  ];
+}
+
+/** Purpose: who a text @-mentions: each participant whose "@name" it holds. */
+export function mentionsIn(
+  text: string,
+  all: readonly Mentionable[],
+): { people: string[]; agents: string[] } {
+  const lower = text.toLocaleLowerCase();
+  const hit = all.filter((m) => lower.includes(`@${m.name.toLocaleLowerCase()}`));
+  return {
+    people: [...new Set(hit.filter((m) => m.kind === "person").map((m) => m.id))],
+    agents: [...new Set(hit.filter((m) => m.kind === "agent").map((m) => m.id))],
+  };
+}
+
+/** Purpose: whether a message passes the filter and the search. */
+function shows(m: AgentChatMessage, filter: Filter, query: string): boolean {
+  if (filter === "people" && m.author !== "person") return false;
+  if (filter === "agents" && m.author !== "agent") return false;
+  if (filter === "toMe" && !m.toReader) return false;
+  if (filter === "mine" && !m.mine) return false;
+  if (!query) return true;
+  const q = query.toLocaleLowerCase();
+  return [m.body, m.agentName ?? "", m.personName].some((s) => s.toLocaleLowerCase().includes(q));
+}
+
+/**
+ * The console's Agents tab: the project's agents chat, oldest first, with a filter, a search and a box to write.
+ * An All tab holds the shared chat: the person's own chat with all their agents in the project, or, when the
+ * project's Owners open it, one chat for every member and all their agents, where people and agents @-mention each
+ * other. Each of the person's agent sessions also has a private tab that only it reads. Agents read with
+ * read_chat_messages and write with send_chat_message.
+ */
+export function AgentChatPanel({ chat }: { chat: AgentChat }) {
+  const { t, language } = useI18n();
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [query, setQuery] = useState("");
+  // null: the All tab; else the agent session of a private tab.
+  const [channel, setChannel] = useState<string | null>(null);
+  // The message being edited, and its new text.
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const list = useRef<HTMLOListElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  // A tab per agent session in the project, and per older private chat still in the list (a session since removed).
+  const tabs = useMemo(() => {
+    const out = chat.agents.map((a) => ({ id: a.id, name: a.name }));
+    for (const m of chat.messages)
+      if (m.channel && !out.some((x) => x.id === m.channel))
+        out.push({ id: m.channel, name: m.agentName ?? t("agentChat.formerAgent") });
+    return out;
+  }, [chat.agents, chat.messages, t]);
+  const people = useMemo(() => mentionables(chat.participants), [chat.participants]);
+  const inTab = chat.messages.filter((m) => m.channel === channel);
+  const shown = inTab.filter((m) => shows(m, filter, query.trim()));
+  const newest = shown.at(-1)?.id;
+  const act = async (f: () => Promise<void>) => {
+    setError(null);
+    try {
+      await f();
+    } catch (x) {
+      setError(engineErrorText(x));
+    }
+  };
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [newest]);
+  const current = tabs.find((x) => x.id === channel);
+  const canWrite = current ? true : chat.canWriteShared;
+  // The name being typed after "@", for suggestions (All tab only).
+  const typing = current ? null : (/(?:^|\s)@([^@\n]{0,40})$/.exec(text)?.[1] ?? null);
+  const suggestions =
+    typing === null
+      ? []
+      : people.filter((m) => m.name.toLocaleLowerCase().startsWith(typing.toLocaleLowerCase())).slice(0, 8);
+  const pick = (m: Mentionable) => {
+    setText((v) => `${v.slice(0, v.length - (typing?.length ?? 0))}${m.name} `);
+    input.current?.focus();
+  };
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const body = text.trim();
+    if (!body || busy || !canWrite) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const mentions = current ? undefined : mentionsIn(body, people);
+      await chat.send(
+        body,
+        channel,
+        mentions && (mentions.people.length || mentions.agents.length) ? mentions : undefined,
+      );
+      setText("");
+    } catch (x) {
+      setError(engineErrorText(x));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const time = (at: string) =>
+    new Date(at).toLocaleTimeString(language, {
+      hour: "2-digit",
+      minute: "2-digit",
+      numberingSystem: "latn",
+    });
+  const who = (m: AgentChatMessage) =>
+    m.author === "agent"
+      ? m.mine || !chat.shared
+        ? (m.agentName ?? "")
+        : t("agentChat.agentOf", { agent: m.agentName ?? "", person: m.personName })
+      : m.mine
+        ? t("agentChat.you")
+        : m.personName;
+  const tabClass = (on: boolean) =>
+    `max-w-[12rem] truncate rounded px-2 py-0.5 text-xs ${on ? "bg-violet-100 font-medium text-violet-900" : "text-slate-600 hover:bg-slate-100"}`;
+  const placeholder = current
+    ? t("agentChat.placeholderTo", { name: current.name })
+    : chat.shared
+      ? t("agentChat.placeholderShared")
+      : t("agentChat.placeholder");
+  return (
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-slate-200 px-3 py-1">
+        <div role="tablist" aria-label={t("agentChat.tab")} className="flex flex-wrap gap-1">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={channel === null}
+            className={tabClass(channel === null)}
+            onClick={() => setChannel(null)}
+            data-testid="agent-chat-all"
+          >
+            {t("agentChat.all")}
+          </button>
+          {tabs.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              role="tab"
+              aria-selected={channel === a.id}
+              className={tabClass(channel === a.id)}
+              onClick={() => setChannel(a.id)}
+              data-testid="agent-chat-agent"
+            >
+              {a.name}
+            </button>
+          ))}
+        </div>
+        <span className="flex-1" />
+        <select
+          className="rounded border border-slate-300 bg-white px-1 text-xs"
+          aria-label={t("agentChat.filter")}
+          value={filter}
+          onChange={(e) => setFilter(e.target.value as Filter)}
+          data-testid="agent-chat-filter"
+        >
+          {FILTERS.map((f) => (
+            <option key={f} value={f}>
+              {t(`agentChat.filter.${f}`)}
+            </option>
+          ))}
+        </select>
+        <input
+          type="search"
+          className="w-40 rounded border border-slate-300 px-1 text-xs"
+          aria-label={t("agentChat.search")}
+          placeholder={t("agentChat.search")}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+      <ol
+        ref={list}
+        role="log"
+        aria-live="polite"
+        aria-label={current ? current.name : t("agentChat.all")}
+        data-testid="agent-chat"
+        className="m-0 min-h-0 flex-1 list-none overflow-y-auto p-0 text-[13px]"
+      >
+        {chat.hasOlder && (
+          <li className="px-3 py-1 text-center">
+            <button
+              type="button"
+              className="text-xs text-violet-800 underline"
+              disabled={loadingOlder}
+              onClick={() =>
+                void act(async () => {
+                  setLoadingOlder(true);
+                  try {
+                    await chat.loadOlder();
+                  } finally {
+                    setLoadingOlder(false);
+                  }
+                })
+              }
+            >
+              {t("agentChat.loadOlder")}
+            </button>
+          </li>
+        )}
+        {inTab.length === 0 && (
+          <li className="px-3 py-2 text-slate-500">
+            {current
+              ? t("agentChat.emptyPrivate", { name: current.name })
+              : chat.shared
+                ? t("agentChat.emptyShared")
+                : t("agentChat.empty")}
+          </li>
+        )}
+        {inTab.length > 0 && shown.length === 0 && (
+          <li className="px-3 py-2 text-slate-500">{t("agentChat.noMatch")}</li>
+        )}
+        {shown.map((m) => (
+          <li
+            key={m.id}
+            data-to-me={m.toReader ? "true" : undefined}
+            className={`grid grid-cols-[auto_10rem_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 ${m.toReader ? "border-l-4 border-l-amber-400 bg-amber-50" : m.author === "agent" ? "bg-violet-50" : ""}`}
+          >
+            <span className="font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
+              {time(m.at)}
+            </span>
+            <span
+              className={`truncate text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
+            >
+              {who(m)}
+            </span>
+            {m.deleted ? (
+              <span className="text-slate-500 italic">{t("agentChat.deleted")}</span>
+            ) : editing?.id === m.id ? (
+              <form
+                className="flex items-center gap-1"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const text = editing.text.trim();
+                  if (!text) return;
+                  void act(async () => {
+                    await chat.edit(m.id, text);
+                    setEditing(null);
+                  });
+                }}
+              >
+                <input
+                  className="input min-w-0 flex-1"
+                  value={editing.text}
+                  maxLength={4000}
+                  aria-label={t("agentChat.editLabel")}
+                  onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
+                />
+                <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
+                  {t("agentChat.saveEdit")}
+                </button>
+                <button type="button" className="btn" onClick={() => setEditing(null)}>
+                  {t("agentChat.cancelEdit")}
+                </button>
+              </form>
+            ) : (
+              <span className="group flex items-baseline gap-2">
+                <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
+                  {m.body}
+                  {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
+                </span>
+                {m.canEdit && (
+                  <button
+                    type="button"
+                    className="text-xs text-slate-500 hover:text-violet-800"
+                    onClick={() => setEditing({ id: m.id, text: m.body })}
+                  >
+                    {t("agentChat.edit")}
+                  </button>
+                )}
+                {m.canDelete && (
+                  <button
+                    type="button"
+                    className="text-xs text-slate-500 hover:text-red-800"
+                    onClick={() => {
+                      if (window.confirm(t("agentChat.deleteConfirm"))) void act(() => chat.remove(m.id));
+                    }}
+                  >
+                    {t("agentChat.delete")}
+                  </button>
+                )}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {suggestions.length > 0 && (
+        <ul
+          role="listbox"
+          aria-label={t("agentChat.mentionList")}
+          className="m-0 flex shrink-0 list-none flex-wrap gap-1 border-t border-slate-200 px-3 py-1"
+        >
+          {suggestions.map((m) => (
+            <li key={`${m.kind}-${m.id}`}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={false}
+                className="rounded bg-slate-100 px-2 py-0.5 text-xs hover:bg-violet-100"
+                onClick={() => pick(m)}
+              >
+                @{m.name}
+                {m.of ? ` · ${m.of}` : ""}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form
+        onSubmit={(e) => void submit(e)}
+        className="flex shrink-0 items-center gap-2 border-t border-slate-200 px-3 py-1.5"
+      >
+        <input
+          ref={input}
+          className="input min-w-0 flex-1"
+          value={text}
+          maxLength={4000}
+          disabled={!canWrite}
+          aria-label={placeholder}
+          placeholder={placeholder}
+          onChange={(e) => setText(e.target.value)}
+        />
+        <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
+          {t("agentChat.send")}
+        </button>
+      </form>
+      <p className="shrink-0 px-3 pb-1 text-xs text-slate-500">
+        {error ? (
+          <span role="alert" className="text-red-800">
+            {error}
+          </span>
+        ) : current ? (
+          t("agentChat.privateTo", { name: current.name })
+        ) : !canWrite ? (
+          t("agentChat.readOnly")
+        ) : chat.shared ? (
+          t("agentChat.sharedNote")
+        ) : (
+          t("agentChat.private")
+        )}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Project preferences: whether the project's agents chat has one shared tab for every member and all their agents
+ * (ADR-0035, migration 0036). Off by default; only Owners change it. Private tabs stay private either way.
+ */
+export function AgentChatSharing({ chat }: { chat: AgentChat }) {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <section
+      aria-labelledby="pp-chat"
+      className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-6"
+      data-testid="chat-sharing"
+    >
+      <h2 id="pp-chat" className="caps m-0">
+        {t("agentChat.sharedTitle")}
+      </h2>
+      <p className="mt-1 text-sm text-slate-600">{t("agentChat.sharedHelp")}</p>
+      <label className="mt-3 flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={chat.shared}
+          disabled={!chat.canShare || busy}
+          onChange={async (e) => {
+            setBusy(true);
+            setError(null);
+            try {
+              await chat.setShared(e.target.checked);
+            } catch (x) {
+              setError(engineErrorText(x));
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+        {t("agentChat.sharedLabel")}
+      </label>
+      {!chat.canShare && <p className="mt-2 text-sm text-slate-500">{t("agentChat.sharedOwners")}</p>}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-red-800">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}

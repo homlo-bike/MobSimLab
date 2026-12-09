@@ -176,6 +176,42 @@ export interface DB {
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
   };
+  "agent.chat_message": {
+    id: Generated<string>;
+    project_id: string;
+    user_id: string;
+    connection_id: string | null;
+    /** Null: the shared chat; a connection id: the private chat with that agent session. */
+    channel_id: string | null;
+    mention_users: ColumnType<string[], string[] | undefined, string[]>;
+    mention_agents: ColumnType<string[], string[] | undefined, string[]>;
+    edited_at: Date | null;
+    deleted_at: Date | null;
+    deleted_by: string | null;
+    changed_at: Date | null;
+    author: "person" | "agent";
+    agent_name: string | null;
+    body: string;
+    created_at: Generated<Date>;
+  };
+  /** Agents an Admin set up for a person or a group, waiting for each person to accept them (migration 0037). */
+  "agent.assignment": {
+    id: Generated<string>;
+    name: string;
+    scopes: ColumnType<string[], string[], string[]>;
+    expires_in_days: number;
+    user_id: string | null;
+    group_value: string | null;
+    created_by: string;
+    created_at: Generated<Date>;
+  };
+  "agent.assignment_answer": {
+    assignment_id: string;
+    user_id: string;
+    answer: "accepted" | "declined";
+    connection_id: string | null;
+    answered_at: Generated<Date>;
+  };
   "agent.session_project": {
     connection_id: string;
     project_id: string;
@@ -259,6 +295,8 @@ export interface DB {
     deleted_at: Date | null;
     /** Polygons the planner drew as the project area (projects/area-polygons.ts `AreaPolygon[]`). */
     area_polygons: ColumnType<unknown, string | undefined, string>;
+    /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
+    agent_chat_shared: Generated<boolean>;
   };
   "project.data_cache": {
     project_id: string;

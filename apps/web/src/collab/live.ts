@@ -110,6 +110,8 @@ export function useLive(
 ) {
   const [peers, setPeers] = useState<Peer[]>([]);
   const [connected, setConnected] = useState(false);
+  // Grows with each ping that the project's agents chat changed (ADR-0035): the chat then reads it at once.
+  const [chatPing, setChatPing] = useState(0);
   const socket = useRef<Socket | null>(null);
   const saved = useRef(onSaved);
   saved.current = onSaved;
@@ -172,6 +174,7 @@ export function useLive(
     s.on("peer", (p: Peer) => setPeers((ps) => [...ps.filter((x) => x.id !== p.id), p]));
     s.on("left", ({ id }: { id: string }) => setPeers((ps) => ps.filter((x) => x.id !== id)));
     s.on("saved", (x: Saved) => saved.current(x));
+    s.on("chat", () => setChatPing((n) => n + 1));
     const r = report.current;
     return () => {
       window.clearTimeout(l.timer);
@@ -212,7 +215,7 @@ export function useLive(
     [flushReport],
   );
 
-  return { peers, connected, send, sendReport };
+  return { peers, connected, send, sendReport, chatPing };
 }
 
 /**

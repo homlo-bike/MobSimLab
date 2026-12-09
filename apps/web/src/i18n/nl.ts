@@ -8,6 +8,8 @@ import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
 import { agentExtrasNl } from "./agent-extras/nl";
 import { agentSessionsNl } from "./agent-sessions/nl";
+import { agentChatNl } from "./agent-chat/nl";
+import { agentAdminNl } from "./agent-admin/nl";
 import { depotsNl } from "./depots/nl";
 import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
@@ -645,6 +647,8 @@ export const nl: Messages = {
   ...liveNl,
   ...agentExtrasNl,
   ...agentSessionsNl,
+  ...agentChatNl,
+  ...agentAdminNl,
   ...mslabNl,
   ...areaNl,
   ...workspaceUiNl,
