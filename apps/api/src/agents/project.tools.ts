@@ -671,6 +671,37 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       ),
     );
     server.registerTool(
+      "export_schematic_map",
+      {
+        title: "Export a schematic map",
+        description:
+          "The Schematic tab's network map, or one line's strip map, drawn from the project's saved data as Project " +
+          "preferences' Export section draws it: the planner's layout, layers, tariff zones and landmarks, the " +
+          "railway's details, the water round the network (network map) and the line's height profile (strip map). " +
+          "svg for print shops and editing, png for screens (twice the drawing's size, or more so station names are " +
+          "at least 10 px). Leave line out for the network map; a strip map takes the line's id as rail:<id>, " +
+          "street:<n> or plugin:<id> (an unknown id is refused with the list). The file is attached.",
+        inputSchema: {
+          project_id: projectId,
+          line: z
+            .string()
+            .min(1)
+            .max(200)
+            .optional()
+            .describe("the line for a strip map; none for the network map"),
+          format: z.enum(["svg", "png"]).default("svg"),
+        },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; line?: string; format: "svg" | "png" }) =>
+        exported(
+          `mobsimlab://projects/${a.project_id}/exports/${a.line ? "strip-map" : "network-map"}.${a.format}`,
+          await tables.schematicMap(actor, a.project_id, { line: a.line ?? null, format: a.format }),
+          "The project has no lines to draw.",
+        ),
+      ),
+    );
+    server.registerTool(
       "export_timetables",
       {
         title: "Export the timetables",
