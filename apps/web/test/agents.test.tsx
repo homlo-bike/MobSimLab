@@ -33,6 +33,15 @@ describe("agent consent page", () => {
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
         calls.push({ url, init });
+        if (url === "/api/projects")
+          return new Response(
+            JSON.stringify({
+              projects: [
+                { id: "p1", name: "Tram study" },
+                { id: "p2", name: "Bus study" },
+              ],
+            }),
+          );
         if (!init?.method)
           return new Response(
             JSON.stringify({
@@ -51,10 +60,21 @@ describe("agent consent page", () => {
     render(<ConsentPage me={me} />);
     await screen.findByText("Claude");
     fireEvent.click(screen.getByRole("checkbox", { name: "Write" }));
-    fireEvent.click(screen.getByRole("button", { name: "Allow" }));
-    await waitFor(() => expect(calls).toHaveLength(2));
-    expect(calls[1]?.url).toBe("/api/agents/consent/msl_cr_abc");
-    expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({ approve: true, scopes: ["project:read"] });
+    // The session's projects are chosen on purpose: no project, no Allow. Several can be ticked.
+    const allow = screen.getByRole("button", { name: "Allow" }) as HTMLButtonElement;
+    expect(allow.disabled).toBe(true);
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Tram study" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Bus study" }));
+    expect(allow.disabled).toBe(false);
+    fireEvent.click(allow);
+    const posted = () => calls.find((c) => c.init?.method === "POST");
+    await waitFor(() => expect(posted()).toBeDefined());
+    expect(posted()?.url).toBe("/api/agents/consent/msl_cr_abc");
+    expect(JSON.parse(String(posted()?.init?.body))).toEqual({
+      approve: true,
+      scopes: ["project:read"],
+      projectIds: ["p1", "p2"],
+    });
   });
 });
 
@@ -123,6 +143,7 @@ describe("AI agents panel (#341)", () => {
     lastUsedAt: null,
     expiresAt: null,
     recentActions: [],
+    projects: null,
   };
   const serve = () => {
     const calls: { url: string; method: string }[] = [];
@@ -138,6 +159,7 @@ describe("AI agents panel (#341)", () => {
           return json({});
         }
         if (method === "POST") return json({ token: "msl_pat_secret" });
+        if (url === "/api/projects") return json({ projects: [{ id: "p1", name: "Tram study" }] });
         if (url.endsWith("/info"))
           return json({ mcpUrl: "https://x/mcp", scopes: [{ id: "scenario:read", label: "Read" }] });
         if (url.endsWith("/connections")) return json({ connections });
@@ -212,6 +234,10 @@ describe("AI agents panel (#341)", () => {
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
     await panel();
     fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
+    expect(screen.getByText("Account session: lists, creates, copies and opens projects only")).toBeTruthy();
+    const create = screen.getByRole("button", { name: "Create" }) as HTMLButtonElement;
+    expect(create.disabled).toBe(true);
+    fireEvent.click(screen.getByRole("checkbox", { name: "No project: account session" }));
     fireEvent.click(screen.getByRole("button", { name: "Create" }));
     await screen.findByText("msl_pat_secret");
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
@@ -224,6 +250,7 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
   it("shows the connection's project access and daily limits and saves them", async () => {
     const puts: unknown[] = [];
     let settings = {
+      session: "account",
       defaultAccess: "write",
       projects: [{ projectId: "p1", name: "Damascus", access: "read" }],
       runsPerDay: null as number | null,
@@ -284,6 +311,58 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
       runsPerDay: 5,
       computeMinutesPerDay: null,
     });
+  });
+  it("lists a projects session's own projects, each with a setting, and adds or removes projects", async () => {
+    const puts: unknown[] = [];
+    const settings = {
+      session: "projects",
+      defaultAccess: "write",
+      projects: [
+        { projectId: "p1", name: "Damascus", access: "write" },
+        { projectId: "p3", name: "Syria rail", access: "read" },
+      ],
+      runsPerDay: null,
+      computeMinutesPerDay: null,
+      used: { runs: 0, computeMinutes: 0 },
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "PUT") {
+          puts.push(JSON.parse(String(init.body)));
+          return json(settings);
+        }
+        if (url.endsWith("/settings")) return json(settings);
+        if (url === "/api/projects")
+          return json({
+            projects: [
+              { id: "p1", name: "Damascus" },
+              { id: "p2", name: "Beirut" },
+              { id: "p3", name: "Syria rail" },
+            ],
+          });
+        return json({});
+      }),
+    );
+    const { ConnectionSettings } = await import("../src/agents/ConnectionSettings");
+    render(<ConnectionSettings connectionId="c1" csrfToken="csrf" />);
+    await screen.findByText("Syria rail");
+    expect(screen.getByTestId("bound-projects")).toBeTruthy();
+    expect((screen.getByRole("combobox", { name: "Syria rail" }) as HTMLSelectElement).value).toBe("read");
+    // A session has no "Other projects": it reaches only its own.
+    expect(screen.queryByRole("combobox", { name: "Other projects" })).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[1]!);
+    // The last project cannot be removed.
+    expect((screen.getByRole("button", { name: "Remove" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByRole("combobox", { name: "Choose a project" }), { target: { value: "p2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect((puts[0] as { projects: unknown }).projects).toEqual([
+      { projectId: "p1", access: "write" },
+      { projectId: "p2", access: "write" },
+    ]);
   });
 });
 

@@ -497,6 +497,7 @@ Body (JSON):
 | `name` | string | yes |  |
 | `scopes` | "project:read" \\| "analysis:run" \\| "scenario:write" \\| "simulation:run" \\| "project:write"[] | yes |  |
 | `expiresInDays` | integer | yes |  |
+| `projectIds` | string[] \\| null | yes |  |
 
 Answer `201` (application/json): OK.
 
@@ -594,6 +595,7 @@ Body (JSON):
 | --- | --- | --- | --- |
 | `approve` | boolean | yes |  |
 | `scopes` | "project:read" \\| "analysis:run" \\| "scenario:write" \\| "simulation:run" \\| "project:write"[] | no |  |
+| `projectIds` | string[] \\| null | no |  |
 
 Answer `200` (application/json): `{ redirect }` back to the client.
 

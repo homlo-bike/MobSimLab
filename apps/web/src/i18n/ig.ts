@@ -7,6 +7,7 @@ import { commentsIg } from "./comments/ig";
 import { apiTokensIg } from "./api-tokens/ig";
 import { liveIg } from "./live/ig";
 import { agentExtrasIg } from "./agent-extras/ig";
+import { agentSessionsIg } from "./agent-sessions/ig";
 import { depotsIg } from "./depots/ig";
 import { lineDesignIg } from "./line-design/ig";
 import { geodataIg } from "./geodata/ig";
@@ -639,6 +640,7 @@ export const ig: Messages = {
   ...apiTokensIg,
   ...liveIg,
   ...agentExtrasIg,
+  ...agentSessionsIg,
   ...mslabIg,
   ...areaIg,
   ...workspaceUiIg,

@@ -7,6 +7,7 @@ import { commentsBn } from "./comments/bn";
 import { apiTokensBn } from "./api-tokens/bn";
 import { liveBn } from "./live/bn";
 import { agentExtrasBn } from "./agent-extras/bn";
+import { agentSessionsBn } from "./agent-sessions/bn";
 import { depotsBn } from "./depots/bn";
 import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
@@ -632,6 +633,7 @@ export const bn: Messages = {
   ...apiTokensBn,
   ...liveBn,
   ...agentExtrasBn,
+  ...agentSessionsBn,
   ...mslabBn,
   ...areaBn,
   ...workspaceUiBn,

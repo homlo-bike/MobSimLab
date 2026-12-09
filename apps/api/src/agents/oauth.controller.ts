@@ -16,14 +16,18 @@ import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
 import { AuthRateLimit } from "../iam/rate-limit.service";
 import { CrossOrigin, Public, Requires } from "../iam/requires";
-import { OAuthError, OAuthService } from "./oauth.service";
+import { MAX_SESSION_PROJECTS, OAuthError, OAuthService } from "./oauth.service";
 import { SCOPE_IDS, SCOPES } from "./oauth";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
-const decideBody = z.object({
-  approve: z.boolean(),
-  scopes: z.array(z.enum(SCOPE_IDS as [string, ...string[]])).optional(),
-});
+const decideBody = z
+  .object({
+    approve: z.boolean(),
+    scopes: z.array(z.enum(SCOPE_IDS as [string, ...string[]])).optional(),
+    // The projects the session works in, or null for an account session; needed to approve.
+    projectIds: z.array(z.uuid()).min(1).max(MAX_SESSION_PROJECTS).nullable().optional(),
+  })
+  .refine((x) => !x.approve || x.projectIds !== undefined);
 
 /** Documentation only: the OAuth fields these endpoints read (the service checks them, RFC 6749, 7009, 7591). */
 const authorizeQuery = z.object({
@@ -193,7 +197,11 @@ export class OAuthController {
   @HttpCode(200)
   async decide(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = decideBody.safeParse(body);
-    if (!b.success) throw new HttpException("approve (boolean) is required", 400);
+    if (!b.success)
+      throw new HttpException(
+        "approve (boolean) is required, and projectIds (projects, or null for an account session) to approve",
+        400,
+      );
     const s = req.session!;
     return this.oauthCall(async () => ({
       redirect: await this.oauth.decide(
@@ -207,6 +215,7 @@ export class OAuthController {
         },
         b.data.approve,
         b.data.scopes,
+        b.data.projectIds ?? null,
       ),
     }));
   }

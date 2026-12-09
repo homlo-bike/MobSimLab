@@ -7,6 +7,7 @@ import { commentsAm } from "./comments/am";
 import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
 import { agentExtrasAm } from "./agent-extras/am";
+import { agentSessionsAm } from "./agent-sessions/am";
 import { depotsAm } from "./depots/am";
 import { lineDesignAm } from "./line-design/am";
 import { geodataAm } from "./geodata/am";
@@ -620,6 +621,7 @@ export const am: Messages = {
   ...apiTokensAm,
   ...liveAm,
   ...agentExtrasAm,
+  ...agentSessionsAm,
   ...mslabAm,
   ...areaAm,
   ...workspaceUiAm,

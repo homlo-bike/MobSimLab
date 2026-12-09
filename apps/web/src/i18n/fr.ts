@@ -7,6 +7,7 @@ import { commentsFr } from "./comments/fr";
 import { apiTokensFr } from "./api-tokens/fr";
 import { liveFr } from "./live/fr";
 import { agentExtrasFr } from "./agent-extras/fr";
+import { agentSessionsFr } from "./agent-sessions/fr";
 import { depotsFr } from "./depots/fr";
 import { lineDesignFr } from "./line-design/fr";
 import { geodataFr } from "./geodata/fr";
@@ -646,6 +647,7 @@ export const fr: Messages = {
   ...apiTokensFr,
   ...liveFr,
   ...agentExtrasFr,
+  ...agentSessionsFr,
   ...mslabFr,
   ...areaFr,
   ...workspaceUiFr,
