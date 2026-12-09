@@ -4,7 +4,8 @@ import type { NetworkCheckState, Publication } from "./ServiceLinesPanel";
 import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Track, TrackUse } from "./types";
 
 /** Railway editing tools, as in the mockup. */
-export type RailTool = "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "pan" | "line";
+export type RailTool =
+  "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "split" | "pan" | "line";
 
 /** Settings for the next track drawn. */
 export interface NewTrackOpts {
@@ -49,6 +50,8 @@ export interface RailPanelActions {
   fitPlaces: (points: LonLat[]) => void;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
+  /** Make a double track into two single tracks side by side. */
+  doubleToSingles: (id: number) => void;
 }
 
 /** What the railway side panel and its inspectors are given. */

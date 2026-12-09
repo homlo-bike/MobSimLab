@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} Ububanzi bukajantshi buyahluka ({gauge} no-{other_gauge} mm).",
   "rail.track.joins_other_system_station": "Lo jantshi we-{mode} uhlangana nesiteshi se-{other}. Kuyizinhlelo zikajantshi ezihlukene; hlanganisa ujantshi wohlelo olulodwa, noma uwavumele awelane.",
   "rail.track.joins_other_system_switch": "Lo jantshi we-{mode} uhlangana nesishintshi se-{other}. Kuyizinhlelo zikajantshi ezihlukene; hlanganisa ujantshi wohlelo olulodwa, noma uwavumele awelane.",
+  "rail.track.joins_other_system_track": "Lo jantshi we-{mode} uhlangana isiphetho nesiphetho nojantshi we-{other}. Lezi yizinhlelo zikaloliwe ezihlukene; zinike zombili uhlobo olufanayo, noma uzivumele ziwelane.",
   "rail.track.double_joins_one": "Lo mzila ophindwe kabili uxhuma kumzila owodwa kuphela we-{station}, ngakho akukho mzila wawo oxhunyiwe lapho. Khetha imizila emibili yesiteshi ngaphansi kokuthi “Ukuqala kuxhuma ku” noma “Ukuphela kuxhuma ku” kuphaneli yomzila.",
   "rail.track.single_joins_two": "Lo mzila owodwa uxhuma emizileni emibili ye-{station}, ngakho awuxhunyiwe lapho. Khetha umzila owodwa wesiteshi ngaphansi kokuthi “Ukuqala kuxhuma ku” noma “Ukuphela kuxhuma ku” kuphaneli yomzila.",
   "rail.track.stacked_points": "Amaphuzu okulawula angu-{count} alo mzila asendaweni efanayo naleli elingaphambili. Susa angeqile: umzila ugoba kakhulu lapho.",

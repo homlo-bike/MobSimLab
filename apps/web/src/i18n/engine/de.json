@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} Die Spurweiten unterscheiden sich ({gauge} und {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Dieses Gleis ({mode}) schließt an eine Station ({other}) an. Es sind getrennte Bahnsysteme; verbinden Sie Gleise eines Systems oder lassen Sie sie sich kreuzen.",
   "rail.track.joins_other_system_switch": "Dieses Gleis ({mode}) schließt an eine Weiche ({other}) an. Es sind getrennte Bahnsysteme; verbinden Sie Gleise eines Systems oder lassen Sie sie sich kreuzen.",
+  "rail.track.joins_other_system_track": "Dieses Gleis ({mode}) trifft Ende an Ende auf ein Gleis ({other}). Es sind getrennte Bahnsysteme; geben Sie beiden dieselbe Betriebsart oder lassen Sie sie sich kreuzen.",
   "rail.track.double_joins_one": "Dieses zweigleisige Gleis schließt nur an ein Gleis von {station} an, daher ist dort keines seiner Gleise verbunden. Wählen Sie im Gleisbereich unter „Anfang an“ oder „Ende an“ zwei Bahnhofsgleise.",
   "rail.track.single_joins_two": "Dieses eingleisige Gleis schließt an zwei Gleise von {station} an und ist dort daher nicht verbunden. Wählen Sie im Gleisbereich unter „Anfang an“ oder „Ende an“ ein Bahnhofsgleis.",
   "rail.track.stacked_points": "{count} Stützpunkte dieses Gleises liegen auf dem vorherigen. Entfernen Sie die überzähligen: Das Gleis knickt dort scharf ab.",

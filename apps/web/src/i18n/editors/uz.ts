@@ -430,6 +430,37 @@ export const editorsUz = {
   "rail.tool.signal": "Svetofor",
   "rail.tool.pan": "Xaritani siljitish",
   "rail.tool.line": "Xizmat liniyasini yaratish",
+  "rail.edit.joinModes":
+    "Turli turdagi yo'llarni bitta yo'lga ulab bo'lmaydi. Avval ikkalasiga bir xil tur bering.",
+  "rail.tool.split": "Yo'lni bo'lish yoki ulash",
+  "rail.hint.split":
+    "Yo'lni o'sha joyda bo'lish uchun ustiga bosing yoki ikki yo'l uchma-uch tutashgan joyni bosib, ularni ulang.",
+  "rail.edit.splitDone":
+    "{a}-yo'l ikkiga bo'lindi: bo'linishdan keyingi qismi {b}-yo'l. Poyezdlar hamon o'tadi.",
+  "rail.edit.joinDone": "{a} va {b} yo'llari {a}-yo'lga ulandi.",
+  "rail.edit.singlesDone":
+    "{a}-yo'l endi ikki yakka yo'l, {a} va {b}; ularni bir-biridan uzoqlashtirish mumkin.",
+  "rail.edit.makeSingles": "Ikki yakka yo'l qilish",
+  "rail.edit.makeSinglesHelp":
+    "Bu qo'sh yo'lni har bir yo'l uchun bittadan, yonma-yon ikki yakka yo'lga aylantiring.",
+  "rail.edit.clickTrack": "Bo'lish uchun yo'lni, ulash uchun ikki yo'l tutashgan joyni bosing.",
+  "rail.edit.unknownTrack": "Bu yo'l hali tekshirilmagan. Birozdan so'ng qayta urinib ko'ring.",
+  "rail.edit.splitOnCurve": "Yo'lni faqat to'g'ri qismda, egrilikdan kamida 5 m uzoqda bo'lish mumkin.",
+  "rail.edit.splitNearEnd":
+    "Yo'l uchiga juda yaqin: uchlar va stansiya ulanishlaridan kamida 5 m uzoqda bo'ling.",
+  "rail.edit.splitOnRamp": "Sathlar orasidagi qiyalikda yo'lni bo'lib bo'lmaydi.",
+  "rail.edit.splitInSwitch": "Strelka yoki o'tish yo'lidan 5 m ichida yo'lni bo'lib bo'lmaydi.",
+  "rail.edit.splitInSingle": "Yakka yo'lli qismdan 5 m ichida yo'lni bo'lib bo'lmaydi.",
+  "rail.edit.joinNoEnds": "Bu yo'llar uchma-uch tutashmaydi.",
+  "rail.edit.joinTrackCount":
+    "Yakka yo'lni qo'sh yo'lga ulab bo'lmaydi. Avval ikkalasiga bir xil yo'l sonini bering.",
+  "rail.edit.notDouble": "Faqat qo'sh yo'lni ikki yakka yo'lga aylantirish mumkin.",
+  "rail.edit.singlesSwitches": "Avval bu yo'ldagi o'tish yo'llari va qo'sh tarmoqlanishlarni olib tashlang.",
+  "rail.edit.singlesStretches": "Avval bu yo'lning yakka yo'lli qismlarini olib tashlang.",
+  "rail.edit.singlesSwitchEnd":
+    "Strelkada boshlanadigan yoki tugaydigan yo'lni ikki yakka yo'lga aylantirib bo'lmaydi.",
+  "rail.edit.singlesStationEnd":
+    "Stansiyaning bir uchida har bir yo'l uchun alohida stansiya yo'li yo'q. Avval u yerga stansiya yo'llarini qo'shing.",
   "rail.osmUnauthorised": "Mavjud temir yoʻllarni yuklash uchun tizimga kiring.",
   "rail.osmInvalidTile": "Notoʻgʻri plitka",
   "rail.osmUnavailable": "OpenStreetMap temir yoʻllari hozir mavjud emas.",

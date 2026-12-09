@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} Fífẹ̀ ojú irin yàtọ̀ ({gauge} àti {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Ojú irin ({mode}) yìí darapọ̀ mọ́ ibùdó ({other}). Ètò ojú irin ọ̀tọ̀ ni wọ́n; so àwọn ojú irin ètò kan pọ̀, tàbí jẹ́ kí wọ́n ré ara wọn kọjá.",
   "rail.track.joins_other_system_switch": "Ojú irin ({mode}) yìí darapọ̀ mọ́ ìyípadà ojú irin ({other}). Ètò ojú irin ọ̀tọ̀ ni wọ́n; so àwọn ojú irin ètò kan pọ̀, tàbí jẹ́ kí wọ́n ré ara wọn kọjá.",
+  "rail.track.joins_other_system_track": "Ọ̀nà {mode} yìí pàdé ọ̀nà {other} ní òpin sí òpin. Ètò ojú irin ọ̀tọ̀ọ̀tọ̀ ni wọ́n; fún méjèèjì ní irú kan náà, tàbí jẹ́ kí wọ́n ré ara wọn kọjá.",
   "rail.track.double_joins_one": "Ojú irin méjì yìí so mọ́ ojú irin kan péré ti {station}, nítorí náà kò sí èyíkéyìí nínú àwọn ojú irin rẹ̀ tí ó so pọ̀ níbẹ̀. Yan ojú irin ibùdó méjì lábẹ́ “Ìbẹ̀rẹ̀ so mọ́” tàbí “Ìparí so mọ́” nínú pánẹ́ẹ̀lì ojú irin.",
   "rail.track.single_joins_two": "Ojú irin kan yìí so mọ́ ojú irin méjì ti {station}, nítorí náà kò so pọ̀ níbẹ̀. Yan ojú irin ibùdó kan lábẹ́ “Ìbẹ̀rẹ̀ so mọ́” tàbí “Ìparí so mọ́” nínú pánẹ́ẹ̀lì ojú irin.",
   "rail.track.stacked_points": "Àwọn ojú ìdarí {count} ti ojú irin yìí wà lórí èyí tí ó ṣáájú. Yọ àwọn àfikún kúrò: ojú irin náà tẹ̀ gan-an níbẹ̀.",

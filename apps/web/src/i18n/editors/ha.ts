@@ -425,6 +425,35 @@ export const editorsHa = {
   "rail.tool.signal": "Alama",
   "rail.tool.pan": "Matsar da taswira",
   "rail.tool.line": "Ƙirƙiri layin sabis",
+  "rail.edit.joinModes":
+    "Ba za a iya haɗa layuka masu yanayi daban-daban su zama layi ɗaya ba. Fara ba su yanayi iri ɗaya.",
+  "rail.tool.split": "Raba ko haɗa layin dogo",
+  "rail.hint.split":
+    "Danna layin dogo don raba shi a wurin, ko danna inda layuka biyu suka haɗu ƙarshe da ƙarshe don haɗa su.",
+  "rail.edit.splitDone":
+    "An raba layi {a} gida biyu: ɓangaren bayan rabuwa shi ne layi {b}. Jiragen ƙasa har yanzu suna wucewa.",
+  "rail.edit.joinDone": "An haɗa layi {a} da {b} su zama layi {a}.",
+  "rail.edit.singlesDone": "Layi {a} yanzu layuka guda biyu ne, {a} da {b}, waɗanda za a iya raba su.",
+  "rail.edit.makeSingles": "Yi layuka guda biyu",
+  "rail.edit.makeSinglesHelp":
+    "Mayar da wannan layi biyu zuwa layuka guda biyu gefe da gefe, ɗaya ga kowace hanya.",
+  "rail.edit.clickTrack": "Danna layi don raba shi, ko inda layuka biyu suka haɗu don haɗa su.",
+  "rail.edit.unknownTrack": "Ba a duba wannan layin ba tukuna. Sake gwadawa nan ba da jimawa ba.",
+  "rail.edit.splitOnCurve": "Ana iya raba layi a madaidaicin wuri kawai, aƙalla m 5 daga lanƙwasa.",
+  "rail.edit.splitNearEnd": "Ya yi kusa da ƙarshen layi: raba aƙalla m 5 daga ƙarshe da mahaɗan tasha.",
+  "rail.edit.splitOnRamp": "Ba za a iya raba layi a kan gangare tsakanin matakai ba.",
+  "rail.edit.splitInSwitch": "Ba za a iya raba layi cikin m 5 daga sauyin hanya ko mahaɗar ketarewa ba.",
+  "rail.edit.splitInSingle": "Ba za a iya raba layi cikin m 5 daga sashen layi ɗaya ba.",
+  "rail.edit.joinNoEnds": "Waɗannan layuka ba su haɗu ƙarshe da ƙarshe ba.",
+  "rail.edit.joinTrackCount":
+    "Ba za a iya haɗa layi ɗaya da layi biyu ba. Fara ba su adadin layuka iri ɗaya.",
+  "rail.edit.notDouble": "Layi biyu ne kaɗai za a iya mayarwa layuka guda biyu.",
+  "rail.edit.singlesSwitches": "Fara cire mahaɗan ketarewa da rassan biyu a kan wannan layi.",
+  "rail.edit.singlesStretches": "Fara cire sassan layi ɗaya na wannan layi.",
+  "rail.edit.singlesSwitchEnd":
+    "Layin da ya fara ko ya ƙare a sauyin hanya ba za a iya mayar da shi layuka guda biyu ba.",
+  "rail.edit.singlesStationEnd":
+    "Ƙarshen tasha ba shi da layin tasha ga kowace hanya. Fara ƙara layukan tasha a can.",
   "rail.osmUnauthorised": "Shiga don loda dogon da ake da su.",
   "rail.osmInvalidTile": "Tayil mara inganci",
   "rail.osmUnavailable": "Dogon OpenStreetMap ba su samuwa yanzu.",

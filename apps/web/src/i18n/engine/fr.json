@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} Les écartements diffèrent ({gauge} et {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Cette voie de type {mode} rejoint une station de type {other}. Ce sont des systèmes ferroviaires distincts ; reliez des voies d'un même système, ou faites-les se croiser.",
   "rail.track.joins_other_system_switch": "Cette voie de type {mode} rejoint un aiguillage de type {other}. Ce sont des systèmes ferroviaires distincts ; reliez des voies d'un même système, ou faites-les se croiser.",
+  "rail.track.joins_other_system_track": "Cette voie ({mode}) rejoint bout à bout une voie ({other}). Ce sont des systèmes ferroviaires distincts ; donnez aux deux le même mode, ou laissez-les se croiser.",
   "rail.track.double_joins_one": "Cette voie double ne rejoint qu’une voie de {station}, donc aucune de ses voies n’y est raccordée. Choisissez deux voies de la gare sous « Début relié à » ou « Fin reliée à » dans le panneau de la voie.",
   "rail.track.single_joins_two": "Cette voie unique rejoint deux voies de {station}, donc elle n’y est pas raccordée. Choisissez une voie de la gare sous « Début relié à » ou « Fin reliée à » dans le panneau de la voie.",
   "rail.track.stacked_points": "{count} points de contrôle de cette voie se superposent au précédent. Supprimez les points en trop : la voie y fait un coude brusque.",

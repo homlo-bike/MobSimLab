@@ -81,6 +81,7 @@ import type { Publication } from "./ServiceLinesPanel";
 import type {
   Anchor,
   ConnectionView,
+  CrossingView,
   EngineServiceLine,
   FeatureCollection,
   IssueView,
@@ -95,6 +96,7 @@ import type {
   SwitchChoice,
   Track,
 } from "./types";
+import { doubleToSingles, editViewOf, remapSlips, type TrackEditResult } from "./trackEdit";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
@@ -121,6 +123,7 @@ const HINTS: Record<RailTool, MessageKey> = {
   turnout: "rail.hint.turnout",
   crossover: "rail.hint.crossover",
   signal: "rail.hint.signal",
+  split: "rail.hint.split",
   pan: "rail.hint.pan",
   line: "rail.hint.line",
 };
@@ -923,6 +926,28 @@ export function RailwayEditor({
     stationGroupingM,
   };
   latestRef.current = latest.current;
+  // Slips name the crossing they sit in, and a crossing's id names its tracks: after a split, a join or two single
+  // tracks, each slip goes to the crossing at its place once the next build is back.
+  const slipsBefore = useRef<CrossingView[] | null>(null);
+  const editTracks = useCallback(
+    (r: TrackEditResult, done: (ids: number[]) => string) => {
+      if ("error" in r) return say(tNow(r.error));
+      const v = latest.current.view;
+      if (r.doc.slips?.length && v) slipsBefore.current = v.crossings;
+      setDoc(r.doc);
+      setSel({ id: r.ids[0]! });
+      setNote(done(r.ids), "tool");
+    },
+    [say, setDoc, setNote],
+  );
+  useEffect(() => {
+    const before = slipsBefore.current;
+    const d = latest.current.doc;
+    if (!before || !view || !d) return;
+    slipsBefore.current = null;
+    const next = remapSlips(d, before, view.crossings, local);
+    if (next !== d) setDoc(next);
+  }, [view, local, setDoc]);
   const dragging = useRef<Dragging>(null);
   // The turnout the Turnout tool placed last, whose branch is drawn next (B097).
   const branchOf = useRef<Branch | null>(null);
@@ -1012,6 +1037,8 @@ export function RailwayEditor({
     pxToM,
     showIssues,
     branchOf,
+    editTracks,
+    local,
   });
 
   useEditHandles({
@@ -1327,6 +1354,12 @@ export function RailwayEditor({
             null)
           : null);
       if (place && map) map.easeTo({ center: place, zoom: Math.max(map.getZoom(), 16) });
+    },
+    doubleToSingles: (id: number) => {
+      if (!doc || !view) return;
+      editTracks(doubleToSingles(doc, editViewOf(view), id, local), ([a, b]) =>
+        tNow("rail.edit.singlesDone", { a: a!, b: b! }),
+      );
     },
     resetSignals: () => {
       if (!doc) return;

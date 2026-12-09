@@ -426,6 +426,36 @@ export const editorsSw = {
   "rail.tool.signal": "Ishara",
   "rail.tool.pan": "Sogeza ramani",
   "rail.tool.line": "Unda njia ya huduma",
+  "rail.edit.joinModes":
+    "Njia za aina tofauti haziwezi kuunganishwa kuwa njia moja. Kwanza zipe zote aina moja.",
+  "rail.tool.split": "Gawanya au unganisha njia",
+  "rail.hint.split":
+    "Bofya njia ili kuigawanya hapo, au bofya mahali njia mbili zinapokutana ncha kwa ncha ili kuziunganisha.",
+  "rail.edit.splitDone":
+    "Njia {a} imegawanywa mara mbili: sehemu baada ya mgawanyo ni njia {b}. Treni bado zinapita.",
+  "rail.edit.joinDone": "Njia {a} na {b} zimeunganishwa kuwa njia {a}.",
+  "rail.edit.singlesDone": "Njia {a} sasa ni njia mbili moja, {a} na {b}, zinazoweza kutenganishwa.",
+  "rail.edit.makeSingles": "Fanya njia mbili moja",
+  "rail.edit.makeSinglesHelp":
+    "Badilisha njia hii mbili kuwa njia mbili moja kando kwa kando, moja kwa kila reli.",
+  "rail.edit.clickTrack": "Bofya njia ili kuigawanya, au mahali njia mbili zinapokutana ili kuziunganisha.",
+  "rail.edit.unknownTrack": "Njia hiyo bado haijakaguliwa. Jaribu tena baada ya muda mfupi.",
+  "rail.edit.splitOnCurve":
+    "Njia inaweza kugawanywa tu kwenye sehemu iliyonyooka, angalau m 5 kutoka kwenye kona.",
+  "rail.edit.splitNearEnd":
+    "Karibu mno na mwisho wa njia: gawanya angalau m 5 kutoka ncha na viunganishi vya kituo.",
+  "rail.edit.splitOnRamp": "Njia haiwezi kugawanywa kwenye mteremko kati ya viwango.",
+  "rail.edit.splitInSwitch": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa swichi au kivuko.",
+  "rail.edit.splitInSingle": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa sehemu ya njia moja.",
+  "rail.edit.joinNoEnds": "Njia hizi hazikutani ncha kwa ncha.",
+  "rail.edit.joinTrackCount":
+    "Njia moja haiwezi kuunganishwa na njia mbili. Kwanza zipe zote idadi sawa ya reli.",
+  "rail.edit.notDouble": "Njia mbili pekee ndiyo inaweza kufanywa njia mbili moja.",
+  "rail.edit.singlesSwitches": "Kwanza ondoa vivuko na makutano mawili kwenye njia hii.",
+  "rail.edit.singlesStretches": "Kwanza ondoa sehemu za njia moja za njia hii.",
+  "rail.edit.singlesSwitchEnd": "Njia inayoanzia au kuishia kwenye swichi haiwezi kufanywa njia mbili moja.",
+  "rail.edit.singlesStationEnd":
+    "Mwisho wa kituo hauna njia ya kituo kwa kila reli. Kwanza ongeza njia za kituo hapo.",
   "rail.osmUnauthorised": "Ingia kupakia reli zilizopo.",
   "rail.osmInvalidTile": "Kigae batili",
   "rail.osmUnavailable": "Reli za OpenStreetMap hazipatikani kwa sasa.",

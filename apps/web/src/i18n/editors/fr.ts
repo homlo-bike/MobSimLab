@@ -440,6 +440,41 @@ export const editorsFr = {
   "rail.tool.signal": "Signal",
   "rail.tool.pan": "Déplacer la carte",
   "rail.tool.line": "Créer une ligne",
+  "rail.edit.joinModes":
+    "Des voies de modes différents ne peuvent pas être raccordées en une seule. Donnez d'abord aux deux le même mode.",
+  "rail.tool.split": "Couper ou raccorder une voie",
+  "rail.hint.split":
+    "Cliquez sur une voie pour la couper à cet endroit, ou là où deux voies se rejoignent bout à bout pour les raccorder.",
+  "rail.edit.splitDone":
+    "Voie {a} coupée en deux : la partie après la coupure est la voie {b}. Les trains continuent de passer.",
+  "rail.edit.joinDone": "Voies {a} et {b} raccordées en voie {a}.",
+  "rail.edit.singlesDone":
+    "La voie {a} est maintenant deux voies uniques, {a} et {b}, qui peuvent être écartées.",
+  "rail.edit.makeSingles": "Faire deux voies uniques",
+  "rail.edit.makeSinglesHelp":
+    "Transformer cette double voie en deux voies uniques côte à côte, une par voie.",
+  "rail.edit.clickTrack":
+    "Cliquez sur une voie pour la couper, ou là où deux voies se rejoignent pour les raccorder.",
+  "rail.edit.unknownTrack": "Cette voie n'est pas encore vérifiée. Réessayez dans un instant.",
+  "rail.edit.splitOnCurve":
+    "Une voie ne peut être coupée qu'en alignement droit, à au moins 5 m d'une courbe.",
+  "rail.edit.splitNearEnd":
+    "Trop près de l'extrémité : coupez à au moins 5 m des extrémités et des raccords de gare.",
+  "rail.edit.splitOnRamp": "Une voie ne peut pas être coupée sur une rampe entre deux niveaux.",
+  "rail.edit.splitInSwitch":
+    "Une voie ne peut pas être coupée à moins de 5 m d'un aiguillage ou d'une communication.",
+  "rail.edit.splitInSingle": "Une voie ne peut pas être coupée à moins de 5 m d'un tronçon à voie unique.",
+  "rail.edit.joinNoEnds": "Ces voies ne se rejoignent pas bout à bout.",
+  "rail.edit.joinTrackCount":
+    "Une voie unique ne peut pas être raccordée à une double voie. Donnez d'abord aux deux le même nombre de voies.",
+  "rail.edit.notDouble": "Seule une double voie peut être transformée en deux voies uniques.",
+  "rail.edit.singlesSwitches":
+    "Supprimez d'abord les communications et les doubles bifurcations sur cette voie.",
+  "rail.edit.singlesStretches": "Supprimez d'abord les tronçons à voie unique de cette voie.",
+  "rail.edit.singlesSwitchEnd":
+    "Une voie qui commence ou finit à un aiguillage ne peut pas être transformée en deux voies uniques.",
+  "rail.edit.singlesStationEnd":
+    "Une extrémité de gare n'a pas de voie de gare pour chaque voie. Ajoutez-y d'abord des voies de gare.",
   "rail.osmUnauthorised": "Connectez-vous pour charger les voies ferrées existantes.",
   "rail.osmInvalidTile": "Tuile non valide",
   "rail.osmUnavailable": "Les voies ferrées d’OpenStreetMap sont indisponibles pour le moment.",

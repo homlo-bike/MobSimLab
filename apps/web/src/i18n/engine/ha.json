@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} Faɗin dogayen ya bambanta ({gauge} da {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Wannan dogon {mode} yana haɗuwa da tashar {other}. Tsare-tsaren layin dogo ne daban; haɗa dogayen tsari ɗaya, ko bar su su ketare juna.",
   "rail.track.joins_other_system_switch": "Wannan dogon {mode} yana haɗuwa da makunnin {other}. Tsare-tsaren layin dogo ne daban; haɗa dogayen tsari ɗaya, ko bar su su ketare juna.",
+  "rail.track.joins_other_system_track": "Wannan layin {mode} ya haɗu ƙarshe da ƙarshe da layin {other}. Tsarin layin dogo daban-daban ne; ba su yanayi iri ɗaya, ko bari su ketare juna.",
   "rail.track.double_joins_one": "Wannan layin dogo biyu yana haɗuwa da layi ɗaya kawai na {station}, don haka babu ɗaya daga cikin layukansa da ke haɗe a can. Zaɓi layukan tasha biyu a ƙarƙashin “Farko yana haɗuwa da” ko “Ƙarshe yana haɗuwa da” a cikin allon layin dogo.",
   "rail.track.single_joins_two": "Wannan layin dogo ɗaya yana haɗuwa da layuka biyu na {station}, don haka ba a haɗa shi a can ba. Zaɓi layin tasha ɗaya a ƙarƙashin “Farko yana haɗuwa da” ko “Ƙarshe yana haɗuwa da” a cikin allon layin dogo.",
   "rail.track.stacked_points": "Wurare {count} na sarrafa wannan layin dogo suna kan wanda ya gabace su. Cire ƙarin: layin yana lanƙwasa sosai a can.",

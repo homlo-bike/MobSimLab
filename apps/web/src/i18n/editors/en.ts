@@ -444,6 +444,36 @@ export const editorsEn = {
   "rail.tool.signal": "Signal",
   "rail.tool.pan": "Pan",
   "rail.tool.line": "Create service line",
+  "rail.edit.joinModes":
+    "Tracks of different modes cannot be joined into one track. Give both the same mode first.",
+  "rail.tool.split": "Split or join track",
+  "rail.hint.split":
+    "Click a track to split it there, or click where two tracks meet end to end to join them.",
+  "rail.edit.splitDone":
+    "Track {a} split in two: the part after the split is track {b}. Trains still run through.",
+  "rail.edit.joinDone": "Tracks {a} and {b} joined into track {a}.",
+  "rail.edit.singlesDone": "Track {a} is now two single tracks, {a} and {b}, which can be moved apart.",
+  "rail.edit.makeSingles": "Make two single tracks",
+  "rail.edit.makeSinglesHelp":
+    "Make this double track into two single tracks side by side, one for each line.",
+  "rail.edit.clickTrack": "Click on a track to split it, or where two tracks meet to join them.",
+  "rail.edit.unknownTrack": "That track has not been checked yet. Try again in a moment.",
+  "rail.edit.splitOnCurve": "A track can only be split on a straight, at least 5 m from a curve.",
+  "rail.edit.splitNearEnd":
+    "Too close to the track's end: split at least 5 m from its ends and station leads.",
+  "rail.edit.splitOnRamp": "A track cannot be split on a ramp between levels.",
+  "rail.edit.splitInSwitch": "A track cannot be split within 5 m of a switch or crossover.",
+  "rail.edit.splitInSingle": "A track cannot be split within 5 m of a single-track stretch.",
+  "rail.edit.joinNoEnds": "These tracks do not meet end to end.",
+  "rail.edit.joinTrackCount":
+    "A single track cannot be joined to a double track. Give both the same number of tracks first.",
+  "rail.edit.notDouble": "Only a double track can be made into two single tracks.",
+  "rail.edit.singlesSwitches": "Remove the crossovers and double junctions on this track first.",
+  "rail.edit.singlesStretches": "Remove this track's single-track stretches first.",
+  "rail.edit.singlesSwitchEnd":
+    "A track that starts or ends at a switch cannot be made into two single tracks.",
+  "rail.edit.singlesStationEnd":
+    "A station end has no single station track for each line. Add station tracks there first.",
   "rail.osmUnauthorised": "Sign in to load existing railways.",
   "rail.osmInvalidTile": "Invalid tile",
   "rail.osmUnavailable": "OpenStreetMap railways are unavailable right now.",

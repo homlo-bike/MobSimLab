@@ -87,6 +87,10 @@ pub struct Design {
     pub existing: Vec<crate::existing::ExistingGeo>,
     /// Free track ends that join an existing railway.
     pub joins: Vec<crate::existing::Join>,
+    /// Free track ends that meet another track's free end, carrying on in the same direction with
+    /// the same number of tracks (a track split in two): `(track id, 0 start / 1 end)`. Trains run
+    /// through (the topology joins them by position); they are not open ends.
+    pub ends_met: std::collections::BTreeSet<(u32, u8)>,
     /// Slips in diamond crossings.
     pub slips: Vec<crate::slip::SlipGeo>,
     /// Speed limits imposed on stretches of track by street running and slips, per track id:
@@ -638,6 +642,7 @@ pub fn build_with_choice(
         street_running: vec![],
         existing: vec![],
         joins: vec![],
+        ends_met: Default::default(),
         slips: vec![],
         speed_caps: BTreeMap::new(),
         speeds: BTreeMap::new(),
@@ -650,6 +655,7 @@ pub fn build_with_choice(
     design.existing = crate::existing::locate(&design, railways);
     // Joins before the checks: an end joining an existing railway is not an open end.
     design.joins = crate::existing::joins(&design);
+    design.ends_met = ends_met(&design);
     validate(&mut design, draft);
     crate::existing::check(&mut design);
     crate::slip::check(&mut design);
@@ -935,6 +941,68 @@ fn station_layout(dz: &Design, net: &Network, draft: Option<u32>, iss: &mut Vec<
     }
 }
 
+/// Two free ends this close meet, m: a drawing tolerance (a split leaves both ends on one point).
+pub const ENDS_MEET_M: f64 = 0.5;
+
+/// Purpose: the free track ends that meet another track's free end, leaving it in the opposite
+/// direction (within 10°) with the same number of tracks: where a track was split in two.
+pub fn ends_met(dz: &Design) -> std::collections::BTreeSet<(u32, u8)> {
+    let mut ends: Vec<(u32, u8, Sample, u8)> = Vec::new();
+    for t in &dz.network.tracks {
+        let Some(g) = dz.track(t.id) else {
+            continue;
+        };
+        if matches!(t.start, Anchor::Free { .. }) {
+            if let Some(q) = g.centre.first() {
+                // Outward: against the drawing direction.
+                let mut q = *q;
+                q.h += std::f64::consts::PI;
+                ends.push((t.id, 0, q, g.ntracks));
+            }
+        }
+        if matches!(t.end, Some(Anchor::Free { .. }) | None) {
+            if let Some(q) = g.centre.last() {
+                ends.push((t.id, 1, *q, g.ntracks));
+            }
+        }
+    }
+    let mut out = std::collections::BTreeSet::new();
+    let cos10 = 10f64.to_radians().cos();
+    for (i, a) in ends.iter().enumerate() {
+        for b in &ends[i + 1..] {
+            if a.0 == b.0 || a.3 != b.3 || a.2.p.dist(b.2.p) > ENDS_MEET_M {
+                continue;
+            }
+            if P2::dir(a.2.h).dot(P2::dir(b.2.h)) < -cos10 {
+                out.insert((a.0, a.1));
+                out.insert((b.0, b.1));
+            }
+        }
+    }
+    out
+}
+
+/// Purpose: the track with a higher id than `id` whose free end meets the free end of `id` at `at`
+/// (see `ends_met`), so a meeting is judged once.
+fn met_by(dz: &Design, id: u32, at: P2) -> Option<u32> {
+    dz.network.tracks.iter().find_map(|u| {
+        if u.id <= id {
+            return None;
+        }
+        [(0u8, Some(&u.start)), (1u8, u.end.as_ref())]
+            .into_iter()
+            .find_map(|(e, a)| match a {
+                Some(Anchor::Free { x, y, .. })
+                    if dz.ends_met.contains(&(u.id, e))
+                        && P2::new(*x, *y).dist(at) <= ENDS_MEET_M =>
+                {
+                    Some(u.id)
+                }
+                _ => None,
+            })
+    })
+}
+
 fn validate(dz: &mut Design, draft: Option<u32>) {
     let mut iss: Vec<Issue> = std::mem::take(&mut dz.issues);
     let net = dz.network.clone();
@@ -948,7 +1016,10 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             continue;
         };
         let end_at = g.centre.last().map(|q| q.p);
-        let joined = |end: u8| dz.joins.iter().any(|j| j.track == t.id && j.end == end);
+        let joined = |end: u8| {
+            dz.joins.iter().any(|j| j.track == t.id && j.end == end)
+                || dz.ends_met.contains(&(t.id, end))
+        };
         if matches!(t.start, Anchor::Free { .. }) && t.usage == TrackUse::Running && !joined(0) {
             iss.push(Issue::warning(
                 msg!("rail.track.open_start"),
@@ -1036,9 +1107,11 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 t.id,
             ));
         }
-        // A track joins a station or switch of another railway system.
+        // A track joins a station or switch of another railway system, or meets the free end of a
+        // track of another one (once, from the track with the lower id).
         let tm = dz.track_mode(t.id);
-        for a in [Some(&t.start), t.end.as_ref()].into_iter().flatten() {
+        for (e, a) in [(0u8, Some(&t.start)), (1u8, t.end.as_ref())] {
+            let Some(a) = a else { continue };
             let (other, what) = match a {
                 Anchor::Station { station, .. } => (
                     net.stations
@@ -1050,6 +1123,10 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 Anchor::Switch { switch, .. } => {
                     (dz.switch(*switch).map(|s| dz.track_mode(s.track)), "switch")
                 }
+                Anchor::Free { x, y, .. } if dz.ends_met.contains(&(t.id, e)) => (
+                    met_by(dz, t.id, P2::new(*x, *y)).map(|u| dz.track_mode(u)),
+                    "track",
+                ),
                 Anchor::Free { .. } => (None, ""),
             };
             let Some(om) = other.filter(|om| *om != tm) else {
@@ -1059,6 +1136,12 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             let text = if what == "station" {
                 msg!(
                     "rail.track.joins_other_system_station",
+                    mode = tm.label_msg(),
+                    other = om.label_msg()
+                )
+            } else if what == "track" {
+                msg!(
+                    "rail.track.joins_other_system_track",
                     mode = tm.label_msg(),
                     other = om.label_msg()
                 )
@@ -1843,6 +1926,69 @@ mod tests {
             single: Vec::new(),
             design_profile: None,
         }
+    }
+
+    #[test]
+    fn a_track_split_in_two_carries_on_without_open_ends() {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (400.0, 0.0), (900.0, 0.0), None));
+        for t in &mut net.tracks {
+            t.tracks = 2;
+        }
+        let dz = build(&net, None);
+        assert_eq!(
+            dz.ends_met.iter().copied().collect::<Vec<_>>(),
+            vec![(1, 1), (2, 0)]
+        );
+        let open: Vec<_> = dz
+            .issues
+            .iter()
+            .filter(|i| i.text.starts_with("Open track"))
+            .filter_map(|i| i.at)
+            .collect();
+        // Only the two outer ends are open.
+        assert_eq!(open.len(), 2, "{open:?}");
+        assert!(open.iter().all(|p| p.x < 1.0 || p.x > 899.0), "{open:?}");
+        // The topology runs through: both lines join at the split.
+        let topo = crate::topology::topology(&dz);
+        let v = serde_json::to_value(&topo).unwrap();
+        let joins = v["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|n| n["kind"] == "join")
+            .count();
+        assert!(joins >= 2, "{}", v["nodes"]);
+        // A different number of tracks, or a turn back, is not carrying on.
+        let mut other = net.clone();
+        other.tracks[1].tracks = 1;
+        assert!(build(&other, None).ends_met.is_empty());
+        let mut back = net.clone();
+        back.tracks[1] = straight(2, (400.0, 0.0), (400.0, 500.0), None);
+        back.tracks[1].tracks = 2;
+        assert!(build(&back, None).ends_met.is_empty());
+        // Halves of different railway systems still meet, with the warning a station or switch of
+        // another system gets (once), or an error when the gauges differ.
+        let systems = |m: RailMode| {
+            let mut n = net.clone();
+            n.tracks[1].mode = Some(m);
+            build(&n, None)
+                .issues
+                .into_iter()
+                .filter(|i| i.msg.key.starts_with("rail.track.joins_other"))
+                .map(|i| (i.severity, i.msg.key))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            systems(RailMode::LongDistanceRail),
+            vec![(
+                Severity::Warning,
+                "rail.track.joins_other_system_track".to_string()
+            )]
+        );
+        assert_eq!(systems(RailMode::RegionalRail), vec![]);
     }
 
     #[test]

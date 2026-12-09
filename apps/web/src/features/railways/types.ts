@@ -490,6 +490,9 @@ export interface CurveView {
   speed_kmh: number;
   cant_mm: number;
   cant_deficiency_mm: number;
+  /** Where the curve (with its transitions) begins and ends on the centre line, m; absent from older engines. */
+  s0_m?: number;
+  s1_m?: number;
 }
 
 export interface TrackView {
@@ -501,6 +504,8 @@ export interface TrackView {
   /** Heights from the levels and ramps, relative to street level: [chainage m, height m]. */
   level_profile?: [number, number][];
   levels: { from_m: number; to_m: number; level: Level | "ramp" }[];
+  /** Chainage of each of the planner's points (its curve's middle), by point index; null where none was fitted. */
+  pi_s?: (number | null)[];
   spread_m: [number, number];
   mode: RailMode;
   speed: { max_kmh: number; time_s: number; profile: [number, number, number][] } | null;

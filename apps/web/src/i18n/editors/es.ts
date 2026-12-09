@@ -432,6 +432,35 @@ export const editorsEs = {
   "rail.tool.signal": "Señal",
   "rail.tool.pan": "Desplazar",
   "rail.tool.line": "Crear línea de servicio",
+  "rail.edit.joinModes":
+    "No se pueden unir en una sola vía vías de modos distintos. Dé primero a ambas el mismo modo.",
+  "rail.tool.split": "Dividir o unir vía",
+  "rail.hint.split":
+    "Haga clic en una vía para dividirla allí, o donde dos vías se encuentran extremo con extremo para unirlas.",
+  "rail.edit.splitDone":
+    "Vía {a} dividida en dos: la parte tras la división es la vía {b}. Los trenes siguen pasando.",
+  "rail.edit.joinDone": "Vías {a} y {b} unidas en la vía {a}.",
+  "rail.edit.singlesDone": "La vía {a} ahora son dos vías únicas, {a} y {b}, que se pueden separar.",
+  "rail.edit.makeSingles": "Hacer dos vías únicas",
+  "rail.edit.makeSinglesHelp": "Convertir esta vía doble en dos vías únicas paralelas, una por cada vía.",
+  "rail.edit.clickTrack": "Haga clic en una vía para dividirla, o donde dos vías se encuentran para unirlas.",
+  "rail.edit.unknownTrack": "Esa vía aún no se ha comprobado. Inténtelo de nuevo en un momento.",
+  "rail.edit.splitOnCurve": "Una vía solo se puede dividir en una recta, a al menos 5 m de una curva.",
+  "rail.edit.splitNearEnd":
+    "Demasiado cerca del extremo: divida a al menos 5 m de los extremos y de las conexiones de estación.",
+  "rail.edit.splitOnRamp": "No se puede dividir una vía en una rampa entre niveles.",
+  "rail.edit.splitInSwitch": "No se puede dividir una vía a menos de 5 m de un desvío o escape.",
+  "rail.edit.splitInSingle": "No se puede dividir una vía a menos de 5 m de un tramo de vía única.",
+  "rail.edit.joinNoEnds": "Estas vías no se encuentran extremo con extremo.",
+  "rail.edit.joinTrackCount":
+    "No se puede unir una vía única a una vía doble. Dé primero a ambas el mismo número de vías.",
+  "rail.edit.notDouble": "Solo una vía doble se puede convertir en dos vías únicas.",
+  "rail.edit.singlesSwitches": "Elimine primero los escapes y las bifurcaciones dobles de esta vía.",
+  "rail.edit.singlesStretches": "Elimine primero los tramos de vía única de esta vía.",
+  "rail.edit.singlesSwitchEnd":
+    "Una vía que empieza o termina en un desvío no se puede convertir en dos vías únicas.",
+  "rail.edit.singlesStationEnd":
+    "Un extremo de estación no tiene una vía de estación para cada vía. Añada primero vías de estación allí.",
   "rail.osmUnauthorised": "Inicia sesión para cargar los ferrocarriles existentes.",
   "rail.osmInvalidTile": "Tesela no válida",
   "rail.osmUnavailable": "Los ferrocarriles de OpenStreetMap no están disponibles ahora.",

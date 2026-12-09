@@ -432,6 +432,39 @@ export const editorsNl = {
   "rail.tool.signal": "Sein",
   "rail.tool.pan": "Verschuiven",
   "rail.tool.line": "Dienstlijn maken",
+  "rail.edit.joinModes":
+    "Sporen van verschillende modaliteiten kunnen niet tot één spoor worden gekoppeld. Geef beide eerst dezelfde modaliteit.",
+  "rail.tool.split": "Spoor splitsen of koppelen",
+  "rail.hint.split":
+    "Klik op een spoor om het daar te splitsen, of waar twee sporen eind aan eind samenkomen om ze te koppelen.",
+  "rail.edit.splitDone":
+    "Spoor {a} in tweeën gesplitst: het deel na de splitsing is spoor {b}. Treinen rijden nog steeds door.",
+  "rail.edit.joinDone": "Sporen {a} en {b} gekoppeld tot spoor {a}.",
+  "rail.edit.singlesDone":
+    "Spoor {a} is nu twee enkelsporen, {a} en {b}, die uit elkaar kunnen worden gelegd.",
+  "rail.edit.makeSingles": "Maak twee enkelsporen",
+  "rail.edit.makeSinglesHelp": "Maak van dit dubbelspoor twee enkelsporen naast elkaar, één per spoorlijn.",
+  "rail.edit.clickTrack":
+    "Klik op een spoor om het te splitsen, of waar twee sporen samenkomen om ze te koppelen.",
+  "rail.edit.unknownTrack": "Dat spoor is nog niet gecontroleerd. Probeer het zo opnieuw.",
+  "rail.edit.splitOnCurve":
+    "Een spoor kan alleen op een recht stuk worden gesplitst, minstens 5 m van een boog.",
+  "rail.edit.splitNearEnd":
+    "Te dicht bij het einde: splits minstens 5 m van de einden en stationsaansluitingen.",
+  "rail.edit.splitOnRamp": "Een spoor kan niet op een helling tussen niveaus worden gesplitst.",
+  "rail.edit.splitInSwitch":
+    "Een spoor kan niet binnen 5 m van een wissel of overloopwissel worden gesplitst.",
+  "rail.edit.splitInSingle": "Een spoor kan niet binnen 5 m van een enkelsporig deel worden gesplitst.",
+  "rail.edit.joinNoEnds": "Deze sporen komen niet eind aan eind samen.",
+  "rail.edit.joinTrackCount":
+    "Een enkelspoor kan niet aan een dubbelspoor worden gekoppeld. Geef beide eerst hetzelfde aantal sporen.",
+  "rail.edit.notDouble": "Alleen een dubbelspoor kan twee enkelsporen worden.",
+  "rail.edit.singlesSwitches": "Verwijder eerst de overloopwissels en dubbele aftakkingen op dit spoor.",
+  "rail.edit.singlesStretches": "Verwijder eerst de enkelsporige delen van dit spoor.",
+  "rail.edit.singlesSwitchEnd":
+    "Een spoor dat bij een wissel begint of eindigt, kan geen twee enkelsporen worden.",
+  "rail.edit.singlesStationEnd":
+    "Een stationseinde heeft niet voor elke spoorlijn een eigen stationsspoor. Voeg daar eerst stationssporen toe.",
   "rail.osmUnauthorised": "Meld je aan om bestaande spoorlijnen te laden.",
   "rail.osmInvalidTile": "Ongeldige tegel",
   "rail.osmUnavailable": "Spoorlijnen uit OpenStreetMap zijn nu niet beschikbaar.",

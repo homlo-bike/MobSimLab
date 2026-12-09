@@ -402,6 +402,36 @@ export const editorsIg = {
   "rail.tool.signal": "Akara",
   "rail.tool.pan": "Bugharịa maapụ",
   "rail.tool.line": "Mepụta ahịrị ọrụ",
+  "rail.edit.joinModes":
+    "Enweghị ike ijikọ ụzọ nwere ụdị dị iche ka ha bụrụ otu ụzọ. Buru ụzọ nye ha abụọ otu ụdị.",
+  "rail.tool.split": "Kewaa ma ọ bụ jikọta ụzọ ụgbọ oloko",
+  "rail.hint.split":
+    "Pịa ụzọ ka ịkewaa ya n'ebe ahụ, ma ọ bụ pịa ebe ụzọ abụọ zutere isi na isi ka ijikọta ha.",
+  "rail.edit.splitDone":
+    "E kewaala ụzọ {a} ụzọ abụọ: akụkụ dị n'azụ nkewa bụ ụzọ {b}. Ụgbọ oloko ka na-agafe.",
+  "rail.edit.joinDone": "E jikọtala ụzọ {a} na {b} ka ha bụrụ ụzọ {a}.",
+  "rail.edit.singlesDone": "Ụzọ {a} bụzi ụzọ otu abụọ, {a} na {b}, enwere ike ịkewapụ ha.",
+  "rail.edit.makeSingles": "Mee ụzọ otu abụọ",
+  "rail.edit.makeSinglesHelp":
+    "Gbanwee ụzọ abụọ a ka ọ bụrụ ụzọ otu abụọ n'akụkụ n'akụkụ, otu maka ahịrị ọ bụla.",
+  "rail.edit.clickTrack": "Pịa ụzọ ka ịkewaa ya, ma ọ bụ ebe ụzọ abụọ zutere ka ijikọta ha.",
+  "rail.edit.unknownTrack": "E nyochabeghị ụzọ ahụ. Nwaa ọzọ n'oge na-adịghị anya.",
+  "rail.edit.splitOnCurve": "Enwere ike ịkewa ụzọ naanị n'ebe kwụ ọtọ, opekata mpe m 5 site na ngbagọ.",
+  "rail.edit.splitNearEnd":
+    "Ọ dị nso nke ukwuu na njedebe ụzọ: kewaa opekata mpe m 5 site na njedebe na njikọ ọdụ.",
+  "rail.edit.splitOnRamp": "Enweghị ike ịkewa ụzọ n'elu mgbada n'etiti ọkwa.",
+  "rail.edit.splitInSwitch": "Enweghị ike ịkewa ụzọ n'ime m 5 site na ngbanwe ụzọ ma ọ bụ ngafe.",
+  "rail.edit.splitInSingle": "Enweghị ike ịkewa ụzọ n'ime m 5 site na akụkụ ụzọ otu.",
+  "rail.edit.joinNoEnds": "Ụzọ ndị a ezughị isi na isi.",
+  "rail.edit.joinTrackCount":
+    "Enweghị ike ijikọ ụzọ otu na ụzọ abụọ. Buru ụzọ nye ha abụọ otu ọnụ ọgụgụ ụzọ.",
+  "rail.edit.notDouble": "Naanị ụzọ abụọ ka enwere ike ime ụzọ otu abụọ.",
+  "rail.edit.singlesSwitches": "Buru ụzọ wepụ ngafe na nkewa abụọ dị n'ụzọ a.",
+  "rail.edit.singlesStretches": "Buru ụzọ wepụ akụkụ ụzọ otu nke ụzọ a.",
+  "rail.edit.singlesSwitchEnd":
+    "Ụzọ na-amalite ma ọ bụ na-akwụsị na ngbanwe ụzọ enweghị ike ịbụ ụzọ otu abụọ.",
+  "rail.edit.singlesStationEnd":
+    "Njedebe ọdụ enweghị ụzọ ọdụ maka ahịrị ọ bụla. Buru ụzọ tinye ụzọ ọdụ ebe ahụ.",
   "rail.osmUnauthorised": "Banye iji bugo ụzọ ụgbọ oloko dị adị.",
   "rail.osmInvalidTile": "Taịl na-ezighị ezi",
   "rail.osmUnavailable": "Ụzọ ụgbọ oloko OpenStreetMap adịghị ugbu a.",

@@ -467,6 +467,38 @@ export const editorsPl = {
   "rail.tool.signal": "Sygnalizator",
   "rail.tool.pan": "Przesuń mapę",
   "rail.tool.line": "Utwórz połączenie",
+  "rail.edit.joinModes":
+    "Torów różnych rodzajów nie można połączyć w jeden tor. Najpierw nadaj obu ten sam rodzaj.",
+  "rail.tool.split": "Podziel lub połącz tor",
+  "rail.hint.split":
+    "Kliknij tor, aby go tam podzielić, albo miejsce, gdzie dwa tory stykają się końcami, aby je połączyć.",
+  "rail.edit.splitDone":
+    "Tor {a} podzielony na dwa: część za podziałem to tor {b}. Pociągi nadal przejeżdżają.",
+  "rail.edit.joinDone": "Tory {a} i {b} połączone w tor {a}.",
+  "rail.edit.singlesDone": "Tor {a} to teraz dwa tory pojedyncze, {a} i {b}, które można rozsunąć.",
+  "rail.edit.makeSingles": "Utwórz dwa tory pojedyncze",
+  "rail.edit.makeSinglesHelp":
+    "Zamień ten tor dwutorowy na dwa tory pojedyncze obok siebie, po jednym na każdą linię.",
+  "rail.edit.clickTrack":
+    "Kliknij tor, aby go podzielić, albo miejsce, gdzie dwa tory się stykają, aby je połączyć.",
+  "rail.edit.unknownTrack": "Ten tor nie został jeszcze sprawdzony. Spróbuj ponownie za chwilę.",
+  "rail.edit.splitOnCurve": "Tor można podzielić tylko na prostej, co najmniej 5 m od łuku.",
+  "rail.edit.splitNearEnd": "Za blisko końca toru: dziel co najmniej 5 m od końców i wjazdów do stacji.",
+  "rail.edit.splitOnRamp": "Toru nie można podzielić na pochylni między poziomami.",
+  "rail.edit.splitInSwitch":
+    "Toru nie można podzielić w odległości mniejszej niż 5 m od rozjazdu lub przejazdu międzytorowego.",
+  "rail.edit.splitInSingle":
+    "Toru nie można podzielić w odległości mniejszej niż 5 m od odcinka jednotorowego.",
+  "rail.edit.joinNoEnds": "Te tory nie stykają się końcami.",
+  "rail.edit.joinTrackCount":
+    "Toru pojedynczego nie można połączyć z dwutorowym. Najpierw nadaj obu tę samą liczbę torów.",
+  "rail.edit.notDouble": "Tylko tor dwutorowy można zamienić na dwa tory pojedyncze.",
+  "rail.edit.singlesSwitches": "Najpierw usuń przejazdy międzytorowe i podwójne rozgałęzienia na tym torze.",
+  "rail.edit.singlesStretches": "Najpierw usuń odcinki jednotorowe tego toru.",
+  "rail.edit.singlesSwitchEnd":
+    "Toru, który zaczyna się lub kończy na rozjeździe, nie można zamienić na dwa tory pojedyncze.",
+  "rail.edit.singlesStationEnd":
+    "Koniec stacji nie ma osobnego toru stacyjnego dla każdej linii. Najpierw dodaj tam tory stacyjne.",
   "rail.osmUnauthorised": "Zaloguj się, aby wczytać istniejące linie kolejowe.",
   "rail.osmInvalidTile": "Nieprawidłowy kafelek",
   "rail.osmUnavailable": "Dane kolejowe OpenStreetMap są teraz niedostępne.",

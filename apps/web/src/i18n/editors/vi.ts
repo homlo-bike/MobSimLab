@@ -407,6 +407,35 @@ export const editorsVi = {
   "rail.tool.signal": "Tín hiệu",
   "rail.tool.pan": "Di chuyển bản đồ",
   "rail.tool.line": "Tạo tuyến",
+  "rail.edit.joinModes":
+    "Không thể nối các đường ray khác loại hình thành một đường ray. Hãy đặt cùng loại hình cho cả hai trước.",
+  "rail.tool.split": "Tách hoặc nối đường ray",
+  "rail.hint.split":
+    "Nhấp vào một đường ray để tách tại đó, hoặc nhấp vào chỗ hai đường ray nối đầu với nhau để nối chúng.",
+  "rail.edit.splitDone":
+    "Đã tách đường ray {a} làm hai: phần sau chỗ tách là đường ray {b}. Tàu vẫn chạy qua được.",
+  "rail.edit.joinDone": "Đã nối đường ray {a} và {b} thành đường ray {a}.",
+  "rail.edit.singlesDone": "Đường ray {a} giờ là hai đường đơn, {a} và {b}, có thể dời xa nhau.",
+  "rail.edit.makeSingles": "Tạo hai đường đơn",
+  "rail.edit.makeSinglesHelp":
+    "Chuyển đường đôi này thành hai đường đơn song song, mỗi đường cho một tuyến ray.",
+  "rail.edit.clickTrack": "Nhấp vào một đường ray để tách, hoặc chỗ hai đường ray gặp nhau để nối.",
+  "rail.edit.unknownTrack": "Đường ray đó chưa được kiểm tra. Hãy thử lại sau giây lát.",
+  "rail.edit.splitOnCurve": "Chỉ tách được đường ray trên đoạn thẳng, cách đường cong ít nhất 5 m.",
+  "rail.edit.splitNearEnd": "Quá gần đầu đường ray: hãy tách cách các đầu và đoạn nối ga ít nhất 5 m.",
+  "rail.edit.splitOnRamp": "Không thể tách đường ray trên dốc chuyển cao độ.",
+  "rail.edit.splitInSwitch": "Không thể tách đường ray trong phạm vi 5 m quanh ghi hoặc ghi chuyển tuyến.",
+  "rail.edit.splitInSingle": "Không thể tách đường ray trong phạm vi 5 m quanh đoạn đường đơn.",
+  "rail.edit.joinNoEnds": "Các đường ray này không nối đầu với nhau.",
+  "rail.edit.joinTrackCount":
+    "Không thể nối đường đơn với đường đôi. Hãy đặt cùng số đường cho cả hai trước.",
+  "rail.edit.notDouble": "Chỉ đường đôi mới có thể chuyển thành hai đường đơn.",
+  "rail.edit.singlesSwitches": "Hãy xóa các ghi chuyển tuyến và ghi rẽ kép trên đường ray này trước.",
+  "rail.edit.singlesStretches": "Hãy xóa các đoạn đường đơn của đường ray này trước.",
+  "rail.edit.singlesSwitchEnd":
+    "Đường ray bắt đầu hoặc kết thúc tại ghi không thể chuyển thành hai đường đơn.",
+  "rail.edit.singlesStationEnd":
+    "Một đầu ga không có đường ga riêng cho mỗi tuyến ray. Hãy thêm đường ga ở đó trước.",
   "rail.osmUnauthorised": "Đăng nhập để tải đường sắt hiện có.",
   "rail.osmInvalidTile": "Ô bản đồ không hợp lệ",
   "rail.osmUnavailable": "Dữ liệu đường sắt OpenStreetMap hiện không khả dụng.",

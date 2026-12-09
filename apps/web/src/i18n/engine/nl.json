@@ -574,6 +574,7 @@
   "rail.track.joins_other_gauge": "{joins} De spoorwijdtes verschillen ({gauge} en {other_gauge} mm).",
   "rail.track.joins_other_system_station": "Dit spoor van {mode} sluit aan op een station van {other}. Het zijn aparte spoorwegsystemen; verbind sporen van één systeem, of laat ze elkaar kruisen.",
   "rail.track.joins_other_system_switch": "Dit spoor van {mode} sluit aan op een wissel van {other}. Het zijn aparte spoorwegsystemen; verbind sporen van één systeem, of laat ze elkaar kruisen.",
+  "rail.track.joins_other_system_track": "Dit spoor ({mode}) komt eind aan eind samen met een spoor ({other}). Het zijn aparte spoorsystemen; geef beide dezelfde modaliteit of laat ze elkaar kruisen.",
   "rail.track.double_joins_one": "Dit dubbelspoor sluit aan op maar één spoor van {station}, dus geen van zijn sporen is daar verbonden. Kies twee stationssporen onder ‘Begin sluit aan op’ of ‘Einde sluit aan op’ in het sporenpaneel.",
   "rail.track.single_joins_two": "Dit enkelspoor sluit aan op twee sporen van {station}, dus het is daar niet verbonden. Kies één stationsspoor onder ‘Begin sluit aan op’ of ‘Einde sluit aan op’ in het sporenpaneel.",
   "rail.track.stacked_points": "{count} steunpunten van dit spoor liggen op het vorige. Verwijder de overbodige: het spoor knikt daar scherp.",
