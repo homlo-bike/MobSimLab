@@ -34,7 +34,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.31.0";
+export const TOOLS_VERSION = "0.32.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -153,7 +153,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_region and remove_region; give demand zones their own values with set_zone_values; " +
         "read and change Project preferences (assumption values with a reason, currency, vehicle types and " +
         "switches in use, the calendar, simulation years, visuals, saved files) with read_project_values and " +
-        "set_project_values, and the fleet with read_fleet and change_fleet; " +
+        "set_project_values, and the fleet with read_fleet and change_fleet; check street lines, the railway and " +
+        "depots against the design rules as the Checks panel does with check_design_rules (each project chooses " +
+        "how each rule shows, with set_project_values' checks); " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +

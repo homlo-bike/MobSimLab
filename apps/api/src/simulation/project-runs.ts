@@ -432,6 +432,8 @@ export interface StreetLayoutChange {
 
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
+/** What the agent's design checks read: the drawings the Checks panel checks, with their settings. */
+const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "preferences", "fleet"] as const;
 
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
@@ -1285,6 +1287,36 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Checks panel for an agent (the bundle's `designChecks`): the street line, railway and depot tools'
+   * findings of the saved drawings, each with its design rule, shown as the project's rule settings want them.
+   * Inputs: the caller (any member), the project, and what to check (parts, one street line, swept paths, rules
+   * turned off). Output: the rules that apply with their settings, and the findings. Throws: the projects service's
+   * refusal (404, 403); 400 when the check fails (an unknown street line); 503 when the bundle is missing.
+   */
+  async designChecks(
+    actor: ProjectActor,
+    projectId: string,
+    ask: { parts?: string[]; line?: string; swept?: boolean; include_off?: boolean },
+  ): Promise<Record<string, unknown>> {
+    const project = await this.projects.get(actor, projectId);
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(CHECK_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    try {
+      return await buildInThread(
+        "designChecks",
+        [docs, plugins, { ...ask, modes: project.modes }],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the project could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }

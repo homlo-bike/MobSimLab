@@ -16,6 +16,7 @@ import {
   generate_layout,
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
+import { designChecks as checkDesign, type DesignChecksAsk, type DesignChecksDone } from "./designChecks";
 import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
 import { preferencesChange, type PreferencesAsk, type PreferencesDone } from "./preferencesEdit";
 import { corridorChange, type CorridorAsk, type CorridorDone } from "./corridorEdit";
@@ -230,7 +231,8 @@ import { tileX, tileY } from "../features/street-lines/tiles";
 import type { LineView, Mode, PointKind } from "../features/street-lines/types";
 import { distanceM } from "../map/geo";
 import { initSync as initStreets } from "../wasm/street-routing/street_routing_wasm.js";
-import { initSync as initGeometry } from "../wasm/street-geometry/street_geometry_wasm.js";
+import { initSync as initGeometry, StreetGeometry } from "../wasm/street-geometry/street_geometry_wasm.js";
+import type { SweptOutput } from "../features/street-setup/lanes";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { lineToolId } from "../kits/saved";
 import {
@@ -2289,6 +2291,13 @@ export async function railwayEdit(
   );
 }
 
+/** The depot layout engine's functions the depot tool uses. */
+const DEPOT_FNS: Parameters<typeof depotChange>[3] = {
+  generate: (input) => JSON.parse(generate_layout(JSON.stringify(input))),
+  analyse: (input) => JSON.parse(analyse_depot(JSON.stringify(input))),
+  size: (input) => JSON.parse(size_depot(JSON.stringify(input))),
+};
+
 /**
  * Purpose: the Create tab's depot tool for an agent (`depotEdit.ts`): read the depots with the tool's checks, or
  * make, change, lay out or remove one, with the project's street lines, vehicles and values. Output: the depots
@@ -2307,11 +2316,7 @@ export async function depotEdit(
       (docs.depots ?? null) as DepotsDoc | null,
       ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[],
       prefs,
-      {
-        generate: (input) => JSON.parse(generate_layout(JSON.stringify(input))),
-        analyse: (input) => JSON.parse(analyse_depot(JSON.stringify(input))),
-        size: (input) => JSON.parse(size_depot(JSON.stringify(input))),
-      },
+      DEPOT_FNS,
       ask,
     ),
   );
@@ -2371,6 +2376,72 @@ export async function fileImport(
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
+  );
+}
+
+/**
+ * Purpose: the Checks panel for an agent (`designChecks.ts`): the street line, railway and depot tools' findings of the
+ * saved drawings, with their design rules and the project's rule settings. Output: the rules and findings. Throws
+ * when an engine was not loaded or the street line asked for does not exist.
+ */
+export async function designChecks(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: DesignChecksAsk,
+  api: Pick<CostApi, "heights"> & Pick<StreetTileApi, "streetTile">,
+): Promise<DesignChecksDone> {
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const lines = ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ??
+    []) as SavedStreetLine[];
+  const setups = (docs["street-setups"] ?? []) as StreetSetup[];
+  const side = streetRulesFrom(prefs).traffic_side;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      checkDesign(lines, prefs, ask, {
+        railway: async () => {
+          if (!railReady) throw new Error("the rail engine was not loaded");
+          const r = await railwayCheck((docs.railway ?? null) as Network | null, prefs, (p) =>
+            api.heights(p),
+          );
+          if (!r) return null;
+          return {
+            findings: r.findings.map(({ at, ...f }) => ({
+              part: "railway" as const,
+              about: "railway",
+              ...f,
+              ...(at ? { at } : {}),
+            })),
+            notes: [
+              ...r.line_problems.map((p) => `railway service line ${p.line}: ${p.problem}`),
+              ...(r.terrain ? [`railway checked without ground heights: ${r.terrain}`] : []),
+            ],
+          };
+        },
+        depots: async () => {
+          if (!depotReady) throw new Error("the depot engine was not loaded");
+          if (!(docs.depots as { depots?: unknown[] } | null)?.depots?.length) return [];
+          const r = depotChange((docs.depots ?? null) as DepotsDoc | null, lines, prefs, DEPOT_FNS, {
+            action: "read",
+          });
+          return r.depots.map((d) => ({ id: d.id, name: d.name, issues: d.checks?.issues ?? [] }));
+        },
+        swept: async (tiles, input) => {
+          if (!geometryReady) throw new Error("the street engines were not loaded");
+          const g = new StreetGeometry();
+          try {
+            for (const k of tiles) {
+              const [x, y] = k.split("/").map(Number);
+              g.add_osm(await api.streetTile(x!, y!));
+            }
+            return JSON.parse(
+              g.swept_paths(JSON.stringify(setups), side, JSON.stringify(input)),
+            ) as SweptOutput;
+          } finally {
+            g.free();
+          }
+        },
+      }),
+    ),
   );
 }
 

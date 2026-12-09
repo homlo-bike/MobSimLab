@@ -1511,6 +1511,28 @@ describe.skipIf(!projectRunsBuilt())("the project values and fleet an agent chan
     expect(Object.values(mine.project)).toContain(1.5);
   });
 
+  it("sets how the Checks panel shows a design rule, and back to as found", async () => {
+    const set = await buildInThread<Prefs>(
+      "projectPreferences",
+      [{ preferences: null }, { action: "set", checks: { curve_radius: "off", gradient: "info" } }],
+      none,
+    );
+    expect(set.settings!.checks).toEqual({ curve_radius: "off", gradient: "info" });
+    const back = await buildInThread<Prefs>(
+      "projectPreferences",
+      [{ preferences: set.doc }, { action: "set", checks: { curve_radius: null } }],
+      none,
+    );
+    expect(back.settings!.checks).toEqual({ gradient: "info" });
+    await expect(
+      buildInThread(
+        "projectPreferences",
+        [{ preferences: null }, { action: "set", checks: { no_rule: "off" } }],
+        none,
+      ),
+    ).rejects.toThrow(/no design rule no_rule/);
+  });
+
   it("refuses a parameter the library does not have", async () => {
     await expect(
       buildInThread(
@@ -1568,5 +1590,124 @@ describe.skipIf(!projectRunsBuilt())("the project values and fleet an agent chan
         none,
       ),
     ).rejects.toThrow(/no-such-tram/);
+  });
+});
+
+describe.skipIf(!projectRunsBuilt())("the design checks an agent reads", () => {
+  const GRID = gridOsm();
+  const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  const [tx, ty] = [8510, 5556];
+  const streets = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === tx && Number(args[1]) === ty ? GRID : EMPTY;
+  };
+  const points = [{ lonlat: [7.0, 50.0] }, { lonlat: [7.004, 50.0] }, { lonlat: [7.008, 50.004] }];
+  type Line = { timing: { firstMin: number; lastMin: number } };
+  type Finding = {
+    part: string;
+    about: string;
+    severity: string;
+    found_as?: string;
+    rule?: string;
+    off?: true;
+    text: string;
+  };
+  type Checked = {
+    rules: { id: string; setting: string; found: number; cite: string }[];
+    findings: Finding[];
+    counts: Record<string, number>;
+    turned_off: number;
+    notes: string[];
+  };
+  const ring = async () =>
+    (
+      await buildInThread<{ doc: { lines: Line[] } }>(
+        "streetLineChange",
+        [
+          { "street-lines": null, preferences: null },
+          { action: "add", name: "Ring", mode: "brt", points },
+        ],
+        streets,
+      )
+    ).doc;
+  const check = (docs: Record<string, unknown>, ask: Record<string, unknown>) =>
+    buildInThread<Checked>(
+      "designChecks",
+      [docs, [], { modes: ["brt"], parts: ["street_lines"], ...ask }],
+      streets,
+    );
+
+  it("lists the rules of the project's modes and the street line tool's findings with their rules", async () => {
+    const lines = await ring();
+    lines.lines[0]!.timing = { ...lines.lines[0]!.timing, firstMin: 600, lastMin: 300 };
+    const r = await check({ "street-lines": lines, preferences: null }, {});
+    expect(r.rules.map((x) => x.id)).toEqual(
+      expect.arrayContaining(["dedicated_lanes", "line_directness", "swept_path"]),
+    );
+    expect(r.rules.map((x) => x.id)).not.toContain("curve_radius");
+    expect(r.rules.every((x) => x.setting === "as found" && x.cite.length > 0)).toBe(true);
+    const timing = r.findings.find((f) => f.text.includes("last departure"));
+    expect(timing).toMatchObject({ part: "street_lines", about: "Ring", severity: "error" });
+    expect(timing!.rule).toBeUndefined();
+    expect(r.counts.error).toBeGreaterThan(0);
+    expect(r.notes).toEqual([]);
+  });
+
+  it("shows each rule as the project's settings want it, and lists rules turned off only when asked", async () => {
+    const lines = (await ring()) as unknown as {
+      lines: { view: { points: Record<string, unknown>[] } }[];
+    };
+    // The line's engine said its route is indirect (the line directness rule), as a warning at its first point.
+    Object.assign(lines.lines[0]!.view.points[0]!, {
+      status: "warning",
+      message: "The route is indirect",
+      message_msg: {
+        key: "street.line.indirect",
+        args: { from: "A", to: "B", length: "3 km", straight: "1 km", ratio: "3", limit: "1.4" },
+      },
+    });
+    const plain = await check({ "street-lines": lines, preferences: null }, {});
+    expect(plain.findings.find((f) => f.rule === "line_directness")).toMatchObject({ severity: "warning" });
+    expect(plain.rules.find((x) => x.id === "line_directness")).toMatchObject({
+      found: 1,
+      setting: "as found",
+    });
+    const prefs = (s: string) => ({ values: {}, checks: { line_directness: s } });
+    const off = await check({ "street-lines": lines, preferences: prefs("off") }, {});
+    expect(off.findings.some((f) => f.rule === "line_directness")).toBe(false);
+    expect(off.turned_off).toBe(1);
+    expect(off.rules.find((x) => x.id === "line_directness")).toMatchObject({ setting: "off" });
+    const listed = await check({ "street-lines": lines, preferences: prefs("off") }, { include_off: true });
+    expect(listed.findings.find((f) => f.rule === "line_directness")).toMatchObject({ off: true });
+    const error = await check({ "street-lines": lines, preferences: prefs("error") }, {});
+    expect(error.findings.find((f) => f.rule === "line_directness")).toMatchObject({
+      severity: "error",
+      found_as: "warning",
+    });
+    expect(error.findings[0]!.rule).toBe("line_directness");
+  });
+
+  it("checks one line's swept paths, and refuses a line the project does not have", async () => {
+    const lines = await ring();
+    const r = await check({ "street-lines": lines, preferences: null }, { line: "ring", swept: true });
+    expect(r.notes).toEqual([]);
+    expect(r.findings.every((f) => f.about === "Ring")).toBe(true);
+    await expect(check({ "street-lines": lines, preferences: null }, { line: "Tram 9" })).rejects.toThrow(
+      /no street line Tram 9/,
+    );
+  });
+
+  it("gives an empty check for a project with nothing drawn", async () => {
+    const r = await buildInThread<Checked>(
+      "designChecks",
+      [
+        { "street-lines": null, railway: null, depots: null, preferences: null },
+        [],
+        { modes: ["tram", "brt"] },
+      ],
+      streets,
+    );
+    expect(r.findings).toEqual([]);
+    expect(r.rules.map((x) => x.id)).toContain("curve_radius");
   });
 });
