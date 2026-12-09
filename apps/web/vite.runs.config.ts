@@ -13,6 +13,9 @@ const depot = fileURLToPath(new URL("./src/wasm/depot-layout/depot_layout_wasm_b
 const rail = fileURLToPath(new URL("./src/wasm/rail-design/rail_design_wasm_bg.wasm", import.meta.url));
 const energy = fileURLToPath(new URL("./src/wasm/energy/energy_wasm_bg.wasm", import.meta.url));
 const gtfs = fileURLToPath(new URL("./src/wasm/gtfs/gtfs_wasm_bg.wasm", import.meta.url));
+const geometry = fileURLToPath(
+  new URL("./src/wasm/street-geometry/street_geometry_wasm_bg.wasm", import.meta.url),
+);
 const streets = fileURLToPath(
   new URL("./src/wasm/street-routing/street_routing_wasm_bg.wasm", import.meta.url),
 );
@@ -44,6 +47,7 @@ export default defineConfig({
         copyFileSync(energy, `${out}/energy_wasm_bg.wasm`);
         copyFileSync(gtfs, `${out}/gtfs_wasm_bg.wasm`);
         copyFileSync(streets, `${out}/street_routing_wasm_bg.wasm`);
+        copyFileSync(geometry, `${out}/street_geometry_wasm_bg.wasm`);
       },
     },
   ],

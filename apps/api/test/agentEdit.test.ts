@@ -116,6 +116,21 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         catalogue: { turnouts: [{ mode: "tram", id: "tram-r50" }], switches: [] },
       };
     }),
+    streetLayoutRead: vi.fn(async (_a: unknown, id: string, ask: unknown) => {
+      known(id);
+      return { streets: [{ way: 7, name: "Main St", bridge: true }], junctions: [], ask };
+    }),
+    streetLayoutChange: vi.fn(async (_a: unknown, id: string, ask: { action: string }) => {
+      known(id);
+      return ask.action === "set_street"
+        ? { target: "street-setups", version: 2, updatedAt: "2026-12-09T09:00:00.000Z", street: { way: 7 } }
+        : {
+            target: "junction-setups",
+            version: 1,
+            updatedAt: "2026-12-09T09:00:00.000Z",
+            junction: { nodes: [8] },
+          };
+    }),
     railwayPublish: vi.fn(async (_a: unknown, id: string, base: number | null) => {
       known(id);
       if (base !== 5)
@@ -605,5 +620,51 @@ describe("railway tools", () => {
     expect(stale.text).toContain("nothing was published");
     const read = await connect(["project:read"], { listing: true });
     expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("publish_rail_timetable");
+  });
+});
+
+describe("street layout tools", () => {
+  it("read the streets of a box and change a street and a junction, with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("read_street_layout", {
+      project_id: PROJECT,
+      bbox: [7, 50, 7.01, 50.01],
+      include_lanes: true,
+    });
+    expect(r.json.streets[0]).toMatchObject({ way: 7, bridge: true });
+    expect(r.json.ask).toEqual({ action: "read", bbox: [7, 50, 7.01, 50.01], include_lanes: true });
+    const s = await call("set_street_setup", {
+      project_id: PROJECT,
+      way: 7,
+      at: [7.005, 50.005],
+      bus_lane: true,
+      traffic_lanes: null,
+      sections: [{ kind: "lane", width: 3.25, users: ["bus"], dir: "forward" }],
+    });
+    expect(s.json).toMatchObject({ saved: true, kind: "street-setups", version: 2 });
+    const [actor, , ask] = projectRuns.streetLayoutChange.mock.calls[0] as unknown as [
+      unknown,
+      string,
+      Loose,
+    ];
+    expect(actor).toMatchObject({ agent: { tool: "set_street_setup" } });
+    expect(ask).toMatchObject({ action: "set_street", way: 7, bus_lane: true, traffic_lanes: null });
+    const j = await call("set_junction_setup", {
+      project_id: PROJECT,
+      at: [7.002, 50.002],
+      control: "all_way_stop",
+    });
+    expect(j.json).toMatchObject({ kind: "junction-setups", junction: { nodes: [8] } });
+    const bad = await call("set_street_setup", {
+      project_id: PROJECT,
+      way: 7,
+      at: [7.005, 50.005],
+      sections: [{ kind: "lane", width: 40 }],
+    });
+    expect(bad.isError).toBe(true);
+    const ro = await connect(["project:read"]);
+    expect(
+      (await ro.call("set_junction_setup", { project_id: PROJECT, at: [7, 50], reset: true })).isError,
+    ).toBe(true);
   });
 });

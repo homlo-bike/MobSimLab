@@ -46,6 +46,7 @@ const PLANNER = "journey_planner_wasm_bg.wasm";
 const ENERGY = "energy_wasm_bg.wasm";
 const GTFS = "gtfs_wasm_bg.wasm";
 const STREETS = "street_routing_wasm_bg.wasm";
+const GEOMETRY = "street_geometry_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -201,6 +202,7 @@ const api = {
       readFileSync(workerData.energy),
       readFileSync(workerData.gtfs),
       readFileSync(workerData.streets),
+      readFileSync(workerData.geometry),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -217,7 +219,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS].every((f) =>
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY].every((f) =>
     existsSync(join(projectRunsDir(), f)),
   );
 }
@@ -244,6 +246,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       energy: join(dir, ENERGY),
       gtfs: join(dir, GTFS),
       streets: join(dir, STREETS),
+      geometry: join(dir, GEOMETRY),
       fn,
       args,
     },
@@ -414,6 +417,17 @@ const ZONE_DOCS = [
 /** Drawing kinds the Schematic tab's maps read. */
 /** What a file import reads: the documents it adds to, with the rules, vehicles and plugins of the project. */
 const IMPORT_DOCS = ["gtfs-network", "railway", "demand", "traffic-counts", "fleet", "preferences"] as const;
+
+/** What the street setup reads: the setups and the driving side. */
+const LAYOUT_DOCS = ["street-setups", "junction-setups", "preferences"] as const;
+
+/** A street layout change as the bundle gives it (apps/web/src/server/streetLayout.ts `StreetLayoutChange`). */
+export interface StreetLayoutChange {
+  target: "street-setups" | "junction-setups";
+  doc: unknown;
+  street?: unknown;
+  junction?: unknown;
+}
 
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
@@ -1165,6 +1179,67 @@ export class ProjectRunsService {
       target: done.target,
       notes: done.notes,
       read: done.read,
+      version: saved.version,
+      updatedAt: saved.updatedAt,
+    };
+  }
+
+  /**
+   * Purpose: the streets and junctions of a box as the GIS tab's street setup shows them (the bundle's
+   * `streetLayout` with `read`). Every member. Throws: the projects service's refusal; 400 when the box is too
+   * large or the streets could not be read; 503 when the bundle is missing.
+   */
+  async streetLayoutRead(
+    actor: ProjectActor,
+    projectId: string,
+    ask: { action: "read"; bbox: [number, number, number, number]; include_lanes?: boolean },
+  ): Promise<unknown> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(LAYOUT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    try {
+      return await buildInThread("streetLayout", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the streets could not be read: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: change a street's or a junction's setup as the GIS tab's street setup does, and save the setups from
+   * the version read here. Owners and Editors. Output: the saved kind and version, and the street or junction as
+   * it is now. Throws: the projects service's refusal (404, 403, 409); 400 when the change could not be made.
+   */
+  async streetLayoutChange(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+  ): Promise<Omit<StreetLayoutChange, "doc"> & { version: number; updatedAt: string }> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(LAYOUT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    let done: StreetLayoutChange;
+    try {
+      done = await buildInThread<StreetLayoutChange>("streetLayout", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the street setup could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const doc = DRAWING_KINDS[done.target].schema.parse(done.doc);
+    const saved = await this.projects.saveDrawing(
+      actor,
+      projectId,
+      done.target,
+      doc,
+      all[done.target]?.version ?? null,
+    );
+    return {
+      target: done.target,
+      ...(done.street ? { street: done.street } : {}),
+      ...(done.junction ? { junction: done.junction } : {}),
       version: saved.version,
       updatedAt: saved.updatedAt,
     };
