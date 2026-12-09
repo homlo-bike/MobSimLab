@@ -782,7 +782,7 @@ export class ProjectRunsService {
    */
   async roadParquet(actor: ProjectActor, projectId: string, runId: string): Promise<ExportedFile> {
     const run = await this.runs.get(actor, projectId, runId);
-    if (run.kind !== "road") throw new BadRequestException("this is not a road run");
+    if (run.kind !== "road") throw new BadRequestException("no such road run");
     if (run.status !== "done" || !run.result)
       throw new BadRequestException(
         `the road run is ${run.status}: only a finished run has tables to download`,
