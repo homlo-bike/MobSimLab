@@ -20,6 +20,10 @@ export const editorsFr = {
   "rail.multi.mixed": "Valeurs différentes",
   "rail.multi.mixedShort": "mixte",
   "rail.multi.tracks": "Voies sélectionnées : {count}",
+  "rail.selectConnected": "Sélectionner les voies reliées",
+  "rail.connectedSelected":
+    "Voies reliées sélectionnées : {count}. Modifiez-les ensemble dans le panneau latéral.",
+  "rail.connectedNone": "Aucune autre voie n’est raccordée bout à bout à celle-ci.",
   "rail.multi.stations": "Stations sélectionnées : {count}",
   "rail.multi.hint":
     "Un réglage affiche sa valeur quand tous ont la même. Une modification s’applique à tous.",
@@ -409,6 +413,11 @@ export const editorsFr = {
   "rail.say.straightOnly":
     "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
   "rail.say.doubleOnly": "Une communication relie deux voies parallèles. Choisissez une voie double.",
+  "rail.swap.offer":
+    "Système de {track} : {mode}. Aiguillages et communications de cette voie qui ne sont pas l'aiguillage par défaut en {mode} ({element}) : {count}.",
+  "rail.swap.replace": "Remplacer par l'aiguillage par défaut",
+  "rail.swap.keep": "Garder tels quels",
+  "rail.swap.done": "{track} : aiguillages et communications remplacés par {element}.",
   "rail.say.crossoverNoRoom":
     "Cette communication nécessite {need} m de double voie en alignement ; l'alignement ici fait {have} m. Cliquez sur une partie droite plus longue.",
   "rail.under.track": "{station} · voie {a}",

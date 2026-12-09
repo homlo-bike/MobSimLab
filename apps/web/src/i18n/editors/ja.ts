@@ -18,6 +18,9 @@ export const editorsJa = {
   "rail.multi.mixed": "異なる値",
   "rail.multi.mixedShort": "混在",
   "rail.multi.tracks": "選択した線路: {count}",
+  "rail.selectConnected": "つながった線路を選択",
+  "rail.connectedSelected": "つながった線路を選択しました: {count}。サイドパネルでまとめて変更できます。",
+  "rail.connectedNone": "この線路の端につながる線路はほかにありません。",
   "rail.multi.stations": "選択した駅: {count}",
   "rail.multi.hint": "すべて同じ値のときだけ設定に値が表示されます。変更はすべてに適用されます。",
   "rail.multi.shiftHint": "Shiftキーを押しながら他の線路や駅をクリックすると、まとめて変更できます。",
@@ -375,6 +378,11 @@ export const editorsJa = {
   "rail.say.clickTrackSwitch": "線路をクリックして分岐器を配置します。",
   "rail.say.straightOnly": "カタログの分岐器は直線区間に配置します。直線部分をクリックしてください。",
   "rail.say.doubleOnly": "渡り線は平行する2本の線路をつなぎます。複線を選んでください。",
+  "rail.swap.offer":
+    "{track} は {mode} になりました。{mode} の既定の分岐（{element}）ではない分岐・渡り線: {count}。",
+  "rail.swap.replace": "既定のものに置き換える",
+  "rail.swap.keep": "そのままにする",
+  "rail.swap.done": "{track}: 分岐と渡り線を {element} に置き換えました。",
   "rail.say.crossoverNoRoom":
     "この渡り線には直線の複線が {need} m 必要です。ここの直線は {have} m です。もっと長い直線部分をクリックしてください。",
   "rail.under.track": "{station} · {a} 番線",

@@ -19,6 +19,9 @@ export const editorsHa = {
   "rail.multi.mixed": "Ƙima daban-daban",
   "rail.multi.mixedShort": "gauraye",
   "rail.multi.tracks": "Zaɓaɓɓun hanyoyin dogo: {count}",
+  "rail.selectConnected": "Zaɓi layukan dogo da aka haɗa",
+  "rail.connectedSelected": "An zaɓi layukan dogo da aka haɗa: {count}. Canza su tare a gefen allo.",
+  "rail.connectedNone": "Babu wani layin dogo da aka haɗa da ƙarshen wannan.",
   "rail.multi.stations": "Zaɓaɓɓun tashoshi: {count}",
   "rail.multi.hint": "Saiti yana nuna ƙimarsa idan duka suna da iri ɗaya. Canji yana shafar duka.",
   "rail.multi.shiftHint": "Danna da Shift a kan ƙarin hanyoyin dogo ko tashoshi don canza su tare.",
@@ -396,6 +399,11 @@ export const editorsHa = {
   "rail.say.clickTrackSwitch": "Danna dogo don sanya makunni.",
   "rail.say.straightOnly": "Ana sanya makunnan kundin a kan miƙaƙƙen dogo. Danna miƙaƙƙen sashe.",
   "rail.say.doubleOnly": "Mahaɗar dogo suna haɗa dogo biyu masu layi ɗaya. Zaɓi dogo biyu.",
+  "rail.swap.offer":
+    "{track} yanzu {mode} ne. Makunni da mahaɗar dogo a kan wannan dogo waɗanda ba makunnin tsoho na {mode} ({element}) ba: {count}.",
+  "rail.swap.replace": "Musanya da na tsoho",
+  "rail.swap.keep": "Bar su yadda suke",
+  "rail.swap.done": "{track}: an musanya makunni da mahaɗar dogo da {element}.",
   "rail.say.crossoverNoRoom":
     "Wannan mahaɗar layi tana buƙatar {need} m na layi biyu madaidaici; madaidaicin sashe a nan {have} m ne. Danna kan sashe madaidaici mafi tsawo.",
   "rail.under.track": "{station} · layi {a}",

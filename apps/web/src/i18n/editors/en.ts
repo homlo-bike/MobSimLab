@@ -22,6 +22,9 @@ export const editorsEn = {
   "rail.multi.mixed": "Different values",
   "rail.multi.mixedShort": "mixed",
   "rail.multi.tracks": "Tracks selected: {count}",
+  "rail.selectConnected": "Select connected tracks",
+  "rail.connectedSelected": "Connected tracks selected: {count}. Change them together in the side panel.",
+  "rail.connectedNone": "No other track is joined end to end with this one.",
   "rail.multi.stations": "Stations selected: {count}",
   "rail.multi.hint":
     "A setting shows its value when all of them have the same one. A change applies to all of them.",
@@ -415,6 +418,11 @@ export const editorsEn = {
   "rail.say.clickTrackSwitch": "Click on a track to place a switch.",
   "rail.say.straightOnly": "Catalogue switches go on straight track. Click on a straight part.",
   "rail.say.doubleOnly": "Crossovers join two parallel tracks. Pick a double track.",
+  "rail.swap.offer":
+    "{track} is now {mode}. Turnouts and crossovers on it that are not the {mode} default turnout ({element}): {count}.",
+  "rail.swap.replace": "Replace with the default",
+  "rail.swap.keep": "Keep as they are",
+  "rail.swap.done": "{track}: turnouts and crossovers replaced with {element}.",
   "rail.say.crossoverNoRoom":
     "This crossover needs {need} m of straight double track; the straight here has {have} m. Click on a longer straight part.",
   "rail.under.track": "{station} · track {a}",

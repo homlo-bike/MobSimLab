@@ -20,6 +20,9 @@ export const editorsZu = {
   "rail.multi.mixed": "Amanani ahlukene",
   "rail.multi.mixedShort": "kuxutshiwe",
   "rail.multi.tracks": "Imizila ekhethiwe: {count}",
+  "rail.selectConnected": "Khetha imizila exhumene",
+  "rail.connectedSelected": "Imizila exhumene ekhethiwe: {count}. Yishintshe ndawonye kuphaneli eseceleni.",
+  "rail.connectedNone": "Awukho omunye umzila oxhumene nekugcineni kwalona.",
   "rail.multi.stations": "Iziteshi ezikhethiwe: {count}",
   "rail.multi.hint":
     "Isilungiselelo sikhombisa inani laso uma zonke zinelifanayo. Ushintsho lusebenza kuzo zonke.",
@@ -408,6 +411,11 @@ export const editorsZu = {
   "rail.say.clickTrackSwitch": "Chofoza ujantshi ukuze ubeke isishintshi.",
   "rail.say.straightOnly": "Izishintshi zekhathalogi zibekwa kujantshi oqondile. Chofoza ingxenye eqondile.",
   "rail.say.doubleOnly": "Iziwela zixhuma ojantshi ababili abahambisanayo. Khetha ujantshi ophindwe kabili.",
+  "rail.swap.offer":
+    "{track} manje ingu-{mode}. Izishintshi neziwela kulo ujantshi ezingesona isishintshi esizenzakalelayo se-{mode} ({element}): {count}.",
+  "rail.swap.replace": "Shintsha ngesizenzakalelayo",
+  "rail.swap.keep": "Zishiye njengoba zinjalo",
+  "rail.swap.done": "{track}: izishintshi neziwela kushintshwe nge-{element}.",
   "rail.say.crossoverNoRoom":
     "Lokhu kuwela kudinga u-{need} m kajantshi ophindwe kabili oqondile; ingxenye eqondile lapha ingu-{have} m. Chofoza ingxenye eqondile ende.",
   "rail.under.track": "{station} · umzila {a}",

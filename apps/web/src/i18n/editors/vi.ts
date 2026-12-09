@@ -19,6 +19,10 @@ export const editorsVi = {
   "rail.multi.mixed": "Giá trị khác nhau",
   "rail.multi.mixedShort": "hỗn hợp",
   "rail.multi.tracks": "Đường ray đã chọn: {count}",
+  "rail.selectConnected": "Chọn các đường ray nối liền",
+  "rail.connectedSelected":
+    "Đã chọn các đường ray nối liền: {count}. Thay đổi chúng cùng lúc trong bảng bên.",
+  "rail.connectedNone": "Không có đường ray nào khác nối đầu với đường này.",
   "rail.multi.stations": "Ga đã chọn: {count}",
   "rail.multi.hint": "Một cài đặt chỉ hiện giá trị khi tất cả đều giống nhau. Thay đổi áp dụng cho tất cả.",
   "rail.multi.shiftHint": "Shift-nhấp vào thêm đường ray hoặc ga để thay đổi chúng cùng lúc.",
@@ -378,6 +382,11 @@ export const editorsVi = {
   "rail.say.clickTrackSwitch": "Nhấp vào đường ray để đặt ghi.",
   "rail.say.straightOnly": "Ghi trong danh mục được đặt trên đoạn thẳng. Hãy nhấp vào phần thẳng.",
   "rail.say.doubleOnly": "Đường chuyển tuyến nối hai đường ray song song. Hãy chọn đường đôi.",
+  "rail.swap.offer":
+    "{track} giờ là {mode}. Rẽ nhánh và đường chuyển tuyến trên đường này không phải rẽ nhánh mặc định của {mode} ({element}): {count}.",
+  "rail.swap.replace": "Thay bằng mặc định",
+  "rail.swap.keep": "Giữ nguyên",
+  "rail.swap.done": "{track}: đã thay rẽ nhánh và đường chuyển tuyến bằng {element}.",
   "rail.say.crossoverNoRoom":
     "Ghi chéo này cần {need} m đường đôi thẳng; đoạn thẳng ở đây dài {have} m. Hãy nhấp vào đoạn thẳng dài hơn.",
   "rail.under.track": "{station} · đường {a}",

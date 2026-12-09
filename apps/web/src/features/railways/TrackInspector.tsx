@@ -1,13 +1,24 @@
+import { useState } from "react";
 import { AcceptFindings } from "./AcceptFindings";
 import { useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { update } from "./doc";
 import { withTrackCount } from "./trackEnds";
+import { TurnoutSwapOffer } from "./TurnoutSwapOffer";
 import { YardControl } from "./YardControl";
 import { COLORS, fmtM, fmtTime, LEVEL_LABEL, POWER } from "./modes";
 import { field, input, levelOpts, ModeRow, Notes, Remove, Row, Section, Segmented } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
-import type { Power, StorageRole, Structure, Track, TrackElevation, TrackUse, TunnelMethod } from "./types";
+import type {
+  Power,
+  RailMode,
+  StorageRole,
+  Structure,
+  Track,
+  TrackElevation,
+  TrackUse,
+  TunnelMethod,
+} from "./types";
 
 const VERTEX: Record<string, MessageKey> = {
   leadstart: "rail.curve.outOfStart",
@@ -31,6 +42,8 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
   const tv = view.tracks.find((x) => x.id === t.id);
   const set = (f: (x: Track) => Track) => a.setDoc(update(doc, "tracks", t.id, f));
   const pi = sel?.pi !== undefined ? t.points[sel.pi] : undefined;
+  // The railway system the planner just chose for a track, while its turnouts are offered for a swap.
+  const [swap, setSwap] = useState<{ track: number; mode: RailMode } | null>(null);
   return (
     <Section title={t.name || tr("rail.trackN", { id: t.id })}>
       <input
@@ -40,7 +53,23 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         onChange={(e) => set((x) => ({ ...x, name: e.target.value }))}
         className={field}
       />
-      <ModeRow value={tv?.mode ?? t.mode ?? doc.mode} onChange={(m) => set((x) => ({ ...x, mode: m }))} />
+      <ModeRow
+        value={tv?.mode ?? t.mode ?? doc.mode}
+        onChange={(m) => {
+          set((x) => ({ ...x, mode: m }));
+          setSwap({ track: t.id, mode: m });
+        }}
+      />
+      {swap?.track === t.id && (
+        <TurnoutSwapOffer
+          track={t.id}
+          mode={swap.mode}
+          doc={doc}
+          view={view}
+          setDoc={a.setDoc}
+          onDone={() => setSwap(null)}
+        />
+      )}
       {tv && (
         <p className="text-xs text-slate-600">
           {fmtM(tv.length_m)} · {tv.tracks === 2 ? tr("rail.doubleTrack") : tr("rail.singleTrack")}
@@ -374,6 +403,13 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         issues={view.issues.filter((i) => i.ref_id === t.id)}
         setDoc={a.setDoc}
       />
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+        onClick={() => a.selectConnected(t.id)}
+      >
+        {tr("rail.selectConnected")}
+      </button>
       <p className="text-xs text-slate-500">{tr("rail.trackHint")}</p>
       <Notes key={t.id} value={t.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={tr("rail.deleteTrack")} onClick={() => a.remove(t.id)} />

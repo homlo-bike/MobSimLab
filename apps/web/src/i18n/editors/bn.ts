@@ -20,6 +20,9 @@ export const editorsBn = {
   "rail.multi.mixed": "ভিন্ন ভিন্ন মান",
   "rail.multi.mixedShort": "মিশ্র",
   "rail.multi.tracks": "নির্বাচিত ট্র্যাক: {count}",
+  "rail.selectConnected": "সংযুক্ত লাইন বাছুন",
+  "rail.connectedSelected": "বাছাই করা সংযুক্ত লাইন: {count}। পাশের প্যানেলে সেগুলো একসাথে বদলান।",
+  "rail.connectedNone": "অন্য কোনো লাইন এর প্রান্তে যুক্ত নয়।",
   "rail.multi.stations": "নির্বাচিত স্টেশন: {count}",
   "rail.multi.hint": "সবগুলোর মান এক হলে সেটিং তার মান দেখায়। পরিবর্তন সবগুলোর ওপর প্রযোজ্য হয়।",
   "rail.multi.shiftHint": "একসাথে বদলাতে আরও ট্র্যাক বা স্টেশনে Shift-ক্লিক করুন।",
@@ -395,6 +398,11 @@ export const editorsBn = {
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
   "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
   "rail.say.doubleOnly": "ক্রসওভার দুটি সমান্তরাল লাইন যুক্ত করে। দ্বৈত লাইন বেছে নিন।",
+  "rail.swap.offer":
+    "{track} এখন {mode}। এই লাইনে এমন টার্নআউট ও ক্রসওভার যা {mode}-এর ডিফল্ট টার্নআউট ({element}) নয়: {count}।",
+  "rail.swap.replace": "ডিফল্ট দিয়ে বদলান",
+  "rail.swap.keep": "যেমন আছে রাখুন",
+  "rail.swap.done": "{track}: টার্নআউট ও ক্রসওভার {element} দিয়ে বদলানো হয়েছে।",
   "rail.say.crossoverNoRoom":
     "এই ক্রসওভারের জন্য {need} মি সোজা ডাবল লাইন দরকার; এখানে সোজা অংশ {have} মি। আরও লম্বা সোজা অংশে ক্লিক করুন।",
   "rail.under.track": "{station} · লাইন {a}",

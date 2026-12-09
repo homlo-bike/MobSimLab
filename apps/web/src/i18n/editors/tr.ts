@@ -19,6 +19,9 @@ export const editorsTr = {
   "rail.multi.mixed": "Farklı değerler",
   "rail.multi.mixedShort": "karışık",
   "rail.multi.tracks": "Seçilen hatlar: {count}",
+  "rail.selectConnected": "Bağlı hatları seç",
+  "rail.connectedSelected": "Seçilen bağlı hatlar: {count}. Yan panelde birlikte değiştirin.",
+  "rail.connectedNone": "Bu hatta uçtan uca bağlı başka hat yok.",
   "rail.multi.stations": "Seçilen istasyonlar: {count}",
   "rail.multi.hint": "Bir ayar, hepsinde aynıysa değerini gösterir. Bir değişiklik hepsine uygulanır.",
   "rail.multi.shiftHint": "Birlikte değiştirmek için diğer hatlara veya istasyonlara Shift ile tıklayın.",
@@ -383,6 +386,11 @@ export const editorsTr = {
   "rail.say.clickTrackSwitch": "Makas yerleştirmek için bir raya tıklayın.",
   "rail.say.straightOnly": "Katalog makasları düz bölüme oturur. Düz bir kısma tıklayın.",
   "rail.say.doubleOnly": "Geçiş makası iki paralel rayı bağlar. Çift hat seçin.",
+  "rail.swap.offer":
+    "{track} artık {mode}. Bu hattaki, {mode} için varsayılan ayrılma ({element}) olmayan ayrılma ve geçiş makasları: {count}.",
+  "rail.swap.replace": "Varsayılanla değiştir",
+  "rail.swap.keep": "Olduğu gibi bırak",
+  "rail.swap.done": "{track}: ayrılma ve geçiş makasları {element} ile değiştirildi.",
   "rail.say.crossoverNoRoom":
     "Bu makas bağlantısı {need} m düz çift hat gerektirir; buradaki düz kısım {have} m. Daha uzun bir düz kısma tıklayın.",
   "rail.under.track": "{station} · hat {a}",

@@ -21,6 +21,9 @@ export const editorsRu = {
   "rail.multi.mixed": "Разные значения",
   "rail.multi.mixedShort": "разные",
   "rail.multi.tracks": "Выбрано путей: {count}",
+  "rail.selectConnected": "Выбрать связанные пути",
+  "rail.connectedSelected": "Выбрано связанных путей: {count}. Измените их вместе на боковой панели.",
+  "rail.connectedNone": "Ни один другой путь не примыкает к этому.",
   "rail.multi.stations": "Выбрано станций: {count}",
   "rail.multi.hint":
     "Настройка показывает значение, когда у всех оно одинаковое. Изменение применяется ко всем.",
@@ -440,6 +443,11 @@ export const editorsRu = {
   "rail.say.clickTrackSwitch": "Нажмите на путь, чтобы поставить стрелку.",
   "rail.say.straightOnly": "Стрелки из каталога ставятся на прямой путь. Нажмите на прямой участок.",
   "rail.say.doubleOnly": "Съезд соединяет два параллельных пути. Выберите двухпутный участок.",
+  "rail.swap.offer":
+    "{track} теперь {mode}. Стрелки и съезды на этом пути, отличные от стандартной стрелки для {mode} ({element}): {count}.",
+  "rail.swap.replace": "Заменить стандартной",
+  "rail.swap.keep": "Оставить как есть",
+  "rail.swap.done": "{track}: стрелки и съезды заменены на {element}.",
   "rail.say.crossoverNoRoom":
     "Этому съезду нужно {need} м прямого двухпутного участка; прямая здесь {have} м. Щёлкните по более длинному прямому участку.",
   "rail.under.track": "{station} · путь {a}",

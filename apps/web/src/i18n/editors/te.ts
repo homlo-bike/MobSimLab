@@ -20,6 +20,9 @@ export const editorsTe = {
   "rail.multi.mixed": "వేర్వేరు విలువలు",
   "rail.multi.mixedShort": "మిశ్రమం",
   "rail.multi.tracks": "ఎంచుకున్న ట్రాక్‌లు: {count}",
+  "rail.selectConnected": "అనుసంధానమైన ట్రాక్‌లను ఎంచుకోండి",
+  "rail.connectedSelected": "ఎంచుకున్న అనుసంధాన ట్రాక్‌లు: {count}. వాటిని పక్క ప్యానెల్‌లో కలిసి మార్చండి.",
+  "rail.connectedNone": "దీని చివరకు మరే ట్రాక్ కలవలేదు.",
   "rail.multi.stations": "ఎంచుకున్న స్టేషన్లు: {count}",
   "rail.multi.hint":
     "అన్నిటికీ ఒకే విలువ ఉంటేనే సెట్టింగ్ దాన్ని చూపిస్తుంది. మార్పు అన్నిటికీ వర్తిస్తుంది.",
@@ -400,6 +403,11 @@ export const editorsTe = {
   "rail.say.straightOnly":
     "జాబితా స్విచ్‌లు నేరుగా ఉన్న పట్టాపై ఉంచబడతాయి. నేరుగా ఉన్న భాగంపై క్లిక్ చేయండి.",
   "rail.say.doubleOnly": "క్రాసోవర్ రెండు సమాంతర పట్టాలను కలుపుతుంది. రెండు పట్టాల మార్గాన్ని ఎంచుకోండి.",
+  "rail.swap.offer":
+    "{track} ఇప్పుడు {mode}. ఈ ట్రాక్‌పై {mode} డిఫాల్ట్ టర్నౌట్ ({element}) కాని టర్నౌట్‌లు మరియు క్రాసోవర్‌లు: {count}.",
+  "rail.swap.replace": "డిఫాల్ట్‌తో మార్చు",
+  "rail.swap.keep": "అలాగే ఉంచు",
+  "rail.swap.done": "{track}: టర్నౌట్‌లు మరియు క్రాసోవర్‌లు {element}తో మార్చబడ్డాయి.",
   "rail.say.crossoverNoRoom":
     "ఈ క్రాస్‌ఓవర్‌కు {need} మీ నేరైన డబుల్ లైన్ అవసరం; ఇక్కడ నేరైన భాగం {have} మీ. పొడవైన నేరైన భాగంపై క్లిక్ చేయండి.",
   "rail.under.track": "{station} · ట్రాక్ {a}",

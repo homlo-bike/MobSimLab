@@ -19,6 +19,9 @@ export const editorsMr = {
   "rail.multi.mixed": "वेगवेगळी मूल्ये",
   "rail.multi.mixedShort": "मिश्र",
   "rail.multi.tracks": "निवडलेले रूळ: {count}",
+  "rail.selectConnected": "जोडलेले रूळ निवडा",
+  "rail.connectedSelected": "निवडलेले जोडलेले रूळ: {count}. बाजूच्या पॅनेलमध्ये ते एकत्र बदला.",
+  "rail.connectedNone": "इतर कोणताही रूळ याच्या टोकाला जोडलेला नाही.",
   "rail.multi.stations": "निवडलेली स्थानके: {count}",
   "rail.multi.hint": "सर्वांचे मूल्य एकच असेल तेव्हाच सेटिंग ते दाखवते. बदल सर्वांना लागू होतो.",
   "rail.multi.shiftHint": "एकत्र बदलण्यासाठी आणखी रूळ किंवा स्थानकांवर Shift-क्लिक करा.",
@@ -395,6 +398,11 @@ export const editorsMr = {
   "rail.say.clickTrackSwitch": "स्विच ठेवण्यासाठी रुळावर क्लिक करा.",
   "rail.say.straightOnly": "सूचीतील स्विच सरळ रुळावर ठेवले जातात. सरळ भागावर क्लिक करा.",
   "rail.say.doubleOnly": "क्रॉसओव्हर दोन समांतर रूळ जोडतो. दुहेरी रूळ निवडा.",
+  "rail.swap.offer":
+    "{track} आता {mode} आहे. या रुळावरील असे टर्नआउट आणि क्रॉसओव्हर जे {mode} चे डीफॉल्ट टर्नआउट ({element}) नाहीत: {count}.",
+  "rail.swap.replace": "डीफॉल्टने बदला",
+  "rail.swap.keep": "आहेत तसे ठेवा",
+  "rail.swap.done": "{track}: टर्नआउट आणि क्रॉसओव्हर {element} ने बदलले.",
   "rail.say.crossoverNoRoom":
     "या क्रॉसओव्हरला {need} मी सरळ दुहेरी मार्ग लागतो; येथे सरळ भाग {have} मी आहे. अधिक लांब सरळ भागावर क्लिक करा.",
   "rail.under.track": "{station} · रूळ {a}",

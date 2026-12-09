@@ -52,6 +52,8 @@ export interface RailPanelActions {
   resetSignals: () => void;
   /** Make a double track into two single tracks side by side. */
   doubleToSingles: (id: number) => void;
+  /** Select every track joined end to end with this one, and say how many in the message console. */
+  selectConnected: (id: number) => void;
 }
 
 /** What the railway side panel and its inspectors are given. */

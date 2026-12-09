@@ -19,6 +19,9 @@ export const editorsUr = {
   "rail.multi.mixed": "مختلف قدریں",
   "rail.multi.mixedShort": "ملی جلی",
   "rail.multi.tracks": "منتخب پٹریاں: {count}",
+  "rail.selectConnected": "جڑی ہوئی پٹریاں منتخب کریں",
+  "rail.connectedSelected": "منتخب جڑی ہوئی پٹریاں: {count}۔ انہیں سائیڈ پینل میں ایک ساتھ بدلیں۔",
+  "rail.connectedNone": "کوئی اور پٹری اس کے سرے سے نہیں جڑی۔",
   "rail.multi.stations": "منتخب اسٹیشن: {count}",
   "rail.multi.hint": "ترتیب اپنی قدر تب دکھاتی ہے جب سب میں ایک جیسی ہو۔ تبدیلی سب پر لاگو ہوتی ہے۔",
   "rail.multi.shiftHint": "مزید پٹریوں یا اسٹیشنوں پر Shift کے ساتھ کلک کریں تاکہ انہیں ایک ساتھ بدلا جائے۔",
@@ -395,6 +398,11 @@ export const editorsUr = {
   "rail.say.clickTrackSwitch": "سوئچ رکھنے کے لیے پٹری پر کلک کریں۔",
   "rail.say.straightOnly": "فہرست کے سوئچ سیدھی پٹری پر رکھے جاتے ہیں۔ سیدھے حصے پر کلک کریں۔",
   "rail.say.doubleOnly": "کراس اوور دو متوازی پٹریوں کو جوڑتا ہے۔ دوہری پٹری چنیں۔",
+  "rail.swap.offer":
+    "{track} اب {mode} ہے۔ اس پٹری پر ایسے ٹرن آؤٹ اور کراس اوور جو {mode} کا طے شدہ ٹرن آؤٹ ({element}) نہیں ہیں: {count}۔",
+  "rail.swap.replace": "طے شدہ سے بدلیں",
+  "rail.swap.keep": "جیسے ہیں رہنے دیں",
+  "rail.swap.done": "{track}: ٹرن آؤٹ اور کراس اوور {element} سے بدل دیے گئے۔",
   "rail.say.crossoverNoRoom":
     "اس کراس اوور کو {need} میٹر سیدھی ڈبل لائن چاہیے؛ یہاں سیدھا حصہ {have} میٹر ہے۔ کسی لمبے سیدھے حصے پر کلک کریں۔",
   "rail.under.track": "{station} · پٹری {a}",

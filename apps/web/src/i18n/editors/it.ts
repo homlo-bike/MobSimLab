@@ -20,6 +20,10 @@ export const editorsIt = {
   "rail.multi.mixed": "Valori diversi",
   "rail.multi.mixedShort": "misto",
   "rail.multi.tracks": "Binari selezionati: {count}",
+  "rail.selectConnected": "Seleziona binari collegati",
+  "rail.connectedSelected":
+    "Binari collegati selezionati: {count}. Modificali insieme nel pannello laterale.",
+  "rail.connectedNone": "Nessun altro binario è collegato a questo alle estremità.",
   "rail.multi.stations": "Stazioni selezionate: {count}",
   "rail.multi.hint":
     "Un’impostazione mostra il suo valore quando tutti hanno lo stesso. Una modifica vale per tutti.",
@@ -406,6 +410,11 @@ export const editorsIt = {
   "rail.say.straightOnly":
     "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
   "rail.say.doubleOnly": "Una comunicazione collega due binari paralleli. Scegli un doppio binario.",
+  "rail.swap.offer":
+    "{track} ora è {mode}. Diramazioni e comunicazioni su questo binario diverse dalla diramazione predefinita di {mode} ({element}): {count}.",
+  "rail.swap.replace": "Sostituisci con la predefinita",
+  "rail.swap.keep": "Lascia come sono",
+  "rail.swap.done": "{track}: diramazioni e comunicazioni sostituite con {element}.",
   "rail.say.crossoverNoRoom":
     "Questa comunicazione richiede {need} m di doppio binario in rettilineo; il rettilineo qui misura {have} m. Fai clic su un tratto rettilineo più lungo.",
   "rail.under.track": "{station} · binario {a}",

@@ -18,6 +18,9 @@ export const editorsId = {
   "rail.multi.mixed": "Nilai berbeda",
   "rail.multi.mixedShort": "campuran",
   "rail.multi.tracks": "Rel terpilih: {count}",
+  "rail.selectConnected": "Pilih jalur yang tersambung",
+  "rail.connectedSelected": "Jalur tersambung dipilih: {count}. Ubah bersama di panel samping.",
+  "rail.connectedNone": "Tidak ada jalur lain yang tersambung ujung ke ujung dengan jalur ini.",
   "rail.multi.stations": "Stasiun terpilih: {count}",
   "rail.multi.hint": "Pengaturan menampilkan nilainya bila semuanya sama. Perubahan berlaku untuk semuanya.",
   "rail.multi.shiftHint": "Shift-klik rel atau stasiun lain untuk mengubahnya bersama.",
@@ -398,6 +401,11 @@ export const editorsId = {
   "rail.say.clickTrackSwitch": "Klik rel untuk menempatkan wesel.",
   "rail.say.straightOnly": "Wesel katalog dipasang di bagian lurus. Klik bagian yang lurus.",
   "rail.say.doubleOnly": "Penyeberangan rel menghubungkan dua rel sejajar. Pilih jalur ganda.",
+  "rail.swap.offer":
+    "{track} sekarang {mode}. Percabangan dan penyeberangan rel di jalur ini yang bukan percabangan bawaan {mode} ({element}): {count}.",
+  "rail.swap.replace": "Ganti dengan bawaan",
+  "rail.swap.keep": "Biarkan apa adanya",
+  "rail.swap.done": "{track}: percabangan dan penyeberangan rel diganti dengan {element}.",
   "rail.say.crossoverNoRoom":
     "Perlintasan wesel ini memerlukan {need} m jalur ganda lurus; bagian lurus di sini {have} m. Klik bagian lurus yang lebih panjang.",
   "rail.under.track": "{station} · jalur {a}",

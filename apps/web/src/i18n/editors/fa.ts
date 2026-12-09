@@ -19,6 +19,9 @@ export const editorsFa = {
   "rail.multi.mixed": "مقادیر متفاوت",
   "rail.multi.mixedShort": "مختلط",
   "rail.multi.tracks": "خطوط ریلی انتخاب‌شده: {count}",
+  "rail.selectConnected": "انتخاب خطوط متصل",
+  "rail.connectedSelected": "خطوط متصل انتخاب‌شده: {count}. آن‌ها را با هم در پنل کناری تغییر دهید.",
+  "rail.connectedNone": "هیچ خط دیگری از انتها به این خط متصل نیست.",
   "rail.multi.stations": "ایستگاه‌های انتخاب‌شده: {count}",
   "rail.multi.hint":
     "هر تنظیم وقتی مقدارش را نشان می‌دهد که در همه یکسان باشد. هر تغییر روی همه اعمال می‌شود.",
@@ -378,6 +381,11 @@ export const editorsFa = {
   "rail.say.clickTrackSwitch": "روی یک ریل کلیک کنید تا سوزن قرار گیرد.",
   "rail.say.straightOnly": "سوزن‌های کاتالوگ روی بخش مستقیم قرار می‌گیرند. روی بخشی مستقیم کلیک کنید.",
   "rail.say.doubleOnly": "خط رابط دو ریل موازی را به هم وصل می‌کند. یک خط دوخطه انتخاب کنید.",
+  "rail.swap.offer":
+    "{track} اکنون {mode} است. انشعاب‌ها و خطوط رابط روی این خط که انشعاب پیش‌فرض {mode} ({element}) نیستند: {count}.",
+  "rail.swap.replace": "جایگزینی با پیش‌فرض",
+  "rail.swap.keep": "همان‌طور بماند",
+  "rail.swap.done": "{track}: انشعاب‌ها و خطوط رابط با {element} جایگزین شدند.",
   "rail.say.crossoverNoRoom":
     "این تقاطع سوزنی به {need} متر خط دوخطه مستقیم نیاز دارد؛ بخش مستقیم اینجا {have} متر است. روی بخش مستقیم بلندتری کلیک کنید.",
   "rail.under.track": "{station} · خط {a}",

@@ -18,6 +18,9 @@ export const editorsIg = {
   "rail.multi.mixed": "Ụkpụrụ dị iche iche",
   "rail.multi.mixedShort": "agwakọtara",
   "rail.multi.tracks": "Ụzọ ụgbọ oloko ahọpụtara: {count}",
+  "rail.selectConnected": "Họrọ ụzọ ụgbọ oloko ejikọrọ",
+  "rail.connectedSelected": "Ụzọ ụgbọ oloko ejikọrọ a họrọ: {count}. Gbanwee ha ọnụ na mpempe akụkụ.",
+  "rail.connectedNone": "Ọ dịghị ụzọ ọzọ jikọrọ na njedebe nke a.",
   "rail.multi.stations": "Ọdụ ahọpụtara: {count}",
   "rail.multi.hint": "Ntọala na-egosi ụkpụrụ ya mgbe ha niile nwere otu. Mgbanwe na-emetụta ha niile.",
   "rail.multi.shiftHint": "Jiri Shift pịa ụzọ ụgbọ oloko ma ọ bụ ọdụ ndị ọzọ ka ịgbanwee ha ọnụ.",
@@ -374,6 +377,11 @@ export const editorsIg = {
   "rail.say.clickTrackSwitch": "Pịa ụzọ ígwè iji tinye ihe ntụgharị.",
   "rail.say.straightOnly": "A na-etinye ihe ntụgharị katalọgụ n'ụzọ ígwè kwụ ọtọ. Pịa akụkụ kwụ ọtọ.",
   "rail.say.doubleOnly": "Ngafe na-ejikọ ụzọ ígwè abụọ yitere. Họrọ ụzọ ígwè abụọ.",
+  "rail.swap.offer":
+    "{track} bụ ugbu a {mode}. Ihe ntụgharị na ngafe dị n'ụzọ ígwè a nke na-abụghị ihe ntụgharị ndabara nke {mode} ({element}): {count}.",
+  "rail.swap.replace": "Jiri nke ndabara dochie",
+  "rail.swap.keep": "Hapụ ha otu ha dị",
+  "rail.swap.done": "{track}: ejirila {element} dochie ihe ntụgharị na ngafe.",
   "rail.say.crossoverNoRoom":
     "Mgbanwe a chọrọ {need} m nke ụzọ abụọ kwụ ọtọ; akụkụ kwụ ọtọ ebe a bụ {have} m. Pịa akụkụ kwụ ọtọ ka ogologo.",
   "rail.under.track": "{station} · ụzọ {a}",

@@ -19,6 +19,9 @@ export const editorsHi = {
   "rail.multi.mixed": "अलग-अलग मान",
   "rail.multi.mixedShort": "मिश्रित",
   "rail.multi.tracks": "चुनी गई पटरियाँ: {count}",
+  "rail.selectConnected": "जुड़ी पटरियाँ चुनें",
+  "rail.connectedSelected": "चुनी गई जुड़ी पटरियाँ: {count}। इन्हें साइड पैनल में एक साथ बदलें।",
+  "rail.connectedNone": "कोई और पटरी इसके सिरे से नहीं जुड़ी है।",
   "rail.multi.stations": "चुने गए स्टेशन: {count}",
   "rail.multi.hint": "कोई सेटिंग अपना मान तभी दिखाती है जब सबमें वही हो। बदलाव सब पर लागू होता है।",
   "rail.multi.shiftHint": "और पटरियों या स्टेशनों पर Shift-क्लिक करें ताकि उन्हें एक साथ बदला जा सके।",
@@ -397,6 +400,11 @@ export const editorsHi = {
   "rail.say.clickTrackSwitch": "स्विच रखने के लिए पटरी पर क्लिक करें।",
   "rail.say.straightOnly": "सूची के स्विच सीधी पटरी पर रखे जाते हैं। किसी सीधे हिस्से पर क्लिक करें।",
   "rail.say.doubleOnly": "क्रॉसओवर दो समानांतर पटरियों को जोड़ते हैं। दोहरी पटरी चुनें।",
+  "rail.swap.offer":
+    "{track} अब {mode} है। इस पटरी पर ऐसे टर्नआउट और क्रॉसओवर जो {mode} का डिफ़ॉल्ट टर्नआउट ({element}) नहीं हैं: {count}।",
+  "rail.swap.replace": "डिफ़ॉल्ट से बदलें",
+  "rail.swap.keep": "जैसे हैं वैसे रखें",
+  "rail.swap.done": "{track}: टर्नआउट और क्रॉसओवर {element} से बदल दिए गए।",
   "rail.say.crossoverNoRoom":
     "इस क्रॉसओवर को {need} मी सीधी दोहरी लाइन चाहिए; यहाँ सीधा भाग {have} मी है। किसी लंबे सीधे भाग पर क्लिक करें।",
   "rail.under.track": "{station} · पटरी {a}",

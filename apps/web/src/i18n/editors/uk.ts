@@ -21,6 +21,9 @@ export const editorsUk = {
   "rail.multi.mixed": "Різні значення",
   "rail.multi.mixedShort": "різні",
   "rail.multi.tracks": "Вибрано колій: {count}",
+  "rail.selectConnected": "Вибрати з’єднані колії",
+  "rail.connectedSelected": "Вибрано з’єднаних колій: {count}. Змініть їх разом на бічній панелі.",
+  "rail.connectedNone": "Жодна інша колія не примикає до цієї.",
   "rail.multi.stations": "Вибрано станцій: {count}",
   "rail.multi.hint":
     "Налаштування показує значення, коли в усіх воно однакове. Зміна застосовується до всіх.",
@@ -437,6 +440,11 @@ export const editorsUk = {
   "rail.say.clickTrackSwitch": "Клацніть колію, щоб розмістити стрілку.",
   "rail.say.straightOnly": "Стрілки з каталогу розміщують на прямій ділянці. Клацніть пряму частину.",
   "rail.say.doubleOnly": "З'їзд з'єднує дві паралельні колії. Виберіть двоколійну ділянку.",
+  "rail.swap.offer":
+    "{track} тепер {mode}. Відгалуження та з'їзди на цій колії, що відрізняються від стандартного відгалуження для {mode} ({element}): {count}.",
+  "rail.swap.replace": "Замінити стандартним",
+  "rail.swap.keep": "Залишити як є",
+  "rail.swap.done": "{track}: відгалуження та з'їзди замінено на {element}.",
   "rail.say.crossoverNoRoom":
     "Цьому з'їзду потрібно {need} м прямої двоколійної ділянки; пряма тут має {have} м. Клацніть довшу пряму ділянку.",
   "rail.under.track": "{station} · колія {a}",

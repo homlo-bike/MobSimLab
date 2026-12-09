@@ -19,6 +19,9 @@ export const editorsAm = {
   "rail.multi.mixed": "የተለያዩ እሴቶች",
   "rail.multi.mixedShort": "የተቀላቀለ",
   "rail.multi.tracks": "የተመረጡ ሐዲዶች: {count}",
+  "rail.selectConnected": "የተያያዙ ሐዲዶችን ምረጥ",
+  "rail.connectedSelected": "የተመረጡ የተያያዙ ሐዲዶች: {count}። በጎን ፓነሉ ውስጥ በአንድ ላይ ይቀይሯቸው።",
+  "rail.connectedNone": "ከዚህ ሐዲድ ጫፍ ጋር የተያያዘ ሌላ ሐዲድ የለም።",
   "rail.multi.stations": "የተመረጡ ጣቢያዎች: {count}",
   "rail.multi.hint": "ቅንብር እሴቱን የሚያሳየው ሁሉም አንድ ዓይነት ሲሆኑ ነው። ለውጥ በሁሉም ላይ ይተገበራል።",
   "rail.multi.shiftHint": "በአንድ ላይ ለመቀየር ተጨማሪ ሐዲዶችን ወይም ጣቢያዎችን በShift ጠቅ ያድርጉ።",
@@ -387,6 +390,11 @@ export const editorsAm = {
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
   "rail.say.doubleOnly": "መሻገሪያዎች ሁለት ትይዩ ሐዲዶችን ያገናኛሉ። ድርብ ሐዲድ ይምረጡ።",
+  "rail.swap.offer":
+    "{track} አሁን {mode} ነው። በዚህ ሐዲድ ላይ የ{mode} ነባሪ መቀየሪያ ({element}) ያልሆኑ መቀየሪያዎችና መሻገሪያዎች: {count}።",
+  "rail.swap.replace": "በነባሪው ተካ",
+  "rail.swap.keep": "እንዳሉ ተዋቸው",
+  "rail.swap.done": "{track}: መቀየሪያዎችና መሻገሪያዎች በ{element} ተተክተዋል።",
   "rail.say.crossoverNoRoom":
     "ይህ መሻገሪያ {need} ሜ ቀጥ ያለ ድርብ መስመር ያስፈልገዋል፤ እዚህ ያለው ቀጥ ክፍል {have} ሜ ነው። ረዘም ያለ ቀጥ ክፍል ላይ ጠቅ ያድርጉ።",
   "rail.under.track": "{station} · ሐዲድ {a}",

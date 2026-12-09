@@ -19,6 +19,10 @@ export const editorsSw = {
   "rail.multi.mixed": "Thamani tofauti",
   "rail.multi.mixedShort": "mchanganyiko",
   "rail.multi.tracks": "Reli zilizochaguliwa: {count}",
+  "rail.selectConnected": "Chagua njia zilizounganishwa",
+  "rail.connectedSelected":
+    "Njia zilizounganishwa zimechaguliwa: {count}. Zibadilishe pamoja kwenye paneli ya pembeni.",
+  "rail.connectedNone": "Hakuna njia nyingine iliyounganishwa mwisho kwa mwisho na hii.",
   "rail.multi.stations": "Vituo vilivyochaguliwa: {count}",
   "rail.multi.hint": "Mpangilio huonyesha thamani yake zote zikiwa sawa. Badiliko linatumika kwa zote.",
   "rail.multi.shiftHint": "Bofya kwa Shift reli au vituo zaidi ili kuvibadilisha pamoja.",
@@ -398,6 +402,11 @@ export const editorsSw = {
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
   "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
   "rail.say.doubleOnly": "Vivuko vya reli huunganisha reli mbili sambamba. Chagua reli mbili.",
+  "rail.swap.offer":
+    "{track} sasa ni {mode}. Swichi na vivuko vya reli kwenye reli hii ambavyo si swichi chaguo-msingi ya {mode} ({element}): {count}.",
+  "rail.swap.replace": "Badilisha kwa chaguo-msingi",
+  "rail.swap.keep": "Acha kama zilivyo",
+  "rail.swap.done": "{track}: swichi na vivuko vya reli vimebadilishwa kwa {element}.",
   "rail.say.crossoverNoRoom":
     "Kivuko hiki kinahitaji m {need} za njia mbili iliyonyooka; sehemu iliyonyooka hapa ni m {have}. Bofya sehemu iliyonyooka ndefu zaidi.",
   "rail.under.track": "{station} · njia {a}",

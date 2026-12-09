@@ -20,6 +20,9 @@ export const editorsUz = {
   "rail.multi.mixed": "Turli qiymatlar",
   "rail.multi.mixedShort": "aralash",
   "rail.multi.tracks": "Tanlangan yo‘llar: {count}",
+  "rail.selectConnected": "Ulangan yo‘llarni tanlash",
+  "rail.connectedSelected": "Tanlangan ulangan yo‘llar: {count}. Ularni yon panelda birga o‘zgartiring.",
+  "rail.connectedNone": "Bu yo‘lning uchiga boshqa yo‘l ulanmagan.",
   "rail.multi.stations": "Tanlangan bekatlar: {count}",
   "rail.multi.hint": "Sozlama qiymatini hammasida bir xil bo‘lsa ko‘rsatadi. O‘zgarish hammasiga qo‘llanadi.",
   "rail.multi.shiftHint": "Birga o‘zgartirish uchun boshqa yo‘l yoki bekatlarni Shift bilan bosing.",
@@ -402,6 +405,11 @@ export const editorsUz = {
   "rail.say.clickTrackSwitch": "Strelka qoʻyish uchun yoʻlni bosing.",
   "rail.say.straightOnly": "Katalog strelkalari toʻgʻri yoʻlga qoʻyiladi. Toʻgʻri qismni bosing.",
   "rail.say.doubleOnly": "Oʻtish yoʻli ikki parallel yoʻlni bogʻlaydi. Ikki yoʻlli liniyani tanlang.",
+  "rail.swap.offer":
+    "{track} endi {mode}. Bu yoʻldagi {mode} uchun standart strelkali oʻtkazgich ({element}) boʻlmagan strelkali oʻtkazgichlar va oʻtish yoʻllari: {count}.",
+  "rail.swap.replace": "Standart bilan almashtirish",
+  "rail.swap.keep": "Oʻz holicha qoldirish",
+  "rail.swap.done": "{track}: strelkali oʻtkazgichlar va oʻtish yoʻllari {element} bilan almashtirildi.",
   "rail.say.crossoverNoRoom":
     "Bu o'tish strelkasiga {need} m to'g'ri ikki yo'lli qism kerak; bu yerdagi to'g'ri qism {have} m. Uzunroq to'g'ri qismni bosing.",
   "rail.under.track": "{station} · {a}-yo‘l",

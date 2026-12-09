@@ -24,6 +24,9 @@ export const editorsAr = {
   "rail.multi.mixed": "قيم مختلفة",
   "rail.multi.mixedShort": "مختلط",
   "rail.multi.tracks": "السكك المحددة: {count}",
+  "rail.selectConnected": "تحديد السكك المتصلة",
+  "rail.connectedSelected": "السكك المتصلة المحددة: {count}. غيّرها معًا في اللوحة الجانبية.",
+  "rail.connectedNone": "لا توجد سكة أخرى متصلة بطرف هذه السكة.",
   "rail.multi.stations": "المحطات المحددة: {count}",
   "rail.multi.hint": "يظهر الإعداد بقيمته عندما تكون متطابقة في الجميع. ويُطبَّق التغيير على الجميع.",
   "rail.multi.shiftHint": "انقر مع Shift على سكك أو محطات أخرى لتغييرها معًا.",
@@ -432,6 +435,11 @@ export const editorsAr = {
   "rail.say.clickTrackSwitch": "انقر على سكة لوضع محوّل.",
   "rail.say.straightOnly": "توضع محوّلات الكتالوج على سكة مستقيمة. انقر على جزء مستقيم.",
   "rail.say.doubleOnly": "تربط وصلات العبور بين سكتين متوازيتين. اختر سكة مزدوجة.",
+  "rail.swap.offer":
+    "أصبح {track} الآن {mode}. المحوّلات ووصلات العبور على هذه السكة التي ليست المحوّل الافتراضي لـ{mode} ({element}): {count}.",
+  "rail.swap.replace": "استبدالها بالافتراضي",
+  "rail.swap.keep": "إبقاؤها كما هي",
+  "rail.swap.done": "{track}: استُبدلت المحوّلات ووصلات العبور بـ{element}.",
   "rail.say.crossoverNoRoom":
     "يحتاج هذا التحويل المتقاطع إلى {need} م من خط مزدوج مستقيم؛ الجزء المستقيم هنا {have} م. انقر على جزء مستقيم أطول.",
   "rail.under.track": "{station} · السكة {a}",

@@ -21,6 +21,9 @@ export const editorsPl = {
   "rail.multi.mixed": "Różne wartości",
   "rail.multi.mixedShort": "różne",
   "rail.multi.tracks": "Wybrane tory: {count}",
+  "rail.selectConnected": "Zaznacz połączone tory",
+  "rail.connectedSelected": "Zaznaczone połączone tory: {count}. Zmień je razem w panelu bocznym.",
+  "rail.connectedNone": "Żaden inny tor nie łączy się końcem z tym torem.",
   "rail.multi.stations": "Wybrane stacje: {count}",
   "rail.multi.hint": "Ustawienie pokazuje wartość, gdy wszystkie mają tę samą. Zmiana dotyczy wszystkich.",
   "rail.multi.shiftHint": "Kliknij z Shiftem kolejne tory lub stacje, aby zmienić je razem.",
@@ -438,6 +441,11 @@ export const editorsPl = {
   "rail.say.clickTrackSwitch": "Kliknij tor, aby umieścić rozjazd.",
   "rail.say.straightOnly": "Rozjazdy z katalogu leżą na prostym odcinku. Kliknij prostą część.",
   "rail.say.doubleOnly": "Przejazd międzytorowy łączy dwa równoległe tory. Wybierz tor dwutorowy.",
+  "rail.swap.offer":
+    "{track} to teraz {mode}. Odgałęzienia i przejazdy międzytorowe na tym torze inne niż domyślne odgałęzienie dla {mode} ({element}): {count}.",
+  "rail.swap.replace": "Zastąp domyślnym",
+  "rail.swap.keep": "Pozostaw bez zmian",
+  "rail.swap.done": "{track}: odgałęzienia i przejazdy międzytorowe zastąpione przez {element}.",
   "rail.say.crossoverNoRoom":
     "Ten przejazd międzytorowy wymaga {need} m prostego toru dwutorowego; prosty odcinek ma tu {have} m. Kliknij dłuższy prosty odcinek.",
   "rail.under.track": "{station} · tor {a}",
