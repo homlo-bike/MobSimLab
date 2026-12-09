@@ -1011,3 +1011,87 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
     await expect(edit({ ...docs, railway: null }, { action: "add_line" })).rejects.toThrow("no railway yet");
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("files an agent imports, read as the page reads them", () => {
+  const data = async (name: string, args: unknown[]) =>
+    name === "heights" ? (args[0] as unknown[]).map(() => 700) : [];
+  type Done = { target: string; doc: Record<string, unknown>; notes: string[]; read: Record<string, number> };
+  const file = (name: string, text: string) => ({ name, bytes: new TextEncoder().encode(text) });
+  const imp = (docs: Record<string, unknown>, ask: Record<string, unknown>) =>
+    buildInThread<Done>("fileImport", [docs, [], ask], data);
+
+  it("adds railway tracks from GeoJSON lines with the settings given", async () => {
+    const docs = exampleDocs();
+    const before = (docs.railway as { tracks: unknown[] }).tracks.length;
+    const geo = JSON.stringify({
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: { name: "Spur" },
+          geometry: {
+            type: "LineString",
+            coordinates: [
+              [36.3, 33.47],
+              [36.305, 33.468],
+              [36.31, 33.465],
+            ],
+          },
+        },
+      ],
+    });
+    const r = await imp(docs, { kind: "rail_tracks", file: file("spur.geojson", geo), tracks: 1 });
+    expect(r.target).toBe("railway");
+    expect(r.read.tracks).toBe(1);
+    const tracks = r.doc.tracks as { tracks: number }[];
+    expect(tracks).toHaveLength(before + 1);
+    expect(tracks.at(-1)!.tracks).toBe(1);
+    await expect(imp(docs, { kind: "rail_tracks", file: file("x.geojson", "nope") })).rejects.toThrow();
+  });
+
+  it("reads demand zones, traffic counts and own vehicles, and refuses a GTFS feed without the importer", async () => {
+    const docs = exampleDocs();
+    const zone = (name: string, x: number) => ({
+      type: "Feature",
+      properties: { name, pop: 1200, jobs: 300 },
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [x, 33.5],
+            [x + 0.01, 33.5],
+            [x + 0.01, 33.51],
+            [x, 33.51],
+            [x, 33.5],
+          ],
+        ],
+      },
+    });
+    const z = await imp(docs, {
+      kind: "demand_zones",
+      file: file(
+        "zones.geojson",
+        JSON.stringify({ type: "FeatureCollection", features: [zone("A", 36.3), zone("B", 36.32)] }),
+      ),
+    });
+    expect(z.target).toBe("demand");
+    expect(z.doc.source).toBe("own");
+    expect(z.read.zones).toBe(2);
+    const c = await imp(
+      { ...docs, "traffic-counts": null },
+      {
+        kind: "traffic_counts",
+        file: file(
+          "counts.csv",
+          "name,kind,lon,lat,dir,from,to,cars\nMain St,street,36.3,33.5,N,07:00,08:00,420\n",
+        ),
+      },
+    );
+    expect(c.target).toBe("traffic-counts");
+    expect((c.doc.counts as unknown[]).length).toBe(1);
+    await expect(
+      imp(docs, { kind: "vehicles", files: [file("v.json", '{"name":"Nothing"}')] }),
+    ).rejects.toThrow(/rejected|not readable/);
+    await expect(imp(docs, { kind: "gtfs", file: file("f.zip", "PK") })).rejects.toThrow();
+  });
+});

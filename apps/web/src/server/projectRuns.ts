@@ -151,6 +151,7 @@ import { accessByScenario, spendingFrom } from "../features/benefits/run";
 import { loadWasmReach } from "../features/journey-planner/engine";
 import { withDemandRidership } from "../features/demand/ridership";
 import { tNow } from "../i18n/i18n";
+import { type FileImportAsk, type FileImportDone, importFile } from "./importFiles";
 import {
   type RailEditAsk,
   type RailEditDone,
@@ -283,6 +284,8 @@ export interface ProjectDocs {
   fares?: unknown;
   appraisal?: unknown;
   scenarios?: unknown;
+  "gtfs-network"?: unknown;
+  "traffic-counts"?: unknown;
 }
 
 /** What a road run asks for, as the Simulator tab's form has it. */
@@ -2231,5 +2234,24 @@ export async function railwayPublish(
     inProject(prefs, docs.fleet, plugins, () =>
       railwayPublishing((docs.railway ?? null) as Network | null, prefs, (points) => api.heights(points)),
     ),
+  );
+}
+
+/**
+ * Purpose: read a file an agent imports the way the page's panel does (`importFiles.ts`: GTFS feeds, railway
+ * tracks, demand zones, destinations, observed counts, traffic counts, a car matrix, own vehicles), with the
+ * project's plugins, rail rules and vehicles in force. Output: the project document to save and what was read.
+ * Throws when an engine the file needs was not loaded, or with a message for the agent.
+ */
+export async function fileImport(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: FileImportAsk,
+): Promise<FileImportDone> {
+  if (ask.kind === "rail_tracks" && !railReady) throw new Error("the rail engine was not loaded");
+  if (ask.kind === "gtfs" && !gtfsReady) throw new Error("the GTFS engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
   );
 }
