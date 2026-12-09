@@ -12,6 +12,7 @@ import { MslabFetchedService } from "../mslab/fetched";
 import { ToolRunner } from "../tool-runner/runner";
 import { GeodataModule } from "../geodata/geodata.module";
 import { PopulationModule } from "../population/population.module";
+import { PopulationLayersModule } from "../population/layers.module";
 import { ProjectResultsService } from "../projects/results";
 import { BenefitsModule } from "../benefits/benefits.module";
 import { EconomyModule } from "../economy/economy.module";
@@ -42,6 +43,7 @@ import { ScenariosService } from "./scenarios.service";
     TerrainModule,
     GeodataModule,
     PopulationModule,
+    PopulationLayersModule,
   ],
   controllers: [McpController, OAuthController, AgentsController],
   providers: [

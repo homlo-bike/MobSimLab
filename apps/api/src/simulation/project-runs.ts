@@ -136,6 +136,17 @@ export interface RailwayPublishDone {
   days: string[];
 }
 
+/** What a file import gives (apps/web/src/server/importFiles.ts `FileImportDone`). */
+export interface FileImportDone {
+  target: "gtfs-network" | "railway" | "demand" | "traffic-counts" | "fleet";
+  doc: unknown;
+  notes: string[];
+  read: Record<string, number>;
+}
+
+/** A file import as saved. */
+export type FileImported = Omit<FileImportDone, "doc"> & { version: number; updatedAt: string };
+
 /** A published timetable as saved. */
 export type RailwayPublished = Omit<RailwayPublishDone, "timetable"> & {
   version: number | null;
@@ -401,6 +412,9 @@ const ZONE_DOCS = [
 ] as const;
 
 /** Drawing kinds the Schematic tab's maps read. */
+/** What a file import reads: the documents it adds to, with the rules, vehicles and plugins of the project. */
+const IMPORT_DOCS = ["gtfs-network", "railway", "demand", "traffic-counts", "fleet", "preferences"] as const;
+
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
 
@@ -1108,6 +1122,52 @@ export class ProjectRunsService {
       all["rail-timetable"]?.version ?? null,
     );
     return { ...report, version: saved.version, updatedAt: saved.updatedAt, trips: doc.trips.length };
+  }
+
+  /**
+   * Purpose: import a file into the project as the page's panel does (the bundle's `fileImport`: GTFS feeds,
+   * railway tracks, demand zones, destinations, observed counts, traffic counts, a car matrix, own vehicles), and
+   * save the document it changes, from the version read here (a save by someone else meanwhile gives 409).
+   * Inputs: the caller (Owner or Editor, with the agent acting for them), the project and the import with its
+   * file bytes. Output: the saved document's kind and version, and what was read.
+   * Throws: the projects service's refusal (404, 403, 409); 400 when the file could not be read; 503 when the
+   * bundle is missing.
+   */
+  async fileImport(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { kind: string },
+  ): Promise<FileImported> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(IMPORT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: FileImportDone;
+    try {
+      done = await buildInThread<FileImportDone>("fileImport", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the file could not be imported: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const doc = DRAWING_KINDS[done.target].schema.parse(done.doc);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(
+      actor,
+      projectId,
+      done.target,
+      doc,
+      all[done.target]?.version ?? null,
+    );
+    return {
+      target: done.target,
+      notes: done.notes,
+      read: done.read,
+      version: saved.version,
+      updatedAt: saved.updatedAt,
+    };
   }
 
   /**
