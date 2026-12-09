@@ -410,7 +410,7 @@ export const editorsFr = {
     "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
   "rail.say.doubleOnly": "Une communication relie deux voies parallèles. Choisissez une voie double.",
   "rail.swap.offer":
-    "Système de {track} : {mode}. Aiguillages et communications de cette voie qui ne sont pas l'aiguillage par défaut de ce système ({element}) : {count}.",
+    "Système de {track} : {mode}. Aiguillages et communications de cette voie qui ne sont pas l'aiguillage par défaut en {mode} ({element}) : {count}.",
   "rail.swap.replace": "Remplacer par l'aiguillage par défaut",
   "rail.swap.keep": "Garder tels quels",
   "rail.swap.done": "{track} : aiguillages et communications remplacés par {element}.",
