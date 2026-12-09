@@ -308,6 +308,17 @@ export interface AppraisalTablesBuilt {
   notes: string[];
 }
 
+/** Drawing kinds the network's GIS export and the railway's alignments read. */
+const EXPORT_DOCS = ["railway", "street-lines", "rail-timetable", "depots", "preferences", "fleet"] as const;
+
+/** A file the page would download, made on the server (apps/web/src/server/projectRuns.ts `ExportedFile`). */
+export interface ExportedFile {
+  name: string;
+  type: string;
+  data: string | Uint8Array;
+  note: string | null;
+}
+
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
 export interface CalendarRunAsk {
   mode: "years" | "date" | "days";
@@ -652,6 +663,64 @@ export class ProjectRunsService {
         `the appraisal could not be worked out: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+  }
+
+  /** Purpose: an export of the bundle with the project's documents, plugins and name, made in a thread. */
+  private async exportOf(
+    actor: ProjectActor,
+    projectId: string,
+    fn: string,
+    format: string,
+    what: string,
+  ): Promise<ExportedFile | null> {
+    const project = await this.projects.get(actor, projectId);
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(EXPORT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    try {
+      const f = await buildInThread<ExportedFile | null>(
+        fn,
+        [docs, plugins, project.name, format],
+        this.data(projectId),
+      );
+      // Bytes come back from the thread as a Uint8Array of its own.
+      return f && typeof f.data !== "string" ? { ...f, data: new Uint8Array(f.data) } : f;
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `${what} could not be made: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the GIS tab's export of the project's network (street lines and stops, railway lines, stations and
+   * tracks, road depots) as the page makes it, as GeoPackage, Shapefile (zip), GeoJSON (zip) or KML.
+   * Inputs: the caller (must be able to read the project), the project and the format.
+   * Output: the file, or null when there is nothing to export.
+   * Throws: the projects service's refusal; 400 when the export failed; 503 when the bundle is missing.
+   */
+  gisExport(
+    actor: ProjectActor,
+    projectId: string,
+    format: "gpkg" | "shp" | "geojson" | "kml",
+  ): Promise<ExportedFile | null> {
+    return this.exportOf(actor, projectId, "gisExport", format, "the network's GIS export");
+  }
+
+  /**
+   * Purpose: the railway's alignments as Project preferences' Export section makes them: every track and station
+   * track as LandXML 1.2 or IFC 4.3, with its vertical profile from the ground heights.
+   * Inputs: the caller (must be able to read the project), the project and the format.
+   * Output: the file, or null without tracks or stations.
+   * Throws: the projects service's refusal; 400 when the export failed; 503 when the bundle is missing.
+   */
+  alignmentExport(
+    actor: ProjectActor,
+    projectId: string,
+    format: "landxml" | "ifc",
+  ): Promise<ExportedFile | null> {
+    return this.exportOf(actor, projectId, "alignmentExport", format, "the railway's alignments");
   }
 
   /**

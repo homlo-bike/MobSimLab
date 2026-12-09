@@ -179,6 +179,21 @@ async function connect(
     };
   };
   const projectRuns = {
+    gisExport: vi.fn(async (_a: unknown, id: string, format: string) => {
+      known(id);
+      return format === "kml"
+        ? { name: "p-network.kml", type: "application/vnd.google-earth.kml+xml", data: "<kml/>", note: null }
+        : {
+            name: "p-network.gpkg",
+            type: "application/geopackage+sqlite3",
+            data: new Uint8Array([1, 2, 3]),
+            note: null,
+          };
+    }),
+    alignmentExport: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return null;
+    }),
     appraisalTables: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -306,6 +321,8 @@ describe("project tools", () => {
         "get_network_tables",
         "get_fare_tables",
         "get_appraisal",
+        "export_network_gis",
+        "export_rail_alignments",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -479,6 +496,25 @@ describe("Tables tab tools", () => {
     expect(part.json!.value).toBe(1.2);
   });
 
+  it("export the network for GIS as an attached file", async () => {
+    const { call } = await connect(["project:read"]);
+    const r = await call("export_network_gis", { project_id: PROJECT });
+    expect(r.isError).toBe(false);
+    expect(r.json).toEqual({
+      file_name: "p-network.gpkg",
+      media_type: "application/geopackage+sqlite3",
+      bytes: 3,
+    });
+    expect(r.content[1].resource).toMatchObject({
+      uri: `mobsimlab://projects/${PROJECT}/exports/network.gpkg`,
+      blob: Buffer.from([1, 2, 3]).toString("base64"),
+    });
+    const kml = await call("export_network_gis", { project_id: PROJECT, format: "kml" });
+    expect(kml.content[1].resource).toMatchObject({ text: "<kml/>" });
+    const none = await call("export_rail_alignments", { project_id: PROJECT });
+    expect(none.json).toMatchObject({ exported: false });
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
@@ -488,6 +524,7 @@ describe("Tables tab tools", () => {
     expect(names).not.toContain("get_network_tables");
     expect(names).not.toContain("get_fare_tables");
     expect(names).not.toContain("get_appraisal");
+    expect(names).not.toContain("export_network_gis");
   });
 });
 
