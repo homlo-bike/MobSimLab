@@ -290,6 +290,8 @@ Tool set 0.51.0 adds the Create tab's plugin line tools (`kits.tools.ts`): the b
 
 Tool set 0.52.0 adds `compute_noise_map` (`noise.tools.ts`): the Noise map panel's calculation moved to `features/noise/compute.ts`, which the panel and the bundle's `noiseMap` both run, with the noise engine's WebAssembly module now in the bundle. The building tiles, heights and population grid are data calls answered by the API's own services, and the result is kept as the panel keeps it (saved result `noise`, with the panel's input fingerprint), so the page shows the agent's map as its own.
 
+Tool set 0.53.0 adds the railway tool's take-over of existing railways (product owner, 2026-12-09: "both, editor and agent tool"): `list_existing_railways` (`project:read`) through the bundle's `railwayExisting`, and `take_over_existing_railways` (`project:write`) as the `take_over` action of `railwayEdit`, both with the panel's status and kind filters and its own `takeOver`. The railways of the project's OpenStreetMap import, its ID and the project area's rings are the `railArea` data call, answered by the street network service and `projectArea`. The list also gives what a refreshed import changed under tracks taken over before (`RailDesigner::takeover_changes`), as the railway panel lists it; nothing is changed.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

@@ -482,6 +482,21 @@ export const editorsUr = {
   "rail.takeover.button": "اپنائیں ({count})",
   "rail.takeover.done":
     "پٹریوں کے طور پر اپنائی گئیں: {count} لائنیں، {km} کلومیٹر۔ اب انہیں بنائی گئی پٹریوں کی طرح بدلا جا سکتا ہے۔",
+  "rail.osmChanges.title": "لیے گئے ٹریکس کے نیچے OpenStreetMap بدل گیا ({count})",
+  "rail.osmChanges.intro":
+    "پروجیکٹ کا OpenStreetMap امپورٹ تازہ کیا گیا اور یہ اُس سے مختلف ہے جس سے یہ ٹریکس لیے گئے تھے۔ کچھ نہیں بدلا گیا۔ ہر ٹریک دیکھیں، پھر اسے جانچا ہوا نشان زد کریں۔",
+  "rail.osmChanges.track": "ٹریک {id}",
+  "rail.osmChanges.deleted": "حذف شدہ OSM راستے: {count}",
+  "rail.osmChanges.geometry": "بدلی شکل والے OSM راستے: {count}",
+  "rail.osmChanges.tags": "بدلے ٹیگز والے OSM راستے: {count}",
+  "rail.osmChanges.split": "ٹریک کے ساتھ نئے OSM راستے (ایک راستہ تقسیم ہوا): {count}",
+  "rail.osmChanges.neighbours": "ٹریک سے جڑنے والے نئے OSM راستے: {count}",
+  "rail.osmChanges.status": "OSM میں اب حیثیت: {status}",
+  "rail.osmChanges.speed": "OSM میں اب رفتار کی حد: {speed}",
+  "rail.osmChanges.gauge": "OSM میں اب گیج: {gauge}",
+  "rail.osmChanges.notTagged": "ٹیگ نہیں",
+  "rail.osmChanges.checked": "جانچ لیا",
+  "rail.osmChanges.allChecked": "سب کو جانچا ہوا نشان زد کریں",
   "rail.edit.joinModes": "مختلف موڈ کی پٹریاں ایک پٹری میں نہیں جوڑی جا سکتیں۔ پہلے دونوں کو ایک ہی موڈ دیں۔",
   "rail.tool.split": "پٹری تقسیم یا جوڑیں",
   "rail.hint.split":

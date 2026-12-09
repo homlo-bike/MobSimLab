@@ -110,6 +110,18 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         terrain: null,
       };
     }),
+    railwayExisting: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        osm_import: "imp-2",
+        lines: [{ key: 501, name: "Valley Line", kind: "rail", status: "active", length_km: 12.3 }],
+        total: 1,
+        total_km: 12.3,
+        osm_changes: [
+          { track: 4, name: "Coast Line", deleted: [77], geometry: [], tags: [], split: [], neighbours: [] },
+        ],
+      };
+    }),
     railwayChecks: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -515,8 +527,37 @@ describe("railway tools", () => {
         "accept_rail_finding",
         "withdraw_rail_finding",
         "publish_rail_timetable",
+        "take_over_existing_railways",
       ]),
     );
+    expect(names).toContain("list_existing_railways");
+    expect(names).not.toContain("take_over_existing_railways");
+  });
+
+  it("list existing railways with what OSM changed, and take them over through the railway tool", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const list = await call("list_existing_railways", {
+      project_id: PROJECT,
+      statuses: ["active"],
+      limit: 50,
+    });
+    expect(list.json).toMatchObject({
+      osm_import: "imp-2",
+      listed: 1,
+      lines: [{ key: 501 }],
+      osm_changes: [{ track: 4, deleted: [77] }],
+    });
+    expect(projectRuns.railwayExisting.mock.calls[0]![2]).toEqual({ statuses: ["active"], limit: 50 });
+    const r = await call("take_over_existing_railways", {
+      project_id: PROJECT,
+      base_version: 5,
+      lines: [501],
+      mode: "tram",
+    });
+    expect(r.isError).toBe(false);
+    const [actor, , ask] = projectRuns.railwayEdit.mock.calls.at(-1)!;
+    expect(actor).toMatchObject({ agent: { tool: "take_over_existing_railways" } });
+    expect(ask).toEqual({ action: "take_over", lines: [501], mode: "tram" });
   });
 
   it("pass each change to the railway tool with the agent recorded", async () => {

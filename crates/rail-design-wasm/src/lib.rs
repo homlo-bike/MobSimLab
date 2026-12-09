@@ -31,6 +31,26 @@ fn mode(s: &str) -> Result<RailMode, JsError> {
         .map_err(|_| JsError::new(&format!("unknown rail mode {s}")))
 }
 
+/// Purpose: the railways of OSM XML, each way with its node ids.
+fn rails_from_xml(xml: &str) -> Result<Vec<ExistingRail>, JsValue> {
+    let data = street_routing::osm::parse_osm_xml(xml).map_err(|e| js_error(&e))?;
+    let nodes: HashMap<i64, [f64; 2]> = data.nodes.iter().map(|n| (n.id, [n.lon, n.lat])).collect();
+    Ok(data
+        .ways
+        .iter()
+        .filter_map(|w| {
+            let (ids, coords): (Vec<i64>, Vec<[f64; 2]>) = w
+                .nodes
+                .iter()
+                .filter_map(|n| nodes.get(n).map(|c| (*n, *c)))
+                .unzip();
+            let mut r = rail_from_osm(w.id, &w.tags, coords)?;
+            r.nodes = ids;
+            Some(r)
+        })
+        .collect())
+}
+
 fn js(e: impl std::fmt::Display) -> JsError {
     JsError::new(&e.to_string())
 }
@@ -242,25 +262,13 @@ impl RailDesigner {
     /// with the longer of its two shapes. Output: number of existing railways.
     /// Side effects: the next build draws them and joins new track ends to them.
     pub fn add_rail_tile(&mut self, xml: &str) -> Result<u32, JsValue> {
-        let data = street_routing::osm::parse_osm_xml(xml).map_err(|e| js_error(&e))?;
-        let nodes: HashMap<i64, [f64; 2]> =
-            data.nodes.iter().map(|n| (n.id, [n.lon, n.lat])).collect();
-        for w in &data.ways {
-            let (ids, coords): (Vec<i64>, Vec<[f64; 2]>) = w
-                .nodes
-                .iter()
-                .filter_map(|n| nodes.get(n).map(|c| (*n, *c)))
-                .unzip();
-            let Some(mut r) = rail_from_osm(w.id, &w.tags, coords) else {
-                continue;
-            };
-            r.nodes = ids;
+        for r in rails_from_xml(xml)? {
             if self
                 .rails
-                .get(&w.id)
+                .get(&r.way)
                 .is_none_or(|old| old.coords.len() < r.coords.len())
             {
-                self.rails.insert(w.id, r);
+                self.rails.insert(r.way, r);
             }
         }
         self.rail_list = self.rails.values().cloned().collect();
@@ -301,6 +309,20 @@ impl RailDesigner {
             })
             .collect();
         Ok(serde_json::Value::from(out).to_string())
+    }
+
+    /// Purpose: what changed in OpenStreetMap under the tracks taken over from it (see
+    /// `rail_design::osm_changes`). Inputs: OSM XML of the railways of the project's current
+    /// import, the taken-over tracks as JSON `[{track, ways, nodes, status, maxspeed_kmh,
+    /// gauge_mm, marks, neighbours}]`, and every OSM way the drawing has taken over as JSON
+    /// `[way, …]`. Output: JSON array of changes, one per track with any.
+    pub fn takeover_changes(xml: &str, tracks: &str, taken: &str) -> Result<String, JsValue> {
+        let rails = rails_from_xml(xml)?;
+        let tracks: Vec<rail_design::osm_changes::Taken> =
+            serde_json::from_str(tracks).map_err(js)?;
+        let taken: std::collections::BTreeSet<i64> = serde_json::from_str(taken).map_err(js)?;
+        let out = rail_design::osm_changes::changes(&rails, &tracks, &taken);
+        serde_json::to_string(&out).map_err(|e| js(e).into())
     }
 
     /// Purpose: forget all existing railways. Side effects: the next build has none.

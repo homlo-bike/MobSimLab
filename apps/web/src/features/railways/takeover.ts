@@ -4,10 +4,13 @@
  * is no longer drawn or joined under it, and a record of what OSM said and what the mode fills in.
  */
 import { nextId } from "./doc";
-import type { Network, Power, RailMode, TakeoverLine, Track } from "./types";
+import type { Network, OsmChange, Power, RailMode, TakenTrack, TakeoverLine, Track } from "./types";
 
 /** OSM statuses, in the order the filter shows them. */
 export const TAKEOVER_STATUSES = ["active", "construction", "disused", "abandoned", "preserved"] as const;
+
+/** OSM railway kinds the filter offers, in its order. */
+export const TAKEOVER_KINDS = ["rail", "narrow_gauge", "light_rail", "tram", "subway"] as const;
 
 /** Purpose: a line's identity across runs of the engine: its first OSM way. */
 export const lineKey = (l: TakeoverLine): number => l.ways[0] ?? 0;
@@ -28,15 +31,17 @@ export function takenWays(doc: Network): Set<number> {
 /**
  * Purpose: add existing lines to a drawing as tracks.
  * Inputs: the drawing, the lines, the mode for all of them (null: each line's mode proposed from OSM) and the day
- * (YYYY-MM-DD). Output: the new drawing and the new tracks' ids. Each line becomes one track between free ends
- * with its fitted corners and radii, single or double, its power from OSM, sidings and yards as storage tracks;
- * it keeps its OSM ways, nodes, status, what was guessed and how far the fit lies from OSM.
+ * (YYYY-MM-DD), and the project's OSM import they come from (null: not known). Output: the new drawing and the new
+ * tracks' ids. Each line becomes one track between free ends with its fitted corners and radii, single or double,
+ * its power from OSM, sidings and yards as storage tracks; it keeps its OSM ways, nodes, status, what was guessed,
+ * how far the fit lies from OSM, and the marks of its ways and their neighbours for a later OSM import.
  */
 export function takeOver(
   doc: Network,
   lines: readonly TakeoverLine[],
   mode: RailMode | null,
   today: string,
+  osmImport: string | null = null,
 ): { doc: Network; ids: number[] } {
   let id = nextId(doc);
   const tracks: Track[] = lines.map((l) => {
@@ -70,6 +75,9 @@ export function takeOver(
         max_offset_m: Math.round(l.max_offset_m * 10) / 10,
         maxspeed_kmh: l.maxspeed_kmh,
         gauge_mm: l.gauge_mm,
+        ...(l.marks?.length === l.ways.length ? { marks: l.marks } : {}),
+        ...(l.neighbours ? { neighbours: l.neighbours } : {}),
+        ...(osmImport ? { osm_import: osmImport } : {}),
       },
     };
   });
@@ -103,4 +111,91 @@ export function summary(lines: readonly TakeoverLine[]): TakeoverSummary {
     power: share("power"),
     maxOffset: lines.reduce((m, l) => Math.max(m, l.max_offset_m), 0),
   };
+}
+
+/** Purpose: the drawing's taken-over tracks, as the change list compares them with a new OSM import. */
+export function takenTracks(doc: Network): TakenTrack[] {
+  return doc.tracks.flatMap((t) =>
+    t.osm_source && t.osm_ways?.length
+      ? [
+          {
+            track: t.id,
+            ways: t.osm_ways,
+            nodes: t.osm_source.nodes,
+            status: t.osm_source.status,
+            maxspeed_kmh: t.osm_source.maxspeed_kmh ?? null,
+            gauge_mm: t.osm_source.gauge_mm ?? null,
+            ...(t.osm_source.marks ? { marks: t.osm_source.marks } : {}),
+            ...(t.osm_source.neighbours ? { neighbours: t.osm_source.neighbours } : {}),
+          },
+        ]
+      : [],
+  );
+}
+
+/**
+ * Purpose: whether the project's OSM import was refreshed since a track was taken over or last checked, so the
+ * change list should compare them. False while the import is not known.
+ */
+export function importRefreshed(doc: Network, osmImport: string | null): boolean {
+  return (
+    osmImport !== null &&
+    doc.tracks.some(
+      (t) => t.osm_source && t.osm_ways?.length && (t.osm_source.osm_import ?? null) !== osmImport,
+    )
+  );
+}
+
+/**
+ * Purpose: the planner has checked the changes OSM made under some taken-over tracks: from now on they are
+ * compared with the import as it is now (the marks, neighbours, status, speed and gauge OSM gives now). Nothing
+ * else of the tracks changes. Inputs: the drawing, the changes checked, the current import, and whether every
+ * taken-over track counts as checked (also those without a change). Output: the new drawing.
+ */
+export function markChecked(
+  doc: Network,
+  changes: readonly OsmChange[],
+  osmImport: string,
+  every = false,
+): Network {
+  const by = new Map(changes.map((c) => [c.track, c]));
+  return {
+    ...doc,
+    tracks: doc.tracks.map((t) => {
+      const c = by.get(t.id);
+      if (!t.osm_source) return t;
+      if (!c) return every ? { ...t, osm_source: { ...t.osm_source, osm_import: osmImport } } : t;
+      return {
+        ...t,
+        osm_source: {
+          ...t.osm_source,
+          ...(c.now.status !== undefined ? { status: c.now.status } : {}),
+          ...(c.now.maxspeed_kmh !== undefined ? { maxspeed_kmh: c.now.maxspeed_kmh } : {}),
+          ...(c.now.gauge_mm !== undefined ? { gauge_mm: c.now.gauge_mm } : {}),
+          marks: c.seen.marks,
+          neighbours: c.seen.neighbours,
+          osm_import: osmImport,
+        },
+      };
+    }),
+  };
+}
+
+/** The OSM XML of the project's railways, read once per project, import and page; only the latest is kept. */
+let railArea: { key: string; xml: Promise<string | null> } | null = null;
+
+/**
+ * Purpose: every railway of the project's OSM import as OSM XML (null without an import), read once per key
+ * (the project and its import) and kept for the page, since reading a national network takes a moment.
+ */
+export function railAreaXml(key: string, fetchArea: () => Promise<string | null>): Promise<string | null> {
+  if (railArea?.key !== key) {
+    const xml = fetchArea();
+    const kept = { key, xml };
+    xml.catch(() => {
+      if (railArea === kept) railArea = null;
+    });
+    railArea = kept;
+  }
+  return railArea.xml;
 }

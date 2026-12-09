@@ -471,6 +471,21 @@ export const editorsTr = {
   "rail.takeover.button": "Devral ({count})",
   "rail.takeover.done":
     "Hat olarak devralındı: {count} hat, {km} km. Artık çizilmiş hatlar gibi düzenlenebilir.",
+  "rail.osmChanges.title": "Devralınan hatların altında OpenStreetMap değişti ({count})",
+  "rail.osmChanges.intro":
+    "Projenin OpenStreetMap içe aktarımı yenilendi ve bu hatların devralındığı veriden farklı. Hiçbir şey değiştirilmedi. Her hattı kontrol edin, sonra kontrol edildi olarak işaretleyin.",
+  "rail.osmChanges.track": "Hat {id}",
+  "rail.osmChanges.deleted": "Silinen OSM yolları: {count}",
+  "rail.osmChanges.geometry": "Şekli değişen OSM yolları: {count}",
+  "rail.osmChanges.tags": "Etiketleri değişen OSM yolları: {count}",
+  "rail.osmChanges.split": "Hat boyunca yeni OSM yolları (bir yol bölündü): {count}",
+  "rail.osmChanges.neighbours": "Hatta bağlanan yeni OSM yolları: {count}",
+  "rail.osmChanges.status": "OSM'deki durum şimdi: {status}",
+  "rail.osmChanges.speed": "OSM'deki hız sınırı şimdi: {speed}",
+  "rail.osmChanges.gauge": "OSM'deki ray açıklığı şimdi: {gauge}",
+  "rail.osmChanges.notTagged": "etiketlenmemiş",
+  "rail.osmChanges.checked": "Kontrol edildi",
+  "rail.osmChanges.allChecked": "Tümünü kontrol edildi olarak işaretle",
   "rail.edit.joinModes": "Farklı türdeki hatlar tek hatta birleştirilemez. Önce ikisine aynı türü verin.",
   "rail.tool.split": "Hattı böl veya birleştir",
   "rail.hint.split":
