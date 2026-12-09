@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
+import { ForbiddenException } from "@nestjs/common";
 import { sql } from "kysely";
 import type { Database } from "../db/database";
 
@@ -8,9 +9,12 @@ import type { Database } from "../db/database";
  * Requests of people in the web app run without one, so nothing changes for them.
  */
 
-/** What an agent connection may do in a project. The person's own role on the project still applies. */
-export type ProjectAccess = "write" | "read" | "none";
-export const PROJECT_ACCESS: readonly ProjectAccess[] = ["write", "read", "none"];
+/**
+ * What an agent connection may do in a project: change it, propose changes to its saved parts for the person to
+ * accept, only read it, or not see it. The person's own role on the project still applies.
+ */
+export type ProjectAccess = "write" | "propose" | "read" | "none";
+export const PROJECT_ACCESS: readonly ProjectAccess[] = ["write", "propose", "read", "none"];
 
 export interface AgentCall {
   connectionId: string;
@@ -65,8 +69,18 @@ export const ACCOUNT_SESSION =
 /** Why an agent connection is refused a project, said so the agent can tell its person what to change. */
 export const NO_ACCESS =
   "this agent connection may not use this project; the person who connected it can allow it under Connected agents";
+export const NOT_PROPOSABLE =
+  "this agent connection proposes its changes to this project for review, and only changes to the project's saved parts (lines, railway, depots, preferences and the like) can be proposed; the person who connected it can allow direct changes under Connected agents";
 export const READ_ONLY =
   "this agent connection may only read this project; the person who connected it can allow changes under Connected agents";
+
+/**
+ * Purpose: refuse a change that cannot go into a proposal (map data, population layers, the project's details,
+ * area or saved results) when the current agent connection proposes its changes to this project.
+ */
+export function refuseWhenProposing(projectId: string): void {
+  if (agentAccess(projectId) === "propose") throw new ForbiddenException(NOT_PROPOSABLE);
+}
 
 /**
  * Purpose: let the current agent connection use a project it has just made (create, copy, open a .mslab file)

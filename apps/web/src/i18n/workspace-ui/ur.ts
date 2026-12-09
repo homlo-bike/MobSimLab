@@ -10,6 +10,9 @@ export const workspaceUiUr = {
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checks.customGroup": "اپنے اصول",
+  "checks.customMin": "{rule}: {what} {value} ہے، کم از کم {limit} سے کم۔",
+  "checks.customMax": "{rule}: {what} {value} ہے، زیادہ سے زیادہ {limit} سے زیادہ۔",
   "checkRule.brt_corridor": "BRT راہداری کی ترتیب",
   "checks.brtSide":
     "{line}: بس وے کرب کے ساتھ چلتا ہے، جہاں مڑنے اور کھڑی ہونے والی گاڑیاں اور ڈیلیوری رکاوٹ بنتی ہیں۔ BRT Standard سڑک کے درمیان بس وے کو سب سے زیادہ نمبر دیتا ہے۔",

@@ -10,6 +10,9 @@ export const workspaceUiHi = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checks.customGroup": "अपने नियम",
+  "checks.customMin": "{rule}: {what} {value} है, न्यूनतम {limit} से कम।",
+  "checks.customMax": "{rule}: {what} {value} है, अधिकतम {limit} से अधिक।",
   "checkRule.brt_corridor": "BRT गलियारे का लेआउट",
   "checks.brtSide":
     "{line}: बस मार्ग कर्ब के साथ चलता है, जहाँ मुड़ने और खड़े होने वाले वाहन और डिलीवरी बाधा डालते हैं। BRT Standard सड़क के बीच के बस मार्ग को सबसे अधिक अंक देता है।",

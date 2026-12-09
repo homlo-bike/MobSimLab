@@ -23,6 +23,7 @@ import {
   rulesForModes,
   withCheckSetting,
 } from "./checkRules";
+import { CUSTOM_MEASURES, type CustomRule, customRulesFrom, withCustomRules } from "./customRules";
 
 const num = (v: number) => String(Number(v.toPrecision(6)));
 
@@ -87,6 +88,12 @@ export function DesignRulesSection({
               </CheckRuleField>
             ))}
           </div>
+          <CustomRulesEditor
+            modes={projectModes.map(libraryMode)}
+            preferences={preferences}
+            editable={editable}
+            onPreferences={onPreferences}
+          />
         </>
       )}
       {own.length === 0 ? (
@@ -397,6 +404,148 @@ function RuleField({
         )}
         {reason}
       </div>
+    </div>
+  );
+}
+
+const SEVERITY_LABEL: Record<CustomRule["severity"], MessageKey> = {
+  error: "severity.error",
+  warning: "severity.warning",
+  info: "prefs.checkRecommendation",
+};
+
+/**
+ * Purpose: the design rules the project makes itself: for each, a name, what it measures, the mode, a minimum or
+ * maximum and how Checks shows a break of it; with a button to add one and one to delete each.
+ */
+function CustomRulesEditor({
+  modes,
+  preferences,
+  editable,
+  onPreferences,
+}: {
+  modes: readonly string[];
+  preferences: PreferencesDoc | null;
+  editable: boolean;
+  onPreferences: (doc: PreferencesDoc) => void;
+}) {
+  const { t } = useI18n();
+  const rules = customRulesFrom(preferences);
+  const own = [...new Set(modes)].filter((m) => MODE_LABEL[m]);
+  const isRail = (m: string) => RAIL_MODES.some((r) => r.id === m);
+  const measures = CUSTOM_MEASURES.filter((m) => own.some((x) => (isRail(x) ? m.rail : m.street)));
+  const save = (next: CustomRule[]) => onPreferences(withCustomRules(preferences, next));
+  const change = (id: string, patch: Partial<CustomRule>) =>
+    save(rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  const add = () => {
+    const m = measures[0];
+    if (!m) return;
+    let n = rules.length + 1;
+    while (rules.some((r) => r.id === `rule-${n}`)) n++;
+    save([
+      ...rules,
+      { id: `rule-${n}`, name: "", measure: m.id, mode: "*", bound: "min", limit: 0, severity: "warning" },
+    ]);
+  };
+  return (
+    <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
+      <h4 className="m-0 font-semibold">{t("prefs.customTitle")}</h4>
+      <p className="m-0 text-sm text-slate-600">{t("prefs.customIntro")}</p>
+      {rules.map((r) => {
+        const m = CUSTOM_MEASURES.find((x) => x.id === r.measure)!;
+        const modesOf = own.filter((x) => (isRail(x) ? m.rail : m.street));
+        return (
+          <fieldset
+            key={r.id}
+            disabled={!editable}
+            className="flex flex-wrap items-center gap-2 rounded border border-slate-200 p-2 text-sm"
+          >
+            <input
+              aria-label={t("prefs.customName")}
+              placeholder={t("prefs.customName")}
+              defaultValue={r.name}
+              key={`${r.id}:${r.name}`}
+              onBlur={(e) => e.target.value !== r.name && change(r.id, { name: e.target.value })}
+              className="min-w-40 flex-1 rounded border border-slate-300 px-2 py-1"
+            />
+            <select
+              aria-label={t("prefs.customMeasure")}
+              value={r.measure}
+              onChange={(e) => change(r.id, { measure: e.target.value as CustomRule["measure"], mode: "*" })}
+              className="rounded border border-slate-300 p-1"
+            >
+              {measures.map((x) => (
+                <option key={x.id} value={x.id}>
+                  {t(`prefs.customMeasure.${x.id}` as MessageKey)}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label={t("prefs.customMode")}
+              value={r.mode}
+              onChange={(e) => change(r.id, { mode: e.target.value })}
+              className="rounded border border-slate-300 p-1"
+            >
+              <option value="*">{t("prefs.customAllModes")}</option>
+              {modesOf.map((x) => (
+                <option key={x} value={x}>
+                  {t(MODE_LABEL[x]!)}
+                </option>
+              ))}
+            </select>
+            <select
+              aria-label={t("prefs.customBound")}
+              value={r.bound}
+              onChange={(e) => change(r.id, { bound: e.target.value as CustomRule["bound"] })}
+              className="rounded border border-slate-300 p-1"
+            >
+              <option value="min">{t("prefs.customAtLeast")}</option>
+              <option value="max">{t("prefs.customAtMost")}</option>
+            </select>
+            <label className="flex items-center gap-1">
+              <input
+                type="number"
+                aria-label={t("prefs.customLimit")}
+                defaultValue={r.limit}
+                key={`${r.id}:${r.limit}`}
+                min={0}
+                step="any"
+                onBlur={(e) => {
+                  const v = Number(e.target.value);
+                  if (e.target.value !== "" && Number.isFinite(v) && v !== r.limit)
+                    change(r.id, { limit: v });
+                }}
+                className="w-24 rounded border border-slate-300 px-1 py-1"
+              />
+              {m.unit}
+            </label>
+            <select
+              aria-label={t("prefs.customSeverity")}
+              value={r.severity}
+              onChange={(e) => change(r.id, { severity: e.target.value as CustomRule["severity"] })}
+              className="rounded border border-slate-300 p-1"
+            >
+              {(["error", "warning", "info"] as const).map((v) => (
+                <option key={v} value={v}>
+                  {t(SEVERITY_LABEL[v])}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="min-h-10 text-blue-700 underline"
+              onClick={() => save(rules.filter((x) => x.id !== r.id))}
+            >
+              {t("prefs.customDelete")}
+            </button>
+          </fieldset>
+        );
+      })}
+      {editable && measures.length > 0 && (
+        <button type="button" className="min-h-10 self-start text-blue-700 underline" onClick={add}>
+          {t("prefs.customAdd")}
+        </button>
+      )}
     </div>
   );
 }

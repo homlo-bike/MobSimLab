@@ -163,6 +163,7 @@ describe("AI agents panel (#341)", () => {
         if (url.endsWith("/info"))
           return json({ mcpUrl: "https://x/mcp", scopes: [{ id: "scenario:read", label: "Read" }] });
         if (url.endsWith("/connections")) return json({ connections });
+        if (url.endsWith("/proposals")) return json({ proposals: [] });
         return json({ scenarios: [] });
       }),
     );
@@ -340,5 +341,99 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
     expect(screen.queryByRole("combobox", { name: "Other projects" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
+  });
+});
+
+describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)", () => {
+  it("lists a connection's sessions and undoes one, asking first when someone saved after the agent", async () => {
+    const posts: { url: string; body: unknown }[] = [];
+    let undone = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "POST") {
+          const body = JSON.parse(String(init.body ?? "{}"));
+          posts.push({ url, body });
+          if (!body.force)
+            return json({ undone: [], conflicts: [{ kind: "railway", version: 4, savedBy: "Ann" }] });
+          undone = true;
+          return json({ undone: ["railway"], conflicts: [] });
+        }
+        return json({
+          sessions: [
+            {
+              sessionId: "s1",
+              projectId: "p1",
+              projectName: "Damascus",
+              from: "2026-12-09T10:00:00Z",
+              to: "2026-12-09T10:20:00Z",
+              tools: ["edit_project_data"],
+              parts: [{ kind: "railway", saves: 2 }],
+              undone,
+            },
+          ],
+        });
+      }),
+    );
+    const { AgentChanges } = await import("../src/agents/AgentChanges");
+    render(<AgentChanges connectionId="c1" csrfToken="csrf" />);
+    await screen.findByText("Changed: railway (2)");
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    const ask = await screen.findByRole("alertdialog", { name: "Undo anyway" });
+    expect(ask.textContent).toContain("Someone saved railway after the agent.");
+    fireEvent.click(screen.getByRole("button", { name: "Undo anyway" }));
+    await screen.findByText("Undone: railway.");
+    await screen.findByText("Undone");
+    expect(posts.map((p) => p.url)).toEqual(["/api/agents/changes/s1/undo", "/api/agents/changes/s1/undo"]);
+    expect(posts[1]!.body).toEqual({ force: true });
+  });
+
+  it("shows what a proposal changes and accepts or rejects it", async () => {
+    const posts: string[] = [];
+    let open = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "POST") {
+          posts.push(url);
+          open = false;
+          return json(url.endsWith("/accept") ? { saved: ["railway"], conflicts: [] } : {});
+        }
+        return json({
+          proposals: open
+            ? [
+                {
+                  id: "x1",
+                  clientName: "Planner bot",
+                  projectName: "Damascus",
+                  updatedAt: "2026-12-09T10:00:00Z",
+                  parts: [
+                    {
+                      kind: "railway",
+                      tools: ["edit_project_data"],
+                      conflict: false,
+                      changes: [
+                        { path: "lines › id L1 (Red) › headway", op: "changed", before: "10", after: "6" },
+                      ],
+                      totalChanges: 3,
+                    },
+                  ],
+                },
+              ]
+            : [],
+        });
+      }),
+    );
+    const { Proposals } = await import("../src/agents/Proposals");
+    render(<Proposals csrfToken="csrf" />);
+    await screen.findByText("Planner bot proposes changes to Damascus");
+    expect(screen.getByText("lines › id L1 (Red) › headway: 10 → 6")).toBeTruthy();
+    expect(screen.getByText("More changes not shown: 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Accept" }));
+    await screen.findByText("Saved: railway.");
+    expect(posts).toEqual(["/api/agents/proposals/x1/accept"]);
+    expect(screen.queryByText("Planner bot proposes changes to Damascus")).toBeNull();
   });
 });
