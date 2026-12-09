@@ -468,6 +468,41 @@ export const editorsZu = {
   "rail.tool.changeover": "Ukushintsha kohlelo",
   "rail.tool.pan": "Hambisa imephu",
   "rail.tool.line": "Dala umugqa wesevisi",
+  "rail.edit.joinModes":
+    "Ojantshi bezinhlobo ezihlukene abakwazi ukuxhunywa babe ujantshi owodwa. Qala unikeze bobabili uhlobo olufanayo.",
+  "rail.tool.split": "Hlukanisa noma uxhume ujantshi",
+  "rail.hint.split":
+    "Chofoza ujantshi ukuze uwuhlukanise lapho, noma uchofoze lapho ojantshi ababili behlangana khona isiphetho nesiphetho ukuze ubaxhume.",
+  "rail.edit.splitDone":
+    "Ujantshi {a} uhlukaniswe kabili: ingxenye engemva kokuhlukanisa ingujantshi {b}. Izitimela zisadlula.",
+  "rail.edit.joinDone": "Ojantshi {a} no-{b} baxhunywe baba ujantshi {a}.",
+  "rail.edit.singlesDone":
+    "Ujantshi {a} manje ungojantshi ababili abangabodwa, {a} no-{b}, abangahlukaniswa.",
+  "rail.edit.makeSingles": "Yenza ojantshi ababili abangabodwa",
+  "rail.edit.makeSinglesHelp":
+    "Shintsha lo jantshi ophindwe kabili ube ngojantshi ababili abangabodwa eceleni kwelinye, owodwa emzileni ngamunye.",
+  "rail.edit.clickTrack":
+    "Chofoza ujantshi ukuze uwuhlukanise, noma lapho ojantshi ababili behlangana khona ukuze ubaxhume.",
+  "rail.edit.unknownTrack": "Lo jantshi awukahlolwa. Zama futhi ngemva kwesikhashana.",
+  "rail.edit.splitOnCurve":
+    "Ujantshi ungahlukaniswa kuphela engxenyeni eqondile, okungenani u-5 m ukusuka ejikeni.",
+  "rail.edit.splitNearEnd":
+    "Kuseduze kakhulu nesiphetho sikajantshi: hlukanisa okungenani u-5 m ukusuka eziphethweni nasekuxhumaneni kwesiteshi.",
+  "rail.edit.splitOnRamp": "Ujantshi awukwazi ukuhlukaniswa emthambekeni phakathi kwamazinga.",
+  "rail.edit.splitInSwitch":
+    "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka kuswishi noma ekuweleni.",
+  "rail.edit.splitInSingle":
+    "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka engxenyeni kajantshi oyedwa.",
+  "rail.edit.joinNoEnds": "Laba jantshi abahlangani isiphetho nesiphetho.",
+  "rail.edit.joinTrackCount":
+    "Ujantshi oyedwa awukwazi ukuxhunywa nojantshi ophindwe kabili. Qala unikeze bobabili inani elifanayo likajantshi.",
+  "rail.edit.notDouble": "Ujantshi ophindwe kabili kuphela ongenziwa ojantshi ababili abangabodwa.",
+  "rail.edit.singlesSwitches": "Qala ususe ukuwela nezimpambano ezimbili kulo jantshi.",
+  "rail.edit.singlesStretches": "Qala ususe izingxenye zikajantshi oyedwa zalo jantshi.",
+  "rail.edit.singlesSwitchEnd":
+    "Ujantshi oqala noma ophela kuswishi awukwazi ukwenziwa ojantshi ababili abangabodwa.",
+  "rail.edit.singlesStationEnd":
+    "Isiphetho sesiteshi asinawo ujantshi wesiteshi womzila ngamunye. Qala wengeze ojantshi besiteshi lapho.",
   "rail.osmUnauthorised": "Ngena ukuze ulayishe ojantshi abakhona.",
   "rail.osmInvalidTile": "Ithayili elingalungile",
   "rail.osmUnavailable": "Ojantshi be-OpenStreetMap abatholakali okwamanje.",

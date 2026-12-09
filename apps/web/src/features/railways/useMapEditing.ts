@@ -43,6 +43,7 @@ import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } fro
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
+import { editViewOf, joinTracks, meetingAt, splitTrack, type TrackEditResult } from "./trackEdit";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -78,6 +79,8 @@ export function useMapEditing({
   pxToM,
   showIssues,
   branchOf,
+  editTracks,
+  local,
 }: {
   map: MapLibreMap | null;
   engine: MutableRefObject<RailEditorEngine | null>;
@@ -113,6 +116,10 @@ export function useMapEditing({
   showIssues: (ns: number[], at: { x: number; y: number }) => void;
   /** The turnout the Turnout tool placed last, whose branch is being drawn (see `branching`). */
   branchOf: MutableRefObject<Branch | null>;
+  /** Applies a split, a join or two single tracks, or says why it could not be made. */
+  editTracks: (r: TrackEditResult, done: (ids: number[]) => string) => void;
+  /** Degrees to the drawing's local metres. */
+  local: (ll: LonLat) => [number, number];
 }) {
   // Shift-click adds tracks and stations to the selection, so box zoom must not take Shift.
   useShiftClickSelect(map);
@@ -389,6 +396,27 @@ export function useMapEditing({
             setSel({ id });
           },
           () => undefined,
+        );
+      } else if (s.tool === "split") {
+        const view = s.view;
+        if (!view) return;
+        // Where two tracks meet end to end, a click joins them; elsewhere on a track it splits it there.
+        const meet = meetingAt(s.doc, at, Math.max(pxToM(10), 1));
+        if (meet)
+          return editTracks(joinTracks(s.doc, editViewOf(view), meet[0], meet[1], local), () =>
+            tNow("rail.edit.joinDone", { a: meet[0], b: meet[1] }),
+          );
+        void e.nearestTrack(ll, pxToM(10)).then(
+          (hit) => {
+            const now = latest.current;
+            if (engine.current !== e || !now.doc || !now.view) return;
+            if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
+              return say(tNow("rail.edit.clickTrack"));
+            editTracks(splitTrack(now.doc, editViewOf(now.view), hit.track, hit.s, local), ([a, b]) =>
+              tNow("rail.edit.splitDone", { a: a!, b: b! }),
+            );
+          },
+          (err: unknown) => say(engineErrorText(err), "error"),
         );
       } else if (s.tool === "select") {
         // An error or warning marker says what it is about; the element it names is selected too.
@@ -673,6 +701,8 @@ export function useMapEditing({
     startDraft,
     say,
     showIssues,
+    editTracks,
+    local,
     // Refs and state setters: always the same.
     dragging,
     engine,

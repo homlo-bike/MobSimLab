@@ -573,10 +573,10 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 }
             }
         }
-        // Buffer stops at free ends.
+        // Buffer stops at free ends, not where a track carries on.
         for (anchor, at_start) in [(Some(&t.start), true), (t.end.as_ref(), false)] {
             let free = anchor.is_none_or_free();
-            if !free {
+            if !free || dz.ends_met.contains(&(g.id, if at_start { 0 } else { 1 })) {
                 continue;
             }
             for line in &g.lines {
@@ -1041,13 +1041,30 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         .iter()
         .map(|g| {
             let sp = dz.speeds.get(&g.id);
+            let mut pi_s: Vec<Option<f64>> = vec![
+                None;
+                dz.network
+                    .tracks
+                    .iter()
+                    .find(|t| t.id == g.id)
+                    .map_or(0, |t| t.points.len())
+            ];
+            for (k, pi) in g.pi_of.iter().enumerate() {
+                if let (Some(i), Some(s)) = (pi, g.vert_s.get(k)) {
+                    if let Some(x) = pi_s.get_mut(*i) {
+                        *x = Some(*s);
+                    }
+                }
+            }
             json!({
                 "id": g.id, "length_m": g.length, "tracks": g.ntracks, "mode": dz.track_mode(g.id),
                 "curves": g.curves.iter().map(|c| json!({
                     "pi": c.pi, "kind": format!("{:?}", c.kind).to_lowercase(), "radius_m": c.radius, "nominal_radius_m": c.nominal_radius,
                     "deflection_deg": c.deflection.to_degrees(), "transition_m": c.transition, "speed_kmh": c.speed_kmh,
-                    "cant_mm": c.cant_mm, "cant_deficiency_mm": c.cant_deficiency_mm,
+                    "cant_mm": c.cant_mm, "cant_deficiency_mm": c.cant_deficiency_mm, "s0_m": c.s0, "s1_m": c.s1,
                 })).collect::<Vec<_>>(),
+                // Chainage of each of the planner's points (its curve's middle), by point index.
+                "pi_s": pi_s,
                 "ramps": g.ramps.iter().map(|r| json!({"from": r.from, "to": r.to, "dh_m": r.dh, "length_m": r.length, "gradient_permille": r.gradient_permille})).collect::<Vec<_>>(),
                 "level_profile": level_profile(g, dz.params_for(dz.track_mode(g.id))),
                 "levels": g.zones.iter().map(|z| json!({"from_m": z.s0, "to_m": z.s1, "level": level_name(z.level)})).collect::<Vec<_>>(),

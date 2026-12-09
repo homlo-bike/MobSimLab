@@ -468,6 +468,38 @@ export const editorsIt = {
   "rail.tool.changeover": "Cambio di sistema",
   "rail.tool.pan": "Sposta la mappa",
   "rail.tool.line": "Crea servizio",
+  "rail.edit.joinModes":
+    "Binari di modi diversi non possono essere uniti in un unico binario. Assegna prima a entrambi lo stesso modo.",
+  "rail.tool.split": "Dividi o unisci binario",
+  "rail.hint.split":
+    "Fai clic su un binario per dividerlo in quel punto, o dove due binari si incontrano estremità contro estremità per unirli.",
+  "rail.edit.splitDone":
+    "Binario {a} diviso in due: la parte dopo la divisione è il binario {b}. I treni continuano a passare.",
+  "rail.edit.joinDone": "Binari {a} e {b} uniti nel binario {a}.",
+  "rail.edit.singlesDone":
+    "Il binario {a} ora è composto da due binari semplici, {a} e {b}, che possono essere allontanati.",
+  "rail.edit.makeSingles": "Crea due binari semplici",
+  "rail.edit.makeSinglesHelp":
+    "Trasforma questo doppio binario in due binari semplici affiancati, uno per ciascuna linea.",
+  "rail.edit.clickTrack": "Fai clic su un binario per dividerlo, o dove due binari si incontrano per unirli.",
+  "rail.edit.unknownTrack": "Questo binario non è ancora stato verificato. Riprova tra un momento.",
+  "rail.edit.splitOnCurve": "Un binario può essere diviso solo in rettilineo, ad almeno 5 m da una curva.",
+  "rail.edit.splitNearEnd":
+    "Troppo vicino all'estremità: dividi ad almeno 5 m dalle estremità e dagli innesti di stazione.",
+  "rail.edit.splitOnRamp": "Un binario non può essere diviso su una rampa tra livelli.",
+  "rail.edit.splitInSwitch":
+    "Un binario non può essere diviso entro 5 m da uno scambio o da una comunicazione.",
+  "rail.edit.splitInSingle": "Un binario non può essere diviso entro 5 m da un tratto a binario semplice.",
+  "rail.edit.joinNoEnds": "Questi binari non si incontrano estremità contro estremità.",
+  "rail.edit.joinTrackCount":
+    "Un binario semplice non può essere unito a un doppio binario. Assegna prima a entrambi lo stesso numero di binari.",
+  "rail.edit.notDouble": "Solo un doppio binario può essere trasformato in due binari semplici.",
+  "rail.edit.singlesSwitches": "Rimuovi prima le comunicazioni e i doppi bivi su questo binario.",
+  "rail.edit.singlesStretches": "Rimuovi prima i tratti a binario semplice di questo binario.",
+  "rail.edit.singlesSwitchEnd":
+    "Un binario che inizia o finisce in uno scambio non può essere trasformato in due binari semplici.",
+  "rail.edit.singlesStationEnd":
+    "Un'estremità di stazione non ha un binario di stazione per ciascuna linea. Aggiungi prima lì dei binari di stazione.",
   "rail.osmUnauthorised": "Accedi per caricare le ferrovie esistenti.",
   "rail.osmInvalidTile": "Tassello non valido",
   "rail.osmUnavailable": "I dati ferroviari di OpenStreetMap non sono disponibili al momento.",

@@ -93,6 +93,16 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
       {t.tracks === 2 && t.use === "running" && tv && (
         <SingleStretches t={t} length={tv.length_m} set={set} />
       )}
+      {t.tracks === 2 && tv && (
+        <button
+          type="button"
+          className="self-start rounded border border-slate-300 px-2 py-1 hover:bg-slate-50"
+          title={tr("rail.edit.makeSinglesHelp")}
+          onClick={() => a.doubleToSingles(t.id)}
+        >
+          {tr("rail.edit.makeSingles")}
+        </button>
+      )}
       <Segmented
         label={tr("rail.level")}
         value={t.level}

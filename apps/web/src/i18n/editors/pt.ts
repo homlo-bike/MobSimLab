@@ -462,6 +462,37 @@ export const editorsPt = {
   "rail.tool.changeover": "Mudança de sistema",
   "rail.tool.pan": "Mover mapa",
   "rail.tool.line": "Criar linha de serviço",
+  "rail.edit.joinModes":
+    "Vias de modos diferentes não podem ser unidas numa só via. Dê primeiro às duas o mesmo modo.",
+  "rail.tool.split": "Dividir ou unir via",
+  "rail.hint.split":
+    "Clique numa via para a dividir nesse ponto, ou onde duas vias se encontram ponta com ponta para as unir.",
+  "rail.edit.splitDone":
+    "Via {a} dividida em duas: a parte após a divisão é a via {b}. Os comboios continuam a passar.",
+  "rail.edit.joinDone": "Vias {a} e {b} unidas na via {a}.",
+  "rail.edit.singlesDone": "A via {a} passou a ser duas vias simples, {a} e {b}, que podem ser afastadas.",
+  "rail.edit.makeSingles": "Fazer duas vias simples",
+  "rail.edit.makeSinglesHelp":
+    "Transformar esta via dupla em duas vias simples lado a lado, uma para cada linha.",
+  "rail.edit.clickTrack": "Clique numa via para a dividir, ou onde duas vias se encontram para as unir.",
+  "rail.edit.unknownTrack": "Essa via ainda não foi verificada. Tente novamente daqui a pouco.",
+  "rail.edit.splitOnCurve": "Uma via só pode ser dividida numa reta, a pelo menos 5 m de uma curva.",
+  "rail.edit.splitNearEnd":
+    "Demasiado perto da extremidade: divida a pelo menos 5 m das extremidades e das ligações à estação.",
+  "rail.edit.splitOnRamp": "Uma via não pode ser dividida numa rampa entre níveis.",
+  "rail.edit.splitInSwitch":
+    "Uma via não pode ser dividida a menos de 5 m de um aparelho de mudança de via ou travessão.",
+  "rail.edit.splitInSingle": "Uma via não pode ser dividida a menos de 5 m de um troço de via única.",
+  "rail.edit.joinNoEnds": "Estas vias não se encontram ponta com ponta.",
+  "rail.edit.joinTrackCount":
+    "Uma via simples não pode ser unida a uma via dupla. Dê primeiro às duas o mesmo número de vias.",
+  "rail.edit.notDouble": "Só uma via dupla pode ser transformada em duas vias simples.",
+  "rail.edit.singlesSwitches": "Remova primeiro os travessões e as bifurcações duplas desta via.",
+  "rail.edit.singlesStretches": "Remova primeiro os troços de via única desta via.",
+  "rail.edit.singlesSwitchEnd":
+    "Uma via que começa ou acaba num aparelho de mudança de via não pode ser transformada em duas vias simples.",
+  "rail.edit.singlesStationEnd":
+    "Uma extremidade de estação não tem uma via de estação para cada linha. Adicione primeiro vias de estação aí.",
   "rail.osmUnauthorised": "Entre para carregar as ferrovias existentes.",
   "rail.osmInvalidTile": "Bloco inválido",
   "rail.osmUnavailable": "As ferrovias do OpenStreetMap não estão disponíveis agora.",

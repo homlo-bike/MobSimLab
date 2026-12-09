@@ -5,7 +5,16 @@ import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Trac
 
 /** Railway editing tools, as in the mockup. */
 export type RailTool =
-  "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "changeover" | "pan" | "line";
+  | "select"
+  | "station"
+  | "track"
+  | "turnout"
+  | "crossover"
+  | "signal"
+  | "split"
+  | "changeover"
+  | "pan"
+  | "line";
 
 /** Settings for the next track drawn. */
 export interface NewTrackOpts {
@@ -50,6 +59,8 @@ export interface RailPanelActions {
   fitPlaces: (points: LonLat[]) => void;
   /** Drop the planner's signal changes, so the plan is the generated one again. */
   resetSignals: () => void;
+  /** Make a double track into two single tracks side by side. */
+  doubleToSingles: (id: number) => void;
   /** Select every track joined end to end with this one, and say how many in the message console. */
   selectConnected: (id: number) => void;
 }
