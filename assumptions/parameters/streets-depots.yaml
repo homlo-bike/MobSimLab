@@ -432,7 +432,7 @@
       basis: educated-guess
       sources: [gdci-gsdg, tcqsm3]
       check: unverified
-      rationale: "A bus standing at a stop just before a junction blocks the junction or the lanes turning into it, and hides people crossing in front of it. International street design guidance places near-side stops back from the stop line by at least a bus length or more; far-side stops, past the junction, avoid it. 0 turns the check off."
+      rationale: "A bus standing at a stop just before a junction blocks it or the lanes turning into it. Street design guidance places near-side stops at least a bus length back from the stop line, or past the junction. 0 turns the check off."
 
 - key: track.running_side
   label: Running side for new double track

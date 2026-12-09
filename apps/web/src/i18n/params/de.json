@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Signalplan im Korridor: Geschwindigkeit der Grünen Welle für Autos",
     "road.matrix_connector_m": "Straßensimulation, Hintergrundverkehr aus einer Matrix: Autos einer Zone starten und enden auf Straßen in dieser Entfernung vom Zonenmittelpunkt",
     "road.reroute_period_s": "Straßensimulation, Hintergrundverkehr aus einer Matrix: wie oft jedes Auto während der Fahrt eine schnellere Route sucht",
-    "road.count_geh_ok": "Straßensimulation, Verkehrszählungen: eine Zählung ist erreicht, wenn der GEH zwischen gezählten und simulierten Autos pro Stunde unter diesem Wert liegt"
+    "road.count_geh_ok": "Straßensimulation, Verkehrszählungen: eine Zählung ist erreicht, wenn der GEH zwischen gezählten und simulierten Autos pro Stunde unter diesem Wert liegt",
+    "street.stop_junction_clearance_m": "Straßenlinien: warnen, wenn eine Haltestelle näher als dieser Wert an der Kreuzung davor liegt",
+    "analysis.transfer_walk_max_m": "Prüfungen: längster Fußweg zwischen den nächsten Haltestellen zweier sich kreuzender Linien, um umzusteigen"
   },
   "units": {
     "US$ million each (2023, PPP)": "Mio. US$ je Stück (2023, KKP)",

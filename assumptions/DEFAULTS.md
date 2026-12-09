@@ -1813,7 +1813,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 100 | 200 | 400 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Where two lines cross, riders change between them at their nearest stops. Transit capacity guidance treats walks of a few hundred metres between platforms or stops as a burden that loses riders; stops of both lines close to the crossing, ideally at one stop or station, keep the change short. The demand model still lets riders walk up to demand.transit.transfer_max_m. |
+| all | 100 | 200 | 400 | educated-guess | unverified | [tcqsm3](#src-tcqsm3) | Where two lines cross, riders change at their nearest stops, and a walk of more than a few hundred metres loses riders. Stops of both lines close to the crossing keep the change short. |
 
 ### Station grouping: stops and stations closer than this are one stop or station and share a name
 
@@ -2679,7 +2679,7 @@ Central value per mode, resolved the way the engine resolves it (mode entry, els
 
 | Context | Low | Central | High | Basis | Check | Sources | Rationale |
 |---|---|---|---|---|---|---|---|
-| all | 15 | 20 | 30 | educated-guess | unverified | [gdci-gsdg](#src-gdci-gsdg), [tcqsm3](#src-tcqsm3) | A bus standing at a stop just before a junction blocks the junction or the lanes turning into it, and hides people crossing in front of it. International street design guidance places near-side stops back from the stop line by at least a bus length or more; far-side stops, past the junction, avoid it. 0 turns the check off. |
+| all | 15 | 20 | 30 | educated-guess | unverified | [gdci-gsdg](#src-gdci-gsdg), [tcqsm3](#src-tcqsm3) | A bus standing at a stop just before a junction blocks it or the lanes turning into it. Street design guidance places near-side stops at least a bus length back from the stop line, or past the junction. 0 turns the check off. |
 
 ### Running side for new double track
 
