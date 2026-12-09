@@ -390,6 +390,14 @@ export const zu: Messages = {
     "Amanani umhleli wesitimela ahlola ngawo imidwebo, ohlotsheni ngalunye lwesitimela. Shintsha inani lale phrojekthi, noma ugcine elomtapo wolwazi wemicabango.",
   "prefs.rulesMode": "Uhlobo lwesitimela",
   "prefs.rulesChanged": "okushintshiwe: {count}",
+  "prefs.checksTitle": "Ukuhlola",
+  "prefs.checksIntro":
+    "Imithetho yokuklama ehlolwa yiphaneli Yokuhlola ezindleleni zokuthutha zephrojekthi, kanye neziqondiso eziphuma kuzo. Vala umthetho, noma ubonise okutholakele kwawo njalo njengamaphutha, izexwayiso noma izincomo.",
+  "prefs.checkAsFound": "Njengoba ukuhlola kukuthola",
+  "prefs.checkOff": "Kuvaliwe",
+  "prefs.checkRecommendation": "Isincomo",
+  "prefs.rulesNoRailMode":
+    "Iphrojekthi ayisebenzisi indlela kaloliwe, ngakho awekho amanani okuklama kaloliwe okufanele asethwe.",
   "prefs.rulesLibrary": "Umtapo wolwazi wemicabango: {value} {unit}",
   "prefs.rulesLibraryRange": "Umtapo wolwazi wemicabango: {value} {unit} (ububanzi {low}–{high})",
   "prefs.demandTitle": "Imodeli yesidingo",

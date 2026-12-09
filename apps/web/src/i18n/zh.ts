@@ -369,6 +369,13 @@ export const zh: Messages = {
     "铁路编辑器检查图纸所依据的数值，按轨道交通方式分列。可为本项目修改数值，或保留假设库的数值。",
   "prefs.rulesMode": "轨道交通方式",
   "prefs.rulesChanged": "已修改 {count} 项",
+  "prefs.checksTitle": "检查",
+  "prefs.checksIntro":
+    "检查面板针对本项目交通方式所检验的设计规则，以及其所依据的指南。可关闭某条规则，或始终将其结果显示为错误、警告或建议。",
+  "prefs.checkAsFound": "按检查结果",
+  "prefs.checkOff": "关闭",
+  "prefs.checkRecommendation": "建议",
+  "prefs.rulesNoRailMode": "本项目未使用轨道交通方式，因此没有需要设置的轨道设计值。",
   "prefs.rulesLibrary": "假设库：{value} {unit}",
   "prefs.rulesLibraryRange": "假设库：{value} {unit}（范围 {low}–{high}）",
   "prefs.demandTitle": "需求模型",

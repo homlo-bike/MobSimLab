@@ -385,6 +385,14 @@ export const pt: Messages = {
     "Os valores com que o editor ferroviário verifica os desenhos, para cada modo ferroviário. Altere um valor para este projeto ou mantenha o da biblioteca de premissas.",
   "prefs.rulesMode": "Modo ferroviário",
   "prefs.rulesChanged": "{count} alterados",
+  "prefs.checksTitle": "Verificações",
+  "prefs.checksIntro":
+    "As regras de projeto que o painel de verificações testa para os modos do projeto, com as diretrizes de onde vêm. Desative uma regra ou mostre sempre as suas constatações como erros, avisos ou recomendações.",
+  "prefs.checkAsFound": "Como a verificação encontra",
+  "prefs.checkOff": "Desativada",
+  "prefs.checkRecommendation": "Recomendação",
+  "prefs.rulesNoRailMode":
+    "O projeto não usa nenhum modo ferroviário, por isso não há valores de projeto ferroviário a definir.",
   "prefs.rulesLibrary": "Biblioteca de premissas: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteca de premissas: {value} {unit} (intervalo {low}–{high})",
   "prefs.demandTitle": "Modelo de procura",

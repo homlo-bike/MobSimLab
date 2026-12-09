@@ -106,6 +106,7 @@ import {
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
 import { ChecksProvider } from "../shell/checks";
+import { checkSettingsFrom } from "./checkRules";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -651,6 +652,8 @@ export function Workspace({
   const benefitsDoc = drawings.doc<BenefitsDoc>("benefits");
   // Project preferences: assumption values the project changes, such as the delays in traffic.
   const preferences = drawings.doc<PreferencesDoc>("preferences");
+  // How the project shows each design rule's findings in Checks (Project preferences → Design rules).
+  const checkSettings = useMemo(() => checkSettingsFrom(preferences), [preferences]);
   // Places per vehicle of each drawn line, so the demand model weighs crowding in its assignment (#288).
   const demandCapacities = useMemo(
     () => lineCapacities(railway, streetLines?.lines ?? [], preferences?.values),
@@ -2052,7 +2055,11 @@ export function Workspace({
             isOwner={project ? can.manage(project) : false}
             userId={userId}
           >
-            <ChecksProvider key={projectId} onReopen={editable ? reopenCheck : undefined}>
+            <ChecksProvider
+              key={projectId}
+              onReopen={editable ? reopenCheck : undefined}
+              settings={checkSettings}
+            >
               <JobsProvider key={projectId}>
                 <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
                 {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
