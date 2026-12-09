@@ -4,6 +4,7 @@ import { calendarYo } from "./calendar/yo";
 import { editorsYo } from "./editors/yo";
 import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
+import { apiTokensYo } from "./api-tokens/yo";
 import { liveYo } from "./live/yo";
 import { agentExtrasYo } from "./agent-extras/yo";
 import { agentSessionsYo } from "./agent-sessions/yo";
@@ -633,6 +634,7 @@ export const yo: Messages = {
   ...fleetYo,
   ...timetablesYo,
   ...commentsYo,
+  ...apiTokensYo,
   ...liveYo,
   ...agentExtrasYo,
   ...agentSessionsYo,

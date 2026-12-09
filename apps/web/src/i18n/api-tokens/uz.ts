@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (uz). */
+export const apiTokensUz = {
+  "apiTokens.tab": "API tokenlari",
+  "apiTokens.intro":
+    "API tokenlari skriptlarga ushbu nusxaning API'sini chaqirish imkonini beradi. Token sizning huquqlaringiz bilan, belgilangan ruxsatlar va loyihalar doirasida ishlaydi; muddati tugaganda, bekor qilinganda yoki siz endi Owner yoki Admin bo'lmaganingizda ishlashdan to'xtaydi.",
+  "apiTokens.reference": "API ma'lumotnomasi",
+  "apiTokens.new": "Yangi API tokeni",
+  "apiTokens.permissions": "Ruxsatlar",
+  "apiTokens.perm.projects:read": "Loyihalarni o'qish",
+  "apiTokens.perm.projects:write": "Loyihalarni tahrirlash",
+  "apiTokens.perm.projects:manage": "Loyihalarni boshqarish (yaratish, a'zolar, ulashish, o'chirish)",
+  "apiTokens.perm.agents:assign": "Sun'iy intellekt agentlarini boshqarish va tayinlash",
+  "apiTokens.perm.users:manage": "Foydalanuvchilarni boshqarish",
+  "apiTokens.perm.plugins:manage": "Plaginlar va xarita qatlamlarini boshqarish",
+  "apiTokens.perm.audit:read": "Audit jurnalini o'qish",
+  "apiTokens.projects": "Loyihalar",
+  "apiTokens.allProjects": "Men a'zo bo'lgan barcha loyihalar",
+  "apiTokens.chosenProjects": "Faqat shu loyihalar",
+  "apiTokens.allShort": "Hammasi",
+  "apiTokens.expiresIn": "Muddati (kundan keyin)",
+  "apiTokens.create": "Token yaratish",
+  "apiTokens.none": "Hali API tokenlari yo'q.",
+  "apiTokens.col.madeBy": "Yaratgan",
+  "apiTokens.col.expires": "Muddati",
+  "apiTokens.col.lastUsed": "Oxirgi foydalanish",
+  "apiTokens.col.state": "Holat",
+  "apiTokens.never": "Hech qachon",
+  "apiTokens.state.live": "Faol",
+  "apiTokens.state.expired": "Muddati o'tgan",
+  "apiTokens.state.revoked": "Bekor qilingan",
+  "apiTokens.state.maker_lost": "Yaratuvchi endi admin emas",
+  "apiTokens.revoke": "Bekor qilish",
+  "apiTokens.confirmRevoke": "{name} bekor qilinsinmi? Undan foydalanadigan skriptlar darhol to'xtaydi.",
+} satisfies ApiTokensMessages;

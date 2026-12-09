@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (id). */
+export const apiTokensId = {
+  "apiTokens.tab": "Token API",
+  "apiTokens.intro":
+    "Token API memungkinkan skrip memanggil API instans ini. Token bekerja dengan hak Anda, terbatas pada izin dan proyek yang Anda centang, dan berhenti bekerja saat kedaluwarsa, dicabut, atau saat Anda bukan lagi Owner atau Admin.",
+  "apiTokens.reference": "Referensi API",
+  "apiTokens.new": "Token API baru",
+  "apiTokens.permissions": "Izin",
+  "apiTokens.perm.projects:read": "Membaca proyek",
+  "apiTokens.perm.projects:write": "Mengedit proyek",
+  "apiTokens.perm.projects:manage": "Mengelola proyek (membuat, anggota, berbagi, menghapus)",
+  "apiTokens.perm.agents:assign": "Mengelola dan menugaskan agen AI",
+  "apiTokens.perm.users:manage": "Mengelola pengguna",
+  "apiTokens.perm.plugins:manage": "Mengelola plugin dan lapisan peta",
+  "apiTokens.perm.audit:read": "Membaca log audit",
+  "apiTokens.projects": "Proyek",
+  "apiTokens.allProjects": "Semua proyek tempat saya menjadi anggota",
+  "apiTokens.chosenProjects": "Hanya proyek ini",
+  "apiTokens.allShort": "Semua",
+  "apiTokens.expiresIn": "Kedaluwarsa setelah (hari)",
+  "apiTokens.create": "Buat token",
+  "apiTokens.none": "Belum ada token API.",
+  "apiTokens.col.madeBy": "Dibuat oleh",
+  "apiTokens.col.expires": "Kedaluwarsa",
+  "apiTokens.col.lastUsed": "Terakhir dipakai",
+  "apiTokens.col.state": "Status",
+  "apiTokens.never": "Tidak pernah",
+  "apiTokens.state.live": "Aktif",
+  "apiTokens.state.expired": "Kedaluwarsa",
+  "apiTokens.state.revoked": "Dicabut",
+  "apiTokens.state.maker_lost": "Pembuat bukan admin lagi",
+  "apiTokens.revoke": "Cabut",
+  "apiTokens.confirmRevoke": "Cabut {name}? Skrip yang memakainya langsung berhenti bekerja.",
+} satisfies ApiTokensMessages;

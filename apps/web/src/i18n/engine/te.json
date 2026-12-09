@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "డిమాండ్ రన్ ఇంకా పూర్తి కాలేదు; కార్ మ్యాట్రిక్స్ దాని ప్రయాణాల నుండి వస్తుంది",
   "api.simulation.line_design_no_options": "ఈ మార్గ రూపకల్పనలో సేవ్ చేయడానికి ఎంపికలు లేవు",
   "api.simulation.no_such_demand_run": "ఈ ప్రాజెక్ట్‌లో అలాంటి డిమాండ్ రన్ లేదు",
-  "api.simulation.no_such_line_design": "ఈ ప్రాజెక్ట్‌లో అలాంటి మార్గ రూపకల్పన లేదు"
+  "api.simulation.no_such_line_design": "ఈ ప్రాజెక్ట్‌లో అలాంటి మార్గ రూపకల్పన లేదు",
+  "api.tokens.unknown": "ఈ API టోకెన్ తెలియనిది, గడువు ముగిసినది లేదా రద్దయినది",
+  "api.tokens.lacks_permission": "ఈ API టోకెన్‌కు అవసరమైన అనుమతి లేదు",
+  "api.tokens.read_only": "ఈ API టోకెన్ ప్రాజెక్ట్‌లను చదవగలదు మాత్రమే",
+  "api.tokens.no_manage": "ఈ API టోకెన్ ప్రాజెక్ట్‌లను నిర్వహించలేదు (సభ్యులు, భాగస్వామ్యం, ఆర్కైవ్ లేదా తొలగింపు)",
+  "api.tokens.tick_permission": "కనీసం ఒక అనుమతిని ఎంచుకోండి",
+  "api.tokens.choose_projects": "అన్ని ప్రాజెక్ట్‌లు లేదా కనీసం ఒక ప్రాజెక్ట్ ఎంచుకోండి",
+  "api.tokens.only_member_projects": "మీరు సభ్యులుగా ఉన్న ప్రాజెక్ట్‌లను మాత్రమే టోకెన్ చేరగలదు",
+  "api.tokens.not_found": "అలాంటి API టోకెన్ లేదు"
 }

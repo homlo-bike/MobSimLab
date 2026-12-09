@@ -629,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "मागणी रन अजून पूर्ण झाला नाही; कार मॅट्रिक्स त्याच्या प्रवासांतून येते",
   "api.simulation.line_design_no_options": "या मार्ग आराखड्यात जतन करण्यासाठी पर्याय नाहीत",
   "api.simulation.no_such_demand_run": "या प्रकल्पात असा कोणताही मागणी रन नाही",
-  "api.simulation.no_such_line_design": "या प्रकल्पात असा कोणताही मार्ग आराखडा नाही"
+  "api.simulation.no_such_line_design": "या प्रकल्पात असा कोणताही मार्ग आराखडा नाही",
+  "api.tokens.unknown": "हा API टोकन अज्ञात, मुदत संपलेला किंवा रद्द आहे",
+  "api.tokens.lacks_permission": "या API टोकनला आवश्यक परवानगी नाही",
+  "api.tokens.read_only": "हा API टोकन फक्त प्रकल्प वाचू शकतो",
+  "api.tokens.no_manage": "हा API टोकन प्रकल्प व्यवस्थापित करू शकत नाही (सदस्य, शेअरिंग, संग्रहण किंवा हटवणे)",
+  "api.tokens.tick_permission": "किमान एक परवानगी निवडा",
+  "api.tokens.choose_projects": "सर्व प्रकल्प किंवा किमान एक प्रकल्प निवडा",
+  "api.tokens.only_member_projects": "टोकन फक्त तुम्ही सदस्य असलेल्या प्रकल्पांपर्यंत पोहोचू शकतो",
+  "api.tokens.not_found": "असा API टोकन नाही"
 }

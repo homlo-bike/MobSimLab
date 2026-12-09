@@ -4,6 +4,7 @@ import { calendarAm } from "./calendar/am";
 import { editorsAm } from "./editors/am";
 import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
+import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
 import { agentExtrasAm } from "./agent-extras/am";
 import { agentSessionsAm } from "./agent-sessions/am";
@@ -617,6 +618,7 @@ export const am: Messages = {
   ...fleetAm,
   ...timetablesAm,
   ...commentsAm,
+  ...apiTokensAm,
   ...liveAm,
   ...agentExtrasAm,
   ...agentSessionsAm,

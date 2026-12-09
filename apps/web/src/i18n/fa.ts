@@ -4,6 +4,7 @@ import { calendarFa } from "./calendar/fa";
 import { editorsFa } from "./editors/fa";
 import { cargoBikeFa } from "./cargo-bike/fa";
 import { commentsFa } from "./comments/fa";
+import { apiTokensFa } from "./api-tokens/fa";
 import { liveFa } from "./live/fa";
 import { agentExtrasFa } from "./agent-extras/fa";
 import { agentSessionsFa } from "./agent-sessions/fa";
@@ -630,6 +631,7 @@ export const fa: Messages = {
   ...fleetFa,
   ...timetablesFa,
   ...commentsFa,
+  ...apiTokensFa,
   ...liveFa,
   ...agentExtrasFa,
   ...agentSessionsFa,

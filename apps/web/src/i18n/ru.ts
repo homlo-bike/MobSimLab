@@ -4,6 +4,7 @@ import { calendarRu } from "./calendar/ru";
 import { editorsRu } from "./editors/ru";
 import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
+import { apiTokensRu } from "./api-tokens/ru";
 import { liveRu } from "./live/ru";
 import { agentExtrasRu } from "./agent-extras/ru";
 import { agentSessionsRu } from "./agent-sessions/ru";
@@ -638,6 +639,7 @@ export const ru: Messages = {
   ...fleetRu,
   ...timetablesRu,
   ...commentsRu,
+  ...apiTokensRu,
   ...liveRu,
   ...agentExtrasRu,
   ...agentSessionsRu,

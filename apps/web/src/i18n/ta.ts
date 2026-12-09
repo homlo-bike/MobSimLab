@@ -4,6 +4,7 @@ import { calendarTa } from "./calendar/ta";
 import { editorsTa } from "./editors/ta";
 import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
+import { apiTokensTa } from "./api-tokens/ta";
 import { liveTa } from "./live/ta";
 import { agentExtrasTa } from "./agent-extras/ta";
 import { agentSessionsTa } from "./agent-sessions/ta";
@@ -643,6 +644,7 @@ export const ta: Messages = {
   ...fleetTa,
   ...timetablesTa,
   ...commentsTa,
+  ...apiTokensTa,
   ...liveTa,
   ...agentExtrasTa,
   ...agentSessionsTa,

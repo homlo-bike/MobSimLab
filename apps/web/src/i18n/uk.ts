@@ -4,6 +4,7 @@ import { calendarUk } from "./calendar/uk";
 import { editorsUk } from "./editors/uk";
 import { cargoBikeUk } from "./cargo-bike/uk";
 import { commentsUk } from "./comments/uk";
+import { apiTokensUk } from "./api-tokens/uk";
 import { liveUk } from "./live/uk";
 import { agentExtrasUk } from "./agent-extras/uk";
 import { agentSessionsUk } from "./agent-sessions/uk";
@@ -638,6 +639,7 @@ export const uk: Messages = {
   ...fleetUk,
   ...timetablesUk,
   ...commentsUk,
+  ...apiTokensUk,
   ...liveUk,
   ...agentExtrasUk,
   ...agentSessionsUk,

@@ -4,6 +4,7 @@ import { calendarTr } from "./calendar/tr";
 import { editorsTr } from "./editors/tr";
 import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
+import { apiTokensTr } from "./api-tokens/tr";
 import { liveTr } from "./live/tr";
 import { agentExtrasTr } from "./agent-extras/tr";
 import { agentSessionsTr } from "./agent-sessions/tr";
@@ -635,6 +636,7 @@ export const tr: Messages = {
   ...fleetTr,
   ...timetablesTr,
   ...commentsTr,
+  ...apiTokensTr,
   ...liveTr,
   ...agentExtrasTr,
   ...agentSessionsTr,

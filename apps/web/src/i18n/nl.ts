@@ -4,6 +4,7 @@ import { calendarNl } from "./calendar/nl";
 import { editorsNl } from "./editors/nl";
 import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
+import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
 import { agentExtrasNl } from "./agent-extras/nl";
 import { agentSessionsNl } from "./agent-sessions/nl";
@@ -640,6 +641,7 @@ export const nl: Messages = {
   ...fleetNl,
   ...timetablesNl,
   ...commentsNl,
+  ...apiTokensNl,
   ...liveNl,
   ...agentExtrasNl,
   ...agentSessionsNl,

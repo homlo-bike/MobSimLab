@@ -4,6 +4,7 @@ import { calendarIg } from "./calendar/ig";
 import { editorsIg } from "./editors/ig";
 import { cargoBikeIg } from "./cargo-bike/ig";
 import { commentsIg } from "./comments/ig";
+import { apiTokensIg } from "./api-tokens/ig";
 import { liveIg } from "./live/ig";
 import { agentExtrasIg } from "./agent-extras/ig";
 import { agentSessionsIg } from "./agent-sessions/ig";
@@ -636,6 +637,7 @@ export const ig: Messages = {
   ...fleetIg,
   ...timetablesIg,
   ...commentsIg,
+  ...apiTokensIg,
   ...liveIg,
   ...agentExtrasIg,
   ...agentSessionsIg,

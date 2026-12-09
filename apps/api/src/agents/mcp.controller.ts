@@ -34,6 +34,7 @@ import { OAuthService } from "./oauth.service";
 import { ScenariosService } from "./scenarios.service";
 import { KEEP_ALIVE_MS, keepAlive } from "./keep-alive";
 import { withAgentCall } from "./agent-call";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** The keep-alive interval of MCP tool calls (tests shorten it). */
 export const mcpKeepAlive = { everyMs: KEEP_ALIVE_MS };
@@ -44,6 +45,7 @@ export const mcpKeepAlive = { everyMs: KEEP_ALIVE_MS };
  * Unauthenticated calls get 401 with `WWW-Authenticate: Bearer resource_metadata=…` so MCP clients find the
  * authorization server (RFC 9728 §5.1). Calls are rate limited per connection.
  */
+@ApiTag("AI agents", "The agent endpoint, agent connections, tokens, changes and proposals.")
 @Controller("mcp")
 export class McpController {
   private readonly log = new Logger(McpController.name);
@@ -78,6 +80,11 @@ export class McpController {
 
   /** Purpose: handle one MCP message (POST); GET and DELETE are answered 405 in stateless mode. */
   @All()
+  @ApiDoc({
+    summary: "The MCP endpoint for AI agents",
+    description:
+      "POST one MCP JSON-RPC message. GET and DELETE answer 405 (stateless). The tools are listed in docs/user/ai-agents.md.",
+  })
   @Public()
   @BearerAuth()
   async handle(@Req() req: MslRequest, @Res() res: Response): Promise<void> {
