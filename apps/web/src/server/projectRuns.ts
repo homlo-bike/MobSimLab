@@ -86,6 +86,9 @@ import type { EnergyEstimate } from "../features/energy/types";
 import { type LineFact, lineFacts } from "../features/tables/lineFacts";
 import { exportFile, type GisFormat } from "../features/gis-export/GisExport";
 import { projectLayers } from "../features/gis-export/layers";
+import { loadStreetInfos } from "../features/street-lines/engine";
+import type { StreetInfo } from "../features/street-setup/types";
+import { drawMapView, MAX_VIEW_TILES, type MapView, type MapViewAsk, viewTiles } from "./mapView";
 import { localStamp } from "../features/railways/AlignmentExports";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
 import type { LinePaths } from "../features/railways/linePaths";
@@ -1208,6 +1211,67 @@ async function withRailRules<T>(docs: ProjectDocs, f: () => Promise<T>): Promise
   }
 }
 
+/** Purpose: the project's network as the GIS export's layers, with the railway built by the rail engine. */
+async function networkLayers(docs: ProjectDocs, railway: Network | null) {
+  let railView: RailView | null = null;
+  if (railway?.tracks?.length) {
+    const e = await loadRailEngine();
+    try {
+      railView = e.build(railway, null);
+    } finally {
+      e.dispose();
+    }
+  }
+  return projectLayers({
+    streetLines: (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+    railway,
+    railView,
+    railPaths: (docs["rail-timetable"] as { line_paths?: LinePaths } | null)?.line_paths ?? null,
+    depots: (docs.depots ?? null) as DepotsDoc | null,
+  });
+}
+
+/**
+ * Purpose: a picture of a part of the map for an agent (`mapView.ts`): the project's network, the streets from
+ * OpenStreetMap, an agent scenario and marked points, as SVG in Web Mercator with a coordinate grid. Inputs: the
+ * project's documents, its plugins, what to draw and the street tiles. Output: the SVG, notes and counts.
+ * Throws when the engines were not loaded.
+ */
+export async function mapView(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: MapViewAsk,
+  api: Pick<StreetTileApi, "streetTile">,
+): Promise<MapView> {
+  if (!railReady || !streetsReady) throw new Error("the engines were not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const railway = (docs.railway ?? null) as Network | null;
+  const layers = await withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () => networkLayers(docs, railway)),
+  );
+  const notes: string[] = [];
+  const streets: StreetInfo[] = [];
+  if (ask.streets) {
+    const tiles = viewTiles(ask.bbox);
+    if (!tiles)
+      notes.push(
+        `streets are drawn for areas of at most ${MAX_VIEW_TILES} street tiles (about 4 × 4 km); ask for a smaller area to see them`,
+      );
+    else {
+      const parse = await loadStreetInfos();
+      const seen = new Set<number>();
+      for (const [x, y] of tiles)
+        for (const i of parse(await api.streetTile(x, y)))
+          if (!seen.has(i.way)) {
+            seen.add(i.way);
+            streets.push(i);
+          }
+    }
+  }
+  const view = drawMapView(ask, layers, streets);
+  return { ...view, notes: [...notes, ...view.notes] };
+}
+
 /**
  * Purpose: the GIS tab's export of the project's network as the page makes it: the street lines and their stops,
  * the railway's lines (along the paths last published), stations and tracks where the rail engine places them,
@@ -1226,22 +1290,7 @@ export async function gisExport(
   const railway = (docs.railway ?? null) as Network | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, async () => {
-      let railView: RailView | null = null;
-      if (railway?.tracks?.length) {
-        const e = await loadRailEngine();
-        try {
-          railView = e.build(railway, null);
-        } finally {
-          e.dispose();
-        }
-      }
-      const layers = projectLayers({
-        streetLines: (docs["street-lines"] ?? null) as StreetLinesDoc | null,
-        railway,
-        railView,
-        railPaths: (docs["rail-timetable"] as { line_paths?: LinePaths } | null)?.line_paths ?? null,
-        depots: (docs.depots ?? null) as DepotsDoc | null,
-      });
+      const layers = await networkLayers(docs, railway);
       if (!layers.length) return null;
       const file = exportFile(layers, format, projectName);
       const suffix = format === "shp" ? "-shapefile" : format === "geojson" ? "-geojson" : "";

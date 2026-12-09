@@ -99,6 +99,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `set_project_area`, `refresh_map_data` | Sets the project area's polygons and queues its map data imports, or downloads the map data again, as the area window does | project:write |
 | `list_comments`, `list_new_comments` | A project's comments, or the new comments on your projects (the bell), with `mark_comments_read` to mark them read | project:read |
 | `add_comment`, `edit_comment`, `resolve_comment` | Starts a comment thread on a station, track, switch, signal, line or depot, replies to one, changes a comment the agent wrote, or resolves or reopens a thread, as the Comments panel does | project:write |
+| `view_map` | A picture of a part of a project's map for the agent to look at: the network, the streets (bridges, tunnels, tram rails), an agent scenario and points it marks, on a plain map or over aerial imagery, with a coordinate grid and a scale bar | project:read |
 | `remove_rail_element` | Removes a station, track, switch or signal as the tool's Delete does | project:write |
 | `add_rail_service_line`, `change_rail_service_line`, `remove_rail_service_line` | Adds, changes or removes a service line: stations, train, headways, service hours, dwell, turnaround, reversals | project:write |
 | `get_appraisal` | The Tables tab's appraisal, worked out the same way: ENPV, ERR, BCR, FNPV and FIRR per line, per mode and in total, the cash flow by year, the tornado chart, switching values and standard tests, the multi-criteria ranking, who gains by income band, affordability and confidence. Access by income band is left out, because the GIS tab's access result is not saved with the project | project:read |
@@ -176,6 +177,10 @@ An agent hands a file in one of two ways: in the call, as text or as base64 for 
 ### Projects and comments
 
 With **project:write** an agent creates, copies, renames and archives projects, opens .mslab files and sets the project area, with your rights: it may create projects only when your role on this MobSimLab may, and change a project only where you are an Owner or Editor (archiving: Owner). It reads and writes comments where you may comment. Comments it writes are in your name, and the audit trail names the agent. Agents do not change members, sharing or visibility, and do not delete projects or comments; those stay with people.
+
+### Looking at the map
+
+Agents that can see images (Claude can) look at the map with `view_map`, for example to check where a tram stop fits: whether the street is wide enough, what is next to it, where people would walk from. The picture shows the project's lines, stations and stops, the streets from OpenStreetMap, the agent's own scenario and up to 50 numbered points it marks, north up, with longitudes and latitudes at the edges. With `background` aerial it is drawn over Esri World Imagery, only when an Admin has set it up under **Admin**; the imagery is fetched for the picture and not kept. `export_schematic_map` in PNG also gives the schematic as a picture.
 
 ## Rail lines and the project's drawn track
 

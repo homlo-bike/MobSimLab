@@ -1200,3 +1200,67 @@ describe.skipIf(!projectRunsBuilt())("the street layout an agent reads and chang
     expect(back.doc).toEqual([]);
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the map an agent looks at", () => {
+  const [tx, ty] = [8510, 5556];
+  const data = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === tx && Number(args[1]) === ty
+      ? gridOsm().replace('<tag k="name" v="Row 0"/>', '<tag k="name" v="Row 0"/><tag k="bridge" v="yes"/>')
+      : '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  };
+  const ask = {
+    bbox: [7.0, 50.0, 7.012, 50.008] as [number, number, number, number],
+    width: 600,
+    height: 400,
+    streets: true,
+    aerial: false,
+    labels: true,
+    scenario: {
+      stops: [
+        { id: "s1", name: "Market", lon: 7.002, lat: 50.002 },
+        { id: "s2", name: "School", lon: 7.008, lat: 50.006 },
+      ],
+      lines: [
+        {
+          id: "l1",
+          name: "T1",
+          colour: "#aa3300",
+          coords: [
+            [
+              [7.002, 50.002],
+              [7.008, 50.006],
+            ],
+          ],
+        },
+      ],
+    },
+    marks: [{ at: [7.006, 50.004] as [number, number], label: "Candidate A" }],
+  };
+
+  it("draws the streets, a scenario and marks with a grid, and a PNG of it", async () => {
+    const v = await buildInThread<{ svg: string; notes: string[]; counts: Record<string, number> }>(
+      "mapView",
+      [{}, [], ask],
+      data,
+    );
+    expect(v.counts.streets).toBeGreaterThan(0);
+    expect(v.counts).toMatchObject({ scenario_stops: 2, scenario_lines: 1, marks: 1 });
+    expect(v.svg).toContain("Market");
+    expect(v.svg).toContain("Candidate A");
+    expect(v.svg).toContain("OpenStreetMap");
+    expect(v.svg).toMatch(/>50\.00\d</);
+    const png = svgToPng(v.svg, 1);
+    expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
+  });
+
+  it("leaves the streets out of an area too large, and says so", async () => {
+    const v = await buildInThread<{ notes: string[]; counts: Record<string, number> }>(
+      "mapView",
+      [{}, [], { ...ask, bbox: [6.9, 49.9, 7.3, 50.2], scenario: null, marks: [] }],
+      data,
+    );
+    expect(v.counts.streets).toBeUndefined();
+    expect(v.notes[0]).toContain("smaller area");
+  });
+});
