@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip}, {ratio} ({angle}) açıyla kesişen hatlar için yapılmıştır. Bu hatlar {actual_ratio} ({actual_angle}) açıyla kesişiyor: aralarındaki açıyı değiştirin.",
   "rail.station.double_track_narrows": "{station} boyunca çift hat tek hat gibi çalışıyor: bir taraftaki hatlar istasyon hatları {a}'ya, diğer taraftakiler {b}'ye bağlanıyor, bu yüzden yalnızca istasyon hattı {through} geçiyor ve iki yönün trenleri onu paylaşıyor. İki tarafı da aynı iki istasyon hattına bağlayın.",
   "rail.station.platform_short": "{station}: peron {platform}, bir {train} treni artı {tolerance} durma toleransı için çok kısa.",
+  "rail.station.platform_curved": "{station}: peron boyunca hat {radius} yarıçapla kıvrılıyor, {min} değerinin altında: tren kapıları ile peron kenarı arasındaki boşluk güvenli ve basamaksız biniş için fazla geniş. Peronu daha düz bir hatta koyun.",
   "rail.station.terminus_no_crossover_ahead": "{station}: ön uç, yaklaşımında geçiş makası olmayan bir son durak; trenler geri dönmek için hat değiştiremez.",
   "rail.station.terminus_no_crossover_rear": "{station}: arka uç, yaklaşımında geçiş makası olmayan bir son durak; trenler geri dönmek için hat değiştiremez.",
   "rail.station.track_unreached": "{station} istasyonundaki {track} numaralı istasyon hattına iki uçtan da hat bağlanmıyor, bu yüzden hiçbir tren perona ulaşamıyor. Onu hatta bağlayın ya da istasyondan çıkarın.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Yalnızca durakların tarafı vardır.",
   "street.line.stop_closed": "CBS sekmesindeki sokak düzeni {street} sokağını otobüslere kapatıyor ve yakında başka sokak yok. Durağı taşıyın veya {street} üzerinde otobüslere şerit verin.",
   "street.line.stop_moved": "CBS sekmesindeki sokak düzeni {from} sokağını otobüslere kapatıyor, bu yüzden bu durağa {distance} uzaktaki {to} üzerinden hizmet veriliyor. Durağı taşıyın veya {from} üzerinde otobüslere şerit verin.",
+  "street.line.stop_near_junction": "Bu durak öndeki kavşaktan yalnızca {distance} önce, {limit} değerinden yakın: burada duran araç kavşağı veya dönüş şeritlerini kapatır. Durağı geriye ya da kavşağın ötesine taşıyın.",
   "street.line.stop_not_by_road": "Bu durak kullanılabilir bir yolun yanında değil.",
   "street.line.turning_detour": "Geri dönüş {extra} ekliyor ({direct} yerine {length}). Son durağı aracın dönebileceği bir yere koymayı düşünün: bir otobüs terminali, dönüş döngüsü, dönel kavşak veya etrafında dolaşabileceği bir blok.",
   "street.line.two_stops": "Bir hattın en az iki durağı olmalıdır. Noktaları durağa dönüştürün.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "talep çalıştırması henüz bitmedi; otomobil matrisi onun yolculuklarından gelir",
   "api.simulation.line_design_no_options": "bu hat tasarımında kaydedilecek seçenek yok",
   "api.simulation.no_such_demand_run": "bu projede böyle bir talep çalışması yok",
-  "api.simulation.no_such_line_design": "bu projede böyle bir hat tasarımı yok"
+  "api.simulation.no_such_line_design": "bu projede böyle bir hat tasarımı yok",
+  "api.tokens.unknown": "bu API belirteci bilinmiyor, süresi dolmuş veya iptal edilmiş",
+  "api.tokens.lacks_permission": "bu API belirtecinin gereken izni yok",
+  "api.tokens.read_only": "bu API belirteci projeleri yalnızca okuyabilir",
+  "api.tokens.no_manage": "bu API belirteci projeleri yönetemez (üyeler, paylaşım, arşivleme veya silme)",
+  "api.tokens.tick_permission": "en az bir izin işaretleyin",
+  "api.tokens.choose_projects": "tüm projeleri veya en az bir projeyi seçin",
+  "api.tokens.only_member_projects": "bir belirteç yalnızca üyesi olduğunuz projelere erişebilir",
+  "api.tokens.not_found": "böyle bir API belirteci yok"
 }

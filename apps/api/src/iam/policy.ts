@@ -15,6 +15,7 @@ export const ACTIONS = [
   "agents.connect", // connect AI agents, manage one's connections, tokens and agent scenarios (ADR-0035)
   "agents.manage", // instance settings for agent connections
   "plugins.manage", // install and remove plugins, manage trusted publisher keys (ADR-0036 §9)
+  "tokens.manage", // make, list and revoke API tokens for scripts (docs/api/README.md); never open to a token
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
@@ -35,6 +36,8 @@ export const POLICY: Record<Action, readonly InstanceRole[]> = {
   "agents.manage": ["owner", "admin"],
   // Product owner 2026-11-02 (ADR-0036): Admins install plugins; Owners hold every Admin right.
   "plugins.manage": ["owner", "admin"],
+  // Product owner 2026-12-09: only Owners and Admins make API tokens.
+  "tokens.manage": ["owner", "admin"],
 };
 
 /** The minimum an actor needs for a permission decision. */

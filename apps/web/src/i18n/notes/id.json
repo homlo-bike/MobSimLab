@@ -355,7 +355,11 @@
     "08129c5c": "uji sistem: layanan jalan bertemu di halte bersama",
     "04549c99": "penilaian: tingkat keyakinan",
     "d70e623e": "penilaian: manfaat kepadatan",
-    "8947db2d": "penilaian: manfaat keandalan"
+    "8947db2d": "penilaian: manfaat keandalan",
+    "1a185e53": "pemeriksaan jalan kaki transfer",
+    "b6150b53": "pemeriksaan peron di tikungan atau tanjakan",
+    "cc693d4f": "pemeriksaan panjang halte",
+    "e0851404": "pemeriksaan naik tanpa anak tangga"
   },
   "rationale": {
     "009596c6": "Beban acuan EN 15663 untuk layanan perkotaan/pinggiran kota; 6/m² sebagai kondisi berdesakan penuh.",
@@ -1302,6 +1306,15 @@
     "e48520c1": "Gelombang hijau diatur sedikit di bawah batas kecepatan agar mobil yang mengikutinya mendapat hijau: sekitar 45 km/jam di jalan 50 km/jam. Koridor dapat menetapkan kecepatannya sendiri.",
     "298bcb1f": "Penghubung zona mewakili jalan tempat perjalanan suatu zona dimulai dan berakhir. Sekitar 300 m mencakup beberapa blok di sekitar pusat zona perkotaan; bila tidak ada jalan mobil sedekat itu, tiga terdekat dipakai. Pakai lebih besar untuk zona pedesaan yang luas.",
     "3cb72455": "Perangkat rerouting SUMO membuat tiap mobil memilih rutenya lagi dari waktu tempuh yang dilihatnya, sehingga mobil menjauhi jalan yang satu lajurnya diberikan ke bus. Tiap 60 dtk lazim untuk jalan kota; 0 mematikan rerouting saat berkendara.",
-    "7c8bf643": "TAG M3.1 meminta lebih dari 85% arus terhitung memiliki GEH di bawah 5 agar model tahun dasar diterima. GEH membandingkan mobil terhitung dan tersimulasi per jam sehingga arus kecil dan besar dinilai sama."
+    "7c8bf643": "TAG M3.1 meminta lebih dari 85% arus terhitung memiliki GEH di bawah 5 agar model tahun dasar diterima. GEH membandingkan mobil terhitung dan tersimulasi per jam sehingga arus kecil dan besar dinilai sama.",
+    "09c0284d": "Bus yang berhenti di halte tepat sebelum persimpangan menghalanginya atau lajur belok. Pedoman desain jalan menempatkan halte sebelum persimpangan setidaknya satu panjang bus di belakang garis henti, atau setelah persimpangan. 0 mematikan pemeriksaan.",
+    "f22a31ac": "Di tempat dua jalur bersilangan, penumpang berganti di halte terdekat, dan jalan kaki lebih dari beberapa ratus meter membuat penumpang hilang. Halte kedua jalur dekat persilangan membuat pergantian singkat.",
+    "56485a4b": "TSI INF menempatkan peron baru di samping rel berjari-jari minimal 300 m: pada tikungan lebih tajam celah antara pintu dan tepi peron terlalu lebar untuk naik dengan aman tanpa anak tangga. Pasal perlu diperiksa.",
+    "2b99d742": "Di tikungan, pintu tengah atau ujung trem menjauh dari tepi peron. Halte paling baik di rel lurus; di bawah sekitar 150 m celahnya terlalu lebar untuk kursi roda.",
+    "1865497d": "Setiap area naik-turun sepanjang bus ditambah beberapa meter untuk masuk dan keluar di belakang bus di depan; halte membutuhkannya untuk setiap area.",
+    "e1e8ff82": "Bus kota berlantai rendah, bus listrik troli, dan sebagian besar kendaraan BRT memiliki lantai sekitar 320 hingga 360 mm di pintu.",
+    "163ccd31": "Bus pariwisata berlantai tinggi dengan anak tangga di pintu; bus antarkota low-entry sekitar 340 mm.",
+    "3453908d": "Bus lantai rendah yang dapat merunduk menurunkan pintunya sekitar 70 mm; dengan trotoar ditinggikan sekitar 160 hingga 180 mm, undakan sisanya dilalui ramp pendek.",
+    "742ffc18": "BRT Standard mengharapkan naik setinggi peron: peron setinggi lantai bus, dengan celah kecil saja."
   }
 }

@@ -10,6 +10,32 @@ export const workspaceUiRu = {
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
+  "checkRule.stop_near_junction": "Остановка прямо перед перекрёстком",
+  "checks.customGroup": "Свои правила",
+  "checks.customMin": "{rule}: {what} — {value}, меньше минимума {limit}.",
+  "checks.customMax": "{rule}: {what} — {value}, больше максимума {limit}.",
+  "checkRule.brt_corridor": "Устройство коридора BRT",
+  "checks.brtSide":
+    "{line}: выделенная полоса идёт вдоль бордюров, где мешают поворачивающие и паркующиеся машины и доставка. BRT Standard выше всего оценивает полосу посреди дороги.",
+  "checks.brtNoPassing":
+    "{line}: у станций нет полосы обгона, поэтому автобус у платформы задерживает следующие, а экспрессы не могут обогнать. BRT Standard рекомендует полосы обгона у станций.",
+  "checkRule.stop_length": "Длина остановки для её мест посадки",
+  "checkRule.step_free_stops": "Посадка без ступенек на остановках",
+  "checks.stopShort":
+    "{line}: остановка {stop} длиной {length}, но {areas} мест посадки для машин длиной {vehicle} нужно {need}. Автобусы ждут в полосе за остановкой.",
+  "checks.stopStepUp":
+    "{line}: остановка {stop}: бордюр {kerb}, пол машины {floor}, ступенька вверх {step}, больше {limit}. Поднимите бордюр для посадки без ступенек.",
+  "checks.stopStepDown":
+    "{line}: остановка {stop}: бордюр {kerb}, на {step} выше пола машины {floor}, больше {limit}. Опустите бордюр, иначе двери не откроются над ним.",
+  "checkRule.platform_width": "Ширина платформы",
+  "checkRule.platform_alignment": "Платформы на кривых и уклонах",
+  "checks.platformWidthSide":
+    "{mode}: боковые платформы шириной {width}, уже минимума {min} ({stations}). Ожидающие толпятся в опасной зоне у края. Расширьте их в правилах проектирования.",
+  "checks.platformWidthIsland":
+    "{mode}: островные платформы шириной {width}, уже минимума {min} ({stations}). Ожидающие толпятся в опасных зонах у краёв. Расширьте их в правилах проектирования.",
+  "checkRule.transfer_walk": "Пешая пересадка",
+  "checks.transferWalk":
+    "{a} и {b} пересекаются, но их ближайшие остановки, {from} и {to}, в {distance} друг от друга, дальше {limit}: пересаживающимся далеко идти. Поставьте остановку каждой линии у пересечения.",
   "checks.spacingShort":
     "{line}: остановки {from} и {to} находятся в {distance} друг от друга — ближе наименьшего расстояния {limit}.",
   "checks.spacingLong":

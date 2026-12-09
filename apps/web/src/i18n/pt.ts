@@ -4,7 +4,12 @@ import { calendarPt } from "./calendar/pt";
 import { editorsPt } from "./editors/pt";
 import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
+import { apiTokensPt } from "./api-tokens/pt";
 import { livePt } from "./live/pt";
+import { agentExtrasPt } from "./agent-extras/pt";
+import { agentSessionsPt } from "./agent-sessions/pt";
+import { agentChatPt } from "./agent-chat/pt";
+import { agentAdminPt } from "./agent-admin/pt";
 import { depotsPt } from "./depots/pt";
 import { lineDesignPt } from "./line-design/pt";
 import { geodataPt } from "./geodata/pt";
@@ -391,6 +396,25 @@ export const pt: Messages = {
   "prefs.checkAsFound": "Como a verificação encontra",
   "prefs.checkOff": "Desativada",
   "prefs.checkRecommendation": "Recomendação",
+  "prefs.customTitle": "Regras próprias",
+  "prefs.customIntro":
+    "Regras que o projeto cria: o que medir, para que modo, o mínimo ou máximo e como as verificações mostram um incumprimento.",
+  "prefs.customName": "Nome da regra",
+  "prefs.customMeasure": "Medida",
+  "prefs.customMeasure.stop_spacing": "Distância entre paragens consecutivas",
+  "prefs.customMeasure.line_length": "Comprimento da linha",
+  "prefs.customMeasure.platform_length": "Comprimento da plataforma",
+  "prefs.customMeasure.stop_length": "Comprimento da paragem",
+  "prefs.customMeasure.kerb_height": "Altura do lancil",
+  "prefs.customMode": "Modo",
+  "prefs.customAllModes": "Todos os modos",
+  "prefs.customBound": "Mínimo ou máximo",
+  "prefs.customAtLeast": "Pelo menos",
+  "prefs.customAtMost": "No máximo",
+  "prefs.customLimit": "Limite",
+  "prefs.customSeverity": "Mostrado como",
+  "prefs.customDelete": "Eliminar regra",
+  "prefs.customAdd": "Adicionar uma regra",
   "prefs.rulesNoRailMode":
     "O projeto não usa nenhum modo ferroviário, por isso não há valores de projeto ferroviário a definir.",
   "prefs.spacingMin": "Mínima",
@@ -617,7 +641,12 @@ export const pt: Messages = {
   ...fleetPt,
   ...timetablesPt,
   ...commentsPt,
+  ...apiTokensPt,
   ...livePt,
+  ...agentExtrasPt,
+  ...agentSessionsPt,
+  ...agentChatPt,
+  ...agentAdminPt,
   ...mslabPt,
   ...areaPt,
   ...workspaceUiPt,

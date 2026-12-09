@@ -18,6 +18,8 @@ export interface SessionContext {
   actor: Actor;
   email: string | null;
   displayName: string | null;
+  /** Set when the request came with an API token instead of a session cookie (iam/api-tokens.ts). */
+  apiToken?: { id: string; name: string };
 }
 
 /** Request fields set by the access guard. */

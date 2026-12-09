@@ -746,7 +746,13 @@
     "road.green_wave_speed_kmh": "Uhlelo lwamarobhothi lomzila: isivinini segagasi eliluhlaza lezimoto",
     "road.matrix_connector_m": "Ukulingisa umgwaqo, ithrafikhi yangemuva evela kumatrix: izimoto zendawo ziqala futhi ziphele emigwaqweni engaphakathi kwaleli banga ukusuka maphakathi nendawo",
     "road.reroute_period_s": "Ukulingisa umgwaqo, ithrafikhi yangemuva evela kumatrix: ukuthi imoto ngayinye ifuna kangaki umzila osheshayo ngesikhathi ihamba",
-    "road.count_geh_ok": "Ukulingisa umgwaqo, ukubalwa kwethrafikhi: ukubala kufinyelelwe uma i-GEH phakathi kwezimoto ezibaliwe nezilingisiwe ngehora ingaphansi kwalesi sibalo"
+    "road.count_geh_ok": "Ukulingisa umgwaqo, ukubalwa kwethrafikhi: ukubala kufinyelelwe uma i-GEH phakathi kwezimoto ezibaliwe nezilingisiwe ngehora ingaphansi kwalesi sibalo",
+    "street.stop_junction_clearance_m": "Imizila yemigwaqo: xwayisa uma isitobhi siseduze kunalokhu nempambanompilo engaphambili",
+    "analysis.transfer_walk_max_m": "Ukuhlola: ibanga elide kakhulu lokuhamba phakathi kwezitobhi eziseduze zemizila emibili ephambanayo, ukuze ushintshe",
+    "platform.min_radius_m": "Irediyasi encane kakhulu kajantshi oseceleni kweplatifomu",
+    "street.stop_berth_extra_m": "Ubude besitobhi: ubude bonqenqema ibhasi ngalinye eliludingayo ngaphezu kobude balo",
+    "street.vehicle_floor_height_mm": "Ukuphakama kwaphansi ebhasini eminyango ngaphezu komgwaqo",
+    "street.stop_max_step_mm": "Ukungena ngaphandle kwesitebhisi: isinyathelo esikhulu kakhulu phakathi konqenqema naphansi ebhasini"
   },
   "units": {
     "US$ million each (2023, PPP)": "izigidi ze-US$ ngakunye (2023, PPP)",

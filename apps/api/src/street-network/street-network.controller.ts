@@ -26,6 +26,7 @@ import { EMPTY_OSM_XML, StreetNetworkService, TILE_ZOOM } from "./street-network
 import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
 import { buildingClashes, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
 import type { BuildingFootprint } from "./street-network.service";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /**
  * Street tiles for the map editor. Read-only public OSM data, but members only: each uncached tile
@@ -37,6 +38,7 @@ const RAIL_OVERVIEW_SPAN_DEG = 12;
 /** Largest street overview box: a view at zoom 13 on a wide screen, with room to spare. */
 const STREET_OVERVIEW_SPAN_DEG = 1;
 
+@ApiTag("Map data", "Streets, railways, buildings, places and water from OpenStreetMap.")
 @Controller("api/street-network")
 @UseInterceptors(NoStoreOnError)
 export class StreetNetworkController {
@@ -59,6 +61,12 @@ export class StreetNetworkController {
    * Inputs: `?project=` (read access checked). Output: `{ tiles, full }`, both empty without main polygons; 400 without a project.
    */
   @Get("main-tiles")
+  @ApiDoc({
+    summary: 'The zoom-14 tiles of a project held at "Main roads and railways only"',
+    description:
+      "As `x/y` keys. `full` lists the tiles of the Full polygons too. Query: `project` (read access checked).",
+    returns: "`{ tiles, full }`, both empty without main polygons.",
+  })
   @Requires("instance.read")
   async mainTiles(@Query("project") project: string | undefined, @Req() req: MslRequest) {
     const projectId = await this.gate?.readable(req, project);
@@ -73,6 +81,12 @@ export class StreetNetworkController {
    * 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "OSM XML with the streets of one web-mercator tile at zoom 14",
+    description: "Query: `light=1` for its main roads only.",
+    returns: "OSM XML; 502 or 504 when OpenStreetMap is unavailable.",
+    response: "xml",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/xml; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -103,6 +117,12 @@ export class StreetNetworkController {
    * Inputs: tile x and y. Output: `application/xml`; 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`walk-tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "OSM XML with the ways people may walk or cycle in one zoom-14 tile",
+    description: "Roads, cycleways, paths, tracks and footways.",
+    returns: "OSM XML; 502 or 504 when OpenStreetMap is unavailable.",
+    response: "xml",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/xml; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -133,6 +153,11 @@ export class StreetNetworkController {
    * Inputs: tile x and y. Output: `application/xml`; 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`rail-tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "OSM XML with the railway tracks of one zoom-14 tile",
+    returns: "OSM XML; 502 or 504 when OpenStreetMap is unavailable.",
+    response: "xml",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/xml; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -163,6 +188,12 @@ export class StreetNetworkController {
    * 400 for an invalid box.
    */
   @Get("street-overview")
+  @ApiDoc({
+    summary: "The streets of the project's OpenStreetMap import inside a box, as OSM XML",
+    description: "Query: `bbox=west,south,east,north` (a limited span) and `project` (read access checked).",
+    returns: "OSM XML; 204 when no import holds the whole box.",
+    response: "xml",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/xml; charset=utf-8")
   @Header("Cache-Control", "private, max-age=3600")
@@ -189,6 +220,11 @@ export class StreetNetworkController {
    * RAIL_OVERVIEW_SPAN_DEG a side. Output: 400 for an invalid box.
    */
   @Get("rail-overview")
+  @ApiDoc({
+    summary: "The existing railways of the project's OpenStreetMap import inside a box, simplified",
+    description: "Query: `bbox=west,south,east,north` (a limited span).",
+    returns: "A GeoJSON FeatureCollection with `covered` (false without an import there).",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=3600")
@@ -208,6 +244,11 @@ export class StreetNetworkController {
    * Inputs: tile x and y. Output: 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`building-tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "The building footprints of one zoom-14 tile",
+    returns:
+      "`{ buildings: [{ id, ring, height_m?, levels? }] }`; 502 or 504 when OpenStreetMap is unavailable.",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -238,6 +279,14 @@ export class StreetNetworkController {
    * than MAX_TILES tiles (only the first are read). 400 for a malformed body, 502/504 when OSM is unavailable.
    */
   @Post("building-clashes")
+  @ApiDoc({
+    summary: "The buildings that infrastructure comes near, touches or runs through",
+    description:
+      "Body: `{ items: [{ kind, level, coords }], near_m? }`. Query: `project` for the project's import.",
+    returns:
+      "A GeoJSON FeatureCollection of the buildings with `clash` (through, touching, under or near) and `truncated` when the items span too many tiles.",
+    body: clashBody,
+  })
   @Requires("instance.read")
   @Header("Cache-Control", "no-store")
   async buildingClashes(
@@ -278,6 +327,10 @@ export class StreetNetworkController {
    * Inputs: tile x and y. Output: 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`place-tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "Schools, universities, hospitals and clinics of one zoom-14 tile",
+    returns: "`{ places: [{ id, kind, lonlat, name? }] }`; 502 or 504 when OpenStreetMap is unavailable.",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -305,6 +358,11 @@ export class StreetNetworkController {
    * Output: 400 for an invalid box, 502/504 when OSM is unavailable.
    */
   @Get("water")
+  @ApiDoc({
+    summary: "Sea, lakes and rivers inside a box, simplified",
+    description: "Query: `bbox=west,south,east,north`, at most 1° a side.",
+    returns: "`{ areas, rivers, sea }`; 502 or 504 when OpenStreetMap is unavailable.",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -330,6 +388,11 @@ export class StreetNetworkController {
    * north`, at most 1° a side. Output: 400 for an invalid box, 502/504 when OSM is unavailable.
    */
   @Get("water-crossings")
+  @ApiDoc({
+    summary: "Bridges and locks inside a box",
+    description: "Query: `bbox=west,south,east,north`, at most 1° a side.",
+    returns: "`{ bridges: [{ name, line, clearance_m, movable }], locks: [{ name, line }] }`.",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")
@@ -350,6 +413,10 @@ export class StreetNetworkController {
    * Inputs: tile x and y. Output: 400 for an invalid tile, 502/504 when OSM is unavailable.
    */
   @Get(`bike-amenity-tiles/${TILE_ZOOM}/:x/:y`)
+  @ApiDoc({
+    summary: "Bicycle charging points and secure or cargo bike parking of one zoom-14 tile",
+    returns: "`{ amenities: [{ id, kind, lonlat, name?, hours?, fee?, capacity? }] }`.",
+  })
   @Requires("instance.read")
   @Header("Content-Type", "application/json; charset=utf-8")
   @Header("Cache-Control", "private, max-age=86400")

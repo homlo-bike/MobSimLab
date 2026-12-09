@@ -355,7 +355,11 @@
     "08129c5c": "Systemtest: Straßenlinien treffen sich an gemeinsamen Haltestellen",
     "04549c99": "Bewertung: Vertrauensstufen",
     "d70e623e": "Bewertung: Gedrängenutzen",
-    "8947db2d": "Bewertung: Zuverlässigkeitsnutzen"
+    "8947db2d": "Bewertung: Zuverlässigkeitsnutzen",
+    "1a185e53": "Prüfung des Umsteigewegs",
+    "b6150b53": "Prüfung von Bahnsteigen in Bögen oder Neigungen",
+    "cc693d4f": "Prüfung der Haltestellenlänge",
+    "e0851404": "Prüfung des stufenlosen Einsteigens"
   },
   "rationale": {
     "009596c6": "Referenzlasten nach EN 15663 für Stadt- und Vorortverkehr; 6/m² als Gedrängebesetzung.",
@@ -1302,6 +1306,15 @@
     "e48520c1": "Eine Grüne Welle wird etwas unter der zulässigen Geschwindigkeit geplant, damit Autos, die sie halten, Grün bekommen: etwa 45 km/h auf einer Straße mit 50 km/h. Ein Korridor kann eine eigene Geschwindigkeit setzen.",
     "298bcb1f": "Zonenanbindungen stehen für die Straßen, auf denen die Wege einer Zone beginnen und enden. Etwa 300 m decken einige Blöcke um die Mitte einer städtischen Zone ab; liegt keine Straße mit Autos so nah, werden die drei nächsten genommen. Für große ländliche Zonen mehr wählen.",
     "3cb72455": "SUMOs Rerouting-Gerät lässt jedes Auto seine Route nach den erlebten Reisezeiten neu wählen, sodass Autos einer Straße ausweichen, auf der ein Fahrstreifen an Busse ging. Alle 60 s ist für Stadtstraßen üblich; 0 schaltet das Umleiten während der Fahrt aus.",
-    "7c8bf643": "TAG M3.1 verlangt, dass mehr als 85 % der gezählten Ströme einen GEH unter 5 haben, damit ein Basisjahrmodell angenommen wird. GEH vergleicht gezählte und simulierte Autos pro Stunde so, dass kleine und große Ströme gleich beurteilt werden."
+    "7c8bf643": "TAG M3.1 verlangt, dass mehr als 85 % der gezählten Ströme einen GEH unter 5 haben, damit ein Basisjahrmodell angenommen wird. GEH vergleicht gezählte und simulierte Autos pro Stunde so, dass kleine und große Ströme gleich beurteilt werden.",
+    "09c0284d": "Ein Bus, der an einer Haltestelle kurz vor einer Kreuzung steht, blockiert sie oder die Abbiegespuren. Leitfäden für Straßengestaltung legen Haltestellen vor der Kreuzung mindestens eine Buslänge hinter die Haltelinie oder hinter die Kreuzung. 0 schaltet die Prüfung aus.",
+    "f22a31ac": "Wo sich zwei Linien kreuzen, steigen Fahrgäste an den nächsten Haltestellen um, und ein Fußweg von mehr als einigen hundert Metern kostet Fahrgäste. Haltestellen beider Linien nahe der Kreuzung halten den Umstieg kurz.",
+    "56485a4b": "TSI INF legt neue Bahnsteige an Gleise mit mindestens 300 m Radius: in engeren Bögen ist der Spalt zwischen Türen und Bahnsteigkante zu breit für sicheres, stufenloses Einsteigen. Abschnitt zu prüfen.",
+    "2b99d742": "In Bögen schwenken die mittleren Türen oder die Enden einer Straßenbahn von der Bahnsteigkante weg. Haltestellen liegen am besten auf geradem Gleis; unter etwa 150 m sind die Spalte zu breit für Rollstühle.",
+    "1865497d": "Jeder Halteplatz ist so lang wie der Bus plus einige Meter, um hinter dem vorderen Bus ein- und auszufahren; eine Haltestelle braucht das für jeden Halteplatz.",
+    "e1e8ff82": "Niederflur-Stadtbusse, Oberleitungsbusse und die meisten BRT-Fahrzeuge haben an den Türen einen Boden von etwa 320 bis 360 mm.",
+    "163ccd31": "Reisebusse haben hohe Böden mit Stufen in der Tür; Low-Entry-Überlandbusse etwa 340 mm.",
+    "3453908d": "Ein kneelender Niederflurbus senkt seine Tür um etwa 70 mm; mit einem erhöhten Bord von etwa 160 bis 180 mm bleibt eine Stufe, die eine kurze Rampe überbrückt.",
+    "742ffc18": "Der BRT Standard erwartet Einstieg auf Bahnsteighöhe: der Bahnsteig auf Höhe des Busbodens, mit nur einem kleinen Spalt."
   }
 }

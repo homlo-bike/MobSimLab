@@ -123,6 +123,23 @@ export interface DB {
     instance_role: MappableRole;
     created_at: Generated<Date>;
   };
+  "iam.api_token": {
+    id: Generated<string>;
+    token_hash: Buffer;
+    name: string;
+    created_by: string;
+    permissions: ColumnType<string[], string[], string[]>;
+    all_projects: boolean;
+    created_at: Generated<Date>;
+    expires_at: Date;
+    last_used_at: Date | null;
+    revoked_at: Date | null;
+    revoked_by: string | null;
+  };
+  "iam.api_token_project": {
+    token_id: string;
+    project_id: string;
+  };
   "agent.client": {
     id: string;
     name: string;
@@ -153,6 +170,91 @@ export interface DB {
     last_used_at: Date | null;
     expires_at: Date | null;
     revoked_at: Date | null;
+    default_access: Generated<"write" | "propose" | "read" | "none">;
+    /** A session in the projects of agent.session_project, or an account session (migration 0035). */
+    session: Generated<"account" | "projects">;
+    runs_per_day: number | null;
+    compute_minutes_per_day: number | null;
+  };
+  "agent.chat_message": {
+    id: Generated<string>;
+    project_id: string;
+    user_id: string;
+    connection_id: string | null;
+    /** Null: the shared chat; a connection id: the private chat with that agent session. */
+    channel_id: string | null;
+    mention_users: ColumnType<string[], string[] | undefined, string[]>;
+    mention_agents: ColumnType<string[], string[] | undefined, string[]>;
+    edited_at: Date | null;
+    deleted_at: Date | null;
+    deleted_by: string | null;
+    changed_at: Date | null;
+    author: "person" | "agent";
+    agent_name: string | null;
+    body: string;
+    created_at: Generated<Date>;
+  };
+  /** Agents an Admin set up for a person or a group, waiting for each person to accept them (migration 0037). */
+  "agent.assignment": {
+    id: Generated<string>;
+    name: string;
+    scopes: ColumnType<string[], string[], string[]>;
+    expires_in_days: number;
+    user_id: string | null;
+    group_value: string | null;
+    created_by: string;
+    created_at: Generated<Date>;
+  };
+  "agent.assignment_answer": {
+    assignment_id: string;
+    user_id: string;
+    answer: "accepted" | "declined";
+    connection_id: string | null;
+    answered_at: Generated<Date>;
+  };
+  "agent.session_project": {
+    connection_id: string;
+    project_id: string;
+  };
+  "agent.connection_project": {
+    connection_id: string;
+    project_id: string;
+    access: "write" | "propose" | "read" | "none";
+  };
+  "agent.edit": {
+    id: Generated<string>;
+    connection_id: string;
+    user_id: string;
+    project_id: string;
+    session_id: string;
+    kind: string;
+    tool: string;
+    before_version: number | null;
+    before_doc: ColumnType<unknown, string | null, string | null>;
+    after_version: number;
+    at: Generated<Date>;
+    undone_at: Date | null;
+  };
+  "agent.proposal": {
+    id: Generated<string>;
+    connection_id: string;
+    user_id: string;
+    project_id: string;
+    client_name: string;
+    status: Generated<"open" | "accepted" | "rejected">;
+    created_at: Generated<Date>;
+    updated_at: Generated<Date>;
+    decided_at: Date | null;
+    decided_by: string | null;
+  };
+  "agent.proposal_part": {
+    proposal_id: string;
+    kind: string;
+    base_version: number | null;
+    version: number;
+    doc: ColumnType<unknown, string, string>;
+    tools: ColumnType<string[], string[] | undefined, string[]>;
+    updated_at: Generated<Date>;
   };
   "agent.token": {
     token_hash: Buffer;
@@ -193,6 +295,8 @@ export interface DB {
     deleted_at: Date | null;
     /** Polygons the planner drew as the project area (projects/area-polygons.ts `AreaPolygon[]`). */
     area_polygons: ColumnType<unknown, string | undefined, string>;
+    /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
+    agent_chat_shared: Generated<boolean>;
   };
   "project.data_cache": {
     project_id: string;

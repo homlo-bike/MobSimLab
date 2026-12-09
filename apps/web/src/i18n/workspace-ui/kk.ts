@@ -10,6 +10,32 @@ export const workspaceUiKk = {
   "checks.lastOpened": "соңғы рет ашылғандағыдай",
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
+  "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checks.customGroup": "Өз ережелеріңіз",
+  "checks.customMin": "{rule}: {what} {value}, ең аз {limit} мәнінен аз.",
+  "checks.customMax": "{rule}: {what} {value}, ең көп {limit} мәнінен көп.",
+  "checkRule.brt_corridor": "BRT дәлізінің орналасуы",
+  "checks.brtSide":
+    "{line}: автобус жолағы жиектер бойымен өтеді, онда бұрылатын және тұрақтаған көліктер мен жеткізу кедергі келтіреді. BRT Standard жолдың ортасындағы жолаққа ең жоғары балл береді.",
+  "checks.brtNoPassing":
+    "{line}: станцияларда басып озу жолағы жоқ, сондықтан платформадағы автобус артындағыларды ұстайды, ал экспресс қызметтер озып өте алмайды. BRT Standard станцияларда басып озу жолақтарын ұсынады.",
+  "checkRule.stop_length": "Отырғызу орындарына арналған аялдама ұзындығы",
+  "checkRule.step_free_stops": "Аялдамаларда баспалдақсыз отыру",
+  "checks.stopShort":
+    "{line}: {stop} аялдамасының ұзындығы {length}, бірақ {vehicle} көліктерге арналған {areas} отырғызу орнына {need} керек. Автобустар аялдама артындағы жолақта кезекке тұрады.",
+  "checks.stopStepUp":
+    "{line}: {stop} аялдамасы: жиек биіктігі {kerb}, көлік едені {floor}, жоғары баспалдақ {step}, {limit} мәнінен көп. Баспалдақсыз отыру үшін жиекті көтеріңіз.",
+  "checks.stopStepDown":
+    "{line}: {stop} аялдамасы: жиек биіктігі {kerb}, көліктің {floor} еденінен {step} жоғары, {limit} мәнінен көп. Жиекті төмендетіңіз, әйтпесе есіктер оның үстінен ашылмайды.",
+  "checkRule.platform_width": "Платформа ені",
+  "checkRule.platform_alignment": "Иіндегі не еңістегі платформалар",
+  "checks.platformWidthSide":
+    "{mode}: бүйір платформалардың ені {width}, ең аз {min} мәнінен тар ({stations}). Күтушілер жиектегі қауіпті аймаққа жиналады. Оларды Жобалау ережелерінде кеңейтіңіз.",
+  "checks.platformWidthIsland":
+    "{mode}: арал платформалардың ені {width}, ең аз {min} мәнінен тар ({stations}). Күтушілер жиектердегі қауіпті аймақтарға жиналады. Оларды Жобалау ережелерінде кеңейтіңіз.",
+  "checkRule.transfer_walk": "Ауысуға жаяу жол",
+  "checks.transferWalk":
+    "{a} мен {b} қиылысады, бірақ олардың ең жақын аялдамалары, {from} мен {to}, {distance} қашықтықта, {limit} мәнінен көп: ауысатындар алыс жаяу жүреді. Қиылыс маңына әр бағыттың аялдамасын қойыңыз.",
   "checks.spacingShort":
     "{line}: {from} және {to} аялдамаларының арасы {distance}, бұл ең қысқа қашықтық {limit} мәнінен жақын.",
   "checks.spacingLong":

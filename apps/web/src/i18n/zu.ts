@@ -4,7 +4,12 @@ import { calendarZu } from "./calendar/zu";
 import { editorsZu } from "./editors/zu";
 import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
+import { apiTokensZu } from "./api-tokens/zu";
 import { liveZu } from "./live/zu";
+import { agentExtrasZu } from "./agent-extras/zu";
+import { agentSessionsZu } from "./agent-sessions/zu";
+import { agentChatZu } from "./agent-chat/zu";
+import { agentAdminZu } from "./agent-admin/zu";
 import { depotsZu } from "./depots/zu";
 import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
@@ -396,6 +401,25 @@ export const zu: Messages = {
   "prefs.checkAsFound": "Njengoba ukuhlola kukuthola",
   "prefs.checkOff": "Kuvaliwe",
   "prefs.checkRecommendation": "Isincomo",
+  "prefs.customTitle": "Imithetho yakho",
+  "prefs.customIntro":
+    "Imithetho iphrojekthi eyenzela yona: okulinganiswayo, kuluphi uhlobo lwezokuthutha, ubuncane noma ubukhulu, nokuthi ukuhlola kukubonisa kanjani ukwephulwa kwawo.",
+  "prefs.customName": "Igama lomthetho",
+  "prefs.customMeasure": "Isilinganiso",
+  "prefs.customMeasure.stop_spacing": "Ibanga phakathi kwezitobhi ezilandelanayo",
+  "prefs.customMeasure.line_length": "Ubude bomzila",
+  "prefs.customMeasure.platform_length": "Ubude beplatifomu",
+  "prefs.customMeasure.stop_length": "Ubude besitobhi",
+  "prefs.customMeasure.kerb_height": "Ukuphakama konqenqema",
+  "prefs.customMode": "Uhlobo lwezokuthutha",
+  "prefs.customAllModes": "Zonke izinhlobo",
+  "prefs.customBound": "Ubuncane noma ubukhulu",
+  "prefs.customAtLeast": "Okungenani",
+  "prefs.customAtMost": "Okungeqile",
+  "prefs.customLimit": "Umkhawulo",
+  "prefs.customSeverity": "Kuboniswa njenge",
+  "prefs.customDelete": "Susa umthetho",
+  "prefs.customAdd": "Engeza umthetho",
   "prefs.rulesNoRailMode":
     "Iphrojekthi ayisebenzisi indlela kaloliwe, ngakho awekho amanani okuklama kaloliwe okufanele asethwe.",
   "prefs.spacingMin": "Okufushane kakhulu",
@@ -622,7 +646,12 @@ export const zu: Messages = {
   ...fleetZu,
   ...timetablesZu,
   ...commentsZu,
+  ...apiTokensZu,
   ...liveZu,
+  ...agentExtrasZu,
+  ...agentSessionsZu,
+  ...agentChatZu,
+  ...agentAdminZu,
   ...mslabZu,
   ...areaZu,
   ...workspaceUiZu,

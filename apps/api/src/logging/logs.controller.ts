@@ -15,6 +15,7 @@ import { can } from "../iam/policy";
 import { Requires } from "../iam/requires";
 import { type AppLogger, LOG_LEVELS, LOGGER, type LogLevel } from "./logger";
 import { RecentLogs, type RecentLine } from "./recent.transport";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** Most lines in one answer of `GET /api/logs/recent`. */
 export const MAX_RECENT = 200;
@@ -45,6 +46,7 @@ const batchSchema = z.object({ entries: z.array(entrySchema).min(1).max(MAX_FRON
  * Browser logs (FR-LOG-02, 03 §6): the web app sends its entries here in batches. They are stored like the
  * API's own, with `origin` frontend and the signed-in user, after the same redaction.
  */
+@ApiTag("Logs", "Server log lines and browser log entries.")
 @Controller("api/logs")
 export class LogsController {
   constructor(
@@ -62,6 +64,13 @@ export class LogsController {
    * requests. Lines the browser sent (`origin` frontend) and the console's own requests are left out.
    */
   @Get("recent")
+  @ApiDoc({
+    summary: "The server's latest log lines, for the web app's message console",
+    description:
+      "Query: `after`, the number of the last line the client has. Administrators get every line; others only the lines of their own requests.",
+    returns:
+      "`{ latest, level, items }`: the newest line's number, the server's log level, and at most 200 lines after `after`, oldest first.",
+  })
   @Requires("session.own")
   recentLines(@Query("after") rawAfter: string | undefined, @Req() req: MslRequest) {
     // A number the console cannot have (not a whole number): the latest lines, as on its first call.
@@ -91,6 +100,12 @@ export class LogsController {
    * global guard like every other write.
    */
   @Post()
+  @ApiDoc({
+    summary: "Take a batch of browser log entries",
+    description:
+      "At most 50 entries; the body is capped at 100 kB. Each entry goes through the server logger.",
+    body: batchSchema,
+  })
   @HttpCode(204)
   @Requires("session.own")
   ingest(@Body() body: unknown): void {

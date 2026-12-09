@@ -4,7 +4,12 @@ import { calendarRu } from "./calendar/ru";
 import { editorsRu } from "./editors/ru";
 import { cargoBikeRu } from "./cargo-bike/ru";
 import { commentsRu } from "./comments/ru";
+import { apiTokensRu } from "./api-tokens/ru";
 import { liveRu } from "./live/ru";
+import { agentExtrasRu } from "./agent-extras/ru";
+import { agentSessionsRu } from "./agent-sessions/ru";
+import { agentChatRu } from "./agent-chat/ru";
+import { agentAdminRu } from "./agent-admin/ru";
 import { depotsRu } from "./depots/ru";
 import { lineDesignRu } from "./line-design/ru";
 import { geodataRu } from "./geodata/ru";
@@ -392,6 +397,25 @@ export const ru: Messages = {
   "prefs.checkAsFound": "Как определяет проверка",
   "prefs.checkOff": "Выкл.",
   "prefs.checkRecommendation": "Рекомендация",
+  "prefs.customTitle": "Свои правила",
+  "prefs.customIntro":
+    "Правила, которые проект задаёт сам: что измерять, для какого вида транспорта, минимум или максимум и как проверки показывают нарушение.",
+  "prefs.customName": "Название правила",
+  "prefs.customMeasure": "Величина",
+  "prefs.customMeasure.stop_spacing": "Расстояние между соседними остановками",
+  "prefs.customMeasure.line_length": "Длина линии",
+  "prefs.customMeasure.platform_length": "Длина платформы",
+  "prefs.customMeasure.stop_length": "Длина остановки",
+  "prefs.customMeasure.kerb_height": "Высота бордюра",
+  "prefs.customMode": "Вид транспорта",
+  "prefs.customAllModes": "Все виды",
+  "prefs.customBound": "Минимум или максимум",
+  "prefs.customAtLeast": "Не меньше",
+  "prefs.customAtMost": "Не больше",
+  "prefs.customLimit": "Предел",
+  "prefs.customSeverity": "Показывать как",
+  "prefs.customDelete": "Удалить правило",
+  "prefs.customAdd": "Добавить правило",
   "prefs.rulesNoRailMode":
     "В проекте нет рельсового вида транспорта, поэтому рельсовые проектные значения задавать не нужно.",
   "prefs.spacingMin": "Наименьшее",
@@ -617,7 +641,12 @@ export const ru: Messages = {
   ...fleetRu,
   ...timetablesRu,
   ...commentsRu,
+  ...apiTokensRu,
   ...liveRu,
+  ...agentExtrasRu,
+  ...agentSessionsRu,
+  ...agentChatRu,
+  ...agentAdminRu,
   ...mslabRu,
   ...areaRu,
   ...workspaceUiRu,
