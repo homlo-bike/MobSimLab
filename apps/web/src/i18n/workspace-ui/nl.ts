@@ -9,6 +9,11 @@ export const workspaceUiNl = {
     "Nog niets te controleren. Teken een lijn, een spoorlijn of een depot en de controles verschijnen hier.",
   "checks.lastOpened": "stand bij laatste keer openen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
+  "checkRule.stop_spacing": "Halteafstand",
+  "checks.spacingShort":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, dichter dan de kortste afstand van {limit}.",
+  "checks.spacingLong":
+    "{line}: haltes {from} en {to} liggen {distance} uit elkaar, verder dan de langste afstand van {limit}.",
   "checkRule.curve_radius": "Boogstraal",
   "checkRule.gradient": "Maximale helling",
   "checkRule.platform_length": "Perronlengte voor de langste trein",

@@ -388,6 +388,9 @@ export const fa: Messages = {
   "prefs.checkRecommendation": "توصیه",
   "prefs.rulesNoRailMode":
     "پروژه هیچ شیوهٔ ریلی‌ای به کار نمی‌برد، بنابراین مقدار طراحی ریلی برای تنظیم وجود ندارد.",
+  "prefs.spacingMin": "کمترین",
+  "prefs.spacingMax": "بیشترین",
+  "prefs.spacingLibrary": "کتابخانهٔ فرض‌ها: {low}–{high} متر",
   "prefs.rulesLibrary": "کتابخانهٔ فرض‌ها: {value} {unit}",
   "prefs.rulesLibraryRange": "کتابخانهٔ فرض‌ها: {value} {unit} (بازه {low}–{high})",
   "prefs.demandTitle": "مدل تقاضا",

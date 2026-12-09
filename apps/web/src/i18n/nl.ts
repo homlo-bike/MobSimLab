@@ -393,6 +393,9 @@ export const nl: Messages = {
   "prefs.checkRecommendation": "Aanbeveling",
   "prefs.rulesNoRailMode":
     "Het project gebruikt geen spoorvervoerswijze, dus er zijn geen ontwerpwaarden voor spoor in te stellen.",
+  "prefs.spacingMin": "Kortste",
+  "prefs.spacingMax": "Langste",
+  "prefs.spacingLibrary": "Aannamebibliotheek: {low}–{high} m",
   "prefs.rulesLibrary": "Aannamebibliotheek: {value} {unit}",
   "prefs.rulesLibraryRange": "Aannamebibliotheek: {value} {unit} (bereik {low}–{high})",
   "prefs.demandTitle": "Vraagmodel",

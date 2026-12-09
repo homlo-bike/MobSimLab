@@ -9,6 +9,11 @@ export const workspaceUiPt = {
     "Ainda nada a verificar. Desenhe uma linha, uma ferrovia ou uma garagem e as verificações aparecem aqui.",
   "checks.lastOpened": "como na última abertura",
   "checks.ruleDetail": "Regra: {rule} · {cite}",
+  "checkRule.stop_spacing": "Distância entre paragens",
+  "checks.spacingShort":
+    "{line}: as paragens {from} e {to} estão a {distance}, mais perto do que a distância mínima de {limit}.",
+  "checks.spacingLong":
+    "{line}: as paragens {from} e {to} estão a {distance}, mais longe do que a distância máxima de {limit}.",
   "checkRule.curve_radius": "Raio de curva",
   "checkRule.gradient": "Rampa máxima",
   "checkRule.platform_length": "Comprimento da plataforma para o comboio mais longo",

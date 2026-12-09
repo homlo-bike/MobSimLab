@@ -392,6 +392,9 @@ export const pl: Messages = {
   "prefs.checkRecommendation": "Zalecenie",
   "prefs.rulesNoRailMode":
     "Projekt nie używa żadnego rodzaju transportu szynowego, więc nie ma wartości projektowych kolei do ustawienia.",
+  "prefs.spacingMin": "Najkrótsza",
+  "prefs.spacingMax": "Najdłuższa",
+  "prefs.spacingLibrary": "Biblioteka założeń: {low}–{high} m",
   "prefs.rulesLibrary": "Biblioteka założeń: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteka założeń: {value} {unit} (zakres {low}–{high})",
   "prefs.demandTitle": "Model popytu",

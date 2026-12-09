@@ -9,6 +9,11 @@ export const workspaceUiTa = {
     "இன்னும் சரிபார்க்க எதுவும் இல்லை. ஒரு வழித்தடம், ரயில்பாதை அல்லது பணிமனையை வரையுங்கள், அதன் சரிபார்ப்புகள் இங்கே தோன்றும்.",
   "checks.lastOpened": "கடைசியாகத் திறந்தபோது இருந்தபடி",
   "checks.ruleDetail": "விதி: {rule} · {cite}",
+  "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
+  "checks.spacingShort":
+    "{line}: நிறுத்தங்கள் {from}, {to} இடையே {distance} தூரம் உள்ளது; இது குறைந்தபட்ச தூரமான {limit}-ஐ விடக் குறைவு.",
+  "checks.spacingLong":
+    "{line}: நிறுத்தங்கள் {from}, {to} இடையே {distance} தூரம் உள்ளது; இது அதிகபட்ச தூரமான {limit}-ஐ விட அதிகம்.",
   "checkRule.curve_radius": "வளைவு ஆரம்",
   "checkRule.gradient": "அதிகபட்ச சரிவு",
   "checkRule.platform_length": "மிக நீளமான ரயிலுக்கான நடைமேடை நீளம்",

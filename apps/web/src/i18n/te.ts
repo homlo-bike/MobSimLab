@@ -391,6 +391,9 @@ export const te: Messages = {
   "prefs.checkRecommendation": "సిఫార్సు",
   "prefs.rulesNoRailMode":
     "ప్రాజెక్ట్ ఏ రైలు విధానాన్నీ వాడదు, కాబట్టి సెట్ చేయాల్సిన రైలు డిజైన్ విలువలు లేవు.",
+  "prefs.spacingMin": "కనిష్ఠ",
+  "prefs.spacingMax": "గరిష్ఠ",
+  "prefs.spacingLibrary": "అంచనాల గ్రంథాలయం: {low}–{high} మీ",
   "prefs.rulesLibrary": "ఊహల గ్రంథాలయం: {value} {unit}",
   "prefs.rulesLibraryRange": "ఊహల గ్రంథాలయం: {value} {unit} (పరిధి {low}–{high})",
   "prefs.demandTitle": "డిమాండ్ నమూనా",

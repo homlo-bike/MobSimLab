@@ -392,6 +392,9 @@ export const ur: Messages = {
   "prefs.checkRecommendation": "سفارش",
   "prefs.rulesNoRailMode":
     "منصوبہ کوئی ریل ذریعہ استعمال نہیں کرتا، اس لیے طے کرنے کے لیے کوئی ریل ڈیزائن اقدار نہیں ہیں۔",
+  "prefs.spacingMin": "کم ترین",
+  "prefs.spacingMax": "زیادہ ترین",
+  "prefs.spacingLibrary": "مفروضات کی لائبریری: {low}–{high} میٹر",
   "prefs.rulesLibrary": "مفروضات کی لائبریری: {value} {unit}",
   "prefs.rulesLibraryRange": "مفروضات کی لائبریری: {value} {unit} (حد {low}–{high})",
   "prefs.demandTitle": "طلب کا ماڈل",

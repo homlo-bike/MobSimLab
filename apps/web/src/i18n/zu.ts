@@ -398,6 +398,9 @@ export const zu: Messages = {
   "prefs.checkRecommendation": "Isincomo",
   "prefs.rulesNoRailMode":
     "Iphrojekthi ayisebenzisi indlela kaloliwe, ngakho awekho amanani okuklama kaloliwe okufanele asethwe.",
+  "prefs.spacingMin": "Okufushane kakhulu",
+  "prefs.spacingMax": "Okude kakhulu",
+  "prefs.spacingLibrary": "Umtapo wokucabanga: {low}–{high} m",
   "prefs.rulesLibrary": "Umtapo wolwazi wemicabango: {value} {unit}",
   "prefs.rulesLibraryRange": "Umtapo wolwazi wemicabango: {value} {unit} (ububanzi {low}–{high})",
   "prefs.demandTitle": "Imodeli yesidingo",

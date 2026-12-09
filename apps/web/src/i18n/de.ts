@@ -398,6 +398,9 @@ export const de: Messages = {
   "prefs.checkRecommendation": "Empfehlung",
   "prefs.rulesNoRailMode":
     "Das Projekt nutzt keine Schienenverkehrsart, daher gibt es keine Schienen-Entwurfswerte.",
+  "prefs.spacingMin": "Kürzester",
+  "prefs.spacingMax": "Längster",
+  "prefs.spacingLibrary": "Annahmenbibliothek: {low}–{high} m",
   "prefs.rulesLibrary": "Annahmenbibliothek: {value} {unit}",
   "prefs.rulesLibraryRange": "Annahmenbibliothek: {value} {unit} (Bereich {low}–{high})",
   "prefs.demandTitle": "Nachfragemodell",

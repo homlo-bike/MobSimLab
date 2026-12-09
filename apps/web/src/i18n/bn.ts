@@ -390,6 +390,9 @@ export const bn: Messages = {
   "prefs.checkRecommendation": "সুপারিশ",
   "prefs.rulesNoRailMode":
     "প্রকল্পটি কোনো রেল মাধ্যম ব্যবহার করে না, তাই নির্ধারণের মতো কোনো রেল নকশার মান নেই।",
+  "prefs.spacingMin": "সর্বনিম্ন",
+  "prefs.spacingMax": "সর্বোচ্চ",
+  "prefs.spacingLibrary": "অনুমান লাইব্রেরি: {low}–{high} মি",
   "prefs.rulesLibrary": "অনুমান লাইব্রেরি: {value} {unit}",
   "prefs.rulesLibraryRange": "অনুমান লাইব্রেরি: {value} {unit} (পরিসর {low}–{high})",
   "prefs.demandTitle": "চাহিদা মডেল",

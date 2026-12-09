@@ -9,6 +9,11 @@ export const workspaceUiFa = {
     "هنوز چیزی برای بررسی نیست. یک خط، راه‌آهن یا پارکینگ بکشید تا بررسی‌هایش اینجا نمایش داده شود.",
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
+  "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
+  "checks.spacingShort":
+    "{line}: ایستگاه‌های {from} و {to} {distance} از هم فاصله دارند، نزدیک‌تر از کمترین فاصلهٔ {limit}.",
+  "checks.spacingLong":
+    "{line}: ایستگاه‌های {from} و {to} {distance} از هم فاصله دارند، دورتر از بیشترین فاصلهٔ {limit}.",
   "checkRule.curve_radius": "شعاع قوس",
   "checkRule.gradient": "بیشینهٔ شیب",
   "checkRule.platform_length": "طول سکو برای بلندترین قطار",

@@ -390,6 +390,9 @@ export const kk: Messages = {
   "prefs.checkRecommendation": "Ұсыныс",
   "prefs.rulesNoRailMode":
     "Жоба ешбір рельсті көлік түрін пайдаланбайды, сондықтан орнатылатын рельс жобалау мәндері жоқ.",
+  "prefs.spacingMin": "Ең қысқа",
+  "prefs.spacingMax": "Ең ұзын",
+  "prefs.spacingLibrary": "Болжамдар кітапханасы: {low}–{high} м",
   "prefs.rulesLibrary": "Болжамдар кітапханасы: {value} {unit}",
   "prefs.rulesLibraryRange": "Болжамдар кітапханасы: {value} {unit} (ауқым {low}–{high})",
   "prefs.demandTitle": "Сұраныс моделі",

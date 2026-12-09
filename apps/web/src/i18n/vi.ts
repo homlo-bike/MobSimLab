@@ -390,6 +390,9 @@ export const vi: Messages = {
   "prefs.checkRecommendation": "Khuyến nghị",
   "prefs.rulesNoRailMode":
     "Dự án không dùng phương thức đường sắt nào, nên không có giá trị thiết kế đường sắt để đặt.",
+  "prefs.spacingMin": "Ngắn nhất",
+  "prefs.spacingMax": "Dài nhất",
+  "prefs.spacingLibrary": "Thư viện giả định: {low}–{high} m",
   "prefs.rulesLibrary": "Thư viện giả định: {value} {unit}",
   "prefs.rulesLibraryRange": "Thư viện giả định: {value} {unit} (khoảng {low}–{high})",
   "prefs.demandTitle": "Mô hình nhu cầu",

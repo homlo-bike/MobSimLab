@@ -9,6 +9,11 @@ export const workspaceUiZu = {
     "Akukho okokuhlola okwamanje. Dweba ulayini, ujantshi noma idepho, ukuhlola kwakho kuzovela lapha.",
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
+  "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
+  "checks.spacingShort":
+    "{line}: izitobhi {from} no-{to} ziqhelelene ngo-{distance}, zisondelene kunebanga elifushane kakhulu lika-{limit}.",
+  "checks.spacingLong":
+    "{line}: izitobhi {from} no-{to} ziqhelelene ngo-{distance}, zikude kunebanga elide kakhulu lika-{limit}.",
   "checkRule.curve_radius": "Irediyasi yejika",
   "checkRule.gradient": "Ukuthambeka okukhulu",
   "checkRule.platform_length": "Ubude benkundla yesitimela eside kakhulu",

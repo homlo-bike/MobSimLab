@@ -394,6 +394,9 @@ export const id: Messages = {
   "prefs.checkRecommendation": "Rekomendasi",
   "prefs.rulesNoRailMode":
     "Proyek tidak memakai moda rel apa pun, jadi tidak ada nilai desain rel yang perlu diatur.",
+  "prefs.spacingMin": "Terpendek",
+  "prefs.spacingMax": "Terpanjang",
+  "prefs.spacingLibrary": "Pustaka asumsi: {low}–{high} m",
   "prefs.rulesLibrary": "Pustaka asumsi: {value} {unit}",
   "prefs.rulesLibraryRange": "Pustaka asumsi: {value} {unit} (rentang {low}–{high})",
   "prefs.demandTitle": "Model permintaan",

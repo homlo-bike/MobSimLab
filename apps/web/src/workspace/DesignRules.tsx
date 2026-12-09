@@ -1,6 +1,9 @@
 import { type ReactNode, useId, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import { RAIL_MODES } from "../features/railways/modes";
+import { MODES as STREET_MODES } from "../features/street-lines/modes";
+import { spacingGuidance } from "../features/walk/model";
+import { SPACING_PREF } from "../features/walk/spacingChecks";
 import {
   DESIGN_RULES,
   type DesignRule,
@@ -72,7 +75,16 @@ export function DesignRulesSection({
                 setting={settings[rule.id] ?? null}
                 editable={editable}
                 onChange={(v) => onPreferences(withCheckSetting(preferences, rule.id, v))}
-              />
+              >
+                {rule.id === "stop_spacing" && (
+                  <SpacingFields
+                    modes={projectModes.map(libraryMode)}
+                    preferences={preferences}
+                    editable={editable}
+                    onPreferences={onPreferences}
+                  />
+                )}
+              </CheckRuleField>
             ))}
           </div>
         </>
@@ -155,11 +167,14 @@ function CheckRuleField({
   setting,
   editable,
   onChange,
+  children,
 }: {
   rule: CheckRule;
   setting: CheckSetting | null;
   editable: boolean;
   onChange: (v: CheckSetting | null) => void;
+  /** The rule's own values, below it. */
+  children?: ReactNode;
 }) {
   const { t } = useI18n();
   const id = useId();
@@ -185,6 +200,103 @@ function CheckRuleField({
           ))}
         </select>
       </div>
+      {children}
+    </div>
+  );
+}
+
+/** Message keys of every mode's name, street and rail. */
+const MODE_LABEL: Record<string, MessageKey> = {
+  ...Object.fromEntries(Object.entries(STREET_MODES).map(([id, m]) => [id, m.label])),
+  ...Object.fromEntries(RAIL_MODES.map((m) => [m.id, m.label])),
+};
+
+/**
+ * Purpose: the stop spacing range of each mode the project uses: the shortest and longest distance between
+ * consecutive stops before Checks flags them, with the library's range beside them and a way back to it.
+ */
+function SpacingFields({
+  modes,
+  preferences,
+  editable,
+  onPreferences,
+}: {
+  modes: readonly string[];
+  preferences: PreferencesDoc | null;
+  editable: boolean;
+  onPreferences: (doc: PreferencesDoc) => void;
+}) {
+  const { t } = useI18n();
+  const shown = [...new Set(modes)].filter((m) => spacingGuidance(m) && MODE_LABEL[m]);
+  return (
+    <div className="flex w-full flex-col gap-1">
+      {shown.map((m) => {
+        const [low, , high] = spacingGuidance(m)!;
+        const ids = [`${SPACING_PREF.min}.${m}`, `${SPACING_PREF.max}.${m}`] as const;
+        const own = ids.map((id) => prefValue(preferences, id));
+        return (
+          <div key={m} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+            <span className="min-w-32">{t(MODE_LABEL[m]!)}</span>
+            {ids.map((id, k) => (
+              <SpacingInput
+                key={id}
+                label={`${t(MODE_LABEL[m]!)}: ${t(k === 0 ? "prefs.spacingMin" : "prefs.spacingMax")}`}
+                value={own[k] ?? (k === 0 ? low : high)}
+                editable={editable}
+                onChange={(v) => onPreferences(withPref(preferences, id, v))}
+              />
+            ))}
+            <span className="text-slate-600">m</span>
+            <span className="text-slate-500">
+              {t("prefs.spacingLibrary", { low: num(low), high: num(high) })}
+            </span>
+            {editable && (own[0] !== undefined || own[1] !== undefined) && (
+              <button
+                type="button"
+                className="min-h-10 text-blue-700 underline"
+                onClick={() => onPreferences(withPref(withPref(preferences, ids[0], null), ids[1], null))}
+              >
+                {t("prefs.delayReset")}
+              </button>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Purpose: one number of a stop spacing range; a blank or invalid entry is not saved. */
+function SpacingInput({
+  label,
+  value,
+  editable,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  editable: boolean;
+  onChange: (v: number) => void;
+}) {
+  const [text, setText] = useState<string | null>(null);
+  return (
+    <div className="field w-24">
+      <input
+        type="number"
+        inputMode="decimal"
+        min={0}
+        step="any"
+        aria-label={label}
+        disabled={!editable}
+        value={text ?? num(value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          const n = Number(e.target.value.replace(",", "."));
+          if (e.target.value.trim() !== "" && Number.isFinite(n) && n > 0) onChange(n);
+        }}
+        onBlur={() => setText(null)}
+        className="text-end"
+      />
     </div>
   );
 }

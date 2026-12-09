@@ -393,6 +393,9 @@ export const ig: Messages = {
   "prefs.checkRecommendation": "Ndụmọdụ",
   "prefs.rulesNoRailMode":
     "Ọrụ ahụ anaghị eji ụzọ ụgbọ okporo ígwè ọ bụla, ya mere enweghị ụkpụrụ nhazi okporo ígwè a ga-edozi.",
+  "prefs.spacingMin": "Kacha nso",
+  "prefs.spacingMax": "Kacha anya",
+  "prefs.spacingLibrary": "Ọbá echiche: {low}–{high} m",
   "prefs.rulesLibrary": "Ọbá akwụkwọ echiche: {value} {unit}",
   "prefs.rulesLibraryRange": "Ọbá akwụkwọ echiche: {value} {unit} (oke {low}–{high})",
   "prefs.demandTitle": "Ụdị ọchịchọ njem",

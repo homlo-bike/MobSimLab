@@ -9,6 +9,11 @@ export const workspaceUiEn = {
   "checks.none": "Nothing to check yet. Draw a line, a railway or a depot and its checks appear here.",
   "checks.lastOpened": "as when last open",
   "checks.ruleDetail": "Rule: {rule} · {cite}",
+  "checkRule.stop_spacing": "Stop spacing",
+  "checks.spacingShort":
+    "{line}: stops {from} and {to} are {distance} apart, closer than the shortest spacing of {limit}.",
+  "checks.spacingLong":
+    "{line}: stops {from} and {to} are {distance} apart, further than the longest spacing of {limit}.",
   "checkRule.curve_radius": "Curve radius",
   "checkRule.gradient": "Maximum gradient",
   "checkRule.platform_length": "Platform length for the longest train",

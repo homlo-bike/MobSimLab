@@ -14,6 +14,28 @@
 #   sources   ids from sources.yaml
 #   check     read | secondary | unverified (as for parameter values)
 
+- id: stop_spacing
+  label: Stop spacing
+  modes:
+    [
+      bus,
+      brt,
+      trolleybus,
+      intercity_bus,
+      tram,
+      light_rail,
+      metro,
+      commuter_rail,
+      regional_rail,
+      long_distance_rail,
+      high_speed_rail,
+    ]
+  messages:
+    - web.stop_spacing
+  cite: TCQSM
+  sources: [tcqsm3]
+  check: unverified
+
 - id: curve_radius
   label: Curve radius
   modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]

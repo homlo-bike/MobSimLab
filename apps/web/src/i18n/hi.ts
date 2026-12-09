@@ -391,6 +391,9 @@ export const hi: Messages = {
   "prefs.checkRecommendation": "सुझाव",
   "prefs.rulesNoRailMode":
     "परियोजना कोई रेल साधन उपयोग नहीं करती, इसलिए तय करने के लिए कोई रेल डिज़ाइन मान नहीं हैं।",
+  "prefs.spacingMin": "न्यूनतम",
+  "prefs.spacingMax": "अधिकतम",
+  "prefs.spacingLibrary": "मान्यता पुस्तकालय: {low}–{high} मी",
   "prefs.rulesLibrary": "धारणा पुस्तकालय: {value} {unit}",
   "prefs.rulesLibraryRange": "धारणा पुस्तकालय: {value} {unit} (सीमा {low}–{high})",
   "prefs.demandTitle": "मांग मॉडल",

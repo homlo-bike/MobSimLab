@@ -390,6 +390,9 @@ export const mr: Messages = {
   "prefs.checkRecommendation": "शिफारस",
   "prefs.rulesNoRailMode":
     "प्रकल्प कोणताही रेल्वे प्रकार वापरत नाही, त्यामुळे ठरवण्यासाठी रेल्वे रचना मूल्ये नाहीत.",
+  "prefs.spacingMin": "किमान",
+  "prefs.spacingMax": "कमाल",
+  "prefs.spacingLibrary": "गृहीतक ग्रंथालय: {low}–{high} मी",
   "prefs.rulesLibrary": "गृहीतकांचे ग्रंथालय: {value} {unit}",
   "prefs.rulesLibraryRange": "गृहीतकांचे ग्रंथालय: {value} {unit} (श्रेणी {low}–{high})",
   "prefs.demandTitle": "मागणी मॉडेल",

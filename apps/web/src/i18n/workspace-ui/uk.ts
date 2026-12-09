@@ -9,6 +9,11 @@ export const workspaceUiUk = {
     "Поки що нічого перевіряти. Намалюйте лінію, залізницю або депо, і перевірки з’являться тут.",
   "checks.lastOpened": "станом на останнє відкриття",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
+  "checkRule.stop_spacing": "Відстань між зупинками",
+  "checks.spacingShort":
+    "{line}: зупинки {from} і {to} розташовані за {distance} одна від одної — ближче за найменшу відстань {limit}.",
+  "checks.spacingLong":
+    "{line}: зупинки {from} і {to} розташовані за {distance} одна від одної — далі за найбільшу відстань {limit}.",
   "checkRule.curve_radius": "Радіус кривої",
   "checkRule.gradient": "Найбільший ухил",
   "checkRule.platform_length": "Довжина платформи для найдовшого поїзда",
