@@ -11,6 +11,9 @@ export const workspaceUiKo = {
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
   "checkRule.stop_near_junction": "교차로 바로 앞 정류장",
+  "checks.customGroup": "자체 규칙",
+  "checks.customMin": "{rule}: {what}은(는) {value}로 최솟값 {limit}보다 작습니다.",
+  "checks.customMax": "{rule}: {what}은(는) {value}로 최댓값 {limit}보다 큽니다.",
   "checkRule.brt_corridor": "BRT 회랑 배치",
   "checks.brtSide":
     "{line}: 전용로가 연석 쪽에 있어 회전·주차 차량과 화물 하역이 방해합니다. BRT Standard는 도로 중앙의 전용로에 가장 높은 점수를 줍니다.",

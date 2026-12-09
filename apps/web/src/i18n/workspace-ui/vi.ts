@@ -11,6 +11,9 @@ export const workspaceUiVi = {
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checks.customGroup": "Quy tắc riêng",
+  "checks.customMin": "{rule}: {what} là {value}, nhỏ hơn mức tối thiểu {limit}.",
+  "checks.customMax": "{rule}: {what} là {value}, lớn hơn mức tối đa {limit}.",
   "checkRule.brt_corridor": "Bố trí hành lang BRT",
   "checks.brtSide":
     "{line}: làn xe buýt chạy dọc mép đường, nơi xe rẽ, xe đỗ và giao hàng gây cản trở. BRT Standard chấm điểm cao nhất cho làn ở giữa đường.",
