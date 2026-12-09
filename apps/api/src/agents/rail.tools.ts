@@ -102,16 +102,96 @@ const trackFields = {
   land: z.boolean().optional().describe("runs outside public roads and needs land bought"),
   mode: mode.nullable().optional(),
   note: note.optional(),
+  radius_start_m: z
+    .number()
+    .min(10)
+    .max(20000)
+    .nullable()
+    .optional()
+    .describe("curve radius of the lead out of the start; null: the design's"),
+  radius_end_m: z.number().min(10).max(20000).nullable().optional().describe("the same at the end"),
+  lead_start_m: z.number().min(0).max(2000).optional().describe("straight length out of the start station"),
+  lead_end_m: z.number().min(0).max(2000).optional().describe("straight length into the end station"),
+  directions: z
+    .array(z.enum(["forward", "back", "both"]))
+    .max(2)
+    .optional()
+    .describe("per track (first: right track), the direction trains run; both: either way"),
+  storage_role: z
+    .enum(["layover", "overnight", "both"])
+    .nullable()
+    .optional()
+    .describe("storage tracks: what trains stand there for; null: inferred"),
+  renews_existing: z
+    .boolean()
+    .optional()
+    .describe("renews an existing railway on the same alignment (no warning that it lies on top of it)"),
+  single: z
+    .array(z.tuple([z.number().min(0), z.number().min(0)]))
+    .max(50)
+    .optional()
+    .describe("double track: stretches built as one track, [from, to] m along the track"),
 };
 const via = z
   .array(lonlat)
   .max(500)
   .describe("corner points the track bends at, in order; curves are fitted at each with the design's radius");
 const trackEnd = z
-  .union([z.strictObject({ station: elementId }), z.strictObject({ lonlat })])
+  .union([
+    z.strictObject({ station: elementId }),
+    z.strictObject({ lonlat }),
+    z.strictObject({
+      switch: elementId,
+      leg: z
+        .number()
+        .int()
+        .min(0)
+        .max(3)
+        .optional()
+        .describe("which free leg of the switch; default the first free one"),
+    }),
+  ])
   .describe(
-    "a station id (the track joins the station end that faces it), or a map point (a free track end)",
+    "a station id (the track joins the station end that faces it), a switch's free leg (a branch), or a map point (a free track end)",
   );
+
+const corners = z
+  .array(
+    z.strictObject({
+      lonlat,
+      radius_m: z
+        .number()
+        .min(10)
+        .max(20000)
+        .nullable()
+        .optional()
+        .describe("this curve's radius; null: the design's"),
+      transition_m: z
+        .number()
+        .min(0)
+        .max(1000)
+        .nullable()
+        .optional()
+        .describe("transition curve length on each side; null: the design's"),
+      level: level.nullable().optional().describe("the level the track is at this corner; null: the track's"),
+    }),
+  )
+  .max(500)
+  .describe(
+    "corner points with their own curve and level, in order; replaces all the corner points (like via)",
+  );
+const findingAt = z
+  .strictObject({
+    kind: z.enum(["curve", "gradient", "station_tracks"]),
+    track: elementId,
+    x: z.number(),
+    y: z.number(),
+  })
+  .describe("a finding's accept field, from the findings of check_railway or a railway tool, as it is");
+const facing = z
+  .union([z.literal(1), z.literal(-1)])
+  .describe("1: for trains running along the track's drawn direction; -1: against it");
+const signalKind = z.enum(["main", "block", "shunting", "distant", "speed", "speed_warning"]);
 
 const lineFields = {
   name: z.string().trim().min(1).max(120).optional(),
@@ -226,7 +306,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "The railway tool's checks of a project's saved railway, as its Checks list shows them: the railway built " +
         "with its terrain heights, its errors and warnings (curves, gradients, platforms, turnbacks, crossings…) with " +
-        "the station, track or switch each is about, its size, and the service lines the timetables cannot run yet.",
+        "the station, track or switch each is about, its size, and the service lines the timetables cannot run yet. " +
+        "Its catalogue lists what the tool builds with (turnouts, slip elements, trains of the vehicles the project " +
+        "uses) and the switches, signals, diamond crossings and yards drawn, with their ids.",
       inputSchema: { project_id: projectId },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -238,6 +320,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         findings: r.findings,
         line_problems: r.line_problems,
         ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+        catalogue: r.catalogue,
       };
     }),
   );
@@ -317,13 +400,16 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Change rail track",
       description:
         "Change a track of a project's railway: its corner points (via replaces them all), name, single or double " +
-        "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land and mode. " +
+        "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land, mode, " +
+        "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
+        "trains run on each track, its storage role and stretches built as one track. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
         track: elementId.describe("the track's id"),
         via: via.optional(),
+        corners: corners.optional(),
         ...trackFields,
       },
       annotations: write,
@@ -415,5 +501,303 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     run("project:write", (a: { project_id: string; base_version: number | null; line: string }) =>
       edit("remove_rail_service_line", a, { action: "remove_line", line: a.line }),
     ),
+  );
+
+  server.registerTool(
+    "add_rail_switch",
+    {
+      title: "Add rail switch",
+      description:
+        "Put a switch on a track of a project's railway, as the railway tool's Switch tool does: a turnout, a " +
+        "double junction, a crossover or a scissors crossover, at the track point nearest near (within 30 m). " +
+        "Crossovers take the length their element needs. element is a turnout id from check_railway's catalogue " +
+        "(default: the design's choice for the mode). A track can then branch from the turnout's free leg " +
+        "(add_rail_track from {switch}). Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        kind: z.enum(["turnout", "double_junction", "crossover", "scissors"]),
+        near: lonlat.describe("a point on the track, [longitude, latitude]"),
+        element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
+        side: z
+          .union([z.literal(1), z.literal(-1)])
+          .optional()
+          .describe("1: diverging to the left of the track's drawn direction; -1: to the right"),
+        note: note.optional(),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("add_rail_switch", a, { action: "add_switch", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "change_rail_switch",
+    {
+      title: "Change rail switch",
+      description:
+        "Change a switch of a project's railway: its turnout element, the side it diverges to, the direction it " +
+        "faces, flip a crossover, move it along its track (along_m), or its notes. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        switch: elementId.describe("the switch's id (check_railway's catalogue lists them)"),
+        element: z.string().max(100).optional(),
+        side: z.union([z.literal(1), z.literal(-1)]).optional(),
+        direction: z
+          .union([z.literal(1), z.literal(-1)])
+          .optional()
+          .describe("1: the diverging leg points along the track's drawn direction; -1: against it"),
+        flip: z.boolean().optional().describe("crossovers: mirror the crossing direction"),
+        along_m: z
+          .number()
+          .min(0)
+          .max(1_000_000)
+          .optional()
+          .describe("place along its track, m from its start"),
+        note: note.optional(),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("change_rail_switch", a, { action: "change_switch", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "add_rail_signal",
+    {
+      title: "Add rail signal",
+      description:
+        "Place a signal by the track nearest near, as the railway tool's Signal tool does (the engine generates " +
+        "main and block signals by itself; add one where the generated ones are not enough). Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        near: lonlat.describe("a point by the track, [longitude, latitude]"),
+        kind: signalKind.optional().describe("default main"),
+        facing: facing.optional(),
+        name: z.string().trim().max(60).optional(),
+        speed_kmh: z
+          .number()
+          .min(5)
+          .max(400)
+          .nullable()
+          .optional()
+          .describe("speed signals: the speed they show"),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("add_rail_signal", a, { action: "add_signal", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "change_rail_signal",
+    {
+      title: "Change rail signal",
+      description:
+        "Change a signal of a project's railway, generated or placed: move it (near), its kind, facing, name or " +
+        "speed. Changing a generated signal replaces it with a placed one, as in the tool. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        signal: elementId.describe("the signal's id (check_railway's catalogue lists them)"),
+        near: lonlat.optional(),
+        kind: signalKind.optional(),
+        facing: facing.optional(),
+        name: z.string().trim().max(60).optional(),
+        speed_kmh: z.number().min(5).max(400).nullable().optional(),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("change_rail_signal", a, { action: "change_signal", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "reset_rail_signals",
+    {
+      title: "Reset rail signals",
+      description:
+        "Remove every placed signal and bring back every generated one removed, as the railway tool's Reset " +
+        "signals does. Owners and Editors.",
+      inputSchema: { project_id: projectId, base_version: baseVersion },
+      annotations: remove,
+    },
+    run("project:write", (a: { project_id: string; base_version: number | null }) =>
+      edit("reset_rail_signals", a, { action: "reset_signals" }),
+    ),
+  );
+
+  server.registerTool(
+    "set_rail_yard",
+    {
+      title: "Set rail yard",
+      description:
+        "Make or change a depot yard of a project's railway, as the railway tool's Yards do: its name, the storage " +
+        "tracks it is made of, and whether it charges and cleans trains. Without yard, a new yard is made. Owners " +
+        "and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        yard: elementId.optional().describe("the yard's id to change; leave out to make a new yard"),
+        name: z.string().trim().max(120).optional(),
+        tracks: z.array(elementId).max(200).optional().describe("the storage tracks of the yard"),
+        charging: z.boolean().optional(),
+        cleaning: z.boolean().optional(),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("set_rail_yard", a, { action: "set_yard", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "remove_rail_yard",
+    {
+      title: "Remove rail yard",
+      description: "Remove a depot yard of a project's railway; its tracks stay. Owners and Editors.",
+      inputSchema: { project_id: projectId, base_version: baseVersion, yard: elementId },
+      annotations: remove,
+    },
+    run("project:write", (a: { project_id: string; base_version: number | null; yard: number }) =>
+      edit("remove_rail_yard", a, { action: "remove_yard", yard: a.yard }),
+    ),
+  );
+
+  server.registerTool(
+    "set_rail_slip",
+    {
+      title: "Set rail slip",
+      description:
+        "Put a single or double slip in a diamond crossing of a project's railway, so trains can turn between the " +
+        "crossing tracks, or take it out (element null). The diamonds and slip elements are in check_railway's " +
+        "catalogue. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        crossing: z
+          .string()
+          .min(1)
+          .max(100)
+          .describe("the diamond crossing's id from check_railway's catalogue"),
+        element: z
+          .string()
+          .max(100)
+          .nullable()
+          .describe("slip element id from the catalogue; null removes the slip"),
+        side: z
+          .number()
+          .int()
+          .min(0)
+          .max(1)
+          .optional()
+          .describe("single slips: which turning route (0 or 1)"),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("set_rail_slip", a, { action: "set_slip", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "accept_rail_finding",
+    {
+      title: "Accept rail finding",
+      description:
+        "Accept a finding of the railway tool with a reason, as its Checks' Accept does: a tight curve, a stretch " +
+        "steeper than the maximum gradient, or a bay or loop station track. Only findings with an accept field can " +
+        "be accepted; pass it as it is. The finding then no longer shows. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        finding: findingAt,
+        reason: z.string().trim().min(1).max(500).describe("why it is acceptable"),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("accept_rail_finding", a, { action: "accept_finding", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "withdraw_rail_finding",
+    {
+      title: "Withdraw accepted rail finding",
+      description:
+        "Withdraw the acceptance of a railway finding, so it shows again. Pass the accepted finding as " +
+        "accept_rail_finding took it. Owners and Editors.",
+      inputSchema: { project_id: projectId, base_version: baseVersion, finding: findingAt },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("withdraw_rail_finding", a, { action: "withdraw_finding", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
+    "publish_rail_timetable",
+    {
+      title: "Publish rail timetable",
+      description:
+        "Publish the timetable of a project's railway, as the railway tool's Publish does: the railway is built " +
+        "with every ground height, the network is checked, every day type with lines is planned with the " +
+        "project's calendar and running values, and the weekday's trains are saved as the project's rail " +
+        "timetable, which the Timetables tab, the runs and the exports use. Takes a while on large networks. The " +
+        "answer gives each line's trips, trains and running times with what could not run, and the network " +
+        "check's findings. Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion.describe(
+          "the version of the railway you checked (get_project or a railway tool gave it); the timetable is of that railway",
+        ),
+      },
+      annotations: write,
+    },
+    run("project:write", async (a: { project_id: string; base_version: number | null }) => {
+      let r;
+      try {
+        r = await d.projectRuns.railwayPublish(
+          {
+            ...actor,
+            agent: { connectionId: h.connectionId, client: h.clientName, tool: "publish_rail_timetable" },
+          },
+          a.project_id,
+          a.base_version,
+        );
+      } catch (e) {
+        if (e instanceof ConflictException)
+          throw new RailToolError(
+            "someone saved the railway or its timetable since you read it, so nothing was published; read the railway again and publish again",
+          );
+        throw e;
+      }
+      if (r.version === null)
+        return {
+          published: false,
+          error: r.error,
+          lines: r.lines,
+          checks: r.checks,
+          note: "Nothing was saved; the timetable the project had stays.",
+        };
+      return {
+        published: true,
+        kind: "rail-timetable",
+        version: r.version,
+        updated_at: r.updatedAt,
+        trips: r.trips,
+        days: r.days,
+        lines: r.lines,
+        checks: r.checks,
+        note: "Saved as the project's rail timetable. Everyone with the project open sees it; it is in the project's audit trail.",
+      };
+    }),
   );
 }

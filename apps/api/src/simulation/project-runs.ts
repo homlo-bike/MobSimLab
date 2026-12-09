@@ -124,6 +124,25 @@ export interface RailwayDone {
 /** A railway change as saved. */
 export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
 
+/** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
+export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & { catalogue: Record<string, unknown> };
+
+/** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
+export interface RailwayPublishDone {
+  timetable: unknown;
+  error: string | null;
+  lines: Record<string, unknown>[];
+  checks: { layer: number; severity: string; text: string; element: number | null }[];
+  days: string[];
+}
+
+/** A published timetable as saved. */
+export type RailwayPublished = Omit<RailwayPublishDone, "timetable"> & {
+  version: number | null;
+  updatedAt: string | null;
+  trips: number;
+};
+
 /** The page's data calls a build makes, by name. */
 export type DataCall = (name: string, args: unknown[]) => Promise<unknown>;
 
@@ -1027,10 +1046,7 @@ export class ProjectRunsService {
    * Output: the findings and the service lines that cannot run yet; null without a railway.
    * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
    */
-  async railwayChecks(
-    actor: ProjectActor,
-    projectId: string,
-  ): Promise<Omit<RailwayDone, "doc" | "made"> | null> {
+  async railwayChecks(actor: ProjectActor, projectId: string): Promise<RailwayChecked | null> {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
@@ -1042,6 +1058,56 @@ export class ProjectRunsService {
         `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
+  }
+
+  /**
+   * Purpose: publish the railway's timetable as the railway tool's Publish does (the bundle's `railwayPublish`:
+   * built with every terrain height, the network check, each day type planned) and save it as the project's
+   * `rail-timetable`, which the Timetables tab, the runs and the exports read.
+   * Inputs: the caller (Owner or Editor), the project, and the version of the railway the caller read, so that the
+   * timetable published is of the railway the caller checked.
+   * Output: the saved timetable's version and size, the line reports and the findings; version null when
+   * publishing failed (with why), and nothing is saved then.
+   * Throws: the projects service's refusal (404, 403, 409 when someone saved the railway or the timetable first);
+   * 400 when there is nothing to publish; 503 when the bundle is missing.
+   */
+  async railwayPublish(
+    actor: ProjectActor,
+    projectId: string,
+    baseVersion: number | null,
+  ): Promise<RailwayPublished> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all.railway?.version ?? null;
+    if (have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: RailwayPublishDone;
+    try {
+      done = await buildInThread<RailwayPublishDone>("railwayPublish", [docs, plugins], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the timetable could not be published: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { timetable, ...report } = done;
+    if (!timetable || done.error) return { ...report, version: null, updatedAt: null, trips: 0 };
+    const doc = DRAWING_KINDS["rail-timetable"].schema.parse(timetable);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(
+      actor,
+      projectId,
+      "rail-timetable",
+      doc,
+      all["rail-timetable"]?.version ?? null,
+    );
+    return { ...report, version: saved.version, updatedAt: saved.updatedAt, trips: doc.trips.length };
   }
 
   /**
