@@ -19,6 +19,7 @@
     "@nestjs/platform-express": "^12.3.2",
     "@nestjs/platform-socket.io": "12.3.2",
     "@nestjs/websockets": "12.3.2",
+    "@resvg/resvg-js": "2.6.2",
     "ajv": "^8.20.0",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",

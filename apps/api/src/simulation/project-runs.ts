@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
 import { gunzipSync } from "node:zlib";
+import { Resvg } from "@resvg/resvg-js";
 import {
   BadRequestException,
   Inject,
@@ -110,6 +111,7 @@ const api = {
   economy: call("economy"),
   heights: call("heights"),
   appraisal: call("appraisal"),
+  water: call("water"),
 };
 (async () => {
   try {
@@ -327,6 +329,25 @@ const ZONE_DOCS = [
   "demand",
 ] as const;
 
+/** Drawing kinds the Schematic tab's maps read. */
+const MAP_DOCS = ["railway", "street-lines", "plugin-lines", "preferences", "fleet", "schematic"] as const;
+
+/** Font the PNG's text is drawn with where the map's own (the system's sans-serif) is not installed. */
+const PNG_FONT = "DejaVu Sans";
+
+/**
+ * Purpose: an SVG drawn as a PNG on white, at `scale` times its size, as the page draws it on a canvas.
+ * Inputs: the SVG text and the scale. Output: the PNG's bytes.
+ */
+export function svgToPng(svg: string, scale: number): Uint8Array {
+  const r = new Resvg(svg, {
+    background: "#ffffff",
+    fitTo: { mode: "zoom", value: scale },
+    font: { loadSystemFonts: true, defaultFontFamily: PNG_FONT, sansSerifFamily: PNG_FONT },
+  });
+  return new Uint8Array(r.render().asPng());
+}
+
 /** A file the page would download, made on the server (apps/web/src/server/projectRuns.ts `ExportedFile`). */
 export interface ExportedFile {
   name: string;
@@ -449,6 +470,10 @@ export class ProjectRunsService {
           for (let i = 0; i < points.length; i += HEIGHTS_PER_CALL)
             out.push(...(await terrain.points(points.slice(i, i + HEIGHTS_PER_CALL), projectId)));
           return out;
+        }
+        case "water": {
+          const [w, so, e, n] = (args[0] as number[]).map(Number);
+          return JSON.parse(await this.streets.water([w!, so!, e!, n!], projectId)) as unknown;
         }
         case "population":
           return this.benefits.population(args[0] as { id: string; ring: [number, number][] }[]);
@@ -804,6 +829,36 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the road run's Parquet tables could not be made: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: the Schematic tab's network map or a line's strip map as Project preferences' Export section draws
+   * it, as SVG or PNG (the SVG drawn on white at twice its size, or more so names are 10 px; less for a very large
+   * map).
+   * Inputs: the caller (must be able to read the project), the project and what to draw.
+   * Output: the file, or null when the project has no lines (or not the one asked for).
+   * Throws: the projects service's refusal; 400 when the map failed; 503 when the bundle is missing.
+   */
+  async schematicMap(
+    actor: ProjectActor,
+    projectId: string,
+    ask: { line: string | null; format: "svg" | "png" },
+  ): Promise<ExportedFile | null> {
+    const drawn = (await this.exportOf(actor, projectId, "schematicMap", [ask], "the map", MAP_DOCS)) as
+      (ExportedFile & { png?: { scale: number; namePx: number } }) | null;
+    if (!drawn?.png) return drawn;
+    const { png, ...file } = drawn;
+    try {
+      const data = svgToPng(file.data as string, png.scale);
+      const px = Math.round(png.namePx * png.scale * 10) / 10;
+      const small =
+        px < 10 ? `the station names are ${px} px in the image: use the SVG for a sharper map` : null;
+      return { ...file, data, note: [file.note, small].filter(Boolean).join("; ") || null };
+    } catch (e) {
+      throw new BadRequestException(
+        `the map could not be drawn as a PNG: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }
