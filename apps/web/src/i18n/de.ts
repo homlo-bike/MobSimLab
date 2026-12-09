@@ -390,6 +390,17 @@ export const de: Messages = {
     "Die Werte, gegen die der Gleiseditor Zeichnungen prüft, je Schienenverkehrsmittel. Ändern Sie einen Wert für dieses Projekt oder behalten Sie den der Annahmenbibliothek.",
   "prefs.rulesMode": "Schienenverkehrsmittel",
   "prefs.rulesChanged": "{count} geändert",
+  "prefs.checksTitle": "Prüfungen",
+  "prefs.checksIntro":
+    "Die Entwurfsregeln, die das Prüfungsfenster für die Verkehrsarten des Projekts testet, mit den Richtlinien, aus denen sie stammen. Schalten Sie eine Regel aus oder zeigen Sie ihre Befunde immer als Fehler, Warnungen oder Empfehlungen.",
+  "prefs.checkAsFound": "Wie die Prüfung es findet",
+  "prefs.checkOff": "Aus",
+  "prefs.checkRecommendation": "Empfehlung",
+  "prefs.rulesNoRailMode":
+    "Das Projekt nutzt keine Schienenverkehrsart, daher gibt es keine Schienen-Entwurfswerte.",
+  "prefs.spacingMin": "Kürzester",
+  "prefs.spacingMax": "Längster",
+  "prefs.spacingLibrary": "Annahmenbibliothek: {low}–{high} m",
   "prefs.rulesLibrary": "Annahmenbibliothek: {value} {unit}",
   "prefs.rulesLibraryRange": "Annahmenbibliothek: {value} {unit} (Bereich {low}–{high})",
   "prefs.demandTitle": "Nachfragemodell",

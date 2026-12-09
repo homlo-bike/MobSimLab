@@ -383,6 +383,17 @@ export const te: Messages = {
     "ప్రతి రైలు విధానానికి రైల్వే ఎడిటర్ డ్రాయింగ్‌లను తనిఖీ చేసే విలువలు. ఈ ప్రాజెక్ట్ కోసం ఒక విలువను మార్చండి, లేదా ఊహల గ్రంథాలయం విలువను ఉంచండి.",
   "prefs.rulesMode": "రైలు విధానం",
   "prefs.rulesChanged": "మార్చినవి: {count}",
+  "prefs.checksTitle": "తనిఖీలు",
+  "prefs.checksIntro":
+    "ప్రాజెక్ట్ రవాణా విధానాల కోసం తనిఖీల ప్యానెల్ పరీక్షించే డిజైన్ నియమాలు, అవి వచ్చిన మార్గదర్శకాలతో. ఒక నియమాన్ని ఆపివేయండి, లేదా దాని ఫలితాలను ఎల్లప్పుడూ లోపాలు, హెచ్చరికలు లేదా సిఫార్సులుగా చూపండి.",
+  "prefs.checkAsFound": "తనిఖీ కనుగొన్నట్లు",
+  "prefs.checkOff": "ఆఫ్",
+  "prefs.checkRecommendation": "సిఫార్సు",
+  "prefs.rulesNoRailMode":
+    "ప్రాజెక్ట్ ఏ రైలు విధానాన్నీ వాడదు, కాబట్టి సెట్ చేయాల్సిన రైలు డిజైన్ విలువలు లేవు.",
+  "prefs.spacingMin": "కనిష్ఠ",
+  "prefs.spacingMax": "గరిష్ఠ",
+  "prefs.spacingLibrary": "అంచనాల గ్రంథాలయం: {low}–{high} మీ",
   "prefs.rulesLibrary": "ఊహల గ్రంథాలయం: {value} {unit}",
   "prefs.rulesLibraryRange": "ఊహల గ్రంథాలయం: {value} {unit} (పరిధి {low}–{high})",
   "prefs.demandTitle": "డిమాండ్ నమూనా",

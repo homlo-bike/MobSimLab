@@ -384,6 +384,17 @@ export const pl: Messages = {
     "Wartości, według których edytor kolejowy sprawdza rysunki, dla każdego środka transportu szynowego. Zmień wartość dla tego projektu lub zachowaj wartość z biblioteki założeń.",
   "prefs.rulesMode": "Transport szynowy",
   "prefs.rulesChanged": "zmienione: {count}",
+  "prefs.checksTitle": "Kontrole",
+  "prefs.checksIntro":
+    "Zasady projektowe, które panel Kontrole sprawdza dla rodzajów transportu w projekcie, wraz z wytycznymi, z których pochodzą. Wyłącz zasadę albo zawsze pokazuj jej wyniki jako błędy, ostrzeżenia lub zalecenia.",
+  "prefs.checkAsFound": "Tak, jak wykryje kontrola",
+  "prefs.checkOff": "Wyłączona",
+  "prefs.checkRecommendation": "Zalecenie",
+  "prefs.rulesNoRailMode":
+    "Projekt nie używa żadnego rodzaju transportu szynowego, więc nie ma wartości projektowych kolei do ustawienia.",
+  "prefs.spacingMin": "Najkrótsza",
+  "prefs.spacingMax": "Najdłuższa",
+  "prefs.spacingLibrary": "Biblioteka założeń: {low}–{high} m",
   "prefs.rulesLibrary": "Biblioteka założeń: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteka założeń: {value} {unit} (zakres {low}–{high})",
   "prefs.demandTitle": "Model popytu",

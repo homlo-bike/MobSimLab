@@ -385,6 +385,17 @@ export const ig: Messages = {
     "Ụkpụrụ ndị onye ndezi ụzọ ụgbọ oloko ji enyocha ihe osise, maka ụdị ụgbọ oloko ọ bụla. Gbanwee ụkpụrụ maka ọrụ a, ma ọ bụ debe nke ọbá akwụkwọ echiche.",
   "prefs.rulesMode": "Ụdị ụgbọ oloko",
   "prefs.rulesChanged": "agbanwere: {count}",
+  "prefs.checksTitle": "Nlele",
+  "prefs.checksIntro":
+    "Iwu nhazi nke ogwe Nlele na-anwale maka ụzọ njem nke ọrụ ahụ, ya na ntuziaka ha si na ya. Gbanyụọ iwu, ma ọ bụ gosi nchọpụta ya mgbe niile dị ka njehie, ịdọ aka na ntị ma ọ bụ ndụmọdụ.",
+  "prefs.checkAsFound": "Dị ka nlele chọtara ya",
+  "prefs.checkOff": "Agbanyụọla",
+  "prefs.checkRecommendation": "Ndụmọdụ",
+  "prefs.rulesNoRailMode":
+    "Ọrụ ahụ anaghị eji ụzọ ụgbọ okporo ígwè ọ bụla, ya mere enweghị ụkpụrụ nhazi okporo ígwè a ga-edozi.",
+  "prefs.spacingMin": "Kacha nso",
+  "prefs.spacingMax": "Kacha anya",
+  "prefs.spacingLibrary": "Ọbá echiche: {low}–{high} m",
   "prefs.rulesLibrary": "Ọbá akwụkwọ echiche: {value} {unit}",
   "prefs.rulesLibraryRange": "Ọbá akwụkwọ echiche: {value} {unit} (oke {low}–{high})",
   "prefs.demandTitle": "Ụdị ọchịchọ njem",

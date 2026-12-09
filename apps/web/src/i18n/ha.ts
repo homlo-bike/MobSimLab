@@ -385,6 +385,17 @@ export const ha: Messages = {
     "Ƙimomin da editan layin dogo ke duba zane-zane da su, ga kowane nau'in layin dogo. Canza ƙima don wannan aikin, ko ka riƙe ta ɗakin zato.",
   "prefs.rulesMode": "Nau'in layin dogo",
   "prefs.rulesChanged": "an canza: {count}",
+  "prefs.checksTitle": "Bincike",
+  "prefs.checksIntro":
+    "Dokokin ƙira da allon Bincike ke gwadawa ga hanyoyin sufuri na aikin, tare da jagororin da suka fito daga ciki. Kashe doka, ko nuna sakamakonta koyaushe a matsayin kurakurai, gargaɗi ko shawarwari.",
+  "prefs.checkAsFound": "Kamar yadda bincike ya samu",
+  "prefs.checkOff": "A kashe",
+  "prefs.checkRecommendation": "Shawara",
+  "prefs.rulesNoRailMode":
+    "Aikin ba ya amfani da kowace hanyar layin dogo, don haka babu ƙimomin ƙirar layin dogo da za a saita.",
+  "prefs.spacingMin": "Mafi gajarta",
+  "prefs.spacingMax": "Mafi tsawo",
+  "prefs.spacingLibrary": "Ɗakin zato: {low}–{high} m",
   "prefs.rulesLibrary": "Ɗakin zato: {value} {unit}",
   "prefs.rulesLibraryRange": "Ɗakin zato: {value} {unit} (iyaka {low}–{high})",
   "prefs.demandTitle": "Tsarin buƙatar tafiya",

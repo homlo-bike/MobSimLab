@@ -382,6 +382,17 @@ export const vi: Messages = {
     "Các giá trị mà trình chỉnh sửa đường sắt dùng để kiểm tra bản vẽ, cho từng phương thức đường sắt. Thay đổi một giá trị cho dự án này, hoặc giữ giá trị của thư viện giả định.",
   "prefs.rulesMode": "Phương thức đường sắt",
   "prefs.rulesChanged": "đã đổi {count}",
+  "prefs.checksTitle": "Kiểm tra",
+  "prefs.checksIntro":
+    "Các quy tắc thiết kế mà bảng Kiểm tra áp dụng cho các phương thức của dự án, kèm hướng dẫn mà chúng dựa vào. Tắt một quy tắc, hoặc luôn hiển thị kết quả của nó dưới dạng lỗi, cảnh báo hoặc khuyến nghị.",
+  "prefs.checkAsFound": "Như kiểm tra phát hiện",
+  "prefs.checkOff": "Tắt",
+  "prefs.checkRecommendation": "Khuyến nghị",
+  "prefs.rulesNoRailMode":
+    "Dự án không dùng phương thức đường sắt nào, nên không có giá trị thiết kế đường sắt để đặt.",
+  "prefs.spacingMin": "Ngắn nhất",
+  "prefs.spacingMax": "Dài nhất",
+  "prefs.spacingLibrary": "Thư viện giả định: {low}–{high} m",
   "prefs.rulesLibrary": "Thư viện giả định: {value} {unit}",
   "prefs.rulesLibraryRange": "Thư viện giả định: {value} {unit} (khoảng {low}–{high})",
   "prefs.demandTitle": "Mô hình nhu cầu",
