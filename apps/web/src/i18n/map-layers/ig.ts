@@ -40,6 +40,7 @@ export const mapLayersIg: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Ebe nchekwa",
   "layers.element.streetSetups": "Nhazi okporo ụzọ",
   "layers.element.regions": "Mpaghara",
+  "layers.element.comments": "Nkọwa na maapụ",
   "layers.helper.buildings": "Ụlọ dị nso n'akụrụngwa",
   "layers.helper.streets": "Okporo ụzọ ndị ụzọ na-eji",
   "layers.tag.street": "Nhazi okporo ụzọ",

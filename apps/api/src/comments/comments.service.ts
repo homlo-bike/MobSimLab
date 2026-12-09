@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import {
   BadRequestException,
   ForbiddenException,
@@ -20,6 +21,8 @@ const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
 /**
  * Objects a comment can be on (10 §1.2): the railway tool's stations, tracks, switches and signals, the street
  * lines, the railway tool's service lines and the depots. Ids are the ids those editors give their objects.
+ * Placed on the map (migration 0039): a map pin (its id made by the server), an OpenStreetMap street (the way's
+ * id) and a junction (its OSM node ids, smallest first, joined by commas). These keep a point, so they show where they were whatever the map data says now.
  */
 export const COMMENT_OBJECT_TYPES = [
   "station",
@@ -29,8 +32,28 @@ export const COMMENT_OBJECT_TYPES = [
   "street-line",
   "service-line",
   "depot",
+  "map-pin",
+  "street",
+  "junction",
 ] as const;
 export type CommentObjectType = (typeof COMMENT_OBJECT_TYPES)[number];
+
+/** Objects placed on the map: a new thread on one gives the point it is at. */
+export const PLACED_OBJECT_TYPES: readonly CommentObjectType[] = ["map-pin", "street", "junction"];
+
+/** Ids a street or junction must have: an OSM way id, or OSM node ids joined by commas. */
+const PLACED_ID: Partial<Record<CommentObjectType, RegExp>> = {
+  street: /^[1-9][0-9]{0,18}$/,
+  junction: /^[1-9][0-9]{0,18}(,[1-9][0-9]{0,18})*$/,
+};
+
+/** Refusal of a new pin, street or junction thread without its point, or an id that is not OSM's. */
+export const NEEDS_POINT = "a map pin, street or junction comment needs the point it is at";
+export const BAD_STREET_ID =
+  "a street is known by its OpenStreetMap way id, a junction by its node ids joined by commas";
+
+/** A point, WGS84 longitude and latitude. */
+export type CommentPoint = [number, number];
 
 /**
  * The status of a thread, kept on its first comment (migration 0038): open; resolved (dealt with); dismissed (closed
@@ -74,6 +97,10 @@ export interface ProjectComment {
   mentions: CommentMentions;
   /** It @-mentions the reader (the person, or the reading agent session). */
   toReader: boolean;
+  /** Where a map pin, street or junction thread is (WGS84 longitude, latitude); null otherwise and on replies. */
+  at: CommentPoint | null;
+  /** The name a street or junction thread is listed by (the street names); null otherwise. */
+  label: string | null;
   /** Opened from a .mslab file: its author and resolver are the names the file kept (`fileAuthor`, `fileResolvedBy`). */
   fromFile: boolean;
   fileAuthor: string | null;
@@ -155,7 +182,9 @@ export class CommentsService {
 
   /**
    * Purpose: add a comment: a new thread on an object, or a reply to a thread (`parentId`, its first comment).
-   * Owners, Editors and Commenters. A reply takes the object of its thread. Audit `comment.added`.
+   * Owners, Editors and Commenters. A reply takes the object of its thread. A new thread on a map pin, street or
+   * junction gives `at` (and may give `label`); a map pin's id is made here, whatever `objectId` says.
+   * Audit `comment.added`.
    */
   async add(
     actor: ProjectActor,
@@ -166,6 +195,8 @@ export class CommentsService {
       body: string;
       parentId?: string;
       mentions?: CommentMentions;
+      at?: CommentPoint;
+      label?: string;
     },
   ): Promise<ProjectComment> {
     const id = await this.db.transaction().execute(async (tx) => {
@@ -173,11 +204,19 @@ export class CommentsService {
       const mentions = await this.checkMentions(tx, projectId, input.mentions);
       let objectType = input.objectType;
       let objectId = input.objectId;
+      let place: { lng: number; lat: number; object_label: string | null } | null = null;
       if (input.parentId) {
         const parent = await this.row(tx, projectId, input.parentId);
         if (parent.parent_id) throw new BadRequestException("reply to the first comment of the thread");
         objectType = parent.object_type as CommentObjectType;
         objectId = parent.object_id;
+      } else if (PLACED_OBJECT_TYPES.includes(objectType)) {
+        if (!input.at) throw new BadRequestException(NEEDS_POINT);
+        const re = PLACED_ID[objectType];
+        if (re && !re.test(objectId)) throw new BadRequestException(BAD_STREET_ID);
+        if (objectType === "map-pin") objectId = randomUUID();
+        const label = input.label?.trim().slice(0, 200);
+        place = { lng: input.at[0], lat: input.at[1], object_label: label || null };
       }
       const count = await tx
         .selectFrom("collab.comment")
@@ -202,6 +241,7 @@ export class CommentsService {
           agent_name: actor.agent ? actor.agent.client.slice(0, 200) || "agent" : null,
           mention_users: mentions.people,
           mention_agents: mentions.agents,
+          ...(place ?? {}),
         })
         .returning("id")
         .executeTakeFirstOrThrow();
@@ -431,6 +471,9 @@ export class CommentsService {
         "c.agent_name",
         "c.mention_users",
         "c.mention_agents",
+        "c.lng",
+        "c.lat",
+        "c.object_label",
       ])
       .orderBy("c.created_at", "desc")
       .orderBy("c.id", "desc")
@@ -558,6 +601,9 @@ export class CommentsService {
         "c.agent_name",
         "c.mention_users",
         "c.mention_agents",
+        "c.lng",
+        "c.lat",
+        "c.object_label",
       ]);
   }
 
@@ -582,6 +628,9 @@ export class CommentsService {
       agent_name: string | null;
       mention_users: string[];
       mention_agents: string[];
+      lng: number | null;
+      lat: number | null;
+      object_label: string | null;
     },
     reader: ProjectActor | { userId: string; agent: string | null },
   ): ProjectComment {
@@ -601,6 +650,8 @@ export class CommentsService {
       resolvedBy: r.resolved_by ? { id: r.resolved_by, displayName: r.resolved_by_name } : null,
       mentions: { people: r.mention_users, agents: r.mention_agents },
       toReader: agent ? r.mention_agents.includes(agent) : r.mention_users.includes(reader.userId),
+      at: r.lng !== null && r.lat !== null ? [r.lng, r.lat] : null,
+      label: r.object_label,
       fromFile: r.from_file,
       fileAuthor: r.file_author,
       fileResolvedBy: r.file_resolved_by,

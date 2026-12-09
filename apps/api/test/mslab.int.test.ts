@@ -427,6 +427,69 @@ describe("mslab project files", () => {
     expect(JSON.parse(again.get("collab/comments.json")!.toString()).comments).toHaveLength(2);
   });
 
+  it("carries map pins and comments on streets and their strips with their points (format 1.7)", async () => {
+    const pid = (await as("alice").post("/api/projects", { name: "Pins" })).body.project.id as string;
+    const post = (body: object) => as("alice").post(`/api/projects/${pid}/comments`, body);
+    const pin = await post({
+      objectType: "map-pin",
+      objectId: "new",
+      body: "Bus shelter here",
+      at: [36.3, 33.5],
+    });
+    expect(pin.status).toBe(201);
+    const street = await post({
+      objectType: "street",
+      objectId: "123456",
+      body: "Too narrow for a bus lane",
+      at: [36.31, 33.51],
+      label: "Baghdad Street",
+    });
+    expect(street.status).toBe(201);
+    expect(
+      (
+        await post({
+          body: "Agreed",
+          parentId: street.body.comment.id,
+          objectType: "street",
+          objectId: "123456",
+        })
+      ).status,
+    ).toBe(201);
+    const file = (await as("alice").download(`/api/projects/${pid}/mslab`)).body as Buffer;
+    const inFile = readZip(file, {
+      zipBytes: 1e9,
+      entries: 1000,
+      fileBytes: 1e9,
+      totalBytes: 1e9,
+      maxRatio: 1e9,
+    });
+    expect(JSON.parse(inFile.get("manifest.json")!.toString()).formatVersion).toBe("1.7.0");
+    const saved = JSON.parse(inFile.get("collab/comments.json")!.toString()).comments;
+    expect(saved).toHaveLength(3);
+    expect(saved.find((c: { objectType: string }) => c.objectType === "map-pin")).toMatchObject({
+      at: [36.3, 33.5],
+    });
+    expect(saved.find((c: { parentId: string | null }) => c.parentId !== null).at).toBeUndefined();
+
+    const opened = await as("bob").upload("/api/projects/import", file);
+    expect(opened.status).toBe(201);
+    const got = (await as("bob").get(`/api/projects/${opened.body.project.id}/comments`)).body.comments as {
+      objectType: string;
+      objectId: string;
+      parentId: string | null;
+      at: [number, number] | null;
+      label: string | null;
+    }[];
+    expect(got).toHaveLength(3);
+    expect(got.find((c) => c.objectType === "map-pin")).toMatchObject({ at: [36.3, 33.5], label: null });
+    expect(got.find((c) => c.objectType === "street" && c.parentId === null)).toMatchObject({
+      objectId: "123456",
+      at: [36.31, 33.51],
+      label: "Baghdad Street",
+    });
+    expect(got.find((c) => c.parentId !== null)).toMatchObject({ objectType: "street", at: null });
+  });
+
   it("saves the map data of the project area for the static viewer when asked, and leaves it out on opening", async () => {
     // OpenStreetMap, WorldPop and the World Bank are not reachable from tests: their answers are stubbed.
     const streets = app.get(StreetNetworkService);

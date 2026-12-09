@@ -40,6 +40,7 @@ export const mapLayersTa: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "பணிமனைகள்",
   "layers.element.streetSetups": "தெரு அமைப்புகள்",
   "layers.element.regions": "பகுதிகள்",
+  "layers.element.comments": "வரைபடத்தில் உள்ள கருத்துகள்",
   "layers.helper.buildings": "கட்டமைப்புக்கு அருகிலுள்ள கட்டடங்கள்",
   "layers.helper.streets": "வழித்தடங்கள் பயன்படுத்தும் தெருக்கள்",
   "layers.tag.street": "தெரு அமைப்பு",

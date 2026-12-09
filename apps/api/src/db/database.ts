@@ -434,6 +434,13 @@ export interface DB {
     /** The people and agent sessions it @-mentions. */
     mention_users: Generated<string[]>;
     mention_agents: Generated<string[]>;
+    /**
+     * Where a map pin, street or street-strip thread is (WGS84), and the label it is listed by; null on other
+     * threads and on replies (db/migrations/0039_comment_places.sql).
+     */
+    lng: Generated<number | null>;
+    lat: Generated<number | null>;
+    object_label: Generated<string | null>;
   };
   /** Comments a person has read, for the notices of new comments (db/migrations/0026_comment_read.sql). */
   "collab.comment_read": {

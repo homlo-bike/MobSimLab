@@ -39,6 +39,7 @@ export const mapLayersVi: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Bãi đỗ",
   "layers.element.streetSetups": "Thiết lập đường phố",
   "layers.element.regions": "Khu vực",
+  "layers.element.comments": "Bình luận trên bản đồ",
   "layers.helper.buildings": "Công trình gần hạ tầng",
   "layers.helper.streets": "Đường phố các tuyến đi qua",
   "layers.tag.street": "Bố cục đường phố",
