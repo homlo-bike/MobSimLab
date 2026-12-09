@@ -326,6 +326,9 @@ pub fn sample_railways(dz: &crate::design::Design) -> Vec<crate::existing::Exist
         maxspeed_kmh: None,
         service: String::new(),
         layer: level.order() as i8 - Level::Street.order() as i8,
+        bridge: level.elevated(),
+        tunnel: level.underground(),
+        cutting: level == Level::Cutting,
         coords,
         ..Default::default()
     }]
