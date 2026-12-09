@@ -585,7 +585,11 @@ export class ProjectsService {
         .where("id", "=", id)
         .executeTakeFirstOrThrow();
       if (row.agent_chat_shared === shared) return;
-      await tx.updateTable("project.project").set({ agent_chat_shared: shared }).where("id", "=", id).execute();
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_shared: shared })
+        .where("id", "=", id)
+        .execute();
       await this.log(
         actor,
         id,
