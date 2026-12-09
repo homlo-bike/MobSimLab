@@ -11,6 +11,11 @@ export const workspaceUiPl = {
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checkRule.brt_corridor": "Układ korytarza BRT",
+  "checks.brtSide":
+    "{line}: buspas biegnie przy krawężnikach, gdzie przeszkadzają skręcające i parkujące pojazdy oraz dostawy. BRT Standard najwyżej ocenia buspas na środku jezdni.",
+  "checks.brtNoPassing":
+    "{line}: stacje nie mają pasa do wyprzedzania, więc autobus przy peronie zatrzymuje kolejne, a kursy ekspresowe nie mogą wyprzedzić. BRT Standard zaleca pasy do wyprzedzania na stacjach.",
   "checkRule.stop_length": "Długość przystanku dla jego stanowisk",
   "checkRule.step_free_stops": "Wsiadanie bez stopni na przystankach",
   "checks.stopShort":

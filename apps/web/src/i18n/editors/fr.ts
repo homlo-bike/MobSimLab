@@ -1904,6 +1904,11 @@ export const editorsFr = {
   "street.stopLengthHelp":
     "Longueur de l'arrêt le long de la bordure. Vide : non vérifié. Les vérifications avertissent si elle est plus courte que ce qu'il faut aux postes à quai.",
   "street.kerbHeight": "Hauteur de bordure (mm)",
+  "street.brtRunning": "Site propre",
+  "street.brtRunningUnset": "Non défini",
+  "street.brtRunningMedian": "Au milieu de la chaussée",
+  "street.brtRunningSide": "Le long des trottoirs",
+  "street.brtPassingLanes": "Voies de dépassement aux stations",
   "street.kerbHeightHelp":
     "Hauteur de la bordure ou du quai au-dessus de la chaussée. Vide : non vérifié. Les vérifications avertissent si la marche jusqu'au plancher est trop haute pour monter de plain-pied.",
   "capacity.street.together":

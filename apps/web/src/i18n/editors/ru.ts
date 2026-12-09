@@ -1929,6 +1929,11 @@ export const editorsRu = {
   "street.stopLengthHelp":
     "Длина остановки вдоль бордюра. Пусто: не проверяется. Проверки предупреждают, если она короче, чем нужно местам посадки.",
   "street.kerbHeight": "Высота бордюра (мм)",
+  "street.brtRunning": "Выделенная полоса",
+  "street.brtRunningUnset": "Не задано",
+  "street.brtRunningMedian": "Посреди дороги",
+  "street.brtRunningSide": "Вдоль бордюров",
+  "street.brtPassingLanes": "Полосы обгона у станций",
   "street.kerbHeightHelp":
     "Высота бордюра или платформы над проезжей частью. Пусто: не проверяется. Проверки предупреждают, если ступенька до пола машины слишком велика для посадки без ступенек.",
   "capacity.street.together":

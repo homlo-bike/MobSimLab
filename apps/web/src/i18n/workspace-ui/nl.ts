@@ -11,6 +11,11 @@ export const workspaceUiNl = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checkRule.brt_corridor": "Inrichting van de BRT-corridor",
+  "checks.brtSide":
+    "{line}: de busbaan ligt langs de stoeprand, waar afslaand en parkerend verkeer en bevoorrading in de weg zitten. De BRT Standard scoort een busbaan in het midden van de weg het hoogst.",
+  "checks.brtNoPassing":
+    "{line}: de stations hebben geen inhaalstrook, dus een bus aan het perron houdt de bussen erachter op en sneldiensten kunnen niet inhalen. De BRT Standard raadt inhaalstroken bij stations aan.",
   "checkRule.stop_length": "Haltelengte voor haar halteplaatsen",
   "checkRule.step_free_stops": "Drempelloos instappen bij haltes",
   "checks.stopShort":

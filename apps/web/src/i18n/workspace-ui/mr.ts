@@ -11,6 +11,11 @@ export const workspaceUiMr = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
+  "checkRule.brt_corridor": "BRT मार्गिकेची रचना",
+  "checks.brtSide":
+    "{line}: बस मार्गिका कडेलगत जाते, जिथे वळणारी व उभी वाहने आणि माल पोहोचवणे अडथळा आणतात. BRT Standard रस्त्याच्या मध्यभागी असलेल्या मार्गिकेला सर्वाधिक गुण देते.",
+  "checks.brtNoPassing":
+    "{line}: स्थानकांवर ओलांडण्याची मार्गिका नाही, त्यामुळे फलाटावरील बस मागच्या बसना अडवते आणि जलद सेवा पुढे जाऊ शकत नाहीत. BRT Standard स्थानकांवर ओलांडण्याच्या मार्गिकांची शिफारस करते.",
   "checkRule.stop_length": "चढ-उतार जागांसाठी थांब्याची लांबी",
   "checkRule.step_free_stops": "थांब्यांवर पायरीशिवाय चढणे",
   "checks.stopShort":

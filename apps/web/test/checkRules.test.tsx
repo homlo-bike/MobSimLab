@@ -27,6 +27,7 @@ import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/wal
 import { transferFindings } from "../src/features/walk/transferChecks";
 import { platformWidthFindings } from "../src/features/railways/platformWidth";
 import { stopBuildFindings } from "../src/features/street-lines/stopBuildChecks";
+import { brtFindings } from "../src/features/street-lines/brtChecks";
 
 afterEach(cleanup);
 
@@ -371,5 +372,27 @@ describe("stop length and step-free boarding", () => {
     expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 600 }]), undefined)[0]).toMatchObject({
       kind: "step",
     });
+  });
+});
+
+describe("BRT corridor", () => {
+  const doc = (lines: Record<string, unknown>[]) =>
+    ({
+      lines: lines.map((l, i) => ({ name: `L${i + 1}`, points: [], view: { points: [] }, ...l })),
+    }) as unknown as StreetLinesDoc;
+
+  it("recommends a median busway and passing lanes on BRT lines only", () => {
+    expect(
+      brtFindings(
+        doc([
+          { profile: { mode: "brt" }, brt: { running: "side" } },
+          { profile: { mode: "brt" }, brt: { running: "median", passing_lanes: true } },
+          { profile: { mode: "bus" } },
+        ]),
+      ),
+    ).toEqual([
+      { line: "L1", issue: "side_running" },
+      { line: "L1", issue: "no_passing_lanes" },
+    ]);
   });
 });

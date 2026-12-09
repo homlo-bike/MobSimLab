@@ -1847,6 +1847,11 @@ export const editorsHi = {
   "street.stopLengthHelp":
     "कर्ब के साथ स्टॉप की लंबाई। खाली: जाँच नहीं। लोडिंग स्थानों की ज़रूरत से छोटी होने पर जाँचें चेतावनी देती हैं।",
   "street.kerbHeight": "कर्ब ऊँचाई (मिमी)",
+  "street.brtRunning": "बस मार्ग",
+  "street.brtRunningUnset": "तय नहीं",
+  "street.brtRunningMedian": "सड़क के बीच में",
+  "street.brtRunningSide": "कर्ब के साथ",
+  "street.brtPassingLanes": "स्टेशनों पर ओवरटेक लेन",
   "street.kerbHeightHelp":
     "सड़क से कर्ब या प्लेटफ़ॉर्म की ऊँचाई। खाली: जाँच नहीं। वाहन के फ़र्श तक का कदम बिना सीढ़ी चढ़ने के लिए बहुत बड़ा होने पर जाँचें चेतावनी देती हैं।",
   "capacity.street.together":

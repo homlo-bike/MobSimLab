@@ -1845,6 +1845,11 @@ export const editorsUr = {
   "street.stopLengthHelp":
     "کرب کے ساتھ اسٹاپ کی لمبائی۔ خالی: جانچ نہیں ہوتی۔ لوڈنگ جگہوں کی ضرورت سے چھوٹی ہو تو جانچ خبردار کرتی ہے۔",
   "street.kerbHeight": "کرب کی اونچائی (ملی میٹر)",
+  "street.brtRunning": "بس وے",
+  "street.brtRunningUnset": "مقرر نہیں",
+  "street.brtRunningMedian": "سڑک کے درمیان",
+  "street.brtRunningSide": "کرب کے ساتھ",
+  "street.brtPassingLanes": "اسٹیشنوں پر اوورٹیک لین",
   "street.kerbHeightHelp":
     "سڑک سے کرب یا پلیٹ فارم کی اونچائی۔ خالی: جانچ نہیں ہوتی۔ گاڑی کے فرش تک قدم بغیر سیڑھی سوار ہونے کے لیے بہت بڑا ہو تو جانچ خبردار کرتی ہے۔",
   "capacity.street.together":

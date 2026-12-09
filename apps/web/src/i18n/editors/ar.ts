@@ -1892,6 +1892,11 @@ export const editorsAr = {
   "street.stopLengthHelp":
     "طول المحطة على امتداد الرصيف. فارغ: لا يُفحص. تنبّه الفحوص عندما يكون أقصر مما تحتاجه مواقف الصعود.",
   "street.kerbHeight": "ارتفاع الرصيف (مم)",
+  "street.brtRunning": "مسار الحافلات",
+  "street.brtRunningUnset": "غير محدد",
+  "street.brtRunningMedian": "في وسط الطريق",
+  "street.brtRunningSide": "بمحاذاة الأرصفة",
+  "street.brtPassingLanes": "مسارات تجاوز عند المحطات",
   "street.kerbHeightHelp":
     "ارتفاع حافة الرصيف أو المنصة فوق الطريق. فارغ: لا يُفحص. تنبّه الفحوص عندما تكون الدرجة إلى أرضية المركبة أكبر من أن تسمح بصعود بلا درج.",
   "capacity.street.together":

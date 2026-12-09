@@ -1903,6 +1903,11 @@ export const editorsTa = {
   "street.stopLengthHelp":
     "விளிம்பை ஒட்டிய நிறுத்தத்தின் நீளம். காலி: சோதிக்கப்படாது. ஏற்றும் இடங்களுக்குத் தேவையானதைவிடக் குறைவாக இருந்தால் சோதனைகள் எச்சரிக்கும்.",
   "street.kerbHeight": "விளிம்பு உயரம் (மிமீ)",
+  "street.brtRunning": "பேருந்துப் பாதை",
+  "street.brtRunningUnset": "அமைக்கப்படவில்லை",
+  "street.brtRunningMedian": "சாலையின் நடுவில்",
+  "street.brtRunningSide": "விளிம்புகளை ஒட்டி",
+  "street.brtPassingLanes": "நிலையங்களில் முந்தும் பாதைகள்",
   "street.kerbHeightHelp":
     "சாலைக்கு மேல் விளிம்பு அல்லது நடைமேடையின் உயரம். காலி: சோதிக்கப்படாது. வாகனத் தளம் வரையிலான படி படியின்றி ஏற மிகப் பெரிதாக இருந்தால் சோதனைகள் எச்சரிக்கும்.",
   "capacity.street.together":

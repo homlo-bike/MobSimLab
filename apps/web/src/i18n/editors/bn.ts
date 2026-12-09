@@ -1834,6 +1834,11 @@ export const editorsBn = {
   "street.stopLengthHelp":
     "কার্ব বরাবর স্টপের দৈর্ঘ্য। খালি: পরীক্ষা হয় না। লোডিং জায়গার প্রয়োজনের চেয়ে ছোট হলে পরীক্ষা সতর্ক করে।",
   "street.kerbHeight": "কার্বের উচ্চতা (মিমি)",
+  "street.brtRunning": "বাসপথ",
+  "street.brtRunningUnset": "নির্ধারিত নয়",
+  "street.brtRunningMedian": "রাস্তার মাঝখানে",
+  "street.brtRunningSide": "কার্ব বরাবর",
+  "street.brtPassingLanes": "স্টেশনে ওভারটেকিং লেন",
   "street.kerbHeightHelp":
     "রাস্তার উপরে কার্ব বা প্ল্যাটফর্মের উচ্চতা। খালি: পরীক্ষা হয় না। যানের মেঝে পর্যন্ত ধাপ ধাপহীন ওঠার জন্য খুব বড় হলে পরীক্ষা সতর্ক করে।",
   "capacity.street.together":

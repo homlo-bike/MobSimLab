@@ -238,6 +238,15 @@
   sources: [itdp-brt-standard]
   check: unverified
 
+- id: brt_corridor
+  label: BRT corridor layout
+  modes: [brt]
+  messages:
+    - web.brt_corridor
+  cite: BRT Standard
+  sources: [itdp-brt-standard]
+  check: unverified
+
 - id: line_directness
   label: Direct route
   modes: [bus, brt, trolleybus, intercity_bus]

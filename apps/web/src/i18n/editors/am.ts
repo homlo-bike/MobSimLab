@@ -1781,6 +1781,11 @@ export const editorsAm = {
   "street.stopLength": "ርዝመት (ሜ)",
   "street.stopLengthHelp": "የማቆሚያው ርዝመት በእግረኛ መንገዱ ጠርዝ። ባዶ፦ አይፈተሽም። ለመጫኛ ቦታዎቹ ከሚያስፈልገው ሲያጥር ፍተሻዎች ያስጠነቅቃሉ።",
   "street.kerbHeight": "የጠርዝ ከፍታ (ሚሜ)",
+  "street.brtRunning": "የአውቶቡስ መስመር",
+  "street.brtRunningUnset": "አልተዘጋጀም",
+  "street.brtRunningMedian": "በመንገዱ መሀል",
+  "street.brtRunningSide": "በጠርዞቹ በኩል",
+  "street.brtPassingLanes": "በጣቢያዎች ማለፊያ መስመሮች",
   "street.kerbHeightHelp":
     "የእግረኛ ጠርዝ ወይም የመድረክ ከፍታ ከመንገዱ በላይ። ባዶ፦ አይፈተሽም። እስከ ተሽከርካሪው ወለል ያለው ደረጃ ያለ ደረጃ ለመሳፈር በጣም ትልቅ ሲሆን ፍተሻዎች ያስጠነቅቃሉ።",
   "capacity.street.together":

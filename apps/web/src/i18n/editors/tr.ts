@@ -1838,6 +1838,11 @@ export const editorsTr = {
   "street.stopLengthHelp":
     "Durağın bordür boyunca uzunluğu. Boş: kontrol edilmez. Yükleme yerlerinin gerektirdiğinden kısaysa kontroller uyarır.",
   "street.kerbHeight": "Bordür yüksekliği (mm)",
+  "street.brtRunning": "Otobüs yolu",
+  "street.brtRunningUnset": "Ayarlanmadı",
+  "street.brtRunningMedian": "Yolun ortasında",
+  "street.brtRunningSide": "Bordürler boyunca",
+  "street.brtPassingLanes": "İstasyonlarda geçiş şeritleri",
   "street.kerbHeightHelp":
     "Bordürün veya peronun yoldan yüksekliği. Boş: kontrol edilmez. Araç tabanına basamak, basamaksız biniş için çok büyükse kontroller uyarır.",
   "capacity.street.together":

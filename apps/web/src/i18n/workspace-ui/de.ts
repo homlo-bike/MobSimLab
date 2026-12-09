@@ -11,6 +11,11 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checkRule.brt_corridor": "Anlage des BRT-Korridors",
+  "checks.brtSide":
+    "{line}: Die Busspur liegt am Fahrbahnrand, wo abbiegender und parkender Verkehr und Lieferungen stören. Der BRT Standard bewertet eine Busspur in Straßenmitte am besten.",
+  "checks.brtNoPassing":
+    "{line}: Die Stationen haben keine Überholspur, sodass ein Bus am Bahnsteig die folgenden aufhält und Expresslinien nicht überholen können. Der BRT Standard empfiehlt Überholspuren an Stationen.",
   "checkRule.stop_length": "Haltestellenlänge für ihre Halteplätze",
   "checkRule.step_free_stops": "Stufenloses Einsteigen an Haltestellen",
   "checks.stopShort":

@@ -499,6 +499,11 @@ export const editorsEn = {
   "street.stopLengthHelp":
     "Length of the stop along the kerb. Empty: not checked. Checks warns when it is shorter than the loading areas need.",
   "street.kerbHeight": "Kerb height (mm)",
+  "street.brtRunning": "Busway",
+  "street.brtRunningUnset": "Not set",
+  "street.brtRunningMedian": "In the middle of the road",
+  "street.brtRunningSide": "Along the kerbs",
+  "street.brtPassingLanes": "Passing lanes at stations",
   "street.kerbHeightHelp":
     "Height of the kerb or platform above the road. Empty: not checked. Checks warns when the step to the vehicle floor is too big for step-free boarding.",
   "street.sideAdds": "Serving this stop from the other sidewalk adds {length}.",

@@ -10,6 +10,11 @@ export const workspaceUiSw = {
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checkRule.brt_corridor": "Mpangilio wa ukanda wa BRT",
+  "checks.brtSide":
+    "{line}: njia ya mabasi inapita kando ya kingo, ambapo magari yanayogeuka, yanayoegeshwa na usafirishaji huzuia. BRT Standard hupa alama za juu njia iliyo katikati ya barabara.",
+  "checks.brtNoPassing":
+    "{line}: vituo havina njia ya kupita, hivyo basi lililo jukwaani huchelewesha mabasi ya nyuma na huduma za haraka haziwezi kupita. BRT Standard inapendekeza njia za kupita vituoni.",
   "checkRule.stop_length": "Urefu wa kituo kwa maeneo yake ya kupakia",
   "checkRule.step_free_stops": "Kupanda bila ngazi vituoni",
   "checks.stopShort":

@@ -1885,6 +1885,11 @@ export const editorsIt = {
   "street.stopLengthHelp":
     "Lunghezza della fermata lungo il cordolo. Vuoto: non controllata. I controlli avvisano se è più corta di quanto servono gli stalli.",
   "street.kerbHeight": "Altezza del cordolo (mm)",
+  "street.brtRunning": "Corsia preferenziale",
+  "street.brtRunningUnset": "Non impostato",
+  "street.brtRunningMedian": "Al centro della strada",
+  "street.brtRunningSide": "Lungo i marciapiedi",
+  "street.brtPassingLanes": "Corsie di sorpasso alle stazioni",
   "street.kerbHeightHelp":
     "Altezza del cordolo o della banchina sulla carreggiata. Vuoto: non controllata. I controlli avvisano se il gradino fino al pianale del veicolo è troppo alto per salire senza gradino.",
   "capacity.street.together":

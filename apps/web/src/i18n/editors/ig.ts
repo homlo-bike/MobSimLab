@@ -1818,6 +1818,11 @@ export const editorsIg = {
   "street.stopLengthHelp":
     "Ogologo ebe nkwụsị n'akụkụ nsọtụ ụzọ. Efu: anaghị enyocha. Nlele na-adọ aka ná ntị mgbe ọ dị mkpụmkpụ karịa ihe ebe ịbanye chọrọ.",
   "street.kerbHeight": "Ịdị elu nsọtụ (mm)",
+  "street.brtRunning": "Ụzọ bọs",
+  "street.brtRunningUnset": "Edoghị",
+  "street.brtRunningMedian": "N'etiti okporo ámá",
+  "street.brtRunningSide": "N'akụkụ nsọtụ",
+  "street.brtPassingLanes": "Ụzọ ngafe n'ọdụ",
   "street.kerbHeightHelp":
     "Ịdị elu nsọtụ ụzọ ma ọ bụ ikpo okwu karịa okporo ámá. Efu: anaghị enyocha. Nlele na-adọ aka ná ntị mgbe steepụ ruo n'ala ụgbọ buru oke ibu maka ịbanye n'enweghị steepụ.",
   "capacity.street.together":

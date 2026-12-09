@@ -1818,6 +1818,11 @@ export const editorsFa = {
   "street.stopLengthHelp":
     "طول ایستگاه در امتداد لبه پیاده‌رو. خالی: بررسی نمی‌شود. اگر کوتاه‌تر از نیاز جایگاه‌های سوارشدن باشد، بررسی‌ها هشدار می‌دهند.",
   "street.kerbHeight": "ارتفاع لبه (میلی‌متر)",
+  "street.brtRunning": "خط ویژه اتوبوس",
+  "street.brtRunningUnset": "تعیین نشده",
+  "street.brtRunningMedian": "در میانه خیابان",
+  "street.brtRunningSide": "کنار لبه‌ها",
+  "street.brtPassingLanes": "خط سبقت در ایستگاه‌ها",
   "street.kerbHeightHelp":
     "ارتفاع لبه پیاده‌رو یا سکو از سطح خیابان. خالی: بررسی نمی‌شود. اگر پله تا کف خودرو برای سوارشدن بدون پله بیش از حد بزرگ باشد، بررسی‌ها هشدار می‌دهند.",
   "capacity.street.together":

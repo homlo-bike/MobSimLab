@@ -34,6 +34,7 @@ import {
   routeKey,
   type RouteSurroundings,
   routesMore,
+  type BrtLayout,
   type SavedPoint,
   type SavedStreetLine,
   streetLineColor,
@@ -349,6 +350,7 @@ export function StreetLineEditor({
   const [lineName, setLineName] = useState(initial?.name ?? defaultName ?? tNow("street.defaultName"));
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
+  const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
   // Select and move in hand on opening, as in every Create tool.
   const [tool, setTool] = useState<Tool>("select");
   const [selected, setSelected] = useState<number | null>(null);
@@ -1252,6 +1254,7 @@ export function StreetLineEditor({
       ? {
           name: lineName,
           ...(lineColor ? { color: lineColor } : {}),
+          ...(profile.mode === "brt" && Object.keys(brtLayout).length ? { brt: brtLayout } : {}),
           profile,
           vehicle,
           rules,
@@ -1365,6 +1368,7 @@ export function StreetLineEditor({
   const actions: PanelActions = {
     setName: setLineName,
     setColor: setOwnColor,
+    setBrtLayout,
     setPointFeatures: (id, f) => setStopFeatures((m) => ({ ...m, [id]: f })),
     setPointAreas: (id, n) =>
       setStopAreas((m) => {
@@ -1435,6 +1439,7 @@ export function StreetLineEditor({
     <LinePanel
       lineName={lineName}
       lineColor={color}
+      brtLayout={brtLayout}
       view={view}
       profile={profile}
       timing={timing}

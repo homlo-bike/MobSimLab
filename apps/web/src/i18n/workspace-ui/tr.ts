@@ -11,6 +11,11 @@ export const workspaceUiTr = {
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checkRule.brt_corridor": "BRT koridoru düzeni",
+  "checks.brtSide":
+    "{line}: otobüs yolu bordürler boyunca gidiyor; dönen ve park eden araçlar ile teslimatlar engel oluyor. BRT Standard yolun ortasındaki otobüs yoluna en yüksek puanı verir.",
+  "checks.brtNoPassing":
+    "{line}: istasyonlarda geçiş şeridi yok, bu yüzden perondaki otobüs arkadakileri bekletir ve ekspres seferler geçemez. BRT Standard istasyonlarda geçiş şeritleri önerir.",
   "checkRule.stop_length": "Yükleme yerleri için durak uzunluğu",
   "checkRule.step_free_stops": "Duraklarda basamaksız biniş",
   "checks.stopShort":

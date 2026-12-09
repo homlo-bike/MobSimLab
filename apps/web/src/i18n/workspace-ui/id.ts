@@ -11,6 +11,11 @@ export const workspaceUiId = {
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
+  "checkRule.brt_corridor": "Tata letak koridor BRT",
+  "checks.brtSide":
+    "{line}: jalur bus berada di sepanjang tepi jalan, tempat kendaraan berbelok, parkir, dan bongkar muat mengganggu. BRT Standard memberi nilai tertinggi untuk jalur di tengah jalan.",
+  "checks.brtNoPassing":
+    "{line}: stasiun tidak punya lajur mendahului, sehingga bus di peron menahan bus di belakangnya dan layanan ekspres tidak bisa mendahului. BRT Standard menyarankan lajur mendahului di stasiun.",
   "checkRule.stop_length": "Panjang halte untuk area naik-turunnya",
   "checkRule.step_free_stops": "Naik tanpa anak tangga di halte",
   "checks.stopShort":

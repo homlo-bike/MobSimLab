@@ -1788,6 +1788,11 @@ export const editorsKo = {
   "street.stopLengthHelp":
     "연석을 따라간 정류장 길이. 비움: 점검하지 않음. 승하차 구역에 필요한 길이보다 짧으면 점검이 경고합니다.",
   "street.kerbHeight": "연석 높이 (mm)",
+  "street.brtRunning": "버스 전용로",
+  "street.brtRunningUnset": "설정 안 함",
+  "street.brtRunningMedian": "도로 중앙",
+  "street.brtRunningSide": "연석 쪽",
+  "street.brtPassingLanes": "정거장 추월 차로",
   "street.kerbHeightHelp":
     "차도에서 연석이나 승강장까지의 높이. 비움: 점검하지 않음. 차량 바닥까지의 단차가 단차 없는 승차에 너무 크면 점검이 경고합니다.",
   "capacity.street.together":

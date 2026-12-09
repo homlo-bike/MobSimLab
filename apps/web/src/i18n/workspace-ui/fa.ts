@@ -11,6 +11,11 @@ export const workspaceUiFa = {
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
+  "checkRule.brt_corridor": "چیدمان دالان BRT",
+  "checks.brtSide":
+    "{line}: خط ویژه کنار لبه‌ها است، جایی که خودروهای در حال گردش و پارک و بارگیری مزاحمند. BRT Standard بالاترین امتیاز را به خط ویژه در میانه خیابان می‌دهد.",
+  "checks.brtNoPassing":
+    "{line}: ایستگاه‌ها خط سبقت ندارند، پس اتوبوس کنار سکو اتوبوس‌های پشتی را نگه می‌دارد و سرویس‌های سریع نمی‌توانند سبقت بگیرند. BRT Standard خط سبقت در ایستگاه‌ها را توصیه می‌کند.",
   "checkRule.stop_length": "طول ایستگاه برای جایگاه‌های سوارشدن",
   "checkRule.step_free_stops": "سوارشدن بدون پله در ایستگاه‌ها",
   "checks.stopShort":

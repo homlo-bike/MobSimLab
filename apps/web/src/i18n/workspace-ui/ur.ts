@@ -10,6 +10,11 @@ export const workspaceUiUr = {
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
   "checkRule.stop_near_junction": "چوراہے سے بالکل پہلے اسٹاپ",
+  "checkRule.brt_corridor": "BRT راہداری کی ترتیب",
+  "checks.brtSide":
+    "{line}: بس وے کرب کے ساتھ چلتا ہے، جہاں مڑنے اور کھڑی ہونے والی گاڑیاں اور ڈیلیوری رکاوٹ بنتی ہیں۔ BRT Standard سڑک کے درمیان بس وے کو سب سے زیادہ نمبر دیتا ہے۔",
+  "checks.brtNoPassing":
+    "{line}: اسٹیشنوں پر اوورٹیک لین نہیں، اس لیے پلیٹ فارم پر کھڑی بس پیچھے والی بسوں کو روکتی ہے اور ایکسپریس سروسیں آگے نہیں نکل سکتیں۔ BRT Standard اسٹیشنوں پر اوورٹیک لین کی سفارش کرتا ہے۔",
   "checkRule.stop_length": "لوڈنگ جگہوں کے لیے اسٹاپ کی لمبائی",
   "checkRule.step_free_stops": "اسٹاپوں پر بغیر سیڑھی سوار ہونا",
   "checks.stopShort":

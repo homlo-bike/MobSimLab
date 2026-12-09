@@ -2666,6 +2666,21 @@
    ]
   },
   {
+   "id": "brt_corridor",
+   "label": "BRT corridor layout",
+   "modes": [
+    "brt"
+   ],
+   "messages": [
+    "web.brt_corridor"
+   ],
+   "fields": [],
+   "cite": "BRT Standard",
+   "sources": [
+    "itdp-brt-standard"
+   ]
+  },
+  {
    "id": "line_directness",
    "label": "Direct route",
    "modes": [

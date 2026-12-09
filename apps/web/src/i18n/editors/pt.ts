@@ -1873,6 +1873,11 @@ export const editorsPt = {
   "street.stopLengthHelp":
     "Comprimento da paragem ao longo do lancil. Vazio: não verificado. As verificações avisam quando é mais curta do que as zonas de embarque precisam.",
   "street.kerbHeight": "Altura do lancil (mm)",
+  "street.brtRunning": "Corredor de autocarros",
+  "street.brtRunningUnset": "Não definido",
+  "street.brtRunningMedian": "No meio da via",
+  "street.brtRunningSide": "Junto aos passeios",
+  "street.brtPassingLanes": "Faixas de ultrapassagem nas estações",
   "street.kerbHeightHelp":
     "Altura do lancil ou plataforma acima da via. Vazio: não verificado. As verificações avisam quando o degrau até ao piso do veículo é grande demais para embarcar sem degrau.",
   "capacity.street.together":

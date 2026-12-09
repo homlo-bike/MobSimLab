@@ -11,6 +11,11 @@ export const workspaceUiEs = {
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",
+  "checkRule.brt_corridor": "Trazado del corredor BRT",
+  "checks.brtSide":
+    "{line}: el carril bus va junto a los bordillos, donde estorban los giros, el estacionamiento y las entregas. El BRT Standard puntúa mejor un carril en el centro de la calzada.",
+  "checks.brtNoPassing":
+    "{line}: las estaciones no tienen carril de adelantamiento, así que un autobús en el andén retiene a los de detrás y los servicios exprés no pueden adelantar. El BRT Standard recomienda carriles de adelantamiento en las estaciones.",
   "checkRule.stop_length": "Longitud de la parada para sus zonas de carga",
   "checkRule.step_free_stops": "Subida sin escalón en las paradas",
   "checks.stopShort":

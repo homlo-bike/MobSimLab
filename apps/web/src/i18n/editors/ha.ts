@@ -1867,6 +1867,11 @@ export const editorsHa = {
   "street.stopLengthHelp":
     "Tsawon tashar a gefen hanya. Babu komai: ba a bincika ba. Bincike yana gargaɗi idan ta gajarta fiye da abin da wuraren lodi ke buƙata.",
   "street.kerbHeight": "Tsayin gefen hanya (mm)",
+  "street.brtRunning": "Hanyar bas",
+  "street.brtRunningUnset": "Ba a saita ba",
+  "street.brtRunningMedian": "A tsakiyar titi",
+  "street.brtRunningSide": "A gefen hanya",
+  "street.brtPassingLanes": "Hanyoyin wucewa a tashoshi",
   "street.kerbHeightHelp":
     "Tsayin gefen hanya ko dandali sama da titi. Babu komai: ba a bincika ba. Bincike yana gargaɗi idan matakin zuwa bene na abin hawa ya yi yawa don hawa ba tare da mataki ba.",
   "capacity.street.together":

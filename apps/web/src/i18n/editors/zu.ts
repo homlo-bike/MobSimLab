@@ -1911,6 +1911,11 @@ export const editorsZu = {
   "street.stopLengthHelp":
     "Ubude besitobhi eceleni konqenqema. Akunalutho: akuhlolwa. Ukuhlola kuyaxwayisa uma sifushane kunalokho okudingwa yizindawo zokulayisha.",
   "street.kerbHeight": "Ukuphakama konqenqema (mm)",
+  "street.brtRunning": "Umzila wamabhasi",
+  "street.brtRunningUnset": "Akusethiwe",
+  "street.brtRunningMedian": "Phakathi nomgwaqo",
+  "street.brtRunningSide": "Eceleni konqenqema",
+  "street.brtPassingLanes": "Imizila yokudlula eziteshini",
   "street.kerbHeightHelp":
     "Ukuphakama konqenqema noma kweplatifomu ngaphezu komgwaqo. Akunalutho: akuhlolwa. Ukuhlola kuyaxwayisa uma isinyathelo esiya phansi emotweni sikhulu kakhulu ukuze ungene ngaphandle kwesitebhisi.",
   "capacity.street.together":

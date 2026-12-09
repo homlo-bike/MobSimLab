@@ -11,6 +11,11 @@ export const workspaceUiTe = {
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
   "checkRule.stop_near_junction": "కూడలికి ముందే ఉన్న స్టాప్",
+  "checkRule.brt_corridor": "BRT కారిడార్ అమరిక",
+  "checks.brtSide":
+    "{line}: బస్‌వే కర్బ్‌ల వెంట వెళ్తుంది, అక్కడ మలుపు తిరిగే, నిలిపిన వాహనాలు, డెలివరీలు అడ్డుపడతాయి. BRT Standard రోడ్డు మధ్యలో ఉన్న బస్‌వేకు అత్యధిక మార్కులు ఇస్తుంది.",
+  "checks.brtNoPassing":
+    "{line}: స్టేషన్లకు దాటే లేన్ లేదు, కాబట్టి ప్లాట్‌ఫామ్ వద్ద ఉన్న బస్సు వెనుక బస్సులను ఆపుతుంది, ఎక్స్‌ప్రెస్ సేవలు దాటలేవు. BRT Standard స్టేషన్ల వద్ద దాటే లేన్లను సిఫార్సు చేస్తుంది.",
   "checkRule.stop_length": "లోడింగ్ ప్రాంతాలకు స్టాప్ పొడవు",
   "checkRule.step_free_stops": "స్టాప్‌ల వద్ద మెట్టు లేకుండా ఎక్కడం",
   "checks.stopShort":
