@@ -16,6 +16,8 @@ import {
   generate_layout,
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
+import { corridorChange, type CorridorAsk, type CorridorDone } from "./corridorEdit";
+import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import { depotChange, type DepotEditAsk, type DepotEditDone } from "./depotEdit";
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
@@ -307,6 +309,7 @@ export interface ProjectDocs {
   scenarios?: unknown;
   "gtfs-network"?: unknown;
   "traffic-counts"?: unknown;
+  "signal-corridors"?: unknown;
 }
 
 /** What a road run asks for, as the Simulator tab's form has it. */
@@ -2366,6 +2369,30 @@ export async function fileImport(
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () => importFile(docs, ask, loadRailEngine)),
+  );
+}
+
+/**
+ * Purpose: the GIS tab's signal corridors for an agent (`corridorEdit.ts`): read them with their plans, or make,
+ * change or remove one, its junctions picked on the street layout with the project's setups and driving side.
+ * Output: the corridors document to save (null for a read) and the corridors with their plans. Throws when the
+ * street engines were not loaded, or with a message for the agent.
+ */
+export async function signalCorridors(
+  docs: ProjectDocs,
+  ask: CorridorAsk,
+  api: Pick<StreetTileApi, "streetTile">,
+): Promise<CorridorDone> {
+  if (!streetsReady || !geometryReady) throw new Error("the street engines were not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return corridorChange(
+    (docs["signal-corridors"] ?? null) as SignalCorridorsDoc | null,
+    ((docs["street-lines"] as { lines?: SavedStreetLine[] } | null)?.lines ?? []) as SavedStreetLine[],
+    (docs["street-setups"] ?? []) as StreetSetup[],
+    prefs,
+    streetRulesFrom(prefs).traffic_side,
+    api,
+    ask,
   );
 }
 

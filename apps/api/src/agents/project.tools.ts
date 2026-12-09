@@ -13,6 +13,7 @@ import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../pr
 import { applyPatch, MAX_PATCH_OPS, PatchError, patchOp, type PatchOp } from "./json-patch";
 import { AgentRefusal, Raw } from "./raw";
 import { registerDepotTools } from "./depot.tools";
+import { registerGisTools } from "./gis.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -437,6 +438,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   if (runs) registerRailTools(h, { projectRuns: runs });
   if (runs) registerLayoutTools(h, { projectRuns: runs });
   if (runs) registerDepotTools(h, { projectRuns: runs });
+  registerGisTools(h, { projects: d.projects, ...(runs ? { projectRuns: runs } : {}) });
   if (runs) {
     const lonlat = z
       .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])

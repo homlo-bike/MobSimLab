@@ -1374,3 +1374,85 @@ describe.skipIf(!projectRunsBuilt())("the depots an agent makes and changes", ()
     ).rejects.toThrow("no depot x");
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the signal corridors an agent makes", () => {
+  const [tx, ty] = [8510, 5556];
+  const data = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === tx && Number(args[1]) === ty
+      ? gridOsm()
+      : '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  };
+  type Done = {
+    doc: { corridors: { id: string; junctions: { nodes: number[]; approaches: unknown[] }[] }[] } | null;
+    corridors: {
+      id: string;
+      name: string;
+      wave: string;
+      junctions: { name: string | null }[];
+      plan: {
+        cycle_s: number;
+        junctions: { offset_s: number; main_green_s: number }[];
+        band_a_s: number;
+      } | null;
+    }[];
+  };
+  const empty = { "signal-corridors": null, "street-lines": null, "street-setups": null, preferences: null };
+
+  it("picks the junctions along a street and gives the green-wave plan", async () => {
+    const r = await buildInThread<Done>(
+      "signalCorridors",
+      [
+        empty,
+        {
+          action: "set",
+          name: "Row 2",
+          junctions: [
+            [7.002, 50.004],
+            [7.004, 50.004],
+            [7.006, 50.004],
+          ],
+          speed_kmh: 40,
+        },
+      ],
+      data,
+    );
+    const c = r.corridors[0]!;
+    expect(c.name).toBe("Row 2");
+    expect(c.junctions).toHaveLength(3);
+    expect(c.junctions[0]!.name).toContain("Row 2");
+    expect(r.doc!.corridors[0]!.junctions.every((j) => j.approaches.length >= 3)).toBe(true);
+    expect(c.plan!.cycle_s).toBeGreaterThan(0);
+    expect(c.plan!.junctions).toHaveLength(3);
+
+    const docs = { ...empty, "signal-corridors": r.doc };
+    const read = await buildInThread<Done>("signalCorridors", [docs, { action: "read" }], data);
+    expect(read.doc).toBeNull();
+    expect(read.corridors[0]!.plan!.cycle_s).toBe(c.plan!.cycle_s);
+    await expect(
+      buildInThread("signalCorridors", [docs, { action: "set", corridor: "row 2", wave: "line" }], data),
+    ).rejects.toThrow("needs the line");
+    const gone = await buildInThread<Done>(
+      "signalCorridors",
+      [docs, { action: "remove", corridor: c.id }],
+      data,
+    );
+    expect(gone.doc!.corridors).toEqual([]);
+    await expect(
+      buildInThread(
+        "signalCorridors",
+        [
+          empty,
+          {
+            action: "set",
+            junctions: [
+              [7.002, 50.004],
+              [7.0021, 50.0041],
+            ],
+          },
+        ],
+        data,
+      ),
+    ).rejects.toThrow("same junction");
+  });
+});

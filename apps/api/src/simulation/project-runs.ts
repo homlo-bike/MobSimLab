@@ -433,6 +433,9 @@ export interface StreetLayoutChange {
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
 const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
 
+/** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
+const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
+
 /** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
 const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
 
@@ -1045,6 +1048,47 @@ export class ProjectRunsService {
       checks: done.checks,
       unrouted: done.unrouted,
     };
+  }
+
+  /**
+   * Purpose: the GIS tab's signal corridors for an agent (the bundle's `signalCorridors`): read them with their
+   * plans, or make, change or remove one and save the corridors from the version read here. A read is open to
+   * every member; a change to Owners and Editors.
+   * Output: the corridors with their plans (with the saved version after a change).
+   * Throws: the projects service's refusal (404, 403, 409); 400 when the step could not be done.
+   */
+  async signalCorridors(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null; corridors: unknown }> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const cur = all["signal-corridors"];
+    const have = cur?.version ?? null;
+    if (!reading && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(CORRIDOR_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    let done: { doc: unknown; corridors: unknown };
+    try {
+      done = await buildInThread("signalCorridors", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the corridor step could not be done: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    if (!done.doc) return { version: have, updatedAt: cur?.updatedAt ?? null, corridors: done.corridors };
+    const doc = DRAWING_KINDS["signal-corridors"].schema.parse(done.doc);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "signal-corridors", doc, baseVersion);
+    return { version: saved.version, updatedAt: saved.updatedAt, corridors: done.corridors };
   }
 
   /**
