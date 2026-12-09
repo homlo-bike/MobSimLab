@@ -7,6 +7,7 @@ import type {
   AcceptAt,
   AcceptKind,
   Anchor,
+  Changeover,
   Level,
   Network,
   Pi,
@@ -39,7 +40,14 @@ const STATION_NAMES = [
 /** Purpose: the highest id in use in the drawing (0 when nothing is drawn). */
 function highestId(doc: Network): number {
   let top = 0;
-  for (const list of [doc.stations, doc.tracks, doc.switches, doc.signals ?? [], doc.yards ?? []])
+  for (const list of [
+    doc.stations,
+    doc.tracks,
+    doc.switches,
+    doc.signals ?? [],
+    doc.yards ?? [],
+    doc.changeovers ?? [],
+  ])
     for (const o of list) if (o.id > top) top = o.id;
   return top;
 }
@@ -76,12 +84,13 @@ export function kindOf(
   doc: Network,
   id: number,
   signals: SignalView[] = [],
-): "station" | "track" | "switch" | "signal" | null {
+): "station" | "track" | "switch" | "signal" | "changeover" | null {
   if (doc.stations.some((s) => s.id === id)) return "station";
   if (doc.tracks.some((s) => s.id === id)) return "track";
   if (doc.switches.some((s) => s.id === id)) return "switch";
   if (doc.signals?.some((s) => s.id === id)) return "signal";
   if (signals.some((s) => s.id === id)) return "signal";
+  if (doc.changeovers?.some((c) => c.id === id)) return "changeover";
   return null;
 }
 
@@ -90,7 +99,7 @@ export function kindOf(
  * station or track it sits on, so a crossover lying over its two tracks can be selected.
  */
 export function pickElement(doc: Network, refs: number[], signals: SignalView[] = []): number | null {
-  const order = ["signal", "switch", "station", "track"] as const;
+  const order = ["signal", "changeover", "switch", "station", "track"] as const;
   let best: { id: number; rank: number } | null = null;
   for (const r of refs) {
     const k = kindOf(doc, r, signals);
@@ -126,6 +135,20 @@ export function addSignal(
 ): [Network, number] {
   const id = nextId(doc);
   return [{ ...doc, signals: [...(doc.signals ?? []), { id, at, facing, kind, name: "" }] }, id];
+}
+
+/**
+ * Purpose: add a system changeover point (where tracks of two railway systems join on purpose) at a place, local
+ * metres. Output: the drawing and the new point's id.
+ */
+export function addChangeover(doc: Network, x: number, y: number): [Network, number] {
+  const id = nextId(doc);
+  return [{ ...doc, changeovers: [...(doc.changeovers ?? []), { id, name: "", x, y }] }, id];
+}
+
+/** Purpose: replace one system changeover point by id with an updated copy. */
+export function updateChangeover(doc: Network, id: number, f: (c: Changeover) => Changeover): Network {
+  return { ...doc, changeovers: (doc.changeovers ?? []).map((c) => (c.id === id ? f(c) : c)) };
 }
 
 /**
@@ -361,7 +384,7 @@ const refersTo = (a: Anchor | null, kind: "station" | "switch", ids: number[]) =
     (kind === "switch" && a.type === "switch" && ids.includes(a.switch)));
 
 /**
- * Purpose: delete a station, track, switch or signal. Tracks attached to a deleted station or switch
+ * Purpose: delete a station, track, switch, signal or system changeover point. Tracks attached to a deleted station or switch
  * keep their shape: their end becomes a free point where the connection was.
  * Inputs: `anchorAt` gives the local position of an anchor from the current view.
  */
@@ -376,6 +399,7 @@ export function deleteElement(
   let tracks = doc.tracks;
   let switches = doc.switches;
   let goneSwitches: number[] = [];
+  if (kind === "changeover") return { ...doc, changeovers: doc.changeovers!.filter((c) => c.id !== id) };
   if (kind === "signal") {
     if (doc.signals?.some((s) => s.id === id)) {
       return { ...doc, signals: doc.signals.filter((s) => s.id !== id) };

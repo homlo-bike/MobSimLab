@@ -32,8 +32,10 @@ const LEVEL_ORDERS = [0, 1, 2, 3, 4, 5];
 
 /** Layer of signal heads (answers clicks first: a signal stands beside a track). */
 export const SIGNAL_LAYER = `${P}signals`;
-/** Layers that answer clicks on signals, track, switches, stations and platforms. */
-export const HIT_LAYERS = [SIGNAL_LAYER].concat(
+/** Layer of system changeover points (where tracks of two railway systems join on purpose). */
+export const CHANGEOVER_LAYER = `${P}changeovers`;
+/** Layers that answer clicks on signals, changeover points, track, switches, stations and platforms. */
+export const HIT_LAYERS = [SIGNAL_LAYER, CHANGEOVER_LAYER].concat(
   LEVEL_ORDERS.flatMap((z) => [
     `${P}z${z}-track-line`,
     `${P}z${z}-sleepers`,
@@ -349,6 +351,20 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       paint: { "line-color": COLORS.accent, "line-width": 7, "line-opacity": 0.35 },
     },
     {
+      // A selected point (a system changeover point) as a ring.
+      id: `${P}selection-points`,
+      type: "circle",
+      source: `${P}selection`,
+      filter: ["==", ["geometry-type"], "Point"] as FilterSpecification,
+      paint: {
+        "circle-radius": 11,
+        "circle-color": "rgba(0,0,0,0)",
+        "circle-stroke-color": COLORS.accent,
+        "circle-stroke-width": 4,
+        "circle-stroke-opacity": 0.5,
+      },
+    },
+    {
       id: `${P}buffers`,
       type: "line",
       source: `${P}markers`,
@@ -445,6 +461,34 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
         "circle-stroke-color": COLORS.signalPost,
         "circle-stroke-width": 1,
       },
+    },
+    {
+      // System changeover points: a two-coloured disc where two railway systems join on purpose.
+      id: CHANGEOVER_LAYER,
+      type: "circle",
+      source: `${P}markers`,
+      filter: kindIs("changeover"),
+      paint: {
+        "circle-radius": 6,
+        "circle-color": COLORS.changeover,
+        "circle-stroke-color": "#ffffff",
+        "circle-stroke-width": 2,
+      },
+    },
+    {
+      id: `${P}changeover-names`,
+      type: "symbol",
+      source: `${P}markers`,
+      minzoom: 14,
+      filter: kindIs("changeover"),
+      layout: {
+        "text-field": ["get", "name"],
+        "text-size": 11,
+        "text-offset": [0, 1.2],
+        "text-anchor": "top",
+        "text-optional": true,
+      },
+      paint: { "text-color": COLORS.changeover, "text-halo-color": "#ffffff", "text-halo-width": 1.5 },
     },
     {
       id: `${P}diamonds`,
