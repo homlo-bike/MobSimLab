@@ -4,7 +4,12 @@ import { calendarBn } from "./calendar/bn";
 import { editorsBn } from "./editors/bn";
 import { cargoBikeBn } from "./cargo-bike/bn";
 import { commentsBn } from "./comments/bn";
+import { apiTokensBn } from "./api-tokens/bn";
 import { liveBn } from "./live/bn";
+import { agentExtrasBn } from "./agent-extras/bn";
+import { agentSessionsBn } from "./agent-sessions/bn";
+import { agentChatBn } from "./agent-chat/bn";
+import { agentAdminBn } from "./agent-admin/bn";
 import { depotsBn } from "./depots/bn";
 import { lineDesignBn } from "./line-design/bn";
 import { geodataBn } from "./geodata/bn";
@@ -388,6 +393,25 @@ export const bn: Messages = {
   "prefs.checkAsFound": "যাচাই যেমন পায়",
   "prefs.checkOff": "বন্ধ",
   "prefs.checkRecommendation": "সুপারিশ",
+  "prefs.customTitle": "নিজের নিয়ম",
+  "prefs.customIntro":
+    "প্রকল্প নিজে যে নিয়ম বানায়: কী মাপা হবে, কোন মাধ্যমের জন্য, ন্যূনতম বা সর্বোচ্চ, এবং পরীক্ষা লঙ্ঘন কীভাবে দেখাবে।",
+  "prefs.customName": "নিয়মের নাম",
+  "prefs.customMeasure": "পরিমাপ",
+  "prefs.customMeasure.stop_spacing": "পরপর স্টপের মধ্যে দূরত্ব",
+  "prefs.customMeasure.line_length": "লাইনের দৈর্ঘ্য",
+  "prefs.customMeasure.platform_length": "প্ল্যাটফর্মের দৈর্ঘ্য",
+  "prefs.customMeasure.stop_length": "স্টপের দৈর্ঘ্য",
+  "prefs.customMeasure.kerb_height": "কার্বের উচ্চতা",
+  "prefs.customMode": "মাধ্যম",
+  "prefs.customAllModes": "সব মাধ্যম",
+  "prefs.customBound": "ন্যূনতম বা সর্বোচ্চ",
+  "prefs.customAtLeast": "অন্তত",
+  "prefs.customAtMost": "সর্বোচ্চ",
+  "prefs.customLimit": "সীমা",
+  "prefs.customSeverity": "যেভাবে দেখাবে",
+  "prefs.customDelete": "নিয়ম মুছুন",
+  "prefs.customAdd": "নিয়ম যোগ করুন",
   "prefs.rulesNoRailMode":
     "প্রকল্পটি কোনো রেল মাধ্যম ব্যবহার করে না, তাই নির্ধারণের মতো কোনো রেল নকশার মান নেই।",
   "prefs.spacingMin": "সর্বনিম্ন",
@@ -608,7 +632,12 @@ export const bn: Messages = {
   ...fleetBn,
   ...timetablesBn,
   ...commentsBn,
+  ...apiTokensBn,
   ...liveBn,
+  ...agentExtrasBn,
+  ...agentSessionsBn,
+  ...agentChatBn,
+  ...agentAdminBn,
   ...mslabBn,
   ...areaBn,
   ...workspaceUiBn,

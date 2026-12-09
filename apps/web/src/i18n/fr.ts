@@ -4,7 +4,12 @@ import { calendarFr } from "./calendar/fr";
 import { editorsFr } from "./editors/fr";
 import { cargoBikeFr } from "./cargo-bike/fr";
 import { commentsFr } from "./comments/fr";
+import { apiTokensFr } from "./api-tokens/fr";
 import { liveFr } from "./live/fr";
+import { agentExtrasFr } from "./agent-extras/fr";
+import { agentSessionsFr } from "./agent-sessions/fr";
+import { agentChatFr } from "./agent-chat/fr";
+import { agentAdminFr } from "./agent-admin/fr";
 import { depotsFr } from "./depots/fr";
 import { lineDesignFr } from "./line-design/fr";
 import { geodataFr } from "./geodata/fr";
@@ -393,6 +398,25 @@ export const fr: Messages = {
   "prefs.checkAsFound": "Comme la vérification le trouve",
   "prefs.checkOff": "Désactivée",
   "prefs.checkRecommendation": "Recommandation",
+  "prefs.customTitle": "Vos propres règles",
+  "prefs.customIntro":
+    "Règles que le projet fixe lui-même : quoi mesurer, pour quel mode, le minimum ou le maximum, et comment les vérifications montrent un écart.",
+  "prefs.customName": "Nom de la règle",
+  "prefs.customMeasure": "Mesure",
+  "prefs.customMeasure.stop_spacing": "Distance entre arrêts successifs",
+  "prefs.customMeasure.line_length": "Longueur de ligne",
+  "prefs.customMeasure.platform_length": "Longueur de quai",
+  "prefs.customMeasure.stop_length": "Longueur d'arrêt",
+  "prefs.customMeasure.kerb_height": "Hauteur de bordure",
+  "prefs.customMode": "Mode",
+  "prefs.customAllModes": "Tous les modes",
+  "prefs.customBound": "Minimum ou maximum",
+  "prefs.customAtLeast": "Au moins",
+  "prefs.customAtMost": "Au plus",
+  "prefs.customLimit": "Limite",
+  "prefs.customSeverity": "Affiché comme",
+  "prefs.customDelete": "Supprimer la règle",
+  "prefs.customAdd": "Ajouter une règle",
   "prefs.rulesNoRailMode":
     "Le projet n'utilise aucun mode ferroviaire : il n'y a donc pas de valeurs de conception ferroviaire à régler.",
   "prefs.spacingMin": "La plus courte",
@@ -622,7 +646,12 @@ export const fr: Messages = {
   ...fleetFr,
   ...timetablesFr,
   ...commentsFr,
+  ...apiTokensFr,
   ...liveFr,
+  ...agentExtrasFr,
+  ...agentSessionsFr,
+  ...agentChatFr,
+  ...agentAdminFr,
   ...mslabFr,
   ...areaFr,
   ...workspaceUiFr,

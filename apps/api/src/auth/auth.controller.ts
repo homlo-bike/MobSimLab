@@ -29,6 +29,7 @@ import { describeOidcError, OidcNotConfiguredError, OidcService } from "./oidc.s
 import { PictureService, pictureUrl } from "./picture.service";
 import { ABSOLUTE_MS, hashToken, type MslRequest, SessionService } from "./session.service";
 import { LOG_LEVELS } from "../logging/logger";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** The project layers a person could keep shown on every map tab before the layer list (still read, then ignored). */
 export const PINNED_LAYERS = [
@@ -112,6 +113,7 @@ export function flowCookieName(state: string): string {
 const FLOW_MS = 10 * 60 * 1000;
 
 /** Sign-in, sign-out and "who am I" (05 §3.1). */
+@ApiTag("Sign-in and account", "Signing in and out, the current user, and one's own preferences.")
 @Controller("api/auth")
 export class AuthController {
   private readonly log = new Logger(AuthController.name);
@@ -133,6 +135,10 @@ export class AuthController {
    * Output: `{ instance, signInAvailable, user?, csrfToken? }`.
    */
   @Get("me")
+  @ApiDoc({
+    summary: "Current user, CSRF token and instance state for the web app",
+    returns: "`{ instance, signInAvailable, user?, csrfToken? }`.",
+  })
   @Public()
   async me(@Req() req: MslRequest) {
     const inst = await this.db.selectFrom("iam.instance").select(["mode", "name"]).executeTakeFirstOrThrow();
@@ -176,6 +182,13 @@ export class AuthController {
    * Output: the image, or 404 when there is none.
    */
   @Get("picture")
+  @ApiDoc({
+    summary: "One's own profile picture, from the sign-in provider",
+    description:
+      "The address carries the picture's version (`?v=`), so the browser may keep it; a new picture has a new address.",
+    returns: "The image; 404 when there is none.",
+    response: "image",
+  })
   @Requires("session.own")
   async picture(@Req() req: MslRequest, @Res() res: Response): Promise<void> {
     const s = req.session;
@@ -199,6 +212,12 @@ export class AuthController {
    * Output: `{ preferences }`, the stored set.
    */
   @Put("preferences")
+  @ApiDoc({
+    summary: "Change one's own preferences (language, units, theme)",
+    description: "Body: the fields to change; the rest stay.",
+    returns: "`{ preferences }`, the stored set.",
+    body: preferencesBody,
+  })
   @Requires("session.own")
   async setPreferences(@Body() body: unknown, @Req() req: MslRequest) {
     const s = req.session;
@@ -220,6 +239,13 @@ export class AuthController {
    * instance, for example the agent consent page) is where the browser lands afterwards.
    */
   @Get("login")
+  @ApiDoc({
+    summary: "Start signing in with the instance's identity provider",
+    description:
+      "Redirects the browser to the provider. `return_to` (a path on this instance) is where the browser lands afterwards. A short-lived cookie binds the sign-in to this browser.",
+    returns: "A redirect to the provider.",
+    response: "redirect",
+  })
   @Public()
   @AuthRateLimit()
   async login(@Query("return_to") returnTo: unknown, @Res() res: Response): Promise<void> {
@@ -256,6 +282,13 @@ export class AuthController {
    * Output: redirect to `/`, or to `/?signin=<reason>` when refused.
    */
   @Get("callback")
+  @ApiDoc({
+    summary: "Provider callback",
+    description:
+      "Validates state (single use, bound to the browser), exchanges the code, applies the sign-in rules and starts a session.",
+    returns: "Redirect to `/`, or to `/?signin=<reason>` when refused.",
+    response: "redirect",
+  })
   @Public()
   @AuthRateLimit()
   async callback(@Req() req: MslRequest, @Res() res: Response): Promise<void> {
@@ -305,6 +338,12 @@ export class AuthController {
    * Output: `{ ok: true }` and a new session cookie.
    */
   @Post("local")
+  @ApiDoc({
+    summary: "Sign in the desktop app's local Owner",
+    description:
+      "Local mode only (404 on a server). Needs the desktop app's launch key header, which a browser cannot send.",
+    returns: "`{ ok: true }` and a new session cookie.",
+  })
   @HttpCode(200)
   @Public()
   @AuthRateLimit()
@@ -328,6 +367,11 @@ export class AuthController {
    * for the browser to visit.
    */
   @Post("logout")
+  @ApiDoc({
+    summary: "Sign out",
+    description:
+      "Revokes the session server-side and returns the provider's end-session URL, if any, for the browser to visit.",
+  })
   @HttpCode(200)
   @Requires("session.own")
   async logout(@Req() req: MslRequest, @Res({ passthrough: true }) res: Response) {

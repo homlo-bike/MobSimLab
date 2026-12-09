@@ -4,7 +4,12 @@ import { calendarNl } from "./calendar/nl";
 import { editorsNl } from "./editors/nl";
 import { cargoBikeNl } from "./cargo-bike/nl";
 import { commentsNl } from "./comments/nl";
+import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
+import { agentExtrasNl } from "./agent-extras/nl";
+import { agentSessionsNl } from "./agent-sessions/nl";
+import { agentChatNl } from "./agent-chat/nl";
+import { agentAdminNl } from "./agent-admin/nl";
 import { depotsNl } from "./depots/nl";
 import { lineDesignNl } from "./line-design/nl";
 import { geodataNl } from "./geodata/nl";
@@ -391,6 +396,25 @@ export const nl: Messages = {
   "prefs.checkAsFound": "Zoals de controle het vindt",
   "prefs.checkOff": "Uit",
   "prefs.checkRecommendation": "Aanbeveling",
+  "prefs.customTitle": "Eigen regels",
+  "prefs.customIntro":
+    "Regels die het project zelf maakt: wat gemeten wordt, voor welke modaliteit, het minimum of maximum en hoe de controles een overtreding tonen.",
+  "prefs.customName": "Naam van de regel",
+  "prefs.customMeasure": "Maat",
+  "prefs.customMeasure.stop_spacing": "Afstand tussen opeenvolgende haltes",
+  "prefs.customMeasure.line_length": "Lijnlengte",
+  "prefs.customMeasure.platform_length": "Perronlengte",
+  "prefs.customMeasure.stop_length": "Haltelengte",
+  "prefs.customMeasure.kerb_height": "Perronhoogte",
+  "prefs.customMode": "Modaliteit",
+  "prefs.customAllModes": "Alle modaliteiten",
+  "prefs.customBound": "Minimum of maximum",
+  "prefs.customAtLeast": "Minstens",
+  "prefs.customAtMost": "Hoogstens",
+  "prefs.customLimit": "Grens",
+  "prefs.customSeverity": "Getoond als",
+  "prefs.customDelete": "Regel verwijderen",
+  "prefs.customAdd": "Regel toevoegen",
   "prefs.rulesNoRailMode":
     "Het project gebruikt geen spoorvervoerswijze, dus er zijn geen ontwerpwaarden voor spoor in te stellen.",
   "prefs.spacingMin": "Kortste",
@@ -619,7 +643,12 @@ export const nl: Messages = {
   ...fleetNl,
   ...timetablesNl,
   ...commentsNl,
+  ...apiTokensNl,
   ...liveNl,
+  ...agentExtrasNl,
+  ...agentSessionsNl,
+  ...agentChatNl,
+  ...agentAdminNl,
   ...mslabNl,
   ...areaNl,
   ...workspaceUiNl,

@@ -9,6 +9,8 @@ export interface LogContext {
   userId?: string;
   projectId?: string;
   runId?: string;
+  /** The API token a script called with (iam/api-tokens.ts). */
+  apiTokenId?: string;
 }
 
 const storage = new AsyncLocalStorage<LogContext>();

@@ -4,7 +4,12 @@ import { calendarAm } from "./calendar/am";
 import { editorsAm } from "./editors/am";
 import { cargoBikeAm } from "./cargo-bike/am";
 import { commentsAm } from "./comments/am";
+import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
+import { agentExtrasAm } from "./agent-extras/am";
+import { agentSessionsAm } from "./agent-sessions/am";
+import { agentChatAm } from "./agent-chat/am";
+import { agentAdminAm } from "./agent-admin/am";
 import { depotsAm } from "./depots/am";
 import { lineDesignAm } from "./line-design/am";
 import { geodataAm } from "./geodata/am";
@@ -379,6 +384,25 @@ export const am: Messages = {
   "prefs.checkAsFound": "ፍተሻው እንዳገኘው",
   "prefs.checkOff": "ጠፍቷል",
   "prefs.checkRecommendation": "ምክር",
+  "prefs.customTitle": "የራስዎ ደንቦች",
+  "prefs.customIntro":
+    "ፕሮጀክቱ ራሱ የሚያወጣቸው ደንቦች፦ ምን እንደሚለካ፣ ለየትኛው የትራንስፖርት ዓይነት፣ ዝቅተኛው ወይም ከፍተኛው፣ እና ፍተሻዎች ጥሰቱን እንዴት እንደሚያሳዩ።",
+  "prefs.customName": "የደንቡ ስም",
+  "prefs.customMeasure": "መለኪያ",
+  "prefs.customMeasure.stop_spacing": "በተከታታይ ማቆሚያዎች መካከል ያለው ርቀት",
+  "prefs.customMeasure.line_length": "የመስመር ርዝመት",
+  "prefs.customMeasure.platform_length": "የመድረክ ርዝመት",
+  "prefs.customMeasure.stop_length": "የማቆሚያ ርዝመት",
+  "prefs.customMeasure.kerb_height": "የጠርዝ ከፍታ",
+  "prefs.customMode": "የትራንስፖርት ዓይነት",
+  "prefs.customAllModes": "ሁሉም ዓይነቶች",
+  "prefs.customBound": "ዝቅተኛ ወይም ከፍተኛ",
+  "prefs.customAtLeast": "ቢያንስ",
+  "prefs.customAtMost": "ቢበዛ",
+  "prefs.customLimit": "ገደብ",
+  "prefs.customSeverity": "የሚታየው እንደ",
+  "prefs.customDelete": "ደንቡን ሰርዝ",
+  "prefs.customAdd": "ደንብ ጨምር",
   "prefs.rulesNoRailMode": "ፕሮጀክቱ ምንም የባቡር ዓይነት አይጠቀምም፤ ስለዚህ የሚቀመጡ የባቡር ንድፍ እሴቶች የሉም።",
   "prefs.spacingMin": "አጭሩ",
   "prefs.spacingMax": "ረጅሙ",
@@ -596,7 +620,12 @@ export const am: Messages = {
   ...fleetAm,
   ...timetablesAm,
   ...commentsAm,
+  ...apiTokensAm,
   ...liveAm,
+  ...agentExtrasAm,
+  ...agentSessionsAm,
+  ...agentChatAm,
+  ...agentAdminAm,
   ...mslabAm,
   ...areaAm,
   ...workspaceUiAm,

@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} {ratio} ({angle}) burchak ostida kesishadigan yoʻllar uchun qurilgan. Bu yoʻllar {actual_ratio} ({actual_angle}) burchak ostida kesishadi: ular orasidagi burchakni oʻzgartiring.",
   "rail.station.double_track_narrows": "{station} stansiyasida ikki yo‘l bir yo‘l kabi ishlaydi: bir tomondagi yo‘llar {a} stansiya yo‘llariga, ikkinchi tomondagilar {b} ga ulanadi, shuning uchun faqat {through} stansiya yo‘li o‘tadi va ikkala yo‘nalish poyezdlari uni bo‘lishadi. Ikkala tomonni ham o‘sha ikki stansiya yo‘liga ulang.",
   "rail.station.platform_short": "{station}: {platform} platformasi poyezd ({train}) va {tolerance} toʻxtash zaxirasi uchun juda qisqa.",
+  "rail.station.platform_curved": "{station}: platforma yonidagi yo‘l {radius} radiusda buriladi, {min} dan kichik: poyezd eshiklari bilan platforma cheti orasidagi tirqish zinasiz xavfsiz chiqish uchun juda keng. Platformani to‘g‘riroq yo‘lga qo‘ying.",
   "rail.station.terminus_no_crossover_ahead": "{station}: oldingi uchi oxirgi stansiya, yaqinlashishda oʻtish yoʻli yoʻq: poyezdlar qaytish uchun yoʻlni almashtira olmaydi.",
   "rail.station.terminus_no_crossover_rear": "{station}: orqa uchi oxirgi stansiya, yaqinlashishda oʻtish yoʻli yoʻq: poyezdlar qaytish uchun yoʻlni almashtira olmaydi.",
   "rail.station.track_unreached": "{station} stansiyasidagi {track} stansiya yo‘liga hech bir uchidan hech qanday yo‘l ulanmaydi, shuning uchun hech bir poyezd uning platformasiga yetmaydi. Uni liniyaga ulang yoki stansiyadan olib tashlang.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Faqat bekatlarning tomoni boʻladi.",
   "street.line.stop_closed": "GAT yorligʻidagi koʻcha tuzilmasi {street} koʻchasini avtobuslarga yopadi va yaqinda boshqa koʻcha yoʻq. Bekatni koʻchiring yoki {street} da avtobuslarga yoʻlak bering.",
   "street.line.stop_moved": "GAT yorligʻidagi koʻcha tuzilmasi {from} koʻchasini avtobuslarga yopadi, shuning uchun bu bekatga {distance} uzoqlikdagi {to} orqali xizmat koʻrsatiladi. Bekatni koʻchiring yoki {from} da avtobuslarga yoʻlak bering.",
+  "street.line.stop_near_junction": "Bu bekat oldindagi chorrahadan atigi {distance} oldin, {limit} dan yaqin: bu yerda turgan transport chorrahani yoki burilish yo‘laklarini to‘sadi. Bekatni orqaga yoki chorrahadan keyinga suring.",
   "street.line.stop_not_by_road": "Bu bekat foydalanish mumkin boʻlgan yoʻl yonida emas.",
   "street.line.turning_detour": "Orqaga aylanish {extra} qoʻshadi ({direct} oʻrniga {length}). Oxirgi bekatni transport burila oladigan joyga qoʻyishni koʻrib chiqing: avtobus stansiyasi, aylanma yoʻl, aylanma harakatli chorraha yoki aylanib oʻtish mumkin boʻlgan kvartal.",
   "street.line.two_stops": "Liniyaga kamida ikkita bekat kerak. Nuqtalarni bekatga aylantiring.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "talab hisobi hali tugamadi; avtomobil matritsasi uning safarlaridan olinadi",
   "api.simulation.line_design_no_options": "bu yoʻnalish loyihasida saqlanadigan variant yoʻq",
   "api.simulation.no_such_demand_run": "bu loyihada bunday talab hisobi yoʻq",
-  "api.simulation.no_such_line_design": "bu loyihada bunday yoʻnalish loyihasi yoʻq"
+  "api.simulation.no_such_line_design": "bu loyihada bunday yoʻnalish loyihasi yoʻq",
+  "api.tokens.unknown": "bu API tokeni noma'lum, muddati o'tgan yoki bekor qilingan",
+  "api.tokens.lacks_permission": "bu API tokenida kerakli ruxsat yo'q",
+  "api.tokens.read_only": "bu API tokeni loyihalarni faqat o'qiy oladi",
+  "api.tokens.no_manage": "bu API tokeni loyihalarni boshqara olmaydi (a'zolar, ulashish, arxivlash yoki o'chirish)",
+  "api.tokens.tick_permission": "kamida bitta ruxsatni belgilang",
+  "api.tokens.choose_projects": "barcha loyihalarni yoki kamida bitta loyihani tanlang",
+  "api.tokens.only_member_projects": "token faqat siz a'zo bo'lgan loyihalarga yeta oladi",
+  "api.tokens.not_found": "bunday API tokeni yo'q"
 }

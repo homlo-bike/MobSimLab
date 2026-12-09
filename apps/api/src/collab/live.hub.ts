@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { Server } from "socket.io";
-import type { Saved } from "./live.types";
+import type { AgentLabel, Peer, Report, Saved, Where } from "./live.types";
 
 /** The Socket.IO room of a project: everyone who has it open. */
 export const projectRoom = (projectId: string) => `project:${projectId}`;
@@ -10,13 +10,170 @@ export const projectRoom = (projectId: string) => `project:${projectId}`;
  * someone lost access. Kept apart from the gateway, which needs the projects service, so the projects service can
  * use it without a circle. Does nothing until the gateway has started.
  */
+/** An agent stays shown in a project this long after its last call there, ms. */
+export const AGENT_IDLE_MS = 3 * 60_000;
+
+/** An agent connection at work in a project, as `agentActive` is told. */
+export interface AgentAt {
+  connectionId: string;
+  client: string;
+  /** The person it works for. */
+  userId: string;
+  name: string | null;
+  tool: string;
+  /** Where its tool works in the project's tabs, or null when the tool belongs to none. */
+  where: Where | null;
+  /** The places the call's arguments name, outlined on the map, or null. */
+  shape?: Where["shape"];
+}
+
+/** The peer id of an agent connection (people's are Socket.IO ids, which never look like this). */
+export const agentPeerId = (connectionId: string) => `agent:${connectionId}`;
+
+/** Where a saved drawing kind is edited on the page. */
+const KIND_WHERE: Record<string, [string, string | null]> = {
+  railway: ["create", "rail"],
+  "rail-timetable": ["create", "rail"],
+  "street-lines": ["create", "street"],
+  depots: ["create", "depots"],
+  "plugin-lines": ["create", null],
+  preferences: ["preferences", null],
+  fleet: ["preferences", null],
+  schematic: ["schematic", null],
+  story: ["story", null],
+  costs: ["tables", null],
+  fares: ["tables", null],
+  benefits: ["tables", null],
+  appraisal: ["tables", null],
+  scenarios: ["tables", null],
+  regions: ["gis", "regions"],
+  demand: ["gis", "zones"],
+  "street-setups": ["gis", "streets"],
+  "junction-setups": ["gis", "streets"],
+  "signal-corridors": ["gis", "streets"],
+  "other-projects": ["gis", null],
+};
+
+/** Purpose: where on the page a saved drawing kind is edited, or null. */
+export function kindWhere(kind: string): Where | null {
+  const w = KIND_WHERE[kind];
+  return w ? { tab: w[0], view: w[1], object: null, shape: null } : null;
+}
+
+/**
+ * Purpose: where an agent is shown after a call. A tool that belongs to no tab keeps the tab the agent was last
+ * seen in (the GIS tab, the first time) and, when it names places, shows those.
+ */
+function placed(a: AgentAt, before: Where | null): Where | null {
+  if (a.where) return a.where;
+  if (!a.shape) return before;
+  return { ...(before ?? { tab: "gis", view: null, object: null }), shape: a.shape };
+}
+
 @Injectable()
 export class LiveHub {
   server: Server | null = null;
+  /** How long an agent stays shown after its last call, ms; tests set their own. */
+  agentIdleMs = AGENT_IDLE_MS;
+  /** Agents at work, by project and peer id. */
+  private readonly agents = new Map<
+    string,
+    Map<string, { peer: Peer; timer: ReturnType<typeof setTimeout> }>
+  >();
 
-  /** Purpose: tell everyone with the project open that a drawing was saved, so they load it. */
+  /**
+   * Purpose: tell everyone with the project open that a drawing was saved, so they load it; a save by an agent
+   * also shows the agent where that drawing is edited.
+   */
   saved(projectId: string, saved: Saved): void {
     this.server?.to(projectRoom(projectId)).emit("saved", saved);
+  }
+
+  /**
+   * Purpose: show an agent at work in a project to everyone who has it open, like a person (ADR-0035): where its
+   * tool works and which tool it called. It is shown until AGENT_IDLE_MS after its last call.
+   */
+  agentActive(projectId: string, a: AgentAt): void {
+    let here = this.agents.get(projectId);
+    if (!here) this.agents.set(projectId, (here = new Map()));
+    const id = agentPeerId(a.connectionId);
+    const before = here.get(id);
+    if (before) clearTimeout(before.timer);
+    const label: AgentLabel = { client: a.client, tool: a.tool };
+    const peer: Peer = {
+      id,
+      userId: a.userId,
+      name: a.name,
+      picture: null,
+      where: placed(a, before?.peer.where ?? null),
+      agent: label,
+    };
+    const timer = setTimeout(() => {
+      here.delete(id);
+      if (!here.size) this.agents.delete(projectId);
+      this.server?.to(projectRoom(projectId)).emit("left", { id });
+    }, this.agentIdleMs);
+    timer.unref?.();
+    here.set(id, { peer, timer });
+    this.server?.to(projectRoom(projectId)).emit("peer", peer);
+  }
+
+  /** Purpose: the agents at work in a project now, for someone who joins it. */
+  agentPeers(projectId: string): Peer[] {
+    return [...(this.agents.get(projectId)?.values() ?? [])].map((x) => x.peer);
+  }
+
+  /**
+   * Purpose: everyone in a project now, for an agent (read_live_project): each window people have it open in, with
+   * where they are and what their page shows of the checks and console lines, then the agents at
+   * work there.
+   */
+  async people(projectId: string): Promise<{ peer: Peer; report: Report | null }[]> {
+    const sockets = this.server ? await this.server.in(projectRoom(projectId)).fetchSockets() : [];
+    const windows = sockets.flatMap((s) => {
+      const d = s.data as Partial<{
+        userId: string;
+        name: string | null;
+        picture: string | null;
+        projectId: string | null;
+        where: Where | null;
+        report: Report | null;
+      }>;
+      if (!d.userId || d.projectId !== projectId) return [];
+      return [
+        {
+          peer: {
+            id: s.id,
+            userId: d.userId,
+            name: d.name ?? null,
+            picture: d.picture ?? null,
+            where: d.where ?? null,
+          },
+          report: d.report ?? null,
+        },
+      ];
+    });
+    return [...windows, ...this.agentPeers(projectId).map((peer) => ({ peer, report: null }))];
+  }
+
+  /**
+   * Purpose: tell the windows that show a project's agents chat that it changed, so they read it at once
+   * (ADR-0035, migration 0036). The ping carries no message: each window reads what its person may see. `userId`
+   * limits it to one person's windows (their own chat or a private tab); null pings everyone in the project.
+   */
+  chat(projectId: string, userId: string | null): void {
+    const server = this.server;
+    if (!server) return;
+    if (userId === null) {
+      server.to(projectRoom(projectId)).emit("chat");
+      return;
+    }
+    void server
+      .in(projectRoom(projectId))
+      .fetchSockets()
+      .then((sockets) => {
+        for (const s of sockets) if ((s.data as { userId?: string }).userId === userId) s.emit("chat");
+      });
   }
 
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */

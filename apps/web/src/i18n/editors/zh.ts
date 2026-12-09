@@ -1712,6 +1712,16 @@ export const editorsZh = {
   "street.loadingAreas": "停靠位",
   "street.loadingAreasHelp":
     "此车站可同时上下客的公交车数。留空：使用资料库的值。多条线路共用车站时，取最大的数。",
+  "street.stopLength": "长度（米）",
+  "street.stopLengthHelp": "站点沿路缘的长度。留空：不检查。若短于上下客车位所需长度，检查会发出警告。",
+  "street.kerbHeight": "路缘高度（毫米）",
+  "street.brtRunning": "公交专用道",
+  "street.brtRunningUnset": "未设置",
+  "street.brtRunningMedian": "道路中央",
+  "street.brtRunningSide": "沿路缘",
+  "street.brtPassingLanes": "车站超车道",
+  "street.kerbHeightHelp":
+    "路缘或站台高出路面的高度。留空：不检查。若到车辆地板的台阶过高、无法无台阶上下车，检查会发出警告。",
   "capacity.street.together": "所有道路线路一起运行：不同线路的公交车在共用车站相遇，停靠位全部占用时排队。",
   "acc.title": "机会可达性",
   "acc.intro":

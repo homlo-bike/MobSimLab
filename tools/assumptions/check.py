@@ -100,6 +100,7 @@ RAIL_FIELDS = {
     "island_platform_width_m": "platform.island_width_m",
     "platform_edge_offset_m": "platform.edge_offset_m",
     "stopping_tolerance_m": "platform.stopping_tolerance_m",
+    "platform_min_radius_m": "platform.min_radius_m",
     "track_beyond_platform_m": "station.track_beyond_platform_m",
     "underground_level_depth_m": "structure.underground_level_depth_m",
     "elevated_level_height_m": "structure.elevated_level_height_m",

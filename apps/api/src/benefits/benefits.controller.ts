@@ -8,6 +8,7 @@ import { WorldBankError } from "../gateway/worldbank.client";
 import { Requires } from "../iam/requires";
 import { BenefitsService, OSM_AREA_SOURCE } from "./benefits.service";
 import { parseNamed as parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const codeQuery = z.object({ code: z.string().regex(/^[A-Za-z]{2,3}$/), project: z.string().optional() });
 const atQuery = z.object({
@@ -30,6 +31,7 @@ const populationBody = z.object({
  * station catchments, and the OpenStreetMap areas a region can be imported from. Members only: uncached
  * answers cost requests to the providers.
  */
+@ApiTag("Economy and benefits", "Country figures, population and areas for costs, benefits and appraisal.")
 @Controller("api/benefits")
 export class BenefitsController {
   constructor(
@@ -43,6 +45,12 @@ export class BenefitsController {
    * Inputs: ?code=FRA. Output: BenefitIndicators (benefits.service.ts).
    */
   @Get("indicators")
+  @ApiDoc({
+    summary: "GDP per capita (local currency), employment ratio, share aged 0–14 and population of a country",
+    description: "Inputs: ?code=FRA.",
+    returns: "BenefitIndicators.",
+    query: codeQuery,
+  })
   @Requires("instance.read")
   async indicators(@Query() q: unknown, @Req() req: MslRequest) {
     const { code, project } = parse(codeQuery, q);
@@ -58,6 +66,12 @@ export class BenefitsController {
    * Output: `{year, populations: {id: people | null}, failed, source}`.
    */
   @Post("population")
+  @ApiDoc({
+    summary: "WorldPop population inside each area (station catchments)",
+    description: "Inputs: `{areas: [{id, ring: [[lon, lat], …]}]}`, up to 400 areas of up to 200 points.",
+    returns: "`{year, populations: {id: people | null}, failed, source}`.",
+    body: populationBody,
+  })
   @HttpCode(200)
   @Requires("instance.read")
   async population(@Body() body: unknown) {
@@ -71,6 +85,13 @@ export class BenefitsController {
    * area. Inputs: ?lon=&lat=&wide=1 (states and provinces too). Output: `{areas: OsmArea[], source}`.
    */
   @Get("osm-areas")
+  @ApiDoc({
+    summary: "The OpenStreetMap areas that contain a point, smallest first, with their outline",
+    description:
+      "Administrative boundaries, neighbourhoods and named places. Query: `lon`, `lat`, and `wide=1` for states and provinces too.",
+    returns: "`{areas: OsmArea[], source}`.",
+    query: atQuery,
+  })
   @Requires("instance.read")
   async osmAreas(@Query() q: unknown, @Req() req: MslRequest) {
     const { lon, lat, wide, project } = parse(atQuery, q);

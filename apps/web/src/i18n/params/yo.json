@@ -746,7 +746,13 @@
     "road.green_wave_speed_kmh": "Ètò iná ọ̀nà àkọ́kọ́: iyára ìgbì àwọ̀ ewé fún ọkọ̀",
     "road.matrix_connector_m": "Àfarawé ọ̀nà, ìrìnnà ẹ̀yìn láti inú matrix: àwọn ọkọ̀ agbègbè kan ń bẹ̀rẹ̀ wọ́n sì ń parí ní òpópónà láàárín ìjìnnà yìí sí àárín agbègbè",
     "road.reroute_period_s": "Àfarawé ọ̀nà, ìrìnnà ẹ̀yìn láti inú matrix: ìgbà mélòó ni ọkọ̀ kọ̀ọ̀kan ń wá ọ̀nà tó yára jù nígbà tó ń wakọ̀",
-    "road.count_geh_ok": "Àfarawé ọ̀nà, kíka ìrìnnà: kíka kan pé nígbà tí GEH láàárín ọkọ̀ tí a kà àti tí a fara wé ní wákàtí kéré sí iye yìí"
+    "road.count_geh_ok": "Àfarawé ọ̀nà, kíka ìrìnnà: kíka kan pé nígbà tí GEH láàárín ọkọ̀ tí a kà àti tí a fara wé ní wákàtí kéré sí iye yìí",
+    "street.stop_junction_clearance_m": "Àwọn ọ̀nà ojú pópó: kìlọ̀ nígbà tí ibùdó bá súnmọ́ ìkóríta iwájú ju èyí lọ",
+    "analysis.transfer_walk_max_m": "Àwọn àyẹ̀wò: ìrìn tó gùn jùlọ láàárín àwọn ibùdó tó súnmọ́ jùlọ ti ọ̀nà méjì tó pàdé, láti pààrọ̀",
+    "platform.min_radius_m": "Rédíọ̀sì tó kéré jùlọ ti ọ̀nà irin lẹ́gbẹ̀ẹ́ pèpéle",
+    "street.stop_berth_extra_m": "Gígùn ibùdó: gígùn etí ọ̀nà tí bọ́ọ̀sì kọ̀ọ̀kan nílò ju gígùn tirẹ̀ lọ",
+    "street.vehicle_floor_height_mm": "Gíga ilẹ̀ bọ́ọ̀sì ní ẹnu ilẹ̀kùn lókè ojú pópó",
+    "street.stop_max_step_mm": "Wíwọlé láìsí àtẹ̀gùn: àtẹ̀gùn tó tóbi jùlọ láàárín etí ọ̀nà àti ilẹ̀ bọ́ọ̀sì"
   },
   "units": {
     "US$ million each (2023, PPP)": "mílíọ̀nù US$ ọ̀kọ̀ọ̀kan (2023, PPP)",
