@@ -312,10 +312,11 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
       computeMinutesPerDay: null,
     });
   });
-  it("lists a projects session's own projects, each with a setting, and adds or removes none", async () => {
+  it("lists a projects session's own projects, each with a setting, and adds or removes projects", async () => {
+    const puts: unknown[] = [];
     const settings = {
       session: "projects",
-      defaultAccess: "none",
+      defaultAccess: "write",
       projects: [
         { projectId: "p1", name: "Damascus", access: "write" },
         { projectId: "p3", name: "Syria rail", access: "read" },
@@ -326,10 +327,21 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     };
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string) => {
+      vi.fn(async (url: string, init?: RequestInit) => {
         const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "PUT") {
+          puts.push(JSON.parse(String(init.body)));
+          return json(settings);
+        }
         if (url.endsWith("/settings")) return json(settings);
-        if (url === "/api/projects") return json({ projects: [{ id: "p2", name: "Beirut" }] });
+        if (url === "/api/projects")
+          return json({
+            projects: [
+              { id: "p1", name: "Damascus" },
+              { id: "p2", name: "Beirut" },
+              { id: "p3", name: "Syria rail" },
+            ],
+          });
         return json({});
       }),
     );
@@ -338,9 +350,19 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     await screen.findByText("Syria rail");
     expect(screen.getByTestId("bound-projects")).toBeTruthy();
     expect((screen.getByRole("combobox", { name: "Syria rail" }) as HTMLSelectElement).value).toBe("read");
-    expect(screen.queryByRole("button", { name: "Remove" })).toBeNull();
+    // A session has no "Other projects": it reaches only its own.
     expect(screen.queryByRole("combobox", { name: "Other projects" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Add" })).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Remove" })[1]!);
+    // The last project cannot be removed.
+    expect((screen.getByRole("button", { name: "Remove" }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByRole("combobox", { name: "Choose a project" }), { target: { value: "p2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(puts).toHaveLength(1));
+    expect((puts[0] as { projects: unknown }).projects).toEqual([
+      { projectId: "p1", access: "write" },
+      { projectId: "p2", access: "write" },
+    ]);
   });
 });
 
