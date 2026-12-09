@@ -128,6 +128,13 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         corridors: [{ ask }],
       };
     }),
+    designChecks: vi.fn(async (_a: unknown, _id: string, ask: unknown) => ({
+      rules: [],
+      findings: [{ ask }],
+      counts: { error: 0, warning: 0, info: 0 },
+      turned_off: 0,
+      notes: [],
+    })),
     projectPreferences: vi.fn(
       async (_a: unknown, _id: string, ask: { action: string }, base: number | null) => {
         if (ask.action !== "read" && base !== 5)
@@ -890,5 +897,14 @@ describe("project values and fleet tools", () => {
     expect(stale.text).toContain("nothing was saved");
     const ro = await connect(["project:read"], { listing: true });
     expect((await ro.client.listTools()).tools.map((t) => t.name)).not.toContain("change_fleet");
+  });
+});
+
+describe("design checks tool", () => {
+  it("passes what to check, and is open to read-only connections", async () => {
+    const ro = await connect(["project:read"]);
+    const r = await ro.call("check_design_rules", { project_id: PROJECT, line: "Ring", swept: true });
+    expect(r.json).toMatchObject({ findings: [{ ask: { line: "Ring", swept: true } }] });
+    expect(ro.projectRuns.designChecks).toHaveBeenCalledTimes(1);
   });
 });

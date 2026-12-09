@@ -18,6 +18,13 @@ import {
 } from "../workspace/preferences";
 import { MAX_YEARS, type Holiday, type ServiceCalendar } from "../workspace/calendar";
 import { SAVED_DATA_IDS, type SavedDataId } from "../workspace/savedFiles";
+import {
+  CHECK_SETTINGS,
+  checkRule,
+  checkSettingsFrom,
+  withCheckSetting,
+  type CheckSetting,
+} from "../workspace/checkRules";
 
 /** Most parameters one read lists. */
 export const MAX_READ_PARAMS = 400;
@@ -58,6 +65,8 @@ export type PreferencesAsk =
         colors?: Record<string, string | null>;
       };
       saved_files?: Record<string, boolean | null>;
+      /** Design rules: off, or always an error, a warning or a recommendation (info); null: as the tool finds. */
+      checks?: Record<string, CheckSetting | null>;
     };
 
 /** One parameter as the agent reads it. */
@@ -151,6 +160,7 @@ function settingsOf(doc: PreferencesDoc | null): Record<string, unknown> {
     simulation_years: doc?.simulationYears ?? null,
     visuals: doc?.visuals ?? {},
     saved_files: doc?.savedFiles ?? {},
+    checks: checkSettingsFrom(doc),
   };
 }
 
@@ -360,6 +370,19 @@ export function preferencesChange(saved: PreferencesDoc | null, ask: Preferences
     }
     doc.savedFiles = sf;
     changed.push("saved_files");
+  }
+  if (ask.checks) {
+    let next = doc;
+    for (const [id, v] of Object.entries(ask.checks)) {
+      if (!checkRule(id))
+        throw new Error(`no design rule ${id}; read_project_values or check_design_rules lists them`);
+      if (v !== null && !CHECK_SETTINGS.includes(v))
+        throw new Error(`a design rule is ${CHECK_SETTINGS.join(", ")} or null (as found)`);
+      next = withCheckSetting(next, id, v);
+    }
+    if (next.checks) doc.checks = next.checks;
+    else delete doc.checks;
+    changed.push("checks");
   }
   if (!changed.length) throw new Error("nothing to change");
   const keys = [...new Set((ask.values ?? []).map((v) => v.key))];
