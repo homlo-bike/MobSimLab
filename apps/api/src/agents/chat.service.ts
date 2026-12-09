@@ -21,6 +21,8 @@ export const NOT_YOUR_AGENT = "that agent session does not work for you in this 
 export const CHAT_PER_MINUTE = 20;
 /** Refusal past CHAT_PER_MINUTE. */
 export const TOO_FAST = `at most ${CHAT_PER_MINUTE} chat messages a minute; wait a moment and write again`;
+/** Refusal for a message id the reader does not see. */
+export const NO_SUCH_MESSAGE = "no such message";
 /** Refusal to edit or delete a message the reader may not change. */
 export const NOT_YOURS =
   "you can only change your own messages (an Owner can delete any in a project-wide chat)";
@@ -392,11 +394,11 @@ export class AgentChatService {
 
   /** Purpose: one message the reader sees, or 404. */
   private async one(projectId: string, shared: boolean, me: string, reader: ChatReader, messageId: string) {
-    if (!/^\d{1,18}$/.test(messageId)) throw new NotFoundException("no such message");
+    if (!/^\d{1,18}$/.test(messageId)) throw new NotFoundException(NO_SUCH_MESSAGE);
     const r = await this.visible(projectId, shared, me, reader)
       .where("m.id", "=", messageId)
       .executeTakeFirst();
-    if (!r) throw new NotFoundException("no such message");
+    if (!r) throw new NotFoundException(NO_SUCH_MESSAGE);
     return r;
   }
 
