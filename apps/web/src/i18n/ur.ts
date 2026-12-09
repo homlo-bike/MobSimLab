@@ -384,6 +384,14 @@ export const ur: Messages = {
     "وہ قدریں جن سے ریلوے ایڈیٹر ہر ریل ذریعے کے لیے ڈرائنگ جانچتا ہے۔ اس منصوبے کے لیے کوئی قدر بدلیں، یا مفروضات کی لائبریری کی قدر رکھیں۔",
   "prefs.rulesMode": "ریل ذریعہ",
   "prefs.rulesChanged": "تبدیل شدہ: {count}",
+  "prefs.checksTitle": "جانچ",
+  "prefs.checksIntro":
+    "وہ ڈیزائن قواعد جو جانچ پینل منصوبے کے ذرائع نقل و حمل کے لیے پرکھتا ہے، ان رہنما اصولوں کے ساتھ جن سے وہ لیے گئے ہیں۔ کسی قاعدے کو بند کریں، یا اس کے نتائج ہمیشہ غلطی، انتباہ یا سفارش کے طور پر دکھائیں۔",
+  "prefs.checkAsFound": "جیسا جانچ پاتی ہے",
+  "prefs.checkOff": "بند",
+  "prefs.checkRecommendation": "سفارش",
+  "prefs.rulesNoRailMode":
+    "منصوبہ کوئی ریل ذریعہ استعمال نہیں کرتا، اس لیے طے کرنے کے لیے کوئی ریل ڈیزائن اقدار نہیں ہیں۔",
   "prefs.rulesLibrary": "مفروضات کی لائبریری: {value} {unit}",
   "prefs.rulesLibraryRange": "مفروضات کی لائبریری: {value} {unit} (حد {low}–{high})",
   "prefs.demandTitle": "طلب کا ماڈل",

@@ -382,6 +382,14 @@ export const yo: Messages = {
     "Àwọn iye tí olóòtú ojú irin fi ń ṣàyẹ̀wò àwọn àwòrán, fún irú ojú irin kọ̀ọ̀kan. Yí iye kan padà fún iṣẹ́ àkànṣe yìí, tàbí lo ti ilé ìkàwé àròsọ.",
   "prefs.rulesMode": "Irú ojú irin",
   "prefs.rulesChanged": "tí a yí padà: {count}",
+  "prefs.checksTitle": "Àyẹ̀wò",
+  "prefs.checksIntro":
+    "Àwọn òfin àwòṣe tí pánẹ́ẹ̀lì Àyẹ̀wò ń dánwò fún àwọn ọ̀nà ìrìnnà iṣẹ́ àkànṣe náà, pẹ̀lú àwọn ìtọ́sọ́nà tí wọ́n ti wá. Pa òfin kan, tàbí máa fi àwọn àbájáde rẹ̀ hàn gẹ́gẹ́ bí àṣìṣe, ìkìlọ̀ tàbí ìmọ̀ràn.",
+  "prefs.checkAsFound": "Bí àyẹ̀wò ṣe rí i",
+  "prefs.checkOff": "Ó ti pa",
+  "prefs.checkRecommendation": "Ìmọ̀ràn",
+  "prefs.rulesNoRailMode":
+    "Iṣẹ́ àkànṣe náà kò lo ọ̀nà ọkọ̀ ojú irin kankan, nítorí náà kò sí iye àwòṣe ọkọ̀ ojú irin láti ṣètò.",
   "prefs.rulesLibrary": "Ilé ìkàwé àròsọ: {value} {unit}",
   "prefs.rulesLibraryRange": "Ilé ìkàwé àròsọ: {value} {unit} (ìwọ̀n {low}–{high})",
   "prefs.demandTitle": "Àwòṣe ìbéèrè ìrìn-àjò",

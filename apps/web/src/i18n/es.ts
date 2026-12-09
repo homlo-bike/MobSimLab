@@ -385,6 +385,14 @@ export const es: Messages = {
     "Los valores con los que el editor ferroviario comprueba los dibujos, para cada modo ferroviario. Cambie un valor para este proyecto o conserve el de la biblioteca de supuestos.",
   "prefs.rulesMode": "Modo ferroviario",
   "prefs.rulesChanged": "{count} cambiados",
+  "prefs.checksTitle": "Comprobaciones",
+  "prefs.checksIntro":
+    "Las reglas de diseño que el panel de comprobaciones evalúa para los modos del proyecto, con las guías de las que proceden. Desactive una regla o muestre sus hallazgos siempre como errores, advertencias o recomendaciones.",
+  "prefs.checkAsFound": "Según lo detecte la comprobación",
+  "prefs.checkOff": "Desactivada",
+  "prefs.checkRecommendation": "Recomendación",
+  "prefs.rulesNoRailMode":
+    "El proyecto no usa ningún modo ferroviario, así que no hay valores de diseño ferroviario que fijar.",
   "prefs.rulesLibrary": "Biblioteca de supuestos: {value} {unit}",
   "prefs.rulesLibraryRange": "Biblioteca de supuestos: {value} {unit} (intervalo {low}–{high})",
   "prefs.demandTitle": "Modelo de demanda",

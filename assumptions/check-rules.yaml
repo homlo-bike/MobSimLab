@@ -1,0 +1,165 @@
+# Design rules the Checks panel tests (Project preferences → Design rules → Checks).
+#
+# Each rule groups the findings of the drawing tools that come from one guideline, so a project can turn the rule
+# off or choose how its findings show (error, warning or recommendation). Only international guides are cited.
+#
+# Fields:
+#   id        stable id, stored in a project's preferences (`checks.<id>`)
+#   label     English name; the app shows the translation of `checkRule.<id>`
+#   modes     library modes the rule applies to (the rule shows when the project uses one of them)
+#   messages  engine message keys of the findings that belong to the rule (crates/engine-msg/messages/en.json),
+#             or web check ids (`web.<id>`) for checks made in the browser
+#   fields    design values of the rule (fields of design-rules.generated.json), if any
+#   cite      short citation shown beside each finding
+#   sources   ids from sources.yaml
+#   check     read | secondary | unverified (as for parameter values)
+
+- id: curve_radius
+  label: Curve radius
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.alignment.radius_below_minimum
+    - rail.alignment.radius_below_minimum_squeezed
+    - rail.alignment.radius_below_recommended
+    - rail.alignment.radius_below_recommended_many
+  fields: [min_radius_m, recommended_radius_m]
+  cite: EN 13803; EU TSI INF
+  sources: [en-13803, tsi-inf]
+  check: unverified
+
+- id: gradient
+  label: Maximum gradient
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.terrain.track_climbs
+    - rail.terrain.track_falls
+    - rail.terrain.design_steep
+  fields: [max_gradient_permille]
+  cite: EU TSI INF
+  sources: [tsi-inf]
+  check: unverified
+
+- id: platform_length
+  label: Platform length for the longest train
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.station.platform_short
+  fields: [platform_length_m, stopping_tolerance_m]
+  cite: EU TSI INF
+  sources: [tsi-inf]
+  check: unverified
+
+- id: track_clearance
+  label: Distance between tracks
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.track.clearance
+  fields: [track_centre_m]
+  cite: EU TSI INF
+  sources: [tsi-inf]
+  check: unverified
+
+- id: switch_placement
+  label: Switches on straight, level track
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.switch.on_curve
+    - rail.switch.on_gentle_curve
+    - rail.switch.on_ramp
+    - rail.switch.in_spread
+  cite: EN 13803
+  sources: [en-13803]
+  check: unverified
+
+- id: signal_spacing
+  label: Signal spacing and braking distance
+  modes: [light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.signal.next_too_close
+    - rail.signal.previous_too_close
+    - rail.signal.train_reaches_back
+  cite: EU TSI CCS
+  sources: [tsi-ccs]
+  check: unverified
+
+- id: level_crossings
+  label: Level crossings
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.street.line_speed
+    - rail.street.flat_angle
+    - rail.street.motorway
+    - rail.crossing.flat_high_speed
+  cite: EU TSI INF
+  sources: [tsi-inf]
+  check: unverified
+
+- id: terminus_turnback
+  label: Turnback at line ends
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.station.terminus_no_crossover_ahead
+    - rail.station.terminus_no_crossover_rear
+  cite: UIC 406
+  sources: [uic-406]
+  check: unverified
+
+- id: stabling_length
+  label: Storage track length
+  modes: [tram, light_rail, metro, commuter_rail, regional_rail, long_distance_rail, high_speed_rail]
+  messages:
+    - rail.track.storage_short
+    - rail.track.storage_short_unnamed
+  cite: UIC 406
+  sources: [uic-406]
+  check: unverified
+
+- id: street_running
+  label: Trams in road traffic
+  modes: [tram, light_rail]
+  messages:
+    - rail.street_running.mixed_main_road
+    - rail.street_running.painted_lane
+    - rail.street_running.painted_lane_limited
+  cite: TCQSM; Global Street Design Guide
+  sources: [tcqsm3, gdci-gsdg]
+  check: unverified
+
+- id: cycling_and_rails
+  label: Cyclists and tram rails
+  modes: [tram, light_rail]
+  messages:
+    - rail.street.cycle_angle
+    - rail.street_running.cyclists_rails
+  cite: Global Street Design Guide
+  sources: [gdci-gsdg]
+  check: unverified
+
+- id: dedicated_lanes
+  label: Buses in road traffic
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - street.line.mixed_traffic
+    - street.line.mixed_traffic_along
+    - street.line.mixed_traffic_along_more
+  cite: TCQSM; Global Street Design Guide
+  sources: [tcqsm3, gdci-gsdg]
+  check: unverified
+
+- id: line_directness
+  label: Direct route
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - street.line.indirect
+  cite: TCQSM
+  sources: [tcqsm3]
+  check: unverified
+
+- id: swept_path
+  label: Swept path at turns and stops
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - web.swept_path
+  cite: Global Street Design Guide
+  sources: [gdci-gsdg]
+  check: unverified

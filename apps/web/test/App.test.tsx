@@ -1021,10 +1021,10 @@ describe("project workspace", () => {
       doc: { values: { "mode.min_curve_radius_m.tram": 25 } },
       baseVersion: null,
     });
-    // Metro keeps the library's value.
-    fireEvent.change(within(rules).getByLabelText("Rail mode"), { target: { value: "metro" } });
-    expect((within(rules).getByLabelText("Curve radius, minimum") as HTMLInputElement).value).toBe("100");
-    fireEvent.change(within(rules).getByLabelText("Rail mode"), { target: { value: "tram" } });
+    // Only the rail modes the project uses are offered: metro's rules stay hidden.
+    expect(
+      [...(within(rules).getByLabelText("Rail mode") as HTMLSelectElement).options].map((o) => o.value),
+    ).toEqual(["tram"]);
     fireEvent.click(within(rules).getByRole("button", { name: "Use the library value" }));
     expect((within(rules).getByLabelText("Curve radius, minimum") as HTMLInputElement).value).toBe("20");
   });

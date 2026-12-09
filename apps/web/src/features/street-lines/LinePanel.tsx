@@ -318,6 +318,7 @@ export function LinePanel(props: Props) {
     (view.points.length === 0 ? [] : checks).map((c) => ({
       severity: c.sev === "warn" ? "warning" : c.sev,
       text: c.text,
+      ...(c.rule ? { rule: c.rule } : {}),
       ...(c.at
         ? { onShow: () => a.showAt(c.at!) }
         : c.point !== undefined

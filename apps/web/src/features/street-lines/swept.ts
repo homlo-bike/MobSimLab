@@ -136,6 +136,7 @@ export function sweptChecks(out: SweptOutput, view: LineView, t: Translate): Che
         sev: "warn" as const,
         text: t("street.swept.check", { place: placeName(p, view, t), problems }),
         at: worst.at,
+        rule: "swept_path",
       };
     });
 }

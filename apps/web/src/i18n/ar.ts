@@ -375,6 +375,13 @@ export const ar: Messages = {
     "القيم التي يتحقق بها محرر السكك الحديدية من الرسومات، لكل نمط سككي. غيّر قيمة لهذا المشروع أو احتفظ بقيمة مكتبة الافتراضات.",
   "prefs.rulesMode": "النمط السككي",
   "prefs.rulesChanged": "المعدّلة: {count}",
+  "prefs.checksTitle": "الفحوص",
+  "prefs.checksIntro":
+    "قواعد التصميم التي تختبرها لوحة الفحوص لأنماط المشروع، مع الأدلة التي أُخذت منها. أوقف قاعدة، أو اعرض نتائجها دائمًا كأخطاء أو تحذيرات أو توصيات.",
+  "prefs.checkAsFound": "كما يجدها الفحص",
+  "prefs.checkOff": "متوقفة",
+  "prefs.checkRecommendation": "توصية",
+  "prefs.rulesNoRailMode": "لا يستخدم المشروع أي نمط سككي، لذلك لا توجد قيم تصميم سككية لضبطها.",
   "prefs.rulesLibrary": "مكتبة الافتراضات: {value} {unit}",
   "prefs.rulesLibraryRange": "مكتبة الافتراضات: {value} {unit} (النطاق {low}–{high})",
   "prefs.demandTitle": "نموذج الطلب",

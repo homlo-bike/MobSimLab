@@ -265,6 +265,16 @@
   retrieved: 2026-10-27
   checked_via: none
 
+- id: gdci-gsdg
+  title: Global Designing Cities Initiative (NACTO), Global Street Design Guide (2016)
+  publisher: Global Designing Cities Initiative / Island Press
+  url: https://globaldesigningcities.org/publication/global-street-design-guide/
+  licence: © Global Designing Cities Initiative; free to read online; numbers cited as facts
+  access: free
+  retrieved: 2026-12-09
+  checked_via: search-snippet
+  note: Host not reachable from the build environment on 2026-12-09.
+
 - id: fta-c9030
   title: FTA Circular 9030.1E, Urbanized Area Formula Program — spare ratio guideline (spares ≤ 20 % of vehicles in maximum service for fleets of 50 or more)
   publisher: US Federal Transit Administration

@@ -383,6 +383,14 @@ export const hi: Messages = {
     "वे मान जिनसे रेलवे संपादक हर रेल साधन के लिए ड्रॉइंग की जाँच करता है। इस परियोजना के लिए कोई मान बदलें, या धारणा पुस्तकालय का मान रखें।",
   "prefs.rulesMode": "रेल साधन",
   "prefs.rulesChanged": "बदले गए: {count}",
+  "prefs.checksTitle": "जाँचें",
+  "prefs.checksIntro":
+    "वे डिज़ाइन नियम जिन्हें जाँच पैनल परियोजना के परिवहन साधनों के लिए परखता है, उन दिशानिर्देशों के साथ जिनसे वे लिए गए हैं। किसी नियम को बंद करें, या उसके निष्कर्षों को हमेशा त्रुटि, चेतावनी या सुझाव के रूप में दिखाएँ।",
+  "prefs.checkAsFound": "जैसा जाँच पाती है",
+  "prefs.checkOff": "बंद",
+  "prefs.checkRecommendation": "सुझाव",
+  "prefs.rulesNoRailMode":
+    "परियोजना कोई रेल साधन उपयोग नहीं करती, इसलिए तय करने के लिए कोई रेल डिज़ाइन मान नहीं हैं।",
   "prefs.rulesLibrary": "धारणा पुस्तकालय: {value} {unit}",
   "prefs.rulesLibraryRange": "धारणा पुस्तकालय: {value} {unit} (सीमा {low}–{high})",
   "prefs.demandTitle": "मांग मॉडल",

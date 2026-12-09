@@ -6,6 +6,7 @@ import type { ProjectClimate } from "./climate";
 import paramsData from "./parameters.generated.json";
 import libraryData from "../features/walk/defaults.generated.json";
 import type { SavedDataId } from "./savedFiles";
+import type { CheckSetting } from "./checkRules";
 
 /**
  * The project's preferences document (drawing kind `preferences`): assumption library values the project
@@ -36,6 +37,11 @@ export interface PreferencesDoc {
   visuals?: VisualsDoc;
   /** Which kinds of data a saved `.mslab` file holds (Project preferences → Saved project files); absent: the defaults. */
   savedFiles?: Partial<Record<SavedDataId, boolean>>;
+  /**
+   * How the project shows each design rule's findings in Checks, by rule id (checkRules.ts `CheckSetting`); absent:
+   * as the tool finds them.
+   */
+  checks?: Record<string, CheckSetting>;
 }
 
 /** What a vehicle is doing in the road simulation's replay, which gives its colour. */

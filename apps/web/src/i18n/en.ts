@@ -379,6 +379,13 @@ export const en = {
     "The values the railway editor checks drawings against, for each rail mode. Change a value for this project, or keep the assumption library's.",
   "prefs.rulesMode": "Rail mode",
   "prefs.rulesChanged": "{count} changed",
+  "prefs.checksTitle": "Checks",
+  "prefs.checksIntro":
+    "The design rules the Checks panel tests for the project's modes, with the guidelines they come from. Turn a rule off, or show its findings always as errors, warnings or recommendations.",
+  "prefs.checkAsFound": "As the check finds it",
+  "prefs.checkOff": "Off",
+  "prefs.checkRecommendation": "Recommendation",
+  "prefs.rulesNoRailMode": "The project uses no rail mode, so there are no rail design values to set.",
   "prefs.rulesLibrary": "Assumption library: {value} {unit}",
   "prefs.rulesLibraryRange": "Assumption library: {value} {unit} (range {low}–{high})",
   "prefs.demandTitle": "Demand model",

@@ -387,6 +387,14 @@ export const uz: Messages = {
     "Temir yo'l muharriri har bir relsli tur uchun chizmalarni tekshiradigan qiymatlar. Ushbu loyiha uchun qiymatni o'zgartiring yoki farazlar kutubxonasinikini qoldiring.",
   "prefs.rulesMode": "Relsli transport turi",
   "prefs.rulesChanged": "o'zgartirilgan: {count}",
+  "prefs.checksTitle": "Tekshiruvlar",
+  "prefs.checksIntro":
+    "Tekshiruvlar paneli loyihaning transport turlari uchun sinaydigan loyihalash qoidalari va ular olingan qo‘llanmalar. Qoidani o‘chiring yoki uning topilmalarini doim xato, ogohlantirish yoki tavsiya sifatida ko‘rsating.",
+  "prefs.checkAsFound": "Tekshiruv topganidek",
+  "prefs.checkOff": "O‘chiq",
+  "prefs.checkRecommendation": "Tavsiya",
+  "prefs.rulesNoRailMode":
+    "Loyiha hech qanday temir yo‘l turidan foydalanmaydi, shuning uchun belgilanadigan temir yo‘l loyiha qiymatlari yo‘q.",
   "prefs.rulesLibrary": "Farazlar kutubxonasi: {value} {unit}",
   "prefs.rulesLibraryRange": "Farazlar kutubxonasi: {value} {unit} (oraliq {low}–{high})",
   "prefs.demandTitle": "Talab modeli",
