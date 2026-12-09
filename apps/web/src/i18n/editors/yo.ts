@@ -18,6 +18,10 @@ export const editorsYo = {
   "rail.multi.mixed": "Ìye tó yàtọ̀",
   "rail.multi.mixedShort": "àdàlú",
   "rail.multi.tracks": "Àwọn ọ̀nà ojú irin tí a yàn: {count}",
+  "rail.selectConnected": "Yan àwọn ọ̀nà ojú irin tó so pọ̀",
+  "rail.connectedSelected":
+    "Àwọn ọ̀nà ojú irin tó so pọ̀ tí a yàn: {count}. Yí wọn padà papọ̀ nínú pánẹ́ẹ̀lì ẹ̀gbẹ́.",
+  "rail.connectedNone": "Kò sí ọ̀nà mìíràn tó so mọ́ òpin èyí.",
   "rail.multi.stations": "Àwọn ibùdó tí a yàn: {count}",
   "rail.multi.hint": "Ètò kan máa ń fi ìye rẹ̀ hàn tí gbogbo wọn bá jọ. Àyípadà kan kàn gbogbo wọn.",
   "rail.multi.shiftHint": "Tẹ Shift kí o tẹ àwọn ọ̀nà ojú irin tàbí ibùdó míràn láti yí wọn padà papọ̀.",

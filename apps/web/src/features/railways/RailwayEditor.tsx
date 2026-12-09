@@ -61,7 +61,7 @@ import {
   showConnections,
 } from "./mapLayers";
 import { storageLabels } from "./storage";
-import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { connectedTracks, freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
 import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -1333,6 +1333,15 @@ export function RailwayEditor({
       setDoc(resetSignals(doc));
       setSel(null);
       setNote(tNow("rail.signalsReset"));
+    },
+    selectConnected: (id: number) => {
+      if (!doc) return;
+      const [first, ...more] = connectedTracks(doc, id);
+      if (first === undefined) return;
+      setSel(more.length ? { id: first, more } : { id: first });
+      setNote(
+        more.length ? tNow("rail.connectedSelected", { count: more.length + 1 }) : tNow("rail.connectedNone"),
+      );
     },
     fitPlaces: (points: LonLat[]) => {
       if (!map || points.length === 0) return;

@@ -20,6 +20,10 @@ export const editorsDe = {
   "rail.multi.mixed": "Unterschiedliche Werte",
   "rail.multi.mixedShort": "gemischt",
   "rail.multi.tracks": "Ausgewählte Gleise: {count}",
+  "rail.selectConnected": "Verbundene Gleise auswählen",
+  "rail.connectedSelected":
+    "Verbundene Gleise ausgewählt: {count}. Ändern Sie sie gemeinsam in der Seitenleiste.",
+  "rail.connectedNone": "Kein anderes Gleis schließt an dieses an.",
   "rail.multi.stations": "Ausgewählte Stationen: {count}",
   "rail.multi.hint":
     "Eine Einstellung zeigt ihren Wert, wenn alle denselben haben. Eine Änderung gilt für alle.",

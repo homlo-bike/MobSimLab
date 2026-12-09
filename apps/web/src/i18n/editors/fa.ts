@@ -19,6 +19,9 @@ export const editorsFa = {
   "rail.multi.mixed": "مقادیر متفاوت",
   "rail.multi.mixedShort": "مختلط",
   "rail.multi.tracks": "خطوط ریلی انتخاب‌شده: {count}",
+  "rail.selectConnected": "انتخاب خطوط متصل",
+  "rail.connectedSelected": "خطوط متصل انتخاب‌شده: {count}. آن‌ها را با هم در پنل کناری تغییر دهید.",
+  "rail.connectedNone": "هیچ خط دیگری از انتها به این خط متصل نیست.",
   "rail.multi.stations": "ایستگاه‌های انتخاب‌شده: {count}",
   "rail.multi.hint":
     "هر تنظیم وقتی مقدارش را نشان می‌دهد که در همه یکسان باشد. هر تغییر روی همه اعمال می‌شود.",

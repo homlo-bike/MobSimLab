@@ -20,6 +20,10 @@ export const editorsIt = {
   "rail.multi.mixed": "Valori diversi",
   "rail.multi.mixedShort": "misto",
   "rail.multi.tracks": "Binari selezionati: {count}",
+  "rail.selectConnected": "Seleziona binari collegati",
+  "rail.connectedSelected":
+    "Binari collegati selezionati: {count}. Modificali insieme nel pannello laterale.",
+  "rail.connectedNone": "Nessun altro binario è collegato a questo alle estremità.",
   "rail.multi.stations": "Stazioni selezionate: {count}",
   "rail.multi.hint":
     "Un’impostazione mostra il suo valore quando tutti hanno lo stesso. Una modifica vale per tutti.",
