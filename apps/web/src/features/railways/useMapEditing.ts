@@ -8,6 +8,7 @@ import { placesOtherThan } from "../naming/registry";
 import { snapToOtherProjects } from "../other-projects/snap";
 import {
   addSignal,
+  addChangeover,
   addStation,
   addSwitch,
   autoLeads,
@@ -19,6 +20,7 @@ import {
   type LocalConnection,
   stationPlaces,
   update,
+  updateChangeover,
   updateSignal,
 } from "./doc";
 import { stationAt } from "./editorDom";
@@ -368,6 +370,13 @@ export function useMapEditing({
         setDraft(next);
       } else if (s.tool === "turnout" || s.tool === "crossover") {
         placeSwitch(e, ll, s.tool === "crossover");
+      } else if (s.tool === "changeover") {
+        // On the free track end under the click, where two tracks of different systems usually meet.
+        const te = trackEndAt(ev.point, null);
+        const at: [number, number] = te ? [te.x, te.y] : e.toLocal(s.doc.origin, ll);
+        const [d, id] = addChangeover(s.doc, at[0], at[1]);
+        setDoc(d);
+        setSel({ id });
       } else if (s.tool === "signal") {
         // The engine says where on the track a signal clicked there stands.
         void e.signalAnchor(ll, pxToM(15)).then(
@@ -464,6 +473,16 @@ export function useMapEditing({
         frame = requestAnimationFrame(() =>
           setDoc(
             (d) => d && update(d, "stations", dr.id, (st) => ({ ...st, x: at[0] - dr.dx, y: at[1] - dr.dy })),
+          ),
+        );
+        return;
+      }
+      if (dr?.kind === "changeover") {
+        const at = e.toLocal(s.doc.origin, ll);
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() =>
+          setDoc(
+            (d) => d && updateChangeover(d, dr.id, (c) => ({ ...c, x: at[0] - dr.dx, y: at[1] - dr.dy })),
           ),
         );
         return;
@@ -599,6 +618,10 @@ export function useMapEditing({
         );
       } else if (kind === "signal") {
         dragging.current = { kind: "signal", id: ref };
+      } else if (kind === "changeover") {
+        const c = s.doc.changeovers!.find((x) => x.id === ref)!;
+        const at = engine.current.toLocal(s.doc.origin, ll);
+        dragging.current = { kind: "changeover", id: ref, dx: at[0] - c.x, dy: at[1] - c.y };
       } else if (kind === "track") {
         // Dragging the selected track's line adds a corner point there and moves it, instead of panning
         // the map (Syria test, B071). A click without a move adds nothing (see onUp).

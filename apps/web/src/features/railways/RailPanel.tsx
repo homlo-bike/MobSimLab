@@ -16,6 +16,7 @@ import {
   SwitchesSection,
   StreetRunningSection,
 } from "./RailNetworkSections";
+import { ChangeoverInspector } from "./ChangeoverInspector";
 import { MultiStationInspector, MultiTrackInspector } from "./MultiInspector";
 import { SignalInspector, StationInspector, SwitchInspector } from "./RailInspectors";
 import type { RailPanelProps as Props } from "./railPanelTypes";
@@ -52,7 +53,9 @@ export function RailPanel(props: Props) {
           ? "switch"
           : signalById(doc, sel.id, view.signals)
             ? "signal"
-            : null
+            : doc.changeovers?.some((c) => c.id === sel.id)
+              ? "changeover"
+              : null
     : null;
   const issues = [...view.issues, ...(props.extraIssues ?? [])];
   // The top bar's checks are of the drawing, not of a track half drawn (B098).
@@ -65,6 +68,8 @@ export function RailPanel(props: Props) {
     const tr = doc.tracks.find((x) => x.id === id);
     if (tr) return tr.name || t("rail.trackN", { id });
     if (doc.switches.some((x) => x.id === id)) return `${t("rail.switch")} ${id}`;
+    const co = doc.changeovers?.find((x) => x.id === id);
+    if (co) return co.name || t("rail.changeover");
     return undefined;
   };
   // A network check's finding says which of its layers it comes from.
@@ -305,10 +310,17 @@ export function RailPanel(props: Props) {
       {inspecting && kind === "signal" && (
         <SignalInspector sg={signalById(doc, sel!.id, view.signals)!} {...props} />
       )}
-      {/* Generated signals get new ids when the design changes, so only the planner's own carry comments. */}
-      {kind && sel && !multi && (kind !== "signal" || doc.signals?.some((s) => s.id === sel.id)) && (
-        <ObjectComments type={kind} id={sel.id} />
+      {inspecting && kind === "changeover" && (
+        <ChangeoverInspector c={doc.changeovers!.find((x) => x.id === sel!.id)!} {...props} />
       )}
+      {/* Generated signals get new ids when the design changes, so only the planner's own carry comments. */}
+      {kind &&
+        kind !== "changeover" &&
+        sel &&
+        !multi &&
+        (kind !== "signal" || doc.signals?.some((s) => s.id === sel.id)) && (
+          <ObjectComments type={kind} id={sel.id} />
+        )}
 
       {network && !draft && (tool === "select" || tool === "line") && (
         <ServiceLinesPanel

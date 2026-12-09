@@ -132,6 +132,30 @@ pub struct Network {
     /// count as errors or warnings.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub accepted: Vec<Accepted>,
+    /// System changeover points: where the planner joins tracks of two railway systems on purpose.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub changeovers: Vec<Changeover>,
+}
+
+/// A system changeover point: a place where tracks of two railway systems join on purpose (a
+/// tram-train link where tram track meets regional rail track), with what may pass it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Changeover {
+    /// Id.
+    pub id: u32,
+    /// Optional name.
+    #[serde(default)]
+    pub name: String,
+    /// m east.
+    pub x: f64,
+    /// m north.
+    pub y: f64,
+    /// Railway systems whose trains may pass; empty: those of the tracks that join here.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub modes: Vec<RailMode>,
+    /// Vehicles of the catalogue (ids) that may pass; empty: any vehicle of those systems.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub vehicles: Vec<String>,
 }
 
 /// What kind of finding can be accepted.
@@ -180,6 +204,7 @@ impl Network {
             slips: vec![],
             yards: vec![],
             accepted: vec![],
+            changeovers: vec![],
         }
     }
     /// Purpose: the next free id.
@@ -188,7 +213,8 @@ impl Network {
         let t = self.tracks.iter().map(|o| o.id);
         let w = self.switches.iter().map(|o| o.id);
         let y = self.yards.iter().map(|o| o.id);
-        s.chain(t).chain(w).chain(y).max().unwrap_or(0) + 1
+        let c = self.changeovers.iter().map(|o| o.id);
+        s.chain(t).chain(w).chain(y).chain(c).max().unwrap_or(0) + 1
     }
 }
 
