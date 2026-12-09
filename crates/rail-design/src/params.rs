@@ -148,6 +148,8 @@ pub struct ModeParams {
     pub platform_edge_offset_m: f64,
     /// Platform length needed beyond the train for stopping, m.
     pub stopping_tolerance_m: f64,
+    /// Smallest radius of the track along a platform, m.
+    pub platform_min_radius_m: f64,
     /// Station track beyond each platform end, m.
     pub track_beyond_platform_m: f64,
     /// Depth per underground level, m.

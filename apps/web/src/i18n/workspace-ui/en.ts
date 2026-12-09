@@ -11,6 +11,25 @@ export const workspaceUiEn = {
   "checks.ruleDetail": "Rule: {rule} · {cite}",
   "checkRule.stop_spacing": "Stop spacing",
   "checkRule.stop_near_junction": "Stop just before a junction",
+  "checkRule.brt_corridor": "BRT corridor layout",
+  "checks.brtSide":
+    "{line}: the busway runs along the kerbs, where turning and parking traffic and deliveries get in the way. The BRT Standard scores a busway in the middle of the road highest.",
+  "checks.brtNoPassing":
+    "{line}: the stations have no passing lane, so a bus at the platform holds up the buses behind it and express services cannot overtake. The BRT Standard recommends passing lanes at stations.",
+  "checkRule.stop_length": "Stop length for its loading areas",
+  "checkRule.step_free_stops": "Step-free boarding at stops",
+  "checks.stopShort":
+    "{line}: stop {stop} is {length} long, but {areas} loading areas for {vehicle} vehicles need {need}. Buses queue in the lane behind the stop.",
+  "checks.stopStepUp":
+    "{line}: stop {stop}: the kerb is {kerb} high and the vehicle floor {floor}, a step up of {step}, more than {limit}. Raise the kerb for step-free boarding.",
+  "checks.stopStepDown":
+    "{line}: stop {stop}: the kerb is {kerb} high, {step} above the vehicle floor of {floor}, more than {limit}. Lower the kerb, or the doors cannot open over it.",
+  "checkRule.platform_width": "Platform width",
+  "checkRule.platform_alignment": "Platforms on curves or slopes",
+  "checks.platformWidthSide":
+    "{mode}: side platforms are {width} wide, narrower than the minimum of {min} ({stations}). People waiting crowd the danger area at the edge. Widen them in Design rules.",
+  "checks.platformWidthIsland":
+    "{mode}: island platforms are {width} wide, narrower than the minimum of {min} ({stations}). People waiting crowd the danger areas at the edges. Widen them in Design rules.",
   "checkRule.transfer_walk": "Transfer walk",
   "checks.transferWalk":
     "{a} and {b} cross, but their nearest stops, {from} and {to}, are {distance} apart, further than {limit}: riders changing lines walk far. Put a stop of each line near the crossing.",

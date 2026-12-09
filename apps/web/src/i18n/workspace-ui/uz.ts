@@ -11,6 +11,25 @@ export const workspaceUiUz = {
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checkRule.brt_corridor": "BRT yo‘lagining joylashuvi",
+  "checks.brtSide":
+    "{line}: avtobus yo‘lagi bordyurlar bo‘ylab o‘tadi, u yerda buriluvchi va to‘xtab turgan transport hamda yetkazib berish xalaqit beradi. BRT Standard yo‘l o‘rtasidagi yo‘lakka eng yuqori ball beradi.",
+  "checks.brtNoPassing":
+    "{line}: bekatlarda quvib o‘tish yo‘lagi yo‘q, shuning uchun platformadagi avtobus ortidagilarni ushlab turadi va ekspress xizmatlar quvib o‘ta olmaydi. BRT Standard bekatlarda quvib o‘tish yo‘laklarini tavsiya qiladi.",
+  "checkRule.stop_length": "Yuklash joylari uchun bekat uzunligi",
+  "checkRule.step_free_stops": "Bekatlarda zinasiz chiqish",
+  "checks.stopShort":
+    "{line}: {stop} bekati {length} uzun, lekin {vehicle} transport uchun {areas} yuklash joyiga {need} kerak. Avtobuslar bekat orqasidagi yo‘lakda navbat kutadi.",
+  "checks.stopStepUp":
+    "{line}: {stop} bekati: bordyur {kerb} baland, transport poli {floor}, yuqoriga pog‘ona {step}, {limit} dan ko‘p. Zinasiz chiqish uchun bordyurni ko‘taring.",
+  "checks.stopStepDown":
+    "{line}: {stop} bekati: bordyur {kerb} baland, transportning {floor} polidan {step} yuqori, {limit} dan ko‘p. Bordyurni pasaytiring, aks holda eshiklar uning ustida ochilmaydi.",
+  "checkRule.platform_width": "Platforma kengligi",
+  "checkRule.platform_alignment": "Burilish yoki qiyalikdagi platformalar",
+  "checks.platformWidthSide":
+    "{mode}: yon platformalar kengligi {width}, eng kam {min} dan tor ({stations}). Kutayotganlar chetdagi xavfli hududda to‘planadi. Ularni Loyiha qoidalarida kengaytiring.",
+  "checks.platformWidthIsland":
+    "{mode}: orol platformalar kengligi {width}, eng kam {min} dan tor ({stations}). Kutayotganlar chetlardagi xavfli hududlarda to‘planadi. Ularni Loyiha qoidalarida kengaytiring.",
   "checkRule.transfer_walk": "Almashishda piyoda yo‘l",
   "checks.transferWalk":
     "{a} va {b} kesishadi, lekin ularning eng yaqin bekatlari, {from} va {to}, {distance} uzoqlikda, {limit} dan ko‘p: yo‘nalish almashtiruvchilar uzoq yuradi. Kesishma yoniga har bir yo‘nalishning bekatini qo‘ying.",

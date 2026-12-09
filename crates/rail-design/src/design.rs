@@ -1574,6 +1574,20 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 st.id,
             ));
         }
+        // On a curve the gap between the train and the platform edge grows at the doors.
+        let radius = st.platform_radius_m();
+        if radius < p.platform_min_radius_m {
+            iss.push(Issue::warning(
+                msg!(
+                    "rail.station.platform_curved",
+                    station = doc.name.clone(),
+                    radius = fmt_m(radius),
+                    min = fmt_m(p.platform_min_radius_m)
+                ),
+                Some(st.centre),
+                st.id,
+            ));
+        }
         let at_end = |e: u8| {
             net.tracks
                 .iter()
@@ -2455,6 +2469,30 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.text.contains("separate railway systems")));
+    }
+
+    #[test]
+    fn a_platform_on_straight_station_track_is_not_flagged_as_curved() {
+        let mut net = Network::new(RailMode::Tram, [7.0, 50.9]);
+        net.stations.push(Station {
+            id: 1,
+            name: "S1".into(),
+            x: 0.0,
+            y: 0.0,
+            rotation_deg: 30.0,
+            level: Level::Street,
+            side_platforms: 2,
+            island_platforms: 0,
+            platform_length_m: 45.0,
+            mode: None,
+        });
+        let d = build(&net, None);
+        assert!(d.stations[0].platform_radius_m().is_infinite());
+        assert!(d.params_for(RailMode::Tram).platform_min_radius_m > 0.0);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| i.msg.key == "rail.station.platform_curved"));
     }
 
     #[test]

@@ -356,7 +356,10 @@
     "04549c99": "ukuhlola: amazinga okwethemba",
     "d70e623e": "ukuhlola: inzuzo yokuminyana okuncane",
     "8947db2d": "ukuhlola: inzuzo yokuthembeka",
-    "1a185e53": "ukuhlola ukuhamba ukushintsha"
+    "1a185e53": "ukuhlola ukuhamba ukushintsha",
+    "b6150b53": "ukuhlola amaplatifomu emagobeni noma emithambekweni",
+    "cc693d4f": "ukuhlola ubude besitobhi",
+    "e0851404": "ukuhlola ukungena ngaphandle kwesitebhisi"
   },
   "rationale": {
     "009596c6": "Imithwalo eyisisekelo ye-EN 15663 yesevisi yasedolobheni/yasemaphethelweni; 6/m² njengokuminyana okukhulu (crush).",
@@ -1305,6 +1308,13 @@
     "3cb72455": "Idivayisi ye-SUMO yokushintsha umzila ivumela imoto ngayinye ukuthi iphinde ikhethe umzila wayo ngezikhathi zohambo eyazibonayo, ngakho izimoto zisuka emgwaqweni lapho umzila owodwa unikezwe amabhasi. Njalo ngemizuzwana engu-60 kuvamile emigwaqweni yasedolobheni; u-0 uvala ukushintsha umzila ngesikhathi uhamba.",
     "7c8bf643": "I-TAG M3.1 ifuna ukuthi ngaphezu kuka-85% wokugeleza okubaliwe kube ne-GEH engaphansi kuka-5 ukuze imodeli yonyaka oyisisekelo yamukelwe. I-GEH iqhathanisa izimoto ezibaliwe nezilingisiwe ngehora ukuze ukugeleza okuncane nokukhulu kwahlulelwe ngokufanayo.",
     "09c0284d": "Ibhasi elimi esitobhini ngaphambi kwempambanompilo liyayivimba noma livimbe imizila yokujika. Imihlahlandlela yokuklama imigwaqo ibeka izitobhi ezingaphambi kwempambanompilo okungenani ubude bebhasi elilodwa ngemuva komugqa wokuma, noma ngale kwempambanompilo. U-0 uvala ukuhlola.",
-    "f22a31ac": "Lapho imizila emibili iphambana khona, abagibeli bashintsha ezitobhini eziseduze, futhi ukuhamba ngaphezu kwamamitha ambalwa angamakhulu kulahlekisa abagibeli. Izitobhi zemizila yomibili eduze kwendawo ephambana kuyo zigcina ukushintsha kufushane."
+    "f22a31ac": "Lapho imizila emibili iphambana khona, abagibeli bashintsha ezitobhini eziseduze, futhi ukuhamba ngaphezu kwamamitha ambalwa angamakhulu kulahlekisa abagibeli. Izitobhi zemizila yomibili eduze kwendawo ephambana kuyo zigcina ukushintsha kufushane.",
+    "56485a4b": "I-TSI INF ibeka amaplatifomu amasha eceleni kukajantshi onerediyasi okungenani engu-300 m: emagobeni aqinile igebe phakathi kweminyango nonqenqema lweplatifomu libanzi kakhulu ukuze kugitshelwe ngokuphepha ngaphandle kwesitebhisi. Isigatshana sidinga ukuhlolwa.",
+    "2b99d742": "Emagobeni iminyango ephakathi noma iziphetho zethilamu ziyasuka onqenqemeni lweplatifomu. Izitobhi zingcono kujantshi oqondile; ngaphansi kwangu-150 m amagebe abanzi kakhulu ezihlalweni zabakhubazekile.",
+    "1865497d": "Indawo ngayinye yokulayisha inobude bebhasi kanye namamitha ambalwa okungena nokuphuma ngemuva kwebhasi elingaphambili; isitobhi sikudinga lokho endaweni ngayinye.",
+    "e1e8ff82": "Amabhasi asedolobheni aphansi, ama-trolleybus nezimoto eziningi ze-BRT anaphansi okucishe kube ngu-320 kuya ku-360 mm eminyango.",
+    "163ccd31": "Amabhasi ohambo anaphansi oluphakeme nezitebhisi emnyango; amabhasi aphakathi kwamadolobha anokungena okuphansi acishe abe ngu-340 mm.",
+    "3453908d": "Ibhasi eliphansi eliguqayo lehlisa umnyango walo cishe ngo-70 mm; nonqenqema oluphakanyisiwe olucishe lube ngu-160 kuya ku-180 mm, irempu emfushane iwela isinyathelo esisele.",
+    "742ffc18": "I-BRT Standard ilindele ukungena ezingeni leplatifomu: iplatifomu isekuphakameni kwaphansi ebhasini, negebe elincane kuphela."
   }
 }

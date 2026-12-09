@@ -748,7 +748,11 @@
     "road.reroute_period_s": "道路シミュレーション、行列からの背景交通：各車が走行中により速い経路を探す間隔",
     "road.count_geh_ok": "道路シミュレーション、交通量観測：観測と模擬の時間交通量のGEHがこの値未満なら観測値を満たす",
     "street.stop_junction_clearance_m": "道路路線：停留所が前方の交差点にこの値より近いとき警告",
-    "analysis.transfer_walk_max_m": "チェック：交差する2路線の最も近い停留所間で乗り換えるための最長の徒歩距離"
+    "analysis.transfer_walk_max_m": "チェック：交差する2路線の最も近い停留所間で乗り換えるための最長の徒歩距離",
+    "platform.min_radius_m": "ホームに沿った線路の最小半径",
+    "street.stop_berth_extra_m": "停留所の長さ：各バスが自身の長さに加えて必要とする縁石の長さ",
+    "street.vehicle_floor_height_mm": "ドア部のバスの床の路面からの高さ",
+    "street.stop_max_step_mm": "段差なし乗降：縁石とバスの床の最大段差"
   },
   "units": {
     "US$ million each (2023, PPP)": "百万米ドル/台（2023、PPP）",
