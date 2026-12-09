@@ -5,6 +5,7 @@
  * the railway with its terrain heights and gives the tool's findings, as its Checks list shows them.
  */
 import { tNow } from "../i18n/i18n";
+import { ruleOfMessage } from "../workspace/checkRules";
 import { engineTextNow } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
@@ -197,6 +198,8 @@ export interface RailFinding {
   at: LonLat | null;
   /** Present when the finding may be accepted with a reason (accept_finding): pass it as it is. */
   accept?: AcceptAt;
+  /** The design rule it belongs to (checkRules.ts), when it is one: the project can turn it off in Checks. */
+  rule?: string;
 }
 
 /** What a railway change gives: the whole new document to save and the railway tool's view of it. */
@@ -237,6 +240,7 @@ export function railFindings(view: RailView): RailFinding[] {
       element: i.ref_id,
       at: i.at,
       ...(i.accept ? { accept: i.accept } : {}),
+      ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
     }));
 }
 
