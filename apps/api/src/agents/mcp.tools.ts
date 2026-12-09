@@ -152,6 +152,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_street_line's depot. Time traffic lights along a street as a green wave with read_signal_corridors, " +
         "set_signal_corridor and remove_signal_corridor; draw regions and set their values with add_region, " +
         "change_region and remove_region; give demand zones their own values with set_zone_values; " +
+        "read and change Project preferences (assumption values with a reason, currency, vehicle types and " +
+        "switches in use, the calendar, simulation years, visuals, saved files) with read_project_values and " +
+        "set_project_values, and the fleet with read_fleet and change_fleet; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +

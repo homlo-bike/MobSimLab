@@ -452,6 +452,9 @@ const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
 
+/** What the fleet tools read. */
+const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
+
 /** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
 const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
 
@@ -1090,6 +1093,87 @@ export class ProjectRunsService {
       checks: done.checks,
       unrouted: done.unrouted,
     };
+  }
+
+  /**
+   * Purpose: the fleet for an agent (the bundle's `fleetEdit`): read it, or add, change or remove fleet vehicles or
+   * an own vehicle type and save the fleet from the version read here. A read is open to every member; a change
+   * to Owners and Editors. Throws: the projects service's refusal (404, 403, 409); 400 when refused.
+   */
+  async fleetEdit(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all.fleet?.version ?? null;
+    if (!reading && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(FLEET_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: { doc: unknown } & Record<string, unknown>;
+    try {
+      done = await buildInThread("fleetEdit", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the fleet could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { doc: next, ...rest } = done;
+    if (!next) return { version: have, updatedAt: all.fleet?.updatedAt ?? null, ...rest };
+    const doc = DRAWING_KINDS.fleet.schema.parse(next);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
+    return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
+  }
+
+  /**
+   * Purpose: Project preferences for an agent (the bundle's `projectPreferences`): read the library's parameters
+   * with the project's values, or change them and the other sections and save the preferences from the version
+   * read here (the value history records each change with its reason). A read is open to every member; a change
+   * to Owners and Editors. Throws: the projects service's refusal (404, 403, 409); 400 when refused.
+   */
+  async projectPreferences(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
+    const reading = ask.action === "read";
+    if (!reading) await this.projects.access(actor, projectId, "edit");
+    const cur = (await this.projects.drawings(actor, projectId, "preferences")).preferences;
+    const have = cur?.version ?? null;
+    if (!reading && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    let done: { doc: unknown } & Record<string, unknown>;
+    try {
+      done = await buildInThread(
+        "projectPreferences",
+        [{ preferences: cur?.doc ?? null }, ask],
+        this.data(projectId),
+      );
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the preferences could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { doc: next, ...rest } = done;
+    if (!next) return { version: have, updatedAt: cur?.updatedAt ?? null, ...rest };
+    const doc = DRAWING_KINDS.preferences.schema.parse(next);
+    const saved = await this.projects.saveDrawing(actor, projectId, "preferences", doc, baseVersion);
+    return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
 
   /**
