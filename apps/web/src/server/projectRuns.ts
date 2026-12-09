@@ -557,6 +557,8 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 /** The railway as the engine builds it with its terrain heights, with its service lines as published. */
 export interface RailBuilt {
   rail: { view: RailView; reports: Record<string, LineReport> } | null;
+  /** The weekday timetable the build published, when it published one. */
+  timetable?: Timetable | null;
   /** Why the railway could not be built, when it could not. */
   note: string | null;
 }
@@ -595,7 +597,7 @@ async function builtRail(
     return await inProject(prefs, docs.fleet, plugins, async () => {
       try {
         const b = await buildRailway(railway, loadRailEngine, (points) => api.heights(points));
-        return { rail: { view: b.view, reports: b.reports }, note: null };
+        return { rail: { view: b.view, reports: b.reports }, timetable: b.timetable ?? null, note: null };
       } catch (e) {
         return {
           rail: null,
@@ -732,10 +734,19 @@ export async function costTables(
   });
 }
 
-/** What the Tables tab's scenario comparison works out (ADR-0035, agent extras). */
+/** What the Tables tab's scenario comparison works out, with riders and coverage (ADR-0035, agent extras). */
 export interface ScenarioComparisonBuilt {
-  /** The current design's figures, then each saved scenario's, newest last; money in `currency`. */
-  designs: { id: string | null; name: string | null; savedAt: string | null; figures: Figures }[];
+  /** The current design, then each saved scenario, newest last; money in `currency`. */
+  designs: {
+    id: string | null;
+    name: string | null;
+    savedAt: string | null;
+    figures: Figures;
+    /** Weekday riders of all lines (low, medium, high) by the benefit tables' formulas; null without service. */
+    riders: Triple | null;
+    /** People and jobs within walking reach of the stations and stops; null without service. */
+    coverage: { people: number; jobs: number } | null;
+  }[];
   /** The currency the money figures are in (the project's, else the country's), or "USD". */
   currency: string;
   /** Units of `currency` per US$ the library's prices were multiplied by. */
@@ -745,18 +756,20 @@ export interface ScenarioComparisonBuilt {
 }
 
 /**
- * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out: the figures of the
- * current design and of each saved scenario (each railway built by the engine with its terrain heights), with
- * the medium construction and operating cost at the library's prices in the project's currency, else the
- * country's currency as the cost tables pick it.
- * Inputs: as `costTables`, with the project's saved scenarios in `docs.scenarios`.
- * Output: the figures of each design. Throws when the rail engine was not loaded.
+ * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out, with each design's
+ * weekday riders and walking coverage from the benefit tables: the figures of the current design and of each
+ * saved scenario (each railway built by the engine with its terrain heights, and a scenario's trains run to the
+ * timetable its build publishes), with the medium construction and operating cost at the library's prices in the
+ * project's currency, else the country's currency as the cost tables pick it. Riders come from the benefit
+ * tables' formulas for every design, not from a demand run, so the designs are counted alike.
+ * Inputs: as `benefitTables` without the demand run, with the project's saved scenarios in `docs.scenarios`.
+ * Output: the figures of each design. Throws when the engines were not loaded.
  */
 export async function scenarioComparison(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
   areaCountry: string | null,
-  api: CostApi,
+  api: CostApi & BenefitsApi,
 ): Promise<ScenarioComparisonBuilt> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
@@ -769,12 +782,25 @@ export async function scenarioComparison(
     name: string | null,
   ) => {
     const built = await builtRail({ ...docs, railway }, plugins, api);
-    if (built.note) notes.push(name ? `${name}: ${built.note}` : built.note);
+    const tag = (n: string) => (name ? `${name}: ${n}` : n);
+    if (built.note) notes.push(tag(built.note));
+    const own: ProjectDocs = {
+      ...docs,
+      railway,
+      "street-lines": streetLines,
+      // The current design runs to its published timetable, as the page's tables; a scenario to its build's.
+      ...(name === null ? {} : { "rail-timetable": built.timetable ?? null }),
+    };
+    const benefits = await benefitTables(own, plugins, areaCountry, null, api, built);
+    notes.push(...benefits.notes.map(tag));
+    const total = benefits.estimate?.rows.find((r) => r.scope === "total");
     return {
-      built,
+      benefits,
       figures: await inProject(prefs, docs.fleet, plugins, async () =>
         figures(railway, built.rail, streetLines, prefs?.values),
       ),
+      riders: (total?.values.ridership_daily ?? null) as Triple | null,
+      coverage: benefits.estimate ? (benefits.coverage ?? null) : null,
     };
   };
   const current = await measure(
@@ -783,24 +809,37 @@ export async function scenarioComparison(
     null,
   );
   const designs: ScenarioComparisonBuilt["designs"] = [
-    { id: null, name: null, savedAt: null, figures: current.figures },
+    {
+      id: null,
+      name: null,
+      savedAt: null,
+      figures: current.figures,
+      riders: current.riders,
+      coverage: current.coverage,
+    },
   ];
   for (const s of saved) {
     const m = await measure(s.railway ?? null, s.streetLines ?? null, s.name);
-    designs.push({ id: s.id, name: s.name, savedAt: s.savedAt, figures: m.figures });
+    designs.push({
+      id: s.id,
+      name: s.name,
+      savedAt: s.savedAt,
+      figures: m.figures,
+      riders: m.riders,
+      coverage: m.coverage,
+    });
   }
   // The currency as the page shows it: the project's, else the country's that the cost tables pick.
-  let currency = await projectCurrency(prefs, api, notes);
-  if (!currency) {
-    const costs = await costTables(docs, plugins, areaCountry, api, current.built);
-    currency = countryCurrency(costs.currency, (costs.prices as { fx?: number }).fx);
-  }
+  const costs = current.benefits.costs;
+  const currency =
+    (await projectCurrency(prefs, api, notes)) ??
+    countryCurrency(costs.currency, (costs.prices as { fx?: number }).fx);
   const conv = convertTo(currency, "USD", 1);
   for (const d of designs) {
     d.figures.construction *= conv.rate;
     d.figures.operating *= conv.rate;
   }
-  return { designs, currency: conv.currency ?? "USD", rate: conv.rate, notes };
+  return { designs, currency: conv.currency ?? "USD", rate: conv.rate, notes: [...new Set(notes)] };
 }
 
 /** What the benefit tables work out, as the Tables tab hands it to its other sections. */
@@ -811,6 +850,11 @@ export interface BenefitTablesBuilt {
   riders: Record<string, Triple> | null;
   /** Whether the demand run the project picked gives the ridership (else the formulas do). */
   demandRidership: boolean;
+  /**
+   * People and jobs within walking reach of the stations and stops: every 50 m cell within a station's
+   * catchment circle (`mode.catchment_m`) counted once, from the zones the estimate is worked out with.
+   */
+  coverage?: { people: number; jobs: number } | null;
   /** The cost tables' figures the benefits are worked out with (currency, country, spending). */
   costs: CostTablesBuilt;
   /** What kept a part out, and the estimate's own notes, in English. */
@@ -910,7 +954,11 @@ export async function benefitTables(
       est.rows.filter((r) => r.scope === "line").map((r) => [r.id, r.values.ridership_daily]),
     ) as Record<string, Triple>;
     notes.push(...est.notes.map((n) => tNow(n.key, n.vars)));
-    return { estimate: est, riders, demandRidership: !!demand, costs, notes };
+    const coverage = prepared.zones.reduce((c, z) => ({ people: c.people + z.pop, jobs: c.jobs + z.jobs }), {
+      people: 0,
+      jobs: 0,
+    });
+    return { estimate: est, riders, demandRidership: !!demand, coverage, costs, notes };
   });
 }
 

@@ -279,16 +279,21 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
           "the Tables tab (named copies of the railway and the street lines), side by side, worked out now as the " +
           "page works it out: lines, route km of rail and street lines, track km, stations, stops, km in tunnel and " +
           "on bridges, fleet with spares, vehicles in service, vehicle-km a year, places an hour, and the medium " +
-          "construction and yearly operating cost at the cost library's prices, in the project's currency. Each " +
-          "scenario's figures come with their change from the current design in percent. Every railway is built " +
-          "with its terrain heights, so a project with many scenarios takes a few minutes. Save a scenario in the " +
-          "Tables tab, or with save_line_design_options.",
+          "construction and yearly operating cost at the cost library's prices, in the project's currency; and, " +
+          "from the benefit tables, weekday riders of all lines (low, medium, high) and the people and jobs " +
+          "within walking reach of the stations and stops (each mode's catchment, mode.catchment_m). Riders come " +
+          "from the benefit tables' formulas for every design, not from a demand run, so the designs are counted " +
+          "alike. Each scenario's figures come with their change from the current design in percent. Every " +
+          "railway is built with its terrain heights and the benefit tables run once per design, so this takes " +
+          "a few minutes, longer with many scenarios. Save a scenario in the Tables tab, or with " +
+          "save_line_design_options.",
         inputSchema: { project_id: projectId },
         annotations: { readOnlyHint: true, openWorldHint: true },
       },
       run("project:read", async (a: { project_id: string }) => {
         const c = await tables.scenarioComparison(actor, a.project_id);
-        const base = c.designs[0]!.figures;
+        const now = c.designs[0]!;
+        const base = now.figures;
         const round = (v: number) => Math.round(v * 100) / 100;
         return {
           currency: c.currency,
@@ -297,13 +302,28 @@ export function registerExtraTools(h: ExtraToolHost, d: ExtraToolDeps): void {
             design: i === 0 ? "current design" : dsg.name,
             ...(dsg.id ? { scenario_id: dsg.id, saved_at: dsg.savedAt } : {}),
             figures: Object.fromEntries(COMPARED.map((f) => [f.key, round(dsg.figures[f.key] ?? 0)])),
+            riders_per_weekday: dsg.riders
+              ? {
+                  low: Math.round(dsg.riders[0]),
+                  medium: Math.round(dsg.riders[1]),
+                  high: Math.round(dsg.riders[2]),
+                }
+              : null,
+            within_walking_reach: dsg.coverage
+              ? { people: Math.round(dsg.coverage.people), jobs: Math.round(dsg.coverage.jobs) }
+              : null,
             ...(i === 0
               ? {}
               : {
                   change_pct: Object.fromEntries(
-                    COMPARED.flatMap((f) => {
-                      const p = changePct(dsg.figures[f.key] ?? 0, base[f.key] ?? 0);
-                      return p === null ? [] : [[f.key, p]];
+                    [
+                      ...COMPARED.map((f) => [f.key, dsg.figures[f.key] ?? 0, base[f.key] ?? 0] as const),
+                      ["riders_medium", dsg.riders?.[1] ?? 0, now.riders?.[1] ?? 0] as const,
+                      ["people_within_reach", dsg.coverage?.people ?? 0, now.coverage?.people ?? 0] as const,
+                      ["jobs_within_reach", dsg.coverage?.jobs ?? 0, now.coverage?.jobs ?? 0] as const,
+                    ].flatMap(([k, v, b]) => {
+                      const p = changePct(v, b);
+                      return p === null ? [] : [[k, p]];
                     }),
                   ),
                 }),

@@ -200,8 +200,22 @@ async function connect(
       known(id);
       return {
         designs: [
-          { id: null, name: null, savedAt: null, figures: fig(1) },
-          { id: "s1", name: "Longer line", savedAt: "2026-12-08T10:00:00Z", figures: fig(1.5) },
+          {
+            id: null,
+            name: null,
+            savedAt: null,
+            figures: fig(1),
+            riders: [800, 1000, 1200],
+            coverage: { people: 40_000, jobs: 10_000 },
+          },
+          {
+            id: "s1",
+            name: "Longer line",
+            savedAt: "2026-12-08T10:00:00Z",
+            figures: fig(1.5),
+            riders: [1000, 1250.4, 1500],
+            coverage: { people: 50_000, jobs: 10_000 },
+          },
         ],
         currency: "SYP",
         rate: 10,
@@ -687,6 +701,12 @@ describe("agent extras: comparing scenarios and write-ups (ADR-0035, agent extra
     // Unchanged figures are left out of the change.
     expect(longer.change_pct).toEqual(expect.objectContaining({ railKm: 50, fleet: 50 }));
     expect(longer.change_pct.stops).toBeUndefined();
+    expect(longer.riders_per_weekday).toEqual({ low: 1000, medium: 1250, high: 1500 });
+    expect(longer.within_walking_reach).toEqual({ people: 50_000, jobs: 10_000 });
+    expect(longer.change_pct).toEqual(
+      expect.objectContaining({ riders_medium: 25, people_within_reach: 25 }),
+    );
+    expect(longer.change_pct.jobs_within_reach).toBeUndefined();
     expect(r.json!.notes).toEqual(["Longer line: one note"]);
   });
 

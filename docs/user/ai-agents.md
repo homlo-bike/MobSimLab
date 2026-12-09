@@ -236,7 +236,7 @@ With **Propose changes**, what the agent saves to the project's saved parts is n
 
 ### Comparing scenarios
 
-`compare_project_scenarios` (project:read) gives the Tables tab's **Compare scenarios** table in one call: the current design and each scenario saved in the Tables tab side by side, with lines, route km, track km, stations, stops, km in tunnel and on bridges, fleet, vehicles in service, vehicle-km a year, places an hour, and the medium construction and yearly operating cost in the project's currency. Each scenario's figures come with their change from the current design in percent. It works them out from the saved data as the page does, so it takes a few minutes when there are many scenarios with railways.
+`compare_project_scenarios` (project:read) gives the Tables tab's **Compare scenarios** table in one call: the current design and each scenario saved in the Tables tab side by side, with lines, route km, track km, stations, stops, km in tunnel and on bridges, fleet, vehicles in service, vehicle-km a year, places an hour, and the medium construction and yearly operating cost in the project's currency. It adds, from the benefit tables, the weekday riders of all lines (low, medium and high) and the people and jobs within walking reach of the stations and stops. Riders come from the benefit tables' formulas for every design, not from a demand run, so the designs are counted alike. Each scenario's figures come with their change from the current design in percent. It works everything out from the saved data as the page does, so it takes a few minutes, longer with many scenarios.
 
 ### Write-ups
 
