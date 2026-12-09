@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "فقط می‌توانید نظرهای خودتان را حذف کنید",
   "api.comments.only_edit_own_comments": "فقط می‌توانید نظرهای خودتان را ویرایش کنید",
   "api.comments.only_whole_thread_resolved": "فقط کل رشته را می‌توان حل‌شده علامت زد",
+  "api.comments.only_whole_thread_status": "فقط یک رشتهٔ کامل گفتگو وضعیت دارد",
   "api.comments.project_too_many_comments": "این پروژه نظرهای بیش از حدی دارد",
   "api.comments.reply_first_comment_thread": "به نخستین نظر رشته پاسخ دهید",
   "api.economy.world_bank_unavailable": "داده‌های World Bank اکنون در دسترس نیست",

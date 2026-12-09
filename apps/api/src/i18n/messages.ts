@@ -74,6 +74,7 @@ export const API_MESSAGES: Record<string, string> = {
   "api.comments.project_too_many_comments": "this project has too many comments",
   "api.comments.only_edit_own_comments": "you can only edit your own comments",
   "api.comments.only_whole_thread_resolved": "only a whole thread can be resolved",
+  "api.comments.only_whole_thread_status": "only a whole thread has a status",
   "api.comments.only_delete_own_comments": "you can only delete your own comments",
   "api.comments.comment_not_found": "comment not found",
   "api.street_photos.no_such_street_photo_source": "no such street photo source",

@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "자신의 댓글만 삭제할 수 있습니다",
   "api.comments.only_edit_own_comments": "자신의 댓글만 수정할 수 있습니다",
   "api.comments.only_whole_thread_resolved": "스레드 전체만 해결로 표시할 수 있습니다",
+  "api.comments.only_whole_thread_status": "상태는 스레드 전체에만 있습니다",
   "api.comments.project_too_many_comments": "이 프로젝트에 댓글이 너무 많습니다",
   "api.comments.reply_first_comment_thread": "스레드의 첫 댓글에 답글을 다세요",
   "api.economy.world_bank_unavailable": "지금은 World Bank 데이터를 사용할 수 없습니다",

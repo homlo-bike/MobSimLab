@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "você só pode excluir os seus próprios comentários",
   "api.comments.only_edit_own_comments": "você só pode editar os seus próprios comentários",
   "api.comments.only_whole_thread_resolved": "só uma conversa inteira pode ser resolvida",
+  "api.comments.only_whole_thread_status": "só uma conversa inteira tem status",
   "api.comments.project_too_many_comments": "este projeto tem comentários demais",
   "api.comments.reply_first_comment_thread": "responda ao primeiro comentário da conversa",
   "api.economy.world_bank_unavailable": "Os dados do World Bank estão indisponíveis no momento",
