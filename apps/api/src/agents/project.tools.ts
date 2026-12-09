@@ -20,6 +20,7 @@ import { registerStoryTools } from "./story.tools";
 import { registerSchematicTools } from "./schematic.tools";
 import { registerTablesTools } from "./tables.tools";
 import { registerLayersTools } from "./layers.tools";
+import { registerKitsTools } from "./kits.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -449,6 +450,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   if (runs) registerSchematicTools(h, { projectRuns: runs });
   if (runs) registerTablesTools(h, { projectRuns: runs });
   if (runs) registerLayersTools(h, { projects: d.projects, projectRuns: runs });
+  if (runs) registerKitsTools(h, { projectRuns: runs });
   registerGisTools(h, { projects: d.projects, ...(runs ? { projectRuns: runs } : {}) });
   registerStoryTools(h, { projects: d.projects });
   if (runs) {

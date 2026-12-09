@@ -16,6 +16,7 @@ import { BenefitsService } from "../benefits/benefits.service";
 import { EconomyService, namesCountry } from "../economy/economy.service";
 import { AreaFactsService } from "../projects/area-facts";
 import { projectArea } from "../projects/project-area";
+import { GebcoClient } from "../gateway/gebco.client";
 import { TerrainService } from "../terrain/terrain.service";
 import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
@@ -47,6 +48,7 @@ const ENERGY = "energy_wasm_bg.wasm";
 const GTFS = "gtfs_wasm_bg.wasm";
 const STREETS = "street_routing_wasm_bg.wasm";
 const GEOMETRY = "street_geometry_wasm_bg.wasm";
+const KITS = "mode_kits_wasm_bg.wasm";
 
 /** Heights read in one call of the terrain service (as the terrain endpoint takes at most). */
 const HEIGHTS_PER_CALL = 20_000;
@@ -191,6 +193,9 @@ const api = {
   heights: call("heights"),
   appraisal: call("appraisal"),
   water: call("water"),
+  waterCrossings: call("waterCrossings"),
+  profiles: call("profiles"),
+  depths: call("depths"),
   streetTile: call("streetTile"),
 };
 (async () => {
@@ -204,6 +209,7 @@ const api = {
       readFileSync(workerData.gtfs),
       readFileSync(workerData.streets),
       readFileSync(workerData.geometry),
+      readFileSync(workerData.kits),
     );
     const done = await m[workerData.fn](...workerData.args, api);
     parentPort.postMessage({ done });
@@ -220,7 +226,7 @@ export function projectRunsDir(): string {
 
 /** Purpose: whether the bundle and its engine are there (tests ask). */
 export function projectRunsBuilt(): boolean {
-  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY].every((f) =>
+  return [BUNDLE, DEPOT, RAIL, PLANNER, ENERGY, GTFS, STREETS, GEOMETRY, KITS].every((f) =>
     existsSync(join(projectRunsDir(), f)),
   );
 }
@@ -248,6 +254,7 @@ export function buildInThread<T>(fn: string, args: unknown[], data: DataCall): P
       gtfs: join(dir, GTFS),
       streets: join(dir, STREETS),
       geometry: join(dir, GEOMETRY),
+      kits: join(dir, KITS),
       fn,
       args,
     },
@@ -453,6 +460,8 @@ const SCHEMATIC_DOCS = [
 ] as const;
 /** What the fleet tools read. */
 const FLEET_DOCS = ["fleet", "depots", "preferences"] as const;
+/** What the plugin line tools read: the lines, and the values and vehicles of the project. */
+const PLUGIN_LINE_DOCS = ["plugin-lines", "preferences", "fleet"] as const;
 
 /** What the depot tool reads: the depots, the street lines that use them and the vehicles and values. */
 const DEPOT_DOCS = ["depots", "street-lines", "preferences", "fleet"] as const;
@@ -554,6 +563,7 @@ export class ProjectRunsService {
     @Optional() private readonly facts?: AreaFactsService,
     @Optional() @Inject(DATABASE) private readonly db?: Database,
     @Optional() private readonly results?: ProjectResultsService,
+    @Optional() private readonly gebco?: GebcoClient | null,
   ) {}
 
   /** Purpose: a figure kept with the project as the page's route keeps it (live without the cache). */
@@ -623,6 +633,49 @@ export class ProjectRunsService {
         case "water": {
           const [w, so, e, n] = (args[0] as number[]).map(Number);
           return JSON.parse(await this.streets.water([w!, so!, e!, n!], projectId)) as unknown;
+        }
+        case "waterCrossings": {
+          const [w, so, e, n] = (args[0] as number[]).map(Number);
+          return JSON.parse(await this.streets.waterCrossings([w!, so!, e!, n!])) as unknown;
+        }
+        case "profiles": {
+          // As the terrain profile route answers the page's cable car tool.
+          const terrain = this.terrain;
+          if (!terrain) throw new Error("terrain heights are not available");
+          const lines = args[0] as [number, number][][];
+          const spacingM = Number(args[1]);
+          const [{ profiles }, crossings] = await Promise.all([
+            terrain.profilesWithSources(lines, spacingM, projectId),
+            args[2] ? terrain.buildings(lines, projectId) : null,
+          ]);
+          return {
+            spacingM,
+            lines: profiles.map((samples, i) => ({
+              lengthM: samples[samples.length - 1]?.distM ?? 0,
+              samples,
+              ...(crossings ? { buildings: crossings[i] } : {}),
+            })),
+          };
+        }
+        case "depths": {
+          // As the depth route answers the page's ferry tool: depths the project asked for before are kept with it.
+          const points = args[0] as [number, number][];
+          const keys = points.map(([lon, lat]) => factKey.depth(lon, lat));
+          const have = this.kept
+            ? await this.kept.getMany(projectId, "facts", [...new Set(keys)])
+            : new Map<string, string>();
+          const missing = points.filter((_, i) => !have.has(keys[i]!));
+          if (missing.length) {
+            if (!this.gebco) throw new Error("water depths are turned off on this instance");
+            const got = await this.gebco.depths(missing);
+            const fresh = new Map<string, string>();
+            missing.forEach(([lon, lat], i) =>
+              fresh.set(factKey.depth(lon, lat), JSON.stringify(got[i] ?? null)),
+            );
+            if (this.kept) await this.kept.putMany(projectId, "facts", [...fresh]);
+            for (const [k, v] of fresh) have.set(k, v);
+          }
+          return keys.map((k) => JSON.parse(have.get(k) ?? "null") as number | null);
         }
         case "streetTile": {
           const [x, y] = [Number(args[0]), Number(args[1])];
@@ -1107,6 +1160,49 @@ export class ProjectRunsService {
     const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
     return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
+  /**
+   * Purpose: the Create tab's cable car, ferry and service zone tools for an agent (the bundle's
+   * `pluginLineEdit`): read the lines, draw, change or remove one and save the "plugin-lines" drawing from the
+   * version read here, or estimate a service zone (not saved, as on the page). A read or an estimate is open to
+   * every member; a change to Owners and Editors. Throws: the projects service's refusal (404, 403, 409); 400 when
+   * refused.
+   */
+  async pluginLineEdit(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
+    const saving = ask.action !== "read" && ask.action !== "zone";
+    if (saving) await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all["plugin-lines"]?.version ?? null;
+    if (saving && have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(PLUGIN_LINE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: { doc: unknown } & Record<string, unknown>;
+    try {
+      done = await buildInThread("pluginLineEdit", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the plugin lines could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const { doc: next, ...rest } = done;
+    const updatedAt = all["plugin-lines"]?.updatedAt ?? null;
+    if (!next || !saving) return { version: have, updatedAt, ...rest };
+    const doc = DRAWING_KINDS["plugin-lines"].schema.parse(next);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "plugin-lines", doc, baseVersion);
+    return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
+  }
+
   /**
    * Purpose: a snapshot of another project for the GIS tab's other projects layers (the bundle's
    * `otherProjectSnapshot`). Inputs: the caller, who must be able to read the other project, and its id.
