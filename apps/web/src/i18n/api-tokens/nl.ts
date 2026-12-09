@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (nl). */
+export const apiTokensNl = {
+  "apiTokens.tab": "API-tokens",
+  "apiTokens.intro":
+    "Met API-tokens roepen scripts de API van deze instantie aan. Een token werkt met jouw rechten, beperkt tot de aangevinkte rechten en projecten, en werkt niet meer zodra het verloopt, wordt ingetrokken of je geen Owner of Admin meer bent.",
+  "apiTokens.reference": "API-referentie",
+  "apiTokens.new": "Nieuw API-token",
+  "apiTokens.permissions": "Rechten",
+  "apiTokens.perm.projects:read": "Projecten lezen",
+  "apiTokens.perm.projects:write": "Projecten bewerken",
+  "apiTokens.perm.projects:manage": "Projecten beheren (aanmaken, leden, delen, verwijderen)",
+  "apiTokens.perm.agents:assign": "AI-agenten beheren en toewijzen",
+  "apiTokens.perm.users:manage": "Gebruikers beheren",
+  "apiTokens.perm.plugins:manage": "Plug-ins en kaartlagen beheren",
+  "apiTokens.perm.audit:read": "Auditlog lezen",
+  "apiTokens.projects": "Projecten",
+  "apiTokens.allProjects": "Alle projecten waarvan ik lid ben",
+  "apiTokens.chosenProjects": "Alleen deze projecten",
+  "apiTokens.allShort": "Alle",
+  "apiTokens.expiresIn": "Verloopt na (dagen)",
+  "apiTokens.create": "Token maken",
+  "apiTokens.none": "Nog geen API-tokens.",
+  "apiTokens.col.madeBy": "Gemaakt door",
+  "apiTokens.col.expires": "Verloopt",
+  "apiTokens.col.lastUsed": "Laatst gebruikt",
+  "apiTokens.col.state": "Status",
+  "apiTokens.never": "Nooit",
+  "apiTokens.state.live": "Actief",
+  "apiTokens.state.expired": "Verlopen",
+  "apiTokens.state.revoked": "Ingetrokken",
+  "apiTokens.state.maker_lost": "Maker is geen admin meer",
+  "apiTokens.revoke": "Intrekken",
+  "apiTokens.confirmRevoke": "{name} intrekken? Scripts die het gebruiken werken meteen niet meer.",
+} satisfies ApiTokensMessages;

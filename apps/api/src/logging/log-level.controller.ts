@@ -6,6 +6,7 @@ import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { Requires } from "../iam/requires";
 import { type AppLogger, LOG_LEVELS, LOGGER, type LogLevel } from "./logger";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const body = z.strictObject({ level: z.enum(LOG_LEVELS) });
 
@@ -13,6 +14,7 @@ const body = z.strictObject({ level: z.enum(LOG_LEVELS) });
  * The server's log level, changed while it runs (#340). The level the server starts with is
  * MOBSIMLAB_LOG_LEVEL; a change here holds until the next restart and applies to this API process only.
  */
+@ApiTag("Logs", "Server log lines and browser log entries.")
 @Controller("api/admin/log-level")
 export class LogLevelController {
   constructor(
@@ -23,6 +25,7 @@ export class LogLevelController {
 
   /** Purpose: the level in use now, the level the server starts with, and the levels there are. */
   @Get()
+  @ApiDoc({ summary: "The level in use now, the level the server starts with, and the levels there are" })
   @Requires("users.manage")
   get() {
     return {
@@ -38,6 +41,11 @@ export class LogLevelController {
    * WARN and above whatever the level); an audit record names who changed it, from what to what.
    */
   @Put()
+  @ApiDoc({
+    summary: "Set the server's log level",
+    description: "Takes effect at once. The database keeps WARN and above whatever the level. Audited.",
+    body: body,
+  })
   @Requires("users.manage")
   async set(@Body() raw: unknown, @Req() req: MslRequest) {
     const b = body.safeParse(raw);

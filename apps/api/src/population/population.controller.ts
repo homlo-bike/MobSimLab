@@ -4,6 +4,7 @@ import { OverpassError } from "../gateway/overpass.client";
 import { WorldPopError } from "../gateway/worldpop.client";
 import { Requires } from "../iam/requires";
 import { type Bbox, PopulationService } from "./population.service";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const gridBody = z.object({
   bbox: z.tuple([
@@ -18,6 +19,7 @@ const gridBody = z.object({
  * People per 100 m cell (WorldPop) for the noise map's population exposure (ADR-0038 step N2).
  * Members only: a new area costs an Overpass request and a new country a download from WorldPop.
  */
+@ApiTag("Population", "Population layers of a project and people counts over areas.")
 @Controller("api/population")
 export class PopulationController {
   constructor(private readonly population: PopulationService) {}
@@ -29,6 +31,13 @@ export class PopulationController {
    * { status: "loading", reason, countries } or { status: "unavailable", reason }; 502/504 when OpenStreetMap cannot place the area.
    */
   @Post("grid")
+  @ApiDoc({
+    summary: "People per cell over a box",
+    description: "Inputs: { bbox: [west, south, east, north] }, at most 0.3° on a side.",
+    returns:
+      '{ status: "ready", grid: { x0, y0, dx, dy, nx, ny, people }, source } or { status: "loading", reason, countries } or { status: "unavailable", reason }; 502/504 when OpenStreetMap cannot place the area.',
+    body: gridBody,
+  })
   @HttpCode(200)
   @Requires("instance.read")
   async grid(@Body() body: unknown) {

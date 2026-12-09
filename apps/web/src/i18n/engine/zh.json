@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip}适用于以 {ratio}（{angle}）交叉的轨道。这些轨道以 {actual_ratio}（{actual_angle}）交叉：请改变它们之间的角度。",
   "rail.station.double_track_narrows": "在{station}，双线变成了单线：一侧的线路接站线{a}，另一侧接站线{b}，因此只有站线{through}贯通，两个方向的列车共用它。请把两侧接到相同的两条站线上。",
   "rail.station.platform_short": "{station}：站台 {platform} 对于 {train} 列车加 {tolerance} 停车容差而言太短。",
+  "rail.station.platform_curved": "{station}：站台旁的轨道曲线半径为 {radius}，小于 {min}：列车车门与站台边缘的间隙过宽，无法安全、无台阶地上下车。请将站台设在更直的轨道上。",
   "rail.station.terminus_no_crossover_ahead": "{station}前端为尽头站，进站方向没有渡线：列车无法转线折返。",
   "rail.station.terminus_no_crossover_rear": "{station}后端为尽头站，进站方向没有渡线：列车无法转线折返。",
   "rail.station.track_unreached": "{station}的站线{track}两端都没有线路连接，任何列车都到不了它的站台。请把它接到线路上，或从车站中去掉。",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "只有站点才有停靠侧。",
   "street.line.stop_closed": "GIS 选项卡中的街道布局对公交关闭了 {street}，附近没有其他街道。请移动该站，或在 {street} 为公交设置车道。",
   "street.line.stop_moved": "GIS 选项卡中的街道布局对公交关闭了 {from}，因此该站改由 {distance} 外的 {to} 服务。请移动该站，或在 {from} 为公交设置车道。",
+  "street.line.stop_near_junction": "该站点距前方路口仅 {distance}，小于 {limit}：车辆在此停靠会堵塞路口或转弯车道。请将站点后移，或移到路口之后。",
   "street.line.stop_not_by_road": "此站点不在可用道路旁边。",
   "street.line.turning_detour": "调头多出 {extra}（{length}，而非 {direct}）。请考虑将终点站设在车辆能够调头的地方：公交枢纽站、回车环道、环岛或可绕行一圈的街区。",
   "street.line.two_stops": "一条线路至少需要两个站点。请将点设为站点。",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "需求运行尚未完成；汽车矩阵来自其出行",
   "api.simulation.line_design_no_options": "此线路设计没有可保存的方案",
   "api.simulation.no_such_demand_run": "此项目中没有该需求运算",
-  "api.simulation.no_such_line_design": "此项目中没有该线路设计"
+  "api.simulation.no_such_line_design": "此项目中没有该线路设计",
+  "api.tokens.unknown": "此 API 令牌未知、已过期或已撤销",
+  "api.tokens.lacks_permission": "此 API 令牌没有所需的权限",
+  "api.tokens.read_only": "此 API 令牌只能读取项目",
+  "api.tokens.no_manage": "此 API 令牌不能管理项目（成员、共享、归档或删除）",
+  "api.tokens.tick_permission": "请至少勾选一项权限",
+  "api.tokens.choose_projects": "请选择所有项目或至少一个项目",
+  "api.tokens.only_member_projects": "令牌只能访问你所在的项目",
+  "api.tokens.not_found": "没有这个 API 令牌"
 }

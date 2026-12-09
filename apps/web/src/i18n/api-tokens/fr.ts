@@ -1,0 +1,36 @@
+import type { ApiTokensMessages } from "./en";
+
+/** API token messages (fr). */
+export const apiTokensFr = {
+  "apiTokens.tab": "Jetons d'API",
+  "apiTokens.intro":
+    "Les jetons d'API permettent à des scripts d'appeler l'API de cette instance. Un jeton agit avec vos droits, limités aux autorisations et aux projets cochés, et cesse de fonctionner à son expiration, à sa révocation ou si vous n'êtes plus Owner ou Admin.",
+  "apiTokens.reference": "Référence de l'API",
+  "apiTokens.new": "Nouveau jeton d'API",
+  "apiTokens.permissions": "Autorisations",
+  "apiTokens.perm.projects:read": "Lire les projets",
+  "apiTokens.perm.projects:write": "Modifier les projets",
+  "apiTokens.perm.projects:manage": "Gérer les projets (créer, membres, partage, supprimer)",
+  "apiTokens.perm.agents:assign": "Gérer et attribuer les agents IA",
+  "apiTokens.perm.users:manage": "Gérer les utilisateurs",
+  "apiTokens.perm.plugins:manage": "Gérer les plugins et les couches cartographiques",
+  "apiTokens.perm.audit:read": "Lire le journal d'audit",
+  "apiTokens.projects": "Projets",
+  "apiTokens.allProjects": "Tous les projets dont je suis membre",
+  "apiTokens.chosenProjects": "Seulement ces projets",
+  "apiTokens.allShort": "Tous",
+  "apiTokens.expiresIn": "Expire après (jours)",
+  "apiTokens.create": "Créer le jeton",
+  "apiTokens.none": "Aucun jeton d'API pour l'instant.",
+  "apiTokens.col.madeBy": "Créé par",
+  "apiTokens.col.expires": "Expire",
+  "apiTokens.col.lastUsed": "Dernière utilisation",
+  "apiTokens.col.state": "État",
+  "apiTokens.never": "Jamais",
+  "apiTokens.state.live": "Actif",
+  "apiTokens.state.expired": "Expiré",
+  "apiTokens.state.revoked": "Révoqué",
+  "apiTokens.state.maker_lost": "Le créateur n'est plus admin",
+  "apiTokens.revoke": "Révoquer",
+  "apiTokens.confirmRevoke": "Révoquer {name} ? Les scripts qui l'utilisent cessent aussitôt de fonctionner.",
+} satisfies ApiTokensMessages;

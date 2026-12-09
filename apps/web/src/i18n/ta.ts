@@ -4,7 +4,12 @@ import { calendarTa } from "./calendar/ta";
 import { editorsTa } from "./editors/ta";
 import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
+import { apiTokensTa } from "./api-tokens/ta";
 import { liveTa } from "./live/ta";
+import { agentExtrasTa } from "./agent-extras/ta";
+import { agentSessionsTa } from "./agent-sessions/ta";
+import { agentChatTa } from "./agent-chat/ta";
+import { agentAdminTa } from "./agent-admin/ta";
 import { depotsTa } from "./depots/ta";
 import { lineDesignTa } from "./line-design/ta";
 import { geodataTa } from "./geodata/ta";
@@ -394,6 +399,25 @@ export const ta: Messages = {
   "prefs.checkAsFound": "சரிபார்ப்பு கண்டறிவது போல்",
   "prefs.checkOff": "அணைக்கப்பட்டது",
   "prefs.checkRecommendation": "பரிந்துரை",
+  "prefs.customTitle": "உங்கள் சொந்த விதிகள்",
+  "prefs.customIntro":
+    "திட்டம் தானே அமைக்கும் விதிகள்: எதை அளப்பது, எந்தப் போக்குவரத்து வகைக்கு, குறைந்தபட்சம் அல்லது அதிகபட்சம், சோதனைகள் மீறலை எப்படிக் காட்டும்.",
+  "prefs.customName": "விதியின் பெயர்",
+  "prefs.customMeasure": "அளவீடு",
+  "prefs.customMeasure.stop_spacing": "தொடர்ச்சியான நிறுத்தங்களுக்கு இடையிலான தூரம்",
+  "prefs.customMeasure.line_length": "வழித்தட நீளம்",
+  "prefs.customMeasure.platform_length": "நடைமேடை நீளம்",
+  "prefs.customMeasure.stop_length": "நிறுத்த நீளம்",
+  "prefs.customMeasure.kerb_height": "விளிம்பு உயரம்",
+  "prefs.customMode": "போக்குவரத்து வகை",
+  "prefs.customAllModes": "அனைத்து வகைகளும்",
+  "prefs.customBound": "குறைந்தபட்சம் அல்லது அதிகபட்சம்",
+  "prefs.customAtLeast": "குறைந்தது",
+  "prefs.customAtMost": "அதிகபட்சம்",
+  "prefs.customLimit": "வரம்பு",
+  "prefs.customSeverity": "இவ்வாறு காட்டு",
+  "prefs.customDelete": "விதியை நீக்கு",
+  "prefs.customAdd": "விதியைச் சேர்",
   "prefs.rulesNoRailMode":
     "திட்டம் எந்த ரயில் முறையையும் பயன்படுத்தவில்லை, எனவே அமைக்க ரயில் வடிவமைப்பு மதிப்புகள் இல்லை.",
   "prefs.spacingMin": "குறைந்தபட்சம்",
@@ -622,7 +646,12 @@ export const ta: Messages = {
   ...fleetTa,
   ...timetablesTa,
   ...commentsTa,
+  ...apiTokensTa,
   ...liveTa,
+  ...agentExtrasTa,
+  ...agentSessionsTa,
+  ...agentChatTa,
+  ...agentAdminTa,
   ...mslabTa,
   ...areaTa,
   ...workspaceUiTa,

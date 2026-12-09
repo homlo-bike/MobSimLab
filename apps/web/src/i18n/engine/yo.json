@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "A kọ́ {slip} fún àwọn ojú irin tó ń ré ara wọn kọjá ní {ratio} ({angle}). Àwọn ojú irin wọ̀nyí ń ré ara wọn kọjá ní {actual_ratio} ({actual_angle}): yí igun láàrin wọn padà.",
   "rail.station.double_track_narrows": "Ní {station} ọ̀nà méjì ń ṣiṣẹ́ bí ọ̀nà kan: àwọn ọ̀nà ẹ̀gbẹ́ kan so mọ́ ọ̀nà ibùdó {a}, ti ẹ̀gbẹ́ kejì sì so mọ́ {b}, nítorí náà ọ̀nà ibùdó {through} nìkan ló ń kọjá, àwọn ọkọ̀ ojú irin ọ̀nà méjèèjì sì ń pín in. So ẹ̀gbẹ́ méjèèjì mọ́ ọ̀nà ibùdó méjì kan náà.",
   "rail.station.platform_short": "{station}: pẹpẹ {platform} kúrú jù fún ọkọ̀ ojú irin {train} pẹ̀lú ìfaradà ìdúró {tolerance}.",
+  "rail.station.platform_curved": "{station}: ọ̀nà irin lẹ́gbẹ̀ẹ́ pèpéle yípo pẹ̀lú rédíọ̀sì {radius}, kéré ju {min} lọ: àlàfo láàárín ilẹ̀kùn ọkọ̀ ojú irin àti etí pèpéle fẹ̀ jù fún wíwọlé láìléwu láìsí àtẹ̀gùn. Gbé pèpéle sí ọ̀nà irin tó tọ́ jù.",
   "rail.station.terminus_no_crossover_ahead": "Òpin iwájú {station} jẹ́ ibùdókọ̀ ìparí láìsí ìkọjá-ọ̀nà lórí ọ̀nà ìsúnmọ́: àwọn ọkọ̀ ojú irin kò lè yí ojú irin padà láti padà sẹ́yìn.",
   "rail.station.terminus_no_crossover_rear": "Òpin ẹ̀yìn {station} jẹ́ ibùdókọ̀ ìparí láìsí ìkọjá-ọ̀nà lórí ọ̀nà ìsúnmọ́: àwọn ọkọ̀ ojú irin kò lè yí ojú irin padà láti padà sẹ́yìn.",
   "rail.station.track_unreached": "Kò sí ọ̀nà tó so mọ́ ọ̀nà ibùdó {track} ní {station} ní òpin kankan, nítorí náà kò sí ọkọ̀ ojú irin tó ń dé pèpéle rẹ̀. So ó mọ́ ìlà tàbí yọ ọ́ kúrò ní ibùdó.",
@@ -612,6 +613,7 @@
   "street.line.side_stops_only": "Ibùdókọ̀ nìkan ló ní ẹ̀gbẹ́.",
   "street.line.stop_closed": "Ìtòlẹ́sẹẹsẹ òpópónà ní táàbù GIS ti {street} pa fún bọ́ọ̀sì, kò sì sí òpópónà mìíràn nítòsí. Gbé ibùdó náà tàbí fún bọ́ọ̀sì ní ọ̀nà ní {street}.",
   "street.line.stop_moved": "Ìtòlẹ́sẹẹsẹ òpópónà ní táàbù GIS ti {from} pa fún bọ́ọ̀sì, nítorí náà a ń sìn ibùdó yìí láti {to}, {distance} sí i. Gbé ibùdó náà tàbí fún bọ́ọ̀sì ní ọ̀nà ní {from}.",
+  "street.line.stop_near_junction": "Ibùdó yìí jẹ́ {distance} péré ṣáájú ìkóríta tó ń bọ̀, ó súnmọ́ ju {limit} lọ: ọkọ̀ tó dúró síbí ń dí ìkóríta tàbí àwọn ọ̀nà ìyípo. Gbé ibùdó náà sẹ́yìn, tàbí kọjá ìkóríta.",
   "street.line.stop_not_by_road": "Ibùdókọ̀ yìí kò sí lẹ́gbẹ̀ẹ́ òpópónà tó ṣeé lò.",
   "street.line.turning_detour": "Yíyí padà ń fi {extra} kún un ({length} dípò {direct}). Ronú nípa gbígbé ibùdókọ̀ ìkẹyìn sí ibi tí ọkọ̀ ti lè yí padà: ibùdó bọ́ọ̀sì, ọ̀nà ìyípo, roundabout tàbí àdúgbò kan tí ó lè wakọ̀ yí ká.",
   "street.line.two_stops": "Ìlà kan nílò ó kéré tán ibùdókọ̀ méjì. Sọ àwọn ojúàmì di ibùdókọ̀.",
@@ -627,5 +629,13 @@
   "api.simulation.demand_run_not_finished_matrix": "ìṣirò ìbéèrè kò tíì parí; matrix ọkọ̀ ń wá láti inú ìrìn rẹ̀",
   "api.simulation.line_design_no_options": "àgbékalẹ̀ ọ̀nà yìí kò ní àṣàyàn láti fi pamọ́",
   "api.simulation.no_such_demand_run": "kò sí irú ìṣiṣẹ́ ìbéèrè bẹ́ẹ̀ nínú iṣẹ́ yìí",
-  "api.simulation.no_such_line_design": "kò sí irú àgbékalẹ̀ ọ̀nà bẹ́ẹ̀ nínú iṣẹ́ yìí"
+  "api.simulation.no_such_line_design": "kò sí irú àgbékalẹ̀ ọ̀nà bẹ́ẹ̀ nínú iṣẹ́ yìí",
+  "api.tokens.unknown": "àmì API yìí kò jẹ́ mímọ̀, àkókò rẹ̀ ti tán tàbí a ti fagilé e",
+  "api.tokens.lacks_permission": "àmì API yìí kò ní ìyọ̀ǹda tó yẹ",
+  "api.tokens.read_only": "àmì API yìí lè ka àwọn iṣẹ́ akanṣe nìkan",
+  "api.tokens.no_manage": "àmì API yìí kò lè ṣàkóso àwọn iṣẹ́ akanṣe (ọmọ ẹgbẹ́, pínpín, ìpamọ́ tàbí píparẹ́)",
+  "api.tokens.tick_permission": "yan ó kéré tán ìyọ̀ǹda kan",
+  "api.tokens.choose_projects": "yan gbogbo iṣẹ́ akanṣe tàbí ó kéré tán ọ̀kan",
+  "api.tokens.only_member_projects": "àmì lè dé ọ̀dọ̀ iṣẹ́ akanṣe tí o jẹ́ ọmọ ẹgbẹ́ nìkan",
+  "api.tokens.not_found": "kò sí àmì API bẹ́ẹ̀"
 }

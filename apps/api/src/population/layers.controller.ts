@@ -25,6 +25,7 @@ import { importRequest, layerDetails, PopulationLayersService, viewRequest } fro
 import { type Bbox, PopulationService } from "./population.service";
 import { uploadMeta } from "./uploads";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
 const primaryBody = z.strictObject({ layerId: z.uuid().nullable() });
@@ -52,6 +53,7 @@ const uploadInfo = z.strictObject({ details: layerDetails, file: uploadMeta });
  * planners' own files, the primary layer and the difference layer. Every member reads; Owners and Editors
  * change (checked in PopulationLayersService).
  */
+@ApiTag("Population", "Population layers of a project and people counts over areas.")
 @Controller("api/projects/:id/population")
 export class PopulationLayersController {
   constructor(
@@ -74,6 +76,7 @@ export class PopulationLayersController {
 
   /** Purpose: the project area, the layers and the choices an import offers. */
   @Get()
+  @ApiDoc({ summary: "The project area, the layers and the choices an import offers" })
   @Requires("projects.read")
   async overview(@Param("id") id: string, @Req() req: MslRequest) {
     return this.layers.overview(this.actor(req), parse(uuid, id));
@@ -85,6 +88,13 @@ export class PopulationLayersController {
    * Output: `{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.
    */
   @Post("imports")
+  @ApiDoc({
+    summary: "Import WorldPop or GHSL for the project area",
+    description:
+      'Body: `{ source: "worldpop", year? }` or `{ source: "ghsl", epoch?, resolution? }`, with optional `name` and `confidence`.',
+    returns: "`{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.",
+    body: importRequest,
+  })
   @Requires("projects.read")
   async startImport(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return {
@@ -98,6 +108,12 @@ export class PopulationLayersController {
    * confidence, referenceYear }, file: { format: "geotiff" | "geojson" | "csv", … } }`.
    */
   @Post("uploads")
+  @ApiDoc({
+    summary: "Upload the planner's own population file as a new layer",
+    description:
+      'Body: the raw file as application/octet-stream. Query: `info`, JSON `{ details: { name, licence, sourceUrl, citation, confidence, referenceYear }, file: { format: "geotiff" | "geojson" | "csv", … } }`.',
+    request: "binary",
+  })
   @Requires("projects.read")
   async upload(
     @Param("id") id: string,
@@ -119,6 +135,7 @@ export class PopulationLayersController {
 
   /** Purpose: one layer (to follow an import). */
   @Get("layers/:layerId")
+  @ApiDoc({ summary: "One layer (to follow an import)" })
   @Requires("projects.read")
   async layer(@Param("id") id: string, @Param("layerId") layerId: string, @Req() req: MslRequest) {
     return { layer: await this.layers.get(this.actor(req), parse(uuid, id), parse(uuid, layerId)) };
@@ -126,6 +143,11 @@ export class PopulationLayersController {
 
   /** Purpose: change a layer's details. Body: any of `{ name, licence, sourceUrl, citation, confidence, referenceYear }`. */
   @Patch("layers/:layerId")
+  @ApiDoc({
+    summary: "Change a layer's details",
+    description: "Body: any of `{ name, licence, sourceUrl, citation, confidence, referenceYear }`.",
+    body: patchBody,
+  })
   @Requires("projects.read")
   async update(
     @Param("id") id: string,
@@ -145,6 +167,7 @@ export class PopulationLayersController {
 
   /** Purpose: delete a layer. */
   @Delete("layers/:layerId")
+  @ApiDoc({ summary: "Delete a layer" })
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Param("layerId") layerId: string, @Req() req: MslRequest) {
     await this.layers.remove(this.actor(req), parse(uuid, id), parse(uuid, layerId));
@@ -153,6 +176,10 @@ export class PopulationLayersController {
 
   /** Purpose: choose the primary layer, or none (WorldPop's live grid). Body: `{ layerId }`. */
   @Put("primary")
+  @ApiDoc({
+    summary: "Choose the primary layer, or none (WorldPop's live grid)",
+    body: primaryBody,
+  })
   @Requires("projects.read")
   async setPrimary(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return {
@@ -169,6 +196,10 @@ export class PopulationLayersController {
    * Body: `{ layerId, minusId?, cellM? }`.
    */
   @Post("lattice")
+  @ApiDoc({
+    summary: "A layer, or a layer minus another (the difference layer), on a lattice over the project area",
+    body: viewRequest,
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async lattice(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
@@ -181,6 +212,13 @@ export class PopulationLayersController {
    * Output: as `POST /api/population/grid`.
    */
   @Post("grid")
+  @ApiDoc({
+    summary: "People per 100 m cell over a box, from the project's primary population layer",
+    description:
+      "Uses WorldPop's live grid when the project has no primary layer. The box is at most 0.3° on a side.",
+    returns: "As `POST /api/population/grid`.",
+    body: gridBody,
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async grid(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
@@ -203,6 +241,11 @@ export class PopulationLayersController {
    * layer or WorldPop. Body: `{ areas: [{ id, ring }] }`. Output: as `POST /api/benefits/population`.
    */
   @Post("catchments")
+  @ApiDoc({
+    summary: "People inside each area, from the project's primary population layer",
+    returns: "As `POST /api/benefits/population`.",
+    body: catchmentsBody,
+  })
   @HttpCode(200)
   @Requires("projects.read")
   async catchments(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {

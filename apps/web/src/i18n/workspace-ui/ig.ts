@@ -10,6 +10,32 @@ export const workspaceUiIg = {
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
+  "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
+  "checks.customGroup": "Iwu nke gị",
+  "checks.customMin": "{rule}: {what} bụ {value}, dị ala karịa nke kacha nta {limit}.",
+  "checks.customMax": "{rule}: {what} bụ {value}, karịrị nke kacha elu {limit}.",
+  "checkRule.brt_corridor": "Nhazi okporo BRT",
+  "checks.brtSide":
+    "{line}: ụzọ bọs na-agafe n'akụkụ nsọtụ, ebe ụgbọ na-atụgharị, na-adọba na nnyefe ibu na-egbochi. BRT Standard na-enye ụzọ bọs dị n'etiti okporo ámá akara kachasị elu.",
+  "checks.brtNoPassing":
+    "{line}: ọdụ enweghị ụzọ ngafe, ya mere bọs nọ n'ikpo okwu na-egbochi ndị dị n'azụ ya, ọrụ ngwa ngwa enweghịkwa ike ịgafe. BRT Standard na-atụ aro ụzọ ngafe n'ọdụ.",
+  "checkRule.stop_length": "Ogologo ebe nkwụsị maka ebe ịbanye ya",
+  "checkRule.step_free_stops": "Ịbanye n'enweghị steepụ n'ebe nkwụsị",
+  "checks.stopShort":
+    "{line}: ebe nkwụsị {stop} dị ogologo {length}, mana ebe ịbanye {areas} maka ụgbọ dị {vehicle} chọrọ {need}. Bọs na-eche n'ụzọ n'azụ ebe nkwụsị.",
+  "checks.stopStepUp":
+    "{line}: ebe nkwụsị {stop}: nsọtụ dị elu {kerb}, ala ụgbọ {floor}, steepụ ịrị elu nke {step}, karịa {limit}. Welie nsọtụ maka ịbanye n'enweghị steepụ.",
+  "checks.stopStepDown":
+    "{line}: ebe nkwụsị {stop}: nsọtụ dị elu {kerb}, {step} karịa ala ụgbọ nke {floor}, karịa {limit}. Wedata nsọtụ, ma ọ bụghị ya ọnụ ụzọ agaghị emeghe n'elu ya.",
+  "checkRule.platform_width": "Obosara ikpo okwu",
+  "checkRule.platform_alignment": "Ikpo okwu n'ebe ehulata ma ọ bụ mgbada",
+  "checks.platformWidthSide":
+    "{mode}: ikpo okwu n'akụkụ sara {width}, dị warara karịa nke kacha nta {min} ({stations}). Ndị na-eche na-agbakọ n'ebe ihe ize ndụ dị na nsọtụ. Mee ka ha saa mbara na Iwu nhazi.",
+  "checks.platformWidthIsland":
+    "{mode}: ikpo okwu agwaetiti sara {width}, dị warara karịa nke kacha nta {min} ({stations}). Ndị na-eche na-agbakọ n'ebe ihe ize ndụ dị na nsọtụ. Mee ka ha saa mbara na Iwu nhazi.",
+  "checkRule.transfer_walk": "Ije ụkwụ mgbanwe ụgbọ",
+  "checks.transferWalk":
+    "{a} na {b} na-agafe onwe ha, mana ebe nkwụsị ha kacha nso, {from} na {to}, dị {distance}, karịa {limit}: ndị na-agbanwe ụzọ na-eje ije ogologo. Tinye ebe nkwụsị nke ụzọ ọ bụla n'akụkụ ebe ha gafere.",
   "checks.spacingShort":
     "{line}: ebe nkwụsị {from} na {to} dị {distance} iche, ha dị nso karịa oghere kacha nso nke {limit}.",
   "checks.spacingLong":

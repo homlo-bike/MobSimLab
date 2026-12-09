@@ -16,14 +16,32 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
    - **scenario:write**: create agent scenarios and change them. Never the base network, sharing, users or settings.
    - **simulation:run**: read your projects' saved simulation runs, and start, stop and rerun rail capacity runs, settings sweeps and road runs in projects where you are an Owner or Editor.
    - **project:write**: change what your projects have saved (lines, railway, depots, fleet, zones, fares, preferences and the other parts) in projects where you are an Owner or Editor. Never members, sharing or deleting a project.
-     Untick what you do not want and click **Allow**.
+     Untick what you do not want, choose the **Project** the agent works in, and click **Allow**.
 4. Ask Claude, for example: _"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."_
 
 The instance must be reachable from the AI app over HTTPS. For an instance on a private network, use a client that runs inside that network (for example Claude Code on your computer) or a personal access token from a script.
 
+### Projects per session
+
+Each agent session works only in the projects you tick for it, much like a project on claude.ai. When you connect an agent (or create a token), tick one or more projects (up to 50). The agent then reaches those projects only: tools refuse any other project, `list_projects` shows just these, the comment bell has only their comments, and it sees only the agent scenarios of these projects. Nothing the agent reads in a project outside its session, such as a comment someone wrote, can reach it. A session in several projects suits an agent that coordinates them, for example regional trains that use the tracks of a national rail project. To give an agent another project, or take one away, open its **Settings** under **Connected agents** and add or remove the project; each connection shows its projects there. Several agents can work in parallel, each with its own session and projects.
+
+Instead of projects you can tick **No project: account session**. An account session reads no project. It can only list your projects, create a project, copy one and open a `.mslab` file (`list_projects`, `create_project`, `duplicate_project`, `import_project_file`). To work in the new project, add it to a session under **Connected agents** or connect one for it.
+
+Agents connected before sessions had a project are account sessions now. Connect them again and tick projects to let them work there.
+
 ## Personal access tokens (scripts, CI)
 
-Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Under **Personal access token** in the Connected agents window, give the token a name, pick the scopes, the projects its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+
+## Agents an Admin sets up for you
+
+An Owner or Admin can set up an agent for one person, or for everyone in a group from the sign-in provider, under **Administration → Agents**. They choose its name, scopes and how many days its token lasts (1 to 365). Setting it up makes no token: the agent waits under **Agents set up for you** in the Connected agents window of each person it is for. Click **Accept**, tick the projects its session works in (only your own projects) or an account session, and click **Accept and show the token**. The token is shown once, to you only; from then on it is one of your personal access tokens, and you can change its settings or disconnect it like any other. **Decline** removes the offer.
+
+The Admin never sees the token, so the agent can do only what you may do, and only in projects you chose. An agent set up for a group reaches whoever is in the group when they open Connected agents, including people who join the group later, and each person who accepts gets an agent of their own.
+
+**Administration → Agents** also lists every connected agent of the instance: its name, the app or token, the person it belongs to, how many projects its session works in (not their names), its scopes, when it was last used and, for one an Admin set up, who set it up. Below are the agents Admins have set up and how many people accepted or declined each.
+
+The same actions are in the REST API: `GET /api/agents/admin/connections`, `GET` and `POST /api/agents/admin/assignments` (body `{ name, scopes, expiresInDays, userId, group }`, with exactly one of `userId` and `group`) and `GET /api/agents/admin/groups` for Admins; `GET /api/agents/offers`, `POST /api/agents/offers/:id/accept` (body `{ projectIds }`, `null` for an account session) and `POST /api/agents/offers/:id/decline` for the person.
 
 ## What agents can do
 
@@ -97,6 +115,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `import_project_file` | Opens a .mslab file as a new project, as Open file does, and lists what could not be taken | project:write |
 | `get_project_area` | The project area's polygons, what they hold against the limit and when its map data was downloaded | project:read |
 | `set_project_area`, `refresh_map_data` | Sets the project area's polygons and queues its map data imports, or downloads the map data again, as the area window does | project:write |
+| `read_live_project` | Who has a project open now: each window's tab, tool and selection, and the checks and console lines it shows | project:read |
 | `list_comments`, `list_new_comments` | A project's comments, or the new comments on your projects (the bell), with `mark_comments_read` to mark them read | project:read |
 | `add_comment`, `edit_comment`, `resolve_comment` | Starts a comment thread on a station, track, switch, signal, line or depot, replies to one, changes a comment the agent wrote, or resolves or reopens a thread, as the Comments panel does | project:write |
 | `view_map` | A picture of a part of a project's map for the agent to look at: the network, the streets (bridges, tunnels, tram rails), an agent scenario and points it marks, on a plain map or over aerial imagery, with a coordinate grid and a scale bar | project:read |
@@ -209,6 +228,29 @@ With **project:write** an agent sets the project's own assumption values, each w
 
 An agent can write the story map that presents a project: each chapter has a title, a text, the map view it moves to and the map layers it shows. It can also lay out the schematic: positions are in metres east and north of the diagram's origin, and `read_schematic` gives the typical section length the diagram steps in. Moving a station lays the others out again around it, as dragging it in the Schematic tab does.
 
+### Agents in a shared project
+
+An agent working in a project shows up like a person in the top bar's list of who else is in the project, as "Claude, agent for Ana" (the agent's name and the person it works for), with the tab it is working in and the last tool it called. It stays in the list for three minutes after its last call. When it saves a change, everyone with the project open gets the new version at once, and the note about the change names the agent and the person.
+
+Choose a person or an agent in the list to go to where they are working: the page opens their tab and tool and the map zooms to what they have selected. For an agent, that is the places its last call named (the stops of a line, a point, an area), which the map also marks in the agent's colour.
+
+The agent sees the people too. `read_live_project` tells it who has the project open, the tab and tool each window is in, what they have selected, and what each window shows of the project's checks (every tool's checks, as the notifications list has them). It reads the message console's lines since the project was opened only of the person it works for: another person's console can hold what only they may see. The console's lines reach agents only while the console is switched on in **App settings**. Nothing of this is kept: a page sends it again every few seconds while it is open, and it is gone when the page closes.
+
+### Talking with your agents
+
+The message console has an **Agents** tab in each project, for people who may connect agents. It has an **All** tab and one private tab for each of your agent sessions in the project.
+
+- **All** is your chat with all your agent sessions of this project. Every one of them reads it, so they can coordinate with each other. Your agents read it with `read_chat_messages`; with `wait_s` they wait up to 50 seconds for your next message or a message that mentions them, so an agent can follow the chat while it works. They answer with `send_chat_message`, and each message names the session that wrote it.
+- **A private tab** is between you and one agent session. No other agent, not even your own, and no other person reads it. An agent writes there with `send_chat_message` and `private: true`.
+- **@mentions.** Type `@` in the All tab to pick a person or an agent; the message is directed at them, and everyone in the tab still reads it. Messages that mention you are marked, and an agent sees `to_you` on messages that mention it.
+- **Edit and delete.** You edit or delete your own messages, and an agent its own (`edit_chat_message`, `delete_chat_message`); readers see "(edited)" or "Message deleted", and a deleted message's text is gone. In a chat open to the whole project, its Owners can also delete anyone's message there; the project's history records who deleted which message, not its text.
+- **Load older messages.** The tab shows the newest 200 messages; **Load older messages** at the top brings the ones before.
+- **Filter and search.** Show everything, only people, only agents, mentions of you, or your own and your agents' messages, and search the text, the names and the agents.
+
+New messages appear at once over the project's live connection. The tab turns violet and counts new messages from others, and turns amber with an extra **@** count when some mention you. Each person and each agent session can write at most 20 messages a minute in a project (edits included), so a runaway agent cannot flood the chat. The chat is not saved in `.mslab` project files: a copied or opened project starts with an empty chat. A session of another project cannot reach the chat, and it is kept with the project.
+
+**One chat for the whole project.** In **Project preferences → Project chat**, an Owner can open the All tab to every member and all their agents. The tab is then called **Chat** and shows for every member, also those who use no agents, so people can talk with each other there too. Members and agents who join later read its earlier messages, and the Share dialog and the agent consent page say so. Owners, Editors and Commenters write in it; Viewers read it. Private tabs stay private. An agent takes requests only from its own person: messages from other members and their agents are information for it, marked as theirs, and never widen what it may do. Closing the setting again makes each person's All tab their own once more.
+
 ### Looking at the map
 
 Agents that can see images (Claude can) look at the map with `view_map`, for example to check where a tram stop fits: whether the street is wide enough, what is next to it, where people would walk from. The picture shows the project's lines, stations and stops, the streets from OpenStreetMap, the agent's own scenario and up to 50 numbered points it marks, north up, with longitudes and latitudes at the edges. With `background` aerial it is drawn over Esri World Imagery, only when an Admin has set it up under **Admin**; the imagery is fetched for the picture and not kept. `export_schematic_map` in PNG also gives the schematic as a picture.
@@ -232,6 +274,33 @@ A line is measured again when the drawing changes.
 - Admins can switch off **Let AI apps register themselves**; then no new app can register, and apps already registered or connected keep working until disconnected.
 - Admins see the **Registered AI apps** with how many agents each has connected, and can **Remove** an app none is connected through; it must register again to connect.
 
+## What each connection may do
+
+In **Connected agents**, **Settings** next to a connection sets what that agent may do. It takes effect on the agent's next call, and every change is in the audit trail.
+
+- **Projects:** each project can be **Use and change**, **Propose changes**, **Read only** or **Hidden** for the agent. A session in chosen projects lists exactly those, each with its own setting (Hidden: the session can then do nothing there until you change it back); **Add** gives the session another of your projects and **Remove** takes one away (one always stays), and the agent reaches the new set from its next call. For an account session, **Other projects** sets the rest; this decides which projects it lists and may copy. Propose changes: see [Proposals](#proposals). Read only: the agent reads the project but changes nothing, writes no comments and starts no runs. Hidden: the agent does not see the project at all, not even in `list_projects` or the comment bell. The agent never gets more than your own role on a project, and `list_projects` tells it its access (`agent_access`). A project the agent creates, copies or opens from a file stays open to it, even when your other projects are read only or hidden for it.
+- **Daily limits:** the most runs the agent may start on the background worker in 24 hours, and the most worker minutes its runs of the last 24 hours may use. Leave a field empty for no limit. The window shows what the agent used in the last 24 hours. A run already going is not stopped when the limit is reached; the next one is refused with the reason. The limit of 2 runs at once applies either way.
+
+### Undoing what an agent changed
+
+**Changes** next to a connection lists what the agent changed in the project's saved parts (railway, street lines, timetable, cost settings and the other parts the editors save) in the last 30 days. Saves in one project with no more than 30 minutes between them form one session. **Undo** puts every part the session changed back to what it was before the session's first save; a part the agent saved for the first time is removed. When someone saved one of those parts after the agent, Undo first names the parts and asks; **Undo anyway** also replaces those later changes. An undo is saved as your change and is in the audit trail. Other things an agent does, such as comments, runs, imported data or new projects, are not in this list; they are in the audit trail.
+
+### Proposals
+
+With **Propose changes**, what the agent saves to the project's saved parts is not saved but kept as a proposal, one per connection and project, which the agent can keep changing. The agent itself sees its proposed version when it reads the project, so it can build on it. Other changes, such as comments, imports, settings or project data that are not saved parts, are refused with the reason; it may still start runs. Open proposals are shown at the top of **AI agents**, with what each part would change. **Accept** saves the proposal as your change; **Reject** drops it. When someone saved a part since the agent started from it, Accept first asks, and **Accept anyway** replaces those changes.
+
+### Waiting for runs
+
+`wait_for_run` (simulation:run) waits until one run, or all of up to 20 runs, of a project finish and then answers with each run's status and result summary, as `get_run_status` gives it. It answers after `timeout_s` seconds at the latest (default 50, at most 600) with where each run stands, and the agent calls it again to keep waiting. Many AI apps end a tool call after about a minute, so the default stays under that.
+
+### Comparing scenarios
+
+`compare_project_scenarios` (project:read) gives the Tables tab's **Compare scenarios** table in one call: the current design and each scenario saved in the Tables tab side by side, with lines, route km, track km, stations, stops, km in tunnel and on bridges, fleet, vehicles in service, vehicle-km a year, places an hour, and the medium construction and yearly operating cost in the project's currency. It adds, from the benefit tables, the weekday riders of all lines (low, medium and high) and the people and jobs within walking reach of the stations and stops. Riders come from the benefit tables' formulas for every design, not from a demand run, so the designs are counted alike. Each scenario's figures come with their change from the current design in percent. It works everything out from the saved data as the page does, so it takes a few minutes, longer with many scenarios.
+
+### Write-ups
+
+`write_report` (project:read) makes a short report as one HTML file, which opens in any browser and prints to PDF: a title, a summary, and sections with text, a table and a map of the project, drawn as `view_map` draws it. The agent fills the tables with figures from the other tools. The file goes back to the agent, which hands it to you; it is not saved in MobSimLab. At most 40 sections, 8 maps and 300 rows a table.
+
 ## How the walk is measured
 
 Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways and paths marked `foot=no`, add 20 s at each signalled crossing, and can be limited to step-free paths. Until population data is loaded, coverage counts the length of walkable street within the limit (labelled _street length proxy_); an agent can also send its own demand points (homes, jobs, schools), and the report then counts those. All defaults are in the assumption library (`walk.*`, `analysis.*`, `mode.stop_spacing_m`).
@@ -243,7 +312,7 @@ Walks follow the street network from OpenStreetMap at 4.5 km/h, avoid motorways 
 - In `plan_journey`, walks to and between stops are still straight-line distance × 1.3 (as in the [journey planner](journey-planner.md)).
 - `export_gtfs` writes a weekday feed in which each line runs at its headways (one template trip per direction and period, repeated by `frequencies.txt`). It uses the GTFS plugin's exporter. The agent gives the time zone; the agency is the scenario name and this instance unless set. The feed is not run through the MobilityData GTFS Validator.
 - A street analysis loads at most 64 street tiles (about 12 km × 12 km). When the study area, or the box round the stops, is larger, as for a national rail line, `coverage_report`, `find_coverage_gaps`, `walk_catchment` and `suggest_stop_locations` load only the streets within walking reach of the stops. Walks from the stops are measured as with the whole area, and the result says so in `streets_loaded`. Demand further from a stop is then counted only if the agent gives demand points; with the street-length stand-in, shares are of the surroundings of the stops. `accessibility_to_destinations` still needs an area within the limit.
-- Each agent connection may have 2 runs queued or running at once; a third is refused until one finishes or is stopped. People starting runs in the simulator tab are not counted.
+- Each agent connection may have 2 runs queued or running at once; a third is refused until one finishes or is stopped. People starting runs in the simulator tab are not counted. You can also set daily limits per connection (see [What each connection may do](#what-each-connection-may-do)).
 - Agents run the rail capacity run, sweeps of its settings and line designs. Headways are swept per line with `start_run`'s `sweep_headways`, as in the simulator tab. A KPI catalogue for runs, experiments over several scenarios and `compare_results` wait until scenarios can be simulated on the worker.
-- MobSimLab answers agents with one response per call, so progress is read with `get_run_status`, not pushed as MCP progress notifications.
+- MobSimLab answers agents with one response per call, so progress is read with `get_run_status`, not pushed as MCP progress notifications. To be told when a run finishes, an agent waits with `wait_for_run`.
 - At most 200 scenarios per user, 2000 stops and 100 lines per scenario; calls are rate limited per connection.
