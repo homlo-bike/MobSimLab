@@ -387,6 +387,11 @@ export const editorsAm = {
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
   "rail.say.doubleOnly": "መሻገሪያዎች ሁለት ትይዩ ሐዲዶችን ያገናኛሉ። ድርብ ሐዲድ ይምረጡ።",
+  "rail.swap.offer":
+    "{track} አሁን {mode} ነው። በዚህ ሐዲድ ላይ የ{mode} ነባሪ መቀየሪያ ({element}) ያልሆኑ መቀየሪያዎችና መሻገሪያዎች: {count}።",
+  "rail.swap.replace": "በነባሪው ተካ",
+  "rail.swap.keep": "እንዳሉ ተዋቸው",
+  "rail.swap.done": "{track}: መቀየሪያዎችና መሻገሪያዎች በ{element} ተተክተዋል።",
   "rail.say.crossoverNoRoom":
     "ይህ መሻገሪያ {need} ሜ ቀጥ ያለ ድርብ መስመር ያስፈልገዋል፤ እዚህ ያለው ቀጥ ክፍል {have} ሜ ነው። ረዘም ያለ ቀጥ ክፍል ላይ ጠቅ ያድርጉ።",
   "rail.under.track": "{station} · ሐዲድ {a}",
