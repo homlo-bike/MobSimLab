@@ -1120,7 +1120,7 @@ Body (JSON):
 
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
-| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" | yes |  |
+| `objectType` | "station" \\| "track" \\| "switch" \\| "signal" \\| "street-line" \\| "service-line" \\| "depot" \\| "map-pin" \\| "street" \\| "junction" | yes |  |
 | `objectId` | string | yes |  |
 | `body` | string | yes |  |
 | `parentId` | string | no |  |

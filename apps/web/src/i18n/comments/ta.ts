@@ -78,6 +78,8 @@ export const commentsTa = {
   "comments.kind.street": "தெரு",
   "comments.group.map-pin": "வரைபடக் குறிகள்",
   "comments.group.street": "தெருக்கள்",
+  "comments.kind.junction": "சந்திப்பு",
+  "comments.group.junction": "சந்திப்புகள்",
   "comments.pin.new": "புதிய கருத்துக் குறி",
   "comments.pin.close": "மூடு",
   "comments.pin.add": "கருத்துக் குறியைச் சேர்",

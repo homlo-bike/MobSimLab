@@ -76,6 +76,8 @@ export const commentsZh = {
   "comments.kind.street": "街道",
   "comments.group.map-pin": "地图图钉",
   "comments.group.street": "街道",
+  "comments.kind.junction": "路口",
+  "comments.group.junction": "路口",
   "comments.pin.new": "新的评论图钉",
   "comments.pin.close": "关闭",
   "comments.pin.add": "添加评论图钉",

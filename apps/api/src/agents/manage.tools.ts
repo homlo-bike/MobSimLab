@@ -321,7 +321,8 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
         title: "Add comment",
         description:
           "Start a comment thread on a station, track, switch, signal, street line, service line or depot of a " +
-          "project, on an OpenStreetMap street (object_id: the way id) or as a new " +
+          "project, on an OpenStreetMap street (object_id: the way id), on a junction (object_id: its OSM node " +
+          "ids, smallest first, joined by commas) or as a new " +
           "map pin (object_type map-pin; its id is made for it), or reply to one (parent_id: the thread's first comment), as the Comments panel does. It is " +
           "written for your person and shown as yours, and the project's members are told; @-mention members " +
           "and agent sessions with mention_people and mention_agents. Owners, Editors and Commenters (and " +
@@ -346,13 +347,13 @@ export function registerManageTools(h: RunToolHost, d: ManageToolDeps): void {
           at: z
             .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
             .optional()
-            .describe("[longitude, latitude]: needed for a new map pin or street thread"),
+            .describe("[longitude, latitude]: needed for a new map pin, street or junction thread"),
           label: z
             .string()
             .trim()
             .max(200)
             .optional()
-            .describe("the street's name, to list a street thread by"),
+            .describe("the street's or junction's name, to list a street or junction thread by"),
         },
         annotations: write,
       },

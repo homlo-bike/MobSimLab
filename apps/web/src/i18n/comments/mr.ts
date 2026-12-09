@@ -78,6 +78,8 @@ export const commentsMr = {
   "comments.kind.street": "रस्ता",
   "comments.group.map-pin": "नकाशा पिन",
   "comments.group.street": "रस्ते",
+  "comments.kind.junction": "चौक",
+  "comments.group.junction": "चौक",
   "comments.pin.new": "नवीन टिप्पणी पिन",
   "comments.pin.close": "बंद करा",
   "comments.pin.add": "टिप्पणी पिन जोडा",

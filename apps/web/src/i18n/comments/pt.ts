@@ -78,6 +78,8 @@ export const commentsPt = {
   "comments.kind.street": "Rua",
   "comments.group.map-pin": "Alfinetes no mapa",
   "comments.group.street": "Ruas",
+  "comments.kind.junction": "Cruzamento",
+  "comments.group.junction": "Cruzamentos",
   "comments.pin.new": "Novo alfinete de comentário",
   "comments.pin.close": "Fechar",
   "comments.pin.add": "Adicionar um alfinete de comentário",

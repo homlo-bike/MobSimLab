@@ -78,6 +78,8 @@ export const commentsTr = {
   "comments.kind.street": "Sokak",
   "comments.group.map-pin": "Harita iğneleri",
   "comments.group.street": "Sokaklar",
+  "comments.kind.junction": "Kavşak",
+  "comments.group.junction": "Kavşaklar",
   "comments.pin.new": "Yeni yorum iğnesi",
   "comments.pin.close": "Kapat",
   "comments.pin.add": "Yorum iğnesi ekle",

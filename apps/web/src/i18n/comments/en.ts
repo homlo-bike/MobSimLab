@@ -79,6 +79,8 @@ export const commentsEn = {
   "comments.kind.street": "Street",
   "comments.group.map-pin": "Map pins",
   "comments.group.street": "Streets",
+  "comments.kind.junction": "Junction",
+  "comments.group.junction": "Junctions",
   "comments.pin.new": "New comment pin",
   "comments.pin.close": "Close",
   "comments.pin.add": "Add a comment pin",

@@ -10,6 +10,7 @@ import { useStreetLayout } from "../street-layout/useStreetLayout";
 import { CrossSection } from "./CrossSection";
 import { SectionEditor } from "./SectionEditor";
 import { ObjectComments } from "../comments/Comments";
+import { junctionCommentId } from "../comments/MapComments";
 import { sectionsFromInfo, sectionsFromLanes } from "./sections";
 import { addsToSelection, toggleSelection } from "./selection";
 import { useShiftClickSelect } from "../../map/shiftClick";
@@ -660,6 +661,18 @@ export function StreetSetupEditor({
           type="street"
           id={info.way}
           place={{ at: middleOf(info), label: info.name || t("setup.streetNum", { way: info.way }) }}
+        />
+      )}
+      {/* Comments on the junction (its OSM nodes), kept with its point. */}
+      {!corridor && picked.length === 1 && (
+        <ObjectComments
+          key={`comments-${picked[0]!.key}`}
+          type="junction"
+          id={junctionCommentId(picked[0]!.nodes)}
+          place={{
+            at: [picked[0]!.lonlat[0], picked[0]!.lonlat[1]],
+            label: nameOf(picked[0]!) || t("comments.kind.junction"),
+          }}
         />
       )}
       {!corridor && picked.length === 1 && (

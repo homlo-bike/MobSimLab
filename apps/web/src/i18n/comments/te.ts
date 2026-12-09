@@ -78,6 +78,8 @@ export const commentsTe = {
   "comments.kind.street": "వీధి",
   "comments.group.map-pin": "మ్యాప్ పిన్‌లు",
   "comments.group.street": "వీధులు",
+  "comments.kind.junction": "కూడలి",
+  "comments.group.junction": "కూడళ్లు",
   "comments.pin.new": "కొత్త వ్యాఖ్య పిన్",
   "comments.pin.close": "మూసివేయి",
   "comments.pin.add": "వ్యాఖ్య పిన్ జోడించండి",

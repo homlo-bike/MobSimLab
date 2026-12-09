@@ -377,6 +377,19 @@ describe("comments", () => {
     expect((await as("bob").post(url(), { objectType: "map-pin", objectId: "p", body: "hi" })).status).toBe(
       400,
     );
+    const junction = await as("bob").post(url(), {
+      objectType: "junction",
+      objectId: "101,205",
+      body: "Needs traffic lights",
+      at: [36.32, 33.52],
+      label: "Baghdad St / Revolution St",
+    });
+    expect(junction.status).toBe(201);
+    expect(junction.body.comment).toMatchObject({ objectId: "101,205", label: "Baghdad St / Revolution St" });
+    for (const objectId of ["1,", ",1", "1;2", "a,b"])
+      expect(
+        (await as("bob").post(url(), { objectType: "junction", objectId, body: "hi", at: [1, 1] })).status,
+      ).toBe(400);
     for (const objectId of ["abc", "0", "12:3", "-5"])
       expect(
         (await as("bob").post(url(), { objectType: "street", objectId, body: "hi", at: [1, 1] })).status,

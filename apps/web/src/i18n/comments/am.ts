@@ -78,6 +78,8 @@ export const commentsAm = {
   "comments.kind.street": "መንገድ",
   "comments.group.map-pin": "የካርታ ምልክቶች",
   "comments.group.street": "መንገዶች",
+  "comments.kind.junction": "መገናኛ",
+  "comments.group.junction": "መገናኛዎች",
   "comments.pin.new": "አዲስ የአስተያየት ምልክት",
   "comments.pin.close": "ዝጋ",
   "comments.pin.add": "የአስተያየት ምልክት ያክሉ",

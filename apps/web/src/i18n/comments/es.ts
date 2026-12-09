@@ -78,6 +78,8 @@ export const commentsEs = {
   "comments.kind.street": "Calle",
   "comments.group.map-pin": "Chinchetas del mapa",
   "comments.group.street": "Calles",
+  "comments.kind.junction": "Cruce",
+  "comments.group.junction": "Cruces",
   "comments.pin.new": "Nueva chincheta de comentario",
   "comments.pin.close": "Cerrar",
   "comments.pin.add": "Añadir una chincheta de comentario",

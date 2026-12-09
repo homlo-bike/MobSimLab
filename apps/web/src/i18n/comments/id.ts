@@ -78,6 +78,8 @@ export const commentsId = {
   "comments.kind.street": "Jalan",
   "comments.group.map-pin": "Pin peta",
   "comments.group.street": "Jalan",
+  "comments.kind.junction": "Persimpangan",
+  "comments.group.junction": "Persimpangan",
   "comments.pin.new": "Pin komentar baru",
   "comments.pin.close": "Tutup",
   "comments.pin.add": "Tambah pin komentar",

@@ -78,6 +78,8 @@ export const commentsBn = {
   "comments.kind.street": "রাস্তা",
   "comments.group.map-pin": "মানচিত্রের পিন",
   "comments.group.street": "রাস্তা",
+  "comments.kind.junction": "মোড়",
+  "comments.group.junction": "মোড়",
   "comments.pin.new": "নতুন মন্তব্য পিন",
   "comments.pin.close": "বন্ধ করুন",
   "comments.pin.add": "একটি মন্তব্য পিন যোগ করুন",

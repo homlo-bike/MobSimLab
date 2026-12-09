@@ -78,6 +78,8 @@ export const commentsDe = {
   "comments.kind.street": "Straße",
   "comments.group.map-pin": "Kartennadeln",
   "comments.group.street": "Straßen",
+  "comments.kind.junction": "Knotenpunkt",
+  "comments.group.junction": "Knotenpunkte",
   "comments.pin.new": "Neue Kommentarnadel",
   "comments.pin.close": "Schließen",
   "comments.pin.add": "Kommentarnadel setzen",

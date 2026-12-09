@@ -875,7 +875,7 @@ export class MslabService {
               if (
                 c.parentId === null &&
                 (COMMENT_OBJECT_TYPES as readonly string[]).includes(c.objectType) &&
-                // A map pin or street thread only shows where its point is.
+                // A map pin, street or junction thread only shows where its point is.
                 (c.at !== undefined ||
                   !PLACED_OBJECT_TYPES.includes(c.objectType as (typeof COMMENT_OBJECT_TYPES)[number])) &&
                 c.body.trim()

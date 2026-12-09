@@ -78,6 +78,8 @@ export const commentsHa = {
   "comments.kind.street": "Titi",
   "comments.group.map-pin": "Alamomin taswira",
   "comments.group.street": "Tituna",
+  "comments.kind.junction": "Mahaɗa",
+  "comments.group.junction": "Mahaɗai",
   "comments.pin.new": "Sabuwar alamar sharhi",
   "comments.pin.close": "Rufe",
   "comments.pin.add": "Ƙara alamar sharhi",

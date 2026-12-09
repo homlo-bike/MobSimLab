@@ -78,6 +78,8 @@ export const commentsYo = {
   "comments.kind.street": "Òpópónà",
   "comments.group.map-pin": "Àwọn pínì máàpù",
   "comments.group.street": "Àwọn òpópónà",
+  "comments.kind.junction": "Oríta",
+  "comments.group.junction": "Àwọn oríta",
   "comments.pin.new": "Pínì àsọyé tuntun",
   "comments.pin.close": "Pa á dé",
   "comments.pin.add": "Fi pínì àsọyé kún un",
