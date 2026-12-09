@@ -83,6 +83,13 @@ import { loadWasmEnergy } from "../features/energy/engine";
 import { energyInTables } from "../features/energy/params";
 import type { EnergyEstimate } from "../features/energy/types";
 import { type LineFact, lineFacts } from "../features/tables/lineFacts";
+import { exportFile, type GisFormat } from "../features/gis-export/GisExport";
+import { projectLayers } from "../features/gis-export/layers";
+import { localStamp } from "../features/railways/AlignmentExports";
+import { loadAllTerrain } from "../features/railways/terrainTiles";
+import type { LinePaths } from "../features/railways/linePaths";
+import type { DepotsDoc } from "../features/depots/types";
+import { fileName } from "../features/schematic/export";
 import {
   fareEstimate,
   type FareEstimate,
@@ -119,7 +126,7 @@ import { type Estimate as CostEstimate, estimate, isConstruction, sum } from "..
 import { libraryValue, type Triple } from "../features/costs/params";
 import { loadRailEngine } from "../features/railways/engine";
 import { railValues, setProjectRailRules } from "../features/railways/projectRules";
-import type { LineReport, LonLat, Network, RailView } from "../features/railways/types";
+import type { AlignmentFormat, LineReport, LonLat, Network, RailView } from "../features/railways/types";
 import { buildRailway } from "../features/tables/railBuild";
 import { ferryLines } from "../features/tables/ferries";
 import { ropewayLines } from "../features/tables/ropeways";
@@ -1092,6 +1099,130 @@ export async function appraisalTables(
       previousModes: previousModes(input, lines),
     };
   });
+}
+
+/** A file the page would download, made on the server. */
+export interface ExportedFile {
+  /** The file name the page gives it. */
+  name: string;
+  /** Media type. */
+  type: string;
+  /** The content: text, or bytes. */
+  data: string | Uint8Array;
+  /** What was left out of it, and why; null when nothing was. */
+  note: string | null;
+}
+
+/** Purpose: run `f` with the project's rail design rules set, as the Workspace sets them, and reset after. */
+async function withRailRules<T>(docs: ProjectDocs, f: () => Promise<T>): Promise<T> {
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  setProjectRailRules({
+    values: railValues(designValuesFrom(prefs), designTextsFrom(prefs), delaysFrom(prefs)),
+    switchChoice: switchChoiceFrom(prefs),
+  });
+  try {
+    return await f();
+  } finally {
+    setProjectRailRules(null);
+  }
+}
+
+/**
+ * Purpose: the GIS tab's export of the project's network as the page makes it: the street lines and their stops,
+ * the railway's lines (along the paths last published), stations and tracks where the rail engine places them,
+ * and the road depots, with their attributes, as GeoPackage, Shapefile (zip), GeoJSON (zip) or KML.
+ * Inputs: the project's documents, its plugins, its name and the format. Output: the file, or null when the
+ * project has nothing to export. Throws when the rail engine was not loaded.
+ */
+export async function gisExport(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  projectName: string,
+  format: GisFormat,
+): Promise<ExportedFile | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const railway = (docs.railway ?? null) as Network | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, async () => {
+      let railView: RailView | null = null;
+      if (railway?.tracks?.length) {
+        const e = await loadRailEngine();
+        try {
+          railView = e.build(railway, null);
+        } finally {
+          e.dispose();
+        }
+      }
+      const layers = projectLayers({
+        streetLines: (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+        railway,
+        railView,
+        railPaths: (docs["rail-timetable"] as { line_paths?: LinePaths } | null)?.line_paths ?? null,
+        depots: (docs.depots ?? null) as DepotsDoc | null,
+      });
+      if (!layers.length) return null;
+      const file = exportFile(layers, format, projectName);
+      const suffix = format === "shp" ? "-shapefile" : format === "geojson" ? "-geojson" : "";
+      return {
+        name: fileName(`${projectName}-network${suffix}`, file.ext),
+        type: file.type,
+        data: file.data,
+        note: null,
+      };
+    }),
+  );
+}
+
+/**
+ * Purpose: the railway's alignments for civil and BIM tools as Project preferences' Export section makes them:
+ * every track and station track as LandXML 1.2 or IFC 4.3, with its vertical profile from the ground heights
+ * (left out, and said in `note`, when they did not load).
+ * Inputs: the project's documents, its plugins, its name, the format and the terrain heights call. Output: the
+ * file, or null without tracks or stations. Throws when the rail engine was not loaded or cannot export.
+ */
+export async function alignmentExport(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  projectName: string,
+  format: AlignmentFormat,
+  api: Pick<CostApi, "heights">,
+): Promise<ExportedFile | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const railway = (docs.railway ?? null) as Network | null;
+  if (!railway || railway.tracks.length + railway.stations.length === 0) return null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, async () => {
+      const e = await loadRailEngine();
+      try {
+        if (!e.exportAlignments) throw new Error("the rail engine cannot export alignments");
+        e.build(railway, null);
+        const { failed } = await loadAllTerrain(
+          e,
+          () => e.build(railway, null),
+          (points) => api.heights(points),
+        );
+        const name = fileName(`${projectName || "railway"}-alignments`, format === "ifc" ? "ifc" : "xml");
+        const text = await e.exportAlignments(
+          format,
+          projectName || "MobSimLab",
+          name,
+          localStamp(new Date()),
+        );
+        return {
+          name,
+          type: format === "ifc" ? "application/x-step" : "application/xml",
+          data: text,
+          note: failed
+            ? `the ground heights did not load (${failed}): the vertical profiles are left out`
+            : null,
+        };
+      } finally {
+        e.dispose();
+      }
+    }),
+  );
 }
 
 /** What a calendar run asks for, as the Simulator tab's calendar run form has it. */

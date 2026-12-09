@@ -331,6 +331,53 @@ describe.skipIf(!projectRunsBuilt())(
   },
 );
 
+type File = { name: string; type: string; data: string | Uint8Array; note: string | null } | null;
+
+describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as the page makes them", () => {
+  it("exports the network for GIS as GeoPackage and KML", async () => {
+    const gpkg = await buildInThread<File>(
+      "gisExport",
+      [exampleDocs(), [], "Damascus", "gpkg"],
+      costData([]),
+    );
+    expect(gpkg!.name).toBe("damascus-network.gpkg");
+    expect(
+      Buffer.from(gpkg!.data as Uint8Array)
+        .subarray(0, 15)
+        .toString(),
+    ).toBe("SQLite format 3");
+    const kml = await buildInThread<File>("gisExport", [exampleDocs(), [], "Damascus", "kml"], costData([]));
+    expect(kml!.type).toBe("application/vnd.google-earth.kml+xml");
+    expect(kml!.data as string).toContain("<kml");
+    // Nothing drawn: nothing to export.
+    expect(await buildInThread<File>("gisExport", [{}, [], "Empty", "geojson"], costData([]))).toBeNull();
+  }, 120_000);
+
+  it("exports the railway's alignments with their profiles from the ground heights", async () => {
+    const calls: string[] = [];
+    const r = await buildInThread<File>(
+      "alignmentExport",
+      [exampleDocs(), [], "Damascus", "landxml"],
+      costData(calls),
+    );
+    expect(r!.name).toBe("damascus-alignments.xml");
+    expect(r!.data as string).toContain("<LandXML");
+    expect(r!.note).toBeNull();
+    expect(calls).toContain("heights");
+    const failing = async (name: string) => {
+      if (name === "heights") throw new Error("no terrain");
+      return null;
+    };
+    const flat = await buildInThread<File>(
+      "alignmentExport",
+      [exampleDocs(), [], "Damascus", "ifc"],
+      failing,
+    );
+    expect(flat!.name).toBe("damascus-alignments.ifc");
+    expect(flat!.note).toContain("vertical profiles are left out");
+  }, 120_000);
+});
+
 type Calendar = {
   network: { kind: string; topology: string; lines: string } | null;
   params: unknown;

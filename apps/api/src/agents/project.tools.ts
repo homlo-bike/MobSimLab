@@ -4,7 +4,7 @@ import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import type { ProjectActor, ProjectsService } from "../projects/projects.service";
-import type { ProjectRunsService } from "../simulation/project-runs";
+import type { ExportedFile, ProjectRunsService } from "../simulation/project-runs";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { AgentRefusal, Raw } from "./raw";
 import { assumptionsReport, type ReportLine } from "./report";
@@ -142,6 +142,32 @@ export function deliver(uri: string, about: Record<string, unknown>, value: unkn
       ),
     },
     { type: "resource", resource: { uri, mimeType: "application/json", text } },
+  ]);
+}
+
+/**
+ * Purpose: a file made for the agent as the page would download it: its name, size and any note as text, and the
+ * file attached (text as text, bytes as base64); without a file, the reason.
+ */
+export function exported(uri: string, file: ExportedFile | null, none: string): unknown {
+  if (!file) return { exported: false, note: none };
+  const text = typeof file.data === "string";
+  const bytes = text ? Buffer.byteLength(file.data as string) : (file.data as Uint8Array).length;
+  return new Raw([
+    {
+      type: "text",
+      text: JSON.stringify(
+        { file_name: file.name, media_type: file.type, bytes, ...(file.note ? { note: file.note } : {}) },
+        null,
+        1,
+      ),
+    },
+    {
+      type: "resource",
+      resource: text
+        ? { uri, mimeType: file.type, text: file.data as string }
+        : { uri, mimeType: file.type, blob: Buffer.from(file.data as Uint8Array).toString("base64") },
+    },
   ]);
 }
 
@@ -579,6 +605,48 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           pick(value, a.path),
         );
       }),
+    );
+    server.registerTool(
+      "export_network_gis",
+      {
+        title: "Export the network for GIS",
+        description:
+          "The GIS tab's export of the project's network, made from its saved data as the page makes it: the street " +
+          "lines and their stops, the railway's lines (along the paths last published), stations and tracks, and the " +
+          "road depots, with their attributes, for QGIS, ArcGIS and CAD. Formats: gpkg (GeoPackage), shp (Shapefile " +
+          "layers in a zip), geojson (GeoJSON layers in a zip) or kml. The file is attached.",
+        inputSchema: {
+          project_id: projectId,
+          format: z.enum(["gpkg", "shp", "geojson", "kml"]).default("gpkg"),
+        },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; format: "gpkg" | "shp" | "geojson" | "kml" }) =>
+        exported(
+          `mobsimlab://projects/${a.project_id}/exports/network.${a.format}`,
+          await tables.gisExport(actor, a.project_id, a.format),
+          "The project has no street lines, railway or depots to export.",
+        ),
+      ),
+    );
+    server.registerTool(
+      "export_rail_alignments",
+      {
+        title: "Export the railway's alignments",
+        description:
+          "The railway's alignments for civil and BIM tools, made from the project's saved railway as Project " +
+          "preferences' Export section makes them: every track and station track as landxml (LandXML 1.2) or ifc " +
+          "(IFC 4.3), with its vertical profile from the ground heights. The file is attached.",
+        inputSchema: { project_id: projectId, format: z.enum(["landxml", "ifc"]).default("landxml") },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string; format: "landxml" | "ifc" }) =>
+        exported(
+          `mobsimlab://projects/${a.project_id}/exports/alignments.${a.format === "ifc" ? "ifc" : "xml"}`,
+          await tables.alignmentExport(actor, a.project_id, a.format),
+          "The project has no railway tracks or stations.",
+        ),
+      ),
     );
   }
 
