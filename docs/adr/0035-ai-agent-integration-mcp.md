@@ -293,7 +293,7 @@ Edit history, undo and proposals cover the project's saved parts (`project.drawi
 
 ## Implementation status (2026-12-09): agent extras, part 3
 
-Tool set 0.32.0 adds two tools (`agents/extras.tools.ts`):
+Tool set 0.33.0 adds two tools (`agents/extras.tools.ts`):
 
 - `compare_project_scenarios` (`project:read`) runs the bundle's `scenarioComparison` (`apps/web/src/server/projectRuns.ts`): the figures of the Tables tab's comparison (`scenarioModel.figures`) for the current design and every saved scenario, each railway built with its terrain heights as the cost tables build it, with the money in the project's currency, else the country's as the cost tables pick it, as the page shows it. Coverage of agent scenarios stays with `benchmark_scenarios`.
 - `write_report` (`project:read`) makes one self-contained HTML file from the agent's title, summary and sections (paragraphs, a table, a map). Maps are drawn by the bundle's `mapView`, as `view_map` draws them on the plain map, and put in as SVG pictures in `<img>` (data URLs), so nothing in them runs; everything the agent wrote is escaped. The file is given back to the agent as an MCP resource and not stored. Maps credit OpenStreetMap (ODbL).
