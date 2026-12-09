@@ -11,6 +11,12 @@ export const workspaceUiEs = {
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",
   "checkRule.stop_near_junction": "Parada justo antes de un cruce",
+  "checkRule.platform_width": "Anchura del andén",
+  "checkRule.platform_alignment": "Andenes en curva o en pendiente",
+  "checks.platformWidthSide":
+    "{mode}: los andenes laterales miden {width}, menos que el mínimo de {min} ({stations}). Quien espera se agolpa en la zona de peligro del borde. Ensánchelos en Reglas de diseño.",
+  "checks.platformWidthIsland":
+    "{mode}: los andenes centrales miden {width}, menos que el mínimo de {min} ({stations}). Quien espera se agolpa en las zonas de peligro de los bordes. Ensánchelos en Reglas de diseño.",
   "checkRule.transfer_walk": "Recorrido a pie de trasbordo",
   "checks.transferWalk":
     "{a} y {b} se cruzan, pero sus paradas más cercanas, {from} y {to}, están a {distance}, más de {limit}: quien hace trasbordo camina mucho. Ponga una parada de cada línea cerca del cruce.",

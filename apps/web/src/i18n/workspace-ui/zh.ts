@@ -10,6 +10,12 @@ export const workspaceUiZh = {
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checkRule.platform_width": "站台宽度",
+  "checkRule.platform_alignment": "曲线或坡道上的站台",
+  "checks.platformWidthSide":
+    "{mode}：侧式站台宽 {width}，小于最小值 {min}（{stations}）。候车乘客挤在站台边缘的危险区。请在设计规则中加宽。",
+  "checks.platformWidthIsland":
+    "{mode}：岛式站台宽 {width}，小于最小值 {min}（{stations}）。候车乘客挤在站台边缘的危险区。请在设计规则中加宽。",
   "checkRule.transfer_walk": "换乘步行距离",
   "checks.transferWalk":
     "{a} 与 {b} 相交，但两者最近的站点 {from} 和 {to} 相距 {distance}，超过 {limit}：换乘乘客需步行很远。请在交叉处附近为两条线路各设一个站点。",

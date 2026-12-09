@@ -11,6 +11,12 @@ export const workspaceUiIt = {
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checkRule.platform_width": "Larghezza del marciapiede",
+  "checkRule.platform_alignment": "Marciapiedi in curva o in pendenza",
+  "checks.platformWidthSide":
+    "{mode}: i marciapiedi laterali sono larghi {width}, meno del minimo di {min} ({stations}). Chi aspetta si accalca nella zona di pericolo al bordo. Allargali nelle Regole di progetto.",
+  "checks.platformWidthIsland":
+    "{mode}: i marciapiedi a isola sono larghi {width}, meno del minimo di {min} ({stations}). Chi aspetta si accalca nelle zone di pericolo ai bordi. Allargali nelle Regole di progetto.",
   "checkRule.transfer_walk": "Percorso a piedi di interscambio",
   "checks.transferWalk":
     "{a} e {b} si incrociano, ma le loro fermate più vicine, {from} e {to}, distano {distance}, più di {limit}: chi cambia linea cammina molto. Metti una fermata di ciascuna linea vicino all'incrocio.",

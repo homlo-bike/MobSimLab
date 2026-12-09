@@ -11,6 +11,12 @@ export const workspaceUiFa = {
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
+  "checkRule.platform_width": "پهنای سکو",
+  "checkRule.platform_alignment": "سکو روی قوس یا شیب",
+  "checks.platformWidthSide":
+    "{mode}: سکوهای کناری {width} پهنا دارند، کمتر از حداقل {min} ({stations}). منتظران در منطقه خطر لبه ازدحام می‌کنند. آن‌ها را در قواعد طراحی پهن‌تر کنید.",
+  "checks.platformWidthIsland":
+    "{mode}: سکوهای جزیره‌ای {width} پهنا دارند، کمتر از حداقل {min} ({stations}). منتظران در مناطق خطر لبه‌ها ازدحام می‌کنند. آن‌ها را در قواعد طراحی پهن‌تر کنید.",
   "checkRule.transfer_walk": "پیاده‌روی برای تعویض خط",
   "checks.transferWalk":
     "{a} و {b} یکدیگر را قطع می‌کنند، اما نزدیک‌ترین ایستگاه‌هایشان، {from} و {to}، {distance} از هم فاصله دارند، بیش از {limit}: مسافرانی که خط عوض می‌کنند راه زیادی پیاده می‌روند. نزدیک محل تقاطع برای هر خط ایستگاهی بگذارید.",

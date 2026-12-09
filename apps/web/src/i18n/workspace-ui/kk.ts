@@ -11,6 +11,12 @@ export const workspaceUiKk = {
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checkRule.platform_width": "Платформа ені",
+  "checkRule.platform_alignment": "Иіндегі не еңістегі платформалар",
+  "checks.platformWidthSide":
+    "{mode}: бүйір платформалардың ені {width}, ең аз {min} мәнінен тар ({stations}). Күтушілер жиектегі қауіпті аймаққа жиналады. Оларды Жобалау ережелерінде кеңейтіңіз.",
+  "checks.platformWidthIsland":
+    "{mode}: арал платформалардың ені {width}, ең аз {min} мәнінен тар ({stations}). Күтушілер жиектердегі қауіпті аймақтарға жиналады. Оларды Жобалау ережелерінде кеңейтіңіз.",
   "checkRule.transfer_walk": "Ауысуға жаяу жол",
   "checks.transferWalk":
     "{a} мен {b} қиылысады, бірақ олардың ең жақын аялдамалары, {from} мен {to}, {distance} қашықтықта, {limit} мәнінен көп: ауысатындар алыс жаяу жүреді. Қиылыс маңына әр бағыттың аялдамасын қойыңыз.",

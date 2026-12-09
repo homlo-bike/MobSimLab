@@ -10,6 +10,12 @@ export const workspaceUiSw = {
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checkRule.platform_width": "Upana wa jukwaa",
+  "checkRule.platform_alignment": "Majukwaa kwenye mikunjo au miteremko",
+  "checks.platformWidthSide":
+    "{mode}: majukwaa ya pembeni yana upana wa {width}, chini ya kiwango cha chini cha {min} ({stations}). Wanaosubiri hujazana katika eneo la hatari ukingoni. Yapanue katika Kanuni za usanifu.",
+  "checks.platformWidthIsland":
+    "{mode}: majukwaa ya kisiwa yana upana wa {width}, chini ya kiwango cha chini cha {min} ({stations}). Wanaosubiri hujazana katika maeneo ya hatari kando. Yapanue katika Kanuni za usanifu.",
   "checkRule.transfer_walk": "Kutembea kubadilisha usafiri",
   "checks.transferWalk":
     "{a} na {b} zinakatiza, lakini vituo vyao vilivyo karibu zaidi, {from} na {to}, viko {distance} mbali, zaidi ya {limit}: wanaobadilisha njia hutembea mbali. Weka kituo cha kila njia karibu na makutano.",

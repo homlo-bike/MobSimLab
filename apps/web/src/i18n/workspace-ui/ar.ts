@@ -10,6 +10,12 @@ export const workspaceUiAr = {
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
+  "checkRule.platform_width": "عرض الرصيف",
+  "checkRule.platform_alignment": "أرصفة على منحنيات أو منحدرات",
+  "checks.platformWidthSide":
+    "{mode}: عرض الأرصفة الجانبية {width}، أضيق من الحد الأدنى {min} ({stations}). يتزاحم المنتظرون في منطقة الخطر عند الحافة. وسّعها في قواعد التصميم.",
+  "checks.platformWidthIsland":
+    "{mode}: عرض الأرصفة الوسطية {width}، أضيق من الحد الأدنى {min} ({stations}). يتزاحم المنتظرون في مناطق الخطر عند الحافتين. وسّعها في قواعد التصميم.",
   "checkRule.transfer_walk": "مسافة المشي للتحويل",
   "checks.transferWalk":
     "يتقاطع {a} و{b}، لكن أقرب محطتين لهما، {from} و{to}، تبعدان {distance}، أكثر من {limit}: يمشي المحوّلون مسافة طويلة. ضع محطة لكل خط قرب التقاطع.",

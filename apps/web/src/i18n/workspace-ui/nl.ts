@@ -11,6 +11,12 @@ export const workspaceUiNl = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",
   "checkRule.stop_near_junction": "Halte vlak voor een kruispunt",
+  "checkRule.platform_width": "Perronbreedte",
+  "checkRule.platform_alignment": "Perrons in bochten of op hellingen",
+  "checks.platformWidthSide":
+    "{mode}: zijperrons zijn {width} breed, smaller dan het minimum van {min} ({stations}). Wachtenden staan in de gevarenzone langs de rand. Verbreed ze in Ontwerpregels.",
+  "checks.platformWidthIsland":
+    "{mode}: eilandperrons zijn {width} breed, smaller dan het minimum van {min} ({stations}). Wachtenden staan in de gevarenzones langs de randen. Verbreed ze in Ontwerpregels.",
   "checkRule.transfer_walk": "Overstaploopafstand",
   "checks.transferWalk":
     "{a} en {b} kruisen elkaar, maar hun dichtstbijzijnde haltes, {from} en {to}, liggen {distance} uit elkaar, verder dan {limit}: overstappers lopen ver. Leg van elke lijn een halte bij de kruising.",

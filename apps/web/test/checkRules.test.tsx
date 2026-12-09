@@ -19,12 +19,13 @@ import {
   withCheckSetting,
 } from "../src/workspace/checkRules";
 import { DesignRulesSection } from "../src/workspace/DesignRules";
-import type { PreferencesDoc } from "../src/workspace/preferences";
+import { type PreferencesDoc, ruleRange } from "../src/workspace/preferences";
 import type { Network } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { spacingGuidance } from "../src/features/walk/model";
 import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/walk/spacingChecks";
 import { transferFindings } from "../src/features/walk/transferChecks";
+import { platformWidthFindings } from "../src/features/railways/platformWidth";
 
 afterEach(cleanup);
 
@@ -300,5 +301,37 @@ describe("transfer walk", () => {
         200,
       ),
     ).toEqual([]);
+  });
+});
+
+describe("platform width", () => {
+  const station = (id: number, side: number, island: number, mode?: string) => ({
+    id,
+    name: `S${id}`,
+    x: 0,
+    y: 0,
+    side_platforms: side,
+    island_platforms: island,
+    mode,
+  });
+  const railway = {
+    mode: "tram",
+    stations: [station(1, 2, 0), station(2, 0, 1), station(3, 2, 0, "metro")],
+  } as unknown as Network;
+
+  it("passes the library's widths and flags a mode's width below its minimum", () => {
+    expect(platformWidthFindings(railway, {})).toEqual([]);
+    const found = platformWidthFindings(railway, { "tram.side_platform_width_m": 1.5 });
+    expect(found).toEqual([
+      {
+        mode: "tram",
+        kind: "side",
+        widthM: 1.5,
+        minM: ruleRange("side_platform_width_m", "tram")![0],
+        stations: ["S1"],
+      },
+    ]);
+    // Metro's side platforms and tram's island platforms are only checked where the railway has them.
+    expect(platformWidthFindings(railway, { "metro.island_platform_width_m": 2 })).toEqual([]);
   });
 });

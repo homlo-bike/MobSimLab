@@ -494,6 +494,7 @@
   "rail.slip.wrong_angle": "{slip} የተሠራው በ{ratio} ({angle}) ለሚሻገሩ ሐዲዶች ነው። እነዚህ ሐዲዶች በ{actual_ratio} ({actual_angle}) ይሻገራሉ፡ በመካከላቸው ያለውን ማዕዘን ይቀይሩ።",
   "rail.station.double_track_narrows": "በ{station} ድርብ መስመር እንደ ነጠላ መስመር ይሠራል፦ የአንዱ ጎን ሀዲዶች ከጣቢያ ሀዲዶች {a} ጋር፣ የሌላው ጎን ደግሞ ከ{b} ጋር ይገናኛሉ፤ ስለዚህ የጣቢያ ሀዲድ {through} ብቻ ያልፋል፣ የሁለቱም አቅጣጫ ባቡሮች ይጋሩታል። ሁለቱንም ጎኖች ከተመሳሳዮቹ ሁለት የጣቢያ ሀዲዶች ጋር ያገናኙ።",
   "rail.station.platform_short": "{station}፡ መድረክ {platform} ለ{train} ባቡርና ለ{tolerance} የማቆሚያ መቻቻል በጣም አጭር ነው።",
+  "rail.station.platform_curved": "{station}፦ ከመድረኩ ጎን ያለው ሀዲድ በ{radius} ራዲየስ ይታጠፋል፣ ከ{min} ያነሰ፦ በባቡሩ በሮች እና በመድረኩ ጠርዝ መካከል ያለው ክፍተት ያለ ደረጃ በደህንነት ለመሳፈር በጣም ሰፊ ነው። መድረኩን ይበልጥ ቀጥ ባለ ሀዲድ ላይ ያድርጉ።",
   "rail.station.terminus_no_crossover_ahead": "{station}፡ የፊት ጫፉ በአቀራረቡ ላይ መሻገሪያ (crossover) የሌለው መጨረሻ ጣቢያ ነው፡ ባቡሮች ለመመለስ ሐዲድ መቀየር አይችሉም።",
   "rail.station.terminus_no_crossover_rear": "{station}፡ የኋላ ጫፉ በአቀራረቡ ላይ መሻገሪያ (crossover) የሌለው መጨረሻ ጣቢያ ነው፡ ባቡሮች ለመመለስ ሐዲድ መቀየር አይችሉም።",
   "rail.station.track_unreached": "በ{station} የጣቢያ ሀዲድ {track} በየትኛውም ጫፍ ከምንም ሀዲድ ጋር አልተገናኘም፤ ስለዚህ ምንም ባቡር መድረኩ ላይ አይደርስም። ከመስመሩ ጋር ያገናኙት ወይም ከጣቢያው ያስወግዱት።",

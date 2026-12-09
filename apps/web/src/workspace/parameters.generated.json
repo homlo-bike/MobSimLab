@@ -5061,6 +5061,30 @@
    }
   },
   {
+   "id": "platform.min_radius_m",
+   "label": "Smallest radius of track along a platform",
+   "group": "Infrastructure standards",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     300,
+     300,
+     500
+    ],
+    "tram": [
+     100,
+     150,
+     300
+    ],
+    "light_rail": [
+     100,
+     150,
+     300
+    ]
+   }
+  },
+  {
    "id": "platform.edge_offset_m",
    "label": "Distance from track centre to the platform edge",
    "group": "Infrastructure standards",

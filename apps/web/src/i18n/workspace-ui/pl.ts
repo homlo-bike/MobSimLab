@@ -11,6 +11,12 @@ export const workspaceUiPl = {
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checkRule.platform_width": "Szerokość peronu",
+  "checkRule.platform_alignment": "Perony na łukach lub spadkach",
+  "checks.platformWidthSide":
+    "{mode}: perony boczne mają {width} szerokości, mniej niż minimum {min} ({stations}). Czekający tłoczą się w strefie niebezpiecznej przy krawędzi. Poszerz je w Zasadach projektowania.",
+  "checks.platformWidthIsland":
+    "{mode}: perony wyspowe mają {width} szerokości, mniej niż minimum {min} ({stations}). Czekający tłoczą się w strefach niebezpiecznych przy krawędziach. Poszerz je w Zasadach projektowania.",
   "checkRule.transfer_walk": "Dojście przy przesiadce",
   "checks.transferWalk":
     "{a} i {b} krzyżują się, ale ich najbliższe przystanki, {from} i {to}, dzieli {distance}, więcej niż {limit}: przesiadający się idą daleko. Umieść przystanek każdej linii blisko skrzyżowania.",

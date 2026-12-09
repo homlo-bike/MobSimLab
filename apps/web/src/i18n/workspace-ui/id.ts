@@ -11,6 +11,12 @@ export const workspaceUiId = {
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
   "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
+  "checkRule.platform_width": "Lebar peron",
+  "checkRule.platform_alignment": "Peron di tikungan atau tanjakan",
+  "checks.platformWidthSide":
+    "{mode}: peron samping selebar {width}, lebih sempit dari minimum {min} ({stations}). Orang yang menunggu berdesakan di zona bahaya di tepi. Lebarkan di Aturan desain.",
+  "checks.platformWidthIsland":
+    "{mode}: peron pulau selebar {width}, lebih sempit dari minimum {min} ({stations}). Orang yang menunggu berdesakan di zona bahaya di tepi. Lebarkan di Aturan desain.",
   "checkRule.transfer_walk": "Jalan kaki transfer",
   "checks.transferWalk":
     "{a} dan {b} bersilangan, tetapi halte terdekat mereka, {from} dan {to}, berjarak {distance}, lebih dari {limit}: penumpang yang berganti jalur berjalan jauh. Tempatkan halte setiap jalur di dekat persilangan.",

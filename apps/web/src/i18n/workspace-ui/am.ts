@@ -10,6 +10,12 @@ export const workspaceUiAm = {
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
   "checkRule.stop_near_junction": "ከመገናኛ በፊት ቅርብ ያለ ማቆሚያ",
+  "checkRule.platform_width": "የመድረክ ስፋት",
+  "checkRule.platform_alignment": "በኩርባ ወይም ቁልቁለት ላይ ያሉ መድረኮች",
+  "checks.platformWidthSide":
+    "{mode}፦ የጎን መድረኮች ስፋት {width} ነው፣ ከዝቅተኛው {min} ያነሰ ({stations})። የሚጠብቁ ሰዎች በጠርዙ አደገኛ ቦታ ይጨናነቃሉ። በዲዛይን ደንቦች ውስጥ ያስፉዋቸው።",
+  "checks.platformWidthIsland":
+    "{mode}፦ የደሴት መድረኮች ስፋት {width} ነው፣ ከዝቅተኛው {min} ያነሰ ({stations})። የሚጠብቁ ሰዎች በጠርዞቹ አደገኛ ቦታዎች ይጨናነቃሉ። በዲዛይን ደንቦች ውስጥ ያስፉዋቸው።",
   "checkRule.transfer_walk": "የመቀየሪያ የእግር መንገድ",
   "checks.transferWalk":
     "{a} እና {b} ይገናኛሉ፣ ግን ቅርብ ማቆሚያዎቻቸው {from} እና {to} በ{distance} ይራራቃሉ፣ ከ{limit} በላይ፦ መስመር የሚቀይሩ ሩቅ ይሄዳሉ። በመገናኛው አጠገብ ለእያንዳንዱ መስመር ማቆሚያ ያድርጉ።",

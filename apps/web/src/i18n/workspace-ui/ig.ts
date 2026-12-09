@@ -11,6 +11,12 @@ export const workspaceUiIg = {
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
   "checkRule.stop_near_junction": "Ebe nkwụsị dị nso nkwụkọ ụzọ",
+  "checkRule.platform_width": "Obosara ikpo okwu",
+  "checkRule.platform_alignment": "Ikpo okwu n'ebe ehulata ma ọ bụ mgbada",
+  "checks.platformWidthSide":
+    "{mode}: ikpo okwu n'akụkụ sara {width}, dị warara karịa nke kacha nta {min} ({stations}). Ndị na-eche na-agbakọ n'ebe ihe ize ndụ dị na nsọtụ. Mee ka ha saa mbara na Iwu nhazi.",
+  "checks.platformWidthIsland":
+    "{mode}: ikpo okwu agwaetiti sara {width}, dị warara karịa nke kacha nta {min} ({stations}). Ndị na-eche na-agbakọ n'ebe ihe ize ndụ dị na nsọtụ. Mee ka ha saa mbara na Iwu nhazi.",
   "checkRule.transfer_walk": "Ije ụkwụ mgbanwe ụgbọ",
   "checks.transferWalk":
     "{a} na {b} na-agafe onwe ha, mana ebe nkwụsị ha kacha nso, {from} na {to}, dị {distance}, karịa {limit}: ndị na-agbanwe ụzọ na-eje ije ogologo. Tinye ebe nkwụsị nke ụzọ ọ bụla n'akụkụ ebe ha gafere.",

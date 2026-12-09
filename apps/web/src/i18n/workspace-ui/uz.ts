@@ -11,6 +11,12 @@ export const workspaceUiUz = {
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
   "checkRule.stop_near_junction": "Chorrahadan sal oldin bekat",
+  "checkRule.platform_width": "Platforma kengligi",
+  "checkRule.platform_alignment": "Burilish yoki qiyalikdagi platformalar",
+  "checks.platformWidthSide":
+    "{mode}: yon platformalar kengligi {width}, eng kam {min} dan tor ({stations}). Kutayotganlar chetdagi xavfli hududda to‘planadi. Ularni Loyiha qoidalarida kengaytiring.",
+  "checks.platformWidthIsland":
+    "{mode}: orol platformalar kengligi {width}, eng kam {min} dan tor ({stations}). Kutayotganlar chetlardagi xavfli hududlarda to‘planadi. Ularni Loyiha qoidalarida kengaytiring.",
   "checkRule.transfer_walk": "Almashishda piyoda yo‘l",
   "checks.transferWalk":
     "{a} va {b} kesishadi, lekin ularning eng yaqin bekatlari, {from} va {to}, {distance} uzoqlikda, {limit} dan ko‘p: yo‘nalish almashtiruvchilar uzoq yuradi. Kesishma yoniga har bir yo‘nalishning bekatini qo‘ying.",
