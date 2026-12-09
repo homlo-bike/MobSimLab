@@ -1907,3 +1907,36 @@ describe.skipIf(!projectRunsBuilt())("the Tables settings an agent changes", () 
     );
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the snapshot of another project an agent shows", () => {
+  const GRID = gridOsm();
+  const EMPTY = '<?xml version="1.0" encoding="UTF-8"?><osm version="0.6"></osm>';
+  const streets = async (name: string, args: unknown[]) => {
+    if (name !== "streetTile") throw new Error(`unexpected data call ${name}`);
+    return Number(args[0]) === 8510 && Number(args[1]) === 5556 ? GRID : EMPTY;
+  };
+  it("takes the lines and stops of the other project's street lines", async () => {
+    const points = [
+      { lonlat: [7.0, 50.0], name: "West" },
+      { lonlat: [7.004, 50.0], name: "Middle" },
+      { lonlat: [7.008, 50.004], name: "East" },
+    ];
+    const lines = (
+      await buildInThread<{ doc: unknown }>(
+        "streetLineChange",
+        [
+          { "street-lines": null, preferences: null },
+          { action: "add", name: "Ring", mode: "brt", points },
+        ],
+        streets,
+      )
+    ).doc;
+    const r = await buildInThread<{
+      snapshot: { lines: unknown[]; stops: unknown[] };
+      counts: { lines: number; stops: number };
+    }>("otherProjectSnapshot", [{ "street-lines": { doc: lines } }], streets);
+    expect(r.counts.lines).toBe(1);
+    expect(r.counts.stops).toBeGreaterThanOrEqual(3);
+    expect(r.snapshot.lines.length).toBeGreaterThan(0);
+  });
+});
