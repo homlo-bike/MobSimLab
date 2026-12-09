@@ -29,7 +29,16 @@ function fakeApi(initial: ProjectComment[]) {
   let rows = [...initial];
   let n = 0;
   const api: CommentsApi = {
-    list: vi.fn(async () => rows),
+    list: vi.fn(async () => ({
+      comments: rows,
+      participants: {
+        people: [
+          { id: "u1", name: "Me" },
+          { id: "u2", name: "Carol" },
+        ],
+        agents: [{ id: "a1", name: "Claude", personName: "Carol" }],
+      },
+    })),
     add: vi.fn(async (b) => {
       const c = comment({
         ...b,
@@ -39,6 +48,19 @@ function fakeApi(initial: ProjectComment[]) {
       });
       rows = [...rows, c];
       return c;
+    }),
+    setStatus: vi.fn(async (id, status) => {
+      rows = rows.map((c) =>
+        c.id === id
+          ? {
+              ...c,
+              status,
+              resolvedAt: status === "open" ? null : "2026-11-16T12:00:00.000Z",
+              resolvedBy: status === "open" ? null : { id: "u1", displayName: "Me" },
+            }
+          : c,
+      );
+      return rows.find((c) => c.id === id)!;
     }),
     edit: vi.fn(async (id, body) => {
       rows = rows.map((c) => (c.id === id ? { ...c, body, editedAt: "2026-11-16T11:00:00.000Z" } : c));
@@ -64,12 +86,12 @@ function fakeApi(initial: ProjectComment[]) {
   return api;
 }
 
-function setup(api: CommentsApi, opts: { canComment?: boolean; isOwner?: boolean } = {}) {
+function setup(api: CommentsApi, opts: { canComment?: boolean; canModerate?: boolean } = {}) {
   return render(
     <CommentsProvider
       api={api}
       canComment={opts.canComment ?? true}
-      isOwner={opts.isOwner ?? false}
+      canModerate={opts.canModerate ?? false}
       userId="u1"
     >
       <CommentBadge type="station" id={7} />
@@ -135,12 +157,13 @@ describe("comments on objects", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Resolve" }));
     await screen.findByRole("button", { name: "Show 1 resolved thread" });
+    expect(api.setStatus).toHaveBeenCalledWith("new1", "resolved");
     expect(screen.queryByText("Needs a lift")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Show 1 resolved thread" }));
     expect(screen.getByText("Resolved by Me")).toBeTruthy();
   });
 
-  it("lets people edit only their own comments and delete others' only as Owner", async () => {
+  it("lets people edit only their own comments and delete others' only as Owner or Editor", async () => {
     const api = fakeApi([
       comment({ author: { id: "u1", displayName: "Me" } }),
       comment({ id: "c9", body: "Not mine" }),
@@ -150,12 +173,61 @@ describe("comments on objects", () => {
     expect(screen.getAllByRole("button", { name: "Edit" })).toHaveLength(1);
     expect(screen.getAllByRole("button", { name: "Delete" })).toHaveLength(1);
     cleanup();
-    setup(fakeApi([comment({ id: "c9", body: "Not mine" })]), { isOwner: true });
+    setup(fakeApi([comment({ id: "c9", body: "Not mine" })]), { canModerate: true });
     await screen.findByText("Not mine");
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull();
     vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(screen.queryByText("Not mine")).toBeNull());
+  });
+
+  it("dismisses and archives threads, and opens them again", async () => {
+    const api = fakeApi([comment({}), comment({ id: "c2", body: "Old idea", status: "archived" })]);
+    setup(api);
+    await screen.findByText("Too close to station 6?");
+    // An archived thread stays off the object, which says where to find it.
+    expect(screen.queryByText("Old idea")).toBeNull();
+    expect(screen.getByText(/1 archived thread/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    await screen.findByRole("button", { name: "Show 1 resolved thread" });
+    fireEvent.click(screen.getByRole("button", { name: "Show 1 resolved thread" }));
+    expect(screen.getByText("Dismissed by Me")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reopen" }));
+    await screen.findByRole("button", { name: "Dismiss" });
+    fireEvent.click(screen.getByRole("button", { name: "Archive" }));
+    await screen.findByText(/2 archived threads/);
+    expect(api.setStatus).toHaveBeenLastCalledWith("c1", "archived");
+  });
+
+  it("suggests people and agents after @ and sends who is mentioned", async () => {
+    const api = fakeApi([]);
+    setup(api);
+    await screen.findByText("No comments yet.");
+    const box = screen.getByPlaceholderText("Write a comment…");
+    fireEvent.change(box, { target: { value: "Please check @Cl" } });
+    fireEvent.click(screen.getByRole("option", { name: "@Claude · Carol" }));
+    expect((box as HTMLTextAreaElement).value).toBe("Please check @Claude ");
+    fireEvent.change(box, { target: { value: "Please check @Claude and @Carol" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+      expect(api.add).toHaveBeenCalledWith({
+        objectType: "station",
+        objectId: "7",
+        body: "Please check @Claude and @Carol",
+        mentions: { people: ["u2"], agents: ["a1"] },
+      }),
+    );
+  });
+
+  it("names the agent that wrote a comment and marks comments that mention the reader", async () => {
+    setup(
+      fakeApi([
+        comment({ agent: { name: "Claude" }, author: { id: "u2", displayName: "Carol" } }),
+        comment({ id: "c2", parentId: "c1", body: "@Me look", toReader: true }),
+      ]),
+    );
+    expect(await screen.findByText("Claude · agent of Carol")).toBeTruthy();
+    expect(screen.getByText("@Me look").closest("[data-to-me]")).toBeTruthy();
   });
 
   it("shows Viewers the threads without a way to write", async () => {
@@ -209,7 +281,7 @@ describe("comments panel for Commenters and Viewers", () => {
   it("shows the objects with open threads and lets people pick any object to comment on", async () => {
     const api = fakeApi([comment({ objectType: "depot", objectId: "d1", body: "Gate too narrow" })]);
     render(
-      <CommentsProvider api={api} canComment isOwner={false} userId="u1">
+      <CommentsProvider api={api} canComment canModerate={false} userId="u1">
         <CommentsPanel
           objects={[
             { type: "station", id: "1", label: "Harbour" },

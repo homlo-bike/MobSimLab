@@ -59,4 +59,21 @@ export const commentsNl = {
   "comments.kind.service-line": "Spoorlijn",
   "comments.kind.street-line": "Straatlijn",
   "comments.kind.depot": "Remise",
+  "comments.dismiss": "Negeren",
+  "comments.archive": "Archiveren",
+  "comments.dismissedBy": "Genegeerd door {name}",
+  "comments.archivedBy": "Gearchiveerd door {name}",
+  "comments.archivedHere.one":
+    "{count} gearchiveerde discussie, te vinden op het tabblad Opmerkingen van de console",
+  "comments.archivedHere.other":
+    "{count} gearchiveerde discussies, te vinden op het tabblad Opmerkingen van de console",
+  "comments.agentOf": "{agent} · agent van {person}",
+  "comments.mentionList": "Personen en agents om te noemen",
+  "comments.mentionCount.one": "{count} noemt jou",
+  "comments.mentionCount.other": "{count} noemen jou",
+  "comments.viewersTitle": "Opmerkingen van kijkers",
+  "comments.viewersHelp":
+    "Kijkers kunnen de opmerkingen altijd lezen. Zet dit aan om ze ook opmerkingen en antwoorden te laten schrijven en de status van een discussie te laten wijzigen.",
+  "comments.viewersLabel": "Kijkers mogen opmerkingen plaatsen",
+  "comments.viewersOwners": "Alleen de eigenaars van het project wijzigen dit.",
 } satisfies CommentsMessages;

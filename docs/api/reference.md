@@ -1096,7 +1096,7 @@ Answer `201` (application/json): OK.
 
 ### `GET /api/projects/{id}/comments`
 
-Every comment of the project, oldest first
+Every comment of the project, oldest first, and who can be @-mentioned
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -1124,6 +1124,7 @@ Body (JSON):
 | `objectId` | string | yes |  |
 | `body` | string | yes |  |
 | `parentId` | string | no |  |
+| `mentions` | object | no |  |
 
 Answer `201` (application/json): OK.
 
@@ -1143,6 +1144,7 @@ Body (JSON):
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
 | `body` | string | yes |  |
+| `mentions` | object | no |  |
 
 Answer `200` (application/json): OK.
 
@@ -1175,6 +1177,25 @@ Body (JSON):
 | Field | Type | Required | About |
 | --- | --- | --- | --- |
 | `resolved` | boolean | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `PUT /api/projects/{id}/comments/{commentId}/status`
+
+Set a thread's status: open, resolved, dismissed or archived
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `commentId` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `status` | "open" \\| "resolved" \\| "dismissed" \\| "archived" | yes |  |
 
 Answer `200` (application/json): OK.
 
@@ -2542,6 +2563,24 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | Parameter | In | Type | Required | About |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `PUT /api/projects/{id}/viewers-comment`
+
+Let the project's Viewers comment on its objects, or stop them (Owners)
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `allowed` | boolean | yes |  |
 
 Answer `200` (application/json): OK.
 

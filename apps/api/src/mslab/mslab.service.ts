@@ -34,7 +34,11 @@ import {
   valueState,
 } from "../projects/projects.service";
 import { projectChain } from "../audit/audit.service";
-import { COMMENT_OBJECT_TYPES, MAX_COMMENTS_PER_PROJECT } from "../comments/comments.service";
+import {
+  COMMENT_OBJECT_TYPES,
+  COMMENT_STATUSES,
+  MAX_COMMENTS_PER_PROJECT,
+} from "../comments/comments.service";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-history";
 import { ToolFailedError, ToolInputError, ToolRunner } from "../tool-runner/runner";
 import { ZipFileWriter } from "../tool-runner/zip.mts";
@@ -44,6 +48,7 @@ import {
   FORMAT_NAME,
   FORMAT_VERSION,
   FORMAT_VERSION_COMMENTS,
+  FORMAT_VERSION_FETCHED,
   FORMAT_VERSION_MAP,
   FORMAT_VERSION_POLYGONS,
   FORMAT_VERSION_RESULTS,
@@ -231,6 +236,8 @@ const commentsFile = z.object({
         editedAt: isoDate.nullable(),
         resolvedAt: isoDate.nullable(),
         resolvedBy: nameOrNull,
+        status: z.enum(COMMENT_STATUSES).optional(),
+        agent: nameOrNull.optional(),
       }),
     )
     .max(MAX_COMMENTS_PER_PROJECT),
@@ -539,6 +546,8 @@ export class MslabService {
       // Comments with their threads (format 1.5): the names of who wrote and resolved them as text, since the
       // people may not exist on the instance that opens the file.
       let commentCount = 0;
+      // A dismissed or archived thread, or a comment an agent wrote, needs format 1.7.
+      let commentExtras = false;
       if (includeComments) {
         const rows = await this.db
           .selectFrom("collab.comment as c")
@@ -555,6 +564,8 @@ export class MslabService {
             "c.resolved_at",
             "c.file_author",
             "c.file_resolved_by",
+            "c.status",
+            "c.agent_name",
             "a.display_name as author_name",
             "rb.display_name as resolved_by_name",
           ])
@@ -577,10 +588,13 @@ export class MslabService {
               resolvedBy: c.resolved_at
                 ? ((c.resolved_by_name ?? c.file_resolved_by)?.slice(0, 200) ?? null)
                 : null,
+              ...(c.status === "dismissed" || c.status === "archived" ? { status: c.status } : {}),
+              ...(c.agent_name ? { agent: c.agent_name.slice(0, 200) } : {}),
             })),
           };
           add(FILES.comments, comments);
           commentCount = rows.length;
+          commentExtras = comments.comments.some((c) => c.status !== undefined || c.agent !== undefined);
         }
       }
       // The history of changed values (format 1.5), newest first: the project's own changes, then the history it
@@ -660,17 +674,19 @@ export class MslabService {
         return true;
       });
       // The oldest version that holds what the file carries, so that older readers still open it.
-      const formatVersion = got.count
+      const formatVersion = commentExtras
         ? FORMAT_VERSION
-        : commentCount || historyCount || runFileCount
-          ? FORMAT_VERSION_COMMENTS
-          : includeMap
-            ? FORMAT_VERSION_MAP
-            : polygons.length
-              ? FORMAT_VERSION_POLYGONS
-              : resultCount
-                ? FORMAT_VERSION_RESULTS
-                : FORMAT_VERSION_WITHOUT_MAP;
+        : got.count
+          ? FORMAT_VERSION_FETCHED
+          : commentCount || historyCount || runFileCount
+            ? FORMAT_VERSION_COMMENTS
+            : includeMap
+              ? FORMAT_VERSION_MAP
+              : polygons.length
+                ? FORMAT_VERSION_POLYGONS
+                : resultCount
+                  ? FORMAT_VERSION_RESULTS
+                  : FORMAT_VERSION_WITHOUT_MAP;
       add(
         FILES.attribution,
         attribution(
@@ -1026,6 +1042,14 @@ export class MslabService {
                   from_file: true,
                   file_author: c.author,
                   file_resolved_by: c.parentId === null && c.resolvedAt ? c.resolvedBy : null,
+                  // Older files only knew resolved threads; a status other than open needs its time.
+                  status:
+                    c.parentId === null && c.resolvedAt
+                      ? c.status && c.status !== "open"
+                        ? c.status
+                        : "resolved"
+                      : "open",
+                  agent_name: c.agent?.trim() ? c.agent.trim().slice(0, 200) : null,
                 })
                 .returning("id")
                 .executeTakeFirstOrThrow();

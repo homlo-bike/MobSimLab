@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "削除できるのは自分のコメントだけです。",
   "api.comments.only_edit_own_comments": "編集できるのは自分のコメントだけです。",
   "api.comments.only_whole_thread_resolved": "解決にできるのはスレッド全体だけです。",
+  "api.comments.only_whole_thread_status": "状態を持つのはスレッド全体だけです",
   "api.comments.project_too_many_comments": "このプロジェクトのコメントが多すぎます。",
   "api.comments.reply_first_comment_thread": "スレッドの最初のコメントに返信してください。",
   "api.economy.world_bank_unavailable": "World Bank のデータは現在利用できません。",

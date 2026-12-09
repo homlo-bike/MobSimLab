@@ -61,6 +61,7 @@ async function connect(
   };
   const comments = {
     list: vi.fn(async () => [{ id: COMMENT, body: "Move this stop" }]),
+    participants: vi.fn(async () => ({ people: [], agents: [] })),
     add: vi.fn(async (_a: unknown, _p: string, input: Record<string, unknown>) => ({
       id: COMMENT,
       ...input,

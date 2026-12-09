@@ -297,6 +297,8 @@ export interface DB {
     area_polygons: ColumnType<unknown, string | undefined, string>;
     /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
     agent_chat_shared: Generated<boolean>;
+    /** Owners let the project's Viewers comment (db/migrations/0038_comment_status_mentions.sql). */
+    viewers_comment: Generated<boolean>;
   };
   "project.data_cache": {
     project_id: string;
@@ -424,6 +426,14 @@ export interface DB {
     from_file: Generated<boolean>;
     file_author: string | null;
     file_resolved_by: string | null;
+    /** The thread's status, on its first comment (db/migrations/0038_comment_status_mentions.sql). */
+    status: Generated<"open" | "resolved" | "dismissed" | "archived">;
+    /** The agent session that wrote it for `author_id`, and its client's name; null for people. */
+    connection_id: Generated<string | null>;
+    agent_name: Generated<string | null>;
+    /** The people and agent sessions it @-mentions. */
+    mention_users: Generated<string[]>;
+    mention_agents: Generated<string[]>;
   };
   /** Comments a person has read, for the notices of new comments (db/migrations/0026_comment_read.sql). */
   "collab.comment_read": {

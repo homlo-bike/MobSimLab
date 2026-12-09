@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "መሰረዝ የሚችሉት የራስዎን አስተያየቶች ብቻ ነው",
   "api.comments.only_edit_own_comments": "ማርትዕ የሚችሉት የራስዎን አስተያየቶች ብቻ ነው",
   "api.comments.only_whole_thread_resolved": "መፍታት የሚቻለው ሙሉ ውይይትን ብቻ ነው",
+  "api.comments.only_whole_thread_status": "ሁኔታ ያለው ሙሉ የውይይት ክር ብቻ ነው",
   "api.comments.project_too_many_comments": "ይህ ፕሮጀክት በጣም ብዙ አስተያየቶች አሉት",
   "api.comments.reply_first_comment_thread": "ለውይይቱ የመጀመሪያ አስተያየት ምላሽ ይስጡ",
   "api.economy.world_bank_unavailable": "የWorld Bank ውሂብ አሁን አይገኝም",

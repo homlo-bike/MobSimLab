@@ -59,4 +59,20 @@ export const commentsZu = {
   "comments.kind.service-line": "Umugqa kaloliwe",
   "comments.kind.street-line": "Umugqa womgwaqo",
   "comments.kind.depot": "Indawo yokugcina izimoto",
+  "comments.dismiss": "Shaya indiva",
+  "comments.archive": "Gcina kumlando",
+  "comments.dismissedBy": "Kushaywe indiva ngu-{name}",
+  "comments.archivedBy": "Kugcinwe kumlando ngu-{name}",
+  "comments.archivedHere.one": "Ingxoxo egcinwe kumlando engu-{count}, kuthebhu ye-Amazwana yekhonsoli",
+  "comments.archivedHere.other":
+    "Izingxoxo ezigcinwe kumlando ezingu-{count}, kuthebhu ye-Amazwana yekhonsoli",
+  "comments.agentOf": "{agent} · umenzeli ka-{person}",
+  "comments.mentionList": "Abantu nabenzeli ongabasho",
+  "comments.mentionCount.one": "Amazwana akushoyo: {count}",
+  "comments.mentionCount.other": "Amazwana akushoyo: {count}",
+  "comments.viewersTitle": "Amazwana ezibukeli",
+  "comments.viewersHelp":
+    "Izibukeli zingahlala zifunda amazwana. Vula lokhu ukuze nazo zikwazi ukubhala amazwana nezimpendulo, futhi zishintshe isimo sengxoxo.",
+  "comments.viewersLabel": "Izibukeli zingaphawula",
+  "comments.viewersOwners": "Abanikazi bephrojekthi kuphela abashintsha lokhu.",
 } satisfies CommentsMessages;

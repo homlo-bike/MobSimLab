@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "你只能删除自己的评论",
   "api.comments.only_edit_own_comments": "你只能编辑自己的评论",
   "api.comments.only_whole_thread_resolved": "只能将整个讨论串标为已解决",
+  "api.comments.only_whole_thread_status": "只有整个讨论串才有状态",
   "api.comments.project_too_many_comments": "此项目的评论过多",
   "api.comments.reply_first_comment_thread": "请回复该讨论串的第一条评论",
   "api.economy.world_bank_unavailable": "World Bank 数据目前不可用",

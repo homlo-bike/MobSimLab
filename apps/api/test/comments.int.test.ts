@@ -161,7 +161,7 @@ describe("comments", () => {
     expect(reopened.body.comment.resolvedAt).toBeNull();
   });
 
-  it("lets authors delete their own comments and the Owner delete any, with the replies", async () => {
+  it("lets authors delete their own comments and Owners and Editors delete any, with the replies", async () => {
     const other = await as("bob").post(url(), {
       objectType: "track",
       objectId: "3",
@@ -169,6 +169,9 @@ describe("comments", () => {
     });
     expect((await as("carol").del(url(`/${other.body.comment.id}`))).status).toBe(403);
     expect((await as("bob").del(url(`/${other.body.comment.id}`))).status).toBe(200);
+    // An Editor deletes someone else's comment.
+    const carols = await as("carol").post(url(), { objectType: "track", objectId: "3", body: "Too steep" });
+    expect((await as("bob").del(url(`/${carols.body.comment.id}`))).status).toBe(200);
     expect((await as("alice").del(url(`/${thread}`))).status).toBe(200);
     expect((await as("alice").get(url())).body.comments).toEqual([]);
   });
@@ -186,6 +189,8 @@ describe("comments", () => {
         "comment.edited",
         "comment.resolved",
         "comment.reopened",
+        "comment.added",
+        "comment.deleted",
         "comment.added",
         "comment.deleted",
         "comment.deleted",
@@ -208,7 +213,7 @@ describe("comments", () => {
     // Not one's own comments, and nothing for people who are not members.
     const bobs = (await as("bob").get("/api/comments/new")).body.comments;
     expect(bobs.some((c: { id: string }) => c.id === first.id)).toBe(false);
-    expect((await as("erin").get("/api/comments/new")).body).toEqual({ total: 0, comments: [] });
+    expect((await as("erin").get("/api/comments/new")).body).toEqual({ total: 0, mentions: 0, comments: [] });
 
     expect((await as("alice").post("/api/comments/read", { ids: [first.id] })).status).toBe(201);
     const after = (await as("alice").get("/api/comments/new")).body.comments;
@@ -229,7 +234,11 @@ describe("comments", () => {
     expect(again.find((c: { id: string }) => c.id === reply.id)).toMatchObject({ parentId: first.id });
 
     expect((await as("alice").post("/api/comments/read", { all: true })).status).toBe(201);
-    expect((await as("alice").get("/api/comments/new")).body).toEqual({ total: 0, comments: [] });
+    expect((await as("alice").get("/api/comments/new")).body).toEqual({
+      total: 0,
+      mentions: 0,
+      comments: [],
+    });
     expect((await as("alice").post("/api/comments/read", { ids: ["nope"] })).status).toBe(400);
   });
 
@@ -238,5 +247,107 @@ describe("comments", () => {
     expect((await as("carol").post(url(), { objectType: "signal", objectId: "2", body: "hi" })).status).toBe(
       403,
     );
+  });
+
+  it("gives threads a status: resolved, dismissed, archived or open again", async () => {
+    const t = (await as("bob").post(url(), { objectType: "switch", objectId: "4", body: "Swap for a 1:9" }))
+      .body.comment;
+    expect(t.status).toBe("open");
+    const dismissed = await as("bob").put(url(`/${t.id}/status`), { status: "dismissed" });
+    expect(dismissed.status).toBe(200);
+    expect(dismissed.body.comment).toMatchObject({
+      status: "dismissed",
+      resolvedBy: { id: browsers.bob?.id },
+    });
+    const archived = await as("alice").put(url(`/${t.id}/status`), { status: "archived" });
+    expect(archived.body.comment.status).toBe("archived");
+    expect((await as("bob").put(url(`/${t.id}/status`), { status: "gone" })).status).toBe(400);
+    // The older route still resolves and reopens.
+    const resolved = await as("bob").put(url(`/${t.id}/resolved`), { resolved: true });
+    expect(resolved.body.comment.status).toBe("resolved");
+    const reopened = await as("bob").put(url(`/${t.id}/status`), { status: "open" });
+    expect(reopened.body.comment).toMatchObject({ status: "open", resolvedAt: null, resolvedBy: null });
+    // A reply has no status of its own.
+    const reply = (
+      await as("alice").post(url(), { objectType: "switch", objectId: "4", body: "ok", parentId: t.id })
+    ).body.comment;
+    expect((await as("bob").put(url(`/${reply.id}/status`), { status: "archived" })).status).toBe(400);
+  });
+
+  it("@-mentions members, flags them for the person mentioned and refuses outsiders", async () => {
+    const list = await as("bob").get(url());
+    const names = list.body.participants.people.map((p: { id: string }) => p.id);
+    expect(names).toEqual(expect.arrayContaining([browsers.alice?.id, browsers.bob?.id, browsers.dave?.id]));
+    expect(names).not.toContain(browsers.erin?.id);
+    const res = await as("bob").post(url(), {
+      objectType: "station",
+      objectId: "9",
+      body: "@alice can you check this?",
+      mentions: { people: [browsers.alice?.id], agents: [] },
+    });
+    expect(res.status).toBe(201);
+    expect(res.body.comment).toMatchObject({
+      mentions: { people: [browsers.alice?.id], agents: [] },
+      toReader: false,
+      agent: null,
+    });
+    const seen = (await as("alice").get(url())).body.comments.find(
+      (c: { id: string }) => c.id === res.body.comment.id,
+    );
+    expect(seen.toReader).toBe(true);
+    const notices = (await as("alice").get("/api/comments/new")).body;
+    expect(notices.mentions).toBe(1);
+    expect(notices.comments.find((c: { id: string }) => c.id === res.body.comment.id).toReader).toBe(true);
+    expect(
+      (
+        await as("bob").post(url(), {
+          objectType: "station",
+          objectId: "9",
+          body: "@erin",
+          mentions: { people: [browsers.erin?.id], agents: [] },
+        })
+      ).status,
+    ).toBe(400);
+    // Editing can change who is mentioned.
+    const edited = await as("bob").patch(url(`/${res.body.comment.id}`), {
+      body: "@dave can you check this?",
+      mentions: { people: [browsers.dave?.id], agents: [] },
+    });
+    expect(edited.body.comment.mentions.people).toEqual([browsers.dave?.id]);
+  });
+
+  it("lets Viewers comment while the Owner allows it", async () => {
+    const write = () => as("dave").post(url(), { objectType: "depot", objectId: "d1", body: "Looks good" });
+    expect((await as("dave").get(`/api/projects/${project}`)).body.project).toMatchObject({
+      viewersComment: false,
+      canComment: false,
+    });
+    expect((await write()).status).toBe(403);
+    // Only the Owner changes it.
+    expect((await as("bob").put(`/api/projects/${project}/viewers-comment`, { allowed: true })).status).toBe(
+      403,
+    );
+    const on = await as("alice").put(`/api/projects/${project}/viewers-comment`, { allowed: true });
+    expect(on.status).toBe(200);
+    expect(on.body.project.viewersComment).toBe(true);
+    expect((await as("dave").get(`/api/projects/${project}`)).body.project.canComment).toBe(true);
+    const c = await write();
+    expect(c.status).toBe(201);
+    // A Viewer may delete only their own.
+    const bobs = await as("bob").post(url(), { objectType: "depot", objectId: "d1", body: "Mine" });
+    expect((await as("dave").del(url(`/${bobs.body.comment.id}`))).status).toBe(403);
+    expect((await as("dave").del(url(`/${c.body.comment.id}`))).status).toBe(200);
+    await as("alice").put(`/api/projects/${project}/viewers-comment`, { allowed: false });
+    expect((await write()).status).toBe(403);
+    const su = await db.superuser();
+    try {
+      const rows = await su.query(
+        "SELECT action FROM audit.record WHERE chain = $1 AND action = 'project.viewers_comment_changed'",
+        [`project:${project}`],
+      );
+      expect(rows.rows).toHaveLength(2);
+    } finally {
+      await su.end();
+    }
   });
 });

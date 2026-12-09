@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "आप केवल अपनी टिप्पणियाँ हटा सकते हैं",
   "api.comments.only_edit_own_comments": "आप केवल अपनी टिप्पणियाँ संपादित कर सकते हैं",
   "api.comments.only_whole_thread_resolved": "केवल पूरा थ्रेड हल किया जा सकता है",
+  "api.comments.only_whole_thread_status": "स्थिति केवल पूरे थ्रेड की होती है",
   "api.comments.project_too_many_comments": "इस प्रोजेक्ट में बहुत अधिक टिप्पणियाँ हैं",
   "api.comments.reply_first_comment_thread": "थ्रेड की पहली टिप्पणी का उत्तर दें",
   "api.economy.world_bank_unavailable": "World Bank का डेटा अभी उपलब्ध नहीं है",

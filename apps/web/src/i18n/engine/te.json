@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "మీరు మీ సొంత వ్యాఖ్యలను మాత్రమే తొలగించగలరు",
   "api.comments.only_edit_own_comments": "మీరు మీ సొంత వ్యాఖ్యలను మాత్రమే సవరించగలరు",
   "api.comments.only_whole_thread_resolved": "మొత్తం థ్రెడ్‌ను మాత్రమే పరిష్కరించినట్లు గుర్తించవచ్చు",
+  "api.comments.only_whole_thread_status": "స్థితి మొత్తం చర్చా థ్రెడ్‌కు మాత్రమే ఉంటుంది",
   "api.comments.project_too_many_comments": "ఈ ప్రాజెక్టులో చాలా ఎక్కువ వ్యాఖ్యలు ఉన్నాయి",
   "api.comments.reply_first_comment_thread": "థ్రెడ్‌లోని మొదటి వ్యాఖ్యకు ప్రత్యుత్తరం ఇవ్వండి",
   "api.economy.world_bank_unavailable": "World Bank డేటా ప్రస్తుతం అందుబాటులో లేదు",

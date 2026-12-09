@@ -14,6 +14,7 @@
   "api.comments.only_delete_own_comments": "тек өз пікірлеріңізді жоя аласыз",
   "api.comments.only_edit_own_comments": "тек өз пікірлеріңізді өңдей аласыз",
   "api.comments.only_whole_thread_resolved": "тек бүкіл тармақты шешілген деп белгілеуге болады",
+  "api.comments.only_whole_thread_status": "күйі тек бүкіл талқылау тізбегінде болады",
   "api.comments.project_too_many_comments": "бұл жобада пікірлер тым көп",
   "api.comments.reply_first_comment_thread": "тармақтың бірінші пікіріне жауап беріңіз",
   "api.economy.world_bank_unavailable": "World Bank деректері қазір қолжетімсіз",

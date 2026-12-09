@@ -35,7 +35,10 @@
  */
 
 /** Current format version (semantic): a new minor version only adds, a new major version needs a migration. */
-export const FORMAT_VERSION = "1.6.0";
+export const FORMAT_VERSION = "1.7.0";
+
+/** The version of a file with fetched data and no comment status or agent name of format 1.7 (MobSimLab 1.6 reads it). */
+export const FORMAT_VERSION_FETCHED = "1.6.0";
 
 /** The version of a file with comments, a history of changed values or run files, without fetched data. */
 export const FORMAT_VERSION_COMMENTS = "1.5.0";
@@ -243,6 +246,13 @@ export interface CommentsFile {
     editedAt: string | null;
     resolvedAt: string | null;
     resolvedBy: string | null;
+    /**
+     * The thread's status (format 1.7): written when it is dismissed or archived. Absent: a thread with
+     * `resolvedAt` is resolved, any other open.
+     */
+    status?: "open" | "resolved" | "dismissed" | "archived";
+    /** The agent session that wrote it for `author`, by its client's name (format 1.7); absent when a person did. */
+    agent?: string | null;
   }[];
 }
 
@@ -617,6 +627,9 @@ export const COMMENTS_SCHEMA = {
           editedAt: dateOrNull,
           resolvedAt: dateOrNull,
           resolvedBy: nameOrNull,
+          // Format 1.7: written only when a thread is dismissed or archived, or an agent wrote the comment.
+          status: { type: "string", enum: ["open", "resolved", "dismissed", "archived"] },
+          agent: nameOrNull,
         },
       },
     },

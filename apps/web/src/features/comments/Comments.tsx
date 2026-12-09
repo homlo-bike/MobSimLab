@@ -1,51 +1,88 @@
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useI18n } from "../../i18n/i18n";
-import type { CommentObjectType, CommentsApi, ProjectComment } from "./api";
+import { mentionables, mentionsIn } from "../agent-chat/AgentChatPanel";
+import {
+  type CommentMentions,
+  type CommentObjectType,
+  type CommentParticipants,
+  type CommentsApi,
+  type CommentStatus,
+  type ProjectComment,
+  statusOf,
+} from "./api";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
 
 /** The project's comments and what the person may do with them, shared by every panel of the workspace. */
 interface CommentsState {
   comments: ProjectComment[];
+  /** Who can be @-mentioned: the project's members and their agent sessions in it. */
+  participants: CommentParticipants;
   error: string | null;
-  /** Owners, Editors and Commenters write; Viewers read. */
+  /** Owners, Editors and Commenters write, and Viewers while the project lets them; others read. */
   canComment: boolean;
-  /** Owners delete anyone's comments. */
-  isOwner: boolean;
+  /** Owners and Editors delete anyone's comments. */
+  canModerate: boolean;
   userId: string | null;
   run: (job: (api: CommentsApi) => Promise<unknown>) => Promise<boolean>;
 }
 
 const Ctx = createContext<CommentsState | null>(null);
 
+const NO_PARTICIPANTS: CommentParticipants = { people: [], agents: [] };
+
+/** Purpose: the project's comments and who can be @-mentioned, for components below the provider; null outside. */
+export function useProjectComments(): Pick<
+  CommentsState,
+  "comments" | "participants" | "canComment" | "canModerate" | "userId" | "run"
+> | null {
+  return useContext(Ctx);
+}
+
 /** Purpose: the key of an object in the comment counts. */
 export const objectKey = (type: CommentObjectType, id: string | number) => `${type}:${id}`;
 
 /**
  * Purpose: load a project's comments and share them with the panels below (the editors render their panels
- * through portals, which keep this context). Loads again when the window gets focus, so comments others wrote
- * show up without a reload. Without an `api` nothing is shown.
+ * through portals, which keep this context). Loads again at each `ping` (the live connection says the project's
+ * comments changed) and when the window gets focus, so comments others wrote show up at once. Without an `api`
+ * nothing is shown.
  */
 export function CommentsProvider({
   api,
   canComment,
-  isOwner,
+  canModerate,
   userId,
+  ping = 0,
   children,
 }: {
   api: CommentsApi | null;
   canComment: boolean;
-  isOwner: boolean;
+  canModerate: boolean;
   userId: string | null;
+  /** Grows each time the live connection says the project's comments changed. */
+  ping?: number;
   children: ReactNode;
 }) {
   const [comments, setComments] = useState<ProjectComment[]>([]);
+  const [participants, setParticipants] = useState<CommentParticipants>(NO_PARTICIPANTS);
   const [error, setError] = useState<string | null>(null);
 
   const reload = useCallback(async () => {
     if (!api) return;
     try {
-      setComments(await api.list());
+      const r = await api.list();
+      setComments(r.comments);
+      setParticipants(r.participants ?? NO_PARTICIPANTS);
       setError(null);
     } catch (e) {
       setError(engineErrorText(e));
@@ -58,6 +95,9 @@ export function CommentsProvider({
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
   }, [reload]);
+  useEffect(() => {
+    if (ping) void reload();
+  }, [ping, reload]);
 
   const run = useCallback(
     async (job: (a: CommentsApi) => Promise<unknown>) => {
@@ -75,19 +115,19 @@ export function CommentsProvider({
   );
 
   const value = useMemo<CommentsState | null>(
-    () => (api ? { comments, error, canComment, isOwner, userId, run } : null),
-    [api, comments, error, canComment, isOwner, userId, run],
+    () => (api ? { comments, participants, error, canComment, canModerate, userId, run } : null),
+    [api, comments, participants, error, canComment, canModerate, userId, run],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/** Purpose: the number of open (not resolved) threads per object, by `objectKey`. */
+/** Purpose: the number of open threads (not resolved, dismissed or archived) per object, by `objectKey`. */
 export function useOpenThreads(): ReadonlyMap<string, number> {
   const ctx = useContext(Ctx);
   return useMemo(() => {
     const m = new Map<string, number>();
     for (const c of ctx?.comments ?? [])
-      if (!c.parentId && !c.resolvedAt) {
+      if (!c.parentId && statusOf(c) === "open") {
         const k = objectKey(c.objectType, c.objectId);
         m.set(k, (m.get(k) ?? 0) + 1);
       }
@@ -113,7 +153,8 @@ export function CommentBadge({ type, id }: { type: CommentObjectType; id: string
 
 /**
  * Purpose: the comment threads of one object, with a box to start a thread for those who may comment.
- * Open threads come first; resolved ones stay folded until asked for. Nothing renders outside a provider.
+ * Open threads come first; resolved and dismissed ones stay folded until asked for; archived ones show only in the
+ * console's Comments tab. Nothing renders outside a provider.
  */
 export function ObjectComments({ type, id }: { type: CommentObjectType; id: string | number }) {
   const { t, tn } = useI18n();
@@ -126,8 +167,9 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
     [all, type, objectId],
   );
   if (!ctx) return null;
-  const open = threads.filter((c) => !c.resolvedAt);
-  const resolved = threads.filter((c) => c.resolvedAt);
+  const open = threads.filter((c) => statusOf(c) === "open");
+  const resolved = threads.filter((c) => statusOf(c) === "resolved" || statusOf(c) === "dismissed");
+  const archived = threads.filter((c) => statusOf(c) === "archived").length;
 
   return (
     <section aria-label={t("comments.title")} className="flex flex-col gap-2 border-t border-slate-200 pt-3">
@@ -140,7 +182,7 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
         source={t("tab.label")}
         text={ctx.error ? t("comments.failed", { error: ctx.error }) : null}
       />
-      {threads.length === 0 && <p className="text-xs text-slate-600">{t("comments.none")}</p>}
+      {threads.length === archived && <p className="text-xs text-slate-600">{t("comments.none")}</p>}
       {open.map((c) => (
         <Thread key={c.id} root={c} />
       ))}
@@ -155,11 +197,14 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
         </button>
       )}
       {showResolved && resolved.map((c) => <Thread key={c.id} root={c} />)}
+      {archived > 0 && <p className="text-xs text-slate-500">{tn("comments.archivedHere", archived)}</p>}
       {ctx.canComment ? (
         <Composer
           label={t("comments.new")}
           submit={t("comments.post")}
-          onSubmit={(body) => ctx.run((a) => a.add({ objectType: type, objectId, body }))}
+          onSubmit={(body, mentions) =>
+            ctx.run((a) => a.add({ objectType: type, objectId, body, ...withMentions(mentions) }))
+          }
         />
       ) : (
         <p className="text-xs text-slate-500">{t("comments.readOnly")}</p>
@@ -168,14 +213,33 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
   );
 }
 
-function Thread({ root }: { root: ProjectComment }) {
+/** Purpose: the mentions to send, or nothing when there are none (older servers refuse the field). */
+function withMentions(m: CommentMentions): { mentions?: CommentMentions } {
+  return m.people.length || m.agents.length ? { mentions: m } : {};
+}
+
+/** The message that says who set a thread's status, by status. */
+const STATUS_BY = {
+  resolved: "comments.resolvedBy",
+  dismissed: "comments.dismissedBy",
+  archived: "comments.archivedBy",
+} as const;
+
+/**
+ * Purpose: one thread: its first comment and the replies, who closed it, and what the person may do with it:
+ * reply, and set its status (resolve, dismiss, archive, reopen). Also used by the console's Comments tab.
+ */
+export function Thread({ root }: { root: ProjectComment }) {
   const { t } = useI18n();
   const ctx = useContext(Ctx)!;
   const [replying, setReplying] = useState(false);
   const replies = ctx.comments.filter((c) => c.parentId === root.id);
+  const status = statusOf(root);
+  const set = (s: CommentStatus) => void ctx.run((a) => a.setStatus(root.id, s));
   return (
     <article
-      className={`rounded-lg border p-2 ${root.resolvedAt ? "border-slate-200 bg-slate-50" : "border-amber-200 bg-amber-50/40"}`}
+      data-status={status}
+      className={`rounded-lg border p-2 ${status === "open" ? "border-amber-200 bg-amber-50/40" : "border-slate-200 bg-slate-50"}`}
     >
       <Comment c={root} />
       {replies.map((r) => (
@@ -183,27 +247,39 @@ function Thread({ root }: { root: ProjectComment }) {
           <Comment c={r} />
         </div>
       ))}
-      {root.resolvedAt && (
+      {status !== "open" && (
         <p className="mt-1 text-xs text-slate-500">
-          {t("comments.resolvedBy", {
+          {t(STATUS_BY[status], {
             name: root.resolvedBy?.displayName ?? root.fileResolvedBy ?? t("comments.someone"),
           })}
         </p>
       )}
       {ctx.canComment && (
         <div className="mt-1 flex flex-wrap gap-3 text-xs">
-          {!root.resolvedAt && (
+          {status === "open" && (
             <button type="button" className="text-slate-700 underline" onClick={() => setReplying((r) => !r)}>
               {t("comments.reply")}
             </button>
           )}
-          <button
-            type="button"
-            className="text-slate-700 underline"
-            onClick={() => void ctx.run((a) => a.resolve(root.id, !root.resolvedAt))}
-          >
-            {root.resolvedAt ? t("comments.reopen") : t("comments.resolve")}
-          </button>
+          {status === "open" ? (
+            <>
+              <button type="button" className="text-slate-700 underline" onClick={() => set("resolved")}>
+                {t("comments.resolve")}
+              </button>
+              <button type="button" className="text-slate-700 underline" onClick={() => set("dismissed")}>
+                {t("comments.dismiss")}
+              </button>
+            </>
+          ) : (
+            <button type="button" className="text-slate-700 underline" onClick={() => set("open")}>
+              {t("comments.reopen")}
+            </button>
+          )}
+          {status !== "archived" && (
+            <button type="button" className="text-slate-700 underline" onClick={() => set("archived")}>
+              {t("comments.archive")}
+            </button>
+          )}
         </div>
       )}
       {replying && (
@@ -212,8 +288,10 @@ function Thread({ root }: { root: ProjectComment }) {
           submit={t("comments.reply")}
           autoFocus
           onCancel={() => setReplying(false)}
-          onSubmit={async (body) => {
-            const ok = await ctx.run((a) => a.add({ ...target(root), body, parentId: root.id }));
+          onSubmit={async (body, mentions) => {
+            const ok = await ctx.run((a) =>
+              a.add({ ...target(root), body, parentId: root.id, ...withMentions(mentions) }),
+            );
             if (ok) setReplying(false);
             return ok;
           }}
@@ -222,24 +300,29 @@ function Thread({ root }: { root: ProjectComment }) {
     </article>
   );
 }
-
 const target = (c: ProjectComment) => ({ objectType: c.objectType, objectId: c.objectId });
 
 function Comment({ c }: { c: ProjectComment }) {
   const { t, language } = useI18n();
   const ctx = useContext(Ctx)!;
   const [editing, setEditing] = useState(false);
-  const mine = c.author !== null && c.author.id === ctx.userId;
-  const canDelete = ctx.canComment && (mine || ctx.isOwner);
+  // A comment one of the person's agents wrote is the agent's to edit; the person may still delete it.
+  const authored = c.author !== null && c.author.id === ctx.userId;
+  const mine = authored && !c.agent;
+  const canDelete = ctx.canComment && (authored || ctx.canModerate);
+  const name = c.author?.displayName ?? c.fileAuthor ?? t("comments.someone");
   const when = new Date(c.createdAt).toLocaleString(language, {
     dateStyle: "medium",
     timeStyle: "short",
   });
   return (
-    <div>
+    <div
+      data-to-me={c.toReader ? "true" : undefined}
+      className={c.toReader ? "-ml-1 border-l-4 border-l-amber-400 pl-1" : undefined}
+    >
       <p className="text-xs text-slate-600">
-        <span className="font-medium text-slate-800">
-          {c.author?.displayName ?? c.fileAuthor ?? t("comments.someone")}
+        <span className={`font-medium ${c.agent ? "text-violet-800" : "text-slate-800"}`}>
+          {c.agent ? t("comments.agentOf", { agent: c.agent.name, person: name }) : name}
         </span>
         {" · "}
         <time dateTime={c.createdAt}>{when}</time>
@@ -253,8 +336,8 @@ function Comment({ c }: { c: ProjectComment }) {
           initial={c.body}
           autoFocus
           onCancel={() => setEditing(false)}
-          onSubmit={async (body) => {
-            const ok = await ctx.run((a) => a.edit(c.id, body));
+          onSubmit={async (body, mentions) => {
+            const ok = await ctx.run((a) => a.edit(c.id, body, mentions));
             if (ok) setEditing(false);
             return ok;
           }}
@@ -304,13 +387,23 @@ function Composer({
   submit: string;
   initial?: string;
   autoFocus?: boolean;
-  onSubmit: (body: string) => Promise<boolean>;
+  /** Told the text and who it @-mentions ("@Name" of a member or agent session in it). */
+  onSubmit: (body: string, mentions: CommentMentions) => Promise<boolean>;
   onCancel?: () => void;
 }) {
   const { t } = useI18n();
+  const ctx = useContext(Ctx);
   const [text, setText] = useState(initial);
   const [busy, setBusy] = useState(false);
+  const box = useRef<HTMLTextAreaElement>(null);
+  const people = useMemo(() => mentionables(ctx?.participants ?? NO_PARTICIPANTS), [ctx?.participants]);
   const body = text.trim();
+  // The name being typed after "@", for suggestions.
+  const typing = /(?:^|\s)@([^@\n]{0,40})$/.exec(text)?.[1] ?? null;
+  const suggestions =
+    typing === null
+      ? []
+      : people.filter((m) => m.name.toLocaleLowerCase().startsWith(typing.toLocaleLowerCase())).slice(0, 8);
   return (
     <form
       className="mt-1 flex flex-col gap-1"
@@ -318,7 +411,7 @@ function Composer({
         e.preventDefault();
         if (!body || busy) return;
         setBusy(true);
-        const ok = await onSubmit(body);
+        const ok = await onSubmit(body, mentionsIn(body, people));
         setBusy(false);
         if (ok && !initial) setText("");
       }}
@@ -326,6 +419,7 @@ function Composer({
       <label className="flex flex-col gap-1">
         <span className="sr-only">{label}</span>
         <textarea
+          ref={box}
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder={label}
@@ -335,6 +429,31 @@ function Composer({
           className="rounded border border-slate-300 px-2 py-1 text-sm"
         />
       </label>
+      {suggestions.length > 0 && (
+        <ul
+          role="listbox"
+          aria-label={t("comments.mentionList")}
+          className="m-0 flex list-none flex-wrap gap-1 p-0"
+        >
+          {suggestions.map((m) => (
+            <li key={`${m.kind}-${m.id}`}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={false}
+                className="rounded bg-slate-100 px-2 py-0.5 text-xs hover:bg-amber-100"
+                onClick={() => {
+                  setText((v) => `${v.slice(0, v.length - (typing?.length ?? 0))}${m.name} `);
+                  box.current?.focus();
+                }}
+              >
+                @{m.name}
+                {m.of ? ` · ${m.of}` : ""}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="flex gap-2">
         <button
           type="submit"
