@@ -440,6 +440,11 @@ export const editorsRu = {
   "rail.say.clickTrackSwitch": "Нажмите на путь, чтобы поставить стрелку.",
   "rail.say.straightOnly": "Стрелки из каталога ставятся на прямой путь. Нажмите на прямой участок.",
   "rail.say.doubleOnly": "Съезд соединяет два параллельных пути. Выберите двухпутный участок.",
+  "rail.swap.offer":
+    "{track} теперь {mode}. Стрелки и съезды на этом пути, отличные от стандартной стрелки для {mode} ({element}): {count}.",
+  "rail.swap.replace": "Заменить стандартной",
+  "rail.swap.keep": "Оставить как есть",
+  "rail.swap.done": "{track}: стрелки и съезды заменены на {element}.",
   "rail.say.crossoverNoRoom":
     "Этому съезду нужно {need} м прямого двухпутного участка; прямая здесь {have} м. Щёлкните по более длинному прямому участку.",
   "rail.under.track": "{station} · путь {a}",
