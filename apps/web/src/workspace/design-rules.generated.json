@@ -2168,5 +2168,314 @@
   "colour": "mode.colour",
   "level_crossing_permitted": "level_crossing.permitted",
   "signalling_system": "signalling.system"
- }
+ },
+ "checks": [
+  {
+   "id": "curve_radius",
+   "label": "Curve radius",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.alignment.radius_below_minimum",
+    "rail.alignment.radius_below_minimum_squeezed",
+    "rail.alignment.radius_below_recommended",
+    "rail.alignment.radius_below_recommended_many"
+   ],
+   "fields": [
+    "min_radius_m",
+    "recommended_radius_m"
+   ],
+   "cite": "EN 13803; EU TSI INF",
+   "sources": [
+    "en-13803",
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "gradient",
+   "label": "Maximum gradient",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.terrain.track_climbs",
+    "rail.terrain.track_falls",
+    "rail.terrain.design_steep"
+   ],
+   "fields": [
+    "max_gradient_permille"
+   ],
+   "cite": "EU TSI INF",
+   "sources": [
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "platform_length",
+   "label": "Platform length for the longest train",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.station.platform_short"
+   ],
+   "fields": [
+    "platform_length_m",
+    "stopping_tolerance_m"
+   ],
+   "cite": "EU TSI INF",
+   "sources": [
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "track_clearance",
+   "label": "Distance between tracks",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.track.clearance"
+   ],
+   "fields": [
+    "track_centre_m"
+   ],
+   "cite": "EU TSI INF",
+   "sources": [
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "switch_placement",
+   "label": "Switches on straight, level track",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.switch.on_curve",
+    "rail.switch.on_gentle_curve",
+    "rail.switch.on_ramp",
+    "rail.switch.in_spread"
+   ],
+   "fields": [],
+   "cite": "EN 13803",
+   "sources": [
+    "en-13803"
+   ]
+  },
+  {
+   "id": "signal_spacing",
+   "label": "Signal spacing and braking distance",
+   "modes": [
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.signal.next_too_close",
+    "rail.signal.previous_too_close",
+    "rail.signal.train_reaches_back"
+   ],
+   "fields": [],
+   "cite": "EU TSI CCS",
+   "sources": [
+    "tsi-ccs"
+   ]
+  },
+  {
+   "id": "level_crossings",
+   "label": "Level crossings",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.street.line_speed",
+    "rail.street.flat_angle",
+    "rail.street.motorway",
+    "rail.crossing.flat_high_speed"
+   ],
+   "fields": [],
+   "cite": "EU TSI INF",
+   "sources": [
+    "tsi-inf"
+   ]
+  },
+  {
+   "id": "terminus_turnback",
+   "label": "Turnback at line ends",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.station.terminus_no_crossover_ahead",
+    "rail.station.terminus_no_crossover_rear"
+   ],
+   "fields": [],
+   "cite": "UIC 406",
+   "sources": [
+    "uic-406"
+   ]
+  },
+  {
+   "id": "stabling_length",
+   "label": "Storage track length",
+   "modes": [
+    "tram",
+    "light_rail",
+    "metro",
+    "commuter_rail",
+    "regional_rail",
+    "long_distance_rail",
+    "high_speed_rail"
+   ],
+   "messages": [
+    "rail.track.storage_short",
+    "rail.track.storage_short_unnamed"
+   ],
+   "fields": [],
+   "cite": "UIC 406",
+   "sources": [
+    "uic-406"
+   ]
+  },
+  {
+   "id": "street_running",
+   "label": "Trams in road traffic",
+   "modes": [
+    "tram",
+    "light_rail"
+   ],
+   "messages": [
+    "rail.street_running.mixed_main_road",
+    "rail.street_running.painted_lane",
+    "rail.street_running.painted_lane_limited"
+   ],
+   "fields": [],
+   "cite": "TCQSM; Global Street Design Guide",
+   "sources": [
+    "tcqsm3",
+    "gdci-gsdg"
+   ]
+  },
+  {
+   "id": "cycling_and_rails",
+   "label": "Cyclists and tram rails",
+   "modes": [
+    "tram",
+    "light_rail"
+   ],
+   "messages": [
+    "rail.street.cycle_angle",
+    "rail.street_running.cyclists_rails"
+   ],
+   "fields": [],
+   "cite": "Global Street Design Guide",
+   "sources": [
+    "gdci-gsdg"
+   ]
+  },
+  {
+   "id": "dedicated_lanes",
+   "label": "Buses in road traffic",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "street.line.mixed_traffic",
+    "street.line.mixed_traffic_along",
+    "street.line.mixed_traffic_along_more"
+   ],
+   "fields": [],
+   "cite": "TCQSM; Global Street Design Guide",
+   "sources": [
+    "tcqsm3",
+    "gdci-gsdg"
+   ]
+  },
+  {
+   "id": "line_directness",
+   "label": "Direct route",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "street.line.indirect"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "swept_path",
+   "label": "Swept path at turns and stops",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "web.swept_path"
+   ],
+   "fields": [],
+   "cite": "Global Street Design Guide",
+   "sources": [
+    "gdci-gsdg"
+   ]
+  }
+ ]
 }
