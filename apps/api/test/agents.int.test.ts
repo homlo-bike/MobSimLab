@@ -246,6 +246,15 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(names).toEqual(
       [
         "accessibility_to_destinations",
+        "remove_rail_service_line",
+        "remove_rail_element",
+        "check_railway",
+        "change_rail_track",
+        "change_rail_station",
+        "change_rail_service_line",
+        "add_rail_track",
+        "add_rail_station",
+        "add_rail_service_line",
         "add_street_line",
         "apply_changes",
         "benchmark_scenarios",

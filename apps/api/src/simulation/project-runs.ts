@@ -111,6 +111,19 @@ export interface StreetLineSaved {
   unrouted: StreetLineDone["unrouted"];
 }
 
+/** What a railway change gives (apps/web/src/server/railEdit.ts `RailEditDone`). */
+export interface RailwayDone {
+  doc: unknown;
+  made: number | string | null;
+  summary: Record<string, number>;
+  findings: { severity: string; text: string; element: number | null; at: [number, number] | null }[];
+  line_problems: { line: string; problem: string }[];
+  terrain: string | null;
+}
+
+/** A railway change as saved. */
+export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
+
 /** The page's data calls a build makes, by name. */
 export type DataCall = (name: string, args: unknown[]) => Promise<unknown>;
 
@@ -369,6 +382,9 @@ const ZONE_DOCS = [
 ] as const;
 
 /** Drawing kinds the Schematic tab's maps read. */
+/** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
+const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
+
 const MAP_DOCS = ["railway", "street-lines", "plugin-lines", "preferences", "fleet", "schematic"] as const;
 
 /** Font the PNG's text is drawn with where the map's own (the system's sans-serif) is not installed. */
@@ -955,6 +971,77 @@ export class ProjectRunsService {
       checks: done.checks,
       unrouted: done.unrouted,
     };
+  }
+
+  /**
+   * Purpose: change the project's railway as the railway tool does (the bundle's `railwayEdit`: stations, tracks
+   * and service lines through the tool's own document functions and engine), and save it.
+   * Inputs: the caller (Owner or Editor, with the agent acting for them), the project, the change, and the version
+   * of the railway the caller read (null when none was saved).
+   * Output: the saved version, the id made and the railway tool's findings.
+   * Throws: the projects service's refusal (404, 403, 409 when someone saved first); 400 when the change could
+   * not be made; 503 when the bundle is missing.
+   */
+  async railwayEdit(
+    actor: ProjectActor,
+    projectId: string,
+    ask: Record<string, unknown> & { action: string },
+    baseVersion: number | null,
+  ): Promise<RailwaySaved> {
+    await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const have = all.railway?.version ?? null;
+    if (have !== baseVersion)
+      throw new ConflictException({
+        message: "someone else saved this drawing since you opened it",
+        current: have,
+      });
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    let done: RailwayDone;
+    try {
+      done = await buildInThread<RailwayDone>("railwayEdit", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the railway could not be changed: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    const doc = DRAWING_KINDS.railway.schema.parse(done.doc);
+    if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+      throw new BadRequestException("the drawing is too large to save");
+    const saved = await this.projects.saveDrawing(actor, projectId, "railway", doc, baseVersion);
+    return {
+      version: saved.version,
+      updatedAt: saved.updatedAt,
+      made: done.made,
+      summary: done.summary,
+      findings: done.findings,
+      line_problems: done.line_problems,
+      terrain: done.terrain,
+    };
+  }
+
+  /**
+   * Purpose: the railway tool's checks of the project's saved railway (built with its terrain heights).
+   * Output: the findings and the service lines that cannot run yet; null without a railway.
+   * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
+   */
+  async railwayChecks(
+    actor: ProjectActor,
+    projectId: string,
+  ): Promise<Omit<RailwayDone, "doc" | "made"> | null> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    try {
+      return await buildInThread("railwayChecks", [docs, plugins], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the railway could not be checked: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
   }
 
   /**

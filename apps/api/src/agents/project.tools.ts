@@ -12,6 +12,7 @@ import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { applyPatch, MAX_PATCH_OPS, PatchError, patchOp, type PatchOp } from "./json-patch";
 import { AgentRefusal, Raw } from "./raw";
+import { registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
 import { MAX_FULL_RESULT_CHARS, type RunToolHost } from "./run.tools";
 
@@ -421,6 +422,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
 
   // ---- Street lines, as the street line tool draws them (batch 5) ----------------------------------
   const runs = d.projectRuns;
+  if (runs) registerRailTools(h, { projectRuns: runs });
   if (runs) {
     const lonlat = z
       .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])

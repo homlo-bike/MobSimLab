@@ -787,3 +787,119 @@ describe.skipIf(!projectRunsBuilt())("street lines an agent adds, changes and re
     ).rejects.toThrow("at least two points");
   });
 });
+
+describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railway tool does", () => {
+  // Ground heights everywhere 700 m (Damascus), no other data.
+  const data = async (name: string, args: unknown[]) =>
+    name === "heights" ? (args[0] as unknown[]).map(() => 700) : [];
+  type Rail = {
+    stations: { id: number; name: string; rotation_deg: number; island_platforms: number }[];
+    tracks: {
+      id: number;
+      start: { type: string; station?: number; end?: number };
+      end: { type: string; station?: number; end?: number } | null;
+      lead_start_m: number;
+    }[];
+    lines?:
+      { id: string; name: string; stations: number[]; vehicle: string; peak_headway_min: number }[] | null;
+  };
+  type Done = {
+    doc: Rail;
+    made: number | string | null;
+    summary: {
+      stations: number;
+      tracks: number;
+      lines: number;
+      errors: number;
+      warnings: number;
+      track_km: number;
+    };
+    findings: { severity: string; text: string; element: number | null }[];
+    line_problems: { line: string; problem: string }[];
+    terrain: string | null;
+  };
+  const edit = (docs: Record<string, unknown>, ask: Record<string, unknown>) =>
+    buildInThread<Done>("railwayEdit", [docs, [], ask], data);
+
+  it("checks the saved railway as the tool's Checks list does", async () => {
+    const docs = exampleDocs();
+    const r = await buildInThread<Omit<Done, "doc" | "made">>("railwayChecks", [docs, []], data);
+    expect(r.summary.stations).toBe((docs.railway as Rail).stations.length);
+    expect(r.summary.errors).toBe(0);
+    expect(r.findings[0]!.severity).toBe("warning");
+    expect(r.terrain).toBeNull();
+    expect(await buildInThread("railwayChecks", [{ ...docs, railway: null }, []], data)).toBeNull();
+  });
+
+  it("adds a station and joins it with a track on the end facing it", async () => {
+    const docs = exampleDocs();
+    // 600 m south of Zahira (station 1), on its axis.
+    const st = await edit(docs, {
+      action: "add_station",
+      name: "Qadam",
+      lonlat: [36.3006, 33.4788],
+      rotation_deg: 90,
+    });
+    const qadam = st.doc.stations.find((s) => s.id === st.made)!;
+    expect(qadam).toMatchObject({ name: "Qadam", rotation_deg: 90, island_platforms: 1 });
+    const tr = await edit(
+      { ...docs, railway: st.doc },
+      { action: "add_track", from: { station: 1 }, to: { station: qadam.id } },
+    );
+    const t = tr.doc.tracks.find((x) => x.id === tr.made)!;
+    expect(t.start).toMatchObject({ type: "station", station: 1 });
+    expect(t.end).toMatchObject({ type: "station", station: qadam.id });
+    expect(t.lead_start_m).toBeGreaterThan(10);
+    expect(tr.summary.tracks).toBe(st.summary.tracks + 1);
+    expect(tr.summary.track_km).toBeGreaterThan(st.summary.track_km);
+    // A double-track terminus with no crossover: the tool's error, about the new station.
+    expect(tr.findings[0]).toMatchObject({ severity: "error", element: qadam.id });
+    expect(tr.findings[0]!.text).toContain("no crossover");
+  });
+
+  it("adds, changes and removes a service line, and says what the timetables need", async () => {
+    const docs = exampleDocs();
+    const added = await edit(docs, {
+      action: "add_line",
+      name: "T9",
+      stations: [1, 2, 3],
+      peak_headway_min: 6,
+    });
+    const l = added.doc.lines!.find((x) => x.id === added.made)!;
+    expect(l).toMatchObject({ name: "T9", stations: [1, 2, 3], peak_headway_min: 6 });
+    expect(l.vehicle).not.toBe("");
+    expect(added.line_problems).toEqual([]);
+    const short = await edit(
+      { ...docs, railway: added.doc },
+      { action: "change_line", line: "T9", stations: [1] },
+    );
+    expect(short.line_problems).toEqual([{ line: "T9", problem: expect.stringMatching(/stop|station/i) }]);
+    await expect(edit(docs, { action: "change_line", line: "T9" })).rejects.toThrow('no service line "T9"');
+    await expect(edit(docs, { action: "add_line", vehicle: "nope" })).rejects.toThrow('no train "nope"');
+    await expect(edit(docs, { action: "add_line", stations: [99999] })).rejects.toThrow("no station 99999");
+    const gone = await edit({ ...docs, railway: added.doc }, { action: "remove_line", line: added.made });
+    expect(gone.doc.lines!.some((x) => x.id === added.made)).toBe(false);
+  });
+
+  it("removes a station as the tool's Delete does, and starts a railway on an empty project", async () => {
+    const docs = exampleDocs();
+    const n = (docs.railway as Rail).tracks.length;
+    const r = await edit(docs, { action: "remove", id: 1 });
+    expect(r.doc.stations.some((s) => s.id === 1)).toBe(false);
+    // The tracks that joined it keep their shape with a free end.
+    expect(r.doc.tracks.length).toBe(n);
+    expect(r.doc.tracks.some((t) => t.start.station === 1 || t.end?.station === 1)).toBe(false);
+    const first = await edit(
+      { ...docs, railway: null },
+      {
+        action: "add_station",
+        lonlat: [36.3, 33.51],
+        network_mode: "metro",
+        name: "Marjeh",
+      },
+    );
+    expect(first.doc.stations).toHaveLength(1);
+    expect((first.doc as Rail & { mode: string }).mode).toBe("metro");
+    await expect(edit({ ...docs, railway: null }, { action: "add_line" })).rejects.toThrow("no railway yet");
+  });
+});
