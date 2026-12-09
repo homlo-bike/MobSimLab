@@ -40,6 +40,7 @@ export const mapLayersDe: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Betriebshöfe",
   "layers.element.streetSetups": "Straßeneinstellungen",
   "layers.element.regions": "Regionen",
+  "layers.element.comments": "Kommentare auf der Karte",
   "layers.helper.buildings": "Gebäude nahe der Infrastruktur",
   "layers.helper.streets": "Von Linien genutzte Straßen",
   "layers.tag.street": "Straßenaufbau",

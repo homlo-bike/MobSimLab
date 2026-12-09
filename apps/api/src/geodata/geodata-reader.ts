@@ -72,12 +72,27 @@ export function overviewXml(
   return `<?xml version="1.0" encoding="UTF-8"?>\n<osm version="0.6" generator="MobSimLab">${nodes.join("")}${body.join("")}</osm>\n`;
 }
 
+/** Railway kinds of a line in use (crates/rail-design `existing`). */
+const RAIL_KINDS = new Set(["rail", "light_rail", "tram", "subway", "narrow_gauge", "monorail", "funicular"]);
+
+/**
+ * Purpose: a railway way's kind and status from its `railway` value and, for a line not in use, the value of its
+ * status key (`disused=light_rail`), as `rail_from_osm` reads them for the railway tiles.
+ */
+export function railKind(railway: string, was: string | null): { kind: string; status: string } {
+  if (RAIL_KINDS.has(railway)) return { kind: railway, status: "active" };
+  return { kind: was && RAIL_KINDS.has(was) ? was : "rail", status: railway };
+}
+
 /** One railway way of the overview of existing railways (`railLines`). */
 export interface RailLine {
   type: "Feature";
   geometry: { type: "LineString"; coordinates: [number, number][] };
   properties: {
+    /** The railway's kind (`rail`, `tram`…); for a line not in use, the kind it has or had (`rail` when not said). */
     kind: string;
+    /** `active`, `construction`, `disused`, `abandoned` or `preserved`, as the railway tiles' lines have. */
+    status: string;
     name: string | null;
     service: string | null;
     usage: string | null;
@@ -296,7 +311,7 @@ export class GeodataReader {
 
   /**
    * Purpose: the railway lines of the project's import inside a box, each simplified to `tolDeg` degrees, as GeoJSON
-   * features `{kind, name, service, usage, way}`: the overview of existing railways when the map shows more than the
+   * features `{kind, status, name, service, usage, way}`: the overview of existing railways when the map shows more than the
    * railway editor loads tiles for. Null when the project has no import over the box.
    */
   async railLines(projectId: string, wanted: Box, tolDeg: number): Promise<RailLine[] | null> {
@@ -306,12 +321,13 @@ export class GeodataReader {
     const { rows } = await sql<{
       osm_id: string;
       railway: string;
+      was: string | null;
       name: string | null;
       service: string | null;
       usage: string | null;
       g: string;
     }>`
-      SELECT osm_id, railway, name, tags->>'service' AS service, tags->>'usage' AS usage,
+      SELECT osm_id, railway, tags->>railway AS was, name, tags->>'service' AS service, tags->>'usage' AS usage,
         ST_AsGeoJSON(ST_Simplify(geom, ${tolDeg}), 6) AS g
       FROM geo.osm_way_rail
       WHERE import_id = ${run.id} AND geom && ST_MakeEnvelope(${box[0]}, ${box[1]}, ${box[2]}, ${box[3]}, 4326)
@@ -320,7 +336,7 @@ export class GeodataReader {
       type: "Feature",
       geometry: JSON.parse(r.g) as RailLine["geometry"],
       properties: {
-        kind: r.railway,
+        ...railKind(r.railway, r.was),
         name: r.name,
         service: r.service,
         usage: r.usage,

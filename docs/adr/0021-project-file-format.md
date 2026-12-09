@@ -148,3 +148,8 @@ project works without downloading it again.
 - Only a file holding one of them is saved as 1.7.0, so older readers still open the rest. Who a comment
   @-mentions is not saved: the people and agent sessions may not exist where the file is opened, and the text
   keeps the "@Name". `tools/static-site/add-projects.mjs` reads 1.0 to 1.7.
+- Comments placed on the map (migration 0039): map pins (`objectType` `map-pin`), OpenStreetMap streets
+  (`street`, the way id) and junctions (`junction`, the OSM node ids, smallest first, joined by commas). Their first
+  comment carries `at`, `[longitude, latitude]`, and a street or junction thread `label`, the name it is listed
+  by, so they show where they were whatever map data the opening instance has. A file holding one is saved as
+  1.7.0 too; opening drops a pin, street or junction thread without `at`.

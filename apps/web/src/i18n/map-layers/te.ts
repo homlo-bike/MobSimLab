@@ -38,6 +38,7 @@ export const mapLayersTe: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "డిపోలు",
   "layers.element.streetSetups": "వీధి సెటప్‌లు",
   "layers.element.regions": "ప్రాంతాలు",
+  "layers.element.comments": "మ్యాప్‌పై వ్యాఖ్యలు",
   "layers.helper.buildings": "మౌలిక వసతుల దగ్గర భవనాలు",
   "layers.helper.streets": "లైన్లు వాడే వీధులు",
   "layers.tag.street": "వీధి అమరిక",

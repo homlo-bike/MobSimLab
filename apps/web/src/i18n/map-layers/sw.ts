@@ -40,6 +40,7 @@ export const mapLayersSw: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Karakana",
   "layers.element.streetSetups": "Mipangilio ya mitaa",
   "layers.element.regions": "Maeneo",
+  "layers.element.comments": "Maoni kwenye ramani",
   "layers.helper.buildings": "Majengo karibu na miundombinu",
   "layers.helper.streets": "Barabara zinazotumiwa na njia",
   "layers.tag.street": "Mpangilio wa barabara",

@@ -118,7 +118,24 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
     paint: {
       "line-color": COLORS.existing,
       "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1, 12, 1.5],
-      "line-opacity": ["case", ["==", ["get", "service"], null], 0.75, 0.4],
+      // As the tiles' railways: faint when not in use, sidings fainter. An import made before lines not in use
+      // were kept has no status: it is in use.
+      "line-opacity": [
+        "case",
+        ["!=", ["coalesce", ["get", "status"], "active"], "active"],
+        0.3,
+        ["==", ["get", "service"], null],
+        0.75,
+        0.4,
+      ],
+      "line-dasharray": [
+        "case",
+        ["==", ["get", "status"], "construction"],
+        ["literal", [2, 2]],
+        ["==", ["get", "status"], "abandoned"],
+        ["literal", [0.5, 2]],
+        ["literal", [1, 0]],
+      ],
     },
   });
   // Existing railways from OpenStreetMap, under the design: solid in use, dashed under

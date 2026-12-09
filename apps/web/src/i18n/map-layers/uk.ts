@@ -38,6 +38,7 @@ export const mapLayersUk: Record<keyof typeof mapLayersEn, string> = {
   "layers.element.depots": "Парки",
   "layers.element.streetSetups": "Налаштування вулиць",
   "layers.element.regions": "Райони",
+  "layers.element.comments": "Коментарі на мапі",
   "layers.helper.buildings": "Будівлі біля інфраструктури",
   "layers.helper.streets": "Вулиці, якими йдуть лінії",
   "layers.tag.street": "Профіль вулиць",

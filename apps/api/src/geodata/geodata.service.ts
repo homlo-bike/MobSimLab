@@ -688,7 +688,7 @@ export class GeodataService implements OnApplicationBootstrap {
               ...o.restored,
               ...OSM_SOURCE,
               fromProjectFile: true,
-              tagMapping: "tools/osm/tag_mapping.lua v1",
+              tagMapping: "tools/osm/tag_mapping.lua v2",
             }
           : {
               ...OSM_SOURCE,
@@ -700,7 +700,7 @@ export class GeodataService implements OnApplicationBootstrap {
                   : run.method === "geofabrik"
                     ? `Geofabrik: ${(o.regions ?? []).map((r) => r.name).join(", ")}`
                     : `Uploaded file ${String((run.options.upload as { name?: string })?.name ?? "")}`,
-              tagMapping: "tools/osm/tag_mapping.lua v1",
+              tagMapping: "tools/osm/tag_mapping.lua v2",
             },
       );
       // Keep only the extract of the current import.
