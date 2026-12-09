@@ -7,46 +7,22 @@ import type { Network, RailEngineLoader } from "../railways/types";
 import type { RoadRun, RoadRunsApi } from "../road-sim/api";
 import type { StreetLinesDoc } from "../street-lines/saved";
 import type { ScenariosDoc } from "../tables/scenarioModel";
-import {
-  type BuildingTileFetcher,
-  corridorTiles,
-  drawBuildings,
-  fetchBuildingTile,
-  loadBuildings,
-  MAX_BUILDING_TILES,
-  removeBuildings,
-} from "./buildings";
-import { differenceLevels, differencePixels } from "./difference";
-import { type NoiseLevels, type NoiseRunner, workerRunner } from "./engine";
-import { coverPoints, type Design, designSources, hasLines, type RoadRunInput } from "./inputs";
+import { type BuildingTileFetcher, drawBuildings, fetchBuildingTile, removeBuildings } from "./buildings";
+import { type NoiseRunner, workerRunner } from "./engine";
+import { type Design, designSources, hasLines } from "./inputs";
 import { drawNoise, removeNoise } from "./mapLayer";
 import { NoiseResult } from "./NoiseResult";
-import { type Computed, type Difference, type Done, FROM_DB } from "./result";
+import { type Done, FROM_DB } from "./result";
 import { type NoiseChoices, noisePreferences, type SavedNoise } from "./saved";
 import { inputKey } from "../../projects/inputKey";
 import { type ResultsApi, useSavedResult } from "../../projects/results";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import type { SavedPluginLine } from "../../kits/saved";
 import { pluginSources } from "./sources";
-import { Corridor } from "./corridor";
-import {
-  buildingsBbox,
-  fetchPopulation,
-  fetchPopulationOver,
-  type PopulationFetcher,
-  type PopulationSource,
-} from "./population";
-import { fetchHeights, type HeightsFetcher, loadTerrain, terrainPlan } from "./terrain";
-import type {
-  Indicator,
-  InputLevel,
-  NoiseBuilding,
-  NoiseInput,
-  NoiseLine,
-  NoisePopulation,
-  NoiseTerrain,
-  NoiseView,
-} from "./types";
+import { abortable, computeNoise } from "./compute";
+import { fetchPopulation, fetchPopulationOver, type PopulationFetcher } from "./population";
+import { fetchHeights, type HeightsFetcher } from "./terrain";
+import type { Indicator, InputLevel, NoiseBuilding, NoiseLine } from "./types";
 import { paramNumber } from "../../workspace/preferences";
 import { engineErrorText } from "../../i18n/engine";
 
@@ -90,16 +66,6 @@ interface Props {
    * and the terrain alone, and buildings (their screening and the residents per band) are an option.
    */
   screenBuildings?: boolean;
-}
-
-/** Purpose: `p`, or a rejection with the signal's reason as soon as it aborts (the request itself runs on). */
-function abortable<T>(p: Promise<T>, signal: AbortSignal): Promise<T> {
-  if (signal.aborted) return Promise.reject(signal.reason);
-  return new Promise<T>((resolve, reject) => {
-    const stop = () => reject(signal.reason);
-    signal.addEventListener("abort", stop, { once: true });
-    p.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
-  });
 }
 
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
@@ -299,141 +265,55 @@ export function NoiseMap({
     // The fingerprint of what this run works from, kept with its result.
     const runInputs = inputs;
     const runChoices = choices;
-    const steps = 2 + (withBuildings ? 2 : 0) + (withTerrain ? 1 : 0) + (other ? 1 : 0);
-    let index = 0;
+    let at = { index: 0, steps: 1 };
     const step = (text: string, extra: Partial<Busy> = {}) => {
       signal.throwIfAborted();
-      setStatus({ kind: "busy", step: text, index, steps, fraction: null, ...extra });
+      setStatus({ kind: "busy", step: text, index: at.index, steps: at.steps, fraction: null, ...extra });
     };
     const progress = (done: number, total: number) =>
       setStatus((s) =>
         s.kind === "busy" && !signal.aborted ? { ...s, fraction: total ? done / total : null } : s,
       );
     try {
-      index++;
-      step(tNow("noise.collecting"));
-      const notes: string[] = [];
-      const collect = async (d: { name: string; design: Design }, runId: string) => {
-        let roadRun: RoadRunInput | null = null;
-        if (level === "simulated" && roadRuns && runId) {
-          const r = runs?.find((x) => x.id === runId);
-          const [scenario, replay] = await Promise.all([roadRuns.scenario(runId), roadRuns.replay(runId)]);
-          roadRun = {
-            name: r ? runLabel(r) : runId,
-            scenario,
-            replay,
-            params: r?.params ?? replaySpan(replay),
-          };
-        }
-        const got = await designSources(d.design, level, loadRail, roadRun);
-        notes.push(...got.notes.map((n) => (other ? `${d.name}: ${n}` : n)));
-        return got.lines;
-      };
-      const linesA = await abortable(collect(main, runIds[0]), signal);
-      const linesB = other ? await abortable(collect(other, runIds[1]), signal) : null;
-      signal.throwIfAborted();
-      if (!linesA.length && !linesB?.length && !mainPoints.length && !otherPoints.length) {
-        setStatus({ kind: "error", text: tNow("noise.drawFirst") });
+      const done = await computeNoise(
+        {
+          main: { ...main, points: mainPoints },
+          other: other ? { ...other, points: otherPoints } : null,
+          level,
+          withBuildings,
+          withTerrain,
+          preferences,
+        },
+        {
+          loadRail,
+          fetchTile,
+          fetchTerrain,
+          runNoise,
+          roadRun: async (side) => {
+            const runId = runIds[side];
+            if (!roadRuns || !runId) return null;
+            const r = runs?.find((x) => x.id === runId);
+            const [scenario, replay] = await Promise.all([roadRuns.scenario(runId), roadRuns.replay(runId)]);
+            return {
+              name: r ? runLabel(r) : runId,
+              scenario,
+              replay,
+              params: r?.params ?? replaySpan(replay),
+            };
+          },
+          people: waitForPeople,
+          signal,
+          step: (text, index, steps) => {
+            at = { index, steps };
+            step(text);
+          },
+          progress,
+        },
+      );
+      if ("error" in done) {
+        setStatus({ kind: "error", text: done.error });
         return;
       }
-      let buildings: NoiseBuilding[] | null = null;
-      // The lines one by one, so the buildings and terrain are loaded along them, not over the box round them.
-      const paths = [
-        ...[...linesA, ...(linesB ?? [])].map((l) => l.points),
-        ...[...mainPoints, ...otherPoints].map((x) => [x.p]),
-      ];
-      const reach = paramNumber("noise.map_reach_m", preferences);
-      if (withBuildings) {
-        index++;
-        const near = new Corridor(paths, reach);
-        const tiles = corridorTiles(near);
-        if (tiles.length > MAX_BUILDING_TILES) {
-          notes.push(tNow("noise.tooLarge", { tiles: tiles.length, max: MAX_BUILDING_TILES }));
-        } else {
-          step(tNow("noise.loadingBuildings"), { fraction: 0 });
-          buildings = await abortable(
-            loadBuildings(tiles, fetchTile, progress, signal, (b) => near.touches(b.ring)),
-            signal,
-          );
-        }
-      }
-      let terrain: NoiseTerrain | null = null;
-      if (withTerrain) {
-        index++;
-        const plan = terrainPlan(paths, reach);
-        if (!plan) {
-          notes.push(tNow("noise.terrainTooLarge"));
-        } else {
-          step(tNow("noise.loadingTerrain"), { fraction: 0 });
-          try {
-            terrain = await abortable(loadTerrain(plan, fetchTerrain, progress, signal), signal);
-          } catch (err) {
-            if (signal.aborted) throw err;
-            notes.push(tNow("noise.terrainDown", { error: engineErrorText(err) }));
-          }
-        }
-      }
-      let population: NoisePopulation | null = null;
-      let people: PopulationSource | null = null;
-      if (withBuildings) index++;
-      const bbox = buildings?.length ? buildingsBbox(buildings) : null;
-      if (bbox) {
-        step(tNow("noise.loadingPopulation"));
-        try {
-          const a = await waitForPeople(bbox, buildings ?? []);
-          if (a.status === "ready") [population, people] = [a.grid, a.source];
-          else if (a.status === "loading")
-            notes.push(tNow("noise.popDownloading", { countries: a.countries.join(", ") }));
-          else notes.push(tNow("noise.popUnavailable", { reason: a.reason }));
-        } catch (err) {
-          if (signal.aborted) throw err;
-          notes.push(tNow("noise.popUnavailable", { reason: engineErrorText(err) }));
-        }
-      }
-      const common: Omit<NoiseInput, "lines"> = {
-        grid: true,
-        grid_reach_m: reach,
-        buildings: buildings ?? [],
-        terrain,
-        population,
-        input_level: level,
-        overrides: Object.fromEntries(
-          Object.entries(preferences ?? {}).filter(([k, v]) => k.startsWith("noise.") && Number.isFinite(v)),
-        ),
-      };
-      // Compared scenarios share one grid: the same cover points and projection origin.
-      if (linesB) {
-        const cover = [
-          ...coverPoints([...linesA, ...linesB]),
-          ...[...mainPoints, ...otherPoints].map((x) => x.p),
-        ];
-        Object.assign(common, { grid_cover: cover, origin: cover[0] });
-      }
-      index++;
-      step(tNow(linesB ? "noise.computingOf" : "noise.computing", { name: main.name }));
-      const a = await runNoise({ ...common, lines: linesA, point_sources: mainPoints }, FROM_DB, signal);
-      signal.throwIfAborted();
-      let b: Computed | null = null;
-      let difference: Difference | null = null;
-      if (linesB && other) {
-        index++;
-        step(tNow("noise.computingOf", { name: other.name }));
-        const r = await runNoise({ ...common, lines: linesB, point_sources: otherPoints }, FROM_DB, signal);
-        signal.throwIfAborted();
-        b = { name: other.name, view: r.view, images: r.images, levels: r.levels ?? null };
-        difference = differenceOf(a.view, a.levels ?? null, r.levels ?? null);
-        if (!difference) notes.push(tNow("noise.noDifference"));
-      }
-      const done: Done = {
-        kind: "done",
-        level,
-        main: { name: main.name, view: a.view, images: a.images, levels: a.levels ?? null },
-        other: b,
-        difference,
-        buildings,
-        notes,
-        people,
-      };
       setStatus(done);
       // Saved with the project, replacing the one before, so it shows again next time.
       kept.save({ result: done, choices: runChoices }, runInputs);
@@ -639,22 +519,4 @@ function runLabel(r: RoadRun): string {
 /** Purpose: the period a replay covers, for a run whose settings are not in the list. */
 function replaySpan(r: { begin: number; frames: number; frame_s: number }) {
   return { from_s: r.begin, to_s: r.begin + Math.max(0, r.frames - 1) * r.frame_s };
-}
-
-/** Purpose: the difference map of two estimates on one grid, or null when either has no grid levels. */
-function differenceOf(view: NoiseView, a: NoiseLevels | null, b: NoiseLevels | null): Difference | null {
-  const img = view.image;
-  if (!img || !a || !b || a.lden.length !== b.lden.length || a.lden.length !== img.width * img.height)
-    return null;
-  const levels = {
-    lden: differenceLevels(a.lden, b.lden, FROM_DB.lden),
-    lnight: differenceLevels(a.lnight, b.lnight, FROM_DB.lnight),
-  };
-  return {
-    levels,
-    pixels: {
-      lden: differencePixels(levels.lden, img.width, img.height),
-      lnight: differencePixels(levels.lnight, img.width, img.height),
-    },
-  };
 }

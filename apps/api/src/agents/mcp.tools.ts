@@ -34,7 +34,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.38.0";
+export const TOOLS_VERSION = "0.39.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -165,6 +165,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "change_other_project_layer and remove_other_project_layer; " +
         "draw cable car and ferry lines with read_plugin_lines, set_cable_car_line, set_ferry_line and " +
         "remove_plugin_line, and estimate an on-demand service zone with estimate_service_zone; " +
+        "work out the GIS tab's noise map with compute_noise_map; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +
