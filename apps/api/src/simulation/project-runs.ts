@@ -458,6 +458,28 @@ export interface ExportedFile {
   note: string | null;
 }
 
+/** What an agent's picture of the map draws (apps/web/src/server/mapView.ts `MapViewAsk`). */
+export interface MapViewAsk {
+  bbox: [number, number, number, number];
+  width: number;
+  height: number;
+  streets: boolean;
+  aerial: boolean;
+  scenario?: {
+    stops: { id: string; name: string; lon: number; lat: number }[];
+    lines: { id: string; name: string; colour: string | null; coords: [number, number][][] }[];
+  } | null;
+  marks?: { at: [number, number]; label?: string }[];
+  labels: boolean;
+}
+
+/** The picture the bundle draws (apps/web/src/server/mapView.ts `MapView`). */
+export interface MapView {
+  svg: string;
+  notes: string[];
+  counts: Record<string, number>;
+}
+
 /** What a calendar run asks for (apps/web/src/server/projectRuns.ts `CalendarRunAsk`). */
 export interface CalendarRunAsk {
   mode: "years" | "date" | "days";
@@ -1202,6 +1224,25 @@ export class ProjectRunsService {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
         `the streets could not be read: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
+  /**
+   * Purpose: a picture of a part of the map for an agent, drawn in the bundle (`apps/web/src/server/mapView.ts`):
+   * the project's network, the streets, an agent scenario and marked points, as SVG. Every member.
+   * Output: the SVG, notes and counts. Throws: the projects service's refusal; 400 when it could not be drawn.
+   */
+  async mapView(actor: ProjectActor, projectId: string, ask: MapViewAsk): Promise<MapView> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(EXPORT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    try {
+      return await buildInThread<MapView>("mapView", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the map could not be drawn: ${e instanceof Error ? e.message : String(e)}`,
       );
     }
   }
