@@ -5,6 +5,7 @@ import { editorsZh } from "./editors/zh";
 import { cargoBikeZh } from "./cargo-bike/zh";
 import { commentsZh } from "./comments/zh";
 import { liveZh } from "./live/zh";
+import { agentExtrasZh } from "./agent-extras/zh";
 import { depotsZh } from "./depots/zh";
 import { lineDesignZh } from "./line-design/zh";
 import { geodataZh } from "./geodata/zh";
@@ -589,6 +590,7 @@ export const zh: Messages = {
   ...timetablesZh,
   ...commentsZh,
   ...liveZh,
+  ...agentExtrasZh,
   ...mslabZh,
   ...areaZh,
   ...workspaceUiZh,

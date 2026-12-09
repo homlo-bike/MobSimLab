@@ -5,6 +5,7 @@ import { editorsYo } from "./editors/yo";
 import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
 import { liveYo } from "./live/yo";
+import { agentExtrasYo } from "./agent-extras/yo";
 import { depotsYo } from "./depots/yo";
 import { lineDesignYo } from "./line-design/yo";
 import { geodataYo } from "./geodata/yo";
@@ -613,6 +614,7 @@ export const yo: Messages = {
   ...timetablesYo,
   ...commentsYo,
   ...liveYo,
+  ...agentExtrasYo,
   ...mslabYo,
   ...areaYo,
   ...workspaceUiYo,

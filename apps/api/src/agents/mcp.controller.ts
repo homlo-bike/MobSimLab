@@ -33,6 +33,7 @@ import { SCOPE_IDS } from "./oauth";
 import { OAuthService } from "./oauth.service";
 import { ScenariosService } from "./scenarios.service";
 import { KEEP_ALIVE_MS, keepAlive } from "./keep-alive";
+import { withAgentCall } from "./agent-call";
 
 /** The keep-alive interval of MCP tool calls (tests shorten it). */
 export const mcpKeepAlive = { everyMs: KEEP_ALIVE_MS };
@@ -179,9 +180,23 @@ export class McpController {
         .some((m) => (m as { method?: unknown } | null)?.method === "tools/call")
     )
       keepAlive(res, mcpKeepAlive.everyMs);
+    const ended = new AbortController();
+    res.on("close", () => ended.abort());
     try {
-      await server.connect(transport);
-      await transport.handleRequest(req, res, req.body);
+      // The services the tools call hold the agent to what its person allowed it (agent-call.ts).
+      await withAgentCall(
+        {
+          connectionId: principal.connectionId,
+          userId: principal.userId,
+          defaultAccess: principal.defaultAccess ?? "write",
+          projects: new Map(Object.entries(principal.projectAccess ?? {})),
+          signal: ended.signal,
+        },
+        async () => {
+          await server.connect(transport);
+          await transport.handleRequest(req, res, req.body);
+        },
+      );
     } catch (e) {
       this.log.error(`MCP request failed: ${(e as Error).message}`);
       if (!res.headersSent)

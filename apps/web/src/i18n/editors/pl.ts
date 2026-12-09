@@ -1931,6 +1931,17 @@ export const editorsPl = {
   "street.loadingAreas": "Stanowiska",
   "street.loadingAreasHelp":
     "Autobusy, które mogą jednocześnie przyjmować pasażerów na tym przystanku. Puste: wartość z biblioteki. Gdy linie dzielą przystanek, liczy się największa liczba.",
+  "street.stopLength": "Długość (m)",
+  "street.stopLengthHelp":
+    "Długość przystanku wzdłuż krawężnika. Puste: bez kontroli. Kontrole ostrzegają, gdy jest krótszy, niż potrzebują stanowiska.",
+  "street.kerbHeight": "Wysokość krawężnika (mm)",
+  "street.brtRunning": "Buspas",
+  "street.brtRunningUnset": "Nie ustawiono",
+  "street.brtRunningMedian": "Na środku jezdni",
+  "street.brtRunningSide": "Przy krawężnikach",
+  "street.brtPassingLanes": "Pasy do wyprzedzania na stacjach",
+  "street.kerbHeightHelp":
+    "Wysokość krawężnika lub peronu nad jezdnią. Puste: bez kontroli. Kontrole ostrzegają, gdy stopień do podłogi pojazdu jest za duży do wsiadania bez stopni.",
   "capacity.street.together":
     "Wszystkie linie uliczne jechały razem: autobusy różnych linii spotykają się na wspólnych przystankach i stoją w kolejce, gdy wszystkie stanowiska są zajęte.",
   "acc.title": "Dostępność celów podróży",

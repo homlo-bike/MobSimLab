@@ -409,6 +409,12 @@
    "url": "https://www.iso.org/standard/20649.html",
    "access": "paywalled"
   },
+  "itdp-brt-standard": {
+   "title": "ITDP, The BRT Standard (2024 edition): scoring of busway alignment, platform-level boarding and the gap between bus and platform",
+   "publisher": "Institute for Transportation and Development Policy",
+   "url": "https://itdp.org/library/standards-and-guides/the-bus-rapid-transit-standard/",
+   "access": "free"
+  },
   "itdp-pnft": {
    "title": "ITDP, People Near Frequent Transit (share of people living within 500 m of transit running at least every 15 minutes)",
    "publisher": "Institute for Transportation and Development Policy",
@@ -10945,6 +10951,34 @@
     "light_rail": 1
    }
   },
+  "platform.min_radius_m": {
+   "used_by": [
+    "platforms on curves or slopes check"
+   ],
+   "entries": [
+    {
+     "basis": "cited",
+     "check": "unverified",
+     "sources": [
+      "tsi-inf"
+     ],
+     "rationale": "TSI INF places new platforms beside track of at least 300 m radius: on sharper curves the gap between the doors and the platform edge is too wide for safe, step-free boarding. Clause to be checked."
+    },
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "On curves the middle doors or the ends of a tram swing away from the platform edge. Stops are best on straight track; below about 150 m the gaps are too wide for wheelchairs."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "tram": 1,
+    "light_rail": 1
+   }
+  },
   "platform.edge_offset_m": {
    "used_by": [
     "station layout drawing",
@@ -14782,6 +14816,78 @@
    ],
    "modes": {
     "*": 0
+   }
+  },
+  "street.stop_berth_extra_m": {
+   "used_by": [
+    "stop length check"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "tcqsm3"
+     ],
+     "rationale": "Each loading area of a stop is as long as the bus plus a few metres to pull in and out behind the bus in front; a stop needs that for every loading area."
+    }
+   ],
+   "modes": {
+    "*": 0
+   }
+  },
+  "street.vehicle_floor_height_mm": {
+   "used_by": [
+    "step-free boarding check"
+   ],
+   "entries": [
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Low-floor city buses, trolleybuses and most BRT vehicles have a floor of about 320 to 360 mm at the doors."
+    },
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "Coaches have high floors with steps inside the door; low-entry intercity buses about 340 mm."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "intercity_bus": 1
+   }
+  },
+  "street.stop_max_step_mm": {
+   "used_by": [
+    "step-free boarding check"
+   ],
+   "entries": [
+    {
+     "basis": "educated-guess",
+     "check": "unverified",
+     "sources": [
+      "mobsimlab-derivation"
+     ],
+     "rationale": "A kneeling low-floor bus lowers its door by about 70 mm; with a raised kerb of about 160 to 180 mm the step left is small enough for a short ramp."
+    },
+    {
+     "basis": "documented",
+     "check": "unverified",
+     "sources": [
+      "itdp-brt-standard"
+     ],
+     "rationale": "The BRT Standard expects platform-level boarding: the platform at the height of the bus floor, with only a small gap."
+    }
+   ],
+   "modes": {
+    "*": 0,
+    "brt": 1
    }
   },
   "street.junction_wait_signals_s": {

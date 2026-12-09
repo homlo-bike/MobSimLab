@@ -5,6 +5,7 @@ import { editorsZu } from "./editors/zu";
 import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
 import { liveZu } from "./live/zu";
+import { agentExtrasZu } from "./agent-extras/zu";
 import { depotsZu } from "./depots/zu";
 import { lineDesignZu } from "./line-design/zu";
 import { geodataZu } from "./geodata/zu";
@@ -623,6 +624,7 @@ export const zu: Messages = {
   ...timetablesZu,
   ...commentsZu,
   ...liveZu,
+  ...agentExtrasZu,
   ...mslabZu,
   ...areaZu,
   ...workspaceUiZu,
