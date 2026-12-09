@@ -74,7 +74,8 @@ export function registerPrefsTools(h: RunToolHost, d: PrefsToolDeps): void {
         "value history keeps; the currency (ISO 4217); catalogue vehicles and switches the project does not use " +
         "and the default turnout per rail mode; the calendar (country and region of the public holidays, days " +
         "off added or not counted, the weekend); the simulation years; Visuals (on-time and late minutes, " +
-        "colours); and which data a saved .mslab file holds. Values outside the library's range are kept and " +
+        "colours); which data a saved .mslab file holds; and how the Checks panel shows each design rule (checks: off, " +
+        "or always an error, a warning or a recommendation). Values outside the library's range are kept and " +
         "flagged, as on the page. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
@@ -127,6 +128,12 @@ export function registerPrefsTools(h: RunToolHost, d: PrefsToolDeps): void {
           })
           .optional(),
         saved_files: z.record(z.string().max(40), z.boolean().nullable()).optional(),
+        checks: z
+          .record(z.string().max(60), z.enum(["off", "error", "warning", "info"]).nullable())
+          .optional()
+          .describe(
+            "design rules by id (check_design_rules lists them): off, error, warning, info, or null for as found",
+          ),
       },
       annotations: {
         readOnlyHint: false,
