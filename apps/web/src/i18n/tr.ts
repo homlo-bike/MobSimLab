@@ -391,6 +391,9 @@ export const tr: Messages = {
   "prefs.checkRecommendation": "Öneri",
   "prefs.rulesNoRailMode":
     "Proje hiçbir raylı ulaşım türü kullanmıyor, bu nedenle ayarlanacak raylı tasarım değeri yok.",
+  "prefs.spacingMin": "En kısa",
+  "prefs.spacingMax": "En uzun",
+  "prefs.spacingLibrary": "Varsayım kütüphanesi: {low}–{high} m",
   "prefs.rulesLibrary": "Varsayımlar kitaplığı: {value} {unit}",
   "prefs.rulesLibraryRange": "Varsayımlar kitaplığı: {value} {unit} (aralık {low}–{high})",
   "prefs.demandTitle": "Talep modeli",

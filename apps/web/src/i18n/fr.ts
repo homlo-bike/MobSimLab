@@ -395,6 +395,9 @@ export const fr: Messages = {
   "prefs.checkRecommendation": "Recommandation",
   "prefs.rulesNoRailMode":
     "Le projet n'utilise aucun mode ferroviaire : il n'y a donc pas de valeurs de conception ferroviaire à régler.",
+  "prefs.spacingMin": "La plus courte",
+  "prefs.spacingMax": "La plus longue",
+  "prefs.spacingLibrary": "Bibliothèque d'hypothèses : {low}–{high} m",
   "prefs.rulesLibrary": "Bibliothèque d'hypothèses : {value} {unit}",
   "prefs.rulesLibraryRange": "Bibliothèque d'hypothèses : {value} {unit} (plage {low}–{high})",
   "prefs.demandTitle": "Modèle de demande",

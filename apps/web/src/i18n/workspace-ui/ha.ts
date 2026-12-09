@@ -9,6 +9,11 @@ export const workspaceUiHa = {
     "Babu abin da za a bincika tukuna. Zana layi, layin dogo ko tasha, binciken sa zai bayyana a nan.",
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
+  "checkRule.stop_spacing": "Tazarar tasha",
+  "checks.spacingShort":
+    "{line}: tashoshin {from} da {to} suna da nisan {distance}, sun fi kusa da mafi gajeren tazara na {limit}.",
+  "checks.spacingLong":
+    "{line}: tashoshin {from} da {to} suna da nisan {distance}, sun fi nisa da mafi tsawon tazara na {limit}.",
   "checkRule.curve_radius": "Rabin diamita na lanƙwasa",
   "checkRule.gradient": "Mafi girman gangare",
   "checkRule.platform_length": "Tsawon dandamali ga jirgin ƙasa mafi tsawo",

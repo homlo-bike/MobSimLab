@@ -396,6 +396,9 @@ export const ta: Messages = {
   "prefs.checkRecommendation": "பரிந்துரை",
   "prefs.rulesNoRailMode":
     "திட்டம் எந்த ரயில் முறையையும் பயன்படுத்தவில்லை, எனவே அமைக்க ரயில் வடிவமைப்பு மதிப்புகள் இல்லை.",
+  "prefs.spacingMin": "குறைந்தபட்சம்",
+  "prefs.spacingMax": "அதிகபட்சம்",
+  "prefs.spacingLibrary": "அனுமான நூலகம்: {low}–{high} மீ",
   "prefs.rulesLibrary": "அனுமானங்களின் நூலகம்: {value} {unit}",
   "prefs.rulesLibraryRange": "அனுமானங்களின் நூலகம்: {value} {unit} (வரம்பு {low}–{high})",
   "prefs.demandTitle": "தேவை மாதிரி",

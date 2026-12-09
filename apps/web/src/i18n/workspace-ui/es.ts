@@ -9,6 +9,11 @@ export const workspaceUiEs = {
     "Aún no hay nada que comprobar. Dibuje una línea, un ferrocarril o un depósito y sus comprobaciones aparecerán aquí.",
   "checks.lastOpened": "según la última vez abierto",
   "checks.ruleDetail": "Regla: {rule} · {cite}",
+  "checkRule.stop_spacing": "Distancia entre paradas",
+  "checks.spacingShort":
+    "{line}: las paradas {from} y {to} están a {distance}, más cerca que la distancia mínima de {limit}.",
+  "checks.spacingLong":
+    "{line}: las paradas {from} y {to} están a {distance}, más lejos que la distancia máxima de {limit}.",
   "checkRule.curve_radius": "Radio de curva",
   "checkRule.gradient": "Pendiente máxima",
   "checkRule.platform_length": "Longitud de andén para el tren más largo",

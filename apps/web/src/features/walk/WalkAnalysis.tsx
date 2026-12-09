@@ -33,13 +33,13 @@ import {
   type ProjectNetwork,
   railNetwork,
   ruleMinutes,
-  spacingGuidance,
   stopPoints,
   streetNetwork,
   studyArea,
   stopTiles,
   walkSettings,
 } from "./model";
+import { ownSpacing, spacingRange } from "./spacingChecks";
 import type {
   CatchmentGeoJson,
   CoverageResult,
@@ -207,6 +207,8 @@ export function WalkAnalysis({
   const spacingInputs = inputKey({
     lines: linesKey,
     settings: { ...walkSettings(preferences, stepFree), walk_slope_k: undefined },
+    // The project's own stop spacing ranges (Project preferences → Design rules); absent when it set none.
+    spacing: ownSpacing(preferences),
   });
   const keptCoverage = useSavedResult<SavedCoverage>(results, "walk-coverage", coverageInputs, canSave);
   const keptSpacing = useSavedResult<LineSpacing[]>(results, "stop-spacing", spacingInputs, canSave);
@@ -253,7 +255,7 @@ export function WalkAnalysis({
       try {
         const out: LineSpacing[] = [];
         for (const line of network.lines) {
-          const g = spacingGuidance(line.mode);
+          const g = spacingRange(line.mode, preferences);
           for (const [i, d] of line.directions.entries()) {
             const stops = d.stops.flatMap((id) => {
               const s = names.get(id);
@@ -263,7 +265,7 @@ export function WalkAnalysis({
             const result = await e.spacing({
               stops,
               route: d.route,
-              guidance_m: g ? [g[0], g[2]] : null,
+              guidance_m: g,
               settings,
             });
             out.push({ line, direction: i, result });
@@ -694,6 +696,7 @@ export function WalkAnalysis({
             names={names}
             onPick={flyTo}
             onFoot={coverage.kind === "done"}
+            range={spacingRange(s.line.mode, preferences)}
           />
         ))}
         {!!spacing?.length && coverage.kind !== "done" && (
@@ -710,16 +713,18 @@ function SpacingCard({
   names,
   onPick,
   onFoot,
+  range: g,
 }: {
   item: LineSpacing;
   directions: number;
   names: Map<string, { name: string; lonlat: LonLat }>;
   onPick: (at: LonLat) => void;
   onFoot: boolean;
+  /** The stop spacing range of the line's mode, m (the project's or the library's), or null. */
+  range: [number, number] | null;
 }) {
   const { t } = useI18n();
   const { line, result } = item;
-  const g = spacingGuidance(line.mode);
   const m = (v: number) => formatInt(Math.round(v));
   const modeKey = `mode.${line.mode}`;
   const flagged = result.segments.filter((s) => s.flag);
@@ -740,7 +745,7 @@ function SpacingCard({
           max: m(result.along.max),
         })}
       </p>
-      {g && <p className="text-slate-500">{t("spacing.guidance", { low: m(g[0]), high: m(g[2]) })}</p>}
+      {g && <p className="text-slate-500">{t("spacing.guidance", { low: m(g[0]), high: m(g[1]) })}</p>}
       {g && (
         <p className={flagged.length ? "text-amber-800" : "text-emerald-700"}>
           {flagged.length
