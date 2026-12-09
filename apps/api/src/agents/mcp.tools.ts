@@ -35,7 +35,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.33.0";
+export const TOOLS_VERSION = "0.34.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
