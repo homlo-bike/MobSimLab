@@ -175,6 +175,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "in its top bar like another person, and on the map at the places your calls name; read_live_project tells " +
         "you who is there, what they have selected and the checks their pages show and your person's console lines, so you can " +
         "work along with them; " +
+        "see and turn on or off the plugins a project uses with list_project_plugins and set_project_plugin; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. Each session " +
