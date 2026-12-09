@@ -194,6 +194,14 @@ export const editorsTa = {
   "rail.signalName": "சமிக்ஞையின் பெயர்",
   "rail.turnRound": "திருப்பு (F)",
   "rail.deleteSignal": "சமிக்ஞையை நீக்கு (Del)",
+  "rail.changeover": "அமைப்பு மாற்றப் புள்ளி",
+  "rail.changeover.joins": "இங்கு சந்திக்கும் அமைப்புகள்: {modes}",
+  "rail.changeover.name": "அமைப்பு மாற்றப் புள்ளியின் பெயர்",
+  "rail.changeover.modes": "கடந்து செல்லக்கூடிய ரயில் அமைப்புகள்",
+  "rail.changeover.modesHint": "எதுவும் தேர்வு செய்யப்படவில்லை: இங்கு இணையும் ஒவ்வொரு ரயில் அமைப்பும்.",
+  "rail.changeover.vehicles": "கடந்து செல்லக்கூடிய வாகனங்கள்",
+  "rail.changeover.vehiclesHint": "எதுவும் தேர்வு செய்யப்படவில்லை: இந்த ரயில் அமைப்புகளின் எந்த வாகனமும்.",
+  "rail.deleteChangeover": "அமைப்பு மாற்றப் புள்ளியை நீக்கு (Del)",
   "rail.deleteStation": "நிலையத்தை நீக்கு (Del)",
   "rail.deleteTrack": "தண்டவாளத்தை நீக்கு (Del)",
   "rail.deleteSwitch": "சுவிட்சை நீக்கு (Del)",
@@ -400,6 +408,8 @@ export const editorsTa = {
   "rail.hint.crossover": "கிராஸ்ஓவர் வைக்க இரட்டைத் தண்டவாளத்தைக் கிளிக் செய்யவும்.",
   "rail.hint.signal":
     "சமிக்ஞையை வைக்க தண்டவாளத்தைக் கிளிக் செய்யவும். F தேர்ந்தெடுத்த சமிக்ஞையைத் திருப்பும்.",
+  "rail.hint.changeover":
+    "இரண்டு ரயில் அமைப்புகளின் தண்டவாளங்கள் வேண்டுமென்றே இணையும் இடத்தில் (எ.கா. டிராம்-ரயில் இணைப்பு) கிளிக் செய்து அமைப்பு மாற்றப் புள்ளியைக் குறிக்கவும்.",
   "rail.hint.pan": "வரைபடத்தை நகர்த்த இழுக்கவும்.",
   "rail.hint.line":
     "ரயில் நிற்கும் வரிசையில் வழித்தட நிலையங்களைக் கிளிக் செய்யவும். Enter அல்லது Esc வழித்தடத்தை முடிக்கும்.",
@@ -460,6 +470,7 @@ export const editorsTa = {
   "rail.tool.turnout": "டர்ன்அவுட்",
   "rail.tool.crossover": "கிராஸ்ஓவர்",
   "rail.tool.signal": "சமிக்ஞை",
+  "rail.tool.changeover": "அமைப்பு மாற்றம்",
   "rail.tool.pan": "வரைபடத்தை நகர்த்து",
   "rail.tool.line": "சேவை வழித்தடத்தை உருவாக்கு",
   "rail.osmUnauthorised": "உள்ள ரயில்பாதைகளை ஏற்ற உள்நுழையவும்.",

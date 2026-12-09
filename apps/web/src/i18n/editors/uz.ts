@@ -191,6 +191,15 @@ export const editorsUz = {
   "rail.signalName": "Svetofor nomi",
   "rail.turnRound": "Burish (F)",
   "rail.deleteSignal": "Svetoforni oʻchirish (Del)",
+  "rail.changeover": "Tizim almashinuvi nuqtasi",
+  "rail.changeover.joins": "Bu yerda ulanadigan tizimlar: {modes}",
+  "rail.changeover.name": "Tizim almashinuvi nuqtasi nomi",
+  "rail.changeover.modes": "Oʻtishi mumkin boʻlgan temir yoʻl tizimlari",
+  "rail.changeover.modesHint": "Hech narsa belgilanmagan: bu yerda ulanadigan har bir temir yoʻl tizimi.",
+  "rail.changeover.vehicles": "Oʻtishi mumkin boʻlgan transport vositalari",
+  "rail.changeover.vehiclesHint":
+    "Hech narsa belgilanmagan: bu temir yoʻl tizimlarining har qanday transport vositasi.",
+  "rail.deleteChangeover": "Tizim almashinuvi nuqtasini oʻchirish (Del)",
   "rail.deleteStation": "Stansiyani oʻchirish (Del)",
   "rail.deleteTrack": "Yoʻlni oʻchirish (Del)",
   "rail.deleteSwitch": "Strelkani oʻchirish (Del)",
@@ -392,6 +401,8 @@ export const editorsUz = {
     "Ikki yo'lli liniyaning poyezdlar ikki yo'nalishda foydalanadigan bitta yo'l sifatida quriladigan qismi, masalan, tor ko'prik. Har bir uchidagi o'tish strelkasi ikki yo'lni bog'laydi; uchastka yo'l uchlaridan bitta o'tish uzunligicha uzoqda turadi.",
   "rail.hint.crossover": "Oʻtish yoʻlini qoʻyish uchun ikki yoʻlli liniyani bosing.",
   "rail.hint.signal": "Svetofor qoʻyish uchun yoʻlni bosing. F tanlangan svetoforni buradi.",
+  "rail.hint.changeover":
+    "Ikki temir yoʻl tizimining yoʻllari ataylab ulanadigan joyni (masalan, tramvay-poyezd ulanishi) bosib, tizim almashinuvi nuqtasini belgilang.",
   "rail.hint.pan": "Xaritani siljitish uchun torting.",
   "rail.hint.line":
     "Liniya stansiyalarini poyezd toʻxtaydigan tartibda bosing. Enter yoki Esc liniyani tugatadi.",
@@ -447,6 +458,7 @@ export const editorsUz = {
   "rail.tool.turnout": "Strelkali oʻtkazgich",
   "rail.tool.crossover": "Oʻtish yoʻli",
   "rail.tool.signal": "Svetofor",
+  "rail.tool.changeover": "Tizim almashinuvi",
   "rail.tool.pan": "Xaritani siljitish",
   "rail.tool.line": "Xizmat liniyasini yaratish",
   "rail.osmUnauthorised": "Mavjud temir yoʻllarni yuklash uchun tizimga kiring.",

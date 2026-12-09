@@ -118,6 +118,7 @@ export function useEditorKeys({
         b: "turnout",
         x: "crossover",
         g: "signal",
+        c: "changeover",
         h: "pan",
         l: "line",
       };

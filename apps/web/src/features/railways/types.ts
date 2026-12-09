@@ -188,6 +188,22 @@ export interface Signal {
   speed_kmh?: number | null;
 }
 
+/**
+ * A system changeover point: a place where tracks of two railway systems join on purpose (a tram-train link),
+ * with what may pass it. There, a join of two systems is information instead of a warning.
+ */
+export interface Changeover {
+  id: number;
+  name: string;
+  /** Local metres east and north. */
+  x: number;
+  y: number;
+  /** Railway systems whose trains may pass; empty or absent: those of the tracks that join here. */
+  modes?: RailMode[];
+  /** Catalogue vehicles (ids) that may pass; empty or absent: any vehicle of those systems. */
+  vehicles?: string[];
+}
+
 export interface Network {
   origin: LonLat;
   mode: RailMode;
@@ -213,6 +229,8 @@ export interface Network {
   lines?: ServiceLine[] | null;
   /** Findings the planner accepted, each with a reason; they then count as information. */
   accepted?: AcceptedFinding[];
+  /** System changeover points: where the planner joins tracks of two railway systems on purpose. */
+  changeovers?: Changeover[];
   /** The highest id the drawing ever gave, kept while it is above every id in use, so no id is given twice. */
   last_id?: number;
 }
@@ -579,6 +597,12 @@ export interface TurnoutOption {
 }
 
 /** Two tracks crossing; a same-level crossing is a conflict one train at a time may occupy. */
+export interface ChangeoverView {
+  id: number;
+  lonlat: LonLat;
+  joins: RailMode[];
+}
+
 export interface CrossingView {
   id: string;
   kind: "diamond" | "gradeseparated" | "clash";
@@ -710,6 +734,8 @@ export interface RailView {
   /** Design values and catalogue of every mode in the drawing. */
   modes: Partial<Record<RailMode, { params: ModeParams; turnouts: TurnoutOption[] }>>;
   crossings: CrossingView[];
+  /** System changeover points, with the railway systems that join at each (none: it marks no join). */
+  changeovers?: ChangeoverView[];
   level_crossings: LevelCrossingView[];
   signals: SignalView[];
   street_running: StreetRunningView[];

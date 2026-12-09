@@ -4,7 +4,8 @@ import type { NetworkCheckState, Publication } from "./ServiceLinesPanel";
 import type { IssueView, Level, LonLat, Network, Power, RailMode, RailView, Track, TrackUse } from "./types";
 
 /** Railway editing tools, as in the mockup. */
-export type RailTool = "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "pan" | "line";
+export type RailTool =
+  "select" | "station" | "track" | "turnout" | "crossover" | "signal" | "changeover" | "pan" | "line";
 
 /** Settings for the next track drawn. */
 export interface NewTrackOpts {
