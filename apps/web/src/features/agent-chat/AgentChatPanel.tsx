@@ -64,6 +64,9 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
   const [query, setQuery] = useState("");
   // null: the All tab; else the agent session of a private tab.
   const [channel, setChannel] = useState<string | null>(null);
+  // The message being edited, and its new text.
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const list = useRef<HTMLOListElement>(null);
   const input = useRef<HTMLInputElement>(null);
   // A tab per agent session in the project, and per older private chat still in the list (a session since removed).
@@ -78,6 +81,14 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
   const inTab = chat.messages.filter((m) => m.channel === channel);
   const shown = inTab.filter((m) => shows(m, filter, query.trim()));
   const newest = shown.at(-1)?.id;
+  const act = async (f: () => Promise<void>) => {
+    setError(null);
+    try {
+      await f();
+    } catch (x) {
+      setError(engineErrorText(x));
+    }
+  };
   useLayoutEffect(() => {
     const el = list.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -194,6 +205,27 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         data-testid="agent-chat"
         className="m-0 min-h-0 flex-1 list-none overflow-y-auto p-0 text-[13px]"
       >
+        {chat.hasOlder && (
+          <li className="px-3 py-1 text-center">
+            <button
+              type="button"
+              className="text-xs text-violet-800 underline"
+              disabled={loadingOlder}
+              onClick={() =>
+                void act(async () => {
+                  setLoadingOlder(true);
+                  try {
+                    await chat.loadOlder();
+                  } finally {
+                    setLoadingOlder(false);
+                  }
+                })
+              }
+            >
+              {t("agentChat.loadOlder")}
+            </button>
+          </li>
+        )}
         {inTab.length === 0 && (
           <li className="px-3 py-2 text-slate-500">
             {current
@@ -220,7 +252,63 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
             >
               {who(m)}
             </span>
-            <span className="break-words whitespace-pre-wrap text-slate-800">{m.body}</span>
+            {m.deleted ? (
+              <span className="text-slate-500 italic">{t("agentChat.deleted")}</span>
+            ) : editing?.id === m.id ? (
+              <form
+                className="flex items-center gap-1"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const text = editing.text.trim();
+                  if (!text) return;
+                  void act(async () => {
+                    await chat.edit(m.id, text);
+                    setEditing(null);
+                  });
+                }}
+              >
+                <input
+                  className="input min-w-0 flex-1"
+                  value={editing.text}
+                  maxLength={4000}
+                  aria-label={t("agentChat.editLabel")}
+                  onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
+                />
+                <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
+                  {t("agentChat.saveEdit")}
+                </button>
+                <button type="button" className="btn" onClick={() => setEditing(null)}>
+                  {t("agentChat.cancelEdit")}
+                </button>
+              </form>
+            ) : (
+              <span className="group flex items-baseline gap-2">
+                <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
+                  {m.body}
+                  {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
+                </span>
+                {m.canEdit && (
+                  <button
+                    type="button"
+                    className="text-xs text-slate-500 hover:text-violet-800"
+                    onClick={() => setEditing({ id: m.id, text: m.body })}
+                  >
+                    {t("agentChat.edit")}
+                  </button>
+                )}
+                {m.canDelete && (
+                  <button
+                    type="button"
+                    className="text-xs text-slate-500 hover:text-red-800"
+                    onClick={() => {
+                      if (window.confirm(t("agentChat.deleteConfirm"))) void act(() => chat.remove(m.id));
+                    }}
+                  >
+                    {t("agentChat.delete")}
+                  </button>
+                )}
+              </span>
+            )}
           </li>
         ))}
       </ol>

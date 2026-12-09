@@ -42,4 +42,14 @@ export const agentChatIg = {
     "Mkparịta ụka ọrụ a ghere oghe nye ndị otu niile: ndị ị gbakwunyere ebe a ga-agụkwa ozi ndị gara aga.",
   "agentChat.newAgentNote":
     "N'ọrụ ọ bụla ị họrọ, onye nnọchite anya na-agụ taabụ Niile nke mkparịta ụka ndị nnọchite anya, gụnyere ozi ndị gara aga, ma ebe ndị Owner meghere ya, ozi onye ọ bụla. Ọ dịghị mgbe ọ na-agụ taabụ nzuzo nke onye nnọchite anya ọzọ.",
+  "agentChat.loadOlder": "Bulite ozi ochie",
+  "agentChat.deleted": "Ehichapụla ozi",
+  "agentChat.editLabel": "Dezie ozi",
+  "agentChat.saveEdit": "Chekwaa",
+  "agentChat.cancelEdit": "Kagbuo",
+  "agentChat.edited": "(edeziri)",
+  "agentChat.edit": "Dezie",
+  "agentChat.deleteConfirm": "Hichapụ ozi a? A ga-ewepụ ederede ya maka onye ọ bụla.",
+  "agentChat.delete": "Hichapụ",
+  "agentChat.mentionCount": "{count} kpọrọ gị aha",
 } satisfies AgentChatMessages;

@@ -40,4 +40,14 @@ export const agentChatTr = {
     "Bu projenin sohbeti tüm üyelere açık: buraya eklediğiniz kişiler önceki mesajları da okur.",
   "agentChat.newAgentNote":
     "İşaretlediğiniz her projede ajan, ajan sohbetinin Tümü sekmesini önceki mesajlar dahil okur ve Owner'ların açtığı yerde herkesin mesajlarını da okur. Başka bir ajanın özel sekmesini asla okumaz.",
+  "agentChat.loadOlder": "Eski mesajları yükle",
+  "agentChat.deleted": "Mesaj silindi",
+  "agentChat.editLabel": "Mesajı düzenle",
+  "agentChat.saveEdit": "Kaydet",
+  "agentChat.cancelEdit": "İptal",
+  "agentChat.edited": "(düzenlendi)",
+  "agentChat.edit": "Düzenle",
+  "agentChat.deleteConfirm": "Bu mesaj silinsin mi? Metni herkes için kaldırılır.",
+  "agentChat.delete": "Sil",
+  "agentChat.mentionCount": "{count} sizi anıyor",
 } satisfies AgentChatMessages;

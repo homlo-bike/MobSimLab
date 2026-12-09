@@ -12,19 +12,27 @@ CREATE TABLE agent.chat_message (
   channel_id     uuid REFERENCES agent.connection (id) ON DELETE CASCADE,
   author         text NOT NULL CHECK (author IN ('person', 'agent')),
   agent_name     text CHECK (length(agent_name) BETWEEN 1 AND 200),
-  body           text NOT NULL CHECK (length(body) BETWEEN 1 AND 4000),
+  -- A deleted message keeps no text.
+  body           text NOT NULL CHECK (CASE WHEN deleted_at IS NULL THEN length(body) BETWEEN 1 AND 4000 ELSE body = '' END),
   -- The people and agent sessions the message @-mentions (directed at them; everyone in the tab still reads it).
   mention_users  uuid[] NOT NULL DEFAULT '{}' CHECK (cardinality(mention_users) <= 50),
   mention_agents uuid[] NOT NULL DEFAULT '{}' CHECK (cardinality(mention_agents) <= 50),
   created_at     timestamptz NOT NULL DEFAULT now(),
+  -- Its writer edited it, or its writer or a project Owner deleted it; changed_at orders both for readers.
+  edited_at      timestamptz,
+  deleted_at     timestamptz,
+  deleted_by     uuid REFERENCES iam."user" (id) ON DELETE SET NULL,
+  changed_at     timestamptz,
   CHECK ((author = 'agent') = (agent_name IS NOT NULL))
 );
 CREATE INDEX chat_message_chat_idx ON agent.chat_message (project_id, user_id, id);
 CREATE INDEX chat_message_shared_idx ON agent.chat_message (project_id, id) WHERE channel_id IS NULL;
+CREATE INDEX chat_message_changed_idx ON agent.chat_message (project_id, changed_at) WHERE changed_at IS NOT NULL;
 CREATE INDEX chat_message_connection_idx ON agent.chat_message (connection_id) WHERE connection_id IS NOT NULL;
 
 -- Owners open the shared tab to every member and all their agent sessions in the project.
 ALTER TABLE project.project ADD COLUMN agent_chat_shared boolean NOT NULL DEFAULT false;
 
 GRANT SELECT, INSERT ON agent.chat_message TO mobsimlab_app;
+GRANT UPDATE (body, edited_at, deleted_at, deleted_by, changed_at) ON agent.chat_message TO mobsimlab_app;
 GRANT USAGE ON SEQUENCE agent.chat_message_id_seq TO mobsimlab_app;

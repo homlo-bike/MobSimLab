@@ -42,4 +42,14 @@ export const agentChatPt = {
     "O chat deste projeto está aberto a todos os membros: as pessoas que adicionar aqui também leem as mensagens anteriores.",
   "agentChat.newAgentNote":
     "Em cada projeto marcado, o agente lê a aba Todos do chat de agentes, incluindo mensagens anteriores, e, onde os Owners a abriram, as mensagens de todos. Nunca lê a aba privada de outro agente.",
+  "agentChat.loadOlder": "Carregar mensagens anteriores",
+  "agentChat.deleted": "Mensagem eliminada",
+  "agentChat.editLabel": "Editar a mensagem",
+  "agentChat.saveEdit": "Guardar",
+  "agentChat.cancelEdit": "Cancelar",
+  "agentChat.edited": "(editada)",
+  "agentChat.edit": "Editar",
+  "agentChat.deleteConfirm": "Eliminar esta mensagem? O texto é removido para todos.",
+  "agentChat.delete": "Eliminar",
+  "agentChat.mentionCount": "{count} mencionam você",
 } satisfies AgentChatMessages;

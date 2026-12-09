@@ -42,4 +42,14 @@ export const agentChatZu = {
     "Ingxoxo yale phrojekthi ivulelwe wonke amalungu: abantu obengeza lapha bazofunda nemilayezo yangaphambili.",
   "agentChat.newAgentNote":
     "Kuphrojekthi ngayinye oyikhethayo, umenzeli ufunda ithebhu ethi Konke yengxoxo yabamenzeli, kuhlanganise nemilayezo yangaphambili, futhi lapho ama-Owner eyivulile, imilayezo yawo wonke umuntu. Akaze afunde ithebhu engasese yomunye umenzeli.",
+  "agentChat.loadOlder": "Layisha imilayezo emidala",
+  "agentChat.deleted": "Umlayezo usuliwe",
+  "agentChat.editLabel": "Hlela umlayezo",
+  "agentChat.saveEdit": "Londoloza",
+  "agentChat.cancelEdit": "Khansela",
+  "agentChat.edited": "(uhleliwe)",
+  "agentChat.edit": "Hlela",
+  "agentChat.deleteConfirm": "Susa lo mlayezo? Umbhalo wawo uzosuswa kubo bonke.",
+  "agentChat.delete": "Susa",
+  "agentChat.mentionCount": "{count} ezikushoyo",
 } satisfies AgentChatMessages;

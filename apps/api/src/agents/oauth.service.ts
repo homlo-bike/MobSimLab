@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { Inject, Injectable, Logger } from "@nestjs/common";
+import { BadRequestException, Inject, Injectable, Logger } from "@nestjs/common";
 import { sql } from "kysely";
 import { AuditService } from "../audit/audit.service";
 import { APP_CONFIG } from "../config/config.module";
@@ -842,7 +842,10 @@ export class OAuthService {
   }
 
   /**
-   * Purpose: set what one of the user's live connections may do. Projects not listed lose their own setting.
+   * Purpose: set what one of the user's live connections may do. Projects not listed lose their own setting. For a
+   * projects session the listed projects become the session's projects (1 to 50 the person is a member of): the
+   * person adds or removes projects without connecting again; the agent reaches the new set from its next call.
+   * Throws: 400 when a projects session would have no project, or a project is not the person's.
    * Output: the settings as connectionSettings gives them, or null when the connection is not the user's.
    * Side effects: audit `agent.settings_changed` with the settings before and after; the agent is held to the
    * new ones from its next call.
@@ -854,7 +857,35 @@ export class OAuthService {
   ) {
     const before = await this.connectionSettings(meta.userId, connectionId);
     if (!before) return null;
+    let session: string[] | null = null;
+    if (before.session === "projects") {
+      if (next.projects.length === 0)
+        throw new BadRequestException(
+          "A session keeps at least one project; to end it, revoke the connection.",
+        );
+      try {
+        session = await this.sessionOf(
+          meta.userId,
+          next.projects.map((x) => x.projectId),
+        );
+      } catch (e) {
+        if (e instanceof OAuthError) throw new BadRequestException(e.description);
+        throw e;
+      }
+    }
     await this.db.transaction().execute(async (tx) => {
+      if (session) {
+        await tx
+          .deleteFrom("agent.session_project")
+          .where("connection_id", "=", connectionId)
+          .where("project_id", "not in", session)
+          .execute();
+        await tx
+          .insertInto("agent.session_project")
+          .values(session.map((project_id) => ({ connection_id: connectionId, project_id })))
+          .onConflict((oc) => oc.columns(["connection_id", "project_id"]).doNothing())
+          .execute();
+      }
       await tx
         .updateTable("agent.connection")
         .set({
@@ -867,8 +898,7 @@ export class OAuthService {
       await tx.deleteFrom("agent.connection_project").where("connection_id", "=", connectionId).execute();
       // Only projects the person is a member of can have their own setting, and for a projects session only its
       // own projects.
-      const inSession =
-        before.session === "projects" ? new Set(before.projects.map((p) => p.projectId)) : null;
+      const inSession = session ? new Set(session) : null;
       const mine = next.projects.length
         ? new Set(
             (

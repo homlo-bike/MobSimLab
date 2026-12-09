@@ -61,7 +61,7 @@ export function agentSession(): readonly string[] | null | undefined {
 
 /** Why an agent session is refused a project outside it, or a scenario of one. */
 export const OTHER_PROJECT =
-  "this agent session works only in the projects its person chose when connecting it; to work in another project, ask them to connect a session for it";
+  "this agent session works only in the projects its person chose for it; to work in another project, ask them to add it to this session under Connected agents";
 /** Why an account session is refused project data. */
 export const ACCOUNT_SESSION =
   "this is an account session: it may only list, create, copy and open project files; to work in a project, connect a session to that project";

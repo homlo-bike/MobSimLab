@@ -40,4 +40,14 @@ export const agentChatTe = {
     "ఈ ప్రాజెక్ట్ చాట్ సభ్యులందరికీ తెరిచి ఉంది: ఇక్కడ చేర్చిన వ్యక్తులు మునుపటి సందేశాలనూ చదువుతారు.",
   "agentChat.newAgentNote":
     "మీరు ఎంచుకున్న ప్రతి ప్రాజెక్ట్‌లో ఏజెంట్ ఏజెంట్ చాట్ అన్నీ ట్యాబ్‌ను మునుపటి సందేశాలతో చదువుతుంది; Owner తెరిచిన చోట అందరి సందేశాలనూ చదువుతుంది. మరో ఏజెంట్ ప్రైవేట్ ట్యాబ్‌ను ఎప్పుడూ చదవదు.",
+  "agentChat.loadOlder": "పాత సందేశాలు లోడ్ చేయండి",
+  "agentChat.deleted": "సందేశం తొలగించబడింది",
+  "agentChat.editLabel": "సందేశాన్ని సవరించండి",
+  "agentChat.saveEdit": "సేవ్ చేయండి",
+  "agentChat.cancelEdit": "రద్దు చేయండి",
+  "agentChat.edited": "(సవరించబడింది)",
+  "agentChat.edit": "సవరించు",
+  "agentChat.deleteConfirm": "ఈ సందేశాన్ని తొలగించాలా? దీని పాఠ్యం అందరికీ తొలగిపోతుంది.",
+  "agentChat.delete": "తొలగించు",
+  "agentChat.mentionCount": "{count} మిమ్మల్ని ప్రస్తావించాయి",
 } satisfies AgentChatMessages;

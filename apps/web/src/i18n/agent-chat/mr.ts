@@ -40,4 +40,14 @@ export const agentChatMr = {
     "या प्रकल्पाचा चॅट सर्व सदस्यांसाठी खुला आहे: इथे जोडलेले लोक आधीचे संदेशही वाचतील.",
   "agentChat.newAgentNote":
     "प्रत्येक निवडलेल्या प्रकल्पात एजंट एजंट चॅटचा सर्व टॅब आधीच्या संदेशांसह वाचतो, आणि जिथे Owner नी तो उघडला आहे तिथे सर्वांचे संदेश. तो कधीही दुसऱ्या एजंटचा खाजगी टॅब वाचत नाही.",
+  "agentChat.loadOlder": "जुने संदेश लोड करा",
+  "agentChat.deleted": "संदेश हटवला",
+  "agentChat.editLabel": "संदेश संपादित करा",
+  "agentChat.saveEdit": "जतन करा",
+  "agentChat.cancelEdit": "रद्द करा",
+  "agentChat.edited": "(संपादित)",
+  "agentChat.edit": "संपादित करा",
+  "agentChat.deleteConfirm": "हा संदेश हटवायचा? त्याचा मजकूर सर्वांसाठी काढला जाईल.",
+  "agentChat.delete": "हटवा",
+  "agentChat.mentionCount": "{count} मध्ये तुमचा उल्लेख",
 } satisfies AgentChatMessages;

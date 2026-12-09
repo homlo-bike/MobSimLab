@@ -155,12 +155,11 @@ describe("agent connection settings", () => {
     const set = await settings(a.id, {
       projects: [
         { projectId: readOnly, access: "read" },
-        { projectId: other, access: "write" },
+        { projectId: open, access: "write" },
       ],
     });
     expect(set.status).toBe(200);
     expect(set.body.session).toBe("projects");
-    // Only the session's own projects have a setting; the other project is not added to it.
     expect(set.body.projects).toEqual([
       { projectId: open, name: "Also in the session", access: "write" },
       { projectId: readOnly, name: "Read only for agents", access: "read" },
@@ -204,6 +203,36 @@ describe("agent connection settings", () => {
     expect(edit.error).toBe(false);
   });
 
+  it("adds and removes a session's projects from its settings, keeping at least one of the person's", async () => {
+    const first = await project("Session first");
+    const added = await project("Added later");
+    const a = await agent([first]);
+    expect((await tool(a.token, "get_project", { project_id: added })).text).toBe(OTHER_PROJECT);
+    const grown = await settings(a.id, {
+      projects: [
+        { projectId: first, access: "write" },
+        { projectId: added, access: "read" },
+      ],
+    });
+    expect(grown.status).toBe(200);
+    expect(grown.body.projects.map((p: { projectId: string }) => p.projectId).sort()).toEqual(
+      [first, added].sort(),
+    );
+    expect((await tool(a.token, "get_project", { project_id: added })).error).toBe(false);
+    // Removing a project takes it out of the session's reach.
+    expect((await settings(a.id, { projects: [{ projectId: added, access: "read" }] })).status).toBe(200);
+    expect((await tool(a.token, "get_project", { project_id: first })).text).toBe(OTHER_PROJECT);
+    // A session keeps a project, and only one of its person's.
+    expect((await settings(a.id, { projects: [] })).status).toBe(400);
+    expect(
+      (
+        await settings(a.id, {
+          projects: [{ projectId: "00000000-0000-4000-8000-000000000001", access: "write" }],
+        })
+      ).status,
+    ).toBe(400);
+  });
+
   it("refuses a session for a project its person is not a member of, and one without its choice", async () => {
     const r = await as("alice").post("/api/agents/tokens", {
       name: "elsewhere",
@@ -237,7 +266,9 @@ describe("agent connection settings", () => {
   it("holds an agent to its daily run limit", async () => {
     const pid = await project("Daily limit");
     const a = await agent([pid]);
-    expect((await settings(a.id, { runsPerDay: 1 })).status).toBe(200);
+    // A session lists its projects in every save of its settings.
+    const own = [{ projectId: pid, access: "write" }];
+    expect((await settings(a.id, { projects: own, runsPerDay: 1 })).status).toBe(200);
     const start = () =>
       tool(a.token, "start_run", { project_id: pid, network: { kind: "example" }, params: AM });
     const first = await start();
@@ -248,11 +279,11 @@ describe("agent connection settings", () => {
     expect(second.text).toContain("daily limit is 1");
     expect((await as("alice").get(`/api/agents/connections/${a.id}/settings`)).body.used.runs).toBe(1);
     // A compute limit of 0 minutes stops every run.
-    expect((await settings(a.id, { computeMinutesPerDay: 0 })).status).toBe(200);
+    expect((await settings(a.id, { projects: own, computeMinutesPerDay: 0 })).status).toBe(200);
     const third = await start();
     expect(third.error).toBe(true);
     expect(third.text).toContain("worker minutes");
-    expect((await settings(a.id, {})).status).toBe(200);
+    expect((await settings(a.id, { projects: own })).status).toBe(200);
     expect((await start()).error).toBe(false);
   });
 

@@ -41,4 +41,14 @@ export const agentChatUr = {
     "اس پروجیکٹ کی چیٹ تمام اراکین کے لیے کھلی ہے: یہاں شامل کیے گئے لوگ پچھلے پیغامات بھی پڑھیں گے۔",
   "agentChat.newAgentNote":
     "ہر منتخب پروجیکٹ میں ایجنٹ ایجنٹ چیٹ کا سب ٹیب پچھلے پیغامات سمیت پڑھتا ہے، اور جہاں Owner نے اسے کھولا ہو، سب کے پیغامات۔ یہ کبھی کسی دوسرے ایجنٹ کا نجی ٹیب نہیں پڑھتا۔",
+  "agentChat.loadOlder": "پرانے پیغامات لوڈ کریں",
+  "agentChat.deleted": "پیغام حذف ہو گیا",
+  "agentChat.editLabel": "پیغام میں ترمیم کریں",
+  "agentChat.saveEdit": "محفوظ کریں",
+  "agentChat.cancelEdit": "منسوخ کریں",
+  "agentChat.edited": "(ترمیم شدہ)",
+  "agentChat.edit": "ترمیم",
+  "agentChat.deleteConfirm": "یہ پیغام حذف کریں؟ اس کا متن سب کے لیے ہٹ جائے گا۔",
+  "agentChat.delete": "حذف کریں",
+  "agentChat.mentionCount": "{count} میں آپ کا ذکر",
 } satisfies AgentChatMessages;

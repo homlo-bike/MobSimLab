@@ -41,4 +41,14 @@ export const agentChatPl = {
     "Czat tego projektu jest otwarty dla wszystkich członków: dodane tu osoby czytają też wcześniejsze wiadomości.",
   "agentChat.newAgentNote":
     "W każdym zaznaczonym projekcie agent czyta kartę Wszyscy czatu agentów, także wcześniejsze wiadomości, a tam, gdzie Ownerzy ją otworzyli, wiadomości wszystkich. Nigdy nie czyta prywatnej karty innego agenta.",
+  "agentChat.loadOlder": "Wczytaj starsze wiadomości",
+  "agentChat.deleted": "Wiadomość usunięta",
+  "agentChat.editLabel": "Edytuj wiadomość",
+  "agentChat.saveEdit": "Zapisz",
+  "agentChat.cancelEdit": "Anuluj",
+  "agentChat.edited": "(edytowano)",
+  "agentChat.edit": "Edytuj",
+  "agentChat.deleteConfirm": "Usunąć tę wiadomość? Jej treść zniknie dla wszystkich.",
+  "agentChat.delete": "Usuń",
+  "agentChat.mentionCount": "Wzmianki o tobie: {count}",
 } satisfies AgentChatMessages;

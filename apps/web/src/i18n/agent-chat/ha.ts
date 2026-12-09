@@ -41,4 +41,14 @@ export const agentChatHa = {
     "Hirar wannan aiki a buɗe take ga duk membobi: mutanen da kuka ƙara a nan za su karanta saƙonnin baya ma.",
   "agentChat.newAgentNote":
     "A kowane aikin da kuka zaɓa, wakili yana karanta shafin Duka na hirar wakilai, har da saƙonnin baya, kuma inda Owner suka buɗe shi, saƙonnin kowa. Ba ya taɓa karanta shafin sirri na wani wakili.",
+  "agentChat.loadOlder": "Loda tsofaffin saƙonni",
+  "agentChat.deleted": "An goge saƙo",
+  "agentChat.editLabel": "Gyara saƙon",
+  "agentChat.saveEdit": "Ajiye",
+  "agentChat.cancelEdit": "Soke",
+  "agentChat.edited": "(an gyara)",
+  "agentChat.edit": "Gyara",
+  "agentChat.deleteConfirm": "A goge wannan saƙo? Za a cire rubutunsa ga kowa.",
+  "agentChat.delete": "Goge",
+  "agentChat.mentionCount": "{count} sun ambace ka",
 } satisfies AgentChatMessages;

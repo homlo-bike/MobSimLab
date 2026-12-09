@@ -44,6 +44,16 @@ export const agentChatEn = {
     "This project's chat is open to every member: people you add here can read its earlier messages too.",
   "agentChat.newAgentNote":
     "In each project you tick, the agent reads the All tab of the Agents chat, including earlier messages, and, where the project's Owners opened it, everyone's messages there. It never reads another agent's private tab.",
+  "agentChat.loadOlder": "Load older messages",
+  "agentChat.deleted": "Message deleted",
+  "agentChat.editLabel": "Edit the message",
+  "agentChat.saveEdit": "Save",
+  "agentChat.cancelEdit": "Cancel",
+  "agentChat.edited": "(edited)",
+  "agentChat.edit": "Edit",
+  "agentChat.deleteConfirm": "Delete this message? Its text is removed for everyone.",
+  "agentChat.delete": "Delete",
+  "agentChat.mentionCount": "{count} mentioning you",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

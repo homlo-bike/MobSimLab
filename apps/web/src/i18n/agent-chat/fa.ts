@@ -40,4 +40,14 @@ export const agentChatFa = {
     "گفتگوی این پروژه برای همهٔ اعضا باز است: کسانی که اینجا می‌افزایید پیام‌های پیشین را هم می‌خوانند.",
   "agentChat.newAgentNote":
     "در هر پروژه‌ای که علامت می‌زنید، عامل زبانهٔ همهٔ گفتگوی عامل‌ها را با پیام‌های پیشین می‌خواند و جایی که مالکان آن را باز کرده‌اند، پیام‌های همه را. هرگز زبانهٔ خصوصی عامل دیگری را نمی‌خواند.",
+  "agentChat.loadOlder": "بارگذاری پیام‌های قدیمی‌تر",
+  "agentChat.deleted": "پیام حذف شد",
+  "agentChat.editLabel": "ویرایش پیام",
+  "agentChat.saveEdit": "ذخیره",
+  "agentChat.cancelEdit": "لغو",
+  "agentChat.edited": "(ویرایش‌شده)",
+  "agentChat.edit": "ویرایش",
+  "agentChat.deleteConfirm": "این پیام حذف شود؟ متن آن برای همه پاک می‌شود.",
+  "agentChat.delete": "حذف",
+  "agentChat.mentionCount": "{count} به شما اشاره دارند",
 } satisfies AgentChatMessages;

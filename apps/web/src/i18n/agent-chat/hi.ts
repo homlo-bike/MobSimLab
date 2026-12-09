@@ -41,4 +41,14 @@ export const agentChatHi = {
     "इस प्रोजेक्ट की चैट सभी सदस्यों के लिए खुली है: यहाँ जोड़े गए लोग पिछले संदेश भी पढ़ेंगे।",
   "agentChat.newAgentNote":
     "हर चुने गए प्रोजेक्ट में एजेंट एजेंट चैट का सब टैब पिछले संदेशों सहित पढ़ता है, और जहाँ Owner ने उसे खोला है, सबके संदेश। वह कभी किसी दूसरे एजेंट का निजी टैब नहीं पढ़ता।",
+  "agentChat.loadOlder": "पुराने संदेश लोड करें",
+  "agentChat.deleted": "संदेश हटाया गया",
+  "agentChat.editLabel": "संदेश संपादित करें",
+  "agentChat.saveEdit": "सहेजें",
+  "agentChat.cancelEdit": "रद्द करें",
+  "agentChat.edited": "(संपादित)",
+  "agentChat.edit": "संपादित करें",
+  "agentChat.deleteConfirm": "यह संदेश हटाएँ? इसका पाठ सबके लिए हट जाएगा।",
+  "agentChat.delete": "हटाएँ",
+  "agentChat.mentionCount": "{count} में आपका उल्लेख",
 } satisfies AgentChatMessages;

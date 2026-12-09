@@ -38,4 +38,14 @@ export const agentChatAm = {
   "agentChat.newMemberNote": "የዚህ ፕሮጀክት ውይይት ለአባላት ሁሉ ክፍት ነው፤ እዚህ የሚያክሏቸው ሰዎች የቀደሙ መልእክቶችንም ያነባሉ።",
   "agentChat.newAgentNote":
     "በመረጡት እያንዳንዱ ፕሮጀክት ወኪሉ የወኪሎች ውይይት ሁሉም ትርን ከቀደሙ መልእክቶች ጋር ያነባል፤ Owner በከፈቱበት ደግሞ የሁሉንም መልእክቶች። የሌላ ወኪልን የግል ትር ፈጽሞ አያነብም።",
+  "agentChat.loadOlder": "የቆዩ መልእክቶችን ጫን",
+  "agentChat.deleted": "መልእክቱ ተሰርዟል",
+  "agentChat.editLabel": "መልእክቱን አርትዕ",
+  "agentChat.saveEdit": "አስቀምጥ",
+  "agentChat.cancelEdit": "ሰርዝ",
+  "agentChat.edited": "(ተስተካክሏል)",
+  "agentChat.edit": "አርትዕ",
+  "agentChat.deleteConfirm": "ይህ መልእክት ይሰረዝ? ጽሑፉ ለሁሉም ይወገዳል።",
+  "agentChat.delete": "ሰርዝ",
+  "agentChat.mentionCount": "{count} እርስዎን ጠቅሰዋል",
 } satisfies AgentChatMessages;

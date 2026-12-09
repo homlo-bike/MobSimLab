@@ -42,4 +42,14 @@ export const agentChatDe = {
     "Der Chat dieses Projekts ist für alle Mitglieder offen: Personen, die Sie hier hinzufügen, lesen auch frühere Nachrichten.",
   "agentChat.newAgentNote":
     "In jedem angekreuzten Projekt liest der Agent den Tab Alle im Agenten-Chat, auch frühere Nachrichten, und wo die Owner ihn geöffnet haben, die Nachrichten aller. Private Tabs anderer Agenten liest er nie.",
+  "agentChat.loadOlder": "Ältere Nachrichten laden",
+  "agentChat.deleted": "Nachricht gelöscht",
+  "agentChat.editLabel": "Nachricht bearbeiten",
+  "agentChat.saveEdit": "Speichern",
+  "agentChat.cancelEdit": "Abbrechen",
+  "agentChat.edited": "(bearbeitet)",
+  "agentChat.edit": "Bearbeiten",
+  "agentChat.deleteConfirm": "Diese Nachricht löschen? Ihr Text wird für alle entfernt.",
+  "agentChat.delete": "Löschen",
+  "agentChat.mentionCount": "{count} erwähnen Sie",
 } satisfies AgentChatMessages;

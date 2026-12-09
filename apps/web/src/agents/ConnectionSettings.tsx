@@ -119,7 +119,8 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
         <h4 className="caps">{t("agentx.projects")}</h4>
         <p className="text-slate-600">{t("agentx.accessHelp")}</p>
         <p className="text-slate-600">{t("agentx.proposeHelp")}</p>
-        {/* A projects session lists exactly its own projects: each has a setting, none is added or removed. */}
+        {/* A projects session lists exactly its own projects, each with a setting; adding or removing one changes
+            the projects the session reaches (at least one stays). */}
         <ul className="space-y-1" data-testid={bound ? "bound-projects" : undefined}>
           {s.projects.map((p) => (
             <li key={p.projectId} className="flex flex-wrap items-center gap-2">
@@ -132,15 +133,14 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
                   }),
                 p.name,
               )}
-              {!bound && (
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={() => change({ projects: s.projects.filter((x) => x.projectId !== p.projectId) })}
-                >
-                  {t("agentx.remove")}
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn"
+                disabled={bound && s.projects.length <= 1}
+                onClick={() => change({ projects: s.projects.filter((x) => x.projectId !== p.projectId) })}
+              >
+                {t("agentx.remove")}
+              </button>
             </li>
           ))}
           {!bound && (
@@ -150,43 +150,46 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
             </li>
           )}
         </ul>
-        {!bound && (
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              className={`${select} min-w-0 flex-1`}
-              aria-label={t("agentx.addProject")}
-              value={adding}
-              onChange={(e) => setAdding(e.target.value)}
-            >
-              <option value="">{t("agentx.addProject")}</option>
-              {projects
-                .filter((p) => !listed.has(p.id))
-                .map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-            </select>
-            <button
-              type="button"
-              className="btn"
-              disabled={!adding}
-              onClick={() => {
-                const p = projects.find((x) => x.id === adding);
-                if (!p) return;
-                change({
-                  projects: [
-                    ...s.projects,
-                    { projectId: p.id, name: p.name, access: s.defaultAccess === "write" ? "read" : "write" },
-                  ],
-                });
-                setAdding("");
-              }}
-            >
-              {t("agentx.add")}
-            </button>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            className={`${select} min-w-0 flex-1`}
+            aria-label={t("agentx.addProject")}
+            value={adding}
+            onChange={(e) => setAdding(e.target.value)}
+          >
+            <option value="">{t("agentx.addProject")}</option>
+            {projects
+              .filter((p) => !listed.has(p.id))
+              .map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+          </select>
+          <button
+            type="button"
+            className="btn"
+            disabled={!adding}
+            onClick={() => {
+              const p = projects.find((x) => x.id === adding);
+              if (!p) return;
+              change({
+                projects: [
+                  ...s.projects,
+                  {
+                    projectId: p.id,
+                    name: p.name,
+                    // A session's new project starts as its others did; elsewhere, as the opposite of Other projects.
+                    access: bound ? s.defaultAccess : s.defaultAccess === "write" ? "read" : "write",
+                  },
+                ],
+              });
+              setAdding("");
+            }}
+          >
+            {t("agentx.add")}
+          </button>
+        </div>
       </section>
       <section aria-label={t("agentx.limits")} className="space-y-2">
         <h4 className="caps">{t("agentx.limits")}</h4>

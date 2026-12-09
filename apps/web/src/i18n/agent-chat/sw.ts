@@ -42,4 +42,14 @@ export const agentChatSw = {
     "Gumzo la mradi huu liko wazi kwa wanachama wote: watu unaowaongeza hapa husoma ujumbe wa awali pia.",
   "agentChat.newAgentNote":
     "Katika kila mradi unaochagua, wakala husoma kichupo cha Yote cha gumzo la mawakala, pamoja na ujumbe wa awali, na pale Owner walipokifungua, ujumbe wa kila mtu. Kamwe hasomi kichupo cha faragha cha wakala mwingine.",
+  "agentChat.loadOlder": "Pakia ujumbe wa zamani",
+  "agentChat.deleted": "Ujumbe umefutwa",
+  "agentChat.editLabel": "Hariri ujumbe",
+  "agentChat.saveEdit": "Hifadhi",
+  "agentChat.cancelEdit": "Ghairi",
+  "agentChat.edited": "(umehaririwa)",
+  "agentChat.edit": "Hariri",
+  "agentChat.deleteConfirm": "Futa ujumbe huu? Maandishi yake yataondolewa kwa wote.",
+  "agentChat.delete": "Futa",
+  "agentChat.mentionCount": "{count} zinakutaja",
 } satisfies AgentChatMessages;

@@ -832,7 +832,11 @@ export function Workspace({
     () => (!STATIC_VIEWER && typeof api.agentChat === "function" ? api.agentChat(projectId) : null),
     [api, projectId],
   );
-  const agentChat = useAgentChat(chatApi, projectId);
+  const chatLive = useMemo(
+    () => ({ ping: live.chatPing, connected: live.connected }),
+    [live.chatPing, live.connected],
+  );
+  const agentChat = useAgentChat(chatApi, projectId, chatLive);
   // The new comments for the console's Comments tab (App settings), where comments can be followed.
   const consoleComments = noticesApi
     ? { notices, onOpenNotice: openNotice, objectLabel: noticeLabel }

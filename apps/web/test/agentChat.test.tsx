@@ -29,6 +29,10 @@ const msg = (
   mentions: { people: [], agents: [] },
   toReader: false,
   at: "2026-12-09T10:00:00Z",
+  editedAt: null,
+  deleted: false,
+  canEdit: author === "person",
+  canDelete: author === "person",
   ...o,
 });
 
@@ -40,6 +44,11 @@ const base = {
   canWriteShared: true,
   canUseAgents: true,
   setShared: vi.fn(async () => {}),
+  unseenMentions: 0,
+  hasOlder: false,
+  loadOlder: vi.fn(async () => {}),
+  edit: vi.fn(async () => {}),
+  remove: vi.fn(async () => {}),
 };
 
 describe("the console's Agents tab", () => {
@@ -84,21 +93,30 @@ describe("the console's Agents tab", () => {
 });
 
 describe("following the chat", () => {
-  it("loads the chat, asks for newer messages only, and is null when the person has no chat", async () => {
+  const NOW = "2026-12-09T10:00:05.000Z";
+  it("loads the chat, asks for newer messages and changes only, and is null when the person has no chat", async () => {
     const list = vi.fn(async (after: string | null) => ({
-      messages: after ? [] : [msg(1, "person", "Hi"), msg(2, "agent", "Hello")],
+      ...base,
+      messages: after
+        ? []
+        : [msg(1, "person", "Hi"), msg(2, "agent", "Hello", { mine: false, toReader: true })],
+      changes: after ? [msg(1, "person", "", { deleted: true })] : [],
+      hasOlder: false,
+      now: NOW,
     }));
     const post = vi.fn(async (text: string) => ({ message: msg(3, "person", text) }));
     const api = { list, post } as unknown as AgentChatApi;
     const { result } = renderHook(() => useAgentChat(api, "p1"));
     await waitFor(() => expect(result.current?.messages).toHaveLength(2));
     expect(result.current?.unseen).toBe(1);
+    expect(result.current?.unseenMentions).toBe(1);
     await act(async () => result.current!.send("More", null));
     expect(result.current?.messages.map((m) => m.body)).toEqual(["Hi", "Hello", "More"]);
-    // Opening the tab marks the agent's message seen.
+    // Opening the tab marks the agent's message seen, and reads again: an edit or deletion replaces the message.
     act(() => result.current!.setOpen(true));
     await waitFor(() => expect(result.current?.unseen).toBe(0));
-    await waitFor(() => expect(list).toHaveBeenCalledWith("2"));
+    await waitFor(() => expect(list).toHaveBeenCalledWith("2", NOW));
+    await waitFor(() => expect(result.current?.messages[0]?.deleted).toBe(true));
 
     const refused = {
       list: vi.fn(async () => Promise.reject(new Error("403"))),
@@ -107,6 +125,39 @@ describe("following the chat", () => {
     const none = renderHook(() => useAgentChat(refused, "p1"));
     await waitFor(() => expect(refused.list).toHaveBeenCalled());
     expect(none.result.current).toBeNull();
+  });
+
+  it("reads at once when the live connection pings, and loads older messages", async () => {
+    let newest = 302;
+    const list = vi.fn(async (after: string | null, _since?: string | null, before?: string | null) => ({
+      ...base,
+      messages: before
+        ? [msg(100, "agent", "old", { mine: false })]
+        : after
+          ? newest > Number(after)
+            ? [msg(newest, "agent", "new", { mine: false })]
+            : []
+          : [msg(301, "person", "Hi"), msg(302, "agent", "Hello", { mine: false })],
+      changes: [],
+      hasOlder: !before && !after,
+      now: NOW,
+    }));
+    const api = { list } as unknown as AgentChatApi;
+    const { result, rerender } = renderHook(
+      ({ ping }) => useAgentChat(api, "p1", { ping, connected: true }),
+      {
+        initialProps: { ping: 0 },
+      },
+    );
+    await waitFor(() => expect(result.current?.messages).toHaveLength(2));
+    expect(result.current?.hasOlder).toBe(true);
+    newest = 303;
+    rerender({ ping: 1 });
+    await waitFor(() => expect(result.current?.messages.map((m) => m.body)).toContain("new"));
+    await act(async () => result.current!.loadOlder());
+    expect(list).toHaveBeenCalledWith(null, null, "301");
+    expect(result.current?.messages[0]?.body).toBe("old");
+    expect(result.current?.hasOlder).toBe(false);
   });
 });
 
@@ -232,5 +283,56 @@ describe("Project preferences: the project chat", () => {
       ).disabled,
     ).toBe(true);
     expect(screen.getByText("Only the project's Owners change this.")).toBeTruthy();
+  });
+});
+
+describe("editing, deleting, older messages and the mention count", () => {
+  it("edits and deletes own messages, loads older ones, and shows mentions on the tab", async () => {
+    const edit = vi.fn(async () => {});
+    const remove = vi.fn(async () => {});
+    const loadOlder = vi.fn(async () => {});
+    vi.stubGlobal("confirm", () => true);
+    const c: AgentChat = {
+      ...base,
+      edit,
+      remove,
+      loadOlder,
+      hasOlder: true,
+      unseen: 2,
+      unseenMentions: 1,
+      messages: [
+        msg(1, "person", "My note"),
+        msg(2, "agent", "Agent note", { mine: false, canEdit: false, canDelete: false }),
+        msg(3, "person", "", { deleted: true, canEdit: false, canDelete: false }),
+        msg(4, "person", "Fixed text", { editedAt: "2026-12-09T10:01:00Z" }),
+      ],
+      send: vi.fn(async () => {}),
+      setOpen: vi.fn(),
+    };
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <MessageConsole agentChat={c} />
+      </MessageConsoleProvider>,
+    );
+    const tab = screen.getByTestId("console-agents-tab");
+    expect(tab.getAttribute("aria-label")).toBe("Agents: 2 new, 1 mentioning you");
+    expect(screen.getByTestId("console-agents-mentions").textContent).toBe("@1");
+    fireEvent.click(tab);
+    const log = screen.getByTestId("agent-chat");
+    expect(log.textContent).toContain("Message deleted");
+    expect(log.textContent).toContain("(edited)");
+    // Only own messages have Edit and Delete.
+    expect(screen.getAllByRole("button", { name: "Edit" })).toHaveLength(2);
+    fireEvent.click(screen.getAllByRole("button", { name: "Edit" })[0]!);
+    fireEvent.change(screen.getByRole("textbox", { name: "Edit the message" }), {
+      target: { value: "My new note" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(edit).toHaveBeenCalledWith("1", "My new note"));
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]!);
+    await waitFor(() => expect(remove).toHaveBeenCalledWith("1"));
+    fireEvent.click(screen.getByRole("button", { name: "Load older messages" }));
+    await waitFor(() => expect(loadOlder).toHaveBeenCalled());
+    vi.unstubAllGlobals();
   });
 });

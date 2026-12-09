@@ -15,4 +15,4 @@ CREATE TABLE agent.session_project (
 );
 CREATE INDEX session_project_project_idx ON agent.session_project (project_id);
 
-GRANT SELECT, INSERT ON agent.session_project TO mobsimlab_app;
+GRANT SELECT, INSERT, DELETE ON agent.session_project TO mobsimlab_app;

@@ -42,4 +42,14 @@ export const agentChatUz = {
     "Bu loyiha chati barcha a’zolarga ochiq: bu yerda qo‘shgan odamlaringiz oldingi xabarlarni ham o‘qiydi.",
   "agentChat.newAgentNote":
     "Belgilangan har bir loyihada agent agentlar chatining «Hammasi» varag‘ini oldingi xabarlar bilan o‘qiydi, Owner ochgan joyda esa hammaning xabarlarini. Boshqa agentning shaxsiy varag‘ini hech qachon o‘qimaydi.",
+  "agentChat.loadOlder": "Eskiroq xabarlarni yuklash",
+  "agentChat.deleted": "Xabar o‘chirildi",
+  "agentChat.editLabel": "Xabarni tahrirlash",
+  "agentChat.saveEdit": "Saqlash",
+  "agentChat.cancelEdit": "Bekor qilish",
+  "agentChat.edited": "(tahrirlangan)",
+  "agentChat.edit": "Tahrirlash",
+  "agentChat.deleteConfirm": "Bu xabar o‘chirilsinmi? Matni hamma uchun olib tashlanadi.",
+  "agentChat.delete": "O‘chirish",
+  "agentChat.mentionCount": "Sizni eslatgan: {count}",
 } satisfies AgentChatMessages;

@@ -142,6 +142,8 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
     ...(m.toReader ? { to_you: true } : {}),
     text: m.body,
     at: m.at,
+    ...(m.editedAt ? { edited: true } : {}),
+    ...(m.deleted ? { deleted: true } : {}),
   });
   h.server.registerTool(
     "read_chat_messages",
@@ -238,5 +240,44 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
         ),
       }),
     ),
+  );
+  const write = {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+  };
+  h.server.registerTool(
+    "edit_chat_message",
+    {
+      title: "Edit your chat message",
+      description:
+        "Change the text of a message this session wrote in the agents chat (its id from read_chat_messages or " +
+        "send_chat_message). Readers see that it was edited. Plain text, up to 4000 characters.",
+      inputSchema: {
+        project_id: projectId,
+        message_id: z.string().regex(/^\d{1,18}$/),
+        text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
+      },
+      annotations: write,
+    },
+    h.run("project:read", async (a: { project_id: string; message_id: string; text: string }) => ({
+      edited: brief(await chat.edit(actor, a.project_id, a.message_id, a.text, reader)),
+    })),
+  );
+  h.server.registerTool(
+    "delete_chat_message",
+    {
+      title: "Delete your chat message",
+      description:
+        "Delete a message this session wrote in the agents chat. Its text is removed; readers see that a message " +
+        "was deleted. You cannot delete other people's or agents' messages.",
+      inputSchema: { project_id: projectId, message_id: z.string().regex(/^\d{1,18}$/) },
+      annotations: { ...write, destructiveHint: true },
+    },
+    h.run("project:read", async (a: { project_id: string; message_id: string }) => {
+      await chat.remove(actor, a.project_id, a.message_id, reader);
+      return { deleted: a.message_id };
+    }),
   );
 }
