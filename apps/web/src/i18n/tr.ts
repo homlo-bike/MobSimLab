@@ -5,6 +5,7 @@ import { editorsTr } from "./editors/tr";
 import { cargoBikeTr } from "./cargo-bike/tr";
 import { commentsTr } from "./comments/tr";
 import { liveTr } from "./live/tr";
+import { agentExtrasTr } from "./agent-extras/tr";
 import { depotsTr } from "./depots/tr";
 import { lineDesignTr } from "./line-design/tr";
 import { geodataTr } from "./geodata/tr";
@@ -389,6 +390,25 @@ export const tr: Messages = {
   "prefs.checkAsFound": "Denetimin bulduğu gibi",
   "prefs.checkOff": "Kapalı",
   "prefs.checkRecommendation": "Öneri",
+  "prefs.customTitle": "Kendi kurallarınız",
+  "prefs.customIntro":
+    "Projenin kendisinin koyduğu kurallar: neyin ölçüleceği, hangi tür için, en az veya en çok değer ve kontrollerin ihlali nasıl göstereceği.",
+  "prefs.customName": "Kural adı",
+  "prefs.customMeasure": "Ölçü",
+  "prefs.customMeasure.stop_spacing": "Ardışık duraklar arası mesafe",
+  "prefs.customMeasure.line_length": "Hat uzunluğu",
+  "prefs.customMeasure.platform_length": "Peron uzunluğu",
+  "prefs.customMeasure.stop_length": "Durak uzunluğu",
+  "prefs.customMeasure.kerb_height": "Bordür yüksekliği",
+  "prefs.customMode": "Ulaşım türü",
+  "prefs.customAllModes": "Tüm türler",
+  "prefs.customBound": "En az veya en çok",
+  "prefs.customAtLeast": "En az",
+  "prefs.customAtMost": "En çok",
+  "prefs.customLimit": "Sınır",
+  "prefs.customSeverity": "Gösterim",
+  "prefs.customDelete": "Kuralı sil",
+  "prefs.customAdd": "Kural ekle",
   "prefs.rulesNoRailMode":
     "Proje hiçbir raylı ulaşım türü kullanmıyor, bu nedenle ayarlanacak raylı tasarım değeri yok.",
   "prefs.spacingMin": "En kısa",
@@ -615,6 +635,7 @@ export const tr: Messages = {
   ...timetablesTr,
   ...commentsTr,
   ...liveTr,
+  ...agentExtrasTr,
   ...mslabTr,
   ...areaTr,
   ...workspaceUiTr,

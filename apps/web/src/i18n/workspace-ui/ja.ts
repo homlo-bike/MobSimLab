@@ -11,6 +11,28 @@ export const workspaceUiJa = {
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
   "checkRule.stop_near_junction": "交差点直前の停留所",
+  "checks.customGroup": "独自のルール",
+  "checks.customMin": "{rule}：{what} は {value} で、最小値 {limit} を下回っています。",
+  "checks.customMax": "{rule}：{what} は {value} で、最大値 {limit} を超えています。",
+  "checkRule.brt_corridor": "BRT 回廊の配置",
+  "checks.brtSide":
+    "{line}：専用レーンが縁石沿いにあり、右左折車、駐車車両、荷さばきが妨げになります。BRT Standard は道路中央の専用レーンを最も高く評価します。",
+  "checks.brtNoPassing":
+    "{line}：駅に追い越し車線がないため、ホームに停まるバスが後続を止め、急行便が追い越せません。BRT Standard は駅での追い越し車線を勧めています。",
+  "checkRule.stop_length": "乗降場所に対する停留所の長さ",
+  "checkRule.step_free_stops": "停留所での段差なし乗降",
+  "checks.stopShort":
+    "{line}：停留所 {stop} の長さは {length} ですが、{vehicle} の車両の乗降場所 {areas} か所には {need} 必要です。バスが停留所後方の車線で並びます。",
+  "checks.stopStepUp":
+    "{line}：停留所 {stop}：縁石の高さ {kerb}、車両の床 {floor}、上りの段差 {step} が {limit} を超えています。段差なしで乗降できるよう縁石を高くしてください。",
+  "checks.stopStepDown":
+    "{line}：停留所 {stop}：縁石の高さ {kerb} は車両の床 {floor} より {step} 高く、{limit} を超えています。縁石を下げないとドアがその上で開きません。",
+  "checkRule.platform_width": "ホームの幅",
+  "checkRule.platform_alignment": "曲線や勾配上のホーム",
+  "checks.platformWidthSide":
+    "{mode}：相対式ホームの幅 {width} は最小値 {min} より狭いです（{stations}）。待つ人がホーム端の危険区域に押し出されます。設計ルールで広げてください。",
+  "checks.platformWidthIsland":
+    "{mode}：島式ホームの幅 {width} は最小値 {min} より狭いです（{stations}）。待つ人が両端の危険区域に押し出されます。設計ルールで広げてください。",
   "checkRule.transfer_walk": "乗り換えの徒歩距離",
   "checks.transferWalk":
     "{a} と {b} は交差していますが、最も近い停留所 {from} と {to} は {distance} 離れており、{limit} を超えています。乗り換える人が長く歩きます。交差地点の近くに両路線の停留所を置いてください。",

@@ -153,6 +153,14 @@ export interface DB {
     last_used_at: Date | null;
     expires_at: Date | null;
     revoked_at: Date | null;
+    default_access: Generated<"write" | "read" | "none">;
+    runs_per_day: number | null;
+    compute_minutes_per_day: number | null;
+  };
+  "agent.connection_project": {
+    connection_id: string;
+    project_id: string;
+    access: "write" | "read" | "none";
   };
   "agent.token": {
     token_hash: Buffer;

@@ -356,7 +356,10 @@
     "04549c99": "kimantawa: matakan amincewa",
     "d70e623e": "kimantawa: amfanin ƙarancin cunkoso",
     "8947db2d": "kimantawa: amfanin amincewa",
-    "1a185e53": "binciken tafiyar sauya layi"
+    "1a185e53": "binciken tafiyar sauya layi",
+    "b6150b53": "binciken dandali a kan lanƙwasa ko gangare",
+    "cc693d4f": "binciken tsawon tasha",
+    "e0851404": "binciken hawa ba tare da mataki ba"
   },
   "rationale": {
     "009596c6": "Nauyin tunani na EN 15663 don hidimar birni/kewayen birni; 6/m² a matsayin cunkoso mai tsanani.",
@@ -1305,6 +1308,13 @@
     "3cb72455": "Na'urar sake hanya ta SUMO tana bar kowace mota ta sake zaɓar hanyarta daga lokutan tafiya da ta gani, don haka motoci suna barin titin da aka ba bas hanya ɗaya. Kowane daƙiƙa 60 ya saba a titunan birni; 0 yana kashe sake hanya yayin tuƙi.",
     "7c8bf643": "TAG M3.1 tana buƙatar sama da 85% na kwararar da aka ƙidaya su sami GEH ƙasa da 5 don karɓar samfurin shekarar tushe. GEH tana kwatanta motocin da aka ƙidaya da na kwaikwayo a awa ta yadda ƙanana da manyan kwarara a yi musu hukunci ɗaya.",
     "09c0284d": "Bas da ya tsaya a tasha kafin mahaɗa yana toshe ta ko hanyoyin juyawa. Jagororin zanen titi suna sanya tashoshin kafin mahaɗa aƙalla tsawon bas ɗaya a bayan layin tsayawa, ko bayan mahaɗar. 0 yana kashe binciken.",
-    "f22a31ac": "Inda layuka biyu suka haɗu, fasinjoji suna sauyawa a tashoshinsu mafi kusa, kuma tafiyar fiye da mitoci ɗari kaɗan tana rage fasinjoji. Tashoshin layukan biyu kusa da mahaɗar suna rage tafiyar sauyawa."
+    "f22a31ac": "Inda layuka biyu suka haɗu, fasinjoji suna sauyawa a tashoshinsu mafi kusa, kuma tafiyar fiye da mitoci ɗari kaɗan tana rage fasinjoji. Tashoshin layukan biyu kusa da mahaɗar suna rage tafiyar sauyawa.",
+    "56485a4b": "TSI INF tana sanya sababbin dandali a gefen layukan dogo masu radius aƙalla m 300: a lanƙwasa mafi tsanani tazarar da ke tsakanin ƙofofi da gefen dandali ta yi faɗi sosai don hawa lafiya ba tare da mataki ba. Ana buƙatar tabbatar da sashen.",
+    "2b99d742": "A lanƙwasa, ƙofofin tsakiya ko ƙarshen tram suna nisanta daga gefen dandali. Tashoshi sun fi kyau a kan layi madaidaici; ƙasa da kusan m 150 tazarar ta yi faɗi sosai ga keken guragu.",
+    "1865497d": "Kowane wurin lodi yana da tsawon bas tare da mitoci kaɗan don shiga da fita a bayan bas na gaba; tasha tana buƙatar haka ga kowane wurin lodi.",
+    "e1e8ff82": "Bas-bas na birni masu ƙasan bene, trolleybus da yawancin motocin BRT suna da bene kusan mm 320 zuwa 360 a ƙofofi.",
+    "163ccd31": "Motocin tafiya suna da bene mai tsawo tare da matakai a ƙofa; bas-bas na tsakanin birane masu ƙasan shiga kusan mm 340.",
+    "3453908d": "Bas mai ƙasan bene da ke durƙusawa yana saukar da ƙofarsa kusan mm 70; tare da ɗagaggen gefen hanya na kusan mm 160 zuwa 180, ɗan gajeren gangare yana ƙetare matakin da ya rage.",
+    "742ffc18": "BRT Standard tana tsammanin hawa a matakin dandali: dandali a tsayin benen bas, tare da ƙaramar tazara kawai."
   }
 }

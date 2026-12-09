@@ -5,6 +5,7 @@ import { editorsAr } from "./editors/ar";
 import { cargoBikeAr } from "./cargo-bike/ar";
 import { commentsAr } from "./comments/ar";
 import { liveAr } from "./live/ar";
+import { agentExtrasAr } from "./agent-extras/ar";
 import { depotsAr } from "./depots/ar";
 import { lineDesignAr } from "./line-design/ar";
 import { geodataAr } from "./geodata/ar";
@@ -381,6 +382,25 @@ export const ar: Messages = {
   "prefs.checkAsFound": "كما يجدها الفحص",
   "prefs.checkOff": "متوقفة",
   "prefs.checkRecommendation": "توصية",
+  "prefs.customTitle": "قواعدك الخاصة",
+  "prefs.customIntro":
+    "قواعد يضعها المشروع بنفسه: ما يُقاس، ولأي وسيلة، والحد الأدنى أو الأقصى، وكيف تعرض الفحوص مخالفتها.",
+  "prefs.customName": "اسم القاعدة",
+  "prefs.customMeasure": "المقياس",
+  "prefs.customMeasure.stop_spacing": "المسافة بين المحطات المتتالية",
+  "prefs.customMeasure.line_length": "طول الخط",
+  "prefs.customMeasure.platform_length": "طول الرصيف",
+  "prefs.customMeasure.stop_length": "طول المحطة",
+  "prefs.customMeasure.kerb_height": "ارتفاع الرصيف",
+  "prefs.customMode": "الوسيلة",
+  "prefs.customAllModes": "كل الوسائل",
+  "prefs.customBound": "حد أدنى أو أقصى",
+  "prefs.customAtLeast": "على الأقل",
+  "prefs.customAtMost": "على الأكثر",
+  "prefs.customLimit": "الحد",
+  "prefs.customSeverity": "تُعرض كـ",
+  "prefs.customDelete": "حذف القاعدة",
+  "prefs.customAdd": "إضافة قاعدة",
   "prefs.rulesNoRailMode": "لا يستخدم المشروع أي نمط سككي، لذلك لا توجد قيم تصميم سككية لضبطها.",
   "prefs.spacingMin": "الأقصر",
   "prefs.spacingMax": "الأطول",
@@ -601,6 +621,7 @@ export const ar: Messages = {
   ...timetablesAr,
   ...commentsAr,
   ...liveAr,
+  ...agentExtrasAr,
   ...mslabAr,
   ...areaAr,
   ...workspaceUiAr,

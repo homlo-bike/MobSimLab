@@ -10,6 +10,28 @@ export const workspaceUiAr = {
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
   "checkRule.stop_near_junction": "محطة قبل التقاطع مباشرة",
+  "checks.customGroup": "قواعدك الخاصة",
+  "checks.customMin": "{rule}: {what} يساوي {value}، أقل من الحد الأدنى {limit}.",
+  "checks.customMax": "{rule}: {what} يساوي {value}، أكثر من الحد الأقصى {limit}.",
+  "checkRule.brt_corridor": "تخطيط ممر BRT",
+  "checks.brtSide":
+    "{line}: يمتد مسار الحافلات بمحاذاة الأرصفة، حيث تعيقه المركبات المنعطفة والمتوقفة وعمليات التوصيل. يمنح BRT Standard أعلى الدرجات لمسار في وسط الطريق.",
+  "checks.brtNoPassing":
+    "{line}: لا توجد مسارات تجاوز في المحطات، فتؤخر الحافلة الواقفة عند الرصيف الحافلات خلفها ولا تستطيع الخدمات السريعة التجاوز. يوصي BRT Standard بمسارات تجاوز في المحطات.",
+  "checkRule.stop_length": "طول المحطة لمواقف الصعود فيها",
+  "checkRule.step_free_stops": "الصعود بلا درج في المحطات",
+  "checks.stopShort":
+    "{line}: طول المحطة {stop} هو {length}، لكن {areas} مواقف صعود لمركبات طولها {vehicle} تحتاج {need}. تنتظر الحافلات في المسار خلف المحطة.",
+  "checks.stopStepUp":
+    "{line}: المحطة {stop}: ارتفاع الرصيف {kerb} وأرضية المركبة {floor}، درجة صعود قدرها {step}، أكثر من {limit}. ارفع الرصيف للصعود بلا درج.",
+  "checks.stopStepDown":
+    "{line}: المحطة {stop}: ارتفاع الرصيف {kerb}، أعلى بـ{step} من أرضية المركبة البالغة {floor}، أكثر من {limit}. اخفض الرصيف، وإلا فلن تنفتح الأبواب فوقه.",
+  "checkRule.platform_width": "عرض الرصيف",
+  "checkRule.platform_alignment": "أرصفة على منحنيات أو منحدرات",
+  "checks.platformWidthSide":
+    "{mode}: عرض الأرصفة الجانبية {width}، أضيق من الحد الأدنى {min} ({stations}). يتزاحم المنتظرون في منطقة الخطر عند الحافة. وسّعها في قواعد التصميم.",
+  "checks.platformWidthIsland":
+    "{mode}: عرض الأرصفة الوسطية {width}، أضيق من الحد الأدنى {min} ({stations}). يتزاحم المنتظرون في مناطق الخطر عند الحافتين. وسّعها في قواعد التصميم.",
   "checkRule.transfer_walk": "مسافة المشي للتحويل",
   "checks.transferWalk":
     "يتقاطع {a} و{b}، لكن أقرب محطتين لهما، {from} و{to}، تبعدان {distance}، أكثر من {limit}: يمشي المحوّلون مسافة طويلة. ضع محطة لكل خط قرب التقاطع.",

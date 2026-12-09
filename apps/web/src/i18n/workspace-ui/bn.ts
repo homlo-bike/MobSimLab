@@ -10,6 +10,28 @@ export const workspaceUiBn = {
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
   "checkRule.stop_near_junction": "মোড়ের ঠিক আগে স্টপ",
+  "checks.customGroup": "নিজের নিয়ম",
+  "checks.customMin": "{rule}: {what} হলো {value}, ন্যূনতম {limit}-এর চেয়ে কম।",
+  "checks.customMax": "{rule}: {what} হলো {value}, সর্বোচ্চ {limit}-এর চেয়ে বেশি।",
+  "checkRule.brt_corridor": "BRT করিডোরের বিন্যাস",
+  "checks.brtSide":
+    "{line}: বাসপথ কার্ব বরাবর চলে, যেখানে বাঁক নেওয়া ও পার্ক করা যান এবং ডেলিভারি বাধা দেয়। BRT Standard রাস্তার মাঝখানের বাসপথকে সর্বোচ্চ নম্বর দেয়।",
+  "checks.brtNoPassing":
+    "{line}: স্টেশনে ওভারটেকিং লেন নেই, তাই প্ল্যাটফর্মে দাঁড়ানো বাস পিছনের বাসগুলোকে আটকে রাখে এবং এক্সপ্রেস সেবা পেরোতে পারে না। BRT Standard স্টেশনে ওভারটেকিং লেনের পরামর্শ দেয়।",
+  "checkRule.stop_length": "লোডিং জায়গার জন্য স্টপের দৈর্ঘ্য",
+  "checkRule.step_free_stops": "স্টপে ধাপহীন ওঠা",
+  "checks.stopShort":
+    "{line}: স্টপ {stop} {length} লম্বা, কিন্তু {vehicle} যানের {areas}টি লোডিং জায়গার জন্য {need} দরকার। বাস স্টপের পিছনের লেনে সারি দেয়।",
+  "checks.stopStepUp":
+    "{line}: স্টপ {stop}: কার্ব {kerb} উঁচু, যানের মেঝে {floor}, উপরে ওঠার ধাপ {step}, {limit}-এর বেশি। ধাপহীন ওঠার জন্য কার্ব উঁচু করুন।",
+  "checks.stopStepDown":
+    "{line}: স্টপ {stop}: কার্ব {kerb} উঁচু, যানের {floor} মেঝের চেয়ে {step} উপরে, {limit}-এর বেশি। কার্ব নিচু করুন, নইলে দরজা এর উপর খুলতে পারবে না।",
+  "checkRule.platform_width": "প্ল্যাটফর্মের প্রস্থ",
+  "checkRule.platform_alignment": "বাঁক বা ঢালে প্ল্যাটফর্ম",
+  "checks.platformWidthSide":
+    "{mode}: পাশের প্ল্যাটফর্ম {width} চওড়া, ন্যূনতম {min}-এর চেয়ে সরু ({stations})। অপেক্ষমাণরা কিনারার বিপদ এলাকায় ভিড় করেন। নকশার নিয়মে এগুলো চওড়া করুন।",
+  "checks.platformWidthIsland":
+    "{mode}: দ্বীপ প্ল্যাটফর্ম {width} চওড়া, ন্যূনতম {min}-এর চেয়ে সরু ({stations})। অপেক্ষমাণরা কিনারার বিপদ এলাকায় ভিড় করেন। নকশার নিয়মে এগুলো চওড়া করুন।",
   "checkRule.transfer_walk": "বদলের জন্য হাঁটা",
   "checks.transferWalk":
     "{a} ও {b} একে অপরকে অতিক্রম করে, কিন্তু তাদের নিকটতম স্টপ {from} ও {to} {distance} দূরে, {limit}-এর বেশি: লাইন বদলাতে যাত্রীদের অনেক হাঁটতে হয়। ক্রসিংয়ের কাছে প্রতিটি লাইনের একটি স্টপ রাখুন।",

@@ -11,6 +11,28 @@ export const workspaceUiPl = {
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
   "checkRule.stop_near_junction": "Przystanek tuż przed skrzyżowaniem",
+  "checks.customGroup": "Własne zasady",
+  "checks.customMin": "{rule}: {what} wynosi {value}, mniej niż minimum {limit}.",
+  "checks.customMax": "{rule}: {what} wynosi {value}, więcej niż maksimum {limit}.",
+  "checkRule.brt_corridor": "Układ korytarza BRT",
+  "checks.brtSide":
+    "{line}: buspas biegnie przy krawężnikach, gdzie przeszkadzają skręcające i parkujące pojazdy oraz dostawy. BRT Standard najwyżej ocenia buspas na środku jezdni.",
+  "checks.brtNoPassing":
+    "{line}: stacje nie mają pasa do wyprzedzania, więc autobus przy peronie zatrzymuje kolejne, a kursy ekspresowe nie mogą wyprzedzić. BRT Standard zaleca pasy do wyprzedzania na stacjach.",
+  "checkRule.stop_length": "Długość przystanku dla jego stanowisk",
+  "checkRule.step_free_stops": "Wsiadanie bez stopni na przystankach",
+  "checks.stopShort":
+    "{line}: przystanek {stop} ma {length}, ale {areas} stanowisk dla pojazdów długości {vehicle} potrzebuje {need}. Autobusy czekają na pasie za przystankiem.",
+  "checks.stopStepUp":
+    "{line}: przystanek {stop}: krawężnik ma {kerb}, podłoga pojazdu {floor}, stopień w górę {step}, więcej niż {limit}. Podnieś krawężnik, aby wsiadać bez stopni.",
+  "checks.stopStepDown":
+    "{line}: przystanek {stop}: krawężnik ma {kerb}, {step} ponad podłogą pojazdu {floor}, więcej niż {limit}. Obniż krawężnik, inaczej drzwi nie otworzą się nad nim.",
+  "checkRule.platform_width": "Szerokość peronu",
+  "checkRule.platform_alignment": "Perony na łukach lub spadkach",
+  "checks.platformWidthSide":
+    "{mode}: perony boczne mają {width} szerokości, mniej niż minimum {min} ({stations}). Czekający tłoczą się w strefie niebezpiecznej przy krawędzi. Poszerz je w Zasadach projektowania.",
+  "checks.platformWidthIsland":
+    "{mode}: perony wyspowe mają {width} szerokości, mniej niż minimum {min} ({stations}). Czekający tłoczą się w strefach niebezpiecznych przy krawędziach. Poszerz je w Zasadach projektowania.",
   "checkRule.transfer_walk": "Dojście przy przesiadce",
   "checks.transferWalk":
     "{a} i {b} krzyżują się, ale ich najbliższe przystanki, {from} i {to}, dzieli {distance}, więcej niż {limit}: przesiadający się idą daleko. Umieść przystanek każdej linii blisko skrzyżowania.",

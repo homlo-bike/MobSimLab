@@ -11,6 +11,28 @@ export const workspaceUiIt = {
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
   "checkRule.stop_near_junction": "Fermata subito prima di un incrocio",
+  "checks.customGroup": "Regole proprie",
+  "checks.customMin": "{rule}: {what} è {value}, meno del minimo di {limit}.",
+  "checks.customMax": "{rule}: {what} è {value}, più del massimo di {limit}.",
+  "checkRule.brt_corridor": "Assetto del corridoio BRT",
+  "checks.brtSide":
+    "{line}: la corsia corre lungo i marciapiedi, dove svolte, sosta e consegne la ostacolano. Il BRT Standard premia di più una corsia al centro della strada.",
+  "checks.brtNoPassing":
+    "{line}: le stazioni non hanno corsia di sorpasso, quindi un autobus in banchina trattiene quelli dietro e i servizi espressi non possono sorpassare. Il BRT Standard raccomanda corsie di sorpasso alle stazioni.",
+  "checkRule.stop_length": "Lunghezza della fermata per i suoi stalli",
+  "checkRule.step_free_stops": "Salita senza gradino alle fermate",
+  "checks.stopShort":
+    "{line}: la fermata {stop} è lunga {length}, ma {areas} stalli per veicoli di {vehicle} richiedono {need}. Gli autobus si accodano nella corsia dietro la fermata.",
+  "checks.stopStepUp":
+    "{line}: fermata {stop}: il cordolo è alto {kerb} e il pianale {floor}, un gradino in salita di {step}, più di {limit}. Alza il cordolo per salire senza gradino.",
+  "checks.stopStepDown":
+    "{line}: fermata {stop}: il cordolo è alto {kerb}, {step} sopra il pianale di {floor}, più di {limit}. Abbassa il cordolo, o le porte non possono aprirsi sopra.",
+  "checkRule.platform_width": "Larghezza del marciapiede",
+  "checkRule.platform_alignment": "Marciapiedi in curva o in pendenza",
+  "checks.platformWidthSide":
+    "{mode}: i marciapiedi laterali sono larghi {width}, meno del minimo di {min} ({stations}). Chi aspetta si accalca nella zona di pericolo al bordo. Allargali nelle Regole di progetto.",
+  "checks.platformWidthIsland":
+    "{mode}: i marciapiedi a isola sono larghi {width}, meno del minimo di {min} ({stations}). Chi aspetta si accalca nelle zone di pericolo ai bordi. Allargali nelle Regole di progetto.",
   "checkRule.transfer_walk": "Percorso a piedi di interscambio",
   "checks.transferWalk":
     "{a} e {b} si incrociano, ma le loro fermate più vicine, {from} e {to}, distano {distance}, più di {limit}: chi cambia linea cammina molto. Metti una fermata di ciascuna linea vicino all'incrocio.",

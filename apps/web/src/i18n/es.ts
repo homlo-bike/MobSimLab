@@ -5,6 +5,7 @@ import { editorsEs } from "./editors/es";
 import { cargoBikeEs } from "./cargo-bike/es";
 import { commentsEs } from "./comments/es";
 import { liveEs } from "./live/es";
+import { agentExtrasEs } from "./agent-extras/es";
 import { depotsEs } from "./depots/es";
 import { lineDesignEs } from "./line-design/es";
 import { geodataEs } from "./geodata/es";
@@ -391,6 +392,25 @@ export const es: Messages = {
   "prefs.checkAsFound": "Según lo detecte la comprobación",
   "prefs.checkOff": "Desactivada",
   "prefs.checkRecommendation": "Recomendación",
+  "prefs.customTitle": "Reglas propias",
+  "prefs.customIntro":
+    "Reglas que crea el proyecto: qué medir, para qué modo, el mínimo o máximo y cómo muestran las comprobaciones un incumplimiento.",
+  "prefs.customName": "Nombre de la regla",
+  "prefs.customMeasure": "Medida",
+  "prefs.customMeasure.stop_spacing": "Distancia entre paradas consecutivas",
+  "prefs.customMeasure.line_length": "Longitud de la línea",
+  "prefs.customMeasure.platform_length": "Longitud del andén",
+  "prefs.customMeasure.stop_length": "Longitud de la parada",
+  "prefs.customMeasure.kerb_height": "Altura del bordillo",
+  "prefs.customMode": "Modo",
+  "prefs.customAllModes": "Todos los modos",
+  "prefs.customBound": "Mínimo o máximo",
+  "prefs.customAtLeast": "Al menos",
+  "prefs.customAtMost": "Como máximo",
+  "prefs.customLimit": "Límite",
+  "prefs.customSeverity": "Se muestra como",
+  "prefs.customDelete": "Eliminar regla",
+  "prefs.customAdd": "Añadir una regla",
   "prefs.rulesNoRailMode":
     "El proyecto no usa ningún modo ferroviario, así que no hay valores de diseño ferroviario que fijar.",
   "prefs.spacingMin": "Mínima",
@@ -619,6 +639,7 @@ export const es: Messages = {
   ...timetablesEs,
   ...commentsEs,
   ...liveEs,
+  ...agentExtrasEs,
   ...mslabEs,
   ...areaEs,
   ...workspaceUiEs,

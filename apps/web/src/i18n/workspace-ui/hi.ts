@@ -10,6 +10,28 @@ export const workspaceUiHi = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
   "checkRule.stop_near_junction": "चौराहे से ठीक पहले स्टॉप",
+  "checks.customGroup": "अपने नियम",
+  "checks.customMin": "{rule}: {what} {value} है, न्यूनतम {limit} से कम।",
+  "checks.customMax": "{rule}: {what} {value} है, अधिकतम {limit} से अधिक।",
+  "checkRule.brt_corridor": "BRT गलियारे का लेआउट",
+  "checks.brtSide":
+    "{line}: बस मार्ग कर्ब के साथ चलता है, जहाँ मुड़ने और खड़े होने वाले वाहन और डिलीवरी बाधा डालते हैं। BRT Standard सड़क के बीच के बस मार्ग को सबसे अधिक अंक देता है।",
+  "checks.brtNoPassing":
+    "{line}: स्टेशनों पर ओवरटेक लेन नहीं है, इसलिए प्लेटफ़ॉर्म पर खड़ी बस पीछे की बसों को रोकती है और एक्सप्रेस सेवाएँ आगे नहीं निकल सकतीं। BRT Standard स्टेशनों पर ओवरटेक लेन की सलाह देता है।",
+  "checkRule.stop_length": "लोडिंग स्थानों के लिए स्टॉप की लंबाई",
+  "checkRule.step_free_stops": "स्टॉप पर बिना सीढ़ी चढ़ना",
+  "checks.stopShort":
+    "{line}: स्टॉप {stop} की लंबाई {length} है, पर {vehicle} वाहनों के {areas} लोडिंग स्थानों को {need} चाहिए। बसें स्टॉप के पीछे लेन में कतार लगाती हैं।",
+  "checks.stopStepUp":
+    "{line}: स्टॉप {stop}: कर्ब {kerb} ऊँचा है और वाहन का फ़र्श {floor}, ऊपर का कदम {step}, {limit} से अधिक। बिना सीढ़ी चढ़ने के लिए कर्ब ऊँचा करें।",
+  "checks.stopStepDown":
+    "{line}: स्टॉप {stop}: कर्ब {kerb} ऊँचा है, वाहन के {floor} फ़र्श से {step} ऊपर, {limit} से अधिक। कर्ब नीचा करें, वरना दरवाज़े उसके ऊपर नहीं खुल सकते।",
+  "checkRule.platform_width": "प्लेटफ़ॉर्म की चौड़ाई",
+  "checkRule.platform_alignment": "मोड़ या ढलान पर प्लेटफ़ॉर्म",
+  "checks.platformWidthSide":
+    "{mode}: साइड प्लेटफ़ॉर्म {width} चौड़े हैं, न्यूनतम {min} से कम ({stations})। प्रतीक्षा करने वाले किनारे के खतरे वाले क्षेत्र में भीड़ लगाते हैं। इन्हें डिज़ाइन नियमों में चौड़ा करें।",
+  "checks.platformWidthIsland":
+    "{mode}: आइलैंड प्लेटफ़ॉर्म {width} चौड़े हैं, न्यूनतम {min} से कम ({stations})। प्रतीक्षा करने वाले किनारों के खतरे वाले क्षेत्रों में भीड़ लगाते हैं। इन्हें डिज़ाइन नियमों में चौड़ा करें।",
   "checkRule.transfer_walk": "बदलाव के लिए पैदल दूरी",
   "checks.transferWalk":
     "{a} और {b} एक-दूसरे को काटती हैं, पर उनके सबसे पास के स्टॉप, {from} और {to}, {distance} दूर हैं, {limit} से अधिक: लाइन बदलने वाले दूर तक चलते हैं। दोनों लाइनों का एक-एक स्टॉप क्रॉसिंग के पास रखें।",

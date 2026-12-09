@@ -11,6 +11,28 @@ export const workspaceUiDe = {
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
   "checkRule.stop_near_junction": "Haltestelle kurz vor einer Kreuzung",
+  "checks.customGroup": "Eigene Regeln",
+  "checks.customMin": "{rule}: {what} ist {value}, weniger als das Minimum von {limit}.",
+  "checks.customMax": "{rule}: {what} ist {value}, mehr als das Maximum von {limit}.",
+  "checkRule.brt_corridor": "Anlage des BRT-Korridors",
+  "checks.brtSide":
+    "{line}: Die Busspur liegt am Fahrbahnrand, wo abbiegender und parkender Verkehr und Lieferungen stören. Der BRT Standard bewertet eine Busspur in Straßenmitte am besten.",
+  "checks.brtNoPassing":
+    "{line}: Die Stationen haben keine Überholspur, sodass ein Bus am Bahnsteig die folgenden aufhält und Expresslinien nicht überholen können. Der BRT Standard empfiehlt Überholspuren an Stationen.",
+  "checkRule.stop_length": "Haltestellenlänge für ihre Halteplätze",
+  "checkRule.step_free_stops": "Stufenloses Einsteigen an Haltestellen",
+  "checks.stopShort":
+    "{line}: Haltestelle {stop} ist {length} lang, aber {areas} Halteplätze für Fahrzeuge von {vehicle} brauchen {need}. Busse stauen sich in der Spur hinter der Haltestelle.",
+  "checks.stopStepUp":
+    "{line}: Haltestelle {stop}: Der Bord ist {kerb} hoch, der Fahrzeugboden {floor}, eine Stufe von {step} nach oben, mehr als {limit}. Erhöhen Sie den Bord für stufenloses Einsteigen.",
+  "checks.stopStepDown":
+    "{line}: Haltestelle {stop}: Der Bord ist {kerb} hoch, {step} über dem Fahrzeugboden von {floor}, mehr als {limit}. Senken Sie den Bord, sonst lassen sich die Türen nicht darüber öffnen.",
+  "checkRule.platform_width": "Bahnsteigbreite",
+  "checkRule.platform_alignment": "Bahnsteige in Bögen oder Neigungen",
+  "checks.platformWidthSide":
+    "{mode}: Seitenbahnsteige sind {width} breit, schmaler als das Minimum von {min} ({stations}). Wartende drängen sich im Gefahrenbereich an der Kante. Verbreitern Sie sie in den Entwurfsregeln.",
+  "checks.platformWidthIsland":
+    "{mode}: Mittelbahnsteige sind {width} breit, schmaler als das Minimum von {min} ({stations}). Wartende drängen sich in den Gefahrenbereichen an den Kanten. Verbreitern Sie sie in den Entwurfsregeln.",
   "checkRule.transfer_walk": "Umsteigeweg",
   "checks.transferWalk":
     "{a} und {b} kreuzen sich, aber ihre nächsten Haltestellen, {from} und {to}, liegen {distance} auseinander, weiter als {limit}: Umsteigende laufen weit. Legen Sie eine Haltestelle jeder Linie nahe der Kreuzung an.",

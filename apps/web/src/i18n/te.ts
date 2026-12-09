@@ -5,6 +5,7 @@ import { editorsTe } from "./editors/te";
 import { cargoBikeTe } from "./cargo-bike/te";
 import { commentsTe } from "./comments/te";
 import { liveTe } from "./live/te";
+import { agentExtrasTe } from "./agent-extras/te";
 import { depotsTe } from "./depots/te";
 import { lineDesignTe } from "./line-design/te";
 import { geodataTe } from "./geodata/te";
@@ -389,6 +390,25 @@ export const te: Messages = {
   "prefs.checkAsFound": "తనిఖీ కనుగొన్నట్లు",
   "prefs.checkOff": "ఆఫ్",
   "prefs.checkRecommendation": "సిఫార్సు",
+  "prefs.customTitle": "మీ సొంత నియమాలు",
+  "prefs.customIntro":
+    "ప్రాజెక్ట్ స్వయంగా చేసే నియమాలు: ఏమి కొలవాలి, ఏ రవాణా విధానానికి, కనిష్ఠం లేదా గరిష్ఠం, తనిఖీలు ఉల్లంఘనను ఎలా చూపాలి.",
+  "prefs.customName": "నియమం పేరు",
+  "prefs.customMeasure": "కొలత",
+  "prefs.customMeasure.stop_spacing": "వరుస స్టాప్‌ల మధ్య దూరం",
+  "prefs.customMeasure.line_length": "లైన్ పొడవు",
+  "prefs.customMeasure.platform_length": "ప్లాట్‌ఫామ్ పొడవు",
+  "prefs.customMeasure.stop_length": "స్టాప్ పొడవు",
+  "prefs.customMeasure.kerb_height": "కర్బ్ ఎత్తు",
+  "prefs.customMode": "విధానం",
+  "prefs.customAllModes": "అన్ని విధానాలు",
+  "prefs.customBound": "కనిష్ఠం లేదా గరిష్ఠం",
+  "prefs.customAtLeast": "కనీసం",
+  "prefs.customAtMost": "గరిష్ఠంగా",
+  "prefs.customLimit": "పరిమితి",
+  "prefs.customSeverity": "ఇలా చూపు",
+  "prefs.customDelete": "నియమాన్ని తొలగించు",
+  "prefs.customAdd": "నియమాన్ని జోడించు",
   "prefs.rulesNoRailMode":
     "ప్రాజెక్ట్ ఏ రైలు విధానాన్నీ వాడదు, కాబట్టి సెట్ చేయాల్సిన రైలు డిజైన్ విలువలు లేవు.",
   "prefs.spacingMin": "కనిష్ఠ",
@@ -612,6 +632,7 @@ export const te: Messages = {
   ...timetablesTe,
   ...commentsTe,
   ...liveTe,
+  ...agentExtrasTe,
   ...mslabTe,
   ...areaTe,
   ...workspaceUiTe,

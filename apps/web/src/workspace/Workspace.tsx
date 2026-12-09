@@ -109,6 +109,11 @@ import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
 import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
 import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
+import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
+import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
+import { BrtChecks } from "../features/street-lines/BrtChecks";
+import { CustomRuleChecks } from "./CustomRuleChecks";
+import { customRulesFrom } from "./customRules";
 import { JobsBar, JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
@@ -850,6 +855,7 @@ export function Workspace({
   const currency = currencyState.currency;
   const delays: DelayShares = useByValue(delaysFrom, preferences);
   const designValues: Record<string, number> = useByValue(designValuesFrom, preferences);
+  const customRules = useByValue(customRulesFrom, preferences);
   // The project's weekday service day (Calendar and years): the tools' peak windows, and the first and last
   // departure of lines without their own. Set before the tools render; back to the default when the project closes.
   const weekday: ServiceDay = useByValue((p) => serviceDayFor(calendarFrom(p), "weekday"), preferences);
@@ -1045,6 +1051,8 @@ export function Workspace({
     if (source === "project-area") return onTab("preferences");
     // Stop spacing is measured in the GIS tab's walk analysis, which shows every pair of stops.
     if (source === "stop-spacing" || source === "transfer-walk") return onTab("gis");
+    if (source === "platform-width" || source === "custom-rules") return onTab("preferences");
+    if (source === "stop-length" || source === "stop-step" || source === "brt-corridor") return onTab("gis");
     if (tab !== "create") onTab("create");
     if (source === "street") {
       const i = savedStreet.findIndex((l) => l.id === lastStreetLine.current);
@@ -2096,6 +2104,12 @@ export function Workspace({
                     railway={railway}
                     values={preferences?.values}
                   />
+                )}
+                {project && <PlatformWidthChecks railway={railway} values={designValues} />}
+                {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
+                {project && <BrtChecks streetLines={streetLines} />}
+                {project && (
+                  <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
                 )}
                 {areaView && (
                   <AreaChecks

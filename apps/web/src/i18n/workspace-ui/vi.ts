@@ -11,6 +11,28 @@ export const workspaceUiVi = {
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checks.customGroup": "Quy tắc riêng",
+  "checks.customMin": "{rule}: {what} là {value}, nhỏ hơn mức tối thiểu {limit}.",
+  "checks.customMax": "{rule}: {what} là {value}, lớn hơn mức tối đa {limit}.",
+  "checkRule.brt_corridor": "Bố trí hành lang BRT",
+  "checks.brtSide":
+    "{line}: làn xe buýt chạy dọc mép đường, nơi xe rẽ, xe đỗ và giao hàng gây cản trở. BRT Standard chấm điểm cao nhất cho làn ở giữa đường.",
+  "checks.brtNoPassing":
+    "{line}: các nhà ga không có làn vượt, nên xe đang đỗ ở sân ga giữ chân xe phía sau và tuyến tốc hành không vượt được. BRT Standard khuyến nghị làn vượt tại nhà ga.",
+  "checkRule.stop_length": "Chiều dài điểm dừng cho các vị trí đón khách",
+  "checkRule.step_free_stops": "Lên xe không bậc tại điểm dừng",
+  "checks.stopShort":
+    "{line}: điểm dừng {stop} dài {length}, nhưng {areas} vị trí đón khách cho xe dài {vehicle} cần {need}. Xe buýt xếp hàng trên làn phía sau điểm dừng.",
+  "checks.stopStepUp":
+    "{line}: điểm dừng {stop}: vỉa cao {kerb}, sàn xe {floor}, bậc lên {step}, hơn {limit}. Hãy nâng vỉa để lên xe không bậc.",
+  "checks.stopStepDown":
+    "{line}: điểm dừng {stop}: vỉa cao {kerb}, cao hơn sàn xe {floor} là {step}, hơn {limit}. Hãy hạ vỉa, nếu không cửa không mở được phía trên.",
+  "checkRule.platform_width": "Chiều rộng sân ga",
+  "checkRule.platform_alignment": "Sân ga trên đường cong hoặc dốc",
+  "checks.platformWidthSide":
+    "{mode}: sân ga bên rộng {width}, hẹp hơn mức tối thiểu {min} ({stations}). Người chờ chen vào vùng nguy hiểm ở mép. Hãy nới rộng trong Quy tắc thiết kế.",
+  "checks.platformWidthIsland":
+    "{mode}: sân ga đảo rộng {width}, hẹp hơn mức tối thiểu {min} ({stations}). Người chờ chen vào vùng nguy hiểm ở hai mép. Hãy nới rộng trong Quy tắc thiết kế.",
   "checkRule.transfer_walk": "Quãng đi bộ chuyển tuyến",
   "checks.transferWalk":
     "{a} và {b} cắt nhau, nhưng hai điểm dừng gần nhất, {from} và {to}, cách nhau {distance}, xa hơn {limit}: người chuyển tuyến phải đi bộ xa. Hãy đặt điểm dừng của mỗi tuyến gần chỗ giao nhau.",

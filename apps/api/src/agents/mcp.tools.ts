@@ -16,6 +16,7 @@ import { registerViewTools, type ViewToolDeps } from "./view.tools";
 import { registerProjectTools, type ProjectToolDeps } from "./project.tools";
 import { Raw } from "./raw";
 import { registerRunTools, type RunToolDeps } from "./run.tools";
+import { registerExtraTools } from "./extras.tools";
 import type { AgentPrincipal } from "./oauth.service";
 import type { Scope } from "./oauth";
 import {
@@ -1025,6 +1026,19 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       },
       d.simulation,
     );
+  // ---- The agent extras: waiting for runs (extras.tools.ts) ----------------------------------------
+  registerExtraTools(
+    {
+      server,
+      userId: p.userId,
+      role: p.role,
+      connectionId: p.connectionId,
+      clientName: p.clientName,
+      requestId: d.requestId ?? null,
+      run,
+    },
+    { ...(d.simulation ? { runs: d.simulation.runs } : {}) },
+  );
   // ---- A project's saved data (project.tools.ts) -------------------------------------------------
   if (d.project)
     registerProjectTools(

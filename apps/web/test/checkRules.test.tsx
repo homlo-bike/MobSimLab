@@ -19,12 +19,21 @@ import {
   withCheckSetting,
 } from "../src/workspace/checkRules";
 import { DesignRulesSection } from "../src/workspace/DesignRules";
-import type { PreferencesDoc } from "../src/workspace/preferences";
+import { type PreferencesDoc, ruleRange } from "../src/workspace/preferences";
 import type { Network } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { spacingGuidance } from "../src/features/walk/model";
 import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/walk/spacingChecks";
 import { transferFindings } from "../src/features/walk/transferChecks";
+import { platformWidthFindings } from "../src/features/railways/platformWidth";
+import { stopBuildFindings } from "../src/features/street-lines/stopBuildChecks";
+import { brtFindings } from "../src/features/street-lines/brtChecks";
+import {
+  type CustomRule,
+  customFindings,
+  customRulesFrom,
+  withCustomRules,
+} from "../src/workspace/customRules";
 
 afterEach(cleanup);
 
@@ -300,5 +309,153 @@ describe("transfer walk", () => {
         200,
       ),
     ).toEqual([]);
+  });
+});
+
+describe("platform width", () => {
+  const station = (id: number, side: number, island: number, mode?: string) => ({
+    id,
+    name: `S${id}`,
+    x: 0,
+    y: 0,
+    side_platforms: side,
+    island_platforms: island,
+    mode,
+  });
+  const railway = {
+    mode: "tram",
+    stations: [station(1, 2, 0), station(2, 0, 1), station(3, 2, 0, "metro")],
+  } as unknown as Network;
+
+  it("passes the library's widths and flags a mode's width below its minimum", () => {
+    expect(platformWidthFindings(railway, {})).toEqual([]);
+    const found = platformWidthFindings(railway, { "tram.side_platform_width_m": 1.5 });
+    expect(found).toEqual([
+      {
+        mode: "tram",
+        kind: "side",
+        widthM: 1.5,
+        minM: ruleRange("side_platform_width_m", "tram")![0],
+        stations: ["S1"],
+      },
+    ]);
+    // Metro's side platforms and tram's island platforms are only checked where the railway has them.
+    expect(platformWidthFindings(railway, { "metro.island_platform_width_m": 2 })).toEqual([]);
+  });
+});
+
+describe("stop length and step-free boarding", () => {
+  const doc = (mode: string, points: Record<string, unknown>[]) =>
+    ({
+      lines: [
+        {
+          name: "B1",
+          profile: { mode, length_m: 12 },
+          points: points.map((p) => ({ lonlat: [0, 0], kind: "stop", name: "A", ...p })),
+          view: { points: [] },
+        },
+      ],
+    }) as unknown as StreetLinesDoc;
+
+  it("skips stops whose length and kerb height are not set", () => {
+    expect(stopBuildFindings(doc("bus", [{}]), undefined)).toEqual([]);
+  });
+
+  it("flags a stop shorter than its loading areas need", () => {
+    const [f] = stopBuildFindings(doc("bus", [{ length_m: 20, loading_areas: 2 }]), undefined);
+    expect(f).toMatchObject({ kind: "length", areas: 2, vehicleM: 12 });
+    expect(f?.kind === "length" && f.needM).toBeGreaterThan(24);
+    expect(stopBuildFindings(doc("bus", [{ length_m: 40, loading_areas: 2 }]), undefined)).toEqual([]);
+  });
+
+  it("asks for level boarding at BRT stops, a small step at bus stops", () => {
+    // A 180 mm kerb leaves a step a bus may have, but not a BRT vehicle.
+    expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 180 }]), undefined)).toEqual([]);
+    expect(stopBuildFindings(doc("brt", [{ kerb_height_mm: 180 }]), undefined)).toMatchObject([
+      { kind: "step", kerbMm: 180 },
+    ]);
+    // A kerb far above the floor is flagged too.
+    expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 600 }]), undefined)[0]).toMatchObject({
+      kind: "step",
+    });
+  });
+});
+
+describe("BRT corridor", () => {
+  const doc = (lines: Record<string, unknown>[]) =>
+    ({
+      lines: lines.map((l, i) => ({ name: `L${i + 1}`, points: [], view: { points: [] }, ...l })),
+    }) as unknown as StreetLinesDoc;
+
+  it("recommends a median busway and passing lanes on BRT lines only", () => {
+    expect(
+      brtFindings(
+        doc([
+          { profile: { mode: "brt" }, brt: { running: "side" } },
+          { profile: { mode: "brt" }, brt: { running: "median", passing_lanes: true } },
+          { profile: { mode: "bus" } },
+        ]),
+      ),
+    ).toEqual([
+      { line: "L1", issue: "side_running" },
+      { line: "L1", issue: "no_passing_lanes" },
+    ]);
+  });
+});
+
+describe("custom rules", () => {
+  const station = (id: number, x: number, length: number) => ({
+    id,
+    name: `S${id}`,
+    x,
+    y: 0,
+    platform_length_m: length,
+  });
+  const railway = {
+    mode: "tram",
+    stations: [station(1, 0, 30), station(2, 300, 45), station(3, 1500, 45)],
+    lines: [{ id: "T1", name: "T1", stations: [1, 2, 3] }],
+  } as unknown as Network;
+  const rule = (over: Partial<CustomRule>): CustomRule => ({
+    id: "r1",
+    name: "Own",
+    measure: "stop_spacing",
+    mode: "*",
+    bound: "min",
+    limit: 400,
+    severity: "error",
+    ...over,
+  });
+
+  it("keeps well-formed rules from the preferences and drops the rest", () => {
+    const doc = { customRules: [rule({}), { id: "x", measure: "nonsense" }] };
+    expect(customRulesFrom(doc)).toEqual([rule({})]);
+    expect(withCustomRules({ values: {}, customRules: [rule({})] }, []).customRules).toBeUndefined();
+  });
+
+  it("flags the elements that break a minimum or a maximum, for the rule's mode only", () => {
+    expect(customFindings([rule({})], null, railway).map((f) => [f.what.from, f.what.to])).toEqual([
+      ["S1", "S2"],
+    ]);
+    expect(customFindings([rule({ mode: "metro" })], null, railway)).toEqual([]);
+    const long = customFindings([rule({ measure: "line_length", bound: "max", limit: 1 })], null, railway);
+    expect(long.map((f) => [f.what.line, f.value])).toEqual([["T1", 1.5]]);
+    const short = customFindings([rule({ measure: "platform_length", limit: 40 })], null, railway);
+    expect(short.map((f) => f.what.station)).toEqual(["S1"]);
+  });
+
+  it("lets the planner add a rule in Design rules", () => {
+    const onPreferences = vi.fn();
+    render(
+      <DesignRulesSection
+        projectModes={["tram"]}
+        preferences={null}
+        editable
+        onPreferences={onPreferences}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: MESSAGES_EN["prefs.customAdd"] }));
+    const doc = onPreferences.mock.calls[0]![0] as PreferencesDoc;
+    expect(customRulesFrom(doc)).toHaveLength(1);
   });
 });

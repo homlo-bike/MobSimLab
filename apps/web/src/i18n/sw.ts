@@ -5,6 +5,7 @@ import { editorsSw } from "./editors/sw";
 import { cargoBikeSw } from "./cargo-bike/sw";
 import { commentsSw } from "./comments/sw";
 import { liveSw } from "./live/sw";
+import { agentExtrasSw } from "./agent-extras/sw";
 import { depotsSw } from "./depots/sw";
 import { lineDesignSw } from "./line-design/sw";
 import { geodataSw } from "./geodata/sw";
@@ -390,6 +391,25 @@ export const sw: Messages = {
   "prefs.checkAsFound": "Kama ukaguzi unavyopata",
   "prefs.checkOff": "Imezimwa",
   "prefs.checkRecommendation": "Pendekezo",
+  "prefs.customTitle": "Kanuni zako mwenyewe",
+  "prefs.customIntro":
+    "Kanuni ambazo mradi hujiwekea: kinachopimwa, kwa njia ipi, kiwango cha chini au cha juu, na jinsi ukaguzi unavyoonyesha uvunjaji.",
+  "prefs.customName": "Jina la kanuni",
+  "prefs.customMeasure": "Kipimo",
+  "prefs.customMeasure.stop_spacing": "Umbali kati ya vituo vinavyofuatana",
+  "prefs.customMeasure.line_length": "Urefu wa njia",
+  "prefs.customMeasure.platform_length": "Urefu wa jukwaa",
+  "prefs.customMeasure.stop_length": "Urefu wa kituo",
+  "prefs.customMeasure.kerb_height": "Kimo cha ukingo",
+  "prefs.customMode": "Njia ya usafiri",
+  "prefs.customAllModes": "Njia zote",
+  "prefs.customBound": "Kiwango cha chini au cha juu",
+  "prefs.customAtLeast": "Angalau",
+  "prefs.customAtMost": "Zaidi ya hapo hapana",
+  "prefs.customLimit": "Kikomo",
+  "prefs.customSeverity": "Huonyeshwa kama",
+  "prefs.customDelete": "Futa kanuni",
+  "prefs.customAdd": "Ongeza kanuni",
   "prefs.rulesNoRailMode":
     "Mradi hautumii njia yoyote ya reli, kwa hiyo hakuna thamani za usanifu wa reli za kuweka.",
   "prefs.spacingMin": "Fupi zaidi",
@@ -615,6 +635,7 @@ export const sw: Messages = {
   ...timetablesSw,
   ...commentsSw,
   ...liveSw,
+  ...agentExtrasSw,
   ...mslabSw,
   ...areaSw,
   ...workspaceUiSw,

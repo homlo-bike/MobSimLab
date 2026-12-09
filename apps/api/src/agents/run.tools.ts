@@ -1,4 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { agentAccess } from "./agent-call";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { InstanceRole } from "../db/database";
@@ -139,7 +140,7 @@ export function overProject(project: Record<string, unknown>, own: CapacitySetti
 }
 
 /** Purpose: one run as the agent sees it in a list. */
-function brief(r: RunSummary) {
+export function brief(r: RunSummary) {
   return {
     id: r.id,
     kind: r.kind,
@@ -355,7 +356,9 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         area: x.areaName,
         modes: x.modes,
         my_role: x.myRole,
-        can_start_runs: x.myRole === "owner" || x.myRole === "editor",
+        // What the person allowed this connection in the project (Connected agents): write or read.
+        agent_access: agentAccess(x.id) ?? "write",
+        can_start_runs: (x.myRole === "owner" || x.myRole === "editor") && agentAccess(x.id) !== "read",
         updated_at: x.updatedAt,
       })),
     })),
