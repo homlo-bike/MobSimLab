@@ -1,5 +1,6 @@
 import { engineTextNow } from "../../i18n/engine";
 import { tNow } from "../../i18n/i18n";
+import { ruleOfMessage } from "../../workspace/checkRules";
 import type { Timing } from "./modes";
 import type { DepotTripView, LineView, LonLat } from "./types";
 
@@ -53,6 +54,14 @@ export interface Check {
   point?: number;
   /** Where on the map the problem is, when that is not a point of the line (a swept path conflict, #292). */
   at?: LonLat;
+  /** The design rule the finding comes from (checkRules.ts), if any. */
+  rule?: string;
+}
+
+/** Purpose: `{ rule }` of a finding's engine message when it belongs to a design rule, else nothing. */
+function ruled(key: string | null | undefined): { rule?: string } {
+  const rule = ruleOfMessage(key);
+  return rule ? { rule } : {};
 }
 
 /** Purpose: everything the planner should know about the line, worst first. */
@@ -68,6 +77,7 @@ export function lineChecks(view: LineView): Check[] {
           message: engineTextNow({ text: p.message, msg: p.message_msg }),
         }),
         point: p.id,
+        ...ruled(p.message_msg?.key),
       });
   }
   for (const l of view.legs) {
@@ -80,6 +90,7 @@ export function lineChecks(view: LineView): Check[] {
           message: engineTextNow({ text: l.message ?? "", msg: l.message_msg }),
         }),
         point: from.id,
+        ...ruled(l.message_msg?.key),
       });
     } else if (l.message) {
       out.push({
@@ -89,6 +100,7 @@ export function lineChecks(view: LineView): Check[] {
           message: engineTextNow({ text: l.message, msg: l.message_msg }),
         }),
         point: from.id,
+        ...ruled(l.message_msg?.key),
       });
     }
   }
@@ -108,6 +120,7 @@ export function lineChecks(view: LineView): Check[] {
     out.push({
       sev: i.startsWith("A line needs") ? "info" : "warn",
       text: engineTextNow({ text: i, msg: view.issue_msgs?.[k] }),
+      ...ruled(view.issue_msgs?.[k]?.key),
     });
   });
   if (n < 2) {

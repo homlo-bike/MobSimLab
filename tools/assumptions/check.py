@@ -285,6 +285,69 @@ def load_switches() -> list[dict]:
     return yaml.safe_load((LIB / "switches.yaml").read_text(encoding="utf-8"))
 
 
+def load_check_rules() -> list[dict]:
+    """The design rules the Checks panel tests (assumptions/check-rules.yaml)."""
+    return yaml.safe_load((LIB / "check-rules.yaml").read_text(encoding="utf-8"))
+
+
+CHECK_RULE_FIELDS = {
+    "id",
+    "label",
+    "modes",
+    "messages",
+    "fields",
+    "cite",
+    "sources",
+    "check",
+}
+ENGINE_MESSAGES = ROOT / "crates" / "engine-msg" / "messages" / "en.json"
+
+
+def validate_check_rules(
+    sources: dict[str, dict], rules: list[dict], used: set[str]
+) -> list[str]:
+    """Schema of the check rules: known modes, sources and engine messages; each message in one rule only."""
+    errors: list[str] = []
+    messages = set(json.loads(ENGINE_MESSAGES.read_text(encoding="utf-8")))
+    ids = [r.get("id") for r in rules]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
+        errors.append(f"check rule {dup}: defined twice")
+    owner: dict[str, str] = {}
+    for r in rules:
+        rid = r.get("id", "<no id>")
+        if extra := set(r) - CHECK_RULE_FIELDS:
+            errors.append(f"check rule {rid}: unknown fields {sorted(extra)}")
+        for f in ("label", "cite", "check"):
+            if not r.get(f):
+                errors.append(f"check rule {rid}: missing {f}")
+        if r.get("check") not in (None, "read", "secondary", "unverified"):
+            errors.append(
+                f"check rule {rid}: check must be read, secondary or unverified"
+            )
+        if not r.get("modes"):
+            errors.append(f"check rule {rid}: no modes")
+        for m in r.get("modes", []):
+            if m not in MODES:
+                errors.append(f"check rule {rid}: unknown mode {m}")
+        if not r.get("messages"):
+            errors.append(f"check rule {rid}: no messages")
+        for k in r.get("messages", []):
+            if not k.startswith("web.") and k not in messages:
+                errors.append(f"check rule {rid}: unknown engine message {k}")
+            if k in owner:
+                errors.append(
+                    f"check rule {rid}: message {k} already belongs to {owner[k]}"
+                )
+            owner[k] = rid
+        if not r.get("sources"):
+            errors.append(f"check rule {rid}: no sources")
+        for sid in r.get("sources", []):
+            if sid not in sources:
+                errors.append(f"check rule {rid}: unknown source {sid}")
+            used.add(sid)
+    return errors
+
+
 def validate_entry(
     where: str, v: dict, sources: dict[str, dict], used: set[str]
 ) -> list[str]:
@@ -883,6 +946,7 @@ def main() -> int:
         validate(sources, params, used)
         + validate_supply(sources, systems, used)
         + validate_switches(sources, switches, used)
+        + validate_check_rules(sources, load_check_rules(), used)
     )
     turnout_ids = {s["id"] for s in switches if s.get("element") == "turnout"}
     supply_ids = {"none"} | {s["id"] for s in systems}

@@ -387,6 +387,14 @@ export const fr: Messages = {
     "Les valeurs avec lesquelles l'éditeur ferroviaire vérifie les tracés, pour chaque mode ferroviaire. Modifiez une valeur pour ce projet ou gardez celle de la bibliothèque d'hypothèses.",
   "prefs.rulesMode": "Mode ferroviaire",
   "prefs.rulesChanged": "{count} modifiées",
+  "prefs.checksTitle": "Vérifications",
+  "prefs.checksIntro":
+    "Les règles de conception que le panneau Vérifications teste pour les modes du projet, avec les guides dont elles proviennent. Désactivez une règle, ou affichez toujours ses constats comme erreurs, avertissements ou recommandations.",
+  "prefs.checkAsFound": "Comme la vérification le trouve",
+  "prefs.checkOff": "Désactivée",
+  "prefs.checkRecommendation": "Recommandation",
+  "prefs.rulesNoRailMode":
+    "Le projet n'utilise aucun mode ferroviaire : il n'y a donc pas de valeurs de conception ferroviaire à régler.",
   "prefs.rulesLibrary": "Bibliothèque d'hypothèses : {value} {unit}",
   "prefs.rulesLibraryRange": "Bibliothèque d'hypothèses : {value} {unit} (plage {low}–{high})",
   "prefs.demandTitle": "Modèle de demande",
