@@ -44,6 +44,9 @@ async function connect(scopes: AgentPrincipal["scopes"], run: (...a: unknown[]) 
       { id: "org.mobsimlab.noise", bundled: true, enabled: true, name: "Noise", publisher: { name: "x" } },
       { ...entry, bundled: false, enabled: true, entry },
     ]),
+    setForProject: vi.fn(async (_a: unknown, _p: string, id: string, enabled: boolean) => [
+      { id, bundled: true, enabled, name: "Noise", publisher: { name: "x" }, version: "1.0.0" },
+    ]),
   };
   const timetable = { stops: [], routes: [], trips: [], frequency_patterns: [] };
   const deps = {
@@ -62,7 +65,7 @@ async function connect(scopes: AgentPrincipal["scopes"], run: (...a: unknown[]) 
     const r = (await client.callTool({ name, arguments: args })) as Loose;
     return { error: r.isError === true, body: r.isError ? r.content[0].text : JSON.parse(r.content[0].text) };
   };
-  return { call, code, timetable };
+  return { call, code, timetable, plugins };
 }
 
 /** Agent tools for installed plugins' calculations (ADR-0036 §7, Phase 2). */
@@ -107,5 +110,27 @@ describe("plugin agent tools", () => {
     expect(
       (await crash.call("run_plugin_calculation", { ...args, calculation: "route_summary" })).body,
     ).toContain("ran over the limits");
+  });
+
+  it("lists the project's plugins and turns one on or off with the agent recorded", async () => {
+    const { call, plugins } = await connect(["project:read", "project:write"], async () => ({}));
+    const list = await call("list_project_plugins", { project_id: PROJECT });
+    expect(list.body.plugins.map((p: Loose) => [p.id, p.enabled])).toEqual([
+      ["org.mobsimlab.noise", true],
+      [entry.id, true],
+    ]);
+    const off = await call("set_project_plugin", {
+      project_id: PROJECT,
+      plugin: "org.mobsimlab.noise",
+      enabled: false,
+    });
+    expect(off.body).toMatchObject({ saved: true, plugin: { id: "org.mobsimlab.noise", enabled: false } });
+    expect((plugins.setForProject.mock.calls[0] as Loose)[0]).toMatchObject({
+      agent: { tool: "set_project_plugin" },
+    });
+    const ro = await connect(["project:read"], async () => ({}));
+    expect(
+      (await ro.call("set_project_plugin", { project_id: PROJECT, plugin: "x", enabled: true })).error,
+    ).toBe(true);
   });
 });
