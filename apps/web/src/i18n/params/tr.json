@@ -749,7 +749,10 @@
     "road.count_geh_ok": "Yol simülasyonu, trafik sayımları: sayılan ve simüle edilen saatlik otomobiller arasındaki GEH bu değerin altındaysa sayım karşılanır",
     "street.stop_junction_clearance_m": "Sokak hatları: durak öndeki kavşağa bundan yakınsa uyar",
     "analysis.transfer_walk_max_m": "Kontroller: kesişen iki hattın en yakın durakları arasında aktarma için en uzun yürüme",
-    "platform.min_radius_m": "Peron boyunca hattın en küçük yarıçapı"
+    "platform.min_radius_m": "Peron boyunca hattın en küçük yarıçapı",
+    "street.stop_berth_extra_m": "Durak uzunluğu: her otobüsün kendi boyu dışında ihtiyaç duyduğu bordür uzunluğu",
+    "street.vehicle_floor_height_mm": "Kapılarda otobüs tabanının yoldan yüksekliği",
+    "street.stop_max_step_mm": "Basamaksız biniş: bordür ile otobüs tabanı arasındaki en büyük basamak"
   },
   "units": {
     "US$ million each (2023, PPP)": "milyon US$ adet başına (2023, SAGP)",

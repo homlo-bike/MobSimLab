@@ -1869,6 +1869,12 @@ export const editorsPt = {
   "street.loadingAreas": "Vagas de embarque",
   "street.loadingAreasHelp":
     "Ônibus que podem embarcar passageiros nesta parada ao mesmo tempo. Vazio: o valor da biblioteca. Onde linhas compartilham a parada, vale o maior número.",
+  "street.stopLength": "Comprimento (m)",
+  "street.stopLengthHelp":
+    "Comprimento da paragem ao longo do lancil. Vazio: não verificado. As verificações avisam quando é mais curta do que as zonas de embarque precisam.",
+  "street.kerbHeight": "Altura do lancil (mm)",
+  "street.kerbHeightHelp":
+    "Altura do lancil ou plataforma acima da via. Vazio: não verificado. As verificações avisam quando o degrau até ao piso do veículo é grande demais para embarcar sem degrau.",
   "capacity.street.together":
     "Todas as linhas de rua rodaram juntas: ônibus de linhas diferentes se encontram nas paradas compartilhadas e fazem fila quando todas as vagas estão ocupadas.",
   "acc.title": "Acesso a oportunidades",

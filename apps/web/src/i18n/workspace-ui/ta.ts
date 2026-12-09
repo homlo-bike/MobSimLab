@@ -11,6 +11,14 @@ export const workspaceUiTa = {
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
   "checkRule.stop_near_junction": "சந்திப்புக்கு சற்று முன் நிறுத்தம்",
+  "checkRule.stop_length": "ஏற்றும் இடங்களுக்கான நிறுத்த நீளம்",
+  "checkRule.step_free_stops": "நிறுத்தங்களில் படியின்றி ஏறுதல்",
+  "checks.stopShort":
+    "{line}: நிறுத்தம் {stop} நீளம் {length}, ஆனால் {vehicle} வாகனங்களின் {areas} ஏற்றும் இடங்களுக்கு {need} தேவை. பேருந்துகள் நிறுத்தத்துக்குப் பின் பாதையில் வரிசையில் நிற்கின்றன.",
+  "checks.stopStepUp":
+    "{line}: நிறுத்தம் {stop}: விளிம்பு உயரம் {kerb}, வாகனத் தளம் {floor}, மேலே ஏறும் படி {step}, {limit}-ஐ விட அதிகம். படியின்றி ஏற விளிம்பை உயர்த்தவும்.",
+  "checks.stopStepDown":
+    "{line}: நிறுத்தம் {stop}: விளிம்பு உயரம் {kerb}, வாகனத் தளம் {floor}-ஐ விட {step} மேலே, {limit}-ஐ விட அதிகம். விளிம்பைத் தாழ்த்தவும், இல்லையெனில் கதவுகள் அதன் மேல் திறக்காது.",
   "checkRule.platform_width": "நடைமேடை அகலம்",
   "checkRule.platform_alignment": "வளைவு அல்லது சரிவில் நடைமேடைகள்",
   "checks.platformWidthSide":

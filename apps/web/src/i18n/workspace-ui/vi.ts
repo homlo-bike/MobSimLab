@@ -11,6 +11,14 @@ export const workspaceUiVi = {
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
   "checkRule.stop_near_junction": "Điểm dừng ngay trước giao lộ",
+  "checkRule.stop_length": "Chiều dài điểm dừng cho các vị trí đón khách",
+  "checkRule.step_free_stops": "Lên xe không bậc tại điểm dừng",
+  "checks.stopShort":
+    "{line}: điểm dừng {stop} dài {length}, nhưng {areas} vị trí đón khách cho xe dài {vehicle} cần {need}. Xe buýt xếp hàng trên làn phía sau điểm dừng.",
+  "checks.stopStepUp":
+    "{line}: điểm dừng {stop}: vỉa cao {kerb}, sàn xe {floor}, bậc lên {step}, hơn {limit}. Hãy nâng vỉa để lên xe không bậc.",
+  "checks.stopStepDown":
+    "{line}: điểm dừng {stop}: vỉa cao {kerb}, cao hơn sàn xe {floor} là {step}, hơn {limit}. Hãy hạ vỉa, nếu không cửa không mở được phía trên.",
   "checkRule.platform_width": "Chiều rộng sân ga",
   "checkRule.platform_alignment": "Sân ga trên đường cong hoặc dốc",
   "checks.platformWidthSide":

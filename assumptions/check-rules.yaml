@@ -220,6 +220,24 @@
   sources: [gdci-gsdg, tcqsm3]
   check: unverified
 
+- id: stop_length
+  label: Stop length for its loading areas
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - web.stop_length
+  cite: TCQSM
+  sources: [tcqsm3]
+  check: unverified
+
+- id: step_free_stops
+  label: Step-free boarding at stops
+  modes: [bus, brt, trolleybus, intercity_bus]
+  messages:
+    - web.stop_step
+  cite: BRT Standard
+  sources: [itdp-brt-standard]
+  check: unverified
+
 - id: line_directness
   label: Direct route
   modes: [bus, brt, trolleybus, intercity_bus]

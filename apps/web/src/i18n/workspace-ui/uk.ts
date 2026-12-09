@@ -11,6 +11,14 @@ export const workspaceUiUk = {
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
   "checkRule.stop_near_junction": "Зупинка безпосередньо перед перехрестям",
+  "checkRule.stop_length": "Довжина зупинки для її місць посадки",
+  "checkRule.step_free_stops": "Посадка без сходинок на зупинках",
+  "checks.stopShort":
+    "{line}: зупинка {stop} завдовжки {length}, але {areas} місць посадки для машин завдовжки {vehicle} потребують {need}. Автобуси чекають у смузі за зупинкою.",
+  "checks.stopStepUp":
+    "{line}: зупинка {stop}: бордюр {kerb}, підлога машини {floor}, сходинка вгору {step}, більше за {limit}. Підніміть бордюр для посадки без сходинок.",
+  "checks.stopStepDown":
+    "{line}: зупинка {stop}: бордюр {kerb}, на {step} вище підлоги машини {floor}, більше за {limit}. Опустіть бордюр, інакше двері не відчиняться над ним.",
   "checkRule.platform_width": "Ширина платформи",
   "checkRule.platform_alignment": "Платформи на кривих і схилах",
   "checks.platformWidthSide":

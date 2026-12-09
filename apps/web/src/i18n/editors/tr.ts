@@ -1834,6 +1834,12 @@ export const editorsTr = {
   "street.loadingAreas": "Yükleme yerleri",
   "street.loadingAreasHelp":
     "Bu durakta aynı anda yolcu alabilen otobüs sayısı. Boş: kütüphanedeki değer. Hatlar durağı paylaşıyorsa en büyük sayı geçerlidir.",
+  "street.stopLength": "Uzunluk (m)",
+  "street.stopLengthHelp":
+    "Durağın bordür boyunca uzunluğu. Boş: kontrol edilmez. Yükleme yerlerinin gerektirdiğinden kısaysa kontroller uyarır.",
+  "street.kerbHeight": "Bordür yüksekliği (mm)",
+  "street.kerbHeightHelp":
+    "Bordürün veya peronun yoldan yüksekliği. Boş: kontrol edilmez. Araç tabanına basamak, basamaksız biniş için çok büyükse kontroller uyarır.",
   "capacity.street.together":
     "Tüm cadde hatları birlikte çalıştı: farklı hatların otobüsleri ortak duraklarda karşılaşır ve tüm yükleme yerleri doluyken kuyruğa girer.",
   "acc.title": "Fırsatlara erişim",

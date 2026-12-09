@@ -11,6 +11,14 @@ export const workspaceUiMr = {
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
   "checkRule.stop_near_junction": "चौकाच्या अगदी आधी थांबा",
+  "checkRule.stop_length": "चढ-उतार जागांसाठी थांब्याची लांबी",
+  "checkRule.step_free_stops": "थांब्यांवर पायरीशिवाय चढणे",
+  "checks.stopShort":
+    "{line}: थांबा {stop} {length} लांब आहे, पण {vehicle} वाहनांच्या {areas} चढ-उतार जागांना {need} लागते. बस थांब्यामागील मार्गिकेत रांग लावतात.",
+  "checks.stopStepUp":
+    "{line}: थांबा {stop}: कड {kerb} उंच आहे आणि वाहनाचा तळ {floor}, वर चढण्याची पायरी {step}, {limit} पेक्षा जास्त. पायरीशिवाय चढण्यासाठी कड उंच करा.",
+  "checks.stopStepDown":
+    "{line}: थांबा {stop}: कड {kerb} उंच आहे, वाहनाच्या {floor} तळापेक्षा {step} वर, {limit} पेक्षा जास्त. कड खाली करा, नाहीतर दरवाजे त्यावर उघडू शकत नाहीत.",
   "checkRule.platform_width": "फलाटाची रुंदी",
   "checkRule.platform_alignment": "वळणावर किंवा उतारावर फलाट",
   "checks.platformWidthSide":

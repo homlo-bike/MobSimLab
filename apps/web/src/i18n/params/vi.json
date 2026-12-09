@@ -749,7 +749,10 @@
     "road.count_geh_ok": "Mô phỏng đường phố, đếm xe: một lần đếm đạt khi GEH giữa ô tô đếm được và mô phỏng mỗi giờ dưới giá trị này",
     "street.stop_junction_clearance_m": "Tuyến đường phố: cảnh báo khi điểm dừng gần giao lộ phía trước hơn giá trị này",
     "analysis.transfer_walk_max_m": "Kiểm tra: quãng đi bộ dài nhất giữa các điểm dừng gần nhất của hai tuyến cắt nhau để chuyển tuyến",
-    "platform.min_radius_m": "Bán kính nhỏ nhất của đường ray dọc sân ga"
+    "platform.min_radius_m": "Bán kính nhỏ nhất của đường ray dọc sân ga",
+    "street.stop_berth_extra_m": "Chiều dài điểm dừng: độ dài vỉa mỗi xe buýt cần ngoài chiều dài của nó",
+    "street.vehicle_floor_height_mm": "Chiều cao sàn xe buýt ở cửa so với mặt đường",
+    "street.stop_max_step_mm": "Lên xe không bậc: bậc lớn nhất giữa vỉa và sàn xe buýt"
   },
   "units": {
     "US$ million each (2023, PPP)": "triệu US$ mỗi chiếc (2023, PPP)",

@@ -11,6 +11,14 @@ export const workspaceUiTr = {
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
   "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checkRule.stop_length": "Yükleme yerleri için durak uzunluğu",
+  "checkRule.step_free_stops": "Duraklarda basamaksız biniş",
+  "checks.stopShort":
+    "{line}: {stop} durağı {length} uzunluğunda, ancak {vehicle} araçlar için {areas} yükleme yeri {need} gerektirir. Otobüsler durağın arkasındaki şeritte kuyruk olur.",
+  "checks.stopStepUp":
+    "{line}: {stop} durağı: bordür {kerb} yüksekliğinde, araç tabanı {floor}, yukarı basamak {step}, {limit} değerinden fazla. Basamaksız biniş için bordürü yükseltin.",
+  "checks.stopStepDown":
+    "{line}: {stop} durağı: bordür {kerb} yüksekliğinde, {floor} araç tabanından {step} yukarıda, {limit} değerinden fazla. Bordürü alçaltın, yoksa kapılar üzerinde açılamaz.",
   "checkRule.platform_width": "Peron genişliği",
   "checkRule.platform_alignment": "Kurpta veya eğimde peronlar",
   "checks.platformWidthSide":

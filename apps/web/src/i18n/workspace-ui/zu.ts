@@ -11,6 +11,14 @@ export const workspaceUiZu = {
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
   "checkRule.stop_near_junction": "Isitobhi esiseduze nempambanompilo",
+  "checkRule.stop_length": "Ubude besitobhi bezindawo zaso zokulayisha",
+  "checkRule.step_free_stops": "Ukungena ngaphandle kwesitebhisi ezitobhini",
+  "checks.stopShort":
+    "{line}: isitobhi {stop} singu-{length} ubude, kodwa izindawo zokulayisha ezingu-{areas} zezimoto ezingu-{vehicle} zidinga u-{need}. Amabhasi alinda emzileni ngemuva kwesitobhi.",
+  "checks.stopStepUp":
+    "{line}: isitobhi {stop}: unqenqema luphakeme ngo-{kerb}, phansi emotweni ngu-{floor}, isinyathelo esikhuphukayo esingu-{step}, ngaphezu kuka-{limit}. Phakamisa unqenqema ukuze kungenwe ngaphandle kwesitebhisi.",
+  "checks.stopStepDown":
+    "{line}: isitobhi {stop}: unqenqema luphakeme ngo-{kerb}, ngo-{step} ngaphezu kwaphansi emotweni okungu-{floor}, ngaphezu kuka-{limit}. Yehlisa unqenqema, kungenjalo iminyango ngeke ivuleke phezu kwalo.",
   "checkRule.platform_width": "Ububanzi beplatifomu",
   "checkRule.platform_alignment": "Amaplatifomu emagobeni noma emithambekweni",
   "checks.platformWidthSide":

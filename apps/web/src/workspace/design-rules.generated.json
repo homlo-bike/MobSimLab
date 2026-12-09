@@ -2630,6 +2630,42 @@
    ]
   },
   {
+   "id": "stop_length",
+   "label": "Stop length for its loading areas",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "web.stop_length"
+   ],
+   "fields": [],
+   "cite": "TCQSM",
+   "sources": [
+    "tcqsm3"
+   ]
+  },
+  {
+   "id": "step_free_stops",
+   "label": "Step-free boarding at stops",
+   "modes": [
+    "bus",
+    "brt",
+    "trolleybus",
+    "intercity_bus"
+   ],
+   "messages": [
+    "web.stop_step"
+   ],
+   "fields": [],
+   "cite": "BRT Standard",
+   "sources": [
+    "itdp-brt-standard"
+   ]
+  },
+  {
    "id": "line_directness",
    "label": "Direct route",
    "modes": [

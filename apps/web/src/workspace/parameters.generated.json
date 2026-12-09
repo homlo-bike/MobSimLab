@@ -5701,6 +5701,58 @@
    }
   },
   {
+   "id": "street.stop_berth_extra_m",
+   "label": "Stop length: kerb length each bus needs beyond its own length",
+   "group": "Depots and streets",
+   "unit": "m",
+   "kind": "number",
+   "values": {
+    "*": [
+     2,
+     3,
+     5
+    ]
+   }
+  },
+  {
+   "id": "street.vehicle_floor_height_mm",
+   "label": "Bus floor height at the doors above the road",
+   "group": "Depots and streets",
+   "unit": "mm",
+   "kind": "number",
+   "values": {
+    "*": [
+     320,
+     340,
+     360
+    ],
+    "intercity_bus": [
+     340,
+     900,
+     1100
+    ]
+   }
+  },
+  {
+   "id": "street.stop_max_step_mm",
+   "label": "Step-free boarding: largest step between the kerb and the bus floor",
+   "group": "Depots and streets",
+   "unit": "mm",
+   "kind": "number",
+   "values": {
+    "*": [
+     150,
+     200,
+     230
+    ],
+    "brt": [
+     0,
+     40,
+     50
+    ]
+   }
+  },
+  {
    "id": "street.junction_wait_signals_s",
    "label": "Expected wait of a bus at traffic lights, per junction passed",
    "group": "Depots and streets",

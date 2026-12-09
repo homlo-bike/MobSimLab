@@ -1863,6 +1863,12 @@ export const editorsHa = {
   "street.loadingAreas": "Wuraren ɗauka",
   "street.loadingAreasHelp":
     "Bas nawa za su iya ɗaukar fasinjoji a wannan tasha a lokaci ɗaya. Fanko: ƙimar ɗakin karatu. Idan layuka sun raba tasha, babbar lamba ake ɗauka.",
+  "street.stopLength": "Tsawo (m)",
+  "street.stopLengthHelp":
+    "Tsawon tashar a gefen hanya. Babu komai: ba a bincika ba. Bincike yana gargaɗi idan ta gajarta fiye da abin da wuraren lodi ke buƙata.",
+  "street.kerbHeight": "Tsayin gefen hanya (mm)",
+  "street.kerbHeightHelp":
+    "Tsayin gefen hanya ko dandali sama da titi. Babu komai: ba a bincika ba. Bincike yana gargaɗi idan matakin zuwa bene na abin hawa ya yi yawa don hawa ba tare da mataki ba.",
   "capacity.street.together":
     "Duk layukan titi sun yi aiki tare: bas na layuka daban-daban suna haɗuwa a tashoshin da aka raba kuma suna jira a layi idan duk wuraren ɗauka sun cika.",
   "acc.title": "Isa ga wurare",

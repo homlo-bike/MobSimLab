@@ -1881,6 +1881,12 @@ export const editorsIt = {
   "street.loadingAreas": "Stalli di fermata",
   "street.loadingAreasHelp":
     "Autobus che possono caricare passeggeri a questa fermata contemporaneamente. Vuoto: il valore della libreria. Se più linee condividono la fermata, conta il numero più alto.",
+  "street.stopLength": "Lunghezza (m)",
+  "street.stopLengthHelp":
+    "Lunghezza della fermata lungo il cordolo. Vuoto: non controllata. I controlli avvisano se è più corta di quanto servono gli stalli.",
+  "street.kerbHeight": "Altezza del cordolo (mm)",
+  "street.kerbHeightHelp":
+    "Altezza del cordolo o della banchina sulla carreggiata. Vuoto: non controllata. I controlli avvisano se il gradino fino al pianale del veicolo è troppo alto per salire senza gradino.",
   "capacity.street.together":
     "Tutte le linee stradali hanno viaggiato insieme: gli autobus di linee diverse si incontrano alle fermate condivise e si accodano quando tutti gli stalli sono occupati.",
   "acc.title": "Accesso alle opportunità",

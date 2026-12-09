@@ -10,6 +10,14 @@ export const workspaceUiSw = {
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checkRule.stop_length": "Urefu wa kituo kwa maeneo yake ya kupakia",
+  "checkRule.step_free_stops": "Kupanda bila ngazi vituoni",
+  "checks.stopShort":
+    "{line}: kituo {stop} kina urefu wa {length}, lakini maeneo {areas} ya kupakia kwa magari ya {vehicle} yanahitaji {need}. Mabasi husubiri kwenye njia nyuma ya kituo.",
+  "checks.stopStepUp":
+    "{line}: kituo {stop}: ukingo una kimo cha {kerb} na sakafu ya gari {floor}, ngazi ya kupanda ya {step}, zaidi ya {limit}. Inua ukingo kwa kupanda bila ngazi.",
+  "checks.stopStepDown":
+    "{line}: kituo {stop}: ukingo una kimo cha {kerb}, {step} juu ya sakafu ya gari ya {floor}, zaidi ya {limit}. Shusha ukingo, la sivyo milango haiwezi kufunguka juu yake.",
   "checkRule.platform_width": "Upana wa jukwaa",
   "checkRule.platform_alignment": "Majukwaa kwenye mikunjo au miteremko",
   "checks.platformWidthSide":

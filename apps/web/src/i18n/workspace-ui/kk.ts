@@ -11,6 +11,14 @@ export const workspaceUiKk = {
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",
   "checkRule.stop_near_junction": "Қиылыстың алдындағы аялдама",
+  "checkRule.stop_length": "Отырғызу орындарына арналған аялдама ұзындығы",
+  "checkRule.step_free_stops": "Аялдамаларда баспалдақсыз отыру",
+  "checks.stopShort":
+    "{line}: {stop} аялдамасының ұзындығы {length}, бірақ {vehicle} көліктерге арналған {areas} отырғызу орнына {need} керек. Автобустар аялдама артындағы жолақта кезекке тұрады.",
+  "checks.stopStepUp":
+    "{line}: {stop} аялдамасы: жиек биіктігі {kerb}, көлік едені {floor}, жоғары баспалдақ {step}, {limit} мәнінен көп. Баспалдақсыз отыру үшін жиекті көтеріңіз.",
+  "checks.stopStepDown":
+    "{line}: {stop} аялдамасы: жиек биіктігі {kerb}, көліктің {floor} еденінен {step} жоғары, {limit} мәнінен көп. Жиекті төмендетіңіз, әйтпесе есіктер оның үстінен ашылмайды.",
   "checkRule.platform_width": "Платформа ені",
   "checkRule.platform_alignment": "Иіндегі не еңістегі платформалар",
   "checks.platformWidthSide":

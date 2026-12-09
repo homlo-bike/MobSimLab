@@ -11,6 +11,14 @@ export const workspaceUiFa = {
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
   "checkRule.stop_near_junction": "ایستگاه درست پیش از تقاطع",
+  "checkRule.stop_length": "طول ایستگاه برای جایگاه‌های سوارشدن",
+  "checkRule.step_free_stops": "سوارشدن بدون پله در ایستگاه‌ها",
+  "checks.stopShort":
+    "{line}: ایستگاه {stop} طول {length} دارد، اما {areas} جایگاه سوارشدن برای خودروهای {vehicle} به {need} نیاز دارد. اتوبوس‌ها در خط پشت ایستگاه صف می‌کشند.",
+  "checks.stopStepUp":
+    "{line}: ایستگاه {stop}: ارتفاع لبه {kerb} و کف خودرو {floor} است، پله بالارو {step}، بیش از {limit}. برای سوارشدن بدون پله لبه را بالا ببرید.",
+  "checks.stopStepDown":
+    "{line}: ایستگاه {stop}: ارتفاع لبه {kerb} است، {step} بالاتر از کف خودرو {floor}، بیش از {limit}. لبه را پایین بیاورید، وگرنه درها روی آن باز نمی‌شوند.",
   "checkRule.platform_width": "پهنای سکو",
   "checkRule.platform_alignment": "سکو روی قوس یا شیب",
   "checks.platformWidthSide":

@@ -357,7 +357,9 @@
     "d70e623e": "baholash: kamroq tirbandlik foydasi",
     "8947db2d": "baholash: ishonchlilik foydasi",
     "1a185e53": "almashish piyoda yo‘li tekshiruvi",
-    "b6150b53": "burilish yoki qiyalikdagi platformalar tekshiruvi"
+    "b6150b53": "burilish yoki qiyalikdagi platformalar tekshiruvi",
+    "cc693d4f": "bekat uzunligi tekshiruvi",
+    "e0851404": "zinasiz chiqish tekshiruvi"
   },
   "rationale": {
     "009596c6": "Shahar/shahar atrofi qatnovi uchun EN 15663 hisobiy yuklamalari; haddan tashqari tigʻizlik sifatida 6/m².",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Chorraha oldidagi bekatda turgan avtobus chorrahani yoki burilish yo‘laklarini to‘sadi. Ko‘cha loyihalash qo‘llanmalari chorraha oldidagi bekatlarni to‘xtash chizig‘idan kamida bir avtobus uzunligi orqaga yoki chorrahadan keyin qo‘yadi. 0 tekshiruvni o‘chiradi.",
     "f22a31ac": "Ikki yo‘nalish kesishgan joyda yo‘lovchilar eng yaqin bekatlarda almashadi, bir necha yuz metrdan ortiq piyoda yo‘l yo‘lovchilarni yo‘qotadi. Kesishma yonida ikkala yo‘nalish bekatlari almashishni qisqa qiladi.",
     "56485a4b": "TSI INF yangi platformalarni radiusi kamida 300 m bo‘lgan yo‘l yoniga qo‘yadi: keskinroq burilishlarda eshiklar bilan platforma cheti orasidagi tirqish zinasiz xavfsiz chiqish uchun juda keng. Band tekshirilishi kerak.",
-    "2b99d742": "Burilishlarda tramvayning o‘rta eshiklari yoki uchlari platforma chetidan uzoqlashadi. Bekatlar to‘g‘ri yo‘lda yaxshiroq; taxminan 150 m dan kichikda tirqishlar nogironlar aravachasi uchun juda keng."
+    "2b99d742": "Burilishlarda tramvayning o‘rta eshiklari yoki uchlari platforma chetidan uzoqlashadi. Bekatlar to‘g‘ri yo‘lda yaxshiroq; taxminan 150 m dan kichikda tirqishlar nogironlar aravachasi uchun juda keng.",
+    "1865497d": "Har bir yuklash joyi avtobus uzunligi va oldingi avtobus ortidan kirib-chiqish uchun bir necha metrga teng; bekatga har bir joy uchun shu kerak.",
+    "e1e8ff82": "Past polli shahar avtobuslari, trolleybuslar va ko‘pchilik BRT transportlarining eshik oldidagi poli taxminan 320–360 mm.",
+    "163ccd31": "Turistik avtobuslar eshigida zinali baland polga ega; past kirishli shaharlararo avtobuslar taxminan 340 mm.",
+    "3453908d": "Engashuvchi past polli avtobus eshigini taxminan 70 mm tushiradi; taxminan 160–180 mm ko‘tarilgan bordyur bilan qolgan pog‘onani qisqa pandus bosib o‘tadi.",
+    "742ffc18": "BRT Standard platforma darajasida chiqishni kutadi: platforma avtobus poli balandligida, faqat kichik tirqish bilan."
   }
 }

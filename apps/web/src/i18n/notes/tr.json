@@ -357,7 +357,9 @@
     "d70e623e": "değerlendirme: kalabalık faydası",
     "8947db2d": "değerlendirme: güvenilirlik faydası",
     "1a185e53": "aktarma yürüyüşü kontrolü",
-    "b6150b53": "kurpta veya eğimde peron kontrolü"
+    "b6150b53": "kurpta veya eğimde peron kontrolü",
+    "cc693d4f": "durak uzunluğu kontrolü",
+    "e0851404": "basamaksız biniş kontrolü"
   },
   "rationale": {
     "009596c6": "Kentsel/banliyö hizmeti için EN 15663 referans yükleri; tıkış tıkış doluluk olarak 6/m².",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Kavşaktan hemen önceki durakta duran otobüs kavşağı veya dönüş şeritlerini kapatır. Sokak tasarım kılavuzları kavşak önü durakları dur çizgisinden en az bir otobüs boyu geriye ya da kavşağın ötesine koyar. 0 kontrolü kapatır.",
     "f22a31ac": "İki hattın kesiştiği yerde yolcular en yakın duraklarda aktarma yapar ve birkaç yüz metreden uzun yürüyüş yolcu kaybettirir. Kesişmenin yakınında iki hattın da durağı aktarmayı kısa tutar.",
     "56485a4b": "TSI INF yeni peronları en az 300 m yarıçaplı hatların yanına koyar: daha keskin kurplarda kapılar ile peron kenarı arasındaki boşluk güvenli ve basamaksız biniş için fazla geniştir. Madde kontrol edilmeli.",
-    "2b99d742": "Kurplarda tramvayın orta kapıları veya uçları peron kenarından uzaklaşır. Duraklar en iyi düz hatta olur; yaklaşık 150 m'nin altında boşluklar tekerlekli sandalye için fazla geniştir."
+    "2b99d742": "Kurplarda tramvayın orta kapıları veya uçları peron kenarından uzaklaşır. Duraklar en iyi düz hatta olur; yaklaşık 150 m'nin altında boşluklar tekerlekli sandalye için fazla geniştir.",
+    "1865497d": "Her yükleme yeri otobüs boyu artı öndeki otobüsün arkasına girip çıkmak için birkaç metre uzunluğundadır; durak her yer için buna ihtiyaç duyar.",
+    "e1e8ff82": "Alçak tabanlı şehir otobüsleri, troleybüsler ve çoğu BRT aracı kapılarda yaklaşık 320–360 mm tabana sahiptir.",
+    "163ccd31": "Otokarlar kapıda basamaklı yüksek tabana sahiptir; alçak girişli şehirlerarası otobüsler yaklaşık 340 mm.",
+    "3453908d": "Diz çöken alçak tabanlı otobüs kapısını yaklaşık 70 mm indirir; yaklaşık 160–180 mm yükseltilmiş bordürle kalan basamağı kısa bir rampa aşar.",
+    "742ffc18": "BRT Standard peron seviyesinde biniş bekler: peron otobüs tabanı yüksekliğinde, yalnızca küçük bir boşlukla."
   }
 }

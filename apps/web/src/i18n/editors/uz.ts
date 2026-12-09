@@ -1878,6 +1878,12 @@ export const editorsUz = {
   "street.loadingAreas": "Chiqish-tushish joylari",
   "street.loadingAreasHelp":
     "Bu bekatda bir vaqtda yo‘lovchi oladigan avtobuslar soni. Bo‘sh: kutubxona qiymati. Yo‘nalishlar bekatni bo‘lishsa, eng katta son olinadi.",
+  "street.stopLength": "Uzunlik (m)",
+  "street.stopLengthHelp":
+    "Bekatning bordyur bo‘ylab uzunligi. Bo‘sh: tekshirilmaydi. Yuklash joylariga kerakli uzunlikdan qisqa bo‘lsa, tekshiruvlar ogohlantiradi.",
+  "street.kerbHeight": "Bordyur balandligi (mm)",
+  "street.kerbHeightHelp":
+    "Bordyur yoki platformaning yo‘ldan balandligi. Bo‘sh: tekshirilmaydi. Transport poliga qadar pog‘ona zinasiz chiqish uchun juda katta bo‘lsa, tekshiruvlar ogohlantiradi.",
   "capacity.street.together":
     "Barcha ko‘cha yo‘nalishlari birga yurdi: turli yo‘nalish avtobuslari umumiy bekatlarda uchrashadi va barcha joylar band bo‘lsa navbatga turadi.",
   "acc.title": "Manzillarga yetib borish imkoni",

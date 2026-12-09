@@ -17,6 +17,10 @@ export interface SavedPoint {
   design?: StopDesign;
   /** Buses that can board at the stop at the same time; absent: the library's `street.stop_loading_areas`. */
   loading_areas?: number;
+  /** Length of the stop along the kerb, m; absent: not set (the stop length check skips it). */
+  length_m?: number;
+  /** Height of the kerb or platform above the road, mm; absent: not set (the step-free boarding check skips it). */
+  kerb_height_mm?: number;
 }
 
 /** One street line: what the planner drew and set, plus the route last computed from it. */

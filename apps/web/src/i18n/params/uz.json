@@ -749,7 +749,10 @@
     "road.count_geh_ok": "Koʻcha simulyatsiyasi, harakat sanoqlari: sanalgan va simulyatsiya qilingan soatlik avtomobillar oʻrtasidagi GEH shu qiymatdan past boʻlsa, sanoq bajarilgan",
     "street.stop_junction_clearance_m": "Ko‘cha yo‘nalishlari: bekat oldindagi chorrahaga bundan yaqin bo‘lsa ogohlantirish",
     "analysis.transfer_walk_max_m": "Tekshiruvlar: kesishuvchi ikki yo‘nalishning eng yaqin bekatlari orasida almashish uchun eng uzun piyoda yo‘l",
-    "platform.min_radius_m": "Platforma bo‘ylab yo‘lning eng kichik radiusi"
+    "platform.min_radius_m": "Platforma bo‘ylab yo‘lning eng kichik radiusi",
+    "street.stop_berth_extra_m": "Bekat uzunligi: har bir avtobusga o‘z uzunligidan tashqari kerak bo‘ladigan bordyur uzunligi",
+    "street.vehicle_floor_height_mm": "Eshiklarda avtobus polining yo‘ldan balandligi",
+    "street.stop_max_step_mm": "Zinasiz chiqish: bordyur va avtobus poli orasidagi eng katta pog‘ona"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ har biri (2023, PPP)",

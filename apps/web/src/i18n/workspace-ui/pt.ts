@@ -11,6 +11,14 @@ export const workspaceUiPt = {
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",
   "checkRule.stop_near_junction": "Paragem logo antes de um cruzamento",
+  "checkRule.stop_length": "Comprimento da paragem para as suas zonas de embarque",
+  "checkRule.step_free_stops": "Embarque sem degrau nas paragens",
+  "checks.stopShort":
+    "{line}: a paragem {stop} tem {length}, mas {areas} zonas de embarque para veículos de {vehicle} precisam de {need}. Os autocarros esperam na via atrás da paragem.",
+  "checks.stopStepUp":
+    "{line}: paragem {stop}: o lancil tem {kerb} e o piso do veículo {floor}, um degrau a subir de {step}, mais de {limit}. Suba o lancil para embarcar sem degrau.",
+  "checks.stopStepDown":
+    "{line}: paragem {stop}: o lancil tem {kerb}, {step} acima do piso do veículo de {floor}, mais de {limit}. Baixe o lancil, senão as portas não abrem por cima dele.",
   "checkRule.platform_width": "Largura da plataforma",
   "checkRule.platform_alignment": "Plataformas em curva ou inclinação",
   "checks.platformWidthSide":

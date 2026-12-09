@@ -357,7 +357,9 @@
     "d70e623e": "evaluación: beneficio de aglomeración",
     "8947db2d": "evaluación: beneficio de fiabilidad",
     "1a185e53": "comprobación del recorrido de trasbordo",
-    "b6150b53": "comprobación de andenes en curva o en pendiente"
+    "b6150b53": "comprobación de andenes en curva o en pendiente",
+    "cc693d4f": "comprobación de la longitud de la parada",
+    "e0851404": "comprobación de la subida sin escalón"
   },
   "rationale": {
     "009596c6": "Cargas de referencia de EN 15663 para servicio urbano y suburbano; 6/m² como carga de hacinamiento.",
@@ -1308,6 +1310,11 @@
     "09c0284d": "Un autobús detenido en una parada justo antes de un cruce lo bloquea o bloquea los carriles de giro. Las guías de diseño de calles sitúan las paradas antes del cruce al menos un autobús por detrás de la línea de detención, o después del cruce. 0 desactiva la comprobación.",
     "f22a31ac": "Donde dos líneas se cruzan, los viajeros transbordan en sus paradas más cercanas, y un recorrido a pie de más de unos cientos de metros hace perder viajeros. Paradas de ambas líneas cerca del cruce mantienen corto el trasbordo.",
     "56485a4b": "La ETI INF sitúa los andenes nuevos junto a vías de al menos 300 m de radio: en curvas más cerradas el hueco entre las puertas y el borde del andén es demasiado ancho para subir con seguridad y sin escalón. Apartado por comprobar.",
-    "2b99d742": "En curva, las puertas centrales o los extremos de un tranvía se separan del borde del andén. Las paradas van mejor en recta; por debajo de unos 150 m los huecos son demasiado anchos para sillas de ruedas."
+    "2b99d742": "En curva, las puertas centrales o los extremos de un tranvía se separan del borde del andén. Las paradas van mejor en recta; por debajo de unos 150 m los huecos son demasiado anchos para sillas de ruedas.",
+    "1865497d": "Cada zona de carga mide lo que el autobús más unos metros para entrar y salir detrás del de delante; la parada lo necesita por cada zona de carga.",
+    "e1e8ff82": "Los autobuses urbanos de piso bajo, los trolebuses y la mayoría de vehículos BRT tienen un piso de unos 320 a 360 mm en las puertas.",
+    "163ccd31": "Los autocares tienen piso alto con escalones en la puerta; los interurbanos de entrada baja, unos 340 mm.",
+    "3453908d": "Un autobús de piso bajo con arrodillamiento baja su puerta unos 70 mm; con un bordillo elevado de unos 160 a 180 mm, el escalón que queda lo salva una rampa corta.",
+    "742ffc18": "El BRT Standard espera embarque a nivel: el andén a la altura del piso del autobús, con solo un pequeño hueco."
   }
 }
