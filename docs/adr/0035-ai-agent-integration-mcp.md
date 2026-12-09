@@ -280,6 +280,8 @@ Tool set 0.44.0 adds Project preferences → Plugins (`plugin.tools.ts`): `list_
 
 Tool set 0.47.0 adds the Story and Schematic tabs. `story.tools.ts` (`read_story`, `set_story_chapter`, `remove_story_chapter`) changes the `story` drawing in the API from the version read. `schematic.tools.ts` (`read_schematic`, `change_schematic`) goes through the bundle's `schematicEdit` (`apps/web/src/server/schematicEdit.ts`), which builds the diagram's network with `schematicNetwork` and lays it out with the tab's own `layout`, so an agent reads each station where the tab draws it and changes the same `schematic` fields the tab does.
 
+Tool set 0.48.0 brings the stop spacing rule (#535) to agents. `check_design_rules` lists it (part `stop_spacing`, with the Checks panel's `spacingFindings`). A scenario linked to a project uses the project's own stop spacing range (`check.stop_spacing_min_m.<mode>`, `check.stop_spacing_max_m.<mode>`) in its analyses, and its rule settings (`useChecks`). `suggest_stop_locations` scores each suggestion against the rule (`stopRules`): the gaps along the route to the line's stops either side, against the range, shown as the rule setting wants it.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

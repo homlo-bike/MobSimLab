@@ -27,7 +27,8 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
     {
       title: "Check design rules",
       description:
-        "The Checks panel for a project's saved street lines, railway and depots, as the tools check them: each " +
+        "The Checks panel for a project's saved street lines, railway and depots, as the tools check them, and the " +
+        "stop spacing of every line against its mode's range: each " +
         "finding with the line, depot or railway element it is about, where it is, and the design rule it belongs " +
         "to (curve radius, gradient, platform length, signal spacing, dedicated lanes, line directness, swept " +
         "path…). Findings are shown as the project's rule settings want them: a rule turned off is left out " +
@@ -39,7 +40,7 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
       inputSchema: {
         project_id: projectId,
         parts: z
-          .array(z.enum(["street_lines", "railway", "depots"]))
+          .array(z.enum(["street_lines", "railway", "depots", "stop_spacing"]))
           .min(1)
           .optional()
           .describe("the tools to check; default all"),
