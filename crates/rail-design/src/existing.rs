@@ -16,11 +16,13 @@
 //! Joins are found by position, with tolerances that are geometric, not design values: an end within
 //! [`JOIN_M`] of an existing track centre line joins it.
 
+use crate::alignment::gentlest_gradient;
 use crate::design::Design;
 use crate::geom::{at_s, poly_cross, BBox, P2};
 use crate::issue::{msg, Issue, Msg};
 use crate::model::{Anchor, Level};
-use crate::params::RailMode;
+use crate::params::{ModeParams, RailMode};
+use crate::proj::LocalTm;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -67,6 +69,12 @@ pub struct ExistingRail {
     /// Height layer: 0 at ground; positive on a bridge, negative in a tunnel.
     #[serde(default)]
     pub layer: i8,
+    /// On a bridge or viaduct (`bridge`, any value but `no`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub bridge: bool,
+    /// In a tunnel or covered (`tunnel`, any value but `no`).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub tunnel: bool,
     /// `usage`: `main`, `branch`, `industrial`, `military`, `tourism`, `test`, or empty.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub usage: String,
@@ -173,10 +181,12 @@ pub fn rail_from_osm(
         .get("layer")
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0);
-    if tags.get("bridge").is_some_and(|v| v != "no") {
+    let bridge = tag_yes(tags.get("bridge"));
+    let tunnel = tag_yes(tags.get("tunnel"));
+    if bridge {
         layer = layer.max(1);
     }
-    if tags.get("tunnel").is_some_and(|v| v != "no") {
+    if tunnel {
         layer = layer.min(-1);
     }
     Some(ExistingRail {
@@ -194,6 +204,8 @@ pub fn rail_from_osm(
         maxspeed_kmh: tags.get("maxspeed").and_then(|v| speed_kmh(v)),
         service: tags.get("service").cloned().unwrap_or_default(),
         layer,
+        bridge,
+        tunnel,
         usage: tags.get("usage").cloned().unwrap_or_default(),
         tracks: tags
             .get("tracks")
@@ -256,6 +268,163 @@ impl ExistingRail {
             _ => Level::Underground2,
         }
     }
+}
+
+impl ExistingRail {
+    /// Purpose: the level the way's tags put the track on, for taking it over as design track.
+    /// A tunnel is underground (level −2 when `layer` is −2 or lower), a bridge elevated (level +2
+    /// when `layer` is 2 or higher), a cutting without a tunnel is an open cutting, and anything
+    /// else (an embankment included) is at street level. `layer` alone, without `bridge` or
+    /// `tunnel`, only orders drawings in OSM and does not change the level.
+    pub fn osm_level(&self) -> Level {
+        if self.tunnel {
+            if self.layer <= -2 {
+                Level::Underground2
+            } else {
+                Level::Underground
+            }
+        } else if self.bridge {
+            if self.layer >= 2 {
+                Level::Elevated2
+            } else {
+                Level::Elevated
+            }
+        } else if self.cutting {
+            Level::Cutting
+        } else {
+            Level::Street
+        }
+    }
+}
+
+/// A stretch of existing railway on one level, or a ramp between two levels, along a chain of OSM
+/// ways (from [`level_stretches`]).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct LevelStretch {
+    /// Start, m along the chain from the start of its first way.
+    pub from_m: f64,
+    /// End, m along the chain.
+    pub to_m: f64,
+    /// Level at `from_m`.
+    pub from: Level,
+    /// Level at `to_m`: the same as `from` on a level stretch, the other level on a ramp.
+    pub to: Level,
+    /// Gradient of a ramp's straight part, ‰ (unsigned); 0 on a level stretch. The mode's maximum
+    /// when the ramp has the length it needs; steeper when the stretches around it are too short.
+    pub gradient_permille: f64,
+}
+
+impl LevelStretch {
+    /// Purpose: the stretch is a ramp from one level to another.
+    pub fn is_ramp(&self) -> bool {
+        self.from != self.to
+    }
+}
+
+/// Purpose: the levels along a chain of existing OSM railway ways, for taking them over as design
+/// track: level stretches from the ways' bridge, tunnel, `layer` and cutting tags
+/// ([`ExistingRail::osm_level`]) with a ramp at each change of level.
+///
+/// Input: `ways`, the OSM ways one after the other along the line (each may run either way; only
+/// its length and tags count, so a single way gives one level stretch), and `p`, the design values
+/// of the mode the track will have.
+///
+/// Output: stretches covering the chain from 0 to its length without gaps, in order. Ways of the
+/// same level next to each other make one stretch; a way with no length is left out. A ramp needs
+/// `dh / g + rv · g` (height difference `dh` between the levels, the mode's maximum gradient `g`
+/// and vertical curve radius `rv`), the same length the alignment gives a level change. In OSM a
+/// bridge or tunnel way covers the structure only, so the ramp goes on the shallower side, ending
+/// where the bridge or tunnel begins. Where the shallower stretch is too short (it may also carry
+/// a ramp at its other end, which then shares it in proportion to what each needs), the ramp takes
+/// the rest from the deeper side, and is steeper when that is not enough either.
+pub fn level_stretches(ways: &[ExistingRail], p: &ModeParams) -> Vec<LevelStretch> {
+    let Some(origin) = ways.iter().find_map(|w| w.coords.first()) else {
+        return Vec::new();
+    };
+    let proj = LocalTm::new(origin[0], origin[1]);
+    // Level runs: [start, end, level].
+    let mut runs: Vec<(f64, f64, Level)> = Vec::new();
+    let mut at = 0.0;
+    for w in ways {
+        let pts: Vec<P2> = w.coords.iter().map(|c| proj.to_xy(c[0], c[1])).collect();
+        let len = polyline_len(&pts);
+        if len <= 1e-6 {
+            continue;
+        }
+        let level = w.osm_level();
+        match runs.last_mut() {
+            Some(r) if r.2 == level => r.1 = at + len,
+            _ => runs.push((at, at + len, level)),
+        }
+        at += len;
+    }
+    let n = runs.len();
+    if n == 0 {
+        return Vec::new();
+    }
+    let g = p.max_gradient().max(1e-4);
+    let rv = p.vertical_radius_m.max(0.0);
+    // Per change of level k (between runs k and k + 1): height difference, length needed, and
+    // which run is the shallower one (k or k + 1).
+    let changes: Vec<(f64, f64, usize)> = (0..n - 1)
+        .map(|k| {
+            let (h0, h1) = (runs[k].2.height_m(p), runs[k + 1].2.height_m(p));
+            let dh = (h1 - h0).abs();
+            let shallow = if h0.abs() < h1.abs() { k } else { k + 1 };
+            (dh, dh / g + rv * g, shallow)
+        })
+        .collect();
+    // Length each run gives to the ramp at its start ([0]) and at its end ([1]).
+    let mut used = vec![[0.0_f64; 2]; n];
+    // First the shallower sides, shared in proportion where one run carries two ramps.
+    for (k, &(_, need, shallow)) in changes.iter().enumerate() {
+        used[shallow][if shallow == k { 1 } else { 0 }] = need;
+    }
+    for (r, u) in runs.iter().zip(used.iter_mut()) {
+        let (len, want) = (r.1 - r.0, u[0] + u[1]);
+        if want > len {
+            *u = [u[0] * len / want, u[1] * len / want];
+        }
+    }
+    // Then what is still short from the deeper sides.
+    for (k, &(_, need, shallow)) in changes.iter().enumerate() {
+        let (deep, side) = if shallow == k { (k + 1, 0) } else { (k, 1) };
+        let short = need - used[shallow][1 - side];
+        let free = runs[deep].1 - runs[deep].0 - used[deep][0] - used[deep][1];
+        if short > 1e-9 && free > 1e-9 {
+            used[deep][side] += short.min(free);
+        }
+    }
+    let mut out = Vec::with_capacity(2 * n - 1);
+    for (k, r) in runs.iter().enumerate() {
+        let (s0, s1) = (r.0 + used[k][0], r.1 - used[k][1]);
+        if s1 - s0 > 1e-6 {
+            out.push(LevelStretch {
+                from_m: s0,
+                to_m: s1,
+                from: r.2,
+                to: r.2,
+                gradient_permille: 0.0,
+            });
+        }
+        if let Some(&(dh, need, _)) = changes.get(k) {
+            let (a, b) = (used[k][1], used[k + 1][0]);
+            let len = a + b;
+            let grad = if len >= need - 1e-6 {
+                g
+            } else {
+                gentlest_gradient(dh, len, rv, f64::INFINITY).unwrap_or(dh / len.max(1e-6))
+            };
+            out.push(LevelStretch {
+                from_m: r.1 - a,
+                to_m: r.1 + b,
+                from: r.2,
+                to: runs[k + 1].2,
+                gradient_permille: grad * 1000.0,
+            });
+        }
+    }
+    out
 }
 
 /// An existing railway in local metres.
@@ -899,5 +1068,134 @@ mod tests {
         assert!(!texts(&dz, Severity::Warning)
             .iter()
             .any(|t| t.contains("lies on top of the existing")));
+    }
+
+    fn lv(r: &LevelStretch) -> (i64, i64, Level, Level) {
+        (r.from_m.round() as i64, r.to_m.round() as i64, r.from, r.to)
+    }
+
+    #[test]
+    fn osm_tags_give_the_level() {
+        let at = |tags: &[(&str, &str)]| {
+            let mut t = vec![("railway", "rail")];
+            t.extend_from_slice(tags);
+            osm(1, &t, &[(0.0, 0.0), (10.0, 0.0)]).osm_level()
+        };
+        assert_eq!(at(&[]), Level::Street);
+        assert_eq!(at(&[("bridge", "viaduct")]), Level::Elevated);
+        assert_eq!(at(&[("bridge", "yes"), ("layer", "2")]), Level::Elevated2);
+        assert_eq!(at(&[("tunnel", "yes")]), Level::Underground);
+        assert_eq!(
+            at(&[("tunnel", "yes"), ("layer", "-3")]),
+            Level::Underground2
+        );
+        assert_eq!(at(&[("cutting", "yes")]), Level::Cutting);
+        assert_eq!(
+            at(&[("cutting", "yes"), ("tunnel", "yes")]),
+            Level::Underground
+        );
+        assert_eq!(at(&[("embankment", "yes")]), Level::Street);
+        assert_eq!(at(&[("layer", "1")]), Level::Street);
+        assert_eq!(at(&[("bridge", "no"), ("tunnel", "no")]), Level::Street);
+    }
+
+    #[test]
+    fn a_bridge_gets_ramps_on_the_ground_either_side() {
+        // Tram: 70 ‰ and 500 m vertical curves; 7 m up needs 7 / 0.07 + 500 · 0.07 = 135 m.
+        let p = crate::params::defaults().mode(RailMode::Tram);
+        let ways = [
+            osm(1, &[("railway", "tram")], &[(0.0, 0.0), (300.0, 0.0)]),
+            osm(
+                2,
+                &[("railway", "tram"), ("bridge", "yes")],
+                &[(300.0, 0.0), (350.0, 0.0)],
+            ),
+            // Drawn the other way: only its length counts.
+            osm(3, &[("railway", "tram")], &[(650.0, 0.0), (350.0, 0.0)]),
+        ];
+        let st = level_stretches(&ways, p);
+        let got: Vec<_> = st.iter().map(lv).collect();
+        assert_eq!(
+            got,
+            vec![
+                (0, 165, Level::Street, Level::Street),
+                (165, 300, Level::Street, Level::Elevated),
+                (300, 350, Level::Elevated, Level::Elevated),
+                (350, 485, Level::Elevated, Level::Street),
+                (485, 650, Level::Street, Level::Street),
+            ]
+        );
+        assert!((st[1].gradient_permille - 70.0).abs() < 1e-9);
+        assert_eq!(st[2].gradient_permille, 0.0);
+        assert!(st[1].is_ramp() && !st[2].is_ramp());
+    }
+
+    #[test]
+    fn one_way_or_ways_on_one_level_give_one_stretch() {
+        let p = crate::params::defaults().mode(RailMode::Tram);
+        let one = [osm(
+            1,
+            &[("railway", "tram"), ("tunnel", "yes")],
+            &[(0.0, 0.0), (80.0, 0.0)],
+        )];
+        let got: Vec<_> = level_stretches(&one, p).iter().map(lv).collect();
+        assert_eq!(got, vec![(0, 80, Level::Underground, Level::Underground)]);
+        let two = [
+            osm(1, &[("railway", "tram")], &[(0.0, 0.0), (80.0, 0.0)]),
+            osm(
+                2,
+                &[("railway", "tram"), ("embankment", "yes")],
+                &[(80.0, 0.0), (120.0, 0.0)],
+            ),
+            osm(3, &[("railway", "tram")], &[(120.0, 0.0), (120.0, 0.0)]),
+        ];
+        let got: Vec<_> = level_stretches(&two, p).iter().map(lv).collect();
+        assert_eq!(got, vec![(0, 120, Level::Street, Level::Street)]);
+        assert!(level_stretches(&[], p).is_empty());
+    }
+
+    #[test]
+    fn a_short_approach_is_shared_and_borrows_from_the_tunnel() {
+        // 8 m down needs 8 / 0.07 + 35 = 149.3 m. 100 m of street between two tunnels gives each
+        // ramp 50 m; the rest comes from the tunnels, which are long enough.
+        let p = crate::params::defaults().mode(RailMode::Tram);
+        let t = [("railway", "tram"), ("tunnel", "yes")];
+        let ways = [
+            osm(1, &t, &[(0.0, 0.0), (400.0, 0.0)]),
+            osm(2, &[("railway", "tram")], &[(400.0, 0.0), (500.0, 0.0)]),
+            osm(3, &t, &[(500.0, 0.0), (900.0, 0.0)]),
+        ];
+        let st = level_stretches(&ways, p);
+        let ramps: Vec<_> = st.iter().filter(|r| r.is_ramp()).collect();
+        assert_eq!(ramps.len(), 2);
+        let need = 8.0 / 0.07 + 35.0;
+        for r in &ramps {
+            assert!((r.to_m - r.from_m - need).abs() < 0.01);
+            assert!((r.gradient_permille - 70.0).abs() < 1e-9);
+        }
+        assert!((ramps[0].to_m - 450.0).abs() < 0.01);
+        assert!((ramps[1].from_m - 450.0).abs() < 0.01);
+        // Stretches follow each other without gaps.
+        for w in st.windows(2) {
+            assert!((w[0].to_m - w[1].from_m).abs() < 1e-6);
+        }
+        assert!((st.last().unwrap().to_m - 900.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn a_chain_too_short_for_the_ramp_is_steeper() {
+        let p = crate::params::defaults().mode(RailMode::Tram);
+        let ways = [
+            osm(1, &[("railway", "tram")], &[(0.0, 0.0), (40.0, 0.0)]),
+            osm(
+                2,
+                &[("railway", "tram"), ("bridge", "yes")],
+                &[(40.0, 0.0), (80.0, 0.0)],
+            ),
+        ];
+        let st = level_stretches(&ways, p);
+        let got: Vec<_> = st.iter().map(lv).collect();
+        assert_eq!(got, vec![(0, 80, Level::Street, Level::Elevated)]);
+        assert!(st[0].gradient_permille > 70.0);
     }
 }
