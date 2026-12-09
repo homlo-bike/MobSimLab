@@ -6,9 +6,9 @@ import { buildInThread, projectRunsBuilt } from "../src/simulation/project-runs"
 import { calendarParams, calendarPlan } from "../src/simulation/calendar";
 import { roadScenario, roadParams } from "../src/simulation/road";
 import { demandBody } from "../src/simulation/runs.controller";
-/** Purpose: the files of a .mslab project (a zip), by name. */
-function unzip(file: string): Map<string, Buffer> {
-  const b = readFileSync(file);
+/** Purpose: the files of a zip (a .mslab project, a GTFS feed), by name. */
+function unzip(file: string | Buffer): Map<string, Buffer> {
+  const b = typeof file === "string" ? readFileSync(file) : file;
   let end = b.length - 22;
   while (end >= 0 && b.readUInt32LE(end) !== 0x06054b50) end--;
   const count = b.readUInt16LE(end + 10);
@@ -375,6 +375,45 @@ describe.skipIf(!projectRunsBuilt())("a project's exports made on the server, as
     );
     expect(flat!.name).toBe("damascus-alignments.ifc");
     expect(flat!.note).toContain("vertical profiles are left out");
+  }, 120_000);
+});
+
+describe.skipIf(!projectRunsBuilt())("a project's timetables and zones exported on the server", () => {
+  const FEED = { agencyUrl: "https://example.org", timezone: "Asia/Damascus" };
+
+  it("exports every stop time of every line and day type as CSV", async () => {
+    const r = await buildInThread<File>(
+      "timetableExport",
+      [exampleDocs(), [], "Damascus", "csv", FEED],
+      costData([]),
+    );
+    expect(r!.name).toBe("Damascus-timetables.csv");
+    const text = r!.data as string;
+    expect(text.split("\n")[0]).toContain("line,mode,day_type");
+    expect(text).toContain("weekday");
+    expect(text).toContain("tram");
+    expect(r!.note).toBeNull();
+  }, 240_000);
+
+  it("exports the project's GTFS feed of all day types", async () => {
+    const r = await buildInThread<File>(
+      "timetableExport",
+      [exampleDocs(), [], "Damascus", "gtfs", FEED],
+      costData([]),
+    );
+    expect(r!.name).toBe("damascus-gtfs.zip");
+    const zip = unzip(Buffer.from(r!.data as Uint8Array));
+    const files = new Map([...zip].map(([k, v]) => [k, v.toString("utf8")]));
+    expect(files.get("agency.txt")).toContain("Asia/Damascus");
+    expect(files.get("stop_times.txt")!.split("\n").length).toBeGreaterThan(100);
+  }, 240_000);
+
+  it("exports the demand zones as GeoJSON", async () => {
+    const r = await buildInThread<File>("demandZonesExport", [exampleDocs(), []], costData([]));
+    expect(r!.name).toBe("zones.geojson");
+    const g = JSON.parse(r!.data as string) as { features: unknown[] };
+    expect(g.features.length).toBeGreaterThan(10);
+    expect(await buildInThread<File>("demandZonesExport", [{}, []], costData([]))).toBeNull();
   }, 120_000);
 });
 

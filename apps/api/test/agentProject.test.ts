@@ -179,6 +179,21 @@ async function connect(
     };
   };
   const projectRuns = {
+    timetableExport: vi.fn(async (_a: unknown, id: string, format: string, feed: unknown) => {
+      known(id);
+      return format === "csv"
+        ? { name: "p-timetables.csv", type: "text/csv;charset=utf-8", data: "line,mode\n", note: null }
+        : {
+            name: "p-gtfs.zip",
+            type: "application/zip",
+            data: new TextEncoder().encode(JSON.stringify(feed)),
+            note: "the rail lines could not be planned (x): they are left out",
+          };
+    }),
+    demandZonesExport: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return { name: "zones.geojson", type: "application/geo+json", data: "{}", note: null };
+    }),
     gisExport: vi.fn(async (_a: unknown, id: string, format: string) => {
       known(id);
       return format === "kml"
@@ -323,6 +338,8 @@ describe("project tools", () => {
         "get_appraisal",
         "export_network_gis",
         "export_rail_alignments",
+        "export_timetables",
+        "export_demand_zones",
       ]),
     );
     const listing = await connect(["analysis:run"], { listing: true });
@@ -515,6 +532,25 @@ describe("Tables tab tools", () => {
     expect(none.json).toMatchObject({ exported: false });
   });
 
+  it("export the timetables as CSV or a GTFS feed, and the demand zones", async () => {
+    const { call } = await connect(["project:read"]);
+    const csv = await call("export_timetables", { project_id: PROJECT });
+    expect(csv.json).toMatchObject({ file_name: "p-timetables.csv", bytes: 10 });
+    expect(csv.content[1].resource).toMatchObject({ text: "line,mode\n" });
+    const gtfs = await call("export_timetables", {
+      project_id: PROJECT,
+      format: "gtfs",
+      agency_timezone: "Asia/Damascus",
+    });
+    expect(gtfs.json).toMatchObject({ file_name: "p-gtfs.zip", note: expect.stringContaining("left out") });
+    const feed = JSON.parse(
+      Buffer.from(gtfs.content[1].resource.blob as string, "base64").toString(),
+    ) as Loose;
+    expect(feed).toEqual({ agencyUrl: "https://mobsimlab.org", timezone: "Asia/Damascus" });
+    const zones = await call("export_demand_zones", { project_id: PROJECT });
+    expect(zones.json).toMatchObject({ file_name: "zones.geojson", media_type: "application/geo+json" });
+  });
+
   it("are not offered where the server cannot work them out", async () => {
     const { client } = await connect(["project:read"], { noTables: true });
     const names = (await client.listTools()).tools.map((t) => t.name);
@@ -525,6 +561,7 @@ describe("Tables tab tools", () => {
     expect(names).not.toContain("get_fare_tables");
     expect(names).not.toContain("get_appraisal");
     expect(names).not.toContain("export_network_gis");
+    expect(names).not.toContain("export_timetables");
   });
 });
 

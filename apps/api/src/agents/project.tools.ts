@@ -25,6 +25,8 @@ export interface ProjectToolDeps {
   plugins: PluginsService;
   /** The Tables tab's calculations made on the server (get_cost_tables); absent: the tool is not offered. */
   projectRuns?: ProjectRunsService;
+  /** This instance's public address (the GTFS feed's agency). */
+  instanceUrl?: string;
 }
 
 /** What each saved part of a project holds, for the agent (apps/api/src/projects/drawings.ts). */
@@ -645,6 +647,70 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           `mobsimlab://projects/${a.project_id}/exports/alignments.${a.format === "ifc" ? "ifc" : "xml"}`,
           await tables.alignmentExport(actor, a.project_id, a.format),
           "The project has no railway tracks or stations.",
+        ),
+      ),
+    );
+    server.registerTool(
+      "export_timetables",
+      {
+        title: "Export the timetables",
+        description:
+          "The Tables tab's timetable downloads, made from the project's saved data as the page makes them: csv (every " +
+          "stop time of every line on every day type: line, mode, day type, direction, trip, vehicle block, stop " +
+          "sequence, stop, arrival and departure) or gtfs (the project's GTFS feed of all day types for a year from " +
+          "today, with the calendar's public holidays and weekend). The rail lines are published per day type with " +
+          "the terrain heights; street lines, cable cars and ferries run their own timetables. For an agent " +
+          "scenario's feed use export_gtfs. The file is attached.",
+        inputSchema: {
+          project_id: projectId,
+          format: z.enum(["csv", "gtfs"]).default("csv"),
+          agency_url: z
+            .string()
+            .url()
+            .max(300)
+            .optional()
+            .describe("GTFS agency URL (default this MobSimLab)"),
+          agency_timezone: z
+            .string()
+            .max(64)
+            .default("UTC")
+            .describe("IANA time zone of the feed's times, e.g. Asia/Damascus (GTFS)"),
+        },
+        annotations: read,
+      },
+      run(
+        "project:read",
+        async (a: {
+          project_id: string;
+          format: "csv" | "gtfs";
+          agency_url?: string;
+          agency_timezone: string;
+        }) =>
+          exported(
+            `mobsimlab://projects/${a.project_id}/exports/timetables.${a.format === "gtfs" ? "zip" : "csv"}`,
+            await tables.timetableExport(actor, a.project_id, a.format, {
+              agencyUrl: a.agency_url ?? d.instanceUrl ?? "https://mobsimlab.org",
+              timezone: a.agency_timezone,
+            }),
+            "No line of the project runs on any day type.",
+          ),
+      ),
+    );
+    server.registerTool(
+      "export_demand_zones",
+      {
+        title: "Export the demand zones",
+        description:
+          "The Demand section's zones as the page downloads them, as GeoJSON: the planner's own zones, else the " +
+          "automatic hexagons round the network's stops. The file is attached.",
+        inputSchema: { project_id: projectId },
+        annotations: read,
+      },
+      run("project:read", async (a: { project_id: string }) =>
+        exported(
+          `mobsimlab://projects/${a.project_id}/exports/zones.geojson`,
+          await tables.demandZonesExport(actor, a.project_id),
+          "The project has no demand zones: it has no stops to put them round.",
         ),
       ),
     );

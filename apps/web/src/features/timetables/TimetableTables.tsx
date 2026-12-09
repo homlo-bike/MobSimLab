@@ -73,7 +73,7 @@ interface Props {
 }
 
 /** One line on one day type: its trips and blocks. */
-interface LineBlocks {
+export interface LineBlocks {
   key: string;
   name: string;
   color: string;
@@ -110,8 +110,8 @@ const int = (v: number) => new Intl.NumberFormat("en").format(Math.round(v));
 const hours = (s: number) =>
   `${withUnit(Math.floor(s / 3600), "h")} ${withUnit(String(Math.round((s % 3600) / 60)).padStart(2, "0"), "min")}`;
 
-/** Purpose: every line's trips and blocks on one day type. */
-function linesOn(
+/** Purpose: every line's trips and blocks on one day type (the API's exports read it too). */
+export function linesOn(
   day: DayTypeId,
   railway: Network | null,
   publications: DayPublications,

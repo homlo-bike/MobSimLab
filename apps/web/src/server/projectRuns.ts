@@ -14,6 +14,7 @@ import { initSync as initDepot, analyse_depot } from "../wasm/depot-layout/depot
 import { initSync as initRail } from "../wasm/rail-design/rail_design_wasm.js";
 import { initSync as initPlanner } from "../wasm/journey-planner/journey_planner_wasm.js";
 import { initSync as initEnergy } from "../wasm/energy/energy_wasm.js";
+import { initSync as initGtfs } from "../wasm/gtfs/gtfs_wasm.js";
 import { demandTiles, MAX_DEMAND_TILES } from "../features/demand/api";
 import { estimateZones, lineCapacities, makeBundle, withStepFree } from "../features/demand/bundle";
 import { observedForRun } from "../features/demand/Calibration";
@@ -90,6 +91,16 @@ import { loadAllTerrain } from "../features/railways/terrainTiles";
 import type { LinePaths } from "../features/railways/linePaths";
 import type { DepotsDoc } from "../features/depots/types";
 import { fileName } from "../features/schematic/export";
+import { allDays, type LineBlocks, linesOn } from "../features/timetables/TimetableTables";
+import { timetableCsv, type LineDayTrips } from "../features/timetables/departures";
+import { feedHolidays } from "../features/timetables/feed";
+import { feedFileName, pluginRouteTypes } from "../features/gtfs/GtfsSection";
+import { loadWasmGtfs } from "../features/gtfs/engine";
+import { writeZip } from "../features/gtfs/zip";
+import { paramValue as costParam } from "../features/costs/params";
+import { TERMINAL_WAIT_PREF } from "../workspace/editedElsewhere";
+import { activePlugins } from "../plugins/registry";
+import { zonesToGeoJson } from "../features/demand/zones";
 import {
   fareEstimate,
   type FareEstimate,
@@ -161,7 +172,7 @@ import {
   type ProjectPlugin,
   setActivePlugins,
 } from "../plugins/registry";
-import { calendarFrom, serviceDayFor } from "../workspace/calendar";
+import { calendarFrom, serviceDayFor, weekendOf } from "../workspace/calendar";
 import {
   delaysFrom,
   designTextsFrom,
@@ -175,18 +186,20 @@ let depotReady = false;
 let railReady = false;
 let plannerReady = false;
 let energyReady = false;
+let gtfsReady = false;
 
 /**
- * Purpose: instantiate the depot layout, rail design, journey planner and energy engines' WebAssembly modules
- * (once per thread). The page's loaders then find them ready instead of fetching them.
- * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm, journey_planner_wasm_bg.wasm and
- * energy_wasm_bg.wasm, which the build copies next to this bundle.
+ * Purpose: instantiate the depot layout, rail design, journey planner, energy and GTFS engines' WebAssembly
+ * modules (once per thread). The page's loaders then find them ready instead of fetching them.
+ * Inputs: the bytes of depot_layout_wasm_bg.wasm, rail_design_wasm_bg.wasm, journey_planner_wasm_bg.wasm,
+ * energy_wasm_bg.wasm and gtfs_wasm_bg.wasm, which the build copies next to this bundle.
  */
 export function initEngines(
   depot: Uint8Array,
   rail?: Uint8Array,
   planner?: Uint8Array,
   energy?: Uint8Array,
+  gtfs?: Uint8Array,
 ): void {
   if (!depotReady) initDepot({ module: depot });
   depotReady = true;
@@ -196,6 +209,8 @@ export function initEngines(
   plannerReady ||= !!planner;
   if (energy && !energyReady) initEnergy({ module: energy });
   energyReady ||= !!energy;
+  if (gtfs && !gtfsReady) initGtfs({ module: gtfs });
+  gtfsReady ||= !!gtfs;
 }
 
 /** The project's saved documents a road run reads, by drawing kind (as the API keeps them). */
@@ -1225,6 +1240,142 @@ export async function alignmentExport(
   );
 }
 
+/**
+ * Purpose: the railway's service on each day type as the timetables publish it: the railway built with its terrain
+ * heights, then each day type's lines published (call within `inProject`, with the rail rules set).
+ * Output: the publications (empty without track or lines) and why they failed, or null.
+ */
+async function dayPublications(
+  railway: Network | null,
+  cal: ReturnType<typeof calendarFrom>,
+  values: Record<string, number> | undefined,
+  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+): Promise<{ publications: DayPublications; error: string | null }> {
+  const publications: DayPublications = {};
+  const lines = railway ? DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const) : [];
+  if (!railway?.tracks.length || !lines.some(([, l]) => l.length)) return { publications, error: null };
+  const engine = await loadRailEngine();
+  try {
+    await buildWithTerrain(engine, railway, heights);
+    const options = publishOptionsFrom(values);
+    for (const [day, dayLines] of lines)
+      if (dayLines.length) publications[day] = engine.publishLines(dayLines, day, options);
+    return { publications, error: null };
+  } catch (e) {
+    return { publications: {}, error: errorText(e) };
+  } finally {
+    engine.dispose();
+  }
+}
+
+/** What the timetables' GTFS feed is published with. */
+export interface FeedAsk {
+  /** The agency's web address in the feed. */
+  agencyUrl: string;
+  /** IANA time zone of the feed's times. */
+  timezone: string;
+}
+
+/**
+ * Purpose: the Tables tab's timetable downloads as the page makes them: every stop time of every line on every day
+ * type as CSV, or the project's GTFS feed of all day types for a year from today with the calendar's public
+ * holidays and weekend. The rail lines are published per day type with the terrain heights; the street lines,
+ * cable cars and ferries run their own timetables.
+ * Inputs: the project's documents, its plugins, its name, the format, the feed's agency and time zone (GTFS), and
+ * the terrain heights call. Output: the file, or null when no line runs; `note` says why the rail lines are
+ * missing when they could not be planned. Throws when the engines were not loaded.
+ */
+export async function timetableExport(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  projectName: string,
+  format: "csv" | "gtfs",
+  feed: FeedAsk,
+  api: Pick<CostApi, "heights">,
+): Promise<ExportedFile | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  if (format === "gtfs" && !gtfsReady) throw new Error("the GTFS engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const values = prefs?.values;
+  const railway = (docs.railway ?? null) as Network | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, async () => {
+      const cal = calendarFrom(prefs);
+      const { publications, error } = await dayPublications(railway, cal, values, (p) => api.heights(p));
+      const note = error ? `the rail lines could not be planned (${error}): they are left out` : null;
+      const pluginLines = pluginLinesOn(docs);
+      const on = activePlugins();
+      const ropeways = ropewayLines(pluginLines, undefined, on, values);
+      const ferries = ferryLines(pluginLines, undefined, on, values);
+      const maxWaitMin = costParam(TERMINAL_WAIT_PREF, "*", values)[1];
+      const streetDoc = (docs["street-lines"] ?? null) as StreetLinesDoc | null;
+      const byDay = Object.fromEntries(
+        DAY_TYPES.map((d) => [
+          d,
+          linesOn(d, railway, publications, streetDoc, cal, maxWaitMin, tNow, ropeways, ferries),
+        ]),
+      ) as Record<(typeof DAY_TYPES)[number], LineBlocks[]>;
+      if (format === "csv") {
+        const rows: LineDayTrips[] = DAY_TYPES.flatMap((d) =>
+          byDay[d].map((l) => ({ line: l.name, mode: l.mode, day: d, trips: l.trips, blocks: l.blocks })),
+        );
+        if (!rows.length) return null;
+        const base = (projectName.trim() || "timetables").replace(/[^\p{L}\p{N}._-]+/gu, "-");
+        return {
+          name: `${base}-timetables.csv`,
+          type: "text/csv;charset=utf-8",
+          data: timetableCsv(rows),
+          note,
+        };
+      }
+      const tt = allDays(byDay, publications);
+      if (!tt) return null;
+      const today = new Date();
+      const day = (d: Date) => d.toISOString().slice(0, 10).replaceAll("-", "");
+      const end = new Date(today.getTime() + 365 * 86_400_000);
+      const holidays = feedHolidays(cal, today, end);
+      const weekend = weekendOf(cal);
+      const engine = await loadWasmGtfs();
+      const files = await engine.export(tt, {
+        agency_name: projectName || "MobSimLab",
+        agency_url: feed.agencyUrl,
+        agency_timezone: feed.timezone,
+        lang: "en",
+        start_date: day(today),
+        end_date: day(end),
+        route_types: pluginRouteTypes(),
+        feed_version: today.toISOString(),
+        ...(holidays.length ? { holidays } : {}),
+        ...(weekend ? { weekend: { rest: weekend.rest, second: weekend.second } } : {}),
+      });
+      return { name: feedFileName(projectName), type: "application/zip", data: writeZip(files), note };
+    }),
+  );
+}
+
+/**
+ * Purpose: the Demand section's zones as the page downloads them (GeoJSON): the planner's own zones, else the
+ * automatic hexagons round the network's stops.
+ * Inputs: the project's documents and its plugins. Output: the file, or null without zones.
+ */
+export async function demandZonesExport(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+): Promise<ExportedFile | null> {
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return inProject(prefs, docs.fleet, plugins, async () => {
+    const timetable = networkTimetable(docs, streetLinesOf(docs));
+    const auto = hexZones(
+      linePoints(timetable),
+      demandValue("demand.area_buffer_m", prefs),
+      demandValue("demand.zone_max_count", prefs),
+    );
+    const zones = activeZones((docs.demand ?? null) as DemandDoc | null, auto.zones);
+    if (!zones.length) return null;
+    return { name: "zones.geojson", type: "application/geo+json", data: zonesToGeoJson(zones), note: null };
+  });
+}
+
 /** What a calendar run asks for, as the Simulator tab's calendar run form has it. */
 export interface CalendarRunAsk {
   /** Many years (the simulation years of Project preferences), one date, or every date from `from` to `to`. */
@@ -1285,23 +1436,8 @@ export async function calendarRun(
       const heights = (points: LonLat[]) => api.heights(points);
 
       // Each day type's rail service, as the panel publishes it for the day shares and the heating and cooling.
-      const publications: DayPublications = {};
-      const lines = railway
-        ? DAY_TYPES.map((d) => [d, dayEngineLines(railway, d, cal, values)] as const)
-        : [];
-      if (railway?.tracks.length && lines.some(([, l]) => l.length)) {
-        const engine = await loadRailEngine();
-        try {
-          await buildWithTerrain(engine, railway, heights);
-          const options = publishOptionsFrom(values);
-          for (const [day, dayLines] of lines)
-            if (dayLines.length) publications[day] = engine.publishLines(dayLines, day, options);
-        } catch (e) {
-          notes.push(`the railway's day types could not be planned (${errorText(e)})`);
-        } finally {
-          engine.dispose();
-        }
-      }
+      const { publications, error } = await dayPublications(railway, cal, values, heights);
+      if (error) notes.push(`the railway's day types could not be planned (${error})`);
       const shares = dayShares(railway, streetLines, cal, publications);
       const figures = dayFigures(
         { estimate: tables.benefits.costs.estimate, riders: tables.riders, energy: tables.energy },
