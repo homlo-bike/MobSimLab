@@ -64,6 +64,8 @@ export const COLORS = {
   signalMarker: "#2563eb",
   signalSpeed: "#0891b2",
   signalPost: "#1e293b",
+  /** System changeover points. */
+  changeover: "#7c3aed",
 };
 
 /** Purpose: shift a level up or down by `d` steps, clamped to the five levels. */
