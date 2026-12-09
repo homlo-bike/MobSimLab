@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { values } from "./values";
+import { ruleSettings, values } from "./values";
 import type { CoverageResult } from "../shared/walk-types";
 import { nearStopsNote, NetworkError, NetworkService } from "./network.service";
 import {
@@ -398,7 +398,7 @@ export class AnalysisService {
     ) as SuggestRaw;
     const streets = nearStopsNote(nearStops, reach);
     return {
-      ...this.suggestionReport(r, minutes, minSpacing, cands),
+      ...this.suggestionReport(r, minutes, minSpacing, cands, doc),
       ...(streets ? { streets_loaded: streets } : {}),
     };
   }
@@ -408,6 +408,7 @@ export class AnalysisService {
     minutes: number,
     minSpacing: number,
     cands: { id: string; lon: number; lat: number }[],
+    doc: ScenarioDoc,
   ) {
     const share = (v: number) => (r.total > 0 ? pct(v / r.total) : 0);
     return {
@@ -422,17 +423,25 @@ export class AnalysisService {
       min_spacing_m: minSpacing,
       covered_before_pct: share(r.covered_before),
       covered_after_pct: share(r.covered_after),
-      suggestions: r.suggestions.map((s) => ({
-        near: s.candidate,
-        lon: round(s.lon, 6),
-        lat: round(s.lat, 6),
-        gain_pct: share(s.gain),
-      })),
+      suggestions: r.suggestions.map((s) => {
+        const rules = stopRules(doc, s.candidate, [s.lon, s.lat]);
+        return {
+          near: s.candidate,
+          lon: round(s.lon, 6),
+          lat: round(s.lat, 6),
+          gain_pct: share(s.gain),
+          ...(rules ? { design_rules: rules } : {}),
+        };
+      }),
+      design_rules:
+        "each suggestion is scored against the stop spacing rule as Checks would find it once the stop is added: the " +
+        "gaps to the line's stops before and after it against the mode's range (the project's own where set), " +
+        "shown as the project's rule setting wants it",
       how_to_apply:
         "Add a stop with add_stop and insert its id into the line's stop_ids with update_line, then run coverage_report again.",
       instance: r.instance,
       suggestions_raw: r.suggestions,
-      context: { raw: r, minutes, minSpacing, cands },
+      context: { raw: r, minutes, minSpacing, cands, doc },
     };
   }
 
@@ -441,7 +450,7 @@ export class AnalysisService {
    * exact solver picks them: gains are the demand each adds in the order given, from the covering problem.
    */
   applyChoice(greedy: ReturnType<AnalysisService["suggestionReport"]>, chosen: number[]) {
-    const { raw, minutes, minSpacing, cands } = greedy.context;
+    const { raw, minutes, minSpacing, cands, doc } = greedy.context;
     const inst = raw.instance!;
     const covered = new Set<number>();
     const suggestions = chosen.map((ci) => {
@@ -462,6 +471,7 @@ export class AnalysisService {
       minutes,
       minSpacing,
       cands,
+      doc,
     );
     const { instance, suggestions_raw, context, ...out } = rep;
     void instance;
@@ -763,4 +773,96 @@ export function sample(coords: LonLat[], stepM: number): LonLat[] {
 function thin<T>(v: T[], n: number): T[] {
   if (v.length <= n) return v;
   return Array.from({ length: n }, (_, i) => v[Math.floor((i * v.length) / n)]!);
+}
+
+/** Purpose: how far along a polyline, m, the point of it nearest to `p` is. */
+export function alongOf(coords: readonly LonLat[], p: LonLat): number {
+  let best = Infinity;
+  let at = 0;
+  let run = 0;
+  for (let i = 1; i < coords.length; i++) {
+    const a = coords[i - 1]!;
+    const b = coords[i]!;
+    const k = Math.cos((a[1] * Math.PI) / 180) * 111_195;
+    const [bx, by] = [(b[0] - a[0]) * k, (b[1] - a[1]) * 111_195];
+    const [px, py] = [(p[0] - a[0]) * k, (p[1] - a[1]) * 111_195];
+    const len2 = bx * bx + by * by;
+    const t = len2 > 0 ? Math.max(0, Math.min(1, (px * bx + py * by) / len2)) : 0;
+    const d = Math.hypot(px - bx * t, py - by * t);
+    const len = Math.sqrt(len2);
+    if (d < best) {
+      best = d;
+      at = run + len * t;
+    }
+    run += len;
+  }
+  return at;
+}
+
+/** One design rule finding of a suggested stop. */
+export interface StopRuleFinding {
+  rule: "stop_spacing";
+  severity: "error" | "warning" | "info";
+  found_as?: "warning" | "info";
+  text: string;
+}
+
+/**
+ * Purpose: a suggested stop scored against the stop spacing design rule, as the Checks panel would find it once
+ * the stop is added: the gaps to the line's stops before and after it along the route against the mode's range
+ * (the linked project's own where it set one), shown as the project's rule setting wants it. Also whether it
+ * splits a gap that was longer than the range. Inputs: the scenario, the candidate id (`<line>@<metres>m`).
+ * Output: null when the candidate is not on a line of the scenario.
+ */
+export function stopRules(doc: ScenarioDoc, candidate: string, at: LonLat) {
+  const m = /^(.+)@(\d+)m$/.exec(candidate);
+  const line = m ? doc.lines.find((l) => l.id === m[1]) : undefined;
+  const coords = line ? (doc.routed[line.id]?.directions[0]?.coords ?? []) : [];
+  if (!line || coords.length < 2) return null;
+  const here = alongOf(coords, at);
+  const byId = new Map(doc.stops.map((s) => [s.id, s]));
+  const along = line.stop_ids
+    .map((id) => byId.get(id))
+    .filter((s) => s !== undefined)
+    .map((s) => alongOf(coords, [s.lon, s.lat]));
+  const before = Math.max(...along.filter((a) => a < here), -Infinity);
+  const after = Math.min(...along.filter((a) => a > here), Infinity);
+  const [lo, , hi] = modeDefaults(line.mode).stop_spacing_m as [number, number, number];
+  const setting = ruleSettings().stop_spacing;
+  const findings: StopRuleFinding[] = [];
+  let off = 0;
+  const gaps: number[] = [];
+  for (const [gap, side] of [
+    [here - before, "before"],
+    [after - here, "after"],
+  ] as const) {
+    if (!Number.isFinite(gap)) continue;
+    gaps.push(Math.round(gap));
+    if (gap >= lo && gap <= hi) continue;
+    if (setting === "off") {
+      off++;
+      continue;
+    }
+    const found = gap < lo / 2 || gap > hi * 2 ? "warning" : "info";
+    const severity = setting && found === "warning" ? setting : found;
+    findings.push({
+      rule: "stop_spacing",
+      severity,
+      ...(severity !== found ? { found_as: found } : {}),
+      text:
+        gap < lo
+          ? `${Math.round(gap)} m to the stop ${side} it, shorter than the ${line.mode} range's ${lo} m`
+          : `${Math.round(gap)} m to the stop ${side} it, longer than the ${line.mode} range's ${hi} m`,
+    });
+  }
+  const split = after - before;
+  return {
+    line: line.id,
+    gaps_m: gaps,
+    range_m: [lo, hi] as [number, number],
+    meets_rules: findings.length === 0,
+    ...(Number.isFinite(split) && split > hi ? { splits_long_gap_m: Math.round(split) } : {}),
+    findings,
+    ...(off ? { turned_off: off } : {}),
+  };
 }
