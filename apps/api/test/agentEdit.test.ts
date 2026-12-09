@@ -81,6 +81,40 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     }),
   };
   const projectRuns = {
+    railwayEdit: vi.fn(async (_a: unknown, id: string, ask: { action: string }, base: number | null) => {
+      known(id);
+      if (base !== 5)
+        throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+      if (ask.action === "remove")
+        throw new BadRequestException(
+          "the railway could not be changed: the railway has no station, track, switch or signal 99",
+        );
+      return {
+        version: 6,
+        updatedAt: "2026-12-09T09:00:00.000Z",
+        made: 42,
+        summary: { stations: 3, tracks: 2, lines: 1, errors: 1, warnings: 0, track_km: 2.4, route_km: 1.2 },
+        findings: [
+          {
+            severity: "error",
+            text: "Qadam rear end is a terminus with no crossover",
+            element: 42,
+            at: null,
+          },
+        ],
+        line_problems: [],
+        terrain: null,
+      };
+    }),
+    railwayChecks: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return {
+        summary: { stations: 3 },
+        findings: [],
+        line_problems: [],
+        terrain: "Terrain heights are unavailable",
+      };
+    }),
     streetLineChange: vi.fn(
       async (_a: unknown, id: string, ask: { action: string; line?: string }, base: number | null) => {
         known(id);
@@ -369,5 +403,101 @@ describe("street line tools", () => {
       points: [points[0]],
     });
     expect(short.isError).toBe(true);
+  });
+});
+
+describe("railway tools", () => {
+  it("are listed with their permissions", async () => {
+    const read = await connect(["project:read"], { listing: true });
+    const names = (await read.client.listTools()).tools.map((t) => t.name);
+    expect(names).toContain("check_railway");
+    expect(names).not.toContain("add_rail_track");
+    const write = await connect(["project:write"], { listing: true });
+    expect((await write.client.listTools()).tools.map((t) => t.name)).toEqual(
+      expect.arrayContaining([
+        "add_rail_station",
+        "change_rail_station",
+        "add_rail_track",
+        "change_rail_track",
+        "remove_rail_element",
+        "add_rail_service_line",
+        "change_rail_service_line",
+        "remove_rail_service_line",
+      ]),
+    );
+  });
+
+  it("pass each change to the railway tool with the agent recorded", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const r = await call("add_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      from: { station: 1 },
+      to: { lonlat: [36.3, 33.48] },
+      via: [[36.301, 33.482]],
+      tracks: 1,
+      level: "underground",
+    });
+    expect(r.isError).toBe(false);
+    expect(r.json).toMatchObject({ saved: true, kind: "railway", version: 6, made: 42 });
+    expect(r.json.findings[0].text).toContain("no crossover");
+    const [actor, , ask, base] = projectRuns.railwayEdit.mock.calls[0]!;
+    expect(actor).toMatchObject({ agent: { tool: "add_rail_track" } });
+    expect(ask).toEqual({
+      action: "add_track",
+      from: { station: 1 },
+      to: { lonlat: [36.3, 33.48] },
+      via: [[36.301, 33.482]],
+      tracks: 1,
+      level: "underground",
+    });
+    expect(base).toBe(5);
+    await call("add_rail_station", {
+      project_id: PROJECT,
+      base_version: 5,
+      lonlat: [36.3, 33.5],
+      rotation_deg: 90,
+    });
+    expect(projectRuns.railwayEdit.mock.calls[1]![2]).toEqual({
+      action: "add_station",
+      lonlat: [36.3, 33.5],
+      rotation_deg: 90,
+    });
+    await call("change_rail_service_line", {
+      project_id: PROJECT,
+      base_version: 5,
+      line: "T1",
+      peak_headway_min: 5,
+    });
+    expect(projectRuns.railwayEdit.mock.calls[2]![2]).toEqual({
+      action: "change_line",
+      line: "T1",
+      peak_headway_min: 5,
+    });
+  });
+
+  it("refuse a stale version and an unknown element, and check the saved railway", async () => {
+    const { call } = await connect(["project:write", "project:read"]);
+    const stale = await call("remove_rail_service_line", {
+      project_id: PROJECT,
+      base_version: 4,
+      line: "T1",
+    });
+    expect(stale.text).toContain("someone saved the railway since base_version");
+    const gone = await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 99 });
+    expect(gone.isError).toBe(true);
+    expect(gone.text).toContain("no station, track, switch or signal 99");
+    const bad = await call("add_rail_track", {
+      project_id: PROJECT,
+      base_version: 5,
+      from: { station: 1 },
+      to: { nowhere: 1 },
+    });
+    expect(bad.isError).toBe(true);
+    const checks = await call("check_railway", { project_id: PROJECT });
+    expect(checks.json).toMatchObject({
+      railway: { stations: 3 },
+      terrain: expect.stringContaining("without ground heights"),
+    });
   });
 });
