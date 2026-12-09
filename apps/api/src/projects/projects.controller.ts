@@ -20,6 +20,7 @@ import { Requires } from "../iam/requires";
 import { DRAWING_KINDS, isDrawingKind, MAX_DRAWING_BYTES } from "./drawings";
 import { type ProjectActor, ProjectsService } from "./projects.service";
 import { parse } from "../http/parse";
+import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /** Modes a project can plan for (assumptions/parameters/modes.yaml plus the street modes). */
 export const PROJECT_MODES = [
@@ -92,6 +93,7 @@ const drawingBody = z.strictObject({
  * Projects API for the projects home and the project header: list, create, rename, duplicate, archive, delete,
  * and manage access. Project roles are checked in ProjectsService; instance roles by the global guard.
  */
+@ApiTag("Projects", "Projects, their members, sharing, saved drawings and value history.")
 @Controller("api/projects")
 export class ProjectsController {
   constructor(
@@ -115,6 +117,12 @@ export class ProjectsController {
    * the public projects the caller is not a member of.
    */
   @Get()
+  @ApiDoc({
+    summary: "The caller's projects",
+    description:
+      "Query: `archived=true` lists archived projects instead; `public=true` lists the public projects the caller is not a member of.",
+    query: listQuery,
+  })
   @Requires("projects.read")
   async list(@Query() query: unknown, @Req() req: MslRequest) {
     const q = parse(listQuery, query);
@@ -124,6 +132,10 @@ export class ProjectsController {
 
   /** Purpose: create a project. Body: `{ name, description?, areaName?, modes? }`. */
   @Post()
+  @ApiDoc({
+    summary: "Create a project",
+    body: createBody,
+  })
   @Requires("projects.create")
   async create(@Body() body: unknown, @Req() req: MslRequest) {
     return { project: await this.projects.create(this.actor(req), parse(createBody, body)) };
@@ -131,6 +143,7 @@ export class ProjectsController {
 
   /** Purpose: one project. */
   @Get(":id")
+  @ApiDoc({ summary: "One project" })
   @Requires("projects.read")
   async get(@Param("id") id: string, @Req() req: MslRequest) {
     return { project: await this.projects.get(this.actor(req), parse(uuid, id)) };
@@ -138,6 +151,7 @@ export class ProjectsController {
 
   /** Purpose: rename or change details. Body: `{ name?, description?, areaName?, modes? }`. */
   @Patch(":id")
+  @ApiDoc({ summary: "Rename a project or change its details", body: updateBody })
   @Requires("projects.read")
   async update(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     return { project: await this.projects.update(this.actor(req), parse(uuid, id), parse(updateBody, body)) };
@@ -145,6 +159,10 @@ export class ProjectsController {
 
   /** Purpose: copy into a new project the caller owns. Body: `{ name? }`. */
   @Post(":id/duplicate")
+  @ApiDoc({
+    summary: "Copy into a new project the caller owns",
+    body: duplicateBody,
+  })
   @Requires("projects.create")
   async duplicate(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const { name: n } = parse(duplicateBody, body);
@@ -153,6 +171,7 @@ export class ProjectsController {
 
   /** Purpose: archive a project for everyone. */
   @Post(":id/archive")
+  @ApiDoc({ summary: "Archive a project for everyone" })
   @HttpCode(200)
   @Requires("projects.read")
   async archive(@Param("id") id: string, @Req() req: MslRequest) {
@@ -161,6 +180,7 @@ export class ProjectsController {
 
   /** Purpose: bring an archived project back. */
   @Post(":id/unarchive")
+  @ApiDoc({ summary: "Bring an archived project back" })
   @HttpCode(200)
   @Requires("projects.read")
   async unarchive(@Param("id") id: string, @Req() req: MslRequest) {
@@ -169,6 +189,11 @@ export class ProjectsController {
 
   /** Purpose: move to the bin. Body: `{ confirmName }`, the project name typed by the person. */
   @Delete(":id")
+  @ApiDoc({
+    summary: "Move a project to the bin",
+    description: "Body: `confirmName`, the project's name typed by the person.",
+    body: deleteBody,
+  })
   @Requires("projects.read")
   async remove(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     await this.projects.remove(this.actor(req), parse(uuid, id), parse(deleteBody, body).confirmName);
@@ -177,6 +202,7 @@ export class ProjectsController {
 
   /** Purpose: people with access. */
   @Get(":id/members")
+  @ApiDoc({ summary: "People with access to a project" })
   @Requires("projects.read")
   async members(@Param("id") id: string, @Req() req: MslRequest) {
     return { members: await this.projects.members(this.actor(req), parse(uuid, id)) };
@@ -184,6 +210,7 @@ export class ProjectsController {
 
   /** Purpose: give someone access. Body: `{ email, role }`. */
   @Post(":id/members")
+  @ApiDoc({ summary: "Give someone access to a project", body: addMemberBody })
   @Requires("projects.read")
   async addMember(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(addMemberBody, body);
@@ -196,6 +223,11 @@ export class ProjectsController {
    * name or e-mail. Owners only.
    */
   @Get(":id/member-suggestions")
+  @ApiDoc({
+    summary: "People to suggest while the Owner types in the share dialog",
+    description: "Query: `q`, at least 2 characters of a name or e-mail. Owners only.",
+    query: suggestQuery,
+  })
   @Requires("projects.read")
   async memberSuggestions(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
     const { q } = parse(suggestQuery, query);
@@ -203,6 +235,7 @@ export class ProjectsController {
   }
 
   @Put(":id/members/:userId")
+  @ApiDoc({ summary: "Change someone's project role", description: "Project Owners only.", body: roleBody })
   @Requires("projects.read")
   async setRole(
     @Param("id") id: string,
@@ -218,6 +251,7 @@ export class ProjectsController {
 
   /** Purpose: remove someone's access, or leave the project (own user id). */
   @Delete(":id/members/:userId")
+  @ApiDoc({ summary: "Remove someone's access, or leave the project (own user id)" })
   @Requires("projects.read")
   async removeMember(@Param("id") id: string, @Param("userId") userId: string, @Req() req: MslRequest) {
     await this.projects.removeMember(this.actor(req), parse(uuid, id), parse(uuid, userId));
@@ -229,6 +263,11 @@ export class ProjectsController {
    * returns that one only (a drawing someone else just saved, 10 §1.2 change feed).
    */
   @Get(":id/drawings")
+  @ApiDoc({
+    summary: "Every drawing saved in the project (street lines, railway, street setups), by kind",
+    description: "Query: `kind` returns that one only (a drawing someone else just saved).",
+    query: drawingsQuery,
+  })
   @Requires("projects.read")
   async drawings(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
     const { kind } = parse(drawingsQuery, query);
@@ -242,6 +281,12 @@ export class ProjectsController {
    * loaded (null if none was saved yet). 409 `{ current }` when someone else saved first.
    */
   @Put(":id/drawings/:kind")
+  @ApiDoc({
+    summary: "Save one drawing",
+    description:
+      "Body: `{ doc, baseVersion }`, where `baseVersion` is the version the caller loaded (null if none was saved yet). 409 `{ current }` when someone else saved first.",
+    body: drawingBody,
+  })
   @Requires("projects.read")
   async saveDrawing(
     @Param("id") id: string,
@@ -264,6 +309,13 @@ export class ProjectsController {
    * Query: `id` (one assumption id), `before` (a `seq`, for the next page), `limit` (default 100, max 500).
    */
   @Get(":id/value-history")
+  @ApiDoc({
+    summary:
+      "The change history of the project's values (who, when, old and new value, reason), newest first",
+    description:
+      "Query: `id` (one assumption id), `before` (a `seq`, for the next page), `limit` (default 100, max 500).",
+    query: historyQuery,
+  })
   @Requires("projects.read")
   async valueHistory(@Param("id") id: string, @Query() query: unknown, @Req() req: MslRequest) {
     const q = parse(historyQuery, query);
@@ -281,6 +333,10 @@ export class ProjectsController {
    * project not opened from a file.
    */
   @Get(":id/value-history/file")
+  @ApiDoc({
+    summary: "The history of changed values opened from a `.mslab` file (read-only), newest first",
+    description: "Empty for a project not opened from a file.",
+  })
   @Requires("projects.read")
   async fileValueHistory(@Param("id") id: string, @Req() req: MslRequest) {
     return { history: await this.projects.fileValueHistory(this.actor(req), parse(uuid, id)) };
@@ -291,6 +347,11 @@ export class ProjectsController {
    * `licenceAccepted: true`.
    */
   @Put(":id/visibility")
+  @ApiDoc({
+    summary: "Make the project public or private",
+    description: "Making it public needs `licenceAccepted: true`.",
+    body: visibilityBody,
+  })
   @Requires("projects.read")
   async setVisibility(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
     const b = parse(visibilityBody, body);

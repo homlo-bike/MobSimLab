@@ -1,5 +1,5 @@
 import { type DynamicModule, Module } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
+import { APP_GUARD, DiscoveryModule } from "@nestjs/core";
 import { AgentsModule } from "./agents/agents.module";
 import { AdminController } from "./admin/admin.controller";
 import { UsersService } from "./admin/users.service";
@@ -58,6 +58,7 @@ import { MslabService } from "./mslab/mslab.service";
 import { MslabMapService } from "./mslab/map-data";
 import { SimulationModule } from "./simulation/simulation.module";
 import { ToolRunner } from "./tool-runner/runner";
+import { OpenApiController } from "./openapi/openapi.controller";
 
 /** Root module. Every route passes the global AccessGuard. */
 @Module({})
@@ -71,6 +72,7 @@ export class AppModule {
       module: AppModule,
       imports: [
         ConfigModule.forRoot(config),
+        DiscoveryModule,
         LoggingModule,
         StreetNetworkModule,
         GeodataModule,
@@ -104,6 +106,7 @@ export class AppModule {
         ProjectAreaController,
         AreaEstimateController,
         ProjectResultsController,
+        OpenApiController,
       ],
       providers: [
         AuditService,
