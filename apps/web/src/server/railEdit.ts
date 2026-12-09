@@ -8,18 +8,25 @@ import { tNow } from "../i18n/i18n";
 import { engineTextNow } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
+  acceptFinding,
+  addSignal,
   addStation,
+  addSwitch,
   autoLeads,
   deleteElement,
   emptyNetwork,
   fallbackStationName,
   kindOf,
   type LeadRule,
+  nextId,
   type LocalConnection,
   newTrack,
   rememberIds,
+  resetSignals,
   turnoutFacingBranch,
   update,
+  updateSignal,
+  withdrawFinding,
 } from "../features/railways/doc";
 import { sameAnchor } from "../features/railways/editorState";
 import { loadRailEngine } from "../features/railways/engine";
@@ -33,7 +40,12 @@ import {
 } from "../features/railways/serviceLines";
 import { buildWithTerrain } from "../features/railways/terrainTiles";
 import { joinAtFreeEnds } from "../features/railways/trackEnds";
+import { publishedLinePaths } from "../features/railways/linePaths";
+import { loadAllTerrain } from "../features/railways/terrainTiles";
+import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
+import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
 import type {
+  AcceptAt,
   Anchor,
   Bed,
   Level,
@@ -45,16 +57,20 @@ import type {
   RailMode,
   RailView,
   ServiceLine,
+  SignalKind,
   Station,
+  StorageRole,
   Structure,
+  SwitchKind,
   Track,
   TrackUse,
   TunnelMethod,
+  Yard,
 } from "../features/railways/types";
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
 
 /** One end of a track an agent draws: a station (the end facing the track), or a point on the map. */
-export type TrackEndAsk = { station: number } | { lonlat: LonLat };
+export type TrackEndAsk = { station: number } | { lonlat: LonLat } | { switch: number; leg?: number };
 
 /** The properties of a track an agent may set. */
 export interface TrackProps {
@@ -70,6 +86,22 @@ export interface TrackProps {
   land?: boolean;
   mode?: RailMode | null;
   note?: string;
+  radius_start_m?: number | null;
+  radius_end_m?: number | null;
+  lead_start_m?: number;
+  lead_end_m?: number;
+  directions?: ("forward" | "back" | "both")[];
+  storage_role?: StorageRole | null;
+  renews_existing?: boolean;
+  single?: [number, number][];
+}
+
+/** A corner point of a track with its own curve, as the track inspector sets it. */
+export interface CornerAsk {
+  lonlat: LonLat;
+  radius_m?: number | null;
+  transition_m?: number | null;
+  level?: Level | null;
 }
 
 /** The properties of a station an agent may set. */
@@ -109,8 +141,49 @@ export type RailEditAsk =
   | ({ action: "add_station"; lonlat: LonLat; network_mode?: RailMode } & StationProps)
   | ({ action: "change_station"; station: number } & StationProps)
   | ({ action: "add_track"; from: TrackEndAsk; to: TrackEndAsk; via?: LonLat[] } & TrackProps)
-  | ({ action: "change_track"; track: number; via?: LonLat[] } & TrackProps)
+  | ({ action: "change_track"; track: number; via?: LonLat[]; corners?: CornerAsk[] } & TrackProps)
   | { action: "remove"; id: number }
+  | { action: "add_switch"; kind: SwitchKind; near: LonLat; element?: string; side?: 1 | -1; note?: string }
+  | {
+      action: "change_switch";
+      switch: number;
+      element?: string;
+      side?: 1 | -1;
+      direction?: 1 | -1;
+      flip?: boolean;
+      along_m?: number;
+      note?: string;
+    }
+  | {
+      action: "add_signal";
+      near: LonLat;
+      kind?: SignalKind;
+      facing?: 1 | -1;
+      name?: string;
+      speed_kmh?: number | null;
+    }
+  | {
+      action: "change_signal";
+      signal: number;
+      near?: LonLat;
+      kind?: SignalKind;
+      facing?: 1 | -1;
+      name?: string;
+      speed_kmh?: number | null;
+    }
+  | { action: "reset_signals" }
+  | {
+      action: "set_yard";
+      yard?: number;
+      name?: string;
+      tracks?: number[];
+      charging?: boolean;
+      cleaning?: boolean;
+    }
+  | { action: "remove_yard"; yard: number }
+  | { action: "set_slip"; crossing: string; element: string | null; side?: number }
+  | { action: "accept_finding"; finding: AcceptAt; reason: string }
+  | { action: "withdraw_finding"; finding: AcceptAt }
   | ({ action: "add_line" } & LineProps)
   | ({ action: "change_line"; line: string } & LineProps)
   | { action: "remove_line"; line: string };
@@ -122,6 +195,8 @@ export interface RailFinding {
   /** The station, track or switch it is about. */
   element: number | null;
   at: LonLat | null;
+  /** Present when the finding may be accepted with a reason (accept_finding): pass it as it is. */
+  accept?: AcceptAt;
 }
 
 /** What a railway change gives: the whole new document to save and the railway tool's view of it. */
@@ -161,6 +236,7 @@ export function railFindings(view: RailView): RailFinding[] {
       text: engineTextNow({ text: i.text, msg: i.msg }),
       element: i.ref_id,
       at: i.at,
+      ...(i.accept ? { accept: i.accept } : {}),
     }));
 }
 
@@ -188,6 +264,7 @@ function done(
   view: RailView,
   terrain: string | null,
   made: number | string | null,
+  reach: { line: string; problem: string }[] = [],
 ): RailEditDone {
   return {
     doc,
@@ -202,10 +279,13 @@ function done(
       warnings: view.counts.warnings,
     },
     findings: railFindings(view),
-    line_problems: (doc.lines ?? []).flatMap((l) => {
-      const p = lineProblem(doc, l);
-      return p ? [{ line: l.name, problem: tNow(p) }] : [];
-    }),
+    line_problems: [
+      ...(doc.lines ?? []).flatMap((l) => {
+        const p = lineProblem(doc, l);
+        return p ? [{ line: l.name, problem: tNow(p) }] : [];
+      }),
+      ...reach,
+    ],
     terrain,
   };
 }
@@ -230,6 +310,14 @@ const TRACK_KEYS = [
   "land",
   "mode",
   "note",
+  "radius_start_m",
+  "radius_end_m",
+  "lead_start_m",
+  "lead_end_m",
+  "directions",
+  "storage_role",
+  "renews_existing",
+  "single",
 ] as const satisfies readonly (keyof TrackProps)[];
 const STATION_KEYS = [
   "name",
@@ -380,18 +468,29 @@ export async function railwayChange(
           const b = (c.bearing_deg * Math.PI) / 180;
           return { p: local(c.lonlat), dir: [Math.sin(b), Math.cos(b)] };
         };
-        const posOf = (end: TrackEndAsk): [number, number] =>
-          "lonlat" in end
-            ? local(end.lonlat)
-            : (() => {
-                const s = station(end.station);
-                return [s.x, s.y] as [number, number];
-              })();
+        const switchAnchor = (end: { switch: number; leg?: number }): Anchor => {
+          if (!doc.switches.some((w) => w.id === end.switch))
+            throw new Error(
+              `the railway has no switch ${end.switch}; its switches are: ${doc.switches.map((w) => w.id).join(", ") || "none"}`,
+            );
+          return { type: "switch", switch: end.switch, leg: end.leg ?? 0 };
+        };
+        const posOf = (end: TrackEndAsk): [number, number] => {
+          if ("lonlat" in end) return local(end.lonlat);
+          if ("switch" in end) {
+            const c = connLocal(switchAnchor(end));
+            if (!c) throw new Error(`switch ${end.switch} has no leg ${end.leg ?? 0} to join`);
+            return c.p;
+          }
+          const s = station(end.station);
+          return [s.x, s.y];
+        };
         const anchorAt = (end: TrackEndAsk, toward: [number, number], not: Anchor | null): Anchor => {
           if ("lonlat" in end) {
             const [x, y] = local(end.lonlat);
             return { type: "free", x, y, level };
           }
+          if ("switch" in end) return switchAnchor(end);
           const s = station(end.station);
           const hits = conns
             .filter(
@@ -442,9 +541,20 @@ export async function railwayChange(
       }
       case "change_track": {
         const old = track(ask.track);
+        const corners = ask.corners?.map((c): Pi => {
+          const [x, y] = local(c.lonlat);
+          return {
+            x,
+            y,
+            ...(c.radius_m !== undefined ? { radius_m: c.radius_m } : {}),
+            ...(c.transition_m !== undefined ? { transition_m: c.transition_m } : {}),
+            level: c.level ?? ask.level ?? old.level,
+          };
+        });
         doc = update(doc, "tracks", ask.track, (t) => ({
           ...setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>),
           ...(ask.via ? { points: points(ask.via, ask.level ?? old.level) } : {}),
+          ...(corners ? { points: corners } : {}),
         }));
         made = ask.track;
         break;
@@ -460,6 +570,193 @@ export async function railwayChange(
         doc = deleteElement(doc, ask.id, at, view.signals);
         break;
       }
+      case "add_switch": {
+        const view = e.build(doc, null);
+        const hit = e.nearestTrack(ask.near, 30);
+        if (!hit || !doc.tracks.some((t) => t.id === hit.track))
+          throw new Error("no track within 30 m of near: give a point on a drawn track");
+        const crossover = ask.kind === "crossover" || ask.kind === "scissors";
+        if (!hit.straight && crossover)
+          throw new Error("a crossover needs a straight stretch of double track");
+        const trackMode = view.tracks.find((t) => t.id === hit.track)?.mode ?? doc.mode;
+        const catalogue = view.modes[trackMode];
+        const turnouts = catalogue?.turnouts ?? view.turnouts;
+        const element = ask.element ?? catalogue?.params.default_turnout ?? view.params.default_turnout ?? "";
+        if (ask.element && !turnouts.some((t) => t.id === ask.element))
+          throw new Error(
+            `no turnout "${ask.element}" for ${trackMode}; the catalogue has: ${turnouts.map((t) => t.id).join(", ")}`,
+          );
+        if (crossover) {
+          if (hit.tracks !== 2) throw new Error("a crossover needs double track");
+          const t = turnouts.find((x) => x.id === element);
+          const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
+          const g = view.tracks.find((x) => x.id === hit.track);
+          const [from, to] = hit.straight_m ?? [-Infinity, Infinity];
+          const lo = Math.max(g?.spread_m[0] ?? -Infinity, from);
+          const hi = Math.min(g ? g.length_m - g.spread_m[1] : Infinity, to) - len;
+          if (hi < lo)
+            throw new Error(
+              `the crossover needs ${Math.ceil(len)} m of straight parallel track; there are ${Math.max(0, Math.floor(hi + len - lo))} m here`,
+            );
+          const [d, id] = addSwitch(doc, {
+            kind: ask.kind,
+            track: hit.track,
+            s: Math.min(Math.max(hit.s - len / 2, lo), hi),
+            element,
+            side: 1,
+          });
+          doc = d;
+          made = id;
+        } else {
+          const kind = ask.kind === "double_junction" && hit.tracks !== 2 ? "turnout" : ask.kind;
+          const [d, id] = addSwitch(doc, {
+            kind,
+            track: hit.track,
+            s: hit.s,
+            element,
+            side: ask.side ?? (hit.side >= 0 ? 1 : -1),
+          });
+          doc = d;
+          made = id;
+        }
+        if (ask.note) doc = update(doc, "switches", made, (w) => ({ ...w, note: ask.note }));
+        break;
+      }
+      case "change_switch": {
+        if (!doc.switches.some((w) => w.id === ask.switch))
+          throw new Error(`the railway has no switch ${ask.switch}`);
+        doc = update(doc, "switches", ask.switch, (w) => ({
+          ...w,
+          ...(ask.element !== undefined ? { element: ask.element } : {}),
+          ...(ask.side !== undefined ? { side: ask.side } : {}),
+          ...(ask.direction !== undefined ? { direction: ask.direction } : {}),
+          ...(ask.flip !== undefined ? { flip: ask.flip } : {}),
+          ...(ask.along_m !== undefined ? { s: Math.max(0, ask.along_m) } : {}),
+          ...(ask.note !== undefined ? { note: ask.note } : {}),
+        }));
+        made = ask.switch;
+        break;
+      }
+      case "add_signal": {
+        e.build(doc, null);
+        const at = e.signalAnchor(ask.near, 30);
+        if (!at) throw new Error("no track within 30 m of near: give a point on a drawn track");
+        const [d, id] = addSignal(doc, at, ask.facing ?? 1, ask.kind ?? "main");
+        doc = updateSignal(d, id, (x) => ({
+          ...x,
+          ...(ask.name !== undefined ? { name: ask.name } : {}),
+          ...(ask.speed_kmh !== undefined ? { speed_kmh: ask.speed_kmh } : {}),
+        }));
+        made = id;
+        break;
+      }
+      case "change_signal": {
+        const view = e.build(doc, null);
+        const known =
+          doc.signals?.some((x) => x.id === ask.signal) || view.signals.some((x) => x.id === ask.signal);
+        if (!known) throw new Error(`the railway has no signal ${ask.signal}`);
+        const at = ask.near ? e.signalAnchor(ask.near, 30) : null;
+        if (ask.near && !at) throw new Error("no track within 30 m of near: give a point on a drawn track");
+        doc = updateSignal(
+          doc,
+          ask.signal,
+          (x) => ({
+            ...x,
+            ...(at ? { at } : {}),
+            ...(ask.kind !== undefined ? { kind: ask.kind } : {}),
+            ...(ask.facing !== undefined ? { facing: ask.facing } : {}),
+            ...(ask.name !== undefined ? { name: ask.name } : {}),
+            ...(ask.speed_kmh !== undefined ? { speed_kmh: ask.speed_kmh } : {}),
+          }),
+          view.signals,
+        );
+        made = ask.signal;
+        break;
+      }
+      case "reset_signals":
+        doc = resetSignals(doc);
+        break;
+      case "set_yard": {
+        const yards = doc.yards ?? [];
+        for (const id of ask.tracks ?? []) {
+          const t = track(id);
+          if (t.use !== "storage")
+            throw new Error(
+              `track ${id} is a running track; a yard holds storage tracks (change_rail_track use storage)`,
+            );
+        }
+        const taken = new Set(ask.tracks ?? []);
+        if (ask.yard !== undefined && !yards.some((y) => y.id === ask.yard))
+          throw new Error(
+            `the railway has no yard ${ask.yard}; its yards are: ${yards.map((y) => `${y.id} ${y.name}`).join(", ") || "none"}`,
+          );
+        const id = ask.yard ?? nextId(doc);
+        if (ask.yard === undefined && !taken.size) throw new Error("a new yard needs its storage tracks");
+        // A track is in one yard at a time, as in the track inspector.
+        const others = yards
+          .filter((y) => y.id !== id)
+          .map((y) => (ask.tracks ? { ...y, tracks: y.tracks.filter((t) => !taken.has(t)) } : y));
+        const old = yards.find((y) => y.id === id);
+        const yard: Yard = {
+          id,
+          name: ask.name ?? old?.name ?? `Yard ${yards.length + 1}`,
+          tracks: ask.tracks ? [...taken].sort((a, b) => a - b) : (old?.tracks ?? []),
+          charging: ask.charging ?? old?.charging ?? false,
+          cleaning: ask.cleaning ?? old?.cleaning ?? false,
+        };
+        doc = { ...doc, yards: [...others, yard].filter((y) => y.tracks.length > 0) };
+        made = id;
+        break;
+      }
+      case "remove_yard": {
+        if (!doc.yards?.some((y) => y.id === ask.yard))
+          throw new Error(`the railway has no yard ${ask.yard}`);
+        const yards = doc.yards.filter((y) => y.id !== ask.yard);
+        doc = { ...doc, yards };
+        if (!yards.length) delete doc.yards;
+        break;
+      }
+      case "set_slip": {
+        const view = e.build(doc, null);
+        const c = view.crossings.find((x) => x.id === ask.crossing && x.kind === "diamond");
+        if (!c)
+          throw new Error(
+            `no diamond crossing "${ask.crossing}"; the diamonds are: ${
+              view.crossings
+                .filter((x) => x.kind === "diamond")
+                .map((x) => x.id)
+                .join(", ") || "none"
+            }`,
+          );
+        if (ask.element && !view.slip_elements.some((x) => x.id === ask.element))
+          throw new Error(
+            `no slip "${ask.element}" in the catalogue; it has: ${view.slip_elements.map((x) => x.id).join(", ")}`,
+          );
+        const slips = (doc.slips ?? []).filter((x) => x.crossing !== ask.crossing);
+        doc = {
+          ...doc,
+          slips: [
+            ...slips,
+            ...(ask.element
+              ? [
+                  {
+                    crossing: ask.crossing,
+                    element: ask.element,
+                    ...(ask.side !== undefined ? { side: ask.side } : {}),
+                  },
+                ]
+              : []),
+          ],
+        };
+        break;
+      }
+      case "accept_finding":
+        if (!ask.reason.trim()) throw new Error("say why the finding is accepted");
+        doc = acceptFinding(doc, ask.finding, ask.reason.trim());
+        break;
+      case "withdraw_finding":
+        doc = withdrawFinding(doc, ask.finding);
+        break;
       case "add_line": {
         const view = e.build(doc, null);
         const [d, id] = addLine(doc, (view.params.platform_length_m ?? 120) - 5, {
@@ -490,10 +787,30 @@ export async function railwayChange(
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
-    return done(doc, view, terrain, made);
+    // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
+    const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
+    return done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
   } finally {
     e.dispose();
   }
+}
+
+/** Purpose: the stops of a line trains cannot get to from the stop before, on the engine's last build. */
+function unreachable(e: RailEngine, doc: Network, l: ServiceLine): { line: string; problem: string }[] {
+  const name = (id: number) => doc.stations.find((s) => s.id === id)?.name ?? String(id);
+  const out: { line: string; problem: string }[] = [];
+  for (let i = 0; i + 1 < l.stations.length; i++) {
+    const [a, b] = [l.stations[i]!, l.stations[i + 1]!];
+    const r = e.reachable(a, b);
+    if (!r.ok)
+      out.push({
+        line: l.name,
+        problem: r.reason
+          ? engineTextNow({ text: r.reason, msg: r.reason_msg })
+          : `trains cannot get from ${name(a)} to ${name(b)}`,
+      });
+  }
+  return out;
 }
 
 /** Purpose: where a track end asked by map position is; null for a station. */
@@ -501,21 +818,179 @@ function endLonLat(end: TrackEndAsk): LonLat | null {
   return "lonlat" in end ? end.lonlat : null;
 }
 
+/** What the railway tool offers to build with, and the parts of the drawing an agent names in its changes. */
+export interface RailCatalogue {
+  turnouts: {
+    mode: string;
+    id: string;
+    label: string;
+    radius_m: number | null;
+    diverging_speed_kmh: number | null;
+  }[];
+  slip_elements: { id: string; label: string; element: string }[];
+  trains: { id: string; name: string; mode: string; length_m: number; capacity: number }[];
+  switches: { id: number; kind: string; element: string; track: number; along_m: number }[];
+  signals: { id: number; kind: string; name: string; facing: number; lonlat: LonLat; generated: boolean }[];
+  diamonds: { id: string; tracks: [number, number]; angle_deg: number; slip: string | null }[];
+  yards: Yard[];
+}
+
+/** Purpose: the catalogue and the named parts of a build, for an agent. */
+function catalogueOf(doc: Network, view: RailView, vehiclesOff: ReadonlySet<string>): RailCatalogue {
+  const modes = Object.entries(view.modes);
+  return {
+    turnouts: modes.flatMap(([mode, m]) =>
+      (m?.turnouts ?? []).map((t) => ({
+        mode,
+        id: t.id,
+        label: t.label,
+        radius_m: t.radius_m,
+        diverging_speed_kmh: t.diverging_speed_kmh,
+      })),
+    ),
+    slip_elements: view.slip_elements.map((x) => ({ id: x.id, label: x.label, element: x.element })),
+    trains: modes
+      .flatMap(([mode]) => trainsFor(mode as RailMode))
+      .filter((t, i, all) => all.findIndex((x) => x.id === t.id) === i && !vehiclesOff.has(t.id))
+      .map((t) => ({ id: t.id, name: t.name, mode: t.mode, length_m: t.length_m, capacity: t.capacity })),
+    switches: view.switches.map((w) => ({
+      id: w.id,
+      kind: w.kind,
+      element: w.element,
+      track: w.track,
+      along_m: round(w.s0, 1),
+    })),
+    signals: view.signals.map((x) => ({
+      id: x.id,
+      kind: x.kind,
+      name: x.name,
+      facing: x.facing,
+      lonlat: x.lonlat,
+      generated: x.auto,
+    })),
+    diamonds: view.crossings
+      .filter((c) => c.kind === "diamond")
+      .map((c) => ({
+        id: c.id,
+        tracks: c.tracks,
+        angle_deg: round(c.angle_deg, 1),
+        slip: doc.slips?.find((x) => x.crossing === c.id)?.element ?? null,
+      })),
+    yards: doc.yards ?? [],
+  };
+}
+
 /**
  * Purpose: the railway tool's checks of the saved railway, for an agent: the railway built with its terrain
- * heights, its findings and the service lines the timetables cannot run yet.
+ * heights, its findings, the service lines the timetables cannot run yet, and what the tool offers to build with
+ * (turnouts, slips, trains) with the switches, signals, diamond crossings and yards drawn.
  * Output: null without a railway. Call with the rail engine loaded and the project's rail rules set.
  */
 export async function railwayCheck(
   railway: Network | null,
+  prefs: PreferencesDoc | null,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
-): Promise<Omit<RailEditDone, "doc" | "made"> | null> {
+): Promise<(Omit<RailEditDone, "doc" | "made"> & { catalogue: RailCatalogue }) | null> {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
   const e = await loadRailEngine();
   try {
     const { view, terrain } = await buildIt(e, railway, heights);
-    const r = done(railway, view, terrain, null);
-    return { summary: r.summary, findings: r.findings, line_problems: r.line_problems, terrain: r.terrain };
+    const reach = (railway.lines ?? []).flatMap((l) => unreachable(e, railway, l));
+    const r = done(railway, view, terrain, null, reach);
+    return {
+      summary: r.summary,
+      findings: r.findings,
+      line_problems: r.line_problems,
+      terrain: r.terrain,
+      catalogue: catalogueOf(railway, view, vehiclesOffFrom(prefs)),
+    };
+  } finally {
+    e.dispose();
+  }
+}
+
+/** What publishing the railway's timetable gives. */
+export interface RailPublishDone {
+  /** The published trains to save as the project's `rail-timetable`; null when publishing failed. */
+  timetable: unknown;
+  /** Why publishing failed, or null. */
+  error: string | null;
+  /** Each line's trips, trains and running times on a weekday, with what the planner changed or could not run. */
+  lines: {
+    line: string;
+    trips: number;
+    trains: number;
+    outbound_min: number | null;
+    return_min: number | null;
+    length_km: number | null;
+    issues: string[];
+    trips_not_run: { trip: string; reason: string }[];
+  }[];
+  /** The network check's findings (operation of the lines, capacity). */
+  checks: { layer: number; severity: string; text: string; element: number | null }[];
+  days: string[];
+}
+
+/**
+ * Purpose: publish the railway's timetable as the railway tool's Publish does: build with every terrain height
+ * (publishing stops when they do not load), run the network check, plan every day type that has lines with the
+ * calendar's peaks and the project's running values, and keep the weekday's timetable with the paths the lines'
+ * trains use. Output: what to save as `rail-timetable`, the line reports and the findings. Call with the rail
+ * engine loaded and the project's rail rules set.
+ */
+export async function railwayPublishing(
+  railway: Network | null,
+  prefs: PreferencesDoc | null,
+  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+): Promise<RailPublishDone> {
+  if (!railway?.tracks.length || !(railway.lines?.length ?? 0))
+    throw new Error("the railway has no tracks or no service lines to publish");
+  const cal = calendarFrom(prefs);
+  const values = prefs?.values;
+  const e = await loadRailEngine();
+  const out: RailPublishDone = { timetable: null, error: null, lines: [], checks: [], days: [] };
+  try {
+    e.build(railway, null);
+    const { failed } = await loadAllTerrain(e, () => e.build(railway, null), heights);
+    if (failed) return { ...out, error: tNow("rail.publishTerrainFailed", { reason: failed }) };
+    const days = DAY_TYPES.filter((d) => dayEngineLines(railway, d, cal, values).length > 0);
+    const first = days[0] ?? "weekday";
+    const check = e.networkCheck ? e.networkCheck(dayEngineLines(railway, first, cal, values)) : [];
+    const options = publishOptionsFrom(values);
+    const byDay: DayPublications = {};
+    for (const day of days.length ? days : (["weekday"] as const))
+      byDay[day] = e.publishLines(dayEngineLines(railway, day, cal, values), day, options);
+    const result =
+      byDay.weekday ?? e.publishLines(dayEngineLines(railway, "weekday", cal, values), "weekday", options);
+    const all = Object.values(byDay).flatMap((p) => p?.section_trains ?? []);
+    const paths = publishedLinePaths(railway, all, e.topology());
+    const lineName = (id: string) => railway.lines?.find((l) => l.id === id)?.name ?? id;
+    return {
+      timetable: { ...result.timetable, line_paths: paths },
+      error: null,
+      lines: result.lines.map((l) => ({
+        line: lineName(l.id),
+        trips: l.trips,
+        trains: l.trains,
+        outbound_min: l.outbound_s === null ? null : round(l.outbound_s / 60, 1),
+        return_min: l.return_s === null ? null : round(l.return_s / 60, 1),
+        length_km: l.length_km ?? null,
+        issues: l.issues.map((text, i) => engineTextNow({ text, msg: l.issue_msgs?.[i] })),
+        trips_not_run: l.unplaced.map((u) => ({
+          trip: u.trip,
+          reason: engineTextNow({ text: u.reason, msg: u.reason_msg }),
+        })),
+      })),
+      checks: [...check, ...(result.checks ?? [])].map((f) => ({
+        layer: f.layer,
+        severity: f.severity,
+        text: engineTextNow(f),
+        element: f.ref_id,
+      })),
+      days: Object.keys(byDay),
+    };
+  } catch (err) {
+    return { ...out, error: err instanceof Error ? err.message : String(err) };
   } finally {
     e.dispose();
   }
