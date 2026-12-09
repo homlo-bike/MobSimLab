@@ -10,6 +10,9 @@ export const workspaceUiZh = {
   "checks.ruleDetail": "规则：{rule} · {cite}",
   "checkRule.stop_spacing": "站间距",
   "checkRule.stop_near_junction": "站点紧邻前方路口",
+  "checks.customGroup": "自定义规则",
+  "checks.customMin": "{rule}：{what} 为 {value}，低于最小值 {limit}。",
+  "checks.customMax": "{rule}：{what} 为 {value}，高于最大值 {limit}。",
   "checkRule.brt_corridor": "BRT 走廊布局",
   "checks.brtSide":
     "{line}：专用道沿路缘设置，转弯、停车车辆和装卸货会造成干扰。BRT Standard 对道路中央的专用道评分最高。",

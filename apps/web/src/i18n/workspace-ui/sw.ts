@@ -10,6 +10,9 @@ export const workspaceUiSw = {
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
   "checkRule.stop_near_junction": "Kituo kabla tu ya makutano",
+  "checks.customGroup": "Kanuni zako mwenyewe",
+  "checks.customMin": "{rule}: {what} ni {value}, chini ya kiwango cha chini cha {limit}.",
+  "checks.customMax": "{rule}: {what} ni {value}, zaidi ya kiwango cha juu cha {limit}.",
   "checkRule.brt_corridor": "Mpangilio wa ukanda wa BRT",
   "checks.brtSide":
     "{line}: njia ya mabasi inapita kando ya kingo, ambapo magari yanayogeuka, yanayoegeshwa na usafirishaji huzuia. BRT Standard hupa alama za juu njia iliyo katikati ya barabara.",
