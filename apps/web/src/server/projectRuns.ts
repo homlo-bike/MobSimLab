@@ -86,7 +86,7 @@ import { withBase } from "../features/appraisal/vsBase";
 import { GRID, libraryRange, ownValue as energyOwn } from "../features/energy/params";
 import { networkKey, type TestArchive } from "../features/capacity/testSummary";
 import { resultFromJson } from "../projects/results";
-import type { Scenario as SavedScenario } from "../features/tables/scenarioModel";
+import { type Figures, figures, type Scenario as SavedScenario } from "../features/tables/scenarioModel";
 import { energyInputs } from "../features/energy/EnergySection";
 import { loadWasmEnergy } from "../features/energy/engine";
 import { energyInTables } from "../features/energy/params";
@@ -180,7 +180,13 @@ import {
 } from "./railEdit";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
-import { chosenCurrency, convertTo, type ProjectCurrency, RATE_PREF } from "../features/costs/currency";
+import {
+  chosenCurrency,
+  convertTo,
+  countryCurrency,
+  type ProjectCurrency,
+  RATE_PREF,
+} from "../features/costs/currency";
 import { type CountryEconomy, type PlaceCountry, type Prices, pricesFrom } from "../features/costs/economy";
 import { landValueAt } from "../features/costs/land";
 import { type Estimate as CostEstimate, estimate, isConstruction, sum } from "../features/costs/model";
@@ -722,6 +728,77 @@ export async function costTables(
       notes,
     };
   });
+}
+
+/** What the Tables tab's scenario comparison works out (ADR-0035, agent extras). */
+export interface ScenarioComparisonBuilt {
+  /** The current design's figures, then each saved scenario's, newest last; money in `currency`. */
+  designs: { id: string | null; name: string | null; savedAt: string | null; figures: Figures }[];
+  /** The currency the money figures are in (the project's, else the country's), or "USD". */
+  currency: string;
+  /** Units of `currency` per US$ the library's prices were multiplied by. */
+  rate: number;
+  /** What kept a part out, such as a railway that could not be built. */
+  notes: string[];
+}
+
+/**
+ * Purpose: the Tables tab's Compare scenarios table, worked out as the page works it out: the figures of the
+ * current design and of each saved scenario (each railway built by the engine with its terrain heights), with
+ * the medium construction and operating cost at the library's prices in the project's currency, else the
+ * country's currency as the cost tables pick it.
+ * Inputs: as `costTables`, with the project's saved scenarios in `docs.scenarios`.
+ * Output: the figures of each design. Throws when the rail engine was not loaded.
+ */
+export async function scenarioComparison(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  areaCountry: string | null,
+  api: CostApi,
+): Promise<ScenarioComparisonBuilt> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const saved = ((docs.scenarios as { scenarios?: SavedScenario[] } | null)?.scenarios ??
+    []) as SavedScenario[];
+  const notes: string[] = [];
+  const measure = async (
+    railway: Network | null,
+    streetLines: StreetLinesDoc | null,
+    name: string | null,
+  ) => {
+    const built = await builtRail({ ...docs, railway }, plugins, api);
+    if (built.note) notes.push(name ? `${name}: ${built.note}` : built.note);
+    return {
+      built,
+      figures: await inProject(prefs, docs.fleet, plugins, async () =>
+        figures(railway, built.rail, streetLines, prefs?.values),
+      ),
+    };
+  };
+  const current = await measure(
+    (docs.railway ?? null) as Network | null,
+    (docs["street-lines"] ?? null) as StreetLinesDoc | null,
+    null,
+  );
+  const designs: ScenarioComparisonBuilt["designs"] = [
+    { id: null, name: null, savedAt: null, figures: current.figures },
+  ];
+  for (const s of saved) {
+    const m = await measure(s.railway ?? null, s.streetLines ?? null, s.name);
+    designs.push({ id: s.id, name: s.name, savedAt: s.savedAt, figures: m.figures });
+  }
+  // The currency as the page shows it: the project's, else the country's that the cost tables pick.
+  let currency = await projectCurrency(prefs, api, notes);
+  if (!currency) {
+    const costs = await costTables(docs, plugins, areaCountry, api, current.built);
+    currency = countryCurrency(costs.currency, (costs.prices as { fx?: number }).fx);
+  }
+  const conv = convertTo(currency, "USD", 1);
+  for (const d of designs) {
+    d.figures.construction *= conv.rate;
+    d.figures.operating *= conv.rate;
+  }
+  return { designs, currency: conv.currency ?? "USD", rate: conv.rate, notes };
 }
 
 /** What the benefit tables work out, as the Tables tab hands it to its other sections. */

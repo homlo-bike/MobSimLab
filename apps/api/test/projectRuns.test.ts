@@ -156,6 +156,43 @@ describe.skipIf(!projectRunsBuilt())(
   },
 );
 
+describe.skipIf(!projectRunsBuilt())(
+  "the Tables tab's scenario comparison worked out on the server (ADR-0035, agent extras)",
+  () => {
+    it("gives the current design and each saved scenario, with costs in the country's currency", async () => {
+      const docs = exampleDocs();
+      const street = docs["street-lines"] as { lines: unknown[] };
+      docs.scenarios = {
+        scenarios: [
+          {
+            id: "s1",
+            name: "Buses only",
+            savedAt: "2026-12-08T10:00:00Z",
+            railway: null,
+            streetLines: street,
+          },
+        ],
+      };
+      type Cmp = {
+        designs: { id: string | null; name: string | null; figures: Record<string, number> }[];
+        currency: string;
+        rate: number;
+        notes: string[];
+      };
+      const r = await buildInThread<Cmp>("scenarioComparison", [docs, [], null], costData([]));
+      expect(r.designs.map((d) => d.name)).toEqual([null, "Buses only"]);
+      const [now, buses] = r.designs.map((d) => d.figures);
+      expect(now!.railKm).toBeGreaterThan(0);
+      expect(buses!.railKm).toBe(0);
+      expect(buses!.streetKm).toBeCloseTo(now!.streetKm!, 6);
+      expect(now!.construction).toBeGreaterThan(buses!.construction!);
+      // The country's currency at its rate per US$, as the page shows it.
+      expect(r.currency).toBe("SYP");
+      expect(r.rate).toBeCloseTo(10, 6);
+    }, 240_000);
+  },
+);
+
 type Benefits = {
   estimate: { rows: { id: string; scope: string; values: Record<string, number[]> }[] } | null;
   riders: Record<string, number[]> | null;
