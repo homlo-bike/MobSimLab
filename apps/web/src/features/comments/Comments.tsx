@@ -36,7 +36,24 @@ interface CommentsState {
   run: (job: (api: CommentsApi) => Promise<unknown>) => Promise<boolean>;
 }
 
+/**
+ * A stop of a rail or street service line that its comments can name with "#": a station of the railway (shown in
+ * the railway tool) or a street line's stop (shown on the map at its place).
+ */
+export interface CommentStop {
+  name: string;
+  station?: number;
+  at?: [number, number];
+}
+
+/** The stops of a line that its comments can name, and what to do when one is chosen in a comment. */
+interface StopRefs {
+  stopsOf?: (type: CommentObjectType, id: string) => readonly CommentStop[] | null;
+  onStop?: (stop: CommentStop) => void;
+}
+
 const Ctx = createContext<CommentsState | null>(null);
+const StopCtx = createContext<StopRefs>({});
 
 const NO_PARTICIPANTS: CommentParticipants = { people: [], agents: [] };
 
@@ -63,6 +80,8 @@ export function CommentsProvider({
   canModerate,
   userId,
   ping = 0,
+  stopsOf,
+  onStop,
   children,
 }: {
   api: CommentsApi | null;
@@ -71,6 +90,10 @@ export function CommentsProvider({
   userId: string | null;
   /** Grows each time the live connection says the project's comments changed. */
   ping?: number;
+  /** The stops of a rail or street service line that its comments can name with "#". */
+  stopsOf?: StopRefs["stopsOf"];
+  /** Show a stop named in a comment. */
+  onStop?: StopRefs["onStop"];
   children: ReactNode;
 }) {
   const [comments, setComments] = useState<ProjectComment[]>([]);
@@ -118,7 +141,12 @@ export function CommentsProvider({
     () => (api ? { comments, participants, error, canComment, canModerate, userId, run } : null),
     [api, comments, participants, error, canComment, canModerate, userId, run],
   );
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  const stops = useMemo<StopRefs>(() => ({ stopsOf, onStop }), [stopsOf, onStop]);
+  return (
+    <Ctx.Provider value={value}>
+      <StopCtx.Provider value={stops}>{children}</StopCtx.Provider>
+    </Ctx.Provider>
+  );
 }
 
 /** Purpose: the number of open threads (not resolved, dismissed or archived) per object, by `objectKey`. */
@@ -200,6 +228,7 @@ export function ObjectComments({ type, id }: { type: CommentObjectType; id: stri
       {archived > 0 && <p className="text-xs text-slate-500">{tn("comments.archivedHere", archived)}</p>}
       {ctx.canComment ? (
         <Composer
+          object={{ type, id: objectId }}
           label={t("comments.new")}
           submit={t("comments.post")}
           onSubmit={(body, mentions) =>
@@ -284,6 +313,7 @@ export function Thread({ root }: { root: ProjectComment }) {
       )}
       {replying && (
         <Composer
+          object={{ type: root.objectType, id: root.objectId }}
           label={t("comments.replyLabel")}
           submit={t("comments.reply")}
           autoFocus
@@ -331,6 +361,7 @@ function Comment({ c }: { c: ProjectComment }) {
       </p>
       {editing ? (
         <Composer
+          object={{ type: c.objectType, id: c.objectId }}
           label={t("comments.editLabel")}
           submit={t("comments.save")}
           initial={c.body}
@@ -343,7 +374,9 @@ function Comment({ c }: { c: ProjectComment }) {
           }}
         />
       ) : (
-        <p className="break-words whitespace-pre-wrap text-slate-900">{c.body}</p>
+        <p className="break-words whitespace-pre-wrap text-slate-900">
+          <Body c={c} />
+        </p>
       )}
       {!editing && ctx.canComment && (mine || canDelete) && (
         <div className="mt-0.5 flex gap-3 text-xs">
@@ -372,10 +405,72 @@ function Comment({ c }: { c: ProjectComment }) {
   );
 }
 
+/**
+ * Purpose: split a comment's text at the "#Stop" names of its line's stops (longest names first, so "#Main
+ * Street East" wins over "#Main Street"). Output: text and the stops named, in order.
+ */
+export function stopSegments(
+  body: string,
+  stops: readonly CommentStop[],
+): (string | { text: string; stop: CommentStop })[] {
+  const named = [...stops].filter((s) => s.name.trim()).sort((a, b) => b.name.length - a.name.length);
+  if (!named.length || !body.includes("#")) return [body];
+  const out: (string | { text: string; stop: CommentStop })[] = [];
+  let plain = "";
+  for (let i = 0; i < body.length;) {
+    const hit =
+      body[i] === "#"
+        ? named.find(
+            (s) => body.startsWith(s.name, i + 1) && !/[\p{L}\p{N}]/u.test(body[i + 1 + s.name.length] ?? ""),
+          )
+        : undefined;
+    if (hit) {
+      if (plain) out.push(plain);
+      plain = "";
+      out.push({ text: `#${hit.name}`, stop: hit });
+      i += hit.name.length + 1;
+    } else plain += body[i++];
+  }
+  if (plain) out.push(plain);
+  return out;
+}
+
+/** Purpose: a comment's text, with the line's stops it names as links that show them. */
+function Body({ c }: { c: ProjectComment }) {
+  const { t } = useI18n();
+  const { stopsOf, onStop } = useContext(StopCtx);
+  const stops = stopsOf?.(c.objectType, c.objectId);
+  if (!stops?.length) return <>{c.body}</>;
+  return (
+    <>
+      {stopSegments(c.body, stops).map((p, i) =>
+        typeof p === "string" ? (
+          p
+        ) : onStop && (p.stop.at || p.stop.station !== undefined) ? (
+          <button
+            key={i}
+            type="button"
+            className="font-medium text-blue-700 underline"
+            title={t("comments.showStop")}
+            onClick={() => onStop(p.stop)}
+          >
+            {p.text}
+          </button>
+        ) : (
+          <span key={i} className="font-medium">
+            {p.text}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 /** Most characters in a comment (apps/api/src/comments/comments.controller.ts). */
 const MAX_LENGTH = 4000;
 
 function Composer({
+  object,
   label,
   submit,
   initial = "",
@@ -383,6 +478,8 @@ function Composer({
   onSubmit,
   onCancel,
 }: {
+  /** The object commented on: a service line's stops can be named with "#". */
+  object: { type: CommentObjectType; id: string };
   label: string;
   submit: string;
   initial?: string;
@@ -397,13 +494,30 @@ function Composer({
   const [busy, setBusy] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null);
   const people = useMemo(() => mentionables(ctx?.participants ?? NO_PARTICIPANTS), [ctx?.participants]);
+  const { stopsOf } = useContext(StopCtx);
+  const stops = stopsOf?.(object.type, object.id) ?? [];
   const body = text.trim();
-  // The name being typed after "@", for suggestions.
-  const typing = /(?:^|\s)@([^@\n]{0,40})$/.exec(text)?.[1] ?? null;
-  const suggestions =
-    typing === null
-      ? []
-      : people.filter((m) => m.name.toLocaleLowerCase().startsWith(typing.toLocaleLowerCase())).slice(0, 8);
+  // The name being typed after "@" (people and agents) or "#" (the line's stops), for suggestions.
+  const typed = /(?:^|\s)([@#])([^@#\n]{0,40})$/.exec(text);
+  const typing = typed?.[2] ?? null;
+  const starts = (name: string) =>
+    typing !== null && name.toLocaleLowerCase().startsWith(typing.toLocaleLowerCase());
+  const suggestions: { key: string; label: string; insert: string }[] =
+    typed?.[1] === "@"
+      ? people
+          .filter((m) => starts(m.name))
+          .slice(0, 8)
+          .map((m) => ({
+            key: `${m.kind}-${m.id}`,
+            label: `@${m.name}${m.of ? ` · ${m.of}` : ""}`,
+            insert: m.name,
+          }))
+      : typed?.[1] === "#"
+        ? stops
+            .filter((st) => starts(st.name))
+            .slice(0, 8)
+            .map((st, i) => ({ key: `stop-${i}-${st.name}`, label: `#${st.name}`, insert: st.name }))
+        : [];
   return (
     <form
       className="mt-1 flex flex-col gap-1"
@@ -436,19 +550,18 @@ function Composer({
           className="m-0 flex list-none flex-wrap gap-1 p-0"
         >
           {suggestions.map((m) => (
-            <li key={`${m.kind}-${m.id}`}>
+            <li key={m.key}>
               <button
                 type="button"
                 role="option"
                 aria-selected={false}
                 className="rounded bg-slate-100 px-2 py-0.5 text-xs hover:bg-amber-100"
                 onClick={() => {
-                  setText((v) => `${v.slice(0, v.length - (typing?.length ?? 0))}${m.name} `);
+                  setText((v) => `${v.slice(0, v.length - (typing?.length ?? 0))}${m.insert} `);
                   box.current?.focus();
                 }}
               >
-                @{m.name}
-                {m.of ? ` · ${m.of}` : ""}
+                {m.label}
               </button>
             </li>
           ))}
