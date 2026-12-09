@@ -1421,7 +1421,7 @@
      "sources": [
       "tcqsm3"
      ],
-     "rationale": "Where two lines cross, riders change between them at their nearest stops. Transit capacity guidance treats walks of a few hundred metres between platforms or stops as a burden that loses riders; stops of both lines close to the crossing, ideally at one stop or station, keep the change short. The demand model still lets riders walk up to demand.transit.transfer_max_m."
+     "rationale": "Where two lines cross, riders change at their nearest stops, and a walk of more than a few hundred metres loses riders. Stops of both lines close to the crossing keep the change short."
     }
    ],
    "modes": {
@@ -15026,7 +15026,7 @@
       "gdci-gsdg",
       "tcqsm3"
      ],
-     "rationale": "A bus standing at a stop just before a junction blocks the junction or the lanes turning into it, and hides people crossing in front of it. International street design guidance places near-side stops back from the stop line by at least a bus length or more; far-side stops, past the junction, avoid it. 0 turns the check off."
+     "rationale": "A bus standing at a stop just before a junction blocks it or the lanes turning into it. Street design guidance places near-side stops at least a bus length back from the stop line, or past the junction. 0 turns the check off."
     }
    ],
    "modes": {

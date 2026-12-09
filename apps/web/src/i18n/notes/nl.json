@@ -355,7 +355,8 @@
     "08129c5c": "systeemtest: straatlijnen die elkaar treffen bij gedeelde haltes",
     "04549c99": "beoordeling: betrouwbaarheidsniveaus",
     "d70e623e": "beoordeling: baat van minder drukte",
-    "8947db2d": "beoordeling: baat van betrouwbaarheid"
+    "8947db2d": "beoordeling: baat van betrouwbaarheid",
+    "1a185e53": "controle van de overstaploopafstand"
   },
   "rationale": {
     "009596c6": "Referentiebelastingen volgens EN 15663 voor stads- en voorstadsdienst; 6/m² als maximale bezetting (crush).",
@@ -1302,6 +1303,8 @@
     "e48520c1": "Een groene golf wordt iets onder de maximumsnelheid gepland, zodat auto’s die hem volgen groen krijgen: ongeveer 45 km/h op een straat van 50 km/h. Een corridor kan een eigen snelheid instellen.",
     "298bcb1f": "Zonekoppelingen staan voor de straten waar de verplaatsingen van een zone beginnen en eindigen. Ongeveer 300 m dekt enkele blokken rond het midden van een stedelijke zone; ligt er geen straat met auto’s zo dichtbij, dan worden de drie dichtstbijzijnde genomen. Neem meer voor grote landelijke zones.",
     "3cb72455": "Het rerouting-apparaat van SUMO laat elke auto zijn route opnieuw kiezen op basis van de reistijden die hij zag, zodat auto’s een straat mijden waar een rijstrook naar de bussen ging. Elke 60 s is gangbaar voor stadsstraten; 0 zet omrijden onderweg uit.",
-    "7c8bf643": "TAG M3.1 vraagt dat meer dan 85% van de getelde stromen een GEH onder 5 heeft om een basisjaarmodel te aanvaarden. GEH vergelijkt getelde en gesimuleerde auto’s per uur zodat kleine en grote stromen gelijk worden beoordeeld."
+    "7c8bf643": "TAG M3.1 vraagt dat meer dan 85% van de getelde stromen een GEH onder 5 heeft om een basisjaarmodel te aanvaarden. GEH vergelijkt getelde en gesimuleerde auto’s per uur zodat kleine en grote stromen gelijk worden beoordeeld.",
+    "09c0284d": "Een bus die vlak voor een kruispunt aan een halte staat, blokkeert het kruispunt of de afslagstroken. Richtlijnen voor straatontwerp leggen haltes vóór het kruispunt minstens een buslengte achter de stopstreep, of voorbij het kruispunt. 0 zet de controle uit.",
+    "f22a31ac": "Waar twee lijnen kruisen, stappen reizigers over bij hun dichtstbijzijnde haltes, en een looproute van meer dan een paar honderd meter kost reizigers. Haltes van beide lijnen dicht bij de kruising houden de overstap kort."
   }
 }
