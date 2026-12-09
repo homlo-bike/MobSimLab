@@ -151,7 +151,14 @@ import { accessByScenario, spendingFrom } from "../features/benefits/run";
 import { loadWasmReach } from "../features/journey-planner/engine";
 import { withDemandRidership } from "../features/demand/ridership";
 import { tNow } from "../i18n/i18n";
-import { type RailEditAsk, type RailEditDone, railwayChange, railwayCheck } from "./railEdit";
+import {
+  type RailEditAsk,
+  type RailEditDone,
+  type RailPublishDone,
+  railwayChange,
+  railwayCheck,
+  railwayPublishing,
+} from "./railEdit";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
 import { chosenCurrency, convertTo, type ProjectCurrency, RATE_PREF } from "../features/costs/currency";
@@ -2202,7 +2209,27 @@ export async function railwayChecks(
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
-      railwayCheck((docs.railway ?? null) as Network | null, (points) => api.heights(points)),
+      railwayCheck((docs.railway ?? null) as Network | null, prefs, (points) => api.heights(points)),
+    ),
+  );
+}
+
+/**
+ * Purpose: publish the railway's timetable as the railway tool's Publish does, for an agent (`railEdit.ts`), with
+ * the project's rail rules, calendar, vehicles and plugins in force. Output: the timetable to save as
+ * `rail-timetable` (null when publishing failed, with why), the line reports and the network check's findings.
+ * Throws when the rail engine was not loaded, or with a message for the agent.
+ */
+export async function railwayPublish(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  api: Pick<CostApi, "heights">,
+): Promise<RailPublishDone> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      railwayPublishing((docs.railway ?? null) as Network | null, prefs, (points) => api.heights(points)),
     ),
   );
 }

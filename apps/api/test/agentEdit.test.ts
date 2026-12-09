@@ -113,6 +113,21 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         findings: [],
         line_problems: [],
         terrain: "Terrain heights are unavailable",
+        catalogue: { turnouts: [{ mode: "tram", id: "tram-r50" }], switches: [] },
+      };
+    }),
+    railwayPublish: vi.fn(async (_a: unknown, id: string, base: number | null) => {
+      known(id);
+      if (base !== 5)
+        throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+      return {
+        version: 2,
+        updatedAt: "2026-12-09T09:00:00.000Z",
+        trips: 174,
+        error: null,
+        days: ["weekday"],
+        lines: [{ line: "T1", trips: 130 }],
+        checks: [],
       };
     }),
     streetLineChange: vi.fn(
@@ -423,6 +438,17 @@ describe("railway tools", () => {
         "add_rail_service_line",
         "change_rail_service_line",
         "remove_rail_service_line",
+        "add_rail_switch",
+        "change_rail_switch",
+        "add_rail_signal",
+        "change_rail_signal",
+        "reset_rail_signals",
+        "set_rail_yard",
+        "remove_rail_yard",
+        "set_rail_slip",
+        "accept_rail_finding",
+        "withdraw_rail_finding",
+        "publish_rail_timetable",
       ]),
     );
   });
@@ -498,6 +524,86 @@ describe("railway tools", () => {
     expect(checks.json).toMatchObject({
       railway: { stations: 3 },
       terrain: expect.stringContaining("without ground heights"),
+      catalogue: { turnouts: [{ id: "tram-r50" }] },
     });
+  });
+
+  it("pass switches, signals, yards, slips, findings and track ends at a switch to the railway tool", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const base = { project_id: PROJECT, base_version: 5 };
+    const accept = { kind: "curve", track: 19, x: -361.8, y: 145.2 };
+    const asks: [string, Record<string, unknown>, Record<string, unknown>][] = [
+      [
+        "add_rail_switch",
+        { kind: "crossover", near: [36.3, 33.48], element: "tram-r50" },
+        { action: "add_switch", kind: "crossover", near: [36.3, 33.48], element: "tram-r50" },
+      ],
+      ["change_rail_switch", { switch: 7, flip: true }, { action: "change_switch", switch: 7, flip: true }],
+      [
+        "add_rail_signal",
+        { near: [36.3, 33.48], facing: -1 },
+        { action: "add_signal", near: [36.3, 33.48], facing: -1 },
+      ],
+      [
+        "change_rail_signal",
+        { signal: 9, kind: "block" },
+        { action: "change_signal", signal: 9, kind: "block" },
+      ],
+      ["reset_rail_signals", {}, { action: "reset_signals" }],
+      ["set_rail_yard", { tracks: [3], charging: true }, { action: "set_yard", tracks: [3], charging: true }],
+      ["remove_rail_yard", { yard: 8 }, { action: "remove_yard", yard: 8 }],
+      [
+        "set_rail_slip",
+        { crossing: "x1-2-0", element: null },
+        { action: "set_slip", crossing: "x1-2-0", element: null },
+      ],
+      [
+        "accept_rail_finding",
+        { finding: accept, reason: "existing street" },
+        { action: "accept_finding", finding: accept, reason: "existing street" },
+      ],
+      ["withdraw_rail_finding", { finding: accept }, { action: "withdraw_finding", finding: accept }],
+      [
+        "add_rail_track",
+        { from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
+        { action: "add_track", from: { switch: 7, leg: 1 }, to: { lonlat: [36.3, 33.47] } },
+      ],
+      [
+        "change_rail_track",
+        { track: 3, corners: [{ lonlat: [36.3, 33.48], radius_m: 200 }], directions: ["forward", "back"] },
+        {
+          action: "change_track",
+          track: 3,
+          corners: [{ lonlat: [36.3, 33.48], radius_m: 200 }],
+          directions: ["forward", "back"],
+        },
+      ],
+    ];
+    for (const [tool, args, ask] of asks) {
+      const r = await call(tool, { ...base, ...args });
+      expect(r.isError, tool).toBe(false);
+      const last = projectRuns.railwayEdit.mock.calls.at(-1)!;
+      expect(last[0], tool).toMatchObject({ agent: { tool } });
+      expect(last[2], tool).toEqual(ask);
+    }
+    const bad = await call("accept_rail_finding", {
+      ...base,
+      finding: { kind: "noise", track: 1, x: 0, y: 0 },
+      reason: "x",
+    });
+    expect(bad.isError).toBe(true);
+  });
+
+  it("publish the timetable from the railway version the agent read", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const r = await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5 });
+    expect(r.json).toMatchObject({ published: true, kind: "rail-timetable", version: 2, trips: 174 });
+    expect(projectRuns.railwayPublish.mock.calls[0]![0]).toMatchObject({
+      agent: { tool: "publish_rail_timetable" },
+    });
+    const stale = await call("publish_rail_timetable", { project_id: PROJECT, base_version: 4 });
+    expect(stale.text).toContain("nothing was published");
+    const read = await connect(["project:read"], { listing: true });
+    expect((await read.client.listTools()).tools.map((t) => t.name)).not.toContain("publish_rail_timetable");
   });
 });

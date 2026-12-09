@@ -881,6 +881,114 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
     expect(gone.doc.lines!.some((x) => x.id === added.made)).toBe(false);
   });
 
+  it("adds a crossover that the new terminus needs, and branches a track from a switch", async () => {
+    const docs = exampleDocs();
+    const st = await edit(docs, { action: "add_station", lonlat: [36.3006, 33.4788], rotation_deg: 90 });
+    const tr = await edit(
+      { ...docs, railway: st.doc },
+      { action: "add_track", from: { station: 1 }, to: { station: st.made } },
+    );
+    expect(tr.summary.errors).toBeGreaterThan(0);
+    const sw = await edit(
+      { ...docs, railway: tr.doc },
+      { action: "add_switch", kind: "crossover", near: [36.3006, 33.4805] },
+    );
+    const made = (sw.doc as Rail & { switches: { id: number; kind: string; track: number }[] }).switches.find(
+      (w) => w.id === sw.made,
+    )!;
+    expect(made).toMatchObject({ kind: "crossover", track: tr.made });
+    expect(sw.summary.errors).toBe(0);
+    await expect(
+      edit({ ...docs, railway: tr.doc }, { action: "add_switch", kind: "turnout", near: [36.4, 33.4] }),
+    ).rejects.toThrow("no track within 30 m");
+    const t = await edit(
+      { ...docs, railway: tr.doc },
+      { action: "add_switch", kind: "turnout", near: [36.3006, 33.4805], side: 1 },
+    );
+    const branch = await edit(
+      { ...docs, railway: t.doc },
+      { action: "add_track", from: { switch: t.made }, to: { lonlat: [36.296, 33.4795] }, tracks: 1 },
+    );
+    const b = branch.doc.tracks.find((x) => x.id === branch.made)!;
+    expect(b.start).toMatchObject({ type: "switch" });
+  });
+
+  it("places, changes and resets signals, accepts a finding and sets a yard", async () => {
+    const docs = exampleDocs();
+    const sig = await edit(docs, {
+      action: "add_signal",
+      near: [36.3006, 33.4842],
+      kind: "block",
+      name: "B1",
+    });
+    const placed = (sig.doc as Rail & { signals: { id: number; kind: string; name: string }[] }).signals;
+    expect(placed.find((x) => x.id === sig.made)).toMatchObject({ kind: "block", name: "B1" });
+    const moved = await edit(
+      { ...docs, railway: sig.doc },
+      { action: "change_signal", signal: sig.made, kind: "main" },
+    );
+    expect(
+      (moved.doc as Rail & { signals: { id: number; kind: string }[] }).signals.find(
+        (x) => x.id === sig.made,
+      )!.kind,
+    ).toBe("main");
+    const reset = await edit({ ...docs, railway: moved.doc }, { action: "reset_signals" });
+    expect((reset.doc as Rail & { signals?: unknown[] }).signals ?? []).toEqual([]);
+
+    const curve = (await edit(docs, { action: "reset_signals" })).findings.find((f) => "accept" in f) as
+      { accept: Record<string, unknown>; at: unknown } | undefined;
+    expect(curve).toBeDefined();
+    const ok = await edit(docs, {
+      action: "accept_finding",
+      finding: curve!.accept,
+      reason: "existing street",
+    });
+    expect(
+      ok.findings.some((f) => (f as { at?: unknown }).at && JSON.stringify(f) === JSON.stringify(curve)),
+    ).toBe(false);
+    await expect(
+      edit(docs, { action: "accept_finding", finding: curve!.accept, reason: " " }),
+    ).rejects.toThrow("say why");
+    const back = await edit(
+      { ...docs, railway: ok.doc },
+      { action: "withdraw_finding", finding: curve!.accept },
+    );
+    expect(back.findings).toContainEqual(curve);
+
+    const running = (docs.railway as Rail).tracks[0]!.id;
+    await expect(edit(docs, { action: "set_yard", tracks: [running] })).rejects.toThrow("running track");
+  });
+
+  it("gives the tool's catalogue with the checks, and publishes the timetable as Publish does", async () => {
+    const docs = exampleDocs();
+    const c = await buildInThread<{
+      catalogue: {
+        turnouts: { id: string }[];
+        trains: { id: string }[];
+        switches: unknown[];
+        diamonds: unknown[];
+      };
+    }>("railwayChecks", [docs, []], data);
+    expect(c.catalogue.turnouts.map((t) => t.id)).toContain("tram-r50");
+    expect(c.catalogue.trains.length).toBeGreaterThan(0);
+    expect(c.catalogue.switches.length).toBeGreaterThan(0);
+    expect(c.catalogue.diamonds.length).toBeGreaterThan(0);
+    const p = await buildInThread<{
+      timetable: { trips: unknown[]; line_paths?: unknown } | null;
+      error: string | null;
+      lines: { line: string; trips: number }[];
+      days: string[];
+    }>("railwayPublish", [docs, []], data);
+    expect(p.error).toBeNull();
+    expect(p.days).toContain("weekday");
+    expect(p.timetable!.trips.length).toBeGreaterThan(0);
+    expect(p.timetable!.line_paths).toBeDefined();
+    expect(p.lines[0]!.trips).toBeGreaterThan(0);
+    await expect(buildInThread("railwayPublish", [{ ...docs, railway: null }, []], data)).rejects.toThrow(
+      "no tracks or no service lines",
+    );
+  }, 180_000);
+
   it("removes a station as the tool's Delete does, and starts a railway on an empty project", async () => {
     const docs = exampleDocs();
     const n = (docs.railway as Rail).tracks.length;
