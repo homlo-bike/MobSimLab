@@ -631,7 +631,8 @@ export function withCountryDrivingSide(
 /**
  * Purpose: the street rules of the project (Project preferences) for the street line tool: driving side
  * (`street.driving_side`), station grouping (`analysis.station_grouping_m`) and the detour warning
- * (`street.detour_warn_m`) and the directness check (`street.directness_warn_ratio`, `street.directness_min_m`).
+ * (`street.detour_warn_m`), the directness check (`street.directness_warn_ratio`, `street.directness_min_m`) and
+ * the stop near a junction check (`street.stop_junction_clearance_m`).
  * Values the project leaves alone are the library's.
  */
 export function streetRulesFrom(doc: PreferencesDoc | null | undefined): {
@@ -640,6 +641,7 @@ export function streetRulesFrom(doc: PreferencesDoc | null | undefined): {
   detour_warn_m: number;
   directness_warn_ratio: number;
   directness_min_m: number;
+  stop_junction_clearance_m: number;
 } {
   const side = choiceValue(doc, "street.driving_side");
   const p = LIBRARY_PARAMS.find((x) => x.id === "street.driving_side");
@@ -650,6 +652,7 @@ export function streetRulesFrom(doc: PreferencesDoc | null | undefined): {
     detour_warn_m: paramNumber("street.detour_warn_m", doc?.values),
     directness_warn_ratio: paramNumber("street.directness_warn_ratio", doc?.values),
     directness_min_m: paramNumber("street.directness_min_m", doc?.values),
+    stop_junction_clearance_m: paramNumber("street.stop_junction_clearance_m", doc?.values),
   };
 }
 

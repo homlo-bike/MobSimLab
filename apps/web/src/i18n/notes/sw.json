@@ -355,7 +355,8 @@
     "08129c5c": "jaribio la mfumo: njia za barabarani hukutana kwenye vituo vya pamoja",
     "04549c99": "tathmini: viwango vya uhakika",
     "d70e623e": "tathmini: faida ya msongamano mdogo",
-    "8947db2d": "tathmini: faida ya kutegemewa"
+    "8947db2d": "tathmini: faida ya kutegemewa",
+    "1a185e53": "ukaguzi wa kutembea kubadilisha usafiri"
   },
   "rationale": {
     "009596c6": "Mizigo ya marejeo ya EN 15663 kwa huduma ya mjini/vitongojini; 6/m² kama msongamano wa juu kabisa (crush).",
@@ -1302,6 +1303,8 @@
     "e48520c1": "Wimbi la kijani huwekwa chini kidogo ya kikomo cha kasi ili magari yanayolifuata yakute kijani: takriban km/h 45 kwenye barabara ya km/h 50. Korido inaweza kuweka kasi yake.",
     "298bcb1f": "Viunganishi vya eneo vinawakilisha mitaa ambapo safari za eneo huanza na kuisha. Takriban m 300 hufunika mitaa michache kuzunguka katikati ya eneo la mjini; kama hakuna mtaa wa magari karibu hivyo, mitatu iliyo karibu zaidi huchukuliwa. Tumia zaidi kwa maeneo makubwa ya vijijini.",
     "3cb72455": "Kifaa cha kubadili njia cha SUMO huruhusu kila gari kuchagua njia upya kwa nyakati za safari lilizoona, hivyo magari huhama mtaa ambao njia moja imepewa mabasi. Kila sekunde 60 ni kawaida kwa mitaa ya mjini; 0 huzima kubadili njia ukiendesha.",
-    "7c8bf643": "TAG M3.1 inataka zaidi ya 85% ya mitiririko iliyohesabiwa iwe na GEH chini ya 5 ili modeli ya mwaka wa msingi ikubaliwe. GEH hulinganisha magari yaliyohesabiwa na yaliyoigwa kwa saa ili mitiririko midogo na mikubwa ipimwe sawa."
+    "7c8bf643": "TAG M3.1 inataka zaidi ya 85% ya mitiririko iliyohesabiwa iwe na GEH chini ya 5 ili modeli ya mwaka wa msingi ikubaliwe. GEH hulinganisha magari yaliyohesabiwa na yaliyoigwa kwa saa ili mitiririko midogo na mikubwa ipimwe sawa.",
+    "09c0284d": "Basi linalosimama kituoni kabla tu ya makutano huyaziba au huziba njia za kugeuka. Miongozo ya usanifu wa barabara huweka vituo vya kabla ya makutano angalau urefu wa basi nyuma ya mstari wa kusimama, au baada ya makutano. 0 huzima ukaguzi.",
+    "f22a31ac": "Njia mbili zinapokatiza, abiria hubadilisha kwenye vituo vilivyo karibu zaidi, na kutembea zaidi ya mita mia kadhaa hupoteza abiria. Vituo vya njia zote mbili karibu na makutano huweka ubadilishaji mfupi."
   }
 }

@@ -7,7 +7,7 @@
 use crate::crossings::{passes, CrossingWait, LevelCrossing};
 use crate::geo::{dist, SegmentProjection};
 use crate::graph::RoadGraph;
-use crate::junctions::{path_waits, JunctionWaitView, JunctionWaits};
+use crate::junctions::{is_junction, path_waits, JunctionWaitView, JunctionWaits};
 use crate::profile::{RoutingRules, TrafficSide, VehicleProfile};
 use crate::router::{route, Anchor, Path, SearchOptions};
 use engine_msg::{msg, Msg};
@@ -1392,6 +1392,28 @@ impl StreetLine {
                 }
             })
             .collect();
+        // A stop that stands just before a junction blocks it, or the turn lanes leading to it.
+        let mut points = points;
+        let clearance = self.rules.stop_junction_clearance_m;
+        if clearance > 0.0 {
+            for (pv, p) in points.iter_mut().zip(&self.points) {
+                if pv.status != Status::Ok || !p.kind.is_stop() {
+                    continue;
+                }
+                let Some(a) = p.anchor else { continue };
+                let Some(d) = junction_ahead_m(g, a.arc, a.t, clearance) else {
+                    continue;
+                };
+                let m = msg!(
+                    "street.line.stop_near_junction",
+                    distance = format!("{d:.0} m"),
+                    limit = format!("{clearance:.0} m")
+                );
+                pv.status = Status::Warning;
+                pv.message = Some(m.english());
+                pv.message_msg = Some(m);
+            }
+        }
         let legs: Vec<LegView> = if n < 2 {
             Vec::new()
         } else {
@@ -1953,4 +1975,30 @@ fn join_names(names: &[String]) -> String {
     } else {
         seen.join(", ")
     }
+}
+
+/// Purpose: how far ahead of a point on `arc` (at `t`, 0 to 1) the next junction is, along the street in the
+/// direction driven, following the street through nodes that are not junctions.
+/// Output: the distance in metres when a junction is closer than `within`, else None (also on a dead end).
+fn junction_ahead_m(g: &RoadGraph, arc: u32, t: f64, within: f64) -> Option<f64> {
+    let first = &g.arcs[arc as usize];
+    let mut d = (1.0 - t.clamp(0.0, 1.0)) * first.length_m;
+    let (mut from, mut node) = (first.from, first.to);
+    for _ in 0..64 {
+        if d >= within {
+            return None;
+        }
+        if is_junction(g, node) {
+            return Some(d);
+        }
+        // The street goes on through a node with one other neighbour: follow it.
+        let next = g.out[node as usize]
+            .iter()
+            .map(|&k| &g.arcs[k as usize])
+            .find(|n| n.to != from)?;
+        d += next.length_m;
+        from = node;
+        node = next.to;
+    }
+    None
 }

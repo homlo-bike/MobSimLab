@@ -10,6 +10,10 @@ export const workspaceUiId = {
   "checks.lastOpened": "seperti saat terakhir dibuka",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
+  "checkRule.stop_near_junction": "Halte tepat sebelum persimpangan",
+  "checkRule.transfer_walk": "Jalan kaki transfer",
+  "checks.transferWalk":
+    "{a} dan {b} bersilangan, tetapi halte terdekat mereka, {from} dan {to}, berjarak {distance}, lebih dari {limit}: penumpang yang berganti jalur berjalan jauh. Tempatkan halte setiap jalur di dekat persilangan.",
   "checks.spacingShort":
     "{line}: halte {from} dan {to} berjarak {distance}, lebih dekat dari jarak terpendek {limit}.",
   "checks.spacingLong":

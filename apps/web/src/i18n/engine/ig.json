@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Naanị ebe nkwụsị nwere akụkụ.",
   "street.line.stop_closed": "Nhazi okporo ụzọ na taabụ GIS mechiri {street} maka buses, ọ dịghịkwa okporo ụzọ ọzọ dị nso. Bugharịa ebe nkwụsị ma ọ bụ nye buses okporo na {street}.",
   "street.line.stop_moved": "Nhazi okporo ụzọ na taabụ GIS mechiri {from} maka buses, ya mere a na-eje ozi ebe nkwụsị a site na {to}, {distance} anya. Bugharịa ebe nkwụsị ma ọ bụ nye buses okporo na {from}.",
+  "street.line.stop_near_junction": "Ebe nkwụsị a dị naanị {distance} tupu nkwụkọ ụzọ dị n'ihu, ọ dị nso karịa {limit}: ụgbọ kwụsịrị ebe a na-egbochi nkwụkọ ahụ ma ọ bụ ụzọ ntụgharị. Bugharịa ebe nkwụsị azụ, ma ọ bụ gafee nkwụkọ ahụ.",
   "street.line.stop_not_by_road": "Ebe nkwụsị a anọghị n'akụkụ okporo ụzọ a pụrụ iji.",
   "street.line.turning_detour": "Ntụgharị na-agbakwunye {extra} ({length} kama {direct}). Tụlee itinye ebe nkwụsị ikpeazụ ebe ụgbọ ahụ nwere ike ịtụgharị: ọdụ bọs, gburugburu ntụgharị, roundabout ma ọ bụ blọk ọ nwere ike ịnya gburugburu.",
   "street.line.two_stops": "Ahịrị chọrọ ọ dịkarịa ala ebe nkwụsị abụọ. Mee ka ntụpọ ghọọ ebe nkwụsị.",

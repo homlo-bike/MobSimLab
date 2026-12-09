@@ -612,6 +612,7 @@
   "street.line.side_stops_only": "Stronę mają tylko przystanki.",
   "street.line.stop_closed": "Układ ulicy w zakładce GIS zamyka {street} dla autobusów i w pobliżu nie ma innej ulicy. Przesuń przystanek lub daj autobusom pas na {street}.",
   "street.line.stop_moved": "Układ ulicy w zakładce GIS zamyka {from} dla autobusów, więc ten przystanek jest obsługiwany z {to}, w odległości {distance}. Przesuń przystanek lub daj autobusom pas na {from}.",
+  "street.line.stop_near_junction": "Ten przystanek jest tylko {distance} przed następnym skrzyżowaniem, bliżej niż {limit}: stojący tu pojazd blokuje skrzyżowanie lub pasy do skrętu. Przesuń przystanek do tyłu albo za skrzyżowanie.",
   "street.line.stop_not_by_road": "Ten przystanek nie leży przy drodze, z której można korzystać.",
   "street.line.turning_detour": "Zawracanie dodaje {extra} ({length} zamiast {direct}). Rozważ umieszczenie pętli tam, gdzie pojazd może zawrócić: na dworcu autobusowym, pętli do zawracania, rondzie lub przy kwartale, który może objechać.",
   "street.line.two_stops": "Linia potrzebuje co najmniej dwóch przystanków. Zmień punkty na przystanki.",

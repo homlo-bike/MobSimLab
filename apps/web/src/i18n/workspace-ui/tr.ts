@@ -10,6 +10,10 @@ export const workspaceUiTr = {
   "checks.lastOpened": "son açıldığındaki haliyle",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
+  "checkRule.stop_near_junction": "Kavşaktan hemen önce durak",
+  "checkRule.transfer_walk": "Aktarma yürüyüşü",
+  "checks.transferWalk":
+    "{a} ile {b} kesişiyor, ancak en yakın durakları {from} ile {to} arasında {distance} var, {limit} değerinden fazla: hat değiştirenler uzun yürür. Kesişmenin yakınına her hattın bir durağını koyun.",
   "checks.spacingShort":
     "{line}: {from} ve {to} durakları arasında {distance} var; bu, en kısa aralık olan {limit} değerinden daha yakın.",
   "checks.spacingLong":

@@ -746,7 +746,9 @@
     "road.green_wave_speed_kmh": "Plan sygnalizacji korytarza: prędkość zielonej fali dla aut",
     "road.matrix_connector_m": "Symulacja drogowa, ruch tła z macierzy: auta strefy ruszają i kończą na ulicach w tej odległości od środka strefy",
     "road.reroute_period_s": "Symulacja drogowa, ruch tła z macierzy: jak często każde auto szuka w czasie jazdy szybszej trasy",
-    "road.count_geh_ok": "Symulacja drogowa, pomiary ruchu: pomiar jest spełniony, gdy GEH między policzonymi a symulowanymi autami na godzinę jest poniżej tej wartości"
+    "road.count_geh_ok": "Symulacja drogowa, pomiary ruchu: pomiar jest spełniony, gdy GEH między policzonymi a symulowanymi autami na godzinę jest poniżej tej wartości",
+    "street.stop_junction_clearance_m": "Linie uliczne: ostrzegaj, gdy przystanek jest bliżej niż to od skrzyżowania przed nim",
+    "analysis.transfer_walk_max_m": "Kontrole: najdłuższe dojście między najbliższymi przystankami dwóch krzyżujących się linii przy przesiadce"
   },
   "units": {
     "US$ million each (2023, PPP)": "mln US$ za sztukę (2023, PPP)",
