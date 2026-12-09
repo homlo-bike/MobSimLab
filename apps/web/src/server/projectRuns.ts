@@ -17,6 +17,8 @@ import {
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
 import { designChecks as checkDesign, type DesignChecksAsk, type DesignChecksDone } from "./designChecks";
+import { countsOf, takeSnapshot, type Snapshot } from "../features/other-projects/snapshot";
+import type { Drawing, DrawingKind } from "../projects/drawings";
 import { tableChange, type TableAsk, type TableDocs } from "./tableSettings";
 import { schematicChange, type SchematicAsk, type SchematicDone } from "./schematicEdit";
 import { fleetChange, type FleetAsk, type FleetDone } from "./fleetEdit";
@@ -2446,6 +2448,19 @@ export async function designChecks(
       }),
     ),
   );
+}
+
+/**
+ * Purpose: a snapshot of another project for the GIS tab's other projects layers, as the tab takes it
+ * (`takeSnapshot`: its railway built with the railway engine, its lines, stops and depots). Inputs: the other
+ * project's drawings as the API returns them. Output: the snapshot and what it holds.
+ */
+export async function otherProjectSnapshot(
+  drawings: Partial<Record<DrawingKind, Drawing>>,
+): Promise<{ snapshot: Snapshot; counts: ReturnType<typeof countsOf> }> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const snapshot = await takeSnapshot(drawings);
+  return { snapshot, counts: countsOf(snapshot) };
 }
 
 /**

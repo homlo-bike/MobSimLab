@@ -34,7 +34,7 @@ import { HttpException } from "@nestjs/common";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.36.0";
+export const TOOLS_VERSION = "0.37.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -161,6 +161,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "the Schematic tab's diagram with read_schematic and change_schematic; " +
         "change the Tables tab's own settings (cost country, fares, benefit formulas and boardings, own " +
         "appraisal criteria) with read_table_settings and set_table_settings; " +
+        "show other projects read-only on the map with read_other_project_layers, add_other_project_layer, " +
+        "change_other_project_layer and remove_other_project_layer; " +
         "files come in the call (text or base64, up to 20 MB) or as a public https link the server downloads. Every " +
         "number states its rule and the assumption-library keys behind it; quote them. You cannot change " +
         "sharing, members or users, or delete a project; a person reviews scenarios in MobSimLab. " +

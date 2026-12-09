@@ -438,6 +438,8 @@ const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "prefe
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
 
+/** What a snapshot of another project is taken from (features/other-projects/snapshot.ts sourceOf). */
+const SNAPSHOT_DOCS = ["railway", "rail-timetable", "street-lines", "plugin-lines", "depots"] as const;
 /** The Tables tab's settings an agent reads and changes. */
 const TABLE_DOCS = ["costs", "fares", "benefits", "appraisal"] as const;
 /** What the schematic tools read. */
@@ -1105,6 +1107,36 @@ export class ProjectRunsService {
     const saved = await this.projects.saveDrawing(actor, projectId, "fleet", doc, baseVersion);
     return { version: saved.version, updatedAt: saved.updatedAt, ...rest };
   }
+  /**
+   * Purpose: a snapshot of another project for the GIS tab's other projects layers (the bundle's
+   * `otherProjectSnapshot`). Inputs: the caller, who must be able to read the other project, and its id.
+   * Output: the snapshot, what it holds, and the project's name now. Throws: the projects service's refusal (404,
+   * 403); 400 when the snapshot fails; 503 when the bundle is missing.
+   */
+  async otherProjectSnapshot(
+    actor: ProjectActor,
+    otherId: string,
+  ): Promise<{ name: string; snapshot: unknown; counts: Record<string, number> }> {
+    const project = await this.projects.get(actor, otherId);
+    const all = await this.projects.drawings(actor, otherId);
+    const drawings = Object.fromEntries(
+      SNAPSHOT_DOCS.flatMap((k) => (all[k] ? [[k, { doc: all[k].doc }]] : [])),
+    );
+    try {
+      const r = await buildInThread<{ snapshot: unknown; counts: Record<string, number> }>(
+        "otherProjectSnapshot",
+        [drawings],
+        this.data(otherId),
+      );
+      return { name: project.name, ...r };
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the other project could not be read: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+  }
+
   /**
    * Purpose: the Tables tab's own settings for an agent (the bundle's `tableSettings`): read the cost tables'
    * country, the fares, the benefit formulas and boardings and the appraisal's own criteria with each one's
