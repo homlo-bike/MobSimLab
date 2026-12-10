@@ -771,6 +771,9 @@ describe("schematic details", () => {
     const m1 = out.lines.find((l) => l.id === "rail:M1")!;
     expect(m1.service.vehicles).toBe(7);
     expect(m1.service.roundTripMin).toBe(31);
+    // One way with stops, as Tables' Service and fleet has it: the strip map's average speed comes from it (R1 on
+    // Syria N1: 88 km/h without its stops, 82.1 km/h in Tables).
+    expect(m1.service.tripMin).toBe(15.5);
     expect(m1.runS[0]).toBe(90);
     expect(m1.runS[1]).toBeNull();
     // The strip map's average speed takes the distance along the track (Syria IC1b: 72 km/h for 103 km/h).

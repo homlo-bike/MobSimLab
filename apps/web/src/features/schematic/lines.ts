@@ -82,6 +82,8 @@ export interface LineService {
   vehicles: number | null;
   /** Round trip with stops, minutes. */
   roundTripMin: number | null;
+  /** One way with stops, minutes, as Tables' Service and fleet has it (rail lines once planned). */
+  tripMin?: number | null;
   /** Length one way, km. */
   lengthKm: number;
 }
