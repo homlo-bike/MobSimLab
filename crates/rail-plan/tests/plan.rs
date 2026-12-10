@@ -329,3 +329,32 @@ fn trains_are_put_away_on_sidings_rather_than_in_a_terminal_platform() {
         );
     }
 }
+
+#[test]
+fn a_train_only_serves_lines_that_run_its_kind_of_train() {
+    // Two lines on the same tracks and stabling, with trains of different lengths: a train put
+    // away by one line is not taken out for the other (Syria national: a 71 m unit came back out
+    // as a 179 m intercity train, and the kernel found it standing off the end of its siding).
+    let m = model();
+    let m1 = common::metro_m1();
+    let mut short = common::metro_m1();
+    short.id = "S1".into();
+    short.name = "S1".into();
+    short.train.length_m = 60.0;
+    short.bands.retain(|b| b.headway_s == 300.0);
+    for b in &mut short.bands {
+        b.headway_s = 1200.0;
+        b.from_s += 150.0;
+    }
+    let p = plan(m, &[m1, short], &PlanParams::default()).unwrap();
+    let mut len: BTreeMap<usize, f64> = BTreeMap::new();
+    for r in &p.runs {
+        let was = *len.entry(r.vehicle).or_insert(r.run.train.length_m);
+        assert_eq!(
+            was, r.run.train.length_m,
+            "train {} runs {} with another train's length",
+            r.vehicle, r.name
+        );
+    }
+    assert!(p.runs.iter().any(|r| r.run.train.length_m == 60.0));
+}
