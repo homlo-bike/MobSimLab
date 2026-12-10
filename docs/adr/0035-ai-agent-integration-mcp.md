@@ -292,6 +292,8 @@ Tool set 0.52.0 adds `compute_noise_map` (`noise.tools.ts`): the Noise map panel
 
 Tool set 0.53.0 adds the railway tool's take-over of existing railways (product owner, 2026-12-09: "both, editor and agent tool"): `list_existing_railways` (`project:read`) through the bundle's `railwayExisting`, and `take_over_existing_railways` (`project:write`) as the `take_over` action of `railwayEdit`, both with the panel's status and kind filters and its own `takeOver`. The railways of the project's OpenStreetMap import, its ID and the project area's rings are the `railArea` data call, answered by the street network service and `projectArea`. The list also gives what a refreshed import changed under tracks taken over before (`RailDesigner::takeover_changes`), as the railway panel lists it; nothing is changed.
 
+Tool set 0.54.0 lets `read_project_data` read a long list in pieces (product owner, 2026-12-10, after agents could not read the 2.4 MB street lines of the Damascus example): `from` and `count` (at most 1,000 items) give a piece of the list at `path`, with the list's length and `next_from`. Without them the tool answers as before.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):
