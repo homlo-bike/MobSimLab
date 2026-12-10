@@ -118,9 +118,13 @@ const box = z.tuple([
 const factsFile = z.object({
   entries: z.array(z.object({ key, fetchedAt: isoDate, body: z.string().max(8_388_608) })).max(5000),
 }) satisfies z.ZodType<FetchedFactsFile>;
+/** The most entries a live-fetched file may hold (`fetched/live-*.json`, format 1.6). */
+const LIVE_MAX_ENTRIES = 200_000;
 const liveFile = z.object({
   kind: z.enum(["osm", "height"]),
-  entries: z.array(z.object({ key, dataDate: isoDate, body: z.string().max(67_108_864) })).max(200_000),
+  entries: z
+    .array(z.object({ key, dataDate: isoDate, body: z.string().max(67_108_864) }))
+    .max(LIVE_MAX_ENTRIES),
 }) satisfies z.ZodType<FetchedLiveFile>;
 const elevationFile = z.object({
   imports: z
@@ -446,7 +450,9 @@ export class MslabFetchedService {
       after = rows[rows.length - 1]!.key;
       for (const r of rows) {
         if (r.key.length > 250) continue;
-        if (bytes + r.body.length > FETCHED_CHUNK_BYTES) flush();
+        // At most LIVE_MAX_ENTRIES a file too: a project with many small height answers wrote one file of
+        // more, which its own import then refused (Syria N1 copy 2 export, 2026-12-10).
+        if (bytes + r.body.length > FETCHED_CHUNK_BYTES || entries.length >= LIVE_MAX_ENTRIES) flush();
         entries.push({ key: r.key, dataDate: r.data_date.toISOString(), body: r.body.toString("utf8") });
         bytes += r.body.length + r.key.length + 60;
         count++;

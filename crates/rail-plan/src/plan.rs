@@ -31,6 +31,7 @@
 use engine_msg::{msg, Msg};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BinaryHeap, HashMap, HashSet};
+use std::rc::Rc;
 use std::sync::Arc;
 
 use rail_dynamics::Stop;
@@ -450,11 +451,13 @@ struct Planner<'a> {
     /// Speed profiles already worked out, by [`profile_key`], with the dwells they were worked
     /// out for: the search for a free slot tries a run at many departure times and dwells, and the
     /// speeds do not change with them (a long run's profile takes megabytes, so one is kept per
-    /// path and stops, not per dwell).
-    profiles: RefCell<HashMap<String, KeptProfile>>,
+    /// path and stops, not per dwell). Shared by the copies of a planner that try other orders of
+    /// placing the trips: a profile depends on the run only, and working out the same long pull-outs
+    /// again for each copy took most of a plan's time (Syria national, Webtop retest 2026-12-10).
+    profiles: Rc<RefCell<HashMap<String, KeptProfile>>>,
     /// The last profile of each run shape worked out for other dwells than those in
-    /// [`Planner::profiles`], with those dwells.
-    other_dwells: RefCell<HashMap<String, KeptProfile>>,
+    /// [`Planner::profiles`], with those dwells; shared as that is.
+    other_dwells: Rc<RefCell<HashMap<String, KeptProfile>>>,
     /// Trip paths already found ([`Planner::trip_path`]), by line, direction, origin, departure
     /// direction and banned places.
     paths: RefCell<TripPaths>,
@@ -721,8 +724,8 @@ fn planner<'a>(
         stacks,
         far_ok: true,
         reserved: BTreeMap::new(),
-        profiles: RefCell::new(HashMap::new()),
-        other_dwells: RefCell::new(HashMap::new()),
+        profiles: Rc::new(RefCell::new(HashMap::new())),
+        other_dwells: Rc::new(RefCell::new(HashMap::new())),
         paths: RefCell::new(HashMap::new()),
         depot_paths: RefCell::new(HashMap::new()),
         trip_of_run: HashMap::new(),
