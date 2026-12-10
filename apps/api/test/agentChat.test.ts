@@ -34,15 +34,22 @@ function setup() {
     messages.push(m);
     return m;
   };
+  const visible = (r: ChatReader) =>
+    messages
+      .filter((m) => !m.channel || (m.mine && m.channel === r.agentConnectionId))
+      .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") }));
   const chat = {
-    list: vi.fn(async (_a: unknown, _p: string, after: string | null, r: ChatReader) =>
-      messages
-        .filter(
+    // As the service: oldest first, the first 200 after `after`, else the newest 200 (before `before`).
+    page: vi.fn(
+      async (_a: unknown, _p: string, range: { after?: string; before?: string }, r: ChatReader) => {
+        const all = visible(r).filter(
           (m) =>
-            (!after || Number(m.id) > Number(after)) &&
-            (!m.channel || (m.mine && m.channel === r.agentConnectionId)),
-        )
-        .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") })),
+            (!range.after || Number(m.id) > Number(range.after)) &&
+            (!range.before || Number(m.id) < Number(range.before)),
+        );
+        if (range.after) return { messages: all.slice(0, 200), hasOlder: false, changes: [], now: "" };
+        return { messages: all.slice(-200), hasOlder: all.length > 200, changes: [], now: "" };
+      },
     ),
     edit: vi.fn(async (_a: unknown, _p: string, id: string, body: string) => {
       const m = messages.find((x) => x.id === id)!;
@@ -129,6 +136,31 @@ describe("the agents chat", () => {
     })) as Read;
     expect(after.messages.map((m) => m.from)).toEqual(["Claude"]);
     expect(after.participants).toBeUndefined();
+  });
+
+  it("reads a long chat in pieces", async () => {
+    const { handlers, add } = setup();
+    for (let i = 1; i <= 7; i++) add("agent", `message ${i}`, { agentName: "Bus" });
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<
+        Read & { more_after?: boolean; older_before_id?: string }
+      >;
+    const newest = await read({ count: 3 });
+    expect(newest.messages.map((m) => m.text)).toEqual(["message 5", "message 6", "message 7"]);
+    expect(newest.older_before_id).toBeDefined();
+    const older = await read({ before_id: newest.older_before_id, count: 3 });
+    expect(older.messages.map((m) => m.text)).toEqual(["message 2", "message 3", "message 4"]);
+    expect(older.older_before_id).toBeDefined();
+    const first = await read({ before_id: older.older_before_id, count: 3 });
+    expect(first.messages.map((m) => m.text)).toEqual(["message 1"]);
+    expect(first.older_before_id).toBeUndefined();
+    const on = await read({ after_id: first.last_id, count: 2 });
+    expect(on.messages.map((m) => m.text)).toEqual(["message 2", "message 3"]);
+    expect(on.more_after).toBe(true);
+    const end = await read({ after_id: "6", count: 5 });
+    expect(end.messages.map((m) => m.text)).toEqual(["message 7"]);
+    expect(end.more_after).toBeUndefined();
+    await expect(read({ after_id: "1", before_id: "3" })).rejects.toThrow("not both");
   });
 
   it("marks other members' messages as theirs, not requests, and flags a mention of this session", async () => {
