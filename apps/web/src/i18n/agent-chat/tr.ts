@@ -50,4 +50,8 @@ export const agentChatTr = {
   "agentChat.deleteConfirm": "Bu mesaj silinsin mi? Metni herkes için kaldırılır.",
   "agentChat.delete": "Sil",
   "agentChat.mentionCount": "{count} sizi anıyor",
+  "agentChat.group.all": "herkes",
+  "agentChat.group.users": "tüm kişiler",
+  "agentChat.group.agents": "tüm ajanlar",
+  "agentChat.group.team": "ajan ekibi",
 } satisfies AgentChatMessages;

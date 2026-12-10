@@ -302,4 +302,22 @@ describe("the agents chat", () => {
       handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, message_ids: ["1"], unread: true }),
     ).rejects.toThrow("give it alone");
   });
+
+  it("mentions groups and teams, a bare name as a team", async () => {
+    const { handlers, chat } = setup();
+    await handlers.get("send_chat_message")!({
+      project_id: P,
+      text: "@agents and @tram: stop 4 moved",
+      mention_groups: ["agents", "@tram", "team:bus"],
+    });
+    expect(chat.post).toHaveBeenLastCalledWith(
+      expect.anything(),
+      P,
+      "@agents and @tram: stop 4 moved",
+      expect.anything(),
+      "Claude",
+      null,
+      { people: [], agents: [], groups: ["agents", "team:tram", "team:bus"] },
+    );
+  });
 });

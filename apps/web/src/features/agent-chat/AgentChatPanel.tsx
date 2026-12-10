@@ -1,39 +1,60 @@
 import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
-import type { AgentChat, AgentChatMessage, ChatParticipants } from "./chat";
+import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants } from "./chat";
 
 /** What the filter shows. */
 type Filter = "all" | "people" | "agents" | "toMe" | "mine";
 const FILTERS: Filter[] = ["all", "people", "agents", "toMe", "mine"];
 
-/** One name that can be @-mentioned: a person or an agent session. */
+/** One name that can be @-mentioned: a person, an agent session, or a group or team (id `all`, `team:tram`). */
 interface Mentionable {
-  kind: "person" | "agent";
+  kind: "person" | "agent" | "group";
   id: string;
   name: string;
   /** For an agent: whose it is. */
   of?: string;
 }
 
-/** Purpose: everyone in the shared tab who can be @-mentioned, longest names first (so "@Ann Lee" wins over "@Ann"). */
-export function mentionables(p: ChatParticipants): Mentionable[] {
+/** The groups every shared tab has: everyone, every person, every agent session. */
+const GROUPS = ["all", "users", "agents"] as const;
+
+/**
+ * Purpose: everyone in the shared tab who can be @-mentioned: the people and the agent sessions, and with `groups`
+ * (the agents chat, not comments) also @all, @users, @agents and each team of the sessions (@tram mentions the
+ * sessions with that team).
+ */
+export function mentionables(p: ChatParticipants, groups = false): Mentionable[] {
+  const teams = groups ? [...new Set(p.agents.flatMap((x) => x.teams ?? []))].sort() : [];
   return [
+    ...(groups ? GROUPS.map((g) => ({ kind: "group" as const, id: g, name: g })) : []),
+    ...teams.map((x) => ({ kind: "group" as const, id: `team:${x}`, name: x })),
     ...p.people.filter((x) => x.name).map((x) => ({ kind: "person" as const, id: x.id, name: x.name })),
     ...p.agents.map((x) => ({ kind: "agent" as const, id: x.id, name: x.name, of: x.personName })),
   ];
 }
 
-/** Purpose: who a text @-mentions: each participant whose "@name" it holds. */
-export function mentionsIn(
-  text: string,
-  all: readonly Mentionable[],
-): { people: string[]; agents: string[] } {
+/** Purpose: whether a text holds "@name" as a whole word (so "@all" is not found in "@allison"). */
+function holdsWord(lower: string, name: string): boolean {
+  const at = `@${name}`;
+  for (let i = lower.indexOf(at); i >= 0; i = lower.indexOf(at, i + 1))
+    if (!/[\p{L}\p{N}_-]/u.test(lower.charAt(i + at.length))) return true;
+  return false;
+}
+
+/** Purpose: who a text @-mentions: each participant whose "@name" it holds, and each group or team as a word. */
+export function mentionsIn(text: string, all: readonly Mentionable[]): ChatMentions {
   const lower = text.toLocaleLowerCase();
-  const hit = all.filter((m) => lower.includes(`@${m.name.toLocaleLowerCase()}`));
+  const hit = all.filter((m) =>
+    m.kind === "group"
+      ? holdsWord(lower, m.name.toLocaleLowerCase())
+      : lower.includes(`@${m.name.toLocaleLowerCase()}`),
+  );
+  const groups = [...new Set(hit.filter((m) => m.kind === "group").map((m) => m.id))];
   return {
     people: [...new Set(hit.filter((m) => m.kind === "person").map((m) => m.id))],
     agents: [...new Set(hit.filter((m) => m.kind === "agent").map((m) => m.id))],
+    ...(groups.length ? { groups } : {}),
   };
 }
 
@@ -77,7 +98,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         out.push({ id: m.channel, name: m.agentName ?? t("agentChat.formerAgent") });
     return out;
   }, [chat.agents, chat.messages, t]);
-  const people = useMemo(() => mentionables(chat.participants), [chat.participants]);
+  const people = useMemo(() => mentionables(chat.participants, true), [chat.participants]);
   const inTab = chat.messages.filter((m) => m.channel === channel);
   const shown = inTab.filter((m) => shows(m, filter, query.trim()));
   const newest = shown.at(-1)?.id;
@@ -116,7 +137,9 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       await chat.send(
         body,
         channel,
-        mentions && (mentions.people.length || mentions.agents.length) ? mentions : undefined,
+        mentions && (mentions.people.length || mentions.agents.length || mentions.groups?.length)
+          ? mentions
+          : undefined,
       );
       setText("");
     } catch (x) {
@@ -328,7 +351,11 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 onClick={() => pick(m)}
               >
                 @{m.name}
-                {m.of ? ` · ${m.of}` : ""}
+                {m.kind === "group"
+                  ? ` · ${t(m.id.startsWith("team:") ? "agentChat.group.team" : `agentChat.group.${m.id as (typeof GROUPS)[number]}`)}`
+                  : m.of
+                    ? ` · ${m.of}`
+                    : ""}
               </button>
             </li>
           ))}

@@ -46,4 +46,7 @@ export const agentExtrasTe = {
   "agentx.rejected": "తిరస్కరించబడింది. ఏదీ సేవ్ కాలేదు.",
   "agentx.op.added": "జోడించబడింది",
   "agentx.op.removed": "తీసివేయబడింది",
+  "agentx.teams": "ఏజెంట్ చాట్‌లో బృందాలు",
+  "agentx.teamsHelp":
+    "ఈ ఏజెంట్ బృంద పేర్లు, కామాలతో వేరు చేసి, ఉదా. tram లేదా depots. ఏజెంట్ చాట్‌లో @tram అని రాస్తే ఆ బృందంలోని ప్రతి ఏజెంట్ ప్రస్తావించబడతారు.",
 } satisfies AgentExtrasMessages;

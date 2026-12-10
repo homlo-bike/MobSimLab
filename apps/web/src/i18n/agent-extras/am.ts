@@ -44,4 +44,7 @@ export const agentExtrasAm = {
   "agentx.rejected": "ውድቅ ተደርጓል። ምንም አልተቀመጠም።",
   "agentx.op.added": "ታክሏል",
   "agentx.op.removed": "ተወግዷል",
+  "agentx.teams": "በወኪሎች ውይይት ውስጥ ቡድኖች",
+  "agentx.teamsHelp":
+    "የዚህ ወኪል የቡድን ስሞች፣ በኮማ የተለዩ፣ ለምሳሌ tram ወይም depots። በወኪሎች ውይይት @tram መጻፍ የዚያን ቡድን እያንዳንዱን ወኪል ይጠቅሳል።",
 } satisfies AgentExtrasMessages;

@@ -46,4 +46,7 @@ export const agentExtrasJa = {
   "agentx.rejected": "却下しました。何も保存されていません。",
   "agentx.op.added": "追加",
   "agentx.op.removed": "削除",
+  "agentx.teams": "エージェントチャットのチーム",
+  "agentx.teamsHelp":
+    "このエージェントのチーム名（カンマ区切り、例: tram、depots）。エージェントチャットで @tram と書くと、そのチームのすべてのエージェントにメンションします。",
 } satisfies AgentExtrasMessages;

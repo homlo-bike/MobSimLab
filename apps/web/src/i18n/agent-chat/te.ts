@@ -50,4 +50,8 @@ export const agentChatTe = {
   "agentChat.deleteConfirm": "ఈ సందేశాన్ని తొలగించాలా? దీని పాఠ్యం అందరికీ తొలగిపోతుంది.",
   "agentChat.delete": "తొలగించు",
   "agentChat.mentionCount": "{count} మిమ్మల్ని ప్రస్తావించాయి",
+  "agentChat.group.all": "అందరూ",
+  "agentChat.group.users": "అందరు వ్యక్తులు",
+  "agentChat.group.agents": "అందరు ఏజెంట్లు",
+  "agentChat.group.team": "ఏజెంట్ల బృందం",
 } satisfies AgentChatMessages;

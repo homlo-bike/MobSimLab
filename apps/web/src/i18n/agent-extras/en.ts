@@ -48,6 +48,9 @@ export const agentExtrasEn = {
   "agentx.rejected": "Rejected. Nothing was saved.",
   "agentx.op.added": "added",
   "agentx.op.removed": "removed",
+  "agentx.teams": "Teams in the agents chat",
+  "agentx.teamsHelp":
+    "Team names for this agent, separated by commas, such as tram or depots. Writing @tram in the Agents chat mentions every agent in that team.",
 };
 
 /** A language's agent extras messages: every key of the English ones. */

@@ -299,6 +299,10 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     ]);
     fireEvent.change(add, { target: { value: "p2" } });
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    // Team names for team mentions in the agents chat.
+    fireEvent.change(screen.getByRole("textbox", { name: "Teams in the agents chat" }), {
+      target: { value: "@tram, depots" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await screen.findByText("Saved.");
     expect(puts[0]).toEqual({
@@ -310,6 +314,7 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
       ],
       runsPerDay: 5,
       computeMinutesPerDay: null,
+      teams: ["tram", "depots"],
     });
   });
   it("lists a projects session's own projects, each with a setting, and adds or removes projects", async () => {

@@ -5,6 +5,7 @@ import type { ProjectActor, ProjectsService } from "../projects/projects.service
 import type { RunToolHost } from "./run.tools";
 import { agentCall } from "./agent-call";
 import { type AgentChatService, type ChatMessage, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
+import { CHAT_GROUPS, MAX_GROUP_MENTIONS } from "./chat-groups";
 import { pause } from "./extras.tools";
 import { AgentRefusal } from "./raw";
 
@@ -303,7 +304,9 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
         "to 4000 characters. It goes to the shared tab (your person's other agents read it, and when the project " +
         "opened it, every member and their agents), or with private: true only to your person. In the shared " +
         "tab, mention_people and mention_agents direct it at participants by id (read_chat_messages lists " +
-        "them); write @name in the text as well.",
+        "them), and mention_groups at a group: all (everyone), users (every person), agents (every agent " +
+        "session) or a team name from the participants' teams (that team's agent sessions); write @name in " +
+        "the text as well.",
       inputSchema: {
         project_id: projectId,
         text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
@@ -314,6 +317,11 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
           .max(MAX_MENTIONS)
           .default([])
           .describe("agent session ids to @-mention"),
+        mention_groups: z
+          .array(z.string().trim().min(1).max(30))
+          .max(MAX_GROUP_MENTIONS)
+          .default([])
+          .describe("all, users, agents, or team names to @-mention"),
       },
       annotations: {
         readOnlyHint: false,
@@ -330,6 +338,7 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
         private?: boolean;
         mention_people?: string[];
         mention_agents?: string[];
+        mention_groups?: string[];
       }) => ({
         sent: brief(
           await chat.post(
@@ -342,6 +351,16 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
             {
               people: a.mention_people ?? [],
               agents: a.mention_agents ?? [],
+              ...(a.mention_groups?.length
+                ? {
+                    groups: a.mention_groups.map((g) => {
+                      const v = g.trim().toLowerCase().replace(/^@/, "");
+                      return (CHAT_GROUPS as readonly string[]).includes(v) || v.startsWith("team:")
+                        ? v
+                        : `team:${v}`;
+                    }),
+                  }
+                : {}),
             },
           ),
         ),

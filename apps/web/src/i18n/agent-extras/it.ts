@@ -46,4 +46,7 @@ export const agentExtrasIt = {
   "agentx.rejected": "Rifiutata. Non è stato salvato nulla.",
   "agentx.op.added": "aggiunto",
   "agentx.op.removed": "rimosso",
+  "agentx.teams": "Squadre nella chat degli agenti",
+  "agentx.teamsHelp":
+    "Nomi di squadra di questo agente, separati da virgole, ad esempio tram o depots. Scrivere @tram nella chat degli agenti menziona ogni agente di quella squadra.",
 } satisfies AgentExtrasMessages;

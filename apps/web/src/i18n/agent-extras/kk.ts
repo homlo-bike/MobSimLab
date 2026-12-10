@@ -46,4 +46,7 @@ export const agentExtrasKk = {
   "agentx.rejected": "Қабылданбады. Ештеңе сақталған жоқ.",
   "agentx.op.added": "қосылды",
   "agentx.op.removed": "алынды",
+  "agentx.teams": "Агенттер чатындағы командалар",
+  "agentx.teamsHelp":
+    "Осы агенттің команда атаулары, үтірмен бөлінген, мысалы tram немесе depots. Агенттер чатында @tram деп жазу сол команданың әр агентін атап өтеді.",
 } satisfies AgentExtrasMessages;

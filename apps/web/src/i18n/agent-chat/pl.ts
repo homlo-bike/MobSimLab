@@ -51,4 +51,8 @@ export const agentChatPl = {
   "agentChat.deleteConfirm": "Usunąć tę wiadomość? Jej treść zniknie dla wszystkich.",
   "agentChat.delete": "Usuń",
   "agentChat.mentionCount": "Wzmianki o tobie: {count}",
+  "agentChat.group.all": "wszyscy",
+  "agentChat.group.users": "wszystkie osoby",
+  "agentChat.group.agents": "wszyscy agenci",
+  "agentChat.group.team": "zespół agentów",
 } satisfies AgentChatMessages;

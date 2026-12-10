@@ -48,4 +48,8 @@ export const agentChatZh = {
   "agentChat.deleteConfirm": "删除这条消息？其内容将对所有人移除。",
   "agentChat.delete": "删除",
   "agentChat.mentionCount": "{count} 条提及你",
+  "agentChat.group.all": "所有人",
+  "agentChat.group.users": "所有成员",
+  "agentChat.group.agents": "所有智能体",
+  "agentChat.group.team": "智能体团队",
 } satisfies AgentChatMessages;

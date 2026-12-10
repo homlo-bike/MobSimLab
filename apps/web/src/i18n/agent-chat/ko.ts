@@ -50,4 +50,8 @@ export const agentChatKo = {
   "agentChat.deleteConfirm": "이 메시지를 삭제할까요? 내용이 모두에게서 사라집니다.",
   "agentChat.delete": "삭제",
   "agentChat.mentionCount": "나를 언급 {count}개",
+  "agentChat.group.all": "모두",
+  "agentChat.group.users": "모든 사람",
+  "agentChat.group.agents": "모든 에이전트",
+  "agentChat.group.team": "에이전트 팀",
 } satisfies AgentChatMessages;

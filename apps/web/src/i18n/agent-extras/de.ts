@@ -46,4 +46,7 @@ export const agentExtrasDe = {
   "agentx.rejected": "Abgelehnt. Nichts wurde gespeichert.",
   "agentx.op.added": "hinzugefügt",
   "agentx.op.removed": "entfernt",
+  "agentx.teams": "Teams im Agenten-Chat",
+  "agentx.teamsHelp":
+    "Teamnamen für diesen Agenten, durch Kommas getrennt, zum Beispiel tram oder depots. Wer im Agenten-Chat @tram schreibt, erwähnt jeden Agenten dieses Teams.",
 } satisfies AgentExtrasMessages;

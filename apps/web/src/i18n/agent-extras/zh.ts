@@ -44,4 +44,7 @@ export const agentExtrasZh = {
   "agentx.rejected": "已拒绝。未保存任何内容。",
   "agentx.op.added": "已添加",
   "agentx.op.removed": "已移除",
+  "agentx.teams": "智能体聊天中的团队",
+  "agentx.teamsHelp":
+    "此智能体的团队名称，用逗号分隔，例如 tram 或 depots。在智能体聊天中写 @tram 会提及该团队的每个智能体。",
 } satisfies AgentExtrasMessages;

@@ -21,6 +21,7 @@ import {
   validRedirectUri,
 } from "./oauth";
 import { agentUsage, type ProjectAccess } from "./agent-call";
+import { BAD_TEAM, MAX_TEAMS, cleanTeams } from "./chat-groups";
 
 /** An OAuth error (RFC 6749 §5.2 / RFC 7591 §3.2.2) with its HTTP status. */
 export class OAuthError extends Error {
@@ -62,6 +63,8 @@ export interface ConnectionSettings {
   runsPerDay: number | null;
   /** Most worker minutes of the runs started in 24 hours, or null for no limit. */
   computeMinutesPerDay: number | null;
+  /** Team names for team mentions in the agents chat (chat-groups.ts); absent: unchanged. */
+  teams?: string[];
 }
 
 /** Most projects with their own setting on one connection. */
@@ -797,7 +800,7 @@ export class OAuthService {
   async connectionSettings(userId: string, connectionId: string) {
     const c = await this.db
       .selectFrom("agent.connection")
-      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "session"])
+      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "session", "teams"])
       .where("id", "=", connectionId)
       .where("user_id", "=", userId)
       .where("revoked_at", "is", null)
@@ -837,6 +840,7 @@ export class OAuthService {
         : projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
       runsPerDay: c.runs_per_day,
       computeMinutesPerDay: c.compute_minutes_per_day,
+      teams: c.teams,
       used: await agentUsage(this.db, c.id),
     };
   }
@@ -857,6 +861,15 @@ export class OAuthService {
   ) {
     const before = await this.connectionSettings(meta.userId, connectionId);
     if (!before) return null;
+    let teams: string[] | undefined;
+    if (next.teams) {
+      try {
+        teams = cleanTeams(next.teams);
+      } catch {
+        throw new BadRequestException(BAD_TEAM);
+      }
+      if (teams.length > MAX_TEAMS) throw new BadRequestException(`at most ${MAX_TEAMS} team names`);
+    }
     let session: string[] | null = null;
     if (before.session === "projects") {
       if (next.projects.length === 0)
@@ -892,6 +905,7 @@ export class OAuthService {
           default_access: next.defaultAccess,
           runs_per_day: next.runsPerDay,
           compute_minutes_per_day: next.computeMinutesPerDay,
+          ...(teams ? { teams } : {}),
         })
         .where("id", "=", connectionId)
         .execute();
@@ -926,6 +940,7 @@ export class OAuthService {
       projects: v.projects.map((x) => ({ project: x.projectId, access: x.access })),
       runsPerDay: v.runsPerDay,
       computeMinutesPerDay: v.computeMinutesPerDay,
+      teams: v.teams,
     });
     await this.audit.append({
       action: "agent.settings_changed",

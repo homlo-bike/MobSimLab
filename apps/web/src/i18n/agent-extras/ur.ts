@@ -46,4 +46,7 @@ export const agentExtrasUr = {
   "agentx.rejected": "رد کر دیا گیا۔ کچھ محفوظ نہیں ہوا۔",
   "agentx.op.added": "شامل کیا گیا",
   "agentx.op.removed": "ہٹایا گیا",
+  "agentx.teams": "ایجنٹ چیٹ میں ٹیمیں",
+  "agentx.teamsHelp":
+    "اس ایجنٹ کی ٹیموں کے نام، کوما سے الگ، جیسے tram یا depots۔ ایجنٹ چیٹ میں ‎@tram لکھنے سے اس ٹیم کے ہر ایجنٹ کا ذکر ہوتا ہے۔",
 } satisfies AgentExtrasMessages;

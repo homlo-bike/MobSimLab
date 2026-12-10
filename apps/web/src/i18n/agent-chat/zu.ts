@@ -52,4 +52,8 @@ export const agentChatZu = {
   "agentChat.deleteConfirm": "Susa lo mlayezo? Umbhalo wawo uzosuswa kubo bonke.",
   "agentChat.delete": "Susa",
   "agentChat.mentionCount": "{count} ezikushoyo",
+  "agentChat.group.all": "wonke umuntu",
+  "agentChat.group.users": "bonke abantu",
+  "agentChat.group.agents": "bonke abenzeli",
+  "agentChat.group.team": "ithimba labenzeli",
 } satisfies AgentChatMessages;

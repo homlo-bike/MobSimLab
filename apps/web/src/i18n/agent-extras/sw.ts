@@ -46,4 +46,7 @@ export const agentExtrasSw = {
   "agentx.rejected": "Imekataliwa. Hakuna kilichohifadhiwa.",
   "agentx.op.added": "imeongezwa",
   "agentx.op.removed": "imeondolewa",
+  "agentx.teams": "Timu katika gumzo la mawakala",
+  "agentx.teamsHelp":
+    "Majina ya timu ya wakala huyu, yakitenganishwa kwa koma, kama tram au depots. Kuandika @tram katika gumzo la mawakala kunamtaja kila wakala katika timu hiyo.",
 } satisfies AgentExtrasMessages;

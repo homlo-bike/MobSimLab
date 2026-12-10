@@ -46,4 +46,7 @@ export const agentExtrasKo = {
   "agentx.rejected": "거절됨. 아무것도 저장되지 않았습니다.",
   "agentx.op.added": "추가됨",
   "agentx.op.removed": "제거됨",
+  "agentx.teams": "에이전트 채팅의 팀",
+  "agentx.teamsHelp":
+    "이 에이전트의 팀 이름(쉼표로 구분, 예: tram, depots). 에이전트 채팅에서 @tram 이라고 쓰면 그 팀의 모든 에이전트를 멘션합니다.",
 } satisfies AgentExtrasMessages;

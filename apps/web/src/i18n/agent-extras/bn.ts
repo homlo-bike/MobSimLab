@@ -46,4 +46,7 @@ export const agentExtrasBn = {
   "agentx.rejected": "প্রত্যাখ্যাত। কিছুই সংরক্ষিত হয়নি।",
   "agentx.op.added": "যোগ করা হয়েছে",
   "agentx.op.removed": "সরানো হয়েছে",
+  "agentx.teams": "এজেন্ট চ্যাটে দলগুলো",
+  "agentx.teamsHelp":
+    "এই এজেন্টের দলের নাম, কমা দিয়ে আলাদা, যেমন tram বা depots। এজেন্ট চ্যাটে @tram লিখলে সেই দলের প্রত্যেক এজেন্টকে উল্লেখ করা হয়।",
 } satisfies AgentExtrasMessages;

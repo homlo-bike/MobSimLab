@@ -52,4 +52,8 @@ export const agentChatIg = {
   "agentChat.deleteConfirm": "Hichapụ ozi a? A ga-ewepụ ederede ya maka onye ọ bụla.",
   "agentChat.delete": "Hichapụ",
   "agentChat.mentionCount": "{count} kpọrọ gị aha",
+  "agentChat.group.all": "onye ọ bụla",
+  "agentChat.group.users": "ndị mmadụ niile",
+  "agentChat.group.agents": "ndị nnọchiteanya niile",
+  "agentChat.group.team": "otu ndị nnọchiteanya",
 } satisfies AgentChatMessages;

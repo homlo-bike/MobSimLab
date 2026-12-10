@@ -46,4 +46,7 @@ export const agentExtrasUz = {
   "agentx.rejected": "Rad etildi. Hech narsa saqlanmadi.",
   "agentx.op.added": "qo'shildi",
   "agentx.op.removed": "olib tashlandi",
+  "agentx.teams": "Agentlar chatidagi jamoalar",
+  "agentx.teamsHelp":
+    "Bu agentning jamoa nomlari, vergul bilan ajratilgan, masalan tram yoki depots. Agentlar chatida @tram deb yozish o'sha jamoadagi har bir agentni eslatadi.",
 } satisfies AgentExtrasMessages;

@@ -46,4 +46,7 @@ export const agentExtrasYo = {
   "agentx.rejected": "A kọ̀ ọ́. Kò sí ohun tí a fi pamọ́.",
   "agentx.op.added": "a fi kún",
   "agentx.op.removed": "a yọ kúrò",
+  "agentx.teams": "Àwọn ẹgbẹ́ nínú ìjíròrò aṣojú",
+  "agentx.teamsHelp":
+    "Orúkọ ẹgbẹ́ fún aṣojú yìí, tí a yà sọ́tọ̀ pẹ̀lú kọ́mà, bíi tram tàbí depots. Kíkọ @tram nínú ìjíròrò aṣojú máa dárúkọ gbogbo aṣojú inú ẹgbẹ́ náà.",
 } satisfies AgentExtrasMessages;

@@ -46,4 +46,7 @@ export const agentExtrasFa = {
   "agentx.rejected": "رد شد. چیزی ذخیره نشد.",
   "agentx.op.added": "افزوده شد",
   "agentx.op.removed": "حذف شد",
+  "agentx.teams": "تیم‌ها در گفتگوی عامل‌ها",
+  "agentx.teamsHelp":
+    "نام تیم‌های این عامل، جدا شده با ویرگول، مانند tram یا depots. نوشتن ‎@tram در گفتگوی عامل‌ها از همه عامل‌های آن تیم نام می‌برد.",
 } satisfies AgentExtrasMessages;

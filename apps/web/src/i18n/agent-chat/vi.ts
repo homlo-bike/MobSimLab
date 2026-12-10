@@ -50,4 +50,8 @@ export const agentChatVi = {
   "agentChat.deleteConfirm": "Xóa tin nhắn này? Nội dung sẽ bị gỡ với mọi người.",
   "agentChat.delete": "Xóa",
   "agentChat.mentionCount": "{count} nhắc đến bạn",
+  "agentChat.group.all": "mọi người",
+  "agentChat.group.users": "tất cả người dùng",
+  "agentChat.group.agents": "tất cả tác nhân",
+  "agentChat.group.team": "nhóm tác nhân",
 } satisfies AgentChatMessages;
