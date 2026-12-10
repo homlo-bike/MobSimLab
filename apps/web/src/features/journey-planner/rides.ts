@@ -118,15 +118,32 @@ export function trackPath(tracks: readonly (readonly LonLat[])[], from: LonLat, 
   // Nodes: the ends of every track, ends close together being one.
   const [kx, ky] = metres(from[1]);
   const nodes: LonLat[] = [];
+  // Ends in a grid of `JOIN_M` cells, so finding a near one looks at the 3×3 cells around it only.
+  const grid = new Map<string, number[]>();
+  const cell = (p: LonLat): [number, number] => [
+    Math.floor((p[0] * kx) / JOIN_M),
+    Math.floor((p[1] * ky) / JOIN_M),
+  ];
   const nodeOf = (p: LonLat): number => {
-    const i = nodes.findIndex((n) => Math.hypot((n[0] - p[0]) * kx, (n[1] - p[1]) * ky) <= JOIN_M);
-    if (i >= 0) return i;
+    const [cx, cy] = cell(p);
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (const i of grid.get(`${cx + dx},${cy + dy}`) ?? [])
+          if (Math.hypot((nodes[i]![0] - p[0]) * kx, (nodes[i]![1] - p[1]) * ky) <= JOIN_M) return i;
     nodes.push(p);
+    const key = `${cx},${cy}`;
+    grid.set(key, [...(grid.get(key) ?? []), nodes.length - 1]);
     return nodes.length - 1;
   };
   const ends = tracks.map((line) =>
     line.length >= 2 ? ([nodeOf(line[0]!), nodeOf(line[line.length - 1]!)] as const) : null,
   );
+  const touching: number[][] = nodes.map(() => []);
+  ends.forEach((e, track) => {
+    if (!e) return;
+    touching[e[0]]!.push(track);
+    if (e[1] !== e[0]) touching[e[1]]!.push(track);
+  });
   const lengths = tracks.map(lengthM);
   // Dijkstra from the two ends of the first station's track to the two ends of the last one's.
   const cost = new Array<number>(nodes.length).fill(Infinity);
@@ -142,15 +159,15 @@ export function trackPath(tracks: readonly (readonly LonLat[])[], from: LonLat, 
     for (let i = 0; i < nodes.length; i++) if (!done[i] && (u < 0 || cost[i]! < cost[u]!)) u = i;
     if (u < 0 || cost[u] === Infinity) break;
     done[u] = true;
-    ends.forEach((e, track) => {
-      if (!e || (e[0] !== u && e[1] !== u)) return;
+    for (const track of touching[u]!) {
+      const e = ends[track]!;
       const v = e[0] === u ? e[1] : e[0];
       const c = cost[u]! + lengths[track]!;
       if (c < cost[v]!) {
         cost[v] = c;
         via[v] = { node: u, track };
       }
-    });
+    }
   }
   const endEnds = ends[b.track]!;
   const endLegs = [toTrackEnd(tracks[b.track]!, b, false), toTrackEnd(tracks[b.track]!, b, true)];
@@ -189,4 +206,96 @@ export function ridePath(leg: Ride, sources: RideSources): LonLat[] | null {
   if (leg.route_id.startsWith("lines:") && sources.tracks.length)
     return trackPath(sources.tracks, [leg.from.lon, leg.from.lat], [leg.to.lon, leg.to.lat]);
   return null;
+}
+
+/** How near a track end must be to another track to join it part way along, m. */
+const JOIN_ALONG_M = 3;
+
+/** Purpose: a polyline cut where any of `points` lies on it part way along (within `JOIN_ALONG_M`). */
+function splitAt(line: LonLat[], points: readonly LonLat[]): LonLat[][] {
+  const y0 = line[0]![1];
+  const kx = 111_320 * Math.cos((y0 * Math.PI) / 180);
+  const ky = 110_574;
+  const pad = JOIN_ALONG_M / ky;
+  let [w, so, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of line)
+    [w, so, e, n] = [Math.min(w, x), Math.min(so, y), Math.max(e, x), Math.max(n, y)];
+  const cuts: { seg: number; t: number; p: LonLat }[] = [];
+  for (const p of points) {
+    if (p[0] < w - 2 * pad || p[0] > e + 2 * pad || p[1] < so - pad || p[1] > n + pad) continue;
+    for (let i = 0; i + 1 < line.length; i++) {
+      const [ax, ay] = [(line[i]![0] - p[0]) * kx, (line[i]![1] - p[1]) * ky];
+      const [bx, by] = [(line[i + 1]![0] - p[0]) * kx, (line[i + 1]![1] - p[1]) * ky];
+      const [dx, dy] = [bx - ax, by - ay];
+      const len2 = dx * dx + dy * dy;
+      if (len2 === 0) continue;
+      const t = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / len2));
+      if (Math.hypot(ax + dx * t, ay + dy * t) > JOIN_ALONG_M) continue;
+      // Not at the line's own ends: those join already.
+      if (
+        (i === 0 && t * Math.sqrt(len2) < JOIN_ALONG_M) ||
+        (i === line.length - 2 && (1 - t) * Math.sqrt(len2) < JOIN_ALONG_M)
+      )
+        continue;
+      cuts.push({ seg: i, t, p });
+      break;
+    }
+  }
+  if (!cuts.length) return [line];
+  cuts.sort((a, b) => a.seg - b.seg || a.t - b.t);
+  const out: LonLat[][] = [];
+  let cur: LonLat[] = [line[0]!];
+  let k = 0;
+  for (let i = 0; i + 1 < line.length; i++) {
+    for (; k < cuts.length && cuts[k]!.seg === i; k++) {
+      cur.push(cuts[k]!.p);
+      out.push(cur);
+      cur = [cuts[k]!.p];
+    }
+    cur.push(line[i + 1]!);
+  }
+  out.push(cur);
+  return out.filter((c) => c.length >= 2);
+}
+
+/** Purpose: every line of the rail engine's `tracks` layer (track centre lines, station tracks, switches). */
+export function trackLayerLines(view: {
+  layers: { tracks: { features: readonly { geometry: unknown }[] } };
+}): LonLat[][] {
+  const out: LonLat[][] = [];
+  for (const f of view.layers.tracks.features) {
+    const g = f.geometry as { type?: string; coordinates?: LonLat[] | LonLat[][] } | null;
+    if (g?.type === "LineString") out.push(g.coordinates as LonLat[]);
+    else if (g?.type === "MultiLineString") out.push(...(g.coordinates as LonLat[][]));
+  }
+  return out;
+}
+
+/** How far beyond half its box a track end may stop and still lead into a station, m. */
+const STATION_REACH_M = 40;
+
+/**
+ * Purpose: the lines a link along the railway may follow. Input: every drawn line of track as the rail engine
+ * builds it (the `tracks` layer: track centre lines, station tracks and switches) and the stations. Each line is
+ * cut where another starts part way along it (at a switch), and through each station a short line runs from
+ * each track end at its box to its middle, so the way between two stations joins up. With the track centre
+ * lines alone it did not (they stop at station ends and switches), and the band was drawn straight (Webtop
+ * retest 2026-12-10).
+ */
+export function railLinkLines(
+  lines: readonly (readonly LonLat[])[],
+  stations: readonly { lonlat: LonLat; box_length_m: number }[],
+): LonLat[][] {
+  const centres = lines.map((c) => [...c]).filter((c) => c.length >= 2);
+  const ends = centres.flatMap((c) => [c[0]!, c[c.length - 1]!]);
+  // A branch starts at a switch part way along another track: cut that track there, so the two join.
+  const out = centres.flatMap((c) => splitAt(c, ends));
+  for (const st of stations) {
+    const [x, y] = st.lonlat;
+    const kx = 111_320 * Math.cos((y * Math.PI) / 180);
+    const reach = st.box_length_m / 2 + STATION_REACH_M;
+    for (const e of ends)
+      if (Math.hypot((e[0] - x) * kx, (e[1] - y) * 110_574) <= reach) out.push([e, [x, y]]);
+  }
+  return out;
 }

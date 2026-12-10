@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import { journeyToGeoJson } from "../src/features/journey-planner/mapLayers";
-import { ridePath, streetRidePath, trackPath } from "../src/features/journey-planner/rides";
+import {
+  railLinkLines,
+  ridePath,
+  streetRidePath,
+  trackLayerLines,
+  trackPath,
+} from "../src/features/journey-planner/rides";
 import {
   changeKey,
   changeWalks,
@@ -308,5 +314,60 @@ describe("walks along the streets", () => {
         (f) => (f.geometry as { coordinates: LonLat[] }).coordinates.length === 2,
       ),
     ).toBe(true);
+  });
+
+  it("joins tracks through stations and at switches part way along (load bands on the Webtop, 2026-12-10)", () => {
+    // Two stretches of track that stop at the ends of a station's box (300 m long, at 10.02 E), and a passing loop
+    // whose switches start part way along the second one.
+    const lines = trackLayerLines({
+      layers: {
+        tracks: {
+          features: [
+            {
+              geometry: {
+                type: "LineString",
+                coordinates: [
+                  [10, 50],
+                  [10.018, 50],
+                ],
+              },
+            },
+            {
+              geometry: {
+                type: "LineString",
+                coordinates: [
+                  [10.022, 50],
+                  [10.06, 50],
+                ],
+              },
+            },
+            {
+              geometry: {
+                type: "LineString",
+                coordinates: [
+                  [10.03, 50],
+                  [10.032, 50.0002],
+                  [10.04, 50.0002],
+                  [10.042, 50],
+                ],
+              },
+            },
+            { geometry: { type: "Point", coordinates: [10, 50] } },
+          ],
+        },
+      },
+    });
+    expect(lines).toHaveLength(3);
+    // Without the joins there is no way from the first stretch to the far end.
+    expect(trackPath(lines, [10.005, 50], [10.05, 50])).toBeNull();
+    const joined = railLinkLines(lines, [{ lonlat: [10.02, 50], box_length_m: 300 }]);
+    const path = trackPath(joined, [10.005, 50], [10.05, 50])!;
+    expect(path).not.toBeNull();
+    expect(path.some((p) => p[0] === 10.02)).toBe(true);
+    // Along the main track, not round the loop.
+    expect(Math.max(...path.map((p) => p[1]))).toBe(50);
+    // The loop is reachable: its far switch joins the main track part way along.
+    const loop = trackPath(joined, [10.005, 50], [10.036, 50.0002])!;
+    expect(loop.some((p) => p[0] === 10.032 && p[1] === 50.0002)).toBe(true);
   });
 });

@@ -29,7 +29,7 @@ import {
   type StreetLineInput,
 } from "./network";
 import { ProfileChart } from "./ProfileChart";
-import { NO_RIDE_SOURCES, ridePath, type RideSources } from "./rides";
+import { NO_RIDE_SOURCES, railLinkLines, ridePath, trackLayerLines, type RideSources } from "./rides";
 import { changeWalks, useParkRoutes, useStreetWalks, walkLegPath } from "./walks";
 import { drawnStops, journeyFare, withStopFacts } from "./stations";
 import { parkValuesFrom, type ParkValues } from "./projectSettings";
@@ -526,7 +526,7 @@ export function JourneyPlanner({
       .then((e) => {
         try {
           const view = e.build(JSON.parse(railKey) as Network, null);
-          if (live) setTracks(view.tracks.map((t) => t.centre).filter((c) => c.length >= 2));
+          if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
         } finally {
           e.dispose();
         }
