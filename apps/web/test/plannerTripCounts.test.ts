@@ -65,7 +65,9 @@ const PROJECTS: Record<string, () => Promise<Project>> = {
 /** Weekday trips per line name, as published on the current planner. Update with a change that is meant to move them. */
 const PINNED: Record<string, Record<string, number>> = {
   "Damascus example": { T1: 130, T2: 1, T3: 2, T4: 14, T5: 30 },
-  "Syria N1": { IC1a: 14, R1: 19, R3: 20, S1: 57, IC1b: 2, IC1c: 11 },
+  // Syria N1: 19 intercity trips, not 27, since a train is reused only for a line with the same train: the 8 more
+  // were run by 71 m units taken out as 179 m intercity trains (Webtop retest 2026-12-10).
+  "Syria N1": { IC1a: 8, R1: 17, R3: 22, S1: 57, IC1b: 6, IC1c: 5 },
 };
 
 /** A small edit: what it is, and the railway it gives. */

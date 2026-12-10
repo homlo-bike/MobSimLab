@@ -442,6 +442,10 @@ struct Planner<'a> {
     vehicles: Vec<Vehicle>,
     /// Each train's length with the gap to the next on a storage track, m, by vehicle.
     train_len: HashMap<usize, f64>,
+    /// The line each train first came out for, by vehicle: a train is reused only for trips of a
+    /// line with the same train (Syria national: a 71 m unit came back out as a 179 m intercity
+    /// train, and the morning stabling it was counted in no longer fitted on its track).
+    vehicle_line: HashMap<usize, usize>,
     stacks: Vec<Stack>,
     /// Whether a pull-out may bring a train from stabling farther than [`MAX_EMPTY_RUN_M`] away:
     /// only once neither a nearer one nor a train starting the day in the trip's own platform can.
@@ -721,6 +725,7 @@ fn planner<'a>(
         heads: HashMap::new(),
         vehicles: Vec::new(),
         train_len: HashMap::new(),
+        vehicle_line: HashMap::new(),
         stacks,
         far_ok: true,
         reserved: BTreeMap::new(),
@@ -3991,6 +3996,14 @@ impl<'a> Planner<'a> {
         Ok(PulledOut::Run(po, v))
     }
 
+    /// Purpose: whether train `v` is the kind of train line `line` runs (a train not yet given a
+    /// line is).
+    fn serves(&self, v: usize, line: usize) -> bool {
+        self.vehicle_line
+            .get(&v)
+            .is_none_or(|&l| l == line || self.lines[l].train == self.lines[line].train)
+    }
+
     /// Purpose: a line's train on a storage track: its length and the gap to the next, m.
     fn line_len(&self, line: usize) -> f64 {
         self.lines[line].train.length_m + self.p.stabling_gap_m
@@ -4072,6 +4085,7 @@ impl<'a> Planner<'a> {
                     last_run: usize::MAX,
                 });
                 self.train_len.insert(v, self.line_len(trip.line));
+                self.vehicle_line.insert(v, trip.line);
                 if self
                     .try_trip(trip, dwells, cand.0, d, trip.dep, v, None, hold_until)
                     .is_err()
@@ -4119,10 +4133,10 @@ impl<'a> Planner<'a> {
             let has = !s.now.is_empty();
             // A train put away there is back in time to be reused (otherwise a new one comes out of
             // the morning stabling, and costs as much as one from any other track).
-            let back = s
-                .now
-                .iter()
-                .any(|&v| self.vehicles[v].ready_s <= trip.dep - self.p.pull_out_margin_s);
+            let back = s.now.iter().any(|&v| {
+                self.vehicles[v].ready_s <= trip.dep - self.p.pull_out_margin_s
+                    && self.serves(v, trip.line)
+            });
             // A train comes out of the morning stabling, or, on an end-station siding, from an
             // overnight track first (see `stage`).
             let len = |v: usize| self.len_of(v);
@@ -4318,7 +4332,7 @@ impl<'a> Planner<'a> {
                 let there = s
                     .now
                     .iter()
-                    .rposition(|&v| self.vehicles[v].ready_s <= ideal);
+                    .rposition(|&v| self.vehicles[v].ready_s <= ideal && self.serves(v, trip.line));
                 let need = self.line_len(trip.line);
                 let fresh = s.fits(&s.morning, &|v| self.len_of(v), need) && !s.layover;
                 let (slot, vehicle) = match there {
@@ -4407,6 +4421,7 @@ impl<'a> Planner<'a> {
                                 last_run: 0,
                             });
                             self.train_len.insert(vehicle, need);
+                            self.vehicle_line.insert(vehicle, trip.line);
                         }
                         let calls = self.call_list(&[Place::Storage(track), origin], &[None, None]);
                         let pr = PlannedRun {
@@ -4662,7 +4677,8 @@ impl<'a> Planner<'a> {
         for oi in srcs {
             let from = Place::Storage(self.stacks[oi].track);
             let (v, fresh) = match self.stacks[oi].now.last() {
-                Some(&v) => (v, false),
+                Some(&v) if self.serves(v, line) => (v, false),
+                Some(_) => continue,
                 None => {
                     self.vehicles.push(Vehicle {
                         at: from,
@@ -4672,6 +4688,7 @@ impl<'a> Planner<'a> {
                     });
                     self.train_len
                         .insert(self.vehicles.len() - 1, self.line_len(line));
+                    self.vehicle_line.insert(self.vehicles.len() - 1, line);
                     (self.vehicles.len() - 1, true)
                 }
             };
@@ -5499,6 +5516,28 @@ mod tests {
         ];
         assert!(!busy.room_during(0.0, 7200.0, &len, 189.0));
         assert!(busy.room_during(3600.0, 7200.0, &len, 189.0));
+    }
+
+    #[test]
+    fn a_train_is_reused_only_for_lines_with_the_same_train() {
+        // Syria national: a 71 m unit put away by one line came back out as another line's 179 m
+        // intercity train, and the kernel found it standing off the end of its siding.
+        let m = rail_model::Model::compile(&rail_model::examples::metro_line()).unwrap();
+        let unit = crate::examples::metro_m1();
+        let mut same = unit.clone();
+        same.id = "M2".into();
+        let mut long = unit.clone();
+        long.id = "IC".into();
+        long.train.length_m += 100.0;
+        let lines = [unit, same, long];
+        let p = PlanParams::default();
+        let mut pl = planner(&m, &lines, &p, Vec::new(), Vec::new());
+        // A train not out yet serves any line.
+        assert!(pl.serves(0, 2));
+        pl.vehicle_line.insert(0, 0);
+        assert!(pl.serves(0, 0));
+        assert!(pl.serves(0, 1));
+        assert!(!pl.serves(0, 2));
     }
 
     #[test]
