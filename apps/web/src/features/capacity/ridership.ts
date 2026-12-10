@@ -4,6 +4,7 @@
  * students near each station), or the planner's own number for a station or stop, which takes priority.
  */
 import { tNow } from "../../i18n/i18n";
+import { getLogger } from "../../logging/logger";
 import {
   benefitsApi,
   type BenefitsApi,
@@ -41,6 +42,8 @@ export interface RidershipInput {
 export interface RidershipZones {
   zones: Zone[];
   notes: string[];
+  /** True when part of the data did not load: the estimate is not kept, so the next test asks again. */
+  incomplete?: boolean;
 }
 
 /**
@@ -59,10 +62,22 @@ export async function loadZones(
   const st = net.stations.map((s) => ({ id: s.id, at: s.at, radius: catchment(s.modes, input.prefs) }));
   const all = catchmentTiles(st);
   const areas = st.map((s) => ({ id: s.id, ring: circle(s.at, s.radius) }));
+  const why: string[] = [];
   const [tiles, pop, ind] = await Promise.all([
-    loadTiles(api, all.slice(0, MAX_TILES)).catch(() => ({ buildings: [], places: [], failed: all.length })),
-    api.population(areas).catch(() => null),
-    input.country ? api.indicators(input.country).catch(() => null) : Promise.resolve(null),
+    loadTiles(api, all.slice(0, MAX_TILES)).catch((e: unknown) => {
+      why.push(`map tiles: ${errorText(e)}`);
+      return { buildings: [], places: [], failed: all.length };
+    }),
+    api.population(areas).catch((e: unknown) => {
+      why.push(`population: ${errorText(e)}`);
+      return null;
+    }),
+    input.country
+      ? api.indicators(input.country).catch((e: unknown) => {
+          why.push(`country figures: ${errorText(e)}`);
+          return null;
+        })
+      : Promise.resolve(null),
   ]);
   const p = prepare({
     timetable: tt,
@@ -73,7 +88,32 @@ export async function loadZones(
     regions: input.regions,
     prefs: input.prefs,
   });
-  return { zones: p.zones, notes: p.notes.map((n) => tNow(n.key, n.vars)) };
+  // What the estimate stood on, so a run whose lines all show "No boardings" can be traced in the log (Webtop
+  // retest, 10 Dec: every line said "No boardings for this line" and nothing said why).
+  const people = p.zones.reduce((a, z) => a + z.pop + z.jobs + z.students, 0);
+  const summary = {
+    stations: st.length,
+    tiles: Math.min(all.length, MAX_TILES),
+    tilesLeftOut: Math.max(0, all.length - MAX_TILES),
+    tilesFailed: tiles.failed,
+    buildings: tiles.buildings.length,
+    places: tiles.places.length,
+    populationAreas: pop ? Object.keys(pop.populations ?? {}).length : null,
+    zones: p.zones.length,
+    people: Math.round(people),
+    why,
+  };
+  const incomplete = people <= 0 || why.length > 0 || tiles.failed > 0;
+  if (incomplete) log.warn(summary, "the ridership estimate is missing data");
+  else log.info(summary, "ridership estimate loaded");
+  return { zones: p.zones, notes: p.notes.map((n) => tNow(n.key, n.vars)), incomplete };
+}
+
+const log = getLogger("ridership");
+
+/** Purpose: an error's message, short, for the log. */
+function errorText(e: unknown): string {
+  return (e instanceof Error ? e.message : String(e)).slice(0, 200);
 }
 
 /**

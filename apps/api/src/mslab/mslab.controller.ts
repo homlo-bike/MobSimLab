@@ -4,6 +4,10 @@ import {
   Controller,
   ForbiddenException,
   Get,
+  HttpCode,
+  HttpException,
+  Logger,
+  NotFoundException,
   Param,
   Post,
   Query,
@@ -11,7 +15,11 @@ import {
   Res,
   StreamableFile,
 } from "@nestjs/common";
+import { randomUUID } from "node:crypto";
 import { createReadStream } from "node:fs";
+import { mkdtemp, rename, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { Response } from "express";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
@@ -19,11 +27,25 @@ import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
 import { MSLAB_MEDIA_TYPE, MSLAB_ZIP_LIMITS } from "./format.mts";
 import { MslabContentsService } from "./contents";
-import { MslabService } from "./mslab.service";
+import { type ImportOutcome, MslabService } from "./mslab.service";
+import { withMsg } from "../i18n/api-message.filter";
 import { MslabUpload, mslabMaxBytes } from "./upload";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
 const uuid = z.uuid();
+
+/** How long the answer of a finished import job is kept for the app to fetch, ms. */
+const IMPORT_JOB_KEEP_MS = 60 * 60 * 1000;
+
+/** An import that goes on after its request was answered: who started it, and how it ended. */
+interface ImportJob {
+  userId: string;
+  startedAt: number;
+  state: "running" | "done" | "failed";
+  outcome?: ImportOutcome;
+  /** The error answer the request would have had: status, English message and `msg`. */
+  error?: { statusCode: number; message: string; msg?: unknown };
+}
 const exportQuery = z.strictObject({
   runs: z.enum(["true", "false"]).optional(),
   map: z.enum(["true", "false"]).optional(),
@@ -47,6 +69,10 @@ const exportQuery = z.strictObject({
 @ApiTag("Project files", "Opening and downloading .mslab project files.")
 @Controller("api/projects")
 export class MslabController {
+  private readonly log = new Logger("mslab");
+  /** Imports that answered before they were done, by job ID (this process only). */
+  private readonly jobs = new Map<string, ImportJob>();
+
   constructor(
     private readonly mslab: MslabService,
     private readonly contents: MslabContentsService,
@@ -171,9 +197,89 @@ export class MslabController {
       "`{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.",
   })
   @Requires("projects.create")
-  async import(@Body() body: unknown, @Req() req: MslRequest) {
+  async import(@Body() body: unknown, @Req() req: MslRequest, @Res({ passthrough: true }) res: Response) {
     if (!(body instanceof MslabUpload) || body.bytes === 0)
       throw new BadRequestException("send the .mslab file as the request body (application/octet-stream)");
-    return this.mslab.import(this.actor(req), { file: body.file, bytes: body.bytes });
+    const actor = this.actor(req);
+    if (!/\brespond-async\b/i.test(String(req.headers["prefer"] ?? "")))
+      return this.mslab.import(actor, { file: body.file, bytes: body.bytes });
+    // Opening a large file takes minutes, longer than a reverse proxy waits for an answer (Webtop: 504 after
+    // 90 s while the project still appeared 5 min later, so people opened the file again). The file moves to a
+    // folder of the job's own, the request is answered at once, and the app asks for the outcome.
+    const running = [...this.jobs.values()].some((j) => j.userId === actor.userId && j.state === "running");
+    if (running) {
+      res.setHeader("Retry-After", "10");
+      throw new HttpException(
+        {
+          statusCode: 429,
+          message: "Another project file of yours is still being opened: wait until it is done",
+        },
+        429,
+      );
+    }
+    const dir = await mkdtemp(join(tmpdir(), "msl-import-"));
+    const file = join(dir, "upload.mslab");
+    await rename(body.file, file);
+    const id = randomUUID();
+    const job: ImportJob = { userId: actor.userId, startedAt: Date.now(), state: "running" };
+    this.jobs.set(id, job);
+    this.log.log(`import ${id}: opening a ${Math.round(body.bytes / 1024 / 1024)} MB file`);
+    void this.mslab
+      .import(actor, { file, bytes: body.bytes })
+      .then(
+        (outcome) => {
+          job.state = "done";
+          job.outcome = outcome;
+          this.log.log(
+            `import ${id}: done in ${Math.round((Date.now() - job.startedAt) / 1000)} s as project ${outcome.project.id}`,
+          );
+        },
+        (e: unknown) => {
+          job.state = "failed";
+          if (e instanceof HttpException) {
+            const r = withMsg(e).getResponse();
+            const b = (typeof r === "string" ? { message: r } : r) as { message?: unknown; msg?: unknown };
+            const m = Array.isArray(b.message) ? b.message.join("; ") : String(b.message ?? e.message);
+            job.error = { statusCode: e.getStatus(), message: m, ...(b.msg ? { msg: b.msg } : {}) };
+            this.log.warn(
+              `import ${id}: refused after ${Math.round((Date.now() - job.startedAt) / 1000)} s: ${m}`,
+            );
+          } else {
+            job.error = { statusCode: 500, message: "This file could not be opened" };
+            this.log.error(
+              `import ${id}: failed: ${e instanceof Error ? (e.stack ?? e.message) : String(e)}`,
+            );
+          }
+        },
+      )
+      .finally(() => {
+        void rm(dir, { recursive: true, force: true });
+        setTimeout(() => this.jobs.delete(id), IMPORT_JOB_KEEP_MS).unref();
+      });
+    res.status(202);
+    return { job: id };
+  }
+
+  /**
+   * Purpose: how an import started with `Prefer: respond-async` is going. Output: `{ state: "running" }`, or
+   * `{ state: "done", project, skipped, migratedFrom, queued }`, or `{ state: "failed", statusCode, message, msg }`.
+   * 404 for a job that is not the caller's or no longer kept (an hour after it ended, or after a restart).
+   */
+  @Get("import/jobs/:job")
+  @ApiDoc({
+    summary: "How opening a `.mslab` file is going",
+    description:
+      "For an import started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.",
+    returns:
+      '`{ state: "running" }`, `{ state: "done", project, skipped, migratedFrom, queued }` or `{ state: "failed", statusCode, message, msg }`.',
+  })
+  @Requires("projects.create")
+  @HttpCode(200)
+  importJob(@Param("job") jobId: string, @Req() req: MslRequest) {
+    const job = uuid.safeParse(jobId).success ? this.jobs.get(jobId) : undefined;
+    if (!job || job.userId !== this.actor(req).userId) throw new NotFoundException("import not found");
+    if (job.state === "done") return { state: "done", ...job.outcome };
+    if (job.state === "failed") return { state: "failed", ...job.error };
+    return { state: "running", seconds: Math.round((Date.now() - job.startedAt) / 1000) };
   }
 }

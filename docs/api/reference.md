@@ -2276,6 +2276,20 @@ Body: `application/octet-stream`.
 
 Answer `201` (application/json): `{ project, skipped, migratedFrom, queued }`. 400 with a plain message when the file cannot be opened.
 
+### `GET /api/projects/import/jobs/{job}`
+
+How opening a `.mslab` file is going
+
+For an import started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `job` | path | string | yes |  |
+
+Answer `200` (application/json): `{ state: "running" }`, `{ state: "done", project, skipped, migratedFrom, queued }` or `{ state: "failed", statusCode, message, msg }`.
+
 ### `GET /api/projects/import/limits`
 
 The largest `.mslab` file this instance opens

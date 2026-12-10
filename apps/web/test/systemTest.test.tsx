@@ -439,6 +439,51 @@ describe("system test panel with street lines and loads", () => {
   });
 });
 
+describe("system test passenger loads after a failed estimate", () => {
+  const full = {
+    zones: ["A", "B", "C", "D"].map(
+      (name) => ({ name, lines: ["s"], pop: 20000, jobs: 0, students: 0 }) as unknown as Zone,
+    ),
+    notes: [],
+  };
+  const panel = (loadRidership: () => Promise<{ zones: Zone[]; notes: string[]; incomplete?: boolean }>) =>
+    render(
+      <CapacityRun
+        streetLines={[bus()]}
+        ridership={{ timetable: null, regions: [], prefs: undefined, doc: null, country: null }}
+        loadRidership={loadRidership}
+      />,
+    );
+  const runOnce = async () => {
+    fireEvent.click(screen.getByRole("button", { name: /Run the test|Run again/ }));
+    const result = await screen.findByTestId("street-result");
+    return within(result).getByRole("article", { name: /Bus 1/ });
+  };
+
+  it("asks for the estimate again when it came back missing data", async () => {
+    const loadRidership = vi
+      .fn()
+      .mockResolvedValueOnce({ zones: [], notes: [], incomplete: true })
+      .mockResolvedValue(full);
+    panel(loadRidership);
+    let card = await runOnce();
+    await waitFor(() => expect(within(card).getByText(/No boardings for this line/)).toBeTruthy());
+    card = await runOnce();
+    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
+    expect(loadRidership).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps an estimate that loaded in full", async () => {
+    const loadRidership = vi.fn(async () => full);
+    panel(loadRidership);
+    let card = await runOnce();
+    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
+    card = await runOnce();
+    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
+    expect(loadRidership).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("replay of the system test", () => {
   const params = { ...STREET_RUN_DEFAULTS, from_s: 7 * H, to_s: 9 * H };
 

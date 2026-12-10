@@ -118,13 +118,15 @@ const box = z.tuple([
 const factsFile = z.object({
   entries: z.array(z.object({ key, fetchedAt: isoDate, body: z.string().max(8_388_608) })).max(5000),
 }) satisfies z.ZodType<FetchedFactsFile>;
-/** The most entries a live-fetched file may hold (`fetched/live-*.json`, format 1.6). */
+/** The most entries MobSimLab writes to one live-fetched file (`fetched/live-*.json`, format 1.6). */
 const LIVE_MAX_ENTRIES = 200_000;
+/** The most entries a live-fetched file may hold when read: files written before the split hold more. */
+const LIVE_READ_MAX_ENTRIES = 2_000_000;
 const liveFile = z.object({
   kind: z.enum(["osm", "height"]),
   entries: z
     .array(z.object({ key, dataDate: isoDate, body: z.string().max(67_108_864) }))
-    .max(LIVE_MAX_ENTRIES),
+    .max(LIVE_READ_MAX_ENTRIES),
 }) satisfies z.ZodType<FetchedLiveFile>;
 const elevationFile = z.object({
   imports: z

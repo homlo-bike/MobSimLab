@@ -14141,6 +14141,51 @@
         ]
       }
     },
+    "/api/projects/import/jobs/{job}": {
+      "get": {
+        "operationId": "Mslab_importJob",
+        "tags": [
+          "Project files"
+        ],
+        "summary": "How opening a `.mslab` file is going",
+        "description": "For an import started with the header `Prefer: respond-async`, which answers 202 `{ job }` at once. Kept an hour after it ends.\n\nWho may call it: Owners, Admins and Users.",
+        "x-mobsimlab-action": "projects.create",
+        "parameters": [
+          {
+            "name": "job",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ state: \"running\" }`, `{ state: \"done\", project, skipped, migratedFrom, queued }` or `{ state: \"failed\", statusCode, message, msg }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/projects/import/limits": {
       "get": {
         "operationId": "Mslab_limits",

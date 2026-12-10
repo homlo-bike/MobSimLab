@@ -214,12 +214,17 @@ export const loadLaneEngine: LaneEngineLoader = async () => {
     if ("error" in e.data) w.reject(new Error(e.data.error));
     else w.resolve(e.data.json);
   };
+  // Once the engine stopped (the server connection was lost), later questions fail at once instead of waiting for
+  // an answer that never comes.
+  let stopped: Error | null = null;
   worker.onerror = (e) => {
-    for (const w of waiting.values()) w.reject(new Error(e.message || "the lane engine stopped"));
+    stopped = new Error(e.message || "the lane engine stopped");
+    for (const w of waiting.values()) w.reject(stopped);
     waiting.clear();
   };
   const ask = (req: Question) =>
     new Promise<string | null>((resolve, reject) => {
+      if (stopped) return reject(stopped);
       const id = next++;
       waiting.set(id, { resolve, reject });
       worker.postMessage({ ...req, id } as LaneWorkerRequest);

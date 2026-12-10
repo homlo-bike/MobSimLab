@@ -40,7 +40,8 @@ use engine_msg::{msg, Msg};
 use rail_model::spec::TrainProtection;
 use rail_model::Model;
 use rail_plan::{
-    plan, report, Band, Issue, LineSpec, Plan, PlanParams, RunKind, CLOCK_FACE_HEADWAYS_S,
+    plan, report, Band, Call, Issue, LineSpec, Pick, Plan, PlanParams, RunKind,
+    CLOCK_FACE_HEADWAYS_S,
 };
 use serde::{Deserialize, Serialize};
 
@@ -796,6 +797,13 @@ fn evaluate(
                 ),
                 None => (0.0, String::new(), 0.0, String::new(), 0.0, 0),
             };
+        // No train of the line ran in the period (every trip unplaced): name its terminals, so
+        // that the advice does not read "crossovers at , or" (Syria IC1b, visual retest).
+        let terminal = if terminal.is_empty() {
+            terminal_names(m, l)
+        } else {
+            terminal
+        };
         let tight = consumption.max(terminal_share);
         let theoretical = if tight > 1e-9 {
             trains as f64 / tight
@@ -1230,4 +1238,47 @@ pub fn replay(
         stopped: stopped.as_ref().map(Msg::english),
         stopped_msg: stopped,
     })
+}
+
+/// Purpose: the names of a line's first and last call, as "A / B" (one name for a loop).
+fn terminal_names(m: &Model, l: &LineSpec) -> String {
+    let station = |i: usize| m.groups[m.stations[i].group as usize].name.clone();
+    let name = |c: &Call| -> Option<String> {
+        match &c.pick {
+            Pick::Group(g) => m
+                .groups
+                .iter()
+                .find(|x| x.key == *g || x.name == *g)
+                .map(|x| x.name.clone()),
+            Pick::Station(id) => m.stations.iter().position(|s| s.id == *id).map(station),
+            Pick::Platforms(ids) => ids.first().and_then(|id| {
+                m.platforms
+                    .iter()
+                    .find(|p| p.id == *id)
+                    .map(|p| station(p.station as usize))
+            }),
+        }
+    };
+    let mut names: Vec<String> = [l.calls.first(), l.calls.last()]
+        .into_iter()
+        .flatten()
+        .filter_map(name)
+        .collect();
+    names.dedup();
+    names.join(" / ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_line_with_no_train_in_the_period_names_its_terminals() {
+        let m = Model::compile(&rail_model::examples::metro_line()).unwrap();
+        let l = rail_plan::examples::metro_m1();
+        let names = terminal_names(&m, &l);
+        let ends: Vec<&str> = names.split(" / ").collect();
+        assert_eq!(ends.len(), 2, "{names}");
+        assert!(ends.iter().all(|n| !n.is_empty()), "{names}");
+    }
 }

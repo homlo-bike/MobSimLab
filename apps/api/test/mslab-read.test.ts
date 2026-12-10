@@ -326,6 +326,21 @@ describe("mslab reader", () => {
     await refuse((f) => f.delete("fetched/osm.json"), /fetched\/osm\.json is missing/);
   });
 
+  it("reads live caches of more than 200,000 entries in one file, as files exported before 8 Dec 2026 hold", async () => {
+    // Syria N1 copy 2, exported 6 Dec: "fetched/live-height-1.json: /entries must NOT have more than 200000 items".
+    const files = folder(join(FIXTURES, "1.0.0"));
+    const at = "2026-11-20T09:00:00.000Z";
+    const entries = Array.from({ length: 200_001 }, (_, i) => ({ key: `h/${i}`, dataDate: at, body: "1" }));
+    files.set("fetched/live-height-1.json", Buffer.from(JSON.stringify({ kind: "height", entries })));
+    // The server reads with files of up to 70 MB (MSLAB_ZIP_LIMITS); this file is about 11 MB.
+    const zip = writeZip(resign(files, (m) => (m.formatVersion = "1.6.0")));
+    const r = await runner.run("mslab-read", zip, async (x) => x as Record<string, unknown>, {
+      fileBytes: 70 * 1024 * 1024,
+      memoryMb: 1024,
+    });
+    expect(r).toMatchObject({ fetched: { live: ["fetched-live-1.json"] } });
+  });
+
   it("refuses changed, missing and extra files", async () => {
     const changed = folder(join(FIXTURES, "1.0.0"));
     changed.set(

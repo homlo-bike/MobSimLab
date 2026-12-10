@@ -312,6 +312,43 @@ export function projectsApi(csrf: string) {
 }
 export type ProjectsApi = ReturnType<typeof projectsApi>;
 
+/** How often the app asks how opening a file is going, ms. */
+const IMPORT_POLL_MS = 3000;
+
+/**
+ * Purpose: wait for an import the server goes on with after answering. A failed request while waiting (the
+ * connection dropped, the proxy timed out) is tried again; only the server's own answer ends the wait.
+ * Output: the outcome as the import would have answered it.
+ */
+async function importJob(job: string): Promise<{
+  body: { project?: Project; skipped?: string[]; queued?: string[]; message?: string | string[] };
+  ok: boolean;
+  status: number;
+}> {
+  let misses = 0;
+  for (;;) {
+    await new Promise((r) => setTimeout(r, IMPORT_POLL_MS));
+    const r = await fetch(`${base}/import/jobs/${encodeURIComponent(job)}`, {
+      credentials: "same-origin",
+    }).catch(() => null);
+    if (!r || r.status >= 500) {
+      // About ten minutes without an answer: the server is gone.
+      if (++misses > 200) return { body: {}, ok: false, status: r?.status ?? 0 };
+      continue;
+    }
+    misses = 0;
+    const b = (await r.json().catch(() => ({}))) as {
+      state?: string;
+      statusCode?: number;
+      project?: Project;
+      message?: string | string[];
+    };
+    if (!r.ok) return { body: b, ok: false, status: r.status };
+    if (b.state === "done") return { body: b, ok: true, status: 200 };
+    if (b.state === "failed") return { body: b, ok: false, status: b.statusCode ?? 500 };
+  }
+}
+
 /**
  * Purpose: upload a `.mslab` file as the raw request body. A file larger than this MobSimLab opens is sent
  * without its largest downloadable data (fitMslab.ts). Output: the new project, what the server left out, the
@@ -343,21 +380,29 @@ async function importMslab(
       throw e;
     }
   }
+  // The server answers at once and goes on opening the file: a large file takes minutes, longer than a reverse
+  // proxy waits for an answer. An older server answers when it is done.
   const res = await fetch(`${base}/import`, {
     method: "POST",
     credentials: "same-origin",
-    headers: { "Content-Type": "application/octet-stream", "X-CSRF-Token": csrf },
+    headers: { "Content-Type": "application/octet-stream", "X-CSRF-Token": csrf, Prefer: "respond-async" },
     body: file,
   });
-  const body = (await res.json().catch(() => ({}))) as {
+  type Answer = {
     project?: Project;
     skipped?: string[];
     queued?: string[];
     message?: string | string[];
+    job?: string;
+    state?: "running" | "done" | "failed";
   };
-  if (!res.ok || !body.project) {
+  let body = (await res.json().catch(() => ({}))) as Answer;
+  let ok = res.ok;
+  let status = res.status;
+  if (res.status === 202 && body.job) ({ body, ok, status } = await importJob(body.job));
+  if (!ok || !body.project) {
     const m = Array.isArray(body.message) ? body.message.join("; ") : body.message;
-    throw withApiMsg(new Error(m ?? `POST ${base}/import failed: ${res.status}`), body);
+    throw withApiMsg(new Error(m ?? `POST ${base}/import failed: ${status}`), body);
   }
   return {
     project: body.project,
