@@ -488,6 +488,21 @@ export const editorsMr = {
   "rail.takeover.donePlaces": "{stations} स्थानके आणि {switches} रूळबदलांसह.",
   "rail.takeover.threeWay":
     "हा रूळबदल आणि त्याच्या शेजारचा OpenStreetMap मधील तीन-मार्गी रूळबदलाऐवजी आहेत, जो कॅटलॉगमध्ये नाही. ते तपासा.",
+  "rail.osmChanges.title": "घेतलेल्या रुळांखाली OpenStreetMap बदलले ({count})",
+  "rail.osmChanges.intro":
+    "प्रकल्पाचे OpenStreetMap आयात ताजे केले असून ते रूळ ज्यावरून घेतले त्यापेक्षा वेगळे आहे. काहीही बदलले नाही. प्रत्येक रूळ तपासा, मग तो तपासला म्हणून चिन्हांकित करा.",
+  "rail.osmChanges.track": "रूळ {id}",
+  "rail.osmChanges.deleted": "हटवलेले OSM मार्ग: {count}",
+  "rail.osmChanges.geometry": "आकार बदललेले OSM मार्ग: {count}",
+  "rail.osmChanges.tags": "टॅग बदललेले OSM मार्ग: {count}",
+  "rail.osmChanges.split": "रुळालगत नवे OSM मार्ग (एक मार्ग विभागला): {count}",
+  "rail.osmChanges.neighbours": "रुळाला जोडणारे नवे OSM मार्ग: {count}",
+  "rail.osmChanges.status": "OSM मध्ये आता स्थिती: {status}",
+  "rail.osmChanges.speed": "OSM मध्ये आता वेगमर्यादा: {speed}",
+  "rail.osmChanges.gauge": "OSM मध्ये आता गेज: {gauge}",
+  "rail.osmChanges.notTagged": "टॅग नाही",
+  "rail.osmChanges.checked": "तपासले",
+  "rail.osmChanges.allChecked": "सर्व तपासले म्हणून चिन्हांकित करा",
   "rail.edit.joinModes": "वेगवेगळ्या प्रकारांचे रूळ एका रूळात जोडता येत नाहीत. आधी दोघांना एकच प्रकार द्या.",
   "rail.tool.split": "रूळ विभागा किंवा जोडा",
   "rail.hint.split":

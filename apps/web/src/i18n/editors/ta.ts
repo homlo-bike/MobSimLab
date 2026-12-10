@@ -508,6 +508,21 @@ export const editorsTa = {
   "rail.takeover.donePlaces": "{stations} நிலையங்கள், {switches} தடமாற்றிகளுடன்.",
   "rail.takeover.threeWay":
     "இந்தத் தடமாற்றியும் அருகிலுள்ளதும் OpenStreetMap இல் உள்ள, பட்டியலில் இல்லாத மூவழித் தடமாற்றிக்குப் பதிலாக உள்ளன. அவற்றைச் சரிபார்க்கவும்.",
+  "rail.osmChanges.title": "எடுத்துக்கொண்ட தடங்களின் கீழ் OpenStreetMap மாறியது ({count})",
+  "rail.osmChanges.intro":
+    "திட்டத்தின் OpenStreetMap இறக்குமதி புதுப்பிக்கப்பட்டது; இந்தத் தடங்கள் எடுக்கப்பட்டதிலிருந்து அது வேறுபடுகிறது. எதுவும் மாற்றப்படவில்லை. ஒவ்வொரு தடத்தையும் சரிபார்த்து, சரிபார்க்கப்பட்டது எனக் குறியிடுங்கள்.",
+  "rail.osmChanges.track": "தடம் {id}",
+  "rail.osmChanges.deleted": "நீக்கப்பட்ட OSM வழிகள்: {count}",
+  "rail.osmChanges.geometry": "வடிவம் மாறிய OSM வழிகள்: {count}",
+  "rail.osmChanges.tags": "குறிச்சொற்கள் மாறிய OSM வழிகள்: {count}",
+  "rail.osmChanges.split": "தடத்தின் வழியே புதிய OSM வழிகள் (ஒரு வழி பிரிக்கப்பட்டது): {count}",
+  "rail.osmChanges.neighbours": "தடத்துடன் இணையும் புதிய OSM வழிகள்: {count}",
+  "rail.osmChanges.status": "OSM இல் இப்போது நிலை: {status}",
+  "rail.osmChanges.speed": "OSM இல் இப்போது வேக வரம்பு: {speed}",
+  "rail.osmChanges.gauge": "OSM இல் இப்போது அகலம்: {gauge}",
+  "rail.osmChanges.notTagged": "குறிக்கப்படவில்லை",
+  "rail.osmChanges.checked": "சரிபார்க்கப்பட்டது",
+  "rail.osmChanges.allChecked": "அனைத்தையும் சரிபார்க்கப்பட்டதாகக் குறி",
   "rail.edit.joinModes":
     "வெவ்வேறு வகைத் தடங்களை ஒரே தடமாக இணைக்க முடியாது. முதலில் இரண்டுக்கும் ஒரே வகையைக் கொடுங்கள்.",
   "rail.tool.split": "தடத்தைப் பிரி அல்லது இணை",

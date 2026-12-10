@@ -492,6 +492,21 @@ export const editorsSw = {
   "rail.takeover.donePlaces": "Pamoja na stesheni {stations} na swichi {switches}.",
   "rail.takeover.threeWay":
     "Swichi hii na iliyo kando yake zinawakilisha swichi ya njia tatu katika OpenStreetMap ambayo katalogi haina. Zikague.",
+  "rail.osmChanges.title": "OpenStreetMap imebadilika chini ya njia zilizochukuliwa ({count})",
+  "rail.osmChanges.intro":
+    "Uingizaji wa OpenStreetMap wa mradi umesasishwa na unatofautiana na ule ambao njia hizi zilichukuliwa kutoka. Hakuna kilichobadilishwa. Kagua kila njia, kisha uiweke alama kuwa imekaguliwa.",
+  "rail.osmChanges.track": "Njia {id}",
+  "rail.osmChanges.deleted": "Njia za OSM zilizofutwa: {count}",
+  "rail.osmChanges.geometry": "Njia za OSM zilizobadilika umbo: {count}",
+  "rail.osmChanges.tags": "Njia za OSM zilizobadilika lebo: {count}",
+  "rail.osmChanges.split": "Njia mpya za OSM kando ya njia (njia moja iligawanywa): {count}",
+  "rail.osmChanges.neighbours": "Njia mpya za OSM zinazounganika na njia: {count}",
+  "rail.osmChanges.status": "Hali katika OSM sasa: {status}",
+  "rail.osmChanges.speed": "Kikomo cha kasi katika OSM sasa: {speed}",
+  "rail.osmChanges.gauge": "Upana wa reli katika OSM sasa: {gauge}",
+  "rail.osmChanges.notTagged": "haijawekwa lebo",
+  "rail.osmChanges.checked": "Imekaguliwa",
+  "rail.osmChanges.allChecked": "Weka zote alama kuwa zimekaguliwa",
   "rail.edit.joinModes":
     "Njia za aina tofauti haziwezi kuunganishwa kuwa njia moja. Kwanza zipe zote aina moja.",
   "rail.tool.split": "Gawanya au unganisha njia",

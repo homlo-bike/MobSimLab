@@ -468,6 +468,21 @@ export const editorsJa = {
   "rail.takeover.donePlaces": "駅 {stations} か所、分岐器 {switches} 基を含みます。",
   "rail.takeover.threeWay":
     "この分岐器と隣の分岐器は、カタログにない OpenStreetMap の三枝分岐器の代わりです。確認してください。",
+  "rail.osmChanges.title": "引き継いだ線路の下で OpenStreetMap が変わりました ({count})",
+  "rail.osmChanges.intro":
+    "プロジェクトの OpenStreetMap インポートが更新され、これらの線路を引き継いだ時点とは異なります。何も変更していません。各線路を確認してから、確認済みにしてください。",
+  "rail.osmChanges.track": "線路 {id}",
+  "rail.osmChanges.deleted": "削除された OSM ウェイ: {count}",
+  "rail.osmChanges.geometry": "形状が変わった OSM ウェイ: {count}",
+  "rail.osmChanges.tags": "タグが変わった OSM ウェイ: {count}",
+  "rail.osmChanges.split": "線路沿いの新しい OSM ウェイ (ウェイが分割された): {count}",
+  "rail.osmChanges.neighbours": "線路に接続する新しい OSM ウェイ: {count}",
+  "rail.osmChanges.status": "現在の OSM の状態: {status}",
+  "rail.osmChanges.speed": "現在の OSM の制限速度: {speed}",
+  "rail.osmChanges.gauge": "現在の OSM の軌間: {gauge}",
+  "rail.osmChanges.notTagged": "タグなし",
+  "rail.osmChanges.checked": "確認済み",
+  "rail.osmChanges.allChecked": "すべて確認済みにする",
   "rail.edit.joinModes": "種別の異なる線路は1本に接続できません。先に両方を同じ種別にしてください。",
   "rail.tool.split": "線路の分割・接続",
   "rail.hint.split":

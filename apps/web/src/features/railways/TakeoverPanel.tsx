@@ -6,7 +6,7 @@ import type { MessageKey } from "../../i18n/messages";
 import type { RailEditorEngine } from "./editorEngine";
 import { RAIL_MODES } from "./modes";
 import { field, Section } from "./panelControls";
-import { lineKey, summary, TAKEOVER_STATUSES, takenWays } from "./takeover";
+import { lineKey, railAreaXml, summary, TAKEOVER_STATUSES, takenWays } from "./takeover";
 import type { LonLat, Network, RailMode, TakeoverLine, TakeoverPlan } from "./types";
 
 const SOURCE = "rail-takeover";
@@ -23,7 +23,7 @@ const KINDS: { id: string; label: MessageKey }[] = [
   { id: "subway", label: "rail.takeover.kind.subway" },
 ];
 
-/** The project's railways, read once per project and page: reading a national network takes a moment. */
+/** Whether the project's railways (read once per project, import and page) are in the engine. */
 const loaded = new Map<string, Promise<boolean>>();
 
 /** Purpose: draw the lines on offer, the chosen ones bold, the others faint; null removes them. */
@@ -64,7 +64,8 @@ function drawLines(map: MapLibreMap, lines: readonly TakeoverLine[] | null, off:
  * all, or each line's own proposed from OSM; whether the stations and switches OSM has on them come too (then
  * lines run on through junctions, and the panel counts the stations and switches); and the button that takes them
  * over as tracks.
- * Inputs: the map, the engine, the drawing, the project area's rings, the key the railways are read once under,
+ * Inputs: the map, the engine, the drawing, the project area's rings, the key the railways are read once under
+ * (the project and its OSM import),
  * how to read them (null: none), and `onTakeOver` with the chosen lines, the mode and the plan of stations and
  * switches (null: tracks only).
  * Side effects: reads the project's railways into the engine; draws the lines on the map while open.
@@ -102,7 +103,7 @@ export function TakeoverPanel({
     let alive = true;
     let p = loaded.get(areaKey);
     if (!p) {
-      p = fetchArea().then(async (xml) => {
+      p = railAreaXml(areaKey, fetchArea).then(async (xml) => {
         if (xml == null) return false;
         await engine.addRailTile(xml);
         return true;

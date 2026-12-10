@@ -11,6 +11,7 @@ import type {
   RailEngineLoader,
   RailView,
   ServicePublication,
+  OsmChange,
   TakeoverLine,
   TakeoverPlan,
 } from "./types";
@@ -111,6 +112,10 @@ export const loadRailEngine: RailEngineLoader = async () => {
       ) as TakeoverLine[],
     takeoverPlan: ([lon, lat], lines) =>
       JSON.parse(d().takeover_plan(lon, lat, JSON.stringify(lines))) as TakeoverPlan,
+    takeoverChanges: (xml, tracks, taken) =>
+      JSON.parse(
+        wasm.RailDesigner.takeover_changes(xml, JSON.stringify(tracks), JSON.stringify(taken)),
+      ) as OsmChange[],
     setStreetSetups: (s) => {
       const j = JSON.stringify(s);
       c.change(`setups\u0000${j}`, (e) => e.set_street_setups(j));

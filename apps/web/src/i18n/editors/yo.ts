@@ -472,6 +472,21 @@ export const editorsYo = {
   "rail.takeover.donePlaces": "Pẹ̀lú ibùdókọ̀ {stations} àti ìyípadà ọ̀nà {switches}.",
   "rail.takeover.threeWay":
     "Ìyípadà ọ̀nà yìí àti èyí tó wà lẹ́gbẹ̀ẹ́ rẹ̀ dúró fún ìyípadà ọ̀nà ọ̀nà-mẹ́ta ní OpenStreetMap tí kò sí nínú àkójọ. Ṣàyẹ̀wò wọn.",
+  "rail.osmChanges.title": "OpenStreetMap ti yipada lábẹ́ àwọn ọ̀nà ọkọ̀ ojú irin tí a gbà ({count})",
+  "rail.osmChanges.intro":
+    "A ti sọ ìkówọlé OpenStreetMap iṣẹ́ náà dọ̀tun, ó sì yàtọ̀ sí èyí tí a ti gba àwọn ọ̀nà wọ̀nyí. Kò sí ohun tí a yípadà. Ṣàyẹ̀wò ọ̀nà kọ̀ọ̀kan, lẹ́yìn náà sàmì sí i pé a ti ṣàyẹ̀wò rẹ̀.",
+  "rail.osmChanges.track": "Ọ̀nà {id}",
+  "rail.osmChanges.deleted": "Àwọn ọ̀nà OSM tí a parẹ́: {count}",
+  "rail.osmChanges.geometry": "Àwọn ọ̀nà OSM tí ìrísí wọn yípadà: {count}",
+  "rail.osmChanges.tags": "Àwọn ọ̀nà OSM tí àmì wọn yípadà: {count}",
+  "rail.osmChanges.split": "Àwọn ọ̀nà OSM tuntun lẹ́gbẹ̀ẹ́ ọ̀nà náà (a pín ọ̀nà kan): {count}",
+  "rail.osmChanges.neighbours": "Àwọn ọ̀nà OSM tuntun tí ó so mọ́ ọ̀nà náà: {count}",
+  "rail.osmChanges.status": "Ipò ní OSM báyìí: {status}",
+  "rail.osmChanges.speed": "Òpin ìyára ní OSM báyìí: {speed}",
+  "rail.osmChanges.gauge": "Fífẹ̀ ọ̀nà ní OSM báyìí: {gauge}",
+  "rail.osmChanges.notTagged": "kò ní àmì",
+  "rail.osmChanges.checked": "A ti ṣàyẹ̀wò",
+  "rail.osmChanges.allChecked": "Sàmì sí gbogbo wọn pé a ti ṣàyẹ̀wò",
   "rail.edit.joinModes": "A kò lè so ọ̀nà tí irú wọn yàtọ̀ pọ̀ di ọ̀nà kan. Kọ́kọ́ fún méjèèjì ní irú kan náà.",
   "rail.tool.split": "Pín tàbí so ọ̀nà ojú irin pọ̀",
   "rail.hint.split":

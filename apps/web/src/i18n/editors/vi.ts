@@ -473,6 +473,21 @@ export const editorsVi = {
   "rail.takeover.donePlaces": "Cùng {stations} nhà ga và {switches} ghi.",
   "rail.takeover.threeWay":
     "Ghi này và ghi bên cạnh thay cho một ghi ba ngả trong OpenStreetMap mà danh mục không có. Hãy kiểm tra chúng.",
+  "rail.osmChanges.title": "OpenStreetMap đã thay đổi dưới các đường ray đã tiếp nhận ({count})",
+  "rail.osmChanges.intro":
+    "Bản nhập OpenStreetMap của dự án đã được làm mới và khác với dữ liệu mà các đường ray này được tiếp nhận. Không có gì bị thay đổi. Hãy kiểm tra từng đường ray rồi đánh dấu là đã kiểm tra.",
+  "rail.osmChanges.track": "Đường ray {id}",
+  "rail.osmChanges.deleted": "Đường OSM đã bị xóa: {count}",
+  "rail.osmChanges.geometry": "Đường OSM thay đổi hình dạng: {count}",
+  "rail.osmChanges.tags": "Đường OSM thay đổi thẻ: {count}",
+  "rail.osmChanges.split": "Đường OSM mới dọc theo đường ray (một đường đã bị tách): {count}",
+  "rail.osmChanges.neighbours": "Đường OSM mới nối vào đường ray: {count}",
+  "rail.osmChanges.status": "Trạng thái trên OSM hiện nay: {status}",
+  "rail.osmChanges.speed": "Tốc độ tối đa trên OSM hiện nay: {speed}",
+  "rail.osmChanges.gauge": "Khổ đường trên OSM hiện nay: {gauge}",
+  "rail.osmChanges.notTagged": "chưa gắn thẻ",
+  "rail.osmChanges.checked": "Đã kiểm tra",
+  "rail.osmChanges.allChecked": "Đánh dấu tất cả là đã kiểm tra",
   "rail.edit.joinModes":
     "Không thể nối các đường ray khác loại hình thành một đường ray. Hãy đặt cùng loại hình cho cả hai trước.",
   "rail.tool.split": "Tách hoặc nối đường ray",

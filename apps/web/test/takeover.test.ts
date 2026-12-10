@@ -3,8 +3,18 @@ import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
 import { loadRailEngine } from "../src/features/railways/engine";
-import { powerOf, summary, takeOver, takeOverWithPlan, takenWays } from "../src/features/railways/takeover";
+import {
+  importRefreshed,
+  markChecked,
+  powerOf,
+  summary,
+  takenTracks,
+  takeOver,
+  takeOverWithPlan,
+  takenWays,
+} from "../src/features/railways/takeover";
 import type { Network, RailEngine } from "../src/features/railways/types";
+import { railwayChange, railwayExisting } from "../src/server/railEdit";
 
 beforeAll(async () => {
   const file = resolve(__dirname, "../src/wasm/rail-design/rail_design_wasm_bg.wasm");
@@ -137,6 +147,109 @@ describe("taking existing railways over", () => {
       takeOver(empty(), lines, "tram", "2026-12-09").doc.tracks.every((t) => t.mode === "tram" || !t.mode),
     ).toBe(true);
     expect(powerOf("rail")).toBe("third_rail");
+  });
+
+  it("lists what a refreshed OSM import changed under taken-over tracks, and changes nothing", () => {
+    const main = { railway: "rail", usage: "main", name: "Rhine Line", electrified: "contact_line" };
+    const before = osm([
+      [1, 100, main, bend(0)],
+      [2, 300, main, bend(4.5).reverse()],
+      [
+        3,
+        500,
+        { railway: "tram" },
+        [
+          [0, 3000],
+          [800, 3000],
+        ],
+      ],
+    ]);
+    const lines = e.takeoverLines!(ORIGIN, [], { statuses: ["active"] });
+    const { doc } = takeOver(empty(), lines, null, "2026-12-09", "import-1");
+    expect(doc.tracks[0]!.osm_source).toMatchObject({ osm_import: "import-1" });
+    expect(doc.tracks[0]!.osm_source!.marks).toHaveLength(2);
+    expect(importRefreshed(doc, "import-1")).toBe(false);
+    expect(importRefreshed(doc, "import-2")).toBe(true);
+    const taken = [...takenWays(doc)];
+    // The same import lists nothing.
+    expect(e.takeoverChanges!(before, takenTracks(doc), taken)).toEqual([]);
+    // The new import: way 2 deleted, the tram is disused now, and a siding joins the main line half way.
+    const pts = bend(0);
+    const after = osm([
+      [1, 100, main, pts],
+      [
+        3,
+        500,
+        { railway: "disused", "disused:railway": "tram" },
+        [
+          [0, 3000],
+          [800, 3000],
+        ],
+      ],
+      [9, 900, { railway: "rail", service: "siding" }, [pts[10]!, [pts[10]![0], -200]]],
+    ])
+      .replace('<node id="900"', '<node id="110"')
+      .replace('<nd ref="900"/>', '<nd ref="110"/>');
+    const changes = e.takeoverChanges!(after, takenTracks(doc), taken);
+    expect(changes.map((c) => [c.track, c.deleted, c.tags, c.neighbours, c.now])).toEqual([
+      [1, [2], [], [9], {}],
+      [2, [], [3], [], { status: "disused" }],
+    ]);
+    // Checked: compared with the new import from then on; the tracks themselves stay as they were.
+    const checked = markChecked(doc, changes, "import-2", true);
+    expect(checked.tracks.map((t) => [t.points, t.tracks, t.mode])).toEqual(
+      doc.tracks.map((t) => [t.points, t.tracks, t.mode]),
+    );
+    expect(checked.tracks[1]!.osm_source).toMatchObject({ status: "disused", osm_import: "import-2" });
+    expect(importRefreshed(checked, "import-2")).toBe(false);
+    expect(e.takeoverChanges!(after, takenTracks(checked), taken)).toEqual([]);
+  });
+
+  it("are listed and taken over for an agent as the tool does", async () => {
+    const main = { railway: "rail", usage: "main", name: "Rhine Line", electrified: "contact_line" };
+    const xml = osm([
+      [1, 100, main, bend(0)],
+      [2, 300, main, bend(4.5).reverse()],
+      [
+        3,
+        500,
+        { railway: "tram" },
+        [
+          [0, 3000],
+          [800, 3000],
+        ],
+      ],
+    ]);
+    const area = [[deg(-2000, -2000), deg(3000, -2000), deg(3000, 4000), deg(-2000, 4000)]];
+    const railArea = async () => ({ xml, importId: "imp-1", area });
+    const listed = (await railwayExisting(null, {}, railArea))!;
+    expect(listed.osm_import).toBe("imp-1");
+    expect(listed.lines.map((l) => [l.name, l.kind, l.tracks])).toEqual([
+      ["Rhine Line", "rail", 2],
+      ["", "tram", 1],
+    ]);
+    const tram = listed.lines[1]!.key;
+    const heights = async (pts: [number, number][]) => pts.map(() => 100);
+    const r = await railwayChange(
+      null,
+      null,
+      { action: "take_over", lines: [tram], mode: "light_rail" },
+      heights,
+      railArea,
+    );
+    expect(r.doc.mode).toBe("light_rail");
+    expect(r.doc.tracks).toHaveLength(1);
+    expect(r.doc.tracks[0]).toMatchObject({ osm_ways: [3], osm_source: { osm_import: "imp-1" } });
+    // Taken over: not offered again, and nothing has changed under it.
+    const again = (await railwayExisting(r.doc, {}, railArea))!;
+    expect(again.lines.map((l) => l.kind)).toEqual(["rail"]);
+    expect(again.osm_changes).toEqual([]);
+    await expect(
+      railwayChange(r.doc, null, { action: "take_over", lines: [tram] }, heights, railArea),
+    ).rejects.toThrow(/no line on offer/);
+    await expect(
+      railwayChange(null, null, { action: "take_over" }, heights, async () => null),
+    ).rejects.toThrow(/no OpenStreetMap import/);
   });
 });
 

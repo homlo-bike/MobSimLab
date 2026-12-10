@@ -497,6 +497,21 @@ export const editorsNl = {
   "rail.takeover.donePlaces": "Met {stations} stations en {switches} wissels.",
   "rail.takeover.threeWay":
     "Deze wissel en de wissel ernaast staan voor een driewegwissel in OpenStreetMap, die de catalogus niet heeft. Controleer ze.",
+  "rail.osmChanges.title": "OpenStreetMap is veranderd onder overgenomen sporen ({count})",
+  "rail.osmChanges.intro":
+    "De OpenStreetMap-import van het project is vernieuwd en wijkt af van waaruit deze sporen zijn overgenomen. Er is niets veranderd. Controleer elk spoor en markeer het daarna als gecontroleerd.",
+  "rail.osmChanges.track": "Spoor {id}",
+  "rail.osmChanges.deleted": "Verwijderde OSM-wegen: {count}",
+  "rail.osmChanges.geometry": "OSM-wegen met gewijzigde vorm: {count}",
+  "rail.osmChanges.tags": "OSM-wegen met gewijzigde tags: {count}",
+  "rail.osmChanges.split": "Nieuwe OSM-wegen langs het spoor (een weg is gesplitst): {count}",
+  "rail.osmChanges.neighbours": "Nieuwe OSM-wegen die op het spoor aansluiten: {count}",
+  "rail.osmChanges.status": "Status in OSM nu: {status}",
+  "rail.osmChanges.speed": "Maximumsnelheid in OSM nu: {speed}",
+  "rail.osmChanges.gauge": "Spoorwijdte in OSM nu: {gauge}",
+  "rail.osmChanges.notTagged": "niet opgegeven",
+  "rail.osmChanges.checked": "Gecontroleerd",
+  "rail.osmChanges.allChecked": "Alles als gecontroleerd markeren",
   "rail.edit.joinModes":
     "Sporen van verschillende modaliteiten kunnen niet tot één spoor worden gekoppeld. Geef beide eerst dezelfde modaliteit.",
   "rail.tool.split": "Spoor splitsen of koppelen",

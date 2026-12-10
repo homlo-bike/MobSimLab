@@ -272,6 +272,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "accept_rail_finding",
         "withdraw_rail_finding",
         "publish_rail_timetable",
+        "list_existing_railways",
+        "take_over_existing_railways",
         "get_map_data_status",
         "import_osm",
         "import_elevation",

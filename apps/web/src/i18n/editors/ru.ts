@@ -535,6 +535,21 @@ export const editorsRu = {
   "rail.takeover.donePlaces": "Со станциями ({stations}) и стрелками ({switches}).",
   "rail.takeover.threeWay":
     "Эта стрелка и соседняя заменяют тройную стрелку из OpenStreetMap, которой нет в каталоге. Проверьте их.",
+  "rail.osmChanges.title": "OpenStreetMap изменилась под перенятыми путями ({count})",
+  "rail.osmChanges.intro":
+    "Импорт OpenStreetMap проекта обновлён и отличается от того, из которого были взяты эти пути. Ничего не изменено. Проверьте каждый путь и отметьте его как проверенный.",
+  "rail.osmChanges.track": "Путь {id}",
+  "rail.osmChanges.deleted": "Удалённые линии OSM: {count}",
+  "rail.osmChanges.geometry": "Линии OSM с изменённой формой: {count}",
+  "rail.osmChanges.tags": "Линии OSM с изменёнными тегами: {count}",
+  "rail.osmChanges.split": "Новые линии OSM вдоль пути (линия была разделена): {count}",
+  "rail.osmChanges.neighbours": "Новые линии OSM, примыкающие к пути: {count}",
+  "rail.osmChanges.status": "Статус в OSM сейчас: {status}",
+  "rail.osmChanges.speed": "Ограничение скорости в OSM сейчас: {speed}",
+  "rail.osmChanges.gauge": "Ширина колеи в OSM сейчас: {gauge}",
+  "rail.osmChanges.notTagged": "не указано",
+  "rail.osmChanges.checked": "Проверено",
+  "rail.osmChanges.allChecked": "Отметить все как проверенные",
   "rail.edit.joinModes":
     "Пути разных видов транспорта нельзя соединить в один путь. Сначала задайте обоим один вид.",
   "rail.tool.split": "Разделить или соединить путь",

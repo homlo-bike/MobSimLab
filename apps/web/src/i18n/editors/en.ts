@@ -509,6 +509,21 @@ export const editorsEn = {
   "rail.takeover.donePlaces": "With {stations} stations and {switches} switches.",
   "rail.takeover.threeWay":
     "This turnout and the one next to it stand for a three-way switch in OpenStreetMap, which the catalogue does not have. Check them.",
+  "rail.osmChanges.title": "OpenStreetMap changed under taken-over tracks ({count})",
+  "rail.osmChanges.intro":
+    "The project's OpenStreetMap import was refreshed and differs from what these tracks were taken over from. Nothing was changed. Check each track, then mark it as checked.",
+  "rail.osmChanges.track": "Track {id}",
+  "rail.osmChanges.deleted": "OSM ways deleted: {count}",
+  "rail.osmChanges.geometry": "OSM ways reshaped: {count}",
+  "rail.osmChanges.tags": "OSM ways with changed tags: {count}",
+  "rail.osmChanges.split": "New OSM ways along the track (a way was split): {count}",
+  "rail.osmChanges.neighbours": "New OSM ways joining the track: {count}",
+  "rail.osmChanges.status": "Status in OSM now: {status}",
+  "rail.osmChanges.speed": "Speed limit in OSM now: {speed}",
+  "rail.osmChanges.gauge": "Gauge in OSM now: {gauge}",
+  "rail.osmChanges.notTagged": "not tagged",
+  "rail.osmChanges.checked": "Checked",
+  "rail.osmChanges.allChecked": "Mark all as checked",
   "rail.edit.joinModes":
     "Tracks of different modes cannot be joined into one track. Give both the same mode first.",
   "rail.tool.split": "Split or join track",

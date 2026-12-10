@@ -41,6 +41,14 @@ import {
 } from "../features/railways/serviceLines";
 import { buildWithTerrain } from "../features/railways/terrainTiles";
 import { joinAtFreeEnds } from "../features/railways/trackEnds";
+import {
+  lineKey,
+  TAKEOVER_KINDS,
+  TAKEOVER_STATUSES,
+  takenTracks,
+  takenWays,
+  takeOver,
+} from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
 import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
@@ -52,6 +60,7 @@ import type {
   Level,
   LonLat,
   Network,
+  OsmChange,
   Pi,
   Power,
   RailEngine,
@@ -63,6 +72,7 @@ import type {
   StorageRole,
   Structure,
   SwitchKind,
+  TakeoverLine,
   Track,
   TrackUse,
   TunnelMethod,
@@ -187,7 +197,57 @@ export type RailEditAsk =
   | { action: "withdraw_finding"; finding: AcceptAt }
   | ({ action: "add_line" } & LineProps)
   | ({ action: "change_line"; line: string } & LineProps)
-  | { action: "remove_line"; line: string };
+  | { action: "remove_line"; line: string }
+  | ({ action: "take_over" } & TakeoverAsk);
+
+/** Which existing railways of the project's OSM import an agent takes over, as the tool's filters choose them. */
+export interface TakeoverAsk {
+  /** OSM statuses to take (`active`, `construction`, `disused`, `abandoned`, `preserved`); absent: all. */
+  statuses?: string[];
+  /** OSM railway kinds to take (`rail`, `narrow_gauge`, `light_rail`, `tram`, `subway`); absent: all. */
+  kinds?: string[];
+  /** Only these lines (their keys from `railwayExisting`); absent: every line the filters keep. */
+  lines?: number[];
+  /** One mode for all; absent or null: each line's own, proposed from OSM. */
+  mode?: RailMode | null;
+}
+
+/** Every railway of the project's OSM import, the import's ID and the project area's rings. */
+export interface RailArea {
+  xml: string;
+  importId: string;
+  area: LonLat[][];
+}
+
+/** Purpose: the middle of the project area's box, as the origin of a new drawing; null without an area. */
+function areaMiddle(area: readonly (readonly LonLat[])[]): LonLat | null {
+  const pts = area.flat();
+  if (!pts.length) return null;
+  const lon = pts.map((p) => p[0]);
+  const lat = pts.map((p) => p[1]);
+  return [(Math.min(...lon) + Math.max(...lon)) / 2, (Math.min(...lat) + Math.max(...lat)) / 2];
+}
+
+/**
+ * Purpose: the existing lines the take-over tool offers on a drawing: the railways of the import inside the
+ * project area that the filters keep, without those the drawing has taken over. Call with the import's railways
+ * added to the engine.
+ */
+function linesOnOffer(
+  e: RailEngine,
+  doc: Network,
+  area: readonly (readonly LonLat[])[],
+  ask: TakeoverAsk,
+): TakeoverLine[] {
+  if (!e.takeoverLines) throw new Error("this engine cannot take existing railways over");
+  const taken = takenWays(doc);
+  return e
+    .takeoverLines(doc.origin, area, {
+      statuses: ask.statuses ?? [...TAKEOVER_STATUSES],
+      kinds: ask.kinds ?? [...TAKEOVER_KINDS],
+    })
+    .filter((l) => !l.ways.some((w) => taken.has(w)));
+}
 
 /** A finding of the railway tool. */
 export interface RailFinding {
@@ -222,6 +282,102 @@ export interface RailEditDone {
   line_problems: { line: string; problem: string }[];
   /** Why the ground heights did not load, or null: gradients and levels are then checked without them. */
   terrain: string | null;
+  /** Every track a take-over made, when it made several. */
+  made_ids?: number[];
+}
+
+/** An existing line on offer to take over, for an agent. */
+export interface RailExistingLine {
+  /** Its key: pass it to take over only some lines. */
+  key: number;
+  name: string;
+  kind: string;
+  status: string;
+  /** `siding`, `yard`, `spur` or `crossover`; empty for a running line. */
+  service: string;
+  usage: string;
+  proposed_mode: RailMode;
+  tracks: 1 | 2;
+  length_km: number;
+  gauge_mm: number | null;
+  electrified: string;
+  maxspeed_kmh: number | null;
+  /** What OSM does not say and the mode fills in. */
+  guessed: string[];
+  /** Largest distance from the OSM line to the fitted alignment, m. */
+  max_offset_m: number;
+  osm_ways: number;
+  /** Its two ends, [lon, lat]. */
+  from: LonLat;
+  to: LonLat;
+}
+
+/** What the take-over tool offers on the project, for an agent. */
+export interface RailExisting {
+  osm_import: string;
+  /** The lines the filters keep, at most `limit`, longest first. */
+  lines: RailExistingLine[];
+  /** How many lines the filters keep, and their length. */
+  total: number;
+  total_km: number;
+  /** What changed in OSM under tracks taken over before, as the railway panel lists it. */
+  osm_changes: (OsmChange & { name: string })[];
+}
+
+/**
+ * Purpose: the existing railways the railway tool's "Take over existing railway" offers on the project, with its
+ * status and kind filters, and what changed in OSM under the tracks taken over before (as the railway panel
+ * lists it after an OSM refresh; nothing is changed). Inputs: the saved railway (null when none), the filters and
+ * how many lines to list, and the project's OSM import. Output: null without an import.
+ */
+export async function railwayExisting(
+  railway: Network | null,
+  ask: { statuses?: string[]; kinds?: string[]; limit?: number },
+  railArea: () => Promise<RailArea | null>,
+): Promise<RailExisting | null> {
+  const osm = await railArea();
+  if (!osm) return null;
+  const e = await loadRailEngine();
+  try {
+    e.addRailTile(osm.xml);
+    const origin = railway?.origin ?? areaMiddle(osm.area) ?? [0, 0];
+    const doc = railway ?? emptyNetwork("metro", origin);
+    const offer = linesOnOffer(e, doc, osm.area, ask).sort((a, b) => b.length_m - a.length_m);
+    const ends = (l: TakeoverLine): [LonLat, LonLat] => [
+      l.osm_lonlat[0]!,
+      l.osm_lonlat[l.osm_lonlat.length - 1]!,
+    ];
+    const tracks = takenTracks(doc);
+    const changes =
+      tracks.length && e.takeoverChanges ? e.takeoverChanges(osm.xml, tracks, [...takenWays(doc)]) : [];
+    return {
+      osm_import: osm.importId,
+      lines: offer.slice(0, ask.limit ?? 200).map((l) => ({
+        key: lineKey(l),
+        name: l.name,
+        kind: l.kind,
+        status: l.status,
+        service: l.service,
+        usage: l.usage,
+        proposed_mode: l.mode,
+        tracks: l.tracks,
+        length_km: round(l.length_m / 1000, 3),
+        gauge_mm: l.gauge_mm,
+        electrified: l.electrified,
+        maxspeed_kmh: l.maxspeed_kmh,
+        guessed: l.guessed,
+        max_offset_m: round(l.max_offset_m, 1),
+        osm_ways: l.ways.length,
+        from: ends(l)[0],
+        to: ends(l)[1],
+      })),
+      total: offer.length,
+      total_km: round(offer.reduce((s, l) => s + l.length_m, 0) / 1000, 1),
+      osm_changes: changes.map((c) => ({ ...c, name: doc.tracks.find((t) => t.id === c.track)?.name ?? "" })),
+    };
+  } finally {
+    e.dispose();
+  }
 }
 
 /** Most findings given back. */
@@ -371,13 +527,30 @@ export async function railwayChange(
   prefs: PreferencesDoc | null,
   ask: RailEditAsk,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  railArea?: () => Promise<RailArea | null>,
 ): Promise<RailEditDone> {
   const e = await loadRailEngine();
   try {
+    // Taking existing railways over reads the project's OSM import first.
+    let osm: RailArea | null = null;
+    if (ask.action === "take_over") {
+      osm = railArea ? await railArea() : null;
+      if (!osm)
+        throw new Error(
+          "the project has no OpenStreetMap import to take existing railways over from; import it first (import_osm or set_project_area)",
+        );
+      e.addRailTile(osm.xml);
+    }
     let doc: Network;
     if (!railway || (!railway.stations.length && !railway.tracks.length && !(railway.lines?.length ?? 0))) {
       const first =
-        ask.action === "add_station" ? ask.lonlat : ask.action === "add_track" ? endLonLat(ask.from) : null;
+        ask.action === "add_station"
+          ? ask.lonlat
+          : ask.action === "add_track"
+            ? endLonLat(ask.from)
+            : osm
+              ? areaMiddle(osm.area)
+              : null;
       if (!first) throw new Error("the project has no railway yet: add a station or a track first");
       doc =
         railway && railway.stations.length + railway.tracks.length === 0 && railway.origin
@@ -385,7 +558,12 @@ export async function railwayChange(
               ...railway,
               ...(ask.action === "add_station" && ask.network_mode ? { mode: ask.network_mode } : {}),
             }
-          : emptyNetwork((ask.action === "add_station" && ask.network_mode) || "metro", first);
+          : emptyNetwork(
+              (ask.action === "add_station" && ask.network_mode) ||
+                (ask.action === "take_over" && ask.mode) ||
+                "metro",
+              first,
+            );
     } else doc = structuredClone(railway);
     const before = railway;
     const local = (ll: LonLat): [number, number] => e.toLocal(doc.origin, ll);
@@ -435,6 +613,7 @@ export async function railwayChange(
         return { x, y, level };
       });
     let made: number | string | null = null;
+    let madeIds: number[] | undefined;
 
     switch (ask.action) {
       case "add_station": {
@@ -788,12 +967,41 @@ export async function railwayChange(
       case "remove_line":
         doc = removeLine(doc, line(ask.line).id);
         break;
+      case "take_over": {
+        const offer = linesOnOffer(e, doc, osm!.area, ask);
+        let lines = offer;
+        if (ask.lines?.length) {
+          const by = new Map(offer.map((l) => [lineKey(l), l]));
+          const missing = ask.lines.filter((k) => !by.has(k));
+          if (missing.length)
+            throw new Error(
+              `no line on offer has the key ${missing.join(", ")}; list_existing_railways gives the keys of the lines the filters keep (lines already taken over are not offered)`,
+            );
+          lines = [...new Set(ask.lines)].map((k) => by.get(k)!);
+        }
+        if (!lines.length)
+          throw new Error(
+            "no existing railway of the project area is left to take over with these filters (taken-over lines are not offered again)",
+          );
+        const r = takeOver(
+          doc,
+          lines,
+          ask.mode ?? null,
+          new Date().toISOString().slice(0, 10),
+          osm!.importId,
+        );
+        doc = r.doc;
+        made = r.ids[0] ?? null;
+        madeIds = r.ids;
+        break;
+      }
     }
     doc = rememberIds(before, doc);
     const { view, terrain } = await buildIt(e, doc, heights);
     // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
     const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
-    return done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
+    const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
+    return madeIds && madeIds.length > 1 ? { ...out, made_ids: madeIds } : out;
   } finally {
     e.dispose();
   }

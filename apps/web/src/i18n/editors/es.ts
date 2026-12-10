@@ -497,6 +497,21 @@ export const editorsEs = {
   "rail.takeover.donePlaces": "Con {stations} estaciones y {switches} desvíos.",
   "rail.takeover.threeWay":
     "Este desvío y el contiguo representan un desvío triple de OpenStreetMap, que el catálogo no tiene. Revíselos.",
+  "rail.osmChanges.title": "OpenStreetMap cambió bajo vías incorporadas ({count})",
+  "rail.osmChanges.intro":
+    "La importación de OpenStreetMap del proyecto se actualizó y difiere de aquello de lo que se incorporaron estas vías. No se cambió nada. Revise cada vía y márquela como revisada.",
+  "rail.osmChanges.track": "Vía {id}",
+  "rail.osmChanges.deleted": "Vías OSM eliminadas: {count}",
+  "rail.osmChanges.geometry": "Vías OSM con forma cambiada: {count}",
+  "rail.osmChanges.tags": "Vías OSM con etiquetas cambiadas: {count}",
+  "rail.osmChanges.split": "Nuevas vías OSM a lo largo de la vía (se dividió una vía): {count}",
+  "rail.osmChanges.neighbours": "Nuevas vías OSM que se unen a la vía: {count}",
+  "rail.osmChanges.status": "Estado en OSM ahora: {status}",
+  "rail.osmChanges.speed": "Velocidad máxima en OSM ahora: {speed}",
+  "rail.osmChanges.gauge": "Ancho de vía en OSM ahora: {gauge}",
+  "rail.osmChanges.notTagged": "sin etiquetar",
+  "rail.osmChanges.checked": "Revisada",
+  "rail.osmChanges.allChecked": "Marcar todas como revisadas",
   "rail.edit.joinModes":
     "No se pueden unir en una sola vía vías de modos distintos. Dé primero a ambas el mismo modo.",
   "rail.tool.split": "Dividir o unir vía",

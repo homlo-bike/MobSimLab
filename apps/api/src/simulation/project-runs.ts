@@ -125,6 +125,17 @@ export interface RailwayDone {
   findings: { severity: string; text: string; element: number | null; at: [number, number] | null }[];
   line_problems: { line: string; problem: string }[];
   terrain: string | null;
+  /** Every track a take-over made, when it made several. */
+  made_ids?: number[];
+}
+
+/** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
+export interface RailwayExisting {
+  osm_import: string;
+  lines: Record<string, unknown>[];
+  total: number;
+  total_km: number;
+  osm_changes: Record<string, unknown>[];
 }
 
 /** A railway change as saved. */
@@ -200,6 +211,7 @@ const api = {
   depths: call("depths"),
   populationGrid: call("populationGrid"),
   streetTile: call("streetTile"),
+  railArea: call("railArea"),
 };
 (async () => {
   try {
@@ -708,6 +720,12 @@ export class ProjectRunsService {
           if (!this.people) throw new Error("population data is not available");
           const b = (args[0] as number[]).map(Number) as [number, number, number, number];
           return await this.people.gridFor(b, projectId);
+        }
+        case "railArea": {
+          // As the rail area route answers the page's take-over tool, with the import and the project area.
+          const got = await this.streets.railAreaWithImport(projectId);
+          const area = this.db ? await projectArea(this.db, projectId) : null;
+          return got ? { ...got, area: (area?.polygons ?? []).map((p) => p.ring) } : null;
         }
         case "streetTile": {
           const [x, y] = [Number(args[0]), Number(args[1])];
@@ -1626,11 +1644,36 @@ export class ProjectRunsService {
       version: saved.version,
       updatedAt: saved.updatedAt,
       made: done.made,
+      ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
       terrain: done.terrain,
     };
+  }
+
+  /**
+   * Purpose: the existing railways of the project's OpenStreetMap import that the railway tool's "Take over
+   * existing railway" offers (the bundle's `railwayExisting`), with its filters, and what changed in OSM under the
+   * tracks taken over before. Output: null without an OSM import.
+   * Throws: the projects service's refusal; 400 when it could not be read; 503 when the bundle is missing.
+   */
+  async railwayExisting(
+    actor: ProjectActor,
+    projectId: string,
+    ask: { statuses?: string[]; kinds?: string[]; limit?: number },
+  ): Promise<RailwayExisting | null> {
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    const plugins = await this.plugins.forProject(actor, projectId);
+    try {
+      return await buildInThread("railwayExisting", [docs, plugins, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(
+        `the existing railways could not be read: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
   }
 
   /**
