@@ -7,6 +7,7 @@ import {
   NotFoundException,
   Optional,
 } from "@nestjs/common";
+import { sql } from "kysely";
 import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
 import { type Participants, projectParticipants } from "../projects/participants";
@@ -302,6 +303,57 @@ export class AgentChatService {
     reader: ChatReader,
   ): Promise<ChatMessage[]> {
     return (await this.page(actor, projectId, { after }, reader)).messages;
+  }
+
+  /**
+   * Purpose: chosen messages the reader sees, by id, oldest first (an agent reading the whole text of messages it
+   * was given in brief). Ids the reader does not see are left out. Throws: the refusals of `gate`.
+   */
+  async byIds(
+    actor: ProjectActor,
+    projectId: string,
+    ids: string[],
+    reader: ChatReader,
+  ): Promise<ChatMessage[]> {
+    const { shared, role } = await this.gate(actor, projectId, reader);
+    const wanted = [...new Set(ids.filter((v) => /^\d{1,18}$/.test(v)))].slice(0, PAGE);
+    if (!wanted.length) return [];
+    const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
+    const rows = await this.visible(projectId, shared, actor.userId, reader)
+      .where("m.id", "in", wanted)
+      .orderBy("m.id")
+      .execute();
+    return rows.map((r) => this.shape(r, actor.userId, reader, moderator));
+  }
+
+  /**
+   * Purpose: how far an agent session has read the chat of a project: the id of the newest message it was given,
+   * or null before its first read (migration 0040). Throws: the refusals of `gate`.
+   */
+  async readPosition(actor: ProjectActor, projectId: string, connectionId: string): Promise<string | null> {
+    await this.gate(actor, projectId, { agentConnectionId: connectionId });
+    const r = await this.db
+      .selectFrom("agent.chat_read")
+      .select("last_read_id")
+      .where("connection_id", "=", connectionId)
+      .where("project_id", "=", projectId)
+      .executeTakeFirst();
+    return r ? String(r.last_read_id) : null;
+  }
+
+  /** Purpose: move an agent session's read position forward to a message id (never back). */
+  async markRead(projectId: string, connectionId: string, messageId: string): Promise<void> {
+    if (!/^\d{1,18}$/.test(messageId)) return;
+    await this.db
+      .insertInto("agent.chat_read")
+      .values({ connection_id: connectionId, project_id: projectId, last_read_id: messageId })
+      .onConflict((oc) =>
+        oc.columns(["connection_id", "project_id"]).doUpdateSet({
+          last_read_id: sql`greatest(agent.chat_read.last_read_id, excluded.last_read_id)`,
+          read_at: new Date(),
+        }),
+      )
+      .execute();
   }
 
   /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */
