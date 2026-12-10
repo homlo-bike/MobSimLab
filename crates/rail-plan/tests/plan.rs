@@ -358,3 +358,44 @@ fn a_train_only_serves_lines_that_run_its_kind_of_train() {
     }
     assert!(p.runs.iter().any(|r| r.run.train.length_m == 60.0));
 }
+
+#[test]
+fn a_train_standing_at_the_end_of_its_day_does_not_count_as_running_on_the_line() {
+    // Syria R3, visual retest: a train standing over a switch where its last trip ended, to the
+    // end of the day, gave "in use 3901 %" for one train an hour.
+    let m = model();
+    let mut base = day().clone();
+    let i = base
+        .runs
+        .iter()
+        .position(|r| r.kind == RunKind::Service && r.depart_s() >= 8.0 * 3600.0)
+        .unwrap();
+    let (v, arrive) = (base.runs[i].vehicle, base.runs[i].arrive_s());
+    // The train does not leave again: what came after is another train's.
+    let spare = base.runs.iter().map(|r| r.vehicle).max().unwrap() + 1;
+    for r in &mut base.runs {
+        if r.vehicle == v && r.depart_s() > arrive {
+            r.vehicle = spare;
+        }
+    }
+    let mut stands = base.clone();
+    // A section half way along the line.
+    let own = &stands.runs[i].blocking;
+    let mut b = own[own.len() / 2];
+    b.start_s = arrive - 30.0;
+    b.end_s = 48.0 * 3600.0;
+    stands.runs[i].blocking.push(b);
+    let cons = |p: &Plan| -> Vec<(u8, u32, f64)> {
+        report(m, p, &ids(), PlanParams::default().min_buffer_s, 0.15, 0.85)
+            .capacity
+            .iter()
+            .map(|c| (c.direction, c.hour, c.consumption))
+            .collect()
+    };
+    let (a, z) = (cons(&base), cons(&stands));
+    assert_eq!(a.len(), z.len());
+    for (x, y) in a.iter().zip(&z) {
+        // At most the 30 s before it arrives.
+        assert!(y.2 - x.2 < 30.0 / 3600.0 + 1e-9, "{x:?} {y:?}");
+    }
+}

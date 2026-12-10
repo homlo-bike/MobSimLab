@@ -119,6 +119,20 @@ pub fn report(
         peak = peak.max(out);
     }
 
+    // Runs after which their train does not leave again that day.
+    let mut last_of_day = vec![true; plan.runs.len()];
+    let mut by_vehicle: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
+    for (i, r) in plan.runs.iter().enumerate() {
+        by_vehicle.entry(r.vehicle).or_default().push(i);
+    }
+    for runs in by_vehicle.values() {
+        for &i in runs {
+            let arrive = plan.runs[i].arrive_s();
+            last_of_day[i] = !runs
+                .iter()
+                .any(|&o| o != i && plan.runs[o].depart_s() >= arrive - 1e-6);
+        }
+    }
     let mut capacity = Vec::new();
     let mut max_capacity = Vec::new();
     for (li, lid) in line_ids.iter().enumerate() {
@@ -134,10 +148,21 @@ pub fn report(
                 continue;
             }
             let set: BTreeSet<usize> = runs.iter().copied().collect();
+            // A train that stands where its last trip of the day ends blocks the sections under
+            // it to the end of the day. That is not running on the line, and it counted as
+            // consumption when the train stood beyond the platform sections (Syria R3, visual
+            // retest: "in use 3901 %" for one train an hour, from a train standing over a
+            // switch). Its blocks end when it arrives.
             let own: Vec<_> = blocks
                 .iter()
                 .copied()
                 .filter(|b| set.contains(&b.train))
+                .map(|mut b| {
+                    if last_of_day[b.train] {
+                        b.end_s = b.end_s.min(plan.runs[b.train].arrive_s().max(b.start_s));
+                    }
+                    b
+                })
                 .collect();
             // Terminal platform sections per terminal station group.
             let mut terminals: BTreeMap<u32, BTreeSet<TdsId>> = BTreeMap::new();
