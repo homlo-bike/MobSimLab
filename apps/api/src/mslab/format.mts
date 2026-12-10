@@ -724,7 +724,9 @@ export const FETCHED_LIVE_SCHEMA = {
     kind: { enum: [...LIVE_KINDS] },
     entries: {
       type: "array",
-      maxItems: 200000,
+      // MobSimLab writes at most 200,000 entries a file. Files written before that split, up to
+      // 7 Dec 2026, hold more, and still open.
+      maxItems: 2000000,
       items: {
         type: "object",
         required: ["key", "dataDate", "body"],
