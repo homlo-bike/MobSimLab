@@ -503,6 +503,21 @@ export const editorsIt = {
   "rail.takeover.donePlaces": "Con {stations} stazioni e {switches} deviatoi.",
   "rail.takeover.threeWay":
     "Questo deviatoio e quello accanto rappresentano un deviatoio triplo di OpenStreetMap, che il catalogo non ha. Controllali.",
+  "rail.osmChanges.title": "OpenStreetMap è cambiato sotto binari acquisiti ({count})",
+  "rail.osmChanges.intro":
+    "L'importazione OpenStreetMap del progetto è stata aggiornata e differisce da quella da cui sono stati acquisiti questi binari. Nulla è stato modificato. Controlla ogni binario, poi segnalo come controllato.",
+  "rail.osmChanges.track": "Binario {id}",
+  "rail.osmChanges.deleted": "Percorsi OSM eliminati: {count}",
+  "rail.osmChanges.geometry": "Percorsi OSM con forma cambiata: {count}",
+  "rail.osmChanges.tags": "Percorsi OSM con tag cambiati: {count}",
+  "rail.osmChanges.split": "Nuovi percorsi OSM lungo il binario (un percorso è stato diviso): {count}",
+  "rail.osmChanges.neighbours": "Nuovi percorsi OSM che si collegano al binario: {count}",
+  "rail.osmChanges.status": "Stato in OSM ora: {status}",
+  "rail.osmChanges.speed": "Velocità massima in OSM ora: {speed}",
+  "rail.osmChanges.gauge": "Scartamento in OSM ora: {gauge}",
+  "rail.osmChanges.notTagged": "non indicato",
+  "rail.osmChanges.checked": "Controllato",
+  "rail.osmChanges.allChecked": "Segna tutti come controllati",
   "rail.edit.joinModes":
     "Binari di modi diversi non possono essere uniti in un unico binario. Assegna prima a entrambi lo stesso modo.",
   "rail.tool.split": "Dividi o unisci binario",

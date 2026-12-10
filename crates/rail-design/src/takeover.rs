@@ -34,6 +34,7 @@ use serde::Serialize;
 use crate::existing::{level_stretches, ExistingRail, LevelStretch};
 use crate::geom::{BBox, P2};
 use crate::model::Level;
+use crate::osm_changes::{neighbours, way_marks, NodeIndex};
 use crate::params::{defaults, RailMode};
 use crate::proj::LocalTm;
 
@@ -146,6 +147,12 @@ pub struct Line {
     pub guessed: Vec<&'static str>,
     /// The OSM line in local metres, for the preview.
     pub osm: Vec<[f64; 2]>,
+    /// Marks of each way's shape and tags, in the order of `ways`
+    /// ([`crate::osm_changes::way_marks`]): kept with the track, so a later OSM import can say
+    /// what changed under it.
+    pub marks: Vec<[u32; 2]>,
+    /// Other OSM ways that touch the line's ways (of any kind and status), sorted.
+    pub neighbours: Vec<i64>,
 }
 
 /// Purpose: the mode an existing line most likely belongs to: tram, light rail and subway by
@@ -902,6 +909,8 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
         .filter(|&i| filter.keeps(&rails[i]))
         .collect();
     let ps = pieces(rails, &keep, tm);
+    let by_way: HashMap<i64, &ExistingRail> = rails.iter().map(|r| (r.way, r)).collect();
+    let index = NodeIndex::new(rails);
     let cs = chains(&ps, rails, filter.through);
     let mut raw: Vec<RawLine> = cs
         .iter()
@@ -987,7 +996,6 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
             guessed.push("speed");
         }
         out.push(Line {
-            ways,
             nodes: raw[i].1.clone(),
             nodes_other,
             kind: r.kind.clone(),
@@ -1011,6 +1019,12 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
                 .iter()
                 .map(|p| [p.x, p.y])
                 .collect(),
+            marks: ways
+                .iter()
+                .map(|w| by_way.get(w).map_or([0, 0], |r| way_marks(r)))
+                .collect(),
+            neighbours: neighbours(rails, &index, &ways),
+            ways,
         });
     }
     out

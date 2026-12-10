@@ -561,6 +561,11 @@ export class StreetNetworkService {
     return this.imported ? this.imported.railAreaXml(projectId) : Promise.resolve(null);
   }
 
+  /** Purpose: `railArea` with the ID of the import it comes from; null without an import. */
+  railAreaWithImport(projectId: string): Promise<{ xml: string; importId: string } | null> {
+    return this.imported ? this.imported.railArea(projectId) : Promise.resolve(null);
+  }
+
   /** Purpose: OSM XML for the walkable ways of tile x/y at TILE_ZOOM. Side effects: may call Overpass. */
   walkTile(x: number, y: number, projectId?: string, source?: (s: DataSource) => void): Promise<string> {
     return this.cached(

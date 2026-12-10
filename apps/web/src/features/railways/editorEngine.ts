@@ -26,6 +26,8 @@ import {
   type SignalAt,
   type SwitchChoice,
   type TrackHit,
+  type OsmChange,
+  type TakenTrack,
   TakeoverFilter,
   TakeoverLine,
   TakeoverPlan,
@@ -53,6 +55,8 @@ export interface RailEditorEngine {
   ): Promise<TakeoverLine[]>;
   /** The stations, switches and tracks a take-over of these lines makes (`RailEngine.takeoverPlan`). */
   takeoverPlan(origin: LonLat, lines: readonly TakeoverLine[]): Promise<TakeoverPlan>;
+  /** What changed in OSM under taken-over tracks (`RailEngine.takeoverChanges`). */
+  takeoverChanges(xml: string, tracks: readonly TakenTrack[], taken: readonly number[]): Promise<OsmChange[]>;
   signalAnchor(at: LonLat, maxM: number): Promise<SignalAt | null>;
   /** Whether trains can run from one station to another on the last build; rejects on errors. */
   reachable(
@@ -224,6 +228,13 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       JSON.parse(
         await call({ method: "takeover_plan", args: [lon, lat, JSON.stringify(lines)] }, true),
       ) as TakeoverPlan,
+    takeoverChanges: async (xml, tracks, taken) =>
+      JSON.parse(
+        await call({
+          method: "takeover_changes",
+          args: [xml, JSON.stringify(tracks), JSON.stringify(taken)],
+        }),
+      ) as OsmChange[],
     signalAnchor: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "signal_anchor", args: [lon, lat, maxM] }, true)) as SignalAt | null,
     reachable: async (from, to) => JSON.parse(await call({ method: "reachable", args: [from, to] })),
@@ -326,6 +337,7 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
             stations_left_out: [],
           },
       ),
+    takeoverChanges: (xml, tracks, taken) => soon(() => e.takeoverChanges?.(xml, tracks, taken) ?? []),
     signalAnchor: (at, maxM) => soon(() => e.signalAnchor(at, maxM)),
     reachable: (from, to) => soon(() => e.reachable(from, to)),
     networkCheck: (lines) => soon(() => e.networkCheck?.(lines) ?? []),

@@ -27,6 +27,7 @@ export type EditCall =
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "takeover_lines"; args: [lon: number, lat: number, area: string, filter: string] }
   | { method: "takeover_plan"; args: [lon: number, lat: number, lines: string] }
+  | { method: "takeover_changes"; args: [xml: string, tracks: string, taken: string] }
   | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
 
 /** A build's answer: the view's JSON text without its layers, and what changed in the layers. */
@@ -67,6 +68,8 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): str
       return d.takeover_lines(...call.args);
     case "takeover_plan":
       return d.takeover_plan(...call.args);
+    case "takeover_changes":
+      return RailDesigner.takeover_changes(...call.args);
     case "signal_anchor":
       return d.signal_anchor(...call.args);
     case "chainage":

@@ -507,6 +507,21 @@ export const editorsDe = {
   "rail.takeover.donePlaces": "Mit {stations} Bahnhöfen und {switches} Weichen.",
   "rail.takeover.threeWay":
     "Diese Weiche und die daneben stehen für eine Dreiwegweiche in OpenStreetMap, die der Katalog nicht hat. Bitte prüfen.",
+  "rail.osmChanges.title": "OpenStreetMap hat sich unter übernommenen Gleisen geändert ({count})",
+  "rail.osmChanges.intro":
+    "Der OpenStreetMap-Import des Projekts wurde aktualisiert und weicht von dem ab, woraus diese Gleise übernommen wurden. Nichts wurde geändert. Prüfen Sie jedes Gleis und markieren Sie es dann als geprüft.",
+  "rail.osmChanges.track": "Gleis {id}",
+  "rail.osmChanges.deleted": "Gelöschte OSM-Wege: {count}",
+  "rail.osmChanges.geometry": "OSM-Wege mit geänderter Form: {count}",
+  "rail.osmChanges.tags": "OSM-Wege mit geänderten Tags: {count}",
+  "rail.osmChanges.split": "Neue OSM-Wege entlang des Gleises (ein Weg wurde geteilt): {count}",
+  "rail.osmChanges.neighbours": "Neue OSM-Wege, die an das Gleis anschließen: {count}",
+  "rail.osmChanges.status": "Status in OSM jetzt: {status}",
+  "rail.osmChanges.speed": "Höchstgeschwindigkeit in OSM jetzt: {speed}",
+  "rail.osmChanges.gauge": "Spurweite in OSM jetzt: {gauge}",
+  "rail.osmChanges.notTagged": "nicht angegeben",
+  "rail.osmChanges.checked": "Geprüft",
+  "rail.osmChanges.allChecked": "Alle als geprüft markieren",
   "rail.edit.joinModes":
     "Gleise verschiedener Betriebsarten können nicht zu einem Gleis verbunden werden. Geben Sie beiden zuerst dieselbe Betriebsart.",
   "rail.tool.split": "Gleis teilen oder verbinden",

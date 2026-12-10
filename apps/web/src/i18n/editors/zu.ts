@@ -504,6 +504,21 @@ export const editorsZu = {
   "rail.takeover.donePlaces": "Neziteshi ezingu-{stations} nezishintshi ezingu-{switches}.",
   "rail.takeover.threeWay":
     "Lesi sishintshi nesiseduze naso simele isishintshi esinezindlela ezintathu ku-OpenStreetMap esingekho kukhathalogi. Zihlole.",
+  "rail.osmChanges.title": "I-OpenStreetMap ishintshile ngaphansi kwemizila ethathiwe ({count})",
+  "rail.osmChanges.intro":
+    "Ukungeniswa kwe-OpenStreetMap kwephrojekthi kuvuselelwe futhi kwehlukile kulokho le mizila eyathathwa kukho. Akukho okushintshiwe. Hlola umzila ngamunye, bese uwumaka njengohloliwe.",
+  "rail.osmChanges.track": "Umzila {id}",
+  "rail.osmChanges.deleted": "Izindlela ze-OSM ezisusiwe: {count}",
+  "rail.osmChanges.geometry": "Izindlela ze-OSM ezishintshe isimo: {count}",
+  "rail.osmChanges.tags": "Izindlela ze-OSM ezishintshe omaka: {count}",
+  "rail.osmChanges.split": "Izindlela ezintsha ze-OSM eduze komzila (enye indlela ihlukanisiwe): {count}",
+  "rail.osmChanges.neighbours": "Izindlela ezintsha ze-OSM ezixhuma umzila: {count}",
+  "rail.osmChanges.status": "Isimo ku-OSM manje: {status}",
+  "rail.osmChanges.speed": "Umkhawulo wejubane ku-OSM manje: {speed}",
+  "rail.osmChanges.gauge": "Ububanzi besitimela ku-OSM manje: {gauge}",
+  "rail.osmChanges.notTagged": "akumakiwe",
+  "rail.osmChanges.checked": "Kuhloliwe",
+  "rail.osmChanges.allChecked": "Maka konke njengokuhloliwe",
   "rail.edit.joinModes":
     "Ojantshi bezinhlobo ezihlukene abakwazi ukuxhunywa babe ujantshi owodwa. Qala unikeze bobabili uhlobo olufanayo.",
   "rail.tool.split": "Hlukanisa noma uxhume ujantshi",

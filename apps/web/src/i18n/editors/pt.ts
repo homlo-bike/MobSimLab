@@ -497,6 +497,21 @@ export const editorsPt = {
   "rail.takeover.donePlaces": "Com {stations} estações e {switches} aparelhos de mudança de via.",
   "rail.takeover.threeWay":
     "Este aparelho de mudança de via e o vizinho representam um aparelho triplo do OpenStreetMap, que o catálogo não tem. Verifique-os.",
+  "rail.osmChanges.title": "O OpenStreetMap mudou sob vias incorporadas ({count})",
+  "rail.osmChanges.intro":
+    "A importação OpenStreetMap do projeto foi atualizada e difere daquela de onde estas vias foram incorporadas. Nada foi alterado. Verifique cada via e marque-a como verificada.",
+  "rail.osmChanges.track": "Via {id}",
+  "rail.osmChanges.deleted": "Vias OSM eliminadas: {count}",
+  "rail.osmChanges.geometry": "Vias OSM com forma alterada: {count}",
+  "rail.osmChanges.tags": "Vias OSM com etiquetas alteradas: {count}",
+  "rail.osmChanges.split": "Novas vias OSM ao longo da via (uma via foi dividida): {count}",
+  "rail.osmChanges.neighbours": "Novas vias OSM que se ligam à via: {count}",
+  "rail.osmChanges.status": "Estado no OSM agora: {status}",
+  "rail.osmChanges.speed": "Velocidade máxima no OSM agora: {speed}",
+  "rail.osmChanges.gauge": "Bitola no OSM agora: {gauge}",
+  "rail.osmChanges.notTagged": "sem etiqueta",
+  "rail.osmChanges.checked": "Verificada",
+  "rail.osmChanges.allChecked": "Marcar todas como verificadas",
   "rail.edit.joinModes":
     "Vias de modos diferentes não podem ser unidas numa só via. Dê primeiro às duas o mesmo modo.",
   "rail.tool.split": "Dividir ou unir via",

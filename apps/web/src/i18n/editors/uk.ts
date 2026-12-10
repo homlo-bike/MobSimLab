@@ -531,6 +531,21 @@ export const editorsUk = {
   "rail.takeover.donePlaces": "Зі станціями ({stations}) і стрілками ({switches}).",
   "rail.takeover.threeWay":
     "Ця стрілка та сусідня замінюють трійну стрілку з OpenStreetMap, якої немає в каталозі. Перевірте їх.",
+  "rail.osmChanges.title": "OpenStreetMap змінилася під перейнятими коліями ({count})",
+  "rail.osmChanges.intro":
+    "Імпорт OpenStreetMap проєкту оновлено, і він відрізняється від того, з якого перейнято ці колії. Нічого не змінено. Перевірте кожну колію, а потім позначте її як перевірену.",
+  "rail.osmChanges.track": "Колія {id}",
+  "rail.osmChanges.deleted": "Видалені лінії OSM: {count}",
+  "rail.osmChanges.geometry": "Лінії OSM зі зміненою формою: {count}",
+  "rail.osmChanges.tags": "Лінії OSM зі зміненими тегами: {count}",
+  "rail.osmChanges.split": "Нові лінії OSM уздовж колії (лінію розділено): {count}",
+  "rail.osmChanges.neighbours": "Нові лінії OSM, що приєднуються до колії: {count}",
+  "rail.osmChanges.status": "Статус в OSM зараз: {status}",
+  "rail.osmChanges.speed": "Обмеження швидкості в OSM зараз: {speed}",
+  "rail.osmChanges.gauge": "Ширина колії в OSM зараз: {gauge}",
+  "rail.osmChanges.notTagged": "не вказано",
+  "rail.osmChanges.checked": "Перевірено",
+  "rail.osmChanges.allChecked": "Позначити всі як перевірені",
   "rail.edit.joinModes":
     "Колії різних видів транспорту не можна з'єднати в одну колію. Спершу задайте обом однаковий вид.",
   "rail.tool.split": "Розділити або з'єднати колію",

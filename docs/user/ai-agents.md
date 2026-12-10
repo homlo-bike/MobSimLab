@@ -91,6 +91,8 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `set_rail_yard`, `remove_rail_yard` | Makes or changes a depot yard of storage tracks (charging, cleaning), or removes it | project:write |
 | `set_rail_slip` | Puts a single or double slip in a diamond crossing, or takes it out | project:write |
 | `accept_rail_finding`, `withdraw_rail_finding` | Accepts a tight curve, steep stretch or bay track finding with a reason, or withdraws the acceptance | project:write |
+| `list_existing_railways` | The existing railways of the project's OpenStreetMap import that the railway tool's **Take over existing railway** offers, with its status and kind filters (key, name, kind, status, proposed mode, single or double, length, what OSM tags and what is guessed, how well it fits), and what a refreshed import changed under tracks taken over before | project:read |
+| `take_over_existing_railways` | Takes those railways over as tracks as the tool does: all the filters keep, or the lines named by their keys, in one mode or each line's own | project:write |
 | `publish_rail_timetable` | Publishes the railway's timetable as the tool's Publish does and saves it as the project's rail timetable, with each line's trips, trains and running times and the network check's findings | project:write |
 | `get_map_data_status` | What the GIS tab's Map data panel shows: the project area, the OpenStreetMap and elevation imports and whether they cover it, the suggested method and the limits | project:read |
 | `import_osm` | Imports OpenStreetMap for the project area from Overpass, Geofabrik, or an .osm.pbf file | project:write |

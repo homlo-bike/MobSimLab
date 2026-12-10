@@ -204,10 +204,13 @@ import {
   type StreetLayoutRead,
 } from "./streetLayout";
 import {
+  type RailArea,
   type RailEditAsk,
   type RailEditDone,
+  type RailExisting,
   type RailPublishDone,
   railwayChange,
+  railwayExisting as existingRailways,
   railwayCheck,
   railwayPublishing,
 } from "./railEdit";
@@ -2444,13 +2447,45 @@ export async function railwayEdit(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
   ask: RailEditAsk,
-  api: Pick<CostApi, "heights">,
+  api: Pick<CostApi, "heights"> & Partial<RailAreaApi>,
 ): Promise<RailEditDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
-      railwayChange((docs.railway ?? null) as Network | null, prefs, ask, (points) => api.heights(points)),
+      railwayChange(
+        (docs.railway ?? null) as Network | null,
+        prefs,
+        ask,
+        (points) => api.heights(points),
+        api.railArea ? () => api.railArea!() : undefined,
+      ),
+    ),
+  );
+}
+
+/** The page's data call for the railways of the project's OSM import (the API answers it in the thread). */
+export interface RailAreaApi {
+  /** Every railway of the project's OSM import, the import's ID and the project area; null without an import. */
+  railArea(): Promise<RailArea | null>;
+}
+
+/**
+ * Purpose: the existing railways the railway tool's take-over offers, and what changed in OSM under tracks taken
+ * over before, for an agent (`railEdit.ts`). Output: null without an OSM import. Throws when the rail engine was
+ * not loaded.
+ */
+export async function railwayExisting(
+  docs: ProjectDocs,
+  plugins: readonly ProjectPlugin[],
+  ask: { statuses?: string[]; kinds?: string[]; limit?: number },
+  api: RailAreaApi,
+): Promise<RailExisting | null> {
+  if (!railReady) throw new Error("the rail engine was not loaded");
+  const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  return withRailRules(docs, () =>
+    inProject(prefs, docs.fleet, plugins, () =>
+      existingRailways((docs.railway ?? null) as Network | null, ask, () => api.railArea()),
     ),
   );
 }

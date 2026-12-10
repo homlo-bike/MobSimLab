@@ -219,6 +219,17 @@ Bridges, tunnels and cuttings in OpenStreetMap give the track its levels: a brid
 
 A branch that curves sharply right after its switch can fail the radius check: the catalogue turnout already turns it, so move its first corner point or choose another turnout.
 
+#### When the map data is refreshed
+
+Refreshing the project's OpenStreetMap import never changes taken-over tracks. Instead, the railway panel lists **OpenStreetMap changed under taken-over tracks** for each track where the new import differs from what it was taken over from:
+
+- OpenStreetMap ways of the track that were deleted, reshaped (nodes added, removed or moved) or retagged (status, speed, gauge, power, name, bridge or tunnel);
+- new ways along the track, where a mapper split one of its ways;
+- new ways joining the track, such as a new branch, siding or connection (ways you have taken over since are not counted);
+- the status, speed limit and gauge OpenStreetMap gives now, where they differ.
+
+Click a track's name to select it and change it as you see fit. **Checked** keeps the track as it is and compares it with the new import from then on; **Mark all as checked** does that for every taken-over track. Agents see the same list with `list_existing_railways`.
+
 ### Split, join and make two single tracks
 
 The **Split or join track** tool (key **K**) splits a track where you click it, on a straight and level stretch at least 5 m from curves, switches, single-track stretches and the track's ends. The two parts stay connected, so trains still run through. Switches, signals, accepted findings, yards and the vertical profile move with the part they lie on. Click where two tracks meet end to end to join them again; both need the same number of tracks and the same mode. Tracks of different modes that meet end to end get the same warning as a track joining a station or switch of another railway system.
