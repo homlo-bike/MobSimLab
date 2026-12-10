@@ -487,6 +487,12 @@ export const editorsTe = {
   "rail.takeover.button": "స్వీకరించు ({count})",
   "rail.takeover.done":
     "ట్రాక్‌లుగా స్వీకరించబడ్డాయి: {count} మార్గాలు, {km} కి.మీ. ఇప్పుడు గీసిన ట్రాక్‌లలాగే సవరించవచ్చు.",
+  "rail.takeover.places": "స్టేషన్లు మరియు పాయింట్లను కూడా తీసుకో",
+  "rail.takeover.placesSummary": "వాటితో: OSM నుండి {stations} స్టేషన్లు, {switches} పాయింట్లు.",
+  "rail.takeover.noRoom": "ఈ స్టేషన్లకు పాయింట్ల మధ్య చోటు లేదు: {names}.",
+  "rail.takeover.donePlaces": "{stations} స్టేషన్లు, {switches} పాయింట్లతో.",
+  "rail.takeover.threeWay":
+    "ఈ పాయింట్ మరియు పక్కనిది OpenStreetMap లోని కేటలాగ్‌లో లేని మూడు మార్గాల పాయింట్‌కు బదులుగా ఉన్నాయి. వాటిని తనిఖీ చేయండి.",
   "rail.osmChanges.title": "తీసుకున్న ట్రాక్‌ల కింద OpenStreetMap మారింది ({count})",
   "rail.osmChanges.intro":
     "ప్రాజెక్ట్ OpenStreetMap దిగుమతి తాజాపరచబడింది, ఈ ట్రాక్‌లు తీసుకున్న దాని నుండి అది భిన్నంగా ఉంది. ఏదీ మార్చబడలేదు. ప్రతి ట్రాక్‌ను పరిశీలించి, పరిశీలించినట్లు గుర్తించండి.",

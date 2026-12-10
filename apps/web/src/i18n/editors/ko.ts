@@ -457,6 +457,12 @@ export const editorsKo = {
   "rail.takeover.button": "가져오기({count})",
   "rail.takeover.done":
     "선로로 가져왔습니다: {count}개 노선, {km} km. 이제 그린 선로처럼 편집할 수 있습니다.",
+  "rail.takeover.places": "역과 분기기도 가져오기",
+  "rail.takeover.placesSummary": "함께: OSM의 역 {stations}개와 분기기 {switches}개.",
+  "rail.takeover.noRoom": "분기기 사이에 공간이 없어 다음 역은 제외됩니다: {names}.",
+  "rail.takeover.donePlaces": "역 {stations}개와 분기기 {switches}개 포함.",
+  "rail.takeover.threeWay":
+    "이 분기기와 옆의 분기기는 카탈로그에 없는 OpenStreetMap의 삼지 분기기를 대신합니다. 확인하세요.",
   "rail.osmChanges.title": "인수한 선로 아래에서 OpenStreetMap이 바뀌었습니다 ({count})",
   "rail.osmChanges.intro":
     "프로젝트의 OpenStreetMap 가져오기가 새로 고쳐져 이 선로를 인수한 데이터와 다릅니다. 아무것도 바꾸지 않았습니다. 각 선로를 확인한 뒤 확인함으로 표시하세요.",

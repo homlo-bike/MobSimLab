@@ -466,6 +466,12 @@ export const editorsYo = {
   "rail.takeover.more": "Kò sí nínú àkójọ: ìlà {count} míì (gbogbo wọn wà lórí máàpù).",
   "rail.takeover.button": "Gbà á ({count})",
   "rail.takeover.done": "A ti gbà wọ́n bí ọ̀nà: ìlà {count}, km {km}. A lè ṣàtúnṣe wọn báyìí bí ọ̀nà tí a yà.",
+  "rail.takeover.places": "Gba àwọn ibùdókọ̀ àti àwọn ìyípadà ọ̀nà náà",
+  "rail.takeover.placesSummary": "Pẹ̀lú wọn: ibùdókọ̀ {stations} àti ìyípadà ọ̀nà {switches} láti OSM.",
+  "rail.takeover.noRoom": "Kò sí àyè láàárín àwọn ìyípadà ọ̀nà fún àwọn ibùdókọ̀ wọ̀nyí: {names}.",
+  "rail.takeover.donePlaces": "Pẹ̀lú ibùdókọ̀ {stations} àti ìyípadà ọ̀nà {switches}.",
+  "rail.takeover.threeWay":
+    "Ìyípadà ọ̀nà yìí àti èyí tó wà lẹ́gbẹ̀ẹ́ rẹ̀ dúró fún ìyípadà ọ̀nà ọ̀nà-mẹ́ta ní OpenStreetMap tí kò sí nínú àkójọ. Ṣàyẹ̀wò wọn.",
   "rail.osmChanges.title": "OpenStreetMap ti yipada lábẹ́ àwọn ọ̀nà ọkọ̀ ojú irin tí a gbà ({count})",
   "rail.osmChanges.intro":
     "A ti sọ ìkówọlé OpenStreetMap iṣẹ́ náà dọ̀tun, ó sì yàtọ̀ sí èyí tí a ti gba àwọn ọ̀nà wọ̀nyí. Kò sí ohun tí a yípadà. Ṣàyẹ̀wò ọ̀nà kọ̀ọ̀kan, lẹ́yìn náà sàmì sí i pé a ti ṣàyẹ̀wò rẹ̀.",

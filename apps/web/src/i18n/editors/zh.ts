@@ -442,6 +442,11 @@ export const editorsZh = {
   "rail.takeover.more": "未列出：另有 {count} 条线路（均显示在地图上）。",
   "rail.takeover.button": "接管（{count}）",
   "rail.takeover.done": "已接管为线路：{count} 条，{km} 公里。现在可像手绘线路一样编辑。",
+  "rail.takeover.places": "同时接管车站和道岔",
+  "rail.takeover.placesSummary": "同时包括：来自 OSM 的 {stations} 个车站和 {switches} 组道岔。",
+  "rail.takeover.noRoom": "道岔之间没有空间容纳这些车站：{names}。",
+  "rail.takeover.donePlaces": "包括 {stations} 个车站和 {switches} 组道岔。",
+  "rail.takeover.threeWay": "此道岔与相邻道岔代表 OpenStreetMap 中的三开道岔，目录中没有该部件。请检查。",
   "rail.osmChanges.title": "已接管轨道下的 OpenStreetMap 有变化（{count}）",
   "rail.osmChanges.intro":
     "项目的 OpenStreetMap 导入已更新，与这些轨道接管时的数据不同。未做任何更改。请检查每条轨道，然后标记为已检查。",

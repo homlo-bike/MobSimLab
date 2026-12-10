@@ -13,6 +13,7 @@ import type {
   ServicePublication,
   OsmChange,
   TakeoverLine,
+  TakeoverPlan,
 } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
@@ -109,6 +110,8 @@ export const loadRailEngine: RailEngineLoader = async () => {
       JSON.parse(
         d().takeover_lines(lon, lat, JSON.stringify(area), JSON.stringify(filter)),
       ) as TakeoverLine[],
+    takeoverPlan: ([lon, lat], lines) =>
+      JSON.parse(d().takeover_plan(lon, lat, JSON.stringify(lines))) as TakeoverPlan,
     takeoverChanges: (xml, tracks, taken) =>
       JSON.parse(
         wasm.RailDesigner.takeover_changes(xml, JSON.stringify(tracks), JSON.stringify(taken)),

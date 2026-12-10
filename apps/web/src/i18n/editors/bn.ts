@@ -482,6 +482,12 @@ export const editorsBn = {
   "rail.takeover.button": "গ্রহণ করুন ({count})",
   "rail.takeover.done":
     "লাইন হিসেবে গৃহীত: {count}টি লাইন, {km} কিমি। এখন আঁকা লাইনের মতো সম্পাদনা করা যায়।",
+  "rail.takeover.places": "স্টেশন ও পয়েন্টও নিন",
+  "rail.takeover.placesSummary": "সঙ্গে: OSM থেকে {stations}টি স্টেশন ও {switches}টি পয়েন্ট।",
+  "rail.takeover.noRoom": "এই স্টেশনগুলোর জন্য পয়েন্টের মাঝে জায়গা নেই: {names}।",
+  "rail.takeover.donePlaces": "{stations}টি স্টেশন ও {switches}টি পয়েন্টসহ।",
+  "rail.takeover.threeWay":
+    "এই পয়েন্ট ও পাশেরটি OpenStreetMap-এর একটি তিনমুখী পয়েন্টের বদলে, যা ক্যাটালগে নেই। এগুলো যাচাই করুন।",
   "rail.osmChanges.title": "নেওয়া ট্র্যাকের নিচে OpenStreetMap বদলেছে ({count})",
   "rail.osmChanges.intro":
     "প্রকল্পের OpenStreetMap আমদানি হালনাগাদ হয়েছে এবং এই ট্র্যাকগুলো যেখান থেকে নেওয়া হয়েছিল তার থেকে আলাদা। কিছুই বদলানো হয়নি। প্রতিটি ট্র্যাক দেখুন, তারপর যাচাই করা হিসেবে চিহ্নিত করুন।",

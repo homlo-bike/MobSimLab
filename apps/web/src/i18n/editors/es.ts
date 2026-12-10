@@ -491,6 +491,12 @@ export const editorsEs = {
   "rail.takeover.more": "Sin listar: {count} líneas más (todas en el mapa).",
   "rail.takeover.button": "Asumir ({count})",
   "rail.takeover.done": "Asumidas como vías: {count} líneas, {km} km. Ahora se editan como vías dibujadas.",
+  "rail.takeover.places": "Tomar también estaciones y desvíos",
+  "rail.takeover.placesSummary": "Con ellas: {stations} estaciones y {switches} desvíos de OSM.",
+  "rail.takeover.noRoom": "No hay espacio entre desvíos para estas estaciones: {names}.",
+  "rail.takeover.donePlaces": "Con {stations} estaciones y {switches} desvíos.",
+  "rail.takeover.threeWay":
+    "Este desvío y el contiguo representan un desvío triple de OpenStreetMap, que el catálogo no tiene. Revíselos.",
   "rail.osmChanges.title": "OpenStreetMap cambió bajo vías incorporadas ({count})",
   "rail.osmChanges.intro":
     "La importación de OpenStreetMap del proyecto se actualizó y difiere de aquello de lo que se incorporaron estas vías. No se cambió nada. Revise cada vía y márquela como revisada.",

@@ -470,6 +470,11 @@ export const editorsAm = {
   "rail.takeover.more": "ያልተዘረዘሩ: ተጨማሪ {count} መስመሮች (ሁሉም በካርታው ላይ)።",
   "rail.takeover.button": "ተረከብ ({count})",
   "rail.takeover.done": "እንደ ሐዲድ ተረክበዋል: {count} መስመሮች፣ {km} ኪሜ። አሁን እንደተሳሉ ሐዲዶች ሊስተካከሉ ይችላሉ።",
+  "rail.takeover.places": "ጣቢያዎችንና መቀየሪያዎችንም ውሰድ",
+  "rail.takeover.placesSummary": "ከእነሱ ጋር፦ ከOSM {stations} ጣቢያዎችና {switches} መቀየሪያዎች።",
+  "rail.takeover.noRoom": "ለእነዚህ ጣቢያዎች በመቀየሪያዎች መካከል ቦታ የለም፦ {names}።",
+  "rail.takeover.donePlaces": "ከ{stations} ጣቢያዎችና {switches} መቀየሪያዎች ጋር።",
+  "rail.takeover.threeWay": "ይህ መቀየሪያና አጠገቡ ያለው በካታሎጉ የሌለውን የOpenStreetMap ባለሶስት መንገድ መቀየሪያ ይወክላሉ። ይፈትሿቸው።",
   "rail.osmChanges.title": "በተወሰዱ ሐዲዶች ስር OpenStreetMap ተቀይሯል ({count})",
   "rail.osmChanges.intro":
     "የፕሮጀክቱ OpenStreetMap ማስገቢያ ታድሷል፤ እነዚህ ሐዲዶች ከተወሰዱበት ይለያል። ምንም አልተቀየረም። እያንዳንዱን ሐዲድ ይመርምሩ፣ ከዚያ እንደተመረመረ ምልክት ያድርጉበት።",

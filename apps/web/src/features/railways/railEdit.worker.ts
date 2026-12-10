@@ -26,6 +26,7 @@ export type EditCall =
   | { method: "set_street_setups" | "set_values" | "set_switch_choice"; args: [json: string] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "takeover_lines"; args: [lon: number, lat: number, area: string, filter: string] }
+  | { method: "takeover_plan"; args: [lon: number, lat: number, lines: string] }
   | { method: "takeover_changes"; args: [xml: string, tracks: string, taken: string] }
   | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
 
@@ -65,6 +66,8 @@ function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): str
       return d.existing_snap(...call.args);
     case "takeover_lines":
       return d.takeover_lines(...call.args);
+    case "takeover_plan":
+      return d.takeover_plan(...call.args);
     case "takeover_changes":
       return RailDesigner.takeover_changes(...call.args);
     case "signal_anchor":
