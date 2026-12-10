@@ -267,9 +267,16 @@ fn leaving(p: &Piece, at_end: bool) -> P2 {
 }
 
 /// Purpose: chain pieces end to end through nodes where exactly two piece ends meet and both are
-/// the same kind of railway; with `through`, also through junctions: there the two ends of the
+/// the same kind of railway (also where the status or service changes there, as long as the line
+/// runs straight on, under 45°, and no buffer stop parts them: alpha retest 10 Dec, where each
+/// such node left two tracks that were not joined); with `through`, also through junctions: there the two ends of the
 /// same kind that turn least (under 45°) carry on, then the next two, and the rest end there.
-fn chains(ps: &[Piece], rails: &[ExistingRail], through: bool) -> Vec<Chain> {
+fn chains(
+    ps: &[Piece],
+    rails: &[ExistingRail],
+    through: bool,
+    buffer_stops: &BTreeSet<i64>,
+) -> Vec<Chain> {
     let mut at: HashMap<i64, Vec<(usize, bool)>> = HashMap::new();
     for (i, p) in ps.iter().enumerate() {
         if let (Some(a), Some(b)) = (p.nodes.first(), p.nodes.last()) {
@@ -287,7 +294,17 @@ fn chains(ps: &[Piece], rails: &[ExistingRail], through: bool) -> Vec<Chain> {
             x.0 != y.0 && same_line(&rails[ps[x.0].rail], &rails[ps[y.0].rail])
         };
         if here.len() == 2 {
-            if same(&here[0], &here[1]) {
+            let (x, y) = (here[0], here[1]);
+            let straight_on = || {
+                -leaving(&ps[x.0], x.1).dot(leaving(&ps[y.0], y.1))
+                    > std::f64::consts::FRAC_PI_4.cos()
+            };
+            if same(&x, &y)
+                || (x.0 != y.0
+                    && rails[ps[x.0].rail].kind == rails[ps[y.0].rail].kind
+                    && !buffer_stops.contains(n)
+                    && straight_on())
+            {
                 pair.insert(here[0], here[1]);
                 pair.insert(here[1], here[0]);
             }
@@ -904,6 +921,18 @@ pub fn alignment(start: P2, end: P2, corners: &[Corner]) -> Vec<P2> {
 /// with parallel lines paired into double track, fitted with corners and radii. Lines are sorted
 /// by their first OSM way.
 pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Filter) -> Vec<Line> {
+    lines_with(rails, tm, area, filter, &BTreeSet::new())
+}
+
+/// Purpose: [`lines`], knowing the OSM buffer stops (node ids): a line ends at one even where
+/// another way of the same kind carries on.
+pub fn lines_with(
+    rails: &[ExistingRail],
+    tm: &LocalTm,
+    area: &[Vec<P2>],
+    filter: &Filter,
+    buffer_stops: &BTreeSet<i64>,
+) -> Vec<Line> {
     let wanted: BTreeSet<i64> = filter.ways.iter().copied().collect();
     let keep: Vec<usize> = (0..rails.len())
         .filter(|&i| filter.keeps(&rails[i]))
@@ -911,12 +940,17 @@ pub fn lines(rails: &[ExistingRail], tm: &LocalTm, area: &[Vec<P2>], filter: &Fi
     let ps = pieces(rails, &keep, tm);
     let by_way: HashMap<i64, &ExistingRail> = rails.iter().map(|r| (r.way, r)).collect();
     let index = NodeIndex::new(rails);
-    let cs = chains(&ps, rails, filter.through);
+    let cs = chains(&ps, rails, filter.through, buffer_stops);
     let mut raw: Vec<RawLine> = cs
         .iter()
         .map(|c| {
             let (pts, nodes, ways, parts) = chain_line(&ps, c, rails);
-            (pts, nodes, ways, ps[c[0].0].rail, parts)
+            // The line is what most of it is (its status, service, name, speed): the longest piece.
+            let main = c
+                .iter()
+                .max_by(|a, b| length(&ps[a.0].pts).total_cmp(&length(&ps[b.0].pts)))
+                .map_or(ps[c[0].0].rail, |x| ps[x.0].rail);
+            (pts, nodes, ways, main, parts)
         })
         .filter(|(pts, _, ways, _, _)| {
             length(pts) >= MIN_LINE_M
@@ -1208,6 +1242,32 @@ mod tests {
             (Some(Level::Street), Some(Level::Street))
         );
         assert!(marks[0].0 < 1500.0 && marks[3].0 > 1800.0 && marks[3].0 < 3500.0);
+    }
+
+    #[test]
+    fn ways_meeting_end_to_end_with_another_status_make_one_line_unless_parted() {
+        let tm = LocalTm::new(O[0], O[1]);
+        // 800 m in use and 300 m abandoned, straight on: one line, in use as most of it is.
+        let mut old = way(2, 101, &[(800.0, 0.0), (1100.0, 0.0)], &tm);
+        old.status = "abandoned".into();
+        let rails = vec![way(1, 100, &[(0.0, 0.0), (800.0, 0.0)], &tm), old.clone()];
+        let all = lines(&rails, &tm, &[], &Filter::default());
+        assert_eq!(all.len(), 1, "{all:#?}");
+        assert_eq!(
+            (all[0].ways.clone(), all[0].status.as_str()),
+            (vec![1, 2], "active")
+        );
+        // A buffer stop between them parts them.
+        let stops: BTreeSet<i64> = [101].into();
+        assert_eq!(
+            lines_with(&rails, &tm, &[], &Filter::default(), &stops).len(),
+            2
+        );
+        // So does a sharp turn.
+        let mut bent = way(2, 101, &[(800.0, 0.0), (900.0, 300.0)], &tm);
+        bent.status = "abandoned".into();
+        let rails = vec![rails[0].clone(), bent];
+        assert_eq!(lines(&rails, &tm, &[], &Filter::default()).len(), 2);
     }
 
     #[test]

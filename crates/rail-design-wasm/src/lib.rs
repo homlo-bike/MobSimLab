@@ -312,7 +312,13 @@ impl RailDesigner {
             .map(|p| p.iter().map(|c| tm.to_xy(c[0], c[1])).collect())
             .collect();
         let f: rail_design::takeover::Filter = serde_json::from_str(filter).map_err(js)?;
-        let lines = rail_design::takeover::lines(&self.rail_list, &tm, &area, &f);
+        let lines = rail_design::takeover::lines_with(
+            &self.rail_list,
+            &tm,
+            &area,
+            &f,
+            &self.osm_features.buffer_stops,
+        );
         let out: Vec<serde_json::Value> = lines
             .iter()
             .map(|l| {

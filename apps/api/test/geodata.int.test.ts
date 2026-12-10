@@ -235,6 +235,37 @@ describe("geodata import", () => {
     const area = await as("alice").get(`/api/street-network/rail-area?project=${project}`);
     expect(area.status).toBe(200);
     expect(area.text).toContain('<way id="103"');
+    // A duplicate brings the import along: its features, its extract, and drawings that point at the copy.
+    const imp = (await as("alice").get(`/api/projects/${project}/geodata`)).body.osm.current.id as string;
+    const drawn = { origin: [0, 0], mode: "tram", stations: [], switches: [], tracks: [] };
+    const su0 = await db.superuser();
+    await su0.query(
+      `INSERT INTO project.drawing (project_id, kind, schema_version, doc, version)
+       VALUES ($1, 'railway', 1, $2, 1) ON CONFLICT (project_id, kind) DO UPDATE SET doc = EXCLUDED.doc`,
+      [project, JSON.stringify({ ...drawn, osm_import_note: imp })],
+    );
+    const dup = await as("alice").post(`/api/projects/${project}/duplicate`);
+    expect(dup.status).toBe(201);
+    const copy = dup.body.project.id as string;
+    const copied = (await as("alice").get(`/api/projects/${copy}/geodata`)).body.osm.current;
+    expect(copied).toMatchObject({ status: "done", method: "overpass" });
+    expect(copied.id).not.toBe(imp);
+    const rails = await su0.query(
+      `SELECT project_id::text AS p, count(*)::int AS n FROM geo.osm_way_rail WHERE project_id IN ($1, $2)
+       GROUP BY project_id ORDER BY 1`,
+      [project, copy],
+    );
+    expect(new Set(rails.rows.map((r) => r.n)).size).toBe(1);
+    expect(rails.rows).toHaveLength(2);
+    const doc = await su0.query(
+      `SELECT doc FROM project.drawing WHERE project_id = $1 AND kind = 'railway'`,
+      [copy],
+    );
+    expect(doc.rows[0].doc.osm_import_note).toBe(copied.id);
+    await su0.end();
+    const copyArea = await as("alice").get(`/api/street-network/rail-area?project=${copy}`);
+    expect(copyArea.status).toBe(200);
+    expect(copyArea.text).toContain('<way id="103"');
     // Nothing of that came from Overpass.
     expect(overpassQueries).toEqual([]);
     // A project the caller cannot read is a 404, and a malformed one a 400.
