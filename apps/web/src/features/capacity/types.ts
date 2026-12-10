@@ -157,6 +157,8 @@ export interface CapacityEngine {
   /** The replay of the period without random delays, one frame every `frameS` seconds. */
   replay(p: Partial<CapacityParams>, frameS: number): Promise<RailReplay>;
   dispose(): void;
+  /** Whether the engine stopped (its server connection was lost): every call then fails. */
+  stopped?(): boolean;
 }
 
 /** What to load: the railway drawn in the project, as its topology and its lines (JSON texts). */

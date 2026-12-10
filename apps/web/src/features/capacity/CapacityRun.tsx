@@ -581,7 +581,8 @@ export function CapacityRun({
         await drawnExtras(w, [], alive);
         return;
       }
-      if (engine.current?.key !== key) {
+      // A stopped engine (the server restarted) is loaded again.
+      if (engine.current?.key !== key || engine.current.engine.stopped?.()) {
         engine.current?.engine.dispose();
         engine.current = null;
         phase("build");
