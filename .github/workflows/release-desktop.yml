@@ -37,8 +37,15 @@ jobs:
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "release $TAG exists"
           else
+            # The release's own notes when the tagged commit has them (docs/releases/<version>.md), else the
+            # pull requests since the last release.
+            notes=(--generate-notes)
+            if gh api -H "Accept: application/vnd.github.raw" \
+                 "repos/$GITHUB_REPOSITORY/contents/docs/releases/${TAG#v}.md?ref=$TAG" > notes.md 2> /dev/null; then
+              notes=(--notes-file notes.md)
+            fi
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --verify-tag \
-              --title "MobSimLab ${TAG#v}" --generate-notes
+              --title "MobSimLab ${TAG#v}" "${notes[@]}"
           fi
 
   app:
