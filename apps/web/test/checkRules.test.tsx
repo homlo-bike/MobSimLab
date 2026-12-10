@@ -96,7 +96,8 @@ describe("check settings in the Checks panel", () => {
     items: [
       { severity: "error", text: "radius below minimum", rule: "curve_radius" },
       { severity: "warning", text: "too steep", rule: "gradient" },
-      { severity: "info", text: "accepted: too steep", rule: "gradient" },
+      { severity: "info", text: "accepted: too steep", rule: "gradient", accepted: true },
+      { severity: "info", text: "corridor note", rule: "brt_corridor" },
       { severity: "error", text: "track leads nowhere" },
     ],
   };
@@ -107,16 +108,24 @@ describe("check settings in the Checks panel", () => {
   });
 
   it("hides a rule turned off and shows errors and warnings as the project chose", () => {
-    const [g] = applyCheckSettings([group], { curve_radius: "off", gradient: "error" });
+    const [g] = applyCheckSettings([group], {
+      curve_radius: "off",
+      gradient: "error",
+      brt_corridor: "error",
+    });
     expect(g!.items.map((i) => [i.text, i.severity])).toEqual([
       ["too steep", "error"],
       // A finding accepted with a reason stays information.
       ["accepted: too steep", "info"],
+      // A note of a rule set to Error shows as an error.
+      ["corridor note", "error"],
       // Not a design rule: always shown as found.
       ["track leads nowhere", "error"],
     ]);
     expect(ruledSeverity("gradient", "warning", { gradient: "info" })).toBe("info");
     expect(ruledSeverity(undefined, "warning", { gradient: "off" })).toBe("warning");
+    expect(ruledSeverity("gradient", "info", { gradient: "warning" })).toBe("warning");
+    expect(ruledSeverity("gradient", "info", { gradient: "warning" }, true)).toBe("info");
   });
 });
 
@@ -457,5 +466,25 @@ describe("custom rules", () => {
     fireEvent.click(screen.getByRole("button", { name: MESSAGES_EN["prefs.customAdd"] }));
     const doc = onPreferences.mock.calls[0]![0] as PreferencesDoc;
     expect(customRulesFrom(doc)).toHaveLength(1);
+  });
+
+  it("keeps a name and limit typed quickly, before the page shows the last change", () => {
+    const onPreferences = vi.fn();
+    const preferences = withCustomRules({ values: {} }, [rule({ name: "", limit: 0 })]);
+    render(
+      <DesignRulesSection
+        projectModes={["tram"]}
+        preferences={preferences}
+        editable
+        onPreferences={onPreferences}
+      />,
+    );
+    // The page is not drawn again from the saved document between the two changes, and neither field is left.
+    fireEvent.change(screen.getByLabelText(MESSAGES_EN["prefs.customName"]), {
+      target: { value: "Short hops" },
+    });
+    fireEvent.change(screen.getByLabelText(MESSAGES_EN["prefs.customLimit"]), { target: { value: "350" } });
+    const last = onPreferences.mock.calls.at(-1)![0] as PreferencesDoc;
+    expect(customRulesFrom(last).map((r) => [r.name, r.limit])).toEqual([["Short hops", 350]]);
   });
 });
