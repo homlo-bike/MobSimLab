@@ -17,7 +17,7 @@
     },
     "entries": {
       "type": "array",
-      "maxItems": 200000,
+      "maxItems": 2000000,
       "items": {
         "type": "object",
         "required": [

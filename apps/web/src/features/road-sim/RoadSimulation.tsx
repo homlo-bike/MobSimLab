@@ -269,7 +269,10 @@ export function RoadSimulation({
       ]);
       if (zonesRun.current?.key !== key)
         zonesRun.current = { key, zones: loadRidership(ridership).catch(() => null) };
-      zones = await zonesRun.current.zones;
+      const run = zonesRun.current;
+      zones = await run.zones;
+      // An estimate that failed or is missing data is not kept: the next run asks again.
+      if ((!zones || zones.incomplete) && zonesRun.current === run) zonesRun.current = null;
     }
     const lines = streetLines.flatMap((line, index) => (picked(index) ? [{ line, index }] : []));
     return passengerDwells(

@@ -12,6 +12,7 @@ import { projectRunSettings } from "./projectSettings";
 import { every, serverStatus, VERDICTS } from "./capacityText";
 import { buildDrawnNetwork, type DrawnProblem, drawnProblem } from "./drawn";
 import { loadWorkerEngine } from "./engine";
+import { getLogger } from "../../logging/logger";
 import { PERIODS, pickStreetParams, railLoadPlans, streetLoadPlans } from "./loadPlans";
 import { demandLineLoad, type LineLoad, type LoadLine, lineLoad } from "./loads";
 import { periodWindows } from "../demand/bundle";
@@ -70,6 +71,8 @@ import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import type { FleetDoc } from "../fleet/model";
 import { ConsoleLine } from "../../shell/messageConsole";
+
+const log = getLogger("capacity");
 
 export { explain, practicalMaximum, VERDICTS, verdictText } from "./capacityText";
 
@@ -325,17 +328,26 @@ export function CapacityRun({
     return out;
   }, [zones, plans, prefs, ridership?.doc, demandRidership, stopNames]);
 
-  /** Loads the estimate's zones once per published network. */
+  /**
+   * Loads the estimate's zones once per published network. An estimate that failed or came back missing data
+   * is not kept: the next test asks again (Webtop retest, 10 Dec: after the API restarted, every test of the
+   * session said "No boardings" from the one estimate made while it was down).
+   */
   const ensureZones = (): Promise<RidershipZones> | null => {
     if (!ridership) return null;
     const key = JSON.stringify([ridership.timetable, ridership.regions, ridership.prefs, ridership.country]);
     if (zonesRun.current?.key !== key) {
       const z = loadRidership(ridership);
-      zonesRun.current = { key, zones: z };
-      void z.then(
-        (v) => zonesRun.current?.key === key && setZones(v),
-        () => undefined,
-      );
+      const run = { key, zones: z };
+      zonesRun.current = run;
+      const forget = () => {
+        if (zonesRun.current === run) zonesRun.current = null;
+      };
+      void z.then((v) => {
+        if (zonesRun.current !== run) return;
+        setZones(v);
+        if (v.incomplete) forget();
+      }, forget);
     }
     return zonesRun.current.zones;
   };
@@ -362,7 +374,11 @@ export function CapacityRun({
   };
 
   /** The estimate's zones; an estimate that fails leaves the loads without boardings. */
-  const zonesNow = () => ensureZones()!.catch(() => ({ zones: [], notes: [] }) as RidershipZones);
+  const zonesNow = () =>
+    ensureZones()!.catch((e: unknown) => {
+      log.warn({ error: e instanceof Error ? e.message : String(e) }, "the ridership estimate failed");
+      return { zones: [], notes: [] } as RidershipZones;
+    });
 
   /**
    * Purpose: with passenger loads on, how long the drawn trains stand at each stop: longer where many people
@@ -453,6 +469,17 @@ export function CapacityRun({
       const longest = p.key.startsWith("rail:") ? dwells?.byLine[p.id]?.longest : null;
       if (longest) out[p.key]!.dwell = longest;
     }
+    const none = Object.values(out).filter((l) => l.daily <= 0).length;
+    if (none)
+      log.warn(
+        {
+          lines: Object.keys(out).length,
+          withoutBoardings: none,
+          zones: z.zones.length,
+          demand: !!demandRidership,
+        },
+        "lines without boardings in the test",
+      );
     setLoads(out);
   };
 
@@ -581,7 +608,8 @@ export function CapacityRun({
         await drawnExtras(w, [], alive);
         return;
       }
-      if (engine.current?.key !== key) {
+      // A stopped engine (the server restarted) is loaded again.
+      if (engine.current?.key !== key || engine.current.engine.stopped?.()) {
         engine.current?.engine.dispose();
         engine.current = null;
         phase("build");

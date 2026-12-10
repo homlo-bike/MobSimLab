@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+import structlog.testing
 from movement import collisions, jumps_and_speeds, off_path
 from road_fixture import N, depot, depot_network, line, lonlat, tiles
 
@@ -1025,8 +1026,12 @@ def test_a_vehicle_without_a_slot_leaves_by_the_gate_without_a_lap_of_the_yard(t
     osm.write(data, str(tmp_path / "streets.osm"))
     netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, keep)
     net = RoadNet(str(tmp_path / "net.net.xml"))
-    plan = service.plan_line(net, {**line(0), "depot": "d1"}, service.Depots(net, [d], ways))
+    with structlog.testing.capture_logs() as logs:
+        plan = service.plan_line(net, {**line(0), "depot": "d1"}, service.Depots(net, [d], ways))
     assert any(n["msg"]["key"] == "road.note.noSlot" for n in plan.notes)
+    # The log says why, so a run that starts at the gate can be traced (retest A6, 10 Dec).
+    why = [e["why"] for e in logs if e["event"] == "road vehicle has no depot slot"]
+    assert why and why[0] == "the depot assigns no slot to this vehicle (0 of the line's vehicles have one)"
     yard = {str(w) for w in ways["d1"].edge_way.values()}
     gate = str(ways["d1"].edge_way["e0"])
     for v in plan.vehicles:

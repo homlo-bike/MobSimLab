@@ -196,7 +196,8 @@ def depot() -> dict[str, Any]:
         "network": net,
         "lanes": [{"id": "L1", "slots": slots}],
         "assignments": [
-            {"line": "street:0", "vehicle": k, "lane": "L1", "slot": f"s{k}", "charger": k < 2}
+            # Numbered from 1, as the depot engine numbers a line's vehicles.
+            {"line": "street:0", "vehicle": k + 1, "lane": "L1", "slot": f"s{k}", "charger": k < 2}
             for k in range(6)
         ],
     }
