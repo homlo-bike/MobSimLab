@@ -301,6 +301,7 @@ export function withRailDetails(
         vehicles: rep ? rep.trains : l.service.vehicles,
         lengthKm: alongKm > 0 ? alongKm : l.service.lengthKm,
         roundTripMin: roundS !== null ? Math.round(roundS / 60) : l.service.roundTripMin,
+        tripMin: roundS !== null ? roundS / 120 : (l.service.tripMin ?? null),
       },
       // Along the track between stations, as the planner measured them: the straight line between two
       // stations made Damascus Qadam – Homs 140 km for 205 km of track, and the strip map's average speed

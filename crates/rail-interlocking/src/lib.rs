@@ -593,6 +593,19 @@ impl<'m> Interlocking<'m> {
         let overlap_tds: &[TdsId] = if following { &[] } else { &r.overlap_tds };
         for &s in overlap_tds {
             let st = &self.tds[s as usize];
+            // Trains parked on a siding beyond the exit signal (a stub siding behind a terminal
+            // platform) do not keep a train out: it comes in with a shortened overlap and stops
+            // at the signal, as at a real terminal. Otherwise a unit parked behind Daraa's
+            // platform held off every arrival, and the kernel stopped with a deadlock (Syria
+            // national, Webtop retest 2026-12-10).
+            let parked = self.storage(s)
+                && !st.standing.is_empty()
+                && st.route.is_empty()
+                && st.overlap.iter().all(|&h| self.own(h, train))
+                && st.occupants.iter().all(|x| st.standing.contains(x));
+            if parked {
+                continue;
+            }
             if st.standing.iter().any(|&x| x != train)
                 || st.route.iter().any(|&h| !self.own(h, train))
             {
