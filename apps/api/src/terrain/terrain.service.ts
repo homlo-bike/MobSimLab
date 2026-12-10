@@ -18,6 +18,36 @@ export const BUILDING_SOURCE = {
 export { TERRAIN_SOURCE };
 
 export const MAX_SAMPLES = 20_000;
+/** Points read live from the GLO-30 bucket at once (TerrainService `liveHeights`). */
+const LIVE_BATCH = 500;
+/**
+ * Height requests worked on at once for the whole server. Each holds several MB of keys, rows and heights while
+ * it is worked on, and a page asks for the terrain of a whole railway at once: about 50 requests of 20,000
+ * points for Syria N1, which filled the API's heap (alpha retest, 10 Dec).
+ */
+export const HEIGHTS_AT_ONCE = 8;
+
+/** Runs at most `max` tasks at once; the others start in the order they came as earlier ones end. */
+export class Turns {
+  private running = 0;
+  private readonly waiting: Array<() => void> = [];
+
+  constructor(private readonly max: number) {}
+
+  /** Purpose: run `task` once a turn is free. Output: what it returns. */
+  async run<T>(task: () => Promise<T>): Promise<T> {
+    if (this.running < this.max) this.running++;
+    else await new Promise<void>((go) => this.waiting.push(go));
+    try {
+      return await task();
+    } finally {
+      // The turn passes straight to the next one waiting, so `running` stays as it is.
+      const next = this.waiting.shift();
+      if (next) next();
+      else this.running--;
+    }
+  }
+}
 /** Building lookups cost an Overpass request per line; keep them to lines a cable car could have. */
 export const MAX_BUILDING_LINES = 50;
 export const MAX_BUILDING_LINE_M = 20_000;
@@ -109,6 +139,7 @@ export function mainSource(sources: HeightSource[]): HeightSource {
 @Injectable()
 export class TerrainService {
   private readonly buildingCache = new Map<string, BuildingCrossing[]>();
+  private readonly turns = new Turns(HEIGHTS_AT_ONCE);
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -164,8 +195,16 @@ export class TerrainService {
     return out;
   }
 
-  /** Purpose: heights at the given points, in order; null where no source has data. */
-  async heights(points: LonLat[], projectId?: string): Promise<Heights> {
+  /**
+   * Purpose: heights at the given points, in order; null where no source has data. At most `HEIGHTS_AT_ONCE`
+   * requests are worked on at once; the others wait their turn.
+   */
+  heights(points: LonLat[], projectId?: string): Promise<Heights> {
+    return this.turns.run(() => this.heightsNow(points, projectId));
+  }
+
+  /** Purpose: `heights` once it is this request's turn. */
+  private async heightsNow(points: LonLat[], projectId?: string): Promise<Heights> {
     const values: Array<number | null | undefined> = new Array(points.length).fill(undefined);
     const sources: HeightSource[] = [];
     if (projectId && this.imported) {
@@ -188,7 +227,7 @@ export class TerrainService {
     const rest = values.flatMap((v, i) => (v === undefined ? [i] : []));
     if (rest.length) {
       try {
-        const zs = await Promise.all(rest.map((i) => this.dem.elevation(points[i]![0], points[i]![1])));
+        const zs = await this.liveHeights(rest.map((i) => points[i]!));
         rest.forEach((i, k) => (values[i] = zs[k] ?? null));
         sources.push(TERRAIN_SOURCE);
       } catch (e) {
@@ -213,6 +252,21 @@ export class TerrainService {
         return true;
       }),
     };
+  }
+
+  /**
+   * Purpose: heights read live from the GLO-30 bucket, in order, a few hundred points at a time: every point
+   * being read holds its own promises until its tiles are in, so 20,000 points read at once held about 40 MB
+   * per request, and the 50 requests of a national railway's terrain crashed the API (alpha retest, 10 Dec).
+   * Throws the DEM client's errors.
+   */
+  private async liveHeights(points: LonLat[]): Promise<Array<number | null>> {
+    const out: Array<number | null> = [];
+    for (let k = 0; k < points.length; k += LIVE_BATCH) {
+      const part = points.slice(k, k + LIVE_BATCH);
+      for (const z of await Promise.all(part.map(([lon, lat]) => this.dem.elevation(lon, lat)))) out.push(z);
+    }
+    return out;
   }
 
   /** Purpose: heights at the given points, in order; null where the DEM has no data. */

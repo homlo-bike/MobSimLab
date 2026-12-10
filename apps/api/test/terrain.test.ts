@@ -12,7 +12,13 @@ import { OverpassClient } from "../src/gateway/overpass.client";
 import { buildingHeight, buildingQuery, crossings } from "../src/terrain/buildings";
 import { TerrainModule } from "../src/terrain/terrain.module";
 import { OpenElevationClient } from "../src/gateway/open-elevation.client";
-import { distanceM, samplePositions } from "../src/terrain/terrain.service";
+import {
+  HEIGHTS_AT_ONCE,
+  TerrainService,
+  Turns,
+  distanceM,
+  samplePositions,
+} from "../src/terrain/terrain.service";
 
 import { W, buildCog, height } from "./support/cog";
 
@@ -311,5 +317,55 @@ describe("terrain profiles", () => {
     expect(res.body.source.id).toBe("open_elevation");
     expect(res.body.sources.map((x: { id: string }) => x.id)).toEqual(["open_elevation"]);
     await app.close();
+  });
+});
+
+describe("heights under load (alpha retest, 10 Dec)", () => {
+  it("runs at most the given number of tasks at once, the others in the order they came", async () => {
+    const turns = new Turns(2);
+    let running = 0;
+    let most = 0;
+    const order: number[] = [];
+    const task = (n: number) => async () => {
+      running++;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, 5));
+      order.push(n);
+      running--;
+      return n;
+    };
+    const failing = expect(
+      turns.run(async () => {
+        throw new Error("boom");
+      }),
+    ).rejects.toThrow("boom");
+    const done = await Promise.all([1, 2, 3, 4, 5].map((n) => turns.run(task(n))));
+    await failing;
+    expect(done).toEqual([1, 2, 3, 4, 5]);
+    expect(most).toBeLessThanOrEqual(2);
+    expect(order).toEqual([1, 2, 3, 4, 5]);
+    // A failed task gives its turn back too.
+    expect(await turns.run(async () => "after")).toBe("after");
+  });
+
+  it("reads live heights a few hundred points at a time and serves few requests at once", async () => {
+    let inFlight = 0;
+    let most = 0;
+    const dem = {
+      elevation: async (lon: number) => {
+        inFlight++;
+        most = Math.max(most, inFlight);
+        await new Promise((r) => setImmediate(r));
+        inFlight--;
+        return lon;
+      },
+    };
+    const terrain = new TerrainService(dem as never, {} as never);
+    const points = Array.from({ length: 20_000 }, (_, i): [number, number] => [i, 0]);
+    const answers = await Promise.all(
+      Array.from({ length: HEIGHTS_AT_ONCE * 2 }, () => terrain.points(points)),
+    );
+    for (const a of answers) expect(a).toEqual(points.map(([lon]) => lon));
+    expect(most).toBeLessThanOrEqual(500 * HEIGHTS_AT_ONCE);
   });
 });
