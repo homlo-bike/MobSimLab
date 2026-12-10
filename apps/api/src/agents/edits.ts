@@ -66,6 +66,7 @@ export async function recordEdit(
 
 /** One part of an agent's open proposal, as the agent reads it in place of the saved part. */
 export interface DraftPart {
+  proposalId: string;
   kind: string;
   version: number;
   doc: unknown;
@@ -81,12 +82,18 @@ export async function draftParts(
   const rows = await db
     .selectFrom("agent.proposal as p")
     .innerJoin("agent.proposal_part as x", "x.proposal_id", "p.id")
-    .select(["x.kind", "x.version", "x.doc", "x.updated_at"])
+    .select(["p.id", "x.kind", "x.version", "x.doc", "x.updated_at"])
     .where("p.connection_id", "=", connectionId)
     .where("p.project_id", "=", projectId)
     .where("p.status", "=", "open")
     .execute();
-  return rows.map((r) => ({ kind: r.kind, version: r.version, doc: r.doc, updatedAt: r.updated_at }));
+  return rows.map((r) => ({
+    proposalId: r.id,
+    kind: r.kind,
+    version: r.version,
+    doc: r.doc,
+    updatedAt: r.updated_at,
+  }));
 }
 
 /**

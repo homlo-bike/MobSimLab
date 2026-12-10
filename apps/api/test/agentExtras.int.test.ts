@@ -392,10 +392,30 @@ describe("agent connection settings", () => {
     const first = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } });
     expect(first.error).toBe(false);
     expect(first.json.version).toBe(2);
-    expect(first.json.note).toContain("proposal");
-    // The agent reads its proposal; everyone else still sees the saved part.
+    // The answer says proposed, not saved, with the proposal and the project's own version.
+    expect(first.json).toMatchObject({
+      saved: false,
+      proposed: true,
+      proposal_id: expect.any(String),
+      proposed_parts: [{ kind: "preferences", proposal_version: 2, live_version: 1 }],
+    });
+    expect(first.json.note).toContain("Proposed for review, not saved");
+    expect(first.json.note).toContain("preferences version 1");
+    // The agent reads its proposal, marked as such; everyone else still sees the saved part.
     const read = await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" });
-    expect(read.json).toMatchObject({ version: 2, value: { values: { "mode.dwell_s": 30 } } });
+    expect(read.json).toMatchObject({
+      version: 2,
+      from_your_proposal: true,
+      proposal_id: first.json.proposal_id,
+      live_version: 1,
+      value: { values: { "mode.dwell_s": 30 } },
+    });
+    const overview = await tool(a.token, "get_project", { project_id: pid });
+    expect(overview.json.saved_parts.find((x: { kind: string }) => x.kind === "preferences")).toMatchObject({
+      version: 2,
+      from_your_proposal: true,
+      live_version: 1,
+    });
     expect(await saved(pid, "preferences")).toMatchObject({
       version: 1,
       doc: { values: { "mode.dwell_s": 20 } },
