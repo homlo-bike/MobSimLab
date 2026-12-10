@@ -88,6 +88,9 @@ pub struct OsmFeatures {
     pub switches: BTreeMap<i64, String>,
     /// Node positions of the switches and slips, `[lon, lat]`.
     pub switch_at: BTreeMap<i64, [f64; 2]>,
+    /// `railway=buffer_stop` nodes.
+    #[serde(default)]
+    pub buffer_stops: std::collections::BTreeSet<i64>,
 }
 
 impl OsmFeatures {
@@ -120,6 +123,8 @@ impl OsmFeatures {
                 self.switches
                     .insert(id, tags.get("railway:switch").cloned().unwrap_or_default());
                 self.switch_at.insert(id, p);
+            } else if railway == "buffer_stop" {
+                self.buffer_stops.insert(id);
             }
         } else if coords.len() >= 2
             && (railway == "platform"
@@ -804,6 +809,8 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
 
     // Tracks: each line cut at its stations.
     let mut track_of: Vec<Vec<(f64, f64, usize, f64)>> = vec![vec![]; lines.len()];
+    // Each planned track's length in chainage (`None` for passing loops' tracks).
+    let mut span: Vec<Option<f64>> = vec![];
     for (i, l) in lines.iter().enumerate() {
         if dropped[i] || loops.iter().any(|x| x.0 == i) {
             continue;
@@ -878,6 +885,14 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
                 _ => a,
             };
             track_of[i].push((a, z, out.tracks.len(), zero));
+            // Length in chainage: to the end, or to where the end switch's leg starts.
+            span.push(Some(
+                z - zero
+                    - match &end {
+                        PlanEnd::Switch { switch } => sws[*switch].len,
+                        _ => 0.0,
+                    },
+            ));
             out.tracks.push(PlanTrack {
                 line: i,
                 level: level_along(l, g, a),
@@ -899,6 +914,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
             (w1, w0)
         };
         let level = sts[k].station.level;
+        span.extend([None, None]);
         out.tracks.push(PlanTrack {
             line: b,
             start: PlanEnd::Switch { switch: wa },
@@ -962,12 +978,157 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         }
     }
     out.stations = sts.into_iter().map(|s| s.station).collect();
+    break_start_rings(&mut out, &span);
     out
+}
+
+/// Purpose: the track a planned track's start depends on: the one its start switch sits on.
+fn start_host(p: &Plan, t: usize) -> Option<usize> {
+    match p.tracks[t].start {
+        PlanEnd::Switch { switch } => p.switches.get(switch).map(|w| w.track),
+        _ => None,
+    }
+}
+
+/// Purpose: turn round tracks that start at switches on each other in a ring (each needs the
+/// other built first, so none can be: alpha retest, 10 Dec), until no ring is left or none can be
+/// turned. A track can be turned when its length is known and it carries only turnouts.
+/// Side effects: the turned track's ends, corners (with their levels), level and nodes, and the
+/// chainage, side and direction of the turnouts on it.
+fn break_start_rings(p: &mut Plan, span: &[Option<f64>]) {
+    for _ in 0..p.tracks.len() {
+        let ring = (0..p.tracks.len()).find_map(|t0| {
+            let mut seen = vec![t0];
+            let mut t = t0;
+            while let Some(h) = start_host(p, t) {
+                if h == t0 {
+                    return Some(seen);
+                }
+                if seen.contains(&h) {
+                    return None;
+                }
+                seen.push(h);
+                t = h;
+            }
+            None
+        });
+        let Some(ring) = ring else {
+            return;
+        };
+        let turnable = |t: usize| {
+            span.get(t).copied().flatten().is_some()
+                && p.switches
+                    .iter()
+                    .all(|w| w.track != t || w.kind == SwitchKind::Turnout)
+        };
+        // Rather one whose other end is not at a switch, so turning it makes no new ring.
+        let Some(t) = ring
+            .iter()
+            .copied()
+            .filter(|&t| turnable(t))
+            .min_by_key(|&t| matches!(p.tracks[t].end, PlanEnd::Switch { .. }))
+        else {
+            return;
+        };
+        let len = span[t].unwrap_or(0.0);
+        let tr = &mut p.tracks[t];
+        std::mem::swap(&mut tr.start, &mut tr.end);
+        tr.nodes.reverse();
+        if tr.corners.iter().any(|c| c.level.is_some()) {
+            // A corner's level holds from it on: turned round, from each corner on holds the level
+            // that held up to it before.
+            let mut before = tr.level;
+            let mut levels = vec![];
+            for c in &tr.corners {
+                levels.push(before);
+                before = c.level.unwrap_or(before);
+            }
+            tr.level = before;
+            for (c, l) in tr.corners.iter_mut().zip(levels) {
+                c.level = Some(l);
+            }
+        }
+        tr.corners.reverse();
+        for w in p.switches.iter_mut().filter(|w| w.track == t) {
+            w.s = (len - w.s).max(0.0);
+            w.side = -w.side;
+            w.direction = -w.direction;
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tracks_that_start_on_each_other_in_a_ring_are_turned_round() {
+        let corner = |x: f64, level: Option<Level>| Corner {
+            x,
+            y: 0.0,
+            radius_m: 0.0,
+            level,
+        };
+        let sw = |track: usize, s: f64| PlanSwitch {
+            node: 1,
+            kind: SwitchKind::Turnout,
+            track,
+            s,
+            side: 1,
+            direction: 1,
+            flip: false,
+            element: "x".into(),
+            three_way: false,
+        };
+        let free = |x: f64| PlanEnd::Free { x, y: 0.0 };
+        let mut p = Plan {
+            tracks: vec![
+                // Starts at switch 1 (on track 1), carries switch 0 at 100 m, 1000 m long.
+                PlanTrack {
+                    line: 0,
+                    start: PlanEnd::Switch { switch: 1 },
+                    end: free(1000.0),
+                    corners: vec![
+                        corner(300.0, Some(Level::Elevated)),
+                        corner(600.0, Some(Level::Street)),
+                    ],
+                    level: Level::Street,
+                    nodes: vec![1, 2, 3],
+                },
+                // Starts at switch 0 (on track 0), carries switch 1, and ends at another switch.
+                PlanTrack {
+                    line: 1,
+                    start: PlanEnd::Switch { switch: 0 },
+                    end: PlanEnd::Switch { switch: 2 },
+                    corners: vec![],
+                    level: Level::Street,
+                    nodes: vec![],
+                },
+            ],
+            switches: vec![sw(0, 100.0), sw(1, 50.0), sw(0, 700.0)],
+            ..Default::default()
+        };
+        break_start_rings(&mut p, &[Some(1000.0), Some(500.0)]);
+        // Track 0 is turned (its other end is free), so it no longer waits for track 1.
+        assert_eq!(start_host(&p, 0), None);
+        assert_eq!(start_host(&p, 1), Some(0));
+        let t = &p.tracks[0];
+        assert_eq!(t.start, free(1000.0));
+        assert_eq!(t.end, PlanEnd::Switch { switch: 1 });
+        assert_eq!(t.nodes, vec![3, 2, 1]);
+        // Elevated between the two corners, either way round.
+        assert_eq!(t.level, Level::Street);
+        let lv: Vec<(f64, Option<Level>)> = t.corners.iter().map(|c| (c.x, c.level)).collect();
+        assert_eq!(
+            lv,
+            vec![(600.0, Some(Level::Elevated)), (300.0, Some(Level::Street))]
+        );
+        assert_eq!(
+            (p.switches[0].s, p.switches[0].side, p.switches[0].direction),
+            (900.0, -1, -1)
+        );
+        assert_eq!(p.switches[1].s, 50.0);
+    }
     use crate::takeover::{lines, Filter, Line};
 
     const O: [f64; 2] = [10.0, 45.0];
