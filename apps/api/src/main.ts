@@ -7,6 +7,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { configureApp } from "./app.setup";
+import { keepConnectionsOpen } from "./http-keep-alive";
 import { NestWinstonLogger } from "./logging/nest-logger";
 import { ConfigError, loadConfig } from "./config/env";
 
@@ -48,6 +49,7 @@ async function bootstrap(): Promise<void> {
   }
   app.enableShutdownHooks();
   await app.listen(config.port, config.listenHost ?? "0.0.0.0");
+  keepConnectionsOpen(app.getHttpServer());
 }
 
 void bootstrap();

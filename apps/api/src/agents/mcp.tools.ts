@@ -32,7 +32,7 @@ import {
 import { ScenarioError, type ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
-import { OTHER_PROJECT } from "./agent-call";
+import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
@@ -114,6 +114,39 @@ export function instanceTitle(name: string): string {
   return name.trim() && name.trim().toLowerCase() !== "mobsimlab"
     ? `MobSimLab · ${name.trim()}`
     : "MobSimLab";
+}
+
+/**
+ * Purpose: a write tool's answer as it is when the agent proposes its changes (Propose changes): the change went
+ * into its open proposal, not the project, so the answer says proposed, with the proposal and the project's own
+ * version, instead of saved. Inputs: the answer, and the parts the call proposed. Output: the answer, changed only
+ * when the call proposed something and the answer says saved.
+ */
+export function asProposed(v: unknown, proposed: readonly ProposedPart[]): unknown {
+  if (!proposed.length || !v || typeof v !== "object" || Array.isArray(v)) return v;
+  const o = v as Record<string, unknown>;
+  if (o.saved === false) return v;
+  const last = new Map(proposed.map((x) => [x.kind, x]));
+  const parts = [...last.values()];
+  const live = parts
+    .map((x) => `${x.kind} ${x.liveVersion === null ? "never saved" : `version ${x.liveVersion}`}`)
+    .join(", ");
+  return {
+    saved: false,
+    proposed: true,
+    proposal_id: parts[0]!.proposalId,
+    ...Object.fromEntries(Object.entries(o).filter(([k]) => k !== "saved")),
+    proposed_parts: parts.map((x) => ({
+      kind: x.kind,
+      proposal_version: x.version,
+      live_version: x.liveVersion,
+    })),
+    note:
+      "Proposed for review, not saved to the project: this agent connection proposes its changes. version is " +
+      "your proposal's version of the part; pass it as base_version for your next change, and you read your " +
+      `proposal's version. The project itself stays at ${live} until the person accepts the proposal under ` +
+      "Connected agents; others with the project open do not see the change.",
+  };
 }
 
 export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
@@ -275,9 +308,11 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
     const handler = async (args: A): Promise<CallToolResult> => {
       try {
         need(scope);
+        const before = proposedParts().length;
         // Each call has its own values: the library's, or those of the project a scenario it loads is linked to.
         const v = await withValues(() => fn(args));
-        return v instanceof Raw ? { content: v.content } : json(v);
+        if (v instanceof Raw) return { content: v.content };
+        return json(asProposed(v, proposedParts().slice(before)));
       } catch (e) {
         if (
           e instanceof ToolRefusal ||

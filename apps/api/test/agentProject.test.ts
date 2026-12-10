@@ -6,7 +6,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { NotFoundException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
-import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
+import { asProposed, buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 import { outline, pick } from "../src/agents/project.tools";
 import { MAX_FULL_RESULT_CHARS } from "../src/agents/run.tools";
@@ -833,5 +833,31 @@ describe.skipIf(!reportBuilt())("the assumptions report for agents", () => {
     expect(r.json!.other_choices.default_turnouts[0].mode).toBe("metro");
     const changed = await call("get_assumptions_report", { project_id: PROJECT, changed_only: true });
     expect(changed.json!.lines).toEqual([]);
+  });
+});
+
+describe("a write tool's answer when the agent proposes its changes", () => {
+  const part = { projectId: PROJECT, kind: "street-lines", proposalId: "p1", version: 21, liveVersion: 20 };
+
+  it("says proposed, with the proposal and the project's own version", () => {
+    const v = asProposed({ kind: "street-lines", saved: true, version: 21, line: { id: "B7" } }, [
+      part,
+    ]) as Loose;
+    expect(v).toMatchObject({
+      saved: false,
+      proposed: true,
+      proposal_id: "p1",
+      version: 21,
+      line: { id: "B7" },
+      proposed_parts: [{ kind: "street-lines", proposal_version: 21, live_version: 20 }],
+    });
+    expect(v.note).toContain("street-lines version 20");
+  });
+
+  it("is left alone when nothing was proposed or nothing was saved", () => {
+    const saved = { saved: true, version: 3 };
+    expect(asProposed(saved, [])).toBe(saved);
+    const refused = { saved: false, note: "no" };
+    expect(asProposed(refused, [part])).toBe(refused);
   });
 });

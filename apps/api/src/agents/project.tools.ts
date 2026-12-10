@@ -128,6 +128,22 @@ const path = z
     'keys and list positions to read only part of the document, e.g. ["stations", 0]; without it, the whole document',
   );
 
+/**
+ * Purpose: what an agent that proposes its changes is told about a part it reads from its own open proposal: that
+ * it is the proposal's version, and the project's own version (Propose changes). Nothing for a saved part.
+ */
+export function proposalAbout(x: {
+  proposal?: { id: string; liveVersion: number | null };
+}): Record<string, unknown> {
+  if (!x.proposal) return {};
+  return {
+    from_your_proposal: true,
+    proposal_id: x.proposal.id,
+    live_version: x.proposal.liveVersion,
+    note: "This is your open proposal's version of the part, not yet in the project; the project itself is at live_version (null: never saved) until the person accepts the proposal.",
+  };
+}
+
 /** Most list items one read gives back. */
 export const MAX_PAGE_ITEMS = 1000;
 const from = z
@@ -312,6 +328,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           bytes: x.bytes,
           updated_at: x.updatedAt,
           updated_by: x.updatedBy?.displayName ?? null,
+          ...proposalAbout(x),
         })),
         parts_never_saved: drawingKinds.filter((k) => !drawings.some((x) => x.kind === k)),
         results: results.map((r) => ({
@@ -378,6 +395,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           schema_version: got.schemaVersion,
           updated_at: got.updatedAt,
           updated_by: got.updatedBy?.displayName ?? null,
+          ...proposalAbout(got),
           ...(a.path?.length ? { path: a.path } : {}),
         };
         const piece = page(pick(got.doc, a.path), a);
