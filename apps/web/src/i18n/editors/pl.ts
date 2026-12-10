@@ -526,6 +526,12 @@ export const editorsPl = {
   "rail.takeover.button": "Przejmij ({count})",
   "rail.takeover.done":
     "Przejęte jako tory: {count} linii, {km} km. Można je teraz edytować jak narysowane tory.",
+  "rail.takeover.places": "Przejmij też stacje i rozjazdy",
+  "rail.takeover.placesSummary": "Razem z nimi: {stations} stacji i {switches} rozjazdów z OSM.",
+  "rail.takeover.noRoom": "Brak miejsca między rozjazdami dla tych stacji: {names}.",
+  "rail.takeover.donePlaces": "Wraz z {stations} stacjami i {switches} rozjazdami.",
+  "rail.takeover.threeWay":
+    "Ten rozjazd i sąsiedni oznaczają rozjazd trójdrogowy z OpenStreetMap, którego katalog nie ma. Sprawdź je.",
   "rail.osmChanges.title": "OpenStreetMap zmieniła się pod przejętymi torami ({count})",
   "rail.osmChanges.intro":
     "Import OpenStreetMap projektu został odświeżony i różni się od tego, z którego przejęto te tory. Nic nie zostało zmienione. Sprawdź każdy tor, a potem oznacz go jako sprawdzony.",

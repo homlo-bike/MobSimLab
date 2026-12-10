@@ -33,8 +33,22 @@ fn mode(s: &str) -> Result<RailMode, JsError> {
 
 /// Purpose: the railways of OSM XML, each way with its node ids.
 fn rails_from_xml(xml: &str) -> Result<Vec<ExistingRail>, JsValue> {
+    rails_with_features(xml, &mut rail_design::takeover_plan::OsmFeatures::default())
+}
+
+/// Purpose: the existing railways of an OSM XML railway tile, reading its stations, platforms
+/// and switches into `features` on the way.
+fn rails_with_features(
+    xml: &str,
+    features: &mut rail_design::takeover_plan::OsmFeatures,
+) -> Result<Vec<ExistingRail>, JsValue> {
     let data = street_routing::osm::parse_osm_xml(xml).map_err(|e| js_error(&e))?;
     let nodes: HashMap<i64, [f64; 2]> = data.nodes.iter().map(|n| (n.id, [n.lon, n.lat])).collect();
+    for n in &data.nodes {
+        if n.tags.contains_key("railway") {
+            features.add(n.id, true, &n.tags, &[[n.lon, n.lat]]);
+        }
+    }
     Ok(data
         .ways
         .iter()
@@ -44,6 +58,7 @@ fn rails_from_xml(xml: &str) -> Result<Vec<ExistingRail>, JsValue> {
                 .iter()
                 .filter_map(|n| nodes.get(n).map(|c| (*n, *c)))
                 .unzip();
+            features.add(w.id, false, &w.tags, &coords);
             let mut r = rail_from_osm(w.id, &w.tags, coords)?;
             r.nodes = ids;
             Some(r)
@@ -65,6 +80,8 @@ pub struct RailDesigner {
     street_list: Vec<Street>,
     rails: BTreeMap<i64, ExistingRail>,
     rail_list: Vec<ExistingRail>,
+    /// Stations, platforms and switches of the railway tiles, for taking them over.
+    osm_features: rail_design::takeover_plan::OsmFeatures,
     values: BTreeMap<String, f64>,
     switch_choice: SwitchChoice,
     terrain: Terrain,
@@ -93,6 +110,7 @@ impl RailDesigner {
             street_list: Vec::new(),
             rails: BTreeMap::new(),
             rail_list: Vec::new(),
+            osm_features: Default::default(),
             values: BTreeMap::new(),
             switch_choice: SwitchChoice::default(),
             terrain: Terrain::new(),
@@ -262,7 +280,7 @@ impl RailDesigner {
     /// with the longer of its two shapes. Output: number of existing railways.
     /// Side effects: the next build draws them and joins new track ends to them.
     pub fn add_rail_tile(&mut self, xml: &str) -> Result<u32, JsValue> {
-        for r in rails_from_xml(xml)? {
+        for r in rails_with_features(xml, &mut self.osm_features)? {
             if self
                 .rails
                 .get(&r.way)
@@ -311,6 +329,23 @@ impl RailDesigner {
         Ok(serde_json::Value::from(out).to_string())
     }
 
+    /// Purpose: the stations, switches and tracks of a take-over (see
+    /// `rail_design::takeover_plan`). Inputs: the drawing's origin and the chosen lines as JSON
+    /// (as `takeover_lines` gave them, read with `through`). Output: JSON
+    /// `{tracks, stations, switches, slips, stations_left_out}` in the drawing's local metres.
+    pub fn takeover_plan(
+        &self,
+        origin_lon: f64,
+        origin_lat: f64,
+        lines: &str,
+    ) -> Result<String, JsValue> {
+        let tm = LocalTm::new(origin_lon, origin_lat);
+        let lines: Vec<rail_design::takeover_plan::PlanLine> =
+            serde_json::from_str(lines).map_err(js)?;
+        let p = rail_design::takeover_plan::plan(&lines, &self.rail_list, &self.osm_features, &tm);
+        serde_json::to_string(&p).map_err(js).map_err(JsValue::from)
+    }
+
     /// Purpose: what changed in OpenStreetMap under the tracks taken over from it (see
     /// `rail_design::osm_changes`). Inputs: OSM XML of the railways of the project's current
     /// import, the taken-over tracks as JSON `[{track, ways, nodes, status, maxspeed_kmh,
@@ -329,6 +364,7 @@ impl RailDesigner {
     pub fn clear_rails(&mut self) {
         self.rails.clear();
         self.rail_list.clear();
+        self.osm_features.clear();
     }
 
     /// Purpose: the nearest point on an existing railway within `max_m` metres, to snap a track

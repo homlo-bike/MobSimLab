@@ -501,6 +501,12 @@ export const editorsFr = {
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
     "Reprises comme voies : {count} lignes, {km} km. Elles se modifient maintenant comme des voies dessinées.",
+  "rail.takeover.places": "Reprendre aussi les gares et les aiguillages",
+  "rail.takeover.placesSummary": "Avec : {stations} gares et {switches} aiguillages d’OSM.",
+  "rail.takeover.noRoom": "Pas de place entre les aiguillages pour ces gares : {names}.",
+  "rail.takeover.donePlaces": "Avec {stations} gares et {switches} aiguillages.",
+  "rail.takeover.threeWay":
+    "Cet aiguillage et son voisin représentent un aiguillage triple d’OpenStreetMap, absent du catalogue. Vérifiez-les.",
   "rail.osmChanges.title": "OpenStreetMap a changé sous des voies reprises ({count})",
   "rail.osmChanges.intro":
     "L'import OpenStreetMap du projet a été actualisé et diffère de ce dont ces voies ont été reprises. Rien n'a été modifié. Vérifiez chaque voie, puis marquez-la comme vérifiée.",

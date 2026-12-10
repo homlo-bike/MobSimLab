@@ -529,6 +529,12 @@ export const editorsRu = {
   "rail.takeover.button": "Взять ({count})",
   "rail.takeover.done":
     "Взяты как пути: {count} линий, {km} км. Теперь их можно править как нарисованные пути.",
+  "rail.takeover.places": "Также перенести станции и стрелки",
+  "rail.takeover.placesSummary": "Вместе с ними: станций — {stations}, стрелок — {switches} из OSM.",
+  "rail.takeover.noRoom": "Нет места между стрелками для этих станций: {names}.",
+  "rail.takeover.donePlaces": "Со станциями ({stations}) и стрелками ({switches}).",
+  "rail.takeover.threeWay":
+    "Эта стрелка и соседняя заменяют тройную стрелку из OpenStreetMap, которой нет в каталоге. Проверьте их.",
   "rail.osmChanges.title": "OpenStreetMap изменилась под перенятыми путями ({count})",
   "rail.osmChanges.intro":
     "Импорт OpenStreetMap проекта обновлён и отличается от того, из которого были взяты эти пути. Ничего не изменено. Проверьте каждый путь и отметьте его как проверенный.",

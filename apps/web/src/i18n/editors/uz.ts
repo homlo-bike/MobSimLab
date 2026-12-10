@@ -490,6 +490,12 @@ export const editorsUz = {
   "rail.takeover.button": "Qabul qilish ({count})",
   "rail.takeover.done":
     "Yo'l sifatida qabul qilindi: {count} liniya, {km} km. Endi ularni chizilgan yo'llar kabi tahrirlash mumkin.",
+  "rail.takeover.places": "Stansiyalar va strelkalarni ham olish",
+  "rail.takeover.placesSummary": "Ular bilan: OSM'dan {stations} ta stansiya va {switches} ta strelka.",
+  "rail.takeover.noRoom": "Bu stansiyalar uchun strelkalar orasida joy yo‘q: {names}.",
+  "rail.takeover.donePlaces": "{stations} ta stansiya va {switches} ta strelka bilan.",
+  "rail.takeover.threeWay":
+    "Bu strelka va yonidagisi OpenStreetMap'dagi katalogda yo‘q uch yo‘nalishli strelka o‘rnida. Ularni tekshiring.",
   "rail.osmChanges.title": "Olingan yo'llar ostida OpenStreetMap o'zgardi ({count})",
   "rail.osmChanges.intro":
     "Loyihaning OpenStreetMap importi yangilandi va bu yo'llar olingan ma'lumotlardan farq qiladi. Hech narsa o'zgartirilmadi. Har bir yo'lni tekshiring, so'ng tekshirildi deb belgilang.",

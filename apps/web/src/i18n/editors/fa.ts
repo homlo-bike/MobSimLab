@@ -465,6 +465,12 @@ export const editorsFa = {
   "rail.takeover.button": "تحویل گرفتن ({count})",
   "rail.takeover.done":
     "به‌صورت خط تحویل گرفته شد: {count} خط، {km} کیلومتر. اکنون مانند خط‌های ترسیم‌شده ویرایش می‌شوند.",
+  "rail.takeover.places": "ایستگاه‌ها و سوزن‌ها را هم منتقل کن",
+  "rail.takeover.placesSummary": "همراه با آن‌ها: {stations} ایستگاه و {switches} سوزن از OSM.",
+  "rail.takeover.noRoom": "بین سوزن‌ها برای این ایستگاه‌ها جا نیست: {names}.",
+  "rail.takeover.donePlaces": "با {stations} ایستگاه و {switches} سوزن.",
+  "rail.takeover.threeWay":
+    "این سوزن و سوزن کناری آن به‌جای یک سوزن سه‌راهه در OpenStreetMap هستند که در کاتالوگ نیست. آن‌ها را بررسی کنید.",
   "rail.osmChanges.title": "OpenStreetMap زیر خطوط واگذارشده تغییر کرده است ({count})",
   "rail.osmChanges.intro":
     "واردسازی OpenStreetMap پروژه تازه شده و با آنچه این خطوط از آن گرفته شده‌اند فرق دارد. چیزی تغییر نکرد. هر خط را بررسی کنید و سپس آن را بررسی‌شده علامت بزنید.",

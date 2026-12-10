@@ -461,6 +461,12 @@ export const editorsIg = {
   "rail.takeover.button": "Were ({count})",
   "rail.takeover.done":
     "E weere ha dị ka ụzọ: ahịrị {count}, km {km}. Ugbu a enwere ike idezi ha dị ka ụzọ e sere.",
+  "rail.takeover.places": "Were kwa ọdụ ụgbọ oloko na ihe ntụgharị ụzọ",
+  "rail.takeover.placesSummary": "Ha na ha: ọdụ {stations} na ihe ntụgharị ụzọ {switches} sitere na OSM.",
+  "rail.takeover.noRoom": "Enweghị ohere n'etiti ihe ntụgharị ụzọ maka ọdụ ndị a: {names}.",
+  "rail.takeover.donePlaces": "Ya na ọdụ {stations} na ihe ntụgharị ụzọ {switches}.",
+  "rail.takeover.threeWay":
+    "Ihe ntụgharị ụzọ a na nke dị n'akụkụ ya na-anọchi anya ihe ntụgharị ụzọ nwere ụzọ atọ na OpenStreetMap nke na-adịghị na katalọgụ. Lelee ha.",
   "rail.osmChanges.title": "OpenStreetMap agbanweela n'okpuru ụzọ ụgbọ oloko e weghaara ({count})",
   "rail.osmChanges.intro":
     "E megharịrị mbubata OpenStreetMap nke ọrụ a, ọ dịkwa iche na nke e si na ya weghara ụzọ ndị a. Ọ dịghị ihe a gbanwere. Lelee ụzọ ọ bụla, wee kaa ya akara na e lelere ya.",

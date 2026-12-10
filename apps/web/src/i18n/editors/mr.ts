@@ -482,6 +482,12 @@ export const editorsMr = {
   "rail.takeover.button": "स्वीकारा ({count})",
   "rail.takeover.done":
     "रूळ म्हणून स्वीकारले: {count} मार्ग, {km} किमी. आता ते काढलेल्या रूळांसारखे संपादित करता येतात.",
+  "rail.takeover.places": "स्थानके आणि रूळबदलही घ्या",
+  "rail.takeover.placesSummary": "त्यांच्यासह: OSM मधून {stations} स्थानके आणि {switches} रूळबदल.",
+  "rail.takeover.noRoom": "या स्थानकांसाठी रूळबदलांमध्ये जागा नाही: {names}.",
+  "rail.takeover.donePlaces": "{stations} स्थानके आणि {switches} रूळबदलांसह.",
+  "rail.takeover.threeWay":
+    "हा रूळबदल आणि त्याच्या शेजारचा OpenStreetMap मधील तीन-मार्गी रूळबदलाऐवजी आहेत, जो कॅटलॉगमध्ये नाही. ते तपासा.",
   "rail.osmChanges.title": "घेतलेल्या रुळांखाली OpenStreetMap बदलले ({count})",
   "rail.osmChanges.intro":
     "प्रकल्पाचे OpenStreetMap आयात ताजे केले असून ते रूळ ज्यावरून घेतले त्यापेक्षा वेगळे आहे. काहीही बदलले नाही. प्रत्येक रूळ तपासा, मग तो तपासला म्हणून चिन्हांकित करा.",

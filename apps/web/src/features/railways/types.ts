@@ -169,6 +169,8 @@ export interface Switch {
   side: 1 | -1;
   direction: 1 | -1;
   flip: boolean;
+  /** Made from an OSM three-way switch as one of two turnouts in a row: shown as a finding for the planner to check. */
+  osm_three_way?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }
@@ -824,6 +826,11 @@ export interface RailEngine {
     filter: TakeoverFilter,
   ): TakeoverLine[];
   /**
+   * The stations, switches and tracks a take-over of these lines (read with `through`) makes from the stations,
+   * platforms and switches OSM holds with the railways (`addRailTile`), in local metres around `origin`.
+   */
+  takeoverPlan?(origin: LonLat, lines: readonly TakeoverLine[]): TakeoverPlan;
+  /**
    * What changed in OpenStreetMap under taken-over tracks: `xml` is every railway of the project's current OSM
    * import, `taken` every OSM way the drawing has taken over. Absent from older engines.
    */
@@ -967,12 +974,16 @@ export interface TakeoverFilter {
   statuses?: string[];
   kinds?: string[];
   ways?: number[];
+  /** Lines run on through junctions, so that the other lines there leave them by a switch. */
+  through?: boolean;
 }
 
 /** An existing railway line as it would be taken over (`RailEngine.takeoverLines`). */
 export interface TakeoverLine {
   ways: number[];
   nodes: number[];
+  /** A double track's second track's OSM nodes, in the line's order. */
+  nodes_other?: number[];
   kind: string;
   status: string;
   service: string;
@@ -999,4 +1010,52 @@ export interface TakeoverLine {
   marks?: [number, number][];
   /** Other OSM ways that touch the line's ways. */
   neighbours?: number[];
+}
+
+/** Where a planned track of a take-over begins or ends; stations and switches by their index in the plan. */
+export type TakeoverEnd =
+  | { type: "free"; x: number; y: number }
+  | { type: "station"; station: number; end: number; tracks: number[] }
+  | { type: "switch"; switch: number };
+
+/** The stations, switches and tracks a take-over makes (`RailEngine.takeoverPlan`), in local metres. */
+export interface TakeoverPlan {
+  /** Tracks: each (a part of) the line `line` (an index into the lines planned). */
+  tracks: {
+    line: number;
+    start: TakeoverEnd;
+    end: TakeoverEnd;
+    corners: TakeoverLine["corners"];
+    level: Level;
+    nodes: number[];
+  }[];
+  stations: {
+    node: number;
+    name: string;
+    x: number;
+    y: number;
+    rotation_deg: number;
+    level: Level;
+    side_platforms: number;
+    island_platforms: number;
+    platform_length_m: number;
+    mode: RailMode;
+    platforms_from_osm: boolean;
+  }[];
+  /** Switches: `track` an index into `tracks`. */
+  switches: {
+    node: number;
+    kind: SwitchKind;
+    track: number;
+    s: number;
+    side: 1 | -1;
+    direction: 1 | -1;
+    flip: boolean;
+    element: string;
+    three_way: boolean;
+  }[];
+  /** Slips OSM tags at diamond crossings, for the crossings the build finds there. */
+  slips: { node: number; x: number; y: number; lonlat: LonLat; double: boolean }[];
+  /** OSM stations by the lines that had no room between switches (names, or node ids). */
+  stations_left_out: string[];
 }

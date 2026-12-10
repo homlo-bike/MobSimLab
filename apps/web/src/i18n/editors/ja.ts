@@ -462,6 +462,12 @@ export const editorsJa = {
   "rail.takeover.button": "取り込む（{count}）",
   "rail.takeover.done":
     "線路として取り込みました: {count}路線、{km} km。描いた線路と同じように編集できます。",
+  "rail.takeover.places": "駅と分岐器も引き継ぐ",
+  "rail.takeover.placesSummary": "あわせて: OSM から駅 {stations} か所、分岐器 {switches} 基。",
+  "rail.takeover.noRoom": "分岐器の間に余地がないため、次の駅は含みません: {names}。",
+  "rail.takeover.donePlaces": "駅 {stations} か所、分岐器 {switches} 基を含みます。",
+  "rail.takeover.threeWay":
+    "この分岐器と隣の分岐器は、カタログにない OpenStreetMap の三枝分岐器の代わりです。確認してください。",
   "rail.osmChanges.title": "引き継いだ線路の下で OpenStreetMap が変わりました ({count})",
   "rail.osmChanges.intro":
     "プロジェクトの OpenStreetMap インポートが更新され、これらの線路を引き継いだ時点とは異なります。何も変更していません。各線路を確認してから、確認済みにしてください。",

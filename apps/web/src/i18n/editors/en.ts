@@ -503,6 +503,12 @@ export const editorsEn = {
   "rail.takeover.button": "Take over ({count})",
   "rail.takeover.done":
     "Taken over as tracks: {count} lines, {km} km. They can now be edited like drawn tracks.",
+  "rail.takeover.places": "Also take over stations and switches",
+  "rail.takeover.placesSummary": "With them: {stations} stations and {switches} switches from OSM.",
+  "rail.takeover.noRoom": "No room between switches for these stations: {names}.",
+  "rail.takeover.donePlaces": "With {stations} stations and {switches} switches.",
+  "rail.takeover.threeWay":
+    "This turnout and the one next to it stand for a three-way switch in OpenStreetMap, which the catalogue does not have. Check them.",
   "rail.osmChanges.title": "OpenStreetMap changed under taken-over tracks ({count})",
   "rail.osmChanges.intro":
     "The project's OpenStreetMap import was refreshed and differs from what these tracks were taken over from. Nothing was changed. Check each track, then mark it as checked.",

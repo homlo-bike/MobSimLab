@@ -104,11 +104,21 @@ import type {
   RailView,
   ServicePublication,
   SwitchChoice,
+  TakeoverPlan,
   TakenTrack,
   Track,
 } from "./types";
 import { doubleToSingles, editViewOf, remapSlips, type TrackEditResult } from "./trackEdit";
-import { importRefreshed, markChecked, railAreaXml, takenTracks, takenWays, takeOver } from "./takeover";
+import {
+  importRefreshed,
+  markChecked,
+  railAreaXml,
+  slipsAt,
+  takenTracks,
+  takenWays,
+  takeOver,
+  takeOverWithPlan,
+} from "./takeover";
 import { OsmChangesSection } from "./OsmChangesSection";
 import { osmImportNow, watchLiveData } from "../../geodata/projectData";
 import { TakeoverPanel } from "./TakeoverPanel";
@@ -333,6 +343,8 @@ export function RailwayEditor({
   const { t } = useI18n();
   const dayLabel = useDayTypeLabel();
   const engine = useRef<RailEditorEngine | null>(null);
+  /** Slips OSM tags at the diamonds of the tracks just taken over: put in once a build shows the crossings. */
+  const pendingSlips = useRef<{ track: number; slips: TakeoverPlan["slips"] } | null>(null);
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
@@ -1160,6 +1172,15 @@ export function RailwayEditor({
     branchOf,
   });
 
+  // After a take-over, the slips OSM tags go into the diamonds the first build with the new tracks finds.
+  useEffect(() => {
+    const p = pendingSlips.current;
+    if (!p || !view || !view.tracks.some((x) => x.id === p.track)) return;
+    pendingSlips.current = null;
+    const add = slipsAt(view, p.slips);
+    if (add.length) setDoc((d) => (d ? { ...d, slips: [...(d.slips ?? []), ...add] } : d));
+  }, [view, setDoc]);
+
   // A comment chosen in the console's Comments tab: select its station, track, switch or signal and bring the map
   // onto it; for a service line, the select tool, whose panel opens the line and fits the map to it.
   const { focus: railFocus, done: railFocusDone } = useCommentFocus(RAIL_FOCUS);
@@ -1310,6 +1331,16 @@ export function RailwayEditor({
     ref_id: f.ref_id,
     layer: f.layer,
   }));
+  // The two turnouts made for an OSM three-way switch, for the planner to check.
+  for (const w of doc?.switches ?? [])
+    if (w.osm_three_way)
+      networkIssues.push({
+        severity: "info",
+        text: t("rail.takeover.threeWay"),
+        msg: null,
+        at: null,
+        ref_id: w.id,
+      });
 
   const panelActions = {
     setTool: changeTool,
@@ -1466,13 +1497,26 @@ export function RailwayEditor({
             area={areaRings}
             areaKey={areaKey}
             fetchArea={fetchArea}
-            onTakeOver={(lines, mode) => {
-              const r = takeOver(doc, lines, mode, new Date().toISOString().slice(0, 10), osmImport);
+            onTakeOver={(lines, mode, plan) => {
+              const today = new Date().toISOString().slice(0, 10);
+              const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
+              const r = plan
+                ? takeOverWithPlan(doc, lines, plan, mode, today, osmImport, turnoutFor)
+                : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
               setDoc(r.doc);
               setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
               setTool("select");
+              if (plan?.slips.length && r.ids.length)
+                pendingSlips.current = { track: r.ids[0]!, slips: plan.slips };
               const km = lines.reduce((s, l) => s + l.length_m, 0) / 1000;
-              setNote(t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) }), "tool");
+              const done = t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) });
+              const places = r.made
+                ? ` ${t("rail.takeover.donePlaces", { stations: r.made.stations, switches: r.made.switches })}` +
+                  (r.made.leftOut.length
+                    ? ` ${t("rail.takeover.noRoom", { names: r.made.leftOut.join(", ") })}`
+                    : "")
+                : "";
+              setNote(done + places, "tool");
             }}
           />
         )

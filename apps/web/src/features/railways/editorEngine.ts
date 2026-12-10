@@ -30,6 +30,7 @@ import {
   type TakenTrack,
   TakeoverFilter,
   TakeoverLine,
+  TakeoverPlan,
 } from "./types";
 
 /** The engine of the railway editor: what `RailEngine` does, asked for and answered later. */
@@ -52,6 +53,8 @@ export interface RailEditorEngine {
     area: readonly (readonly LonLat[])[],
     filter: TakeoverFilter,
   ): Promise<TakeoverLine[]>;
+  /** The stations, switches and tracks a take-over of these lines makes (`RailEngine.takeoverPlan`). */
+  takeoverPlan(origin: LonLat, lines: readonly TakeoverLine[]): Promise<TakeoverPlan>;
   /** What changed in OSM under taken-over tracks (`RailEngine.takeoverChanges`). */
   takeoverChanges(xml: string, tracks: readonly TakenTrack[], taken: readonly number[]): Promise<OsmChange[]>;
   signalAnchor(at: LonLat, maxM: number): Promise<SignalAt | null>;
@@ -221,6 +224,10 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
           true,
         ),
       ) as TakeoverLine[],
+    takeoverPlan: async ([lon, lat], lines) =>
+      JSON.parse(
+        await call({ method: "takeover_plan", args: [lon, lat, JSON.stringify(lines)] }, true),
+      ) as TakeoverPlan,
     takeoverChanges: async (xml, tracks, taken) =>
       JSON.parse(
         await call({
@@ -319,6 +326,17 @@ export function editorEngineInPage(e: RailEngine): RailEditorEngine {
     chainage: (track, at) => soon(() => e.chainage(track, at)),
     existingSnap: (at, maxM) => soon(() => e.existingSnap(at, maxM)),
     takeoverLines: (origin, area, filter) => soon(() => e.takeoverLines?.(origin, area, filter) ?? []),
+    takeoverPlan: (origin, lines) =>
+      soon(
+        () =>
+          e.takeoverPlan?.(origin, lines) ?? {
+            tracks: [],
+            stations: [],
+            switches: [],
+            slips: [],
+            stations_left_out: [],
+          },
+      ),
     takeoverChanges: (xml, tracks, taken) => soon(() => e.takeoverChanges?.(xml, tracks, taken) ?? []),
     signalAnchor: (at, maxM) => soon(() => e.signalAnchor(at, maxM)),
     reachable: (from, to) => soon(() => e.reachable(from, to)),

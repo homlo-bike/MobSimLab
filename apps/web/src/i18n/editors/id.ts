@@ -485,6 +485,12 @@ export const editorsId = {
   "rail.takeover.button": "Ambil alih ({count})",
   "rail.takeover.done":
     "Diambil alih sebagai jalur: {count} jalur, {km} km. Kini dapat diedit seperti jalur yang digambar.",
+  "rail.takeover.places": "Ambil alih juga stasiun dan wesel",
+  "rail.takeover.placesSummary": "Bersama itu: {stations} stasiun dan {switches} wesel dari OSM.",
+  "rail.takeover.noRoom": "Tidak ada ruang di antara wesel untuk stasiun ini: {names}.",
+  "rail.takeover.donePlaces": "Dengan {stations} stasiun dan {switches} wesel.",
+  "rail.takeover.threeWay":
+    "Wesel ini dan yang di sebelahnya mewakili wesel tiga arah di OpenStreetMap yang tidak ada di katalog. Periksa keduanya.",
   "rail.osmChanges.title": "OpenStreetMap berubah di bawah jalur yang diambil alih ({count})",
   "rail.osmChanges.intro":
     "Impor OpenStreetMap proyek telah diperbarui dan berbeda dari sumber jalur-jalur ini diambil alih. Tidak ada yang diubah. Periksa setiap jalur, lalu tandai sebagai sudah diperiksa.",

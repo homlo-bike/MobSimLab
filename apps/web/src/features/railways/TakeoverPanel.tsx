@@ -7,7 +7,7 @@ import type { RailEditorEngine } from "./editorEngine";
 import { RAIL_MODES } from "./modes";
 import { field, Section } from "./panelControls";
 import { lineKey, railAreaXml, summary, TAKEOVER_STATUSES, takenWays } from "./takeover";
-import type { LonLat, Network, RailMode, TakeoverLine } from "./types";
+import type { LonLat, Network, RailMode, TakeoverLine, TakeoverPlan } from "./types";
 
 const SOURCE = "rail-takeover";
 const LAYER = "rail-takeover-lines";
@@ -61,10 +61,13 @@ function drawLines(map: MapLibreMap, lines: readonly TakeoverLine[] | null, off:
  * Purpose: the "Take over existing railway" tool's panel: the existing railways of the project area from its
  * OpenStreetMap import, filtered by status and kind, shown on the map and listed with what OSM tags and how well the
  * curves fit; a click on a line on the map (or its box in the list) leaves it out or takes it in again; one mode for
- * all, or each line's own proposed from OSM; and the button that takes them over as tracks.
+ * all, or each line's own proposed from OSM; whether the stations and switches OSM has on them come too (then
+ * lines run on through junctions, and the panel counts the stations and switches); and the button that takes them
+ * over as tracks.
  * Inputs: the map, the engine, the drawing, the project area's rings, the key the railways are read once under
  * (the project and its OSM import),
- * how to read them (null: none), and `onTakeOver` with the chosen lines and mode.
+ * how to read them (null: none), and `onTakeOver` with the chosen lines, the mode and the plan of stations and
+ * switches (null: tracks only).
  * Side effects: reads the project's railways into the engine; draws the lines on the map while open.
  */
 export function TakeoverPanel({
@@ -82,7 +85,7 @@ export function TakeoverPanel({
   area: readonly (readonly LonLat[])[];
   areaKey: string;
   fetchArea: () => Promise<string | null>;
-  onTakeOver: (lines: TakeoverLine[], mode: RailMode | null) => void;
+  onTakeOver: (lines: TakeoverLine[], mode: RailMode | null, plan: TakeoverPlan | null) => void;
 }) {
   const { t } = useI18n();
   const [state, setState] = useState<"loading" | "ready" | "none" | { error: string }>("loading");
@@ -91,6 +94,8 @@ export function TakeoverPanel({
   const [found, setFound] = useState<TakeoverLine[] | null>(null);
   const [off, setOff] = useState<ReadonlySet<number>>(new Set());
   const [mode, setMode] = useState<RailMode | "osm">("osm");
+  const [places, setPlaces] = useState(true);
+  const [plan, setPlan] = useState<{ of: readonly TakeoverLine[]; plan: TakeoverPlan } | null>(null);
 
   // Read the project's railways into the engine, once.
   useEffect(() => {
@@ -120,14 +125,14 @@ export function TakeoverPanel({
   useEffect(() => {
     if (state !== "ready" || !engine) return;
     let alive = true;
-    engine.takeoverLines(doc.origin, area, { statuses, kinds }).then(
+    engine.takeoverLines(doc.origin, area, { statuses, kinds, through: places }).then(
       (ls) => alive && setFound(ls.filter((l) => !l.ways.some((w) => taken.has(w)))),
       (err: unknown) => alive && setState({ error: engineErrorText(err) }),
     );
     return () => {
       alive = false;
     };
-  }, [state, engine, doc.origin, area, statuses, kinds, taken]);
+  }, [state, engine, doc.origin, area, statuses, kinds, taken, places]);
 
   // On the map: drawn while the panel is open; a click on a line leaves it out or takes it in.
   useEffect(() => {
@@ -156,6 +161,20 @@ export function TakeoverPanel({
   }
 
   const chosen = useMemo(() => (found ?? []).filter((l) => !off.has(lineKey(l))), [found, off]);
+
+  // The stations and switches the chosen lines bring, worked out again when the choice changes.
+  useEffect(() => {
+    if (!places || !engine || !chosen.length) return;
+    let alive = true;
+    engine.takeoverPlan(doc.origin, chosen).then(
+      (p) => alive && setPlan({ of: chosen, plan: p }),
+      (err: unknown) => alive && setState({ error: engineErrorText(err) }),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [places, engine, doc.origin, chosen]);
+  const planned = places && plan?.of === chosen ? plan.plan : null;
   const sum = summary(chosen);
   const pct = (v: number) => `${Math.round(v * 100)}%`;
   const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -227,6 +246,23 @@ export function TakeoverPanel({
                   ))}
                 </select>
               </label>
+              <label className="flex items-center gap-1">
+                <input type="checkbox" checked={places} onChange={() => setPlaces(!places)} />
+                {t("rail.takeover.places")}
+              </label>
+              {planned && (
+                <p className="text-xs text-slate-600">
+                  {t("rail.takeover.placesSummary", {
+                    stations: planned.stations.length,
+                    switches: planned.switches.length,
+                  })}
+                </p>
+              )}
+              {planned && planned.stations_left_out.length > 0 && (
+                <p className="text-xs text-amber-800">
+                  {t("rail.takeover.noRoom", { names: planned.stations_left_out.join(", ") })}
+                </p>
+              )}
               <p className="text-xs text-slate-500">{t("rail.takeover.clickHint")}</p>
               <ul className="flex max-h-64 flex-col gap-0.5 overflow-y-auto text-xs">
                 {found.slice(0, LISTED).map((l) => (
@@ -255,9 +291,9 @@ export function TakeoverPanel({
               )}
               <button
                 type="button"
-                disabled={!chosen.length}
+                disabled={!chosen.length || (places && !planned)}
                 className="self-start rounded bg-emerald-800 px-3 py-1.5 text-white disabled:opacity-50"
-                onClick={() => onTakeOver(chosen, mode === "osm" ? null : mode)}
+                onClick={() => onTakeOver(chosen, mode === "osm" ? null : mode, places ? planned : null)}
               >
                 {t("rail.takeover.button", { count: chosen.length })}
               </button>

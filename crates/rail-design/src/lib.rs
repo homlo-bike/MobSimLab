@@ -39,6 +39,7 @@ pub mod street;
 pub mod street_running;
 pub mod switch;
 pub mod takeover;
+pub mod takeover_plan;
 pub mod terrain;
 pub mod topology;
 pub mod view;

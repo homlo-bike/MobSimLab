@@ -484,6 +484,12 @@ export const editorsKk = {
   "rail.takeover.button": "Қабылдау ({count})",
   "rail.takeover.done":
     "Жол ретінде қабылданды: {count} желі, {km} км. Енді оларды сызылған жолдар сияқты өңдеуге болады.",
+  "rail.takeover.places": "Станциялар мен бағыттамаларды да алу",
+  "rail.takeover.placesSummary": "Олармен бірге: OSM-нен {stations} станция және {switches} бағыттама.",
+  "rail.takeover.noRoom": "Бұл станцияларға бағыттамалар арасында орын жоқ: {names}.",
+  "rail.takeover.donePlaces": "{stations} станция және {switches} бағыттамамен.",
+  "rail.takeover.threeWay":
+    "Бұл бағыттама мен көршісі каталогта жоқ OpenStreetMap-тегі үш жақты бағыттаманың орнында. Оларды тексеріңіз.",
   "rail.osmChanges.title": "Алынған жолдар астында OpenStreetMap өзгерді ({count})",
   "rail.osmChanges.intro":
     "Жобаның OpenStreetMap импорты жаңартылды және бұл жолдар алынған деректерден өзгеше. Ештеңе өзгертілген жоқ. Әр жолды тексеріп, тексерілді деп белгілеңіз.",
