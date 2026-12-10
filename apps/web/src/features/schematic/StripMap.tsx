@@ -264,7 +264,9 @@ export function StripMap({
   const n = line.stops.length;
   const s = line.service;
   const none = t("schematic.unknown");
-  // Average speed while driving: distance over driving time, on the sections where both are known.
+  // Average speed with stops, as Tables' Service and fleet gives it: the length over the planned trip time (R1 on
+  // Syria N1 showed 88 km/h here for 82.1 km/h there, leaving out its five stops; Webtop retest 2026-12-10).
+  // Before the line is planned: distance over driving time, on the sections where both are known.
   let runM = 0;
   let runS = 0;
   line.runS.forEach((r, k) => {
@@ -272,7 +274,12 @@ export function StripMap({
     runM += line.distM[k] ?? 0;
     runS += r;
   });
-  const speedKmh = runS > 0 && runM > 0 ? (runM / runS) * 3.6 : null;
+  const speedKmh =
+    s.tripMin && s.lengthKm > 0
+      ? s.lengthKm / (s.tripMin / 60)
+      : runS > 0 && runM > 0
+        ? (runM / runS) * 3.6
+        : null;
   const stopNames = [...new Set(line.stops)];
   const stepFree = stopNames
     .filter((st) => isStepFree(net.stations[st]!))
