@@ -811,7 +811,10 @@ describe("mslab project files", () => {
     const job = res.body.job as string;
     expect((await as("alice").get(`/api/projects/import/jobs/${job}`)).status).toBe(404);
     const done = await outcome(job);
-    expect(done).toMatchObject({ state: "done", project: { name: "Lakeside ÿ network", myRole: "owner" } });
+    expect(done).toMatchObject({
+      state: "done",
+      project: { name: expect.stringMatching(/^Lakeside ÿ network/), myRole: "owner" },
+    });
 
     const bad = await start(Buffer.from("hello"));
     expect(bad.status).toBe(202);

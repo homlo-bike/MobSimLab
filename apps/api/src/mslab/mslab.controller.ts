@@ -277,7 +277,7 @@ export class MslabController {
   @HttpCode(200)
   importJob(@Param("job") jobId: string, @Req() req: MslRequest) {
     const job = uuid.safeParse(jobId).success ? this.jobs.get(jobId) : undefined;
-    if (!job || job.userId !== this.actor(req).userId) throw new NotFoundException("No such import");
+    if (!job || job.userId !== this.actor(req).userId) throw new NotFoundException("import not found");
     if (job.state === "done") return { state: "done", ...job.outcome };
     if (job.state === "failed") return { state: "failed", ...job.error };
     return { state: "running", seconds: Math.round((Date.now() - job.startedAt) / 1000) };
