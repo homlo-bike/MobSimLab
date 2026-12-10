@@ -315,8 +315,15 @@ export class GeodataReader {
    * cross the edge of the area, as the extract holds them.
    */
   async railAreaXml(projectId: string): Promise<string | null> {
+    return (await this.railArea(projectId))?.xml ?? null;
+  }
+
+  /** Purpose: `railAreaXml` with the import it comes from, so a taken-over track can say which import it was. */
+  async railArea(projectId: string): Promise<{ xml: string; importId: string } | null> {
     const hit = await this.osmFor(projectId, [-180, -90, 180, 90]);
-    return hit ? this.tileXml(projectId, "rail", hit.run.bbox) : null;
+    if (!hit) return null;
+    const xml = await this.tileXml(projectId, "rail", hit.run.bbox);
+    return xml == null ? null : { xml, importId: hit.run.id };
   }
 
   /**

@@ -461,6 +461,21 @@ export const editorsIg = {
   "rail.takeover.button": "Were ({count})",
   "rail.takeover.done":
     "E weere ha dị ka ụzọ: ahịrị {count}, km {km}. Ugbu a enwere ike idezi ha dị ka ụzọ e sere.",
+  "rail.osmChanges.title": "OpenStreetMap agbanweela n'okpuru ụzọ ụgbọ oloko e weghaara ({count})",
+  "rail.osmChanges.intro":
+    "E megharịrị mbubata OpenStreetMap nke ọrụ a, ọ dịkwa iche na nke e si na ya weghara ụzọ ndị a. Ọ dịghị ihe a gbanwere. Lelee ụzọ ọ bụla, wee kaa ya akara na e lelere ya.",
+  "rail.osmChanges.track": "Ụzọ {id}",
+  "rail.osmChanges.deleted": "Ụzọ OSM ehichapụrụ: {count}",
+  "rail.osmChanges.geometry": "Ụzọ OSM ọdịdị ha gbanwere: {count}",
+  "rail.osmChanges.tags": "Ụzọ OSM mkpado ha gbanwere: {count}",
+  "rail.osmChanges.split": "Ụzọ OSM ọhụrụ n'akụkụ ụzọ ahụ (e kewara otu ụzọ): {count}",
+  "rail.osmChanges.neighbours": "Ụzọ OSM ọhụrụ jikọrọ na ụzọ ahụ: {count}",
+  "rail.osmChanges.status": "Ọnọdụ na OSM ugbu a: {status}",
+  "rail.osmChanges.speed": "Oke ọsọ na OSM ugbu a: {speed}",
+  "rail.osmChanges.gauge": "Obosara ụzọ na OSM ugbu a: {gauge}",
+  "rail.osmChanges.notTagged": "enweghị mkpado",
+  "rail.osmChanges.checked": "E lelere",
+  "rail.osmChanges.allChecked": "Kaa ha niile akara na e lelere ha",
   "rail.edit.joinModes":
     "Enweghị ike ijikọ ụzọ nwere ụdị dị iche ka ha bụrụ otu ụzọ. Buru ụzọ nye ha abụọ otu ụdị.",
   "rail.tool.split": "Kewaa ma ọ bụ jikọta ụzọ ụgbọ oloko",

@@ -28,6 +28,7 @@ pub mod existing;
 pub mod geom;
 pub mod issue;
 pub mod model;
+pub mod osm_changes;
 pub mod params;
 pub mod proj;
 pub mod sample;

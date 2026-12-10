@@ -465,6 +465,21 @@ export const editorsFa = {
   "rail.takeover.button": "تحویل گرفتن ({count})",
   "rail.takeover.done":
     "به‌صورت خط تحویل گرفته شد: {count} خط، {km} کیلومتر. اکنون مانند خط‌های ترسیم‌شده ویرایش می‌شوند.",
+  "rail.osmChanges.title": "OpenStreetMap زیر خطوط واگذارشده تغییر کرده است ({count})",
+  "rail.osmChanges.intro":
+    "واردسازی OpenStreetMap پروژه تازه شده و با آنچه این خطوط از آن گرفته شده‌اند فرق دارد. چیزی تغییر نکرد. هر خط را بررسی کنید و سپس آن را بررسی‌شده علامت بزنید.",
+  "rail.osmChanges.track": "خط {id}",
+  "rail.osmChanges.deleted": "راه‌های OSM حذف‌شده: {count}",
+  "rail.osmChanges.geometry": "راه‌های OSM با شکل تغییریافته: {count}",
+  "rail.osmChanges.tags": "راه‌های OSM با برچسب‌های تغییریافته: {count}",
+  "rail.osmChanges.split": "راه‌های OSM تازه در امتداد خط (یک راه تقسیم شد): {count}",
+  "rail.osmChanges.neighbours": "راه‌های OSM تازه که به خط می‌پیوندند: {count}",
+  "rail.osmChanges.status": "وضعیت در OSM اکنون: {status}",
+  "rail.osmChanges.speed": "حد سرعت در OSM اکنون: {speed}",
+  "rail.osmChanges.gauge": "عرض خط در OSM اکنون: {gauge}",
+  "rail.osmChanges.notTagged": "برچسب نخورده",
+  "rail.osmChanges.checked": "بررسی شد",
+  "rail.osmChanges.allChecked": "علامت زدن همه به‌عنوان بررسی‌شده",
   "rail.edit.joinModes": "خط‌هایی با نوع متفاوت را نمی‌توان به یک خط تبدیل کرد. ابتدا به هر دو یک نوع بدهید.",
   "rail.tool.split": "تقسیم یا اتصال خط",
   "rail.hint.split":

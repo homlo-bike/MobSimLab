@@ -484,6 +484,21 @@ export const editorsHa = {
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":
     "An karɓa a matsayin layuka: layuka {count}, km {km}. Yanzu ana iya gyara su kamar layukan da aka zana.",
+  "rail.osmChanges.title": "OpenStreetMap ya canza ƙarƙashin layukan dogo da aka karɓa ({count})",
+  "rail.osmChanges.intro":
+    "An sabunta shigo da OpenStreetMap na aikin kuma ya bambanta da abin da aka karɓi waɗannan layukan daga gare shi. Ba a canza komai ba. Duba kowane layi, sannan ka yi masa alamar an duba.",
+  "rail.osmChanges.track": "Layi {id}",
+  "rail.osmChanges.deleted": "Hanyoyin OSM da aka goge: {count}",
+  "rail.osmChanges.geometry": "Hanyoyin OSM da siffarsu ta canza: {count}",
+  "rail.osmChanges.tags": "Hanyoyin OSM da alamominsu suka canza: {count}",
+  "rail.osmChanges.split": "Sababbin hanyoyin OSM a gefen layin (an raba wata hanya): {count}",
+  "rail.osmChanges.neighbours": "Sababbin hanyoyin OSM da suka haɗu da layin: {count}",
+  "rail.osmChanges.status": "Matsayi a OSM yanzu: {status}",
+  "rail.osmChanges.speed": "Iyakar gudu a OSM yanzu: {speed}",
+  "rail.osmChanges.gauge": "Faɗin dogo a OSM yanzu: {gauge}",
+  "rail.osmChanges.notTagged": "ba a yi alama ba",
+  "rail.osmChanges.checked": "An duba",
+  "rail.osmChanges.allChecked": "Yi wa duka alamar an duba",
   "rail.edit.joinModes":
     "Ba za a iya haɗa layuka masu yanayi daban-daban su zama layi ɗaya ba. Fara ba su yanayi iri ɗaya.",
   "rail.tool.split": "Raba ko haɗa layin dogo",

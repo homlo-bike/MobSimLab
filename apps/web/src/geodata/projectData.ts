@@ -65,6 +65,11 @@ export async function terrainDataKey(): Promise<string | null> {
   return id && id === project && version !== null ? `${id}\u0000${version}` : null;
 }
 
+/** Purpose: the open project's current OpenStreetMap import, or null (none, or not known yet). */
+export function osmImportNow(): string | null {
+  return osmImport;
+}
+
 /** Purpose: the open project, for requests that send it in the body (terrain). */
 export function dataProject(): string | null {
   return project;

@@ -526,6 +526,21 @@ export const editorsPl = {
   "rail.takeover.button": "Przejmij ({count})",
   "rail.takeover.done":
     "Przejęte jako tory: {count} linii, {km} km. Można je teraz edytować jak narysowane tory.",
+  "rail.osmChanges.title": "OpenStreetMap zmieniła się pod przejętymi torami ({count})",
+  "rail.osmChanges.intro":
+    "Import OpenStreetMap projektu został odświeżony i różni się od tego, z którego przejęto te tory. Nic nie zostało zmienione. Sprawdź każdy tor, a potem oznacz go jako sprawdzony.",
+  "rail.osmChanges.track": "Tor {id}",
+  "rail.osmChanges.deleted": "Usunięte drogi OSM: {count}",
+  "rail.osmChanges.geometry": "Drogi OSM o zmienionym kształcie: {count}",
+  "rail.osmChanges.tags": "Drogi OSM ze zmienionymi tagami: {count}",
+  "rail.osmChanges.split": "Nowe drogi OSM wzdłuż toru (droga została podzielona): {count}",
+  "rail.osmChanges.neighbours": "Nowe drogi OSM dołączone do toru: {count}",
+  "rail.osmChanges.status": "Status w OSM teraz: {status}",
+  "rail.osmChanges.speed": "Prędkość maksymalna w OSM teraz: {speed}",
+  "rail.osmChanges.gauge": "Rozstaw szyn w OSM teraz: {gauge}",
+  "rail.osmChanges.notTagged": "nie podano",
+  "rail.osmChanges.checked": "Sprawdzony",
+  "rail.osmChanges.allChecked": "Oznacz wszystkie jako sprawdzone",
   "rail.edit.joinModes":
     "Torów różnych rodzajów nie można połączyć w jeden tor. Najpierw nadaj obu ten sam rodzaj.",
   "rail.tool.split": "Podziel lub połącz tor",

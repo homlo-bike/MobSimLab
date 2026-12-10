@@ -1,7 +1,16 @@
 import { outsideDrawings } from "../area/outside";
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import { type Dispatch, type SetStateAction, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type Dispatch,
+  type SetStateAction,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -88,16 +97,20 @@ import type {
   LonLat,
   Network,
   NetworkFinding,
+  OsmChange,
   PublishOptions,
   RailEngineLoader,
   RailMode,
   RailView,
   ServicePublication,
   SwitchChoice,
+  TakenTrack,
   Track,
 } from "./types";
 import { doubleToSingles, editViewOf, remapSlips, type TrackEditResult } from "./trackEdit";
-import { takeOver } from "./takeover";
+import { importRefreshed, markChecked, railAreaXml, takenTracks, takenWays, takeOver } from "./takeover";
+import { OsmChangesSection } from "./OsmChangesSection";
+import { osmImportNow, watchLiveData } from "../../geodata/projectData";
 import { TakeoverPanel } from "./TakeoverPanel";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
@@ -343,6 +356,8 @@ export function RailwayEditor({
     if (latestRef.current) latestRef.current.doc = value;
     setDocState(value);
   }, []);
+  // The project's current OpenStreetMap import: once it is refreshed, what changed under taken-over tracks is listed.
+  const osmImport = useSyncExternalStore((f) => watchLiveData(() => f()), osmImportNow, osmImportNow);
   const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
     const value = typeof next === "function" ? next(latestRef.current?.draft ?? null) : next;
     if (latestRef.current) latestRef.current.draft = value;
@@ -1413,6 +1428,33 @@ export function RailwayEditor({
     },
   };
 
+  // What changed in OSM under taken-over tracks since they were taken over or last checked (nothing is changed).
+  const [osmChanges, setOsmChanges] = useState<OsmChange[]>([]);
+  const refreshed = !!doc && importRefreshed(doc, osmImport);
+  const taken = useMemo(
+    () => (doc && refreshed ? JSON.stringify([takenTracks(doc), [...takenWays(doc)]]) : null),
+    [doc, refreshed],
+  );
+  const areaKey = `${optsKey ?? "railway"}|${osmImport ?? ""}`;
+  useEffect(() => {
+    const e = ready ? engine.current : null;
+    if (!taken || !e) {
+      setOsmChanges([]);
+      return;
+    }
+    let alive = true;
+    const [tracks, ways] = JSON.parse(taken) as [TakenTrack[], number[]];
+    railAreaXml(areaKey, fetchArea)
+      .then((xml) => (xml == null ? [] : e.takeoverChanges(xml, tracks, ways)))
+      .then(
+        (c) => alive && setOsmChanges(c),
+        () => alive && setOsmChanges([]),
+      );
+    return () => {
+      alive = false;
+    };
+  }, [taken, ready, areaKey, fetchArea]);
+
   const sidePanel = doc && view && (
     <RailPanel
       takeover={
@@ -1422,10 +1464,10 @@ export function RailwayEditor({
             engine={ready ? engine.current : null}
             doc={doc}
             area={areaRings}
-            areaKey={optsKey ?? "railway"}
+            areaKey={areaKey}
             fetchArea={fetchArea}
             onTakeOver={(lines, mode) => {
-              const r = takeOver(doc, lines, mode, new Date().toISOString().slice(0, 10));
+              const r = takeOver(doc, lines, mode, new Date().toISOString().slice(0, 10), osmImport);
               setDoc(r.doc);
               setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
               setTool("select");
@@ -1447,6 +1489,19 @@ export function RailwayEditor({
       existingRailways={existingRailways}
       actions={panelActions}
       extraIssues={networkIssues}
+      osmChanges={
+        osmImport && (
+          <OsmChangesSection
+            doc={doc}
+            changes={osmChanges}
+            onSelect={(id) => {
+              setTool("select");
+              panelActions.showIssue(null, id);
+            }}
+            onChecked={(c, every) => setDoc((d) => (d ? markChecked(d, c, osmImport, every) : d))}
+          />
+        )
+      }
       drawnIssues={draft ? drawnView.current?.issues : undefined}
       checking={checking}
       service={{

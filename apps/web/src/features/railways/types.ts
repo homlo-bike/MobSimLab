@@ -823,6 +823,11 @@ export interface RailEngine {
     area: readonly (readonly LonLat[])[],
     filter: TakeoverFilter,
   ): TakeoverLine[];
+  /**
+   * What changed in OpenStreetMap under taken-over tracks: `xml` is every railway of the project's current OSM
+   * import, `taken` every OSM way the drawing has taken over. Absent from older engines.
+   */
+  takeoverChanges?(xml: string, tracks: readonly TakenTrack[], taken: readonly number[]): OsmChange[];
   /** Applies the planner's street setups from the GIS tab; the next build uses them. */
   setStreetSetups(setups: readonly StreetSetup[]): void;
   /**
@@ -915,6 +920,46 @@ export interface OsmSource {
   maxspeed_kmh?: number | null;
   /** Gauge from OSM, mm. */
   gauge_mm?: number | null;
+  /**
+   * Marks of each OSM way's shape and tags when taken over (or last checked), in the order of `osm_ways`;
+   * `[0, 0]` for a way known to be gone. A later OSM import is compared with them (`RailEngine.takeoverChanges`).
+   */
+  marks?: [number, number][];
+  /** Other OSM ways that touched it when taken over (or last checked). */
+  neighbours?: number[];
+  /** The project's OSM import it was taken over from (or last checked against). */
+  osm_import?: string | null;
+}
+
+/** What changed in OpenStreetMap under a taken-over track since it was taken over or last checked. */
+export interface OsmChange {
+  track: number;
+  /** Its ways no longer in OSM. */
+  deleted: number[];
+  /** Its ways whose nodes or their positions changed. */
+  geometry: number[];
+  /** Its ways whose railway tags changed. */
+  tags: number[];
+  /** New ways along it (one of its ways was split). */
+  split: number[];
+  /** New ways joining it (a branch, siding or connection). */
+  neighbours: number[];
+  /** Status, speed and gauge OSM gives now, where they differ from those taken over. */
+  now: { status?: string; maxspeed_kmh?: number | null; gauge_mm?: number | null };
+  /** The state to keep once the planner has checked the changes. */
+  seen: { marks: [number, number][]; neighbours: number[] };
+}
+
+/** A taken-over track as the change list compares it (`RailEngine.takeoverChanges`). */
+export interface TakenTrack {
+  track: number;
+  ways: number[];
+  nodes: number[];
+  status: string;
+  maxspeed_kmh: number | null;
+  gauge_mm: number | null;
+  marks?: [number, number][];
+  neighbours?: number[];
 }
 
 /** Which existing railways to take over; empty lists take all. */
@@ -950,4 +995,8 @@ export interface TakeoverLine {
   /** The OSM line in local metres and in degrees. */
   osm: [number, number][];
   osm_lonlat: LonLat[];
+  /** Marks of each way's shape and tags, in the order of `ways` (kept with the track for a later OSM import). */
+  marks?: [number, number][];
+  /** Other OSM ways that touch the line's ways. */
+  neighbours?: number[];
 }

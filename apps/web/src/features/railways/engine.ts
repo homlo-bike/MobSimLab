@@ -11,6 +11,7 @@ import type {
   RailEngineLoader,
   RailView,
   ServicePublication,
+  OsmChange,
   TakeoverLine,
 } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
@@ -108,6 +109,10 @@ export const loadRailEngine: RailEngineLoader = async () => {
       JSON.parse(
         d().takeover_lines(lon, lat, JSON.stringify(area), JSON.stringify(filter)),
       ) as TakeoverLine[],
+    takeoverChanges: (xml, tracks, taken) =>
+      JSON.parse(
+        wasm.RailDesigner.takeover_changes(xml, JSON.stringify(tracks), JSON.stringify(taken)),
+      ) as OsmChange[],
     setStreetSetups: (s) => {
       const j = JSON.stringify(s);
       c.change(`setups\u0000${j}`, (e) => e.set_street_setups(j));

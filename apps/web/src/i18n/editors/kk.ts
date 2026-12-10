@@ -484,6 +484,21 @@ export const editorsKk = {
   "rail.takeover.button": "Қабылдау ({count})",
   "rail.takeover.done":
     "Жол ретінде қабылданды: {count} желі, {km} км. Енді оларды сызылған жолдар сияқты өңдеуге болады.",
+  "rail.osmChanges.title": "Алынған жолдар астында OpenStreetMap өзгерді ({count})",
+  "rail.osmChanges.intro":
+    "Жобаның OpenStreetMap импорты жаңартылды және бұл жолдар алынған деректерден өзгеше. Ештеңе өзгертілген жоқ. Әр жолды тексеріп, тексерілді деп белгілеңіз.",
+  "rail.osmChanges.track": "Жол {id}",
+  "rail.osmChanges.deleted": "Жойылған OSM жолдары: {count}",
+  "rail.osmChanges.geometry": "Пішіні өзгерген OSM жолдары: {count}",
+  "rail.osmChanges.tags": "Тегтері өзгерген OSM жолдары: {count}",
+  "rail.osmChanges.split": "Жол бойындағы жаңа OSM жолдары (бір жол бөлінді): {count}",
+  "rail.osmChanges.neighbours": "Жолға қосылатын жаңа OSM жолдары: {count}",
+  "rail.osmChanges.status": "OSM-дағы қазіргі күйі: {status}",
+  "rail.osmChanges.speed": "OSM-дағы қазіргі жылдамдық шегі: {speed}",
+  "rail.osmChanges.gauge": "OSM-дағы қазіргі жол ені: {gauge}",
+  "rail.osmChanges.notTagged": "белгіленбеген",
+  "rail.osmChanges.checked": "Тексерілді",
+  "rail.osmChanges.allChecked": "Барлығын тексерілді деп белгілеу",
   "rail.edit.joinModes":
     "Түрлері әртүрлі жолдарды бір жолға қосуға болмайды. Алдымен екеуіне бірдей түр беріңіз.",
   "rail.tool.split": "Жолды бөлу немесе қосу",

@@ -484,6 +484,21 @@ export const editorsHi = {
   "rail.takeover.button": "अपनाएँ ({count})",
   "rail.takeover.done":
     "ट्रैक के रूप में अपनाई गईं: {count} लाइनें, {km} किमी। अब इन्हें बनाए गए ट्रैक की तरह बदला जा सकता है।",
+  "rail.osmChanges.title": "लिए गए ट्रैकों के नीचे OpenStreetMap बदल गया ({count})",
+  "rail.osmChanges.intro":
+    "प्रोजेक्ट का OpenStreetMap आयात ताज़ा किया गया है और यह उससे अलग है जिससे ये ट्रैक लिए गए थे। कुछ भी नहीं बदला गया। हर ट्रैक जाँचें, फिर उसे जाँचा गया चिह्नित करें।",
+  "rail.osmChanges.track": "ट्रैक {id}",
+  "rail.osmChanges.deleted": "हटाए गए OSM वे: {count}",
+  "rail.osmChanges.geometry": "बदले आकार वाले OSM वे: {count}",
+  "rail.osmChanges.tags": "बदले टैग वाले OSM वे: {count}",
+  "rail.osmChanges.split": "ट्रैक के साथ नए OSM वे (एक वे बाँटा गया): {count}",
+  "rail.osmChanges.neighbours": "ट्रैक से जुड़ने वाले नए OSM वे: {count}",
+  "rail.osmChanges.status": "OSM में अब स्थिति: {status}",
+  "rail.osmChanges.speed": "OSM में अब गति सीमा: {speed}",
+  "rail.osmChanges.gauge": "OSM में अब गेज: {gauge}",
+  "rail.osmChanges.notTagged": "टैग नहीं",
+  "rail.osmChanges.checked": "जाँचा गया",
+  "rail.osmChanges.allChecked": "सभी को जाँचा गया चिह्नित करें",
   "rail.edit.joinModes": "अलग-अलग मोड के ट्रैक एक ट्रैक में नहीं जोड़े जा सकते। पहले दोनों को एक ही मोड दें।",
   "rail.tool.split": "ट्रैक विभाजित या जोड़ें",
   "rail.hint.split":
