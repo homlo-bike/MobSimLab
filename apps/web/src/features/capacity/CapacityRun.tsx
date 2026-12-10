@@ -343,14 +343,11 @@ export function CapacityRun({
       const forget = () => {
         if (zonesRun.current === run) zonesRun.current = null;
       };
-      void z.then(
-        (v) => {
-          if (zonesRun.current !== run) return;
-          setZones(v);
-          if (v.incomplete) forget();
-        },
-        forget,
-      );
+      void z.then((v) => {
+        if (zonesRun.current !== run) return;
+        setZones(v);
+        if (v.incomplete) forget();
+      }, forget);
     }
     return zonesRun.current.zones;
   };
