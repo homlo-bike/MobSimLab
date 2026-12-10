@@ -457,6 +457,43 @@ describe("project tools", () => {
     expect(JSON.parse(r.content[1].resource.text).stations).toHaveLength(20_000);
   });
 
+  it("read a long list in pieces", async () => {
+    const stations = Array.from({ length: 20_000 }, (_, i) => ({ id: `s${i}`, name: `Station number ${i}` }));
+    const { call } = await connect(["project:read"], { bigDoc: { stations, tracks: [] } });
+    const first = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations"],
+      count: 1000,
+    });
+    expect(first.json).toMatchObject({ list_length: 20_000, from: 0, count: 1000, next_from: 1000 });
+    expect(first.json!.value).toHaveLength(1000);
+    expect(first.json!.value[0].id).toBe("s0");
+    const last = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations"],
+      from: 19_990,
+    });
+    expect(last.json).toMatchObject({ from: 19_990, count: 10, next_from: null });
+    expect(last.json!.value.at(-1).id).toBe("s19999");
+    const past = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations"],
+      from: 30_000,
+    });
+    expect(past.json).toMatchObject({ count: 0, next_from: null, value: [] });
+    const notList = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations", 0],
+      count: 5,
+    });
+    expect(notList.isError).toBe(true);
+    expect(notList.text).toContain("not a list");
+  });
+
   it("read a saved result", async () => {
     const { call } = await connect(["project:read"]);
     const r = await call("read_project_result", { project_id: PROJECT, kind: "noise" });
