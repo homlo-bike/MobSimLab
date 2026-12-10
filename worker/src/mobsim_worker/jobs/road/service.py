@@ -26,9 +26,13 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+import structlog
+
 from mobsim_worker.jobs.road.messages import Msg, Note, msg, note
 from mobsim_worker.jobs.road.network import NoBusLink, RoadNet
 from mobsim_worker.jobs.road.osm import DepotWays
+
+log = structlog.get_logger("mobsim_worker")
 
 LonLat = tuple[float, float]
 
@@ -243,6 +247,23 @@ class Depots:
         length = float(self.net.edge(edge).getLength())
         return DepotPlace(did, edge, lane, max(1.0, min(length - 0.5, pos)), center)
 
+    def why_no_slot(self, depot_id: str, line_key: str, number: int) -> str:
+        """Say why a line's vehicle has no slot it can start from, for the log (retest A6, 10 Dec)."""
+        d = self.by_id.get(depot_id)
+        if d is None:
+            return "the line's depot is not in the run"
+        hit = self.slot_of.get((line_key, number))
+        if hit is None:
+            mine = sum(1 for a in d.get("assignments", []) if str(a.get("line")) == line_key)
+            return f"the depot assigns no slot to this vehicle ({mine} of the line's vehicles have one)"
+        _, lane_id, slot = hit
+        edge = self.lane_edge.get((depot_id, lane_id))
+        if edge is None:
+            return f"the slot's lane {lane_id} is not on the street network of the run"
+        if self.net.lane_pos(edge, _pt(slot["center"])) is None:
+            return f"the slot's lane edge {edge} has no lane a bus may use"
+        return "unknown"
+
 
 @dataclass
 class Matched:
@@ -421,6 +442,13 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
     for number, trips in enumerate(blocks(deps, cycle)):
         place_out = depots.place(f"street:{index}", number) if depot_id else None
         if depot_id and place_out is None:
+            log.warning(
+                "road vehicle has no depot slot",
+                line=line.get("name"),
+                vehicle=number + 1,
+                depot=depot_id,
+                why=depots.why_no_slot(depot_id, f"street:{index}", number),
+            )
             plan.notes.append(
                 note(
                     f"vehicle {number + 1} has no slot in the depot: it starts at the depot gate",
