@@ -793,6 +793,33 @@ describe("mslab project files", () => {
     expect(empty.status).toBe(400);
   });
 
+  it("answers at once when asked to, and says later how opening the file went", async () => {
+    // Webtop, 10 Dec: an 18.9 MB file took 5 min; the proxy answered 504 after 90 s, so people opened it again.
+    const file = (await as("alice").download(`/api/projects/${source}/mslab`)).body as Buffer;
+    const start = (f: Buffer) => as("bob").upload("/api/projects/import", f).set("Prefer", "respond-async");
+    const outcome = async (job: string) => {
+      for (let i = 0; i < 200; i++) {
+        const r = await as("bob").get(`/api/projects/import/jobs/${job}`);
+        expect(r.status).toBe(200);
+        if (r.body.state !== "running") return r.body as Record<string, unknown>;
+        await new Promise((ok) => setTimeout(ok, 100));
+      }
+      throw new Error("the import did not end");
+    };
+    const res = await start(file);
+    expect(res.status).toBe(202);
+    const job = res.body.job as string;
+    expect((await as("alice").get(`/api/projects/import/jobs/${job}`)).status).toBe(404);
+    const done = await outcome(job);
+    expect(done).toMatchObject({ state: "done", project: { name: "Lakeside ÿ network", myRole: "owner" } });
+
+    const bad = await start(Buffer.from("hello"));
+    expect(bad.status).toBe(202);
+    const failed = await outcome(bad.body.job as string);
+    expect(failed).toMatchObject({ state: "failed", statusCode: 400 });
+    expect(failed.message).toMatch(/^This file cannot be opened: the file is not a ZIP file/);
+  });
+
   it("says how large a file it opens", async () => {
     const r = await as("bob").get("/api/projects/import/limits");
     expect(r.status).toBe(200);
