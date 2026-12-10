@@ -56,4 +56,8 @@ export const agentChatIt = {
   "agentChat.group.users": "persone",
   "agentChat.group.agents": "agenti",
   "agentChat.group.team": "squadra",
+  "agentChat.summary.title": "Riepilogo dei messaggi precedenti",
+  "agentChat.summary.meta": "di {by}, {time}; {count} messaggi da allora",
+  "agentChat.summary.edit": "Modifica riepilogo",
+  "agentChat.summary.ownTitle": "Riepilogo proprio di {name}",
 } satisfies AgentChatMessages;

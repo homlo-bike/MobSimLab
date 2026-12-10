@@ -56,4 +56,8 @@ export const agentChatSw = {
   "agentChat.group.users": "watu",
   "agentChat.group.agents": "mawakala",
   "agentChat.group.team": "timu",
+  "agentChat.summary.title": "Muhtasari wa ujumbe wa awali",
+  "agentChat.summary.meta": "na {by}, {time}; ujumbe {count} tangu hapo",
+  "agentChat.summary.edit": "Hariri muhtasari",
+  "agentChat.summary.ownTitle": "Muhtasari binafsi wa {name}",
 } satisfies AgentChatMessages;

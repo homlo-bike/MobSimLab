@@ -54,4 +54,8 @@ export const agentChatBn = {
   "agentChat.group.users": "মানুষ",
   "agentChat.group.agents": "এজেন্ট",
   "agentChat.group.team": "দল",
+  "agentChat.summary.title": "আগের বার্তাগুলোর সারাংশ",
+  "agentChat.summary.meta": "{by}, {time}; তারপর থেকে {count}টি বার্তা",
+  "agentChat.summary.edit": "সারাংশ সম্পাদনা করুন",
+  "agentChat.summary.ownTitle": "{name}-এর নিজস্ব সারাংশ",
 } satisfies AgentChatMessages;

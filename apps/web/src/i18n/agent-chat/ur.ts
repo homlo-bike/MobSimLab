@@ -55,4 +55,8 @@ export const agentChatUr = {
   "agentChat.group.users": "لوگ",
   "agentChat.group.agents": "ایجنٹ",
   "agentChat.group.team": "ٹیم",
+  "agentChat.summary.title": "پچھلے پیغامات کا خلاصہ",
+  "agentChat.summary.meta": "از {by}، {time}؛ تب سے {count} پیغامات",
+  "agentChat.summary.edit": "خلاصہ میں ترمیم کریں",
+  "agentChat.summary.ownTitle": "{name} کا اپنا خلاصہ",
 } satisfies AgentChatMessages;

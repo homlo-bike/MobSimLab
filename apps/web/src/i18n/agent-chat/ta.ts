@@ -57,4 +57,8 @@ export const agentChatTa = {
   "agentChat.group.users": "நபர்கள்",
   "agentChat.group.agents": "முகவர்கள்",
   "agentChat.group.team": "குழு",
+  "agentChat.summary.title": "முந்தைய செய்திகளின் சுருக்கம்",
+  "agentChat.summary.meta": "{by}, {time}; அதன் பிறகு {count} செய்திகள்",
+  "agentChat.summary.edit": "சுருக்கத்தைத் திருத்து",
+  "agentChat.summary.ownTitle": "{name} இன் சொந்தச் சுருக்கம்",
 } satisfies AgentChatMessages;

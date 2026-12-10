@@ -54,4 +54,8 @@ export const agentChatVi = {
   "agentChat.group.users": "người",
   "agentChat.group.agents": "tác nhân",
   "agentChat.group.team": "nhóm",
+  "agentChat.summary.title": "Tóm tắt các tin nhắn trước",
+  "agentChat.summary.meta": "bởi {by}, {time}; {count} tin nhắn kể từ đó",
+  "agentChat.summary.edit": "Sửa tóm tắt",
+  "agentChat.summary.ownTitle": "Tóm tắt riêng của {name}",
 } satisfies AgentChatMessages;

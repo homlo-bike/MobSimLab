@@ -54,4 +54,8 @@ export const agentChatKo = {
   "agentChat.group.users": "사람",
   "agentChat.group.agents": "에이전트",
   "agentChat.group.team": "팀",
+  "agentChat.summary.title": "이전 메시지 요약",
+  "agentChat.summary.meta": "{by}, {time}; 이후 메시지 {count}개",
+  "agentChat.summary.edit": "요약 편집",
+  "agentChat.summary.ownTitle": "{name}의 자체 요약",
 } satisfies AgentChatMessages;

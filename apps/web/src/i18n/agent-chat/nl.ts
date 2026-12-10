@@ -55,4 +55,8 @@ export const agentChatNl = {
   "agentChat.group.users": "personen",
   "agentChat.group.agents": "agents",
   "agentChat.group.team": "team",
+  "agentChat.summary.title": "Samenvatting van eerdere berichten",
+  "agentChat.summary.meta": "door {by}, {time}; {count} berichten sindsdien",
+  "agentChat.summary.edit": "Samenvatting bewerken",
+  "agentChat.summary.ownTitle": "Eigen samenvatting van {name}",
 } satisfies AgentChatMessages;

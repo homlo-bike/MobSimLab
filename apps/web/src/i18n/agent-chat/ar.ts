@@ -53,4 +53,8 @@ export const agentChatAr = {
   "agentChat.group.users": "الأشخاص",
   "agentChat.group.agents": "الوكلاء",
   "agentChat.group.team": "فريق",
+  "agentChat.summary.title": "ملخص الرسائل السابقة",
+  "agentChat.summary.meta": "بواسطة {by}، {time}؛ {count} رسالة منذ ذلك الحين",
+  "agentChat.summary.edit": "تعديل الملخص",
+  "agentChat.summary.ownTitle": "الملخص الخاص بـ {name}",
 } satisfies AgentChatMessages;

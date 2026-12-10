@@ -2,7 +2,7 @@ import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "reac
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
 import { PenIcon, TrashIcon } from "../../shell/icons";
-import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants } from "./chat";
+import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants, ChatSummary } from "./chat";
 
 /** What the filter shows. */
 type Filter = "all" | "people" | "agents" | "toMe" | "mine";
@@ -68,6 +68,90 @@ function shows(m: AgentChatMessage, filter: Filter, query: string): boolean {
   if (!query) return true;
   const q = query.toLocaleLowerCase();
   return [m.body, m.agentName ?? "", m.personName].some((s) => s.toLocaleLowerCase().includes(q));
+}
+
+/**
+ * A running summary pinned above a tab's messages: the shared tab's, a short text standing for its older messages,
+ * which agents read instead of them; or, in an agent's private tab, that agent's own summary of what was meant for
+ * it. Agents write them with set_chat_summary. Who may write in the shared tab edits its summary; the person edits
+ * their agents' own.
+ */
+function SummaryCard({
+  chat,
+  summary,
+  when,
+  agent,
+}: {
+  chat: AgentChat;
+  summary: ChatSummary;
+  when: string;
+  agent?: { id: string; name: string };
+}) {
+  const { t } = useI18n();
+  const [draft, setDraft] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const title = agent ? t("agentChat.summary.ownTitle", { name: agent.name }) : t("agentChat.summary.title");
+  const save = async () => {
+    if (draft === null || !draft.trim()) return;
+    setError(null);
+    try {
+      await chat.setSummary(draft.trim(), agent?.id);
+      setDraft(null);
+    } catch (x) {
+      setError(engineErrorText(x));
+    }
+  };
+  return (
+    <details
+      data-testid="agent-chat-summary"
+      className="shrink-0 border-b border-slate-200 bg-violet-50 px-3 py-1 text-[13px]"
+    >
+      <summary className="cursor-pointer font-medium">
+        {title}{" "}
+        <span className="font-normal text-slate-600">
+          {t("agentChat.summary.meta", { by: summary.by, time: when, count: summary.newerMessages })}
+        </span>
+      </summary>
+      {draft === null ? (
+        <>
+          <p className="m-0 max-h-48 overflow-y-auto whitespace-pre-wrap">{summary.text}</p>
+          {(agent || chat.canWriteShared) && (
+            <button
+              type="button"
+              className="text-xs text-slate-500 hover:text-violet-800"
+              onClick={() => setDraft(summary.text)}
+            >
+              {t("agentChat.summary.edit")}
+            </button>
+          )}
+        </>
+      ) : (
+        <div className="space-y-1">
+          <textarea
+            className="w-full rounded border border-slate-300 p-1"
+            rows={6}
+            maxLength={8000}
+            aria-label={title}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <div className="flex gap-2">
+            <button type="button" className="btn btn-pri" onClick={() => void save()}>
+              {t("agentChat.saveEdit")}
+            </button>
+            <button type="button" className="btn" onClick={() => setDraft(null)}>
+              {t("agentChat.cancelEdit")}
+            </button>
+          </div>
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="m-0 text-red-800">
+          {error}
+        </p>
+      )}
+    </details>
+  );
 }
 
 /**
@@ -222,6 +306,17 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+      {!current && chat.summary && (
+        <SummaryCard chat={chat} summary={chat.summary} when={time(chat.summary.at)} />
+      )}
+      {current && chat.agentSummaries[current.id] && (
+        <SummaryCard
+          chat={chat}
+          summary={chat.agentSummaries[current.id]!}
+          when={time(chat.agentSummaries[current.id]!.at)}
+          agent={current}
+        />
+      )}
       <ol
         ref={list}
         role="log"

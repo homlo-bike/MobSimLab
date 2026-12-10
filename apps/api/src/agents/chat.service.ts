@@ -31,6 +31,8 @@ export const NOT_YOURS =
   "you can only change your own messages (an Owner can delete any in a project-wide chat)";
 /** Refusal for someone who is not a member of the project. */
 export const MEMBERS_ONLY = "the agents chat is for the project's members";
+/** Longest running summary of the chat, characters. */
+export const MAX_SUMMARY_CHARS = 8000;
 /** Most people and agent sessions one message can @-mention. */
 export const MAX_MENTIONS = 50;
 /** Refusal of an @-mention of someone who is not in the tab. */
@@ -78,6 +80,19 @@ export interface ChatMessage {
   canEdit: boolean;
   /** The reader may delete it: their own, or as an Owner any message of a project-wide chat. */
   canDelete: boolean;
+}
+
+/** The running summary of a shared tab: a text standing for the messages up to `throughId` (migration 0042). */
+export interface ChatSummary {
+  text: string;
+  /** The newest message it covers. */
+  throughId: string;
+  /** The agent session or the person who last wrote it. */
+  by: string;
+  byAgent: boolean;
+  at: string;
+  /** Messages of the shared tab after it. */
+  newerMessages: number;
 }
 
 /** One page of the chat: the messages, whether older ones remain, and the server's time for `since`. */
@@ -372,6 +387,178 @@ export class AgentChatService {
         }),
       )
       .execute();
+  }
+
+  /**
+   * Purpose: which summary a read or write names, and whether the reader may see it: the shared tab's (`of` null;
+   * one per project when the tab is open to everyone, else the person's own), or the own summary of one agent
+   * session (`of` its id), which only that session and its person see. Throws: 403 for another's session.
+   */
+  private async summaryScope(actor: ProjectActor, projectId: string, reader: ChatReader, of: string | null) {
+    const g = await this.gate(actor, projectId, reader);
+    if (of === null) return { ...g, scope: g.shared ? "project" : actor.userId, agent: null };
+    const mine =
+      reader.agentConnectionId !== undefined
+        ? reader.agentConnectionId === of
+        : (await this.agents(actor, projectId)).some((x) => x.id === of);
+    if (!mine) throw new ForbiddenException(NOT_YOUR_AGENT);
+    return { ...g, scope: `agent:${of}`, agent: of };
+  }
+
+  /** Purpose: the messages meant for one agent session after an id, as many as `limit` (own summaries). */
+  private async forAgentAfter(
+    projectId: string,
+    shared: boolean,
+    me: string,
+    agent: string,
+    after: string,
+    limit: number,
+  ) {
+    const reader = { agentConnectionId: agent };
+    const teams =
+      (
+        await this.db
+          .selectFrom("agent.connection")
+          .select("teams")
+          .where("id", "=", agent)
+          .executeTakeFirst()
+      )?.teams ?? [];
+    const rows = await this.visible(projectId, shared, me, reader)
+      .where("m.id", ">", after)
+      .orderBy("m.id")
+      .limit(limit)
+      .execute();
+    return rows
+      .map((r) => this.shape(r, me, reader, false, teams))
+      .filter(
+        (m) =>
+          m.channel !== null ||
+          m.toReader ||
+          (m.author === "person" && m.mine) ||
+          (m.author === "agent" && m.canEdit),
+      );
+  }
+
+  /**
+   * Purpose: a running summary (migration 0042), or null when none was written: the shared tab's (`of` null), or
+   * the own summary of one agent session (`of` its id: what was meant for it, its private tab included). Its text,
+   * the newest message it covers, who wrote it and when, and how many messages it does not cover yet.
+   * Throws: the refusals of `gate`; 403 for an agent session that is not the reader or the reader's.
+   */
+  async summary(
+    actor: ProjectActor,
+    projectId: string,
+    reader: ChatReader,
+    of: string | null = null,
+  ): Promise<ChatSummary | null> {
+    const { shared, scope, agent } = await this.summaryScope(actor, projectId, reader, of);
+    const r = await this.db
+      .selectFrom("agent.chat_summary as s")
+      .leftJoin("iam.user as u", "u.id", "s.user_id")
+      .select(["s.body", "s.through_id", "s.agent_name", "s.updated_at", "u.display_name"])
+      .where("s.project_id", "=", projectId)
+      .where("s.scope", "=", scope)
+      .executeTakeFirst();
+    if (!r) return null;
+    let newerMessages: number;
+    if (agent !== null)
+      newerMessages = (
+        await this.forAgentAfter(projectId, shared, actor.userId, agent, String(r.through_id), 1000)
+      ).length;
+    else {
+      // The shared tab's messages after it, as `visible` gives that tab.
+      let newer = this.db
+        .selectFrom("agent.chat_message")
+        .select((eb) => eb.fn.countAll<string>().as("n"))
+        .where("project_id", "=", projectId)
+        .where("channel_id", "is", null)
+        .where("id", ">", String(r.through_id));
+      if (!shared) newer = newer.where("user_id", "=", actor.userId);
+      newerMessages = Number((await newer.executeTakeFirst())?.n ?? 0);
+    }
+    return {
+      text: r.body,
+      throughId: String(r.through_id),
+      by: r.agent_name ?? r.display_name ?? "",
+      byAgent: r.agent_name !== null,
+      at: r.updated_at.toISOString(),
+      newerMessages,
+    };
+  }
+
+  /**
+   * Purpose: the own summaries of the person's agent sessions in a project, by session id (each shown in that
+   * session's private tab). Throws: the refusals of `gate`.
+   */
+  async agentSummaries(actor: ProjectActor, projectId: string): Promise<Record<string, ChatSummary>> {
+    const out: Record<string, ChatSummary> = {};
+    const reader = { canUseAgents: true };
+    for (const a of await this.agents(actor, projectId)) {
+      const s = await this.summary(actor, projectId, reader, a.id);
+      if (s) out[a.id] = s;
+    }
+    return out;
+  }
+
+  /**
+   * Purpose: write a running summary: the shared tab's (`of` null; the writer needs the right to write there), or
+   * the own summary of one agent session (`of` its id; that session or its person). A text standing for the
+   * messages up to `throughId` (absent: the one the summary covered, or the newest the summary's reader sees).
+   * Side effects: the summary row; the readers' windows are pinged. Throws: 404 for a message the reader does not
+   * see, or a private one for the shared summary; 403 for another's session; the refusals of `gate`.
+   */
+  async setSummary(
+    actor: ProjectActor,
+    projectId: string,
+    text: string,
+    reader: ChatReader,
+    agentName: string | null = null,
+    throughId: string | null = null,
+    of: string | null = null,
+  ): Promise<ChatSummary> {
+    const { shared, canUseAgents, scope, agent } = await this.summaryScope(actor, projectId, reader, of);
+    if (agent === null) {
+      if (shared) await this.projects.authorize(actor, projectId, "comment");
+      else if (!canUseAgents) throw new ForbiddenException(NO_CHAT);
+    }
+    // The messages the summary stands for: the shared tab, or all the session sees.
+    const seenBy: ChatReader = agent !== null ? { agentConnectionId: agent } : reader;
+    let through = throughId;
+    if (through === null) {
+      const old = await this.db
+        .selectFrom("agent.chat_summary")
+        .select("through_id")
+        .where("project_id", "=", projectId)
+        .where("scope", "=", scope)
+        .executeTakeFirst();
+      let newest = this.visible(projectId, shared, actor.userId, seenBy);
+      if (agent === null) newest = newest.where("m.channel_id", "is", null);
+      through = old
+        ? String(old.through_id)
+        : ((await newest.orderBy("m.id", "desc").limit(1).executeTakeFirst())?.id ?? null);
+      if (through === null) throw new BadRequestException(NO_SUCH_MESSAGE);
+    } else if (
+      (await this.one(projectId, shared, actor.userId, seenBy, through)).channel_id !== null &&
+      agent === null
+    )
+      throw new NotFoundException(NO_SUCH_MESSAGE);
+    await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
+    const writer = reader.agentConnectionId;
+    const row = {
+      body: text.trim().slice(0, MAX_SUMMARY_CHARS),
+      through_id: String(through),
+      user_id: actor.userId,
+      connection_id: writer ?? null,
+      agent_name: writer !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
+      updated_at: new Date(),
+    };
+    await this.db
+      .insertInto("agent.chat_summary")
+      .values({ project_id: projectId, scope, ...row })
+      .onConflict((oc) => oc.columns(["project_id", "scope"]).doUpdateSet(row))
+      .execute();
+    this.ping(projectId, actor.userId, agent, shared);
+    return (await this.summary(actor, projectId, reader, of))!;
   }
 
   /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */

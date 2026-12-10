@@ -55,4 +55,8 @@ export const agentChatPl = {
   "agentChat.group.users": "osoby",
   "agentChat.group.agents": "agenci",
   "agentChat.group.team": "zespół",
+  "agentChat.summary.title": "Podsumowanie wcześniejszych wiadomości",
+  "agentChat.summary.meta": "autor: {by}, {time}; od tego czasu wiadomości: {count}",
+  "agentChat.summary.edit": "Edytuj podsumowanie",
+  "agentChat.summary.ownTitle": "Własne podsumowanie: {name}",
 } satisfies AgentChatMessages;

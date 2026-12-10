@@ -56,4 +56,8 @@ export const agentChatUz = {
   "agentChat.group.users": "odamlar",
   "agentChat.group.agents": "agentlar",
   "agentChat.group.team": "jamoa",
+  "agentChat.summary.title": "Oldingi xabarlar xulosasi",
+  "agentChat.summary.meta": "{by}, {time}; shundan beri {count} ta xabar",
+  "agentChat.summary.edit": "Xulosani tahrirlash",
+  "agentChat.summary.ownTitle": "{name} ning o'z xulosasi",
 } satisfies AgentChatMessages;

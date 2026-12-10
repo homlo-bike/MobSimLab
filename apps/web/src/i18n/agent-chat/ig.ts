@@ -56,4 +56,8 @@ export const agentChatIg = {
   "agentChat.group.users": "ndị mmadụ",
   "agentChat.group.agents": "ndị nnọchiteanya",
   "agentChat.group.team": "otu",
+  "agentChat.summary.title": "Nchịkọta ozi ndị gara aga",
+  "agentChat.summary.meta": "site n'aka {by}, {time}; ozi {count} kemgbe",
+  "agentChat.summary.edit": "Dezie nchịkọta",
+  "agentChat.summary.ownTitle": "Nchịkọta nke {name} n'onwe ya",
 } satisfies AgentChatMessages;

@@ -54,4 +54,8 @@ export const agentChatTe = {
   "agentChat.group.users": "వ్యక్తులు",
   "agentChat.group.agents": "ఏజెంట్లు",
   "agentChat.group.team": "బృందం",
+  "agentChat.summary.title": "మునుపటి సందేశాల సారాంశం",
+  "agentChat.summary.meta": "{by}, {time}; అప్పటి నుండి {count} సందేశాలు",
+  "agentChat.summary.edit": "సారాంశాన్ని సవరించండి",
+  "agentChat.summary.ownTitle": "{name} స్వంత సారాంశం",
 } satisfies AgentChatMessages;

@@ -54,4 +54,8 @@ export const agentChatFa = {
   "agentChat.group.users": "افراد",
   "agentChat.group.agents": "عامل‌ها",
   "agentChat.group.team": "تیم",
+  "agentChat.summary.title": "خلاصه پیام‌های قبلی",
+  "agentChat.summary.meta": "توسط {by}، {time}؛ {count} پیام از آن زمان",
+  "agentChat.summary.edit": "ویرایش خلاصه",
+  "agentChat.summary.ownTitle": "خلاصه خود {name}",
 } satisfies AgentChatMessages;

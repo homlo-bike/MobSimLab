@@ -56,4 +56,8 @@ export const agentChatDe = {
   "agentChat.group.users": "Personen",
   "agentChat.group.agents": "Agenten",
   "agentChat.group.team": "Team",
+  "agentChat.summary.title": "Zusammenfassung früherer Nachrichten",
+  "agentChat.summary.meta": "von {by}, {time}; seitdem {count} Nachrichten",
+  "agentChat.summary.edit": "Zusammenfassung bearbeiten",
+  "agentChat.summary.ownTitle": "Eigene Zusammenfassung von {name}",
 } satisfies AgentChatMessages;

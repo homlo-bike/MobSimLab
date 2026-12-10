@@ -55,4 +55,8 @@ export const agentChatHa = {
   "agentChat.group.users": "mutane",
   "agentChat.group.agents": "wakilai",
   "agentChat.group.team": "ƙungiya",
+  "agentChat.summary.title": "Taƙaitaccen saƙonnin da suka gabata",
+  "agentChat.summary.meta": "daga {by}, {time}; saƙonni {count} tun daga lokacin",
+  "agentChat.summary.edit": "Gyara taƙaitawa",
+  "agentChat.summary.ownTitle": "Taƙaitawar {name} ta kansa",
 } satisfies AgentChatMessages;

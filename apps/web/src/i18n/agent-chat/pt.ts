@@ -56,4 +56,8 @@ export const agentChatPt = {
   "agentChat.group.users": "pessoas",
   "agentChat.group.agents": "agentes",
   "agentChat.group.team": "equipe",
+  "agentChat.summary.title": "Resumo das mensagens anteriores",
+  "agentChat.summary.meta": "por {by}, {time}; {count} mensagens desde então",
+  "agentChat.summary.edit": "Editar resumo",
+  "agentChat.summary.ownTitle": "Resumo próprio de {name}",
 } satisfies AgentChatMessages;

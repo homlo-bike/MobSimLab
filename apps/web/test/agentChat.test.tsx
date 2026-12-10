@@ -4,6 +4,7 @@ import {
   type AgentChat,
   type AgentChatApi,
   type AgentChatMessage,
+  type ChatSummary,
   useAgentChat,
 } from "../src/features/agent-chat/chat";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
@@ -43,7 +44,10 @@ const base = {
   canShare: false,
   canWriteShared: true,
   canUseAgents: true,
+  summary: null as ChatSummary | null,
+  agentSummaries: {} as Record<string, ChatSummary>,
   setShared: vi.fn(async () => {}),
+  setSummary: vi.fn(async () => {}),
   unseenMentions: 0,
   hasOlder: false,
   loadOlder: vi.fn(async () => {}),
@@ -267,6 +271,55 @@ describe("tabs, mentions, filter and search", () => {
         groups: ["agents", "team:tram"],
       }),
     );
+  });
+
+  it("pins the running summary above the shared tab, and lets a writer edit it", async () => {
+    const setSummary = vi.fn(async () => {});
+    const summary: ChatSummary = {
+      text: "Ali asked for tram stop checks.",
+      throughId: "2",
+      by: "Coordinator",
+      byAgent: true,
+      at: "2026-12-10T10:00:00Z",
+      newerMessages: 3,
+    };
+    open(chat({ summary, setSummary }));
+    const card = screen.getByTestId("agent-chat-summary");
+    expect(card.textContent).toContain("Summary of earlier messages");
+    expect(card.textContent).toContain("by Coordinator");
+    expect(card.textContent).toContain("3 messages since");
+    expect(card.textContent).toContain("Ali asked for tram stop checks.");
+    fireEvent.click(screen.getByRole("button", { name: "Edit summary" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Summary of earlier messages" }), {
+      target: { value: "Ali asked for tram and bus stop checks." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(setSummary).toHaveBeenCalledWith("Ali asked for tram and bus stop checks.", undefined),
+    );
+  });
+
+  it("pins an agent's own summary in its private tab, and the person edits it", async () => {
+    const setSummary = vi.fn(async () => {});
+    const own: ChatSummary = {
+      text: "Ali wants tram stops checked.",
+      throughId: "4",
+      by: "Tram agent",
+      byAgent: true,
+      at: "2026-12-10T10:00:00Z",
+      newerMessages: 0,
+    };
+    open(chat({ agentSummaries: { [C2]: own }, setSummary }));
+    // The All tab has no shared summary here.
+    expect(screen.queryByTestId("agent-chat-summary")).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Tram agent" }));
+    expect(screen.getByTestId("agent-chat-summary").textContent).toContain("Own summary of Tram agent");
+    fireEvent.click(screen.getByRole("button", { name: "Edit summary" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Own summary of Tram agent" }), {
+      target: { value: "Ali wants tram and bus stops checked." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(setSummary).toHaveBeenCalledWith("Ali wants tram and bus stops checked.", C2));
   });
 
   it("keeps a reader who may not write from writing in the shared tab", () => {

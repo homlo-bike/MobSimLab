@@ -650,6 +650,50 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       message_ids: [read.json.last_id],
     });
     expect(whole.json.messages).toEqual([expect.objectContaining({ text: "Check the bus stops" })]);
+    // A running summary stands for the older messages: an agent writes it, the person sees and edits it.
+    const summed = await tool(tokens.access_token, "set_chat_summary", {
+      project_id: home,
+      text: "Alice asked about bus stops and the depot.",
+    });
+    expect(summed.error).toBe(false);
+    await as("alice").post(`/api/projects/${home}/agent-chat`, { text: "After the summary" });
+    const withSummary = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      with_summary: true,
+    });
+    expect(withSummary.json.summary).toMatchObject({ text: "Alice asked about bus stops and the depot." });
+    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual(["After the summary"]);
+    const shown = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.summary;
+    expect(shown).toMatchObject({ byAgent: true, newerMessages: 1 });
+    const edited = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {
+      text: "Alice asked about bus stops, the depot and timing.",
+    });
+    expect(edited.status).toBe(200);
+    expect(edited.body.summary).toMatchObject({ byAgent: false, throughId: shown.throughId });
+    // Each agent session also keeps its own summary, which its person sees in its private tab and can edit.
+    const own = await tool(tokens.access_token, "set_chat_summary", {
+      project_id: home,
+      text: "Alice wants the bus stops checked.",
+      own: true,
+    });
+    expect(own.error).toBe(false);
+    const both = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      with_summary: true,
+    });
+    expect(both.json.own_summary).toMatchObject({ text: "Alice wants the bus stops checked." });
+    expect(both.json.summary).toMatchObject({ text: "Alice asked about bus stops, the depot and timing." });
+    const owned = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.agentSummaries as Record<
+      string,
+      { text: string }
+    >;
+    const [ownedBy, ownSummary] = Object.entries(owned)[0]!;
+    expect(ownSummary.text).toBe("Alice wants the bus stops checked.");
+    const ownEdit = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {
+      text: "Alice wants the bus stops and the depot checked.",
+      agent: ownedBy,
+    });
+    expect(ownEdit.status).toBe(200);
     // Another project's chat is out of this session's reach.
     const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
       .project.id as string;

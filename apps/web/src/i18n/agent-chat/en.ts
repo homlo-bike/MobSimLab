@@ -58,6 +58,10 @@ export const agentChatEn = {
   "agentChat.group.users": "people",
   "agentChat.group.agents": "agents",
   "agentChat.group.team": "team",
+  "agentChat.summary.title": "Summary of earlier messages",
+  "agentChat.summary.meta": "by {by}, {time}; {count} messages since",
+  "agentChat.summary.edit": "Edit summary",
+  "agentChat.summary.ownTitle": "Own summary of {name}",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

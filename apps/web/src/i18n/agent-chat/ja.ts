@@ -56,4 +56,8 @@ export const agentChatJa = {
   "agentChat.group.users": "人",
   "agentChat.group.agents": "エージェント",
   "agentChat.group.team": "チーム",
+  "agentChat.summary.title": "以前のメッセージの要約",
+  "agentChat.summary.meta": "{by}、{time}。その後のメッセージ {count} 件",
+  "agentChat.summary.edit": "要約を編集",
+  "agentChat.summary.ownTitle": "{name} の自分用の要約",
 } satisfies AgentChatMessages;

@@ -55,4 +55,8 @@ export const agentChatHi = {
   "agentChat.group.users": "लोग",
   "agentChat.group.agents": "एजेंट",
   "agentChat.group.team": "टीम",
+  "agentChat.summary.title": "पहले के संदेशों का सारांश",
+  "agentChat.summary.meta": "{by} द्वारा, {time}; तब से {count} संदेश",
+  "agentChat.summary.edit": "सारांश संपादित करें",
+  "agentChat.summary.ownTitle": "{name} का अपना सारांश",
 } satisfies AgentChatMessages;

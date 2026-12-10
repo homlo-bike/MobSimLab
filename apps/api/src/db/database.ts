@@ -198,6 +198,18 @@ export interface DB {
     body: string;
     created_at: Generated<Date>;
   };
+  /** The running summary of a shared agents chat tab (migration 0042). */
+  "agent.chat_summary": {
+    project_id: string;
+    /** 'project' for the chat open to everyone, else the person's own shared tab (their user id). */
+    scope: string;
+    body: string;
+    through_id: string;
+    user_id: string | null;
+    connection_id: string | null;
+    agent_name: string | null;
+    updated_at: Generated<Date>;
+  };
   /** How far each agent session has read a project's agents chat (migration 0040). */
   "agent.chat_read": {
     connection_id: string;

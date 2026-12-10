@@ -55,4 +55,8 @@ export const agentChatUk = {
   "agentChat.group.users": "люди",
   "agentChat.group.agents": "агенти",
   "agentChat.group.team": "команда",
+  "agentChat.summary.title": "Підсумок попередніх повідомлень",
+  "agentChat.summary.meta": "автор: {by}, {time}; відтоді повідомлень: {count}",
+  "agentChat.summary.edit": "Змінити підсумок",
+  "agentChat.summary.ownTitle": "Власний підсумок: {name}",
 } satisfies AgentChatMessages;

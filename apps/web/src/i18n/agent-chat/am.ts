@@ -52,4 +52,8 @@ export const agentChatAm = {
   "agentChat.group.users": "ሰዎች",
   "agentChat.group.agents": "ወኪሎች",
   "agentChat.group.team": "ቡድን",
+  "agentChat.summary.title": "የቀደሙ መልዕክቶች ማጠቃለያ",
+  "agentChat.summary.meta": "በ{by}፣ {time}፤ ከዚያ ወዲህ {count} መልዕክቶች",
+  "agentChat.summary.edit": "ማጠቃለያውን አርትዕ",
+  "agentChat.summary.ownTitle": "የ{name} የራሱ ማጠቃለያ",
 } satisfies AgentChatMessages;

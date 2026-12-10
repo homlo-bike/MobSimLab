@@ -56,4 +56,8 @@ export const agentChatKk = {
   "agentChat.group.users": "адамдар",
   "agentChat.group.agents": "агенттер",
   "agentChat.group.team": "команда",
+  "agentChat.summary.title": "Бұрынғы хабарламалардың қорытындысы",
+  "agentChat.summary.meta": "{by}, {time}; содан бері {count} хабарлама",
+  "agentChat.summary.edit": "Қорытындыны өңдеу",
+  "agentChat.summary.ownTitle": "{name} өз қорытындысы",
 } satisfies AgentChatMessages;

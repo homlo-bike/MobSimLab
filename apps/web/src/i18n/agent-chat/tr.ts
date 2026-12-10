@@ -54,4 +54,8 @@ export const agentChatTr = {
   "agentChat.group.users": "kişiler",
   "agentChat.group.agents": "ajanlar",
   "agentChat.group.team": "ekip",
+  "agentChat.summary.title": "Önceki mesajların özeti",
+  "agentChat.summary.meta": "{by}, {time}; o zamandan beri {count} mesaj",
+  "agentChat.summary.edit": "Özeti düzenle",
+  "agentChat.summary.ownTitle": "{name} için kendi özeti",
 } satisfies AgentChatMessages;

@@ -52,4 +52,8 @@ export const agentChatZh = {
   "agentChat.group.users": "成员",
   "agentChat.group.agents": "智能体",
   "agentChat.group.team": "团队",
+  "agentChat.summary.title": "早前消息摘要",
+  "agentChat.summary.meta": "{by}，{time}；此后 {count} 条消息",
+  "agentChat.summary.edit": "编辑摘要",
+  "agentChat.summary.ownTitle": "{name} 自己的摘要",
 } satisfies AgentChatMessages;

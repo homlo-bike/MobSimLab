@@ -54,4 +54,8 @@ export const agentChatRu = {
   "agentChat.group.users": "люди",
   "agentChat.group.agents": "агенты",
   "agentChat.group.team": "команда",
+  "agentChat.summary.title": "Сводка предыдущих сообщений",
+  "agentChat.summary.meta": "автор: {by}, {time}; с тех пор сообщений: {count}",
+  "agentChat.summary.edit": "Изменить сводку",
+  "agentChat.summary.ownTitle": "Собственная сводка: {name}",
 } satisfies AgentChatMessages;

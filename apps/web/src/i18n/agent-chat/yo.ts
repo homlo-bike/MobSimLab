@@ -56,4 +56,8 @@ export const agentChatYo = {
   "agentChat.group.users": "ènìyàn",
   "agentChat.group.agents": "aṣojú",
   "agentChat.group.team": "ẹgbẹ́",
+  "agentChat.summary.title": "Àkópọ̀ àwọn ìfiránṣẹ́ àtẹ̀yìnwá",
+  "agentChat.summary.meta": "láti ọwọ́ {by}, {time}; ìfiránṣẹ́ {count} láti ìgbà náà",
+  "agentChat.summary.edit": "Ṣàtúnṣe àkópọ̀",
+  "agentChat.summary.ownTitle": "Àkópọ̀ ti {name} fúnra rẹ̀",
 } satisfies AgentChatMessages;
