@@ -231,8 +231,12 @@ class Depots:
                     self.slot_of[(str(a["line"]), int(a["vehicle"]))] = (did, str(a["lane"]), slot)
 
     def place(self, line_key: str, number: int) -> DepotPlace | None:
-        """Return the slot a line's vehicle parks in, on the SUMO network, or None."""
-        hit = self.slot_of.get((line_key, number))
+        """Return the slot a line's vehicle (``number`` from 0) parks in, on the SUMO network, or None.
+
+        The depot's assignments number a line's vehicles from 1 (depot-layout `Assignment::vehicle`): looking
+        them up from 0 left the first vehicle without a slot, at the depot gate (retest A6, 10 Dec).
+        """
+        hit = self.slot_of.get((line_key, number + 1))
         if hit is None:
             return None
         did, lane_id, slot = hit
@@ -252,7 +256,7 @@ class Depots:
         d = self.by_id.get(depot_id)
         if d is None:
             return "the line's depot is not in the run"
-        hit = self.slot_of.get((line_key, number))
+        hit = self.slot_of.get((line_key, number + 1))
         if hit is None:
             mine = sum(1 for a in d.get("assignments", []) if str(a.get("line")) == line_key)
             return f"the depot assigns no slot to this vehicle ({mine} of the line's vehicles have one)"
