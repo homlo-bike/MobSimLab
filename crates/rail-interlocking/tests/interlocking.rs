@@ -151,3 +151,36 @@ fn level_crossing_closes_and_opens() {
     assert_eq!(il.closures.len(), 1);
     assert_eq!(il.closures[0].to_s - il.closures[0].from_s, 40.0);
 }
+
+#[test]
+fn a_train_parked_in_a_siding_beyond_the_exit_signal_does_not_keep_a_train_out() {
+    // A unit parked in the stub siding behind Daraa's platform held off every arrival, and the
+    // kernel stopped with a deadlock (Syria national, Webtop retest 2026-12-10). Here: a line
+    // `b0` into a stub siding `b1` whose signal's overlap runs into the siding.
+    let mut spec = examples::plain_line(2, 500.0, 80.0);
+    spec.tracks[1].usage = rail_model::spec::TrackUse::Storage;
+    spec.nodes.push(rail_model::spec::NodeSpec::BufferStop {
+        id: "end".into(),
+        at: rail_model::spec::TrackEnd {
+            track: "b1".into(),
+            end: rail_model::End::B,
+        },
+    });
+    let m = Model::compile(&spec).unwrap();
+    let r = m.route("S0>S1").unwrap();
+    let s = *m.routes[r as usize]
+        .overlap_tds
+        .first()
+        .expect("an overlap into the siding");
+    let mut il = Interlocking::new(&m, Params::default());
+    assert!(il.storage(s));
+    il.place(2, &BTreeSet::from([s]));
+    let h = il.request(0.0, r, 1).unwrap();
+    il.update(60.0);
+    assert!(il.usable(h));
+    il.check_invariants().unwrap();
+    // A train still moving there is not parked: the route waits for it.
+    let mut il = Interlocking::new(&m, Params::default());
+    il.occupy(3, &BTreeSet::from([s]));
+    assert!(il.request(0.0, r, 1).is_err());
+}
