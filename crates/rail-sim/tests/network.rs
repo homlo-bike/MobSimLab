@@ -323,3 +323,106 @@ fn trains_of_different_lengths_start_the_day_on_one_storage_track_without_overla
     let sim = NetworkSim::new(&m, &p, np).unwrap();
     assert!(sim.check().is_ok(), "{:?}", sim.check());
 }
+
+/// Purpose: a hand-made day on the example terminal station with the westbound main open both
+/// ways and a signal `SX` at the east end of `m2a`, like Daraa: run `d` leaves platform 1 at
+/// 100 s over `xo`, `m2a` and the crossover `xo2` to the eastbound main, and run `a` comes in
+/// on `m2b` at 160 s, after it, into platform 2. From `SX` the overlap runs straight on into
+/// `m2b`, where `a` stands at `H2`.
+fn crossover_day() -> (Model, Plan) {
+    use rail_model::{Dir, Directions, SignalKind, SignalSpec};
+    use rail_plan::{run_timing, BlockingParams, PlannedRun, RunKind, TrainRun};
+    let mut spec = examples::terminal_station();
+    for t in &mut spec.tracks {
+        if t.id == "m2a" || t.id == "m2b" {
+            t.directions = Directions::Both;
+        }
+    }
+    spec.signals.push(SignalSpec {
+        id: "SX".into(),
+        track: "m2a".into(),
+        position_m: 100.0,
+        facing: Dir::Up,
+        kind: SignalKind::Main,
+        overlap_m: None,
+        lineside: true,
+    });
+    let m = Model::compile(&spec).unwrap();
+    let route = |id: &str| {
+        m.routes.iter().position(|r| r.id == id).unwrap_or_else(|| {
+            panic!(
+                "{id}: {:?}",
+                m.routes.iter().map(|r| &r.id).collect::<Vec<_>>()
+            )
+        }) as u32
+    };
+    let train = rail_dynamics::TrainParams {
+        length_m: 100.0,
+        mass_kg: 150_000.0,
+        rotating_mass_factor: 1.06,
+        max_tractive_effort_n: 200_000.0,
+        power_w: 2.0e6,
+        davis_a_n: 2_000.0,
+        davis_b_n_per_mps: 25.0,
+        davis_c_n_per_mps2: 5.0,
+        service_decel_mps2: 0.8,
+        max_speed_mps: 120.0 / 3.6,
+    };
+    let run = |name: &str, vehicle: usize, routes: Vec<u32>, depart_s: f64| {
+        let r = TrainRun {
+            name: name.into(),
+            train: train.clone(),
+            routes,
+            start_m: 0.0,
+            depart_s,
+            stops: vec![],
+            stop_at_end: true,
+            end_m: None,
+            occupy_until_s: None,
+            supplement_share: 0.05,
+        };
+        let t = run_timing(&m, &r, 0, &BlockingParams::default()).unwrap();
+        PlannedRun {
+            name: name.into(),
+            line: 0,
+            kind: RunKind::Service,
+            direction: 0,
+            vehicle,
+            planned_depart_s: depart_s,
+            run: r,
+            calls: vec![],
+            blocking: t.blocking,
+        }
+    };
+    let runs = vec![
+        run(
+            "d",
+            0,
+            vec![route("S_P1>SX"), route("SX>B1"), route("B1>end")],
+            100.0,
+        ),
+        run("a", 1, vec![route("B2>H2"), route("H2>buf2")], 160.0),
+    ];
+    let p = Plan {
+        runs,
+        issues: vec![],
+        vehicles: 2,
+        stabling_start: Default::default(),
+        stabling_end: Default::default(),
+    };
+    (m, p)
+}
+
+#[test]
+fn an_arriving_train_waits_before_its_overlap_reaches_a_crossing_planned_for_a_late_departure() {
+    // Syria test, 07:31 at Daraa: a departing train was late. The arriving train, due over the
+    // crossover after it, ran up to the signal before the crossover with its overlap locked
+    // over it. The departing train got no route, as its overlap ran back onto the section
+    // where the arriving train stood, and the arriving train waited for it.
+    let (m, p) = crossover_day();
+    let mut sim = NetworkSim::new(&m, &p, NetParams::default()).unwrap();
+    assert!(sim.delay_departure(0, 300.0));
+    let r = sim.run_until(3600.0);
+    assert!(r.is_ok(), "{r:?}");
+    assert!(sim.finished());
+}

@@ -792,12 +792,38 @@ impl<'m> NetworkSim<'m> {
     fn may_lock(&self, ti: usize, route: RouteId) -> bool {
         let tr = &self.trains[ti];
         let me = (ti, tr.k, tr.next_route);
-        self.m.routes[route as usize].tds.iter().all(|s| {
+        let r = &self.m.routes[route as usize];
+        let in_turn = r.tds.iter().all(|s| {
             let Some(q) = self.order.get(s) else {
                 return true;
             };
             let next = self.order_next.get(s).copied().unwrap_or(0);
             q.get(next).is_none_or(|x| (x.1, x.2, x.3) == me)
+        });
+        if !in_turn {
+            return false;
+        }
+        // The overlap must not reach into a section that the plan gives another train first,
+        // before this train is due at this route: the train would stand at the exit signal
+        // with its overlap locked there, and the other train could not pass (Syria test, 07:31
+        // at Daraa: a train arriving on the single track held the crossover that a departing
+        // train was due over first, while the departing train's overlap ran back onto the
+        // section where the arriving train stood).
+        let Some(my_at) = r.tds.first().and_then(|s| {
+            self.order
+                .get(s)?
+                .iter()
+                .find(|x| (x.1, x.2, x.3) == me)
+                .map(|x| x.0)
+        }) else {
+            return true;
+        };
+        r.overlap_tds.iter().all(|s| {
+            let Some(q) = self.order.get(s) else {
+                return true;
+            };
+            let next = self.order_next.get(s).copied().unwrap_or(0);
+            q.get(next).is_none_or(|x| x.1 == ti || x.0 >= my_at)
         })
     }
 
