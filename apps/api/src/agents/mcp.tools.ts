@@ -198,6 +198,10 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "when creating a scenario in one of several) and reaches no other; to work in another project, ask your " +
         "person to add it to this session in its settings. An account session " +
         "(no project) can only list, create, copy and open project files. " +
+        "If a call ends with the connection closed (ECONNRESET, or the server not connected), MobSimLab was " +
+        "restarting or the connection dropped: wait about 15 seconds and call again, one call at a time at first. " +
+        "Such a call may or may not have been done, so before repeating a change or a chat message, read the part, " +
+        "the comments or the chat to see whether it went through. " +
         `Tool set ${TOOLS_VERSION}.`,
     },
   );

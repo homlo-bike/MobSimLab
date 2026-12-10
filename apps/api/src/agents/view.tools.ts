@@ -237,14 +237,26 @@ export function registerViewTools(h: RunToolHost, d: ViewToolDeps): void {
             );
           if (missing)
             notes.push(`${missing} of ${got.length} imagery tiles could not be fetched and are left blank`);
+          // The tiles go under the map in its own root, not round it in a nested <svg>: resvg 2.6.2 draws a nested
+          // <svg> as a clipped layer placed at its content's box, but keeps its canvas bounds unmoved, so when the
+          // map's streets reach far above or left of the picture, a part drawn with opacity (a tunnel, the scale
+          // bar) falls outside those bounds and resvg panics (geom.rs:27, unwrap on None).
+          const open = /^<svg[^>]*>/.exec(view.svg)?.[0] ?? "";
           svg =
-            `<svg xmlns="http://www.w3.org/2000/svg" width="${a.width}" height="${a.height}" viewBox="0 0 ${a.width} ${a.height}" font-family="sans-serif">` +
+            open +
             got.join("") +
-            view.svg.replace(/^<svg /, '<svg x="0" y="0" ') +
+            view.svg.slice(open.length).replace(/<\/svg>\s*$/, "") +
             `<text x="${a.width - 4}" y="${a.height - 16}" font-size="${Math.min(10, Math.floor((a.width - 8) / (IMAGERY_ATTRIBUTION.length * 0.55)))}" text-anchor="end" fill="#000" stroke="#fff" stroke-width="2.5" paint-order="stroke">${IMAGERY_ATTRIBUTION}</text>` +
             `</svg>`;
         }
-        const png = Buffer.from(svgToPng(svg, 1));
+        let png: Buffer;
+        try {
+          png = Buffer.from(await svgToPng(svg, 1));
+        } catch (e) {
+          throw new ViewToolError(
+            `the map could not be drawn as an image (${e instanceof Error ? e.message : String(e)}); try another area or background map`,
+          );
+        }
         const mpp =
           ((box[2] - box[0]) * 111_320 * Math.cos((((box[1] + box[3]) / 2) * Math.PI) / 180)) / a.width;
         return new Raw([

@@ -1,6 +1,6 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 import { fitBox, imageryTiles, MAX_IMAGERY_TILES } from "../src/agents/view.tools";
@@ -13,14 +13,27 @@ type Loose = any;
 const PROJECT = "11111111-1111-4111-8111-111111111111";
 const SCENARIO = "44444444-4444-4444-8444-444444444444";
 
-const tilePng = Buffer.from(
-  svgToPng(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#3a5f2a"/></svg>',
-    1,
-  ),
-);
+/**
+ * A map whose streets reach far above the picture, with a part drawn with opacity (a tunnel, the scale bar), as the
+ * map view draws it at a small radius. Wrapped in a nested <svg>, resvg 2.6.2 panics on it (geom.rs:27), which took
+ * the whole API down on 10 Dec 2026.
+ */
+const FAR_STREETS =
+  '<path d="M761.7 24.8L108.2 -661.6L-306.5 -1423.4L481.3 -1755.5" fill="none" stroke="#7a3e9d"/>' +
+  '<path d="M-292.8 847L828.5 991.3" fill="none" stroke="#fff" opacity="0.7"/>' +
+  '<rect x="8" y="998" width="120" height="20" fill="#fff" opacity="0.85"/>';
 
-async function connect(over: { imagery?: boolean; failTiles?: boolean } = {}) {
+let tilePng: Buffer;
+beforeAll(async () => {
+  tilePng = Buffer.from(
+    await svgToPng(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#3a5f2a"/></svg>',
+      1,
+    ),
+  );
+});
+
+async function connect(over: { imagery?: boolean; failTiles?: boolean; mapContent?: string } = {}) {
   const principal: AgentPrincipal = {
     userId: "u1",
     role: "user",
@@ -31,7 +44,7 @@ async function connect(over: { imagery?: boolean; failTiles?: boolean } = {}) {
   };
   const projectRuns = {
     mapView: vi.fn(async (_a: unknown, _p: string, ask: { width: number; height: number }) => ({
-      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${ask.width}" height="${ask.height}"><circle cx="10" cy="10" r="5"/></svg>`,
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${ask.width}" height="${ask.height}" viewBox="0 0 ${ask.width} ${ask.height}">${over.mapContent ?? '<circle cx="10" cy="10" r="5"/>'}</svg>`,
       notes: [],
       counts: { streets: 3 },
     })),
@@ -154,8 +167,46 @@ describe("the map pictures agents look at", () => {
     );
   });
 
+  it("draw over aerial imagery a map whose streets reach far outside the picture", async () => {
+    const { call } = await connect({ mapContent: FAR_STREETS });
+    const { r, json } = await call({
+      project_id: PROJECT,
+      center: [36.29077805, 33.47613665],
+      radius_m: 300,
+      background: "aerial",
+      width: 1024,
+      height: 1024,
+    });
+    expect(r.isError).toBeFalsy();
+    expect(json.imagery.attribution).toContain("Esri");
+    expect(Buffer.from(r.content[1].data, "base64").subarray(1, 4).toString()).toBe("PNG");
+  });
+
   it("need a centre or a box", async () => {
     const { call } = await connect();
     expect((await call({ project_id: PROJECT })).text).toContain("center");
+  });
+});
+
+describe("svgToPng", () => {
+  it("draws a PNG", async () => {
+    const png = await svgToPng('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10"/>', 2);
+    expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
+    expect(Buffer.from(png).readUInt32BE(16)).toBe(40);
+  });
+
+  it("fails a drawing on which resvg panics, with what it said, and keeps the process", async () => {
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">' +
+      `<svg x="0" y="0" width="1024" height="1024" viewBox="0 0 1024 1024">${FAR_STREETS}</svg></svg>`;
+    await expect(svgToPng(svg, 1)).rejects.toThrow(/panicked at .*geom\.rs.*Option::unwrap\(\)/);
+    const png = await svgToPng('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>', 1);
+    expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
+  });
+
+  it("fails one drawing it cannot make, and keeps the process", async () => {
+    await expect(svgToPng("not an svg", 1)).rejects.toThrow(/resvg could not draw it/);
+    const png = await svgToPng('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>', 1);
+    expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
   });
 });
