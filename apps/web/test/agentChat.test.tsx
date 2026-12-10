@@ -242,6 +242,33 @@ describe("tabs, mentions, filter and search", () => {
     );
   });
 
+  it("offers @all, @users, @agents and teams, and sends them as groups", async () => {
+    const c = chat({
+      participants: {
+        people: [{ id: "u2", name: "Bea" }],
+        agents: [{ id: C2, name: "Tram agent", personName: "Ali", teams: ["tram"] }],
+      },
+    });
+    open(c);
+    const box = screen.getByRole("textbox", {
+      name: "Write to everyone in this project; type @ to mention someone",
+    });
+    fireEvent.change(box, { target: { value: "Hi @a" } });
+    expect(screen.getByRole("option", { name: "@all · everyone" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "@agents · all agents" })).toBeTruthy();
+    fireEvent.change(box, { target: { value: "Hi @tr" } });
+    expect(screen.getByRole("option", { name: "@tram · team of agents" })).toBeTruthy();
+    fireEvent.change(box, { target: { value: "@agents and @tram: stop 4 moved, thanks @allison" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() =>
+      expect(c.send).toHaveBeenCalledWith("@agents and @tram: stop 4 moved, thanks @allison", null, {
+        people: [],
+        agents: [],
+        groups: ["agents", "team:tram"],
+      }),
+    );
+  });
+
   it("keeps a reader who may not write from writing in the shared tab", () => {
     open(chat({ canWriteShared: false }));
     expect(screen.getByText("Your role on this project can read this tab but not write in it.")).toBeTruthy();

@@ -52,4 +52,8 @@ export const agentChatYo = {
   "agentChat.deleteConfirm": "Pa ìfiránṣẹ́ yìí rẹ́? A ó yọ ọ̀rọ̀ rẹ̀ kúrò fún gbogbo ènìyàn.",
   "agentChat.delete": "Pa rẹ́",
   "agentChat.mentionCount": "{count} mẹ́nu bà ọ́",
+  "agentChat.group.all": "gbogbo ènìyàn",
+  "agentChat.group.users": "gbogbo àwọn ènìyàn",
+  "agentChat.group.agents": "gbogbo aṣojú",
+  "agentChat.group.team": "ẹgbẹ́ aṣojú",
 } satisfies AgentChatMessages;

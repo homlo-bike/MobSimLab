@@ -51,4 +51,8 @@ export const agentChatUr = {
   "agentChat.deleteConfirm": "یہ پیغام حذف کریں؟ اس کا متن سب کے لیے ہٹ جائے گا۔",
   "agentChat.delete": "حذف کریں",
   "agentChat.mentionCount": "{count} میں آپ کا ذکر",
+  "agentChat.group.all": "سب",
+  "agentChat.group.users": "تمام افراد",
+  "agentChat.group.agents": "تمام ایجنٹ",
+  "agentChat.group.team": "ایجنٹوں کی ٹیم",
 } satisfies AgentChatMessages;

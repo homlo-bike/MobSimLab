@@ -52,4 +52,8 @@ export const agentChatFr = {
   "agentChat.deleteConfirm": "Supprimer ce message ? Son texte est retiré pour tous.",
   "agentChat.delete": "Supprimer",
   "agentChat.mentionCount": "{count} vous mentionnent",
+  "agentChat.group.all": "tout le monde",
+  "agentChat.group.users": "toutes les personnes",
+  "agentChat.group.agents": "tous les agents",
+  "agentChat.group.team": "équipe d'agents",
 } satisfies AgentChatMessages;

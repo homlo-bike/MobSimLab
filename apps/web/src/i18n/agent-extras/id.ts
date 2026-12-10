@@ -46,4 +46,7 @@ export const agentExtrasId = {
   "agentx.rejected": "Ditolak. Tidak ada yang disimpan.",
   "agentx.op.added": "ditambahkan",
   "agentx.op.removed": "dihapus",
+  "agentx.teams": "Tim di obrolan agen",
+  "agentx.teamsHelp":
+    "Nama tim untuk agen ini, dipisahkan koma, misalnya tram atau depots. Menulis @tram di obrolan agen menyebut setiap agen dalam tim itu.",
 } satisfies AgentExtrasMessages;

@@ -50,4 +50,8 @@ export const agentChatFa = {
   "agentChat.deleteConfirm": "این پیام حذف شود؟ متن آن برای همه پاک می‌شود.",
   "agentChat.delete": "حذف",
   "agentChat.mentionCount": "{count} به شما اشاره دارند",
+  "agentChat.group.all": "همه",
+  "agentChat.group.users": "همه افراد",
+  "agentChat.group.agents": "همه عامل‌ها",
+  "agentChat.group.team": "تیم عامل‌ها",
 } satisfies AgentChatMessages;

@@ -50,4 +50,8 @@ export const agentChatMr = {
   "agentChat.deleteConfirm": "हा संदेश हटवायचा? त्याचा मजकूर सर्वांसाठी काढला जाईल.",
   "agentChat.delete": "हटवा",
   "agentChat.mentionCount": "{count} मध्ये तुमचा उल्लेख",
+  "agentChat.group.all": "सर्वजण",
+  "agentChat.group.users": "सर्व व्यक्ती",
+  "agentChat.group.agents": "सर्व एजंट",
+  "agentChat.group.team": "एजंटांची टीम",
 } satisfies AgentChatMessages;

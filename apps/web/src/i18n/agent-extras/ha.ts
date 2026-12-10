@@ -46,4 +46,7 @@ export const agentExtrasHa = {
   "agentx.rejected": "An ƙi. Ba a ajiye komai ba.",
   "agentx.op.added": "an ƙara",
   "agentx.op.removed": "an cire",
+  "agentx.teams": "Ƙungiyoyi a hirar wakilai",
+  "agentx.teamsHelp":
+    "Sunayen ƙungiya na wannan wakili, an raba su da waƙafi, kamar tram ko depots. Rubuta @tram a hirar wakilai yana ambaton kowane wakili a wannan ƙungiya.",
 } satisfies AgentExtrasMessages;

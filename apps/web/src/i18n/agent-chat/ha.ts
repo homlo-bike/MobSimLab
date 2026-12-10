@@ -51,4 +51,8 @@ export const agentChatHa = {
   "agentChat.deleteConfirm": "A goge wannan saƙo? Za a cire rubutunsa ga kowa.",
   "agentChat.delete": "Goge",
   "agentChat.mentionCount": "{count} sun ambace ka",
+  "agentChat.group.all": "kowa",
+  "agentChat.group.users": "dukkan mutane",
+  "agentChat.group.agents": "dukkan wakilai",
+  "agentChat.group.team": "ƙungiyar wakilai",
 } satisfies AgentChatMessages;

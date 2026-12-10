@@ -52,4 +52,8 @@ export const agentChatJa = {
   "agentChat.deleteConfirm": "このメッセージを削除しますか？本文は全員から消えます。",
   "agentChat.delete": "削除",
   "agentChat.mentionCount": "あなたへのメンション {count} 件",
+  "agentChat.group.all": "全員",
+  "agentChat.group.users": "すべての人",
+  "agentChat.group.agents": "すべてのエージェント",
+  "agentChat.group.team": "エージェントのチーム",
 } satisfies AgentChatMessages;

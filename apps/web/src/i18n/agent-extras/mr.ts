@@ -46,4 +46,7 @@ export const agentExtrasMr = {
   "agentx.rejected": "नाकारले. काहीही जतन झाले नाही.",
   "agentx.op.added": "जोडले",
   "agentx.op.removed": "काढले",
+  "agentx.teams": "एजंट चॅटमधील टीम",
+  "agentx.teamsHelp":
+    "या एजंटची टीम नावे, स्वल्पविरामाने वेगळी, जसे tram किंवा depots. एजंट चॅटमध्ये @tram लिहिल्यास त्या टीममधील प्रत्येक एजंटचा उल्लेख होतो.",
 } satisfies AgentExtrasMessages;
