@@ -186,11 +186,13 @@ jobs:
           mkdir -p desktop/runtime/pgsql
           tar -xJf postgres-windows-x86_64.txz -C desktop/runtime/pgsql
           base=https://download.osgeo.org/postgis/windows/pg17
+          # The OSGeo server answers 500 now and then (release check, 10 Dec): try again before giving up.
+          get() { curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 "$@"; }
           # The newest PostGIS 3 bundle for PostgreSQL 17 (older ones move to archive/).
-          z=$(curl -fsSL "$base/" | grep -oE 'postgis-bundle-pg17-3\.[0-9]+\.[0-9]+x64\.zip' | sort -uV | tail -1 || true)
-          [ -n "$z" ] || { echo "no PostGIS bundle listed at $base/" >&2; curl -fsSL "$base/" | grep -o 'href="[^"]*"' >&2; exit 1; }
+          z=$(get "$base/" | grep -oE 'postgis-bundle-pg17-3\.[0-9]+\.[0-9]+x64\.zip' | sort -uV | tail -1 || true)
+          [ -n "$z" ] || { echo "no PostGIS bundle listed at $base/" >&2; get "$base/" | grep -o 'href="[^"]*"' >&2; exit 1; }
           echo "PostGIS $z"
-          curl -fsSLo postgis.zip "$base/$z"
+          get -o postgis.zip "$base/$z"
           unzip -q postgis.zip -d postgis
           src=$(dirname "$(find postgis -maxdepth 3 -type d -name bin | head -1)")
           for d in bin lib share; do cp -r "$src/$d/." "desktop/runtime/pgsql/$d/"; done
