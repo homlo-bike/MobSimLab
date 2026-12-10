@@ -91,6 +91,7 @@ export function RailPanel(props: Props) {
         ...(detail(i) ? { detail: detail(i) } : {}),
         ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
         ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
+        ...(i.accepted !== undefined ? { accepted: true } : {}),
       })),
     ],
   );

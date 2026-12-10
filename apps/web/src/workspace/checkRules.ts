@@ -92,17 +92,19 @@ export function withCheckSetting<
 }
 
 /**
- * Purpose: a finding as the project wants it shown. Inputs: the finding's rule (if any) and severity, the project's
- * settings. Output: the severity to show, or null when the rule is off. Only errors and warnings change severity, so
- * information (a finding the planner accepted with a reason) stays information.
+ * Purpose: a finding as the project wants it shown. Inputs: the finding's rule (if any), severity and whether the
+ * planner accepted it with a reason, and the project's settings. Output: the severity to show, or null when the rule is
+ * off. A rule's setting applies to its errors, warnings and notes alike; only a finding the planner accepted stays
+ * information.
  */
 export function ruledSeverity<S extends string>(
   rule: string | undefined,
   severity: S,
   settings: Readonly<Record<string, CheckSetting>> | undefined,
+  accepted = false,
 ): S | CheckSetting | null {
   const s = rule ? settings?.[rule] : undefined;
   if (!s) return severity;
   if (s === "off") return null;
-  return severity === "error" || severity === "warning" ? s : severity;
+  return accepted ? severity : s;
 }
