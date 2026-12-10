@@ -7,7 +7,10 @@ import {
   NotFoundException,
   Optional,
 } from "@nestjs/common";
+import { copyFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
 import { sql } from "kysely";
+import { geodataDirs, geodataSettings } from "../geodata/settings";
 import { draftParts, proposeDraft, recordEdit } from "../agents/edits";
 import {
   agentAccess,
@@ -329,14 +332,18 @@ export class ProjectsService {
    * Purpose: copy a project the caller is a member of into a new project the caller owns. Members are not
    * copied, and the copy is private. Public projects are read-only to people who are not members, so they
    * cannot copy them (403).
-   * Side effects: audit `project.duplicated` on the source chain and `project.created` on the new one.
+   * The finished map data imports come along (OpenStreetMap with its features and extract, elevation tiles), so
+   * the copy's tools and taken-over railways read the same data; its drawings point at the copied imports.
+   * Side effects: audit `project.duplicated` on the source chain and `project.created` on the new one; copies the
+   * OpenStreetMap extracts on disk.
    */
   async duplicate(actor: ProjectActor, id: string, name?: string): Promise<ProjectSummary> {
+    let extracts: [string, string][] = [];
     const newId = await this.db.transaction().execute(async (tx) => {
       const { row, viaPublic } = await this.load(actor, id, "read", tx);
       if (viaPublic) throw new ForbiddenException("public projects are read-only; ask the owner for access");
       const copyName = name ?? `${row.name} (copy)`.slice(0, 200);
-      // The area's polygons come along; imported data does not.
+      // The area's polygons come along, and the imports below.
       const area = await tx
         .selectFrom("project.project")
         .select("area_polygons")
@@ -369,12 +376,32 @@ export class ProjectsService {
         INSERT INTO project.plugin (project_id, plugin_id, enabled, version, updated_by, updated_at)
         SELECT ${p.id}::uuid, plugin_id, enabled, version, ${actor.userId}::uuid, now()
         FROM project.plugin WHERE project_id = ${id}::uuid`.execute(tx);
+      const copies = await copyImports(tx, id, p.id);
+      // Taken-over railways remember the OSM import they came from: point them at its copy, so the copy does not
+      // see a refreshed import.
+      for (const [from, to] of copies)
+        await sql`UPDATE project.drawing SET doc = replace(doc::text, ${from}, ${to})::jsonb
+          WHERE project_id = ${p.id}::uuid`.execute(tx);
+      extracts = copies.filter((c) => c[2] === "osm").map((c) => [c[0], c[1]]);
       await this.log(actor, id, "project.duplicated", null, { copyId: p.id }, tx);
       await this.log(actor, p.id, "project.created", null, { name: copyName, copiedFrom: id }, tx);
       await grantMadeProject(tx, p.id);
       await grantTokenProject(tx, p.id);
       return p.id;
     });
+    const dirs = geodataDirs(geodataSettings());
+    for (const [from, to] of extracts) {
+      try {
+        await mkdir(dirs.project(newId), { recursive: true });
+        await copyFile(
+          join(dirs.project(id), `area-${from}.osm.pbf`),
+          join(dirs.project(newId), `area-${to}.osm.pbf`),
+        );
+      } catch {
+        // Imports from before extracts were kept, or a data volume that lost the file: the copy reads its features
+        // from the database as the original does.
+      }
+    }
     return this.get(actor, newId);
   }
 
@@ -1277,4 +1304,57 @@ export class ProjectsService {
       tx,
     );
   }
+}
+
+/** Tables holding what an import brought, by import. */
+const IMPORT_TABLES = [
+  "osm_way_road",
+  "osm_way_rail",
+  "osm_building",
+  "osm_landuse",
+  "osm_water",
+  "osm_pt",
+  "osm_poi",
+  "osm_barrier",
+  "osm_place",
+  "osm_structure",
+  "dem_tile",
+] as const;
+
+/**
+ * Purpose: copy a project's finished map data imports, with the rows each brought, to another project.
+ * Output: per import, its id, the copy's id and its kind.
+ */
+async function copyImports(tx: Database, from: string, to: string): Promise<[string, string, string][]> {
+  const { rows: imports } = await sql<{ id: string; kind: string }>`
+    SELECT id::text AS id, kind FROM geo.import WHERE project_id = ${from}::uuid AND status = 'done'
+    ORDER BY created_at`.execute(tx);
+  if (!imports.length) return [];
+  const { rows: cols } = await sql<{ t: string; cols: string[] }>`
+    SELECT table_name::text AS t, array_agg(column_name::text ORDER BY ordinal_position) AS cols
+    FROM information_schema.columns
+    WHERE table_schema = 'geo' AND table_name = ANY(${[...IMPORT_TABLES]}::text[])
+      AND column_name NOT IN ('id', 'project_id', 'import_id')
+    GROUP BY table_name`.execute(tx);
+  const out: [string, string, string][] = [];
+  for (const imp of imports) {
+    const { rows } = await sql<{ id: string }>`
+      INSERT INTO geo.import (project_id, kind, method, status, bbox, buffer_km, options, progress, stats, source,
+        requested_by, created_at, started_at, finished_at)
+      SELECT ${to}::uuid, kind, method, status, bbox, buffer_km, options, progress, stats, source, requested_by,
+        created_at, started_at, finished_at
+      FROM geo.import WHERE id = ${imp.id}::uuid
+      RETURNING id::text AS id`.execute(tx);
+    const copy = rows[0]!.id;
+    for (const c of cols) {
+      const list = sql.raw(c.cols.map((n) => `"${n}"`).join(", "));
+      const table = sql.raw(`geo."${c.t}"`);
+      await sql`INSERT INTO ${table} (project_id, import_id, ${list})
+        SELECT ${to}::uuid, ${copy}::uuid, ${list} FROM ${table} WHERE import_id = ${imp.id}::uuid`.execute(
+        tx,
+      );
+    }
+    out.push([imp.id, copy, imp.kind]);
+  }
+  return out;
 }

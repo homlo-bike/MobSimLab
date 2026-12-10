@@ -409,148 +409,112 @@ pub fn build_with_choice(
     let mut tracks: Vec<TrackGeo> = Vec::new();
     let mut switches: Vec<SwitchGeo> = Vec::new();
     let mut switch_errors: Vec<Issue> = Vec::new();
-    let passes = 2 + net.switches.len().min(8);
-    for pass in 0..passes {
-        let last = pass + 1 == passes;
-        for t in &net.tracks {
-            if tracks.iter().any(|g| g.id == t.id) {
-                continue;
-            }
-            let Some(start) = resolve(&t.start, &stations, &switches) else {
-                continue;
-            };
-            let end = match &t.end {
-                None => None,
-                Some(a) => match resolve(a, &stations, &switches) {
-                    Some(r) => Some(r),
-                    None if !last
-                        && !refers_to_missing(a, net)
-                        && matches!(a, Anchor::Switch { .. }) =>
-                    {
-                        continue
-                    }
-                    None => None,
-                },
-            };
-            let tm = track_modes[&t.id];
-            let tp = mode_params(tm);
-            let embedded = match t.bed {
-                Bed::Embedded => true,
-                Bed::Ballast => false,
-                Bed::Auto => tm.street_running(),
-            };
-            tracks.push(fit(&FitInput {
-                track: t,
-                start,
-                end,
-                params: tp,
-                storage_radius: storage_radius(tp),
-                embedded,
-                keep_clear: &[],
-            }));
-        }
-        let narrowing = narrowings(net, &tracks, |id| {
-            let p = mode_params(track_modes[&id]);
-            d.switch(&p.default_turnout)
-                .and_then(|x| x.turnout_geometry())
-                .map(|g| (p.default_turnout.clone(), g))
-        });
-        for sw in net.switches.iter().chain(&narrowing) {
-            if switches.iter().any(|g| g.id == sw.id)
-                || switch_errors.iter().any(|i| i.ref_id == Some(sw.id))
-            {
-                continue;
-            }
-            let Some(parent) = tracks.iter().find(|g| g.id == sw.track) else {
-                continue;
-            };
-            let Some(spec) = d.switch(&sw.element) else {
-                switch_errors.push(Issue::error(
-                    msg!("rail.switch.unknown_element", element = sw.element.clone()),
-                    None,
-                    sw.id,
-                ));
-                continue;
-            };
-            let mode = track_modes[&sw.track];
-            match place(sw, parent, spec, mode_params(mode)) {
-                Ok(g)
-                    if !g.fits
-                        && matches!(sw.kind, SwitchKind::Crossover | SwitchKind::Scissors) =>
-                {
-                    // The chosen turnout's legs cannot meet at this track spacing (the tram
-                    // default R 50 m 1:6 in a scissors at 3.00 m): build it from the first
-                    // turnout of the mode that fits, and say so, rather than block publishing.
-                    let other = d
-                        .turnouts_for(mode)
-                        .into_iter()
-                        .filter(|o| o.id != spec.id)
-                        .find_map(|o| {
-                            place(sw, parent, o, mode_params(mode))
-                                .ok()
-                                .filter(|x| x.fits)
-                        });
-                    match other {
-                        Some(x) => {
-                            switch_errors.push(Issue::info(
-                                msg!(
-                                    "rail.switch.built_with_legs",
-                                    switch = x.label.clone(),
-                                    built = d
-                                        .switch(&x.element)
-                                        .map_or(x.element.as_str(), |o| o.label.as_str()),
-                                    chosen = spec.label.clone(),
-                                    spacing = format!("{:.2} m", parent.spacing_at(sw.s))
-                                ),
-                                x.toes.first().copied(),
-                                Some(sw.id),
-                            ));
-                            switches.push(x);
-                        }
-                        None => switches.push(g),
-                    }
+    // Ends at switches that came only after their track was built, from the first round: tracks
+    // that join each other's switches in a ring (taken-over networks, alpha retest 10 Dec) are
+    // built again with these, so no end is lost.
+    let mut late_ends: BTreeMap<u32, ResolvedAnchor> = BTreeMap::new();
+    for round in 0..2 {
+        tracks.clear();
+        switches.clear();
+        switch_errors.clear();
+        // Each pass builds the tracks whose anchors resolve and the switches on built tracks, until a
+        // pass adds nothing; then passes that build the tracks whose end switch has not come, without
+        // their end, go on while they add anything. A taken-over network chains tracks through
+        // switches far deeper than a drawn one.
+        let mut last = false;
+        let mut pass = 0;
+        loop {
+            let before = (tracks.len(), switches.len(), switch_errors.len());
+            for t in &net.tracks {
+                if tracks.iter().any(|g| g.id == t.id) {
+                    continue;
                 }
-                Ok(g)
-                    if sw.kind == SwitchKind::Scissors
-                        && g.diamonds.is_empty()
-                        && !on_straight_parallel_track(parent, g.s0, g.s1) =>
+                let Some(start) = resolve(&t.start, &stations, &switches) else {
+                    continue;
+                };
+                let end = match &t.end {
+                    None => None,
+                    Some(a) => match resolve(a, &stations, &switches) {
+                        Some(r) => Some(r),
+                        None if late_ends.contains_key(&t.id) => late_ends.get(&t.id).copied(),
+                        None if !last
+                            && !refers_to_missing(a, net)
+                            && matches!(a, Anchor::Switch { .. }) =>
+                        {
+                            continue
+                        }
+                        None => None,
+                    },
+                };
+                let tm = track_modes[&t.id];
+                let tp = mode_params(tm);
+                let embedded = match t.bed {
+                    Bed::Embedded => true,
+                    Bed::Ballast => false,
+                    Bed::Auto => tm.street_running(),
+                };
+                tracks.push(fit(&FitInput {
+                    track: t,
+                    start,
+                    end,
+                    params: tp,
+                    storage_radius: storage_radius(tp),
+                    embedded,
+                    keep_clear: &[],
+                }));
+            }
+            let narrowing = narrowings(net, &tracks, |id| {
+                let p = mode_params(track_modes[&id]);
+                d.switch(&p.default_turnout)
+                    .and_then(|x| x.turnout_geometry())
+                    .map(|g| (p.default_turnout.clone(), g))
+            });
+            for sw in net.switches.iter().chain(&narrowing) {
+                if switches.iter().any(|g| g.id == sw.id)
+                    || switch_errors.iter().any(|i| i.ref_id == Some(sw.id))
                 {
-                    // A scissors built as two crossovers in a row is twice as long as one
-                    // crossover and can run onto a curve or into the spread towards the platforms
-                    // where the drawn element fitted: build it towards the other side of its
-                    // position, else with the overlapping diamond of a turnout that has room for
-                    // it, as before (Damascus test).
-                    let back = crate::model::Switch {
-                        direction: -sw.direction,
-                        ..sw.clone()
-                    };
-                    let reversed = place(&back, parent, spec, mode_params(mode))
-                        .ok()
-                        .filter(|x| x.fits && on_straight_parallel_track(parent, x.s0, x.s1));
-                    let overlapping = || {
-                        d.turnouts_for(mode)
+                    continue;
+                }
+                let Some(parent) = tracks.iter().find(|g| g.id == sw.track) else {
+                    continue;
+                };
+                let Some(spec) = d.switch(&sw.element) else {
+                    switch_errors.push(Issue::error(
+                        msg!("rail.switch.unknown_element", element = sw.element.clone()),
+                        None,
+                        sw.id,
+                    ));
+                    continue;
+                };
+                let mode = track_modes[&sw.track];
+                match place(sw, parent, spec, mode_params(mode)) {
+                    Ok(g)
+                        if !g.fits
+                            && matches!(sw.kind, SwitchKind::Crossover | SwitchKind::Scissors) =>
+                    {
+                        // The chosen turnout's legs cannot meet at this track spacing (the tram
+                        // default R 50 m 1:6 in a scissors at 3.00 m): build it from the first
+                        // turnout of the mode that fits, and say so, rather than block publishing.
+                        let other = d
+                            .turnouts_for(mode)
                             .into_iter()
                             .filter(|o| o.id != spec.id)
                             .find_map(|o| {
-                                place(sw, parent, o, mode_params(mode)).ok().filter(|x| {
-                                    x.fits
-                                        && !x.diamonds.is_empty()
-                                        && on_straight_parallel_track(parent, x.s0, x.s1)
-                                })
-                            })
-                    };
-                    match reversed {
-                        Some(x) => switches.push(x),
-                        None => match overlapping() {
+                                place(sw, parent, o, mode_params(mode))
+                                    .ok()
+                                    .filter(|x| x.fits)
+                            });
+                        match other {
                             Some(x) => {
                                 switch_errors.push(Issue::info(
                                     msg!(
-                                        "rail.switch.built_with_scissors",
+                                        "rail.switch.built_with_legs",
                                         switch = x.label.clone(),
                                         built = d
                                             .switch(&x.element)
                                             .map_or(x.element.as_str(), |o| o.label.as_str()),
-                                        chosen = spec.label.clone()
+                                        chosen = spec.label.clone(),
+                                        spacing = format!("{:.2} m", parent.spacing_at(sw.s))
                                     ),
                                     x.toes.first().copied(),
                                     Some(sw.id),
@@ -558,13 +522,87 @@ pub fn build_with_choice(
                                 switches.push(x);
                             }
                             None => switches.push(g),
-                        },
+                        }
+                    }
+                    Ok(g)
+                        if sw.kind == SwitchKind::Scissors
+                            && g.diamonds.is_empty()
+                            && !on_straight_parallel_track(parent, g.s0, g.s1) =>
+                    {
+                        // A scissors built as two crossovers in a row is twice as long as one
+                        // crossover and can run onto a curve or into the spread towards the platforms
+                        // where the drawn element fitted: build it towards the other side of its
+                        // position, else with the overlapping diamond of a turnout that has room for
+                        // it, as before (Damascus test).
+                        let back = crate::model::Switch {
+                            direction: -sw.direction,
+                            ..sw.clone()
+                        };
+                        let reversed = place(&back, parent, spec, mode_params(mode))
+                            .ok()
+                            .filter(|x| x.fits && on_straight_parallel_track(parent, x.s0, x.s1));
+                        let overlapping = || {
+                            d.turnouts_for(mode)
+                                .into_iter()
+                                .filter(|o| o.id != spec.id)
+                                .find_map(|o| {
+                                    place(sw, parent, o, mode_params(mode)).ok().filter(|x| {
+                                        x.fits
+                                            && !x.diamonds.is_empty()
+                                            && on_straight_parallel_track(parent, x.s0, x.s1)
+                                    })
+                                })
+                        };
+                        match reversed {
+                            Some(x) => switches.push(x),
+                            None => match overlapping() {
+                                Some(x) => {
+                                    switch_errors.push(Issue::info(
+                                        msg!(
+                                            "rail.switch.built_with_scissors",
+                                            switch = x.label.clone(),
+                                            built = d
+                                                .switch(&x.element)
+                                                .map_or(x.element.as_str(), |o| o.label.as_str()),
+                                            chosen = spec.label.clone()
+                                        ),
+                                        x.toes.first().copied(),
+                                        Some(sw.id),
+                                    ));
+                                    switches.push(x);
+                                }
+                                None => switches.push(g),
+                            },
+                        }
+                    }
+                    Ok(g) => switches.push(g),
+                    Err(e) => switch_errors.push(Issue::error(
+                        e,
+                        Some(at_s(&parent.centre, sw.s).p),
+                        sw.id,
+                    )),
+                }
+            }
+            pass += 1;
+            let after = (tracks.len(), switches.len(), switch_errors.len());
+            if after == before && last {
+                break;
+            }
+            last = last || after == before || pass > net.tracks.len() + net.switches.len() + 2;
+        }
+        if round == 0 {
+            for t in &net.tracks {
+                let Some(a @ Anchor::Switch { .. }) = &t.end else {
+                    continue;
+                };
+                if tracks.iter().any(|g| g.id == t.id && g.end.is_none()) {
+                    if let Some(r) = resolve(a, &stations, &switches) {
+                        late_ends.insert(t.id, r);
                     }
                 }
-                Ok(g) => switches.push(g),
-                Err(e) => {
-                    switch_errors.push(Issue::error(e, Some(at_s(&parent.centre, sw.s).p), sw.id))
-                }
+            }
+            if late_ends.is_empty() {
+                break;
             }
         }
     }
@@ -2322,6 +2360,49 @@ mod tests {
         assert_eq!(errs.len(), 1, "{errs:?}");
         assert_eq!(errs[0].0, "rail.track.join_height_differs_switch");
         assert!(errs[0].1.contains("3.00 m"), "{errs:?}");
+    }
+
+    #[test]
+    fn tracks_that_end_on_each_others_switches_are_all_built_with_their_ends() {
+        // Track 1 carries the switch that track 3 starts from, and ends itself at a switch on track 3:
+        // each needs the other first (taken-over railways, alpha retest 10 Dec).
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        let mut a = straight(1, (0.0, 0.0), (3600.0, -120.0), None);
+        a.end = Some(Anchor::Switch { switch: 20, leg: 0 });
+        net.tracks.push(a);
+        let turnout = |id: u32, track: u32, s: f64, side: i8, direction: i8| crate::model::Switch {
+            id,
+            kind: SwitchKind::Turnout,
+            track,
+            s,
+            element: "db-ew-500-1-12".into(),
+            side,
+            direction,
+            flip: false,
+        };
+        net.switches.push(turnout(10, 1, 800.0, -1, 1));
+        net.switches.push(turnout(20, 3, 2500.0, 1, -1));
+        let mut b = straight(3, (0.0, 0.0), (4500.0, -300.0), None);
+        b.start = Anchor::Switch { switch: 10, leg: 0 };
+        net.tracks.push(b);
+        // And a chain of branches deeper than the build's old fixed number of passes.
+        for k in 0..12u32 {
+            let (host, sw, id) = (if k == 0 { 3 } else { 100 + k - 1 }, 200 + k, 100 + k);
+            net.switches.push(turnout(sw, host, 300.0, -1, 1));
+            let mut t = straight(id, (0.0, 0.0), (2000.0, -400.0 * (k + 2) as f64), None);
+            t.start = Anchor::Switch { switch: sw, leg: 0 };
+            net.tracks.push(t);
+        }
+        let dz = build(&net, None);
+        let lost: Vec<_> = dz
+            .issues
+            .iter()
+            .filter(|i| i.msg.key.starts_with("rail.track.lost_"))
+            .map(|i| (i.ref_id, i.msg.key.clone()))
+            .collect();
+        assert_eq!(lost, vec![]);
+        assert!(net.tracks.iter().all(|t| dz.track(t.id).is_some()));
+        assert!(dz.track(1).is_some_and(|g| g.end.is_some()));
     }
 
     #[test]
