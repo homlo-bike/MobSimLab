@@ -231,6 +231,10 @@ describe("geodata import", () => {
         properties: expect.objectContaining({ way: 103, kind: "tram", status: "active" }),
       }),
     ]);
+    // Every railway of the import, to take existing railways over as project tracks.
+    const area = await as("alice").get(`/api/street-network/rail-area?project=${project}`);
+    expect(area.status).toBe(200);
+    expect(area.text).toContain('<way id="103"');
     // Nothing of that came from Overpass.
     expect(overpassQueries).toEqual([]);
     // A project the caller cannot read is a 404, and a malformed one a 400.

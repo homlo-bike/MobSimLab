@@ -14642,6 +14642,50 @@
         ]
       }
     },
+    "/api/street-network/rail-area": {
+      "get": {
+        "operationId": "StreetNetwork_railArea",
+        "tags": [
+          "Map data"
+        ],
+        "summary": "OSM XML with every railway of the project's OpenStreetMap import",
+        "description": "Who may call it: Owners, Admins, Users and Viewers.",
+        "x-mobsimlab-action": "instance.read",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OSM XML; 204 when the project has no import.",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/street-network/rail-overview": {
       "get": {
         "operationId": "StreetNetwork_railOverview",

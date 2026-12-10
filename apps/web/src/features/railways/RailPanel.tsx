@@ -168,6 +168,8 @@ export function RailPanel(props: Props) {
         <p className="text-xs text-slate-500">{t("rail.multi.shiftHint")}</p>
       )}
 
+      {tool === "takeover" && !inspecting && props.takeover}
+
       {tool === "station" && !inspecting && (
         <Section title={t("rail.newStation")}>
           <Segmented

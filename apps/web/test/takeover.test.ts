@@ -1,0 +1,141 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import * as wasm from "../src/wasm/rail-design/rail_design_wasm.js";
+import { loadRailEngine } from "../src/features/railways/engine";
+import { powerOf, summary, takeOver, takenWays } from "../src/features/railways/takeover";
+import type { Network, RailEngine } from "../src/features/railways/types";
+
+beforeAll(async () => {
+  const file = resolve(__dirname, "../src/wasm/rail-design/rail_design_wasm_bg.wasm");
+  await wasm.default({ module_or_path: readFileSync(file) });
+});
+
+const ORIGIN: [number, number] = [7, 50.9];
+/** Local metres to degrees near the origin (close enough over a few kilometres). */
+const deg = (x: number, y: number): [number, number] => [
+  ORIGIN[0] + x / (111_320 * Math.cos((ORIGIN[1] * Math.PI) / 180)),
+  ORIGIN[1] + y / 110_574,
+];
+
+/** OSM XML of ways given as [id, first node id, tags, points in local metres]. */
+function osm(ways: [number, number, Record<string, string>, [number, number][]][]): string {
+  const nodes: string[] = [];
+  const ws: string[] = [];
+  for (const [id, first, tags, pts] of ways) {
+    const refs = pts.map((p, i) => {
+      const [lon, lat] = deg(p[0], p[1]);
+      nodes.push(`<node id="${first + i}" lat="${lat}" lon="${lon}"/>`);
+      return `<nd ref="${first + i}"/>`;
+    });
+    const t = Object.entries(tags).map(([k, v]) => `<tag k="${k}" v="${v}"/>`);
+    ws.push(`<way id="${id}">${refs.join("")}${t.join("")}</way>`);
+  }
+  return `<osm version="0.6">${nodes.join("")}${ws.join("")}</osm>`;
+}
+
+/** A straight 1 km, a curve of 800 m radius through 30°, and a straight, offset sideways by `o` m. */
+function bend(o: number): [number, number][] {
+  const pts: [number, number][] = [];
+  for (let x = -1000; x <= 0; x += 50) pts.push([x, -o]);
+  const a = (30 * Math.PI) / 180;
+  const r = 800 + o;
+  for (let k = 1; k <= 20; k++) {
+    const t = (a * k) / 20;
+    pts.push([r * Math.sin(t), 800 - r * Math.cos(t)]);
+  }
+  const [ex, ey] = pts[pts.length - 1]!;
+  for (let d = 50; d <= 1000; d += 50) pts.push([ex + d * Math.cos(a), ey + d * Math.sin(a)]);
+  return pts;
+}
+
+const empty = (): Network => ({
+  origin: ORIGIN,
+  mode: "regional_rail",
+  stations: [],
+  tracks: [],
+  switches: [],
+});
+
+describe("taking existing railways over", () => {
+  let e: RailEngine;
+  beforeAll(async () => {
+    e = await loadRailEngine();
+    const main = { railway: "rail", usage: "main", name: "Rhine Line", electrified: "contact_line" };
+    e.addRailTile(
+      osm([
+        [1, 100, main, bend(0)],
+        [2, 300, main, bend(4.5).reverse()],
+        [
+          3,
+          500,
+          { railway: "tram" },
+          [
+            [0, 3000],
+            [800, 3000],
+          ],
+        ],
+        [
+          4,
+          600,
+          { railway: "disused", "disused:railway": "rail" },
+          [
+            [0, -3000],
+            [900, -3000],
+          ],
+        ],
+      ]),
+    );
+  });
+
+  it("finds the lines, pairs the double track and fits its curve", () => {
+    const lines = e.takeoverLines!(ORIGIN, [], {});
+    expect(lines.map((l) => [l.ways, l.kind, l.status, l.tracks])).toEqual([
+      [[1, 2], "rail", "active", 2],
+      [[3], "tram", "active", 1],
+      [[4], "rail", "disused", 1],
+    ]);
+    const main = lines[0]!;
+    expect(main.mode).toBe("long_distance_rail");
+    expect(main.corners).toHaveLength(1);
+    expect(main.corners[0]!.radius_m).toBeGreaterThan(740);
+    expect(main.corners[0]!.radius_m).toBeLessThan(870);
+    expect(main.max_offset_m).toBeLessThan(3);
+    expect(main.guessed).toEqual(["gauge", "speed"]);
+    expect(lines[1]!.mode).toBe("tram");
+    // The filter and the area choose.
+    expect(e.takeoverLines!(ORIGIN, [], { statuses: ["disused"] }).map((l) => l.ways)).toEqual([[4]]);
+    const box = [deg(-500, 2500), deg(1500, 2500), deg(1500, 3500), deg(-500, 3500)];
+    expect(e.takeoverLines!(ORIGIN, [box], {}).map((l) => l.ways)).toEqual([[3]]);
+    expect(summary(lines)).toMatchObject({ lines: 3, double: 1 });
+  });
+
+  it("makes them tracks that replace the OSM background under them", () => {
+    const lines = e.takeoverLines!(ORIGIN, [], { statuses: ["active"] });
+    const before = e.build(empty(), null)!;
+    expect(before.existing_count).toBe(4);
+    const r = takeOver(empty(), lines, null, "2026-12-09");
+    expect(r.ids).toEqual([1, 2]);
+    const [main, tram] = r.doc.tracks;
+    expect(main).toMatchObject({
+      tracks: 2,
+      power: "overhead",
+      mode: "long_distance_rail",
+      name: "Rhine Line",
+      osm_ways: [1, 2],
+      osm_source: { taken: "2026-12-09", status: "active", guessed: ["gauge", "speed"] },
+    });
+    expect(tram).toMatchObject({ mode: "tram", osm_ways: [3], power: "auto" });
+    expect([...takenWays(r.doc)].sort()).toEqual([1, 2, 3]);
+    const after = e.build(r.doc, null)!;
+    // Only the disused line is still drawn as existing railway; nothing lies on top of anything.
+    expect(after.existing_count).toBe(1);
+    expect(after.issues.some((i) => i.msg?.key.startsWith("rail.existing.on_top"))).toBe(false);
+    expect(after.tracks.map((t) => t.tracks)).toEqual([2, 1]);
+    // One mode for all.
+    expect(
+      takeOver(empty(), lines, "tram", "2026-12-09").doc.tracks.every((t) => t.mode === "tram" || !t.mode),
+    ).toBe(true);
+    expect(powerOf("rail")).toBe("third_rail");
+  });
+});

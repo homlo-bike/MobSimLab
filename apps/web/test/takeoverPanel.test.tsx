@@ -1,0 +1,125 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import type { Map as MapLibreMap } from "maplibre-gl";
+import { describe, expect, it, vi } from "vitest";
+import type { RailEditorEngine } from "../src/features/railways/editorEngine";
+import { TakeoverPanel } from "../src/features/railways/TakeoverPanel";
+import type { Network, TakeoverFilter, TakeoverLine } from "../src/features/railways/types";
+
+function line(way: number, over: Partial<TakeoverLine> = {}): TakeoverLine {
+  return {
+    ways: [way],
+    nodes: [],
+    kind: "rail",
+    status: "active",
+    service: "",
+    usage: "",
+    name: `Line ${way}`,
+    mode: "regional_rail",
+    tracks: 1,
+    level: "street",
+    start: [0, 0],
+    end: [1000, 0],
+    corners: [],
+    length_m: 1000,
+    max_offset_m: 1.5,
+    gauge_mm: null,
+    electrified: "",
+    maxspeed_kmh: null,
+    guessed: ["gauge", "power", "speed"],
+    osm: [],
+    osm_lonlat: [
+      [7, 50.9],
+      [7.01, 50.9],
+    ],
+    ...over,
+  };
+}
+
+function fakeMap() {
+  const sources = new Map<string, { setData: (d: unknown) => void; data?: unknown }>();
+  const layers = new Set<string>();
+  const handlers: ((e: unknown) => void)[] = [];
+  const map = {
+    getSource: (id: string) => sources.get(id),
+    addSource: (id: string, s: { data: unknown }) => {
+      const src = { data: s.data, setData: (d: unknown) => (src.data = d) };
+      sources.set(id, src);
+    },
+    removeSource: (id: string) => sources.delete(id),
+    getLayer: (id: string) => (layers.has(id) ? { id } : undefined),
+    addLayer: (l: { id: string }) => layers.add(l.id),
+    removeLayer: (id: string) => layers.delete(id),
+    on: (_: string, __: string, f: (e: unknown) => void) => handlers.push(f),
+    off: () => {},
+  };
+  return { map: map as unknown as MapLibreMap, sources, layers, handlers };
+}
+
+const doc: Network = { origin: [7, 50.9], mode: "regional_rail", stations: [], tracks: [], switches: [] };
+
+describe("Take over existing railway panel", () => {
+  it("reads the area's railways once, filters, draws, leaves out a clicked line and takes the rest over", async () => {
+    const asked: TakeoverFilter[] = [];
+    const engine = {
+      addRailTile: vi.fn(async () => {}),
+      takeoverLines: vi.fn(async (_o: unknown, _a: unknown, f: TakeoverFilter) => {
+        asked.push(f);
+        const all = [
+          line(1, { tracks: 2, electrified: "contact_line", guessed: ["gauge"] }),
+          line(2),
+          line(3),
+        ];
+        return all.filter((l) => f.statuses?.includes(l.status) ?? true);
+      }),
+    } as unknown as RailEditorEngine;
+    const fetchArea = vi.fn(async () => "<osm/>");
+    const onTakeOver = vi.fn();
+    const { map, sources, handlers } = fakeMap();
+    const taken: Network = {
+      ...doc,
+      tracks: [{ ...({} as Network["tracks"][number]), id: 9, osm_ways: [3] } as Network["tracks"][number]],
+    };
+    render(
+      <TakeoverPanel
+        map={map}
+        engine={engine}
+        doc={taken}
+        area={[]}
+        areaKey="p1"
+        fetchArea={fetchArea}
+        onTakeOver={onTakeOver}
+      />,
+    );
+    // Line 3 is taken over already: two lines on offer, 2 km, one double track.
+    await screen.findByText("Lines: 2 · 2.0 km · double track: 1");
+    expect(fetchArea).toHaveBeenCalledTimes(1);
+    expect(engine.addRailTile).toHaveBeenCalledWith("<osm/>");
+    expect(screen.getByText(/speed on 50%, gauge on 0% and power on 50% of the length/)).toBeTruthy();
+    const drawn = sources.get("rail-takeover")!.data as { features: unknown[] };
+    expect(drawn.features).toHaveLength(2);
+    // A click on line 2 on the map leaves it out.
+    handlers[0]!({ features: [{ properties: { key: 2 } }] });
+    await screen.findByText("Lines: 1 · 1.0 km · double track: 1");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
+    fireEvent.click(screen.getByRole("button", { name: "Take over (1)" }));
+    expect(onTakeOver).toHaveBeenCalledWith([expect.objectContaining({ ways: [1] })], "tram");
+    // Unticking a status asks the engine again without it.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Disused" }));
+    await waitFor(() => expect(asked.at(-1)?.statuses).not.toContain("disused"));
+  });
+
+  it("says when the project has no import", async () => {
+    render(
+      <TakeoverPanel
+        map={null}
+        engine={{ addRailTile: vi.fn() } as unknown as RailEditorEngine}
+        doc={doc}
+        area={[]}
+        areaKey="p2"
+        fetchArea={async () => null}
+        onTakeOver={() => {}}
+      />,
+    );
+    await screen.findByText(/no OpenStreetMap import yet/);
+  });
+});

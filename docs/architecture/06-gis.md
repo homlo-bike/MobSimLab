@@ -262,6 +262,18 @@ Station-first workflow for tram, light rail, metro, regional, intercity and high
 
 Implementation: `crates/rail-design` (document model, alignment fitting, stations, switches, crossings, checks and map view), run in the editor as WebAssembly (ADR-0033). Stations and tracks each have a mode, so several railway systems share one drawing; where they cross on one level they share a diamond that is a single conflict for operations. Operations reads the design as a track topology (`contracts/rail-topology.schema.json`). Street-level track crossing an OSM street (the street line tool's tiles) becomes a level crossing with checks: warnings that name the special safety measures needed for a level crossing on a metro or high-speed line, above 160 km/h line speed, with a third rail or with a motorway; a warning for skewed crossings and for trolleybus wires crossing the railway's overhead line. Level crossings are part of the topology. Signals, train detection, tram street running, existing OSM corridors and terrain checks are still to come. How to use it: [railway tool](../user/railway-tool.md).
 
+#### Taking existing railways over
+
+The Take over existing railway tool (key E) turns the railways of the project's OpenStreetMap import into project tracks. The API serves every railway of the import as OSM XML (`GET /api/street-network/rail-area`, read from the extract, never live), and the editor's engine works it out in `crates/rail-design/src/takeover.rs`:
+
+- **Lines.** Ways are cut where they meet other ways and chained end to end where exactly two of the same kind, status and service meet, so a line runs from junction to junction. A line with any point inside the project area is kept whole.
+- **Double track.** Two lines whose centres are 2.5 to 6.5 m apart, side by side along at least 80 % of both, become one double track on the line between them.
+- **Curves.** Each stretch that turns becomes one corner where the straights either side meet. Its radius gives the arc the same distance from the corner as the OSM line (external distance), so it does not depend on how far apart the OSM nodes are. A curve through more than a right angle, or one more than 3 m from the OSM line, is split in two. The largest distance from OSM is reported.
+- **Levels.** `existing::level_stretches` turns the bridge, tunnel, `layer` and cutting tags of the line's pieces into level stretches and ramps, after structures under 50 m are set to street level. Each ramp end becomes a point on the straight (radius 0) carrying its level, so the alignment puts the ramp against the deeper point, where the structure begins; an end within 5 m of a curve's tangent point moves onto that corner, the deeper level winning. Every point carries its level once the line changes level.
+- **Mode.** Tram, light rail and subway by kind; rail is high-speed at 250 km/h or more, long-distance with `usage=main`, else regional. The planner can pick one mode for all.
+
+Each track keeps its OSM ways (`osm_ways`), so the engine no longer draws or joins those ways as existing railways, and `osm_source` keeps the OSM nodes, the day, the status, what OSM did not say and the mode filled in (`guessed`), and the fit. Taken-over tracks are `existing_track: keep` (no construction cost). Stations and switches from OSM are added by a later step.
+
 ## 10. Schematic diagrams (ADR-0025)
 
 - **Generation:** the network's lines per mode layer (Bus, BRT, Tram, Metro, Regional Rail, Long Distance) are exported as a line graph (GeoJSON) to LOOM (`topo` → `loom` line ordering → `octi` octilinear layout), run by the tool-runner. Water bodies from OSM are simplified (Douglas–Peucker + area threshold) and transformed with the same displacement field to keep rivers recognisable.
