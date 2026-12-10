@@ -576,7 +576,7 @@ describe.skipIf(!projectRunsBuilt())("the Schematic tab's maps drawn on the serv
     expect(r!.png!.scale).toBe(2);
     expect(calls).toContain("heights");
     expect(calls).not.toContain("water");
-    const png = svgToPng(r!.data as string, r!.png!.scale);
+    const png = await svgToPng(r!.data as string, r!.png!.scale);
     expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
     expect(Buffer.from(png).readUInt32BE(16)).toBe(Math.round(r!.png!.width * 2));
   }, 240_000);
@@ -1337,7 +1337,7 @@ describe.skipIf(!projectRunsBuilt())("the map an agent looks at", () => {
     expect(v.svg).toContain("Candidate A");
     expect(v.svg).toContain("OpenStreetMap");
     expect(v.svg).toMatch(/>50\.00\d</);
-    const png = svgToPng(v.svg, 1);
+    const png = await svgToPng(v.svg, 1);
     expect(Buffer.from(png.subarray(1, 4)).toString()).toBe("PNG");
   });
 
