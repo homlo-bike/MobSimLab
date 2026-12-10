@@ -30,6 +30,30 @@ export interface AgentCall {
   session?: readonly string[] | null;
   /** Aborted when the agent's request ends (it hung up), so a tool that waits can stop waiting. */
   signal?: AbortSignal;
+  /** The parts this request put into the agent's proposals instead of saving them, in order. */
+  proposed?: ProposedPart[];
+}
+
+/** A part an agent changed in its open proposal instead of the project (Propose changes). */
+export interface ProposedPart {
+  projectId: string;
+  kind: string;
+  proposalId: string;
+  /** The proposal's version of the part, which the agent passes as base_version next. */
+  version: number;
+  /** The part's version in the project itself, unchanged by the proposal; null when never saved. */
+  liveVersion: number | null;
+}
+
+/** Purpose: note that the current agent request proposed a part instead of saving it. Nothing without an agent. */
+export function noteProposed(p: ProposedPart): void {
+  const c = store.getStore();
+  if (c) (c.proposed ??= []).push(p);
+}
+
+/** Purpose: the parts the current agent request has proposed so far (none without an agent). */
+export function proposedParts(): readonly ProposedPart[] {
+  return store.getStore()?.proposed ?? [];
 }
 
 const store = new AsyncLocalStorage<AgentCall>();

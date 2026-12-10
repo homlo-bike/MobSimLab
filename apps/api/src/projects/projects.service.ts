@@ -17,6 +17,7 @@ import {
   agentCall,
   grantMadeProject,
   NO_ACCESS,
+  noteProposed,
   NOT_PROPOSABLE,
   READ_ONLY,
   refuseWhenProposing,
@@ -107,6 +108,11 @@ export interface ProjectDrawing {
   version: number;
   updatedAt: string;
   updatedBy: { id: string; displayName: string | null } | null;
+  /**
+   * Set when this is the calling agent's open proposal's version of the part (Propose changes), not the project's:
+   * the proposal, and the part's version in the project, which the proposal leaves alone (null: never saved).
+   */
+  proposal?: { id: string; liveVersion: number | null };
 }
 
 /** One entry of a project value's change history, newest first. */
@@ -719,6 +725,10 @@ export class ProjectsService {
           version: d.version,
           updatedAt: d.updatedAt.toISOString(),
           updatedBy: { id: actor.userId, displayName: null },
+          proposal: {
+            id: d.proposalId,
+            liveVersion: rows.find((r) => r.kind === d.kind)?.version ?? null,
+          },
         };
     return out;
   }
@@ -748,6 +758,7 @@ export class ProjectsService {
       .orderBy("d.kind")
       .execute();
     const drafts = new Map((await this.drafts(id)).map((d) => [d.kind, d]));
+    const live = new Map(rows.map((r) => [r.kind, r.version]));
     for (const d of drafts.values())
       if (!rows.some((r) => r.kind === d.kind))
         rows.push({
@@ -769,6 +780,9 @@ export class ProjectsService {
         updatedAt: r.updated_at.toISOString(),
         updatedBy: r.updated_by ? { id: r.updated_by, displayName: r.updated_by_name } : null,
         bytes: Number(r.bytes),
+        ...(drafts.has(r.kind)
+          ? { proposal: { id: drafts.get(r.kind)!.proposalId, liveVersion: live.get(r.kind) ?? null } }
+          : {}),
       }));
   }
 
@@ -939,15 +953,23 @@ export class ProjectsService {
         { kind, proposal: r.proposalId, version: r.version, bytes: Buffer.byteLength(json), agent },
         tx,
       );
-      return r.version;
+      return { ...r, liveVersion: cur?.version ?? null };
+    });
+    noteProposed({
+      projectId: id,
+      kind,
+      proposalId: version.proposalId,
+      version: version.version,
+      liveVersion: version.liveVersion,
     });
     return {
       kind,
       schemaVersion: DRAWING_KINDS[kind].schemaVersion,
       doc,
-      version,
+      version: version.version,
       updatedAt: new Date().toISOString(),
       updatedBy: { id: actor.userId, displayName: null },
+      proposal: { id: version.proposalId, liveVersion: version.liveVersion },
     };
   }
 
