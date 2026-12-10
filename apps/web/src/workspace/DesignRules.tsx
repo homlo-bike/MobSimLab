@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useState } from "react";
+import { type InputHTMLAttributes, type ReactNode, useId, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import { RAIL_MODES } from "../features/railways/modes";
 import { MODES as STREET_MODES } from "../features/street-lines/modes";
@@ -418,6 +418,32 @@ const SEVERITY_LABEL: Record<CustomRule["severity"], MessageKey> = {
  * Purpose: the design rules the project makes itself: for each, a name, what it measures, the mode, a minimum or
  * maximum and how Checks shows a break of it; with a button to add one and one to delete each.
  */
+/**
+ * Purpose: a text or number field that saves as the planner types, so nothing typed is lost when they move on before
+ * leaving the field; what they typed shows until they leave it, then the saved value.
+ */
+function TypedInput({
+  value,
+  commit,
+  ...rest
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "onBlur"> & {
+  value: string;
+  commit: (raw: string) => void;
+}) {
+  const [text, setText] = useState<string | null>(null);
+  return (
+    <input
+      {...rest}
+      value={text ?? value}
+      onChange={(e) => {
+        setText(e.target.value);
+        commit(e.target.value);
+      }}
+      onBlur={() => setText(null)}
+    />
+  );
+}
+
 function CustomRulesEditor({
   modes,
   preferences,
@@ -434,9 +460,21 @@ function CustomRulesEditor({
   const own = [...new Set(modes)].filter((m) => MODE_LABEL[m]);
   const isRail = (m: string) => RAIL_MODES.some((r) => r.id === m);
   const measures = CUSTOM_MEASURES.filter((m) => own.some((x) => (isRail(x) ? m.rail : m.street)));
-  const save = (next: CustomRule[]) => onPreferences(withCustomRules(preferences, next));
+  // The rules and document as last saved from here: a change made before the page shows the one before it builds on it.
+  // A page drawn from the document before that change does not undo it.
+  const latest = useRef({ rules, preferences });
+  const shown = useRef(preferences);
+  if (shown.current !== preferences) {
+    shown.current = preferences;
+    latest.current = { rules, preferences };
+  }
+  const save = (next: CustomRule[]) => {
+    const doc = withCustomRules(latest.current.preferences, next);
+    latest.current = { rules: next, preferences: doc };
+    onPreferences(doc);
+  };
   const change = (id: string, patch: Partial<CustomRule>) =>
-    save(rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+    save(latest.current.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   const add = () => {
     const m = measures[0];
     if (!m) return;
@@ -460,12 +498,11 @@ function CustomRulesEditor({
             disabled={!editable}
             className="flex flex-wrap items-center gap-2 rounded border border-slate-200 p-2 text-sm"
           >
-            <input
+            <TypedInput
               aria-label={t("prefs.customName")}
               placeholder={t("prefs.customName")}
-              defaultValue={r.name}
-              key={`${r.id}:${r.name}`}
-              onBlur={(e) => e.target.value !== r.name && change(r.id, { name: e.target.value })}
+              value={r.name}
+              commit={(v) => v !== r.name && change(r.id, { name: v })}
               className="min-w-40 flex-1 rounded border border-slate-300 px-2 py-1"
             />
             <select
@@ -503,17 +540,16 @@ function CustomRulesEditor({
               <option value="max">{t("prefs.customAtMost")}</option>
             </select>
             <label className="flex items-center gap-1">
-              <input
+              <TypedInput
                 type="number"
+                inputMode="decimal"
                 aria-label={t("prefs.customLimit")}
-                defaultValue={r.limit}
-                key={`${r.id}:${r.limit}`}
+                value={String(r.limit)}
                 min={0}
                 step="any"
-                onBlur={(e) => {
-                  const v = Number(e.target.value);
-                  if (e.target.value !== "" && Number.isFinite(v) && v !== r.limit)
-                    change(r.id, { limit: v });
+                commit={(raw) => {
+                  const v = Number(raw.replace(",", "."));
+                  if (raw.trim() !== "" && Number.isFinite(v) && v !== r.limit) change(r.id, { limit: v });
                 }}
                 className="w-24 rounded border border-slate-300 px-1 py-1"
               />

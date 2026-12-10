@@ -26,6 +26,8 @@ export interface CheckItem {
    * and the list names the guideline. Absent: not a design rule (the drawing cannot be built or run like this).
    */
   rule?: string;
+  /** The planner accepted the finding with a reason: it stays information whatever the rule's setting. */
+  accepted?: boolean;
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -117,7 +119,7 @@ export function ChecksProvider({
 
 /**
  * Purpose: the tools' checks as the project wants them shown: the findings of a rule turned off are left out, and the
- * errors and warnings of a rule with its own severity show with it. Groups and items without a setting are unchanged.
+ * findings of a rule with its own severity show with it. Groups and items without a setting are unchanged.
  */
 export function applyCheckSettings(
   groups: CheckGroup[],
@@ -128,7 +130,7 @@ export function applyCheckSettings(
     if (!g.items.some((i) => i.rule && settings[i.rule])) return g;
     const items: CheckItem[] = [];
     for (const i of g.items) {
-      const severity = ruledSeverity(i.rule, i.severity, settings);
+      const severity = ruledSeverity(i.rule, i.severity, settings, i.accepted);
       if (severity === null) continue;
       items.push(severity === i.severity ? i : { ...i, severity: severity as CheckSeverity });
     }
