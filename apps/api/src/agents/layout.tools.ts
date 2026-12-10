@@ -35,6 +35,50 @@ const section = z.strictObject({
     ),
 });
 
+/** Most streets and junctions one piece of a street read gives. */
+export const MAX_LAYOUT_PIECE = 500;
+/** A street read longer than this, in characters of JSON, says how to read it in pieces. */
+export const LAYOUT_PIECE_HINT_CHARS = 60_000;
+
+/** A street read as the bundle gives it (apps/web/src/server/streetLayout.ts `StreetLayoutRead`). */
+interface LayoutRead {
+  streets: unknown[];
+  junctions: unknown[];
+  [k: string]: unknown;
+}
+
+/**
+ * Purpose: a piece of a street read: the streets and the junctions from position `from` on, `count` of each, with
+ * how many there are and where the next piece starts; without from and count the whole read, with a note on how to
+ * read it in pieces when it is long. Inputs: the read and the piece asked for.
+ */
+export function layoutPiece(
+  read: LayoutRead,
+  at: { from?: number; count?: number },
+): Record<string, unknown> {
+  if (at.from === undefined && at.count === undefined) {
+    const chars = JSON.stringify(read).length;
+    return chars > LAYOUT_PIECE_HINT_CHARS
+      ? {
+          ...read,
+          note: `This read is ${chars} characters of JSON (${read.streets.length} streets, ${read.junctions.length} junctions); read it in pieces with from and count (for example count 50) to keep each answer small.`,
+        }
+      : read;
+  }
+  const start = at.from ?? 0;
+  const end = start + (at.count ?? MAX_LAYOUT_PIECE);
+  const longest = Math.max(read.streets.length, read.junctions.length);
+  return {
+    ...read,
+    streets: read.streets.slice(start, end),
+    junctions: read.junctions.slice(start, end),
+    streets_total: read.streets.length,
+    junctions_total: read.junctions.length,
+    from: start,
+    next_from: end < longest ? end : null,
+  };
+}
+
 /** What the street layout tools need. */
 export interface LayoutToolDeps {
   projectRuns: ProjectRunsService;
@@ -74,7 +118,8 @@ export function registerLayoutTools(h: RunToolHost, d: LayoutToolDeps): void {
         "bridge, tunnel, layer and roundabout, with the project's setup and the values the engines use (and the " +
         "lanes left to right with include_lanes); each junction's OSM nodes and ways, streets, structure, " +
         "roundabout, the control OSM maps (lights, stops) and the control in force. The box may cover at most 16 " +
-        "street tiles (about 4 × 4 km).",
+        "street tiles (about 4 × 4 km). A large box is long: read it in pieces with from and count, which give " +
+        "that many streets and that many junctions from position from on, with the totals and next_from.",
       inputSchema: {
         project_id: projectId,
         bbox: z
@@ -86,17 +131,41 @@ export function registerLayoutTools(h: RunToolHost, d: LayoutToolDeps): void {
           ])
           .describe("[west, south, east, north]"),
         include_lanes: z.boolean().optional().describe("give each street's lanes left to right"),
+        from: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe("the position of the first street and junction to give (default 0)"),
+        count: z
+          .number()
+          .int()
+          .min(1)
+          .max(MAX_LAYOUT_PIECE)
+          .optional()
+          .describe(
+            `how many streets and how many junctions to give from from (at most ${MAX_LAYOUT_PIECE})`,
+          ),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     run(
       "project:read",
-      (a: { project_id: string; bbox: [number, number, number, number]; include_lanes?: boolean }) =>
-        d.projectRuns.streetLayoutRead(actor, a.project_id, {
-          action: "read",
-          bbox: a.bbox,
-          ...(a.include_lanes ? { include_lanes: true } : {}),
-        }),
+      async (a: {
+        project_id: string;
+        bbox: [number, number, number, number];
+        include_lanes?: boolean;
+        from?: number;
+        count?: number;
+      }) =>
+        layoutPiece(
+          (await d.projectRuns.streetLayoutRead(actor, a.project_id, {
+            action: "read",
+            bbox: a.bbox,
+            ...(a.include_lanes ? { include_lanes: true } : {}),
+          })) as LayoutRead,
+          a,
+        ),
     ),
   );
 

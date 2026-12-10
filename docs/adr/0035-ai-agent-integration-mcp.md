@@ -294,6 +294,8 @@ Tool set 0.53.0 adds the railway tool's take-over of existing railways (product 
 
 Tool set 0.54.0 lets `read_project_data` read a long list in pieces (product owner, 2026-12-10, after agents could not read the 2.4 MB street lines of the Damascus example): `from` and `count` (at most 1,000 items) give a piece of the list at `path`, with the list's length and `next_from`. Without them the tool answers as before.
 
+Tool set 0.55.0 pages the other long reads the same way (product owner, 2026-12-10): `read_street_layout` takes `from` and `count` (at most 500 streets and 500 junctions a piece, with `streets_total`, `junctions_total` and `next_from`), and `read_chat_messages` takes `count` and `before_id` (with `more_after` and `older_before_id`). Without them both answer as before, with a note on reading in pieces when the answer is long.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):
