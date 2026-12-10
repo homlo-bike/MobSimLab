@@ -4,6 +4,8 @@ import { ForbiddenException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { ACCOUNT_TOOLS, buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
+import Transport from "winston-transport";
+import { type AppLogger, createLogger, LOG_LINE, type LogLine } from "../src/logging/logger";
 
 // Tool answers are JSON; the tests read into them freely.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,7 +35,12 @@ const summary = (over: Record<string, unknown> = {}) => ({
 
 async function connect(
   scopes: AgentPrincipal["scopes"],
-  over: { listing?: boolean; role?: AgentPrincipal["role"]; sessionProjects?: string[] | null } = {},
+  over: {
+    listing?: boolean;
+    role?: AgentPrincipal["role"];
+    sessionProjects?: string[] | null;
+    logger?: AppLogger;
+  } = {},
 ) {
   const principal: AgentPrincipal = {
     userId: "u1",
@@ -89,6 +96,7 @@ async function connect(
     manage: { projects, area, comments, mslab },
     instanceName: "Test",
     listing: over.listing ?? false,
+    ...(over.logger ? { logger: over.logger } : {}),
   } as unknown as ToolDeps;
   const server = buildMcpServer(principal, deps);
   const [a, b] = InMemoryTransport.createLinkedPair();
@@ -140,5 +148,41 @@ describe("agent sessions in chosen projects", () => {
   it("leaves a server built without a session kind alone (tests and the web app's own use)", async () => {
     const s = await connect(["project:write"], { listing: true });
     expect((await s.client.listTools()).tools.map((t) => t.name)).toContain("create_project");
+  });
+});
+
+describe("tool call log lines", () => {
+  class Memory extends Transport {
+    readonly lines: LogLine[] = [];
+    override log(info: Record<symbol, unknown>, next: () => void): void {
+      this.lines.push(info[LOG_LINE] as LogLine);
+      next();
+    }
+  }
+
+  it("logs a refused call with the tool and project, and keeps the listing and session limits", async () => {
+    const memory = new Memory();
+    const logger = createLogger({ level: "info", console: false });
+    logger.add(memory);
+    const s = await connect(["project:read"], { listing: true, sessionProjects: [PROJECT], logger });
+    const names = (await s.client.listTools()).tools.map((t) => t.name);
+    // The read scope still leaves out the tools that change things.
+    expect(names).toContain("list_comments");
+    expect(names).not.toContain("change_project");
+    expect((await s.call("list_comments", { project_id: PROJECT })).isError).toBe(false);
+    expect((await s.call("list_comments", { project_id: OTHER })).isError).toBe(true);
+    expect(memory.lines).toEqual([]);
+    // A call (no listing) of a tool the connection lacks the scope for answers with an error, which is logged.
+    const c = await connect(["project:read"], { sessionProjects: [PROJECT], logger });
+    const refused = await c.call("change_project", { project_id: PROJECT, name: "New" });
+    expect(refused.isError).toBe(true);
+    expect(memory.lines).toHaveLength(1);
+    expect(memory.lines[0]).toMatchObject({
+      level: "WARN",
+      module: "mcp",
+      projectId: PROJECT,
+      context: { tool: "change_project", connectionId: "c1", client: "Claude" },
+    });
+    expect(memory.lines[0]!.message).toMatch(/lacks the project:write permission/);
   });
 });
