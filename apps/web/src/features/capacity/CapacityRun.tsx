@@ -55,6 +55,7 @@ import { engineErrorText, type EngineMsg, type EngineNote, useEngineText } from 
 import { FindingsList } from "../advice/Findings";
 import { capacityFindings } from "./advice";
 import { crowdLinks, drawCrowding, linkPaths, removeCrowding, stopPlaces } from "./crowdMap";
+import { railLinkLines, trackLayerLines } from "../journey-planner/rides";
 import { loadRailEngine } from "../railways/engine";
 import type { LonLat } from "../street-lines/types";
 import { topologyLocator } from "./place";
@@ -804,7 +805,7 @@ export function CapacityRun({
       .then((e) => {
         try {
           const view = e.build(JSON.parse(railKey) as Network, null);
-          if (live) setTracks(view.tracks.map((t) => t.centre).filter((c) => c.length >= 2));
+          if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
         } finally {
           e.dispose();
         }
