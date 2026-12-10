@@ -553,6 +553,14 @@ export class StreetNetworkService {
     );
   }
 
+  /**
+   * Purpose: OSM XML of every railway in the project's import, to take existing railways over; null without an
+   * import (the live OpenStreetMap service is not asked: only the project area is taken over).
+   */
+  railArea(projectId: string): Promise<string | null> {
+    return this.imported ? this.imported.railAreaXml(projectId) : Promise.resolve(null);
+  }
+
   /** Purpose: OSM XML for the walkable ways of tile x/y at TILE_ZOOM. Side effects: may call Overpass. */
   walkTile(x: number, y: number, projectId?: string, source?: (s: DataSource) => void): Promise<string> {
     return this.cached(

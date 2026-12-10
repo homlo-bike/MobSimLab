@@ -46,7 +46,7 @@ import {
   type Branch,
   branching,
 } from "./editorState";
-import { fetchRailOverview, fetchRailTile } from "./engine";
+import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
 import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
@@ -97,6 +97,8 @@ import type {
   Track,
 } from "./types";
 import { doubleToSingles, editViewOf, remapSlips, type TrackEditResult } from "./trackEdit";
+import { takeOver } from "./takeover";
+import { TakeoverPanel } from "./TakeoverPanel";
 import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
@@ -124,6 +126,7 @@ const HINTS: Record<RailTool, MessageKey> = {
   crossover: "rail.hint.crossover",
   signal: "rail.hint.signal",
   split: "rail.hint.split",
+  takeover: "rail.hint.takeover",
   changeover: "rail.hint.changeover",
   pan: "rail.hint.pan",
   line: "rail.hint.line",
@@ -172,6 +175,8 @@ interface Props {
   onTopologyChange?: (topology: unknown) => void;
   /** Railway tile loader (OSM XML) for existing railways; tests inject a fake. */
   fetchRails?: TileFetcher;
+  /** Every railway of the project's OSM import (OSM XML, null without one), to take over; tests inject a fake. */
+  fetchArea?: () => Promise<string | null>;
   /** The overview of existing railways in a box, drawn while zoomed out past the railway tiles. */
   fetchOverview?: (b: [number, number, number, number]) => Promise<FeatureCollection>;
   /** Ground heights at points (m, null without data) for the tracks' vertical profiles; tests inject a fake. */
@@ -289,6 +294,7 @@ export function RailwayEditor({
   fetchTile = fetchStreetTile,
   onTopologyChange,
   fetchRails = fetchRailTile,
+  fetchArea = fetchRailArea,
   fetchOverview = fetchRailOverview,
   fetchHeights = fetchTerrainHeights,
   existingRailways = false,
@@ -523,6 +529,7 @@ export function RailwayEditor({
     () => !!doc && !!area?.length && outsideDrawings({ railway: doc }, area).length > 0,
     [doc, area],
   );
+  const areaRings = useMemo(() => (area ?? []).map((a) => a.ring), [area]);
   const docRef = useRef(doc);
   docRef.current = doc;
   const local = useCallback((ll: LonLat): [number, number] => {
@@ -1408,6 +1415,26 @@ export function RailwayEditor({
 
   const sidePanel = doc && view && (
     <RailPanel
+      takeover={
+        tool === "takeover" && (
+          <TakeoverPanel
+            map={map}
+            engine={ready ? engine.current : null}
+            doc={doc}
+            area={areaRings}
+            areaKey={optsKey ?? "railway"}
+            fetchArea={fetchArea}
+            onTakeOver={(lines, mode) => {
+              const r = takeOver(doc, lines, mode, new Date().toISOString().slice(0, 10));
+              setDoc(r.doc);
+              setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
+              setTool("select");
+              const km = lines.reduce((s, l) => s + l.length_m, 0) / 1000;
+              setNote(t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) }), "tool");
+            }}
+          />
+        )
+      }
       doc={doc}
       view={view}
       tool={tool}

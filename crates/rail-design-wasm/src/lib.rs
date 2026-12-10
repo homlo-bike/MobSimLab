@@ -267,6 +267,42 @@ impl RailDesigner {
         Ok(self.rails.len() as u32)
     }
 
+    /// Purpose: the existing railways held to take over as project tracks (see
+    /// `rail_design::takeover`). Inputs: the drawing's origin, the project area as JSON
+    /// `[[[lon, lat], …], …]` (polygons; `[]` for everything held) and a JSON filter
+    /// `{statuses, kinds, ways}`. Output: JSON array of lines in the drawing's local metres, each
+    /// with `osm_lonlat`, its OSM line in degrees for the map.
+    pub fn takeover_lines(
+        &self,
+        origin_lon: f64,
+        origin_lat: f64,
+        area: &str,
+        filter: &str,
+    ) -> Result<String, JsValue> {
+        let tm = LocalTm::new(origin_lon, origin_lat);
+        let polys: Vec<Vec<[f64; 2]>> = serde_json::from_str(area).map_err(js)?;
+        let area: Vec<Vec<rail_design::geom::P2>> = polys
+            .iter()
+            .map(|p| p.iter().map(|c| tm.to_xy(c[0], c[1])).collect())
+            .collect();
+        let f: rail_design::takeover::Filter = serde_json::from_str(filter).map_err(js)?;
+        let lines = rail_design::takeover::lines(&self.rail_list, &tm, &area, &f);
+        let out: Vec<serde_json::Value> = lines
+            .iter()
+            .map(|l| {
+                let mut v = serde_json::to_value(l).unwrap_or_default();
+                v["osm_lonlat"] = l
+                    .osm
+                    .iter()
+                    .map(|p| tm.to_lonlat(rail_design::geom::P2::new(p[0], p[1])))
+                    .collect::<Vec<_>>()
+                    .into();
+                v
+            })
+            .collect();
+        Ok(serde_json::Value::from(out).to_string())
+    }
+
     /// Purpose: forget all existing railways. Side effects: the next build has none.
     pub fn clear_rails(&mut self) {
         self.rails.clear();

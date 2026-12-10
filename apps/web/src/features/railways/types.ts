@@ -126,6 +126,10 @@ export interface Track {
   storage_role?: StorageRole | null;
   /** The track is built new on the alignment of an existing railway it replaces: no warning that it lies on top of it. */
   renews_existing?: boolean;
+  /** OpenStreetMap ways the track was taken over from: no longer drawn or joined as existing railways. */
+  osm_ways?: number[];
+  /** Where a taken-over track came from, for the planner and a later OSM refresh. */
+  osm_source?: OsmSource;
   /**
    * The track is an existing railway, and what the project does to it (cost estimate and appraisal): kept as it is
    * (no construction cost), renewed like for like, or upgraded. It lies on the existing line on purpose, and its
@@ -809,6 +813,16 @@ export interface RailEngine {
   addTerrainTile?(x: number, y: number, heights: (number | null)[]): void;
   /** The nearest point on an existing railway within `maxM`, to snap a track end onto. */
   existingSnap(at: LonLat, maxM: number): ExistingSnap | null;
+  /**
+   * The existing railways held (`addRailTile`) as lines to take over as tracks: chained from junction to junction,
+   * parallel tracks paired into double track, curves fitted; in local metres around `origin`. Lines with a point
+   * inside `area` (polygons of [lon, lat]; empty: all) that the filter keeps.
+   */
+  takeoverLines?(
+    origin: LonLat,
+    area: readonly (readonly LonLat[])[],
+    filter: TakeoverFilter,
+  ): TakeoverLine[];
   /** Applies the planner's street setups from the GIS tab; the next build uses them. */
   setStreetSetups(setups: readonly StreetSetup[]): void;
   /**
@@ -883,4 +897,57 @@ export type RailEngineLoader = () => Promise<RailEngine>;
 export interface SwitchChoice {
   off: string[];
   default_turnout: Record<string, string>;
+}
+
+/** Where a track taken over from OpenStreetMap came from. */
+export interface OsmSource {
+  /** OSM nodes along it, in order. */
+  nodes: number[];
+  /** The day it was taken over, YYYY-MM-DD. */
+  taken: string;
+  /** OSM status of the line: `active`, `construction`, `disused`, `abandoned` or `preserved`. */
+  status: string;
+  /** What OSM did not say and the mode fills in: `gauge`, `power`, `speed`. */
+  guessed: string[];
+  /** Largest distance from the OSM line to the fitted alignment, m. */
+  max_offset_m: number;
+  /** Speed limit from OSM, km/h. */
+  maxspeed_kmh?: number | null;
+  /** Gauge from OSM, mm. */
+  gauge_mm?: number | null;
+}
+
+/** Which existing railways to take over; empty lists take all. */
+export interface TakeoverFilter {
+  statuses?: string[];
+  kinds?: string[];
+  ways?: number[];
+}
+
+/** An existing railway line as it would be taken over (`RailEngine.takeoverLines`). */
+export interface TakeoverLine {
+  ways: number[];
+  nodes: number[];
+  kind: string;
+  status: string;
+  service: string;
+  usage: string;
+  name: string;
+  mode: RailMode;
+  tracks: 1 | 2;
+  start: [number, number];
+  end: [number, number];
+  /** Level at the start: the track's level. */
+  level: Level;
+  /** Corner points; radius 0 marks a change of level on a straight. Each carries its level when the line changes level. */
+  corners: { x: number; y: number; radius_m: number; level?: Level }[];
+  length_m: number;
+  max_offset_m: number;
+  gauge_mm: number | null;
+  electrified: string;
+  maxspeed_kmh: number | null;
+  guessed: string[];
+  /** The OSM line in local metres and in degrees. */
+  osm: [number, number][];
+  osm_lonlat: LonLat[];
 }

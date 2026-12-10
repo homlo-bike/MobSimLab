@@ -181,6 +181,37 @@ export class StreetNetworkController {
   }
 
   /**
+   * Purpose: OSM XML with every railway of the project's OpenStreetMap import, for taking existing railways over as
+   * project tracks. Inputs: `?project=` (read access checked). Output: `application/xml`; 204 without an import.
+   */
+  @Get("rail-area")
+  @ApiDoc({
+    summary: "OSM XML with every railway of the project's OpenStreetMap import",
+    returns: "OSM XML; 204 when the project has no import.",
+    response: "xml",
+  })
+  @Requires("instance.read")
+  @Header("Content-Type", "application/xml; charset=utf-8")
+  @Header("Cache-Control", "private, max-age=3600")
+  async railArea(
+    @Query("project") project: string | undefined,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: { status(code: number): unknown },
+  ): Promise<string> {
+    const projectId = await this.gate?.readable(req, project);
+    if (!projectId) throw new HttpException("A project is needed", 400);
+    try {
+      const xml = await this.streets.railArea(projectId);
+      if (xml == null) res.status(204);
+      return xml ?? "";
+    } catch (e) {
+      if (e instanceof ToolError)
+        throw new HttpException("The project's OpenStreetMap import could not be read", 502);
+      throw e;
+    }
+  }
+
+  /**
    * Purpose: the streets of the project's OpenStreetMap import inside a box as OSM XML, for the street lines every
    * map tab draws from zoom 13 to 16: one answer for the view instead of a street tile per zoom-14 tile.
    * Inputs: `bbox=west,south,east,north`, at most STREET_OVERVIEW_SPAN_DEG a side; `?project=` (read access

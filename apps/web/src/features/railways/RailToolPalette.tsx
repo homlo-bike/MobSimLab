@@ -11,6 +11,12 @@ const TOOLS: { id: RailTool; label: MessageKey; key: string; icon: string }[] = 
   { id: "signal", label: "rail.tool.signal", key: "G", icon: "M12 21v-9m-3-9h6v9H9zM12 6v.01M12 9v.01" },
   { id: "split", label: "rail.tool.split", key: "K", icon: "M3 12h7m4 0h7M10 7v10m4-10v10" },
   {
+    id: "takeover",
+    label: "rail.tool.takeover",
+    key: "E",
+    icon: "M4 20c3-6 5-14 16-16M6 14l3 3m1-7l3 3m1-7l3 3",
+  },
+  {
     id: "changeover",
     label: "rail.tool.changeover",
     key: "C",

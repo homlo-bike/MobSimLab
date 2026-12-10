@@ -30,6 +30,7 @@ const PROJECT_ARG: Record<string, number> = {
   placeTile: 2,
   water: 1,
   railOverview: 1,
+  railArea: 0,
   streetOverview: 1,
 };
 
