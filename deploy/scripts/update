@@ -97,15 +97,15 @@ main() {
     local src; src="$(mktemp -d)"
     # Exactly the commit: not this checkout's branch, and none of its local changes.
     git archive "$sha" | tar -x -C "$src"
-    # Plain progress for the log where BuildKit's buildx plugin is there. Docker without it (the classic builder)
-    # refuses the option, which stopped the update before anything changed; its build network could not resolve
-    # github.com for the WebAssembly tools either, so it builds on the host's network (Webtop test).
-    local progress=()
+    # Always on the host's network: the build network of both builders had no DNS on the Webtop, so neither
+    # github.com for the WebAssembly tools nor the package registries resolved (classic builder 7 Dec, BuildKit
+    # 10 Dec). Plain progress for the log where BuildKit's buildx plugin is there; Docker without it (the classic
+    # builder) refuses that option, which stopped the update before anything changed.
+    local progress=(--network host)
     if docker buildx version > /dev/null 2>&1; then
-      progress=(--progress=plain)
+      progress+=(--progress=plain)
     else
-      echo "Docker has no buildx plugin: building with the classic builder on the host's network."
-      progress=(--network host)
+      echo "Docker has no buildx plugin: building with the classic builder."
     fi
     local attempt
     for attempt in 1 2; do
