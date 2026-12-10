@@ -31,10 +31,26 @@ export function addToLogContext(fields: Partial<Omit<LogContext, "requestId">>):
     if (v !== undefined) (ctx as unknown as Record<string, string>)[k] = v;
 }
 
+/** Header that tells the caller its request's ID, so a bug report can name the log lines of that request. */
+export const REQUEST_ID_HEADER = "X-Request-Id";
+
+/** Where the request keeps its log context, for the request log, which writes after the context has ended. */
+export const LOG_CONTEXT = Symbol("mobsimlab.logContext");
+
+/** Purpose: the log context a request ran with, once `requestLogContext` has given it one. */
+export function logContextOf(req: Request): LogContext | undefined {
+  return (req as Request & { [LOG_CONTEXT]?: LogContext })[LOG_CONTEXT];
+}
+
 /**
  * Purpose: Express middleware that gives each request a new request ID and a log context for everything it
  * runs. Registered after the body parsers, so the context reaches the route handlers.
+ * Side effects: the answer carries the ID in `X-Request-Id`; the request keeps its context for the request log.
  */
-export function requestLogContext(_req: Request, _res: Response, next: NextFunction): void {
-  storage.run({ requestId: randomUUID() }, next);
+export function requestLogContext(req: Request, res: Response, next: NextFunction): void {
+  const ctx: LogContext = { requestId: randomUUID() };
+  (req as Request & { [LOG_CONTEXT]?: LogContext })[LOG_CONTEXT] = ctx;
+  if (typeof res.setHeader === "function" && !res.headersSent)
+    res.setHeader(REQUEST_ID_HEADER, ctx.requestId);
+  storage.run(ctx, next);
 }

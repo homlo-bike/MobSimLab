@@ -8,6 +8,9 @@ import type { NextFunction, Request, Response } from "express";
 import { AppModule } from "./app.module";
 import { configureApp } from "./app.setup";
 import { NestWinstonLogger } from "./logging/nest-logger";
+import { type AppLogger, LOGGER } from "./logging/logger";
+import { watchProcess } from "./logging/process-watch";
+import { BUILD_INFO } from "./config/build-info";
 import { ConfigError, loadConfig } from "./config/env";
 
 /**
@@ -30,6 +33,8 @@ async function bootstrap(): Promise<void> {
   });
   // Every Nest message and every `new Logger()` goes through the Winston logger (ADR-0022).
   app.useLogger(app.get(NestWinstonLogger));
+  // Start, crash, stop and memory lines with the version and build (logging/process-watch.ts).
+  watchProcess(app.get<AppLogger>(LOGGER), { build: BUILD_INFO, logDir: config.logging?.dir });
   configureApp(app, config);
   if (!config.oidc) {
     new Logger("bootstrap").warn(

@@ -36,6 +36,7 @@ import { ScenariosService } from "./scenarios.service";
 import { KEEP_ALIVE_MS, keepAlive } from "./keep-alive";
 import { withAgentCall } from "./agent-call";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { type AppLogger, LOGGER } from "../logging/logger";
 
 /** The keep-alive interval of MCP tool calls (tests shorten it). */
 export const mcpKeepAlive = { everyMs: KEEP_ALIVE_MS };
@@ -78,6 +79,7 @@ export class McpController {
     @Optional() private readonly kept?: ProjectDataCache,
     @Optional() private readonly chat?: AgentChatService,
     @Optional() private readonly live?: LiveHub,
+    @Optional() @Inject(LOGGER) private readonly logger?: AppLogger,
   ) {}
 
   /** Purpose: handle one MCP message (POST); GET and DELETE are answered 405 in stateless mode. */
@@ -174,6 +176,7 @@ export class McpController {
         .some((m) => (m as { method?: unknown } | null)?.method === "tools/list"),
       instanceUrl: this.config.publicUrl.origin,
       requestId: req.requestId,
+      ...(this.logger ? { logger: this.logger } : {}),
     });
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
@@ -209,7 +212,7 @@ export class McpController {
         },
       );
     } catch (e) {
-      this.log.error(`MCP request failed: ${(e as Error).message}`);
+      this.log.error(`MCP request failed: ${(e as Error).message}`, (e as Error).stack);
       if (!res.headersSent)
         res
           .status(500)

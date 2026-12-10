@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import threading
 import time
+import traceback
 from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, Protocol
 
@@ -209,6 +210,12 @@ def process(
     kind, settings, network, lines, cancel_requested = row
     bound = log.bind(run=run_id, job=job.id, kind=kind)
     bound.info("run started")
+    started = time.monotonic()
+
+    def took() -> float:
+        """Seconds since the run started, for its last log line."""
+        return round(time.monotonic() - started, 1)
+
     reporter = RunReporter(conn, queue, job, run_id, stop)
     reporter.start()
     try:
@@ -261,7 +268,14 @@ def process(
                 )
         except Exception as e:  # noqa: BLE001 (any failure of the run is reported on the run)
             message = str(e) or type(e).__name__
-            bound.warning("run failed", error=message)
+            # The traceback says where it failed; the run's own error (in the app) keeps only the message.
+            bound.warning(
+                "run failed",
+                error=message,
+                error_type=type(e).__name__,
+                seconds=took(),
+                traceback="".join(traceback.format_exception(e))[-4000:],
+            )
             settle(conn, run_id, "failed", None, message)
             queue.fail(job, message)
             return "failed"
@@ -275,6 +289,7 @@ def process(
             queue.complete(job, {"status": "done"})
             bound.info(
                 "run done",
+                seconds=took(),
                 verdict=(
                     (result.get("run") or {}).get("verdict")
                     if kind not in ("road", "demand", "line_design")
@@ -286,11 +301,11 @@ def process(
         if reporter.cancelled and not stop.is_set() and not reporter.lost:
             settle(conn, run_id, "cancelled", result, None)
             queue.complete(job, {"status": "cancelled"})
-            bound.info("run cancelled")
+            bound.info("run cancelled", seconds=took())
             return "cancelled"
         settle(conn, run_id, "failed", result, STOPPED)
         queue.fail(job, STOPPED)
-        bound.info("run stopped")
+        bound.warning("run stopped", seconds=took(), lost=reporter.lost, worker_stopping=stop.is_set())
         return "stopped"
     finally:
         reporter.close()

@@ -18,6 +18,8 @@ import { Raw } from "./raw";
 import { registerRunTools, type RunToolDeps } from "./run.tools";
 import { registerExtraTools } from "./extras.tools";
 import type { AgentPrincipal } from "./oauth.service";
+import { loggedTool } from "./tool-log";
+import type { AppLogger } from "../logging/logger";
 import type { Scope } from "./oauth";
 import {
   ChangeError,
@@ -65,6 +67,8 @@ export interface ToolDeps {
   /** Origin of this instance, e.g. `https://mobsimlab.example.org`. */
   instanceUrl?: string;
   requestId?: string;
+  /** Writes one line per tool call (tool-log.ts); absent: no lines (tests). */
+  logger?: AppLogger;
 }
 
 /** The tools of an account session (an agent connection without projects): list, create, copy and open projects. */
@@ -261,6 +265,27 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       const s = scopeOf.get(handler);
       if (s) scopeOf.set(guarded, s);
       return inner(...a.slice(0, -1), guarded);
+    };
+  }
+  // One log line per tool call, with the tool, the project it names, who called and how long it took. Outermost,
+  // so it sees what the agent gets back; the scope stays with the handler for the listing above.
+  if (d.logger) {
+    const logger = d.logger;
+    const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+    (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
+      ...a: unknown[]
+    ) => {
+      const handler = a[a.length - 1];
+      if (typeof handler !== "function") return inner(...a);
+      const logged = loggedTool(
+        logger,
+        a[0] as string,
+        { connectionId: p.connectionId, clientName: p.clientName },
+        handler as (...x: never[]) => unknown,
+      );
+      const s = scopeOf.get(handler);
+      if (s) scopeOf.set(logged, s);
+      return inner(...a.slice(0, -1), logged);
     };
   }
   const actor = (tool: string) => ({
