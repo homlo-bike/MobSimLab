@@ -42,6 +42,8 @@ export interface RidershipInput {
 export interface RidershipZones {
   zones: Zone[];
   notes: string[];
+  /** True when part of the data did not load: the estimate is not kept, so the next test asks again. */
+  incomplete?: boolean;
 }
 
 /**
@@ -101,9 +103,10 @@ export async function loadZones(
     people: Math.round(people),
     why,
   };
-  if (people <= 0 || why.length || tiles.failed) log.warn(summary, "the ridership estimate is missing data");
+  const incomplete = people <= 0 || why.length > 0 || tiles.failed > 0;
+  if (incomplete) log.warn(summary, "the ridership estimate is missing data");
   else log.info(summary, "ridership estimate loaded");
-  return { zones: p.zones, notes: p.notes.map((n) => tNow(n.key, n.vars)) };
+  return { zones: p.zones, notes: p.notes.map((n) => tNow(n.key, n.vars)), incomplete };
 }
 
 const log = getLogger("ridership");
