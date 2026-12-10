@@ -490,6 +490,21 @@ export const editorsUz = {
   "rail.takeover.button": "Qabul qilish ({count})",
   "rail.takeover.done":
     "Yo'l sifatida qabul qilindi: {count} liniya, {km} km. Endi ularni chizilgan yo'llar kabi tahrirlash mumkin.",
+  "rail.osmChanges.title": "Olingan yo'llar ostida OpenStreetMap o'zgardi ({count})",
+  "rail.osmChanges.intro":
+    "Loyihaning OpenStreetMap importi yangilandi va bu yo'llar olingan ma'lumotlardan farq qiladi. Hech narsa o'zgartirilmadi. Har bir yo'lni tekshiring, so'ng tekshirildi deb belgilang.",
+  "rail.osmChanges.track": "Yo'l {id}",
+  "rail.osmChanges.deleted": "O'chirilgan OSM yo'llari: {count}",
+  "rail.osmChanges.geometry": "Shakli o'zgargan OSM yo'llari: {count}",
+  "rail.osmChanges.tags": "Teglari o'zgargan OSM yo'llari: {count}",
+  "rail.osmChanges.split": "Yo'l bo'ylab yangi OSM yo'llari (bir yo'l bo'lindi): {count}",
+  "rail.osmChanges.neighbours": "Yo'lga ulanadigan yangi OSM yo'llari: {count}",
+  "rail.osmChanges.status": "OSM'dagi hozirgi holat: {status}",
+  "rail.osmChanges.speed": "OSM'dagi hozirgi tezlik chegarasi: {speed}",
+  "rail.osmChanges.gauge": "OSM'dagi hozirgi izkenglik: {gauge}",
+  "rail.osmChanges.notTagged": "belgilanmagan",
+  "rail.osmChanges.checked": "Tekshirildi",
+  "rail.osmChanges.allChecked": "Hammasini tekshirildi deb belgilash",
   "rail.edit.joinModes":
     "Turli turdagi yo'llarni bitta yo'lga ulab bo'lmaydi. Avval ikkalasiga bir xil tur bering.",
   "rail.tool.split": "Yo'lni bo'lish yoki ulash",

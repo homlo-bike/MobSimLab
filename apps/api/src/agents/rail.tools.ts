@@ -288,6 +288,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       previous_version: a.base_version,
       updated_at: r.updatedAt,
       made: r.made,
+      ...(r.made_ids ? { made_ids: r.made_ids } : {}),
       railway: r.summary,
       findings: r.findings,
       line_problems: r.line_problems,
@@ -323,6 +324,104 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         catalogue: r.catalogue,
       };
     }),
+  );
+
+  const statuses = z
+    .array(z.enum(["active", "construction", "disused", "abandoned", "preserved"]))
+    .max(5)
+    .optional()
+    .describe("OSM statuses to take, as the tool's Status filter; default all");
+  const kinds = z
+    .array(z.enum(["rail", "narrow_gauge", "light_rail", "tram", "subway"]))
+    .max(5)
+    .optional()
+    .describe("OSM railway kinds to take, as the tool's Kind filter; default all five");
+
+  server.registerTool(
+    "list_existing_railways",
+    {
+      title: "List existing railways",
+      description:
+        "The existing railways of the project's OpenStreetMap import that the railway tool's \"Take over existing " +
+        'railway" offers, with its Status and Kind filters: each line from junction to junction with a point inside ' +
+        "the project area (kept whole), parallel tracks paired into double track, fitted with curves; its key, name, " +
+        "kind, status, siding or yard, proposed mode, single or double, length, gauge, power and speed from OSM, " +
+        "what OSM does not say (guessed) and how far the fit lies from OSM. Lines already taken over are not " +
+        "offered. Also osm_changes: what changed in OSM under tracks taken over before (ways deleted, reshaped, " +
+        "retagged or split, new ways joining, the status, speed and gauge OSM gives now), as the railway panel lists " +
+        "it after an OSM refresh; nothing is changed. Take lines over with take_over_existing_railways.",
+      inputSchema: {
+        project_id: projectId,
+        statuses,
+        kinds,
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(2000)
+          .optional()
+          .describe("most lines to list, longest first; default 200 (total counts them all)"),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    run(
+      "project:read",
+      async (a: { project_id: string; statuses?: string[]; kinds?: string[]; limit?: number }) => {
+        const r = await d.projectRuns.railwayExisting(actor, a.project_id, {
+          ...(a.statuses ? { statuses: a.statuses } : {}),
+          ...(a.kinds ? { kinds: a.kinds } : {}),
+          ...(a.limit ? { limit: a.limit } : {}),
+        });
+        if (!r)
+          return {
+            lines: [],
+            note: "The project has no OpenStreetMap import; import it first (get_map_data_status, import_osm).",
+          };
+        return {
+          ...r,
+          listed: r.lines.length,
+          note:
+            "key names a line for take_over_existing_railways' lines. Taking over keeps each line's OSM ways, so " +
+            "osm_changes can list what a later OSM import changes under it.",
+        };
+      },
+    ),
+  );
+
+  server.registerTool(
+    "take_over_existing_railways",
+    {
+      title: "Take over existing railways",
+      description:
+        "Take existing railways of the project's OpenStreetMap import over as tracks of the railway, as the railway " +
+        'tool\'s "Take over existing railway" does: the lines the filters keep (or only those whose keys you give, ' +
+        "from list_existing_railways), each one track between free ends with its fitted corners, radii and levels, " +
+        "single or double, its power from OSM, sidings and yards as storage tracks, marked as existing (kept), with " +
+        "its OSM ways and what OSM did not say. One mode for all, or each line's own proposed from OSM. Owners and " +
+        "Editors; saves the railway as a new version and gives the new tracks' ids and the tool's findings.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        statuses,
+        kinds,
+        lines: z
+          .array(z.number().int())
+          .min(1)
+          .max(20000)
+          .optional()
+          .describe(
+            "keys of the lines to take, from list_existing_railways; default every line the filters keep",
+          ),
+        mode: mode
+          .nullable()
+          .optional()
+          .describe("one mode for all; null or absent: each line's own from OSM"),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("take_over_existing_railways", a, { action: "take_over", ...rest(a) }),
+    ),
   );
 
   server.registerTool(

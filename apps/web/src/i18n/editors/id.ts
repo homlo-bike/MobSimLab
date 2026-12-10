@@ -485,6 +485,21 @@ export const editorsId = {
   "rail.takeover.button": "Ambil alih ({count})",
   "rail.takeover.done":
     "Diambil alih sebagai jalur: {count} jalur, {km} km. Kini dapat diedit seperti jalur yang digambar.",
+  "rail.osmChanges.title": "OpenStreetMap berubah di bawah jalur yang diambil alih ({count})",
+  "rail.osmChanges.intro":
+    "Impor OpenStreetMap proyek telah diperbarui dan berbeda dari sumber jalur-jalur ini diambil alih. Tidak ada yang diubah. Periksa setiap jalur, lalu tandai sebagai sudah diperiksa.",
+  "rail.osmChanges.track": "Jalur {id}",
+  "rail.osmChanges.deleted": "Way OSM yang dihapus: {count}",
+  "rail.osmChanges.geometry": "Way OSM yang bentuknya berubah: {count}",
+  "rail.osmChanges.tags": "Way OSM yang tagnya berubah: {count}",
+  "rail.osmChanges.split": "Way OSM baru di sepanjang jalur (sebuah way dipecah): {count}",
+  "rail.osmChanges.neighbours": "Way OSM baru yang tersambung ke jalur: {count}",
+  "rail.osmChanges.status": "Status di OSM sekarang: {status}",
+  "rail.osmChanges.speed": "Batas kecepatan di OSM sekarang: {speed}",
+  "rail.osmChanges.gauge": "Lebar sepur di OSM sekarang: {gauge}",
+  "rail.osmChanges.notTagged": "tidak ditandai",
+  "rail.osmChanges.checked": "Sudah diperiksa",
+  "rail.osmChanges.allChecked": "Tandai semua sudah diperiksa",
   "rail.edit.joinModes":
     "Jalur dengan moda berbeda tidak dapat disambung menjadi satu jalur. Beri keduanya moda yang sama dulu.",
   "rail.tool.split": "Pisah atau sambung jalur",

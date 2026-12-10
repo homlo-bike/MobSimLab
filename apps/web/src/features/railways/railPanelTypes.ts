@@ -72,6 +72,8 @@ export interface RailPanelProps {
   existingRailways?: boolean;
   /** The "Take over existing railway" tool's panel, shown while that tool is in hand. */
   takeover?: React.ReactNode;
+  /** What changed in OpenStreetMap under taken-over tracks, shown with the network. */
+  osmChanges?: React.ReactNode;
   doc: Network;
   view: RailView;
   tool: RailTool;

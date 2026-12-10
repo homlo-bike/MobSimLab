@@ -487,6 +487,21 @@ export const editorsTe = {
   "rail.takeover.button": "స్వీకరించు ({count})",
   "rail.takeover.done":
     "ట్రాక్‌లుగా స్వీకరించబడ్డాయి: {count} మార్గాలు, {km} కి.మీ. ఇప్పుడు గీసిన ట్రాక్‌లలాగే సవరించవచ్చు.",
+  "rail.osmChanges.title": "తీసుకున్న ట్రాక్‌ల కింద OpenStreetMap మారింది ({count})",
+  "rail.osmChanges.intro":
+    "ప్రాజెక్ట్ OpenStreetMap దిగుమతి తాజాపరచబడింది, ఈ ట్రాక్‌లు తీసుకున్న దాని నుండి అది భిన్నంగా ఉంది. ఏదీ మార్చబడలేదు. ప్రతి ట్రాక్‌ను పరిశీలించి, పరిశీలించినట్లు గుర్తించండి.",
+  "rail.osmChanges.track": "ట్రాక్ {id}",
+  "rail.osmChanges.deleted": "తొలగించిన OSM మార్గాలు: {count}",
+  "rail.osmChanges.geometry": "ఆకారం మారిన OSM మార్గాలు: {count}",
+  "rail.osmChanges.tags": "ట్యాగ్‌లు మారిన OSM మార్గాలు: {count}",
+  "rail.osmChanges.split": "ట్రాక్ వెంబడి కొత్త OSM మార్గాలు (ఒక మార్గం విభజించబడింది): {count}",
+  "rail.osmChanges.neighbours": "ట్రాక్‌కు కలిసే కొత్త OSM మార్గాలు: {count}",
+  "rail.osmChanges.status": "OSM లో ఇప్పుడు స్థితి: {status}",
+  "rail.osmChanges.speed": "OSM లో ఇప్పుడు వేగ పరిమితి: {speed}",
+  "rail.osmChanges.gauge": "OSM లో ఇప్పుడు గేజ్: {gauge}",
+  "rail.osmChanges.notTagged": "ట్యాగ్ లేదు",
+  "rail.osmChanges.checked": "పరిశీలించబడింది",
+  "rail.osmChanges.allChecked": "అన్నింటినీ పరిశీలించినట్లు గుర్తించు",
   "rail.edit.joinModes":
     "వేర్వేరు మోడ్‌ల ట్రాక్‌లను ఒకే ట్రాక్‌గా కలపలేరు. ముందుగా రెండింటికీ ఒకే మోడ్ ఇవ్వండి.",
   "rail.tool.split": "ట్రాక్‌ను విభజించు లేదా కలుపు",

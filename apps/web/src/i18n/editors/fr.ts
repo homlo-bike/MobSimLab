@@ -501,6 +501,21 @@ export const editorsFr = {
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
     "Reprises comme voies : {count} lignes, {km} km. Elles se modifient maintenant comme des voies dessinées.",
+  "rail.osmChanges.title": "OpenStreetMap a changé sous des voies reprises ({count})",
+  "rail.osmChanges.intro":
+    "L'import OpenStreetMap du projet a été actualisé et diffère de ce dont ces voies ont été reprises. Rien n'a été modifié. Vérifiez chaque voie, puis marquez-la comme vérifiée.",
+  "rail.osmChanges.track": "Voie {id}",
+  "rail.osmChanges.deleted": "Chemins OSM supprimés : {count}",
+  "rail.osmChanges.geometry": "Chemins OSM de forme modifiée : {count}",
+  "rail.osmChanges.tags": "Chemins OSM aux attributs modifiés : {count}",
+  "rail.osmChanges.split": "Nouveaux chemins OSM le long de la voie (un chemin a été scindé) : {count}",
+  "rail.osmChanges.neighbours": "Nouveaux chemins OSM raccordés à la voie : {count}",
+  "rail.osmChanges.status": "Statut dans OSM maintenant : {status}",
+  "rail.osmChanges.speed": "Vitesse limite dans OSM maintenant : {speed}",
+  "rail.osmChanges.gauge": "Écartement dans OSM maintenant : {gauge}",
+  "rail.osmChanges.notTagged": "non renseigné",
+  "rail.osmChanges.checked": "Vérifiée",
+  "rail.osmChanges.allChecked": "Tout marquer comme vérifié",
   "rail.edit.joinModes":
     "Des voies de modes différents ne peuvent pas être raccordées en une seule. Donnez d'abord aux deux le même mode.",
   "rail.tool.split": "Couper ou raccorder une voie",

@@ -482,6 +482,21 @@ export const editorsBn = {
   "rail.takeover.button": "গ্রহণ করুন ({count})",
   "rail.takeover.done":
     "লাইন হিসেবে গৃহীত: {count}টি লাইন, {km} কিমি। এখন আঁকা লাইনের মতো সম্পাদনা করা যায়।",
+  "rail.osmChanges.title": "নেওয়া ট্র্যাকের নিচে OpenStreetMap বদলেছে ({count})",
+  "rail.osmChanges.intro":
+    "প্রকল্পের OpenStreetMap আমদানি হালনাগাদ হয়েছে এবং এই ট্র্যাকগুলো যেখান থেকে নেওয়া হয়েছিল তার থেকে আলাদা। কিছুই বদলানো হয়নি। প্রতিটি ট্র্যাক দেখুন, তারপর যাচাই করা হিসেবে চিহ্নিত করুন।",
+  "rail.osmChanges.track": "ট্র্যাক {id}",
+  "rail.osmChanges.deleted": "মুছে ফেলা OSM পথ: {count}",
+  "rail.osmChanges.geometry": "আকার বদলানো OSM পথ: {count}",
+  "rail.osmChanges.tags": "ট্যাগ বদলানো OSM পথ: {count}",
+  "rail.osmChanges.split": "ট্র্যাক বরাবর নতুন OSM পথ (একটি পথ ভাগ হয়েছে): {count}",
+  "rail.osmChanges.neighbours": "ট্র্যাকে যুক্ত নতুন OSM পথ: {count}",
+  "rail.osmChanges.status": "OSM-এ এখন অবস্থা: {status}",
+  "rail.osmChanges.speed": "OSM-এ এখন গতিসীমা: {speed}",
+  "rail.osmChanges.gauge": "OSM-এ এখন গেজ: {gauge}",
+  "rail.osmChanges.notTagged": "ট্যাগ নেই",
+  "rail.osmChanges.checked": "যাচাই হয়েছে",
+  "rail.osmChanges.allChecked": "সব যাচাই করা হিসেবে চিহ্নিত করুন",
   "rail.edit.joinModes": "ভিন্ন মোডের লাইন এক লাইনে যুক্ত করা যায় না। আগে দুটিকে একই মোড দিন।",
   "rail.tool.split": "লাইন ভাগ বা যুক্ত করুন",
   "rail.hint.split":
