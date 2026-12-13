@@ -47,16 +47,19 @@ function fitCam([bw, bh]: [number, number], [w, h]: [number, number]): Cam {
 /** Purpose: the icon of the fit button: four corners of a frame. */
 function FitIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={{ margin: "auto" }}>
-      <path
-        d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
-        fill="none"
-        stroke="#333"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    // In the button's text colour, which dark mode turns light.
+    <span className="flex h-full w-full items-center justify-center text-slate-800" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18">
+        <path
+          d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
   );
 }
 
