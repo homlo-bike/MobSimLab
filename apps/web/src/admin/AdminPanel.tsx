@@ -1,10 +1,13 @@
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, Fragment, useCallback, useEffect, useState } from "react";
 import { formatDateTime, tNow, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
 import { PluginsAdmin } from "./PluginsAdmin";
 import { AgentsAdmin } from "./AgentsAdmin";
 import { ApiTokensAdmin } from "./ApiTokensAdmin";
 import { engineErrorText } from "../i18n/engine";
+import { Dialog } from "../shell/Dialog";
+import { useOneSection } from "../shell/oneSection";
+import { BulkBar, Confirm, SelectAll, table, tableBox, thead, tr, useSelection } from "./Bulk";
 
 export const ROLES = ["owner", "admin", "user", "viewer", "restricted"] as const;
 type Role = (typeof ROLES)[number];
@@ -81,13 +84,9 @@ export function AdminPanel({
   const props = { csrfToken, run, offered, userId, actorRole: role };
 
   return (
-    <section
-      aria-label={t("admin.title")}
-      className="absolute inset-4 z-20 flex flex-col rounded border border-slate-300 bg-white text-sm shadow-lg"
-    >
-      <header className="flex flex-wrap items-center gap-3 border-b border-slate-200 px-4 py-2">
-        <h2 className="font-semibold">{t("admin.title")}</h2>
-        <nav role="tablist" className="flex flex-wrap gap-1">
+    <Dialog title={t("admin.title")} onClose={onClose} width="max-w-6xl">
+      <section aria-label={t("admin.title")} className="flex flex-col gap-4 text-sm">
+        <div className="seg flex-wrap self-start" role="tablist" aria-label={t("admin.title")}>
           {(
             [
               ["users", t("admin.users")],
@@ -103,31 +102,28 @@ export function AdminPanel({
               type="button"
               role="tab"
               aria-selected={tab === id}
-              className={`rounded px-2 py-1 ${tab === id ? "bg-slate-800 text-white" : "hover:bg-slate-100"}`}
+              className="flex-none"
               onClick={() => setTab(id)}
             >
               {label}
             </button>
           ))}
-        </nav>
-        <button type="button" className="ms-auto rounded border border-slate-300 px-2 py-1" onClick={onClose}>
-          {t("agents.close")}
-        </button>
-      </header>
-      {error && (
-        <p role="alert" className="border-b border-red-200 bg-red-50 px-4 py-1 text-red-800">
-          {error}
-        </p>
-      )}
-      <div className="flex-1 overflow-auto p-4">
-        {tab === "users" && <Users {...props} />}
-        {tab === "signup" && <SignUpRules {...props} />}
-        {tab === "agents" && <AgentsAdmin csrfToken={csrfToken} run={run} />}
-        {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
-        {tab === "tokens" && <ApiTokensAdmin csrfToken={csrfToken} run={run} />}
-        {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
-      </div>
-    </section>
+        </div>
+        {error && (
+          <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-red-800">
+            {error}
+          </p>
+        )}
+        <div role="tabpanel">
+          {tab === "users" && <Users {...props} />}
+          {tab === "signup" && <SignUpRules {...props} />}
+          {tab === "agents" && <AgentsAdmin csrfToken={csrfToken} run={run} />}
+          {tab === "plugins" && <PluginsAdmin csrfToken={csrfToken} run={run} actorRole={role} />}
+          {tab === "tokens" && <ApiTokensAdmin csrfToken={csrfToken} run={run} />}
+          {tab === "audit" && <Audit run={run} csrfToken={csrfToken} />}
+        </div>
+      </section>
+    </Dialog>
   );
 }
 
@@ -146,6 +142,8 @@ function Users({ csrfToken, run, offered, userId, actorRole }: TabProps) {
   const [rows, setRows] = useState<UserRow[]>([]);
   const [q, setQ] = useState("");
   const [showDeleted, setShowDeleted] = useState(false);
+  // The question before deleting or rejecting one person, asked under their row.
+  const sec = useOneSection();
   const load = useCallback(
     () =>
       run(async () => {
@@ -160,109 +158,163 @@ function Users({ csrfToken, run, offered, userId, actorRole }: TabProps) {
     void load();
   }, [load]);
 
+  const isLocked = (u: UserRow) =>
+    u.id === userId || u.status === "deleted" || (actorRole !== "owner" && privileged(u.role));
+  const removable = rows.filter((u) => !isLocked(u)).map((u) => u.id);
+  const sel = useSelection(removable);
+
   const act = (f: () => Promise<unknown>) => run(async () => (await f(), await load()));
   const patch = (u: UserRow, body: object) =>
     act(() => send("PATCH", `/api/admin/users/${u.id}`, csrfToken, body));
-  const remove = (u: UserRow) => {
-    const reason = window.prompt(
-      t(u.status === "pending" ? "admin.rejectPrompt" : "admin.deletePrompt", { who: u.email ?? u.id }),
-    );
-    if (reason === null) return;
-    void act(() => send("DELETE", `/api/admin/users/${u.id}`, csrfToken, reason ? { reason } : {}));
-  };
+  const remove = (ids: readonly string[], reason: string) =>
+    act(async () => {
+      for (const id of ids)
+        await send("DELETE", `/api/admin/users/${id}`, csrfToken, reason ? { reason } : {});
+      sel.clear();
+    });
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <input
           aria-label={t("admin.search")}
           placeholder={t("admin.searchPlaceholder")}
-          className="w-64 rounded border border-slate-300 px-2 py-1"
+          className="input w-72 max-w-full"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <label className="flex items-center gap-1">
+        <label className="flex items-center gap-2">
           <input type="checkbox" checked={showDeleted} onChange={(e) => setShowDeleted(e.target.checked)} />
           {t("admin.showDeleted")}
         </label>
       </div>
-      <table className="w-full text-start">
-        <thead className="text-slate-500">
-          <tr>
-            <th className="py-1">{t("admin.col.user")}</th>
-            <th>{t("admin.col.groups")}</th>
-            <th>{t("admin.col.status")}</th>
-            <th>{t("admin.col.role")}</th>
-            <th title={t("admin.col.pinnedHint")}>{t("admin.col.pinned")}</th>
-            <th>{t("admin.col.lastSignIn")}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((u) => {
-            const self = u.id === userId;
-            const locked = self || u.status === "deleted" || (actorRole !== "owner" && privileged(u.role));
-            return (
-              <tr key={u.id} className="border-t border-slate-100">
-                <td className="py-1">
-                  {u.displayName ?? t("admin.removed")}
-                  <div className="text-slate-500">{u.email}</div>
-                </td>
-                <td>{u.identities.flatMap((i) => i.groups).join(", ")}</td>
-                <td>{t(`admin.status.${u.status}`)}</td>
-                <td>
-                  <select
-                    aria-label={t("admin.roleOf", { who: u.email ?? u.id })}
-                    value={u.role}
-                    disabled={locked || u.status !== "active"}
-                    onChange={(e) => void patch(u, { role: e.target.value })}
-                    className="rounded border border-slate-300 px-1"
-                  >
-                    {(locked ? ROLES : offered).map((r) => (
-                      <option key={r} value={r}>
-                        {roleName(r)}
-                      </option>
-                    ))}
-                  </select>
-                </td>
-                <td>
-                  <input
-                    type="checkbox"
-                    aria-label={t("admin.pinRoleOf", { who: u.email ?? u.id })}
-                    checked={u.roleOverride}
-                    disabled={locked || u.status !== "active"}
-                    onChange={(e) => void patch(u, { roleOverride: e.target.checked })}
-                  />
-                </td>
-                <td>{u.lastLoginAt ? formatDateTime(u.lastLoginAt) : t("agents.never")}</td>
-                <td className="flex gap-2 py-1">
-                  {u.status === "pending" && !locked && (
-                    <button
-                      type="button"
-                      className="rounded bg-slate-800 px-2 text-white"
-                      onClick={() =>
-                        void act(() => send("POST", `/api/admin/users/${u.id}/approve`, csrfToken, {}))
-                      }
-                    >
-                      {t("admin.approve")}
-                    </button>
+      <BulkBar
+        count={sel.picked.size}
+        action={t("bulk.delete")}
+        question={t("bulk.deleteUsers", { count: sel.picked.size })}
+        withReason
+        onConfirm={(reason) => void remove([...sel.picked], reason)}
+      />
+      <div className={tableBox}>
+        <table className={table}>
+          <thead className={thead}>
+            <tr>
+              <th className="w-10">
+                <SelectAll selectable={removable} picked={sel.picked} onAll={sel.all} />
+              </th>
+              <th>{t("admin.col.user")}</th>
+              <th>{t("admin.col.groups")}</th>
+              <th>{t("admin.col.status")}</th>
+              <th>{t("admin.col.role")}</th>
+              <th title={t("admin.col.pinnedHint")}>{t("admin.col.pinned")}</th>
+              <th>{t("admin.col.lastSignIn")}</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((u) => {
+              const locked = isLocked(u);
+              const who = u.email ?? u.id;
+              const asking = sec.open === u.id;
+              return (
+                <Fragment key={u.id}>
+                  <tr className={tr}>
+                    <td>
+                      {!locked && (
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4"
+                          aria-label={t("bulk.select", { name: who })}
+                          checked={sel.picked.has(u.id)}
+                          onChange={() => sel.toggle(u.id)}
+                        />
+                      )}
+                    </td>
+                    <td>
+                      {u.displayName ?? t("admin.removed")}
+                      <div className="text-slate-500">{u.email}</div>
+                    </td>
+                    <td>{u.identities.flatMap((i) => i.groups).join(", ")}</td>
+                    <td>{t(`admin.status.${u.status}`)}</td>
+                    <td>
+                      <select
+                        aria-label={t("admin.roleOf", { who })}
+                        value={u.role}
+                        disabled={locked || u.status !== "active"}
+                        onChange={(e) => void patch(u, { role: e.target.value })}
+                        className="input min-h-9"
+                      >
+                        {(locked ? ROLES : offered).map((r) => (
+                          <option key={r} value={r}>
+                            {roleName(r)}
+                          </option>
+                        ))}
+                      </select>
+                    </td>
+                    <td>
+                      <input
+                        type="checkbox"
+                        aria-label={t("admin.pinRoleOf", { who })}
+                        checked={u.roleOverride}
+                        disabled={locked || u.status !== "active"}
+                        onChange={(e) => void patch(u, { roleOverride: e.target.checked })}
+                      />
+                    </td>
+                    <td>{u.lastLoginAt ? formatDateTime(u.lastLoginAt) : t("agents.never")}</td>
+                    <td>
+                      <div className="flex justify-end gap-2">
+                        {u.status === "pending" && !locked && (
+                          <button
+                            type="button"
+                            className="btn btn-pri min-h-9"
+                            onClick={() =>
+                              void act(() => send("POST", `/api/admin/users/${u.id}/approve`, csrfToken, {}))
+                            }
+                          >
+                            {t("admin.approve")}
+                          </button>
+                        )}
+                        {!locked && (
+                          <button
+                            type="button"
+                            className="btn min-h-9"
+                            data-section-toggle=""
+                            aria-expanded={asking}
+                            onClick={() => sec.toggle(u.id)}
+                          >
+                            {t(u.status === "pending" ? "admin.reject" : "kit.delete")}
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                  {asking && (
+                    <tr>
+                      <td colSpan={8}>
+                        <div ref={sec.ref}>
+                          <Confirm
+                            text={t(u.status === "pending" ? "admin.rejectPrompt" : "admin.deletePrompt", {
+                              who,
+                            })}
+                            yes={t(u.status === "pending" ? "admin.reject" : "kit.delete")}
+                            withReason
+                            onNo={sec.close}
+                            onYes={(reason) => {
+                              sec.close();
+                              void remove([u.id], reason);
+                            }}
+                          />
+                        </div>
+                      </td>
+                    </tr>
                   )}
-                  {!locked && (
-                    <button
-                      type="button"
-                      className="rounded border border-slate-300 px-2"
-                      onClick={() => remove(u)}
-                    >
-                      {t(u.status === "pending" ? "admin.reject" : "kit.delete")}
-                    </button>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {rows.length === 0 && <p className="text-slate-500">{t("admin.noUsers")}</p>}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+        {rows.length === 0 && <p className="px-4 py-3 text-slate-500">{t("admin.noUsers")}</p>}
+      </div>
     </div>
   );
 }
@@ -335,7 +387,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
         className="flex flex-col gap-2"
         aria-label={t("admin.signup")}
       >
-        <h3 className="font-semibold">{t("admin.whoMay")}</h3>
+        <h3 className="caps">{t("admin.whoMay")}</h3>
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -347,7 +399,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
         <label className="flex flex-col gap-1">
           {t("admin.defaultRole")}
           <select
-            className="w-40 rounded border border-slate-300 px-1"
+            className="input w-40"
             value={reg.defaultRole}
             onChange={(e) => setReg({ ...reg, defaultRole: e.target.value as Registration["defaultRole"] })}
           >
@@ -360,7 +412,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
           {t("admin.domains")}
           <textarea
             rows={3}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="input py-2"
             value={domains}
             onChange={(e) => setDomains(e.target.value)}
           />
@@ -369,13 +421,13 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
           {t("admin.groups")}
           <textarea
             rows={3}
-            className="rounded border border-slate-300 px-2 py-1"
+            className="input py-2"
             value={groups}
             onChange={(e) => setGroups(e.target.value)}
           />
         </label>
         <div className="flex items-center gap-3">
-          <button type="submit" className="w-24 rounded bg-slate-800 px-2 py-1 text-white">
+          <button type="submit" className="btn btn-pri">
             {t("admin.save")}
           </button>
           <span role="status" className="text-green-800">
@@ -384,17 +436,21 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <h3 className="font-semibold">{t("admin.mappings")}</h3>
+        <h3 className="caps">{t("admin.mappings")}</h3>
         <p className="text-slate-500">{t("admin.mappingsHelp", { restricted: roleName("restricted") })}</p>
-        <ul className="flex flex-col gap-1">
+        <ul className={mappings.length ? "overflow-hidden rounded-xl border border-slate-200" : "hidden"}>
           {mappings.map((m) => (
-            <li key={m.id} className="flex items-center gap-2">
-              <span className="font-mono">{m.group}</span> → {roleName(m.role)}
+            <li
+              key={m.id}
+              className="flex min-h-12 items-center gap-2 border-b border-slate-200 bg-white px-4 last:border-b-0"
+            >
+              <span className="font-mono">{m.group}</span> →{" "}
+              <span className="flex-1">{roleName(m.role)}</span>
               {(offered.includes("admin") || m.role !== "admin") && (
                 <button
                   type="button"
                   aria-label={t("admin.removeMapping", { group: m.group })}
-                  className="rounded border border-slate-300 px-1"
+                  className="btn min-h-9 px-3"
                   onClick={() =>
                     void run(async () => {
                       await send("DELETE", `/api/admin/group-mappings/${m.id}`, csrfToken);
@@ -414,18 +470,14 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
             <input
               required
               maxLength={200}
-              className="rounded border border-slate-300 px-2 py-1"
+              className="input"
               value={group}
               onChange={(e) => setGroup(e.target.value)}
             />
           </label>
           <label className="flex flex-col gap-1">
             {t("admin.col.role")}
-            <select
-              className="rounded border border-slate-300 px-1 py-1"
-              value={mapRole}
-              onChange={(e) => setMapRole(e.target.value as Role)}
-            >
+            <select className="input" value={mapRole} onChange={(e) => setMapRole(e.target.value as Role)}>
               {mappable.map((r) => (
                 <option key={r} value={r}>
                   {roleName(r)}
@@ -433,7 +485,7 @@ export function SignUpRules({ csrfToken, run, offered }: Pick<TabProps, "csrfTok
               ))}
             </select>
           </label>
-          <button type="submit" className="rounded bg-slate-800 px-2 py-1 text-white">
+          <button type="submit" className="btn btn-pri">
             {t("admin.add")}
           </button>
         </form>
@@ -458,7 +510,7 @@ function LogLevel({ run, csrfToken }: { run: TabProps["run"]; csrfToken: string 
       <label className="flex min-h-10 flex-wrap items-center gap-2">
         <span className="font-medium">{t("admin.logLevel")}</span>
         <select
-          className="min-h-9 rounded border border-slate-300 px-2"
+          className="input min-h-9"
           value={state.level}
           aria-describedby="log-level-hint"
           onChange={(e) =>
@@ -509,36 +561,38 @@ function Audit({ run, csrfToken }: { run: TabProps["run"]; csrfToken: string }) 
       <p role="status" className={brokenAt === null ? "text-green-800" : "font-semibold text-red-800"}>
         {brokenAt === null ? t("admin.chainOk") : t("admin.chainBroken", { n: brokenAt })}
       </p>
-      <table className="w-full text-start">
-        <thead className="text-slate-500">
-          <tr>
-            <th className="py-1">#</th>
-            <th>{t("jp.time")}</th>
-            <th>{t("admin.col.who")}</th>
-            <th>{t("admin.col.action")}</th>
-            <th>{t("admin.col.object")}</th>
-            <th>{t("admin.col.reason")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {records.map((r) => (
-            <tr key={r.seq} className="border-t border-slate-100">
-              <td className="py-1">{r.seq}</td>
-              <td>{formatDateTime(r.at)}</td>
-              <td>{r.actorEmail ?? t(r.actorId ? "admin.removed" : "admin.system")}</td>
-              <td className="font-mono">{r.action}</td>
-              <td>
-                {r.objectType} {r.objectId?.slice(0, 8)}
-              </td>
-              <td>{r.reason}</td>
+      <div className={tableBox}>
+        <table className={table}>
+          <thead className={thead}>
+            <tr>
+              <th>#</th>
+              <th>{t("jp.time")}</th>
+              <th>{t("admin.col.who")}</th>
+              <th>{t("admin.col.action")}</th>
+              <th>{t("admin.col.object")}</th>
+              <th>{t("admin.col.reason")}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {records.map((r) => (
+              <tr key={r.seq} className={tr}>
+                <td>{r.seq}</td>
+                <td>{formatDateTime(r.at)}</td>
+                <td>{r.actorEmail ?? t(r.actorId ? "admin.removed" : "admin.system")}</td>
+                <td className="font-mono">{r.action}</td>
+                <td>
+                  {r.objectType} {r.objectId?.slice(0, 8)}
+                </td>
+                <td>{r.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {more && records.length > 0 && (
         <button
           type="button"
-          className="w-32 rounded border border-slate-300 px-2 py-1"
+          className="btn self-start"
           onClick={() => void load(records[records.length - 1]?.seq)}
         >
           {t("admin.older")}

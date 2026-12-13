@@ -41,4 +41,16 @@ export const agentAdminIt = {
   "agentOffer.accept": "Accetta",
   "agentOffer.decline": "Rifiuta",
   "agentOffer.confirm": "Accetta e mostra il token",
+  "bulk.selectAll": "Seleziona tutto",
+  "bulk.select": "Seleziona {name}",
+  "bulk.selected": "Selezionati: {count}",
+  "bulk.delete": "Elimina selezionati",
+  "bulk.deleteUsers": "Eliminare le persone selezionate ({count})? Non potranno più accedere.",
+  "bulk.disconnect": "Disconnetti selezionati",
+  "bulk.disconnectAgents":
+    "Disconnettere gli agenti selezionati ({count})? Si fermano subito e serve una nuova connessione.",
+  "bulk.revoke": "Revoca selezionati",
+  "bulk.revokeTokens":
+    "Revocare i token selezionati ({count})? Gli script che li usano smettono subito di funzionare.",
+  "bulk.reason": "Motivo di controllo (facoltativo)",
 } satisfies AgentAdminMessages;

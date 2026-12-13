@@ -257,7 +257,7 @@ describe("Plugin list of Administration", () => {
       "https://panoramax.fr",
     );
     fireEvent.click(screen.getByRole("button", { name: "Accept changes" }));
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Panoramax street photos" })).toBeNull());
   });
 });
 
