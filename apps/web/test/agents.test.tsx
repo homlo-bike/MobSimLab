@@ -316,6 +316,7 @@ describe("AI agents panel (#341)", () => {
 
   it("shows an icon button's name after the pointer rests on it for two seconds", async () => {
     serve();
+    fireEvent.pointerDown(document.body);
     await panel();
     vi.useFakeTimers();
     try {
@@ -326,6 +327,12 @@ describe("AI agents panel (#341)", () => {
       act(() => vi.advanceTimersByTime(200));
       expect(screen.getByRole("tooltip").textContent).toBe("Settings");
       fireEvent.pointerLeave(settings);
+      expect(screen.queryByRole("tooltip")).toBeNull();
+      // Keyboard focus shows it at once.
+      fireEvent.keyDown(document.body, { key: "Tab" });
+      act(() => settings.focus());
+      expect(screen.getByRole("tooltip").textContent).toBe("Settings");
+      act(() => settings.blur());
       expect(screen.queryByRole("tooltip")).toBeNull();
     } finally {
       vi.useRealTimers();
