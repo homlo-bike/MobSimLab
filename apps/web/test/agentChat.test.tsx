@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type AgentChat,
@@ -289,12 +289,12 @@ describe("tabs, mentions, filter and search", () => {
     };
     open(chat({ summary, setSummary }));
     const card = screen.getByTestId("agent-chat-summary");
-    expect(card.textContent).toContain("Summary of earlier messages");
-    expect(card.textContent).toContain("by Coordinator");
-    expect(card.textContent).toContain("3 messages since");
+    expect(card.textContent).toContain("Summary");
+    expect(card.textContent).toContain("Coordinator");
+    expect(card.textContent).toContain("3 new");
     expect(card.textContent).toContain("Ali asked for tram stop checks.");
-    fireEvent.click(screen.getByRole("button", { name: "Edit summary" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Summary of earlier messages" }), {
+    fireEvent.click(within(screen.getByTestId("agent-chat-summary")).getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Summary" }), {
       target: { value: "Ali asked for tram and bus stop checks." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
@@ -317,9 +317,9 @@ describe("tabs, mentions, filter and search", () => {
     // The All tab has no shared summary here.
     expect(screen.queryByTestId("agent-chat-summary")).toBeNull();
     fireEvent.click(screen.getByRole("tab", { name: "Tram agent" }));
-    expect(screen.getByTestId("agent-chat-summary").textContent).toContain("Own summary of Tram agent");
-    fireEvent.click(screen.getByRole("button", { name: "Edit summary" }));
-    fireEvent.change(screen.getByRole("textbox", { name: "Own summary of Tram agent" }), {
+    expect(screen.getByTestId("agent-chat-summary").textContent).toContain("Tram agent: own summary");
+    fireEvent.click(within(screen.getByTestId("agent-chat-summary")).getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Tram agent: own summary" }), {
       target: { value: "Ali wants tram and bus stops checked." },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));

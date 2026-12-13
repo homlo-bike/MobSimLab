@@ -118,10 +118,12 @@ function SummaryCard({
           {(agent || chat.canWriteShared) && (
             <button
               type="button"
-              className="text-xs text-slate-500 hover:text-violet-800"
+              className="rounded p-0.5 text-slate-500 hover:text-violet-800"
+              aria-label={t("agentChat.summary.edit")}
+              title={t("agentChat.summary.edit")}
               onClick={() => setDraft(summary.text)}
             >
-              {t("agentChat.summary.edit")}
+              <PenIcon size={14} />
             </button>
           )}
         </>
