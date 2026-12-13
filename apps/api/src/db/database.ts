@@ -194,6 +194,13 @@ export interface DB {
     body: string;
     created_at: Generated<Date>;
   };
+  /** How far each agent session has read a project's agents chat (migration 0040). */
+  "agent.chat_read": {
+    connection_id: string;
+    project_id: string;
+    last_read_id: string;
+    read_at: Generated<Date>;
+  };
   /** Agents an Admin set up for a person or a group, waiting for each person to accept them (migration 0037). */
   "agent.assignment": {
     id: Generated<string>;

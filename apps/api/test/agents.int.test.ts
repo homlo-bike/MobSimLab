@@ -636,6 +636,20 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(list.body.messages).toEqual([
       expect.objectContaining({ author: "agent", agentName: "Claude", body: "Two are too close" }),
     ]);
+    // The server remembers how far the session read: unread gives only what came since.
+    await as("alice").post(`/api/projects/${home}/agent-chat`, { text: "And the depot" });
+    const fresh = await tool(tokens.access_token, "read_chat_messages", { project_id: home, unread: true });
+    expect(fresh.json.messages.map((m: { text: string }) => m.text)).toEqual([
+      "Two are too close",
+      "And the depot",
+    ]);
+    const again = await tool(tokens.access_token, "read_chat_messages", { project_id: home, unread: true });
+    expect(again.json.messages).toEqual([]);
+    const whole = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      message_ids: [read.json.last_id],
+    });
+    expect(whole.json.messages).toEqual([expect.objectContaining({ text: "Check the bus stops" })]);
     // Another project's chat is out of this session's reach.
     const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
       .project.id as string;
