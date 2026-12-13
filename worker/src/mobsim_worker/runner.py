@@ -42,10 +42,11 @@ CANCEL_CHECK_EVERY_S = 1.0
 
 STOPPED = "the background worker was stopped before the run finished; start it again"
 
+# A resumed simulation keeps when it first started, and reads the steps it has done from its result.
 TAKE = """
-UPDATE simulation.run SET status = 'running', started_at = now()
+UPDATE simulation.run SET status = 'running', started_at = COALESCE(started_at, now())
 WHERE id = %(id)s::uuid AND status = 'queued'
-RETURNING kind, input, network, lines, cancel_requested
+RETURNING kind, input, network, lines, cancel_requested, result
 """
 
 PROGRESS = """
@@ -76,7 +77,16 @@ WHERE id = %(id)s::uuid AND status = 'running'
 
 REPLAY = "INSERT INTO simulation.run_replay (run_id, data) VALUES (%(id)s::uuid, %(data)s)"
 
-CANCELLED = "SELECT cancel_requested OR status <> 'running' FROM simulation.run WHERE id = %(id)s::uuid"
+CANCELLED = """
+SELECT cancel_requested OR status <> 'running', pause_requested FROM simulation.run WHERE id = %(id)s::uuid
+"""
+
+# A part of a simulation's replay; a step run again after a pause replaces its part.
+PART = """
+INSERT INTO simulation.run_replay_part (run_id, part, data)
+SELECT id, %(part)s, %(data)s FROM simulation.run WHERE id = %(id)s::uuid AND status = 'running'
+ON CONFLICT (run_id, part) DO UPDATE SET data = EXCLUDED.data, created_at = now()
+"""
 
 
 class RunReporter:
@@ -103,6 +113,7 @@ class RunReporter:
         self.stop = stop
         self.clock = clock
         self.cancelled = False
+        self.paused = False
         self.lost = False
         self._checked = -CANCEL_CHECK_EVERY_S
         self._closed = threading.Event()
@@ -143,7 +154,7 @@ class RunReporter:
         self.conn.execute(PROGRESS, {"id": self.run_id, "progress": Jsonb(step), "result": Jsonb(result)})
 
     def should_stop(self) -> bool:
-        """Whether to stop: the worker is stopping, the job was lost, or a planner cancelled the run."""
+        """Whether to stop: the worker is stopping, the job was lost, or a planner cancelled or paused it."""
         if self.stop.is_set() or self.lost:
             return True
         now = self.clock()
@@ -151,11 +162,12 @@ class RunReporter:
             self._checked = now
             row = self.conn.execute(CANCELLED, {"id": self.run_id}).fetchone()
             self.cancelled = bool(row is None or row[0])
-        return self.cancelled
+            self.paused = bool(row is not None and row[1])
+        return self.cancelled or self.paused
 
 
 def settle(conn: Connection, run_id: str, status: str, result: Any, error: str | None) -> None:
-    """Settle a running run: done, cancelled or failed."""
+    """Settle a running run: done, paused, cancelled or failed."""
     conn.execute(
         SETTLE,
         {
@@ -173,6 +185,54 @@ def _run_road(
     from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (SUMO is only needed for road runs)
 
     return run_road(settings, scenario, tiles, reporter)
+
+
+def _simulation(
+    conn: Connection,
+    run_id: str,
+    settings: Any,
+    network: str,
+    lines: str,
+    before: Any,
+    reporter: RunReporter,
+    loader: KernelLoader,
+    road: RoadRunner,
+    road_matrices: RoadMatrixLoader | None,
+) -> tuple[str, dict[str, Any]]:
+    """Run a simulation (``jobs/simulation.py``) or go on with a paused one, saving its parts when done.
+
+    The run's ``network`` is ``{"rail": topology or null, "tiles_gz": street tiles}`` and its ``lines``
+    ``{"rail": lines file or null, "road": scenario or null}``.
+    """
+    from mobsim_worker.jobs.simulation import run_simulation  # noqa: PLC0415
+
+    net = json.loads(network or "{}")
+    own = json.loads(lines or "{}")
+    rail: str | None = net.get("rail") or None
+    rail_lines: str = own.get("rail") or ""
+    scenario = own.get("road")
+    tiles: list[str] = []
+    if scenario is not None:
+        from mobsim_worker.jobs.road import demand_matrix  # noqa: PLC0415
+
+        scenario = demand_matrix.resolve(scenario, road_matrices or demand_matrix.db_loader(conn))
+        tiles = street_tiles(network)
+
+    def save_part(name: str, data: bytes) -> None:
+        conn.execute(PART, {"id": run_id, "part": name, "data": data})
+
+    sim = dict(settings.get("simulation") or {})
+    return run_simulation(
+        (lambda n, own_lines=None: loader(n, own_lines or rail_lines)) if rail else None,
+        rail,
+        {**sim, "plan": settings.get("plan"), "params": settings.get("params") or {}},
+        reporter,
+        save_part,
+        road if scenario is not None else None,
+        scenario,
+        tiles,
+        before if isinstance(before, dict) else None,
+    )
 
 
 def process(
@@ -198,7 +258,7 @@ def process(
         road_matrices: Reads the demand run a road run's car matrix comes from; the database by default.
 
     Returns:
-        How the run ended: ``done``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
+        How the run ended: ``done``, ``paused``, ``cancelled``, ``failed``, ``stopped`` or ``skipped``.
     """
     run_id = str(job.data.get("runId", ""))
     row = conn.execute(TAKE, {"id": run_id}).fetchone() if run_id else None
@@ -207,7 +267,7 @@ def process(
         queue.complete(job, {"skipped": "the run is not queued"})
         log.info("run skipped", run=run_id, job=job.id)
         return "skipped"
-    kind, settings, network, lines, cancel_requested = row
+    kind, settings, network, lines, cancel_requested, before = row
     bound = log.bind(run=run_id, job=job.id, kind=kind)
     bound.info("run started")
     started = time.monotonic()
@@ -220,7 +280,7 @@ def process(
     reporter.start()
     try:
         try:
-            if kind not in ("capacity", "sweep", "road", "demand", "calendar", "line_design"):
+            if kind not in ("capacity", "sweep", "road", "demand", "calendar", "line_design", "simulation"):
                 raise ValueError(f"this worker cannot run {kind!r} runs")
             if cancel_requested:
                 settle(conn, run_id, "cancelled", None, None)
@@ -231,6 +291,10 @@ def process(
             replay: bytes | None = None
             if kind == "demand":
                 outcome, result, files = run_demand_job(network, lines, settings, reporter)
+            elif kind == "simulation":
+                outcome, result = _simulation(
+                    conn, run_id, settings, network, lines, before, reporter, loader, road, road_matrices
+                )
             elif kind == "line_design":
                 # numpy and scipy are in the worker's `demand` extra, like AequilibraE: imported only here.
                 from mobsim_worker.jobs.line_design import (  # noqa: PLC0415
@@ -291,13 +355,20 @@ def process(
                 "run done",
                 seconds=took(),
                 verdict=(
-                    (result.get("run") or {}).get("verdict")
+                    result.get("verdict")
+                    if kind == "simulation"
+                    else (result.get("run") or {}).get("verdict")
                     if kind not in ("road", "demand", "line_design")
                     else None
                 ),
                 variants=len(result.get("variants", [])),
             )
             return "done"
+        if reporter.paused and not reporter.cancelled and not stop.is_set() and not reporter.lost:
+            settle(conn, run_id, "paused", result, None)
+            queue.complete(job, {"status": "paused"})
+            bound.info("run paused", seconds=took(), steps_done=len(result.get("steps_done") or []))
+            return "paused"
         if reporter.cancelled and not stop.is_set() and not reporter.lost:
             settle(conn, run_id, "cancelled", result, None)
             queue.complete(job, {"status": "cancelled"})

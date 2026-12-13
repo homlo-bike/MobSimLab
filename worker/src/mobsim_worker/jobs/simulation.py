@@ -1,0 +1,269 @@
+"""Simulations of the Sim Lab: the whole system run on the server, saved with the project.
+
+A simulation runs either one period of a day (a test) or the **full simulation**: every simulation year, every
+day type and the whole service day. It chains the engines the Sim Lab already has, one step at a time:
+
+* ``calendar``: the rail service of each day type over its service day, with the weather variants, expanded
+  over the simulation years (``jobs/calendar.py``). The day figures (vehicle-km, passengers, energy, cost)
+  come from the web app; without the ridership estimate the passengers come as null.
+* ``movement`` per day type: where every train is, frame by frame, over the service day, as planned and run
+  without random delays (the kernel's replay). Saved as a part of the run, for the replay of any day of the
+  simulation years: a day shows the movement of its day type.
+* ``capacity`` per period of the day, when *Find maximum capacity* is on: the period run with the frequency
+  sweep of every line (``jobs/capacity.py``). In a test of one period, that period is run with or without it.
+* ``road`` per street peak, when *Simulate street peaks* is on: the street lines and the background traffic in
+  SUMO (``jobs/road/job.py``), with conflicts between vehicles when *Count conflicts* is on. Its replay is
+  saved as a part of the run.
+
+Each finished step is listed in the result (``steps_done``) with what it found, so a paused run that is
+started again goes on with the next step instead of starting over. Pausing and stopping take effect between
+steps, or inside a step where the engine asks (the rail kernel between its runs, SUMO as it simulates); a
+step cut short is run again on resume.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+from collections.abc import Callable, Mapping
+from typing import Any
+
+from mobsim_worker.jobs.calendar import DAY_TYPES, run_calendar
+from mobsim_worker.jobs.capacity import CapacityKernel, Outcome, Reporter, run_capacity
+from mobsim_worker.jobs.sweep import VERDICTS
+
+#: Seconds between two frames of the rail movement.
+DEFAULT_FRAME_S = 10.0
+
+#: Builds the kernel for a network (JSON text, or the example's name) and, when given, its own service lines.
+KernelFactory = Callable[..., CapacityKernel]
+
+#: Runs a road simulation: settings, scenario, street tiles, reporter → outcome, result, gzipped replay.
+RoadRunner = Callable[[Any, Any, list[str], Any], tuple[str, dict[str, Any], bytes | None]]
+
+#: Saves a part of the run (its name and gzipped JSON) as soon as its step is done.
+SavePart = Callable[[str, bytes], None]
+
+
+class _StepReporter:
+    """Passes a step's own progress on with the simulation's step number, so the console shows both."""
+
+    def __init__(self, outer: Reporter, step: dict[str, Any], result: dict[str, Any]) -> None:
+        self.outer = outer
+        self.step = step
+        self.result = result
+
+    def report(self, step: dict[str, Any], result: dict[str, Any]) -> None:
+        self.outer.report({**self.step, "detail": step}, self.result)
+
+    def should_stop(self) -> bool:
+        return self.outer.should_stop()
+
+
+def steps_of(settings: Mapping[str, Any], has_rail: bool, has_road: bool) -> list[dict[str, Any]]:
+    """The steps of a simulation, in the order they run.
+
+    Args:
+        settings: The stored input: ``scope`` (``full``, or ``period`` with ``from_s`` and ``to_s``),
+            ``checks`` (``max_capacity``, ``ridership``, ``street_peaks``, ``conflicts``), ``plan`` (the
+            calendar plan), ``periods`` (the periods of the day: ``id``, ``from_s``, ``to_s``) and
+            ``street_peaks`` (same).
+        has_rail: Whether the project has rail service to run.
+        has_road: Whether the run has street lines and street tiles for the road simulator.
+
+    Returns:
+        Each step's ``key`` (unique, for resuming), ``kind`` and what it runs.
+    """
+    checks = settings.get("checks") or {}
+    scope = settings.get("scope") or {"kind": "full"}
+    steps: list[dict[str, Any]] = []
+    if scope.get("kind") == "period":
+        window = {"from_s": float(scope["from_s"]), "to_s": float(scope["to_s"])}
+        if has_rail:
+            steps.append({"key": "capacity:test", "kind": "capacity", "period": "test", **window})
+            steps.append({"key": "movement:test", "kind": "movement", "day_type": "weekday", **window})
+        if has_road and checks.get("street_peaks"):
+            steps.append({"key": "road:test", "kind": "road", "peak": "test", **window})
+        return steps
+    plan = settings.get("plan") or {}
+    if plan and (has_rail or plan.get("periods")):
+        steps.append({"key": "calendar", "kind": "calendar"})
+    if has_rail:
+        counted = {
+            k.split(".", 1)[0]
+            for p in plan.get("periods") or []
+            for k, n in p["counts"].items()
+            if float(n) > 0
+        }
+        for dt in DAY_TYPES:
+            if dt in counted and dt in (plan.get("day_types") or {}):
+                d = plan["day_types"][dt]
+                steps.append(
+                    {
+                        "key": f"movement:{dt}",
+                        "kind": "movement",
+                        "day_type": dt,
+                        "from_s": float(d["from_s"]),
+                        "to_s": float(d["to_s"]),
+                    }
+                )
+        if checks.get("max_capacity"):
+            for p in settings.get("periods") or []:
+                steps.append(
+                    {
+                        "key": f"capacity:{p['id']}",
+                        "kind": "capacity",
+                        "period": str(p["id"]),
+                        "from_s": float(p["from_s"]),
+                        "to_s": float(p["to_s"]),
+                    }
+                )
+    if has_road and checks.get("street_peaks"):
+        for p in settings.get("street_peaks") or []:
+            steps.append(
+                {
+                    "key": f"road:{p['id']}",
+                    "kind": "road",
+                    "peak": str(p["id"]),
+                    "from_s": float(p["from_s"]),
+                    "to_s": float(p["to_s"]),
+                }
+            )
+    return steps
+
+
+def run_simulation(
+    factory: KernelFactory | None,
+    network: str | None,
+    settings: Mapping[str, Any],
+    reporter: Reporter,
+    save_part: SavePart,
+    road: RoadRunner | None = None,
+    scenario: Mapping[str, Any] | None = None,
+    tiles: list[str] | None = None,
+    before: Mapping[str, Any] | None = None,
+) -> tuple[Outcome, dict[str, Any]]:
+    """Run a simulation, or go on with a paused one.
+
+    Args:
+        factory: Builds the rail kernel for the network and, for a day type with its own times, its own lines;
+            None when the project has no rail service.
+        network: The rail network (JSON text), or None.
+        settings: The stored input (see ``steps_of``); ``params`` are the rail settings (``CapacityParams``)
+            and ``road`` the road simulator's (``warmup_s``, ``seed``, ``step_s``); ``frame_s`` the seconds
+            between frames of the rail movement.
+        reporter: Gets the progress after every step and says when to stop (cancelled, paused, or the worker
+            is stopping).
+        save_part: Saves the movement of a day type or the replay of a street peak as soon as it is done.
+        road: Runs the road simulator; None when the worker has none.
+        scenario: The road simulator's scenario (street lines, depots, street setup, traffic), or None.
+        tiles: The street tiles the scenario needs.
+        before: The result saved when the run was paused: its finished steps are not run again.
+
+    Returns:
+        ``"done"`` or ``"stopped"``, with the result: ``steps`` (every step, in order), ``steps_done`` (their
+        keys), ``calendar`` (the calendar run's result), ``capacity`` (per period), ``road`` (per street
+        peak, without its replay), ``parts`` (the saved parts' names) and ``verdict`` (the worst of the rail
+        verdicts, or null).
+    """
+    checks = settings.get("checks") or {}
+    has_rail = factory is not None and network is not None
+    has_road = road is not None and scenario is not None and bool(tiles)
+    steps = steps_of(settings, has_rail, has_road)
+    prior = dict(before or {})
+    result: dict[str, Any] = {
+        "steps": [{k: v for k, v in s.items() if k != "key"} | {"key": s["key"]} for s in steps],
+        "steps_done": list(prior.get("steps_done") or []),
+        "calendar": prior.get("calendar"),
+        "capacity": dict(prior.get("capacity") or {}),
+        "road": dict(prior.get("road") or {}),
+        "parts": list(prior.get("parts") or []),
+        "checks": {
+            k: bool(checks.get(k)) for k in ("max_capacity", "ridership", "street_peaks", "conflicts")
+        },
+        "verdict": prior.get("verdict"),
+    }
+    params = {k: v for k, v in dict(settings.get("params") or {}).items() if k not in ("from_s", "to_s")}
+    frame_s = float(settings.get("frame_s") or DEFAULT_FRAME_S)
+    kernels: dict[str | None, CapacityKernel] = {}
+
+    def kernel(own: str | None = None) -> CapacityKernel:
+        if own not in kernels:
+            kernels[own] = factory(network, own) if own is not None else factory(network)  # type: ignore[misc]
+        return kernels[own]
+
+    total = len(steps)
+    for n, step in enumerate(steps, start=1):
+        if step["key"] in result["steps_done"]:
+            continue
+        if reporter.should_stop():
+            return "stopped", result
+        shown = {"step": step["kind"], "key": step["key"], "n": n, "total": total}
+        reporter.report(shown, result)
+        inner = _StepReporter(reporter, shown, result)
+        kind = step["kind"]
+        if kind == "calendar":
+            outcome, cal = run_calendar(
+                (lambda net, own=None: kernel(own)) if has_rail else None,
+                {"params": params, "plan": settings["plan"]},
+                inner,
+                network if has_rail else None,
+            )
+            if outcome != "done":
+                return "stopped", result
+            result["calendar"] = cal
+        elif kind == "movement":
+            own = None
+            if step["key"] != "movement:test":
+                own = settings["plan"]["day_types"].get(step["day_type"], {}).get("lines")
+            text = kernel(own).replay(
+                json.dumps({**params, "from_s": step["from_s"], "to_s": step["to_s"]}), frame_s
+            )
+            name = f"movement-{step['day_type']}" if step["key"] != "movement:test" else "movement-test"
+            save_part(name, gzip.compress(text.encode()))
+            result["parts"].append(name)
+        elif kind == "capacity":
+            sweep = bool(checks.get("max_capacity"))
+            outcome, cap = run_capacity(
+                kernel(), {**params, "from_s": step["from_s"], "to_s": step["to_s"]}, sweep, inner
+            )
+            if outcome != "done":
+                return "stopped", result
+            result["capacity"][step["period"]] = cap
+        elif kind == "road":
+            wanted = dict(scenario or {})
+            if checks.get("conflicts"):
+                wanted["conflicts"] = wanted.get("conflicts") or {}
+            else:
+                wanted.pop("conflicts", None)
+            road_settings = {
+                "params": {**dict(settings.get("road") or {}), "from_s": step["from_s"], "to_s": step["to_s"]}
+            }
+            if road is None:  # steps_of leaves road steps out without a road simulator
+                continue
+            ended, found, replay = road(road_settings, wanted, list(tiles or []), inner)
+            if ended != "done":
+                return "stopped", result
+            result["road"][step["peak"]] = found
+            if replay is not None:
+                name = f"road-{step['peak']}"
+                save_part(name, replay)
+                result["parts"].append(name)
+        result["steps_done"].append(step["key"])
+        result["verdict"] = _verdict(result)
+        reporter.report({**shown, "done": True}, result)
+    return "done", result
+
+
+def _verdict(result: Mapping[str, Any]) -> str | None:
+    """The worst rail verdict found so far: the calendar's and each period's."""
+    found: list[str] = []
+    cal = result.get("calendar") or {}
+    if (cal.get("run") or {}).get("verdict"):
+        found.append(cal["run"]["verdict"])
+    for cap in (result.get("capacity") or {}).values():
+        v = ((cap or {}).get("run") or {}).get("verdict")
+        if v:
+            found.append(v)
+    known = [v for v in found if v in VERDICTS]
+    return max(known, key=VERDICTS.index) if known else (found[0] if found else None)

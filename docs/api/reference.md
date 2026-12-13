@@ -2860,7 +2860,7 @@ Answer `200` (application/json): OK.
 
 Start a run on the background worker
 
-Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run.
+Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -2896,6 +2896,13 @@ Body (JSON):
 | *one of, form 5* | | | |
 | `kind` | "line_design" | yes |  |
 | `params` | object | yes |  |
+| *one of, form 6* | | | |
+| `kind` | "simulation" | yes |  |
+| `network` | object \\| object \\| null | yes |  |
+| `params` | object | yes |  |
+| `plan` | object | yes |  |
+| `simulation` | object | yes |  |
+| `scenario` | object \\| null | yes |  |
 
 Answer `201` (application/json): OK.
 
@@ -2927,7 +2934,7 @@ Answer `200` (application/json): OK.
 
 ### `POST /api/projects/{id}/simulation-runs/{runId}/cancel`
 
-Stop a queued or running run
+Stop a queued, running or paused run
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -2972,6 +2979,35 @@ Body (JSON):
 
 Answer `200` (application/json): The scenarios made and the scenarios drawing's new version.
 
+### `GET /api/projects/{id}/simulation-runs/{runId}/parts/{part}`
+
+A saved part of a simulation's replay
+
+The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `runId` | path | string | yes |  |
+| `part` | path | string | yes |  |
+
+Answer `200` (application/octet-stream): OK.
+
+### `POST /api/projects/{id}/simulation-runs/{runId}/pause`
+
+Pause a simulation after the step it is on
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `runId` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/projects/{id}/simulation-runs/{runId}/replay`
 
 The replay of a road run
@@ -2990,6 +3026,19 @@ Answer `200` (application/octet-stream): OK.
 ### `POST /api/projects/{id}/simulation-runs/{runId}/rerun`
 
 Run a saved run again with the same network and settings, replacing its result
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `runId` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `POST /api/projects/{id}/simulation-runs/{runId}/resume`
+
+Resume a paused simulation with its next step
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
