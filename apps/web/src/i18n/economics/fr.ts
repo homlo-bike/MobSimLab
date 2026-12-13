@@ -647,7 +647,7 @@ export const economicsFr = {
   "apr.tile.bcrCore": "de base, sans bénéfices élargis : {bcr}",
   "apr.col.enpvCore": "VANE, de base",
   "apr.col.bcrCore": "Ratio bénéfices-coûts, de base",
-  "apr.bd.enpvCore": "VANE sans bénéfices élargis (de base)",
+  "apr.bd.enpvCore": "VANE, de base",
   "apr.test.growth-high":
     "Forte croissance économique : la fréquentation et la valeur du temps croissent plus vite",
   "apr.test.growth-low":
@@ -656,7 +656,7 @@ export const economicsFr = {
   "apr.stage.1": "Concept",
   "apr.stage.2": "Avant-projet",
   "apr.stage.3": "Projet détaillé avec analyse des risques",
-  "apr.bd.uplift": "Majoration pour biais d'optimisme sur la construction et les renouvellements",
+  "apr.bd.uplift": "Majoration pour biais d'optimisme",
   "apr.capexRange":
     "Coût de construction avec majoration, non actualisé: P10 {p10}, P50 {p50}, P80 {p80}, P90 {p90}.",
   "apr.group.testRates": "Taux d'actualisation d'autres guides (tests standard)",
@@ -743,11 +743,10 @@ export const economicsFr = {
   "apr.col.library": "Bibliothèque bas – moyen – haut",
   "apr.col.project": "Ce projet",
   "apr.buildRun": "construction + exploitation",
-  "apr.bd.user": "Bénéfices des usagers : temps, confort et argent économisés (exécution de la demande)",
-  "apr.bd.external":
-    "Véhicules-km évités : air, bruit, accidents et congestion, adaptés au pays ; moins la pollution de l'air des nouveaux bus diesel",
-  "apr.bd.capital": "Construction et renouvellements, moins la valeur résiduelle",
-  "apr.bd.title": "Bénéfices face aux coûts, toutes lignes",
+  "apr.bd.user": "Bénéfice des usagers",
+  "apr.bd.external": "Moins de véhicules-km",
+  "apr.bd.capital": "Construction et renouvellements",
+  "apr.bd.title": "Bénéfices vs coûts",
   "apr.bd.note":
     "Cas moyen, actualisé sur {build} années de construction et {period} années d'exploitation. Les recettes comptent comme bénéfice car les bénéfices des usagers sont calculés hors tarif payé.",
   "apr.asTable": "Afficher sous forme de tableau",
@@ -816,15 +815,14 @@ export const economicsFr = {
   "apr.perTonne": "{v} par tonne de CO2e",
   "apr.perTonneUnit": "{currency} par tonne de CO2e en 2030 (taux de change)",
   "apr.item.carbon": "Climat, net",
-  "apr.bd.carbonCar": "Climat : gaz à effet de serre des véhicules-km évités",
-  "apr.bd.carbonService": "Climat : émissions de l'électricité et du carburant du nouveau service",
-  "apr.bd.carbonBuild": "Climat : émissions de la construction de la ligne",
+  "apr.bd.carbonCar": "Climat: voitures-km évités",
+  "apr.bd.carbonService": "Climat: émissions du service",
+  "apr.bd.carbonBuild": "Climat: construction",
   "apr.item.health": "Santé par la marche",
-  "apr.bd.health":
-    "Santé : les usagers qui conduisaient vont à pied vers les arrêts et en reviennent (OMS HEAT)",
-  "apr.bd.healthOff": "Santé par la marche : non comptée (préférences du projet)",
+  "apr.bd.health": "Santé par la marche",
+  "apr.bd.healthOff": "Santé: non compté",
   "apr.col.health": "Santé",
-  "apr.bd.fuelTax": "Taxe sur les carburants perdue sur les voitures-km évités",
+  "apr.bd.fuelTax": "Taxe sur les carburants perdue",
   "apr.bd.fuelTaxNote":
     "Un transfert, hors VANE : un coût pour le budget public dans le ratio au coût net pour l'État. 0 tant que vous n'entrez pas la taxe sur les carburants.",
   "apr.note.noWalk":
@@ -834,11 +832,10 @@ export const economicsFr = {
   "apr.choice.health.1": "Compté",
   "apr.item.crowding": "Moins d'affluence",
   "apr.item.reliability": "Fiabilité",
-  "apr.bd.crowding":
-    "Affluence : temps à bord pondéré par le remplissage des véhicules, par rapport au scénario de base",
-  "apr.bd.crowdingOff": "Affluence : non comptée (préférences du projet)",
-  "apr.bd.reliability": "Fiabilité : dispersion des retards, par rapport au scénario de base (TAG A1.3)",
-  "apr.bd.reliabilityOff": "Fiabilité : non comptée (préférences du projet)",
+  "apr.bd.crowding": "Moins d'affluence",
+  "apr.bd.crowdingOff": "Affluence: non compté",
+  "apr.bd.reliability": "Fiabilité",
+  "apr.bd.reliabilityOff": "Fiabilité: non compté",
   "apr.col.crowding": "Affluence",
   "apr.col.reliability": "Fiabilité",
   "apr.group.crowdRel": "Affluence et fiabilité par rapport à un scénario de base",
@@ -983,8 +980,7 @@ export const economicsFr = {
     "L'électricité du nouveau service est comptée au réseau du pays, {value} kg CO2e par kWh (Our World in Data, d'après Ember).",
   "apr.gridFrom.library":
     "Le réseau du pays n'est pas connu : l'électricité du nouveau service est comptée à la valeur de la bibliothèque, {value} kg CO2e par kWh.",
-  "apr.bd.userPrev":
-    "Avantage des usagers : temps porte à porte gagné par rapport aux modes antérieurs des voyageurs",
+  "apr.bd.userPrev": "Bénéfice du report modal",
   "apr.item.shadow": "Importations au taux de change fictif",
   "apr.note.noRegion":
     "Le pays du projet n'a pas de région Banque mondiale, on ignore donc ce que les voyageurs utilisaient avant : l'évaluation compte les voitures-km évitées de la simulation de demande.",
