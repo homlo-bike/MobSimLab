@@ -1,5 +1,8 @@
+import { JoinIcon, SplitIcon } from "../../shell/icons";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
+import { MapToolButton, MapToolGroup } from "../../map/MapTools";
 import type { RailTool } from "./RailPanel";
 
 const TOOLS: { id: RailTool; label: MessageKey; key: string; icon: string }[] = [
@@ -9,7 +12,6 @@ const TOOLS: { id: RailTool; label: MessageKey; key: string; icon: string }[] = 
   { id: "turnout", label: "rail.tool.turnout", key: "B", icon: "M6 21V3m0 10c0-4 4-6 12-10" },
   { id: "crossover", label: "rail.tool.crossover", key: "X", icon: "M6 21V3m12 18V3M6 17l12-10" },
   { id: "signal", label: "rail.tool.signal", key: "G", icon: "M12 21v-9m-3-9h6v9H9zM12 6v.01M12 9v.01" },
-  { id: "split", label: "rail.tool.split", key: "K", icon: "M3 12h7m4 0h7M10 7v10m4-10v10" },
   {
     id: "takeover",
     label: "rail.tool.takeover",
@@ -23,52 +25,62 @@ const TOOLS: { id: RailTool; label: MessageKey; key: string; icon: string }[] = 
     icon: "M3 9h7l4 6h7M3 15h7m4-6h7M12 4v3m0 10v3",
   },
   {
-    id: "pan",
-    label: "rail.tool.pan",
-    key: "H",
-    icon: "M12 3v18M3 12h18M12 3l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3",
-  },
-  {
     id: "line",
     label: "rail.tool.line",
     key: "L",
     icon: "M4 18c4 0 4-12 8-12s4 12 8 12M4 18h.01M12 6h.01M20 18h.01",
   },
 ];
+/** Split: a track cut in two. Join: two tracks made one. */
 
 interface Props {
+  map: MapLibreMap | null;
   tool: RailTool;
   onTool: (t: RailTool) => void;
+  /** Whether one or more tracks are selected: Split and Join work on them only. */
+  tracksSelected: boolean;
+  /** Merge the selected tracks connected end to end. */
+  onJoin: () => void;
 }
 
-/** Purpose: floating railway tool palette in the top-left corner of the map. */
-export function RailToolPalette({ tool, onTool }: Props) {
+/**
+ * Purpose: the railway tools as icon buttons under the map's zoom and north buttons. Split and Join are enabled only
+ * while tracks are selected: Split cuts the track clicked next and goes back to Select; Join merges at once.
+ */
+export function RailToolPalette({ map, tool, onTool, tracksSelected, onJoin }: Props) {
   const { t: tr } = useI18n();
+  const button = (x: (typeof TOOLS)[number]) => (
+    <MapToolButton
+      key={x.id}
+      label={tr(x.label)}
+      shortcut={x.key}
+      icon={x.icon}
+      pressed={tool === x.id}
+      onClick={() => onTool(x.id)}
+    />
+  );
   return (
-    <div
-      role="toolbar"
-      aria-label={tr("rail.tools")}
-      className="pointer-events-auto absolute top-3 left-3 z-10 w-52 rounded-lg bg-white p-1 text-sm shadow-lg"
-    >
-      {TOOLS.map((t) => (
-        <button
-          data-separated={t.id === "line" ? "" : undefined}
-          key={t.id}
-          type="button"
-          aria-pressed={tool === t.id}
-          title={`${tr(t.label)} (${t.key})`}
-          onClick={() => onTool(t.id)}
-          className={`flex w-full items-center gap-2 rounded px-2 py-1.5 text-start ${
-            t.id === "line" ? "mt-1 border-t border-slate-200 pt-2 font-medium" : ""
-          } ${tool === t.id ? "bg-emerald-800 text-white" : "hover:bg-slate-100"}`}
-        >
-          <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-2" aria-hidden="true">
-            <path d={t.icon} strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span className="flex-1">{tr(t.label)}</span>
-          <kbd className="text-xs opacity-60">{t.key}</kbd>
-        </button>
-      ))}
-    </div>
+    <MapToolGroup map={map} label={tr("rail.tools")} order={20}>
+      {TOOLS.slice(0, 6).map(button)}
+      <MapToolButton
+        label={tr("layout.rail.split")}
+        disabledLabel={tr("layout.rail.selectFirst")}
+        shortcut="K"
+        icon={<SplitIcon size={17} />}
+        pressed={tool === "split"}
+        disabled={!tracksSelected}
+        testId="rail-split"
+        onClick={() => onTool("split")}
+      />
+      <MapToolButton
+        label={tr("layout.rail.join")}
+        disabledLabel={tr("layout.rail.selectFirst")}
+        icon={<JoinIcon size={17} />}
+        disabled={!tracksSelected}
+        testId="rail-join"
+        onClick={onJoin}
+      />
+      {TOOLS.slice(6).map(button)}
+    </MapToolGroup>
   );
 }

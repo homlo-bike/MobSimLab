@@ -16,7 +16,7 @@ export const populationIt = {
   "pop.primary.hint":
     "La mappa del rumore, l’analisi pedonale e le tabelle dei benefici leggono questo livello.",
   "pop.primary.live": "WorldPop, letto in tempo reale per ogni area (predefinito)",
-  "pop.import.title": "Importa per l’area del progetto",
+  "pop.import.title": "Importa popolazione",
   "pop.import.source": "Fonte",
   "pop.import.worldpop": "WorldPop (constrained, 100 m)",
   "pop.import.ghsl": "GHSL GHS-POP (JRC)",
@@ -60,7 +60,7 @@ export const populationIt = {
   "pop.upload.noZones": "Carica prima zone GeoJSON con un campo identificativo di zona.",
   "pop.upload.send": "Carica",
   "pop.upload.sending": "Caricamento e lettura del file…",
-  "pop.layers.title": "Livelli",
+  "pop.layers.title": "Livelli della popolazione",
   "pop.layers.none": "Ancora nessun livello di popolazione.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

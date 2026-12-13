@@ -1,5 +1,4 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import type { ZoneMapInput } from "../features/appraisal/zoneMap";
 import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
 import { railValues, setProjectRailRules } from "../features/railways/projectRules";
@@ -85,12 +84,15 @@ import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { LonLat, Pier } from "../kits/types";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
+import { MapDataPanel } from "../features/geodata/MapDataPanel";
+import { MapToolButton, MapToolGroup } from "../map/MapTools";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
   CargoBikeIcon,
   CheckCircleIcon,
+  CloseIcon,
   ErrorIcon,
   GearIcon,
   LayersIcon,
@@ -137,7 +139,7 @@ import {
 } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
-import type { CoreTab, Tab } from "../shell/route";
+import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { TopBar } from "../shell/TopBar";
@@ -1082,15 +1084,9 @@ export function Workspace({
     } satisfies StreetLinesDoc);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `drawings.set` is read when the lines need ids or colours
   }, [drawings.loaded, editable, streetLines]);
-  // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
+  // No line is open until one is picked or Create line is pressed, so its settings only show for it.
   const editedStreet: number | null =
-    streetIndex === SUGGEST_LINES
-      ? null
-      : streetIndex === null
-        ? savedStreet.length === 0
-          ? 0
-          : null
-        : Math.min(streetIndex, savedStreet.length);
+    streetIndex === SUGGEST_LINES || streetIndex === null ? null : Math.min(streetIndex, savedStreet.length);
   const switchStreet = (i: number | null) => {
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
@@ -1287,11 +1283,14 @@ export function Workspace({
     const Icon = tabIcon(x);
     return <Icon size={size} />;
   };
+  // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
+  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x));
+  const barTab = tab === "story" ? "simulator" : tab;
   const tabs = (
     <TopTabs
       projectId={projectId}
-      tabs={projectTabs}
-      tab={tab}
+      tabs={barTabs}
+      tab={barTab}
       onTab={onTab}
       label={tabLabel}
       icon={tabIconAt}
@@ -1312,8 +1311,7 @@ export function Workspace({
         setBuild(w.view);
       else if (w.tab === "simulator" && ["test", "journey", "road", "calendar"].includes(w.view))
         setSim(w.view as SimView);
-      else if (w.tab === "gis" && ["streets", "regions", "zones", "population", "data"].includes(w.view))
-        setGis(w.view as GisView);
+      else if (w.tab === "gis" && ["streets", "regions", "zones"].includes(w.view)) setGis(w.view as GisView);
     }
     const b = shapeBounds(w.shape);
     if (map && b)
@@ -1436,7 +1434,7 @@ export function Workspace({
   );
 
   const bottomTabs = (
-    <BottomTabs tabs={projectTabs} tab={tab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
+    <BottomTabs tabs={barTabs} tab={barTab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
   );
 
   // The whole published network for the benefit tables, with the cost tables' line ids.
@@ -1454,8 +1452,6 @@ export function Workspace({
   // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
   const [accessResult, setAccessResult] = useState<AccessResult | null>(null);
-  // What the appraisal last handed the GIS tab's map of where the benefits land (#315).
-  const [zoneMap, setZoneMap] = useState<ZoneMapInput | null>(null);
   const usedRidership = useMemo(() => {
     if (!runRidership?.departures) return runRidership;
     const w = periodWindows(preferences);
@@ -1596,17 +1592,17 @@ export function Workspace({
         <ConsoleNotice
           id="project.liveData"
           kind="suggestion"
-          source={t("tab.gis")}
+          source={t("data.title")}
           text={t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
             tiles: liveData.tiles,
             heights: liveData.heights,
           })}
           actions={[
-            ...(tab !== "gis"
+            ...(tab !== "preferences"
               ? [
                   {
                     label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    run: () => onTab("gis"),
+                    run: () => onTab("preferences"),
                   },
                 ]
               : []),
@@ -1626,6 +1622,18 @@ export function Workspace({
             <LayerStackContext.Provider value={stackState}>
               <MapView onReady={setMap} legends={legends} />
             </LayerStackContext.Provider>
+            {/* Story mode: a button under the Sim Lab map's zoom and north buttons switches to the story and back. */}
+            {project && (tab === "simulator" || tab === "story") && !storyShown && (
+              <MapToolGroup map={map} label={t("story.title")}>
+                <MapToolButton
+                  label={tab === "story" ? t("layout.storyExit") : t("layout.story")}
+                  icon={tab === "story" ? <CloseIcon size={17} /> : <StoryIcon size={17} />}
+                  pressed={tab === "story"}
+                  testId="story-mode"
+                  onClick={() => onTab(tab === "story" ? "simulator" : "story")}
+                />
+              </MapToolGroup>
+            )}
             {storyShown && (
               <Suspense fallback={null}>
                 <StoryPresenter
@@ -1693,8 +1701,8 @@ export function Workspace({
               />
             )}
             {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
-              read-only: the GIS tab's street setup tool draws it itself, with its editing tools on top. */}
-            {project && drawings.loaded && onMap && !(tab === "gis" && gis === "streets") && (
+              read-only: on the GIS tab the street setup tool draws it itself, with its editing tools on top. */}
+            {project && drawings.loaded && onMap && tab !== "gis" && (
               <Suspense fallback={null}>
                 <StreetLayoutLayer
                   map={map}
@@ -1798,11 +1806,8 @@ export function Workspace({
                 panel={panel}
                 regions={regions}
                 regionCurrency={currency?.code ?? costInfo?.currency ?? null}
-                geodata={geodata}
                 networkTimetable={networkTimetable}
                 preferences={preferences}
-                population={population}
-                setPopulationVersion={setPopulationVersion}
                 setups={setups}
                 changeSetups={changeSetups}
                 junctionSetups={junctionSetups}
@@ -1905,6 +1910,14 @@ export function Workspace({
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
                 chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
+                mapData={
+                  <MapDataPanel
+                    key={projectId}
+                    api={geodata}
+                    onOsmImport={(id) => setDataProject(projectId, id)}
+                    onTerrainImports={setTerrainImports}
+                  />
+                }
                 imports={
                   drawings.loaded && editable ? (
                     <Suspense fallback={null}>
@@ -2004,7 +2017,6 @@ export function Workspace({
             onBenefitEstimate={onBenefitEstimate}
             usedRidership={usedRidership}
             accessResult={accessResult}
-            onZoneMap={setZoneMap}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
             setups={setups}
@@ -2056,8 +2068,6 @@ export function Workspace({
                   { id: "streets", label: t("gis.streetsView"), chosen: gis === "streets" },
                   { id: "regions", label: t("gis.regionsView"), chosen: gis === "regions" },
                   { id: "zones", label: t("gis.zonesView"), chosen: gis === "zones" },
-                  { id: "population", label: t("gis.populationView"), chosen: gis === "population" },
-                  { id: "data", label: t("gis.dataView"), chosen: gis === "data" },
                 ]}
               />
             )}
@@ -2156,13 +2166,11 @@ export function Workspace({
                   preferences={preferences}
                   junctionSetups={junctionSetups}
                   results={results}
-                  pluginSaved={pluginSaved}
-                  roadRuns={roadRuns}
+                  population={population}
+                  setPopulationVersion={setPopulationVersion}
                   networkTimetable={networkTimetable}
                   benefitsApi={benefitsApiOfProject}
                   onAccess={setAccessResult}
-                  accessResult={accessResult}
-                  zoneMap={zoneMap}
                 />
               )}
               {tab === "story" && (

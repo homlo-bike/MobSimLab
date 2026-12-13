@@ -28,6 +28,7 @@ import { pluginsSw } from "./plugins/sw";
 import { mapLayersSw } from "./map-layers/sw";
 import { otherProjectsSw } from "./other-projects/sw";
 import { storySw } from "./story/sw";
+import { layoutSw } from "./layout/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -304,7 +305,7 @@ export const sw: Messages = {
   "drawing.regions": "maeneo",
 
   "tab.label": "Mradi",
-  "tab.simulator": "Kiigaji",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Unda",
   "tab.schematic": "Mchoro",
   "tab.gis": "GIS",
@@ -622,7 +623,7 @@ export const sw: Messages = {
   "print.intro": "Ripoti yenye jina la mradi na tarehe ya leo.",
   "print.include": "Jumuisha",
   "print.map": "Ramani, kama inavyoonekana sasa",
-  "print.mapHidden": "Fungua kichupo cha Kiigaji, Unda au GIS ili kujumuisha ramani.",
+  "print.mapHidden": "Fungua kichupo cha Sim Lab, Unda au GIS ili kujumuisha ramani.",
   "print.tables": "Majedwali ya gharama",
   "print.pdfHint":
     "Ili kuhifadhi PDF, chagua “Hifadhi kama PDF” kama printa katika kidirisha kinachofunguka.",
@@ -659,5 +660,6 @@ export const sw: Messages = {
   ...mapLayersSw,
   ...otherProjectsSw,
   ...storySw,
+  ...layoutSw,
   ...pluginAdminSw,
 };

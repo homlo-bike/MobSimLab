@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** tr messages of the reworked project layout; see ./en.ts. */
+export const layoutTr: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Hikâye modu",
+  "layout.storyExit": "Hikâye modundan çık",
+  "layout.street.create": "Hat oluştur",
+  "layout.street.close": "Hattı kapat",
+  "layout.rail.split": "Hattı böl",
+  "layout.rail.join": "Hatları birleştir",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "Seçili hattı ikiye bölünmesi gereken yerden tıklayın.",
+  "layout.rail.joined": "Hatlar {a} hattında birleştirildi.",
+  "layout.rail.changeoverOnEnd": "Sistem geçişi bir hat ucuna konur: bir hattın ucuna tıklayın.",
+  "layout.setup.latchHint": "Seçmek için sokaklara veya kavşaklara tıklayın; çıkarmak için yeniden tıklayın.",
+  "layout.reg.searchButton": "Ara",
+  "layout.reg.searching": "“{query}” aranıyor…",
+  "layout.acc.osmTitle": "OpenStreetMap’ten yerler",
+  "layout.acc.osmHint": "Hangi yer türlerinin fırsat sayılacağını seçin.",
+  "layout.acc.pointsTitle": "Haritadaki noktalarınız",
+  "layout.acc.pointsHint":
+    "Harita verisinde olmayan yerleri, örneğin bir klinik, okul ya da büyük bir işvereni, ne olduklarıyla birlikte ekleyin.",
+  "layout.acc.addPoint": "Hedef noktası ekle",
+  "layout.acc.placing": "Yerin bulunduğu noktada haritaya tıklayın (durdurmak için Esc)",
+  "layout.acc.newPoint": "Yeni hedef noktası",
+  "layout.acc.category": "Ne olduğu",
+  "layout.acc.description": "Açıklama",
+  "layout.acc.savePoint": "Nokta ekle",
+  "layout.acc.removePoint": "{name} kaldır",
+  "layout.acc.cat.health": "Sağlık",
+  "layout.acc.cat.education": "Eğitim",
+  "layout.acc.cat.work": "İş",
+  "layout.acc.cat.shopping": "Alışveriş",
+  "layout.acc.cat.leisure": "Boş zaman",
+  "layout.acc.cat.other": "Diğer",
+};

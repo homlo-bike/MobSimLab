@@ -12,7 +12,7 @@ import { SectionEditor } from "./SectionEditor";
 import { ObjectComments } from "../comments/Comments";
 import { junctionCommentId } from "../comments/MapComments";
 import { sectionsFromInfo, sectionsFromLanes } from "./sections";
-import { addsToSelection, toggleSelection } from "./selection";
+import { toggleSelection } from "./selection";
 import { useShiftClickSelect } from "../../map/shiftClick";
 import {
   LANE_MIN_ZOOM,
@@ -74,7 +74,7 @@ import type { SavedStreetLine } from "../street-lines/saved";
 import { CorridorForm, CorridorList } from "../signal-plan/CorridorPanel";
 import { approachesOf } from "../signal-plan/inputs";
 import type { SignalCorridor } from "../signal-plan/types";
-import { bearingOf, CountForm, CountList } from "../traffic-counts/CountPanel";
+import { bearingOf, CountForm } from "../traffic-counts/CountPanel";
 import type { TrafficCountsDoc } from "../traffic-counts/types";
 
 const NO_COUNTS: TrafficCountsDoc = { counts: [] };
@@ -114,6 +114,11 @@ interface Props {
   corridorLines?: readonly Pick<SavedStreetLine, "id" | "name" | "view" | "timing">[];
   /** The project's own values (Project preferences), for the corridors' plans. */
   prefs?: PreferencesDoc["values"];
+  /**
+   * Whether the Streets view is open: off, the streets stay drawn (so switching views does not draw them again)
+   * but nothing is selected and the panel is not shown.
+   */
+  active?: boolean;
   /** The project's traffic counts and uploaded car matrix (#286). */
   counts?: TrafficCountsDoc;
   /** Told about every change of the counts; absent: read only. */
@@ -201,6 +206,7 @@ export function StreetSetupEditor({
   prefs,
   counts = NO_COUNTS,
   onCountsChange,
+  active = true,
 }: Props) {
   // Streets selected on the map (Shift, Ctrl or Cmd adds one), in the order they were tapped; one shows its own
   // panel, several the settings they share.
@@ -256,15 +262,18 @@ export function StreetSetupEditor({
   // Tap a junction (from zoom 16, where they are drawn) or a street to select it; tap elsewhere to close.
   const drawnRef = useRef(drawn);
   drawnRef.current = drawn;
+  // Another view open: nothing stays selected.
   useEffect(() => {
-    if (!map) return;
+    if (active) return;
+    setStreets([]);
+    setPicked([]);
+    setOpenCorridor(null);
+  }, [active]);
+  useEffect(() => {
+    if (!map || !active) return;
     const onClick = (ev: MapMouseEvent) => {
       setOpenCorridor(null);
-      const hit = map.getLayer(JUNCTION_LAYER)
-        ? map
-            .queryRenderedFeatures(ev.point, { layers: [JUNCTION_LAYER] })
-            .find((f) => f.properties?.crossing)
-        : undefined;
+      const hit = junctionHit(ev.point);
       const key = hit?.properties?.key;
       const j =
         typeof key === "string"
@@ -279,29 +288,53 @@ export function StreetSetupEditor({
           osmSignals: j.signals,
           lonlat: middle(j.ring),
         };
-        setPicked((p) => toggleSelection(p, item, (x) => x.key, addsToSelection(ev.originalEvent)));
+        // Selections latch: a click adds a junction, a second click on it takes it out again.
+        setPicked((p) => toggleSelection(p, item, (x) => x.key, true));
         return;
       }
       setPicked([]);
-      const { x, y } = ev.point;
-      const hits = map.getLayer(HIT_LAYER)
-        ? map.queryRenderedFeatures(
-            [
-              [x - 12, y - 12],
-              [x + 12, y + 12],
-            ],
-            { layers: [HIT_LAYER] },
-          )
-        : [];
-      const way = hits[0]?.properties?.way;
-      if (typeof way !== "number") setStreets([]);
-      else setStreets((w) => toggleSelection(w, way, (x) => x, addsToSelection(ev.originalEvent)));
+      const way = streetHit(ev.point);
+      if (way === null) setStreets([]);
+      // Selections latch: a click adds a street, a second click on it takes it out again.
+      else setStreets((w) => toggleSelection(w, way, (x) => x, true));
+    };
+    // The junction drawn under a point (a few pixels round it), or undefined.
+    const junctionHit = (pt: { x: number; y: number }) =>
+      map.getLayer(JUNCTION_LAYER)
+        ? map
+            .queryRenderedFeatures(
+              [
+                [pt.x - 6, pt.y - 6],
+                [pt.x + 6, pt.y + 6],
+              ],
+              { layers: [JUNCTION_LAYER] },
+            )
+            .find((f) => f.properties?.crossing)
+        : undefined;
+    // The street (OpenStreetMap way) drawn near a point, or null.
+    const streetHit = (pt: { x: number; y: number }): number | null => {
+      if (!map.getLayer(HIT_LAYER)) return null;
+      const way = map.queryRenderedFeatures(
+        [
+          [pt.x - 12, pt.y - 12],
+          [pt.x + 12, pt.y + 12],
+        ],
+        { layers: [HIT_LAYER] },
+      )[0]?.properties?.way;
+      return typeof way === "number" ? way : null;
+    };
+    // A hand points at what a click selects, instead of the map's grab hand.
+    const onMove = (ev: MapMouseEvent) => {
+      map.getCanvas().style.cursor = junctionHit(ev.point) || streetHit(ev.point) !== null ? "pointer" : "";
     };
     map.on("click", onClick);
+    map.on("mousemove", onMove);
     return () => {
       map.off("click", onClick);
+      map.off("mousemove", onMove);
+      map.getCanvas().style.cursor = "";
     };
-  }, [map]);
+  }, [map, active]);
 
   const setupOf = (way: number) => setups.find((s) => s.way === way);
   // A change that would send saved bus lines round a street waits here until the planner confirms it.
@@ -496,10 +529,7 @@ export function StreetSetupEditor({
   useConsoleMessage("system", t("setup.title"), error ? null : note);
   const body = (
     <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
-      <div>
-        <h2 className="text-lg font-semibold">{t("setup.title")}</h2>
-        <p className={`mt-1 text-sm text-slate-600 ${info ? "hidden md:block" : ""}`}>{t("setup.intro")}</p>
-      </div>
+      <h2 className="text-lg font-semibold">{t("setup.title")}</h2>
 
       {pending && (
         <div
@@ -692,10 +722,18 @@ export function StreetSetupEditor({
       )}
 
       {streets.length <= 1 && picked.length === 0 && (
-        <p className="text-xs text-slate-500">{t("setup.multi.shiftHint")}</p>
+        <p className="text-xs text-slate-500">{t("layout.setup.latchHint")}</p>
       )}
 
-      <Legend />
+      {/* The legend is a section of its own, folded away until opened. */}
+      <details className="group">
+        <summary className="cursor-pointer text-xs font-semibold tracking-wider text-slate-500 uppercase">
+          {t("setup.legend")}
+        </summary>
+        <div className="mt-2">
+          <Legend />
+        </div>
+      </details>
 
       <section aria-label={t("setup.listLabel")}>
         <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
@@ -783,16 +821,10 @@ export function StreetSetupEditor({
           }
         }}
       />
-
-      <CountList
-        doc={counts}
-        editable={editable && !!onCountsChange}
-        onChange={(d) => onCountsChange?.(d)}
-        onShow={(at) => map?.flyTo({ center: at, zoom: Math.max(map.getZoom(), LANE_MIN_ZOOM) })}
-      />
     </div>
   );
 
+  if (!active) return null;
   return panel ? createPortal(body, panel) : body;
 }
 

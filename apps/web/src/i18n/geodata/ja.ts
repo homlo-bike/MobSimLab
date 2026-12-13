@@ -56,7 +56,7 @@ export const geodataJa = {
   "area.import.queued": "{what}：取り込みを開始しました",
   "area.import.current": "{what}：取り込み済み",
   "area.import.failed": "{what}：開始できませんでした。{reason}",
-  "area.seeMapData": "取り込みの進み具合は GIS の地図データで確認できます。",
+  "area.seeMapData": "インポートの進み具合は「設定」の「地図データ」で確認できます。",
   "area.country": "国：{name}。",
   "area.crossesBorder": "エリアは国境をまたいでいます：{countries}。祝日と価格は{name}のものを使います。",
   "data.liveNotice":

@@ -55,7 +55,7 @@ export const geodataKo = {
   "area.import.queued": "{what}: 가져오기 시작",
   "area.import.current": "{what}: 이미 가져옴",
   "area.import.failed": "{what}: 시작하지 못했습니다. {reason}",
-  "area.seeMapData": "가져오기 진행 상황은 GIS의 지도 데이터에서 확인하세요.",
+  "area.seeMapData": "가져오기 진행 상황은 환경설정의 지도 데이터에서 확인하세요.",
   "area.country": "국가: {name}.",
   "area.crossesBorder": "영역이 국경을 넘습니다: {countries}. 공휴일과 가격은 {name} 기준입니다.",
   "data.liveNotice":

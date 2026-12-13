@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** mr messages of the reworked project layout; see ./en.ts. */
+export const layoutMr: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "कथा मोड",
+  "layout.storyExit": "कथा मोडमधून बाहेर पडा",
+  "layout.street.create": "मार्ग तयार करा",
+  "layout.street.close": "मार्ग बंद करा",
+  "layout.rail.split": "रूळ विभागा",
+  "layout.rail.join": "रूळ जोडा",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "निवडलेल्या रुळावर जिथे त्याचे दोन तुकडे करायचे तिथे क्लिक करा.",
+  "layout.rail.joined": "रूळ जोडून रूळ {a} झाला.",
+  "layout.rail.changeoverOnEnd": "प्रणाली बदल रुळाच्या टोकावर असतो: एखाद्या रुळाच्या टोकावर क्लिक करा.",
+  "layout.setup.latchHint": "रस्ते किंवा चौक निवडण्यासाठी त्यांवर क्लिक करा; काढण्यासाठी पुन्हा क्लिक करा.",
+  "layout.reg.searchButton": "शोधा",
+  "layout.reg.searching": "“{query}” शोधत आहे…",
+  "layout.acc.osmTitle": "OpenStreetMap मधील ठिकाणे",
+  "layout.acc.osmHint": "कोणत्या प्रकारची ठिकाणे संधी म्हणून मोजायची ते निवडा.",
+  "layout.acc.pointsTitle": "नकाशावरील तुमचे बिंदू",
+  "layout.acc.pointsHint":
+    "नकाशाच्या डेटामध्ये नसलेली ठिकाणे जोडा, जसे दवाखाना, शाळा किंवा मोठा नियोक्ता, त्यांच्या प्रकारासह.",
+  "layout.acc.addPoint": "गंतव्य बिंदू जोडा",
+  "layout.acc.placing": "ठिकाण जिथे आहे तिथे नकाशावर क्लिक करा (थांबण्यासाठी Esc)",
+  "layout.acc.newPoint": "नवीन गंतव्य बिंदू",
+  "layout.acc.category": "प्रकार",
+  "layout.acc.description": "वर्णन",
+  "layout.acc.savePoint": "बिंदू जोडा",
+  "layout.acc.removePoint": "{name} काढा",
+  "layout.acc.cat.health": "आरोग्य",
+  "layout.acc.cat.education": "शिक्षण",
+  "layout.acc.cat.work": "काम",
+  "layout.acc.cat.shopping": "खरेदी",
+  "layout.acc.cat.leisure": "विरंगुळा",
+  "layout.acc.cat.other": "इतर",
+};

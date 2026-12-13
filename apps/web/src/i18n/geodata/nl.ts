@@ -56,7 +56,7 @@ export const geodataNl = {
   "area.import.queued": "{what}: import gestart",
   "area.import.current": "{what}: al geïmporteerd",
   "area.import.failed": "{what}: kon niet starten. {reason}",
-  "area.seeMapData": "Volg de imports in GIS, Kaartgegevens.",
+  "area.seeMapData": "Volg de imports in Voorkeuren, Kaartgegevens.",
   "area.country": "Land: {name}.",
   "area.crossesBorder":
     "Het gebied gaat over een grens: {countries}. Feestdagen en prijzen gelden voor {name}.",

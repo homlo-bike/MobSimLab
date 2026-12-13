@@ -55,7 +55,7 @@ export const geodataBn = {
   "area.import.queued": "{what}: আমদানি শুরু",
   "area.import.current": "{what}: আগেই আমদানি করা",
   "area.import.failed": "{what}: শুরু করা যায়নি। {reason}",
-  "area.seeMapData": "আমদানির অগ্রগতি GIS, মানচিত্র ডেটায় দেখুন।",
+  "area.seeMapData": "আমদানির অগ্রগতি পছন্দ, মানচিত্রের ডেটায় দেখুন।",
   "area.country": "দেশ: {name}।",
   "area.crossesBorder": "এলাকাটি একটি সীমান্ত পার হয়: {countries}। ছুটি ও দাম {name}-এর ধরা হয়।",
   "data.liveNotice":

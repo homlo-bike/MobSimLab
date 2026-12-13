@@ -585,3 +585,77 @@ export function remapSlips(
   });
   return slips.every((sl, i) => sl === doc.slips![i]) ? doc : { ...doc, slips };
 }
+
+/** Every pair of tracks meeting end to end: the end of the first on the start of the second. */
+function meetings(doc: Network): [number, number][] {
+  const ends = freeEnds(doc);
+  const out: [number, number][] = [];
+  for (const a of ends)
+    for (const b of ends)
+      if (
+        a.end === 1 &&
+        b.end === 0 &&
+        a.track !== b.track &&
+        Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) <= ENDS_MEET_M
+      )
+        out.push([a.track, b.track]);
+  return out;
+}
+
+/**
+ * Purpose: the Join tool: merge the selected tracks that are connected end to end into one track each. With one
+ * track selected, it is merged with the tracks that meet its ends.
+ * Inputs: the document, the last build's view, the selected track ids, degrees to local metres.
+ * Output: the changed document with the ids of the merged tracks, or why nothing could be joined.
+ */
+export function joinSelected(
+  doc: Network,
+  view: EditView,
+  ids: readonly number[],
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const set = new Set(ids.filter((id) => doc.tracks.some((t) => t.id === id)));
+  if (set.size === 1) {
+    const [only] = set;
+    for (const [a, b] of meetings(doc)) {
+      if (a === only) set.add(b);
+      if (b === only) set.add(a);
+    }
+  }
+  let d = doc;
+  let v = view;
+  let error: TrackEditError = "rail.edit.joinNoEnds";
+  const merged = new Set<number>();
+  // Join pair by pair until no two of the tracks meet end to end any more.
+  for (let more = true; more;) {
+    more = false;
+    for (const [a, b] of meetings(d)) {
+      if (!set.has(a) || !set.has(b)) continue;
+      const r = joinTracks(d, v, a, b, toLocal);
+      if ("error" in r) {
+        error = r.error;
+        continue;
+      }
+      // The merged track as the next join reads it, until the engine builds it again.
+      const va = v.tracks.find((x) => x.id === a)!;
+      const vb = v.tracks.find((x) => x.id === b)!;
+      v = {
+        ...v,
+        tracks: v.tracks
+          .filter((x) => x.id !== b)
+          .map((x) =>
+            x.id === a
+              ? { ...va, length_m: va.length_m + vb.length_m, centre: [...va.centre, ...vb.centre] }
+              : x,
+          ),
+      };
+      d = r.doc;
+      set.delete(b);
+      merged.delete(b);
+      merged.add(a);
+      more = true;
+      break;
+    }
+  }
+  return merged.size ? { doc: d, ids: [...merged] } : { error };
+}

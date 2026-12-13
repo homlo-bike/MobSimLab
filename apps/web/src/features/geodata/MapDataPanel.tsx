@@ -83,9 +83,9 @@ export const importBusy = (r: ImportRun | null | undefined) =>
   r?.status === "queued" || r?.status === "running";
 
 /**
- * The Map data view of the GIS tab (ADR-0046): the project area (its polygons; the map draws their edges as the
- * Project area layer), and the OpenStreetMap and elevation imports of it, with their state, source and licence. Owners and
- * Editors start and cancel imports; the panel follows a running import until it ends.
+ * Map data in Project preferences (ADR-0046): where the OpenStreetMap data of the project area comes from, and its
+ * elevation, with their state, source and licence. Owners and Editors start and cancel imports; the section
+ * follows a running import until it ends.
  */
 export function MapDataPanel({
   api,
@@ -130,7 +130,7 @@ export function MapDataPanel({
       const s = await api.status();
       setStatus(s);
       setError(null);
-      const id = s.osm.current?.id ?? null;
+      const id = s.osm?.current?.id ?? null;
       if (lastOsm.current !== id) {
         lastOsm.current = id;
         onOsm.current?.(id);
@@ -151,7 +151,9 @@ export function MapDataPanel({
 
   // Follow a running import.
   const running =
-    importBusy(status?.osm.latest) || importBusy(status?.dem.latest) || importBusy(status?.demUpload.latest);
+    importBusy(status?.osm?.latest) ||
+    importBusy(status?.dem?.latest) ||
+    importBusy(status?.demUpload?.latest);
   useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => void load(), POLL_MS);
@@ -272,23 +274,12 @@ export function MapDataPanel({
   const rows = osm?.current?.stats.rows ?? {};
 
   const body = (
-    <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
-      <div>
-        <h2 className="text-lg font-semibold">{t("data.title")}</h2>
-        <p className="mt-1 text-sm text-slate-600">{t("data.intro")}</p>
-      </div>
+    <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-6">
+      <h2 className="caps m-0">{t("data.title")}</h2>
       <ConsoleLine kind="error" source={t("data.title")} text={error} />
       {status && !status.area && (
         <p className="rounded-xl border border-dashed border-slate-300 px-3.5 py-3 text-sm text-slate-600">
           {t("aw.data.noArea")}
-        </p>
-      )}
-      {status?.area && (
-        <p className="text-sm text-slate-700">
-          {t("aw.data.area", {
-            names: status.area.polygons.map((r) => r.name).join(", "),
-            area: num(status.area.areaKm2),
-          })}
         </p>
       )}
       {status && !status.canImport && <p className="text-sm text-slate-600">{t("data.readOnly")}</p>}

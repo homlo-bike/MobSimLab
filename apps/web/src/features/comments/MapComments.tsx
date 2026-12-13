@@ -1,3 +1,4 @@
+import { CommentPinIcon } from "../../shell/icons";
 import type { GeoJSONSource, Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
@@ -11,6 +12,7 @@ import {
 } from "./api";
 import { ObjectComments, useProjectComments } from "./Comments";
 import { useCommentFocus } from "./focus";
+import { MapToolButton, MapToolGroup } from "../../map/MapTools";
 
 /** Map layer ids of the comments placed on the map (layerStack `element:comments`). */
 export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
@@ -85,6 +87,8 @@ export function pinName(text: string): string {
   const line = text.trim().split("\n")[0] ?? "";
   return line.length > 48 ? `${line.slice(0, 47)}…` : line;
 }
+
+/** A speech bubble with a plus: drop a comment pin. */
 
 /** What the card on the map shows: a placed object's threads, or a new pin being written. */
 type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "new"; at: CommentPoint };
@@ -269,15 +273,17 @@ export function MapComments({
           ) : null}
         </section>
       )}
+      {/* Dropping a pin is an icon button under the map's zoom and north buttons. */}
       {ctx.canComment && (
-        <button
-          type="button"
-          aria-pressed={placing}
-          className="btn pointer-events-auto min-h-10 bg-white text-sm shadow aria-pressed:bg-amber-100"
-          onClick={() => setPlacing((p) => !p)}
-        >
-          {placing ? t("comments.pin.placing") : t("comments.pin.add")}
-        </button>
+        <MapToolGroup map={map} label={t("comments.title")} order={90}>
+          <MapToolButton
+            label={placing ? t("comments.pin.placing") : t("comments.pin.add")}
+            icon={<CommentPinIcon size={17} />}
+            pressed={placing}
+            testId="comment-pin"
+            onClick={() => setPlacing((p) => !p)}
+          />
+        </MapToolGroup>
       )}
     </div>
   );

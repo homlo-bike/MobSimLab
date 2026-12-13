@@ -53,7 +53,7 @@ export const geodataZh = {
   "area.import.queued": "{what}：已开始导入",
   "area.import.current": "{what}：已导入",
   "area.import.failed": "{what}：无法开始。{reason}",
-  "area.seeMapData": "在 GIS 的地图数据中查看导入进度。",
+  "area.seeMapData": "在“偏好设置”的“地图数据”中查看导入进度。",
   "area.country": "国家：{name}。",
   "area.crossesBorder": "该区域跨越国界：{countries}。节假日和价格采用 {name}。",
   "data.liveNotice":

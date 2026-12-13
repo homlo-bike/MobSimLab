@@ -14,7 +14,6 @@ export type RailTool =
   | "split"
   | "takeover"
   | "changeover"
-  | "pan"
   | "line";
 
 /** Settings for the next track drawn. */

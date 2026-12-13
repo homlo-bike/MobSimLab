@@ -28,6 +28,7 @@ import { pluginsIg } from "./plugins/ig";
 import { mapLayersIg } from "./map-layers/ig";
 import { otherProjectsIg } from "./other-projects/ig";
 import { storyIg } from "./story/ig";
+import { layoutIg } from "./layout/ig";
 import { streetPhotosIg } from "./street-photos/ig";
 import { pluginAdminIg } from "./plugin-admin/ig";
 import type { Messages } from "./en";
@@ -305,7 +306,7 @@ export const ig: Messages = {
   "drawing.regions": "mpaghara",
 
   "tab.label": "Ọrụ",
-  "tab.simulator": "Ihe ịṅomi",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Mepụta",
   "tab.schematic": "Maapụ eserese",
   "tab.gis": "GIS",
@@ -623,7 +624,7 @@ export const ig: Messages = {
   "print.intro": "Akụkọ nwere aha ọrụ na ụbọchị taa.",
   "print.include": "Tinye",
   "print.map": "Map, dịka o si dị ugbu a",
-  "print.mapHidden": "Mepee taabụ Simulator, Mepụta ma ọ bụ GIS iji tinye map.",
+  "print.mapHidden": "Mepee taabụ Sim Lab, Mepụta ma ọ bụ GIS iji tinye map.",
   "print.tables": "Tebụl ego",
   "print.pdfHint":
     "Iji chekwaa PDF, họrọ “Chekwaa dị ka PDF” dị ka igwe mbipụta na igbe mkparịta ụka na-emeghe.",
@@ -660,5 +661,6 @@ export const ig: Messages = {
   ...mapLayersIg,
   ...otherProjectsIg,
   ...storyIg,
+  ...layoutIg,
   ...pluginAdminIg,
 };

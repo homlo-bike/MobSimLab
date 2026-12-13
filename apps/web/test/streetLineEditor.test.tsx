@@ -489,8 +489,10 @@ describe("Street line editor", () => {
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
     expect(consoleText()).toMatch(/Drag a point/);
-    fireEvent.click(screen.getByRole("button", { name: /Pan/ }));
-    expect(pressed(/Pan/)).toBe("true");
+    // No Pan tool: the map pans by dragging with any tool.
+    expect(screen.queryByRole("button", { name: /Pan/ })).toBeNull();
+    fireEvent.keyDown(window, { key: "h" });
+    expect(pressed(/Select and move/)).toBe("true");
     fireEvent.keyDown(window, { key: "d" });
     expect(pressed(/Bus depot/)).toBe("true");
     expect(screen.queryByRole("button", { name: /Preview run/ })).toBeNull();
@@ -1412,48 +1414,23 @@ describe("Street line vehicle and service", () => {
 });
 
 describe("Street line list", () => {
-  it("switches lines, starts a new one and asks before deleting", () => {
+  it("switches lines and asks before deleting", () => {
     const onSelect = vi.fn();
-    const onNew = vi.fn();
     const onDelete = vi.fn();
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
-    render(
-      <LineList
-        names={["Line 1", "Harbour"]}
-        current={1}
-        onSelect={onSelect}
-        onNew={onNew}
-        onDelete={onDelete}
-      />,
-    );
+    render(<LineList names={["Line 1", "Harbour"]} current={1} onSelect={onSelect} onDelete={onDelete} />);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "0" } });
     expect(onSelect).toHaveBeenCalledWith(0);
-    fireEvent.click(screen.getByRole("button", { name: "New line" }));
-    expect(onNew).toHaveBeenCalled();
+    // New lines start from the map's Create line button, not the list.
+    expect(screen.queryByRole("button", { name: "New line" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Delete line" }));
     expect(confirm).toHaveBeenCalledWith(expect.stringContaining("Harbour"));
     expect(onDelete).toHaveBeenCalledWith(1);
     confirm.mockRestore();
   });
 
-  it("finishes editing the line open and goes back to the list of lines", () => {
-    const onClose = vi.fn();
-    render(
-      <LineList
-        names={["Line 1"]}
-        current={0}
-        onSelect={vi.fn()}
-        onNew={vi.fn()}
-        onDelete={vi.fn()}
-        onClose={onClose}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Finish editing" }));
-    expect(onClose).toHaveBeenCalledTimes(1);
-  });
-
   it("shows a new line not drawn yet and offers no delete for it", () => {
-    render(<LineList names={["Line 1"]} current={1} onSelect={vi.fn()} onNew={vi.fn()} onDelete={vi.fn()} />);
+    render(<LineList names={["Line 1"]} current={1} onSelect={vi.fn()} onDelete={vi.fn()} />);
     expect((screen.getByRole("combobox") as HTMLSelectElement).value).toBe("1");
     expect(screen.getByRole("option", { name: "New line (not drawn yet)" })).toBeTruthy();
     expect((screen.getByRole("button", { name: "Delete line" }) as HTMLButtonElement).disabled).toBe(true);

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { CloseIcon, CreateLineIcon, SuggestIcon } from "../shell/icons";
 import { freeLineName } from "../features/street-lines/lineName";
 import type { TrafficSide } from "../features/street-setup/lanes";
 import {
@@ -23,6 +24,7 @@ import { calendarFrom } from "./calendar";
 import { junctionTimingFrom, paramNumber, type PreferencesDoc, trackHintFrom } from "./preferences";
 import type { JunctionSetup } from "../features/street-setup/types";
 import type { Drawings } from "./useDrawings";
+import { MapToolButton, MapToolGroup } from "../map/MapTools";
 
 const RailwayEditor = lazyNamed(() => import("../features/railways/RailwayEditor"), "RailwayEditor");
 const StreetLineEditor = lazyNamed(
@@ -179,10 +181,48 @@ export function CreateTools({
           panel={panel}
           lines={savedStreet}
           onPick={switchStreet}
-          onNew={() => switchStreet(savedStreet.length)}
           suggest={suggestStreet}
-          suggestFirst={suggestFirst}
+          suggesting={suggestFirst}
+          onCloseSuggest={() => switchStreet(null)}
         />
+      )}
+      {project && drawings.loaded && editable && (chosen === "street" || chosen === "depots") && (
+        // Create line opens a new line with its tools under it, and becomes ✕ to close it; Suggest lines opens
+        // the suggestions in the side panel.
+        <MapToolGroup map={map} label={t("create.street")} order={10}>
+          <MapToolButton
+            label={
+              editedStreet !== null || chosen === "depots"
+                ? t("layout.street.close")
+                : t("layout.street.create")
+            }
+            icon={
+              editedStreet !== null || chosen === "depots" ? (
+                <CloseIcon size={17} />
+              ) : (
+                <CreateLineIcon size={17} />
+              )
+            }
+            pressed={editedStreet !== null || chosen === "depots"}
+            testId="street-create"
+            onClick={() =>
+              chosen === "depots"
+                ? setBuild("street")
+                : editedStreet !== null
+                  ? switchStreet(null)
+                  : switchStreet(savedStreet.length)
+            }
+          />
+          {suggestStreet && openSuggest && (
+            <MapToolButton
+              label={t("suggest.open")}
+              icon={<SuggestIcon size={17} />}
+              pressed={Boolean(suggestFirst)}
+              testId="street-suggest"
+              onClick={() => (suggestFirst ? switchStreet(null) : openSuggest())}
+            />
+          )}
+        </MapToolGroup>
       )}
       {project && drawings.loaded && editable && chosen === "street" && editedStreet !== null && (
         <Suspense fallback={null}>
@@ -222,10 +262,7 @@ export function CreateTools({
                 ids={savedStreet.map((l) => l.id)}
                 current={editedStreet}
                 onSelect={switchStreet}
-                onNew={() => switchStreet(savedStreet.length)}
                 onDelete={deleteStreet}
-                onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
-                onSuggest={suggestStreet ? openSuggest : undefined}
               />
             }
             railTopology={railTopology}
@@ -239,6 +276,7 @@ export function CreateTools({
         // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed, and
         // any other tool goes back to the street lines.
         <ToolPalette
+          map={map}
           tool="depot"
           onTool={(x) => {
             if (x !== "depot") setBuild("street");

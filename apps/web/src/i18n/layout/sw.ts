@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** sw messages of the reworked project layout; see ./en.ts. */
+export const layoutSw: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Hali ya hadithi",
+  "layout.storyExit": "Ondoka kwenye hali ya hadithi",
+  "layout.street.create": "Unda njia",
+  "layout.street.close": "Funga njia",
+  "layout.rail.split": "Gawanya reli",
+  "layout.rail.join": "Unganisha reli",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "Bofya reli uliyochagua mahali inapopaswa kukatwa mara mbili.",
+  "layout.rail.joined": "Reli zimeunganishwa kuwa reli {a}.",
+  "layout.rail.changeoverOnEnd": "Mabadiliko ya mfumo huwekwa kwenye mwisho wa reli: bofya mwisho wa reli.",
+  "layout.setup.latchHint": "Bofya barabara au makutano ili kuyachagua; bofya tena ili kuyaondoa.",
+  "layout.reg.searchButton": "Tafuta",
+  "layout.reg.searching": "Inatafuta “{query}”…",
+  "layout.acc.osmTitle": "Maeneo kutoka OpenStreetMap",
+  "layout.acc.osmHint": "Chagua aina za maeneo zinazohesabiwa kama fursa.",
+  "layout.acc.pointsTitle": "Alama zako kwenye ramani",
+  "layout.acc.pointsHint":
+    "Ongeza maeneo ambayo data za ramani hazina, kama kliniki, shule au mwajiri mkubwa, pamoja na aina yake.",
+  "layout.acc.addPoint": "Ongeza alama ya mahali pa kwenda",
+  "layout.acc.placing": "Bofya ramani mahali eneo lilipo (Esc kusimamisha)",
+  "layout.acc.newPoint": "Alama mpya ya mahali pa kwenda",
+  "layout.acc.category": "Aina",
+  "layout.acc.description": "Maelezo",
+  "layout.acc.savePoint": "Ongeza alama",
+  "layout.acc.removePoint": "Ondoa {name}",
+  "layout.acc.cat.health": "Afya",
+  "layout.acc.cat.education": "Elimu",
+  "layout.acc.cat.work": "Kazi",
+  "layout.acc.cat.shopping": "Ununuzi",
+  "layout.acc.cat.leisure": "Burudani",
+  "layout.acc.cat.other": "Nyingine",
+};

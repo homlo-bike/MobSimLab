@@ -97,6 +97,31 @@ const connectDefault: Connect = () =>
   io({ path: LIVE_PATH, withCredentials: true, transports: ["websocket"] });
 
 /**
+ * Purpose: keep the projects home up to date: `onChange` runs when the server says the person's projects list
+ * changed (someone created, renamed, shared, archived or deleted a project they see, or saved in one), and after
+ * the connection comes back from a drop, which may have missed such a message.
+ * Side effects: one WebSocket while `enabled`; it reconnects by itself after a drop.
+ */
+export function useProjectsFeed(enabled: boolean, onChange: () => void, connect: Connect = connectDefault) {
+  const change = useRef(onChange);
+  change.current = onChange;
+  useEffect(() => {
+    if (!enabled) return;
+    const s = connect();
+    let first = true;
+    s.on("connect", () => {
+      if (!first) change.current();
+      first = false;
+    });
+    s.on("projects", () => change.current());
+    return () => {
+      s.removeAllListeners();
+      s.disconnect();
+    };
+  }, [enabled, connect]);
+}
+
+/**
  * Purpose: the live connection of one open project.
  * Inputs: the project id, whether to connect at all (not in the static viewer), and what to do when someone saves
  * a drawing. Output: the others in the project, whether the connection is up, and `send` for where this person is.

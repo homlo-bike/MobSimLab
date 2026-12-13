@@ -56,7 +56,7 @@ export const geodataDe = {
   "area.import.queued": "{what}: Import gestartet",
   "area.import.current": "{what}: bereits importiert",
   "area.import.failed": "{what}: konnte nicht starten. {reason}",
-  "area.seeMapData": "Den Fortschritt sehen Sie unter GIS, Kartendaten.",
+  "area.seeMapData": "Den Fortschritt sehen Sie unter Einstellungen, Kartendaten.",
   "area.country": "Land: {name}.",
   "area.crossesBorder":
     "Das Gebiet überschreitet eine Grenze: {countries}. Feiertage und Preise gelten für {name}.",

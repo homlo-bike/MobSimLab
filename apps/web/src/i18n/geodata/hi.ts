@@ -55,7 +55,7 @@ export const geodataHi = {
   "area.import.queued": "{what}: आयात शुरू",
   "area.import.current": "{what}: पहले से आयातित",
   "area.import.failed": "{what}: शुरू नहीं हो सका। {reason}",
-  "area.seeMapData": "आयात की प्रगति GIS, मानचित्र डेटा में देखें।",
+  "area.seeMapData": "आयात की प्रगति प्राथमिकताएँ, नक्शे का डेटा में देखें।",
   "area.country": "देश: {name}।",
   "area.crossesBorder":
     "क्षेत्र एक सीमा पार करता है: {countries}। छुट्टियाँ और कीमतें {name} की ली जाती हैं।",

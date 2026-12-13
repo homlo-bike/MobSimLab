@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** ar messages of the reworked project layout; see ./en.ts. */
+export const layoutAr: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "وضع القصة",
+  "layout.storyExit": "الخروج من وضع القصة",
+  "layout.street.create": "إنشاء خط",
+  "layout.street.close": "إغلاق الخط",
+  "layout.rail.split": "تقسيم المسار",
+  "layout.rail.join": "دمج المسارات",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "انقر على المسار المحدد في الموضع الذي يجب قطعه فيه إلى قسمين.",
+  "layout.rail.joined": "دُمجت المسارات في المسار {a}.",
+  "layout.rail.changeoverOnEnd": "يوضع تبديل النظام على طرف مسار: انقر على طرف مسار.",
+  "layout.setup.latchHint": "انقر على الشوارع أو التقاطعات لتحديدها؛ وانقر مرة أخرى لإلغاء تحديدها.",
+  "layout.reg.searchButton": "بحث",
+  "layout.reg.searching": "جارٍ البحث عن «{query}»…",
+  "layout.acc.osmTitle": "أماكن من OpenStreetMap",
+  "layout.acc.osmHint": "اختر أنواع الأماكن التي تُحسب فرصًا.",
+  "layout.acc.pointsTitle": "نقاطك على الخريطة",
+  "layout.acc.pointsHint":
+    "أضف أماكن لا تحتويها بيانات الخريطة، مثل عيادة أو مدرسة أو صاحب عمل كبير، مع نوعها.",
+  "layout.acc.addPoint": "إضافة نقطة وجهة",
+  "layout.acc.placing": "انقر على الخريطة حيث يقع المكان (Esc للتوقف)",
+  "layout.acc.newPoint": "نقطة وجهة جديدة",
+  "layout.acc.category": "نوعها",
+  "layout.acc.description": "الوصف",
+  "layout.acc.savePoint": "إضافة النقطة",
+  "layout.acc.removePoint": "إزالة {name}",
+  "layout.acc.cat.health": "الصحة",
+  "layout.acc.cat.education": "التعليم",
+  "layout.acc.cat.work": "العمل",
+  "layout.acc.cat.shopping": "التسوق",
+  "layout.acc.cat.leisure": "الترفيه",
+  "layout.acc.cat.other": "أخرى",
+};

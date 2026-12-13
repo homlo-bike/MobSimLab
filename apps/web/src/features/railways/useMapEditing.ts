@@ -43,7 +43,7 @@ import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } fro
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
-import { editViewOf, joinTracks, meetingAt, splitTrack, type TrackEditResult } from "./trackEdit";
+import { editViewOf, splitTrack, type TrackEditResult } from "./trackEdit";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -378,10 +378,10 @@ export function useMapEditing({
       } else if (s.tool === "turnout" || s.tool === "crossover") {
         placeSwitch(e, ll, s.tool === "crossover");
       } else if (s.tool === "changeover") {
-        // On the free track end under the click, where two tracks of different systems usually meet.
+        // Only on a track end, where two tracks of different systems meet.
         const te = trackEndAt(ev.point, null);
-        const at: [number, number] = te ? [te.x, te.y] : e.toLocal(s.doc.origin, ll);
-        const [d, id] = addChangeover(s.doc, at[0], at[1]);
+        if (!te) return say(tNow("layout.rail.changeoverOnEnd"));
+        const [d, id] = addChangeover(s.doc, te.x, te.y);
         setDoc(d);
         setSel({ id });
       } else if (s.tool === "signal") {
@@ -400,21 +400,16 @@ export function useMapEditing({
       } else if (s.tool === "split") {
         const view = s.view;
         if (!view) return;
-        // Where two tracks meet end to end, a click joins them; elsewhere on a track it splits it there.
-        const meet = meetingAt(s.doc, at, Math.max(pxToM(10), 1));
-        if (meet)
-          return editTracks(joinTracks(s.doc, editViewOf(view), meet[0], meet[1], local), () =>
-            tNow("rail.edit.joinDone", { a: meet[0], b: meet[1] }),
-          );
+        // A click on a track splits it there, and the Select tool comes back (Join is a tool of its own).
         void e.nearestTrack(ll, pxToM(10)).then(
           (hit) => {
             const now = latest.current;
             if (engine.current !== e || !now.doc || !now.view) return;
             if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
               return say(tNow("rail.edit.clickTrack"));
-            editTracks(splitTrack(now.doc, editViewOf(now.view), hit.track, hit.s, local), ([a, b]) =>
-              tNow("rail.edit.splitDone", { a: a!, b: b! }),
-            );
+            const r = splitTrack(now.doc, editViewOf(now.view), hit.track, hit.s, local);
+            editTracks(r, ([a, b]) => tNow("rail.edit.splitDone", { a: a!, b: b! }));
+            if (!("error" in r)) setTool("select");
           },
           (err: unknown) => say(engineErrorText(err), "error"),
         );

@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** yo messages of the reworked project layout; see ./en.ts. */
+export const layoutYo: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Ipò ìtàn",
+  "layout.storyExit": "Jáde ní ipò ìtàn",
+  "layout.street.create": "Ṣẹ̀dá ìlà",
+  "layout.street.close": "Pa ìlà náà",
+  "layout.rail.split": "Pín ọ̀nà ọkọ̀ ojú irin",
+  "layout.rail.join": "So àwọn ọ̀nà ọkọ̀ ojú irin pọ̀",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "Tẹ ọ̀nà tí a yàn ní ibi tí ó yẹ kí a gé e sí méjì.",
+  "layout.rail.joined": "A ti so àwọn ọ̀nà pọ̀ di ọ̀nà {a}.",
+  "layout.rail.changeoverOnEnd": "Ìyípadà ètò máa ń wà ní òpin ọ̀nà: tẹ òpin ọ̀nà kan.",
+  "layout.setup.latchHint": "Tẹ àwọn òpópónà tàbí ìkóríta láti yàn wọ́n; tún tẹ̀ láti yọ wọ́n kúrò.",
+  "layout.reg.searchButton": "Wá",
+  "layout.reg.searching": "Ó ń wá “{query}”…",
+  "layout.acc.osmTitle": "Àwọn ibi láti OpenStreetMap",
+  "layout.acc.osmHint": "Yan irú àwọn ibi tí a ó kà sí àǹfààní.",
+  "layout.acc.pointsTitle": "Àwọn àmì rẹ lórí máàpù",
+  "layout.acc.pointsHint":
+    "Fi àwọn ibi tí dátà máàpù kò ní kún un, bí ilé ìwòsàn kékeré, ilé ẹ̀kọ́ tàbí agbanisíṣẹ́ ńlá, pẹ̀lú irú wọn.",
+  "layout.acc.addPoint": "Fi àmì ibi ìlọ kún un",
+  "layout.acc.placing": "Tẹ máàpù ní ibi tí ibẹ̀ wà (Esc láti dúró)",
+  "layout.acc.newPoint": "Àmì ibi ìlọ tuntun",
+  "layout.acc.category": "Irú rẹ̀",
+  "layout.acc.description": "Àpèjúwe",
+  "layout.acc.savePoint": "Fi àmì kún un",
+  "layout.acc.removePoint": "Yọ {name} kúrò",
+  "layout.acc.cat.health": "Ìlera",
+  "layout.acc.cat.education": "Ẹ̀kọ́",
+  "layout.acc.cat.work": "Iṣẹ́",
+  "layout.acc.cat.shopping": "Ọjà rírà",
+  "layout.acc.cat.leisure": "Ìgbádùn",
+  "layout.acc.cat.other": "Òmíràn",
+};

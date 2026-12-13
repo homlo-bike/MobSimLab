@@ -65,6 +65,7 @@ export function ProjectPreferences({
   place = null,
   climateLines,
   imports = null,
+  mapData = null,
   mapExports = null,
   onRecalculate = null,
   onTab,
@@ -97,6 +98,8 @@ export function ProjectPreferences({
   climateLines?: readonly (readonly [number, number])[][];
   /** The Import section: files whose geometry is added to the project's drawings (the railway's tracks). */
   imports?: ReactNode;
+  /** Map data: where the OpenStreetMap data comes from, and the elevation. */
+  mapData?: ReactNode;
   /** The Export section: the project's schematic maps to download or print. */
   mapExports?: ReactNode;
   /** Set while worked-out results are out of date: works them out again from the project as it is now. */
@@ -479,6 +482,7 @@ export function ProjectPreferences({
           } as const,
         ]
       : []),
+    ...(mapData ? [{ id: "map-data", group: "project", title: "data.title", node: mapData } as const] : []),
     ...(imports
       ? [{ id: "import", group: "project", title: "prefs.importTitle", node: imports } as const]
       : []),

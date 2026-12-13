@@ -28,6 +28,7 @@ import { pluginsAm } from "./plugins/am";
 import { mapLayersAm } from "./map-layers/am";
 import { otherProjectsAm } from "./other-projects/am";
 import { storyAm } from "./story/am";
+import { layoutAm } from "./layout/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -297,7 +298,7 @@ export const am: Messages = {
   "drawing.regions": "ክልሎች",
 
   "tab.label": "ፕሮጀክት",
-  "tab.simulator": "ማስመሰያ",
+  "tab.simulator": "Sim Lab",
   "tab.create": "ፍጠር",
   "tab.schematic": "ሥዕላዊ ካርታ",
   "tab.gis": "GIS",
@@ -605,7 +606,7 @@ export const am: Messages = {
   "print.intro": "የፕሮጀክቱ ስምና የዛሬ ቀን ያለው ሪፖርት።",
   "print.include": "አካትት",
   "print.map": "ካርታ፣ አሁን እንደሚታየው",
-  "print.mapHidden": "ካርታውን ለማካተት የአስመሳይ፣ ፍጠር ወይም GIS ትርን ይክፈቱ።",
+  "print.mapHidden": "ካርታውን ለማካተት የSim Lab፣ ፍጠር ወይም GIS ትርን ይክፈቱ።",
   "print.tables": "የወጪ ሰንጠረዦች",
   "print.pdfHint": "PDF ለማስቀመጥ በሚከፈተው መገናኛ ውስጥ «እንደ PDF አስቀምጥ»ን እንደ አታሚ ይምረጡ።",
   "print.print": "አትም…",
@@ -641,5 +642,6 @@ export const am: Messages = {
   ...mapLayersAm,
   ...otherProjectsAm,
   ...storyAm,
+  ...layoutAm,
   ...pluginAdminAm,
 };

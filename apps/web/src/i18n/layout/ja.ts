@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** ja messages of the reworked project layout; see ./en.ts. */
+export const layoutJa: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "ストーリーモード",
+  "layout.storyExit": "ストーリーモードを終了",
+  "layout.street.create": "路線を作成",
+  "layout.street.close": "路線を閉じる",
+  "layout.rail.split": "軌道を分割",
+  "layout.rail.join": "軌道を結合",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "選択した軌道の、二つに切る位置をクリックしてください。",
+  "layout.rail.joined": "軌道は軌道 {a} に結合されました。",
+  "layout.rail.changeoverOnEnd": "システム切替は軌道の端に置きます。軌道の端をクリックしてください。",
+  "layout.setup.latchHint": "道路や交差点をクリックすると選択され、もう一度クリックすると解除されます。",
+  "layout.reg.searchButton": "検索",
+  "layout.reg.searching": "「{query}」を検索しています…",
+  "layout.acc.osmTitle": "OpenStreetMap の場所",
+  "layout.acc.osmHint": "機会として数える場所の種類を選んでください。",
+  "layout.acc.pointsTitle": "地図上のあなたの地点",
+  "layout.acc.pointsHint":
+    "診療所、学校、大きな雇用先など、地図データにない場所をその種類とともに追加します。",
+  "layout.acc.addPoint": "目的地点を追加",
+  "layout.acc.placing": "場所のある地点で地図をクリック（Esc で中止）",
+  "layout.acc.newPoint": "新しい目的地点",
+  "layout.acc.category": "種類",
+  "layout.acc.description": "説明",
+  "layout.acc.savePoint": "地点を追加",
+  "layout.acc.removePoint": "{name} を削除",
+  "layout.acc.cat.health": "医療",
+  "layout.acc.cat.education": "教育",
+  "layout.acc.cat.work": "仕事",
+  "layout.acc.cat.shopping": "買い物",
+  "layout.acc.cat.leisure": "余暇",
+  "layout.acc.cat.other": "その他",
+};

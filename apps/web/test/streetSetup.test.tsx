@@ -255,6 +255,8 @@ describe("Street setup model", () => {
 });
 
 /** A map with only what the editor touches. */
+const canvasEl = document.createElement("canvas");
+
 function fakeMap(zoom = 16) {
   const handlers = new Map<string, Set<(ev: unknown) => void>>();
   const sources = new Map<string, { setData: ReturnType<typeof vi.fn> }>();
@@ -282,6 +284,7 @@ function fakeMap(zoom = 16) {
     setPaintProperty: vi.fn(),
     easeTo: vi.fn(),
     boxZoom: { disable: vi.fn(), enable: vi.fn() },
+    getCanvas: () => canvasEl,
     queryRenderedFeatures: (_at: unknown, o?: { layers?: string[] }) =>
       o?.layers?.includes("ss-junctions")
         ? hit.junction === null
@@ -639,12 +642,14 @@ describe("Street setup editor", () => {
       ["get", "key"],
       ["literal", ["1"]],
     ]);
-    // A plain click on another junction selects only that one.
+    // A click on a selected junction takes it out again.
+    tapJunction("1");
+    expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
     tapJunction("2");
     expect(screen.getByText("OpenStreetMap: no traffic lights or stop signs")).toBeTruthy();
 
-    // Shift-click adds the first one again: one choice for both.
-    tapJunction("1", true);
+    // A click on another junction adds it: one choice for both.
+    tapJunction("1");
     const panel = screen.getByRole("region", { name: "Junctions selected: 2" });
     expect(within(panel).getByText("Traffic lights: 1 · No control: 1")).toBeTruthy();
     const control = within(panel).getByRole("group", { name: "Traffic control" });
@@ -834,8 +839,8 @@ describe("Street setup editor", () => {
     expect(boxZoom.enable).toHaveBeenCalled();
   });
 
-  it("sets several streets at once with Shift-click: one street's layout for all, and their peak traffic", async () => {
-    const { map, sources, tap, tapShift } = fakeMap();
+  it("sets several streets at once: one street's layout for all, and their peak traffic", async () => {
+    const { map, sources, tap } = fakeMap();
     const onChange = vi.fn();
     render(<Harness map={map} onChange={onChange} />);
     await waitFor(() => expect(sources.get("ss-streets")!.setData).toHaveBeenCalled());
@@ -847,7 +852,8 @@ describe("Street setup editor", () => {
       }),
     );
     const sections = (onChange.mock.lastCall![0] as StreetSetup[])[0]!.sections;
-    tapShift(200);
+    // A click on another street adds it to the selection.
+    tap(200);
     const panel = screen.getByRole("region", { name: "Streets selected: 2" });
     // Only what they share: no cross-section of one street.
     expect(screen.queryByRole("listbox", { name: "Sections, left to right" })).toBeNull();
@@ -860,11 +866,10 @@ describe("Street setup editor", () => {
     fireEvent.change(morning, { target: { value: "600" } });
     last = onChange.mock.lastCall![0] as StreetSetup[];
     expect(last.map((s) => s.cars_morning_peak)).toEqual([600, 600]);
-    // Shift-click takes a street out again: one street shows its own panel.
-    tapShift(100);
+    // A click on a selected street takes it out again: one street shows its own panel.
+    tap(100);
     expect(screen.getByRole("region", { name: "Street setup: Back Lane" })).toBeTruthy();
-    // A plain click selects only that street.
-    tapShift(100);
+    tap(200);
     tap(100);
     expect(screen.getByRole("region", { name: "Street setup: High Street" })).toBeTruthy();
   });

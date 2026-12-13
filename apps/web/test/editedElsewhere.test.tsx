@@ -41,7 +41,7 @@ describe("each library value is set in one place", () => {
     expect(shown.length).toBeLessThan(LIBRARY_PARAMS.length);
   });
 
-  it("lists the cable car, ferry and on-demand bus values while their plugins are on, and saves a change", () => {
+  it("lists the cable car and ferry values while their plugins are on, and saves a change", () => {
     let saved: PreferencesDoc | null = null;
     render(
       <ParametersSection
@@ -59,7 +59,9 @@ describe("each library value is set in one place", () => {
     expect(names).not.toContain("Cable car costs");
     expect(hasOwnSection("ropeway.cost.station_each")).toBe(true);
     const modes = [...(screen.getByLabelText("Mode") as HTMLSelectElement).options].map((o) => o.value);
-    expect(modes).toEqual(expect.arrayContaining(["cable_car", "aerial_tramway", "ferry", "on_demand_bus"]));
+    expect(modes).toEqual(expect.arrayContaining(["cable_car", "aerial_tramway", "ferry"]));
+    // The on-demand bus plugin is turned off in this build.
+    expect(modes).not.toContain("on_demand_bus");
     fireEvent.change(groups, { target: { value: "Cable cars" } });
     const span = screen.getByLabelText("Span between supports, maximum");
     fireEvent.change(span, { target: { value: "250" } });

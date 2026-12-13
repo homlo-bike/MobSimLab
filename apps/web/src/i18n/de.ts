@@ -28,6 +28,7 @@ import { pluginsDe } from "./plugins/de";
 import { mapLayersDe } from "./map-layers/de";
 import { otherProjectsDe } from "./other-projects/de";
 import { storyDe } from "./story/de";
+import { layoutDe } from "./layout/de";
 import { streetPhotosDe } from "./street-photos/de";
 import { pluginAdminDe } from "./plugin-admin/de";
 import type { Messages } from "./en";
@@ -311,7 +312,7 @@ export const de: Messages = {
   "drawing.regions": "die Gebiete",
 
   "tab.label": "Projekt",
-  "tab.simulator": "Simulator",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Erstellen",
   "tab.schematic": "Schema",
   "tab.gis": "GIS",
@@ -634,7 +635,7 @@ export const de: Messages = {
   "print.intro": "Ein Bericht mit dem Projektnamen und dem heutigen Datum.",
   "print.include": "Enthalten",
   "print.map": "Karte, wie sie jetzt angezeigt wird",
-  "print.mapHidden": "Öffne den Tab Simulator, Erstellen oder GIS, um die Karte aufzunehmen.",
+  "print.mapHidden": "Öffne den Tab Sim Lab, Erstellen oder GIS, um die Karte aufzunehmen.",
   "print.tables": "Kostentabellen",
   "print.pdfHint": "Um ein PDF zu speichern, wähle im sich öffnenden Dialog „Als PDF speichern“ als Drucker.",
   "print.print": "Drucken…",
@@ -670,5 +671,6 @@ export const de: Messages = {
   ...mapLayersDe,
   ...otherProjectsDe,
   ...storyDe,
+  ...layoutDe,
   ...pluginAdminDe,
 };

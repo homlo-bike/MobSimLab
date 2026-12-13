@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** ha messages of the reworked project layout; see ./en.ts. */
+export const layoutHa: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Yanayin labari",
+  "layout.storyExit": "Fita daga yanayin labari",
+  "layout.street.create": "Ƙirƙiri layi",
+  "layout.street.close": "Rufe layin",
+  "layout.rail.split": "Raba hanyar dogo",
+  "layout.rail.join": "Haɗa hanyoyin dogo",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "Danna hanyar dogo da aka zaɓa a inda za a yanke ta biyu.",
+  "layout.rail.joined": "An haɗa hanyoyin dogo zuwa hanya {a}.",
+  "layout.rail.changeoverOnEnd": "Sauyin tsari yana kan ƙarshen hanyar dogo: danna ƙarshen wata hanya.",
+  "layout.setup.latchHint": "Danna tituna ko mahaɗa don zaɓar su; sake danna don cire su.",
+  "layout.reg.searchButton": "Nema",
+  "layout.reg.searching": "Ana neman “{query}”…",
+  "layout.acc.osmTitle": "Wurare daga OpenStreetMap",
+  "layout.acc.osmHint": "Zaɓi irin wuraren da za a ƙidaya a matsayin dama.",
+  "layout.acc.pointsTitle": "Wuraren ku a taswira",
+  "layout.acc.pointsHint":
+    "Ƙara wuraren da bayanan taswira ba su da su, kamar asibiti, makaranta ko babban mai ɗaukar aiki, tare da irinsu.",
+  "layout.acc.addPoint": "Ƙara wurin zuwa",
+  "layout.acc.placing": "Danna taswira a inda wurin yake (Esc don tsayawa)",
+  "layout.acc.newPoint": "Sabon wurin zuwa",
+  "layout.acc.category": "Irinsa",
+  "layout.acc.description": "Bayani",
+  "layout.acc.savePoint": "Ƙara wuri",
+  "layout.acc.removePoint": "Cire {name}",
+  "layout.acc.cat.health": "Lafiya",
+  "layout.acc.cat.education": "Ilimi",
+  "layout.acc.cat.work": "Aiki",
+  "layout.acc.cat.shopping": "Siyayya",
+  "layout.acc.cat.leisure": "Nishaɗi",
+  "layout.acc.cat.other": "Wani",
+};

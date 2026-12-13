@@ -1,20 +1,18 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatInt, useI18n } from "../../i18n/i18n";
 import { JobProgress } from "../../shell/JobProgress";
 import type {
   Confidence,
-  FileOptions,
   LatticeView,
   LayerDetails,
   PopulationApi,
   PopulationLayer,
   PopulationOverview,
 } from "./api";
-import { type FileFormat, fieldsOf, formatOf, guessField } from "./files";
 import { layerFraction, layerJobKey, layerStepIndex, layerStepText } from "./progress";
-import { drawArea, drawLattice, legend, removeLattice, scaleTop } from "./mapLayer";
+import { drawLattice, legend, removeLattice, scaleTop } from "./mapLayer";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, ConsoleNotice } from "../../shell/messageConsole";
 
@@ -32,13 +30,11 @@ interface Props {
 }
 
 const CONFIDENCES: Confidence[] = ["high", "medium", "low"];
-const PEOPLE_WORDS = /pop|people|persons|inhab|resid|einw|habit|total/i;
-const ZONE_WORDS = /^(id|code|zone|zone_id|zoneid|gid|fid|name)$/i;
 
 /**
- * The GIS tab's population view (06-gis §3, FR-GIS-04): the project area (the box around everything drawn,
- * widened by the buffer), WorldPop and GHSL imports for it, uploads of the planner's own GeoTIFF, GeoJSON and
- * CSV files, the layer the project uses, and a layer or the difference between two layers on the map.
+ * The population part of the GIS tab's Regions view (06-gis §3, FR-GIS-04): the layer the project uses, WorldPop
+ * and GHSL imports for the project area, the population layers, and a layer or the difference between two layers
+ * on the map.
  */
 export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: Props) {
   const { t } = useI18n();
@@ -49,7 +45,6 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
   const [attempt, setAttempt] = useState(0);
   // The layers this panel just started, shown under the button that started them until they are done.
   const [lastImport, setLastImport] = useState<string | null>(null);
-  const [lastUpload, setLastUpload] = useState<string | null>(null);
 
   useEffect(() => {
     if (!api) return;
@@ -74,17 +69,9 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
     return () => clearInterval(timer);
   }, [api, importing]);
 
-  // The project area's outline while the view is open.
-  const bbox = overview?.area?.bbox ?? null;
-  useEffect(() => {
-    if (!map) return;
-    drawArea(map, bbox);
-  }, [map, bbox]);
   useEffect(
     () => () => {
-      if (!map) return;
-      drawArea(map, null);
-      removeLattice(map);
+      if (map) removeLattice(map);
     },
     [map],
   );
@@ -124,7 +111,6 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
   else
     content = (
       <>
-        <AreaSection overview={overview} />
         <section aria-labelledby="pop-primary" className="flex flex-col gap-1">
           <h3 id="pop-primary" className="font-semibold">
             {t("pop.primary.title")}
@@ -158,19 +144,6 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
             onImport={(req) =>
               run(async () => {
                 setLastImport((await api.startImport(req)).id);
-                await refresh();
-              })
-            }
-          />
-        )}
-        {editable && (
-          <UploadSection
-            overview={overview}
-            busy={busy}
-            latest={overview.layers.find((l) => l.id === lastUpload) ?? null}
-            onUpload={(details, file, bytes) =>
-              run(async () => {
-                setLastUpload((await api.upload(details, file, bytes)).id);
                 await refresh();
               })
             }
@@ -217,42 +190,13 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
     );
 
   const body = (
-    <div className="flex flex-col gap-5 px-4 pt-1 pb-6 md:px-5">
-      <div>
-        <h2 className="text-lg font-semibold">{t("pop.title")}</h2>
-        <p className="mt-1 text-sm text-slate-600">{t("pop.intro")}</p>
-      </div>
+    <div className="flex flex-col gap-5 border-t border-slate-200 px-4 pt-5 pb-6 md:px-5">
       <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
       <ConsoleLine kind="system" source={t("pop.title")} text={busy ? t("pop.busy") : null} />
       {content}
     </div>
   );
   return panel ? createPortal(body, panel) : body;
-}
-
-/** The size of the box round the project area, which the import covers; the area is drawn in Project preferences. */
-function AreaSection({ overview }: { overview: PopulationOverview }) {
-  const { t } = useI18n();
-  const tooLarge = overview.areaKm2 !== null && overview.areaKm2 > overview.choices.maxAreaKm2;
-  return (
-    <section aria-labelledby="pop-area" className="flex flex-col gap-1">
-      <h3 id="pop-area" className="font-semibold">
-        {t("pop.area.title")}
-      </h3>
-      {overview.area ? (
-        <p className="text-sm text-slate-600">
-          {t("aw.pop.box", { km2: formatInt(Math.round(overview.areaKm2 ?? 0)) })}
-        </p>
-      ) : (
-        <p className="text-sm text-amber-800">{t("aw.pop.none")}</p>
-      )}
-      {tooLarge && (
-        <p className="text-sm text-amber-800">
-          {t("pop.area.tooLarge", { max: formatInt(overview.choices.maxAreaKm2) })}
-        </p>
-      )}
-    </section>
-  );
 }
 
 function ImportSection({
@@ -288,6 +232,14 @@ function ImportSection({
       <h3 id="pop-import" className="font-semibold">
         {t("pop.import.title")}
       </h3>
+      {/* Why the import is off: no project area yet, or one larger than an import covers. */}
+      {!overview.area ? (
+        <p className="text-sm text-amber-800">{t("aw.pop.none")}</p>
+      ) : (
+        blocked && (
+          <p className="text-sm text-amber-800">{t("pop.area.tooLarge", { max: formatInt(c.maxAreaKm2) })}</p>
+        )
+      )}
       <label className="text-sm">
         <span className="font-medium">{t("pop.import.source")}</span>
         <select
@@ -375,290 +327,6 @@ function ConfidenceSelect({ value, onChange }: { value: Confidence; onChange: (c
         ))}
       </select>
     </label>
-  );
-}
-
-function FieldSelect({
-  label,
-  fields,
-  value,
-  onChange,
-  optional,
-}: {
-  label: string;
-  fields: string[];
-  value: string;
-  onChange: (v: string) => void;
-  optional?: boolean;
-}) {
-  return (
-    <label className="text-sm">
-      <span className="font-medium">{label}</span>
-      {fields.length ? (
-        <select className="input mt-1 w-full" value={value} onChange={(e) => onChange(e.target.value)}>
-          {optional && <option value="">—</option>}
-          {fields.map((f) => (
-            <option key={f} value={f}>
-              {f}
-            </option>
-          ))}
-        </select>
-      ) : (
-        <input className="input mt-1 w-full" value={value} onChange={(e) => onChange(e.target.value)} />
-      )}
-    </label>
-  );
-}
-
-function UploadSection({
-  overview,
-  busy,
-  latest,
-  onUpload,
-}: {
-  overview: PopulationOverview;
-  busy: boolean;
-  /** The layer this section last uploaded: its progress, then what it brought or why it failed. */
-  latest: PopulationLayer | null;
-  onUpload: (details: LayerDetails, file: FileOptions, bytes: Blob) => void;
-}) {
-  const { t } = useI18n();
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [format, setFormat] = useState<FileFormat | null>(null);
-  const [fields, setFields] = useState<string[]>([]);
-  const [details, setDetails] = useState<LayerDetails>({
-    name: "",
-    licence: "",
-    sourceUrl: "",
-    citation: "",
-    confidence: "medium",
-    referenceYear: new Date().getFullYear(),
-  });
-  const [values, setValues] = useState<"count" | "density_km2">("count");
-  const [clip, setClip] = useState(true);
-  const [crs, setCrs] = useState("");
-  const [people, setPeople] = useState("");
-  const [zone, setZone] = useState("");
-  const [mode, setMode] = useState<"points" | "zones">("points");
-  const [lon, setLon] = useState("");
-  const [lat, setLat] = useState("");
-  const zoneLayers = overview.layers.filter(
-    (l) => l.status === "ready" && l.kind === "zones" && l.options.format === "geojson",
-  );
-  const [zonesLayer, setZonesLayer] = useState("");
-  const tooBig = !!file && file.size > overview.choices.maxUploadMb * 1024 * 1024;
-
-  const choose = async (f: File | null) => {
-    setFile(f);
-    const fmt = f ? formatOf(f.name) : null;
-    setFormat(fmt);
-    setFields([]);
-    if (!f || !fmt) return;
-    setDetails((d) => ({ ...d, name: f.name.replace(/\.[^.]+$/, "").slice(0, 200) || d.name }));
-    const list = await fieldsOf(f, fmt).catch(() => [] as string[]);
-    setFields(list);
-    setPeople(guessField(list, PEOPLE_WORDS));
-    setZone(list.find((x) => ZONE_WORDS.test(x)) ?? "");
-    setLon(guessField(list, /^(lon|lng|long|longitude|x)$/i));
-    setLat(guessField(list, /^(lat|latitude|y)$/i));
-  };
-
-  const options = (): FileOptions | null => {
-    const own = crs.trim() || undefined;
-    if (format === "geotiff") return { format, values, clipToArea: clip, crs: own };
-    if (format === "geojson")
-      return people ? { format, peopleField: people, zoneField: zone || undefined, crs: own } : null;
-    if (format === "csv" && mode === "points")
-      return people && lon && lat
-        ? { format, mode, lonField: lon, latField: lat, peopleField: people, crs: own }
-        : null;
-    if (format === "csv" && mode === "zones")
-      return people && zone && zonesLayer
-        ? { format, mode, zoneField: zone, peopleField: people, zonesLayerId: zonesLayer }
-        : null;
-    return null;
-  };
-  const opts = options();
-  const text = (k: keyof LayerDetails, label: string) => (
-    <label className="text-sm">
-      <span className="font-medium">{label}</span>
-      <input
-        className="input mt-1 w-full"
-        value={String(details[k] ?? "")}
-        onChange={(e) => setDetails((d) => ({ ...d, [k]: e.target.value }))}
-      />
-    </label>
-  );
-  return (
-    <section
-      aria-labelledby="pop-upload"
-      className="flex flex-col gap-2 rounded-xl border border-slate-200 p-3"
-    >
-      <h3 id="pop-upload" className="font-semibold">
-        {t("pop.upload.title")}
-      </h3>
-      <p className="text-xs text-slate-500">{t("pop.upload.hint", { mb: overview.choices.maxUploadMb })}</p>
-      {/* The browser's own file control does not follow the app's buttons: a button opens it instead. */}
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <input
-          ref={fileRef}
-          type="file"
-          className="sr-only"
-          aria-label={t("pop.upload.file")}
-          accept=".tif,.tiff,.geojson,.json,.csv,.tsv,.txt"
-          onChange={(e) => void choose(e.target.files?.[0] ?? null)}
-        />
-        <button
-          type="button"
-          className="btn min-h-10"
-          disabled={busy}
-          onClick={() => fileRef.current?.click()}
-        >
-          {t("pop.upload.choose")}
-        </button>
-        {file && <span className="min-w-0 truncate text-slate-700">{file.name}</span>}
-      </div>
-      {file && !format && <p className="text-sm text-amber-800">{t("pop.upload.unknown")}</p>}
-      {file && format && (
-        <>
-          {text("name", t("pop.upload.name"))}
-          {format === "geotiff" && (
-            <>
-              <label className="text-sm">
-                <span className="font-medium">{t("pop.upload.values")}</span>
-                <select
-                  className="input mt-1 w-full"
-                  value={values}
-                  onChange={(e) => setValues(e.target.value as "count" | "density_km2")}
-                >
-                  <option value="count">{t("pop.upload.count")}</option>
-                  <option value="density_km2">{t("pop.upload.density")}</option>
-                </select>
-              </label>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={clip} onChange={(e) => setClip(e.target.checked)} />
-                {t("pop.upload.clip")}
-              </label>
-            </>
-          )}
-          {format === "csv" && (
-            <label className="text-sm">
-              <span className="font-medium">{t("pop.upload.mode")}</span>
-              <select
-                className="input mt-1 w-full"
-                value={mode}
-                onChange={(e) => setMode(e.target.value as "points" | "zones")}
-              >
-                <option value="points">{t("pop.upload.modePoints")}</option>
-                <option value="zones">{t("pop.upload.modeZones")}</option>
-              </select>
-            </label>
-          )}
-          {format !== "geotiff" && (
-            <FieldSelect
-              label={t("pop.upload.peopleField")}
-              fields={fields}
-              value={people}
-              onChange={setPeople}
-            />
-          )}
-          {format === "geojson" && (
-            <FieldSelect
-              label={t("pop.upload.zoneField")}
-              fields={fields}
-              value={zone}
-              onChange={setZone}
-              optional
-            />
-          )}
-          {format === "csv" && mode === "points" && (
-            <>
-              <FieldSelect label={t("pop.upload.lonField")} fields={fields} value={lon} onChange={setLon} />
-              <FieldSelect label={t("pop.upload.latField")} fields={fields} value={lat} onChange={setLat} />
-            </>
-          )}
-          {format === "csv" && mode === "zones" && (
-            <>
-              <FieldSelect
-                label={t("pop.upload.zoneColumn")}
-                fields={fields}
-                value={zone}
-                onChange={setZone}
-              />
-              {zoneLayers.length ? (
-                <label className="text-sm">
-                  <span className="font-medium">{t("pop.upload.zonesLayer")}</span>
-                  <select
-                    className="input mt-1 w-full"
-                    value={zonesLayer}
-                    onChange={(e) => setZonesLayer(e.target.value)}
-                  >
-                    <option value="">—</option>
-                    {zoneLayers.map((l) => (
-                      <option key={l.id} value={l.id}>
-                        {l.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : (
-                <p className="text-sm text-amber-800">{t("pop.upload.noZones")}</p>
-              )}
-            </>
-          )}
-          {!(format === "csv" && mode === "zones") && (
-            <label className="text-sm">
-              <span className="font-medium">{t("pop.upload.crs")}</span>
-              <span className="block text-xs text-slate-500">{t("pop.upload.crsHint")}</span>
-              <textarea
-                className="input mt-1 w-full"
-                rows={2}
-                value={crs}
-                onChange={(e) => setCrs(e.target.value)}
-              />
-            </label>
-          )}
-          {text("licence", t("pop.upload.licence"))}
-          {text("sourceUrl", t("pop.upload.sourceUrl"))}
-          {text("citation", t("pop.upload.citation"))}
-          <label className="text-sm">
-            <span className="font-medium">{t("pop.upload.year")}</span>
-            <input
-              type="number"
-              className="input mt-1 w-28"
-              min={1800}
-              max={2200}
-              value={details.referenceYear ?? ""}
-              onChange={(e) =>
-                setDetails((d) => ({
-                  ...d,
-                  referenceYear: e.target.value === "" ? null : Number(e.target.value),
-                }))
-              }
-            />
-          </label>
-          <ConfidenceSelect
-            value={details.confidence}
-            onChange={(c) => setDetails((d) => ({ ...d, confidence: c }))}
-          />
-          {tooBig && (
-            <p className="text-sm text-amber-800">
-              {t("pop.upload.hint", { mb: overview.choices.maxUploadMb })}
-            </p>
-          )}
-          <button
-            type="button"
-            className="btn btn-pri min-h-10 self-start"
-            disabled={busy || !opts || !details.name.trim() || tooBig}
-            onClick={() => opts && onUpload({ ...details, name: details.name.trim() }, opts, file)}
-          >
-            {busy ? t("pop.upload.sending") : t("pop.upload.send")}
-          </button>
-        </>
-      )}
-      {latest && <LayerOutcome layer={latest} />}
-    </section>
   );
 }
 

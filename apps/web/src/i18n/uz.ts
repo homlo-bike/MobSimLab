@@ -28,6 +28,7 @@ import { pluginsUz } from "./plugins/uz";
 import { mapLayersUz } from "./map-layers/uz";
 import { otherProjectsUz } from "./other-projects/uz";
 import { storyUz } from "./story/uz";
+import { layoutUz } from "./layout/uz";
 import { streetPhotosUz } from "./street-photos/uz";
 import { pluginAdminUz } from "./plugin-admin/uz";
 import type { Messages } from "./en";
@@ -307,7 +308,7 @@ export const uz: Messages = {
   "drawing.regions": "hududlar",
 
   "tab.label": "Loyiha",
-  "tab.simulator": "Simulyator",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Yaratish",
   "tab.schematic": "Sxema",
   "tab.gis": "GIS",
@@ -629,7 +630,7 @@ export const uz: Messages = {
   "print.intro": "Loyiha nomi va bugungi sana bilan hisobot.",
   "print.include": "Qo‘shish",
   "print.map": "Xarita, hozir ko‘ringanidek",
-  "print.mapHidden": "Xaritani qo‘shish uchun Simulyator, Yaratish yoki GIS yorlig‘ini oching.",
+  "print.mapHidden": "Xaritani qo‘shish uchun Sim Lab, Yaratish yoki GIS yorlig‘ini oching.",
   "print.tables": "Xarajat jadvallari",
   "print.pdfHint": "PDF saqlash uchun ochilgan oynada printer sifatida “PDF sifatida saqlash”ni tanlang.",
   "print.print": "Chop etish…",
@@ -665,5 +666,6 @@ export const uz: Messages = {
   ...mapLayersUz,
   ...otherProjectsUz,
   ...storyUz,
+  ...layoutUz,
   ...pluginAdminUz,
 };

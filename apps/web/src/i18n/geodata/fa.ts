@@ -56,7 +56,7 @@ export const geodataFa = {
   "area.import.queued": "{what}: وارد کردن آغاز شد",
   "area.import.current": "{what}: قبلاً وارد شده",
   "area.import.failed": "{what}: آغاز نشد. {reason}",
-  "area.seeMapData": "پیشرفت را در GIS، داده‌های نقشه دنبال کنید.",
+  "area.seeMapData": "روند ورود داده را در ترجیحات، داده‌های نقشه دنبال کنید.",
   "area.country": "کشور: {name}.",
   "area.crossesBorder": "این محدوده از مرز می‌گذرد: {countries}. تعطیلات و قیمت‌ها از {name} گرفته می‌شود.",
   "data.liveNotice":

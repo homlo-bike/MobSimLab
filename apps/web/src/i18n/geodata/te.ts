@@ -56,7 +56,7 @@ export const geodataTe = {
   "area.import.queued": "{what}: దిగుమతి మొదలైంది",
   "area.import.current": "{what}: ఇప్పటికే దిగుమతి అయింది",
   "area.import.failed": "{what}: మొదలవలేదు. {reason}",
-  "area.seeMapData": "దిగుమతి పురోగతిని GIS, మ్యాప్ డేటాలో చూడండి.",
+  "area.seeMapData": "దిగుమతుల పురోగతిని ప్రాధాన్యతలు, మ్యాప్ డేటాలో చూడండి.",
   "area.country": "దేశం: {name}.",
   "area.crossesBorder":
     "ప్రాంతం ఒక సరిహద్దును దాటుతుంది: {countries}. సెలవులు మరియు ధరలు {name} వి తీసుకుంటారు.",

@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (id). */
 export const cargoBikeId = {
-  "plugin.cargo-bike.tab": "Sepeda kargo",
+  "plugin.cargo-bike.tab": "Mobilitas listrik",
   "drawing.cargo-bike": "perjalanan sepeda kargo",
-  "cb.title": "Sepeda kargo",
+  "cb.title": "Mobilitas listrik",
   "cb.intro":
     "Seberapa jauh roda tiga kargo listrik bisa pergi dan pulang dengan sekali isi daya, melewati tanjakan dan mengutamakan jalur sepeda, serta berapa penghematannya dibanding mobil.",
   "cb.view.trip": "Perjalanan",

@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ta). */
 export const cargoBikeTa = {
-  "plugin.cargo-bike.tab": "சரக்கு மிதிவண்டி",
+  "plugin.cargo-bike.tab": "மின் போக்குவரத்து",
   "drawing.cargo-bike": "சரக்கு மிதிவண்டி பயணம்",
-  "cb.title": "சரக்கு மிதிவண்டி",
+  "cb.title": "மின் போக்குவரத்து",
   "cb.intro":
     "ஒரு மின்சார சரக்கு மூன்று சக்கர வண்டி ஒரே மின்னேற்றத்தில் ஏற்றங்களைக் கணக்கில் கொண்டு, மிதிவண்டிப் பாதைகளை முன்னுரிமையாகக் கொண்டு எவ்வளவு தூரம் சென்று திரும்ப முடியும், காருடன் ஒப்பிடுகையில் எவ்வளவு சேமிக்கிறது.",
   "cb.view.trip": "பயணம்",

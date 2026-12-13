@@ -28,6 +28,7 @@ import { pluginsFr } from "./plugins/fr";
 import { mapLayersFr } from "./map-layers/fr";
 import { otherProjectsFr } from "./other-projects/fr";
 import { storyFr } from "./story/fr";
+import { layoutFr } from "./layout/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -308,7 +309,7 @@ export const fr: Messages = {
   "drawing.regions": "les régions",
 
   "tab.label": "Projet",
-  "tab.simulator": "Simulateur",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Créer",
   "tab.schematic": "Schéma",
   "tab.gis": "SIG",
@@ -630,7 +631,7 @@ export const fr: Messages = {
   "print.intro": "Un rapport avec le nom du projet et la date du jour.",
   "print.include": "Inclure",
   "print.map": "Carte, telle qu’elle est affichée",
-  "print.mapHidden": "Ouvrez l’onglet Simulateur, Créer ou SIG pour inclure la carte.",
+  "print.mapHidden": "Ouvrez l’onglet Sim Lab, Créer ou SIG pour inclure la carte.",
   "print.tables": "Tableaux de coûts",
   "print.pdfHint":
     "Pour enregistrer un PDF, choisissez « Enregistrer au format PDF » comme imprimante dans la boîte de dialogue qui s’ouvre.",
@@ -667,5 +668,6 @@ export const fr: Messages = {
   ...mapLayersFr,
   ...otherProjectsFr,
   ...storyFr,
+  ...layoutFr,
   ...pluginAdminFr,
 };

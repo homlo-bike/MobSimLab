@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** hi messages of the reworked project layout; see ./en.ts. */
+export const layoutHi: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "कहानी मोड",
+  "layout.storyExit": "कहानी मोड छोड़ें",
+  "layout.street.create": "लाइन बनाएँ",
+  "layout.street.close": "लाइन बंद करें",
+  "layout.rail.split": "ट्रैक बाँटें",
+  "layout.rail.join": "ट्रैक जोड़ें",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "चुने हुए ट्रैक पर वहाँ क्लिक करें जहाँ उसे दो हिस्सों में काटना है।",
+  "layout.rail.joined": "ट्रैक जोड़कर ट्रैक {a} बना दिया गया।",
+  "layout.rail.changeoverOnEnd": "सिस्टम बदलाव ट्रैक के सिरे पर होता है: किसी ट्रैक के सिरे पर क्लिक करें।",
+  "layout.setup.latchHint": "सड़कें या चौराहे चुनने के लिए उन पर क्लिक करें; हटाने के लिए फिर से क्लिक करें।",
+  "layout.reg.searchButton": "खोजें",
+  "layout.reg.searching": "“{query}” खोजा जा रहा है…",
+  "layout.acc.osmTitle": "OpenStreetMap से स्थान",
+  "layout.acc.osmHint": "चुनें कि किस तरह के स्थान अवसर गिने जाएँ।",
+  "layout.acc.pointsTitle": "नक्शे पर आपके बिंदु",
+  "layout.acc.pointsHint":
+    "ऐसे स्थान जोड़ें जो नक्शे के डेटा में नहीं हैं, जैसे क्लिनिक, स्कूल या बड़ा नियोक्ता, उनके प्रकार के साथ।",
+  "layout.acc.addPoint": "गंतव्य बिंदु जोड़ें",
+  "layout.acc.placing": "नक्शे पर वहाँ क्लिक करें जहाँ स्थान है (रोकने के लिए Esc)",
+  "layout.acc.newPoint": "नया गंतव्य बिंदु",
+  "layout.acc.category": "प्रकार",
+  "layout.acc.description": "विवरण",
+  "layout.acc.savePoint": "बिंदु जोड़ें",
+  "layout.acc.removePoint": "{name} हटाएँ",
+  "layout.acc.cat.health": "स्वास्थ्य",
+  "layout.acc.cat.education": "शिक्षा",
+  "layout.acc.cat.work": "काम",
+  "layout.acc.cat.shopping": "खरीदारी",
+  "layout.acc.cat.leisure": "मनोरंजन",
+  "layout.acc.cat.other": "अन्य",
+};

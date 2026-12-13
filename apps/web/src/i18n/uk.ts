@@ -28,6 +28,7 @@ import { pluginsUk } from "./plugins/uk";
 import { mapLayersUk } from "./map-layers/uk";
 import { otherProjectsUk } from "./other-projects/uk";
 import { storyUk } from "./story/uk";
+import { layoutUk } from "./layout/uk";
 import { streetPhotosUk } from "./street-photos/uk";
 import { pluginAdminUk } from "./plugin-admin/uk";
 import type { Messages } from "./en";
@@ -306,7 +307,7 @@ export const uk: Messages = {
   "drawing.regions": "райони",
 
   "tab.label": "Проєкт",
-  "tab.simulator": "Симулятор",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Створення",
   "tab.schematic": "Схема",
   "tab.gis": "ГІС",
@@ -626,7 +627,7 @@ export const uk: Messages = {
   "print.intro": "Звіт із назвою проєкту та сьогоднішньою датою.",
   "print.include": "Включити",
   "print.map": "Карта в поточному вигляді",
-  "print.mapHidden": "Відкрийте вкладку «Симулятор», «Створення» або «ГІС», щоб додати карту.",
+  "print.mapHidden": "Відкрийте вкладку «Sim Lab», «Створення» або «ГІС», щоб додати карту.",
   "print.tables": "Таблиці витрат",
   "print.pdfHint": "Щоб зберегти PDF, виберіть принтер «Зберегти як PDF» у вікні, що відкриється.",
   "print.print": "Друк…",
@@ -662,5 +663,6 @@ export const uk: Messages = {
   ...mapLayersUk,
   ...otherProjectsUk,
   ...storyUk,
+  ...layoutUk,
   ...pluginAdminUk,
 };

@@ -56,7 +56,7 @@ export const geodataIg = {
   "area.import.queued": "{what}: mbubata amalitela",
   "area.import.current": "{what}: ebubatala ya",
   "area.import.failed": "{what}: enweghị ike ịmalite. {reason}",
-  "area.seeMapData": "Soro mbubata na GIS, Data maapụ.",
+  "area.seeMapData": "Soro mbubata na Mmasị, Data maapụ.",
   "area.country": "Mba: {name}.",
   "area.crossesBorder": "Mpaghara a gafere oke: {countries}. Ezumike na ọnụahịa bụ nke {name}.",
   "data.liveNotice":

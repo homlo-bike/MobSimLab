@@ -28,6 +28,7 @@ import { pluginsKk } from "./plugins/kk";
 import { mapLayersKk } from "./map-layers/kk";
 import { otherProjectsKk } from "./other-projects/kk";
 import { storyKk } from "./story/kk";
+import { layoutKk } from "./layout/kk";
 import { streetPhotosKk } from "./street-photos/kk";
 import { pluginAdminKk } from "./plugin-admin/kk";
 import type { Messages } from "./en";
@@ -304,7 +305,7 @@ export const kk: Messages = {
   "drawing.regions": "аймақтар",
 
   "tab.label": "Жоба",
-  "tab.simulator": "Симулятор",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Жасау",
   "tab.schematic": "Сызба",
   "tab.gis": "GIS",
@@ -623,7 +624,7 @@ export const kk: Messages = {
   "print.intro": "Жоба атауы мен бүгінгі күн көрсетілген есеп.",
   "print.include": "Қосу",
   "print.map": "Карта, қазір көрінгендей",
-  "print.mapHidden": "Картаны қосу үшін «Симулятор», «Құру» немесе «ГАЖ» қойындысын ашыңыз.",
+  "print.mapHidden": "Картаны қосу үшін «Sim Lab», «Құру» немесе «ГАЖ» қойындысын ашыңыз.",
   "print.tables": "Шығын кестелері",
   "print.pdfHint": "PDF сақтау үшін ашылған терезеде принтер ретінде «PDF ретінде сақтау» таңдаңыз.",
   "print.print": "Басып шығару…",
@@ -659,5 +660,6 @@ export const kk: Messages = {
   ...mapLayersKk,
   ...otherProjectsKk,
   ...storyKk,
+  ...layoutKk,
   ...pluginAdminKk,
 };

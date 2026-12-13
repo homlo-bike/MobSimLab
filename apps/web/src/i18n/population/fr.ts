@@ -16,7 +16,7 @@ export const populationFr = {
   "pop.primary.hint":
     "La carte du bruit, l’analyse piétonne et les tableaux des bénéfices lisent cette couche.",
   "pop.primary.live": "WorldPop, lu en direct pour chaque zone (par défaut)",
-  "pop.import.title": "Importer pour la zone du projet",
+  "pop.import.title": "Importer la population",
   "pop.import.source": "Source",
   "pop.import.worldpop": "WorldPop (constrained, 100 m)",
   "pop.import.ghsl": "GHSL GHS-POP (JRC)",
@@ -60,7 +60,7 @@ export const populationFr = {
   "pop.upload.noZones": "Téléversez d’abord des zones GeoJSON avec un champ d’identifiant de zone.",
   "pop.upload.send": "Téléverser",
   "pop.upload.sending": "Téléversement et lecture du fichier…",
-  "pop.layers.title": "Couches",
+  "pop.layers.title": "Couches de population",
   "pop.layers.none": "Aucune couche de population pour l’instant.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

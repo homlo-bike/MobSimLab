@@ -14,10 +14,10 @@
     "Urban ropeways: continuous gondolas (MGD, 2S, 3S, funitel, pulsed) and reversible aerial tramways, drawn with the straight spans kit (ADR-0037).": "Teleféricos urbanos: telecabines contínuas (MGD, 2S, 3S, funitel, pulsadas) e teleféricos de vaivém reversíveis, desenhados com o kit de vãos retos (ADR-0037)."
   },
   "org.mobsimlab.cargo-bike": {
-    "Cargo bike": "Bicicleta de carga",
     "Cargo bike range": "Alcance da bicicleta de carga",
     "Cargo bike savings": "Economia da bicicleta de carga",
     "Cargo bike trip and range": "Viagem e alcance da bicicleta de carga",
+    "E-mobility": "Mobilidade elétrica",
     "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Até onde um triciclo de carga elétrico vai e volta com uma carga de bateria, pelas subidas e preferindo ciclovias, e quanto economiza em relação a um carro (compra, combustível, impostos, seguro, estacionamento, manutenção), em sua própria aba.",
     "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Ida e volta de um ponto de partida a um destino por ruas transitáveis de bicicleta (preferindo ciclovias) com a bateria gasta conforme o relevo, e um mapa de alcance de até onde a bicicleta vai e volta em cada direção.",
     "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Custo anual da bicicleta de carga em relação a um carro para as mesmas viagens: compra, energia, impostos, seguro, estacionamento e manutenção, na moeda do país do ponto de partida."

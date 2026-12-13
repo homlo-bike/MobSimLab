@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** id messages of the reworked project layout; see ./en.ts. */
+export const layoutId: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Mode cerita",
+  "layout.storyExit": "Keluar dari mode cerita",
+  "layout.street.create": "Buat jalur",
+  "layout.street.close": "Tutup jalur",
+  "layout.rail.split": "Pisahkan rel",
+  "layout.rail.join": "Gabungkan rel",
+  "layout.rail.selectFirst": "Select a track first",
+  "layout.rail.hint.split": "Klik rel yang dipilih di tempat rel itu harus dipotong dua.",
+  "layout.rail.joined": "Rel digabungkan menjadi rel {a}.",
+  "layout.rail.changeoverOnEnd": "Pergantian sistem diletakkan di ujung rel: klik ujung sebuah rel.",
+  "layout.setup.latchHint": "Klik jalan atau persimpangan untuk memilihnya; klik lagi untuk mengeluarkannya.",
+  "layout.reg.searchButton": "Cari",
+  "layout.reg.searching": "Mencari “{query}”…",
+  "layout.acc.osmTitle": "Tempat dari OpenStreetMap",
+  "layout.acc.osmHint": "Pilih jenis tempat yang dihitung sebagai peluang.",
+  "layout.acc.pointsTitle": "Titik Anda di peta",
+  "layout.acc.pointsHint":
+    "Tambahkan tempat yang tidak ada di data peta, seperti klinik, sekolah, atau pemberi kerja besar, beserta jenisnya.",
+  "layout.acc.addPoint": "Tambah titik tujuan",
+  "layout.acc.placing": "Klik peta di lokasi tempat itu (Esc untuk berhenti)",
+  "layout.acc.newPoint": "Titik tujuan baru",
+  "layout.acc.category": "Jenisnya",
+  "layout.acc.description": "Deskripsi",
+  "layout.acc.savePoint": "Tambah titik",
+  "layout.acc.removePoint": "Hapus {name}",
+  "layout.acc.cat.health": "Kesehatan",
+  "layout.acc.cat.education": "Pendidikan",
+  "layout.acc.cat.work": "Pekerjaan",
+  "layout.acc.cat.shopping": "Belanja",
+  "layout.acc.cat.leisure": "Rekreasi",
+  "layout.acc.cat.other": "Lainnya",
+};
