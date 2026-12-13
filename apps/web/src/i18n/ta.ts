@@ -1,3 +1,4 @@
+import { scenariosUiTa } from "./scenarios-ui/ta";
 import { prefsPagesTa } from "./prefs-pages/ta";
 import { roadTa } from "./road/ta";
 import { adviceTa } from "./advice/ta";
@@ -668,6 +669,7 @@ export const ta: Messages = {
   ...mapLayersTa,
   ...otherProjectsTa,
   ...storyTa,
+  ...scenariosUiTa,
   ...prefsPagesTa,
   ...pluginAdminTa,
 };

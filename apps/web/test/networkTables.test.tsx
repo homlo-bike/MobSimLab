@@ -19,6 +19,7 @@ import {
   withScenario,
 } from "../src/features/tables/scenarioModel";
 import { Scenarios } from "../src/features/tables/Scenarios";
+import { ScenariosContext, type ScenariosState } from "../src/features/scenarios/useScenarios";
 import { UnroutedNotice } from "../src/features/tables/UnroutedNotice";
 
 afterEach(cleanup);
@@ -481,7 +482,7 @@ describe("scenarios", () => {
     expect(withoutScenario(doc, "s1").scenarios).toHaveLength(MAX_SCENARIOS - 1);
   });
 
-  it("saves the current design and compares it with the saved ones", async () => {
+  it("compares the current design with copies saved before scenarios, and deletes a copy", async () => {
     const onChange = vi.fn();
     const saved = withScenario(
       null,
@@ -503,25 +504,52 @@ describe("scenarios", () => {
     );
     const table = await screen.findByRole("region", { name: "Scenarios side by side" });
     expect(within(table).getByText("Without the spur")).toBeTruthy();
+    expect(within(table).getByText("Current design")).toBeTruthy();
     const row = () => within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
     await waitFor(() => expect(row().textContent).toContain("3 km"));
-    await waitFor(() => expect(row().textContent).toContain("−100 % vs current"));
-
-    fireEvent.change(screen.getByLabelText("Scenario name"), { target: { value: "With spur" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save current design" }));
-    const doc = onChange.mock.calls[0]![0] as ScenariosDoc;
-    expect(doc.scenarios.map((s) => s.name)).toEqual(["Without the spur", "With spur"]);
-    expect(doc.scenarios[1]!.railway!.tracks).toHaveLength(2);
+    await waitFor(() => expect(row().textContent).toContain("−100 % vs Current design"));
+    expect(screen.queryByRole("button", { name: "Save current design" })).toBeNull();
 
     vi.spyOn(window, "confirm").mockReturnValue(true);
     fireEvent.click(within(table).getByRole("button", { name: "Delete Without the spur" }));
-    expect((onChange.mock.calls[1]![0] as ScenariosDoc).scenarios).toEqual([]);
+    expect((onChange.mock.calls[0]![0] as ScenariosDoc).scenarios).toEqual([]);
   });
 
-  it("shows no form to a viewer", () => {
-    render(<Scenarios railway={null} streetLines={null} preferences={null} doc={null} />);
-    expect(screen.getByText("No scenarios saved yet.")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Save current design" })).toBeNull();
+  it("puts the project's scenarios side by side, each with its own objects", async () => {
+    const full = railway();
+    // The main line belongs to both scenarios; the spur and its end station to "With spur" only.
+    const inScenarios = (o: object, ids: string[]) => Object.assign(o, { scenarios: ids });
+    inScenarios(full.tracks[0]!, ["default", "s1"]);
+    inScenarios(full.stations[0]!, ["default", "s1"]);
+    inScenarios(full.stations[1]!, ["default", "s1"]);
+    inScenarios(full.tracks[1]!, ["s1"]);
+    inScenarios(full.stations[2]!, ["s1"]);
+    const state = {
+      list: [
+        { id: "default", name: "Base" },
+        { id: "s1", name: "With spur" },
+      ],
+      shown: "default",
+      base: "default",
+      fullDoc: (kind: string) => (kind === "railway" ? full : kind === "street-lines" ? STREET : null),
+    } as unknown as ScenariosState;
+    render(
+      <ScenariosContext.Provider value={state}>
+        <Scenarios
+          railway={railway()}
+          streetLines={STREET}
+          preferences={{ values: {} }}
+          doc={null}
+          loadRail={loadRail}
+        />
+      </ScenariosContext.Provider>,
+    );
+    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    expect(within(table).getByText("Base")).toBeTruthy();
+    expect(within(table).getByText("With spur")).toBeTruthy();
+    expect(within(table).getByText("on the map")).toBeTruthy();
+    const row = () => within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
+    await waitFor(() => expect(row().textContent).toContain("+50 % vs Base"));
   });
 });
 

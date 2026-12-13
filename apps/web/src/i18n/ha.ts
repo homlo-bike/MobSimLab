@@ -1,3 +1,4 @@
+import { scenariosUiHa } from "./scenarios-ui/ha";
 import { prefsPagesHa } from "./prefs-pages/ha";
 import { roadHa } from "./road/ha";
 import { adviceHa } from "./advice/ha";
@@ -661,6 +662,7 @@ export const ha: Messages = {
   ...mapLayersHa,
   ...otherProjectsHa,
   ...storyHa,
+  ...scenariosUiHa,
   ...prefsPagesHa,
   ...pluginAdminHa,
 };

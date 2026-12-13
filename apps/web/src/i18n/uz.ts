@@ -1,3 +1,4 @@
+import { scenariosUiUz } from "./scenarios-ui/uz";
 import { prefsPagesUz } from "./prefs-pages/uz";
 import { roadUz } from "./road/uz";
 import { adviceUz } from "./advice/uz";
@@ -666,6 +667,7 @@ export const uz: Messages = {
   ...mapLayersUz,
   ...otherProjectsUz,
   ...storyUz,
+  ...scenariosUiUz,
   ...prefsPagesUz,
   ...pluginAdminUz,
 };

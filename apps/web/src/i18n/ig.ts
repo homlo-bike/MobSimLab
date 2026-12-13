@@ -1,3 +1,4 @@
+import { scenariosUiIg } from "./scenarios-ui/ig";
 import { prefsPagesIg } from "./prefs-pages/ig";
 import { roadIg } from "./road/ig";
 import { adviceIg } from "./advice/ig";
@@ -661,6 +662,7 @@ export const ig: Messages = {
   ...mapLayersIg,
   ...otherProjectsIg,
   ...storyIg,
+  ...scenariosUiIg,
   ...prefsPagesIg,
   ...pluginAdminIg,
 };

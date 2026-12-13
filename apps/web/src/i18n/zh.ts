@@ -1,3 +1,4 @@
+import { scenariosUiZh } from "./scenarios-ui/zh";
 import { prefsPagesZh } from "./prefs-pages/zh";
 import { roadZh } from "./road/zh";
 import { adviceZh } from "./advice/zh";
@@ -634,6 +635,7 @@ export const zh: Messages = {
   ...mapLayersZh,
   ...otherProjectsZh,
   ...storyZh,
+  ...scenariosUiZh,
   ...prefsPagesZh,
   ...pluginAdminZh,
 };

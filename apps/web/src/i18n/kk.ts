@@ -1,3 +1,4 @@
+import { scenariosUiKk } from "./scenarios-ui/kk";
 import { prefsPagesKk } from "./prefs-pages/kk";
 import { roadKk } from "./road/kk";
 import { adviceKk } from "./advice/kk";
@@ -660,6 +661,7 @@ export const kk: Messages = {
   ...mapLayersKk,
   ...otherProjectsKk,
   ...storyKk,
+  ...scenariosUiKk,
   ...prefsPagesKk,
   ...pluginAdminKk,
 };

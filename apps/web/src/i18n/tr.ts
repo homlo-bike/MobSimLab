@@ -1,3 +1,4 @@
+import { scenariosUiTr } from "./scenarios-ui/tr";
 import { prefsPagesTr } from "./prefs-pages/tr";
 import { roadTr } from "./road/tr";
 import { adviceTr } from "./advice/tr";
@@ -660,6 +661,7 @@ export const tr: Messages = {
   ...mapLayersTr,
   ...otherProjectsTr,
   ...storyTr,
+  ...scenariosUiTr,
   ...prefsPagesTr,
   ...pluginAdminTr,
 };

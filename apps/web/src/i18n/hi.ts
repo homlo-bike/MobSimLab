@@ -1,3 +1,4 @@
+import { scenariosUiHi } from "./scenarios-ui/hi";
 import { prefsPagesHi } from "./prefs-pages/hi";
 import { roadHi } from "./road/hi";
 import { adviceHi } from "./advice/hi";
@@ -658,6 +659,7 @@ export const hi: Messages = {
   ...mapLayersHi,
   ...otherProjectsHi,
   ...storyHi,
+  ...scenariosUiHi,
   ...prefsPagesHi,
   ...pluginAdminHi,
 };

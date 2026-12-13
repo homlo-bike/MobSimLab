@@ -1,3 +1,4 @@
+import { scenariosUiFa } from "./scenarios-ui/fa";
 import { prefsPagesFa } from "./prefs-pages/fa";
 import { roadFa } from "./road/fa";
 import { adviceFa } from "./advice/fa";
@@ -655,6 +656,7 @@ export const fa: Messages = {
   ...mapLayersFa,
   ...otherProjectsFa,
   ...storyFa,
+  ...scenariosUiFa,
   ...prefsPagesFa,
   ...pluginAdminFa,
 };

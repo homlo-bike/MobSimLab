@@ -1,3 +1,4 @@
+import { scenariosUiPl } from "./scenarios-ui/pl";
 import { prefsPagesPl } from "./prefs-pages/pl";
 import { roadPl } from "./road/pl";
 import { advicePl } from "./advice/pl";
@@ -661,6 +662,7 @@ export const pl: Messages = {
   ...mapLayersPl,
   ...otherProjectsPl,
   ...storyPl,
+  ...scenariosUiPl,
   ...prefsPagesPl,
   ...pluginAdminPl,
 };

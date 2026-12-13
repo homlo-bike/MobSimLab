@@ -1,3 +1,4 @@
+import { scenariosUiFr } from "./scenarios-ui/fr";
 import { prefsPagesFr } from "./prefs-pages/fr";
 import { roadFr } from "./road/fr";
 import { adviceFr } from "./advice/fr";
@@ -668,6 +669,7 @@ export const fr: Messages = {
   ...mapLayersFr,
   ...otherProjectsFr,
   ...storyFr,
+  ...scenariosUiFr,
   ...prefsPagesFr,
   ...pluginAdminFr,
 };

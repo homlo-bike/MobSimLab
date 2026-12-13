@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import { useEngineText } from "../../i18n/engine";
 import { useState } from "react";
 import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
@@ -123,6 +124,8 @@ function clock(s: number): string {
 
 interface Props {
   lineName: string;
+  /** The saved line's id, for its scenarios; absent while the line is not saved yet. */
+  lineId?: string | null;
   /** The line's colour (#rrggbb). */
   lineColor: string;
   /** BRT lines: how the busway is laid out. */
@@ -396,6 +399,9 @@ export function LinePanel(props: Props) {
           className="h-9 w-10 rounded border border-slate-300"
         />
       </div>
+      {props.lineId && (
+        <ScenarioField object={{ kind: "street-lines", list: "lines", key: props.lineId }} className="mt-0" />
+      )}
       <div className="flex flex-col gap-1">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-slate-600">{t("street.vehicle")}</span>

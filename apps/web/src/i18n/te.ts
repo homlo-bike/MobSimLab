@@ -1,3 +1,4 @@
+import { scenariosUiTe } from "./scenarios-ui/te";
 import { prefsPagesTe } from "./prefs-pages/te";
 import { roadTe } from "./road/te";
 import { adviceTe } from "./advice/te";
@@ -657,6 +658,7 @@ export const te: Messages = {
   ...mapLayersTe,
   ...otherProjectsTe,
   ...storyTe,
+  ...scenariosUiTe,
   ...prefsPagesTe,
   ...pluginAdminTe,
 };

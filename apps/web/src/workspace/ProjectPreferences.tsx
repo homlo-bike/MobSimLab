@@ -19,6 +19,7 @@ import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
 import { ReasonField } from "./ReasonField";
 import { CustomRulesSection, DesignRulesSection } from "./DesignRules";
+import { ScenariosSection } from "../features/scenarios/ScenariosSection";
 import { VehicleChoiceSection } from "./VehicleChoice";
 import { SwitchChoiceSection } from "./SwitchChoice";
 import { OwnVehiclesSection } from "./OwnVehicles";
@@ -241,6 +242,12 @@ export function ProjectPreferences({
           onRecalculate={onRecalculate}
         />
       ),
+    },
+    {
+      id: "scenarios",
+      group: "scenarios",
+      title: "scn2.title",
+      node: <ScenariosSection />,
     },
     {
       id: "rules",
@@ -502,6 +509,7 @@ export function ProjectPreferences({
 /** The groups of Project preferences, in the order the navigation lists them. */
 const GROUPS = [
   { id: "project", title: "prefs.project" },
+  { id: "scenarios", title: "scn2.title" },
   { id: "network", title: "prefs.groupNetwork" },
   { id: "vehicles", title: "prefs.groupVehicles" },
   { id: "demand", title: "prefs.groupDemand" },

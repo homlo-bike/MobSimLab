@@ -22,6 +22,16 @@ import { SignalInspector, StationInspector, SwitchInspector } from "./RailInspec
 import type { RailPanelProps as Props } from "./railPanelTypes";
 import { ServiceLinesPanel } from "./ServiceLinesPanel";
 import { TrackInspector } from "./TrackInspector";
+import { ScenarioField } from "../scenarios/ScenarioField";
+
+/** The railway's list of each kind of object that belongs to scenarios. */
+const RAIL_LISTS: Record<string, string | undefined> = {
+  station: "stations",
+  track: "tracks",
+  switch: "switches",
+  signal: "signals",
+  changeover: "changeovers",
+};
 import type { Power, RailMode, TrackUse } from "./types";
 
 export type {
@@ -317,6 +327,9 @@ export function RailPanel(props: Props) {
       )}
       {inspecting && kind === "changeover" && (
         <ChangeoverInspector c={doc.changeovers!.find((x) => x.id === sel!.id)!} {...props} />
+      )}
+      {inspecting && !multi && sel && kind && RAIL_LISTS[kind] && (
+        <ScenarioField object={{ kind: "railway", list: RAIL_LISTS[kind]!, key: String(sel.id) }} />
       )}
       {/* Generated signals get new ids when the design changes, so only the planner's own carry comments. */}
       {kind &&

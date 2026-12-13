@@ -1,3 +1,4 @@
+import { scenariosUiYo } from "./scenarios-ui/yo";
 import { prefsPagesYo } from "./prefs-pages/yo";
 import { roadYo } from "./road/yo";
 import { adviceYo } from "./advice/yo";
@@ -658,6 +659,7 @@ export const yo: Messages = {
   ...mapLayersYo,
   ...otherProjectsYo,
   ...storyYo,
+  ...scenariosUiYo,
   ...prefsPagesYo,
   ...pluginAdminYo,
 };

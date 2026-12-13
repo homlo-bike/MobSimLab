@@ -1,3 +1,4 @@
+import { scenariosUiEn } from "./scenarios-ui/en";
 import { prefsPagesEn } from "./prefs-pages/en";
 import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
@@ -652,6 +653,7 @@ export const en = {
   ...mapLayersEn,
   ...otherProjectsEn,
   ...storyEn,
+  ...scenariosUiEn,
   ...prefsPagesEn,
   ...pluginAdminEn,
 } as const;

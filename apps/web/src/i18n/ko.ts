@@ -1,3 +1,4 @@
+import { scenariosUiKo } from "./scenarios-ui/ko";
 import { prefsPagesKo } from "./prefs-pages/ko";
 import { roadKo } from "./road/ko";
 import { adviceKo } from "./advice/ko";
@@ -649,6 +650,7 @@ export const ko: Messages = {
   ...mapLayersKo,
   ...otherProjectsKo,
   ...storyKo,
+  ...scenariosUiKo,
   ...prefsPagesKo,
   ...pluginAdminKo,
 };

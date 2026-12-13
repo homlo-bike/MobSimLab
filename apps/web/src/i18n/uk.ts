@@ -1,3 +1,4 @@
+import { scenariosUiUk } from "./scenarios-ui/uk";
 import { prefsPagesUk } from "./prefs-pages/uk";
 import { roadUk } from "./road/uk";
 import { adviceUk } from "./advice/uk";
@@ -663,6 +664,7 @@ export const uk: Messages = {
   ...mapLayersUk,
   ...otherProjectsUk,
   ...storyUk,
+  ...scenariosUiUk,
   ...prefsPagesUk,
   ...pluginAdminUk,
 };

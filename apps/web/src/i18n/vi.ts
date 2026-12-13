@@ -1,3 +1,4 @@
+import { scenariosUiVi } from "./scenarios-ui/vi";
 import { prefsPagesVi } from "./prefs-pages/vi";
 import { roadVi } from "./road/vi";
 import { adviceVi } from "./advice/vi";
@@ -655,6 +656,7 @@ export const vi: Messages = {
   ...mapLayersVi,
   ...otherProjectsVi,
   ...storyVi,
+  ...scenariosUiVi,
   ...prefsPagesVi,
   ...pluginAdminVi,
 };
