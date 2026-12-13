@@ -937,6 +937,8 @@ export const editorsIg = {
   "schematic.zoomFit": "Dabara na peeji",
   "schematic.fit": "Dabara",
   "schematic.details.loading": "Na-ebunye ọkwa ụzọ ụgbọ oloko, ogologo na oge njem maka maapụ ahịrị…",
+  "schematic.layout.loading": "Na-ahazi maapụ netwọkụ…",
+  "schematic.layout.failed": "Enweghị ike ịhazi maapụ netwọkụ: {error}",
   "schematic.footer": "{project} · map eserese e ji MobSimLab mee · {date}",
   "schematic.diagramAria": "Map eserese nke netwọk",
   "schematic.stripAria": "Map ahịrị {line}",

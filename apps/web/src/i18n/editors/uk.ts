@@ -1012,6 +1012,8 @@ export const editorsUk = {
   "schematic.zoomFit": "За розміром сторінки",
   "schematic.fit": "За розміром",
   "schematic.details.loading": "Завантаження рівнів колії, довжин і часу руху для схем ліній…",
+  "schematic.layout.loading": "Компонування схеми мережі…",
+  "schematic.layout.failed": "Не вдалося скомпонувати схему мережі: {error}",
   "schematic.footer": "{project} · схему створено в MobSimLab · {date}",
   "schematic.diagramAria": "Схема мережі",
   "schematic.stripAria": "Схема лінії {line}",

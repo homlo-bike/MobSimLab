@@ -924,6 +924,8 @@ export const editorsKo = {
   "schematic.zoomFit": "페이지에 맞춤",
   "schematic.fit": "맞춤",
   "schematic.details.loading": "노선도용 선로 높이, 길이, 운행 시간을 불러오는 중…",
+  "schematic.layout.loading": "노선도를 배치하는 중…",
+  "schematic.layout.failed": "노선도를 배치할 수 없습니다: {error}",
   "schematic.footer": "{project} · MobSimLab으로 만든 노선도 · {date}",
   "schematic.diagramAria": "노선망 모식도",
   "schematic.stripAria": "{line} 노선 띠 지도",

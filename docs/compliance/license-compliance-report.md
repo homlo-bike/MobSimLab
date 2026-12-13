@@ -96,6 +96,7 @@
 | osmium-tool | GPL-3.0 (verified 2026-10-27) | ✅ Separate program |
 | libosmium | BSL-1.0 | ✅ |
 | osm2pgsql | GPL-2.0-or-later | ✅ Separate program |
+| LOOM (`loom`, `octi`; University of Freiburg) | GPL-3.0 (verified 2026-12-13) | ✅ Separate program |
 | MobilityData GTFS Validator | Apache-2.0 | ✅ |
 | OpenJDK runtime (jlink) | GPL-2.0 with Classpath Exception | ✅ Separate runtime |
 | LOOM | GPL-3.0 (verified 2026-10-27) | ✅ Separate program |

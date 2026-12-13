@@ -163,6 +163,17 @@ export function offsetPolyline(
     const d2: Pt = [s2.b[0] - s2.a[0], s2.b[1] - s2.a[1]];
     const x = intersect(s1.a, d1, s2.a, d2);
     const mid: Pt = [(s1.b[0] + s2.a[0]) / 2, (s1.b[1] + s2.a[1]) / 2];
+    const step = Math.hypot(s1.b[0] - s2.a[0], s1.b[1] - s2.a[1]);
+    if (!x && step > 0.5 && s1.endsAtStation) {
+      // Straight on, but the line moves over in the bundle (a line joins or leaves at the station): step across
+      // at the station, under its mark, instead of slanting over the whole sections either side.
+      pts.push(s1.b);
+      station.push(true);
+      at.push(pts.length - 1);
+      pts.push(s2.a);
+      station.push(false);
+      continue;
+    }
     // A sharp hairpin would put the joint far away: keep it near the corner.
     pts.push(x && Math.hypot(x[0] - mid[0], x[1] - mid[1]) < gap * 4 ? x : mid);
     station.push(s1.endsAtStation);

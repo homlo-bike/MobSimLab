@@ -956,6 +956,8 @@ export const editorsUr = {
   "schematic.zoomFit": "صفحے کے مطابق",
   "schematic.fit": "مطابق",
   "schematic.details.loading": "لائن نقشوں کے لیے ٹریک کی سطحیں، لمبائیاں اور سفر کے اوقات لوڈ ہو رہے ہیں…",
+  "schematic.layout.loading": "نیٹ ورک نقشہ ترتیب دیا جا رہا ہے…",
+  "schematic.layout.failed": "نیٹ ورک نقشہ ترتیب نہیں دیا جا سکا: {error}",
   "schematic.footer": "{project} · MobSimLab سے بنا خاکہ نقشہ · {date}",
   "schematic.diagramAria": "خاکہ نیٹ ورک نقشہ",
   "schematic.stripAria": "لائن {line} کا پٹی نقشہ",

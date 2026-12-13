@@ -990,6 +990,8 @@ export const editorsFr = {
   "schematic.fit": "Ajuster",
   "schematic.details.loading":
     "Chargement des niveaux de voie, longueurs et temps de parcours des plans de ligne…",
+  "schematic.layout.loading": "Mise en page du plan du réseau…",
+  "schematic.layout.failed": "Le plan du réseau n’a pas pu être mis en page : {error}",
   "schematic.footer": "{project} · plan schématique réalisé avec MobSimLab · {date}",
   "schematic.diagramAria": "Plan schématique du réseau",
   "schematic.stripAria": "Plan de la ligne {line}",

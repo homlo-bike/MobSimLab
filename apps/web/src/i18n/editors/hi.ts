@@ -958,6 +958,8 @@ export const editorsHi = {
   "schematic.zoomFit": "पेज में फ़िट करें",
   "schematic.fit": "फ़िट",
   "schematic.details.loading": "लाइन मानचित्रों के लिए ट्रैक स्तर, लंबाई और यात्रा समय लोड हो रहे हैं…",
+  "schematic.layout.loading": "नेटवर्क मानचित्र व्यवस्थित किया जा रहा है…",
+  "schematic.layout.failed": "नेटवर्क मानचित्र व्यवस्थित नहीं हो सका: {error}",
   "schematic.footer": "{project} · MobSimLab से बना योजनाबद्ध मानचित्र · {date}",
   "schematic.diagramAria": "योजनाबद्ध नेटवर्क मानचित्र",
   "schematic.stripAria": "लाइन {line} का पट्टी मानचित्र",

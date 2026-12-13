@@ -32,6 +32,7 @@ import {
 } from "./common";
 import { DEFAULT_LONG_RUN, defaultOrigin, layout, type Pt, snapToNeighbours } from "./layout";
 import type { Layer, SchematicNetwork } from "./lines";
+import { loomPlaces } from "./loom";
 import { routeOf } from "./corridors";
 import { bundles, LABEL_DIRS, offsetPolyline, pathD, placeLabels, sectionStarts } from "./paths";
 import { linesAtStations, StationMark } from "./marks";
@@ -100,9 +101,14 @@ export function NetworkMap({
   const [ox, oy] = origin;
   const longRun = doc.longRun ?? DEFAULT_LONG_RUN;
   const nameSize = labelSizeOf(doc);
+  // LOOM's layout when one is saved for the network as it is now (`loom.ts`), else the quick layout.
+  const base = useMemo(
+    () => loomPlaces(net, { loom: doc.loom, straighten }, [ox, oy], longRun),
+    [net, doc.loom, straighten, ox, oy, longRun],
+  );
   const { pos, unit } = useMemo(
-    () => layout(net, [ox, oy], doc.pins, straighten, longRun),
-    [net, ox, oy, doc.pins, straighten, longRun],
+    () => layout(net, [ox, oy], doc.pins, straighten, longRun, base),
+    [net, ox, oy, doc.pins, straighten, longRun, base],
   );
   const [drag, setDrag] = useState<{ i: number; at: Pt } | null>(null);
   const [cornerDrag, setCornerDrag] = useState<{ area: string; k: number; at: Pt } | null>(null);

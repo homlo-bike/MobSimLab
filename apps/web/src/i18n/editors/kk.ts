@@ -963,6 +963,8 @@ export const editorsKk = {
   "schematic.fit": "Сыйдыру",
   "schematic.details.loading":
     "Желі сызбалары үшін жол деңгейлері, ұзындықтар және жүру уақыттары жүктелуде…",
+  "schematic.layout.loading": "Желі картасы орналастырылуда…",
+  "schematic.layout.failed": "Желі картасын орналастыру мүмкін болмады: {error}",
   "schematic.footer": "{project} · MobSimLab арқылы жасалған сызба · {date}",
   "schematic.diagramAria": "Желінің сызба картасы",
   "schematic.stripAria": "{line} желісінің жолағы",

@@ -150,7 +150,8 @@ export interface LayoutResult {
  * Purpose: lay out a network octilinearly.
  * Inputs: the network, the diagram origin, the planner's pinned positions by station key, whether to
  * straighten edges to 45° steps (off: geographic positions, only spread apart), and the longest section
- * without stops in typical sections (0 keeps ground lengths; see `shortenLongRuns`).
+ * without stops in typical sections (0 keeps ground lengths; see `shortenLongRuns`), and LOOM's places by
+ * station key (`loom.ts`; the stations go there, scaled to the diagram unit, instead of being moved step by step).
  * Output: a position per station and the diagram unit. No side effects; deterministic.
  */
 export function layout(
@@ -159,6 +160,7 @@ export function layout(
   pins: Readonly<Record<string, Pt>> = {},
   straighten = true,
   longRun = 0,
+  base: Readonly<Record<string, LonLat>> | null = null,
 ): LayoutResult {
   // The same network laid out again (the Schematic opened again, or a layout saved with the project): the kept
   // result, copied.
@@ -171,6 +173,7 @@ export function layout(
       Object.entries(pins).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
       straighten,
       longRun,
+      base,
     ]),
   );
   let out = laidOut.get(key);
@@ -180,7 +183,7 @@ export function layout(
     const saved = recallAnswer(key);
     out = saved ? (JSON.parse(saved) as LayoutResult) : undefined;
     if (!out) {
-      out = layoutNow(net, origin, pins, straighten, longRun);
+      out = base ? placeAt(net, origin, pins, base) : layoutNow(net, origin, pins, straighten, longRun);
       rememberAnswer(key, JSON.stringify(out));
     }
     if (laidOut.size >= KEEP_LAYOUTS) laidOut.delete(laidOut.keys().next().value!);
@@ -341,6 +344,65 @@ function layoutNow(
         pb[1] -= fix[1] * wb;
       }
   }
+  return { pos, unit };
+}
+
+/**
+ * Purpose: the diagram at LOOM's places: web mercator (the projection LOOM lays out in, so its 45° steps stay
+ * 45°), scaled so the typical section is as long as on the ground and centred where the ground network is;
+ * stations LOOM did not place stay on the ground, and stations the planner moved stay where they put them.
+ */
+function placeAt(
+  net: SchematicNetwork,
+  origin: LonLat,
+  pins: Readonly<Record<string, Pt>>,
+  base: Readonly<Record<string, LonLat>>,
+): LayoutResult {
+  const ground = net.stations.map((s) => project(origin, s.lonlat));
+  const edges = edgesOf(net);
+  const groundLen = edges.map(([a, b]) =>
+    Math.hypot(ground[b]![0] - ground[a]![0], ground[b]![1] - ground[a]![1]),
+  );
+  const unit = Math.max(50, median(groundLen));
+  const rad = Math.PI / 180;
+  const merc = net.stations.map((s): Pt | null => {
+    const p = base[s.key];
+    return p ? [p[0] * rad, Math.log(Math.tan(Math.PI / 4 + (p[1] * rad) / 2))] : null;
+  });
+  const mercLen = edges.flatMap(([a, b]) => {
+    const pa = merc[a];
+    const pb = merc[b];
+    return pa && pb ? [Math.hypot(pb[0] - pa[0], pb[1] - pa[1])] : [];
+  });
+  const k = unit / (median(mercLen) || 1);
+  const placed = net.stations.flatMap((_, i) => (merc[i] ? [i] : []));
+  const mean = (v: Pt[], j: 0 | 1) => (v.length ? v.reduce((a, p) => a + p[j], 0) / v.length : 0);
+  const gc: Pt = [
+    mean(
+      placed.map((i) => ground[i]!),
+      0,
+    ),
+    mean(
+      placed.map((i) => ground[i]!),
+      1,
+    ),
+  ];
+  const mc: Pt = [
+    mean(
+      placed.map((i) => merc[i]!),
+      0,
+    ),
+    mean(
+      placed.map((i) => merc[i]!),
+      1,
+    ),
+  ];
+  const pos = net.stations.map((s, i): Pt => {
+    const pin = pins[s.key];
+    if (pin) return [pin[0], pin[1]];
+    const m = merc[i];
+    return m ? [gc[0] + (m[0] - mc[0]) * k, gc[1] + (m[1] - mc[1]) * k] : [ground[i]![0], ground[i]![1]];
+  });
   return { pos, unit };
 }
 

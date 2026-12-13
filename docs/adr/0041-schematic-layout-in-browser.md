@@ -118,3 +118,14 @@ Requested by the product owner, with the BVG network maps as the reference.
 - **Station marks** (`marks.tsx`). A stop of one line is a tick in the line's colour, pointing away from lines that
   pass; where several lines stop, a white bar outlined in ink spans them, and lines that pass run beside it; lines
   meeting from different directions get a bar each, joined. Names of stations where modes meet are bold.
+- **Laid out by LOOM on the server** (`loom.ts`, `apps/api/src/schematic-layout`). The product owner judged the
+  browser's layout too messy and chose LOOM (ad-freiburg/loom, GPL-3.0), built into the image from a pinned
+  commit and run as separate programs: `loom` orders the lines on shared sections and `octi` puts the stations on
+  an octilinear grid (heuristic mode, no ILP solver). The tab sends the stations (where the quick layout starts
+  them, long runs shortened), the sections with their lines and the stations each line passes; the server runs
+  one layout at a time and keeps finished ones by their input. N1 takes 0.1 s, the Damascus network (489
+  stations) about 25 s. The map is drawn at once with the quick layout; LOOM's places replace it when they come,
+  scaled so a typical section is as long as on the ground, and are saved with the project (`SchematicDoc.loom`)
+  for the input they were made for, so the static viewer draws them too. Stations the planner moved stay where
+  they put them. A line that moves over in a bundle steps across at the station instead of slanting over the
+  sections either side.

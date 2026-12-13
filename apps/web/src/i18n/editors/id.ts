@@ -965,6 +965,8 @@ export const editorsId = {
   "schematic.zoomFit": "Pas halaman",
   "schematic.fit": "Pas",
   "schematic.details.loading": "Memuat level rel, panjang, dan waktu tempuh untuk peta jalur…",
+  "schematic.layout.loading": "Menata peta jaringan…",
+  "schematic.layout.failed": "Peta jaringan tidak dapat ditata: {error}",
   "schematic.footer": "{project} · skema dibuat dengan MobSimLab · {date}",
   "schematic.diagramAria": "Peta skematik jaringan",
   "schematic.stripAria": "Peta jalur {line}",

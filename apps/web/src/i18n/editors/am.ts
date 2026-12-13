@@ -929,6 +929,8 @@ export const editorsAm = {
   "schematic.zoomFit": "በገጽ ልክ አሳይ",
   "schematic.fit": "በልክ",
   "schematic.details.loading": "ለመስመር ካርታዎች የሀዲድ ደረጃዎች፣ ርዝመቶች እና የጉዞ ጊዜዎች በመጫን ላይ…",
+  "schematic.layout.loading": "የኔትወርክ ካርታው በመደራጀት ላይ…",
+  "schematic.layout.failed": "የኔትወርክ ካርታው ሊደራጅ አልቻለም፦ {error}",
   "schematic.footer": "{project} · በMobSimLab የተሠራ ንድፍ ካርታ · {date}",
   "schematic.diagramAria": "የመረብ ንድፍ ካርታ",
   "schematic.stripAria": "የመስመር {line} ሥዕል",

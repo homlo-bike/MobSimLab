@@ -991,6 +991,8 @@ export const editorsDe = {
   "schematic.zoomFit": "An die Seite anpassen",
   "schematic.fit": "Einpassen",
   "schematic.details.loading": "Gleislagen, Längen und Fahrzeiten für die Linienbänder werden geladen…",
+  "schematic.layout.loading": "Netzplan wird angeordnet…",
+  "schematic.layout.failed": "Der Netzplan konnte nicht angeordnet werden: {error}",
   "schematic.footer": "{project} · Schema erstellt mit MobSimLab · {date}",
   "schematic.diagramAria": "Schematischer Liniennetzplan",
   "schematic.stripAria": "Linienband der Linie {line}",

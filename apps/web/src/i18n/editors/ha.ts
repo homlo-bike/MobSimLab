@@ -959,6 +959,8 @@ export const editorsHa = {
   "schematic.zoomFit": "Daidaita da shafi",
   "schematic.fit": "Dace",
   "schematic.details.loading": "Ana loda matakan layin dogo, tsawo da lokutan tafiya don taswirorin layi…",
+  "schematic.layout.loading": "Ana tsara taswirar hanyar sadarwa…",
+  "schematic.layout.failed": "Ba a iya tsara taswirar hanyar sadarwa ba: {error}",
   "schematic.footer": "{project} · taswirar zane da aka yi da MobSimLab · {date}",
   "schematic.diagramAria": "Taswirar zane ta hanyoyi",
   "schematic.stripAria": "Taswirar layi {line}",

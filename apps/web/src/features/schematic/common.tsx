@@ -8,6 +8,7 @@ import type { StationStatus } from "../stations/features";
 import { MODES } from "../street-lines/modes";
 import type { LonLat } from "../street-lines/types";
 import type { Pt } from "./layout";
+import type { SavedLoom } from "./loom";
 import type { Layer, SchematicLine, SectionLevel } from "./lines";
 import type { SchematicThumb } from "./thumb";
 
@@ -58,6 +59,8 @@ export interface SchematicDoc {
   showAreas?: boolean;
   /** Mode layers switched off. */
   hidden?: Layer[];
+  /** The network laid out by LOOM on the server, for the input it was made for (`loom.ts`). */
+  loom?: SavedLoom;
   /** The network as last drawn, small, for the project card (written by the network map). */
   thumb?: SchematicThumb;
 }

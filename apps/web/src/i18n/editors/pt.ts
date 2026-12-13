@@ -971,6 +971,8 @@ export const editorsPt = {
   "schematic.fit": "Ajustar",
   "schematic.details.loading":
     "Carregando níveis da via, comprimentos e tempos de percurso dos diagramas de linha…",
+  "schematic.layout.loading": "A dispor o mapa da rede…",
+  "schematic.layout.failed": "Não foi possível dispor o mapa da rede: {error}",
   "schematic.footer": "{project} · esquema feito com MobSimLab · {date}",
   "schematic.diagramAria": "Mapa esquemático da rede",
   "schematic.stripAria": "Diagrama da linha {line}",

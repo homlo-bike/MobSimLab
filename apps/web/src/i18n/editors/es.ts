@@ -970,6 +970,8 @@ export const editorsEs = {
   "schematic.fit": "Ajustar",
   "schematic.details.loading":
     "Cargando niveles de vía, longitudes y tiempos de recorrido de los esquemas de línea…",
+  "schematic.layout.loading": "Organizando el mapa de la red…",
+  "schematic.layout.failed": "No se pudo organizar el mapa de la red: {error}",
   "schematic.footer": "{project} · plano esquemático hecho con MobSimLab · {date}",
   "schematic.diagramAria": "Plano esquemático de la red",
   "schematic.stripAria": "Plano de la línea {line}",

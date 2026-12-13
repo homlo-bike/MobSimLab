@@ -978,6 +978,8 @@ export const editorsUz = {
   "schematic.fit": "Moslash",
   "schematic.details.loading":
     "Liniya sxemalari uchun yoʻl sathlari, uzunliklar va harakat vaqtlari yuklanmoqda…",
+  "schematic.layout.loading": "Tarmoq xaritasi joylashtirilmoqda…",
+  "schematic.layout.failed": "Tarmoq xaritasini joylashtirib bo‘lmadi: {error}",
   "schematic.footer": "{project} · MobSimLab bilan tuzilgan sxema · {date}",
   "schematic.diagramAria": "Tarmoqning sxematik xaritasi",
   "schematic.stripAria": "{line} liniyasi tasmasi",

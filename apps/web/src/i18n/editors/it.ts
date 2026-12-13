@@ -978,6 +978,8 @@ export const editorsIt = {
   "schematic.fit": "Adatta",
   "schematic.details.loading":
     "Caricamento di livelli del binario, lunghezze e tempi di percorrenza per gli schemi di linea…",
+  "schematic.layout.loading": "Disposizione della mappa della rete…",
+  "schematic.layout.failed": "Non è stato possibile disporre la mappa della rete: {error}",
   "schematic.footer": "{project} · schema realizzato con MobSimLab · {date}",
   "schematic.diagramAria": "Mappa schematica della rete",
   "schematic.stripAria": "Mappa della linea {line}",

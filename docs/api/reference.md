@@ -26,6 +26,7 @@ How to sign in, send changes and read errors: [README.md](README.md). The same r
 - [Projects](#projects)
 - [Reference](#reference)
 - [Saved results](#saved-results)
+- [Schematic](#schematic)
 - [Setup](#setup)
 - [Sign-in and account](#sign-in-and-account)
 - [Simulation runs](#simulation-runs)
@@ -2708,6 +2709,39 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `kind` | path | string | yes |  |
 
 Answer `204`: Done.
+
+## Schematic
+
+The network map's layout.
+
+### `POST /api/schematic/layout`
+
+Start the layout of a network map
+
+Body: `{ stations: [{ id, lonLat, notServing? }], edges: [{ from, to, lines: [{ id, color }] }] }`.
+
+Who may call it: Owners, Admins, Users and Viewers.
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `stations` | object[] | yes |  |
+| `edges` | object[] | yes |  |
+
+Answer `200` (application/json): `{ key, status, positions?, error? }`; ask `GET /api/schematic/layout/{key}` until it is done.
+
+### `GET /api/schematic/layout/{key}`
+
+A network map layout started before
+
+Who may call it: Owners, Admins, Users and Viewers.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `key` | path | string | yes | The key the start answered. |
+
+Answer `200` (application/json): `{ key, status, positions?, error? }`; 404 when it is not kept (start it again).
 
 ## Setup
 

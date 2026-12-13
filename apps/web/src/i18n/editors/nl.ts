@@ -973,6 +973,8 @@ export const editorsNl = {
   "schematic.zoomFit": "Passend op de pagina",
   "schematic.fit": "Passend",
   "schematic.details.loading": "Spoorniveaus, lengtes en rijtijden voor de lijnstroken worden geladen…",
+  "schematic.layout.loading": "Netkaart wordt ingedeeld…",
+  "schematic.layout.failed": "De netkaart kon niet worden ingedeeld: {error}",
   "schematic.footer": "{project} · schema gemaakt met MobSimLab · {date}",
   "schematic.diagramAria": "Schematische netkaart",
   "schematic.stripAria": "Lijnkaart van lijn {line}",

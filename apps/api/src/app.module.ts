@@ -41,6 +41,7 @@ import { PopulationModule } from "./population/population.module";
 import { EconomyModule } from "./economy/economy.module";
 import { CalendarModule } from "./calendar/calendar.module";
 import { PlacesModule } from "./places/places.module";
+import { SchematicLayoutModule } from "./schematic-layout/layout.module";
 import { TerrainModule } from "./terrain/terrain.module";
 import { GeodataModule } from "./geodata/geodata.module";
 import { AccessGuard } from "./iam/access.guard";
@@ -86,6 +87,7 @@ export class AppModule {
         CalendarModule,
         BenefitsModule,
         PlacesModule,
+        SchematicLayoutModule,
         SimulationModule,
         PluginsModule,
         AgentsModule,

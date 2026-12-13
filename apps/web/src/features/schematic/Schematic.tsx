@@ -19,6 +19,8 @@ import { pluginVehicleFacts, useLineProfile, useSchematicDetailsState, withPlugi
 import { useConsoleMessage } from "../../shell/messageConsole";
 import type { SavedPluginLine } from "../../kits/saved";
 import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
+import { useLoomLayout } from "./loom";
+import type { LonLat } from "../street-lines/types";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
@@ -324,6 +326,28 @@ export function Schematic({
   const present = LAYERS.filter((l) => net.lines.some((x) => x.layer === l));
   const hidden = new Set(d.hidden ?? []);
   const set = (patch: Partial<SchematicDoc>) => onDoc?.({ ...d, ...patch });
+  // LOOM's layout from the server replaces the quick one when it comes, and is saved with the project; the
+  // console says while it is made. The save goes through the latest doc, since the planner may edit meanwhile.
+  const latestSet = useRef(set);
+  useEffect(() => {
+    latestSet.current = set;
+  });
+  const [lox, loy] = d.origin ?? defaultOrigin(net);
+  const loomOrigin = useMemo((): LonLat => [lox, loy], [lox, loy]);
+  const laid = useLoomLayout(
+    net,
+    d,
+    loomOrigin,
+    d.longRun ?? DEFAULT_LONG_RUN,
+    onDoc ? (loom) => latestSet.current({ loom }) : undefined,
+  );
+  useConsoleMessage("system", t("schematic.title"), laid.busy ? t("schematic.layout.loading") : null);
+  useConsoleMessage(
+    "error",
+    t("schematic.title"),
+    laid.error !== null ? t("schematic.layout.failed", { error: laid.error }) : null,
+  );
+  const shownDoc = laid.loom && laid.loom !== d.loom ? { ...d, loom: laid.loom } : d;
   const areas = d.areas ?? [];
   const area = areas.find((a) => a.id === areaId) ?? null;
   const setArea = (patch: Partial<SchematicArea>) =>
@@ -416,7 +440,7 @@ export function Schematic({
             <NetworkMap
               svgRef={svgRef}
               net={net}
-              doc={d}
+              doc={shownDoc}
               hidden={hidden}
               zoom={v.k}
               editable={!!onDoc}

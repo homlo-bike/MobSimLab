@@ -1012,6 +1012,8 @@ export const editorsRu = {
   "schematic.zoomFit": "По размеру страницы",
   "schematic.fit": "По размеру",
   "schematic.details.loading": "Загрузка уровней пути, длин и времени хода для схем линий…",
+  "schematic.layout.loading": "Компоновка схемы сети…",
+  "schematic.layout.failed": "Не удалось скомпоновать схему сети: {error}",
   "schematic.footer": "{project} · схема создана в MobSimLab · {date}",
   "schematic.diagramAria": "Схема сети",
   "schematic.stripAria": "Схема линии {line}",
