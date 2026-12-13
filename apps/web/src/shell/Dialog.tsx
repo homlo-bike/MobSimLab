@@ -19,6 +19,7 @@ export function Dialog({
   onClose,
   children,
   footer,
+  actions,
   width = "max-w-xl",
 }: {
   title: string;
@@ -26,6 +27,8 @@ export function Dialog({
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
+  /** Buttons shown in the header, before the close button. */
+  actions?: ReactNode;
   width?: string;
 }) {
   const { t } = useI18n();
@@ -89,6 +92,7 @@ export function Dialog({
             </h2>
             {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
           </div>
+          {actions && <div className="-mt-1 flex items-center gap-1">{actions}</div>}
           <button
             type="button"
             className="icon-btn -mt-1 -me-2"

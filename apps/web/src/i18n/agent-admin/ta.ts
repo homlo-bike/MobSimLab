@@ -41,4 +41,16 @@ export const agentAdminTa = {
   "agentOffer.accept": "ஏற்கவும்",
   "agentOffer.decline": "மறுக்கவும்",
   "agentOffer.confirm": "ஏற்று டோக்கனைக் காட்டு",
+  "bulk.selectAll": "அனைத்தையும் தேர்ந்தெடு",
+  "bulk.select": "{name} தேர்ந்தெடு",
+  "bulk.selected": "தேர்ந்தெடுக்கப்பட்டவை: {count}",
+  "bulk.delete": "தேர்ந்தெடுத்தவற்றை நீக்கு",
+  "bulk.deleteUsers": "தேர்ந்தெடுத்த நபர்களை ({count}) நீக்கவா? அவர்கள் இனி உள்நுழைய முடியாது.",
+  "bulk.disconnect": "தேர்ந்தெடுத்தவற்றைத் துண்டி",
+  "bulk.disconnectAgents":
+    "தேர்ந்தெடுத்த முகவர்களை ({count}) துண்டிக்கவா? அவை உடனே நிற்கும், புதிய இணைப்பு தேவைப்படும்.",
+  "bulk.revoke": "தேர்ந்தெடுத்தவற்றை ரத்துசெய்",
+  "bulk.revokeTokens":
+    "தேர்ந்தெடுத்த டோக்கன்களை ({count}) ரத்துசெய்யவா? அவற்றைப் பயன்படுத்தும் ஸ்கிரிப்ட்கள் உடனே வேலை செய்வதை நிறுத்தும்.",
+  "bulk.reason": "தணிக்கைக் காரணம் (விருப்பம்)",
 } satisfies AgentAdminMessages;

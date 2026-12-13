@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasFa = {
   "agentx.settings": "تنظیمات",
   "agentx.projects": "پروژه‌ها",
-  "agentx.accessHelp":
-    "آنچه این عامل در پروژه‌های شما می‌تواند انجام دهد. هرگز بیش از نقش خود شما دریافت نمی‌کند. فقط خواندن: می‌خواند، اما چیزی را تغییر نمی‌دهد و اجرایی آغاز نمی‌کند. پنهان: پروژه را نمی‌بیند. پروژه‌هایی که عامل خودش می‌سازد برایش باز می‌مانند.",
   "agentx.default": "پروژه‌های دیگر",
   "agentx.access.write": "استفاده و تغییر",
   "agentx.access.read": "فقط خواندن",
@@ -21,8 +19,6 @@ export const agentExtrasFa = {
   "agentx.save": "ذخیره",
   "agentx.saved": "ذخیره شد.",
   "agentx.access.propose": "پیشنهاد تغییرات",
-  "agentx.proposeHelp":
-    "پیشنهاد تغییرات: آنچه عامل در بخش‌های ذخیره‌شدهٔ پروژه تغییر می‌دهد به‌صورت پیشنهاد منتظر می‌ماند تا آن را بپذیرید یا رد کنید. تغییرات دیگر رد می‌شوند.",
   "agentx.changes": "تغییرات",
   "agentx.noChanges": "این عامل در ۳۰ روز گذشته چیزی را تغییر نداده است.",
   "agentx.session": "{project}، از {from} تا {to}",
@@ -46,4 +42,20 @@ export const agentExtrasFa = {
   "agentx.rejected": "رد شد. چیزی ذخیره نشد.",
   "agentx.op.added": "افزوده شد",
   "agentx.op.removed": "حذف شد",
+  "agentx.createToken": "ساخت توکن",
+  "agentx.noProposals": "پیشنهادی در انتظار نیست.",
+  "agentx.changeCount": "تغییرات: {count}",
+  "agentx.conflictTag": "از آن زمان ذخیره شده",
+  "agentx.op.changed": "تغییر کرد",
+  "agentx.showDetails": "نمایش تغییرات",
+  "agentx.hideDetails": "پنهان کردن تغییرات",
+  "agentx.rename": "تغییر نام",
+  "agentx.renamed": "نام تغییر کرد.",
+  "agentx.about": "جزئیات اتصال",
+  "agentx.kind": "نوع",
+  "agentx.scopes": "مجوزها",
+  "agentx.created": "ساخته شده",
+  "agentx.lastUsed": "آخرین استفاده",
+  "agentx.expires": "انقضا",
+  "agentx.recent": "کارهای اخیر",
 } satisfies AgentExtrasMessages;

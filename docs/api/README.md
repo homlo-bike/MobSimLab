@@ -59,8 +59,8 @@ curl -X PATCH -H "Authorization: Bearer msl_api_…" -H "Content-Type: applicati
 - It can never change a person's own session or preferences, run setup, connect AI agents or make agent tokens,
   or make, list or revoke API tokens.
 - It does not work on the agent endpoint `/mcp`, and agent tokens do not work on the REST API.
-- Any Owner or Admin can revoke any token; scripts using it are refused from their next request. Administration
-  shows when each token was last used.
+- Any Owner or Admin can revoke any token, or tick several and revoke them at once; scripts using them are refused
+  from their next request. Administration shows when each token was last used.
 - Every change made with a token is in the audit log under its maker, with the token's name and ID.
 - Tokens have the same rate limit for changes as people (`MOBSIMLAB_RATE_LIMIT_WRITES` a minute). When it is
   reached the API answers `429` with a `Retry-After` header.

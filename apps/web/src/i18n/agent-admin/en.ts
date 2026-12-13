@@ -43,6 +43,16 @@ export const agentAdminEn = {
   "agentOffer.accept": "Accept",
   "agentOffer.decline": "Decline",
   "agentOffer.confirm": "Accept and show the token",
+  "bulk.selectAll": "Select all",
+  "bulk.select": "Select {name}",
+  "bulk.selected": "{count} selected",
+  "bulk.delete": "Delete selected",
+  "bulk.deleteUsers": "Delete {count} people? They can no longer sign in.",
+  "bulk.disconnect": "Disconnect selected",
+  "bulk.disconnectAgents": "Disconnect {count} agents? They stop at once.",
+  "bulk.revoke": "Revoke selected",
+  "bulk.revokeTokens": "Revoke {count} tokens? Scripts using them stop at once.",
+  "bulk.reason": "Audit reason (optional)",
 };
 
 /** A language's messages for agents Admins set up: every key of the English ones. */

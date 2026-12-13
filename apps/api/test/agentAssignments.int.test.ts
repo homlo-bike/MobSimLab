@@ -33,6 +33,8 @@ describe("agents Admins set up for people", () => {
     return {
       get: (p: string) => request(server).get(p).set("Cookie", b.cookie),
       post: (p: string, body: object = {}) => write(request(server).post(p)).send(body),
+      patch: (p: string, body: object) => write(request(server).patch(p)).send(body),
+      del: (p: string) => write(request(server).delete(p)),
     };
   };
   /** Purpose: sign a person in as an active user with the given role and sign-in provider groups. */
@@ -85,6 +87,48 @@ describe("agents Admins set up for people", () => {
   });
 
   const agent = { name: "Planning helper", scopes: ["project:read"], expiresInDays: 30 };
+
+  it("lets a person rename their own agent tokens, and only theirs", async () => {
+    const made = await as("bob").post("/api/agents/tokens", {
+      name: "CI script",
+      scopes: ["project:read"],
+      expiresInDays: 1,
+      projectIds: null,
+    });
+    expect(made.status).toBe(201);
+    const id = made.body.id as string;
+    expect((await as("bob").patch(`/api/agents/connections/${id}`, { name: "  " })).status).toBe(400);
+    expect((await as("carol").patch(`/api/agents/connections/${id}`, { name: "Mine now" })).status).toBe(404);
+    const renamed = await as("bob").patch(`/api/agents/connections/${id}`, { name: " Nightly export " });
+    expect(renamed.status).toBe(200);
+    expect(renamed.body.name).toBe("Nightly export");
+    const mine = (await as("bob").get("/api/agents/connections")).body.connections as {
+      id: string;
+      name: string;
+    }[];
+    expect(mine.find((c) => c.id === id)?.name).toBe("Nightly export");
+    const audit = (await as("alice").get("/api/admin/audit?limit=50")).body.records as { action: string }[];
+    expect(audit.some((r) => r.action === "agent.renamed")).toBe(true);
+    await as("bob").del(`/api/agents/connections/${id}`);
+  });
+
+  it("lets only Admins disconnect anyone's agent", async () => {
+    const made = await as("carol").post("/api/agents/tokens", {
+      name: "Carol's agent",
+      scopes: ["project:read"],
+      expiresInDays: 1,
+      projectIds: null,
+    });
+    const id = made.body.id as string;
+    expect((await as("bob").del(`/api/agents/admin/connections/${id}`)).status).toBe(403);
+    expect((await as("alice").del(`/api/agents/admin/connections/${id}`)).status).toBe(200);
+    expect((await as("alice").del(`/api/agents/admin/connections/${id}`)).status).toBe(404);
+    expect((await mcpList(made.body.token as string)).status).toBe(401);
+    const all = (await as("alice").get("/api/agents/admin/connections")).body.connections as { id: string }[];
+    expect(all.some((c) => c.id === id)).toBe(false);
+    const mine = (await as("carol").get("/api/agents/connections")).body.connections as { id: string }[];
+    expect(mine.some((c) => c.id === id)).toBe(false);
+  });
 
   it("lets only Admins set up agents, for a person who may use agents or a group", async () => {
     expect(

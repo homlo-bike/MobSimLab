@@ -41,4 +41,16 @@ export const agentAdminUz = {
   "agentOffer.accept": "Qabul qilish",
   "agentOffer.decline": "Rad etish",
   "agentOffer.confirm": "Qabul qilish va tokenni ko‘rsatish",
+  "bulk.selectAll": "Hammasini tanlash",
+  "bulk.select": "{name} ni tanlash",
+  "bulk.selected": "Tanlangan: {count}",
+  "bulk.delete": "Tanlanganlarni oʻchirish",
+  "bulk.deleteUsers": "Tanlangan odamlar ({count}) oʻchirilsinmi? Ular endi kira olmaydi.",
+  "bulk.disconnect": "Tanlanganlarni uzish",
+  "bulk.disconnectAgents":
+    "Tanlangan agentlar ({count}) uzilsinmi? Ular darhol toʻxtaydi va yangi ulanish kerak boʻladi.",
+  "bulk.revoke": "Tanlanganlarni bekor qilish",
+  "bulk.revokeTokens":
+    "Tanlangan tokenlar ({count}) bekor qilinsinmi? Ulardan foydalanadigan skriptlar darhol ishlamay qoladi.",
+  "bulk.reason": "Audit sababi (ixtiyoriy)",
 } satisfies AgentAdminMessages;

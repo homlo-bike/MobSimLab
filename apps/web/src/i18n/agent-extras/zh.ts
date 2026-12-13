@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasZh = {
   "agentx.settings": "设置",
   "agentx.projects": "项目",
-  "agentx.accessHelp":
-    "此代理在您的项目中可以做什么。它获得的权限永远不会超过您自己的角色。只读：可以读取，但不做任何更改，也不启动运行。隐藏：看不到该项目。代理自己创建的项目对它保持开放。",
   "agentx.default": "其他项目",
   "agentx.access.write": "使用和更改",
   "agentx.access.read": "只读",
@@ -21,8 +19,6 @@ export const agentExtrasZh = {
   "agentx.save": "保存",
   "agentx.saved": "已保存。",
   "agentx.access.propose": "提议更改",
-  "agentx.proposeHelp":
-    "提议更改：代理对项目已保存部分所做的更改会作为提议等待您接受或拒绝。其他更改会被拒绝。",
   "agentx.changes": "更改",
   "agentx.noChanges": "此代理在过去 30 天内没有更改任何内容。",
   "agentx.session": "{project}，{from} 至 {to}",
@@ -44,4 +40,20 @@ export const agentExtrasZh = {
   "agentx.rejected": "已拒绝。未保存任何内容。",
   "agentx.op.added": "已添加",
   "agentx.op.removed": "已移除",
+  "agentx.createToken": "创建令牌",
+  "agentx.noProposals": "没有待处理的提案。",
+  "agentx.changeCount": "更改：{count}",
+  "agentx.conflictTag": "此后已保存",
+  "agentx.op.changed": "已更改",
+  "agentx.showDetails": "显示更改",
+  "agentx.hideDetails": "隐藏更改",
+  "agentx.rename": "重命名",
+  "agentx.renamed": "已重命名。",
+  "agentx.about": "连接详情",
+  "agentx.kind": "类型",
+  "agentx.scopes": "权限",
+  "agentx.created": "创建时间",
+  "agentx.lastUsed": "上次使用",
+  "agentx.expires": "到期",
+  "agentx.recent": "最近操作",
 } satisfies AgentExtrasMessages;
