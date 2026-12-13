@@ -411,6 +411,7 @@ Body (JSON):
 | `projects` | object[] | yes |  |
 | `runsPerDay` | integer \\| null | yes |  |
 | `computeMinutesPerDay` | integer \\| null | yes |  |
+| `teams` | string[] | no |  |
 
 Answer `200` (application/json): OK.
 
