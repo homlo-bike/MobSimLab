@@ -988,6 +988,8 @@ export const editorsFr = {
   "schematic.zoomOut": "Zoom arrière",
   "schematic.zoomFit": "Ajuster à la page",
   "schematic.fit": "Ajuster",
+  "schematic.details.loading":
+    "Chargement des niveaux de voie, longueurs et temps de parcours des plans de ligne…",
   "schematic.footer": "{project} · plan schématique réalisé avec MobSimLab · {date}",
   "schematic.diagramAria": "Plan schématique du réseau",
   "schematic.stripAria": "Plan de la ligne {line}",

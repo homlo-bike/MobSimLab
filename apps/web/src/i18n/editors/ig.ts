@@ -936,6 +936,7 @@ export const editorsIg = {
   "schematic.zoomOut": "Wedata",
   "schematic.zoomFit": "Dabara na peeji",
   "schematic.fit": "Dabara",
+  "schematic.details.loading": "Na-ebunye ọkwa ụzọ ụgbọ oloko, ogologo na oge njem maka maapụ ahịrị…",
   "schematic.footer": "{project} · map eserese e ji MobSimLab mee · {date}",
   "schematic.diagramAria": "Map eserese nke netwọk",
   "schematic.stripAria": "Map ahịrị {line}",

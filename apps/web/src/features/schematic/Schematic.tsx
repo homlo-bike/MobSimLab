@@ -15,16 +15,50 @@ import {
   type SchematicDoc,
   useModeLabel,
 } from "./common";
-import { pluginVehicleFacts, useLineProfile, useSchematicDetails, withPluginVehicles } from "./details";
+import { pluginVehicleFacts, useLineProfile, useSchematicDetailsState, withPluginVehicles } from "./details";
+import { useConsoleMessage } from "../../shell/messageConsole";
 import type { SavedPluginLine } from "../../kits/saved";
 import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
 import { StripMap } from "./StripMap";
 import { loadWater, waterBox, type WaterLoader, type WaterShapes } from "./water";
-import { useAnswersReady } from "../../projects/keptAnswers";
+import { withCorridors } from "./corridors";
 
 export { EMPTY_SCHEMATIC, type SchematicArea, type SchematicDoc };
+
+/** Where the diagram sits in its pane: moved by `x`, `y` (px) and drawn at `k` times its size. */
+interface Cam {
+  x: number;
+  y: number;
+  k: number;
+}
+const MIN_ZOOM = 0.05;
+const MAX_ZOOM = 8;
+
+/** Purpose: the place that shows the whole diagram in the pane, centred, with a margin (1:1 until both are measured). */
+function fitCam([bw, bh]: [number, number], [w, h]: [number, number]): Cam {
+  if (!bw || !bh || !w || !h) return { x: 0, y: 0, k: 1 };
+  const m = 16;
+  const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.min((bw - 2 * m) / w, (bh - 2 * m) / h)));
+  return { k, x: (bw - w * k) / 2, y: Math.max(m, (bh - h * k) / 2) };
+}
+
+/** Purpose: the icon of the fit button: four corners of a frame. */
+function FitIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style={{ margin: "auto" }}>
+      <path
+        d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"
+        fill="none"
+        stroke="#333"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 /** Colours offered for tariff zones and landmarks. */
 const AREA_COLORS = ["#dc2626", "#2563eb", "#16a34a", "#9333ea", "#ea580c", "#0891b2", "#78716c"];
@@ -62,6 +96,7 @@ function useWater(points: string, on: boolean, load: WaterLoader): WaterShapes |
  */
 export function Schematic({
   railway,
+  detailsRailway = railway,
   streetLines,
   pluginLines = [],
   pluginTools,
@@ -76,6 +111,11 @@ export function Schematic({
   waterLoader = loadWater,
 }: {
   railway: Network | null | undefined;
+  /**
+   * The railway the strip maps' rail details are worked out from (the railway as last calculated; null while it
+   * was never calculated); `railway` when absent.
+   */
+  detailsRailway?: Network | null;
   streetLines: StreetLinesDoc | null | undefined;
   pluginLines?: readonly PluginLineInput[];
   /** The saved plugin tools: their cable cars and ferries count vehicles as the Tables tab does. */
@@ -105,18 +145,20 @@ export function Schematic({
   const pluginJson = JSON.stringify(pluginLines);
   const base = useMemo(
     () =>
-      withPluginVehicles(
-        schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
-        pluginVehicleFacts(pluginTools, prefs),
+      withCorridors(
+        withPluginVehicles(
+          schematicNetwork(railway, streetLines, JSON.parse(pluginJson) as PluginLineInput[], prefs),
+          pluginVehicleFacts(pluginTools, prefs),
+        ),
       ),
     [railway, streetLines, pluginJson, prefs, pluginTools],
   );
-  const net = useSchematicDetails(base, railway, loadRail, fetchHeights);
-  // The layout saved with the project is read before laying out again (bug 14).
-  const answers = useAnswersReady();
+  // The diagram is drawn at once from the service lines; what the rail engine adds for the strip maps (driving
+  // times, levels, track lengths) comes from the railway as last calculated, and the console says while it loads.
+  const { net, busy } = useSchematicDetailsState(base, detailsRailway, loadRail, fetchHeights);
+  useConsoleMessage("system", t("schematic.title"), busy ? t("schematic.details.loading") : null);
   const [view, setView] = useState<"network" | "line">("network");
   const [lineId, setLineId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [draft, setDraft] = useState<AreaDraft | null>(null);
   // While an area is drawn, Ctrl+Z (Cmd+Z) takes back its last corner instead of undoing a change to the drawings.
@@ -138,82 +180,123 @@ export function Schematic({
   }, [drawingArea]);
   const [areaId, setAreaId] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  // Zooming keeps the point under the pointer (or the middle of the view) in place, ctrl/⌘ + wheel zooms, and
-  // dragging the empty page pans it.
-  const scroller = useRef<HTMLDivElement>(null);
-  const anchor = useRef<{ fx: number; fy: number; ax: number; ay: number } | null>(null);
-  const zoomBy = (factor: number | null, at?: { x: number; y: number }) => {
-    const el = scroller.current;
-    if (el) {
-      const ax = at?.x ?? el.clientWidth / 2;
-      const ay = at?.y ?? el.clientHeight / 2;
-      anchor.current = {
-        fx: (el.scrollLeft + ax) / Math.max(1, el.scrollWidth),
-        fy: (el.scrollTop + ay) / Math.max(1, el.scrollHeight),
-        ax,
-        ay,
-      };
-    }
-    const scaleNow = () => {
-      const svg = svgRef.current;
-      const w = Number(svg?.getAttribute("width")) || 0;
-      const shown = svg?.getBoundingClientRect().width ?? 0;
-      return w && shown ? shown / w : 1;
-    };
-    setZoom((z) => (factor === null ? null : Math.min(4, Math.max(0.25, (z ?? scaleNow()) * factor))));
+  // The diagram moves like the maps: drag to pan, the wheel or two fingers zoom about the pointer, and the +, −
+  // and fit buttons. `cam` is null while the diagram is fitted to the pane.
+  const box = useRef<HTMLDivElement>(null);
+  const hasLines = net.lines.length > 0;
+  const [cam, setCam] = useState<Cam | null>(null);
+  const [boxSize, setBoxSize] = useState<[number, number]>([0, 0]);
+  const [svgSize, setSvgSize] = useState<[number, number]>([0, 0]);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () =>
+      setBoxSize((p) =>
+        p[0] === el.clientWidth && p[1] === el.clientHeight ? p : [el.clientWidth, el.clientHeight],
+      );
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hasLines]);
+  // Another view or line opens fitted.
+  useEffect(() => setCam(null), [view, lineId]);
+  const v = cam ?? fitCam(boxSize, svgSize);
+  const camNow = useRef(v);
+  camNow.current = v;
+  const zoomBy = (factor: number, at?: { x: number; y: number }) => {
+    const el = box.current;
+    const c = camNow.current;
+    const ax = at?.x ?? (el?.clientWidth ?? 0) / 2;
+    const ay = at?.y ?? (el?.clientHeight ?? 0) / 2;
+    const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, c.k * factor));
+    const r = k / c.k;
+    setCam({ k, x: ax - (ax - c.x) * r, y: ay - (ay - c.y) * r });
   };
-  useLayoutEffect(() => {
-    const el = scroller.current;
-    const a = anchor.current;
-    anchor.current = null;
-    if (!el || !a) return;
-    el.scrollLeft = a.fx * el.scrollWidth - a.ax;
-    el.scrollTop = a.fy * el.scrollHeight - a.ay;
-  }, [zoom]);
   const zoomNow = useRef(zoomBy);
   zoomNow.current = zoomBy;
   useEffect(() => {
-    const el = scroller.current;
+    const el = box.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
-      if (!e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const r = el.getBoundingClientRect();
-      zoomNow.current(e.deltaY < 0 ? 1.25 : 1 / 1.25, { x: e.clientX - r.left, y: e.clientY - r.top });
+      // Lines and pages scroll in bigger steps than pixels.
+      const dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1);
+      zoomNow.current(Math.pow(1.25, -Math.max(-300, Math.min(300, dy)) / 100), {
+        x: e.clientX - r.left,
+        y: e.clientY - r.top,
+      });
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
-  const pan = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
+  // The pointers down on the pane: one pans, two pinch.
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{
+    cam: Cam;
+    at: { x: number; y: number };
+    dist: number;
+    moved: boolean;
+  } | null>(null);
+  const startGesture = () => {
+    const ps = [...pointers.current.values()];
+    if (!ps.length) {
+      gesture.current = null;
+      return;
+    }
+    const at = {
+      x: ps.reduce((a, p) => a + p.x, 0) / ps.length,
+      y: ps.reduce((a, p) => a + p.y, 0) / ps.length,
+    };
+    const dist = ps.length > 1 ? Math.hypot(ps[1]!.x - ps[0]!.x, ps[1]!.y - ps[0]!.y) : 0;
+    gesture.current = { cam: camNow.current, at, dist, moved: gesture.current?.moved ?? false };
+  };
   const onPanStart = (e: React.PointerEvent<HTMLDivElement>) => {
     const tg = e.target as Element;
-    // Only the empty page: stations, labels and areas keep their own drag.
-    const empty = tg === e.currentTarget || tg.tagName === "svg" || tg.matches("svg > rect:first-child");
-    if (e.button !== 0 || !empty || !scroller.current) return;
-    pan.current = {
-      x: e.clientX,
-      y: e.clientY,
-      left: scroller.current.scrollLeft,
-      top: scroller.current.scrollTop,
-      moved: false,
-    };
+    // Stations, names, area corners and the pop-up keep their own pointer.
+    if (e.button !== 0 || tg.closest("[data-station], [data-corner], [role=dialog], .maplibregl-ctrl"))
+      return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    startGesture();
   };
   const onPanMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const p = pan.current;
-    const el = scroller.current;
-    if (!p || !el) return;
-    const dx = e.clientX - p.x;
-    const dy = e.clientY - p.y;
-    if (!p.moved && Math.hypot(dx, dy) < 5) return;
-    p.moved = true;
-    el.scrollLeft = p.left - dx;
-    el.scrollTop = p.top - dy;
+    const g = gesture.current;
+    if (!g || !pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const ps = [...pointers.current.values()];
+    const at = {
+      x: ps.reduce((a, p) => a + p.x, 0) / ps.length,
+      y: ps.reduce((a, p) => a + p.y, 0) / ps.length,
+    };
+    if (!g.moved && Math.hypot(at.x - g.at.x, at.y - g.at.y) < 5 && ps.length < 2) return;
+    g.moved = true;
+    let k = g.cam.k;
+    if (ps.length > 1 && g.dist > 0)
+      k = Math.min(
+        MAX_ZOOM,
+        Math.max(MIN_ZOOM, (g.cam.k * Math.hypot(ps[1]!.x - ps[0]!.x, ps[1]!.y - ps[0]!.y)) / g.dist),
+      );
+    const r = box.current?.getBoundingClientRect();
+    const ox = r?.left ?? 0;
+    const oy = r?.top ?? 0;
+    // The point under the fingers at the start stays under them.
+    const sx = g.at.x - ox;
+    const sy = g.at.y - oy;
+    const ratio = k / g.cam.k;
+    setCam({ k, x: at.x - ox - (sx - g.cam.x) * ratio, y: at.y - oy - (sy - g.cam.y) * ratio });
   };
-  const onPanEnd = () => {
-    const p = pan.current;
-    pan.current = null;
-    // A pan is not a click: it must not deselect a station or add an area corner.
-    if (p?.moved) {
+  const onPanEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.delete(e.pointerId)) return;
+    const moved = gesture.current?.moved ?? false;
+    if (pointers.current.size) {
+      startGesture();
+      return;
+    }
+    gesture.current = null;
+    // A pan is not a click: it must not deselect a station, open a line or add an area corner.
+    if (moved) {
       // The click comes right after the pointer is released; drop the guard if none does.
       const swallow = (ev: MouseEvent) => ev.stopPropagation();
       window.addEventListener("click", swallow, { capture: true, once: true });
@@ -225,6 +308,13 @@ export function Schematic({
     view === "network" && d.water !== false,
     waterLoader,
   );
+  // The drawing's own size, read once it is drawn: it changes with the lines, the view and the edits.
+  useLayoutEffect(() => {
+    const svg = svgRef.current;
+    const w = Number(svg?.getAttribute("width")) || 0;
+    const h = Number(svg?.getAttribute("height")) || 0;
+    setSvgSize((p) => (p[0] === w && p[1] === h ? p : [w, h]));
+  }, [hasLines, view, lineId, net, d, water]);
 
   const line = net.lines.find((l) => l.id === lineId) ?? net.lines[0] ?? null;
   const profile = useLineProfile(view === "line" ? line : null, fetchHeights);
@@ -276,55 +366,56 @@ export function Schematic({
   return (
     <div className="flex h-full min-h-0 flex-col md:flex-row">
       <div
-        ref={scroller}
-        className="relative min-h-0 min-w-0 flex-1 overflow-auto bg-slate-100"
+        ref={box}
+        className="relative min-h-0 min-w-0 flex-1 touch-none overflow-hidden bg-slate-100 select-none"
+        style={{ minHeight: 320 }}
         onPointerDown={onPanStart}
         onPointerMove={onPanMove}
         onPointerUp={onPanEnd}
-        onPointerCancel={() => (pan.current = null)}
+        onPointerCancel={onPanEnd}
       >
-        <div className="sticky top-0 left-0 z-10 flex w-fit gap-1 p-2">
-          <button
-            type="button"
-            className="icon-btn bg-white shadow"
-            aria-label={t("schematic.zoomOut")}
-            onClick={() => zoomBy(1 / 1.25)}
-          >
-            −
-          </button>
-          <button
-            type="button"
-            className="icon-btn bg-white px-3 shadow"
-            aria-label={t("schematic.zoomFit")}
-            aria-pressed={zoom === null}
-            onClick={() => setZoom(null)}
-          >
-            {t("schematic.fit")}
-          </button>
-          <button
-            type="button"
-            className="icon-btn bg-white shadow"
-            aria-label={t("schematic.zoomIn")}
-            onClick={() => zoomBy(1.25)}
-          >
-            +
-          </button>
-          {zoom !== null && (
-            <span className="self-center rounded bg-white/80 px-2 text-sm text-slate-700" aria-live="polite">
-              {Math.round(zoom * 100)}%
-            </span>
-          )}
+        <div className="maplibregl-ctrl-top-right">
+          <div className="maplibregl-ctrl maplibregl-ctrl-group">
+            <button
+              type="button"
+              className="maplibregl-ctrl-zoom-in"
+              aria-label={t("schematic.zoomIn")}
+              title={t("schematic.zoomIn")}
+              onClick={() => zoomBy(1.25)}
+            >
+              <span className="maplibregl-ctrl-icon" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="maplibregl-ctrl-zoom-out"
+              aria-label={t("schematic.zoomOut")}
+              title={t("schematic.zoomOut")}
+              onClick={() => zoomBy(1 / 1.25)}
+            >
+              <span className="maplibregl-ctrl-icon" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label={t("schematic.zoomFit")}
+              title={t("schematic.zoomFit")}
+              aria-pressed={cam === null}
+              onClick={() => setCam(null)}
+            >
+              <FitIcon />
+            </button>
+          </div>
         </div>
-        <div className="px-3 pb-6 md:px-6" style={colourVisionStyle(cvd)}>
-          {view === "network" && !answers ? (
-            <p className="text-sm text-slate-600">{t("common.loading")}</p>
-          ) : view === "network" ? (
+        <div
+          className="absolute top-0 left-0 w-max origin-top-left"
+          style={{ ...colourVisionStyle(cvd), transform: `translate(${v.x}px, ${v.y}px)` }}
+        >
+          {view === "network" ? (
             <NetworkMap
               svgRef={svgRef}
               net={net}
               doc={d}
               hidden={hidden}
-              zoom={zoom}
+              zoom={v.k}
               editable={!!onDoc}
               onDoc={set}
               title={projectName}
@@ -345,7 +436,7 @@ export function Schematic({
                 line={line}
                 doc={d}
                 profile={profile}
-                zoom={zoom}
+                zoom={v.k}
                 modeLabel={modeLabel}
                 title={projectName}
               />

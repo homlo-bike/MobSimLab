@@ -994,6 +994,7 @@ export const editorsEn = {
   "schematic.zoomOut": "Zoom out",
   "schematic.zoomFit": "Fit to page",
   "schematic.fit": "Fit",
+  "schematic.details.loading": "Loading track levels, lengths and driving times for the strip maps…",
   "schematic.footer": "{project} · schematic made with MobSimLab · {date}",
   "schematic.diagramAria": "Schematic network map",
   "schematic.stripAria": "Strip map of line {line}",

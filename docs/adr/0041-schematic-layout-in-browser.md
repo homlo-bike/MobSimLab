@@ -98,3 +98,23 @@ stations), and ADR-0025 already names a simpler octilinear layout as the fallbac
   network wider than 1° gets the water of its central degree only.
 - The water is bent, not laid out: on a strongly straightened map a lake can overlap a line. Planners can
   switch water off or move stations.
+
+## Amendment 2026-12-13: drawn at once, shared corridors and Berlin-style stations
+
+Requested by the product owner, with the BVG network maps as the reference.
+
+- **Drawn at once.** The Schematic tab no longer waits for the railway's Calculate: the network map is drawn from
+  the service lines as they are (railway lines, street lines, cable cars and ferries). Only the strip maps' rail
+  details (driving times, levels, track lengths) come from the railway as last calculated; while the rail engine
+  works them out the console says so. Whether results are out of date is said in the console, not on the tab.
+- **Moves like the maps.** Drag pans, the wheel and two fingers zoom about the pointer, and the +, − and fit
+  buttons sit top right as on the maps.
+- **Shared corridors** (`corridors.ts`). A line is drawn through the stations it passes without stopping when lines
+  of the same kind (rail with rail, buses and BRT on the street, trams) stop at them along a way at most 20 %
+  longer than the straight line (and, for a routed street line, within 150 m of its route). An intercity from
+  Daraa to Damascus runs beside the regional line through its stations instead of straight across. On a shared
+  section the lines that stop more often run together and the ones that pass run on the outside; along a run of
+  sections without branches every line keeps its side.
+- **Station marks** (`marks.tsx`). A stop of one line is a tick in the line's colour, pointing away from lines that
+  pass; where several lines stop, a white bar outlined in ink spans them, and lines that pass run beside it; lines
+  meeting from different directions get a bar each, joined. Names of stations where modes meet are bold.

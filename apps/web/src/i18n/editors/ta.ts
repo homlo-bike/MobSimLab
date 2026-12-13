@@ -994,6 +994,8 @@ export const editorsTa = {
   "schematic.zoomOut": "சிறிதாக்கு",
   "schematic.zoomFit": "பக்கத்துக்கு பொருத்து",
   "schematic.fit": "பொருத்து",
+  "schematic.details.loading":
+    "வழித்தட வரைபடங்களுக்கான தண்டவாள நிலைகள், நீளங்கள், பயண நேரங்கள் ஏற்றப்படுகின்றன…",
   "schematic.footer": "{project} · MobSimLab கொண்டு உருவாக்கிய திட்ட வரைபடம் · {date}",
   "schematic.diagramAria": "வலையமைப்பு திட்ட வரைபடம்",
   "schematic.stripAria": "வழித்தடம் {line} பட்டை வரைபடம்",

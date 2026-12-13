@@ -943,6 +943,7 @@ export const editorsTr = {
   "schematic.zoomOut": "Uzaklaştır",
   "schematic.zoomFit": "Sayfaya sığdır",
   "schematic.fit": "Sığdır",
+  "schematic.details.loading": "Hat şemaları için ray seviyeleri, uzunluklar ve sefer süreleri yükleniyor…",
   "schematic.footer": "{project} · MobSimLab ile yapılan şema · {date}",
   "schematic.diagramAria": "Şematik ağ haritası",
   "schematic.stripAria": "{line} hattının şeridi",

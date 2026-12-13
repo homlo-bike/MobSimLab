@@ -32,7 +32,9 @@ import {
 } from "./common";
 import { DEFAULT_LONG_RUN, defaultOrigin, layout, type Pt, snapToNeighbours } from "./layout";
 import type { Layer, SchematicNetwork } from "./lines";
-import { bundles, LABEL_DIRS, offsetPolyline, pathD, placeLabels } from "./paths";
+import { routeOf } from "./corridors";
+import { bundles, LABEL_DIRS, offsetPolyline, pathD, placeLabels, sectionStarts } from "./paths";
+import { linesAtStations, StationMark } from "./marks";
 import { StationPopup } from "./StationPopup";
 import { symbolsAt } from "./StripMap";
 import { schematicThumb } from "./thumb";
@@ -108,12 +110,14 @@ export function NetworkMap({
   const [scale, setScale] = useState(1);
 
   const lines = net.lines.filter((l) => !hidden.has(l.layer));
+  // Stations a shown line stops at; the frame also takes in the stations the lines only pass.
   const shown = new Set(lines.flatMap((l) => l.stops));
+  const framed = new Set(lines.flatMap(routeOf));
   const world = pos.map((p, i) => (drag?.i === i ? drag.at : p));
   const s = PX / unit;
   // Keep the frame from the layout (not the drag) so the drawing does not jump while dragging.
-  const fxs = [...shown].map((i) => pos[i]![0]);
-  const fys = [...shown].map((i) => pos[i]![1]);
+  const fxs = [...framed].map((i) => pos[i]![0]);
+  const fys = [...framed].map((i) => pos[i]![1]);
   const fMinX = fxs.length ? Math.min(...fxs) : 0;
   const fMaxX = fxs.length ? Math.max(...fxs) : 0;
   const fMinY = fys.length ? Math.min(...fys) : 0;
@@ -228,12 +232,14 @@ export function NetworkMap({
   const bundle = bundles(lines);
   const neighbours = (i: number): number[] => {
     const out = new Set<number>();
-    for (const l of lines)
-      l.stops.forEach((x, k) => {
+    for (const l of lines) {
+      const r = routeOf(l);
+      r.forEach((x, k) => {
         if (x !== i) return;
-        if (k > 0) out.add(l.stops[k - 1]!);
-        if (k < l.stops.length - 1) out.add(l.stops[k + 1]!);
+        if (k > 0) out.add(r[k - 1]!);
+        if (k < r.length - 1) out.add(r[k + 1]!);
       });
+    }
     out.delete(i);
     return [...out];
   };
@@ -288,7 +294,9 @@ export function NetworkMap({
     if (w) onDraft({ points: [...draft.points, w] });
   };
 
-  const drawn = lines.map((l) => ({ line: l, ...offsetPolyline(l, sp, bundle, GAP, straighten) }));
+  const starts = sectionStarts(lines);
+  const drawn = lines.map((l) => ({ line: l, ...offsetPolyline(l, sp, bundle, GAP, straighten, starts) }));
+  const hits = linesAtStations(drawn, curves ? GAP * 1.5 : 0);
   // The project card shows the network as drawn here: keep its small picture up to date in the saved edits.
   const thumb = JSON.stringify(schematicThumb(drawn.map((x) => ({ color: x.line.color, pts: x.pts }))));
   const savedThumb = JSON.stringify(doc.thumb ?? null);
@@ -436,6 +444,7 @@ export function NetworkMap({
                   <circle
                     key={k}
                     data-ui=""
+                    data-corner=""
                     cx={p[0]}
                     cy={p[1]}
                     r={7}
@@ -496,6 +505,7 @@ export function NetworkMap({
           const st = net.stations[i]!;
           const at = sp[i]!;
           const here = lines.filter((l) => l.stops.includes(i));
+          const modes = new Set(here.map((l) => l.layer)).size;
           const r = radiusOf(i);
           const dirK = labelDir.get(i) ?? 0;
           const [ux, uy] = LABEL_DIRS[dirK]!;
@@ -513,7 +523,8 @@ export function NetworkMap({
                 ? "end"
                 : "middle";
           const base = rot ? "central" : uy > 0.3 ? "hanging" : uy < -0.3 ? "auto" : "central";
-          const interchange = here.length > 1;
+          // Names of stations where modes meet are bold, as on the Berlin maps.
+          const interchange = modes > 1;
           const syms = symbolsAt(net, i, doc);
           // Symbols follow the name: after it along its line, or under (above) a name below (above) the station.
           const textW = st.name.length * nameSize * 0.56;
@@ -534,14 +545,15 @@ export function NetworkMap({
               {sel === i && (
                 <circle data-ui="" cx={at[0]} cy={at[1]} r={r + 6} fill="#bfdbfe" opacity={0.8} />
               )}
+              <StationMark hits={hits.get(i) ?? []} label={LABEL_DIRS[dirK]!} straight={straighten} />
+              {/* What is clicked and dragged: the mark's area, not drawn. */}
               <circle
                 data-station={st.key}
                 cx={at[0]}
                 cy={at[1]}
-                r={r}
-                fill={PAPER}
-                stroke={interchange ? INK : (here[0]?.color ?? INK)}
-                strokeWidth={interchange ? 2.5 : 3}
+                r={Math.max(r, 8)}
+                fill="transparent"
+                stroke="none"
                 style={editable ? { cursor: drag?.i === i ? "grabbing" : "grab" } : { cursor: "pointer" }}
                 // While an area is drawn, a click on a station adds a corner there (it reaches the page).
                 onClick={(e) => {

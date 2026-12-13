@@ -950,6 +950,7 @@ export const editorsBn = {
   "schematic.zoomOut": "ছোট করুন",
   "schematic.zoomFit": "পাতায় মানিয়ে দেখান",
   "schematic.fit": "মানান",
+  "schematic.details.loading": "লাইন ম্যাপের জন্য ট্র্যাকের স্তর, দৈর্ঘ্য ও চলার সময় লোড হচ্ছে…",
   "schematic.footer": "{project} · MobSimLab দিয়ে তৈরি নকশা মানচিত্র · {date}",
   "schematic.diagramAria": "নকশা নেটওয়ার্ক মানচিত্র",
   "schematic.stripAria": "লাইন {line}-এর স্ট্রিপ মানচিত্র",

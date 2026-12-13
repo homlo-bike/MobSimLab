@@ -893,6 +893,7 @@ export const editorsZh = {
   "schematic.zoomOut": "缩小",
   "schematic.zoomFit": "适合页面",
   "schematic.fit": "适合",
+  "schematic.details.loading": "正在加载线路图的轨道层位、长度和运行时间…",
   "schematic.footer": "{project} · 用 MobSimLab 制作的示意图 · {date}",
   "schematic.diagramAria": "线网示意图",
   "schematic.stripAria": "线路 {line} 的条形图",

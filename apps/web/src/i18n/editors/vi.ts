@@ -939,6 +939,7 @@ export const editorsVi = {
   "schematic.zoomOut": "Thu nhỏ",
   "schematic.zoomFit": "Vừa trang",
   "schematic.fit": "Vừa",
+  "schematic.details.loading": "Đang tải cao độ đường ray, chiều dài và thời gian chạy cho sơ đồ tuyến…",
   "schematic.footer": "{project} · sơ đồ làm bằng MobSimLab · {date}",
   "schematic.diagramAria": "Sơ đồ mạng lưới",
   "schematic.stripAria": "Sơ đồ tuyến {line}",

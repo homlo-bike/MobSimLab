@@ -219,28 +219,29 @@ describe("Schematic tab", () => {
     );
     const map = screen.getByRole("img", { name: "Schematic network map" });
     expect(within(map).getByText("M1 · Metro")).toBeTruthy();
-    // "Fit" always fits; the zoom level shows beside the buttons.
+    // The map's +, − and fit buttons; the wheel zooms and dragging pans, as on the maps.
     const fit = screen.getByRole("button", { name: "Fit to page" });
     expect(fit.getAttribute("aria-pressed")).toBe("true");
+    const shift = () => (map.closest("[style*=translate]") as HTMLElement).style.transform;
+    const size = () => Number(map.style.width.replace("px", ""));
+    const natural = Number(map.getAttribute("width"));
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
-    expect(fit.textContent).toBe("Fit");
     expect(fit.getAttribute("aria-pressed")).toBe("false");
-    expect(screen.getByText("125%")).toBeTruthy();
+    expect(Math.abs(size() - natural * 1.25)).toBeLessThan(2);
     fireEvent.click(fit);
-    expect(screen.queryByText("125%")).toBeNull();
-    // ctrl + wheel zooms; dragging the empty page pans it.
-    const page = map.closest(".overflow-auto") as HTMLElement;
-    fireEvent.wheel(page, { deltaY: -100, ctrlKey: true });
-    expect(screen.getByText("125%")).toBeTruthy();
+    expect(fit.getAttribute("aria-pressed")).toBe("true");
+    const page = map.closest(".overflow-hidden") as HTMLElement;
     fireEvent.wheel(page, { deltaY: -100 });
-    expect(screen.getByText("125%")).toBeTruthy();
-    page.scrollLeft = 200;
-    fireEvent.pointerDown(map, { button: 0, clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(page, { clientX: 60, clientY: 100 });
-    fireEvent.pointerUp(page, { clientX: 60, clientY: 100 });
+    expect(Math.abs(size() - natural * 1.25)).toBeLessThan(2);
+    fireEvent.click(fit);
+    const before = shift();
+    fireEvent.pointerDown(map, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(page, { pointerId: 1, clientX: 60, clientY: 100 });
+    fireEvent.pointerUp(page, { pointerId: 1, clientX: 60, clientY: 100 });
     // The browser's click after the drag is not a click on the page.
     fireEvent.click(map);
-    expect(page.scrollLeft).toBe(240);
+    expect(shift()).not.toBe(before);
+    expect(shift()).toContain("translate(-40px");
     expect(within(map).getByText("Bus 22 · Bus")).toBeTruthy();
     expect(map.querySelectorAll(`path[stroke-width="6"]`)).toHaveLength(4);
 

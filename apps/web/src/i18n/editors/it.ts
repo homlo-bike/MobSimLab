@@ -976,6 +976,8 @@ export const editorsIt = {
   "schematic.zoomOut": "Riduci",
   "schematic.zoomFit": "Adatta alla pagina",
   "schematic.fit": "Adatta",
+  "schematic.details.loading":
+    "Caricamento di livelli del binario, lunghezze e tempi di percorrenza per gli schemi di linea…",
   "schematic.footer": "{project} · schema realizzato con MobSimLab · {date}",
   "schematic.diagramAria": "Mappa schematica della rete",
   "schematic.stripAria": "Mappa della linea {line}",

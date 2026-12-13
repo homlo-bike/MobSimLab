@@ -976,6 +976,8 @@ export const editorsUz = {
   "schematic.zoomOut": "Kichiklashtirish",
   "schematic.zoomFit": "Sahifaga moslash",
   "schematic.fit": "Moslash",
+  "schematic.details.loading":
+    "Liniya sxemalari uchun yoʻl sathlari, uzunliklar va harakat vaqtlari yuklanmoqda…",
   "schematic.footer": "{project} · MobSimLab bilan tuzilgan sxema · {date}",
   "schematic.diagramAria": "Tarmoqning sxematik xaritasi",
   "schematic.stripAria": "{line} liniyasi tasmasi",

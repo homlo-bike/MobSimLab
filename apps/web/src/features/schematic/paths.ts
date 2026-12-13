@@ -4,19 +4,74 @@
  */
 import type { Pt } from "./layout";
 import type { SchematicLine } from "./lines";
+import { routeOf } from "./corridors";
 
-/** Purpose: per section (`a-b`, `a < b`), the ids of the lines on it, in the order of `lines`. */
+/**
+ * Purpose: per section (`a-b`, `a < b`), the ids of the lines drawn on it. Lines that stop at more of the
+ * stations they pass come first, so on a shared corridor the stopping lines run next to each other and the
+ * lines that pass without stopping run on the outside (Berlin style); otherwise in the order of `lines`.
+ */
 export function bundles(lines: readonly SchematicLine[]): Map<string, string[]> {
+  const share = (l: SchematicLine) => l.stops.length / Math.max(1, routeOf(l).length);
+  const ranked = lines
+    .map((l, i) => ({ l, i, s: share(l) }))
+    .sort((x, y) => y.s - x.s || x.i - y.i)
+    .map((x) => x.l);
   const out = new Map<string, string[]>();
-  for (const l of lines)
-    for (let i = 1; i < l.stops.length; i++) {
-      const a = Math.min(l.stops[i - 1]!, l.stops[i]!);
-      const b = Math.max(l.stops[i - 1]!, l.stops[i]!);
+  for (const l of ranked) {
+    const r = routeOf(l);
+    for (let i = 1; i < r.length; i++) {
+      const a = Math.min(r[i - 1]!, r[i]!);
+      const b = Math.max(r[i - 1]!, r[i]!);
       const k = `${a}-${b}`;
       const ids = out.get(k) ?? [];
       if (!ids.includes(l.id)) ids.push(l.id);
       out.set(k, ids);
     }
+  }
+  return out;
+}
+
+/**
+ * Purpose: which way round each section is taken when the lines on it are set side by side. Along a run of
+ * sections joined at stations where nothing branches off, every section is taken the same way round, so the
+ * lines keep their side and do not cross at the stations in between. Output: per section key (`a-b`, `a < b`)
+ * its start station.
+ */
+export function sectionStarts(lines: readonly SchematicLine[]): Map<string, number> {
+  const adj = new Map<number, Set<number>>();
+  const link = (a: number, b: number) => {
+    const m = adj.get(a) ?? new Set<number>();
+    adj.set(a, m);
+    m.add(b);
+  };
+  for (const l of lines) {
+    const r = routeOf(l);
+    for (let i = 1; i < r.length; i++)
+      if (r[i - 1] !== r[i]) {
+        link(r[i - 1]!, r[i]!);
+        link(r[i]!, r[i - 1]!);
+      }
+  }
+  const key = (a: number, b: number) => `${Math.min(a, b)}-${Math.max(a, b)}`;
+  const out = new Map<string, number>();
+  const walk = (from: number, to: number) => {
+    let a = from;
+    let b = to;
+    while (!out.has(key(a, b))) {
+      out.set(key(a, b), a);
+      const next = adj.get(b)!;
+      if (next.size !== 2) return;
+      const c = [...next].find((x) => x !== a)!;
+      a = b;
+      b = c;
+    }
+  };
+  const stations = [...adj.keys()].sort((x, y) => x - y);
+  // Runs start at ends and branch points; what is left are loops.
+  for (const s of stations)
+    if (adj.get(s)!.size !== 2) for (const t of [...adj.get(s)!].sort((x, y) => x - y)) walk(s, t);
+  for (const s of stations) for (const t of [...adj.get(s)!].sort((x, y) => x - y)) walk(s, t);
   return out;
 }
 
@@ -48,16 +103,21 @@ export function octiRoute(p: Pt, q: Pt): Pt[] {
   return [p, a, b, q];
 }
 
-/** A drawn line: its points, and which of them are stations (the others are bends between stations). */
+/**
+ * A drawn line: its points, which of them are stations (the others are bends between stations), and for each
+ * station of its route (`routeOf`) the index of its point.
+ */
 export interface DrawnLine {
   pts: Pt[];
   station: boolean[];
+  at: number[];
 }
 
 /**
  * Purpose: the drawn polyline of one line: each section routed at 45° steps (when `octi`), shifted sideways
  * by the line's place in the section's bundle, corners joined where the shifted parts meet.
- * Inputs: the line, the station positions (screen), the bundles, the gap between parallel lines.
+ * Inputs: the line, the station positions (screen), the bundles, the gap between parallel lines, and which way
+ * round each section is taken (`sectionStarts`; absent: from the lower station index).
  */
 export function offsetPolyline(
   line: SchematicLine,
@@ -65,21 +125,24 @@ export function offsetPolyline(
   bundle: Map<string, string[]>,
   gap: number,
   octi = true,
+  starts?: ReadonlyMap<string, number>,
 ): DrawnLine {
+  const route = routeOf(line);
   const segs: { a: Pt; b: Pt; endsAtStation: boolean }[] = [];
-  for (let i = 1; i < line.stops.length; i++) {
-    const from = line.stops[i - 1]!;
-    const to = line.stops[i]!;
-    const lo = Math.min(from, to);
-    const hi = Math.max(from, to);
-    const ids = bundle.get(`${lo}-${hi}`) ?? [line.id];
+  for (let i = 1; i < route.length; i++) {
+    const from = route[i - 1]!;
+    const to = route[i]!;
+    const key = `${Math.min(from, to)}-${Math.max(from, to)}`;
+    const lo = starts?.get(key) ?? Math.min(from, to);
+    const hi = lo === from ? to : from;
+    const ids = bundle.get(key) ?? [line.id];
     const off = (ids.indexOf(line.id) - (ids.length - 1) / 2) * gap;
     // Route and shift as seen from `lo` to `hi`, so every line in the bundle agrees.
-    const route = octi ? octiRoute(pos[lo]!, pos[hi]!) : [pos[lo]!, pos[hi]!];
+    const way = octi ? octiRoute(pos[lo]!, pos[hi]!) : [pos[lo]!, pos[hi]!];
     const parts: { a: Pt; b: Pt }[] = [];
-    for (let k = 1; k < route.length; k++) {
-      const p = route[k - 1]!;
-      const q = route[k]!;
+    for (let k = 1; k < way.length; k++) {
+      const p = way[k - 1]!;
+      const q = way[k]!;
       const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
       const nx = -(q[1] - p[1]) / len;
       const ny = (q[0] - p[0]) / len;
@@ -88,9 +151,11 @@ export function offsetPolyline(
     const ordered = from === lo ? parts : parts.reverse().map(({ a, b }) => ({ a: b, b: a }));
     ordered.forEach((s, k) => segs.push({ ...s, endsAtStation: k === ordered.length - 1 }));
   }
-  if (!segs.length) return { pts: line.stops.map((s) => pos[s]!), station: line.stops.map(() => true) };
+  if (!segs.length)
+    return { pts: route.map((s) => pos[s]!), station: route.map(() => true), at: route.map((_, k) => k) };
   const pts: Pt[] = [segs[0]!.a];
   const station: boolean[] = [true];
+  const at: number[] = [0];
   for (let i = 1; i < segs.length; i++) {
     const s1 = segs[i - 1]!;
     const s2 = segs[i]!;
@@ -101,10 +166,12 @@ export function offsetPolyline(
     // A sharp hairpin would put the joint far away: keep it near the corner.
     pts.push(x && Math.hypot(x[0] - mid[0], x[1] - mid[1]) < gap * 4 ? x : mid);
     station.push(s1.endsAtStation);
+    if (s1.endsAtStation) at.push(pts.length - 1);
   }
   pts.push(segs[segs.length - 1]!.b);
   station.push(true);
-  return { pts, station };
+  at.push(pts.length - 1);
+  return { pts, station, at };
 }
 
 const f = (v: number) => (Math.round(v * 10) / 10).toString();

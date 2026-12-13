@@ -130,6 +130,13 @@ export interface SchematicLine {
    * track for rail lines once the engine has run (`details.ts`), else the straight line between the stops.
    */
   paths: LonLat[][];
+  /**
+   * The stations the line is drawn through, first terminal to last: its stops and the stations it passes without
+   * stopping on a corridor it shares with other lines (`corridors.ts`). Absent: its stops.
+   */
+  through?: number[];
+  /** Per station of `through`: whether the line stops there. */
+  calls?: boolean[];
 }
 
 export interface SchematicNetwork {

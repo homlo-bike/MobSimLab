@@ -983,6 +983,7 @@ export const editorsAr = {
   "schematic.zoomOut": "تصغير",
   "schematic.zoomFit": "ملاءمة الصفحة",
   "schematic.fit": "ملاءمة",
+  "schematic.details.loading": "جارٍ تحميل مستويات المسار والأطوال وأزمنة السير لمخططات الخطوط…",
   "schematic.footer": "{project} · مخطط أُعدّ بـ MobSimLab · {date}",
   "schematic.diagramAria": "خريطة الشبكة التخطيطية",
   "schematic.stripAria": "مخطط الخط {line}",

@@ -990,6 +990,7 @@ export const editorsZu = {
   "schematic.zoomOut": "Hlehlisa",
   "schematic.zoomFit": "Lingana nekhasi",
   "schematic.fit": "Lingana",
+  "schematic.details.loading": "Kulayishwa amazinga ojantshi, ubude nezikhathi zokuhamba zamamephu omugqa…",
   "schematic.footer": "{project} · imephu yomdwebo eyenziwe nge-MobSimLab · {date}",
   "schematic.diagramAria": "Imephu yomdwebo yenethiwekhi",
   "schematic.stripAria": "Imephu kalayini {line}",

@@ -961,6 +961,8 @@ export const editorsKk = {
   "schematic.zoomOut": "Кішірейту",
   "schematic.zoomFit": "Бетке сыйдыру",
   "schematic.fit": "Сыйдыру",
+  "schematic.details.loading":
+    "Желі сызбалары үшін жол деңгейлері, ұзындықтар және жүру уақыттары жүктелуде…",
   "schematic.footer": "{project} · MobSimLab арқылы жасалған сызба · {date}",
   "schematic.diagramAria": "Желінің сызба картасы",
   "schematic.stripAria": "{line} желісінің жолағы",

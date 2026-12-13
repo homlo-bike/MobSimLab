@@ -1009,6 +1009,7 @@ export const editorsPl = {
   "schematic.zoomOut": "Pomniejsz",
   "schematic.zoomFit": "Dopasuj do strony",
   "schematic.fit": "Dopasuj",
+  "schematic.details.loading": "Wczytywanie poziomów toru, długości i czasów przejazdu do schematów linii…",
   "schematic.footer": "{project} · schemat wykonany w MobSimLab · {date}",
   "schematic.diagramAria": "Schematyczna mapa sieci",
   "schematic.stripAria": "Schemat linii {line}",

@@ -929,6 +929,7 @@ export const editorsJa = {
   "schematic.zoomOut": "縮小",
   "schematic.zoomFit": "ページに合わせる",
   "schematic.fit": "全体",
+  "schematic.details.loading": "路線図の線路レベル、距離、所要時間を読み込み中…",
   "schematic.footer": "{project} · MobSimLabで作成した路線図 · {date}",
   "schematic.diagramAria": "路線網の模式図",
   "schematic.stripAria": "{line}の路線ストリップ図",

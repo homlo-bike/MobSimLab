@@ -969,6 +969,7 @@ export const editorsSw = {
   "schematic.zoomOut": "Punguza",
   "schematic.zoomFit": "Toshea ukurasa",
   "schematic.fit": "Toshea",
+  "schematic.details.loading": "Inapakia viwango vya reli, urefu na muda wa safari kwa ramani za mstari…",
   "schematic.footer": "{project} · ramani ya mchoro iliyotengenezwa kwa MobSimLab · {date}",
   "schematic.diagramAria": "Ramani ya mchoro ya mtandao",
   "schematic.stripAria": "Ramani ya njia {line}",

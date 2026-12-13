@@ -939,6 +939,7 @@ export const editorsFa = {
   "schematic.zoomOut": "کوچک‌نمایی",
   "schematic.zoomFit": "اندازهٔ صفحه",
   "schematic.fit": "اندازهٔ صفحه",
+  "schematic.details.loading": "در حال بارگذاری تراز خط، طول‌ها و زمان‌های سفر برای نقشه‌های خطی…",
   "schematic.footer": "{project} · نقشهٔ شماتیک ساخته‌شده با MobSimLab · {date}",
   "schematic.diagramAria": "نقشهٔ شماتیک شبکه",
   "schematic.stripAria": "نوار خط {line}",

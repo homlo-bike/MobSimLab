@@ -7,6 +7,7 @@
  */
 import type { LonLat } from "../street-lines/types";
 import type { SchematicNetwork } from "./lines";
+import { routeOf } from "./corridors";
 import { hashText } from "../../projects/inputKey";
 import { codeVersion, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
 
@@ -25,19 +26,21 @@ export function defaultOrigin(net: SchematicNetwork): LonLat {
   return [Math.round(m(0) * 100) / 100, Math.round(m(1) * 100) / 100];
 }
 
-/** Purpose: the distinct station pairs the lines run between, as `[a, b]` with `a < b`. */
+/** Purpose: the distinct station pairs the lines are drawn between (stops and stations passed, `routeOf`), as `[a, b]` with `a < b`. */
 export function edgesOf(net: SchematicNetwork, lines = net.lines): [number, number][] {
   const seen = new Set<string>();
   const out: [number, number][] = [];
-  for (const l of lines)
-    for (let i = 1; i < l.stops.length; i++) {
-      const a = Math.min(l.stops[i - 1]!, l.stops[i]!);
-      const b = Math.max(l.stops[i - 1]!, l.stops[i]!);
+  for (const l of lines) {
+    const r = routeOf(l);
+    for (let i = 1; i < r.length; i++) {
+      const a = Math.min(r[i - 1]!, r[i]!);
+      const b = Math.max(r[i - 1]!, r[i]!);
       const k = `${a}-${b}`;
       if (a === b || seen.has(k)) continue;
       seen.add(k);
       out.push([a, b]);
     }
+  }
   return out;
 }
 

@@ -955,6 +955,7 @@ export const editorsMr = {
   "schematic.zoomOut": "लहान करा",
   "schematic.zoomFit": "पानाला बसवा",
   "schematic.fit": "बसवा",
+  "schematic.details.loading": "लाइन नकाशांसाठी ट्रॅक स्तर, लांबी आणि प्रवास वेळ लोड होत आहेत…",
   "schematic.footer": "{project} · MobSimLab ने बनवलेला आराखडा नकाशा · {date}",
   "schematic.diagramAria": "आराखडा जाळे नकाशा",
   "schematic.stripAria": "मार्ग {line} चा पट्टी नकाशा",

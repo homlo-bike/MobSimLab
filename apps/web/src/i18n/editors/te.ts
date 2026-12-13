@@ -964,6 +964,7 @@ export const editorsTe = {
   "schematic.zoomOut": "చిన్నది చేయి",
   "schematic.zoomFit": "పేజీకి సరిపెట్టు",
   "schematic.fit": "సరిపోయేలా",
+  "schematic.details.loading": "లైన్ మ్యాప్‌ల కోసం ట్రాక్ స్థాయిలు, పొడవులు, ప్రయాణ సమయాలు లోడ్ అవుతున్నాయి…",
   "schematic.footer": "{project} · MobSimLab తో చేసిన రేఖాచిత్రం · {date}",
   "schematic.diagramAria": "నెట్‌వర్క్ రేఖాచిత్రం",
   "schematic.stripAria": "లైన్ {line} స్ట్రిప్ పటం",

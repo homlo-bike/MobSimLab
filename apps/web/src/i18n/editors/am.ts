@@ -928,6 +928,7 @@ export const editorsAm = {
   "schematic.zoomOut": "አሳንስ",
   "schematic.zoomFit": "በገጽ ልክ አሳይ",
   "schematic.fit": "በልክ",
+  "schematic.details.loading": "ለመስመር ካርታዎች የሀዲድ ደረጃዎች፣ ርዝመቶች እና የጉዞ ጊዜዎች በመጫን ላይ…",
   "schematic.footer": "{project} · በMobSimLab የተሠራ ንድፍ ካርታ · {date}",
   "schematic.diagramAria": "የመረብ ንድፍ ካርታ",
   "schematic.stripAria": "የመስመር {line} ሥዕል",

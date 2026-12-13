@@ -937,6 +937,8 @@ export const editorsYo = {
   "schematic.zoomOut": "Sún jìnnà",
   "schematic.zoomFit": "Bá ojú-ìwé mu",
   "schematic.fit": "Bá a mu",
+  "schematic.details.loading":
+    "Ń ṣe ìkójọpọ̀ ìpele ọ̀nà ọkọ̀ ojú irin, gígùn àti àkókò ìrìn fún àwọn máàpù ìlà…",
   "schematic.footer": "{project} · máàpù àwòrán tí a fi MobSimLab ṣe · {date}",
   "schematic.diagramAria": "Máàpù àwòrán nẹ́tíwọ̀ọ̀kì",
   "schematic.stripAria": "Máàpù ìlà {line}",
