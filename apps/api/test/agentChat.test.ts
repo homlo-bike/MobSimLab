@@ -38,7 +38,15 @@ function setup() {
     messages
       .filter((m) => !m.channel || (m.mine && m.channel === r.agentConnectionId))
       .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") }));
+  const positions = new Map<string, string>();
   const chat = {
+    readPosition: vi.fn(async (_a: unknown, _p: string, c: string) => positions.get(c) ?? null),
+    markRead: vi.fn(async (_p: string, c: string, id: string) => {
+      if (Number(id) > Number(positions.get(c) ?? 0)) positions.set(c, id);
+    }),
+    byIds: vi.fn(async (_a: unknown, _p: string, ids: string[], r: ChatReader) =>
+      visible(r).filter((m) => ids.includes(m.id)),
+    ),
     // As the service: oldest first, the first 200 after `after`, else the newest 200 (before `before`).
     page: vi.fn(
       async (_a: unknown, _p: string, range: { after?: string; before?: string }, r: ChatReader) => {
@@ -90,7 +98,7 @@ function setup() {
     } as never,
     { projects: {} as never, chat: chat as never },
   );
-  return { handlers, chat, add };
+  return { handlers, chat, add, positions };
 }
 
 type Read = {
@@ -240,5 +248,58 @@ describe("the agents chat", () => {
       messages: { text: string; deleted?: boolean }[];
     };
     expect(r.messages.at(-1)).toMatchObject({ text: "", deleted: true });
+  });
+
+  it("reads only what is new since the session last read, even without after_id", async () => {
+    const { handlers, add, positions } = setup();
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<Read>;
+    add("person", "one");
+    add("person", "two");
+    const first = await read({ unread: true });
+    expect(first.messages.map((m) => m.text)).toEqual(["one", "two"]);
+    expect(first.participants).toBeDefined();
+    expect(positions.get("c1")).toBe("2");
+    const none = await read({ unread: true });
+    expect(none.messages).toEqual([]);
+    expect(none.last_id).toBe("2");
+    add("person", "three");
+    const next = await read({ unread: true });
+    expect(next.messages.map((m) => m.text)).toEqual(["three"]);
+    expect(next.participants).toBeUndefined();
+    // Reading older messages does not move the position back.
+    await read({ before_id: "2" });
+    expect(positions.get("c1")).toBe("3");
+    await expect(read({ unread: true, after_id: "1" })).rejects.toThrow("unread starts");
+  });
+
+  it("gives whole only the messages meant for the session, the others as a gist to read whole on request", async () => {
+    const { handlers, add } = setup();
+    const long = `Bus depot capacity: ${"x".repeat(300)}`;
+    add("person", long, { by: "u2" });
+    add("person", "@Claude look at stop 4", { by: "u2", toAgents: ["c1"] });
+    add("person", "Please check the tram stops");
+    // Another session of the same person: not this session's own, so it may not edit it.
+    Object.assign(add("agent", "Tram agent here, all fine", { agentName: "Tram" }), { canEdit: false });
+    add("person", "Just for you", { channel: "c1" });
+    const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, for_me: true })) as {
+      messages: { id: string; text?: string; gist?: string }[];
+    };
+    expect(r.messages[0]!.text).toBeUndefined();
+    expect(r.messages[0]!.gist).toHaveLength(121);
+    expect(r.messages[1]!.text).toBe("@Claude look at stop 4");
+    expect(r.messages[2]!.text).toBe("Please check the tram stops");
+    // Another agent of the same person is not this session: a gist.
+    expect(r.messages[3]!.gist).toBe("Tram agent here, all fine");
+    expect(r.messages[4]!.text).toBe("Just for you");
+    const whole = (await handlers.get("read_chat_messages")!({
+      project_id: P,
+      wait_s: 0,
+      message_ids: [r.messages[0]!.id],
+    })) as Read;
+    expect(whole.messages.map((m) => m.text)).toEqual([long]);
+    await expect(
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, message_ids: ["1"], unread: true }),
+    ).rejects.toThrow("give it alone");
   });
 });

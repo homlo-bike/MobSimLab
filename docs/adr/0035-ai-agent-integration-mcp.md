@@ -296,6 +296,8 @@ Tool set 0.54.0 lets `read_project_data` read a long list in pieces (product own
 
 Tool set 0.55.0 pages the other long reads the same way (product owner, 2026-12-10): `read_street_layout` takes `from` and `count` (at most 500 streets and 500 junctions a piece, with `streets_total`, `junctions_total` and `next_from`), and `read_chat_messages` takes `count` and `before_id` (with `more_after` and `older_before_id`). Without them both answer as before, with a note on reading in pieces when the answer is long.
 
+Tool set 0.56.0 lets an agent read only the relevant part of the agents chat (product owner, 2026-12-10). The server remembers, per agent session and project, the newest chat message the session was given (`agent.chat_read`, migration 0040; it only moves forward, and reads of older messages do not move it). `read_chat_messages` takes `unread` (start after that position; the newest messages on a first read), `for_me` (the whole text only of messages from the session's person, messages that @-mention it, its private chat and its own messages; every other message as a one-line `gist` of its first 120 characters) and `message_ids` (read up to 50 chosen messages whole, alone). Waiting with `wait_s` still ends only on the person's message or a mention. Later steps add group mentions and a running chat summary.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):
