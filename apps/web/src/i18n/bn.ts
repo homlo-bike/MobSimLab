@@ -1,3 +1,4 @@
+import { prefsPagesBn } from "./prefs-pages/bn";
 import { roadBn } from "./road/bn";
 import { adviceBn } from "./advice/bn";
 import { calendarBn } from "./calendar/bn";
@@ -653,5 +654,6 @@ export const bn: Messages = {
   ...mapLayersBn,
   ...otherProjectsBn,
   ...storyBn,
+  ...prefsPagesBn,
   ...pluginAdminBn,
 };

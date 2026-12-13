@@ -1,3 +1,4 @@
+import { prefsPagesZh } from "./prefs-pages/zh";
 import { roadZh } from "./road/zh";
 import { adviceZh } from "./advice/zh";
 import { calendarZh } from "./calendar/zh";
@@ -633,5 +634,6 @@ export const zh: Messages = {
   ...mapLayersZh,
   ...otherProjectsZh,
   ...storyZh,
+  ...prefsPagesZh,
   ...pluginAdminZh,
 };

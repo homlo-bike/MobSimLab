@@ -1,3 +1,4 @@
+import { prefsPagesEs } from "./prefs-pages/es";
 import { roadEs } from "./road/es";
 import { adviceEs } from "./advice/es";
 import { calendarEs } from "./calendar/es";
@@ -663,5 +664,6 @@ export const es: Messages = {
   ...mapLayersEs,
   ...otherProjectsEs,
   ...storyEs,
+  ...prefsPagesEs,
   ...pluginAdminEs,
 };

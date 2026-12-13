@@ -451,7 +451,7 @@ export function Workspace({
   }, [geodata, projectId]);
 
   // The plugins this project uses, their tools and the tabs the project has (useProjectPlugins.ts).
-  const { plugins, activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs, setPlugin } = useProjectPlugins(
+  const { activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs } = useProjectPlugins(
     api,
     projectId,
     language,
@@ -1893,8 +1893,6 @@ export function Workspace({
                 onSaved={setProject}
                 preferences={drawings.loaded ? preferences : null}
                 onPreferences={drawings.loaded ? (d) => drawings.set("preferences", d) : undefined}
-                plugins={plugins}
-                onSetPlugin={setPlugin}
                 currency={currencyState}
                 fleet={drawings.loaded ? fleet : null}
                 onFleet={drawings.loaded ? (d) => drawings.set("fleet", d) : undefined}
@@ -1975,7 +1973,6 @@ export function Workspace({
         )}
         {!onMap && tab === "tables" && (
           <TablesTab
-            onOpenPreferences={() => onTab("preferences")}
             project={project}
             drawings={drawings}
             editable={editable}

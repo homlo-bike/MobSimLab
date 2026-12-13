@@ -1,3 +1,4 @@
+import { prefsPagesSw } from "./prefs-pages/sw";
 import { roadSw } from "./road/sw";
 import { adviceSw } from "./advice/sw";
 import { calendarSw } from "./calendar/sw";
@@ -659,5 +660,6 @@ export const sw: Messages = {
   ...mapLayersSw,
   ...otherProjectsSw,
   ...storySw,
+  ...prefsPagesSw,
   ...pluginAdminSw,
 };

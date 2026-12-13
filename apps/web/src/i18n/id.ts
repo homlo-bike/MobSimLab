@@ -1,3 +1,4 @@
+import { prefsPagesId } from "./prefs-pages/id";
 import { roadId } from "./road/id";
 import { adviceId } from "./advice/id";
 import { calendarId } from "./calendar/id";
@@ -661,5 +662,6 @@ export const id: Messages = {
   ...mapLayersId,
   ...otherProjectsId,
   ...storyId,
+  ...prefsPagesId,
   ...pluginAdminId,
 };

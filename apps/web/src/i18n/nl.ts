@@ -1,3 +1,4 @@
+import { prefsPagesNl } from "./prefs-pages/nl";
 import { roadNl } from "./road/nl";
 import { adviceNl } from "./advice/nl";
 import { calendarNl } from "./calendar/nl";
@@ -664,5 +665,6 @@ export const nl: Messages = {
   ...mapLayersNl,
   ...otherProjectsNl,
   ...storyNl,
+  ...prefsPagesNl,
   ...pluginAdminNl,
 };

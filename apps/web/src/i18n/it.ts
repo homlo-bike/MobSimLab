@@ -1,3 +1,4 @@
+import { prefsPagesIt } from "./prefs-pages/it";
 import { roadIt } from "./road/it";
 import { adviceIt } from "./advice/it";
 import { calendarIt } from "./calendar/it";
@@ -659,5 +660,6 @@ export const it: Messages = {
   ...mapLayersIt,
   ...otherProjectsIt,
   ...storyIt,
+  ...prefsPagesIt,
   ...pluginAdminIt,
 };

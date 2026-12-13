@@ -1,3 +1,4 @@
+import { prefsPagesYo } from "./prefs-pages/yo";
 import { roadYo } from "./road/yo";
 import { adviceYo } from "./advice/yo";
 import { calendarYo } from "./calendar/yo";
@@ -657,5 +658,6 @@ export const yo: Messages = {
   ...mapLayersYo,
   ...otherProjectsYo,
   ...storyYo,
+  ...prefsPagesYo,
   ...pluginAdminYo,
 };

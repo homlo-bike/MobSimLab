@@ -1,3 +1,4 @@
+import { prefsPagesPl } from "./prefs-pages/pl";
 import { roadPl } from "./road/pl";
 import { advicePl } from "./advice/pl";
 import { calendarPl } from "./calendar/pl";
@@ -660,5 +661,6 @@ export const pl: Messages = {
   ...mapLayersPl,
   ...otherProjectsPl,
   ...storyPl,
+  ...prefsPagesPl,
   ...pluginAdminPl,
 };

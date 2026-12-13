@@ -1,3 +1,4 @@
+import { prefsPagesAm } from "./prefs-pages/am";
 import { roadAm } from "./road/am";
 import { adviceAm } from "./advice/am";
 import { calendarAm } from "./calendar/am";
@@ -641,5 +642,6 @@ export const am: Messages = {
   ...mapLayersAm,
   ...otherProjectsAm,
   ...storyAm,
+  ...prefsPagesAm,
   ...pluginAdminAm,
 };

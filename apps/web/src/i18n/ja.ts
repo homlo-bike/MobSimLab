@@ -1,3 +1,4 @@
+import { prefsPagesJa } from "./prefs-pages/ja";
 import { roadJa } from "./road/ja";
 import { adviceJa } from "./advice/ja";
 import { calendarJa } from "./calendar/ja";
@@ -652,5 +653,6 @@ export const ja: Messages = {
   ...mapLayersJa,
   ...otherProjectsJa,
   ...storyJa,
+  ...prefsPagesJa,
   ...pluginAdminJa,
 };

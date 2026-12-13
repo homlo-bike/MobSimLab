@@ -1,3 +1,4 @@
+import { prefsPagesDe } from "./prefs-pages/de";
 import { roadDe } from "./road/de";
 import { adviceDe } from "./advice/de";
 import { calendarDe } from "./calendar/de";
@@ -670,5 +671,6 @@ export const de: Messages = {
   ...mapLayersDe,
   ...otherProjectsDe,
   ...storyDe,
+  ...prefsPagesDe,
   ...pluginAdminDe,
 };

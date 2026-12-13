@@ -1,3 +1,4 @@
+import { prefsPagesHa } from "./prefs-pages/ha";
 import { roadHa } from "./road/ha";
 import { adviceHa } from "./advice/ha";
 import { calendarHa } from "./calendar/ha";
@@ -660,5 +661,6 @@ export const ha: Messages = {
   ...mapLayersHa,
   ...otherProjectsHa,
   ...storyHa,
+  ...prefsPagesHa,
   ...pluginAdminHa,
 };

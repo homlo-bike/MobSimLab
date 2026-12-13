@@ -1,3 +1,4 @@
+import { prefsPagesRu } from "./prefs-pages/ru";
 import { roadRu } from "./road/ru";
 import { adviceRu } from "./advice/ru";
 import { calendarRu } from "./calendar/ru";
@@ -662,5 +663,6 @@ export const ru: Messages = {
   ...mapLayersRu,
   ...otherProjectsRu,
   ...storyRu,
+  ...prefsPagesRu,
   ...pluginAdminRu,
 };

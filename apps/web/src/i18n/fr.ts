@@ -1,3 +1,4 @@
+import { prefsPagesFr } from "./prefs-pages/fr";
 import { roadFr } from "./road/fr";
 import { adviceFr } from "./advice/fr";
 import { calendarFr } from "./calendar/fr";
@@ -667,5 +668,6 @@ export const fr: Messages = {
   ...mapLayersFr,
   ...otherProjectsFr,
   ...storyFr,
+  ...prefsPagesFr,
   ...pluginAdminFr,
 };

@@ -1,3 +1,4 @@
+import { prefsPagesUr } from "./prefs-pages/ur";
 import { roadUr } from "./road/ur";
 import { adviceUr } from "./advice/ur";
 import { calendarUr } from "./calendar/ur";
@@ -660,5 +661,6 @@ export const ur: Messages = {
   ...mapLayersUr,
   ...otherProjectsUr,
   ...storyUr,
+  ...prefsPagesUr,
   ...pluginAdminUr,
 };

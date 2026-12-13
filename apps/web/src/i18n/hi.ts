@@ -1,3 +1,4 @@
+import { prefsPagesHi } from "./prefs-pages/hi";
 import { roadHi } from "./road/hi";
 import { adviceHi } from "./advice/hi";
 import { calendarHi } from "./calendar/hi";
@@ -657,5 +658,6 @@ export const hi: Messages = {
   ...mapLayersHi,
   ...otherProjectsHi,
   ...storyHi,
+  ...prefsPagesHi,
   ...pluginAdminHi,
 };

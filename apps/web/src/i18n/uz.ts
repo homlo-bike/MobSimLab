@@ -1,3 +1,4 @@
+import { prefsPagesUz } from "./prefs-pages/uz";
 import { roadUz } from "./road/uz";
 import { adviceUz } from "./advice/uz";
 import { calendarUz } from "./calendar/uz";
@@ -665,5 +666,6 @@ export const uz: Messages = {
   ...mapLayersUz,
   ...otherProjectsUz,
   ...storyUz,
+  ...prefsPagesUz,
   ...pluginAdminUz,
 };

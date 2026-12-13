@@ -1,3 +1,4 @@
+import { prefsPagesMr } from "./prefs-pages/mr";
 import { roadMr } from "./road/mr";
 import { adviceMr } from "./advice/mr";
 import { calendarMr } from "./calendar/mr";
@@ -654,5 +655,6 @@ export const mr: Messages = {
   ...mapLayersMr,
   ...otherProjectsMr,
   ...storyMr,
+  ...prefsPagesMr,
   ...pluginAdminMr,
 };

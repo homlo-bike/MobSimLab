@@ -1,3 +1,4 @@
+import { prefsPagesFa } from "./prefs-pages/fa";
 import { roadFa } from "./road/fa";
 import { adviceFa } from "./advice/fa";
 import { calendarFa } from "./calendar/fa";
@@ -654,5 +655,6 @@ export const fa: Messages = {
   ...mapLayersFa,
   ...otherProjectsFa,
   ...storyFa,
+  ...prefsPagesFa,
   ...pluginAdminFa,
 };

@@ -1,3 +1,4 @@
+import { prefsPagesAr } from "./prefs-pages/ar";
 import { roadAr } from "./road/ar";
 import { adviceAr } from "./advice/ar";
 import { calendarAr } from "./calendar/ar";
@@ -645,5 +646,6 @@ export const ar: Messages = {
   ...mapLayersAr,
   ...otherProjectsAr,
   ...storyAr,
+  ...prefsPagesAr,
   ...pluginAdminAr,
 };

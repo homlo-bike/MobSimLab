@@ -1,3 +1,4 @@
+import { prefsPagesKo } from "./prefs-pages/ko";
 import { roadKo } from "./road/ko";
 import { adviceKo } from "./advice/ko";
 import { calendarKo } from "./calendar/ko";
@@ -648,5 +649,6 @@ export const ko: Messages = {
   ...mapLayersKo,
   ...otherProjectsKo,
   ...storyKo,
+  ...prefsPagesKo,
   ...pluginAdminKo,
 };

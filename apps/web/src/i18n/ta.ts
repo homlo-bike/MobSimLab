@@ -1,3 +1,4 @@
+import { prefsPagesTa } from "./prefs-pages/ta";
 import { roadTa } from "./road/ta";
 import { adviceTa } from "./advice/ta";
 import { calendarTa } from "./calendar/ta";
@@ -667,5 +668,6 @@ export const ta: Messages = {
   ...mapLayersTa,
   ...otherProjectsTa,
   ...storyTa,
+  ...prefsPagesTa,
   ...pluginAdminTa,
 };
