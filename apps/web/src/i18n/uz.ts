@@ -401,7 +401,7 @@ export const uz: Messages = {
   "prefs.checkAsFound": "Tekshiruv topganidek",
   "prefs.checkOff": "O‘chiq",
   "prefs.checkRecommendation": "Tavsiya",
-  "prefs.customTitle": "O‘z qoidalaringiz",
+  "prefs.customTitle": "Oʻz qoidalaringiz",
   "prefs.customIntro":
     "Loyiha o‘zi tuzadigan qoidalar: nima o‘lchanadi, qaysi transport turi uchun, eng kam yoki eng ko‘p qiymat va tekshiruvlar buzilishni qanday ko‘rsatadi.",
   "prefs.customName": "Qoida nomi",

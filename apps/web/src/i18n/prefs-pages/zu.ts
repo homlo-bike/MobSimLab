@@ -5,9 +5,9 @@ export const prefsPagesZu: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Ukungenisa nokuthumela",
   "prefs.spareTitle": "Izimoto ezigciniwe",
   "prefs.spareIntro":
-    "Izimoto ezigciniwe ngohlobo ngalunye, njengengxenye yemoto zesikhathi esiphithizelayo.",
+    "Izimoto ezigciniwe ngohlobo ngalunye, njengengxenye yezimoto zesikhathi sokuphithizela.",
   "tt.tbl.blocksText":
-    "Ibhulokhi ngalinye wusuku lwemoto eyodwa, kusuka edepho kuya edepho. Imoto zonke ziyimoto eyodwa ebhulokhini ngalinye kanye nezigciniwe.",
+    "Ibhulokhi ngalinye wusuku lwemoto eyodwa, kusuka edepho kuya edepho. Iqembu lezimoto liyimoto eyodwa ebhulokhini ngalinye kanye nezigciniwe.",
   "ben.variablesShow": "Okuguquguqukayo",
   "ben.variablesTitle": "Okuguquguqukayo kwefomula",
 };

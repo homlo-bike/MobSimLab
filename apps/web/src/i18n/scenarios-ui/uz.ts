@@ -18,7 +18,7 @@ export const scenariosUiUz: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.new": "Yangi ssenariy",
   "scn2.copyFrom": "Obyektlarni nusxalash manbai",
   "scn2.copyNone": "Yoʻq",
-  "scn2.add": "Ssenariy qo'shish",
+  "scn2.add": "Ssenariy qoʻshish",
   "scn2.field": "Ssenariylar",
   "scn2.mapLabel": "Ssenariy",
   "scn2.compareIntro": "Har bir ssenariy raqamlari. Ssenariylarni loyiha sozlamalarida boshqaring.",

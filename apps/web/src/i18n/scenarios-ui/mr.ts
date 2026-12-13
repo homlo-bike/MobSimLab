@@ -4,7 +4,8 @@ import type { scenariosUiEn } from "./en";
 export const scenariosUiMr: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.default": "पूर्वनिर्धारित",
   "scn2.title": "परिस्थिती",
-  "scn2.intro": "प्रत्येक वस्तू एक किंवा अधिक परिस्थितींत असते. नकाशा थरांत निवडलेली परिस्थिती नकाशा दाखवतो.",
+  "scn2.intro":
+    "प्रत्येक वस्तू एक किंवा अधिक परिस्थितींत असते. नकाशा स्तरांत निवडलेली परिस्थिती नकाशा दाखवतो.",
   "scn2.nameOf": "{name} चे नाव",
   "scn2.up": "वर",
   "scn2.down": "खाली",

@@ -8,7 +8,7 @@ export const scenariosUiAm: Record<keyof typeof scenariosUiEn, string> = {
   "scn2.nameOf": "የ{name} ስም",
   "scn2.up": "ወደ ላይ",
   "scn2.down": "ወደ ታች",
-  "scn2.archive": "አስቀምጥ",
+  "scn2.archive": "በማህደር አስቀምጥ",
   "scn2.unarchive": "መልስ",
   "scn2.archived": "በማህደር",
   "scn2.deleteConfirm": "{name} ይሰረዝ? በእሱ ውስጥ ብቻ ያሉ ነገሮችም ይሰረዛሉ።",
