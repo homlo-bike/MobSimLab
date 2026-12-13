@@ -41,4 +41,16 @@ export const agentAdminSw = {
   "agentOffer.accept": "Kubali",
   "agentOffer.decline": "Kataa",
   "agentOffer.confirm": "Kubali na uonyeshe tokeni",
+  "bulk.selectAll": "Chagua zote",
+  "bulk.select": "Chagua {name}",
+  "bulk.selected": "Zilizochaguliwa: {count}",
+  "bulk.delete": "Futa zilizochaguliwa",
+  "bulk.deleteUsers": "Futa watu waliochaguliwa ({count})? Hawataweza kuingia tena.",
+  "bulk.disconnect": "Tenganisha zilizochaguliwa",
+  "bulk.disconnectAgents":
+    "Tenganisha mawakala waliochaguliwa ({count})? Wanasimama mara moja na wanahitaji muunganisho mpya.",
+  "bulk.revoke": "Batilisha zilizochaguliwa",
+  "bulk.revokeTokens":
+    "Batilisha tokeni zilizochaguliwa ({count})? Hati zinazozitumia zinaacha kufanya kazi mara moja.",
+  "bulk.reason": "Sababu ya ukaguzi (si lazima)",
 } satisfies AgentAdminMessages;

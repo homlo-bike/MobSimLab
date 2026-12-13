@@ -7,6 +7,7 @@ import {
   HttpException,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Put,
   Query,
@@ -45,6 +46,8 @@ const forceOf = (body: unknown) => (body as { force?: unknown } | null)?.force =
 const registrationBody = z.object({ dynamicRegistration: z.boolean() });
 /** What undo and accept read: `force` true saves over parts someone changed since. */
 const forceBody = z.object({ force: z.boolean().optional() });
+/** A new name for one of the user's connections. */
+const renameBody = z.object({ name: z.string().trim().min(1).max(100) });
 const patBody = z.object({
   name: z.string().trim().min(1).max(100),
   scopes: z.array(z.enum(SCOPE_IDS as [Scope, ...Scope[]])).min(1),
@@ -120,6 +123,31 @@ export class AgentsController {
     )
       throw new NotFoundException();
     return { ok: true };
+  }
+
+  /** Purpose: disconnect anyone's agent or revoke anyone's agent token (Admins); takes effect on its next call. */
+  @Delete("admin/connections/:id")
+  @ApiDoc({
+    summary: "Disconnect anyone's agent or revoke anyone's agent token",
+    description: "Admins. Takes effect on its next call.",
+  })
+  @Requires("agents.manage")
+  async revokeAny(@Param("id") id: string, @Req() req: MslRequest) {
+    if (!UUID.test(id) || !(await this.oauth.revokeAny(this.meta(req), id))) throw new NotFoundException();
+    return { ok: true };
+  }
+
+  /** Purpose: rename one of the user's connected agents or tokens. Body `{ name }`. */
+  @Patch("connections/:id")
+  @ApiDoc({ summary: "Rename one of the user's connected agents or tokens", body: renameBody })
+  @Requires("agents.connect")
+  async rename(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    if (!UUID.test(id)) throw new NotFoundException();
+    const b = renameBody.safeParse(body);
+    if (!b.success)
+      throw new HttpException(b.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "), 400);
+    if (!(await this.oauth.renameOwn(this.meta(req), id, b.data.name))) throw new NotFoundException();
+    return { ok: true, name: b.data.name };
   }
 
   /**

@@ -41,4 +41,16 @@ export const agentAdminUk = {
   "agentOffer.accept": "Прийняти",
   "agentOffer.decline": "Відхилити",
   "agentOffer.confirm": "Прийняти й показати токен",
+  "bulk.selectAll": "Вибрати все",
+  "bulk.select": "Вибрати {name}",
+  "bulk.selected": "Вибрано: {count}",
+  "bulk.delete": "Видалити вибрані",
+  "bulk.deleteUsers": "Видалити вибраних людей ({count})? Вони більше не зможуть увійти.",
+  "bulk.disconnect": "Від'єднати вибрані",
+  "bulk.disconnectAgents":
+    "Від'єднати вибраних агентів ({count})? Вони одразу зупиняться, і знадобиться нове підключення.",
+  "bulk.revoke": "Відкликати вибрані",
+  "bulk.revokeTokens":
+    "Відкликати вибрані токени ({count})? Скрипти, що їх використовують, одразу перестануть працювати.",
+  "bulk.reason": "Причина для аудиту (необов'язково)",
 } satisfies AgentAdminMessages;
