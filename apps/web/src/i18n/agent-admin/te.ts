@@ -52,5 +52,5 @@ export const agentAdminTe = {
   "bulk.revoke": "ఎంచుకున్నవి రద్దు చేయి",
   "bulk.revokeTokens":
     "ఎంచుకున్న టోకెన్‌లను ({count}) రద్దు చేయాలా? వాటిని వాడే స్క్రిప్ట్‌లు వెంటనే పనిచేయడం ఆపేస్తాయి.",
-  "bulk.reason": "ఆడిట్ లాగ్ కోసం కారణం (ఐచ్ఛికం)",
+  "bulk.reason": "ఆడిట్ కారణం (ఐచ్ఛికం)",
 } satisfies AgentAdminMessages;

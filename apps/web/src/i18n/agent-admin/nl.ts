@@ -52,5 +52,5 @@ export const agentAdminNl = {
   "bulk.revoke": "Selectie intrekken",
   "bulk.revokeTokens":
     "De geselecteerde tokens ({count}) intrekken? Scripts die ze gebruiken werken meteen niet meer.",
-  "bulk.reason": "Reden voor het auditlogboek (optioneel)",
+  "bulk.reason": "Auditreden (optioneel)",
 } satisfies AgentAdminMessages;

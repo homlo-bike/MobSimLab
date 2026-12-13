@@ -51,5 +51,5 @@ export const agentAdminIg = {
     "Kwụpụ njikọ ndị nnọchite ahọrọ ({count})? Ha ga-akwụsị ozugbo ma chọọ njikọ ọhụrụ.",
   "bulk.revoke": "Kagbuo ndị ahọrọ",
   "bulk.revokeTokens": "Kagbuo tokin ahọrọ ({count})? Edemede na-eji ha ga-akwụsị ịrụ ọrụ ozugbo.",
-  "bulk.reason": "Ihe kpatara ya maka ndekọ nyocha (nhọrọ)",
+  "bulk.reason": "Ihe kpatara nyocha (nhọrọ)",
 } satisfies AgentAdminMessages;

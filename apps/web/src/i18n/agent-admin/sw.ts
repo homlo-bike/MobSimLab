@@ -52,5 +52,5 @@ export const agentAdminSw = {
   "bulk.revoke": "Batilisha zilizochaguliwa",
   "bulk.revokeTokens":
     "Batilisha tokeni zilizochaguliwa ({count})? Hati zinazozitumia zinaacha kufanya kazi mara moja.",
-  "bulk.reason": "Sababu ya kumbukumbu ya ukaguzi (si lazima)",
+  "bulk.reason": "Sababu ya ukaguzi (si lazima)",
 } satisfies AgentAdminMessages;

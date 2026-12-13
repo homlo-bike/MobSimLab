@@ -49,5 +49,5 @@ export const agentAdminZh = {
   "bulk.disconnectAgents": "断开所选代理（{count}）？它们会立即停止，需要重新连接。",
   "bulk.revoke": "撤销所选",
   "bulk.revokeTokens": "撤销所选令牌（{count}）？使用它们的脚本会立即停止工作。",
-  "bulk.reason": "审计日志原因（可选）",
+  "bulk.reason": "审计原因（可选）",
 } satisfies AgentAdminMessages;

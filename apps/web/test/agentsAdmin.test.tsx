@@ -78,7 +78,7 @@ describe("Administration → Agents", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Select Planning helper" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Select Claude" }));
     fireEvent.click(screen.getByRole("button", { name: "Disconnect selected" }));
-    expect(screen.getByRole("alertdialog").textContent).toContain("Disconnect the selected agents (2)?");
+    expect(screen.getByRole("alertdialog").textContent).toContain("Disconnect 2 agents?");
     expect(calls.some((c) => c.init?.method === "DELETE")).toBe(false);
     const yes = screen
       .getAllByRole("button", { name: "Disconnect selected" })

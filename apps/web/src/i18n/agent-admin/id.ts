@@ -51,5 +51,5 @@ export const agentAdminId = {
     "Putuskan agen yang dipilih ({count})? Agen langsung berhenti dan perlu koneksi baru.",
   "bulk.revoke": "Cabut yang dipilih",
   "bulk.revokeTokens": "Cabut token yang dipilih ({count})? Skrip yang memakainya langsung berhenti bekerja.",
-  "bulk.reason": "Alasan untuk log audit (opsional)",
+  "bulk.reason": "Alasan audit (opsional)",
 } satisfies AgentAdminMessages;

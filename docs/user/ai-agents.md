@@ -8,7 +8,7 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
 
 ## Connect Claude
 
-1. In MobSimLab, open the account menu and click **Connected agents**, then the key button at the top (**Create a token**). Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
+1. In MobSimLab, open the account menu and click **Connected agents**, then the key button at the top (**Create token**). Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
 2. In Claude, add a **custom connector** with that address (Settings → Connectors → Add custom connector). Claude finds MobSimLab's sign-in by itself.
 3. Your browser opens MobSimLab. Sign in if asked, then the consent page shows the app's name, where it will send you back, and what it may do:
    - **project:read**: read your agent scenarios (stops, lines, service levels, validation) and the projects you are a member of: everything they have saved, their results, value history and assumptions report.
@@ -31,7 +31,7 @@ Agents connected before sessions had a project are account sessions now. Connect
 
 ## Personal access tokens (scripts, CI)
 
-Click the key button at the top of the Connected agents window (**Create a token**). In that window, under **Personal access token**, give the token a name, pick the scopes, the projects its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
+Click the key button at the top of the Connected agents window (**Create token**). In that window, under **Personal access token**, give the token a name, pick the scopes, the projects its session works in (or an account session) and how many days it lasts (1 to 365), and click **Create**. The token is shown once; click **Copy** next to it then. Send it as `Authorization: Bearer msl_pat_…` to `/mcp`. Tokens start with `msl_` so secret scanners recognise them if one leaks.
 
 ## Agents an Admin sets up for you
 
@@ -304,7 +304,7 @@ In **Connected agents**, **Settings** next to a connection sets what that agent 
 
 ### Proposals
 
-With **Propose changes**, what the agent saves to the project's saved parts is not saved but kept as a proposal, one per connection and project, which the agent can keep changing. The agent itself sees its proposed version when it reads the project, so it can build on it. Other changes, such as comments, imports, settings or project data that are not saved parts, are refused with the reason; it may still start runs. The inbox button at the top of **Connected agents** shows how many proposals wait and opens them in their own window. Each saved part a proposal changes is drawn as a bar of how much is added (green), changed (amber) and removed (red), with a chip for each line, station or other item it touches in the same colours; **Show each change** lists the changes one by one with the old value struck through and the new one after it. **Accept** saves the proposal as your change; **Reject** drops it. When someone saved a part since the agent started from it, Accept first asks, and **Accept anyway** replaces those changes.
+With **Propose changes**, what the agent saves to the project's saved parts is not saved but kept as a proposal, one per connection and project, which the agent can keep changing. The agent itself sees its proposed version when it reads the project, so it can build on it. Other changes, such as comments, imports, settings or project data that are not saved parts, are refused with the reason; it may still start runs. The inbox button at the top of **Connected agents** shows how many proposals wait and opens them in their own window. Each saved part a proposal changes is drawn as a bar of how much is added (green), changed (amber) and removed (red), with a chip for each line, station or other item it touches in the same colours; **Show changes** lists the changes one by one with the old value struck through and the new one after it. **Accept** saves the proposal as your change; **Reject** drops it. When someone saved a part since the agent started from it, Accept first asks, and **Accept anyway** replaces those changes.
 
 ### Waiting for runs
 

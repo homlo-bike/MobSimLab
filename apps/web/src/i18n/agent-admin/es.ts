@@ -52,5 +52,5 @@ export const agentAdminEs = {
   "bulk.revoke": "Revocar selección",
   "bulk.revokeTokens":
     "¿Revocar los tokens seleccionados ({count})? Los scripts que los usan dejan de funcionar al instante.",
-  "bulk.reason": "Motivo para el registro de auditoría (opcional)",
+  "bulk.reason": "Motivo de auditoría (opcional)",
 } satisfies AgentAdminMessages;

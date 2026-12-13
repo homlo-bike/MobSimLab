@@ -52,5 +52,5 @@ export const agentAdminHa = {
   "bulk.revoke": "Soke waɗanda aka zaɓa",
   "bulk.revokeTokens":
     "Soke tokin ɗin da aka zaɓa ({count})? Rubutun da ke amfani da su za su daina aiki nan take.",
-  "bulk.reason": "Dalili don rajistar bincike (na zaɓi)",
+  "bulk.reason": "Dalilin bincike (na zaɓi)",
 } satisfies AgentAdminMessages;

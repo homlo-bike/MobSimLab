@@ -50,5 +50,5 @@ export const agentAdminKo = {
   "bulk.disconnectAgents": "선택한 에이전트({count})의 연결을 해제할까요? 즉시 멈추며 새로 연결해야 합니다.",
   "bulk.revoke": "선택 항목 취소",
   "bulk.revokeTokens": "선택한 토큰({count})을 취소할까요? 이를 쓰는 스크립트가 즉시 작동을 멈춥니다.",
-  "bulk.reason": "감사 로그에 남길 이유(선택)",
+  "bulk.reason": "감사 사유(선택)",
 } satisfies AgentAdminMessages;

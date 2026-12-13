@@ -50,5 +50,5 @@ export const agentAdminAr = {
   "bulk.disconnectAgents": "قطع اتصال الوكلاء المحددين ({count})؟ يتوقفون فورًا ويحتاجون إلى اتصال جديد.",
   "bulk.revoke": "إلغاء المحدد",
   "bulk.revokeTokens": "إلغاء الرموز المحددة ({count})؟ تتوقف البرامج النصية التي تستخدمها فورًا.",
-  "bulk.reason": "سبب لسجل التدقيق (اختياري)",
+  "bulk.reason": "سبب التدقيق (اختياري)",
 } satisfies AgentAdminMessages;

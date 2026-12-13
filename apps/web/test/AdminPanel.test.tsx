@@ -89,11 +89,11 @@ describe("Administration panel", () => {
     await screen.findByText("dave@example.org");
     expect(screen.queryByTestId("bulk-bar")).toBeNull();
     fireEvent.click(screen.getByRole("checkbox", { name: "Select all" }));
-    expect(screen.getByText("Selected: 2")).toBeTruthy();
+    expect(screen.getByText("2 selected")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Delete selected" }));
     const ask = screen.getByRole("alertdialog");
-    expect(ask.textContent).toContain("Delete the selected people (2)?");
-    fireEvent.change(within(ask).getByRole("textbox", { name: "Reason for the audit log (optional)" }), {
+    expect(ask.textContent).toContain("Delete 2 people?");
+    fireEvent.change(within(ask).getByRole("textbox", { name: "Audit reason (optional)" }), {
       target: { value: "left the team" },
     });
     fireEvent.click(within(ask).getByRole("button", { name: "Delete selected" }));

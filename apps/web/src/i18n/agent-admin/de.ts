@@ -52,5 +52,5 @@ export const agentAdminDe = {
   "bulk.revoke": "Auswahl widerrufen",
   "bulk.revokeTokens":
     "Die ausgewählten Tokens ({count}) widerrufen? Skripte, die sie nutzen, funktionieren sofort nicht mehr.",
-  "bulk.reason": "Grund für das Prüfprotokoll (optional)",
+  "bulk.reason": "Prüfgrund (optional)",
 } satisfies AgentAdminMessages;

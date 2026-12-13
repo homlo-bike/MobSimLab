@@ -52,5 +52,5 @@ export const agentAdminKk = {
   "bulk.revoke": "Таңдалғандарды кері қайтару",
   "bulk.revokeTokens":
     "Таңдалған токендерді ({count}) кері қайтару керек пе? Оларды қолданатын скрипттер бірден жұмысын тоқтатады.",
-  "bulk.reason": "Аудит журналына себеп (міндетті емес)",
+  "bulk.reason": "Аудит себебі (міндетті емес)",
 } satisfies AgentAdminMessages;

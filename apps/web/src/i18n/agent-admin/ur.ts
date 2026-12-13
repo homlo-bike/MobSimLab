@@ -52,5 +52,5 @@ export const agentAdminUr = {
   "bulk.revoke": "منتخب منسوخ کریں",
   "bulk.revokeTokens":
     "منتخب ٹوکن ({count}) منسوخ کریں؟ انہیں استعمال کرنے والے اسکرپٹ فوراً کام کرنا بند کر دیں گے۔",
-  "bulk.reason": "آڈٹ لاگ کے لیے وجہ (اختیاری)",
+  "bulk.reason": "آڈٹ کی وجہ (اختیاری)",
 } satisfies AgentAdminMessages;

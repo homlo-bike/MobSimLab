@@ -49,5 +49,5 @@ export const agentAdminAm = {
   "bulk.disconnectAgents": "የተመረጡትን ወኪሎች ({count}) ላቋርጥ? ወዲያውኑ ይቆማሉ፣ አዲስ ግንኙነት ያስፈልጋቸዋል።",
   "bulk.revoke": "የተመረጡትን ሻር",
   "bulk.revokeTokens": "የተመረጡትን ቶከኖች ({count}) ልሻር? የሚጠቀሙባቸው ስክሪፕቶች ወዲያውኑ መሥራት ያቆማሉ።",
-  "bulk.reason": "ለኦዲት መዝገብ ምክንያት (አማራጭ)",
+  "bulk.reason": "የኦዲት ምክንያት (አማራጭ)",
 } satisfies AgentAdminMessages;

@@ -250,8 +250,8 @@ describe("AI agents panel (#341)", () => {
     await panel();
     // Making a token is in its own window, with how to connect an MCP app.
     expect(screen.queryByPlaceholderText("Name")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Create a token" }));
-    const win = screen.getByRole("dialog", { name: "Create a token" });
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    const win = screen.getByRole("dialog", { name: "Create token" });
     expect(win.textContent).toContain("https://x/mcp");
     fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
     const create = screen.getByRole("button", { name: "Create" }) as HTMLButtonElement;
@@ -287,7 +287,7 @@ describe("AI agents panel (#341)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Daily limits")).toBeTruthy();
     // Any other button outside the section closes it.
-    fireEvent.click(screen.getByRole("button", { name: "Create a token" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
     expect(screen.queryByText("Daily limits")).toBeNull();
     fireEvent.keyDown(document, { key: "Escape" });
     // The same button opens it and closes it again.
@@ -558,7 +558,7 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
     expect(screen.getByText("id L1 (Red)").getAttribute("title")).toBe("changed: id L1 (Red)");
     expect(screen.getByText("Changes: 3")).toBeTruthy();
     expect(screen.queryByText("10")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Show each change" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show changes" }));
     expect(screen.getByText("lines › id L1 (Red) › headway")).toBeTruthy();
     expect(screen.getByText("10")).toBeTruthy();
     expect(screen.getByText("6")).toBeTruthy();

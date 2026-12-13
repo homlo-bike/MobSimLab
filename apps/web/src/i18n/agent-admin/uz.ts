@@ -52,5 +52,5 @@ export const agentAdminUz = {
   "bulk.revoke": "Tanlanganlarni bekor qilish",
   "bulk.revokeTokens":
     "Tanlangan tokenlar ({count}) bekor qilinsinmi? Ulardan foydalanadigan skriptlar darhol ishlamay qoladi.",
-  "bulk.reason": "Audit jurnali uchun sabab (ixtiyoriy)",
+  "bulk.reason": "Audit sababi (ixtiyoriy)",
 } satisfies AgentAdminMessages;

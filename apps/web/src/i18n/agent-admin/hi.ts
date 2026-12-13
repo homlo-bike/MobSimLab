@@ -52,5 +52,5 @@ export const agentAdminHi = {
   "bulk.revoke": "चुने हुए रद्द करें",
   "bulk.revokeTokens":
     "चुने गए टोकन ({count}) रद्द करें? उन्हें इस्तेमाल करने वाली स्क्रिप्ट तुरंत काम करना बंद कर देंगी।",
-  "bulk.reason": "ऑडिट लॉग के लिए कारण (वैकल्पिक)",
+  "bulk.reason": "ऑडिट कारण (वैकल्पिक)",
 } satisfies AgentAdminMessages;

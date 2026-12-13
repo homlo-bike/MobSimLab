@@ -52,5 +52,5 @@ export const agentAdminIt = {
   "bulk.revoke": "Revoca selezionati",
   "bulk.revokeTokens":
     "Revocare i token selezionati ({count})? Gli script che li usano smettono subito di funzionare.",
-  "bulk.reason": "Motivo per il registro di controllo (facoltativo)",
+  "bulk.reason": "Motivo di controllo (facoltativo)",
 } satisfies AgentAdminMessages;

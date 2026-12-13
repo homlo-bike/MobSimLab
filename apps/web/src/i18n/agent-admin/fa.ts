@@ -52,5 +52,5 @@ export const agentAdminFa = {
   "bulk.revoke": "ابطال انتخاب‌شده‌ها",
   "bulk.revokeTokens":
     "توکن‌های انتخاب‌شده ({count}) باطل شوند؟ اسکریپت‌هایی که از آن‌ها استفاده می‌کنند فوراً از کار می‌افتند.",
-  "bulk.reason": "دلیل برای گزارش ممیزی (اختیاری)",
+  "bulk.reason": "دلیل ممیزی (اختیاری)",
 } satisfies AgentAdminMessages;

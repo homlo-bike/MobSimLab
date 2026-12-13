@@ -114,7 +114,7 @@ describe("Administration → API tokens", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Select all" }));
     fireEvent.click(screen.getByRole("button", { name: "Revoke selected" }));
     const ask = screen.getByRole("alertdialog");
-    expect(ask.textContent).toContain("Revoke the selected tokens (2)?");
+    expect(ask.textContent).toContain("Revoke 2 tokens?");
     fireEvent.click(within(ask).getByRole("button", { name: "Revoke selected" }));
     await waitFor(() =>
       expect(calls.filter((c) => c.method === "DELETE").map((c) => c.url)).toEqual([

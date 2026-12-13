@@ -52,5 +52,5 @@ export const agentAdminBn = {
   "bulk.revoke": "নির্বাচিতগুলো বাতিল করুন",
   "bulk.revokeTokens":
     "নির্বাচিত টোকেন ({count}) বাতিল করবেন? যে স্ক্রিপ্টগুলো এগুলো ব্যবহার করে সেগুলো সঙ্গে সঙ্গে কাজ বন্ধ করবে।",
-  "bulk.reason": "অডিট লগের জন্য কারণ (ঐচ্ছিক)",
+  "bulk.reason": "অডিটের কারণ (ঐচ্ছিক)",
 } satisfies AgentAdminMessages;

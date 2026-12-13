@@ -52,5 +52,5 @@ export const agentAdminJa = {
   "bulk.revoke": "選択したものを取り消す",
   "bulk.revokeTokens":
     "選択したトークン ({count}) を取り消しますか？ それを使うスクリプトはすぐに動かなくなります。",
-  "bulk.reason": "監査ログに残す理由 (任意)",
+  "bulk.reason": "監査理由 (任意)",
 } satisfies AgentAdminMessages;

@@ -52,5 +52,5 @@ export const agentAdminRu = {
   "bulk.revoke": "Отозвать выбранные",
   "bulk.revokeTokens":
     "Отозвать выбранные токены ({count})? Скрипты, которые их используют, сразу перестанут работать.",
-  "bulk.reason": "Причина для журнала аудита (необязательно)",
+  "bulk.reason": "Причина для аудита (необязательно)",
 } satisfies AgentAdminMessages;

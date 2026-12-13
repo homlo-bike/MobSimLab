@@ -52,5 +52,5 @@ export const agentAdminYo = {
   "bulk.revoke": "Fagilé àwọn tí a yàn",
   "bulk.revokeTokens":
     "Fagilé àwọn tókìnì tí a yàn ({count})? Àwọn ìwé àṣẹ tó ń lò wọ́n á dáwọ́ iṣẹ́ dúró lẹ́sẹ̀kẹsẹ̀.",
-  "bulk.reason": "Ìdí fún ìwé àyẹ̀wò (àṣàyàn)",
+  "bulk.reason": "Ìdí àyẹ̀wò (àṣàyàn)",
 } satisfies AgentAdminMessages;

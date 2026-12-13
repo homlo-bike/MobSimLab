@@ -52,5 +52,5 @@ export const agentAdminZu = {
   "bulk.revoke": "Hoxisa okukhethiwe",
   "bulk.revokeTokens":
     "Hoxisa amathokheni akhethiwe ({count})? Imibhalo eyisebenzisayo iyayeka ukusebenza ngokushesha.",
-  "bulk.reason": "Isizathu selogi yokuhlola (akuphoqelekile)",
+  "bulk.reason": "Isizathu sokuhlola (akuphoqelekile)",
 } satisfies AgentAdminMessages;

@@ -50,5 +50,5 @@ export const agentAdminVi = {
   "bulk.disconnectAgents": "Ngắt kết nối các tác tử đã chọn ({count})? Chúng dừng ngay và cần kết nối mới.",
   "bulk.revoke": "Thu hồi mục đã chọn",
   "bulk.revokeTokens": "Thu hồi các mã đã chọn ({count})? Các script dùng chúng sẽ ngừng hoạt động ngay.",
-  "bulk.reason": "Lý do cho nhật ký kiểm tra (không bắt buộc)",
+  "bulk.reason": "Lý do kiểm tra (không bắt buộc)",
 } satisfies AgentAdminMessages;

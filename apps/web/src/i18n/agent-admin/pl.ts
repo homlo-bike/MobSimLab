@@ -52,5 +52,5 @@ export const agentAdminPl = {
   "bulk.revoke": "Unieważnij zaznaczone",
   "bulk.revokeTokens":
     "Unieważnić zaznaczone tokeny ({count})? Skrypty, które ich używają, od razu przestaną działać.",
-  "bulk.reason": "Powód do dziennika audytu (opcjonalnie)",
+  "bulk.reason": "Powód audytu (opcjonalnie)",
 } satisfies AgentAdminMessages;

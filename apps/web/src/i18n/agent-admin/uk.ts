@@ -52,5 +52,5 @@ export const agentAdminUk = {
   "bulk.revoke": "Відкликати вибрані",
   "bulk.revokeTokens":
     "Відкликати вибрані токени ({count})? Скрипти, що їх використовують, одразу перестануть працювати.",
-  "bulk.reason": "Причина для журналу аудиту (необов'язково)",
+  "bulk.reason": "Причина для аудиту (необов'язково)",
 } satisfies AgentAdminMessages;

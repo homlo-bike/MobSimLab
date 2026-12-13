@@ -63,7 +63,7 @@ same computer does not have.
 On this computer, AI agents are off until you turn them on under **Settings → AI agents**. The app then restarts its
 local server with the MCP endpoint on. Next:
 
-1. In MobSimLab, open the account menu, then **Connected agents**, click the key button at the top (**Create a token**) and create a personal access token.
+1. In MobSimLab, open the account menu, then **Connected agents**, click the key button at the top (**Create token**) and create a personal access token.
 2. In Claude Desktop, open **Settings → Developer → Edit Config** and add the configuration shown in MobSimLab's
    Settings to `claude_desktop_config.json`, with your token in place of `YOUR_TOKEN`. It uses
    [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) through `npx`, so Node.js must be installed.

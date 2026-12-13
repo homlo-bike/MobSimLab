@@ -52,5 +52,5 @@ export const agentAdminTr = {
   "bulk.revoke": "Seçilenleri iptal et",
   "bulk.revokeTokens":
     "Seçilen belirteçler ({count}) iptal edilsin mi? Onları kullanan betikler hemen çalışmayı bırakır.",
-  "bulk.reason": "Denetim günlüğü için neden (isteğe bağlı)",
+  "bulk.reason": "Denetim nedeni (isteğe bağlı)",
 } satisfies AgentAdminMessages;

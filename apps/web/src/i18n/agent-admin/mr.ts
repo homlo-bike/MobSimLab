@@ -50,5 +50,5 @@ export const agentAdminMr = {
   "bulk.disconnectAgents": "निवडलेले एजंट ({count}) डिस्कनेक्ट करायचे? ते लगेच थांबतील आणि नवीन जोडणी लागेल.",
   "bulk.revoke": "निवडलेले रद्द करा",
   "bulk.revokeTokens": "निवडलेले टोकन ({count}) रद्द करायचे? ते वापरणाऱ्या स्क्रिप्ट लगेच काम करणे थांबवतील.",
-  "bulk.reason": "ऑडिट लॉगसाठी कारण (ऐच्छिक)",
+  "bulk.reason": "ऑडिट कारण (ऐच्छिक)",
 } satisfies AgentAdminMessages;
