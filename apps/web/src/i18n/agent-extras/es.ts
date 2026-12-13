@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasEs = {
   "agentx.settings": "Ajustes",
   "agentx.projects": "Proyectos",
-  "agentx.accessHelp":
-    "Lo que este agente puede hacer en sus proyectos. Nunca obtiene más que su propio rol. Solo lectura: lee, pero no cambia nada ni inicia ejecuciones. Oculto: no ve el proyecto. Los proyectos que el agente crea quedan abiertos para él.",
   "agentx.default": "Otros proyectos",
   "agentx.access.write": "Usar y cambiar",
   "agentx.access.read": "Solo lectura",
@@ -21,8 +19,6 @@ export const agentExtrasEs = {
   "agentx.save": "Guardar",
   "agentx.saved": "Guardado.",
   "agentx.access.propose": "Proponer cambios",
-  "agentx.proposeHelp":
-    "Proponer cambios: lo que el agente cambia en las partes guardadas del proyecto queda como propuesta para que usted la acepte o la rechace. Otros cambios se rechazan.",
   "agentx.changes": "Cambios",
   "agentx.noChanges": "Este agente no cambió nada en los últimos 30 días.",
   "agentx.session": "{project}, de {from} a {to}",
@@ -46,4 +42,20 @@ export const agentExtrasEs = {
   "agentx.rejected": "Rechazada. No se guardó nada.",
   "agentx.op.added": "añadido",
   "agentx.op.removed": "quitado",
+  "agentx.createToken": "Crear un token",
+  "agentx.noProposals": "No hay propuestas pendientes.",
+  "agentx.changeCount": "Cambios: {count}",
+  "agentx.conflictTag": "Guardado desde entonces",
+  "agentx.op.changed": "cambiado",
+  "agentx.showDetails": "Mostrar cada cambio",
+  "agentx.hideDetails": "Ocultar el detalle",
+  "agentx.rename": "Renombrar",
+  "agentx.renamed": "Renombrado.",
+  "agentx.about": "Acerca de esta conexión",
+  "agentx.kind": "Tipo",
+  "agentx.scopes": "Permisos",
+  "agentx.created": "Creado",
+  "agentx.lastUsed": "Último uso",
+  "agentx.expires": "Caduca",
+  "agentx.recent": "Acciones recientes",
 } satisfies AgentExtrasMessages;

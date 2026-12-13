@@ -1,6 +1,8 @@
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { type FormEvent, Fragment, useCallback, useEffect, useState } from "react";
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { get, send } from "../session/api";
+import { useOneSection } from "../shell/oneSection";
+import { BulkBar, Confirm, SelectAll, table, tableBox, thead, tr, useSelection } from "./Bulk";
 
 /** The permissions a token can have (apps/api/src/iam/api-tokens.ts). */
 export const API_PERMISSIONS = [
@@ -36,7 +38,7 @@ interface ProjectItem {
 
 /**
  * Administration → API tokens (docs/api/README.md): Owners and Admins make tokens for scripts, tick what each may
- * do and which projects it reaches, and revoke any token. A new token is shown once.
+ * do and which projects it reaches, and revoke any token, or several ticked at once. A new token is shown once.
  */
 export function ApiTokensAdmin({
   csrfToken,
@@ -55,6 +57,10 @@ export function ApiTokensAdmin({
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [newToken, setNewToken] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // The question before revoking one token, asked under its row.
+  const sec = useOneSection();
+  const revocable = tokens.filter((r) => r.state !== "revoked").map((r) => r.id);
+  const sel = useSelection(revocable);
 
   const load = useCallback(
     () =>
@@ -101,13 +107,14 @@ export function ApiTokensAdmin({
     });
   };
 
-  const revoke = (row: TokenRow) => {
-    if (!window.confirm(t("apiTokens.confirmRevoke", { name: row.name }))) return;
+  const revoke = (ids: readonly string[]) =>
     void run(async () => {
-      const r = await send<{ tokens: TokenRow[] }>("DELETE", `/api/admin/api-tokens/${row.id}`, csrfToken);
-      setTokens(r.tokens);
+      for (const id of ids) {
+        const r = await send<{ tokens: TokenRow[] }>("DELETE", `/api/admin/api-tokens/${id}`, csrfToken);
+        setTokens(r.tokens);
+      }
+      sel.clear();
     });
-  };
 
   const needsProjects = [...picked].some((p) => p.startsWith("projects:"));
 
@@ -120,11 +127,11 @@ export function ApiTokensAdmin({
         </a>
       </p>
       {newToken && (
-        <p className="rounded border border-amber-300 bg-amber-50 px-3 py-2">
+        <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
           {t("agents.copyNow")} <code className="select-all break-all">{newToken}</code>{" "}
           <button
             type="button"
-            className="rounded border border-slate-300 px-2 py-0.5"
+            className="btn min-h-9"
             onClick={() => {
               // Without clipboard access (plain http, or permission refused) the token stays selectable.
               navigator.clipboard?.writeText(newToken).then(
@@ -141,12 +148,12 @@ export function ApiTokensAdmin({
       <form
         onSubmit={create}
         aria-label={t("apiTokens.new")}
-        className="flex flex-col gap-2 rounded border p-3"
+        className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4"
       >
-        <h3 className="font-semibold">{t("apiTokens.new")}</h3>
+        <h3 className="caps">{t("apiTokens.new")}</h3>
         <label className="flex items-center gap-2">
           {t("agents.name")}
-          <input name="name" required maxLength={100} className="rounded border border-slate-300 px-2 py-1" />
+          <input name="name" required maxLength={100} className="input w-80 max-w-full" />
         </label>
         <fieldset className="flex flex-col gap-1">
           <legend className="font-medium">{t("apiTokens.permissions")}</legend>
@@ -200,62 +207,103 @@ export function ApiTokensAdmin({
             max={maxDays}
             defaultValue={defaultDays}
             key={defaultDays}
-            className="w-24 rounded border border-slate-300 px-2 py-1"
+            className="input w-24"
           />
         </label>
-        <button
-          type="submit"
-          disabled={picked.size === 0}
-          className="w-40 rounded bg-slate-800 px-2 py-1 text-white disabled:opacity-50"
-        >
+        <button type="submit" disabled={picked.size === 0} className="btn btn-pri self-start">
           {t("apiTokens.create")}
         </button>
       </form>
+      <BulkBar
+        count={sel.picked.size}
+        action={t("bulk.revoke")}
+        question={t("bulk.revokeTokens", { count: sel.picked.size })}
+        onConfirm={() => revoke([...sel.picked])}
+      />
       {tokens.length === 0 ? (
         <p>{t("apiTokens.none")}</p>
       ) : (
-        <table className="w-full text-start">
-          <thead className="text-slate-500">
-            <tr>
-              <th className="py-1">{t("agents.name")}</th>
-              <th>{t("apiTokens.permissions")}</th>
-              <th>{t("apiTokens.projects")}</th>
-              <th>{t("apiTokens.col.madeBy")}</th>
-              <th>{t("apiTokens.col.expires")}</th>
-              <th>{t("apiTokens.col.lastUsed")}</th>
-              <th>{t("apiTokens.col.state")}</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {tokens.map((r) => (
-              <tr key={r.id} className="border-t border-slate-100 align-top">
-                <td className="py-1">{r.name}</td>
-                <td>
-                  {r.permissions.map((p) => (
-                    <div key={p}>{t(`apiTokens.perm.${p}`)}</div>
-                  ))}
-                </td>
-                <td>{r.allProjects ? t("apiTokens.allShort") : r.projects.map((p) => p.name).join(", ")}</td>
-                <td>{r.createdBy.name ?? r.createdBy.email}</td>
-                <td>{formatDateTime(r.expiresAt)}</td>
-                <td>{r.lastUsedAt ? formatDateTime(r.lastUsedAt) : t("apiTokens.never")}</td>
-                <td>{t(`apiTokens.state.${r.state}`)}</td>
-                <td>
-                  {r.state !== "revoked" && (
-                    <button
-                      type="button"
-                      className="rounded border border-slate-300 px-2 py-0.5"
-                      onClick={() => revoke(r)}
-                    >
-                      {t("apiTokens.revoke")}
-                    </button>
-                  )}
-                </td>
+        <div className={tableBox}>
+          <table className={table}>
+            <thead className={thead}>
+              <tr>
+                <th className="w-10">
+                  <SelectAll selectable={revocable} picked={sel.picked} onAll={sel.all} />
+                </th>
+                <th>{t("agents.name")}</th>
+                <th>{t("apiTokens.permissions")}</th>
+                <th>{t("apiTokens.projects")}</th>
+                <th>{t("apiTokens.col.madeBy")}</th>
+                <th>{t("apiTokens.col.expires")}</th>
+                <th>{t("apiTokens.col.lastUsed")}</th>
+                <th>{t("apiTokens.col.state")}</th>
+                <th />
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {tokens.map((r) => (
+                <Fragment key={r.id}>
+                  <tr className={tr}>
+                    <td>
+                      {r.state !== "revoked" && (
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4"
+                          aria-label={t("bulk.select", { name: r.name })}
+                          checked={sel.picked.has(r.id)}
+                          onChange={() => sel.toggle(r.id)}
+                        />
+                      )}
+                    </td>
+                    <td>{r.name}</td>
+                    <td>
+                      {r.permissions.map((p) => (
+                        <div key={p}>{t(`apiTokens.perm.${p}`)}</div>
+                      ))}
+                    </td>
+                    <td>
+                      {r.allProjects ? t("apiTokens.allShort") : r.projects.map((p) => p.name).join(", ")}
+                    </td>
+                    <td>{r.createdBy.name ?? r.createdBy.email}</td>
+                    <td>{formatDateTime(r.expiresAt)}</td>
+                    <td>{r.lastUsedAt ? formatDateTime(r.lastUsedAt) : t("apiTokens.never")}</td>
+                    <td>{t(`apiTokens.state.${r.state}`)}</td>
+                    <td>
+                      {r.state !== "revoked" && (
+                        <button
+                          type="button"
+                          className="btn min-h-9"
+                          data-section-toggle=""
+                          aria-expanded={sec.open === r.id}
+                          onClick={() => sec.toggle(r.id)}
+                        >
+                          {t("apiTokens.revoke")}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                  {sec.open === r.id && (
+                    <tr>
+                      <td colSpan={9}>
+                        <div ref={sec.ref}>
+                          <Confirm
+                            text={t("apiTokens.confirmRevoke", { name: r.name })}
+                            yes={t("apiTokens.revoke")}
+                            onNo={sec.close}
+                            onYes={() => {
+                              sec.close();
+                              revoke([r.id]);
+                            }}
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasPl = {
   "agentx.settings": "Ustawienia",
   "agentx.projects": "Projekty",
-  "agentx.accessHelp":
-    "Co ten agent może robić w Twoich projektach. Nigdy nie dostaje więcej niż Twoja własna rola. Tylko odczyt: czyta, ale niczego nie zmienia i nie uruchamia symulacji. Ukryty: nie widzi projektu. Projekty, które agent sam utworzy, pozostają dla niego otwarte.",
   "agentx.default": "Inne projekty",
   "agentx.access.write": "Używanie i zmiany",
   "agentx.access.read": "Tylko odczyt",
@@ -21,8 +19,6 @@ export const agentExtrasPl = {
   "agentx.save": "Zapisz",
   "agentx.saved": "Zapisano.",
   "agentx.access.propose": "Proponuj zmiany",
-  "agentx.proposeHelp":
-    "Proponuj zmiany: to, co agent zmienia w zapisanych częściach projektu, czeka jako propozycja do przyjęcia lub odrzucenia. Inne zmiany są odrzucane.",
   "agentx.changes": "Zmiany",
   "agentx.noChanges": "Ten agent niczego nie zmienił w ostatnich 30 dniach.",
   "agentx.session": "{project}, od {from} do {to}",
@@ -44,4 +40,20 @@ export const agentExtrasPl = {
   "agentx.rejected": "Odrzucono. Niczego nie zapisano.",
   "agentx.op.added": "dodano",
   "agentx.op.removed": "usunięto",
+  "agentx.createToken": "Utwórz token",
+  "agentx.noProposals": "Brak oczekujących propozycji.",
+  "agentx.changeCount": "Zmiany: {count}",
+  "agentx.conflictTag": "Zapisano w międzyczasie",
+  "agentx.op.changed": "zmieniono",
+  "agentx.showDetails": "Pokaż każdą zmianę",
+  "agentx.hideDetails": "Ukryj szczegóły",
+  "agentx.rename": "Zmień nazwę",
+  "agentx.renamed": "Zmieniono nazwę.",
+  "agentx.about": "O tym połączeniu",
+  "agentx.kind": "Rodzaj",
+  "agentx.scopes": "Uprawnienia",
+  "agentx.created": "Utworzono",
+  "agentx.lastUsed": "Ostatnio użyto",
+  "agentx.expires": "Wygasa",
+  "agentx.recent": "Ostatnie działania",
 } satisfies AgentExtrasMessages;

@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasVi = {
   "agentx.settings": "Cài đặt",
   "agentx.projects": "Dự án",
-  "agentx.accessHelp":
-    "Những gì tác tử này được làm trong các dự án của bạn. Nó không bao giờ có nhiều quyền hơn vai trò của chính bạn. Chỉ đọc: đọc, nhưng không thay đổi gì và không bắt đầu lượt chạy nào. Ẩn: không thấy dự án. Các dự án do tác tử tự tạo vẫn mở cho nó.",
   "agentx.default": "Dự án khác",
   "agentx.access.write": "Dùng và thay đổi",
   "agentx.access.read": "Chỉ đọc",
@@ -21,8 +19,6 @@ export const agentExtrasVi = {
   "agentx.save": "Lưu",
   "agentx.saved": "Đã lưu.",
   "agentx.access.propose": "Đề xuất thay đổi",
-  "agentx.proposeHelp":
-    "Đề xuất thay đổi: những gì tác tử thay đổi trong các phần đã lưu của dự án sẽ chờ dưới dạng đề xuất để bạn chấp nhận hoặc từ chối. Các thay đổi khác bị từ chối.",
   "agentx.changes": "Thay đổi",
   "agentx.noChanges": "Tác tử này không thay đổi gì trong 30 ngày qua.",
   "agentx.session": "{project}, từ {from} đến {to}",
@@ -45,4 +41,20 @@ export const agentExtrasVi = {
   "agentx.rejected": "Đã từ chối. Không có gì được lưu.",
   "agentx.op.added": "đã thêm",
   "agentx.op.removed": "đã bỏ",
+  "agentx.createToken": "Tạo mã thông báo",
+  "agentx.noProposals": "Không có đề xuất nào đang chờ.",
+  "agentx.changeCount": "Thay đổi: {count}",
+  "agentx.conflictTag": "Đã lưu kể từ đó",
+  "agentx.op.changed": "đã thay đổi",
+  "agentx.showDetails": "Hiện từng thay đổi",
+  "agentx.hideDetails": "Ẩn chi tiết",
+  "agentx.rename": "Đổi tên",
+  "agentx.renamed": "Đã đổi tên.",
+  "agentx.about": "Về kết nối này",
+  "agentx.kind": "Loại",
+  "agentx.scopes": "Quyền",
+  "agentx.created": "Tạo lúc",
+  "agentx.lastUsed": "Dùng lần cuối",
+  "agentx.expires": "Hết hạn",
+  "agentx.recent": "Thao tác gần đây",
 } satisfies AgentExtrasMessages;

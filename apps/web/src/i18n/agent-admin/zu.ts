@@ -41,4 +41,16 @@ export const agentAdminZu = {
   "agentOffer.accept": "Yamukela",
   "agentOffer.decline": "Yenqaba",
   "agentOffer.confirm": "Yamukela ubonise ithokheni",
+  "bulk.selectAll": "Khetha konke",
+  "bulk.select": "Khetha {name}",
+  "bulk.selected": "Kukhethiwe: {count}",
+  "bulk.delete": "Susa okukhethiwe",
+  "bulk.deleteUsers": "Susa abantu abakhethiwe ({count})? Ngeke besakwazi ukungena.",
+  "bulk.disconnect": "Nqamula okukhethiwe",
+  "bulk.disconnectAgents":
+    "Nqamula ama-ejenti akhethiwe ({count})? Ayama ngokushesha futhi adinga uxhumano olusha.",
+  "bulk.revoke": "Hoxisa okukhethiwe",
+  "bulk.revokeTokens":
+    "Hoxisa amathokheni akhethiwe ({count})? Imibhalo eyisebenzisayo iyayeka ukusebenza ngokushesha.",
+  "bulk.reason": "Isizathu selogi yokuhlola (akuphoqelekile)",
 } satisfies AgentAdminMessages;

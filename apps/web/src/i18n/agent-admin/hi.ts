@@ -41,4 +41,16 @@ export const agentAdminHi = {
   "agentOffer.accept": "स्वीकार करें",
   "agentOffer.decline": "अस्वीकार करें",
   "agentOffer.confirm": "स्वीकार करें और टोकन दिखाएँ",
+  "bulk.selectAll": "सभी चुनें",
+  "bulk.select": "{name} चुनें",
+  "bulk.selected": "चुने गए: {count}",
+  "bulk.delete": "चुने हुए हटाएँ",
+  "bulk.deleteUsers": "चुने गए लोगों ({count}) को हटाएँ? वे अब साइन इन नहीं कर सकेंगे।",
+  "bulk.disconnect": "चुने हुए डिस्कनेक्ट करें",
+  "bulk.disconnectAgents":
+    "चुने गए एजेंटों ({count}) को डिस्कनेक्ट करें? वे तुरंत रुक जाएँगे और नया कनेक्शन चाहिए होगा।",
+  "bulk.revoke": "चुने हुए रद्द करें",
+  "bulk.revokeTokens":
+    "चुने गए टोकन ({count}) रद्द करें? उन्हें इस्तेमाल करने वाली स्क्रिप्ट तुरंत काम करना बंद कर देंगी।",
+  "bulk.reason": "ऑडिट लॉग के लिए कारण (वैकल्पिक)",
 } satisfies AgentAdminMessages;

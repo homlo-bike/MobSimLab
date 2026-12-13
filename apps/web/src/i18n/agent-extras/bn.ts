@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasBn = {
   "agentx.settings": "সেটিংস",
   "agentx.projects": "প্রকল্প",
-  "agentx.accessHelp":
-    "এই এজেন্ট আপনার প্রকল্পে কী করতে পারে। এটি কখনো আপনার নিজের ভূমিকার চেয়ে বেশি পায় না। শুধু পড়া: পড়ে, কিন্তু কিছু বদলায় না এবং কোনো রান শুরু করে না। লুকানো: প্রকল্পটি দেখে না। এজেন্ট নিজে যে প্রকল্প বানায় তা তার জন্য খোলা থাকে।",
   "agentx.default": "অন্য প্রকল্প",
   "agentx.access.write": "ব্যবহার ও পরিবর্তন",
   "agentx.access.read": "শুধু পড়া",
@@ -21,8 +19,6 @@ export const agentExtrasBn = {
   "agentx.save": "সংরক্ষণ",
   "agentx.saved": "সংরক্ষিত।",
   "agentx.access.propose": "পরিবর্তন প্রস্তাব করুন",
-  "agentx.proposeHelp":
-    "পরিবর্তন প্রস্তাব করুন: এজেন্ট প্রকল্পের সংরক্ষিত অংশে যা বদলায় তা একটি প্রস্তাব হিসেবে অপেক্ষা করে, যা আপনি গ্রহণ বা প্রত্যাখ্যান করেন। অন্য পরিবর্তন প্রত্যাখ্যাত হয়।",
   "agentx.changes": "পরিবর্তন",
   "agentx.noChanges": "এই এজেন্ট গত 30 দিনে কিছুই বদলায়নি।",
   "agentx.session": "{project}, {from} থেকে {to}",
@@ -46,4 +42,20 @@ export const agentExtrasBn = {
   "agentx.rejected": "প্রত্যাখ্যাত। কিছুই সংরক্ষিত হয়নি।",
   "agentx.op.added": "যোগ করা হয়েছে",
   "agentx.op.removed": "সরানো হয়েছে",
+  "agentx.createToken": "টোকেন তৈরি করুন",
+  "agentx.noProposals": "কোনো প্রস্তাব অপেক্ষায় নেই।",
+  "agentx.changeCount": "পরিবর্তন: {count}",
+  "agentx.conflictTag": "তারপর থেকে সংরক্ষিত",
+  "agentx.op.changed": "পরিবর্তিত",
+  "agentx.showDetails": "প্রতিটি পরিবর্তন দেখান",
+  "agentx.hideDetails": "বিস্তারিত লুকান",
+  "agentx.rename": "নাম বদলান",
+  "agentx.renamed": "নাম বদলানো হয়েছে।",
+  "agentx.about": "এই সংযোগ সম্পর্কে",
+  "agentx.kind": "ধরন",
+  "agentx.scopes": "অনুমতি",
+  "agentx.created": "তৈরি",
+  "agentx.lastUsed": "শেষ ব্যবহার",
+  "agentx.expires": "মেয়াদ শেষ",
+  "agentx.recent": "সাম্প্রতিক কাজ",
 } satisfies AgentExtrasMessages;

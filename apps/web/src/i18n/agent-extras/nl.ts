@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasNl = {
   "agentx.settings": "Instellingen",
   "agentx.projects": "Projecten",
-  "agentx.accessHelp":
-    "Wat deze agent in uw projecten mag. Hij krijgt nooit meer dan uw eigen rol. Alleen lezen: hij leest, maar verandert niets en start geen runs. Verborgen: hij ziet het project niet. Projecten die de agent zelf maakt, blijven voor hem open.",
   "agentx.default": "Andere projecten",
   "agentx.access.write": "Gebruiken en wijzigen",
   "agentx.access.read": "Alleen lezen",
@@ -21,8 +19,6 @@ export const agentExtrasNl = {
   "agentx.save": "Opslaan",
   "agentx.saved": "Opgeslagen.",
   "agentx.access.propose": "Wijzigingen voorstellen",
-  "agentx.proposeHelp":
-    "Wijzigingen voorstellen: wat de agent aan de opgeslagen delen van het project verandert, wacht als voorstel dat u accepteert of afwijst. Andere wijzigingen worden geweigerd.",
   "agentx.changes": "Wijzigingen",
   "agentx.noChanges": "Deze agent heeft de laatste 30 dagen niets gewijzigd.",
   "agentx.session": "{project}, {from} tot {to}",
@@ -46,4 +42,20 @@ export const agentExtrasNl = {
   "agentx.rejected": "Afgewezen. Er is niets opgeslagen.",
   "agentx.op.added": "toegevoegd",
   "agentx.op.removed": "verwijderd",
+  "agentx.createToken": "Token maken",
+  "agentx.noProposals": "Er wachten geen voorstellen.",
+  "agentx.changeCount": "Wijzigingen: {count}",
+  "agentx.conflictTag": "Sindsdien opgeslagen",
+  "agentx.op.changed": "gewijzigd",
+  "agentx.showDetails": "Elke wijziging tonen",
+  "agentx.hideDetails": "Details verbergen",
+  "agentx.rename": "Hernoemen",
+  "agentx.renamed": "Hernoemd.",
+  "agentx.about": "Over deze verbinding",
+  "agentx.kind": "Soort",
+  "agentx.scopes": "Rechten",
+  "agentx.created": "Gemaakt",
+  "agentx.lastUsed": "Laatst gebruikt",
+  "agentx.expires": "Verloopt",
+  "agentx.recent": "Recente acties",
 } satisfies AgentExtrasMessages;

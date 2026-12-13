@@ -41,4 +41,16 @@ export const agentAdminBn = {
   "agentOffer.accept": "গ্রহণ করুন",
   "agentOffer.decline": "প্রত্যাখ্যান করুন",
   "agentOffer.confirm": "গ্রহণ করে টোকেন দেখান",
+  "bulk.selectAll": "সব নির্বাচন করুন",
+  "bulk.select": "{name} নির্বাচন করুন",
+  "bulk.selected": "নির্বাচিত: {count}",
+  "bulk.delete": "নির্বাচিতগুলো মুছুন",
+  "bulk.deleteUsers": "নির্বাচিত ব্যক্তিদের ({count}) মুছবেন? তাঁরা আর সাইন ইন করতে পারবেন না।",
+  "bulk.disconnect": "নির্বাচিতগুলোর সংযোগ বিচ্ছিন্ন করুন",
+  "bulk.disconnectAgents":
+    "নির্বাচিত এজেন্টদের ({count}) সংযোগ বিচ্ছিন্ন করবেন? তারা সঙ্গে সঙ্গে থামবে এবং নতুন সংযোগ লাগবে।",
+  "bulk.revoke": "নির্বাচিতগুলো বাতিল করুন",
+  "bulk.revokeTokens":
+    "নির্বাচিত টোকেন ({count}) বাতিল করবেন? যে স্ক্রিপ্টগুলো এগুলো ব্যবহার করে সেগুলো সঙ্গে সঙ্গে কাজ বন্ধ করবে।",
+  "bulk.reason": "অডিট লগের জন্য কারণ (ঐচ্ছিক)",
 } satisfies AgentAdminMessages;

@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasTe = {
   "agentx.settings": "సెట్టింగ్‌లు",
   "agentx.projects": "ప్రాజెక్టులు",
-  "agentx.accessHelp":
-    "ఈ ఏజెంట్ మీ ప్రాజెక్టులలో ఏమి చేయవచ్చు. దీనికి ఎప్పుడూ మీ స్వంత పాత్ర కంటే ఎక్కువ రాదు. చదవడం మాత్రమే: చదువుతుంది, కానీ ఏదీ మార్చదు, ఏ రన్ ప్రారంభించదు. దాచబడింది: ప్రాజెక్టును చూడదు. ఏజెంట్ స్వయంగా చేసే ప్రాజెక్టులు దానికి తెరిచే ఉంటాయి.",
   "agentx.default": "ఇతర ప్రాజెక్టులు",
   "agentx.access.write": "వాడటం మరియు మార్చటం",
   "agentx.access.read": "చదవడం మాత్రమే",
@@ -21,8 +19,6 @@ export const agentExtrasTe = {
   "agentx.save": "సేవ్ చేయి",
   "agentx.saved": "సేవ్ అయింది.",
   "agentx.access.propose": "మార్పులను ప్రతిపాదించు",
-  "agentx.proposeHelp":
-    "మార్పులను ప్రతిపాదించు: ప్రాజెక్టు సేవ్ చేసిన భాగాలలో ఏజెంట్ మార్చేది, మీరు అంగీకరించడానికి లేదా తిరస్కరించడానికి ప్రతిపాదనగా వేచి ఉంటుంది. ఇతర మార్పులు తిరస్కరించబడతాయి.",
   "agentx.changes": "మార్పులు",
   "agentx.noChanges": "గత 30 రోజుల్లో ఈ ఏజెంట్ ఏదీ మార్చలేదు.",
   "agentx.session": "{project}, {from} నుండి {to} వరకు",
@@ -46,4 +42,20 @@ export const agentExtrasTe = {
   "agentx.rejected": "తిరస్కరించబడింది. ఏదీ సేవ్ కాలేదు.",
   "agentx.op.added": "జోడించబడింది",
   "agentx.op.removed": "తీసివేయబడింది",
+  "agentx.createToken": "టోకెన్ సృష్టించు",
+  "agentx.noProposals": "ఎదురుచూస్తున్న ప్రతిపాదనలు లేవు.",
+  "agentx.changeCount": "మార్పులు: {count}",
+  "agentx.conflictTag": "అప్పటి నుండి సేవ్ చేయబడింది",
+  "agentx.op.changed": "మార్చబడింది",
+  "agentx.showDetails": "ప్రతి మార్పును చూపు",
+  "agentx.hideDetails": "వివరాలు దాచు",
+  "agentx.rename": "పేరు మార్చు",
+  "agentx.renamed": "పేరు మార్చబడింది.",
+  "agentx.about": "ఈ కనెక్షన్ గురించి",
+  "agentx.kind": "రకం",
+  "agentx.scopes": "అనుమతులు",
+  "agentx.created": "సృష్టించబడింది",
+  "agentx.lastUsed": "చివరి వినియోగం",
+  "agentx.expires": "గడువు",
+  "agentx.recent": "ఇటీవలి చర్యలు",
 } satisfies AgentExtrasMessages;

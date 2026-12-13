@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasSw = {
   "agentx.settings": "Mipangilio",
   "agentx.projects": "Miradi",
-  "agentx.accessHelp":
-    "Kile wakala huyu anaruhusiwa kufanya katika miradi yako. Hapati kamwe zaidi ya jukumu lako mwenyewe. Kusoma tu: anasoma, lakini habadilishi chochote wala haanzishi uendeshaji. Imefichwa: haoni mradi. Miradi ambayo wakala anaunda mwenyewe inabaki wazi kwake.",
   "agentx.default": "Miradi mingine",
   "agentx.access.write": "Kutumia na kubadilisha",
   "agentx.access.read": "Kusoma tu",
@@ -21,8 +19,6 @@ export const agentExtrasSw = {
   "agentx.save": "Hifadhi",
   "agentx.saved": "Imehifadhiwa.",
   "agentx.access.propose": "Pendekeza mabadiliko",
-  "agentx.proposeHelp":
-    "Pendekeza mabadiliko: kile wakala anabadilisha katika sehemu zilizohifadhiwa za mradi kinasubiri kama pendekezo unalokubali au kukataa. Mabadiliko mengine yanakataliwa.",
   "agentx.changes": "Mabadiliko",
   "agentx.noChanges": "Wakala huyu hajabadilisha chochote katika siku 30 zilizopita.",
   "agentx.session": "{project}, {from} hadi {to}",
@@ -46,4 +42,20 @@ export const agentExtrasSw = {
   "agentx.rejected": "Imekataliwa. Hakuna kilichohifadhiwa.",
   "agentx.op.added": "imeongezwa",
   "agentx.op.removed": "imeondolewa",
+  "agentx.createToken": "Unda tokeni",
+  "agentx.noProposals": "Hakuna mapendekezo yanayosubiri.",
+  "agentx.changeCount": "Mabadiliko: {count}",
+  "agentx.conflictTag": "Imehifadhiwa tangu hapo",
+  "agentx.op.changed": "imebadilishwa",
+  "agentx.showDetails": "Onyesha kila badiliko",
+  "agentx.hideDetails": "Ficha maelezo",
+  "agentx.rename": "Badilisha jina",
+  "agentx.renamed": "Jina limebadilishwa.",
+  "agentx.about": "Kuhusu muunganisho huu",
+  "agentx.kind": "Aina",
+  "agentx.scopes": "Ruhusa",
+  "agentx.created": "Imeundwa",
+  "agentx.lastUsed": "Ilitumika mwisho",
+  "agentx.expires": "Inaisha",
+  "agentx.recent": "Vitendo vya hivi karibuni",
 } satisfies AgentExtrasMessages;

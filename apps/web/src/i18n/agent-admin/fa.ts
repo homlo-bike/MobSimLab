@@ -41,4 +41,16 @@ export const agentAdminFa = {
   "agentOffer.accept": "پذیرفتن",
   "agentOffer.decline": "رد کردن",
   "agentOffer.confirm": "پذیرفتن و نمایش توکن",
+  "bulk.selectAll": "انتخاب همه",
+  "bulk.select": "انتخاب {name}",
+  "bulk.selected": "انتخاب‌شده: {count}",
+  "bulk.delete": "حذف انتخاب‌شده‌ها",
+  "bulk.deleteUsers": "افراد انتخاب‌شده ({count}) حذف شوند؟ دیگر نمی‌توانند وارد شوند.",
+  "bulk.disconnect": "قطع اتصال انتخاب‌شده‌ها",
+  "bulk.disconnectAgents":
+    "اتصال عامل‌های انتخاب‌شده ({count}) قطع شود؟ فوراً متوقف می‌شوند و به اتصال تازه نیاز دارند.",
+  "bulk.revoke": "ابطال انتخاب‌شده‌ها",
+  "bulk.revokeTokens":
+    "توکن‌های انتخاب‌شده ({count}) باطل شوند؟ اسکریپت‌هایی که از آن‌ها استفاده می‌کنند فوراً از کار می‌افتند.",
+  "bulk.reason": "دلیل برای گزارش ممیزی (اختیاری)",
 } satisfies AgentAdminMessages;

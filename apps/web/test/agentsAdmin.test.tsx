@@ -70,6 +70,28 @@ describe("Administration → Agents", () => {
     "/api/agents/admin/groups": { groups: ["planners"] },
   };
 
+  it("disconnects several agents at once after one question", async () => {
+    const calls: Call[] = [];
+    stubFetch(answers, calls);
+    render(<AgentsAdmin csrfToken="csrf" run={run} />);
+    await screen.findAllByTestId("admin-agent");
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Planning helper" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Claude" }));
+    fireEvent.click(screen.getByRole("button", { name: "Disconnect selected" }));
+    expect(screen.getByRole("alertdialog").textContent).toContain("Disconnect the selected agents (2)?");
+    expect(calls.some((c) => c.init?.method === "DELETE")).toBe(false);
+    const yes = screen
+      .getAllByRole("button", { name: "Disconnect selected" })
+      .find((b) => b.closest("[role=alertdialog]"));
+    fireEvent.click(yes!);
+    await waitFor(() =>
+      expect(calls.filter((c) => c.init?.method === "DELETE").map((c) => c.url)).toEqual([
+        "/api/agents/admin/connections/c1",
+        "/api/agents/admin/connections/c2",
+      ]),
+    );
+  });
+
   it("lists every connected agent with its person and who set it up", async () => {
     stubFetch(answers, []);
     render(<AgentsAdmin csrfToken="csrf" run={run} />);

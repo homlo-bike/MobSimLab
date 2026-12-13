@@ -41,4 +41,15 @@ export const agentAdminId = {
   "agentOffer.accept": "Terima",
   "agentOffer.decline": "Tolak",
   "agentOffer.confirm": "Terima dan tampilkan token",
+  "bulk.selectAll": "Pilih semua",
+  "bulk.select": "Pilih {name}",
+  "bulk.selected": "Dipilih: {count}",
+  "bulk.delete": "Hapus yang dipilih",
+  "bulk.deleteUsers": "Hapus orang yang dipilih ({count})? Mereka tidak bisa masuk lagi.",
+  "bulk.disconnect": "Putuskan yang dipilih",
+  "bulk.disconnectAgents":
+    "Putuskan agen yang dipilih ({count})? Agen langsung berhenti dan perlu koneksi baru.",
+  "bulk.revoke": "Cabut yang dipilih",
+  "bulk.revokeTokens": "Cabut token yang dipilih ({count})? Skrip yang memakainya langsung berhenti bekerja.",
+  "bulk.reason": "Alasan untuk log audit (opsional)",
 } satisfies AgentAdminMessages;

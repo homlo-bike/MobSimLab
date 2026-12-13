@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasKo = {
   "agentx.settings": "설정",
   "agentx.projects": "프로젝트",
-  "agentx.accessHelp":
-    "이 에이전트가 내 프로젝트에서 할 수 있는 일. 내 역할보다 많은 권한을 얻지 않습니다. 읽기 전용: 읽기만 하고 아무것도 바꾸지 않으며 실행도 시작하지 않습니다. 숨김: 프로젝트를 볼 수 없습니다. 에이전트가 직접 만든 프로젝트는 계속 사용할 수 있습니다.",
   "agentx.default": "기타 프로젝트",
   "agentx.access.write": "사용 및 변경",
   "agentx.access.read": "읽기 전용",
@@ -21,8 +19,6 @@ export const agentExtrasKo = {
   "agentx.save": "저장",
   "agentx.saved": "저장했습니다.",
   "agentx.access.propose": "변경 제안",
-  "agentx.proposeHelp":
-    "변경 제안: 에이전트가 프로젝트의 저장된 부분에서 바꾸는 내용은 제안으로 남아 사용자가 수락하거나 거절합니다. 다른 변경은 거부됩니다.",
   "agentx.changes": "변경 내역",
   "agentx.noChanges": "이 에이전트는 지난 30일 동안 아무것도 바꾸지 않았습니다.",
   "agentx.session": "{project}, {from}~{to}",
@@ -46,4 +42,20 @@ export const agentExtrasKo = {
   "agentx.rejected": "거절됨. 아무것도 저장되지 않았습니다.",
   "agentx.op.added": "추가됨",
   "agentx.op.removed": "제거됨",
+  "agentx.createToken": "토큰 만들기",
+  "agentx.noProposals": "대기 중인 제안이 없습니다.",
+  "agentx.changeCount": "변경: {count}",
+  "agentx.conflictTag": "그 후 저장됨",
+  "agentx.op.changed": "변경됨",
+  "agentx.showDetails": "각 변경 보기",
+  "agentx.hideDetails": "자세히 숨기기",
+  "agentx.rename": "이름 바꾸기",
+  "agentx.renamed": "이름을 바꿨습니다.",
+  "agentx.about": "이 연결 정보",
+  "agentx.kind": "종류",
+  "agentx.scopes": "권한",
+  "agentx.created": "만든 날짜",
+  "agentx.lastUsed": "마지막 사용",
+  "agentx.expires": "만료",
+  "agentx.recent": "최근 작업",
 } satisfies AgentExtrasMessages;

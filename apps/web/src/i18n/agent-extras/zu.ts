@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasZu = {
   "agentx.settings": "Izilungiselelo",
   "agentx.projects": "Amaphrojekthi",
-  "agentx.accessHelp":
-    "Lokho le-ejenti engakwenza kumaphrojekthi akho. Ayilokothi ithole okungaphezu kwendima yakho. Ukufunda kuphela: iyafunda, kodwa ayishintshi lutho futhi ayiqali ukusebenza. Kufihliwe: ayiyiboni iphrojekthi. Amaphrojekthi i-ejenti ezenzela wona ahlala evulekile kuyo.",
   "agentx.default": "Amanye amaphrojekthi",
   "agentx.access.write": "Sebenzisa futhi ushintshe",
   "agentx.access.read": "Ukufunda kuphela",
@@ -21,8 +19,6 @@ export const agentExtrasZu = {
   "agentx.save": "Londoloza",
   "agentx.saved": "Kulondoloziwe.",
   "agentx.access.propose": "Phakamisa izinguquko",
-  "agentx.proposeHelp":
-    "Phakamisa izinguquko: lokho i-ejenti ekushintsha ezingxenyeni ezilondoloziwe zephrojekthi kulinda njengesiphakamiso ozosamukela noma usenqabe. Ezinye izinguquko ziyenqatshwa.",
   "agentx.changes": "Izinguquko",
   "agentx.noChanges": "Le-ejenti ayishintshanga lutho ezinsukwini ezingama-30 ezedlule.",
   "agentx.session": "{project}, kusukela ku-{from} kuya ku-{to}",
@@ -46,4 +42,20 @@ export const agentExtrasZu = {
   "agentx.rejected": "Kwenqatshiwe. Akukho okulondoloziwe.",
   "agentx.op.added": "kungeziwe",
   "agentx.op.removed": "kususiwe",
+  "agentx.createToken": "Dala ithokheni",
+  "agentx.noProposals": "Azikho iziphakamiso ezilindile.",
+  "agentx.changeCount": "Izinguquko: {count}",
+  "agentx.conflictTag": "Kulondolozwe kusukela lapho",
+  "agentx.op.changed": "kushintshiwe",
+  "agentx.showDetails": "Bonisa ushintsho ngalunye",
+  "agentx.hideDetails": "Fihla imininingwane",
+  "agentx.rename": "Qamba kabusha",
+  "agentx.renamed": "Kuqanjwe kabusha.",
+  "agentx.about": "Mayelana nalokhu kuxhumana",
+  "agentx.kind": "Uhlobo",
+  "agentx.scopes": "Izimvume",
+  "agentx.created": "Kwenziwe",
+  "agentx.lastUsed": "Kusetshenziswe ugcine",
+  "agentx.expires": "Kuphelelwa",
+  "agentx.recent": "Izenzo zakamuva",
 } satisfies AgentExtrasMessages;

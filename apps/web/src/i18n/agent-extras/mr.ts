@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasMr = {
   "agentx.settings": "सेटिंग्ज",
   "agentx.projects": "प्रकल्प",
-  "agentx.accessHelp":
-    "हा एजंट तुमच्या प्रकल्पांमध्ये काय करू शकतो. त्याला कधीही तुमच्या स्वतःच्या भूमिकेपेक्षा जास्त मिळत नाही. फक्त वाचन: वाचतो, पण काहीही बदलत नाही आणि कोणताही रन सुरू करत नाही. लपवलेला: प्रकल्प दिसत नाही. एजंटने स्वतः बनवलेले प्रकल्प त्याच्यासाठी खुले राहतात.",
   "agentx.default": "इतर प्रकल्प",
   "agentx.access.write": "वापर आणि बदल",
   "agentx.access.read": "फक्त वाचन",
@@ -21,8 +19,6 @@ export const agentExtrasMr = {
   "agentx.save": "जतन करा",
   "agentx.saved": "जतन केले.",
   "agentx.access.propose": "बदल सुचवा",
-  "agentx.proposeHelp":
-    "बदल सुचवा: एजंट प्रकल्पाच्या जतन केलेल्या भागांमध्ये जे बदलतो ते तुम्ही स्वीकारा किंवा नाकारा अशा प्रस्तावाच्या रूपात थांबते. इतर बदल नाकारले जातात.",
   "agentx.changes": "बदल",
   "agentx.noChanges": "या एजंटने मागील 30 दिवसांत काहीही बदलले नाही.",
   "agentx.session": "{project}, {from} ते {to}",
@@ -46,4 +42,20 @@ export const agentExtrasMr = {
   "agentx.rejected": "नाकारले. काहीही जतन झाले नाही.",
   "agentx.op.added": "जोडले",
   "agentx.op.removed": "काढले",
+  "agentx.createToken": "टोकन तयार करा",
+  "agentx.noProposals": "कोणतेही प्रस्ताव प्रतीक्षेत नाहीत.",
+  "agentx.changeCount": "बदल: {count}",
+  "agentx.conflictTag": "तेव्हापासून जतन केले",
+  "agentx.op.changed": "बदलले",
+  "agentx.showDetails": "प्रत्येक बदल दाखवा",
+  "agentx.hideDetails": "तपशील लपवा",
+  "agentx.rename": "नाव बदला",
+  "agentx.renamed": "नाव बदलले.",
+  "agentx.about": "या जोडणीबद्दल",
+  "agentx.kind": "प्रकार",
+  "agentx.scopes": "परवानग्या",
+  "agentx.created": "तयार केले",
+  "agentx.lastUsed": "शेवटचा वापर",
+  "agentx.expires": "मुदत संपते",
+  "agentx.recent": "अलीकडील क्रिया",
 } satisfies AgentExtrasMessages;

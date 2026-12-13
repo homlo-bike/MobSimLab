@@ -6,8 +6,6 @@
 export const agentExtrasEn = {
   "agentx.settings": "Settings",
   "agentx.projects": "Projects",
-  "agentx.accessHelp":
-    "What this agent may do in your projects. It never gets more than your own role. Read only: it reads, but changes nothing and starts no runs. Hidden: it does not see the project. Projects the agent makes itself stay open to it.",
   "agentx.default": "Other projects",
   "agentx.access.write": "Use and change",
   "agentx.access.read": "Read only",
@@ -23,8 +21,6 @@ export const agentExtrasEn = {
   "agentx.save": "Save",
   "agentx.saved": "Saved.",
   "agentx.access.propose": "Propose changes",
-  "agentx.proposeHelp":
-    "Propose changes: what the agent changes in the project's saved parts waits as a proposal for you to accept or reject. Other changes are refused.",
   "agentx.changes": "Changes",
   "agentx.noChanges": "This agent changed nothing in the last 30 days.",
   "agentx.session": "{project}, {from} to {to}",
@@ -48,6 +44,22 @@ export const agentExtrasEn = {
   "agentx.rejected": "Rejected. Nothing was saved.",
   "agentx.op.added": "added",
   "agentx.op.removed": "removed",
+  "agentx.createToken": "Create a token",
+  "agentx.noProposals": "No proposals are waiting.",
+  "agentx.changeCount": "Changes: {count}",
+  "agentx.conflictTag": "Saved since",
+  "agentx.op.changed": "changed",
+  "agentx.showDetails": "Show each change",
+  "agentx.hideDetails": "Hide each change",
+  "agentx.rename": "Rename",
+  "agentx.renamed": "Renamed.",
+  "agentx.about": "About this connection",
+  "agentx.kind": "Kind",
+  "agentx.scopes": "Permissions",
+  "agentx.created": "Made",
+  "agentx.lastUsed": "Last used",
+  "agentx.expires": "Expires",
+  "agentx.recent": "Recent actions",
 };
 
 /** A language's agent extras messages: every key of the English ones. */
