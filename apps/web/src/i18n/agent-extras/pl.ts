@@ -44,7 +44,6 @@ export const agentExtrasPl = {
   "agentx.rejected": "Odrzucono. Niczego nie zapisano.",
   "agentx.op.added": "dodano",
   "agentx.op.removed": "usunięto",
-  "agentx.teams": "Zespoły na czacie agentów",
-  "agentx.teamsHelp":
-    "Nazwy zespołów tego agenta, oddzielone przecinkami, np. tram lub depots. Napisanie @tram na czacie agentów wspomina każdego agenta z tego zespołu.",
+  "agentx.teams": "Zespoły",
+  "agentx.teamsHelp": "Oddzielone przecinkami, np. tram. @tram je wspomina.",
 } satisfies AgentExtrasMessages;

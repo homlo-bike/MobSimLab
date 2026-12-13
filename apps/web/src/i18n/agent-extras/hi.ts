@@ -46,7 +46,6 @@ export const agentExtrasHi = {
   "agentx.rejected": "अस्वीकार किया गया। कुछ नहीं सहेजा गया।",
   "agentx.op.added": "जोड़ा गया",
   "agentx.op.removed": "हटाया गया",
-  "agentx.teams": "एजेंट चैट में टीमें",
-  "agentx.teamsHelp":
-    "इस एजेंट के टीम नाम, अल्पविराम से अलग, जैसे tram या depots। एजेंट चैट में @tram लिखने से उस टीम के हर एजेंट का उल्लेख होता है।",
+  "agentx.teams": "टीमें",
+  "agentx.teamsHelp": "अल्पविराम से अलग, जैसे tram। @tram उनका उल्लेख करता है।",
 } satisfies AgentExtrasMessages;

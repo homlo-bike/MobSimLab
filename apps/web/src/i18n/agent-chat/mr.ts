@@ -51,7 +51,7 @@ export const agentChatMr = {
   "agentChat.delete": "हटवा",
   "agentChat.mentionCount": "{count} मध्ये तुमचा उल्लेख",
   "agentChat.group.all": "सर्वजण",
-  "agentChat.group.users": "सर्व व्यक्ती",
-  "agentChat.group.agents": "सर्व एजंट",
-  "agentChat.group.team": "एजंटांची टीम",
+  "agentChat.group.users": "व्यक्ती",
+  "agentChat.group.agents": "एजंट",
+  "agentChat.group.team": "टीम",
 } satisfies AgentChatMessages;

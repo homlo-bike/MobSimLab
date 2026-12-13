@@ -51,7 +51,7 @@ export const agentChatBn = {
   "agentChat.delete": "মুছুন",
   "agentChat.mentionCount": "{count}টিতে আপনার উল্লেখ",
   "agentChat.group.all": "সবাই",
-  "agentChat.group.users": "সব মানুষ",
-  "agentChat.group.agents": "সব এজেন্ট",
-  "agentChat.group.team": "এজেন্টদের দল",
+  "agentChat.group.users": "মানুষ",
+  "agentChat.group.agents": "এজেন্ট",
+  "agentChat.group.team": "দল",
 } satisfies AgentChatMessages;

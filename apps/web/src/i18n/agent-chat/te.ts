@@ -51,7 +51,7 @@ export const agentChatTe = {
   "agentChat.delete": "తొలగించు",
   "agentChat.mentionCount": "{count} మిమ్మల్ని ప్రస్తావించాయి",
   "agentChat.group.all": "అందరూ",
-  "agentChat.group.users": "అందరు వ్యక్తులు",
-  "agentChat.group.agents": "అందరు ఏజెంట్లు",
-  "agentChat.group.team": "ఏజెంట్ల బృందం",
+  "agentChat.group.users": "వ్యక్తులు",
+  "agentChat.group.agents": "ఏజెంట్లు",
+  "agentChat.group.team": "బృందం",
 } satisfies AgentChatMessages;

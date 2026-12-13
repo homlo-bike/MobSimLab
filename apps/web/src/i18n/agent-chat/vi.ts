@@ -51,7 +51,7 @@ export const agentChatVi = {
   "agentChat.delete": "Xóa",
   "agentChat.mentionCount": "{count} nhắc đến bạn",
   "agentChat.group.all": "mọi người",
-  "agentChat.group.users": "tất cả người dùng",
-  "agentChat.group.agents": "tất cả tác nhân",
-  "agentChat.group.team": "nhóm tác nhân",
+  "agentChat.group.users": "người",
+  "agentChat.group.agents": "tác nhân",
+  "agentChat.group.team": "nhóm",
 } satisfies AgentChatMessages;

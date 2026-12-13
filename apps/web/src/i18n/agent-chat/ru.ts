@@ -51,7 +51,7 @@ export const agentChatRu = {
   "agentChat.delete": "Удалить",
   "agentChat.mentionCount": "Упоминаний вас: {count}",
   "agentChat.group.all": "все",
-  "agentChat.group.users": "все люди",
-  "agentChat.group.agents": "все агенты",
-  "agentChat.group.team": "команда агентов",
+  "agentChat.group.users": "люди",
+  "agentChat.group.agents": "агенты",
+  "agentChat.group.team": "команда",
 } satisfies AgentChatMessages;

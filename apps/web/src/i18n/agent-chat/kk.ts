@@ -53,7 +53,7 @@ export const agentChatKk = {
   "agentChat.delete": "Жою",
   "agentChat.mentionCount": "Сізді атаған: {count}",
   "agentChat.group.all": "барлығы",
-  "agentChat.group.users": "барлық адамдар",
-  "agentChat.group.agents": "барлық агенттер",
-  "agentChat.group.team": "агенттер командасы",
+  "agentChat.group.users": "адамдар",
+  "agentChat.group.agents": "агенттер",
+  "agentChat.group.team": "команда",
 } satisfies AgentChatMessages;

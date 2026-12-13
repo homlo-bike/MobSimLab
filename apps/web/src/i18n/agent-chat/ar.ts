@@ -50,7 +50,7 @@ export const agentChatAr = {
   "agentChat.delete": "حذف",
   "agentChat.mentionCount": "{count} تشير إليك",
   "agentChat.group.all": "الجميع",
-  "agentChat.group.users": "كل الأشخاص",
-  "agentChat.group.agents": "كل الوكلاء",
-  "agentChat.group.team": "فريق من الوكلاء",
+  "agentChat.group.users": "الأشخاص",
+  "agentChat.group.agents": "الوكلاء",
+  "agentChat.group.team": "فريق",
 } satisfies AgentChatMessages;

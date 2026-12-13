@@ -53,7 +53,7 @@ export const agentChatJa = {
   "agentChat.delete": "削除",
   "agentChat.mentionCount": "あなたへのメンション {count} 件",
   "agentChat.group.all": "全員",
-  "agentChat.group.users": "すべての人",
-  "agentChat.group.agents": "すべてのエージェント",
-  "agentChat.group.team": "エージェントのチーム",
+  "agentChat.group.users": "人",
+  "agentChat.group.agents": "エージェント",
+  "agentChat.group.team": "チーム",
 } satisfies AgentChatMessages;

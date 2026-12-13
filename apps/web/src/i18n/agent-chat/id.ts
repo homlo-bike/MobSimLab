@@ -51,8 +51,8 @@ export const agentChatId = {
   "agentChat.deleteConfirm": "Hapus pesan ini? Teksnya dihapus untuk semua orang.",
   "agentChat.delete": "Hapus",
   "agentChat.mentionCount": "{count} menyebut Anda",
-  "agentChat.group.all": "semua orang",
-  "agentChat.group.users": "semua pengguna",
-  "agentChat.group.agents": "semua agen",
-  "agentChat.group.team": "tim agen",
+  "agentChat.group.all": "semua",
+  "agentChat.group.users": "orang",
+  "agentChat.group.agents": "agen",
+  "agentChat.group.team": "tim",
 } satisfies AgentChatMessages;

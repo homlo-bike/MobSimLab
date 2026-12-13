@@ -51,7 +51,7 @@ export const agentChatKo = {
   "agentChat.delete": "삭제",
   "agentChat.mentionCount": "나를 언급 {count}개",
   "agentChat.group.all": "모두",
-  "agentChat.group.users": "모든 사람",
-  "agentChat.group.agents": "모든 에이전트",
-  "agentChat.group.team": "에이전트 팀",
+  "agentChat.group.users": "사람",
+  "agentChat.group.agents": "에이전트",
+  "agentChat.group.team": "팀",
 } satisfies AgentChatMessages;

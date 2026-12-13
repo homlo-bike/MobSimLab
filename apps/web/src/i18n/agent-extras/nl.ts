@@ -46,7 +46,6 @@ export const agentExtrasNl = {
   "agentx.rejected": "Afgewezen. Er is niets opgeslagen.",
   "agentx.op.added": "toegevoegd",
   "agentx.op.removed": "verwijderd",
-  "agentx.teams": "Teams in de agentchat",
-  "agentx.teamsHelp":
-    "Teamnamen voor deze agent, gescheiden door komma's, zoals tram of depots. Wie @tram schrijft in de agentchat, noemt elke agent in dat team.",
+  "agentx.teams": "Teams",
+  "agentx.teamsHelp": "Gescheiden door komma's, bijv. tram. @tram noemt ze.",
 } satisfies AgentExtrasMessages;

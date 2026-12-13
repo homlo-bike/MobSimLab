@@ -53,7 +53,7 @@ export const agentChatEs = {
   "agentChat.delete": "Eliminar",
   "agentChat.mentionCount": "{count} te mencionan",
   "agentChat.group.all": "todos",
-  "agentChat.group.users": "todas las personas",
-  "agentChat.group.agents": "todos los agentes",
-  "agentChat.group.team": "equipo de agentes",
+  "agentChat.group.users": "personas",
+  "agentChat.group.agents": "agentes",
+  "agentChat.group.team": "equipo",
 } satisfies AgentChatMessages;

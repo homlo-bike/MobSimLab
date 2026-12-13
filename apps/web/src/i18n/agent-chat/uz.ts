@@ -53,7 +53,7 @@ export const agentChatUz = {
   "agentChat.delete": "O‘chirish",
   "agentChat.mentionCount": "Sizni eslatgan: {count}",
   "agentChat.group.all": "hamma",
-  "agentChat.group.users": "barcha odamlar",
-  "agentChat.group.agents": "barcha agentlar",
-  "agentChat.group.team": "agentlar jamoasi",
+  "agentChat.group.users": "odamlar",
+  "agentChat.group.agents": "agentlar",
+  "agentChat.group.team": "jamoa",
 } satisfies AgentChatMessages;

@@ -300,7 +300,7 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     fireEvent.change(add, { target: { value: "p2" } });
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
     // Team names for team mentions in the agents chat.
-    fireEvent.change(screen.getByRole("textbox", { name: "Teams in the agents chat" }), {
+    fireEvent.change(screen.getByRole("textbox", { name: "Teams" }), {
       target: { value: "@tram, depots" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));

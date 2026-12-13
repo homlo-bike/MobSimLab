@@ -53,7 +53,7 @@ export const agentChatZu = {
   "agentChat.delete": "Susa",
   "agentChat.mentionCount": "{count} ezikushoyo",
   "agentChat.group.all": "wonke umuntu",
-  "agentChat.group.users": "bonke abantu",
-  "agentChat.group.agents": "bonke abenzeli",
-  "agentChat.group.team": "ithimba labenzeli",
+  "agentChat.group.users": "abantu",
+  "agentChat.group.agents": "abenzeli",
+  "agentChat.group.team": "ithimba",
 } satisfies AgentChatMessages;

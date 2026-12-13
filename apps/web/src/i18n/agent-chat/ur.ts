@@ -52,7 +52,7 @@ export const agentChatUr = {
   "agentChat.delete": "حذف کریں",
   "agentChat.mentionCount": "{count} میں آپ کا ذکر",
   "agentChat.group.all": "سب",
-  "agentChat.group.users": "تمام افراد",
-  "agentChat.group.agents": "تمام ایجنٹ",
-  "agentChat.group.team": "ایجنٹوں کی ٹیم",
+  "agentChat.group.users": "لوگ",
+  "agentChat.group.agents": "ایجنٹ",
+  "agentChat.group.team": "ٹیم",
 } satisfies AgentChatMessages;

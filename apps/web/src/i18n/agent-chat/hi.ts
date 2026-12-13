@@ -52,7 +52,7 @@ export const agentChatHi = {
   "agentChat.delete": "हटाएँ",
   "agentChat.mentionCount": "{count} में आपका उल्लेख",
   "agentChat.group.all": "सभी",
-  "agentChat.group.users": "सभी लोग",
-  "agentChat.group.agents": "सभी एजेंट",
-  "agentChat.group.team": "एजेंटों की टीम",
+  "agentChat.group.users": "लोग",
+  "agentChat.group.agents": "एजेंट",
+  "agentChat.group.team": "टीम",
 } satisfies AgentChatMessages;

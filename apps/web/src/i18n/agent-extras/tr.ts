@@ -46,7 +46,6 @@ export const agentExtrasTr = {
   "agentx.rejected": "Reddedildi. Hiçbir şey kaydedilmedi.",
   "agentx.op.added": "eklendi",
   "agentx.op.removed": "kaldırıldı",
-  "agentx.teams": "Ajan sohbetindeki ekipler",
-  "agentx.teamsHelp":
-    "Bu ajanın ekip adları, virgülle ayrılmış, örneğin tram veya depots. Ajan sohbetinde @tram yazmak o ekipteki her ajandan bahseder.",
+  "agentx.teams": "Ekipler",
+  "agentx.teamsHelp": "Virgülle ayrılmış, ör. tram. @tram onlardan bahseder.",
 } satisfies AgentExtrasMessages;

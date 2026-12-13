@@ -51,7 +51,7 @@ export const agentChatTr = {
   "agentChat.delete": "Sil",
   "agentChat.mentionCount": "{count} sizi anıyor",
   "agentChat.group.all": "herkes",
-  "agentChat.group.users": "tüm kişiler",
-  "agentChat.group.agents": "tüm ajanlar",
-  "agentChat.group.team": "ajan ekibi",
+  "agentChat.group.users": "kişiler",
+  "agentChat.group.agents": "ajanlar",
+  "agentChat.group.team": "ekip",
 } satisfies AgentChatMessages;

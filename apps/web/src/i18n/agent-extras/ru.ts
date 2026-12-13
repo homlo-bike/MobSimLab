@@ -46,7 +46,6 @@ export const agentExtrasRu = {
   "agentx.rejected": "Отклонено. Ничего не сохранено.",
   "agentx.op.added": "добавлено",
   "agentx.op.removed": "удалено",
-  "agentx.teams": "Команды в чате агентов",
-  "agentx.teamsHelp":
-    "Названия команд этого агента через запятую, например tram или depots. Если написать @tram в чате агентов, будут упомянуты все агенты этой команды.",
+  "agentx.teams": "Команды",
+  "agentx.teamsHelp": "Через запятую, например tram. @tram упоминает их.",
 } satisfies AgentExtrasMessages;

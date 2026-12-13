@@ -49,7 +49,7 @@ export const agentChatAm = {
   "agentChat.delete": "ሰርዝ",
   "agentChat.mentionCount": "{count} እርስዎን ጠቅሰዋል",
   "agentChat.group.all": "ሁሉም",
-  "agentChat.group.users": "ሁሉም ሰዎች",
-  "agentChat.group.agents": "ሁሉም ወኪሎች",
-  "agentChat.group.team": "የወኪሎች ቡድን",
+  "agentChat.group.users": "ሰዎች",
+  "agentChat.group.agents": "ወኪሎች",
+  "agentChat.group.team": "ቡድን",
 } satisfies AgentChatMessages;

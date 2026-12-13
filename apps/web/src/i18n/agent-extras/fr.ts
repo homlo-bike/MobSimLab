@@ -46,7 +46,6 @@ export const agentExtrasFr = {
   "agentx.rejected": "Refusée. Rien n'a été enregistré.",
   "agentx.op.added": "ajouté",
   "agentx.op.removed": "retiré",
-  "agentx.teams": "Équipes dans le chat des agents",
-  "agentx.teamsHelp":
-    "Noms d'équipe de cet agent, séparés par des virgules, par exemple tram ou depots. Écrire @tram dans le chat des agents mentionne chaque agent de cette équipe.",
+  "agentx.teams": "Équipes",
+  "agentx.teamsHelp": "Séparées par des virgules, ex. tram. @tram les mentionne.",
 } satisfies AgentExtrasMessages;

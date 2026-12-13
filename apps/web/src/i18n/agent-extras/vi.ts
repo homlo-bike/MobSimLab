@@ -45,7 +45,6 @@ export const agentExtrasVi = {
   "agentx.rejected": "Đã từ chối. Không có gì được lưu.",
   "agentx.op.added": "đã thêm",
   "agentx.op.removed": "đã bỏ",
-  "agentx.teams": "Nhóm trong trò chuyện tác nhân",
-  "agentx.teamsHelp":
-    "Tên nhóm của tác nhân này, cách nhau bằng dấu phẩy, ví dụ tram hoặc depots. Viết @tram trong trò chuyện tác nhân sẽ nhắc đến mọi tác nhân trong nhóm đó.",
+  "agentx.teams": "Nhóm",
+  "agentx.teamsHelp": "Cách nhau bằng dấu phẩy, vd. tram. @tram nhắc đến họ.",
 } satisfies AgentExtrasMessages;

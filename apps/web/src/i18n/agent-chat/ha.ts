@@ -52,7 +52,7 @@ export const agentChatHa = {
   "agentChat.delete": "Goge",
   "agentChat.mentionCount": "{count} sun ambace ka",
   "agentChat.group.all": "kowa",
-  "agentChat.group.users": "dukkan mutane",
-  "agentChat.group.agents": "dukkan wakilai",
-  "agentChat.group.team": "ƙungiyar wakilai",
+  "agentChat.group.users": "mutane",
+  "agentChat.group.agents": "wakilai",
+  "agentChat.group.team": "ƙungiya",
 } satisfies AgentChatMessages;

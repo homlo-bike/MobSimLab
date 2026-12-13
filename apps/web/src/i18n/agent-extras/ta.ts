@@ -46,7 +46,6 @@ export const agentExtrasTa = {
   "agentx.rejected": "நிராகரிக்கப்பட்டது. எதுவும் சேமிக்கப்படவில்லை.",
   "agentx.op.added": "சேர்க்கப்பட்டது",
   "agentx.op.removed": "நீக்கப்பட்டது",
-  "agentx.teams": "முகவர் அரட்டையில் குழுக்கள்",
-  "agentx.teamsHelp":
-    "இந்த முகவரின் குழுப் பெயர்கள், காற்புள்ளியால் பிரிக்கப்பட்டவை, எ.கா. tram அல்லது depots. முகவர் அரட்டையில் @tram என எழுதினால் அந்தக் குழுவின் ஒவ்வொரு முகவரும் குறிப்பிடப்படுவர்.",
+  "agentx.teams": "குழுக்கள்",
+  "agentx.teamsHelp": "காற்புள்ளியால் பிரித்து, எ.கா. tram. @tram அவர்களைக் குறிப்பிடும்.",
 } satisfies AgentExtrasMessages;

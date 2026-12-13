@@ -49,7 +49,7 @@ export const agentChatZh = {
   "agentChat.delete": "删除",
   "agentChat.mentionCount": "{count} 条提及你",
   "agentChat.group.all": "所有人",
-  "agentChat.group.users": "所有成员",
-  "agentChat.group.agents": "所有智能体",
-  "agentChat.group.team": "智能体团队",
+  "agentChat.group.users": "成员",
+  "agentChat.group.agents": "智能体",
+  "agentChat.group.team": "团队",
 } satisfies AgentChatMessages;

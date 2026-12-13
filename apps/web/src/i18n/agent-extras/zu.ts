@@ -46,7 +46,6 @@ export const agentExtrasZu = {
   "agentx.rejected": "Kwenqatshiwe. Akukho okulondoloziwe.",
   "agentx.op.added": "kungeziwe",
   "agentx.op.removed": "kususiwe",
-  "agentx.teams": "Amathimba engxoxweni yabenzeli",
-  "agentx.teamsHelp":
-    "Amagama ethimba alo menzeli, ahlukaniswe ngamakhefu, njenge-tram noma depots. Ukubhala @tram engxoxweni yabenzeli kubiza wonke umenzeli kulelo thimba.",
+  "agentx.teams": "Amathimba",
+  "agentx.teamsHelp": "Hlukanisa ngamakhefu, isb. tram. @tram iyabaphawula.",
 } satisfies AgentExtrasMessages;

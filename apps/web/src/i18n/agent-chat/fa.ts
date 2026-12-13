@@ -51,7 +51,7 @@ export const agentChatFa = {
   "agentChat.delete": "حذف",
   "agentChat.mentionCount": "{count} به شما اشاره دارند",
   "agentChat.group.all": "همه",
-  "agentChat.group.users": "همه افراد",
-  "agentChat.group.agents": "همه عامل‌ها",
-  "agentChat.group.team": "تیم عامل‌ها",
+  "agentChat.group.users": "افراد",
+  "agentChat.group.agents": "عامل‌ها",
+  "agentChat.group.team": "تیم",
 } satisfies AgentChatMessages;

@@ -46,7 +46,6 @@ export const agentExtrasIg = {
   "agentx.rejected": "A jụrụ ya. Ọ dịghị ihe echekwara.",
   "agentx.op.added": "agbakwunyere",
   "agentx.op.removed": "ewepụrụ",
-  "agentx.teams": "Otu dị na nkata ndị nnọchiteanya",
-  "agentx.teamsHelp":
-    "Aha otu maka onye nnọchiteanya a, kewapụrụ site na rịkọm, dịka tram ma ọ bụ depots. Ide @tram na nkata ndị nnọchiteanya na-akpọ onye nnọchiteanya ọ bụla nọ n'otu ahụ.",
+  "agentx.teams": "Otu",
+  "agentx.teamsHelp": "Kewaa site na rịkọm, dịka tram. @tram na-akpọ ha.",
 } satisfies AgentExtrasMessages;

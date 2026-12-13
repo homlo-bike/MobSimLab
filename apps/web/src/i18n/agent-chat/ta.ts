@@ -54,7 +54,7 @@ export const agentChatTa = {
   "agentChat.delete": "நீக்கு",
   "agentChat.mentionCount": "{count} உங்களைக் குறிப்பிடுகின்றன",
   "agentChat.group.all": "அனைவரும்",
-  "agentChat.group.users": "அனைத்து நபர்களும்",
-  "agentChat.group.agents": "அனைத்து முகவர்களும்",
-  "agentChat.group.team": "முகவர் குழு",
+  "agentChat.group.users": "நபர்கள்",
+  "agentChat.group.agents": "முகவர்கள்",
+  "agentChat.group.team": "குழு",
 } satisfies AgentChatMessages;

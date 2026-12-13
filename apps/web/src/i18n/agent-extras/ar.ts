@@ -45,7 +45,6 @@ export const agentExtrasAr = {
   "agentx.rejected": "تم الرفض. لم يُحفظ شيء.",
   "agentx.op.added": "أُضيف",
   "agentx.op.removed": "أُزيل",
-  "agentx.teams": "الفرق في دردشة الوكلاء",
-  "agentx.teamsHelp":
-    "أسماء فرق هذا الوكيل مفصولة بفواصل، مثل tram أو depots. كتابة ‎@tram في دردشة الوكلاء تشير إلى كل وكيل في ذلك الفريق.",
+  "agentx.teams": "الفرق",
+  "agentx.teamsHelp": "مفصولة بفواصل، مثل tram. ‎@tram يشير إليهم.",
 } satisfies AgentExtrasMessages;

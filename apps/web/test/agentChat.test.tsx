@@ -255,9 +255,9 @@ describe("tabs, mentions, filter and search", () => {
     });
     fireEvent.change(box, { target: { value: "Hi @a" } });
     expect(screen.getByRole("option", { name: "@all · everyone" })).toBeTruthy();
-    expect(screen.getByRole("option", { name: "@agents · all agents" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "@agents · agents" })).toBeTruthy();
     fireEvent.change(box, { target: { value: "Hi @tr" } });
-    expect(screen.getByRole("option", { name: "@tram · team of agents" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "@tram · team" })).toBeTruthy();
     fireEvent.change(box, { target: { value: "@agents and @tram: stop 4 moved, thanks @allison" } });
     fireEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() =>

@@ -46,7 +46,6 @@ export const agentExtrasUk = {
   "agentx.rejected": "Відхилено. Нічого не збережено.",
   "agentx.op.added": "додано",
   "agentx.op.removed": "вилучено",
-  "agentx.teams": "Команди в чаті агентів",
-  "agentx.teamsHelp":
-    "Назви команд цього агента через кому, наприклад tram або depots. Якщо написати @tram у чаті агентів, буде згадано всіх агентів цієї команди.",
+  "agentx.teams": "Команди",
+  "agentx.teamsHelp": "Через кому, наприклад tram. @tram згадує їх.",
 } satisfies AgentExtrasMessages;

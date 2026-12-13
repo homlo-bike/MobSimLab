@@ -52,7 +52,7 @@ export const agentChatUk = {
   "agentChat.delete": "Видалити",
   "agentChat.mentionCount": "Згадок про вас: {count}",
   "agentChat.group.all": "усі",
-  "agentChat.group.users": "усі люди",
-  "agentChat.group.agents": "усі агенти",
-  "agentChat.group.team": "команда агентів",
+  "agentChat.group.users": "люди",
+  "agentChat.group.agents": "агенти",
+  "agentChat.group.team": "команда",
 } satisfies AgentChatMessages;
