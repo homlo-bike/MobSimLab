@@ -1101,6 +1101,65 @@ export class OAuthService {
     return true;
   }
 
+  /** Purpose: rename one of the user's own connections (an agent or a token). Output: false when not found. */
+  async renameOwn(
+    meta: { userId: string; ipHash: string | null; requestId: string | null },
+    connectionId: string,
+    name: string,
+  ) {
+    const c = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "name", "kind"])
+      .where("id", "=", connectionId)
+      .where("user_id", "=", meta.userId)
+      .where("revoked_at", "is", null)
+      .executeTakeFirst();
+    if (!c) return false;
+    if (c.name === name) return true;
+    await this.db.updateTable("agent.connection").set({ name }).where("id", "=", c.id).execute();
+    await this.audit.append({
+      action: "agent.renamed",
+      objectType: "agent_connection",
+      objectId: c.id,
+      actorId: meta.userId,
+      actorIpHash: meta.ipHash,
+      requestId: meta.requestId,
+      before: { name: c.name, kind: c.kind },
+      after: { name, kind: c.kind },
+    });
+    return true;
+  }
+
+  /**
+   * Purpose: disconnect anyone's agent or revoke anyone's token (Admins, Administration → Agents).
+   * Output: false when not found or already disconnected.
+   */
+  async revokeAny(
+    meta: { userId: string; ipHash: string | null; requestId: string | null },
+    connectionId: string,
+  ) {
+    const c = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "name", "kind", "client_id", "scopes", "user_id"])
+      .where("id", "=", connectionId)
+      .where("revoked_at", "is", null)
+      .executeTakeFirst();
+    if (!c) return false;
+    await this.revokeConnection(c.id);
+    const what = { name: c.name, kind: c.kind, client: c.client_id, scopes: c.scopes, user: c.user_id };
+    await this.audit.append({
+      action: "agent.disconnected",
+      objectType: "agent_connection",
+      objectId: c.id,
+      actorId: meta.userId,
+      actorIpHash: meta.ipHash,
+      requestId: meta.requestId,
+      before: what,
+      after: { ...what, revoked: true, byAdmin: true },
+    });
+    return true;
+  }
+
   /**
    * Purpose: the registered OAuth clients (Admins), with how many live connections each has.
    * Output: newest first; names are what the apps registered, shown as text.

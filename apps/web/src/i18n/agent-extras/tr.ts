@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasTr = {
   "agentx.settings": "Ayarlar",
   "agentx.projects": "Projeler",
-  "agentx.accessHelp":
-    "Bu ajanın projelerinizde yapabilecekleri. Hiçbir zaman sizin rolünüzden fazlasını almaz. Yalnızca okuma: okur, ama hiçbir şeyi değiştirmez ve çalıştırma başlatmaz. Gizli: projeyi görmez. Ajanın kendi oluşturduğu projeler ona açık kalır.",
   "agentx.default": "Diğer projeler",
   "agentx.access.write": "Kullanma ve değiştirme",
   "agentx.access.read": "Yalnızca okuma",
@@ -21,8 +19,6 @@ export const agentExtrasTr = {
   "agentx.save": "Kaydet",
   "agentx.saved": "Kaydedildi.",
   "agentx.access.propose": "Değişiklik öner",
-  "agentx.proposeHelp":
-    "Değişiklik öner: ajanın projenin kayıtlı bölümlerinde yaptığı değişiklikler, kabul edip reddedeceğiniz bir öneri olarak bekler. Diğer değişiklikler reddedilir.",
   "agentx.changes": "Değişiklikler",
   "agentx.noChanges": "Bu ajan son 30 günde hiçbir şey değiştirmedi.",
   "agentx.session": "{project}, {from} – {to}",
@@ -48,4 +44,20 @@ export const agentExtrasTr = {
   "agentx.op.removed": "kaldırıldı",
   "agentx.teams": "Ekipler",
   "agentx.teamsHelp": "Virgülle ayrılmış, ör. tram. @tram onlardan bahseder.",
+  "agentx.createToken": "Belirteç oluştur",
+  "agentx.noProposals": "Bekleyen öneri yok.",
+  "agentx.changeCount": "Değişiklikler: {count}",
+  "agentx.conflictTag": "O zamandan beri kaydedildi",
+  "agentx.op.changed": "değiştirildi",
+  "agentx.showDetails": "Değişiklikleri göster",
+  "agentx.hideDetails": "Değişiklikleri gizle",
+  "agentx.rename": "Yeniden adlandır",
+  "agentx.renamed": "Yeniden adlandırıldı.",
+  "agentx.about": "Bağlantı ayrıntıları",
+  "agentx.kind": "Tür",
+  "agentx.scopes": "İzinler",
+  "agentx.created": "Oluşturuldu",
+  "agentx.lastUsed": "Son kullanım",
+  "agentx.expires": "Sona eriyor",
+  "agentx.recent": "Son işlemler",
 } satisfies AgentExtrasMessages;

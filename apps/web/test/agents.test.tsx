@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConsentPage } from "../src/agents/ConsentPage";
 import { scenarioToGeoJson } from "../src/agents/scenarioLayer";
@@ -146,18 +146,33 @@ describe("AI agents panel (#341)", () => {
     projects: null,
   };
   const serve = () => {
-    const calls: { url: string; method: string }[] = [];
+    const calls: { url: string; method: string; body?: string }[] = [];
     let connections = [connection];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
         const method = init?.method ?? "GET";
-        calls.push({ url, method });
+        calls.push({ url, method, body: init?.body ? String(init.body) : undefined });
         const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
         if (method === "DELETE") {
           connections = [];
           return json({});
         }
+        if (method === "PATCH") {
+          const name = JSON.parse(String(init?.body)).name as string;
+          connections = connections.map((c) => ({ ...c, name }));
+          return json({ ok: true, name });
+        }
+        if (url.endsWith("/c1/changes")) return json({ sessions: [] });
+        if (url.endsWith("/c1/settings"))
+          return json({
+            session: "account",
+            defaultAccess: "write",
+            projects: [],
+            runsPerDay: null,
+            computeMinutesPerDay: null,
+            used: { runs: 0, computeMinutes: 0 },
+          });
         if (method === "POST") return json({ token: "msl_pat_secret" });
         if (url === "/api/projects") return json({ projects: [{ id: "p1", name: "Tram study" }] });
         if (url.endsWith("/info"))
@@ -233,8 +248,12 @@ describe("AI agents panel (#341)", () => {
     const writeText = vi.fn(async () => {});
     vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText } });
     await panel();
+    // Making a token is in its own window, with how to connect an MCP app.
+    expect(screen.queryByPlaceholderText("Name")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    const win = screen.getByRole("dialog", { name: "Create token" });
+    expect(win.textContent).toContain("https://x/mcp");
     fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: "CI" } });
-    expect(screen.getByText("Account session: lists, creates, copies and opens projects only")).toBeTruthy();
     const create = screen.getByRole("button", { name: "Create" }) as HTMLButtonElement;
     expect(create.disabled).toBe(true);
     fireEvent.click(screen.getByRole("checkbox", { name: "No project: account session" }));
@@ -243,6 +262,81 @@ describe("AI agents panel (#341)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Copy" }));
     expect(writeText).toHaveBeenCalledWith("msl_pat_secret");
     await screen.findByText("Copied");
+  });
+
+  it("keeps a connection's details in its settings, opens one section at a time and closes it from any other button", async () => {
+    serve();
+    await panel();
+    // Projects, scopes, last use and expiry are not under the name any more.
+    expect(screen.queryByText("Permissions")).toBeNull();
+    expect(screen.queryByText("Account session: lists, creates, copies and opens projects only")).toBeNull();
+    const changes = screen.getByRole("button", { name: "Changes" });
+    const settings = screen.getByRole("button", { name: "Settings" });
+    fireEvent.click(changes);
+    await screen.findByText("This agent changed nothing in the last 30 days.");
+    // Settings closes Changes and opens the settings, with the name and what the connection is.
+    fireEvent.click(settings);
+    expect(screen.queryByText("This agent changed nothing in the last 30 days.")).toBeNull();
+    await screen.findByText("Daily limits");
+    expect(screen.getByText("Permissions")).toBeTruthy();
+    expect(screen.getByText("scenario:read")).toBeTruthy();
+    expect(screen.getByText("Account session: lists, creates, copies and opens projects only")).toBeTruthy();
+    expect(settings.getAttribute("aria-expanded")).toBe("true");
+    // Clicking text leaves it open; a button inside it leaves it open too.
+    fireEvent.click(screen.getByText("Permissions"));
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(screen.getByText("Daily limits")).toBeTruthy();
+    // Any other button outside the section closes it.
+    fireEvent.click(screen.getByRole("button", { name: "Create token" }));
+    expect(screen.queryByText("Daily limits")).toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    // The same button opens it and closes it again.
+    fireEvent.click(settings);
+    await screen.findByText("Daily limits");
+    fireEvent.click(settings);
+    expect(screen.queryByText("Daily limits")).toBeNull();
+  });
+
+  it("renames a token in its settings", async () => {
+    const calls = serve();
+    await panel();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    const name = (await screen.findByRole("textbox", { name: "Name" })) as HTMLInputElement;
+    expect(name.value).toBe("CI script");
+    const rename = screen.getByRole("button", { name: "Rename" }) as HTMLButtonElement;
+    expect(rename.disabled).toBe(true);
+    fireEvent.change(name, { target: { value: "Nightly export" } });
+    fireEvent.click(rename);
+    await screen.findByText("Renamed.");
+    const patch = calls.find((c) => c.method === "PATCH");
+    expect(patch?.url).toBe("/api/agents/connections/c1");
+    expect(JSON.parse(patch!.body!)).toEqual({ name: "Nightly export" });
+    expect(await screen.findByTitle("Nightly export")).toBeTruthy();
+  });
+
+  it("shows an icon button's name after the pointer rests on it for two seconds", async () => {
+    serve();
+    fireEvent.pointerDown(document.body);
+    await panel();
+    vi.useFakeTimers();
+    try {
+      const settings = screen.getByRole("button", { name: "Settings" });
+      fireEvent.pointerEnter(settings);
+      act(() => vi.advanceTimersByTime(1900));
+      expect(screen.queryByRole("tooltip")).toBeNull();
+      act(() => vi.advanceTimersByTime(200));
+      expect(screen.getByRole("tooltip").textContent).toBe("Settings");
+      fireEvent.pointerLeave(settings);
+      expect(screen.queryByRole("tooltip")).toBeNull();
+      // Keyboard focus shows it at once.
+      fireEvent.keyDown(document.body, { key: "Tab" });
+      act(() => settings.focus());
+      expect(screen.getByRole("tooltip").textContent).toBe("Settings");
+      act(() => settings.blur());
+      expect(screen.queryByRole("tooltip")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 
@@ -428,6 +522,10 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
           open = false;
           return json(url.endsWith("/accept") ? { saved: ["railway"], conflicts: [] } : {});
         }
+        if (url.endsWith("/info")) return json({ mcpUrl: "https://x/mcp", scopes: [] });
+        if (url.endsWith("/connections")) return json({ connections: [] });
+        if (url.endsWith("/scenarios")) return json({ scenarios: [] });
+        if (url.endsWith("/offers")) return json({ offers: [] });
         return json({
           proposals: open
             ? [
@@ -453,10 +551,22 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
         });
       }),
     );
-    const { Proposals } = await import("../src/agents/Proposals");
-    render(<Proposals csrfToken="csrf" />);
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
+    // The proposals have their own window, opened from the top of Connected agents.
+    const inbox = await screen.findByRole("button", { name: "Proposals from agents" });
+    await waitFor(() => expect(inbox.textContent).toBe("1"));
+    expect(screen.queryByText("Planner bot proposes changes to Damascus")).toBeNull();
+    fireEvent.click(inbox);
     await screen.findByText("Planner bot proposes changes to Damascus");
-    expect(screen.getByText("lines › id L1 (Red) › headway: 10 → 6")).toBeTruthy();
+    // Drawn, not listed: the item touched is a chip, the field by field list is behind a toggle.
+    expect(screen.getByText("id L1 (Red)").getAttribute("title")).toBe("changed: id L1 (Red)");
+    expect(screen.getByText("Changes: 3")).toBeTruthy();
+    expect(screen.queryByText("10")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show changes" }));
+    expect(screen.getByText("lines › id L1 (Red) › headway")).toBeTruthy();
+    expect(screen.getByText("10")).toBeTruthy();
+    expect(screen.getByText("6")).toBeTruthy();
     expect(screen.getByText("More changes not shown: 2")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Accept" }));
     await screen.findByText("Saved: railway.");

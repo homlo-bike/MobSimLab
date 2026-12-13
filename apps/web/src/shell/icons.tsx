@@ -134,11 +134,6 @@ export const PenIcon = (p: P) => (
     <path d="M4 20h4L19 9l-4-4L4 16z" />
   </Icon>
 );
-export const TrashIcon = (p: P) => (
-  <Icon {...p}>
-    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-  </Icon>
-);
 export const SchematicIcon = (p: P) => (
   <Icon {...p}>
     <path d="M3 17h6l6-10h6" />
@@ -293,5 +288,35 @@ export const SyncIcon = (p: P) => (
   <Icon {...p}>
     <path d="M20 11a8 8 0 0 0-14.6-4.5M4 13a8 8 0 0 0 14.6 4.5" />
     <path d="M5 3v4h4M19 21v-4h-4" />
+  </Icon>
+);
+export const HistoryIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5" />
+    <path d="M4 4v4.5h4.5M12 8v4l3 2" />
+  </Icon>
+);
+export const UnplugIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m4 20 3-3M20 4l-3 3M3 3l18 18" />
+    <path d="M9.5 6.5 11 5a4 4 0 0 1 5.7 0l2.3 2.3a4 4 0 0 1 0 5.7l-1.5 1.5M14.5 17.5 13 19a4 4 0 0 1-5.7 0L5 16.7a4 4 0 0 1 0-5.7l1.5-1.5" />
+  </Icon>
+);
+export const KeyIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="8" cy="15" r="4" />
+    <path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2" />
+  </Icon>
+);
+export const InboxIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 13 6.5 5h11L20 13v6H4z" />
+    <path d="M4 13h4.5l1 2h5l1-2H20" />
+  </Icon>
+);
+export const TrashIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M4 7h16M10 7V4.5h4V7M6 7l1 13h10l1-13" />
+    <path d="M10 11v5M14 11v5" />
   </Icon>
 );

@@ -41,4 +41,16 @@ export const agentAdminPt = {
   "agentOffer.accept": "Aceitar",
   "agentOffer.decline": "Recusar",
   "agentOffer.confirm": "Aceitar e mostrar o token",
+  "bulk.selectAll": "Selecionar tudo",
+  "bulk.select": "Selecionar {name}",
+  "bulk.selected": "Selecionados: {count}",
+  "bulk.delete": "Eliminar selecionados",
+  "bulk.deleteUsers": "Eliminar as pessoas selecionadas ({count})? Deixam de poder iniciar sessão.",
+  "bulk.disconnect": "Desligar selecionados",
+  "bulk.disconnectAgents":
+    "Desligar os agentes selecionados ({count})? Param de imediato e precisam de uma nova ligação.",
+  "bulk.revoke": "Revogar selecionados",
+  "bulk.revokeTokens":
+    "Revogar os tokens selecionados ({count})? Os scripts que os usam deixam de funcionar de imediato.",
+  "bulk.reason": "Motivo de auditoria (opcional)",
 } satisfies AgentAdminMessages;

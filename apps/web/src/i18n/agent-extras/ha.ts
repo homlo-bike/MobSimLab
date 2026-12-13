@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasHa = {
   "agentx.settings": "Saituna",
   "agentx.projects": "Ayyuka",
-  "agentx.accessHelp":
-    "Abin da wannan wakili zai iya yi a ayyukanku. Ba ya samun fiye da matsayinku ba. Karatu kawai: yana karantawa, amma ba ya canza komai kuma ba ya fara aiki. Ɓoyayye: ba ya ganin aikin. Ayyukan da wakilin ya ƙirƙira da kansa suna kasancewa a buɗe gare shi.",
   "agentx.default": "Sauran ayyuka",
   "agentx.access.write": "Amfani da canzawa",
   "agentx.access.read": "Karatu kawai",
@@ -21,8 +19,6 @@ export const agentExtrasHa = {
   "agentx.save": "Ajiye",
   "agentx.saved": "An ajiye.",
   "agentx.access.propose": "Ba da shawarar canje-canje",
-  "agentx.proposeHelp":
-    "Ba da shawarar canje-canje: abin da wakilin ya canza a sassan aikin da aka ajiye yana jira a matsayin shawara da za ku karɓa ko ku ƙi. Ana ƙin sauran canje-canje.",
   "agentx.changes": "Canje-canje",
   "agentx.noChanges": "Wannan wakili bai canza komai ba a cikin kwanaki 30 da suka wuce.",
   "agentx.session": "{project}, daga {from} zuwa {to}",
@@ -48,4 +44,20 @@ export const agentExtrasHa = {
   "agentx.op.removed": "an cire",
   "agentx.teams": "Ƙungiyoyi",
   "agentx.teamsHelp": "Raba da waƙafi, misali tram. @tram yana ambatonsu.",
+  "agentx.createToken": "Ƙirƙiri tokin",
+  "agentx.noProposals": "Babu shawarwarin da ke jira.",
+  "agentx.changeCount": "Canje-canje: {count}",
+  "agentx.conflictTag": "An adana tun lokacin",
+  "agentx.op.changed": "an canza",
+  "agentx.showDetails": "Nuna canje-canje",
+  "agentx.hideDetails": "Ɓoye canje-canje",
+  "agentx.rename": "Sake suna",
+  "agentx.renamed": "An sake suna.",
+  "agentx.about": "Bayanan haɗi",
+  "agentx.kind": "Iri",
+  "agentx.scopes": "Izini",
+  "agentx.created": "An ƙirƙira",
+  "agentx.lastUsed": "Amfani na ƙarshe",
+  "agentx.expires": "Zai ƙare",
+  "agentx.recent": "Ayyukan kwanan nan",
 } satisfies AgentExtrasMessages;

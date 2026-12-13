@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import { get, send } from "../session/api";
@@ -33,8 +33,18 @@ const limit = (v: string): number | null => (v.trim() === "" ? null : Math.max(0
  * What one agent connection may do (ADR-0035, agent extras): its access to projects (use and change, read only, hidden),
  * with its own setting per project, and its daily limits of runs and worker minutes with what it used in the
  * last 24 hours. The agent never gets more than the person's own role on a project.
+ * Inputs: the connection, and what to show above its projects (`children`).
  */
-export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: string; csrfToken: string }) {
+export function ConnectionSettings({
+  connectionId,
+  csrfToken,
+  children,
+}: {
+  connectionId: string;
+  csrfToken: string;
+  /** What the window shows first in the settings, such as the name and what the connection is. */
+  children?: ReactNode;
+}) {
   const { t } = useI18n();
   const [s, setS] = useState<Settings | null>(null);
   const [projects, setProjects] = useState<ProjectRow[]>([]);
@@ -72,13 +82,19 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
     };
   }, [url]);
 
-  if (error && !s)
+  if (!s)
     return (
-      <p role="alert" className="text-red-800">
-        {error}
-      </p>
+      <div className="mt-2 space-y-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+        {children}
+        {error ? (
+          <p role="alert" className="text-red-800">
+            {error}
+          </p>
+        ) : (
+          <p className="text-slate-600">{t("common.loading")}</p>
+        )}
+      </div>
     );
-  if (!s) return <p className="text-slate-600">{t("common.loading")}</p>;
 
   const change = (next: Partial<Settings>) => {
     setStatus(null);
@@ -123,10 +139,9 @@ export function ConnectionSettings({ connectionId, csrfToken }: { connectionId: 
 
   return (
     <div className="mt-2 space-y-4 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3">
+      {children}
       <section aria-label={t("agentx.projects")} className="space-y-2">
         <h4 className="caps">{t("agentx.projects")}</h4>
-        <p className="text-slate-600">{t("agentx.accessHelp")}</p>
-        <p className="text-slate-600">{t("agentx.proposeHelp")}</p>
         {/* A projects session lists exactly its own projects, each with a setting; adding or removing one changes
             the projects the session reaches (at least one stays). */}
         <ul className="space-y-1" data-testid={bound ? "bound-projects" : undefined}>

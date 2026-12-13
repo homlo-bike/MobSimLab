@@ -41,4 +41,16 @@ export const agentAdminHa = {
   "agentOffer.accept": "Karɓa",
   "agentOffer.decline": "Ƙi",
   "agentOffer.confirm": "Karɓa ka nuna alamar",
+  "bulk.selectAll": "Zaɓi duka",
+  "bulk.select": "Zaɓi {name}",
+  "bulk.selected": "An zaɓa: {count}",
+  "bulk.delete": "Share waɗanda aka zaɓa",
+  "bulk.deleteUsers": "Share mutanen da aka zaɓa ({count})? Ba za su iya shiga ba kuma.",
+  "bulk.disconnect": "Cire haɗin waɗanda aka zaɓa",
+  "bulk.disconnectAgents":
+    "Cire haɗin wakilan da aka zaɓa ({count})? Za su tsaya nan take kuma za su buƙaci sabon haɗi.",
+  "bulk.revoke": "Soke waɗanda aka zaɓa",
+  "bulk.revokeTokens":
+    "Soke tokin ɗin da aka zaɓa ({count})? Rubutun da ke amfani da su za su daina aiki nan take.",
+  "bulk.reason": "Dalilin bincike (na zaɓi)",
 } satisfies AgentAdminMessages;

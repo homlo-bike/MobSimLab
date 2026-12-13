@@ -4,8 +4,6 @@ import type { AgentExtrasMessages } from "./en";
 export const agentExtrasDe = {
   "agentx.settings": "Einstellungen",
   "agentx.projects": "Projekte",
-  "agentx.accessHelp":
-    "Was dieser Agent in Ihren Projekten darf. Er erhält nie mehr als Ihre eigene Rolle. Nur lesen: Er liest, ändert aber nichts und startet keine Läufe. Ausgeblendet: Er sieht das Projekt nicht. Projekte, die der Agent selbst anlegt, bleiben für ihn offen.",
   "agentx.default": "Andere Projekte",
   "agentx.access.write": "Nutzen und ändern",
   "agentx.access.read": "Nur lesen",
@@ -21,8 +19,6 @@ export const agentExtrasDe = {
   "agentx.save": "Speichern",
   "agentx.saved": "Gespeichert.",
   "agentx.access.propose": "Änderungen vorschlagen",
-  "agentx.proposeHelp":
-    "Änderungen vorschlagen: Was der Agent an den gespeicherten Teilen des Projekts ändert, wartet als Vorschlag, den Sie annehmen oder ablehnen. Andere Änderungen werden abgelehnt.",
   "agentx.changes": "Änderungen",
   "agentx.noChanges": "Dieser Agent hat in den letzten 30 Tagen nichts geändert.",
   "agentx.session": "{project}, {from} bis {to}",
@@ -48,4 +44,20 @@ export const agentExtrasDe = {
   "agentx.op.removed": "entfernt",
   "agentx.teams": "Teams",
   "agentx.teamsHelp": "Durch Kommas getrennt, z. B. tram. @tram erwähnt sie.",
+  "agentx.createToken": "Token erstellen",
+  "agentx.noProposals": "Keine Vorschläge warten.",
+  "agentx.changeCount": "Änderungen: {count}",
+  "agentx.conflictTag": "Seitdem gespeichert",
+  "agentx.op.changed": "geändert",
+  "agentx.showDetails": "Änderungen zeigen",
+  "agentx.hideDetails": "Änderungen ausblenden",
+  "agentx.rename": "Umbenennen",
+  "agentx.renamed": "Umbenannt.",
+  "agentx.about": "Verbindungsdetails",
+  "agentx.kind": "Art",
+  "agentx.scopes": "Berechtigungen",
+  "agentx.created": "Erstellt",
+  "agentx.lastUsed": "Zuletzt genutzt",
+  "agentx.expires": "Läuft ab",
+  "agentx.recent": "Letzte Aktionen",
 } satisfies AgentExtrasMessages;
