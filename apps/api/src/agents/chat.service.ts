@@ -31,6 +31,11 @@ export const NOT_YOURS =
   "you can only change your own messages (an Owner can delete any in a project-wide chat)";
 /** Refusal for someone who is not a member of the project. */
 export const MEMBERS_ONLY = "the agents chat is for the project's members";
+/** Refusal of the shared summary to an agent that does not keep it now. */
+export const NOT_KEEPER =
+  "you do not keep the shared summary (the project's Owners choose its agent; read_chat_messages says you_keep_the_shared_summary when you do); write your own with own: true";
+/** A keeper or fallback not active for this long hands the shared summary on, ms. */
+export const KEEPER_IDLE_MS = 30 * 60_000;
 /** Longest running summary of the chat, characters. */
 export const MAX_SUMMARY_CHARS = 8000;
 /** Most people and agent sessions one message can @-mention. */
@@ -133,6 +138,12 @@ export interface ChatState {
   canWriteShared: boolean;
   /** The reader's role includes AI agents: private tabs and their own shared chat. */
   canUseAgents: boolean;
+  /** The agent session the project's Owners chose to keep the shared summary, or null. */
+  summaryKeeper: string | null;
+  /** The one they chose to keep it while the keeper is unavailable, or null. */
+  summaryFallback: string | null;
+  /** The agent session keeping it now (the keeper, else the fallback), or null when neither is available. */
+  summaryKeptBy: string | null;
 }
 
 /**
@@ -162,7 +173,7 @@ export class AgentChatService {
     if (!member) throw new ForbiddenException(MEMBERS_ONLY);
     const p = await this.db
       .selectFrom("project.project")
-      .select("agent_chat_shared")
+      .select(["agent_chat_shared", "agent_chat_summary_keeper", "agent_chat_summary_fallback"])
       .where("id", "=", projectId)
       .executeTakeFirstOrThrow();
     const canUseAgents = reader.agentConnectionId !== undefined || reader.canUseAgents;
@@ -178,7 +189,14 @@ export class AgentChatService {
               .executeTakeFirst()
           )?.teams ?? [])
         : [];
-    return { shared: p.agent_chat_shared, role, canUseAgents, teams };
+    return {
+      shared: p.agent_chat_shared,
+      role,
+      canUseAgents,
+      teams,
+      keeper: p.agent_chat_summary_keeper,
+      fallback: p.agent_chat_summary_fallback,
+    };
   }
 
   /**
@@ -192,7 +210,42 @@ export class AgentChatService {
       canShare: g.role === "owner",
       canWriteShared: g.shared ? g.role !== "viewer" : g.canUseAgents,
       canUseAgents: g.canUseAgents,
+      summaryKeeper: g.keeper,
+      summaryFallback: g.fallback,
+      summaryKeptBy: await this.summaryKeeper(actor, projectId, reader),
     };
+  }
+
+  /**
+   * Purpose: the agent session that keeps the reader's shared summary now: the keeper the project's Owners chose,
+   * else their fallback, while it is in the reader's shared tab and was active in the last KEEPER_IDLE_MS. Null
+   * when neither is (no agent writes the shared summary then; the Agents tab warns). Throws: refusals of `gate`.
+   */
+  async summaryKeeper(actor: ProjectActor, projectId: string, reader: ChatReader): Promise<string | null> {
+    const { shared, keeper, fallback } = await this.gate(actor, projectId, reader);
+    const chosen = [keeper, fallback].filter((x): x is string => x !== null);
+    if (!chosen.length) return null;
+    const inTab = (await this.inChat(projectId, shared ? null : actor.userId)).agents.map((a) => a.id);
+    const used = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "last_used_at"])
+      .where("id", "in", chosen)
+      .execute();
+    const since = Date.now() - KEEPER_IDLE_MS;
+    const active = (id: string) =>
+      used.some((u) => u.id === id && u.last_used_at !== null && u.last_used_at.getTime() >= since);
+    return chosen.find((x) => inTab.includes(x) && active(x)) ?? null;
+  }
+
+  /** Purpose: choose the agent sessions that keep the shared summary (keeper, fallback). Owners only (audited). */
+  async setSummaryKeeper(
+    actor: ProjectActor,
+    projectId: string,
+    keeper: string | null,
+    fallback: string | null,
+  ): Promise<void> {
+    await this.projects.setAgentChatSummaryKeeper(actor, projectId, keeper, fallback);
+    this.live?.chat(projectId, null);
   }
 
   /** Purpose: the messages the reader sees in a project, with their writer's name, as a query to narrow. */
@@ -520,6 +573,11 @@ export class AgentChatService {
     if (agent === null) {
       if (shared) await this.projects.authorize(actor, projectId, "comment");
       else if (!canUseAgents) throw new ForbiddenException(NO_CHAT);
+      // Among agents, only the keeper the Owners chose writes the shared summary; people may always edit it.
+      if (reader.agentConnectionId !== undefined) {
+        if ((await this.summaryKeeper(actor, projectId, reader)) !== reader.agentConnectionId)
+          throw new ForbiddenException(NOT_KEEPER);
+      }
     }
     // The messages the summary stands for: the shared tab, or all the session sees.
     const seenBy: ChatReader = agent !== null ? { agentConnectionId: agent } : reader;

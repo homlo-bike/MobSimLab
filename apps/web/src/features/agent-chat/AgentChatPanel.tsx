@@ -545,6 +545,40 @@ export function AgentChatSharing({ chat }: { chat: AgentChat }) {
         {t("agentChat.sharedLabel")}
       </label>
       {!chat.canShare && <p className="mt-2 text-sm text-slate-500">{t("agentChat.sharedOwners")}</p>}
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        {(["keeper", "fallback"] as const).map((which) => (
+          <label key={which} className="flex items-center gap-2">
+            {t(which === "keeper" ? "agentChat.keeper.title" : "agentChat.keeper.fallback")}
+            <select
+              className="min-h-9 rounded border border-slate-300 bg-white px-2"
+              disabled={!chat.canShare || busy}
+              value={(which === "keeper" ? chat.summaryKeeper : chat.summaryFallback) ?? ""}
+              onChange={async (e) => {
+                const v = e.target.value || null;
+                setBusy(true);
+                setError(null);
+                try {
+                  await chat.setSummaryKeeper(
+                    which === "keeper" ? v : chat.summaryKeeper,
+                    which === "fallback" ? v : chat.summaryFallback,
+                  );
+                } catch (x) {
+                  setError(engineErrorText(x));
+                } finally {
+                  setBusy(false);
+                }
+              }}
+            >
+              <option value="">{t("agentChat.keeper.none")}</option>
+              {chat.participants.agents.map((a) => (
+                <option key={a.id} value={a.id}>
+                  {t("agentChat.agentOf", { agent: a.name, person: a.personName })}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
       {error && (
         <p role="alert" className="mt-2 text-sm text-red-800">
           {error}

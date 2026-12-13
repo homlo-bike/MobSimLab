@@ -60,4 +60,10 @@ export const agentChatSw = {
   "agentChat.summary.meta": "na {by}, {time}; ujumbe {count} tangu hapo",
   "agentChat.summary.edit": "Hariri muhtasari",
   "agentChat.summary.ownTitle": "Muhtasari binafsi wa {name}",
+  "agentChat.keeper.title": "Wakala wa muhtasari",
+  "agentChat.keeper.fallback": "Mbadala",
+  "agentChat.keeper.none": "Hakuna",
+  "agentChat.keeper.missing":
+    "Hakuna wakala wa muhtasari aliyechaguliwa. Chagua mmoja katika mapendeleo ya mradi.",
+  "agentChat.keeper.choose": "Chagua",
 } satisfies AgentChatMessages;

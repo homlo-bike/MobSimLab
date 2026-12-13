@@ -46,6 +46,10 @@ const base = {
   canUseAgents: true,
   summary: null as ChatSummary | null,
   agentSummaries: {} as Record<string, ChatSummary>,
+  summaryKeeper: null as string | null,
+  summaryFallback: null as string | null,
+  summaryKeptBy: null as string | null,
+  setSummaryKeeper: vi.fn(async () => {}),
   setShared: vi.fn(async () => {}),
   setSummary: vi.fn(async () => {}),
   unseenMentions: 0,
@@ -348,7 +352,19 @@ describe("Project preferences: the project chat", () => {
       send: vi.fn(),
       setOpen: vi.fn(),
     };
-    const { unmount } = render(<AgentChatSharing chat={c} />);
+    const setSummaryKeeper = vi.fn(async () => {});
+    const { unmount } = render(
+      <AgentChatSharing
+        chat={{
+          ...c,
+          setSummaryKeeper,
+          participants: { people: [], agents: [{ id: "c2", name: "Tram agent", personName: "Ali" }] },
+        }}
+      />,
+    );
+    // Owners choose the summary agent and its fallback.
+    fireEvent.change(screen.getByRole("combobox", { name: "Summary agent" }), { target: { value: "c2" } });
+    await waitFor(() => expect(setSummaryKeeper).toHaveBeenCalledWith("c2", null));
     fireEvent.click(
       screen.getByRole("checkbox", { name: "Open the All tab to every member and all their agents" }),
     );

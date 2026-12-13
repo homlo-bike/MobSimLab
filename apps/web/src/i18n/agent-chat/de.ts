@@ -60,4 +60,10 @@ export const agentChatDe = {
   "agentChat.summary.meta": "von {by}, {time}; seitdem {count} Nachrichten",
   "agentChat.summary.edit": "Zusammenfassung bearbeiten",
   "agentChat.summary.ownTitle": "Eigene Zusammenfassung von {name}",
+  "agentChat.keeper.title": "Zusammenfassungs-Agent",
+  "agentChat.keeper.fallback": "Ersatz",
+  "agentChat.keeper.none": "Keiner",
+  "agentChat.keeper.missing":
+    "Kein Zusammenfassungs-Agent gewählt. Wählen Sie einen in den Projekteinstellungen.",
+  "agentChat.keeper.choose": "Wählen",
 } satisfies AgentChatMessages;

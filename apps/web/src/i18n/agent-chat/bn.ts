@@ -58,4 +58,9 @@ export const agentChatBn = {
   "agentChat.summary.meta": "{by}, {time}; তারপর থেকে {count}টি বার্তা",
   "agentChat.summary.edit": "সারাংশ সম্পাদনা করুন",
   "agentChat.summary.ownTitle": "{name}-এর নিজস্ব সারাংশ",
+  "agentChat.keeper.title": "সারাংশ এজেন্ট",
+  "agentChat.keeper.fallback": "বিকল্প",
+  "agentChat.keeper.none": "কোনোটি নয়",
+  "agentChat.keeper.missing": "কোনো সারাংশ এজেন্ট বেছে নেওয়া হয়নি। প্রকল্পের পছন্দে একটি বেছে নিন।",
+  "agentChat.keeper.choose": "বেছে নিন",
 } satisfies AgentChatMessages;

@@ -61,4 +61,10 @@ export const agentChatTa = {
   "agentChat.summary.meta": "{by}, {time}; அதன் பிறகு {count} செய்திகள்",
   "agentChat.summary.edit": "சுருக்கத்தைத் திருத்து",
   "agentChat.summary.ownTitle": "{name} இன் சொந்தச் சுருக்கம்",
+  "agentChat.keeper.title": "சுருக்க முகவர்",
+  "agentChat.keeper.fallback": "மாற்று",
+  "agentChat.keeper.none": "எதுவுமில்லை",
+  "agentChat.keeper.missing":
+    "சுருக்க முகவர் தேர்ந்தெடுக்கப்படவில்லை. திட்ட விருப்பங்களில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+  "agentChat.keeper.choose": "தேர்ந்தெடு",
 } satisfies AgentChatMessages;

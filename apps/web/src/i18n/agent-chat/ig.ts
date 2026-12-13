@@ -60,4 +60,9 @@ export const agentChatIg = {
   "agentChat.summary.meta": "site n'aka {by}, {time}; ozi {count} kemgbe",
   "agentChat.summary.edit": "Dezie nchịkọta",
   "agentChat.summary.ownTitle": "Nchịkọta nke {name} n'onwe ya",
+  "agentChat.keeper.title": "Onye nnọchiteanya nchịkọta",
+  "agentChat.keeper.fallback": "Onye nnọchi",
+  "agentChat.keeper.none": "Ọ dịghị",
+  "agentChat.keeper.missing": "Ahọrọghị onye nnọchiteanya nchịkọta. Họrọ otu na mmasị ọrụ.",
+  "agentChat.keeper.choose": "Họrọ",
 } satisfies AgentChatMessages;

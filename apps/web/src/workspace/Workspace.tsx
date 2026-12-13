@@ -1583,6 +1583,15 @@ export function Workspace({
           ]}
         />
       )}
+      {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (
+        <ConsoleNotice
+          id="agentChat.noKeeper"
+          kind="warning"
+          source={t("agentChat.tab")}
+          text={t("agentChat.keeper.missing")}
+          actions={[{ label: t("agentChat.keeper.choose"), run: () => onTab("preferences"), primary: true }]}
+        />
+      )}
       {drawings.loadError && (
         <ConsoleNotice
           id="project.loadError"

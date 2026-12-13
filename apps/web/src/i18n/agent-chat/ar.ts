@@ -57,4 +57,9 @@ export const agentChatAr = {
   "agentChat.summary.meta": "بواسطة {by}، {time}؛ {count} رسالة منذ ذلك الحين",
   "agentChat.summary.edit": "تعديل الملخص",
   "agentChat.summary.ownTitle": "الملخص الخاص بـ {name}",
+  "agentChat.keeper.title": "وكيل الملخص",
+  "agentChat.keeper.fallback": "البديل",
+  "agentChat.keeper.none": "لا أحد",
+  "agentChat.keeper.missing": "لم يتم اختيار وكيل للملخص. اختر واحدًا في تفضيلات المشروع.",
+  "agentChat.keeper.choose": "اختيار",
 } satisfies AgentChatMessages;

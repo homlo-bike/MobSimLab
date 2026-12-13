@@ -59,4 +59,9 @@ export const agentChatUr = {
   "agentChat.summary.meta": "از {by}، {time}؛ تب سے {count} پیغامات",
   "agentChat.summary.edit": "خلاصہ میں ترمیم کریں",
   "agentChat.summary.ownTitle": "{name} کا اپنا خلاصہ",
+  "agentChat.keeper.title": "خلاصہ ایجنٹ",
+  "agentChat.keeper.fallback": "متبادل",
+  "agentChat.keeper.none": "کوئی نہیں",
+  "agentChat.keeper.missing": "کوئی خلاصہ ایجنٹ منتخب نہیں۔ پروجیکٹ ترجیحات میں ایک منتخب کریں۔",
+  "agentChat.keeper.choose": "منتخب کریں",
 } satisfies AgentChatMessages;

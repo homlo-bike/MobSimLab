@@ -60,4 +60,9 @@ export const agentChatEs = {
   "agentChat.summary.meta": "por {by}, {time}; {count} mensajes desde entonces",
   "agentChat.summary.edit": "Editar resumen",
   "agentChat.summary.ownTitle": "Resumen propio de {name}",
+  "agentChat.keeper.title": "Agente de resumen",
+  "agentChat.keeper.fallback": "Suplente",
+  "agentChat.keeper.none": "Ninguno",
+  "agentChat.keeper.missing": "No hay agente de resumen elegido. Elija uno en las preferencias del proyecto.",
+  "agentChat.keeper.choose": "Elegir",
 } satisfies AgentChatMessages;

@@ -59,4 +59,9 @@ export const agentChatNl = {
   "agentChat.summary.meta": "door {by}, {time}; {count} berichten sindsdien",
   "agentChat.summary.edit": "Samenvatting bewerken",
   "agentChat.summary.ownTitle": "Eigen samenvatting van {name}",
+  "agentChat.keeper.title": "Samenvattingsagent",
+  "agentChat.keeper.fallback": "Reserve",
+  "agentChat.keeper.none": "Geen",
+  "agentChat.keeper.missing": "Geen samenvattingsagent gekozen. Kies er een in de projectvoorkeuren.",
+  "agentChat.keeper.choose": "Kiezen",
 } satisfies AgentChatMessages;

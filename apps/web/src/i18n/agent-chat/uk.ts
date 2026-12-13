@@ -59,4 +59,9 @@ export const agentChatUk = {
   "agentChat.summary.meta": "автор: {by}, {time}; відтоді повідомлень: {count}",
   "agentChat.summary.edit": "Змінити підсумок",
   "agentChat.summary.ownTitle": "Власний підсумок: {name}",
+  "agentChat.keeper.title": "Агент підсумку",
+  "agentChat.keeper.fallback": "Запасний",
+  "agentChat.keeper.none": "Немає",
+  "agentChat.keeper.missing": "Агента підсумку не вибрано. Виберіть його в налаштуваннях проєкту.",
+  "agentChat.keeper.choose": "Вибрати",
 } satisfies AgentChatMessages;

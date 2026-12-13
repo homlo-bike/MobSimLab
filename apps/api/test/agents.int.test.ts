@@ -650,7 +650,30 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       message_ids: [read.json.last_id],
     });
     expect(whole.json.messages).toEqual([expect.objectContaining({ text: "Check the bus stops" })]);
-    // A running summary stands for the older messages: an agent writes it, the person sees and edits it.
+    // A running summary stands for the older messages: the agent keeping it writes it, the person edits it.
+    await tool(tokens.access_token, "send_chat_message", { project_id: home, text: "Keeper", private: true });
+    const keeperId = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.messages.find(
+      (m: { body: string }) => m.body === "Keeper",
+    ).channel as string;
+    const kept = await as("alice").put(`/api/projects/${home}/agent-chat/summary-keeper`, {
+      keeper: keeperId,
+      fallback: null,
+    });
+    expect(kept.status).toBe(200);
+    const chatState = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body;
+    expect(chatState).toMatchObject({
+      summaryKeeper: keeperId,
+      summaryFallback: null,
+      summaryKeptBy: keeperId,
+    });
+    expect(
+      (
+        await as("alice").put(`/api/projects/${home}/agent-chat/summary-keeper`, {
+          keeper: "00000000-0000-4000-8000-000000000009",
+          fallback: null,
+        })
+      ).status,
+    ).toBe(400);
     const summed = await tool(tokens.access_token, "set_chat_summary", {
       project_id: home,
       text: "Alice asked about bus stops and the depot.",
@@ -662,7 +685,8 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       with_summary: true,
     });
     expect(withSummary.json.summary).toMatchObject({ text: "Alice asked about bus stops and the depot." });
-    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual(["After the summary"]);
+    expect(withSummary.json.you_keep_the_shared_summary).toBe(true);
+    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual(["Keeper", "After the summary"]);
     const shown = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.summary;
     expect(shown).toMatchObject({ byAgent: true, newerMessages: 1 });
     const edited = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {

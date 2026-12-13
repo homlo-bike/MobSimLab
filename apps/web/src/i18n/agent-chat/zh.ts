@@ -56,4 +56,9 @@ export const agentChatZh = {
   "agentChat.summary.meta": "{by}，{time}；此后 {count} 条消息",
   "agentChat.summary.edit": "编辑摘要",
   "agentChat.summary.ownTitle": "{name} 自己的摘要",
+  "agentChat.keeper.title": "摘要智能体",
+  "agentChat.keeper.fallback": "备用",
+  "agentChat.keeper.none": "无",
+  "agentChat.keeper.missing": "尚未选择摘要智能体。请在项目偏好设置中选择。",
+  "agentChat.keeper.choose": "选择",
 } satisfies AgentChatMessages;

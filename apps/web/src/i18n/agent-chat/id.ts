@@ -59,4 +59,9 @@ export const agentChatId = {
   "agentChat.summary.meta": "oleh {by}, {time}; {count} pesan sejak itu",
   "agentChat.summary.edit": "Ubah ringkasan",
   "agentChat.summary.ownTitle": "Ringkasan sendiri {name}",
+  "agentChat.keeper.title": "Agen ringkasan",
+  "agentChat.keeper.fallback": "Cadangan",
+  "agentChat.keeper.none": "Tidak ada",
+  "agentChat.keeper.missing": "Belum ada agen ringkasan. Pilih satu di preferensi proyek.",
+  "agentChat.keeper.choose": "Pilih",
 } satisfies AgentChatMessages;

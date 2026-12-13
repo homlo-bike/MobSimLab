@@ -60,4 +60,9 @@ export const agentChatYo = {
   "agentChat.summary.meta": "láti ọwọ́ {by}, {time}; ìfiránṣẹ́ {count} láti ìgbà náà",
   "agentChat.summary.edit": "Ṣàtúnṣe àkópọ̀",
   "agentChat.summary.ownTitle": "Àkópọ̀ ti {name} fúnra rẹ̀",
+  "agentChat.keeper.title": "Aṣojú àkópọ̀",
+  "agentChat.keeper.fallback": "Adípò",
+  "agentChat.keeper.none": "Kò sí",
+  "agentChat.keeper.missing": "A kò yan aṣojú àkópọ̀. Yan ọ̀kan nínú àwọn ààyò iṣẹ́ akanṣe.",
+  "agentChat.keeper.choose": "Yan",
 } satisfies AgentChatMessages;

@@ -60,4 +60,9 @@ export const agentChatIt = {
   "agentChat.summary.meta": "di {by}, {time}; {count} messaggi da allora",
   "agentChat.summary.edit": "Modifica riepilogo",
   "agentChat.summary.ownTitle": "Riepilogo proprio di {name}",
+  "agentChat.keeper.title": "Agente di riepilogo",
+  "agentChat.keeper.fallback": "Riserva",
+  "agentChat.keeper.none": "Nessuno",
+  "agentChat.keeper.missing": "Nessun agente di riepilogo scelto. Sceglilo nelle preferenze del progetto.",
+  "agentChat.keeper.choose": "Scegli",
 } satisfies AgentChatMessages;

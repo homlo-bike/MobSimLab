@@ -62,6 +62,11 @@ export const agentChatEn = {
   "agentChat.summary.meta": "by {by}, {time}; {count} messages since",
   "agentChat.summary.edit": "Edit summary",
   "agentChat.summary.ownTitle": "Own summary of {name}",
+  "agentChat.keeper.title": "Summary agent",
+  "agentChat.keeper.fallback": "Fallback",
+  "agentChat.keeper.none": "None",
+  "agentChat.keeper.missing": "No summary agent chosen. Choose one in Project preferences.",
+  "agentChat.keeper.choose": "Choose",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

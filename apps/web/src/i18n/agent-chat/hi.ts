@@ -59,4 +59,9 @@ export const agentChatHi = {
   "agentChat.summary.meta": "{by} द्वारा, {time}; तब से {count} संदेश",
   "agentChat.summary.edit": "सारांश संपादित करें",
   "agentChat.summary.ownTitle": "{name} का अपना सारांश",
+  "agentChat.keeper.title": "सारांश एजेंट",
+  "agentChat.keeper.fallback": "विकल्प",
+  "agentChat.keeper.none": "कोई नहीं",
+  "agentChat.keeper.missing": "कोई सारांश एजेंट नहीं चुना गया। प्रोजेक्ट प्राथमिकताओं में एक चुनें।",
+  "agentChat.keeper.choose": "चुनें",
 } satisfies AgentChatMessages;

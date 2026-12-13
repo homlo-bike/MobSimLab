@@ -43,6 +43,7 @@ function setup() {
   // By scope: "shared", or an agent session's id for its own summary.
   const summaries = new Map<string, Sum>();
   const chat = {
+    summaryKeeper: vi.fn(async () => "c1"),
     summary: vi.fn(async (_a: unknown, _p: string, _r: ChatReader, of: string | null = null) => {
       const x = summaries.get(of ?? "shared");
       return x
@@ -381,9 +382,15 @@ describe("the agents chat", () => {
     // After the older of the two: the shared summary does not cover "middle" yet.
     expect(r.messages.map((m) => m.text)).toEqual(["middle", "new one"]);
     expect(r.note).toBeUndefined();
+    expect(r).toMatchObject({ you_keep_the_shared_summary: true });
     for (let i = 0; i < 100; i++) add("agent", `n${i}`, { agentName: "Bus" });
     const behind = await read({ with_summary: true, count: 5 });
     expect(behind.note).toContain("shared summary is 102 messages behind");
     expect(behind.note).toContain("Your own summary is 101 messages behind");
+    // Another agent keeps the shared summary: this one hears only of its own.
+    chat.summaryKeeper.mockResolvedValue("c9");
+    const other = await read({ with_summary: true, count: 5 });
+    expect(other.note).not.toContain("shared summary");
+    expect(other).not.toHaveProperty("you_keep_the_shared_summary");
   });
 });

@@ -20,3 +20,11 @@ CREATE TABLE agent.chat_summary (
 );
 
 GRANT SELECT, INSERT, UPDATE ON agent.chat_summary TO mobsimlab_app;
+
+-- The agent sessions the project's Owners chose to keep the shared summary (product owner, 2026-12-10): the
+-- keeper, and a fallback that takes over while the keeper is gone or has not been active for 30 minutes. Only the
+-- agent keeping it now writes that summary among the agents, and only it is told when the summary falls behind.
+-- With neither available no agent writes it, and the Agents tab warns that none is chosen.
+ALTER TABLE project.project
+  ADD COLUMN agent_chat_summary_keeper uuid REFERENCES agent.connection (id) ON DELETE SET NULL,
+  ADD COLUMN agent_chat_summary_fallback uuid REFERENCES agent.connection (id) ON DELETE SET NULL;

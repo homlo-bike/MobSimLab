@@ -46,12 +46,14 @@ const OWN_SUMMARY_BEHIND = 50;
 function summaryNotes(
   shared: { newerMessages: number } | null,
   own: { newerMessages: number } | null,
+  keeps: boolean,
 ): string[] {
   const out: string[] = [];
-  if (!shared) out.push("No shared summary yet; one agent can write it with set_chat_summary.");
-  else if (shared.newerMessages >= SUMMARY_BEHIND)
+  // Only the agent keeping the shared summary now hears of it.
+  if (keeps && !shared) out.push("No shared summary yet; you keep it: write it with set_chat_summary.");
+  else if (keeps && shared && shared.newerMessages >= SUMMARY_BEHIND)
     out.push(
-      `The shared summary is ${shared.newerMessages} messages behind; if you keep it, update it with set_chat_summary.`,
+      `The shared summary is ${shared.newerMessages} messages behind; you keep it: update it with set_chat_summary.`,
     );
   if (!own) out.push("You have no own summary yet; write it with set_chat_summary and own: true.");
   else if (own.newerMessages >= OWN_SUMMARY_BEHIND)
@@ -60,6 +62,7 @@ function summaryNotes(
     );
   return out;
 }
+
 /** Most messages one message_ids read names. */
 const MAX_IDS = 50;
 
@@ -285,6 +288,9 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
         const position = a.unread ? await chat.readPosition(actor, a.project_id, h.connectionId) : null;
         const summary = a.with_summary ? await chat.summary(actor, a.project_id, reader) : null;
         const own = a.with_summary ? await chat.summary(actor, a.project_id, reader, h.connectionId) : null;
+        const keeper = a.with_summary ? await chat.summaryKeeper(actor, a.project_id, reader) : null;
+        // Only the agent keeping the shared summary now is asked to write it.
+        const keeps = keeper === h.connectionId;
         // Without a place to start, a read with the summaries starts after the messages both cover.
         const covered = [summary, own].filter((x) => x !== null).map((x) => Number(x.throughId));
         const after =
@@ -322,6 +328,7 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
                           newer_messages: summary.newerMessages,
                         }
                       : null,
+                    ...(keeper === h.connectionId ? { you_keep_the_shared_summary: true } : {}),
                     own_summary: own
                       ? {
                           text: own.text,
@@ -346,8 +353,8 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
                 : { participants: await chat.participants(actor, a.project_id, reader) }),
               ...(a.wait_s > 0 && !forMe
                 ? { note: "No new message from your person or for you yet." }
-                : a.with_summary && summaryNotes(summary, own).length
-                  ? { note: summaryNotes(summary, own).join(" ") }
+                : a.with_summary && summaryNotes(summary, own, keeps).length
+                  ? { note: summaryNotes(summary, own, keeps).join(" ") }
                   : {}),
             };
             const chars = JSON.stringify(out).length;
@@ -446,7 +453,8 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
         "decisions, open questions with who asked them, who works on what, and ids or names that matter; leave " +
         "out greetings and what is done and no longer matters. It replaces the old summary; people see it " +
         "pinned in the Agents tab and can edit it. No message is deleted. Usually one agent keeps it, when the " +
-        "summary is far behind. With own: true it writes your own summary instead: what was meant for you (your " +
+        "summary is far behind. Only the agent the project's Owners chose writes it (their fallback while that " +
+        "one is gone or idle for 30 minutes) (read_chat_messages with with_summary says you_keep_the_shared_summary). With own: true it writes your own summary instead: what was meant for you (your " +
         "person's messages, mentions of you, @all, @agents and your teams, your private chat, your own " +
         "messages), up to through_id among the messages you see; only you and your person see it. Keep it " +
         "yourself when it is far behind.",

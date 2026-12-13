@@ -58,4 +58,9 @@ export const agentChatTe = {
   "agentChat.summary.meta": "{by}, {time}; అప్పటి నుండి {count} సందేశాలు",
   "agentChat.summary.edit": "సారాంశాన్ని సవరించండి",
   "agentChat.summary.ownTitle": "{name} స్వంత సారాంశం",
+  "agentChat.keeper.title": "సారాంశ ఏజెంట్",
+  "agentChat.keeper.fallback": "ప్రత్యామ్నాయం",
+  "agentChat.keeper.none": "ఏదీ లేదు",
+  "agentChat.keeper.missing": "సారాంశ ఏజెంట్ ఎంచుకోలేదు. ప్రాజెక్ట్ ప్రాధాన్యతలలో ఒకటి ఎంచుకోండి.",
+  "agentChat.keeper.choose": "ఎంచుకోండి",
 } satisfies AgentChatMessages;

@@ -58,4 +58,9 @@ export const agentChatFa = {
   "agentChat.summary.meta": "توسط {by}، {time}؛ {count} پیام از آن زمان",
   "agentChat.summary.edit": "ویرایش خلاصه",
   "agentChat.summary.ownTitle": "خلاصه خود {name}",
+  "agentChat.keeper.title": "عامل خلاصه",
+  "agentChat.keeper.fallback": "جایگزین",
+  "agentChat.keeper.none": "هیچ",
+  "agentChat.keeper.missing": "هیچ عامل خلاصه‌ای انتخاب نشده است. یکی را در تنظیمات پروژه انتخاب کنید.",
+  "agentChat.keeper.choose": "انتخاب",
 } satisfies AgentChatMessages;

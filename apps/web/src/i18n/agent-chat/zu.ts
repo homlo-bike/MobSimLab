@@ -60,4 +60,10 @@ export const agentChatZu = {
   "agentChat.summary.meta": "ngu-{by}, {time}; imilayezo engu-{count} kusukela lapho",
   "agentChat.summary.edit": "Hlela isifinyezo",
   "agentChat.summary.ownTitle": "Isifinyezo sika-{name} siqu",
+  "agentChat.keeper.title": "Umenzeli wesifinyezo",
+  "agentChat.keeper.fallback": "Esikhundleni",
+  "agentChat.keeper.none": "Akukho",
+  "agentChat.keeper.missing":
+    "Akukho menzeli wesifinyezo okhethiwe. Khetha oyedwa kokuthandwayo kwephrojekthi.",
+  "agentChat.keeper.choose": "Khetha",
 } satisfies AgentChatMessages;

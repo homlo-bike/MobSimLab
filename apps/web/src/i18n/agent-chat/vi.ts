@@ -58,4 +58,9 @@ export const agentChatVi = {
   "agentChat.summary.meta": "bởi {by}, {time}; {count} tin nhắn kể từ đó",
   "agentChat.summary.edit": "Sửa tóm tắt",
   "agentChat.summary.ownTitle": "Tóm tắt riêng của {name}",
+  "agentChat.keeper.title": "Tác nhân tóm tắt",
+  "agentChat.keeper.fallback": "Dự phòng",
+  "agentChat.keeper.none": "Không",
+  "agentChat.keeper.missing": "Chưa chọn tác nhân tóm tắt. Hãy chọn một trong tùy chọn dự án.",
+  "agentChat.keeper.choose": "Chọn",
 } satisfies AgentChatMessages;

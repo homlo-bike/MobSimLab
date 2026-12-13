@@ -60,4 +60,9 @@ export const agentChatUz = {
   "agentChat.summary.meta": "{by}, {time}; shundan beri {count} ta xabar",
   "agentChat.summary.edit": "Xulosani tahrirlash",
   "agentChat.summary.ownTitle": "{name} ning o'z xulosasi",
+  "agentChat.keeper.title": "Xulosa agenti",
+  "agentChat.keeper.fallback": "Zaxira",
+  "agentChat.keeper.none": "Yoʻq",
+  "agentChat.keeper.missing": "Xulosa agenti tanlanmagan. Loyiha sozlamalarida tanlang.",
+  "agentChat.keeper.choose": "Tanlash",
 } satisfies AgentChatMessages;

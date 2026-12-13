@@ -56,4 +56,9 @@ export const agentChatAm = {
   "agentChat.summary.meta": "በ{by}፣ {time}፤ ከዚያ ወዲህ {count} መልዕክቶች",
   "agentChat.summary.edit": "ማጠቃለያውን አርትዕ",
   "agentChat.summary.ownTitle": "የ{name} የራሱ ማጠቃለያ",
+  "agentChat.keeper.title": "የማጠቃለያ ወኪል",
+  "agentChat.keeper.fallback": "ተተኪ",
+  "agentChat.keeper.none": "የለም",
+  "agentChat.keeper.missing": "የማጠቃለያ ወኪል አልተመረጠም። በፕሮጀክት ምርጫዎች ውስጥ ይምረጡ።",
+  "agentChat.keeper.choose": "ምረጥ",
 } satisfies AgentChatMessages;

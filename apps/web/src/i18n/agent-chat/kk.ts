@@ -60,4 +60,9 @@ export const agentChatKk = {
   "agentChat.summary.meta": "{by}, {time}; содан бері {count} хабарлама",
   "agentChat.summary.edit": "Қорытындыны өңдеу",
   "agentChat.summary.ownTitle": "{name} өз қорытындысы",
+  "agentChat.keeper.title": "Қорытынды агенті",
+  "agentChat.keeper.fallback": "Қосалқы",
+  "agentChat.keeper.none": "Жоқ",
+  "agentChat.keeper.missing": "Қорытынды агенті таңдалмаған. Жоба параметрлерінде таңдаңыз.",
+  "agentChat.keeper.choose": "Таңдау",
 } satisfies AgentChatMessages;

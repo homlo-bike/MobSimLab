@@ -43,6 +43,7 @@ const postBody = z.object({
     .optional(),
 });
 const sharedBody = z.strictObject({ shared: z.boolean() });
+const keeperBody = z.strictObject({ keeper: z.uuid().nullable(), fallback: z.uuid().nullable() });
 const summaryBody = z.strictObject({
   text: z.string().trim().min(1).max(MAX_SUMMARY_CHARS),
   /** One of the caller's agent sessions: its own summary instead of the shared tab's. */
@@ -194,6 +195,22 @@ export class AgentChatController {
         b.agent ?? null,
       ),
     };
+  }
+
+  /** Purpose: choose the agent sessions that keep the shared summary. Body `{ keeper, fallback }`. Owners. */
+  @ApiDoc({
+    summary: "Choose the agent that keeps the shared summary",
+    description:
+      "Project Owners. Each one of the project's agent sessions, or null. The fallback keeps it while the keeper is gone or idle for 30 minutes; with neither available, no agent writes it. Only the agent keeping it writes the shared summary among the agents.",
+    body: keeperBody,
+    returns: "`{ summaryKeeper, summaryFallback }`.",
+  })
+  @Put("summary-keeper")
+  @Requires("projects.read")
+  async setSummaryKeeper(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(keeperBody, body);
+    await this.chat.setSummaryKeeper(this.actor(req), parse(uuid, id), b.keeper, b.fallback);
+    return { summaryKeeper: b.keeper, summaryFallback: b.fallback };
   }
 
   /** Purpose: open the shared tab to every member and their agents, or close it. Body `{ shared }`. Owners. */

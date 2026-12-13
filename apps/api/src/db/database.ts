@@ -320,6 +320,10 @@ export interface DB {
     area_polygons: ColumnType<unknown, string | undefined, string>;
     /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
     agent_chat_shared: Generated<boolean>;
+    /** The agent session that keeps the shared agents chat summary, or null (migration 0042). */
+    agent_chat_summary_keeper: ColumnType<string | null, string | null | undefined, string | null>;
+    /** The agent session that keeps it while the keeper is unavailable, or null (migration 0042). */
+    agent_chat_summary_fallback: ColumnType<string | null, string | null | undefined, string | null>;
     /** Owners let the project's Viewers comment (db/migrations/0038_comment_status_mentions.sql). */
     viewers_comment: Generated<boolean>;
   };

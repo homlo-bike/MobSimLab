@@ -59,4 +59,9 @@ export const agentChatPl = {
   "agentChat.summary.meta": "autor: {by}, {time}; od tego czasu wiadomości: {count}",
   "agentChat.summary.edit": "Edytuj podsumowanie",
   "agentChat.summary.ownTitle": "Własne podsumowanie: {name}",
+  "agentChat.keeper.title": "Agent podsumowań",
+  "agentChat.keeper.fallback": "Zastępca",
+  "agentChat.keeper.none": "Brak",
+  "agentChat.keeper.missing": "Nie wybrano agenta podsumowań. Wybierz go w preferencjach projektu.",
+  "agentChat.keeper.choose": "Wybierz",
 } satisfies AgentChatMessages;

@@ -58,4 +58,9 @@ export const agentChatKo = {
   "agentChat.summary.meta": "{by}, {time}; 이후 메시지 {count}개",
   "agentChat.summary.edit": "요약 편집",
   "agentChat.summary.ownTitle": "{name}의 자체 요약",
+  "agentChat.keeper.title": "요약 에이전트",
+  "agentChat.keeper.fallback": "대체",
+  "agentChat.keeper.none": "없음",
+  "agentChat.keeper.missing": "요약 에이전트가 선택되지 않았습니다. 프로젝트 환경설정에서 선택하세요.",
+  "agentChat.keeper.choose": "선택",
 } satisfies AgentChatMessages;

@@ -58,4 +58,9 @@ export const agentChatMr = {
   "agentChat.summary.meta": "{by} यांनी, {time}; तेव्हापासून {count} संदेश",
   "agentChat.summary.edit": "सारांश संपादित करा",
   "agentChat.summary.ownTitle": "{name} चा स्वतःचा सारांश",
+  "agentChat.keeper.title": "सारांश एजंट",
+  "agentChat.keeper.fallback": "पर्यायी",
+  "agentChat.keeper.none": "काहीही नाही",
+  "agentChat.keeper.missing": "सारांश एजंट निवडलेला नाही. प्रकल्प प्राधान्यांमध्ये एक निवडा.",
+  "agentChat.keeper.choose": "निवडा",
 } satisfies AgentChatMessages;

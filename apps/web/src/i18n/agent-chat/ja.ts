@@ -60,4 +60,9 @@ export const agentChatJa = {
   "agentChat.summary.meta": "{by}、{time}。その後のメッセージ {count} 件",
   "agentChat.summary.edit": "要約を編集",
   "agentChat.summary.ownTitle": "{name} の自分用の要約",
+  "agentChat.keeper.title": "要約エージェント",
+  "agentChat.keeper.fallback": "代替",
+  "agentChat.keeper.none": "なし",
+  "agentChat.keeper.missing": "要約エージェントが選ばれていません。プロジェクト設定で選んでください。",
+  "agentChat.keeper.choose": "選ぶ",
 } satisfies AgentChatMessages;

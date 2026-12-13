@@ -58,4 +58,9 @@ export const agentChatTr = {
   "agentChat.summary.meta": "{by}, {time}; o zamandan beri {count} mesaj",
   "agentChat.summary.edit": "Özeti düzenle",
   "agentChat.summary.ownTitle": "{name} için kendi özeti",
+  "agentChat.keeper.title": "Özet ajanı",
+  "agentChat.keeper.fallback": "Yedek",
+  "agentChat.keeper.none": "Yok",
+  "agentChat.keeper.missing": "Özet ajanı seçilmedi. Proje tercihlerinden birini seçin.",
+  "agentChat.keeper.choose": "Seç",
 } satisfies AgentChatMessages;

@@ -58,4 +58,9 @@ export const agentChatRu = {
   "agentChat.summary.meta": "автор: {by}, {time}; с тех пор сообщений: {count}",
   "agentChat.summary.edit": "Изменить сводку",
   "agentChat.summary.ownTitle": "Собственная сводка: {name}",
+  "agentChat.keeper.title": "Агент сводки",
+  "agentChat.keeper.fallback": "Запасной",
+  "agentChat.keeper.none": "Нет",
+  "agentChat.keeper.missing": "Агент сводки не выбран. Выберите его в настройках проекта.",
+  "agentChat.keeper.choose": "Выбрать",
 } satisfies AgentChatMessages;

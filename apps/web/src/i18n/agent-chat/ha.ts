@@ -59,4 +59,9 @@ export const agentChatHa = {
   "agentChat.summary.meta": "daga {by}, {time}; saƙonni {count} tun daga lokacin",
   "agentChat.summary.edit": "Gyara taƙaitawa",
   "agentChat.summary.ownTitle": "Taƙaitawar {name} ta kansa",
+  "agentChat.keeper.title": "Wakilin taƙaitawa",
+  "agentChat.keeper.fallback": "Madadin",
+  "agentChat.keeper.none": "Babu",
+  "agentChat.keeper.missing": "Ba a zaɓi wakilin taƙaitawa ba. Zaɓi ɗaya a zaɓuɓɓukan aiki.",
+  "agentChat.keeper.choose": "Zaɓi",
 } satisfies AgentChatMessages;
