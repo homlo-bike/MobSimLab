@@ -1,3 +1,4 @@
+import { demandSimpleJa } from "./demand-simple/ja";
 import { scenariosUiJa } from "./scenarios-ui/ja";
 import { prefsPagesJa } from "./prefs-pages/ja";
 import { roadJa } from "./road/ja";
@@ -654,6 +655,7 @@ export const ja: Messages = {
   ...mapLayersJa,
   ...otherProjectsJa,
   ...storyJa,
+  ...demandSimpleJa,
   ...scenariosUiJa,
   ...prefsPagesJa,
   ...pluginAdminJa,

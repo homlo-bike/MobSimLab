@@ -87,6 +87,17 @@ import {
   tableChecked,
 } from "../src/features/appraisal/confidence";
 
+// The demand model always uses its automatic hexagons; these tests give their own zones instead, so the
+// numbers stay small and known.
+vi.mock("../src/features/demand/zones", async (original) => {
+  const m = await original<typeof import("../src/features/demand/zones")>();
+  return {
+    ...m,
+    activeZones: (doc: import("../src/features/demand/zones").DemandDoc | null, auto: unknown[]) =>
+      doc?.source === "own" ? (doc.zones ?? []) : auto,
+  };
+});
+
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
 afterEach(cleanup);

@@ -1,3 +1,4 @@
+import { demandSimplePt } from "./demand-simple/pt";
 import { scenariosUiPt } from "./scenarios-ui/pt";
 import { prefsPagesPt } from "./prefs-pages/pt";
 import { roadPt } from "./road/pt";
@@ -664,6 +665,7 @@ export const pt: Messages = {
   ...mapLayersPt,
   ...otherProjectsPt,
   ...storyPt,
+  ...demandSimplePt,
   ...scenariosUiPt,
   ...prefsPagesPt,
   ...pluginAdminPt,

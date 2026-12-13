@@ -1,3 +1,4 @@
+import { demandSimpleUk } from "./demand-simple/uk";
 import { scenariosUiUk } from "./scenarios-ui/uk";
 import { prefsPagesUk } from "./prefs-pages/uk";
 import { roadUk } from "./road/uk";
@@ -664,6 +665,7 @@ export const uk: Messages = {
   ...mapLayersUk,
   ...otherProjectsUk,
   ...storyUk,
+  ...demandSimpleUk,
   ...scenariosUiUk,
   ...prefsPagesUk,
   ...pluginAdminUk,

@@ -1,3 +1,4 @@
+import { demandSimpleAm } from "./demand-simple/am";
 import { scenariosUiAm } from "./scenarios-ui/am";
 import { prefsPagesAm } from "./prefs-pages/am";
 import { roadAm } from "./road/am";
@@ -643,6 +644,7 @@ export const am: Messages = {
   ...mapLayersAm,
   ...otherProjectsAm,
   ...storyAm,
+  ...demandSimpleAm,
   ...scenariosUiAm,
   ...prefsPagesAm,
   ...pluginAdminAm,

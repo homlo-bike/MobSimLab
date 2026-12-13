@@ -1,3 +1,4 @@
+import { demandSimpleSw } from "./demand-simple/sw";
 import { scenariosUiSw } from "./scenarios-ui/sw";
 import { prefsPagesSw } from "./prefs-pages/sw";
 import { roadSw } from "./road/sw";
@@ -661,6 +662,7 @@ export const sw: Messages = {
   ...mapLayersSw,
   ...otherProjectsSw,
   ...storySw,
+  ...demandSimpleSw,
   ...scenariosUiSw,
   ...prefsPagesSw,
   ...pluginAdminSw,

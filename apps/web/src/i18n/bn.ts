@@ -1,3 +1,4 @@
+import { demandSimpleBn } from "./demand-simple/bn";
 import { scenariosUiBn } from "./scenarios-ui/bn";
 import { prefsPagesBn } from "./prefs-pages/bn";
 import { roadBn } from "./road/bn";
@@ -655,6 +656,7 @@ export const bn: Messages = {
   ...mapLayersBn,
   ...otherProjectsBn,
   ...storyBn,
+  ...demandSimpleBn,
   ...scenariosUiBn,
   ...prefsPagesBn,
   ...pluginAdminBn,

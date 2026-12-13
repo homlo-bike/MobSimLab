@@ -1,3 +1,4 @@
+import { demandSimpleMr } from "./demand-simple/mr";
 import { scenariosUiMr } from "./scenarios-ui/mr";
 import { prefsPagesMr } from "./prefs-pages/mr";
 import { roadMr } from "./road/mr";
@@ -656,6 +657,7 @@ export const mr: Messages = {
   ...mapLayersMr,
   ...otherProjectsMr,
   ...storyMr,
+  ...demandSimpleMr,
   ...scenariosUiMr,
   ...prefsPagesMr,
   ...pluginAdminMr,

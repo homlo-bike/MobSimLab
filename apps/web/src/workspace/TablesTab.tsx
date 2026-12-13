@@ -63,6 +63,8 @@ export type TablesTabProps = {
   calcPreferences: P<typeof NetworkTables>["preferences"];
   setPreferencesInTab: P<typeof NetworkTables>["onPreferences"];
   riders: P<typeof NetworkTables>["riders"];
+  /** The benefit tables' estimate: the Demand section's quick riders before a run. */
+  benefitEstimate: P<typeof DemandSection>["quick"];
   setEnergyEst: P<typeof NetworkTables>["onEnergy"];
   currency: P<typeof CostTables>["currency"];
   onCostEstimate: P<typeof CostTables>["onEstimate"];
@@ -121,6 +123,7 @@ export function TablesTab({
   calcPreferences,
   setPreferencesInTab,
   riders,
+  benefitEstimate,
   setEnergyEst,
   currency,
   onCostEstimate,
@@ -321,7 +324,7 @@ export function TablesTab({
                         streetSetups={setups}
                         stopAccess={stopAccess}
                         capacities={lineCapacities}
-                        onPreferences={setPreferencesInTab}
+                        quick={benefitEstimate}
                         api={benefitsApiOfProject}
                       />
                     </LoadingScreen>

@@ -1992,6 +1992,7 @@ export function Workspace({
             calcPreferences={calcPreferences}
             setPreferencesInTab={setPreferencesInTab}
             riders={riders}
+            benefitEstimate={benefitEst}
             setEnergyEst={setEnergyEst}
             currency={currency}
             onCostEstimate={onCostEstimate}

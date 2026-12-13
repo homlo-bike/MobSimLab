@@ -1,3 +1,4 @@
+import { demandSimpleAr } from "./demand-simple/ar";
 import { scenariosUiAr } from "./scenarios-ui/ar";
 import { prefsPagesAr } from "./prefs-pages/ar";
 import { roadAr } from "./road/ar";
@@ -647,6 +648,7 @@ export const ar: Messages = {
   ...mapLayersAr,
   ...otherProjectsAr,
   ...storyAr,
+  ...demandSimpleAr,
   ...scenariosUiAr,
   ...prefsPagesAr,
   ...pluginAdminAr,

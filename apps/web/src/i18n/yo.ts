@@ -1,3 +1,4 @@
+import { demandSimpleYo } from "./demand-simple/yo";
 import { scenariosUiYo } from "./scenarios-ui/yo";
 import { prefsPagesYo } from "./prefs-pages/yo";
 import { roadYo } from "./road/yo";
@@ -659,6 +660,7 @@ export const yo: Messages = {
   ...mapLayersYo,
   ...otherProjectsYo,
   ...storyYo,
+  ...demandSimpleYo,
   ...scenariosUiYo,
   ...prefsPagesYo,
   ...pluginAdminYo,

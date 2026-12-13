@@ -1,3 +1,4 @@
+import { demandSimpleVi } from "./demand-simple/vi";
 import { scenariosUiVi } from "./scenarios-ui/vi";
 import { prefsPagesVi } from "./prefs-pages/vi";
 import { roadVi } from "./road/vi";
@@ -656,6 +657,7 @@ export const vi: Messages = {
   ...mapLayersVi,
   ...otherProjectsVi,
   ...storyVi,
+  ...demandSimpleVi,
   ...scenariosUiVi,
   ...prefsPagesVi,
   ...pluginAdminVi,

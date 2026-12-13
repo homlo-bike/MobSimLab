@@ -1,3 +1,4 @@
+import { demandSimpleEs } from "./demand-simple/es";
 import { scenariosUiEs } from "./scenarios-ui/es";
 import { prefsPagesEs } from "./prefs-pages/es";
 import { roadEs } from "./road/es";
@@ -665,6 +666,7 @@ export const es: Messages = {
   ...mapLayersEs,
   ...otherProjectsEs,
   ...storyEs,
+  ...demandSimpleEs,
   ...scenariosUiEs,
   ...prefsPagesEs,
   ...pluginAdminEs,

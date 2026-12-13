@@ -1,3 +1,4 @@
+import { demandSimpleUz } from "./demand-simple/uz";
 import { scenariosUiUz } from "./scenarios-ui/uz";
 import { prefsPagesUz } from "./prefs-pages/uz";
 import { roadUz } from "./road/uz";
@@ -667,6 +668,7 @@ export const uz: Messages = {
   ...mapLayersUz,
   ...otherProjectsUz,
   ...storyUz,
+  ...demandSimpleUz,
   ...scenariosUiUz,
   ...prefsPagesUz,
   ...pluginAdminUz,

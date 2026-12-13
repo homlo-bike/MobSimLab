@@ -1,3 +1,4 @@
+import { demandSimpleUr } from "./demand-simple/ur";
 import { scenariosUiUr } from "./scenarios-ui/ur";
 import { prefsPagesUr } from "./prefs-pages/ur";
 import { roadUr } from "./road/ur";
@@ -662,6 +663,7 @@ export const ur: Messages = {
   ...mapLayersUr,
   ...otherProjectsUr,
   ...storyUr,
+  ...demandSimpleUr,
   ...scenariosUiUr,
   ...prefsPagesUr,
   ...pluginAdminUr,

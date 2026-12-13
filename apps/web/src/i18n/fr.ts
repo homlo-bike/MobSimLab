@@ -1,3 +1,4 @@
+import { demandSimpleFr } from "./demand-simple/fr";
 import { scenariosUiFr } from "./scenarios-ui/fr";
 import { prefsPagesFr } from "./prefs-pages/fr";
 import { roadFr } from "./road/fr";
@@ -669,6 +670,7 @@ export const fr: Messages = {
   ...mapLayersFr,
   ...otherProjectsFr,
   ...storyFr,
+  ...demandSimpleFr,
   ...scenariosUiFr,
   ...prefsPagesFr,
   ...pluginAdminFr,

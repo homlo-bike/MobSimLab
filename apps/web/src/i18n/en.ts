@@ -1,3 +1,4 @@
+import { demandSimpleEn } from "./demand-simple/en";
 import { scenariosUiEn } from "./scenarios-ui/en";
 import { prefsPagesEn } from "./prefs-pages/en";
 import { editorsEn } from "./editors/en";
@@ -653,6 +654,7 @@ export const en = {
   ...mapLayersEn,
   ...otherProjectsEn,
   ...storyEn,
+  ...demandSimpleEn,
   ...scenariosUiEn,
   ...prefsPagesEn,
   ...pluginAdminEn,
