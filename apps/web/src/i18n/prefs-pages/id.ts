@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesId: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Impor dan ekspor",
   "prefs.spareTitle": "Kendaraan cadangan",
-  "prefs.spareIntro":
-    "Kendaraan yang disimpan sebagai cadangan di luar yang beroperasi pada jam sibuk, sebagai bagiannya, untuk setiap moda. Armada di Tabel → Jadwal menghitungnya.",
+  "prefs.spareIntro": "Kendaraan cadangan per moda, sebagai bagian armada puncak.",
   "tt.tbl.blocksText":
-    "Setiap blok adalah hari satu kendaraan (satu kereta untuk rel): keluar dari depo, perjalanannya berturut-turut dengan waktu jeda di setiap ujung, dan masuk kembali. Armada adalah satu kendaraan per blok ditambah kendaraan cadangan yang diatur di preferensi proyek.",
-  "ben.variablesShow": "Tampilkan variabel",
+    "Setiap blok adalah satu hari satu kendaraan, dari depo ke depo. Armada adalah satu kendaraan per blok ditambah cadangan.",
+  "ben.variablesShow": "Variabel",
   "ben.variablesTitle": "Variabel rumus",
 };

@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesHa: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Shigo da fitarwa",
   "prefs.spareTitle": "Motocin ajiya",
-  "prefs.spareIntro":
-    "Motocin da ake ajiye a matsayin ajiya ban da masu aiki a lokacin cunkoso, a matsayin rabonsu, ga kowane nau'in sufuri. Rundunar motoci a Teburori → Jadawalai tana kirga su.",
+  "prefs.spareIntro": "Motocin ajiya na kowace hanya, a matsayin kaso na rundunar lokacin cunkoso.",
   "tt.tbl.blocksText":
-    "Kowane bulo rana ce ta mota ɗaya (jirgin ƙasa ɗaya ga layin dogo): fitowarta daga ma'ajiya, tafiye-tafiyenta ɗaya bayan ɗaya tare da hutu a kowane ƙarshe, da komawarta. Rundunar ita ce mota ɗaya ga kowane bulo tare da motocin ajiya da aka saita a zaɓuɓɓukan aikin.",
-  "ben.variablesShow": "Nuna masu canzawa",
-  "ben.variablesTitle": "Masu canzawa na dabarun lissafi",
+    "Kowane bulo rana ce ta mota ɗaya, daga tasha zuwa tasha. Runduna mota ɗaya ce kowane bulo da ajiya.",
+  "ben.variablesShow": "Masu canzawa",
+  "ben.variablesTitle": "Masu canzawa na dabara",
 };

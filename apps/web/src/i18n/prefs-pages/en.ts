@@ -6,10 +6,9 @@
 export const prefsPagesEn = {
   "prefs.groupFiles": "Import and export",
   "prefs.spareTitle": "Spare vehicles",
-  "prefs.spareIntro":
-    "Vehicles kept in reserve on top of those in service at the peak, as a share of them, for each mode. The fleet in Tables → Timetables counts them.",
+  "prefs.spareIntro": "Reserve vehicles per mode, as a share of the peak fleet.",
   "tt.tbl.blocksText":
-    "Each block is the day of one vehicle (one train for rail): its pull-out from the depot, its trips one after another with the layover at each end, and its pull-in. The fleet is one vehicle per block plus the spare vehicles set in Project preferences.",
-  "ben.variablesShow": "Show the variables",
-  "ben.variablesTitle": "Variables of the formulas",
+    "Each block is one vehicle's day, from depot to depot. The fleet is one vehicle per block plus spares.",
+  "ben.variablesShow": "Variables",
+  "ben.variablesTitle": "Formula variables",
 };

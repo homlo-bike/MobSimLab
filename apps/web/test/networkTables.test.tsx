@@ -547,7 +547,7 @@ describe("scenarios", () => {
     const table = await screen.findByRole("region", { name: "Scenarios side by side" });
     expect(within(table).getByText("Base")).toBeTruthy();
     expect(within(table).getByText("With spur")).toBeTruthy();
-    expect(within(table).getByText("on the map")).toBeTruthy();
+    expect(within(table).getByText("On map")).toBeTruthy();
     const row = () => within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
     await waitFor(() => expect(row().textContent).toContain("+50 % vs Base"));
   });

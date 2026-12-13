@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesPt: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Importar e exportar",
   "prefs.spareTitle": "Veículos de reserva",
-  "prefs.spareIntro":
-    "Veículos mantidos em reserva além dos que estão em serviço no pico, como proporção destes, para cada modo. A frota em Tabelas → Horários conta-os.",
+  "prefs.spareIntro": "Veículos de reserva por modo, como parte da frota de ponta.",
   "tt.tbl.blocksText":
-    "Cada bloco é o dia de um veículo (um comboio na ferrovia): a saída do depósito, as viagens uma após a outra com a pausa em cada terminal e a recolha. A frota é um veículo por bloco mais os veículos de reserva definidos nas preferências do projeto.",
-  "ben.variablesShow": "Mostrar as variáveis",
+    "Cada bloco é o dia de um veículo, de garagem a garagem. A frota é um veículo por bloco mais a reserva.",
+  "ben.variablesShow": "Variáveis",
   "ben.variablesTitle": "Variáveis das fórmulas",
 };

@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesSw: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Kuingiza na kuhamisha",
   "prefs.spareTitle": "Magari ya akiba",
-  "prefs.spareIntro":
-    "Magari yanayowekwa akiba juu ya yale yanayofanya kazi wakati wa kilele, kama sehemu yake, kwa kila aina ya usafiri. Kundi la magari katika Majedwali → Ratiba linayahesabu.",
+  "prefs.spareIntro": "Magari ya akiba kwa kila njia ya usafiri, kama sehemu ya kundi la saa za kilele.",
   "tt.tbl.blocksText":
-    "Kila kizuizi ni siku ya gari moja (treni moja kwa reli): kutoka bohari, safari zake moja baada ya nyingine na muda wa kusubiri kila mwisho, na kurudi. Kundi la magari ni gari moja kwa kila kizuizi pamoja na magari ya akiba yaliyowekwa katika mapendeleo ya mradi.",
-  "ben.variablesShow": "Onyesha vigezo",
+    "Kila kizuizi ni siku ya gari moja, kutoka depo hadi depo. Kundi ni gari moja kwa kila kizuizi pamoja na akiba.",
+  "ben.variablesShow": "Vigezo",
   "ben.variablesTitle": "Vigezo vya fomula",
 };

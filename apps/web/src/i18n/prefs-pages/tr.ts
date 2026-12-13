@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesTr: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "İçe ve dışa aktarma",
   "prefs.spareTitle": "Yedek araçlar",
-  "prefs.spareIntro":
-    "Zirve saatte hizmette olanlara ek olarak yedekte tutulan araçlar, bunların payı olarak, her tür için. Tablolar → Tarifeler'deki filo bunları sayar.",
+  "prefs.spareIntro": "Mod başına yedek araçlar, zirve filonun payı olarak.",
   "tt.tbl.blocksText":
-    "Her blok bir aracın (demiryolunda bir trenin) günüdür: depodan çıkışı, her uçta bekleme süresiyle art arda seferleri ve depoya dönüşü. Filo, blok başına bir araç artı proje tercihlerinde belirlenen yedek araçlardır.",
-  "ben.variablesShow": "Değişkenleri göster",
-  "ben.variablesTitle": "Formüllerin değişkenleri",
+    "Her blok bir aracın günüdür, depodan depoya. Filo, blok başına bir araç artı yedeklerdir.",
+  "ben.variablesShow": "Değişkenler",
+  "ben.variablesTitle": "Formül değişkenleri",
 };

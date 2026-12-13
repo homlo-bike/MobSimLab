@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesPl: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Import i eksport",
   "prefs.spareTitle": "Pojazdy rezerwowe",
-  "prefs.spareIntro":
-    "Pojazdy utrzymywane w rezerwie ponad te w ruchu w szczycie, jako ich udział, dla każdego rodzaju transportu. Tabor w Tabele → Rozkłady jazdy je uwzględnia.",
+  "prefs.spareIntro": "Pojazdy rezerwowe dla środka transportu, jako udział floty szczytowej.",
   "tt.tbl.blocksText":
-    "Każdy blok to dzień jednego pojazdu (jednego pociągu na kolei): wyjazd z zajezdni, kolejne kursy z postojem na każdej pętli i zjazd. Tabor to jeden pojazd na blok plus pojazdy rezerwowe ustawione w preferencjach projektu.",
-  "ben.variablesShow": "Pokaż zmienne",
+    "Każdy blok to dzień jednego pojazdu, od zajezdni do zajezdni. Flota to jeden pojazd na blok plus rezerwa.",
+  "ben.variablesShow": "Zmienne",
   "ben.variablesTitle": "Zmienne formuł",
 };

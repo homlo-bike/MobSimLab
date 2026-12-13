@@ -64,7 +64,7 @@ export function ScenariosSection() {
                 <button
                   type="button"
                   className="icon-btn h-10! w-10!"
-                  aria-label={t("scn2.up", { name: s.name })}
+                  aria-label={t("scn2.up")}
                   disabled={i === 0}
                   onClick={() => state.move(s.id, -1)}
                 >
@@ -73,7 +73,7 @@ export function ScenariosSection() {
                 <button
                   type="button"
                   className="icon-btn h-10! w-10!"
-                  aria-label={t("scn2.down", { name: s.name })}
+                  aria-label={t("scn2.down")}
                   disabled={i === list.length - 1}
                   onClick={() => state.move(s.id, 1)}
                 >
@@ -131,9 +131,10 @@ export function ScenariosSection() {
             add();
           }}
         >
+          <h3 className="w-full font-semibold">{t("scn2.new")}</h3>
           <div className="min-w-48 flex-1">
             <label htmlFor={nameId} className="mb-1.5 block font-semibold">
-              {t("scn2.new")}
+              {t("reg.name")}
             </label>
             <div className="field">
               <input

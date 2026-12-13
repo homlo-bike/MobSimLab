@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesIg: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Mbubata na mbupụ",
   "prefs.spareTitle": "Ụgbọ njikere",
-  "prefs.spareIntro":
-    "Ụgbọ ndị a na-edebe dị ka njikere karịa ndị na-arụ ọrụ n'oge oke ọgbaghara, dị ka òkè ha, maka ụdị njem ọ bụla. Ụyọkọ ụgbọ dị na Tebụl → Usoro oge na-agụ ha.",
+  "prefs.spareIntro": "Ụgbọala nchekwa maka ụzọ ọ bụla, dịka òkè nke ụgbọ n'oge ọgbaghara.",
   "tt.tbl.blocksText":
-    "Ngọngọ ọ bụla bụ ụbọchị otu ụgbọ (otu ụgbọ oloko maka ụzọ ígwè): ịpụ ya site n'ebe nchekwa, njem ya otu n'otu na ezumike na nsọtụ ọ bụla, na nlọghachi ya. Ụyọkọ ụgbọ bụ otu ụgbọ maka ngọngọ ọ bụla gbakwunyere ụgbọ njikere edobere na mmasị ọrụ.",
-  "ben.variablesShow": "Gosi ndị mgbanwe",
-  "ben.variablesTitle": "Ndị mgbanwe nke usoro mgbakọ",
+    "Ngọngọ ọ bụla bụ ụbọchị otu ụgbọala, site na ebe nchekwa ruo ebe nchekwa. Ụgbọ niile bụ otu ụgbọala kwa ngọngọ gbakwunyere nchekwa.",
+  "ben.variablesShow": "Mgbanwe",
+  "ben.variablesTitle": "Mgbanwe usoro",
 };

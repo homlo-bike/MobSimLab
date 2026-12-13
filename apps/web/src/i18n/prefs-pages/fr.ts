@@ -4,10 +4,9 @@ import type { prefsPagesEn } from "./en";
 export const prefsPagesFr: Record<keyof typeof prefsPagesEn, string> = {
   "prefs.groupFiles": "Import et export",
   "prefs.spareTitle": "Véhicules de réserve",
-  "prefs.spareIntro":
-    "Véhicules gardés en réserve en plus de ceux en service à la pointe, en part de ceux-ci, pour chaque mode. La flotte dans Tableaux → Horaires les compte.",
+  "prefs.spareIntro": "Véhicules de réserve par mode, en part de la flotte de pointe.",
   "tt.tbl.blocksText":
-    "Chaque roulement est la journée d'un véhicule (un train pour le ferroviaire) : sa sortie du dépôt, ses courses l'une après l'autre avec le battement à chaque terminus, et sa rentrée. La flotte compte un véhicule par roulement plus les véhicules de réserve définis dans les préférences du projet.",
-  "ben.variablesShow": "Afficher les variables",
+    "Chaque roulement est la journée d'un véhicule, de dépôt à dépôt. La flotte compte un véhicule par roulement plus la réserve.",
+  "ben.variablesShow": "Variables",
   "ben.variablesTitle": "Variables des formules",
 };
