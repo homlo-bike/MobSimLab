@@ -1,6 +1,7 @@
 import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
+import { PenIcon, TrashIcon } from "../../shell/icons";
 import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants } from "./chat";
 
 /** What the filter shows. */
@@ -152,6 +153,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
       minute: "2-digit",
+      second: "2-digit",
       numberingSystem: "latn",
     });
   const who = (m: AgentChatMessage) =>
@@ -265,21 +267,25 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           <li
             key={m.id}
             data-to-me={m.toReader ? "true" : undefined}
-            className={`grid grid-cols-[auto_10rem_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 ${m.toReader ? "border-l-4 border-l-amber-400 bg-amber-50" : m.author === "agent" ? "bg-violet-50" : ""}`}
+            className={`grid grid-cols-[auto_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 sm:grid-cols-[auto_10rem_1fr] ${m.toReader ? "bg-amber-50" : ""}`}
           >
             <span className="font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
               {time(m.at)}
             </span>
             <span
-              className={`truncate text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
+              className={`inline-flex min-w-0 items-center gap-1.5 text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
             >
-              {who(m)}
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 shrink-0 rounded-full ${m.toReader ? "bg-amber-500" : m.author === "agent" ? "bg-violet-500" : "bg-slate-400"}`}
+              />
+              <span className="truncate">{who(m)}</span>
             </span>
             {m.deleted ? (
-              <span className="text-slate-500 italic">{t("agentChat.deleted")}</span>
+              <span className="col-span-2 text-slate-500 italic sm:col-span-1">{t("agentChat.deleted")}</span>
             ) : editing?.id === m.id ? (
               <form
-                className="flex items-center gap-1"
+                className="col-span-2 flex items-center gap-1 sm:col-span-1"
                 onSubmit={(e) => {
                   e.preventDefault();
                   const text = editing.text.trim();
@@ -305,7 +311,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 </button>
               </form>
             ) : (
-              <span className="group flex items-baseline gap-2">
+              <span className="group col-span-2 flex items-baseline gap-2 sm:col-span-1">
                 <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
                   {m.body}
                   {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
@@ -313,21 +319,25 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 {m.canEdit && (
                   <button
                     type="button"
-                    className="text-xs text-slate-500 hover:text-violet-800"
+                    className="self-center text-slate-400 hover:text-violet-800"
+                    aria-label={t("agentChat.edit")}
+                    title={t("agentChat.edit")}
                     onClick={() => setEditing({ id: m.id, text: m.body })}
                   >
-                    {t("agentChat.edit")}
+                    <PenIcon size={14} />
                   </button>
                 )}
                 {m.canDelete && (
                   <button
                     type="button"
-                    className="text-xs text-slate-500 hover:text-red-800"
+                    className="self-center text-slate-400 hover:text-red-800"
+                    aria-label={t("agentChat.delete")}
+                    title={t("agentChat.delete")}
                     onClick={() => {
                       if (window.confirm(t("agentChat.deleteConfirm"))) void act(() => chat.remove(m.id));
                     }}
                   >
-                    {t("agentChat.delete")}
+                    <TrashIcon size={14} />
                   </button>
                 )}
               </span>
@@ -367,7 +377,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       >
         <input
           ref={input}
-          className="input min-w-0 flex-1"
+          className="input min-h-8 min-w-0 flex-1 py-1 text-sm"
           value={text}
           maxLength={4000}
           disabled={!canWrite}
@@ -375,7 +385,11 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           placeholder={placeholder}
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
+        <button
+          type="submit"
+          className="btn btn-pri min-h-8 px-3 text-sm"
+          disabled={busy || !text.trim() || !canWrite}
+        >
           {t("agentChat.send")}
         </button>
       </form>

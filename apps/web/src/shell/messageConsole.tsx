@@ -740,16 +740,6 @@ export function MessageConsole({
           )}
         </div>
         <span className="flex-1" />
-        {open && tab === "agents" && agentChat && (
-          <div
-            role="tabpanel"
-            id={`${ids}-agents-panel`}
-            aria-labelledby={`${ids}-agents`}
-            className="flex min-h-0 flex-1 flex-col"
-          >
-            <AgentChatPanel chat={agentChat} />
-          </div>
-        )}
         {open && tab === "messages" && (
           <button
             type="button"
@@ -771,6 +761,16 @@ export function MessageConsole({
           <span aria-hidden="true">{open ? "▾" : "▴"}</span>
         </button>
       </div>
+      {open && tab === "agents" && agentChat && (
+        <div
+          role="tabpanel"
+          id={`${ids}-agents-panel`}
+          aria-labelledby={`${ids}-agents`}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <AgentChatPanel chat={agentChat} />
+        </div>
+      )}
       {open && tab === "checks" && (
         <div
           role="tabpanel"
