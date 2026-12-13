@@ -637,14 +637,14 @@ export const economicsZu = {
   "apr.tile.bcrCore": "umnyombo, ngaphandle kwezinzuzo ezibanzi: {bcr}",
   "apr.col.enpvCore": "ENPV, umnyombo",
   "apr.col.bcrCore": "Isilinganiso senzuzo nezindleko, umnyombo",
-  "apr.bd.enpvCore": "ENPV, umnyombo",
+  "apr.bd.enpvCore": "I-ENPV engenazo izinzuzo ezibanzi (umnyombo)",
   "apr.test.growth-high": "Ukukhula komnotho okuphezulu: abagibeli nenani lesikhathi kukhula ngokushesha",
   "apr.test.growth-low": "Ukukhula komnotho okuphansi: abagibeli nenani lesikhathi kukhula kancane",
   "apr.group.optimismBias": "Isengezo sokuchema kwethemba",
   "apr.stage.1": "Umqondo",
   "apr.stage.2": "Umklamo wokuqala",
   "apr.stage.3": "Umklamo onemininingwane onokuhlolwa kwengozi",
-  "apr.bd.uplift": "Isengezo sokuchema kwethemba",
+  "apr.bd.uplift": "Isengezo sokuchema kwethemba ekwakheni nasekuvuseleleni",
   "apr.capexRange":
     "Izindleko zokwakha nesengezo, ezingehlisiwe: P10 {p10}, P50 {p50}, P80 {p80}, P90 {p90}.",
   "apr.group.testRates": "Amazinga esaphulelo eminye imihlahlandlela (ukuhlolwa okujwayelekile)",
@@ -731,10 +731,12 @@ export const economicsZu = {
   "apr.col.library": "Umtapo phansi – phakathi – phezulu",
   "apr.col.project": "Le phrojekthi",
   "apr.buildRun": "Ukwakha + ukusebenza",
-  "apr.bd.user": "Inzuzo yabagibeli",
-  "apr.bd.external": "Izimoto-km ezimbalwa",
-  "apr.bd.capital": "Ukwakha nokuvuselela",
-  "apr.bd.title": "Izinzuzo nezindleko",
+  "apr.bd.user":
+    "Izinzuzo kubasebenzisi: isikhathi, ukunethezeka nemali elondoloziwe (ukusebenza kwesidingo)",
+  "apr.bd.external":
+    "Imoto-km ezongiwe: umoya, umsindo, izingozi nokuminyana, kulungiselelwe izwe; kususwa ukungcoliswa komoya ngamabhasi amasha kadizili",
+  "apr.bd.capital": "Ukwakha nokuvuselela, kususwe inani elisele",
+  "apr.bd.title": "Izinzuzo uma kuqhathaniswa nezindleko, yonke imigqa",
   "apr.bd.note":
     "Isimo esimaphakathi, sehliswe eminyakeni yokwakha engu-{build} neminyakeni yokusebenza engu-{period}. Izinzuzo kubasebenzisi zibalwa ngemuva kwemali yokugibela abayikhokhayo, ngakho izimali zokugibela zibalwa njengenzuzo.",
   "apr.asTable": "Njengethebula",
@@ -804,14 +806,15 @@ export const economicsZu = {
   "apr.perTonne": "{v} ngethani ye-CO2e",
   "apr.perTonneUnit": "{currency} ngethani ye-CO2e ngo-2030 (izinga lokushintshana)",
   "apr.item.carbon": "Isimo sezulu, inetha",
-  "apr.bd.carbonCar": "Isimo sezulu: izimoto-km ezongiwe",
-  "apr.bd.carbonService": "Isimo sezulu: ukukhishwa kwensizakalo",
-  "apr.bd.carbonBuild": "Isimo sezulu: ukwakha",
+  "apr.bd.carbonCar": "Isimo sezulu: amagesi abamba ukushisa emoto-km ezongiwe",
+  "apr.bd.carbonService": "Isimo sezulu: ukukhishwa kukagesi nophethiloli wesevisi entsha",
+  "apr.bd.carbonBuild": "Isimo sezulu: ukukhishwa kokwakha umzila",
   "apr.item.health": "Impilo ngokuhamba ngezinyawo",
-  "apr.bd.health": "Impilo ngokuhamba ngezinyawo",
-  "apr.bd.healthOff": "Impilo: ayibalwa",
+  "apr.bd.health":
+    "Impilo: abagibeli ababeshayela izimoto manje bahamba ngezinyawo beya futhi bebuya eziteshini (WHO HEAT)",
+  "apr.bd.healthOff": "Impilo ngokuhamba ngezinyawo: ayibalwa (okuncamelayo kwephrojekthi)",
   "apr.col.health": "Impilo",
-  "apr.bd.fuelTax": "Intela kaphethiloli elahlekile",
+  "apr.bd.fuelTax": "Intela kaphethiloli elahlekile kumakhilomitha ezimoto alondoloziwe",
   "apr.bd.fuelTaxNote":
     "Ukudluliselwa kwemali, akukho ku-ENPV: izindleko kusabelomali sikahulumeni esilinganisweni nezindleko eziphelele zikahulumeni. Ngu-0 uze ufake intela kaphethiloli.",
   "apr.note.noWalk":
@@ -821,10 +824,12 @@ export const economicsZu = {
   "apr.choice.health.1": "Iyabalwa",
   "apr.item.crowding": "Ukuminyana okuncane",
   "apr.item.reliability": "Ukuthembeka",
-  "apr.bd.crowding": "Ukuminyana okuncane",
-  "apr.bd.crowdingOff": "Ukuminyana: ayibalwa",
-  "apr.bd.reliability": "Ukuthembeka",
-  "apr.bd.reliabilityOff": "Ukuthembeka: ayibalwa",
+  "apr.bd.crowding":
+    "Ukuminyana: isikhathi ngaphakathi emotweni esilinganiswe ngokugcwala kwezimoto, uma kuqhathaniswa nesimo sesisekelo",
+  "apr.bd.crowdingOff": "Ukuminyana: akubalwa (okuncamelayo kwephrojekthi)",
+  "apr.bd.reliability":
+    "Ukuthembeka: ukusabalala kokubambezeleka, uma kuqhathaniswa nesimo sesisekelo (TAG A1.3)",
+  "apr.bd.reliabilityOff": "Ukuthembeka: akubalwa (okuncamelayo kwephrojekthi)",
   "apr.col.crowding": "Ukuminyana",
   "apr.col.reliability": "Ukuthembeka",
   "apr.group.crowdRel": "Ukuminyana nokuthembeka uma kuqhathaniswa nesimo sesisekelo",
@@ -969,7 +974,8 @@ export const economicsZu = {
     "Ugesi wesevisi entsha ubalwa ngegridi yezwe, {value} kg CO2e nge-kWh (Our World in Data, kusuka ku-Ember).",
   "apr.gridFrom.library":
     "Igridi yezwe ayaziwa, ngakho ugesi wesevisi entsha ubalwa ngenani lomtapo elingu-{value} kg CO2e nge-kWh.",
-  "apr.bd.userPrev": "Inzuzo yokushintsha indlela",
+  "apr.bd.userPrev":
+    "Inzuzo yabasebenzisi: isikhathi sasemnyango siye emnyango esongiwe uma kuqhathaniswa nezindlela abagibeli ababezisebenzisa ngaphambilini",
   "apr.item.shadow": "Okungeniswa ngenani lokushintshana kwemali elisithunzi",
   "apr.note.noRegion":
     "Izwe lephrojekthi alinayo indawo yeBhange Lomhlaba, ngakho akwaziwa ukuthi abagibeli bebesebenzisaini ngaphambilini: ukuhlola kubala imoto-km ezongiwe zokuhamba kwesidingo.",
