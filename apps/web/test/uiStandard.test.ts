@@ -1,6 +1,7 @@
 /**
  * Checks the UI and text standard (docs/ui-standard.md) on the English text and on the icon buttons:
- * labels are 1 to 3 key words, text blocks two sentences at most, and every icon button has a label.
+ * labels are 1 to 3 key words, text blocks two sentences at most, and every icon button has a label
+ * that the shared hover label shows (no `title`, which would show the browser's own tooltip at once).
  *
  * Breaches from before the standard are listed in ui-standard-baseline.json. A new breach fails, and so does a
  * listed entry that no longer breaks the rules, so the list only shrinks. To rewrite the list after a fix, run
@@ -81,14 +82,14 @@ export function openingTagAt(source: string, at: number): string | null {
   return null;
 }
 
-/** Icon buttons (`icon-btn`) whose tag has no aria-label, aria-labelledby or title, as `file:line`, sorted. */
+/** Icon buttons (`icon-btn`) with no aria-label or aria-labelledby, or with a `title`, as `file:line`, sorted. */
 function unlabelledIconButtons(): string[] {
   const found: string[] = [];
   for (const file of sourceFiles(SRC)) {
     const source = readFileSync(file, "utf8");
     for (const match of source.matchAll(/\bicon-btn\b/g)) {
       const tag = openingTagAt(source, match.index);
-      if (!tag || /\b(aria-label|aria-labelledby|title)=/.test(tag)) continue;
+      if (!tag || (/\baria-label(ledby)?=/.test(tag) && !/\stitle=/.test(tag))) continue;
       const line = source.slice(0, match.index).split("\n").length;
       found.push(`${relative(SRC, file)}:${line}`);
     }

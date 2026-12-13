@@ -33,6 +33,9 @@ interface follows it.
   (`apps/web/src/shell/icons.tsx`).
 - Every icon-only button shows a hover label after 2 seconds, and at once on keyboard focus. The label is 1 to 3
   words and matches the screen-reader label.
+  The shared hover label (`apps/web/src/shell/HoverLabel.tsx`) does this for every `.icon-btn` from its
+  `aria-label`, or from `data-hover-label` when the hover text adds a keyboard shortcut. Icon buttons never use
+  `title`, which would show the browser's own tooltip at once.
 - A hover label never holds information the user needs to complete a task.
 
 ## 4. Layout and clutter
@@ -65,7 +68,8 @@ says why in key words.
 | Check | Where |
 |---|---|
 | English labels longer than 3 words, and text blocks longer than two sentences | `apps/web/test/uiStandard.test.ts` |
-| Icon-only buttons without a label | `apps/web/test/uiStandard.test.ts` |
+| Icon-only buttons without a label, or with a `title` | `apps/web/test/uiStandard.test.ts` |
+| Hover label timing (2 seconds, at once on focus) | `apps/web/test/hoverLabel.test.tsx` |
 | Screenshot of each main tab on desktop and phone, light and dark | `apps/web/e2e/screens.spec.ts` |
 
 Text and buttons that broke the rules before this standard are listed in

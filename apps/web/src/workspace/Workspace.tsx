@@ -1375,7 +1375,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.undo")}
-                  title={`${t("undo.undo")} (${MOD_KEY}Z)`}
+                  data-hover-label={`${t("undo.undo")} (${MOD_KEY}Z)`}
                   disabled={!drawings.canUndo}
                   onClick={drawings.undo}
                 >
@@ -1385,7 +1385,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.redo")}
-                  title={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
+                  data-hover-label={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
                   disabled={!drawings.canRedo}
                   onClick={drawings.redo}
                 >
@@ -2352,7 +2352,6 @@ function SaveStatus({
       <button
         type="button"
         className={`icon-btn shrink-0 ${colour}`}
-        title={`${text} · ${t("save.retry")}`}
         aria-label={`${text} · ${t("save.retry")}`}
         data-tour="save"
         onClick={onRetry}
