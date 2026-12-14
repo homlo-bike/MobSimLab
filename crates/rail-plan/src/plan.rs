@@ -3057,6 +3057,12 @@ impl<'a> Planner<'a> {
                                 Ok(()) => return Ok(v),
                                 Err(e) => {
                                     self.unplace_pull_out(po, v);
+                                    // The cancelled pull-out's far run is no longer made: its
+                                    // note goes with it, or the next try adds a second one (O21,
+                                    // "205 km empty" listed twice).
+                                    self.issues.retain(|x| {
+                                        !matches!(x, Issue::FarPullOut { trip: t, .. } if *t == trip.name)
+                                    });
                                     banned.push(ve.at);
                                     first_err.get_or_insert(e);
                                 }

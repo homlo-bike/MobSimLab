@@ -982,7 +982,17 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           checks: r.checks,
           note: "Nothing was saved; the timetable the project had stays.",
         };
+      // The headline counts the weekday's trips that run against those planned (O91: "trips: 119" read as the
+      // whole timetable while 83 more could not run).
+      const ran = r.lines.reduce((n, l) => n + (typeof l.trips === "number" ? l.trips : 0), 0);
+      const notRun = r.lines.reduce(
+        (n, l) => n + (Array.isArray(l.trips_not_run) ? l.trips_not_run.length : 0),
+        0,
+      );
       return {
+        summary:
+          `${ran} of ${ran + notRun} planned weekday trips run` +
+          (notRun > 0 ? `; ${notRun} could not run (each line's trips_not_run says why).` : "."),
         published: true,
         kind: "rail-timetable",
         version: r.version,
