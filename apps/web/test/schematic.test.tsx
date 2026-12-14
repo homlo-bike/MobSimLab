@@ -219,28 +219,29 @@ describe("Schematic tab", () => {
     );
     const map = screen.getByRole("img", { name: "Schematic network map" });
     expect(within(map).getByText("M1 · Metro")).toBeTruthy();
-    // "Fit" always fits; the zoom level shows beside the buttons.
+    // The map's +, − and fit buttons; the wheel zooms and dragging pans, as on the maps.
     const fit = screen.getByRole("button", { name: "Fit to page" });
     expect(fit.getAttribute("aria-pressed")).toBe("true");
+    const shift = () => (map.closest("[style*=translate]") as HTMLElement).style.transform;
+    const size = () => Number(map.style.width.replace("px", ""));
+    const natural = Number(map.getAttribute("width"));
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }));
-    expect(fit.textContent).toBe("Fit");
     expect(fit.getAttribute("aria-pressed")).toBe("false");
-    expect(screen.getByText("125%")).toBeTruthy();
+    expect(Math.abs(size() - natural * 1.25)).toBeLessThan(2);
     fireEvent.click(fit);
-    expect(screen.queryByText("125%")).toBeNull();
-    // ctrl + wheel zooms; dragging the empty page pans it.
-    const page = map.closest(".overflow-auto") as HTMLElement;
-    fireEvent.wheel(page, { deltaY: -100, ctrlKey: true });
-    expect(screen.getByText("125%")).toBeTruthy();
+    expect(fit.getAttribute("aria-pressed")).toBe("true");
+    const page = map.closest(".overflow-hidden") as HTMLElement;
     fireEvent.wheel(page, { deltaY: -100 });
-    expect(screen.getByText("125%")).toBeTruthy();
-    page.scrollLeft = 200;
-    fireEvent.pointerDown(map, { button: 0, clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(page, { clientX: 60, clientY: 100 });
-    fireEvent.pointerUp(page, { clientX: 60, clientY: 100 });
+    expect(Math.abs(size() - natural * 1.25)).toBeLessThan(2);
+    fireEvent.click(fit);
+    const before = shift();
+    fireEvent.pointerDown(map, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+    fireEvent.pointerMove(page, { pointerId: 1, clientX: 60, clientY: 100 });
+    fireEvent.pointerUp(page, { pointerId: 1, clientX: 60, clientY: 100 });
     // The browser's click after the drag is not a click on the page.
     fireEvent.click(map);
-    expect(page.scrollLeft).toBe(240);
+    expect(shift()).not.toBe(before);
+    expect(shift()).toContain("translate(-40px");
     expect(within(map).getByText("Bus 22 · Bus")).toBeTruthy();
     expect(map.querySelectorAll(`path[stroke-width="6"]`)).toHaveLength(4);
 
@@ -443,11 +444,76 @@ describe("Schematic tab", () => {
     expect(onDoc).not.toHaveBeenCalled();
   });
 
-  it("opens a line's strip map when the line is clicked on the network map", () => {
+  it("opens a line's pop-up when a section is clicked, and its strip map from there", () => {
     render(<Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} projectName="A" />);
     const map = screen.getByRole("img", { name: "Schematic network map" });
     fireEvent.click(map.querySelector('[data-line="street:0"]')!);
+    const pop = screen.getByRole("dialog", { name: "Bus 22" });
+    fireEvent.click(within(pop).getByRole("button", { name: "Open the strip map of Bus 22" }));
     expect(screen.getByRole("img", { name: "Strip map of line Bus 22" })).toBeTruthy();
+  });
+
+  it("saves a line's stroke and outline, a section's corners and the station marks", () => {
+    const onDoc = vi.fn();
+    render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    const hit = map.querySelector('[data-line="street:0"]')!;
+    const section = hit.getAttribute("data-section")!;
+    fireEvent.click(hit);
+    const pop = screen.getByRole("dialog", { name: "Bus 22" });
+    fireEvent.change(within(pop).getByRole("combobox", { name: "Stroke" }), { target: { value: "dashed" } });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ lineStyles: { "street:0": { stroke: "dashed" } } }),
+    );
+    fireEvent.change(within(pop).getByRole("combobox", { name: "Outline" }), { target: { value: "2" } });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ lineStyles: { "street:0": { outline: 2 } } }),
+    );
+    fireEvent.change(within(pop).getByRole("combobox", { name: /^Section corners/ }), {
+      target: { value: "square" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ squareSections: [section] }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Station marks" }), {
+      target: { value: "circle" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ stationShape: "circle" }));
+  });
+
+  it("draws dashed, dotted and outlined lines, right-angle sections and round station marks", () => {
+    const plain = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} projectName="A" />,
+    );
+    const hit = plain.container.querySelector('[data-line="street:0"]')!;
+    const section = hit.getAttribute("data-section")!;
+    const rail = plain.container.querySelector('[data-line^="rail:"]')!.getAttribute("data-line")!;
+    const before = plain.container.querySelectorAll("circle[fill^='var(--diagram-paper']").length;
+    plain.unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{
+          pins: {},
+          labels: {},
+          lineStyles: { "street:0": { stroke: "dashed", outline: 2 }, [rail]: { stroke: "dotted" } },
+          squareSections: [section],
+          stationShape: "circle",
+        }}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    const paths = [...map.querySelectorAll("path")];
+    expect(paths.some((p) => p.getAttribute("stroke-dasharray")?.startsWith("12 "))).toBe(true);
+    expect(paths.some((p) => p.getAttribute("stroke-dasharray")?.startsWith("0 "))).toBe(true);
+    // The outline: a dark path 2 px wider on each side under the line.
+    expect(paths.some((p) => p.getAttribute("stroke-width") === "10")).toBe(true);
+    // A right-angle section has a sharp corner: the clicked section's path turns without a curve.
+    const part = map.querySelector(`[data-section="${section}"][data-line="street:0"]`)!.getAttribute("d")!;
+    expect(part).not.toContain("Q");
+    expect(map.querySelectorAll("circle[fill^='var(--diagram-paper']").length).toBeGreaterThan(before);
   });
 
   it("shows service, driving times, levels and ground heights under the strip map", async () => {

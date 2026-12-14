@@ -4,10 +4,11 @@ import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { findMode } from "../../plugins/registry";
 import { RAIL_MODES } from "../railways/modes";
-import type { StationStatus } from "../stations/features";
+import type { StationFeature, StationStatus } from "../stations/features";
 import { MODES } from "../street-lines/modes";
 import type { LonLat } from "../street-lines/types";
 import type { Pt } from "./layout";
+import type { SavedLoom } from "./loom";
 import type { Layer, SchematicLine, SectionLevel } from "./lines";
 import type { SchematicThumb } from "./thumb";
 
@@ -58,9 +59,70 @@ export interface SchematicDoc {
   showAreas?: boolean;
   /** Mode layers switched off. */
   hidden?: Layer[];
+  /** The city style of the station marks (Berlin when absent). */
+  mapStyle?: MapStyle;
+  /** The mark of a stop: Berlin ticks and bars when absent, else circles, squares or diamonds. */
+  stationShape?: StationShape;
+  /** How each line is drawn, by line id (solid without an outline when absent). */
+  lineStyles?: Record<string, LineStyle>;
+  /** Line badges and feature icons the planner placed freely on the map. */
+  placed?: PlacedMark[];
+  /** A line under the title. */
+  subtitle?: string;
+  /** The planner's logo, top right: a PNG data URL and its size in px of the drawing. */
+  logo?: { src: string; w: number; h: number };
+  /** Rivers drawn as wide bands instead of thin lines. */
+  riverStyle?: "wide";
+  /** How far apart the stations of an interchange are drawn, px (as laid out when absent; `interchanges.ts`). */
+  interchangeGap?: number;
+  /** Sections drawn with right-angle corners instead of 45° ones: `sectionKey` of their two stations. */
+  squareSections?: string[];
+  /** The network laid out by LOOM on the server, for the input it was made for (`loom.ts`). */
+  loom?: SavedLoom;
   /** The network as last drawn, small, for the project card (written by the network map). */
   thumb?: SchematicThumb;
 }
+
+/** City styles other than Berlin's for the station marks. */
+export const MAP_STYLES = ["london", "paris", "hongkong"] as const;
+export type MapStyle = (typeof MAP_STYLES)[number];
+
+/** Stop marks other than the Berlin ticks and bars. */
+export const STATION_SHAPES = ["circle", "square", "diamond"] as const;
+export type StationShape = (typeof STATION_SHAPES)[number];
+
+/** Line strokes other than solid. */
+export const LINE_STROKES = ["dashed", "dotted"] as const;
+
+/** How a line is drawn on the network map. */
+export interface LineStyle {
+  /** Solid when absent. */
+  stroke?: (typeof LINE_STROKES)[number];
+  /** Width of a dark outline on each side, px (none when absent). */
+  outline?: number;
+  /** A second colour: the line is drawn as two stripes side by side (one colour when absent). */
+  color2?: string;
+}
+
+/** Outline widths offered, px. */
+export const OUTLINES = [0, 1, 2, 3] as const;
+
+/** Purpose: the key of a section between two stations, the same both ways (station keys, sorted). */
+export function sectionKey(a: string, b: string): string {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
+}
+
+/**
+ * A line's badge or a feature icon placed on the network map. `at` is metres east and north of `origin`;
+ * absent until it is first dragged (drawn in the middle of the map).
+ */
+export type PlacedMark = { id: string; at?: Pt } & (
+  { kind: "badge"; line: string } | { kind: "icon"; icon: StationFeature }
+);
+
+/** The tallest and widest a logo is drawn, px of the drawing. */
+export const LOGO_H = 48;
+export const LOGO_W = 180;
 
 export const EMPTY_SCHEMATIC: SchematicDoc = { pins: {}, labels: {} };
 

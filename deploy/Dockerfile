@@ -102,6 +102,18 @@ COPY worker/src src
 COPY --from=rust-build /wheels /wheels
 RUN VIRTUAL_ENV=/app/venv uv pip install --no-deps . /wheels/*.whl
 
+# ---- LOOM (GPL-3.0, University of Freiburg): lays out the Schematic tab's network map in the style of the transit
+# maps (ADR-0025, ADR-0041 amendment). Built from a pinned commit; `loom` orders the lines on shared sections and
+# `octi` lays the network out at 45° steps. They run as separate programs, never linked into MobSimLab.
+FROM python:${PYTHON_VERSION}-slim-bookworm@${PYTHON_DIGEST} AS loom-build
+ARG LOOM_COMMIT=1e4757838104d1e4d22186c9b77d5fc4b98681a0
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git g++ make cmake zlib1g-dev libbz2-dev \
+ && rm -rf /var/lib/apt/lists/*
+RUN git clone https://github.com/ad-freiburg/loom.git /loom \
+ && cd /loom && git checkout "$LOOM_COMMIT" && git submodule update --init --recursive \
+ && mkdir build && cd build && cmake .. -DCMAKE_BUILD_TYPE=Release && make -j"$(nproc)" loom octi \
+ && mkdir -p /out && cp loom octi /out/ && cp /loom/LICENSE /out/LOOM-LICENSE
+
 # ---- 4. Runtime ----------------------------------------------------------------
 FROM python:${PYTHON_VERSION}-slim-bookworm@${PYTHON_DIGEST} AS runtime
 ARG S6_OVERLAY_VERSION
@@ -114,13 +126,14 @@ LABEL org.opencontainers.image.source="https://github.com/homlo-bike/MobSimLab" 
       org.opencontainers.image.title="MobSimLab"
 
 # osmium-tool (GPL-3.0) and osm2pgsql (GPL-2.0) import a project's OpenStreetMap data (ADR-0046); they run as
-# separate programs, never linked into MobSimLab. libatomic1: the eclipse-sumo wheel's netconvert and sumo link
+# separate programs, never linked into MobSimLab. libgomp1 and libbz2-1.0: LOOM's loom and octi (stage loom-build).
+# libatomic1: the eclipse-sumo wheel's netconvert and sumo link
 # against libatomic.so.1, which the slim image lacks (road runs failed with "libatomic.so.1: cannot open shared
 # object file"). The sumo program is built with its GUI libraries, so it also needs the system's X11 and OpenGL
 # client libraries (libX11, libXext, libXrender, libGL) and libexpat, which the wheel does not bundle; nothing
 # draws on a screen, they only have to load.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates xz-utils curl osmium-tool osm2pgsql \
-      libatomic1 libx11-6 libxext6 libxrender1 libgl1 libexpat1 fonts-dejavu-core \
+      libgomp1 libbz2-1.0 libatomic1 libx11-6 libxext6 libxrender1 libgl1 libexpat1 fonts-dejavu-core \
  && rm -rf /var/lib/apt/lists/*
 
 # s6-overlay (ISC). Each archive is checked against the checksum published with the release.
@@ -135,6 +148,8 @@ RUN set -eu; \
     apt-get purge -y curl xz-utils && apt-get autoremove -y
 
 COPY --from=node-build /usr/local/bin/node /usr/local/bin/node
+COPY --from=loom-build /out/loom /out/octi /usr/local/bin/
+COPY --from=loom-build /out/LOOM-LICENSE /usr/share/doc/loom/LICENSE
 COPY --from=node-build /out/api /app/api
 COPY --from=node-build /out/web /app/web
 COPY --from=py-build /app/venv /app/venv

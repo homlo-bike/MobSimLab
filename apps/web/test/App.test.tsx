@@ -715,11 +715,12 @@ describe("project workspace", () => {
     // The results were last worked out before the preference was changed.
     rememberAnswer(calculatedKey(P1, "others"), JSON.stringify({ pluginLines: {}, preferences: null }));
     try {
+      // The Schematic is drawn from the lines as they are: the console says the results are out of date.
       window.history.replaceState(null, "", `/projects/${P1}/schematic`);
       render(<App />);
       // The whole workspace loads first, which can take more than a second on a busy CI runner.
       const recalculate = await screen.findAllByRole("button", { name: "Recalculate" }, { timeout: 5000 });
-      expect(screen.getByRole("log").textContent).toMatch(/Out of date:/);
+      expect(screen.getByRole("log").textContent).toMatch(/are out of date/);
       fireEvent.click(recalculate[0]!);
       await waitFor(() => expect(screen.queryByRole("button", { name: "Recalculate" })).toBeNull(), {
         timeout: 3000,

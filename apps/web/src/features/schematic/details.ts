@@ -349,8 +349,22 @@ export function useSchematicDetails(
   // started a second build of the same railway).
   fetchHeights: HeightsFetcher = railHeights,
 ): SchematicNetwork {
-  const { build } = useRailBuild(railway ?? null, loadRail, fetchHeights);
-  return useMemo(() => withRailDetails(net, railway, build), [net, railway, build]);
+  return useSchematicDetailsState(net, railway, loadRail, fetchHeights).net;
+}
+
+/**
+ * Purpose: `useSchematicDetails`, and whether the rail engine is still working them out (the diagram is drawn
+ * meanwhile from the service lines; the details follow).
+ */
+export function useSchematicDetailsState(
+  net: SchematicNetwork,
+  railway: Network | null | undefined,
+  loadRail: RailEngineLoader = loadRailEngine,
+  fetchHeights: HeightsFetcher = railHeights,
+): { net: SchematicNetwork; busy: boolean } {
+  const { build, error } = useRailBuild(railway ?? null, loadRail, fetchHeights);
+  const out = useMemo(() => withRailDetails(net, railway, build), [net, railway, build]);
+  return { net: out, busy: !!railway?.tracks?.length && !build && !error };
 }
 
 /**
