@@ -13,6 +13,7 @@
 import {
   initSync as initDepot,
   analyse_depot,
+  assign_fleet,
   generate_layout,
   size_depot,
 } from "../wasm/depot-layout/depot_layout_wasm.js";
@@ -248,7 +249,8 @@ import {
   withFrequency,
 } from "../features/demand/ridership";
 import type { DepotEngine, SavedDepot } from "../features/depots/types";
-import { fleetFrom } from "../features/fleet/model";
+import { type FleetDoc, fleetFrom } from "../features/fleet/model";
+import { type FleetHomes, fleetInput } from "../features/depots/fleetHomes";
 import { setOwnVehicles } from "../features/fleet/registry";
 import { setProjectServiceDay } from "../features/journey-planner/network";
 import type { Timetable } from "../features/journey-planner/types";
@@ -2624,6 +2626,13 @@ export async function designChecks(
             action: "read",
           });
           return r.depots.map((d) => ({ id: d.id, name: d.name, issues: d.checks?.issues ?? [] }));
+        },
+        fleetHomes: async () => {
+          if (!depotReady) throw new Error("the depot engine was not loaded");
+          const depots = ((docs.depots as { depots?: SavedDepot[] } | null)?.depots ?? []) as SavedDepot[];
+          const input = fleetInput(depots, lines, (docs.fleet ?? null) as FleetDoc | null, prefs?.values);
+          if (!input.groups.length) return null;
+          return { input, homes: JSON.parse(assign_fleet(JSON.stringify(input))) as FleetHomes };
         },
         swept: async (tiles, input) => {
           if (!geometryReady) throw new Error("the street engines were not loaded");
