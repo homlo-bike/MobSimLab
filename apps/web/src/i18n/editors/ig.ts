@@ -188,6 +188,8 @@ export const editorsIg = {
   "rail.system": "Sistemụ ụzọ ígwè",
   "rail.station": "Ọdụ",
   "rail.stationName": "Aha ọdụ",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "ụzọ ígwè {count}",
   "rail.edges.other": "nsọtụ ikpo okwu {count}",
   "rail.box": "igbe {length} × {width}",
@@ -255,6 +257,12 @@ export const editorsIg = {
   "rail.kind.doubleJunction": "Njikọ abụọ",
   "rail.positionAlong": "Ọnọdụ n'ụzọ ígwè",
   "rail.otherSide": "Akụkụ nke ọzọ",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Gbanwee ụzọ",
   "rail.mirror": "Enyo",
   "rail.diamonds": "Ngafe daịmọnd",
@@ -366,6 +374,15 @@ export const editorsIg = {
   "rail.hint.turnout": "Pịa ụzọ ígwè iji tinye ihe ntụgharị (njikọ abụọ n'ụzọ ígwè abụọ), wee see alaka ahụ.",
   "rail.hint.branch":
     "Ugbu a see alaka nke ihe ntụgharị ụzọ ọhụrụ: pịa ebe ọ na-aga, pịa ugboro abụọ iji mechaa. Pịa otu ụzọ ụgbọ oloko ahụ ọzọ itinye ihe ntụgharị ọzọ; Esc na-edebe ihe ntụgharị ahụ na-enweghị alaka.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Akụkụ ụzọ ụgbọ oloko otu",
   "rail.single.add": "Tinye akụkụ ụzọ ụgbọ oloko otu",
   "rail.single.from": "site na (m)",
@@ -503,6 +520,10 @@ export const editorsIg = {
     "Ọ dị nso nke ukwuu na njedebe ụzọ: kewaa opekata mpe m 5 site na njedebe na njikọ ọdụ.",
   "rail.edit.splitOnRamp": "Enweghị ike ịkewa ụzọ n'elu mgbada n'etiti ọkwa.",
   "rail.edit.splitInSwitch": "Enweghị ike ịkewa ụzọ n'ime m 5 site na ngbanwe ụzọ ma ọ bụ ngafe.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Enweghị ike ịkewa ụzọ n'ime m 5 site na akụkụ ụzọ otu.",
   "rail.edit.joinNoEnds": "Ụzọ ndị a ezughị isi na isi.",
   "rail.edit.joinTrackCount":

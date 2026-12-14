@@ -205,6 +205,8 @@ export const editorsEs = {
   "rail.system": "Sistema ferroviario",
   "rail.station": "Estación",
   "rail.stationName": "Nombre de la estación",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} vía",
   "rail.tracksCount.other": "{count} vías",
   "rail.edges.one": "{count} borde de andén",
@@ -276,6 +278,12 @@ export const editorsEs = {
   "rail.kind.doubleJunction": "Bifurcación doble",
   "rail.positionAlong": "Posición a lo largo de la vía",
   "rail.otherSide": "Otro lado",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Invertir",
   "rail.mirror": "Reflejar",
   "rail.diamonds": "Cruces de vías",
@@ -395,6 +403,15 @@ export const editorsEs = {
     "Haz clic en una vía para colocar un desvío (bifurcación doble en vía doble) y luego dibuja el ramal.",
   "rail.hint.branch":
     "Ahora dibuje el ramal del nuevo desvío: haga clic por donde va y doble clic para terminar. Haga clic de nuevo en la misma vía para colocar otro desvío; Esc conserva el desvío sin ramal.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Tramos de vía única",
   "rail.single.add": "Añadir un tramo de vía única",
   "rail.single.from": "desde (m)",
@@ -532,6 +549,10 @@ export const editorsEs = {
     "Demasiado cerca del extremo: divida a al menos 5 m de los extremos y de las conexiones de estación.",
   "rail.edit.splitOnRamp": "No se puede dividir una vía en una rampa entre niveles.",
   "rail.edit.splitInSwitch": "No se puede dividir una vía a menos de 5 m de un desvío o escape.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "No se puede dividir una vía a menos de 5 m de un tramo de vía única.",
   "rail.edit.joinNoEnds": "Estas vías no se encuentran extremo con extremo.",
   "rail.edit.joinTrackCount":

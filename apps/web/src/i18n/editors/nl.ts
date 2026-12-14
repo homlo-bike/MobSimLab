@@ -206,6 +206,8 @@ export const editorsNl = {
   "rail.system": "Spoorsysteem",
   "rail.station": "Station",
   "rail.stationName": "Naam van het station",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} spoor",
   "rail.tracksCount.other": "{count} sporen",
   "rail.edges.one": "{count} perronrand",
@@ -274,6 +276,12 @@ export const editorsNl = {
   "rail.kind.doubleJunction": "Dubbele aftakking",
   "rail.positionAlong": "Positie langs het spoor",
   "rail.otherSide": "Andere kant",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Omkeren",
   "rail.mirror": "Spiegelen",
   "rail.diamonds": "Kruisingen",
@@ -393,6 +401,15 @@ export const editorsNl = {
     "Klik op een spoor om een wissel te plaatsen (dubbele aftakking op dubbelspoor) en teken dan de aftakking.",
   "rail.hint.branch":
     "Teken nu de aftakking van de nieuwe wissel: klik waar die heen gaat, dubbelklik om af te ronden. Klik nogmaals op hetzelfde spoor voor nog een wissel; Esc houdt de wissel zonder aftakking.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Enkelsporige stukken",
   "rail.single.add": "Enkelsporig stuk toevoegen",
   "rail.single.from": "van (m)",
@@ -536,6 +553,10 @@ export const editorsNl = {
   "rail.edit.splitOnRamp": "Een spoor kan niet op een helling tussen niveaus worden gesplitst.",
   "rail.edit.splitInSwitch":
     "Een spoor kan niet binnen 5 m van een wissel of overloopwissel worden gesplitst.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Een spoor kan niet binnen 5 m van een enkelsporig deel worden gesplitst.",
   "rail.edit.joinNoEnds": "Deze sporen komen niet eind aan eind samen.",
   "rail.edit.joinTrackCount":

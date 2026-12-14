@@ -3,7 +3,7 @@
  * switches, level crossings, street running, the steepest gradients, and the street lines' stops and lanes.
  * Construction types follow the cost estimate (ADR-0039), so the quantities match the cost tables.
  */
-import { CATEGORY_LABEL, type StructureCategory, structureOf } from "../costs/model";
+import { CATEGORY_LABEL, type StructureCategory, trackStretches } from "../costs/model";
 import type { Level, Network, RailView } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { lineStats } from "../street-lines/summary";
@@ -134,10 +134,8 @@ export function quantities(
       q.trackKm += km * tv.tracks;
       if (tv.tracks >= 2) q.doubleKm += km;
       else q.singleKm += km;
-      if (tv.levels.length)
-        for (const z of tv.levels)
-          q.byStructure[structureOf(z.level, doc, tv.mode)] += Math.max(0, z.to_m - z.from_m) / 1000;
-      else q.byStructure[structureOf(doc.level, doc, tv.mode)] += km;
+      for (const z of trackStretches(tv, doc))
+        q.byStructure[z.category] += Math.max(0, z.to_m - z.from_m) / 1000;
       const e = tv.elevation;
       if (e && (!q.steepest || Math.abs(e.steepest_permille) > q.steepest.permille))
         q.steepest = {

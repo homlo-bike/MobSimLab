@@ -215,6 +215,8 @@ export const editorsEn = {
   "rail.system": "Railway system",
   "rail.station": "Station",
   "rail.stationName": "Station name",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} track",
   "rail.tracksCount.other": "{count} tracks",
   "rail.edges.one": "{count} platform edge",
@@ -287,6 +289,12 @@ export const editorsEn = {
   "rail.kind.doubleJunction": "Double junction",
   "rail.positionAlong": "Position along track",
   "rail.otherSide": "Other side",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Reverse",
   "rail.mirror": "Mirror",
   "rail.diamonds": "Diamond crossings",
@@ -406,6 +414,15 @@ export const editorsEn = {
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
   "rail.hint.branch":
     "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Single-track stretches",
   "rail.single.add": "Add a single-track stretch",
   "rail.single.from": "from (m)",
@@ -554,6 +571,10 @@ export const editorsEn = {
   "rail.edit.singlesStretches": "Remove this track's single-track stretches first.",
   "rail.edit.singlesSwitchEnd":
     "A track that starts or ends at a switch cannot be made into two single tracks.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.singlesStationEnd":
     "A station end has no single station track for each line. Add station tracks there first.",
   "rail.osmUnauthorised": "Sign in to load existing railways.",

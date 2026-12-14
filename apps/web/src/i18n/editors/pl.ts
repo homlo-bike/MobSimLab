@@ -231,6 +231,8 @@ export const editorsPl = {
   "rail.system": "System kolejowy",
   "rail.station": "Stacja",
   "rail.stationName": "Nazwa stacji",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} tor",
   "rail.tracksCount.few": "{count} tory",
   "rail.tracksCount.many": "{count} torów",
@@ -304,6 +306,12 @@ export const editorsPl = {
   "rail.kind.doubleJunction": "Rozgałęzienie dwutorowe",
   "rail.positionAlong": "Położenie wzdłuż toru",
   "rail.otherSide": "Druga strona",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Odwróć",
   "rail.mirror": "Odbij lustrzanie",
   "rail.diamonds": "Skrzyżowania torów",
@@ -429,6 +437,15 @@ export const editorsPl = {
     "Kliknij tor, aby umieścić odgałęzienie (lub rozgałęzienie dwutorowe) i narysuj jego ramię.",
   "rail.hint.branch":
     "Teraz narysuj odgałęzienie nowego rozjazdu: kliknij, dokąd prowadzi, kliknij dwukrotnie, aby zakończyć. Kliknij ponownie ten sam tor, aby postawić kolejny rozjazd; Esc zostawia rozjazd bez odgałęzienia.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Odcinki jednotorowe",
   "rail.single.add": "Dodaj odcinek jednotorowy",
   "rail.single.from": "od (m)",
@@ -569,6 +586,10 @@ export const editorsPl = {
   "rail.edit.splitOnRamp": "Toru nie można podzielić na pochylni między poziomami.",
   "rail.edit.splitInSwitch":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od rozjazdu lub przejazdu międzytorowego.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od odcinka jednotorowego.",
   "rail.edit.joinNoEnds": "Te tory nie stykają się końcami.",

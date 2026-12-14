@@ -203,6 +203,8 @@ export const editorsKk = {
   "rail.system": "Рельсті жүйе",
   "rail.station": "Станция",
   "rail.stationName": "Станция атауы",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} жол",
   "rail.tracksCount.other": "{count} жол",
   "rail.edges.one": "{count} перрон жиегі",
@@ -271,6 +273,12 @@ export const editorsKk = {
   "rail.kind.doubleJunction": "Қос тармақталу",
   "rail.positionAlong": "Жолдағы орны",
   "rail.otherSide": "Екінші жақ",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Кері бұру",
   "rail.mirror": "Айна",
   "rail.diamonds": "Ромб тәрізді қиылыстар",
@@ -388,6 +396,15 @@ export const editorsKk = {
     "Бағыттама (екі жолды желідегі екі жақты түйісу) қою үшін жолды басып, содан кейін тармақты сызыңыз.",
   "rail.hint.branch":
     "Енді жаңа бағыттама тармағын салыңыз: ол баратын жерді басыңыз, аяқтау үшін екі рет басыңыз. Тағы бір бағыттама қою үшін сол жолды қайта басыңыз; Esc бағыттаманы тармақсыз қалдырады.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Бір жолды учаскелер",
   "rail.single.add": "Бір жолды учаске қосу",
   "rail.single.from": "бастап (м)",
@@ -527,6 +544,10 @@ export const editorsKk = {
     "Жол ұшына тым жақын: ұштардан және станция қосылыстарынан кемінде 5 м қашықтықта бөліңіз.",
   "rail.edit.splitOnRamp": "Деңгейлер арасындағы еңісте жолды бөлуге болмайды.",
   "rail.edit.splitInSwitch": "Бағыттамадан немесе өткелден 5 м ішінде жолды бөлуге болмайды.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Бір жолды бөліктен 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.joinNoEnds": "Бұл жолдар ұшы ұшына түйіспейді.",
   "rail.edit.joinTrackCount":

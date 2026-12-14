@@ -191,6 +191,8 @@ export const editorsFa = {
   "rail.system": "سامانهٔ ریلی",
   "rail.station": "ایستگاه",
   "rail.stationName": "نام ایستگاه",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} خط",
   "rail.edges.other": "{count} لبهٔ سکو",
   "rail.box": "سازه {length} × {width}",
@@ -257,6 +259,12 @@ export const editorsFa = {
   "rail.kind.doubleJunction": "انشعاب دوخطه",
   "rail.positionAlong": "موقعیت در طول ریل",
   "rail.otherSide": "سمت دیگر",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "وارونه",
   "rail.mirror": "قرینه",
   "rail.diamonds": "تقاطع‌های الماسی",
@@ -369,6 +377,15 @@ export const editorsFa = {
   "rail.hint.turnout": "روی یک ریل کلیک کنید تا انشعاب (یا انشعاب دوخطه) قرار گیرد و شاخه را ترسیم کنید.",
   "rail.hint.branch":
     "اکنون شاخهٔ سوزن جدید را بکشید: جایی که می‌رود کلیک کنید و برای پایان دوبار کلیک کنید. برای گذاشتن سوزن دیگر دوباره روی همان خط کلیک کنید؛ Esc سوزن را بدون شاخه نگه می‌دارد.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "بخش‌های تک‌خطه",
   "rail.single.add": "افزودن بخش تک‌خطه",
   "rail.single.from": "از (متر)",
@@ -505,6 +522,10 @@ export const editorsFa = {
     "خیلی نزدیک به انتهای خط: دست‌کم ۵ متر دور از انتهاها و اتصال‌های ایستگاه تقسیم کنید.",
   "rail.edit.splitOnRamp": "خط را نمی‌توان روی شیب میان دو تراز تقسیم کرد.",
   "rail.edit.splitInSwitch": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از سوزن یا خط ارتباطی تقسیم کرد.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از بخش تک‌خطه تقسیم کرد.",
   "rail.edit.joinNoEnds": "این خط‌ها سربه‌سر به هم نمی‌رسند.",
   "rail.edit.joinTrackCount": "خط تک را نمی‌توان به خط دوخطه وصل کرد. ابتدا تعداد خط هر دو را یکسان کنید.",

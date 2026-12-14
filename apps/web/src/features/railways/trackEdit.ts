@@ -42,7 +42,8 @@ export type TrackEditError =
   | "rail.edit.singlesSwitches"
   | "rail.edit.singlesStretches"
   | "rail.edit.singlesSwitchEnd"
-  | "rail.edit.singlesStationEnd";
+  | "rail.edit.singlesStationEnd"
+  | "rail.edit.stationTooFewTracks";
 
 /** A changed document and the ids of the tracks it made or kept, or why it could not be changed. */
 export type TrackEditResult = { doc: Network; ids: number[] } | { error: TrackEditError };
@@ -658,4 +659,74 @@ export function joinSelected(
     }
   }
   return merged.size ? { doc: d, ids: [...merged] } : { error };
+}
+
+/**
+ * Purpose: a station placed on a track, with the track running through it (B059 / O53). A station dropped on a
+ * track stayed a separate object at 0°, and service lines could not use it.
+ * Inputs: the document with the new station (as placed), the last build's view, the station's id, the track and
+ * chainage under the click (m), and the conversion from degrees to local metres. Output: the document with the
+ * station on the track's centre line, turned along it, and the track split there with each part joined to a
+ * station end (the middle station tracks, as many as the track has), or why not (as for a split; also when the
+ * station has fewer tracks than the track).
+ */
+export function stationOnTrack(
+  doc: Network,
+  view: EditView,
+  station: number,
+  track: number,
+  s: number,
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const st = doc.stations.find((x) => x.id === station);
+  const t = doc.tracks.find((x) => x.id === track);
+  const v = view.tracks.find((x) => x.id === track);
+  if (!st || !t || !v) return { error: "rail.edit.unknownTrack" };
+  const sides = Math.min(st.side_platforms, 2);
+  const islands = Math.min(st.island_platforms, 3);
+  const count = sides + islands === 0 ? 1 : sides + 2 * islands;
+  if (count < t.tracks) return { error: "rail.edit.stationTooFewTracks" };
+  // The platforms need the track straight and clear of switches and the planner's corners over their length.
+  const half = st.platform_length_m / 2 + SPLIT_CLEAR_M;
+  if (s - half < 0 || s + half > v.length_m) return { error: "rail.edit.splitNearEnd" };
+  if (v.curves.some((c) => c.s0_m !== undefined && s + half > c.s0_m && s - half < c.s1_m!))
+    return { error: "rail.edit.splitOnCurve" };
+  if ((v.pi_s ?? []).some((p) => p !== null && Math.abs(p - s) < half))
+    return { error: "rail.edit.splitOnCurve" };
+  if (view.switches.some((w) => w.track === track && s + half > w.s0 && s - half < w.s1))
+    return { error: "rail.edit.splitInSwitch" };
+  const split = splitTrack(doc, view, track, s, toLocal);
+  if ("error" in split) return split;
+  const [a, b] = split.ids as [number, number];
+  const first = split.doc.tracks.find((x) => x.id === a)!;
+  const end = first.end as Extract<Anchor, { type: "free" }>;
+  const line = measured(v.centre.map(toLocal));
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  const { dir } = pointAt(line, s / scale);
+  const from = Math.floor((count - t.tracks) / 2);
+  const tracks = Array.from({ length: t.tracks }, (_, i) => from + i);
+  return {
+    doc: {
+      ...split.doc,
+      stations: split.doc.stations.map((x) =>
+        x.id === station
+          ? {
+              ...x,
+              x: end.x,
+              y: end.y,
+              rotation_deg: Math.round(((Math.atan2(dir[1], dir[0]) * 180) / Math.PI) * 100) / 100,
+              level: end.level ?? x.level,
+            }
+          : x,
+      ),
+      tracks: split.doc.tracks.map((x) =>
+        x.id === a
+          ? { ...x, end: { type: "station", station, end: 0, tracks } }
+          : x.id === b
+            ? { ...x, start: { type: "station", station, end: 1, tracks } }
+            : x,
+      ),
+    },
+    ids: [a, b],
+  };
 }

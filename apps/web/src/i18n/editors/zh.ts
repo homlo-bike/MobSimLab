@@ -184,6 +184,8 @@ export const editorsZh = {
   "rail.system": "铁路系统",
   "rail.station": "车站",
   "rail.stationName": "车站名称",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} 条轨道",
   "rail.edges.other": "{count} 个站台边",
   "rail.box": "结构 {length} × {width}",
@@ -245,6 +247,12 @@ export const editorsZh = {
   "rail.kind.doubleJunction": "双线分岔",
   "rail.positionAlong": "沿轨道位置",
   "rail.otherSide": "另一侧",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "反向",
   "rail.mirror": "镜像",
   "rail.diamonds": "菱形交叉",
@@ -353,6 +361,15 @@ export const editorsZh = {
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
   "rail.hint.branch":
     "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "单线区段",
   "rail.single.add": "添加单线区段",
   "rail.single.from": "起点 (米)",
@@ -478,6 +495,10 @@ export const editorsZh = {
   "rail.edit.splitNearEnd": "离线路端点太近：请在距端点和车站引线至少 5 m 处拆分。",
   "rail.edit.splitOnRamp": "不能在不同高程之间的坡道上拆分线路。",
   "rail.edit.splitInSwitch": "不能在道岔或渡线 5 m 范围内拆分线路。",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "不能在单线区段 5 m 范围内拆分线路。",
   "rail.edit.joinNoEnds": "这些线路没有首尾相接。",
   "rail.edit.joinTrackCount": "单线不能与双线连接。请先使两者的股道数相同。",

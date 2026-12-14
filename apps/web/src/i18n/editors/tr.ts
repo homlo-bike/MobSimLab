@@ -191,6 +191,8 @@ export const editorsTr = {
   "rail.system": "Ray sistemi",
   "rail.station": "İstasyon",
   "rail.stationName": "İstasyon adı",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} hat",
   "rail.edges.other": "{count} peron kenarı",
   "rail.box": "yapı {length} × {width}",
@@ -257,6 +259,12 @@ export const editorsTr = {
   "rail.kind.doubleJunction": "Çift hat ayrımı",
   "rail.positionAlong": "Ray boyunca konum",
   "rail.otherSide": "Diğer taraf",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Ters çevir",
   "rail.mirror": "Aynala",
   "rail.diamonds": "Kruvazmanlar",
@@ -373,6 +381,15 @@ export const editorsTr = {
     "Ayrılma (veya çift hat ayrılması) yerleştirmek ve kolunu çizmek için bir raya tıklayın.",
   "rail.hint.branch":
     "Şimdi yeni makasın kolunu çizin: gittiği yere tıklayın, bitirmek için çift tıklayın. Başka bir makas koymak için aynı hatta yeniden tıklayın; Esc makası kolsuz bırakır.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Tek hatlı kesimler",
   "rail.single.add": "Tek hatlı kesim ekle",
   "rail.single.from": "başlangıç (m)",
@@ -511,6 +528,10 @@ export const editorsTr = {
     "Hat ucuna çok yakın: uçlardan ve istasyon bağlantılarından en az 5 m uzakta bölün.",
   "rail.edit.splitOnRamp": "Bir hat, seviyeler arasındaki bir rampada bölünemez.",
   "rail.edit.splitInSwitch": "Bir hat, bir makas veya geçişe 5 m'den yakın bölünemez.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Bir hat, tek hatlı bir kesime 5 m'den yakın bölünemez.",
   "rail.edit.joinNoEnds": "Bu hatlar uç uca buluşmuyor.",
   "rail.edit.joinTrackCount": "Tek hat çift hatla birleştirilemez. Önce ikisine aynı hat sayısını verin.",

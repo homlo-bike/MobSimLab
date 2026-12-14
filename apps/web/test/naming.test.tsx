@@ -291,6 +291,18 @@ describe("unique names and station groups", () => {
     expect(r.clash).toMatchObject({ wanted: "market", distanceM: 2500 });
     expect(r.clash!.with.id).toBe("c");
   });
+
+  it("renames a separated station on its own, and its neighbours without it (O54)", () => {
+    const places = [
+      place("a", "Harbour", 0),
+      place("b", "Harbour 2", 80, { separate: true }),
+      place("c", "Harbour", 40),
+    ];
+    expect(renamePlace("b", "Quay", places)).toEqual({ name: "Quay", members: ["b"] });
+    expect(renamePlace("a", "Pier", places).members).toEqual(["a", "c"]);
+    // The name its neighbours use is not its own: it gets a number.
+    expect(renamePlace("b", "Harbour", places).name).toBe("Harbour 2");
+  });
 });
 
 describe("place registry", () => {
