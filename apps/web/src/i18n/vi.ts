@@ -29,6 +29,7 @@ import { mapLayersVi } from "./map-layers/vi";
 import { otherProjectsVi } from "./other-projects/vi";
 import { storyVi } from "./story/vi";
 import { layoutVi } from "./layout/vi";
+import { simlabVi } from "./simlab/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -656,5 +657,6 @@ export const vi: Messages = {
   ...otherProjectsVi,
   ...storyVi,
   ...layoutVi,
+  ...simlabVi,
   ...pluginAdminVi,
 };

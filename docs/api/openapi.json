@@ -14513,7 +14513,7 @@
                             }
                           },
                           "street_peaks": {
-                            "maxItems": 4,
+                            "maxItems": 2,
                             "type": "array",
                             "items": {
                               "type": "object",

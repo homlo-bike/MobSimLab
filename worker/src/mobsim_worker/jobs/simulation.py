@@ -12,8 +12,8 @@ day type and the whole service day. It chains the engines the Sim Lab already ha
 * ``capacity`` per period of the day, when *Find maximum capacity* is on: the period run with the frequency
   sweep of every line (``jobs/capacity.py``). In a test of one period, that period is run with or without it.
 * ``road`` per street peak, when *Simulate street peaks* is on: the street lines and the background traffic in
-  SUMO (``jobs/road/job.py``), with conflicts between vehicles when *Count conflicts* is on. Its replay is
-  saved as a part of the run.
+  SUMO (``jobs/road/job.py``), at most two (the second's street lines come in the scenario's ``second``),
+  with conflicts between vehicles when *Count conflicts* is on. Its replay is saved as a part of the run.
 
 Each finished step is listed in the result (``steps_done``) with what it found, so a paused run that is
 started again goes on with the next step instead of starting over. Pausing and stopping take effect between
@@ -231,7 +231,7 @@ def run_simulation(
                 return "stopped", result
             result["capacity"][step["period"]] = cap
         elif kind == "road":
-            wanted = dict(scenario or {})
+            wanted = _peak_scenario(scenario or {}, settings, step["peak"])
             if checks.get("conflicts"):
                 wanted["conflicts"] = wanted.get("conflicts") or {}
             else:
@@ -253,6 +253,20 @@ def run_simulation(
         result["verdict"] = _verdict(result)
         reporter.report({**shown, "done": True}, result)
     return "done", result
+
+
+def _peak_scenario(scenario: Mapping[str, Any], settings: Mapping[str, Any], peak: str) -> dict[str, Any]:
+    """The scenario of one street peak: the first peak's lines, or the second peak's (``second``).
+
+    The web app builds the street lines' departures for the first street peak and, as a road run of both peaks
+    does, those of the second peak in ``second``; each peak runs on its own here.
+    """
+    wanted = {k: v for k, v in scenario.items() if k != "second"}
+    peaks = [str(p["id"]) for p in settings.get("street_peaks") or []]
+    second = scenario.get("second")
+    if len(peaks) > 1 and peak == peaks[1] and isinstance(second, Mapping):
+        wanted["lines"] = list(second.get("lines") or [])
+    return wanted
 
 
 def _verdict(result: Mapping[str, Any]) -> str | None:

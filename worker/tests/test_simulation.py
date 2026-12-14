@@ -171,6 +171,27 @@ def test_conflicts_off_drops_them_from_the_road_scenario() -> None:
     assert "conflicts" not in road.calls[0][1]
 
 
+def test_each_street_peak_runs_its_own_lines() -> None:
+    road = Road()
+    peaks = [
+        {"id": "am", "from_s": 7 * 3600, "to_s": 9 * 3600},
+        {"id": "pm", "from_s": 16 * 3600, "to_s": 18 * 3600},
+    ]
+    run_simulation(
+        Factory(),
+        "{}",
+        settings(max_capacity=False) | {"street_peaks": peaks},
+        Reporter(),
+        lambda name, data: None,
+        road,
+        {"lines": [{"id": "morning"}], "second": {"lines": [{"id": "evening"}]}},
+        ["tile"],
+    )
+    assert [c[1]["lines"] for c in road.calls] == [[{"id": "morning"}], [{"id": "evening"}]]
+    assert all("second" not in c[1] for c in road.calls)
+    assert [c[0]["params"]["from_s"] for c in road.calls] == [7 * 3600, 16 * 3600]
+
+
 def test_without_road_simulator_the_street_peaks_are_left_out() -> None:
     outcome, result = run_simulation(Factory(), "{}", settings(), Reporter(), lambda name, data: None)
     assert outcome == "done"

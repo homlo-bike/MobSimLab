@@ -29,6 +29,7 @@ import { mapLayersIt } from "./map-layers/it";
 import { otherProjectsIt } from "./other-projects/it";
 import { storyIt } from "./story/it";
 import { layoutIt } from "./layout/it";
+import { simlabIt } from "./simlab/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -661,5 +662,6 @@ export const it: Messages = {
   ...otherProjectsIt,
   ...storyIt,
   ...layoutIt,
+  ...simlabIt,
   ...pluginAdminIt,
 };
