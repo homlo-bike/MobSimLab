@@ -143,7 +143,7 @@ describe("ferry lines in the tables", () => {
     expect(cont(on).amount[0]).toBeCloseTo(base * 0.045, 6);
     expect(cont(on).amount[1]).toBeCloseTo(base * 0.15, 6);
     expect(cont(on).amount[2]).toBeCloseTo(base * 0.5, 6);
-    expect(cont(on).label).toBe("Strategic stage: P50 15 %, P90 50 % of the infrastructure");
+    expect(cont(on).label).toBe("Strategic: P50 15 %, P90 50 %");
     // Detailed design (pre-tender): P50 5 %, P90 10 %.
     const late = at({ "appraisal.contingency.by_stage": 1, "appraisal.design_stage": 3 });
     expect(cont(late).amount[1]).toBeCloseTo(piers(late) * 0.05, 6);
