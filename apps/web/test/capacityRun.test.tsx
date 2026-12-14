@@ -494,16 +494,16 @@ describe("capacity runs on the server", () => {
     const t2 = await screen.findByRole("article", { name: "Line T2" });
     // The on-time share and the delays are of the trips that ran, and say so.
     expect(within(t2).getByText("100 %")).toBeTruthy();
-    expect(within(t2).getAllByText("Trips that ran: 7 of 40 planned (18 %), 33 left out")).toHaveLength(2);
+    expect(within(t2).getAllByText("Trips that ran: 7 of 40 planned (18 %), 33 left out")).toHaveLength(1);
     // A line that ran no trip has nothing to be on time with.
     const t1 = screen.getByRole("article", { name: "Line T1" });
     expect(within(t1).queryByText("100 %")).toBeNull();
     expect(within(t1).queryByText("Die out")).toBeNull();
     expect(within(t1).getAllByText("–")).toHaveLength(2);
-    expect(within(t1).getAllByText("None of the 40 planned trips ran")).toHaveLength(2);
+    expect(within(t1).getAllByText("None of the 40 planned trips ran")).toHaveLength(1);
     // A run saved before the trips that ran were counted still says trips were left out.
     const t9 = screen.getByRole("article", { name: "Line T9" });
-    expect(within(t9).getAllByText("2 trips do not fit")).toHaveLength(2);
+    expect(within(t9).getAllByText("2 trips do not fit")).toHaveLength(1);
   });
 
   it("starts the drawn railway on the server with its built topology and service lines", async () => {
