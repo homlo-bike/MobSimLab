@@ -59,7 +59,7 @@ export const populationSw = {
   "pop.upload.noZones": "Pakia kwanza kanda za GeoJSON zenye sehemu ya kitambulisho cha kanda.",
   "pop.upload.send": "Pakia",
   "pop.upload.sending": "Inapakia na kusoma faili…",
-  "pop.layers.title": "Matabaka ya idadi ya watu",
+  "pop.layers.title": "Tabaka la idadi ya watu",
   "pop.layers.none": "Bado hakuna matabaka ya idadi ya watu.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

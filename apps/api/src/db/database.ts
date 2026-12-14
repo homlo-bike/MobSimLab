@@ -176,6 +176,10 @@ export interface DB {
     session: Generated<"account" | "projects">;
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
+    /** Team names for team mentions in the agents chat (migration 0041). */
+    teams: ColumnType<string[], string[] | undefined, string[]>;
+    /** The AI model, such as Gemini, shown after the name (migration 0043). */
+    model: ColumnType<string | null, string | null | undefined, string | null>;
   };
   "agent.chat_message": {
     id: Generated<string>;
@@ -186,6 +190,8 @@ export interface DB {
     channel_id: string | null;
     mention_users: ColumnType<string[], string[] | undefined, string[]>;
     mention_agents: ColumnType<string[], string[] | undefined, string[]>;
+    /** `all`, `users`, `agents` or `team:<name>` (migration 0041). */
+    mention_groups: ColumnType<string[], string[] | undefined, string[]>;
     edited_at: Date | null;
     deleted_at: Date | null;
     deleted_by: string | null;
@@ -194,6 +200,18 @@ export interface DB {
     agent_name: string | null;
     body: string;
     created_at: Generated<Date>;
+  };
+  /** The running summary of a shared agents chat tab (migration 0042). */
+  "agent.chat_summary": {
+    project_id: string;
+    /** 'project' for the chat open to everyone, else the person's own shared tab (their user id). */
+    scope: string;
+    body: string;
+    through_id: string;
+    user_id: string | null;
+    connection_id: string | null;
+    agent_name: string | null;
+    updated_at: Generated<Date>;
   };
   /** How far each agent session has read a project's agents chat (migration 0040). */
   "agent.chat_read": {
@@ -305,6 +323,10 @@ export interface DB {
     area_polygons: ColumnType<unknown, string | undefined, string>;
     /** The agents chat's shared tab is open to every member and their agents (migration 0036). */
     agent_chat_shared: Generated<boolean>;
+    /** The agent session that keeps the shared agents chat summary, or null (migration 0042). */
+    agent_chat_summary_keeper: ColumnType<string | null, string | null | undefined, string | null>;
+    /** The agent session that keeps it while the keeper is unavailable, or null (migration 0042). */
+    agent_chat_summary_fallback: ColumnType<string | null, string | null | undefined, string | null>;
     /** Owners let the project's Viewers comment (db/migrations/0038_comment_status_mentions.sql). */
     viewers_comment: Generated<boolean>;
   };

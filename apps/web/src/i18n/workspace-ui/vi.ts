@@ -7,6 +7,11 @@ export const workspaceUiVi = {
   "checks.title": "Kiểm tra của mọi phương thức",
   "checks.none":
     "Chưa có gì để kiểm tra. Hãy vẽ một tuyến, đường sắt hoặc depot, kết quả kiểm tra sẽ hiện ở đây.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "như lần mở gần nhất",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",

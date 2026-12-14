@@ -59,7 +59,7 @@ export const populationNl = {
   "pop.upload.noZones": "Upload eerst GeoJSON-zones met een zone-id-veld.",
   "pop.upload.send": "Uploaden",
   "pop.upload.sending": "Bestand uploaden en lezen…",
-  "pop.layers.title": "Bevolkingslagen",
+  "pop.layers.title": "Bevolkingslaag",
   "pop.layers.none": "Nog geen bevolkingslagen.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

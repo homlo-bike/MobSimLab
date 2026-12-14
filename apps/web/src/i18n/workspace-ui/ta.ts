@@ -7,6 +7,11 @@ export const workspaceUiTa = {
   "checks.title": "எல்லா முறைகளின் சரிபார்ப்புகள்",
   "checks.none":
     "இன்னும் சரிபார்க்க எதுவும் இல்லை. ஒரு வழித்தடம், ரயில்பாதை அல்லது பணிமனையை வரையுங்கள், அதன் சரிபார்ப்புகள் இங்கே தோன்றும்.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "கடைசியாகத் திறந்தபோது இருந்தபடி",
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",

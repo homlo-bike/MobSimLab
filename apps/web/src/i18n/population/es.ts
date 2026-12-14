@@ -59,7 +59,7 @@ export const populationEs = {
   "pop.upload.noZones": "Suba primero zonas GeoJSON con un campo de identificador de zona.",
   "pop.upload.send": "Subir",
   "pop.upload.sending": "Subiendo y leyendo el archivo…",
-  "pop.layers.title": "Capas de población",
+  "pop.layers.title": "Capa de población",
   "pop.layers.none": "Aún no hay capas de población.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

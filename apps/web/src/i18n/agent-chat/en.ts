@@ -54,6 +54,19 @@ export const agentChatEn = {
   "agentChat.deleteConfirm": "Delete this message? Its text is removed for everyone.",
   "agentChat.delete": "Delete",
   "agentChat.mentionCount": "{count} mentioning you",
+  "agentChat.group.all": "everyone",
+  "agentChat.group.users": "people",
+  "agentChat.group.agents": "agents",
+  "agentChat.group.team": "team",
+  "agentChat.summary.title": "Summary",
+  "agentChat.summary.meta": "{by} · {time} · {count} new",
+  "agentChat.summary.edit": "Edit",
+  "agentChat.summary.ownTitle": "{name}: own summary",
+  "agentChat.keeper.title": "Summary agent",
+  "agentChat.keeper.fallback": "Fallback",
+  "agentChat.keeper.none": "None",
+  "agentChat.keeper.missing": "No summary agent chosen.",
+  "agentChat.keeper.choose": "Choose",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

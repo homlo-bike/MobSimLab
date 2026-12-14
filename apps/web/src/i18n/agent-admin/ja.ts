@@ -43,14 +43,12 @@ export const agentAdminJa = {
   "agentOffer.confirm": "承認してトークンを表示",
   "bulk.selectAll": "すべて選択",
   "bulk.select": "{name} を選択",
-  "bulk.selected": "選択中: {count}",
+  "bulk.selected": "{count} 件を選択中",
   "bulk.delete": "選択したものを削除",
-  "bulk.deleteUsers": "選択した人 ({count}) を削除しますか？ サインインできなくなります。",
+  "bulk.deleteUsers": "{count} 人を削除しますか？ サインインできなくなります。",
   "bulk.disconnect": "選択したものを切断",
-  "bulk.disconnectAgents":
-    "選択したエージェント ({count}) を切断しますか？ すぐに停止し、新しい接続が必要になります。",
+  "bulk.disconnectAgents": "{count} 件のエージェントを切断しますか？ すぐに停止します。",
   "bulk.revoke": "選択したものを取り消す",
-  "bulk.revokeTokens":
-    "選択したトークン ({count}) を取り消しますか？ それを使うスクリプトはすぐに動かなくなります。",
+  "bulk.revokeTokens": "{count} 件のトークンを取り消しますか？ それを使うスクリプトはすぐに止まります。",
   "bulk.reason": "監査理由 (任意)",
 } satisfies AgentAdminMessages;

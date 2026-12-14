@@ -43,14 +43,12 @@ export const agentAdminDe = {
   "agentOffer.confirm": "Annehmen und Token anzeigen",
   "bulk.selectAll": "Alle auswählen",
   "bulk.select": "{name} auswählen",
-  "bulk.selected": "Ausgewählt: {count}",
+  "bulk.selected": "{count} ausgewählt",
   "bulk.delete": "Auswahl löschen",
-  "bulk.deleteUsers": "Die ausgewählten Personen ({count}) löschen? Sie können sich nicht mehr anmelden.",
+  "bulk.deleteUsers": "{count} Personen löschen? Sie können sich nicht mehr anmelden.",
   "bulk.disconnect": "Auswahl trennen",
-  "bulk.disconnectAgents":
-    "Die ausgewählten Agenten ({count}) trennen? Sie stoppen sofort und brauchen eine neue Verbindung.",
+  "bulk.disconnectAgents": "{count} Agenten trennen? Sie stoppen sofort.",
   "bulk.revoke": "Auswahl widerrufen",
-  "bulk.revokeTokens":
-    "Die ausgewählten Tokens ({count}) widerrufen? Skripte, die sie nutzen, funktionieren sofort nicht mehr.",
+  "bulk.revokeTokens": "{count} Tokens widerrufen? Skripte, die sie nutzen, stoppen sofort.",
   "bulk.reason": "Prüfgrund (optional)",
 } satisfies AgentAdminMessages;

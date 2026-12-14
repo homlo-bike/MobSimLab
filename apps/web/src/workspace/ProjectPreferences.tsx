@@ -106,7 +106,7 @@ export function ProjectPreferences({
   onRecalculate?: (() => void) | null;
   /** Open another tab (the Update links of Saved project files). */
   onTab?: (tab: Tab) => void;
-  /** The Project chat section: whether the agents chat has one shared tab for every member and their agents. */
+  /** The Project chat section, in the Chat group: who the shared tab is open to, and the summary agents. */
   chatSharing?: ReactNode;
 }) {
   const { t } = useI18n();
@@ -467,7 +467,7 @@ export function ProjectPreferences({
       ),
     },
     ...(chatSharing
-      ? [{ id: "chat", group: "project", title: "agentChat.sharedTitle", node: chatSharing } as const]
+      ? [{ id: "chat", group: "chat", title: "agentChat.sharedTitle", node: chatSharing } as const]
       : []),
     // Older servers do not know the setting (the field is absent from the project).
     ...(typeof api.setViewersComment === "function" && project.viewersComment !== undefined
@@ -496,6 +496,7 @@ export function ProjectPreferences({
 /** The groups of Project preferences, in the order the navigation lists them. */
 const GROUPS = [
   { id: "project", title: "prefs.project" },
+  { id: "chat", title: "agentChat.tabShared" },
   { id: "network", title: "prefs.groupNetwork" },
   { id: "vehicles", title: "prefs.groupVehicles" },
   { id: "demand", title: "prefs.groupDemand" },
@@ -622,50 +623,52 @@ function PreferencesLayout({
                 />
               </div>
               <ul className="m-0 mt-2 flex list-none gap-1.5 overflow-x-auto p-0 pb-1 md:mt-3 md:flex-col md:gap-0.5 md:overflow-visible md:pb-0">
-                {GROUPS.map((g) => {
-                  const current = !searching && g.id === group;
-                  const n = searching ? count(g.id) : 0;
-                  return (
-                    <li key={g.id} className="shrink-0">
-                      <button
-                        type="button"
-                        aria-current={current ? "true" : undefined}
-                        onClick={() => setGroup(g.id)}
-                        className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
-                          current
-                            ? "border-slate-800 bg-slate-800 font-semibold text-white"
-                            : searching && n === 0
-                              ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
-                              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
-                        }`}
-                      >
-                        <span className="flex-1">{t(g.title)}</span>
-                        {searching && n > 0 && (
-                          <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
-                            {n}
-                          </span>
+                {GROUPS.filter((g) => g.id !== "chat" || sections.some((s) => s.group === "chat")).map(
+                  (g) => {
+                    const current = !searching && g.id === group;
+                    const n = searching ? count(g.id) : 0;
+                    return (
+                      <li key={g.id} className="shrink-0">
+                        <button
+                          type="button"
+                          aria-current={current ? "true" : undefined}
+                          onClick={() => setGroup(g.id)}
+                          className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
+                            current
+                              ? "border-slate-800 bg-slate-800 font-semibold text-white"
+                              : searching && n === 0
+                                ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
+                                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
+                          }`}
+                        >
+                          <span className="flex-1">{t(g.title)}</span>
+                          {searching && n > 0 && (
+                            <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
+                              {n}
+                            </span>
+                          )}
+                        </button>
+                        {current && (
+                          <ul className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block">
+                            {sections
+                              .filter((s) => s.group === g.id)
+                              .map((s) => (
+                                <li key={s.id}>
+                                  <button
+                                    type="button"
+                                    onClick={() => jump(s.id)}
+                                    className="block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                  >
+                                    {t(s.title)}
+                                  </button>
+                                </li>
+                              ))}
+                          </ul>
                         )}
-                      </button>
-                      {current && (
-                        <ul className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block">
-                          {sections
-                            .filter((s) => s.group === g.id)
-                            .map((s) => (
-                              <li key={s.id}>
-                                <button
-                                  type="button"
-                                  onClick={() => jump(s.id)}
-                                  className="block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                                >
-                                  {t(s.title)}
-                                </button>
-                              </li>
-                            ))}
-                        </ul>
-                      )}
-                    </li>
-                  );
-                })}
+                      </li>
+                    );
+                  },
+                )}
               </ul>
             </nav>
             <div className="min-w-0 max-w-3xl flex-1">

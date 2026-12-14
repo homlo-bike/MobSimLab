@@ -104,6 +104,7 @@ import {
   SyncIcon,
   TableIcon,
   UndoIcon,
+  MenuIcon,
   WarningIcon,
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
@@ -133,6 +134,9 @@ import {
   type Chapter,
   chapterFrom,
   chaptersOf,
+  type ChapterDraft,
+  splitDraft,
+  withDraft,
   showView,
   type StoryDoc,
   viewOf,
@@ -354,6 +358,14 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
+  // On a phone the side panel is behind the menu button in the top bar; Escape closes it.
+  const [panelShown, setPanelShown] = useState(false);
+  useEffect(() => {
+    if (!panelShown) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panelShown]);
   // What the Tables tab's sections work out and hand to each other (costs, benefits, fares, energy).
   const {
     costInfo,
@@ -994,7 +1006,12 @@ export function Workspace({
   // The story map (#290): on the Story tab the chapter open shows its own layer list. Owners and Editors change
   // that chapter's layers in Map layers; others (and anyone while presenting) change them until another chapter.
   const storyDoc = drawings.doc<StoryDoc>("story");
-  const chapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
+  // A chapter just added is saved only once its title or text is written.
+  const [storyDraft, setStoryDraft] = useState<ChapterDraft | null>(null);
+  const madeChapter = useRef<Chapter | null>(null);
+  useEffect(() => setStoryDraft(null), [projectId]);
+  const savedChapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
+  const chapters = useMemo(() => withDraft(savedChapters, storyDraft), [savedChapters, storyDraft]);
   const storyChapter = tab === "story" ? (chapters.find((c) => c.id === storyPick) ?? null) : null;
   const chapterStack = useMemo(
     () => (storyChapter ? asLayerStack(storyChapter.layers) : null),
@@ -1003,7 +1020,17 @@ export function Workspace({
   const stack = (storyChapter && storyLocal) ?? chapterStack ?? ownStack;
   const saveChapters =
     editable && drawings.loaded
-      ? (next: Chapter[]) => drawings.set("story", { chapters: next } satisfies StoryDoc)
+      ? (next: Chapter[]) => {
+          // The chapter "Add chapter" just made is unwritten too.
+          const made = madeChapter.current;
+          madeChapter.current = null;
+          const at = made ? next.findIndex((c) => c.id === made.id) : -1;
+          const before = storyDraft ?? (made && at >= 0 ? { chapter: made, at } : null);
+          const { save, draft } = splitDraft(next, before);
+          setStoryDraft(draft);
+          if (JSON.stringify(save) !== JSON.stringify(savedChapters))
+            drawings.set("story", { chapters: save } satisfies StoryDoc);
+        }
       : undefined;
   const stackSink = useRef<((next: LayerStack) => void) | undefined>(undefined);
   stackSink.current = storyChapter
@@ -1375,7 +1402,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.undo")}
-                  title={`${t("undo.undo")} (${MOD_KEY}Z)`}
+                  data-hover-label={`${t("undo.undo")} (${MOD_KEY}Z)`}
                   disabled={!drawings.canUndo}
                   onClick={drawings.undo}
                 >
@@ -1385,7 +1412,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.redo")}
-                  title={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
+                  data-hover-label={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
                   disabled={!drawings.canRedo}
                   onClick={drawings.redo}
                 >
@@ -1396,6 +1423,18 @@ export function Workspace({
             <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
+            {hasPanel && (
+              <button
+                type="button"
+                className="icon-btn md:hidden"
+                aria-label={tabLabel(pluginTab ? pluginTab.id : tab)}
+                aria-expanded={panelShown}
+                aria-controls="side-panel"
+                onClick={() => setPanelShown((v) => !v)}
+              >
+                <MenuIcon />
+              </button>
+            )}
           </>
         )
       }
@@ -1579,6 +1618,15 @@ export function Workspace({
             { label: t("save.keepMine"), run: drawings.keepMine },
             { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
           ]}
+        />
+      )}
+      {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (
+        <ConsoleNotice
+          id="agentChat.noKeeper"
+          kind="warning"
+          source={t("agentChat.tab")}
+          text={t("agentChat.keeper.missing")}
+          actions={[{ label: t("agentChat.keeper.choose"), run: () => onTab("preferences"), primary: true }]}
         />
       )}
       {drawings.loadError && (
@@ -2040,16 +2088,30 @@ export function Workspace({
           </p>
         )}
 
+        {hasPanel && panelShown && (
+          <div
+            className="fixed inset-0 z-40 bg-slate-900/30 md:hidden"
+            aria-hidden="true"
+            onClick={() => setPanelShown(false)}
+          />
+        )}
         {hasPanel && (
           <aside
+            id="side-panel"
             aria-label={panelLabel}
             data-tour="panel"
-            className={`flex max-h-[55%] shrink-0 flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.12)] md:max-h-none md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
           >
-            <div
-              className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 md:hidden"
-              aria-hidden="true"
-            />
+            <div className="flex shrink-0 justify-end p-1 md:hidden">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t("common.close")}
+                onClick={() => setPanelShown(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
             {tab === "simulator" && (
               <ViewSwitch<SimView>
                 label={tabLabel("simulator")}
@@ -2183,7 +2245,11 @@ export function Workspace({
                     onPick={setStoryPick}
                     onPresent={startStory}
                     onChapters={saveChapters}
-                    newChapter={map ? (title) => chapterFrom(viewOf(map), stack, title) : undefined}
+                    newChapter={
+                      map
+                        ? (title) => (madeChapter.current = chapterFrom(viewOf(map), stack, title))
+                        : undefined
+                    }
                     onView={
                       map && saveChapters
                         ? (id, use) =>
@@ -2366,7 +2432,6 @@ function SaveStatus({
       <button
         type="button"
         className={`icon-btn shrink-0 ${colour}`}
-        title={`${text} · ${t("save.retry")}`}
         aria-label={`${text} · ${t("save.retry")}`}
         data-tour="save"
         onClick={onRetry}

@@ -59,7 +59,7 @@ export const populationTe = {
   "pop.upload.noZones": "ముందుగా మండల ఐడీ ఫీల్డ్ ఉన్న GeoJSON మండలాలను అప్‌లోడ్ చేయండి.",
   "pop.upload.send": "అప్‌లోడ్ చేయండి",
   "pop.upload.sending": "ఫైల్ అప్‌లోడ్ చేసి చదువుతోంది…",
-  "pop.layers.title": "జనాభా పొరలు",
+  "pop.layers.title": "జనాభా పొర",
   "pop.layers.none": "ఇంకా జనాభా పొరలు లేవు.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

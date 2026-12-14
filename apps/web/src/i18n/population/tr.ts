@@ -59,7 +59,7 @@ export const populationTr = {
   "pop.upload.noZones": "Önce bölge kimliği alanı olan GeoJSON bölgeleri yükleyin.",
   "pop.upload.send": "Yükle",
   "pop.upload.sending": "Dosya yükleniyor ve okunuyor…",
-  "pop.layers.title": "Nüfus katmanları",
+  "pop.layers.title": "Nüfus katmanı",
   "pop.layers.none": "Henüz nüfus katmanı yok.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

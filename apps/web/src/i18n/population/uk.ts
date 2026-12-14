@@ -59,7 +59,7 @@ export const populationUk = {
   "pop.upload.noZones": "Спершу завантажте зони GeoJSON з полем ідентифікатора зони.",
   "pop.upload.send": "Завантажити",
   "pop.upload.sending": "Завантаження і читання файлу…",
-  "pop.layers.title": "Шари населення",
+  "pop.layers.title": "Шар населення",
   "pop.layers.none": "Шарів населення ще немає.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

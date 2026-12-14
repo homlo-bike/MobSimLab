@@ -98,6 +98,8 @@ export interface OverpassFetchResult {
   tiles: number;
   bytes: number;
   cachedTiles: number;
+  /** The servers that answered the tiles fetched now (cached tiles name none). */
+  servers: string[];
 }
 
 /**
@@ -121,6 +123,7 @@ export async function fetchArea(
   let cachedTiles = 0;
   const files: string[] = [];
   const stamps: string[] = [];
+  const servers = new Set<string>();
   while (queue.length) {
     await o.checkCancelled?.();
     const b = queue.shift()!;
@@ -140,7 +143,7 @@ export async function fetchArea(
     if (xml === null) {
       let failure: string | null;
       try {
-        xml = await client.run(query, o.signal);
+        xml = await client.run(query, o.signal, (endpoint) => servers.add(endpoint));
         failure = runtimeError(xml);
       } catch (e) {
         const tooBig = e instanceof OverpassError && (e.status === 504 || /too large/.test(e.message));
@@ -170,5 +173,5 @@ export async function fetchArea(
     await o.progress?.(done, total);
   }
   stamps.sort();
-  return { files, dataTimestamp: stamps[0] ?? null, tiles: done, bytes, cachedTiles };
+  return { files, dataTimestamp: stamps[0] ?? null, tiles: done, bytes, cachedTiles, servers: [...servers] };
 }

@@ -45,12 +45,10 @@ export const agentAdminUk = {
   "bulk.select": "Вибрати {name}",
   "bulk.selected": "Вибрано: {count}",
   "bulk.delete": "Видалити вибрані",
-  "bulk.deleteUsers": "Видалити вибраних людей ({count})? Вони більше не зможуть увійти.",
+  "bulk.deleteUsers": "Видалити людей ({count})? Вони більше не зможуть увійти.",
   "bulk.disconnect": "Від'єднати вибрані",
-  "bulk.disconnectAgents":
-    "Від'єднати вибраних агентів ({count})? Вони одразу зупиняться, і знадобиться нове підключення.",
+  "bulk.disconnectAgents": "Від'єднати агентів ({count})? Вони одразу зупиняться.",
   "bulk.revoke": "Відкликати вибрані",
-  "bulk.revokeTokens":
-    "Відкликати вибрані токени ({count})? Скрипти, що їх використовують, одразу перестануть працювати.",
+  "bulk.revokeTokens": "Відкликати токени ({count})? Скрипти, що їх використовують, одразу зупиняться.",
   "bulk.reason": "Причина для аудиту (необов'язково)",
 } satisfies AgentAdminMessages;

@@ -59,7 +59,7 @@ export const populationPl = {
   "pop.upload.noZones": "Najpierw prześlij strefy GeoJSON z polem identyfikatora strefy.",
   "pop.upload.send": "Prześlij",
   "pop.upload.sending": "Przesyłanie i odczyt pliku…",
-  "pop.layers.title": "Warstwy ludności",
+  "pop.layers.title": "Warstwa ludności",
   "pop.layers.none": "Brak warstw ludności.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

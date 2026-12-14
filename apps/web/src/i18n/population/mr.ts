@@ -59,7 +59,7 @@ export const populationMr = {
   "pop.upload.noZones": "आधी झोन आयडी फील्डसह GeoJSON झोन अपलोड करा.",
   "pop.upload.send": "अपलोड करा",
   "pop.upload.sending": "फाइल अपलोड करून वाचली जात आहे…",
-  "pop.layers.title": "लोकसंख्येचे स्तर",
+  "pop.layers.title": "लोकसंख्येचा स्तर",
   "pop.layers.none": "अजून लोकसंख्या स्तर नाहीत.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

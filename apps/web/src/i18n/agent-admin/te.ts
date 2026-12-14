@@ -43,14 +43,12 @@ export const agentAdminTe = {
   "agentOffer.confirm": "అంగీకరించి టోకెన్ చూపించు",
   "bulk.selectAll": "అన్నీ ఎంచుకో",
   "bulk.select": "{name} ఎంచుకో",
-  "bulk.selected": "ఎంచుకున్నవి: {count}",
+  "bulk.selected": "{count} ఎంచుకున్నవి",
   "bulk.delete": "ఎంచుకున్నవి తొలగించు",
-  "bulk.deleteUsers": "ఎంచుకున్న వ్యక్తులను ({count}) తొలగించాలా? వారు ఇక సైన్ ఇన్ చేయలేరు.",
+  "bulk.deleteUsers": "{count} మంది వ్యక్తులను తొలగించాలా? వారు ఇక సైన్ ఇన్ చేయలేరు.",
   "bulk.disconnect": "ఎంచుకున్నవి డిస్‌కనెక్ట్ చేయి",
-  "bulk.disconnectAgents":
-    "ఎంచుకున్న ఏజెంట్‌లను ({count}) డిస్‌కనెక్ట్ చేయాలా? అవి వెంటనే ఆగిపోతాయి, కొత్త కనెక్షన్ అవసరం.",
+  "bulk.disconnectAgents": "{count} ఏజెంట్‌లను డిస్‌కనెక్ట్ చేయాలా? అవి వెంటనే ఆగిపోతాయి.",
   "bulk.revoke": "ఎంచుకున్నవి రద్దు చేయి",
-  "bulk.revokeTokens":
-    "ఎంచుకున్న టోకెన్‌లను ({count}) రద్దు చేయాలా? వాటిని వాడే స్క్రిప్ట్‌లు వెంటనే పనిచేయడం ఆపేస్తాయి.",
+  "bulk.revokeTokens": "{count} టోకెన్‌లను రద్దు చేయాలా? వాటిని వాడే స్క్రిప్ట్‌లు వెంటనే ఆగిపోతాయి.",
   "bulk.reason": "ఆడిట్ కారణం (ఐచ్ఛికం)",
 } satisfies AgentAdminMessages;
