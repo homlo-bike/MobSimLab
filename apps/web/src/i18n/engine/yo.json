@@ -411,6 +411,7 @@
   "rail.plan.no_train": "kò sí ọkọ̀ ojú irin: {reason}",
   "rail.plan.no_train_for_siding": "kò sí ojú irin ìdúró òru tó ní ọkọ̀ ojú irin láti mú wá sí ojú irin ẹ̀gbẹ́ ibùdókọ̀ ìparí {track} ní àkókò",
   "rail.plan.no_trips": "Kò sí ìrìn láàrin {from} àti {to}.",
+  "rail.plan.no_turn_track": "{station}: kò sí ojú irin tí ọkọ̀ ojú irin ti lè yí padà.",
   "rail.plan.no_way_on": "ọkọ̀ ojú irin láti {track} dé {to} láìsí ọ̀nà síwájú láti bẹ̀rẹ̀ ìrìn náà",
   "rail.plan.not_stabled": "Ọkọ̀ ojú irin {train} sùn mọ́jú ní {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Pẹpẹ {platform} kò ní ipò nínú àpẹrẹ; a gbé e sí àárín {station}.",

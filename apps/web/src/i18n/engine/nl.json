@@ -411,6 +411,7 @@
   "rail.plan.no_train": "geen trein: {reason}",
   "rail.plan.no_train_for_siding": "geen nachtopstelspoor heeft op tijd een trein om naar het zijspoor {track} bij het eindstation te brengen",
   "rail.plan.no_trips": "Geen ritten tussen {from} en {to}.",
+  "rail.plan.no_turn_track": "{station}: geen spoor waar een trein kan keren.",
   "rail.plan.no_way_on": "een trein vanaf {track} bereikt {to} zonder verdere weg om de rit te beginnen",
   "rail.plan.not_stabled": "Trein {train} staat 's nachts bij {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Perron {platform} heeft geen positie in het ontwerp; geplaatst in het midden van {station}.",

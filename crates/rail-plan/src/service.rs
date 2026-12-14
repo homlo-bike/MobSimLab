@@ -13,13 +13,13 @@ use rail_dynamics::TrainParams;
 use rail_model::topology::{import_json, ImportOptions, StorageRole};
 use rail_model::{Model, TrackUse};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use crate::line::resolve;
 use crate::path::{departure_routes, find_path, reached_stations, Candidate, Place};
 use crate::{
     journey_timetable, plan, Band, Call, Chain, Issue, LineSpec, Pick, PlanParams, RouteInfo,
-    RunKind,
+    RunKind, Short, ShortTrips,
 };
 
 /// A train type from the vehicle catalogue, as the editor sends it.
@@ -108,6 +108,20 @@ pub struct ServiceLine {
     /// runs. A band may reach past `last_s`. Times are s after midnight of the service day.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bands: Vec<Band>,
+    /// Short turns: some trips from the first terminal turn back at a station before the last
+    /// one and go back the way they came.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub short_turns: Vec<ServiceShortTurn>,
+}
+
+/// A short turn of a service line.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ServiceShortTurn {
+    /// The station the trips turn back at, as an index into the line's `stations`: after the
+    /// first and before the last, and before the first reversal (`reverse_at`).
+    pub at: usize,
+    /// Which trips turn there.
+    pub trips: ShortTrips,
 }
 
 fn one() -> u32 {
@@ -534,6 +548,37 @@ pub fn line_parts(l: &ServiceLine, spec: LineSpec) -> Vec<LineSpec> {
         .collect()
 }
 
+/// Purpose: the planner's lines for an editor line's short turns, one per short turn whose
+/// station lies after the first terminal and before the last one and the first reversal, and
+/// whose trips are usable: the line's calls from the first terminal to that station.
+/// Inputs: the editor line, its planner line ([`line_spec_with_roles`]) and that line's index
+/// among the plan's lines. Output: the lines, in the order of the short turns.
+pub fn short_specs(l: &ServiceLine, spec: &LineSpec, main: usize) -> Vec<LineSpec> {
+    let n = spec.calls.len();
+    let end = l
+        .reverse_at
+        .iter()
+        .copied()
+        .filter(|&i| i > 0)
+        .min()
+        .unwrap_or(n - 1)
+        .min(n - 1);
+    l.short_turns
+        .iter()
+        .filter(|t| t.at > 0 && t.at < end && t.trips.usable())
+        .map(|t| LineSpec {
+            calls: spec.calls[..=t.at].to_vec(),
+            bands: Vec::new(),
+            chain: None,
+            short: Some(Short {
+                of: main,
+                trips: t.trips,
+            }),
+            ..spec.clone()
+        })
+        .collect()
+}
+
 /// Purpose: the planner's line from an editor line.
 /// Inputs: the line and the compiled model (for the storage tracks and terminal platforms).
 /// Trains stable on the design's storage tracks; without any, in the terminal platforms overnight.
@@ -607,13 +652,16 @@ pub fn line_spec_with_roles(
         return_offset_s: None,
         priority: mode_priority(&l.mode),
         chain: None,
+        short: None,
     }
 }
 
 /// Purpose: which line an issue belongs to (trip and run names start with the line id and `-`).
 fn issue_line(issue: &Issue, ids: &[&str]) -> Option<usize> {
     let name = match issue {
-        Issue::NoPath { line, .. } => return ids.iter().position(|i| i == line),
+        Issue::NoPath { line, .. } | Issue::NoTurnTrack { line, .. } => {
+            return ids.iter().position(|i| i == line)
+        }
         Issue::Unplaced { trip, .. } => trip,
         Issue::Shifted { run, .. } => run,
         Issue::PlatformChange { trip, .. } => trip,
@@ -704,6 +752,9 @@ fn issue_text(issue: &Issue, names: &PlatformNames) -> Msg {
             track = track,
             km = format!("{km:.0}")
         ),
+        Issue::NoTurnTrack { station, .. } => {
+            msg!("rail.plan.no_turn_track", station = station)
+        }
         Issue::NotStabled {
             vehicle,
             at,
@@ -871,15 +922,29 @@ pub fn publish_service_with(
         params.max_overtake_wait_s = v;
     }
     // A line whose trains reverse on the way is planned as its parts, and published as one line.
+    // Each short turn is planned as a line of its own from the first terminal to its station,
+    // and published with the line.
     let mut part_of: Vec<usize> = Vec::new();
     let mut plan_specs: Vec<LineSpec> = Vec::new();
     for (i, (l, spec)) in lines.iter().zip(&specs).enumerate() {
+        let main = plan_specs.len();
         for part in line_parts(l, spec.clone()) {
             part_of.push(i);
             plan_specs.push(part);
         }
+        for s in short_specs(l, spec, main) {
+            part_of.push(i);
+            plan_specs.push(s);
+        }
     }
     let mut p = plan(&m, &plan_specs, &params)?;
+    // Runs of the short turns' lines: the line's figures (running times, stations) are those of
+    // its whole trips.
+    let short_run: Vec<bool> = p
+        .runs
+        .iter()
+        .map(|r| plan_specs[r.line].short.is_some())
+        .collect();
     for r in &mut p.runs {
         r.line = part_of[r.line];
     }
@@ -912,6 +977,13 @@ pub fn publish_service_with(
                     .iter()
                     .filter(move |r| r.line == i && r.kind == RunKind::Service)
             };
+            let short_names: HashSet<&str> = p
+                .runs
+                .iter()
+                .zip(&short_run)
+                .filter(|(r, &short)| r.line == i && short)
+                .map(|(r, _)| r.name.as_str())
+                .collect();
             // The parts of a trip that reverses on the way, by the trip, in running order.
             let mut whole: BTreeMap<&str, Vec<&crate::PlannedRun>> = BTreeMap::new();
             for r in service() {
@@ -923,7 +995,9 @@ pub fn publish_service_with(
             let earliest = |dir: u8| {
                 whole
                     .values()
-                    .filter(|parts| parts[0].direction == dir)
+                    .filter(|parts| {
+                        parts[0].direction == dir && !short_names.contains(parts[0].name.as_str())
+                    })
                     .min_by(|a, b| a[0].depart_s().total_cmp(&b[0].depart_s()))
             };
             let first = |dir: u8| {

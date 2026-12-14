@@ -628,6 +628,8 @@ export const editorsFa = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "سفرها از ایستگاه نخست در ایستگاهی پیش از انتها برمی‌گردند و از همان راهی که آمده‌اند بازمی‌گردند.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

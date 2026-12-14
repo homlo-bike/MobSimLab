@@ -696,6 +696,8 @@ export const editorsUk = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Рейси від першої станції розвертаються на станції до кінцевої й повертаються тим самим шляхом.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

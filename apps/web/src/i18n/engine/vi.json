@@ -411,6 +411,7 @@
   "rail.plan.no_train": "không có tàu: {reason}",
   "rail.plan.no_train_for_siding": "không có đường ray đỗ qua đêm nào có tàu để đưa đến đường nhánh ở ga cuối {track} kịp giờ",
   "rail.plan.no_trips": "Không có chuyến nào giữa {from} và {to}.",
+  "rail.plan.no_turn_track": "{station}: không có đường ray nào để tàu quay đầu.",
   "rail.plan.no_way_on": "tàu từ {track} đến {to} nhưng không có đường đi tiếp để bắt đầu chuyến",
   "rail.plan.not_stabled": "Tàu {train} đỗ qua đêm tại {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Sân ga {platform} không có vị trí trong thiết kế; đặt ở giữa {station}.",

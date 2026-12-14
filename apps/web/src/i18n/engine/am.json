@@ -411,6 +411,7 @@
   "rail.plan.no_train": "ባቡር የለም፡ {reason}",
   "rail.plan.no_train_for_siding": "ወደ መጨረሻ ጣቢያው የጎን ሐዲድ {track} በጊዜው የሚመጣ ባቡር ያለው የሌሊት ማቆሚያ ሐዲድ የለም",
   "rail.plan.no_trips": "በ{from} እና በ{to} መካከል ጉዞዎች የሉም።",
+  "rail.plan.no_turn_track": "{station}፦ ባቡር የሚመለስበት ሐዲድ የለም።",
   "rail.plan.no_way_on": "ከ{track} የሚመጣ ባቡር ጉዞውን ለመጀመር ቀጣይ መንገድ ሳይኖረው {to} ይደርሳል",
   "rail.plan.not_stabled": "ባቡር {train} ሌሊቱን በ{at} ያሳልፋል፡ {reason}።",
   "rail.plan.note.platform_estimated": "መድረክ {platform} በንድፉ ውስጥ ቦታ የለውም፤ በ{station} መሃል ተቀምጧል።",

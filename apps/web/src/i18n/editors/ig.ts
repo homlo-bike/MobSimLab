@@ -627,6 +627,8 @@ export const editorsIg = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Njem site n'ọdụ mbụ na-atụgharị n'otu ọdụ tupu njedebe wee laghachi n'ụzọ ha si bịa.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

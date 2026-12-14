@@ -215,6 +215,7 @@ fn trains_from_a_siding_beyond_a_terminal_run_straight_on_into_service() {
         reverse_at: Vec::new(),
         reverse_s: None,
         bands: Vec::new(),
+        short_turns: Vec::new(),
     };
     let out = rail_plan::publish_service(&serde_json::to_string(&t).unwrap(), &[line], "weekday")
         .unwrap();
@@ -284,6 +285,7 @@ fn a_train_ending_at_a_terminal_puts_away_straight_on_into_the_siding_beyond_it(
         reverse_at: Vec::new(),
         reverse_s: None,
         bands: Vec::new(),
+        short_turns: Vec::new(),
     };
     let spec = rail_plan::line_spec_with_roles(&line, &m, &imp.storage_roles);
     let p = rail_plan::plan(&m, &[spec], &rail_plan::PlanParams::default()).unwrap();
@@ -353,6 +355,7 @@ fn sample_line(net: &rail_design::Network, headway_s: f64) -> (Model, rail_plan:
         reverse_at: Vec::new(),
         reverse_s: None,
         bands: Vec::new(),
+        short_turns: Vec::new(),
     };
     let spec = rail_plan::line_spec_with_roles(&line, &m, &imp.storage_roles);
     (m, spec)

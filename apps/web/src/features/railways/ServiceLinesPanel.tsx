@@ -6,7 +6,7 @@ import { useCommentFocus } from "../comments/focus";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import { fmtM, fmtTime } from "./modes";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
-import type { NightBand } from "../street-lines/serviceBands";
+import type { NightBand, ShortTurnTrips } from "../street-lines/serviceBands";
 import { type DayService, editDay, hasOwnDay, railWeekday, shownDay, withDay } from "../timetables/dayTypes";
 import { type DayTypeId, serviceDayFor, type ServiceCalendar } from "../../workspace/calendar";
 import { Notes, Num, Row, Section } from "./panelControls";
@@ -24,6 +24,7 @@ import {
   updateLine,
   withStopDwell,
   reversesAt,
+  turnStations,
   withReversal,
 } from "./serviceLines";
 import { shiftText, TimeDistanceGraph } from "./TimeDistanceGraph";
@@ -38,7 +39,15 @@ import {
 } from "./platformAccess";
 import { paramNumber, usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
-import type { CatalogueTrain, LonLat, Network, RailView, ServiceLine, ServicePublication } from "./types";
+import type {
+  CatalogueTrain,
+  LonLat,
+  Network,
+  RailShortTurn,
+  RailView,
+  ServiceLine,
+  ServicePublication,
+} from "./types";
 import { JobProgress } from "../../shell/JobProgress";
 import { useConsoleMessage } from "../../shell/messageConsole";
 import { withUnit } from "../../i18n/units";
@@ -686,6 +695,17 @@ function LineEditor({
       </Row>
       <p className="text-xs text-slate-500">{peaks && t("rail.line.peaks", { peaks })}</p>
       <RailBands bands={shown.bands ?? []} onBands={setBands} />
+      <RailShortTurns
+        turns={l.short_turns ?? []}
+        stops={turnStations(l).map((id) => ({ id, name: name(id) }))}
+        onTurns={(turns) =>
+          set((x) => {
+            const out = { ...x };
+            delete out.short_turns;
+            return turns.length ? { ...out, short_turns: turns } : out;
+          })
+        }
+      />
       <Row label={t("rail.line.dwell")}>
         <Num
           label={t("rail.line.dwell")}
@@ -1090,6 +1110,122 @@ function RailBands({ bands, onBands }: { bands: NightBand[]; onBands: (b: NightB
       >
         {t("street.addBand")}
       </button>
+    </>
+  );
+}
+
+/**
+ * Purpose: a rail line's short turns (the street lines' texts): for each, the station its trips turn back at and
+ * which trips do, with Add short turn and Delete short turn. Inputs: the short turns, the stations they can turn
+ * at (id and name) and the change handler. Side effects: none; changes go through `onTurns`.
+ */
+function RailShortTurns({
+  turns,
+  stops,
+  onTurns,
+}: {
+  turns: RailShortTurn[];
+  stops: { id: number; name: string }[];
+  onTurns: (t: RailShortTurn[]) => void;
+}) {
+  const { t } = useI18n();
+  const setTurn = (i: number, patch: Partial<RailShortTurn>) =>
+    onTurns(turns.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+  const which = (x: ShortTurnTrips) => ("every" in x ? String(x.every) : "share" in x ? "share" : "window");
+  return (
+    <>
+      <h4 className="mt-1 font-medium">{t("street.shortTurns")}</h4>
+      <p className="text-xs text-slate-500">{t("rail.line.shortTurnsHint")}</p>
+      {turns.map((x, i) => (
+        <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
+          <Row label={t("street.turnAt")}>
+            <select
+              aria-label={t("street.turnAt")}
+              value={x.at}
+              onChange={(e) => setTurn(i, { at: Number(e.target.value) })}
+              className="max-w-40 rounded border border-slate-300 bg-slate-50 p-1"
+            >
+              {!stops.some((s) => s.id === x.at) && <option value={x.at}>{x.at}</option>}
+              {stops.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </Row>
+          <Row label={t("street.whichTrips")}>
+            <select
+              aria-label={t("street.whichTrips")}
+              value={which(x.trips)}
+              onChange={(e) => {
+                const v = e.target.value;
+                setTurn(i, {
+                  trips:
+                    v === "window"
+                      ? { fromMin: 7 * 60, toMin: 9 * 60 }
+                      : v === "share"
+                        ? { share: 0.3 }
+                        : { every: Number(v) as 2 | 3 | 4 },
+                });
+              }}
+              className="rounded border border-slate-300 bg-slate-50 p-1"
+            >
+              {(["2", "3", "4"] as const).map((n) => (
+                <option key={n} value={n}>
+                  {t(`street.every${n}`)}
+                </option>
+              ))}
+              <option value="share">{t("street.shareOfTrips")}</option>
+              <option value="window">{t("street.extraInWindow")}</option>
+            </select>
+          </Row>
+          {"share" in x.trips && (
+            <Row label={t("street.share")}>
+              <Num
+                label={t("street.share")}
+                unit="%"
+                min={0}
+                value={Math.round(x.trips.share * 1000) / 10}
+                onChange={(v) => setTurn(i, { trips: { share: Math.min(100, Math.max(0, v)) / 100 } })}
+              />
+            </Row>
+          )}
+          {"fromMin" in x.trips && (
+            <>
+              <Row label={t("street.windowFrom")}>
+                <TimeInput
+                  label={t("street.windowFrom")}
+                  value={x.trips.fromMin}
+                  onChange={(v) => "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, fromMin: v } })}
+                />
+              </Row>
+              <Row label={t("street.windowTo")}>
+                <TimeInput
+                  label={t("street.windowTo")}
+                  value={x.trips.toMin}
+                  onChange={(v) => "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, toMin: v } })}
+                />
+              </Row>
+            </>
+          )}
+          <button
+            type="button"
+            className="self-end text-xs text-slate-500 hover:text-red-700"
+            onClick={() => onTurns(turns.filter((_, k) => k !== i))}
+          >
+            {t("street.deleteShortTurn")}
+          </button>
+        </fieldset>
+      ))}
+      {stops.length > 0 && (
+        <button
+          type="button"
+          className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
+          onClick={() => onTurns([...turns, { at: stops[0]!.id, trips: { every: 2 } }])}
+        >
+          {t("street.addShortTurn")}
+        </button>
+      )}
     </>
   );
 }

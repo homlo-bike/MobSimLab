@@ -655,6 +655,8 @@ export const editorsSw = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Safari kutoka kituo cha kwanza hugeuka kwenye kituo kabla ya mwisho na kurudi njia ileile zilikotoka.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

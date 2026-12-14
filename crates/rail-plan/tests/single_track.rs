@@ -86,6 +86,7 @@ fn line(headway_s: f64) -> ServiceLine {
         reverse_at: Vec::new(),
         reverse_s: None,
         bands: Vec::new(),
+        short_turns: Vec::new(),
     }
 }
 

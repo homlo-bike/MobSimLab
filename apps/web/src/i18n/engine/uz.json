@@ -411,6 +411,7 @@
   "rail.plan.no_train": "poyezd yoʻq: {reason}",
   "rail.plan.no_train_for_siding": "hech bir tungi turish yoʻlida oxirgi stansiyadagi {track} tupik yoʻliga oʻz vaqtida olib boriladigan poyezd yoʻq",
   "rail.plan.no_trips": "{from} va {to} orasida qatnovlar yoʻq.",
+  "rail.plan.no_turn_track": "{station}: poyezd orqaga burila oladigan yo‘l yo‘q.",
   "rail.plan.no_way_on": "{track} dan kelgan poyezd {to} ga yetadi, lekin qatnovni boshlash uchun oldinga yoʻl yoʻq",
   "rail.plan.not_stabled": "{train} poyezdi tunda {at} da qoladi: {reason}.",
   "rail.plan.note.platform_estimated": "{platform} platformasining loyihada joyi yoʻq; {station} ning oʻrtasiga qoʻyildi.",
