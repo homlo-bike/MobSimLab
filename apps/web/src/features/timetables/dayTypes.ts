@@ -8,7 +8,7 @@ import { serviceDayFor } from "../../workspace/calendar";
 import type { ServiceDay } from "../journey-planner/network";
 import type { EngineServiceLine, ServiceLine } from "../railways/types";
 import { fullTiming, type Timing } from "../street-lines/modes";
-import type { NightBand } from "../street-lines/serviceBands";
+import { type NightBand, timingBands } from "../street-lines/serviceBands";
 
 /** Day types a line can set its own service for (weekday is the line's own times). */
 export type OtherDayType = Exclude<DayTypeId, "weekday">;
@@ -19,7 +19,9 @@ export interface DayService {
   lastMin: number;
   peakHeadwayMin: number;
   offPeakHeadwayMin: number;
-  /** Street lines: this day type's own night band; null: none that day; absent: the weekday's. */
+  /** Street lines: this day type's own bands ([]: none that day); absent: the weekday's. */
+  bands?: NightBand[];
+  /** The one night band saved before lines had several (null: none that day); read when `bands` is absent. */
   night?: NightBand | null;
 }
 
@@ -81,10 +83,15 @@ export function streetWeekday(t: Partial<Timing> | undefined): DayService {
 export function streetTimingFor(t: Partial<Timing> | undefined, day: DayTypeId): Timing {
   const f = fullTiming(t);
   const d = dayServiceOf(streetWeekday(f), f.days, day);
-  const night = d.night === undefined ? f.night : (d.night ?? undefined);
+  // The day type's own bands, else the weekday's.
+  const own = d.bands ?? (d.night === undefined ? undefined : d.night ? [d.night] : []);
+  const bands = own ?? timingBands(f);
+  const rest: Timing = { ...f };
+  delete rest.night;
+  delete rest.bands;
   return {
-    ...f,
-    ...(night ? { night } : {}),
+    ...rest,
+    ...(bands.length ? { bands } : {}),
     firstMin: d.firstMin,
     lastMin: d.lastMin,
     headwayMin: d.peakHeadwayMin,

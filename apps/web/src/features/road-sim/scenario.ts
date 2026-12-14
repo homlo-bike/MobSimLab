@@ -11,7 +11,7 @@ import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay } from "../journey-planner/network";
-import { fittingTurns, plannedTrips, type ShortTurn } from "../street-lines/serviceBands";
+import { fittingTurns, plannedTrips, type ShortTurn, timingBands } from "../street-lines/serviceBands";
 import { paramValue } from "../costs/params";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
@@ -54,7 +54,7 @@ export function lineTrips(
     lineServiceDay(t),
     t.headwayMin * 60,
     t.offPeakHeadwayMin * 60,
-    t.night,
+    timingBands(t),
     lineTurns(line),
   )
     .filter((x) => x.at >= from && x.at < to)

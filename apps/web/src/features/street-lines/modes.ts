@@ -27,7 +27,9 @@ export interface Timing {
   lastMin: number;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
   days?: DayServices;
-  /** The night band: its own headway between its hours, instead of the day service. Absent: no night service. */
+  /** Service bands (evening, night, ...): each its own headway between its hours, instead of the day service. */
+  bands?: NightBand[];
+  /** The one night band saved before a line could have several; read when `bands` is absent. */
   night?: NightBand;
   /** Trips that turn back before the end of the route. Absent: every trip runs the whole route. */
   shortTurns?: ShortTurn[];

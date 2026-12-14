@@ -1522,7 +1522,7 @@ describe("Street line vehicle and service", () => {
     );
   });
 
-  it("saves a night band and short turns from the Service section", async () => {
+  it("saves service bands and short turns from the Service section", async () => {
     const engine = fakeEngine();
     const onSave = vi.fn();
     const { map, handlers } = fakeMap(15);
@@ -1540,27 +1540,46 @@ describe("Street line vehicle and service", () => {
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     // The service fields show once the line has a route.
     await screen.findByLabelText("First departure");
-    fireEvent.click(screen.getByLabelText("Night service"));
+    fireEvent.click(screen.getByRole("button", { name: "Add band" }));
 
-    expect((screen.getByLabelText("Night from") as HTMLInputElement).value).toBe("23:00");
-    fireEvent.change(screen.getByLabelText("Night to"), { target: { value: "04:30" } });
-    fireEvent.change(screen.getByRole("spinbutton", { name: /Night headway/ }), { target: { value: "40" } });
+    expect((screen.getByLabelText("Band from") as HTMLInputElement).value).toBe("23:00");
+    fireEvent.change(screen.getByLabelText("Band to"), { target: { value: "04:30" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Band headway/ }), { target: { value: "40" } });
+    // A second band: the evening, every 20 min.
+    fireEvent.click(screen.getByRole("button", { name: "Add band" }));
+    fireEvent.change(screen.getAllByLabelText("Band from")[1]!, { target: { value: "19:00" } });
+    fireEvent.change(screen.getAllByLabelText("Band to")[1]!, { target: { value: "23:00" } });
+    fireEvent.change(screen.getAllByRole("spinbutton", { name: /Band headway/ })[1]!, {
+      target: { value: "20" },
+    });
     fireEvent.click(screen.getByRole("button", { name: "Add short turn" }));
-    fireEvent.change(screen.getByRole("combobox", { name: "Which trips" }), { target: { value: "window" } });
+    fireEvent.change(screen.getByRole("combobox", { name: "Which trips" }), { target: { value: "share" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Share/ }), { target: { value: "25" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add short turn" }));
+    fireEvent.change(screen.getAllByRole("combobox", { name: "Which trips" })[1]!, {
+      target: { value: "window" },
+    });
     expect((screen.getByLabelText("Window from") as HTMLInputElement).value).toBe("07:00");
     fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
     await waitFor(() => expect(onSave).toHaveBeenCalled());
     const line = onSave.mock.calls.at(-1)![0] as SavedStreetLine;
-    expect(line.timing.night).toEqual({ fromMin: 23 * 60, toMin: 4 * 60 + 30, headwayMin: 40 });
-    expect(line.timing.shortTurns).toHaveLength(1);
-    expect(line.timing.shortTurns![0]!.trips).toEqual({ fromMin: 7 * 60, toMin: 9 * 60 });
+    expect(line.timing.bands).toEqual([
+      { fromMin: 23 * 60, toMin: 4 * 60 + 30, headwayMin: 40 },
+      { fromMin: 19 * 60, toMin: 23 * 60, headwayMin: 20 },
+    ]);
+    expect(line.timing.shortTurns!.map((x) => x.trips)).toEqual([
+      { share: 0.25 },
+      { fromMin: 7 * 60, toMin: 9 * 60 },
+    ]);
 
-    // Switching night service off takes the band away; deleting the short turn leaves none.
+    // Deleting the bands and the short turns leaves none.
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     await screen.findByLabelText("First departure");
-    fireEvent.click(screen.getByLabelText("Night service"));
-    expect(screen.queryByLabelText("Night from")).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete band" })[0]!);
+    fireEvent.click(screen.getByRole("button", { name: "Delete band" }));
+    expect(screen.queryByLabelText("Band from")).toBeNull();
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete short turn" })[0]!);
     fireEvent.click(screen.getByRole("button", { name: "Delete short turn" }));
     expect(screen.queryByRole("combobox", { name: "Which trips" })).toBeNull();
   });

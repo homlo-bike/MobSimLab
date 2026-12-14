@@ -4,7 +4,14 @@
  */
 import { projectServiceDay, type ServiceDay } from "../journey-planner/network";
 import { fullTiming, type Timing } from "./modes";
-import { periodsWithNight, plannedTrips, shortCycleMin, tripsOfTurns } from "./serviceBands";
+import {
+  periodsWithNight,
+  plannedTrips,
+  shortCycleMin,
+  timingBands,
+  tripsOfTurns,
+  windowTrips,
+} from "./serviceBands";
 import { streetVehicles } from "../fleet/registry";
 import type { CatalogueVehicle, Mode, VehicleProfile } from "./types";
 
@@ -26,10 +33,10 @@ export interface DayService {
 
 /**
  * Purpose: hours, trips and vehicle-hours a weekday of a line with a circuit of `cycleMin` minutes.
- * Each direction leaves once per headway in each period (peak, off peak or the night band); a period of the
- * service day needs `ceil(cycle / headway)` vehicles on the road. Short turns: every Nth trip runs the short
- * circuit of its turn (`shortCycles`, min, by turn; absent: the whole circuit), so the period needs that share
- * of vehicles less; the extra trips of a window need `ceil(short circuit / headway)` vehicles more while it lasts.
+ * Each direction leaves once per headway in each period (peak, off peak or a band); a period of the
+ * service day needs `ceil(cycle / headway)` vehicles on the road. Short turns: every Nth trip (or a share of
+ * them) runs the short circuit of its turn (`shortCycles`, min, by turn; absent: the whole circuit), so the
+ * period needs that share of vehicles less; the extra trips of a window need `ceil(short circuit / headway)` vehicles more while it lasts.
  */
 export function dayService(
   timing: Partial<Timing> | undefined,
@@ -46,21 +53,21 @@ export function dayService(
   const turns = tripsOfTurns(t.shortTurns);
   const cycleOf = (k: number) => shortCycles[k] ?? cycleMin;
   // The share of trips each short circuit runs instead of the whole one (the first turn that picks a trip).
-  const trips = plannedTrips(day, peakS, offS, t.night, turns);
-  const regular = trips.filter((x) => x.turn === null || "every" in turns[x.turn]!.trips);
+  const trips = plannedTrips(day, peakS, offS, timingBands(t), turns);
+  const regular = trips.filter((x) => x.turn === null || !windowTrips(turns[x.turn]!.trips));
   const saved = turns.reduce((sum, s, k) => {
-    if (!("every" in s.trips)) return sum;
+    if (windowTrips(s.trips)) return sum;
     const share = regular.filter((x) => x.turn === k).length / Math.max(1, regular.length);
     return sum + share * Math.max(0, cycleMin - cycleOf(k));
   }, 0);
   let vehicleHours = 0;
-  for (const p of periodsWithNight(day, peakS, offS, t.night)) {
+  for (const p of periodsWithNight(day, peakS, offS, timingBands(t))) {
     const span = p.end_time - p.start_time;
     const vehicles = cycleMin > 0 ? Math.ceil(((cycleMin - saved) * 60) / p.headway_secs) : 0;
     vehicleHours += (vehicles * span) / 3600;
   }
   turns.forEach((s, k) => {
-    if ("every" in s.trips) return;
+    if (!windowTrips(s.trips)) return;
     const extra = trips.filter((x) => x.turn === k);
     if (!extra.length || cycleMin <= 0) return;
     const spanS = extra[extra.length - 1]!.at - extra[0]!.at + extra[0]!.headwayS;

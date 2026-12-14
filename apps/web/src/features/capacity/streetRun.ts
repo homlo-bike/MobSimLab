@@ -15,7 +15,7 @@
  * time, without traffic) and runs the rest of the circuit from there.
  */
 import { projectServiceDay, type ServiceDay } from "../journey-planner/network";
-import { fittingTurns, plannedTrips, type ShortTurn } from "../street-lines/serviceBands";
+import { fittingTurns, plannedTrips, type ShortTurn, timingBands } from "../street-lines/serviceBands";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
 import { distanceM } from "../../map/geo";
@@ -224,7 +224,7 @@ export function departures(
 ): Departure[] {
   const off = Math.max(1, Math.round(line.timing.headwayMin * 60));
   const peak = Math.max(60, Math.round(off / 2));
-  return plannedTrips(day, peak, off, line.timing.night, lineShortTurns(line))
+  return plannedTrips(day, peak, off, timingBands(line.timing), lineShortTurns(line))
     .filter((x) => x.at >= fromS && x.at < toS)
     .map((x) => ({ at: x.at, headway: x.headwayS, turn: x.turn }));
 }

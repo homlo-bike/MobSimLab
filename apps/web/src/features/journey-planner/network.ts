@@ -4,7 +4,9 @@ import {
   periodsWithNight,
   plannedTrips,
   type NightBand,
+  windowTrips,
   type ShortTurn,
+  timingBands,
   validShortTurn,
 } from "../street-lines/serviceBands";
 
@@ -100,7 +102,9 @@ export interface StreetLineInput {
   /** First and last departure, minutes after midnight; without them, the default service day. */
   firstMin?: number;
   lastMin?: number;
-  /** The night band: its own headway between its hours instead of the day service; absent: none. */
+  /** Service bands: each its own headway between its hours instead of the day service; absent: none. */
+  bands?: NightBand[];
+  /** The one night band of a line saved before lines had several; read when `bands` is absent. */
   night?: NightBand;
   /** Trips that turn back before the end of the route; absent: every trip runs the whole route. */
   shortTurns?: ShortTurn[];
@@ -168,7 +172,7 @@ export function streetLineTimetable(
         direction_id: d.direction,
         service_id: serviceId,
         stops: seq,
-        periods: periodsWithNight(day, peak, headway, line.night),
+        periods: periodsWithNight(day, peak, headway, timingBands(line)),
       });
   }
   if (!patterns.length) return null;
@@ -209,7 +213,7 @@ function addShortTurns(
   const isStop = v.points.map((p) => p.kind !== "via");
   const turns = (line.shortTurns ?? []).filter((s) => validShortTurn(s, isStop));
   if (!turns.length) return;
-  const trips = plannedTrips(day, peakS, offPeakS, line.night, turns);
+  const trips = plannedTrips(day, peakS, offPeakS, timingBands(line), turns);
   const one = (at: number) => ({
     start_time: at,
     end_time: at + 1,
@@ -217,7 +221,7 @@ function addShortTurns(
     offset_secs: at,
     kind: day.peaks.some(([a, b]) => at >= a && at < b) ? ("peak" as const) : ("off_peak" as const),
   });
-  if (turns.some((s) => "every" in s.trips)) {
+  if (turns.some((s) => !windowTrips(s.trips))) {
     const whole = trips.filter((x) => x.turn === null).map((x) => one(x.at));
     for (const p of patterns) p.periods = whole;
   }
