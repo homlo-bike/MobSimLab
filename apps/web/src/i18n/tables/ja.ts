@@ -121,15 +121,8 @@ export const tablesJa = {
   "net.problem.noTrain": "列車が選ばれていません。",
   "net.problem.noService": "まだ経路も運行間隔もありません。",
   "scn.title": "シナリオを比較",
-  "scn.intro":
-    "現在の鉄道の設計と道路路線をシナリオとして保存し、設計を変えて比較します。どのシナリオも、プロジェクトの現在の設定で計測されます。",
-  "scn.name": "シナリオ名",
   "scn.placeholder": "例：港湾メトロ",
-  "scn.save": "現在の設計を保存",
-  "scn.full":
-    "1つのプロジェクトに保存できるシナリオは {max} 件です。別のものを保存するには1件削除してください。",
   "scn.error": "設計を計測できませんでした：{error}",
-  "scn.none": "保存されたシナリオはまだありません。",
   "scn.aria": "シナリオ比較",
   "scn.figure": "指標",
   "scn.current": "現在の設計",
@@ -138,7 +131,6 @@ export const tablesJa = {
   "scn.deleteName": "{name} を削除",
   "scn.confirmDelete": "シナリオ「{name}」を削除しますか？元に戻せません。",
   "scn.new": "新規",
-  "scn.vsCurrent": "現在と比べ {change}",
   "scn.row.railKm": "鉄道の路線延長",
   "scn.row.trackKm": "鉄道の軌道延長",
   "scn.row.streetKm": "街路区間の延長",

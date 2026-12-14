@@ -136,14 +136,8 @@ export const tablesEn = {
 
   // Scenario comparison.
   "scn.title": "Compare scenarios",
-  "scn.intro":
-    "Save the current railway design and street lines as a scenario, change the design, and compare. Every scenario is measured with the project's current preferences.",
-  "scn.name": "Scenario name",
   "scn.placeholder": "e.g. Harbour metro",
-  "scn.save": "Save current design",
-  "scn.full": "A project keeps {max} scenarios. Delete one to save another.",
   "scn.error": "A design could not be measured: {error}",
-  "scn.none": "No scenarios saved yet.",
   "scn.aria": "Scenario comparison",
   "scn.figure": "Figure",
   "scn.current": "Current design",
@@ -152,7 +146,6 @@ export const tablesEn = {
   "scn.deleteName": "Delete {name}",
   "scn.confirmDelete": 'Delete the scenario "{name}"? This cannot be undone.',
   "scn.new": "new",
-  "scn.vsCurrent": "{change} vs current",
   "scn.row.railKm": "Railway route length",
   "scn.row.trackKm": "Railway track length",
   "scn.row.streetKm": "Street route length",
