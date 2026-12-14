@@ -43,14 +43,12 @@ export const agentAdminTr = {
   "agentOffer.confirm": "Kabul et ve belirteci göster",
   "bulk.selectAll": "Tümünü seç",
   "bulk.select": "{name} seç",
-  "bulk.selected": "Seçilen: {count}",
+  "bulk.selected": "{count} seçili",
   "bulk.delete": "Seçilenleri sil",
-  "bulk.deleteUsers": "Seçilen kişiler ({count}) silinsin mi? Artık oturum açamazlar.",
+  "bulk.deleteUsers": "{count} kişi silinsin mi? Artık oturum açamazlar.",
   "bulk.disconnect": "Seçilenlerin bağlantısını kes",
-  "bulk.disconnectAgents":
-    "Seçilen ajanların ({count}) bağlantısı kesilsin mi? Hemen dururlar ve yeni bir bağlantı gerekir.",
+  "bulk.disconnectAgents": "{count} ajanın bağlantısı kesilsin mi? Hemen dururlar.",
   "bulk.revoke": "Seçilenleri iptal et",
-  "bulk.revokeTokens":
-    "Seçilen belirteçler ({count}) iptal edilsin mi? Onları kullanan betikler hemen çalışmayı bırakır.",
+  "bulk.revokeTokens": "{count} belirteç iptal edilsin mi? Onları kullanan betikler hemen durur.",
   "bulk.reason": "Denetim nedeni (isteğe bağlı)",
 } satisfies AgentAdminMessages;

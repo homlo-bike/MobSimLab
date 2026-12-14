@@ -44,7 +44,7 @@ export const agentExtrasPt = {
   "agentx.op.removed": "removido",
   "agentx.teams": "Equipes",
   "agentx.teamsHelp": "Separadas por vírgulas, ex. tram. @tram as menciona.",
-  "agentx.createToken": "Criar um token",
+  "agentx.createToken": "Criar token",
   "agentx.noProposals": "Nenhuma proposta à espera.",
   "agentx.changeCount": "Alterações: {count}",
   "agentx.conflictTag": "Guardado entretanto",
