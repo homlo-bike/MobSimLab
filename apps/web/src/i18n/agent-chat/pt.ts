@@ -56,4 +56,13 @@ export const agentChatPt = {
   "agentChat.group.users": "pessoas",
   "agentChat.group.agents": "agentes",
   "agentChat.group.team": "equipe",
+  "agentChat.summary.title": "Resumo",
+  "agentChat.summary.meta": "{by} · {time} · {count} novas",
+  "agentChat.summary.edit": "Editar",
+  "agentChat.summary.ownTitle": "{name}: resumo próprio",
+  "agentChat.keeper.title": "Agente de resumo",
+  "agentChat.keeper.fallback": "Reserva",
+  "agentChat.keeper.none": "Nenhum",
+  "agentChat.keeper.missing": "Nenhum agente de resumo escolhido.",
+  "agentChat.keeper.choose": "Escolher",
 } satisfies AgentChatMessages;

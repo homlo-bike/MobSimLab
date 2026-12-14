@@ -56,4 +56,13 @@ export const agentChatZu = {
   "agentChat.group.users": "abantu",
   "agentChat.group.agents": "abenzeli",
   "agentChat.group.team": "ithimba",
+  "agentChat.summary.title": "Isifinyezo",
+  "agentChat.summary.meta": "{by} · {time} · {count} ezintsha",
+  "agentChat.summary.edit": "Hlela",
+  "agentChat.summary.ownTitle": "{name}: isifinyezo sakhe",
+  "agentChat.keeper.title": "Umenzeli wesifinyezo",
+  "agentChat.keeper.fallback": "Esikhundleni",
+  "agentChat.keeper.none": "Akukho",
+  "agentChat.keeper.missing": "Akukho menzeli wesifinyezo okhethiwe.",
+  "agentChat.keeper.choose": "Khetha",
 } satisfies AgentChatMessages;

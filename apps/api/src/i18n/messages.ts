@@ -26,6 +26,7 @@ export const API_MESSAGES: Record<string, string> = {
   "api.projects.person_already_access": "that person already has access",
   "api.projects.owner_role_cannot_changed": "the owner's role cannot be changed",
   "api.projects.owner_cannot_removed": "the owner cannot be removed",
+  "api.projects.agent_not_in_project": "that agent session does not work in this project",
   "api.projects.confirm_licence_notice_before_making":
     "confirm the licence notice before making the project public",
   "api.projects.project_not_found": "project not found",

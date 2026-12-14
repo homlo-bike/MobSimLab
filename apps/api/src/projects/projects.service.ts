@@ -31,6 +31,7 @@ import {
   type ProjectRole,
   type ProjectVisibility,
 } from "../db/database";
+import { projectParticipants } from "./participants";
 import { DRAWING_KINDS, type DrawingKind } from "./drawings";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON, type ValueState, valueChanges } from "./value-history";
 import { checkTokenProject, grantTokenProject, tokenSeesProject } from "../iam/api-tokens";
@@ -656,6 +657,46 @@ export class ProjectsService {
         "project.agent_chat_shared_changed",
         { shared: row.agent_chat_shared },
         { shared },
+        tx,
+      );
+    });
+  }
+
+  /**
+   * Purpose: choose the agent sessions that keep the shared summary of the project's agents chat: the keeper and
+   * a fallback (each one of the project's live agent sessions, or null). Owners only.
+   * Side effects: audit `project.agent_chat_summary_keeper_changed` when it changes.
+   * Throws: 400 for a session that does not work in the project; the refusals of `load`.
+   */
+  async setAgentChatSummaryKeeper(
+    actor: ProjectActor,
+    id: string,
+    keeper: string | null,
+    fallback: string | null,
+  ): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const agents = (await projectParticipants(this.db, id, null)).agents;
+      for (const x of [keeper, fallback])
+        if (x !== null && !agents.some((a) => a.id === x))
+          throw new BadRequestException("that agent session does not work in this project");
+      const row = await tx
+        .selectFrom("project.project")
+        .select(["agent_chat_summary_keeper", "agent_chat_summary_fallback"])
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.agent_chat_summary_keeper === keeper && row.agent_chat_summary_fallback === fallback) return;
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_summary_keeper: keeper, agent_chat_summary_fallback: fallback })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.agent_chat_summary_keeper_changed",
+        { keeper: row.agent_chat_summary_keeper, fallback: row.agent_chat_summary_fallback },
+        { keeper, fallback },
         tx,
       );
     });

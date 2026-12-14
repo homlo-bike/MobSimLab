@@ -55,4 +55,13 @@ export const agentChatUk = {
   "agentChat.group.users": "люди",
   "agentChat.group.agents": "агенти",
   "agentChat.group.team": "команда",
+  "agentChat.summary.title": "Підсумок",
+  "agentChat.summary.meta": "{by} · {time} · нових: {count}",
+  "agentChat.summary.edit": "Змінити",
+  "agentChat.summary.ownTitle": "{name}: власний підсумок",
+  "agentChat.keeper.title": "Агент підсумку",
+  "agentChat.keeper.fallback": "Запасний",
+  "agentChat.keeper.none": "Немає",
+  "agentChat.keeper.missing": "Агента підсумку не вибрано.",
+  "agentChat.keeper.choose": "Вибрати",
 } satisfies AgentChatMessages;

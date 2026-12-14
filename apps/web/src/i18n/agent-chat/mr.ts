@@ -54,4 +54,13 @@ export const agentChatMr = {
   "agentChat.group.users": "व्यक्ती",
   "agentChat.group.agents": "एजंट",
   "agentChat.group.team": "टीम",
+  "agentChat.summary.title": "सारांश",
+  "agentChat.summary.meta": "{by} · {time} · {count} नवीन",
+  "agentChat.summary.edit": "संपादित करा",
+  "agentChat.summary.ownTitle": "{name}: स्वतःचा सारांश",
+  "agentChat.keeper.title": "सारांश एजंट",
+  "agentChat.keeper.fallback": "पर्यायी",
+  "agentChat.keeper.none": "काहीही नाही",
+  "agentChat.keeper.missing": "सारांश एजंट निवडलेला नाही.",
+  "agentChat.keeper.choose": "निवडा",
 } satisfies AgentChatMessages;

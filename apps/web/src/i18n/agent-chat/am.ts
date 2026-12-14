@@ -52,4 +52,13 @@ export const agentChatAm = {
   "agentChat.group.users": "ሰዎች",
   "agentChat.group.agents": "ወኪሎች",
   "agentChat.group.team": "ቡድን",
+  "agentChat.summary.title": "ማጠቃለያ",
+  "agentChat.summary.meta": "{by} · {time} · {count} አዲስ",
+  "agentChat.summary.edit": "አርትዕ",
+  "agentChat.summary.ownTitle": "{name}፦ የራሱ ማጠቃለያ",
+  "agentChat.keeper.title": "የማጠቃለያ ወኪል",
+  "agentChat.keeper.fallback": "ተተኪ",
+  "agentChat.keeper.none": "የለም",
+  "agentChat.keeper.missing": "የማጠቃለያ ወኪል አልተመረጠም።",
+  "agentChat.keeper.choose": "ምረጥ",
 } satisfies AgentChatMessages;

@@ -56,4 +56,13 @@ export const agentChatSw = {
   "agentChat.group.users": "watu",
   "agentChat.group.agents": "mawakala",
   "agentChat.group.team": "timu",
+  "agentChat.summary.title": "Muhtasari",
+  "agentChat.summary.meta": "{by} · {time} · {count} mapya",
+  "agentChat.summary.edit": "Hariri",
+  "agentChat.summary.ownTitle": "{name}: muhtasari binafsi",
+  "agentChat.keeper.title": "Wakala wa muhtasari",
+  "agentChat.keeper.fallback": "Mbadala",
+  "agentChat.keeper.none": "Hakuna",
+  "agentChat.keeper.missing": "Hakuna wakala wa muhtasari aliyechaguliwa.",
+  "agentChat.keeper.choose": "Chagua",
 } satisfies AgentChatMessages;

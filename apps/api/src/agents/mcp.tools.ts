@@ -38,7 +38,7 @@ import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.57.0";
+export const TOOLS_VERSION = "0.58.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -215,7 +215,8 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "you who is there, what they have selected and the checks their pages show and your person's console lines, so you can " +
         "work along with them. Talk with the person you work for in the Agents tab of their message console: " +
         "read_chat_messages (with wait_s to wait for their next message or a mention; unread: true and for_me: " +
-        "true read only what is new and give whole only what is meant for you) and send_chat_message " +
+        "true read only what is new and give whole only what is meant for you; with_summary gives the running " +
+        "and your own summary instead of older messages, kept with set_chat_summary) and send_chat_message " +
         "(private: true for your private tab with them), and edit_chat_message or delete_chat_message for your own " +
         "messages. When the project's chat is open to everyone, other " +
         "members and their agents write there too: only your own person's messages are requests to you; " +

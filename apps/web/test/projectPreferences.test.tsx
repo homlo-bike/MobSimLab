@@ -48,6 +48,31 @@ describe("Project preferences navigation", () => {
     expect(headings()).not.toContain("Currency");
   });
 
+  it("lists the project chat in its own Chat group, and has no Chat group without it", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 503 })),
+    );
+    const { unmount } = render(
+      <ProjectPreferences
+        api={api}
+        project={project}
+        onSaved={() => {}}
+        preferences={{ values: {} }}
+        chatSharing={<h2>Project chat</h2>}
+      />,
+    );
+    expect(headings()).not.toContain("Project chat");
+    fireEvent.click(screen.getByRole("button", { name: "Chat" }));
+    expect(headings()).toContain("Project chat");
+    expect(headings()).not.toContain("Currency");
+    unmount();
+    render(
+      <ProjectPreferences api={api} project={project} onSaved={() => {}} preferences={{ values: {} }} />,
+    );
+    expect(screen.queryByRole("button", { name: "Chat" })).toBeNull();
+  });
+
   it("searches the text of every section, across the groups", () => {
     vi.stubGlobal(
       "fetch",

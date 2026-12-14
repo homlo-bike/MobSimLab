@@ -56,4 +56,13 @@ export const agentChatIt = {
   "agentChat.group.users": "persone",
   "agentChat.group.agents": "agenti",
   "agentChat.group.team": "squadra",
+  "agentChat.summary.title": "Riepilogo",
+  "agentChat.summary.meta": "{by} · {time} · {count} nuovi",
+  "agentChat.summary.edit": "Modifica",
+  "agentChat.summary.ownTitle": "{name}: riepilogo proprio",
+  "agentChat.keeper.title": "Agente di riepilogo",
+  "agentChat.keeper.fallback": "Riserva",
+  "agentChat.keeper.none": "Nessuno",
+  "agentChat.keeper.missing": "Nessun agente di riepilogo scelto.",
+  "agentChat.keeper.choose": "Scegli",
 } satisfies AgentChatMessages;

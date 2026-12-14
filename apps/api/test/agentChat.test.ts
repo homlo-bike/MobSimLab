@@ -39,7 +39,32 @@ function setup() {
       .filter((m) => !m.channel || (m.mine && m.channel === r.agentConnectionId))
       .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") }));
   const positions = new Map<string, string>();
+  type Sum = { text: string; throughId: string; by: string; byAgent: boolean; at: string };
+  // By scope: "shared", or an agent session's id for its own summary.
+  const summaries = new Map<string, Sum>();
   const chat = {
+    summaryKeeper: vi.fn(async () => "c1"),
+    summary: vi.fn(async (_a: unknown, _p: string, _r: ChatReader, of: string | null = null) => {
+      const x = summaries.get(of ?? "shared");
+      return x
+        ? { ...x, newerMessages: messages.filter((m) => Number(m.id) > Number(x.throughId)).length }
+        : null;
+    }),
+    setSummary: vi.fn(
+      async (
+        _a: unknown,
+        _p: string,
+        text: string,
+        _r: ChatReader,
+        by: string,
+        through: string | null,
+        of: string | null = null,
+      ) => {
+        const x = { text, throughId: through ?? String(next - 1), by, byAgent: true, at: "" };
+        summaries.set(of ?? "shared", x);
+        return { ...x, newerMessages: 0 };
+      },
+    ),
     readPosition: vi.fn(async (_a: unknown, _p: string, c: string) => positions.get(c) ?? null),
     markRead: vi.fn(async (_p: string, c: string, id: string) => {
       if (Number(id) > Number(positions.get(c) ?? 0)) positions.set(c, id);
@@ -116,6 +141,7 @@ describe("the agents chat", () => {
       "edit_chat_message",
       "read_chat_messages",
       "send_chat_message",
+      "set_chat_summary",
     ]);
     add("person", "Please check the tram stops");
     const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0 })) as Read;
@@ -319,5 +345,52 @@ describe("the agents chat", () => {
       null,
       { people: [], agents: [], groups: ["agents", "team:tram", "team:bus"] },
     );
+  });
+
+  it("reads the shared and its own summary and only the messages after both, and says when they are behind", async () => {
+    const { handlers, add, chat } = setup();
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<
+        Read & {
+          summary: { text: string; through_id: string } | null;
+          own_summary: { text: string; through_id: string } | null;
+        }
+      >;
+    add("person", "old one");
+    add("person", "old two");
+    const none = await read({ with_summary: true });
+    expect(none.summary).toBeNull();
+    expect(none.own_summary).toBeNull();
+    expect(none.note).toContain("No shared summary yet");
+    expect(none.note).toContain("no own summary yet");
+    await handlers.get("set_chat_summary")!({ project_id: P, text: "Ali asked for tram stop checks." });
+    add("person", "middle");
+    await handlers.get("set_chat_summary")!({ project_id: P, text: "I check tram stops.", own: true });
+    expect(chat.setSummary).toHaveBeenLastCalledWith(
+      expect.anything(),
+      P,
+      "I check tram stops.",
+      { agentConnectionId: "c1" },
+      "Claude",
+      null,
+      "c1",
+    );
+    add("person", "new one");
+    const r = await read({ with_summary: true });
+    expect(r.summary).toMatchObject({ text: "Ali asked for tram stop checks.", through_id: "2" });
+    expect(r.own_summary).toMatchObject({ text: "I check tram stops.", through_id: "3" });
+    // After the older of the two: the shared summary does not cover "middle" yet.
+    expect(r.messages.map((m) => m.text)).toEqual(["middle", "new one"]);
+    expect(r.note).toBeUndefined();
+    expect(r).toMatchObject({ you_keep_the_shared_summary: true });
+    for (let i = 0; i < 100; i++) add("agent", `n${i}`, { agentName: "Bus" });
+    const behind = await read({ with_summary: true, count: 5 });
+    expect(behind.note).toContain("shared summary is 102 messages behind");
+    expect(behind.note).toContain("Your own summary is 101 messages behind");
+    // Another agent keeps the shared summary: this one hears only of its own.
+    chat.summaryKeeper.mockResolvedValue("c9");
+    const other = await read({ with_summary: true, count: 5 });
+    expect(other.note).not.toContain("shared summary");
+    expect(other).not.toHaveProperty("you_keep_the_shared_summary");
   });
 });

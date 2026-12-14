@@ -53,4 +53,13 @@ export const agentChatAr = {
   "agentChat.group.users": "الأشخاص",
   "agentChat.group.agents": "الوكلاء",
   "agentChat.group.team": "فريق",
+  "agentChat.summary.title": "الملخص",
+  "agentChat.summary.meta": "{by} · {time} · {count} جديدة",
+  "agentChat.summary.edit": "تعديل",
+  "agentChat.summary.ownTitle": "{name}: ملخصه الخاص",
+  "agentChat.keeper.title": "وكيل الملخص",
+  "agentChat.keeper.fallback": "البديل",
+  "agentChat.keeper.none": "لا أحد",
+  "agentChat.keeper.missing": "لم يتم اختيار وكيل للملخص.",
+  "agentChat.keeper.choose": "اختيار",
 } satisfies AgentChatMessages;

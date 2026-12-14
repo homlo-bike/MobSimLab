@@ -55,4 +55,13 @@ export const agentChatHi = {
   "agentChat.group.users": "लोग",
   "agentChat.group.agents": "एजेंट",
   "agentChat.group.team": "टीम",
+  "agentChat.summary.title": "सारांश",
+  "agentChat.summary.meta": "{by} · {time} · {count} नए",
+  "agentChat.summary.edit": "संपादित करें",
+  "agentChat.summary.ownTitle": "{name}: अपना सारांश",
+  "agentChat.keeper.title": "सारांश एजेंट",
+  "agentChat.keeper.fallback": "विकल्प",
+  "agentChat.keeper.none": "कोई नहीं",
+  "agentChat.keeper.missing": "कोई सारांश एजेंट नहीं चुना गया।",
+  "agentChat.keeper.choose": "चुनें",
 } satisfies AgentChatMessages;
