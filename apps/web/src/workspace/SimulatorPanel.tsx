@@ -65,6 +65,8 @@ export type SimulatorPanelProps = {
   /** The GIS tab's signal corridors. */
   corridors: P<typeof SimLabTest>["corridors"];
   simulations: P<typeof SimLabTest>["api"];
+  /** Hears the project's simulations each time the list is read. */
+  onSimulations?: P<typeof SimLabTest>["onSaved"];
   tableFigures: P<typeof SimLabTest>["tables"];
   /** The currency of the cost tables, for the simulation's money. */
   costCurrency: P<typeof SimLabTest>["currency"];
@@ -117,6 +119,7 @@ export function SimulatorPanel({
   junctionSetups,
   corridors,
   simulations,
+  onSimulations,
   tableFigures,
   costCurrency,
 }: SimulatorPanelProps) {
@@ -126,6 +129,7 @@ export function SimulatorPanel({
     <LoadingScreen>
       <SimLabTest
         api={simulations}
+        {...(onSimulations ? { onSaved: onSimulations } : {})}
         canRun={editable}
         map={map}
         railway={railway}

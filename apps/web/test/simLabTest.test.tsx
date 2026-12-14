@@ -1,6 +1,13 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { NewSimulation, SimulationDetail, SimulationsApi } from "../src/features/sim-lab/api";
+import {
+  hasFullSimulation,
+  type NewSimulation,
+  type SimulationDetail,
+  type SimulationsApi,
+} from "../src/features/sim-lab/api";
+import { ViewSwitch } from "../src/workspace/WorkspaceTabs";
+import { SimulationSection } from "../src/workspace/SimulationSection";
 import { SimLabTest } from "../src/features/sim-lab/SimLabTest";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { withSimulationYears } from "../src/workspace/calendar";
@@ -173,5 +180,72 @@ describe("Sim Lab Test tab", () => {
     await waitFor(() => expect(api.resume).toHaveBeenCalledWith("s1"));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByRole("button", { name: "Run simulation" })).toBeTruthy();
+  });
+});
+
+describe("the Journey view", () => {
+  it("opens once a full simulation has finished", async () => {
+    const period = sim({ id: "p", status: "done" }, {
+      simulation: {
+        scope: { kind: "period", from_s: 0, to_s: 3600 },
+        checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
+        periods: [],
+        street_peaks: [],
+      },
+    } as unknown as NewSimulation);
+    expect(hasFullSimulation([sim({ status: "running" }), period])).toBe(false);
+    expect(hasFullSimulation([sim({ status: "done" })])).toBe(true);
+    // The Test tab tells the page what is saved, once it has read the list.
+    const onSaved = vi.fn();
+    render(
+      <SimLabTest
+        api={fakeApi([sim({ status: "done" })])}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+        onSaved={onSaved}
+      />,
+    );
+    await waitFor(() => expect(onSaved).toHaveBeenCalled());
+    expect(onSaved.mock.calls.every(([l]) => hasFullSimulation(l))).toBe(true);
+  });
+
+  it("cannot be chosen before then, and says why", () => {
+    const onChoose = vi.fn();
+    render(
+      <ViewSwitch
+        label="Sim Lab"
+        onChoose={onChoose}
+        views={[
+          { id: "test", label: "Test", chosen: true },
+          { id: "journey", label: "Journey", chosen: false, disabled: "Run a full simulation first." },
+        ]}
+      />,
+    );
+    const tab = screen.getByRole("tab", { name: "Journey" });
+    expect(tab.getAttribute("aria-disabled")).toBe("true");
+    expect(tab.dataset.hoverLabel).toBe("Run a full simulation first.");
+    fireEvent.click(tab);
+    expect(onChoose).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("tab", { name: "Test" }));
+    expect(onChoose).toHaveBeenCalledWith("test");
+  });
+});
+
+describe("walking and changing in Project preferences", () => {
+  it("shows the planner's values and saves the project's own", () => {
+    const onPreferences = vi.fn();
+    render(<SimulationSection preferences={PREFS} editable onPreferences={onPreferences} />);
+    expect(screen.getByRole("heading", { name: "Walking and changing" })).toBeTruthy();
+    const access = screen.getByLabelText("Longest walk to a stop (m)") as HTMLInputElement;
+    expect(access.value).toBe("1000");
+    fireEvent.change(access, { target: { value: "800" } });
+    expect(onPreferences.mock.calls.at(-1)![0].values["journey.max_access_m"]).toBe(800);
+    // Back to the planner's own value: the project's goes.
+    fireEvent.change(screen.getByLabelText("Most vehicles"), { target: { value: "5" } });
+    expect(onPreferences.mock.calls.at(-1)![0].values["journey.max_rides"]).toBeUndefined();
   });
 });

@@ -14,6 +14,7 @@ export const simlabEn = {
   "simlab.check.conflicts": "Count vehicle conflicts",
   "simlab.run": "Run simulation",
   "simlab.noLines": "Add lines first",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Step {n} of {total}: {step}",
   "simlab.step.calendar": "Day figures",
   "simlab.step.movement": "Movement, {day}",

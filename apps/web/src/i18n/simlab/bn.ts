@@ -11,6 +11,7 @@ export const simlabBn: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "যানবাহনের সংঘাত গুনুন",
   "simlab.run": "সিমুলেশন চালান",
   "simlab.noLines": "আগে লাইন যোগ করুন",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "ধাপ {n}/{total}: {step}",
   "simlab.step.calendar": "দিনের সংখ্যা",
   "simlab.step.movement": "চলাচল, {day}",

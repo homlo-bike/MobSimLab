@@ -12,6 +12,7 @@ export const simlabZu: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Bala ukungqubuzana kwezimoto",
   "simlab.run": "Qalisa ukulingisa",
   "simlab.noLines": "Engeza imigqa kuqala",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Isinyathelo {n} kwezingu-{total}: {step}",
   "simlab.step.calendar": "Amanani osuku",
   "simlab.step.movement": "Ukunyakaza, {day}",

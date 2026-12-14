@@ -12,6 +12,7 @@ export const simlabFa: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "شمارش تداخل وسایل نقلیه",
   "simlab.run": "اجرای شبیه‌سازی",
   "simlab.noLines": "ابتدا خط اضافه کنید",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "گام {n} از {total}: {step}",
   "simlab.step.calendar": "ارقام روز",
   "simlab.step.movement": "حرکت، {day}",

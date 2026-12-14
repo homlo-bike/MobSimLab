@@ -12,6 +12,7 @@ export const simlabUk: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Рахувати конфлікти транспорту",
   "simlab.run": "Запустити моделювання",
   "simlab.noLines": "Спершу додайте лінії",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Крок {n} із {total}: {step}",
   "simlab.step.calendar": "Дані дня",
   "simlab.step.movement": "Рух, {day}",

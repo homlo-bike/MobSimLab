@@ -12,6 +12,7 @@ export const simlabTr: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Araç çatışmalarını say",
   "simlab.run": "Simülasyonu çalıştır",
   "simlab.noLines": "Önce hat ekleyin",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Adım {n} / {total}: {step}",
   "simlab.step.calendar": "Gün rakamları",
   "simlab.step.movement": "Hareket, {day}",

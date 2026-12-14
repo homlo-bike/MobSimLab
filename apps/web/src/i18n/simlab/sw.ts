@@ -12,6 +12,7 @@ export const simlabSw: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Hesabu migongano ya magari",
   "simlab.run": "Endesha uigaji",
   "simlab.noLines": "Ongeza njia kwanza",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Hatua {n} kati ya {total}: {step}",
   "simlab.step.calendar": "Takwimu za siku",
   "simlab.step.movement": "Mwendo, {day}",

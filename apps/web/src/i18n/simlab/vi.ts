@@ -12,6 +12,7 @@ export const simlabVi: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Đếm xung đột xe",
   "simlab.run": "Chạy mô phỏng",
   "simlab.noLines": "Hãy thêm tuyến trước",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Bước {n}/{total}: {step}",
   "simlab.step.calendar": "Số liệu ngày",
   "simlab.step.movement": "Di chuyển, {day}",

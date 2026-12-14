@@ -12,6 +12,7 @@ export const simlabYo: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Ka ìjàmbá àwọn ọkọ̀",
   "simlab.run": "Ṣiṣẹ́ ìṣàfarawé",
   "simlab.noLines": "Fi àwọn ìlà kún un ná",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Ìgbésẹ̀ {n} nínú {total}: {step}",
   "simlab.step.calendar": "Àwọn nọ́ńbà ọjọ́",
   "simlab.step.movement": "Ìrìn, {day}",

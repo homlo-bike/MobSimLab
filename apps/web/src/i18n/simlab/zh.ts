@@ -11,6 +11,7 @@ export const simlabZh: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "统计车辆冲突",
   "simlab.run": "运行仿真",
   "simlab.noLines": "请先添加线路",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "第 {n} 步，共 {total} 步：{step}",
   "simlab.step.calendar": "日数据",
   "simlab.step.movement": "运行，{day}",

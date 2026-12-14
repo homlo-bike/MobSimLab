@@ -131,5 +131,9 @@ export function projectSimulations(projectId: string, csrf: string): Simulations
 }
 
 /** Whether a simulation is queued, running or paused (it can still go on). */
+/** Purpose: whether a full simulation of the years has finished, which the Journey view needs. */
+export const hasFullSimulation = (list: readonly Simulation[]) =>
+  list.some((r) => r.status === "done" && r.simulation.scope.kind === "full");
+
 export const isGoing = (r: { status: RunStatus }) =>
   r.status === "queued" || r.status === "running" || r.status === "paused";

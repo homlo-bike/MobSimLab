@@ -11,6 +11,7 @@ export const simlabMr: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "वाहन संघर्ष मोजा",
   "simlab.run": "सिम्युलेशन चालवा",
   "simlab.noLines": "आधी मार्ग जोडा",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "पायरी {n} / {total}: {step}",
   "simlab.step.calendar": "दिवसाचे आकडे",
   "simlab.step.movement": "हालचाल, {day}",

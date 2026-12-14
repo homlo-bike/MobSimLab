@@ -145,6 +145,8 @@ interface Props {
     ArchiveInputs,
     "ridership" | "demandRidership" | "ownBoardings" | "loadRidership" | "runStreets"
   >;
+  /** Hears the saved simulations each time the list is read (the Journey view needs a full one). */
+  onSaved?: (list: readonly Simulation[]) => void;
 }
 
 /** Purpose: the Test tab of the Sim Lab. */
@@ -169,6 +171,7 @@ export function SimLabTest({
   pollMs = 2000,
   results = null,
   loads,
+  onSaved,
   fleet = null,
 }: Props) {
   const { t, language } = useI18n();
@@ -179,6 +182,11 @@ export function SimLabTest({
   const [period, setPeriod] = useState<string>("am");
   const [checks, setChecks] = useState(ALL_ON);
   const [saved, setSaved] = useState<Simulation[]>([]);
+  // Whether the list was read yet: an empty list before then says nothing.
+  const [listed, setListed] = useState(false);
+  useEffect(() => {
+    if (listed) onSaved?.(saved);
+  }, [listed, saved, onSaved]);
   const [open, setOpen] = useState<SimulationDetail | null>(null);
   // The simulation started or followed in this page, for its steps in the console.
   const [followed, setFollowed] = useState<SimulationDetail | null>(null);
@@ -208,6 +216,7 @@ export function SimLabTest({
       (l) => {
         if (!live) return;
         setSaved(l);
+        setListed(true);
         // A simulation still going when the page opens shows its steps in the console again.
         const going = l.find((r) => r.status === "queued" || r.status === "running");
         if (going) void api.get(going.id).then((r) => live && setFollowed((f) => f ?? r));

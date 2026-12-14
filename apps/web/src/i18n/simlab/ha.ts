@@ -12,6 +12,7 @@ export const simlabHa: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Ƙidaya karo na ababen hawa",
   "simlab.run": "Gudanar da kwaikwayo",
   "simlab.noLines": "Ƙara layuka tukuna",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Mataki na {n} cikin {total}: {step}",
   "simlab.step.calendar": "Alkaluman rana",
   "simlab.step.movement": "Motsi, {day}",

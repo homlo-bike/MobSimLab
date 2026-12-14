@@ -12,6 +12,7 @@ export const simlabTa: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "வாகன மோதல்களை எண்ணு",
   "simlab.run": "உருவகப்படுத்தலை இயக்கு",
   "simlab.noLines": "முதலில் வழித்தடங்களைச் சேர்க்கவும்",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "படி {n} / {total}: {step}",
   "simlab.step.calendar": "நாள் எண்கள்",
   "simlab.step.movement": "இயக்கம், {day}",

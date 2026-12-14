@@ -11,6 +11,7 @@ export const simlabAm: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "የተሽከርካሪ ግጭቶችን ቁጠር",
   "simlab.run": "ማስመሰልን አሂድ",
   "simlab.noLines": "መጀመሪያ መስመሮችን ያክሉ",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "ደረጃ {n} ከ{total}፦ {step}",
   "simlab.step.calendar": "የቀን አሃዞች",
   "simlab.step.movement": "እንቅስቃሴ፣ {day}",

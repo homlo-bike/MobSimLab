@@ -12,6 +12,7 @@ export const simlabIg: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Gụọ esemokwu ụgbọ ala",
   "simlab.run": "Gbaa ịme ka ọ dị ka",
   "simlab.noLines": "Tinye ahịrị buru ụzọ",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Nzọụkwụ {n} n’ime {total}: {step}",
   "simlab.step.calendar": "Ọnụọgụ ụbọchị",
   "simlab.step.movement": "Ngagharị, {day}",

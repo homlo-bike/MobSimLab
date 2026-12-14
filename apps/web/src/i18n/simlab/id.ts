@@ -12,6 +12,7 @@ export const simlabId: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Hitung konflik kendaraan",
   "simlab.run": "Jalankan simulasi",
   "simlab.noLines": "Tambahkan jalur dahulu",
+  "simlab.journeyFirst": "Run a full simulation first.",
   "simlab.step": "Langkah {n} dari {total}: {step}",
   "simlab.step.calendar": "Angka hari",
   "simlab.step.movement": "Pergerakan, {day}",

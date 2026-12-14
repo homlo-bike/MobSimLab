@@ -3,9 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
 import { tNow, useI18n } from "../../i18n/i18n";
-import { type AllDayFeed, GtfsSection } from "../gtfs/GtfsSection";
-import { feedTimetable } from "../gtfs/toLines";
-import type { GtfsEngineLoader, GtfsFeed, GtfsNetworkDoc } from "../gtfs/types";
 import { useAnswer } from "../../shell/useAnswer";
 import { loadWasmPlanner } from "./engine";
 import {
@@ -69,6 +66,10 @@ interface Props {
   panel?: HTMLElement | null;
   /** The lines drawn in the street line tool (those with two points or more). */
   streetLines?: readonly StreetLineInput[];
+  /** Each street line's timetable on the service day, by its place in `streetLines`; else its weekday timetable. */
+  streetTimetables?: readonly (Timetable | null)[];
+  /** The service day the journeys are on (a date within the simulation years); a weekday when absent. */
+  serviceDay?: { date: string; min: string; max: string; onChange: (date: string) => void };
   /** Rail service lines published in the railway tool, if any. */
   railLines?: Timetable | null;
   /** Cable car and ferry lines from the plugin tools (ADR-0037). */
@@ -79,18 +80,8 @@ interface Props {
   sameNameM?: number;
   /** The project's walking and change values (Project preferences → All parameters). */
   projectSettings?: Partial<Settings>;
-  /** Existing networks imported from GTFS feeds (GTFS plugin). */
-  gtfsFeeds?: readonly GtfsFeed[];
-  /** Saves the imported feeds; absent when the planner may only look. */
-  onGtfsFeeds?: (doc: GtfsNetworkDoc) => void;
-  /** The project's name, for the GTFS download. */
-  projectName?: string;
-  /** Turns an imported GTFS route into a line of the project's own; absent when the planner may only look. */
-  onEditGtfsRoute?: (feedId: string, routeId: string) => void;
   /** Planner loader; tests inject a fake. */
   loadPlanner?: PlannerLoader;
-  /** GTFS engine loader; tests inject one. */
-  loadGtfs?: GtfsEngineLoader;
   /** Ground heights at points, so walks are timed on their slope; tests inject a fake. */
   fetchHeights?: HeightFetcher;
   /** The railway as drawn: rides on its lines are drawn along its tracks. */
@@ -101,8 +92,6 @@ interface Props {
   loadWalk?: WalkEngineLoader | null;
   /** Fetches the walkable ways of one street tile; tests inject one. */
   fetchWalkTiles?: WalkTileFetcher;
-  /** The project's own lines on every day type, for the GTFS download (weekday only when absent). */
-  allDayFeed?: AllDayFeed;
   /** The drawn stations (Schematic tab network): their step-free access, bike parking and tariff zones. */
   stationNet?: SchematicNetwork | null;
   /** The Schematic tab's settings: park and ride stations and tariff zones. */
@@ -120,7 +109,6 @@ const LIBRARY_PARK = parkValuesFrom(undefined);
 const PROFILE_START = 4 * 3600;
 const PROFILE_END = 25 * 3600;
 const NO_PLUGIN_LINES: readonly PluginLineInput[] = [];
-const NO_FEEDS: readonly GtfsFeed[] = [];
 const NO_ZONES: readonly DemandZone[] = [];
 
 /** Purpose: whether a point lies inside a ring (even-odd rule). */
@@ -257,18 +245,14 @@ export function JourneyPlanner({
   map,
   panel = null,
   streetLines = NO_STREET_LINES,
+  streetTimetables,
+  serviceDay,
   railLines = null,
   pluginLines = NO_PLUGIN_LINES,
   demandZones = NO_ZONES,
   sameNameM = LIBRARY_SAME_NAME_M,
   projectSettings,
-  onEditGtfsRoute,
-  gtfsFeeds = NO_FEEDS,
-  onGtfsFeeds,
-  projectName = "",
   loadPlanner = loadWasmPlanner,
-  loadGtfs,
-  allDayFeed,
   fetchHeights = fetchGroundHeights,
   railway = null,
   loadRail = loadRailEngine,
@@ -284,7 +268,6 @@ export function JourneyPlanner({
   const engineText = useEngineText();
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const [useRailLines, setUseRailLines] = useState(true);
-  const [settings, setSettings] = useState<Partial<Settings>>({});
   const [engine, setEngine] = useState<PlannerEngine | null>(null);
   const [summary, setSummary] = useState<NetworkSummary | null>(null);
   const [a, setA] = useState<LonLat | null>(null);
@@ -302,11 +285,15 @@ export function JourneyPlanner({
   // Each street line with its own ids, so two lines of the same name cannot collide.
   const street = useMemo(() => {
     const parts = streetLines.flatMap((l, i) => {
-      const tt = skipped.has(`street:${i}`) ? null : streetLineTimetable(l);
+      const tt = skipped.has(`street:${i}`)
+        ? null
+        : streetTimetables
+          ? (streetTimetables[i] ?? null)
+          : streetLineTimetable(l);
       return tt ? [prefixTimetable(tt, `s${i}:`)] : [];
     });
     return parts.length ? mergeTimetables(parts) : null;
-  }, [streetLines, skipped]);
+  }, [streetLines, streetTimetables, skipped]);
   const drawnRail = useMemo(
     () =>
       railLines && useRailLines && (railLines.trips.length || railLines.frequency_patterns?.length)
@@ -316,28 +303,11 @@ export function JourneyPlanner({
   );
   const timetable: Timetable | null = useMemo(() => {
     const plugin = pluginLines.filter((l) => !skipped.has(l.id)).map((l) => pluginLineTimetable(l));
-    const existing = gtfsFeeds
-      .filter((f) => !skipped.has(`gtfs:${f.id}`))
-      .map((f) => prefixTimetable(feedTimetable(f), `gtfs:${f.id}:`));
-    const parts = [street, drawnRail, ...plugin, ...existing].filter((p): p is Timetable => p !== null);
+    const parts = [street, drawnRail, ...plugin].filter((p): p is Timetable => p !== null);
     return parts.length ? mergeTimetables(parts) : null;
-  }, [street, drawnRail, pluginLines, gtfsFeeds, skipped]);
+  }, [street, drawnRail, pluginLines, skipped]);
   // Trips that end short of their line's usual end, with where they end (B084).
   const short = useMemo(() => shortTrips(timetable), [timetable]);
-  // The project's own lines, all of them, for the GTFS download.
-  const ownLines: Timetable | null = useMemo(() => {
-    const parts = [
-      ...streetLines.map((l, i) => {
-        const tt = streetLineTimetable(l);
-        return tt ? prefixTimetable(tt, `s${i}:`) : null;
-      }),
-      railLines && (railLines.trips.length || railLines.frequency_patterns?.length)
-        ? prefixTimetable(railLines, "lines:")
-        : null,
-      ...pluginLines.map((l) => pluginLineTimetable(l)),
-    ].filter((p): p is Timetable => p !== null);
-    return parts.length ? mergeTimetables(parts) : null;
-  }, [streetLines, railLines, pluginLines]);
   // Ground heights of the stops and of A and B: walks are timed on the slope between their ends.
   const [stopHeights, setStopHeights] = useState<ReadonlyMap<string, number | null>>(new Map());
   const stopHeightsRef = useRef(stopHeights);
@@ -393,7 +363,6 @@ export function JourneyPlanner({
     loadPlanner(routed, {
       same_name_station_m: sameNameM,
       ...projectSettings,
-      ...settings,
       ...(stepFree ? { step_free: true } : {}),
     })
       .then(async (e) => {
@@ -410,12 +379,12 @@ export function JourneyPlanner({
       alive = false;
       made?.dispose();
     };
-  }, [routed, settings, sameNameM, projectSettings, stepFree, loadPlanner]);
+  }, [routed, sameNameM, projectSettings, stepFree, loadPlanner]);
 
   // The walks from A and to B along the streets; until they are loaded the planner's own estimate applies.
   // The walks at a change in the planned journeys follow once the plan names them.
   const [changes, setChanges] = useState<[string, string][]>([]);
-  const effective = { ...projectSettings, ...settings };
+  const effective = { ...projectSettings };
   const streetWalks = useStreetWalks({
     a,
     b,
@@ -645,11 +614,6 @@ export function JourneyPlanner({
     [],
   );
 
-  const gtfsSkipped = useMemo(
-    () => new Set([...skipped].filter((k) => k.startsWith("gtfs:")).map((k) => k.slice(5))),
-    [skipped],
-  );
-
   const totals = profile.flatMap((p) => (p.journey ? [p.journey.total_s] : []));
   const arriveBy = mode === "arrive_by";
   const parts = journey
@@ -732,18 +696,6 @@ export function JourneyPlanner({
         </label>
       ))}
       {!timetable && <p className="text-xs text-slate-600">{t("jp.noTimetable")}</p>}
-      <GtfsSection
-        map={map}
-        feeds={gtfsFeeds}
-        skipped={gtfsSkipped}
-        onToggle={(id, use) => toggle(`gtfs:${id}`, use)}
-        onChange={onGtfsFeeds}
-        ownLines={ownLines}
-        {...(allDayFeed ? { allDays: allDayFeed } : {})}
-        projectName={projectName}
-        {...(onEditGtfsRoute ? { onEditRoute: onEditGtfsRoute } : {})}
-        {...(loadGtfs ? { loadEngine: loadGtfs } : {})}
-      />
       {summary && (
         <p className="text-xs text-slate-600" data-testid="network-summary">
           {t("jp.summary", { stops: summary.stops, routes: summary.routes, trips: summary.trips })}
@@ -842,7 +794,21 @@ export function JourneyPlanner({
               className="w-28 border-0 font-semibold outline-none"
             />
           </label>
-          <span className="text-xs text-slate-600">{t("jp.weekday")}</span>
+          {serviceDay ? (
+            <label className="flex h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 px-2.5">
+              <span className="text-slate-600">{t("simlab.day")}</span>
+              <input
+                type="date"
+                min={serviceDay.min}
+                max={serviceDay.max}
+                value={serviceDay.date}
+                onChange={(e) => e.target.value && serviceDay.onChange(e.target.value)}
+                className="border-0 font-semibold outline-none"
+              />
+            </label>
+          ) : (
+            <span className="text-xs text-slate-600">{t("jp.weekday")}</span>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <label className="flex items-center gap-2">
@@ -901,13 +867,13 @@ export function JourneyPlanner({
 
         {plan?.walk_only && journey && (
           <p role="status" className="text-slate-600">
-            {t("jp.walkOnly", { m: settings.max_access_m ?? 1000 })}
+            {t("jp.walkOnly", { m: effective.max_access_m ?? 1000 })}
           </p>
         )}
 
         {plan && !journey && (
           <p role="status" className="text-slate-600">
-            {t(arriveBy ? "jp.noJourneyBefore" : "jp.noJourneyAfter", { m: settings.max_access_m ?? 1000 })}
+            {t(arriveBy ? "jp.noJourneyBefore" : "jp.noJourneyAfter", { m: effective.max_access_m ?? 1000 })}
           </p>
         )}
 
@@ -1119,46 +1085,16 @@ export function JourneyPlanner({
               <div className="mt-2">{networkControls}</div>
             </details>
           )}
-          <details>
-            <summary className="cursor-pointer text-slate-600">{t("jp.walking")}</summary>
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              {(
-                [
-                  ["walk_speed_kmh", "jp.set.walkSpeed", 4.5, 0.1],
-                  ["max_access_m", "jp.set.maxAccess", 1000, 50],
-                  ["max_transfer_m", "jp.set.maxTransfer", 400, 50],
-                  ["same_name_station_m", "jp.set.sameName", sameNameM, 50],
-                  ["min_change_s", "jp.set.minChange", 60, 10],
-                  ["max_rides", "jp.set.maxRides", 5, 1],
-                ] as const
-              ).map(([key, label, def, stepv]) => (
-                <label key={key} className="flex flex-col gap-0.5">
-                  <span className="text-slate-600">{t(label)}</span>
-                  <input
-                    type="number"
-                    step={stepv}
-                    min={0}
-                    value={settings[key] ?? projectSettings?.[key] ?? def}
-                    onChange={(e) => {
-                      const v = Number(e.target.value);
-                      if (Number.isFinite(v) && v > 0) setSettings((s) => ({ ...s, [key]: v }));
-                    }}
-                    className="rounded border border-slate-300 px-1 py-0.5"
-                  />
-                </label>
-              ))}
-            </div>
-            <p className="mt-2 text-slate-600" role="status">
-              {t(
-                streetWalks.state === "failed"
-                  ? "jp.walkNote"
-                  : streetWalks.state === "loading"
-                    ? "jp.walkStreetsLoading"
-                    : "jp.walkStreets",
-              )}
-            </p>
-            <p className="mt-1 text-slate-600">{t(heightsFailed ? "jp.slopeNoHeights" : "jp.slopeNote")}</p>
-          </details>
+          <p className="text-slate-600" role="status">
+            {t(
+              streetWalks.state === "failed"
+                ? "jp.walkNote"
+                : streetWalks.state === "loading"
+                  ? "jp.walkStreetsLoading"
+                  : "jp.walkStreets",
+            )}
+          </p>
+          <p className="text-slate-600">{t(heightsFailed ? "jp.slopeNoHeights" : "jp.slopeNote")}</p>
         </div>
       </div>
     </div>
