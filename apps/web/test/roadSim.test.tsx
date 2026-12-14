@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DepotReports, SavedDepot } from "../src/features/depots/types";
 import { projectRoadRuns, type RoadRunDetail, type RoadRunsApi } from "../src/features/road-sim/api";
@@ -22,6 +22,7 @@ import { paramValue } from "../src/features/costs/params";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { LegView, LineView, PointView } from "../src/features/street-lines/types";
+import { renderWithJobs } from "./withJobs";
 
 // The depot layout WebAssembly module is not needed: the tests pass their own engine.
 vi.mock("../src/features/depots/engine", () => ({ loadDepotEngine: vi.fn() }));
@@ -314,7 +315,7 @@ describe("road results: cars and conflicts", () => {
   const total = { car_km: 1520, fuel_kg: 98.4, co2_kg: 311.2, nox_g: 420, pm_g: 61 };
 
   it("lists the cars' fuel and emissions for the network and its streets, and names the class", () => {
-    render(
+    renderWithJobs(
       <CarEmissionsTable
         emissions={{
           model: "HBEFA4/PC_petrol_Euro-4",
@@ -336,7 +337,7 @@ describe("road results: cars and conflicts", () => {
 
   it("lists the conflicts by kind and place, and shows a place on the map", () => {
     const onShow = vi.fn();
-    render(
+    renderWithJobs(
       <ConflictsTable
         names={new Map([[0, "Bus 1"]])}
         onShow={onShow}
@@ -592,7 +593,7 @@ function fakeApi(runs: RoadRunDetail[] = []): RoadRunsApi {
 describe("RoadSimulation", () => {
   it("starts a run with the scenario of the project's lines and the chosen period", async () => {
     const api = fakeApi();
-    render(
+    renderWithJobs(
       <RoadSimulation
         api={api}
         canRun
@@ -610,12 +611,12 @@ describe("RoadSimulation", () => {
     const [params, scenario] = vi.mocked(api.start).mock.calls[0]!;
     expect(params).toMatchObject({ from_s: 11 * H, to_s: 13 * H, warmup_s: 1800, seed: 1 });
     expect(scenario.lines).toHaveLength(1);
-    expect(await screen.findByRole("status")).toBeTruthy();
+    expect(await screen.findByTestId("console-job")).toBeTruthy();
   });
 
   it("asks for the conflict count when the planner ticks it", async () => {
     const api = fakeApi();
-    render(
+    renderWithJobs(
       <RoadSimulation
         api={api}
         canRun
@@ -634,7 +635,7 @@ describe("RoadSimulation", () => {
 
   it("runs both peaks in one run when the planner picks them", async () => {
     const api = fakeApi();
-    render(
+    renderWithJobs(
       <RoadSimulation
         api={api}
         canRun
@@ -691,7 +692,7 @@ describe("RoadSimulation", () => {
     const api = fakeApi([
       run({ result, params: { from_s: 7 * H, to_s: 9 * H, second: { from_s: 16 * H, to_s: 18 * H } } }),
     ]);
-    render(<RoadSimulation api={api} canRun />);
+    renderWithJobs(<RoadSimulation api={api} canRun />);
     fireEvent.click(await screen.findByRole("button", { name: /07:00–09:00, 16:00–18:00/ }));
     const table = await screen.findByRole("table");
     expect(within(table).getByText("Main / Elm")).toBeTruthy();
@@ -707,7 +708,7 @@ describe("RoadSimulation", () => {
 
   it("runs only the ticked lines", async () => {
     const api = fakeApi();
-    render(
+    renderWithJobs(
       <RoadSimulation
         api={api}
         canRun
@@ -745,20 +746,22 @@ describe("RoadSimulation", () => {
   });
 
   it("cannot run without a runnable line, and viewers cannot start one", () => {
-    const { unmount } = render(<RoadSimulation api={fakeApi()} canRun streetLines={[bus({}, false)]} />);
+    const { unmount } = renderWithJobs(
+      <RoadSimulation api={fakeApi()} canRun streetLines={[bus({}, false)]} />,
+    );
     expect(
       (screen.getByRole("button", { name: "Run on the server and save" }) as HTMLButtonElement).disabled,
     ).toBe(true);
     expect(screen.getByText("Bus 1 is left out: it is not routed yet.")).toBeTruthy();
     unmount();
-    render(<RoadSimulation api={fakeApi()} canRun={false} streetLines={[bus()]} />);
+    renderWithJobs(<RoadSimulation api={fakeApi()} canRun={false} streetLines={[bus()]} />);
     expect(screen.queryByRole("button", { name: "Run on the server and save" })).toBeNull();
     expect(screen.getByText("Only Owners and Editors can start a road run.")).toBeTruthy();
   });
 
   it("shows a saved run's measures, events and the replay controls", async () => {
     const api = fakeApi([run()]);
-    const { rerender } = render(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
+    const { rerender } = renderWithJobs(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
     fireEvent.click(await screen.findByRole("button", { name: /07:00–09:00 · Bus 1/ }));
     expect(await screen.findByText("Back in the depot: 3 of 3")).toBeTruthy();
     // Drawing the page anew does not load the replay again (O30: asked every 2 min all morning).
@@ -792,7 +795,7 @@ describe("RoadSimulation", () => {
 
   it("deletes a run after confirming", async () => {
     const api = fakeApi([run()]);
-    render(<RoadSimulation api={api} canRun />);
+    renderWithJobs(<RoadSimulation api={api} canRun />);
     fireEvent.click(await screen.findByRole("button", { name: /07:00–09:00/ }));
     await screen.findByText("Back in the depot: 3 of 3");
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));

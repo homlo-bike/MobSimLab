@@ -12,6 +12,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { JobLines, useRunningJobs } from "./jobs";
 import { tNow, useI18n } from "../i18n/i18n";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
@@ -558,11 +559,12 @@ export function MessageConsole({
   const list = useRef<HTMLOListElement>(null);
   const shown = useMemo(() => (store ? store.entries.filter((e) => store.kinds.has(e.kind)) : []), [store]);
   const newest = shown[shown.length - 1];
+  const jobs = useRunningJobs();
   // Keep the newest line in view, as a console does.
   useLayoutEffect(() => {
     const el = list.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [newest?.id, newest?.times, open, tab]);
+  }, [newest?.id, newest?.times, jobs.length, open, tab]);
   if (!store?.on) return null;
   const toggle = () => {
     setOpen(!open);
@@ -670,7 +672,7 @@ export function MessageConsole({
           >
             {t("console.title")}
             <span className="rounded-full bg-slate-200 px-2 text-xs font-normal text-slate-700 tabular-nums">
-              {shown.length}
+              {shown.length + jobs.length}
             </span>
           </button>
           <button
@@ -800,7 +802,7 @@ export function MessageConsole({
           className="flex min-h-0 flex-1 flex-col"
         >
           <div className="shrink-0 border-b border-slate-200 px-3 py-1">
-            <div className="seg text-xs" role="radiogroup" aria-label={t("checks.menu")}>
+            <div className="seg w-fit max-w-full text-xs" role="radiogroup" aria-label={t("checks.menu")}>
               {(["all", "error", "warning"] as const).map((f) => (
                 <button
                   key={f}
@@ -838,7 +840,9 @@ export function MessageConsole({
           aria-label={t("console.title")}
           className="m-0 min-h-0 flex-1 list-none overflow-y-auto p-0 text-[13px]"
         >
-          {shown.length === 0 && <li className="px-3 py-2 text-slate-500">{t("console.empty")}</li>}
+          {shown.length === 0 && jobs.length === 0 && (
+            <li className="px-3 py-2 text-slate-500">{t("console.empty")}</li>
+          )}
           {shown.map((e) => {
             const tag = TAG[e.kind];
             return (
@@ -888,6 +892,7 @@ export function MessageConsole({
               </li>
             );
           })}
+          <JobLines />
         </ol>
       )}
     </section>

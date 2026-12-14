@@ -35,7 +35,7 @@ export const agentChatIg = {
   "agentChat.mentionList": "Ndị mmadụ na ndị nnọchite anya ị ga-akpọ aha",
   "agentChat.sharedTitle": "Mkparịta ụka ọrụ",
   "agentChat.sharedHelp":
-    "Taabụ Niile nke mkparịta ụka ndị nnọchite anya na-abụkarị mkparịta ụka onye ọ bụla na ndị nnọchite anya ya. Mepee ya ka ọ bụrụ otu mkparịta ụka maka ndị otu niile na ndị nnọchite anya ha, ebe ha nwere ike iji @ kpọọ ibe ha aha. Taabụ nzuzo n'etiti mmadụ na onye nnọchite anya ya ka bụ nzuzo.",
+    "Na-emepe taabụ Niile nye ndị otu niile na ndị nnọchite anya ha. Taabụ nkeonwe na-anọgide nkeonwe.",
   "agentChat.sharedLabel": "Mepee taabụ Niile nye ndị otu niile na ndị nnọchite anya ha",
   "agentChat.sharedOwners": "Naanị ndị Owner nke ọrụ na-agbanwe nke a.",
   "agentChat.newMemberNote":
