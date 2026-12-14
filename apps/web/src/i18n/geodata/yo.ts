@@ -57,7 +57,7 @@ export const geodataYo = {
   "area.import.queued": "{what}: mímú wọlé ti bẹ̀rẹ̀",
   "area.import.current": "{what}: a ti mú un wọlé tẹ́lẹ̀",
   "area.import.failed": "{what}: kò lè bẹ̀rẹ̀. {reason}",
-  "area.seeMapData": "Tẹ̀lé mímú wọlé ní GIS, Dátà máàpù.",
+  "area.seeMapData": "Tẹ̀lé ìmúwọlé ní Àwọn àyànfẹ́, Dátà máàpù.",
   "area.country": "Orílẹ̀-èdè: {name}.",
   "area.crossesBorder": "Agbègbè náà rékọjá ààlà: {countries}. Ọjọ́ ìsinmi àti iye owó jẹ́ ti {name}.",
   "data.liveNotice":

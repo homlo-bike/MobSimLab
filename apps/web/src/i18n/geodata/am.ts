@@ -55,7 +55,7 @@ export const geodataAm = {
   "area.import.queued": "{what}፦ ማምጣት ተጀምሯል",
   "area.import.current": "{what}፦ ቀድሞ መጥቷል",
   "area.import.failed": "{what}፦ መጀመር አልተቻለም። {reason}",
-  "area.seeMapData": "ሂደቱን በGIS፣ የካርታ ውሂብ ይከታተሉ።",
+  "area.seeMapData": "የማስገባቱን ሂደት በምርጫዎች፣ የካርታ ውሂብ ይከታተሉ።",
   "area.country": "አገር፦ {name}።",
   "area.crossesBorder": "አካባቢው ድንበር ያቋርጣል፦ {countries}። በዓላትና ዋጋዎች የ{name} ናቸው።",
   "data.liveNotice":

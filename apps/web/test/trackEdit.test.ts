@@ -9,7 +9,9 @@ import {
   joinTracks,
   meetingAt,
   splitTrack,
+  stationOnTrack,
 } from "../src/features/railways/trackEdit";
+import { addStation } from "../src/features/railways/doc";
 import type { Network, RailEngine, RailView, Track } from "../src/features/railways/types";
 
 beforeAll(async () => {
@@ -82,6 +84,48 @@ describe("track editing", () => {
     const mv = e.build(mixed, null)!;
     expect(mv.issues.filter((i) => i.msg?.key === "rail.track.joins_other_system_track")).toHaveLength(1);
     expect(joinTracks(mixed, editViewOf(mv), 1, 2, local)).toEqual({ error: "rail.edit.joinModes" });
+  });
+
+  it("puts a station dropped on a track onto it, with the track running through (O53)", () => {
+    const [doc, id] = addStation(line(), [700, 4], {
+      level: "street",
+      sides: 0,
+      islands: 1,
+      platformLength: 120,
+    });
+    const v = e.build(doc, null)!;
+    const r = stationOnTrack(doc, editViewOf(v), id, 1, 700, local);
+    if ("error" in r) throw new Error(r.error);
+    const st = r.doc.stations[0]!;
+    expect(st.x).toBeCloseTo(700, 0);
+    expect(st.y).toBeCloseTo(0, 0);
+    expect(st.rotation_deg).toBeCloseTo(0, 1);
+    const [a, b] = r.ids as [number, number];
+    expect(r.doc.tracks.find((t) => t.id === a)!.end).toEqual({
+      type: "station",
+      station: id,
+      end: 0,
+      tracks: [0, 1],
+    });
+    expect(r.doc.tracks.find((t) => t.id === b)!.start).toEqual({
+      type: "station",
+      station: id,
+      end: 1,
+      tracks: [0, 1],
+    });
+    const after = e.build(r.doc, null)!;
+    expect(openEnds(after)).toBe(2);
+    // Too few station tracks for a double track, or too close to an end: left as placed, with the reason.
+    const [one, sid] = addStation(line(), [700, 4], {
+      level: "street",
+      sides: 1,
+      islands: 0,
+      platformLength: 120,
+    });
+    expect(stationOnTrack(one, editViewOf(e.build(one, null)!), sid, 1, 700, local)).toEqual({
+      error: "rail.edit.stationTooFewTracks",
+    });
+    expect(stationOnTrack(doc, editViewOf(v), id, 1, 40, local)).toEqual({ error: "rail.edit.splitNearEnd" });
   });
 
   it("refuses a split on a curve, near an end or in a switch, and moves switches and signals", () => {

@@ -57,7 +57,7 @@ export const geodataEs = {
   "area.import.queued": "{what}: importación iniciada",
   "area.import.current": "{what}: ya importado",
   "area.import.failed": "{what}: no se pudo iniciar. {reason}",
-  "area.seeMapData": "Siga las importaciones en SIG, Datos del mapa.",
+  "area.seeMapData": "Sigue las importaciones en Preferencias, Datos del mapa.",
   "area.country": "País: {name}.",
   "area.crossesBorder":
     "El área cruza una frontera: {countries}. Los festivos y los precios son los de {name}.",

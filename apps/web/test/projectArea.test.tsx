@@ -292,6 +292,43 @@ describe("area window", () => {
     expect((screen.getByRole("button", { name: "Save area" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it("adds an OpenStreetMap region as a polygon, with no Pan or Edit points tools", async () => {
+    const ring: [number, number][] = [
+      [36.2, 33.45],
+      [36.35, 33.45],
+      [36.35, 33.6],
+      [36.2, 33.6],
+    ];
+    const osmAreas = vi.fn(async () => [
+      { id: "r1", name: "Old City", kind: "suburb", adminLevel: null, ring, areaKm2: 3.4 },
+    ]);
+    const onSave = vi.fn();
+    render(
+      <AreaWindow
+        initial={[]}
+        estimate={async (ps) => estimateOf(ps)}
+        onSave={onSave}
+        onClose={() => {}}
+        osmAreas={osmAreas}
+      />,
+    );
+    await waitFor(() => expect(maps[0]?.handlers.has("click")).toBe(true));
+    expect(screen.queryByRole("button", { name: /Pan/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Edit points/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /OSM region/ }));
+    await clickMap(36.3, 33.5);
+    expect(osmAreas).toHaveBeenCalledWith([36.3, 33.5]);
+    fireEvent.click(await screen.findByRole("button", { name: /Old City/ }));
+    // The region is closed into a polygon of the area, and the tool goes back to selecting.
+    expect(screen.getByRole("button", { name: /OSM region/ }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Save area" }));
+    await waitFor(() =>
+      expect(onSave).toHaveBeenCalledWith([
+        { id: expect.any(String), name: "Old City", detail: "full", ring: [...ring, ring[0]] },
+      ]),
+    );
+  });
+
   it("closes on Escape, but first drops a polygon being drawn", async () => {
     const onClose = vi.fn();
     render(

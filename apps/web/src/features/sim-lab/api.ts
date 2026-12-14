@@ -1,0 +1,139 @@
+/**
+ * The project's simulations of the Sim Lab on the server (apps/api/src/simulation/sim-lab.ts): list, start,
+ * follow, pause, resume, stop, run again, delete, and the saved parts of a simulation's replay.
+ */
+import { get, send } from "../../session/api";
+import type { CalendarPlan } from "../calendar-run/model";
+import type { CalendarResult } from "../calendar-run/api";
+import type { RunResult, RunStatus as CapacityStatus, ServerNetwork } from "../capacity/server";
+import type { RoadResult, RoadScenario } from "../road-sim/types";
+
+/** A simulation can also wait, paused, between two of its steps. */
+export type RunStatus = CapacityStatus | "paused";
+
+/** A period of the day or a street peak; its id names the replay part of a street peak (`road-<id>`). */
+export interface SimWindow {
+  id: string;
+  from_s: number;
+  to_s: number;
+}
+
+/** What a simulation runs and checks (apps/api/src/simulation/sim-lab.ts `simulationSettings`). */
+export interface SimulationSettings {
+  scope: { kind: "full" } | { kind: "period"; from_s: number; to_s: number };
+  checks: { max_capacity: boolean; ridership: boolean; street_peaks: boolean; conflicts: boolean };
+  periods: SimWindow[];
+  street_peaks: SimWindow[];
+  frame_s?: number;
+  road?: { warmup_s?: number; seed?: number; step_s?: number };
+}
+
+/** One step of a simulation (worker/src/mobsim_worker/jobs/simulation.py `steps_of`). */
+export interface SimStep {
+  key: string;
+  kind: "calendar" | "movement" | "capacity" | "road";
+  day_type?: string;
+  period?: string;
+  peak?: string;
+  from_s?: number;
+  to_s?: number;
+}
+
+/** What the worker is doing now. */
+export interface SimProgress {
+  step: SimStep["kind"];
+  key: string;
+  n: number;
+  total: number;
+  done?: boolean;
+}
+
+/** What a simulation found so far. */
+export interface SimResult {
+  steps: SimStep[];
+  steps_done: string[];
+  calendar: CalendarResult | null;
+  capacity: Record<string, RunResult>;
+  road: Record<string, RoadResult>;
+  parts: string[];
+  checks: SimulationSettings["checks"];
+  verdict: string | null;
+}
+
+/** One saved simulation in the project's list. */
+export interface Simulation {
+  id: string;
+  kind: "simulation";
+  status: RunStatus;
+  simulation: SimulationSettings;
+  plan: CalendarPlan;
+  verdict: string | null;
+  error: string | null;
+  cancelRequested: boolean;
+  pauseRequested: boolean;
+  createdBy: { id: string; displayName: string | null } | null;
+  createdAt: string;
+  startedAt: string | null;
+  finishedAt: string | null;
+}
+
+export interface SimulationDetail extends Simulation {
+  progress: SimProgress | null;
+  result: SimResult | null;
+}
+
+/** What a new simulation sends: the rail network, its settings and plan, what to run, and the street lines. */
+export interface NewSimulation {
+  network: ServerNetwork | null;
+  params: Record<string, unknown>;
+  plan: CalendarPlan;
+  simulation: SimulationSettings;
+  scenario: RoadScenario | null;
+}
+
+export interface SimulationsApi {
+  list(): Promise<Simulation[]>;
+  get(id: string): Promise<SimulationDetail>;
+  start(s: NewSimulation): Promise<SimulationDetail>;
+  pause(id: string): Promise<SimulationDetail>;
+  resume(id: string): Promise<SimulationDetail>;
+  cancel(id: string): Promise<SimulationDetail>;
+  rerun(id: string): Promise<SimulationDetail>;
+  remove(id: string): Promise<void>;
+  /** A saved part of the replay: `movement-<day type>`, `movement-test` or `road-<peak>`. */
+  part<T = unknown>(id: string, part: string): Promise<T>;
+}
+
+/** Purpose: the simulations of one project, through the session cookie and CSRF token. */
+export function projectSimulations(projectId: string, csrf: string): SimulationsApi {
+  const base = `/api/projects/${encodeURIComponent(projectId)}/simulation-runs`;
+  const one = (id: string) => `${base}/${encodeURIComponent(id)}`;
+  const act = async (id: string, what: string) =>
+    (await send<{ run: SimulationDetail }>("POST", `${one(id)}/${what}`, csrf, {})).run;
+  return {
+    list: async () =>
+      ((await get<{ runs?: { kind: string }[] }>(base)).runs ?? []).filter(
+        (r): r is Simulation => r.kind === "simulation",
+      ),
+    get: async (id) => (await get<{ run: SimulationDetail }>(one(id))).run,
+    start: async (s) =>
+      (await send<{ run: SimulationDetail }>("POST", base, csrf, { kind: "simulation", ...s })).run,
+    pause: (id) => act(id, "pause"),
+    resume: (id) => act(id, "resume"),
+    cancel: (id) => act(id, "cancel"),
+    rerun: (id) => act(id, "rerun"),
+    remove: async (id) => {
+      await send<{ ok: true }>("DELETE", one(id), csrf);
+    },
+    // Sent gzipped with Content-Encoding: the browser unpacks it.
+    part: (id, part) => get(`${one(id)}/parts/${encodeURIComponent(part)}`),
+  };
+}
+
+/** Whether a simulation is queued, running or paused (it can still go on). */
+/** Purpose: whether a full simulation of the years has finished, which the Journey view needs. */
+export const hasFullSimulation = (list: readonly Simulation[]) =>
+  list.some((r) => r.status === "done" && r.simulation.scope.kind === "full");
+
+export const isGoing = (r: { status: RunStatus }) =>
+  r.status === "queued" || r.status === "running" || r.status === "paused";

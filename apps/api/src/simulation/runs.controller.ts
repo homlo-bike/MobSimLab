@@ -19,6 +19,7 @@ import type { ProjectActor } from "../projects/projects.service";
 import { capacityParams } from "./params";
 import { roadParams, roadScenario } from "./road";
 import { calendarParams, calendarPlan } from "./calendar";
+import { replayPart, simulationSettings } from "./sim-lab";
 import { RunsService } from "./runs.service";
 import { lineDesignParams } from "./line-design";
 import { LineDesignService } from "./line-design.service";
@@ -64,6 +65,19 @@ const calendarBody = z.strictObject({
   network: networkBody.nullable(),
   params: calendarParams,
   plan: calendarPlan,
+});
+
+/**
+ * A simulation of the Sim Lab (./sim-lab.ts): the rail network (null without rail service), rail settings and
+ * calendar plan as a calendar run, what to run and check, and the street lines for the street peaks.
+ */
+const simulationBody = z.strictObject({
+  kind: z.literal("simulation"),
+  network: networkBody.nullable(),
+  params: calendarParams,
+  plan: calendarPlan,
+  simulation: simulationSettings,
+  scenario: roadScenario.nullable(),
 });
 
 const count = z.number().int().min(0).max(10_000_000);
@@ -127,6 +141,7 @@ const startBody = z.discriminatedUnion("kind", [
   demandBody,
   calendarBody,
   lineDesignBody,
+  simulationBody,
 ]);
 
 /** Options of a line design to save as Tables tab scenarios, by rank, with optional names in the same order. */
@@ -175,12 +190,13 @@ export class RunsController {
    * `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates (./calendar.ts).
    * `{ kind: "demand", bundle, values, summary }` for the demand model.
    * `{ kind: "line_design", params }` for street lines and headways designed from a demand run (ADR-0049).
+   * `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab.
    */
   @Post()
   @ApiDoc({
     summary: "Start a run on the background worker",
     description:
-      'Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run.',
+      'Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.',
     body: startBody,
   })
   @Requires("projects.read")
@@ -242,6 +258,37 @@ export class RunsController {
     @Res({ passthrough: true }) res: Response,
   ) {
     const data = await this.runs.replay(this.actor(req), parse(uuid, id), parse(uuid, runId));
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Encoding", "gzip");
+    res.setHeader("Cache-Control", "private, no-cache");
+    return new StreamableFile(data);
+  }
+
+  /**
+   * Purpose: a saved part of a simulation's replay: the movement of a day type (`movement-<day type>`) or a
+   * street peak's replay (`road-<peak>`), gzipped JSON sent with `Content-Encoding: gzip`.
+   */
+  @Get(":runId/parts/:part")
+  @ApiDoc({
+    summary: "A saved part of a simulation's replay",
+    description:
+      "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.",
+    response: "binary",
+  })
+  @Requires("projects.read")
+  async part(
+    @Param("id") id: string,
+    @Param("runId") runId: string,
+    @Param("part") part: string,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const data = await this.runs.replayPart(
+      this.actor(req),
+      parse(uuid, id),
+      parse(uuid, runId),
+      parse(replayPart, part),
+    );
     res.setHeader("Content-Type", "application/json");
     res.setHeader("Content-Encoding", "gzip");
     res.setHeader("Cache-Control", "private, no-cache");
@@ -310,9 +357,27 @@ export class RunsController {
     return { ok: true };
   }
 
-  /** Purpose: stop a queued or running run. */
+  /** Purpose: pause a simulation after the step it is on; it keeps the steps it has done. */
+  @Post(":runId/pause")
+  @ApiDoc({ summary: "Pause a simulation after the step it is on" })
+  @HttpCode(200)
+  @Requires("projects.read")
+  async pause(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {
+    return { run: await this.runs.pause(this.actor(req), parse(uuid, id), parse(uuid, runId)) };
+  }
+
+  /** Purpose: resume a paused simulation with the step after the last one it finished. */
+  @Post(":runId/resume")
+  @ApiDoc({ summary: "Resume a paused simulation with its next step" })
+  @HttpCode(200)
+  @Requires("projects.read")
+  async resume(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {
+    return { run: await this.runs.resume(this.actor(req), parse(uuid, id), parse(uuid, runId)) };
+  }
+
+  /** Purpose: stop a queued, running or paused run. */
   @Post(":runId/cancel")
-  @ApiDoc({ summary: "Stop a queued or running run" })
+  @ApiDoc({ summary: "Stop a queued, running or paused run" })
   @HttpCode(200)
   @Requires("projects.read")
   async cancel(@Param("id") id: string, @Param("runId") runId: string, @Req() req: MslRequest) {

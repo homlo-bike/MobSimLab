@@ -495,8 +495,10 @@ describe("Street line editor", () => {
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
     expect(consoleText()).toMatch(/Drag a point/);
-    fireEvent.click(screen.getByRole("button", { name: /Pan/ }));
-    expect(pressed(/Pan/)).toBe("true");
+    // No Pan tool: the map pans by dragging with any tool.
+    expect(screen.queryByRole("button", { name: /Pan/ })).toBeNull();
+    fireEvent.keyDown(window, { key: "h" });
+    expect(pressed(/Select and move/)).toBe("true");
     fireEvent.keyDown(window, { key: "d" });
     expect(pressed(/Bus depot/)).toBe("true");
     expect(screen.queryByRole("button", { name: /Preview run/ })).toBeNull();
@@ -1518,6 +1520,49 @@ describe("Street line vehicle and service", () => {
     expect(screen.getByRole("list", { name: "Checks" }).textContent).toContain(
       "The last departure must be after the first.",
     );
+  });
+
+  it("saves a night band and short turns from the Service section", async () => {
+    const engine = fakeEngine();
+    const onSave = vi.fn();
+    const { map, handlers } = fakeMap(15);
+    render(
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          onSave={onSave}
+        />,
+      ),
+    );
+    await screen.findByRole("radiogroup", { name: "Mode" });
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    // The service fields show once the line has a route.
+    await screen.findByLabelText("First departure");
+    fireEvent.click(screen.getByLabelText("Night service"));
+
+    expect((screen.getByLabelText("Night from") as HTMLInputElement).value).toBe("23:00");
+    fireEvent.change(screen.getByLabelText("Night to"), { target: { value: "04:30" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Night headway/ }), { target: { value: "40" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add short turn" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Which trips" }), { target: { value: "window" } });
+    expect((screen.getByLabelText("Window from") as HTMLInputElement).value).toBe("07:00");
+    fireEvent.click(screen.getByRole("button", { name: /Add point/ }));
+    act(() => handlers.get("click")!({ lngLat: { lng: 7.42, lat: 43.735 }, point: { x: 10, y: 10 } }));
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    const line = onSave.mock.calls.at(-1)![0] as SavedStreetLine;
+    expect(line.timing.night).toEqual({ fromMin: 23 * 60, toMin: 4 * 60 + 30, headwayMin: 40 });
+    expect(line.timing.shortTurns).toHaveLength(1);
+    expect(line.timing.shortTurns![0]!.trips).toEqual({ fromMin: 7 * 60, toMin: 9 * 60 });
+
+    // Switching night service off takes the band away; deleting the short turn leaves none.
+    fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
+    await screen.findByLabelText("First departure");
+    fireEvent.click(screen.getByLabelText("Night service"));
+    expect(screen.queryByLabelText("Night from")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Delete short turn" }));
+    expect(screen.queryByRole("combobox", { name: "Which trips" })).toBeNull();
   });
 
   it("counts trips and vehicle-hours over the peaks and off peak", () => {

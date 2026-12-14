@@ -515,11 +515,14 @@ function remember(key: string, value: string) {
   }
 }
 
+/** Purpose: whether the console is open: as it was left, else folded on a phone and open on a wider screen. */
 function storedOpen(): boolean {
+  const phone = typeof window !== "undefined" && window.innerWidth < PHONE_WIDTH;
   try {
-    return localStorage.getItem(OPEN_KEY) !== "0";
+    const v = localStorage.getItem(OPEN_KEY);
+    return v === null ? !phone : v !== "0";
   } catch {
-    return true;
+    return !phone;
   }
 }
 

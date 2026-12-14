@@ -31,6 +31,8 @@ import { pluginsId } from "./plugins/id";
 import { mapLayersId } from "./map-layers/id";
 import { otherProjectsId } from "./other-projects/id";
 import { storyId } from "./story/id";
+import { layoutId } from "./layout/id";
+import { simlabId } from "./simlab/id";
 import { streetPhotosId } from "./street-photos/id";
 import { pluginAdminId } from "./plugin-admin/id";
 import type { Messages } from "./en";
@@ -312,7 +314,7 @@ export const id: Messages = {
 
   "drawing.population_upload": "berkas penduduk",
   "tab.label": "Proyek",
-  "tab.simulator": "Simulator",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Buat",
   "tab.schematic": "Skema",
   "tab.gis": "GIS",
@@ -631,7 +633,7 @@ export const id: Messages = {
   "print.intro": "Laporan dengan nama proyek dan tanggal hari ini.",
   "print.include": "Sertakan",
   "print.map": "Peta, seperti yang tampil sekarang",
-  "print.mapHidden": "Buka tab Simulator, Buat, atau GIS untuk menyertakan peta.",
+  "print.mapHidden": "Buka tab Sim Lab, Buat, atau GIS untuk menyertakan peta.",
   "print.tables": "Tabel biaya",
   "print.pdfHint": "Untuk menyimpan PDF, pilih “Simpan sebagai PDF” sebagai printer di dialog yang terbuka.",
   "print.print": "Cetak…",
@@ -667,6 +669,8 @@ export const id: Messages = {
   ...mapLayersId,
   ...otherProjectsId,
   ...storyId,
+  ...layoutId,
+  ...simlabId,
   ...demandSimpleId,
   ...scenariosUiId,
   ...prefsPagesId,

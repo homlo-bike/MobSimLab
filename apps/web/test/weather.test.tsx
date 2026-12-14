@@ -1,8 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { CalendarRunDetail, CalendarRunsApi } from "../src/features/calendar-run/api";
-import { CalendarRun } from "../src/features/calendar-run/CalendarRun";
-import { type CalendarPlan, periodsFor, weatherPeriods } from "../src/features/calendar-run/model";
+import { periodsFor, weatherPeriods } from "../src/features/calendar-run/model";
 import {
   above,
   hvacFullKwhFromService,
@@ -14,8 +12,6 @@ import {
   weatherSettings,
 } from "../src/features/calendar-run/weather";
 import type { Estimate } from "../src/features/costs/model";
-import type { EnergyEstimate } from "../src/features/energy/types";
-import { withSimulationYears } from "../src/workspace/calendar";
 import { ClimateSection } from "../src/workspace/ClimateSection";
 import {
   climatePlace,
@@ -23,7 +19,6 @@ import {
   type MonthClimate,
   monthsOf,
   needsClimate,
-  withClimate,
   withClimateValue,
   withFetchedClimate,
 } from "../src/workspace/climate";
@@ -39,7 +34,6 @@ const MONTHS: MonthClimate[] = Array.from({ length: 12 }, (_, i) =>
       : mild,
 );
 const FETCHED: FetchedClimate = { lat: 52.5, lon: 13.4, from_year: 1991, to_year: 2020, months: MONTHS };
-const withMonths = (doc: PreferencesDoc | null = null) => withClimate(doc, withFetchedClimate({}, FETCHED));
 
 describe("weather model", () => {
   it("takes the limits from the assumption library, with the project's values on top", () => {
@@ -220,127 +214,5 @@ describe("climate in Project preferences", () => {
     expect(needsClimate(withFetchedClimate({}, FETCHED), null)).toBe(false);
     // The area moved to Munich: the Berlin climate is fetched again.
     expect(needsClimate(withFetchedClimate({}, FETCHED), [11.36, 48.06, 11.72, 48.25])).toBe(true);
-  });
-});
-
-describe("calendar run panel with the climate", () => {
-  afterEach(cleanup);
-
-  const ESTIMATE = {
-    items: [],
-    lines: [
-      {
-        id: "street:0",
-        name: "1",
-        mode: "bus",
-        color: "#000",
-        lengthKm: 10,
-        inService: 5,
-        fleet: 6,
-        hoursPerYear: 15000,
-        kmPerYear: 300000,
-      },
-    ],
-    modes: ["bus"],
-    notes: [],
-  } as Estimate;
-  const ENERGY = { total: { energy_kwh: 600000 } } as unknown as EnergyEstimate;
-
-  it("sends the weather variants and their effects, and shows them in the results", async () => {
-    const start = vi.fn(async (_network: unknown, plan: CalendarPlan): Promise<CalendarRunDetail> => ({
-      id: "r1",
-      kind: "calendar",
-      status: "done",
-      network: { kind: "none" },
-      plan,
-      verdict: null,
-      error: null,
-      cancelRequested: false,
-      createdBy: null,
-      createdAt: "2027-03-01T10:00:00Z",
-      startedAt: null,
-      finishedAt: null,
-      progress: null,
-      result: {
-        mode: "years",
-        notes: [],
-        run: { verdict: null },
-        day_types: {
-          weekday: {
-            ...plan.day_types.weekday,
-            days: 261,
-            weather: { hot: { days: 6.5 }, cold: { days: 20.25 } },
-          },
-        },
-        periods: [
-          {
-            label: "2027",
-            counts: { weekday: 261, saturday: 51, sunday: 52, holiday: 1 },
-            weather: { hot: 9, very_hot: 1, cold: 30 },
-            days: 365,
-            vehicle_km: 365000,
-            vehicle_hours: 18250,
-            passengers: null,
-            energy_kwh: 800000,
-            operating_cost: null,
-            extra: { hvac_kwh: 60000, switch_heating_kwh: 10000 },
-          },
-        ],
-      },
-    }));
-    const api = {
-      list: vi.fn(async () => []),
-      get: vi.fn(),
-      start,
-      cancel: vi.fn(),
-      rerun: vi.fn(),
-      remove: vi.fn(),
-    } as unknown as CalendarRunsApi;
-    render(
-      <CalendarRun
-        api={api}
-        canRun
-        railway={null}
-        preferences={withMonths(withSimulationYears(null, { first: 2027, last: 2027 }))}
-        tables={{ estimate: ESTIMATE, riders: null, energy: ENERGY }}
-        currency={null}
-        today={new Date("2027-03-01T12:00:00Z")}
-      />,
-    );
-    expect(screen.getByText(/Expected weather:/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
-    await waitFor(() => expect(start).toHaveBeenCalled());
-    const [, plan, params] = start.mock.calls[0]! as unknown as [
-      unknown,
-      CalendarPlan,
-      Record<string, number>,
-    ];
-    expect(plan.weather?.hot?.speed_cap_kmh).toBe(60);
-    expect(plan.weather?.cold).toBeNull();
-    expect(Object.keys(plan.periods[0]!.counts)).toContain("weekday.hot");
-    expect(plan.periods[0]!.extra!.hvac_kwh).toBeGreaterThan(0);
-    // No railway, so no switches to heat.
-    expect(plan.periods[0]!.extra!.switch_heating_kwh).toBe(0);
-    expect(params.delayed_share).toBeCloseTo(0.3);
-    expect(await screen.findByText("Hot and very hot days")).toBeTruthy();
-    expect(screen.getAllByText("Hot days").length).toBeGreaterThan(0);
-    expect(
-      screen.getByText(/60 MWh for heating and air conditioning on board and 10 MWh for switch heating/),
-    ).toBeTruthy();
-  });
-
-  it("runs every day as an ordinary day without a climate", () => {
-    render(
-      <CalendarRun
-        api={null}
-        canRun
-        railway={null}
-        preferences={null}
-        tables={{ estimate: null, riders: null, energy: null }}
-        currency={null}
-        today={new Date("2027-03-01T12:00:00Z")}
-      />,
-    );
-    expect(screen.getByText(/No climate yet/)).toBeTruthy();
   });
 });

@@ -18,8 +18,13 @@ interface Docs {
   } | null;
   railway?: {
     origin?: LonLat;
-    stations?: { x: number; y: number }[];
-    tracks?: { points?: { x: number; y: number }[] }[];
+    stations?: { id?: number; x: number; y: number }[];
+    tracks?: {
+      points?: { x: number; y: number }[];
+      osm_ways?: number[];
+      start?: { type: string; station?: number };
+      end?: { type: string; station?: number } | null;
+    }[];
   } | null;
   depots?: { depots?: { name?: string; boundary?: LonLat[] }[] } | null;
   cargoBike?: { start?: LonLat | null; destination?: LonLat | null } | null;
@@ -122,8 +127,8 @@ export function railLonLat(origin: LonLat, x: number, y: number): LonLat {
 }
 
 /**
- * Purpose: the drawings with a point outside every polygon of the project area.
- * Inputs: the drawing documents and the polygons. Output: empty without polygons (no area yet) or when all is
+ * Purpose: the drawings with a point outside every polygon of the project area (tracks taken over from OSM left
+ * out). Inputs: the drawing documents and the polygons. Output: empty without polygons (no area yet) or when all is
  * inside.
  */
 export function outsideDrawings(
@@ -143,7 +148,20 @@ export function outsideDrawings(
     if (outside(pluginPoints(t.doc))) out.push({ kind: "pluginLine", name: t.line?.name || key });
   const rail = docs.railway;
   if (rail?.origin) {
-    const xy = [...(rail.stations ?? []), ...(rail.tracks ?? []).flatMap((t) => t.points ?? [])];
+    // Tracks taken over from OpenStreetMap are kept whole where they leave the area (decided 9 Dec, kept 14 Dec,
+    // O27): taking them over is not drawing outside it.
+    const taken = (t: { osm_ways?: number[] }) => !!t.osm_ways?.length;
+    const drawn = (rail.tracks ?? []).filter((t) => !taken(t));
+    // So are the stations on them, taken over with them.
+    const at = (id: number | undefined) =>
+      (rail.tracks ?? []).filter((t) =>
+        [t.start, t.end].some((a) => a?.type === "station" && a.station === id),
+      );
+    const stations = (rail.stations ?? []).filter((st) => {
+      const on = at(st.id);
+      return !on.length || !on.every(taken);
+    });
+    const xy = [...stations, ...drawn.flatMap((t) => t.points ?? [])];
     if (outside(xy.map((p) => railLonLat(rail.origin!, p.x, p.y)))) out.push({ kind: "railway", name: "" });
   }
   for (const d of docs.depots?.depots ?? [])

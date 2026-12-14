@@ -1,5 +1,4 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import type { ZoneMapInput } from "../features/appraisal/zoneMap";
 import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 import type { AccessResult } from "../features/accessibility/AccessibilityAnalysis";
 import { railValues, setProjectRailRules } from "../features/railways/projectRules";
@@ -37,39 +36,24 @@ import { economyApi } from "../features/costs/economy";
 import { useProjectCurrency } from "../features/costs/currency";
 import { journeySettingsFrom, parkValuesFrom } from "../features/journey-planner/projectSettings";
 import type { FaresDoc } from "../features/fares/model";
-import { feedHolidays, projectFeed } from "../features/timetables/feed";
-import { publishOptionsFrom } from "../features/timetables/railPublish";
 import {
   type PluginLineInput,
   type ServiceDay,
   setProjectServiceDay,
   type StreetLineInput,
 } from "../features/journey-planner/network";
-import type { GtfsFeed, GtfsNetworkDoc } from "../features/gtfs/types";
 import type { Timetable } from "../features/journey-planner/types";
 import type { SchematicDoc } from "../features/schematic/Schematic";
 import type { Network } from "../features/railways/types";
 import type { LinePaths } from "../features/railways/linePaths";
 import { PlannedModesProvider, plansRail, plansStreet } from "../projects/plannedModes";
 import {
-  lineInput,
   newLineId,
   withLineColors,
   type SavedStreetLine,
   type StreetLinesDoc,
 } from "../features/street-lines/saved";
-import { loadWasmEngine as loadStreetEngine } from "../features/street-lines/engine";
-import type { Mode as StreetMode } from "../features/street-lines/types";
-import { loadRailEngine, preloadRailEngine } from "../features/railways/engine";
-import type { RailMode } from "../features/railways/types";
-import {
-  addStreetLine,
-  addTerminalCrossovers,
-  kindOf,
-  mainPattern,
-  toRailLine,
-  toStreetLine,
-} from "../features/gtfs/toLines";
+import { preloadRailEngine } from "../features/railways/engine";
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
 import { useI18n } from "../i18n/i18n";
@@ -85,12 +69,15 @@ import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { LonLat, Pier } from "../kits/types";
 import type { DemandZone } from "../kits/ZoneEditor";
 import { MapView } from "../map/MapView";
+import { MapDataPanel } from "../features/geodata/MapDataPanel";
+import { MapToolButton, MapToolGroup } from "../map/MapTools";
 import { pluginTabs, type PluginTool } from "../plugins/registry";
 import { can, type ClashItem, type Project, type ProjectsApi } from "../projects/api";
 import {
   BackIcon,
   CargoBikeIcon,
   CheckCircleIcon,
+  CloseIcon,
   ErrorIcon,
   GearIcon,
   LayersIcon,
@@ -102,6 +89,7 @@ import {
   SyncIcon,
   TableIcon,
   UndoIcon,
+  MenuIcon,
   WarningIcon,
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
@@ -138,15 +126,16 @@ import {
   showView,
   type StoryDoc,
   viewOf,
+  withoutView,
 } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
-import type { CoreTab, Tab } from "../shell/route";
+import { type CoreTab, HIDDEN_TABS, type Tab } from "../shell/route";
 import { HelpMenu } from "../shell/HelpMenu";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
 import { TopBar } from "../shell/TopBar";
 import { PROJECT_TOUR, Tour } from "../shell/Tour";
-import { calendarFrom, serviceDayFor, weekendOf } from "./calendar";
+import { calendarFrom, serviceDayFor, simulationYearsFrom, weekendOf } from "./calendar";
 import { WeekendContext } from "./dayTypeLabel";
 import {
   delaysFrom,
@@ -178,6 +167,7 @@ import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
+import { hasFullSimulation } from "../features/sim-lab/api";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
 import { STATIC_VIEWER } from "../static/mode";
@@ -210,17 +200,13 @@ import {
 } from "../features/comments/notices";
 import { Dialog } from "../shell/Dialog";
 import type { DepotsDoc, SavedDepot } from "../features/depots/types";
-import { engineErrorText } from "../i18n/engine";
 import { climatePlace } from "./climate";
 import { ClimateKeeper } from "./ClimateKeeper";
 import { networkPolylines } from "./climateZones";
 
 // Editors and screens downloaded when first opened, so opening a project fetches only the tab shown.
 const CargoBikeTab = lazyNamed(() => import("../features/cargo-bike/CargoBikeTab"), "CargoBikeTab");
-const JourneyPlanner = lazyNamed(
-  () => import("../features/journey-planner/JourneyPlanner"),
-  "JourneyPlanner",
-);
+const JourneyOnDay = lazyNamed(() => import("../features/journey-planner/JourneyOnDay"), "JourneyOnDay");
 const Schematic = lazyNamed(() => import("../features/schematic/Schematic"), "Schematic");
 const StreetLayoutLayer = lazyNamed(
   () => import("../features/street-layout/StreetLayoutLayer"),
@@ -270,7 +256,6 @@ function withoutVisuals(p: PreferencesDoc | null): PreferencesDoc | null {
   return rest;
 }
 const NO_REGIONS: Region[] = [];
-const NO_FEEDS: GtfsFeed[] = [];
 const NO_PLUGIN_LINES: Record<string, SavedPluginLine> = {};
 const NO_DEPOTS: SavedDepot[] = [];
 /** Purpose: whether a railway has no track, so nothing was calculated from it. */
@@ -340,7 +325,10 @@ export function Workspace({
   const [missing, setMissing] = useState(false);
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
-  const [sim, setSim] = useState<SimView>("test");
+  const [simChosen, setSim] = useState<SimView>("test");
+  // The Journey view needs a full simulation: until one has finished, it cannot be chosen.
+  const [fullSim, setFullSim] = useState(false);
+  const sim: SimView = simChosen === "journey" && !fullSim ? "test" : simChosen;
   // The story map (#290): the chapter open on the Story tab, whether it is being presented full screen, and the
   // layer list changed while presenting or by someone who cannot edit (until another chapter opens).
   const [storyPick, setStoryPickState] = useState<string | null>(null);
@@ -357,6 +345,14 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
+  // On a phone the side panel is behind the menu button in the top bar; Escape closes it.
+  const [panelShown, setPanelShown] = useState(false);
+  useEffect(() => {
+    if (!panelShown) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panelShown]);
   // What the Tables tab's sections work out and hand to each other (costs, benefits, fares, energy).
   const {
     costInfo,
@@ -477,10 +473,6 @@ export function Workspace({
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
   const projectKey = project?.id ?? null;
-  const runs = useMemo(
-    () => (projectKey && typeof api.runs === "function" ? api.runs(projectKey) : null),
-    [api, projectKey],
-  );
   // Comments on the project's objects: everyone who can read the project reads them; Commenters and up write.
   const commentsApi = useMemo(
     () => (projectKey && typeof api.comments === "function" ? api.comments(projectKey) : null),
@@ -490,10 +482,6 @@ export function Workspace({
   const noticesApi = useMemo(
     () => (typeof api.commentNotices === "function" ? api.commentNotices() : null),
     [api],
-  );
-  const roadRuns = useMemo(
-    () => (projectKey && typeof api.roadRuns === "function" ? api.roadRuns(projectKey) : null),
-    [api, projectKey],
   );
   const results = useMemo(
     () => (projectKey && typeof api.results === "function" ? api.results(projectKey) : null),
@@ -514,10 +502,22 @@ export function Workspace({
     // The right to save follows `editable` from the call above while rendering.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
   }, [answersApi, projectId]);
-  const calendarRuns = useMemo(
-    () => (projectKey && typeof api.calendarRuns === "function" ? api.calendarRuns(projectKey) : null),
+  const simulations = useMemo(
+    () => (projectKey && typeof api.simulations === "function" ? api.simulations(projectKey) : null),
     [api, projectKey],
   );
+  useEffect(() => {
+    setFullSim(false);
+    if (!simulations) return;
+    let live = true;
+    void simulations.list().then(
+      (l) => live && setFullSim(hasFullSimulation(l)),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [simulations]);
   const demandRuns = useMemo(
     () => (projectKey && typeof api.demandRuns === "function" ? api.demandRuns(projectKey) : null),
     [api, projectKey],
@@ -638,8 +638,6 @@ export function Workspace({
   const [pluginLinePick, setPluginLinePick] = useState<Record<string, string>>({});
   // The trains of the rail service lines as last published in the railway tool, for the journey planner.
   const railLines = drawings.doc<Timetable>("rail-timetable");
-  // Existing networks imported from GTFS feeds (GTFS plugin), for the journey planner.
-  const gtfsFeeds = drawings.doc<GtfsNetworkDoc>("gtfs-network")?.feeds ?? NO_FEEDS;
   // Street setups from the GIS tab: they override OSM in the street line tool and the railway editor.
   const setups = drawings.doc<StreetSetup[]>("street-setups") ?? NO_SETUPS;
   // The demand run the planner picked for ridership (Demand section): its boardings replace the formula
@@ -1062,9 +1060,10 @@ export function Workspace({
     [project, canStack, onStack, stack, elements, otherRows],
   );
   // The map flies to the chapter opened, and again when its view is changed.
-  const chapterView = storyChapter ? JSON.stringify(storyChapter.view) : null;
+  const chapterView = storyChapter?.view ? JSON.stringify(storyChapter.view) : null;
   useEffect(() => {
-    if (map && storyChapter) showView(map, storyChapter.view);
+    // A chapter without a map view of its own leaves the map where it is.
+    if (map && storyChapter?.view) showView(map, storyChapter.view);
     // The chapter's id and view say when to move; its title and text do not.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the chapter's id and view say when to move
   }, [map, storyChapter?.id, chapterView]);
@@ -1106,15 +1105,9 @@ export function Workspace({
     } satisfies StreetLinesDoc);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `drawings.set` is read when the lines need ids or colours
   }, [drawings.loaded, editable, streetLines]);
-  // No line is open until one is picked, so its settings only show for it; a project without lines starts a new one.
+  // No line is open until one is picked or Create line is pressed, so its settings only show for it.
   const editedStreet: number | null =
-    streetIndex === SUGGEST_LINES
-      ? null
-      : streetIndex === null
-        ? savedStreet.length === 0
-          ? 0
-          : null
-        : Math.min(streetIndex, savedStreet.length);
+    streetIndex === SUGGEST_LINES || streetIndex === null ? null : Math.min(streetIndex, savedStreet.length);
   const switchStreet = (i: number | null) => {
     setStreetIndex(i);
     setStreetSwitch((n) => n + 1);
@@ -1213,68 +1206,10 @@ export function Workspace({
     drawings.set("street-lines", { lines: savedStreet.filter((_, k) => k !== i) } satisfies StreetLinesDoc);
     switchStreet(null);
   };
-  // Every street line for the journey planner, the one being edited as the tool last routed it.
-  const ridden = useMemo(
-    () =>
-      savedStreet
-        .map((l, i) => (i === editedStreet && line ? line : lineInput(l)))
-        .concat(editedStreet === savedStreet.length && line ? [line] : [])
-        .filter((l): l is StreetLineInput => l !== null && l.view.points.length >= 2),
-    [savedStreet, editedStreet, line],
-  );
   const otherStreet = useMemo(
     () => savedStreet.filter((_, i) => i !== editedStreet),
     [savedStreet, editedStreet],
   );
-  // An imported GTFS route becomes a line of the project's own: a street line or a railway service line.
-  // The feed then leaves the route out, so it is not ridden twice.
-  const [convertError, setConvertError] = useState<string | null>(null);
-  const editGtfsRoute = async (feedId: string, routeId: string) => {
-    const feed = gtfsFeeds.find((f) => f.id === feedId);
-    const pattern = feed && mainPattern(feed.timetable, routeId);
-    const kind = pattern ? kindOf(pattern.route.mode) : null;
-    if (!feed || !pattern || !kind) return;
-    setConvertError(null);
-    try {
-      if (kind === "street") {
-        const e = await loadStreetEngine();
-        try {
-          const mode = pattern.route.mode as StreetMode;
-          const [doc, i] = addStreetLine(
-            streetLines,
-            toStreetLine(pattern, e.defaultProfile(mode), e.defaultRules()),
-          );
-          drawings.set("street-lines", doc);
-          switchStreet(i);
-        } finally {
-          e.dispose();
-        }
-      } else {
-        const e = await loadRailEngine();
-        try {
-          const mode = pattern.route.mode as RailMode;
-          const [doc, id] = toRailLine(railway, pattern, mode, e.toLocal, {
-            platformLengthM: Number(e.defaultParams(mode).platform_length_m) || 100,
-          });
-          drawings.set(
-            "railway",
-            addTerminalCrossovers(doc, id, (d) => e.build(d, null)),
-          );
-        } finally {
-          e.dispose();
-        }
-      }
-      drawings.set("gtfs-network", {
-        feeds: gtfsFeeds.map((f) =>
-          f.id === feedId ? { ...f, converted: [...(f.converted ?? []), routeId] } : f,
-        ),
-      } satisfies GtfsNetworkDoc);
-      setBuild(kind);
-      onTab("create");
-    } catch (err) {
-      setConvertError(engineErrorText(err));
-    }
-  };
   // Cmd+Z (Ctrl+Z) undoes the last change to a drawing; Cmd+Shift+Z or Ctrl+Y makes it again. In a text field
   // the field's own undo applies.
   const undoRef = useRef(drawings);
@@ -1311,11 +1246,14 @@ export function Workspace({
     const Icon = tabIcon(x);
     return <Icon size={size} />;
   };
+  // Story mode is the Sim Lab map's: the bar shows Sim Lab chosen.
+  const barTabs = projectTabs.filter((x) => !HIDDEN_TABS.includes(x));
+  const barTab = tab === "story" ? "simulator" : tab;
   const tabs = (
     <TopTabs
       projectId={projectId}
-      tabs={projectTabs}
-      tab={tab}
+      tabs={barTabs}
+      tab={barTab}
       onTab={onTab}
       label={tabLabel}
       icon={tabIconAt}
@@ -1334,10 +1272,8 @@ export function Workspace({
         (["street", "rail", "depots"].includes(w.view) || PLUGIN_TOOLS.some((x) => x.id === w.view))
       )
         setBuild(w.view);
-      else if (w.tab === "simulator" && ["test", "journey", "road", "calendar"].includes(w.view))
-        setSim(w.view as SimView);
-      else if (w.tab === "gis" && ["streets", "regions", "zones", "population", "data"].includes(w.view))
-        setGis(w.view as GisView);
+      else if (w.tab === "simulator" && ["test", "journey"].includes(w.view)) setSim(w.view as SimView);
+      else if (w.tab === "gis" && ["streets", "regions", "zones"].includes(w.view)) setGis(w.view as GisView);
     }
     const b = shapeBounds(w.shape);
     if (map && b)
@@ -1420,6 +1356,18 @@ export function Workspace({
             <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
+            {hasPanel && (
+              <button
+                type="button"
+                className="icon-btn md:hidden"
+                aria-label={tabLabel(pluginTab ? pluginTab.id : tab)}
+                aria-expanded={panelShown}
+                aria-controls="side-panel"
+                onClick={() => setPanelShown((v) => !v)}
+              >
+                <MenuIcon />
+              </button>
+            )}
           </>
         )
       }
@@ -1460,7 +1408,7 @@ export function Workspace({
   );
 
   const bottomTabs = (
-    <BottomTabs tabs={projectTabs} tab={tab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
+    <BottomTabs tabs={barTabs} tab={barTab} onTab={onTab} label={tabLabel} icon={tabIconAt} />
   );
 
   // The whole published network for the benefit tables, with the cost tables' line ids.
@@ -1478,8 +1426,6 @@ export function Workspace({
   // The run's ridership, moved with the frequency elasticity on lines whose timetable changed since (#336).
   // The last finished access-to-opportunities result of the GIS tab, for who gains in the appraisal (#306).
   const [accessResult, setAccessResult] = useState<AccessResult | null>(null);
-  // What the appraisal last handed the GIS tab's map of where the benefits land (#315).
-  const [zoneMap, setZoneMap] = useState<ZoneMapInput | null>(null);
   const usedRidership = useMemo(() => {
     if (!runRidership?.departures) return runRidership;
     const w = periodWindows(preferences);
@@ -1638,21 +1584,17 @@ export function Workspace({
         <ConsoleNotice
           id="project.liveData"
           kind="suggestion"
-          source={t("tab.gis")}
+          source={t("data.title")}
           text={t(liveData.noImport ? "data.liveNoImport" : "data.liveNotice", {
             tiles: liveData.tiles,
             heights: liveData.heights,
           })}
           actions={[
-            ...(tab !== "gis" || gis !== "data"
+            ...(tab !== "preferences"
               ? [
                   {
                     label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    // The imports are in GIS, Map data, not in the view GIS last showed.
-                    run: () => {
-                      setGis("data");
-                      onTab("gis");
-                    },
+                    run: () => onTab("preferences"),
                   },
                 ]
               : []),
@@ -1672,6 +1614,18 @@ export function Workspace({
             <LayerStackContext.Provider value={stackState}>
               <MapView onReady={setMap} legends={legends} />
             </LayerStackContext.Provider>
+            {/* Story mode: a button under the Sim Lab map's zoom and north buttons switches to the story and back. */}
+            {project && (tab === "simulator" || tab === "story") && !storyShown && (
+              <MapToolGroup map={map} label={t("story.title")}>
+                <MapToolButton
+                  label={tab === "story" ? t("layout.storyExit") : t("layout.story")}
+                  icon={tab === "story" ? <CloseIcon size={17} /> : <StoryIcon size={17} />}
+                  pressed={tab === "story"}
+                  testId="story-mode"
+                  onClick={() => onTab(tab === "story" ? "simulator" : "story")}
+                />
+              </MapToolGroup>
+            )}
             {storyShown && (
               <Suspense fallback={null}>
                 <StoryPresenter
@@ -1739,8 +1693,8 @@ export function Workspace({
               />
             )}
             {/* The street layout (streets, lanes, junctions, bridges, tunnels), the same on every map tab and
-              read-only: the GIS tab's street setup tool draws it itself, with its editing tools on top. */}
-            {project && drawings.loaded && onMap && !(tab === "gis" && gis === "streets") && (
+              read-only: on the GIS tab the street setup tool draws it itself, with its editing tools on top. */}
+            {project && drawings.loaded && onMap && tab !== "gis" && (
               <Suspense fallback={null}>
                 <StreetLayoutLayer
                   map={map}
@@ -1844,11 +1798,8 @@ export function Workspace({
                 panel={panel}
                 regions={regions}
                 regionCurrency={currency?.code ?? costInfo?.currency ?? null}
-                geodata={geodata}
                 networkTimetable={networkTimetable}
                 preferences={preferences}
-                population={population}
-                setPopulationVersion={setPopulationVersion}
                 setups={setups}
                 changeSetups={changeSetups}
                 junctionSetups={junctionSetups}
@@ -1873,12 +1824,15 @@ export function Workspace({
             )}
             {project && tab === "simulator" && sim === "journey" && (
               <Suspense fallback={null}>
-                <JourneyPlanner
+                <JourneyOnDay
                   map={map}
                   panel={panel}
-                  streetLines={ridden}
-                  railLines={railLines}
+                  savedStreet={savedStreet}
+                  weekdayRail={railLines}
                   railway={railway}
+                  cal={calendarFrom(preferences)}
+                  years={simulationYearsFrom(preferences)}
+                  values={preferences?.values ?? null}
                   pluginLines={pluginLineList}
                   demandZones={demandZoneList}
                   sameNameM={sameNameStationM(preferences?.values)}
@@ -1888,41 +1842,8 @@ export function Workspace({
                   fares={drawings.doc<FaresDoc>("fares")}
                   farePrices={farePrices}
                   parkValues={parkValues}
-                  gtfsFeeds={gtfsFeeds}
-                  {...(editable
-                    ? { onGtfsFeeds: (d: GtfsNetworkDoc) => drawings.set("gtfs-network", d) }
-                    : {})}
-                  projectName={project.name}
-                  allDayFeed={async () => {
-                    const cal = calendarFrom(preferences);
-                    const today = new Date();
-                    const timetable = await projectFeed({
-                      railway,
-                      streetLines: savedStreet,
-                      pluginLines: pluginLineList,
-                      cal,
-                      options: publishOptionsFrom(preferences?.values),
-                      values: preferences?.values ?? null,
-                    });
-                    return {
-                      timetable,
-                      holidays: feedHolidays(cal, today, new Date(today.getTime() + 365 * 86_400_000)),
-                      weekend: weekendOf(cal),
-                    };
-                  }}
-                  {...(editable
-                    ? { onEditGtfsRoute: (f: string, r: string) => void editGtfsRoute(f, r) }
-                    : {})}
                 />
               </Suspense>
-            )}
-            {convertError && (
-              <ConsoleNotice
-                id="project.convertError"
-                kind="error"
-                source={t("tab.simulator")}
-                text={convertError}
-              />
             )}
           </div>
           {/* App settings: the messages of the map tools, docked under the map instead of floating over it. */}
@@ -1949,6 +1870,14 @@ export function Workspace({
                 onTab={onTab}
                 onRecalculate={resultsStale ? startCalculation : null}
                 chatSharing={agentChat ? <AgentChatSharing chat={agentChat} /> : null}
+                mapData={
+                  <MapDataPanel
+                    key={projectId}
+                    api={geodata}
+                    onOsmImport={(id) => setDataProject(projectId, id)}
+                    onTerrainImports={setTerrainImports}
+                  />
+                }
                 imports={
                   drawings.loaded && editable ? (
                     <Suspense fallback={null}>
@@ -2047,7 +1976,6 @@ export function Workspace({
             onBenefitEstimate={onBenefitEstimate}
             usedRidership={usedRidership}
             accessResult={accessResult}
-            onZoneMap={setZoneMap}
             demandRuns={demandRuns}
             lineDesigns={lineDesigns}
             setups={setups}
@@ -2069,25 +1997,42 @@ export function Workspace({
           </p>
         )}
 
+        {hasPanel && panelShown && (
+          <div
+            className="fixed inset-0 z-40 bg-slate-900/30 md:hidden"
+            aria-hidden="true"
+            onClick={() => setPanelShown(false)}
+          />
+        )}
         {hasPanel && (
           <aside
+            id="side-panel"
             aria-label={panelLabel}
             data-tour="panel"
-            className={`flex max-h-[55%] shrink-0 flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.12)] md:max-h-none md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
           >
-            <div
-              className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 md:hidden"
-              aria-hidden="true"
-            />
+            <div className="flex shrink-0 justify-end p-1 md:hidden">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t("common.close")}
+                onClick={() => setPanelShown(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
             {tab === "simulator" && (
               <ViewSwitch<SimView>
                 label={tabLabel("simulator")}
                 onChoose={setSim}
                 views={[
                   { id: "test", label: t("sim.test"), chosen: sim === "test" },
-                  { id: "journey", label: t("sim.journey"), chosen: sim === "journey" },
-                  { id: "road", label: t("sim.road"), chosen: sim === "road" },
-                  { id: "calendar", label: t("calrun.tab"), chosen: sim === "calendar" },
+                  {
+                    id: "journey",
+                    label: t("sim.journey"),
+                    chosen: sim === "journey",
+                    ...(fullSim ? {} : { disabled: t("simlab.journeyFirst") }),
+                  },
                 ]}
               />
             )}
@@ -2099,8 +2044,6 @@ export function Workspace({
                   { id: "streets", label: t("gis.streetsView"), chosen: gis === "streets" },
                   { id: "regions", label: t("gis.regionsView"), chosen: gis === "regions" },
                   { id: "zones", label: t("gis.zonesView"), chosen: gis === "zones" },
-                  { id: "population", label: t("gis.populationView"), chosen: gis === "population" },
-                  { id: "data", label: t("gis.dataView"), chosen: gis === "data" },
                 ]}
               />
             )}
@@ -2129,27 +2072,25 @@ export function Workspace({
                 <SimulatorPanel
                   project={project}
                   drawings={drawings}
+                  results={results}
+                  fleet={drawings.loaded ? fleet : null}
+                  usedRidership={usedRidership}
+                  networkTimetable={networkTimetable}
+                  regions={regions}
+                  benefitsDoc={benefitsDoc}
                   sim={sim}
                   editable={editable}
                   onTab={onTab}
                   map={map}
                   preferences={preferences}
-                  usedRidership={usedRidership}
-                  runs={runs}
-                  results={results}
                   railway={railway}
                   streetLines={streetLines}
-                  networkTimetable={networkTimetable}
-                  regions={regions}
-                  benefitsDoc={benefitsDoc}
-                  roadRuns={roadRuns}
                   depotsDoc={depotsDoc}
-                  fleet={drawings.loaded ? fleet : null}
                   setups={setups}
                   junctionSetups={junctionSetups}
                   corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
-                  calendarRuns={calendarRuns}
-                  savedStreet={savedStreet}
+                  simulations={simulations}
+                  onSimulations={(l) => setFullSim(hasFullSimulation(l))}
                   tableFigures={tableFigures}
                   costCurrency={costInfo?.currency ?? null}
                 />
@@ -2199,13 +2140,11 @@ export function Workspace({
                   preferences={preferences}
                   junctionSetups={junctionSetups}
                   results={results}
-                  pluginSaved={pluginSaved}
-                  roadRuns={roadRuns}
+                  population={population}
+                  setPopulationVersion={setPopulationVersion}
                   networkTimetable={networkTimetable}
                   benefitsApi={benefitsApiOfProject}
                   onAccess={setAccessResult}
-                  accessResult={accessResult}
-                  zoneMap={zoneMap}
                 />
               )}
               {tab === "story" && (
@@ -2221,10 +2160,14 @@ export function Workspace({
                         ? (title) => (madeChapter.current = chapterFrom(viewOf(map), stack, title))
                         : undefined
                     }
-                    onUseView={
+                    onView={
                       map && saveChapters
-                        ? (id) =>
-                            saveChapters(chapters.map((c) => (c.id === id ? { ...c, view: viewOf(map) } : c)))
+                        ? (id, use) =>
+                            saveChapters(
+                              chapters.map((c) =>
+                                c.id !== id ? c : use ? { ...c, view: viewOf(map) } : withoutView(c),
+                              ),
+                            )
                         : undefined
                     }
                   />
