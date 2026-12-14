@@ -18,7 +18,15 @@ const COMPUTE_PATH = "/api/compute";
 
 /** The engines the server runs (apps/web/src/server/computeWorkers.ts lists the same). */
 export type ComputeWorkerName =
-  "capacity" | "noise" | "rail-build" | "rail-publish" | "walk" | "lanes" | "journey-planner" | "engines";
+  | "capacity"
+  | "noise"
+  | "rail-build"
+  | "rail-publish"
+  | "walk"
+  | "lanes"
+  | "journey-planner"
+  | "engines"
+  | "replay";
 
 /** The part of a Web Worker the engines use. */
 export interface WorkerLike {

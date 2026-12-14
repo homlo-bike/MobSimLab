@@ -1699,6 +1699,16 @@ export const editorsIg = {
   "capacity.replay.none": "Ọ dịghị ihe a ga-akpọghachi: ọ dịghị ahịrị gara n'oge a.",
   "capacity.replay.stopped":
     "Ọsọ ahụ kwụsịrị n'oge, ya mere ụgbọ okporo ígwè na-anọ ọdụ site n'oge ahụ: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} na-awụ gaa n'ihu n'oge {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} na-ahapụ ụzọ ya n'oge {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} na-agba ọsọ karịa ike ya n'oge {time}.",
+  "capacity.replayCheck.collision": "{vehicle} na-akụkọ onwe ha n'oge {time}.",
+  "capacity.replayCheck.appears": "{vehicle} na-apụta na mberede n'oge {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} na-efu na map n'oge {time}.",
+  "capacity.replayCheck.fixed": "Edoziri ya na nkpọghachi.",
+  "capacity.replayCheck.notFixed": "Edozibeghị ya: nkpọghachi ka na-egosi ya.",
+  "capacity.replay.noServer":
+    "A na-agbakọ nkpọghachi na sava, ya mere onye nlele kwụ ọtọ enweghị ike igosi ya.",
   "capacity.planned.title": "Ụgbọala dịka e mere atụmatụ",
   "capacity.planned.note":
     "Enwebeghị ule a gbara. Ụgbọala ọ bụla nọ ebe usoro oge tinyere ya: a dọbara ya n'ebe nchekwa ya, ọ na-eche na ọdụ ikpeazụ ma ọ bụ ọ nọ n'ụzọ ya. Ụgbọ okporo ígwè na-aga n'egbughị oge, ụgbọala ahịrị okporo ámá na-aga n'okporo ụzọ dịka ọ na-adị.",

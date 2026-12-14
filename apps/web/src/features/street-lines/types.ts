@@ -46,6 +46,8 @@ export interface CatalogueVehicle {
    * quieter). Absent or null: the project's `noise.electric_road_propulsion_delta_db` applies.
    */
   noise_delta_db?: number | null;
+  /** Traction power, kW; absent when the catalogue has none (the replay then uses its mode's usual power). */
+  power_kw?: number;
 }
 
 export interface RoutingRules {
@@ -89,6 +91,11 @@ export interface LegView {
   from: number;
   to: number;
   coords: LonLat[];
+  /**
+   * Legal speed on each segment of `coords` (from point i to point i + 1), km/h, capped at the vehicle's top
+   * speed; empty when the leg failed, absent in lines routed before it was kept.
+   */
+  speeds_kmh?: number[];
   /**
    * The same route in the kerb-side lane of the direction driven, for drawing at street level; empty when the
    * leg failed, and missing in lines saved before it existed (`coords` is drawn then).

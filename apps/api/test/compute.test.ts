@@ -77,6 +77,30 @@ describe("calculations on the server", () => {
   });
 
   it.skipIf(!built)(
+    "makes the replay on the server: runs the rail engine there and answers with its error",
+    async () => {
+      const c = page("ana");
+      await next(c, "connect");
+      c.emit("open", { id: "r1", worker: "replay" });
+      const streetParams = { from_s: 25200, to_s: 28800, warmup_s: 0, recovery_s: 0, runs: 1, seed: 1 };
+      c.emit("msg", {
+        id: "r1",
+        data: { id: 1, op: "replay", input: { rail: null, streetParams, streets: [] } },
+      });
+      const empty = await next<{ id: string; data: { id: number; ok: boolean; value: unknown } }>(c, "msg");
+      expect(empty.data).toEqual({ id: 1, ok: true, value: { replay: null, problems: [], stopped: null } });
+      // A railway the rail engine cannot read: the engine's own error comes back, so its WebAssembly ran here.
+      const rail = { topology: "{}", lines: "[]", colors: {} };
+      c.emit("msg", { id: "r1", data: { id: 2, op: "replay", input: { rail, streetParams, streets: [] } } });
+      const bad = await next<{ id: string; data: { id: number; ok: boolean; error?: string } }>(c, "msg");
+      expect(bad.data.id).toBe(2);
+      expect(bad.data.ok).toBe(false);
+      expect(bad.data.error).toBeTruthy();
+    },
+    60_000,
+  );
+
+  it.skipIf(!built)(
     "runs an engine for the page and answers its messages",
     async () => {
       const c = page("ana");

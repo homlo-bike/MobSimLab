@@ -1811,6 +1811,16 @@ export const editorsPl = {
     "Wszystkie narysowane linie poruszają się razem według jednego zegara. Pociągi jadą zgodnie z planem, bez losowych opóźnień; pojazdy linii ulicznych napotykają ruch z pierwszego przebiegu testu.",
   "capacity.replay.none": "Nie ma czego odtworzyć: w tym okresie nie kursowała żadna linia.",
   "capacity.replay.stopped": "Przebieg zatrzymał się wcześniej, więc od tego momentu pociągi stoją: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} przeskakuje do przodu o {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} zjeżdża z trasy o {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} jedzie szybciej, niż może, o {time}.",
+  "capacity.replayCheck.collision": "{vehicle} zderzają się o {time}.",
+  "capacity.replayCheck.appears": "{vehicle} pojawia się znikąd o {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} znika z mapy o {time}.",
+  "capacity.replayCheck.fixed": "Poprawione w odtwarzaniu.",
+  "capacity.replayCheck.notFixed": "Nie poprawione: odtwarzanie nadal to pokazuje.",
+  "capacity.replay.noServer":
+    "Odtwarzanie jest liczone na serwerze, więc statyczna przeglądarka nie może go pokazać.",
   "capacity.planned.title": "Pojazdy według planu",
   "capacity.planned.note":
     "Nie uruchomiono jeszcze żadnego testu. Każdy pojazd jest tam, gdzie umieszcza go rozkład: w zajezdni, na postoju na pętli lub na trasie. Pociągi jadą bez opóźnień, pojazdy linii ulicznych w zwykłym ruchu.",

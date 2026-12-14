@@ -33,6 +33,7 @@ const DEFAULT_SIZE: Record<string, [number, number]> = {
   brt: [18, 2.55],
   intercity: [12.5, 2.55],
   tram: [30, 2.65],
+  rail: [30, 2.65],
 };
 
 /**
@@ -54,6 +55,31 @@ export function vehicleRing(front: LonLat, heading: number, length: number, widt
   // A slightly narrowed nose shows which way the vehicle faces.
   const ring = [at(0, -w * 0.8), at(0, w * 0.8), at(-0.4, w), at(-length, w), at(-length, -w), at(-0.4, -w)];
   return [...ring, ring[0]!];
+}
+
+/** Modes whose replay position is the middle of the vehicle (the rail engine places a train by its middle). */
+const BY_MIDDLE = new Set(["rail"]);
+
+/**
+ * Purpose: a vehicle's outline as drawn to scale: from its front for street vehicles (SUMO and the street
+ * replay place them by their front), around its middle for trains (the rail engine places them by their
+ * middle), so a train covers the track it stands on and not the stretch behind it.
+ */
+export function vehicleShape(
+  at: LonLat,
+  heading: number,
+  length: number,
+  width: number,
+  mode: string | undefined,
+): LonLat[] {
+  if (!mode || !BY_MIDDLE.has(mode)) return vehicleRing(at, heading, length, width);
+  const h = (heading * Math.PI) / 180;
+  const half = length / 2;
+  const front: LonLat = [
+    at[0] + (Math.sin(h) * half) / (111_320 * Math.max(0.01, Math.cos((at[1] * Math.PI) / 180))),
+    at[1] + (Math.cos(h) * half) / 111_320,
+  ];
+  return vehicleRing(front, heading, length, width);
 }
 
 /** Where one vehicle is at a moment. */
@@ -249,6 +275,7 @@ export function hasServiceTimes(r: Replay): boolean {
 export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
   const color = new Map(r.lines.map((l) => [l.index, l.color]));
   const name = new Map(r.lines.map((l) => [l.index, l.name]));
+  const mode = new Map(r.lines.map((l) => [l.index, l.mode]));
   const size = new Map(
     r.lines.map((l) => {
       const d = DEFAULT_SIZE[l.mode] ?? DEFAULT_SIZE.bus!;
@@ -275,7 +302,7 @@ export function replayGeoJson(r: Replay, t: number, visuals: VehicleVisuals) {
           properties,
           geometry: {
             type: "Polygon" as const,
-            coordinates: [vehicleRing(v.lonlat, v.heading, length, width)],
+            coordinates: [vehicleShape(v.lonlat, v.heading, length, width, mode.get(v.line))],
           },
         },
       ];

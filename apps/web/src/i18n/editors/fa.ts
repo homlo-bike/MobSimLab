@@ -1695,6 +1695,16 @@ export const editorsFa = {
     "همهٔ خط‌های کشیده‌شده با یک ساعت با هم حرکت می‌کنند. قطارها طبق برنامه و بدون تأخیر تصادفی حرکت می‌کنند؛ وسایل نقلیهٔ خط‌های خیابانی با ترافیک نخستین اجرای آزمون روبه‌رو می‌شوند.",
   "capacity.replay.none": "چیزی برای بازپخش نیست: در این بازه هیچ خطی کار نکرد.",
   "capacity.replay.stopped": "اجرا زودتر متوقف شد، پس قطارها از آن زمان ثابت می‌مانند: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} در {time} به جلو می‌پرد.",
+  "capacity.replayCheck.offPath": "{vehicle} در {time} از مسیرش خارج می‌شود.",
+  "capacity.replayCheck.tooFast": "{vehicle} در {time} تندتر از توانش می‌رود.",
+  "capacity.replayCheck.collision": "{vehicle} در {time} با هم برخورد می‌کنند.",
+  "capacity.replayCheck.appears": "{vehicle} در {time} ناگهان ظاهر می‌شود.",
+  "capacity.replayCheck.vanishes": "{vehicle} در {time} از نقشه ناپدید می‌شود.",
+  "capacity.replayCheck.fixed": "در بازپخش اصلاح شد.",
+  "capacity.replayCheck.notFixed": "اصلاح نشد: بازپخش هنوز آن را نشان می‌دهد.",
+  "capacity.replay.noServer":
+    "بازپخش روی سرور محاسبه می‌شود، بنابراین نمایشگر ایستا نمی‌تواند آن را نشان دهد.",
   "capacity.planned.title": "وسایل نقلیه طبق برنامه",
   "capacity.planned.note":
     "هنوز هیچ آزمونی اجرا نشده است. هر وسیله همان جایی است که جدول زمانی می‌گوید: در پارکینگ خود، در حال انتظار در ایستگاه پایانی یا در مسیرش. قطارها بدون تأخیر و وسایل خطوط خیابانی با ترافیک معمول حرکت می‌کنند.",

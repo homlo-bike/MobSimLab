@@ -1,5 +1,6 @@
 /**
- * Movement checks for replays (test support, not part of the app). They read a replay in the format the map
+ * Movement checks for replays. The server runs them on every replay it makes (capacity/replayFixes.ts) and the
+ * tests run them on sample projects. They read a replay in the format the map
  * plays (road-sim/types.ts `Replay`: the system test's combined replay and the road run's replay) and look at
  * what a person watching the map would see:
  *
@@ -17,8 +18,8 @@
  * Each check returns the problems it found, with the vehicle, the time and what was wrong, so a failing test
  * says where to look.
  */
-import { vehiclesAt } from "../../src/features/road-sim/replay";
-import type { Replay } from "../../src/features/road-sim/types";
+import { vehiclesAt } from "./replay";
+import type { Replay } from "./types";
 
 type LonLat = [number, number];
 
@@ -43,7 +44,7 @@ export interface MovementLimits {
   jumpSlackM: number;
   /** Two moving rail vehicles closer than this are a collision, m. */
   collisionM: number;
-  /** Positions checked per frame interval for the path check (1: at the frames only). */
+  /** Positions checked per frame interval for the path check (1: at the frames only; 0.2: every fifth frame). */
   substeps: number;
 }
 
@@ -107,11 +108,21 @@ export class PathIndex {
 
   /** Purpose: distance from a point to the nearest path, m; Infinity when no path is within `within` m. */
   distance(p: LonLat, within: number): number {
+    return this.nearest(p, within)?.d ?? Infinity;
+  }
+
+  /**
+   * Purpose: the nearest point of the paths to a point, and how far it is, m; null when no path is within
+   * `within` m.
+   */
+  nearest(p: LonLat, within: number): { at: LonLat; d: number } | null {
     const [px, py] = project(p, this.cosLat);
     const r = Math.ceil(within / this.cell);
     const cx = Math.floor(px / this.cell);
     const cy = Math.floor(py / this.cell);
     let best = Infinity;
+    let bx0 = 0;
+    let by0 = 0;
     for (let x = cx - r; x <= cx + r; x++)
       for (let y = cy - r; y <= cy + r; y++)
         for (const [ax, ay, bx, by] of this.grid.get(`${x},${y}`) ?? []) {
@@ -119,9 +130,12 @@ export class PathIndex {
           const dy = by - ay;
           const len2 = dx * dx + dy * dy;
           const k = len2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / len2)) : 0;
-          best = Math.min(best, Math.hypot(px - (ax + dx * k), py - (ay + dy * k)));
+          const [qx, qy] = [ax + dx * k, ay + dy * k];
+          const d = Math.hypot(px - qx, py - qy);
+          if (d < best) [best, bx0, by0] = [d, qx, qy];
         }
-    return best;
+    if (best === Infinity || best > within) return null;
+    return { at: [bx0 / (this.cosLat * M_PER_DEG), by0 / M_PER_DEG], d: best };
   }
 }
 
@@ -145,7 +159,7 @@ export function offPath(
 ): MovementProblem[] {
   const out: MovementProblem[] = [];
   const reported = new Set<string>();
-  const step = r.frame_s / Math.max(1, limits.substeps);
+  const step = r.frame_s / (limits.substeps > 0 ? limits.substeps : 1);
   const end = r.begin + (r.frames - 1) * r.frame_s;
   for (let t = r.begin; t <= end; t += step) {
     for (const v of vehiclesAt(r, t)) {

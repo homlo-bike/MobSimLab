@@ -1756,6 +1756,16 @@ export const editorsEs = {
   "capacity.replay.none": "No hay nada que reproducir: ninguna línea circuló en el periodo.",
   "capacity.replay.stopped":
     "La ejecución se detuvo antes, así que los trenes quedan parados desde entonces: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} salta hacia delante a las {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} sale de su ruta a las {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} va más rápido de lo que puede a las {time}.",
+  "capacity.replayCheck.collision": "{vehicle} chocan entre sí a las {time}.",
+  "capacity.replayCheck.appears": "{vehicle} aparece de la nada a las {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} desaparece del mapa a las {time}.",
+  "capacity.replayCheck.fixed": "Corregido en la reproducción.",
+  "capacity.replayCheck.notFixed": "No corregido: la reproducción todavía lo muestra.",
+  "capacity.replay.noServer":
+    "La reproducción se calcula en el servidor, por eso el visor estático no puede mostrarla.",
   "capacity.planned.title": "Vehículos según lo previsto",
   "capacity.planned.note":
     "Todavía no se ha ejecutado ninguna prueba. Cada vehículo está donde lo pone el horario: aparcado en su depósito, esperando en su regulación o en su recorrido. Los trenes circulan sin retrasos y los vehículos de las líneas de calle con el tráfico habitual.",

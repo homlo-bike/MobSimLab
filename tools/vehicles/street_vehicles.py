@@ -69,6 +69,7 @@ def vehicles() -> list[dict]:
             turning = value(v, "turningCircle")
             energy = (v.get("energySource") or {}).get("value")
             noise = value(v, "electricPropulsionNoiseDelta")
+            power = value(v, "power") if (v.get("power") or {}).get("unit") == "kW" else None
             out.append(
                 {
                     "id": f.stem,
@@ -88,6 +89,7 @@ def vehicles() -> list[dict]:
                     "energy": energy if isinstance(energy, str) else None,
                 }
                 | ({"noise_delta_db": round(noise, 1)} if noise is not None else {})
+                | ({"power_kw": round(power)} if power else {})
             )
     out.sort(key=lambda t: (list(FOLDERS.values()).index(t["mode"]), t["name"]))
     return out

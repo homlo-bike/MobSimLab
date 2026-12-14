@@ -1751,6 +1751,16 @@ export const editorsNl = {
     "Alle getekende lijnen rijden samen op één klok. Treinen rijden volgens plan, zonder willekeurige vertragingen; voertuigen van straatlijnen hebben het verkeer van de eerste testrun.",
   "capacity.replay.none": "Er is niets af te spelen: in de periode reed geen enkele lijn.",
   "capacity.replay.stopped": "De run stopte vroegtijdig, dus de treinen staan vanaf dan stil: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} springt om {time} naar voren.",
+  "capacity.replayCheck.offPath": "{vehicle} verlaat om {time} zijn route.",
+  "capacity.replayCheck.tooFast": "{vehicle} rijdt om {time} sneller dan het kan.",
+  "capacity.replayCheck.collision": "{vehicle} botsen om {time} op elkaar.",
+  "capacity.replayCheck.appears": "{vehicle} verschijnt om {time} uit het niets.",
+  "capacity.replayCheck.vanishes": "{vehicle} verdwijnt om {time} van de kaart.",
+  "capacity.replayCheck.fixed": "Hersteld in het afspelen.",
+  "capacity.replayCheck.notFixed": "Niet hersteld: het afspelen toont het nog.",
+  "capacity.replay.noServer":
+    "Het afspelen wordt op de server berekend, daarom kan de statische viewer het niet tonen.",
   "capacity.planned.title": "Voertuigen volgens plan",
   "capacity.planned.note":
     "Er is nog geen test gedraaid. Elk voertuig staat waar de dienstregeling het zet: geparkeerd in de stalling, wachtend bij het eindpunt of onderweg op de route. Treinen rijden zonder vertraging, voertuigen van straatlijnen met het gebruikelijke verkeer.",
