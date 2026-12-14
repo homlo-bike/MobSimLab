@@ -580,6 +580,19 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
     });
     const lineFields = {
       name: z.string().trim().min(1).max(120).optional(),
+      note: z
+        .string()
+        .max(2000)
+        .optional()
+        .describe(
+          "your notes on this line (reasoning, sources), shown with the line in the street line tool; not used in calculations; an empty text removes them",
+        ),
+      dry_run: z
+        .boolean()
+        .optional()
+        .describe(
+          "route and check the line as a save would, and save nothing: the answer gives the checks and unrouted legs; base_version is not compared",
+        ),
       mode: z.enum(["bus", "brt", "trolleybus", "intercity_bus"]).optional(),
       color: z
         .string()
@@ -633,6 +646,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       first_departure_min?: number;
       last_departure_min?: number;
       depot?: string;
+      note?: string;
+      dry_run?: boolean;
     };
     const change = async (action: StreetLineAsk["action"], a: LineArgs, tool: string) => {
       const ask: StreetLineAsk = {
@@ -647,6 +662,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
         ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
         ...(a.depot !== undefined ? { depot: a.depot } : {}),
+        ...(a.note !== undefined ? { note: a.note } : {}),
       };
       let r;
       try {
@@ -655,6 +671,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           a.project_id,
           ask,
           a.base_version,
+          a.dry_run === true,
         );
       } catch (e) {
         if (e instanceof ConflictException)
@@ -663,6 +680,19 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           );
         throw e;
       }
+      if (a.dry_run)
+        return {
+          saved: false,
+          dry_run: true,
+          kind: "street-lines",
+          version: r.version,
+          ...(r.line ? { line: r.line } : {}),
+          checks: r.checks,
+          unrouted: r.unrouted,
+          note: r.unrouted?.legs
+            ? `Not saved: a dry run. ${r.unrouted.legs} legs could not be routed on the streets; move those points onto streets a bus may use (read_street_layout), or check them again, before saving.`
+            : "Not saved: a dry run. The line routes on the streets as given; call again without dry_run (base_version from get_project) to save it.",
+        };
       return {
         saved: true,
         kind: "street-lines",
@@ -672,6 +702,11 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(r.line ? { line: r.line } : {}),
         checks: r.checks,
         unrouted: r.unrouted,
+        ...(r.unrouted?.legs
+          ? {
+              warning: `${r.unrouted.legs} legs of this line could not be routed on the streets; it runs in straight lines there. Move those points onto streets a bus may use, and check a change first with dry_run.`,
+            }
+          : {}),
         note:
           action === "remove"
             ? "Removed. Everyone with the project open now sees the change; it is in the project's audit trail."
@@ -696,7 +731,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           "OpenStreetMap streets (the project's import where it has one). A line is a closed circuit: it runs through the " +
           "points in order and the last is routed back to the first. Give the stops of both directions in order (out, " +
           "then back), with end stops at the turning points; the way from the last point back to the first has no stops." +
-          " Owners and Editors; saves the project's street-lines part as a new version.",
+          " Check the routing first with dry_run, which saves nothing. Owners and Editors; saves the project's " +
+          "street-lines part as a new version.",
         inputSchema: {
           project_id: projectId,
           base_version: baseVersion,
@@ -713,9 +749,10 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       {
         title: "Change street line",
         description:
-          "Change one street line of a project: its name, colour, mode, headways and service hours, and with points " +
+          "Change one street line of a project: its name, notes, colour, mode, headways and service hours, and with points " +
           "all of its points in order (then it is routed again on the streets, as in the street line tool). A change " +
-          "of only the name, colour or timetable keeps the route. Owners and Editors; saves the project's " +
+          "of only the name, notes, colour or timetable keeps the route. dry_run checks the change and saves nothing. " +
+          "Owners and Editors; saves the project's " +
           "street-lines part as a new version.",
         inputSchema: {
           project_id: projectId,

@@ -136,9 +136,17 @@ const via = z
   .array(lonlat)
   .max(500)
   .describe("corner points the track bends at, in order; curves are fitted at each with the design's radius");
+const stationTracks = z.array(z.number().int().min(1).max(20)).min(1).max(2);
 const trackEnd = z
   .union([
-    z.strictObject({ station: elementId }),
+    z.strictObject({
+      station: elementId,
+      station_tracks: stationTracks
+        .optional()
+        .describe(
+          "the station tracks to join, numbered from 1 as the railway's findings number them: one for a single track, two adjacent ones for a double track; default: those a train runs straight through on",
+        ),
+    }),
     z.strictObject({ lonlat }),
     z.strictObject({
       switch: elementId,
@@ -152,7 +160,7 @@ const trackEnd = z
     }),
   ])
   .describe(
-    'one of {"station": id} (the track joins the station end that faces it), {"switch": id, "leg": n} (a ' +
+    'one of {"station": id, "station_tracks": [n]} (the track joins the station end that faces it), {"switch": id, "leg": n} (a ' +
       'switch\'s free leg: a branch) or {"lonlat": [longitude, latitude]} (a map point: a free track end, as for a ' +
       "storage siding)",
   );
@@ -477,7 +485,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "Draw a track, as the railway tool's Track tool does: from a station or map point, through corner points " +
         "(via), to a station or map point. At a station it joins the end facing the track, on the station tracks a " +
-        "train runs straight through on; the straight leads out of the stations are worked out as in the tool. A " +
+        "train runs straight through on unless station_tracks names others; the straight leads out of the stations are worked out as in the tool. A " +
         "track whose free end meets another's free end joins it. Double track at street level by default. Owners and " +
         "Editors; the answer gives the new track's id and the tool's findings.",
       inputSchema: {
@@ -503,7 +511,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "Change a track of a project's railway: its corner points (via replaces them all), name, single or double " +
         "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land, mode, " +
         "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
-        "trains run on each track, its storage role and stretches built as one track. " +
+        "trains run on each track, its storage role, stretches built as one track and the station tracks its ends join. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,
@@ -511,6 +519,12 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         track: elementId.describe("the track's id"),
         via: via.optional(),
         corners: corners.optional(),
+        start_station_tracks: stationTracks
+          .optional()
+          .describe(
+            "where the track starts at a station: join these station tracks of the same station end instead, numbered from 1 (one for a single track, two adjacent ones for a double track)",
+          ),
+        end_station_tracks: stationTracks.optional().describe("the same where the track ends at a station"),
         ...trackFields,
       },
       annotations: write,
