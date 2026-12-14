@@ -688,7 +688,7 @@ describe("cost tables", () => {
     expect(screen.queryByRole("tab", { name: "US$" })).toBeNull();
 
     // A project's own unit cost.
-    const field = screen.getByRole("textbox", { name: /Bored tunnel \(TBM\), double track, Metro/ });
+    const field = screen.getByRole("textbox", { name: /Bored tunnel \(TBM\), Metro/ });
     fireEvent.change(field, { target: { value: "120" } });
     fireEvent.blur(field);
     expect(onPreferences).toHaveBeenCalledWith({ values: { "cost.civil.tbm_per_km.metro": 120 } });
@@ -772,7 +772,7 @@ describe("cost tables", () => {
         api={fakeApi()}
       />,
     );
-    const chart = await screen.findByRole("figure", { name: "Construction cost by mode and cost group" });
+    const chart = await screen.findByRole("figure", { name: "Construction by mode" });
     await waitFor(() => expect(within(chart).getAllByRole("img").length).toBeGreaterThan(3));
     // The railway is built a moment after the street lines are costed (the page answers in between).
     await waitFor(() => {
