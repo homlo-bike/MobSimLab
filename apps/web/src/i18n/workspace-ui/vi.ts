@@ -69,4 +69,6 @@ export const workspaceUiVi = {
   "settings.server.connect": "Kết nối",
   "settings.server.note":
     "Ứng dụng kiểm tra máy chủ và hỏi trước khi chuyển. Các dự án trên máy tính này vẫn ở đây: hãy chuyển chúng bằng cách lưu thành tệp .mslab. Bạn có thể chuyển lại trong Cài đặt của ứng dụng (⌘, hoặc Ctrl+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

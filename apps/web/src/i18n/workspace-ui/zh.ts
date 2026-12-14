@@ -66,4 +66,6 @@ export const workspaceUiZh = {
   "settings.server.connect": "连接",
   "settings.server.note":
     "应用会先检查服务器，并在切换前询问你。这台电脑上的项目会保留在这里：将其保存为 .mslab 文件即可迁移。你可以在应用的设置（⌘, 或 Ctrl+,）中切换回来。",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

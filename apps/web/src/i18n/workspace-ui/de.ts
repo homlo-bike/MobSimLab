@@ -69,4 +69,6 @@ export const workspaceUiDe = {
   "settings.server.connect": "Verbinden",
   "settings.server.note":
     "Die App prüft den Server und fragt vor dem Wechsel nach. Projekte auf diesem Computer bleiben hier: Übertragen Sie sie als .mslab-Dateien. Zurückwechseln können Sie in den Einstellungen der App (⌘, oder Strg+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

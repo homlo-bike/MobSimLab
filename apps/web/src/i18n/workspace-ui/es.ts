@@ -69,4 +69,6 @@ export const workspaceUiEs = {
   "settings.server.connect": "Conectar",
   "settings.server.note":
     "La aplicación comprueba el servidor y pregunta antes de cambiar. Los proyectos de este equipo se quedan aquí: muévalos guardándolos como archivos .mslab. Puede volver en los Ajustes de la aplicación (⌘, o Ctrl+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

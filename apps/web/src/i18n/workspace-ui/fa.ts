@@ -69,4 +69,6 @@ export const workspaceUiFa = {
   "settings.server.connect": "اتصال",
   "settings.server.note":
     "برنامه سرور را بررسی می‌کند و پیش از تغییر می‌پرسد. پروژه‌های این رایانه همین‌جا می‌مانند: آن‌ها را با ذخیره به‌صورت فایل‌های ‎.mslab جابه‌جا کنید. می‌توانید در تنظیمات برنامه (⌘, یا Ctrl+,) بازگردید.",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

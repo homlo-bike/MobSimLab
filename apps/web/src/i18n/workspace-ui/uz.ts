@@ -69,4 +69,6 @@ export const workspaceUiUz = {
   "settings.server.connect": "Ulash",
   "settings.server.note":
     "Ilova serverni tekshiradi va almashtirishdan oldin soʻraydi. Shu kompyuterdagi loyihalar shu yerda qoladi: ularni .mslab fayllari sifatida saqlab koʻchiring. Ilova sozlamalarida (⌘, yoki Ctrl+,) qaytishingiz mumkin.",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

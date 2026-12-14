@@ -66,4 +66,6 @@ export const workspaceUiAr = {
   "settings.server.connect": "اتصال",
   "settings.server.note":
     "يفحص التطبيق الخادم ويسألك قبل التبديل. تبقى المشاريع الموجودة على هذا الحاسوب هنا: انقلها بحفظها كملفات ‎.mslab. يمكنك العودة من إعدادات التطبيق (⌘, أو Ctrl+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

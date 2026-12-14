@@ -173,8 +173,17 @@ async function streetFindings(
   const notes: string[] = [];
   let tiles = 0;
   for (const line of ask.line ? [pickLine(lines, ask.line)] : lines) {
-    // A line with no points yet is not a problem of the project, as in the panel.
-    if (!line.view || line.view.points.length === 0) continue;
+    // A line with no points: an empty line left behind, as the Checks panel lists it.
+    if (!line.view || line.view.points.length === 0) {
+      findings.push({
+        part: "street_lines",
+        about: line.name || tNow("street.untitled"),
+        ...(line.id ? { id: line.id } : {}),
+        severity: "warning",
+        text: tNow("checks.emptyLine", { name: line.name || tNow("street.untitled") }),
+      });
+      continue;
+    }
     for (const c of [...serviceChecks(line), ...lineChecks(line.view)]) findings.push(fromLineCheck(line, c));
     if (!ask.swept || line.view.legs.length === 0) continue;
     const keys = sweptTiles(line.view);

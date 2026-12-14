@@ -66,4 +66,6 @@ export const workspaceUiAm = {
   "settings.server.connect": "አገናኝ",
   "settings.server.note":
     "መተግበሪያው አገልጋዩን ይፈትሻል እና ከመቀየሩ በፊት ይጠይቃል። በዚህ ኮምፒውተር ላይ ያሉ ፕሮጀክቶች እዚህ ይቆያሉ፦ እንደ .mslab ፋይሎች በማስቀመጥ ያንቀሳቅሷቸው። በመተግበሪያው ቅንብሮች (⌘, ወይም Ctrl+,) ውስጥ መመለስ ይችላሉ።",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

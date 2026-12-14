@@ -114,6 +114,7 @@ import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
 import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
 import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
+import { EmptyLineChecks } from "../features/street-lines/EmptyLineChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
 import { customRulesFrom } from "./customRules";
 import { JobsBar, JobsProvider } from "../shell/jobs";
@@ -2286,6 +2287,12 @@ export function Workspace({
                 {project && <PlatformWidthChecks railway={railway} values={designValues} />}
                 {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
                 {project && <BrtChecks streetLines={streetLines} />}
+                {project && (
+                  <EmptyLineChecks
+                    streetLines={streetLines}
+                    editing={tab === "create" ? streetIndex : null}
+                  />
+                )}
                 {project && (
                   <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
                 )}

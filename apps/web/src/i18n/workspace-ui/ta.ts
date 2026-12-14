@@ -69,4 +69,6 @@ export const workspaceUiTa = {
   "settings.server.connect": "இணை",
   "settings.server.note":
     "பயன்பாடு சேவையகத்தைச் சரிபார்த்து, மாறுவதற்கு முன் கேட்கும். இந்தக் கணினியில் உள்ள திட்டங்கள் இங்கேயே இருக்கும்: அவற்றை .mslab கோப்புகளாகச் சேமித்து நகர்த்துங்கள். பயன்பாட்டின் அமைப்புகளில் (⌘, அல்லது Ctrl+,) திரும்ப மாறலாம்.",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

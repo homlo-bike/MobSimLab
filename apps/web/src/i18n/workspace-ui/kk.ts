@@ -69,4 +69,6 @@ export const workspaceUiKk = {
   "settings.server.connect": "Қосылу",
   "settings.server.note":
     "Қолданба серверді тексеріп, ауыспас бұрын сұрайды. Осы компьютердегі жобалар осында қалады: оларды .mslab файлдары ретінде сақтап көшіріңіз. Қолданба параметрлерінде (⌘, немесе Ctrl+,) қайта ауысуға болады.",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

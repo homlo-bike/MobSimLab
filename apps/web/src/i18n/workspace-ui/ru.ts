@@ -69,4 +69,6 @@ export const workspaceUiRu = {
   "settings.server.connect": "Подключить",
   "settings.server.note":
     "Приложение проверит сервер и спросит перед переключением. Проекты на этом компьютере останутся здесь: переносите их, сохраняя как файлы .mslab. Вернуться можно в Настройках приложения (⌘, или Ctrl+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

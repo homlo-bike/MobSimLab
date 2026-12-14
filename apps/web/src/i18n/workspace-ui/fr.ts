@@ -69,4 +69,6 @@ export const workspaceUiFr = {
   "settings.server.connect": "Se connecter",
   "settings.server.note":
     "L’application vérifie le serveur et demande avant de basculer. Les projets de cet ordinateur restent ici : déplacez-les en les enregistrant en fichiers .mslab. Vous pouvez revenir dans les Réglages de l’application (⌘, ou Ctrl+,).",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

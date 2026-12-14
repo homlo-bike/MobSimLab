@@ -69,4 +69,6 @@ export const workspaceUiJa = {
   "settings.server.connect": "接続",
   "settings.server.note":
     "アプリはサーバーを確認し、切り替える前に確認を求めます。このコンピューターのプロジェクトはここに残ります。.mslab ファイルとして保存して移してください。アプリの設定（⌘, または Ctrl+,）で元に戻せます。",
+  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;
