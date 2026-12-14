@@ -389,7 +389,7 @@ describe("network tables", () => {
     const service = await screen.findByRole("region", { name: "Service and fleet per line" });
     await waitFor(() =>
       expect(service.textContent).toMatch(
-        /No service figures yet: Ground heights did not load: Failed to fetch\. Without them the trains would run as if the line were flat, so no service was planned/,
+        /No service figures: Ground heights did not load: Failed to fetch\. Without them the trains would run as if the line were flat, so no service was planned/,
       ),
     );
     expect(screen.getByRole("region", { name: "Railway" }).textContent).toMatch(
@@ -448,7 +448,7 @@ describe("network tables", () => {
     const perHour = 1500 / r7.hoursPerWeekday;
     expect(within(service).getByRole("button", { name: /Riders per vehicle-hour/ })).toBeTruthy();
     expect(within(service).getByText(fmtQty(perHour))).toBeTruthy();
-    expect(within(service).getByText(/spot weak lines/)).toBeTruthy();
+    expect(within(service).getByText(/flag weak lines/)).toBeTruthy();
   });
 
   it("says when there is nothing to measure", () => {
@@ -622,7 +622,7 @@ describe("street lines with parts of the route not found", () => {
       legs: line.view.legs.map((l, i) => (i === 0 ? { ...l, status: "error" as const, length_m: 0 } : l)),
     };
     render(<UnroutedNotice streetLines={{ lines: [{ ...line, view }] }} />);
-    const note = screen.getByRole("note", { name: "Some street line routes are not complete" });
+    const note = screen.getByRole("note", { name: "Incomplete street routes" });
     const row = within(note).getAllByRole("row")[1]!;
     expect(
       within(row)
