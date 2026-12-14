@@ -364,6 +364,8 @@ export const editorsHi = {
   "rail.line.peaks": "व्यस्त समय {peaks}।",
   "rail.line.delete": "लाइन हटाएँ",
   "rail.line.needsStops": "कम से कम दो स्टॉप चाहिए।",
+  "rail.line.keepTwoStops": "एक लाइन में कम से कम दो स्टेशन चाहिए। इसके बजाय लाइन हटाएँ।",
+  "rail.line.notKept": "लाइन नहीं रखी गई: इसमें कम से कम दो स्टेशन चाहिए।",
   "rail.line.needsTrain": "एक गाड़ी चुनें।",
   "rail.line.lastAfterFirst": "अंतिम प्रस्थान पहले के बाद होना चाहिए।",
   "rail.line.headwayMin": "अंतराल कम से कम 1 मिनट होना चाहिए।",

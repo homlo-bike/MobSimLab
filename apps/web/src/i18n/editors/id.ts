@@ -363,6 +363,8 @@ export const editorsId = {
   "rail.line.peaks": "Jam sibuk adalah {peaks}.",
   "rail.line.delete": "Hapus layanan",
   "rail.line.needsStops": "Diperlukan setidaknya dua pemberhentian.",
+  "rail.line.keepTwoStops": "Sebuah jalur memerlukan setidaknya dua stasiun. Hapus jalurnya saja.",
+  "rail.line.notKept": "Jalur tidak disimpan: jalur memerlukan setidaknya dua stasiun.",
   "rail.line.needsTrain": "Pilih kereta.",
   "rail.line.lastAfterFirst": "Keberangkatan terakhir harus setelah yang pertama.",
   "rail.line.headwayMin": "Selang waktu minimal 1 menit.",

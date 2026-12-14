@@ -366,6 +366,9 @@ export const editorsNl = {
   "rail.line.peaks": "Spits {peaks}.",
   "rail.line.delete": "Lijn verwijderen",
   "rail.line.needsStops": "Heeft minstens twee haltes nodig.",
+  "rail.line.keepTwoStops":
+    "Een lijn heeft minstens twee stations nodig. Verwijder in plaats daarvan de lijn.",
+  "rail.line.notKept": "De lijn is niet bewaard: hij heeft minstens twee stations nodig.",
   "rail.line.needsTrain": "Kies een trein.",
   "rail.line.lastAfterFirst": "Het laatste vertrek moet na het eerste zijn.",
   "rail.line.headwayMin": "Intervallen moeten minstens 1 min zijn.",

@@ -369,6 +369,8 @@ export const editorsEs = {
   "rail.line.peaks": "Horas punta {peaks}.",
   "rail.line.delete": "Borrar línea",
   "rail.line.needsStops": "Necesita al menos dos paradas.",
+  "rail.line.keepTwoStops": "Una línea necesita al menos dos estaciones. Elimina la línea en su lugar.",
+  "rail.line.notKept": "No se ha conservado la línea: necesita al menos dos estaciones.",
   "rail.line.needsTrain": "Elige un tren.",
   "rail.line.lastAfterFirst": "La última salida debe ser posterior a la primera.",
   "rail.line.headwayMin": "Las frecuencias deben ser de al menos 1 min.",

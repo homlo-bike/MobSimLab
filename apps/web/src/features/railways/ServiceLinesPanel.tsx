@@ -555,10 +555,13 @@ function LineEditor({
             <button
               type="button"
               aria-label={t("rail.line.remove", { name: name(id) })}
+              // A saved line keeps at least two stations; the line whose first stops are being picked is not saved yet.
+              disabled={!picking && l.stations.length <= 2}
+              title={!picking && l.stations.length <= 2 ? t("rail.line.keepTwoStops") : undefined}
               onClick={() =>
                 set((x) => withReversal({ ...x, stations: x.stations.filter((s) => s !== id) }, id, false))
               }
-              className="rounded px-1 text-red-700 hover:bg-red-50"
+              className="rounded px-1 text-red-700 hover:bg-red-50 disabled:opacity-30"
             >
               ×
             </button>

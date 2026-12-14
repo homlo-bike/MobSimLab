@@ -604,6 +604,8 @@ export async function railwayChange(
       return l;
     };
     const checkLine = (l: ServiceLine) => {
+      if (l.stations.length < 2)
+        throw new Error("a service line needs at least two stations: give them in stations");
       for (const id of l.stations) station(id);
       if (l.vehicle && !trainById(l.vehicle))
         throw new Error(

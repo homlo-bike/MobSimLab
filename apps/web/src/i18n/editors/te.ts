@@ -365,6 +365,8 @@ export const editorsTe = {
   "rail.line.peaks": "రద్దీ సమయాలు {peaks}.",
   "rail.line.delete": "మార్గాన్ని తొలగించండి",
   "rail.line.needsStops": "కనీసం రెండు స్టాప్‌లు కావాలి.",
+  "rail.line.keepTwoStops": "ఒక లైన్‌కు కనీసం రెండు స్టేషన్లు అవసరం. దానికి బదులుగా లైన్‌ను తొలగించండి.",
+  "rail.line.notKept": "లైన్ ఉంచబడలేదు: దానికి కనీసం రెండు స్టేషన్లు అవసరం.",
   "rail.line.needsTrain": "రైలును ఎంచుకోండి.",
   "rail.line.lastAfterFirst": "చివరి బయలుదేరు మొదటిదాని తర్వాత ఉండాలి.",
   "rail.line.headwayMin": "విరామం కనీసం 1 నిమిషం ఉండాలి.",

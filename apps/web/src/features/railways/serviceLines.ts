@@ -143,6 +143,16 @@ export function updateLine(doc: Network, id: string, f: (l: ServiceLine) => Serv
   return { ...doc, lines: (doc.lines ?? []).map((l) => (l.id === id ? f(l) : l)) };
 }
 
+/**
+ * Purpose: the drawing as it is saved: the line whose stops are being picked stays out of it until it has two
+ * stations (a line needs two, Homlo 14 Dec). Output: the same object when nothing is left out.
+ */
+export function savable(doc: Network, picking: string | null): Network {
+  const l = picking ? doc.lines?.find((x) => x.id === picking) : undefined;
+  if (!l || l.stations.length >= 2) return doc;
+  return { ...doc, lines: doc.lines!.filter((x) => x !== l) };
+}
+
 /** Purpose: remove a line. */
 export function removeLine(doc: Network, id: string): Network {
   const lines = (doc.lines ?? []).filter((l) => l.id !== id);

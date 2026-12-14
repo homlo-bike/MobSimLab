@@ -110,3 +110,43 @@ describe("check_railway's counts and its list of findings", () => {
     expect(r!.truncated).toBeUndefined();
   }, 120_000);
 });
+
+describe("a service line needs two stations", () => {
+  it("refuses an agent's line with fewer than two stations", async () => {
+    const { railwayChange } = await import("../src/server/railEdit");
+    const [a, b] = railway.stations;
+    for (const stations of [[], [a!.id]])
+      await expect(
+        railwayChange(
+          railway,
+          null,
+          { action: "add_line", stations },
+          async (p) => p.map(() => 0),
+          async () => null,
+        ),
+      ).rejects.toThrow("a service line needs at least two stations: give them in stations");
+    const l = railway.lines![0]!;
+    await expect(
+      railwayChange(
+        railway,
+        null,
+        { action: "change_line", line: l.id, stations: [b!.id] },
+        async (p) => p.map(() => 0),
+        async () => null,
+      ),
+    ).rejects.toThrow(/at least two stations/);
+  }, 120_000);
+
+  it("keeps the line whose stops are being picked out of the saved drawing until it has two", async () => {
+    const { savable } = await import("../src/features/railways/serviceLines");
+    const [a, b] = railway.stations;
+    const picked = (stations: number[]): Network => ({
+      ...railway,
+      lines: [...(railway.lines ?? []), { ...railway.lines![0]!, id: "new", stations }],
+    });
+    expect(savable(picked([a!.id]), "new").lines!.some((l) => l.id === "new")).toBe(false);
+    const two = picked([a!.id, b!.id]);
+    expect(savable(two, "new")).toBe(two);
+    expect(savable(picked([]), null).lines!.some((l) => l.id === "new")).toBe(true);
+  });
+});

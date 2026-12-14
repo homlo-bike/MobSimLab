@@ -345,6 +345,8 @@ export const editorsFa = {
   "rail.line.peaks": "ساعات اوج {peaks} است.",
   "rail.line.delete": "حذف سرویس",
   "rail.line.needsStops": "دست‌کم دو ایستگاه لازم است.",
+  "rail.line.keepTwoStops": "هر خط دست‌کم به دو ایستگاه نیاز دارد. به‌جای آن، خط را حذف کنید.",
+  "rail.line.notKept": "خط نگه داشته نشد: دست‌کم به دو ایستگاه نیاز دارد.",
   "rail.line.needsTrain": "یک قطار انتخاب کنید.",
   "rail.line.lastAfterFirst": "آخرین حرکت باید بعد از نخستین باشد.",
   "rail.line.headwayMin": "سرفاصله دست‌کم 1 دقیقه است.",

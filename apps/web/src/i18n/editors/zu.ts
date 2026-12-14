@@ -371,6 +371,9 @@ export const editorsZu = {
   "rail.line.peaks": "Izikhathi eziphezulu {peaks}.",
   "rail.line.delete": "Susa umugqa",
   "rail.line.needsStops": "Idinga okungenani iziteshi ezimbili.",
+  "rail.line.keepTwoStops":
+    "Ulayini udinga okungenani iziteshi ezimbili. Esikhundleni salokho, susa ulayini.",
+  "rail.line.notKept": "Ulayini awugcinwanga: udinga okungenani iziteshi ezimbili.",
   "rail.line.needsTrain": "Khetha isitimela.",
   "rail.line.lastAfterFirst": "Ukusuka kokugcina kumele kube ngemuva kokokuqala.",
   "rail.line.headwayMin": "Izikhawu kumele zibe okungenani umzuzu ongu-1.",
