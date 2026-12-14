@@ -1,6 +1,8 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { formatDateTime, useI18n } from "../i18n/i18n";
+import { agentLabel } from "../agents/agentLabel";
 import { get, send } from "../session/api";
+import { BulkBar, SelectAll, table, tableBox, thead, tr, useSelection } from "./Bulk";
 
 /** A person as the lists name them. */
 interface Person {
@@ -14,6 +16,8 @@ interface AdminConnection {
   id: string;
   kind: "oauth" | "pat";
   name: string;
+  /** The AI model shown after the name, or null. */
+  model?: string | null;
   app: string | null;
   user: Person;
   scopes: string[];
@@ -51,7 +55,7 @@ const who = (p: Person) => p.displayName ?? p.email ?? "?";
 
 /**
  * Administration → Agents (ADR-0035, migration 0037): every connected agent of the instance with the person it belongs
- * to, and setting up an agent for one person or a sign-in provider group. Setting one up only offers it: each person
+ * to (Admins can tick several and disconnect them at once), and setting up an agent for one person or a sign-in provider group. Setting one up only offers it: each person
  * accepts it in Connected agents, chooses its projects there and alone gets its token, so an agent never does more
  * than its person may.
  */
@@ -70,6 +74,7 @@ export function AgentsAdmin({
   const [groups, setGroups] = useState<string[]>([]);
   const [target, setTarget] = useState<"person" | "group">("person");
   const [done, setDone] = useState<string | null>(null);
+  const sel = useSelection(connections.map((c) => c.id));
 
   const load = useCallback(
     () =>
@@ -122,71 +127,105 @@ export function AgentsAdmin({
     });
   };
 
+  const disconnect = (ids: readonly string[]) =>
+    run(async () => {
+      for (const id of ids) await send("DELETE", `/api/agents/admin/connections/${id}`, csrfToken);
+      sel.clear();
+      await load();
+    });
+
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label={t("agentAdmin.connectedTitle")}>
-        <h3 className="mb-2 font-semibold">{t("agentAdmin.connectedTitle")}</h3>
+      <section aria-label={t("agentAdmin.connectedTitle")} className="flex flex-col gap-2">
+        <h3 className="caps">{t("agentAdmin.connectedTitle")}</h3>
+        <BulkBar
+          count={sel.picked.size}
+          action={t("bulk.disconnect")}
+          question={t("bulk.disconnectAgents", { count: sel.picked.size })}
+          onConfirm={() => void disconnect([...sel.picked])}
+        />
         {connections.length === 0 ? (
           <p className="text-slate-500">{t("agentAdmin.noneConnected")}</p>
         ) : (
-          <table className="w-full text-start">
-            <thead className="text-slate-500">
-              <tr>
-                <th className="py-1">{t("agentAdmin.colAgent")}</th>
-                <th>{t("agentAdmin.colPerson")}</th>
-                <th>{t("agentAdmin.colProjects")}</th>
-                <th>{t("agentAdmin.colScopes")}</th>
-                <th>{t("agentAdmin.colLastUsed")}</th>
-                <th>{t("agentAdmin.colSetUpBy")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {connections.map((c) => (
-                <tr key={c.id} className="border-t border-slate-100" data-testid="admin-agent">
-                  <td className="py-1">
-                    {/* Names come from people and apps: shown as text, never as markup. */}
-                    {c.name}
-                    <div className="text-slate-500">
-                      {c.kind === "pat" ? t("agents.kindToken") : (c.app ?? t("agents.kindApp"))}
-                    </div>
-                  </td>
-                  <td>
-                    {who(c.user)}
-                    {c.user.displayName && <div className="text-slate-500">{c.user.email}</div>}
-                  </td>
-                  <td>{c.projectCount === null ? t("session.accountBadge") : c.projectCount}</td>
-                  <td>{c.scopes.join(", ")}</td>
-                  <td>{c.lastUsedAt ? formatDateTime(c.lastUsedAt) : t("agents.never")}</td>
-                  <td>
-                    {c.assignedBy
-                      ? c.assignedBy.group
-                        ? t("agentAdmin.byForGroup", { who: who(c.assignedBy), group: c.assignedBy.group })
-                        : who(c.assignedBy)
-                      : t("agentAdmin.byPerson")}
-                  </td>
+          <div className={tableBox}>
+            <table className={table}>
+              <thead className={thead}>
+                <tr>
+                  <th className="w-10">
+                    <SelectAll
+                      selectable={connections.map((c) => c.id)}
+                      picked={sel.picked}
+                      onAll={sel.all}
+                    />
+                  </th>
+                  <th>{t("agentAdmin.colAgent")}</th>
+                  <th>{t("agentAdmin.colPerson")}</th>
+                  <th>{t("agentAdmin.colProjects")}</th>
+                  <th>{t("agentAdmin.colScopes")}</th>
+                  <th>{t("agentAdmin.colLastUsed")}</th>
+                  <th>{t("agentAdmin.colSetUpBy")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {connections.map((c) => (
+                  <tr key={c.id} className={tr} data-testid="admin-agent">
+                    <td>
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4"
+                        aria-label={t("bulk.select", { name: agentLabel(c.name, c.model) })}
+                        checked={sel.picked.has(c.id)}
+                        onChange={() => sel.toggle(c.id)}
+                      />
+                    </td>
+                    <td>
+                      {/* Names come from people and apps: shown as text, never as markup. */}
+                      {agentLabel(c.name, c.model)}
+                      <div className="text-slate-500">
+                        {c.kind === "pat" ? t("agents.kindToken") : (c.app ?? t("agents.kindApp"))}
+                      </div>
+                    </td>
+                    <td>
+                      {who(c.user)}
+                      {c.user.displayName && <div className="text-slate-500">{c.user.email}</div>}
+                    </td>
+                    <td>{c.projectCount === null ? t("session.accountBadge") : c.projectCount}</td>
+                    <td>{c.scopes.join(", ")}</td>
+                    <td>{c.lastUsedAt ? formatDateTime(c.lastUsedAt) : t("agents.never")}</td>
+                    <td>
+                      {c.assignedBy
+                        ? c.assignedBy.group
+                          ? t("agentAdmin.byForGroup", { who: who(c.assignedBy), group: c.assignedBy.group })
+                          : who(c.assignedBy)
+                        : t("agentAdmin.byPerson")}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
       <section aria-label={t("agentAdmin.createTitle")}>
-        <h3 className="mb-1 font-semibold">{t("agentAdmin.createTitle")}</h3>
+        <h3 className="caps mb-1">{t("agentAdmin.createTitle")}</h3>
         <p className="mb-2 text-slate-600">{t("agentAdmin.createHelp")}</p>
         {done && (
-          <p role="status" className="mb-2 rounded border border-green-300 bg-green-50 px-3 py-1">
+          <p role="status" className="mb-2 rounded-xl border border-green-300 bg-green-50 px-4 py-2">
             {done}
           </p>
         )}
-        <form onSubmit={create} className="flex flex-col gap-2">
+        <form
+          onSubmit={create}
+          className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4"
+        >
           <input
             name="name"
             required
             maxLength={100}
             placeholder={t("agents.name")}
             aria-label={t("agents.name")}
-            className="w-80 rounded border border-slate-300 px-2 py-1"
+            className="input w-80 max-w-full"
           />
           <fieldset className="flex flex-wrap gap-3">
             <legend className="sr-only">{t("agentAdmin.colScopes")}</legend>
@@ -199,14 +238,7 @@ export function AgentsAdmin({
           </fieldset>
           <label className="flex items-center gap-1">
             {t("agents.days")}
-            <input
-              name="days"
-              type="number"
-              min={1}
-              max={365}
-              defaultValue={30}
-              className="w-20 rounded border border-slate-300 px-1"
-            />
+            <input name="days" type="number" min={1} max={365} defaultValue={30} className="input w-24" />
           </label>
           <fieldset className="flex flex-wrap items-center gap-3">
             <legend className="sr-only">{t("agentAdmin.forWhom")}</legend>
@@ -223,7 +255,7 @@ export function AgentsAdmin({
                 name="person"
                 required
                 aria-label={t("agentAdmin.forPerson")}
-                className="rounded border border-slate-300 px-1"
+                className="input"
                 defaultValue=""
               >
                 <option value="" disabled>
@@ -244,7 +276,7 @@ export function AgentsAdmin({
                   list="agent-admin-groups"
                   aria-label={t("agentAdmin.forGroup")}
                   placeholder={t("agentAdmin.groupName")}
-                  className="w-64 rounded border border-slate-300 px-2 py-1"
+                  className="input w-64 max-w-full"
                 />
                 <datalist id="agent-admin-groups">
                   {groups.map((g) => (
@@ -256,11 +288,7 @@ export function AgentsAdmin({
           </fieldset>
           {target === "group" && <p className="text-slate-600">{t("agentAdmin.groupHelp")}</p>}
           <div>
-            <button
-              type="submit"
-              className="rounded bg-slate-800 px-3 py-1 text-white"
-              disabled={!scopes.length}
-            >
+            <button type="submit" className="btn btn-pri" disabled={!scopes.length}>
               {t("agentAdmin.create")}
             </button>
           </div>
@@ -268,42 +296,44 @@ export function AgentsAdmin({
       </section>
 
       <section aria-label={t("agentAdmin.setUpTitle")}>
-        <h3 className="mb-2 font-semibold">{t("agentAdmin.setUpTitle")}</h3>
+        <h3 className="caps mb-2">{t("agentAdmin.setUpTitle")}</h3>
         {assignments.length === 0 ? (
           <p className="text-slate-500">{t("agentAdmin.noneSetUp")}</p>
         ) : (
-          <table className="w-full text-start">
-            <thead className="text-slate-500">
-              <tr>
-                <th className="py-1">{t("agentAdmin.colAgent")}</th>
-                <th>{t("agentAdmin.colFor")}</th>
-                <th>{t("agentAdmin.colScopes")}</th>
-                <th>{t("agentAdmin.colAnswers")}</th>
-                <th>{t("agentAdmin.colSetUpBy")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {assignments.map((a) => (
-                <tr key={a.id} className="border-t border-slate-100" data-testid="admin-assignment">
-                  <td className="py-1">
-                    {a.name}
-                    <div className="text-slate-500">{t("agentAdmin.days", { days: a.expiresInDays })}</div>
-                  </td>
-                  <td>{a.user ? who(a.user) : t("agentAdmin.group", { group: a.group ?? "" })}</td>
-                  <td>{a.scopes.join(", ")}</td>
-                  <td>
-                    {a.user && a.accepted + a.declined === 0
-                      ? t("agentAdmin.waiting")
-                      : t("agentAdmin.answers", { accepted: a.accepted, declined: a.declined })}
-                  </td>
-                  <td>
-                    {who(a.createdBy)}
-                    <div className="text-slate-500">{formatDateTime(a.createdAt)}</div>
-                  </td>
+          <div className={tableBox}>
+            <table className={table}>
+              <thead className={thead}>
+                <tr>
+                  <th>{t("agentAdmin.colAgent")}</th>
+                  <th>{t("agentAdmin.colFor")}</th>
+                  <th>{t("agentAdmin.colScopes")}</th>
+                  <th>{t("agentAdmin.colAnswers")}</th>
+                  <th>{t("agentAdmin.colSetUpBy")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {assignments.map((a) => (
+                  <tr key={a.id} className={tr} data-testid="admin-assignment">
+                    <td>
+                      {a.name}
+                      <div className="text-slate-500">{t("agentAdmin.days", { days: a.expiresInDays })}</div>
+                    </td>
+                    <td>{a.user ? who(a.user) : t("agentAdmin.group", { group: a.group ?? "" })}</td>
+                    <td>{a.scopes.join(", ")}</td>
+                    <td>
+                      {a.user && a.accepted + a.declined === 0
+                        ? t("agentAdmin.waiting")
+                        : t("agentAdmin.answers", { accepted: a.accepted, declined: a.declined })}
+                    </td>
+                    <td>
+                      {who(a.createdBy)}
+                      <div className="text-slate-500">{formatDateTime(a.createdAt)}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
     </div>

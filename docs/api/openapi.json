@@ -2465,6 +2465,55 @@
         ]
       }
     },
+    "/api/agents/admin/connections/{id}": {
+      "delete": {
+        "operationId": "Agents_revokeAny",
+        "tags": [
+          "AI agents"
+        ],
+        "summary": "Disconnect anyone's agent or revoke anyone's agent token",
+        "description": "Admins. Takes effect on its next call.\n\nWho may call it: Owners and Admins.",
+        "x-mobsimlab-action": "agents.manage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
     "/api/agents/admin/groups": {
       "get": {
         "operationId": "Assignments_groups",
@@ -2724,6 +2773,76 @@
             "csrf": []
           }
         ]
+      },
+      "patch": {
+        "operationId": "Agents_rename",
+        "tags": [
+          "AI agents"
+        ],
+        "summary": "Rename one of the user's connected agents or tokens",
+        "description": "Who may call it: Owners, Admins and Users.",
+        "x-mobsimlab-action": "agents.connect",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
       }
     },
     "/api/agents/connections/{id}/changes": {
@@ -2895,6 +3014,25 @@
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "teams": {
+                    "maxItems": 10,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 30
+                    }
+                  },
+                  "model": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 40
                       },
                       {
                         "type": "null"
@@ -6049,7 +6187,7 @@
         ],
         "responses": {
           "200": {
-            "description": "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.",
+            "description": "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents, summary }`; `summary` is the shared tab's running summary or null, `agentSummaries` the own summary of each of the caller's agent sessions by id.",
             "content": {
               "application/json": {
                 "schema": {}
@@ -6138,6 +6276,15 @@
                           "type": "string",
                           "format": "uuid",
                           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
+                      },
+                      "groups": {
+                        "default": [],
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "maxLength": 40
                         }
                       }
                     },
@@ -6361,6 +6508,177 @@
         "responses": {
           "200": {
             "description": "`{ shared }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/agent-chat/summary": {
+      "put": {
+        "operationId": "AgentChat_setSummary",
+        "tags": [
+          "AI agents: chat"
+        ],
+        "summary": "Write the running summary of the shared tab",
+        "description": "A short text standing for the older messages, which agents read instead of them. It keeps the messages it covers; the first summary covers up to the newest message. Needs the right to write in the shared tab.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 8000
+                  },
+                  "agent": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`{ summary }`.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/agent-chat/summary-keeper": {
+      "put": {
+        "operationId": "AgentChat_setSummaryKeeper",
+        "tags": [
+          "AI agents: chat"
+        ],
+        "summary": "Choose the agent that keeps the shared summary",
+        "description": "Project Owners. Each one of the project's agent sessions, or null. The fallback keeps it while the keeper is gone or idle for 30 minutes; with neither available, no agent writes it. Only the agent keeping it writes the shared summary among the agents.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "keeper": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fallback": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "keeper",
+                  "fallback"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`{ summaryKeeper, summaryFallback }`.",
             "content": {
               "application/json": {
                 "schema": {}

@@ -21,6 +21,8 @@ import {
   validRedirectUri,
 } from "./oauth";
 import { agentUsage, type ProjectAccess } from "./agent-call";
+import { BAD_TEAM, MAX_TEAMS, cleanTeams } from "./chat-groups";
+import { agentLabel, cleanModel } from "./agent-label";
 
 /** An OAuth error (RFC 6749 §5.2 / RFC 7591 §3.2.2) with its HTTP status. */
 export class OAuthError extends Error {
@@ -62,6 +64,10 @@ export interface ConnectionSettings {
   runsPerDay: number | null;
   /** Most worker minutes of the runs started in 24 hours, or null for no limit. */
   computeMinutesPerDay: number | null;
+  /** Team names for team mentions in the agents chat (chat-groups.ts); absent: unchanged. */
+  teams?: string[];
+  /** The AI model, such as Gemini, shown after the name (agent-label.ts); null or empty: none; absent: unchanged. */
+  model?: string | null;
 }
 
 /** Most projects with their own setting on one connection. */
@@ -725,7 +731,6 @@ export class OAuthService {
       .selectFrom("agent.token as t")
       .innerJoin("agent.connection as c", "c.id", "t.connection_id")
       .innerJoin("iam.user as u", "u.id", "c.user_id")
-      .leftJoin("agent.client as k", "k.id", "c.client_id")
       .select([
         "c.id",
         "c.user_id",
@@ -736,8 +741,9 @@ export class OAuthService {
         "c.expires_at as c_exp",
         "c.default_access",
         "c.session",
+        "c.model",
       ])
-      .select(["t.expires_at", "u.instance_role", "u.status", "k.name as client_name"])
+      .select(["t.expires_at", "u.instance_role", "u.status"])
       .where("t.token_hash", "=", tokenHash(token))
       .where("t.kind", "in", ["access", "pat"])
       .where("c.revoked_at", "is", null)
@@ -780,7 +786,8 @@ export class OAuthService {
       userId: row.user_id,
       role: row.instance_role,
       connectionId: row.id,
-      clientName: row.client_name ?? row.name,
+      // The name its person gave it (an app's starts as the name the app registered), with its model.
+      clientName: agentLabel(row.name, row.model),
       clientId: row.client_id,
       scopes: row.scopes.filter((s): s is Scope => SCOPE_IDS.includes(s as Scope)),
       // A projects session reaches its projects only, each with the access its person set for it.
@@ -797,7 +804,15 @@ export class OAuthService {
   async connectionSettings(userId: string, connectionId: string) {
     const c = await this.db
       .selectFrom("agent.connection")
-      .select(["id", "default_access", "runs_per_day", "compute_minutes_per_day", "session"])
+      .select([
+        "id",
+        "default_access",
+        "runs_per_day",
+        "compute_minutes_per_day",
+        "session",
+        "teams",
+        "model",
+      ])
       .where("id", "=", connectionId)
       .where("user_id", "=", userId)
       .where("revoked_at", "is", null)
@@ -837,6 +852,8 @@ export class OAuthService {
         : projects.map((r) => ({ projectId: r.project_id, name: r.name, access: r.access })),
       runsPerDay: c.runs_per_day,
       computeMinutesPerDay: c.compute_minutes_per_day,
+      teams: c.teams,
+      model: c.model,
       used: await agentUsage(this.db, c.id),
     };
   }
@@ -857,6 +874,15 @@ export class OAuthService {
   ) {
     const before = await this.connectionSettings(meta.userId, connectionId);
     if (!before) return null;
+    let teams: string[] | undefined;
+    if (next.teams) {
+      try {
+        teams = cleanTeams(next.teams);
+      } catch {
+        throw new BadRequestException(BAD_TEAM);
+      }
+      if (teams.length > MAX_TEAMS) throw new BadRequestException(`at most ${MAX_TEAMS} team names`);
+    }
     let session: string[] | null = null;
     if (before.session === "projects") {
       if (next.projects.length === 0)
@@ -892,6 +918,8 @@ export class OAuthService {
           default_access: next.defaultAccess,
           runs_per_day: next.runsPerDay,
           compute_minutes_per_day: next.computeMinutesPerDay,
+          ...(teams ? { teams } : {}),
+          ...(next.model !== undefined ? { model: cleanModel(next.model) } : {}),
         })
         .where("id", "=", connectionId)
         .execute();
@@ -926,6 +954,8 @@ export class OAuthService {
       projects: v.projects.map((x) => ({ project: x.projectId, access: x.access })),
       runsPerDay: v.runsPerDay,
       computeMinutesPerDay: v.computeMinutesPerDay,
+      teams: v.teams,
+      model: v.model,
     });
     await this.audit.append({
       action: "agent.settings_changed",
@@ -954,6 +984,7 @@ export class OAuthService {
         "c.created_at",
         "c.last_used_at",
         "c.expires_at",
+        "c.model",
         "k.client_uri",
       ])
       .where("c.user_id", "=", userId)
@@ -989,6 +1020,8 @@ export class OAuthService {
       id: r.id,
       kind: r.kind,
       name: r.name,
+      /** The AI model shown after the name, or null. */
+      model: r.model,
       /** The projects the session works in, or null for an account session. */
       projects: r.session === "projects" ? (sessions.get(r.id) ?? []) : null,
       clientUri: r.client_uri,
@@ -1082,6 +1115,65 @@ export class OAuthService {
       requestId: meta.requestId,
       before: what,
       after: { ...what, revoked: true },
+    });
+    return true;
+  }
+
+  /** Purpose: rename one of the user's own connections (an agent or a token). Output: false when not found. */
+  async renameOwn(
+    meta: { userId: string; ipHash: string | null; requestId: string | null },
+    connectionId: string,
+    name: string,
+  ) {
+    const c = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "name", "kind"])
+      .where("id", "=", connectionId)
+      .where("user_id", "=", meta.userId)
+      .where("revoked_at", "is", null)
+      .executeTakeFirst();
+    if (!c) return false;
+    if (c.name === name) return true;
+    await this.db.updateTable("agent.connection").set({ name }).where("id", "=", c.id).execute();
+    await this.audit.append({
+      action: "agent.renamed",
+      objectType: "agent_connection",
+      objectId: c.id,
+      actorId: meta.userId,
+      actorIpHash: meta.ipHash,
+      requestId: meta.requestId,
+      before: { name: c.name, kind: c.kind },
+      after: { name, kind: c.kind },
+    });
+    return true;
+  }
+
+  /**
+   * Purpose: disconnect anyone's agent or revoke anyone's token (Admins, Administration → Agents).
+   * Output: false when not found or already disconnected.
+   */
+  async revokeAny(
+    meta: { userId: string; ipHash: string | null; requestId: string | null },
+    connectionId: string,
+  ) {
+    const c = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "name", "kind", "client_id", "scopes", "user_id"])
+      .where("id", "=", connectionId)
+      .where("revoked_at", "is", null)
+      .executeTakeFirst();
+    if (!c) return false;
+    await this.revokeConnection(c.id);
+    const what = { name: c.name, kind: c.kind, client: c.client_id, scopes: c.scopes, user: c.user_id };
+    await this.audit.append({
+      action: "agent.disconnected",
+      objectType: "agent_connection",
+      objectId: c.id,
+      actorId: meta.userId,
+      actorIpHash: meta.ipHash,
+      requestId: meta.requestId,
+      before: what,
+      after: { ...what, revoked: true, byAdmin: true },
     });
     return true;
   }

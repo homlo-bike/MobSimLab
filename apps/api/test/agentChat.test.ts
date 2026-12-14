@@ -38,7 +38,40 @@ function setup() {
     messages
       .filter((m) => !m.channel || (m.mine && m.channel === r.agentConnectionId))
       .map((m) => ({ ...m, toReader: m.mentions.agents.includes(r.agentConnectionId ?? "") }));
+  const positions = new Map<string, string>();
+  type Sum = { text: string; throughId: string; by: string; byAgent: boolean; at: string };
+  // By scope: "shared", or an agent session's id for its own summary.
+  const summaries = new Map<string, Sum>();
   const chat = {
+    summaryKeeper: vi.fn(async () => "c1"),
+    summary: vi.fn(async (_a: unknown, _p: string, _r: ChatReader, of: string | null = null) => {
+      const x = summaries.get(of ?? "shared");
+      return x
+        ? { ...x, newerMessages: messages.filter((m) => Number(m.id) > Number(x.throughId)).length }
+        : null;
+    }),
+    setSummary: vi.fn(
+      async (
+        _a: unknown,
+        _p: string,
+        text: string,
+        _r: ChatReader,
+        by: string,
+        through: string | null,
+        of: string | null = null,
+      ) => {
+        const x = { text, throughId: through ?? String(next - 1), by, byAgent: true, at: "" };
+        summaries.set(of ?? "shared", x);
+        return { ...x, newerMessages: 0 };
+      },
+    ),
+    readPosition: vi.fn(async (_a: unknown, _p: string, c: string) => positions.get(c) ?? null),
+    markRead: vi.fn(async (_p: string, c: string, id: string) => {
+      if (Number(id) > Number(positions.get(c) ?? 0)) positions.set(c, id);
+    }),
+    byIds: vi.fn(async (_a: unknown, _p: string, ids: string[], r: ChatReader) =>
+      visible(r).filter((m) => ids.includes(m.id)),
+    ),
     // As the service: oldest first, the first 200 after `after`, else the newest 200 (before `before`).
     page: vi.fn(
       async (_a: unknown, _p: string, range: { after?: string; before?: string }, r: ChatReader) => {
@@ -90,7 +123,7 @@ function setup() {
     } as never,
     { projects: {} as never, chat: chat as never },
   );
-  return { handlers, chat, add };
+  return { handlers, chat, add, positions };
 }
 
 type Read = {
@@ -108,6 +141,7 @@ describe("the agents chat", () => {
       "edit_chat_message",
       "read_chat_messages",
       "send_chat_message",
+      "set_chat_summary",
     ]);
     add("person", "Please check the tram stops");
     const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0 })) as Read;
@@ -240,5 +274,123 @@ describe("the agents chat", () => {
       messages: { text: string; deleted?: boolean }[];
     };
     expect(r.messages.at(-1)).toMatchObject({ text: "", deleted: true });
+  });
+
+  it("reads only what is new since the session last read, even without after_id", async () => {
+    const { handlers, add, positions } = setup();
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<Read>;
+    add("person", "one");
+    add("person", "two");
+    const first = await read({ unread: true });
+    expect(first.messages.map((m) => m.text)).toEqual(["one", "two"]);
+    expect(first.participants).toBeDefined();
+    expect(positions.get("c1")).toBe("2");
+    const none = await read({ unread: true });
+    expect(none.messages).toEqual([]);
+    expect(none.last_id).toBe("2");
+    add("person", "three");
+    const next = await read({ unread: true });
+    expect(next.messages.map((m) => m.text)).toEqual(["three"]);
+    expect(next.participants).toBeUndefined();
+    // Reading older messages does not move the position back.
+    await read({ before_id: "2" });
+    expect(positions.get("c1")).toBe("3");
+    await expect(read({ unread: true, after_id: "1" })).rejects.toThrow("unread starts");
+  });
+
+  it("gives whole only the messages meant for the session, the others as a gist to read whole on request", async () => {
+    const { handlers, add } = setup();
+    const long = `Bus depot capacity: ${"x".repeat(300)}`;
+    add("person", long, { by: "u2" });
+    add("person", "@Claude look at stop 4", { by: "u2", toAgents: ["c1"] });
+    add("person", "Please check the tram stops");
+    // Another session of the same person: not this session's own, so it may not edit it.
+    Object.assign(add("agent", "Tram agent here, all fine", { agentName: "Tram" }), { canEdit: false });
+    add("person", "Just for you", { channel: "c1" });
+    const r = (await handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, for_me: true })) as {
+      messages: { id: string; text?: string; gist?: string }[];
+    };
+    expect(r.messages[0]!.text).toBeUndefined();
+    expect(r.messages[0]!.gist).toHaveLength(121);
+    expect(r.messages[1]!.text).toBe("@Claude look at stop 4");
+    expect(r.messages[2]!.text).toBe("Please check the tram stops");
+    // Another agent of the same person is not this session: a gist.
+    expect(r.messages[3]!.gist).toBe("Tram agent here, all fine");
+    expect(r.messages[4]!.text).toBe("Just for you");
+    const whole = (await handlers.get("read_chat_messages")!({
+      project_id: P,
+      wait_s: 0,
+      message_ids: [r.messages[0]!.id],
+    })) as Read;
+    expect(whole.messages.map((m) => m.text)).toEqual([long]);
+    await expect(
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, message_ids: ["1"], unread: true }),
+    ).rejects.toThrow("give it alone");
+  });
+
+  it("mentions groups and teams, a bare name as a team", async () => {
+    const { handlers, chat } = setup();
+    await handlers.get("send_chat_message")!({
+      project_id: P,
+      text: "@agents and @tram: stop 4 moved",
+      mention_groups: ["agents", "@tram", "team:bus"],
+    });
+    expect(chat.post).toHaveBeenLastCalledWith(
+      expect.anything(),
+      P,
+      "@agents and @tram: stop 4 moved",
+      expect.anything(),
+      "Claude",
+      null,
+      { people: [], agents: [], groups: ["agents", "team:tram", "team:bus"] },
+    );
+  });
+
+  it("reads the shared and its own summary and only the messages after both, and says when they are behind", async () => {
+    const { handlers, add, chat } = setup();
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<
+        Read & {
+          summary: { text: string; through_id: string } | null;
+          own_summary: { text: string; through_id: string } | null;
+        }
+      >;
+    add("person", "old one");
+    add("person", "old two");
+    const none = await read({ with_summary: true });
+    expect(none.summary).toBeNull();
+    expect(none.own_summary).toBeNull();
+    expect(none.note).toContain("No shared summary yet");
+    expect(none.note).toContain("no own summary yet");
+    await handlers.get("set_chat_summary")!({ project_id: P, text: "Ali asked for tram stop checks." });
+    add("person", "middle");
+    await handlers.get("set_chat_summary")!({ project_id: P, text: "I check tram stops.", own: true });
+    expect(chat.setSummary).toHaveBeenLastCalledWith(
+      expect.anything(),
+      P,
+      "I check tram stops.",
+      { agentConnectionId: "c1" },
+      "Claude",
+      null,
+      "c1",
+    );
+    add("person", "new one");
+    const r = await read({ with_summary: true });
+    expect(r.summary).toMatchObject({ text: "Ali asked for tram stop checks.", through_id: "2" });
+    expect(r.own_summary).toMatchObject({ text: "I check tram stops.", through_id: "3" });
+    // After the older of the two: the shared summary does not cover "middle" yet.
+    expect(r.messages.map((m) => m.text)).toEqual(["middle", "new one"]);
+    expect(r.note).toBeUndefined();
+    expect(r).toMatchObject({ you_keep_the_shared_summary: true });
+    for (let i = 0; i < 100; i++) add("agent", `n${i}`, { agentName: "Bus" });
+    const behind = await read({ with_summary: true, count: 5 });
+    expect(behind.note).toContain("shared summary is 102 messages behind");
+    expect(behind.note).toContain("Your own summary is 101 messages behind");
+    // Another agent keeps the shared summary: this one hears only of its own.
+    chat.summaryKeeper.mockResolvedValue("c9");
+    const other = await read({ with_summary: true, count: 5 });
+    expect(other.note).not.toContain("shared summary");
+    expect(other).not.toHaveProperty("you_keep_the_shared_summary");
   });
 });

@@ -7,6 +7,11 @@ export const workspaceUiDe = {
   "checks.title": "Prüfungen aller Modi",
   "checks.none":
     "Noch nichts zu prüfen. Zeichnen Sie eine Linie, eine Bahnstrecke oder ein Depot, dann erscheinen die Prüfungen hier.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "Stand beim letzten Öffnen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",

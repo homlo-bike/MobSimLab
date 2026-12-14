@@ -6,6 +6,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { GhslClient } from "../src/gateway/ghsl.client";
+import { HrslClient } from "../src/gateway/hrsl.client";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { WorldPopClient } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
@@ -109,7 +110,9 @@ describe("population layers", () => {
         .overrideProvider(WorldPopClient)
         .useValue(worldpop)
         .overrideProvider(OverpassClient)
-        .useValue(overpass),
+        .useValue(overpass)
+        .overrideProvider(HrslClient)
+        .useValue(null),
     );
     await login("alice");
     await as("alice").post("/api/setup/finish");

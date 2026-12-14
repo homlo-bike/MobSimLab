@@ -291,6 +291,20 @@ Who may call it: Owners and Admins.
 
 Answer `200` (application/json): OK.
 
+### `DELETE /api/agents/admin/connections/{id}`
+
+Disconnect anyone's agent or revoke anyone's agent token
+
+Admins. Takes effect on its next call.
+
+Who may call it: Owners and Admins.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/agents/admin/groups`
 
 Group names to pick from when setting up an agent for a group
@@ -365,6 +379,24 @@ Who may call it: Owners, Admins and Users.
 
 Answer `200` (application/json): OK.
 
+### `PATCH /api/agents/connections/{id}`
+
+Rename one of the user's connected agents or tokens
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `name` | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/agents/connections/{id}/changes`
 
 The sessions of changes one of the user's connections made, newest first, for undo
@@ -411,6 +443,8 @@ Body (JSON):
 | `projects` | object[] | yes |  |
 | `runsPerDay` | integer \\| null | yes |  |
 | `computeMinutesPerDay` | integer \\| null | yes |  |
+| `teams` | string[] | no |  |
+| `model` | string \\| null | no |  |
 
 Answer `200` (application/json): OK.
 
@@ -641,7 +675,7 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `before` | query | string | no |  |
 | `since` | query | string | no |  |
 
-Answer `200` (application/json): `{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.
+Answer `200` (application/json): `{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents, summary }`; `summary` is the shared tab's running summary or null, `agentSummaries` the own summary of each of the caller's agent sessions by id.
 
 ### `POST /api/projects/{id}/agent-chat`
 
@@ -718,6 +752,48 @@ Body (JSON):
 | `shared` | boolean | yes |  |
 
 Answer `200` (application/json): `{ shared }`.
+
+### `PUT /api/projects/{id}/agent-chat/summary`
+
+Write the running summary of the shared tab
+
+A short text standing for the older messages, which agents read instead of them. It keeps the messages it covers; the first summary covers up to the newest message. Needs the right to write in the shared tab.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `text` | string | yes |  |
+| `agent` | string | no |  |
+
+Answer `200` (application/json): `{ summary }`.
+
+### `PUT /api/projects/{id}/agent-chat/summary-keeper`
+
+Choose the agent that keeps the shared summary
+
+Project Owners. Each one of the project's agent sessions, or null. The fallback keeps it while the keeper is gone or idle for 30 minutes; with neither available, no agent writes it. Only the agent keeping it writes the shared summary among the agents.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `keeper` | string \\| null | yes |  |
+| `fallback` | string \\| null | yes |  |
+
+Answer `200` (application/json): `{ summaryKeeper, summaryFallback }`.
 
 ## AI agents: OAuth
 

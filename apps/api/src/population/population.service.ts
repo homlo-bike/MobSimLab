@@ -1,6 +1,8 @@
-import { Inject, Injectable, Optional } from "@nestjs/common";
+import { Inject, Injectable, Logger, Optional } from "@nestjs/common";
 import { DATABASE, type Database } from "../db/database";
 import { OverpassClient } from "../gateway/overpass.client";
+import { GHSL_SOURCE, GhslClient, nearestEpoch } from "../gateway/ghsl.client";
+import { HRSL_SOURCE, HrslClient } from "../gateway/hrsl.client";
 import { CELL_DEG, emptyGrid, WorldPopClient, type WorldPopEntry } from "../gateway/worldpop.client";
 import { layerLattice } from "./lattice";
 
@@ -77,18 +79,23 @@ export function countries(json: string): string[] {
 }
 
 /**
- * People per 100 m cell from WorldPop for the noise map's population exposure (ADR-0038 step N2):
- * the countries of the area from OpenStreetMap, each country's grid downloaded once to the server,
- * the cells of the area summed over the countries.
+ * People per 100 m cell for the noise map's population exposure (ADR-0038 step N2). From WorldPop first: the
+ * countries of the area from OpenStreetMap, each country's grid downloaded once to the server, the cells of the
+ * area summed over the countries. When WorldPop cannot give them (its server fails, it has no grid for the
+ * country, or the countries cannot be read), from GHSL's 100 m grid of the nearest epoch, and when GHSL cannot
+ * either, from Meta's high-resolution maps summed into the same cells. The answer names the source used.
  */
 @Injectable()
 export class PopulationService {
+  private readonly log = new Logger("Population");
   private readonly countryCache = new Map<string, Promise<string[]>>();
 
   constructor(
     private readonly overpass: OverpassClient,
     private readonly worldpop: WorldPopClient,
     @Optional() @Inject(DATABASE) private readonly db?: Database,
+    @Optional() private readonly ghsl?: GhslClient,
+    @Optional() private readonly hrsl?: HrslClient,
   ) {}
 
   /**
@@ -138,20 +145,55 @@ export class PopulationService {
   }
 
   /**
-   * Purpose: the people per cell over a box `[west, south, east, north]`.
-   * Output: `ready` with the grid, `loading` while a country file is still downloading (the next
-   * request finds it), or `unavailable` with the reason.
-   * Side effects: an Overpass request per new area, a catalogue request and a download per new country.
+   * Purpose: the people per cell over a box `[west, south, east, north]`, from the first source that gives
+   * them: WorldPop, GHSL, Meta's maps.
+   * Output: `ready` with the grid and its source, `loading` while a file is still downloading (the next request
+   * finds it), or `unavailable` with each source's reason.
+   * Side effects: an Overpass request per new area, catalogue requests and downloads of files not yet held.
    */
   async grid(bbox: Bbox, waitMs = WAIT_MS): Promise<PopulationAnswer> {
     if (bbox[2] - bbox[0] > MAX_SIDE_DEG || bbox[3] - bbox[1] > MAX_SIDE_DEG)
       throw new RangeError(`The area is larger than ${MAX_SIDE_DEG}° on a side`);
     if (!(bbox[0] < bbox[2] && bbox[1] < bbox[3])) throw new RangeError("The area is empty");
-    const codes = await this.countriesOf(bbox);
-    if (!codes.length) return { status: "unavailable", reason: "OpenStreetMap places no country here" };
-    const entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c)))).filter(
-      (e): e is WorldPopEntry => !!e,
-    );
+    const reasons: string[] = [];
+    let codes: string[] | null = null;
+    try {
+      codes = await this.countriesOf(bbox);
+    } catch (e) {
+      reasons.push(
+        `The countries of the area could not be read: ${e instanceof Error ? e.message : String(e)}`,
+      );
+    }
+    if (codes && !codes.length)
+      return { status: "unavailable", reason: "OpenStreetMap places no country here" };
+    if (codes) {
+      const got = await this.worldPopGrid(bbox, codes, waitMs);
+      if (got.status !== "unavailable") return got;
+      reasons.push(got.reason);
+    }
+    if (this.ghsl) {
+      const got = await this.ghslGrid(bbox, codes ?? [], waitMs);
+      if (got.status !== "unavailable") return got;
+      reasons.push(got.reason);
+    }
+    if (this.hrsl) {
+      const got = await this.hrslGrid(bbox, codes ?? []);
+      if (got.status !== "unavailable") return got;
+      reasons.push(got.reason);
+    }
+    return { status: "unavailable", reason: reasons.join(" ") };
+  }
+
+  /** Purpose: the people per cell from WorldPop's country grids (`grid`'s first source). */
+  private async worldPopGrid(bbox: Bbox, codes: string[], waitMs: number): Promise<PopulationAnswer> {
+    let entries: WorldPopEntry[];
+    try {
+      entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c)))).filter(
+        (e): e is WorldPopEntry => !!e,
+      );
+    } catch (e) {
+      return { status: "unavailable", reason: `WorldPop: ${e instanceof Error ? e.message : String(e)}` };
+    }
     if (!entries.length)
       return { status: "unavailable", reason: `WorldPop has no population grid for ${codes.join(", ")}` };
     const files = Promise.all(entries.map((e) => this.worldpop.file(e)));
@@ -161,7 +203,7 @@ export class PopulationService {
     try {
       got = await Promise.race([files, late]);
     } catch (e) {
-      return { status: "unavailable", reason: e instanceof Error ? e.message : String(e) };
+      return { status: "unavailable", reason: `WorldPop: ${e instanceof Error ? e.message : String(e)}` };
     } finally {
       clearTimeout(timer);
     }
@@ -185,21 +227,82 @@ export class PopulationService {
     for (const f of got) await this.worldpop.addTo(grid, f);
     return {
       status: "ready",
-      grid: {
-        x0: grid.x0,
-        y0: grid.y0,
-        dx: grid.dx,
-        dy: grid.dy,
-        nx: grid.nx,
-        ny: grid.ny,
-        people: Array.from(grid.people, (v) => Math.round(v * 100) / 100),
-      },
+      grid: gridOut(grid),
       source: {
         ...POPULATION_SOURCE,
         year: entries[0]!.year,
         countries: entries.map((e) => e.iso3),
         citation: entries[0]!.citation,
       },
+    };
+  }
+
+  /** Purpose: the people per cell from GHSL's 100 m grid of the epoch nearest this year (`grid`'s second source). */
+  private async ghslGrid(bbox: Bbox, codes: string[], waitMs: number): Promise<PopulationAnswer> {
+    const ghsl = this.ghsl!;
+    const epoch = nearestEpoch(new Date().getUTCFullYear());
+    const grid = emptyGrid(bbox);
+    const read = ghsl.read(bbox, epoch, "3ss", (w, s, e, n, people) =>
+      addCell(grid, (w + e) / 2, (s + n) / 2, people),
+    );
+    let timer: NodeJS.Timeout | undefined;
+    const late = new Promise<"late">((r) => (timer = setTimeout(() => r("late"), waitMs)));
+    try {
+      const got = await Promise.race([read, late]);
+      if (got === "late") {
+        read.catch(() => undefined);
+        const p = ghsl.progress(ghsl.urls(bbox, epoch, "3ss"));
+        return {
+          status: "loading",
+          reason: "The GHSL population grid of the area is being downloaded to the server",
+          countries: codes,
+          progress: { receivedBytes: p?.receivedBytes ?? 0, totalBytes: p?.totalBytes ?? null },
+        };
+      }
+    } catch (e) {
+      return { status: "unavailable", reason: `GHSL: ${e instanceof Error ? e.message : String(e)}` };
+    } finally {
+      clearTimeout(timer);
+    }
+    this.log.warn(`People counts for ${bbox.join(",")} came from GHSL: WorldPop could not give them`);
+    return {
+      status: "ready",
+      grid: gridOut(grid),
+      source: {
+        id: "ghsl_r2023a",
+        name: GHSL_SOURCE.name,
+        dataset: GHSL_SOURCE.dataset,
+        url: GHSL_SOURCE.url,
+        licence: GHSL_SOURCE.licence,
+        year: epoch,
+        countries: codes,
+        citation: GHSL_SOURCE.citation,
+      },
+    };
+  }
+
+  /** Purpose: the people per cell from Meta's 30 m maps, summed into the 100 m cells (`grid`'s third source). */
+  private async hrslGrid(bbox: Bbox, codes: string[]): Promise<PopulationAnswer> {
+    const grid = emptyGrid(bbox);
+    let files: number;
+    try {
+      ({ files } = await this.hrsl!.read(bbox, (w, s, e, n, people) =>
+        addCell(grid, (w + e) / 2, (s + n) / 2, people),
+      ));
+    } catch (e) {
+      return {
+        status: "unavailable",
+        reason: `Meta's population maps: ${e instanceof Error ? e.message : String(e)}`,
+      };
+    }
+    if (!files) return { status: "unavailable", reason: "Meta's population maps do not cover the area." };
+    this.log.warn(
+      `People counts for ${bbox.join(",")} came from Meta's maps: WorldPop and GHSL could not give them`,
+    );
+    return {
+      status: "ready",
+      grid: gridOut(grid),
+      source: { ...HRSL_SOURCE, year: null, countries: codes },
     };
   }
 
@@ -215,4 +318,25 @@ export class PopulationService {
     }
     return p;
   }
+}
+
+/** Purpose: add people to the lattice cell holding a point; points outside the grid are left out. */
+function addCell(grid: ReturnType<typeof emptyGrid>, lon: number, lat: number, people: number): void {
+  const c = Math.floor((lon + 180) / CELL_DEG) - grid.c0;
+  const r = Math.floor((lat + 90) / CELL_DEG) - grid.r0;
+  if (c < 0 || r < 0 || c >= grid.nx || r >= grid.ny) return;
+  grid.people[r * grid.nx + c]! += people;
+}
+
+/** Purpose: a grid as answers carry it, people to two decimals. */
+function gridOut(grid: ReturnType<typeof emptyGrid>) {
+  return {
+    x0: grid.x0,
+    y0: grid.y0,
+    dx: grid.dx,
+    dy: grid.dy,
+    nx: grid.nx,
+    ny: grid.ny,
+    people: Array.from(grid.people, (v) => Math.round(v * 100) / 100),
+  };
 }

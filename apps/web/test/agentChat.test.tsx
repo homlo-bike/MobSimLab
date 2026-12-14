@@ -1,9 +1,10 @@
-import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   type AgentChat,
   type AgentChatApi,
   type AgentChatMessage,
+  type ChatSummary,
   useAgentChat,
 } from "../src/features/agent-chat/chat";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
@@ -43,7 +44,14 @@ const base = {
   canShare: false,
   canWriteShared: true,
   canUseAgents: true,
+  summary: null as ChatSummary | null,
+  agentSummaries: {} as Record<string, ChatSummary>,
+  summaryKeeper: null as string | null,
+  summaryFallback: null as string | null,
+  summaryKeptBy: null as string | null,
+  setSummaryKeeper: vi.fn(async () => {}),
   setShared: vi.fn(async () => {}),
+  setSummary: vi.fn(async () => {}),
   unseenMentions: 0,
   hasOlder: false,
   loadOlder: vi.fn(async () => {}),
@@ -242,6 +250,82 @@ describe("tabs, mentions, filter and search", () => {
     );
   });
 
+  it("offers @all, @users, @agents and teams, and sends them as groups", async () => {
+    const c = chat({
+      participants: {
+        people: [{ id: "u2", name: "Bea" }],
+        agents: [{ id: C2, name: "Tram agent", personName: "Ali", teams: ["tram"] }],
+      },
+    });
+    open(c);
+    const box = screen.getByRole("textbox", {
+      name: "Write to everyone in this project; type @ to mention someone",
+    });
+    fireEvent.change(box, { target: { value: "Hi @a" } });
+    expect(screen.getByRole("option", { name: "@all · everyone" })).toBeTruthy();
+    expect(screen.getByRole("option", { name: "@agents · agents" })).toBeTruthy();
+    fireEvent.change(box, { target: { value: "Hi @tr" } });
+    expect(screen.getByRole("option", { name: "@tram · team" })).toBeTruthy();
+    fireEvent.change(box, { target: { value: "@agents and @tram: stop 4 moved, thanks @allison" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() =>
+      expect(c.send).toHaveBeenCalledWith("@agents and @tram: stop 4 moved, thanks @allison", null, {
+        people: [],
+        agents: [],
+        groups: ["agents", "team:tram"],
+      }),
+    );
+  });
+
+  it("pins the running summary above the shared tab, and lets a writer edit it", async () => {
+    const setSummary = vi.fn(async () => {});
+    const summary: ChatSummary = {
+      text: "Ali asked for tram stop checks.",
+      throughId: "2",
+      by: "Coordinator",
+      byAgent: true,
+      at: "2026-12-10T10:00:00Z",
+      newerMessages: 3,
+    };
+    open(chat({ summary, setSummary }));
+    const card = screen.getByTestId("agent-chat-summary");
+    expect(card.textContent).toContain("Summary");
+    expect(card.textContent).toContain("Coordinator");
+    expect(card.textContent).toContain("3 new");
+    expect(card.textContent).toContain("Ali asked for tram stop checks.");
+    fireEvent.click(within(screen.getByTestId("agent-chat-summary")).getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Summary" }), {
+      target: { value: "Ali asked for tram and bus stop checks." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(setSummary).toHaveBeenCalledWith("Ali asked for tram and bus stop checks.", undefined),
+    );
+  });
+
+  it("pins an agent's own summary in its private tab, and the person edits it", async () => {
+    const setSummary = vi.fn(async () => {});
+    const own: ChatSummary = {
+      text: "Ali wants tram stops checked.",
+      throughId: "4",
+      by: "Tram agent",
+      byAgent: true,
+      at: "2026-12-10T10:00:00Z",
+      newerMessages: 0,
+    };
+    open(chat({ agentSummaries: { [C2]: own }, setSummary }));
+    // The All tab has no shared summary here.
+    expect(screen.queryByTestId("agent-chat-summary")).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Tram agent" }));
+    expect(screen.getByTestId("agent-chat-summary").textContent).toContain("Tram agent: own summary");
+    fireEvent.click(within(screen.getByTestId("agent-chat-summary")).getByRole("button", { name: "Edit" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Tram agent: own summary" }), {
+      target: { value: "Ali wants tram and bus stops checked." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(setSummary).toHaveBeenCalledWith("Ali wants tram and bus stops checked.", C2));
+  });
+
   it("keeps a reader who may not write from writing in the shared tab", () => {
     open(chat({ canWriteShared: false }));
     expect(screen.getByText("Your role on this project can read this tab but not write in it.")).toBeTruthy();
@@ -268,7 +352,19 @@ describe("Project preferences: the project chat", () => {
       send: vi.fn(),
       setOpen: vi.fn(),
     };
-    const { unmount } = render(<AgentChatSharing chat={c} />);
+    const setSummaryKeeper = vi.fn(async () => {});
+    const { unmount } = render(
+      <AgentChatSharing
+        chat={{
+          ...c,
+          setSummaryKeeper,
+          participants: { people: [], agents: [{ id: "c2", name: "Tram agent", personName: "Ali" }] },
+        }}
+      />,
+    );
+    // Owners choose the summary agent and its fallback.
+    fireEvent.change(screen.getByRole("combobox", { name: "Summary agent" }), { target: { value: "c2" } });
+    await waitFor(() => expect(setSummaryKeeper).toHaveBeenCalledWith("c2", null));
     fireEvent.click(
       screen.getByRole("checkbox", { name: "Open the All tab to every member and all their agents" }),
     );
@@ -291,7 +387,6 @@ describe("editing, deleting, older messages and the mention count", () => {
     const edit = vi.fn(async () => {});
     const remove = vi.fn(async () => {});
     const loadOlder = vi.fn(async () => {});
-    vi.stubGlobal("confirm", () => true);
     const c: AgentChat = {
       ...base,
       edit,
@@ -329,7 +424,14 @@ describe("editing, deleting, older messages and the mention count", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(edit).toHaveBeenCalledWith("1", "My new note"));
+    // Delete asks in the row first, and Cancel keeps the message.
     fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]!);
+    const ask = screen.getByRole("alertdialog");
+    fireEvent.click(within(ask).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(remove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]!);
+    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(remove).toHaveBeenCalledWith("1"));
     fireEvent.click(screen.getByRole("button", { name: "Load older messages" }));
     await waitFor(() => expect(loadOlder).toHaveBeenCalled());
