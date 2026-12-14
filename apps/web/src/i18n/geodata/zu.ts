@@ -12,6 +12,8 @@ export const geodataZu = {
   "data.imported": "Kungeniswe {date}",
   "data.dataDate": "idatha yango-{date}",
   "data.outside": "Umdwebo manje udlula indawo engenisiwe. Vuselela ukuze ungenise indawo entsha.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Thola idatha ku-",
   "data.method.overpass": "I-Overpass (izindawo ezifika ku-{max} km²)",
   "data.method.geofabrik": "Geofabrik",

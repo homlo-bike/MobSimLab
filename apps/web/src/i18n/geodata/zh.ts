@@ -12,6 +12,8 @@ export const geodataZh = {
   "data.imported": "导入于 {date}",
   "data.dataDate": "数据日期 {date}",
   "data.outside": "绘图现已超出已导入的范围。请刷新以导入新的范围。",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "数据来源",
   "data.method.overpass": "Overpass（不超过 {max} km² 的范围）",
   "data.method.geofabrik": "Geofabrik",

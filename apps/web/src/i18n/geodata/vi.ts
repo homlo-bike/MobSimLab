@@ -12,6 +12,8 @@ export const geodataVi = {
   "data.imported": "Đã nhập {date}",
   "data.dataDate": "dữ liệu ngày {date}",
   "data.outside": "Bản vẽ giờ vượt ra ngoài khu vực đã nhập. Hãy làm mới để nhập khu vực mới.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Lấy dữ liệu từ",
   "data.method.overpass": "Overpass (khu vực đến {max} km²)",
   "data.method.geofabrik": "Geofabrik",

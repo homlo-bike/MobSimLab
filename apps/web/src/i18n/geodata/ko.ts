@@ -12,6 +12,8 @@ export const geodataKo = {
   "data.imported": "가져옴 {date}",
   "data.dataDate": "{date} 기준 데이터",
   "data.outside": "그림이 이제 가져온 영역 밖으로 나갑니다. 새 영역을 가져오려면 새로 고치세요.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "데이터 가져올 곳",
   "data.method.overpass": "Overpass({max} km²까지의 영역)",
   "data.method.geofabrik": "Geofabrik",

@@ -12,6 +12,8 @@ export const geodataYo = {
   "data.imported": "A kó o wọlé {date}",
   "data.dataDate": "dátà ti {date}",
   "data.outside": "Àwòrán náà ti kọjá agbègbè tí a kó wọlé báyìí. Sọ di tuntun láti kó agbègbè tuntun wọlé.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Gba dátà láti",
   "data.method.overpass": "Overpass (agbègbè tó tó {max} km²)",
   "data.method.geofabrik": "Geofabrik",

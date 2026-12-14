@@ -12,6 +12,8 @@ export const geodataPt = {
   "data.imported": "Importado {date}",
   "data.dataDate": "dados de {date}",
   "data.outside": "O desenho agora sai da área importada. Atualize para importar a nova área.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Obter os dados de",
   "data.method.overpass": "Overpass (áreas de até {max} km²)",
   "data.method.geofabrik": "Geofabrik",

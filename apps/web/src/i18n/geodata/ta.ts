@@ -13,6 +13,8 @@ export const geodataTa = {
   "data.dataDate": "{date} தேதியிட்ட தரவு",
   "data.outside":
     "வரைபடம் இப்போது இறக்குமதி செய்த பகுதிக்கு வெளியே செல்கிறது. புதிய பகுதியை இறக்குமதி செய்ய புதுப்பிக்கவும்.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "தரவை இங்கிருந்து பெறுக",
   "data.method.overpass": "Overpass ({max} ச.கி.மீ வரையிலான பகுதிகள்)",
   "data.method.geofabrik": "Geofabrik",

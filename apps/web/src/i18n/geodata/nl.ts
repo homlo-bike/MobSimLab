@@ -13,6 +13,8 @@ export const geodataNl = {
   "data.dataDate": "gegevens van {date}",
   "data.outside":
     "De tekening reikt nu buiten het geïmporteerde gebied. Vernieuw om het nieuwe gebied te importeren.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Gegevens ophalen uit",
   "data.method.overpass": "Overpass (gebieden tot {max} km²)",
   "data.method.geofabrik": "Geofabrik",

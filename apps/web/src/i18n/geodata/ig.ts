@@ -13,6 +13,8 @@ export const geodataIg = {
   "data.dataDate": "data nke {date}",
   "data.outside":
     "Ihe osise ahụ agafeela mpaghara ebubatara ugbu a. Mee ka ọ dị ọhụrụ iji bubata mpaghara ọhụrụ.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Nweta data site na",
   "data.method.overpass": "Overpass (mpaghara ruo {max} km²)",
   "data.method.geofabrik": "Geofabrik",

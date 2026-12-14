@@ -12,6 +12,8 @@ export const geodataMr = {
   "data.imported": "आयात {date}",
   "data.dataDate": "{date} चा डेटा",
   "data.outside": "रेखाचित्र आता आयात केलेल्या क्षेत्राबाहेर जाते. नवीन क्षेत्र आयात करण्यासाठी रिफ्रेश करा.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "डेटा येथून घ्या",
   "data.method.overpass": "Overpass ({max} चौ. किमी पर्यंतची क्षेत्रे)",
   "data.method.geofabrik": "Geofabrik",

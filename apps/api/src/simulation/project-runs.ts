@@ -21,6 +21,7 @@ import { PopulationService } from "../population/population.service";
 import { TerrainService } from "../terrain/terrain.service";
 import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
+import { mainRoadsOnlyIn } from "../geodata/main-roads";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { PluginsService } from "../plugins/plugins.service";
@@ -1928,7 +1929,23 @@ export class ProjectRunsService {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(LAYOUT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     try {
-      return await buildInThread("streetLayout", [docs, ask], this.data(projectId));
+      const read = await buildInThread<Record<string, unknown>>(
+        "streetLayout",
+        [docs, ask],
+        this.data(projectId),
+      );
+      // Where the project's import has main roads only in a full-detail area, the streets there are missing from
+      // the data, not from the place (O87).
+      const only = this.db ? await mainRoadsOnlyIn(this.db, projectId, ask.bbox) : [];
+      return only.length
+        ? {
+            ...read,
+            main_roads_only: only,
+            main_roads_only_note:
+              "In these parts of the box ([west, south, east, north] tiles) the project's imported map data has " +
+              "main roads only, so local streets are missing there. Import a fuller OpenStreetMap file to get them.",
+          }
+        : read;
     } catch (e) {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(

@@ -12,6 +12,8 @@ export const geodataSw = {
   "data.imported": "Imeingizwa {date}",
   "data.dataDate": "data ya {date}",
   "data.outside": "Mchoro sasa unatoka nje ya eneo lililoingizwa. Onyesha upya ili kuingiza eneo jipya.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Pata data kutoka",
   "data.method.overpass": "Overpass (maeneo hadi km² {max})",
   "data.method.geofabrik": "Geofabrik",

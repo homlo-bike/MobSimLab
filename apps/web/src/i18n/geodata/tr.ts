@@ -12,6 +12,8 @@ export const geodataTr = {
   "data.imported": "İçe aktarıldı: {date}",
   "data.dataDate": "{date} tarihli veri",
   "data.outside": "Çizim artık içe aktarılan alanın dışına taşıyor. Yeni alanı içe aktarmak için yenileyin.",
+  "data.mainRoadsOnly":
+    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
   "data.method": "Verileri şuradan al",
   "data.method.overpass": "Overpass ({max} km²'ye kadar alanlar)",
   "data.method.geofabrik": "Geofabrik",
