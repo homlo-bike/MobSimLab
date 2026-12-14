@@ -38,6 +38,7 @@ import { routeOf } from "./corridors";
 import { bundles, LABEL_DIRS, offsetPolyline, pathD, placeLabels, sectionStarts } from "./paths";
 import { linesAtStations, StationMark } from "./marks";
 import { LinePopup } from "./LinePopup";
+import { interchangeLinks, spaceInterchanges } from "./interchanges";
 import { StationPopup } from "./StationPopup";
 import { symbolsAt } from "./StripMap";
 import { schematicThumb } from "./thumb";
@@ -108,9 +109,23 @@ export function NetworkMap({
     () => loomPlaces(net, { loom: doc.loom, straighten }, [ox, oy], longRun),
     [net, doc.loom, straighten, ox, oy, longRun],
   );
-  const { pos, unit } = useMemo(
+  const laid = useMemo(
     () => layout(net, [ox, oy], doc.pins, straighten, longRun, base),
     [net, ox, oy, doc.pins, straighten, longRun, base],
+  );
+  const unit = laid.unit;
+  // Stations with the same name within walking distance are one interchange: joined, at the planner's spacing.
+  const links = useMemo(() => interchangeLinks(net), [net]);
+  const interchangeGap = doc.interchangeGap ?? 0;
+  const pos = useMemo(
+    () =>
+      spaceInterchanges(
+        laid.pos,
+        links,
+        (interchangeGap * laid.unit) / PX,
+        net.stations.map((st) => st.key in doc.pins),
+      ),
+    [laid, links, interchangeGap, net, doc.pins],
   );
   const [drag, setDrag] = useState<{ i: number; at: Pt } | null>(null);
   // The line section clicked: its line, stations and where on the drawing (for its pop-up).
@@ -324,8 +339,18 @@ export function NetworkMap({
   const drawn = lines.map((l) => {
     const o = offsetPolyline(l, sp, bundle, GAP, straighten, starts, square);
     // Corners round off (smaller between stations), except the bends of right-angle sections.
-    const d = pathD(o.pts, (k) => (!curves || o.sharp[k] ? 0 : o.station[k] ? GAP * 1.5 : PX * 0.4));
-    return { line: l, ...o, d };
+    const round = (x: { sharp: boolean[]; station: boolean[] }) => (k: number) =>
+      !curves || x.sharp[k] ? 0 : x.station[k] ? GAP * 1.5 : PX * 0.4;
+    const d = pathD(o.pts, round(o));
+    // A two-colour line: two stripes side by side, each half the width.
+    const color2 = doc.lineStyles?.[l.id]?.color2;
+    const stripes = color2
+      ? ([-1, 1] as const).map((k) => {
+          const x = offsetPolyline(l, sp, bundle, GAP, straighten, starts, square, (k * LINE_W) / 4);
+          return { d: pathD(x.pts, round(x)), color: k < 0 ? l.color : color2 };
+        })
+      : null;
+    return { line: l, ...o, d, stripes };
   });
   const hits = linesAtStations(drawn, curves ? GAP * 1.5 : 0);
   // The project card shows the network as drawn here: keep its small picture up to date in the saved edits.
@@ -434,8 +459,10 @@ export function NetworkMap({
                 key={k}
                 d={r.d}
                 fill="none"
-                stroke={WATER_LINE}
-                strokeWidth={r.kind === "river" ? 5 : 3}
+                stroke={doc.riverStyle === "wide" ? WATER_FILL : WATER_LINE}
+                strokeWidth={
+                  doc.riverStyle === "wide" ? (r.kind === "river" ? 16 : 9) : r.kind === "river" ? 5 : 3
+                }
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -506,8 +533,23 @@ export function NetworkMap({
             const o = doc.lineStyles?.[l.id]?.outline ?? 0;
             return o > 0 ? <path key={`o${l.id}`} d={d} stroke={INK} strokeWidth={LINE_W + 2 * o} /> : null;
           })}
-          {drawn.map(({ line: l, d }) => {
+          {drawn.map(({ line: l, d, stripes }) => {
             const stroke = doc.lineStyles?.[l.id]?.stroke;
+            const dash =
+              stroke === "dashed"
+                ? `${LINE_W} ${(LINE_W * 0.6).toFixed(1)}`
+                : stroke === "dotted"
+                  ? `0 ${(LINE_W * 0.85).toFixed(1)}`
+                  : undefined;
+            if (stripes)
+              return (
+                <g key={l.id} strokeLinecap={stroke === "dashed" ? "butt" : "round"} strokeDasharray={dash}>
+                  <title>{l.name}</title>
+                  {stripes.map((x, k) => (
+                    <path key={k} d={x.d} stroke={x.color} strokeWidth={LINE_W / 2} />
+                  ))}
+                </g>
+              );
             return (
               <path
                 key={l.id}
@@ -527,6 +569,14 @@ export function NetworkMap({
               </path>
             );
           })}
+        </g>
+        {/* Interchanges between separate stations: a dashed link, under the station marks. */}
+        <g data-interchanges="" stroke={INK} strokeWidth={2.5} strokeDasharray="4 3" fill="none">
+          {links
+            .filter(([i, j]) => shown.has(i) && shown.has(j))
+            .map(([i, j]) => (
+              <line key={`${i}-${j}`} x1={sp[i]![0]} y1={sp[i]![1]} x2={sp[j]![0]} y2={sp[j]![1]} />
+            ))}
         </g>
         {/* Wide invisible strokes to click a line and open its strip map. */}
         {!draft && (

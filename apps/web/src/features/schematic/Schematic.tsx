@@ -21,6 +21,7 @@ import { useConsoleMessage } from "../../shell/messageConsole";
 import type { SavedPluginLine } from "../../kits/saved";
 import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
 import { useLoomLayout } from "./loom";
+import { INTERCHANGE_GAPS } from "./interchanges";
 import type { LonLat } from "../street-lines/types";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
@@ -609,6 +610,37 @@ export function Schematic({
                 </select>
               </span>
             </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="caps">{t("schematic.interchangeGap")}</span>
+              <span className="field">
+                <select
+                  value={d.interchangeGap ?? 0}
+                  disabled={!onDoc}
+                  onChange={(e) => set({ interchangeGap: Number(e.target.value) || undefined })}
+                >
+                  {INTERCHANGE_GAPS.map((n) => (
+                    <option key={n} value={n}>
+                      {n ? t("schematic.outline.px", { n }) : t("schematic.interchangeGap.auto")}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
+            {d.water !== false && (
+              <label className="flex flex-col gap-1.5">
+                <span className="caps">{t("schematic.riverStyle")}</span>
+                <span className="field">
+                  <select
+                    value={d.riverStyle ?? ""}
+                    disabled={!onDoc}
+                    onChange={(e) => set({ riverStyle: e.target.value === "wide" ? "wide" : undefined })}
+                  >
+                    <option value="">{t("schematic.river.thin")}</option>
+                    <option value="wide">{t("schematic.river.wide")}</option>
+                  </select>
+                </span>
+              </label>
+            )}
             <label className="flex flex-col gap-1.5">
               <span className="caps">{t("schematic.stationShape")}</span>
               <span className="field">

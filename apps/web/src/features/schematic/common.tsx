@@ -63,6 +63,10 @@ export interface SchematicDoc {
   stationShape?: StationShape;
   /** How each line is drawn, by line id (solid without an outline when absent). */
   lineStyles?: Record<string, LineStyle>;
+  /** Rivers drawn as wide bands instead of thin lines. */
+  riverStyle?: "wide";
+  /** How far apart the stations of an interchange are drawn, px (as laid out when absent; `interchanges.ts`). */
+  interchangeGap?: number;
   /** Sections drawn with right-angle corners instead of 45° ones: `sectionKey` of their two stations. */
   squareSections?: string[];
   /** The network laid out by LOOM on the server, for the input it was made for (`loom.ts`). */
@@ -84,6 +88,8 @@ export interface LineStyle {
   stroke?: (typeof LINE_STROKES)[number];
   /** Width of a dark outline on each side, px (none when absent). */
   outline?: number;
+  /** A second colour: the line is drawn as two stripes side by side (one colour when absent). */
+  color2?: string;
 }
 
 /** Outline widths offered, px. */

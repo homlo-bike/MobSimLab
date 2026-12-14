@@ -130,7 +130,8 @@ export interface DrawnLine {
  * by the line's place in the section's bundle, corners joined where the shifted parts meet.
  * Inputs: the line, the station positions (screen), the bundles, the gap between parallel lines, and which way
  * round each section is taken (`sectionStarts`; absent: from the lower station index), and the sections drawn
- * with right-angle corners (`squareRoute`), by the key `low-high` of their station indices.
+ * with right-angle corners (`squareRoute`), by the key `low-high` of their station indices, and a sideways shift
+ * in px, the same side all along the line.
  */
 export function offsetPolyline(
   line: SchematicLine,
@@ -140,6 +141,7 @@ export function offsetPolyline(
   octi = true,
   starts?: ReadonlyMap<string, number>,
   square?: ReadonlySet<string>,
+  shift = 0,
 ): DrawnLine {
   const route = routeOf(line);
   const segs: { a: Pt; b: Pt; endsAtStation: boolean; sharp: boolean }[] = [];
@@ -150,7 +152,10 @@ export function offsetPolyline(
     const lo = starts?.get(key) ?? Math.min(from, to);
     const hi = lo === from ? to : from;
     const ids = bundle.get(key) ?? [line.id];
-    const off = (ids.indexOf(line.id) - (ids.length - 1) / 2) * gap;
+    // `shift` moves a line sideways within its place (the stripes of a two-colour line), the same way round as
+    // the bundle's offsets.
+    const side = from === lo ? 1 : -1;
+    const off = (ids.indexOf(line.id) - (ids.length - 1) / 2) * gap + shift * side;
     // Route and shift as seen from `lo` to `hi`, so every line in the bundle agrees.
     const sq = !!square?.has(key);
     const way = sq

@@ -1,6 +1,6 @@
 /**
- * The pop-up of a line on the network map, opened by clicking one of its sections: the line's stroke and
- * outline, the corners of the section clicked (45° steps or a right angle), and a button to its strip map. It
+ * The pop-up of a line on the network map, opened by clicking one of its sections: the line's stroke,
+ * outline and second colour, the corners of the section clicked (45° steps or a right angle), and a button to its strip map. It
  * closes with Esc, a click outside or ×.
  */
 import { type CSSProperties, useEffect, useRef } from "react";
@@ -55,6 +55,7 @@ export function LinePopup({
     const next: LineStyle = { ...ls, ...patch };
     if (!next.stroke) delete next.stroke;
     if (!next.outline) delete next.outline;
+    if (!next.color2) delete next.color2;
     const all = { ...doc.lineStyles };
     if (Object.keys(next).length) all[line.id] = next;
     else delete all[line.id];
@@ -118,6 +119,29 @@ export function LinePopup({
           </select>
         </span>
       </label>
+      <div className="flex items-center gap-2.5">
+        <input
+          id={`color2-${line.id}`}
+          type="checkbox"
+          className="h-4 w-4"
+          checked={!!ls.color2}
+          disabled={!onDoc}
+          onChange={(e) => setStyle({ color2: e.target.checked ? "#ffffff" : undefined })}
+        />
+        <label htmlFor={`color2-${line.id}`} className="flex-1">
+          {t("schematic.color2")}
+        </label>
+        {ls.color2 && (
+          <input
+            type="color"
+            className="h-8 w-12"
+            aria-label={t("schematic.color2")}
+            value={ls.color2}
+            disabled={!onDoc}
+            onChange={(e) => setStyle({ color2: e.target.value })}
+          />
+        )}
+      </div>
       <label className="flex flex-col gap-1">
         <span className="text-xs text-slate-500">
           {t("schematic.corners")} · {section.names[0]} – {section.names[1]}

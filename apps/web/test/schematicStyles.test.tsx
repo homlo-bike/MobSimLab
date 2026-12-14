@@ -1,0 +1,84 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { interchangeLinks, spaceInterchanges } from "../src/features/schematic/interchanges";
+import type { SchematicNetwork } from "../src/features/schematic/lines";
+import { Schematic } from "../src/features/schematic/Schematic";
+import { RAILWAY, STREET_LINES } from "./fixtures/schematic";
+
+afterEach(cleanup);
+
+const station = (key: string, name: string, lonlat: [number, number]) => ({ key, name, lonlat, parts: [] });
+
+describe("interchanges between separate stations", () => {
+  it("joins stations with the same name within walking distance", () => {
+    const net = {
+      stations: [
+        station("a", "Hauptbahnhof", [13.369, 52.525]),
+        station("b", "hauptbahnhof ", [13.371, 52.526]),
+        station("c", "Hauptbahnhof", [13.45, 52.52]),
+        station("d", "Zoo", [13.3695, 52.5251]),
+      ],
+      lines: [],
+    } as unknown as SchematicNetwork;
+    expect(interchangeLinks(net)).toEqual([[0, 1]]);
+  });
+
+  it("draws them the chosen distance apart, keeping a placed station where it is", () => {
+    const pos: [number, number][] = [
+      [0, 0],
+      [10, 0],
+      [100, 100],
+    ];
+    expect(spaceInterchanges(pos, [[0, 1]], 30, [false, false, false])).toEqual([
+      [-10, 0],
+      [20, 0],
+      [100, 100],
+    ]);
+    expect(spaceInterchanges(pos, [[0, 1]], 30, [true, false, false])[1]).toEqual([30, 0]);
+    expect(spaceInterchanges(pos, [[0, 1]], 0, [false, false, false])).toEqual(pos);
+  });
+});
+
+describe("line colours and rivers", () => {
+  it("draws a two-colour line as two stripes and saves the second colour", () => {
+    const onDoc = vi.fn();
+    const { unmount } = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    fireEvent.click(
+      screen.getByRole("img", { name: "Schematic network map" }).querySelector('[data-line="street:0"]')!,
+    );
+    fireEvent.click(
+      within(screen.getByRole("dialog", { name: "Bus 22" })).getByRole("checkbox", { name: "Second colour" }),
+    );
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ lineStyles: { "street:0": { color2: "#ffffff" } } }),
+    );
+    unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{ pins: {}, labels: {}, lineStyles: { "street:0": { color2: "#ffcc00" } } }}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    const stripes = [...map.querySelectorAll('path[stroke="#ffcc00"]')];
+    expect(stripes).toHaveLength(1);
+    expect(stripes[0]!.getAttribute("stroke-width")).toBe("3");
+  });
+
+  it("offers the river style and the interchange spacing in the side panel", () => {
+    const onDoc = vi.fn();
+    render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: "River style" }), { target: { value: "wide" } });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ riverStyle: "wide" }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Interchange spacing" }), {
+      target: { value: "40" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ interchangeGap: 40 }));
+  });
+});
