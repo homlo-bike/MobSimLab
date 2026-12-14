@@ -277,6 +277,7 @@
   "rail.check.against": "{from}와 {to} 사이에서 {to} 방면 {lines} 열차는 자기 방향 선로를 지킬 수 없습니다. 반대 방향 선로로 {length}를 달리므로 그곳에서는 양방향이 선로 하나를 함께 씁니다. 각 역 양쪽 선로가 같은 역 선로에 연결되는지 확인하거나 건넘선을 추가하세요.",
   "rail.check.and": "{a} 및 {b}",
   "rail.check.capacity_busiest": "가장 붐비는 구간은 {from}–{to}입니다: {hour}에 열차 {trains}편으로 {share} 점유(UIC 406 압축법), 권장 {limit} 이내입니다.",
+  "rail.check.trips_not_run": "{line}: 계획된 {planned}회 중 {count}회를 운행할 수 없었습니다. 이유는 노선 보고서에 있습니다.",
   "rail.check.capacity_over": "{from}–{to} 구간은 {hour}에 열차 {trains}편으로 {share} 점유됩니다(UIC 406 압축법). 권장 {limit}를 넘습니다. 여유가 없어 지연이 퍼집니다. 운행을 줄이거나 대피 설비나 두 번째 선로를 추가하세요.",
   "rail.check.long_terminal_waits": "비첨두 시간에 {lines} 열차는 운행 사이 종착역에서 최대 약 {minutes}분 기다리며, 이는 열차가 그곳에서 기다릴 수 있는 {limit}분(프로젝트 설정, 종착역 최장 대기)보다 깁니다. 그래서 계획기는 매 운행 뒤 열차를 유치선으로 보냈다가 다시 가져오며, 이를 위해 자리와 선로 용량이 필요합니다. 승강장 대기가 허용되면 이 값을 늘리세요.",
   "rail.check.no_overtaking": "{fast}와 {slow}는 {from}와 {to} 사이 선로를 함께 쓰지만, 그 사이 어느 역에도 어느 방향이든 {slow} 열차가 {fast} 열차를 먼저 보낼 두 번째 선로가 없습니다. 따라잡은 {fast} 열차는 그 뒤를 달립니다. 대피선이나 역 선로를 추가하세요.",

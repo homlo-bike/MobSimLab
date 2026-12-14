@@ -43,7 +43,7 @@ const AGAINST_PENALTY: f64 = 50.0;
 pub struct Finding {
     /// Layer: 2 operation of the lines, 3 capacity (layer 1 is the design's own checks).
     pub layer: u8,
-    /// `warning` or `info`.
+    /// `error`, `warning` or `info`.
     pub severity: &'static str,
     /// The finding in English.
     pub text: String,
@@ -751,7 +751,31 @@ pub fn plan_findings(
                     tracks = by_track.len().to_string()
                 )
             };
-            out.push(Finding::new(2, "warning", m, None));
+            // Too few places is an error (Homlo, 14 Dec, O91); no storage track at all is a
+            // design where trains stand in the platforms overnight, so it stays a warning.
+            let severity = if by_track.is_empty() {
+                "warning"
+            } else {
+                "error"
+            };
+            out.push(Finding::new(2, severity, m, None));
+        }
+    }
+    // Trips that could not run are an error of the timetable, not a note (O91: 83 trips not run
+    // while the result said "0 errors").
+    for (l, r) in lines.iter().zip(reports) {
+        if !r.unplaced.is_empty() {
+            out.push(Finding::new(
+                2,
+                "error",
+                msg!(
+                    "rail.check.trips_not_run",
+                    line = &l.name,
+                    count = r.unplaced.len().to_string(),
+                    planned = (r.trips + r.unplaced.len()).to_string()
+                ),
+                None,
+            ));
         }
     }
     if !waits.is_empty() {
@@ -877,9 +901,11 @@ fn section_capacity(m: &Model, p: &Plan, lines: &[ServiceLine], min_buffer_s: f6
     let mut out: Vec<Finding> = over
         .into_iter()
         .map(|(_, c, h, n, limit, a, b, track)| {
+            // Over 100 % the trains do not fit in the hour at all: an error (O91); above the
+            // recommended limit only, a warning.
             Finding::new(
                 3,
-                "warning",
+                if c > 1.0 { "error" } else { "warning" },
                 msg!(
                     "rail.check.capacity_over",
                     from = name(a),

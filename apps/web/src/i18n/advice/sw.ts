@@ -41,7 +41,7 @@ export const adviceSw = {
   "advice.cap.pileUp": "{line}: ucheleweshaji unalimbikizana na bado ni wastani wa {late} kipindi kinapoisha",
   "advice.cap.pileUpFix":
     "Ongeza muda wa kurejesha kwenye vituo vya mwisho, au endesha mara chache kidogo, ili treni iliyochelewa isizuie inayofuata.",
-  "advice.cap.full": "{line}: magari yamejaa {share} kutoka {from} hadi {to}, {time}",
+  "advice.cap.full": "{line}: mahitaji ni {share} ya nafasi kutoka {from} hadi {to}, {time}",
   "advice.cap.fullMore":
     "Watu {left} wanabaki nyuma katika kipindi hiki. Reli inaruhusu hadi treni {n} kwa saa kila upande: endesha mara nyingi zaidi, au tumia treni ndefu zaidi.",
   "advice.cap.fullLonger":

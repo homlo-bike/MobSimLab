@@ -277,6 +277,7 @@
   "rail.check.against": "在{from}和{to}之间，{lines}开往{to}的列车无法保持在本方向的线路上：它们要在对向线路上运行{length}，因此两个方向在那里共用一条线。请检查每个车站两侧的线路是否接到相同的站线，或增设渡线。",
   "rail.check.and": "{a}和{b}",
   "rail.check.capacity_busiest": "最繁忙的区间是{from}–{to}：在{hour}被{trains}列车占用{share}（UIC 406 压缩法），在建议的{limit}以内。",
+  "rail.check.trips_not_run": "{line}：计划 {planned} 趟中有 {count} 趟无法运行。原因见线路报告。",
   "rail.check.capacity_over": "{from}–{to}在{hour}被{trains}列车占用{share}（UIC 406 压缩法），超过建议的{limit}。那里没有余量，延误会扩散。请减少列车，或增设会让站或第二条线。",
   "rail.check.long_terminal_waits": "非高峰时段，{lines}的列车在终点站两趟之间最多等候约{minutes}分钟，超过列车在那里可等候的{limit}分钟（项目偏好：终点站最长等候）。规划器因此在每趟后把它们送往存车线再调回，这需要那里有位置、线路上有运行线。如果列车可以停在站台，请调高该值。",
   "rail.check.no_overtaking": "{fast}和{slow}在{from}和{to}之间共用线路，其间没有任何车站在任一方向设有第二条线，让{slow}的列车等候{fast}的列车通过。追上来的{fast}列车只能跟在后面。请增设越行线或站线。",

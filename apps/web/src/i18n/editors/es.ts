@@ -297,6 +297,8 @@ export const editorsEs = {
   "rail.line.everyPeak": "cada {peak} en hora punta, {offpeak} fuera de punta",
   "rail.line.trips.one": "{count} servicio",
   "rail.line.trips.other": "{count} servicios",
+  "rail.line.ranOf.one": "{ran} de {count} viaje previsto circula",
+  "rail.line.ranOf.other": "{ran} de {count} viajes previstos circulan",
   "rail.line.trains.one": "{count} tren",
   "rail.line.trains.other": "{count} trenes",
   "rail.line.lines.one": "{count} línea",
@@ -1703,6 +1705,8 @@ export const editorsEs = {
   "capacity.loads.busiest": "Punto más cargado: {from} → {to}, {time}",
   "capacity.loads.full": "Carga en el punto más cargado",
   "capacity.loads.fullHint": "{riders} pasajeros por hora para {places} plazas",
+  "capacity.loads.demand": "Demanda en el punto más cargado",
+  "capacity.loads.demandHint": "{riders} viajeros por hora quieren viajar",
   "capacity.loads.left": "Se quedan en tierra",
   "capacity.loads.leftHint": "personas en el periodo que esperan al siguiente vehículo",
   "capacity.loads.over":
@@ -1974,6 +1978,7 @@ export const editorsEs = {
   "capacity.loads.section": "Tramo",
   "capacity.loads.perTrip": "Viajeros por vehículo",
   "capacity.loads.factor": "Ocupación",
+  "capacity.loads.demandCol": "Demanda",
   "capacity.stops.title": "Autobuses en las paradas",
   "capacity.stops.queued":
     "En {n} de {total} paradas los autobuses esperan detrás de la parada a que quede libre una plaza de parada.",

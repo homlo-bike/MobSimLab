@@ -40,7 +40,7 @@ export const adviceId = {
   "advice.cap.pileUp": "{line}: keterlambatan menumpuk dan masih rata-rata {late} saat periode berakhir",
   "advice.cap.pileUpFix":
     "Tambahkan waktu pemulihan di terminal, atau jalankan sedikit lebih jarang, agar kereta yang terlambat tidak menahan kereta berikutnya.",
-  "advice.cap.full": "{line}: kendaraan terisi {share} dari {from} ke {to}, {time}",
+  "advice.cap.full": "{line}: permintaan {share} dari tempat dari {from} ke {to}, {time}",
   "advice.cap.fullMore":
     "{left} orang tertinggal selama periode ini. Jalur memungkinkan hingga {n} kereta per jam per arah: jalankan lebih sering, atau gunakan kereta yang lebih panjang.",
   "advice.cap.fullLonger":

@@ -298,6 +298,8 @@ export const editorsFr = {
   "rail.line.everyPeak": "toutes les {peak} en pointe, {offpeak} en heures creuses",
   "rail.line.trips.one": "{count} course",
   "rail.line.trips.other": "{count} courses",
+  "rail.line.ranOf.one": "{ran} trajet sur {count} prévu circule",
+  "rail.line.ranOf.other": "{ran} trajets sur {count} prévus circulent",
   "rail.line.trains.one": "{count} train",
   "rail.line.trains.other": "{count} trains",
   "rail.line.lines.one": "{count} ligne",
@@ -1731,6 +1733,8 @@ export const editorsFr = {
   "capacity.loads.busiest": "Point le plus chargé : {from} → {to}, {time}",
   "capacity.loads.full": "Charge au point le plus chargé",
   "capacity.loads.fullHint": "{riders} voyageurs par heure pour {places} places",
+  "capacity.loads.demand": "Demande au point le plus chargé",
+  "capacity.loads.demandHint": "{riders} voyageurs par heure veulent se déplacer",
   "capacity.loads.left": "Laissés à quai",
   "capacity.loads.leftHint": "personnes sur la période qui attendent le véhicule suivant",
   "capacity.loads.over":
@@ -2001,6 +2005,7 @@ export const editorsFr = {
   "capacity.loads.section": "Tronçon",
   "capacity.loads.perTrip": "Voyageurs par véhicule",
   "capacity.loads.factor": "Taux de charge",
+  "capacity.loads.demandCol": "Demande",
   "capacity.stops.title": "Bus aux arrêts",
   "capacity.stops.queued":
     "À {n} arrêts sur {total}, des bus attendent derrière l’arrêt qu’un poste à quai se libère.",

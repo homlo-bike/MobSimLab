@@ -36,7 +36,7 @@ export const adviceAm = {
   "advice.cap.nearNote": "አሁንም ይሠራል፣ ግን ባቡሮችን ለመጨመር ትንሽ ቦታ ብቻ አለ።",
   "advice.cap.pileUp": "{line}፦ መዘግየቶች ይከማቻሉ እና ጊዜው ሲያልቅ በአማካይ አሁንም {late} ናቸው",
   "advice.cap.pileUpFix": "የዘገየ ባቡር ቀጣዩን እንዳይይዝ በመጨረሻ ጣቢያዎች የማገገሚያ ጊዜ ይጨምሩ፣ ወይም ትንሽ ያነሰ ያሂዱ።",
-  "advice.cap.full": "{line}፦ ተሽከርካሪዎች ከ{from} እስከ {to} {share} ሞልተዋል፣ {time}",
+  "advice.cap.full": "{line}: ከ{from} እስከ {to} ፍላጎቱ የቦታዎቹ {share} ነው፣ {time}",
   "advice.cap.fullMore":
     "በዚህ ጊዜ {left} ሰዎች ይቀራሉ። ሀዲዱ በእያንዳንዱ አቅጣጫ በሰዓት እስከ {n} ባቡሮች ይፈቅዳል፦ በብዛት ያሂዱ፣ ወይም ረዘም ያሉ ባቡሮችን ይጠቀሙ።",
   "advice.cap.fullLonger": "በዚህ ጊዜ {left} ሰዎች ይቀራሉ። ሀዲዱ ከፈቀደ በብዛት ያሂዱ፣ ወይም ረዘም ያሉ ተሽከርካሪዎችን ይጠቀሙ።",

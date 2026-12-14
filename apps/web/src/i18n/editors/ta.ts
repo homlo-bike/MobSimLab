@@ -299,6 +299,8 @@ export const editorsTa = {
   "rail.line.everyPeak": "நெரிசல் நேரத்தில் ஒவ்வொரு {peak}, மற்ற நேரங்களில் {offpeak}",
   "rail.line.trips.one": "{count} பயணம்",
   "rail.line.trips.other": "{count} பயணங்கள்",
+  "rail.line.ranOf.one": "திட்டமிட்ட {count} பயணத்தில் {ran} இயங்குகிறது",
+  "rail.line.ranOf.other": "திட்டமிட்ட {count} பயணங்களில் {ran} இயங்குகின்றன",
   "rail.line.trains.one": "{count} ரயில்",
   "rail.line.trains.other": "{count} ரயில்கள்",
   "rail.line.lines.one": "{count} வழித்தடம்",
@@ -1728,6 +1730,8 @@ export const editorsTa = {
   "capacity.loads.busiest": "அதிக நெரிசல் பகுதி: {from} → {to}, {time}",
   "capacity.loads.full": "அதிக நெரிசல் பகுதியில் சுமை",
   "capacity.loads.fullHint": "{places} இடங்களுக்கு மணிக்கு {riders} பயணிகள்",
+  "capacity.loads.demand": "அதிக நெரிசலான இடத்தில் தேவை",
+  "capacity.loads.demandHint": "மணிக்கு {riders} பயணிகள் பயணிக்க விரும்புகின்றனர்",
   "capacity.loads.left": "விடப்பட்டவர்கள்",
   "capacity.loads.leftHint": "பேர் இந்தக் காலத்தில் அடுத்த வாகனத்துக்குக் காத்திருக்கின்றனர்",
   "capacity.loads.over":
@@ -1999,6 +2003,7 @@ export const editorsTa = {
   "capacity.loads.section": "பகுதி",
   "capacity.loads.perTrip": "வாகனத்துக்கு பயணிகள்",
   "capacity.loads.factor": "சுமை விகிதம்",
+  "capacity.loads.demandCol": "தேவை",
   "capacity.stops.title": "நிறுத்தங்களில் பேருந்துகள்",
   "capacity.stops.queued":
     "{total} நிறுத்தங்களில் {n} இல் பேருந்துகள் காலியான ஏற்றும் இடத்துக்காக நிறுத்தத்தின் பின்னால் காத்திருக்கின்றன.",

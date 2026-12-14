@@ -277,6 +277,7 @@
   "rail.check.against": "{from}と{to}の間で、{to}方面の{lines}の列車は自方向の線路を走れません。反対方向の線路を{length}走るため、そこでは両方向が1本の線路を共用します。各駅の両側の線路が同じ番線につながっているか確認するか、渡り線を追加してください。",
   "rail.check.and": "{a}と{b}",
   "rail.check.capacity_busiest": "最も混雑する区間は{from}–{to}です：{hour}に{trains}本の列車で{share}占有（UIC 406 圧縮法）、推奨の{limit}以内です。",
+  "rail.check.trips_not_run": "{line}: 計画 {planned} 本中 {count} 本が運行できませんでした。理由は路線のレポートにあります。",
   "rail.check.capacity_over": "{from}–{to}は{hour}に{trains}本の列車で{share}占有されています（UIC 406 圧縮法）。推奨の{limit}を超えています。余裕がないため遅れが広がります。本数を減らすか、待避設備か2本目の線路を追加してください。",
   "rail.check.long_terminal_waits": "オフピークには{lines}の列車が終点で運行の合間に最大約{minutes}分待ちます。これは列車がそこで待てる{limit}分（プロジェクト設定：終点での最長待ち時間）より長いため、計画ツールは毎回の運行後に留置線へ送り、また戻します。そのためには留置場所と線路上のスジが必要です。ホームでの待機を認めるなら、この値を上げてください。",
   "rail.check.no_overtaking": "{fast}と{slow}は{from}〜{to}間で線路を共用していますが、その間のどの駅にも、{slow}の列車が{fast}の列車の通過を待てる2本目の線路がどちらの方向にもありません。追いついた{fast}の列車は後ろを走ります。待避線か番線を追加してください。",

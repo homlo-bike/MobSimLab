@@ -2317,7 +2317,7 @@ describe("Railway editor", () => {
     // takes longer than the default one second.
     const done = await screen.findByTestId("lines-published", {}, { timeout: 15_000 });
     expect(engine!.missingTerrainTiles!()).toEqual([]);
-    expect(done.textContent).toMatch(/Published 1 line · \d+ trips/);
+    expect(done.textContent).toMatch(/Published 1 line · \d+ of \d+ planned trips? runs?/);
     // The outcome is announced in one box, and the progress bar is gone.
     expect(done.getAttribute("role")).toBe("status");
     expect(screen.queryByRole("progressbar", { name: "Publish timetable" })).toBeNull();
