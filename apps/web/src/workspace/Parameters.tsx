@@ -213,7 +213,7 @@ export function ParametersSection({
  * Purpose: one parameter's value for a mode (or a traction), with the library's value beside it and a way back
  * to it. For one mode, a value the project set for every mode shows until the mode gets its own.
  */
-function ParamField({
+export function ParamField({
   param: p,
   mode,
   traction,

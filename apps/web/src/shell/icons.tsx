@@ -392,3 +392,10 @@ export const TrashIcon = (p: P) => (
     <path d="M10 11v5M14 11v5" />
   </Icon>
 );
+
+/* The Sim Lab's saved simulation: stop it while it runs (features/sim-lab/SimLabTest.tsx). */
+export const StopIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="6" y="6" width="12" height="12" rx="1.5" />
+  </Icon>
+);

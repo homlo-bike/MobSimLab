@@ -29,6 +29,7 @@ import { mapLayersZu } from "./map-layers/zu";
 import { otherProjectsZu } from "./other-projects/zu";
 import { storyZu } from "./story/zu";
 import { layoutZu } from "./layout/zu";
+import { simlabZu } from "./simlab/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -669,5 +670,6 @@ export const zu: Messages = {
   ...otherProjectsZu,
   ...storyZu,
   ...layoutZu,
+  ...simlabZu,
   ...pluginAdminZu,
 };

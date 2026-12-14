@@ -757,7 +757,7 @@ function Progress({ step }: { step: RoadStep | null }) {
 }
 
 /** Purpose: what to improve, the run's summary, each line's measures and the events. */
-function Results({
+export function Results({
   result: whole,
   prefs,
   map,

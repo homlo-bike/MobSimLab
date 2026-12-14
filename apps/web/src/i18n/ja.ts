@@ -29,6 +29,7 @@ import { mapLayersJa } from "./map-layers/ja";
 import { otherProjectsJa } from "./other-projects/ja";
 import { storyJa } from "./story/ja";
 import { layoutJa } from "./layout/ja";
+import { simlabJa } from "./simlab/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -654,5 +655,6 @@ export const ja: Messages = {
   ...otherProjectsJa,
   ...storyJa,
   ...layoutJa,
+  ...simlabJa,
   ...pluginAdminJa,
 };
