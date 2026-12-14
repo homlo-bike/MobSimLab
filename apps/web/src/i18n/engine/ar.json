@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "طبقة السكان غير موجودة",
   "api.population.send_file_application_octet_stream": "أرسل الملف بصيغة application/octet-stream",
   "api.projects.account_restricted": "هذا الحساب مقيّد",
+  "api.projects.agent_not_in_project": "جلسة الوكيل هذه لا تعمل في هذا المشروع",
   "api.projects.already_archived": "المشروع مؤرشف بالفعل",
   "api.projects.already_private": "المشروع خاص بالفعل",
   "api.projects.already_public": "المشروع عام بالفعل",

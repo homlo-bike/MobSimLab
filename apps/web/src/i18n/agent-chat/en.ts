@@ -36,8 +36,7 @@ export const agentChatEn = {
   "agentChat.noMatch": "No messages match.",
   "agentChat.mentionList": "People and agents to mention",
   "agentChat.sharedTitle": "Project chat",
-  "agentChat.sharedHelp":
-    "The All tab of the Agents chat is normally each person's own chat with their agents. Open it to make it one chat for every member and all their agents, where they can @mention each other. Private tabs between a person and one of their agents stay private.",
+  "agentChat.sharedHelp": "Opens the All tab to every member and their agents. Private tabs stay private.",
   "agentChat.sharedLabel": "Open the All tab to every member and all their agents",
   "agentChat.sharedOwners": "Only the project's Owners change this.",
   "agentChat.newMemberNote":

@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "tabaka la idadi ya watu halikupatikana",
   "api.population.send_file_application_octet_stream": "tuma faili kama application/octet-stream",
   "api.projects.account_restricted": "akaunti hiyo imewekewa vikwazo",
+  "api.projects.agent_not_in_project": "kikao hicho cha wakala hakifanyi kazi katika mradi huu",
   "api.projects.already_archived": "mradi tayari umewekwa kwenye kumbukumbu",
   "api.projects.already_private": "mradi tayari ni wa faragha",
   "api.projects.already_public": "mradi tayari ni wa umma",

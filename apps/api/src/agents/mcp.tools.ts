@@ -38,7 +38,7 @@ import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.58.1";
+export const TOOLS_VERSION = "0.61.1";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -95,8 +95,20 @@ function httpMessage(e: HttpException): string {
   return Array.isArray(m) ? m.join("; ") : typeof m === "string" ? m : e.message;
 }
 
+/** Replies up to this many characters are indented for reading; longer ones are sent without white space. */
+export const INDENTED_MAX_CHARS = 20_000;
+
+/**
+ * Purpose: a tool's answer as JSON text. Indenting a long answer (a line's route points, one per line) can make it
+ * more than half as long again as the saved data, so a long answer is sent without white space.
+ */
+export function replyText(v: unknown): string {
+  const indented = JSON.stringify(v, null, 1);
+  return indented.length <= INDENTED_MAX_CHARS ? indented : JSON.stringify(v);
+}
+
 const json = (v: unknown): CallToolResult => ({
-  content: [{ type: "text", text: JSON.stringify(v, null, 1) }],
+  content: [{ type: "text", text: replyText(v) }],
 });
 
 const scenarioId = z.string().uuid().describe("scenario id from list_scenarios or create_scenario");

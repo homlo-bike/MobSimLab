@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "aholi qatlami topilmadi",
   "api.population.send_file_application_octet_stream": "faylni application/octet-stream sifatida yuboring",
   "api.projects.account_restricted": "bu hisob cheklangan",
+  "api.projects.agent_not_in_project": "bu agent seansi shu loyihada ishlamaydi",
   "api.projects.already_archived": "loyiha allaqachon arxivlangan",
   "api.projects.already_private": "loyiha allaqachon shaxsiy",
   "api.projects.already_public": "loyiha allaqachon ommaviy",
