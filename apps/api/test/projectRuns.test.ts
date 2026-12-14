@@ -956,14 +956,18 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
     expect(l).toMatchObject({ name: "T9", stations: [1, 2, 3], peak_headway_min: 6 });
     expect(l.vehicle).not.toBe("");
     expect(added.line_problems).toEqual([]);
-    const short = await edit(
-      { ...docs, railway: added.doc },
-      { action: "change_line", line: "T9", stations: [1] },
-    );
-    expect(short.line_problems).toEqual([{ line: "T9", problem: expect.stringMatching(/stop|station/i) }]);
+    // A line needs two stations (Homlo, 14 Dec): fewer are refused, not saved with a problem.
+    await expect(
+      edit({ ...docs, railway: added.doc }, { action: "change_line", line: "T9", stations: [1] }),
+    ).rejects.toThrow("a service line needs at least two stations: give them in stations");
+    await expect(edit(docs, { action: "add_line" })).rejects.toThrow("at least two stations");
     await expect(edit(docs, { action: "change_line", line: "T9" })).rejects.toThrow('no service line "T9"');
-    await expect(edit(docs, { action: "add_line", vehicle: "nope" })).rejects.toThrow('no train "nope"');
-    await expect(edit(docs, { action: "add_line", stations: [99999] })).rejects.toThrow("no station 99999");
+    await expect(edit(docs, { action: "add_line", stations: [1, 2], vehicle: "nope" })).rejects.toThrow(
+      'no train "nope"',
+    );
+    await expect(edit(docs, { action: "add_line", stations: [1, 99999] })).rejects.toThrow(
+      "no station 99999",
+    );
     const gone = await edit({ ...docs, railway: added.doc }, { action: "remove_line", line: added.made });
     expect(gone.doc.lines!.some((x) => x.id === added.made)).toBe(false);
   });
