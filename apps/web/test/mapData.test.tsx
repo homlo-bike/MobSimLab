@@ -164,6 +164,21 @@ describe("Map data panel", () => {
     expect(onOsmImport).toHaveBeenCalledWith("run-1");
   });
 
+  it("says where the imported data has main roads only in the full-detail area (O87)", async () => {
+    const tiles = [0, 1, 2, 3, 4, 5].map((i) => `${36.35 + i * 0.022},33.46,${36.372 + i * 0.022},33.48`);
+    const only = run({ stats: { rows: { osm_way_road: 7 }, mainRoadsOnly: tiles } });
+    render(
+      <MapDataPanel api={fakeApi(status({ osm: { current: only, latest: only, coversDrawing: true } }))} />,
+    );
+    expect(
+      await screen.findByText(
+        "In 6 parts of the full-detail area the imported map data has main roads only: " +
+          "36.350,33.460,36.372,33.480; 36.372,33.460,36.394,33.480; 36.394,33.460,36.416,33.480; " +
+          "36.416,33.460,36.438,33.480; 36.438,33.460,36.460,33.480 …. Import a fuller file there.",
+      ),
+    ).toBeTruthy();
+  });
+
   it("starts an Overpass import with planned roads and follows it", async () => {
     const api = fakeApi(
       status(),

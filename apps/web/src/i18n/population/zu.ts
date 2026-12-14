@@ -55,6 +55,11 @@ export const populationZu = {
   "pop.upload.modeZones": "Amanani nge-ID yendawo ngayinye",
   "pop.upload.lonField": "Ikholomu ye-longitude noma x",
   "pop.upload.latField": "Ikholomu ye-latitude noma y",
+  "pop.upload.spread": "Hlakaza iphoyinti ngalinye phezu kwama-(m)",
+  "pop.upload.spreadHint":
+    "Abantu bephoyinti ngalinye bahlakazwa kule ibanga, ezakhiweni lapho idatha yemephu inazo, ukuze izindawo zokuthola zibale isabelo esingaphakathi kuzo.",
+  "pop.upload.radiusField": "Ikholomu yobubanzi (ikhethwa)",
+  "pop.upload.householdSize": "Usayizi womuzi",
   "pop.upload.zoneColumn": "Ikholomu ye-ID yendawo",
   "pop.upload.zonesLayer": "Izindawo okuzoxhunywa kuzo",
   "pop.upload.noZones": "Qala ngokulayisha izindawo ze-GeoJSON ezinenkambu ye-ID yendawo.",

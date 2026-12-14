@@ -54,6 +54,11 @@ export const populationYo = {
   "pop.upload.modeZones": "Iye fún ìdánimọ̀ agbègbè kọ̀ọ̀kan",
   "pop.upload.lonField": "Ọ̀wọ́n longitude tàbí x",
   "pop.upload.latField": "Ọ̀wọ́n latitude tàbí y",
+  "pop.upload.spread": "Tan àmì kọ̀ọ̀kan ká sórí (m)",
+  "pop.upload.spreadHint":
+    "A tan àwọn ènìyàn àmì kọ̀ọ̀kan ká sórí ìjìnnà yìí, lórí àwọn ilé níbi tí dátà àwòrán ilẹ̀ ní wọn, kí àwọn agbègbè ìgbàlejò ka ìpín tó wà nínú wọn.",
+  "pop.upload.radiusField": "Ọ̀wọ́n rédíọ́sì (àṣàyàn)",
+  "pop.upload.householdSize": "Ìwọ̀n agbo ilé",
   "pop.upload.zoneColumn": "Ọ̀wọ́n ìdánimọ̀ agbègbè",
   "pop.upload.zonesLayer": "Àwọn agbègbè láti so mọ́",
   "pop.upload.noZones": "Kọ́kọ́ gbé àwọn agbègbè GeoJSON pẹ̀lú pápá ìdánimọ̀ agbègbè sókè.",

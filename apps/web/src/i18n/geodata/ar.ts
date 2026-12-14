@@ -12,6 +12,8 @@ export const geodataAr = {
   "data.imported": "استُورد {date}",
   "data.dataDate": "بيانات بتاريخ {date}",
   "data.outside": "يمتد الرسم الآن خارج المنطقة المستوردة. حدّث لاستيراد المنطقة الجديدة.",
+  "data.mainRoadsOnly":
+    "في {n} من أجزاء المنطقة كاملة التفصيل تحتوي بيانات الخريطة المستوردة على الطرق الرئيسية فقط: {list}. استورد هناك ملفًا أكمل.",
   "data.method": "جلب البيانات من",
   "data.method.overpass": "Overpass (مناطق حتى {max} كم²)",
   "data.method.geofabrik": "Geofabrik",

@@ -12,6 +12,8 @@ export const geodataYo = {
   "data.imported": "A kó o wọlé {date}",
   "data.dataDate": "dátà ti {date}",
   "data.outside": "Àwòrán náà ti kọjá agbègbè tí a kó wọlé báyìí. Sọ di tuntun láti kó agbègbè tuntun wọlé.",
+  "data.mainRoadsOnly":
+    "Ní apá {n} agbègbè àlàyé kíkún, dátà àwòrán ilẹ̀ tí a gbé wọlé ní àwọn òpópónà pàtàkì nìkan: {list}. Gbé fáìlì tó kún jù wọlé níbẹ̀.",
   "data.method": "Gba dátà láti",
   "data.method.overpass": "Overpass (agbègbè tó tó {max} km²)",
   "data.method.geofabrik": "Geofabrik",

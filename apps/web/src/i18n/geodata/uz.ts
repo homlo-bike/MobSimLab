@@ -13,6 +13,8 @@ export const geodataUz = {
   "data.dataDate": "{date} holatidagi maʼlumot",
   "data.outside":
     "Chizma endi import qilingan hududdan chiqib ketmoqda. Yangi hududni import qilish uchun yangilang.",
+  "data.mainRoadsOnly":
+    "To‘liq tafsilotli hududning {n} qismida import qilingan xarita ma’lumotlarida faqat asosiy yo‘llar bor: {list}. U yerda to‘liqroq faylni import qiling.",
   "data.method": "Maʼlumotni qayerdan olish",
   "data.method.overpass": "Overpass ({max} km² gacha hududlar)",
   "data.method.geofabrik": "Geofabrik",

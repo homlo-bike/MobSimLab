@@ -40,6 +40,8 @@ export const areaTr = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Haritaya dön",
   "aw.confirm.save": "Kaydet ve {mb} MB indir",
+  "aw.confirm.toGeofabrik":
+    "Bir çokgen artık {max} km²'den büyük, bu yüzden harita verileri Overpass yerine Geofabrik'ten gelir: çokgenlerin değdiği her ülkenin, çokgenlere göre kesilmiş bir indirmesi.",
   "aw.select": "Alan seç",
   "aw.selectHint": "Projenin sınırlarını haritada çizin. Harita verisi yalnızca bunların içinde indirilir.",
   "aw.change": "Alanı değiştir",

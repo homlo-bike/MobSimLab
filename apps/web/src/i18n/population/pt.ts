@@ -54,6 +54,11 @@ export const populationPt = {
   "pop.upload.modeZones": "Valores por identificador de zona",
   "pop.upload.lonField": "Coluna de longitude ou x",
   "pop.upload.latField": "Coluna de latitude ou y",
+  "pop.upload.spread": "Distribuir cada ponto por (m)",
+  "pop.upload.spreadHint":
+    "As pessoas de cada ponto são distribuídas por esta distância, sobre edifícios onde o mapa os tem, para que as áreas de influência contem a parte dentro delas.",
+  "pop.upload.radiusField": "Coluna do raio (opcional)",
+  "pop.upload.householdSize": "Tamanho do agregado",
   "pop.upload.zoneColumn": "Coluna de identificador da zona",
   "pop.upload.zonesLayer": "Zonas a associar",
   "pop.upload.noZones": "Carregue primeiro zonas GeoJSON com um campo de identificador da zona.",

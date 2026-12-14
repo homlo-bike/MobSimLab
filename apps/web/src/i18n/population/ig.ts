@@ -54,6 +54,11 @@ export const populationIg = {
   "pop.upload.modeZones": "Uru maka njirimara mpaghara ọ bụla",
   "pop.upload.lonField": "Kọlụm longitude ma ọ bụ x",
   "pop.upload.latField": "Kọlụm latitude ma ọ bụ y",
+  "pop.upload.spread": "Gbasaa ihe ọ bụla na (m)",
+  "pop.upload.spreadHint":
+    "A na-agbasa ndị mmadụ nke isi ihe ọ bụla n’ebe dị anya a, n’ụlọ ebe data maapụ nwere ha, ka mpaghara ọrụ gụọ òkè dị n’ime ha.",
+  "pop.upload.radiusField": "Kọlụm radiọs (nhọrọ)",
+  "pop.upload.householdSize": "Ogo ezinụlọ",
   "pop.upload.zoneColumn": "Kọlụm njirimara mpaghara",
   "pop.upload.zonesLayer": "Mpaghara a ga-ejikọ",
   "pop.upload.noZones": "Buru ụzọ bulite mpaghara GeoJSON nwere ubi njirimara mpaghara.",

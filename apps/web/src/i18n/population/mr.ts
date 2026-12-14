@@ -54,6 +54,11 @@ export const populationMr = {
   "pop.upload.modeZones": "प्रति झोन आयडी मूल्ये",
   "pop.upload.lonField": "रेखांश किंवा x स्तंभ",
   "pop.upload.latField": "अक्षांश किंवा y स्तंभ",
+  "pop.upload.spread": "प्रत्येक बिंदू पसरवा (मी)",
+  "pop.upload.spreadHint":
+    "प्रत्येक बिंदूचे लोक या अंतरावर पसरवले जातात, नकाशा डेटात इमारती असतील तिथे त्यांवर, म्हणजे पाणलोट क्षेत्रे त्यांच्या आतील वाटा मोजतात.",
+  "pop.upload.radiusField": "त्रिज्या स्तंभ (ऐच्छिक)",
+  "pop.upload.householdSize": "कुटुंबाचा आकार",
   "pop.upload.zoneColumn": "झोन आयडी स्तंभ",
   "pop.upload.zonesLayer": "जोडायचे झोन",
   "pop.upload.noZones": "आधी झोन आयडी फील्डसह GeoJSON झोन अपलोड करा.",

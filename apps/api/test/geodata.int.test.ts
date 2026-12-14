@@ -10,6 +10,8 @@ import { terrarium } from "./support/terrarium";
 import { cellName } from "../src/gateway/copernicus-dem.client";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
+import { mainRoadsOnlyIn, mainRoadsOnlyTiles } from "../src/geodata/main-roads";
+import { DATABASE, type Database } from "../src/db/database";
 import { tilesFor } from "../src/street-network/street-network.service";
 import { readZip } from "../src/tool-runner/zip.mts";
 import { createApp, testConfig } from "./support/app";
@@ -242,6 +244,28 @@ describe("geodata import", () => {
       project,
     ]);
     expect(roads.rows).toEqual([{ id: 100 }]);
+
+    // The full-detail area's tiles that hold the one primary road and no local street are listed (O87).
+    const only: string[] = done.osm.current.stats.mainRoadsOnly;
+    expect(only.length).toBeGreaterThan(0);
+    for (const t of only) {
+      const [tw, ts, te, tn] = t.split(",").map(Number);
+      expect(tw! < 7.01 && te! > 7 && ts! <= 50 && tn! >= 50).toBe(true);
+    }
+    const kdb = app.get<Database>(DATABASE);
+    expect(await mainRoadsOnlyIn(kdb, project, [7.002, 49.999, 7.004, 50.001])).not.toEqual([]);
+    expect(await mainRoadsOnlyIn(kdb, project, [7.02, 50.1, 7.03, 50.2])).toEqual([]);
+    // With a residential street beside it, the tile is no longer main roads only.
+    await su2.query(
+      `INSERT INTO geo.osm_way_road (project_id, import_id, osm_type, osm_id, highway, geom)
+       VALUES ($1, $2, 'W', 999, 'residential', ST_GeomFromText('LINESTRING(7.001 50.0005, 7.009 50.0005)', 4326))`,
+      [project, done.osm.current.id],
+    );
+    const polygons = (await su2.query(`SELECT area_polygons FROM project.project WHERE id = $1`, [project]))
+      .rows[0].area_polygons;
+    const after = await mainRoadsOnlyTiles(kdb, done.osm.current.id, polygons);
+    expect(after.filter((t) => only.includes(t)).length).toBeLessThan(only.length);
+    await su2.query(`DELETE FROM geo.osm_way_road WHERE osm_id = 999 AND project_id = $1`, [project]);
     await su2.end();
   });
 

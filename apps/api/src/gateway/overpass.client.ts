@@ -52,6 +52,11 @@ export interface OverpassOptions {
    * long each time in a row, up to a quarter of an hour. After it, one request tries the server.
    */
   slowForMs?: number;
+  /**
+   * Most requests under way on one server at once (default 1). Starts are still spaced by `minIntervalMs`. The
+   * street tiles use 3 of a mirror's slots, so a screen of tiles loads faster and other work still gets its turn.
+   */
+  parallel?: number;
   fetchImpl: typeof fetch;
   sleep: (ms: number) => Promise<void>;
 }
@@ -212,6 +217,9 @@ class OverpassServer {
   private readonly lines = new Map<string, (() => Promise<void>)[]>();
   private serving = false;
   private last = 0;
+  /** Requests under way now, and the wake-up for the loop waiting for one of them to end. */
+  private underWay = 0;
+  private slotFree: (() => void) | null = null;
   /** Until when the server is taken as unreachable (it refused the connection), and why. */
   private down: { until: number; code: string } | null = null;
   /** Until when the server is taken as too slow: a request ran into the deadline without any answer meanwhile. */
@@ -323,12 +331,20 @@ class OverpassServer {
     });
   }
 
-  /** Purpose: work through the waiting requests one at a time, a request per person in turn. */
+  /**
+   * Purpose: work through the waiting requests, at most `parallel` under way at once (one by default), a
+   * request per person in turn.
+   */
   private async serve(): Promise<void> {
     if (this.serving) return;
     this.serving = true;
+    const most = Math.max(1, Math.floor(this.o.parallel ?? 1));
     try {
       for (;;) {
+        if (this.underWay >= most) {
+          await new Promise<void>((r) => (this.slotFree = r));
+          continue;
+        }
         const first = this.lines.entries().next().value;
         if (!first) return;
         const [who, line] = first;
@@ -339,7 +355,14 @@ class OverpassServer {
         const wait = this.last + this.o.minIntervalMs - Date.now();
         if (wait > 0) await this.o.sleep(wait);
         this.last = Date.now();
-        await request();
+        this.underWay++;
+        const done = request().finally(() => {
+          this.underWay--;
+          const free = this.slotFree;
+          this.slotFree = null;
+          free?.();
+        });
+        if (most === 1) await done;
       }
     } finally {
       this.serving = false;

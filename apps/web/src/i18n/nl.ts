@@ -306,6 +306,9 @@ export const nl: Messages = {
   "drawing.benefits": "de batenformules",
   "drawing.regions": "de gebieden",
 
+  "drawing.population_import": "de bevolkingsimport",
+
+  "drawing.population_upload": "het bevolkingsbestand",
   "tab.label": "Project",
   "tab.simulator": "Simulator",
   "tab.create": "Maken",

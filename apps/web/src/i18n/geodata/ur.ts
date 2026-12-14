@@ -12,6 +12,8 @@ export const geodataUr = {
   "data.imported": "درآمد {date}",
   "data.dataDate": "{date} کا ڈیٹا",
   "data.outside": "ڈرائنگ اب درآمد شدہ علاقے سے باہر جاتی ہے۔ نیا علاقہ درآمد کرنے کے لیے تازہ کریں۔",
+  "data.mainRoadsOnly":
+    "مکمل تفصیل والے علاقے کے {n} حصوں میں امپورٹ شدہ نقشے کے ڈیٹا میں صرف مرکزی سڑکیں ہیں: {list}۔ وہاں زیادہ مکمل فائل امپورٹ کریں۔",
   "data.method": "ڈیٹا یہاں سے لیں",
   "data.method.overpass": "Overpass ({max} مربع کلومیٹر تک کے علاقے)",
   "data.method.geofabrik": "Geofabrik",

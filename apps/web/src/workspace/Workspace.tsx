@@ -1630,11 +1630,15 @@ export function Workspace({
             heights: liveData.heights,
           })}
           actions={[
-            ...(tab !== "gis"
+            ...(tab !== "gis" || gis !== "data"
               ? [
                   {
                     label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    run: () => onTab("gis"),
+                    // The imports are in GIS, Map data, not in the view GIS last showed.
+                    run: () => {
+                      setGis("data");
+                      onTab("gis");
+                    },
                   },
                 ]
               : []),

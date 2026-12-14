@@ -143,6 +143,18 @@ export function MessageConsoleProvider({
   standingRef.current = standing;
   const raise = useCallback(
     (key: string, kind: ConsoleKind, source: string, text: string, labels: string[]) => {
+      // A notice still standing that changes its text (a count going up) changes its line, not adds another.
+      const held = standingRef.current.get(key)?.entry;
+      if (held !== undefined) {
+        const at = Date.now();
+        setEntries((prev) =>
+          prev.some((e) => e.id === held)
+            ? prev.map((e) => (e.id === held ? { ...e, at, kind, source, text } : e))
+            : [...prev, { id: held, at, kind, source, text, times: 1, notice: key }].slice(-KEEP),
+        );
+        setStanding((m) => new Map(m).set(key, { entry: held, labels }));
+        return;
+      }
       const id = next.current++;
       setEntries((prev) => {
         const added = [...prev, { id, at: Date.now(), kind, source, text, times: 1, notice: key }];
@@ -241,10 +253,15 @@ export function useConsoleNotice(
     );
   });
   useEffect(() => {
-    if (!taken || !text || !raise || !settle) return;
+    if (!taken || !text || !raise) return;
     raise(key, kind, source, text, labels ? labels.split("\n") : []);
+  }, [taken, key, kind, source, text, labels, raise]);
+  // Settled when it no longer holds, not on each change of its text (that changes its line in place).
+  const holds = taken && !!text;
+  useEffect(() => {
+    if (!holds || !settle) return;
     return () => settle(key);
-  }, [taken, key, kind, source, text, labels, raise, settle]);
+  }, [holds, key, settle]);
 }
 
 /**

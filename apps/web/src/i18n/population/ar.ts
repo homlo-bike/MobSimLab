@@ -54,6 +54,11 @@ export const populationAr = {
   "pop.upload.modeZones": "قيم لكل معرّف منطقة",
   "pop.upload.lonField": "عمود خط الطول أو x",
   "pop.upload.latField": "عمود خط العرض أو y",
+  "pop.upload.spread": "انشر كل نقطة على (م)",
+  "pop.upload.spreadHint":
+    "يُنشر سكان كل نقطة على هذه المسافة، على المباني حيث تتوفر في بيانات الخريطة، لتحسب مناطق الخدمة الحصة الواقعة داخلها.",
+  "pop.upload.radiusField": "عمود نصف القطر (اختياري)",
+  "pop.upload.householdSize": "حجم الأسرة",
   "pop.upload.zoneColumn": "عمود معرّف المنطقة",
   "pop.upload.zonesLayer": "المناطق المراد الربط بها",
   "pop.upload.noZones": "ارفع أولًا مناطق GeoJSON بحقل لمعرّف المنطقة.",

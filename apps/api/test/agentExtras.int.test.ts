@@ -481,4 +481,98 @@ describe("agent connection settings", () => {
     ).toBe(3);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
   });
+
+  it("lets an agent that proposes its changes propose a population import, started when accepted (O89)", async () => {
+    const pid = await project("Population proposal");
+    const ring = [
+      [6.1, 49.6],
+      [6.11, 49.6],
+      [6.11, 49.61],
+      [6.1, 49.61],
+      [6.1, 49.6],
+    ];
+    expect(
+      (
+        await as("alice").put(`/api/projects/${pid}/area`, {
+          polygons: [{ id: "a1", name: "Area", detail: "full", ring }],
+          import: false,
+        })
+      ).status,
+    ).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    const asked = await tool(a.token, "import_population", {
+      project_id: pid,
+      request: { source: "ghsl", confidence: "medium" },
+    });
+    expect(asked.error).toBe(false);
+    expect(asked.json).toMatchObject({ proposed: true, proposal_id: expect.any(String) });
+    // Nothing is imported yet.
+    expect((await as("alice").get(`/api/projects/${pid}/population`)).body.layers).toEqual([]);
+    const p = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    expect(p.parts).toEqual([
+      expect.objectContaining({ kind: "population_import", conflict: false, tools: ["import_population"] }),
+    ]);
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["population_import"], conflicts: [] });
+    const layers = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
+    expect(layers).toHaveLength(1);
+
+    // A population file is proposed too, kept with the proposal and uploaded when accepted.
+    const file = await tool(a.token, "upload_population_file", {
+      project_id: pid,
+      file: { name: "dtm.csv", content: "lat,lon,hh\n49.605,6.105,10\n" },
+      details: {
+        name: "DTM sites",
+        licence: "IOM DTM terms",
+        sourceUrl: "https://dtm.iom.int",
+        citation: "IOM DTM",
+        confidence: "medium",
+        referenceYear: 2026,
+      },
+      format: {
+        format: "csv",
+        mode: "points",
+        lonField: "lon",
+        latField: "lat",
+        peopleField: "hh",
+        householdSize: 5,
+        spreadM: 500,
+      },
+    });
+    expect(file.error).toBe(false);
+    expect(file.json).toMatchObject({ proposed: true });
+    expect((await as("alice").get(`/api/projects/${pid}/population`)).body.layers).toHaveLength(1);
+    // A file that cannot be read is refused at once, not proposed.
+    const bad = await tool(a.token, "upload_population_file", {
+      project_id: pid,
+      file: { name: "dtm.csv", content: "a,b\n1,2\n" },
+      details: {
+        name: "Bad",
+        licence: "x",
+        sourceUrl: "https://dtm.iom.int",
+        citation: "x",
+        confidence: "low",
+        referenceYear: 2026,
+      },
+      format: { format: "csv", mode: "points", lonField: "lon", latField: "lat", peopleField: "hh" },
+    });
+    expect(bad.error).toBe(true);
+    const p2 = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    expect(p2.parts).toEqual([
+      expect.objectContaining({ kind: "population_upload", tools: ["upload_population_file"] }),
+    ]);
+    const ok = await as("alice").post(`/api/agents/proposals/${p2.id}/accept`, {});
+    expect(ok.body).toEqual({ saved: ["population_upload"], conflicts: [] });
+    const now = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
+    expect(now).toHaveLength(2);
+    expect(now.find((l: { name: string }) => l.name === "DTM sites")).toMatchObject({
+      kind: "points",
+      peopleTotal: 50,
+    });
+  });
 });

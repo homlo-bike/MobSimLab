@@ -13,6 +13,8 @@ export const geodataDe = {
   "data.dataDate": "Datenstand {date}",
   "data.outside":
     "Die Zeichnung reicht jetzt über das importierte Gebiet hinaus. Aktualisieren Sie, um das neue Gebiet zu importieren.",
+  "data.mainRoadsOnly":
+    "In {n} Teilen des Gebiets mit voller Detailtiefe enthalten die importierten Kartendaten nur Hauptstraßen: {list}. Importieren Sie dort eine vollständigere Datei.",
   "data.method": "Daten holen von",
   "data.method.overpass": "Overpass (Gebiete bis {max} km²)",
   "data.method.geofabrik": "Geofabrik",

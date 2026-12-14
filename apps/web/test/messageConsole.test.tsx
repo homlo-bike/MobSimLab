@@ -174,4 +174,34 @@ describe("message console", () => {
     rerender(at(false, true));
     expect(screen.queryByTestId("message-console")).toBeNull();
   });
+
+  it("changes a standing notice's line when its text changes, instead of adding a line each time", () => {
+    function Notice({ tiles }: { tiles: number | null }) {
+      useConsoleNotice(
+        "live",
+        "suggestion",
+        "GIS",
+        tiles === null ? null : `${tiles} map tiles were read live.`,
+        [{ label: "Import map data", run: () => undefined }],
+      );
+      return null;
+    }
+    const at = (tiles: number | null) => (
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Notice tiles={tiles} />
+        <MessageConsole />
+      </MessageConsoleProvider>
+    );
+    const { rerender } = render(at(1));
+    rerender(at(2));
+    rerender(at(3));
+    expect(lines()).toHaveLength(1);
+    expect(lines()[0]).toContain("3 map tiles were read live.");
+    expect(screen.getByRole("button", { name: "Import map data" })).toBeTruthy();
+    // Hidden and raised again later: a new line, the old one kept as history.
+    rerender(at(null));
+    rerender(at(5));
+    expect(lines()).toHaveLength(2);
+    expect(lines()[1]).toContain("5 map tiles were read live.");
+  });
 });

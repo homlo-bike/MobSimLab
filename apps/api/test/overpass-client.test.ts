@@ -48,6 +48,22 @@ describe("Overpass client queue", () => {
     expect(most).toBe(1);
   });
 
+  it("sends up to `parallel` requests at once when set, as for street tiles", async () => {
+    let open = 0;
+    let most = 0;
+    const fetchImpl = (async (_url: string, init: { body: string }) => {
+      open += 1;
+      most = Math.max(most, open);
+      await new Promise((r) => setTimeout(r, 5));
+      open -= 1;
+      return new Response(new URLSearchParams(init.body).get("data") ?? "", { status: 200 });
+    }) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoint: ONE, fetchImpl, minIntervalMs: 0, parallel: 3 });
+    const answers = await Promise.all(["1", "2", "3", "4", "5", "6", "7"].map((q) => c.run(q)));
+    expect(answers).toEqual(["1", "2", "3", "4", "5", "6", "7"]);
+    expect(most).toBe(3);
+  });
+
   it("serves people in turn, so one person's many tiles do not hold up another's", async () => {
     const order: string[] = [];
     const fetchImpl = (async (_url: string, init: { body: string }) => {

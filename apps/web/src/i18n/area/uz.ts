@@ -40,6 +40,8 @@ export const areaUz = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Xaritaga qaytish",
   "aw.confirm.save": "Saqlash va {mb} MB yuklab olish",
+  "aw.confirm.toGeofabrik":
+    "Bitta ko‘pburchak endi {max} km² dan katta, shuning uchun xarita ma’lumotlari Overpass o‘rniga Geofabrik’dan olinadi: ko‘pburchaklar tegadigan har bir davlatning yuklamasi, ko‘pburchaklarga qirqilgan.",
   "aw.select": "Hududni tanlash",
   "aw.selectHint": "Loyiha chegaralarini xaritada chizing. Xarita ma’lumoti faqat ularning ichida yuklanadi.",
   "aw.change": "Hududni o‘zgartirish",

@@ -54,6 +54,11 @@ export const populationKo = {
   "pop.upload.modeZones": "구역 ID별 값",
   "pop.upload.lonField": "경도 또는 x 열",
   "pop.upload.latField": "위도 또는 y 열",
+  "pop.upload.spread": "각 점을 퍼뜨릴 범위(m)",
+  "pop.upload.spreadHint":
+    "각 점의 인원은 이 거리만큼 퍼지며, 지도 데이터에 건물이 있으면 건물 위에 놓입니다. 그래서 집수 구역은 안에 든 몫을 셉니다.",
+  "pop.upload.radiusField": "반경 열(선택)",
+  "pop.upload.householdSize": "가구 규모",
   "pop.upload.zoneColumn": "구역 ID 열",
   "pop.upload.zonesLayer": "연결할 구역",
   "pop.upload.noZones": "먼저 구역 ID 필드가 있는 GeoJSON 구역을 올리세요.",

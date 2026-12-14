@@ -4,7 +4,7 @@
  * replay the vehicles on the map (play, pause, reset, speed; FR-SIM-06).
  */
 import { ConsoleBusy } from "../../shell/JobProgress";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { isOpen } from "../capacity/server";
@@ -350,6 +350,12 @@ export function RoadSimulation({
     new Date(iso).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
   const runnable = preview?.scenario.lines.length ?? 0;
   const result = viewing?.result ?? null;
+  // One loader per run viewed: a new function on every render made the player load the replay again each time
+  // the page drew anew, every few minutes for as long as the run stayed open (O30).
+  const loadReplay = useCallback(
+    () => (api && viewingId ? api.replay(viewingId) : Promise.resolve(null)),
+    [api, viewingId],
+  );
 
   // With the message console on (App settings), failures are lines there instead of in the panel.
   useConsoleMessage("error", t("sim.road"), error);
@@ -668,12 +674,7 @@ export function RoadSimulation({
         </p>
       )}
       {api && viewing?.status === "done" && (
-        <ReplayPlayer
-          key={viewing.id}
-          load={() => api.replay(viewing.id)}
-          map={map}
-          visuals={vehicleVisuals}
-        />
+        <ReplayPlayer key={viewing.id} load={loadReplay} map={map} visuals={vehicleVisuals} />
       )}
     </div>
   );

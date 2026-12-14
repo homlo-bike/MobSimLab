@@ -40,6 +40,8 @@ export const areaHa = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Koma taswira",
   "aw.confirm.save": "Ajiye ka sauke MB {mb}",
+  "aw.confirm.toGeofabrik":
+    "Wani polygon yanzu ya fi {max} km², don haka bayanan taswira suna zuwa daga Geofabrik maimakon Overpass: zazzagewar kowace ƙasa da polygon ɗin ke kaiwa, an yanke ta daidai da su.",
   "aw.select": "Zaɓi yanki",
   "aw.selectHint": "Zana iyakokin aikin a taswira. Ana sauke bayanan taswira a cikinsu kawai.",
   "aw.change": "Canza yanki",

@@ -34,6 +34,11 @@ interface Props {
 const CONFIDENCES: Confidence[] = ["high", "medium", "low"];
 const PEOPLE_WORDS = /pop|people|persons|inhab|resid|einw|habit|total/i;
 const ZONE_WORDS = /^(id|code|zone|zone_id|zoneid|gid|fid|name)$/i;
+/** Columns of an IOM DTM file (site or community lists): individuals or households, also as HXL tags. */
+const DTM_PEOPLE = /individual|\+ind\b/i;
+const DTM_HOUSEHOLDS = /household|\+hh\b|^hh$/i;
+/** Spread of a DTM community point, metres (plan for bug O89). */
+const DTM_SPREAD_M = 500;
 
 /**
  * The GIS tab's population view (06-gis §3, FR-GIS-04): the project area (the box around everything drawn,
@@ -443,6 +448,9 @@ function UploadSection({
   const [mode, setMode] = useState<"points" | "zones">("points");
   const [lon, setLon] = useState("");
   const [lat, setLat] = useState("");
+  const [spread, setSpread] = useState(0);
+  const [radius, setRadius] = useState("");
+  const [household, setHousehold] = useState("");
   const zoneLayers = overview.layers.filter(
     (l) => l.status === "ready" && l.kind === "zones" && l.options.format === "geojson",
   );
@@ -462,16 +470,38 @@ function UploadSection({
     setZone(list.find((x) => ZONE_WORDS.test(x)) ?? "");
     setLon(guessField(list, /^(lon|lng|long|longitude|x)$/i));
     setLat(guessField(list, /^(lat|latitude|y)$/i));
+    setRadius("");
+    setHousehold("");
+    // An IOM DTM file: one point per community or site, its people spread over 500 m, IOM DTM as the source.
+    const dtmPeople = list.find((x) => DTM_PEOPLE.test(x)) ?? list.find((x) => DTM_HOUSEHOLDS.test(x));
+    setSpread(dtmPeople ? DTM_SPREAD_M : 0);
+    if (dtmPeople) {
+      setPeople(dtmPeople);
+      setDetails((d) => ({
+        ...d,
+        citation: d.citation || "IOM Displacement Tracking Matrix (DTM)",
+        sourceUrl: d.sourceUrl || "https://dtm.iom.int",
+      }));
+    }
   };
 
+  const size = Number(household);
+  const points = {
+    spreadM: spread,
+    ...(radius ? { radiusField: radius } : {}),
+    ...(household.trim() && size > 0 ? { householdSize: size } : {}),
+  };
   const options = (): FileOptions | null => {
     const own = crs.trim() || undefined;
     if (format === "geotiff") return { format, values, clipToArea: clip, crs: own };
+    if (household.trim() && !(size > 0 && size <= 100)) return null;
     if (format === "geojson")
-      return people ? { format, peopleField: people, zoneField: zone || undefined, crs: own } : null;
+      return people
+        ? { format, peopleField: people, zoneField: zone || undefined, crs: own, ...points }
+        : null;
     if (format === "csv" && mode === "points")
       return people && lon && lat
-        ? { format, mode, lonField: lon, latField: lat, peopleField: people, crs: own }
+        ? { format, mode, lonField: lon, latField: lat, peopleField: people, crs: own, ...points }
         : null;
     if (format === "csv" && mode === "zones")
       return people && zone && zonesLayer
@@ -576,6 +606,42 @@ function UploadSection({
             <>
               <FieldSelect label={t("pop.upload.lonField")} fields={fields} value={lon} onChange={setLon} />
               <FieldSelect label={t("pop.upload.latField")} fields={fields} value={lat} onChange={setLat} />
+            </>
+          )}
+          {(format === "geojson" || (format === "csv" && mode === "points")) && (
+            <>
+              <label className="text-sm">
+                <span className="font-medium">{t("pop.upload.spread")}</span>
+                <span className="block text-xs text-slate-500">{t("pop.upload.spreadHint")}</span>
+                <input
+                  type="number"
+                  className="input mt-1 w-28"
+                  min={0}
+                  max={5000}
+                  step={50}
+                  value={spread}
+                  onChange={(e) => setSpread(Math.min(5000, Math.max(0, Number(e.target.value) || 0)))}
+                />
+              </label>
+              <FieldSelect
+                label={t("pop.upload.radiusField")}
+                fields={fields}
+                value={radius}
+                onChange={setRadius}
+                optional
+              />
+              <label className="text-sm">
+                <span className="font-medium">{t("pop.upload.householdSize")}</span>
+                <input
+                  type="number"
+                  className="input mt-1 w-28"
+                  min={0.1}
+                  max={100}
+                  step={0.1}
+                  value={household}
+                  onChange={(e) => setHousehold(e.target.value)}
+                />
+              </label>
             </>
           )}
           {format === "csv" && mode === "zones" && (

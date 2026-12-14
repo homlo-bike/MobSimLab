@@ -40,6 +40,8 @@ export const areaKo = {
   "aw.confirm.item": "{name}({detail}, {area} km²)",
   "aw.confirm.back": "지도로 돌아가기",
   "aw.confirm.save": "저장하고 {mb} MB 다운로드",
+  "aw.confirm.toGeofabrik":
+    "다각형이 {max} km²를 넘어서 지도 데이터를 Overpass 대신 Geofabrik에서 받습니다. 다각형이 닿는 각 나라를 내려받아 다각형에 맞게 잘라냅니다.",
   "aw.select": "구역 선택",
   "aw.selectHint": "지도에 프로젝트 경계를 그립니다. 지도 데이터는 그 안에서만 다운로드합니다.",
   "aw.change": "구역 변경",

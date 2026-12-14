@@ -6,7 +6,7 @@ import { GhslClient, nearestEpoch, tilesFor, tileUrl } from "../src/gateway/ghsl
 import { extractEntry, zipEntries } from "../src/gateway/zipfile";
 import { converterFor, CrsError, epsgDefinition } from "../src/population/crs";
 import { bufferReader, openGeoTiff, packBitsDecode } from "../src/population/geotiff";
-import { addFeature, inPolygon, latticeOver } from "../src/population/lattice";
+import { addFeature, inPolygon, latticeOver, spreadPoint } from "../src/population/lattice";
 import { boxAreaKm2, cellDegrees } from "../src/population/layers.service";
 import {
   parseCsv,
@@ -225,6 +225,93 @@ describe("uploads", () => {
     expect(() =>
       parseGeoJson(enc(JSON.stringify(zones)), { format: "geojson", peopleField: "nope" }, LIMITS),
     ).toThrow(/No feature has the field/);
+  });
+
+  it("reads a DTM-style CSV of households with each point's own spread radius (O89)", () => {
+    const csv =
+      "Latitude,Longitude,Households,Radius\n33.51,36.29,100,800\n33.52,36.30,40,\n33.53,36.31,10,x\n";
+    const r = parseCsvPoints(
+      enc(csv),
+      {
+        format: "csv",
+        mode: "points",
+        lonField: "Longitude",
+        latField: "Latitude",
+        peopleField: "Households",
+        householdSize: 5.5,
+        spreadM: 500,
+        radiusField: "Radius",
+      },
+      LIMITS,
+    );
+    expect(r.features.map((f) => [f.people, f.spreadM])).toEqual([
+      [550, 800],
+      [220, 500],
+      [55, 500],
+    ]);
+    // Without a radius the points stay in their cell.
+    const plain = parseCsvPoints(
+      enc(csv),
+      {
+        format: "csv",
+        mode: "points",
+        lonField: "Longitude",
+        latField: "Latitude",
+        peopleField: "Households",
+      },
+      LIMITS,
+    );
+    expect(plain.features.every((f) => f.spreadM === undefined)).toBe(true);
+    const gj = parseGeoJson(
+      enc(
+        JSON.stringify({
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              properties: { n: 10, r: 300 },
+              geometry: { type: "Point", coordinates: [7, 50] },
+            },
+          ],
+        }),
+      ),
+      { format: "geojson", peopleField: "n", radiusField: "r", spreadM: 500 },
+      LIMITS,
+    );
+    expect(gj.features[0]).toMatchObject({ people: 10, spreadM: 300 });
+  });
+
+  it("spreads a point's people over the cells within its radius, on buildings where there are any (O89)", () => {
+    const d = cellDegrees(100);
+    const l = latticeOver([7, 50, 7.05, 50.05], d);
+    const sum = (a: Float64Array) => a.reduce((x, y) => x + y, 0);
+    // A point well inside: all its people stay in the lattice, over many cells.
+    spreadPoint(l, 7.025, 50.025, 500, 1000, new Map());
+    expect(sum(l.people)).toBeCloseTo(1000, 6);
+    expect(l.people.filter((v) => v > 0).length).toBeGreaterThan(50);
+    // A point on the lattice's west edge: about half its people fall inside.
+    const edge = latticeOver([7, 50, 7.05, 50.05], d);
+    spreadPoint(edge, l.x0, 50.025, 500, 1000, new Map());
+    expect(sum(edge.people)).toBeGreaterThan(400);
+    expect(sum(edge.people)).toBeLessThan(600);
+    // With buildings in two cells, the people go to those two, by building area.
+    const built = latticeOver([7, 50, 7.05, 50.05], d);
+    const i = Math.floor((7.025 - built.x0) / d);
+    const j = Math.floor((50.025 - built.y0) / d);
+    spreadPoint(
+      built,
+      7.025,
+      50.025,
+      500,
+      900,
+      new Map([
+        [`${i},${j}`, 200],
+        [`${i + 1},${j}`, 100],
+      ]),
+    );
+    expect(built.people[j * built.nx + i]).toBeCloseTo(600, 6);
+    expect(built.people[j * built.nx + i + 1]).toBeCloseTo(300, 6);
+    expect(sum(built.people)).toBeCloseTo(900, 6);
   });
 
   it("reads CSV points and zone values with semicolons and decimal commas", () => {

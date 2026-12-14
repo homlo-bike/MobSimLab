@@ -29,7 +29,7 @@ import { EMPTY_FLEET, type FleetDoc } from "../features/fleet/model";
 import type { SavedDepot } from "../features/depots/types";
 import { CalendarSection } from "./CalendarSection";
 import { ClimateSection } from "./ClimateSection";
-import { ParametersSection, ParamSearch } from "./Parameters";
+import { holdsWords, ParametersSection, ParamSearch } from "./Parameters";
 import { AssumptionsReportSection } from "./AssumptionsReport";
 import { roadValue } from "../features/road-sim/params";
 import { DemandParamsSection } from "./DemandParams";
@@ -553,7 +553,7 @@ function PreferencesLayout({
     const found = new Set<string>();
     for (const s of sections) {
       const el = bodies.current.get(s.id);
-      if (el && searchText(el.textContent ?? "", language).includes(needle)) found.add(s.id);
+      if (el && holdsWords(searchText(el.textContent ?? "", language), needle)) found.add(s.id);
     }
     setMatches((old) => (old.size === found.size && [...found].every((id) => old.has(id)) ? old : found));
   });

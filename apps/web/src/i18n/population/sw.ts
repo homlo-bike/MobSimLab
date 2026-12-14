@@ -54,6 +54,11 @@ export const populationSw = {
   "pop.upload.modeZones": "Thamani kwa kila kitambulisho cha kanda",
   "pop.upload.lonField": "Safu ya longitudo au x",
   "pop.upload.latField": "Safu ya latitudo au y",
+  "pop.upload.spread": "Sambaza kila nukta juu ya (m)",
+  "pop.upload.spreadHint":
+    "Watu wa kila nukta husambazwa kwa umbali huu, kwenye majengo ambapo data ya ramani ina majengo, ili maeneo ya huduma yahesabu sehemu iliyo ndani yake.",
+  "pop.upload.radiusField": "Safu wima ya kipenyo (si lazima)",
+  "pop.upload.householdSize": "Ukubwa wa kaya",
   "pop.upload.zoneColumn": "Safu ya kitambulisho cha kanda",
   "pop.upload.zonesLayer": "Kanda za kuunganisha",
   "pop.upload.noZones": "Pakia kwanza kanda za GeoJSON zenye sehemu ya kitambulisho cha kanda.",

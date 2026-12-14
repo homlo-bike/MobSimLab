@@ -54,6 +54,11 @@ export const populationTr = {
   "pop.upload.modeZones": "Bölge kimliğine göre değerler",
   "pop.upload.lonField": "Boylam veya x sütunu",
   "pop.upload.latField": "Enlem veya y sütunu",
+  "pop.upload.spread": "Her noktayı şuna yay (m)",
+  "pop.upload.spreadHint":
+    "Her noktanın kişileri bu mesafeye, harita verisinde bulunan binalar üzerine yayılır; böylece erişim alanları içlerindeki payı sayar.",
+  "pop.upload.radiusField": "Yarıçap sütunu (isteğe bağlı)",
+  "pop.upload.householdSize": "Hane büyüklüğü",
   "pop.upload.zoneColumn": "Bölge kimliği sütunu",
   "pop.upload.zonesLayer": "Birleştirilecek bölgeler",
   "pop.upload.noZones": "Önce bölge kimliği alanı olan GeoJSON bölgeleri yükleyin.",

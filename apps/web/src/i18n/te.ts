@@ -304,6 +304,9 @@ export const te: Messages = {
   "drawing.benefits": "ప్రయోజన సూత్రాలు",
   "drawing.regions": "ప్రాంతాలు",
 
+  "drawing.population_import": "జనాభా దిగుమతి",
+
+  "drawing.population_upload": "జనాభా ఫైల్",
   "tab.label": "ప్రాజెక్టు",
   "tab.simulator": "సిమ్యులేటర్",
   "tab.create": "సృష్టించండి",

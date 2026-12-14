@@ -54,6 +54,11 @@ export const populationUz = {
   "pop.upload.modeZones": "Zona ID bo‘yicha qiymatlar",
   "pop.upload.lonField": "Uzunlik yoki x ustuni",
   "pop.upload.latField": "Kenglik yoki y ustuni",
+  "pop.upload.spread": "Har bir nuqtani yoyish (m)",
+  "pop.upload.spreadHint":
+    "Har bir nuqtadagi odamlar shu masofada yoyiladi, xarita ma’lumotlarida binolar bo‘lsa shularga, shunda qamrov hududlari ichidagi ulushni sanaydi.",
+  "pop.upload.radiusField": "Radius ustuni (ixtiyoriy)",
+  "pop.upload.householdSize": "Xonadon hajmi",
   "pop.upload.zoneColumn": "Zona ID ustuni",
   "pop.upload.zonesLayer": "Bog‘lanadigan zonalar",
   "pop.upload.noZones": "Avval zona ID maydoni bor GeoJSON zonalarini yuklang.",

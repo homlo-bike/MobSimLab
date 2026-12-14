@@ -85,6 +85,14 @@ function changedParam(p: LibraryParam, doc: PreferencesDoc | null): boolean {
  * The page's search (Project preferences): the text searched for and how the page prepares text for it. The
  * parameters section shows the group of a parameter it finds.
  */
+/**
+ * Purpose: whether a text, prepared for searching, holds every word searched for, in any order and as part of a
+ * longer word ("terminal wait" finds "waits at a terminal").
+ */
+export function holdsWords(text: string, search: string): boolean {
+  return search.split(" ").every((w) => text.includes(w));
+}
+
 export const ParamSearch = createContext<{ search: string; searchText: (text: string) => string }>({
   search: "",
   searchText: (text) => text.toLowerCase(),
@@ -124,9 +132,9 @@ export function ParametersSection({
   // Every parameter's name and id, so the page's search finds parameters of the groups not shown (Syria test,
   // B086: "Terminal wait" under Operations was not found), and the group of the first one found is shown.
   const terms = (p: LibraryParam) => `${paramLabel(language, p.id, p.label)} ${p.id}`;
-  const found = search ? shown.find((p) => searchText(terms(p)).includes(search)) : undefined;
+  const found = search ? shown.find((p) => holdsWords(searchText(terms(p)), search)) : undefined;
   useEffect(() => {
-    if (found && !params.some((p) => searchText(terms(p)).includes(search))) setGroup(found.group);
+    if (found && !params.some((p) => holdsWords(searchText(terms(p)), search))) setGroup(found.group);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the search, not the group chosen since
   }, [search, found?.id]);
   return (
