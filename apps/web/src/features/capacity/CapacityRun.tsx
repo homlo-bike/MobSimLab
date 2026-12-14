@@ -35,8 +35,6 @@ import { type ResultsApi, useSavedResult } from "../../projects/results";
 import { SavedResultNotice } from "../../projects/SavedResultNotice";
 import {
   circuit,
-  networkTrips,
-  runStreetNetwork,
   STREET_RUN_DEFAULTS,
   type StopResult,
   type StopSettings,
@@ -65,8 +63,20 @@ import { ReplayPlayer } from "../road-sim/ReplayPlayer";
 import type { Replay } from "../road-sim/types";
 import { streetLineColor } from "../street-lines/saved";
 import { type PreferencesDoc, vehicleVisualsFrom } from "../../workspace/preferences";
-import { REPLAY_FRAME_S, systemReplay } from "./systemReplay";
 import { depotParking } from "./parking";
+import {
+  makeReplayOnServer,
+  NoReplayServer,
+  type ReplayMaker,
+  runStreetsOnServer,
+  type StreetRunner,
+  streetHeights,
+} from "./replayClient";
+import { lineVehicleCount } from "./systemReplay";
+import type { ReplayInput } from "./replayBuild";
+import type { ReplayProblem } from "./replayFixes";
+import { ReplayChecks } from "./ReplayChecks";
+import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
 import type { FleetDoc } from "../fleet/model";
@@ -140,6 +150,12 @@ interface Props {
   fleet?: FleetDoc | null;
   /** Depot layout engine, for the vehicles' slots; tests inject a fake. */
   loadDepots?: DepotEngineLoader;
+  /** Makes the replay on the map: on the server; tests inject a stand-in. */
+  makeReplay?: ReplayMaker;
+  /** Runs the street lines together: on the server; tests inject a stand-in. */
+  runStreets?: StreetRunner;
+  /** Ground heights along the street lines, for the replay's hills; tests inject flat ground. */
+  fetchHeights?: HeightsFetcher;
 }
 
 /**
@@ -172,6 +188,9 @@ export function CapacityRun({
   depots = NO_DEPOTS,
   fleet = null,
   loadDepots = loadDepotEngine,
+  makeReplay = makeReplayOnServer,
+  runStreets = runStreetsOnServer,
+  fetchHeights = fetchTerrainHeights,
 }: Props) {
   const { t, language } = useI18n();
   const tx = useEngineText();
@@ -188,6 +207,10 @@ export function CapacityRun({
   } | null>(null);
   // Why the replay's trains stop early (a deadlock), if they do.
   const [replayStopped, setReplayStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
+  // What the checks found in the replay shown, and fixed (replayFixes.ts).
+  const [replayProblems, setReplayProblems] = useState<ReplayProblem[]>([]);
+  // The railway as the last run in this browser loaded it, for its replay.
+  const lastNetwork = useRef<NetworkSource | null>(null);
   const drawn = drawnProblem(railway);
   const streets = useMemo(
     () => streetLines.map((line, index) => ({ line, index })).filter(({ line }) => circuit(line) !== null),
@@ -222,13 +245,8 @@ export function CapacityRun({
   const [loads, setLoads] = useState<Record<string, LineLoad>>({});
   const [zones, setZones] = useState<RidershipZones | null>(null);
   const engine = useRef<{ key: string; engine: CapacityEngine } | null>(null);
-  // The engine of the vehicles as planned, while no run has finished in this browser (its own, so a run that
-  // starts meanwhile does not share it), with where its topology is on the map.
-  const plannedEngine = useRef<{
-    key: string;
-    engine: CapacityEngine;
-    locate: ReturnType<typeof topologyLocator>;
-  } | null>(null);
+  // The railway the vehicles as planned run on, while no run has finished in this browser (null: none can run).
+  const plannedNetwork = useRef<{ key: string; net: NetworkSource | null } | null>(null);
   const zonesRun = useRef<{ key: string; zones: Promise<RidershipZones> } | null>(null);
   const generation = useRef(0);
   // Runs saved on the server: the project's list, and the one open in the panel (null: the browser's run).
@@ -281,8 +299,6 @@ export function CapacityRun({
     () => () => {
       generation.current++;
       engine.current?.engine.dispose();
-      plannedEngine.current?.engine.dispose();
-      plannedEngine.current = null;
     },
     [],
   );
@@ -428,7 +444,8 @@ export function CapacityRun({
   ) => {
     const params: StreetRunParams = { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w };
     // All street lines run together, so their buses meet at the stops they share.
-    const together = runStreetNetwork(streets, params, stopSettings());
+    const together = await runStreets(streets, params, stopSettings());
+    if (!alive()) return;
     setStreetResults(together.lines);
     setStreetStopResults(together.stops);
     if (!withLoads || !ridership) return;
@@ -630,6 +647,7 @@ export function CapacityRun({
         setStatus(t("capacity.loading"));
         const e = await loadEngine(src);
         if (!alive()) return e.dispose();
+        lastNetwork.current = src;
         engine.current = { key, engine: e };
       }
       const e = engine.current.engine;
@@ -871,24 +889,57 @@ export function CapacityRun({
   const when = (iso: string) =>
     new Date(iso).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });
 
-  /** Purpose: the replay of the last run in this browser: the trains and the street line vehicles together. */
-  const loadReplay = useCallback(async (): Promise<Replay> => {
-    if (!replayFor) throw new Error("no run to replay");
-    const w = replayFor.w;
-    const e = replayFor.rail ? engine.current?.engine : undefined;
-    const railReplay = e && locate ? await e.replay({ ...settings, ...w }, REPLAY_FRAME_S) : null;
-    setReplayStopped(railReplay?.stopped ? { text: railReplay.stopped, msg: railReplay.stopped_msg } : null);
+  /**
+   * Purpose: what the server makes a replay from: the street lines with their colours, depot slots and ground
+   * heights, and the railway (its topology and service lines, which the server runs) when given.
+   */
+  const replayInput = async (
+    rail: { topology: string; lines: string } | null,
+    w: { from_s: number; to_s: number },
+    planned: boolean,
+  ): Promise<ReplayInput> => {
     const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
     const streetParams = { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w };
-    const r = systemReplay(
-      railReplay && locate ? { replay: railReplay, locate, colors } : null,
-      streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
+    const parking = await parkingNow();
+    const slots: [number, number, { at: LonLat; heading: number }][] = [];
+    if (parking)
+      for (const { line, index } of streets) {
+        const need = lineVehicleCount(line, streetParams);
+        for (let v = 0; v < need; v++) {
+          const p = parking(index, v);
+          if (p) slots.push([index, v, p]);
+        }
+      }
+    return {
+      rail: rail ? { topology: rail.topology, lines: rail.lines, colors } : null,
+      railParams: { ...settings, ...w },
       streetParams,
-      // The first run of the street lines together, as the test ran it: buses queue at the stops they share.
-      { parking: await parkingNow(), trips: networkTrips(streets, streetParams, stopSettings()) },
-    );
-    if (!r) throw new Error(t("capacity.replay.none"));
-    return r;
+      streets: streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
+      stopSettings: stopSettings(),
+      parking: slots,
+      heights: await streetHeights(streets, fetchHeights),
+      planned,
+    };
+  };
+
+  /** Purpose: the replay made on the server; where there is none (the static viewer), an error that says so. */
+  const made = async (input: Promise<ReplayInput>) => {
+    try {
+      return await makeReplay(await input);
+    } catch (e) {
+      throw e instanceof NoReplayServer ? new Error(t("capacity.replay.noServer")) : e;
+    }
+  };
+
+  /** Purpose: the replay of the last run in this browser, made on the server: the trains and the street line vehicles. */
+  const loadReplay = useCallback(async (): Promise<Replay> => {
+    if (!replayFor) throw new Error("no run to replay");
+    const net = replayFor.rail ? lastNetwork.current : null;
+    const out = await made(replayInput(net, replayFor.w, false));
+    setReplayStopped(out.stopped ? { text: out.stopped.text, msg: out.stopped.msg } : null);
+    setReplayProblems(out.problems);
+    if (!out.replay) throw new Error(t("capacity.replay.none"));
+    return out.replay;
     // Made once per finished run: later edits to the settings do not change the run it replays.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- made once per finished run: later edits do not change the run it replays
   }, [replayFor]);
@@ -913,40 +964,27 @@ export function CapacityRun({
   const loadPlanned = useCallback(async (): Promise<Replay | null> => {
     const w = periodWindow();
     if (!w) throw new Error(t("capacity.badPeriod"));
-    const params = { ...settings, ...w };
-    let rail: Parameters<typeof systemReplay>[0] = null;
+    let net: NetworkSource | null = null;
     if (drawn === null) {
       const key = baseKey();
-      if (plannedEngine.current?.key !== key) {
-        plannedEngine.current?.engine.dispose();
-        plannedEngine.current = null;
+      if (plannedNetwork.current?.key !== key) {
         // Where the ground heights cannot load (offline), the trains are placed as if on flat ground: this only
         // shows where they are, it measures nothing.
         const built = await buildDrawn(railway, undefined, undefined, prefs).catch(() =>
           buildDrawn(railway, undefined, async (pts) => pts.map(() => 0), prefs),
         );
-        if (typeof built !== "string") {
-          const e = await loadEngine({ topology: built.topology, lines: built.lines });
-          plannedEngine.current = { key, engine: e, locate: topologyLocator(built.topology) };
-        }
+        plannedNetwork.current = {
+          key,
+          net: typeof built === "string" ? null : { topology: built.topology, lines: built.lines },
+        };
       }
-      const pe = plannedEngine.current;
-      // No rail service in the period (or a network the engine cannot plan): the street lines only.
-      const replay = pe?.locate ? await pe.engine.replay(params, REPLAY_FRAME_S).catch(() => null) : null;
-      if (replay && pe?.locate) {
-        const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
-        rail = { replay, locate: pe.locate, colors };
-      }
+      net = plannedNetwork.current.net;
     }
-    const r = systemReplay(
-      rail,
-      streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
-      { ...STREET_RUN_DEFAULTS, ...pickStreetParams(settings), ...w },
-      { parking: await parkingNow(), planned: true },
-    );
+    const out = await made(replayInput(net, w, true));
+    setReplayProblems(out.problems);
     // Nothing runs in the period (a project with only railways and no train then, say): nothing to show, which
     // is no error (Webtop retest: a red "nothing to replay" error on opening a project).
-    return r;
+    return out.replay;
     // Made again only when what it shows changes (the key holds the period, settings, network and depots).
     // eslint-disable-next-line react-hooks/exhaustive-deps -- made again only when what it shows changes
   }, [plannedKey]);
@@ -1102,6 +1140,10 @@ export function CapacityRun({
         prefs={prefs}
       />
 
+      <ReplayChecks
+        problems={(showPlanned && plannedWindow) || (replayFor && !viewing && !status) ? replayProblems : []}
+        map={map}
+      />
       {showPlanned && plannedWindow && (
         <ReplayPlayer
           load={loadPlanned}

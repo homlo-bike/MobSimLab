@@ -1743,6 +1743,16 @@ export const editorsId = {
   "capacity.replay.none":
     "Tidak ada yang bisa diputar ulang: tidak ada jalur yang berjalan pada periode ini.",
   "capacity.replay.stopped": "Putaran berhenti lebih awal, jadi kereta diam sejak saat itu: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} melompat ke depan pada {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} keluar dari rutenya pada {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} melaju lebih cepat dari kemampuannya pada {time}.",
+  "capacity.replayCheck.collision": "{vehicle} bertabrakan pada {time}.",
+  "capacity.replayCheck.appears": "{vehicle} muncul tiba-tiba pada {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} menghilang dari peta pada {time}.",
+  "capacity.replayCheck.fixed": "Diperbaiki dalam putar ulang.",
+  "capacity.replayCheck.notFixed": "Tidak diperbaiki: putar ulang masih menampilkannya.",
+  "capacity.replay.noServer":
+    "Putar ulang dihitung di server, jadi penampil statis tidak dapat menampilkannya.",
   "capacity.planned.title": "Kendaraan sesuai rencana",
   "capacity.planned.note":
     "Belum ada uji yang dijalankan. Setiap kendaraan berada di tempat yang ditetapkan jadwal: diparkir di depo, menunggu di terminal, atau di rutenya. Kereta berjalan tanpa keterlambatan, kendaraan jalur jalan dengan lalu lintas biasa.",

@@ -1715,6 +1715,15 @@ export const editorsTr = {
   "capacity.replay.none": "Oynatılacak bir şey yok: dönemde hiçbir hat çalışmadı.",
   "capacity.replay.stopped":
     "Çalıştırma erken durdu, bu yüzden trenler o andan sonra hareketsiz kalır: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} {time} anında ileri sıçrıyor.",
+  "capacity.replayCheck.offPath": "{vehicle} {time} anında güzergâhından çıkıyor.",
+  "capacity.replayCheck.tooFast": "{vehicle} {time} anında gidebileceğinden hızlı gidiyor.",
+  "capacity.replayCheck.collision": "{vehicle} {time} anında çarpışıyor.",
+  "capacity.replayCheck.appears": "{vehicle} {time} anında birden ortaya çıkıyor.",
+  "capacity.replayCheck.vanishes": "{vehicle} {time} anında haritadan kayboluyor.",
+  "capacity.replayCheck.fixed": "Oynatmada düzeltildi.",
+  "capacity.replayCheck.notFixed": "Düzeltilmedi: oynatma bunu hâlâ gösteriyor.",
+  "capacity.replay.noServer": "Oynatma sunucuda hesaplanır, bu yüzden statik görüntüleyici onu gösteremez.",
   "capacity.planned.title": "Plana göre araçlar",
   "capacity.planned.note":
     "Henüz test çalıştırılmadı. Her araç, tarifenin koyduğu yerde: garajında park halinde, son durakta bekliyor ya da güzergâhında. Trenler gecikmesiz, cadde hatlarının araçları olağan trafikle ilerler.",

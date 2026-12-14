@@ -1752,6 +1752,16 @@ export const editorsPt = {
     "Todas as linhas desenhadas se movem juntas num mesmo relógio. Os trens circulam como planejado, sem atrasos aleatórios; os veículos das linhas de rua enfrentam o tráfego da primeira execução do teste.",
   "capacity.replay.none": "Não há nada para reproduzir: nenhuma linha circulou no período.",
   "capacity.replay.stopped": "A execução parou antes, por isso os trens ficam parados a partir daí: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} salta para a frente às {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} sai do seu percurso às {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} anda mais rápido do que consegue às {time}.",
+  "capacity.replayCheck.collision": "{vehicle} colidem às {time}.",
+  "capacity.replayCheck.appears": "{vehicle} aparece do nada às {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} desaparece do mapa às {time}.",
+  "capacity.replayCheck.fixed": "Corrigido na reprodução.",
+  "capacity.replayCheck.notFixed": "Não corrigido: a reprodução ainda o mostra.",
+  "capacity.replay.noServer":
+    "A reprodução é calculada no servidor, por isso o visualizador estático não a pode mostrar.",
   "capacity.planned.title": "Veículos conforme o planeado",
   "capacity.planned.note":
     "Ainda não foi feito nenhum teste. Cada veículo está onde o horário o coloca: estacionado na garagem, à espera no terminal ou no seu percurso. Os comboios circulam sem atrasos e os veículos das linhas de rua com o trânsito habitual.",
