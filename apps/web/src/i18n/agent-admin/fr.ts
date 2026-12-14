@@ -43,15 +43,12 @@ export const agentAdminFr = {
   "agentOffer.confirm": "Accepter et afficher le jeton",
   "bulk.selectAll": "Tout sélectionner",
   "bulk.select": "Sélectionner {name}",
-  "bulk.selected": "Sélection : {count}",
+  "bulk.selected": "{count} sélectionnés",
   "bulk.delete": "Supprimer la sélection",
-  "bulk.deleteUsers":
-    "Supprimer les personnes sélectionnées ({count}) ? Elles ne pourront plus se connecter.",
+  "bulk.deleteUsers": "Supprimer {count} personnes ? Elles ne pourront plus se connecter.",
   "bulk.disconnect": "Déconnecter la sélection",
-  "bulk.disconnectAgents":
-    "Déconnecter les agents sélectionnés ({count}) ? Ils s'arrêtent aussitôt et doivent être reconnectés.",
+  "bulk.disconnectAgents": "Déconnecter {count} agents ? Ils s'arrêtent aussitôt.",
   "bulk.revoke": "Révoquer la sélection",
-  "bulk.revokeTokens":
-    "Révoquer les jetons sélectionnés ({count}) ? Les scripts qui les utilisent cessent aussitôt de fonctionner.",
+  "bulk.revokeTokens": "Révoquer {count} jetons ? Les scripts qui les utilisent s'arrêtent aussitôt.",
   "bulk.reason": "Motif d'audit (facultatif)",
 } satisfies AgentAdminMessages;

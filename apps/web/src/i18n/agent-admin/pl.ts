@@ -45,12 +45,10 @@ export const agentAdminPl = {
   "bulk.select": "Zaznacz {name}",
   "bulk.selected": "Zaznaczono: {count}",
   "bulk.delete": "Usuń zaznaczone",
-  "bulk.deleteUsers": "Usunąć zaznaczone osoby ({count})? Nie będą mogły się już zalogować.",
+  "bulk.deleteUsers": "Usunąć {count} osób? Nie będą mogły się już zalogować.",
   "bulk.disconnect": "Odłącz zaznaczone",
-  "bulk.disconnectAgents":
-    "Odłączyć zaznaczonych agentów ({count})? Zatrzymają się od razu i będą potrzebować nowego połączenia.",
+  "bulk.disconnectAgents": "Odłączyć {count} agentów? Zatrzymają się od razu.",
   "bulk.revoke": "Unieważnij zaznaczone",
-  "bulk.revokeTokens":
-    "Unieważnić zaznaczone tokeny ({count})? Skrypty, które ich używają, od razu przestaną działać.",
+  "bulk.revokeTokens": "Unieważnić {count} tokenów? Skrypty, które ich używają, od razu przestaną działać.",
   "bulk.reason": "Powód audytu (opcjonalnie)",
 } satisfies AgentAdminMessages;

@@ -43,13 +43,12 @@ export const agentAdminIg = {
   "agentOffer.confirm": "Nabata ma gosi token",
   "bulk.selectAll": "Họrọ niile",
   "bulk.select": "Họrọ {name}",
-  "bulk.selected": "Ahọrọla: {count}",
+  "bulk.selected": "{count} ahọrọla",
   "bulk.delete": "Hichapụ ndị ahọrọ",
-  "bulk.deleteUsers": "Hichapụ ndị mmadụ ahọrọ ({count})? Ha agaghị enwe ike ịbanye ọzọ.",
+  "bulk.deleteUsers": "Hichapụ ndị mmadụ {count}? Ha agaghị enwe ike ịbanye ọzọ.",
   "bulk.disconnect": "Kwụpụ njikọ ndị ahọrọ",
-  "bulk.disconnectAgents":
-    "Kwụpụ njikọ ndị nnọchite ahọrọ ({count})? Ha ga-akwụsị ozugbo ma chọọ njikọ ọhụrụ.",
+  "bulk.disconnectAgents": "Kwụpụ njikọ ndị nnọchite {count}? Ha ga-akwụsị ozugbo.",
   "bulk.revoke": "Kagbuo ndị ahọrọ",
-  "bulk.revokeTokens": "Kagbuo tokin ahọrọ ({count})? Edemede na-eji ha ga-akwụsị ịrụ ọrụ ozugbo.",
+  "bulk.revokeTokens": "Kagbuo tokin {count}? Edemede na-eji ha ga-akwụsị ozugbo.",
   "bulk.reason": "Ihe kpatara nyocha (nhọrọ)",
 } satisfies AgentAdminMessages;

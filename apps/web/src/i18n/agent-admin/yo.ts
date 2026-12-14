@@ -43,14 +43,12 @@ export const agentAdminYo = {
   "agentOffer.confirm": "Gbà kí o sì fi tókìnnì hàn",
   "bulk.selectAll": "Yan gbogbo",
   "bulk.select": "Yan {name}",
-  "bulk.selected": "Tí a yàn: {count}",
+  "bulk.selected": "{count} ni a yàn",
   "bulk.delete": "Pa àwọn tí a yàn rẹ́",
-  "bulk.deleteUsers": "Pa àwọn ènìyàn tí a yàn rẹ́ ({count})? Wọn kò ní lè wọlé mọ́.",
+  "bulk.deleteUsers": "Pa àwọn ènìyàn {count} rẹ́? Wọn kò ní lè wọlé mọ́.",
   "bulk.disconnect": "Ge àwọn tí a yàn kúrò",
-  "bulk.disconnectAgents":
-    "Ge àwọn aṣojú tí a yàn kúrò ({count})? Wọ́n á dúró lẹ́sẹ̀kẹsẹ̀, wọ́n á sì nílò ìsopọ̀ tuntun.",
+  "bulk.disconnectAgents": "Ge àwọn aṣojú {count} kúrò? Wọ́n á dúró lẹ́sẹ̀kẹsẹ̀.",
   "bulk.revoke": "Fagilé àwọn tí a yàn",
-  "bulk.revokeTokens":
-    "Fagilé àwọn tókìnì tí a yàn ({count})? Àwọn ìwé àṣẹ tó ń lò wọ́n á dáwọ́ iṣẹ́ dúró lẹ́sẹ̀kẹsẹ̀.",
+  "bulk.revokeTokens": "Fagilé àwọn tókìnì {count}? Àwọn ìwé àṣẹ tó ń lò wọ́n á dúró lẹ́sẹ̀kẹsẹ̀.",
   "bulk.reason": "Ìdí àyẹ̀wò (àṣàyàn)",
 } satisfies AgentAdminMessages;
