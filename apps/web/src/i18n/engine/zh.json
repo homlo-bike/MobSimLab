@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "未找到人口图层",
   "api.population.send_file_application_octet_stream": "请以 application/octet-stream 发送文件",
   "api.projects.account_restricted": "该账户已受限",
+  "api.projects.agent_not_in_project": "该智能体会话不在此项目中工作",
   "api.projects.already_archived": "项目已归档",
   "api.projects.already_private": "项目已是私有的",
   "api.projects.already_public": "项目已是公开的",

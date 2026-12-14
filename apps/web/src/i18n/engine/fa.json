@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "لایه جمعیت پیدا نشد",
   "api.population.send_file_application_octet_stream": "پرونده را به‌صورت application/octet-stream بفرستید",
   "api.projects.account_restricted": "آن حساب محدود است",
+  "api.projects.agent_not_in_project": "آن نشست عامل در این پروژه کار نمی‌کند",
   "api.projects.already_archived": "پروژه از پیش بایگانی شده است",
   "api.projects.already_private": "پروژه از پیش خصوصی است",
   "api.projects.already_public": "پروژه از پیش عمومی است",

@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "जनसंख्या परत नहीं मिली",
   "api.population.send_file_application_octet_stream": "फ़ाइल application/octet-stream के रूप में भेजें",
   "api.projects.account_restricted": "वह खाता प्रतिबंधित है",
+  "api.projects.agent_not_in_project": "वह एजेंट सत्र इस प्रोजेक्ट में काम नहीं करता",
   "api.projects.already_archived": "प्रोजेक्ट पहले से संग्रहीत है",
   "api.projects.already_private": "प्रोजेक्ट पहले से निजी है",
   "api.projects.already_public": "प्रोजेक्ट पहले से सार्वजनिक है",

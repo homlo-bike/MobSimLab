@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "шар населення не знайдено",
   "api.population.send_file_application_octet_stream": "надішліть файл як application/octet-stream",
   "api.projects.account_restricted": "цей обліковий запис обмежено",
+  "api.projects.agent_not_in_project": "ця сесія агента не працює в цьому проєкті",
   "api.projects.already_archived": "проєкт уже в архіві",
   "api.projects.already_private": "проєкт уже приватний",
   "api.projects.already_public": "проєкт уже публічний",
