@@ -145,6 +145,9 @@ export function buildReplay(input: ReplayInput, runRail?: RailReplayer): ReplayO
   // places trains on their tracks), its vehicle's top speed.
   const railLines = rail ? rail.replay.lines.length : 0;
   const pathsByLine = new Map<number, LonLat[][]>();
+  // Which planned line each replay line is: a rail line by its id, a street line by its saved id (else its index).
+  const planByLine = new Map<number, string>();
+  rail?.replay.lines.forEach(([id], i) => planByLine.set(i, `rail:${id}`));
   const topByLine = new Map<number, number>();
   rail?.replay.lines.forEach(([id], i) => {
     const top = facts[id]?.topKmh;
@@ -157,6 +160,7 @@ export function buildReplay(input: ReplayInput, runRail?: RailReplayer): ReplayO
     const index = Number(id.split(":")[1]);
     const s = streets.find((x) => x.index === index);
     if (!s) continue;
+    planByLine.set(l.index, `street:${s.line.id ?? index}`);
     const view = s.line.view;
     const routes = [
       ...view.legs.filter((g) => g.coords.length >= 2).map((g) => g.coords),
@@ -182,6 +186,7 @@ export function buildReplay(input: ReplayInput, runRail?: RailReplayer): ReplayO
     paths: (line) => pathsByLine.get(line) ?? null,
     topKmh: (line) => topByLine.get(line),
     isRail: (line) => line < railLines,
+    planLine: (line) => planByLine.get(line),
   });
   return { replay, problems, stopped };
 }

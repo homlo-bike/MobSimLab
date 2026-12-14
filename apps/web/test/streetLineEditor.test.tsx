@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { SavedDepot } from "../src/features/depots/types";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -59,6 +60,11 @@ import { LineList } from "../src/features/street-lines/LineList";
 import { dayService, vehicleById, vehiclesFor } from "../src/features/street-lines/service";
 import { setProjectServiceDay } from "../src/features/journey-planner/network";
 import { StreetLineEditor } from "../src/features/street-lines/StreetLineEditor";
+import type { ReplayProblem } from "../src/features/capacity/replayFixes";
+import {
+  SimulationFindingsProvider,
+  useSetSimulationFindings,
+} from "../src/features/capacity/simulationFindings";
 import { lineChecks, lineStats, nearestTerminal } from "../src/features/street-lines/summary";
 import { tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import type { LineView, PointKind, StreetEngine, VehicleProfile } from "../src/features/street-lines/types";
@@ -668,6 +674,46 @@ describe("Street line saved with the project", () => {
         timing: { doorChannels: 7, fareCollection: "off_board" },
       }),
     );
+  });
+
+  it("lists what the last simulation replay found about the line among its checks", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const finding = (vehicle: string, plan: string, fixed: boolean): ReplayProblem => ({
+      kind: "tooFast",
+      vehicle,
+      t: 8 * 3600,
+      at: [7.001, 50],
+      fixed,
+      detail: "",
+      plan: [plan],
+    });
+    function Found() {
+      const set = useSetSimulationFindings();
+      useEffect(
+        () => set([finding("Harbour shuttle 2", "street:L7", true), finding("Other 1", "street:L8", false)]),
+        [set],
+      );
+      return null;
+    }
+    render(
+      withConsole(
+        <SimulationFindingsProvider>
+          <Found />
+          <StreetLineEditor
+            map={map}
+            loadEngine={async () => engine}
+            fetchTile={async () => "<osm/>"}
+            initial={{ ...saved, id: "L7" }}
+          />
+        </SimulationFindingsProvider>,
+      ),
+    );
+    expect(await screen.findByText("Harbour shuttle 2 goes faster than it can at 08:00:00.")).toBeTruthy();
+    expect(screen.getByText("Replay on the map · Fixed in the replay.")).toBeTruthy();
+    // Another line's finding stays with that line.
+    expect(screen.queryByText(/Other 1/)).toBeNull();
   });
 
   it("routes a line saved before routes had a fingerprint again once, and saves it with one", async () => {

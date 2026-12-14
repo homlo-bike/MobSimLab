@@ -174,6 +174,7 @@ import { type Drawings, useDrawings } from "./useDrawings";
 import { TablesTab } from "./TablesTab";
 import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
+import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
 import { type SimView, SimulatorPanel } from "./SimulatorPanel";
 import { type GisView, GisTools } from "./GisTools";
 import { PluginFrame } from "../plugins/code/PluginFrame";
@@ -2266,58 +2267,60 @@ export function Workspace({
               settings={checkSettings}
             >
               <JobsProvider key={projectId}>
-                <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
-                <CalcJob projectId={projectId} />
-                {/* The agents in the project read the checks and console messages this page shows. */}
-                {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
-                {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
-                {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
-                {project && !STATIC_VIEWER && (
-                  <ClimateKeeper
-                    place={climateAt}
-                    bbox={areaView?.bbox}
-                    polygons={areaView?.polygons}
-                    preferences={preferences}
-                    onPreferences={
-                      editable && drawings.loaded
-                        ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                        : undefined
-                    }
-                  />
-                )}
-                {project && (
-                  <StopSpacingChecks
-                    streetLines={streetLines}
-                    railway={railway}
-                    values={preferences?.values}
-                  />
-                )}
-                {project && (
-                  <TransferWalkChecks
-                    streetLines={streetLines}
-                    railway={railway}
-                    values={preferences?.values}
-                  />
-                )}
-                {project && <PlatformWidthChecks railway={railway} values={designValues} />}
-                {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
-                {project && <BrtChecks streetLines={streetLines} />}
-                {project && (
-                  <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
-                )}
-                {areaView && (
-                  <AreaChecks
-                    polygons={areaView.polygons}
-                    docs={{
-                      streetLines,
-                      railway,
-                      depots: depotsDoc,
-                      cargoBike: drawings.doc<CargoBikeDoc>("cargo-bike"),
-                      pluginLines: drawings.doc<PluginLinesDoc>("plugin-lines"),
-                    }}
-                  />
-                )}
+                <SimulationFindingsProvider>
+                  <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
+                  {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
+                  <CalcJob projectId={projectId} />
+                  {/* The agents in the project read the checks and console messages this page shows. */}
+                  {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
+                  {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
+                  {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
+                  {project && !STATIC_VIEWER && (
+                    <ClimateKeeper
+                      place={climateAt}
+                      bbox={areaView?.bbox}
+                      polygons={areaView?.polygons}
+                      preferences={preferences}
+                      onPreferences={
+                        editable && drawings.loaded
+                          ? (d: PreferencesDoc) => drawings.set("preferences", d)
+                          : undefined
+                      }
+                    />
+                  )}
+                  {project && (
+                    <StopSpacingChecks
+                      streetLines={streetLines}
+                      railway={railway}
+                      values={preferences?.values}
+                    />
+                  )}
+                  {project && (
+                    <TransferWalkChecks
+                      streetLines={streetLines}
+                      railway={railway}
+                      values={preferences?.values}
+                    />
+                  )}
+                  {project && <PlatformWidthChecks railway={railway} values={designValues} />}
+                  {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
+                  {project && <BrtChecks streetLines={streetLines} />}
+                  {project && (
+                    <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
+                  )}
+                  {areaView && (
+                    <AreaChecks
+                      polygons={areaView.polygons}
+                      docs={{
+                        streetLines,
+                        railway,
+                        depots: depotsDoc,
+                        cargoBike: drawings.doc<CargoBikeDoc>("cargo-bike"),
+                        pluginLines: drawings.doc<PluginLinesDoc>("plugin-lines"),
+                      }}
+                    />
+                  )}
+                </SimulationFindingsProvider>
               </JobsProvider>
             </ChecksProvider>
           </CommentsProvider>

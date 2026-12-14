@@ -76,11 +76,17 @@ import { sameAnchor } from "../src/features/railways/editorState";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { consoleText, withConsole } from "./console";
-import { ChecksProvider } from "../src/shell/checks";
+import { type CheckGroup, ChecksProvider, useCheckGroups } from "../src/shell/checks";
+import { useEffect } from "react";
 import { metres } from "../src/features/railways/mapLayers";
 import { clearPlaces, publishPlaces } from "../src/features/naming/registry";
 import { fmtM, fmtTime, shiftLevel } from "../src/features/railways/modes";
 import { RailwayEditor } from "../src/features/railways/RailwayEditor";
+import type { ReplayProblem } from "../src/features/capacity/replayFixes";
+import {
+  SimulationFindingsProvider,
+  useSetSimulationFindings,
+} from "../src/features/capacity/simulationFindings";
 import { AlignmentExports } from "../src/features/railways/AlignmentExports";
 import { TrackImport } from "../src/features/railways/TrackImport";
 import { ChecksSection } from "../src/features/railways/RailNetworkSections";
@@ -2633,6 +2639,67 @@ describe("Railway editor", () => {
     act(() => handlers.get("mousemove")!(ev(at(60, 560))));
     await act(async () => await new Promise((r) => setTimeout(r, 1000)));
     expect(bell()).toMatch(/Checks: 0 errors/);
+  });
+
+  it("lists what the last simulation replay found about the railway's lines among its checks", async () => {
+    const found: ReplayProblem[] = [
+      {
+        kind: "collision",
+        vehicle: "S1 1 + S1 2",
+        t: 8 * 3600 + 30,
+        at: ORIGIN,
+        fixed: false,
+        detail: "",
+        plan: ["rail:s1"],
+      },
+      {
+        kind: "tooFast",
+        vehicle: "Bus 1",
+        t: 8 * 3600,
+        at: null,
+        fixed: true,
+        detail: "",
+        plan: ["street:a"],
+      },
+    ];
+    function Found() {
+      const set = useSetSimulationFindings();
+      useEffect(() => set(found), [set]);
+      return null;
+    }
+    let groups: CheckGroup[] = [];
+    function Groups() {
+      groups = useCheckGroups();
+      return null;
+    }
+    const { map } = fakeMap();
+    render(
+      <ChecksProvider>
+        <SimulationFindingsProvider>
+          <Found />
+          <Groups />
+          {withConsole(
+            <RailwayEditor
+              map={map}
+              fetchTile={() => Promise.reject(new Error("offline"))}
+              loadEngine={loadRailEngine}
+              initial={twoStations()}
+            />,
+          )}
+        </SimulationFindingsProvider>
+      </ChecksProvider>,
+    );
+    await waitFor(() =>
+      expect(
+        groups.find((g) => g.source === "rail")?.items.map((i) => [i.severity, i.text, i.detail]),
+      ).toContainEqual([
+        "warning",
+        "S1 1 + S1 2 run into each other at 08:00:30.",
+        "Replay on the map · Not fixed: the replay still shows it.",
+      ]),
+    );
+    // A street line's finding is not the railway's.
+    expect(groups.find((g) => g.source === "rail")!.items.some((i) => i.text.includes("Bus 1"))).toBe(false);
   });
 
   it("adds a single-track stretch to a double track, built without its second track there (B091)", async () => {

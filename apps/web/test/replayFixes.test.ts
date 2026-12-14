@@ -124,4 +124,14 @@ describe("check and fix", () => {
     expect(hit?.vehicle).toMatch(/Line 2 [34] \+ Line 2 [34]/);
     expect(hit?.fixed).toBe(false);
   });
+
+  it("says which planned line each problem is about, once for two vehicles of one line", () => {
+    const r = replay([sample(0, 30), sample(10, 30)], "rail");
+    r.vehicles.push({ ...r.vehicles[0]!, id: "rail:1", number: 4, s: [...r.vehicles[0]!.s] });
+    const base = { paths: () => null, topKmh: () => undefined, isRail: () => true };
+    const found = checkAndFix(r, { ...base, planLine: (line) => `rail:L${line}` });
+    expect(found.find((p) => p.kind === "collision")?.plan).toEqual([`rail:L${r.vehicles[0]!.line}`]);
+    // Without a planned line: nothing said.
+    expect(checkAndFix(r, base).find((p) => p.kind === "collision")?.plan).toBeUndefined();
+  });
 });
