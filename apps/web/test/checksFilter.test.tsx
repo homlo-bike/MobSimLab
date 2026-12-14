@@ -15,7 +15,7 @@ function Tool({ source, items }: { source: string; items: CheckItem[] }) {
 
 function page(rail: CheckItem[], street: CheckItem[]) {
   return (
-    <MessageConsoleProvider on agents={false}>
+    <MessageConsoleProvider on kinds={undefined} agents={false}>
       <ChecksProvider>
         <Tool source="Railway" items={rail} />
         <Tool source="Street line" items={street} />
