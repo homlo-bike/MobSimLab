@@ -1574,11 +1574,14 @@ export const editorsIt = {
   "agents.guide.other": "Altro",
   "agents.guide.claude.help": "In Claude, aggiungi un connettore personalizzato con questo indirizzo.",
   "agents.guide.claudeCode.help": "Esegui questo in un terminale.",
-  "agents.guide.chatgpt.help": "Attiva la modalità sviluppatore, poi aggiungi un connettore con questo indirizzo.",
+  "agents.guide.chatgpt.help":
+    "Attiva la modalità sviluppatore, poi aggiungi un connettore con questo indirizzo.",
   "agents.guide.geminiCli.help": "Aggiungi questo a ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Aggiungi questo a opencode.json. Funziona con OpenRouter, OpenAI e altri fornitori.",
+  "agents.guide.opencode.help":
+    "Aggiungi questo a opencode.json. Funziona con OpenRouter, OpenAI e altri fornitori.",
   "agents.guide.copy": "Copia configurazione",
-  "agents.guide.other.help": "Invia un token di accesso personale come intestazione Bearer a questo indirizzo.",
+  "agents.guide.other.help":
+    "Invia un token di accesso personale come intestazione Bearer a questo indirizzo.",
   "agents.connected": "Collegati",
   "agents.connectedTitle": "Agenti e token collegati",
   "agents.nothing": "Ancora niente di collegato.",

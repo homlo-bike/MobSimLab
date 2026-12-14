@@ -1573,7 +1573,8 @@ export const editorsUz = {
   "agents.guide.claudeCode.help": "Buni terminalda ishga tushiring.",
   "agents.guide.chatgpt.help": "Dasturchi rejimini yoqing, so'ng shu manzil bilan konnektor qo'shing.",
   "agents.guide.geminiCli.help": "Buni ~/.gemini/settings.json fayliga qo'shing.",
-  "agents.guide.opencode.help": "Buni opencode.json fayliga qo'shing. OpenRouter, OpenAI va boshqa provayderlar bilan ishlaydi.",
+  "agents.guide.opencode.help":
+    "Buni opencode.json fayliga qo'shing. OpenRouter, OpenAI va boshqa provayderlar bilan ishlaydi.",
   "agents.guide.copy": "Sozlamani nusxalash",
   "agents.guide.other.help": "Shaxsiy kirish tokenini Bearer sarlavhasi sifatida shu manzilga yuboring.",
   "agents.connected": "Ulangan agentlar",

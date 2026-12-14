@@ -1506,7 +1506,8 @@ export const editorsVi = {
     "Chỉ vai trò người chỉnh sửa trở lên mới có thể kết nối tác tử AI. Hãy xin quản trị viên vai trò người chỉnh sửa.",
   "agents.connect": "Kết nối",
   "agents.connectTitle": "Kết nối AI của bạn",
-  "agents.connectHelp": "Chọn ứng dụng AI và sao chép thiết lập của nó. AI chạy trên tài khoản của chính bạn.",
+  "agents.connectHelp":
+    "Chọn ứng dụng AI và sao chép thiết lập của nó. AI chạy trên tài khoản của chính bạn.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1517,7 +1518,8 @@ export const editorsVi = {
   "agents.guide.claudeCode.help": "Chạy lệnh này trong terminal.",
   "agents.guide.chatgpt.help": "Bật chế độ nhà phát triển, rồi thêm một trình kết nối với địa chỉ này.",
   "agents.guide.geminiCli.help": "Thêm phần này vào ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Thêm phần này vào opencode.json. Dùng được với OpenRouter, OpenAI và các nhà cung cấp khác.",
+  "agents.guide.opencode.help":
+    "Thêm phần này vào opencode.json. Dùng được với OpenRouter, OpenAI và các nhà cung cấp khác.",
   "agents.guide.copy": "Sao chép thiết lập",
   "agents.guide.other.help": "Gửi mã truy cập cá nhân dưới dạng tiêu đề Bearer đến địa chỉ này.",
   "agents.connected": "Đã kết nối",

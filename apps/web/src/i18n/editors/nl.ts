@@ -1568,7 +1568,8 @@ export const editorsNl = {
   "agents.guide.claudeCode.help": "Voer dit uit in een terminal.",
   "agents.guide.chatgpt.help": "Zet de ontwikkelaarsmodus aan en voeg dan een connector met dit adres toe.",
   "agents.guide.geminiCli.help": "Voeg dit toe aan ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Voeg dit toe aan opencode.json. Werkt met OpenRouter, OpenAI en andere aanbieders.",
+  "agents.guide.opencode.help":
+    "Voeg dit toe aan opencode.json. Werkt met OpenRouter, OpenAI en andere aanbieders.",
   "agents.guide.copy": "Instelling kopiëren",
   "agents.guide.other.help": "Stuur een persoonlijk toegangstoken als Bearer-header naar dit adres.",
   "agents.connected": "Gekoppelde agents",

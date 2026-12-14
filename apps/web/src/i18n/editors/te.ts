@@ -1550,7 +1550,8 @@ export const editorsTe = {
   "agents.guide.claudeCode.help": "దీన్ని టెర్మినల్‌లో రన్ చేయండి.",
   "agents.guide.chatgpt.help": "డెవలపర్ మోడ్‌ను ఆన్ చేసి, ఆపై ఈ చిరునామాతో కనెక్టర్‌ను జోడించండి.",
   "agents.guide.geminiCli.help": "దీన్ని ~/.gemini/settings.jsonకు జోడించండి.",
-  "agents.guide.opencode.help": "దీన్ని opencode.jsonకు జోడించండి. OpenRouter, OpenAI మరియు ఇతర ప్రొవైడర్లతో పనిచేస్తుంది.",
+  "agents.guide.opencode.help":
+    "దీన్ని opencode.jsonకు జోడించండి. OpenRouter, OpenAI మరియు ఇతర ప్రొవైడర్లతో పనిచేస్తుంది.",
   "agents.guide.copy": "సెటప్ కాపీ చేయి",
   "agents.guide.other.help": "వ్యక్తిగత యాక్సెస్ టోకెన్‌ను Bearer హెడర్‌గా ఈ చిరునామాకు పంపండి.",
   "agents.connected": "అనుసంధానించిన ఏజెంట్లు",

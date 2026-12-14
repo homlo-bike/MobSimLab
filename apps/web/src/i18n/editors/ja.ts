@@ -1496,7 +1496,8 @@ export const editorsJa = {
   "agents.guide.claudeCode.help": "これをターミナルで実行してください。",
   "agents.guide.chatgpt.help": "開発者モードをオンにしてから、このアドレスのコネクタを追加してください。",
   "agents.guide.geminiCli.help": "これを ~/.gemini/settings.json に追加してください。",
-  "agents.guide.opencode.help": "これを opencode.json に追加してください。OpenRouter、OpenAI などのプロバイダーで使えます。",
+  "agents.guide.opencode.help":
+    "これを opencode.json に追加してください。OpenRouter、OpenAI などのプロバイダーで使えます。",
   "agents.guide.copy": "設定をコピー",
   "agents.guide.other.help": "個人用アクセストークンを Bearer ヘッダーとしてこのアドレスに送信してください。",
   "agents.connected": "接続済みエージェント",

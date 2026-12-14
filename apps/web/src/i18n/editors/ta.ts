@@ -1582,7 +1582,8 @@ export const editorsTa = {
     "திருத்துநர் மற்றும் அதற்கு மேற்பட்ட பங்குகள் மட்டுமே AI முகவர்களை இணைக்க முடியும். நிர்வாகியிடம் திருத்துநர் பங்கைக் கேளுங்கள்.",
   "agents.connect": "இணை",
   "agents.connectTitle": "உங்கள் AI-ஐ இணைக்கவும்",
-  "agents.connectHelp": "உங்கள் AI செயலியைத் தேர்ந்தெடுத்து அதன் அமைப்பை நகலெடுக்கவும். AI உங்கள் சொந்தக் கணக்கில் இயங்குகிறது.",
+  "agents.connectHelp":
+    "உங்கள் AI செயலியைத் தேர்ந்தெடுத்து அதன் அமைப்பை நகலெடுக்கவும். AI உங்கள் சொந்தக் கணக்கில் இயங்குகிறது.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1591,9 +1592,11 @@ export const editorsTa = {
   "agents.guide.other": "மற்றவை",
   "agents.guide.claude.help": "Claude-இல் இந்த முகவரியுடன் ஒரு தனிப்பயன் இணைப்பியைச் சேர்க்கவும்.",
   "agents.guide.claudeCode.help": "இதை ஒரு டெர்மினலில் இயக்கவும்.",
-  "agents.guide.chatgpt.help": "டெவலப்பர் பயன்முறையை இயக்கி, பின்னர் இந்த முகவரியுடன் ஒரு இணைப்பியைச் சேர்க்கவும்.",
+  "agents.guide.chatgpt.help":
+    "டெவலப்பர் பயன்முறையை இயக்கி, பின்னர் இந்த முகவரியுடன் ஒரு இணைப்பியைச் சேர்க்கவும்.",
   "agents.guide.geminiCli.help": "இதை ~/.gemini/settings.json-இல் சேர்க்கவும்.",
-  "agents.guide.opencode.help": "இதை opencode.json-இல் சேர்க்கவும். OpenRouter, OpenAI மற்றும் பிற வழங்குநர்களுடன் வேலை செய்யும்.",
+  "agents.guide.opencode.help":
+    "இதை opencode.json-இல் சேர்க்கவும். OpenRouter, OpenAI மற்றும் பிற வழங்குநர்களுடன் வேலை செய்யும்.",
   "agents.guide.copy": "அமைப்பை நகலெடு",
   "agents.guide.other.help": "ஒரு தனிப்பட்ட அணுகல் டோக்கனை Bearer தலைப்பாக இந்த முகவரிக்கு அனுப்பவும்.",
   "agents.connected": "இணைக்கப்பட்ட முகவர்கள்",

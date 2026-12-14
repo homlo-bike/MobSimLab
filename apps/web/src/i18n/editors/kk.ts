@@ -1557,7 +1557,8 @@ export const editorsKk = {
   "agents.guide.claudeCode.help": "Мұны терминалда іске қосыңыз.",
   "agents.guide.chatgpt.help": "Әзірлеуші режимін қосып, содан кейін осы мекенжаймен коннектор қосыңыз.",
   "agents.guide.geminiCli.help": "Мұны ~/.gemini/settings.json файлына қосыңыз.",
-  "agents.guide.opencode.help": "Мұны opencode.json файлына қосыңыз. OpenRouter, OpenAI және басқа провайдерлермен жұмыс істейді.",
+  "agents.guide.opencode.help":
+    "Мұны opencode.json файлына қосыңыз. OpenRouter, OpenAI және басқа провайдерлермен жұмыс істейді.",
   "agents.guide.copy": "Баптауды көшіру",
   "agents.guide.other.help": "Жеке қолжетімділік токенін Bearer тақырыбы ретінде осы мекенжайға жіберіңіз.",
   "agents.connected": "Қосылған агенттер",

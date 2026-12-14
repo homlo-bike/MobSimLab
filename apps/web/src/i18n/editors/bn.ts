@@ -1530,7 +1530,8 @@ export const editorsBn = {
   "agents.guide.claudeCode.help": "এটি একটি টার্মিনালে চালান।",
   "agents.guide.chatgpt.help": "ডেভেলপার মোড চালু করুন, তারপর এই ঠিকানা দিয়ে একটি কানেক্টর যোগ করুন।",
   "agents.guide.geminiCli.help": "এটি ~/.gemini/settings.json-এ যোগ করুন।",
-  "agents.guide.opencode.help": "এটি opencode.json-এ যোগ করুন। OpenRouter, OpenAI এবং অন্যান্য প্রদানকারীর সাথে কাজ করে।",
+  "agents.guide.opencode.help":
+    "এটি opencode.json-এ যোগ করুন। OpenRouter, OpenAI এবং অন্যান্য প্রদানকারীর সাথে কাজ করে।",
   "agents.guide.copy": "সেটআপ কপি করুন",
   "agents.guide.other.help": "একটি ব্যক্তিগত অ্যাক্সেস টোকেন Bearer হেডার হিসেবে এই ঠিকানায় পাঠান।",
   "agents.connected": "সংযুক্ত এজেন্ট",

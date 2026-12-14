@@ -1585,7 +1585,8 @@ export const editorsZu = {
     "AbaHleli nabangaphezulu kuphela abangaxhuma ama-ejenti e-AI. Cela umlawuli indima yoMhleli.",
   "agents.connect": "Xhuma",
   "agents.connectTitle": "Xhuma i-AI yakho",
-  "agents.connectHelp": "Khetha uhlelo lwakho lwe-AI bese ukopisha ukusetha kwalo. I-AI isebenza nge-akhawunti yakho.",
+  "agents.connectHelp":
+    "Khetha uhlelo lwakho lwe-AI bese ukopisha ukusetha kwalo. I-AI isebenza nge-akhawunti yakho.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1596,9 +1597,11 @@ export const editorsZu = {
   "agents.guide.claudeCode.help": "Sebenzisa lokhu kutheminali.",
   "agents.guide.chatgpt.help": "Vula imodi yonjiniyela, bese wengeza isixhumi ngaleli kheli.",
   "agents.guide.geminiCli.help": "Engeza lokhu ku-~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Engeza lokhu ku-opencode.json. Kusebenza ne-OpenRouter, i-OpenAI nabanye abahlinzeki.",
+  "agents.guide.opencode.help":
+    "Engeza lokhu ku-opencode.json. Kusebenza ne-OpenRouter, i-OpenAI nabanye abahlinzeki.",
   "agents.guide.copy": "Kopisha ukusetha",
-  "agents.guide.other.help": "Thumela ithokheni yokufinyelela yomuntu siqu njenge-header ye-Bearer kuleli kheli.",
+  "agents.guide.other.help":
+    "Thumela ithokheni yokufinyelela yomuntu siqu njenge-header ye-Bearer kuleli kheli.",
   "agents.connected": "Ama-ejenti axhunyiwe",
   "agents.connectedTitle": "Ama-ejenti namathokheni axhunyiwe",
   "agents.nothing": "Akukho okuxhunyiwe okwamanje.",

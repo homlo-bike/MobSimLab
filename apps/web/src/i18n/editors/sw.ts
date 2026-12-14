@@ -1553,7 +1553,8 @@ export const editorsSw = {
     "Ni Wahariri na zaidi tu wanaoweza kuunganisha mawakala wa AI. Mwombe msimamizi jukumu la Mhariri.",
   "agents.connect": "Unganisha",
   "agents.connectTitle": "Unganisha AI yako",
-  "agents.connectHelp": "Chagua programu yako ya AI na unakili mipangilio yake. AI inaendeshwa kwa akaunti yako mwenyewe.",
+  "agents.connectHelp":
+    "Chagua programu yako ya AI na unakili mipangilio yake. AI inaendeshwa kwa akaunti yako mwenyewe.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1564,7 +1565,8 @@ export const editorsSw = {
   "agents.guide.claudeCode.help": "Endesha hii kwenye terminal.",
   "agents.guide.chatgpt.help": "Washa hali ya msanidi programu, kisha ongeza kiunganishi chenye anwani hii.",
   "agents.guide.geminiCli.help": "Ongeza hii kwenye ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Ongeza hii kwenye opencode.json. Inafanya kazi na OpenRouter, OpenAI na watoa huduma wengine.",
+  "agents.guide.opencode.help":
+    "Ongeza hii kwenye opencode.json. Inafanya kazi na OpenRouter, OpenAI na watoa huduma wengine.",
   "agents.guide.copy": "Nakili mipangilio",
   "agents.guide.other.help": "Tuma tokeni ya ufikiaji binafsi kama kichwa cha Bearer kwa anwani hii.",
   "agents.connected": "Mawakala waliounganishwa",

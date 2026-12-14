@@ -1610,7 +1610,8 @@ export const editorsUk = {
     "Під'єднувати ШІ-агентів можуть лише ролі редактора й вище. Попросіть адміністратора про роль редактора.",
   "agents.connect": "Під'єднати",
   "agents.connectTitle": "Під'єднати ШІ",
-  "agents.connectHelp": "Виберіть застосунок ШІ та скопіюйте його налаштування. ШІ працює у вашому власному обліковому записі.",
+  "agents.connectHelp":
+    "Виберіть застосунок ШІ та скопіюйте його налаштування. ШІ працює у вашому власному обліковому записі.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1621,7 +1622,8 @@ export const editorsUk = {
   "agents.guide.claudeCode.help": "Виконайте це в терміналі.",
   "agents.guide.chatgpt.help": "Увімкніть режим розробника, потім додайте конектор з цією адресою.",
   "agents.guide.geminiCli.help": "Додайте це до ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Додайте це до opencode.json. Працює з OpenRouter, OpenAI та іншими постачальниками.",
+  "agents.guide.opencode.help":
+    "Додайте це до opencode.json. Працює з OpenRouter, OpenAI та іншими постачальниками.",
   "agents.guide.copy": "Копіювати налаштування",
   "agents.guide.other.help": "Надішліть особистий токен доступу як заголовок Bearer на цю адресу.",
   "agents.connected": "Під'єднано",

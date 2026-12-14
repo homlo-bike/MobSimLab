@@ -1517,7 +1517,8 @@ export const editorsYo = {
   "agents.guide.claudeCode.help": "Ṣiṣẹ́ èyí nínú tẹ́mínà.",
   "agents.guide.chatgpt.help": "Tan ipò olùgbéejáde, lẹ́yìn náà ṣàfikún asopọ pẹ̀lú àdírẹ́sì yìí.",
   "agents.guide.geminiCli.help": "Ṣàfikún èyí sí ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Ṣàfikún èyí sí opencode.json. Ó ń ṣiṣẹ́ pẹ̀lú OpenRouter, OpenAI àti àwọn olùpèsè míì.",
+  "agents.guide.opencode.help":
+    "Ṣàfikún èyí sí opencode.json. Ó ń ṣiṣẹ́ pẹ̀lú OpenRouter, OpenAI àti àwọn olùpèsè míì.",
   "agents.guide.copy": "Da ètò kọ",
   "agents.guide.other.help": "Fi àmì ìwọlé ti ara ẹni ránṣẹ́ gẹ́gẹ́ bí àkọlé Bearer sí àdírẹ́sì yìí.",
   "agents.connected": "Àwọn aṣojú tí a so pọ̀",

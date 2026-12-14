@@ -1531,7 +1531,8 @@ export const editorsUr = {
     "صرف مدیر اور اس سے اوپر کے کردار AI ایجنٹس جوڑ سکتے ہیں۔ منتظم سے مدیر کا کردار مانگیں۔",
   "agents.connect": "جوڑیں",
   "agents.connectTitle": "اپنا اے آئی جوڑیں",
-  "agents.connectHelp": "اپنی اے آئی ایپ چنیں اور اس کا سیٹ اپ کاپی کریں۔ اے آئی آپ کے اپنے اکاؤنٹ پر چلتی ہے۔",
+  "agents.connectHelp":
+    "اپنی اے آئی ایپ چنیں اور اس کا سیٹ اپ کاپی کریں۔ اے آئی آپ کے اپنے اکاؤنٹ پر چلتی ہے۔",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1542,7 +1543,8 @@ export const editorsUr = {
   "agents.guide.claudeCode.help": "اسے ٹرمینل میں چلائیں۔",
   "agents.guide.chatgpt.help": "ڈویلپر موڈ آن کریں، پھر اس پتے کے ساتھ ایک کنیکٹر شامل کریں۔",
   "agents.guide.geminiCli.help": "اسے ~/.gemini/settings.json میں شامل کریں۔",
-  "agents.guide.opencode.help": "اسے opencode.json میں شامل کریں۔ OpenRouter، OpenAI اور دیگر فراہم کنندگان کے ساتھ کام کرتا ہے۔",
+  "agents.guide.opencode.help":
+    "اسے opencode.json میں شامل کریں۔ OpenRouter، OpenAI اور دیگر فراہم کنندگان کے ساتھ کام کرتا ہے۔",
   "agents.guide.copy": "سیٹ اپ کاپی کریں",
   "agents.guide.other.help": "ذاتی رسائی ٹوکن کو Bearer ہیڈر کے طور پر اس پتے پر بھیجیں۔",
   "agents.connected": "جڑے ایجنٹس",

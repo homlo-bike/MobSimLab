@@ -1565,7 +1565,8 @@ export const editorsPt = {
   "agents.guide.claudeCode.help": "Execute isto em um terminal.",
   "agents.guide.chatgpt.help": "Ative o modo de desenvolvedor e adicione um conector com este endereço.",
   "agents.guide.geminiCli.help": "Adicione isto a ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Adicione isto a opencode.json. Funciona com OpenRouter, OpenAI e outros provedores.",
+  "agents.guide.opencode.help":
+    "Adicione isto a opencode.json. Funciona com OpenRouter, OpenAI e outros provedores.",
   "agents.guide.copy": "Copiar configuração",
   "agents.guide.other.help": "Envie um token de acesso pessoal como cabeçalho Bearer para este endereço.",
   "agents.connected": "Agentes conectados",

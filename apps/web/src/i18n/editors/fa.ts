@@ -1506,7 +1506,8 @@ export const editorsFa = {
     "فقط نقش ویرایشگر و بالاتر می‌تواند عامل هوش مصنوعی وصل کند. از مدیر نقش ویرایشگر بخواهید.",
   "agents.connect": "اتصال",
   "agents.connectTitle": "هوش مصنوعی خود را وصل کنید",
-  "agents.connectHelp": "برنامه هوش مصنوعی خود را انتخاب کنید و تنظیمات آن را کپی کنید. هوش مصنوعی با حساب خودتان اجرا می‌شود.",
+  "agents.connectHelp":
+    "برنامه هوش مصنوعی خود را انتخاب کنید و تنظیمات آن را کپی کنید. هوش مصنوعی با حساب خودتان اجرا می‌شود.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1517,7 +1518,8 @@ export const editorsFa = {
   "agents.guide.claudeCode.help": "این را در ترمینال اجرا کنید.",
   "agents.guide.chatgpt.help": "حالت توسعه‌دهنده را روشن کنید، سپس یک اتصال‌دهنده با این نشانی اضافه کنید.",
   "agents.guide.geminiCli.help": "این را به ~/.gemini/settings.json اضافه کنید.",
-  "agents.guide.opencode.help": "این را به opencode.json اضافه کنید. با OpenRouter، OpenAI و ارائه‌دهندگان دیگر کار می‌کند.",
+  "agents.guide.opencode.help":
+    "این را به opencode.json اضافه کنید. با OpenRouter، OpenAI و ارائه‌دهندگان دیگر کار می‌کند.",
   "agents.guide.copy": "کپی تنظیمات",
   "agents.guide.other.help": "یک توکن دسترسی شخصی را به‌صورت سرآیند Bearer به این نشانی بفرستید.",
   "agents.connected": "متصل",

@@ -1582,7 +1582,8 @@ export const editorsEn = {
   "agents.guide.claudeCode.help": "Run this in a terminal.",
   "agents.guide.chatgpt.help": "Turn on developer mode, then add a connector with this address.",
   "agents.guide.geminiCli.help": "Add this to ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Add this to opencode.json. Works with OpenRouter, OpenAI and other providers.",
+  "agents.guide.opencode.help":
+    "Add this to opencode.json. Works with OpenRouter, OpenAI and other providers.",
   "agents.guide.copy": "Copy setup",
   "agents.guide.other.help": "Send a personal access token as a Bearer header to this address.",
   "agents.connected": "Connected agents",

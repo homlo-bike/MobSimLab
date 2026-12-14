@@ -1558,7 +1558,8 @@ export const editorsId = {
   "agents.guide.claudeCode.help": "Jalankan ini di terminal.",
   "agents.guide.chatgpt.help": "Aktifkan mode pengembang, lalu tambahkan konektor dengan alamat ini.",
   "agents.guide.geminiCli.help": "Tambahkan ini ke ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Tambahkan ini ke opencode.json. Berfungsi dengan OpenRouter, OpenAI, dan penyedia lain.",
+  "agents.guide.opencode.help":
+    "Tambahkan ini ke opencode.json. Berfungsi dengan OpenRouter, OpenAI, dan penyedia lain.",
   "agents.guide.copy": "Salin pengaturan",
   "agents.guide.other.help": "Kirim token akses pribadi sebagai header Bearer ke alamat ini.",
   "agents.connected": "Terhubung",

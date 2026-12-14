@@ -1583,18 +1583,22 @@ export const editorsDe = {
     "Nur Bearbeitende und höher können KI-Agenten verbinden. Bitten Sie eine Administratorin oder einen Administrator um die Rolle.",
   "agents.connect": "Verbinden",
   "agents.connectTitle": "Ihre KI verbinden",
-  "agents.connectHelp": "Wählen Sie Ihre KI-App und kopieren Sie ihre Einrichtung. Die KI läuft über Ihr eigenes Konto.",
+  "agents.connectHelp":
+    "Wählen Sie Ihre KI-App und kopieren Sie ihre Einrichtung. Die KI läuft über Ihr eigenes Konto.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
   "agents.guide.geminiCli": "Gemini CLI",
   "agents.guide.opencode": "OpenCode",
   "agents.guide.other": "Andere",
-  "agents.guide.claude.help": "Fügen Sie in Claude einen benutzerdefinierten Connector mit dieser Adresse hinzu.",
+  "agents.guide.claude.help":
+    "Fügen Sie in Claude einen benutzerdefinierten Connector mit dieser Adresse hinzu.",
   "agents.guide.claudeCode.help": "Führen Sie dies in einem Terminal aus.",
-  "agents.guide.chatgpt.help": "Schalten Sie den Entwicklermodus ein und fügen Sie dann einen Connector mit dieser Adresse hinzu.",
+  "agents.guide.chatgpt.help":
+    "Schalten Sie den Entwicklermodus ein und fügen Sie dann einen Connector mit dieser Adresse hinzu.",
   "agents.guide.geminiCli.help": "Fügen Sie dies zu ~/.gemini/settings.json hinzu.",
-  "agents.guide.opencode.help": "Fügen Sie dies zu opencode.json hinzu. Funktioniert mit OpenRouter, OpenAI und anderen Anbietern.",
+  "agents.guide.opencode.help":
+    "Fügen Sie dies zu opencode.json hinzu. Funktioniert mit OpenRouter, OpenAI und anderen Anbietern.",
   "agents.guide.copy": "Einrichtung kopieren",
   "agents.guide.other.help": "Senden Sie ein persönliches Zugriffstoken als Bearer-Header an diese Adresse.",
   "agents.connected": "Verbundene Agenten",

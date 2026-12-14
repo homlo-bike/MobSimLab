@@ -1516,7 +1516,8 @@ export const editorsIg = {
   "agents.guide.claudeCode.help": "Mee nke a na tọminal.",
   "agents.guide.chatgpt.help": "Gbanye ọnọdụ onye mmepe, wee tinye njikọ nwere adreesị a.",
   "agents.guide.geminiCli.help": "Tinye nke a na ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Tinye nke a na opencode.json. Ọ na-arụ ọrụ na OpenRouter, OpenAI na ndị ọzọ na-enye ọrụ.",
+  "agents.guide.opencode.help":
+    "Tinye nke a na opencode.json. Ọ na-arụ ọrụ na OpenRouter, OpenAI na ndị ọzọ na-enye ọrụ.",
   "agents.guide.copy": "Depụta ntọala",
   "agents.guide.other.help": "Ziga tokin nnweta nkeonwe dịka isi Bearer gaa na adreesị a.",
   "agents.connected": "Ndị nnọchite ejikọrọ",

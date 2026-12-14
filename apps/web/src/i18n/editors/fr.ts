@@ -1582,7 +1582,8 @@ export const editorsFr = {
     "Seuls les éditeurs et au-delà peuvent connecter des agents IA. Demandez le rôle à un administrateur.",
   "agents.connect": "Connecter",
   "agents.connectTitle": "Connecter votre IA",
-  "agents.connectHelp": "Choisissez votre app d'IA et copiez sa configuration. L'IA fonctionne avec votre propre compte.",
+  "agents.connectHelp":
+    "Choisissez votre app d'IA et copiez sa configuration. L'IA fonctionne avec votre propre compte.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1593,7 +1594,8 @@ export const editorsFr = {
   "agents.guide.claudeCode.help": "Exécutez ceci dans un terminal.",
   "agents.guide.chatgpt.help": "Activez le mode développeur, puis ajoutez un connecteur avec cette adresse.",
   "agents.guide.geminiCli.help": "Ajoutez ceci à ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Ajoutez ceci à opencode.json. Fonctionne avec OpenRouter, OpenAI et d'autres fournisseurs.",
+  "agents.guide.opencode.help":
+    "Ajoutez ceci à opencode.json. Fonctionne avec OpenRouter, OpenAI et d'autres fournisseurs.",
   "agents.guide.copy": "Copier la config",
   "agents.guide.other.help": "Envoyez un jeton d'accès personnel comme en-tête Bearer à cette adresse.",
   "agents.connected": "Agents connectés",

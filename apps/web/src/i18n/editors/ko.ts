@@ -1491,7 +1491,8 @@ export const editorsKo = {
   "agents.guide.claudeCode.help": "터미널에서 실행하세요.",
   "agents.guide.chatgpt.help": "개발자 모드를 켠 다음 이 주소로 커넥터를 추가하세요.",
   "agents.guide.geminiCli.help": "이 내용을 ~/.gemini/settings.json에 추가하세요.",
-  "agents.guide.opencode.help": "이 내용을 opencode.json에 추가하세요. OpenRouter, OpenAI 및 다른 제공업체와 함께 작동합니다.",
+  "agents.guide.opencode.help":
+    "이 내용을 opencode.json에 추가하세요. OpenRouter, OpenAI 및 다른 제공업체와 함께 작동합니다.",
   "agents.guide.copy": "설정 복사",
   "agents.guide.other.help": "개인 액세스 토큰을 Bearer 헤더로 이 주소에 보내세요.",
   "agents.connected": "연결된 에이전트",

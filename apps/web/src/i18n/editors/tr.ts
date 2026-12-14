@@ -1517,7 +1517,8 @@ export const editorsTr = {
     "Yalnızca düzenleyici ve üstü roller yapay zekâ ajanı bağlayabilir. Bir yöneticiden düzenleyici rolü isteyin.",
   "agents.connect": "Bağla",
   "agents.connectTitle": "Yapay zekânı bağla",
-  "agents.connectHelp": "Yapay zekâ uygulamanı seç ve kurulumunu kopyala. Yapay zekâ kendi hesabınla çalışır.",
+  "agents.connectHelp":
+    "Yapay zekâ uygulamanı seç ve kurulumunu kopyala. Yapay zekâ kendi hesabınla çalışır.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1528,7 +1529,8 @@ export const editorsTr = {
   "agents.guide.claudeCode.help": "Bunu bir terminalde çalıştır.",
   "agents.guide.chatgpt.help": "Geliştirici modunu aç, sonra bu adresle bir bağlayıcı ekle.",
   "agents.guide.geminiCli.help": "Bunu ~/.gemini/settings.json dosyasına ekle.",
-  "agents.guide.opencode.help": "Bunu opencode.json dosyasına ekle. OpenRouter, OpenAI ve diğer sağlayıcılarla çalışır.",
+  "agents.guide.opencode.help":
+    "Bunu opencode.json dosyasına ekle. OpenRouter, OpenAI ve diğer sağlayıcılarla çalışır.",
   "agents.guide.copy": "Kurulumu kopyala",
   "agents.guide.other.help": "Kişisel erişim belirtecini Bearer başlığı olarak bu adrese gönder.",
   "agents.connected": "Bağlı",

@@ -1554,7 +1554,8 @@ export const editorsHa = {
   "agents.guide.claudeCode.help": "Gudanar da wannan a cikin tasha.",
   "agents.guide.chatgpt.help": "Kunna yanayin mai haɓakawa, sannan ƙara mahaɗi da wannan adireshin.",
   "agents.guide.geminiCli.help": "Ƙara wannan zuwa ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Ƙara wannan zuwa opencode.json. Yana aiki da OpenRouter, OpenAI da sauran masu bayarwa.",
+  "agents.guide.opencode.help":
+    "Ƙara wannan zuwa opencode.json. Yana aiki da OpenRouter, OpenAI da sauran masu bayarwa.",
   "agents.guide.copy": "Kwafi saiti",
   "agents.guide.other.help": "Aika alamar shiga ta sirri a matsayin kan Bearer zuwa wannan adireshin.",
   "agents.connected": "Wakilan da aka haɗa",

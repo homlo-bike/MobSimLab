@@ -1547,7 +1547,8 @@ export const editorsHi = {
   "agents.guide.claudeCode.help": "इसे टर्मिनल में चलाएँ।",
   "agents.guide.chatgpt.help": "डेवलपर मोड चालू करें, फिर इस पते के साथ एक कनेक्टर जोड़ें।",
   "agents.guide.geminiCli.help": "इसे ~/.gemini/settings.json में जोड़ें।",
-  "agents.guide.opencode.help": "इसे opencode.json में जोड़ें। OpenRouter, OpenAI और अन्य प्रदाताओं के साथ काम करता है।",
+  "agents.guide.opencode.help":
+    "इसे opencode.json में जोड़ें। OpenRouter, OpenAI और अन्य प्रदाताओं के साथ काम करता है।",
   "agents.guide.copy": "सेटअप कॉपी करें",
   "agents.guide.other.help": "एक व्यक्तिगत एक्सेस टोकन को Bearer हेडर के रूप में इस पते पर भेजें।",
   "agents.connected": "जुड़े हुए एजेंट",

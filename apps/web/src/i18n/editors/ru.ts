@@ -1608,7 +1608,8 @@ export const editorsRu = {
     "Подключать ИИ-агентов могут только редакторы и выше. Попросите эту роль у администратора.",
   "agents.connect": "Подключение",
   "agents.connectTitle": "Подключить ИИ",
-  "agents.connectHelp": "Выберите приложение ИИ и скопируйте его настройку. ИИ работает в вашем собственном аккаунте.",
+  "agents.connectHelp":
+    "Выберите приложение ИИ и скопируйте его настройку. ИИ работает в вашем собственном аккаунте.",
   "agents.guide.claude": "Claude",
   "agents.guide.claudeCode": "Claude Code",
   "agents.guide.chatgpt": "ChatGPT",
@@ -1619,7 +1620,8 @@ export const editorsRu = {
   "agents.guide.claudeCode.help": "Выполните это в терминале.",
   "agents.guide.chatgpt.help": "Включите режим разработчика, затем добавьте коннектор с этим адресом.",
   "agents.guide.geminiCli.help": "Добавьте это в ~/.gemini/settings.json.",
-  "agents.guide.opencode.help": "Добавьте это в opencode.json. Работает с OpenRouter, OpenAI и другими провайдерами.",
+  "agents.guide.opencode.help":
+    "Добавьте это в opencode.json. Работает с OpenRouter, OpenAI и другими провайдерами.",
   "agents.guide.copy": "Копировать настройку",
   "agents.guide.other.help": "Отправьте личный токен доступа в заголовке Bearer на этот адрес.",
   "agents.connected": "Подключённые агенты",
