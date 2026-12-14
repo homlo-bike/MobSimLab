@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PopulationApi, PopulationLayer, PopulationOverview } from "../src/features/population/api";
 import { csvColumns, formatOf, geojsonFields, guessField } from "../src/features/population/files";
 import { latticePixels, legend, scaleTop } from "../src/features/population/mapLayer";
 import { PopulationPanel } from "../src/features/population/PopulationPanel";
+import { renderWithJobs } from "./withJobs";
 
 afterEach(cleanup);
 
@@ -128,7 +129,7 @@ describe("Population view", () => {
   it("lists the layers and changes the one the project uses", async () => {
     const api = fakeApi([layer({})]);
     const onPrimaryChange = vi.fn();
-    render(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={onPrimaryChange} />);
+    renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={onPrimaryChange} />);
     const select = await screen.findByRole("combobox", { name: "Population used by the project" });
     expect(screen.getAllByText(/Census 2022/).length).toBeGreaterThan(0);
     fireEvent.change(select, { target: { value: "a" } });
@@ -137,10 +138,12 @@ describe("Population view", () => {
   });
 
   it("warns when the project area is too large to import", async () => {
-    render(<PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />);
+    renderWithJobs(
+      <PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />,
+    );
     expect(await screen.findByText(/Imports cover at most/)).toBeTruthy();
   });
-  it("shows the import it started under the button: its progress, then what it brought", async () => {
+  it("shows the import it started: its progress in the console, then what it brought under the button", async () => {
     const importing = layer({
       id: "wp",
       name: "WorldPop 2026",
@@ -153,11 +156,11 @@ describe("Population view", () => {
     const small = { ...(await api.overview()), areaKm2: 90 };
     api.overview = vi.fn(async () => small);
     (api.startImport as ReturnType<typeof vi.fn>).mockResolvedValue(importing);
-    render(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
+    renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
     fireEvent.click(await screen.findByRole("button", { name: "Import" }));
     const import_ = await screen.findByRole("region", { name: "Import for the project area" });
     // Half downloaded, step 1 of 2 (download, then storing the cells): a quarter of the whole import.
-    const bar = await within(import_).findByRole("progressbar", { name: "WorldPop 2026" });
+    const bar = await screen.findByRole("progressbar", { name: "WorldPop 2026" });
     expect(bar.getAttribute("aria-valuenow")).toBe("25");
 
     // When it is done, the same place says what came in.
@@ -173,7 +176,9 @@ describe("Population view", () => {
   });
 
   it("opens the file picker from a button like the others", async () => {
-    render(<PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />);
+    renderWithJobs(
+      <PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />,
+    );
     const choose = await screen.findByRole("button", { name: "Choose a file" });
     expect(choose.className).toContain("btn");
     expect((screen.getByLabelText("File") as HTMLInputElement).className).toContain("sr-only");

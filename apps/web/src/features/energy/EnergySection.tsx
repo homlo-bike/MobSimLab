@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { card, fmtQty, num, td, th, Tile } from "../costs/CostTables";
 import { useModeLabel } from "../schematic/common";
 import { type Translate, useI18n } from "../../i18n/i18n";
@@ -151,11 +152,7 @@ export function EnergySection({
           {tr("tbl.noLines")}
         </p>
       ) : !result || !t ? (
-        !error && (
-          <p role="status" className="mt-4 text-slate-500">
-            {tr("nrg.estimating")}
-          </p>
-        )
+        <ConsoleBusy label={tr("nrg.title")} step={error ? null : tr("nrg.estimating")} />
       ) : (
         <>
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">

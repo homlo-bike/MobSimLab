@@ -6,6 +6,7 @@ import {
   useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { useI18n } from "../i18n/i18n";
@@ -18,6 +19,12 @@ export interface RunningJob {
   step: string;
   /** How far the whole job is, 0 to 1, or null when it cannot say. */
   overall: number | null;
+  /** Which step of how many, as "Step 2 of 5"; absent for a job of one step. */
+  stepOf?: string;
+  /** Stops the job; no Cancel button without it. */
+  cancel?: () => void;
+  /** Lets the job go on without what it waits for. */
+  skip?: { label: string; run: () => void };
 }
 
 interface Store {
@@ -46,7 +53,12 @@ export function JobsProvider({ children }: { children: ReactNode }) {
     });
   }, []);
   const jobs = useMemo(
-    () => [...byKey].map(([key, owners]) => ({ key, job: [...owners.values()][0]! })),
+    // Of several reports of one job, the one that can stop it (the panel that runs it) wins.
+    () =>
+      [...byKey].map(([key, owners]) => {
+        const all = [...owners.values()];
+        return { key, job: all.find((j) => j.cancel || j.skip) ?? all[0]! };
+      }),
     [byKey],
   );
   const store = useMemo(() => ({ set, jobs }), [set, jobs]);
@@ -69,10 +81,29 @@ export function usePublishJob(job: RunningJob | null, key?: string): void {
   const label = job?.label;
   const step = job?.step;
   const overall = job?.overall;
+  const stepOf = job?.stepOf;
+  const skipLabel = job?.skip?.label;
+  const canCancel = !!job?.cancel;
+  // The buttons call the job's newest handlers, so a new handler each render does not report the job again.
+  const latest = useRef(job);
+  latest.current = job;
   useEffect(() => {
     if (!set) return;
-    set(k, own, label !== undefined ? { label, step: step ?? "", overall: overall ?? null } : null);
-  }, [set, k, own, label, step, overall]);
+    set(
+      k,
+      own,
+      label !== undefined
+        ? {
+            label,
+            step: step ?? "",
+            overall: overall ?? null,
+            ...(stepOf ? { stepOf } : {}),
+            ...(canCancel ? { cancel: () => latest.current?.cancel?.() } : {}),
+            ...(skipLabel ? { skip: { label: skipLabel, run: () => latest.current?.skip?.run() } } : {}),
+          }
+        : null,
+    );
+  }, [set, k, own, label, step, overall, stepOf, canCancel, skipLabel]);
   useEffect(() => {
     if (!set) return;
     return () => set(k, own, null);
@@ -80,32 +111,53 @@ export function usePublishJob(job: RunningJob | null, key?: string): void {
 }
 
 /**
- * The bar at the bottom of a project while long jobs run (an import, a run): each job's name, what it is doing
- * and how far it is. Renders nothing while none runs.
+ * The long jobs under way as lines of the message console's Messages tab: each job's name, what it is doing, which
+ * step, how far it is, and its Cancel and skip buttons. Renders nothing while none runs.
  */
-export function JobsBar() {
+export function JobLines() {
   const { t } = useI18n();
   const jobs = useRunningJobs();
   if (!jobs.length) return null;
   return (
-    <div
-      aria-label={t("job.running")}
-      role="region"
-      className="flex shrink-0 flex-col gap-1.5 border-t border-slate-200 bg-white px-4 py-2 text-xs"
-    >
+    <>
       {jobs.map(({ key, job }) => (
-        <div key={key} className="flex items-center gap-3">
-          <span className="min-w-0 flex-1 truncate text-slate-700">
-            <b className="font-semibold">{job.label}</b> · {job.step}
-          </span>
+        <li
+          key={key}
+          data-testid="console-job"
+          className="flex flex-col gap-1 border-b border-slate-100 bg-blue-50/60 px-3 py-1.5"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span role="status" className="min-w-0 flex-1 text-slate-800">
+              <b className="font-semibold">{job.label}</b> · <span>{job.step}</span>
+              {job.stepOf && (
+                <span className="ms-1.5 text-xs whitespace-nowrap text-slate-500 tabular-nums">
+                  {job.stepOf}
+                </span>
+              )}
+            </span>
+            {(job.skip || job.cancel) && (
+              <span className="flex shrink-0 gap-1.5">
+                {job.skip && (
+                  <button type="button" className="btn min-h-7 px-2 py-0 text-xs" onClick={job.skip.run}>
+                    {job.skip.label}
+                  </button>
+                )}
+                {job.cancel && (
+                  <button type="button" className="btn min-h-7 px-2 py-0 text-xs" onClick={job.cancel}>
+                    {t("job.cancel")}
+                  </button>
+                )}
+              </span>
+            )}
+          </div>
           <div
             role="progressbar"
             aria-label={job.label}
             aria-valuemin={0}
             aria-valuemax={100}
             {...(job.overall !== null ? { "aria-valuenow": Math.round(job.overall * 100) } : {})}
-            aria-valuetext={job.step}
-            className="relative h-1.5 w-40 shrink-0 overflow-hidden rounded-full bg-slate-200 sm:w-64"
+            aria-valuetext={job.stepOf ? `${job.stepOf}: ${job.step}` : job.step}
+            className="relative h-1.5 overflow-hidden rounded-full bg-slate-200"
           >
             {job.overall !== null ? (
               <div
@@ -119,8 +171,8 @@ export function JobsBar() {
               />
             )}
           </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </>
   );
 }

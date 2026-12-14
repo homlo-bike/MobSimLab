@@ -1,4 +1,5 @@
 import { useEngineText } from "../../i18n/engine";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { Fragment, type ReactNode, useMemo, useState } from "react";
 import { card, fmtQty, num, type Sort, SortHeader, sorted, td, th, Tile } from "../costs/CostTables";
 import { EnergySection } from "../energy/EnergySection";
@@ -136,9 +137,7 @@ export function NetworkTables({
         text={error ? t("tbl.railwayUnreadable", { error }) : null}
       />
       {waiting ? (
-        <p role="status" className="mt-6 text-slate-500">
-          {t("net.measuring")}
-        </p>
+        <ConsoleBusy label={t("tab.tables")} step={t("net.measuring")} />
       ) : empty && notCalculated ? null : empty ? (
         <section aria-labelledby="summary-title" className="mt-6">
           <h2 id="summary-title" className="text-xl font-semibold tracking-tight">

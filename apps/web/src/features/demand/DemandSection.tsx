@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { useModeLabel } from "../schematic/common";
@@ -518,11 +519,10 @@ export function DemandSection({
               >
                 {current ? t("dem.estimateAgain") : t("dem.estimate")}
               </button>
-              {loading !== null && (
-                <span role="status" className="text-slate-500">
-                  {t("dem.loading", { pct: fmt(loading * 100) })}
-                </span>
-              )}
+              <ConsoleBusy
+                label={t("dem.title")}
+                step={loading !== null ? t("dem.loading", { pct: fmt(loading * 100) }) : null}
+              />
               <ConsoleLine kind="error" source={t("tab.tables")} text={loadError} />
             </div>
           )}
