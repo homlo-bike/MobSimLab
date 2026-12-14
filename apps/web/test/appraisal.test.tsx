@@ -1753,10 +1753,8 @@ describe("appraisal section", () => {
     expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
     // The growth scenarios, the core ratio next to the full one and the value for money category.
-    expect(screen.getByText("High economic growth: ridership and value of time grow faster")).toBeTruthy();
-    expect(
-      screen.getByText("Low economic growth: ridership and value of time grow more slowly"),
-    ).toBeTruthy();
+    expect(screen.getByText("High growth")).toBeTruthy();
+    expect(screen.getByText("Low growth")).toBeTruthy();
     expect(screen.getAllByText("Benefit-cost ratio, core").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ · Core: /).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/^Value for money: .+ \(UK DfT categories\)$/).length).toBeGreaterThan(0);
