@@ -1,4 +1,32 @@
 import { simlabEn } from "./en";
 
-/** mr messages of the Sim Lab's Test tab; see ./en.ts. In English until the approved texts are translated. */
-export const simlabMr: Record<keyof typeof simlabEn, string> = { ...simlabEn };
+/** mr messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabMr: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "संपूर्ण प्रणाली किंवा एक कालावधी सर्व्हरवर चालवा. कन्सोल प्रत्येक पायरी चालताना दाखवतो.",
+  "simlab.full": "पूर्ण सिम्युलेशन",
+  "simlab.period": "एक कालावधी",
+  "simlab.check.capacity": "कमाल क्षमता शोधा",
+  "simlab.check.ridership": "प्रवासी अंदाज",
+  "simlab.check.peaks": "रस्त्यावरील गर्दीचे सिम्युलेशन",
+  "simlab.check.conflicts": "वाहन संघर्ष मोजा",
+  "simlab.run": "सिम्युलेशन चालवा",
+  "simlab.noLines": "आधी मार्ग जोडा",
+  "simlab.step": "पायरी {n} / {total}: {step}",
+  "simlab.step.calendar": "दिवसाचे आकडे",
+  "simlab.step.movement": "हालचाल, {day}",
+  "simlab.step.capacity": "क्षमता, {period}",
+  "simlab.step.road": "रस्त्यावरील गर्दी, {peak}",
+  "simlab.done": "सिम्युलेशन पूर्ण झाले.",
+  "simlab.paused": "सिम्युलेशन थांबवले आहे.",
+  "simlab.stopped": "सिम्युलेशन बंद केले.",
+  "simlab.pause": "विराम",
+  "simlab.resume": "पुन्हा सुरू करा",
+  "simlab.saved": "जतन केलेली सिम्युलेशन",
+  "simlab.none": "अजून जतन केलेले सिम्युलेशन नाही.",
+  "simlab.status.paused": "विराम दिला",
+  "simlab.stopFirst": "आधी थांबवा",
+  "simlab.replay": "रिप्ले",
+  "simlab.day": "दिवस",
+  "simlab.time": "वेळ",
+  "simlab.prefs.title": "सिम्युलेशन",
+};
