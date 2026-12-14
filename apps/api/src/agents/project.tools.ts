@@ -69,7 +69,9 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
   "street-lines":
     "Create tab, street line tool: bus, BRT, trolleybus and intercity bus lines, their stops and service",
   railway:
-    "Create tab, railway tool: stations, tracks, switches, signals, platforms, yards and service lines",
+    "Create tab, railway tool: stations, tracks, switches, signals, platforms, yards and service lines (a station's " +
+    "rotation_deg is the direction of its platforms in degrees counter-clockwise from east, 0 east–west and 90 " +
+    "north–south, not a compass bearing)",
   "street-setups":
     "GIS tab, street setups: lanes, bus and bike lanes, separation and tram share per OpenStreetMap way",
   "junction-setups":

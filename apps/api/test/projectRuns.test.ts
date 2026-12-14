@@ -1735,6 +1735,20 @@ describe.skipIf(!projectRunsBuilt())("the design checks an agent reads", () => {
     expect(error.findings[0]!.rule).toBe("line_directness");
   });
 
+  it("names a street line finding's point by its position in the line, not the engine's point id", async () => {
+    const lines = (await ring()) as unknown as {
+      lines: { view: { points: Record<string, unknown>[] } }[];
+    };
+    const pts = lines.lines[0]!.view.points;
+    // Points added in the street line tool keep their ids, so ids no longer follow the positions.
+    pts.forEach((p, i) => Object.assign(p, { id: 100 + (pts.length - i) }));
+    Object.assign(pts[1]!, { status: "warning", message: "The stop is close to a junction" });
+    const r = await check({ "street-lines": lines, preferences: null }, {});
+    const f = r.findings.find((x) => x.text.includes("close to a junction")) as Finding & { point?: number };
+    expect(f.point).toBe(1);
+    expect(f.text).toContain("2");
+  });
+
   it("checks stop spacing against the project's own range of the line's mode", async () => {
     const lines = await ring();
     const prefs = { values: { "check.stop_spacing_min_m.brt": 5000, "check.stop_spacing_max_m.brt": 8000 } };

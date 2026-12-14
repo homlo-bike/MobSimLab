@@ -53,7 +53,7 @@ const stationFields = {
     .max(360)
     .optional()
     .describe(
-      "direction of the platforms, degrees counter-clockwise from east: 0 runs east–west, 90 north–south",
+      "direction of the platforms, degrees counter-clockwise from east (not a compass bearing): 0 runs east–west, 90 north–south",
     ),
   level: level.optional(),
   side_platforms: z.number().int().min(0).max(4).optional(),
@@ -152,7 +152,9 @@ const trackEnd = z
     }),
   ])
   .describe(
-    "a station id (the track joins the station end that faces it), a switch's free leg (a branch), or a map point (a free track end)",
+    'one of {"station": id} (the track joins the station end that faces it), {"switch": id, "leg": n} (a ' +
+      'switch\'s free leg: a branch) or {"lonlat": [longitude, latitude]} (a map point: a free track end, as for a ' +
+      "storage siding)",
   );
 
 const corners = z
