@@ -1343,6 +1343,7 @@ export function RailwayEditor({
       });
 
   const panelActions = {
+    local,
     setTool: changeTool,
     setDoc,
     select: setSel,
