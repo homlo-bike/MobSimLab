@@ -541,7 +541,7 @@ describe("benefit estimate", () => {
     const r = await run({ wp: Object.fromEntries(catchments(tt, undefined).map((a) => [a.id, null])) });
     expect(r.P.popSource.worldpop).toBe(0);
     expect(r.P.popSource.buildings).toBeGreaterThan(0);
-    expect(inEnglish(r.P.notes).join(" ")).toContain("WorldPop is unavailable");
+    expect(inEnglish(r.P.notes).join(" ")).toContain("WorldPop unavailable");
     // 10 buildings of 400 m² × 4 floors per station at 35 m² per person.
     const people = r.P.zones.reduce((s, z) => s + z.pop, 0);
     expect(people).toBeCloseTo((4 * 10 * 400 * 4) / 35, -1);
@@ -747,9 +747,7 @@ describe("benefit tables", () => {
     );
     expect(await screen.findByRole("heading", { name: "Ridership" }, { timeout: 5000 })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Access for people" })).toBeTruthy();
-    const near = screen
-      .getByRole("heading", { name: "People and jobs near each station" })
-      .closest("section")!;
+    const near = screen.getByRole("heading", { name: "Per station" }).closest("section")!;
     expect(near.querySelectorAll("tbody tr").length).toBeGreaterThan(1);
     expect(near.textContent).toContain("Central");
     expect(screen.getAllByText("Land and property value uplift").length).toBeGreaterThan(0);
