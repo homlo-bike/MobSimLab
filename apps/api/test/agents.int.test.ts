@@ -346,6 +346,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "remove_other_project_layer",
         "read_plugin_lines",
         "set_cable_car_line",
+        "set_chat_summary",
         "set_ferry_line",
         "remove_plugin_line",
         "estimate_service_zone",
