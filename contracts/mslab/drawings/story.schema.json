@@ -78,7 +78,6 @@
           "id",
           "title",
           "text",
-          "view",
           "layers"
         ],
         "additionalProperties": {}

@@ -58,7 +58,7 @@ export const geodataUz = {
   "area.import.queued": "{what}: import boshlandi",
   "area.import.current": "{what}: allaqachon import qilingan",
   "area.import.failed": "{what}: boshlab bo‘lmadi. {reason}",
-  "area.seeMapData": "Importni GIS, Xarita ma’lumotlari bo‘limida kuzating.",
+  "area.seeMapData": "Import jarayonini Sozlamalar, Xarita maʼlumotlari bo‘limida kuzating.",
   "area.country": "Mamlakat: {name}.",
   "area.crossesBorder":
     "Hudud chegarani kesib o'tadi: {countries}. Bayramlar va narxlar {name} bo'yicha olinadi.",

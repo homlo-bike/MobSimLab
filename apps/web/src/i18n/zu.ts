@@ -31,6 +31,8 @@ import { pluginsZu } from "./plugins/zu";
 import { mapLayersZu } from "./map-layers/zu";
 import { otherProjectsZu } from "./other-projects/zu";
 import { storyZu } from "./story/zu";
+import { layoutZu } from "./layout/zu";
+import { simlabZu } from "./simlab/zu";
 import { streetPhotosZu } from "./street-photos/zu";
 import { pluginAdminZu } from "./plugin-admin/zu";
 import type { Messages } from "./en";
@@ -314,7 +316,7 @@ export const zu: Messages = {
 
   "drawing.population_upload": "ifayela labantu",
   "tab.label": "Iphrojekthi",
-  "tab.simulator": "Isilingisi",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Dala",
   "tab.schematic": "Imephu yesikimu",
   "tab.gis": "GIS",
@@ -636,7 +638,7 @@ export const zu: Messages = {
   "print.intro": "Umbiko onegama lephrojekthi nosuku lwanamuhla.",
   "print.include": "Faka",
   "print.map": "Imephu, njengoba ibonakala manje",
-  "print.mapHidden": "Vula ithebhu ethi Isilingisi, Dala noma i-GIS ukuze ufake imephu.",
+  "print.mapHidden": "Vula ithebhu ethi Sim Lab, Dala noma i-GIS ukuze ufake imephu.",
   "print.tables": "Amathebula ezindleko",
   "print.pdfHint":
     "Ukuze ulondoloze i-PDF, khetha “Londoloza njenge-PDF” njengephrinta engxoxweni evulekayo.",
@@ -673,6 +675,8 @@ export const zu: Messages = {
   ...mapLayersZu,
   ...otherProjectsZu,
   ...storyZu,
+  ...layoutZu,
+  ...simlabZu,
   ...demandSimpleZu,
   ...scenariosUiZu,
   ...prefsPagesZu,

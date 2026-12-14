@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** ta messages of the reworked project layout; see ./en.ts. */
+export const layoutTa: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "கதை முறை",
+  "layout.storyExit": "கதை முறையிலிருந்து வெளியேறு",
+  "layout.street.create": "வழித்தடத்தை உருவாக்கு",
+  "layout.street.close": "வழித்தடத்தை ரத்துசெய்",
+  "layout.rail.split": "தண்டவாளத்தைப் பிரி",
+  "layout.rail.join": "தண்டவாளங்களை இணை",
+  "layout.rail.selectFirst": "முதலில் ஒரு தண்டவாளத்தைத் தேர்ந்தெடுங்கள்",
+  "layout.rail.hint.split": "தண்டவாளத்தைப் பிரிக்கும் இடத்தில் சொடுக்கவும்.",
+  "layout.rail.joined": "தண்டவாளங்கள் தண்டவாளம் {a} ஆக இணைக்கப்பட்டன.",
+  "layout.rail.changeoverOnEnd":
+    "அமைப்பு மாற்றம் தண்டவாள முனையில் இருக்கும்: ஒரு தண்டவாளத்தின் முனையைச் சொடுக்கவும்.",
+  "layout.setup.latchHint": "தேர்ந்தெடுக்கச் சொடுக்கவும், தேர்வை நீக்க மீண்டும் சொடுக்கவும்.",
+  "layout.reg.searchButton": "தேடு",
+  "layout.reg.searching": "“{query}” தேடப்படுகிறது…",
+  "layout.acc.osmTitle": "OpenStreetMap இடங்கள்",
+  "layout.acc.osmHint": "எந்த வகை இடங்கள் வாய்ப்புகளாகக் கணக்கிடப்பட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.",
+  "layout.acc.pointsTitle": "உங்கள் புள்ளிகள்",
+  "layout.acc.pointsHint": "வரைபடத்தில் இல்லாத இடங்களை, அவை என்ன என்பதுடன் சேர்க்கவும்.",
+  "layout.acc.addPoint": "புள்ளியைச் சேர்",
+  "layout.acc.placing": "வரைபடத்தில் அந்த இடத்தைச் சொடுக்கவும்.",
+  "layout.acc.newPoint": "புதிய புள்ளி",
+  "layout.acc.category": "வகை",
+  "layout.acc.description": "விளக்கம்",
+  "layout.acc.savePoint": "சேமி",
+  "layout.acc.removePoint": "{name} ஐ நீக்கு",
+  "layout.acc.cat.health": "சுகாதாரம்",
+  "layout.acc.cat.education": "கல்வி",
+  "layout.acc.cat.work": "வேலை",
+  "layout.acc.cat.shopping": "கடைவீதி",
+  "layout.acc.cat.leisure": "ஓய்வு",
+  "layout.acc.cat.other": "பிற",
+};

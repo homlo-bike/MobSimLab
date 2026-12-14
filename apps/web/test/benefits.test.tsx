@@ -1142,6 +1142,7 @@ describe("region editor", () => {
     fireEvent.change(screen.getByRole("searchbox", { name: "Search for a place" }), {
       target: { value: "Aleppo" },
     });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
     const found = await screen.findByRole("list", { name: "Places found" });
     fireEvent.click(within(found).getByRole("button", { name: /Aleppo Governorate, Syria/ }));
     expect(search).toHaveBeenCalledWith("Aleppo", expect.anything());

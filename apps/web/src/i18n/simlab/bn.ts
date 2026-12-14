@@ -1,0 +1,33 @@
+import { simlabEn } from "./en";
+
+/** bn messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabBn: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "পুরো সিস্টেম বা একটি সময়কাল সার্ভারে চালান। কনসোল প্রতিটি ধাপ চলার সময় দেখায়।",
+  "simlab.full": "পূর্ণ সিমুলেশন",
+  "simlab.period": "একটি সময়কাল",
+  "simlab.check.capacity": "সর্বোচ্চ ধারণক্ষমতা খুঁজুন",
+  "simlab.check.ridership": "যাত্রী অনুমান",
+  "simlab.check.peaks": "সড়কের পিক সিমুলেট করুন",
+  "simlab.check.conflicts": "যানবাহনের সংঘাত গুনুন",
+  "simlab.run": "সিমুলেশন চালান",
+  "simlab.noLines": "আগে লাইন যোগ করুন",
+  "simlab.journeyFirst": "আগে একটি পূর্ণ সিমুলেশন চালান।",
+  "simlab.step": "ধাপ {n}/{total}: {step}",
+  "simlab.step.calendar": "দিনের সংখ্যা",
+  "simlab.step.movement": "চলাচল, {day}",
+  "simlab.step.capacity": "ধারণক্ষমতা, {period}",
+  "simlab.step.road": "সড়কের পিক, {peak}",
+  "simlab.done": "সিমুলেশন সম্পূর্ণ হয়েছে।",
+  "simlab.paused": "সিমুলেশন বিরতিতে আছে।",
+  "simlab.stopped": "সিমুলেশন থামানো হয়েছে।",
+  "simlab.pause": "বিরতি",
+  "simlab.resume": "আবার শুরু",
+  "simlab.saved": "সংরক্ষিত সিমুলেশন",
+  "simlab.none": "এখনো কোনো সংরক্ষিত সিমুলেশন নেই।",
+  "simlab.status.paused": "বিরতিতে",
+  "simlab.stopFirst": "আগে থামান",
+  "simlab.replay": "রিপ্লে",
+  "simlab.day": "দিন",
+  "simlab.time": "সময়",
+  "simlab.prefs.title": "সিমুলেশন",
+};

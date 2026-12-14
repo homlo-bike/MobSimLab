@@ -5,6 +5,9 @@ import type { AgentLabel, Peer, Report, Saved, Where } from "./live.types";
 /** The Socket.IO room of a project: everyone who has it open. */
 export const projectRoom = (projectId: string) => `project:${projectId}`;
 
+/** The Socket.IO room of a person: every window they have open, for their projects list. */
+export const userRoom = (userId: string) => `user:${userId}`;
+
 /**
  * What the rest of the API tells the people who have a project open (10 §1.2 change feed): a drawing was saved, or
  * someone lost access. Kept apart from the gateway, which needs the projects service, so the projects service can
@@ -87,6 +90,17 @@ export class LiveHub {
    */
   saved(projectId: string, saved: Saved): void {
     this.server?.to(projectRoom(projectId)).emit("saved", saved);
+  }
+
+  /**
+   * Purpose: tell the windows of these people (or of everyone signed in, for a public project) that their projects
+   * list changed, so the projects home loads it again. The message carries nothing: each window asks for the list
+   * it may see.
+   */
+  projectsChanged(userIds: readonly string[] | "everyone"): void {
+    if (!this.server) return;
+    if (userIds === "everyone") this.server.emit("projects");
+    else if (userIds.length) this.server.to(userIds.map(userRoom)).emit("projects");
   }
 
   /**

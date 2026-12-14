@@ -26,8 +26,8 @@ class FakeConn:
 
     def execute(self, sql: str, params: Any = None) -> Rows:
         if sql == runner.TAKE:
-            return Rows(("road", {"params": {}}, None, "[]", False))
-        return Rows((False,))
+            return Rows(("road", {"params": {}}, None, "[]", False, None))
+        return Rows((False, False))
 
 
 class FakeQueue:
@@ -111,3 +111,76 @@ def test_a_finished_run_logs_how_long_it_ran(monkeypatch: Any) -> None:
         assert run(FakeQueue(), 0.05, monkeypatch) == "done"
     done = next(e for e in logs if e["event"] == "run done")
     assert done["seconds"] >= 0.05
+
+
+class SimulationConn:
+    """Hands out one queued simulation (road only) and asks it to pause once a step is done."""
+
+    def __init__(self, before: Any = None) -> None:
+        self.before = before
+        self.statements: list[tuple[str, Any]] = []
+        self.pause = False
+
+    def execute(self, sql: str, params: Any = None) -> Rows:
+        self.statements.append((sql, params))
+        if sql == runner.TAKE:
+            settings = {
+                "plan": None,
+                "params": {},
+                "simulation": {
+                    "scope": {"kind": "full"},
+                    "checks": {"street_peaks": True},
+                    "street_peaks": [
+                        {"id": "am", "from_s": 7 * 3600, "to_s": 9 * 3600},
+                        {"id": "pm", "from_s": 16 * 3600, "to_s": 18 * 3600},
+                    ],
+                },
+            }
+            lines = '{"rail": null, "road": {"lines": []}}'
+            return Rows(("simulation", settings, '{"rail": null}', lines, False, self.before))
+        if sql == runner.PROGRESS and (params["progress"].obj or {}).get("done"):
+            self.pause = True
+        return Rows((False, self.pause))
+
+
+def simulation_road(settings: Any, scenario: Any, tiles: Any, reporter: Any) -> Any:
+    return "done", {"peak": settings["params"]["from_s"]}, b"replay"
+
+
+def test_a_simulation_pauses_after_a_step_and_saves_its_part(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    monkeypatch.setattr(runner, "CANCEL_CHECK_EVERY_S", 0.0)
+    conn = SimulationConn()
+    queue = FakeQueue()
+    job = Job(id="00000000-0000-0000-0000-000000000003", data={"runId": "r"}, attempt=0)
+    outcome = runner.process(conn, queue, job, threading.Event(), road=simulation_road)  # type: ignore[arg-type]
+    assert outcome == "paused"
+    assert queue.settled == ["completed"]
+    parts = [p for sql, p in conn.statements if sql == runner.PART]
+    assert [p["part"] for p in parts] == ["road-am"]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["status"] == "paused"
+    assert settled["result"].obj["steps_done"] == ["road:am"]
+
+
+def test_a_resumed_simulation_goes_on_with_the_next_step(monkeypatch: Any) -> None:
+    monkeypatch.setattr(runner, "street_tiles", lambda network: ["tile"])
+    before = {"steps_done": ["road:am"], "road": {"am": {"peak": 25200.0}}, "parts": ["road-am"]}
+    conn = SimulationConn(before)
+    conn.pause = False
+    queue = FakeQueue()
+    job = Job(id="00000000-0000-0000-0000-000000000004", data={"runId": "r"}, attempt=0)
+
+    def never_pause(sql: str, params: Any = None) -> Rows:
+        if sql == runner.TAKE:
+            return SimulationConn.execute(conn, sql, params)
+        conn.statements.append((sql, params))
+        return Rows((False, False))
+
+    conn.execute = never_pause  # type: ignore[method-assign]
+    outcome = runner.process(conn, queue, job, threading.Event(), road=simulation_road)  # type: ignore[arg-type]
+    assert outcome == "done"
+    assert [p["part"] for sql, p in conn.statements if sql == runner.PART] == ["road-pm"]
+    settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
+    assert settled["result"].obj["steps_done"] == ["road:am", "road:pm"]
+    assert settled["result"].obj["parts"] == ["road-am", "road-pm"]

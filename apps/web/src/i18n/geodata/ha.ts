@@ -57,7 +57,7 @@ export const geodataHa = {
   "area.import.queued": "{what}: an fara shigowa",
   "area.import.current": "{what}: an riga an shigo da shi",
   "area.import.failed": "{what}: bai iya farawa ba. {reason}",
-  "area.seeMapData": "Bi shigowar a GIS, Bayanan taswira.",
+  "area.seeMapData": "Bi shigowar a Zaɓuɓɓuka, Bayanan taswira.",
   "area.country": "Ƙasa: {name}.",
   "area.crossesBorder": "Yankin ya ketare iyaka: {countries}. Hutu da farashi na {name} ne.",
   "data.liveNotice":

@@ -57,7 +57,7 @@ export const geodataId = {
   "area.import.queued": "{what}: impor dimulai",
   "area.import.current": "{what}: sudah diimpor",
   "area.import.failed": "{what}: tidak bisa dimulai. {reason}",
-  "area.seeMapData": "Pantau impor di GIS, Data peta.",
+  "area.seeMapData": "Ikuti impor di Preferensi, Data peta.",
   "area.country": "Negara: {name}.",
   "area.crossesBorder": "Area melintasi perbatasan: {countries}. Hari libur dan harga memakai {name}.",
   "data.liveNotice":

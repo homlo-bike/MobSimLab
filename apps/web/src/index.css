@@ -483,3 +483,109 @@ html.reduce-motion .job-sweep {
     border-left-color: var(--color-white);
   }
 }
+
+/* The tools' button clusters under the map's zoom and north buttons (map/MapTools.tsx). */
+.map-tools {
+  clear: both;
+  float: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.map-tools > .map-tool-group {
+  pointer-events: auto;
+  margin: 10px 10px 0 0;
+  float: none;
+}
+.map-tool-group {
+  overflow: visible;
+}
+.map-tool-item {
+  position: relative;
+  display: block;
+}
+.map-tool-group .map-tool-item > button {
+  border-radius: 0;
+}
+.map-tool-group .map-tool-item:first-child > button {
+  border-radius: 4px 4px 0 0;
+}
+.map-tool-group .map-tool-item:last-child > button {
+  border-radius: 0 0 4px 4px;
+}
+.map-tool-group .map-tool-item:only-child > button {
+  border-radius: 4px;
+}
+.map-tool-group .map-tool-item + .map-tool-item > button {
+  border-top: 1px solid #ddd;
+}
+html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
+  border-top-color: var(--color-slate-200);
+}
+/* A button's name, beside it to the left (MapToolButton). */
+.map-tool-label {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: 8px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 4px;
+  background: var(--color-slate-800);
+  color: var(--color-white);
+  padding: 3px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+/* Fingers need bigger buttons than a mouse: the map's own and the tools'. */
+@media (pointer: coarse) {
+  .maplibregl-ctrl-group button {
+    width: 44px;
+    height: 44px;
+  }
+}
+/*
+ * Phones: the map is short, so the tools' buttons sit in rows to the left of the zoom and north buttons, along
+ * the top of the map, instead of in a column under them.
+ */
+@media (max-width: 767px) {
+  .maplibregl-ctrl-top-right .map-tools {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    clear: none;
+    float: none;
+  }
+  .map-tools > .map-tool-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100vw - 80px);
+    margin: 10px 4px 0 0;
+  }
+  .map-tool-group .map-tool-item + .map-tool-item > button {
+    border-top: none;
+    border-left: 1px solid #ddd;
+  }
+  html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
+    border-left-color: var(--color-slate-200);
+  }
+  .map-tool-group .map-tool-item:first-child > button,
+  .map-tool-group .map-tool-item:last-child > button {
+    border-radius: 0;
+  }
+  .map-tool-group .map-tool-item:only-child > button {
+    border-radius: 4px;
+  }
+  /* The name shows under the button, where the row leaves room. */
+  .map-tool-label {
+    top: 100%;
+    right: auto;
+    left: 50%;
+    margin: 6px 0 0;
+    transform: translateX(-50%);
+  }
+}

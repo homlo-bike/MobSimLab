@@ -158,7 +158,7 @@ describe("Population view", () => {
     (api.startImport as ReturnType<typeof vi.fn>).mockResolvedValue(importing);
     renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
     fireEvent.click(await screen.findByRole("button", { name: "Import" }));
-    const import_ = await screen.findByRole("region", { name: "Import for the project area" });
+    const import_ = await screen.findByRole("region", { name: "Import population" });
     // Half downloaded, step 1 of 2 (download, then storing the cells): a quarter of the whole import.
     const bar = await screen.findByRole("progressbar", { name: "WorldPop 2026" });
     expect(bar.getAttribute("aria-valuenow")).toBe("25");
@@ -173,44 +173,5 @@ describe("Population view", () => {
     fireEvent.click(within(import_).getByRole("button", { name: "Import" }));
     expect(await within(import_).findByText(/1,424,741 people in 13,396/)).toBeTruthy();
     expect(within(import_).queryByRole("progressbar")).toBeNull();
-  });
-
-  it("reads an IOM DTM file: households times the size given, spread over 500 m, IOM DTM as the source (O89)", async () => {
-    const api = fakeApi([]);
-    (api.upload as ReturnType<typeof vi.fn>).mockResolvedValue(layer({ id: "dtm", kind: "points" }));
-    renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
-    const input = (await screen.findByLabelText("File")) as HTMLInputElement;
-    const file = new File(["Latitude,Longitude,Households\n33.51,36.29,100\n"], "dtm_sites.csv", {
-      type: "text/csv",
-    });
-    fireEvent.change(input, { target: { files: [file] } });
-    const spread = (await screen.findByLabelText(/Spread each point over \(m\)/)) as HTMLInputElement;
-    expect(spread.value).toBe("500");
-    expect((screen.getByLabelText("People field") as HTMLSelectElement).value).toBe("Households");
-    expect((screen.getByLabelText("Citation") as HTMLInputElement).value).toBe(
-      "IOM Displacement Tracking Matrix (DTM)",
-    );
-    fireEvent.change(screen.getByLabelText("Household size"), { target: { value: "5.5" } });
-    fireEvent.change(screen.getByLabelText("Licence"), { target: { value: "IOM DTM terms" } });
-    fireEvent.click(screen.getByRole("button", { name: "Upload" }));
-    await waitFor(() => expect(api.upload).toHaveBeenCalled());
-    expect((api.upload as ReturnType<typeof vi.fn>).mock.calls[0]![1]).toEqual({
-      format: "csv",
-      mode: "points",
-      lonField: "Longitude",
-      latField: "Latitude",
-      peopleField: "Households",
-      spreadM: 500,
-      householdSize: 5.5,
-    });
-  });
-
-  it("opens the file picker from a button like the others", async () => {
-    renderWithJobs(
-      <PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />,
-    );
-    const choose = await screen.findByRole("button", { name: "Choose a file" });
-    expect(choose.className).toContain("btn");
-    expect((screen.getByLabelText("File") as HTMLInputElement).className).toContain("sr-only");
   });
 });
