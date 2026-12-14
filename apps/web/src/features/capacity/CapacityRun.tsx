@@ -256,6 +256,8 @@ export function CapacityRun({
   const [saved, setSaved] = useState<SavedRun[]>([]);
   const [viewing, setViewing] = useState<SavedRunDetail | null>(null);
   const [sending, setSending] = useState(false);
+  // What a server run prepares in this browser before it is sent; not a run here, so it offers no Stop.
+  const [preparing, setPreparing] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   // The drawn lines the timetable planner cannot run, with why (a train that stalls on a gradient).
   const [cannotRun, setCannotRun] = useState<string[]>([]);
@@ -724,10 +726,16 @@ export function CapacityRun({
       setServerError(t(`capacity.drawn.${drawn}`));
       return;
     }
+    // Say what it is doing before the run is sent: building a national railway with its ground heights and
+    // estimating the riders take minutes, and the button only looked as if it did nothing (Syria N1 retest,
+    // 14 Dec: no run, no message).
     setSending(true);
+    setServerError(null);
+    setPreparing(t("capacity.building"));
     const built = await buildDrawn(railway, undefined, undefined, prefs).catch((e: unknown) =>
       engineErrorText(e),
     );
+    setPreparing(null);
     setSending(false);
     if (typeof built === "string") {
       setServerError(built in DRAWN_PROBLEMS ? t(`capacity.drawn.${built as DrawnProblem}`) : built);
@@ -735,7 +743,9 @@ export function CapacityRun({
     }
     setCannotRun(built.cannotRun);
     setSending(true);
+    if (withLoads && ridership) setPreparing(t("capacity.loads.estimating"));
     const dwells = await trainDwells(w, () => true, false).catch(() => null);
+    setPreparing(null);
     setSending(false);
     const dwellsBy = Object.fromEntries(
       Object.entries(dwells?.byLine ?? {}).map(([id, d]) => [id, d.dwells]),
@@ -877,7 +887,7 @@ export function CapacityRun({
   const shownRun: Run | null = viewing ? (viewing.result?.run ?? null) : run;
   const shownLines: LineState[] = viewing ? (viewing.result?.lines ?? []) : lines;
   const shownNotes: EngineNote[] = viewing ? (viewing.result?.notes ?? []) : notes;
-  const shownStatus = viewing ? (isOpen(viewing) ? serverStatus(viewing, t) : null) : status;
+  const shownStatus = viewing ? (isOpen(viewing) ? serverStatus(viewing, t) : null) : (status ?? preparing);
   const shownError = viewing ? (viewing.status === "failed" ? viewing.error : null) : error;
   const when = (iso: string) =>
     new Date(iso).toLocaleString(language, { dateStyle: "medium", timeStyle: "short" });

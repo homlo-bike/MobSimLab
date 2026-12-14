@@ -37,10 +37,20 @@ export function LoadMetrics({ load }: { load: LineLoad }) {
         })}
       </p>
       <dl className="mt-1.5 grid grid-cols-2 gap-1.5">
+        {/* The load is what the vehicles carry, at most their places; the demand beside it is everyone who
+            wants to ride, over the places (O22: "R1 1,897 %" read as a load). */}
         <Metric
           label={t("capacity.loads.full")}
+          value={pct(Math.min(1, b.occupancy))}
+          hint={t("capacity.loads.fullHint", {
+            riders: count(Math.min(b.riders, b.places)),
+            places: count(b.places),
+          })}
+        />
+        <Metric
+          label={t("capacity.loads.demand")}
           value={pct(b.occupancy)}
-          hint={t("capacity.loads.fullHint", { riders: count(b.riders), places: count(b.places) })}
+          hint={t("capacity.loads.demandHint", { riders: count(b.riders) })}
         />
         <Metric
           label={t("capacity.loads.left")}
@@ -88,6 +98,7 @@ function SectionLoads({ load }: { load: LineLoad }) {
             <th className="py-0.5 text-start font-normal">{t("capacity.loads.section")}</th>
             <th className="py-0.5 text-end font-normal">{t("capacity.loads.perTrip")}</th>
             <th className="py-0.5 text-end font-normal">{t("capacity.loads.factor")}</th>
+            <th className="py-0.5 text-end font-normal">{t("capacity.loads.demandCol")}</th>
           </tr>
         </thead>
         <tbody>
@@ -102,8 +113,9 @@ function SectionLoads({ load }: { load: LineLoad }) {
               <td
                 className={`py-0.5 text-end tabular-nums ${l.occupancy > 1 ? "text-red-800" : l.occupancy > 0.8 ? "text-amber-800" : ""}`}
               >
-                {pct(l.occupancy)}
+                {pct(Math.min(1, l.occupancy))}
               </td>
+              <td className="py-0.5 text-end tabular-nums">{pct(l.occupancy)}</td>
             </tr>
           ))}
         </tbody>

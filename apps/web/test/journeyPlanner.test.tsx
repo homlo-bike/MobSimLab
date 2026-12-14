@@ -54,6 +54,7 @@ import type {
 import type { WalkEngine } from "../src/features/walk/types";
 import type { LineView } from "../src/features/street-lines/types";
 import { exampleCity } from "./fixtures/exampleCity";
+import { MessageConsoleProvider, useConsoleEntries } from "../src/shell/messageConsole";
 
 const H = 3600;
 
@@ -426,6 +427,59 @@ describe("JourneyPlanner panel", () => {
     expect(
       await screen.findByText(/No journey by public transport: A or B is more than 1000 m from a stop/),
     ).toBeTruthy();
+  });
+
+  it("asks no engine that has ended while the timetable is compiled again", async () => {
+    // Damascus retest, 14 Dec: "the journey planner stopped" three times while the planner compiled again.
+    const ended = new Set<number>();
+    const compiles: (() => void)[] = [];
+    let made = 0;
+    const loader: PlannerLoader = async (timetable) => {
+      const n = made++;
+      // The second compile waits until the test lets it finish.
+      if (n > 0) await new Promise<void>((r) => compiles.push(r));
+      return {
+        summary: () => ({
+          stops: timetable.stops.length,
+          routes: timetable.routes.length,
+          trips: 100,
+          raptor_routes: 8,
+          footpaths: 10,
+          first_departure_s: 5 * H,
+          last_arrival_s: 25 * H,
+          warnings: [],
+        }),
+        plan: (q) => {
+          if (ended.has(n)) throw new Error("the journey planner stopped");
+          return { query: q, journeys: [journey(q.time_s)] } as unknown as ReturnType<PlannerEngine["plan"]>;
+        },
+        profile: () => [],
+        dispose: () => ended.add(n),
+      };
+    };
+    const map = fakeMap();
+    const seen: string[] = [];
+    function Errors() {
+      for (const e of useConsoleEntries()) if (e.kind === "error") seen.push(e.text);
+      return null;
+    }
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <Errors />
+        <JourneyPlanner map={map.map} loadPlanner={loader} railLines={exampleCity([10, 50])} />
+      </MessageConsoleProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^A: / }));
+    act(() => map.click(offset([10, 50], -2600, -300)));
+    act(() => map.click(offset([10, 50], 300, 1650)));
+    await waitFor(() => expect(screen.getByTestId("total").textContent).toBe("21 min"));
+    // Step-free compiles again; meanwhile another time is asked.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Step-free journeys only" }));
+    fireEvent.change(screen.getByLabelText("Time of day"), { target: { value: "09:00" } });
+    await waitFor(() => expect(compiles.length).toBe(1));
+    act(() => compiles[0]!());
+    await waitFor(() => expect(screen.getByTestId("total").textContent).toBe("21 min"));
+    expect(seen.filter((t) => t.includes("stopped"))).toEqual([]);
   });
 
   it("plans with the project's walking speed and change times, under the panel's own", async () => {

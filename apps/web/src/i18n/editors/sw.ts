@@ -295,6 +295,8 @@ export const editorsSw = {
   "rail.line.everyPeak": "kila {peak} wakati wa kilele, {offpeak} nje ya kilele",
   "rail.line.trips.one": "safari {count}",
   "rail.line.trips.other": "safari {count}",
+  "rail.line.ranOf.one": "Safari {ran} kati ya {count} iliyopangwa inafanyika",
+  "rail.line.ranOf.other": "Safari {ran} kati ya {count} zilizopangwa zinafanyika",
   "rail.line.trains.one": "treni {count}",
   "rail.line.trains.other": "treni {count}",
   "rail.line.lines.one": "njia {count}",
@@ -1698,6 +1700,8 @@ export const editorsSw = {
   "capacity.loads.busiest": "Sehemu yenye msongamano zaidi: {from} → {to}, {time}",
   "capacity.loads.full": "Mzigo kwenye sehemu yenye msongamano zaidi",
   "capacity.loads.fullHint": "Abiria {riders} kwa saa kwa nafasi {places}",
+  "capacity.loads.demand": "Mahitaji kwenye sehemu yenye shughuli nyingi",
+  "capacity.loads.demandHint": "Abiria {riders} kwa saa wanataka kusafiri",
   "capacity.loads.left": "Walioachwa",
   "capacity.loads.leftHint": "watu katika kipindi wanaosubiri gari linalofuata",
   "capacity.loads.over":
@@ -1977,6 +1981,7 @@ export const editorsSw = {
   "capacity.loads.section": "Sehemu",
   "capacity.loads.perTrip": "Abiria kwa gari",
   "capacity.loads.factor": "Kiwango cha mzigo",
+  "capacity.loads.demandCol": "Mahitaji",
   "capacity.stops.title": "Mabasi vituoni",
   "capacity.stops.queued":
     "Katika vituo {n} kati ya {total}, mabasi husubiri nyuma ya kituo hadi nafasi ya kupakia iwe wazi.",

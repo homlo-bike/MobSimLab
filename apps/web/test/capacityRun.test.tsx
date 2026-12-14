@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { buildReplay, type ReplayInput } from "../src/features/capacity/replayBuild";
 import type { ReplayProblem } from "../src/features/capacity/replayFixes";
 import {
@@ -540,6 +540,20 @@ describe("capacity runs on the server", () => {
     expect(screen.getByTestId("cannot-run").textContent).toBe(
       "R1 has no trains: the train stalls on a gradient too steep for it",
     );
+  });
+
+  it("says that it builds the drawn railway before a server run is sent", async () => {
+    // Syria N1 retest, 14 Dec: the button looked as if it did nothing while the national railway was built.
+    const runs = fakeRuns([saved()]);
+    type Built = Awaited<ReturnType<NonNullable<Parameters<typeof CapacityRun>[0]["buildDrawn"]>>>;
+    let finish: (v: Built) => void = () => {};
+    const buildDrawn = vi.fn(() => new Promise<Built>((r) => (finish = r)));
+    renderWithJobs(<CapacityRun runs={runs} canRun pollMs={10} railway={drawn()} buildDrawn={buildDrawn} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Run on the server and save" }));
+    expect((await screen.findByRole("status")).textContent).toContain("Building the drawn railway");
+    expect(runs.start).not.toHaveBeenCalled();
+    act(() => finish({ topology: '{"t":1}', lines: '{"service_lines":[]}', cannotRun: [] }));
+    await waitFor(() => expect(runs.start).toHaveBeenCalled());
   });
 
   it("lists the project's saved runs for a reader who cannot start one", async () => {
