@@ -42,6 +42,8 @@ export const agentExtrasTe = {
   "agentx.rejected": "తిరస్కరించబడింది. ఏదీ సేవ్ కాలేదు.",
   "agentx.op.added": "జోడించబడింది",
   "agentx.op.removed": "తీసివేయబడింది",
+  "agentx.teams": "బృందాలు",
+  "agentx.teamsHelp": "కామాలతో వేరు, ఉదా. tram. @tram వారిని ప్రస్తావిస్తుంది.",
   "agentx.createToken": "టోకెన్ సృష్టించు",
   "agentx.noProposals": "ఎదురుచూస్తున్న ప్రతిపాదనలు లేవు.",
   "agentx.changeCount": "మార్పులు: {count}",

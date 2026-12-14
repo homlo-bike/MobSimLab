@@ -44,6 +44,8 @@ export const agentExtrasEn = {
   "agentx.rejected": "Rejected. Nothing was saved.",
   "agentx.op.added": "added",
   "agentx.op.removed": "removed",
+  "agentx.teams": "Teams",
+  "agentx.teamsHelp": "Comma-separated, e.g. tram. @tram mentions them.",
   "agentx.createToken": "Create token",
   "agentx.noProposals": "No proposals waiting.",
   "agentx.changeCount": "Changes: {count}",

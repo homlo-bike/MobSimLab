@@ -42,6 +42,8 @@ export const agentExtrasFa = {
   "agentx.rejected": "رد شد. چیزی ذخیره نشد.",
   "agentx.op.added": "افزوده شد",
   "agentx.op.removed": "حذف شد",
+  "agentx.teams": "تیم‌ها",
+  "agentx.teamsHelp": "جدا با ویرگول، مثلاً tram. ‎@tram از آن‌ها نام می‌برد.",
   "agentx.createToken": "ساخت توکن",
   "agentx.noProposals": "پیشنهادی در انتظار نیست.",
   "agentx.changeCount": "تغییرات: {count}",

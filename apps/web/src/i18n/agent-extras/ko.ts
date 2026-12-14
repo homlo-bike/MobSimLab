@@ -42,6 +42,8 @@ export const agentExtrasKo = {
   "agentx.rejected": "거절됨. 아무것도 저장되지 않았습니다.",
   "agentx.op.added": "추가됨",
   "agentx.op.removed": "제거됨",
+  "agentx.teams": "팀",
+  "agentx.teamsHelp": "쉼표로 구분, 예: tram. @tram으로 멘션.",
   "agentx.createToken": "토큰 만들기",
   "agentx.noProposals": "대기 중인 제안이 없습니다.",
   "agentx.changeCount": "변경: {count}",

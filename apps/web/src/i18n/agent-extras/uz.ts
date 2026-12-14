@@ -42,6 +42,8 @@ export const agentExtrasUz = {
   "agentx.rejected": "Rad etildi. Hech narsa saqlanmadi.",
   "agentx.op.added": "qo'shildi",
   "agentx.op.removed": "olib tashlandi",
+  "agentx.teams": "Jamoalar",
+  "agentx.teamsHelp": "Vergul bilan, masalan tram. @tram ularni eslatadi.",
   "agentx.createToken": "Token yaratish",
   "agentx.noProposals": "Kutayotgan takliflar yoʻq.",
   "agentx.changeCount": "Oʻzgarishlar: {count}",

@@ -41,6 +41,8 @@ export const agentExtrasVi = {
   "agentx.rejected": "Đã từ chối. Không có gì được lưu.",
   "agentx.op.added": "đã thêm",
   "agentx.op.removed": "đã bỏ",
+  "agentx.teams": "Nhóm",
+  "agentx.teamsHelp": "Cách nhau bằng dấu phẩy, vd. tram. @tram nhắc đến họ.",
   "agentx.createToken": "Tạo mã thông báo",
   "agentx.noProposals": "Không có đề xuất nào đang chờ.",
   "agentx.changeCount": "Thay đổi: {count}",

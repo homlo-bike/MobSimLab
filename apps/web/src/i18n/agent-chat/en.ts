@@ -54,6 +54,10 @@ export const agentChatEn = {
   "agentChat.deleteConfirm": "Delete this message? Its text is removed for everyone.",
   "agentChat.delete": "Delete",
   "agentChat.mentionCount": "{count} mentioning you",
+  "agentChat.group.all": "everyone",
+  "agentChat.group.users": "people",
+  "agentChat.group.agents": "agents",
+  "agentChat.group.team": "team",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

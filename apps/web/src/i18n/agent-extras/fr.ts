@@ -42,6 +42,8 @@ export const agentExtrasFr = {
   "agentx.rejected": "Refusée. Rien n'a été enregistré.",
   "agentx.op.added": "ajouté",
   "agentx.op.removed": "retiré",
+  "agentx.teams": "Équipes",
+  "agentx.teamsHelp": "Séparées par des virgules, ex. tram. @tram les mentionne.",
   "agentx.createToken": "Créer un jeton",
   "agentx.noProposals": "Aucune proposition en attente.",
   "agentx.changeCount": "Modifications : {count}",

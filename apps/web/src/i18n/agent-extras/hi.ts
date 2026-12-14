@@ -42,6 +42,8 @@ export const agentExtrasHi = {
   "agentx.rejected": "अस्वीकार किया गया। कुछ नहीं सहेजा गया।",
   "agentx.op.added": "जोड़ा गया",
   "agentx.op.removed": "हटाया गया",
+  "agentx.teams": "टीमें",
+  "agentx.teamsHelp": "अल्पविराम से अलग, जैसे tram। @tram उनका उल्लेख करता है।",
   "agentx.createToken": "टोकन बनाएँ",
   "agentx.noProposals": "कोई प्रस्ताव प्रतीक्षा में नहीं है।",
   "agentx.changeCount": "बदलाव: {count}",

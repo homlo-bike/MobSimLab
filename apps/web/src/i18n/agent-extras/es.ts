@@ -42,6 +42,8 @@ export const agentExtrasEs = {
   "agentx.rejected": "Rechazada. No se guardó nada.",
   "agentx.op.added": "añadido",
   "agentx.op.removed": "quitado",
+  "agentx.teams": "Equipos",
+  "agentx.teamsHelp": "Separados por comas, p. ej. tram. @tram los menciona.",
   "agentx.createToken": "Crear un token",
   "agentx.noProposals": "No hay propuestas pendientes.",
   "agentx.changeCount": "Cambios: {count}",
