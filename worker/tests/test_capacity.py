@@ -1,4 +1,6 @@
 import json
+import threading
+import time
 from collections.abc import Callable
 from typing import Any
 
@@ -116,3 +118,34 @@ def test_the_real_kernel_gives_the_browser_result() -> None:
     assert result["lines"][0]["info"]["id"] == "M1"
     with pytest.raises(ValueError, match="topology"):
         load_kernel("not a topology", "{}")
+
+
+def test_the_kernel_lets_the_heartbeat_thread_beat_while_it_runs() -> None:
+    """A long run must not hold the GIL: the heartbeat thread beats meanwhile, or the queue fails the job."""
+    pytest.importorskip("mobsim_kernels")
+    from mobsim_worker.jobs.capacity import load_kernel
+
+    k = load_kernel("example:metro", "")
+    ticks = 0
+    done = threading.Event()
+
+    def beat() -> None:
+        nonlocal ticks
+        while not done.is_set():
+            ticks += 1
+            time.sleep(0.001)
+
+    t = threading.Thread(target=beat)
+    t.start()
+    try:
+        before = ticks
+        start = time.monotonic()
+        k.run(json.dumps({"stability_runs": 40}), None)
+        took = time.monotonic() - start
+        during = ticks - before
+    finally:
+        done.set()
+        t.join()
+    assert took > 0.05
+    # With the GIL held the thread would not tick at all while the kernel runs.
+    assert during >= 10
