@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
 import { checkRule } from "../workspace/checkRules";
@@ -41,6 +42,8 @@ export function CheckList({
   const { t } = useI18n();
   const { groups: all } = useCheckCounts();
   const reopen = useReopenCheck();
+  // The check whose fix is open under it (its tool and text); the bell's menu shows no fixes.
+  const [opened, setOpened] = useState<string | null>(null);
   if (all.length === 0) return <p className="px-3 pb-3 text-sm text-slate-500">{t("checks.none")}</p>;
   const groups =
     filter === "all"
@@ -88,22 +91,47 @@ export function CheckList({
                 );
                 // A live check shows its element; any other opens its tool, which then shows it.
                 const show = i.onShow ?? (reopen ? () => reopen(g, i) : null);
+                // Under a check, once clicked: what to do about it and the changes that mend it.
+                const fixable = !menu && (Boolean(i.advice) || (i.fixes?.length ?? 0) > 0);
+                const key = `${g.source}\u0000${i.text}`;
+                const open = fixable && opened === key;
                 return (
                   <li key={k}>
-                    {show ? (
+                    {show || fixable ? (
                       <button
                         type="button"
                         role={menu ? "menuitem" : undefined}
+                        aria-expanded={fixable ? open : undefined}
                         className="menu-item min-h-0 items-start py-1.5"
                         onClick={() => {
                           onPick?.();
-                          show();
+                          show?.();
+                          if (fixable) setOpened(open ? null : key);
                         }}
                       >
                         {content}
                       </button>
                     ) : (
                       <div className="flex items-start gap-2.5 px-3 py-1.5">{content}</div>
+                    )}
+                    {open && (
+                      <div className="flex flex-col gap-1.5 ps-8 pe-3 pb-2" data-testid="check-fix">
+                        {i.advice && <p className="text-sm text-slate-700">{i.advice}</p>}
+                        {i.fixes && i.fixes.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {i.fixes.map((f) => (
+                              <button
+                                key={f.label}
+                                type="button"
+                                className="btn min-h-9 text-sm"
+                                onClick={f.run}
+                              >
+                                {f.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     )}
                   </li>
                 );

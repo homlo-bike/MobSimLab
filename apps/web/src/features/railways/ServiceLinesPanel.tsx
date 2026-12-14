@@ -134,7 +134,10 @@ export function ServiceLinesPanel({
   const name = (id: number) => doc.stations.find((s) => s.id === id)?.name ?? t("rail.stationN", { id });
   const ready = lines.filter((l) => !lineProblem(doc, l));
   const report = (id: string) => publication?.result?.lines.find((r) => r.id === id) ?? null;
-  const trips = publication?.result?.timetable.trips.length ?? 0;
+  // Trips that run against those planned: the ones that ran plus those that could not (O91: "119 trips" while 83
+  // more could not run read as a full timetable).
+  const ran = (publication?.result?.lines ?? []).reduce((n, r) => n + r.trips, 0);
+  const planned = ran + (publication?.result?.lines ?? []).reduce((n, r) => n + (r.unplaced?.length ?? 0), 0);
   const conflicts = (publication?.result?.lines ?? []).reduce(
     (n, r) => n + (r.unplaced?.length ?? 0) + (r.shifted?.length ?? 0),
     0,
@@ -329,7 +332,7 @@ export function ServiceLinesPanel({
                 <span aria-hidden="true">{conflicts > 0 ? "⚠ " : "✓ "}</span>
                 {t("rail.line.published", {
                   lines: tn("rail.line.lines", publication.result.lines.length),
-                  trips: tn("rail.line.trips", trips),
+                  trips: tn("rail.line.ranOf", planned, { ran: String(ran) }),
                 })}
               </p>
               {conflicts > 0 && (
@@ -568,10 +571,13 @@ function LineEditor({
             <button
               type="button"
               aria-label={t("rail.line.remove", { name: name(id) })}
+              // A saved line keeps at least two stations; the line whose first stops are being picked is not saved yet.
+              disabled={!picking && l.stations.length <= 2}
+              title={!picking && l.stations.length <= 2 ? t("rail.line.keepTwoStops") : undefined}
               onClick={() =>
                 set((x) => withReversal({ ...x, stations: x.stations.filter((s) => s !== id) }, id, false))
               }
-              className="rounded px-1 text-red-700 hover:bg-red-50"
+              className="rounded px-1 text-red-700 hover:bg-red-50 disabled:opacity-30"
             >
               ×
             </button>

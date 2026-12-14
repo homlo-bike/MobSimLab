@@ -61,7 +61,9 @@ export function railwayCheckPiece(
   const paged = a.from !== undefined || a.count !== undefined;
   return {
     railway: r.summary,
-    ...(want.has("findings") ? { findings: r.findings } : {}),
+    ...(want.has("findings")
+      ? { findings: r.findings, ...(r.truncated ? { findings_truncated: true } : {}) }
+      : {}),
     ...(want.has("line_problems") ? { line_problems: r.line_problems } : {}),
     ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
     ...(Object.keys(catalogue).length ? { catalogue } : {}),
@@ -373,6 +375,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       ...(r.made_ids ? { made_ids: r.made_ids } : {}),
       railway: r.summary,
       findings: r.findings,
+      ...(r.truncated ? { findings_truncated: true } : {}),
       line_problems: r.line_problems,
       ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
       note: "Saved and built by the railway tool's engine; findings are its Checks, errors first. Everyone with the project open sees the change; it is in the project's audit trail.",
@@ -999,7 +1002,17 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           checks: r.checks,
           note: "Nothing was saved; the timetable the project had stays.",
         };
+      // The headline counts the weekday's trips that run against those planned (O91: "trips: 119" read as the
+      // whole timetable while 83 more could not run).
+      const ran = r.lines.reduce((n, l) => n + (typeof l.trips === "number" ? l.trips : 0), 0);
+      const notRun = r.lines.reduce(
+        (n, l) => n + (Array.isArray(l.trips_not_run) ? l.trips_not_run.length : 0),
+        0,
+      );
       return {
+        summary:
+          `${ran} of ${ran + notRun} planned weekday trips run` +
+          (notRun > 0 ? `; ${notRun} could not run (each line's trips_not_run says why).` : "."),
         published: true,
         kind: "rail-timetable",
         version: r.version,

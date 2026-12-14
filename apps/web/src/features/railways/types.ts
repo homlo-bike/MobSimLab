@@ -461,7 +461,7 @@ export interface ServicePublication {
 export interface NetworkFinding {
   /** 2 operation of the lines, 3 capacity (layer 1 is the drawing's own checks). */
   layer: 2 | 3;
-  severity: "warning" | "info";
+  severity: "error" | "warning" | "info";
   text: string;
   msg?: EngineMsg | null;
   /** Document id of the station or track it is about. */

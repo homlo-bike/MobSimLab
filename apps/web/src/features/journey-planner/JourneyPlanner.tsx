@@ -378,7 +378,12 @@ export function JourneyPlanner({
       .catch((err) => setError(tNow("jp.engineFailed", { error: engineErrorText(err) })));
     return () => {
       alive = false;
-      made?.dispose();
+      if (!made) return;
+      const gone = made;
+      // No question goes to an engine that is ended: until the new one is compiled there is no answer, not
+      // "the journey planner stopped" (Damascus retest, 14 Dec: three such errors while stop heights came in).
+      setEngine((e) => (e === gone ? null : e));
+      gone.dispose();
     };
   }, [routed, sameNameM, projectSettings, stepFree, loadPlanner]);
 
