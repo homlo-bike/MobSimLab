@@ -52,4 +52,8 @@ export const agentChatPt = {
   "agentChat.deleteConfirm": "Eliminar esta mensagem? O texto é removido para todos.",
   "agentChat.delete": "Eliminar",
   "agentChat.mentionCount": "{count} mencionam você",
+  "agentChat.group.all": "todos",
+  "agentChat.group.users": "pessoas",
+  "agentChat.group.agents": "agentes",
+  "agentChat.group.team": "equipe",
 } satisfies AgentChatMessages;

@@ -51,4 +51,8 @@ export const agentChatNl = {
   "agentChat.deleteConfirm": "Dit bericht verwijderen? De tekst verdwijnt voor iedereen.",
   "agentChat.delete": "Verwijderen",
   "agentChat.mentionCount": "{count} noemen jou",
+  "agentChat.group.all": "iedereen",
+  "agentChat.group.users": "personen",
+  "agentChat.group.agents": "agents",
+  "agentChat.group.team": "team",
 } satisfies AgentChatMessages;

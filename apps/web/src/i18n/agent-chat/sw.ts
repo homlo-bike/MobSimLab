@@ -52,4 +52,8 @@ export const agentChatSw = {
   "agentChat.deleteConfirm": "Futa ujumbe huu? Maandishi yake yataondolewa kwa wote.",
   "agentChat.delete": "Futa",
   "agentChat.mentionCount": "{count} zinakutaja",
+  "agentChat.group.all": "wote",
+  "agentChat.group.users": "watu",
+  "agentChat.group.agents": "mawakala",
+  "agentChat.group.team": "timu",
 } satisfies AgentChatMessages;

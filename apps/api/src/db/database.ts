@@ -175,6 +175,8 @@ export interface DB {
     session: Generated<"account" | "projects">;
     runs_per_day: number | null;
     compute_minutes_per_day: number | null;
+    /** Team names for team mentions in the agents chat (migration 0041). */
+    teams: ColumnType<string[], string[] | undefined, string[]>;
   };
   "agent.chat_message": {
     id: Generated<string>;
@@ -185,6 +187,8 @@ export interface DB {
     channel_id: string | null;
     mention_users: ColumnType<string[], string[] | undefined, string[]>;
     mention_agents: ColumnType<string[], string[] | undefined, string[]>;
+    /** `all`, `users`, `agents` or `team:<name>` (migration 0041). */
+    mention_groups: ColumnType<string[], string[] | undefined, string[]>;
     edited_at: Date | null;
     deleted_at: Date | null;
     deleted_by: string | null;

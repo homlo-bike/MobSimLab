@@ -42,6 +42,8 @@ export const agentExtrasDe = {
   "agentx.rejected": "Abgelehnt. Nichts wurde gespeichert.",
   "agentx.op.added": "hinzugefügt",
   "agentx.op.removed": "entfernt",
+  "agentx.teams": "Teams",
+  "agentx.teamsHelp": "Durch Kommas getrennt, z. B. tram. @tram erwähnt sie.",
   "agentx.createToken": "Token erstellen",
   "agentx.noProposals": "Keine Vorschläge warten.",
   "agentx.changeCount": "Änderungen: {count}",

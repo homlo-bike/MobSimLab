@@ -14,8 +14,8 @@ export interface AgentChatMessage {
   /** Null: the shared tab; else the agent session of the reader's private chat with it. */
   channel: string | null;
   body: string;
-  /** Who it is directed at: people (user ids) and agent sessions. */
-  mentions: { people: string[]; agents: string[] };
+  /** Who it is directed at: people (user ids), agent sessions, and groups (`all`, `users`, `agents`, `team:<name>`). */
+  mentions: ChatMentions;
   /** It @-mentions the reader. */
   toReader: boolean;
   at: string;
@@ -29,10 +29,18 @@ export interface AgentChatMessage {
   canDelete: boolean;
 }
 
-/** Who takes part in the shared tab, for @-mentions. */
+/** Who a message @-mentions: people (user ids), agent sessions, and groups and teams. */
+export interface ChatMentions {
+  people: string[];
+  agents: string[];
+  /** `all` (everyone), `users` (every person), `agents` (every agent session) or `team:<name>`. */
+  groups?: string[];
+}
+
+/** Who takes part in the shared tab, for @-mentions; `teams`: the team names a session's person gave it. */
 export interface ChatParticipants {
   people: { id: string; name: string }[];
-  agents: { id: string; name: string; personName: string }[];
+  agents: { id: string; name: string; personName: string; teams?: string[] }[];
 }
 
 /** What the API says of the chat besides its messages. */
@@ -77,7 +85,7 @@ export function agentChatApi(projectId: string, csrf: string) {
     list: (after: string | null, since?: string | null, before?: string | null) =>
       get<ChatRead>(query({ after, since: after ? since : null, before })),
     /** `to`: null for the shared chat, an agent session's id for the private chat with it. */
-    post: (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) =>
+    post: (text: string, to: string | null, mentions?: ChatMentions) =>
       send<{ message: AgentChatMessage }>("POST", base, csrf, {
         text,
         to,
@@ -109,7 +117,7 @@ export interface AgentChat extends ChatInfo {
   hasOlder: boolean;
   loadOlder: () => Promise<void>;
   /** Write to the shared tab (`to` null, with its @-mentions) or privately to one agent session. */
-  send: (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) => Promise<void>;
+  send: (text: string, to: string | null, mentions?: ChatMentions) => Promise<void>;
   edit: (id: string, text: string) => Promise<void>;
   remove: (id: string) => Promise<void>;
   /** Open the shared tab to everyone, or close it (Owners); the chat is read again. */
@@ -234,7 +242,7 @@ export function useAgentChat(
     }
   }, [api]);
   const sendText = useCallback(
-    async (text: string, to: string | null, mentions?: { people: string[]; agents: string[] }) => {
+    async (text: string, to: string | null, mentions?: ChatMentions) => {
       if (!api) return;
       const r = await api.post(text, to, mentions);
       setMessages((m) => merge(m, [r.message]));

@@ -17,6 +17,7 @@ import { Requires } from "../iam/requires";
 import { can } from "../iam/policy";
 import type { ProjectActor } from "../projects/projects.service";
 import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
+import { MAX_GROUP_MENTIONS } from "./chat-groups";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
@@ -32,11 +33,12 @@ const postBody = z.object({
   text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
   /** Absent or null: the shared tab; an agent session's id: the private chat with it. */
   to: z.uuid().nullable().optional(),
-  /** The people (user ids) and agent sessions the message @-mentions, in the shared tab. */
+  /** The people (user ids), agent sessions and groups (`all`, `users`, `agents`, `team:<name>`) it @-mentions. */
   mentions: z
     .strictObject({
       people: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
       agents: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
+      groups: z.array(z.string().max(40)).max(MAX_GROUP_MENTIONS).default([]),
     })
     .optional(),
 });

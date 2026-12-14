@@ -42,6 +42,8 @@ export const agentExtrasNl = {
   "agentx.rejected": "Afgewezen. Er is niets opgeslagen.",
   "agentx.op.added": "toegevoegd",
   "agentx.op.removed": "verwijderd",
+  "agentx.teams": "Teams",
+  "agentx.teamsHelp": "Gescheiden door komma's, bijv. tram. @tram noemt ze.",
   "agentx.createToken": "Token maken",
   "agentx.noProposals": "Er wachten geen voorstellen.",
   "agentx.changeCount": "Wijzigingen: {count}",

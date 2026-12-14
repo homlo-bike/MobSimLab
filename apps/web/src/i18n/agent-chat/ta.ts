@@ -53,4 +53,8 @@ export const agentChatTa = {
   "agentChat.deleteConfirm": "இந்தச் செய்தியை நீக்கவா? அதன் உரை அனைவருக்கும் நீக்கப்படும்.",
   "agentChat.delete": "நீக்கு",
   "agentChat.mentionCount": "{count} உங்களைக் குறிப்பிடுகின்றன",
+  "agentChat.group.all": "அனைவரும்",
+  "agentChat.group.users": "நபர்கள்",
+  "agentChat.group.agents": "முகவர்கள்",
+  "agentChat.group.team": "குழு",
 } satisfies AgentChatMessages;

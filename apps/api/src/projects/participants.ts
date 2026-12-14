@@ -3,7 +3,8 @@ import type { Database } from "../db/database";
 /** Who can be @-mentioned in a project: people (members) and agent sessions, by id and name. */
 export interface Participants {
   people: { id: string; name: string }[];
-  agents: { id: string; name: string; personName: string }[];
+  /** `teams`: the team names their person gave the session, for team mentions in the agents chat. */
+  agents: { id: string; name: string; personName: string; teams?: string[] }[];
 }
 
 /**
@@ -30,7 +31,7 @@ export async function projectParticipants(
       j.onRef("m.user_id", "=", "c.user_id").on("m.project_id", "=", projectId),
     )
     .innerJoin("iam.user as u", "u.id", "c.user_id")
-    .select(["c.id", "c.name", "u.display_name"])
+    .select(["c.id", "c.name", "c.teams", "u.display_name"])
     .where("s.project_id", "=", projectId)
     .where("c.revoked_at", "is", null)
     .where((eb) => eb.or([eb("c.expires_at", "is", null), eb("c.expires_at", ">", new Date())]));
@@ -44,6 +45,7 @@ export async function projectParticipants(
       id: r.id,
       name: r.name,
       personName: r.display_name ?? "",
+      teams: r.teams,
     })),
   };
 }

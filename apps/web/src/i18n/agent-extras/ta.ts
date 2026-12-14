@@ -42,6 +42,8 @@ export const agentExtrasTa = {
   "agentx.rejected": "நிராகரிக்கப்பட்டது. எதுவும் சேமிக்கப்படவில்லை.",
   "agentx.op.added": "சேர்க்கப்பட்டது",
   "agentx.op.removed": "நீக்கப்பட்டது",
+  "agentx.teams": "குழுக்கள்",
+  "agentx.teamsHelp": "காற்புள்ளியால் பிரித்து, எ.கா. tram. @tram அவர்களைக் குறிப்பிடும்.",
   "agentx.createToken": "டோக்கனை உருவாக்கு",
   "agentx.noProposals": "காத்திருக்கும் முன்மொழிவுகள் இல்லை.",
   "agentx.changeCount": "மாற்றங்கள்: {count}",

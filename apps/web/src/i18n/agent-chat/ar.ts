@@ -49,4 +49,8 @@ export const agentChatAr = {
   "agentChat.deleteConfirm": "حذف هذه الرسالة؟ يُزال نصها للجميع.",
   "agentChat.delete": "حذف",
   "agentChat.mentionCount": "{count} تشير إليك",
+  "agentChat.group.all": "الجميع",
+  "agentChat.group.users": "الأشخاص",
+  "agentChat.group.agents": "الوكلاء",
+  "agentChat.group.team": "فريق",
 } satisfies AgentChatMessages;

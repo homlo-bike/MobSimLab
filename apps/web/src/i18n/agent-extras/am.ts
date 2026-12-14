@@ -40,6 +40,8 @@ export const agentExtrasAm = {
   "agentx.rejected": "ውድቅ ተደርጓል። ምንም አልተቀመጠም።",
   "agentx.op.added": "ታክሏል",
   "agentx.op.removed": "ተወግዷል",
+  "agentx.teams": "ቡድኖች",
+  "agentx.teamsHelp": "በኮማ ይለዩ፣ ለምሳሌ tram። @tram ይጠቅሳቸዋል።",
   "agentx.createToken": "ቶከን ፍጠር",
   "agentx.noProposals": "የሚጠብቅ ሐሳብ የለም።",
   "agentx.changeCount": "ለውጦች፦ {count}",

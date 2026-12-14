@@ -42,6 +42,8 @@ export const agentExtrasUr = {
   "agentx.rejected": "رد کر دیا گیا۔ کچھ محفوظ نہیں ہوا۔",
   "agentx.op.added": "شامل کیا گیا",
   "agentx.op.removed": "ہٹایا گیا",
+  "agentx.teams": "ٹیمیں",
+  "agentx.teamsHelp": "کوما سے الگ، مثلاً tram۔ ‎@tram ان کا ذکر کرتا ہے۔",
   "agentx.createToken": "ٹوکن بنائیں",
   "agentx.noProposals": "کوئی تجویز منتظر نہیں۔",
   "agentx.changeCount": "تبدیلیاں: {count}",

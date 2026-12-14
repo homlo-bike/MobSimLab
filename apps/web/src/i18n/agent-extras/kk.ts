@@ -42,6 +42,8 @@ export const agentExtrasKk = {
   "agentx.rejected": "Қабылданбады. Ештеңе сақталған жоқ.",
   "agentx.op.added": "қосылды",
   "agentx.op.removed": "алынды",
+  "agentx.teams": "Командалар",
+  "agentx.teamsHelp": "Үтірмен бөліңіз, мысалы tram. @tram оларды атап өтеді.",
   "agentx.createToken": "Токен жасау",
   "agentx.noProposals": "Күтіп тұрған ұсыныстар жоқ.",
   "agentx.changeCount": "Өзгерістер: {count}",

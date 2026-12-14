@@ -48,4 +48,8 @@ export const agentChatAm = {
   "agentChat.deleteConfirm": "ይህ መልእክት ይሰረዝ? ጽሑፉ ለሁሉም ይወገዳል።",
   "agentChat.delete": "ሰርዝ",
   "agentChat.mentionCount": "{count} እርስዎን ጠቅሰዋል",
+  "agentChat.group.all": "ሁሉም",
+  "agentChat.group.users": "ሰዎች",
+  "agentChat.group.agents": "ወኪሎች",
+  "agentChat.group.team": "ቡድን",
 } satisfies AgentChatMessages;
