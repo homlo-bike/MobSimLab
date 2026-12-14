@@ -1,4 +1,33 @@
 import { simlabEn } from "./en";
 
-/** sw messages of the Sim Lab's Test tab; see ./en.ts. In English until the approved texts are translated. */
-export const simlabSw: Record<keyof typeof simlabEn, string> = { ...simlabEn };
+/** sw messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabSw: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro":
+    "Iga mfumo mzima, au kipindi kimoja, kwenye seva. Kiweko huonyesha kila hatua inapoendelea.",
+  "simlab.full": "Uigaji kamili",
+  "simlab.period": "Kipindi kimoja",
+  "simlab.check.capacity": "Tafuta uwezo wa juu zaidi",
+  "simlab.check.ridership": "Makadirio ya abiria",
+  "simlab.check.peaks": "Iga kilele cha barabara",
+  "simlab.check.conflicts": "Hesabu migongano ya magari",
+  "simlab.run": "Endesha uigaji",
+  "simlab.noLines": "Ongeza njia kwanza",
+  "simlab.step": "Hatua {n} kati ya {total}: {step}",
+  "simlab.step.calendar": "Takwimu za siku",
+  "simlab.step.movement": "Mwendo, {day}",
+  "simlab.step.capacity": "Uwezo, {period}",
+  "simlab.step.road": "Kilele cha barabara, {peak}",
+  "simlab.done": "Uigaji umekamilika.",
+  "simlab.paused": "Uigaji umesitishwa.",
+  "simlab.stopped": "Uigaji umesimamishwa.",
+  "simlab.pause": "Sitisha",
+  "simlab.resume": "Endelea",
+  "simlab.saved": "Uigaji uliohifadhiwa",
+  "simlab.none": "Bado hakuna uigaji uliohifadhiwa.",
+  "simlab.status.paused": "Imesitishwa",
+  "simlab.stopFirst": "Usimamishe kwanza",
+  "simlab.replay": "Marudio",
+  "simlab.day": "Siku",
+  "simlab.time": "Muda",
+  "simlab.prefs.title": "Uigaji",
+};

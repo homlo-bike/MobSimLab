@@ -1,4 +1,32 @@
 import { simlabEn } from "./en";
 
-/** ar messages of the Sim Lab's Test tab; see ./en.ts. In English until the approved texts are translated. */
-export const simlabAr: Record<keyof typeof simlabEn, string> = { ...simlabEn };
+/** ar messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabAr: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "حاكِ النظام كله أو فترة واحدة على الخادم. تعرض وحدة التحكم كل خطوة أثناء تنفيذها.",
+  "simlab.full": "محاكاة كاملة",
+  "simlab.period": "فترة واحدة",
+  "simlab.check.capacity": "إيجاد أقصى سعة",
+  "simlab.check.ridership": "تقديرات الركاب",
+  "simlab.check.peaks": "محاكاة ذروات الشوارع",
+  "simlab.check.conflicts": "عدّ تعارضات المركبات",
+  "simlab.run": "تشغيل المحاكاة",
+  "simlab.noLines": "أضف خطوطًا أولًا",
+  "simlab.step": "الخطوة {n} من {total}: {step}",
+  "simlab.step.calendar": "أرقام اليوم",
+  "simlab.step.movement": "الحركة، {day}",
+  "simlab.step.capacity": "السعة، {period}",
+  "simlab.step.road": "ذروة الشارع، {peak}",
+  "simlab.done": "اكتملت المحاكاة.",
+  "simlab.paused": "أُوقفت المحاكاة مؤقتًا.",
+  "simlab.stopped": "أُوقفت المحاكاة.",
+  "simlab.pause": "إيقاف مؤقت",
+  "simlab.resume": "استئناف",
+  "simlab.saved": "المحاكاة المحفوظة",
+  "simlab.none": "لا توجد محاكاة محفوظة بعد.",
+  "simlab.status.paused": "متوقفة مؤقتًا",
+  "simlab.stopFirst": "أوقفها أولًا",
+  "simlab.replay": "الإعادة",
+  "simlab.day": "اليوم",
+  "simlab.time": "الوقت",
+  "simlab.prefs.title": "المحاكاة",
+};
