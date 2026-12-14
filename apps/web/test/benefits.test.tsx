@@ -244,8 +244,8 @@ describe("formula language", () => {
     expect(formulaProblem("pop * x", ["pop"])).toBe('Unknown variable "x" (at character 7)');
     expect(formulaProblem("foo(1)", [])).toContain('Unknown function "foo"');
     expect(formulaProblem("ln(1, 2)", [])).toContain('"ln" takes 1 values');
-    expect(formulaProblem("1 +", [])).toContain("ends too early");
-    expect(formulaProblem("1 2", [])).toContain("Unexpected text");
+    expect(formulaProblem("1 +", [])).toContain("Formula incomplete");
+    expect(formulaProblem("1 2", [])).toContain("Extra text at end");
     expect(formulaProblem("1 $ 2", [])).toContain('Unexpected "$"');
     expect(formulaProblem("constructor", [])).toContain("Unknown variable");
     expect(formulaProblem("pop", ["pop"])).toBeNull();
@@ -541,7 +541,7 @@ describe("benefit estimate", () => {
     const r = await run({ wp: Object.fromEntries(catchments(tt, undefined).map((a) => [a.id, null])) });
     expect(r.P.popSource.worldpop).toBe(0);
     expect(r.P.popSource.buildings).toBeGreaterThan(0);
-    expect(inEnglish(r.P.notes).join(" ")).toContain("WorldPop is unavailable");
+    expect(inEnglish(r.P.notes).join(" ")).toContain("WorldPop unavailable");
     // 10 buildings of 400 m² × 4 floors per station at 35 m² per person.
     const people = r.P.zones.reduce((s, z) => s + z.pop, 0);
     expect(people).toBeCloseTo((4 * 10 * 400 * 4) / 35, -1);
@@ -747,16 +747,14 @@ describe("benefit tables", () => {
     );
     expect(await screen.findByRole("heading", { name: "Ridership" }, { timeout: 5000 })).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Access for people" })).toBeTruthy();
-    const near = screen
-      .getByRole("heading", { name: "People and jobs near each station" })
-      .closest("section")!;
+    const near = screen.getByRole("heading", { name: "Per station" }).closest("section")!;
     expect(near.querySelectorAll("tbody tr").length).toBeGreaterThan(1);
     expect(near.textContent).toContain("Central");
-    expect(screen.getAllByText("Land and property value uplift").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Land value uplift").length).toBeGreaterThan(0);
     expect(screen.getByRole("option", { name: "M1" })).toBeTruthy();
     expect(screen.getByRole("option", { name: "All Metro lines" })).toBeTruthy();
     // Edit the ridership formula: a broken one is flagged and not saved; a good one is saved.
-    const box = screen.getByLabelText("Ridership: boardings on a weekday at a station");
+    const box = screen.getByLabelText("Weekday station boardings");
     fireEvent.change(box, { target: { value: "pop * share" } });
     expect(screen.getByRole("alert").textContent).toContain('Unknown variable "share"');
     fireEvent.blur(box);
