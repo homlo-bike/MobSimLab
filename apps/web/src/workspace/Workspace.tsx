@@ -2145,6 +2145,14 @@ export function Workspace({
             <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
               {tab === "simulator" && (
                 <SimulatorPanel
+                  project={project}
+                  drawings={drawings}
+                  results={results}
+                  fleet={drawings.loaded ? fleet : null}
+                  usedRidership={usedRidership}
+                  networkTimetable={networkTimetable}
+                  regions={regions}
+                  benefitsDoc={benefitsDoc}
                   sim={sim}
                   editable={editable}
                   onTab={onTab}

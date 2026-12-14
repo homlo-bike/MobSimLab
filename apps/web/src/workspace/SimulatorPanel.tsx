@@ -5,6 +5,9 @@ import { type ComponentProps, type ElementType, useEffect } from "react";
 import type { PreferencesDoc } from "./preferences";
 import type { Tab } from "../shell/route";
 import { lazyNamed, LoadingScreen } from "../shell/lazy";
+import type { Drawings } from "./useDrawings";
+import type { DemandRidership } from "../features/demand/ridership";
+import type { Boardings, RidershipInput } from "../features/capacity/ridership";
 
 const loadTest = () => import("../features/sim-lab/SimLabTest");
 const loadJourney = () => import("../features/journey-planner/JourneyPlanner");
@@ -38,6 +41,17 @@ export type SimView = "test" | "journey";
 type P<C extends ElementType> = ComponentProps<C>;
 
 export type SimulatorPanelProps = {
+  /** The open project, or null while it loads. */
+  project: object | null;
+  drawings: Drawings;
+  results: P<typeof SimLabTest>["results"];
+  /** The project's Fleet: the street vehicles that get a depot home. */
+  fleet: P<typeof SimLabTest>["fleet"];
+  /** The demand model run picked for ridership. */
+  usedRidership: DemandRidership | null;
+  networkTimetable: RidershipInput["timetable"];
+  regions: RidershipInput["regions"];
+  benefitsDoc: (RidershipInput["doc"] & { boardings?: Boardings }) | null;
   sim: SimView;
   editable: boolean;
   onTab: (t: Tab) => void;
@@ -83,6 +97,14 @@ export function zoneCentres(
  * Outputs: the panel of the view shown.
  */
 export function SimulatorPanel({
+  project,
+  drawings,
+  results,
+  fleet,
+  usedRidership,
+  networkTimetable,
+  regions,
+  benefitsDoc,
   sim,
   editable,
   onTab,
@@ -116,6 +138,22 @@ export function SimulatorPanel({
         setups={setups}
         junctions={junctionSetups}
         corridors={corridors}
+        results={results}
+        fleet={fleet}
+        loads={{
+          ridership:
+            project && drawings.loaded
+              ? {
+                  timetable: networkTimetable,
+                  regions,
+                  prefs: preferences?.values,
+                  doc: benefitsDoc,
+                  country: drawings.doc<{ country?: string | null }>("costs")?.country ?? null,
+                }
+              : null,
+          demandRidership: usedRidership,
+          ownBoardings: benefitsDoc?.boardings,
+        }}
       />
     </LoadingScreen>
   );
