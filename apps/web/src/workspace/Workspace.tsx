@@ -104,6 +104,7 @@ import {
   SyncIcon,
   TableIcon,
   UndoIcon,
+  MenuIcon,
   WarningIcon,
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
@@ -353,6 +354,14 @@ export function Workspace({
   const [gis, setGis] = useState<GisView>("streets");
   // The Walk to a stop analysis under Demand zones, folded away until opened.
   const [walkOpen, setWalkOpen] = useState(false);
+  // On a phone the side panel is behind the menu button in the top bar; Escape closes it.
+  const [panelShown, setPanelShown] = useState(false);
+  useEffect(() => {
+    if (!panelShown) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanelShown(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [panelShown]);
   // What the Tables tab's sections work out and hand to each other (costs, benefits, fares, energy).
   const {
     costInfo,
@@ -1394,6 +1403,19 @@ export function Workspace({
             <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
+            {hasPanel && (
+              <button
+                type="button"
+                className="icon-btn md:hidden"
+                aria-label={tabLabel(pluginTab ? pluginTab.id : tab)}
+                title={tabLabel(pluginTab ? pluginTab.id : tab)}
+                aria-expanded={panelShown}
+                aria-controls="side-panel"
+                onClick={() => setPanelShown((v) => !v)}
+              >
+                <MenuIcon />
+              </button>
+            )}
           </>
         )
       }
@@ -2038,16 +2060,31 @@ export function Workspace({
           </p>
         )}
 
+        {hasPanel && panelShown && (
+          <div
+            className="fixed inset-0 z-40 bg-slate-900/30 md:hidden"
+            aria-hidden="true"
+            onClick={() => setPanelShown(false)}
+          />
+        )}
         {hasPanel && (
           <aside
+            id="side-panel"
             aria-label={panelLabel}
             data-tour="panel"
-            className={`flex max-h-[55%] shrink-0 flex-col overflow-hidden rounded-t-2xl border-t border-slate-200 bg-white shadow-[0_-4px_20px_rgba(15,23,42,.12)] md:max-h-none md:rounded-none md:border-t-0 md:border-s md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
+            className={`${panelShown ? "flex" : "hidden"} fixed inset-y-0 end-0 z-50 w-[min(24rem,88vw)] flex-col overflow-hidden border-s border-slate-200 bg-white shadow-[-4px_0_20px_rgba(15,23,42,.18)] md:static md:z-auto md:flex md:shrink-0 md:shadow-none ${tab === "simulator" && sim === "journey" ? "md:w-[26rem]" : "md:w-96"}`}
           >
-            <div
-              className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 md:hidden"
-              aria-hidden="true"
-            />
+            <div className="flex shrink-0 justify-end p-1 md:hidden">
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t("common.close")}
+                title={t("common.close")}
+                onClick={() => setPanelShown(false)}
+              >
+                <CloseIcon />
+              </button>
+            </div>
             {tab === "simulator" && (
               <ViewSwitch<SimView>
                 label={tabLabel("simulator")}
