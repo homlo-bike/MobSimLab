@@ -7,7 +7,7 @@ export const areaBn = {
   "aw.search": "মানচিত্র সরাতে একটি জায়গা খুঁজুন, যেমন হোমস",
   "aw.tools": "আঁকার সরঞ্জাম",
   "aw.draw": "বহুভুজ আঁকুন",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM অঞ্চল",
   "aw.hint.draw":
     "কোণ যোগ করতে ক্লিক করুন। বহুভুজ বন্ধ করতে প্রথম কোণে ক্লিক করুন বা Enter চাপুন। Backspace শেষ কোণটি সরায়।",
   "aw.hint.edit":

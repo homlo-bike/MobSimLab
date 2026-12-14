@@ -23,8 +23,8 @@ export const storyFr: Record<keyof typeof storyEn, string> = {
   "story.chapterTitle": "Titre",
   "story.text": "Texte",
   "story.textHint": "Laissez une ligne vide pour commencer un nouveau paragraphe.",
-  "story.useView": "Utiliser la vue actuelle de la carte",
-  "story.clearView": "Clear map view",
+  "story.useView": "Définir la vue",
+  "story.clearView": "Effacer la vue",
   "story.layersHint":
     "Tant qu’un chapitre est ouvert, Couches de la carte définit les couches qu’il affiche.",
   "story.moveUp": "Monter",

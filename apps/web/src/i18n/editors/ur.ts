@@ -468,10 +468,10 @@ export const editorsUr = {
   "rail.tool.changeover": "نظام کی تبدیلی",
   "rail.tool.pan": "نقشہ ہلائیں",
   "rail.tool.line": "سروس لائن بنائیں",
-  "rail.tool.takeover": "موجودہ ریلوے اپنائیں",
+  "rail.tool.takeover": "OSM ریلوے",
   "rail.hint.takeover":
     "پروجیکٹ علاقے کی موجودہ ریلوے لائنیں دکھائی جا رہی ہیں۔ کسی لائن کو نکالنے یا شامل کرنے کے لیے کلک کریں، پھر پینل میں انہیں اپنائیں۔",
-  "rail.takeover.title": "موجودہ ریلوے اپنائیں",
+  "rail.takeover.title": "OSM ریلوے",
   "rail.takeover.loading": "پروجیکٹ علاقے کی ریلوے پڑھی جا رہی ہے…",
   "rail.takeover.noImport":
     "پروجیکٹ میں ابھی OpenStreetMap درآمد نہیں ہے۔ پہلے پروجیکٹ علاقے کا نقشہ ڈیٹا درآمد کریں۔",
@@ -493,8 +493,8 @@ export const editorsUr = {
   "rail.takeover.mode": "موڈ",
   "rail.takeover.modeFromOsm": "OSM سے تجویز کردہ، ہر لائن کے لیے",
   "rail.takeover.clickHint": "نقشے پر کسی لائن پر کلک کر کے اسے نکالیں یا دوبارہ شامل کریں۔",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "سب منتخب کریں",
+  "rail.takeover.unselectAll": "سب کا انتخاب ہٹائیں",
   "rail.takeover.more": "فہرست میں نہیں: مزید {count} لائنیں (سب نقشے پر)۔",
   "rail.takeover.button": "اپنائیں ({count})",
   "rail.takeover.done":

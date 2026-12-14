@@ -7,7 +7,7 @@ export const areaPl = {
   "aw.search": "Wyszukaj miejsce, aby przesunąć mapę, np. Homs",
   "aw.tools": "Narzędzia rysowania",
   "aw.draw": "Rysuj wielokąt",
-  "aw.osm": "OSM region",
+  "aw.osm": "Obszar OSM",
   "aw.hint.draw":
     "Kliknij, aby dodać wierzchołki. Kliknij pierwszy wierzchołek lub naciśnij Enter, aby zamknąć wielokąt. Backspace usuwa ostatni wierzchołek.",
   "aw.hint.edit":

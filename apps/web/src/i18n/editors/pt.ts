@@ -477,10 +477,10 @@ export const editorsPt = {
   "rail.tool.changeover": "Mudança de sistema",
   "rail.tool.pan": "Mover mapa",
   "rail.tool.line": "Criar linha de serviço",
-  "rail.tool.takeover": "Assumir via existente",
+  "rail.tool.takeover": "Via OSM",
   "rail.hint.takeover":
     "São mostradas as ferrovias existentes da área do projeto. Clique numa linha para a excluir ou incluir e depois assuma-as no painel.",
-  "rail.takeover.title": "Assumir via existente",
+  "rail.takeover.title": "Via OSM",
   "rail.takeover.loading": "A ler as ferrovias da área do projeto…",
   "rail.takeover.noImport":
     "O projeto ainda não tem uma importação do OpenStreetMap. Importe primeiro os dados do mapa da área do projeto.",
@@ -502,8 +502,8 @@ export const editorsPt = {
   "rail.takeover.mode": "Modo",
   "rail.takeover.modeFromOsm": "Proposto pelo OSM, por linha",
   "rail.takeover.clickHint": "Clique numa linha do mapa para a excluir ou voltar a incluir.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Selecionar tudo",
+  "rail.takeover.unselectAll": "Desmarcar tudo",
   "rail.takeover.more": "Não listadas: mais {count} linhas (todas no mapa).",
   "rail.takeover.button": "Assumir ({count})",
   "rail.takeover.done": "Assumidas como vias: {count} linhas, {km} km. Agora editam-se como vias desenhadas.",

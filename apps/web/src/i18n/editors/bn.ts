@@ -468,10 +468,10 @@ export const editorsBn = {
   "rail.tool.changeover": "ব্যবস্থা পরিবর্তন",
   "rail.tool.pan": "মানচিত্র সরান",
   "rail.tool.line": "পরিষেবা লাইন তৈরি",
-  "rail.tool.takeover": "বিদ্যমান রেলপথ গ্রহণ করুন",
+  "rail.tool.takeover": "OSM রেলপথ",
   "rail.hint.takeover":
     "প্রকল্প এলাকার বিদ্যমান রেলপথ দেখানো হচ্ছে। কোনো লাইন বাদ দিতে বা যোগ করতে ক্লিক করুন, তারপর প্যানেলে সেগুলো গ্রহণ করুন।",
-  "rail.takeover.title": "বিদ্যমান রেলপথ গ্রহণ করুন",
+  "rail.takeover.title": "OSM রেলপথ",
   "rail.takeover.loading": "প্রকল্প এলাকার রেলপথ পড়া হচ্ছে…",
   "rail.takeover.noImport":
     "প্রকল্পে এখনও OpenStreetMap আমদানি নেই। আগে প্রকল্প এলাকার মানচিত্র ডেটা আমদানি করুন।",
@@ -493,8 +493,8 @@ export const editorsBn = {
   "rail.takeover.mode": "মোড",
   "rail.takeover.modeFromOsm": "OSM থেকে প্রস্তাবিত, প্রতিটি লাইনের জন্য",
   "rail.takeover.clickHint": "মানচিত্রে কোনো লাইনে ক্লিক করে সেটি বাদ দিন বা আবার যোগ করুন।",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "সব নির্বাচন করুন",
+  "rail.takeover.unselectAll": "সব নির্বাচন বাতিল",
   "rail.takeover.more": "তালিকায় নেই: আরও {count}টি লাইন (সব মানচিত্রে)।",
   "rail.takeover.button": "গ্রহণ করুন ({count})",
   "rail.takeover.done":

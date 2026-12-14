@@ -104,12 +104,10 @@ describe("OSM rail panel", () => {
     expect(fetchArea).toHaveBeenCalledTimes(1);
     expect(engine.addRailTile).toHaveBeenCalledWith("<osm/>");
     expect(screen.getByText(/speed on 50%, gauge on 0% and power on 50% of the length/)).toBeTruthy();
-    // Drawn by an effect, which can run just after the text shows.
-    await waitFor(() =>
-      expect(
-        (sources.get("rail-takeover")?.data as { features: unknown[] } | undefined)?.features,
-      ).toHaveLength(2),
-    );
+    // The lines are drawn by an effect that may run just after the summary shows.
+    await waitFor(() => expect(sources.get("rail-takeover")).toBeTruthy());
+    const drawn = sources.get("rail-takeover")!.data as { features: unknown[] };
+    expect(drawn.features).toHaveLength(2);
     // A click on line 2 on the map leaves it out.
     handlers[0]!({ features: [{ properties: { key: 2 } }] });
     await screen.findByText("Lines: 1 · 1.0 km · double track: 1");

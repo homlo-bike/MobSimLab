@@ -453,10 +453,10 @@ export const editorsVi = {
   "rail.tool.changeover": "Chuyển hệ thống",
   "rail.tool.pan": "Di chuyển bản đồ",
   "rail.tool.line": "Tạo tuyến",
-  "rail.tool.takeover": "Tiếp nhận đường sắt hiện có",
+  "rail.tool.takeover": "Đường sắt OSM",
   "rail.hint.takeover":
     "Các đường sắt hiện có trong khu vực dự án đang được hiển thị. Nhấp vào một tuyến để bỏ ra hoặc đưa vào, rồi tiếp nhận trong bảng bên.",
-  "rail.takeover.title": "Tiếp nhận đường sắt hiện có",
+  "rail.takeover.title": "Đường sắt OSM",
   "rail.takeover.loading": "Đang đọc đường sắt của khu vực dự án…",
   "rail.takeover.noImport":
     "Dự án chưa nhập dữ liệu OpenStreetMap. Hãy nhập dữ liệu bản đồ của khu vực dự án trước.",
@@ -478,8 +478,8 @@ export const editorsVi = {
   "rail.takeover.mode": "Loại hình",
   "rail.takeover.modeFromOsm": "Đề xuất từ OSM, theo từng tuyến",
   "rail.takeover.clickHint": "Nhấp vào một tuyến trên bản đồ để bỏ ra hoặc đưa vào lại.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Chọn tất cả",
+  "rail.takeover.unselectAll": "Bỏ chọn tất cả",
   "rail.takeover.more": "Không liệt kê: thêm {count} tuyến (tất cả đều trên bản đồ).",
   "rail.takeover.button": "Tiếp nhận ({count})",
   "rail.takeover.done":

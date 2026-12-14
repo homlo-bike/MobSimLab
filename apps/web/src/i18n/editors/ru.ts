@@ -515,10 +515,10 @@ export const editorsRu = {
   "rail.tool.changeover": "Смена системы",
   "rail.tool.pan": "Сдвиг карты",
   "rail.tool.line": "Создать маршрут",
-  "rail.tool.takeover": "Взять существующую железную дорогу",
+  "rail.tool.takeover": "Железная дорога OSM",
   "rail.hint.takeover":
     "Показаны существующие железные дороги территории проекта. Щёлкните по линии, чтобы исключить или включить её, затем возьмите их в проект на панели.",
-  "rail.takeover.title": "Взять существующую железную дорогу",
+  "rail.takeover.title": "Железная дорога OSM",
   "rail.takeover.loading": "Чтение железных дорог территории проекта…",
   "rail.takeover.noImport":
     "У проекта ещё нет импорта OpenStreetMap. Сначала импортируйте картографические данные территории проекта.",
@@ -540,8 +540,8 @@ export const editorsRu = {
   "rail.takeover.mode": "Вид транспорта",
   "rail.takeover.modeFromOsm": "Предложен по OSM, для каждой линии",
   "rail.takeover.clickHint": "Щёлкните по линии на карте, чтобы исключить или снова включить её.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Выбрать все",
+  "rail.takeover.unselectAll": "Снять выбор",
   "rail.takeover.more": "Не в списке: ещё {count} линий (все показаны на карте).",
   "rail.takeover.button": "Взять ({count})",
   "rail.takeover.done":

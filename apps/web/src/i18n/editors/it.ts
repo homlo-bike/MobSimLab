@@ -483,10 +483,10 @@ export const editorsIt = {
   "rail.tool.changeover": "Cambio di sistema",
   "rail.tool.pan": "Sposta la mappa",
   "rail.tool.line": "Crea servizio",
-  "rail.tool.takeover": "Rileva ferrovia esistente",
+  "rail.tool.takeover": "Ferrovia OSM",
   "rail.hint.takeover":
     "Sono mostrate le ferrovie esistenti dell'area di progetto. Fai clic su una linea per escluderla o includerla, poi rilevale nel pannello.",
-  "rail.takeover.title": "Rileva ferrovia esistente",
+  "rail.takeover.title": "Ferrovia OSM",
   "rail.takeover.loading": "Lettura delle ferrovie dell'area di progetto…",
   "rail.takeover.noImport":
     "Il progetto non ha ancora un'importazione OpenStreetMap. Importa prima i dati cartografici dell'area di progetto.",
@@ -508,8 +508,8 @@ export const editorsIt = {
   "rail.takeover.mode": "Modo",
   "rail.takeover.modeFromOsm": "Proposto da OSM, per linea",
   "rail.takeover.clickHint": "Fai clic su una linea della mappa per escluderla o includerla di nuovo.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Seleziona tutto",
+  "rail.takeover.unselectAll": "Deseleziona tutto",
   "rail.takeover.more": "Non elencate: altre {count} linee (tutte sulla mappa).",
   "rail.takeover.button": "Rileva ({count})",
   "rail.takeover.done":

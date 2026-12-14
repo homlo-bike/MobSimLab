@@ -477,10 +477,10 @@ export const editorsNl = {
   "rail.tool.changeover": "Systeemwissel",
   "rail.tool.pan": "Verschuiven",
   "rail.tool.line": "Dienstlijn maken",
-  "rail.tool.takeover": "Bestaand spoor overnemen",
+  "rail.tool.takeover": "OSM-spoor",
   "rail.hint.takeover":
     "De bestaande spoorlijnen van het projectgebied worden getoond. Klik op een lijn om die weg te laten of weer mee te nemen en neem ze daarna over in het paneel.",
-  "rail.takeover.title": "Bestaand spoor overnemen",
+  "rail.takeover.title": "OSM-spoor",
   "rail.takeover.loading": "Spoorlijnen van het projectgebied worden gelezen…",
   "rail.takeover.noImport":
     "Het project heeft nog geen OpenStreetMap-import. Importeer eerst de kaartgegevens van het projectgebied.",
@@ -502,8 +502,8 @@ export const editorsNl = {
   "rail.takeover.mode": "Modaliteit",
   "rail.takeover.modeFromOsm": "Voorgesteld uit OSM, per lijn",
   "rail.takeover.clickHint": "Klik op een lijn op de kaart om die weg te laten of weer mee te nemen.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Alles selecteren",
+  "rail.takeover.unselectAll": "Selectie opheffen",
   "rail.takeover.more": "Niet in de lijst: nog {count} lijnen (alle op de kaart).",
   "rail.takeover.button": "Overnemen ({count})",
   "rail.takeover.done":

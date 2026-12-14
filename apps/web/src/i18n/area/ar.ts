@@ -7,7 +7,7 @@ export const areaAr = {
   "aw.search": "ابحث عن مكان لتحريك الخريطة، مثل حمص",
   "aw.tools": "أدوات الرسم",
   "aw.draw": "رسم مضلّع",
-  "aw.osm": "OSM region",
+  "aw.osm": "منطقة OSM",
   "aw.hint.draw":
     "انقر لإضافة رؤوس. انقر على الرأس الأول أو اضغط Enter لإغلاق المضلّع. يزيل مفتاح Backspace آخر رأس.",
   "aw.hint.edit":
