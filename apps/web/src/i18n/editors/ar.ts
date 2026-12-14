@@ -399,6 +399,8 @@ export const editorsAr = {
   "rail.line.peaks": "أوقات الذروة {peaks}.",
   "rail.line.delete": "حذف الخط",
   "rail.line.needsStops": "يحتاج إلى محطتي توقف على الأقل.",
+  "rail.line.keepTwoStops": "يحتاج الخط إلى محطتين على الأقل. احذف الخط بدلًا من ذلك.",
+  "rail.line.notKept": "لم يُحتفظ بالخط: يحتاج إلى محطتين على الأقل.",
   "rail.line.needsTrain": "اختر قطارًا.",
   "rail.line.lastAfterFirst": "يجب أن يكون آخر انطلاق بعد أول انطلاق.",
   "rail.line.headwayMin": "يجب ألا يقل الفاصل الزمني عن دقيقة واحدة.",

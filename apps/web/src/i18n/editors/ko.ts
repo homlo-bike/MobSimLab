@@ -339,6 +339,8 @@ export const editorsKo = {
   "rail.line.peaks": "첨두 시간은 {peaks}입니다.",
   "rail.line.delete": "계통 삭제",
   "rail.line.needsStops": "정차역이 2개 이상 필요합니다.",
+  "rail.line.keepTwoStops": "노선에는 역이 두 개 이상 필요합니다. 대신 노선을 삭제하세요.",
+  "rail.line.notKept": "노선이 유지되지 않았습니다: 역이 두 개 이상 필요합니다.",
   "rail.line.needsTrain": "차량을 선택하세요.",
   "rail.line.lastAfterFirst": "막차는 첫차보다 늦어야 합니다.",
   "rail.line.headwayMin": "배차 간격은 1분 이상이어야 합니다.",

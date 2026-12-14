@@ -364,6 +364,8 @@ export const editorsHa = {
   "rail.line.peaks": "Lokacin cunkoso {peaks}.",
   "rail.line.delete": "Share layi",
   "rail.line.needsStops": "Yana buƙatar aƙalla tashoshi biyu.",
+  "rail.line.keepTwoStops": "Layi yana bukatar aƙalla tashoshi biyu. Maimakon haka, cire layin.",
+  "rail.line.notKept": "Ba a ajiye layin ba: yana bukatar aƙalla tashoshi biyu.",
   "rail.line.needsTrain": "Zaɓi jirgi.",
   "rail.line.lastAfterFirst": "Dole tashi na ƙarshe ya kasance bayan na farko.",
   "rail.line.headwayMin": "Dole tazara ta kasance aƙalla minti 1.",

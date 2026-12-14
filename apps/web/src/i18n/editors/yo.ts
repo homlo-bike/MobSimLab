@@ -346,6 +346,8 @@ export const editorsYo = {
   "rail.line.peaks": "Àkókò ìkọ̀lù {peaks}.",
   "rail.line.delete": "Pa ìlà rẹ́",
   "rail.line.needsStops": "Ó nílò ibùdókọ̀ méjì ó kéré tán.",
+  "rail.line.keepTwoStops": "Ìlà kan nílò ibùdókọ̀ méjì ó kéré tán. Dípò bẹ́ẹ̀, yọ ìlà náà kúrò.",
+  "rail.line.notKept": "A kò tọ́jú ìlà náà: ó nílò ibùdókọ̀ méjì ó kéré tán.",
   "rail.line.needsTrain": "Yan ọkọ̀ ojú irin.",
   "rail.line.lastAfterFirst": "Ìlọ ìkẹyìn gbọ́dọ̀ wà lẹ́yìn èyí àkọ́kọ́.",
   "rail.line.headwayMin": "Àlàfo gbọ́dọ̀ jẹ́ ìṣẹ́jú 1 ó kéré tán.",

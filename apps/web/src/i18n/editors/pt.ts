@@ -367,6 +367,8 @@ export const editorsPt = {
   "rail.line.peaks": "Picos {peaks}.",
   "rail.line.delete": "Excluir linha",
   "rail.line.needsStops": "Precisa de pelo menos duas paradas.",
+  "rail.line.keepTwoStops": "Uma linha precisa de pelo menos duas estações. Remova a linha em vez disso.",
+  "rail.line.notKept": "A linha não foi mantida: precisa de pelo menos duas estações.",
   "rail.line.needsTrain": "Escolha um trem.",
   "rail.line.lastAfterFirst": "A última partida deve ser depois da primeira.",
   "rail.line.headwayMin": "Os intervalos devem ser de pelo menos 1 min.",

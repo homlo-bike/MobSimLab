@@ -346,6 +346,8 @@ export const editorsVi = {
   "rail.line.peaks": "Giờ cao điểm là {peaks}.",
   "rail.line.delete": "Xóa tuyến",
   "rail.line.needsStops": "Cần ít nhất hai điểm dừng.",
+  "rail.line.keepTwoStops": "Một tuyến cần ít nhất hai ga. Thay vào đó, hãy xóa tuyến.",
+  "rail.line.notKept": "Tuyến không được giữ lại: tuyến cần ít nhất hai ga.",
   "rail.line.needsTrain": "Hãy chọn đoàn tàu.",
   "rail.line.lastAfterFirst": "Chuyến cuối phải sau chuyến đầu.",
   "rail.line.headwayMin": "Giãn cách tối thiểu là 1 phút.",

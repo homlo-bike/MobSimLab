@@ -362,6 +362,8 @@ export const editorsBn = {
   "rail.line.peaks": "ব্যস্ত সময় {peaks}।",
   "rail.line.delete": "লাইন মুছুন",
   "rail.line.needsStops": "কমপক্ষে দুটি স্টপ দরকার।",
+  "rail.line.keepTwoStops": "একটি লাইনে অন্তত দুটি স্টেশন লাগে। এর বদলে লাইনটি সরান।",
+  "rail.line.notKept": "লাইনটি রাখা হয়নি: এতে অন্তত দুটি স্টেশন লাগে।",
   "rail.line.needsTrain": "একটি ট্রেন বেছে নিন।",
   "rail.line.lastAfterFirst": "শেষ ছাড়ার সময় প্রথমটির পরে হতে হবে।",
   "rail.line.headwayMin": "ব্যবধান কমপক্ষে ১ মিনিট হতে হবে।",

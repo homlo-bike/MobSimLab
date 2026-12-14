@@ -1655,6 +1655,7 @@ version = "0.1.0"
 dependencies = [
  "engine-msg",
  "rail-design",
+ "rail-model",
  "rail-plan",
  "serde_json",
  "street-routing",

@@ -342,6 +342,8 @@ export const editorsIg = {
   "rail.line.peaks": "Oge ọgbaghara {peaks}.",
   "rail.line.delete": "Hichapụ ahịrị",
   "rail.line.needsStops": "Ọ chọrọ opekata mpe ebe nkwụsị abụọ.",
+  "rail.line.keepTwoStops": "Ahịrị chọrọ opekata mpe ọdụ abụọ. Kama nke ahụ, wepụ ahịrị ahụ.",
+  "rail.line.notKept": "Edebeghị ahịrị ahụ: ọ chọrọ opekata mpe ọdụ abụọ.",
   "rail.line.needsTrain": "Họrọ ụgbọ oloko.",
   "rail.line.lastAfterFirst": "Ọpụpụ ikpeazụ ga-abịarịrị mgbe nke mbụ gasịrị.",
   "rail.line.headwayMin": "Oghere oge ga-abụrịrị opekata mpe nkeji 1.",

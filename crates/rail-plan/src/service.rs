@@ -1383,6 +1383,14 @@ pub fn layout_unusable(errors: Vec<Msg>) -> Msg {
 /// Inputs: the topology export (JSON text) and two station part ids (`st<id>`).
 /// Output: the answer; Err when the design cannot be used for operations.
 pub fn station_reachable(topology_json: &str, from: &str, to: &str) -> Result<Reach, Msg> {
+    station_reachable_in(&reach_model(topology_json)?, from, to)
+}
+
+/// Purpose: the operations model [`station_reachable_in`] asks, built once for every pair of
+/// stations of a design: compiling it for each pair took minutes on a national network.
+/// Inputs: the topology export (JSON text). Output: the model; Err when the design cannot be used
+/// for operations.
+pub fn reach_model(topology_json: &str) -> Result<Model, Msg> {
     // Whether two stations are joined by track does not depend on the design's other errors (a
     // crossover elsewhere that does not fit, a ramp too short): check the track as drawn, so a
     // service line can get its stops while the planner still fixes unrelated problems. Publishing
@@ -1393,7 +1401,11 @@ pub fn station_reachable(topology_json: &str, from: &str, to: &str) -> Result<Re
         o.insert("valid".into(), serde_json::Value::Bool(true));
     }
     let imp = import_json(&t.to_string(), &ImportOptions::default())?;
-    let m = Model::compile(&imp.spec).map_err(layout_unusable)?;
+    Model::compile(&imp.spec).map_err(layout_unusable)
+}
+
+/// Purpose: [`station_reachable`] on a model from [`reach_model`].
+pub fn station_reachable_in(m: &Model, from: &str, to: &str) -> Result<Reach, Msg> {
     let platforms = |id: &str| -> Option<Vec<u32>> {
         m.stations
             .iter()
@@ -1429,8 +1441,8 @@ pub fn station_reachable(topology_json: &str, from: &str, to: &str) -> Result<Re
     let mut starts = Vec::new();
     for &pa in &a {
         for d in [rail_model::Dir::Up, rail_model::Dir::Down] {
-            let start = departure_routes(&m, Place::Platform(pa as _), d);
-            if !start.is_empty() && find_path(&m, &start, &calls, p.max_routes).is_some() {
+            let start = departure_routes(m, Place::Platform(pa as _), d);
+            if !start.is_empty() && find_path(m, &start, &calls, p.max_routes).is_some() {
                 return Ok(Reach {
                     ok: true,
                     reason: None,
@@ -1440,7 +1452,7 @@ pub fn station_reachable(topology_json: &str, from: &str, to: &str) -> Result<Re
             starts.extend(start);
         }
     }
-    Ok(no(no_track_between(&m, &starts, &name(from), &name(to))))
+    Ok(no(no_track_between(m, &starts, &name(from), &name(to))))
 }
 
 /// Purpose: why no track leads from one station to another, naming the stations trains from the

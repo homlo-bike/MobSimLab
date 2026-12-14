@@ -1686,9 +1686,13 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                             b.id,
                         ));
                     } else if h.angle < (1.0 / flattest).atan() {
+                        // Both tracks named: a branch crossing its own line's other track was hard
+                        // to find from the angle alone (Syria test).
                         iss.push(Issue::error(
                             msg!(
                                 "rail.crossing.diamond_too_flat",
+                                track = track_label(dz, a.id),
+                                other = track_label(dz, b.id),
                                 angle = format!("{deg:.1}°"),
                                 ratio = format!("1:{flattest}")
                             ),
@@ -2161,6 +2165,18 @@ fn narrowings(
         }
     }
     out
+}
+
+/// Purpose: a track as a finding names it: its name, or "track 121" when it has none.
+fn track_label(dz: &Design, id: u32) -> engine_msg::Arg {
+    match dz
+        .doc_track(id)
+        .map(|t| t.name.trim())
+        .filter(|n| !n.is_empty())
+    {
+        Some(n) => n.into(),
+        None => msg!("rail.what.track_n", id = id.to_string()).into(),
+    }
 }
 
 #[cfg(test)]
@@ -3131,6 +3147,30 @@ mod tests {
             .issues
             .iter()
             .any(|i| i.severity == Severity::Error && i.text.contains("high-speed")));
+    }
+
+    #[test]
+    fn a_too_flat_diamond_names_both_tracks() {
+        // A branch crossing its own line's other track at about 3°: the error names both, by name
+        // or as "track 2" (Syria test).
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        let mut main = straight(1, (-2000.0, 0.0), (2000.0, 0.0), None);
+        main.name = "Main line".into();
+        net.tracks.push(main);
+        net.tracks
+            .push(straight(2, (-1000.0, -50.0), (1000.0, 50.0), None));
+        let dz = build(&net, None);
+        let flat = dz
+            .issues
+            .iter()
+            .find(|i| i.msg.key == "rail.crossing.diamond_too_flat")
+            .unwrap_or_else(|| panic!("{:?}", dz.issues));
+        assert_eq!(flat.severity, Severity::Error);
+        assert!(
+            flat.text.contains("between Main line and track 2"),
+            "{}",
+            flat.text
+        );
     }
 
     #[test]

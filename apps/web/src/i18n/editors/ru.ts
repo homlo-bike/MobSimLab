@@ -406,6 +406,8 @@ export const editorsRu = {
   "rail.line.peaks": "Часы пик {peaks}.",
   "rail.line.delete": "Удалить маршрут",
   "rail.line.needsStops": "Нужно не менее двух остановок.",
+  "rail.line.keepTwoStops": "Линии нужны минимум две станции. Вместо этого удалите линию.",
+  "rail.line.notKept": "Линия не сохранена: ей нужны минимум две станции.",
   "rail.line.needsTrain": "Выберите поезд.",
   "rail.line.lastAfterFirst": "Последнее отправление должно быть позже первого.",
   "rail.line.headwayMin": "Интервалы должны быть не меньше 1 мин.",

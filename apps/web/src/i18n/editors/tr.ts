@@ -346,6 +346,8 @@ export const editorsTr = {
   "rail.line.peaks": "Zirve saatleri {peaks}'dır.",
   "rail.line.delete": "Seferi sil",
   "rail.line.needsStops": "En az iki durak gerekir.",
+  "rail.line.keepTwoStops": "Bir hattın en az iki istasyonu olmalı. Bunun yerine hattı kaldırın.",
+  "rail.line.notKept": "Hat tutulmadı: en az iki istasyonu olmalı.",
   "rail.line.needsTrain": "Bir tren seçin.",
   "rail.line.lastAfterFirst": "Son kalkış ilkinden sonra olmalıdır.",
   "rail.line.headwayMin": "Sefer aralığı en az 1 dakikadır.",

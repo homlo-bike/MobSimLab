@@ -88,6 +88,9 @@ pub struct RailDesigner {
     /// The topology of the last build as JSON, worked out on first use: publishing every day type
     /// and checking station pairs would otherwise export it again each time (bug 21).
     topology_json: OnceCell<String>,
+    /// The operations model of the last build for checking station pairs, compiled on first use:
+    /// compiling it for each pair made the railway check take minutes on a national network.
+    reach_model: OnceCell<Result<rail_model::Model, engine_msg::Msg>>,
     /// What the last build drew, so the next one draws only what changed.
     view_cache: rail_design::view::ViewCache,
 }
@@ -115,6 +118,7 @@ impl RailDesigner {
             switch_choice: SwitchChoice::default(),
             terrain: Terrain::new(),
             topology_json: OnceCell::new(),
+            reach_model: OnceCell::new(),
             view_cache: rail_design::view::ViewCache::default(),
         }
     }
@@ -188,6 +192,7 @@ impl RailDesigner {
         let v = rail_design::view::view_parts(&d, &mut self.view_cache);
         self.design = Some(d);
         self.topology_json = OnceCell::new();
+        self.reach_model = OnceCell::new();
         Ok(v)
     }
 }
@@ -562,8 +567,16 @@ impl RailDesigner {
             .design
             .as_ref()
             .ok_or_else(|| js_error(&engine_msg::msg!("rail.error.nothing_drawn")))?;
-        let topo = self.topology_of(d)?;
-        let r = rail_plan::station_reachable(topo, &format!("st{from}"), &format!("st{to}"))
+        if self.reach_model.get().is_none() {
+            let m = rail_plan::reach_model(self.topology_of(d)?);
+            let _ = self.reach_model.set(m);
+        }
+        let m = match self.reach_model.get() {
+            Some(Ok(m)) => m,
+            Some(Err(e)) => return Err(js_error(e)),
+            None => unreachable!(),
+        };
+        let r = rail_plan::station_reachable_in(m, &format!("st{from}"), &format!("st{to}"))
             .map_err(|e| js_error(&e))?;
         serde_json::to_string(&r).map_err(js).map_err(JsValue::from)
     }

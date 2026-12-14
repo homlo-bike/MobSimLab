@@ -362,6 +362,8 @@ export const editorsMr = {
   "rail.line.peaks": "गर्दीच्या वेळा {peaks}.",
   "rail.line.delete": "मार्ग हटवा",
   "rail.line.needsStops": "किमान दोन थांबे हवेत.",
+  "rail.line.keepTwoStops": "मार्गाला किमान दोन स्थानके लागतात. त्याऐवजी मार्ग काढून टाका.",
+  "rail.line.notKept": "मार्ग ठेवला नाही: त्याला किमान दोन स्थानके लागतात.",
   "rail.line.needsTrain": "गाडी निवडा.",
   "rail.line.lastAfterFirst": "शेवटचे प्रस्थान पहिल्यानंतर असावे.",
   "rail.line.headwayMin": "अंतराल किमान 1 मिनिट असावा.",

@@ -343,6 +343,8 @@ export const editorsJa = {
   "rail.line.peaks": "ピーク時は {peaks}。",
   "rail.line.delete": "系統を削除",
   "rail.line.needsStops": "停車駅が2つ以上必要です。",
+  "rail.line.keepTwoStops": "系統には少なくとも2つの駅が必要です。代わりに系統を削除してください。",
+  "rail.line.notKept": "系統は残されませんでした：少なくとも2つの駅が必要です。",
   "rail.line.needsTrain": "車両を選んでください。",
   "rail.line.lastAfterFirst": "終発は始発より後にしてください。",
   "rail.line.headwayMin": "運行間隔は1分以上にしてください。",

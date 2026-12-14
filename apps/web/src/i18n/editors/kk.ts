@@ -363,6 +363,8 @@ export const editorsKk = {
   "rail.line.peaks": "Қарбалас уақыт {peaks}.",
   "rail.line.delete": "Желіні жою",
   "rail.line.needsStops": "Кемінде екі аялдама керек.",
+  "rail.line.keepTwoStops": "Желіге кемінде екі станция керек. Оның орнына желіні жойыңыз.",
+  "rail.line.notKept": "Желі сақталмады: оған кемінде екі станция керек.",
   "rail.line.needsTrain": "Пойызды таңдаңыз.",
   "rail.line.lastAfterFirst": "Соңғы жөнелу біріншісінен кейін болуы керек.",
   "rail.line.headwayMin": "Аралық кемінде 1 минут болуы керек.",

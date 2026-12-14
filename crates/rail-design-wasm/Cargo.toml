@@ -13,6 +13,7 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 engine-msg = { path = "../engine-msg", features = ["wasm"] }
 rail-design = { path = "../rail-design" }
+rail-model = { path = "../rail-model" }
 rail-plan = { path = "../rail-plan" }
 street-routing = { path = "../street-routing" }
 serde_json = "1"

@@ -379,6 +379,8 @@ export const editorsEn = {
   "rail.line.peaks": "Peaks {peaks}.",
   "rail.line.delete": "Delete line",
   "rail.line.needsStops": "Needs at least two stops.",
+  "rail.line.keepTwoStops": "A line needs at least two stations. Remove the line instead.",
+  "rail.line.notKept": "The line was not kept: it needs at least two stations.",
   "rail.line.needsTrain": "Choose a train.",
   "rail.line.lastAfterFirst": "The last departure must be after the first.",
   "rail.line.headwayMin": "Headways must be at least 1 min.",
