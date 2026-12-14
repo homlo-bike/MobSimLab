@@ -7,6 +7,11 @@ export const workspaceUiZu = {
   "checks.title": "Ukuhlola kwazo zonke izindlela",
   "checks.none":
     "Akukho okokuhlola okwamanje. Dweba ulayini, ujantshi noma idepho, ukuhlola kwakho kuzovela lapha.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",

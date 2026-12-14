@@ -7,6 +7,11 @@ export const workspaceUiFr = {
   "checks.title": "Vérifications de tous les modes",
   "checks.none":
     "Rien à vérifier pour l’instant. Dessinez une ligne, une voie ferrée ou un dépôt et ses vérifications apparaîtront ici.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",

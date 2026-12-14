@@ -7,6 +7,11 @@ export const workspaceUiUk = {
   "checks.title": "Перевірки всіх режимів",
   "checks.none":
     "Поки що нічого перевіряти. Намалюйте лінію, залізницю або депо, і перевірки з’являться тут.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "станом на останнє відкриття",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",

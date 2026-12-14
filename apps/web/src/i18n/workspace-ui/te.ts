@@ -7,6 +7,11 @@ export const workspaceUiTe = {
   "checks.title": "అన్ని మోడ్‌ల తనిఖీలు",
   "checks.none":
     "ఇంకా తనిఖీ చేయడానికి ఏమీ లేదు. ఒక లైన్, రైల్వే లేదా డిపో గీయండి, దాని తనిఖీలు ఇక్కడ కనిపిస్తాయి.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",

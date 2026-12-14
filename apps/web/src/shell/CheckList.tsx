@@ -11,6 +11,9 @@ const DOT: Record<CheckSeverity, string> = {
 };
 const RANK: Record<CheckSeverity, number> = { error: 0, warning: 1, info: 2, ok: 3 };
 
+/** Which checks the list shows: all of them, or only the errors or only the warnings. */
+export type CheckFilter = "all" | "error" | "warning";
+
 /** Purpose: the tools that have checks now, and how many errors and warnings they hold. */
 export function useCheckCounts(): { groups: CheckGroup[]; errors: number; warnings: number } {
   const groups = useCheckGroups().filter((g) => g.items.length > 0);
@@ -23,13 +26,34 @@ export function useCheckCounts(): { groups: CheckGroup[]; errors: number; warnin
  * Purpose: the live checks of every drawing tool (street lines, railway, depots and the plugins' tools), grouped by
  * tool, errors first; a check shows its place on the map, opening its tool again when it is closed. Used by the
  * notifications (bell) list and by the Checks tab of the message console.
- * Inputs: `onPick`, called before a check is shown (the bell closes its list); `menu` when the list is in a menu.
+ * Inputs: `onPick`, called before a check is shown (the bell closes its list); `menu` when the list is in a menu;
+ * `filter` to show only the errors or only the warnings (the Checks tab of the console).
  */
-export function CheckList({ onPick, menu = false }: { onPick?: () => void; menu?: boolean }) {
+export function CheckList({
+  onPick,
+  menu = false,
+  filter = "all",
+}: {
+  onPick?: () => void;
+  menu?: boolean;
+  filter?: CheckFilter;
+}) {
   const { t } = useI18n();
-  const { groups } = useCheckCounts();
+  const { groups: all } = useCheckCounts();
   const reopen = useReopenCheck();
-  if (groups.length === 0) return <p className="px-3 pb-3 text-sm text-slate-500">{t("checks.none")}</p>;
+  if (all.length === 0) return <p className="px-3 pb-3 text-sm text-slate-500">{t("checks.none")}</p>;
+  const groups =
+    filter === "all"
+      ? all
+      : all
+          .map((g) => ({ ...g, items: g.items.filter((i) => i.severity === filter) }))
+          .filter((g) => g.items.length > 0);
+  if (groups.length === 0)
+    return (
+      <p className="px-3 py-3 text-sm text-slate-500">
+        {t(filter === "error" ? "checks.noErrors" : "checks.noWarnings")}
+      </p>
+    );
   return (
     <>
       {groups.map((g) => (

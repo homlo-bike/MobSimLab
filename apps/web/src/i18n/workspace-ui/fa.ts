@@ -7,6 +7,11 @@ export const workspaceUiFa = {
   "checks.title": "بررسی‌های همهٔ حالت‌ها",
   "checks.none":
     "هنوز چیزی برای بررسی نیست. یک خط، راه‌آهن یا پارکینگ بکشید تا بررسی‌هایش اینجا نمایش داده شود.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",

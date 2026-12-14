@@ -7,6 +7,11 @@ export const workspaceUiKk = {
   "checks.title": "Барлық режимдердің тексерулері",
   "checks.none":
     "Әзірге тексеретін ештеңе жоқ. Желі, теміржол немесе депо сызыңыз, оның тексерулері осында көрінеді.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "соңғы рет ашылғандағыдай",
   "checks.ruleDetail": "Ереже: {rule} · {cite}",
   "checkRule.stop_spacing": "Аялдамалар арасындағы қашықтық",

@@ -7,6 +7,11 @@ export const workspaceUiIt = {
   "checks.title": "Controlli di tutte le modalità",
   "checks.none":
     "Ancora niente da controllare. Disegna una linea, una ferrovia o un deposito e i suoi controlli appariranno qui.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "come all’ultima apertura",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",
