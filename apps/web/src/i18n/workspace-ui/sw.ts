@@ -97,4 +97,6 @@ export const workspaceUiSw = {
   "settings.server.connect": "Unganisha",
   "settings.server.note":
     "Programu hukagua seva na kuuliza kabla ya kubadilisha. Miradi iliyo kwenye kompyuta hii inabaki hapa: ihamishe kwa kuihifadhi kama faili za .mslab. Unaweza kurudi katika Mipangilio ya programu (⌘, au Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

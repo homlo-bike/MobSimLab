@@ -73,20 +73,25 @@ export function streetLinkPaths(
     for (const leg of [...(line.view.legs ?? [])].sort((a, b) => a.index - b.index))
       if (!into.has(leg.to) && leg.coords.length >= 2) into.set(leg.to, leg.coords);
     const m = new Map<string, { from: string; path: LonLat[] }>();
+    // Every line is a circuit: its last leg runs back to the first point. Go round once from the first stop,
+    // so the link over the end of the list (a loop's closing link, or a direction that starts near the end) is
+    // drawn along its route too, not straight (O15).
+    const s0 = pts.findIndex((p) => p.kind !== "via");
     let last: string | null = null;
     let path: LonLat[] | null = [];
-    pts.forEach((p, k) => {
-      if (k > 0) {
+    for (let i = 0; s0 >= 0 && i <= pts.length; i++) {
+      const p = pts[(s0 + i) % pts.length]!;
+      if (i > 0) {
         const c = into.get(p.id);
         path = path && c ? [...path, ...c] : null;
       }
-      if (p.kind === "via") return;
+      if (p.kind === "via") continue;
       const name = stopName(p);
       if (last !== null && path && path.length >= 2 && !m.has(pairKey(last, name)))
         m.set(pairKey(last, name), { from: last, path });
       last = name;
       path = [];
-    });
+    }
     out.set(`street:${index}`, m);
   }
   return out;

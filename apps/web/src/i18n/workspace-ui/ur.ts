@@ -97,4 +97,6 @@ export const workspaceUiUr = {
   "settings.server.connect": "جوڑیں",
   "settings.server.note":
     "ایپ سرور کی جانچ کرتی ہے اور بدلنے سے پہلے پوچھتی ہے۔ اس کمپیوٹر کے پراجیکٹ یہیں رہتے ہیں: انہیں ‎.mslab فائلوں کے طور پر محفوظ کر کے منتقل کریں۔ آپ ایپ کی ترتیبات (⌘, یا Ctrl+,) میں واپس جا سکتے ہیں۔",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

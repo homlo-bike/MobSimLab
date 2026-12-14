@@ -98,4 +98,6 @@ export const workspaceUiPt = {
   "settings.server.connect": "Ligar",
   "settings.server.note":
     "A aplicação verifica o servidor e pergunta antes de mudar. Os projetos deste computador ficam aqui: mova-os guardando-os como ficheiros .mslab. Pode voltar nas Definições da aplicação (⌘, ou Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

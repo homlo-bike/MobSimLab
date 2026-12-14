@@ -97,4 +97,6 @@ export const workspaceUiKo = {
   "settings.server.connect": "연결",
   "settings.server.note":
     "앱이 서버를 확인하고 전환하기 전에 묻습니다. 이 컴퓨터의 프로젝트는 여기에 남습니다. .mslab 파일로 저장하여 옮기세요. 앱 설정(⌘, 또는 Ctrl+,)에서 되돌릴 수 있습니다.",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

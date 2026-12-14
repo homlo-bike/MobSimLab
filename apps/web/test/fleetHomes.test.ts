@@ -13,11 +13,13 @@ import {
   type FleetHomes,
   fleetInput,
   type FleetInput,
+  homeChecks,
   lineDepot,
   pickLineDepot,
   vehicleHomes,
 } from "../src/features/depots/fleetHomes";
 import { lineFleet } from "../src/features/depots/model";
+import { designChecks } from "../src/server/designChecks";
 import type { DepotEngine, DepotReports, SavedDepot } from "../src/features/depots/types";
 import type { FleetDoc } from "../src/features/fleet/model";
 import { readZip } from "../src/features/gtfs/zip";
@@ -155,6 +157,40 @@ describe("Auto: the step chooses the depot", () => {
     expect(out.groups[k]!.layer).toBe("mode");
     expect(out.groups[k]!.parts).toEqual([]);
     expect(out.groups[k]!.unplaced).toBe(lineFleet(trolley[k]!, prefs));
+  });
+
+  it("tells agents' check_design_rules when a line finds no depot, as the Checks panel does", async () => {
+    const k = 0;
+    const trolley = lines.map((l, i) =>
+      i === k
+        ? { ...l, depotId: null, depotAuto: true, profile: { ...l.profile, mode: "trolleybus" as const } }
+        : l,
+    );
+    const noTrolley = depots.map((d) => ({ ...d, modes: d.modes.filter((m) => m !== "trolleybus") }));
+    const input = fleetInput(noTrolley, trolley, null, prefs);
+    const homes = assign(input);
+    const checks = homeChecks(input, homes);
+    expect(checks.find((c) => c.group === `street:${k}` && c.kind === "noHome")).toMatchObject({
+      severity: "warning",
+      layer: "mode",
+    });
+    const done = await designChecks(
+      [],
+      null,
+      { modes: [], parts: ["depots"] },
+      {
+        railwayDoc: null,
+        railway: async () => null,
+        depots: async () => [],
+        swept: async () => {
+          throw new Error("not asked");
+        },
+        fleetHomes: async () => ({ input, homes }),
+      },
+    );
+    const f = done.findings.find((x) => x.about === trolley[k]!.name)!;
+    expect(f).toMatchObject({ part: "depots", severity: "warning" });
+    expect(f.text).toMatch(/vehicles have no depot: no depot takes this mode/);
   });
 });
 

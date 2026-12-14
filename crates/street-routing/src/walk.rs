@@ -940,6 +940,11 @@ impl WalkGraph {
                 }
                 let Some(sn) = self.snap(d.lon, d.lat, s) else {
                     demand_off_network += 1;
+                    // No walk to a stop from here: the last band ("20 min or more"), as for a place cut off
+                    // from every stop, so the bands add up to the whole demand.
+                    if time_group.is_some() {
+                        band_vals[4] += d.weight;
+                    }
                     if req.list_uncovered > 0 {
                         uncovered.push(Uncovered {
                             lon: d.lon,

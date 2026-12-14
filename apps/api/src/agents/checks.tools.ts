@@ -31,7 +31,8 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         "stop spacing of every line against its mode's range: each " +
         "finding with the line, depot or railway element it is about, where it is, and the design rule it belongs " +
         "to (curve radius, gradient, platform length, signal spacing, dedicated lanes, line directness, swept " +
-        "path…). Findings are shown as the project's rule settings want them: a rule turned off is left out " +
+        "path…). The depots part also lists the Vehicle homes: a line whose vehicles find no depot (for example " +
+        "every depot that fits is full), a chosen depot that fails a check, a line split over depots. Findings are shown as the project's rule settings want them: a rule turned off is left out " +
         "(include_off lists them), and a rule set to error, warning or recommendation shows with that severity " +
         "(found_as gives the tool's own). The answer also lists the rules for the project's modes with their " +
         "setting, guideline citation and sources. Use line for one street line; swept also checks street lines' " +

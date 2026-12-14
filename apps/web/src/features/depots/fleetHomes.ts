@@ -8,6 +8,7 @@
  * the lines of their type. A line the planner put in a depot stays there; an "Auto" line keeps its depot while
  * it passes every check and has room.
  */
+import type { MessageKey } from "../../i18n/messages";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import type { FleetDoc } from "../fleet/model";
 import { isStreetMode } from "../fleet/model";
@@ -287,4 +288,61 @@ export function vehicleHomes(
     }
   });
   return out;
+}
+
+/** One Vehicle homes check: a line whose vehicles have no home, a chosen depot that fails, or a split line. */
+export interface HomeCheck {
+  /** The vehicle group (`street:<index>` or a spare group). */
+  group: string;
+  /** The line's (or spare group's) name. */
+  name: string;
+  severity: "warning" | "info";
+  kind: "noHome" | "fixedFails" | "split";
+  /** Vehicles without a home (noHome), or depots the line is split over (split). */
+  count: number;
+  /** The check that stopped it (noHome, fixedFails). */
+  layer: Layer | null;
+}
+
+/**
+ * Purpose: the Vehicle homes checks of the step's answer, as the Checks panel lists them (FleetLayer) and as agents
+ * get them (check_design_rules): for each group, its vehicles without a home, a fixed depot that fails a check,
+ * and a split over depots. Inputs: the step's input and answer. Output: the checks, in the groups' order.
+ */
+export function homeChecks(input: FleetInput, homes: FleetHomes): HomeCheck[] {
+  const out: HomeCheck[] = [];
+  input.groups.forEach((g, k) => {
+    const h = homes.groups[k];
+    if (!h) return;
+    const base = { group: g.id, name: g.name };
+    if (h.unplaced > 0 && h.layer)
+      out.push({ ...base, severity: "warning", kind: "noHome", count: h.unplaced, layer: h.layer });
+    if (h.fixed_fails)
+      out.push({ ...base, severity: "warning", kind: "fixedFails", count: 0, layer: h.fixed_fails });
+    if (h.parts.length > 1)
+      out.push({ ...base, severity: "info", kind: "split", count: h.parts.length, layer: null });
+  });
+  return out;
+}
+
+/** Message keys of the check layers, as the reason a vehicle has no home. */
+export const LAYER_TEXT: Record<Layer, MessageKey> = {
+  no_depot: "fleetHomes.layer.no_depot",
+  mode: "fleetHomes.layer.mode",
+  size: "fleetHomes.layer.size",
+  reach: "fleetHomes.layer.reach",
+  energy: "fleetHomes.layer.energy",
+  capacity: "fleetHomes.layer.capacity",
+};
+
+/** Purpose: a Vehicle homes check as the Checks panel words it (and agents get it). */
+export function homeCheckText(
+  c: HomeCheck,
+  t: (key: MessageKey, vars?: Record<string, string | number>) => string,
+) {
+  if (c.kind === "split") return t("fleetHomes.split", { name: c.name, count: c.count });
+  const reason = c.layer ? t(LAYER_TEXT[c.layer]) : "";
+  return c.kind === "noHome"
+    ? t("fleetHomes.noHome", { name: c.name, count: c.count, reason })
+    : t("fleetHomes.fixedFails", { name: c.name, reason });
 }

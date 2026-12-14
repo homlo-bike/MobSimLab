@@ -21,7 +21,7 @@
 use crate::design::Design;
 use crate::geom::{at_s, BBox, P2};
 use crate::issue::{msg, Issue, Msg};
-use crate::model::Level;
+use crate::model::{Level, Track};
 use crate::street::{street_class, Street, TramShare};
 use serde::Serialize;
 
@@ -487,6 +487,60 @@ pub fn street_running(dz: &mut Design, streets: &[Street]) {
     dz.issues.extend(iss);
 }
 
+/// A planner's point this close to a street's centre line is on that street, m.
+const CORNER_NEAR_M: f64 = 12.0;
+
+/// Streets at ground level as local polylines, for [`corner_half_widths`].
+pub(crate) struct CornerStreets<'a> {
+    streets: Vec<(&'a Street, Vec<P2>, BBox)>,
+}
+
+/// Purpose: the streets (not footpaths) at ground level in the design's local metres (pure).
+pub(crate) fn corner_streets<'a>(
+    streets: &'a [Street],
+    proj: &crate::proj::LocalTm,
+) -> CornerStreets<'a> {
+    CornerStreets {
+        streets: streets
+            .iter()
+            .filter(|s| s.path.is_none() && s.layer == 0)
+            .map(|st| {
+                let pts: Vec<P2> = st.coords.iter().map(|c| proj.to_xy(c[0], c[1])).collect();
+                let bbox = BBox::of(pts.iter().copied());
+                (st, pts, bbox)
+            })
+            .collect(),
+    }
+}
+
+/// Purpose: for each planner's point of a track embedded in the street, half the carriageway width of the
+/// narrowest street it lies on (within `CORNER_NEAR_M` of its centre line), where the point is at street
+/// level; `None` elsewhere. The fitting keeps a curve without a radius of its own inside the street there
+/// (O80: "Radius empty" cut into the corner blocks).
+pub(crate) fn corner_half_widths(
+    t: &Track,
+    p: &crate::params::ModeParams,
+    near_streets: &CornerStreets,
+) -> Vec<Option<f64>> {
+    t.points
+        .iter()
+        .map(|q| {
+            if q.level.unwrap_or(t.level) != Level::Street {
+                return None;
+            }
+            let at = P2::new(q.x, q.y);
+            let probe = BBox::of([at]);
+            near_streets
+                .streets
+                .iter()
+                .filter(|(_, _, b)| b.overlaps(&probe, CORNER_NEAR_M))
+                .filter(|(_, pts, _)| near(pts, at).is_some_and(|(d, _)| d <= CORNER_NEAR_M))
+                .map(|(st, _, _)| street_width(st, p) / 2.0)
+                .fold(None, |m: Option<f64>, w| Some(m.map_or(w, |m| m.min(w))))
+        })
+        .collect()
+}
+
 /// Purpose: lanes of a street (OSM `lanes`, else the assumption, halved for a one-way street).
 fn street_lanes(st: &Street, p: &crate::params::ModeParams) -> f64 {
     st.lanes.unwrap_or(if st.oneway {
@@ -792,5 +846,69 @@ mod tests {
             &[along("primary", &[])],
         );
         assert!(dz.street_running.is_empty());
+    }
+
+    /// A street from `a` to `b` (local metres), `width` m wide.
+    fn street_between(way: i64, a: P2, b: P2, width: &str) -> Street {
+        let proj = LocalTm::new(ORIGIN[0], ORIGIN[1]);
+        let t: BTreeMap<String, String> = [("highway", "residential"), ("width", width)]
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        street_from_osm(way, &t, vec![proj.to_lonlat(a), proj.to_lonlat(b)]).expect("a street")
+    }
+
+    #[test]
+    fn a_curve_without_a_radius_at_a_street_corner_keeps_off_the_corner_block() {
+        // O80: the tram turns left at the crossing of two 14 m streets, with "Radius empty". The mode's
+        // recommended 50 m would put the curve's middle about 20 m inside the corner, through the block.
+        let mut net = tram_line(RailMode::Tram);
+        let t = &mut net.tracks[0];
+        t.end = Some(Anchor::Free {
+            x: 0.0,
+            y: 400.0,
+            level: None,
+        });
+        t.start = Anchor::Free {
+            x: -400.0,
+            y: 0.0,
+            level: None,
+        };
+        t.points = vec![crate::model::Pi {
+            x: 0.0,
+            y: 0.0,
+            radius_m: None,
+            transition_m: None,
+            level: None,
+        }];
+        let streets = [
+            street_between(1, P2::new(-400.0, 0.0), P2::new(100.0, 0.0), "14"),
+            street_between(2, P2::new(0.0, -100.0), P2::new(0.0, 400.0), "14"),
+        ];
+        let without = build_with_streets(&net, None, &[]);
+        let with = build_with_streets(&net, None, &streets);
+        let r0 = without.tracks[0].curves[0].radius;
+        let r1 = with.tracks[0].curves[0].radius;
+        assert!((r0 - 50.0).abs() < 1e-6, "{r0}");
+        assert!(r1 < r0, "{r1}");
+        assert!(r1 >= with.params.min_radius_m - 1e-6, "{r1}");
+        // The inside rail of the inner track stays off the block's corner at (7, 7).
+        let corner = P2::new(7.0, 7.0);
+        let g = &with.tracks[0];
+        let nearest = g
+            .centre
+            .iter()
+            .map(|q| q.p.dist(corner))
+            .fold(f64::INFINITY, f64::min);
+        let inner = with.params.track_centre_m / 2.0 + with.params.clearance_marker_m / 2.0;
+        assert!(
+            nearest >= inner - 0.3,
+            "centre {nearest} m from the corner, needs {inner} m"
+        );
+        // A radius the planner set stays as set.
+        let mut own = net.clone();
+        own.tracks[0].points[0].radius_m = Some(50.0);
+        let set = build_with_streets(&own, None, &streets);
+        assert!((set.tracks[0].curves[0].radius - 50.0).abs() < 1e-6);
     }
 }

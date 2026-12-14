@@ -392,6 +392,21 @@ pub struct FitInput<'a> {
     pub embedded: bool,
     /// Chainage ranges a ramp from the track's ends should stay off (switches on the track), m.
     pub keep_clear: &'a [[f64; 2]],
+    /// By planner's point (index in the track's points): half the carriageway width of the streets the track
+    /// turns between there, at street level, m. A point without a radius of its own then gets the largest
+    /// radius whose curve keeps the tram off the inside corner of the block (O80); `None` or a missing entry:
+    /// no street there.
+    pub street_half_width: &'a [Option<f64>],
+}
+
+/// Purpose: how far the middle of a curve of radius `r`, transitions `ls` and deflection `d` lies from its
+/// intersection point, m (the external distance, transitions included).
+fn external_distance(r: f64, ls: f64, d: f64) -> f64 {
+    let tp = template(r, ls, d);
+    tp.pts
+        .iter()
+        .map(|q| (q.0 - tp.tangent).hypot(q.1))
+        .fold(f64::INFINITY, f64::min)
 }
 
 /// Purpose: fit the alignment and derive its tracks, levels and ramps.
@@ -499,7 +514,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             ));
             continue;
         }
-        let r = radii[i]
+        let mut r = radii[i]
             .unwrap_or(if storage {
                 inp.storage_radius
             } else {
@@ -507,11 +522,52 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             })
             .max(1.0);
         // The planner's transition length where the curve point has one, else the one speed and cant need.
-        let ls = match pis[i].and_then(|j| t.points[j].transition_m) {
-            Some(l) if l.is_finite() => l.max(0.0),
-            _ if storage => 0.0,
-            _ => transition_length(r, p, inp.embedded),
+        let own_ls = pis[i]
+            .and_then(|j| t.points[j].transition_m)
+            .filter(|l| l.is_finite())
+            .map(|l| l.max(0.0));
+        let ls_for = |r: f64| match own_ls {
+            Some(l) => l,
+            None if storage => 0.0,
+            None => transition_length(r, p, inp.embedded),
         };
+        // A point without its own radius at a street corner: the largest radius (down to the mode's
+        // minimum) whose curve keeps off the corner of the block.
+        // The inside corner of the block lies h / cos(d/2) from the point (h: half the street's width); the
+        // curve's middle stays the tram's half width (half the clearance marker distance), and on double track
+        // half the track spacing more, short of it.
+        let room = pis[i]
+            .filter(|_| radii[i].is_none() && !storage)
+            .and_then(|j| inp.street_half_width.get(j).copied().flatten())
+            .map(|h| {
+                let inner = if t.tracks >= 2 {
+                    p.track_centre_m / 2.0
+                } else {
+                    0.0
+                };
+                h / (d.abs() / 2.0).cos() - p.clearance_marker_m / 2.0 - inner
+            });
+        if let Some(room) = room {
+            let lo = p.min_radius_m.max(1.0);
+            if r > lo && external_distance(r, ls_for(r), d.abs()) > room {
+                let (mut a, mut b) = (lo, r);
+                if external_distance(lo, ls_for(lo), d.abs()) > room {
+                    b = lo;
+                } else {
+                    for _ in 0..30 {
+                        let m = (a + b) / 2.0;
+                        if external_distance(m, ls_for(m), d.abs()) > room {
+                            b = m;
+                        } else {
+                            a = m;
+                        }
+                    }
+                    b = a;
+                }
+                r = b;
+            }
+        }
+        let ls = ls_for(r);
         let tp = template(r, ls, d.abs());
         info[i] = Some(VertexInfo {
             a: da,
@@ -968,6 +1024,7 @@ mod tests {
             storage_radius: 190.0,
             embedded: false,
             keep_clear: &[],
+            street_half_width: &[],
         })
     }
 
@@ -1101,6 +1158,7 @@ mod tests {
             storage_radius: 190.0,
             embedded: false,
             keep_clear,
+            street_half_width: &[],
         })
     }
 

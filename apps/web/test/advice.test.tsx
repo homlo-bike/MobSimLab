@@ -277,6 +277,45 @@ describe("crowding map", () => {
     expect(linkPaths([], [], places)("rail:M1", "A", "B")).toBeNull();
   });
 
+  it("draws a loop's closing link along its route too (O15)", () => {
+    // A loop S1 → S2 → S3 and back to S1; the leg back to S1 bends south.
+    const leg = (index: number, from: number, to: number, coords: [number, number][]) => ({
+      index,
+      from,
+      to,
+      coords,
+      length_m: 1,
+    });
+    const loop = {
+      view: {
+        points: [
+          { id: 1, kind: "end_stop", name: "S1", seq: 0, lonlat: [0, 0] },
+          { id: 2, kind: "stop", name: "S2", seq: 1, lonlat: [0.01, 0] },
+          { id: 3, kind: "stop", name: "S3", seq: 2, lonlat: [0.01, 0.01] },
+        ],
+        legs: [
+          leg(0, 1, 2, [
+            [0, 0],
+            [0.01, 0],
+          ]),
+          leg(1, 2, 3, [
+            [0.01, 0],
+            [0.01, 0.01],
+          ]),
+          leg(2, 3, 1, [
+            [0.01, 0.01],
+            [0.005, -0.004],
+            [0, 0],
+          ]),
+        ],
+      },
+    } as unknown as SavedStreetLine;
+    const places: StopPlaces = {};
+    const paths = linkPaths([{ line: loop, index: 0 }], [], places);
+    expect(paths("street:0", "S3", "S1")!.some(([, lat]) => lat < -0.003)).toBe(true);
+    expect(paths("street:0", "S1", "S2")).not.toBeNull();
+  });
+
   it("places a chainage of a topology section on the map", () => {
     const text = JSON.stringify({
       origin: [36.3, 33.5],

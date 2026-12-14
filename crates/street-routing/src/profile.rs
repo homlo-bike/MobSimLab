@@ -73,7 +73,7 @@ pub struct RoutingRules {
     pub traffic_side: TrafficSide,
     /// Warn when turning round costs more than this many extra metres...
     pub detour_warn_m: f64,
-    /// ...or more than this share of the direct distance, whichever is larger.
+    /// ...or more than this share of the direct distance (from 100 m of extra length), whichever is passed first.
     pub detour_warn_ratio: f64,
     /// Stops closer than this (metres) form one station group.
     pub grouping_distance_m: f64,

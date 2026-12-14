@@ -98,4 +98,6 @@ export const workspaceUiUk = {
   "settings.server.connect": "Під’єднати",
   "settings.server.note":
     "Застосунок перевірить сервер і запитає перед перемиканням. Проєкти на цьому комп’ютері залишаться тут: переносьте їх, зберігаючи як файли .mslab. Повернутися можна в Налаштуваннях застосунку (⌘, або Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

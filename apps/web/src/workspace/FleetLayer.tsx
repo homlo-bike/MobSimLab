@@ -6,6 +6,9 @@ import {
   type FleetHomes,
   type FleetInput,
   fleetInput,
+  homeChecks,
+  homeCheckText,
+  LAYER_TEXT,
   type Layer,
   type VehicleHome,
   vehicleHomes,
@@ -16,21 +19,10 @@ import { loadRailHomes, type RailHome } from "../features/capacity/railHomes";
 import type { Network } from "../features/railways/types";
 import { type SavedStreetLine, withLineColors } from "../features/street-lines/saved";
 import { useI18n } from "../i18n/i18n";
-import type { MessageKey } from "../i18n/messages";
 import { type CheckItem, usePublishChecks } from "../shell/checks";
 import type { PreferencesDoc } from "./preferences";
 
 type LonLat = [number, number];
-
-/** Message keys of the check layers, as the reason a vehicle has no home. */
-export const LAYER_TEXT: Record<Layer, MessageKey> = {
-  no_depot: "fleetHomes.layer.no_depot",
-  mode: "fleetHomes.layer.mode",
-  size: "fleetHomes.layer.size",
-  reach: "fleetHomes.layer.reach",
-  energy: "fleetHomes.layer.energy",
-  capacity: "fleetHomes.layer.capacity",
-};
 
 /** Colour of a vehicle with no home, or in a depot that fails a check. */
 const PROBLEM = "#dc2626";
@@ -187,32 +179,15 @@ export function FleetLayer({
   // Checks: lines whose vehicles have no home, fixed depots that fail a check, lines split over depots.
   const items: CheckItem[] = [];
   if (answer) {
-    answer.input.groups.forEach((g, k) => {
-      const h = answer.homes.groups[k];
-      if (!h) return;
+    const checks = homeChecks(answer.input, answer.homes);
+    const split = new Set(checks.filter((c) => c.kind === "split").map((c) => c.group));
+    for (const c of checks) {
       const show = () => {
-        const v = vehicles.find((x) => x.group === g.id && (x.problem || h.parts.length > 1));
+        const v = vehicles.find((x) => x.group === c.group && (x.problem || split.has(c.group)));
         if (v && map) map.flyTo({ center: v.at, zoom: Math.max(map.getZoom(), 16) });
       };
-      if (h.unplaced > 0 && h.layer)
-        items.push({
-          severity: "warning",
-          text: t("fleetHomes.noHome", { name: g.name, count: h.unplaced, reason: t(LAYER_TEXT[h.layer]) }),
-          onShow: show,
-        });
-      if (h.fixed_fails)
-        items.push({
-          severity: "warning",
-          text: t("fleetHomes.fixedFails", { name: g.name, reason: t(LAYER_TEXT[h.fixed_fails]) }),
-          onShow: show,
-        });
-      if (h.parts.length > 1)
-        items.push({
-          severity: "info",
-          text: t("fleetHomes.split", { name: g.name, count: h.parts.length }),
-          onShow: show,
-        });
-    });
+      items.push({ severity: c.severity, text: homeCheckText(c, t), onShow: show });
+    }
   }
   const railShort = new Map<string, RailHome[]>();
   for (const h of rail) if (h.problem) railShort.set(h.line, [...(railShort.get(h.line) ?? []), h]);

@@ -98,4 +98,6 @@ export const workspaceUiTe = {
   "settings.server.connect": "కనెక్ట్ చేయి",
   "settings.server.note":
     "యాప్ సర్వర్‌ను తనిఖీ చేసి, మారే ముందు అడుగుతుంది. ఈ కంప్యూటర్‌లోని ప్రాజెక్ట్‌లు ఇక్కడే ఉంటాయి: వాటిని .mslab ఫైల్‌లుగా సేవ్ చేసి తరలించండి. యాప్ సెట్టింగ్‌లలో (⌘, లేదా Ctrl+,) తిరిగి మారవచ్చు.",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

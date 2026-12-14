@@ -84,7 +84,7 @@ The rules are the project's, for every street line: **Project preferences → Pa
 
 ## Problems
 
-- **Orange leg:** turning round costs more than the detour limit (500 m by default) or 25 % of the direct distance, whichever is larger. Consider putting the end stop where the vehicle can turn: a bus station, turning loop, roundabout or a block it can drive round.
+- **Orange leg:** turning round costs more than the detour limit (500 m by default), or more than 25 % of the direct distance when that is 100 m or more. Consider putting the end stop where the vehicle can turn: a bus station, turning loop, roundabout or a block it can drive round.
 - **Red dashed leg:** no legal path. A one-way street, turn ban, vehicle limit, or a dead end without a turning circle blocks it.
 - **Red point:** no usable road nearby, or a stop on the wrong side of a one-way street.
 

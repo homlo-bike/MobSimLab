@@ -98,4 +98,6 @@ export const workspaceUiHa = {
   "settings.server.connect": "Haɗa",
   "settings.server.note":
     "Manhajar tana bincika sabar kuma tana tambaya kafin ta canza. Ayyukan da ke wannan kwamfuta suna nan: matsar da su ta hanyar ajiye su a matsayin fayilolin .mslab. Za ka iya komawa a Saitunan manhajar (⌘, ko Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;
