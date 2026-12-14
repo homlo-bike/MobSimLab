@@ -31,8 +31,7 @@ export const agentChatAm = {
   "agentChat.noMatch": "የሚዛመድ መልእክት የለም።",
   "agentChat.mentionList": "የሚጠቀሱ ሰዎችና ወኪሎች",
   "agentChat.sharedTitle": "የፕሮጀክት ውይይት",
-  "agentChat.sharedHelp":
-    "የወኪሎች ውይይት ሁሉም ትር በተለምዶ እያንዳንዱ ሰው ከወኪሎቹ ጋር የሚያደርገው ውይይት ነው። ከከፈቱት ለአባላት ሁሉና ለወኪሎቻቸው አንድ ውይይት ይሆናል፤ በ@ እርስ በርስ መጠቃቀስ ይችላሉ። በአንድ ሰውና በወኪሉ መካከል ያሉ የግል ትሮች የግል ሆነው ይቆያሉ።",
+  "agentChat.sharedHelp": "ሁሉም ትርን ለአባላት ሁሉና ለወኪሎቻቸው ይከፍታል። የግል ትሮች የግል ሆነው ይቀራሉ።",
   "agentChat.sharedLabel": "ሁሉም ትርን ለአባላት ሁሉና ለወኪሎቻቸው ይክፈቱ",
   "agentChat.sharedOwners": "ይህን የሚቀይሩት የፕሮጀክቱ Owner ብቻ ናቸው።",
   "agentChat.newMemberNote": "የዚህ ፕሮጀክት ውይይት ለአባላት ሁሉ ክፍት ነው፤ እዚህ የሚያክሏቸው ሰዎች የቀደሙ መልእክቶችንም ያነባሉ።",

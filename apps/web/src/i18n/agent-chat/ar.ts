@@ -31,8 +31,7 @@ export const agentChatAr = {
   "agentChat.noMatch": "لا رسائل مطابقة.",
   "agentChat.mentionList": "أشخاص ووكلاء للإشارة إليهم",
   "agentChat.sharedTitle": "دردشة المشروع",
-  "agentChat.sharedHelp":
-    "تبويب الكل في دردشة الوكلاء هو عادةً دردشة كل شخص مع وكلائه. افتحه ليصبح دردشة واحدة لجميع الأعضاء ووكلائهم، يشيرون فيها إلى بعضهم بـ @. تبقى التبويبات الخاصة بين شخص وأحد وكلائه خاصة.",
+  "agentChat.sharedHelp": "يفتح تبويب الكل لجميع الأعضاء ووكلائهم. تبقى التبويبات الخاصة خاصة.",
   "agentChat.sharedLabel": "افتح تبويب الكل لجميع الأعضاء ووكلائهم",
   "agentChat.sharedOwners": "لا يغيّر هذا إلا مالكو المشروع.",
   "agentChat.newMemberNote":

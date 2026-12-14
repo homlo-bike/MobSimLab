@@ -35,7 +35,7 @@ export const agentChatPt = {
   "agentChat.mentionList": "Pessoas e agentes para mencionar",
   "agentChat.sharedTitle": "Chat do projeto",
   "agentChat.sharedHelp":
-    "A aba Todos do chat de agentes é normalmente o chat de cada pessoa com os seus agentes. Abra-a para ser um chat de todos os membros e dos seus agentes, que se podem mencionar com @. As abas privadas entre uma pessoa e um dos seus agentes continuam privadas.",
+    "Abre a aba Todos a todos os membros e aos seus agentes. As abas privadas continuam privadas.",
   "agentChat.sharedLabel": "Abrir a aba Todos a todos os membros e aos seus agentes",
   "agentChat.sharedOwners": "Só os Owners do projeto alteram isto.",
   "agentChat.newMemberNote":
