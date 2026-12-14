@@ -2340,7 +2340,7 @@ describe("crowding and reliability against the base scenario (#304)", () => {
     };
     const onDoc = vi.fn();
     const { unmount } = render(<AppraisalSection {...props} doc={null} onDoc={onDoc} />);
-    expect(screen.getAllByText(/Crowding: .*\(empty: no base scenario picked\)/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Less crowding \(empty: no base scenario picked\)/).length).toBeGreaterThan(0);
     fireEvent.change(screen.getByLabelText(/Base scenario/), { target: { value: "s1" } });
     expect(onDoc).toHaveBeenCalledWith({ base: "s1" });
     unmount();

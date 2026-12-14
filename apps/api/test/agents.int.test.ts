@@ -346,6 +346,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "remove_other_project_layer",
         "read_plugin_lines",
         "set_cable_car_line",
+        "set_chat_summary",
         "set_ferry_line",
         "remove_plugin_line",
         "estimate_service_zone",
@@ -650,6 +651,77 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       message_ids: [read.json.last_id],
     });
     expect(whole.json.messages).toEqual([expect.objectContaining({ text: "Check the bus stops" })]);
+    // A running summary stands for the older messages: the agent keeping it writes it, the person edits it.
+    await tool(tokens.access_token, "send_chat_message", { project_id: home, text: "Keeper", private: true });
+    const keeperId = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.messages.find(
+      (m: { body: string }) => m.body === "Keeper",
+    ).channel as string;
+    const kept = await as("alice").put(`/api/projects/${home}/agent-chat/summary-keeper`, {
+      keeper: keeperId,
+      fallback: null,
+    });
+    expect(kept.status).toBe(200);
+    const chatState = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body;
+    expect(chatState).toMatchObject({
+      summaryKeeper: keeperId,
+      summaryFallback: null,
+      summaryKeptBy: keeperId,
+    });
+    expect(
+      (
+        await as("alice").put(`/api/projects/${home}/agent-chat/summary-keeper`, {
+          keeper: "00000000-0000-4000-8000-000000000009",
+          fallback: null,
+        })
+      ).status,
+    ).toBe(400);
+    const summed = await tool(tokens.access_token, "set_chat_summary", {
+      project_id: home,
+      text: "Alice asked about bus stops and the depot.",
+    });
+    expect(summed.error).toBe(false);
+    await as("alice").post(`/api/projects/${home}/agent-chat`, { text: "After the summary" });
+    const withSummary = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      with_summary: true,
+    });
+    expect(withSummary.json.summary).toMatchObject({ text: "Alice asked about bus stops and the depot." });
+    expect(withSummary.json.you_keep_the_shared_summary).toBe(true);
+    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual([
+      "Keeper",
+      "After the summary",
+    ]);
+    const shown = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.summary;
+    expect(shown).toMatchObject({ byAgent: true, newerMessages: 1 });
+    const edited = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {
+      text: "Alice asked about bus stops, the depot and timing.",
+    });
+    expect(edited.status).toBe(200);
+    expect(edited.body.summary).toMatchObject({ byAgent: false, throughId: shown.throughId });
+    // Each agent session also keeps its own summary, which its person sees in its private tab and can edit.
+    const own = await tool(tokens.access_token, "set_chat_summary", {
+      project_id: home,
+      text: "Alice wants the bus stops checked.",
+      own: true,
+    });
+    expect(own.error).toBe(false);
+    const both = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      with_summary: true,
+    });
+    expect(both.json.own_summary).toMatchObject({ text: "Alice wants the bus stops checked." });
+    expect(both.json.summary).toMatchObject({ text: "Alice asked about bus stops, the depot and timing." });
+    const owned = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.agentSummaries as Record<
+      string,
+      { text: string }
+    >;
+    const [ownedBy, ownSummary] = Object.entries(owned)[0]!;
+    expect(ownSummary.text).toBe("Alice wants the bus stops checked.");
+    const ownEdit = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {
+      text: "Alice wants the bus stops and the depot checked.",
+      agent: ownedBy,
+    });
+    expect(ownEdit.status).toBe(200);
     // Another project's chat is out of this session's reach.
     const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
       .project.id as string;
@@ -707,6 +779,48 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         })
       ).status,
     ).toBe(400);
+    // Group and team mentions: @agents and the agent's team reach it, @users does not; an unknown team is refused.
+    // The token's own session, from the private tab its message lands in.
+    await tool(tokens.access_token, "send_chat_message", { project_id: home, text: "Here", private: true });
+    const session = (await as("alice").get(url)).body.messages.find(
+      (m: { body: string }) => m.body === "Here",
+    ).channel as string;
+    const settings = (await as("alice").get(`/api/agents/connections/${session}/settings`)).body;
+    const teamed = await as("alice").put(`/api/agents/connections/${session}/settings`, {
+      defaultAccess: settings.defaultAccess,
+      projects: settings.projects.map((p: { projectId: string; access: string }) => ({
+        projectId: p.projectId,
+        access: p.access,
+      })),
+      runsPerDay: settings.runsPerDay,
+      computeMinutesPerDay: settings.computeMinutesPerDay,
+      teams: ["Tram"],
+      model: " Gemini ",
+    });
+    expect(teamed.status).toBe(200);
+    expect(teamed.body.teams).toEqual(["tram"]);
+    expect(teamed.body.model).toBe("Gemini");
+    // The session is shown with its model after its name, in its messages and in the participants.
+    await tool(tokens.access_token, "send_chat_message", {
+      project_id: home,
+      text: "With model",
+      private: true,
+    });
+    const shown = (await as("alice").get(url)).body;
+    const named = shown.messages.find((m: { body: string }) => m.body === "With model").agentName as string;
+    expect(named.endsWith(" (Gemini)")).toBe(true);
+    expect(shown.participants.agents.find((x: { id: string }) => x.id === session).name).toBe(named);
+    const users = await as("bea").post(url, { text: "@users lunch", mentions: { groups: ["users"] } });
+    const team = await as("bea").post(url, { text: "@tram check", mentions: { groups: ["team:tram"] } });
+    expect([users.status, team.status]).toEqual([201, 201]);
+    expect((await as("bea").post(url, { text: "@bus", mentions: { groups: ["team:bus"] } })).status).toBe(
+      400,
+    );
+    const forAgent = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      message_ids: [users.body.message.id, team.body.message.id],
+    });
+    expect(forAgent.json.messages.map((m: { to_you?: boolean }) => m.to_you ?? false)).toEqual([false, true]);
     // Alice writes privately to her agent; Bea never sees it, and Bea cannot write to Alice's agent.
     expect((await as("alice").post(url, { text: "Just between us", to: agentId })).status).toBe(201);
     expect((await as("bea").post(url, { text: "Sneaky", to: agentId })).status).toBe(400);

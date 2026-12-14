@@ -134,6 +134,9 @@ import {
   type Chapter,
   chapterFrom,
   chaptersOf,
+  type ChapterDraft,
+  splitDraft,
+  withDraft,
   showView,
   type StoryDoc,
   viewOf,
@@ -1002,7 +1005,12 @@ export function Workspace({
   // The story map (#290): on the Story tab the chapter open shows its own layer list. Owners and Editors change
   // that chapter's layers in Map layers; others (and anyone while presenting) change them until another chapter.
   const storyDoc = drawings.doc<StoryDoc>("story");
-  const chapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
+  // A chapter just added is saved only once its title or text is written.
+  const [storyDraft, setStoryDraft] = useState<ChapterDraft | null>(null);
+  const madeChapter = useRef<Chapter | null>(null);
+  useEffect(() => setStoryDraft(null), [projectId]);
+  const savedChapters = useMemo(() => chaptersOf(storyDoc), [storyDoc]);
+  const chapters = useMemo(() => withDraft(savedChapters, storyDraft), [savedChapters, storyDraft]);
   const storyChapter = tab === "story" ? (chapters.find((c) => c.id === storyPick) ?? null) : null;
   const chapterStack = useMemo(
     () => (storyChapter ? asLayerStack(storyChapter.layers) : null),
@@ -1011,7 +1019,17 @@ export function Workspace({
   const stack = (storyChapter && storyLocal) ?? chapterStack ?? ownStack;
   const saveChapters =
     editable && drawings.loaded
-      ? (next: Chapter[]) => drawings.set("story", { chapters: next } satisfies StoryDoc)
+      ? (next: Chapter[]) => {
+          // The chapter "Add chapter" just made is unwritten too.
+          const made = madeChapter.current;
+          madeChapter.current = null;
+          const at = made ? next.findIndex((c) => c.id === made.id) : -1;
+          const before = storyDraft ?? (made && at >= 0 ? { chapter: made, at } : null);
+          const { save, draft } = splitDraft(next, before);
+          setStoryDraft(draft);
+          if (JSON.stringify(save) !== JSON.stringify(savedChapters))
+            drawings.set("story", { chapters: save } satisfies StoryDoc);
+        }
       : undefined;
   const stackSink = useRef<((next: LayerStack) => void) | undefined>(undefined);
   stackSink.current = storyChapter
@@ -1382,7 +1400,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.undo")}
-                  title={`${t("undo.undo")} (${MOD_KEY}Z)`}
+                  data-hover-label={`${t("undo.undo")} (${MOD_KEY}Z)`}
                   disabled={!drawings.canUndo}
                   onClick={drawings.undo}
                 >
@@ -1392,7 +1410,7 @@ export function Workspace({
                   type="button"
                   className="icon-btn hidden sm:inline-flex"
                   aria-label={t("undo.redo")}
-                  title={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
+                  data-hover-label={`${t("undo.redo")} (${MOD_KEY}⇧Z)`}
                   disabled={!drawings.canRedo}
                   onClick={drawings.redo}
                 >
@@ -1599,6 +1617,15 @@ export function Workspace({
             { label: t("save.keepMine"), run: drawings.keepMine },
             { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
           ]}
+        />
+      )}
+      {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (
+        <ConsoleNotice
+          id="agentChat.noKeeper"
+          kind="warning"
+          source={t("agentChat.tab")}
+          text={t("agentChat.keeper.missing")}
+          actions={[{ label: t("agentChat.keeper.choose"), run: () => onTab("preferences"), primary: true }]}
         />
       )}
       {drawings.loadError && (
@@ -2218,7 +2245,11 @@ export function Workspace({
                     onPick={setStoryPick}
                     onPresent={startStory}
                     onChapters={saveChapters}
-                    newChapter={map ? (title) => chapterFrom(viewOf(map), stack, title) : undefined}
+                    newChapter={
+                      map
+                        ? (title) => (madeChapter.current = chapterFrom(viewOf(map), stack, title))
+                        : undefined
+                    }
                     onUseView={
                       map && saveChapters
                         ? (id) =>
@@ -2397,7 +2428,6 @@ function SaveStatus({
       <button
         type="button"
         className={`icon-btn shrink-0 ${colour}`}
-        title={`${text} · ${t("save.retry")}`}
         aria-label={`${text} · ${t("save.retry")}`}
         data-tour="save"
         onClick={onRetry}

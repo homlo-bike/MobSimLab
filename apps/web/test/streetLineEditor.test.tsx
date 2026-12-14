@@ -1026,6 +1026,42 @@ describe("Street line saved with the project", () => {
     expect(line.routedWith).toMatch(/^[0-9a-f]{16}$/);
   });
 
+  it("opens a line as saved when the project's rules arrive after it opened (O17)", async () => {
+    const engine = fakeEngine();
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    const editor = (projectRules?: Record<string, unknown>) =>
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          projectRules={projectRules as never}
+        />,
+      );
+    const { rerender } = render(editor());
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    // The project's rules, with one the line was saved before (Webtop retest 10 Dec: Line 2 gained
+    // stop_junction_clearance_m and was saved v1 to v2 on opening).
+    rerender(editor({ ...saved.rules, stop_junction_clearance_m: 20 }));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(onSave).not.toHaveBeenCalled();
+    // A change of the planner's own is saved, with the project's rules.
+    fireEvent.change(screen.getByLabelText(/Line name/i), { target: { value: "Harbour loop" } });
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]![0]).toMatchObject({
+      name: "Harbour loop",
+      rules: { stop_junction_clearance_m: 20 },
+    });
+  });
+
   it("saves the completed route on opening a line whose points were removed after its route was saved", async () => {
     const engine = fakeEngine();
     const build = engine.rebuild;

@@ -7,6 +7,11 @@ export const workspaceUiMr = {
   "checks.title": "सर्व मोडच्या तपासण्या",
   "checks.none":
     "अजून तपासण्यासारखे काही नाही. एखादी लाइन, रेल्वे किंवा डेपो काढा, त्याच्या तपासण्या इथे दिसतील.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",

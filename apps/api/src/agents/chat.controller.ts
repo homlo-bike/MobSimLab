@@ -16,7 +16,8 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import { can } from "../iam/policy";
 import type { ProjectActor } from "../projects/projects.service";
-import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS } from "./chat.service";
+import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS, MAX_SUMMARY_CHARS } from "./chat.service";
+import { MAX_GROUP_MENTIONS } from "./chat-groups";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
@@ -32,15 +33,22 @@ const postBody = z.object({
   text: z.string().trim().min(1).max(MAX_CHAT_CHARS),
   /** Absent or null: the shared tab; an agent session's id: the private chat with it. */
   to: z.uuid().nullable().optional(),
-  /** The people (user ids) and agent sessions the message @-mentions, in the shared tab. */
+  /** The people (user ids), agent sessions and groups (`all`, `users`, `agents`, `team:<name>`) it @-mentions. */
   mentions: z
     .strictObject({
       people: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
       agents: z.array(z.uuid()).max(MAX_MENTIONS).default([]),
+      groups: z.array(z.string().max(40)).max(MAX_GROUP_MENTIONS).default([]),
     })
     .optional(),
 });
 const sharedBody = z.strictObject({ shared: z.boolean() });
+const keeperBody = z.strictObject({ keeper: z.uuid().nullable(), fallback: z.uuid().nullable() });
+const summaryBody = z.strictObject({
+  text: z.string().trim().min(1).max(MAX_SUMMARY_CHARS),
+  /** One of the caller's agent sessions: its own summary instead of the shared tab's. */
+  agent: z.uuid().optional(),
+});
 
 /**
  * The person's side of the agents chat of a project (ADR-0035, migration 0036): the message console's Agents tab
@@ -84,7 +92,7 @@ export class AgentChatController {
       "Oldest first, at most 200 messages. Query: `after` a message id for newer ones only, `before` a message id for older ones, `since` a time for messages edited or deleted since then (`changes`).",
     query: listQuery,
     returns:
-      "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.",
+      "`{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents, summary }`; `summary` is the shared tab's running summary or null, `agentSummaries` the own summary of each of the caller's agent sessions by id.",
   })
   @Get()
   @Requires("projects.read")
@@ -98,6 +106,8 @@ export class AgentChatController {
       ...(await this.chat.page(actor, projectId, q, reader)),
       agents: state.canUseAgents ? await this.chat.agents(actor, projectId) : [],
       participants: await this.chat.participants(actor, projectId, reader),
+      summary: await this.chat.summary(actor, projectId, reader),
+      agentSummaries: state.canUseAgents ? await this.chat.agentSummaries(actor, projectId) : {},
       ...state,
     };
   }
@@ -160,6 +170,47 @@ export class AgentChatController {
     const m = parse(messageId, msg);
     await this.chat.remove(this.actor(req), parse(uuid, id), m, this.reader(req));
     return { deleted: m };
+  }
+
+  /** Purpose: the person writes or edits the shared tab's running summary, or one agent's own. `{ text, agent? }`. */
+  @ApiDoc({
+    summary: "Write the running summary of the shared tab",
+    description:
+      "A short text standing for the older messages, which agents read instead of them. It keeps the messages it covers; the first summary covers up to the newest message. Needs the right to write in the shared tab.",
+    body: summaryBody,
+    returns: "`{ summary }`.",
+  })
+  @Put("summary")
+  @Requires("projects.read")
+  async setSummary(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(summaryBody, body);
+    return {
+      summary: await this.chat.setSummary(
+        this.actor(req),
+        parse(uuid, id),
+        b.text,
+        this.reader(req),
+        null,
+        null,
+        b.agent ?? null,
+      ),
+    };
+  }
+
+  /** Purpose: choose the agent sessions that keep the shared summary. Body `{ keeper, fallback }`. Owners. */
+  @ApiDoc({
+    summary: "Choose the agent that keeps the shared summary",
+    description:
+      "Project Owners. Each one of the project's agent sessions, or null. The fallback keeps it while the keeper is gone or idle for 30 minutes; with neither available, no agent writes it. Only the agent keeping it writes the shared summary among the agents.",
+    body: keeperBody,
+    returns: "`{ summaryKeeper, summaryFallback }`.",
+  })
+  @Put("summary-keeper")
+  @Requires("projects.read")
+  async setSummaryKeeper(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(keeperBody, body);
+    await this.chat.setSummaryKeeper(this.actor(req), parse(uuid, id), b.keeper, b.fallback);
+    return { summaryKeeper: b.keeper, summaryFallback: b.fallback };
   }
 
   /** Purpose: open the shared tab to every member and their agents, or close it. Body `{ shared }`. Owners. */

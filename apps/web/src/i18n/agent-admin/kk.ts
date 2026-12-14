@@ -43,14 +43,12 @@ export const agentAdminKk = {
   "agentOffer.confirm": "Қабылдап, токенді көрсету",
   "bulk.selectAll": "Барлығын таңдау",
   "bulk.select": "{name} таңдау",
-  "bulk.selected": "Таңдалды: {count}",
+  "bulk.selected": "{count} таңдалды",
   "bulk.delete": "Таңдалғандарды жою",
-  "bulk.deleteUsers": "Таңдалған адамдарды ({count}) жою керек пе? Олар енді кіре алмайды.",
+  "bulk.deleteUsers": "{count} адамды жою керек пе? Олар енді кіре алмайды.",
   "bulk.disconnect": "Таңдалғандарды ажырату",
-  "bulk.disconnectAgents":
-    "Таңдалған агенттерді ({count}) ажырату керек пе? Олар бірден тоқтайды және жаңа қосылым қажет болады.",
+  "bulk.disconnectAgents": "{count} агентті ажырату керек пе? Олар бірден тоқтайды.",
   "bulk.revoke": "Таңдалғандарды кері қайтару",
-  "bulk.revokeTokens":
-    "Таңдалған токендерді ({count}) кері қайтару керек пе? Оларды қолданатын скрипттер бірден жұмысын тоқтатады.",
+  "bulk.revokeTokens": "{count} токенді кері қайтару керек пе? Оларды қолданатын скрипттер бірден тоқтайды.",
   "bulk.reason": "Аудит себебі (міндетті емес)",
 } satisfies AgentAdminMessages;
