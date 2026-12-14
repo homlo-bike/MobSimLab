@@ -1744,7 +1744,7 @@ describe("appraisal section", () => {
         draws={20}
       />,
     );
-    expect(screen.getAllByText("Economic net present value").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("ENPV").length).toBeGreaterThan(0);
     expect(screen.getByRole("heading", { name: "Per line" })).toBeTruthy();
     // The ridership back-check of the line, labelled by boardings and linked trips (#337).
     const check = screen.getByRole("region", { name: "Ridership back-check" });
@@ -1758,7 +1758,7 @@ describe("appraisal section", () => {
       screen.getByText("Low economic growth: ridership and value of time grow more slowly"),
     ).toBeTruthy();
     expect(screen.getAllByText("Benefit-cost ratio, core").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/core, without wider benefits: /).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ · Core: /).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/^Value for money: .+ \(UK DfT categories\)$/).length).toBeGreaterThan(0);
     expect(
       screen.getByText("Fare revenue is not counted until the fare revenue table has priced the lines."),
