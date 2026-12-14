@@ -31,6 +31,7 @@ import type { CoverageRequest, SpacingRequest, WalkEngine } from "../src/feature
 import { WalkAnalysis } from "../src/features/walk/WalkAnalysis";
 import type { ResultsApi } from "../src/projects/results";
 import { consoleText, withConsole } from "./console";
+import { renderWithJobs } from "./withJobs";
 
 /** A two-way line of three stops (one via point) at 50° N, 300 m apart, with one direction. */
 function view(): LineView {
@@ -222,7 +223,7 @@ describe("walk model", () => {
     const doc = {
       lines: [{ ...DOC.lines[0]!, timing: { headwayMin: 10, offPeakHeadwayMin: 12, dwellS: 20 } }],
     } as unknown as StreetLinesDoc;
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={doc}
@@ -293,7 +294,7 @@ describe("walk model", () => {
 describe("WalkAnalysis", () => {
   it("shows the stop spacing of each line against the mode's range", async () => {
     const log: Log = { spacing: [], xml: [] };
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -314,7 +315,7 @@ describe("WalkAnalysis", () => {
     const log: Log = { spacing: [], xml: [] };
     const fetchTile = vi.fn(async (x: number, y: number) => `<osm tile="${x}/${y}"/>`);
     const fetchPeople = vi.fn(async () => GRID);
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -358,7 +359,7 @@ describe("WalkAnalysis", () => {
       }),
     };
     const fetchTile = vi.fn(async (x: number, y: number) => `<osm tile="${x}/${y}"/>`);
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -412,7 +413,7 @@ describe("WalkAnalysis", () => {
     const log: Log = { spacing: [], xml: [] };
     // The first street tile never arrives, so the run waits in the tile step.
     const fetchTile = vi.fn(() => new Promise<string>(() => {}));
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -425,7 +426,7 @@ describe("WalkAnalysis", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "Calculate walk coverage" }));
     const bar = await screen.findByRole("progressbar", { name: "Walk to a stop" });
-    expect(screen.getByText("Step 2 of 5")).toBeTruthy();
+    expect(await screen.findByText("Step 2 of 5")).toBeTruthy();
     expect(Number(bar.getAttribute("aria-valuenow"))).toBeGreaterThanOrEqual(20);
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("progressbar")).toBeNull();
@@ -439,7 +440,7 @@ describe("WalkAnalysis", () => {
     const fetchHeights = vi.fn(async (points: [number, number][]) =>
       points.map((_, i) => (i ? null : 312.5)),
     );
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -465,7 +466,7 @@ describe("WalkAnalysis", () => {
 
   it("times walks as flat, and says so, when the heights do not load", async () => {
     const log: Log = { spacing: [], xml: [] };
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -488,7 +489,7 @@ describe("WalkAnalysis", () => {
   it("leaves the heights out when the project's slope term is 0", async () => {
     const log: Log = { spacing: [], xml: [] };
     const fetchHeights = vi.fn(async () => []);
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -509,7 +510,7 @@ describe("WalkAnalysis", () => {
 
   it("falls back to the streets when the population is still downloading", async () => {
     const log: Log = { spacing: [], xml: [] };
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={DOC}
@@ -536,7 +537,7 @@ describe("WalkAnalysis", () => {
       asked.push(b);
       return GRID;
     });
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={null}
         streetLines={wide}
@@ -569,7 +570,7 @@ describe("WalkAnalysis", () => {
       lonlat: [7 + (k % 20) * 0.03, 50 + Math.floor(k / 20) * 0.02] as [number, number],
     }));
     const fetchTile = vi.fn(async () => "<osm/>");
-    render(
+    renderWithJobs(
       <WalkAnalysis
         map={{} as MapLibreMap}
         streetLines={far}
@@ -585,7 +586,7 @@ describe("WalkAnalysis", () => {
   });
 
   it("asks for a line first", () => {
-    render(<WalkAnalysis map={null} streetLines={null} railway={null} loadRail={noRail} />);
+    renderWithJobs(<WalkAnalysis map={null} streetLines={null} railway={null} loadRail={noRail} />);
     expect(screen.getByText("Draw a street line or a railway with stations first.")).toBeTruthy();
     expect(
       (screen.getByRole("button", { name: "Calculate walk coverage" }) as HTMLButtonElement).disabled,

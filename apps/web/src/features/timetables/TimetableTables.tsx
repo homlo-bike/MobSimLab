@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { card, fmtQty, num, NumberField, td, th } from "../costs/CostTables";
 import { paramValue, prefId } from "../costs/params";
 import { loadWasmGtfs } from "../gtfs/engine";
@@ -587,11 +588,7 @@ function VehicleBlocks({
           );
         })}
       </div>
-      {busy && (
-        <p role="status" className="mt-3 text-sm text-slate-500">
-          {t("tt.tbl.planning")}
-        </p>
-      )}
+      <ConsoleBusy label={t("tt.tbl.title")} step={busy ? t("tt.tbl.planning") : null} />
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[44rem] text-sm">
           <thead>

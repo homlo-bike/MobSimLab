@@ -3,6 +3,7 @@
  * background traffic of the GIS tab in SUMO on the server, follow the run, read each line's measures and
  * replay the vehicles on the map (play, pause, reset, speed; FR-SIM-06).
  */
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
@@ -732,7 +733,7 @@ export function ParquetDownload({
   );
 }
 
-/** Purpose: what the worker is doing now. */
+/** Purpose: what the worker is doing now, as a line of the message console. Renders nothing. */
 function Progress({ step }: { step: RoadStep | null }) {
   const { t } = useI18n();
   let text = t("road.status.queued");
@@ -745,15 +746,7 @@ function Progress({ step }: { step: RoadStep | null }) {
     text = t("road.step.withoutPriority", { step: text });
   if (step?.step === "simulating" && step.without_plan) text = t("road.step.withoutPlan", { step: text });
   if (step && "period" in step && step.period === 2) text = t("road.step.secondPeak", { step: text });
-  return (
-    <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
-      <span
-        className="h-3 w-3 animate-spin rounded-full border-2 border-blue-700 border-t-transparent"
-        aria-hidden
-      />
-      {text}
-    </p>
-  );
+  return <ConsoleBusy label={t("sim.road")} step={text} />;
 }
 
 /** Purpose: what to improve, the run's summary, each line's measures and the events. */

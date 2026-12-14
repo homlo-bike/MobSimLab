@@ -86,6 +86,7 @@ import {
   inputChecked,
   tableChecked,
 } from "../src/features/appraisal/confidence";
+import { renderWithJobs } from "./withJobs";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -1715,7 +1716,7 @@ describe("appraisal section", () => {
   const costs = { estimate: COSTS, currency: "EUR", income: "HIC", perIntl: 0.8, perUsd: 0.9 };
 
   it("waits for the cost tables", () => {
-    render(
+    renderWithJobs(
       <AppraisalSection
         costs={null}
         benefits={null}
@@ -1725,7 +1726,7 @@ describe("appraisal section", () => {
         doc={null}
       />,
     );
-    expect(screen.getByRole("status").textContent).toMatch(/cost tables/);
+    expect(screen.getByTestId("console-job").textContent).toMatch(/cost tables/);
   });
 
   it("shows the results, the sensitivity and the multi-criteria analysis, and saves values", () => {

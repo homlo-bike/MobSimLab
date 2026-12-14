@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { ConsoleLine } from "../../shell/messageConsole";
@@ -508,6 +509,9 @@ function StatusLine({ run }: { run: LineDesignRunDetail }) {
           : run.status === "cancelled"
             ? t("dem.status.stopped")
             : t("dem.status.done", { when: new Date(run.finishedAt ?? run.createdAt).toLocaleString("en") });
+  // Under way it is a line of the message console; once it ends, it says how it ended here.
+  if (run.status === "queued" || run.status === "running")
+    return <ConsoleBusy label={t("ld.title")} step={text} />;
   return (
     <p role="status" className="mt-3 text-sm text-slate-600">
       {text}

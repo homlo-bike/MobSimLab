@@ -10,7 +10,7 @@ import {
 } from "../src/projects/CalcProgress";
 import { cancelCalculations, forgetCalcProgress, trackStep } from "../src/projects/calcProgress";
 import { forgetAnswers, recallAnswer, rememberAnswer } from "../src/projects/keptAnswers";
-import { JobsBar, JobsProvider } from "../src/shell/jobs";
+import { JobLines, JobsProvider } from "../src/shell/jobs";
 import { FRIDAY_SATURDAY } from "../src/workspace/calendar";
 import { WeekendContext } from "../src/workspace/dayTypeLabel";
 
@@ -26,7 +26,9 @@ function Page({ onCancel, tab = true }: { onCancel?: () => void; tab?: boolean }
     <>
       <CalcJob projectId="p1" />
       {tab && <CalcProgressBar projectId="p1" onCancel={onCancel} />}
-      <JobsBar />
+      <ol>
+        <JobLines />
+      </ol>
     </>
   );
 }
@@ -56,7 +58,7 @@ describe("the progress of the tabs' calculations", () => {
       void trackStep("results.step.railway", build.p);
       void trackStep("results.step.timetable", sat.p, { day: "saturday" });
     });
-    const bar = document.querySelector("[data-calc-progress]")!;
+    const bar = document.querySelector("[data-testid=console-job]")!;
     expect(bar.textContent).toContain("Building the railway · Planning the timetable: Saturday");
     expect(bar.textContent).toContain("Step 1 of 2");
     build.end();
@@ -65,7 +67,7 @@ describe("the progress of the tabs' calculations", () => {
     expect(bar.textContent).not.toContain("Building the railway");
     sat.end();
     await flush();
-    expect(document.querySelector("[data-calc-progress]")).toBeNull();
+    expect(document.querySelector("[data-testid=console-job]")).toBeNull();
   });
 
   it("names the day types by the project's weekend (B068)", () => {
@@ -79,12 +81,12 @@ describe("the progress of the tabs' calculations", () => {
     act(() => {
       void trackStep("results.step.timetable", work().p, { day: "sunday" });
     });
-    expect(document.querySelector("[data-calc-progress]")!.textContent).toContain(
+    expect(document.querySelector("[data-testid=console-job]")!.textContent).toContain(
       "Planning the timetable: Friday",
     );
   });
 
-  it("shows in the bar at the bottom on any tab, says Done, and remembers how long it took", async () => {
+  it("shows in the message console on any tab, says Done, and remembers how long it took", async () => {
     vi.useFakeTimers();
     const build = work();
     page({ tab: false });
@@ -92,14 +94,16 @@ describe("the progress of the tabs' calculations", () => {
     // A calculation that takes a moment only shows nothing.
     expect(screen.queryByRole("progressbar")).toBeNull();
     await act(async () => void (await vi.advanceTimersByTimeAsync(500)));
-    expect(screen.getByRole("region").textContent).toContain("Calculating · Building the railway");
+    expect(document.querySelector("[data-testid=console-job]")!.textContent).toContain(
+      "Calculating · Building the railway",
+    );
     await act(async () => void (await vi.advanceTimersByTimeAsync(40_000)));
     build.end();
     await act(async () => void (await vi.advanceTimersByTimeAsync(0)));
-    expect(screen.getByRole("region").textContent).toContain("Calculating · Done");
+    expect(document.querySelector("[data-testid=console-job]")!.textContent).toContain("Calculating · Done");
     expect(Number(recallAnswer(calcTimeKey("p1")))).toBeGreaterThanOrEqual(40_000);
     await act(async () => void (await vi.advanceTimersByTimeAsync(7_000)));
-    expect(screen.queryByRole("region")).toBeNull();
+    expect(document.querySelector("[data-testid=console-job]")).toBeNull();
   });
 
   it("says about how long is left, from the project's last calculation", async () => {
@@ -113,7 +117,7 @@ describe("the progress of the tabs' calculations", () => {
     const build = work();
     page();
     act(() => void trackStep("results.step.railway", build.p));
-    expect(document.querySelector("[data-calc-progress]")!.textContent).toContain("about 60 s left");
+    expect(document.querySelector("[data-testid=console-job]")!.textContent).toContain("about 60 s left");
   });
 
   it("stops what can be stopped on Cancel, and does not remember a cancelled run's time", async () => {
@@ -125,7 +129,7 @@ describe("the progress of the tabs' calculations", () => {
     act(() => screen.getByRole("button", { name: "Cancel" }).click());
     expect(onCancel).toHaveBeenCalled();
     expect(stop).toHaveBeenCalledTimes(1);
-    expect(document.querySelector("[data-calc-progress]")).toBeNull();
+    expect(document.querySelector("[data-testid=console-job]")).toBeNull();
     build.end();
     await flush();
     expect(recallAnswer(calcTimeKey("p1"))).toBeUndefined();
@@ -140,7 +144,7 @@ describe("the progress of the tabs' calculations", () => {
       void trackStep("results.step.railway", build.p);
       void limitMapData(() => tile.p);
     });
-    const text = () => document.querySelector("[data-calc-progress]")!.textContent;
+    const text = () => document.querySelector("[data-testid=console-job]")!.textContent;
     expect(text()).not.toContain("Waiting for map data");
     await act(async () => void (await vi.advanceTimersByTimeAsync(5_500)));
     expect(text()).toContain("Waiting for map data from OpenStreetMap");

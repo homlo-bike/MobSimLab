@@ -2,10 +2,10 @@ import { useI18n } from "../i18n/i18n";
 import { usePublishJob } from "./jobs";
 
 /**
- * A long job under way: what it is doing now, a bar (filled as far as the step is when that is known,
- * moving otherwise), the step number, and Cancel. An optional second button lets the job go on without
- * what it waits for. The job also shows in the bar at the bottom of the project, also once its panel is closed
- * when something else keeps reporting it under the same `jobKey`.
+ * A long job under way, shown as a line of the message console's Messages tab: what it is doing now, a bar
+ * (filled as far as the step is when that is known, moving otherwise), the step number, and Cancel. An optional
+ * second button lets the job go on without what it waits for. With the console off it shows nowhere. Renders
+ * nothing where it stands; the line stays while something else reports the job under the same `jobKey`.
  */
 export function JobProgress({
   label,
@@ -36,51 +36,33 @@ export function JobProgress({
   const { t } = useI18n();
   // The whole job: the steps done, plus as far as this one is (half way when it cannot say).
   const overall = Math.min(1, Math.max(0, (index - 1 + (fraction ?? 0.5)) / Math.max(steps, 1)));
-  usePublishJob({ label, step, overall: fraction === null && steps <= 1 ? null : overall }, jobKey);
-  return (
-    <div className="flex flex-col gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-      <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span role="status" className="min-w-0 text-slate-700">
-          {step}
-        </span>
-        <span className="shrink-0 text-slate-500 tabular-nums">
-          {t("job.stepOf", { step: index, steps })}
-        </span>
-      </div>
-      <div
-        role="progressbar"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(overall * 100)}
-        aria-valuetext={`${t("job.stepOf", { step: index, steps })}: ${step}`}
-        className="relative h-1.5 overflow-hidden rounded-full bg-slate-200"
-      >
-        <div
-          className="absolute inset-y-0 start-0 rounded-full bg-blue-700 transition-[width] duration-300"
-          style={{ width: `${overall * 100}%` }}
-        />
-        {fraction === null && (
-          <div
-            className="job-sweep absolute inset-y-0 w-1/4 rounded-full bg-blue-400/70"
-            aria-hidden="true"
-          />
-        )}
-      </div>
-      {((skipLabel && onSkip) || onCancel) && (
-        <div className="flex flex-wrap justify-end gap-2">
-          {skipLabel && onSkip && (
-            <button type="button" className="btn min-h-9 text-xs" onClick={onSkip}>
-              {skipLabel}
-            </button>
-          )}
-          {onCancel && (
-            <button type="button" className="btn min-h-9 text-xs" onClick={onCancel}>
-              {t("job.cancel")}
-            </button>
-          )}
-        </div>
-      )}
-    </div>
+  usePublishJob(
+    {
+      label,
+      step,
+      overall: fraction === null && steps <= 1 ? null : overall,
+      ...(steps > 1 ? { stepOf: t("job.stepOf", { step: index, steps }) } : {}),
+      ...(onCancel ? { cancel: onCancel } : {}),
+      ...(skipLabel && onSkip ? { skip: { label: skipLabel, run: onSkip } } : {}),
+    },
+    jobKey,
   );
+  return null;
+}
+
+/**
+ * Purpose: a job of one step under way (a model being worked out, data loading) as a line of the message console,
+ * while `step` is set: the job's name, what it is doing, and a moving bar. Renders nothing.
+ */
+export function ConsoleBusy({
+  label,
+  step,
+  onCancel,
+}: {
+  label: string;
+  step: string | null | undefined;
+  onCancel?: () => void;
+}) {
+  usePublishJob(step ? { label, step, overall: null, ...(onCancel ? { cancel: onCancel } : {}) } : null);
+  return null;
 }

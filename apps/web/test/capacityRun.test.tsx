@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { buildReplay, type ReplayInput } from "../src/features/capacity/replayBuild";
 import type { ReplayProblem } from "../src/features/capacity/replayFixes";
 import {
@@ -13,6 +13,7 @@ import type { CapacityEngine, CapacityRun as Run, EngineLoader, Point } from "..
 import { engineLines } from "../src/features/railways/serviceLines";
 import type { Network, RailEngine, RailView } from "../src/features/railways/types";
 import { consoleText, withConsole } from "./console";
+import { renderWithJobs } from "./withJobs";
 
 afterEach(cleanup);
 
@@ -220,7 +221,7 @@ describe("capacity run panel", () => {
   it("always tests the railway drawn in the project, with no choice of network", async () => {
     const { loader, engine } = fakeLoader();
     const buildDrawn = vi.fn(async () => BUILT);
-    render(<CapacityRun loadEngine={loader} railway={drawn()} buildDrawn={buildDrawn} />);
+    renderWithJobs(<CapacityRun loadEngine={loader} railway={drawn()} buildDrawn={buildDrawn} />);
     expect(screen.queryByRole("radiogroup", { name: "Network" })).toBeNull();
     expect(screen.queryByText("Example metro")).toBeNull();
     expect(screen.queryByText("From files")).toBeNull();
@@ -243,7 +244,7 @@ describe("capacity run panel", () => {
       lines: JSON.stringify({ service_lines: engineLines(railway) }),
       cannotRun: [],
     }));
-    render(
+    renderWithJobs(
       <CapacityRun
         loadEngine={loader}
         railway={railway}
@@ -265,14 +266,14 @@ describe("capacity run panel", () => {
 
   it("explains why the drawn railway cannot be tested", async () => {
     const { loader } = fakeLoader();
-    render(<CapacityRun loadEngine={loader} railway={{ ...drawn(), lines: [] }} />);
+    renderWithJobs(<CapacityRun loadEngine={loader} railway={{ ...drawn(), lines: [] }} />);
     expect(screen.getByText(/No service line is ready to test/)).toBeTruthy();
     expect((screen.getByRole("button", { name: "Run the test" }) as HTMLButtonElement).disabled).toBe(true);
   });
 
   it("reports errors in the drawn railway", async () => {
     const { loader } = fakeLoader();
-    render(
+    renderWithJobs(
       withConsole(<CapacityRun loadEngine={loader} railway={drawn()} buildDrawn={async () => "errors"} />),
     );
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
@@ -282,7 +283,7 @@ describe("capacity run panel", () => {
 
   it("runs the drawn lines in the morning peak and sweeps other frequencies", async () => {
     const { loader, engine } = fakeLoader();
-    render(<CapacityRun loadEngine={loader} {...drawnProps()} />);
+    renderWithJobs(<CapacityRun loadEngine={loader} {...drawnProps()} />);
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
     const result = await screen.findByTestId("capacity-result");
     expect(loader).toHaveBeenCalledWith({ topology: BUILT.topology, lines: BUILT.lines });
@@ -330,7 +331,7 @@ describe("capacity run panel", () => {
     function Findings() {
       return <span>{`plan findings ${useSimulationFindings().length}`}</span>;
     }
-    render(
+    renderWithJobs(
       <SimulationFindingsProvider>
         <CapacityRun
           loadEngine={loader}
@@ -361,7 +362,7 @@ describe("capacity run panel", () => {
 
   it("runs another period and refuses an end before the start", async () => {
     const { loader, engine } = fakeLoader();
-    render(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
+    renderWithJobs(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("radio", { name: /Midday/ }));
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
@@ -379,7 +380,7 @@ describe("capacity run panel", () => {
     const loader: EngineLoader = async () => {
       throw new Error("not a lines file: expected value");
     };
-    render(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
+    renderWithJobs(withConsole(<CapacityRun loadEngine={loader} {...drawnProps()} />));
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
     await waitFor(() => expect(consoleText()).toContain("not a lines file"));
   });
@@ -441,7 +442,7 @@ describe("capacity runs on the server", () => {
       }),
       saved({ status: "done", verdict: "near_limit", result: result() }),
     ]);
-    render(<CapacityRun loadEngine={loader} runs={runs} canRun pollMs={10} {...drawnProps()} />);
+    renderWithJobs(<CapacityRun loadEngine={loader} runs={runs} canRun pollMs={10} {...drawnProps()} />);
     expect(await screen.findByText("No saved runs in this project yet.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
     await waitFor(() =>
@@ -453,7 +454,7 @@ describe("capacity runs on the server", () => {
     );
     // The browser's engine is not used for a run on the server.
     expect(loader).not.toHaveBeenCalled();
-    expect((await screen.findByRole("status")).textContent).toContain("Waiting for the server");
+    expect((await screen.findByTestId("console-job")).textContent).toContain("Waiting for the server");
     await screen.findByText("Trying M1 every 4 min (1 of 2)…");
     const shown = await screen.findByTestId("capacity-result");
     expect(within(shown).getAllByText("Works, close to the limit").length).toBeGreaterThan(0);
@@ -484,7 +485,7 @@ describe("capacity runs on the server", () => {
       },
     });
     const runs = fakeRuns([done], [done]);
-    render(<CapacityRun loadEngine={loader} runs={runs} />);
+    renderWithJobs(<CapacityRun loadEngine={loader} runs={runs} />);
     const list = await screen.findByRole("region", { name: "Saved runs" });
     fireEvent.click(within(list).getAllByRole("button")[0]!);
     const t2 = await screen.findByRole("article", { name: "Line T2" });
@@ -510,7 +511,7 @@ describe("capacity runs on the server", () => {
       lines: '{"service_lines":[]}',
       cannotRun: ["R1 has no trains: the train stalls on a gradient too steep for it"],
     }));
-    render(
+    renderWithJobs(
       <CapacityRun
         loadEngine={loader}
         runs={runs}
@@ -544,7 +545,7 @@ describe("capacity runs on the server", () => {
   it("lists the project's saved runs for a reader who cannot start one", async () => {
     const done = saved({ status: "done", verdict: "near_limit", result: result() });
     const runs = fakeRuns([done], [done, saved({ id: "r2", status: "failed", error: "topology: bad" })]);
-    render(<CapacityRun runs={runs} />);
+    renderWithJobs(<CapacityRun runs={runs} />);
     const list = await screen.findByRole("region", { name: "Saved runs" });
     expect(screen.queryByRole("button", { name: "Run on the server and save" })).toBeNull();
     expect(within(list).getAllByText(/Alice/).length).toBe(2);
@@ -559,16 +560,18 @@ describe("capacity runs on the server", () => {
   it("stops a run on the server", async () => {
     const running = saved({ status: "running", progress: { step: "planning" } });
     const runs = fakeRuns([running]);
-    render(<CapacityRun runs={runs} canRun pollMs={100000} {...drawnProps()} />);
+    renderWithJobs(<CapacityRun runs={runs} canRun pollMs={100000} {...drawnProps()} />);
     fireEvent.click(await screen.findByRole("button", { name: "Run on the server and save" }));
     fireEvent.click(await screen.findByRole("button", { name: "Stop" }));
     await waitFor(() => expect(runs.cancel).toHaveBeenCalledWith("r1"));
-    expect((await screen.findByRole("status")).textContent).toContain("Stopping after the current step");
+    expect((await screen.findByTestId("console-job")).textContent).toContain(
+      "Stopping after the current step",
+    );
   });
 
   it("shows why a run failed", async () => {
     const runs = fakeRuns([saved({ status: "failed", error: "topology: expected value at line 1" })]);
-    render(withConsole(<CapacityRun runs={runs} canRun {...drawnProps()} />));
+    renderWithJobs(withConsole(<CapacityRun runs={runs} canRun {...drawnProps()} />));
     fireEvent.click(await screen.findByRole("button", { name: "Run on the server and save" }));
     await waitFor(() => expect(consoleText()).toContain("topology: expected value"));
   });
@@ -576,14 +579,14 @@ describe("capacity runs on the server", () => {
   it("runs a saved run again and deletes one after asking", async () => {
     const done = saved({ status: "done", verdict: "near_limit", result: result() });
     const runs = fakeRuns([done], [done]);
-    render(<CapacityRun runs={runs} canRun pollMs={100000} />);
+    renderWithJobs(<CapacityRun runs={runs} canRun pollMs={100000} />);
     const list = await screen.findByRole("region", { name: "Saved runs" });
     fireEvent.click(within(list).getAllByRole("button")[0]!);
     await screen.findByTestId("capacity-result");
     fireEvent.click(screen.getByRole("button", { name: "Run again" }));
     await waitFor(() => expect(runs.rerun).toHaveBeenCalledWith("r1"));
     // The old result is replaced; the run waits for the worker again.
-    expect((await screen.findByRole("status")).textContent).toContain("Waiting for the server");
+    expect((await screen.findByTestId("console-job")).textContent).toContain("Waiting for the server");
     expect(screen.queryByTestId("capacity-result")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     const ask = screen.getByRole("alertdialog", { name: "Delete this run for everyone in the project?" });
@@ -597,7 +600,7 @@ describe("capacity runs on the server", () => {
 
   it("offers neither Run again nor Delete to a reader who cannot run", async () => {
     const done = saved({ status: "done", verdict: "near_limit", result: result() });
-    render(<CapacityRun runs={fakeRuns([done], [done])} />);
+    renderWithJobs(<CapacityRun runs={fakeRuns([done], [done])} />);
     const list = await screen.findByRole("region", { name: "Saved runs" });
     fireEvent.click(within(list).getAllByRole("button")[0]!);
     await screen.findByTestId("capacity-result");

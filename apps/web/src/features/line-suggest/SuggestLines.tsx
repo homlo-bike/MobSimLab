@@ -1,4 +1,5 @@
 import type { GeoJSONSource, Map as MapLibreMap } from "maplibre-gl";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useEffect, useRef, useState } from "react";
 import { formatDateTime, formatInt, tNow, useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
@@ -342,11 +343,7 @@ export function SuggestLines({
       <button type="button" className="btn self-start" onClick={start} disabled={state.kind === "busy"}>
         {t("suggest.run")}
       </button>
-      {state.kind === "busy" && (
-        <p role="status" className="text-xs text-slate-600">
-          {state.text}
-        </p>
-      )}
+      <ConsoleBusy label={t("suggest.title")} step={state.kind === "busy" ? state.text : null} />
       {state.kind === "error" && (
         <p role="alert" className="text-xs text-red-700">
           {state.text}
@@ -365,11 +362,7 @@ export function SuggestLines({
               {p}
             </p>
           ))}
-          {routing && (
-            <p role="status" className="text-xs text-slate-600">
-              {routing}
-            </p>
-          )}
+          <ConsoleBusy label={t("suggest.title")} step={routing} />
           {added !== null && (
             <p role="status" className="text-green-800">
               {t("suggest.added", { n: added })}

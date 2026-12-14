@@ -878,16 +878,14 @@ export function CargoBikeTab({
       {view === "savings" && savingsView()}
       {busy && loaded ? (
         // A trip: its street areas as a bar (step 1), then the route and heights (step 2), and Cancel.
-        <div className="mt-3">
-          <JobProgress
-            label={t("cb.calculateTrip")}
-            step={busy}
-            index={loaded.total > 0 && loaded.done >= loaded.total ? 2 : 1}
-            steps={2}
-            fraction={loaded.total > 0 && loaded.done < loaded.total ? loaded.done / loaded.total : null}
-            onCancel={() => tripRun.current?.abort()}
-          />
-        </div>
+        <JobProgress
+          label={t("cb.calculateTrip")}
+          step={busy}
+          index={loaded.total > 0 && loaded.done >= loaded.total ? 2 : 1}
+          steps={2}
+          fraction={loaded.total > 0 && loaded.done < loaded.total ? loaded.done / loaded.total : null}
+          onCancel={() => tripRun.current?.abort()}
+        />
       ) : (
         <ConsoleLine kind="system" source={t("tab.simulator")} text={busy} />
       )}
