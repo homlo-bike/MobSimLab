@@ -434,6 +434,11 @@ export function RailwayEditor({
     },
     [post, source],
   );
+  // A note that must follow the hint of a tool just chosen: posted once that hint is (child effects run first).
+  const [afterHint, setAfterHint] = useState<{ text: string } | null>(null);
+  useEffect(() => {
+    if (afterHint) setNote(afterHint.text);
+  }, [afterHint, setNote]);
   const [published, setPublished] = useState<Published | null>(null);
   // The last network check of the service lines on the track, for the drawing it was made on.
   const [netCheck, setNetCheck] = useState<NetCheck | null>(null);
@@ -1131,7 +1136,9 @@ export function RailwayEditor({
     // palette while drawing used to drop it without a word). Escape is the way to discard it.
     if (t !== "track") {
       // Said, so a click meant for the map under the palette does not end the track unnoticed.
-      if (latest.current.draft?.points.length) setNote(tNow("rail.say.trackFinished"));
+      // After the new tool's hint, as the newest line in Messages: posted at once, it sat under the hint and was
+      // missed (retest 14 Dec, O03).
+      if (latest.current.draft?.points.length) setAfterHint({ text: tNow("rail.say.trackFinished") });
       finishDraft(null);
     }
     // Split works on the tracks selected: only with one or more selected, and it keeps them.

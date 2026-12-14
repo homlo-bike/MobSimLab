@@ -2042,8 +2042,10 @@ describe("Railway editor", () => {
     const track = saved!.tracks[0]!;
     expect(track.end?.type).toBe("free");
     expect(track.points.length).toBeGreaterThan(0);
-    // And it is said, so the track does not end unnoticed.
+    // And it is said, so the track does not end unnoticed: as the newest line, after the new tool's hint (O03).
     expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
+    const lines = within(screen.getByTestId("message-console")).getAllByRole("listitem");
+    expect(lines.at(-1)!.textContent).toMatch(/The track drawn so far was saved/);
   });
 
   it("does not pile points of a track being drawn on one spot (Syria test, Homs–Hama)", async () => {
