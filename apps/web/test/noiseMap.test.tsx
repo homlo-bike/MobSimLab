@@ -631,7 +631,7 @@ describe("noise map in the GIS tab", () => {
     const { estimate } = setup(slowTerrain);
     fireEvent.click(screen.getByRole("button", { name: "Compute noise map" }));
     const bar = await screen.findByRole("progressbar", { name: "Noise map" });
-    expect(screen.getByText("Step 3 of 5")).toBeTruthy();
+    expect(await screen.findByText("Step 3 of 5")).toBeTruthy();
     expect(Number(bar.getAttribute("aria-valuenow"))).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(await screen.findByText("The noise map was cancelled.")).toBeTruthy();

@@ -114,7 +114,7 @@ import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
 import { customRulesFrom } from "./customRules";
-import { JobsBar, JobsProvider } from "../shell/jobs";
+import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
 import { LayerStackContext } from "../map/layerStackContext";
@@ -1974,26 +1974,25 @@ export function Workspace({
         )}
         {!onMap && tab === "schematic" && (
           <div className="flex min-h-0 flex-1 flex-col">
-            {project && drawings.loaded && calculated.ready ? (
-              <>
-                {railwayNotice && <div className="bg-slate-50 px-4 py-2">{railwayNotice}</div>}
-                <div className="min-h-0 flex-1">
-                  <LoadingScreen>
-                    <Schematic
-                      railway={calculated.doc}
-                      streetLines={calcStreetLines}
-                      pluginLines={calcPluginLineList}
-                      pluginTools={calcPluginSaved}
-                      prefs={calcPreferences?.values}
-                      doc={drawings.doc<SchematicDoc>("schematic")}
-                      onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
-                      projectName={project.name}
-                      onCreate={editable ? () => onTab("create") : undefined}
-                      notCalculated={calculated.pending}
-                    />
-                  </LoadingScreen>
-                </div>
-              </>
+            {project && drawings.loaded ? (
+              <div className="min-h-0 flex-1">
+                <LoadingScreen>
+                  {/* Drawn at once from the service lines as they are; the strip maps' rail details come from
+                      the railway as last calculated. */}
+                  <Schematic
+                    railway={railway}
+                    detailsRailway={calculated.ready && !calculated.pending ? calculated.doc : null}
+                    streetLines={streetLines}
+                    pluginLines={pluginLineList}
+                    pluginTools={pluginSaved}
+                    prefs={preferences?.values}
+                    doc={drawings.doc<SchematicDoc>("schematic")}
+                    onDoc={editable ? (d) => drawings.set("schematic", d) : undefined}
+                    projectName={project.name}
+                    onCreate={editable ? () => onTab("create") : undefined}
+                  />
+                </LoadingScreen>
+              </div>
             ) : (
               <p role="status" className="mt-6 text-center text-slate-500">
                 {t("common.loading")}
@@ -2230,7 +2229,6 @@ export function Workspace({
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
-      <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
       {commentsOf && project && (
@@ -2269,7 +2267,7 @@ export function Workspace({
               <JobsProvider key={projectId}>
                 <SimulationFindingsProvider>
                   <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                  {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
+                  {/* The tabs' calculations show in the message console whichever tab is open. */}
                   <CalcJob projectId={projectId} />
                   {/* The agents in the project read the checks and console messages this page shows. */}
                   {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}

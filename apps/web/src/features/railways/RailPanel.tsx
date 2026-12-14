@@ -5,6 +5,7 @@ import { ruleOfMessage } from "../../workspace/checkRules";
 import { useEngineText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import { signalById } from "./doc";
+import { railIssueFix } from "./railFixes";
 import { field, input, levelOpts, Num, Row, Section, Segmented } from "./panelControls";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import { POWER, RAIL_MODES } from "./modes";
@@ -80,6 +81,54 @@ export function RailPanel(props: Props) {
     const layer = t(i.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2");
     return what ? `${layer} · ${what}` : layer;
   };
+  // What to do about a check, under it in the Checks list (the fixes list, approved group by group).
+  const fixOf = (i: (typeof issues)[number]) => {
+    const local = a.local;
+    if (!local) return {};
+    const f = railIssueFix(
+      i,
+      {
+        doc,
+        setDoc: a.setDoc,
+        select: a.select,
+        showIssue: a.showIssue,
+        local,
+        remove: a.remove,
+        signals: view.signals,
+      },
+      {
+        setRadius: (radius) => t("fix.setRadius", { radius }),
+        widenAll: t("fix.widenAll"),
+        showPoint: t("fix.showPoint"),
+        showSteepest: t("fix.showSteepest"),
+        makeElevated: t("fix.makeElevated"),
+        makeUnderground: t("fix.makeUnderground"),
+        adviceRampLength: t("fix.advice.rampLength"),
+        adviceStationGround: t("fix.advice.stationGround"),
+        setStorage: t("fix.setStorage"),
+        deleteTrack: t("fix.deleteTrack"),
+        selectTrack: t("fix.selectTrack"),
+        removeExtraPoints: t("fix.removeExtraPoints"),
+        addChangeover: t("fix.addChangeover"),
+        matchLevel: t("fix.matchLevel"),
+        deleteChangeover: t("fix.deleteChangeover"),
+        adviceJoinStorage: t("fix.advice.joinStorage"),
+        adviceSameGauge: t("fix.advice.sameGauge"),
+        lengthenPlatform: (length) => t("fix.lengthenPlatform", { length }),
+        selectStation: t("fix.selectStation"),
+        selectSwitch: t("fix.selectSwitch"),
+        selectSignal: t("fix.selectSignal"),
+        makeMainSignal: t("fix.makeMainSignal"),
+        deleteSignal: t("fix.deleteSignal"),
+        adviceDiamondFlat: t("fix.advice.diamondFlat"),
+        resetSignals: t("rail.resetSignals"),
+      },
+    );
+    return {
+      ...(f.advice ? { advice: f.advice } : {}),
+      ...(f.fixes?.length ? { fixes: f.fixes } : {}),
+    };
+  };
   // What the last simulation replay found about the railway's lines, which their plan overlooked.
   const simulation = planFindings(useSimulationFindings(), "rail:", t);
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
@@ -95,6 +144,7 @@ export function RailPanel(props: Props) {
         ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
         ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
         ...(i.accepted !== undefined ? { accepted: true } : {}),
+        ...fixOf(i),
       })),
       ...simulation.map((f) => ({
         severity: "warning" as const,

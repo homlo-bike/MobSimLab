@@ -81,7 +81,7 @@ import {
   type RailTool,
 } from "./RailPanel";
 import { RailToolPalette } from "./RailToolPalette";
-import { addLine, removeLine, withLineTrains } from "./serviceLines";
+import { addLine, removeLine, savable, withLineTrains } from "./serviceLines";
 import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../timetables/railPublish";
 import { DAY_TYPES } from "../../workspace/calendar";
 import { useDayTypeLabel } from "../../workspace/dayTypeLabel";
@@ -546,7 +546,7 @@ export function RailwayEditor({
     if (!doc || holding.current) return;
     drawn.current ||= doc.stations.length + doc.tracks.length + doc.switches.length > 0;
     // The mode given back after undo is not a change of its own: it is saved with the next one.
-    if (drawn.current && doc !== quiet.current) docChanged.current?.(doc);
+    if (drawn.current && doc !== quiet.current) docChanged.current?.(savable(doc, latest.current.picking));
   }, [doc, released]);
 
   // Read through a ref so the callbacks built on it keep their identity while the drawing changes:
@@ -1114,7 +1114,7 @@ export function RailwayEditor({
     // A tool that places something shows its own settings, not the element selected before.
     if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
-    if (t !== "line") dropEmptyLine();
+    if (t !== "line" && dropEmptyLine()) setNote(tNow("rail.line.notKept"));
     setTool(t);
   };
   /** Purpose: start a new line with its stops still to pick, and the line tool to pick them. */
@@ -1134,19 +1134,23 @@ export function RailwayEditor({
     setNote(tNow("rail.pick.start"), "tool");
     setTool("line");
   };
-  /** Purpose: stop picking; a line left without stops is removed again. */
-  const dropEmptyLine = () => {
+  /**
+   * Purpose: stop picking; a line left with fewer than two stops is not kept (a line needs two stations, Homlo
+   * 14 Dec). Output: whether a line with one stop was dropped, for the note that says so.
+   */
+  const dropEmptyLine = (): boolean => {
     const { doc: d, picking: id } = latest.current;
     const line = id ? d?.lines?.find((l) => l.id === id) : null;
-    if (d && line && line.stations.length === 0) setDoc(removeLine(d, line.id));
     setPicking(null);
+    if (!d || !line || line.stations.length >= 2) return false;
+    setDoc(removeLine(d, line.id));
+    return line.stations.length === 1;
   };
   const toolChange = useRef(changeTool);
   toolChange.current = changeTool;
   /** Purpose: stop picking stops; the line stays open in the panel. */
   const finishLine = () => {
-    dropEmptyLine();
-    setNote(null);
+    setNote(dropEmptyLine() ? tNow("rail.line.notKept") : null);
     setTool("select");
   };
   /** Purpose: pick more stops for an existing line (they are added after its last stop). */
@@ -1343,6 +1347,7 @@ export function RailwayEditor({
       });
 
   const panelActions = {
+    local,
     setTool: changeTool,
     setDoc,
     select: setSel,

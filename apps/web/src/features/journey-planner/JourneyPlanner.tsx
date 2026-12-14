@@ -1,4 +1,5 @@
 import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useEngineText, engineErrorText } from "../../i18n/engine";
@@ -408,7 +409,12 @@ export function JourneyPlanner({
       .catch((err) => setError(tNow("jp.engineFailed", { error: engineErrorText(err) })));
     return () => {
       alive = false;
-      made?.dispose();
+      if (!made) return;
+      const gone = made;
+      // No question goes to an engine that is ended: until the new one is compiled there is no answer, not
+      // "the journey planner stopped" (Damascus retest, 14 Dec: three such errors while stop heights came in).
+      setEngine((e) => (e === gone ? null : e));
+      gone.dispose();
     };
   }, [routed, settings, sameNameM, projectSettings, stepFree, loadPlanner]);
 
@@ -863,17 +869,19 @@ export function JourneyPlanner({
           </label>
         </div>
         {stepFree && <p className="text-xs text-slate-600">{t("jp.stepFreeNote")}</p>}
-        {access !== "walk" && a && (
+        <ConsoleBusy
+          label={t("jp.title")}
+          step={access !== "walk" && a && park.state === "loading" ? t("jp.park.loading") : null}
+        />
+        {access !== "walk" && a && park.state !== "loading" && (
           <p className="text-xs text-slate-600" role="status" data-testid="park-status">
-            {park.state === "loading"
-              ? t("jp.park.loading")
-              : park.state === "failed"
-                ? t("jp.park.failed")
-                : park.state === "ready" && !parkRoutes?.park.length
-                  ? t(access === "car" ? "jp.park.noneCar" : "jp.park.noneBike", {
-                      km: Math.round((parkFor?.maxM ?? 0) / 100) / 10,
-                    })
-                  : null}
+            {park.state === "failed"
+              ? t("jp.park.failed")
+              : park.state === "ready" && !parkRoutes?.park.length
+                ? t(access === "car" ? "jp.park.noneCar" : "jp.park.noneBike", {
+                    km: Math.round((parkFor?.maxM ?? 0) / 100) / 10,
+                  })
+                : null}
           </p>
         )}
       </div>

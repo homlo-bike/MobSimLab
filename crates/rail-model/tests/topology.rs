@@ -271,3 +271,40 @@ fn distant_and_speed_signals_stand_between_route_signals() {
     let m = Model::compile(&imp.spec).unwrap_or_else(|e| panic!("{e:?}"));
     assert!(m.signal("d1").is_some_and(|g| m.routes_from(g).is_empty()));
 }
+
+#[test]
+fn a_signal_just_inside_an_area_at_a_section_end_stands_at_that_end() {
+    // A signal a few centimetres into a switch leg, where the switch area starts the section and
+    // no plain stretch lies beside it, split the area's detection section, so the whole layout
+    // was refused (Syria railway, "carries a route signal mid-track").
+    let path = format!(
+        "{}/tests/data/tram_signals.json",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let mut json: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let len = json["sections"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["id"] == "w4.0")
+        .unwrap()["length_m"]
+        .as_f64()
+        .unwrap();
+    for (id, at, facing) in [("e1", 0.2, "from"), ("e2", len - 0.3, "to")] {
+        json["signals"]
+            .as_array_mut()
+            .unwrap()
+            .push(serde_json::json!({
+                "id": id, "section": "w4.0", "chainage_m": at, "facing": facing, "kind": "main",
+                "overlap_m": null, "lineside": true
+            }));
+    }
+    let imp = import_json(&json.to_string(), &ImportOptions::default()).unwrap();
+    let e1 = imp.spec.signals.iter().find(|s| s.id == "e1").unwrap();
+    assert_eq!(e1.position_m, 0.0);
+    let e2 = imp.spec.signals.iter().find(|s| s.id == "e2").unwrap();
+    let t2 = imp.spec.tracks.iter().find(|t| t.id == e2.track).unwrap();
+    assert_eq!(e2.position_m, t2.length_m);
+    Model::compile(&imp.spec).unwrap_or_else(|e| panic!("{e:?}"));
+}

@@ -104,3 +104,27 @@ fn trains_of_both_directions_share_a_single_track_stretch() {
         s.unplaced
     );
 }
+
+#[test]
+fn trips_that_cannot_run_are_an_error_of_the_timetable() {
+    // Syria test, O91: 83 trips could not run while the result said "0 errors". Trains every
+    // 2 minutes cannot all pass a single track along much of the line.
+    let p = rail_plan::publish_service(&tram(0.6), &[line(120.0)], "weekday").unwrap();
+    let r = &p.lines[0];
+    assert!(!r.unplaced.is_empty(), "{} trips: {:?}", r.trips, r.issues);
+    let errors: Vec<_> = p
+        .checks
+        .iter()
+        .filter(|f| f.msg.key == "rail.check.trips_not_run")
+        .collect();
+    assert_eq!(errors.len(), 1, "{:?}", p.checks);
+    assert_eq!(errors[0].severity, "error");
+    let planned = (r.trips + r.unplaced.len()).to_string();
+    assert!(
+        errors[0]
+            .text
+            .contains(&format!("{} of {planned}", r.unplaced.len())),
+        "{}",
+        errors[0].text
+    );
+}
