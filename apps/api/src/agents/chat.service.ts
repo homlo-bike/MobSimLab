@@ -106,6 +106,8 @@ export interface ChatPage {
   messages: ChatMessage[];
   /** Messages older than the first one given remain (load them with `before`). */
   hasOlder: boolean;
+  /** Read after an id: messages newer than the last one given remain (read on after it). */
+  hasNewer?: boolean;
   /** Messages already given that were edited or deleted since `since`. */
   changes: ChatMessage[];
   /** The server's time: the next read's `since`. */
@@ -377,6 +379,7 @@ export class AgentChatService {
       messages: kept.map((r) => this.shape(r, me, reader, moderator, teams)),
       // After an id the page grows toward the newest; otherwise more rows mean older ones remain.
       hasOlder: after ? false : more,
+      ...(after && more ? { hasNewer: true } : {}),
       changes,
       now: now.toISOString(),
     };
