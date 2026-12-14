@@ -70,6 +70,15 @@ pub fn project_on_segment(p: (f64, f64), a: (f64, f64), b: (f64, f64)) -> Segmen
     }
 }
 
+/// Purpose: distance in metres between two points in degrees `(lon, lat)`, measured at their mean latitude, so a
+/// long line is measured the same wherever it lies (the agent tools' stop spacing check uses the same formula).
+pub fn geo_dist(a: (f64, f64), b: (f64, f64)) -> f64 {
+    let k = std::f64::consts::PI / 180.0;
+    let x = (b.0 - a.0) * k * (((a.1 + b.1) / 2.0) * k).cos();
+    let y = (b.1 - a.1) * k;
+    x.hypot(y) * EARTH_RADIUS_M
+}
+
 /// Purpose: Euclidean distance in metres.
 pub fn dist(a: (f64, f64), b: (f64, f64)) -> f64 {
     (a.0 - b.0).hypot(a.1 - b.1)

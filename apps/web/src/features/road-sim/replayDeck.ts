@@ -11,7 +11,7 @@ import { TripsLayer } from "@deck.gl/geo-layers";
 import { PolygonLayer, ScatterplotLayer, TextLayer } from "@deck.gl/layers";
 import type { LonLat } from "../street-lines/types";
 import type { VehicleVisuals } from "../../workspace/preferences";
-import { replaySize, TO_SCALE_ZOOM, vehicleRing, vehicleState, vehiclesAt } from "./replay";
+import { replaySize, TO_SCALE_ZOOM, vehicleShape, vehicleState, vehiclesAt } from "./replay";
 import type { Replay } from "./types";
 
 /** How long the trail behind a moving vehicle is, s of replay time. */
@@ -116,6 +116,7 @@ export class ReplayDeck {
     const r = this.replay;
     const zoom = this.map.getZoom();
     const name = new Map(r.lines.map((l) => [l.index, l.name]));
+    const mode = new Map(r.lines.map((l) => [l.index, l.mode]));
     const drawn: Drawn[] = vehiclesAt(r, t).map((v) => {
       const state = vehicleState(v, visuals);
       const hex = state ? visuals.colors[state] : (this.lineColor.get(v.line) ?? "#d2392c");
@@ -123,7 +124,7 @@ export class ReplayDeck {
       return {
         id: v.id,
         lonlat: v.lonlat,
-        ring: vehicleRing(v.lonlat, v.heading, length, width),
+        ring: vehicleShape(v.lonlat, v.heading, length, width, mode.get(v.line)),
         // A parked vehicle without stop times keeps its line's colour, faded, as before.
         color: rgb(hex, !state && v.parked ? 115 : 255),
         parked: v.parked,

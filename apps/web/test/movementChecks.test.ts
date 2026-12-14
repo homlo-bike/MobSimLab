@@ -36,7 +36,7 @@ import {
   PathIndex,
   railReplayProblems,
   type TrainOfLine,
-} from "./movement/movementChecks";
+} from "../src/features/road-sim/movementChecks";
 
 type LonLat = [number, number];
 
