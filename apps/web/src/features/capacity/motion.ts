@@ -195,6 +195,37 @@ export function speedsAlong(
   return v;
 }
 
+/** Steps of the search for the cruising cap: 2^-24 of the limits, far below what a map shows. */
+const BISECT_STEPS = 24;
+
+/** Purpose: the time to drive a whole track as speedsAlong would, s, using `v` as scratch (no arrays made). */
+function timeWith(
+  track: LegTrack,
+  spec: MotionSpec,
+  cap: number,
+  v0: number,
+  v1: number,
+  v: number[],
+): number {
+  const n = track.s.length;
+  const lim = (i: number) => Math.max(CRAWL_MPS, track.vmax[i]! * cap);
+  v[0] = Math.min(v0, lim(0));
+  for (let i = 1; i < n; i++) {
+    const ds = track.s[i]! - track.s[i - 1]!;
+    const a = accelAt(spec, v[i - 1]!, track.grade[i - 1]!);
+    v[i] = Math.min(lim(i), Math.sqrt(v[i - 1]! ** 2 + 2 * a * ds));
+  }
+  v[n - 1] = Math.min(v[n - 1]!, v1);
+  let t = 0;
+  for (let i = n - 2; i >= 0; i--) {
+    const ds = track.s[i + 1]! - track.s[i]!;
+    v[i] = Math.min(v[i]!, Math.sqrt(v[i + 1]! ** 2 + 2 * brakeAt(spec, track.grade[i]!) * ds));
+    const mean = (v[i]! + v[i + 1]!) / 2;
+    t += mean > 1e-6 ? ds / mean : ds > 0 ? ds / CRAWL_MPS : 0;
+  }
+  return t;
+}
+
 /** Purpose: the time at each point of a track driven at the given speeds, s (constant acceleration between). */
 export function timesAlong(track: LegTrack, v: readonly number[]): number[] {
   const t = [0];
@@ -240,14 +271,16 @@ export function fitProfile(track: LegTrack, spec: MotionSpec, timeS: number, v0 
     const k = timeS / fastest;
     return { s: track.s, t: best.t.map((x) => x * k), v: best.v.map((x) => x / k), fits: false };
   }
-  // Slower cruising takes longer: find the cap whose time is the leg's.
+  // Slower cruising takes longer: find the cap whose time is the leg's (only the time while searching, which
+  // spares building the arrays each step).
+  const scratch = new Array<number>(n);
   let [lo, hi] = [0, 1];
-  for (let it = 0; it < 40; it++) {
+  for (let it = 0; it < BISECT_STEPS; it++) {
     const mid = (lo + hi) / 2;
-    const r = timeOf(mid);
-    if (r.t[n - 1]! > timeS) lo = mid;
-    else [hi, best] = [mid, r];
+    if (timeWith(track, spec, mid, v0, v1, scratch) > timeS) lo = mid;
+    else hi = mid;
   }
+  best = timeOf(hi);
   // The small rest of the time (the bisection's tolerance, or a leg so slow even crawling is too fast) is
   // spread over the leg.
   const k = timeS / best.t[n - 1]!;

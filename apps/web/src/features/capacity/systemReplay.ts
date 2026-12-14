@@ -426,6 +426,9 @@ function depotWays(
  * streets' limits (kept per route, time and end speeds, as a replay asks again and again).
  */
 const profiles = new WeakMap<readonly LonLat[], Map<string, Profile>>();
+/** The profiles of straight ways, by their two ends (kept to a bound, as a server worker makes replay after replay). */
+const straightProfiles = new Map<string, Map<string, Profile>>();
+const MAX_STRAIGHT_KEPT = 5000;
 function driven(
   coords: readonly LonLat[],
   timeS: number,
@@ -435,17 +438,38 @@ function driven(
   v0: number,
   v1: number,
 ): Profile {
-  let byKey = profiles.get(coords);
-  if (!byKey) profiles.set(coords, (byKey = new Map()));
-  const key = `${Math.round(timeS * 100)}|${v0.toFixed(2)}|${v1.toFixed(2)}|${spec.topKmh}|${spec.powerKw}`;
+  // A straight way is made again for each moment asked (from the point before), so it is kept by its ends.
+  const ends2 =
+    coords.length === 2 ? `${coords[0]![0]},${coords[0]![1]},${coords[1]![0]},${coords[1]![1]}` : null;
+  let byKey = ends2 !== null ? straightProfiles.get(ends2) : profiles.get(coords);
+  if (!byKey) {
+    byKey = new Map();
+    if (ends2 === null) profiles.set(coords, byKey);
+    else {
+      if (straightProfiles.size >= MAX_STRAIGHT_KEPT) straightProfiles.clear();
+      straightProfiles.set(ends2, byKey);
+    }
+  }
+  const ends = `${v0.toFixed(2)}|${v1.toFixed(2)}|${spec.topKmh}|${spec.powerKw}`;
+  const key = `${Math.round(timeS * 100)}|${ends}`;
   let p = byKey.get(key);
-  if (!p) {
+  if (p) return p;
+  // Worked out by the whole second: a trip's time differs from the next one's by its traffic, and the profile
+  // of the nearest whole second, stretched to the exact time, differs from its own by far less than a map shows.
+  const whole = timeS > 0.5 ? Math.round(timeS) : timeS;
+  const wholeKey = `s${whole}|${ends}`;
+  let base = byKey.get(wholeKey);
+  if (!base) {
     const total = lengthOf(coords);
     // Where the streets' own limits are not known: the urban limit, or the leg's own average where faster.
-    const fallback = Math.max(URBAN_KMH, timeS > 0 ? (total / timeS) * 3.6 * 1.1 : 0);
-    p = fitProfile(legTrack(coords, speeds, heights, spec, fallback), spec, timeS, v0, v1);
-    byKey.set(key, p);
+    const fallback = Math.max(URBAN_KMH, whole > 0 ? (total / whole) * 3.6 * 1.1 : 0);
+    base = fitProfile(legTrack(coords, speeds, heights, spec, fallback), spec, whole, v0, v1);
+    byKey.set(wholeKey, base);
   }
+  const k = whole > 0 && whole !== timeS ? timeS / whole : 1;
+  p =
+    k === 1 ? base : { s: base.s, t: base.t.map((x) => x * k), v: base.v.map((x) => x / k), fits: base.fits };
+  byKey.set(key, p);
   return p;
 }
 

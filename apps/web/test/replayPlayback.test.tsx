@@ -236,10 +236,10 @@ describe("the replay's checks", () => {
     const g = groups.find((x) => x.source === "replay")!;
     expect(g.label).toBe("Replay on the map");
     expect(g.items.map((i) => [i.severity, i.text, i.detail])).toEqual([
-      ["info", "Line 2 3 jumps ahead at 08:00:00", "Fixed in the replay."],
+      ["info", "Line 2 3 jumps ahead at 08:00:00.", "Fixed in the replay."],
       [
         "warning",
-        "Metro 1 1 + Metro 1 2 run into each other at 08:00:30",
+        "Metro 1 1 + Metro 1 2 run into each other at 08:00:30.",
         "Not fixed: the replay still shows it.",
       ],
     ]);
