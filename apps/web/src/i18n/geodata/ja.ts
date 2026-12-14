@@ -14,7 +14,7 @@ export const geodataJa = {
   "data.outside":
     "図面がインポート済みの範囲を超えています。新しい範囲をインポートするには更新してください。",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "詳細表示の対象地域のうち {n} か所で、インポートした地図データには主要道路しかありません: {list}。そこにはより詳しいファイルをインポートしてください。",
   "data.method": "データの取得元",
   "data.method.overpass": "Overpass({max} km² までの範囲)",
   "data.method.geofabrik": "Geofabrik",

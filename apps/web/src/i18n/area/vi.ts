@@ -41,7 +41,7 @@ export const areaVi = {
   "aw.confirm.back": "Quay lại bản đồ",
   "aw.confirm.save": "Lưu và tải {mb} MB",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Một đa giác hiện lớn hơn {max} km², nên dữ liệu bản đồ lấy từ Geofabrik thay vì Overpass: bản tải về của từng quốc gia mà các đa giác chạm tới, được cắt theo chúng.",
   "aw.select": "Chọn khu vực",
   "aw.selectHint": "Vẽ ranh giới dự án trên bản đồ. Dữ liệu bản đồ chỉ được tải bên trong đó.",
   "aw.change": "Đổi khu vực",

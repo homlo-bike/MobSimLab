@@ -13,7 +13,7 @@ export const geodataAr = {
   "data.dataDate": "بيانات بتاريخ {date}",
   "data.outside": "يمتد الرسم الآن خارج المنطقة المستوردة. حدّث لاستيراد المنطقة الجديدة.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "في {n} من أجزاء المنطقة كاملة التفصيل تحتوي بيانات الخريطة المستوردة على الطرق الرئيسية فقط: {list}. استورد هناك ملفًا أكمل.",
   "data.method": "جلب البيانات من",
   "data.method.overpass": "Overpass (مناطق حتى {max} كم²)",
   "data.method.geofabrik": "Geofabrik",

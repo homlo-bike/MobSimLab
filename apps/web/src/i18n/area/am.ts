@@ -41,7 +41,7 @@ export const areaAm = {
   "aw.confirm.back": "ወደ ካርታው ተመለስ",
   "aw.confirm.save": "አስቀምጥና {mb} MB አውርድ",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "አንድ ባለብዙ ጎን አሁን ከ{max} ካሬ ኪ.ሜ ይበልጣል፤ ስለዚህ የካርታ መረጃ ከOverpass ይልቅ ከGeofabrik ይመጣል፦ ባለብዙ ጎኖቹ የሚደርሱበት የእያንዳንዱ አገር ማውረድ፣ በእነሱ የተቆረጠ።",
   "aw.select": "ክልል ይምረጡ",
   "aw.selectHint": "የፕሮጀክቱን ወሰኖች በካርታ ላይ ይሳሉ። የካርታ ውሂብ የሚወርደው በውስጣቸው ብቻ ነው።",
   "aw.change": "ክልሉን ቀይር",

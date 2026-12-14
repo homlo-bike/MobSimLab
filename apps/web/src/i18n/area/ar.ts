@@ -40,7 +40,7 @@ export const areaAr = {
   "aw.confirm.back": "العودة إلى الخريطة",
   "aw.confirm.save": "حفظ وتنزيل {mb} م.ب",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "أصبح أحد المضلعات أكبر من {max} كم²، لذا تأتي بيانات الخريطة من Geofabrik بدلًا من Overpass: تنزيل لكل بلد تبلغه المضلعات، مقصوصًا على حدودها.",
   "aw.select": "اختيار المنطقة",
   "aw.selectHint": "ارسم حدود المشروع على خريطة. تُنزَّل بيانات الخرائط داخلها فقط.",
   "aw.change": "تغيير المنطقة",

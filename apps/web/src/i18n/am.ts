@@ -296,9 +296,9 @@ export const am: Messages = {
   "drawing.benefits": "የጥቅም ቀመሮች",
   "drawing.regions": "ክልሎች",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "የሕዝብ ማስገባት",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "የሕዝብ ፋይል",
   "tab.label": "ፕሮጀክት",
   "tab.simulator": "ማስመሰያ",
   "tab.create": "ፍጠር",

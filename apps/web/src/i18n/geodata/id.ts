@@ -13,7 +13,7 @@ export const geodataId = {
   "data.dataDate": "data per {date}",
   "data.outside": "Gambar kini melewati area yang diimpor. Segarkan untuk mengimpor area baru.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "Di {n} bagian area detail penuh, data peta yang diimpor hanya memuat jalan utama: {list}. Impor berkas yang lebih lengkap di sana.",
   "data.method": "Ambil data dari",
   "data.method.overpass": "Overpass (area hingga {max} km²)",
   "data.method.geofabrik": "Geofabrik",

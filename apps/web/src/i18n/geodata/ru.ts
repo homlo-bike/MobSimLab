@@ -14,7 +14,7 @@ export const geodataRu = {
   "data.outside":
     "Рисунок теперь выходит за импортированную область. Обновите, чтобы импортировать новую область.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "В {n} частях области с полной детализацией импортированные данные карты содержат только главные дороги: {list}. Импортируйте там более полный файл.",
   "data.method": "Откуда взять данные",
   "data.method.overpass": "Overpass (области до {max} км²)",
   "data.method.geofabrik": "Geofabrik",

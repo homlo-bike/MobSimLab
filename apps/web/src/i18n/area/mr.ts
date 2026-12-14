@@ -41,7 +41,7 @@ export const areaMr = {
   "aw.confirm.back": "नकाशाकडे परत",
   "aw.confirm.save": "जतन करा आणि {mb} MB डाउनलोड करा",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "एखादा बहुभुज आता {max} किमी² पेक्षा मोठा आहे, म्हणून नकाशा डेटा Overpass ऐवजी Geofabrik कडून येतो: बहुभुजांना स्पर्श करणाऱ्या प्रत्येक देशाचे डाउनलोड, त्यांच्यानुसार कापलेले.",
   "aw.select": "क्षेत्र निवडा",
   "aw.selectHint": "नकाशावर प्रकल्पाच्या सीमा काढा. नकाशा डेटा फक्त त्यांच्या आत डाउनलोड होतो.",
   "aw.change": "क्षेत्र बदला",

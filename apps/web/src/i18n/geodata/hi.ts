@@ -13,7 +13,7 @@ export const geodataHi = {
   "data.dataDate": "{date} का डेटा",
   "data.outside": "चित्र अब आयात किए गए क्षेत्र से बाहर जाता है। नया क्षेत्र आयात करने के लिए ताज़ा करें।",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "पूर्ण-विवरण क्षेत्र के {n} हिस्सों में आयात किए गए मानचित्र डेटा में केवल मुख्य सड़कें हैं: {list}। वहाँ अधिक पूरी फ़ाइल आयात करें।",
   "data.method": "डेटा यहाँ से लें",
   "data.method.overpass": "Overpass ({max} वर्ग किमी तक के क्षेत्र)",
   "data.method.geofabrik": "Geofabrik",

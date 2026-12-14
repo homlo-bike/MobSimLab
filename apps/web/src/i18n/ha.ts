@@ -304,9 +304,9 @@ export const ha: Messages = {
   "drawing.benefits": "dabarun fa'idodi",
   "drawing.regions": "yankuna",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "shigo da yawan jama'a",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "fayil ɗin yawan jama'a",
   "tab.label": "Aiki",
   "tab.simulator": "Mai kwaikwayo",
   "tab.create": "Ƙirƙira",

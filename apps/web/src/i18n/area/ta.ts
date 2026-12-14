@@ -42,7 +42,7 @@ export const areaTa = {
   "aw.confirm.back": "வரைபடத்துக்குத் திரும்பு",
   "aw.confirm.save": "சேமித்து {mb} MB பதிவிறக்கு",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "ஒரு பலகோணம் இப்போது {max} கிமீ²-ஐ விடப் பெரியது, எனவே வரைபடத் தரவு Overpass-க்குப் பதிலாக Geofabrik-இலிருந்து வருகிறது: பலகோணங்கள் தொடும் ஒவ்வொரு நாட்டின் பதிவிறக்கம், அவற்றுக்கேற்ப வெட்டப்பட்டது.",
   "aw.select": "பகுதியைத் தேர்ந்தெடு",
   "aw.selectHint":
     "வரைபடத்தில் திட்டத்தின் எல்லைகளை வரையுங்கள். வரைபடத் தரவு அவற்றுக்குள் மட்டுமே பதிவிறக்கப்படும்.",

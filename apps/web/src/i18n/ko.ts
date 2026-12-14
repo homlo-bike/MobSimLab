@@ -300,9 +300,9 @@ export const ko: Messages = {
   "drawing.benefits": "편익 산식",
   "drawing.regions": "지역",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "인구 가져오기",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "인구 파일",
   "tab.label": "프로젝트",
   "tab.simulator": "시뮬레이터",
   "tab.create": "만들기",

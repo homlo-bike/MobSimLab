@@ -41,7 +41,7 @@ export const areaDe = {
   "aw.confirm.back": "Zurück zur Karte",
   "aw.confirm.save": "Speichern und {mb} MB herunterladen",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Ein Polygon ist jetzt größer als {max} km², daher kommen die Kartendaten von Geofabrik statt von Overpass: ein Download jedes Landes, das die Polygone berühren, auf sie zugeschnitten.",
   "aw.select": "Gebiet wählen",
   "aw.selectHint":
     "Zeichnen Sie die Grenzen des Projekts auf einer Karte. Kartendaten werden nur innerhalb davon heruntergeladen.",

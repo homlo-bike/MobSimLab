@@ -302,9 +302,9 @@ export const bn: Messages = {
   "drawing.benefits": "সুফলের সূত্র",
   "drawing.regions": "অঞ্চল",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "জনসংখ্যা ইমপোর্ট",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "জনসংখ্যার ফাইল",
   "tab.label": "প্রকল্প",
   "tab.simulator": "সিমুলেটর",
   "tab.create": "তৈরি",

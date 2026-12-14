@@ -306,9 +306,9 @@ export const uz: Messages = {
   "drawing.benefits": "foyda formulalari",
   "drawing.regions": "hududlar",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "aholi importi",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "aholi fayli",
   "tab.label": "Loyiha",
   "tab.simulator": "Simulyator",
   "tab.create": "Yaratish",

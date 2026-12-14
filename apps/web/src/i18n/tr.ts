@@ -304,9 +304,9 @@ export const tr: Messages = {
   "drawing.benefits": "fayda formülleri",
   "drawing.regions": "bölgeler",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "nüfus içe aktarımı",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "nüfus dosyası",
   "tab.label": "Proje",
   "tab.simulator": "Simülatör",
   "tab.create": "Oluştur",
