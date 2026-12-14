@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -10,7 +11,7 @@ import {
   regionsHolding,
 } from "../src/gateway/geofabrik.client";
 import { extractVia } from "../src/geodata/geodata.service";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
@@ -19,7 +20,15 @@ import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
 import { buildTiff } from "./support/tiff";
-import { areaQuery, osmBase, quarters, runtimeError, splitBox } from "../src/geodata/overpass-import";
+import {
+  areaQuery,
+  fetchArea,
+  MAX_FAILED_IN_A_ROW,
+  osmBase,
+  quarters,
+  runtimeError,
+  splitBox,
+} from "../src/geodata/overpass-import";
 import { bboxAreaKm2, geodataSettings } from "../src/geodata/settings";
 
 describe("geodata settings", () => {
@@ -73,6 +82,73 @@ describe("Overpass area fetch", () => {
       /^runtime error: Query timed out/,
     );
     expect(runtimeError("<osm/>")).toBeNull();
+  });
+
+  /** A client whose `run` fails for the tile numbers in `failing` (counted from 0, in asking order). */
+  function fakeClient(failing: (n: number) => boolean) {
+    let n = 0;
+    const run = vi.fn(async (_q: string, _s?: AbortSignal, onAnswer?: (e: string) => void) => {
+      if (failing(n++)) throw new OverpassError("Overpass answered 503", 503);
+      onAnswer?.("https://a.test/api/interpreter");
+      return '<osm><meta osm_base="2026-12-01T00:00:00Z"/></osm>';
+    });
+    return { run } as unknown as OverpassClient & { run: typeof run };
+  }
+
+  async function fetchOpts(dir: string, keepGoing: boolean) {
+    return {
+      tileKm: 3,
+      minTileKm: 0.5,
+      queryTimeoutS: 60,
+      maxBytes: 1_000_000,
+      cacheDir: join(dir, "cache"),
+      cacheDays: 7,
+      endpoint: "https://a.test/api/interpreter",
+      keepGoing,
+    };
+  }
+
+  it("lists the tiles no server gave and keeps the others when asked to keep going", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const box: [number, number, number, number] = [7, 50, 7.08, 50.05]; // 2 × 2 tiles
+      const client = fakeClient((n) => n === 1);
+      const r = await fetchArea(client, box, join(dir, "work"), await fetchOpts(dir, true));
+      expect(r.files).toHaveLength(3);
+      expect(r.missing).toEqual([
+        splitBox(box, 3)[1]!
+          .map((v) => v.toFixed(5))
+          .join(","),
+      ]);
+      expect(r.servers).toEqual(["https://a.test/api/interpreter"]);
+      // Without keepGoing the first failed tile fails the whole fetch.
+      await expect(
+        fetchArea(
+          fakeClient((n) => n === 0),
+          box,
+          join(dir, "work2"),
+          {
+            ...(await fetchOpts(dir, false)),
+            cacheDir: join(dir, "cache2"),
+          },
+        ),
+      ).rejects.toThrow(/503/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("gives up when tiles fail one after the other", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const client = fakeClient(() => true);
+      await expect(
+        fetchArea(client, [7, 50, 7.2, 50.1], join(dir, "work"), await fetchOpts(dir, true)),
+      ).rejects.toThrow(/503/);
+      expect(client.run).toHaveBeenCalledTimes(MAX_FAILED_IN_A_ROW);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -259,7 +335,64 @@ describe("OpenStreetMap files from another server when Geofabrik cannot give the
         return new Response("x", { status: 200, headers: { "content-length": "999999999" } });
       }) as unknown as typeof fetch;
       await expect(client(dir, fetchImpl).download(cyprus)).rejects.toMatchObject({ status: 413 });
-      expect(asked).toEqual([cyprus.pbfUrl]);
+      expect(asked.filter((u) => u.endsWith(".pbf"))).toEqual([cyprus.pbfUrl]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("continues a download that broke off, and keeps it when the checksum matches", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const whole = "ABCDEFGHIJ";
+      const md5 = createHash("md5").update(whole).digest("hex");
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string, init?: RequestInit) => {
+        const h = new Headers(init?.headers);
+        asked.push(`${url} ${h.get("Range") ?? ""} ${h.get("If-Range") ?? ""}`.trim());
+        if (url.endsWith(".md5")) return new Response(`${md5}  cyprus-latest.osm.pbf\n`, { status: 200 });
+        if (h.get("Range") === "bytes=4-" && h.get("If-Range") === '"v1"')
+          return new Response(whole.slice(4), {
+            status: 206,
+            headers: { "content-range": "bytes 4-9/10", etag: '"v1"' },
+          });
+        // The first answer announces 10 bytes but ends after 4.
+        return new Response(whole.slice(0, 4), {
+          status: 200,
+          headers: { "content-length": "10", etag: '"v1"' },
+        });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl).download(cyprus);
+      expect(await readFile(got.path, "utf8")).toBe(whole);
+      expect(await readFile(`${got.path}.md5`, "utf8")).toContain(md5);
+      expect(asked.filter((a) => a.includes(".pbf ") || a.endsWith(".pbf"))).toEqual([
+        cyprus.pbfUrl,
+        `${cyprus.pbfUrl} bytes=4- "v1"`,
+      ]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps no file whose checksum does not match, and asks the next server", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string) => {
+        asked.push(url);
+        if (url.startsWith(GF) && url.endsWith(".md5"))
+          return new Response(`${"0".repeat(32)}  x\n`, { status: 200 });
+        if (url.startsWith(GF)) return new Response("DAMAGED", { status: 200 });
+        if (url === `${FR}/europe/`) return new Response(listing("cyprus-latest.osm.pbf"), { status: 200 });
+        if (url.endsWith(".md5")) return new Response("no", { status: 404 });
+        if (url === `${FR}/europe/cyprus-latest.osm.pbf`) return new Response("GOOD", { status: 200 });
+        return new Response("no", { status: 404 });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl).download(cyprus);
+      expect(got.url).toBe(`${FR}/europe/cyprus-latest.osm.pbf`);
+      expect(await readFile(got.path, "utf8")).toBe("GOOD");
+      // Geofabrik's file was fetched twice (it may have changed meanwhile), then the mirror's.
+      expect(asked.filter((u) => u === cyprus.pbfUrl)).toHaveLength(2);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

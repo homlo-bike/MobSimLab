@@ -28,6 +28,10 @@ export interface ImportRun {
     cellsWithoutData?: number;
     /** Notes on an uploaded elevation grid (English, from the API). */
     notes?: string[];
+    /** How many pieces (Overpass tiles, regions, elevation cells) the import is made of. */
+    pieces?: number;
+    /** The pieces no source gave when it ran. */
+    missing?: MissingPiece[];
   };
   source: {
     name?: string;
@@ -89,6 +93,26 @@ export interface GeofabrikRegion {
   bboxKm2: number;
 }
 
+/** A piece an import could not get (apps/api geodata.service.ts `MissingPiece`). */
+export interface MissingPiece {
+  piece: "overpass_tile" | "osm_region" | "dem_cell";
+  name: string;
+}
+
+/** What Check data finds missing or damaged (apps/api geodata.service.ts `DataProblem`). */
+export type DataProblem =
+  | ({ problem: "missing" } & MissingPiece)
+  | { problem: "file_missing" }
+  | { problem: "file_damaged" }
+  | { problem: "rows"; table: string; found: number; expected: number }
+  | { problem: "tiles"; found: number; expected: number };
+
+/** What `GET /api/projects/:id/geodata/check` answers: per current import, what is missing or damaged. */
+export interface DataCheck {
+  complete: boolean;
+  imports: { kind: ImportRun["kind"]; importId: string; pieces: number | null; problems: DataProblem[] }[];
+}
+
 /** The calls the Map data panel makes for one project; an interface so tests can fake them. */
 export interface GeodataApi {
   status(): Promise<GeodataStatus>;
@@ -101,6 +125,10 @@ export interface GeodataApi {
   cancel(importId: string): Promise<ImportRun>;
   /** Remove a finished import and its data (the planner's own grid). */
   remove(importId: string): Promise<void>;
+  /** Check that the current imports are whole. */
+  check(): Promise<DataCheck>;
+  /** Get again what the current import of a kind is missing (the same import runs again). */
+  fetchMissing(kind: "osm" | "dem"): Promise<ImportRun>;
 }
 
 /** What the planner says about their elevation grid; empty fields are left out. */
@@ -162,6 +190,9 @@ export function projectGeodata(projectId: string, csrf: string): GeodataApi {
       if (meta.accuracy !== undefined && meta.accuracy !== null) q.set("accuracy", String(meta.accuracy));
       return uploadFile(`${base}/dem/upload?${q.toString()}`, csrf, file);
     },
+    check: () => get<DataCheck>(`${base}/check`),
+    fetchMissing: async (kind) =>
+      (await send<{ import: ImportRun }>("POST", `${base}/fetch-missing`, csrf, { kind })).import,
     remove: async (importId) => {
       const res = await fetch(`${base}/imports/${encodeURIComponent(importId)}`, {
         method: "DELETE",

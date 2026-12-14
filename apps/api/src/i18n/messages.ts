@@ -55,6 +55,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.geodata.project_project_id": "project must be a project ID",
   "api.geodata.import_not_found": "import not found",
   "api.geodata.cancel_import_first": "Cancel the import first",
+  "api.geodata.no_such_import": "The project has no such import",
+  "api.geodata.fetch_missing_uploaded": "This data came from an uploaded file: upload the file again",
   "api.geodata.send_osm_pbf_file_application": "Send the .osm.pbf file as application/octet-stream",
   "api.geodata.send_geotiff_file_application_octet": "Send the GeoTIFF file as application/octet-stream",
   "api.basemaps.no_such_tile": "no such tile",

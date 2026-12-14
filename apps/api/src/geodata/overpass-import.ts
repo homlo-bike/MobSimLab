@@ -88,7 +88,15 @@ export interface OverpassFetchOptions {
   checkCancelled?: () => void | Promise<void>;
   /** Aborted when the import is cancelled: stops the tile request under way. */
   signal?: AbortSignal;
+  /**
+   * Keep going past a tile no server gives, listing it in `missing`, unless `MAX_FAILED_IN_A_ROW` fail one after
+   * the other (the servers are down: the fetch fails). Off: the first such tile fails the fetch.
+   */
+  keepGoing?: boolean;
 }
+
+/** Tiles that may fail one after the other before a fetch that keeps going gives up. */
+export const MAX_FAILED_IN_A_ROW = 3;
 
 export interface OverpassFetchResult {
   /** One OSM XML file per tile, in the work folder. */
@@ -100,6 +108,8 @@ export interface OverpassFetchResult {
   cachedTiles: number;
   /** The servers that answered the tiles fetched now (cached tiles name none). */
   servers: string[];
+  /** Tiles no server gave, as `west,south,east,north` (with `keepGoing`). */
+  missing: string[];
 }
 
 /**
@@ -124,6 +134,8 @@ export async function fetchArea(
   const files: string[] = [];
   const stamps: string[] = [];
   const servers = new Set<string>();
+  const missing: string[] = [];
+  let failedInARow = 0;
   while (queue.length) {
     await o.checkCancelled?.();
     const b = queue.shift()!;
@@ -147,21 +159,33 @@ export async function fetchArea(
         failure = runtimeError(xml);
       } catch (e) {
         const tooBig = e instanceof OverpassError && (e.status === 504 || /too large/.test(e.message));
-        if (!tooBig) throw e;
+        if (!tooBig) {
+          const cancelled = e instanceof OverpassError && e.status === 499;
+          if (!o.keepGoing || cancelled || ++failedInARow >= MAX_FAILED_IN_A_ROW) throw e;
+          missing.push(b.map((v) => v.toFixed(5)).join(","));
+          total--;
+          continue;
+        }
         failure = e.message;
       }
       if (failure) {
-        if (sideKm(b) / 2 < o.minTileKm)
-          throw new OverpassError(
-            `Overpass could not answer a ${sideKm(b).toFixed(1)} km tile: ${failure}`,
-            502,
-          );
+        if (sideKm(b) / 2 < o.minTileKm) {
+          if (!o.keepGoing)
+            throw new OverpassError(
+              `Overpass could not answer a ${sideKm(b).toFixed(1)} km tile: ${failure}`,
+              502,
+            );
+          missing.push(b.map((v) => v.toFixed(5)).join(","));
+          total--;
+          continue;
+        }
         const parts = quarters(b).filter(keep);
         queue.unshift(...parts);
         total += parts.length - 1;
         continue;
       }
       await writeFile(cached, xml!);
+      failedInARow = 0;
     }
     const file = join(workDir, `tile-${files.length}.osm`);
     await writeFile(file, xml!);
@@ -173,5 +197,13 @@ export async function fetchArea(
     await o.progress?.(done, total);
   }
   stamps.sort();
-  return { files, dataTimestamp: stamps[0] ?? null, tiles: done, bytes, cachedTiles, servers: [...servers] };
+  return {
+    files,
+    dataTimestamp: stamps[0] ?? null,
+    tiles: done,
+    bytes,
+    cachedTiles,
+    servers: [...servers],
+    missing,
+  };
 }
