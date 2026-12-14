@@ -48,9 +48,16 @@ function answer(
   let passed = false;
   const realNow = process.hrtime.bigint;
   const start = realNow();
-  requestLog(logger)(req as unknown as Request, res as unknown as Response, () => {
-    passed = true;
-  });
+  // The request starts at `start` exactly: a slow machine between here and the middleware's own clock read
+  // would otherwise make the duration negative.
+  process.hrtime.bigint = () => start;
+  try {
+    requestLog(logger)(req as unknown as Request, res as unknown as Response, () => {
+      passed = true;
+    });
+  } finally {
+    process.hrtime.bigint = realNow;
+  }
   if (opts.context) {
     requestLogContext(req as unknown as Request, res as unknown as Response, () => {
       addToLogContext(opts.context!);
