@@ -40,6 +40,7 @@ export const agentExtrasPl = {
   "agentx.rejected": "Odrzucono. Niczego nie zapisano.",
   "agentx.op.added": "dodano",
   "agentx.op.removed": "usunięto",
+  "agentx.model": "Model",
   "agentx.teams": "Zespoły",
   "agentx.teamsHelp": "Oddzielone przecinkami, np. tram. @tram je wspomina.",
   "agentx.createToken": "Utwórz token",

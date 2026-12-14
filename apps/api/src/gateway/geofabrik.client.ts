@@ -179,8 +179,19 @@ function reason(e: unknown): string {
   return code && !msg.includes(code) ? `${msg} (${code})` : msg;
 }
 
+/** Purpose: "Geofabrik" for Geofabrik's own addresses, else the mirror's host name, for messages. */
+function serverName(url: string, base: string): string {
+  return url.startsWith(`${base}/`) ? "Geofabrik" : new URL(url).host;
+}
+
 export interface GeofabrikOptions {
   baseUrl: string;
+  /**
+   * Other servers with country extracts, asked in order when Geofabrik cannot give a region's file (default
+   * none here; the import passes `MOBSIMLAB_OSM_EXTRACT_MIRRORS`). Each is the root of a tree of folders with
+   * `<name>-latest.osm.pbf` files, like OpenStreetMap France's `https://download.openstreetmap.fr/extracts`.
+   */
+  mirrors?: string[];
   dir: string;
   cacheDays: number;
   maxBytes: number;
@@ -188,9 +199,64 @@ export interface GeofabrikOptions {
   fetchImpl: typeof fetch;
 }
 
+/** A region's downloaded file and the address it came from. */
+export interface DownloadedExtract {
+  path: string;
+  url: string;
+}
+
+/** Statuses after which another server is asked: the file is gone, or the server is down, busy, slow or unreachable. */
+const FAILOVER_STATUS = new Set([404, 502, 503, 504]);
+/** How long a mirror's folder listing is reused, ms. */
+const LISTING_MAX_AGE_MS = 24 * 3600 * 1000;
+/** Largest folder listing read from a mirror. */
+const LISTING_MAX_BYTES = 4 * 1024 * 1024;
+
+/** Geofabrik's top folders that a mirror names differently. */
+const MIRROR_FOLDER: Record<string, string> = { "australia-oceania": "oceania" };
+
+/** Purpose: a name reduced for matching across servers ("israel-and-palestine" and "israel_and_palestine" match). */
+export function extractKey(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/** A mirror folder's listing: its `-latest.osm.pbf` files by `extractKey`, and its sub-folders. */
+export interface MirrorListing {
+  files: Map<string, string>;
+  folders: string[];
+}
+
+/** Purpose: read an HTML folder listing (Apache or nginx autoindex) into files and sub-folders. */
+export function parseListing(html: string): MirrorListing {
+  const files = new Map<string, string>();
+  const folders: string[] = [];
+  for (const m of html.matchAll(/href="([^"?#]+)"/g)) {
+    const href = decodeURIComponent(m[1]!);
+    if (href.includes("/") && !href.endsWith("/")) continue;
+    const file = /^([A-Za-z0-9_.-]+)-latest\.osm\.pbf$/.exec(href);
+    if (file) files.set(extractKey(file[1]!), href);
+    else if (/^[A-Za-z0-9_-]+\/$/.test(href)) folders.push(href.slice(0, -1));
+  }
+  return { files, folders };
+}
+
+/**
+ * Purpose: the folders of a mirror to look in for a Geofabrik file, most likely first: the same folders as on
+ * Geofabrik (`europe/germany`), then each folder above it.
+ * Inputs: the Geofabrik file's path below the server (`europe/germany/berlin-latest.osm.pbf`).
+ */
+export function mirrorFolders(path: string): string[] {
+  const parts = path.split("/").slice(0, -1);
+  if (parts.length) parts[0] = MIRROR_FOLDER[parts[0]!] ?? parts[0]!;
+  const out: string[] = [];
+  for (let n = parts.length; n >= 0; n--) out.push(parts.slice(0, n).join("/"));
+  return out;
+}
+
 export class GeofabrikClient {
   private index: Promise<{ features?: IndexFeature[] }> | null = null;
   private indexAt = 0;
+  private readonly listings = new Map<string, { at: number; listing: Promise<MirrorListing | null> }>();
 
   constructor(private readonly o: GeofabrikOptions) {}
 
@@ -222,30 +288,71 @@ export class GeofabrikClient {
   }
 
   /**
-   * Purpose: the region's `.osm.pbf` on the data volume, downloaded when missing or older than `cacheDays`.
-   * Output: the file path. Side effects: one streamed download of at most `maxBytes`.
+   * Purpose: the region's `.osm.pbf` on the data volume, downloaded when missing or older than `cacheDays`:
+   * from Geofabrik, else (Geofabrik down, busy or unreachable) from the first mirror that has the region.
+   * Output: the file path and the address it came from. Side effects: streamed downloads of at most `maxBytes`.
    */
   async download(
     region: GeofabrikRegion,
     progress?: (bytes: number, total: number | null) => void,
     /** Aborted when the import is cancelled: stops the download under way and removes the partial file. */
     signal?: AbortSignal,
-  ): Promise<string> {
+  ): Promise<DownloadedExtract> {
     if (!region.pbfUrl.startsWith(`${this.o.baseUrl}/`))
       throw new GeofabrikError("The region's download is not on the Geofabrik server", 400);
     const file = join(this.o.dir, `${region.id.replace(/[^a-z0-9_-]/gi, "_")}.osm.pbf`);
+    const from = `${file}.source`;
     try {
       const st = await stat(file);
-      if (Date.now() - st.mtimeMs < this.o.cacheDays * 86_400_000) return file;
+      if (Date.now() - st.mtimeMs < this.o.cacheDays * 86_400_000) {
+        const url = await readFile(from, "utf8").catch(() => region.pbfUrl);
+        return { path: file, url: url.trim() || region.pbfUrl };
+      }
     } catch {
       // not downloaded yet
     }
     await mkdir(this.o.dir, { recursive: true });
-    const res = await this.get(region.pbfUrl, 6 * 3600 * 1000, signal);
+    const failures: string[] = [];
+    let first: GeofabrikError | null = null;
+    for (const url of [region.pbfUrl, ...(this.o.mirrors ?? [])]) {
+      if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
+      try {
+        const at = url === region.pbfUrl ? url : await this.findOnMirror(url, region);
+        if (!at) {
+          failures.push(`${new URL(url).host} has no file for ${region.name}`);
+          continue;
+        }
+        await this.fetchTo(at, file, region.name, progress, signal);
+        await writeFile(from, at);
+        return { path: file, url: at };
+      } catch (e) {
+        const err = e instanceof GeofabrikError ? e : new GeofabrikError(String(e), 502);
+        // Cancelled, too large or refused: another server would not help.
+        if (!FAILOVER_STATUS.has(err.status)) throw err;
+        first ??= err;
+        failures.push(`${new URL(url).host}: ${err.message}`);
+      }
+    }
+    if (failures.length === 1) throw first!;
+    throw new GeofabrikError(
+      `No server gave the OpenStreetMap file of ${region.name}. ${failures.join(". ")}.`,
+      first?.status ?? 502,
+    );
+  }
+
+  /** Purpose: download `url` into `file` (through `file.part`), at most `maxBytes`. */
+  private async fetchTo(
+    url: string,
+    file: string,
+    name: string,
+    progress?: (bytes: number, total: number | null) => void,
+    signal?: AbortSignal,
+  ): Promise<void> {
+    const res = await this.get(url, 6 * 3600 * 1000, signal);
     const declared = Number(res.headers.get("content-length") ?? 0) || null;
     if (declared && declared > this.o.maxBytes)
       throw new GeofabrikError(
-        `${region.name} is ${Math.round(declared / 1e6)} MB, more than the ${Math.round(this.o.maxBytes / 1e6)} MB limit`,
+        `${name} is ${Math.round(declared / 1e6)} MB, more than the ${Math.round(this.o.maxBytes / 1e6)} MB limit`,
         413,
       );
     const part = `${file}.part`;
@@ -271,7 +378,59 @@ export class GeofabrikClient {
         ? e
         : new GeofabrikError(`Download failed: ${(e as Error).message}`, 502);
     }
-    return file;
+  }
+
+  /**
+   * Purpose: the address of a region's file on a mirror, found by name in the mirror's folders (`mirrorFolders`,
+   * then the sub-folders of the top one, where a mirror may group countries differently); null when the mirror
+   * has none.
+   */
+  private async findOnMirror(mirror: string, region: GeofabrikRegion): Promise<string | null> {
+    const path = region.pbfUrl.slice(this.o.baseUrl.length + 1);
+    const name = path.slice(path.lastIndexOf("/") + 1).replace(/-latest\.osm\.pbf$|\.osm\.pbf$/, "");
+    const keys = new Set([extractKey(name), extractKey(region.id), extractKey(region.name)]);
+    const folders = mirrorFolders(path);
+    const top = folders[folders.length - 2];
+    const look = async (folder: string) => {
+      const listing = await this.listing(`${mirror}/${folder ? `${folder}/` : ""}`);
+      for (const k of keys) {
+        const f = listing?.files.get(k);
+        if (f) return `${mirror}/${folder ? `${folder}/` : ""}${f}`;
+      }
+      return null;
+    };
+    for (const folder of folders) {
+      const hit = await look(folder);
+      if (hit) return hit;
+    }
+    if (top) {
+      const listing = await this.listing(`${mirror}/${top}/`);
+      for (const sub of listing?.folders ?? []) {
+        const hit = await look(`${top}/${sub}`);
+        if (hit) return hit;
+      }
+    }
+    return null;
+  }
+
+  /** Purpose: a mirror folder's listing, kept for a day; null when the folder does not exist. */
+  private listing(url: string): Promise<MirrorListing | null> {
+    const held = this.listings.get(url);
+    if (held && Date.now() - held.at < LISTING_MAX_AGE_MS) return held.listing;
+    const listing = (async () => {
+      try {
+        const res = await this.get(url, 60_000);
+        const text = await res.text();
+        if (text.length > LISTING_MAX_BYTES) return null;
+        return parseListing(text);
+      } catch (e) {
+        if (e instanceof GeofabrikError && e.status === 404) return null;
+        throw e;
+      }
+    })();
+    listing.catch(() => this.listings.delete(url));
+    this.listings.set(url, { at: Date.now(), listing });
+    return listing;
   }
 
   private loadIndex(): Promise<{ features?: IndexFeature[] }> {
@@ -292,8 +451,17 @@ export class GeofabrikClient {
     } catch {
       // fetch it
     }
-    const res = await this.get(`${this.o.baseUrl}/index-v1.json`, 120_000);
-    const text = await res.text();
+    let text: string;
+    try {
+      const res = await this.get(`${this.o.baseUrl}/index-v1.json`, 120_000);
+      text = await res.text();
+    } catch (e) {
+      // Geofabrik cannot give the index now: an older copy still says which region holds the area, and the
+      // files then come from a mirror.
+      const old = await readFile(file, "utf8").catch(() => null);
+      if (old) return JSON.parse(old) as { features?: IndexFeature[] };
+      throw e;
+    }
     if (text.length > INDEX_MAX_BYTES) throw new GeofabrikError("The Geofabrik index is too large", 502);
     const parsed = JSON.parse(text) as { features?: IndexFeature[] };
     await mkdir(this.o.dir, { recursive: true });
@@ -314,7 +482,10 @@ export class GeofabrikClient {
         signal: ctrl.signal,
         redirect: "error",
       });
-      if (!res.ok || !res.body) throw new GeofabrikError(`Geofabrik answered ${res.status}`, 502);
+      if (res.status === 404)
+        throw new GeofabrikError(`${serverName(url, this.o.baseUrl)} answered 404`, 404);
+      if (!res.ok || !res.body)
+        throw new GeofabrikError(`${serverName(url, this.o.baseUrl)} answered ${res.status}`, 502);
       return res;
     } catch (e) {
       if (e instanceof GeofabrikError) throw e;
@@ -322,6 +493,8 @@ export class GeofabrikClient {
       // The connection could not be made at all: the server's network, not Geofabrik (Syria test: the app's
       // container was refused while the host reached Geofabrik).
       const code = ctrl.signal.aborted ? null : unreachableCode(e);
+      if (code && !url.startsWith(`${this.o.baseUrl}/`))
+        throw new GeofabrikError(`${new URL(url).host} cannot be reached from this server (${code})`, 503);
       if (code)
         throw new GeofabrikError(
           `Geofabrik (${new URL(url).host}) cannot be reached from this server (${code}). Check the server's ` +
@@ -329,8 +502,9 @@ export class GeofabrikClient {
             "400 km² is read from Overpass instead.",
           503,
         );
+      const who = serverName(url, this.o.baseUrl);
       throw new GeofabrikError(
-        ctrl.signal.aborted ? "Geofabrik did not answer in time" : `Geofabrik is unreachable: ${reason(e)}`,
+        ctrl.signal.aborted ? `${who} did not answer in time` : `${who} is unreachable: ${reason(e)}`,
         ctrl.signal.aborted ? 504 : 502,
       );
     } finally {

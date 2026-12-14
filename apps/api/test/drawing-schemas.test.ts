@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
-import { DRAWING_KINDS } from "../src/projects/drawings";
+import { DRAWING_KINDS, sameDocument, withoutThumb } from "../src/projects/drawings";
 
 /**
  * What the web app saves in a drawing comes back as it was saved: the API never drops part of it without a word.
@@ -74,6 +74,15 @@ describe("drawings come back as they were saved", () => {
     expect(webKinds.length).toBeGreaterThan(5);
     expect(webKinds).toEqual(Object.keys(DRAWING_KINDS).sort());
   });
+
+  it("takes every station status the Schematic tab offers", () => {
+    const web = readFileSync(join(__dirname, "../../web/src/features/stations/features.tsx"), "utf8");
+    const list = /export const STATION_STATUSES = \[([^\]]+)\]/.exec(web)?.[1] ?? "";
+    const statuses = [...list.matchAll(/"([a-z_]+)"/g)].map((m) => m[1]!);
+    expect(statuses).toContain("under_construction");
+    const doc = { pins: {}, labels: {}, statuses: { centraal: statuses } };
+    expect(DRAWING_KINDS.schematic.schema.safeParse(doc).success).toBe(true);
+  });
 });
 
 describe("other projects shown as layers (#319)", () => {
@@ -127,5 +136,26 @@ describe("story map (#290)", () => {
     expect(schema.safeParse({ chapters: [far] }).success).toBe(false);
     expect(schema.safeParse({ chapters: [{ ...chapter, text: "x".repeat(5001) }] }).success).toBe(false);
     expect(schema.safeParse({ chapters: Array.from({ length: 101 }, () => chapter) }).success).toBe(false);
+  });
+});
+
+describe("a save with nothing new (O17, O32)", () => {
+  it("compares documents by content, whatever the order of their keys", () => {
+    const saved = { lines: [{ id: "L1", points: [{ lonlat: [36.3, 33.5], kind: "stop" }] }] };
+    expect(
+      sameDocument(saved, { lines: [{ points: [{ kind: "stop", lonlat: [36.3, 33.5] }], id: "L1" }] }),
+    ).toBe(true);
+    // A key left undefined is not sent, so it is no change.
+    expect(sameDocument(saved, { ...saved, color: undefined })).toBe(true);
+    expect(sameDocument(saved, { lines: [{ id: "L1", points: [] }] })).toBe(false);
+    // Order within a list is content.
+    expect(sameDocument([1, 2], [2, 1])).toBe(false);
+  });
+
+  it("leaves the schematic's card picture out of the comparison only when asked", () => {
+    const edits = { pins: {}, labels: { a: 2 } };
+    const pictured = { ...edits, thumb: { w: 280, h: 96, lines: [] } };
+    expect(sameDocument(edits, pictured)).toBe(false);
+    expect(sameDocument(withoutThumb(edits), withoutThumb(pictured))).toBe(true);
   });
 });

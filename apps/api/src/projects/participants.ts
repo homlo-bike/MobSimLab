@@ -1,3 +1,4 @@
+import { agentLabel } from "../agents/agent-label";
 import type { Database } from "../db/database";
 
 /** Who can be @-mentioned in a project: people (members) and agent sessions, by id and name. */
@@ -31,7 +32,7 @@ export async function projectParticipants(
       j.onRef("m.user_id", "=", "c.user_id").on("m.project_id", "=", projectId),
     )
     .innerJoin("iam.user as u", "u.id", "c.user_id")
-    .select(["c.id", "c.name", "c.teams", "u.display_name"])
+    .select(["c.id", "c.name", "c.model", "c.teams", "u.display_name"])
     .where("s.project_id", "=", projectId)
     .where("c.revoked_at", "is", null)
     .where((eb) => eb.or([eb("c.expires_at", "is", null), eb("c.expires_at", ">", new Date())]));
@@ -43,7 +44,7 @@ export async function projectParticipants(
     })),
     agents: (await agents.orderBy("c.created_at").execute()).map((r) => ({
       id: r.id,
-      name: r.name,
+      name: agentLabel(r.name, r.model),
       personName: r.display_name ?? "",
       teams: r.teams,
     })),

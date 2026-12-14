@@ -42,6 +42,7 @@ export const agentExtrasIg = {
   "agentx.rejected": "A jụrụ ya. Ọ dịghị ihe echekwara.",
   "agentx.op.added": "agbakwunyere",
   "agentx.op.removed": "ewepụrụ",
+  "agentx.model": "Ụdị",
   "agentx.teams": "Otu",
   "agentx.teamsHelp": "Kewaa site na rịkọm, dịka tram. @tram na-akpọ ha.",
   "agentx.createToken": "Mepụta tokin",

@@ -42,6 +42,7 @@ export const agentExtrasJa = {
   "agentx.rejected": "却下しました。何も保存されていません。",
   "agentx.op.added": "追加",
   "agentx.op.removed": "削除",
+  "agentx.model": "モデル",
   "agentx.teams": "チーム",
   "agentx.teamsHelp": "カンマ区切り（例: tram）。@tram でメンション。",
   "agentx.createToken": "トークンを作成",

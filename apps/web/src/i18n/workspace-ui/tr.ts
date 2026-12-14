@@ -7,6 +7,11 @@ export const workspaceUiTr = {
   "checks.title": "Tüm modların denetimleri",
   "checks.none":
     "Henüz denetlenecek bir şey yok. Bir hat, demiryolu ya da depo çizin, denetimleri burada görünür.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "son açıldığındaki haliyle",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
