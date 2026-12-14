@@ -2,6 +2,7 @@ import { Global, Module } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
 import { SessionService } from "../auth/session.service";
 import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
+import { TerrainTilesClient, terrainTilesSettings } from "../gateway/terrain-tiles.client";
 import { ProjectDataCache } from "../projects/data-cache";
 import { ProjectsService } from "../projects/projects.service";
 import { AreaDetailService } from "./area-detail";
@@ -33,6 +34,14 @@ import { SharedDataStore } from "./shared-data";
       provide: CopernicusDemClient,
       useFactory: (shared: SharedDataStore) => new CopernicusDemClient({ store: shared.glo30() }),
       inject: [SharedDataStore],
+    },
+    {
+      // Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off.
+      provide: TerrainTilesClient,
+      useFactory: () => {
+        const s = terrainTilesSettings();
+        return s ? new TerrainTilesClient(s) : null;
+      },
     },
   ],
   exports: [

@@ -228,6 +228,26 @@ describe("Overpass servers (B093)", () => {
     expect(asked).toEqual(["a.test", "b.test", "b.test"]);
   });
 
+  it("tells the caller which server answered", async () => {
+    const fetchImpl = (async (url: string) =>
+      url === A
+        ? new Response("busy", { status: 502 })
+        : new Response("ok", { status: 200 })) as unknown as typeof fetch;
+    const c = new OverpassClient({ endpoints: [A, B], fetchImpl, minIntervalMs: 0, backoffMs: [1] });
+    const answered: string[] = [];
+    await c.run("Q", undefined, (e) => answered.push(e));
+    expect(answered).toEqual([B]);
+  });
+
+  it("asks four public servers by default", () => {
+    expect(overpassEndpoints({}).map((u) => new URL(u).host)).toEqual([
+      "overpass-api.de",
+      "maps.mail.ru",
+      "overpass.private.coffee",
+      "overpass.kumi.systems",
+    ]);
+  });
+
   it("logs which server answered when another did not", async () => {
     const logged = vi.spyOn(Logger.prototype, "log").mockImplementation(() => undefined);
     const warned = vi.spyOn(Logger.prototype, "warn").mockImplementation(() => undefined);

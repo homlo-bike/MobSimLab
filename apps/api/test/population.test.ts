@@ -1,7 +1,7 @@
 import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OverpassClient } from "../src/gateway/overpass.client";
 import {
   CELL_DEG,
@@ -381,6 +381,91 @@ describe("WorldPop grid", () => {
     const g = emptyGrid([7.0001, 50.0001, 7.0019, 50.0009]);
     expect([g.nx, g.ny]).toEqual([3, 2]);
     expect(g.x0).toBeCloseTo(7, 9);
+  });
+
+  it("takes the people from GHSL when WorldPop cannot give them, and names GHSL", async () => {
+    const down = new WorldPopClient({
+      cacheDir: dir,
+      backoffMs: [],
+      fetchImpl: (async () => new Response("down", { status: 503 })) as unknown as typeof fetch,
+      sleep: async () => undefined,
+    });
+    const ghsl = {
+      read: vi.fn(async (_b: unknown, epoch: number, res: string, sink: (...a: number[]) => void) => {
+        expect([epoch, res]).toEqual([2025, "3ss"]);
+        // One 3-arc-second cell with 12 people, at the area's south-west corner.
+        sink(LON, LAT - 0.01, LON + 1 / 1200, LAT - 0.01 + 1 / 1200, 12);
+        return { tiles: ["R5_C19"], missing: [] };
+      }),
+      urls: () => [],
+      progress: () => null,
+    };
+    const hrsl = { read: vi.fn() };
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-06-01T00:00:00Z") });
+    try {
+      const svc = new PopulationService(overpass(["LUX"]), down, undefined, ghsl as never, hrsl as never);
+      const a = await svc.grid([LON, LAT - 0.01, LON + 0.003, LAT - 0.008]);
+      expect(a.status).toBe("ready");
+      if (a.status !== "ready") return;
+      expect(a.source.id).toBe("ghsl_r2023a");
+      expect(a.source.year).toBe(2025);
+      expect(a.grid.people.reduce((x, y) => x + y, 0)).toBe(12);
+      expect(a.grid.people[0]).toBe(12);
+      expect(hrsl.read).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("takes the people from Meta's maps when WorldPop and GHSL cannot, summing the 30 m cells", async () => {
+    const svc = new PopulationService(
+      overpass(["LUX"]),
+      client({}),
+      undefined,
+      {
+        read: async () => Promise.reject(new Error("GHSL answered 503")),
+        urls: () => [],
+        progress: () => null,
+      } as never,
+      {
+        read: async (_b: unknown, sink: (...a: number[]) => void) => {
+          // Nine 1-arc-second cells of 2 people in one 3-arc-second cell.
+          for (let i = 0; i < 3; i++)
+            for (let j = 0; j < 3; j++)
+              sink(
+                LON + i / 3600,
+                LAT - 0.01 + j / 3600,
+                LON + (i + 1) / 3600,
+                LAT - 0.01 + (j + 1) / 3600,
+                2,
+              );
+          return { files: 1 };
+        },
+      } as never,
+    );
+    const a = await svc.grid([LON, LAT - 0.01, LON + 0.003, LAT - 0.008]);
+    expect(a.status).toBe("ready");
+    if (a.status !== "ready") return;
+    expect(a.source.id).toBe("hrsl");
+    expect(a.grid.people[0]).toBe(18);
+  });
+
+  it("names every source's reason when none can give the people", async () => {
+    const svc = new PopulationService(
+      overpass(["LUX"]),
+      client({}),
+      undefined,
+      {
+        read: async () => Promise.reject(new Error("answered 503")),
+        urls: () => [],
+        progress: () => null,
+      } as never,
+      { read: async () => ({ files: 0 }) } as never,
+    );
+    const a = await svc.grid([LON, LAT - 0.01, LON + 0.003, LAT - 0.008]);
+    expect(a.status).toBe("unavailable");
+    if (a.status === "unavailable")
+      expect(a.reason).toMatch(/WorldPop.*GHSL: answered 503.*Meta's population maps do not cover the area/);
   });
 
   it("writes nothing for a file it never got", async () => {

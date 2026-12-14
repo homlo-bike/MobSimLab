@@ -2,6 +2,7 @@ import { Module } from "@nestjs/common";
 import { CopernicusDemClient } from "../gateway/copernicus-dem.client";
 import { GebcoClient, gebcoSettings } from "../gateway/gebco.client";
 import { OpenElevationClient, openElevationSettings } from "../gateway/open-elevation.client";
+import { TerrainTilesClient, terrainTilesSettings } from "../gateway/terrain-tiles.client";
 import { INTERACTIVE_DEADLINE_MS, OverpassClient } from "../gateway/overpass.client";
 import { SharedDataStore } from "../geodata/shared-data";
 import { TerrainController } from "./terrain.controller";
@@ -25,6 +26,14 @@ import { TerrainService } from "./terrain.service";
     {
       provide: OverpassClient,
       useFactory: () => new OverpassClient({ deadlineMs: INTERACTIVE_DEADLINE_MS }),
+    },
+    {
+      // The first fallback for heights; none when MOBSIMLAB_TERRAIN_TILES=off.
+      provide: TerrainTilesClient,
+      useFactory: () => {
+        const s = terrainTilesSettings();
+        return s ? new TerrainTilesClient(s) : null;
+      },
     },
     {
       // The fallback is off when MOBSIMLAB_ELEVATION_FALLBACK=off; TerrainService then has none.

@@ -2,6 +2,7 @@ import { ProjectDataCache } from "../projects/data-cache";
 import { Injectable, Optional } from "@nestjs/common";
 import { CopernicusDemClient, DemError, TERRAIN_SOURCE } from "../gateway/copernicus-dem.client";
 import { OPEN_ELEVATION_SOURCE, OpenElevationClient } from "../gateway/open-elevation.client";
+import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
 import { OverpassClient } from "../gateway/overpass.client";
 import { GeodataReader } from "../geodata/geodata-reader";
 import { type BuildingCrossing, buildingQuery, crossings } from "./buildings";
@@ -133,8 +134,8 @@ export function mainSource(sources: HeightSource[]): HeightSource {
 /**
  * Terrain heights for alignments: one shared source for the railway, cable car and other tools. With a project,
  * heights come first from the project's imported grids (the planner's own GeoTIFF, then GLO-30; ADR-0046); points
- * outside them are read live from the GLO-30 bucket, and when that cannot be read, from Open-Elevation
- * (unless the fallback is turned off).
+ * outside them are read live from the GLO-30 bucket; when that cannot be read, from Terrain Tiles on AWS, and when
+ * that cannot be read either, from Open-Elevation (each fallback can be turned off).
  */
 @Injectable()
 export class TerrainService {
@@ -147,6 +148,7 @@ export class TerrainService {
     @Optional() private readonly imported?: GeodataReader,
     @Optional() private readonly fallback?: OpenElevationClient,
     @Optional() private readonly kept?: ProjectDataCache,
+    @Optional() private readonly tiles?: TerrainTilesClient,
   ) {}
 
   /**
@@ -226,17 +228,11 @@ export class TerrainService {
     }
     const rest = values.flatMap((v, i) => (v === undefined ? [i] : []));
     if (rest.length) {
-      try {
-        const zs = await this.liveHeights(rest.map((i) => points[i]!));
-        rest.forEach((i, k) => (values[i] = zs[k] ?? null));
-        sources.push(TERRAIN_SOURCE);
-      } catch (e) {
-        if (!(e instanceof DemError) || !this.fallback) throw e;
-        const zs = await this.fallback.elevations(rest.map((i) => points[i]!));
-        rest.forEach((i, k) => (values[i] = zs[k] ?? null));
-        sources.push(OPEN_ELEVATION_SOURCE);
-      }
-      if (projectId && this.kept) {
+      const { zs, source } = await this.liveWithFallbacks(rest.map((i) => points[i]!));
+      rest.forEach((i, k) => (values[i] = zs[k] ?? null));
+      sources.push(source);
+      // Only GLO-30 heights are kept for the project: a fallback's are read again once GLO-30 answers.
+      if (projectId && this.kept && source === TERRAIN_SOURCE) {
         const entries = new Map(rest.map((i) => [heightKey(points[i]!), String(values[i] ?? "")]));
         await this.kept.putMany(projectId, "height", [...entries]);
       }
@@ -252,6 +248,29 @@ export class TerrainService {
         return true;
       }),
     };
+  }
+
+  /**
+   * Purpose: heights read live from the first source that answers: GLO-30, then Terrain Tiles, then
+   * Open-Elevation. Output: the heights in order and the source that gave them. Throws the last source's error
+   * when none answers.
+   */
+  private async liveWithFallbacks(
+    points: LonLat[],
+  ): Promise<{ zs: Array<number | null>; source: HeightSource }> {
+    try {
+      return { zs: await this.liveHeights(points), source: TERRAIN_SOURCE };
+    } catch (e) {
+      if (!(e instanceof DemError) || (!this.tiles && !this.fallback)) throw e;
+    }
+    if (this.tiles) {
+      try {
+        return { zs: await this.tiles.elevations(points), source: TERRAIN_TILES_SOURCE };
+      } catch (e) {
+        if (!this.fallback) throw e;
+      }
+    }
+    return { zs: await this.fallback!.elevations(points), source: OPEN_ELEVATION_SOURCE };
   }
 
   /**

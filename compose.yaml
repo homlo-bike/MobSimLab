@@ -39,12 +39,17 @@ services:
       MOBSIMLAB_OSM_CACHE_DAYS: ${MOBSIMLAB_OSM_CACHE_DAYS:-7}
       MOBSIMLAB_GEOFABRIK_URL: ${MOBSIMLAB_GEOFABRIK_URL:-https://download.geofabrik.de}
       MOBSIMLAB_GEOFABRIK_CACHE_DAYS: ${MOBSIMLAB_GEOFABRIK_CACHE_DAYS:-7}
+      MOBSIMLAB_OSM_EXTRACT_MIRRORS: ${MOBSIMLAB_OSM_EXTRACT_MIRRORS:-https://download.openstreetmap.fr/extracts}
       MOBSIMLAB_DEM_MAX_AREA_KM2: ${MOBSIMLAB_DEM_MAX_AREA_KM2:-50000}
       MOBSIMLAB_DEM_UPLOAD_MAX_MB: ${MOBSIMLAB_DEM_UPLOAD_MAX_MB:-500}
       MOBSIMLAB_DEM_UPLOAD_MAX_CELLS: ${MOBSIMLAB_DEM_UPLOAD_MAX_CELLS:-25000000}
       MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN: ${MOBSIMLAB_OSM_TOOL_TIMEOUT_MIN:-120}
+      MOBSIMLAB_TERRAIN_TILES: ${MOBSIMLAB_TERRAIN_TILES:-on}
+      MOBSIMLAB_TERRAIN_TILES_URL: ${MOBSIMLAB_TERRAIN_TILES_URL:-https://elevation-tiles-prod.s3.amazonaws.com/terrarium}
       MOBSIMLAB_ELEVATION_FALLBACK: ${MOBSIMLAB_ELEVATION_FALLBACK:-open-elevation}
       MOBSIMLAB_OPEN_ELEVATION_URL: ${MOBSIMLAB_OPEN_ELEVATION_URL:-https://api.open-elevation.com}
+      MOBSIMLAB_HRSL: ${MOBSIMLAB_HRSL:-on}
+      MOBSIMLAB_HRSL_URL: ${MOBSIMLAB_HRSL_URL:-https://dataforgood-fb-data.s3.amazonaws.com/hrsl-cogs/hrsl_general}
       MOBSIMLAB_LOG_LEVEL: ${MOBSIMLAB_LOG_LEVEL:-info}
     # db_admin_password: mobsimlab creates the roles and the database with it on the first start (and when
     # db_password changes). Once it has started, you may remove it here; it is then needed only to change db_password.
