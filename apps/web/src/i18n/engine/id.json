@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "lapisan penduduk tidak ditemukan",
   "api.population.send_file_application_octet_stream": "kirim berkas sebagai application/octet-stream",
   "api.projects.account_restricted": "akun itu dibatasi",
+  "api.projects.agent_not_in_project": "sesi agen itu tidak bekerja di proyek ini",
   "api.projects.already_archived": "proyek sudah diarsipkan",
   "api.projects.already_private": "proyek sudah privat",
   "api.projects.already_public": "proyek sudah publik",

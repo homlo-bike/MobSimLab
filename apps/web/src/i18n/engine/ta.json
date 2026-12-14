@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "மக்கள்தொகை அடுக்கு கிடைக்கவில்லை",
   "api.population.send_file_application_octet_stream": "கோப்பை application/octet-stream ஆக அனுப்புங்கள்",
   "api.projects.account_restricted": "அந்தக் கணக்கு கட்டுப்படுத்தப்பட்டுள்ளது",
+  "api.projects.agent_not_in_project": "அந்த முகவர் அமர்வு இந்தத் திட்டத்தில் செயல்படவில்லை",
   "api.projects.already_archived": "திட்டம் ஏற்கனவே காப்பகப்படுத்தப்பட்டுள்ளது",
   "api.projects.already_private": "திட்டம் ஏற்கனவே தனிப்பட்டது",
   "api.projects.already_public": "திட்டம் ஏற்கனவே பொதுவானது",

@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "آبادی کی پرت نہیں ملی",
   "api.population.send_file_application_octet_stream": "فائل application/octet-stream کے طور پر بھیجیں",
   "api.projects.account_restricted": "وہ اکاؤنٹ محدود ہے",
+  "api.projects.agent_not_in_project": "وہ ایجنٹ سیشن اس پروجیکٹ میں کام نہیں کرتا",
   "api.projects.already_archived": "منصوبہ پہلے ہی محفوظ شدہ ہے",
   "api.projects.already_private": "منصوبہ پہلے ہی نجی ہے",
   "api.projects.already_public": "منصوبہ پہلے ہی عوامی ہے",

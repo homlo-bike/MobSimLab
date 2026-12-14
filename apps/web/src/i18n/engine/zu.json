@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "isendlalelo sabantu asitholakalanga",
   "api.population.send_file_application_octet_stream": "thumela ifayela njenge-application/octet-stream",
   "api.projects.account_restricted": "leyo akhawunti ikhawulelwe",
+  "api.projects.agent_not_in_project": "leso sizini somlekeleli asisebenzi kule phrojekthi",
   "api.projects.already_archived": "iphrojekthi isivele igciniwe kunqolobane",
   "api.projects.already_private": "iphrojekthi isivele iyimfihlo",
   "api.projects.already_public": "iphrojekthi isivele ingeyomphakathi",

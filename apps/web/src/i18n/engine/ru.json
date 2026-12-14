@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "слой населения не найден",
   "api.population.send_file_application_octet_stream": "отправьте файл как application/octet-stream",
   "api.projects.account_restricted": "эта учётная запись ограничена",
+  "api.projects.agent_not_in_project": "эта сессия агента не работает в этом проекте",
   "api.projects.already_archived": "проект уже в архиве",
   "api.projects.already_private": "проект уже закрытый",
   "api.projects.already_public": "проект уже публичный",

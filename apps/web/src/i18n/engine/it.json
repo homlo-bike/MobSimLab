@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "livello di popolazione non trovato",
   "api.population.send_file_application_octet_stream": "invia il file come application/octet-stream",
   "api.projects.account_restricted": "quell'account è soggetto a restrizioni",
+  "api.projects.agent_not_in_project": "quella sessione agente non lavora in questo progetto",
   "api.projects.already_archived": "il progetto è già archiviato",
   "api.projects.already_private": "il progetto è già privato",
   "api.projects.already_public": "il progetto è già pubblico",

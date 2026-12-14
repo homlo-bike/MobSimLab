@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "ba a sami layer na jama'a ba",
   "api.population.send_file_application_octet_stream": "aika fayil ɗin a matsayin application/octet-stream",
   "api.projects.account_restricted": "an taƙaita wannan asusun",
+  "api.projects.agent_not_in_project": "wannan zaman wakili ba ya aiki a wannan aikin",
   "api.projects.already_archived": "an riga an ajiye aikin a tarihi",
   "api.projects.already_private": "aikin ya riga ya zama na sirri",
   "api.projects.already_public": "aikin ya riga ya zama na jama'a",

@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "የሕዝብ ብዛት ንብርብሩ አልተገኘም",
   "api.population.send_file_application_octet_stream": "ፋይሉን እንደ application/octet-stream ይላኩ",
   "api.projects.account_restricted": "ያ መለያ የተገደበ ነው",
+  "api.projects.agent_not_in_project": "ያ የወኪል ክፍለ ጊዜ በዚህ ፕሮጀክት ውስጥ አይሠራም",
   "api.projects.already_archived": "ፕሮጀክቱ አስቀድሞ በማህደር ተቀምጧል",
   "api.projects.already_private": "ፕሮጀክቱ አስቀድሞ የግል ነው",
   "api.projects.already_public": "ፕሮጀክቱ አስቀድሞ ይፋዊ ነው",

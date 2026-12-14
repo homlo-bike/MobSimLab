@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "人口レイヤーが見つかりません。",
   "api.population.send_file_application_octet_stream": "ファイルは application/octet-stream として送信してください。",
   "api.projects.account_restricted": "そのアカウントは制限されています。",
+  "api.projects.agent_not_in_project": "そのエージェントセッションはこのプロジェクトでは動いていません。",
   "api.projects.already_archived": "プロジェクトはすでにアーカイブされています。",
   "api.projects.already_private": "プロジェクトはすでに非公開です。",
   "api.projects.already_public": "プロジェクトはすでに公開されています。",

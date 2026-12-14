@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "Bevölkerungsebene nicht gefunden",
   "api.population.send_file_application_octet_stream": "senden Sie die Datei als application/octet-stream",
   "api.projects.account_restricted": "dieses Konto ist eingeschränkt",
+  "api.projects.agent_not_in_project": "diese Agentensitzung arbeitet nicht in diesem Projekt",
   "api.projects.already_archived": "das Projekt ist bereits archiviert",
   "api.projects.already_private": "das Projekt ist bereits privat",
   "api.projects.already_public": "das Projekt ist bereits öffentlich",

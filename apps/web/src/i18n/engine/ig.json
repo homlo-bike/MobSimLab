@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "achọtaghị oyi akwa ọnụ ọgụgụ mmadụ",
   "api.population.send_file_application_octet_stream": "zipu faịlụ ahụ dị ka application/octet-stream",
   "api.projects.account_restricted": "e machiri akaụntụ ahụ",
+  "api.projects.agent_not_in_project": "oge onye ọrụ ahụ anaghị arụ ọrụ n’ọrụ a",
   "api.projects.already_archived": "e debelarị ọrụ ahụ n'ebe nchekwa",
   "api.projects.already_private": "ọrụ ahụ bụlarị nke onwe",
   "api.projects.already_public": "ọrụ ahụ bụlarị nke ọha",

@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "జనాభా లేయర్ కనుగొనబడలేదు",
   "api.population.send_file_application_octet_stream": "ఫైల్‌ను application/octet-stream గా పంపండి",
   "api.projects.account_restricted": "ఆ ఖాతా పరిమితం చేయబడింది",
+  "api.projects.agent_not_in_project": "ఆ ఏజెంట్ సెషన్ ఈ ప్రాజెక్టులో పని చేయదు",
   "api.projects.already_archived": "ప్రాజెక్టు ఇప్పటికే ఆర్కైవ్ చేయబడింది",
   "api.projects.already_private": "ప్రాజెక్టు ఇప్పటికే ప్రైవేట్‌గా ఉంది",
   "api.projects.already_public": "ప్రాజెక్టు ఇప్పటికే పబ్లిక్‌గా ఉంది",

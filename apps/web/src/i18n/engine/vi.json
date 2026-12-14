@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "không tìm thấy lớp dân số",
   "api.population.send_file_application_octet_stream": "hãy gửi tệp dưới dạng application/octet-stream",
   "api.projects.account_restricted": "tài khoản đó bị hạn chế",
+  "api.projects.agent_not_in_project": "phiên tác tử đó không làm việc trong dự án này",
   "api.projects.already_archived": "dự án đã được lưu trữ",
   "api.projects.already_private": "dự án đã ở chế độ riêng tư",
   "api.projects.already_public": "dự án đã ở chế độ công khai",

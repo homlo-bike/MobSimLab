@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "nüfus katmanı bulunamadı",
   "api.population.send_file_application_octet_stream": "dosyayı application/octet-stream olarak gönderin",
   "api.projects.account_restricted": "bu hesap kısıtlanmış",
+  "api.projects.agent_not_in_project": "bu ajan oturumu bu projede çalışmıyor",
   "api.projects.already_archived": "proje zaten arşivlenmiş",
   "api.projects.already_private": "proje zaten özel",
   "api.projects.already_public": "proje zaten herkese açık",

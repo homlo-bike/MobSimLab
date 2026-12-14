@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "couche de population introuvable",
   "api.population.send_file_application_octet_stream": "envoyez le fichier en application/octet-stream",
   "api.projects.account_restricted": "ce compte est restreint",
+  "api.projects.agent_not_in_project": "cette session d’agent ne travaille pas dans ce projet",
   "api.projects.already_archived": "le projet est déjà archivé",
   "api.projects.already_private": "le projet est déjà privé",
   "api.projects.already_public": "le projet est déjà public",

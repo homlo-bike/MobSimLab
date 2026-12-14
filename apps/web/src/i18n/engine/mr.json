@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "लोकसंख्या स्तर सापडला नाही",
   "api.population.send_file_application_octet_stream": "फाइल application/octet-stream म्हणून पाठवा",
   "api.projects.account_restricted": "ते खाते प्रतिबंधित आहे",
+  "api.projects.agent_not_in_project": "ते एजंट सत्र या प्रकल्पात काम करत नाही",
   "api.projects.already_archived": "प्रकल्प आधीच संग्रहित आहे",
   "api.projects.already_private": "प्रकल्प आधीच खाजगी आहे",
   "api.projects.already_public": "प्रकल्प आधीच सार्वजनिक आहे",

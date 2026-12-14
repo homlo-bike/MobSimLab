@@ -89,6 +89,7 @@
   "api.population.population_layer_not_found": "인구 레이어를 찾을 수 없습니다",
   "api.population.send_file_application_octet_stream": "파일을 application/octet-stream으로 보내세요",
   "api.projects.account_restricted": "해당 계정은 제한되어 있습니다",
+  "api.projects.agent_not_in_project": "그 에이전트 세션은 이 프로젝트에서 작업하지 않습니다.",
   "api.projects.already_archived": "프로젝트가 이미 보관되어 있습니다",
   "api.projects.already_private": "프로젝트가 이미 비공개입니다",
   "api.projects.already_public": "프로젝트가 이미 공개되어 있습니다",
