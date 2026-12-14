@@ -87,6 +87,7 @@
   "api.population.population_layer_not_found": "халық қабаты табылмады",
   "api.population.send_file_application_octet_stream": "файлды application/octet-stream ретінде жіберіңіз",
   "api.projects.account_restricted": "бұл тіркелгі шектелген",
+  "api.projects.agent_not_in_project": "бұл агент сессиясы осы жобада жұмыс істемейді",
   "api.projects.already_archived": "жоба бұрыннан мұрағатталған",
   "api.projects.already_private": "жоба бұрыннан жабық",
   "api.projects.already_public": "жоба бұрыннан ашық",

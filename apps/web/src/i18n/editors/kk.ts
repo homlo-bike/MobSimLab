@@ -1742,6 +1742,16 @@ export const editorsKk = {
     "Барлық сызылған желілер бір сағат бойынша бірге қозғалады. Пойыздар жоспар бойынша, кездейсоқ кідірістерсіз жүреді; көше желілерінің көліктері сынақтың бірінші жүрісіндегі қозғалысқа тап болады.",
   "capacity.replay.none": "Қайта ойнататын ештеңе жоқ: бұл кезеңде ешбір желі жүрген жоқ.",
   "capacity.replay.stopped": "Жүріс ерте тоқтады, сондықтан осы сәттен бастап пойыздар тұрып қалады: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} {time} кезінде алға секіреді.",
+  "capacity.replayCheck.offPath": "{vehicle} {time} кезінде бағытынан шығады.",
+  "capacity.replayCheck.tooFast": "{vehicle} {time} кезінде мүмкіндігінен жылдам жүреді.",
+  "capacity.replayCheck.collision": "{vehicle} {time} кезінде соқтығысады.",
+  "capacity.replayCheck.appears": "{vehicle} {time} кезінде кенеттен пайда болады.",
+  "capacity.replayCheck.vanishes": "{vehicle} {time} кезінде картадан жоғалады.",
+  "capacity.replayCheck.fixed": "Қайта ойнатуда түзетілді.",
+  "capacity.replayCheck.notFixed": "Түзетілмеді: қайта ойнату оны әлі көрсетеді.",
+  "capacity.replay.noServer":
+    "Қайта ойнату серверде есептеледі, сондықтан статикалық көрсеткіш оны көрсете алмайды.",
   "capacity.planned.title": "Жоспар бойынша көліктер",
   "capacity.planned.note":
     "Әзірге ешбір сынақ іске қосылмады. Әр көлік кесте қойған жерде: депода тұр, соңғы аялдамада күтіп тұр немесе өз бағытында. Пойыздар кідіріссіз, көше желілерінің көліктері әдеттегі қозғалыспен жүреді.",

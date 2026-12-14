@@ -1750,6 +1750,16 @@ export const editorsSw = {
   "capacity.replay.none": "Hakuna cha kurudia: hakuna mstari ulioendeshwa katika kipindi hiki.",
   "capacity.replay.stopped":
     "Mzunguko ulisimama mapema, kwa hiyo treni zinabaki zimesimama tangu hapo: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} inaruka mbele saa {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} inaacha njia yake saa {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} inaenda kasi kuliko inavyoweza saa {time}.",
+  "capacity.replayCheck.collision": "{vehicle} zinagongana saa {time}.",
+  "capacity.replayCheck.appears": "{vehicle} inatokea ghafla saa {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} inapotea kwenye ramani saa {time}.",
+  "capacity.replayCheck.fixed": "Imerekebishwa kwenye marudio.",
+  "capacity.replayCheck.notFixed": "Haijarekebishwa: marudio bado yanaionyesha.",
+  "capacity.replay.noServer":
+    "Marudio yanakokotolewa kwenye seva, kwa hiyo kitazamaji tuli hakiwezi kuyaonyesha.",
   "capacity.planned.title": "Magari kama ilivyopangwa",
   "capacity.planned.note":
     "Bado hakuna jaribio lililoendeshwa. Kila gari liko mahali ratiba inapoliweka: limeegeshwa kwenye bohari yake, linasubiri kituo cha mwisho au liko njiani. Treni zinaenda bila kuchelewa, magari ya njia za barabarani na msongamano wa kawaida.",

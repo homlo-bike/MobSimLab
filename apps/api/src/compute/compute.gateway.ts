@@ -48,6 +48,7 @@ export const ENGINES = [
   "lanes",
   "journey-planner",
   "engines",
+  "replay",
 ] as const;
 
 const openBody = z.object({ id: z.string().min(1).max(100), worker: z.enum(ENGINES) });
@@ -105,6 +106,9 @@ interface ComputeData {
   // the server closed the connection after 45 s, every engine of the page stopped and was started again, and
   // the project never finished opening.
   pingTimeout: PING_TIMEOUT_MS,
+  // Large answers (a replay of a city's vehicles at 2 s frames is tens of MB of numbers) travel compressed:
+  // they shrink to under a third. Small messages are sent as they are, so engines that answer often pay nothing.
+  perMessageDeflate: { threshold: 256 * 1024 },
 })
 export class ComputeGateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   /** Engine slots and heap per engine; tests set their own. */

@@ -1701,6 +1701,15 @@ export const editorsYo = {
   "capacity.replay.none": "Kò sí nǹkan láti tún ṣe: kò sí ìlà tí ó rìn ní àkókò yìí.",
   "capacity.replay.stopped":
     "Ìṣiṣẹ́ náà dúró ní kùtùkùtù, nítorí náà àwọn ọkọ̀ ojú irin dúró jẹ́ẹ́ láti ìgbà náà: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} fò síwájú ní {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} kúrò ní ọ̀nà rẹ̀ ní {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} ń sáré ju agbára rẹ̀ lọ ní {time}.",
+  "capacity.replayCheck.collision": "{vehicle} kọlu ara wọn ní {time}.",
+  "capacity.replayCheck.appears": "{vehicle} yọ jáde láti ibikíbi ní {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} pòórá kúrò lórí màápù ní {time}.",
+  "capacity.replayCheck.fixed": "A ti ṣàtúnṣe rẹ̀ nínú àtúnṣe.",
+  "capacity.replayCheck.notFixed": "A kò ṣàtúnṣe rẹ̀: àtúnṣe ṣì ń fi hàn.",
+  "capacity.replay.noServer": "Olupin ni ó ń ṣe ìṣirò àtúnṣe, nítorí náà olùwòye aláìyípadà kò lè fi hàn.",
   "capacity.planned.title": "Àwọn ọkọ̀ gẹ́gẹ́ bí a ti ṣètò",
   "capacity.planned.note":
     "Kò tíì sí ìdánwò kankan tí a ṣe. Ọkọ̀ kọ̀ọ̀kan wà níbi tí ìtòlẹ́sẹẹsẹ àkókò fi sí: ó dúró sí ibùdó rẹ̀, ó ń dúró dè ní ibùdókọ̀ tó kẹ́yìn tàbí ó wà lójú ọ̀nà rẹ̀. Àwọn ọkọ̀ ojú irin ń lọ láìsí ìdádúró, àwọn ọkọ̀ ìlà ojú pópó pẹ̀lú ìrìnnà bí ó ti máa ń rí.",
