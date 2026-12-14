@@ -1388,6 +1388,7 @@ export const editorsKk = {
   "kit.valuesFrom": "Мәндер {plugin} плагинінің болжамдарынан ({context}).",
   "kit.keptHere": "Сызба осы құрылғыда сақталады.",
   "cable.defaultName": "Аспалы жол 1",
+  "cable.lineN": "Аспалы жол {n}",
   "cable.plugin": "аспалы жол",
   "cable.engineFailed": "Аспалы жол жинағы іске қосылмады: {error}",
   "cable.starting": "Аспалы жол жинағы іске қосылуда…",

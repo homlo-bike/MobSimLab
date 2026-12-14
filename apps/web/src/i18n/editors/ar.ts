@@ -1416,6 +1416,7 @@ export const editorsAr = {
   "kit.valuesFrom": "القيم مأخوذة من افتراضات وحدة {plugin} ({context}).",
   "kit.keptHere": "يُحفَظ الرسم على هذا الجهاز.",
   "cable.defaultName": "التلفريك 1",
+  "cable.lineN": "التلفريك {n}",
   "cable.plugin": "التلفريك",
   "cable.engineFailed": "لم تبدأ عُدّة التلفريك: {error}",
   "cable.starting": "جارٍ تشغيل عُدّة التلفريك…",

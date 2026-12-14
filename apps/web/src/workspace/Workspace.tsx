@@ -1547,7 +1547,16 @@ export function Workspace({
         id: k,
         name: (pluginSaved[k]?.doc as { name?: string } | undefined)?.name || k,
       })),
-      ...(toolKeys.includes(key) ? [] : [{ id: key, name: t("ferry.lineN", { n: toolKeys.length + 1 }) }]),
+      ...(toolKeys.includes(key)
+        ? []
+        : [
+            {
+              id: key,
+              name: t(tool.kit === "straight-spans" ? "cable.lineN" : "ferry.lineN", {
+                n: toolKeys.length + 1,
+              }),
+            },
+          ]),
     ],
     onPickLine: (k) => setPluginLinePick((p) => ({ ...p, [tool.id]: k })),
     onNewLine: () => setPluginLinePick((p) => ({ ...p, [tool.id]: newToolLineKey(pluginSaved, tool.id) })),
