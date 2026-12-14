@@ -1333,6 +1333,7 @@ export const editorsKo = {
   "kit.valuesFrom": "값은 {plugin} 플러그인의 가정값({context})에서 가져옵니다.",
   "kit.keptHere": "도면은 이 기기에 저장됩니다.",
   "cable.defaultName": "케이블카 1",
+  "cable.lineN": "케이블카 {n}",
   "cable.plugin": "케이블카",
   "cable.engineFailed": "케이블카 키트를 시작할 수 없습니다: {error}",
   "cable.starting": "케이블카 키트 시작 중…",

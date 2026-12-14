@@ -1421,6 +1421,7 @@ export const editorsFr = {
   "kit.valuesFrom": "Les valeurs viennent des hypothèses du module {plugin} ({context}).",
   "kit.keptHere": "Le dessin est conservé sur cet appareil.",
   "cable.defaultName": "Téléphérique 1",
+  "cable.lineN": "Téléphérique {n}",
   "cable.plugin": "téléphérique",
   "cable.engineFailed": "Le kit téléphérique n’a pas démarré : {error}",
   "cable.starting": "Démarrage du kit téléphérique…",

@@ -1376,6 +1376,7 @@ export const editorsUr = {
   "kit.valuesFrom": "قدریں {plugin} پلگ اِن کے مفروضات سے ({context})۔",
   "kit.keptHere": "ڈرائنگ اس آلے پر رکھی جاتی ہے۔",
   "cable.defaultName": "کیبل کار 1",
+  "cable.lineN": "کیبل کار {n}",
   "cable.plugin": "کیبل کار",
   "cable.engineFailed": "کیبل کار کٹ شروع نہیں ہوئی: {error}",
   "cable.starting": "کیبل کار کٹ شروع ہو رہی ہے…",

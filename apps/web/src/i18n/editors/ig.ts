@@ -1353,6 +1353,7 @@ export const editorsIg = {
   "kit.valuesFrom": "Uru ndị ahụ si n'echiche ngwa mgbakwunye {plugin} ({context}).",
   "kit.keptHere": "Echekwara eserese ahụ na ngwaọrụ a.",
   "cable.defaultName": "Ụgbọ eriri 1",
+  "cable.lineN": "Ụgbọ eriri {n}",
   "cable.plugin": "ụgbọ eriri",
   "cable.engineFailed": "Ngwa ụgbọ eriri amalitaghị: {error}",
   "cable.starting": "Na-amalite ngwa ụgbọ eriri…",

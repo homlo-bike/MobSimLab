@@ -1404,6 +1404,7 @@ export const editorsUz = {
   "kit.valuesFrom": "Qiymatlar {plugin} plagini farazlaridan ({context}).",
   "kit.keptHere": "Chizma shu qurilmada saqlanadi.",
   "cable.defaultName": "Osma yoʻl 1",
+  "cable.lineN": "Osma yoʻl {n}",
   "cable.plugin": "osma yoʻl",
   "cable.engineFailed": "Osma yoʻl toʻplami ishga tushmadi: {error}",
   "cable.starting": "Osma yoʻl toʻplami ishga tushmoqda…",

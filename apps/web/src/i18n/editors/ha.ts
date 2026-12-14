@@ -1386,6 +1386,7 @@ export const editorsHa = {
   "kit.valuesFrom": "Ƙimomi daga zaton ƙarin manhajar {plugin} ({context}) suke.",
   "kit.keptHere": "Ana adana zanen a wannan na'urar.",
   "cable.defaultName": "Motar waya 1",
+  "cable.lineN": "Motar waya {n}",
   "cable.plugin": "motar waya",
   "cable.engineFailed": "Kayan motar waya bai fara ba: {error}",
   "cable.starting": "Ana fara kayan motar waya…",

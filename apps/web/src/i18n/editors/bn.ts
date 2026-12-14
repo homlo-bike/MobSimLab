@@ -1367,6 +1367,7 @@ export const editorsBn = {
   "kit.valuesFrom": "মানগুলো {plugin} প্লাগইনের অনুমান থেকে ({context})।",
   "kit.keptHere": "আঁকাটি এই ডিভাইসে রাখা হয়।",
   "cable.defaultName": "কেবল কার ১",
+  "cable.lineN": "কেবল কার {n}",
   "cable.plugin": "কেবল কার",
   "cable.engineFailed": "কেবল কার কিট চালু হয়নি: {error}",
   "cable.starting": "কেবল কার কিট চালু হচ্ছে…",

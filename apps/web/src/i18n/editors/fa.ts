@@ -1356,6 +1356,7 @@ export const editorsFa = {
   "kit.valuesFrom": "مقادیر از فرض‌های افزونهٔ {plugin} ({context}).",
   "kit.keptHere": "نقشه روی این دستگاه نگه داشته می‌شود.",
   "cable.defaultName": "تله‌کابین 1",
+  "cable.lineN": "تله‌کابین {n}",
   "cable.plugin": "تله‌کابین",
   "cable.engineFailed": "کیت تله‌کابین راه‌اندازی نشد: {error}",
   "cable.starting": "در حال راه‌اندازی کیت تله‌کابین…",

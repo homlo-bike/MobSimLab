@@ -1362,6 +1362,7 @@ export const editorsTr = {
   "kit.valuesFrom": "Değerler {plugin} eklentisinin varsayımlarından ({context}).",
   "kit.keptHere": "Çizim bu cihazda saklanır.",
   "cable.defaultName": "Teleferik 1",
+  "cable.lineN": "Teleferik {n}",
   "cable.plugin": "Teleferik",
   "cable.engineFailed": "Teleferik kiti başlatılamadı: {error}",
   "cable.starting": "Teleferik kiti başlatılıyor…",

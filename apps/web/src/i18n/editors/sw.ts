@@ -1397,6 +1397,7 @@ export const editorsSw = {
   "kit.valuesFrom": "Thamani zinatoka kwenye dhana za programu-jalizi ya {plugin} ({context}).",
   "kit.keptHere": "Mchoro unahifadhiwa kwenye kifaa hiki.",
   "cable.defaultName": "Gari la kamba 1",
+  "cable.lineN": "Gari la kamba {n}",
   "cable.plugin": "gari la kamba",
   "cable.engineFailed": "Kifurushi cha gari la kamba hakikuanza: {error}",
   "cable.starting": "Inaanzisha kifurushi cha gari la kamba…",

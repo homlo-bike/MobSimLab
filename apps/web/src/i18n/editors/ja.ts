@@ -1338,6 +1338,7 @@ export const editorsJa = {
   "kit.valuesFrom": "値は {plugin} プラグインの前提値（{context}）によります。",
   "kit.keptHere": "図面はこのデバイスに保存されます。",
   "cable.defaultName": "ロープウェイ 1",
+  "cable.lineN": "ロープウェイ {n}",
   "cable.plugin": "ロープウェイ",
   "cable.engineFailed": "ロープウェイキットを起動できませんでした：{error}",
   "cable.starting": "ロープウェイキットを起動中…",

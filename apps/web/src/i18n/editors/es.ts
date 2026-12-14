@@ -1398,6 +1398,7 @@ export const editorsEs = {
   "kit.valuesFrom": "Los valores vienen de las hipótesis del módulo {plugin} ({context}).",
   "kit.keptHere": "El dibujo se guarda en este dispositivo.",
   "cable.defaultName": "Teleférico 1",
+  "cable.lineN": "Teleférico {n}",
   "cable.plugin": "teleférico",
   "cable.engineFailed": "El kit de teleférico no se inició: {error}",
   "cable.starting": "Iniciando el kit de teleférico…",
