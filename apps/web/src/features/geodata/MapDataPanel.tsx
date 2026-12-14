@@ -377,7 +377,10 @@ export function MapDataPanel({
           ) : checked ? (
             <span role="status" className={problems.length ? "text-amber-900" : "text-slate-700"}>
               {problems.length
-                ? t("data.missing", { n: num(problems.length), list: problems.join("; ") })
+                ? t("data.missing", {
+                    n: num(problems.length),
+                    list: problems.map((p) => p.replace(/[.。।۔።]$/, "")).join("; "),
+                  })
                 : t("data.complete")}
             </span>
           ) : null}

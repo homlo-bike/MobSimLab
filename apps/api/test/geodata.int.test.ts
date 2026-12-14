@@ -744,7 +744,8 @@ describe("geodata import", () => {
     expect(again.status).toBe(201);
     expect(again.body.import).toMatchObject({ kind: "osm", method: "overpass", status: "queued" });
     await idle();
-    expect(overpassQueries).toHaveLength(1);
+    // (A lookup of the area's countries, is_in, may run meanwhile.)
+    expect(overpassQueries.filter((q) => !q.includes("is_in("))).toHaveLength(1);
     const after = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
     expect(after).toMatchObject({ complete: true, imports: [{ kind: "osm", problems: [] }] });
     expect(after.imports[0].importId).not.toBe(st.osm.current.id);

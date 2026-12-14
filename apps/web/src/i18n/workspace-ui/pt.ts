@@ -7,6 +7,11 @@ export const workspaceUiPt = {
   "checks.title": "Verificações de todos os modos",
   "checks.none":
     "Ainda nada a verificar. Desenhe uma linha, uma ferrovia ou uma garagem e as verificações aparecem aqui.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "como na última abertura",
   "checks.ruleDetail": "Regra: {rule} · {cite}",
   "checkRule.stop_spacing": "Distância entre paragens",

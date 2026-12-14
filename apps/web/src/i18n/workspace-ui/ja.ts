@@ -7,6 +7,11 @@ export const workspaceUiJa = {
   "checks.title": "すべてのモードのチェック",
   "checks.none":
     "まだチェックする項目はありません。路線、鉄道、車庫を描くと、そのチェックがここに表示されます。",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "最後に開いたときの状態",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",

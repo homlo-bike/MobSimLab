@@ -359,11 +359,11 @@ describe("Map data panel", () => {
       ],
     });
     render(<MapDataPanel api={api} />);
-    expect(await screen.findByText("Incomplete: 1 of 9 pieces missing")).toBeTruthy();
+    expect(await screen.findByText("Incomplete: 1 of 9 pieces missing.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Check data" }));
     expect(
       await screen.findByText(
-        "2 pieces are missing or damaged: Overpass tile 7.00000,50.00000,7.04000,50.02700; The kept map file is damaged",
+        "2 pieces are missing or damaged: Overpass tile 7.00000,50.00000,7.04000,50.02700; The kept map file is damaged.",
       ),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Fetch missing" }));

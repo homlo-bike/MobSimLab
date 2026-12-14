@@ -70,16 +70,16 @@ export const geodataEn = {
   "data.check": "Check data",
   "data.checking": "Checking downloads…",
   "data.complete": "All downloaded data is complete.",
-  "data.missing": "{n} pieces are missing or damaged: {list}",
-  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.missing": "{n} pieces are missing or damaged: {list}.",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing.",
   "data.fetchMissing": "Fetch missing",
   "data.piece.overpass_tile": "Overpass tile {name}",
   "data.piece.osm_region": "OpenStreetMap region {name}",
   "data.piece.dem_cell": "Elevation cell {name}",
-  "data.problem.fileMissing": "The kept map file is missing",
-  "data.problem.fileDamaged": "The kept map file is damaged",
-  "data.problem.rows": "Database table {table}: {found} of {expected} rows",
-  "data.problem.tiles": "Elevation tiles in the database: {found} of {expected}",
+  "data.problem.fileMissing": "The kept map file is missing.",
+  "data.problem.fileDamaged": "The kept map file is damaged.",
+  "data.problem.rows": "Database table {table}: {found} of {expected} rows.",
+  "data.problem.tiles": "Elevation tiles in the database: {found} of {expected}.",
 };
 
 /** A language's Map data messages: every key of the English ones. */
