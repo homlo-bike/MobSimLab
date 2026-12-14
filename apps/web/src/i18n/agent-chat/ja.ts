@@ -34,7 +34,8 @@ export const agentChatJa = {
   "agentChat.noMatch": "一致するメッセージはありません。",
   "agentChat.mentionList": "メンションできる人とエージェント",
   "agentChat.sharedTitle": "プロジェクトチャット",
-  "agentChat.sharedHelp": "「すべて」タブを全メンバーとそのエージェントに公開します。非公開タブは非公開のままです。",
+  "agentChat.sharedHelp":
+    "「すべて」タブを全メンバーとそのエージェントに公開します。非公開タブは非公開のままです。",
   "agentChat.sharedLabel": "「すべて」タブを全メンバーとそのエージェントに公開する",
   "agentChat.sharedOwners": "変更できるのはプロジェクトの Owner だけです。",
   "agentChat.newMemberNote":
