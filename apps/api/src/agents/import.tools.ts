@@ -291,6 +291,21 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
           format: z.infer<typeof uploadMeta>;
         }) => {
           const f = await readAgentFile(a.file, populationSettings().maxUploadBytes, "population", files);
+          if (agentAccess(a.project_id) === "propose") {
+            const p = await layers.proposeUpload(
+              as("upload_population_file"),
+              a.project_id,
+              a.details,
+              a.format,
+              f.bytes,
+              f.name,
+            );
+            return {
+              proposed: true,
+              proposal_id: p.proposalId,
+              note: "The upload is proposed: the layer is added when the person who connected you accepts the proposal.",
+            };
+          }
           return {
             layer: await layers.upload(
               as("upload_population_file"),

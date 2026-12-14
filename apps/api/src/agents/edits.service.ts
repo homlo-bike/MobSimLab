@@ -4,7 +4,11 @@ import { DATABASE, type Database, type InstanceRole } from "../db/database";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { type DiffEntry, jsonDiff, KEEP_EDITS_DAYS } from "./edits";
-import { POPULATION_IMPORT_PART, PopulationLayersService } from "../population/layers.service";
+import {
+  POPULATION_IMPORT_PART,
+  POPULATION_UPLOAD_PART,
+  PopulationLayersService,
+} from "../population/layers.service";
 
 /** The person in the web app, acting on what their agents did. */
 export interface EditsActor {
@@ -336,6 +340,24 @@ export class AgentEditsService {
       const req = (imp.doc as { request: Parameters<PopulationLayersService["startImport"]>[2] }).request;
       await this.layers.startImport(actor, p.project_id, req);
       done.push(POPULATION_IMPORT_PART);
+    }
+    // A population file the agent proposed is uploaded now, as the person's own (O89).
+    const upload = (await this.parts(p.id)).find((x) => x.kind === POPULATION_UPLOAD_PART);
+    if (upload && this.layers) {
+      const f = await this.db
+        .selectFrom("agent.proposal_part")
+        .select("file")
+        .where("proposal_id", "=", p.id)
+        .where("kind", "=", POPULATION_UPLOAD_PART)
+        .executeTakeFirst();
+      const doc = upload.doc as {
+        details: Parameters<PopulationLayersService["upload"]>[2];
+        format: Parameters<PopulationLayersService["upload"]>[3];
+      };
+      if (f?.file) {
+        await this.layers.upload(actor, p.project_id, doc.details, doc.format, f.file);
+        done.push(POPULATION_UPLOAD_PART);
+      }
     }
     await this.decide(a, p, "accepted", { parts: done, forced: force && conflicts.length > 0 });
     return { saved: done, conflicts: force ? conflicts : [] };

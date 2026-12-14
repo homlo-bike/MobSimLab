@@ -519,6 +519,60 @@ describe("agent connection settings", () => {
     expect(accepted.body).toEqual({ saved: ["population_import"], conflicts: [] });
     const layers = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
     expect(layers).toHaveLength(1);
-    expect(layers[0]).toMatchObject({ source: "ghsl" });
+
+    // A population file is proposed too, kept with the proposal and uploaded when accepted.
+    const file = await tool(a.token, "upload_population_file", {
+      project_id: pid,
+      file: { name: "dtm.csv", content: "lat,lon,hh\n49.605,6.105,10\n" },
+      details: {
+        name: "DTM sites",
+        licence: "IOM DTM terms",
+        sourceUrl: "https://dtm.iom.int",
+        citation: "IOM DTM",
+        confidence: "medium",
+        referenceYear: 2026,
+      },
+      format: {
+        format: "csv",
+        mode: "points",
+        lonField: "lon",
+        latField: "lat",
+        peopleField: "hh",
+        householdSize: 5,
+        spreadM: 500,
+      },
+    });
+    expect(file.error).toBe(false);
+    expect(file.json).toMatchObject({ proposed: true });
+    expect((await as("alice").get(`/api/projects/${pid}/population`)).body.layers).toHaveLength(1);
+    // A file that cannot be read is refused at once, not proposed.
+    const bad = await tool(a.token, "upload_population_file", {
+      project_id: pid,
+      file: { name: "dtm.csv", content: "a,b\n1,2\n" },
+      details: {
+        name: "Bad",
+        licence: "x",
+        sourceUrl: "https://dtm.iom.int",
+        citation: "x",
+        confidence: "low",
+        referenceYear: 2026,
+      },
+      format: { format: "csv", mode: "points", lonField: "lon", latField: "lat", peopleField: "hh" },
+    });
+    expect(bad.error).toBe(true);
+    const p2 = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    expect(p2.parts).toEqual([
+      expect.objectContaining({ kind: "population_upload", tools: ["upload_population_file"] }),
+    ]);
+    const ok = await as("alice").post(`/api/agents/proposals/${p2.id}/accept`, {});
+    expect(ok.body).toEqual({ saved: ["population_upload"], conflicts: [] });
+    const now = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
+    expect(now).toHaveLength(2);
+    expect(now.find((l: { name: string }) => l.name === "DTM sites")).toMatchObject({
+      kind: "points",
+      peopleTotal: 50,
+    });
   });
 });

@@ -373,6 +373,60 @@ describe("population layers", () => {
     expect(live.body.source.id).toBe("worldpop_r2025a");
   });
 
+  it("spreads a community point's people over its radius, so a catchment counts its share (O89)", async () => {
+    // An IOM DTM-style file: households per site, 5 people per household, spread over 500 m.
+    const up = await as("alice").upload(
+      `${base()}/uploads`,
+      {
+        details: {
+          name: "DTM sites",
+          licence: "IOM DTM terms",
+          citation: "IOM Displacement Tracking Matrix (DTM)",
+          confidence: "medium",
+          referenceYear: 2026,
+        },
+        file: {
+          format: "csv",
+          mode: "points",
+          lonField: "Longitude",
+          latField: "Latitude",
+          peopleField: "Households",
+          householdSize: 5,
+          spreadM: 500,
+        },
+      },
+      new TextEncoder().encode("Latitude,Longitude,Households\n49.605,6.105,200\n"),
+    );
+    expect(up.status).toBe(201);
+    expect(up.body.layer).toMatchObject({ kind: "points", peopleTotal: 1000 });
+    const id = up.body.layer.id;
+    await as("alice").put(`${base()}/primary`, { layerId: id });
+    const g = await as("alice").post(`${base()}/grid`, { bbox: [6.09, 49.595, 6.12, 49.615] });
+    const people = g.body.grid.people as number[];
+    // The total is unchanged, over many cells instead of one.
+    expect(Math.abs(people.reduce((a, v) => a + v, 0) - 1000)).toBeLessThan(2);
+    expect(people.filter((v) => v > 0).length).toBeGreaterThan(20);
+    // A catchment holding the west half of the circle counts about half the people.
+    const b = await as("alice").post(`${base()}/catchments`, {
+      areas: [
+        {
+          id: "west",
+          ring: [
+            [6.09, 49.595],
+            [6.105, 49.595],
+            [6.105, 49.615],
+            [6.09, 49.615],
+            [6.09, 49.595],
+          ],
+        },
+      ],
+    });
+    expect(b.body.populations.west).toBeGreaterThan(350);
+    expect(b.body.populations.west).toBeLessThan(650);
+    await as("alice").put(`${base()}/primary`, { layerId: zones });
+    expect((await as("alice").del(`${base()}/layers/${id}`)).status).toBe(200);
+  });
+
   it("shows a layer and the difference between two layers on a lattice", async () => {
     const one = (await as("alice").post(`${base()}/lattice`, { layerId: zones, cellM: 1000 })).body;
     expect(one.cellM).toBe(1019);

@@ -62,6 +62,10 @@ import {
 
 /** The part of an agent's proposal that holds a population import it proposes (accepting it starts the import). */
 export const POPULATION_IMPORT_PART = "population_import";
+/** The proposal part of a population file an agent proposes to upload. */
+export const POPULATION_UPLOAD_PART = "population_upload";
+/** Largest population file an agent may propose, bytes: it waits in the database until the person decides. */
+export const MAX_PROPOSED_UPLOAD_BYTES = 50 * 1024 * 1024;
 
 export interface PopulationSettings {
   /** Largest uploaded file, bytes (default 200 MB). */
@@ -505,29 +509,7 @@ export class PopulationLayersService implements OnModuleInit {
   ): Promise<PopulationLayer> {
     await this.projects.access(actor, projectId, "edit");
     refuseWhenProposing(projectId);
-    if (bytes.length > this.settings.maxUploadBytes)
-      throw new BadRequestException(
-        `The file is larger than ${Math.round(this.settings.maxUploadBytes / 1024 / 1024)} MB`,
-      );
-    if (!bytes.length) throw new BadRequestException("The file is empty");
-    const limits = { maxFeatures: this.settings.maxFeatures };
-    const area = await projectArea(this.db, projectId);
-    let parsed: ParsedUpload | null = null;
-    let join: { values: Map<string, number>; skipped: number; zones: PopulationLayer } | null = null;
-    try {
-      if (meta.format === "geotiff") parsed = await parseGeoTiff(bytes, meta, area?.bbox ?? null, limits);
-      else if (meta.format === "geojson") parsed = parseGeoJson(bytes, meta, limits);
-      else if (meta.mode === "points") parsed = parseCsvPoints(bytes, meta, limits);
-      else {
-        const zones = await this.layer(projectId, meta.zonesLayerId);
-        if (zones.kind !== "zones" || zones.status !== "ready")
-          throw new UploadError("Values per zone are joined to a ready zone layer (GeoJSON) of this project");
-        join = { ...parseCsvZones(bytes, meta, limits), zones };
-      }
-    } catch (e) {
-      if (e instanceof UploadError) throw new BadRequestException(e.message);
-      throw e;
-    }
+    const { parsed, join } = await this.parseUpload(projectId, meta, bytes);
     const options: Record<string, unknown> = { ...meta, fileBytes: bytes.length };
     delete options.crs;
     if (meta.format !== "csv" || meta.mode === "points") if (meta.crs) options.crs = meta.crs.slice(0, 2000);
@@ -585,6 +567,110 @@ export class PopulationLayersService implements OnModuleInit {
       );
       return this.layer(projectId, row.id, tx);
     });
+  }
+
+  /**
+   * Purpose: read an upload's file as the upload stores it. Output: the parsed features, or the zone values to
+   * join. 400 with a message the planner can act on when the file cannot be used.
+   */
+  private async parseUpload(
+    projectId: string,
+    meta: UploadMeta,
+    bytes: Buffer,
+  ): Promise<{
+    parsed: ParsedUpload | null;
+    join: { values: Map<string, number>; skipped: number; zones: PopulationLayer } | null;
+  }> {
+    if (bytes.length > this.settings.maxUploadBytes)
+      throw new BadRequestException(
+        `The file is larger than ${Math.round(this.settings.maxUploadBytes / 1024 / 1024)} MB`,
+      );
+    if (!bytes.length) throw new BadRequestException("The file is empty");
+    const limits = { maxFeatures: this.settings.maxFeatures };
+    const area = await projectArea(this.db, projectId);
+    try {
+      if (meta.format === "geotiff")
+        return { parsed: await parseGeoTiff(bytes, meta, area?.bbox ?? null, limits), join: null };
+      if (meta.format === "geojson") return { parsed: parseGeoJson(bytes, meta, limits), join: null };
+      if (meta.mode === "points") return { parsed: parseCsvPoints(bytes, meta, limits), join: null };
+      const zones = await this.layer(projectId, meta.zonesLayerId);
+      if (zones.kind !== "zones" || zones.status !== "ready")
+        throw new UploadError("Values per zone are joined to a ready zone layer (GeoJSON) of this project");
+      return { parsed: null, join: { ...parseCsvZones(bytes, meta, limits), zones } };
+    } catch (e) {
+      if (e instanceof UploadError) throw new BadRequestException(e.message);
+      throw e;
+    }
+  }
+
+  /**
+   * Purpose: an agent that proposes its changes proposes a population file (plan for bug O89): the file is read
+   * now, so a file that cannot be used is refused at once, and kept with the proposal; accepting it uploads it as
+   * the person's own. Output: the proposal and its version.
+   */
+  async proposeUpload(
+    actor: ProjectActor,
+    projectId: string,
+    details: LayerDetails,
+    meta: UploadMeta,
+    bytes: Buffer,
+    fileName: string,
+  ): Promise<{ proposalId: string; version: number }> {
+    const agent = actor.agent;
+    if (!agent) throw new BadRequestException("Only an agent proposes an upload");
+    await this.projects.access(actor, projectId, "edit");
+    if (bytes.length > MAX_PROPOSED_UPLOAD_BYTES)
+      throw new BadRequestException(
+        `A proposed file may be at most ${MAX_PROPOSED_UPLOAD_BYTES / 1024 / 1024} MB; ask the person to upload it`,
+      );
+    await this.parseUpload(projectId, meta, bytes);
+    const r = await this.db.transaction().execute(async (tx) => {
+      const part = await tx
+        .selectFrom("agent.proposal_part as pp")
+        .innerJoin("agent.proposal as p", "p.id", "pp.proposal_id")
+        .select("pp.version")
+        .where("p.connection_id", "=", agent.connectionId)
+        .where("p.project_id", "=", projectId)
+        .where("p.status", "=", "open")
+        .where("pp.kind", "=", POPULATION_UPLOAD_PART)
+        .executeTakeFirst();
+      const got = await proposeDraft(tx, {
+        connectionId: agent.connectionId,
+        userId: actor.userId,
+        clientName: agent.client,
+        projectId,
+        kind: POPULATION_UPLOAD_PART,
+        tool: agent.tool,
+        doc: { file: fileName, bytes: bytes.length, details, format: meta },
+        baseVersion: part?.version ?? null,
+        saved: null,
+      });
+      if (got === "conflict")
+        throw new ConflictException("The proposal changed meanwhile; propose the upload again");
+      await tx
+        .updateTable("agent.proposal_part")
+        .set({ file: bytes })
+        .where("proposal_id", "=", got.proposalId)
+        .where("kind", "=", POPULATION_UPLOAD_PART)
+        .execute();
+      await this.projects.logProject(
+        actor,
+        projectId,
+        "project.population_upload_proposed",
+        null,
+        { proposal: got.proposalId, file: fileName, format: meta.format, bytes: bytes.length },
+        tx,
+      );
+      return got;
+    });
+    noteProposed({
+      projectId,
+      kind: POPULATION_UPLOAD_PART,
+      proposalId: r.proposalId,
+      version: r.version,
+      liveVersion: null,
+    });
+    return r;
   }
 
   /** Purpose: change a layer's details (name, licence, citation, confidence, reference year). */
@@ -904,11 +990,11 @@ export class PopulationLayersService implements OnModuleInit {
     for (let k = 0; k < features.length; k += BATCH) {
       const part = features.slice(k, k + BATCH);
       await sql`
-        INSERT INTO geo.population_feature (layer_id, n, zone_id, people, geom)
-        SELECT ${id}, ${k} + t.i, t.z, t.p, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(t.g), 4326))
+        INSERT INTO geo.population_feature (layer_id, n, zone_id, people, geom, spread_m)
+        SELECT ${id}, ${k} + t.i, t.z, t.p, ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(t.g), 4326)), t.r
         FROM unnest(${part.map((f) => JSON.stringify(f.geom))}::text[], ${part.map((f) => f.people)}::float8[],
-                    ${part.map((f) => f.zoneId)}::text[])
-          WITH ORDINALITY AS t(g, p, z, i)`.execute(db);
+                    ${part.map((f) => f.zoneId)}::text[], ${part.map((f) => f.spreadM ?? null)}::float4[])
+          WITH ORDINALITY AS t(g, p, z, r, i)`.execute(db);
     }
   }
 
