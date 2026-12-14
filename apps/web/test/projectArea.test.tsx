@@ -214,9 +214,15 @@ describe("area window", () => {
   });
 
   it("asks before downloading what an edited area adds, and saves at once when it adds nothing", async () => {
-    const estimate = vi.fn(async (ps: AreaPolygon[], prev?: AreaPolygon[]) =>
-      estimateOf(ps, prev && ps.length > prev.length ? 31 : 0),
-    );
+    const estimate = vi.fn(async (ps: AreaPolygon[], prev?: AreaPolygon[]) => ({
+      ...estimateOf(ps, prev && ps.length > prev.length ? 31 : 0),
+      // The new polygon makes the import switch from Overpass to Geofabrik.
+      osm: {
+        method: ps.length > 1 ? ("geofabrik" as const) : ("overpass" as const),
+        previousMethod: "overpass" as const,
+        overpassMaxKm2: 400,
+      },
+    }));
     const onSave = vi.fn();
     render(
       <AreaWindow
@@ -242,6 +248,9 @@ describe("area window", () => {
     const ask = await screen.findByRole("alertdialog", { name: "Download map data for the new parts?" });
     expect(within(ask).getByText(/New or changed: Tartus \(Full, /)).toBeTruthy();
     expect(within(ask).getByText(/They need about 31 MB/)).toBeTruthy();
+    expect(
+      within(ask).getByText(/larger than 400 km², so the map data comes from Geofabrik instead of Overpass/),
+    ).toBeTruthy();
     expect(onSave).not.toHaveBeenCalled();
     fireEvent.click(within(ask).getByRole("button", { name: "Back to the map" }));
     fireEvent.click(screen.getByRole("button", { name: "Save area" }));

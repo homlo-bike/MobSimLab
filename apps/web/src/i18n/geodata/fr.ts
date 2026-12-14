@@ -12,6 +12,8 @@ export const geodataFr = {
   "data.imported": "Importé {date}",
   "data.dataDate": "données du {date}",
   "data.outside": "Le dessin dépasse maintenant la zone importée. Actualisez pour importer la nouvelle zone.",
+  "data.mainRoadsOnly":
+    "Dans {n} parties de la zone en détail complet, les données de carte importées n’ont que les routes principales : {list}. Importez-y un fichier plus complet.",
   "data.method": "Obtenir les données depuis",
   "data.method.overpass": "Overpass (zones jusqu’à {max} km²)",
   "data.method.geofabrik": "Geofabrik",

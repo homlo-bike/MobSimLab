@@ -12,6 +12,8 @@ export const geodataBn = {
   "data.imported": "আমদানি {date}",
   "data.dataDate": "{date} তারিখের ডেটা",
   "data.outside": "আঁকাটি এখন আমদানি করা এলাকার বাইরে যায়। নতুন এলাকা আমদানি করতে রিফ্রেশ করুন।",
+  "data.mainRoadsOnly":
+    "পূর্ণ-বিবরণ এলাকার {n}টি অংশে ইমপোর্ট করা মানচিত্র ডেটায় শুধু প্রধান সড়ক আছে: {list}। সেখানে আরও পূর্ণ ফাইল ইমপোর্ট করুন।",
   "data.method": "ডেটা নিন",
   "data.method.overpass": "Overpass ({max} বর্গ কিমি পর্যন্ত এলাকা)",
   "data.method.geofabrik": "Geofabrik",

@@ -54,6 +54,11 @@ export const populationId = {
   "pop.upload.modeZones": "Nilai per id zona",
   "pop.upload.lonField": "Kolom bujur atau x",
   "pop.upload.latField": "Kolom lintang atau y",
+  "pop.upload.spread": "Sebar tiap titik pada (m)",
+  "pop.upload.spreadHint":
+    "Penduduk tiap titik disebar pada jarak ini, di bangunan jika data peta memilikinya, sehingga area layanan menghitung bagian di dalamnya.",
+  "pop.upload.radiusField": "Kolom radius (opsional)",
+  "pop.upload.householdSize": "Ukuran rumah tangga",
   "pop.upload.zoneColumn": "Kolom id zona",
   "pop.upload.zonesLayer": "Zona yang digabungkan",
   "pop.upload.noZones": "Unggah dulu zona GeoJSON dengan kolom id zona.",

@@ -10,7 +10,8 @@ import { StreetNetworkService } from "./street-network.service";
     StreetNetworkService,
     {
       provide: OverpassClient,
-      useFactory: () => new OverpassClient({ deadlineMs: INTERACTIVE_DEADLINE_MS }),
+      // Street tiles use up to 3 of a server's slots at once (the main mirror has 8; O76).
+      useFactory: () => new OverpassClient({ deadlineMs: INTERACTIVE_DEADLINE_MS, parallel: 3 }),
     },
   ],
   exports: [StreetNetworkService],

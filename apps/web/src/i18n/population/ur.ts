@@ -54,6 +54,11 @@ export const populationUr = {
   "pop.upload.modeZones": "فی زون شناخت اقدار",
   "pop.upload.lonField": "طول البلد یا x کالم",
   "pop.upload.latField": "عرض البلد یا y کالم",
+  "pop.upload.spread": "ہر نقطے کو پھیلائیں (م)",
+  "pop.upload.spreadHint":
+    "ہر نقطے کے لوگ اس فاصلے پر پھیلائے جاتے ہیں، عمارتوں پر جہاں نقشے کے ڈیٹا میں ہوں، تاکہ دائرہ کار ان کے اندر کا حصہ گنیں۔",
+  "pop.upload.radiusField": "رداس کا کالم (اختیاری)",
+  "pop.upload.householdSize": "گھرانے کا حجم",
   "pop.upload.zoneColumn": "زون شناخت کالم",
   "pop.upload.zonesLayer": "جوڑنے کے لیے زون",
   "pop.upload.noZones": "پہلے زون شناخت فیلڈ والے GeoJSON زون اپ لوڈ کریں۔",

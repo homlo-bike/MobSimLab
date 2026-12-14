@@ -1750,7 +1750,7 @@ describe("appraisal section", () => {
     // The ridership back-check of the line, labelled by boardings and linked trips (#337).
     const check = screen.getByRole("region", { name: "Ridership back-check" });
     expect(within(check).getByText("Boardings a weekday")).toBeTruthy();
-    expect(within(check).getByText("Linked trips a weekday")).toBeTruthy();
+    expect(within(check).getByText("Weekday linked trips")).toBeTruthy();
     expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
     // The growth scenarios, the core ratio next to the full one and the value for money category.
@@ -2339,12 +2339,12 @@ describe("crowding and reliability against the base scenario (#304)", () => {
     };
     const onDoc = vi.fn();
     const { unmount } = render(<AppraisalSection {...props} doc={null} onDoc={onDoc} />);
-    expect(screen.getAllByText(/Less crowding \(empty: no base scenario picked\)/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Less crowding \(No base scenario\)/).length).toBeGreaterThan(0);
     fireEvent.change(screen.getByLabelText(/Base scenario/), { target: { value: "s1" } });
     expect(onDoc).toHaveBeenCalledWith({ base: "s1" });
     unmount();
     render(<AppraisalSection {...props} doc={{ base: "s1" }} />);
-    expect(screen.queryByText(/empty: no base scenario picked/)).toBeNull();
+    expect(screen.queryByText(/No base scenario/)).toBeNull();
     expect(
       screen.getAllByText("Compared with the base scenario's last system test.", { exact: false }).length,
     ).toBe(1);

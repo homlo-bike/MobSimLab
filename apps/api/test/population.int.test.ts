@@ -7,7 +7,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { GhslClient } from "../src/gateway/ghsl.client";
 import { HrslClient } from "../src/gateway/hrsl.client";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
+import { factKey, ProjectDataCache } from "../src/projects/data-cache";
+import { PopulationService } from "../src/population/population.service";
 import { WorldPopClient } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
 import { PopulationLayersService } from "../src/population/layers.service";
@@ -101,7 +103,10 @@ describe("population layers", () => {
       downloadProgress: () => null,
     };
     const overpass = {
-      run: async () => JSON.stringify({ elements: [{ tags: { "ISO3166-1:alpha3": "LUX" } }] }),
+      run: async () => {
+        if (overpassDown) throw new OverpassError("Overpass did not answer within 40 s", 504);
+        return JSON.stringify({ elements: [{ tags: { "ISO3166-1:alpha3": "LUX" } }] });
+      },
     };
     app = await createApp(config, (b) =>
       b
@@ -133,6 +138,8 @@ describe("population layers", () => {
   });
 
   let project = "";
+  /** When set, the Overpass country lookup fails as it did for Damascus. */
+  let overpassDown = false;
   const base = () => `/api/projects/${project}/population`;
   const waitReady = async (layerId: string) => {
     for (let i = 0; i < 100; i++) {
@@ -366,6 +373,60 @@ describe("population layers", () => {
     expect(live.body.source.id).toBe("worldpop_r2025a");
   });
 
+  it("spreads a community point's people over its radius, so a catchment counts its share (O89)", async () => {
+    // An IOM DTM-style file: households per site, 5 people per household, spread over 500 m.
+    const up = await as("alice").upload(
+      `${base()}/uploads`,
+      {
+        details: {
+          name: "DTM sites",
+          licence: "IOM DTM terms",
+          citation: "IOM Displacement Tracking Matrix (DTM)",
+          confidence: "medium",
+          referenceYear: 2026,
+        },
+        file: {
+          format: "csv",
+          mode: "points",
+          lonField: "Longitude",
+          latField: "Latitude",
+          peopleField: "Households",
+          householdSize: 5,
+          spreadM: 500,
+        },
+      },
+      new TextEncoder().encode("Latitude,Longitude,Households\n49.605,6.105,200\n"),
+    );
+    expect(up.status).toBe(201);
+    expect(up.body.layer).toMatchObject({ kind: "points", peopleTotal: 1000 });
+    const id = up.body.layer.id;
+    await as("alice").put(`${base()}/primary`, { layerId: id });
+    const g = await as("alice").post(`${base()}/grid`, { bbox: [6.09, 49.595, 6.12, 49.615] });
+    const people = g.body.grid.people as number[];
+    // The total is unchanged, over many cells instead of one.
+    expect(Math.abs(people.reduce((a, v) => a + v, 0) - 1000)).toBeLessThan(2);
+    expect(people.filter((v) => v > 0).length).toBeGreaterThan(20);
+    // A catchment holding the west half of the circle counts about half the people.
+    const b = await as("alice").post(`${base()}/catchments`, {
+      areas: [
+        {
+          id: "west",
+          ring: [
+            [6.09, 49.595],
+            [6.105, 49.595],
+            [6.105, 49.615],
+            [6.09, 49.615],
+            [6.09, 49.595],
+          ],
+        },
+      ],
+    });
+    expect(b.body.populations.west).toBeGreaterThan(350);
+    expect(b.body.populations.west).toBeLessThan(650);
+    await as("alice").put(`${base()}/primary`, { layerId: zones });
+    expect((await as("alice").del(`${base()}/layers/${id}`)).status).toBe(200);
+  });
+
   it("shows a layer and the difference between two layers on a lattice", async () => {
     const one = (await as("alice").post(`${base()}/lattice`, { layerId: zones, cellM: 1000 })).body;
     expect(one.cellM).toBe(1019);
@@ -430,5 +491,31 @@ describe("population layers", () => {
     // The earlier layer is gone, and the new one is used by the project as that one was.
     expect(layers.some((l) => l.id === worldpop)).toBe(false);
     expect(layers.find((l) => l.id === started.id)).toMatchObject({ status: "ready", isPrimary: true });
+  });
+
+  it("imports WorldPop with the countries the project keeps when Overpass does not answer (O89)", async () => {
+    overpassDown = true;
+    try {
+      // (The countries looked up earlier are held in memory for the box: a server restarted since has none.)
+      app.get(PopulationService)["countryCache"].clear();
+      const failed = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      expect(await waitReady(failed.body.layer.id)).toMatchObject({ status: "failed" });
+      const bbox = (await as("alice").get(base())).body.area.bbox;
+      const country = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
+      await app
+        .get(ProjectDataCache, { strict: false })
+        .put(
+          project,
+          "facts",
+          factKey.areaCountries,
+          JSON.stringify({ bbox, main: country, countries: [country] }),
+        );
+      const w = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      const wl = await waitReady(w.body.layer.id);
+      expect(wl).toMatchObject({ status: "ready", source: "worldpop" });
+      expect(wl.options.countries).toEqual(["LUX"]);
+    } finally {
+      overpassDown = false;
+    }
   });
 });
