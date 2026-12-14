@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { type CheckItem, ChecksProvider, usePublishChecks } from "../src/shell/checks";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 
@@ -66,5 +66,36 @@ describe("Checks tab filter", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Errors" }));
     expect(screen.getByText("No errors")).toBeTruthy();
     expect(shownChecks()).toHaveLength(0);
+  });
+
+  it("opens a check's fix under it when the check is clicked, and runs it", () => {
+    const run = vi.fn();
+    const show = vi.fn();
+    render(
+      page(
+        [
+          {
+            severity: "error",
+            text: "Curve radius 20 m is below the 25 m minimum.",
+            onShow: show,
+            fixes: [{ label: "Set radius 25 m", run }],
+          },
+          { severity: "warning", text: "Ramp too long.", advice: "Lengthen the track." },
+        ],
+        [],
+      ),
+    );
+    fireEvent.click(screen.getByRole("tab", { name: /Checks/ }));
+    expect(screen.queryByTestId("check-fix")).toBeNull();
+    const check = screen.getByRole("button", { name: /Curve radius 20 m/ });
+    fireEvent.click(check);
+    expect(show).toHaveBeenCalledOnce();
+    expect(check.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Set radius 25 m" }));
+    expect(run).toHaveBeenCalledOnce();
+    // Another check's fix replaces it: one is open at a time.
+    fireEvent.click(screen.getByRole("button", { name: /Ramp too long/ }));
+    expect(screen.getAllByTestId("check-fix")).toHaveLength(1);
+    expect(screen.getByText("Lengthen the track.")).toBeTruthy();
   });
 });

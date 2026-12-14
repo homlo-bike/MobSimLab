@@ -13,6 +13,12 @@ import { type CheckSetting, ruledSeverity } from "../workspace/checkRules";
 /** How serious a check is. */
 export type CheckSeverity = "error" | "warning" | "info" | "ok";
 
+/** A change that mends a check, as a button under it in the Checks list, such as "Set radius 300 m". */
+export interface CheckFix {
+  label: string;
+  run: () => void;
+}
+
 /** One live check of a drawing tool, such as "the platform is shorter than the train". */
 export interface CheckItem {
   severity: CheckSeverity;
@@ -28,6 +34,10 @@ export interface CheckItem {
   rule?: string;
   /** The planner accepted the finding with a reason: it stays information whatever the rule's setting. */
   accepted?: boolean;
+  /** What to do about it, when the finding itself does not say (one or two sentences). */
+  advice?: string;
+  /** Changes that mend it (only while its tool is open). */
+  fixes?: CheckFix[];
 }
 
 /** The checks of one tool (street lines, railway, depots, a plugin tool), as the notifications list shows them. */
@@ -92,7 +102,7 @@ export function ChecksProvider({
     setGroups((gs) =>
       gs.map((g) =>
         g.source === source
-          ? { ...g, live: false, items: g.items.map((i) => ({ ...i, onShow: undefined })) }
+          ? { ...g, live: false, items: g.items.map((i) => ({ ...i, onShow: undefined, fixes: undefined })) }
           : g,
       ),
     );
@@ -167,7 +177,15 @@ export function usePublishChecks(
   const latest = useRef(items);
   latest.current = items;
   const key = JSON.stringify(
-    items.map((i) => [i.severity, i.text, i.detail ?? "", Boolean(i.onShow), i.rule ?? ""]),
+    items.map((i) => [
+      i.severity,
+      i.text,
+      i.detail ?? "",
+      Boolean(i.onShow),
+      i.rule ?? "",
+      i.advice ?? "",
+      (i.fixes ?? []).map((f) => f.label),
+    ]),
   );
   useEffect(() => {
     if (!publish) return;
@@ -177,6 +195,10 @@ export function usePublishChecks(
       latest.current.map((item, k) => ({
         ...item,
         onShow: item.onShow ? () => latest.current[k]?.onShow?.() : undefined,
+        fixes: item.fixes?.map((f, j) => ({
+          label: f.label,
+          run: () => latest.current[k]?.fixes?.[j]?.run(),
+        })),
       })),
       context,
     );
