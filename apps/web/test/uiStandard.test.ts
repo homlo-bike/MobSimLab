@@ -3,8 +3,9 @@
  * labels are 1 to 3 key words, text blocks two sentences at most, and every icon button has a label
  * that the shared hover label shows (no `title`, which would show the browser's own tooltip at once).
  *
- * Breaches from before the standard are listed in ui-standard-baseline.json. A new breach fails, and so does a
- * listed entry that no longer breaks the rules, so the list only shrinks. To rewrite the list after a fix, run
+ * Breaches from before the standard are listed in ui-standard-baseline.json. A new breach fails. A listed entry
+ * that has been fixed does not fail, so pull requests that fix texts at the same time do not break each other;
+ * the list is pruned by rewriting it after a fix, with
  * `UPDATE_UI_BASELINE=1 pnpm --filter @mobsimlab/web exec vitest run test/uiStandard.test.ts`.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -113,14 +114,6 @@ describe("UI and text standard", () => {
     const allowed = new Set(baseline[field]);
     expect(current[field].filter((k) => !allowed.has(k))).toEqual([]);
   });
-
-  it.each(["longLabels", "longTexts", "unlabelledIconButtons"] as const)(
-    "lists in the baseline only %s that still break the rules",
-    (field) => {
-      const now = new Set(current[field]);
-      expect(baseline[field].filter((k) => !now.has(k))).toEqual([]);
-    },
-  );
 
   it("tells labels, text blocks and sentences apart", () => {
     expect(isTextBlock("Show on the map")).toBe(false);

@@ -73,5 +73,5 @@ says why in key words.
 | Screenshot of each main tab on desktop and phone, light and dark | `apps/web/e2e/screens.spec.ts` |
 
 Text and buttons that broke the rules before this standard are listed in
-`apps/web/test/ui-standard-baseline.json`. The list only shrinks: a new breach fails the build, and so does an
-entry that has been fixed but not yet removed from the list.
+`apps/web/test/ui-standard-baseline.json`. A new breach fails the build. An entry that has been fixed but is still
+listed does not, so parallel pull requests do not break each other; the list is pruned after each fix.
