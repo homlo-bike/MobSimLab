@@ -1,3 +1,6 @@
+import { demandSimpleNl } from "./demand-simple/nl";
+import { scenariosUiNl } from "./scenarios-ui/nl";
+import { prefsPagesNl } from "./prefs-pages/nl";
 import { roadNl } from "./road/nl";
 import { adviceNl } from "./advice/nl";
 import { calendarNl } from "./calendar/nl";
@@ -308,6 +311,9 @@ export const nl: Messages = {
   "drawing.benefits": "de batenformules",
   "drawing.regions": "de gebieden",
 
+  "drawing.population_import": "de bevolkingsimport",
+
+  "drawing.population_upload": "het bevolkingsbestand",
   "tab.label": "Project",
   "tab.simulator": "Sim Lab",
   "tab.create": "Maken",
@@ -668,5 +674,8 @@ export const nl: Messages = {
   ...storyNl,
   ...layoutNl,
   ...simlabNl,
+  ...demandSimpleNl,
+  ...scenariosUiNl,
+  ...prefsPagesNl,
   ...pluginAdminNl,
 };

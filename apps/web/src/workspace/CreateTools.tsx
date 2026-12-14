@@ -302,7 +302,7 @@ export function CreateTools({
             initial={
               (pluginSaved[lineKey!]?.doc as Partial<SpanDoc> | undefined) ??
               (lineKey !== chosenPlugin.id
-                ? { name: t("ferry.lineN", { n: toolKeys.length + 1 }) }
+                ? { name: t("cable.lineN", { n: toolKeys.length + 1 }) }
                 : undefined)
             }
             onSave={(x) => savePluginLine(lineKey!, x)}

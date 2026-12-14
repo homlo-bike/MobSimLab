@@ -1,3 +1,6 @@
+import { demandSimpleKo } from "./demand-simple/ko";
+import { scenariosUiKo } from "./scenarios-ui/ko";
+import { prefsPagesKo } from "./prefs-pages/ko";
 import { roadKo } from "./road/ko";
 import { adviceKo } from "./advice/ko";
 import { calendarKo } from "./calendar/ko";
@@ -302,6 +305,9 @@ export const ko: Messages = {
   "drawing.benefits": "편익 산식",
   "drawing.regions": "지역",
 
+  "drawing.population_import": "인구 가져오기",
+
+  "drawing.population_upload": "인구 파일",
   "tab.label": "프로젝트",
   "tab.simulator": "Sim Lab",
   "tab.create": "만들기",
@@ -652,5 +658,8 @@ export const ko: Messages = {
   ...storyKo,
   ...layoutKo,
   ...simlabKo,
+  ...demandSimpleKo,
+  ...scenariosUiKo,
+  ...prefsPagesKo,
   ...pluginAdminKo,
 };

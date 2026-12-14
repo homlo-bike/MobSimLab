@@ -54,6 +54,11 @@ export const populationNl = {
   "pop.upload.modeZones": "Waarden per zone-id",
   "pop.upload.lonField": "Kolom lengtegraad of x",
   "pop.upload.latField": "Kolom breedtegraad of y",
+  "pop.upload.spread": "Elk punt spreiden over (m)",
+  "pop.upload.spreadHint":
+    "De mensen van elk punt worden over deze afstand gespreid, op gebouwen waar de kaartgegevens die hebben, zodat herkomstgebieden het aandeel erin tellen.",
+  "pop.upload.radiusField": "Kolom voor straal (optioneel)",
+  "pop.upload.householdSize": "Huishoudensgrootte",
   "pop.upload.zoneColumn": "Kolom zone-id",
   "pop.upload.zonesLayer": "Zones om aan te koppelen",
   "pop.upload.noZones": "Upload eerst GeoJSON-zones met een zone-id-veld.",

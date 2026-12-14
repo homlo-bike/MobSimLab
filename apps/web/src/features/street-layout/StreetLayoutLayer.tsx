@@ -8,11 +8,13 @@ const log = getLogger("street-layout");
 /**
  * Purpose: the street layout on a map tab that does not edit it (Simulator, Create, GIS views other than street
  * setups, the plugins' map tabs): the same streets, lanes, junctions, bridges and tunnels as the GIS tab's street
- * setup tool draws, read-only. Layout editing is only in the GIS tab.
+ * setup tool draws, read-only, with the street lines in one grey (no priority legend here). Layout editing is only
+ * in the GIS tab.
  * Side effects: see useStreetLayout; problems go to the log only, as the tabs that show it do not edit streets.
  */
 export function StreetLayoutLayer({ map, ...options }: { map: MapLibreMap | null } & StreetLayoutOptions) {
-  const { error, laneError } = useStreetLayout(map, options);
+  // The transit priority colours and their legend are the GIS tab's: here the streets are one quiet grey (O23).
+  const { error, laneError } = useStreetLayout(map, { ...options, plain: true });
   useEffect(() => {
     if (error) log.warn({ error }, "the streets cannot be loaded");
   }, [error]);

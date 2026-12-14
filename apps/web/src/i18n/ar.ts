@@ -1,3 +1,6 @@
+import { demandSimpleAr } from "./demand-simple/ar";
+import { scenariosUiAr } from "./scenarios-ui/ar";
+import { prefsPagesAr } from "./prefs-pages/ar";
 import { roadAr } from "./road/ar";
 import { adviceAr } from "./advice/ar";
 import { calendarAr } from "./calendar/ar";
@@ -299,6 +302,9 @@ export const ar: Messages = {
   "drawing.benefits": "صيغ المنافع",
   "drawing.regions": "المناطق",
 
+  "drawing.population_import": "استيراد السكان",
+
+  "drawing.population_upload": "ملف السكان",
   "tab.label": "المشروع",
   "tab.simulator": "Sim Lab",
   "tab.create": "إنشاء",
@@ -649,5 +655,8 @@ export const ar: Messages = {
   ...storyAr,
   ...layoutAr,
   ...simlabAr,
+  ...demandSimpleAr,
+  ...scenariosUiAr,
+  ...prefsPagesAr,
   ...pluginAdminAr,
 };

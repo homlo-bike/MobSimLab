@@ -1,3 +1,6 @@
+import { demandSimpleZh } from "./demand-simple/zh";
+import { scenariosUiZh } from "./scenarios-ui/zh";
+import { prefsPagesZh } from "./prefs-pages/zh";
 import { roadZh } from "./road/zh";
 import { adviceZh } from "./advice/zh";
 import { calendarZh } from "./calendar/zh";
@@ -297,6 +300,9 @@ export const zh: Messages = {
   "drawing.benefits": "效益公式",
   "drawing.regions": "区域",
 
+  "drawing.population_import": "人口导入",
+
+  "drawing.population_upload": "人口文件",
   "tab.label": "项目",
   "tab.simulator": "Sim Lab",
   "tab.create": "创建",
@@ -637,5 +643,8 @@ export const zh: Messages = {
   ...storyZh,
   ...layoutZh,
   ...simlabZh,
+  ...demandSimpleZh,
+  ...scenariosUiZh,
+  ...prefsPagesZh,
   ...pluginAdminZh,
 };

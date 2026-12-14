@@ -1,3 +1,6 @@
+import { demandSimpleId } from "./demand-simple/id";
+import { scenariosUiId } from "./scenarios-ui/id";
+import { prefsPagesId } from "./prefs-pages/id";
 import { roadId } from "./road/id";
 import { adviceId } from "./advice/id";
 import { calendarId } from "./calendar/id";
@@ -307,6 +310,9 @@ export const id: Messages = {
   "drawing.benefits": "rumus manfaat",
   "drawing.regions": "wilayah",
 
+  "drawing.population_import": "impor penduduk",
+
+  "drawing.population_upload": "berkas penduduk",
   "tab.label": "Proyek",
   "tab.simulator": "Sim Lab",
   "tab.create": "Buat",
@@ -665,5 +671,8 @@ export const id: Messages = {
   ...storyId,
   ...layoutId,
   ...simlabId,
+  ...demandSimpleId,
+  ...scenariosUiId,
+  ...prefsPagesId,
   ...pluginAdminId,
 };

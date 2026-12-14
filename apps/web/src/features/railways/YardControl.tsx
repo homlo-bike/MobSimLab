@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import { useI18n } from "../../i18n/i18n";
 import { nextId } from "./doc";
 import { field, input, Row } from "./panelControls";
@@ -102,6 +103,7 @@ export function YardControl({
             />
             {t("yard.cleaning")}
           </label>
+          <ScenarioField object={{ kind: "railway", list: "yards", key: String(yard.id) }} className="mt-0" />
         </>
       )}
     </div>

@@ -38,6 +38,8 @@ export const areaHi = {
   "aw.confirm.item": "{name} ({detail}, {area} वर्ग किमी)",
   "aw.confirm.back": "नक्शे पर लौटें",
   "aw.confirm.save": "सहेजें और {mb} MB डाउनलोड करें",
+  "aw.confirm.toGeofabrik":
+    "कोई बहुभुज अब {max} किमी² से बड़ा है, इसलिए मानचित्र डेटा Overpass की जगह Geofabrik से आता है: बहुभुजों के छूने वाले हर देश का डाउनलोड, उन्हीं के अनुसार काटा हुआ।",
   "aw.select": "क्षेत्र चुनें",
   "aw.selectHint": "नक्शे पर परियोजना की सीमाएँ बनाएँ। नक्शा डेटा केवल इनके भीतर डाउनलोड होता है।",
   "aw.change": "क्षेत्र बदलें",

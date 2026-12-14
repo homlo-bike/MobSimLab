@@ -1,3 +1,6 @@
+import { demandSimpleIg } from "./demand-simple/ig";
+import { scenariosUiIg } from "./scenarios-ui/ig";
+import { prefsPagesIg } from "./prefs-pages/ig";
 import { roadIg } from "./road/ig";
 import { adviceIg } from "./advice/ig";
 import { calendarIg } from "./calendar/ig";
@@ -306,6 +309,9 @@ export const ig: Messages = {
   "drawing.benefits": "usoro uru",
   "drawing.regions": "mpaghara",
 
+  "drawing.population_import": "mbubata ọnụọgụ ndị mmadụ",
+
+  "drawing.population_upload": "faịlụ ọnụọgụ ndị mmadụ",
   "tab.label": "Ọrụ",
   "tab.simulator": "Sim Lab",
   "tab.create": "Mepụta",
@@ -664,5 +670,8 @@ export const ig: Messages = {
   ...storyIg,
   ...layoutIg,
   ...simlabIg,
+  ...demandSimpleIg,
+  ...scenariosUiIg,
+  ...prefsPagesIg,
   ...pluginAdminIg,
 };

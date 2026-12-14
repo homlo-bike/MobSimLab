@@ -17,10 +17,9 @@ import type { MessageKey } from "../i18n/messages";
 import { DELAY_PREFS, MAX_DELAY_SHARE, type PreferencesDoc, prefValue, withPref } from "./preferences";
 import { can, type Project, type ProjectsApi } from "../projects/api";
 import { ModePicker } from "../projects/ProjectDialogs";
-import type { ProjectPlugin } from "../plugins/registry";
-import { ProjectPlugins } from "./ProjectPlugins";
 import { ReasonField } from "./ReasonField";
-import { DesignRulesSection } from "./DesignRules";
+import { CustomRulesSection, DesignRulesSection } from "./DesignRules";
+import { ScenariosSection } from "../features/scenarios/ScenariosSection";
 import { VehicleChoiceSection } from "./VehicleChoice";
 import { SwitchChoiceSection } from "./SwitchChoice";
 import { OwnVehiclesSection } from "./OwnVehicles";
@@ -30,7 +29,7 @@ import type { SavedDepot } from "../features/depots/types";
 import { CalendarSection } from "./CalendarSection";
 import { ClimateSection } from "./ClimateSection";
 import { SimulationSection } from "./SimulationSection";
-import { ParametersSection, ParamSearch } from "./Parameters";
+import { holdsWords, ParametersSection, ParamSearch } from "./Parameters";
 import { AssumptionsReportSection } from "./AssumptionsReport";
 import { roadValue } from "../features/road-sim/params";
 import { DemandParamsSection } from "./DemandParams";
@@ -41,7 +40,9 @@ import type { UpdateTarget } from "./savedFiles";
 import type { Tab } from "../shell/route";
 import { CURRENCY_CODES } from "../features/costs/currencies";
 import { type CurrencyState, NO_CURRENCY, RATE_PREF, withCurrency } from "../features/costs/currency";
-import { OFF_PEAK_PREF } from "./editedElsewhere";
+import { OFF_PEAK_PREF, SPARE_PREF } from "./editedElsewhere";
+import { paramValue, prefId } from "../features/costs/params";
+import { useModeLabel } from "../features/schematic/common";
 import { engineErrorText } from "../i18n/engine";
 import { ConsoleLine } from "../shell/messageConsole";
 
@@ -56,8 +57,6 @@ export function ProjectPreferences({
   onSaved,
   preferences = null,
   onPreferences,
-  plugins = null,
-  onSetPlugin,
   currency = NO_CURRENCY,
   fleet = null,
   onFleet,
@@ -79,10 +78,6 @@ export function ProjectPreferences({
   preferences?: PreferencesDoc | null;
   /** Told about each change to the preferences; the project saves it. */
   onPreferences?: (doc: PreferencesDoc) => void;
-  /** The plugins the project can use (ADR-0036 §9); null while loading. */
-  plugins?: readonly ProjectPlugin[] | null;
-  /** Turn a plugin on or off for the project (Owners). */
-  onSetPlugin?: (pluginId: string, enabled: boolean, version?: string) => Promise<void>;
   /** The project's currency and its exchange rate. */
   currency?: CurrencyState;
   /** The project's own vehicles and its fleet; null while loading. */
@@ -252,22 +247,31 @@ export function ProjectPreferences({
         />
       ),
     },
-    ...(onSetPlugin
-      ? [
-          {
-            id: "plugins",
-            group: "project",
-            title: "plugins.title",
-            node: <ProjectPlugins plugins={plugins} manage={can.manage(project)} onSet={onSetPlugin} />,
-          } as const,
-        ]
-      : []),
+    {
+      id: "scenarios",
+      group: "scenarios",
+      title: "scn2.title",
+      node: <ScenariosSection />,
+    },
     {
       id: "rules",
       group: "network",
       title: "prefs.rulesTitle",
       node: (
         <DesignRulesSection
+          projectModes={project.modes}
+          preferences={preferences}
+          editable={prefsEditable}
+          onPreferences={setPrefs}
+        />
+      ),
+    },
+    {
+      id: "custom-rules",
+      group: "network",
+      title: "prefs.customTitle",
+      node: (
+        <CustomRulesSection
           projectModes={project.modes}
           preferences={preferences}
           editable={prefsEditable}
@@ -331,6 +335,19 @@ export function ProjectPreferences({
           depots={depots}
           editable={fleetEditable}
           onFleet={(d) => onFleet?.(d)}
+        />
+      ),
+    },
+    {
+      id: "spares",
+      group: "vehicles",
+      title: "prefs.spareTitle",
+      node: (
+        <SpareVehiclesSection
+          projectModes={project.modes}
+          preferences={preferences}
+          editable={prefsEditable}
+          onPreferences={setPrefs}
         />
       ),
     },
@@ -491,10 +508,10 @@ export function ProjectPreferences({
       : []),
     ...(mapData ? [{ id: "map-data", group: "project", title: "data.title", node: mapData } as const] : []),
     ...(imports
-      ? [{ id: "import", group: "project", title: "prefs.importTitle", node: imports } as const]
+      ? [{ id: "import", group: "files", title: "prefs.importTitle", node: imports } as const]
       : []),
     ...(mapExports
-      ? [{ id: "export", group: "project", title: "schematic.exportTitle", node: mapExports } as const]
+      ? [{ id: "export", group: "files", title: "schematic.exportTitle", node: mapExports } as const]
       : []),
   ];
   return <PreferencesLayout projectId={project.id} sections={sections} showSection={showSection} />;
@@ -503,6 +520,7 @@ export function ProjectPreferences({
 /** The groups of Project preferences, in the order the navigation lists them. */
 const GROUPS = [
   { id: "project", title: "prefs.project" },
+  { id: "scenarios", title: "scn2.title" },
   { id: "chat", title: "agentChat.tabShared" },
   { id: "network", title: "prefs.groupNetwork" },
   { id: "vehicles", title: "prefs.groupVehicles" },
@@ -510,6 +528,7 @@ const GROUPS = [
   { id: "time", title: "prefs.groupTime" },
   { id: "visuals", title: "prefs.groupVisuals" },
   { id: "assumptions", title: "prefs.groupAssumptions" },
+  { id: "files", title: "prefs.groupFiles" },
 ] as const satisfies readonly { id: string; title: MessageKey }[];
 
 type GroupId = (typeof GROUPS)[number]["id"];
@@ -522,8 +541,8 @@ interface PrefSection {
   node: ReactNode;
 }
 
-/** The group each project showed last, so saving the project (which draws the page anew) keeps it. */
-const lastGroup = new Map<string, GroupId>();
+/** The section each project showed last, so saving the project (which draws the page anew) keeps it. */
+const lastSection = new Map<string, string>();
 
 /** Purpose: text for searching: lower case, without accents, spaces collapsed. */
 function searchText(text: string, language: string): string {
@@ -531,9 +550,10 @@ function searchText(text: string, language: string): string {
 }
 
 /**
- * Purpose: Project preferences one group at a time, with a navigation of the groups and their sections (a side
- * column on wide screens, a row along the top on phones) and a search through the text of every section. Every
- * section stays drawn while hidden, so what is typed in one is kept when the planner moves to another group.
+ * Purpose: Project preferences one section at a time, like the Tables tab: a navigation of the groups with the
+ * open group's sections beneath it (a side column on wide screens, two rows of buttons along the top on phones),
+ * and a search through the text of every section. Opening a group shows its first section. Every section stays
+ * drawn while hidden, so what is typed in one is kept when the planner moves to another.
  */
 function PreferencesLayout({
   projectId,
@@ -542,11 +562,11 @@ function PreferencesLayout({
 }: {
   projectId: string;
   sections: readonly PrefSection[];
-  /** Set to a function that shows one section: its group, scrolled to it. */
+  /** Set to a function that shows one section. */
   showSection?: MutableRefObject<((id: string) => void) | null>;
 }) {
   const { t, language } = useI18n();
-  const [group, setGroupState] = useState<GroupId>(() => lastGroup.get(projectId) ?? "project");
+  const [chosen, setChosen] = useState<string>(() => lastSection.get(projectId) ?? sections[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<ReadonlySet<string>>(() => new Set());
   const scroller = useRef<HTMLDivElement>(null);
@@ -555,6 +575,9 @@ function PreferencesLayout({
   const searchId = useId();
   const needle = searchText(query, language);
   const searching = needle !== "";
+  // The section on show: the one chosen, else the first (a section can go, such as Import on a phone).
+  const current = sections.find((s) => s.id === chosen) ?? sections[0];
+  const group = current?.group ?? "project";
 
   // Which sections hold the searched text, read from the drawn sections so it works in every language. Runs after
   // every render, as a section's text changes with the project's values; the set is only replaced when it differs.
@@ -564,7 +587,7 @@ function PreferencesLayout({
     const found = new Set<string>();
     for (const s of sections) {
       const el = bodies.current.get(s.id);
-      if (el && searchText(el.textContent ?? "", language).includes(needle)) found.add(s.id);
+      if (el && holdsWords(searchText(el.textContent ?? "", language), needle)) found.add(s.id);
     }
     setMatches((old) => (old.size === found.size && [...found].every((id) => old.has(id)) ? old : found));
   });
@@ -574,33 +597,58 @@ function PreferencesLayout({
     const start = top.current;
     if (box && start && box.scrollTop > start.offsetTop) box.scrollTop = start.offsetTop;
   };
-  const setGroup = (g: GroupId) => {
-    lastGroup.set(projectId, g);
-    setGroupState(g);
+  const choose = (id: string) => {
+    lastSection.set(projectId, id);
+    setChosen(id);
     setQuery("");
     toTop();
   };
-  const jump = (id: string) => {
-    bodies.current.get(id)?.parentElement?.scrollIntoView({ block: "start" });
+  const groupSections = (g: GroupId) => sections.filter((s) => s.group === g);
+  const openGroup = (g: GroupId) => {
+    const first = groupSections(g)[0];
+    if (first) choose(first.id);
   };
   useEffect(() => {
     if (!showSection) return;
     showSection.current = (id: string) => {
-      const s = sections.find((x) => x.id === id);
-      if (!s) return;
-      setGroup(s.group);
-      // After the group is drawn.
-      requestAnimationFrame(() => jump(id));
+      if (sections.some((x) => x.id === id)) choose(id);
     };
   });
-  const shown = (s: PrefSection) => (searching ? matches.has(s.id) : s.group === group);
+  const shown = (s: PrefSection) => (searching ? matches.has(s.id) : s.id === current?.id);
   const count = (g: GroupId) => sections.filter((s) => s.group === g && matches.has(s.id)).length;
   const groupTitle = (g: GroupId) => t(GROUPS.find((x) => x.id === g)!.title);
+  const groups = GROUPS.filter((g) => groupSections(g.id).length > 0);
+  const sectionButton = (s: PrefSection, phone: boolean) => {
+    const here = !searching && s.id === current?.id;
+    return (
+      <button
+        type="button"
+        aria-current={here ? "true" : undefined}
+        onClick={() => choose(s.id)}
+        className={
+          phone
+            ? `flex min-h-9 items-center whitespace-nowrap rounded-full border px-3 text-sm ${
+                here
+                  ? "border-blue-300 bg-blue-50 font-semibold text-blue-800"
+                  : "border-slate-300 bg-white text-slate-700"
+              }`
+            : `block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm ${
+                here
+                  ? "border-s-2 border-slate-800 -ms-px font-semibold text-slate-900"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`
+        }
+      >
+        {t(s.title)}
+      </button>
+    );
+  };
 
   const paramSearch = useMemo(
     () => ({ search: needle, searchText: (text: string) => searchText(text, language) }),
     [needle, language],
   );
+  const open = searching ? [] : groupSections(group);
   return (
     <ParamSearch.Provider value={paramSearch}>
       <div ref={scroller} className="h-full overflow-y-auto bg-slate-50">
@@ -630,53 +678,56 @@ function PreferencesLayout({
                 />
               </div>
               <ul className="m-0 mt-2 flex list-none gap-1.5 overflow-x-auto p-0 pb-1 md:mt-3 md:flex-col md:gap-0.5 md:overflow-visible md:pb-0">
-                {GROUPS.filter((g) => g.id !== "chat" || sections.some((s) => s.group === "chat")).map(
-                  (g) => {
-                    const current = !searching && g.id === group;
-                    const n = searching ? count(g.id) : 0;
-                    return (
-                      <li key={g.id} className="shrink-0">
-                        <button
-                          type="button"
-                          aria-current={current ? "true" : undefined}
-                          onClick={() => setGroup(g.id)}
-                          className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
-                            current
-                              ? "border-slate-800 bg-slate-800 font-semibold text-white"
-                              : searching && n === 0
-                                ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
-                                : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
-                          }`}
-                        >
-                          <span className="flex-1">{t(g.title)}</span>
-                          {searching && n > 0 && (
-                            <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
-                              {n}
-                            </span>
-                          )}
-                        </button>
-                        {current && (
-                          <ul className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block">
-                            {sections
-                              .filter((s) => s.group === g.id)
-                              .map((s) => (
-                                <li key={s.id}>
-                                  <button
-                                    type="button"
-                                    onClick={() => jump(s.id)}
-                                    className="block min-h-9 w-full rounded-e-lg px-3 py-1.5 text-start text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                                  >
-                                    {t(s.title)}
-                                  </button>
-                                </li>
-                              ))}
-                          </ul>
+                {groups.map((g) => {
+                  const here = !searching && g.id === group;
+                  const n = searching ? count(g.id) : 0;
+                  return (
+                    <li key={g.id} className="shrink-0">
+                      <button
+                        type="button"
+                        aria-current={here ? "true" : undefined}
+                        onClick={() => openGroup(g.id)}
+                        className={`flex min-h-10 w-full items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-start text-sm md:rounded-lg md:border-0 md:px-3 md:whitespace-normal ${
+                          here
+                            ? "border-slate-800 bg-slate-800 font-semibold text-white"
+                            : searching && n === 0
+                              ? "border-slate-200 bg-white text-slate-400 md:bg-transparent"
+                              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-100 md:bg-transparent"
+                        }`}
+                      >
+                        <span className="flex-1">{t(g.title)}</span>
+                        {searching && n > 0 && (
+                          <span className="rounded-full bg-blue-100 px-2 text-xs font-semibold text-blue-800">
+                            {n}
+                          </span>
                         )}
-                      </li>
-                    );
-                  },
-                )}
+                      </button>
+                      {here && groupSections(g.id).length > 1 && (
+                        <ul
+                          aria-label={t(g.title)}
+                          className="m-0 hidden list-none border-s border-slate-200 py-1 ps-0 ms-3 md:block"
+                        >
+                          {groupSections(g.id).map((s) => (
+                            <li key={s.id}>{sectionButton(s, false)}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
+              {open.length > 1 && (
+                <ul
+                  aria-label={groupTitle(group)}
+                  className="m-0 mt-1 flex list-none gap-1.5 overflow-x-auto p-0 pb-1 md:hidden"
+                >
+                  {open.map((s) => (
+                    <li key={s.id} className="shrink-0">
+                      {sectionButton(s, true)}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </nav>
             <div className="min-w-0 max-w-3xl flex-1">
               {searching && matches.size === 0 && (
@@ -792,6 +843,62 @@ function ShareField({
         {reason}
       </div>
     </div>
+  );
+}
+
+/**
+ * Purpose: the spare vehicles each mode of the project keeps on top of those in service at the peak, as a share
+ * of them, with the assumption library's value beside each and a way back to it. The fleet of Tables →
+ * Timetables counts them.
+ */
+function SpareVehiclesSection({
+  projectModes,
+  preferences,
+  editable,
+  onPreferences,
+}: {
+  projectModes: readonly string[];
+  preferences: PreferencesDoc | null;
+  editable: boolean;
+  onPreferences: (doc: PreferencesDoc) => void;
+}) {
+  const { t } = useI18n();
+  const modeLabel = useModeLabel();
+  return (
+    <section
+      aria-labelledby="pp-spares"
+      className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-6"
+    >
+      <h2 id="pp-spares" className="caps m-0">
+        {t("prefs.spareTitle")}
+      </h2>
+      <p className="mt-1 text-sm text-slate-600">{t("prefs.spareIntro")}</p>
+      <div className="mt-2 flex flex-col gap-1">
+        {projectModes.map((m) => {
+          const id = prefId(SPARE_PREF, m);
+          return (
+            <ShareField
+              key={m}
+              label={modeLabel(m)}
+              library={paramValue(SPARE_PREF, m, undefined)[1]}
+              max={1}
+              value={prefValue(preferences, id)}
+              editable={editable}
+              onChange={(v) => onPreferences(withPref(preferences, id, v))}
+              reason={
+                <ReasonField
+                  valueId={id}
+                  preferences={preferences}
+                  editable={editable}
+                  onPreferences={onPreferences}
+                />
+              }
+            />
+          );
+        })}
+      </div>
+      {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
+    </section>
   );
 }
 

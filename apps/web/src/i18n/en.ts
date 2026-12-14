@@ -1,3 +1,6 @@
+import { demandSimpleEn } from "./demand-simple/en";
+import { scenariosUiEn } from "./scenarios-ui/en";
+import { prefsPagesEn } from "./prefs-pages/en";
 import { editorsEn } from "./editors/en";
 import { cargoBikeEn } from "./cargo-bike/en";
 import { commentsEn } from "./comments/en";
@@ -300,6 +303,8 @@ export const en = {
   "drawing.scenarios": "saved scenarios",
   "drawing.benefits": "benefit formulas",
   "drawing.regions": "regions",
+  "drawing.population_import": "population import",
+  "drawing.population_upload": "population file",
 
   "tab.label": "Project",
   "tab.simulator": "Sim Lab",
@@ -392,7 +397,7 @@ export const en = {
   "prefs.checkAsFound": "As the check finds it",
   "prefs.checkOff": "Off",
   "prefs.checkRecommendation": "Recommendation",
-  "prefs.customTitle": "Your own rules",
+  "prefs.customTitle": "Custom rules",
   "prefs.customIntro":
     "Rules the project makes itself: what to measure, for which mode, the minimum or maximum, and how Checks shows a break of it.",
   "prefs.customName": "Name of the rule",
@@ -653,6 +658,9 @@ export const en = {
   ...mapLayersEn,
   ...otherProjectsEn,
   ...storyEn,
+  ...demandSimpleEn,
+  ...scenariosUiEn,
+  ...prefsPagesEn,
   ...pluginAdminEn,
   ...layoutEn,
   ...simlabEn,

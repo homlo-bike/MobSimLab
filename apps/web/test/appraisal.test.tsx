@@ -88,6 +88,17 @@ import {
 } from "../src/features/appraisal/confidence";
 import { renderWithJobs } from "./withJobs";
 
+// The demand model always uses its automatic hexagons; these tests give their own zones instead, so the
+// numbers stay small and known.
+vi.mock("../src/features/demand/zones", async (original) => {
+  const m = await original<typeof import("../src/features/demand/zones")>();
+  return {
+    ...m,
+    activeZones: (doc: import("../src/features/demand/zones").DemandDoc | null, auto: unknown[]) =>
+      doc?.source === "own" ? (doc.zones ?? []) : auto,
+  };
+});
+
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
 afterEach(cleanup);
@@ -1754,10 +1765,8 @@ describe("appraisal section", () => {
     expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
     // The growth scenarios, the core ratio next to the full one and the value for money category.
-    expect(screen.getByText("High economic growth: ridership and value of time grow faster")).toBeTruthy();
-    expect(
-      screen.getByText("Low economic growth: ridership and value of time grow more slowly"),
-    ).toBeTruthy();
+    expect(screen.getByText("High growth")).toBeTruthy();
+    expect(screen.getByText("Low growth")).toBeTruthy();
     expect(screen.getAllByText("Benefit-cost ratio, core").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/ · Core: /).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/^Value for money: .+ \(UK DfT categories\)$/).length).toBeGreaterThan(0);

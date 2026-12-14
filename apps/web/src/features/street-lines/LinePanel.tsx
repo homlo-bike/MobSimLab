@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import { useEngineText } from "../../i18n/engine";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useState } from "react";
@@ -127,6 +128,8 @@ function clock(s: number): string {
 
 interface Props {
   lineName: string;
+  /** The saved line's id, for its scenarios; absent while the line is not saved yet. */
+  lineId?: string | null;
   /** The planner's notes on the line (reasoning, sources). */
   lineNote?: string;
   /** The line's colour (#rrggbb). */
@@ -408,6 +411,9 @@ export function LinePanel(props: Props) {
           className="h-9 w-10 rounded border border-slate-300"
         />
       </div>
+      {props.lineId && (
+        <ScenarioField object={{ kind: "street-lines", list: "lines", key: props.lineId }} className="mt-0" />
+      )}
       <Notes value={props.lineNote} onChange={a.setNote} />
       <div className="flex flex-col gap-1">
         <label className="flex flex-col gap-1">

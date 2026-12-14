@@ -1,3 +1,6 @@
+import { demandSimpleVi } from "./demand-simple/vi";
+import { scenariosUiVi } from "./scenarios-ui/vi";
+import { prefsPagesVi } from "./prefs-pages/vi";
 import { roadVi } from "./road/vi";
 import { adviceVi } from "./advice/vi";
 import { calendarVi } from "./calendar/vi";
@@ -304,6 +307,9 @@ export const vi: Messages = {
   "drawing.benefits": "công thức lợi ích",
   "drawing.regions": "khu vực",
 
+  "drawing.population_import": "nhập dân số",
+
+  "drawing.population_upload": "tệp dân số",
   "tab.label": "Dự án",
   "tab.simulator": "Sim Lab",
   "tab.create": "Tạo",
@@ -658,5 +664,8 @@ export const vi: Messages = {
   ...storyVi,
   ...layoutVi,
   ...simlabVi,
+  ...demandSimpleVi,
+  ...scenariosUiVi,
+  ...prefsPagesVi,
   ...pluginAdminVi,
 };

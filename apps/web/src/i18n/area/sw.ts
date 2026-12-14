@@ -38,6 +38,8 @@ export const areaSw = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Rudi kwenye ramani",
   "aw.confirm.save": "Hifadhi na upakue MB {mb}",
+  "aw.confirm.toGeofabrik":
+    "Poligoni sasa ni kubwa kuliko km² {max}, kwa hivyo data ya ramani inatoka Geofabrik badala ya Overpass: upakuaji wa kila nchi inayofikiwa na poligoni, uliokatwa kulingana nazo.",
   "aw.select": "Chagua eneo",
   "aw.selectHint": "Chora mipaka ya mradi kwenye ramani. Data ya ramani hupakuliwa ndani yake tu.",
   "aw.change": "Badilisha eneo",

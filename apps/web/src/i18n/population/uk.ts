@@ -54,6 +54,11 @@ export const populationUk = {
   "pop.upload.modeZones": "Значення за ідентифікатором зони",
   "pop.upload.lonField": "Стовпець довготи або x",
   "pop.upload.latField": "Стовпець широти або y",
+  "pop.upload.spread": "Розподілити кожну точку на (м)",
+  "pop.upload.spreadHint":
+    "Люди кожної точки розподіляються на цій відстані, по будівлях там, де вони є в даних карти, щоб зони охоплення враховували частку всередині них.",
+  "pop.upload.radiusField": "Стовпець радіуса (необов’язково)",
+  "pop.upload.householdSize": "Розмір домогосподарства",
   "pop.upload.zoneColumn": "Стовпець ідентифікатора зони",
   "pop.upload.zonesLayer": "Зони для з’єднання",
   "pop.upload.noZones": "Спершу завантажте зони GeoJSON з полем ідентифікатора зони.",

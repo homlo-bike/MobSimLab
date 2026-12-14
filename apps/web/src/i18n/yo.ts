@@ -1,3 +1,6 @@
+import { demandSimpleYo } from "./demand-simple/yo";
+import { scenariosUiYo } from "./scenarios-ui/yo";
+import { prefsPagesYo } from "./prefs-pages/yo";
 import { roadYo } from "./road/yo";
 import { adviceYo } from "./advice/yo";
 import { calendarYo } from "./calendar/yo";
@@ -304,6 +307,9 @@ export const yo: Messages = {
   "drawing.benefits": "àwọn àgbékalẹ̀ àǹfààní",
   "drawing.regions": "àwọn agbègbè",
 
+  "drawing.population_import": "ìgbéwọlé iye ènìyàn",
+
+  "drawing.population_upload": "fáìlì iye ènìyàn",
   "tab.label": "Iṣẹ́ àkànṣe",
   "tab.simulator": "Sim Lab",
   "tab.create": "Ṣẹ̀dá",
@@ -661,5 +667,8 @@ export const yo: Messages = {
   ...storyYo,
   ...layoutYo,
   ...simlabYo,
+  ...demandSimpleYo,
+  ...scenariosUiYo,
+  ...prefsPagesYo,
   ...pluginAdminYo,
 };

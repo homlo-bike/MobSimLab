@@ -38,6 +38,8 @@ export const areaIg = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Laghachi na maapụ",
   "aw.confirm.save": "Chekwaa ma budata MB {mb}",
+  "aw.confirm.toGeofabrik":
+    "Poligọn dị ugbu a karịrị {max} km², ya mere data maapụ si na Geofabrik kama Overpass: ibudata obodo ọ bụla poligọn ndị ahụ na-eru, nke e bepụrụ n’ihe ha.",
   "aw.select": "Họrọ mpaghara",
   "aw.selectHint": "See oke ọrụ ahụ na maapụ. A na-ebudata data maapụ naanị n'ime ha.",
   "aw.change": "Gbanwee mpaghara",

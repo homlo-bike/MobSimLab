@@ -190,6 +190,8 @@ const featureLine = z.tuple([
     .string()
     .regex(/^(?:[0-9a-f]{2}){5,}$/)
     .max(4_000_000),
+  // A point's spread radius, metres (files written before it have none).
+  z.number().min(0).max(5_000).nullable().optional(),
 ]);
 
 const osmFile = z.object({
@@ -630,14 +632,22 @@ export class MslabFetchedService {
       };
       let after = -1;
       for (;;) {
-        const feats = await sql<{ n: number; zone_id: string | null; people: number; g: string }>`
-          SELECT n, zone_id, people, encode(ST_AsBinary(geom), 'hex') AS g
+        const feats = await sql<{
+          n: number;
+          zone_id: string | null;
+          people: number;
+          g: string;
+          spread_m: number | null;
+        }>`
+          SELECT n, zone_id, people, encode(ST_AsBinary(geom), 'hex') AS g, spread_m
           FROM geo.population_feature WHERE layer_id = ${l.id} AND n > ${after}
           ORDER BY n LIMIT 5000`.execute(this.db);
         if (!feats.rows.length) break;
         after = feats.rows[feats.rows.length - 1]!.n;
         for (const f of feats.rows) {
-          const line = JSON.stringify([f.n, f.zone_id, f.people, f.g]);
+          const line = JSON.stringify(
+            f.spread_m ? [f.n, f.zone_id, f.people, f.g, f.spread_m] : [f.n, f.zone_id, f.people, f.g],
+          );
           if (bytes + line.length > FETCHED_CHUNK_BYTES) flush();
           lines.push(line);
           bytes += line.length + 1;
@@ -802,13 +812,15 @@ export class MslabFetchedService {
             const batch = feats.slice(i, i + 1000);
             try {
               await sql`
-                INSERT INTO geo.population_feature (layer_id, n, zone_id, people, geom)
-                SELECT ${row.id}::uuid, v.n, v.zone_id, v.people, ST_SetSRID(ST_GeomFromWKB(decode(v.g, 'hex')), 4326)
+                INSERT INTO geo.population_feature (layer_id, n, zone_id, people, geom, spread_m)
+                SELECT ${row.id}::uuid, v.n, v.zone_id, v.people, ST_SetSRID(ST_GeomFromWKB(decode(v.g, 'hex')), 4326),
+                  v.spread_m
                 FROM (VALUES ${sql.join(
                   batch.map(
-                    (f) => sql`(${f[0]}::integer, ${f[1]}::text, ${f[2]}::double precision, ${f[3]}::text)`,
+                    (f) =>
+                      sql`(${f[0]}::integer, ${f[1]}::text, ${f[2]}::double precision, ${f[3]}::text, ${f[4] ?? null}::real)`,
                   ),
-                )}) AS v (n, zone_id, people, g)`.execute(tx);
+                )}) AS v (n, zone_id, people, g, spread_m)`.execute(tx);
             } catch {
               throw notValid();
             }

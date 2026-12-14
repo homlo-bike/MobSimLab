@@ -13,6 +13,8 @@ export const geodataFa = {
   "data.dataDate": "داده‌های {date}",
   "data.outside":
     "نقشه اکنون از محدودهٔ درون‌ریزی‌شده بیرون می‌زند. برای درون‌ریزی محدودهٔ تازه، به‌روزرسانی کنید.",
+  "data.mainRoadsOnly":
+    "در {n} بخش از ناحیهٔ با جزئیات کامل، داده‌های نقشهٔ واردشده فقط راه‌های اصلی دارد: {list}. آنجا پروندهٔ کامل‌تری وارد کنید.",
   "data.method": "گرفتن داده از",
   "data.method.overpass": "Overpass (محدوده‌ها تا {max} کیلومتر مربع)",
   "data.method.geofabrik": "Geofabrik",

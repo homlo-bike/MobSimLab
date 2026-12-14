@@ -281,6 +281,8 @@ export interface DB {
     doc: ColumnType<unknown, string, string>;
     tools: ColumnType<string[], string[] | undefined, string[]>;
     updated_at: Generated<Date>;
+    /** A file the part proposes to upload (a population file), until the person decides (migration 0044). */
+    file: ColumnType<Buffer | null, Buffer | null | undefined, Buffer | null>;
   };
   "agent.token": {
     token_hash: Buffer;
@@ -412,6 +414,8 @@ export interface DB {
     zone_id: string | null;
     people: number;
     geom: ColumnType<unknown, never, never>;
+    /** Metres a point's people are spread over (migration 0044); null or 0: the cell holding it. */
+    spread_m: ColumnType<number | null, number | null | undefined, number | null>;
   };
   "simulation.run": {
     id: Generated<string>;

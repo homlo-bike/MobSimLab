@@ -4,7 +4,7 @@
  * with Pause and Stop, the project's saved simulations, and the panel of a saved simulation with its results and
  * the replay of any time of any day of the simulation years.
  */
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { type EngineMsg, engineErrorText, useEngineText } from "../../i18n/engine";
@@ -682,6 +682,17 @@ function SimulationPanel({
   onRemoved: (id: string) => void;
 }) {
   const { t } = useI18n();
+  // One loader per street peak, so the player does not load the replay again each time the page draws (O30).
+  const loaders = useRef(new Map<string, () => Promise<Replay>>());
+  const peakLoader = (peak: string) => {
+    const key = `${sim.id}:${peak}`;
+    let f = loaders.current.get(key);
+    if (!f) {
+      f = () => api.part<Replay>(sim.id, `road-${peak}`);
+      loaders.current.set(key, f);
+    }
+    return f;
+  };
   const id = useId();
   const stepName = useStepName();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -841,7 +852,7 @@ function SimulationPanel({
           )}
           {r?.parts.includes(`road-${peak}`) && (
             <ReplayPlayer
-              load={() => api.part<Replay>(sim.id, `road-${peak}`)}
+              load={peakLoader(peak)}
               map={map}
               visuals={vehicleVisualsFrom({ values: {}, visuals: preferences?.visuals })}
               title={t("simlab.replay")}
@@ -931,7 +942,7 @@ function MovementReplay({
   const [stopped, setStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
   // The same findings for the plan: the lines and timetables they come from show them too.
   const setFindings = useSetSimulationFindings();
-  const load = async (): Promise<Replay | null> => {
+  const loadNow = async (): Promise<Replay | null> => {
     if (!part) return null;
     const rail = await api.part<RailReplay>(sim.id, part);
     const built = await buildDrawn(railway, undefined, undefined, preferences?.values, cal);
@@ -970,6 +981,12 @@ function MovementReplay({
     setStopped(out.stopped);
     return out.replay;
   };
+  // One loader per part shown: a new function on every render made the player load the replay again each time
+  // the page drew anew (O30). The player is made again for another part or time (its key).
+  const latest = useRef(loadNow);
+  latest.current = loadNow;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- a new part loads anew; the rest is read when it loads
+  const load = useCallback(() => latest.current(), [part]);
   return (
     <section aria-labelledby={`${id}-replay`} className="space-y-2">
       <h3 id={`${id}-replay`} className="caps">

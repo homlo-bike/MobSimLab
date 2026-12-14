@@ -15,6 +15,7 @@ import {
 import type { LaneEngine, LaneEngineLoader, LaneGeometry } from "../src/features/street-setup/lanes";
 import { StreetSetupEditor } from "../src/features/street-setup/StreetSetupEditor";
 import { overviewCells } from "../src/features/street-layout/overview";
+import { PLAIN_STREET_COLOR } from "../src/features/street-layout/layers";
 import { StreetLayoutLayer } from "../src/features/street-layout/StreetLayoutLayer";
 import {
   layoutOf,
@@ -1035,6 +1036,20 @@ describe("The street layout on every map tab", () => {
     });
     unmount();
     expect(sources.has("st-lanes")).toBe(false);
+  });
+
+  it("draws the street lines in one grey outside the GIS tab, without the priority colours (O23)", () => {
+    const { map } = fakeMap(14);
+    const m = map as unknown as { addLayer: (l: { id: string; paint?: Record<string, unknown> }) => void };
+    const add = m.addLayer;
+    const specs: { id: string; paint?: Record<string, unknown> }[] = [];
+    m.addLayer = (l) => {
+      specs.push(l);
+      add(l);
+    };
+    render(<StreetLayoutLayer map={map} setups={[]} loadInfos={async () => () => []} loadLanes={NO_LANES} />);
+    for (const id of ["st-tunnels", "st-streets", "st-bridges"])
+      expect(specs.find((l) => l.id === id)!.paint!["line-color"]).toBe(PLAIN_STREET_COLOR);
   });
 
   it("reads the street lines of the whole view from the project's import when zoomed out, with bridges and tunnels", async () => {

@@ -96,6 +96,14 @@ describe("project area polygons", () => {
     expect(r.body.limitBytes).toBe(1000 * 1024 * 1024);
     expect(r.body.overLimit).toBe(false);
     expect(r.body.polygons.map((p: { id: string }) => p.id)).toEqual(["a1", "a2"]);
+    // The corridor is larger than Overpass is used for: the data would come from Geofabrik. Editing an area of
+    // Damascus alone (Overpass) into this one says so, to warn before saving (O69).
+    expect(r.body.osm).toMatchObject({ method: "geofabrik", overpassMaxKm2: 400 });
+    const grown = await as("bob").post("/api/area/estimate", {
+      polygons: [damascus, corridor],
+      previous: [damascus],
+    });
+    expect(grown.body.osm).toMatchObject({ method: "geofabrik", previousMethod: "overpass" });
     expect(
       (await as("bob").post("/api/area/estimate", { polygons: [{ ...damascus, detail: "x" }] })).status,
     ).toBe(400);

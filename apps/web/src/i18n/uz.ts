@@ -1,3 +1,6 @@
+import { demandSimpleUz } from "./demand-simple/uz";
+import { scenariosUiUz } from "./scenarios-ui/uz";
+import { prefsPagesUz } from "./prefs-pages/uz";
 import { roadUz } from "./road/uz";
 import { adviceUz } from "./advice/uz";
 import { calendarUz } from "./calendar/uz";
@@ -308,6 +311,9 @@ export const uz: Messages = {
   "drawing.benefits": "foyda formulalari",
   "drawing.regions": "hududlar",
 
+  "drawing.population_import": "aholi importi",
+
+  "drawing.population_upload": "aholi fayli",
   "tab.label": "Loyiha",
   "tab.simulator": "Sim Lab",
   "tab.create": "Yaratish",
@@ -400,7 +406,7 @@ export const uz: Messages = {
   "prefs.checkAsFound": "Tekshiruv topganidek",
   "prefs.checkOff": "O‘chiq",
   "prefs.checkRecommendation": "Tavsiya",
-  "prefs.customTitle": "O‘z qoidalaringiz",
+  "prefs.customTitle": "Oʻz qoidalaringiz",
   "prefs.customIntro":
     "Loyiha o‘zi tuzadigan qoidalar: nima o‘lchanadi, qaysi transport turi uchun, eng kam yoki eng ko‘p qiymat va tekshiruvlar buzilishni qanday ko‘rsatadi.",
   "prefs.customName": "Qoida nomi",
@@ -669,5 +675,8 @@ export const uz: Messages = {
   ...storyUz,
   ...layoutUz,
   ...simlabUz,
+  ...demandSimpleUz,
+  ...scenariosUiUz,
+  ...prefsPagesUz,
   ...pluginAdminUz,
 };

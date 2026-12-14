@@ -30,7 +30,7 @@ const api = { update: async () => project, valueHistory: async () => [] } as unk
 const headings = () => screen.queryAllByRole("heading", { level: 2 }).map((h) => h.textContent);
 
 describe("Project preferences navigation", () => {
-  it("shows one group at a time and keeps the others out of the way", () => {
+  it("shows one section at a time and lists the open group's sections", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => new Response("{}", { status: 503 })),
@@ -38,14 +38,41 @@ describe("Project preferences navigation", () => {
     render(
       <ProjectPreferences api={api} project={project} onSaved={() => {}} preferences={{ values: {} }} />,
     );
-    expect(headings()).toContain("Project");
-    expect(headings()).toContain("Currency");
-    expect(headings()).not.toContain("Design rules per mode");
+    expect(headings()).toEqual(["Project"]);
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Currency" })[0]!);
+    expect(headings()).toEqual(["Currency"]);
+    expect(screen.getAllByRole("button", { name: "Currency" })[0]!.getAttribute("aria-current")).toBe("true");
 
     fireEvent.click(screen.getByRole("button", { name: "Network design" }));
     expect(screen.getByRole("button", { name: "Network design" }).getAttribute("aria-current")).toBe("true");
-    expect(headings()).toEqual(expect.arrayContaining(["Design rules per mode", "Switches", "Stations"]));
-    expect(headings()).not.toContain("Currency");
+    expect(headings()).toEqual(["Design rules per mode"]);
+    fireEvent.click(screen.getAllByRole("button", { name: "Custom rules" })[0]!);
+    expect(headings()).toEqual(["Custom rules"]);
+    expect(screen.getByText(/^Rules the project makes itself/)).toBeTruthy();
+  });
+
+  it("has no plugins section and keeps spare vehicles under Vehicles and fleet", () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 503 })),
+    );
+    const saved: PreferencesDoc[] = [];
+    render(
+      <ProjectPreferences
+        api={api}
+        project={project}
+        onSaved={() => {}}
+        preferences={{ values: {} }}
+        onPreferences={(d) => saved.push(d)}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Plugins" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Vehicles and fleet" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Spare vehicles" })[0]!);
+    expect(headings()).toEqual(["Spare vehicles"]);
+    fireEvent.change(screen.getByLabelText("Tram"), { target: { value: "20" } });
+    expect(saved.at(-1)?.values["mode.spare_share.tram"]).toBe(0.2);
   });
 
   it("lists the project chat in its own Chat group, and has no Chat group without it", () => {
@@ -97,6 +124,18 @@ describe("Project preferences navigation", () => {
         selector: "input",
       }),
     ).toBeTruthy();
+
+    // Words in any order, and as part of longer words: the timetable's "Longest wait at a terminal" finds the
+    // parameter "Longest a vehicle waits at a terminal…" (O77).
+    for (const words of ["terminal", "Terminal wait", "Longest wait at a terminal"]) {
+      fireEvent.change(screen.getByLabelText("Search preferences"), { target: { value: words } });
+      expect(headings(), words).toContain("All parameters");
+      expect(
+        screen.getByLabelText(/^Longest a vehicle waits at a terminal for its next trip/, {
+          selector: "input",
+        }),
+      ).toBeTruthy();
+    }
 
     fireEvent.change(screen.getByLabelText("Search preferences"), { target: { value: "zzzz nothing" } });
     expect(screen.getByRole("status").textContent).toBe("Nothing matches “zzzz nothing”.");

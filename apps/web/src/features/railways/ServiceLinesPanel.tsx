@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import { useEngineText } from "../../i18n/engine";
 import { useEffect, useState } from "react";
 import { CommentBadge, ObjectComments } from "../comments/Comments";
@@ -506,6 +507,7 @@ function LineEditor({
           className="h-8 w-10 rounded border border-slate-300"
         />
       </div>
+      <ScenarioField object={{ kind: "railway", list: "lines", key: l.id }} className="mt-0" />
 
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-slate-600">{t("rail.line.stops")}</span>

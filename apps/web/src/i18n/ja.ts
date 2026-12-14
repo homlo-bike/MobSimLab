@@ -1,3 +1,6 @@
+import { demandSimpleJa } from "./demand-simple/ja";
+import { scenariosUiJa } from "./scenarios-ui/ja";
+import { prefsPagesJa } from "./prefs-pages/ja";
 import { roadJa } from "./road/ja";
 import { adviceJa } from "./advice/ja";
 import { calendarJa } from "./calendar/ja";
@@ -303,6 +306,9 @@ export const ja: Messages = {
   "drawing.benefits": "便益の計算式",
   "drawing.regions": "地域",
 
+  "drawing.population_import": "人口のインポート",
+
+  "drawing.population_upload": "人口ファイル",
   "tab.label": "プロジェクト",
   "tab.simulator": "Sim Lab",
   "tab.create": "作成",
@@ -656,5 +662,8 @@ export const ja: Messages = {
   ...storyJa,
   ...layoutJa,
   ...simlabJa,
+  ...demandSimpleJa,
+  ...scenariosUiJa,
+  ...prefsPagesJa,
   ...pluginAdminJa,
 };

@@ -1,3 +1,6 @@
+import { demandSimpleSw } from "./demand-simple/sw";
+import { scenariosUiSw } from "./scenarios-ui/sw";
+import { prefsPagesSw } from "./prefs-pages/sw";
 import { roadSw } from "./road/sw";
 import { adviceSw } from "./advice/sw";
 import { calendarSw } from "./calendar/sw";
@@ -305,6 +308,9 @@ export const sw: Messages = {
   "drawing.benefits": "fomula za manufaa",
   "drawing.regions": "maeneo",
 
+  "drawing.population_import": "uingizaji wa idadi ya watu",
+
+  "drawing.population_upload": "faili ya idadi ya watu",
   "tab.label": "Mradi",
   "tab.simulator": "Sim Lab",
   "tab.create": "Unda",
@@ -663,5 +669,8 @@ export const sw: Messages = {
   ...storySw,
   ...layoutSw,
   ...simlabSw,
+  ...demandSimpleSw,
+  ...scenariosUiSw,
+  ...prefsPagesSw,
   ...pluginAdminSw,
 };

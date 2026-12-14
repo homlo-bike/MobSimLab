@@ -1,3 +1,6 @@
+import { demandSimpleTr } from "./demand-simple/tr";
+import { scenariosUiTr } from "./scenarios-ui/tr";
+import { prefsPagesTr } from "./prefs-pages/tr";
 import { roadTr } from "./road/tr";
 import { adviceTr } from "./advice/tr";
 import { calendarTr } from "./calendar/tr";
@@ -306,6 +309,9 @@ export const tr: Messages = {
   "drawing.benefits": "fayda formülleri",
   "drawing.regions": "bölgeler",
 
+  "drawing.population_import": "nüfus içe aktarımı",
+
+  "drawing.population_upload": "nüfus dosyası",
   "tab.label": "Proje",
   "tab.simulator": "Sim Lab",
   "tab.create": "Oluştur",
@@ -663,5 +669,8 @@ export const tr: Messages = {
   ...storyTr,
   ...layoutTr,
   ...simlabTr,
+  ...demandSimpleTr,
+  ...scenariosUiTr,
+  ...prefsPagesTr,
   ...pluginAdminTr,
 };

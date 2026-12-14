@@ -12,6 +12,8 @@ export const geodataHa = {
   "data.imported": "An shigo da shi {date}",
   "data.dataDate": "bayanan {date}",
   "data.outside": "Zanen yanzu ya wuce yankin da aka shigo da shi. Sabunta don shigo da sabon yankin.",
+  "data.mainRoadsOnly":
+    "A sassa {n} na yankin cikakken bayani, bayanan taswirar da aka shigo da su suna da manyan hanyoyi kawai: {list}. Shigo da fayil mafi cikawa a can.",
   "data.method": "Samo bayanan daga",
   "data.method.overpass": "Overpass (yankuna har zuwa km² {max})",
   "data.method.geofabrik": "Geofabrik",

@@ -1,3 +1,6 @@
+import { demandSimpleIt } from "./demand-simple/it";
+import { scenariosUiIt } from "./scenarios-ui/it";
+import { prefsPagesIt } from "./prefs-pages/it";
 import { roadIt } from "./road/it";
 import { adviceIt } from "./advice/it";
 import { calendarIt } from "./calendar/it";
@@ -306,6 +309,9 @@ export const it: Messages = {
   "drawing.benefits": "le formule dei benefici",
   "drawing.regions": "le aree",
 
+  "drawing.population_import": "l’importazione della popolazione",
+
+  "drawing.population_upload": "il file della popolazione",
   "tab.label": "Progetto",
   "tab.simulator": "Sim Lab",
   "tab.create": "Crea",
@@ -663,5 +669,8 @@ export const it: Messages = {
   ...storyIt,
   ...layoutIt,
   ...simlabIt,
+  ...demandSimpleIt,
+  ...scenariosUiIt,
+  ...prefsPagesIt,
   ...pluginAdminIt,
 };

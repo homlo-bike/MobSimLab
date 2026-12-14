@@ -26,6 +26,8 @@ export interface ImportRun {
     rows?: Record<string, number>;
     tiles?: number;
     cellsWithoutData?: number;
+    /** Zoom-14 tiles "w,s,e,n" of the full-detail area where the imported data has main roads only. */
+    mainRoadsOnly?: string[];
     /** Notes on an uploaded elevation grid (English, from the API). */
     notes?: string[];
     /** How many pieces (Overpass tiles, regions, elevation cells) the import is made of. */

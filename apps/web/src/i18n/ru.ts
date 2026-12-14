@@ -1,3 +1,6 @@
+import { demandSimpleRu } from "./demand-simple/ru";
+import { scenariosUiRu } from "./scenarios-ui/ru";
+import { prefsPagesRu } from "./prefs-pages/ru";
 import { roadRu } from "./road/ru";
 import { adviceRu } from "./advice/ru";
 import { calendarRu } from "./calendar/ru";
@@ -307,6 +310,9 @@ export const ru: Messages = {
   "drawing.benefits": "формулы выгод",
   "drawing.regions": "районы",
 
+  "drawing.population_import": "импорт населения",
+
+  "drawing.population_upload": "файл населения",
   "tab.label": "Проект",
   "tab.simulator": "Sim Lab",
   "tab.create": "Создание",
@@ -666,5 +672,8 @@ export const ru: Messages = {
   ...storyRu,
   ...layoutRu,
   ...simlabRu,
+  ...demandSimpleRu,
+  ...scenariosUiRu,
+  ...prefsPagesRu,
   ...pluginAdminRu,
 };

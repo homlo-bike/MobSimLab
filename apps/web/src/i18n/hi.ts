@@ -1,3 +1,6 @@
+import { demandSimpleHi } from "./demand-simple/hi";
+import { scenariosUiHi } from "./scenarios-ui/hi";
+import { prefsPagesHi } from "./prefs-pages/hi";
 import { roadHi } from "./road/hi";
 import { adviceHi } from "./advice/hi";
 import { calendarHi } from "./calendar/hi";
@@ -306,6 +309,9 @@ export const hi: Messages = {
   "drawing.benefits": "लाभ के सूत्र",
   "drawing.regions": "क्षेत्र",
 
+  "drawing.population_import": "जनसंख्या आयात",
+
+  "drawing.population_upload": "जनसंख्या फ़ाइल",
   "tab.label": "प्रोजेक्ट",
   "tab.simulator": "Sim Lab",
   "tab.create": "बनाएँ",
@@ -661,5 +667,8 @@ export const hi: Messages = {
   ...storyHi,
   ...layoutHi,
   ...simlabHi,
+  ...demandSimpleHi,
+  ...scenariosUiHi,
+  ...prefsPagesHi,
   ...pluginAdminHi,
 };

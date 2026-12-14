@@ -1,3 +1,6 @@
+import { demandSimpleFa } from "./demand-simple/fa";
+import { scenariosUiFa } from "./scenarios-ui/fa";
+import { prefsPagesFa } from "./prefs-pages/fa";
 import { roadFa } from "./road/fa";
 import { adviceFa } from "./advice/fa";
 import { calendarFa } from "./calendar/fa";
@@ -303,6 +306,9 @@ export const fa: Messages = {
   "drawing.benefits": "فرمول‌های منافع",
   "drawing.regions": "مناطق",
 
+  "drawing.population_import": "واردسازی جمعیت",
+
+  "drawing.population_upload": "پروندهٔ جمعیت",
   "tab.label": "پروژه",
   "tab.simulator": "Sim Lab",
   "tab.create": "ساختن",
@@ -658,5 +664,8 @@ export const fa: Messages = {
   ...storyFa,
   ...layoutFa,
   ...simlabFa,
+  ...demandSimpleFa,
+  ...scenariosUiFa,
+  ...prefsPagesFa,
   ...pluginAdminFa,
 };

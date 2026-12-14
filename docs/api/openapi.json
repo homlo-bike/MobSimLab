@@ -95,6 +95,10 @@
       "description": "Results the browser worked out and saved with a project."
     },
     {
+      "name": "Schematic",
+      "description": "The network map's layout."
+    },
+    {
       "name": "Setup",
       "description": "The first-run setup wizard."
     },
@@ -17638,6 +17642,201 @@
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/schematic/layout": {
+      "post": {
+        "operationId": "SchematicLayout_start",
+        "tags": [
+          "Schematic"
+        ],
+        "summary": "Start the layout of a network map",
+        "description": "Body: `{ stations: [{ id, lonLat, notServing? }], edges: [{ from, to, lines: [{ id, color }] }] }`.\n\nWho may call it: Owners, Admins, Users and Viewers.",
+        "x-mobsimlab-action": "instance.read",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stations": {
+                    "minItems": 2,
+                    "maxItems": 5000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "lonLat": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": -180,
+                              "maximum": 180
+                            },
+                            {
+                              "type": "number",
+                              "minimum": -85,
+                              "maximum": 85
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "notServing": {
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "lonLat"
+                      ]
+                    }
+                  },
+                  "edges": {
+                    "minItems": 1,
+                    "maxItems": 20000,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "to": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "lines": {
+                          "minItems": 1,
+                          "maxItems": 200,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 200
+                              },
+                              "color": {
+                                "type": "string",
+                                "pattern": "^#?[0-9a-fA-F]{6}$"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "color"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to",
+                        "lines"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "stations",
+                  "edges"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "`{ key, status, positions?, error? }`; ask `GET /api/schematic/layout/{key}` until it is done.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/schematic/layout/{key}": {
+      "get": {
+        "operationId": "SchematicLayout_status",
+        "tags": [
+          "Schematic"
+        ],
+        "summary": "A network map layout started before",
+        "description": "Who may call it: Owners, Admins, Users and Viewers.",
+        "x-mobsimlab-action": "instance.read",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The key the start answered."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ key, status, positions?, error? }`; 404 when it is not kept (start it again).",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
           }
         },
         "security": [

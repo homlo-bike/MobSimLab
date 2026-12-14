@@ -85,6 +85,14 @@ function changedParam(p: LibraryParam, doc: PreferencesDoc | null): boolean {
  * The page's search (Project preferences): the text searched for and how the page prepares text for it. The
  * parameters section shows the group of a parameter it finds.
  */
+/**
+ * Purpose: whether a text, prepared for searching, holds every word searched for, in any order and as part of a
+ * longer word ("terminal wait" finds "waits at a terminal").
+ */
+export function holdsWords(text: string, search: string): boolean {
+  return search.split(" ").every((w) => text.includes(w));
+}
+
 export const ParamSearch = createContext<{ search: string; searchText: (text: string) => string }>({
   search: "",
   searchText: (text) => text.toLowerCase(),
@@ -124,9 +132,9 @@ export function ParametersSection({
   // Every parameter's name and id, so the page's search finds parameters of the groups not shown (Syria test,
   // B086: "Terminal wait" under Operations was not found), and the group of the first one found is shown.
   const terms = (p: LibraryParam) => `${paramLabel(language, p.id, p.label)} ${p.id}`;
-  const found = search ? shown.find((p) => searchText(terms(p)).includes(search)) : undefined;
+  const found = search ? shown.find((p) => holdsWords(searchText(terms(p)), search)) : undefined;
   useEffect(() => {
-    if (found && !params.some((p) => searchText(terms(p)).includes(search))) setGroup(found.group);
+    if (found && !params.some((p) => holdsWords(searchText(terms(p)), search))) setGroup(found.group);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- follows the search, not the group chosen since
   }, [search, found?.id]);
   return (
@@ -356,12 +364,15 @@ export function ParamField({
       {input}
       <div className="flex min-h-10 w-full flex-wrap items-center gap-x-2 text-sm text-slate-500">
         <span>{library}</span>
-        {/* On the line of the library's value, so the fields below do not move when it appears (Syria test, bug 7). */}
-        {outside && (
-          <span role="status" className="font-semibold text-amber-800">
-            {t("prefs.outsideRange")}
-          </span>
-        )}
+        {/* Always laid out, hidden until the value is outside the range, so the row keeps its height and the
+            fields below do not move when the warning appears (Syria test, bug 7; B007 retest). */}
+        <span
+          role={outside ? "status" : undefined}
+          aria-hidden={outside ? undefined : true}
+          className={`font-semibold text-amber-800 ${outside ? "" : "invisible"}`}
+        >
+          {t("prefs.outsideRange")}
+        </span>
         {fromAll !== undefined && <span>· {t("prefs.paramsFromAll")}</span>}
         {editable && own !== undefined && (
           <button

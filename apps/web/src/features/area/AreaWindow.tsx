@@ -903,6 +903,12 @@ export function AreaWindow({
                     mb: formatInt(addedMb),
                   })}
                 </p>
+                {est?.osm?.method === "geofabrik" && est.osm.previousMethod === "overpass" && (
+                  // Saving switches the import from Overpass to a Geofabrik download of each country (O69).
+                  <p className="mt-2 text-sm font-medium">
+                    {t("aw.confirm.toGeofabrik", { max: formatInt(est.osm.overpassMaxKm2) })}
+                  </p>
+                )}
                 {error && (
                   <p role="alert" className="mt-2 text-sm text-red-800">
                     {error}

@@ -126,79 +126,82 @@ export function SavedFilesSection({
         source={t("tab.preferences")}
         text={failed ? t("savedFiles.loadFailed") : null}
       />
-      <ul className="m-0 mt-3 list-none divide-y divide-slate-100 p-0">
-        {SAVED_DATA_IDS.map((id) => {
-          const row = rows?.get(id);
-          const always = ALWAYS_SAVED.has(id);
-          const on = savedIn(preferences, id);
-          const target = updateTarget(id);
-          const name = t(SAVED_DATA_NAMES[id]);
-          const size =
-            id === "viewerMap"
-              ? t("savedFiles.whenSaving")
-              : !row
-                ? "…"
-                : row.bytes > 0 || row.items > 0
-                  ? sizeText(row.bytes, language)
-                  : t("savedFiles.none");
-          const source = row?.sources.length ? row.sources.join(", ") : null;
-          return (
-            <li key={id} className="flex items-start gap-3 py-3" data-saved={id}>
-              <div className="min-w-0 flex-1">
-                <div className="font-semibold">{name}</div>
-                <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-slate-600">
-                  <span>{size}</span>
-                  {source && <span>{t("savedFiles.from", { source })}</span>}
-                  {row?.at && <span>{t("savedFiles.at", { date: formatDateTime(row.at) })}</span>}
-                  {target && onGo && (
-                    <button
-                      type="button"
-                      className="text-blue-700 underline"
-                      aria-label={t("savedFiles.updateOf", { name })}
-                      onClick={() => onGo(target)}
+      {/* The list is long: folded until the planner opens it, with the total size on the fold. */}
+      <details className="mt-3">
+        <summary className="min-h-10 cursor-pointer py-2 font-semibold text-slate-800">
+          {total !== null
+            ? t("savedFiles.total", { size: sizeText(total, language) })
+            : t("savedFiles.title")}
+        </summary>
+        <ul className="m-0 mt-1 list-none divide-y divide-slate-100 p-0">
+          {SAVED_DATA_IDS.map((id) => {
+            const row = rows?.get(id);
+            const always = ALWAYS_SAVED.has(id);
+            const on = savedIn(preferences, id);
+            const target = updateTarget(id);
+            const name = t(SAVED_DATA_NAMES[id]);
+            const size =
+              id === "viewerMap"
+                ? t("savedFiles.whenSaving")
+                : !row
+                  ? "…"
+                  : row.bytes > 0 || row.items > 0
+                    ? sizeText(row.bytes, language)
+                    : t("savedFiles.none");
+            const source = row?.sources.length ? row.sources.join(", ") : null;
+            return (
+              <li key={id} className="flex items-start gap-3 py-3" data-saved={id}>
+                <div className="min-w-0 flex-1">
+                  <div className="font-semibold">{name}</div>
+                  <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-slate-600">
+                    <span>{size}</span>
+                    {source && <span>{t("savedFiles.from", { source })}</span>}
+                    {row?.at && <span>{t("savedFiles.at", { date: formatDateTime(row.at) })}</span>}
+                    {target && onGo && (
+                      <button
+                        type="button"
+                        className="text-blue-700 underline"
+                        aria-label={t("savedFiles.updateOf", { name })}
+                        onClick={() => onGo(target)}
+                      >
+                        {t("savedFiles.update")}
+                      </button>
+                    )}
+                  </div>
+                  {id === "processed" && onRecalculate && (
+                    <div
+                      className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+                      data-result-state="stale"
                     >
-                      {t("savedFiles.update")}
-                    </button>
+                      <span role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
+                        {t("results.stale")}
+                      </span>
+                      <button type="button" className="text-blue-700 underline" onClick={onRecalculate}>
+                        {t("results.recalculate")}
+                      </button>
+                    </div>
+                  )}
+                  {always && <div className="mt-0.5 text-xs text-slate-500">{t("savedFiles.always")}</div>}
+                  {!SAVED_NOW.has(id) && (
+                    <div className="mt-0.5 text-xs text-slate-500">{t("savedFiles.later")}</div>
                   )}
                 </div>
-                {id === "processed" && onRecalculate && (
-                  <div
-                    className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
-                    data-result-state="stale"
-                  >
-                    <span role="status" className="rounded bg-amber-50 px-2 py-1 text-amber-900">
-                      {t("results.stale")}
-                    </span>
-                    <button type="button" className="text-blue-700 underline" onClick={onRecalculate}>
-                      {t("results.recalculate")}
-                    </button>
-                  </div>
-                )}
-                {always && <div className="mt-0.5 text-xs text-slate-500">{t("savedFiles.always")}</div>}
-                {!SAVED_NOW.has(id) && (
-                  <div className="mt-0.5 text-xs text-slate-500">{t("savedFiles.later")}</div>
-                )}
-              </div>
-              <input
-                type="checkbox"
-                role="switch"
-                className="mt-1 h-5 w-5 shrink-0"
-                aria-label={t("savedFiles.include", { name })}
-                checked={on}
-                disabled={always || !editable}
-                onChange={(e) =>
-                  onPreferences(withSaved(preferences ?? { values: {} }, id, e.target.checked))
-                }
-              />
-            </li>
-          );
-        })}
-      </ul>
-      {total !== null && (
-        <p className="mt-2 text-sm font-semibold">
-          {t("savedFiles.total", { size: sizeText(total, language) })}
-        </p>
-      )}
+                <input
+                  type="checkbox"
+                  role="switch"
+                  className="mt-1 h-5 w-5 shrink-0"
+                  aria-label={t("savedFiles.include", { name })}
+                  checked={on}
+                  disabled={always || !editable}
+                  onChange={(e) =>
+                    onPreferences(withSaved(preferences ?? { values: {} }, id, e.target.checked))
+                  }
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </details>
       {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
     </section>
   );

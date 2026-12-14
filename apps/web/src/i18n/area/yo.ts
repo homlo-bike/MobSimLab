@@ -38,6 +38,8 @@ export const areaYo = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Padà sí máàpù",
   "aw.confirm.save": "Fi pamọ́ kí o sì gba MB {mb} sílẹ̀",
+  "aw.confirm.toGeofabrik":
+    "Pólígọ́nì kan ti tóbi ju {max} km² lọ nísinsìnyí, nítorí náà dátà àwòrán ilẹ̀ wá láti Geofabrik dípò Overpass: ìgbàsílẹ̀ orílẹ̀-èdè kọ̀ọ̀kan tí àwọn pólígọ́nì dé, tí a gé sí wọn.",
   "aw.select": "Yan agbègbè",
   "aw.selectHint": "Ya ààlà iṣẹ́ akanṣe lórí máàpù. Inú wọn nìkan ni a ti ń gba dátà máàpù sílẹ̀.",
   "aw.change": "Yí agbègbè padà",

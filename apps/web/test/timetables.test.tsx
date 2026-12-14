@@ -296,16 +296,13 @@ describe("timetables in the Tables tab", () => {
     ],
   } as unknown as StreetLinesDoc;
 
-  it("lists the fleet and the blocks of each line, and saves the project's limits", () => {
-    const onPreferences = vi.fn();
-    const onOpenPreferences = vi.fn();
+  it("lists the fleet and the blocks of each line, with the spare share set in Project preferences", () => {
     render(
       <TimetableTables
         railway={null}
         streetLines={doc}
-        preferences={{ values: {} }}
-        onPreferences={onPreferences}
-        onOpenPreferences={onOpenPreferences}
+        preferences={{ values: { "mode.spare_share.bus": 0.2 } }}
+        onPreferences={vi.fn()}
       />,
     );
     const section = screen.getByRole("region", { name: "Vehicle blocks, weekday" });
@@ -316,25 +313,17 @@ describe("timetables in the Tables tab", () => {
       .map((c) => c.textContent);
     const blocks = streetBlocks({ line: line(true), layoverMin: 5, hasDepot: true, maxWaitMin: 20 });
     expect(cells[1]).toBe(String(blocks.length));
-    // 15 % spares for buses, rounded up.
-    expect(cells[2]).toBe("15%");
-    expect(cells[3]).toBe(String(Math.ceil(blocks.length * 1.15 - 1e-9)));
+    // The project's 20 % spares for buses, rounded up.
+    expect(cells[2]).toBe("20%");
+    expect(cells[3]).toBe(String(Math.ceil(blocks.length * 1.2 - 1e-9)));
     // A block opens to show its runs, from the depot back to the depot.
     fireEvent.click(within(section).getByRole("button", { name: "7/1" }));
     const runs = within(section).getByRole("table", { name: "Runs of block 7/1" });
     expect(within(runs).getAllByRole("row")[1]!.textContent).toContain("Pull-out");
-    // The longest wait at a terminal is shown, and set in Project preferences (Syria test).
-    expect(within(section).queryByRole("textbox", { name: /Longest wait at a terminal/ })).toBeNull();
-    expect(within(section).getByText(/Longest wait at a terminal/).parentElement!.textContent).toContain(
-      "20",
-    );
-    fireEvent.click(within(section).getByRole("button", { name: /Change in Project preferences/ }));
-    expect(onOpenPreferences).toHaveBeenCalled();
-    // The spare vehicles are saved as preference values.
-    const spare = within(section).getByRole("textbox", { name: /Spare vehicles for Bus/ });
-    fireEvent.change(spare, { target: { value: "20" } });
-    fireEvent.blur(spare);
-    expect(onPreferences).toHaveBeenLastCalledWith({ values: { "mode.spare_share.bus": 0.2 } });
+    // No downloads, no longest wait and no spare fields here: they are set in Project preferences.
+    expect(screen.queryByRole("button", { name: /Download/ })).toBeNull();
+    expect(within(section).queryByText(/Longest wait at a terminal/)).toBeNull();
+    expect(within(section).queryByRole("textbox", { name: /Spare vehicles/ })).toBeNull();
   });
 
   it("says when there is nothing to schedule", () => {

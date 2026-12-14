@@ -1,3 +1,6 @@
+import { demandSimpleBn } from "./demand-simple/bn";
+import { scenariosUiBn } from "./scenarios-ui/bn";
+import { prefsPagesBn } from "./prefs-pages/bn";
 import { roadBn } from "./road/bn";
 import { adviceBn } from "./advice/bn";
 import { calendarBn } from "./calendar/bn";
@@ -304,6 +307,9 @@ export const bn: Messages = {
   "drawing.benefits": "সুফলের সূত্র",
   "drawing.regions": "অঞ্চল",
 
+  "drawing.population_import": "জনসংখ্যা ইমপোর্ট",
+
+  "drawing.population_upload": "জনসংখ্যার ফাইল",
   "tab.label": "প্রকল্প",
   "tab.simulator": "Sim Lab",
   "tab.create": "তৈরি",
@@ -657,5 +663,8 @@ export const bn: Messages = {
   ...storyBn,
   ...layoutBn,
   ...simlabBn,
+  ...demandSimpleBn,
+  ...scenariosUiBn,
+  ...prefsPagesBn,
   ...pluginAdminBn,
 };

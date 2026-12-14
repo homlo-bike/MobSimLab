@@ -1,3 +1,6 @@
+import { demandSimpleUr } from "./demand-simple/ur";
+import { scenariosUiUr } from "./scenarios-ui/ur";
+import { prefsPagesUr } from "./prefs-pages/ur";
 import { roadUr } from "./road/ur";
 import { adviceUr } from "./advice/ur";
 import { calendarUr } from "./calendar/ur";
@@ -306,6 +309,9 @@ export const ur: Messages = {
   "drawing.benefits": "فوائد کے فارمولے",
   "drawing.regions": "علاقے",
 
+  "drawing.population_import": "آبادی کی امپورٹ",
+
+  "drawing.population_upload": "آبادی کی فائل",
   "tab.label": "منصوبہ",
   "tab.simulator": "Sim Lab",
   "tab.create": "بنائیں",
@@ -664,5 +670,8 @@ export const ur: Messages = {
   ...storyUr,
   ...layoutUr,
   ...simlabUr,
+  ...demandSimpleUr,
+  ...scenariosUiUr,
+  ...prefsPagesUr,
   ...pluginAdminUr,
 };

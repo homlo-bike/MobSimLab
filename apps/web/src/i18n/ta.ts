@@ -1,3 +1,6 @@
+import { demandSimpleTa } from "./demand-simple/ta";
+import { scenariosUiTa } from "./scenarios-ui/ta";
+import { prefsPagesTa } from "./prefs-pages/ta";
 import { roadTa } from "./road/ta";
 import { adviceTa } from "./advice/ta";
 import { calendarTa } from "./calendar/ta";
@@ -308,6 +311,9 @@ export const ta: Messages = {
   "drawing.benefits": "பயன் சூத்திரங்கள்",
   "drawing.regions": "பகுதிகள்",
 
+  "drawing.population_import": "மக்கள்தொகை இறக்குமதி",
+
+  "drawing.population_upload": "மக்கள்தொகை கோப்பு",
   "tab.label": "திட்டம்",
   "tab.simulator": "Sim Lab",
   "tab.create": "உருவாக்கு",
@@ -671,5 +677,8 @@ export const ta: Messages = {
   ...storyTa,
   ...layoutTa,
   ...simlabTa,
+  ...demandSimpleTa,
+  ...scenariosUiTa,
+  ...prefsPagesTa,
   ...pluginAdminTa,
 };

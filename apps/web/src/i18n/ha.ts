@@ -1,3 +1,6 @@
+import { demandSimpleHa } from "./demand-simple/ha";
+import { scenariosUiHa } from "./scenarios-ui/ha";
+import { prefsPagesHa } from "./prefs-pages/ha";
 import { roadHa } from "./road/ha";
 import { adviceHa } from "./advice/ha";
 import { calendarHa } from "./calendar/ha";
@@ -306,6 +309,9 @@ export const ha: Messages = {
   "drawing.benefits": "dabarun fa'idodi",
   "drawing.regions": "yankuna",
 
+  "drawing.population_import": "shigo da yawan jama'a",
+
+  "drawing.population_upload": "fayil ɗin yawan jama'a",
   "tab.label": "Aiki",
   "tab.simulator": "Sim Lab",
   "tab.create": "Ƙirƙira",
@@ -664,5 +670,8 @@ export const ha: Messages = {
   ...storyHa,
   ...layoutHa,
   ...simlabHa,
+  ...demandSimpleHa,
+  ...scenariosUiHa,
+  ...prefsPagesHa,
   ...pluginAdminHa,
 };

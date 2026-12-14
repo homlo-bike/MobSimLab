@@ -1,3 +1,6 @@
+import { demandSimpleMr } from "./demand-simple/mr";
+import { scenariosUiMr } from "./scenarios-ui/mr";
+import { prefsPagesMr } from "./prefs-pages/mr";
 import { roadMr } from "./road/mr";
 import { adviceMr } from "./advice/mr";
 import { calendarMr } from "./calendar/mr";
@@ -305,6 +308,9 @@ export const mr: Messages = {
   "drawing.benefits": "लाभाची सूत्रे",
   "drawing.regions": "प्रदेश",
 
+  "drawing.population_import": "लोकसंख्या आयात",
+
+  "drawing.population_upload": "लोकसंख्या फाइल",
   "tab.label": "प्रकल्प",
   "tab.simulator": "Sim Lab",
   "tab.create": "तयार करा",
@@ -658,5 +664,8 @@ export const mr: Messages = {
   ...storyMr,
   ...layoutMr,
   ...simlabMr,
+  ...demandSimpleMr,
+  ...scenariosUiMr,
+  ...prefsPagesMr,
   ...pluginAdminMr,
 };

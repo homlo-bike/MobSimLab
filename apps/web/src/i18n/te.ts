@@ -1,3 +1,6 @@
+import { demandSimpleTe } from "./demand-simple/te";
+import { scenariosUiTe } from "./scenarios-ui/te";
+import { prefsPagesTe } from "./prefs-pages/te";
 import { roadTe } from "./road/te";
 import { adviceTe } from "./advice/te";
 import { calendarTe } from "./calendar/te";
@@ -306,6 +309,9 @@ export const te: Messages = {
   "drawing.benefits": "ప్రయోజన సూత్రాలు",
   "drawing.regions": "ప్రాంతాలు",
 
+  "drawing.population_import": "జనాభా దిగుమతి",
+
+  "drawing.population_upload": "జనాభా ఫైల్",
   "tab.label": "ప్రాజెక్టు",
   "tab.simulator": "Sim Lab",
   "tab.create": "సృష్టించండి",
@@ -660,5 +666,8 @@ export const te: Messages = {
   ...storyTe,
   ...layoutTe,
   ...simlabTe,
+  ...demandSimpleTe,
+  ...scenariosUiTe,
+  ...prefsPagesTe,
   ...pluginAdminTe,
 };

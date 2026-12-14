@@ -1,3 +1,6 @@
+import { demandSimpleZu } from "./demand-simple/zu";
+import { scenariosUiZu } from "./scenarios-ui/zu";
+import { prefsPagesZu } from "./prefs-pages/zu";
 import { roadZu } from "./road/zu";
 import { adviceZu } from "./advice/zu";
 import { calendarZu } from "./calendar/zu";
@@ -309,6 +312,9 @@ export const zu: Messages = {
   "drawing.benefits": "amafomula ezinzuzo",
   "drawing.regions": "izifunda",
 
+  "drawing.population_import": "ukungenisa kwabantu",
+
+  "drawing.population_upload": "ifayela labantu",
   "tab.label": "Iphrojekthi",
   "tab.simulator": "Sim Lab",
   "tab.create": "Dala",
@@ -671,5 +677,8 @@ export const zu: Messages = {
   ...storyZu,
   ...layoutZu,
   ...simlabZu,
+  ...demandSimpleZu,
+  ...scenariosUiZu,
+  ...prefsPagesZu,
   ...pluginAdminZu,
 };

@@ -1,3 +1,6 @@
+import { demandSimpleUk } from "./demand-simple/uk";
+import { scenariosUiUk } from "./scenarios-ui/uk";
+import { prefsPagesUk } from "./prefs-pages/uk";
 import { roadUk } from "./road/uk";
 import { adviceUk } from "./advice/uk";
 import { calendarUk } from "./calendar/uk";
@@ -307,6 +310,9 @@ export const uk: Messages = {
   "drawing.benefits": "формули вигод",
   "drawing.regions": "райони",
 
+  "drawing.population_import": "імпорт населення",
+
+  "drawing.population_upload": "файл населення",
   "tab.label": "Проєкт",
   "tab.simulator": "Sim Lab",
   "tab.create": "Створення",
@@ -666,5 +672,8 @@ export const uk: Messages = {
   ...storyUk,
   ...layoutUk,
   ...simlabUk,
+  ...demandSimpleUk,
+  ...scenariosUiUk,
+  ...prefsPagesUk,
   ...pluginAdminUk,
 };

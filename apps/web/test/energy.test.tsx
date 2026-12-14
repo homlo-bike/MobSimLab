@@ -1,13 +1,12 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import * as wasm from "../src/wasm/energy/energy_wasm.js";
 import { loadWasmEnergy } from "../src/features/energy/engine";
 import { EnergySection, energyInputs } from "../src/features/energy/EnergySection";
 import { ELECTRIC_SHARE, energyInTables, energyValues, GRID } from "../src/features/energy/params";
 import type { LineFact } from "../src/features/tables/lineFacts";
-import type { PreferencesDoc } from "../src/workspace/preferences";
 
 afterEach(cleanup);
 
@@ -55,25 +54,17 @@ describe("energy plugin values", () => {
 });
 
 describe("energy section", () => {
-  it("shows the lines and saves the grid intensity and battery bus share as project values", async () => {
-    const onPreferences = vi.fn<(d: PreferencesDoc) => void>();
+  it("shows the lines and their values without a section of project values (set in Project preferences)", async () => {
     render(
       <EnergySection
         facts={[fact("Bus 1", "bus", 1_000_000, 80), fact("T1", "tram", 500_000, 200)]}
-        preferences={{ values: {} }}
-        onPreferences={onPreferences}
+        preferences={{ values: { [GRID]: 0.05, [`${ELECTRIC_SHARE}.bus`]: 0.4 } }}
         loadEngine={loadWasmEnergy}
       />,
     );
     const table = await screen.findByRole("region", { name: "Energy and emissions per line" });
-    expect(within(table).getByText("1,275 t")).toBeTruthy();
-    expect(within(table).getByText("300 t")).toBeTruthy();
     expect(within(table).getByText("All lines")).toBeTruthy();
-    fireEvent.change(screen.getByLabelText("Grid electricity, kg CO2e per kWh"), {
-      target: { value: "0.05" },
-    });
-    expect(onPreferences).toHaveBeenLastCalledWith({ values: { [GRID]: 0.05 } });
-    fireEvent.change(screen.getByLabelText("Bus: battery electric, %"), { target: { value: "40" } });
-    expect(onPreferences).toHaveBeenLastCalledWith({ values: { [`${ELECTRIC_SHARE}.bus`]: 0.4 } });
+    expect(screen.queryByText("Project values")).toBeNull();
+    expect(screen.queryByLabelText("Grid electricity, kg CO2e per kWh")).toBeNull();
   });
 });

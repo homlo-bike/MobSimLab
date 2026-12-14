@@ -84,6 +84,8 @@ export const workspaceUiEn = {
   "checkRule.line_directness": "Direct route",
   "checkRule.swept_path": "Swept path at turns and stops",
   "checks.streetLine": "Street line · {name}",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
   "checks.railway": "Railway",
   "checks.depot": "Depot · {name}",
   "undo.undo": "Undo",

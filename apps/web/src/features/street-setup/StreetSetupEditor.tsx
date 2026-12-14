@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -684,6 +685,10 @@ export function StreetSetupEditor({
           onChange={(next) => onCountsChange?.({ ...counts, counts: next })}
         />
       )}
+      {/* The scenarios of the street's setup, once the street has one. */}
+      {!corridor && info && streets.length === 1 && setup && (
+        <ScenarioField object={{ kind: "street-setups", list: "setups", key: String(info.way) }} />
+      )}
       {/* Comments on the street (its OpenStreetMap way), kept with its point so they outlast new map data. */}
       {!corridor && info && streets.length === 1 && (
         <ObjectComments
@@ -693,6 +698,15 @@ export function StreetSetupEditor({
           place={{ at: middleOf(info), label: info.name || t("setup.streetNum", { way: info.way }) }}
         />
       )}
+      {/* The scenarios of the junction's setup, once the junction has one. */}
+      {!corridor &&
+        picked.length === 1 &&
+        (() => {
+          const own = junctionSetupOf(junctions, picked[0]!.nodes);
+          return own ? (
+            <ScenarioField object={{ kind: "junction-setups", list: "setups", key: own.nodes.join(",") }} />
+          ) : null;
+        })()}
       {/* Comments on the junction (its OSM nodes), kept with its point. */}
       {!corridor && picked.length === 1 && (
         <ObjectComments

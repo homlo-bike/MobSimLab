@@ -1,3 +1,6 @@
+import { demandSimpleDe } from "./demand-simple/de";
+import { scenariosUiDe } from "./scenarios-ui/de";
+import { prefsPagesDe } from "./prefs-pages/de";
 import { roadDe } from "./road/de";
 import { adviceDe } from "./advice/de";
 import { calendarDe } from "./calendar/de";
@@ -312,6 +315,9 @@ export const de: Messages = {
   "drawing.benefits": "die Nutzenformeln",
   "drawing.regions": "die Gebiete",
 
+  "drawing.population_import": "den Bevölkerungsimport",
+
+  "drawing.population_upload": "die Bevölkerungsdatei",
   "tab.label": "Projekt",
   "tab.simulator": "Sim Lab",
   "tab.create": "Erstellen",
@@ -674,5 +680,8 @@ export const de: Messages = {
   ...storyDe,
   ...layoutDe,
   ...simlabDe,
+  ...demandSimpleDe,
+  ...scenariosUiDe,
+  ...prefsPagesDe,
   ...pluginAdminDe,
 };

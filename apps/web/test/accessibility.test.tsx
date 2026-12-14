@@ -32,6 +32,17 @@ import type { BundleZone } from "../src/features/demand/bundle";
 import type { DemandZone } from "../src/features/demand/zones";
 import type { LonLat, ReachEngine, ReachLoader, Timetable } from "../src/features/journey-planner/types";
 
+// The demand model always uses its automatic hexagons; these tests give their own zones instead, so the
+// numbers stay small and known.
+vi.mock("../src/features/demand/zones", async (original) => {
+  const m = await original<typeof import("../src/features/demand/zones")>();
+  return {
+    ...m,
+    activeZones: (doc: import("../src/features/demand/zones").DemandDoc | null, auto: unknown[]) =>
+      doc?.source === "own" ? (doc.zones ?? []) : auto,
+  };
+});
+
 const walk = accessWalk({});
 
 /** Three zones in a row at 50° N, their centres about 2.1 km apart (36 min on foot with the detour). */

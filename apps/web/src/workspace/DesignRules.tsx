@@ -88,12 +88,6 @@ export function DesignRulesSection({
               </CheckRuleField>
             ))}
           </div>
-          <CustomRulesEditor
-            modes={projectModes.map(libraryMode)}
-            preferences={preferences}
-            editable={editable}
-            onPreferences={onPreferences}
-          />
         </>
       )}
       {own.length === 0 ? (
@@ -383,12 +377,15 @@ function RuleField({
               })
             : t("prefs.rulesLibrary", { value: num(central), unit: rule.unit })}
         </span>
-        {/* On the line of the library's value, so the fields below do not move when it appears (Syria test, bug 7). */}
-        {outside && (
-          <span role="status" className="font-semibold text-amber-800">
-            {t("prefs.outsideRange")}
-          </span>
-        )}
+        {/* Always laid out, hidden until the value is outside the range, so the row keeps its height and the
+            fields below do not move when the warning appears (Syria test, bug 7; B007 retest). */}
+        <span
+          role={outside ? "status" : undefined}
+          aria-hidden={outside ? undefined : true}
+          className={`font-semibold text-amber-800 ${outside ? "" : "invisible"}`}
+        >
+          {t("prefs.outsideRange")}
+        </span>
         {value === undefined && inherited !== undefined && <span>· {t("prefs.paramsFromAll")}</span>}
         {editable && value !== undefined && (
           <button
@@ -444,6 +441,41 @@ function TypedInput({
   );
 }
 
+/**
+ * Purpose: the project's custom rules in their own section of Project preferences: what to measure, for which
+ * mode, the minimum or maximum, and how Checks shows a break of it.
+ */
+export function CustomRulesSection({
+  projectModes,
+  preferences,
+  editable,
+  onPreferences,
+}: {
+  projectModes: readonly string[];
+  preferences: PreferencesDoc | null;
+  editable: boolean;
+  onPreferences: (doc: PreferencesDoc) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <section
+      aria-labelledby="pp-custom-rules"
+      className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-6"
+    >
+      <h2 id="pp-custom-rules" className="caps m-0">
+        {t("prefs.customTitle")}
+      </h2>
+      <CustomRulesEditor
+        modes={projectModes.map(libraryMode)}
+        preferences={preferences}
+        editable={editable}
+        onPreferences={onPreferences}
+      />
+      {!editable && <p className="mt-3 text-sm text-slate-500">{t("prefs.readOnly")}</p>}
+    </section>
+  );
+}
+
 function CustomRulesEditor({
   modes,
   preferences,
@@ -486,8 +518,7 @@ function CustomRulesEditor({
     ]);
   };
   return (
-    <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
-      <h4 className="m-0 font-semibold">{t("prefs.customTitle")}</h4>
+    <div className="mt-1 flex flex-col gap-2">
       <p className="m-0 text-sm text-slate-600">{t("prefs.customIntro")}</p>
       {rules.map((r) => {
         const m = CUSTOM_MEASURES.find((x) => x.id === r.measure)!;

@@ -1,3 +1,6 @@
+import { demandSimpleAm } from "./demand-simple/am";
+import { scenariosUiAm } from "./scenarios-ui/am";
+import { prefsPagesAm } from "./prefs-pages/am";
 import { roadAm } from "./road/am";
 import { adviceAm } from "./advice/am";
 import { calendarAm } from "./calendar/am";
@@ -298,6 +301,9 @@ export const am: Messages = {
   "drawing.benefits": "የጥቅም ቀመሮች",
   "drawing.regions": "ክልሎች",
 
+  "drawing.population_import": "የሕዝብ ማስገባት",
+
+  "drawing.population_upload": "የሕዝብ ፋይል",
   "tab.label": "ፕሮጀክት",
   "tab.simulator": "Sim Lab",
   "tab.create": "ፍጠር",
@@ -645,5 +651,8 @@ export const am: Messages = {
   ...storyAm,
   ...layoutAm,
   ...simlabAm,
+  ...demandSimpleAm,
+  ...scenariosUiAm,
+  ...prefsPagesAm,
   ...pluginAdminAm,
 };

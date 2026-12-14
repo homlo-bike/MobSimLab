@@ -34,6 +34,8 @@ export const areaZh = {
   "aw.confirm.item": "{name}（{detail}，{area} 平方公里）",
   "aw.confirm.back": "返回地图",
   "aw.confirm.save": "保存并下载 {mb} MB",
+  "aw.confirm.toGeofabrik":
+    "有多边形现在超过 {max} 平方公里，因此地图数据改由 Geofabrik 提供，而不是 Overpass：下载多边形所及的每个国家，并按多边形裁剪。",
   "aw.select": "选择范围",
   "aw.selectHint": "在地图上画出项目的边界。地图数据只在其内部下载。",
   "aw.change": "更改范围",

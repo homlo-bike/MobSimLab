@@ -1,3 +1,6 @@
+import { demandSimpleKk } from "./demand-simple/kk";
+import { scenariosUiKk } from "./scenarios-ui/kk";
+import { prefsPagesKk } from "./prefs-pages/kk";
 import { roadKk } from "./road/kk";
 import { adviceKk } from "./advice/kk";
 import { calendarKk } from "./calendar/kk";
@@ -305,6 +308,9 @@ export const kk: Messages = {
   "drawing.benefits": "пайда формулалары",
   "drawing.regions": "аймақтар",
 
+  "drawing.population_import": "халықты импорттау",
+
+  "drawing.population_upload": "халық файлы",
   "tab.label": "Жоба",
   "tab.simulator": "Sim Lab",
   "tab.create": "Жасау",
@@ -663,5 +669,8 @@ export const kk: Messages = {
   ...storyKk,
   ...layoutKk,
   ...simlabKk,
+  ...demandSimpleKk,
+  ...scenariosUiKk,
+  ...prefsPagesKk,
   ...pluginAdminKk,
 };

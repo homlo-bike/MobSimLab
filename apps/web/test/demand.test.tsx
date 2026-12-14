@@ -18,8 +18,7 @@ import {
 } from "../src/features/demand/bundle";
 import type { Estimate } from "../src/features/benefits/model";
 import { DemandSection } from "../src/features/demand/DemandSection";
-import { CalibrationResult, observedForRun, parseCountsCsv } from "../src/features/demand/Calibration";
-import type { Calibration } from "../src/features/demand/api";
+import { observedForRun, parseCountsCsv } from "../src/features/demand/Calibration";
 import {
   demandRidership,
   demandStopBoardings,
@@ -55,7 +54,6 @@ const box = ([x, y]: [number, number], d: number): [number, number][] => [
   [x - d, y - d],
 ];
 import { type Note, translate } from "../src/i18n/i18n";
-import { consoleText, withConsole } from "./console";
 
 const inEnglish = (notes: Note[]) => notes.map((n) => translate("en", n.key, n.vars));
 
@@ -157,15 +155,12 @@ describe("model area and automatic zones", () => {
     expect(hexZones([], 1000, 100)).toEqual({ zones: [], res: null });
   });
 
-  it("keeps the planner's values on automatic zones by id, and own zones as they are", () => {
+  it("always uses the automatic zones, whatever earlier versions saved", () => {
     const auto = [square("a", 0, 0, 500), square("b", 500, 0, 500)];
-    let doc: DemandDoc = withZoneValues(null, "b", { population: 1234 });
-    expect(activeZones(doc, auto)[1]!.values).toEqual({ population: 1234 });
-    doc = withZoneValues(doc, "b", {});
-    expect(doc.autoValues).toEqual({});
+    const doc: DemandDoc = withZoneValues(null, "b", { population: 1234 });
+    expect(activeZones(doc, auto)).toBe(auto);
     const own: DemandDoc = { source: "own", zones: [square("o", 0, 0, 100)] };
-    expect(activeZones(own, auto).map((z) => z.id)).toEqual(["o"]);
-    expect(activeZones(withZoneValues(own, "o", { workers: 5 }), auto)[0]!.values).toEqual({ workers: 5 });
+    expect(activeZones(own, auto).map((z) => z.id)).toEqual(["a", "b"]);
   });
 
   it("finds a point inside an L-shaped zone and thins long outlines", () => {
@@ -459,26 +454,32 @@ function fakeBenefits(): BenefitsApi {
 }
 
 describe("Demand model section", () => {
-  it("shows the zones, estimates their values, runs the model and shows the results", async () => {
+  const props = (over: Partial<Parameters<typeof DemandSection>[0]> = {}) => ({
+    timetable: network(),
+    regions: [],
+    preferences: { values: { "demand.zone_max_count": 40 } },
+    doc: null,
+    onDoc: vi.fn(),
+    costs: { currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 },
+    runs: fakeRuns(),
+    canRun: true,
+    api: fakeBenefits(),
+    ...over,
+  });
+
+  it("fills the zones by itself, sums people, jobs and trips, runs the model and shows riders", async () => {
     const runs = fakeRuns();
-    const onDoc = vi.fn();
-    render(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={onDoc}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
-    expect(screen.getByTestId("zone-source").textContent).toMatch(/automatic hexagons/);
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    await waitFor(() => expect(screen.getAllByText(/WorldPop 2020/).length).toBeGreaterThan(0));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
+    render(<DemandSection {...props({ runs })} />);
+    // No upload, download, zone table or estimate step: the zones load on their own.
+    expect(screen.queryByRole("button", { name: /Upload|Download|Estimate/ })).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    const people = () => screen.getByText("People").nextElementSibling!.textContent;
+    await waitFor(() => expect(people()).not.toBe("…"));
+    const zones = Number(screen.getByText("Zones").nextElementSibling!.textContent);
+    expect(zones).toBeGreaterThan(0);
+    expect(people()).toBe(new Intl.NumberFormat("en").format(100 * zones));
+    expect(screen.getByText("Trips a weekday").nextElementSibling!.textContent).not.toBe("…");
+    const run = screen.getByRole("button", { name: "Run" });
     await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));
     await act(async () => {
       fireEvent.click(run);
@@ -487,26 +488,65 @@ describe("Demand model section", () => {
     const sent = runs.started[0] as {
       bundle: { zones: { population: number }[]; economy: unknown };
       values: Record<string, number>;
+      gbfsUrl?: string;
+      observed?: unknown;
     };
-    expect(sent.bundle.zones.length).toBeGreaterThan(0);
-    expect(sent.bundle.zones.length).toBeLessThanOrEqual(40);
+    expect(sent.bundle.zones.length).toBe(zones);
     expect(sent.bundle.zones[0]!.population).toBe(100);
     expect(sent.bundle.economy).toEqual({ currency: "EUR", gdp_per_capita: 50_000, ppp_per_usd: 0.8 });
     expect(sent.values["demand.zone_max_count"]).toBe(40);
-    expect(await screen.findByText("Uncalibrated")).toBeTruthy();
-    expect(screen.getByText("T1")).toBeTruthy();
-    expect(screen.getByRole("link", { name: /Download trip tables/ }).getAttribute("href")).toBe(
-      "/files/r1/od.omx",
-    );
-    expect(screen.getByText(/1 reach 90 %/)).toBeTruthy();
-    // The trips public transport serves badly: slower than twice the car, or no path at all.
-    expect(screen.getByText("Trips public transport serves badly")).toBeTruthy();
-    expect(screen.getByText(/more than 2 times as long as the car/)).toBeTruthy();
-    expect(screen.getByText("41 vs 12 min")).toBeTruthy();
-    expect(screen.getByText("no path, car 9 min")).toBeTruthy();
+    expect(sent.gbfsUrl).toBeUndefined();
+    expect(sent.observed).toBeUndefined();
+    expect(await screen.findByText("T1")).toBeTruthy();
+    expect(screen.getByText("Peak load an hour")).toBeTruthy();
+    expect(screen.getByRole("table", { name: "Busiest stops" }).textContent).toContain("West");
+    expect(screen.queryByRole("link", { name: /Download trip tables/ })).toBeNull();
   });
 
-  it("leaves zone values empty and does not run when the people could not be loaded (B106)", async () => {
+  it("shows the quick estimate's riders before a run", () => {
+    const quick = {
+      rows: [
+        {
+          id: "rail:T1",
+          scope: "line",
+          name: "T1",
+          mode: "tram",
+          color: "#000",
+          values: { ridership_daily: [800, 1000, 1200] },
+        },
+      ],
+      notes: [],
+      draws: 1,
+      stations: { "rail:T1": { West: 300, Central: 500, East: 200 } },
+    } as unknown as Estimate;
+    render(<DemandSection {...props({ quick, runs: null })} />);
+    expect(screen.getByText("Quick estimate")).toBeTruthy();
+    expect(screen.getByText("T1").closest("tr")!.textContent).toContain("1,000");
+    expect(screen.queryByText("Peak load an hour")).toBeNull();
+    const stops = screen.getByRole("table", { name: "Busiest stops" });
+    expect(stops.querySelector("tbody tr")!.textContent).toContain("Central");
+  });
+
+  it("uses the regions' density and jobs, and says how many zones use them", async () => {
+    // One region over the whole model area: 5,000 people a km² and 1,000 jobs.
+    const big = box(C, 1);
+    const regions = [
+      {
+        id: "r",
+        name: "All",
+        ring: big,
+        source: "drawn" as const,
+        values: { populationDensity: 5000, jobs: 1000 },
+      },
+    ];
+    render(<DemandSection {...props({ regions })} />);
+    await waitFor(() => expect(screen.getByText(/zones use your region numbers/)).toBeTruthy());
+    const jobs = screen.getByText("Jobs").nextElementSibling!.textContent;
+    // The region's jobs, shared between its zones by area (each zone's share rounded to a tenth).
+    expect(Math.abs(Number(jobs!.replace(",", "")) - 1000)).toBeLessThanOrEqual(2);
+  });
+
+  it("does not run when the people could not be loaded anywhere (B106)", async () => {
     const runs = fakeRuns();
     const down = "OpenStreetMap's Overpass service did not answer within 40 s";
     const api: BenefitsApi = {
@@ -521,34 +561,18 @@ describe("Demand model section", () => {
         throw new Error(down);
       },
     };
-    render(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={vi.fn()}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={api}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
+    render(<DemandSection {...props({ runs, api })} />);
+    const run = screen.getByRole("button", { name: "Run" });
     await waitFor(() =>
       expect(
         screen.getAllByText(/have nobody living in them\. WorldPop: .*did not answer/).length,
       ).toBeGreaterThan(0),
     );
     expect((run as HTMLButtonElement).disabled).toBe(true);
-    // Nothing was found for the people of a zone: its cell stays empty instead of showing 0.
-    const cell = screen.getAllByRole("textbox", { name: /^People in zone / })[0] as HTMLInputElement;
-    expect(cell.placeholder).toBe("");
     expect(runs.started).toHaveLength(0);
   });
 
-  it("does not run while part of the people could not be loaded and some zones are empty (B106 retest)", async () => {
+  it("fills zones WorldPop missed with the mean density of the others (B106 retest)", async () => {
     const runs = fakeRuns();
     const api: BenefitsApi = {
       ...fakeBenefits(),
@@ -561,94 +585,36 @@ describe("Demand model section", () => {
         source: { name: "WorldPop", licence: "CC BY 4.0", url: "" },
       }),
     };
-    render(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={vi.fn()}
-        costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-        runs={runs}
-        canRun
-        api={api}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
-    await waitFor(() =>
-      expect(screen.getAllByText(/have nobody living in them\. WorldPop: timed out/).length).toBeGreaterThan(
-        0,
-      ),
-    );
-    expect((run as HTMLButtonElement).disabled).toBe(true);
-    expect(runs.started).toHaveLength(0);
+    render(<DemandSection {...props({ runs, api })} />);
+    const run = screen.getByRole("button", { name: "Run" });
+    await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));
+    await act(async () => {
+      fireEvent.click(run);
+    });
+    const sent = runs.started[0] as { bundle: { zones: { population: number }[] } };
+    expect(sent.bundle.zones.every((z) => z.population > 0)).toBe(true);
   });
 
-  it("asks for a published line before it can run, and lets the planner type a zone value", async () => {
-    const onDoc = vi.fn();
-    const { rerender } = render(
-      <DemandSection
-        timetable={null}
-        regions={[]}
-        preferences={null}
-        doc={null}
-        onDoc={onDoc}
-        costs={null}
-        runs={fakeRuns()}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
-    expect(screen.getByText(/Publish a line first/)).toBeTruthy();
-    const own: DemandDoc = { source: "own", zones: [square("o1", 0, 0, 500)] };
-    rerender(
-      <DemandSection
-        timetable={network()}
-        regions={[]}
-        preferences={null}
-        doc={own}
-        onDoc={onDoc}
-        costs={null}
-        runs={fakeRuns()}
-        canRun
-        api={fakeBenefits()}
-      />,
-    );
-    expect(screen.getByTestId("zone-source").textContent).toBe("Your 1 zones");
-    const cell = screen.getByLabelText("People in zone Zone o1");
-    fireEvent.change(cell, { target: { value: "750" } });
-    fireEvent.blur(cell);
-    expect(onDoc).toHaveBeenLastCalledWith({
-      source: "own",
-      zones: [{ ...own.zones![0]!, values: { population: 750 } }],
-    });
-    // Zone names, deleting and the automatic-or-own choice are in GIS → Demand zones only.
-    expect(screen.queryByRole("button", { name: "Delete zone Zone o1" })).toBeNull();
-    expect(screen.queryByLabelText("Name of zone o1")).toBeNull();
-    expect(screen.queryByRole("button", { name: "Use automatic hexagons" })).toBeNull();
+  it("asks for a published line before it can run", () => {
+    render(<DemandSection {...props({ timetable: null, costs: null })} />);
+    expect(screen.getAllByText(/Publish a line first/).length).toBeGreaterThan(0);
   });
 });
 
 describe("Demand zones in the GIS tab", () => {
-  it("counts the zones and makes automatic hexagons the planner's own", async () => {
+  it("counts the automatic zones and offers no drawing", async () => {
     const { DemandZoneEditor } = await import("../src/features/demand/ZoneEditor");
-    const onDoc = vi.fn();
     render(
       <DemandZoneEditor
         map={null}
         panel={null}
         timetable={network()}
         preferences={{ values: { "demand.zone_max_count": 40 } }}
-        doc={null}
-        onDoc={onDoc}
+        doc={{ source: "own", zones: [] }}
       />,
     );
     expect(screen.getByTestId("zone-count").textContent).toMatch(/automatic hexagons within 2000 m/);
-    fireEvent.click(screen.getByRole("button", { name: "Make these zones my own" }));
-    const doc = onDoc.mock.calls[0]![0] as DemandDoc;
-    expect(doc.source).toBe("own");
-    expect(doc.zones!.length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /Make these zones my own|Draw a zone/ })).toBeNull();
   });
 
   it("colours the hexagons by the distance to the nearest stop, with a legend", async () => {
@@ -696,46 +662,6 @@ describe("Demand zones in the GIS tab", () => {
     expect(stopBand(m.get("b")!)).toBe(STOP_BANDS_M.length);
     expect(nearestStopM([near], null).size).toBe(0);
   });
-
-  it("draws a new zone of the planner's own", async () => {
-    const { DemandZoneEditor } = await import("../src/features/demand/ZoneEditor");
-    const onDoc = vi.fn();
-    const handlers: Record<string, (e: unknown) => void> = {};
-    const map = {
-      isStyleLoaded: () => true,
-      getSource: () => ({ setData: () => undefined }),
-      addSource: () => undefined,
-      getLayer: () => undefined,
-      addLayer: () => undefined,
-      removeLayer: () => undefined,
-      removeSource: () => undefined,
-      getStyle: () => ({}),
-      on: (ev: string, f: (e: unknown) => void) => {
-        handlers[ev] = f;
-      },
-      off: () => undefined,
-      once: () => undefined,
-      queryRenderedFeatures: () => [],
-      getCanvas: () => ({ style: {} }),
-    };
-    render(
-      <DemandZoneEditor
-        map={map as never}
-        panel={null}
-        timetable={network()}
-        preferences={null}
-        doc={{ source: "own", zones: [] }}
-        onDoc={onDoc}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Draw a zone" }));
-    for (const p of [at(0, 0), at(500, 0), at(500, 500)])
-      act(() => handlers.click!({ lngLat: { lng: p[0], lat: p[1] }, point: { x: 0, y: 0 } }));
-    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
-    const doc = onDoc.mock.calls[0]![0] as DemandDoc;
-    expect(doc.zones).toHaveLength(1);
-    expect(doc.zones![0]!.ring).toHaveLength(4);
-  });
 });
 
 describe("street tiles of a demand run", () => {
@@ -773,44 +699,6 @@ describe("catchment effects in the demand run input", () => {
       { way: 4, oneway: true, traffic_lanes: null, bus_lane: null, bike_lane: null, separated: null },
     ]);
     expect(makeBundle([], transit, economy).bundle.street_setups).toBeUndefined();
-  });
-
-  it("saves the GBFS feed, sends it with the run and shows what the catchment did", async () => {
-    const runs = fakeRuns();
-    const onDoc = vi.fn();
-    const doc: DemandDoc = { source: "auto", gbfsUrl: "https://bikes.example/gbfs.json" };
-    const at = (d: DemandDoc | null) =>
-      withConsole(
-        <DemandSection
-          timetable={network()}
-          regions={[]}
-          preferences={{ values: { "demand.zone_max_count": 40 } }}
-          doc={d}
-          onDoc={onDoc}
-          costs={{ currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 }}
-          runs={runs}
-          canRun
-          api={fakeBenefits()}
-        />,
-      );
-    const { rerender } = render(at(null));
-    const field = screen.getByLabelText("Shared-bike feed (GBFS)");
-    fireEvent.blur(field, { target: { value: "http://insecure.example/gbfs.json" } });
-    expect(consoleText()).toMatch(/https address/);
-    expect(onDoc).not.toHaveBeenCalled();
-    fireEvent.blur(field, { target: { value: " https://bikes.example/gbfs.json " } });
-    expect(onDoc).toHaveBeenCalledWith(doc);
-    rerender(at(doc));
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
-    await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));
-    await act(async () => {
-      fireEvent.click(run);
-    });
-    expect((runs.started[0] as { gbfsUrl?: string }).gbfsUrl).toBe("https://bikes.example/gbfs.json");
-    expect(await screen.findByText("Catchment, a weekday")).toBeTruthy();
-    expect(screen.getByText("230 riders cycle to a stop and park")).toBeTruthy();
-    expect(screen.getByText(/2 recorded without step-free access/)).toBeTruthy();
   });
 });
 
@@ -949,8 +837,7 @@ describe("demand model ridership in the project", () => {
       api: fakeBenefits(),
     };
     const { rerender } = render(<DemandSection {...props} doc={null} />);
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
+    const run = screen.getByRole("button", { name: "Run" });
     await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));
     await act(async () => {
       fireEvent.click(run);
@@ -991,103 +878,5 @@ describe("demand model calibration", () => {
       mean_car_km: 8,
       counts: [{ kind: "line", id: "T1", value: 900 }],
     });
-  });
-
-  it("saves the observed data, sends it with the run and adds an uploaded CSV to the counts", async () => {
-    const runs = fakeRuns();
-    const onDoc = vi.fn();
-    const props = {
-      timetable: network(),
-      regions: [],
-      preferences: { values: { "demand.zone_max_count": 40 } },
-      onDoc,
-      costs: { currency: "EUR", country: "NLD", rate: 1, ppp: 0.8 },
-      runs,
-      canRun: true,
-      api: fakeBenefits(),
-    };
-    const { rerender } = render(<DemandSection {...props} doc={null} />);
-    fireEvent.blur(screen.getByLabelText("Car, % of trips"), { target: { value: "45" } });
-    expect(onDoc).toHaveBeenLastCalledWith({ source: "auto", observed: { shares: { car: 45 } } });
-    const doc: DemandDoc = {
-      source: "auto",
-      observed: {
-        shares: { car: 45, transit: 25, walk: 20, cycle: 10 },
-        meanCarKm: 7.5,
-        counts: [{ kind: "line", id: "T1", value: 900 }],
-      },
-    };
-    rerender(<DemandSection {...props} doc={doc} />);
-    expect((screen.getByLabelText("Count 1: id or name") as HTMLInputElement).value).toBe("T1");
-    const file = new File(["kind,id,value\nstop,West,120\n"], "counts.csv", { type: "text/csv" });
-    Object.defineProperty(file, "text", { value: async () => "kind,id,value\nstop,West,120\n" });
-    await act(async () => {
-      fireEvent.change(screen.getByLabelText("Upload counts (CSV)"), { target: { files: [file] } });
-    });
-    await waitFor(() =>
-      expect(onDoc).toHaveBeenLastCalledWith({
-        ...doc,
-        observed: {
-          ...doc.observed,
-          counts: [
-            { kind: "line", id: "T1", value: 900 },
-            { kind: "stop", id: "West", value: 120 },
-          ],
-        },
-      }),
-    );
-    expect(screen.getByText("1 counts read from counts.csv.")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Estimate zone values" }));
-    const run = screen.getByRole("button", { name: "Run the demand model" });
-    await waitFor(() => expect((run as HTMLButtonElement).disabled).toBe(false));
-    await act(async () => {
-      fireEvent.click(run);
-    });
-    expect((runs.started[0] as { observed?: unknown }).observed).toEqual({
-      mode_shares: { car: 45, transit: 25, walk: 20, cycle: 10 },
-      mean_car_km: 7.5,
-      counts: [{ kind: "line", id: "T1", value: 900 }],
-    });
-  });
-
-  it("shows how the run fits, the counts with the largest GEH, and saves the fitted values", () => {
-    const c: Calibration = {
-      mode_shares: {
-        car: { observed: 0.45, modelled: 0.46 },
-        transit: { observed: 0.25, modelled: 0.24 },
-        walk: { observed: 0.2, modelled: 0.2 },
-        cycle: { observed: 0.1, modelled: 0.1 },
-      },
-      mean_car_km: { observed: 7.5, modelled: 7.4 },
-      counts: [
-        { kind: "line", id: "T1", observed: 900, modelled: 1300, geh: 2.8 },
-        { kind: "stop", id: "Nowhere", observed: 50, modelled: null, geh: null },
-      ],
-      matched: 1,
-      rmse_pct: 44.4,
-      geh_under_5_share: 1,
-      rounds: [
-        { round: 1, gap: 0.3, rmse_pct: 60, shares: { car: 0.5, transit: 0.2, walk: 0.2, cycle: 0.1 } },
-        { round: 2, gap: 0.04, rmse_pct: 44.4, shares: { car: 0.46, transit: 0.24, walk: 0.2, cycle: 0.1 } },
-      ],
-      fitted: { "demand.mode.asc.transit": 0.4321 },
-    };
-    const onPreferences = vi.fn();
-    render(
-      <CalibrationResult
-        c={c}
-        preferences={{ values: { "demand.zone_max_count": 40 } }}
-        onPreferences={onPreferences}
-      />,
-    );
-    expect(screen.getByText(/2 rounds; the largest gap left is 4\.0 %/)).toBeTruthy();
-    expect(screen.getByText(/%RMSE 44\.4, 100 % with a GEH under 5/)).toBeTruthy();
-    expect(screen.getByText("Line T1")).toBeTruthy();
-    expect(screen.getByText(/1 counts name no line or stop of the network: Nowhere/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Save fitted values to Project preferences" }));
-    expect(onPreferences).toHaveBeenCalledWith({
-      values: { "demand.zone_max_count": 40, "demand.mode.asc.transit": 0.4321 },
-    });
-    expect(screen.getByRole("button", { name: "Saved to Project preferences" })).toBeTruthy();
   });
 });

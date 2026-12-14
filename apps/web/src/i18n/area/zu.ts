@@ -39,6 +39,8 @@ export const areaZu = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Buyela emephini",
   "aw.confirm.save": "Londoloza bese ulanda u-{mb} MB",
+  "aw.confirm.toGeofabrik":
+    "Ipholigoni manje inkulu kuno-{max} km², ngakho idatha yemephu iqhamuka eGeofabrik esikhundleni se-Overpass: ukulanda kwezwe ngalinye amapholigoni alifinyelelayo, kunqunywe kuwo.",
   "aw.select": "Khetha indawo",
   "aw.selectHint": "Dweba imingcele yephrojekthi emephini. Idatha yemephu ilandwa ngaphakathi kwayo kuphela.",
   "aw.change": "Shintsha indawo",
