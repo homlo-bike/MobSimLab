@@ -1060,6 +1060,49 @@ describe("Street line saved with the project", () => {
     });
   });
 
+  it("opens a line as saved when the project's rules arrive later and differ from the engine's defaults (O17)", async () => {
+    const engine = fakeEngine();
+    const defaults = engine.defaultRules;
+    // Rules the line was saved before, with the engine's own defaults, which the project's rules then replace
+    // (Webtop retest 14 Dec: Line 2 gained directness_min_m, directness_warn_ratio and stop_junction_clearance_m
+    // and was saved v1 to v2 on opening).
+    engine.defaultRules = () => ({
+      ...defaults(),
+      directness_min_m: 500,
+      directness_warn_ratio: 1.2,
+      stop_junction_clearance_m: 15,
+    });
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    const editor = (projectRules?: Record<string, unknown>) =>
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          projectRules={projectRules as never}
+        />,
+      );
+    const { rerender } = render(editor());
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    rerender(editor({ directness_min_m: 1000, directness_warn_ratio: 1.4, stop_junction_clearance_m: 20 }));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(onSave).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText(/Line name/i), { target: { value: "Harbour loop" } });
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]![0]).toMatchObject({
+      name: "Harbour loop",
+      rules: { directness_min_m: 1000, directness_warn_ratio: 1.4, stop_junction_clearance_m: 20 },
+    });
+  });
+
   it("saves the completed route on opening a line whose points were removed after its route was saved", async () => {
     const engine = fakeEngine();
     const build = engine.rebuild;

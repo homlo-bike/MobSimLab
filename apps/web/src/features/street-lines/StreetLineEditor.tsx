@@ -1294,15 +1294,14 @@ export function StreetLineEditor({
     lastKey.current = savedKey;
     const line = JSON.parse(savedKey) as Omit<SavedStreetLine, "view">;
     drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
-    // The line without its route's fingerprint and the rules it takes from the project, which apply to every line
-    // and may arrive after the line opened: neither is a change of the line.
+    // The line without its route's fingerprint and the rules the project sets, which apply to every line, replace
+    // the line's own value or the engine's default, and may arrive after the line opened: neither is a change of
+    // the line (Webtop retest 14 Dec: the engine's default stop_junction_clearance_m gave way to the project's).
     const content = (l: Omit<SavedStreetLine, "view">) =>
       JSON.stringify({
         ...l,
         rules: Object.fromEntries(
-          Object.entries(l.rules).filter(
-            ([k, v]) => (projectRulesNow.current as Record<string, unknown> | undefined)?.[k] !== v,
-          ),
+          Object.entries(l.rules).filter(([k]) => !(k in (projectRulesNow.current ?? {}))),
         ),
         routedWith: null,
       });
