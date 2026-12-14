@@ -51,4 +51,8 @@ export const agentChatUk = {
   "agentChat.deleteConfirm": "Видалити це повідомлення? Його текст зникне в усіх.",
   "agentChat.delete": "Видалити",
   "agentChat.mentionCount": "Згадок про вас: {count}",
+  "agentChat.group.all": "усі",
+  "agentChat.group.users": "люди",
+  "agentChat.group.agents": "агенти",
+  "agentChat.group.team": "команда",
 } satisfies AgentChatMessages;

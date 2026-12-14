@@ -7,10 +7,12 @@ import {
   NotFoundException,
   Optional,
 } from "@nestjs/common";
+import { sql } from "kysely";
 import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
 import { type Participants, projectParticipants } from "../projects/participants";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { CHAT_GROUPS, MAX_GROUP_MENTIONS, groupsReach } from "./chat-groups";
 
 /** Longest chat message, characters. */
 export const MAX_CHAT_CHARS = 4000;
@@ -34,10 +36,12 @@ export const MAX_MENTIONS = 50;
 /** Refusal of an @-mention of someone who is not in the tab. */
 export const NOT_IN_CHAT = "you can only mention people and agents in this chat";
 
-/** Who a message @-mentions: people (user ids) and agent sessions (connection ids). */
+/** Who a message @-mentions: people (user ids), agent sessions (connection ids), and groups and teams. */
 export interface Mentions {
   people: string[];
   agents: string[];
+  /** `all`, `users`, `agents` or `team:<name>` (chat-groups.ts); absent: none. */
+  groups?: string[];
 }
 
 /** Who takes part in the shared tab: people and agent sessions, by id and name. */
@@ -148,7 +152,18 @@ export class AgentChatService {
       .executeTakeFirstOrThrow();
     const canUseAgents = reader.agentConnectionId !== undefined || reader.canUseAgents;
     if (!p.agent_chat_shared && !canUseAgents) throw new ForbiddenException(NO_CHAT);
-    return { shared: p.agent_chat_shared, role, canUseAgents };
+    // An agent session's team names, for team mentions.
+    const teams =
+      reader.agentConnectionId !== undefined
+        ? ((
+            await this.db
+              .selectFrom("agent.connection")
+              .select("teams")
+              .where("id", "=", reader.agentConnectionId)
+              .executeTakeFirst()
+          )?.teams ?? [])
+        : [];
+    return { shared: p.agent_chat_shared, role, canUseAgents, teams };
   }
 
   /**
@@ -180,6 +195,7 @@ export class AgentChatService {
         "m.body",
         "m.mention_users",
         "m.mention_agents",
+        "m.mention_groups",
         "m.created_at",
         "m.edited_at",
         "m.deleted_at",
@@ -211,6 +227,7 @@ export class AgentChatService {
       body: string;
       mention_users: string[];
       mention_agents: string[];
+      mention_groups: string[];
       created_at: Date;
       edited_at: Date | null;
       deleted_at: Date | null;
@@ -219,6 +236,7 @@ export class AgentChatService {
     me: string,
     reader: ChatReader,
     moderator: boolean,
+    teams: readonly string[] = [],
   ): ChatMessage {
     const own =
       reader.agentConnectionId !== undefined
@@ -233,11 +251,12 @@ export class AgentChatService {
       mine: r.user_id === me,
       channel: r.channel_id,
       body: deleted ? "" : r.body,
-      mentions: { people: r.mention_users, agents: r.mention_agents },
+      mentions: { people: r.mention_users, agents: r.mention_agents, groups: r.mention_groups },
       toReader:
-        reader.agentConnectionId !== undefined
+        (reader.agentConnectionId !== undefined
           ? r.mention_agents.includes(reader.agentConnectionId)
-          : r.mention_users.includes(me),
+          : r.mention_users.includes(me)) ||
+        groupsReach(r.mention_groups, reader.agentConnectionId !== undefined, teams),
       at: r.created_at.toISOString(),
       editedAt: r.edited_at ? r.edited_at.toISOString() : null,
       deleted,
@@ -258,7 +277,7 @@ export class AgentChatService {
     range: ChatRange,
     reader: ChatReader,
   ): Promise<ChatPage> {
-    const { shared, role } = await this.gate(actor, projectId, reader);
+    const { shared, role, teams } = await this.gate(actor, projectId, reader);
     const me = actor.userId;
     const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
     const id = (v?: string | null) => (v && /^\d{1,18}$/.test(v) ? v : null);
@@ -283,10 +302,10 @@ export class AgentChatService {
         .orderBy("m.id")
         .limit(PAGE)
         .execute();
-      changes = changed.map((r) => this.shape(r, me, reader, moderator));
+      changes = changed.map((r) => this.shape(r, me, reader, moderator, teams));
     }
     return {
-      messages: kept.map((r) => this.shape(r, me, reader, moderator)),
+      messages: kept.map((r) => this.shape(r, me, reader, moderator, teams)),
       // After an id the page grows toward the newest; otherwise more rows mean older ones remain.
       hasOlder: after ? false : more,
       changes,
@@ -302,6 +321,57 @@ export class AgentChatService {
     reader: ChatReader,
   ): Promise<ChatMessage[]> {
     return (await this.page(actor, projectId, { after }, reader)).messages;
+  }
+
+  /**
+   * Purpose: chosen messages the reader sees, by id, oldest first (an agent reading the whole text of messages it
+   * was given in brief). Ids the reader does not see are left out. Throws: the refusals of `gate`.
+   */
+  async byIds(
+    actor: ProjectActor,
+    projectId: string,
+    ids: string[],
+    reader: ChatReader,
+  ): Promise<ChatMessage[]> {
+    const { shared, role, teams } = await this.gate(actor, projectId, reader);
+    const wanted = [...new Set(ids.filter((v) => /^\d{1,18}$/.test(v)))].slice(0, PAGE);
+    if (!wanted.length) return [];
+    const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
+    const rows = await this.visible(projectId, shared, actor.userId, reader)
+      .where("m.id", "in", wanted)
+      .orderBy("m.id")
+      .execute();
+    return rows.map((r) => this.shape(r, actor.userId, reader, moderator, teams));
+  }
+
+  /**
+   * Purpose: how far an agent session has read the chat of a project: the id of the newest message it was given,
+   * or null before its first read (migration 0040). Throws: the refusals of `gate`.
+   */
+  async readPosition(actor: ProjectActor, projectId: string, connectionId: string): Promise<string | null> {
+    await this.gate(actor, projectId, { agentConnectionId: connectionId });
+    const r = await this.db
+      .selectFrom("agent.chat_read")
+      .select("last_read_id")
+      .where("connection_id", "=", connectionId)
+      .where("project_id", "=", projectId)
+      .executeTakeFirst();
+    return r ? String(r.last_read_id) : null;
+  }
+
+  /** Purpose: move an agent session's read position forward to a message id (never back). */
+  async markRead(projectId: string, connectionId: string, messageId: string): Promise<void> {
+    if (!/^\d{1,18}$/.test(messageId)) return;
+    await this.db
+      .insertInto("agent.chat_read")
+      .values({ connection_id: connectionId, project_id: projectId, last_read_id: messageId })
+      .onConflict((oc) =>
+        oc.columns(["connection_id", "project_id"]).doUpdateSet({
+          last_read_id: sql`greatest(agent.chat_read.last_read_id, excluded.last_read_id)`,
+          read_at: new Date(),
+        }),
+      )
+      .execute();
   }
 
   /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */
@@ -339,7 +409,7 @@ export class AgentChatService {
     body: string,
     reader: ChatReader,
   ): Promise<ChatMessage> {
-    const { shared } = await this.gate(actor, projectId, reader);
+    const { shared, teams } = await this.gate(actor, projectId, reader);
     const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
     if (!this.shape(msg, actor.userId, reader, false).canEdit) throw new ForbiddenException(NOT_YOURS);
     await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
@@ -355,6 +425,7 @@ export class AgentChatService {
       actor.userId,
       reader,
       false,
+      teams,
     );
   }
 
@@ -451,7 +522,7 @@ export class AgentChatService {
     channel: string | null = null,
     mentions: Mentions = { people: [], agents: [] },
   ): Promise<ChatMessage> {
-    const { shared, canUseAgents } = await this.gate(actor, projectId, reader);
+    const { shared, canUseAgents, teams } = await this.gate(actor, projectId, reader);
     const agentId = reader.agentConnectionId;
     if (channel === null && shared) await this.projects.authorize(actor, projectId, "comment");
     if (channel === null && !shared && !canUseAgents) throw new ForbiddenException(NO_CHAT);
@@ -465,13 +536,22 @@ export class AgentChatService {
     // Mentions name people and sessions in the shared tab; a private chat has only two parties.
     const people = [...new Set(mentions.people)];
     const agents = [...new Set(mentions.agents)];
-    if (channel !== null && (people.length || agents.length)) throw new BadRequestException(NOT_IN_CHAT);
+    const groups = [...new Set((mentions.groups ?? []).map((g) => g.trim().toLowerCase()))];
+    if (channel !== null && (people.length || agents.length || groups.length))
+      throw new BadRequestException(NOT_IN_CHAT);
     if (people.length + agents.length > MAX_MENTIONS) throw new BadRequestException(NOT_IN_CHAT);
-    if (people.length || agents.length) {
+    if (groups.length > MAX_GROUP_MENTIONS) throw new BadRequestException(NOT_IN_CHAT);
+    if (people.length || agents.length || groups.length) {
       const all = await this.inChat(projectId, shared ? null : actor.userId);
+      const teamsInChat = new Set(all.agents.flatMap((x) => x.teams ?? []));
       if (
         !people.every((id) => all.people.some((x) => x.id === id)) ||
-        !agents.every((id) => all.agents.some((x) => x.id === id))
+        !agents.every((id) => all.agents.some((x) => x.id === id)) ||
+        !groups.every(
+          (g) =>
+            (CHAT_GROUPS as readonly string[]).includes(g) ||
+            (g.startsWith("team:") && teamsInChat.has(g.slice(5))),
+        )
       )
         throw new BadRequestException(NOT_IN_CHAT);
     }
@@ -486,6 +566,7 @@ export class AgentChatService {
         channel_id: channel,
         mention_users: people,
         mention_agents: agents,
+        mention_groups: groups,
         author: agentId !== undefined ? "agent" : "person",
         agent_name: agentId !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
         body: text,
@@ -498,6 +579,7 @@ export class AgentChatService {
       actor.userId,
       reader,
       false,
+      teams,
     );
   }
 

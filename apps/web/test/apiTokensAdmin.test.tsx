@@ -84,12 +84,57 @@ describe("Administration → API tokens", () => {
     });
   });
 
+  it("revokes several tokens at once; revoked ones cannot be ticked", async () => {
+    const calls: { url: string; method: string }[] = [];
+    let tokens = [
+      token,
+      { ...token, id: "t2", name: "Backup" },
+      { ...token, id: "t3", name: "Old", state: "revoked" },
+    ];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const method = init?.method ?? "GET";
+        calls.push({ url, method });
+        let body: unknown = { ok: true };
+        if (url.startsWith("/api/admin/users")) body = { users: [] };
+        if (url === "/api/admin/api-tokens") body = { tokens, defaultDays: 90, maxDays: 365 };
+        if (url === "/api/projects") body = { projects: [] };
+        if (method === "DELETE") {
+          tokens = tokens.map((x) => (url.endsWith(`/${x.id}`) ? { ...x, state: "revoked" } : x));
+          body = { tokens };
+        }
+        return new Response(JSON.stringify(body), { status: 200 });
+      }),
+    );
+    render(<AdminPanel role="owner" userId="u1" csrfToken="c" onClose={() => {}} />);
+    fireEvent.click(screen.getByRole("tab", { name: "API tokens" }));
+    await screen.findByText("Backup");
+    expect(screen.queryByRole("checkbox", { name: "Select Old" })).toBeNull();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all" }));
+    fireEvent.click(screen.getByRole("button", { name: "Revoke selected" }));
+    const ask = screen.getByRole("alertdialog");
+    expect(ask.textContent).toContain("Revoke 2 tokens?");
+    fireEvent.click(within(ask).getByRole("button", { name: "Revoke selected" }));
+    await waitFor(() =>
+      expect(calls.filter((c) => c.method === "DELETE").map((c) => c.url)).toEqual([
+        "/api/admin/api-tokens/t1",
+        "/api/admin/api-tokens/t2",
+      ]),
+    );
+    await waitFor(() => expect(screen.queryByTestId("bulk-bar")).toBeNull());
+  });
+
   it("revokes a token after asking", async () => {
     const calls = stubApi();
-    vi.spyOn(window, "confirm").mockReturnValue(true);
+    const native = vi.spyOn(window, "confirm");
     render(<AdminPanel role="owner" userId="u1" csrfToken="c" onClose={() => {}} />);
     fireEvent.click(screen.getByRole("tab", { name: "API tokens" }));
     fireEvent.click(await screen.findByRole("button", { name: "Revoke" }));
+    // Asked in the list, not in the browser's dialog.
+    const ask = screen.getByRole("alertdialog");
+    expect(native).not.toHaveBeenCalled();
+    fireEvent.click(within(ask).getByRole("button", { name: "Revoke" }));
     await waitFor(() => expect(calls.some((c) => c.init?.method === "DELETE")).toBe(true));
     expect(await screen.findByText("Revoked")).toBeTruthy();
   });

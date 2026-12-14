@@ -52,4 +52,8 @@ export const agentChatUz = {
   "agentChat.deleteConfirm": "Bu xabar o‘chirilsinmi? Matni hamma uchun olib tashlanadi.",
   "agentChat.delete": "O‘chirish",
   "agentChat.mentionCount": "Sizni eslatgan: {count}",
+  "agentChat.group.all": "hamma",
+  "agentChat.group.users": "odamlar",
+  "agentChat.group.agents": "agentlar",
+  "agentChat.group.team": "jamoa",
 } satisfies AgentChatMessages;

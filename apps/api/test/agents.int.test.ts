@@ -636,6 +636,20 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     expect(list.body.messages).toEqual([
       expect.objectContaining({ author: "agent", agentName: "Claude", body: "Two are too close" }),
     ]);
+    // The server remembers how far the session read: unread gives only what came since.
+    await as("alice").post(`/api/projects/${home}/agent-chat`, { text: "And the depot" });
+    const fresh = await tool(tokens.access_token, "read_chat_messages", { project_id: home, unread: true });
+    expect(fresh.json.messages.map((m: { text: string }) => m.text)).toEqual([
+      "Two are too close",
+      "And the depot",
+    ]);
+    const again = await tool(tokens.access_token, "read_chat_messages", { project_id: home, unread: true });
+    expect(again.json.messages).toEqual([]);
+    const whole = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      message_ids: [read.json.last_id],
+    });
+    expect(whole.json.messages).toEqual([expect.objectContaining({ text: "Check the bus stops" })]);
     // Another project's chat is out of this session's reach.
     const other = (await as("alice").post("/api/projects", { name: "Chat elsewhere", modes: ["bus"] })).body
       .project.id as string;
@@ -693,6 +707,36 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         })
       ).status,
     ).toBe(400);
+    // Group and team mentions: @agents and the agent's team reach it, @users does not; an unknown team is refused.
+    // The token's own session, from the private tab its message lands in.
+    await tool(tokens.access_token, "send_chat_message", { project_id: home, text: "Here", private: true });
+    const session = (await as("alice").get(url)).body.messages.find(
+      (m: { body: string }) => m.body === "Here",
+    ).channel as string;
+    const settings = (await as("alice").get(`/api/agents/connections/${session}/settings`)).body;
+    const teamed = await as("alice").put(`/api/agents/connections/${session}/settings`, {
+      defaultAccess: settings.defaultAccess,
+      projects: settings.projects.map((p: { projectId: string; access: string }) => ({
+        projectId: p.projectId,
+        access: p.access,
+      })),
+      runsPerDay: settings.runsPerDay,
+      computeMinutesPerDay: settings.computeMinutesPerDay,
+      teams: ["Tram"],
+    });
+    expect(teamed.status).toBe(200);
+    expect(teamed.body.teams).toEqual(["tram"]);
+    const users = await as("bea").post(url, { text: "@users lunch", mentions: { groups: ["users"] } });
+    const team = await as("bea").post(url, { text: "@tram check", mentions: { groups: ["team:tram"] } });
+    expect([users.status, team.status]).toEqual([201, 201]);
+    expect((await as("bea").post(url, { text: "@bus", mentions: { groups: ["team:bus"] } })).status).toBe(
+      400,
+    );
+    const forAgent = await tool(tokens.access_token, "read_chat_messages", {
+      project_id: home,
+      message_ids: [users.body.message.id, team.body.message.id],
+    });
+    expect(forAgent.json.messages.map((m: { to_you?: boolean }) => m.to_you ?? false)).toEqual([false, true]);
     // Alice writes privately to her agent; Bea never sees it, and Bea cannot write to Alice's agent.
     expect((await as("alice").post(url, { text: "Just between us", to: agentId })).status).toBe(201);
     expect((await as("bea").post(url, { text: "Sneaky", to: agentId })).status).toBe(400);

@@ -1,39 +1,61 @@
 import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
-import type { AgentChat, AgentChatMessage, ChatParticipants } from "./chat";
+import { PenIcon, TrashIcon } from "../../shell/icons";
+import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants } from "./chat";
 
 /** What the filter shows. */
 type Filter = "all" | "people" | "agents" | "toMe" | "mine";
 const FILTERS: Filter[] = ["all", "people", "agents", "toMe", "mine"];
 
-/** One name that can be @-mentioned: a person or an agent session. */
+/** One name that can be @-mentioned: a person, an agent session, or a group or team (id `all`, `team:tram`). */
 interface Mentionable {
-  kind: "person" | "agent";
+  kind: "person" | "agent" | "group";
   id: string;
   name: string;
   /** For an agent: whose it is. */
   of?: string;
 }
 
-/** Purpose: everyone in the shared tab who can be @-mentioned, longest names first (so "@Ann Lee" wins over "@Ann"). */
-export function mentionables(p: ChatParticipants): Mentionable[] {
+/** The groups every shared tab has: everyone, every person, every agent session. */
+const GROUPS = ["all", "users", "agents"] as const;
+
+/**
+ * Purpose: everyone in the shared tab who can be @-mentioned: the people and the agent sessions, and with `groups`
+ * (the agents chat, not comments) also @all, @users, @agents and each team of the sessions (@tram mentions the
+ * sessions with that team).
+ */
+export function mentionables(p: ChatParticipants, groups = false): Mentionable[] {
+  const teams = groups ? [...new Set(p.agents.flatMap((x) => x.teams ?? []))].sort() : [];
   return [
+    ...(groups ? GROUPS.map((g) => ({ kind: "group" as const, id: g, name: g })) : []),
+    ...teams.map((x) => ({ kind: "group" as const, id: `team:${x}`, name: x })),
     ...p.people.filter((x) => x.name).map((x) => ({ kind: "person" as const, id: x.id, name: x.name })),
     ...p.agents.map((x) => ({ kind: "agent" as const, id: x.id, name: x.name, of: x.personName })),
   ];
 }
 
-/** Purpose: who a text @-mentions: each participant whose "@name" it holds. */
-export function mentionsIn(
-  text: string,
-  all: readonly Mentionable[],
-): { people: string[]; agents: string[] } {
+/** Purpose: whether a text holds "@name" as a whole word (so "@all" is not found in "@allison"). */
+function holdsWord(lower: string, name: string): boolean {
+  const at = `@${name}`;
+  for (let i = lower.indexOf(at); i >= 0; i = lower.indexOf(at, i + 1))
+    if (!/[\p{L}\p{N}_-]/u.test(lower.charAt(i + at.length))) return true;
+  return false;
+}
+
+/** Purpose: who a text @-mentions: each participant whose "@name" it holds, and each group or team as a word. */
+export function mentionsIn(text: string, all: readonly Mentionable[]): ChatMentions {
   const lower = text.toLocaleLowerCase();
-  const hit = all.filter((m) => lower.includes(`@${m.name.toLocaleLowerCase()}`));
+  const hit = all.filter((m) =>
+    m.kind === "group"
+      ? holdsWord(lower, m.name.toLocaleLowerCase())
+      : lower.includes(`@${m.name.toLocaleLowerCase()}`),
+  );
+  const groups = [...new Set(hit.filter((m) => m.kind === "group").map((m) => m.id))];
   return {
     people: [...new Set(hit.filter((m) => m.kind === "person").map((m) => m.id))],
     agents: [...new Set(hit.filter((m) => m.kind === "agent").map((m) => m.id))],
+    ...(groups.length ? { groups } : {}),
   };
 }
 
@@ -77,7 +99,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         out.push({ id: m.channel, name: m.agentName ?? t("agentChat.formerAgent") });
     return out;
   }, [chat.agents, chat.messages, t]);
-  const people = useMemo(() => mentionables(chat.participants), [chat.participants]);
+  const people = useMemo(() => mentionables(chat.participants, true), [chat.participants]);
   const inTab = chat.messages.filter((m) => m.channel === channel);
   const shown = inTab.filter((m) => shows(m, filter, query.trim()));
   const newest = shown.at(-1)?.id;
@@ -116,7 +138,9 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       await chat.send(
         body,
         channel,
-        mentions && (mentions.people.length || mentions.agents.length) ? mentions : undefined,
+        mentions && (mentions.people.length || mentions.agents.length || mentions.groups?.length)
+          ? mentions
+          : undefined,
       );
       setText("");
     } catch (x) {
@@ -129,6 +153,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
       minute: "2-digit",
+      second: "2-digit",
       numberingSystem: "latn",
     });
   const who = (m: AgentChatMessage) =>
@@ -242,21 +267,25 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           <li
             key={m.id}
             data-to-me={m.toReader ? "true" : undefined}
-            className={`grid grid-cols-[auto_10rem_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 ${m.toReader ? "border-l-4 border-l-amber-400 bg-amber-50" : m.author === "agent" ? "bg-violet-50" : ""}`}
+            className={`grid grid-cols-[auto_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 sm:grid-cols-[auto_10rem_1fr] ${m.toReader ? "bg-amber-50" : ""}`}
           >
             <span className="font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
               {time(m.at)}
             </span>
             <span
-              className={`truncate text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
+              className={`inline-flex min-w-0 items-center gap-1.5 text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
             >
-              {who(m)}
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 shrink-0 rounded-full ${m.toReader ? "bg-amber-500" : m.author === "agent" ? "bg-violet-500" : "bg-slate-400"}`}
+              />
+              <span className="truncate">{who(m)}</span>
             </span>
             {m.deleted ? (
-              <span className="text-slate-500 italic">{t("agentChat.deleted")}</span>
+              <span className="col-span-2 text-slate-500 italic sm:col-span-1">{t("agentChat.deleted")}</span>
             ) : editing?.id === m.id ? (
               <form
-                className="flex items-center gap-1"
+                className="col-span-2 flex items-center gap-1 sm:col-span-1"
                 onSubmit={(e) => {
                   e.preventDefault();
                   const text = editing.text.trim();
@@ -282,7 +311,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 </button>
               </form>
             ) : (
-              <span className="group flex items-baseline gap-2">
+              <span className="group col-span-2 flex items-baseline gap-2 sm:col-span-1">
                 <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
                   {m.body}
                   {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
@@ -290,21 +319,25 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 {m.canEdit && (
                   <button
                     type="button"
-                    className="text-xs text-slate-500 hover:text-violet-800"
+                    className="self-center text-slate-400 hover:text-violet-800"
+                    aria-label={t("agentChat.edit")}
+                    title={t("agentChat.edit")}
                     onClick={() => setEditing({ id: m.id, text: m.body })}
                   >
-                    {t("agentChat.edit")}
+                    <PenIcon size={14} />
                   </button>
                 )}
                 {m.canDelete && (
                   <button
                     type="button"
-                    className="text-xs text-slate-500 hover:text-red-800"
+                    className="self-center text-slate-400 hover:text-red-800"
+                    aria-label={t("agentChat.delete")}
+                    title={t("agentChat.delete")}
                     onClick={() => {
                       if (window.confirm(t("agentChat.deleteConfirm"))) void act(() => chat.remove(m.id));
                     }}
                   >
-                    {t("agentChat.delete")}
+                    <TrashIcon size={14} />
                   </button>
                 )}
               </span>
@@ -328,7 +361,11 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 onClick={() => pick(m)}
               >
                 @{m.name}
-                {m.of ? ` · ${m.of}` : ""}
+                {m.kind === "group"
+                  ? ` · ${t(m.id.startsWith("team:") ? "agentChat.group.team" : `agentChat.group.${m.id as (typeof GROUPS)[number]}`)}`
+                  : m.of
+                    ? ` · ${m.of}`
+                    : ""}
               </button>
             </li>
           ))}
@@ -340,7 +377,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       >
         <input
           ref={input}
-          className="input min-w-0 flex-1"
+          className="input min-h-8 min-w-0 flex-1 py-1 text-sm"
           value={text}
           maxLength={4000}
           disabled={!canWrite}
@@ -348,7 +385,11 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           placeholder={placeholder}
           onChange={(e) => setText(e.target.value)}
         />
-        <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
+        <button
+          type="submit"
+          className="btn btn-pri min-h-8 px-3 text-sm"
+          disabled={busy || !text.trim() || !canWrite}
+        >
           {t("agentChat.send")}
         </button>
       </form>

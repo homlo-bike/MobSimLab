@@ -291,6 +291,20 @@ Who may call it: Owners and Admins.
 
 Answer `200` (application/json): OK.
 
+### `DELETE /api/agents/admin/connections/{id}`
+
+Disconnect anyone's agent or revoke anyone's agent token
+
+Admins. Takes effect on its next call.
+
+Who may call it: Owners and Admins.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/agents/admin/groups`
 
 Group names to pick from when setting up an agent for a group
@@ -365,6 +379,24 @@ Who may call it: Owners, Admins and Users.
 
 Answer `200` (application/json): OK.
 
+### `PATCH /api/agents/connections/{id}`
+
+Rename one of the user's connected agents or tokens
+
+Who may call it: Owners, Admins and Users.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `name` | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `GET /api/agents/connections/{id}/changes`
 
 The sessions of changes one of the user's connections made, newest first, for undo
@@ -411,6 +443,7 @@ Body (JSON):
 | `projects` | object[] | yes |  |
 | `runsPerDay` | integer \\| null | yes |  |
 | `computeMinutesPerDay` | integer \\| null | yes |  |
+| `teams` | string[] | no |  |
 
 Answer `200` (application/json): OK.
 

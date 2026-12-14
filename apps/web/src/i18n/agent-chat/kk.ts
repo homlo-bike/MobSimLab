@@ -52,4 +52,8 @@ export const agentChatKk = {
   "agentChat.deleteConfirm": "Бұл хабарды жою керек пе? Мәтіні бәрінен жойылады.",
   "agentChat.delete": "Жою",
   "agentChat.mentionCount": "Сізді атаған: {count}",
+  "agentChat.group.all": "барлығы",
+  "agentChat.group.users": "адамдар",
+  "agentChat.group.agents": "агенттер",
+  "agentChat.group.team": "команда",
 } satisfies AgentChatMessages;

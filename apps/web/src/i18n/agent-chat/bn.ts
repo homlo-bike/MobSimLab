@@ -50,4 +50,8 @@ export const agentChatBn = {
   "agentChat.deleteConfirm": "এই বার্তা মুছবেন? এর লেখা সবার জন্য সরে যাবে।",
   "agentChat.delete": "মুছুন",
   "agentChat.mentionCount": "{count}টিতে আপনার উল্লেখ",
+  "agentChat.group.all": "সবাই",
+  "agentChat.group.users": "মানুষ",
+  "agentChat.group.agents": "এজেন্ট",
+  "agentChat.group.team": "দল",
 } satisfies AgentChatMessages;

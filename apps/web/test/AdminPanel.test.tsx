@@ -71,6 +71,39 @@ afterEach(() => {
 });
 
 describe("Administration panel", () => {
+  it("opens as the app's dialog with its tabs", async () => {
+    stubApi();
+    const onClose = vi.fn();
+    render(<AdminPanel role="owner" userId="u1" csrfToken="csrf-1" onClose={onClose} />);
+    const dialog = screen.getByRole("dialog", { name: "Administration" });
+    expect(dialog.getAttribute("aria-modal")).toBe("true");
+    expect(within(dialog).getByRole("tab", { name: "Users" }).getAttribute("aria-selected")).toBe("true");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("deletes several people at once after one question, with the reason", async () => {
+    const calls = stubApi();
+    const native = vi.spyOn(window, "prompt");
+    render(<AdminPanel role="owner" userId="u1" csrfToken="csrf-1" onClose={() => {}} />);
+    await screen.findByText("dave@example.org");
+    expect(screen.queryByTestId("bulk-bar")).toBeNull();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select all" }));
+    expect(screen.getByText("2 selected")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Delete selected" }));
+    const ask = screen.getByRole("alertdialog");
+    expect(ask.textContent).toContain("Delete 2 people?");
+    fireEvent.change(within(ask).getByRole("textbox", { name: "Audit reason (optional)" }), {
+      target: { value: "left the team" },
+    });
+    fireEvent.click(within(ask).getByRole("button", { name: "Delete selected" }));
+    await waitFor(() => expect(calls.filter((c) => c.init?.method === "DELETE")).toHaveLength(2));
+    const deletes = calls.filter((c) => c.init?.method === "DELETE");
+    expect(deletes.map((c) => c.url)).toEqual(["/api/admin/users/u2", "/api/admin/users/u3"]);
+    expect(JSON.parse(String(deletes[0]!.init!.body))).toEqual({ reason: "left the team" });
+    expect(native).not.toHaveBeenCalled();
+  });
+
   it("lists users with their groups and approves with the CSRF token", async () => {
     const calls = stubApi();
     render(<AdminPanel role="owner" userId="u1" csrfToken="csrf-1" onClose={() => {}} />);
