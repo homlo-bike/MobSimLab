@@ -444,11 +444,76 @@ describe("Schematic tab", () => {
     expect(onDoc).not.toHaveBeenCalled();
   });
 
-  it("opens a line's strip map when the line is clicked on the network map", () => {
+  it("opens a line's pop-up when a section is clicked, and its strip map from there", () => {
     render(<Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} projectName="A" />);
     const map = screen.getByRole("img", { name: "Schematic network map" });
     fireEvent.click(map.querySelector('[data-line="street:0"]')!);
+    const pop = screen.getByRole("dialog", { name: "Bus 22" });
+    fireEvent.click(within(pop).getByRole("button", { name: "Open the strip map of Bus 22" }));
     expect(screen.getByRole("img", { name: "Strip map of line Bus 22" })).toBeTruthy();
+  });
+
+  it("saves a line's stroke and outline, a section's corners and the station marks", () => {
+    const onDoc = vi.fn();
+    render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    const hit = map.querySelector('[data-line="street:0"]')!;
+    const section = hit.getAttribute("data-section")!;
+    fireEvent.click(hit);
+    const pop = screen.getByRole("dialog", { name: "Bus 22" });
+    fireEvent.change(within(pop).getByRole("combobox", { name: "Stroke" }), { target: { value: "dashed" } });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ lineStyles: { "street:0": { stroke: "dashed" } } }),
+    );
+    fireEvent.change(within(pop).getByRole("combobox", { name: "Outline" }), { target: { value: "2" } });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ lineStyles: { "street:0": { outline: 2 } } }),
+    );
+    fireEvent.change(within(pop).getByRole("combobox", { name: /^Section corners/ }), {
+      target: { value: "square" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ squareSections: [section] }));
+    fireEvent.change(screen.getByRole("combobox", { name: "Station marks" }), {
+      target: { value: "circle" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ stationShape: "circle" }));
+  });
+
+  it("draws dashed, dotted and outlined lines, right-angle sections and round station marks", () => {
+    const plain = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} projectName="A" />,
+    );
+    const hit = plain.container.querySelector('[data-line="street:0"]')!;
+    const section = hit.getAttribute("data-section")!;
+    const rail = plain.container.querySelector('[data-line^="rail:"]')!.getAttribute("data-line")!;
+    const before = plain.container.querySelectorAll("circle[fill^='var(--diagram-paper']").length;
+    plain.unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{
+          pins: {},
+          labels: {},
+          lineStyles: { "street:0": { stroke: "dashed", outline: 2 }, [rail]: { stroke: "dotted" } },
+          squareSections: [section],
+          stationShape: "circle",
+        }}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    const paths = [...map.querySelectorAll("path")];
+    expect(paths.some((p) => p.getAttribute("stroke-dasharray")?.startsWith("12 "))).toBe(true);
+    expect(paths.some((p) => p.getAttribute("stroke-dasharray")?.startsWith("0 "))).toBe(true);
+    // The outline: a dark path 2 px wider on each side under the line.
+    expect(paths.some((p) => p.getAttribute("stroke-width") === "10")).toBe(true);
+    // A right-angle section has a sharp corner: the clicked section's path turns without a curve.
+    const part = map.querySelector(`[data-section="${section}"][data-line="street:0"]`)!.getAttribute("d")!;
+    expect(part).not.toContain("Q");
+    expect(map.querySelectorAll("circle[fill^='var(--diagram-paper']").length).toBeGreaterThan(before);
   });
 
   it("shows service, driving times, levels and ground heights under the strip map", async () => {

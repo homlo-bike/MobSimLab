@@ -59,10 +59,39 @@ export interface SchematicDoc {
   showAreas?: boolean;
   /** Mode layers switched off. */
   hidden?: Layer[];
+  /** The mark of a stop: Berlin ticks and bars when absent, else circles, squares or diamonds. */
+  stationShape?: StationShape;
+  /** How each line is drawn, by line id (solid without an outline when absent). */
+  lineStyles?: Record<string, LineStyle>;
+  /** Sections drawn with right-angle corners instead of 45° ones: `sectionKey` of their two stations. */
+  squareSections?: string[];
   /** The network laid out by LOOM on the server, for the input it was made for (`loom.ts`). */
   loom?: SavedLoom;
   /** The network as last drawn, small, for the project card (written by the network map). */
   thumb?: SchematicThumb;
+}
+
+/** Stop marks other than the Berlin ticks and bars. */
+export const STATION_SHAPES = ["circle", "square", "diamond"] as const;
+export type StationShape = (typeof STATION_SHAPES)[number];
+
+/** Line strokes other than solid. */
+export const LINE_STROKES = ["dashed", "dotted"] as const;
+
+/** How a line is drawn on the network map. */
+export interface LineStyle {
+  /** Solid when absent. */
+  stroke?: (typeof LINE_STROKES)[number];
+  /** Width of a dark outline on each side, px (none when absent). */
+  outline?: number;
+}
+
+/** Outline widths offered, px. */
+export const OUTLINES = [0, 1, 2, 3] as const;
+
+/** Purpose: the key of a section between two stations, the same both ways (station keys, sorted). */
+export function sectionKey(a: string, b: string): string {
+  return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
 
 export const EMPTY_SCHEMATIC: SchematicDoc = { pins: {}, labels: {} };

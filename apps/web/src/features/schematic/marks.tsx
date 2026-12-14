@@ -2,9 +2,11 @@
  * Station marks in the style of the Berlin network maps: a stop of one line is a short tick in the line's
  * colour; where several lines stop, a white bar outlined in ink spans the lines that stop (lines that pass
  * without stopping run beside it); where lines meet from different directions (an interchange, also between
- * modes), each direction gets its bar and the bars are joined.
+ * modes), each direction gets its bar and the bars are joined. The planner can choose circles, squares or
+ * diamonds instead: a stop of one line is then that shape, white with the line's colour round it, and the bars
+ * of several lines get square ends for squares and diamonds.
  */
-import { GAP, INK, LINE_W, PAPER } from "./common";
+import { GAP, INK, LINE_W, PAPER, type StationShape } from "./common";
 import { callsAt, routeOf } from "./corridors";
 import type { Pt } from "./layout";
 import type { SchematicLine } from "./lines";
@@ -78,19 +80,25 @@ function axis(d: Pt): number {
 
 const f = (v: number) => Math.round(v * 10) / 10;
 
+/** The size of a lone line's circle, square or diamond: half its width, px. */
+const SHAPE_R = LINE_W * 0.85;
+const SHAPE_W = 2;
+
 /**
  * Purpose: a station's mark. Inputs: the lines drawn through it, the direction its name is placed in (a tick
- * of a lone line points away from the other lines, else towards the name) and whether lines run at 45° steps
- * (bars are then set square to the nearest step).
+ * of a lone line points away from the other lines, else towards the name), whether lines run at 45° steps
+ * (bars are then set square to the nearest step) and the planner's shape (Berlin ticks and bars when absent).
  */
 export function StationMark({
   hits,
   label,
   straight,
+  shape,
 }: {
   hits: readonly StationHit[];
   label: Pt;
   straight: boolean;
+  shape?: StationShape;
 }) {
   const stop = hits.filter((h) => h.stops);
   if (!stop.length) return null;
@@ -106,6 +114,28 @@ export function StationMark({
     const merged = [h, ...near.flat()];
     for (const g of near) groups.splice(groups.indexOf(g), 1);
     groups.push(merged);
+  }
+  if (stop.length === 1 && shape) {
+    const h = stop[0]!;
+    const [x, y] = h.p;
+    const paint = { fill: PAPER, stroke: h.line.color, strokeWidth: SHAPE_W };
+    if (shape === "circle") return <circle cx={f(x)} cy={f(y)} r={SHAPE_R} {...paint} />;
+    const r = shape === "diamond" ? SHAPE_R * 1.3 : SHAPE_R;
+    const pts =
+      shape === "diamond"
+        ? [
+            [x, y - r],
+            [x + r, y],
+            [x, y + r],
+            [x - r, y],
+          ]
+        : [
+            [x - r, y - r],
+            [x + r, y - r],
+            [x + r, y + r],
+            [x - r, y + r],
+          ];
+    return <polygon points={pts.map(([a, b]) => `${f(a!)},${f(b!)}`).join(" ")} {...paint} />;
   }
   if (stop.length === 1) {
     const h = stop[0]!;
@@ -156,7 +186,7 @@ export function StationMark({
       y2={f(s.b[1])}
       stroke={colour}
       strokeWidth={w}
-      strokeLinecap="round"
+      strokeLinecap={shape === "square" || shape === "diamond" ? "square" : "round"}
     />
   );
   return (

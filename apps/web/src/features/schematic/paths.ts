@@ -104,6 +104,16 @@ export function octiRoute(p: Pt, q: Pt): Pt[] {
 }
 
 /**
+ * Purpose: the drawn route of a section with a right-angle corner: across first, then up or down (straight when
+ * the section already runs across or up). Output: the points from `p` to `q`, both included.
+ */
+export function squareRoute(p: Pt, q: Pt): Pt[] {
+  const tol = 0.5;
+  if (Math.abs(q[0] - p[0]) < tol || Math.abs(q[1] - p[1]) < tol) return [p, q];
+  return [p, [q[0], p[1]], q];
+}
+
+/**
  * A drawn line: its points, which of them are stations (the others are bends between stations), and for each
  * station of its route (`routeOf`) the index of its point.
  */
@@ -111,13 +121,16 @@ export interface DrawnLine {
   pts: Pt[];
   station: boolean[];
   at: number[];
+  /** Per point: a right-angle corner, drawn sharp. */
+  sharp: boolean[];
 }
 
 /**
  * Purpose: the drawn polyline of one line: each section routed at 45° steps (when `octi`), shifted sideways
  * by the line's place in the section's bundle, corners joined where the shifted parts meet.
  * Inputs: the line, the station positions (screen), the bundles, the gap between parallel lines, and which way
- * round each section is taken (`sectionStarts`; absent: from the lower station index).
+ * round each section is taken (`sectionStarts`; absent: from the lower station index), and the sections drawn
+ * with right-angle corners (`squareRoute`), by the key `low-high` of their station indices.
  */
 export function offsetPolyline(
   line: SchematicLine,
@@ -126,9 +139,10 @@ export function offsetPolyline(
   gap: number,
   octi = true,
   starts?: ReadonlyMap<string, number>,
+  square?: ReadonlySet<string>,
 ): DrawnLine {
   const route = routeOf(line);
-  const segs: { a: Pt; b: Pt; endsAtStation: boolean }[] = [];
+  const segs: { a: Pt; b: Pt; endsAtStation: boolean; sharp: boolean }[] = [];
   for (let i = 1; i < route.length; i++) {
     const from = route[i - 1]!;
     const to = route[i]!;
@@ -138,7 +152,12 @@ export function offsetPolyline(
     const ids = bundle.get(key) ?? [line.id];
     const off = (ids.indexOf(line.id) - (ids.length - 1) / 2) * gap;
     // Route and shift as seen from `lo` to `hi`, so every line in the bundle agrees.
-    const way = octi ? octiRoute(pos[lo]!, pos[hi]!) : [pos[lo]!, pos[hi]!];
+    const sq = !!square?.has(key);
+    const way = sq
+      ? squareRoute(pos[lo]!, pos[hi]!)
+      : octi
+        ? octiRoute(pos[lo]!, pos[hi]!)
+        : [pos[lo]!, pos[hi]!];
     const parts: { a: Pt; b: Pt }[] = [];
     for (let k = 1; k < way.length; k++) {
       const p = way[k - 1]!;
@@ -149,13 +168,19 @@ export function offsetPolyline(
       parts.push({ a: [p[0] + nx * off, p[1] + ny * off], b: [q[0] + nx * off, q[1] + ny * off] });
     }
     const ordered = from === lo ? parts : parts.reverse().map(({ a, b }) => ({ a: b, b: a }));
-    ordered.forEach((s, k) => segs.push({ ...s, endsAtStation: k === ordered.length - 1 }));
+    ordered.forEach((s, k) => segs.push({ ...s, endsAtStation: k === ordered.length - 1, sharp: sq }));
   }
   if (!segs.length)
-    return { pts: route.map((s) => pos[s]!), station: route.map(() => true), at: route.map((_, k) => k) };
+    return {
+      pts: route.map((s) => pos[s]!),
+      station: route.map(() => true),
+      at: route.map((_, k) => k),
+      sharp: route.map(() => false),
+    };
   const pts: Pt[] = [segs[0]!.a];
   const station: boolean[] = [true];
   const at: number[] = [0];
+  const sharp: boolean[] = [false];
   for (let i = 1; i < segs.length; i++) {
     const s1 = segs[i - 1]!;
     const s2 = segs[i]!;
@@ -169,20 +194,25 @@ export function offsetPolyline(
       // at the station, under its mark, instead of slanting over the whole sections either side.
       pts.push(s1.b);
       station.push(true);
+      sharp.push(false);
       at.push(pts.length - 1);
       pts.push(s2.a);
       station.push(false);
+      sharp.push(false);
       continue;
     }
     // A sharp hairpin would put the joint far away: keep it near the corner.
     pts.push(x && Math.hypot(x[0] - mid[0], x[1] - mid[1]) < gap * 4 ? x : mid);
     station.push(s1.endsAtStation);
+    // A bend inside a right-angle section stays sharp.
+    sharp.push(!s1.endsAtStation && s1.sharp);
     if (s1.endsAtStation) at.push(pts.length - 1);
   }
   pts.push(segs[segs.length - 1]!.b);
   station.push(true);
+  sharp.push(false);
   at.push(pts.length - 1);
-  return { pts, station, at };
+  return { pts, station, at, sharp };
 }
 
 const f = (v: number) => (Math.round(v * 10) / 10).toString();

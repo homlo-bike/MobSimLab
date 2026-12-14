@@ -14,6 +14,7 @@ import {
   type SchematicArea,
   type SchematicDoc,
   useModeLabel,
+  STATION_SHAPES,
 } from "./common";
 import { pluginVehicleFacts, useLineProfile, useSchematicDetailsState, withPluginVehicles } from "./details";
 import { useConsoleMessage } from "../../shell/messageConsole";
@@ -603,6 +604,25 @@ export function Schematic({
                   {LONG_RUN_CHOICES.map((n) => (
                     <option key={n} value={n}>
                       {n ? t("schematic.longRuns.max", { n }) : t("schematic.longRuns.off")}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="caps">{t("schematic.stationShape")}</span>
+              <span className="field">
+                <select
+                  value={d.stationShape ?? ""}
+                  disabled={!onDoc}
+                  onChange={(e) =>
+                    set({ stationShape: (e.target.value || undefined) as SchematicDoc["stationShape"] })
+                  }
+                >
+                  <option value="">{t("schematic.shape.ticks")}</option>
+                  {STATION_SHAPES.map((k) => (
+                    <option key={k} value={k}>
+                      {t(`schematic.shape.${k}`)}
                     </option>
                   ))}
                 </select>

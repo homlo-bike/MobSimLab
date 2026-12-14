@@ -24,6 +24,7 @@ import {
   PX,
   type SchematicArea,
   type SchematicDoc,
+  sectionKey,
   sized,
   SYMBOL_SIZE,
   useFooter,
@@ -36,6 +37,7 @@ import { loomPlaces } from "./loom";
 import { routeOf } from "./corridors";
 import { bundles, LABEL_DIRS, offsetPolyline, pathD, placeLabels, sectionStarts } from "./paths";
 import { linesAtStations, StationMark } from "./marks";
+import { LinePopup } from "./LinePopup";
 import { StationPopup } from "./StationPopup";
 import { symbolsAt } from "./StripMap";
 import { schematicThumb } from "./thumb";
@@ -111,6 +113,14 @@ export function NetworkMap({
     [net, ox, oy, doc.pins, straighten, longRun, base],
   );
   const [drag, setDrag] = useState<{ i: number; at: Pt } | null>(null);
+  // The line section clicked: its line, stations and where on the drawing (for its pop-up).
+  const [lineSel, setLineSel] = useState<{
+    id: string;
+    a: string;
+    b: string;
+    names: [string, string];
+    at: Pt;
+  } | null>(null);
   const [cornerDrag, setCornerDrag] = useState<{ area: string; k: number; at: Pt } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -301,7 +311,22 @@ export function NetworkMap({
   };
 
   const starts = sectionStarts(lines);
-  const drawn = lines.map((l) => ({ line: l, ...offsetPolyline(l, sp, bundle, GAP, straighten, starts) }));
+  // Sections the planner gave right-angle corners, by the indices of their stations.
+  const square = useMemo(() => {
+    const at = new Map(net.stations.map((st, i) => [st.key, i]));
+    const out = new Set<string>();
+    for (const k of doc.squareSections ?? []) {
+      const [a, b] = k.split("|").map((x) => at.get(x));
+      if (a !== undefined && b !== undefined) out.add(`${Math.min(a, b)}-${Math.max(a, b)}`);
+    }
+    return out;
+  }, [net, doc.squareSections]);
+  const drawn = lines.map((l) => {
+    const o = offsetPolyline(l, sp, bundle, GAP, straighten, starts, square);
+    // Corners round off (smaller between stations), except the bends of right-angle sections.
+    const d = pathD(o.pts, (k) => (!curves || o.sharp[k] ? 0 : o.station[k] ? GAP * 1.5 : PX * 0.4));
+    return { line: l, ...o, d };
+  });
   const hits = linesAtStations(drawn, curves ? GAP * 1.5 : 0);
   // The project card shows the network as drawn here: keep its small picture up to date in the saved edits.
   const thumb = JSON.stringify(schematicThumb(drawn.map((x) => ({ color: x.line.color, pts: x.pts }))));
@@ -343,6 +368,7 @@ export function NetworkMap({
     nameSize,
   );
   const sel = selected !== null && shown.has(selected) ? selected : null;
+  const shownLine = lineSel ? (lines.find((l) => l.id === lineSel.id) ?? null) : null;
   // While a station is being moved the pop-up gets out of the way, so the drawing under it stays in view;
   // it comes back next to the station where it is dropped. A plain click still opens it.
   const moving =
@@ -359,8 +385,8 @@ export function NetworkMap({
     return () => window.removeEventListener("resize", measure);
   }, [svgRef, width, zoom, sel]);
   const wrapW = wrapRef.current?.clientWidth ?? width * scale;
-  const popupStyle = (): React.CSSProperties => {
-    const at: Pt = sel !== null ? sp[sel]! : [0, 0];
+  const popupStyle = (point?: Pt): React.CSSProperties => {
+    const at: Pt = point ?? (sel !== null ? sp[sel]! : [0, 0]);
     const x = at[0] * scale;
     const y = at[1] * scale;
     const left = x + 18 + 320 > wrapW ? Math.max(0, x - 18 - 320) : x + 18;
@@ -475,36 +501,69 @@ export function NetworkMap({
           {title}
         </text>
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {drawn.map(({ line: l, pts: p, station }) => (
-            <path
-              key={l.id}
-              d={pathD(p, (k) => (!curves ? 0 : station[k] ? GAP * 1.5 : PX * 0.4))}
-              stroke={l.color}
-              strokeWidth={LINE_W}
-            >
-              <title>{l.name}</title>
-            </path>
-          ))}
+          {/* Outlines first, so a line's outline never covers the line beside it. */}
+          {drawn.map(({ line: l, d }) => {
+            const o = doc.lineStyles?.[l.id]?.outline ?? 0;
+            return o > 0 ? <path key={`o${l.id}`} d={d} stroke={INK} strokeWidth={LINE_W + 2 * o} /> : null;
+          })}
+          {drawn.map(({ line: l, d }) => {
+            const stroke = doc.lineStyles?.[l.id]?.stroke;
+            return (
+              <path
+                key={l.id}
+                d={d}
+                stroke={l.color}
+                strokeWidth={LINE_W}
+                strokeLinecap={stroke === "dashed" ? "butt" : "round"}
+                strokeDasharray={
+                  stroke === "dashed"
+                    ? `${LINE_W * 2} ${(LINE_W * 1.2).toFixed(1)}`
+                    : stroke === "dotted"
+                      ? `0 ${LINE_W * 1.7}`
+                      : undefined
+                }
+              >
+                <title>{l.name}</title>
+              </path>
+            );
+          })}
         </g>
         {/* Wide invisible strokes to click a line and open its strip map. */}
         {!draft && (
           <g data-ui="" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {drawn.map(({ line: l, pts: p }) => (
-              <path
-                key={l.id}
-                data-line={l.id}
-                d={pathD(p, 0)}
-                stroke="transparent"
-                strokeWidth={LINE_W + 10}
-                style={{ cursor: "pointer", pointerEvents: "stroke" }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onLine(l.id);
-                }}
-              >
-                <title>{t("schematic.openStrip", { line: l.name })}</title>
-              </path>
-            ))}
+            {drawn.flatMap(({ line: l, pts: p, at }) => {
+              const route = routeOf(l);
+              return route.slice(1).map((b, k) => {
+                const a = route[k]!;
+                const part = p.slice(at[k], (at[k + 1] ?? p.length - 1) + 1);
+                const mid = part[Math.floor(part.length / 2)]!;
+                const prev = part[Math.max(0, Math.floor(part.length / 2) - 1)]!;
+                return (
+                  <path
+                    key={`${l.id}:${k}`}
+                    data-line={l.id}
+                    data-section={sectionKey(net.stations[a]!.key, net.stations[b]!.key)}
+                    d={pathD(part, 0)}
+                    stroke="transparent"
+                    strokeWidth={LINE_W + 10}
+                    style={{ cursor: "pointer", pointerEvents: "stroke" }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelect(null);
+                      setLineSel({
+                        id: l.id,
+                        a: net.stations[a]!.key,
+                        b: net.stations[b]!.key,
+                        names: [net.stations[a]!.name, net.stations[b]!.name],
+                        at: [(mid[0] + prev[0]) / 2, (mid[1] + prev[1]) / 2],
+                      });
+                    }}
+                  >
+                    <title>{l.name}</title>
+                  </path>
+                );
+              });
+            })}
           </g>
         )}
         {[...shown].map((i) => {
@@ -551,7 +610,12 @@ export function NetworkMap({
               {sel === i && (
                 <circle data-ui="" cx={at[0]} cy={at[1]} r={r + 6} fill="#bfdbfe" opacity={0.8} />
               )}
-              <StationMark hits={hits.get(i) ?? []} label={LABEL_DIRS[dirK]!} straight={straighten} />
+              <StationMark
+                hits={hits.get(i) ?? []}
+                label={LABEL_DIRS[dirK]!}
+                straight={straighten}
+                shape={doc.stationShape}
+              />
               {/* What is clicked and dragged: the mark's area, not drawn. */}
               <circle
                 data-station={st.key}
@@ -636,6 +700,17 @@ export function NetworkMap({
           onClose={() => onSelect(null)}
           onLine={onLine}
           style={popupStyle()}
+        />
+      )}
+      {shownLine && lineSel && !draft && (
+        <LinePopup
+          line={shownLine}
+          section={lineSel}
+          doc={doc}
+          onDoc={editable ? onDoc : undefined}
+          onClose={() => setLineSel(null)}
+          onLine={onLine}
+          style={popupStyle(lineSel.at)}
         />
       )}
     </div>
