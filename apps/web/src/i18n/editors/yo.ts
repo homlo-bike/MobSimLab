@@ -520,6 +520,10 @@ export const editorsYo = {
   "rail.edit.splitNearEnd": "Ó súnmọ́ òpin ọ̀nà jù: pín in ó kéré tán m 5 sí àwọn òpin àti ìsopọ̀ ibùdó.",
   "rail.edit.splitOnRamp": "A kò lè pín ọ̀nà lórí gẹ̀rẹ́gẹ̀rẹ́ láàárín ìpele.",
   "rail.edit.splitInSwitch": "A kò lè pín ọ̀nà láàárín m 5 sí ìyípadà ọ̀nà tàbí ìkọjá.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "A kò lè pín ọ̀nà láàárín m 5 sí apá ọ̀nà ẹyọkan.",
   "rail.edit.joinNoEnds": "Àwọn ọ̀nà wọ̀nyí kò pàdé ní òpin sí òpin.",
   "rail.edit.joinTrackCount":

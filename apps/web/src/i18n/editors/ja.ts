@@ -516,6 +516,10 @@ export const editorsJa = {
   "rail.edit.splitNearEnd": "線路の端に近すぎます。端と駅への接続部から5 m以上離れた位置で分割してください。",
   "rail.edit.splitOnRamp": "高さの異なる区間を結ぶ勾配区間では線路を分割できません。",
   "rail.edit.splitInSwitch": "分岐器や渡り線から5 m以内では線路を分割できません。",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "単線区間から5 m以内では線路を分割できません。",
   "rail.edit.joinNoEnds": "これらの線路は端どうしで接していません。",
   "rail.edit.joinTrackCount": "単線と複線は接続できません。先に両方の線数をそろえてください。",

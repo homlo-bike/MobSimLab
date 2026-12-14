@@ -569,6 +569,10 @@ export const editorsEn = {
   "rail.edit.singlesStretches": "Remove this track's single-track stretches first.",
   "rail.edit.singlesSwitchEnd":
     "A track that starts or ends at a switch cannot be made into two single tracks.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.singlesStationEnd":
     "A station end has no single station track for each line. Add station tracks there first.",
   "rail.osmUnauthorised": "Sign in to load existing railways.",

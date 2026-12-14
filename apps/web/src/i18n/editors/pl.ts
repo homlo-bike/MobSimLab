@@ -584,6 +584,10 @@ export const editorsPl = {
   "rail.edit.splitOnRamp": "Toru nie można podzielić na pochylni między poziomami.",
   "rail.edit.splitInSwitch":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od rozjazdu lub przejazdu międzytorowego.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle":
     "Toru nie można podzielić w odległości mniejszej niż 5 m od odcinka jednotorowego.",
   "rail.edit.joinNoEnds": "Te tory nie stykają się końcami.",

@@ -537,6 +537,10 @@ export const editorsMr = {
   "rail.edit.splitNearEnd": "रूळाच्या टोकाच्या खूप जवळ: टोके आणि स्थानक जोडांपासून किमान 5 मी दूर विभागा.",
   "rail.edit.splitOnRamp": "पातळ्यांमधील उतारावर रूळ विभागता येत नाही.",
   "rail.edit.splitInSwitch": "सांधा किंवा क्रॉसओव्हरच्या 5 मी आत रूळ विभागता येत नाही.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "एकेरी रूळ भागाच्या 5 मी आत रूळ विभागता येत नाही.",
   "rail.edit.joinNoEnds": "हे रूळ टोकाला टोक मिळत नाहीत.",
   "rail.edit.joinTrackCount": "एकेरी रूळ दुहेरी रूळाला जोडता येत नाही. आधी दोघांची रूळसंख्या सारखी करा.",

@@ -547,6 +547,10 @@ export const editorsEs = {
     "Demasiado cerca del extremo: divida a al menos 5 m de los extremos y de las conexiones de estación.",
   "rail.edit.splitOnRamp": "No se puede dividir una vía en una rampa entre niveles.",
   "rail.edit.splitInSwitch": "No se puede dividir una vía a menos de 5 m de un desvío o escape.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "No se puede dividir una vía a menos de 5 m de un tramo de vía única.",
   "rail.edit.joinNoEnds": "Estas vías no se encuentran extremo con extremo.",
   "rail.edit.joinTrackCount":

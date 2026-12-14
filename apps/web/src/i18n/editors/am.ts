@@ -521,6 +521,10 @@ export const editorsAm = {
   "rail.edit.splitNearEnd": "ለሐዲዱ ጫፍ በጣም ቅርብ ነው፤ ከጫፎቹና ከጣቢያ ማገናኛዎች ቢያንስ 5 ሜ ርቀው ይክፈሉ።",
   "rail.edit.splitOnRamp": "ሐዲድ በደረጃዎች መካከል ባለ ዳገት ላይ ሊከፈል አይችልም።",
   "rail.edit.splitInSwitch": "ሐዲድ ከመቀየሪያ ወይም ከመሻገሪያ በ5 ሜ ውስጥ ሊከፈል አይችልም።",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "ሐዲድ ከነጠላ ሐዲድ ክፍል በ5 ሜ ውስጥ ሊከፈል አይችልም።",
   "rail.edit.joinNoEnds": "እነዚህ ሐዲዶች ጫፍ ለጫፍ አይገናኙም።",
   "rail.edit.joinTrackCount": "ነጠላ ሐዲድ ከድርብ ሐዲድ ጋር ሊገናኝ አይችልም። መጀመሪያ ለሁለቱም ተመሳሳይ የሐዲድ ብዛት ይስጡ።",

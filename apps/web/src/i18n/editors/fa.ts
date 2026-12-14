@@ -520,6 +520,10 @@ export const editorsFa = {
     "خیلی نزدیک به انتهای خط: دست‌کم ۵ متر دور از انتهاها و اتصال‌های ایستگاه تقسیم کنید.",
   "rail.edit.splitOnRamp": "خط را نمی‌توان روی شیب میان دو تراز تقسیم کرد.",
   "rail.edit.splitInSwitch": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از سوزن یا خط ارتباطی تقسیم کرد.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از بخش تک‌خطه تقسیم کرد.",
   "rail.edit.joinNoEnds": "این خط‌ها سربه‌سر به هم نمی‌رسند.",
   "rail.edit.joinTrackCount": "خط تک را نمی‌توان به خط دوخطه وصل کرد. ابتدا تعداد خط هر دو را یکسان کنید.",

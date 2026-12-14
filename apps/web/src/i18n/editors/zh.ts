@@ -493,6 +493,10 @@ export const editorsZh = {
   "rail.edit.splitNearEnd": "离线路端点太近：请在距端点和车站引线至少 5 m 处拆分。",
   "rail.edit.splitOnRamp": "不能在不同高程之间的坡道上拆分线路。",
   "rail.edit.splitInSwitch": "不能在道岔或渡线 5 m 范围内拆分线路。",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "不能在单线区段 5 m 范围内拆分线路。",
   "rail.edit.joinNoEnds": "这些线路没有首尾相接。",
   "rail.edit.joinTrackCount": "单线不能与双线连接。请先使两者的股道数相同。",

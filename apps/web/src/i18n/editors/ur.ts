@@ -537,6 +537,10 @@ export const editorsUr = {
     "پٹری کے سرے کے بہت قریب: سروں اور اسٹیشن کے رابطوں سے کم از کم 5 میٹر دور تقسیم کریں۔",
   "rail.edit.splitOnRamp": "سطحوں کے درمیان ڈھلان پر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.splitInSwitch": "کانٹے یا کراس اوور سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "اکہری پٹری والے حصے سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.joinNoEnds": "یہ پٹریاں سرے سے سرا نہیں ملتیں۔",
   "rail.edit.joinTrackCount":

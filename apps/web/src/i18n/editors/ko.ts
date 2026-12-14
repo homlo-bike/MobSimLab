@@ -511,6 +511,10 @@ export const editorsKo = {
     "선로 끝에 너무 가깝습니다. 끝과 역 연결부에서 5 m 이상 떨어진 곳에서 분할하세요.",
   "rail.edit.splitOnRamp": "높이가 다른 구간 사이의 경사로에서는 선로를 분할할 수 없습니다.",
   "rail.edit.splitInSwitch": "분기기나 건넘선에서 5 m 이내에서는 선로를 분할할 수 없습니다.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "단선 구간에서 5 m 이내에서는 선로를 분할할 수 없습니다.",
   "rail.edit.joinNoEnds": "이 선로들은 끝과 끝이 맞닿아 있지 않습니다.",
   "rail.edit.joinTrackCount": "단선과 복선은 연결할 수 없습니다. 먼저 두 선로의 선 수를 같게 하세요.",

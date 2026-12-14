@@ -543,6 +543,10 @@ export const editorsId = {
     "Terlalu dekat dengan ujung jalur: pisahkan minimal 5 m dari ujung dan sambungan stasiun.",
   "rail.edit.splitOnRamp": "Jalur tidak dapat dipisah di tanjakan antar level.",
   "rail.edit.splitInSwitch": "Jalur tidak dapat dipisah dalam jarak 5 m dari wesel atau perlintasan sepur.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Jalur tidak dapat dipisah dalam jarak 5 m dari bagian jalur tunggal.",
   "rail.edit.joinNoEnds": "Jalur-jalur ini tidak bertemu ujung ke ujung.",
   "rail.edit.joinTrackCount":

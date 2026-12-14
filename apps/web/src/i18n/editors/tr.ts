@@ -526,6 +526,10 @@ export const editorsTr = {
     "Hat ucuna çok yakın: uçlardan ve istasyon bağlantılarından en az 5 m uzakta bölün.",
   "rail.edit.splitOnRamp": "Bir hat, seviyeler arasındaki bir rampada bölünemez.",
   "rail.edit.splitInSwitch": "Bir hat, bir makas veya geçişe 5 m'den yakın bölünemez.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Bir hat, tek hatlı bir kesime 5 m'den yakın bölünemez.",
   "rail.edit.joinNoEnds": "Bu hatlar uç uca buluşmuyor.",
   "rail.edit.joinTrackCount": "Tek hat çift hatla birleştirilemez. Önce ikisine aynı hat sayısını verin.",

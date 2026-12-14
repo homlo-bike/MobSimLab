@@ -544,6 +544,10 @@ export const editorsSw = {
     "Karibu mno na mwisho wa njia: gawanya angalau m 5 kutoka ncha na viunganishi vya kituo.",
   "rail.edit.splitOnRamp": "Njia haiwezi kugawanywa kwenye mteremko kati ya viwango.",
   "rail.edit.splitInSwitch": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa swichi au kivuko.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Njia haiwezi kugawanywa ndani ya m 5 kutoka kwa sehemu ya njia moja.",
   "rail.edit.joinNoEnds": "Njia hizi hazikutani ncha kwa ncha.",
   "rail.edit.joinTrackCount":

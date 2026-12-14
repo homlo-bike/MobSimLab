@@ -542,6 +542,10 @@ export const editorsKk = {
     "Жол ұшына тым жақын: ұштардан және станция қосылыстарынан кемінде 5 м қашықтықта бөліңіз.",
   "rail.edit.splitOnRamp": "Деңгейлер арасындағы еңісте жолды бөлуге болмайды.",
   "rail.edit.splitInSwitch": "Бағыттамадан немесе өткелден 5 м ішінде жолды бөлуге болмайды.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Бір жолды бөліктен 5 м ішінде жолды бөлуге болмайды.",
   "rail.edit.joinNoEnds": "Бұл жолдар ұшы ұшына түйіспейді.",
   "rail.edit.joinTrackCount":

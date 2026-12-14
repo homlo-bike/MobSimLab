@@ -523,6 +523,10 @@ export const editorsVi = {
   "rail.edit.splitNearEnd": "Quá gần đầu đường ray: hãy tách cách các đầu và đoạn nối ga ít nhất 5 m.",
   "rail.edit.splitOnRamp": "Không thể tách đường ray trên dốc chuyển cao độ.",
   "rail.edit.splitInSwitch": "Không thể tách đường ray trong phạm vi 5 m quanh ghi hoặc ghi chuyển tuyến.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Không thể tách đường ray trong phạm vi 5 m quanh đoạn đường đơn.",
   "rail.edit.joinNoEnds": "Các đường ray này không nối đầu với nhau.",
   "rail.edit.joinTrackCount":

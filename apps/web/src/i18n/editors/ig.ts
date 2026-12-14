@@ -518,6 +518,10 @@ export const editorsIg = {
     "Ọ dị nso nke ukwuu na njedebe ụzọ: kewaa opekata mpe m 5 site na njedebe na njikọ ọdụ.",
   "rail.edit.splitOnRamp": "Enweghị ike ịkewa ụzọ n'elu mgbada n'etiti ọkwa.",
   "rail.edit.splitInSwitch": "Enweghị ike ịkewa ụzọ n'ime m 5 site na ngbanwe ụzọ ma ọ bụ ngafe.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Enweghị ike ịkewa ụzọ n'ime m 5 site na akụkụ ụzọ otu.",
   "rail.edit.joinNoEnds": "Ụzọ ndị a ezughị isi na isi.",
   "rail.edit.joinTrackCount":

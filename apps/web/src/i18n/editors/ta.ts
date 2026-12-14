@@ -563,6 +563,10 @@ export const editorsTa = {
   "rail.edit.splitOnRamp": "நிலைகளுக்கு இடையிலான சரிவில் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.splitInSwitch":
     "சந்திப்பு மாற்றி அல்லது கடவுப் பாதையிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "ஒற்றைத் தடப் பகுதியிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.joinNoEnds": "இந்தத் தடங்கள் முனைக்கு முனை சந்திக்கவில்லை.",
   "rail.edit.joinTrackCount":

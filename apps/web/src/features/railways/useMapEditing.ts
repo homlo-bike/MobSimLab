@@ -43,7 +43,7 @@ import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } fro
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
-import { editViewOf, splitTrack, type TrackEditResult } from "./trackEdit";
+import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -315,9 +315,29 @@ export function useMapEditing({
           platformLength: params?.platform_length_m ?? 120,
           name: choice.name,
         });
-        setDoc(d);
-        setSel({ id });
-        setTool("select");
+        const place = (doc: Network) => {
+          setDoc(doc);
+          setSel({ id });
+          setTool("select");
+        };
+        // Dropped on a track: on its line, turned along it, and the track runs through it (B059 / O53). One change,
+        // so one Undo takes it back.
+        if (snapped || !s.view) return place(d);
+        const view = s.view;
+        void e.nearestTrack(ll, pxToM(10)).then(
+          (hit) => {
+            if (engine.current !== e) return;
+            if (!hit || !d.tracks.some((t) => t.id === hit.track)) return place(d);
+            const r = stationOnTrack(d, editViewOf(view), id, hit.track, hit.s, local);
+            if ("error" in r) {
+              place(d);
+              return say(tNow("rail.say.stationNotOnTrack", { why: tNow(r.error) }));
+            }
+            place(r.doc);
+            setNote(tNow("rail.say.stationOnTrack"), "system");
+          },
+          () => place(d),
+        );
       } else if (s.tool === "track") {
         // The branch of a turnout just placed, not drawn yet: a click back on the turnout's track
         // places the next turnout there instead (Damascus test, B097: the click drew a stray

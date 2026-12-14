@@ -551,6 +551,10 @@ export const editorsNl = {
   "rail.edit.splitOnRamp": "Een spoor kan niet op een helling tussen niveaus worden gesplitst.",
   "rail.edit.splitInSwitch":
     "Een spoor kan niet binnen 5 m van een wissel of overloopwissel worden gesplitst.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Een spoor kan niet binnen 5 m van een enkelsporig deel worden gesplitst.",
   "rail.edit.joinNoEnds": "Deze sporen komen niet eind aan eind samen.",
   "rail.edit.joinTrackCount":

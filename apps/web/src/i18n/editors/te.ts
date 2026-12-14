@@ -545,6 +545,10 @@ export const editorsTe = {
     "ట్రాక్ చివరకు చాలా దగ్గరగా ఉంది: చివరలు మరియు స్టేషన్ కనెక్షన్ల నుండి కనీసం 5 మీ దూరంలో విభజించండి.",
   "rail.edit.splitOnRamp": "స్థాయిల మధ్య ర్యాంప్‌పై ట్రాక్‌ను విభజించలేరు.",
   "rail.edit.splitInSwitch": "పాయింట్ లేదా క్రాస్‌ఓవర్ నుండి 5 మీ లోపు ట్రాక్‌ను విభజించలేరు.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "సింగిల్ ట్రాక్ భాగం నుండి 5 మీ లోపు ట్రాక్‌ను విభజించలేరు.",
   "rail.edit.joinNoEnds": "ఈ ట్రాక్‌లు చివర చివర కలవడం లేదు.",
   "rail.edit.joinTrackCount":

@@ -540,6 +540,10 @@ export const editorsHi = {
     "ट्रैक के सिरे के बहुत पास: सिरों और स्टेशन जोड़ों से कम से कम 5 मी दूर विभाजित करें।",
   "rail.edit.splitOnRamp": "स्तरों के बीच रैंप पर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.splitInSwitch": "किसी कांटे या क्रॉसओवर के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "एकल-ट्रैक खंड के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.joinNoEnds": "ये ट्रैक सिरे से सिरा नहीं मिलते।",
   "rail.edit.joinTrackCount":

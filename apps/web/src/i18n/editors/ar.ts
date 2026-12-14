@@ -570,6 +570,10 @@ export const editorsAr = {
     "قريب جدًا من نهاية المسار: قسّم على بعد 5 م على الأقل من الأطراف ومن وصلات المحطة.",
   "rail.edit.splitOnRamp": "لا يمكن تقسيم المسار على منحدر بين مستويين.",
   "rail.edit.splitInSwitch": "لا يمكن تقسيم المسار ضمن 5 م من تحويلة أو وصلة عبور.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "لا يمكن تقسيم المسار ضمن 5 م من مقطع مفرد.",
   "rail.edit.joinNoEnds": "هذان المساران لا يلتقيان طرفًا بطرف.",
   "rail.edit.joinTrackCount": "لا يمكن وصل مسار مفرد بمسار مزدوج. اجعل لكليهما عدد الخطوط نفسه أولًا.",

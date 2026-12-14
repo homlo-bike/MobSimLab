@@ -556,6 +556,10 @@ export const editorsIt = {
   "rail.edit.splitOnRamp": "Un binario non può essere diviso su una rampa tra livelli.",
   "rail.edit.splitInSwitch":
     "Un binario non può essere diviso entro 5 m da uno scambio o da una comunicazione.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Un binario non può essere diviso entro 5 m da un tratto a binario semplice.",
   "rail.edit.joinNoEnds": "Questi binari non si incontrano estremità contro estremità.",
   "rail.edit.joinTrackCount":

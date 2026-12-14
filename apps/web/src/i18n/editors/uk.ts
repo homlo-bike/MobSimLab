@@ -584,6 +584,10 @@ export const editorsUk = {
     "Занадто близько до кінця колії: розділяйте щонайменше за 5 м від кінців і виходів зі станції.",
   "rail.edit.splitOnRamp": "Колію не можна розділити на рампі між рівнями.",
   "rail.edit.splitInSwitch": "Колію не можна розділити ближче ніж за 5 м від стрілки або з'їзду.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Колію не можна розділити ближче ніж за 5 м від одноколійної ділянки.",
   "rail.edit.joinNoEnds": "Ці колії не сходяться кінцями.",
   "rail.edit.joinTrackCount":

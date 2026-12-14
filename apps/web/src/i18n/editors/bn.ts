@@ -536,6 +536,10 @@ export const editorsBn = {
     "লাইনের প্রান্তের খুব কাছে: প্রান্ত ও স্টেশন সংযোগ থেকে অন্তত 5 মি দূরে ভাগ করুন।",
   "rail.edit.splitOnRamp": "দুই স্তরের মাঝের ঢালে লাইন ভাগ করা যায় না।",
   "rail.edit.splitInSwitch": "পয়েন্ট বা ক্রসওভারের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "একক লাইনের অংশের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
   "rail.edit.joinNoEnds": "এই লাইনগুলো প্রান্তে প্রান্তে মেলে না।",
   "rail.edit.joinTrackCount": "একক লাইন ডাবল লাইনের সঙ্গে যুক্ত করা যায় না। আগে দুটির লাইনসংখ্যা সমান করুন।",

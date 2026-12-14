@@ -559,6 +559,10 @@ export const editorsZu = {
   "rail.edit.splitOnRamp": "Ujantshi awukwazi ukuhlukaniswa emthambekeni phakathi kwamazinga.",
   "rail.edit.splitInSwitch":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka kuswishi noma ekuweleni.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka engxenyeni kajantshi oyedwa.",
   "rail.edit.joinNoEnds": "Laba jantshi abahlangani isiphetho nesiphetho.",

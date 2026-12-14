@@ -587,6 +587,10 @@ export const editorsRu = {
   "rail.edit.splitNearEnd": "Слишком близко к концу пути: делите не ближе 5 м к концам и выходам со станции.",
   "rail.edit.splitOnRamp": "Путь нельзя разделить на рампе между уровнями.",
   "rail.edit.splitInSwitch": "Путь нельзя разделить ближе 5 м к стрелке или съезду.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Путь нельзя разделить ближе 5 м к однопутному участку.",
   "rail.edit.joinNoEnds": "Эти пути не сходятся концами.",
   "rail.edit.joinTrackCount":

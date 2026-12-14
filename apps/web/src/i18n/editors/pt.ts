@@ -549,6 +549,10 @@ export const editorsPt = {
   "rail.edit.splitOnRamp": "Uma via não pode ser dividida numa rampa entre níveis.",
   "rail.edit.splitInSwitch":
     "Uma via não pode ser dividida a menos de 5 m de um aparelho de mudança de via ou travessão.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
   "rail.edit.splitInSingle": "Uma via não pode ser dividida a menos de 5 m de um troço de via única.",
   "rail.edit.joinNoEnds": "Estas vias não se encontram ponta com ponta.",
   "rail.edit.joinTrackCount":
