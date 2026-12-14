@@ -266,7 +266,13 @@ import {
   unroutedParts,
 } from "../features/street-lines/saved";
 import { loadWasmEngine } from "../features/street-lines/engine";
-import { DEFAULT_TIMING, fullTiming } from "../features/street-lines/modes";
+import { DEFAULT_TIMING, fullTiming, type Timing } from "../features/street-lines/modes";
+import {
+  type NightBand,
+  type ShortTurn,
+  validNight,
+  validShortTurn,
+} from "../features/street-lines/serviceBands";
 import { lineChecks, lineStats } from "../features/street-lines/summary";
 import { tileX, tileY } from "../features/street-lines/tiles";
 import type { LineView, Mode, PointKind } from "../features/street-lines/types";
@@ -2200,6 +2206,10 @@ export interface StreetLineAsk {
   offPeakHeadwayMin?: number;
   firstMin?: number;
   lastMin?: number;
+  /** The weekday night band; null removes it. */
+  night?: NightBand | null;
+  /** The short turns, by index into the line's points; [] removes them. */
+  shortTurns?: ShortTurn[];
   /** The shared road depot: a depot's id or name, "auto" (the closest the vehicle fits) or "none". */
   depot?: string;
   /** The line's notes (reasoning, sources); "" removes them. */
@@ -2354,6 +2364,7 @@ export async function streetLineChange(
         offPeakHeadwayMin: ask.offPeakHeadwayMin ?? headwayMin * 2,
         ...(ask.firstMin !== undefined ? { firstMin: ask.firstMin } : {}),
         ...(ask.lastMin !== undefined ? { lastMin: ask.lastMin } : {}),
+        ...bandsOf(ask, points),
       },
       points,
       depot: null,
@@ -2384,6 +2395,7 @@ export async function streetLineChange(
       },
       ...(points ? { points, depotStops: {} } : {}),
     };
+    line.timing = withBands(line.timing, ask, line.points);
     if (ask.note !== undefined) {
       if (ask.note.trim()) line.note = ask.note.trim();
       else delete line.note;
@@ -2425,10 +2437,61 @@ export async function streetLineChange(
       circuit_min: Math.round(s.cycleMin * 10) / 10,
       peak_headway_min: t.headwayMin,
       off_peak_headway_min: t.offPeakHeadwayMin,
+      ...(t.night
+        ? { night: { from_min: t.night.fromMin, to_min: t.night.toMin, headway_min: t.night.headwayMin } }
+        : {}),
+      ...(t.shortTurns?.length ? { short_turns: t.shortTurns.map(turnOut) } : {}),
       vehicles_in_peak: s.vehicles,
     },
     checks: lineChecks(line.view).map((c) => ({ severity: c.sev, text: c.text })),
     unrouted: unroutedParts(line.view),
+  };
+}
+
+/**
+ * Purpose: a street line change's night band and short turns, checked against the line's points.
+ * Errors: a message for the agent when the band's times or headway, or a short turn's stops or trips, are wrong.
+ */
+function bandsOf(
+  ask: StreetLineAsk,
+  points: readonly { kind?: string }[],
+): Partial<Pick<Timing, "night" | "shortTurns">> {
+  const out: Partial<Pick<Timing, "night" | "shortTurns">> = {};
+  if (ask.night) {
+    if (!validNight(ask.night))
+      throw new Error(
+        "night: from_min and to_min are minutes after midnight (0 to 1439, not equal), headway_min at least 1",
+      );
+    out.night = ask.night;
+  }
+  if (ask.shortTurns?.length) {
+    const stops = points.map((p) => (p.kind ?? "stop") !== "via");
+    for (const s of ask.shortTurns)
+      if (!validShortTurn(s, stops))
+        throw new Error(
+          "short_turns: turn_at and back_from are indexes of stops in the line's points (not via points), with every 2, 3 or 4, or a window that ends after it starts",
+        );
+    out.shortTurns = ask.shortTurns;
+  }
+  return out;
+}
+
+/** Purpose: a line's timing with a change's night band and short turns (null and [] remove them). */
+function withBands(timing: Timing, ask: StreetLineAsk, points: readonly { kind?: string }[]): Timing {
+  const next = { ...timing, ...bandsOf(ask, points) };
+  if (ask.night === null) delete next.night;
+  if (ask.shortTurns && !ask.shortTurns.length) delete next.shortTurns;
+  return next;
+}
+
+/** Purpose: a short turn as the agents' tools give it. */
+function turnOut(s: ShortTurn) {
+  return {
+    turn_at: s.turnAt,
+    back_from: s.backFrom,
+    ...("every" in s.trips
+      ? { every: s.trips.every }
+      : { window_from_min: s.trips.fromMin, window_to_min: s.trips.toMin }),
   };
 }
 

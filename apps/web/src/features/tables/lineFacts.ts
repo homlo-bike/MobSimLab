@@ -12,7 +12,7 @@ import { lineMode, trainById } from "../railways/serviceLines";
 import type { LineReport, Network, RailView } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { fullTiming } from "../street-lines/modes";
-import { dayService, vehicleById } from "../street-lines/service";
+import { dayService, shortCycles, vehicleById } from "../street-lines/service";
 import { lineStats } from "../street-lines/summary";
 import { type Translate, translate } from "../../i18n/i18n";
 import type { FerryLine } from "./ferries";
@@ -162,7 +162,7 @@ export function lineFacts(input: LineFactsInput): LineFact[] {
     const headway = timing.headwayMin > 0 ? timing.headwayMin : null;
     // One direction: half the circuit's running time and its stops' dwell, without the layover.
     const tripMin = stats.cycleMin > 0 ? (stats.runMin + stats.dwellMin) / 2 : null;
-    const service = dayService(timing, stats.cycleMin);
+    const service = dayService(timing, stats.cycleMin, shortCycles(l.view, timing));
     const vehicle = vehicleById(l.vehicle);
     const places = vehicle?.capacity ?? paramValue("mode.vehicle_capacity", mode, prefs)[1];
     out.push({

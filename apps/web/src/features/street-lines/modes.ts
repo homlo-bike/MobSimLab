@@ -1,5 +1,6 @@
 import type { MessageKey } from "../../i18n/messages";
 import type { DayServices } from "../timetables/dayTypes";
+import type { NightBand, ShortTurn } from "./serviceBands";
 import { paramNumber } from "../../workspace/preferences";
 import type { Mode } from "./types";
 
@@ -26,6 +27,10 @@ export interface Timing {
   lastMin: number;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
   days?: DayServices;
+  /** The night band: its own headway between its hours, instead of the day service. Absent: no night service. */
+  night?: NightBand;
+  /** Trips that turn back before the end of the route. Absent: every trip runs the whole route. */
+  shortTurns?: ShortTurn[];
   /**
    * Door channels of the vehicle for the road run's dwell (doors on one side, a door two people wide counting
    * twice); absent: from the vehicle's length (`dwell.door_channels_per_100m`).

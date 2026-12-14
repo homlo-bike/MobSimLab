@@ -10,7 +10,8 @@ import type { SignalCorridor } from "../signal-plan/types";
 import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
-import { projectServiceDay, servicePeriods } from "../journey-planner/network";
+import { projectServiceDay } from "../journey-planner/network";
+import { periodsWithNight } from "../street-lines/serviceBands";
 import { paramValue } from "../costs/params";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
@@ -32,12 +33,15 @@ export interface BuiltScenario {
   noDepot: { index: number; name: string }[];
 }
 
-/** Purpose: a line's planned departures from its first stop in `[from, to)`, as the journey planner has them. */
+/**
+ * Purpose: a line's planned departures from its first stop in `[from, to)`, as the journey planner has them, with
+ * its night band. Short turns do not run in the road run yet: every trip runs the whole route.
+ */
 export function lineDepartures(line: SavedStreetLine, from: number, to: number): number[] {
   const t = fullTiming(line.timing);
   if (t.headwayMin <= 0 || t.offPeakHeadwayMin <= 0) return [];
   const out: number[] = [];
-  for (const p of servicePeriods(lineServiceDay(t), t.headwayMin * 60, t.offPeakHeadwayMin * 60)) {
+  for (const p of periodsWithNight(lineServiceDay(t), t.headwayMin * 60, t.offPeakHeadwayMin * 60, t.night)) {
     for (let s = p.start_time; s < p.end_time; s += p.headway_secs) if (s >= from && s < to) out.push(s);
   }
   return out;

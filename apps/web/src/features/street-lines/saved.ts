@@ -165,6 +165,8 @@ export function lineInput(line: SavedStreetLine | undefined): StreetLineInput | 
     offPeakHeadwayMin: t.offPeakHeadwayMin,
     firstMin: t.firstMin,
     lastMin: t.lastMin,
+    ...(t.night ? { night: t.night } : {}),
+    ...(t.shortTurns?.length ? { shortTurns: t.shortTurns } : {}),
   };
 }
 

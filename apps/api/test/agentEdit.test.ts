@@ -497,6 +497,42 @@ describe("street line tools", () => {
     expect(removed.json.note).toContain("Removed");
   });
 
+  it("pass a night band and short turns, and remove them with null and []", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      night: { from_min: 1380, to_min: 300, headway_min: 30 },
+      short_turns: [
+        { turn_at: 1, back_from: 3, every: 2 },
+        { turn_at: 1, back_from: 3, window_from_min: 420, window_to_min: 540 },
+      ],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[0]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      night: { fromMin: 1380, toMin: 300, headwayMin: 30 },
+      shortTurns: [
+        { turnAt: 1, backFrom: 3, trips: { every: 2 } },
+        { turnAt: 1, backFrom: 3, trips: { fromMin: 420, toMin: 540 } },
+      ],
+    });
+    await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      night: null,
+      short_turns: [],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[1]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      night: null,
+      shortTurns: [],
+    });
+  });
+
   it("check a line without saving it, and keep notes with it", async () => {
     const { call, projectRuns } = await connect(["project:write"]);
     const tried = await call("add_street_line", {

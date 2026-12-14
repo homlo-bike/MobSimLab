@@ -219,8 +219,10 @@ interface Waiting {
   block: number;
   /** Arrival at the terminal, s. */
   arriveS: number;
-  /** Direction it can take next. */
-  next: number;
+  /** The pattern it arrived with. */
+  from: number;
+  /** The stop it can start its next trip from. */
+  at: string;
 }
 
 /**
@@ -240,7 +242,21 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
   const names = new Map(tt.stops.map((s) => [s.stop_id, s.stop_name]));
   const pointOf = (stopId: string) => Number(stopId.slice(prefix.length + 1));
   const dirKm = (d: number) => (v.directions.find((x) => x.direction === d)?.length_m ?? v.length_m) / 1000;
-  const n = patterns.length;
+  // The whole-route patterns (one per direction) and the short turns' (named "-turnK"): a vehicle at the end of
+  // one starts its next trip where the next whole-route pattern starts, or, at a short turn, where it starts back.
+  const isTurn = (p: FrequencyPattern) => /-turn\d+$/.test(p.pattern_id);
+  const whole = patterns.filter((p) => !isTurn(p));
+  const n = whole.length;
+  const startOf = (p: FrequencyPattern) => p.stops[0]!.stop_id;
+  const nextStart = patterns.map((p) => {
+    if (!isTurn(p)) return startOf(whole[(whole.indexOf(p) + 1) % n]!);
+    // The first direction's short pattern turns back where the other direction's short pattern starts.
+    const twin = patterns.find(
+      (q) => q !== p && q.pattern_id.endsWith(p.pattern_id.slice(p.pattern_id.lastIndexOf("-turn"))),
+    );
+    if (twin && (p.direction_id ?? 0) < (twin.direction_id ?? 0)) return startOf(twin);
+    return startOf(whole[0]!);
+  });
   const layoverS = Math.max(0, input.layoverMin) * 60;
   const maxWaitS = Math.max(0, input.maxWaitMin) * 60;
   const depot = (kind: "pull_out" | "pull_in") =>
@@ -249,11 +265,15 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
       : undefined;
   const pullOut = depot("pull_out");
   const pullIn = depot("pull_in");
-  // Which pattern a depot run serves: the pull-out reaches a pattern's first stop, the pull-in leaves its last.
-  const outTo = pullOut ? patterns.findIndex((p) => pointOf(p.stops[0]!.stop_id) === pullOut.stop) : -1;
-  const inFrom = pullIn
-    ? patterns.findIndex((p) => pointOf(p.stops[p.stops.length - 1]!.stop_id) === pullIn.stop)
-    : -1;
+  // Which stop a depot run serves: the pull-out reaches a whole-route pattern's first stop, the pull-in leaves its
+  // last.
+  const outStop =
+    pullOut && whole.some((p) => pointOf(startOf(p)) === pullOut.stop) ? `${prefix}:${pullOut.stop}` : null;
+  const inStop =
+    pullIn && whole.some((p) => pointOf(p.stops[p.stops.length - 1]!.stop_id) === pullIn.stop)
+      ? `${prefix}:${pullIn.stop}`
+      : null;
+  const fullRun = (d: number) => patternRunS(whole.find((p) => (p.direction_id ?? 0) === d) ?? whole[0]!);
 
   // Every trip, in order of departure.
   const trips = patterns
@@ -269,7 +289,7 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
   const inDepot: { block: number; backS: number }[] = [];
 
   const sendIn = (w: Waiting) => {
-    const from = patterns[(w.next - 1 + n) % n]!;
+    const from = patterns[w.from]!;
     const last = from.stops[from.stops.length - 1]!.stop_id;
     const dep = w.arriveS + Math.min(layoverS, 60);
     const arr = dep + pullIn!.time_s;
@@ -288,7 +308,10 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
   // Pull-ins are possible from the vehicle's terminal only, and only when vehicles can come out again: without a
   // usable pull-out (its run failed, or it reaches no terminal) a vehicle sent in would be lost for the day, and
   // every later trip would need a new one.
-  const canPullIn = (w: Waiting) => inFrom >= 0 && outTo >= 0 && (w.next - 1 + n) % n === inFrom;
+  const canPullIn = (w: Waiting) =>
+    inStop !== null &&
+    outStop !== null &&
+    patterns[w.from]!.stops[patterns[w.from]!.stops.length - 1]!.stop_id === inStop;
 
   for (const t of trips) {
     // Vehicles that would wait too long for their next trip go back to the depot.
@@ -302,14 +325,14 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
     let pick = -1;
     for (let k = 0; k < waiting.length; k++) {
       const w = waiting[k]!;
-      if (w.next !== t.i || w.arriveS + layoverS > t.dep) continue;
+      if (w.at !== startOf(t.p) || w.arriveS + layoverS > t.dep) continue;
       if (pick < 0 || w.arriveS > waiting[pick]!.arriveS) pick = k;
     }
     let block: number;
     if (pick >= 0) {
       block = waiting[pick]!.block;
       waiting.splice(pick, 1);
-    } else if (pullOut && outTo === t.i) {
+    } else if (pullOut && outStop === startOf(t.p)) {
       const leave = t.dep - pullOut.time_s;
       // A vehicle back in the depot in time, the one that has been there longest; else a new one.
       let k = -1;
@@ -344,9 +367,12 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
       to: names.get(t.p.stops[t.p.stops.length - 1]!.stop_id) ?? null,
       departS: t.dep,
       arriveS: t.arr,
-      km: dirKm(t.p.direction_id ?? 0),
+      // A short trip: its share of the direction's running time.
+      km:
+        dirKm(t.p.direction_id ?? 0) *
+        (isTurn(t.p) ? patternRunS(t.p) / Math.max(1, fullRun(t.p.direction_id ?? 0)) : 1),
     });
-    waiting.push({ block, arriveS: t.arr, next: (t.i + 1) % n });
+    waiting.push({ block, arriveS: t.arr, from: t.i, at: nextStart[t.i]! });
   }
   // At the end of the day every vehicle that can goes back to the depot.
   if (pullIn) for (const w of waiting) if (canPullIn(w)) sendIn(w);

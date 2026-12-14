@@ -8,7 +8,7 @@ import type { Level, LineReport, Network, RailMode, RailView, Track } from "../r
 import type { SavedStreetLine } from "../street-lines/saved";
 import { streetBlockCount } from "../street-lines/inService";
 import { fullTiming } from "../street-lines/modes";
-import { dayService } from "../street-lines/service";
+import { dayService, shortCycles } from "../street-lines/service";
 import { lineStats } from "../street-lines/summary";
 import type { Prices } from "./economy";
 import { paramValue, prefId, type Triple } from "./params";
@@ -346,7 +346,10 @@ export function weekdayServiceHours(
       streetBlockCount(l, timing.layoverMin, paramValue("timetable.max_terminal_wait_min", "*", prefs)[1]) ??
       stats.vehicles;
     if (vehicles > 0)
-      out.push({ mode: l.profile.mode, hours: dayService(timing, stats.cycleMin).vehicleHours });
+      out.push({
+        mode: l.profile.mode,
+        hours: dayService(timing, stats.cycleMin, shortCycles(l.view, timing)).vehicleHours,
+      });
   }
   return out;
 }
@@ -744,7 +747,8 @@ export function estimate(input: EstimateInput): Estimate {
     // A small tolerance keeps 20 × 1.15 at 23, not 24 (as the vehicle blocks' fleet).
     const fleet = spare.map((s) => Math.ceil(vehicles * (1 + s) - 1e-9)) as Triple;
     // Vehicle-hours a weekday from the line's own service day: peak and off-peak headways, first to last.
-    const weekdayHours = vehicles > 0 ? dayService(timing, stats.cycleMin).vehicleHours : 0;
+    const weekdayHours =
+      vehicles > 0 ? dayService(timing, stats.cycleMin, shortCycles(l.view, timing)).vehicleHours : 0;
     const vehHours = mul(days, weekdayHours);
     const kmh = stats.cycleMin > 0 ? l.view.length_m / 1000 / (stats.cycleMin / 60) : 0;
     lines.push({
