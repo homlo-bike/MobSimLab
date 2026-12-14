@@ -7,6 +7,11 @@ export const workspaceUiEs = {
   "checks.title": "Comprobaciones de todos los modos",
   "checks.none":
     "Aún no hay nada que comprobar. Dibuje una línea, un ferrocarril o un depósito y sus comprobaciones aparecerán aquí.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "según la última vez abierto",
   "checks.ruleDetail": "Regla: {rule} · {cite}",
   "checkRule.stop_spacing": "Distancia entre paradas",

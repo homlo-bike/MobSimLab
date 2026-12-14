@@ -13,14 +13,28 @@ import {
   Logger,
   NotFoundException,
   type OnApplicationBootstrap,
+  Optional,
   PayloadTooLargeException,
 } from "@nestjs/common";
 import { sql } from "kysely";
 import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
-import { CopernicusDemClient, TERRAIN_SOURCE, cellName } from "../gateway/copernicus-dem.client";
-import { CONTINENTS, GeofabrikClient, type GeofabrikRegion } from "../gateway/geofabrik.client";
+import {
+  CopernicusDemClient,
+  type DemWindow,
+  DemError,
+  TERRAIN_SOURCE,
+  cellName,
+} from "../gateway/copernicus-dem.client";
+import { TERRAIN_TILES_SOURCE, TerrainTilesClient } from "../gateway/terrain-tiles.client";
+import {
+  CONTINENTS,
+  type DownloadedExtract,
+  GeofabrikClient,
+  GeofabrikError,
+  type GeofabrikRegion,
+} from "../gateway/geofabrik.client";
 import { OverpassClient, overpassEndpoint } from "../gateway/overpass.client";
 import {
   type AreaPolygon,
@@ -167,12 +181,15 @@ export class GeodataService implements OnApplicationBootstrap {
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
     private readonly dem: CopernicusDemClient,
+    /** Heights for cells the GLO-30 bucket cannot give; none when MOBSIMLAB_TERRAIN_TILES=off. */
+    @Optional() private readonly terrainTiles?: TerrainTilesClient,
   ) {
     this.settings = geodataSettings();
     this.dirs = geodataDirs(this.settings);
     this.tools = new OsmTools(this.settings.toolTimeoutMin * 60_000);
     this.geofabrik = new GeofabrikClient({
       baseUrl: this.settings.geofabrikUrl,
+      mirrors: this.settings.extractMirrors,
       dir: this.dirs.geofabrik,
       cacheDays: this.settings.geofabrikCacheDays,
       maxBytes: this.settings.maxPbfMb * 1024 * 1024,
@@ -598,59 +615,44 @@ export class GeodataService implements OnApplicationBootstrap {
       const polygons = importPolygons(run);
       const stats: Record<string, unknown> = {};
       let dataTimestamp: string | null = null;
+      let via: string | null = null;
       if (run.method === "overpass" && !o.upload) {
-        const fetched = await fetchArea(this.overpass, run.bbox, join(work, "tiles"), {
-          keep: (b) => boxMeetsPolygons(b, polygons),
-          tileKm: this.settings.overpass.tileKm,
-          minTileKm: this.settings.overpass.minTileKm,
-          queryTimeoutS: this.settings.overpass.queryTimeoutS,
-          maxBytes: this.settings.overpass.maxResponseMb * 1024 * 1024,
-          cacheDir: this.dirs.overpassCache,
-          cacheDays: this.settings.overpass.cacheDays,
-          endpoint: overpassEndpoint(),
-          progress: (done, total) => this.mark(run.id, { progress: { step: "download", done, total } }),
-          checkCancelled: () => this.check(run.id),
-          signal: this.aborts.get(run.id)?.signal,
-        });
-        Object.assign(stats, {
-          tiles: fetched.tiles,
-          cachedTiles: fetched.cachedTiles,
-          downloadBytes: fetched.bytes,
-        });
-        dataTimestamp = fetched.dataTimestamp;
-        await this.mark(run.id, { progress: { step: "merge" } });
-        const sorted: string[] = [];
-        for (const [i, f] of fetched.files.entries()) {
-          this.check(run.id);
-          const out = join(work, `sorted-${i}.osm.pbf`);
-          await this.tools.sort(f, out);
-          await rm(f, { force: true });
-          sorted.push(out);
-        }
-        const merged = join(work, "merged.osm.pbf");
-        await this.tools.merge(sorted, merged);
-        await this.mark(run.id, { progress: { step: "extract" } });
-        await this.cutToArea(merged, polygons, work, area);
-        await rm(merged, { force: true });
+        ({ via, dataTimestamp } = await this.overpassExtract(run, polygons, work, area, stats));
       } else if (run.method === "geofabrik" && !o.upload) {
         // One download per region (a project across a border needs one per country), each cut to the polygons.
         const parts: string[] = [];
         const stamps: string[] = [];
+        const from: string[] = [];
+        let fellBack = false;
         for (const [i, region] of (o.regions ?? []).entries()) {
           this.check(run.id);
           await this.mark(run.id, { progress: { step: "download" } });
           let lastMark = 0;
-          const source = await this.geofabrik.download(
-            region,
-            (bytes, total) => {
-              if (Date.now() - lastMark < 2_000) return;
-              lastMark = Date.now();
-              void this.mark(run.id, {
-                progress: { step: "download", done: bytes, total: total ?? undefined },
-              });
-            },
-            this.aborts.get(run.id)?.signal,
-          );
+          let got: DownloadedExtract;
+          try {
+            got = await this.geofabrik.download(
+              region,
+              (bytes, total) => {
+                if (Date.now() - lastMark < 2_000) return;
+                lastMark = Date.now();
+                void this.mark(run.id, {
+                  progress: { step: "download", done: bytes, total: total ?? undefined },
+                });
+              },
+              this.aborts.get(run.id)?.signal,
+            );
+          } catch (e) {
+            // No server gave the file: an area small enough is read from Overpass instead.
+            if (!this.overpassCanTake(e, polygons)) throw e;
+            this.log.warn(`Run ${run.id}: ${(e as Error).message} Reading the area from Overpass instead.`);
+            for (const f of parts) await rm(f, { force: true });
+            parts.length = 0;
+            ({ via, dataTimestamp } = await this.overpassExtract(run, polygons, work, area, stats));
+            fellBack = true;
+            break;
+          }
+          const source = got.path;
+          from.push(got.url);
           this.check(run.id);
           await this.mark(run.id, { progress: { step: "extract" } });
           const part = join(work, `part-${i}.osm.pbf`);
@@ -659,10 +661,13 @@ export class GeodataService implements OnApplicationBootstrap {
           const stamp = await this.tools.dataTimestamp(source);
           if (stamp) stamps.push(stamp);
         }
-        if (parts.length === 1) await rename(parts[0]!, area);
-        else await this.tools.merge(parts, area);
-        stamps.sort();
-        dataTimestamp = stamps[0] ?? null;
+        if (!fellBack) {
+          if (parts.length === 1) await rename(parts[0]!, area);
+          else await this.tools.merge(parts, area);
+          stamps.sort();
+          dataTimestamp = stamps[0] ?? null;
+          via = extractVia(o.regions ?? [], from, this.settings.geofabrikUrl);
+        }
       } else {
         this.check(run.id);
         await this.mark(run.id, { progress: { step: "extract" } });
@@ -694,12 +699,7 @@ export class GeodataService implements OnApplicationBootstrap {
               ...OSM_SOURCE,
               retrievedAt: new Date().toISOString(),
               dataTimestamp,
-              via:
-                run.method === "overpass"
-                  ? overpassEndpoint()
-                  : run.method === "geofabrik"
-                    ? `Geofabrik: ${(o.regions ?? []).map((r) => r.name).join(", ")}`
-                    : `Uploaded file ${String((run.options.upload as { name?: string })?.name ?? "")}`,
+              via: via ?? `Uploaded file ${String((run.options.upload as { name?: string })?.name ?? "")}`,
               tagMapping: "tools/osm/tag_mapping.lua v2",
             },
       );
@@ -709,6 +709,68 @@ export class GeodataService implements OnApplicationBootstrap {
     } finally {
       await rm(work, { recursive: true, force: true });
     }
+  }
+
+  /**
+   * Purpose: read the import's area from Overpass tile by tile into `area` (the polygons cut out of the merged
+   * tiles). Output: the servers the data came from, for the import's record, and the data's age. Side effects:
+   * adds the tile counts to `stats`.
+   */
+  private async overpassExtract(
+    run: ImportRun,
+    polygons: ReturnType<typeof importPolygons>,
+    work: string,
+    area: string,
+    stats: Record<string, unknown>,
+  ): Promise<{ via: string; dataTimestamp: string | null }> {
+    const fetched = await fetchArea(this.overpass, run.bbox, join(work, "tiles"), {
+      keep: (b) => boxMeetsPolygons(b, polygons),
+      tileKm: this.settings.overpass.tileKm,
+      minTileKm: this.settings.overpass.minTileKm,
+      queryTimeoutS: this.settings.overpass.queryTimeoutS,
+      maxBytes: this.settings.overpass.maxResponseMb * 1024 * 1024,
+      cacheDir: this.dirs.overpassCache,
+      cacheDays: this.settings.overpass.cacheDays,
+      endpoint: overpassEndpoint(),
+      progress: (done, total) => this.mark(run.id, { progress: { step: "download", done, total } }),
+      checkCancelled: () => this.check(run.id),
+      signal: this.aborts.get(run.id)?.signal,
+    });
+    Object.assign(stats, {
+      tiles: fetched.tiles,
+      cachedTiles: fetched.cachedTiles,
+      downloadBytes: fetched.bytes,
+    });
+    await this.mark(run.id, { progress: { step: "merge" } });
+    const sorted: string[] = [];
+    for (const [i, f] of fetched.files.entries()) {
+      this.check(run.id);
+      const out = join(work, `sorted-${i}.osm.pbf`);
+      await this.tools.sort(f, out);
+      await rm(f, { force: true });
+      sorted.push(out);
+    }
+    const merged = join(work, "merged.osm.pbf");
+    await this.tools.merge(sorted, merged);
+    await this.mark(run.id, { progress: { step: "extract" } });
+    await this.cutToArea(merged, polygons, work, area);
+    await rm(merged, { force: true });
+    // The servers that answered; a fetch served wholly from the cache names the first server, as before.
+    return {
+      via: fetched.servers.length ? fetched.servers.join(", ") : overpassEndpoint(),
+      dataTimestamp: fetched.dataTimestamp,
+    };
+  }
+
+  /**
+   * Purpose: whether an import that could not download its regions' files can read the area from Overpass
+   * instead: no server gave a file (not a cancel or a file too large), and every polygon is within Overpass's
+   * size.
+   */
+  private overpassCanTake(e: unknown, polygons: ReturnType<typeof importPolygons>): boolean {
+    if (!(e instanceof GeofabrikError) || ![404, 502, 503, 504].includes(e.status)) return false;
+    const largest = largestPolygon(polygons);
+    return !largest || largest.km2 <= this.settings.overpass.maxAreaKm2;
   }
 
   /**
@@ -763,18 +825,31 @@ export class GeodataService implements OnApplicationBootstrap {
     const [w, s, e, n] = run.bbox;
     const polygons = importPolygons(run);
     // Only the 1° cells, and in them the 256 px tiles, that touch the project area's polygons.
-    const cells: string[] = [];
+    const cells: { name: string; box: [number, number, number, number] }[] = [];
     for (let lat = Math.floor(s); lat <= Math.floor(n - 1e-12); lat++)
       for (let lon = Math.floor(w); lon <= Math.floor(e - 1e-12); lon++)
         if (!polygons.length || boxMeetsPolygons([lon, lat, lon + 1, lat + 1], polygons))
-          cells.push(cellName(lon + 0.5, lat + 0.5));
+          cells.push({
+            name: cellName(lon + 0.5, lat + 0.5),
+            box: [Math.max(w, lon), Math.max(s, lat), Math.min(e, lon + 1), Math.min(n, lat + 1)],
+          });
     let tiles = 0;
     let pixels = 0;
     let missingCells = 0;
-    for (const [i, name] of cells.entries()) {
+    let fallbackCells = 0;
+    for (const [i, { name, box }] of cells.entries()) {
       this.check(run.id);
       await this.mark(run.id, { progress: { step: "download", done: i, total: cells.length } });
-      const win = await this.dem.window(name, run.bbox);
+      let win: DemWindow | null;
+      try {
+        win = await this.dem.window(name, run.bbox);
+      } catch (err) {
+        // The GLO-30 bucket cannot give the cell: its heights come from Terrain Tiles instead.
+        if (!(err instanceof DemError) || err.status < 500 || !this.terrainTiles) throw err;
+        this.log.warn(`Run ${run.id}: ${name}: ${err.message}. Reading the cell from Terrain Tiles instead.`);
+        win = await this.terrainTiles.window(box);
+        fallbackCells++;
+      }
       if (!win) {
         missingCells++;
         continue;
@@ -787,8 +862,15 @@ export class GeodataService implements OnApplicationBootstrap {
     await this.finish(
       run,
       projectId,
-      { cells: cells.length, cellsWithoutData: missingCells, tiles, pixels },
-      { ...TERRAIN_SOURCE, retrievedAt: new Date().toISOString() },
+      {
+        cells: cells.length,
+        cellsWithoutData: missingCells,
+        cellsFromFallback: fallbackCells,
+        tiles,
+        pixels,
+      },
+      // A grid partly from the fallback carries the fallback's (lower) accuracy, as mixed heights do (C-09).
+      { ...(fallbackCells ? TERRAIN_TILES_SOURCE : TERRAIN_SOURCE), retrievedAt: new Date().toISOString() },
     );
   }
 
@@ -1007,6 +1089,25 @@ async function writePolygons(work: string, polygons: readonly AreaPolygon[]): Pr
 }
 
 /** Purpose: the polygons an import covers (`options.area`); none for imports from before polygons. */
+/**
+ * Purpose: where an import's region files came from, for its record: "Geofabrik: Syria, Lebanon" when Geofabrik
+ * gave them all, else each server's host with the regions it gave ("Geofabrik: Lebanon; download.openstreetmap.fr:
+ * Cyprus").
+ */
+export function extractVia(
+  regions: readonly { name: string }[],
+  urls: readonly string[],
+  geofabrik: string,
+): string {
+  const by = new Map<string, string[]>();
+  regions.forEach((r, i) => {
+    const url = urls[i] ?? "";
+    const who = !url || url.startsWith(`${geofabrik}/`) ? "Geofabrik" : new URL(url).host;
+    by.set(who, [...(by.get(who) ?? []), r.name]);
+  });
+  return [...by].map(([who, names]) => `${who}: ${names.join(", ")}`).join("; ");
+}
+
 export function importPolygons(r: ImportRun): AreaPolygon[] {
   return storedPolygons(r.options?.area);
 }

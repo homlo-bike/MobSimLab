@@ -21,6 +21,7 @@ export const DEFAULT_OVERPASS_URLS = [
   DEFAULT_OVERPASS_URL,
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
 ];
 
 const log = new Logger("Overpass");
@@ -114,10 +115,14 @@ export class OverpassClient {
   /**
    * Purpose: run one Overpass QL query on the first server that answers.
    * Output: the response body. Throws OverpassError when no server answered: the last server's error, naming
-   * what each server did when there were several.
+   * what each server did when there were several. `onAnswer` is told which server answered.
    */
-  async run(query: string, signal?: AbortSignal): Promise<string> {
-    if (this.servers.length === 1) return this.servers[0]!.run(query, signal);
+  async run(query: string, signal?: AbortSignal, onAnswer?: (endpoint: string) => void): Promise<string> {
+    if (this.servers.length === 1) {
+      const body = await this.servers[0]!.run(query, signal);
+      onAnswer?.(this.servers[0]!.endpoint);
+      return body;
+    }
     const order = [...this.servers].sort((a, b) => Number(a.failing()) - Number(b.failing()));
     const started = Date.now();
     const tried: string[] = [];
@@ -136,6 +141,7 @@ export class OverpassClient {
       try {
         const body = await s.run(query, signal, { deadlineMs: deadline, retry: isLast });
         s.answered();
+        onAnswer?.(s.endpoint);
         // Which server answered when another did not: the log shows the failover at work (B093).
         if (tried.length) log.log(`${s.host} answered after: ${tried.join(" ")}`);
         else log.debug(`${s.host} answered`);
@@ -338,6 +344,11 @@ class OverpassServer {
     } finally {
       this.serving = false;
     }
+  }
+
+  /** Purpose: the server's address, recorded as where an import's data came from. */
+  get endpoint(): string {
+    return this.o.endpoint;
   }
 
   /** Purpose: the server's host name, for messages. */

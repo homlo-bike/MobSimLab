@@ -7,6 +7,7 @@ import { clearScenario, type ScenarioView, showScenario } from "./scenarioLayer"
 import { engineErrorText } from "../i18n/engine";
 import { Dialog } from "../shell/Dialog";
 import { AgentChanges } from "./AgentChanges";
+import { agentLabel } from "./agentLabel";
 import { ConnectionSettings } from "./ConnectionSettings";
 import { AgentOffers } from "./AgentOffers";
 import { type Proposal, ProposalsWindow } from "./Proposals";
@@ -32,6 +33,8 @@ interface Connection {
   id: string;
   kind: "oauth" | "pat";
   name: string;
+  /** The AI model shown after the name, or null. */
+  model: string | null;
   scopes: string[];
   createdAt: string;
   lastUsedAt: string | null;
@@ -259,8 +262,11 @@ export function AgentsPanel({
                   return (
                     <li key={c.id} className="border-b border-slate-200 bg-white px-4 py-2 last:border-b-0">
                       <div className="flex min-h-11 items-center gap-2">
-                        <strong className="min-w-0 truncate font-semibold" title={c.name}>
-                          {c.name}
+                        <strong
+                          className="min-w-0 truncate font-semibold"
+                          title={agentLabel(c.name, c.model)}
+                        >
+                          {agentLabel(c.name, c.model)}
                         </strong>
                         <span className="tag bg-slate-100 text-slate-700">
                           {t(c.kind === "pat" ? "agents.kindToken" : "agents.kindApp")}
@@ -302,7 +308,7 @@ export function AgentsPanel({
                           )}
                           {open === "changes" && <AgentChanges connectionId={c.id} csrfToken={csrfToken} />}
                           {open === "settings" && (
-                            <ConnectionSettings connectionId={c.id} csrfToken={csrfToken}>
+                            <ConnectionSettings connectionId={c.id} csrfToken={csrfToken} onSaved={reload}>
                               <About connection={c} csrfToken={csrfToken} onRenamed={reload} />
                             </ConnectionSettings>
                           )}

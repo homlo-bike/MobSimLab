@@ -7,6 +7,11 @@ export const workspaceUiRu = {
   "checks.title": "Проверки всех режимов",
   "checks.none":
     "Пока нечего проверять. Нарисуйте линию, железную дорогу или депо, и проверки появятся здесь.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",

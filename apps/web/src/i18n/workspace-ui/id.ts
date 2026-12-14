@@ -7,6 +7,11 @@ export const workspaceUiId = {
   "checks.title": "Pemeriksaan semua moda",
   "checks.none":
     "Belum ada yang perlu diperiksa. Gambar jalur, rel, atau depo dan pemeriksaannya akan muncul di sini.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "seperti saat terakhir dibuka",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
