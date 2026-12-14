@@ -402,6 +402,8 @@ export const editorsPl = {
   "rail.line.peaks": "Szczyty to {peaks}.",
   "rail.line.delete": "Usuń połączenie",
   "rail.line.needsStops": "Potrzebne są co najmniej dwa przystanki.",
+  "rail.line.keepTwoStops": "Linia potrzebuje co najmniej dwóch stacji. Zamiast tego usuń linię.",
+  "rail.line.notKept": "Linii nie zachowano: potrzebuje co najmniej dwóch stacji.",
   "rail.line.needsTrain": "Wybierz pociąg.",
   "rail.line.lastAfterFirst": "Ostatni odjazd musi być po pierwszym.",
   "rail.line.headwayMin": "Takt wynosi co najmniej 1 minutę.",

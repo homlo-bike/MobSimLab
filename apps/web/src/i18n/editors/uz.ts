@@ -367,6 +367,8 @@ export const editorsUz = {
   "rail.line.peaks": "Tigʻiz soatlar {peaks}.",
   "rail.line.delete": "Liniyani oʻchirish",
   "rail.line.needsStops": "Kamida ikkita bekat kerak.",
+  "rail.line.keepTwoStops": "Liniyaga kamida ikkita bekat kerak. Buning o‘rniga liniyani olib tashlang.",
+  "rail.line.notKept": "Liniya saqlanmadi: unga kamida ikkita bekat kerak.",
   "rail.line.needsTrain": "Poyezdni tanlang.",
   "rail.line.lastAfterFirst": "Oxirgi joʻnash birinchisidan keyin boʻlishi kerak.",
   "rail.line.headwayMin": "Oraliq kamida 1 daqiqa boʻlishi kerak.",

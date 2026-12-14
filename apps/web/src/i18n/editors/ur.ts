@@ -362,6 +362,8 @@ export const editorsUr = {
   "rail.line.peaks": "رش کے اوقات {peaks}۔",
   "rail.line.delete": "لائن حذف کریں",
   "rail.line.needsStops": "کم از کم دو اسٹاپ درکار ہیں۔",
+  "rail.line.keepTwoStops": "ایک لائن کو کم از کم دو اسٹیشن چاہییں۔ اس کے بجائے لائن ہٹا دیں۔",
+  "rail.line.notKept": "لائن نہیں رکھی گئی: اسے کم از کم دو اسٹیشن چاہییں۔",
   "rail.line.needsTrain": "ٹرین چنیں۔",
   "rail.line.lastAfterFirst": "آخری روانگی پہلی کے بعد ہونی چاہیے۔",
   "rail.line.headwayMin": "وقفہ کم از کم 1 منٹ ہونا چاہیے۔",

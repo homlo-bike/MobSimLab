@@ -6,7 +6,7 @@
  */
 import { tNow } from "../i18n/i18n";
 import { ruleOfMessage } from "../workspace/checkRules";
-import { engineTextNow } from "../i18n/engine";
+import { engineTextNow, type EngineText } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
   acceptFinding,
@@ -286,6 +286,8 @@ export interface RailEditDone {
   };
   /** The railway tool's findings, errors first, at most `MAX_FINDINGS`. */
   findings: RailFinding[];
+  /** Set when the findings were cut to `MAX_FINDINGS`: the summary still counts them all. */
+  truncated?: boolean;
   /** A service line the timetables cannot run yet, with why. */
   line_problems: { line: string; problem: string }[];
   /** Why the ground heights did not load, or null: gradients and levels are then checked without them. */
@@ -391,13 +393,16 @@ export async function railwayExisting(
 /** Most findings given back. */
 export const MAX_FINDINGS = 60;
 
+/** Purpose: whether the findings list a build's issue (accepted ones and passes are left out). */
+const listed = (i: RailView["issues"][number]) => !i.accepted && i.severity !== "ok";
+
 /** Purpose: the findings of a build, errors first, then warnings, then information, accepted ones left out. */
-export function railFindings(view: RailView): RailFinding[] {
+export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] {
   const rank: Record<string, number> = { error: 0, warning: 1, info: 2, ok: 3 };
   return [...view.issues]
-    .filter((i) => !i.accepted && i.severity !== "ok")
+    .filter(listed)
     .sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9))
-    .slice(0, MAX_FINDINGS)
+    .slice(0, max)
     .map((i) => ({
       severity: i.severity,
       text: engineTextNow({ text: i.text, msg: i.msg }),
@@ -433,6 +438,7 @@ function done(
   terrain: string | null,
   made: number | string | null,
   reach: { line: string; problem: string }[] = [],
+  max = MAX_FINDINGS,
 ): RailEditDone {
   return {
     doc,
@@ -446,7 +452,8 @@ function done(
       errors: view.counts.errors,
       warnings: view.counts.warnings,
     },
-    findings: railFindings(view),
+    findings: railFindings(view, max),
+    ...(view.issues.filter(listed).length > max ? { truncated: true } : {}),
     line_problems: [
       ...(doc.lines ?? []).flatMap((l) => {
         const p = lineProblem(doc, l);
@@ -605,6 +612,8 @@ export async function railwayChange(
       return l;
     };
     const checkLine = (l: ServiceLine) => {
+      if (l.stations.length < 2)
+        throw new Error("a service line needs at least two stations: give them in stations");
       for (const id of l.stations) station(id);
       if (l.vehicle && !trainById(l.vehicle))
         throw new Error(
@@ -1103,7 +1112,17 @@ function unreachable(e: RailEngine, doc: Network, l: ServiceLine): { line: strin
   const out: { line: string; problem: string }[] = [];
   for (let i = 0; i + 1 < l.stations.length; i++) {
     const [a, b] = [l.stations[i]!, l.stations[i + 1]!];
-    const r = e.reachable(a, b);
+    let r: ReturnType<RailEngine["reachable"]>;
+    try {
+      r = e.reachable(a, b);
+    } catch (err) {
+      // A track layout the operations model cannot use fails every pair the same way: the line's
+      // problem, not a failed check (the Syria railway's check failed outright on it).
+      const msg = (err as { msg?: EngineText["msg"] } | null)?.msg;
+      const text = err instanceof Error ? err.message : String(err);
+      out.push({ line: l.name, problem: engineTextNow({ text, msg }) });
+      break;
+    }
     if (!r.ok)
       out.push({
         line: l.name,
@@ -1186,22 +1205,26 @@ function catalogueOf(doc: Network, view: RailView, vehiclesOff: ReadonlySet<stri
  * Purpose: the railway tool's checks of the saved railway, for an agent: the railway built with its terrain
  * heights, its findings, the service lines the timetables cannot run yet, and what the tool offers to build with
  * (turnouts, slips, trains) with the switches, signals, diamond crossings and yards drawn.
- * Output: null without a railway. Call with the rail engine loaded and the project's rail rules set.
+ * Inputs: the railway, the project's preferences, the terrain heights, and the most findings to list (the
+ * summary counts them all). Output: null without a railway. Call with the rail engine loaded and the project's
+ * rail rules set.
  */
 export async function railwayCheck(
   railway: Network | null,
   prefs: PreferencesDoc | null,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  max = MAX_FINDINGS,
 ): Promise<(Omit<RailEditDone, "doc" | "made"> & { catalogue: RailCatalogue }) | null> {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
   const e = await loadRailEngine();
   try {
     const { view, terrain } = await buildIt(e, railway, heights);
     const reach = (railway.lines ?? []).flatMap((l) => unreachable(e, railway, l));
-    const r = done(railway, view, terrain, null, reach);
+    const r = done(railway, view, terrain, null, reach, max);
     return {
       summary: r.summary,
       findings: r.findings,
+      ...(r.truncated ? { truncated: true } : {}),
       line_problems: r.line_problems,
       terrain: r.terrain,
       catalogue: catalogueOf(railway, view, vehiclesOffFrom(prefs)),

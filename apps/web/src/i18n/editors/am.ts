@@ -354,6 +354,8 @@ export const editorsAm = {
   "rail.line.peaks": "ከፍተኛ ሰዓቶች {peaks}።",
   "rail.line.delete": "መስመር ሰርዝ",
   "rail.line.needsStops": "ቢያንስ ሁለት ማቆሚያዎች ያስፈልጉታል።",
+  "rail.line.keepTwoStops": "መስመር ቢያንስ ሁለት ጣቢያዎች ያስፈልጉታል። በምትኩ መስመሩን ያስወግዱ።",
+  "rail.line.notKept": "መስመሩ አልተቀመጠም፦ ቢያንስ ሁለት ጣቢያዎች ያስፈልጉታል።",
   "rail.line.needsTrain": "ባቡር ይምረጡ።",
   "rail.line.lastAfterFirst": "የመጨረሻው መነሻ ከመጀመሪያው በኋላ መሆን አለበት።",
   "rail.line.headwayMin": "ክፍተቶች ቢያንስ 1 ደቂቃ መሆን አለባቸው።",

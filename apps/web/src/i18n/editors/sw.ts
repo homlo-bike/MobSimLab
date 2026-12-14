@@ -365,6 +365,8 @@ export const editorsSw = {
   "rail.line.peaks": "Kilele {peaks}.",
   "rail.line.delete": "Futa njia",
   "rail.line.needsStops": "Inahitaji angalau vituo viwili.",
+  "rail.line.keepTwoStops": "Laini inahitaji angalau vituo viwili. Badala yake, ondoa laini.",
+  "rail.line.notKept": "Laini haikuhifadhiwa: inahitaji angalau vituo viwili.",
   "rail.line.needsTrain": "Chagua treni.",
   "rail.line.lastAfterFirst": "Kuondoka kwa mwisho lazima kuwe baada ya kwa kwanza.",
   "rail.line.headwayMin": "Vipindi lazima viwe angalau dakika 1.",

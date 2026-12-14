@@ -1075,15 +1075,23 @@ fn import(t: Topology, opt: &ImportOptions) -> Result<Imported, Msg> {
             // A signal well inside a switch or crossing area (for example on a leg of a double
             // junction) would split the area's detection section, and the whole layout would be
             // refused. No train can wait there anyway: the signal is left out, with a note.
-            if sub.group.is_some() && at - sub.from > SIGNAL_SNAP_M && sub.to - at > SIGNAL_SNAP_M {
-                notes.push(msg!(
-                    "rail.model.note.signal_in_area",
-                    signal = &s.id,
-                    section = &s.section,
-                    at = format!("{:.0}", s.chainage_m)
-                ));
-                continue;
-            }
+            // One just inside the area's end with no plain stretch beside it (the area starts or
+            // ends the section, as on a switch leg) stands at that end: a few centimetres in, it
+            // split the area too, and the Syria railway could not be checked (`detection_mid_signal`).
+            let at = match sub.group {
+                Some(_) if at - sub.from <= SIGNAL_SNAP_M => sub.from,
+                Some(_) if sub.to - at <= SIGNAL_SNAP_M => sub.to,
+                Some(_) => {
+                    notes.push(msg!(
+                        "rail.model.note.signal_in_area",
+                        signal = &s.id,
+                        section = &s.section,
+                        at = format!("{:.0}", s.chainage_m)
+                    ));
+                    continue;
+                }
+                None => at,
+            };
             let kind = match s.kind.as_str() {
                 "main" => SignalKind::Main,
                 "block" => SignalKind::Block,

@@ -403,6 +403,8 @@ export const editorsUk = {
   "rail.line.peaks": "Години пік: {peaks}.",
   "rail.line.delete": "Видалити маршрут",
   "rail.line.needsStops": "Потрібно щонайменше дві зупинки.",
+  "rail.line.keepTwoStops": "Лінії потрібні щонайменше дві станції. Натомість видаліть лінію.",
+  "rail.line.notKept": "Лінію не збережено: їй потрібні щонайменше дві станції.",
   "rail.line.needsTrain": "Виберіть поїзд.",
   "rail.line.lastAfterFirst": "Останнє відправлення має бути після першого.",
   "rail.line.headwayMin": "Інтервал щонайменше 1 хвилина.",

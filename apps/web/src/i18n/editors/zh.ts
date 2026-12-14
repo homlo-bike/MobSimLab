@@ -331,6 +331,8 @@ export const editorsZh = {
   "rail.line.peaks": "高峰时段 {peaks}。",
   "rail.line.delete": "删除线路",
   "rail.line.needsStops": "至少需要两个站点。",
+  "rail.line.keepTwoStops": "一条线路至少需要两个车站。请改为删除该线路。",
+  "rail.line.notKept": "线路未保留：它至少需要两个车站。",
   "rail.line.needsTrain": "请选择列车。",
   "rail.line.lastAfterFirst": "末班发车必须晚于首班。",
   "rail.line.headwayMin": "发车间隔至少为 1 分钟。",

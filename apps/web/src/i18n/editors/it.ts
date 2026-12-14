@@ -368,6 +368,8 @@ export const editorsIt = {
   "rail.line.peaks": "Le ore di punta sono {peaks}.",
   "rail.line.delete": "Elimina servizio",
   "rail.line.needsStops": "Servono almeno due fermate.",
+  "rail.line.keepTwoStops": "Una linea ha bisogno di almeno due stazioni. Rimuovi invece la linea.",
+  "rail.line.notKept": "La linea non è stata tenuta: ha bisogno di almeno due stazioni.",
   "rail.line.needsTrain": "Scegli un treno.",
   "rail.line.lastAfterFirst": "L'ultima partenza deve essere dopo la prima.",
   "rail.line.headwayMin": "La cadenza minima è 1 minuto.",

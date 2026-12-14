@@ -370,6 +370,8 @@ export const editorsFr = {
   "rail.line.peaks": "Pointes {peaks}.",
   "rail.line.delete": "Supprimer la ligne",
   "rail.line.needsStops": "Il faut au moins deux arrêts.",
+  "rail.line.keepTwoStops": "Une ligne a besoin d'au moins deux gares. Supprimez plutôt la ligne.",
+  "rail.line.notKept": "La ligne n'a pas été conservée : elle a besoin d'au moins deux gares.",
   "rail.line.needsTrain": "Choisissez un train.",
   "rail.line.lastAfterFirst": "Le dernier départ doit être après le premier.",
   "rail.line.headwayMin": "Les intervalles doivent être d’au moins 1 min.",
