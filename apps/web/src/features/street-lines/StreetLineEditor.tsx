@@ -1477,6 +1477,7 @@ export function StreetLineEditor({
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
+      lineId={initial?.id ?? null}
       {...(lineNote ? { lineNote } : {})}
       lineColor={color}
       brtLayout={brtLayout}

@@ -3,6 +3,7 @@
  * `scenarios`), and the key figures that compare them with the current design.
  */
 import { BASE_PRICES } from "../costs/economy";
+import type { ScenarioListDoc } from "../scenarios/model";
 import { estimate, isConstruction, sum } from "../costs/model";
 import type { LineReport, Network, RailView } from "../railways/types";
 import type { StreetLinesDoc } from "../street-lines/saved";
@@ -19,8 +20,11 @@ export interface Scenario {
   streetLines: StreetLinesDoc | null;
 }
 
-/** The project's saved scenarios (drawing kind `scenarios`). */
-export interface ScenariosDoc {
+/**
+ * The drawing kind `scenarios`: the project's scenarios (`list`, `base`: features/scenarios/model.ts) and the
+ * copies of the design saved before scenarios, still compared in the Tables tab.
+ */
+export interface ScenariosDoc extends ScenarioListDoc {
   scenarios: Scenario[];
 }
 
@@ -115,5 +119,5 @@ export function withScenario(
 
 /** Purpose: the saved scenarios without one. */
 export function withoutScenario(doc: ScenariosDoc | null, id: string): ScenariosDoc {
-  return { scenarios: (doc?.scenarios ?? []).filter((s) => s.id !== id) };
+  return { ...doc, scenarios: (doc?.scenarios ?? []).filter((s) => s.id !== id) };
 }

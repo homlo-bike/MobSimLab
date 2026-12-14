@@ -5,14 +5,24 @@
  * zones and the worker builds the street network from them.
  *
  * Values the planner gave a zone are used as given. The rest is estimated the way the benefit tables do
- * (ADR-0040): people from WorldPop, workers and children from the World Bank shares, jobs from the floor area of
- * OpenStreetMap buildings, and schools, universities, hospitals and clinics from OpenStreetMap places.
+ * (ADR-0040): people from the GIS tab's regions (population density) or else WorldPop, workers and children from
+ * the regions' employment rate or the World Bank shares, jobs from the regions or else the floor area of
+ * OpenStreetMap buildings, and schools, universities, hospitals and clinics from OpenStreetMap places. A zone
+ * nothing was found for gets the mean density of the zones that have people, so no zone is left empty.
  */
 import type { Note } from "../../i18n/i18n";
 import type { Timetable } from "../journey-planner/types";
 import { type BuildingIn, catchment, classify, type CountryFigures, type PlaceIn } from "../benefits/model";
 import { paramValue } from "../benefits/params";
-import { inRing, type LonLat, type Region, regionAt, ringAreaM2, ringCentre } from "../benefits/regions";
+import {
+  inRing,
+  type LonLat,
+  type Region,
+  regionAt,
+  ringAreaM2,
+  ringCentre,
+  usable,
+} from "../benefits/regions";
 import type { PreferencesDoc } from "../../workspace/preferences";
 import type { Section } from "../street-setup/types";
 import { paramValue as costParam } from "../costs/params";
@@ -281,7 +291,8 @@ export interface BundleZone {
 }
 
 /** Where each zone's values came from, for the zone table. */
-export type ValueSource = "own" | "worldpop" | "buildings" | "places" | "country" | "none";
+export type ValueSource =
+  "own" | "region" | "worldpop" | "buildings" | "places" | "country" | "average" | "none";
 
 export interface EstimateInput {
   zones: DemandZone[];
@@ -379,6 +390,33 @@ export function estimateZones(input: EstimateInput): Estimated {
   const sources: Estimated["sources"] = {};
   let uncovered = 0;
   let noPeople = 0;
+  // The region each zone's centre lies in, and each region's area of zones (its jobs are shared by area).
+  const regionOf = zones.map((z) => regionAt(regions, zoneCentre(z)));
+  const regionKm2 = new Map<Region, number>();
+  zones.forEach((z, i) => {
+    const r = regionOf[i];
+    if (r && usable(r.values.jobs)) regionKm2.set(r, (regionKm2.get(r) ?? 0) + zoneKm2(z));
+  });
+  // People first: the planner's own, a region's density, WorldPop, the buildings; then the mean density of
+  // the zones with people for the zones nothing was found for.
+  const people = zones.map((z, i): [number, ValueSource] | null => {
+    const density = regionOf[i]?.values.populationDensity;
+    if (usable(density)) return [density * zoneKm2(z), "region"];
+    const wp = input.worldpop[z.id];
+    if (typeof wp === "number" && Number.isFinite(wp) && wp >= 0) return [wp, "worldpop"];
+    if (input.covered(z) && homes[i]! > 0) return [homes[i]! / floorPerPerson, "buildings"];
+    return null;
+  });
+  let known = 0;
+  let knownKm2 = 0;
+  zones.forEach((z, i) => {
+    const p = people[i];
+    if (p && p[0] > 0) {
+      known += p[0];
+      knownKm2 += zoneKm2(z);
+    }
+  });
+  const meanDensity = knownKm2 > 0 ? known / knownKm2 : 0;
   const out = zones.map((z, i): BundleZone => {
     const own = z.values;
     const src: Partial<Record<ZoneField, ValueSource>> = {};
@@ -394,18 +432,33 @@ export function estimateZones(input: EstimateInput): Estimated {
     };
     const covered = input.covered(z);
     if (!covered) uncovered++;
-    const population = take("population", () => {
-      const wp = input.worldpop[z.id];
-      if (typeof wp === "number" && Number.isFinite(wp)) return [wp, "worldpop"];
-      if (covered && homes[i]! > 0) return [homes[i]! / floorPerPerson, "buildings"];
-      return [0, "none"];
-    });
+    const region = regionOf[i];
+    const population = take(
+      "population",
+      () => people[i] ?? (meanDensity > 0 ? [meanDensity * zoneKm2(z), "average"] : [0, "none"]),
+    );
     if (population <= 0) noPeople++;
-    const workers = take("workers", () => [population * workerShare, "country"]);
+    const rate = region?.values.employmentRate;
+    const workers = take("workers", () =>
+      usable(rate) ? [population * rate, "region"] : [population * workerShare, "country"],
+    );
     const children = take("children", () => [population * under15, "country"]);
-    // Zones whose buildings were not loaded hold as many jobs as workers, so their trips stay balanced.
-    const retailJobs = take("retail_jobs", () => (covered ? [retail[i]!, "buildings"] : [0, "none"]));
-    const otherJobs = take("other_jobs", () => (covered ? [other[i]!, "buildings"] : [workers, "country"]));
+    // A region's jobs are shared between its zones by area, split into retail and other jobs as the buildings
+    // split them. Zones whose buildings were not loaded hold as many jobs as workers, so trips stay balanced.
+    const regionJobs = region && usable(region.values.jobs) ? region.values.jobs : null;
+    const jobs = regionJobs !== null ? (regionJobs * zoneKm2(z)) / (regionKm2.get(region!) || 1) : null;
+    const built = covered ? retail[i]! + other[i]! : 0;
+    const retailShare = built > 0 ? retail[i]! / built : 0;
+    const retailJobs = take("retail_jobs", () =>
+      jobs !== null ? [jobs * retailShare, "region"] : covered ? [retail[i]!, "buildings"] : [0, "country"],
+    );
+    const otherJobs = take("other_jobs", () =>
+      jobs !== null
+        ? [jobs * (1 - retailShare), "region"]
+        : covered
+          ? [other[i]!, "buildings"]
+          : [workers, "country"],
+    );
     const count = (key: ZoneField, kind: keyof (typeof placeCount)[number]) =>
       take(key, () => (covered ? [placeCount[i]![kind], "places"] : [0, "none"]));
     const zone: BundleZone = {

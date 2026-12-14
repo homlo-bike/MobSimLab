@@ -173,6 +173,7 @@ import { drawnBox } from "../features/area/drawnBox";
 import { useAreaZoom } from "../features/area/useAreaZoom";
 import { type Drawings, useDrawings } from "./useDrawings";
 import { TablesTab } from "./TablesTab";
+import { ScenariosContext, useScenarios } from "../features/scenarios/useScenarios";
 import { CreateTools } from "./CreateTools";
 import { GisPanel } from "./GisPanel";
 import { SimulationFindingsProvider } from "../features/capacity/simulationFindings";
@@ -456,7 +457,7 @@ export function Workspace({
   }, [geodata, projectId]);
 
   // The plugins this project uses, their tools and the tabs the project has (useProjectPlugins.ts).
-  const { plugins, activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs, setPlugin } = useProjectPlugins(
+  const { activePlugins, PLUGIN_TOOLS, activeTabs, projectTabs } = useProjectPlugins(
     api,
     projectId,
     language,
@@ -544,7 +545,10 @@ export function Workspace({
   );
 
   // What is drawn in the project, saved with it a moment after each change.
-  const drawings = useDrawings(api, projectId, editable);
+  const allDrawings = useDrawings(api, projectId, editable);
+  // The drawings as the scenario chosen under Map layers shows them: the map, the tools and the tables see only
+  // its objects, and their changes are merged back into the whole drawings (features/scenarios).
+  const { drawings, scenarios } = useScenarios(allDrawings, projectId, editable, t("scn2.default"));
   // Who else has the project open and where, and the drawings they save, over one WebSocket (10 §1.2).
   // Who saved each kind last, for the colour of the check mark's pulse.
   const savedBy = useRef(new Map<string, string | null>());
@@ -1926,8 +1930,6 @@ export function Workspace({
                 onSaved={setProject}
                 preferences={drawings.loaded ? preferences : null}
                 onPreferences={drawings.loaded ? (d) => drawings.set("preferences", d) : undefined}
-                plugins={plugins}
-                onSetPlugin={setPlugin}
                 currency={currencyState}
                 fleet={drawings.loaded ? fleet : null}
                 onFleet={drawings.loaded ? (d) => drawings.set("fleet", d) : undefined}
@@ -2007,7 +2009,6 @@ export function Workspace({
         )}
         {!onMap && tab === "tables" && (
           <TablesTab
-            onOpenPreferences={() => onTab("preferences")}
             project={project}
             drawings={drawings}
             editable={editable}
@@ -2023,6 +2024,7 @@ export function Workspace({
             calcPreferences={calcPreferences}
             setPreferencesInTab={setPreferencesInTab}
             riders={riders}
+            benefitEstimate={benefitEst}
             setEnergyEst={setEnergyEst}
             currency={currency}
             onCostEstimate={onCostEstimate}
@@ -2252,90 +2254,92 @@ export function Workspace({
   // The catalogue vehicles the project does not use (Project preferences → Vehicles), and the modes it plans to
   // use, reach the line tools.
   return (
-    <PlannedModesProvider value={planned}>
-      <WeekendContext.Provider value={weekend}>
-        <VehiclesOffContext.Provider value={vehiclesOff}>
-          <CommentsProvider
-            api={commentsApi}
-            canComment={project ? can.comment(project) : false}
-            canModerate={project ? can.moderateComments(project) : false}
-            userId={userId}
-            ping={live.commentsPing}
-            stopsOf={lineStops}
-            onStop={(st) => openStopRef.current?.(st)}
-          >
-            <ChecksProvider
-              key={projectId}
-              onReopen={editable ? reopenCheck : undefined}
-              settings={checkSettings}
+    <ScenariosContext.Provider value={scenarios}>
+      <PlannedModesProvider value={planned}>
+        <WeekendContext.Provider value={weekend}>
+          <VehiclesOffContext.Provider value={vehiclesOff}>
+            <CommentsProvider
+              api={commentsApi}
+              canComment={project ? can.comment(project) : false}
+              canModerate={project ? can.moderateComments(project) : false}
+              userId={userId}
+              ping={live.commentsPing}
+              stopsOf={lineStops}
+              onStop={(st) => openStopRef.current?.(st)}
             >
-              <JobsProvider key={projectId}>
-                <SimulationFindingsProvider>
-                  <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                  {/* The tabs' calculations show in the message console whichever tab is open. */}
-                  <CalcJob projectId={projectId} />
-                  {/* The agents in the project read the checks and console messages this page shows. */}
-                  {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
-                  {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
-                  {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
-                  {project && !STATIC_VIEWER && (
-                    <ClimateKeeper
-                      place={climateAt}
-                      bbox={areaView?.bbox}
-                      polygons={areaView?.polygons}
-                      preferences={preferences}
-                      onPreferences={
-                        editable && drawings.loaded
-                          ? (d: PreferencesDoc) => drawings.set("preferences", d)
-                          : undefined
-                      }
-                    />
-                  )}
-                  {project && (
-                    <StopSpacingChecks
-                      streetLines={streetLines}
-                      railway={railway}
-                      values={preferences?.values}
-                    />
-                  )}
-                  {project && (
-                    <TransferWalkChecks
-                      streetLines={streetLines}
-                      railway={railway}
-                      values={preferences?.values}
-                    />
-                  )}
-                  {project && <PlatformWidthChecks railway={railway} values={designValues} />}
-                  {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
-                  {project && <BrtChecks streetLines={streetLines} />}
-                  {project && (
-                    <EmptyLineChecks
-                      streetLines={streetLines}
-                      editing={tab === "create" ? streetIndex : null}
-                    />
-                  )}
-                  {project && (
-                    <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
-                  )}
-                  {areaView && (
-                    <AreaChecks
-                      polygons={areaView.polygons}
-                      docs={{
-                        streetLines,
-                        railway,
-                        depots: depotsDoc,
-                        cargoBike: drawings.doc<CargoBikeDoc>("cargo-bike"),
-                        pluginLines: drawings.doc<PluginLinesDoc>("plugin-lines"),
-                      }}
-                    />
-                  )}
-                </SimulationFindingsProvider>
-              </JobsProvider>
-            </ChecksProvider>
-          </CommentsProvider>
-        </VehiclesOffContext.Provider>
-      </WeekendContext.Provider>
-    </PlannedModesProvider>
+              <ChecksProvider
+                key={projectId}
+                onReopen={editable ? reopenCheck : undefined}
+                settings={checkSettings}
+              >
+                <JobsProvider key={projectId}>
+                  <SimulationFindingsProvider>
+                    <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
+                    {/* The tabs' calculations show in the message console whichever tab is open. */}
+                    <CalcJob projectId={projectId} />
+                    {/* The agents in the project read the checks and console messages this page shows. */}
+                    {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
+                    {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
+                    {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
+                    {project && !STATIC_VIEWER && (
+                      <ClimateKeeper
+                        place={climateAt}
+                        bbox={areaView?.bbox}
+                        polygons={areaView?.polygons}
+                        preferences={preferences}
+                        onPreferences={
+                          editable && drawings.loaded
+                            ? (d: PreferencesDoc) => drawings.set("preferences", d)
+                            : undefined
+                        }
+                      />
+                    )}
+                    {project && (
+                      <StopSpacingChecks
+                        streetLines={streetLines}
+                        railway={railway}
+                        values={preferences?.values}
+                      />
+                    )}
+                    {project && (
+                      <TransferWalkChecks
+                        streetLines={streetLines}
+                        railway={railway}
+                        values={preferences?.values}
+                      />
+                    )}
+                    {project && <PlatformWidthChecks railway={railway} values={designValues} />}
+                    {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
+                    {project && <BrtChecks streetLines={streetLines} />}
+                    {project && (
+                      <EmptyLineChecks
+                        streetLines={streetLines}
+                        editing={tab === "create" ? streetIndex : null}
+                      />
+                    )}
+                    {project && (
+                      <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
+                    )}
+                    {areaView && (
+                      <AreaChecks
+                        polygons={areaView.polygons}
+                        docs={{
+                          streetLines,
+                          railway,
+                          depots: depotsDoc,
+                          cargoBike: drawings.doc<CargoBikeDoc>("cargo-bike"),
+                          pluginLines: drawings.doc<PluginLinesDoc>("plugin-lines"),
+                        }}
+                      />
+                    )}
+                  </SimulationFindingsProvider>
+                </JobsProvider>
+              </ChecksProvider>
+            </CommentsProvider>
+          </VehiclesOffContext.Provider>
+        </WeekendContext.Provider>
+      </PlannedModesProvider>
+    </ScenariosContext.Provider>
   );
 }
 
