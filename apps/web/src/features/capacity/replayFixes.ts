@@ -33,6 +33,8 @@ export interface ReplayProblem {
   fixed: boolean;
   /** What was wrong, in numbers (English, for the log and the tests). */
   detail: string;
+  /** The planned lines the vehicles belong to (ReplayCheckContext.planLine), so the plan can show it too. */
+  plan?: string[];
 }
 
 /** What the checks need besides the replay. */
@@ -43,6 +45,8 @@ export interface ReplayCheckContext {
   topKmh: (line: number) => number | undefined;
   /** Which lines are rail lines (checked for collisions). */
   isRail: (line: number) => boolean;
+  /** Which planned line a replay line is (such as "street:<id>" or "rail:<id>"); absent: not said. */
+  planLine?: (line: number) => string | undefined;
   limits?: MovementLimits;
 }
 
@@ -150,6 +154,17 @@ export function spreadJumps(
 }
 
 /** Purpose: a vehicle's name as the Checks list shows it: its line's name and its number. */
+/** Purpose: `{ plan }`: the planned lines of the vehicles a problem names (one or two, joined with " + "). */
+function planOf(r: Replay, id: string, planLine: ReplayCheckContext["planLine"]): { plan?: string[] } {
+  if (!planLine) return {};
+  const keys = id.split(" + ").flatMap((one) => {
+    const v = r.vehicles.find((x) => x.id === one);
+    const key = v ? planLine(v.line) : undefined;
+    return key ? [key] : [];
+  });
+  return keys.length ? { plan: [...new Set(keys)] } : {};
+}
+
 function nameOf(r: Replay, id: string): string {
   return id
     .split(" + ")
@@ -243,6 +258,7 @@ export function checkAndFix(r: Replay, ctx: ReplayCheckContext): ReplayProblem[]
       at: placeOf(r, p.vehicle, p.t),
       fixed: !left.has(`${p.kind}|${p.vehicle}`),
       detail: p.detail,
+      ...planOf(r, p.vehicle, ctx.planLine),
     }))
     .sort((a, b) => a.t - b.t);
 }

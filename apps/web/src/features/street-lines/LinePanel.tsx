@@ -14,6 +14,7 @@ import type { DayTypeId } from "../../workspace/calendar";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
+import { Notes } from "../railways/panelControls";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -50,6 +51,8 @@ const CHIP: Record<Severity, string> = {
 /** Edits the panel can ask for; the editor applies them to the engine. */
 export interface PanelActions {
   setName: (name: string) => void;
+  /** The line's notes; undefined clears them. */
+  setNote: (note: string | undefined) => void;
   setColor: (color: string) => void;
   /** BRT lines: set how the busway is laid out. */
   setBrtLayout: (layout: BrtLayout) => void;
@@ -123,6 +126,8 @@ function clock(s: number): string {
 
 interface Props {
   lineName: string;
+  /** The planner's notes on the line (reasoning, sources). */
+  lineNote?: string;
   /** The line's colour (#rrggbb). */
   lineColor: string;
   /** BRT lines: how the busway is laid out. */
@@ -155,6 +160,8 @@ interface Props {
    * and stops where the body reaches over a kerb or into another lane.
    */
   swept?: { show: boolean; busy: boolean; error: string | null; checks: Check[] };
+  /** What the last simulation replay found about this line, which its plan overlooked (simulationFindings.tsx). */
+  simulation?: Check[];
   /** Where the level crossings come from ("railway tool drawing"), or null when there is no railway. */
   crossingSource?: string | null;
   /** Whether the saved route shown is out of date, with Recalculate; null when it is not. */
@@ -316,9 +323,12 @@ export function LinePanel(props: Props) {
       ? [{ sev: "error" as const, text: t("rail.line.headwayMin") }]
       : []),
   ];
-  const checks = [...serviceChecks, ...lineChecks(view), ...(props.swept?.checks ?? [])].sort(
-    (x, y) => rank[x.sev] - rank[y.sev],
-  );
+  const checks = [
+    ...serviceChecks,
+    ...lineChecks(view),
+    ...(props.swept?.checks ?? []),
+    ...(props.simulation ?? []),
+  ].sort((x, y) => rank[x.sev] - rank[y.sev]);
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
   // A line with no points yet is not a problem of the project (the tab was only opened), so it reports nothing.
   const checksElsewhere = usePublishChecks(
@@ -327,6 +337,7 @@ export function LinePanel(props: Props) {
     (view.points.length === 0 ? [] : checks).map((c) => ({
       severity: c.sev === "warn" ? "warning" : c.sev,
       text: c.text,
+      ...(c.detail ? { detail: c.detail } : {}),
       ...(c.rule ? { rule: c.rule } : {}),
       ...(c.at
         ? { onShow: () => a.showAt(c.at!) }
@@ -396,6 +407,7 @@ export function LinePanel(props: Props) {
           className="h-9 w-10 rounded border border-slate-300"
         />
       </div>
+      <Notes value={props.lineNote} onChange={a.setNote} />
       <div className="flex flex-col gap-1">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-slate-600">{t("street.vehicle")}</span>
@@ -692,7 +704,10 @@ export function LinePanel(props: Props) {
                 <span className={`h-fit rounded px-1 text-[10px] font-bold uppercase ${CHIP[c.sev]}`}>
                   {sevLabel(t, c.sev)}
                 </span>
-                <span className="text-xs">{c.text}</span>
+                <span className="text-xs">
+                  {c.text}
+                  {c.detail && <span className="block text-slate-600">{c.detail}</span>}
+                </span>
               </li>
             ))}
           </ul>
