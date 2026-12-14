@@ -686,7 +686,10 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
     });
     expect(withSummary.json.summary).toMatchObject({ text: "Alice asked about bus stops and the depot." });
     expect(withSummary.json.you_keep_the_shared_summary).toBe(true);
-    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual(["Keeper", "After the summary"]);
+    expect(withSummary.json.messages.map((m: { text: string }) => m.text)).toEqual([
+      "Keeper",
+      "After the summary",
+    ]);
     const shown = (await as("alice").get(`/api/projects/${home}/agent-chat`)).body.summary;
     expect(shown).toMatchObject({ byAgent: true, newerMessages: 1 });
     const edited = await as("alice").put(`/api/projects/${home}/agent-chat/summary`, {
