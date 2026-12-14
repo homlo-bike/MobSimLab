@@ -7,7 +7,7 @@ export const areaZu = {
   "aw.search": "Sesha indawo ukuze uhambise imephu, njenge-Homs",
   "aw.tools": "Amathuluzi okudweba",
   "aw.draw": "Dweba i-polygon",
-  "aw.osm": "OSM region",
+  "aw.osm": "Isifunda se-OSM",
   "aw.hint.draw":
     "Chofoza ukuze wengeze amakhona. Chofoza ikhona lokuqala noma ucindezele u-Enter ukuze uvale i-polygon. U-Backspace ususa ikhona lokugcina.",
   "aw.hint.edit":

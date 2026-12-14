@@ -7,7 +7,7 @@ export const areaIg = {
   "aw.search": "Chọọ ebe iji bugharịa maapụ, dịka Homs",
   "aw.tools": "Ngwá ọrụ ise ihe",
   "aw.draw": "See ọtụtụ akụkụ",
-  "aw.osm": "OSM region",
+  "aw.osm": "Mpaghara OSM",
   "aw.hint.draw":
     "Pịa iji tinye nkuku. Pịa nkuku mbụ ma ọ bụ pịa Enter iji mechie ọdịdị ahụ. Backspace na-ewepụ nkuku ikpeazụ.",
   "aw.hint.edit":

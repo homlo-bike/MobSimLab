@@ -7,7 +7,7 @@ export const areaSw = {
   "aw.search": "Tafuta mahali ili kusogeza ramani, kama Homs",
   "aw.tools": "Zana za kuchora",
   "aw.draw": "Chora poligoni",
-  "aw.osm": "OSM region",
+  "aw.osm": "Eneo la OSM",
   "aw.hint.draw":
     "Bofya kuongeza kona. Bofya kona ya kwanza au bonyeza Enter kufunga poligoni. Backspace huondoa kona ya mwisho.",
   "aw.hint.edit":

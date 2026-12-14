@@ -7,7 +7,7 @@ export const areaYo = {
   "aw.search": "Wá ibì kan láti gbé máàpù, bíi Homs",
   "aw.tools": "Àwọn irinṣẹ́ yíyà",
   "aw.draw": "Ya àwòrán onígun púpọ̀",
-  "aw.osm": "OSM region",
+  "aw.osm": "Agbègbè OSM",
   "aw.hint.draw":
     "Tẹ̀ láti fi igun kún un. Tẹ igun àkọ́kọ́ tàbí tẹ Enter láti pa àwòrán náà dé. Backspace ń yọ igun tó kẹ́yìn.",
   "aw.hint.edit":

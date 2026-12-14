@@ -7,7 +7,7 @@ export const areaEs = {
   "aw.search": "Busque un lugar para mover el mapa, como Homs",
   "aw.tools": "Herramientas de dibujo",
   "aw.draw": "Dibujar polígono",
-  "aw.osm": "OSM region",
+  "aw.osm": "Región OSM",
   "aw.hint.draw":
     "Haga clic para añadir vértices. Haga clic en el primer vértice o pulse Intro para cerrar el polígono. Retroceso quita el último vértice.",
   "aw.hint.edit":

@@ -7,7 +7,7 @@ export const areaZh = {
   "aw.search": "搜索地点以移动地图，例如霍姆斯",
   "aw.tools": "绘图工具",
   "aw.draw": "绘制多边形",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM 区域",
   "aw.hint.draw": "单击添加顶点。单击第一个顶点或按 Enter 键闭合多边形。按 Backspace 键删除最后一个顶点。",
   "aw.hint.edit": "单击多边形以选中它。拖动顶点以移动，拖动中点以添加顶点，双击顶点以删除。",
   "aw.statArea": "面积",

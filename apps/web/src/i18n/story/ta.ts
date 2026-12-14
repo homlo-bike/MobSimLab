@@ -23,8 +23,8 @@ export const storyTa: Record<keyof typeof storyEn, string> = {
   "story.chapterTitle": "தலைப்பு",
   "story.text": "உரை",
   "story.textHint": "புதிய பத்தி தொடங்க ஒரு வெற்று வரியை விடுங்கள்.",
-  "story.useView": "இப்போதைய வரைபடக் காட்சியைப் பயன்படுத்து",
-  "story.clearView": "Clear map view",
+  "story.useView": "வரைபடக் காட்சியை அமை",
+  "story.clearView": "வரைபடக் காட்சியை அழி",
   "story.layersHint":
     "அத்தியாயம் திறந்திருக்கும்போது, அது காட்டும் அடுக்குகளை வரைபட அடுக்குகள் தீர்மானிக்கும்.",
   "story.moveUp": "மேலே",

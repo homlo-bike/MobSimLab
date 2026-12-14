@@ -489,10 +489,10 @@ export const editorsAr = {
   "rail.tool.changeover": "تبديل النظام",
   "rail.tool.pan": "تحريك الخريطة",
   "rail.tool.line": "إنشاء خط خدمة",
-  "rail.tool.takeover": "استلام سكة قائمة",
+  "rail.tool.takeover": "سكة OSM",
   "rail.hint.takeover":
     "تُعرض السكك الحديدية القائمة في منطقة المشروع. انقر على خط لاستبعاده أو ضمه، ثم استلمها من اللوحة.",
-  "rail.takeover.title": "استلام سكة قائمة",
+  "rail.takeover.title": "سكة OSM",
   "rail.takeover.loading": "جارٍ قراءة السكك الحديدية في منطقة المشروع…",
   "rail.takeover.noImport":
     "لا يوجد للمشروع استيراد من OpenStreetMap بعد. استورد بيانات خريطة منطقة المشروع أولًا.",
@@ -514,8 +514,8 @@ export const editorsAr = {
   "rail.takeover.mode": "النمط",
   "rail.takeover.modeFromOsm": "مقترح من OSM، لكل خط",
   "rail.takeover.clickHint": "انقر على خط في الخريطة لاستبعاده أو ضمه من جديد.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "تحديد الكل",
+  "rail.takeover.unselectAll": "إلغاء تحديد الكل",
   "rail.takeover.more": "غير مدرجة: {count} خطوط أخرى (كلها على الخريطة).",
   "rail.takeover.button": "استلام ({count})",
   "rail.takeover.done": "استُلمت كمسارات: {count} خطوط، {km} كم. يمكن الآن تحريرها كالمسارات المرسومة.",

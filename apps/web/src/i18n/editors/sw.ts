@@ -457,10 +457,10 @@ export const editorsSw = {
   "rail.tool.changeover": "Badiliko la mfumo",
   "rail.tool.pan": "Sogeza ramani",
   "rail.tool.line": "Unda njia ya huduma",
-  "rail.tool.takeover": "Chukua reli iliyopo",
+  "rail.tool.takeover": "Reli ya OSM",
   "rail.hint.takeover":
     "Reli zilizopo katika eneo la mradi zinaonyeshwa. Bofya laini ili kuiacha au kuijumuisha, kisha zichukue kwenye paneli.",
-  "rail.takeover.title": "Chukua reli iliyopo",
+  "rail.takeover.title": "Reli ya OSM",
   "rail.takeover.loading": "Inasoma reli za eneo la mradi…",
   "rail.takeover.noImport":
     "Mradi bado hauna data iliyoingizwa kutoka OpenStreetMap. Ingiza kwanza data ya ramani ya eneo la mradi.",
@@ -482,8 +482,8 @@ export const editorsSw = {
   "rail.takeover.mode": "Aina",
   "rail.takeover.modeFromOsm": "Iliyopendekezwa na OSM, kwa kila laini",
   "rail.takeover.clickHint": "Bofya laini kwenye ramani ili kuiacha au kuijumuisha tena.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Chagua zote",
+  "rail.takeover.unselectAll": "Ondoa uchaguzi wote",
   "rail.takeover.more": "Hazijaorodheshwa: laini {count} zaidi (zote kwenye ramani).",
   "rail.takeover.button": "Chukua ({count})",
   "rail.takeover.done":

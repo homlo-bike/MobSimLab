@@ -473,10 +473,10 @@ export const editorsTa = {
   "rail.tool.changeover": "அமைப்பு மாற்றம்",
   "rail.tool.pan": "வரைபடத்தை நகர்த்து",
   "rail.tool.line": "சேவை வழித்தடத்தை உருவாக்கு",
-  "rail.tool.takeover": "இருக்கும் ரயில்பாதையை ஏற்றுக்கொள்",
+  "rail.tool.takeover": "OSM ரயில்பாதை",
   "rail.hint.takeover":
     "திட்டப் பகுதியின் இருக்கும் ரயில்பாதைகள் காட்டப்படுகின்றன. ஒரு பாதையை விலக்க அல்லது சேர்க்க அதைக் கிளிக் செய்து, பின் பலகத்தில் அவற்றை ஏற்றுக்கொள்ளுங்கள்.",
-  "rail.takeover.title": "இருக்கும் ரயில்பாதையை ஏற்றுக்கொள்",
+  "rail.takeover.title": "OSM ரயில்பாதை",
   "rail.takeover.loading": "திட்டப் பகுதியின் ரயில்பாதைகள் படிக்கப்படுகின்றன…",
   "rail.takeover.noImport":
     "திட்டத்தில் இன்னும் OpenStreetMap இறக்குமதி இல்லை. முதலில் திட்டப் பகுதியின் வரைபடத் தரவை இறக்குமதி செய்யுங்கள்.",
@@ -498,8 +498,8 @@ export const editorsTa = {
   "rail.takeover.mode": "வகை",
   "rail.takeover.modeFromOsm": "OSM இலிருந்து பரிந்துரை, ஒவ்வொரு பாதைக்கும்",
   "rail.takeover.clickHint": "வரைபடத்தில் ஒரு பாதையைக் கிளிக் செய்து விலக்குங்கள் அல்லது மீண்டும் சேருங்கள்.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "அனைத்தையும் தேர்ந்தெடு",
+  "rail.takeover.unselectAll": "அனைத்தையும் தேர்வுநீக்கு",
   "rail.takeover.more": "பட்டியலில் இல்லை: மேலும் {count} பாதைகள் (அனைத்தும் வரைபடத்தில்).",
   "rail.takeover.button": "ஏற்றுக்கொள் ({count})",
   "rail.takeover.done":

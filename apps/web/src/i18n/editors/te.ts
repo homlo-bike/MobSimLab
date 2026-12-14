@@ -458,10 +458,10 @@ export const editorsTe = {
   "rail.tool.changeover": "వ్యవస్థ మార్పు",
   "rail.tool.pan": "మ్యాప్ జరపండి",
   "rail.tool.line": "సేవా మార్గం సృష్టించండి",
-  "rail.tool.takeover": "ఉన్న రైల్వేను స్వీకరించు",
+  "rail.tool.takeover": "OSM రైల్వే",
   "rail.hint.takeover":
     "ప్రాజెక్ట్ ప్రాంతంలోని ఉన్న రైల్వే మార్గాలు చూపబడుతున్నాయి. ఒక మార్గాన్ని వదిలేయడానికి లేదా చేర్చడానికి క్లిక్ చేసి, ఆపై ప్యానెల్‌లో వాటిని స్వీకరించండి.",
-  "rail.takeover.title": "ఉన్న రైల్వేను స్వీకరించు",
+  "rail.takeover.title": "OSM రైల్వే",
   "rail.takeover.loading": "ప్రాజెక్ట్ ప్రాంతంలోని రైల్వేలు చదువుతోంది…",
   "rail.takeover.noImport":
     "ప్రాజెక్ట్‌కు ఇంకా OpenStreetMap దిగుమతి లేదు. ముందుగా ప్రాజెక్ట్ ప్రాంతం మ్యాప్ డేటాను దిగుమతి చేయండి.",
@@ -483,8 +483,8 @@ export const editorsTe = {
   "rail.takeover.mode": "మోడ్",
   "rail.takeover.modeFromOsm": "OSM నుండి సూచించినది, ప్రతి మార్గానికి",
   "rail.takeover.clickHint": "మ్యాప్‌లో ఒక మార్గంపై క్లిక్ చేసి దాన్ని వదిలేయండి లేదా మళ్లీ చేర్చండి.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "అన్నీ ఎంచుకో",
+  "rail.takeover.unselectAll": "అన్నీ ఎంపిక తీసివేయి",
   "rail.takeover.more": "జాబితాలో లేనివి: మరో {count} మార్గాలు (అన్నీ మ్యాప్‌లో).",
   "rail.takeover.button": "స్వీకరించు ({count})",
   "rail.takeover.done":

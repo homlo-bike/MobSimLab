@@ -7,7 +7,7 @@ export const areaId = {
   "aw.search": "Cari tempat untuk menggeser peta, misalnya Homs",
   "aw.tools": "Alat gambar",
   "aw.draw": "Gambar poligon",
-  "aw.osm": "OSM region",
+  "aw.osm": "Wilayah OSM",
   "aw.hint.draw":
     "Klik untuk menambah sudut. Klik sudut pertama atau tekan Enter untuk menutup poligon. Backspace menghapus sudut terakhir.",
   "aw.hint.edit":

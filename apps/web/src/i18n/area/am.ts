@@ -7,7 +7,7 @@ export const areaAm = {
   "aw.search": "ካርታውን ለማንቀሳቀስ ቦታ ይፈልጉ፣ ለምሳሌ ሆምስ",
   "aw.tools": "የመሳያ መሣሪያዎች",
   "aw.draw": "ባለብዙ ጎን ይሳሉ",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM ክልል",
   "aw.hint.draw":
     "ማዕዘኖችን ለመጨመር ጠቅ ያድርጉ። ባለብዙ ጎኑን ለመዝጋት የመጀመሪያውን ማዕዘን ጠቅ ያድርጉ ወይም Enter ይጫኑ። Backspace የመጨረሻውን ማዕዘን ያስወግዳል።",
   "aw.hint.edit":

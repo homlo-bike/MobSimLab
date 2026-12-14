@@ -453,10 +453,10 @@ export const editorsMr = {
   "rail.tool.changeover": "प्रणाली बदल",
   "rail.tool.pan": "नकाशा हलवा",
   "rail.tool.line": "सेवा मार्ग तयार करा",
-  "rail.tool.takeover": "अस्तित्वातील रेल्वे स्वीकारा",
+  "rail.tool.takeover": "OSM रेल्वे",
   "rail.hint.takeover":
     "प्रकल्प क्षेत्रातील अस्तित्वातील रेल्वे मार्ग दाखवले आहेत. मार्ग वगळण्यासाठी किंवा समाविष्ट करण्यासाठी त्यावर क्लिक करा, मग पॅनेलमध्ये ते स्वीकारा.",
-  "rail.takeover.title": "अस्तित्वातील रेल्वे स्वीकारा",
+  "rail.takeover.title": "OSM रेल्वे",
   "rail.takeover.loading": "प्रकल्प क्षेत्रातील रेल्वे वाचत आहे…",
   "rail.takeover.noImport":
     "प्रकल्पात अजून OpenStreetMap आयात नाही. आधी प्रकल्प क्षेत्राचा नकाशा डेटा आयात करा.",
@@ -478,8 +478,8 @@ export const editorsMr = {
   "rail.takeover.mode": "प्रकार",
   "rail.takeover.modeFromOsm": "OSM वरून सुचवलेला, प्रत्येक मार्गासाठी",
   "rail.takeover.clickHint": "नकाशावरील मार्गावर क्लिक करून तो वगळा किंवा पुन्हा समाविष्ट करा.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "सर्व निवडा",
+  "rail.takeover.unselectAll": "सर्व निवड रद्द करा",
   "rail.takeover.more": "यादीत नाहीत: आणखी {count} मार्ग (सर्व नकाशावर).",
   "rail.takeover.button": "स्वीकारा ({count})",
   "rail.takeover.done":

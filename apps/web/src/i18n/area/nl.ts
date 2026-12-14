@@ -7,7 +7,7 @@ export const areaNl = {
   "aw.search": "Zoek een plaats om de kaart te verplaatsen, zoals Homs",
   "aw.tools": "Tekengereedschap",
   "aw.draw": "Polygoon tekenen",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM-gebied",
   "aw.hint.draw":
     "Klik om hoekpunten toe te voegen. Klik op het eerste hoekpunt of druk op Enter om de polygoon te sluiten. Backspace verwijdert het laatste hoekpunt.",
   "aw.hint.edit":

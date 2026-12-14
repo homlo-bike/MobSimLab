@@ -7,7 +7,7 @@ export const areaUz = {
   "aw.search": "Xaritani siljitish uchun joy qidiring, masalan Hims",
   "aw.tools": "Chizish vositalari",
   "aw.draw": "Ko‘pburchak chizish",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM hududi",
   "aw.hint.draw":
     "Uchlarni qo‘shish uchun bosing. Ko‘pburchakni yopish uchun birinchi uchni bosing yoki Enter tugmasini bosing. Backspace oxirgi uchni o‘chiradi.",
   "aw.hint.edit":

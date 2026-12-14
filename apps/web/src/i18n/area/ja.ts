@@ -7,7 +7,7 @@ export const areaJa = {
   "aw.search": "地図を移動する場所を検索（例: ホムス）",
   "aw.tools": "描画ツール",
   "aw.draw": "ポリゴンを描く",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM地域",
   "aw.hint.draw":
     "クリックで頂点を追加します。最初の頂点をクリックするか Enter キーでポリゴンを閉じます。Backspace キーで最後の頂点を取り消します。",
   "aw.hint.edit":

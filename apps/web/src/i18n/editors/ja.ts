@@ -433,10 +433,10 @@ export const editorsJa = {
   "rail.tool.changeover": "システム切替",
   "rail.tool.pan": "地図を移動",
   "rail.tool.line": "運行系統を作成",
-  "rail.tool.takeover": "既存の鉄道を取り込む",
+  "rail.tool.takeover": "OSM鉄道",
   "rail.hint.takeover":
     "プロジェクト区域内の既存の鉄道を表示しています。路線をクリックして除外または追加し、パネルで取り込んでください。",
-  "rail.takeover.title": "既存の鉄道を取り込む",
+  "rail.takeover.title": "OSM鉄道",
   "rail.takeover.loading": "プロジェクト区域の鉄道を読み込んでいます…",
   "rail.takeover.noImport":
     "このプロジェクトにはまだOpenStreetMapのインポートがありません。先にプロジェクト区域の地図データをインポートしてください。",
@@ -458,8 +458,8 @@ export const editorsJa = {
   "rail.takeover.mode": "種別",
   "rail.takeover.modeFromOsm": "OSMから提案（路線ごと）",
   "rail.takeover.clickHint": "地図上の路線をクリックすると、除外または再追加できます。",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "すべて選択",
+  "rail.takeover.unselectAll": "すべて選択解除",
   "rail.takeover.more": "一覧外: さらに{count}路線（すべて地図に表示）。",
   "rail.takeover.button": "取り込む（{count}）",
   "rail.takeover.done":
