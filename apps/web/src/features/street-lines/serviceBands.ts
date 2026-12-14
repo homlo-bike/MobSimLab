@@ -11,6 +11,7 @@
  */
 import { servicePeriods, type ServiceDay } from "../journey-planner/network";
 import type { Period } from "../journey-planner/types";
+import type { EngineMsg } from "../../i18n/engine";
 
 const DAY_S = 24 * 3600;
 
@@ -29,6 +30,17 @@ export type ShortTurnTrips =
   /** In this window (minutes after midnight), extra trips half a headway after each departure turn short. */
   | { fromMin: number; toMin: number };
 
+/** The route a short turn takes from the turn stop to the stop it starts back from, as the line tool routed it. */
+export interface TurnRoute {
+  coords: [number, number][];
+  length_m: number;
+  time_s: number;
+  status: "ok" | "warning" | "error";
+  /** Why it is a warning or an error, in English and as an engine message for the app language. */
+  message?: string | null;
+  message_msg?: EngineMsg | null;
+}
+
 /** A short turn: where its trips turn back, as indexes into the line's points, and which trips do. */
 export interface ShortTurn {
   /** The stop the trip turns back at. */
@@ -36,6 +48,8 @@ export interface ShortTurn {
   /** The stop it starts back from (the stop for the other direction; the same stop turns on the spot). */
   backFrom: number;
   trips: ShortTurnTrips;
+  /** The route between the two stops, saved by the line tool; absent until it was routed. */
+  route?: TurnRoute;
 }
 
 /** Purpose: whether a value is a usable night band: times within the day, not equal, a headway of at least a minute. */
@@ -180,7 +194,7 @@ export function tripsOfTurns(turns: readonly ShortTurn[] | undefined): ShortTurn
 /**
  * Purpose: the circuit time of a short turn, min: running time from the first point to the turn stop and from
  * the stop it starts back from to the end of the circuit, dwell at the stops on the way and a layover at each
- * end (the turn counts as an end). The move between the two turn stops is not routed yet and counts as nothing.
+ * end (the turn counts as an end), and the move between the two turn stops as routed (nothing until it was).
  * Inputs: the route's points (kinds), legs (leg k from point k to point k + 1) and the line's dwell and layover.
  * Output: null when the turn stop does not come before the stop it starts back from on the circuit.
  */
@@ -197,5 +211,5 @@ export function shortCycleMin(
     if (k < turn.turnAt || k >= turn.backFrom) runS += l.time_s;
   });
   const stops = points.filter((p, k) => p.kind !== "via" && (k <= turn.turnAt || k >= turn.backFrom)).length;
-  return runS / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
+  return (runS + (turn.route?.time_s ?? 0)) / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
 }

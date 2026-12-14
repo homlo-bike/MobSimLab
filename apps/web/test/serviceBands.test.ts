@@ -236,6 +236,19 @@ describe("short trips in the timetable and the vehicle blocks", () => {
       });
     }
     // About half of the direction (its share of the running time).
+    // With a 10 min move between the turn stops, the trip back leaves at least that long after the arrival.
+    const routed = {
+      ...line,
+      shortTurns: [
+        { ...line.shortTurns[0]!, route: { coords: [], length_m: 3000, time_s: 600, status: "ok" as const } },
+      ],
+    };
+    for (const b of streetBlocks({ line: routed, layoverMin: 2, hasDepot: false, maxWaitMin: 60 }))
+      b.runs.forEach((r, i) => {
+        const next = b.runs[i + 1];
+        if (r.trip.startsWith("street-T-0-turn0@") && next)
+          expect(next.departS - r.arriveS).toBeGreaterThanOrEqual(720);
+      });
     expect(outShort[0]!.km).toBeGreaterThan(0.9);
     expect(outShort[0]!.km).toBeLessThan(1.1);
   });
@@ -250,5 +263,16 @@ describe("night band in the simulator", () => {
     } as never;
     expect(lineDepartures(line, 23 * H, 25 * H)).toEqual([23, 23.5, 24, 24.5].map((h) => h * H));
     expect(departures(line, 23 * H, 25 * H, day).map((d) => d.headway)).toEqual([1800, 1800, 1800, 1800]);
+  });
+});
+
+describe("the routed move between the two turn stops", () => {
+  it("counts in the short circuit", () => {
+    const pts = [{ kind: "end_stop" }, { kind: "stop" }, { kind: "end_stop" }, { kind: "stop" }];
+    const legs = [{ time_s: 600 }, { time_s: 600 }, { time_s: 600 }, { time_s: 600 }];
+    const route = { coords: [], length_m: 400, time_s: 120, status: "ok" as const };
+    expect(
+      shortCycleMin(pts, legs, { turnAt: 1, backFrom: 3, trips: { every: 2 }, route }, 30, 5),
+    ).toBeCloseTo(33.5);
   });
 });

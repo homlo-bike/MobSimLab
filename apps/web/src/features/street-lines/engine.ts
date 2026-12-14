@@ -13,6 +13,7 @@ import type {
 import type {
   CorridorTiles,
   EngineLoader,
+  LegView,
   LineView,
   Mode,
   RoutingRules,
@@ -60,6 +61,7 @@ export const loadWasmEngine: EngineLoader = async () => {
     setKind: (id, kind) => v(ed.set_kind(id, kind)),
     switchSide: (id) => v(ed.switch_side(id)),
     sideCost: (id) => ed.side_cost(id),
+    turnLeg: (from, to) => JSON.parse(ed.turn_leg(from, to)) as LegView | null,
     setName: (id, name) => v(ed.set_name(id, name)),
     setDesign: (id, design) => v(ed.set_design(id, design)),
     setDepot: ([lon, lat]) => v(ed.set_depot(lon, lat)),
