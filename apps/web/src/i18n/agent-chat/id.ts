@@ -55,4 +55,13 @@ export const agentChatId = {
   "agentChat.group.users": "orang",
   "agentChat.group.agents": "agen",
   "agentChat.group.team": "tim",
+  "agentChat.summary.title": "Ringkasan",
+  "agentChat.summary.meta": "{by} · {time} · {count} baru",
+  "agentChat.summary.edit": "Ubah",
+  "agentChat.summary.ownTitle": "{name}: ringkasan sendiri",
+  "agentChat.keeper.title": "Agen ringkasan",
+  "agentChat.keeper.fallback": "Cadangan",
+  "agentChat.keeper.none": "Tidak ada",
+  "agentChat.keeper.missing": "Belum ada agen ringkasan.",
+  "agentChat.keeper.choose": "Pilih",
 } satisfies AgentChatMessages;

@@ -56,4 +56,13 @@ export const agentChatUz = {
   "agentChat.group.users": "odamlar",
   "agentChat.group.agents": "agentlar",
   "agentChat.group.team": "jamoa",
+  "agentChat.summary.title": "Xulosa",
+  "agentChat.summary.meta": "{by} · {time} · {count} ta yangi",
+  "agentChat.summary.edit": "Tahrirlash",
+  "agentChat.summary.ownTitle": "{name}: o'z xulosasi",
+  "agentChat.keeper.title": "Xulosa agenti",
+  "agentChat.keeper.fallback": "Zaxira",
+  "agentChat.keeper.none": "Yoʻq",
+  "agentChat.keeper.missing": "Xulosa agenti tanlanmagan.",
+  "agentChat.keeper.choose": "Tanlash",
 } satisfies AgentChatMessages;

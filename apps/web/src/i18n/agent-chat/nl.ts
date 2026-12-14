@@ -55,4 +55,13 @@ export const agentChatNl = {
   "agentChat.group.users": "personen",
   "agentChat.group.agents": "agents",
   "agentChat.group.team": "team",
+  "agentChat.summary.title": "Samenvatting",
+  "agentChat.summary.meta": "{by} · {time} · {count} nieuw",
+  "agentChat.summary.edit": "Bewerken",
+  "agentChat.summary.ownTitle": "{name}: eigen samenvatting",
+  "agentChat.keeper.title": "Samenvattingsagent",
+  "agentChat.keeper.fallback": "Reserve",
+  "agentChat.keeper.none": "Geen",
+  "agentChat.keeper.missing": "Geen samenvattingsagent gekozen.",
+  "agentChat.keeper.choose": "Kiezen",
 } satisfies AgentChatMessages;

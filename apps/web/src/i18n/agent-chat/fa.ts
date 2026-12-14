@@ -54,4 +54,13 @@ export const agentChatFa = {
   "agentChat.group.users": "افراد",
   "agentChat.group.agents": "عامل‌ها",
   "agentChat.group.team": "تیم",
+  "agentChat.summary.title": "خلاصه",
+  "agentChat.summary.meta": "{by} · {time} · {count} جدید",
+  "agentChat.summary.edit": "ویرایش",
+  "agentChat.summary.ownTitle": "{name}: خلاصه خود",
+  "agentChat.keeper.title": "عامل خلاصه",
+  "agentChat.keeper.fallback": "جایگزین",
+  "agentChat.keeper.none": "هیچ",
+  "agentChat.keeper.missing": "هیچ عامل خلاصه‌ای انتخاب نشده است.",
+  "agentChat.keeper.choose": "انتخاب",
 } satisfies AgentChatMessages;

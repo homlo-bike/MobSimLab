@@ -55,4 +55,13 @@ export const agentChatPl = {
   "agentChat.group.users": "osoby",
   "agentChat.group.agents": "agenci",
   "agentChat.group.team": "zespół",
+  "agentChat.summary.title": "Podsumowanie",
+  "agentChat.summary.meta": "{by} · {time} · nowe: {count}",
+  "agentChat.summary.edit": "Edytuj",
+  "agentChat.summary.ownTitle": "{name}: własne podsumowanie",
+  "agentChat.keeper.title": "Agent podsumowań",
+  "agentChat.keeper.fallback": "Zastępca",
+  "agentChat.keeper.none": "Brak",
+  "agentChat.keeper.missing": "Nie wybrano agenta podsumowań.",
+  "agentChat.keeper.choose": "Wybierz",
 } satisfies AgentChatMessages;
