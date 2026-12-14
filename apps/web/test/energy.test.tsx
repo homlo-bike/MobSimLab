@@ -62,7 +62,7 @@ describe("energy section", () => {
         loadEngine={loadWasmEnergy}
       />,
     );
-    const table = await screen.findByRole("region", { name: "Energy and emissions per line" });
+    const table = await screen.findByRole("region", { name: "Energy per line" });
     expect(within(table).getByText("All lines")).toBeTruthy();
     expect(screen.queryByText("Project values")).toBeNull();
     expect(screen.queryByLabelText("Grid electricity, kg CO2e per kWh")).toBeNull();

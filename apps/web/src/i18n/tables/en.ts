@@ -6,8 +6,8 @@
  */
 export const tablesEn = {
   // Shared by the tables.
-  "tbl.railwayUnreadable": "The railway design could not be read: {error}",
-  "tbl.noLines": "No lines yet. Add a service line in the railway tool or draw a street line.",
+  "tbl.railwayUnreadable": "Railway unreadable: {error}",
+  "tbl.noLines": "No lines yet. Draw one in the Create tab.",
   "tbl.total": "Total",
   "tbl.line": "Line",
   "tbl.mode": "Mode",
@@ -25,7 +25,7 @@ export const tablesEn = {
   "tbl.vehicleKmYear": "Vehicle-km a year",
   "tbl.fleetSpares": "Fleet with spares",
   "tbl.inTunnel": "In tunnel",
-  "tbl.onBridges": "On bridges and viaducts",
+  "tbl.onBridges": "Bridges and viaducts",
   "tbl.thisProject": "This project",
   "tbl.all": "All",
   "tbl.allModes": "all modes",
@@ -47,9 +47,8 @@ export const tablesEn = {
   // Network tables: summary.
   "net.measuring": "Measuring the railway…",
   "net.summary": "Summary",
-  "net.nothing": "Nothing to measure yet. Draw a railway or a street line in the Create tab.",
-  "net.summaryIntro":
-    "The size of the project and the service it runs, from the railway design, its service lines and the street lines.",
+  "net.nothing": "Nothing to measure yet. Draw a line in the Create tab.",
+  "net.summaryIntro": "Project size and service, from the railway and street lines.",
   "net.modes.one": "{count} mode",
   "net.modes.other": "{count} modes",
   "net.routeSub": "{rail} railway, {street} street lines",
@@ -59,48 +58,47 @@ export const tablesEn = {
   "net.stationsAndStops": "Stations and stops",
   "net.stationsSub": "{stations} stations, {stops} stops",
   "net.inServiceSub": "{n} in service at the peak",
-  "net.vkmSub": "trains counted once, however many units",
+  "net.vkmSub": "trains counted once",
   "net.peakCapacity": "Peak capacity",
-  "net.peakCapacitySub": "places an hour, one direction, all lines",
-  "net.tunnelSub": "cut and cover and bored, route length",
+  "net.peakCapacitySub": "hourly, one way",
+  "net.tunnelSub": "route length, all tunnels",
   "net.routeLengthSub": "route length",
   "net.stationsOrStops": "Stations or stops",
 
   // Network tables: infrastructure quantities.
   "net.infra": "Infrastructure quantities",
   "net.infraIntro":
-    "What the project builds: track by construction type (as set per track in the railway tool), stations, switches and crossings, and the streets the lines use.",
+    "What the project builds: track by construction type, stations, switches and streets used.",
   "net.railway": "Railway",
   "net.doubleTrack": "Double track",
   "net.singleTrack": "Single track",
-  "net.structure.at_grade": "At street level or on its own formation",
+  "net.structure.at_grade": "Street level",
   "net.stations.underground2": "Stations underground, deep",
   "net.stations.underground": "Stations underground",
-  "net.stations.cutting": "Stations in a cutting",
-  "net.stations.street": "Stations at street level",
+  "net.stations.cutting": "Cutting stations",
+  "net.stations.street": "Street-level stations",
   "net.stations.elevated": "Stations elevated",
-  "net.stations.elevated2": "Stations elevated, upper level",
+  "net.stations.elevated2": "Elevated, upper level",
   "net.platformEdges": "Platform edges",
-  "net.crossingsStreet": "Level crossings with streets",
-  "net.crossingsPath": "Level crossings with paths",
-  "net.streetOwnLane": "In streets, own lane",
-  "net.streetMixed": "In streets, in road traffic",
-  "net.pedestrianZone": "In a pedestrian zone",
+  "net.crossingsStreet": "Level crossings, streets",
+  "net.crossingsPath": "Level crossings, paths",
+  "net.streetOwnLane": "Street, own lane",
+  "net.streetMixed": "Street, mixed traffic",
+  "net.pedestrianZone": "Pedestrian zone",
   "net.signals": "Lineside signals",
   "net.steepest": "Steepest gradient",
   "net.steepestSub": "{track}, limit {limit}",
-  "net.terrainWaiting": "Gradients follow once the terrain heights load.",
+  "net.terrainWaiting": "Gradients follow once terrain loads.",
   "net.streetLines": "Street lines",
   "net.inBusLanes": "In bus lanes",
   "net.inRoadTraffic": "In road traffic",
   "net.levelCrossings": "Level crossings",
-  "net.streetNote":
-    "Route length is one direction; bus lanes and road traffic are over the round trip, on main roads.",
+  "net.streetNote": "Route length is one way; bus lanes and road traffic are round trip.",
 
   // Network tables: service and fleet.
   "net.service": "Service and fleet",
   "net.serviceIntro":
-    "Each line's frequency, operating hours, trips, fleet, the places it offers and its projected riders, on a weekday. Fleet and vehicle-km are the same as in the cost tables.",
+    "Each line's weekday service, fleet, places and riders. Fleet and vehicle-km match the cost tables.",
   "net.serviceAria": "Service and fleet per line",
   "net.tripTime": "Trip time",
   "net.every": "Every",
@@ -121,21 +119,20 @@ export const tablesEn = {
   "net.perVessel": "per vessel",
   "net.perHour": "per hour",
   "net.ofPlaces": "{pct}% of places",
-  "net.noFigures": "No service figures yet: {problem}",
-  "net.note.capacity":
-    "Capacity is places an hour in one direction. Rail lengths are straight between the stations a line calls at, as in the cost tables. Trip time includes the stops; the speed under it is length over trip time, and the distance under the stops is the average stop spacing.",
+  "net.noFigures": "No service figures: {problem}",
+  "net.note.capacity": "Capacity is places an hour one way. Speed is length over trip time, including stops.",
   "net.note.fleet":
-    "Rail fleets count units: a line of 4 trains of 2 coupled units has a fleet of 8. Spares come from the assumption library (mode.spare_share).",
+    "Rail fleets count units: 4 trains of 2 units is a fleet of 8. Spares come from the library.",
   "net.note.riders":
-    "Riders are the projected boardings a weekday from the benefit estimate below, medium with low and high under it, then the medium as a share of the places the line offers a day (places per vehicle or train × trips). A share over 100% means places are used more than once along a trip.",
+    "Riders are projected weekday boardings, medium with low and high below. The share compares them with places offered; over 100% means places are reused.",
   "net.note.ridersWaiting": "They show once that estimate is ready.",
   "net.note.productivity":
-    "Riders per vehicle-hour are the medium weekday riders over the line's weekday vehicle- or train-hours from the cost estimate. Transit agencies use this figure to spot weak lines: few riders for the service they run.",
+    "Riders per vehicle-hour: weekday riders over weekday vehicle-hours. Low values flag weak lines.",
   "net.note.places":
-    "Street lines without a catalogue vehicle use the library's places per vehicle (mode.vehicle_capacity); choose a vehicle for them in the street line tool. Other lines use the chosen vehicle's seats plus standing places.",
-  "net.problem.unpublished": "The line could not be published.",
+    "Street lines without a catalogue vehicle use the library's places per vehicle. Others use the vehicle's seats plus standing.",
+  "net.problem.unpublished": "Line not published.",
   "net.problem.noTrain": "No train chosen.",
-  "net.problem.noService": "The line has no route or headway yet.",
+  "net.problem.noService": "No route or headway yet.",
 
   // Scenario comparison.
   "scn.title": "Compare scenarios",
@@ -173,21 +170,21 @@ export const tablesEn = {
   // Energy and emissions.
   "nrg.title": "Energy and emissions",
   "nrg.intro":
-    "Traction energy and greenhouse gas emissions a year, from each line's vehicle-km in the service table. Electricity is counted where it is bought (substation or charger), diesel well-to-wheel.",
-  "nrg.error": "The energy estimate did not run: {error}",
+    "Yearly traction energy and emissions from each line's vehicle-km. Electricity is counted where bought, diesel well-to-wheel.",
+  "nrg.error": "Energy estimate failed: {error}",
   "nrg.values": "Project values",
-  "nrg.grid": "Grid electricity, kg CO2e per kWh",
-  "nrg.electricShare": "{mode}: battery electric, %",
+  "nrg.grid": "Grid kg CO2e/kWh",
+  "nrg.electricShare": "{mode}: battery share, %",
   "nrg.estimating": "Estimating energy…",
   "nrg.electricityYear": "Electricity a year",
-  "nrg.electricitySub": "at the substation or charger",
+  "nrg.electricitySub": "substation or charger",
   "nrg.dieselYear": "Diesel a year",
   "nrg.dieselSub": "{energy} of fuel",
   "nrg.emissionsYear": "Emissions a year",
   "nrg.emissionsSub": "CO2e: {electric} electricity, {diesel} diesel",
   "nrg.perPlaceKm": "Per place-km",
-  "nrg.perPlaceKmSub": "CO2e for each place offered, every place filled",
-  "nrg.aria": "Energy and emissions per line",
+  "nrg.perPlaceKmSub": "per place, full load",
+  "nrg.aria": "Energy per line",
   "nrg.vehicleKm": "Vehicle-km",
   "nrg.electric": "Electric",
   "nrg.electricity": "Electricity",
@@ -196,16 +193,16 @@ export const tablesEn = {
   "nrg.perVehicleKm": "Per vehicle-km",
   "nrg.allLines": "All lines",
   "nrg.note.rail":
-    "Rail uses electricity per place-km times the train's places, since trains range from a short tram to a 16-car high-speed train; street modes use a value per vehicle-km. Battery buses add the charging loss.",
+    "Rail uses energy per place-km times train places; street modes use a value per vehicle-km. Battery buses add charging loss.",
   "nrg.note.diesel":
-    "Diesel counts burning it (tank-to-wheel) and producing it (well-to-tank). Electricity counts generation at the grid's emission intensity; a line on green power sets a lower value.",
+    "Diesel counts well-to-wheel. Electricity uses the grid's intensity; green power sets a lower value.",
   "nrg.note.library":
-    "Values come from the energy plugin's assumption library (energy.*), all unverified first estimates; the simulation will replace the intensities with each line's own running.",
+    "Values are unverified first estimates from the energy library. The simulation will replace them.",
   "nrg.note.countryGrid":
-    "Unless you set your own, the grid's intensity is the project country's: {value} kg CO2e per kWh in {year} (Our World in Data, from Ember, CC BY 4.0).",
+    "Default grid intensity: {value} kg CO2e per kWh in {year} (Our World in Data, Ember, CC BY 4.0).",
   "nrg.note.missing": "Missing values, counted as 0: {list}.",
   "nrg.libraryValue": "library value",
-  "nrg.useLibrary": "Use the library value ({value})",
+  "nrg.useLibrary": "Use library ({value})",
 
   // Cost tables.
   "cost.title": "Costs",
@@ -486,12 +483,12 @@ export const tablesEn = {
   "tt.tbl.to": "To",
   "tt.tbl.arrives": "Arrives",
   "cost.outsideRange": "Outside the library range of {low}–{high}: check the value and its unit.",
-  "tbl.unrouted.title": "Some street line routes are not complete",
+  "tbl.unrouted.title": "Incomplete street routes",
   "tbl.unrouted.intro":
-    "Parts of these lines' routes were not found when they were saved, so Tables, costs and the appraisal count them as 0 km. Open each line in the Create tab: its streets load, and the route they complete is saved. A leg that stays red needs a point moved onto a road the vehicle may use.",
+    "Missing route parts count as 0 km in Tables, costs and appraisal. Open each line in Create to complete it; move red legs onto a usable road.",
   "tbl.unrouted.legs": "Legs not found",
-  "tbl.unrouted.runs": "Depot runs not found",
-  "tbl.unrouted.leftOut": "Left out, at least",
+  "tbl.unrouted.runs": "Missing depot runs",
+  "tbl.unrouted.leftOut": "Missing, at least",
 } as const;
 
 /** Keys of the tables messages. */
