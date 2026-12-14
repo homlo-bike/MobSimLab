@@ -977,7 +977,13 @@ pub fn publish_service_with(
                 let at = names.station_of(used);
                 *platform_changes[i].entry(at).or_default() += 1;
             }
-            (_, Some(i)) => reports[i].issue_msgs.push(issue_text(issue, &names)),
+            (_, Some(i)) => {
+                // The same note once (O21: a far empty run listed twice).
+                let m = issue_text(issue, &names);
+                if !reports[i].issue_msgs.contains(&m) {
+                    reports[i].issue_msgs.push(m);
+                }
+            }
             (_, None) => note_msgs.push(issue_text(issue, &names)),
         }
     }
