@@ -55,6 +55,11 @@ export const populationZu = {
   "pop.upload.modeZones": "Amanani nge-ID yendawo ngayinye",
   "pop.upload.lonField": "Ikholomu ye-longitude noma x",
   "pop.upload.latField": "Ikholomu ye-latitude noma y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Ikholomu ye-ID yendawo",
   "pop.upload.zonesLayer": "Izindawo okuzoxhunywa kuzo",
   "pop.upload.noZones": "Qala ngokulayisha izindawo ze-GeoJSON ezinenkambu ye-ID yendawo.",

@@ -54,6 +54,11 @@ export const populationBn = {
   "pop.upload.modeZones": "অঞ্চল আইডি অনুযায়ী মান",
   "pop.upload.lonField": "দ্রাঘিমা বা x কলাম",
   "pop.upload.latField": "অক্ষাংশ বা y কলাম",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "অঞ্চল আইডি কলাম",
   "pop.upload.zonesLayer": "যুক্ত করার অঞ্চল",
   "pop.upload.noZones": "প্রথমে অঞ্চল আইডি ক্ষেত্রসহ GeoJSON অঞ্চল আপলোড করুন।",

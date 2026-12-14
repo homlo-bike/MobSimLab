@@ -306,6 +306,8 @@ export const ru: Messages = {
   "drawing.regions": "районы",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Проект",
   "tab.simulator": "Симулятор",
   "tab.create": "Создание",

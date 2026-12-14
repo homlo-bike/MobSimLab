@@ -305,6 +305,8 @@ export const ha: Messages = {
   "drawing.regions": "yankuna",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Aiki",
   "tab.simulator": "Mai kwaikwayo",
   "tab.create": "Ƙirƙira",

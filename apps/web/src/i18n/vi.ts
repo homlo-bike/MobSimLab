@@ -303,6 +303,8 @@ export const vi: Messages = {
   "drawing.regions": "khu vực",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Dự án",
   "tab.simulator": "Mô phỏng",
   "tab.create": "Tạo",

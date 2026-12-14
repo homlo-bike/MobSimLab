@@ -172,6 +172,36 @@ describe("Population view", () => {
     expect(within(import_).queryByRole("progressbar")).toBeNull();
   });
 
+  it("reads an IOM DTM file: households times the size given, spread over 500 m, IOM DTM as the source (O89)", async () => {
+    const api = fakeApi([]);
+    (api.upload as ReturnType<typeof vi.fn>).mockResolvedValue(layer({ id: "dtm", kind: "points" }));
+    render(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
+    const input = (await screen.findByLabelText("File")) as HTMLInputElement;
+    const file = new File(["Latitude,Longitude,Households\n33.51,36.29,100\n"], "dtm_sites.csv", {
+      type: "text/csv",
+    });
+    fireEvent.change(input, { target: { files: [file] } });
+    const spread = (await screen.findByLabelText(/Spread each point over \(m\)/)) as HTMLInputElement;
+    expect(spread.value).toBe("500");
+    expect((screen.getByLabelText("People field") as HTMLSelectElement).value).toBe("Households");
+    expect((screen.getByLabelText("Citation") as HTMLInputElement).value).toBe(
+      "IOM Displacement Tracking Matrix (DTM)",
+    );
+    fireEvent.change(screen.getByLabelText("Household size"), { target: { value: "5.5" } });
+    fireEvent.change(screen.getByLabelText("Licence"), { target: { value: "IOM DTM terms" } });
+    fireEvent.click(screen.getByRole("button", { name: "Upload" }));
+    await waitFor(() => expect(api.upload).toHaveBeenCalled());
+    expect((api.upload as ReturnType<typeof vi.fn>).mock.calls[0]![1]).toEqual({
+      format: "csv",
+      mode: "points",
+      lonField: "Longitude",
+      latField: "Latitude",
+      peopleField: "Households",
+      spreadM: 500,
+      householdSize: 5.5,
+    });
+  });
+
   it("opens the file picker from a button like the others", async () => {
     render(<PopulationPanel map={noMap} api={fakeApi([])} editable onPrimaryChange={() => undefined} />);
     const choose = await screen.findByRole("button", { name: "Choose a file" });

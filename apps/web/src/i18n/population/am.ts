@@ -52,6 +52,11 @@ export const populationAm = {
   "pop.upload.modeZones": "በዞን መለያ እሴቶች",
   "pop.upload.lonField": "የኬንትሮስ ወይም x ዓምድ",
   "pop.upload.latField": "የኬክሮስ ወይም y ዓምድ",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "የዞን መለያ ዓምድ",
   "pop.upload.zonesLayer": "የሚቀላቀሉ ዞኖች",
   "pop.upload.noZones": "መጀመሪያ የዞን መለያ መስክ ያላቸውን የGeoJSON ዞኖች ይጫኑ።",

@@ -299,6 +299,7 @@ export const en = {
   "drawing.benefits": "benefit formulas",
   "drawing.regions": "regions",
   "drawing.population_import": "population import",
+  "drawing.population_upload": "population file",
 
   "tab.label": "Project",
   "tab.simulator": "Simulator",

@@ -54,6 +54,11 @@ export const populationKk = {
   "pop.upload.modeZones": "Аймақ ID бойынша мәндер",
   "pop.upload.lonField": "Бойлық не x бағаны",
   "pop.upload.latField": "Ендік не y бағаны",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Аймақ ID бағаны",
   "pop.upload.zonesLayer": "Байланыстыратын аймақтар",
   "pop.upload.noZones": "Алдымен аймақ ID өрісі бар GeoJSON аймақтарын жүктеңіз.",

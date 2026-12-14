@@ -305,6 +305,8 @@ export const ur: Messages = {
   "drawing.regions": "علاقے",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "منصوبہ",
   "tab.simulator": "سمیولیٹر",
   "tab.create": "بنائیں",

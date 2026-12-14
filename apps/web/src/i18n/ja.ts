@@ -302,6 +302,8 @@ export const ja: Messages = {
   "drawing.regions": "地域",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "プロジェクト",
   "tab.simulator": "シミュレーター",
   "tab.create": "作成",

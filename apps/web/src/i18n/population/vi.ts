@@ -54,6 +54,11 @@ export const populationVi = {
   "pop.upload.modeZones": "Giá trị theo mã vùng",
   "pop.upload.lonField": "Cột kinh độ hoặc x",
   "pop.upload.latField": "Cột vĩ độ hoặc y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Cột mã vùng",
   "pop.upload.zonesLayer": "Các vùng để ghép",
   "pop.upload.noZones": "Hãy tải lên trước các vùng GeoJSON có trường mã vùng.",

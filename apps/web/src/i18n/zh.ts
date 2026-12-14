@@ -296,6 +296,8 @@ export const zh: Messages = {
   "drawing.regions": "区域",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "项目",
   "tab.simulator": "模拟器",
   "tab.create": "创建",

@@ -311,6 +311,8 @@ export const de: Messages = {
   "drawing.regions": "die Gebiete",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Projekt",
   "tab.simulator": "Simulator",
   "tab.create": "Erstellen",

@@ -305,6 +305,8 @@ export const it: Messages = {
   "drawing.regions": "le aree",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Progetto",
   "tab.simulator": "Simulatore",
   "tab.create": "Crea",

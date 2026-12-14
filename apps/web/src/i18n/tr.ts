@@ -305,6 +305,8 @@ export const tr: Messages = {
   "drawing.regions": "bölgeler",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Proje",
   "tab.simulator": "Simülatör",
   "tab.create": "Oluştur",

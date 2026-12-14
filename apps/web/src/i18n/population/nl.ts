@@ -54,6 +54,11 @@ export const populationNl = {
   "pop.upload.modeZones": "Waarden per zone-id",
   "pop.upload.lonField": "Kolom lengtegraad of x",
   "pop.upload.latField": "Kolom breedtegraad of y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Kolom zone-id",
   "pop.upload.zonesLayer": "Zones om aan te koppelen",
   "pop.upload.noZones": "Upload eerst GeoJSON-zones met een zone-id-veld.",

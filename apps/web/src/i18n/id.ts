@@ -306,6 +306,8 @@ export const id: Messages = {
   "drawing.regions": "wilayah",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Proyek",
   "tab.simulator": "Simulator",
   "tab.create": "Buat",

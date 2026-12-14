@@ -54,6 +54,11 @@ export const populationFa = {
   "pop.upload.modeZones": "مقدار برای هر شناسهٔ پهنه",
   "pop.upload.lonField": "ستون طول جغرافیایی یا x",
   "pop.upload.latField": "ستون عرض جغرافیایی یا y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "ستون شناسهٔ پهنه",
   "pop.upload.zonesLayer": "پهنه‌های پیوند",
   "pop.upload.noZones": "ابتدا پهنه‌های GeoJSON با فیلد شناسهٔ پهنه بارگذاری کنید.",

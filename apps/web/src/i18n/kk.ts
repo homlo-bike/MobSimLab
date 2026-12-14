@@ -304,6 +304,8 @@ export const kk: Messages = {
   "drawing.regions": "аймақтар",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Жоба",
   "tab.simulator": "Симулятор",
   "tab.create": "Жасау",

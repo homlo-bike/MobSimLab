@@ -308,6 +308,8 @@ export const zu: Messages = {
   "drawing.regions": "izifunda",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Iphrojekthi",
   "tab.simulator": "Isilingisi",
   "tab.create": "Dala",

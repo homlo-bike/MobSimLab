@@ -53,6 +53,11 @@ export const populationZh = {
   "pop.upload.modeZones": "按分区编号的数值",
   "pop.upload.lonField": "经度或 x 列",
   "pop.upload.latField": "纬度或 y 列",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "分区编号列",
   "pop.upload.zonesLayer": "要关联的分区",
   "pop.upload.noZones": "请先上传带分区编号字段的 GeoJSON 分区。",

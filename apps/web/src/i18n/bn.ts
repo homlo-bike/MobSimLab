@@ -303,6 +303,8 @@ export const bn: Messages = {
   "drawing.regions": "অঞ্চল",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "প্রকল্প",
   "tab.simulator": "সিমুলেটর",
   "tab.create": "তৈরি",

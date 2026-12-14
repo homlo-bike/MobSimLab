@@ -54,6 +54,11 @@ export const populationMr = {
   "pop.upload.modeZones": "प्रति झोन आयडी मूल्ये",
   "pop.upload.lonField": "रेखांश किंवा x स्तंभ",
   "pop.upload.latField": "अक्षांश किंवा y स्तंभ",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "झोन आयडी स्तंभ",
   "pop.upload.zonesLayer": "जोडायचे झोन",
   "pop.upload.noZones": "आधी झोन आयडी फील्डसह GeoJSON झोन अपलोड करा.",

@@ -54,6 +54,11 @@ export const populationUr = {
   "pop.upload.modeZones": "فی زون شناخت اقدار",
   "pop.upload.lonField": "طول البلد یا x کالم",
   "pop.upload.latField": "عرض البلد یا y کالم",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "زون شناخت کالم",
   "pop.upload.zonesLayer": "جوڑنے کے لیے زون",
   "pop.upload.noZones": "پہلے زون شناخت فیلڈ والے GeoJSON زون اپ لوڈ کریں۔",

@@ -297,6 +297,8 @@ export const am: Messages = {
   "drawing.regions": "ክልሎች",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "ፕሮጀክት",
   "tab.simulator": "ማስመሰያ",
   "tab.create": "ፍጠር",

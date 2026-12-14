@@ -305,6 +305,8 @@ export const ig: Messages = {
   "drawing.regions": "mpaghara",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Ọrụ",
   "tab.simulator": "Ihe ịṅomi",
   "tab.create": "Mepụta",

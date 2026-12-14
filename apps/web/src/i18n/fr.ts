@@ -308,6 +308,8 @@ export const fr: Messages = {
   "drawing.regions": "les régions",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Projet",
   "tab.simulator": "Simulateur",
   "tab.create": "Créer",

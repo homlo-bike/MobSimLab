@@ -302,6 +302,8 @@ export const fa: Messages = {
   "drawing.regions": "مناطق",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "پروژه",
   "tab.simulator": "شبیه‌ساز",
   "tab.create": "ساختن",

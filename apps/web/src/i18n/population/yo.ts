@@ -54,6 +54,11 @@ export const populationYo = {
   "pop.upload.modeZones": "Iye fún ìdánimọ̀ agbègbè kọ̀ọ̀kan",
   "pop.upload.lonField": "Ọ̀wọ́n longitude tàbí x",
   "pop.upload.latField": "Ọ̀wọ́n latitude tàbí y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Ọ̀wọ́n ìdánimọ̀ agbègbè",
   "pop.upload.zonesLayer": "Àwọn agbègbè láti so mọ́",
   "pop.upload.noZones": "Kọ́kọ́ gbé àwọn agbègbè GeoJSON pẹ̀lú pápá ìdánimọ̀ agbègbè sókè.",

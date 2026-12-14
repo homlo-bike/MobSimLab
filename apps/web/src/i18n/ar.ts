@@ -298,6 +298,8 @@ export const ar: Messages = {
   "drawing.regions": "المناطق",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "المشروع",
   "tab.simulator": "المحاكي",
   "tab.create": "إنشاء",

@@ -305,6 +305,8 @@ export const te: Messages = {
   "drawing.regions": "ప్రాంతాలు",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "ప్రాజెక్టు",
   "tab.simulator": "సిమ్యులేటర్",
   "tab.create": "సృష్టించండి",

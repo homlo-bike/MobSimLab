@@ -307,6 +307,8 @@ export const ta: Messages = {
   "drawing.regions": "பகுதிகள்",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "திட்டம்",
   "tab.simulator": "உருவகப்படுத்தி",
   "tab.create": "உருவாக்கு",

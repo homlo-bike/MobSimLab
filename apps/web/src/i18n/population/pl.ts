@@ -54,6 +54,11 @@ export const populationPl = {
   "pop.upload.modeZones": "Wartości według identyfikatora strefy",
   "pop.upload.lonField": "Kolumna długości geograficznej lub x",
   "pop.upload.latField": "Kolumna szerokości geograficznej lub y",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Kolumna identyfikatora strefy",
   "pop.upload.zonesLayer": "Strefy do połączenia",
   "pop.upload.noZones": "Najpierw prześlij strefy GeoJSON z polem identyfikatora strefy.",

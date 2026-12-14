@@ -304,6 +304,8 @@ export const sw: Messages = {
   "drawing.regions": "maeneo",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Mradi",
   "tab.simulator": "Kiigaji",
   "tab.create": "Unda",

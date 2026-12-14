@@ -304,6 +304,8 @@ export const mr: Messages = {
   "drawing.regions": "प्रदेश",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "प्रकल्प",
   "tab.simulator": "सिम्युलेटर",
   "tab.create": "तयार करा",

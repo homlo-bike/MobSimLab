@@ -307,6 +307,8 @@ export const uz: Messages = {
   "drawing.regions": "hududlar",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "Loyiha",
   "tab.simulator": "Simulyator",
   "tab.create": "Yaratish",

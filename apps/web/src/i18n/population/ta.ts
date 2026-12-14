@@ -54,6 +54,11 @@ export const populationTa = {
   "pop.upload.modeZones": "மண்டல அடையாளம் வாரியான மதிப்புகள்",
   "pop.upload.lonField": "தீர்க்கரேகை அல்லது x நெடுவரிசை",
   "pop.upload.latField": "அட்சரேகை அல்லது y நெடுவரிசை",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "மண்டல அடையாள நெடுவரிசை",
   "pop.upload.zonesLayer": "இணைக்க வேண்டிய மண்டலங்கள்",
   "pop.upload.noZones": "முதலில் மண்டல அடையாளப் புலம் கொண்ட GeoJSON மண்டலங்களைப் பதிவேற்றுங்கள்.",

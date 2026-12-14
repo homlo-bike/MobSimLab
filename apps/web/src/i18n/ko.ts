@@ -301,6 +301,8 @@ export const ko: Messages = {
   "drawing.regions": "지역",
 
   "drawing.population_import": "population import",
+
+  "drawing.population_upload": "population file",
   "tab.label": "프로젝트",
   "tab.simulator": "시뮬레이터",
   "tab.create": "만들기",

@@ -54,6 +54,11 @@ export const populationUz = {
   "pop.upload.modeZones": "Zona ID bo‘yicha qiymatlar",
   "pop.upload.lonField": "Uzunlik yoki x ustuni",
   "pop.upload.latField": "Kenglik yoki y ustuni",
+  "pop.upload.spread": "Spread each point over (m)",
+  "pop.upload.spreadHint":
+    "Each point's people are spread over this distance, on buildings where the map data has them, so catchments count the share inside them.",
+  "pop.upload.radiusField": "Radius column (optional)",
+  "pop.upload.householdSize": "Household size",
   "pop.upload.zoneColumn": "Zona ID ustuni",
   "pop.upload.zonesLayer": "Bog‘lanadigan zonalar",
   "pop.upload.noZones": "Avval zona ID maydoni bor GeoJSON zonalarini yuklang.",
