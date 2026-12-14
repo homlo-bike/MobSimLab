@@ -15,7 +15,7 @@ import {
 import { tNow, useI18n } from "../i18n/i18n";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
-import { CheckList, useCheckCounts } from "./CheckList";
+import { type CheckFilter, CheckList, useCheckCounts } from "./CheckList";
 import { CommentsTab, type CommentsTabProps } from "../features/comments/CommentsTab";
 import type { AgentChat } from "../features/agent-chat/chat";
 import { AgentChatPanel } from "../features/agent-chat/AgentChatPanel";
@@ -536,6 +536,7 @@ export function MessageConsole({
   const fresh = comments?.notices.total ?? 0;
   const mentioned = comments?.notices.mentions ?? 0;
   const checks = useCheckCounts();
+  const [checkFilter, setCheckFilter] = useState<CheckFilter>("all");
   const ids = useId();
   const list = useRef<HTMLOListElement>(null);
   const shown = useMemo(() => (store ? store.entries.filter((e) => store.kinds.has(e.kind)) : []), [store]);
@@ -604,7 +605,7 @@ export function MessageConsole({
   };
   const problems = checks.errors + checks.warnings;
   const tabClass = (on: boolean) =>
-    `inline-flex min-h-8 items-center gap-1.5 rounded px-2 text-sm font-semibold ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
+    `inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded px-2 text-sm font-semibold whitespace-nowrap ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
   const time = (at: number) =>
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
@@ -636,7 +637,11 @@ export function MessageConsole({
         />
       )}
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
-        <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
+        <div
+          role="tablist"
+          aria-label={t("console.title")}
+          className="-ms-2 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+        >
           <button
             type="button"
             role="tab"
@@ -739,7 +744,6 @@ export function MessageConsole({
             </button>
           )}
         </div>
-        <span className="flex-1" />
         {open && tab === "messages" && (
           <button
             type="button"
@@ -776,9 +780,26 @@ export function MessageConsole({
           role="tabpanel"
           id={`${ids}-checks-panel`}
           aria-labelledby={`${ids}-checks`}
-          className="min-h-0 flex-1 overflow-y-auto pb-1"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <CheckList />
+          <div className="shrink-0 border-b border-slate-200 px-3 py-1">
+            <div className="seg text-xs" role="radiogroup" aria-label={t("checks.menu")}>
+              {(["all", "error", "warning"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={checkFilter === f}
+                  onClick={() => setCheckFilter(f)}
+                >
+                  {t(`checks.filter.${f}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto pb-1">
+            <CheckList filter={checkFilter} />
+          </div>
         </div>
       )}
       {open && tab === "comments" && comments && (

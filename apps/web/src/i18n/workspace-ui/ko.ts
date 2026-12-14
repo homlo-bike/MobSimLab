@@ -7,6 +7,11 @@ export const workspaceUiKo = {
   "checks.title": "모든 모드의 검사",
   "checks.none":
     "아직 검사할 항목이 없습니다. 노선, 철도 또는 차고지를 그리면 검사 결과가 여기에 표시됩니다.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "마지막으로 열었을 때 기준",
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
