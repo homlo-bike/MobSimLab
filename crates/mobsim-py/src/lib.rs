@@ -132,15 +132,18 @@ impl PyCapacityRunner {
     /// Purpose: compile the network (`"example:metro"` or a topology export, JSON text) and read
     /// the lines (JSON text). Raises ValueError naming the problem.
     #[new]
-    fn new(network: &str, lines_json: &str) -> PyResult<Self> {
-        let (model, notes) =
-            compile_network(network).map_err(|e| PyValueError::new_err(e.english()))?;
-        let lines =
-            parse_lines(lines_json, &model).map_err(|e| PyValueError::new_err(e.english()))?;
-        Ok(Self {
-            model,
-            lines,
-            notes,
+    fn new(py: Python<'_>, network: &str, lines_json: &str) -> PyResult<Self> {
+        // Without the GIL, so the worker's heartbeat thread beats while a large network compiles.
+        py.detach(|| {
+            let (model, notes) =
+                compile_network(network).map_err(|e| PyValueError::new_err(e.english()))?;
+            let lines =
+                parse_lines(lines_json, &model).map_err(|e| PyValueError::new_err(e.english()))?;
+            Ok(Self {
+                model,
+                lines,
+                notes,
+            })
         })
     }
 
@@ -165,20 +168,24 @@ impl PyCapacityRunner {
         params_json: &str,
         should_stop: Option<Py<PyAny>>,
     ) -> PyResult<Option<String>> {
-        let failed: std::cell::RefCell<Option<PyErr>> = std::cell::RefCell::new(None);
+        let failed: std::sync::Mutex<Option<PyErr>> = std::sync::Mutex::new(None);
+        // `should_stop` takes the GIL again only while it is asked.
         let stop = || match &should_stop {
             None => false,
-            Some(f) => match f.call0(py).and_then(|v| v.is_truthy(py)) {
+            Some(f) => Python::attach(|py| match f.call0(py).and_then(|v| v.is_truthy(py)) {
                 Ok(b) => b,
                 Err(e) => {
-                    *failed.borrow_mut() = Some(e);
+                    *failed.lock().unwrap_or_else(|p| p.into_inner()) = Some(e);
                     true
                 }
-            },
+            }),
         };
-        let r = capacity_run_until(&self.model, &self.lines, &params(params_json)?, &stop)
+        let p = params(params_json)?;
+        // The kernel runs without the GIL, so the worker's heartbeat thread beats however long it takes.
+        let r = py
+            .detach(|| capacity_run_until(&self.model, &self.lines, &p, &stop))
             .map_err(|e| PyValueError::new_err(e.english()))?;
-        if let Some(e) = failed.into_inner() {
+        if let Some(e) = failed.into_inner().unwrap_or_else(|p| p.into_inner()) {
             return Err(e);
         }
         r.map(|r| serde_json::to_string(&r).map_err(json_err))
@@ -195,23 +202,28 @@ impl PyCapacityRunner {
     }
 
     /// Purpose: one point of the frequency sweep. Output: JSON `Point`.
-    fn sweep_point(&self, params_json: &str, line: usize, headway_s: f64) -> PyResult<String> {
-        let pt = sweep_point(
-            &self.model,
-            &self.lines,
-            &params(params_json)?,
-            line,
-            headway_s,
-        )
-        .map_err(|e| PyValueError::new_err(e.english()))?;
+    /// Runs without the GIL, so the worker's heartbeat thread beats while it runs.
+    fn sweep_point(
+        &self,
+        py: Python<'_>,
+        params_json: &str,
+        line: usize,
+        headway_s: f64,
+    ) -> PyResult<String> {
+        let p = params(params_json)?;
+        let pt = py
+            .detach(|| sweep_point(&self.model, &self.lines, &p, line, headway_s))
+            .map_err(|e| PyValueError::new_err(e.english()))?;
         serde_json::to_string(&pt).map_err(json_err)
     }
 
     /// Purpose: where every train is, frame by frame, over the period as planned and run without
     /// random delays (JSON `CapacityParams`; `frame_s` s between frames). Output: JSON `Replay`.
     /// Raises ValueError when the lines cannot be planned or the period is empty.
-    fn replay(&self, params_json: &str, frame_s: f64) -> PyResult<String> {
-        let r = replay(&self.model, &self.lines, &params(params_json)?, frame_s)
+    fn replay(&self, py: Python<'_>, params_json: &str, frame_s: f64) -> PyResult<String> {
+        let p = params(params_json)?;
+        let r = py
+            .detach(|| replay(&self.model, &self.lines, &p, frame_s))
             .map_err(|e| PyValueError::new_err(e.english()))?;
         serde_json::to_string(&r).map_err(json_err)
     }
