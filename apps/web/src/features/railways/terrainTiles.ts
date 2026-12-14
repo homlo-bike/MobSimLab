@@ -20,6 +20,28 @@ const MAX_PASSES = 8;
 /** Ground heights at points, m (null without data). */
 export type HeightsFetcher = (points: LonLat[]) => Promise<(number | null)[]>;
 
+/**
+ * Height requests under way at once, over every build of the page. A large railway needs hundreds of them
+ * (Syria: 256 in one Calculate and Schematic); sent all at once they kept the server busy for minutes, and every
+ * other request of the project waited up to 50 s behind them (retest O14, 14 Dec 2026).
+ */
+const HEIGHT_REQUESTS_AT_ONCE = 3;
+let heightRequests = 0;
+const waitingForHeights: (() => void)[] = [];
+
+/** Purpose: run a height request when fewer than `HEIGHT_REQUESTS_AT_ONCE` are under way. */
+async function inTurn<T>(work: () => Promise<T>): Promise<T> {
+  if (heightRequests >= HEIGHT_REQUESTS_AT_ONCE) await new Promise<void>((r) => waitingForHeights.push(r));
+  else heightRequests++;
+  try {
+    return await work();
+  } finally {
+    const next = waitingForHeights.shift();
+    if (next) next();
+    else heightRequests--;
+  }
+}
+
 /** Format of heights kept with the project; another one is read again. */
 const KEPT_HEIGHTS = "heights-1";
 
@@ -41,7 +63,7 @@ export const fetchTerrainHeights: HeightsFetcher = async (points) => {
     } catch {
       // Not readable: read from the API again.
     }
-  const r = await fetchElevations(points);
+  const r = await inTurn(() => fetchElevations(points));
   if (key !== null) rememberAnswer(key, JSON.stringify(r.elevationsM));
   return r.elevationsM;
 };

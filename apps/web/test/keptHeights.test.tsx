@@ -95,3 +95,22 @@ describe("terrain heights kept with the project", () => {
     expect(calls).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("terrain height requests", () => {
+  it("sends at most three at once, so the rest of the project's requests are not held up (retest O14)", async () => {
+    calls.mockReset();
+    let running = 0;
+    let most = 0;
+    calls.mockImplementation(async (pts: unknown[]) => {
+      running++;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, 5));
+      running--;
+      return { elevationsM: pts.map(() => 700), source: {} };
+    });
+    const asks = Array.from({ length: 10 }, (_, i) => fetchTerrainHeights([[36 + i / 100, 33.5]]));
+    expect(await Promise.all(asks)).toEqual(Array.from({ length: 10 }, () => [700]));
+    expect(calls).toHaveBeenCalledTimes(10);
+    expect(most).toBe(3);
+  });
+});

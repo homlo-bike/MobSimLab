@@ -1,0 +1,13 @@
+import type { demandSimpleEn } from "./en";
+
+/** te messages of the simplified demand model; see ./en.ts. */
+export const demandSimpleTe: Record<keyof typeof demandSimpleEn, string> = {
+  "dem2.summary": "సారాంశం",
+  "dem2.riders": "ప్రయాణికులు",
+  "dem2.people": "జనాభా",
+  "dem2.jobs": "ఉద్యోగాలు",
+  "dem2.trips": "పనిదిన ప్రయాణాలు",
+  "dem2.quick": "త్వరిత అంచనా",
+  "dem2.fromRegions": "{count} జోన్లు మీ ప్రాంతాల సంఖ్యలను వాడుతున్నాయి.",
+  "dzone2.none": "ఇంకా జోన్లు లేవు: ఒక లైన్‌ను ప్రచురించండి.",
+};

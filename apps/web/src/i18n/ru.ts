@@ -1,3 +1,6 @@
+import { demandSimpleRu } from "./demand-simple/ru";
+import { scenariosUiRu } from "./scenarios-ui/ru";
+import { prefsPagesRu } from "./prefs-pages/ru";
 import { roadRu } from "./road/ru";
 import { adviceRu } from "./advice/ru";
 import { calendarRu } from "./calendar/ru";
@@ -665,5 +668,8 @@ export const ru: Messages = {
   ...mapLayersRu,
   ...otherProjectsRu,
   ...storyRu,
+  ...demandSimpleRu,
+  ...scenariosUiRu,
+  ...prefsPagesRu,
   ...pluginAdminRu,
 };
