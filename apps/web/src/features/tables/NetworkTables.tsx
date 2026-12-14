@@ -127,6 +127,8 @@ export function NetworkTables({
   const q = useMemo(() => quantities(railway, build?.view ?? null, lines, t), [railway, build, lines, t]);
   const waiting = !!railway?.tracks.length && !build && !error;
   const empty = !facts.length && !q.rail.length && !q.street.length;
+  // While the railway was never calculated nothing shows: the street lines alone would be half a summary (O29).
+  // The note above the tables asks for Calculate.
 
   return (
     <div>
@@ -139,7 +141,7 @@ export function NetworkTables({
         <p role="status" className="mt-6 text-slate-500">
           {t("net.measuring")}
         </p>
-      ) : empty && notCalculated ? null : empty ? (
+      ) : notCalculated ? null : empty ? (
         <section aria-labelledby="summary-title" className="mt-6">
           <h2 id="summary-title" className="text-xl font-semibold tracking-tight">
             {t("net.summary")}
