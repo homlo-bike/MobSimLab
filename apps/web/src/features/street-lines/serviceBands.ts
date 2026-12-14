@@ -171,3 +171,31 @@ export function plannedTrips(
   });
   return [...regular, ...extra].sort((a, b) => a.at - b.at);
 }
+
+/** Purpose: the short turns whose trips are usable (every 2nd to 4th, or a window that is not empty). */
+export function tripsOfTurns(turns: readonly ShortTurn[] | undefined): ShortTurn[] {
+  return (turns ?? []).filter((s) => validTrips(s.trips));
+}
+
+/**
+ * Purpose: the circuit time of a short turn, min: running time from the first point to the turn stop and from
+ * the stop it starts back from to the end of the circuit, dwell at the stops on the way and a layover at each
+ * end (the turn counts as an end). The move between the two turn stops is not routed yet and counts as nothing.
+ * Inputs: the route's points (kinds), legs (leg k from point k to point k + 1) and the line's dwell and layover.
+ * Output: null when the turn stop does not come before the stop it starts back from on the circuit.
+ */
+export function shortCycleMin(
+  points: readonly { kind: string }[],
+  legs: readonly { time_s: number }[],
+  turn: ShortTurn,
+  dwellS: number,
+  layoverMin: number,
+): number | null {
+  if (turn.turnAt > turn.backFrom || turn.backFrom >= points.length) return null;
+  let runS = 0;
+  legs.forEach((l, k) => {
+    if (k < turn.turnAt || k >= turn.backFrom) runS += l.time_s;
+  });
+  const stops = points.filter((p, k) => p.kind !== "via" && (k <= turn.turnAt || k >= turn.backFrom)).length;
+  return runS / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
+}

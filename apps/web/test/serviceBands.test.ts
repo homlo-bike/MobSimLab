@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ServiceDay } from "../src/features/journey-planner/network";
 import {
   nightWindow,
+  shortCycleMin,
   periodsWithNight,
   plannedTrips,
   validNight,
@@ -92,5 +93,79 @@ describe("short turns", () => {
     expect(trips.length).toBe(plannedTrips(day, 600, 1200, undefined).length + 12);
     // In time order.
     expect(trips.every((t, i) => i === 0 || (trips[i - 1]?.at ?? 0) <= t.at)).toBe(true);
+  });
+});
+
+describe("night band and short turns in the timetable and the day's service", () => {
+  it("the timetable runs the night band's headway after the day service", async () => {
+    const { streetLineTimetable } = await import("../src/features/journey-planner/network");
+    const point = (id: number, kind: "stop" | "end_stop", x: number) => ({
+      id,
+      seq: id,
+      kind,
+      name: `S${id}`,
+      lonlat: [7.4 + x, 43.7] as [number, number],
+      status: "ok" as const,
+      message: null,
+      bearing_deg: null,
+      bay: null,
+    });
+    const leg = (index: number, from: number, to: number) =>
+      ({ index, from, to, time_s: 300, coords: [], length_m: 1000 }) as never;
+    const view = {
+      points: [point(0, "end_stop", 0), point(1, "end_stop", 0.01)],
+      legs: [leg(0, 0, 1), leg(1, 1, 0)],
+      directions: [
+        { direction: 0, stops: [0, 1], legs: [0], length_m: 1000, time_s: 300 },
+        { direction: 1, stops: [1, 0], legs: [1], length_m: 1000, time_s: 300 },
+      ],
+      length_m: 2000,
+      time_s: 600,
+    } as never;
+    const tt = streetLineTimetable(
+      {
+        name: "N",
+        mode: "bus",
+        color: "#000",
+        view,
+        dwellS: 20,
+        headwayMin: 10,
+        offPeakHeadwayMin: 20,
+        night,
+      },
+      day,
+    );
+    const periods = tt!.frequency_patterns[0]!.periods;
+    expect(periods[periods.length - 1]).toMatchObject({
+      start_time: 23 * H,
+      end_time: 29 * H,
+      headway_secs: 1800,
+    });
+  });
+
+  it("counts night trips, and a short circuit needs fewer vehicle-hours", async () => {
+    const { dayService } = await import("../src/features/street-lines/service");
+    const timing = { headwayMin: 10, offPeakHeadwayMin: 20, firstMin: 300, lastMin: 1440 };
+    const plain = dayService(timing, 40);
+    const withNight = dayService({ ...timing, night }, 40);
+    expect(withNight.tripsPerDay).toBeGreaterThan(plain.tripsPerDay);
+    const turns: ShortTurn[] = [{ turnAt: 1, backFrom: 3, trips: { every: 2 } }];
+    const short = dayService({ ...timing, shortTurns: turns }, 40, [10]);
+    expect(short.tripsPerDay).toBe(plain.tripsPerDay);
+    expect(short.vehicleHours).toBeLessThan(plain.vehicleHours);
+    const window: ShortTurn[] = [{ turnAt: 1, backFrom: 3, trips: { fromMin: 420, toMin: 540 } }];
+    const extra = dayService({ ...timing, shortTurns: window }, 40, [20]);
+    expect(extra.tripsPerDay).toBe(plain.tripsPerDay + 24);
+    expect(extra.vehicleHours).toBeGreaterThan(plain.vehicleHours);
+  });
+
+  it("a short circuit runs to the turn stop and from the stop it starts back from", () => {
+    const pts = [{ kind: "end_stop" }, { kind: "stop" }, { kind: "end_stop" }, { kind: "stop" }];
+    const legs = [{ time_s: 600 }, { time_s: 600 }, { time_s: 600 }, { time_s: 600 }];
+    // Legs 0 (point 0 to 1) and 3 (point 3 back to 0): 20 min, 3 stops of 30 s, 2 layovers of 5 min.
+    expect(shortCycleMin(pts, legs, { turnAt: 1, backFrom: 3, trips: { every: 2 } }, 30, 5)).toBeCloseTo(
+      31.5,
+    );
+    expect(shortCycleMin(pts, legs, { turnAt: 3, backFrom: 1, trips: { every: 2 } }, 30, 5)).toBeNull();
   });
 });

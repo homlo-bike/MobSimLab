@@ -1,5 +1,6 @@
 import type { LineView, Mode } from "../street-lines/types";
 import type { FrequencyPattern, LonLat, Period, Stop, Timetable } from "./types";
+import { periodsWithNight, type NightBand } from "../street-lines/serviceBands";
 
 const H = 3600;
 const M = 60;
@@ -93,6 +94,8 @@ export interface StreetLineInput {
   /** First and last departure, minutes after midnight; without them, the default service day. */
   firstMin?: number;
   lastMin?: number;
+  /** The night band: its own headway between its hours instead of the day service; absent: none. */
+  night?: NightBand;
 }
 
 /** Purpose: the line's peak and off-peak headways, s. */
@@ -157,7 +160,7 @@ export function streetLineTimetable(
         direction_id: d.direction,
         service_id: serviceId,
         stops: seq,
-        periods: servicePeriods(day, peak, headway),
+        periods: periodsWithNight(day, peak, headway, line.night),
       });
   }
   if (!patterns.length) return null;
