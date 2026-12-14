@@ -721,5 +721,46 @@ describe("geodata import", () => {
     expect(st.osm.current.stats.pieces).toBeGreaterThan(1);
     expect(st.osm.current.stats.missing).toHaveLength(1);
     expect(st.osm.current.stats.missing[0]).toMatch(/^Overpass tile 8\.\d+,49\.\d+,/);
+
+    // The check lists the missing tile; fetching the missing pieces asks Overpass for that tile only.
+    const check = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(check.complete).toBe(false);
+    expect(check.imports).toEqual([
+      {
+        kind: "osm",
+        importId: st.osm.current.id,
+        pieces: st.osm.current.stats.pieces,
+        problems: st.osm.current.stats.missing,
+      },
+    ]);
+    expect(
+      (await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "dem" })).status,
+    ).toBe(404);
+    overpassQueries.length = 0;
+    const again = await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "osm" });
+    expect(again.status).toBe(201);
+    expect(again.body.import).toMatchObject({ kind: "osm", method: "overpass", status: "queued" });
+    await idle();
+    expect(overpassQueries).toHaveLength(1);
+    const after = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(after).toMatchObject({ complete: true, imports: [{ kind: "osm", problems: [] }] });
+    expect(after.imports[0].importId).not.toBe(st.osm.current.id);
+    // A kept file lost from the data volume, or rows lost from the database, show as damaged.
+    rmSync(app.get(GeodataService).extractPath(other, after.imports[0].importId));
+    const su = await db.superuser();
+    // (This area holds no roads: the record is made to say it had five, as when rows go missing.)
+    await su.query(
+      `UPDATE geo.import SET stats = jsonb_set(stats, '{rows,osm_way_road}', '5') WHERE id = $1`,
+      [after.imports[0].importId],
+    );
+    await su.end();
+    const lost = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(lost.complete).toBe(false);
+    expect(lost.imports[0].problems).toEqual(
+      expect.arrayContaining([
+        "The kept map file is missing",
+        expect.stringMatching(/^Database table osm_way_road: 0 of 5 rows$/),
+      ]),
+    );
   });
 });

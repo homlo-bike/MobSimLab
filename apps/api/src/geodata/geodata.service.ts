@@ -512,6 +512,71 @@ export class GeodataService implements OnApplicationBootstrap {
     return rows[0] ? toRun(rows[0]) : null;
   }
 
+  /**
+   * Purpose: check that the project's current imports are whole: the pieces each one could not get when it ran,
+   * the extract file it keeps (there, and as large as when written) and its rows and elevation tiles in the
+   * database (as many as it wrote). Output: per kind, the import checked and what is missing or damaged.
+   */
+  async checkData(actor: ProjectActor, projectId: string) {
+    await this.projects.access(actor, projectId, "read");
+    const out: { kind: ImportKind; importId: string; pieces: number | null; problems: string[] }[] = [];
+    for (const kind of ["osm", "dem", "dem_upload"] as const) {
+      const run = await this.current(projectId, kind);
+      if (!run) continue;
+      const st = run.stats ?? {};
+      const problems = Array.isArray(st.missing) ? st.missing.map(String) : [];
+      if (kind === "osm") {
+        const size = await stat(this.extractPath(projectId, run.id)).then(
+          (f) => f.size,
+          () => null,
+        );
+        if (size === null) problems.push("The kept map file is missing");
+        else if (typeof st.extractBytes === "number" && size !== st.extractBytes)
+          problems.push("The kept map file is damaged");
+        const rows = (st.rows ?? {}) as Record<string, unknown>;
+        for (const table of Object.keys(OSM_TABLES)) {
+          if (typeof rows[table] !== "number") continue;
+          const { rows: found } = await sql<{ n: string }>`
+            SELECT count(*) AS n FROM ${sql.table(`geo.${table}`)} WHERE import_id = ${run.id}`.execute(
+            this.db,
+          );
+          const n = Number(found[0]?.n ?? 0);
+          if (n !== rows[table])
+            problems.push(`Database table ${table}: ${n} of ${String(rows[table])} rows`);
+        }
+      } else if (typeof st.tiles === "number") {
+        const { rows: found } = await sql<{ n: string }>`
+          SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = ${run.id}`.execute(this.db);
+        const n = Number(found[0]?.n ?? 0);
+        if (n !== st.tiles) problems.push(`Elevation tiles in the database: ${n} of ${st.tiles}`);
+      }
+      out.push({
+        kind,
+        importId: run.id,
+        pieces: typeof st.pieces === "number" ? st.pieces : null,
+        problems,
+      });
+    }
+    return { complete: out.every((c) => !c.problems.length), imports: out };
+  }
+
+  /**
+   * Purpose: get again what the project's current import of a kind is missing: the same import is run again, and
+   * what it already had comes from the download caches (Overpass tiles, region files, GLO-30 cells), so only the
+   * missing pieces are downloaded. Throws 404 without an import, 409 for an uploaded file (upload it again).
+   */
+  async fetchMissing(actor: ProjectActor, projectId: string, kind: "osm" | "dem"): Promise<ImportRun> {
+    const run = await this.current(projectId, kind);
+    if (!run) throw new NotFoundException("The project has no such import");
+    if (run.method !== "overpass" && run.method !== "geofabrik" && run.method !== "copernicus")
+      throw new ConflictException("This data came from an uploaded file: upload the file again");
+    if (kind === "dem") return this.startDem(actor, projectId);
+    return this.startOsm(actor, projectId, {
+      method: run.method === "overpass" ? "overpass" : "geofabrik",
+      planned: run.options.planned === true,
+    });
+  }
+
   /** Purpose: the extract a finished OSM import keeps for the street tiles. */
   extractPath(projectId: string, importId: string): string {
     return join(this.dirs.project(projectId), `area-${importId}.osm.pbf`);
