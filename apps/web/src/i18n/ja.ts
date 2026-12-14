@@ -301,6 +301,7 @@ export const ja: Messages = {
   "drawing.benefits": "便益の計算式",
   "drawing.regions": "地域",
 
+  "drawing.population_import": "population import",
   "tab.label": "プロジェクト",
   "tab.simulator": "シミュレーター",
   "tab.create": "作成",

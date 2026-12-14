@@ -305,6 +305,7 @@ export const id: Messages = {
   "drawing.benefits": "rumus manfaat",
   "drawing.regions": "wilayah",
 
+  "drawing.population_import": "population import",
   "tab.label": "Proyek",
   "tab.simulator": "Simulator",
   "tab.create": "Buat",

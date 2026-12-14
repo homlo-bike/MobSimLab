@@ -304,6 +304,7 @@ export const ur: Messages = {
   "drawing.benefits": "فوائد کے فارمولے",
   "drawing.regions": "علاقے",
 
+  "drawing.population_import": "population import",
   "tab.label": "منصوبہ",
   "tab.simulator": "سمیولیٹر",
   "tab.create": "بنائیں",

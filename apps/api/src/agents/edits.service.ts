@@ -1,9 +1,10 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, Optional } from "@nestjs/common";
 import { AuditService, projectChain } from "../audit/audit.service";
 import { DATABASE, type Database, type InstanceRole } from "../db/database";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { type DiffEntry, jsonDiff, KEEP_EDITS_DAYS } from "./edits";
+import { POPULATION_IMPORT_PART, PopulationLayersService } from "../population/layers.service";
 
 /** The person in the web app, acting on what their agents did. */
 export interface EditsActor {
@@ -68,6 +69,7 @@ export class AgentEditsService {
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
     private readonly audit: AuditService,
+    @Optional() private readonly layers?: PopulationLayersService,
   ) {}
 
   private actor(a: EditsActor): ProjectActor {
@@ -327,6 +329,13 @@ export class AgentEditsService {
       const kind = x.kind as DrawingKind;
       await this.projects.saveDrawing(actor, p.project_id, kind, x.doc, cur[kind]?.version ?? null);
       done.push(kind);
+    }
+    // A population import the agent proposed starts now, as the person's own (O89).
+    const imp = (await this.parts(p.id)).find((x) => x.kind === POPULATION_IMPORT_PART);
+    if (imp && this.layers) {
+      const req = (imp.doc as { request: Parameters<PopulationLayersService["startImport"]>[2] }).request;
+      await this.layers.startImport(actor, p.project_id, req);
+      done.push(POPULATION_IMPORT_PART);
     }
     await this.decide(a, p, "accepted", { parts: done, forced: force && conflicts.length > 0 });
     return { saved: done, conflicts: force ? conflicts : [] };

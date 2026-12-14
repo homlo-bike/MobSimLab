@@ -301,6 +301,7 @@ export const fa: Messages = {
   "drawing.benefits": "فرمول‌های منافع",
   "drawing.regions": "مناطق",
 
+  "drawing.population_import": "population import",
   "tab.label": "پروژه",
   "tab.simulator": "شبیه‌ساز",
   "tab.create": "ساختن",

@@ -303,6 +303,7 @@ export const mr: Messages = {
   "drawing.benefits": "लाभाची सूत्रे",
   "drawing.regions": "प्रदेश",
 
+  "drawing.population_import": "population import",
   "tab.label": "प्रकल्प",
   "tab.simulator": "सिम्युलेटर",
   "tab.create": "तयार करा",

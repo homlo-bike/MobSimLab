@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   Inject,
   Injectable,
   Logger,
@@ -7,7 +8,8 @@ import {
   Optional,
   type OnModuleInit,
 } from "@nestjs/common";
-import { refuseWhenProposing } from "../agents/agent-call";
+import { noteProposed, refuseWhenProposing } from "../agents/agent-call";
+import { proposeDraft } from "../agents/edits";
 import { type Selectable, sql } from "kysely";
 import { z } from "zod";
 import {
@@ -57,6 +59,10 @@ import {
  */
 
 /** Limits of imports and uploads, from the environment (`MOBSIMLAB_POPULATION_*`). */
+
+/** The part of an agent's proposal that holds a population import it proposes (accepting it starts the import). */
+export const POPULATION_IMPORT_PART = "population_import";
+
 export interface PopulationSettings {
   /** Largest uploaded file, bytes (default 200 MB). */
   maxUploadBytes: number;
@@ -326,6 +332,67 @@ export class PopulationLayersService implements OnModuleInit {
 
   // -------------------------------------------------------------------------------------------------------
   // Changes (Owners and Editors)
+
+  /**
+   * Purpose: put an agent's population import into its open proposal for the project, for the person who
+   * connected it to start by accepting the proposal (agents that propose their changes, O89). The request is kept
+   * as the proposal's "population_import" part; a later one from the same agent takes its place.
+   * Output: the proposal and the part's version. Side effects: audit `project.population_import_proposed`.
+   */
+  async proposeImport(
+    actor: ProjectActor,
+    projectId: string,
+    req: ImportRequest,
+  ): Promise<{ proposalId: string; version: number }> {
+    const agent = actor.agent;
+    if (!agent) throw new BadRequestException("Only an agent proposes an import");
+    await this.projects.access(actor, projectId, "edit");
+    if (!(await projectArea(this.db, projectId)))
+      throw new BadRequestException(
+        "Draw the project area first (Project preferences, Project area): the import covers it",
+      );
+    const r = await this.db.transaction().execute(async (tx) => {
+      const part = await tx
+        .selectFrom("agent.proposal_part as pp")
+        .innerJoin("agent.proposal as p", "p.id", "pp.proposal_id")
+        .select("pp.version")
+        .where("p.connection_id", "=", agent.connectionId)
+        .where("p.project_id", "=", projectId)
+        .where("p.status", "=", "open")
+        .where("pp.kind", "=", POPULATION_IMPORT_PART)
+        .executeTakeFirst();
+      const got = await proposeDraft(tx, {
+        connectionId: agent.connectionId,
+        userId: actor.userId,
+        clientName: agent.client,
+        projectId,
+        kind: POPULATION_IMPORT_PART,
+        tool: agent.tool,
+        doc: { request: req },
+        baseVersion: part?.version ?? null,
+        saved: null,
+      });
+      if (got === "conflict")
+        throw new ConflictException("The proposal changed meanwhile; propose the import again");
+      await this.projects.logProject(
+        actor,
+        projectId,
+        "project.population_import_proposed",
+        null,
+        { proposal: got.proposalId, ...req },
+        tx,
+      );
+      return got;
+    });
+    noteProposed({
+      projectId,
+      kind: POPULATION_IMPORT_PART,
+      proposalId: r.proposalId,
+      version: r.version,
+      liveVersion: null,
+    });
+    return r;
+  }
 
   /**
    * Purpose: import WorldPop or GHSL for the project area into a new layer. Output: the layer, `importing`;

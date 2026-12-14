@@ -304,6 +304,7 @@ export const tr: Messages = {
   "drawing.benefits": "fayda formülleri",
   "drawing.regions": "bölgeler",
 
+  "drawing.population_import": "population import",
   "tab.label": "Proje",
   "tab.simulator": "Simülatör",
   "tab.create": "Oluştur",

@@ -296,6 +296,7 @@ export const am: Messages = {
   "drawing.benefits": "የጥቅም ቀመሮች",
   "drawing.regions": "ክልሎች",
 
+  "drawing.population_import": "population import",
   "tab.label": "ፕሮጀክት",
   "tab.simulator": "ማስመሰያ",
   "tab.create": "ፍጠር",

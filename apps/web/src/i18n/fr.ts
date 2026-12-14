@@ -307,6 +307,7 @@ export const fr: Messages = {
   "drawing.benefits": "les formules des bénéfices",
   "drawing.regions": "les régions",
 
+  "drawing.population_import": "population import",
   "tab.label": "Projet",
   "tab.simulator": "Simulateur",
   "tab.create": "Créer",

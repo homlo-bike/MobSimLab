@@ -302,6 +302,7 @@ export const vi: Messages = {
   "drawing.benefits": "công thức lợi ích",
   "drawing.regions": "khu vực",
 
+  "drawing.population_import": "population import",
   "tab.label": "Dự án",
   "tab.simulator": "Mô phỏng",
   "tab.create": "Tạo",

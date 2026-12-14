@@ -304,6 +304,7 @@ export const ha: Messages = {
   "drawing.benefits": "dabarun fa'idodi",
   "drawing.regions": "yankuna",
 
+  "drawing.population_import": "population import",
   "tab.label": "Aiki",
   "tab.simulator": "Mai kwaikwayo",
   "tab.create": "Ƙirƙira",

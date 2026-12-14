@@ -481,4 +481,44 @@ describe("agent connection settings", () => {
     ).toBe(3);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
   });
+
+  it("lets an agent that proposes its changes propose a population import, started when accepted (O89)", async () => {
+    const pid = await project("Population proposal");
+    const ring = [
+      [6.1, 49.6],
+      [6.11, 49.6],
+      [6.11, 49.61],
+      [6.1, 49.61],
+      [6.1, 49.6],
+    ];
+    expect(
+      (
+        await as("alice").put(`/api/projects/${pid}/area`, {
+          polygons: [{ id: "a1", name: "Area", detail: "full", ring }],
+          import: false,
+        })
+      ).status,
+    ).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    const asked = await tool(a.token, "import_population", {
+      project_id: pid,
+      request: { source: "ghsl", confidence: "medium" },
+    });
+    expect(asked.error).toBe(false);
+    expect(asked.json).toMatchObject({ proposed: true, proposal_id: expect.any(String) });
+    // Nothing is imported yet.
+    expect((await as("alice").get(`/api/projects/${pid}/population`)).body.layers).toEqual([]);
+    const p = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    expect(p.parts).toEqual([
+      expect.objectContaining({ kind: "population_import", conflict: false, tools: ["import_population"] }),
+    ]);
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["population_import"], conflicts: [] });
+    const layers = (await as("alice").get(`/api/projects/${pid}/population`)).body.layers;
+    expect(layers).toHaveLength(1);
+    expect(layers[0]).toMatchObject({ source: "ghsl" });
+  });
 });

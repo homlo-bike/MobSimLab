@@ -303,6 +303,7 @@ export const sw: Messages = {
   "drawing.benefits": "fomula za manufaa",
   "drawing.regions": "maeneo",
 
+  "drawing.population_import": "population import",
   "tab.label": "Mradi",
   "tab.simulator": "Kiigaji",
   "tab.create": "Unda",

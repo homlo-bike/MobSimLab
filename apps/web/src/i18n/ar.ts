@@ -297,6 +297,7 @@ export const ar: Messages = {
   "drawing.benefits": "صيغ المنافع",
   "drawing.regions": "المناطق",
 
+  "drawing.population_import": "population import",
   "tab.label": "المشروع",
   "tab.simulator": "المحاكي",
   "tab.create": "إنشاء",

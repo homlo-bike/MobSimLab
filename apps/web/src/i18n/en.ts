@@ -298,6 +298,7 @@ export const en = {
   "drawing.scenarios": "saved scenarios",
   "drawing.benefits": "benefit formulas",
   "drawing.regions": "regions",
+  "drawing.population_import": "population import",
 
   "tab.label": "Project",
   "tab.simulator": "Simulator",

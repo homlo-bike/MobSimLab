@@ -300,6 +300,7 @@ export const ko: Messages = {
   "drawing.benefits": "편익 산식",
   "drawing.regions": "지역",
 
+  "drawing.population_import": "population import",
   "tab.label": "프로젝트",
   "tab.simulator": "시뮬레이터",
   "tab.create": "만들기",

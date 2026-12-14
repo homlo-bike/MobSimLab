@@ -307,6 +307,7 @@ export const zu: Messages = {
   "drawing.benefits": "amafomula ezinzuzo",
   "drawing.regions": "izifunda",
 
+  "drawing.population_import": "population import",
   "tab.label": "Iphrojekthi",
   "tab.simulator": "Isilingisi",
   "tab.create": "Dala",

@@ -304,6 +304,7 @@ export const hi: Messages = {
   "drawing.benefits": "लाभ के सूत्र",
   "drawing.regions": "क्षेत्र",
 
+  "drawing.population_import": "population import",
   "tab.label": "प्रोजेक्ट",
   "tab.simulator": "सिम्युलेटर",
   "tab.create": "बनाएँ",
