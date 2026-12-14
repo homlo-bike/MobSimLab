@@ -32,8 +32,7 @@ export const agentChatVi = {
   "agentChat.noMatch": "Không có tin nhắn phù hợp.",
   "agentChat.mentionList": "Người và tác tử để nhắc tên",
   "agentChat.sharedTitle": "Trò chuyện dự án",
-  "agentChat.sharedHelp":
-    "Thẻ Tất cả của trò chuyện tác tử thường là trò chuyện riêng của mỗi người với tác tử của mình. Mở nó để thành một cuộc trò chuyện cho mọi thành viên và tác tử của họ, nơi họ nhắc nhau bằng @. Các thẻ riêng giữa một người và tác tử của họ vẫn riêng tư.",
+  "agentChat.sharedHelp": "Mở thẻ Tất cả cho mọi thành viên và tác tử của họ. Các thẻ riêng tư vẫn riêng tư.",
   "agentChat.sharedLabel": "Mở thẻ Tất cả cho mọi thành viên và tác tử của họ",
   "agentChat.sharedOwners": "Chỉ Owner của dự án thay đổi được.",
   "agentChat.newMemberNote":
