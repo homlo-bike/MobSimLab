@@ -40,6 +40,8 @@ export const areaIg = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Laghachi na maapụ",
   "aw.confirm.save": "Chekwaa ma budata MB {mb}",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Họrọ mpaghara",
   "aw.selectHint": "See oke ọrụ ahụ na maapụ. A na-ebudata data maapụ naanị n'ime ha.",
   "aw.change": "Gbanwee mpaghara",

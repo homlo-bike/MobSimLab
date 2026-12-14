@@ -40,6 +40,8 @@ export const areaKk = {
   "aw.confirm.item": "{name} ({detail}, {area} км²)",
   "aw.confirm.back": "Картаға оралу",
   "aw.confirm.save": "Сақтап, {mb} МБ жүктеу",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Аумақты таңдау",
   "aw.selectHint": "Жоба шекараларын картаға сызыңыз. Карта деректері тек солардың ішінде жүктеледі.",
   "aw.change": "Аумақты өзгерту",

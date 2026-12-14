@@ -40,6 +40,8 @@ export const areaTr = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Haritaya dön",
   "aw.confirm.save": "Kaydet ve {mb} MB indir",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Alan seç",
   "aw.selectHint": "Projenin sınırlarını haritada çizin. Harita verisi yalnızca bunların içinde indirilir.",
   "aw.change": "Alanı değiştir",

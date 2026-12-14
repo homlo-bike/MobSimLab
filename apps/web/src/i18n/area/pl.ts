@@ -40,6 +40,8 @@ export const areaPl = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Wróć do mapy",
   "aw.confirm.save": "Zapisz i pobierz {mb} MB",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Wybierz obszar",
   "aw.selectHint": "Narysuj granice projektu na mapie. Dane mapy są pobierane tylko wewnątrz nich.",
   "aw.change": "Zmień obszar",

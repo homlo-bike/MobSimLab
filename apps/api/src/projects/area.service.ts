@@ -4,6 +4,7 @@ import { sql } from "kysely";
 import { z } from "zod";
 import { DATABASE, type Database } from "../db/database";
 import { GeodataService } from "../geodata/geodata.service";
+import { geodataSettings } from "../geodata/settings";
 import { isAreaWorldPop, type PopulationLayer, PopulationLayersService } from "../population/layers.service";
 import { type AreaCountries, AreaFactsService } from "./area-facts";
 import {
@@ -12,6 +13,7 @@ import {
   areaLimitMb,
   areaPolygons,
   estimateArea,
+  largestPolygon,
   polygonsCover,
 } from "./area-polygons";
 import { type Bbox, projectArea } from "./project-area";
@@ -175,9 +177,33 @@ export class ProjectAreaService {
     return { ...(await this.get(actor, projectId)), imports };
   }
 
-  /** Purpose: what some polygons would hold, for the area window while the planner draws. */
-  estimate(polygons: AreaPolygon[], previous?: AreaPolygon[]): AreaEstimate {
-    return estimateArea(polygons, areaLimitMb(), previous);
+  /**
+   * Purpose: what some polygons would hold, for the area window while the planner draws, and where their
+   * OpenStreetMap data would come from: Overpass up to its limit for the largest polygon, else Geofabrik (a
+   * download of each country, cut to the polygons). With the saved area, also where its data came from, so the
+   * window can warn before saving switches the import to Geofabrik (O69).
+   */
+  estimate(
+    polygons: AreaPolygon[],
+    previous?: AreaPolygon[],
+  ): AreaEstimate & {
+    osm: {
+      method: "overpass" | "geofabrik";
+      previousMethod?: "overpass" | "geofabrik";
+      overpassMaxKm2: number;
+    };
+  } {
+    const max = geodataSettings().overpass.maxAreaKm2;
+    const method = (ps: readonly AreaPolygon[]) =>
+      (largestPolygon(ps)?.km2 ?? 0) > max ? ("geofabrik" as const) : ("overpass" as const);
+    return {
+      ...estimateArea(polygons, areaLimitMb(), previous),
+      osm: {
+        method: method(polygons),
+        ...(previous?.length ? { previousMethod: method(previous) } : {}),
+        overpassMaxKm2: max,
+      },
+    };
   }
 
   /**

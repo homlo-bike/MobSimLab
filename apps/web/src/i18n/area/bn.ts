@@ -40,6 +40,8 @@ export const areaBn = {
   "aw.confirm.item": "{name} ({detail}, {area} বর্গ কিমি)",
   "aw.confirm.back": "মানচিত্রে ফিরুন",
   "aw.confirm.save": "সংরক্ষণ করে {mb} MB ডাউনলোড করুন",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "এলাকা বাছুন",
   "aw.selectHint": "মানচিত্রে প্রকল্পের সীমানা আঁকুন। মানচিত্র ডেটা কেবল এর ভেতরে ডাউনলোড হয়।",
   "aw.change": "এলাকা বদলান",

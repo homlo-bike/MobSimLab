@@ -40,6 +40,8 @@ export const areaKo = {
   "aw.confirm.item": "{name}({detail}, {area} km²)",
   "aw.confirm.back": "지도로 돌아가기",
   "aw.confirm.save": "저장하고 {mb} MB 다운로드",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "구역 선택",
   "aw.selectHint": "지도에 프로젝트 경계를 그립니다. 지도 데이터는 그 안에서만 다운로드합니다.",
   "aw.change": "구역 변경",

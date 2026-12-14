@@ -40,6 +40,8 @@ export const areaFa = {
   "aw.confirm.item": "{name} ({detail}، {area} کیلومتر مربع)",
   "aw.confirm.back": "بازگشت به نقشه",
   "aw.confirm.save": "ذخیره و دانلود {mb} مگابایت",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "انتخاب محدوده",
   "aw.selectHint": "مرزهای پروژه را روی نقشه بکشید. دادهٔ نقشه فقط درون آن‌ها دانلود می‌شود.",
   "aw.change": "تغییر محدوده",

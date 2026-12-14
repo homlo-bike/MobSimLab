@@ -40,6 +40,8 @@ export const areaYo = {
   "aw.confirm.item": "{name} ({detail}, km² {area})",
   "aw.confirm.back": "Padà sí máàpù",
   "aw.confirm.save": "Fi pamọ́ kí o sì gba MB {mb} sílẹ̀",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Yan agbègbè",
   "aw.selectHint": "Ya ààlà iṣẹ́ akanṣe lórí máàpù. Inú wọn nìkan ni a ti ń gba dátà máàpù sílẹ̀.",
   "aw.change": "Yí agbègbè padà",

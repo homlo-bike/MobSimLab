@@ -40,6 +40,8 @@ export const areaUz = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Xaritaga qaytish",
   "aw.confirm.save": "Saqlash va {mb} MB yuklab olish",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Hududni tanlash",
   "aw.selectHint": "Loyiha chegaralarini xaritada chizing. Xarita ma’lumoti faqat ularning ichida yuklanadi.",
   "aw.change": "Hududni o‘zgartirish",

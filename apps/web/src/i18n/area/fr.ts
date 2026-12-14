@@ -40,6 +40,8 @@ export const areaFr = {
   "aw.confirm.item": "{name} ({detail}, {area} km²)",
   "aw.confirm.back": "Retour à la carte",
   "aw.confirm.save": "Enregistrer et télécharger {mb} Mo",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "Choisir la zone",
   "aw.selectHint":
     "Dessinez les limites du projet sur une carte. Les données cartographiques ne sont téléchargées qu’à l’intérieur.",

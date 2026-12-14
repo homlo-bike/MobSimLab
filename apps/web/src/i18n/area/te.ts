@@ -40,6 +40,8 @@ export const areaTe = {
   "aw.confirm.item": "{name} ({detail}, {area} చ.కి.మీ)",
   "aw.confirm.back": "మ్యాప్‌కు తిరిగి వెళ్ళండి",
   "aw.confirm.save": "సేవ్ చేసి {mb} MB డౌన్‌లోడ్ చేయండి",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "ప్రాంతాన్ని ఎంచుకోండి",
   "aw.selectHint": "మ్యాప్‌పై ప్రాజెక్ట్ సరిహద్దులు గీయండి. మ్యాప్ డేటా వాటి లోపలే డౌన్‌లోడ్ అవుతుంది.",
   "aw.change": "ప్రాంతాన్ని మార్చండి",

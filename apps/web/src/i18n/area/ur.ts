@@ -40,6 +40,8 @@ export const areaUr = {
   "aw.confirm.item": "{name} ({detail}، {area} مربع کلومیٹر)",
   "aw.confirm.back": "نقشے پر واپس",
   "aw.confirm.save": "محفوظ کریں اور {mb} MB ڈاؤن لوڈ کریں",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "علاقہ منتخب کریں",
   "aw.selectHint": "نقشے پر منصوبے کی حدیں بنائیں۔ نقشے کا ڈیٹا صرف ان کے اندر ڈاؤن لوڈ ہوتا ہے۔",
   "aw.change": "علاقہ بدلیں",

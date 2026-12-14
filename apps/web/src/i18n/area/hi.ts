@@ -40,6 +40,8 @@ export const areaHi = {
   "aw.confirm.item": "{name} ({detail}, {area} वर्ग किमी)",
   "aw.confirm.back": "नक्शे पर लौटें",
   "aw.confirm.save": "सहेजें और {mb} MB डाउनलोड करें",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "क्षेत्र चुनें",
   "aw.selectHint": "नक्शे पर परियोजना की सीमाएँ बनाएँ। नक्शा डेटा केवल इनके भीतर डाउनलोड होता है।",
   "aw.change": "क्षेत्र बदलें",

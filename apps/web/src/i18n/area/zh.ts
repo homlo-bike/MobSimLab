@@ -36,6 +36,8 @@ export const areaZh = {
   "aw.confirm.item": "{name}（{detail}，{area} 平方公里）",
   "aw.confirm.back": "返回地图",
   "aw.confirm.save": "保存并下载 {mb} MB",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "选择范围",
   "aw.selectHint": "在地图上画出项目的边界。地图数据只在其内部下载。",
   "aw.change": "更改范围",

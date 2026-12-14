@@ -30,6 +30,15 @@ export interface AreaEstimate {
   overLimit: boolean;
   /** Editing a saved area: what the new area adds to it (nothing is downloaded for the rest). */
   added?: { tiles: number; bytes: number };
+  /**
+   * Where the area's OpenStreetMap data comes from: Overpass up to its limit for the largest polygon, else
+   * Geofabrik; and, editing a saved area, where the saved area's came from.
+   */
+  osm?: {
+    method: "overpass" | "geofabrik";
+    previousMethod?: "overpass" | "geofabrik";
+    overpassMaxKm2: number;
+  };
 }
 
 /** One import queued (or not) when the area was saved. */

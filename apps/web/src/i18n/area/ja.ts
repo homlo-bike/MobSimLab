@@ -40,6 +40,8 @@ export const areaJa = {
   "aw.confirm.item": "{name}（{detail}、{area} km²）",
   "aw.confirm.back": "地図に戻る",
   "aw.confirm.save": "保存して {mb} MB をダウンロード",
+  "aw.confirm.toGeofabrik":
+    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
   "aw.select": "範囲を選択",
   "aw.selectHint": "地図上にプロジェクトの境界を描きます。地図データはその内側だけダウンロードします。",
   "aw.change": "範囲を変更",
