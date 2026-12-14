@@ -10,6 +10,7 @@ import { AgentChanges } from "./AgentChanges";
 import { agentLabel } from "./agentLabel";
 import { ConnectionSettings } from "./ConnectionSettings";
 import { AgentOffers } from "./AgentOffers";
+import { ConnectGuide } from "./ConnectGuide";
 import { type Proposal, ProposalsWindow } from "./Proposals";
 import { HintButton } from "../shell/HintButton";
 import { Ask } from "../shell/Ask";
@@ -440,13 +441,7 @@ export function AgentsPanel({
       {windowOpen === "token" && info && (
         <Dialog title={t("agentx.createToken")} onClose={() => setWindowOpen(null)} width="max-w-xl">
           <div className="space-y-6 text-sm">
-            <section aria-label={t("agents.connect")}>
-              <h3 className="caps mb-2">{t("agents.connectTitle")}</h3>
-              <p className="mb-2 text-slate-600">{t("agents.connectHelp")}</p>
-              <code className="block rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 break-all select-all">
-                {info.mcpUrl}
-              </code>
-            </section>
+            <ConnectGuide mcpUrl={info.mcpUrl} token={newToken && tokenFrom === "pat" ? newToken : null} />
             <section aria-label={t("agents.pat")}>
               <h3 className="caps mb-2">{t("agents.patTitle")}</h3>
               {newToken && tokenFrom === "pat" && tokenBox(newToken)}
