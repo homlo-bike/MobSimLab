@@ -494,6 +494,27 @@ fn long_turn_round_detour_is_a_warning() {
 }
 
 #[test]
+fn a_turn_round_of_a_quarter_of_the_direct_way_is_a_warning_under_the_limit() {
+    // A 1.4 km street with a turning circle at its east end: from 1,000 m eastbound to 1,040 m westbound the bus
+    // goes on to the end and back, 360 m more than the 40 m direct. Under the 500 m limit, but over 25 %.
+    let mut o = Osm::new();
+    o.node(1, 0.0, 0.0, &[]);
+    o.node(2, 1200.0, 0.0, &[("highway", "turning_circle")]);
+    o.way(
+        &[1, 2],
+        &[("highway", "secondary"), ("name", "Short Street")],
+    );
+    let g = o.graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 1000.0, -5.0, PointKind::Stop);
+    add(&mut line, &g, 1040.0, 5.0, PointKind::Stop);
+    let v = line.view(&g);
+    let extra = v.legs[0].length_m - v.legs[0].direct_m.unwrap();
+    assert!(extra > 100.0 && extra < 500.0, "{extra}");
+    assert_eq!(v.legs[0].status, Status::Warning, "{:?}", v.legs[0]);
+}
+
+#[test]
 fn motorways_only_for_intercity_and_wire_for_trolleybus() {
     let mut o = Osm::new();
     o.node(1, 0.0, 0.0, &[]);
@@ -732,12 +753,20 @@ fn main_road_traffic_delays_buses_until_the_street_gets_a_separated_bus_lane() {
     assert!(v.mixed_traffic_m >= 400.0, "{}", v.mixed_traffic_m);
     assert!(v.traffic_delay_s > 0.0);
     assert_eq!(v.mixed_streets[0].way, high);
+    // The warning comes once the delay is half a minute a round or more (here, with heavy traffic).
+    let heavy = street_routing::DelayShares {
+        mixed_traffic: 1.0,
+        ..Default::default()
+    };
+    let (gh, _) = main_road_graph_with(&[], &heavy);
+    let vh = high_street_line(&gh).view(&gh);
+    assert!(vh.traffic_delay_s >= 30.0, "{}", vh.traffic_delay_s);
     assert!(
-        v.issues
+        vh.issues
             .iter()
             .any(|i| i.contains("traffic of main roads (High Street)")),
         "{:?}",
-        v.issues
+        vh.issues
     );
 
     let painted = street_routing::StreetSetup {
@@ -779,6 +808,27 @@ fn the_project_can_change_the_delay_in_traffic() {
         v2.traffic_delay_s
     );
     assert!((v2.mixed_traffic_m - v.mixed_traffic_m).abs() < 1e-6);
+}
+
+#[test]
+fn main_road_traffic_that_costs_under_half_a_minute_is_no_warning() {
+    let tiny = street_routing::DelayShares {
+        mixed_traffic: 0.01,
+        ..Default::default()
+    };
+    let (g, _) = main_road_graph_with(&[], &tiny);
+    let v = high_street_line(&g).view(&g);
+    assert!(v.mixed_traffic_m >= 400.0, "{}", v.mixed_traffic_m);
+    assert!(
+        v.traffic_delay_s > 0.0 && v.traffic_delay_s < 30.0,
+        "{}",
+        v.traffic_delay_s
+    );
+    assert!(
+        !v.issues.iter().any(|i| i.contains("main roads")),
+        "no \"about 0 min\": {:?}",
+        v.issues
+    );
 }
 
 #[test]

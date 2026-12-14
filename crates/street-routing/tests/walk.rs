@@ -176,6 +176,10 @@ fn signals_add_delay_and_steps_can_be_excluded() {
     let r = g.coverage(&req);
     assert_eq!(r.covered, 0.0);
     assert_eq!(r.demand_off_network, 1);
+    // The bands still add up to the whole demand: a place off the network is in the last band.
+    let banded: f64 = r.minutes_bands.iter().map(|b| b.demand).sum();
+    assert_eq!(banded, r.total);
+    assert_eq!(r.minutes_bands[4].demand, 1.0);
 }
 
 #[test]
