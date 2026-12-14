@@ -125,6 +125,8 @@ export interface RailwayDone {
   findings: { severity: string; text: string; element: number | null; at: [number, number] | null }[];
   line_problems: { line: string; problem: string }[];
   terrain: string | null;
+  /** Set when the findings were cut to the first 60: the summary still counts them all. */
+  truncated?: boolean;
   /** Every track a take-over made, when it made several. */
   made_ids?: number[];
 }

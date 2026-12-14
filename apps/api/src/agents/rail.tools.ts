@@ -291,6 +291,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       ...(r.made_ids ? { made_ids: r.made_ids } : {}),
       railway: r.summary,
       findings: r.findings,
+      ...(r.truncated ? { findings_truncated: true } : {}),
       line_problems: r.line_problems,
       ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
       note: "Saved and built by the railway tool's engine; findings are its Checks, errors first. Everyone with the project open sees the change; it is in the project's audit trail.",
@@ -319,6 +320,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       return {
         railway: r.summary,
         findings: r.findings,
+        ...(r.truncated ? { findings_truncated: true } : {}),
         line_problems: r.line_problems,
         ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
         catalogue: r.catalogue,

@@ -2600,8 +2600,12 @@ export async function designChecks(
         railwayDoc: (docs.railway ?? null) as Network | null,
         railway: async () => {
           if (!railReady) throw new Error("the rail engine was not loaded");
-          const r = await railwayCheck((docs.railway ?? null) as Network | null, prefs, (p) =>
-            api.heights(p),
+          // Every finding: the Checks list has its own limit, and the railway's counts must match it (O94).
+          const r = await railwayCheck(
+            (docs.railway ?? null) as Network | null,
+            prefs,
+            (p) => api.heights(p),
+            Infinity,
           );
           if (!r) return null;
           return {

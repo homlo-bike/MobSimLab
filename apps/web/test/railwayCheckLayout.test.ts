@@ -73,3 +73,40 @@ describe("check_railway on a track layout the operations model cannot use", () =
     expect(layout.calls).toBe(lines.length);
   }, 120_000);
 });
+
+describe("check_railway's counts and its list of findings", () => {
+  // 40 separate tracks, each with two open ends: 80 warnings.
+  const many = (): Network =>
+    ({
+      origin: [36.3, 33.5],
+      mode: "regional_rail",
+      stations: [],
+      switches: [],
+      tracks: Array.from({ length: 40 }, (_, k) => ({
+        id: k + 1,
+        tracks: 1,
+        level: "street",
+        use: "running",
+        start: { type: "free", x: 0, y: k * 100 },
+        end: { type: "free", x: 1000, y: k * 100 },
+        points: [
+          { x: 0, y: k * 100, level: "street" },
+          { x: 1000, y: k * 100, level: "street" },
+        ],
+      })),
+    }) as unknown as Network;
+
+  it("says when the list is cut, so the summary's counts are not read as the list's (O94)", async () => {
+    layout.broken = false;
+    const r = await railwayCheck(many(), null, async (p) => p.map(() => 0));
+    expect(r!.summary.warnings).toBeGreaterThanOrEqual(80);
+    expect(r!.findings).toHaveLength(60);
+    expect(r!.truncated).toBe(true);
+  }, 120_000);
+
+  it("lists every finding for the Checks list, which has its own limit", async () => {
+    const r = await railwayCheck(many(), null, async (p) => p.map(() => 0), Infinity);
+    expect(r!.findings.filter((f) => f.severity === "warning")).toHaveLength(r!.summary.warnings);
+    expect(r!.truncated).toBeUndefined();
+  }, 120_000);
+});
