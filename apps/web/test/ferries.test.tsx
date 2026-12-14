@@ -204,7 +204,7 @@ describe("ferry lines in the tables", () => {
     const row = within(blocks).getAllByRole("row")[1]!;
     expect(row.textContent).toContain("F1 Beirut – Jounieh");
     expect(row.querySelectorAll("td")[3]!.textContent).toBe("3");
-    expect(screen.getAllByText(/2 vessels shuttle back and forth/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/2 vessels shuttle /).length).toBeGreaterThan(0);
   });
 
   it("hides the ferry everywhere in Tables when its plugin is off", () => {

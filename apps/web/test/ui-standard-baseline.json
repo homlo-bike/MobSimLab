@@ -764,14 +764,6 @@
     "tnav.benefits.access",
     "tnav.benefits.lines",
     "tour.print.title",
-    "tt.tbl.gtfsError",
-    "tt.tbl.planning",
-    "tt.tbl.print",
-    "tt.tbl.railError",
-    "tt.tbl.spareAria",
-    "tt.tbl.unitsPerTrain",
-    "tt.tbl.wait",
-    "tt.tbl.waitInPrefs",
     "user.adminSettingsHint",
     "user.userSettingsHint",
     "visuals.lateUpTo",
@@ -865,8 +857,6 @@
     "street.rulesNote",
     "street.stopLengthHelp",
     "tbl.unrouted.intro",
-    "tt.tbl.blocksIntro",
-    "tt.tbl.note.hours",
     "zmap.note"
   ],
   "unlabelledIconButtons": []
