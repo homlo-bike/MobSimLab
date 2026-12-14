@@ -91,7 +91,8 @@ import type {
   TileFetcher,
   VehicleProfile,
 } from "./types";
-import { nearestTerminal } from "./summary";
+import { type Check, nearestTerminal } from "./summary";
+import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { engineErrorText } from "../../i18n/engine";
 import {
   ConsoleLine,
@@ -1011,6 +1012,20 @@ export function StreetLineEditor({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `sweptKey` stands for the job; the setups by their JSON
   }, [sweptKey, setupsJson, side, fetchTile, loadLanes]);
+  // What the last simulation replay found about this line (by its saved id), as warnings of the plan.
+  const findings = useSimulationFindings();
+  const simulationList = useMemo<Check[]>(
+    () =>
+      initial?.id
+        ? planFindings(findings, `street:${initial.id}`, t).map((f) => ({
+            sev: "warn",
+            text: f.text,
+            detail: f.detail,
+            ...(f.at ? { at: f.at } : {}),
+          }))
+        : [],
+    [findings, initial?.id, t],
+  );
   const sweptList = useMemo(
     () => (swept.out ? sweptChecks(swept.out, view, t) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the stop names of the view
@@ -1486,6 +1501,7 @@ export function StreetLineEditor({
       showDepot={showDepot}
       showRoads={showRoads}
       swept={{ show: showSwept, busy: swept.busy, error: swept.error, checks: sweptList }}
+      simulation={simulationList}
       crossingSource={railTopology ? t("street.drawingSource") : null}
       routeNotice={
         waiting ? (

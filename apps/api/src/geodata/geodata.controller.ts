@@ -28,6 +28,8 @@ const osmBody = z.strictObject({
   planned: z.boolean().default(false),
 });
 
+const fetchMissingBody = z.strictObject({ kind: z.enum(["osm", "dem"]) });
+
 const text = (max: number) => z.string().trim().min(1).max(max).optional().catch(undefined);
 const demUploadQuery = z.object({
   name: text(200),
@@ -160,6 +162,35 @@ export class GeodataController {
       accuracyM: m.accuracy ?? null,
     });
     return { import: run };
+  }
+
+  /** Purpose: check that the current imports are whole (pieces they could not get, kept file, database rows). */
+  @Get("check")
+  @ApiDoc({
+    summary: "Check that the current imports are whole",
+    description:
+      "Lists, per current import, the pieces it could not get when it ran, and whether its kept map file and its rows and elevation tiles in the database are all there.",
+  })
+  @Requires("projects.read")
+  async check(@Param("id") id: string, @Req() req: MslRequest) {
+    return this.geodata.checkData(this.actor(req), parse(uuid, id));
+  }
+
+  /**
+   * Purpose: get again what the current import of a kind is missing. Body: `{ kind: "osm" | "dem" }`. The same
+   * import runs again; what it already had comes from the download caches.
+   */
+  @Post("fetch-missing")
+  @ApiDoc({
+    summary: "Get again what the current import is missing",
+    description:
+      "Runs the current OpenStreetMap or elevation import again; what it already had comes from the download caches, so only the missing pieces are downloaded. Refused (409) for an uploaded file.",
+    body: fetchMissingBody,
+  })
+  @Requires("projects.read")
+  async fetchMissing(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const { kind } = parse(fetchMissingBody, body);
+    return { import: await this.geodata.fetchMissing(this.actor(req), parse(uuid, id), kind) };
   }
 
   /** Purpose: cancel a queued or running import. */
