@@ -86,7 +86,7 @@ export function RailPanel(props: Props) {
     if (!local) return {};
     const f = railIssueFix(
       i,
-      { doc, setDoc: a.setDoc, select: a.select, showIssue: a.showIssue, local },
+      { doc, setDoc: a.setDoc, select: a.select, showIssue: a.showIssue, local, remove: a.remove },
       {
         setRadius: (radius) => t("fix.setRadius", { radius }),
         widenAll: t("fix.widenAll"),
@@ -96,6 +96,15 @@ export function RailPanel(props: Props) {
         makeUnderground: t("fix.makeUnderground"),
         adviceRampLength: t("fix.advice.rampLength"),
         adviceStationGround: t("fix.advice.stationGround"),
+        setStorage: t("fix.setStorage"),
+        deleteTrack: t("fix.deleteTrack"),
+        selectTrack: t("fix.selectTrack"),
+        removeExtraPoints: t("fix.removeExtraPoints"),
+        addChangeover: t("fix.addChangeover"),
+        matchLevel: t("fix.matchLevel"),
+        deleteChangeover: t("fix.deleteChangeover"),
+        adviceJoinStorage: t("fix.advice.joinStorage"),
+        adviceSameGauge: t("fix.advice.sameGauge"),
       },
     );
     return {

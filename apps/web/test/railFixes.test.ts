@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { emptyNetwork, newTrack } from "../src/features/railways/doc";
 import { type FixTexts, railIssueFix } from "../src/features/railways/railFixes";
+import type { EngineMsg } from "../src/i18n/engine";
 import type { IssueView, LonLat, Network } from "../src/features/railways/types";
 
 const tx: FixTexts = {
@@ -12,6 +13,15 @@ const tx: FixTexts = {
   makeUnderground: "Make underground",
   adviceRampLength: "Lengthen the track.",
   adviceStationGround: "Regrade the street.",
+  setStorage: "Set to storage",
+  deleteTrack: "Delete track",
+  selectTrack: "Select track",
+  removeExtraPoints: "Remove extra points",
+  addChangeover: "Add changeover point",
+  matchLevel: "Match joined level",
+  deleteChangeover: "Delete changeover point",
+  adviceJoinStorage: "Join its station track.",
+  adviceSameGauge: "Join the same gauge.",
 };
 
 /** A drawing with one track bending at three corner points; local metres are the degrees times 1000. */
@@ -35,10 +45,10 @@ function drawing(): Network {
 const local = (ll: LonLat): [number, number] => [ll[0] * 1000, ll[1] * 1000];
 
 function actions(doc: Network) {
-  return { doc, setDoc: vi.fn(), select: vi.fn(), showIssue: vi.fn(), local };
+  return { doc, setDoc: vi.fn(), select: vi.fn(), showIssue: vi.fn(), local, remove: vi.fn() };
 }
 
-function issue(key: string, args: Record<string, string>, at: LonLat | null): IssueView {
+function issue(key: string, args: Record<string, string | EngineMsg>, at: LonLat | null): IssueView {
   return { severity: "error", text: key, msg: { key, args }, at, ref_id: 1 };
 }
 
@@ -94,6 +104,60 @@ describe("fixes of the railway checks", () => {
     expect(railIssueFix(issue("rail.alignment.ramp_too_long", {}, null), a, tx)).toEqual({
       advice: "Lengthen the track.",
     });
-    expect(railIssueFix(issue("rail.track.open_end", {}, null), a, tx)).toEqual({});
+    expect(railIssueFix(issue("rail.track.joins_other_gauge", {}, null), a, tx)).toEqual({
+      advice: "Join the same gauge.",
+    });
+    expect(railIssueFix(issue("rail.station.track_unreached", {}, null), a, tx)).toEqual({});
+  });
+
+  it("ends an open track at a buffer stop by making it a storage track", () => {
+    const a = actions(drawing());
+    const f = railIssueFix(issue("rail.track.open_end", {}, [0.3, 0]), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Set to storage"]);
+    f.fixes![0]!.run();
+    expect((a.setDoc.mock.calls[0]![0] as Network).tracks[0]!.use).toBe("storage");
+  });
+
+  it("removes control points that lie on top of the one before", () => {
+    const d = drawing();
+    d.tracks[0]!.points.splice(1, 0, { x: 100.2, y: 0 }, { x: 100.3, y: 0.1 });
+    const a = actions(d);
+    const f = railIssueFix(issue("rail.track.stacked_points", { count: "2" }, [0.1, 0]), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Remove extra points"]);
+    f.fixes![0]!.run();
+    expect((a.setDoc.mock.calls[0]![0] as Network).tracks[0]!.points).toHaveLength(3);
+  });
+
+  it("moves the end at the join to the level of the track it joins", () => {
+    const a = actions(drawing());
+    const f = railIssueFix(
+      issue(
+        "rail.track.join_level_differs_track",
+        { level: { key: "rail.level.street" }, other_level: { key: "rail.level.elevated" }, height: "6.0 m" },
+        [0, 0],
+      ),
+      a,
+      tx,
+    );
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Match joined level"]);
+    f.fixes![0]!.run();
+    const t = (a.setDoc.mock.calls[0]![0] as Network).tracks[0]!;
+    expect(t.start).toMatchObject({ type: "free", level: "elevated" });
+    expect(t.level).toBe("street");
+  });
+
+  it("adds a changeover point at a join of two systems, and deletes one that marks no join", () => {
+    const a = actions(drawing());
+    const f = railIssueFix(issue("rail.track.joins_other_system_track", {}, [0.3, 0]), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Add changeover point"]);
+    f.fixes![0]!.run();
+    const next = a.setDoc.mock.calls[0]![0] as Network;
+    expect(next.changeovers).toEqual([expect.objectContaining({ x: 300, y: 0 })]);
+    const id = next.changeovers![0]!.id;
+    const b = actions(next);
+    const g = railIssueFix({ ...issue("rail.changeover.no_join", {}, [0.3, 0]), ref_id: id }, b, tx);
+    expect(g.fixes?.map((x) => x.label)).toEqual(["Delete changeover point"]);
+    g.fixes![0]!.run();
+    expect(b.remove).toHaveBeenCalledWith(id);
   });
 });

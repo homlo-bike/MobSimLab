@@ -1,6 +1,7 @@
 import type { EngineMsg } from "../../i18n/engine";
 import type { CheckFix } from "../../shell/checks";
 import type { Selection } from "./editorState";
+import { addChangeover } from "./doc";
 import type { IssueView, Level, LonLat, Network, Pi, Track } from "./types";
 
 /** How far from a finding's place a track's corner point may be and still be the one it is about, m. */
@@ -16,6 +17,15 @@ export interface FixTexts {
   makeUnderground: string;
   adviceRampLength: string;
   adviceStationGround: string;
+  setStorage: string;
+  deleteTrack: string;
+  selectTrack: string;
+  removeExtraPoints: string;
+  addChangeover: string;
+  matchLevel: string;
+  deleteChangeover: string;
+  adviceJoinStorage: string;
+  adviceSameGauge: string;
 }
 
 /** What the fixes may do in the railway editor. */
@@ -26,6 +36,8 @@ export interface FixActions {
   showIssue: (at: LonLat | null, ref: number | null) => void;
   /** Degrees to the drawing's local metres. */
   local: (ll: LonLat) => [number, number];
+  /** Delete an element of the drawing by id, as the editor's Delete does. */
+  remove: (id: number) => void;
 }
 
 /** What to show under a check: advice and the changes that mend it. */
@@ -61,6 +73,32 @@ function pointAt(t: Track, at: LonLat | null, local: (ll: LonLat) => [number, nu
 /** Purpose: the drawing with one track's corner points changed. */
 function withPoints(doc: Network, id: number, f: (points: Pi[]) => Pi[]): Network {
   return { ...doc, tracks: doc.tracks.map((t) => (t.id === id ? { ...t, points: f(t.points) } : t)) };
+}
+
+/** Control points closer than this to the one before lie on top of it (the railway check's rule), m. */
+const STACKED_POINTS_M = 0.5;
+
+/** Purpose: the level a finding's message names under an argument (a level label message), or null. */
+function levelArg(msg: EngineMsg | null | undefined, name: string): Level | null {
+  const v = msg?.args?.[name];
+  const key = typeof v === "object" ? v.key : "";
+  const m = /^rail\.level\.(underground2|underground|cutting|street|elevated2|elevated)$/.exec(key);
+  return m ? (m[1] as Level) : null;
+}
+
+/**
+ * Purpose: the track with one of its ends moved to a level, the rest of it kept where it is: a free end gets the
+ * level itself; at the start otherwise the track's own level changes, with every corner point that took it kept at
+ * the old one; at the end otherwise the last corner point (or, without one, the track) gets it.
+ */
+export function withEndLevel(t: Track, atStart: boolean, level: Level): Track {
+  if (atStart) {
+    if (t.start.type === "free") return { ...t, start: { ...t.start, level } };
+    return { ...t, level, points: t.points.map((p) => ({ ...p, level: p.level ?? t.level })) };
+  }
+  if (t.end?.type === "free") return { ...t, end: { ...t.end, level } };
+  if (!t.points.length) return { ...t, level };
+  return { ...t, points: t.points.map((p, j) => (j === t.points.length - 1 ? { ...p, level } : p)) };
 }
 
 /** Purpose: a length for a button, as "300 m". */
@@ -103,6 +141,13 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
           },
         ]
       : [];
+  const selectTrack = (id: number): CheckFix => ({
+    label: tx.selectTrack,
+    run: () => {
+      a.showIssue(i.at, id);
+      a.select({ id });
+    },
+  });
   switch (key) {
     case "rail.alignment.radius_below_minimum": {
       const min = metresArg(i.msg, "minimum");
@@ -172,9 +217,129 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
     }
     case "rail.terrain.station_street_falls":
       return { advice: tx.adviceStationGround };
+    case "rail.track.open_start":
+    case "rail.track.open_end":
+      return track && track.use !== "storage"
+        ? {
+            fixes: [
+              {
+                label: tx.setStorage,
+                run: () =>
+                  a.setDoc({
+                    ...a.doc,
+                    tracks: a.doc.tracks.map((t) => (t.id === track.id ? { ...t, use: "storage" } : t)),
+                  }),
+              },
+            ],
+          }
+        : {};
+    case "rail.track.lost_start":
+      return track ? { fixes: [{ label: tx.deleteTrack, run: () => a.remove(track.id) }] } : {};
+    case "rail.track.lost_end":
+    case "rail.track.single_joins_two":
+    case "rail.track.double_joins_one":
+    case "rail.track.station_tracks_end":
+    case "rail.track.storage_short":
+    case "rail.track.storage_short_unnamed":
+    case "rail.track.through_station":
+    case "rail.track.clearance":
+    case "rail.track.join_height_differs_track":
+    case "rail.track.join_height_differs_switch":
+      return track ? { fixes: [selectTrack(track.id)] } : {};
+    case "rail.track.stacked_points":
+      return track
+        ? {
+            fixes: [
+              {
+                label: tx.removeExtraPoints,
+                run: () =>
+                  a.setDoc(
+                    withPoints(a.doc, track.id, (ps) =>
+                      ps.filter(
+                        (p, j) =>
+                          j === 0 || Math.hypot(p.x - ps[j - 1]!.x, p.y - ps[j - 1]!.y) >= STACKED_POINTS_M,
+                      ),
+                    ),
+                  ),
+              },
+            ],
+          }
+        : {};
+    case "rail.track.storage_unreached":
+      return { advice: tx.adviceJoinStorage };
+    case "rail.track.joins_other_gauge":
+      return { advice: tx.adviceSameGauge };
+    case "rail.track.joins_other_system_track":
+    case "rail.track.joins_other_system_switch":
+    case "rail.track.joins_other_system_station": {
+      const at = i.at;
+      if (!at) return {};
+      return {
+        fixes: [
+          {
+            label: tx.addChangeover,
+            run: () => {
+              const [x, y] = a.local(at);
+              const [d, id] = addChangeover(a.doc, x, y);
+              a.setDoc(d);
+              a.select({ id });
+            },
+          },
+        ],
+      };
+    }
+    case "rail.track.join_level_differs_track":
+    case "rail.track.join_level_differs_switch": {
+      const level = levelArg(i.msg, "other_level");
+      if (!track || !level || !i.at) return {};
+      const [x, y] = a.local(i.at);
+      const ends = trackEnds(track);
+      // The end the finding is at: the nearer of the two, the start when its place is unknown.
+      const atStart =
+        !ends.end || (ends.start !== null && dist(ends.start, [x, y]) <= dist(ends.end, [x, y]));
+      return {
+        fixes: [
+          {
+            label: tx.matchLevel,
+            run: () => {
+              a.setDoc({
+                ...a.doc,
+                tracks: a.doc.tracks.map((t) => (t.id === track.id ? withEndLevel(t, atStart, level) : t)),
+              });
+              a.select({ id: track.id });
+            },
+          },
+        ],
+      };
+    }
+    case "rail.changeover.no_join": {
+      const id = i.ref_id;
+      return id !== null && a.doc.changeovers?.some((c) => c.id === id)
+        ? { fixes: [{ label: tx.deleteChangeover, run: () => a.remove(id) }] }
+        : {};
+    }
     default:
       return {};
   }
+}
+
+/** Purpose: the distance between two places in local metres. */
+function dist(p: [number, number], q: [number, number]): number {
+  return Math.hypot(p[0] - q[0], p[1] - q[1]);
+}
+
+/**
+ * Purpose: where a track's two ends lie, local metres, as far as the drawing says: a free end's own place, else the
+ * nearest corner point (a station or switch end lies beyond it); null for an end with neither.
+ */
+function trackEnds(t: Track): { start: [number, number] | null; end: [number, number] | null } {
+  const first = t.points[0];
+  const last = t.points[t.points.length - 1];
+  const start: [number, number] | null =
+    t.start.type === "free" ? [t.start.x, t.start.y] : first ? [first.x, first.y] : null;
+  const end: [number, number] | null =
+    t.end?.type === "free" ? [t.end.x, t.end.y] : last ? [last.x, last.y] : null;
+  return { start, end };
 }
 
 /** Purpose: the corner point of a track nearest a place, at any distance; -1 without corner points or place. */
