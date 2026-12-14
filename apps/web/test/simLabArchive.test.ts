@@ -19,7 +19,26 @@ vi.mock("../src/features/capacity/loadPlans", async (orig) => ({
   ],
 }));
 
-const { archiveSimulation, simulationTest } = await import("../src/features/sim-lab/archive");
+// One drawn train line: 6 trains an hour all day, 100 m trains standing 30 s.
+vi.mock("../src/features/railways/serviceLines", async (orig) => ({
+  ...(await orig<typeof import("../src/features/railways/serviceLines")>()),
+  engineLines: () => [
+    {
+      id: "m1",
+      mode: "metro",
+      first_s: 5 * 3600,
+      last_s: 24 * 3600,
+      peak_headway_s: 600,
+      offpeak_headway_s: 600,
+      dwell_s: 30,
+      units: 1,
+      vehicle: { length_m: 100 },
+    },
+  ],
+}));
+
+const { archiveSimulation, simulationDwells, simulationLoads, simulationTest } =
+  await import("../src/features/sim-lab/archive");
 const { networkKey } = await import("../src/features/capacity/testSummary");
 
 const railway = { stations: [], tracks: [], lines: [] } as never;
@@ -74,5 +93,25 @@ describe("a finished simulation's test for the appraisal", () => {
     );
     expect(await simulationTest(sim({}), inputs)).toBeNull();
     expect(await simulationTest(sim({ am: cap }), { ...inputs, ownBoardings: {} })).toBeNull();
+  });
+});
+
+describe("passenger loads of a simulation with the ridership estimates", () => {
+  const w = { from_s: 7 * 3600, to_s: 9 * 3600 };
+  const busy = { ...inputs, ownBoardings: { A: 60000, B: 30000, C: 60000 } };
+
+  it("works out each line's load in a period, with the stop its trains stand longest at", async () => {
+    const loads = await simulationLoads(busy, [{ id: "m1", name: "M1", bands: [] }] as never, w);
+    expect(loads["rail:m1"]!.daily).toBeGreaterThan(0);
+    expect(loads["rail:m1"]!.dwell).toMatchObject({ usual_s: 30 });
+    expect(loads["rail:m1"]!.dwell!.dwell_s).toBeGreaterThan(30);
+  });
+
+  it("makes the trains stand longer at busy stops, and leaves the dwells alone without riders", async () => {
+    const dwells = await simulationDwells(busy, w);
+    expect(dwells.m1!.some((d) => d !== null && d > 30)).toBe(true);
+    const quiet = await simulationDwells({ ...inputs, ownBoardings: {} }, w);
+    expect(quiet.m1!.every((d) => d === null)).toBe(true);
+    expect(await simulationDwells({ ...inputs, railway: null }, w)).toEqual({});
   });
 });

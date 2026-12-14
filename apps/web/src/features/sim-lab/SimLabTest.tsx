@@ -67,9 +67,13 @@ import {
   type SimulationSettings,
   type SimulationsApi,
 } from "./api";
-import { type ArchiveInputs, archiveSimulation } from "./archive";
+import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
+import { withStopDwells } from "../capacity/dwells";
+import type { LineLoad } from "../capacity/loads";
 import type { ResultsApi } from "../../projects/results";
 
+/** No passenger loads (one object, so the results do not draw anew). */
+const NO_LOADS: Record<string, LineLoad> = {};
 const H = 3600;
 /** The street peaks of a full simulation, as the road simulation runs both peaks. */
 const STREET_PEAKS = [
@@ -228,6 +232,18 @@ export function SimLabTest({
     };
   }, [api]);
 
+  // What the passenger loads are worked out from: the ridership estimate, the demand run and own boardings.
+  const riders: ArchiveInputs = {
+    railway,
+    streetLines,
+    prefs,
+    ridership: loads?.ridership ?? null,
+    demandRidership: loads?.demandRidership ?? null,
+    ownBoardings: loads?.ownBoardings,
+    ...(loads?.loadRidership ? { loadRidership: loads.loadRidership } : {}),
+    ...(loads?.runStreets ? { runStreets: loads.runStreets } : {}),
+  };
+
   // A simulation seen finishing in this page, with the ridership estimates on, keeps its test for the appraisal's
   // crowding and reliability benefits, as the system test did (#304).
   const archived = useRef<string | null>(null);
@@ -340,6 +356,14 @@ export function SimLabTest({
         return;
       }
       setCannotRun(input.cannotRun);
+      // With the ridership estimates on, the drawn trains stand longer where many people board and alight, as in
+      // the system test: worked out for the period run, or the morning peak of a full simulation.
+      if (checks.ridership && input.network) {
+        setStatus(t("capacity.loads.estimating"));
+        const w = scope === "full" ? { from_s: PERIODS[0].from, to_s: PERIODS[0].to } : periodWindow();
+        const dwells = await simulationDwells(riders, w).catch(() => ({}));
+        input.network = { ...input.network, lines: withStopDwells(input.network.lines, dwells) };
+      }
       const scenario = await roadScenario();
       setStatus(t("calrun.sending"));
       const settings: SimulationSettings = {
@@ -416,6 +440,7 @@ export function SimLabTest({
           buildDrawn={buildDrawn}
           today={today}
           parking={parkingNow}
+          riders={riders}
           onChanged={took}
           onError={setError}
           onClose={() => setOpen(null)}
@@ -659,6 +684,7 @@ function SimulationPanel({
   buildDrawn,
   today,
   parking,
+  riders,
   onChanged,
   onError,
   onClose,
@@ -676,12 +702,44 @@ function SimulationPanel({
   buildDrawn: typeof buildDrawnNetwork;
   today: Date;
   parking: () => Promise<((line: number, vehicle: number) => Parking | null) | undefined>;
+  /** What the passenger loads of a simulation run with the ridership estimates are worked out from. */
+  riders: ArchiveInputs;
   onChanged: (r: SimulationDetail) => void;
   onError: (e: string | null) => void;
   onClose: () => void;
   onRemoved: (id: string) => void;
 }) {
   const { t } = useI18n();
+  // The passenger loads of each capacity period, for a simulation run with the ridership estimates: the server
+  // runs the trains, and the loads are worked out here from the same estimate, as the system test did.
+  const [periodLoads, setPeriodLoads] = useState<Record<string, Record<string, LineLoad>>>({});
+  const ridersRef = useRef(riders);
+  ridersRef.current = riders;
+  const withRiders = sim.simulation.checks.ridership;
+  const capacity = sim.result?.capacity;
+  const steps = sim.result?.steps;
+  useEffect(() => {
+    if (!withRiders || !capacity) return;
+    let live = true;
+    void (async () => {
+      const out: Record<string, Record<string, LineLoad>> = {};
+      for (const [key, cap] of Object.entries(capacity)) {
+        const step = steps?.find((x) => x.key === `capacity:${key}`);
+        if (!cap.run || step?.from_s === undefined || step.to_s === undefined) continue;
+        const w = { from_s: step.from_s, to_s: step.to_s };
+        const found = await simulationLoads(
+          ridersRef.current,
+          cap.lines.map((l) => l.info),
+          w,
+        ).catch(() => null);
+        if (found && Object.values(found).some((l) => l.daily > 0)) out[key] = found;
+      }
+      if (live) setPeriodLoads(out);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [withRiders, capacity, steps]);
   // One loader per street peak, so the player does not load the replay again each time the page draws (O30).
   const loaders = useRef(new Map<string, () => Promise<Replay>>());
   const peakLoader = (peak: string) => {
@@ -835,7 +893,12 @@ function SimulationPanel({
             <h3 className="caps">
               {stepName(stepOf(`capacity:${key}`) ?? { key, kind: "capacity", period: key })}
             </h3>
-            <RunResults run={cap.run} lines={cap.lines} notes={cap.notes} loads={{}} />
+            <RunResults
+              run={cap.run}
+              lines={cap.lines}
+              notes={cap.notes}
+              loads={periodLoads[key] ?? NO_LOADS}
+            />
           </section>
         ) : null,
       )}
