@@ -39,7 +39,7 @@ export const adviceAr = {
   "advice.cap.pileUp": "{line}: التأخيرات تتراكم ولا تزال {late} في المتوسط عند نهاية الفترة",
   "advice.cap.pileUpFix":
     "أضف وقت استدراك في المحطات الطرفية، أو شغّل بتواتر أقل قليلًا، كي لا يؤخر قطار متأخر القطار التالي.",
-  "advice.cap.full": "{line}: المركبات ممتلئة بنسبة {share} من {from} إلى {to}، {time}",
+  "advice.cap.full": "{line}: الطلب يبلغ {share} من الأماكن من {from} إلى {to}، {time}",
   "advice.cap.fullMore":
     "يبقى {left} شخصًا دون صعود خلال الفترة. تسمح السكة بما يصل إلى {n} قطارات في الساعة لكل اتجاه: شغّل بتواتر أعلى، أو استخدم قطارات أطول.",
   "advice.cap.fullLonger":

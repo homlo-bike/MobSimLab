@@ -39,7 +39,7 @@ export const adviceIg = {
   "advice.cap.pileUp": "{line}: igbu oge na-agbakọ ma ka bụrụ nkezi {late} mgbe oge ahụ gwụrụ",
   "advice.cap.pileUpFix":
     "Tinye oge mgbake n'ọdụ ikpeazụ, ma ọ bụ gbaa obere obere, ka ụgbọ gbuo oge ghara ijide nke na-esote.",
-  "advice.cap.full": "{line}: ụgbọala jupụtara {share} site na {from} ruo {to}, {time}",
+  "advice.cap.full": "{line}: ọchịchọ bụ {share} nke ebe site na {from} ruo {to}, {time}",
   "advice.cap.fullMore":
     "Mmadụ {left} na-afọdụ n'azụ n'oge a. Okporo na-ekwe ruo ụgbọ {n} kwa elekere n'ụzọ ọ bụla: gbaa ugboro ugboro, ma ọ bụ jiri ụgbọ oloko toro ogologo.",
   "advice.cap.fullLonger":
