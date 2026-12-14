@@ -40,7 +40,7 @@ export const advicePl = {
   "advice.cap.pileUp": "{line}: opóźnienia narastają i na koniec okresu wynoszą średnio jeszcze {late}",
   "advice.cap.pileUpFix":
     "Dodaj rezerwę czasu na stacjach końcowych albo jeźdź nieco rzadziej, aby spóźniony pociąg nie zatrzymywał następnego.",
-  "advice.cap.full": "{line}: pojazdy są zapełnione w {share} od {from} do {to}, {time}",
+  "advice.cap.full": "{line}: popyt wynosi {share} miejsc od {from} do {to}, {time}",
   "advice.cap.fullMore":
     "{left} osób zostaje na przystankach w tym okresie. Tor pozwala na maksymalnie {n} pociągów na godzinę w każdym kierunku: jeźdź częściej albo użyj dłuższych pociągów.",
   "advice.cap.fullLonger":

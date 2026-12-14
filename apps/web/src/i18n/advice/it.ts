@@ -41,7 +41,7 @@ export const adviceIt = {
     "{line}: i ritardi si accumulano e alla fine del periodo sono ancora di {late} in media",
   "advice.cap.pileUpFix":
     "Aggiungi tempo di recupero ai capolinea, o circola un po’ meno spesso, così un treno in ritardo non trattiene il successivo.",
-  "advice.cap.full": "{line}: i veicoli sono pieni al {share} da {from} a {to}, {time}",
+  "advice.cap.full": "{line}: la domanda è il {share} dei posti da {from} a {to}, {time}",
   "advice.cap.fullMore":
     "{left} persone restano a terra nel periodo. La linea consente fino a {n} treni l’ora per direzione: circola più spesso, o usa treni più lunghi.",
   "advice.cap.fullLonger":

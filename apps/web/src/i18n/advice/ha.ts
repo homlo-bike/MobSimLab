@@ -41,7 +41,7 @@ export const adviceHa = {
     "{line}: jinkiri yana taruwa kuma har yanzu matsakaicinsa {late} ne idan lokacin ya ƙare",
   "advice.cap.pileUpFix":
     "Ƙara lokacin farfaɗowa a tashoshin ƙarshe, ko a gudanar da ƙasa kaɗan, domin jirgin da ya jinkirta kada ya riƙe na gaba.",
-  "advice.cap.full": "{line}: motoci sun cika {share} daga {from} zuwa {to}, {time}",
+  "advice.cap.full": "{line}: buƙata ta kai {share} na wurare daga {from} zuwa {to}, {time}",
   "advice.cap.fullMore":
     "Mutane {left} suna saura a baya a wannan lokaci. Layin yana ba da damar har jirage {n} a sa'a kowace alƙibla: a gudanar da yawa, ko a yi amfani da dogayen jirage.",
   "advice.cap.fullLonger":
