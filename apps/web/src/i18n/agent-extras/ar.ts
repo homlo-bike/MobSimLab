@@ -41,6 +41,7 @@ export const agentExtrasAr = {
   "agentx.rejected": "تم الرفض. لم يُحفظ شيء.",
   "agentx.op.added": "أُضيف",
   "agentx.op.removed": "أُزيل",
+  "agentx.model": "النموذج",
   "agentx.teams": "الفرق",
   "agentx.teamsHelp": "مفصولة بفواصل، مثل tram. ‎@tram يشير إليهم.",
   "agentx.createToken": "إنشاء رمز",

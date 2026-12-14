@@ -3027,6 +3027,17 @@
                       "type": "string",
                       "maxLength": 30
                     }
+                  },
+                  "model": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [

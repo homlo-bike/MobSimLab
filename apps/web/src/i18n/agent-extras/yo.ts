@@ -42,6 +42,7 @@ export const agentExtrasYo = {
   "agentx.rejected": "A kọ̀ ọ́. Kò sí ohun tí a fi pamọ́.",
   "agentx.op.added": "a fi kún",
   "agentx.op.removed": "a yọ kúrò",
+  "agentx.model": "Àwòṣe",
   "agentx.teams": "Àwọn ẹgbẹ́",
   "agentx.teamsHelp": "Ya sọ́tọ̀ pẹ̀lú kọ́mà, bíi tram. @tram máa dárúkọ wọn.",
   "agentx.createToken": "Ṣẹ̀dá tókìnì",

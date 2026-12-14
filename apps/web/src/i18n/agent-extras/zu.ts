@@ -42,6 +42,7 @@ export const agentExtrasZu = {
   "agentx.rejected": "Kwenqatshiwe. Akukho okulondoloziwe.",
   "agentx.op.added": "kungeziwe",
   "agentx.op.removed": "kususiwe",
+  "agentx.model": "Imodeli",
   "agentx.teams": "Amathimba",
   "agentx.teamsHelp": "Hlukanisa ngamakhefu, isb. tram. @tram iyabaphawula.",
   "agentx.createToken": "Dala ithokheni",

@@ -42,6 +42,7 @@ export const agentExtrasId = {
   "agentx.rejected": "Ditolak. Tidak ada yang disimpan.",
   "agentx.op.added": "ditambahkan",
   "agentx.op.removed": "dihapus",
+  "agentx.model": "Model",
   "agentx.teams": "Tim",
   "agentx.teamsHelp": "Pisahkan dengan koma, mis. tram. @tram menyebut mereka.",
   "agentx.createToken": "Buat token",

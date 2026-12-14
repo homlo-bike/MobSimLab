@@ -42,6 +42,7 @@ export const agentExtrasRu = {
   "agentx.rejected": "Отклонено. Ничего не сохранено.",
   "agentx.op.added": "добавлено",
   "agentx.op.removed": "удалено",
+  "agentx.model": "Модель",
   "agentx.teams": "Команды",
   "agentx.teamsHelp": "Через запятую, например tram. @tram упоминает их.",
   "agentx.createToken": "Создать токен",

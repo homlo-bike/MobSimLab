@@ -64,6 +64,7 @@ export class AssignmentsService {
         "c.created_at",
         "c.last_used_at",
         "c.expires_at",
+        "c.model",
         "k.name as client_name",
         "u.id as user_id",
         "u.email",
@@ -84,6 +85,8 @@ export class AssignmentsService {
       id: r.id,
       kind: r.kind,
       name: r.name,
+      /** The AI model shown after the name, or null. */
+      model: r.model,
       app: r.client_name,
       user: { id: r.user_id, email: r.email, displayName: r.display_name },
       scopes: r.scopes,

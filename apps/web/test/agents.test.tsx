@@ -145,9 +145,9 @@ describe("AI agents panel (#341)", () => {
     recentActions: [],
     projects: null,
   };
-  const serve = () => {
+  const serve = (extra: { model?: string } = {}) => {
     const calls: { url: string; method: string; body?: string }[] = [];
-    let connections = [connection];
+    let connections = [{ ...connection, ...extra }];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -189,6 +189,13 @@ describe("AI agents panel (#341)", () => {
     render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
     await screen.findByText("CI script");
   };
+
+  it("shows an agent with its model after its name", async () => {
+    serve({ model: "Gemini" });
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
+    expect(await screen.findByText("CI script (Gemini)")).toBeTruthy();
+  });
 
   it("asks before disconnecting in the row itself, not in the browser's dialog, and Cancel keeps the connection", async () => {
     const calls = serve();
@@ -397,6 +404,8 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Teams" }), {
       target: { value: "@tram, depots" },
     });
+    // The model shown after the agent's name.
+    fireEvent.change(screen.getByRole("textbox", { name: "Model" }), { target: { value: " Gemini " } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await screen.findByText("Saved.");
     expect(puts[0]).toEqual({
@@ -409,6 +418,7 @@ describe("what an agent connection may do (ADR-0035, agent extras)", () => {
       runsPerDay: 5,
       computeMinutesPerDay: null,
       teams: ["tram", "depots"],
+      model: "Gemini",
     });
   });
   it("lists a projects session's own projects, each with a setting, and adds or removes projects", async () => {

@@ -42,6 +42,7 @@ export const agentExtrasHa = {
   "agentx.rejected": "An ƙi. Ba a ajiye komai ba.",
   "agentx.op.added": "an ƙara",
   "agentx.op.removed": "an cire",
+  "agentx.model": "Samfuri",
   "agentx.teams": "Ƙungiyoyi",
   "agentx.teamsHelp": "Raba da waƙafi, misali tram. @tram yana ambatonsu.",
   "agentx.createToken": "Ƙirƙiri tokin",

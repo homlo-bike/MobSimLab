@@ -42,6 +42,7 @@ export const agentExtrasUk = {
   "agentx.rejected": "Відхилено. Нічого не збережено.",
   "agentx.op.added": "додано",
   "agentx.op.removed": "вилучено",
+  "agentx.model": "Модель",
   "agentx.teams": "Команди",
   "agentx.teamsHelp": "Через кому, наприклад tram. @tram згадує їх.",
   "agentx.createToken": "Створити токен",

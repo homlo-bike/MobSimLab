@@ -42,6 +42,7 @@ export const agentExtrasTr = {
   "agentx.rejected": "Reddedildi. Hiçbir şey kaydedilmedi.",
   "agentx.op.added": "eklendi",
   "agentx.op.removed": "kaldırıldı",
+  "agentx.model": "Model",
   "agentx.teams": "Ekipler",
   "agentx.teamsHelp": "Virgülle ayrılmış, ör. tram. @tram onlardan bahseder.",
   "agentx.createToken": "Belirteç oluştur",
