@@ -41,6 +41,8 @@ export const TILE_SOURCE = Symbol("TILE_SOURCE");
 
 /** Most zoom-14 tiles one analysis or one line may load (about 12 km × 12 km at 50° N). */
 export const MAX_TILES = 64;
+/** Most tiles an analysis measured in pieces may need measured (about 50 km × 50 km at 50° N; #M005). */
+export const MAX_PIECE_TILES = 1024;
 /** Beyond the longest walk, streets this far out are still loaded, so stops and demand snap as they would. */
 const SNAP_MARGIN_M = 300;
 
@@ -56,6 +58,101 @@ export function nearStopsNote(n: { loaded: number; of: number } | null, reachM: 
         "points; the street-length stand-in covers the loaded streets, so shares are of the surroundings of the " +
         "stops, not of the whole area."
     : null;
+}
+
+/** One piece of a large area: the tiles loaded for it, and the box whose demand it measures (#M005). */
+export interface WalkPiece {
+  /** [west, south, east, north]: the demand and destinations' origins inside it are measured in this piece. */
+  core: [number, number, number, number];
+  /** The tiles loaded: the core's tiles that are wanted, and every tile within walking reach of them. */
+  tiles: [number, number][];
+}
+
+/** Purpose: the [west, south, east, north] of a zoom-14 tile. */
+export function tileBox(x: number, y: number): [number, number, number, number] {
+  const n = 2 ** 14;
+  const lon = (i: number) => (i / n) * 360 - 180;
+  const lat = (j: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * j) / n))) * 180) / Math.PI;
+  return [lon(x), lat(y + 1), lon(x + 1), lat(y)];
+}
+
+/** Purpose: the [west, south, east, north] that holds every one of the tiles. */
+export function boxOfTiles(tiles: [number, number][]): [number, number, number, number] {
+  const b = tiles.map(([x, y]) => tileBox(x, y));
+  return [
+    Math.min(...b.map((v) => v[0])),
+    Math.min(...b.map((v) => v[1])),
+    Math.max(...b.map((v) => v[2])),
+    Math.max(...b.map((v) => v[3])),
+  ];
+}
+
+/**
+ * Purpose: split an analysis over more street tiles than are loaded at once into pieces that each load at most
+ * MAX_TILES (#M005: suggest_stop_locations and accessibility_to_destinations on Damascus and Syria). The tiles
+ * are cut into square blocks; a piece loads the wanted tiles of its block and every area tile within `reachM`
+ * (plus the snap distance) of them, so a walk of at most `reachM` from inside the block never leaves the loaded
+ * streets. Each point of the plane lies in one block, so demand counted per block is counted once.
+ * Inputs: the area, the tiles the analysis needs measured (all of the area's, or those near stops), the longest
+ * walk, and a hint added to the message when too many tiles are wanted. Output: the pieces, in tile order.
+ * Throws NetworkError when the walk is too long for any block to fit, or more than MAX_PIECE_TILES are wanted.
+ */
+export function walkPieces(
+  area: [number, number, number, number],
+  wanted: [number, number][],
+  reachM: number,
+  hint = "",
+): WalkPiece[] {
+  const n = 2 ** 14;
+  const lat = Math.max(Math.abs(area[1]), Math.abs(area[3]));
+  const tileM = (40_075_016.7 * Math.cos((Math.min(lat, 85) * Math.PI) / 180)) / n;
+  const ring = Math.ceil((reachM + SNAP_MARGIN_M) / tileM);
+  const side = Math.floor(Math.sqrt(MAX_TILES)) - 2 * ring;
+  if (side < 1)
+    throw new NetworkError(
+      `A walk of ${Math.round(reachM)} m reaches more than ${MAX_TILES} street tiles around a point; use a shorter time.`,
+    );
+  if (wanted.length > MAX_PIECE_TILES)
+    throw new NetworkError(
+      `The analysis needs ${wanted.length} street tiles measured; at most ${MAX_PIECE_TILES} (about 50 km × 50 km) ` +
+        `are measured in pieces. Set a smaller study area (set_study_area)${hint}.`,
+    );
+  const inArea = new Set(tilesFor(area).map(([x, y]) => `${x}/${y}`));
+  const blocks = new Map<string, [number, number][]>();
+  for (const [x, y] of wanted) {
+    const key = `${Math.floor(x / side)}/${Math.floor(y / side)}`;
+    (blocks.get(key) ?? blocks.set(key, []).get(key)!).push([x, y]);
+  }
+  const out: WalkPiece[] = [];
+  const keys = [...blocks.keys()].sort((a, b) => {
+    const [ax, ay] = a.split("/").map(Number) as [number, number];
+    const [bx, by] = b.split("/").map(Number) as [number, number];
+    return ay - by || ax - bx;
+  });
+  for (const key of keys) {
+    const [bx, by] = key.split("/").map(Number) as [number, number];
+    const loaded = new Map<string, [number, number]>();
+    for (const [x, y] of blocks.get(key)!)
+      for (let dx = -ring; dx <= ring; dx++)
+        for (let dy = -ring; dy <= ring; dy++) {
+          const tx = x + dx;
+          const ty = y + dy;
+          if (tx >= 0 && ty >= 0 && tx < n && ty < n && inArea.has(`${tx}/${ty}`))
+            loaded.set(`${tx}/${ty}`, [tx, ty]);
+        }
+    const nw = tileBox(bx * side, by * side);
+    const se = tileBox(bx * side + side - 1, by * side + side - 1);
+    out.push({
+      core: [
+        Math.max(area[0], nw[0]),
+        Math.max(area[1], se[1]),
+        Math.min(area[2], se[2]),
+        Math.min(area[3], nw[3]),
+      ],
+      tiles: [...loaded.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]),
+    });
+  }
+  return out;
 }
 
 /** Walk graphs kept built in memory. */
@@ -160,6 +257,34 @@ export class NetworkService {
   }
 
   /**
+   * Purpose: the tiles of an area within walking reach of the points (with the snap distance), as
+   * `walkGraphNear` loads them; all the area's tiles when they fit the limit.
+   */
+  nearTiles(
+    bbox: [number, number, number, number],
+    points: { lon: number; lat: number }[],
+    reachM: number,
+  ): [number, number][] {
+    const all = tilesFor(bbox);
+    if (all.length <= MAX_TILES) return all;
+    const inArea = new Set(all.map(([x, y]) => `${x}/${y}`));
+    const near = new Map<string, [number, number]>();
+    for (const p of points)
+      for (const [x, y] of tilesFor(stopsBbox([p], reachM + SNAP_MARGIN_M)))
+        if (inArea.has(`${x}/${y}`)) near.set(`${x}/${y}`, [x, y]);
+    return [...near.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  }
+
+  /** Purpose: the walk (or cycle) graph of one piece of a large area (`walkPieces`). */
+  pieceGraph(
+    piece: WalkPiece,
+    profile: "walk" | "cycle" = "walk",
+    projectId?: string,
+  ): Promise<Remote<WalkAnalysisWasm>> {
+    return this.graphOf(piece.tiles, profile, projectId);
+  }
+
+  /**
    * Purpose: the walk graph of the tiles, from the linked project's OpenStreetMap import when there is one
    * (Syria test M005: the agents' analyses read every tile from Overpass, though the project had imported its
    * streets).
@@ -204,17 +329,23 @@ export class NetworkService {
    * Purpose: the daily-needs destinations from OpenStreetMap inside a bounding box (15-minute city preset).
    * Side effects: fetches destination tiles (cached by the street network service).
    */
-  async destinations(bbox: [number, number, number, number]): Promise<DestinationPoint[]> {
-    const t = this.tileList(bbox);
+  async destinations(
+    bbox: [number, number, number, number],
+    tiles?: [number, number][],
+  ): Promise<DestinationPoint[]> {
+    const t = tiles ?? this.tileList(bbox);
     const seen = new Set<string>();
     const out: DestinationPoint[] = [];
-    for (const body of await Promise.all(t.map(([x, y]) => this.tiles.destinationTile(x, y)))) {
-      for (const d of (JSON.parse(body) as { destinations: DestinationPoint[] }).destinations) {
-        const [lon, lat] = d.lonlat;
-        if (seen.has(d.id) || lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3]) continue;
-        seen.add(d.id);
-        out.push(d);
-      }
+    // In batches, so an area measured in pieces (#M005) does not ask for hundreds of tiles at once.
+    for (let i = 0; i < t.length; i += 16) {
+      const bodies = await Promise.all(t.slice(i, i + 16).map(([x, y]) => this.tiles.destinationTile(x, y)));
+      for (const body of bodies)
+        for (const d of (JSON.parse(body) as { destinations: DestinationPoint[] }).destinations) {
+          const [lon, lat] = d.lonlat;
+          if (seen.has(d.id) || lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3]) continue;
+          seen.add(d.id);
+          out.push(d);
+        }
     }
     return out;
   }

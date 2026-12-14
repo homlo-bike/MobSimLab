@@ -30,6 +30,7 @@ import {
 import { engineErrorText } from "../../i18n/engine";
 import { draftGeoJson, ensureDraftLayers, removeLayersAndSources } from "../../geodata/draftRing";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { Notes } from "../railways/panelControls";
 
 const SRC = "regions";
 const FILL = "regions-fill";
@@ -755,6 +756,9 @@ function RegionForm({
           </label>
         );
       })}
+      <div className="mt-3 text-sm">
+        <Notes value={region.note} readOnly={!editable} onChange={(note) => onPatch({ note })} />
+      </div>
       {editable && (
         <button type="button" className="btn mt-4 min-h-10 text-red-700" onClick={onDelete}>
           {t("reg.delete")}

@@ -14,6 +14,7 @@ import type { DayTypeId } from "../../workspace/calendar";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { TimeInput } from "../railways/ServiceLinesPanel";
+import { Notes } from "../railways/panelControls";
 import { formatLength } from "./geojson";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -50,6 +51,8 @@ const CHIP: Record<Severity, string> = {
 /** Edits the panel can ask for; the editor applies them to the engine. */
 export interface PanelActions {
   setName: (name: string) => void;
+  /** The line's notes; undefined clears them. */
+  setNote: (note: string | undefined) => void;
   setColor: (color: string) => void;
   /** BRT lines: set how the busway is laid out. */
   setBrtLayout: (layout: BrtLayout) => void;
@@ -123,6 +126,8 @@ function clock(s: number): string {
 
 interface Props {
   lineName: string;
+  /** The planner's notes on the line (reasoning, sources). */
+  lineNote?: string;
   /** The line's colour (#rrggbb). */
   lineColor: string;
   /** BRT lines: how the busway is laid out. */
@@ -396,6 +401,7 @@ export function LinePanel(props: Props) {
           className="h-9 w-10 rounded border border-slate-300"
         />
       </div>
+      <Notes value={props.lineNote} onChange={a.setNote} />
       <div className="flex flex-col gap-1">
         <label className="flex flex-col gap-1">
           <span className="text-xs text-slate-600">{t("street.vehicle")}</span>
