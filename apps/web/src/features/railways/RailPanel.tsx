@@ -1,5 +1,6 @@
 import { ObjectComments } from "../comments/Comments";
 import { usePublishChecks } from "../../shell/checks";
+import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { ruleOfMessage } from "../../workspace/checkRules";
 import { useEngineText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
@@ -79,6 +80,8 @@ export function RailPanel(props: Props) {
     const layer = t(i.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2");
     return what ? `${layer} · ${what}` : layer;
   };
+  // What the last simulation replay found about the railway's lines, which their plan overlooked.
+  const simulation = planFindings(useSimulationFindings(), "rail:", t);
   // In a project the checks go to the notifications button in the top bar; on its own the panel lists them.
   const checksElsewhere = usePublishChecks(
     "rail",
@@ -92,6 +95,12 @@ export function RailPanel(props: Props) {
         ...(i.at || i.ref_id ? { onShow: () => a.showIssue(i.at, i.ref_id) } : {}),
         ...(ruleOfMessage(i.msg?.key) ? { rule: ruleOfMessage(i.msg?.key) } : {}),
         ...(i.accepted !== undefined ? { accepted: true } : {}),
+      })),
+      ...simulation.map((f) => ({
+        severity: "warning" as const,
+        text: f.text,
+        detail: f.detail,
+        ...(f.at ? { onShow: () => a.showIssue(f.at, null) } : {}),
       })),
     ],
   );
