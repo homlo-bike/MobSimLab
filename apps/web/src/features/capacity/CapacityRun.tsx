@@ -76,6 +76,7 @@ import { lineVehicleCount } from "./systemReplay";
 import type { ReplayInput } from "./replayBuild";
 import type { ReplayProblem } from "./replayFixes";
 import { ReplayChecks } from "./ReplayChecks";
+import { useSetSimulationFindings } from "./simulationFindings";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
@@ -209,6 +210,8 @@ export function CapacityRun({
   const [replayStopped, setReplayStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
   // What the checks found in the replay shown, and fixed (replayFixes.ts).
   const [replayProblems, setReplayProblems] = useState<ReplayProblem[]>([]);
+  // The same findings for the plan: the lines and timetables they come from show them too.
+  const setFindings = useSetSimulationFindings();
   // The railway as the last run in this browser loaded it, for its replay.
   const lastNetwork = useRef<NetworkSource | null>(null);
   const drawn = drawnProblem(railway);
@@ -928,6 +931,7 @@ export function CapacityRun({
     const out = await made(replayInput(net, replayFor.w, false));
     setReplayStopped(out.stopped ? { text: out.stopped.text, msg: out.stopped.msg } : null);
     setReplayProblems(out.problems);
+    setFindings(out.problems);
     if (!out.replay) throw new Error(t("capacity.replay.none"));
     return out.replay;
     // Made once per finished run: later edits to the settings do not change the run it replays.
@@ -972,6 +976,7 @@ export function CapacityRun({
     }
     const out = await made(replayInput(net, w, true));
     setReplayProblems(out.problems);
+    setFindings(out.problems);
     // Nothing runs in the period (a project with only railways and no train then, say): nothing to show, which
     // is no error (Webtop retest: a red "nothing to replay" error on opening a project).
     return out.replay;
