@@ -212,13 +212,13 @@ describe("own zones from GeoJSON", () => {
     expect(zones[0]!.name).toBe("Harbour");
     expect(zones[0]!.values).toEqual({ population: 1200, other_jobs: 300 });
     expect(zones[1]!.values).toEqual({ pupils: 40, cbd: true });
-    expect(notes).toEqual(["1 features were not polygons and were skipped."]);
+    expect(notes).toEqual(["1 non-polygon features skipped."]);
     const back = zonesFromGeoJson(zonesToGeoJson(zones)).zones;
     expect(back.map((z) => [z.id, z.values])).toEqual(zones.map((z) => [z.id, z.values]));
   });
 
   it("refuses files that are not polygon GeoJSON", () => {
-    expect(() => zonesFromGeoJson("nope")).toThrow(/not GeoJSON/);
+    expect(() => zonesFromGeoJson("nope")).toThrow(/Not a GeoJSON file/);
     expect(() => zonesFromGeoJson(JSON.stringify({ type: "FeatureCollection", features: [] }))).toThrow(
       /no GeoJSON/,
     );
@@ -295,7 +295,7 @@ describe("demand run input", () => {
       prefs: null,
     });
     expect(away.zones[0]!.population).toBe(0);
-    expect(inEnglish(away.notes).join(" ")).toMatch(/1 zones are beyond/);
+    expect(inEnglish(away.notes).join(" ")).toMatch(/1 zones are outside/);
     expect(inEnglish(away.notes).join(" ")).toMatch(/45 %/);
 
     const { bundle, summary } = makeBundle(est.zones, transitOf(network(), null), {
@@ -498,7 +498,7 @@ describe("Demand model section", () => {
     expect(sent.gbfsUrl).toBeUndefined();
     expect(sent.observed).toBeUndefined();
     expect(await screen.findByText("T1")).toBeTruthy();
-    expect(screen.getByText("Peak load an hour")).toBeTruthy();
+    expect(screen.getByText("Peak hourly load")).toBeTruthy();
     expect(screen.getByRole("table", { name: "Busiest stops" }).textContent).toContain("West");
     expect(screen.queryByRole("link", { name: /Download trip tables/ })).toBeNull();
   });
@@ -762,7 +762,7 @@ describe("demand model ridership in the project", () => {
     expect(get("total").ridership_daily).toEqual([70, 140, 280]);
     expect(out.stations["rail:T1"]).toEqual({ West: 120 });
     expect(out.stations["street:0"]).toEqual({ A: 20 });
-    expect(inEnglish(out.notes).at(-1)).toMatch(/demand model run .* \(uncalibrated\)/);
+    expect(inEnglish(out.notes).at(-1)).toMatch(/uncalibrated demand model run of /);
     // A run without any of the estimate's lines leaves it as it is.
     expect(withDemandRidership(est, { ...r, lines: { other: 5 } }, undefined)).toBe(est);
   });
@@ -793,9 +793,7 @@ describe("demand model ridership in the project", () => {
       stations: {},
     };
     const notes = inEnglish(withDemandRidership(est, out, undefined).notes);
-    expect(notes.at(-1)).toMatch(
-      /^Adjusted for frequency, not a full demand run: 1 lines .* elasticity of 0.5/,
-    );
+    expect(notes.at(-1)).toMatch(/^Adjusted for frequency on 1 lines \(elasticity 0.5\)/);
     // The library's central value is Levinson's +0.5.
     expect(paramValue("benefit.ridership.frequency_elasticity", "*", undefined)).toEqual([0.3, 0.5, 0.7]);
   });
@@ -842,10 +840,10 @@ describe("demand model ridership in the project", () => {
     await act(async () => {
       fireEvent.click(run);
     });
-    fireEvent.click(await screen.findByRole("button", { name: "Use this run for ridership" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Use this run" }));
     expect(onDoc).toHaveBeenLastCalledWith({ source: "auto", ridershipRun: "r1" });
     rerender(<DemandSection {...props} doc={{ source: "auto", ridershipRun: "r1" }} />);
-    fireEvent.click(screen.getByRole("button", { name: "Go back to the formula estimate" }));
+    fireEvent.click(screen.getByRole("button", { name: "Use formula estimate" }));
     expect(onDoc).toHaveBeenLastCalledWith({ source: "auto" });
   });
 });
@@ -860,7 +858,7 @@ describe("demand model calibration", () => {
       { kind: "stop", id: "Main St, north", value: 340 },
       { kind: "stop", id: "West", value: 12 },
     ]);
-    expect(errors[0]).toMatch(/Rows 4, 5 were left out/);
+    expect(errors[0]).toMatch(/Rows 4, 5 skipped/);
     expect(parseCountsCsv("line,T1,10").counts).toHaveLength(1);
   });
 

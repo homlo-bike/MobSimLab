@@ -275,7 +275,7 @@ describe("fare revenue table", () => {
       ),
     );
     expect(screen.getByRole("heading", { name: "Fare revenue" })).toBeTruthy();
-    expect(consoleText()).toMatch(/ridership estimate/);
+    expect(consoleText()).toMatch(/Waiting for ridership/);
   });
 
   it("shows the revenue per line and year, and saves the structure and fares in international dollars", () => {
@@ -294,10 +294,10 @@ describe("fare revenue table", () => {
         draws={40}
       />,
     );
-    expect(screen.getByText("Fare revenue, first year")).toBeTruthy();
+    expect(screen.getByText("First-year revenue")).toBeTruthy();
     expect(screen.getAllByText("M1").length).toBeGreaterThan(0);
     expect(screen.getByText(/No tariff zones yet/)).toBeTruthy();
-    const years = screen.getByRole("heading", { name: "Year by year, all lines" }).closest("section")!;
+    const years = screen.getByRole("heading", { name: "By year" }).closest("section")!;
     expect(within(years).getAllByRole("row")).toHaveLength(11);
 
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "distance" } });

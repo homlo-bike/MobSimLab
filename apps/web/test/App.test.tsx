@@ -511,8 +511,8 @@ describe("project workspace", () => {
     expect(groups.map((x) => x.textContent)).toEqual([
       "Summary",
       "Timetables",
-      "Construction and operating costs",
-      "Economic and social benefits",
+      "Costs",
+      "Benefits",
       "Demand model",
       "Fare revenue",
       "Appraisal",
@@ -527,21 +527,16 @@ describe("project workspace", () => {
         .map((x) => x.textContent),
     ).toEqual(["Overview", "Infrastructure quantities", "Service and fleet", "Energy and emissions"]);
 
-    fireEvent.click(group("Construction and operating costs"));
-    expect(group("Construction and operating costs").getAttribute("aria-current")).toBe("true");
+    fireEvent.click(group("Costs"));
+    expect(group("Costs").getAttribute("aria-current")).toBe("true");
     const costParts = within(tablesNav).getAllByRole("list", {
-      name: "Construction and operating costs",
+      name: "Costs",
     })[0]!;
     expect(
       within(costParts)
         .getAllByRole("button")
         .map((x) => x.textContent),
-    ).toEqual([
-      "Overview",
-      "Construction by infrastructure type",
-      "Operating cost a year",
-      "Prices and unit costs",
-    ]);
+    ).toEqual(["Overview", "Construction by type", "Yearly operating cost", "Prices and unit costs"]);
     expect(within(costParts).getByRole("button", { name: "Overview" }).getAttribute("aria-current")).toBe(
       "true",
     );

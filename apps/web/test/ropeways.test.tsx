@@ -225,7 +225,7 @@ describe("cable car lines in the tables", () => {
     const row = within(blocks).getAllByRole("row")[1]!;
     expect(row.textContent).toContain("C1 Qasioun cable car");
     expect(row.querySelectorAll("td")[3]!.textContent).toBe("24");
-    expect(screen.getAllByText(/A cabin leaves every 12 s in each direction/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/A cabin leaves every 12 s each way/).length).toBeGreaterThan(0);
     fireEvent.change(screen.getByRole("combobox", { name: "Day type" }), { target: { value: "sunday" } });
     expect(within(screen.getAllByRole("table")[0]!).getAllByRole("row")[1]!.textContent).toContain(
       "C1 Qasioun cable car",

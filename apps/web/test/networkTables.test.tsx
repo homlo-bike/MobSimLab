@@ -389,7 +389,7 @@ describe("network tables", () => {
     const service = await screen.findByRole("region", { name: "Service and fleet per line" });
     await waitFor(() =>
       expect(service.textContent).toMatch(
-        /No service figures yet: Ground heights did not load: Failed to fetch\. Without them the trains would run as if the line were flat, so no service was planned/,
+        /No service figures: Ground heights did not load: Failed to fetch\. Without them the trains would run as if the line were flat, so no service was planned/,
       ),
     );
     expect(screen.getByRole("region", { name: "Railway" }).textContent).toMatch(
@@ -448,7 +448,7 @@ describe("network tables", () => {
     const perHour = 1500 / r7.hoursPerWeekday;
     expect(within(service).getByRole("button", { name: /Riders per vehicle-hour/ })).toBeTruthy();
     expect(within(service).getByText(fmtQty(perHour))).toBeTruthy();
-    expect(within(service).getByText(/spot weak lines/)).toBeTruthy();
+    expect(within(service).getByText(/flag weak lines/)).toBeTruthy();
   });
 
   it("says when there is nothing to measure", () => {
@@ -508,7 +508,7 @@ describe("scenarios", () => {
         loadRail={loadRail}
       />,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     expect(within(table).getByText("Without the spur")).toBeTruthy();
     expect(within(table).getByText("Current design")).toBeTruthy();
     const row = () => within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
@@ -541,7 +541,7 @@ describe("scenarios", () => {
         notCalculated
       />,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     await new Promise((r) => setTimeout(r, 50));
     expect(spy).not.toHaveBeenCalled();
     const row = within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
@@ -577,7 +577,7 @@ describe("scenarios", () => {
         />
       </ScenariosContext.Provider>,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     expect(within(table).getByText("Base")).toBeTruthy();
     expect(within(table).getByText("With spur")).toBeTruthy();
     expect(within(table).getByText("On map")).toBeTruthy();
@@ -622,7 +622,7 @@ describe("street lines with parts of the route not found", () => {
       legs: line.view.legs.map((l, i) => (i === 0 ? { ...l, status: "error" as const, length_m: 0 } : l)),
     };
     render(<UnroutedNotice streetLines={{ lines: [{ ...line, view }] }} />);
-    const note = screen.getByRole("note", { name: "Some street line routes are not complete" });
+    const note = screen.getByRole("note", { name: "Incomplete street routes" });
     const row = within(note).getAllByRole("row")[1]!;
     expect(
       within(row)
