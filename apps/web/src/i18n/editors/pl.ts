@@ -1447,6 +1447,7 @@ export const editorsPl = {
   "kit.valuesFrom": "Wartości z założeń wtyczki {plugin} ({context}).",
   "kit.keptHere": "Rysunek jest przechowywany na tym urządzeniu.",
   "cable.defaultName": "Kolej linowa 1",
+  "cable.lineN": "Kolej linowa {n}",
   "cable.plugin": "Kolej linowa",
   "cable.engineFailed": "Nie udało się uruchomić zestawu kolei linowej: {error}",
   "cable.starting": "Uruchamianie zestawu kolei linowej…",

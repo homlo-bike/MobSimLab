@@ -1357,6 +1357,7 @@ export const editorsYo = {
   "kit.valuesFrom": "Àwọn iye wá láti àròsọ ohun-èlò àfikún {plugin} ({context}).",
   "kit.keptHere": "A tọ́jú àwòrán náà sórí ẹ̀rọ yìí.",
   "cable.defaultName": "Ọkọ̀ okùn 1",
+  "cable.lineN": "Ọkọ̀ okùn {n}",
   "cable.plugin": "ọkọ̀ okùn",
   "cable.engineFailed": "Ohun-èlò ọkọ̀ okùn kò bẹ̀rẹ̀: {error}",
   "cable.starting": "Ó ń bẹ̀rẹ̀ ohun-èlò ọkọ̀ okùn…",

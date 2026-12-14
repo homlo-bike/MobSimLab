@@ -1446,6 +1446,7 @@ export const editorsRu = {
   "kit.valuesFrom": "Значения взяты из допущений модуля «{plugin}» ({context}).",
   "kit.keptHere": "Чертёж хранится на этом устройстве.",
   "cable.defaultName": "Канатная дорога 1",
+  "cable.lineN": "Канатная дорога {n}",
   "cable.plugin": "канатная дорога",
   "cable.engineFailed": "Набор канатной дороги не запустился: {error}",
   "cable.starting": "Запуск набора канатной дороги…",

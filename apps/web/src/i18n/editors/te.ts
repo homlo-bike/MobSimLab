@@ -1386,6 +1386,7 @@ export const editorsTe = {
   "kit.valuesFrom": "విలువలు {plugin} ప్లగిన్ ఊహల నుండి ({context}).",
   "kit.keptHere": "చిత్రం ఈ పరికరంలో ఉంచబడుతుంది.",
   "cable.defaultName": "కేబుల్ కార్ 1",
+  "cable.lineN": "కేబుల్ కార్ {n}",
   "cable.plugin": "కేబుల్ కార్",
   "cable.engineFailed": "కేబుల్ కార్ కిట్ ప్రారంభం కాలేదు: {error}",
   "cable.starting": "కేబుల్ కార్ కిట్ ప్రారంభమవుతోంది…",

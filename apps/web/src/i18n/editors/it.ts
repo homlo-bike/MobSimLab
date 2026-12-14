@@ -1406,6 +1406,7 @@ export const editorsIt = {
   "kit.valuesFrom": "Valori dalle ipotesi del plugin {plugin} ({context}).",
   "kit.keptHere": "Il disegno è conservato su questo dispositivo.",
   "cable.defaultName": "Funivia 1",
+  "cable.lineN": "Funivia {n}",
   "cable.plugin": "Funivia",
   "cable.engineFailed": "Impossibile avviare il kit funivia: {error}",
   "cable.starting": "Avvio del kit funivia…",

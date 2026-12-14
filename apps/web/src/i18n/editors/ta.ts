@@ -1426,6 +1426,7 @@ export const editorsTa = {
   "kit.valuesFrom": "மதிப்புகள் {plugin} செருகுநிரலின் அனுமானங்களிலிருந்து ({context}).",
   "kit.keptHere": "வரைபடம் இந்தச் சாதனத்தில் வைக்கப்படுகிறது.",
   "cable.defaultName": "கேபிள் கார் 1",
+  "cable.lineN": "கேபிள் கார் {n}",
   "cable.plugin": "கேபிள் கார்",
   "cable.engineFailed": "கேபிள் கார் தொகுப்பு தொடங்கவில்லை: {error}",
   "cable.starting": "கேபிள் கார் தொகுப்பு தொடங்குகிறது…",

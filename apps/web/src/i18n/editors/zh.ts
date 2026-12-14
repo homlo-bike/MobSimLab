@@ -1286,6 +1286,7 @@ export const editorsZh = {
   "kit.valuesFrom": "数值来自 {plugin} 插件的假设（{context}）。",
   "kit.keptHere": "图纸保存在此设备上。",
   "cable.defaultName": "索道 1",
+  "cable.lineN": "索道 {n}",
   "cable.plugin": "索道",
   "cable.engineFailed": "索道工具包未能启动：{error}",
   "cable.starting": "正在启动索道工具包…",

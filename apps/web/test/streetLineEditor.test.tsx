@@ -762,7 +762,7 @@ describe("Street line saved with the project", () => {
     expect(line.view.points).toHaveLength(line.points.length);
   });
 
-  it("routes a line saved before routes were drawn in their lane again on opening, and saves it in its lane", async () => {
+  it("draws a line saved before routes were drawn in their lane in its lane on opening, and saves it with the first change (O17)", async () => {
     const engine = fakeEngine();
     const onSave = vi.fn();
     const { map } = fakeMap(15);
@@ -788,7 +788,13 @@ describe("Street line saved with the project", () => {
       ),
     );
     await waitFor(() => expect(engine.insertPoint).toHaveBeenCalledTimes(3));
+    // Opening it saves nothing (Webtop retest 14 Dec: Line 2 was saved v1 to v2 in its lane on opening).
+    await new Promise((r) => setTimeout(r, 30));
+    expect(onSave).not.toHaveBeenCalled();
+    // The planner's first change saves it, in its lane.
+    fireEvent.change(screen.getByLabelText(/Line name/i), { target: { value: "Harbour loop" } });
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]![0]).toMatchObject({ name: "Harbour loop" });
     expect(beforeLanes((onSave.mock.calls[0]![0] as SavedStreetLine).view)).toBe(false);
     // Opened again on a tab or tool switch, the map stays where it is.
     expect(fitBounds).not.toHaveBeenCalled();

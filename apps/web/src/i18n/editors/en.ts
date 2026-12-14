@@ -1419,6 +1419,7 @@ export const editorsEn = {
   "kit.valuesFrom": "Values come from the {plugin} plugin's assumptions ({context}).",
   "kit.keptHere": "The drawing is kept on this device.",
   "cable.defaultName": "Cable car 1",
+  "cable.lineN": "Cable car {n}",
   "cable.plugin": "cable car",
   "cable.engineFailed": "The cable car kit did not start: {error}",
   "cable.starting": "Starting the cable car kit…",

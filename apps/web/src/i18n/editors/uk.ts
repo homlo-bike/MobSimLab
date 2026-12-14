@@ -1447,6 +1447,7 @@ export const editorsUk = {
   "kit.valuesFrom": "Значення з припущень плагіна {plugin} ({context}).",
   "kit.keptHere": "Креслення зберігається на цьому пристрої.",
   "cable.defaultName": "Канатна дорога 1",
+  "cable.lineN": "Канатна дорога {n}",
   "cable.plugin": "Канатна дорога",
   "cable.engineFailed": "Не вдалося запустити набір канатної дороги: {error}",
   "cable.starting": "Запуск набору канатної дороги…",

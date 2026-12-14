@@ -1401,6 +1401,7 @@ export const editorsNl = {
   "kit.valuesFrom": "De waarden komen uit de aannames van de plug-in {plugin} ({context}).",
   "kit.keptHere": "De tekening wordt op dit apparaat bewaard.",
   "cable.defaultName": "Kabelbaan 1",
+  "cable.lineN": "Kabelbaan {n}",
   "cable.plugin": "kabelbaan",
   "cable.engineFailed": "De kabelbaankit is niet gestart: {error}",
   "cable.starting": "Kabelbaankit starten…",

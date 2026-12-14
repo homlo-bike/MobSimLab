@@ -1380,6 +1380,7 @@ export const editorsHi = {
   "kit.valuesFrom": "मान {plugin} प्लगइन की धारणाओं से हैं ({context})।",
   "kit.keptHere": "चित्र इस उपकरण पर रखा जाता है।",
   "cable.defaultName": "केबल कार 1",
+  "cable.lineN": "केबल कार {n}",
   "cable.plugin": "केबल कार",
   "cable.engineFailed": "केबल कार किट शुरू नहीं हुई: {error}",
   "cable.starting": "केबल कार किट शुरू हो रही है…",
