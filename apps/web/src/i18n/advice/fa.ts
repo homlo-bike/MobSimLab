@@ -39,7 +39,7 @@ export const adviceFa = {
   "advice.cap.pileUp": "{line}: تأخیرها انباشته می‌شوند و در پایان بازه هنوز به‌طور میانگین {late} است",
   "advice.cap.pileUpFix":
     "در ایستگاه‌های پایانی زمان جبرانی اضافه کنید، یا کمی کم‌تکرارتر اجرا کنید، تا قطار تأخیردار قطار بعدی را نگه ندارد.",
-  "advice.cap.full": "{line}: تقاضا {share} از جاها از {from} تا {to} است، {time}",
+  "advice.cap.full": "{line}: وسایل نقلیه از {from} تا {to} {share} پرند، {time}",
   "advice.cap.fullMore":
     "در این بازه {left} نفر جا می‌مانند. خط تا {n} قطار در ساعت در هر جهت را اجازه می‌دهد: پرتکرارتر اجرا کنید، یا قطارهای بلندتر به کار ببرید.",
   "advice.cap.fullLonger":

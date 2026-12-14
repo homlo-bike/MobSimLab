@@ -40,7 +40,7 @@ export const adviceEs = {
   "advice.cap.pileUp": "{line}: los retrasos se acumulan y aún son de {late} de media al terminar el periodo",
   "advice.cap.pileUpFix":
     "Añada tiempo de recuperación en las terminales, o circule algo menos a menudo, para que un tren retrasado no retenga al siguiente.",
-  "advice.cap.full": "{line}: la demanda es el {share} de las plazas de {from} a {to}, {time}",
+  "advice.cap.full": "{line}: los vehículos van al {share} de {from} a {to}, {time}",
   "advice.cap.fullMore":
     "{left} personas se quedan en tierra durante el periodo. La vía permite hasta {n} trenes por hora y sentido: circule más a menudo, o use trenes más largos.",
   "advice.cap.fullLonger":

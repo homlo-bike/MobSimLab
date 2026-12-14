@@ -39,7 +39,7 @@ export const adviceKo = {
   "advice.cap.pileUp": "{line}: 지연이 누적되어 시간대가 끝날 때도 평균 {late} 남아 있습니다",
   "advice.cap.pileUpFix":
     "종착역에 회복 시간을 더하거나 운행을 조금 줄여, 늦은 열차가 다음 열차를 붙잡지 않게 하세요.",
-  "advice.cap.full": "{line}: {from}–{to} 구간 수요는 좌석의 {share}, {time}",
+  "advice.cap.full": "{line}: {from}에서 {to}까지 차량 혼잡도 {share}, {time}",
   "advice.cap.fullMore":
     "이 시간대에 {left}명이 타지 못하고 남습니다. 선로는 방향별 시간당 최대 {n}회 운행을 허용합니다. 더 자주 운행하거나 더 긴 열차를 쓰세요.",
   "advice.cap.fullLonger":

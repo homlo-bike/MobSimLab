@@ -41,7 +41,7 @@ export const adviceZu = {
     "{line}: ukubambezeleka kuyanqwabelana futhi kusengu-{late} ngokwesilinganiso uma isikhathi siphela",
   "advice.cap.pileUpFix":
     "Engeza isikhathi sokululama eziteshini zokugcina, noma uqhube kancane kancane, ukuze isitimela esibambezelekile singabambi esilandelayo.",
-  "advice.cap.full": "{line}: isidingo singu-{share} wezindawo kusuka ku-{from} kuya ku-{to}, {time}",
+  "advice.cap.full": "{line}: izimoto zigcwele u-{share} kusuka ku-{from} kuya ku-{to}, {time}",
   "advice.cap.fullMore":
     "Abantu abangu-{left} basala ngemuva kulesi sikhathi. Ujantshi uvumela izitimela ezifika ku-{n} ngehora ohlangothini ngalunye: qhuba kaningi, noma usebenzise izitimela ezinde.",
   "advice.cap.fullLonger":

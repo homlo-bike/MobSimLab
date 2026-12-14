@@ -38,7 +38,7 @@ export const adviceBn = {
   "advice.cap.pileUp": "{line}: দেরি জমে যায় এবং সময়ের শেষে গড়ে এখনও {late}",
   "advice.cap.pileUpFix":
     "টার্মিনালে রিকভারি সময় যোগ করুন, বা একটু কম চালান, যাতে একটি দেরির ট্রেন পরেরটিকে আটকে না রাখে।",
-  "advice.cap.full": "{line}: {from} থেকে {to} পর্যন্ত চাহিদা আসনের {share}, {time}",
+  "advice.cap.full": "{line}: {from} থেকে {to} পর্যন্ত যানবাহন {share} ভরা, {time}",
   "advice.cap.fullMore":
     "এই সময়ে {left} জন পিছনে থেকে যায়। ট্র্যাক প্রতি দিকে ঘণ্টায় {n}টি পর্যন্ত ট্রেন চালাতে দেয়: বেশি বার চালান, বা লম্বা ট্রেন ব্যবহার করুন।",
   "advice.cap.fullLonger":

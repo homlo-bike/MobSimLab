@@ -40,7 +40,7 @@ export const adviceVi = {
   "advice.cap.pileUp": "{line}: trễ tích tụ và cuối khoảng vẫn còn trung bình {late}",
   "advice.cap.pileUpFix":
     "Thêm thời gian hồi phục ở ga cuối, hoặc chạy thưa hơn một chút, để một tàu trễ không giữ chân tàu sau.",
-  "advice.cap.full": "{line}: nhu cầu bằng {share} số chỗ từ {from} đến {to}, {time}",
+  "advice.cap.full": "{line}: phương tiện đầy {share} từ {from} đến {to}, {time}",
   "advice.cap.fullMore":
     "{left} người bị bỏ lại trong khoảng này. Đường ray cho phép tối đa {n} tàu mỗi giờ mỗi hướng: chạy dày hơn, hoặc dùng tàu dài hơn.",
   "advice.cap.fullLonger":

@@ -39,7 +39,7 @@ export const adviceYo = {
   "advice.cap.pileUp": "{line}: ìdádúró ń kó jọ, ó sì ṣì jẹ́ {late} ní àròpín nígbà tí àkókò bá parí",
   "advice.cap.pileUpFix":
     "Fi àkókò ìmúpadàbọ̀sípò kún un ní àwọn ibùdó ìparí, tàbí máa lọ díẹ̀ díẹ̀, kí ọkọ̀ tó pẹ́ má bàa dá èyí tó kàn dúró.",
-  "advice.cap.full": "{line}: ìbéèrè jẹ́ {share} àwọn àyè láti {from} sí {to}, {time}",
+  "advice.cap.full": "{line}: àwọn ọkọ̀ kún {share} láti {from} sí {to}, {time}",
   "advice.cap.fullMore":
     "Ènìyàn {left} ló ń kù sẹ́yìn ní àkókò yìí. Ojú-irin gba tó ọkọ̀ {n} láàárín wákàtí kan ní ìhà kọ̀ọ̀kan: máa lọ lóòrèkóòrè, tàbí lo ọkọ̀ ojú-irin tó gùn jù.",
   "advice.cap.fullLonger":

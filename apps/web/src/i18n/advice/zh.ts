@@ -36,7 +36,7 @@ export const adviceZh = {
   "advice.cap.nearNote": "目前仍可运行，但已几乎没有加车的余地。",
   "advice.cap.pileUp": "{line}：延误不断累积，时段结束时平均仍有 {late}",
   "advice.cap.pileUpFix": "在终点站增加恢复时间，或略微降低发车频率，避免一列晚点的列车拖住下一列。",
-  "advice.cap.full": "{line}：{from} 至 {to} 的需求为座位的 {share}，{time}",
+  "advice.cap.full": "{line}：从 {from} 到 {to} 车辆满载率 {share}，{time}",
   "advice.cap.fullMore":
     "该时段共有 {left} 人上不了车。线路每方向每小时最多可开行 {n} 列：提高频率，或使用更长的列车。",
   "advice.cap.fullLonger": "该时段共有 {left} 人上不了车。如线路允许请提高频率，或使用更长的车辆。",

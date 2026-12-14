@@ -39,7 +39,7 @@ export const adviceHi = {
   "advice.cap.pileUp": "{line}: देरी जमा होती है और अवधि के अंत में औसतन अब भी {late} है",
   "advice.cap.pileUpFix":
     "टर्मिनलों पर रिकवरी समय जोड़ें, या थोड़ा कम बार चलाएँ, ताकि एक देर से चलती ट्रेन अगली को न रोके।",
-  "advice.cap.full": "{line}: {from} से {to} तक माँग स्थानों की {share} है, {time}",
+  "advice.cap.full": "{line}: {from} से {to} तक वाहन {share} भरे हैं, {time}",
   "advice.cap.fullMore":
     "इस अवधि में {left} लोग पीछे छूट जाते हैं। ट्रैक हर दिशा में प्रति घंटा {n} ट्रेनों तक की अनुमति देता है: अधिक बार चलाएँ, या लंबी ट्रेनें लगाएँ।",
   "advice.cap.fullLonger":

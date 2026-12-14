@@ -40,7 +40,7 @@ export const adviceTr = {
   "advice.cap.pileUp": "{line}: gecikmeler birikiyor ve dönem sonunda ortalama hâlâ {late}",
   "advice.cap.pileUpFix":
     "Son istasyonlarda telafi süresi ekleyin ya da biraz daha seyrek çalıştırın ki geciken bir tren sonrakini tutmasın.",
-  "advice.cap.full": "{line}: {from} ile {to} arasında talep, yerlerin {share} kadarı, {time}",
+  "advice.cap.full": "{line}: araçlar {from} ile {to} arasında {share} dolu, {time}",
   "advice.cap.fullMore":
     "Dönem boyunca {left} kişi geride kalıyor. Hat her yönde saatte {n} trene kadar izin veriyor: daha sık çalıştırın ya da daha uzun trenler kullanın.",
   "advice.cap.fullLonger":

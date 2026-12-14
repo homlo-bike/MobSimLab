@@ -170,7 +170,7 @@ describe("system test advice", () => {
     expect(titles[0]).toBe("M1: trips that do not fit on the track: 3");
     expect(titles).toContain("M2: delays pile up and are still 4.0 min on average when the period ends");
     const full = fs.find((f) => f.key === "full:rail:M1")!;
-    expect(full.title).toBe("M1: demand is 150 % of the places from A to B, 08:00–09:00");
+    expect(full.title).toBe("M1: vehicles are 150 % full from A to B, 08:00–09:00");
     expect(full.advice).toMatch(/^1,500 people are left behind/);
     expect(full.at![0]).toBeCloseTo(36.01, 9);
     expect(full.at![1]).toBeCloseTo(33.01, 9);

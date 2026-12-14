@@ -39,7 +39,7 @@ export const adviceMr = {
   "advice.cap.pileUp": "{line}: उशीर साचत जातो आणि कालावधीच्या शेवटी सरासरी अजून {late} आहे",
   "advice.cap.pileUpFix":
     "टर्मिनलवर भरपाईचा वेळ जोडा, किंवा थोडे कमी वेळा चालवा, म्हणजे उशिरा गाडी पुढच्या गाडीला अडवणार नाही.",
-  "advice.cap.full": "{line}: {from} ते {to} मागणी जागांच्या {share} आहे, {time}",
+  "advice.cap.full": "{line}: {from} ते {to} वाहने {share} भरलेली, {time}",
   "advice.cap.fullMore":
     "या कालावधीत {left} लोक मागे राहतात. रूळ प्रत्येक दिशेत तासाला {n} गाड्यांपर्यंत परवानगी देतो: अधिक वेळा चालवा, किंवा लांब गाड्या वापरा.",
   "advice.cap.fullLonger":

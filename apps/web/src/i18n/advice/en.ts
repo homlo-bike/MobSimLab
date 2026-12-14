@@ -41,7 +41,7 @@ export const adviceEn = {
   "advice.cap.pileUp": "{line}: delays pile up and are still {late} on average when the period ends",
   "advice.cap.pileUpFix":
     "Add recovery time at the terminals, or run slightly less often, so that a late train does not hold up the next one.",
-  "advice.cap.full": "{line}: demand is {share} of the places from {from} to {to}, {time}",
+  "advice.cap.full": "{line}: vehicles are {share} full from {from} to {to}, {time}",
   "advice.cap.fullMore":
     "{left} people are left behind over the period. The track allows up to {n} trains an hour each way: run more often, or use longer trains.",
   "advice.cap.fullLonger":

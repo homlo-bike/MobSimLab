@@ -40,7 +40,7 @@ export const adviceNl = {
     "{line}: vertragingen stapelen zich op en zijn aan het eind van de periode gemiddeld nog {late}",
   "advice.cap.pileUpFix":
     "Voeg buffertijd toe op de eindpunten, of rijd iets minder vaak, zodat een te late trein de volgende niet ophoudt.",
-  "advice.cap.full": "{line}: de vraag is {share} van de plaatsen van {from} tot {to}, {time}",
+  "advice.cap.full": "{line}: voertuigen zijn voor {share} vol van {from} tot {to}, {time}",
   "advice.cap.fullMore":
     "{left} mensen blijven in de periode achter. Het spoor laat tot {n} treinen per uur per richting toe: rijd vaker, of gebruik langere treinen.",
   "advice.cap.fullLonger":
