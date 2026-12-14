@@ -680,7 +680,7 @@ describe("cost tables", () => {
     const byLine = screen.getByRole("region", { name: "Per line" });
     expect(within(byLine).getByText("M1")).toBeTruthy();
     expect(within(byLine).getByText("Route 7")).toBeTruthy();
-    const build = screen.getByRole("region", { name: "Construction by infrastructure type" });
+    const build = screen.getByRole("region", { name: "Construction by type" });
     expect(within(build).getByText("Tunnel, bored (TBM)")).toBeTruthy();
     expect(within(build).getByText("Ramp between levels")).toBeTruthy();
 
@@ -752,7 +752,7 @@ describe("cost tables", () => {
       />,
     );
     await waitFor(() => expect(screen.getAllByText(/CHF/).length).toBeGreaterThan(3));
-    expect(await screen.findByText(/at 0\.9783 CHF per EUR/)).toBeTruthy();
+    expect(await screen.findByText(/CHF at 0\.9783 per EUR/)).toBeTruthy();
     expect(screen.queryAllByText(/€/)).toHaveLength(0);
     // The benefit tables get the estimate in CHF and the factor from EUR.
     await waitFor(() => expect(onEstimate.mock.lastCall?.[1].currency).toBe("CHF"));
@@ -779,7 +779,7 @@ describe("cost tables", () => {
       fireEvent.focus(within(chart).getAllByRole("img")[0]!);
       expect(screen.getByRole("tooltip").textContent).toContain("Track and structures");
     });
-    expect(screen.getByRole("figure", { name: "Construction cost by infrastructure type" })).toBeTruthy();
+    expect(screen.getByRole("figure", { name: "Construction by type" })).toBeTruthy();
 
     // Sort lines by name: A–Z, then Z–A.
     const byLine = screen.getByRole("region", { name: "Per line" });
@@ -794,7 +794,7 @@ describe("cost tables", () => {
     expect(names()).toEqual(["Route 7", "M1"]);
 
     // Item lists start closed; a group opens on its own and with "Expand all"; a mode closes.
-    const build = screen.getByRole("region", { name: "Construction by infrastructure type" });
+    const build = screen.getByRole("region", { name: "Construction by type" });
     expect(within(build).queryByText("Main, double track")).toBeNull();
     fireEvent.click(within(build).getByRole("button", { name: /Tunnel, bored \(TBM\)/ }));
     expect(within(build).getByText("Main, double track")).toBeTruthy();
