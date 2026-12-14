@@ -145,6 +145,8 @@ export const roadIg = {
     "A naghị agbaso ụzọ ọpụpụ n'ụlọ ụgbọ ({why}); ụgbọ ya na-eji ụzọ kacha mkpụmkpụ",
   "road.note.pullInNotFollowed":
     "A naghị agbaso ụzọ nlọghachi n'ụlọ ụgbọ ({why}); ụgbọ ya na-eji ụzọ kacha mkpụmkpụ",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Enweghị ụlọ ụgbọ: ụgbọ ya na-amalite ma na-akwụsị n'okporo ụzọ",
   "road.note.noSlot": "Ụgbọ {n} enweghị ebe n'ụlọ ụgbọ: ọ na-amalite n'ọnụ ụzọ ụlọ ụgbọ",
   "road.note.cannotLeave": "Ụgbọ {n} enweghị ike ịpụ n'ụlọ ụgbọ ya: ọ na-amalite n'okporo ụzọ",

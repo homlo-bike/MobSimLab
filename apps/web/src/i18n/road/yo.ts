@@ -143,6 +143,8 @@ export const roadYo = {
     "Ọkọ̀ ẹ̀yìn {n} dúró fún ju ìṣẹ́jú {min} lọ, a sì yọ wọ́n kúrò nínú ìrìnnà láti tú súnkẹrẹ-fàkẹrẹ; ó lè jẹ́ pé ọkọ̀ pọ̀ lójú òpópónà ju ohun tí wọ́n lè gbé lọ",
   "road.note.pullOutNotFollowed": "A kò tẹ̀lé ọ̀nà ìjáde láti ibùdó ({why}); àwọn ọkọ̀ rẹ̀ ń gba ọ̀nà tó kúrú jù",
   "road.note.pullInNotFollowed": "A kò tẹ̀lé ọ̀nà ìpadà sí ibùdó ({why}); àwọn ọkọ̀ rẹ̀ ń gba ọ̀nà tó kúrú jù",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Kò sí ibùdó: àwọn ọkọ̀ rẹ̀ ń bẹ̀rẹ̀ wọ́n sì ń parí lójú òpópónà",
   "road.note.noSlot": "Ọkọ̀ {n} kò ní àyè ní ibùdó: ó ń bẹ̀rẹ̀ ní ẹnu ọ̀nà ibùdó",
   "road.note.cannotLeave": "Ọkọ̀ {n} kò lè jáde kúrò ní ibùdó rẹ̀: ó ń bẹ̀rẹ̀ lójú òpópónà",

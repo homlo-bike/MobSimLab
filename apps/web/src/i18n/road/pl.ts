@@ -146,6 +146,8 @@ export const roadPl = {
     "Trasa wyjazdu z zajezdni nie jest stosowana ({why}); pojazdy jadą najkrótszą drogą",
   "road.note.pullInNotFollowed":
     "Trasa zjazdu do zajezdni nie jest stosowana ({why}); pojazdy jadą najkrótszą drogą",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Brak zajezdni: pojazdy zaczynają i kończą na ulicy",
   "road.note.noSlot": "Pojazd {n} nie ma miejsca w zajezdni: zaczyna przy wjeździe do zajezdni",
   "road.note.cannotLeave": "Pojazd {n} nie może wyjechać z zajezdni: zaczyna na ulicy",

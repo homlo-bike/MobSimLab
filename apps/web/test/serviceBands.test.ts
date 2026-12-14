@@ -260,6 +260,7 @@ describe("night band in the simulator", () => {
     const { departures } = await import("../src/features/capacity/streetRun");
     const line = {
       timing: { headwayMin: 10, offPeakHeadwayMin: 20, firstMin: 300, lastMin: 1440, night },
+      view: { points: [] },
     } as never;
     expect(lineDepartures(line, 23 * H, 25 * H)).toEqual([23, 23.5, 24, 24.5].map((h) => h * H));
     expect(departures(line, 23 * H, 25 * H, day).map((d) => d.headway)).toEqual([1800, 1800, 1800, 1800]);

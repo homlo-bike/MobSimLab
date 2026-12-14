@@ -24,6 +24,7 @@ import {
   STREET_RUN_DEFAULTS,
   streetStops,
   triangular,
+  turnSteps,
 } from "../src/features/capacity/streetRun";
 import { REPLAY_FRAME_S, streetVehicles, systemReplay } from "../src/features/capacity/systemReplay";
 import type { RailReplay } from "../src/features/capacity/types";
@@ -693,5 +694,63 @@ describe("replay of the system test", () => {
         const onMeridian = [8.5, 8.51, 8.52, 8.53].some((m) => Math.abs(x - m) < 1e-6);
         expect(onNorth || onMeridian, `${v.id} at ${t}: ${x}, ${y}`).toBe(true);
       }
+  });
+});
+
+describe("short trips in the system test and its replay", () => {
+  /** The bus line with every 2nd trip turning at B, back from D after a 2 min move. */
+  const shortBus = (): SavedStreetLine => {
+    const line = bus();
+    const route = { coords: [], length_m: 800, time_s: 120, status: "ok" as const };
+    return {
+      ...line,
+      timing: { ...line.timing, shortTurns: [{ turnAt: 1, backFrom: 3, trips: { every: 2 }, route }] },
+    };
+  };
+
+  it("runs as far as the turn stop, waits there, and comes back from the other stop without the far end", () => {
+    const line = shortBus();
+    const steps = turnSteps(line, circuit(line)!, line.timing.shortTurns![0]!)!;
+    expect(steps.map((s) => s.name)).toEqual(["B", "C", "D", "A"]);
+    // B is an end for the short trip: dwell and layover, and it waits for its departure there.
+    expect(steps[0]).toMatchObject({ end: true, stop_s: 20 + 300 });
+    expect(steps[1]!.skip).toBe(true);
+    // The move to D takes the turn's routed time, without traffic.
+    expect(steps[2]).toMatchObject({ free_s: 120, traffic_s: 0 });
+    // A turn whose stop comes after the other does not fit: its trips run it all.
+    expect(turnSteps(line, circuit(line)!, { turnAt: 3, backFrom: 1, trips: { every: 2 } })).toBeNull();
+  });
+
+  it("gives every 2nd departure the short turn and runs it in the network test", () => {
+    const line = shortBus();
+    const deps = departures(line, 7 * H, 9 * H);
+    expect(deps.filter((d) => d.turn === 0).length).toBe(Math.floor(deps.length / 2));
+    const trips = networkTrips([{ line, index: 0 }], params).get(0)!;
+    const short = trips.filter((t) => t.turn === 0);
+    const whole = trips.filter((t) => t.turn === null);
+    expect(short.length).toBeGreaterThan(0);
+    expect(whole.length).toBeGreaterThan(0);
+    for (const t of short) {
+      // Never at C; at B until its departure there (5 min of running, dwell and layover after its start).
+      expect(Number.isNaN(t.arrive[1]!)).toBe(true);
+      expect(t.depart[0]!).toBeGreaterThanOrEqual(t.at + 300 + 20 + 300 - 1e-6);
+      expect(t.arrive[2]!).toBeGreaterThanOrEqual(t.depart[0]! + 120 - 1e-6);
+    }
+    for (const t of whole) expect(Number.isFinite(t.arrive[1]!)).toBe(true);
+    const r = runStreetLine(line, 0, params)!;
+    expect(r.trips).toBe(deps.length);
+    expect(r.punctuality).toBeGreaterThan(0);
+  });
+
+  it("shows the short trips in the replay without a call at the far end", () => {
+    const line = shortBus();
+    const begin = params.from_s - params.warmup_s;
+    const frames = Math.floor((params.to_s + params.recovery_s - begin) / REPLAY_FRAME_S) + 1;
+    const vs = streetVehicles(line, 0, 0, params, begin, frames, { planned: true });
+    const plain = streetVehicles(bus(), 0, 0, params, begin, frames, { planned: true });
+    const calls = (v: (typeof vs)[number]) => (v.st ?? []).length / 4;
+    // Short trips call at two stops on the way instead of three.
+    expect(vs.reduce((a, v) => a + calls(v), 0)).toBeLessThan(plain.reduce((a, v) => a + calls(v), 0));
+    for (const v of vs) expect(v.s.every(Number.isFinite)).toBe(true);
   });
 });

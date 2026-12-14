@@ -186,6 +186,15 @@ export function plannedTrips(
   return [...regular, ...extra].sort((a, b) => a.at - b.at);
 }
 
+/** Purpose: the short turns that fit a route (`validShortTurn`), in the order its trips name them (`plannedTrips`). */
+export function fittingTurns(
+  points: readonly { kind: string }[],
+  turns: readonly ShortTurn[] | undefined,
+): ShortTurn[] {
+  const isStop = points.map((p) => p.kind !== "via");
+  return (turns ?? []).filter((s) => validShortTurn(s, isStop));
+}
+
 /** Purpose: the short turns whose trips are usable (every 2nd to 4th, or a window that is not empty). */
 export function tripsOfTurns(turns: readonly ShortTurn[] | undefined): ShortTurn[] {
   return (turns ?? []).filter((s) => validTrips(s.trips));

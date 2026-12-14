@@ -147,6 +147,8 @@ export const roadMr = {
     "डेपोतून बाहेर पडण्याचा मार्ग पाळला जात नाही ({why}); त्याची वाहने सर्वात लहान मार्ग घेतात",
   "road.note.pullInNotFollowed":
     "डेपोत परतण्याचा मार्ग पाळला जात नाही ({why}); त्याची वाहने सर्वात लहान मार्ग घेतात",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "डेपो नाही: त्याची वाहने रस्त्यावर सुरू आणि संपतात",
   "road.note.noSlot": "वाहन {n} साठी डेपोत जागा नाही: ते डेपोच्या प्रवेशद्वारापासून सुरू होते",
   "road.note.cannotLeave": "वाहन {n} आपल्या डेपोतून बाहेर पडू शकत नाही: ते रस्त्यावर सुरू होते",

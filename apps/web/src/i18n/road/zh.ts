@@ -137,6 +137,8 @@ export const roadZh = {
     "{n} 辆背景车辆停滞超过 {min} 分钟，已移出交通以疏解拥堵；街道的车流可能超出其通行能力",
   "road.note.pullOutNotFollowed": "未按出场路线行驶（{why}）；其车辆走最短路径",
   "road.note.pullInNotFollowed": "未按回场路线行驶（{why}）；其车辆走最短路径",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "没有车场：其车辆在街道上开始和结束",
   "road.note.noSlot": "车辆 {n} 在车场中没有停车位：从车场出入口出发",
   "road.note.cannotLeave": "车辆 {n} 无法驶出车场：从街道上出发",

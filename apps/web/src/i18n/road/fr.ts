@@ -148,6 +148,8 @@ export const roadFr = {
     "Le trajet de sortie du dépôt n’est pas suivi ({why}) ; ses véhicules prennent le chemin le plus court",
   "road.note.pullInNotFollowed":
     "Le trajet de rentrée au dépôt n’est pas suivi ({why}) ; ses véhicules prennent le chemin le plus court",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Pas de dépôt : ses véhicules commencent et finissent dans la rue",
   "road.note.noSlot": "Le véhicule {n} n’a pas de place au dépôt : il part de l’entrée du dépôt",
   "road.note.cannotLeave": "Le véhicule {n} ne peut pas quitter son dépôt : il part de la rue",
