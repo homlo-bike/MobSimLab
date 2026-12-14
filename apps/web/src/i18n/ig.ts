@@ -304,6 +304,9 @@ export const ig: Messages = {
   "drawing.benefits": "usoro uru",
   "drawing.regions": "mpaghara",
 
+  "drawing.population_import": "mbubata ọnụọgụ ndị mmadụ",
+
+  "drawing.population_upload": "faịlụ ọnụọgụ ndị mmadụ",
   "tab.label": "Ọrụ",
   "tab.simulator": "Ihe ịṅomi",
   "tab.create": "Mepụta",

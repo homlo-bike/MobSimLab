@@ -12,6 +12,8 @@ export const geodataPl = {
   "data.imported": "Zaimportowano {date}",
   "data.dataDate": "dane z {date}",
   "data.outside": "Rysunek wychodzi teraz poza zaimportowany obszar. Odśwież, aby zaimportować nowy obszar.",
+  "data.mainRoadsOnly":
+    "W {n} częściach obszaru o pełnej szczegółowości zaimportowane dane mapy mają tylko drogi główne: {list}. Zaimportuj tam pełniejszy plik.",
   "data.method": "Pobierz dane z",
   "data.method.overpass": "Overpass (obszary do {max} km²)",
   "data.method.geofabrik": "Geofabrik",

@@ -649,7 +649,8 @@ describe("noise map in the GIS tab", () => {
       progress: { receivedBytes: 120e6, totalBytes: 300e6 },
     };
     const fetchPeople = vi.fn(async () => (fetchPeople.mock.calls.length < 2 ? loading : READY));
-    const ready = setup(undefined, fetchPeople, RESULT, { popWaitMs: 60_000, popPollMs: 5 });
+    // The download line stands until the next ask, long enough to be read on a slow machine.
+    const ready = setup(undefined, fetchPeople, RESULT, { popWaitMs: 60_000, popPollMs: 300 });
     fireEvent.click(screen.getByRole("button", { name: "Compute noise map" }));
     expect(await screen.findByText(/population grid of DEU to the server: 120 of 300 MB/)).toBeTruthy();
     await waitFor(() => expect(ready.estimate).toHaveBeenCalled());

@@ -68,10 +68,27 @@ export interface LayerDetails {
 }
 
 /** How the server reads an uploaded file. */
+/** How points spread their people and count households (plan for bug O89). */
+export interface PointOptions {
+  /** Metres each point's people are spread over, on buildings where the map data has them (0: the cell). */
+  spreadM?: number;
+  /** Column giving a point's own spread radius, metres. */
+  radiusField?: string;
+  /** People per household, when the people column gives households. */
+  householdSize?: number;
+}
+
 export type FileOptions =
   | { format: "geotiff"; values: "count" | "density_km2"; clipToArea: boolean; crs?: string }
-  | { format: "geojson"; peopleField: string; zoneField?: string; crs?: string }
-  | { format: "csv"; mode: "points"; lonField: string; latField: string; peopleField: string; crs?: string }
+  | ({ format: "geojson"; peopleField: string; zoneField?: string; crs?: string } & PointOptions)
+  | ({
+      format: "csv";
+      mode: "points";
+      lonField: string;
+      latField: string;
+      peopleField: string;
+      crs?: string;
+    } & PointOptions)
   | { format: "csv"; mode: "zones"; zoneField: string; peopleField: string; zonesLayerId: string };
 
 /** A layer, or a layer minus another, on a lattice: values per cell, rows from the south. */

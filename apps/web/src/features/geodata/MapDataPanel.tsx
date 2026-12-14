@@ -416,6 +416,14 @@ export function MapDataPanel({
             </p>
           )}
           {missingLine("osm", osm?.current ?? null)}
+          {!!osm?.current?.stats.mainRoadsOnly?.length && (
+            <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {t("data.mainRoadsOnly", {
+                n: num(osm.current.stats.mainRoadsOnly.length),
+                list: tileList(osm.current.stats.mainRoadsOnly),
+              })}
+            </p>
+          )}
           {lastProblem(osm?.latest ?? null, osm?.current ?? null)}
           {runningLine(osm?.latest ?? null)}
           {status.canImport && status.area && !importBusy(osm?.latest) && (
@@ -662,4 +670,15 @@ export function MapDataPanel({
   );
 
   return panel ? createPortal(body, panel) : body;
+}
+
+/** Purpose: tiles "w,s,e,n" as a short list, three decimals, the first five and "…" after them. */
+export function tileList(tiles: readonly string[]): string {
+  const shown = tiles.slice(0, 5).map((t) =>
+    t
+      .split(",")
+      .map((v) => Number(v).toFixed(3))
+      .join(","),
+  );
+  return shown.join("; ") + (tiles.length > 5 ? " …" : "");
 }

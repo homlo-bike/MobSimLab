@@ -12,6 +12,8 @@ export const geodataKk = {
   "data.imported": "Импортталды: {date}",
   "data.dataDate": "{date} күнгі деректер",
   "data.outside": "Сызба енді импортталған аумақтан шығып тұр. Жаңа аумақты импорттау үшін жаңартыңыз.",
+  "data.mainRoadsOnly":
+    "Толық егжей-тегжейлі аумақтың {n} бөлігінде импортталған карта деректерінде тек негізгі жолдар бар: {list}. Онда толығырақ файлды импорттаңыз.",
   "data.method": "Деректерді қайдан алу",
   "data.method.overpass": "Overpass ({max} км² дейінгі аумақтар)",
   "data.method.geofabrik": "Geofabrik",

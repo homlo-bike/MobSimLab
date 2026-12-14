@@ -1,7 +1,7 @@
 import { sql } from "kysely";
 import type { Database } from "../db/database";
 import type { Bbox } from "../projects/project-area";
-import { ringAreaM2 } from "./uploads";
+import { MAX_SPREAD_M, ringAreaM2 } from "./uploads";
 
 /**
  * Population layers on a regular longitude and latitude lattice, for the readers that expect a grid (the
@@ -152,29 +152,129 @@ export function addFeature(
   for (const k of hits) l.people[k] = l.people[k]! + people / total;
 }
 
+/** Metres per degree of latitude (and of longitude at the equator). */
+const M_PER_DEG = 111_320;
+
 /**
- * Purpose: a stored population layer on a lattice of cell size `d` degrees over a box.
- * Side effects: reads the layer's features that touch the box.
+ * Purpose: add a point's people to the lattice cells whose centre lies within `radiusM` of it (bug O89): in
+ * proportion to the building area of each cell where any of them has buildings, evenly otherwise. Cells outside
+ * the lattice take their share too, so a box never counts more than its share. A radius smaller than a cell gives
+ * the cell holding the point.
+ * Inputs: the lattice, the point, its radius and people, and building area per cell ("i,j" of the lattice,
+ * cells outside it included).
+ */
+export function spreadPoint(
+  l: Lattice,
+  px: number,
+  py: number,
+  radiusM: number,
+  people: number,
+  buildings: ReadonlyMap<string, number>,
+): void {
+  if (!(people > 0)) return;
+  const mx = M_PER_DEG * Math.max(0.01, Math.cos((py * Math.PI) / 180));
+  const ci = Math.floor((px - l.x0) / l.dx);
+  const cj = Math.floor((py - l.y0) / l.dy);
+  const ri = Math.ceil(radiusM / (mx * l.dx));
+  const rj = Math.ceil(radiusM / (M_PER_DEG * l.dy));
+  const cells: [number, number, number][] = [];
+  let built = 0;
+  for (let j = cj - rj; j <= cj + rj; j++)
+    for (let i = ci - ri; i <= ci + ri; i++) {
+      const dx = (l.x0 + (i + 0.5) * l.dx - px) * mx;
+      const dy = (l.y0 + (j + 0.5) * l.dy - py) * M_PER_DEG;
+      if (dx * dx + dy * dy > radiusM * radiusM) continue;
+      const b = buildings.get(`${i},${j}`) ?? 0;
+      built += b;
+      cells.push([i, j, b]);
+    }
+  if (!cells.length) cells.push([ci, cj, 0]);
+  const total = built > 0 ? built : cells.length;
+  for (const [i, j, b] of cells) {
+    if (i < 0 || i >= l.nx || j < 0 || j >= l.ny) continue;
+    const share = built > 0 ? b : 1;
+    if (share > 0) l.people[j * l.nx + i] = l.people[j * l.nx + i]! + (people * share) / total;
+  }
+}
+
+/**
+ * Purpose: building area per lattice cell ("i,j", cells outside the lattice included) within a box, from the
+ * project's current OpenStreetMap import; empty without one. Side effects: reads the buildings.
+ */
+async function buildingAreas(
+  db: Database,
+  layerId: string,
+  l: Lattice,
+  b: Bbox,
+): Promise<Map<string, number>> {
+  const { rows } = await sql<{ i: number; j: number; a: number }>`
+    WITH imp AS (
+      SELECT i.id FROM geo.import i
+      JOIN geo.population_layer pl ON pl.project_id = i.project_id AND pl.id = ${layerId}
+      WHERE i.kind = 'osm' AND i.status = 'done'
+      ORDER BY i.finished_at DESC LIMIT 1)
+    SELECT floor((ST_X(c) - ${l.x0}) / ${l.dx})::int AS i, floor((ST_Y(c) - ${l.y0}) / ${l.dy})::int AS j,
+      sum(ST_Area(bd.geom::geography)) AS a
+    FROM geo.osm_building bd
+    CROSS JOIN LATERAL (SELECT ST_PointOnSurface(bd.geom) AS c) p
+    WHERE bd.import_id = (SELECT id FROM imp)
+      AND bd.geom && ST_MakeEnvelope(${b[0]}, ${b[1]}, ${b[2]}, ${b[3]}, 4326)
+      AND GeometryType(bd.geom) IN ('POLYGON', 'MULTIPOLYGON')
+    GROUP BY 1, 2`.execute(db);
+  return new Map(rows.map((r) => [`${r.i},${r.j}`, Number(r.a)]));
+}
+
+/**
+ * Purpose: a stored population layer on a lattice of cell size `d` degrees over a box. A point with a spread
+ * radius spreads its people over the cells round it (`spreadPoint`), also when it lies outside the box but
+ * its circle reaches in.
+ * Side effects: reads the layer's features that touch the box, and buildings round spread points.
  */
 export async function layerLattice(db: Database, layerId: string, b: Bbox, d: number): Promise<Lattice> {
   const l = latticeOver(b, d);
-  const env = sql`ST_MakeEnvelope(${l.x0}, ${l.y0}, ${l.x0 + l.nx * d}, ${l.y0 + l.ny * d}, 4326)`;
+  const [ew, es, ee, en] = [l.x0, l.y0, l.x0 + l.nx * d, l.y0 + l.ny * d];
+  const env = sql`ST_MakeEnvelope(${ew}, ${es}, ${ee}, ${en}, 4326)`;
+  // Points this far outside may still spread people into the box.
+  const cos = Math.max(0.05, Math.cos((Math.min(89, Math.max(Math.abs(es), Math.abs(en))) * Math.PI) / 180));
+  const [my, mx] = [MAX_SPREAD_M / M_PER_DEG, MAX_SPREAD_M / (M_PER_DEG * cos)];
+  const wide = sql`ST_MakeEnvelope(${ew - mx}, ${es - my}, ${ee + mx}, ${en + my}, 4326)`;
   const tol = d * 1.0001;
-  const { rows } = await sql<{ people: number; x: number; y: number; g: string | null }>`
-    SELECT f.people, ST_X(p.c) AS x, ST_Y(p.c) AS y,
+  const { rows } = await sql<{ people: number; x: number; y: number; g: string | null; r: number | null }>`
+    SELECT f.people, ST_X(p.c) AS x, ST_Y(p.c) AS y, f.spread_m AS r,
       CASE WHEN GeometryType(f.geom) = 'POINT'
              OR (ST_XMax(f.geom) - ST_XMin(f.geom) <= ${tol} AND ST_YMax(f.geom) - ST_YMin(f.geom) <= ${tol})
            THEN NULL ELSE ST_AsGeoJSON(f.geom, 9) END AS g
     FROM geo.population_feature f
     CROSS JOIN LATERAL (SELECT ST_PointOnSurface(f.geom) AS c) p
-    WHERE f.layer_id = ${layerId} AND f.geom && ${env}`.execute(db);
-  for (const r of rows)
-    addFeature(
-      l,
-      Number(r.x),
-      Number(r.y),
-      r.g ? (JSON.parse(r.g) as StoredGeometry) : null,
-      Number(r.people),
-    );
+    WHERE f.layer_id = ${layerId}
+      AND (f.geom && ${env} OR (f.spread_m > 0 AND GeometryType(f.geom) = 'POINT' AND f.geom && ${wide}))`.execute(
+    db,
+  );
+  const spread = rows.filter((r) => !r.g && Number(r.r) > 0);
+  let buildings = new Map<string, number>();
+  if (spread.length) {
+    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const r of spread) {
+      const ry = Number(r.r) / M_PER_DEG;
+      const rx = Number(r.r) / (M_PER_DEG * Math.max(0.01, Math.cos((Number(r.y) * Math.PI) / 180)));
+      w = Math.min(w, Number(r.x) - rx);
+      e = Math.max(e, Number(r.x) + rx);
+      s = Math.min(s, Number(r.y) - ry);
+      n = Math.max(n, Number(r.y) + ry);
+    }
+    buildings = await buildingAreas(db, layerId, l, [w, s, e, n]);
+  }
+  for (const r of rows) {
+    if (!r.g && Number(r.r) > 0)
+      spreadPoint(l, Number(r.x), Number(r.y), Number(r.r), Number(r.people), buildings);
+    else
+      addFeature(
+        l,
+        Number(r.x),
+        Number(r.y),
+        r.g ? (JSON.parse(r.g) as StoredGeometry) : null,
+        Number(r.people),
+      );
+  }
   return l;
 }

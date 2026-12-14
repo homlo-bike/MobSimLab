@@ -303,6 +303,9 @@ export const sw: Messages = {
   "drawing.benefits": "fomula za manufaa",
   "drawing.regions": "maeneo",
 
+  "drawing.population_import": "uingizaji wa idadi ya watu",
+
+  "drawing.population_upload": "faili ya idadi ya watu",
   "tab.label": "Mradi",
   "tab.simulator": "Kiigaji",
   "tab.create": "Unda",
