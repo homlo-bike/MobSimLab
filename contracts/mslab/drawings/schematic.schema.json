@@ -78,7 +78,7 @@
         "maxLength": 300
       },
       "additionalProperties": {
-        "maxItems": 8,
+        "maxItems": 10,
         "type": "array",
         "items": {
           "type": "string",
@@ -90,7 +90,9 @@
             "park_and_ride",
             "hospital",
             "university",
-            "stadium"
+            "stadium",
+            "closed",
+            "under_construction"
           ]
         }
       }
