@@ -270,6 +270,7 @@ import { DEFAULT_TIMING, fullTiming, type Timing } from "../features/street-line
 import {
   type NightBand,
   type ShortTurn,
+  timingBands,
   validNight,
   validShortTurn,
 } from "../features/street-lines/serviceBands";
@@ -2206,7 +2207,9 @@ export interface StreetLineAsk {
   offPeakHeadwayMin?: number;
   firstMin?: number;
   lastMin?: number;
-  /** The weekday night band; null removes it. */
+  /** The weekday service bands (evening, night, ...); [] removes them. */
+  bands?: NightBand[];
+  /** One weekday night band, as before lines had several: the bands become just this one; null removes them. */
   night?: NightBand | null;
   /** The short turns, by index into the line's points; [] removes them. */
   shortTurns?: ShortTurn[];
@@ -2437,8 +2440,14 @@ export async function streetLineChange(
       circuit_min: Math.round(s.cycleMin * 10) / 10,
       peak_headway_min: t.headwayMin,
       off_peak_headway_min: t.offPeakHeadwayMin,
-      ...(t.night
-        ? { night: { from_min: t.night.fromMin, to_min: t.night.toMin, headway_min: t.night.headwayMin } }
+      ...(timingBands(t).length
+        ? {
+            bands: timingBands(t).map((b) => ({
+              from_min: b.fromMin,
+              to_min: b.toMin,
+              headway_min: b.headwayMin,
+            })),
+          }
         : {}),
       ...(t.shortTurns?.length ? { short_turns: t.shortTurns.map(turnOut) } : {}),
       vehicles_in_peak: s.vehicles,
@@ -2448,38 +2457,49 @@ export async function streetLineChange(
   };
 }
 
+/** Purpose: the bands a street line change asks for: its `bands`, else its one `night` band ([] for null). */
+function askedBands(ask: StreetLineAsk): NightBand[] | undefined {
+  if (ask.bands) return ask.bands;
+  if (ask.night === undefined) return undefined;
+  return ask.night ? [ask.night] : [];
+}
+
 /**
- * Purpose: a street line change's night band and short turns, checked against the line's points.
- * Errors: a message for the agent when the band's times or headway, or a short turn's stops or trips, are wrong.
+ * Purpose: a street line change's service bands and short turns, checked against the line's points.
+ * Errors: a message for the agent when a band's times or headway, or a short turn's stops or trips, are wrong.
  */
 function bandsOf(
   ask: StreetLineAsk,
   points: readonly { kind?: string }[],
-): Partial<Pick<Timing, "night" | "shortTurns">> {
-  const out: Partial<Pick<Timing, "night" | "shortTurns">> = {};
-  if (ask.night) {
-    if (!validNight(ask.night))
+): Partial<Pick<Timing, "bands" | "shortTurns">> {
+  const out: Partial<Pick<Timing, "bands" | "shortTurns">> = {};
+  const bands = askedBands(ask);
+  if (bands?.length) {
+    if (!bands.every((b) => validNight(b)))
       throw new Error(
-        "night: from_min and to_min are minutes after midnight (0 to 1439, not equal), headway_min at least 1",
+        "bands: from_min and to_min are minutes after midnight (0 to 1439, not equal), headway_min at least 1",
       );
-    out.night = ask.night;
+    out.bands = bands;
   }
   if (ask.shortTurns?.length) {
     const stops = points.map((p) => (p.kind ?? "stop") !== "via");
     for (const s of ask.shortTurns)
       if (!validShortTurn(s, stops))
         throw new Error(
-          "short_turns: turn_at and back_from are indexes of stops in the line's points (not via points), with every 2, 3 or 4, or a window that ends after it starts",
+          "short_turns: turn_at and back_from are indexes of stops in the line's points (not via points), with every 2, 3 or 4, a share above 0 and at most 1, or a window that ends after it starts",
         );
     out.shortTurns = ask.shortTurns;
   }
   return out;
 }
 
-/** Purpose: a line's timing with a change's night band and short turns (null and [] remove them). */
+/** Purpose: a line's timing with a change's service bands and short turns ([] removes them). */
 function withBands(timing: Timing, ask: StreetLineAsk, points: readonly { kind?: string }[]): Timing {
   const next = { ...timing, ...bandsOf(ask, points) };
-  if (ask.night === null) delete next.night;
+  const bands = askedBands(ask);
+  // The old single night band gives way to the list once bands are set.
+  if (bands) delete next.night;
+  if (bands && !bands.length) delete next.bands;
   if (ask.shortTurns && !ask.shortTurns.length) delete next.shortTurns;
   return next;
 }
@@ -2491,7 +2511,9 @@ function turnOut(s: ShortTurn) {
     back_from: s.backFrom,
     ...("every" in s.trips
       ? { every: s.trips.every }
-      : { window_from_min: s.trips.fromMin, window_to_min: s.trips.toMin }),
+      : "share" in s.trips
+        ? { share: s.trips.share }
+        : { window_from_min: s.trips.fromMin, window_to_min: s.trips.toMin }),
   };
 }
 

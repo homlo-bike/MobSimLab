@@ -533,6 +533,35 @@ describe("street line tools", () => {
     });
   });
 
+  it("pass several bands and a share of trips, and remove the bands with []", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      bands: [
+        { from_min: 1140, to_min: 1380, headway_min: 15 },
+        { from_min: 1380, to_min: 300, headway_min: 30 },
+      ],
+      short_turns: [{ turn_at: 1, back_from: 3, share: 0.3 }],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[0]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      bands: [
+        { fromMin: 1140, toMin: 1380, headwayMin: 15 },
+        { fromMin: 1380, toMin: 300, headwayMin: 30 },
+      ],
+      shortTurns: [{ turnAt: 1, backFrom: 3, trips: { share: 0.3 } }],
+    });
+    await call("change_street_line", { project_id: PROJECT, base_version: 3, line: "Ring", bands: [] });
+    expect(projectRuns.streetLineChange.mock.calls[1]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      bands: [],
+    });
+  });
+
   it("check a line without saving it, and keep notes with it", async () => {
     const { call, projectRuns } = await connect(["project:write"]);
     const tried = await call("add_street_line", {
