@@ -95,8 +95,20 @@ function httpMessage(e: HttpException): string {
   return Array.isArray(m) ? m.join("; ") : typeof m === "string" ? m : e.message;
 }
 
+/** Replies up to this many characters are indented for reading; longer ones are sent without white space. */
+export const INDENTED_MAX_CHARS = 20_000;
+
+/**
+ * Purpose: a tool's answer as JSON text. Indenting a long answer (a line's route points, one per line) can make it
+ * more than half as long again as the saved data, so a long answer is sent without white space.
+ */
+export function replyText(v: unknown): string {
+  const indented = JSON.stringify(v, null, 1);
+  return indented.length <= INDENTED_MAX_CHARS ? indented : JSON.stringify(v);
+}
+
 const json = (v: unknown): CallToolResult => ({
-  content: [{ type: "text", text: JSON.stringify(v, null, 1) }],
+  content: [{ type: "text", text: replyText(v) }],
 });
 
 const scenarioId = z.string().uuid().describe("scenario id from list_scenarios or create_scenario");

@@ -200,9 +200,26 @@ export function pick(value: unknown, at: readonly (string | number)[] = []): unk
     if (Array.isArray(v) && typeof k === "number" && k < v.length) v = v[k];
     else if (v && typeof v === "object" && !Array.isArray(v) && typeof k === "string" && Object.hasOwn(v, k))
       v = (v as Record<string, unknown>)[k];
-    else throw new ProjectToolError(`nothing at ${JSON.stringify(here)}`);
+    else throw new ProjectToolError(`nothing at ${JSON.stringify(here)}: ${whatIsAt(v, at.slice(0, i), k)}`);
   }
   return v;
+}
+
+/** Purpose: what a path step could have named, for the agent whose step named nothing. */
+function whatIsAt(v: unknown, at: readonly (string | number)[], k: string | number): string {
+  const where = at.length ? JSON.stringify(at) : "the document";
+  if (Array.isArray(v))
+    return v.length === 0
+      ? `${where} is an empty list`
+      : `${where} is a list of ${v.length} items; give a position from 0 to ${v.length - 1}${typeof k === "string" ? ", not a key" : ""}`;
+  if (v && typeof v === "object") {
+    const keys = Object.keys(v);
+    const shown = keys.slice(0, 50).join(", ");
+    return keys.length === 0
+      ? `${where} is an empty object`
+      : `${where} has the keys ${shown}${keys.length > 50 ? ` and ${keys.length - 50} more` : ""}${typeof k === "number" ? "; give a key, not a position" : ""}`;
+  }
+  return `${where} is ${v === null ? "null" : `a ${typeof v}`}, which has no parts`;
 }
 
 /** Purpose: what a large value holds, one level down: each key (or the list's length) with its size as JSON. */
@@ -290,7 +307,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
     {
       title: "Get project",
       description:
-        "What a project is and what it has saved, as its members see it: name, area, modes, your role, each saved part " +
+        "What a project is and what it has saved, as its members see it: name, area, modes, your role, what this connection may do there (agent_access: write, propose or read, as " +
+        "list_projects gives it), each saved part " +
         "(railway, street lines, depots, fleet, zones, preferences, Tables tab settings…) with its version, size and who " +
         "saved it last, the results its tools worked out, what its saved .mslab file would hold, and its plugins. Read " +
         "a part with read_project_data, a result with read_project_result.",
@@ -313,6 +331,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           area: p.areaName,
           modes: p.modes,
           my_role: p.myRole,
+          // What the person allowed this connection here, as list_projects gives it.
+          agent_access: agentAccess(p.id) ?? "write",
+          can_start_runs: (p.myRole === "owner" || p.myRole === "editor") && agentAccess(p.id) !== "read",
           visibility: p.visibility,
           owner: p.owner.displayName,
           members: p.memberCount,
