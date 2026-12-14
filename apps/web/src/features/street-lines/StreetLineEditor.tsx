@@ -1284,6 +1284,8 @@ export function StreetLineEditor({
   };
   const savedKey = saved && pending.current === null ? JSON.stringify(saved) : null;
   const lastKey = useRef<string | null>(null);
+  // The line as it opened, without the fingerprint of its route, until the first save since opening.
+  const openedAs = useRef<Omit<SavedStreetLine, "view"> | null>(null);
   // The route as last saved; streets that load later and find more of it save it again.
   const savedRoute = useRef(initial?.view ?? null);
   useEffect(() => {
@@ -1292,6 +1294,18 @@ export function StreetLineEditor({
     lastKey.current = savedKey;
     const line = JSON.parse(savedKey) as Omit<SavedStreetLine, "view">;
     drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
+    // The line without its route's fingerprint and the rules it takes from the project, which apply to every line
+    // and may arrive after the line opened: neither is a change of the line.
+    const content = (l: Omit<SavedStreetLine, "view">) =>
+      JSON.stringify({
+        ...l,
+        rules: Object.fromEntries(
+          Object.entries(l.rules).filter(
+            ([k, v]) => (projectRulesNow.current as Record<string, unknown> | undefined)?.[k] !== v,
+          ),
+        ),
+        routedWith: null,
+      });
     // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
     // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had
     // a fingerprint or before routes were drawn in their lane (routed again on opening, and saved so it opens as
@@ -1302,8 +1316,15 @@ export function StreetLineEditor({
       initial.view.points.length > 0 &&
       initial.routedWith &&
       !beforeLanes(initial.view)
-    )
+    ) {
+      openedAs.current = line;
       return;
+    }
+    // Routed again as the streets around it load, or given the project's rules, with nothing of the line itself
+    // changed, is not a change either: a fuller route is saved by the effect below (O17: opening Line 2 saved it,
+    // v1 to v2, with the project's new stop_junction_clearance_m).
+    if (openedAs.current && content(line) === content(openedAs.current)) return;
+    openedAs.current = null;
     if (drawn.current) {
       savedRoute.current = latestView.current;
       saveTo.current?.({ ...line, view: latestView.current });

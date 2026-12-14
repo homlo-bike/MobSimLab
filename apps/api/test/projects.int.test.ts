@@ -381,11 +381,53 @@ describe("projects", () => {
       ],
     };
     expect((await as("alice").put(`${path}/schematic`, { doc: extras, baseVersion: 1 })).status).toBe(200);
+    // The same edits again, keys in another order, are no change: no new version (O32).
+    const reordered = Object.fromEntries(Object.entries(extras).reverse());
+    const same = await as("alice").put(`${path}/schematic`, { doc: reordered, baseVersion: 2 });
+    expect(same.status).toBe(200);
+    expect(same.body.drawing.version).toBe(2);
+    // The project card's picture alone is kept without a new version either.
+    const thumb = {
+      w: 280,
+      h: 96,
+      lines: [
+        {
+          color: "#c81e1e",
+          points: [
+            [8, 8],
+            [272, 88],
+          ],
+        },
+      ],
+    };
+    const pictured = await as("alice").put(`${path}/schematic`, {
+      doc: { ...extras, thumb },
+      baseVersion: 2,
+    });
+    expect(pictured.body.drawing).toMatchObject({ version: 2, doc: { thumb } });
+    expect((await as("alice").get(`${path}?kind=schematic`)).body.drawings.schematic.doc.thumb).toEqual(
+      thumb,
+    );
+    // Closed and under construction, as the station pop-up offers them, are saved too.
+    const planned = await as("alice").put(`${path}/schematic`, {
+      doc: { ...extras, thumb, statuses: { centraal: ["closed", "under_construction"] } },
+      baseVersion: 2,
+    });
+    expect(planned.status).toBe(200);
+    expect(planned.body.drawing.version).toBe(3);
+    expect(
+      (
+        await as("alice").put(`${path}/schematic`, {
+          doc: { ...extras, thumb },
+          baseVersion: 3,
+        })
+      ).body.drawing.version,
+    ).toBe(4);
     expect(
       (
         await as("alice").put(`${path}/schematic`, {
           doc: { ...extras, statuses: { centraal: ["castle"] } },
-          baseVersion: 2,
+          baseVersion: 4,
         })
       ).status,
     ).toBe(400);
@@ -393,7 +435,7 @@ describe("projects", () => {
       (
         await as("alice").put(`${path}/schematic`, {
           doc: { ...extras, areas: [{ ...extras.areas[0], points: [[0, 0]] }] },
-          baseVersion: 2,
+          baseVersion: 4,
         })
       ).status,
     ).toBe(400);
@@ -452,10 +494,10 @@ describe("projects", () => {
     expect((await as("alice").put(`${path}/drawings/preferences`, { doc: v3, baseVersion: 2 })).status).toBe(
       200,
     );
-    // Saving the same values again records nothing.
-    expect((await as("alice").put(`${path}/drawings/preferences`, { doc: v3, baseVersion: 3 })).status).toBe(
-      200,
-    );
+    // Saving the same values again records nothing and makes no new version.
+    const again = await as("alice").put(`${path}/drawings/preferences`, { doc: v3, baseVersion: 3 });
+    expect(again.status).toBe(200);
+    expect(again.body.drawing.version).toBe(3);
     const all = await history();
     expect(all).toHaveLength(5);
     expect(all.slice(0, 3)).toMatchObject([
@@ -572,18 +614,20 @@ describe("projects", () => {
       "project.drawing_saved",
       "project.value_changed",
       "project.value_changed",
-      // The two schematic drawings saved in the drawings test.
+      // The four schematic drawings saved in the drawings test.
+      "project.drawing_saved",
+      "project.drawing_saved",
       "project.drawing_saved",
       "project.drawing_saved",
       // The scenarios drawing saved in the drawings test.
       "project.drawing_saved",
-      // The value history test: a change and a reset, a reason given later, the same values again.
+      // The value history test: a change and a reset, and a reason given later (the same values again save
+      // nothing).
       "project.drawing_saved",
       "project.value_changed",
       "project.value_changed",
       "project.drawing_saved",
       "project.value_reason",
-      "project.drawing_saved",
       "project.duplicated",
       "project.archived",
       "project.unarchived",
