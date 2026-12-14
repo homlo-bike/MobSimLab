@@ -15,7 +15,7 @@ import {
 import { tNow, useI18n } from "../i18n/i18n";
 import { onWebLog, type WebLogEntry, type WebLogLevel } from "../logging/logger";
 import type { MessageKey } from "../i18n/messages";
-import { CheckList, useCheckCounts } from "./CheckList";
+import { type CheckFilter, CheckList, useCheckCounts } from "./CheckList";
 import { CommentsTab, type CommentsTabProps } from "../features/comments/CommentsTab";
 import type { AgentChat } from "../features/agent-chat/chat";
 import { AgentChatPanel } from "../features/agent-chat/AgentChatPanel";
@@ -536,6 +536,7 @@ export function MessageConsole({
   const fresh = comments?.notices.total ?? 0;
   const mentioned = comments?.notices.mentions ?? 0;
   const checks = useCheckCounts();
+  const [checkFilter, setCheckFilter] = useState<CheckFilter>("all");
   const ids = useId();
   const list = useRef<HTMLOListElement>(null);
   const shown = useMemo(() => (store ? store.entries.filter((e) => store.kinds.has(e.kind)) : []), [store]);
@@ -776,9 +777,26 @@ export function MessageConsole({
           role="tabpanel"
           id={`${ids}-checks-panel`}
           aria-labelledby={`${ids}-checks`}
-          className="min-h-0 flex-1 overflow-y-auto pb-1"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          <CheckList />
+          <div className="shrink-0 border-b border-slate-200 px-3 py-1">
+            <div className="seg text-xs" role="radiogroup" aria-label={t("checks.menu")}>
+              {(["all", "error", "warning"] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="radio"
+                  aria-checked={checkFilter === f}
+                  onClick={() => setCheckFilter(f)}
+                >
+                  {t(`checks.filter.${f}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-h-0 flex-1 overflow-y-auto pb-1">
+            <CheckList filter={checkFilter} />
+          </div>
         </div>
       )}
       {open && tab === "comments" && comments && (

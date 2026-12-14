@@ -42,6 +42,7 @@ export const agentExtrasIt = {
   "agentx.rejected": "Rifiutata. Non è stato salvato nulla.",
   "agentx.op.added": "aggiunto",
   "agentx.op.removed": "rimosso",
+  "agentx.model": "Modello",
   "agentx.teams": "Squadre",
   "agentx.teamsHelp": "Separate da virgole, es. tram. @tram le menziona.",
   "agentx.createToken": "Crea token",

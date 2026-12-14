@@ -7,6 +7,11 @@ export const workspaceUiHa = {
   "checks.title": "Binciken dukkan hanyoyi",
   "checks.none":
     "Babu abin da za a bincika tukuna. Zana layi, layin dogo ko tasha, binciken sa zai bayyana a nan.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",

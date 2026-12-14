@@ -7,6 +7,7 @@ import {
   NotFoundException,
   Optional,
 } from "@nestjs/common";
+import { agentLabel } from "./agent-label";
 import { sql } from "kysely";
 import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
@@ -739,14 +740,14 @@ export class AgentChatService {
     const rows = await this.db
       .selectFrom("agent.connection as c")
       .innerJoin("agent.session_project as s", "s.connection_id", "c.id")
-      .select(["c.id", "c.name"])
+      .select(["c.id", "c.name", "c.model"])
       .where("c.user_id", "=", actor.userId)
       .where("s.project_id", "=", projectId)
       .where("c.revoked_at", "is", null)
       .where((eb) => eb.or([eb("c.expires_at", "is", null), eb("c.expires_at", ">", new Date())]))
       .orderBy("c.created_at")
       .execute();
-    return rows.map((r) => ({ id: r.id, name: r.name }));
+    return rows.map((r) => ({ id: r.id, name: agentLabel(r.name, r.model) }));
   }
 
   /**
