@@ -6,7 +6,7 @@
  */
 import { tNow } from "../i18n/i18n";
 import { ruleOfMessage } from "../workspace/checkRules";
-import { engineTextNow } from "../i18n/engine";
+import { engineTextNow, type EngineText } from "../i18n/engine";
 import { pickConnection } from "../features/railways/connectionPick";
 import {
   acceptFinding,
@@ -1013,7 +1013,17 @@ function unreachable(e: RailEngine, doc: Network, l: ServiceLine): { line: strin
   const out: { line: string; problem: string }[] = [];
   for (let i = 0; i + 1 < l.stations.length; i++) {
     const [a, b] = [l.stations[i]!, l.stations[i + 1]!];
-    const r = e.reachable(a, b);
+    let r: ReturnType<RailEngine["reachable"]>;
+    try {
+      r = e.reachable(a, b);
+    } catch (err) {
+      // A track layout the operations model cannot use fails every pair the same way: the line's
+      // problem, not a failed check (the Syria railway's check failed outright on it).
+      const msg = (err as { msg?: EngineText["msg"] } | null)?.msg;
+      const text = err instanceof Error ? err.message : String(err);
+      out.push({ line: l.name, problem: engineTextNow({ text, msg }) });
+      break;
+    }
     if (!r.ok)
       out.push({
         line: l.name,
