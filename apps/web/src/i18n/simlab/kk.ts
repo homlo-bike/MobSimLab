@@ -12,7 +12,7 @@ export const simlabKk: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Көлік қақтығыстарын санау",
   "simlab.run": "Модельдеуді іске қосу",
   "simlab.noLines": "Алдымен бағыттар қосыңыз",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "Алдымен толық модельдеуді іске қосыңыз.",
   "simlab.step": "{total} қадамның {n}-і: {step}",
   "simlab.step.calendar": "Күн көрсеткіштері",
   "simlab.step.movement": "Қозғалыс, {day}",

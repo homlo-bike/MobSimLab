@@ -12,7 +12,7 @@ export const simlabUz: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Transport to‘qnashuvlarini sanash",
   "simlab.run": "Simulyatsiyani ishga tushirish",
   "simlab.noLines": "Avval yo‘nalishlar qo‘shing",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "Avval to‘liq simulyatsiyani ishga tushiring.",
   "simlab.step": "{total} qadamdan {n}-qadam: {step}",
   "simlab.step.calendar": "Kun ko‘rsatkichlari",
   "simlab.step.movement": "Harakat, {day}",

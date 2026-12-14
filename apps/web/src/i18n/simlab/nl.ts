@@ -12,7 +12,7 @@ export const simlabNl: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "Voertuigconflicten tellen",
   "simlab.run": "Simulatie starten",
   "simlab.noLines": "Voeg eerst lijnen toe",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "Start eerst een volledige simulatie.",
   "simlab.step": "Stap {n} van {total}: {step}",
   "simlab.step.calendar": "Dagcijfers",
   "simlab.step.movement": "Beweging, {day}",

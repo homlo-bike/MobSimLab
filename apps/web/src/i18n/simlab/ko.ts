@@ -12,7 +12,7 @@ export const simlabKo: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "차량 충돌 세기",
   "simlab.run": "시뮬레이션 실행",
   "simlab.noLines": "먼저 노선을 추가하세요",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "먼저 전체 시뮬레이션을 실행하세요.",
   "simlab.step": "{total}단계 중 {n}단계: {step}",
   "simlab.step.calendar": "일 수치",
   "simlab.step.movement": "이동, {day}",

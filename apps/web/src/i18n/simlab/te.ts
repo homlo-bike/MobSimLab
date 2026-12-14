@@ -12,7 +12,7 @@ export const simlabTe: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "వాహనాల ఘర్షణలను లెక్కించు",
   "simlab.run": "సిమ్యులేషన్ నడపండి",
   "simlab.noLines": "ముందు మార్గాలను జోడించండి",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "ముందు పూర్తి సిమ్యులేషన్ నడపండి.",
   "simlab.step": "దశ {n} / {total}: {step}",
   "simlab.step.calendar": "రోజు సంఖ్యలు",
   "simlab.step.movement": "కదలిక, {day}",
