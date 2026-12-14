@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { terrarium } from "./support/terrarium";
 import { cellName } from "../src/gateway/copernicus-dem.client";
+import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { tilesFor } from "../src/street-network/street-network.service";
 import { readZip } from "../src/tool-runner/zip.mts";
@@ -63,6 +64,8 @@ describe("geodata import", () => {
   const overpassQueries: string[] = [];
   /** When set, the GLO-30 bucket answers 503 and heights come from Terrain Tiles. */
   let copernicusDown = false;
+  /** When set, every Overpass server answers 503 to the tiles it holds. */
+  let overpassDown: ((south: number, north: number) => boolean) | null = null;
   const browsers: Record<string, { cookie: string; csrf: string; id: string }> = {};
 
   async function login(sub: string): Promise<void> {
@@ -109,6 +112,11 @@ describe("geodata import", () => {
     const realFetch = globalThis.fetch;
     vi.stubGlobal("fetch", async (url: string | URL | Request, init?: RequestInit) => {
       const u = String(url);
+      if (overpassDown && u.endsWith("/api/interpreter")) {
+        const q = new URLSearchParams(String(init?.body)).get("data") ?? "";
+        const b = /node\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\)/.exec(q);
+        if (b && overpassDown(Number(b[1]), Number(b[3]))) return new Response("busy", { status: 503 });
+      }
       if (u.startsWith("https://overpass-api.de/")) {
         overpassQueries.push(new URLSearchParams(String(init?.body)).get("data") ?? "");
         return new Response(OSM_XML, { status: 200 });
@@ -672,5 +680,46 @@ describe("geodata import", () => {
     });
     expect(res.body.elevationsM[0]).toBeCloseTo(123, 5);
     expect(res.body.source.id).toBe("terrain_tiles");
+  });
+
+  it("imports the tiles Overpass gives and lists the ones it does not", async () => {
+    const other = (await as("alice").post("/api/projects", { name: "Twin towns" })).body.project.id;
+    const square = (id: string, w: number, s: number) => ({
+      id,
+      name: id,
+      detail: "full",
+      ring: [
+        [w, s],
+        [w + 0.01, s],
+        [w + 0.01, s + 0.01],
+        [w, s + 0.01],
+        [w, s],
+      ],
+    });
+    const area = await as("alice").put(`/api/projects/${other}/area`, {
+      polygons: [square("a1", 8.005, 49.005), square("a2", 8.305, 49.305)],
+      import: false,
+    });
+    expect(area.status).toBe(200);
+    // The north town's tile cannot be had from any server; the servers are asked without waiting between tries.
+    overpassDown = (south, north) => south <= 49.31 && north >= 49.305;
+    const service = app.get(GeodataService) as unknown as { overpass: OverpassClient };
+    const patient = service.overpass;
+    service.overpass = new OverpassClient({ backoffMs: [], minIntervalMs: 0, retryTimeouts: false });
+    try {
+      expect(
+        (await as("alice").post(`/api/projects/${other}/geodata/osm`, { method: "overpass" })).status,
+      ).toBe(201);
+      await idle();
+    } finally {
+      overpassDown = null;
+      service.overpass = patient;
+    }
+    const st = (await as("alice").get(`/api/projects/${other}/geodata`)).body;
+    expect(st.osm.latest.error).toBeNull();
+    expect(st.osm.current).toMatchObject({ status: "done", method: "overpass" });
+    expect(st.osm.current.stats.pieces).toBeGreaterThan(1);
+    expect(st.osm.current.stats.missing).toHaveLength(1);
+    expect(st.osm.current.stats.missing[0]).toMatch(/^Overpass tile 8\.\d+,49\.\d+,/);
   });
 });

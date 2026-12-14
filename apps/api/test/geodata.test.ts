@@ -11,7 +11,7 @@ import {
   regionsHolding,
 } from "../src/gateway/geofabrik.client";
 import { extractVia } from "../src/geodata/geodata.service";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
@@ -20,7 +20,15 @@ import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
 import { buildTiff } from "./support/tiff";
-import { areaQuery, osmBase, quarters, runtimeError, splitBox } from "../src/geodata/overpass-import";
+import {
+  areaQuery,
+  fetchArea,
+  MAX_FAILED_IN_A_ROW,
+  osmBase,
+  quarters,
+  runtimeError,
+  splitBox,
+} from "../src/geodata/overpass-import";
 import { bboxAreaKm2, geodataSettings } from "../src/geodata/settings";
 
 describe("geodata settings", () => {
@@ -74,6 +82,73 @@ describe("Overpass area fetch", () => {
       /^runtime error: Query timed out/,
     );
     expect(runtimeError("<osm/>")).toBeNull();
+  });
+
+  /** A client whose `run` fails for the tile numbers in `failing` (counted from 0, in asking order). */
+  function fakeClient(failing: (n: number) => boolean) {
+    let n = 0;
+    const run = vi.fn(async (_q: string, _s?: AbortSignal, onAnswer?: (e: string) => void) => {
+      if (failing(n++)) throw new OverpassError("Overpass answered 503", 503);
+      onAnswer?.("https://a.test/api/interpreter");
+      return '<osm><meta osm_base="2026-12-01T00:00:00Z"/></osm>';
+    });
+    return { run } as unknown as OverpassClient & { run: typeof run };
+  }
+
+  async function fetchOpts(dir: string, keepGoing: boolean) {
+    return {
+      tileKm: 3,
+      minTileKm: 0.5,
+      queryTimeoutS: 60,
+      maxBytes: 1_000_000,
+      cacheDir: join(dir, "cache"),
+      cacheDays: 7,
+      endpoint: "https://a.test/api/interpreter",
+      keepGoing,
+    };
+  }
+
+  it("lists the tiles no server gave and keeps the others when asked to keep going", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const box: [number, number, number, number] = [7, 50, 7.08, 50.05]; // 2 × 2 tiles
+      const client = fakeClient((n) => n === 1);
+      const r = await fetchArea(client, box, join(dir, "work"), await fetchOpts(dir, true));
+      expect(r.files).toHaveLength(3);
+      expect(r.missing).toEqual([
+        splitBox(box, 3)[1]!
+          .map((v) => v.toFixed(5))
+          .join(","),
+      ]);
+      expect(r.servers).toEqual(["https://a.test/api/interpreter"]);
+      // Without keepGoing the first failed tile fails the whole fetch.
+      await expect(
+        fetchArea(
+          fakeClient((n) => n === 0),
+          box,
+          join(dir, "work2"),
+          {
+            ...(await fetchOpts(dir, false)),
+            cacheDir: join(dir, "cache2"),
+          },
+        ),
+      ).rejects.toThrow(/503/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("gives up when tiles fail one after the other", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const client = fakeClient(() => true);
+      await expect(
+        fetchArea(client, [7, 50, 7.2, 50.1], join(dir, "work"), await fetchOpts(dir, true)),
+      ).rejects.toThrow(/503/);
+      expect(client.run).toHaveBeenCalledTimes(MAX_FAILED_IN_A_ROW);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 

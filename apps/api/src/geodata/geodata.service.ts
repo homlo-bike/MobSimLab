@@ -35,7 +35,7 @@ import {
   GeofabrikError,
   type GeofabrikRegion,
 } from "../gateway/geofabrik.client";
-import { OverpassClient, overpassEndpoint } from "../gateway/overpass.client";
+import { OverpassClient, OverpassError, overpassEndpoint } from "../gateway/overpass.client";
 import {
   type AreaPolygon,
   boxMeetsPolygons,
@@ -623,6 +623,7 @@ export class GeodataService implements OnApplicationBootstrap {
         const parts: string[] = [];
         const stamps: string[] = [];
         const from: string[] = [];
+        const missingRegions: string[] = [];
         let fellBack = false;
         for (const [i, region] of (o.regions ?? []).entries()) {
           this.check(run.id);
@@ -642,8 +643,14 @@ export class GeodataService implements OnApplicationBootstrap {
               this.aborts.get(run.id)?.signal,
             );
           } catch (e) {
-            // No server gave the file: an area small enough is read from Overpass instead.
-            if (!this.overpassCanTake(e, polygons)) throw e;
+            // No server gave the file: an area small enough is read from Overpass instead; else the other
+            // regions are imported and this one is listed as missing.
+            if (!this.overpassCanTake(e, polygons)) {
+              if (!(e instanceof GeofabrikError) || ![404, 502, 503, 504].includes(e.status)) throw e;
+              this.log.warn(`Run ${run.id}: ${e.message}`);
+              missingRegions.push(region.name);
+              continue;
+            }
             this.log.warn(`Run ${run.id}: ${(e as Error).message} Reading the area from Overpass instead.`);
             for (const f of parts) await rm(f, { force: true });
             parts.length = 0;
@@ -662,11 +669,22 @@ export class GeodataService implements OnApplicationBootstrap {
           if (stamp) stamps.push(stamp);
         }
         if (!fellBack) {
+          if (!parts.length)
+            throw new GeofabrikError(
+              `No server gave the OpenStreetMap file of ${missingRegions.join(", ")}`,
+              502,
+            );
+          stats.pieces = (o.regions ?? []).length;
+          if (missingRegions.length) stats.missing = missingRegions.map((r) => `OpenStreetMap region ${r}`);
           if (parts.length === 1) await rename(parts[0]!, area);
           else await this.tools.merge(parts, area);
           stamps.sort();
           dataTimestamp = stamps[0] ?? null;
-          via = extractVia(o.regions ?? [], from, this.settings.geofabrikUrl);
+          via = extractVia(
+            (o.regions ?? []).filter((r) => !missingRegions.includes(r.name)),
+            from,
+            this.settings.geofabrikUrl,
+          );
         }
       } else {
         this.check(run.id);
@@ -735,11 +753,15 @@ export class GeodataService implements OnApplicationBootstrap {
       progress: (done, total) => this.mark(run.id, { progress: { step: "download", done, total } }),
       checkCancelled: () => this.check(run.id),
       signal: this.aborts.get(run.id)?.signal,
+      keepGoing: true,
     });
+    if (!fetched.files.length) throw new OverpassError("No Overpass server gave any tile of the area", 502);
     Object.assign(stats, {
       tiles: fetched.tiles,
       cachedTiles: fetched.cachedTiles,
       downloadBytes: fetched.bytes,
+      pieces: fetched.tiles + fetched.missing.length,
+      ...(fetched.missing.length ? { missing: fetched.missing.map((b) => `Overpass tile ${b}`) } : {}),
     });
     await this.mark(run.id, { progress: { step: "merge" } });
     const sorted: string[] = [];
@@ -837,18 +859,30 @@ export class GeodataService implements OnApplicationBootstrap {
     let pixels = 0;
     let missingCells = 0;
     let fallbackCells = 0;
+    const missing: string[] = [];
     for (const [i, { name, box }] of cells.entries()) {
       this.check(run.id);
       await this.mark(run.id, { progress: { step: "download", done: i, total: cells.length } });
       let win: DemWindow | null;
       try {
-        win = await this.dem.window(name, run.bbox);
+        try {
+          win = await this.dem.window(name, run.bbox);
+        } catch (err) {
+          // The GLO-30 bucket cannot give the cell: its heights come from Terrain Tiles instead.
+          if (!(err instanceof DemError) || err.status < 500 || !this.terrainTiles) throw err;
+          this.log.warn(
+            `Run ${run.id}: ${name}: ${err.message}. Reading the cell from Terrain Tiles instead.`,
+          );
+          win = await this.terrainTiles.window(box);
+          fallbackCells++;
+        }
       } catch (err) {
-        // The GLO-30 bucket cannot give the cell: its heights come from Terrain Tiles instead.
-        if (!(err instanceof DemError) || err.status < 500 || !this.terrainTiles) throw err;
-        this.log.warn(`Run ${run.id}: ${name}: ${err.message}. Reading the cell from Terrain Tiles instead.`);
-        win = await this.terrainTiles.window(box);
-        fallbackCells++;
+        // No source gave the cell: the others are imported and this one is listed as missing.
+        const status = Number((err as { status?: unknown })?.status ?? 0);
+        if (this.cancelled.has(run.id) || status < 500) throw err;
+        this.log.warn(`Run ${run.id}: no heights for ${name}: ${(err as Error).message}`);
+        missing.push(name);
+        continue;
       }
       if (!win) {
         missingCells++;
@@ -859,6 +893,8 @@ export class GeodataService implements OnApplicationBootstrap {
       tiles += cut.length;
       pixels += win.width * win.height;
     }
+    if (missing.length && missing.length === cells.length)
+      throw new DemError(`No source gave heights for ${missing.join(", ")}`, 502);
     await this.finish(
       run,
       projectId,
@@ -868,6 +904,8 @@ export class GeodataService implements OnApplicationBootstrap {
         cellsFromFallback: fallbackCells,
         tiles,
         pixels,
+        pieces: cells.length,
+        ...(missing.length ? { missing: missing.map((c) => `Elevation cell ${c}`) } : {}),
       },
       // A grid partly from the fallback carries the fallback's (lower) accuracy, as mixed heights do (C-09).
       { ...(fallbackCells ? TERRAIN_TILES_SOURCE : TERRAIN_SOURCE), retrievedAt: new Date().toISOString() },

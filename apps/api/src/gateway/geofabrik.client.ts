@@ -421,14 +421,13 @@ export class GeofabrikClient {
     progress?: (bytes: number, total: number | null) => void,
     signal?: AbortSignal,
   ): Promise<void> {
-    let have = await partToResume(part, url);
+    const have = await partToResume(part, url);
     let res = await this.get(url, 6 * 3600 * 1000, signal, resumeHeaders(have));
     let place = answerPlace(res, have);
     if (!place) {
       // The answer does not continue the partial file: start again.
       await res.body?.cancel();
       await dropPart(part);
-      have = null;
       res = await this.get(url, 6 * 3600 * 1000, signal);
       place = answerPlace(res, null)!;
     }
