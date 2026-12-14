@@ -7,6 +7,11 @@ export const workspaceUiNl = {
   "checks.title": "Controles van alle modi",
   "checks.none":
     "Nog niets te controleren. Teken een lijn, een spoorlijn of een depot en de controles verschijnen hier.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "stand bij laatste keer openen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Halteafstand",

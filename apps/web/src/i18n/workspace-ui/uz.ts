@@ -7,6 +7,11 @@ export const workspaceUiUz = {
   "checks.title": "Barcha rejimlar tekshiruvlari",
   "checks.none":
     "Hozircha tekshiradigan narsa yoʻq. Liniya, temir yoʻl yoki depo chizing, uning tekshiruvlari shu yerda chiqadi.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "oxirgi marta ochilgandagidek",
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
