@@ -1,6 +1,12 @@
 import type { LineView, Mode } from "../street-lines/types";
 import type { FrequencyPattern, LonLat, Period, Stop, Timetable } from "./types";
-import { periodsWithNight, type NightBand } from "../street-lines/serviceBands";
+import {
+  periodsWithNight,
+  plannedTrips,
+  type NightBand,
+  type ShortTurn,
+  validShortTurn,
+} from "../street-lines/serviceBands";
 
 const H = 3600;
 const M = 60;
@@ -96,6 +102,8 @@ export interface StreetLineInput {
   lastMin?: number;
   /** The night band: its own headway between its hours instead of the day service; absent: none. */
   night?: NightBand;
+  /** Trips that turn back before the end of the route; absent: every trip runs the whole route. */
+  shortTurns?: ShortTurn[];
 }
 
 /** Purpose: the line's peak and off-peak headways, s. */
@@ -164,6 +172,7 @@ export function streetLineTimetable(
       });
   }
   if (!patterns.length) return null;
+  addShortTurns(line, day, peak, headway, id, serviceId, patterns);
   return {
     stops,
     routes: [
@@ -178,6 +187,58 @@ export function streetLineTimetable(
     transfers: [],
     frequency_patterns: patterns,
   };
+}
+
+/**
+ * Purpose: a street line's short turns in its timetable. Each short turn gets a pattern per direction: the first
+ * direction as far as the turn stop, the other from the stop it starts back from. Its trips, and the whole-route
+ * trips when every Nth trip turns short, are listed one by one (a period per departure).
+ * Inputs: the line, its service day and headways (s), its route id and service id, and its whole-route patterns
+ * (one per direction, first direction first). Side effects: changes and adds to `patterns`.
+ */
+function addShortTurns(
+  line: StreetLineInput,
+  day: ServiceDay,
+  peakS: number,
+  offPeakS: number,
+  id: string,
+  serviceId: string,
+  patterns: FrequencyPattern[],
+): void {
+  const v = line.view;
+  const isStop = v.points.map((p) => p.kind !== "via");
+  const turns = (line.shortTurns ?? []).filter((s) => validShortTurn(s, isStop));
+  if (!turns.length) return;
+  const trips = plannedTrips(day, peakS, offPeakS, line.night, turns);
+  const one = (at: number) => ({
+    start_time: at,
+    end_time: at + 1,
+    headway_secs: 24 * 3600,
+    offset_secs: at,
+    kind: day.peaks.some(([a, b]) => at >= a && at < b) ? ("peak" as const) : ("off_peak" as const),
+  });
+  if (turns.some((s) => "every" in s.trips)) {
+    const whole = trips.filter((x) => x.turn === null).map((x) => one(x.at));
+    for (const p of patterns) p.periods = whole;
+  }
+  const [first, second] = [patterns[0]!, patterns[1] ?? patterns[0]!];
+  turns.forEach((s, k) => {
+    const turnStop = `${id}:${v.points[s.turnAt]!.id}`;
+    const backStop = `${id}:${v.points[s.backFrom]!.id}`;
+    const to = first.stops.findIndex((x) => x.stop_id === turnStop);
+    const from = second.stops.findIndex((x) => x.stop_id === backStop);
+    if (to < 1 || from < 0 || from >= second.stops.length - 1) return;
+    const periods = trips.filter((x) => x.turn === k).map((x) => one(x.at));
+    patterns.push(
+      { ...first, pattern_id: `${first.pattern_id}-turn${k}`, stops: first.stops.slice(0, to + 1), periods },
+      {
+        ...second,
+        pattern_id: `${second.pattern_id}-turn${k}`,
+        stops: second.stops.slice(from).map((x, i) => (i === 0 ? { ...x, run_time: 0, dwell_time: 0 } : x)),
+        periods,
+      },
+    );
+  });
 }
 
 /** Purpose: one timetable from several (ids are assumed distinct). */

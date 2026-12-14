@@ -169,3 +169,74 @@ describe("night band and short turns in the timetable and the day's service", ()
     expect(shortCycleMin(pts, legs, { turnAt: 3, backFrom: 1, trips: { every: 2 } }, 30, 5)).toBeNull();
   });
 });
+
+describe("short trips in the timetable and the vehicle blocks", () => {
+  const point = (id: number, kind: "stop" | "end_stop", x: number) => ({
+    id,
+    seq: id,
+    kind,
+    name: `S${id}`,
+    lonlat: [7.4 + x, 43.7] as [number, number],
+    status: "ok" as const,
+    message: null,
+    bearing_deg: null,
+    bay: null,
+  });
+  const leg = (index: number, from: number, to: number) =>
+    ({ index, from, to, time_s: 300, coords: [], length_m: 1000 }) as never;
+  const view = {
+    points: [
+      point(0, "end_stop", 0),
+      point(1, "stop", 0.01),
+      point(2, "end_stop", 0.02),
+      point(3, "stop", 0.01),
+    ],
+    legs: [leg(0, 0, 1), leg(1, 1, 2), leg(2, 2, 3), leg(3, 3, 0)],
+    directions: [
+      { direction: 0, stops: [0, 1, 2], legs: [0, 1], length_m: 2000, time_s: 600 },
+      { direction: 1, stops: [2, 3, 0], legs: [2, 3], length_m: 2000, time_s: 600 },
+    ],
+    depot_trips: [],
+    length_m: 4000,
+    time_s: 1200,
+  } as never;
+  const line = {
+    name: "T",
+    mode: "bus" as const,
+    color: "#000",
+    view,
+    dwellS: 20,
+    headwayMin: 10,
+    offPeakHeadwayMin: 20,
+    shortTurns: [{ turnAt: 1, backFrom: 3, trips: { every: 2 as const } }],
+  };
+
+  it("lists short trips as their own patterns, as far as the turn and back from the other stop", async () => {
+    const { streetLineTimetable } = await import("../src/features/journey-planner/network");
+    const tt = streetLineTimetable(line, day)!;
+    const byId = new Map(tt.frequency_patterns.map((p) => [p.pattern_id, p]));
+    expect(byId.get("street-T-0-turn0")!.stops.map((s) => s.stop_id)).toEqual(["street-T:0", "street-T:1"]);
+    expect(byId.get("street-T-1-turn0")!.stops.map((s) => s.stop_id)).toEqual(["street-T:3", "street-T:0"]);
+    const count = (id: string) => byId.get(id)!.periods.length;
+    // Every 2nd departure turns short: as many short trips as whole ones (one more when the count is odd).
+    expect(Math.abs(count("street-T-0") - count("street-T-0-turn0"))).toBeLessThanOrEqual(1);
+  });
+
+  it("a vehicle that turns short starts back from the other turn stop", async () => {
+    const { streetBlocks } = await import("../src/features/timetables/blocks");
+    const blocks = streetBlocks({ line, layoverMin: 2, hasDepot: false, maxWaitMin: 60 });
+    const runs = blocks.flatMap((b) => b.runs.filter((r) => r.kind === "service"));
+    const outShort = runs.filter((r) => r.trip.startsWith("street-T-0-turn0@"));
+    expect(outShort.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      b.runs.forEach((r, i) => {
+        if (!r.trip.startsWith("street-T-0-turn0@")) return;
+        const next = b.runs[i + 1];
+        if (next) expect(next.from).toBe("S3");
+      });
+    }
+    // About half of the direction (its share of the running time).
+    expect(outShort[0]!.km).toBeGreaterThan(0.9);
+    expect(outShort[0]!.km).toBeLessThan(1.1);
+  });
+});
