@@ -513,7 +513,7 @@ describe("project workspace", () => {
       "Summary",
       "Timetables",
       "Costs",
-      "Economic and social benefits",
+      "Benefits",
       "Demand model",
       "Fare revenue",
       "Appraisal",
