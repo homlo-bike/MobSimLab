@@ -45,10 +45,10 @@ export const agentAdminAr = {
   "bulk.select": "تحديد {name}",
   "bulk.selected": "المحدد: {count}",
   "bulk.delete": "حذف المحدد",
-  "bulk.deleteUsers": "حذف الأشخاص المحددين ({count})؟ لن يتمكنوا من تسجيل الدخول بعد الآن.",
+  "bulk.deleteUsers": "حذف الأشخاص ({count})؟ لن يتمكنوا من تسجيل الدخول بعد الآن.",
   "bulk.disconnect": "قطع اتصال المحدد",
-  "bulk.disconnectAgents": "قطع اتصال الوكلاء المحددين ({count})؟ يتوقفون فورًا ويحتاجون إلى اتصال جديد.",
+  "bulk.disconnectAgents": "قطع اتصال الوكلاء ({count})؟ يتوقفون فورًا.",
   "bulk.revoke": "إلغاء المحدد",
-  "bulk.revokeTokens": "إلغاء الرموز المحددة ({count})؟ تتوقف البرامج النصية التي تستخدمها فورًا.",
+  "bulk.revokeTokens": "إلغاء الرموز ({count})؟ تتوقف البرامج النصية التي تستخدمها فورًا.",
   "bulk.reason": "سبب التدقيق (اختياري)",
 } satisfies AgentAdminMessages;

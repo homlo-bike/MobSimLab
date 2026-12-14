@@ -45,12 +45,10 @@ export const agentAdminRu = {
   "bulk.select": "Выбрать {name}",
   "bulk.selected": "Выбрано: {count}",
   "bulk.delete": "Удалить выбранные",
-  "bulk.deleteUsers": "Удалить выбранных людей ({count})? Они больше не смогут войти.",
+  "bulk.deleteUsers": "Удалить людей ({count})? Они больше не смогут войти.",
   "bulk.disconnect": "Отключить выбранные",
-  "bulk.disconnectAgents":
-    "Отключить выбранных агентов ({count})? Они сразу остановятся, и понадобится новое подключение.",
+  "bulk.disconnectAgents": "Отключить агентов ({count})? Они сразу остановятся.",
   "bulk.revoke": "Отозвать выбранные",
-  "bulk.revokeTokens":
-    "Отозвать выбранные токены ({count})? Скрипты, которые их используют, сразу перестанут работать.",
+  "bulk.revokeTokens": "Отозвать токены ({count})? Скрипты, которые их используют, сразу остановятся.",
   "bulk.reason": "Причина для аудита (необязательно)",
 } satisfies AgentAdminMessages;

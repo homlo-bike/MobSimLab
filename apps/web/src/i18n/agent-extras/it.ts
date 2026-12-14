@@ -44,7 +44,7 @@ export const agentExtrasIt = {
   "agentx.op.removed": "rimosso",
   "agentx.teams": "Squadre",
   "agentx.teamsHelp": "Separate da virgole, es. tram. @tram le menziona.",
-  "agentx.createToken": "Crea un token",
+  "agentx.createToken": "Crea token",
   "agentx.noProposals": "Nessuna proposta in attesa.",
   "agentx.changeCount": "Modifiche: {count}",
   "agentx.conflictTag": "Salvato nel frattempo",
