@@ -42,7 +42,8 @@ export type TrackEditError =
   | "rail.edit.singlesSwitches"
   | "rail.edit.singlesStretches"
   | "rail.edit.singlesSwitchEnd"
-  | "rail.edit.singlesStationEnd";
+  | "rail.edit.singlesStationEnd"
+  | "rail.edit.stationTooFewTracks";
 
 /** A changed document and the ids of the tracks it made or kept, or why it could not be changed. */
 export type TrackEditResult = { doc: Network; ids: number[] } | { error: TrackEditError };
@@ -584,4 +585,148 @@ export function remapSlips(
     return now ? { ...sl, crossing: now.id } : sl;
   });
   return slips.every((sl, i) => sl === doc.slips![i]) ? doc : { ...doc, slips };
+}
+
+/** Every pair of tracks meeting end to end: the end of the first on the start of the second. */
+function meetings(doc: Network): [number, number][] {
+  const ends = freeEnds(doc);
+  const out: [number, number][] = [];
+  for (const a of ends)
+    for (const b of ends)
+      if (
+        a.end === 1 &&
+        b.end === 0 &&
+        a.track !== b.track &&
+        Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) <= ENDS_MEET_M
+      )
+        out.push([a.track, b.track]);
+  return out;
+}
+
+/**
+ * Purpose: the Join tool: merge the selected tracks that are connected end to end into one track each. With one
+ * track selected, it is merged with the tracks that meet its ends.
+ * Inputs: the document, the last build's view, the selected track ids, degrees to local metres.
+ * Output: the changed document with the ids of the merged tracks, or why nothing could be joined.
+ */
+export function joinSelected(
+  doc: Network,
+  view: EditView,
+  ids: readonly number[],
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const set = new Set(ids.filter((id) => doc.tracks.some((t) => t.id === id)));
+  if (set.size === 1) {
+    const [only] = set;
+    for (const [a, b] of meetings(doc)) {
+      if (a === only) set.add(b);
+      if (b === only) set.add(a);
+    }
+  }
+  let d = doc;
+  let v = view;
+  let error: TrackEditError = "rail.edit.joinNoEnds";
+  const merged = new Set<number>();
+  // Join pair by pair until no two of the tracks meet end to end any more.
+  for (let more = true; more;) {
+    more = false;
+    for (const [a, b] of meetings(d)) {
+      if (!set.has(a) || !set.has(b)) continue;
+      const r = joinTracks(d, v, a, b, toLocal);
+      if ("error" in r) {
+        error = r.error;
+        continue;
+      }
+      // The merged track as the next join reads it, until the engine builds it again.
+      const va = v.tracks.find((x) => x.id === a)!;
+      const vb = v.tracks.find((x) => x.id === b)!;
+      v = {
+        ...v,
+        tracks: v.tracks
+          .filter((x) => x.id !== b)
+          .map((x) =>
+            x.id === a
+              ? { ...va, length_m: va.length_m + vb.length_m, centre: [...va.centre, ...vb.centre] }
+              : x,
+          ),
+      };
+      d = r.doc;
+      set.delete(b);
+      merged.delete(b);
+      merged.add(a);
+      more = true;
+      break;
+    }
+  }
+  return merged.size ? { doc: d, ids: [...merged] } : { error };
+}
+
+/**
+ * Purpose: a station placed on a track, with the track running through it (B059 / O53). A station dropped on a
+ * track stayed a separate object at 0°, and service lines could not use it.
+ * Inputs: the document with the new station (as placed), the last build's view, the station's id, the track and
+ * chainage under the click (m), and the conversion from degrees to local metres. Output: the document with the
+ * station on the track's centre line, turned along it, and the track split there with each part joined to a
+ * station end (the middle station tracks, as many as the track has), or why not (as for a split; also when the
+ * station has fewer tracks than the track).
+ */
+export function stationOnTrack(
+  doc: Network,
+  view: EditView,
+  station: number,
+  track: number,
+  s: number,
+  toLocal: (ll: LonLat) => XY,
+): TrackEditResult {
+  const st = doc.stations.find((x) => x.id === station);
+  const t = doc.tracks.find((x) => x.id === track);
+  const v = view.tracks.find((x) => x.id === track);
+  if (!st || !t || !v) return { error: "rail.edit.unknownTrack" };
+  const sides = Math.min(st.side_platforms, 2);
+  const islands = Math.min(st.island_platforms, 3);
+  const count = sides + islands === 0 ? 1 : sides + 2 * islands;
+  if (count < t.tracks) return { error: "rail.edit.stationTooFewTracks" };
+  // The platforms need the track straight and clear of switches and the planner's corners over their length.
+  const half = st.platform_length_m / 2 + SPLIT_CLEAR_M;
+  if (s - half < 0 || s + half > v.length_m) return { error: "rail.edit.splitNearEnd" };
+  if (v.curves.some((c) => c.s0_m !== undefined && s + half > c.s0_m && s - half < c.s1_m!))
+    return { error: "rail.edit.splitOnCurve" };
+  if ((v.pi_s ?? []).some((p) => p !== null && Math.abs(p - s) < half))
+    return { error: "rail.edit.splitOnCurve" };
+  if (view.switches.some((w) => w.track === track && s + half > w.s0 && s - half < w.s1))
+    return { error: "rail.edit.splitInSwitch" };
+  const split = splitTrack(doc, view, track, s, toLocal);
+  if ("error" in split) return split;
+  const [a, b] = split.ids as [number, number];
+  const first = split.doc.tracks.find((x) => x.id === a)!;
+  const end = first.end as Extract<Anchor, { type: "free" }>;
+  const line = measured(v.centre.map(toLocal));
+  const scale = line.length ? v.length_m / (line[line.length - 1]!.s || 1) : 1;
+  const { dir } = pointAt(line, s / scale);
+  const from = Math.floor((count - t.tracks) / 2);
+  const tracks = Array.from({ length: t.tracks }, (_, i) => from + i);
+  return {
+    doc: {
+      ...split.doc,
+      stations: split.doc.stations.map((x) =>
+        x.id === station
+          ? {
+              ...x,
+              x: end.x,
+              y: end.y,
+              rotation_deg: Math.round(((Math.atan2(dir[1], dir[0]) * 180) / Math.PI) * 100) / 100,
+              level: end.level ?? x.level,
+            }
+          : x,
+      ),
+      tracks: split.doc.tracks.map((x) =>
+        x.id === a
+          ? { ...x, end: { type: "station", station, end: 0, tracks } }
+          : x.id === b
+            ? { ...x, start: { type: "station", station, end: 1, tracks } }
+            : x,
+      ),
+    },
+    ids: [a, b],
+  };
 }

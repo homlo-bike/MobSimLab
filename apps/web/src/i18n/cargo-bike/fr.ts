@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (fr). */
 export const cargoBikeFr = {
-  "plugin.cargo-bike.tab": "Vélo cargo",
+  "plugin.cargo-bike.tab": "Mobilité électrique",
   "drawing.cargo-bike": "trajet en vélo cargo",
-  "cb.title": "Vélo cargo",
+  "cb.title": "Mobilité électrique",
   "cb.intro":
     "Jusqu’où un triporteur électrique va et revient avec une seule charge, par les côtes et en préférant les pistes cyclables, et ce qu’il fait économiser par rapport à une voiture.",
   "cb.view.trip": "Trajet",

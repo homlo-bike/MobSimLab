@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
 import { allDays, TimetableTables } from "../src/features/timetables/TimetableTables";
 import { dayShares, feedHolidays, projectFeed } from "../src/features/timetables/feed";
+import { JourneyOnDay } from "../src/features/journey-planner/JourneyOnDay";
+import type { PlannerEngine, PlannerLoader, Timetable } from "../src/features/journey-planner/types";
 import {
   directionGrids,
   printableTimetable,
@@ -598,7 +600,7 @@ describe("departure timetables and downloads", () => {
     expect(all.routes).toHaveLength(1);
   });
 
-  it("builds the project's lines of every day type for the journey planner's GTFS download", async () => {
+  it("builds the project's lines of every day type for a GTFS feed", async () => {
     const street = {
       name: "7",
       profile: { mode: "bus" },
@@ -689,5 +691,63 @@ describe("departure timetables and downloads", () => {
     expect(s["rail:M1"]).toEqual({ weekday: 1, saturday: 0.75, sunday: 0, holiday: 0 });
     expect(s["street:0"]!.saturday).toBe(1);
     expect(s["street:0"]!.sunday).toBeCloseTo(0.5, 1);
+  });
+});
+
+describe("journeys on a service day", () => {
+  it("rides the lines as they run on the day type of the day picked within the simulation years", async () => {
+    const street = {
+      name: "7",
+      profile: { mode: "bus" },
+      timing: {
+        headwayMin: 6,
+        offPeakHeadwayMin: 12,
+        dwellS: 20,
+        layoverMin: 5,
+        firstMin: 300,
+        lastMin: 1380,
+        days: { sunday: { firstMin: 420, lastMin: 1320, peakHeadwayMin: 30, offPeakHeadwayMin: 30 } },
+      },
+      points: [],
+      depot: null,
+      depotStops: {},
+      view: view(),
+    } as unknown as StreetLinesDoc["lines"][number];
+    const calls: Timetable[] = [];
+    const loader: PlannerLoader = async (timetable) => {
+      calls.push(timetable);
+      return {
+        summary: () => ({ stops: 0, routes: 0, trips: 0, warnings: [] }),
+        plan: () => ({ journeys: [] }),
+        profile: () => [],
+        dispose: () => {},
+      } as unknown as PlannerEngine;
+    };
+    render(
+      <JourneyOnDay
+        map={null}
+        savedStreet={[street]}
+        weekdayRail={null}
+        railway={null}
+        cal={{}}
+        years={{ first: 2027, last: 2028 }}
+        loadPlanner={loader}
+        loadWalk={null}
+        fetchHeights={async (pts) => pts.map(() => null)}
+      />,
+    );
+    const day = screen.getByLabelText("Day") as HTMLInputElement;
+    // The first weekday from 15 January of the first year; the day stays within the years.
+    expect(day.value).toBe("2027-01-15");
+    expect(day.min).toBe("2027-01-01");
+    expect(day.max).toBe("2028-12-31");
+    const first = () =>
+      Math.min(...calls.at(-1)!.frequency_patterns.flatMap((p) => p.periods.map((x) => x.start_time)));
+    await waitFor(() => expect(calls.length).toBeGreaterThan(0));
+    expect(first()).toBe(5 * H);
+    // A Sunday: the line runs its Sunday times, from 07:00.
+    fireEvent.change(day, { target: { value: "2027-01-17" } });
+    await waitFor(() => expect(first()).toBe(7 * H));
+    expect(new Set(calls.at(-1)!.frequency_patterns.map((p) => p.service_id))).toEqual(new Set(["sunday"]));
   });
 });

@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** de messages of the reworked project layout; see ./en.ts. */
+export const layoutDe: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Story-Modus",
+  "layout.storyExit": "Story-Modus verlassen",
+  "layout.street.create": "Linie erstellen",
+  "layout.street.close": "Linie abbrechen",
+  "layout.rail.split": "Gleis teilen",
+  "layout.rail.join": "Gleise verbinden",
+  "layout.rail.selectFirst": "Zuerst ein Gleis wählen",
+  "layout.rail.hint.split": "Klicken Sie auf das Gleis, wo es geteilt werden soll.",
+  "layout.rail.joined": "Die Gleise sind zu Gleis {a} verbunden.",
+  "layout.rail.changeoverOnEnd":
+    "Ein Systemwechsel liegt an einem Gleisende: Klicken Sie auf das Ende eines Gleises.",
+  "layout.setup.latchHint": "Klicken zum Auswählen, erneut klicken zum Abwählen.",
+  "layout.reg.searchButton": "Suchen",
+  "layout.reg.searching": "Suche nach „{query}“ …",
+  "layout.acc.osmTitle": "Orte aus OpenStreetMap",
+  "layout.acc.osmHint": "Wählen Sie, welche Arten von Orten als Gelegenheiten zählen.",
+  "layout.acc.pointsTitle": "Ihre Punkte",
+  "layout.acc.pointsHint": "Fügen Sie Orte hinzu, die auf der Karte fehlen, mit ihrer Art.",
+  "layout.acc.addPoint": "Punkt hinzufügen",
+  "layout.acc.placing": "Klicken Sie auf den Ort auf der Karte.",
+  "layout.acc.newPoint": "Neuer Punkt",
+  "layout.acc.category": "Art",
+  "layout.acc.description": "Beschreibung",
+  "layout.acc.savePoint": "Speichern",
+  "layout.acc.removePoint": "{name} entfernen",
+  "layout.acc.cat.health": "Gesundheit",
+  "layout.acc.cat.education": "Bildung",
+  "layout.acc.cat.work": "Arbeit",
+  "layout.acc.cat.shopping": "Einkaufen",
+  "layout.acc.cat.leisure": "Freizeit",
+  "layout.acc.cat.other": "Sonstiges",
+};

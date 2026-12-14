@@ -23,7 +23,8 @@ export interface Chapter {
   title: string;
   /** Plain text; blank lines start a new paragraph. */
   text: string;
-  view: ChapterView;
+  /** Where the map goes when the chapter opens; absent, the map stays where it is. */
+  view?: ChapterView;
   /** The map layer list the chapter shows. */
   layers: LayerStack;
 }
@@ -71,6 +72,13 @@ export function chapterFrom(view: ChapterView, layers: LayerStack, title: string
     view,
     layers: structuredClone(layers),
   };
+}
+
+/** Purpose: the chapter without a map view of its own (the map then stays where it is when it opens). */
+export function withoutView(c: Chapter): Chapter {
+  const out = { ...c };
+  delete out.view;
+  return out;
 }
 
 /** Purpose: the chapters of a saved document, or none (a missing or odd document). */

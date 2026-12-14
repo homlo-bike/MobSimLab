@@ -31,6 +31,8 @@ import { pluginsHi } from "./plugins/hi";
 import { mapLayersHi } from "./map-layers/hi";
 import { otherProjectsHi } from "./other-projects/hi";
 import { storyHi } from "./story/hi";
+import { layoutHi } from "./layout/hi";
+import { simlabHi } from "./simlab/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -311,7 +313,7 @@ export const hi: Messages = {
 
   "drawing.population_upload": "जनसंख्या फ़ाइल",
   "tab.label": "प्रोजेक्ट",
-  "tab.simulator": "सिम्युलेटर",
+  "tab.simulator": "Sim Lab",
   "tab.create": "बनाएँ",
   "tab.schematic": "योजनाबद्ध",
   "tab.gis": "GIS",
@@ -627,7 +629,7 @@ export const hi: Messages = {
   "print.intro": "परियोजना के नाम और आज की तारीख वाली रिपोर्ट।",
   "print.include": "शामिल करें",
   "print.map": "मानचित्र, जैसा अभी दिख रहा है",
-  "print.mapHidden": "मानचित्र शामिल करने के लिए सिम्युलेटर, बनाएँ या GIS टैब खोलें।",
+  "print.mapHidden": "मानचित्र शामिल करने के लिए Sim Lab, बनाएँ या GIS टैब खोलें।",
   "print.tables": "लागत तालिकाएँ",
   "print.pdfHint": "PDF सहेजने के लिए खुलने वाले संवाद में प्रिंटर के रूप में “PDF के रूप में सहेजें” चुनें।",
   "print.print": "प्रिंट…",
@@ -663,6 +665,8 @@ export const hi: Messages = {
   ...mapLayersHi,
   ...otherProjectsHi,
   ...storyHi,
+  ...layoutHi,
+  ...simlabHi,
   ...demandSimpleHi,
   ...scenariosUiHi,
   ...prefsPagesHi,

@@ -301,6 +301,7 @@ export class ProjectsService {
       await grantTokenProject(tx, p.id);
       return p.id;
     });
+    await this.listsChanged(id);
     return this.get(actor, id);
   }
 
@@ -332,6 +333,7 @@ export class ProjectsService {
         .execute();
       await this.log(actor, id, "project.updated", before, patch, tx);
     });
+    await this.listsChanged(id);
     return this.get(actor, id);
   }
 
@@ -409,6 +411,7 @@ export class ProjectsService {
         // from the database as the original does.
       }
     }
+    await this.listsChanged(newId);
     return this.get(actor, newId);
   }
 
@@ -425,6 +428,7 @@ export class ProjectsService {
         .execute();
       await this.log(actor, id, archived ? "project.archived" : "project.unarchived", null, null, tx);
     });
+    await this.listsChanged(id);
     return this.get(actor, id);
   }
 
@@ -440,6 +444,7 @@ export class ProjectsService {
       await tx.updateTable("project.project").set({ deleted_at: new Date() }).where("id", "=", id).execute();
       await this.log(actor, id, "project.deleted", { name: row.name }, null, tx);
     });
+    await this.listsChanged(id);
   }
 
   /**
@@ -506,6 +511,7 @@ export class ProjectsService {
         .execute();
       await this.log(actor, id, "project.member_added", null, { userId: user.id, role }, tx);
     });
+    await this.listsChanged(id);
     return this.members(actor, id);
   }
 
@@ -574,6 +580,7 @@ export class ProjectsService {
         tx,
       );
     });
+    await this.listsChanged(id);
     return this.members(actor, id);
   }
 
@@ -600,6 +607,7 @@ export class ProjectsService {
     });
     // Their open windows stop seeing the project and its people.
     this.live?.kick(id, userId);
+    await this.listsChanged(id, [userId]);
   }
 
   /**
@@ -629,6 +637,7 @@ export class ProjectsService {
         tx,
       );
     });
+    await this.listsChanged(id, [], true);
     return this.get(actor, id);
   }
 
@@ -738,6 +747,31 @@ export class ProjectsService {
    */
   async authorize(actor: ProjectActor, id: string, action: ProjectAction): Promise<ProjectRole> {
     return (await this.load(actor, id, action)).role;
+  }
+
+  /**
+   * Purpose: tell the projects lists that show a project that it changed: its members', and everyone's when it is
+   * public or its visibility changed. `also` names people who no longer are members but still show it.
+   * Never throws: a projects list that is not told loads the change when the page is opened again.
+   */
+  private async listsChanged(id: string, also: readonly string[] = [], everyone = false): Promise<void> {
+    if (!this.live?.server) return;
+    try {
+      const row = await this.db
+        .selectFrom("project.project")
+        .select("visibility")
+        .where("id", "=", id)
+        .executeTakeFirst();
+      if (everyone || row?.visibility === "public") return this.live.projectsChanged("everyone");
+      const members = await this.db
+        .selectFrom("project.member")
+        .select("user_id")
+        .where("project_id", "=", id)
+        .execute();
+      this.live.projectsChanged([...members.map((m) => m.user_id), ...also]);
+    } catch {
+      // See above.
+    }
   }
 
   /**
@@ -964,6 +998,7 @@ export class ProjectsService {
       at: saved.updatedAt,
       ...(actor.agent ? { agent: { client: actor.agent.client, tool: actor.agent.tool } } : {}),
     });
+    await this.listsChanged(id);
     return saved;
   }
 

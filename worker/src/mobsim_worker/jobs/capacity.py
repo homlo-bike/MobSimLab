@@ -32,6 +32,8 @@ class CapacityKernel(Protocol):
 
     def sweep_point(self, params_json: str, line: int, headway_s: float) -> str: ...  # noqa: D102
 
+    def replay(self, params_json: str, frame_s: float) -> str: ...  # noqa: D102
+
 
 class Reporter(Protocol):
     """Where the run reports to (the run's row) and learns that it should stop."""

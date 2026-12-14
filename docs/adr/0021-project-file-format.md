@@ -153,3 +153,14 @@ project works without downloading it again.
   comment carries `at`, `[longitude, latitude]`, and a street or junction thread `label`, the name it is listed
   by, so they show where they were whatever map data the opening instance has. A file holding one is saved as
   1.7.0 too; opening drops a pin, street or junction thread without `at`.
+
+## Format 1.8.0 (2026-12-13)
+
+- Simulations of the Sim Lab (migration 0041) are carried with the saved runs: `run.json` with the kind
+  `simulation`, and the parts of the simulation's replay, one gzipped JSON file each, in
+  `runs/<id>/parts/<part>.json.gz`: the movement of a day type (`movement-<day type>`, or `movement-test` for a
+  test of one period) and the replay of a street peak (`road-<peak>`). Opening the file keeps them
+  (`simulation.run_replay_part`), so any time of any day of the simulation years can be replayed.
+- Only a file holding a simulation is saved as 1.8.0, so older readers still open the rest. A paused simulation is
+  not finished and is not carried, like a queued or running run. `tools/static-site/add-projects.mjs` reads 1.0
+  to 1.8.

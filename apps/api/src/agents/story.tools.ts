@@ -53,7 +53,8 @@ interface Chapter {
   id: string;
   title: string;
   text: string;
-  view: { center: [number, number]; zoom: number; bearing: number; pitch: number };
+  /** Absent: the chapter leaves the map where it is. */
+  view?: { center: [number, number]; zoom: number; bearing: number; pitch: number };
   layers: Record<string, unknown>;
 }
 type StoryDoc = { chapters: Chapter[] } & Record<string, unknown>;

@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (bn). */
 export const cargoBikeBn = {
-  "plugin.cargo-bike.tab": "কার্গো সাইকেল",
+  "plugin.cargo-bike.tab": "ই-মোবিলিটি",
   "drawing.cargo-bike": "কার্গো সাইকেল যাত্রা",
-  "cb.title": "কার্গো সাইকেল",
+  "cb.title": "ই-মোবিলিটি",
   "cb.intro":
     "একটি বৈদ্যুতিক কার্গো ট্রাইসাইকেল এক চার্জে চড়াই বিবেচনা করে ও সাইকেল লেন পছন্দ করে কত দূর গিয়ে ফিরতে পারে, এবং গাড়ির তুলনায় কত সাশ্রয় করে।",
   "cb.view.trip": "যাত্রা",

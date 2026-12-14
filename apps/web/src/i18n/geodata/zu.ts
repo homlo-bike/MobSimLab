@@ -57,7 +57,7 @@ export const geodataZu = {
   "area.import.queued": "{what}: ukungenisa kuqalile",
   "area.import.current": "{what}: sekungenisiwe",
   "area.import.failed": "{what}: akukwazanga ukuqala. {reason}",
-  "area.seeMapData": "Landela ukungenisa ku-GIS, Idatha yemephu.",
+  "area.seeMapData": "Landela ukungenisa ku-Okuthandwayo, Idatha yemephu.",
   "area.country": "Izwe: {name}.",
   "area.crossesBorder": "Indawo yeqa umngcele: {countries}. Amaholide namanani asebenzisa i-{name}.",
   "data.liveNotice":

@@ -71,6 +71,7 @@ import type {
   Station,
   StorageRole,
   Structure,
+  StructureSpan,
   SwitchKind,
   TakeoverLine,
   Track,
@@ -106,6 +107,7 @@ export interface TrackProps {
   storage_role?: StorageRole | null;
   renews_existing?: boolean;
   single?: [number, number][];
+  structures?: StructureSpan[];
 }
 
 /** A corner point of a track with its own curve, as the track inspector sets it. */
@@ -493,6 +495,7 @@ const TRACK_KEYS = [
   "storage_role",
   "renews_existing",
   "single",
+  "structures",
 ] as const satisfies readonly (keyof TrackProps)[];
 const STATION_KEYS = [
   "name",

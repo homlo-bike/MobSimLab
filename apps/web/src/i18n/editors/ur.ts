@@ -203,6 +203,8 @@ export const editorsUr = {
   "rail.system": "ریل کا نظام",
   "rail.station": "اسٹیشن",
   "rail.stationName": "اسٹیشن کا نام",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} پٹری",
   "rail.tracksCount.other": "{count} پٹریاں",
   "rail.edges.one": "{count} پلیٹ فارم کنارہ",
@@ -272,6 +274,12 @@ export const editorsUr = {
   "rail.kind.doubleJunction": "ڈبل جنکشن",
   "rail.positionAlong": "پٹری پر مقام",
   "rail.otherSide": "دوسری طرف",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "سمت الٹیں",
   "rail.mirror": "آئینہ",
   "rail.diamonds": "ڈائمنڈ کراسنگ",
@@ -390,6 +398,15 @@ export const editorsUr = {
   "rail.hint.turnout": "ٹرن آؤٹ (دوہری پٹری پر دوہرا جنکشن) رکھنے کے لیے پٹری پر کلک کریں، پھر شاخ بنائیں۔",
   "rail.hint.branch":
     "اب نئے کانٹے کی شاخ بنائیں: جہاں وہ جاتی ہے وہاں کلک کریں، ختم کرنے کے لیے ڈبل کلک کریں۔ ایک اور کانٹا لگانے کے لیے اسی پٹری پر دوبارہ کلک کریں؛ Esc کانٹے کو بغیر شاخ کے رکھتا ہے۔",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "سنگل ٹریک حصے",
   "rail.single.add": "سنگل ٹریک حصہ شامل کریں",
   "rail.single.from": "سے (میٹر)",
@@ -457,10 +474,10 @@ export const editorsUr = {
   "rail.tool.changeover": "نظام کی تبدیلی",
   "rail.tool.pan": "نقشہ ہلائیں",
   "rail.tool.line": "سروس لائن بنائیں",
-  "rail.tool.takeover": "موجودہ ریلوے اپنائیں",
+  "rail.tool.takeover": "OSM ریلوے",
   "rail.hint.takeover":
     "پروجیکٹ علاقے کی موجودہ ریلوے لائنیں دکھائی جا رہی ہیں۔ کسی لائن کو نکالنے یا شامل کرنے کے لیے کلک کریں، پھر پینل میں انہیں اپنائیں۔",
-  "rail.takeover.title": "موجودہ ریلوے اپنائیں",
+  "rail.takeover.title": "OSM ریلوے",
   "rail.takeover.loading": "پروجیکٹ علاقے کی ریلوے پڑھی جا رہی ہے…",
   "rail.takeover.noImport":
     "پروجیکٹ میں ابھی OpenStreetMap درآمد نہیں ہے۔ پہلے پروجیکٹ علاقے کا نقشہ ڈیٹا درآمد کریں۔",
@@ -482,6 +499,8 @@ export const editorsUr = {
   "rail.takeover.mode": "موڈ",
   "rail.takeover.modeFromOsm": "OSM سے تجویز کردہ، ہر لائن کے لیے",
   "rail.takeover.clickHint": "نقشے پر کسی لائن پر کلک کر کے اسے نکالیں یا دوبارہ شامل کریں۔",
+  "rail.takeover.selectAll": "سب منتخب کریں",
+  "rail.takeover.unselectAll": "سب کا انتخاب ہٹائیں",
   "rail.takeover.more": "فہرست میں نہیں: مزید {count} لائنیں (سب نقشے پر)۔",
   "rail.takeover.button": "اپنائیں ({count})",
   "rail.takeover.done":
@@ -524,6 +543,10 @@ export const editorsUr = {
     "پٹری کے سرے کے بہت قریب: سروں اور اسٹیشن کے رابطوں سے کم از کم 5 میٹر دور تقسیم کریں۔",
   "rail.edit.splitOnRamp": "سطحوں کے درمیان ڈھلان پر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.splitInSwitch": "کانٹے یا کراس اوور سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "اکہری پٹری والے حصے سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.joinNoEnds": "یہ پٹریاں سرے سے سرا نہیں ملتیں۔",
   "rail.edit.joinTrackCount":

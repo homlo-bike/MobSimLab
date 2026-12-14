@@ -26,6 +26,11 @@ import {
   ringsAreaKm2,
 } from "./api";
 import { engineErrorText } from "../../i18n/engine";
+import { benefitsApi, type OsmArea } from "../benefits/data";
+
+/** The OpenStreetMap regions that contain a point, smallest first (the GIS tab's region import uses the same). */
+type OsmAreasAt = (at: LonLat) => Promise<OsmArea[]>;
+const DEFAULT_OSM_AREAS: OsmAreasAt = (at) => benefitsApi().osmAreas(at);
 
 /** Colours of the polygons by detail (blue: full, teal: main roads and railways). */
 export const DETAIL_COLOUR: Record<AreaDetail, string> = { full: "#1d4ed8", main: "#0f766e" };
@@ -42,8 +47,12 @@ const DRAFT_PTS = "aw-draft-points";
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export type Tool = "draw" | "edit" | "pan";
-const TOOL_KEYS: Record<string, Tool> = { d: "draw", e: "edit", h: "pan" };
+/**
+ * select: click a polygon to select it and drag its corners; draw: draw a new polygon; osm: add an OpenStreetMap
+ * region (a tapped or searched place lists the regions it lies in).
+ */
+export type Tool = "select" | "draw" | "osm";
+const TOOL_KEYS: Record<string, Tool> = { d: "draw" };
 
 type Feature = {
   type: "Feature";
@@ -180,6 +189,7 @@ export function AreaWindow({
   onSave,
   onClose,
   search = searchPlaces,
+  osmAreas = DEFAULT_OSM_AREAS,
 }: {
   /** The polygons to start from. */
   initial: readonly AreaPolygon[];
@@ -193,6 +203,8 @@ export function AreaWindow({
   onClose: () => void;
   /** Place search (tests pass their own). */
   search?: typeof searchPlaces;
+  /** The OpenStreetMap regions at a point (tests pass their own). */
+  osmAreas?: OsmAreasAt;
 }) {
   const { t, tn, language } = useI18n();
   const id = useId();
@@ -201,7 +213,11 @@ export function AreaWindow({
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [polygons, setPolygons] = useState<AreaPolygon[]>(() => initial.map((p) => ({ ...p })));
   const [selected, setSelected] = useState<string | null>(initial[0]?.id ?? null);
-  const [tool, setTool] = useState<Tool>(initial.length ? "pan" : "draw");
+  const [tool, setTool] = useState<Tool>(initial.length ? "select" : "draw");
+  // Adding an OpenStreetMap region: the regions at the place tapped or searched, or why there are none.
+  const [osmAt, setOsmAt] = useState<LonLat | null>(null);
+  const [osmFound, setOsmFound] = useState<OsmArea[] | null>(null);
+  const [osmError, setOsmError] = useState<string | null>(null);
   const [draft, setDraft] = useState<LonLat[]>([]);
   const [est, setEst] = useState<AreaEstimate | null>(null);
   // The shapes the estimate was worked out for: until it is for the shapes on the map, it shows as pending.
@@ -267,7 +283,7 @@ export function AreaWindow({
     if (map) setData(map, SRC, polygonFeatures(polygons, selected));
   }, [map, polygons, selected]);
   useEffect(() => {
-    if (map) setData(map, HANDLES, handleFeatures(tool === "edit" ? chosen : null));
+    if (map) setData(map, HANDLES, handleFeatures(tool === "select" ? chosen : null));
   }, [map, chosen, tool]);
   useEffect(() => {
     if (map) setData(map, DRAFT, draftFeatures(draft));
@@ -275,8 +291,8 @@ export function AreaWindow({
   useEffect(() => {
     if (!map) return;
     const canvas = map.getCanvas?.();
-    if (canvas) canvas.style.cursor = tool === "draw" ? "crosshair" : "";
-    if (tool === "edit") map.doubleClickZoom?.disable();
+    if (canvas) canvas.style.cursor = tool === "select" ? "" : "crosshair";
+    if (tool === "select") map.doubleClickZoom?.disable();
     else map.doubleClickZoom?.enable();
   }, [map, tool]);
 
@@ -335,6 +351,38 @@ export function AreaWindow({
   const closeDraftNow = useRef(closeDraft);
   closeDraftNow.current = closeDraft;
 
+  // Adding an OpenStreetMap region: list the regions the place lies in, then the one picked becomes a polygon.
+  // The place asked about last: an answer for an earlier place, or after the tool was left, is dropped.
+  const asked = useRef<LonLat | null>(null);
+  const lookUp = (at: LonLat) => {
+    asked.current = at;
+    setOsmAt(at);
+    setOsmFound(null);
+    setOsmError(null);
+    osmAreas(at).then(
+      (found) => asked.current === at && setOsmFound(found),
+      (e: unknown) => asked.current === at && setOsmError(engineErrorText(e)),
+    );
+  };
+  const lookUpNow = useRef(lookUp);
+  lookUpNow.current = lookUp;
+  const addRegion = (a: OsmArea) => {
+    const all = now.current.polygons;
+    const first = a.ring[0];
+    const last = a.ring[a.ring.length - 1];
+    const closed =
+      first && last && (first[0] !== last[0] || first[1] !== last[1]) ? [...a.ring, first] : a.ring;
+    const p: AreaPolygon = {
+      id: newPolygonId(all),
+      name: a.name.slice(0, 200),
+      detail: "full",
+      ring: closed.map((q) => [q[0], q[1]] as LonLat),
+    };
+    setPolygons([...all, p]);
+    setSelected(p.id);
+    choose("select");
+  };
+
   // Map clicks and drags.
   useEffect(() => {
     if (!map) return;
@@ -348,8 +396,9 @@ export function AreaWindow({
     };
     const onClick = (ev: MapMouseEvent) => {
       const s = now.current;
-      if (s.tool !== "draw") return pick(ev);
       const at: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
+      if (s.tool === "osm") return lookUpNow.current(at);
+      if (s.tool !== "draw") return pick(ev);
       const first = s.draft[0];
       if (first && s.draft.length >= 3) {
         const p = map.project(first);
@@ -361,7 +410,7 @@ export function AreaWindow({
     let drag: { id: string; i: number } | null = null;
     const onDown = (ev: MapMouseEvent) => {
       const s = now.current;
-      if (s.tool !== "edit" || !s.selected) return;
+      if (s.tool !== "select" || !s.selected) return;
       const hit = map.queryRenderedFeatures(ev.point, { layers: [HANDLE_PTS] })[0];
       if (!hit) return;
       ev.preventDefault();
@@ -398,7 +447,7 @@ export function AreaWindow({
     };
     const onDouble = (ev: MapMouseEvent) => {
       const s = now.current;
-      if (s.tool !== "edit" || !s.selected) return;
+      if (s.tool !== "select" || !s.selected) return;
       const hit = map.queryRenderedFeatures(ev.point, { layers: [HANDLE_PTS] })[0];
       if (hit?.properties?.kind !== "corner") return;
       ev.preventDefault();
@@ -426,7 +475,21 @@ export function AreaWindow({
     };
   }, [map]);
 
-  // Keys: D, E and H pick a tool; Enter closes the polygon being drawn, Backspace takes back its last corner;
+  // A tool is picked, or pressed again to go back to selecting: what the last one was doing stops.
+  const choose = (k: Tool) => {
+    setTool(k);
+    if (k !== "draw") setDraft([]);
+    if (k !== "osm") {
+      asked.current = null;
+      setOsmAt(null);
+      setOsmFound(null);
+      setOsmError(null);
+    }
+  };
+  const pickTool = useRef(choose);
+  pickTool.current = choose;
+
+  // Keys: D starts or stops drawing; Enter closes the polygon being drawn, Backspace takes back its last corner;
   // Escape drops it, or else closes the window. Focus stays inside the window.
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
@@ -454,10 +517,8 @@ export function AreaWindow({
       }
       if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
       const tool = TOOL_KEYS[e.key.toLowerCase()];
-      if (tool) {
-        setTool(tool);
-        if (tool !== "draw") setDraft([]);
-      } else if (e.key === "Enter" && now.current.draft.length) {
+      if (tool) pickTool.current(now.current.tool === tool ? "select" : tool);
+      else if (e.key === "Enter" && now.current.draft.length) {
         e.preventDefault();
         closeDraftNow.current();
       } else if (e.key === "Backspace" && now.current.draft.length) {
@@ -501,6 +562,7 @@ export function AreaWindow({
     if (!map) return;
     if (p.bbox) map.fitBounds([p.bbox[0], p.bbox[1], p.bbox[2], p.bbox[3]], { padding: 40, maxZoom: 13 });
     else map.easeTo({ center: p.lonLat, zoom: Math.max(map.getZoom(), 11) });
+    if (tool === "osm") lookUp(p.lonLat);
   };
 
   const update = (pid: string, patch: Partial<AreaPolygon>) =>
@@ -552,20 +614,17 @@ export function AreaWindow({
   const km2 = (v: number) => formatInt(v < 10 ? Math.round(v * 10) / 10 : v);
   const limitMb = est ? Math.round(est.limitBytes / 1024 / 1024) : null;
   const share = est ? Math.min(1, est.bytes / est.limitBytes) : 0;
-  const toolButton = (k: Tool, label: string, key: string, icon: string) => (
+  const toolButton = (k: Tool, label: string, key: string | null, icon: string) => (
     <button
       key={k}
       type="button"
       aria-pressed={tool === k}
       className={`flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-start text-sm ${tool === k ? "bg-emerald-800 text-white" : "hover:bg-slate-100"}`}
-      onClick={() => {
-        setTool(k);
-        if (k !== "draw") setDraft([]);
-      }}
+      onClick={() => choose(tool === k ? "select" : k)}
     >
       <span aria-hidden="true">{icon}</span>
       <span className="flex-1">{label}</span>
-      <kbd className={`text-xs ${tool === k ? "text-emerald-100" : "text-slate-400"}`}>{key}</kbd>
+      {key && <kbd className={`text-xs ${tool === k ? "text-emerald-100" : "text-slate-400"}`}>{key}</kbd>}
     </button>
   );
 
@@ -646,15 +705,52 @@ export function AreaWindow({
                 className="pointer-events-auto w-44 rounded-xl border border-slate-200 bg-white p-1 shadow-md"
               >
                 {toolButton("draw", t("aw.draw"), "D", "✎")}
-                {toolButton("edit", t("aw.edit"), "E", "⬚")}
-                {toolButton("pan", t("aw.pan"), "H", "✥")}
+                {toolButton("osm", t("aw.osm"), null, "⬚")}
               </div>
+              {tool === "osm" && osmAt && (
+                <div
+                  className="pointer-events-auto max-h-64 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 text-sm shadow-md"
+                  data-testid="area-osm"
+                >
+                  {!osmFound && !osmError && (
+                    <p role="status" className="m-0 px-2 py-1.5 text-slate-600">
+                      {t("reg.lookingUp")}
+                    </p>
+                  )}
+                  {osmError && (
+                    <p role="alert" className="m-0 px-2 py-1.5 text-red-800">
+                      {osmError}
+                    </p>
+                  )}
+                  {osmFound && osmFound.length === 0 && (
+                    <p className="m-0 px-2 py-1.5 text-slate-600">{t("reg.noAreas")}</p>
+                  )}
+                  {osmFound && osmFound.length > 0 && (
+                    <ul className="m-0 list-none p-0">
+                      {osmFound.map((a) => (
+                        <li key={a.id}>
+                          <button
+                            type="button"
+                            className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-start hover:bg-slate-50"
+                            onClick={() => addRegion(a)}
+                          >
+                            <span className="min-w-0 flex-1 truncate font-medium">{a.name}</span>
+                            <span className="shrink-0 text-xs text-slate-500">
+                              {t("reg.km2", { v: km2(a.areaKm2) })}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
             <p
               role="status"
               className="absolute start-3 hidden sm:block bottom-12 z-10 m-0 max-w-sm rounded-lg bg-white/95 px-3 py-2 text-sm shadow"
             >
-              {t(tool === "draw" ? "aw.hint.draw" : tool === "edit" ? "aw.hint.edit" : "aw.hint.pan")}
+              {t(tool === "draw" ? "aw.hint.draw" : tool === "osm" ? "reg.pickHint" : "aw.hint.edit")}
             </p>
           </div>
           <aside className="flex flex-col border-slate-200 md:w-80 md:min-h-0 md:border-s">

@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ha). */
 export const cargoBikeHa = {
-  "plugin.cargo-bike.tab": "Keken kaya",
+  "plugin.cargo-bike.tab": "Sufuri da lantarki",
   "drawing.cargo-bike": "tafiya da keken kaya",
-  "cb.title": "Keken kaya",
+  "cb.title": "Sufuri da lantarki",
   "cb.intro":
     "Yadda keken kaya mai ƙafa uku na lantarki zai iya zuwa ya dawo da caji ɗaya, yana hawa tuddai kuma yana fifita hanyoyin keke, da kuma nawa yake tanadi idan aka kwatanta da mota.",
   "cb.view.trip": "Tafiya",

@@ -7,13 +7,11 @@ export const areaKo = {
   "aw.search": "지도를 옮길 장소 검색(예: 홈스)",
   "aw.tools": "그리기 도구",
   "aw.draw": "다각형 그리기",
-  "aw.edit": "점 편집",
-  "aw.pan": "이동",
+  "aw.osm": "OSM 지역",
   "aw.hint.draw":
     "클릭해 꼭짓점을 추가합니다. 첫 꼭짓점을 클릭하거나 Enter 키를 눌러 다각형을 닫습니다. Backspace 키는 마지막 꼭짓점을 지웁니다.",
   "aw.hint.edit":
     "다각형을 클릭해 선택합니다. 꼭짓점을 끌어 옮기고, 중간점을 끌어 꼭짓점을 추가하고, 꼭짓점을 두 번 클릭해 지웁니다.",
-  "aw.hint.pan": "끌어서 지도를 옮깁니다. 다각형을 클릭해 선택합니다.",
   "aw.statArea": "면적",
   "aw.statDownload": "예상 다운로드",
   "aw.mb": "{mb} MB",

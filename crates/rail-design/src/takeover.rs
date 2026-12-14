@@ -53,6 +53,8 @@ const PAIR_SHARE: f64 = 0.8;
 const MERGE_M: f64 = 200.0;
 /// A fitted curve further than this from the OSM line is split in two, m.
 const SPLIT_OFF_M: f64 = 3.0;
+/// Piece ends at different OSM nodes this close together meet, m.
+const SAME_SPOT_M: f64 = 0.5;
 /// Lines shorter than this are left out (stubs at the edge of the data), m.
 const MIN_LINE_M: f64 = 5.0;
 /// Bridges, tunnels and cuttings shorter than this stay at street level, m.
@@ -268,8 +270,9 @@ fn leaving(p: &Piece, at_end: bool) -> P2 {
 
 /// Purpose: chain pieces end to end through nodes where exactly two piece ends meet and both are
 /// the same kind of railway (also where the status or service changes there, as long as the line
-/// runs straight on, under 45°, and no buffer stop parts them: alpha retest 10 Dec, where each
-/// such node left two tracks that were not joined); with `through`, also through junctions: there the two ends of the
+/// runs straight on, under 45°, even at a buffer stop: alpha retest 10 Dec, where each such node
+/// left two tracks that were not joined; ends at separate nodes on one spot count as one node);
+/// with `through`, also through junctions: there the two ends of the
 /// same kind that turn least (under 45°) carry on, then the next two, and the rest end there.
 fn chains(
     ps: &[Piece],
@@ -277,11 +280,35 @@ fn chains(
     through: bool,
     buffer_stops: &BTreeSet<i64>,
 ) -> Vec<Chain> {
+    // Piece ends at separate OSM nodes on the same spot (a way mapped up to a node of its own beside
+    // the other's end) meet as at one node: the smallest id stands for them all (O24, Damascus Qadam).
+    let mut ends: Vec<(i64, P2)> = vec![];
+    for p in ps {
+        if let (Some(a), Some(b), Some(pa), Some(pb)) =
+            (p.nodes.first(), p.nodes.last(), p.pts.first(), p.pts.last())
+        {
+            ends.push((*a, *pa));
+            ends.push((*b, *pb));
+        }
+    }
+    let mut same_spot: HashMap<i64, i64> = HashMap::new();
+    for &(n, q) in &ends {
+        let k = ends
+            .iter()
+            .filter(|(_, o)| o.dist(q) <= SAME_SPOT_M)
+            .map(|(m, _)| *m)
+            .min()
+            .unwrap_or(n);
+        if k != n {
+            same_spot.insert(n, k);
+        }
+    }
+    let key = |n: &i64| same_spot.get(n).copied().unwrap_or(*n);
     let mut at: HashMap<i64, Vec<(usize, bool)>> = HashMap::new();
     for (i, p) in ps.iter().enumerate() {
         if let (Some(a), Some(b)) = (p.nodes.first(), p.nodes.last()) {
-            at.entry(*a).or_default().push((i, false));
-            at.entry(*b).or_default().push((i, true));
+            at.entry(key(a)).or_default().push((i, false));
+            at.entry(key(b)).or_default().push((i, true));
         }
     }
     // The piece end that carries on from each piece end.
@@ -299,10 +326,12 @@ fn chains(
                 -leaving(&ps[x.0], x.1).dot(leaving(&ps[y.0], y.1))
                     > std::f64::consts::FRAC_PI_4.cos()
             };
+            // Across a buffer stop too, where a way in use ends and an abandoned one carries on
+            // (Homlo, 14 Dec, O24): one track, not two free ends on one point.
+            let _ = buffer_stops;
             if same(&x, &y)
                 || (x.0 != y.0
                     && rails[ps[x.0].rail].kind == rails[ps[y.0].rail].kind
-                    && !buffer_stops.contains(n)
                     && straight_on())
             {
                 pair.insert(here[0], here[1]);
@@ -1245,7 +1274,7 @@ mod tests {
     }
 
     #[test]
-    fn ways_meeting_end_to_end_with_another_status_make_one_line_unless_parted() {
+    fn ways_meeting_end_to_end_with_another_status_make_one_line_unless_they_turn() {
         let tm = LocalTm::new(O[0], O[1]);
         // 800 m in use and 300 m abandoned, straight on: one line, in use as most of it is.
         let mut old = way(2, 101, &[(800.0, 0.0), (1100.0, 0.0)], &tm);
@@ -1257,12 +1286,17 @@ mod tests {
             (all[0].ways.clone(), all[0].status.as_str()),
             (vec![1, 2], "active")
         );
-        // A buffer stop between them parts them.
+        // A buffer stop between them does not part them (O24).
         let stops: BTreeSet<i64> = [101].into();
         assert_eq!(
             lines_with(&rails, &tm, &[], &Filter::default(), &stops).len(),
-            2
+            1
         );
+        // Nor do two nodes on one spot, one ending each way.
+        let mut apart = old.clone();
+        apart.nodes[0] = 999;
+        let two = vec![rails[0].clone(), apart];
+        assert_eq!(lines(&two, &tm, &[], &Filter::default()).len(), 1);
         // So does a sharp turn.
         let mut bent = way(2, 101, &[(800.0, 0.0), (900.0, 300.0)], &tm);
         bent.status = "abandoned".into();

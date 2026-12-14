@@ -62,6 +62,8 @@ export interface NamedPlace {
   halfLengthM?: number;
   /** Platform direction, degrees counter-clockwise from east. */
   rotationDeg?: number;
+  /** The planner separated it from the places next to it (O54): it is a group of its own. */
+  separate?: boolean;
 }
 
 export interface NameSuggestion {
@@ -110,7 +112,8 @@ export function distanceToPlaceM(at: LonLat, p: NamedPlace): number {
   return Math.hypot(x - along * Math.cos(r), y - along * Math.sin(r));
 }
 
-function placeToPlaceM(a: NamedPlace, b: NamedPlace): number {
+/** Purpose: distance between two places, platform to platform for stations, in metres. */
+export function placeToPlaceM(a: NamedPlace, b: NamedPlace): number {
   return Math.min(distanceToPlaceM(a.lonlat, b), distanceToPlaceM(b.lonlat, a));
 }
 
@@ -125,13 +128,15 @@ export function placesNear(at: LonLat, places: readonly NamedPlace[], radiusM: n
 
 /**
  * Purpose: the places that are one stop or station with `id`: everything reachable through
- * neighbours within `radiusM` (as the street-routing station groups). Includes the place itself.
+ * neighbours within `radiusM` (as the street-routing station groups). Includes the place itself. A place the
+ * planner separated (O54) is a group of its own, and no group takes it in.
  */
 export function groupOf(id: string, places: readonly NamedPlace[], radiusM: number): NamedPlace[] {
   const start = places.find((p) => p.id === id);
   if (!start) return [];
   const group = [start];
-  const left = places.filter((p) => p.id !== id);
+  if (start.separate) return group;
+  const left = places.filter((p) => p.id !== id && !p.separate);
   for (let i = 0; i < group.length; i++) {
     for (let j = left.length - 1; j >= 0; j--)
       if (placeToPlaceM(group[i]!, left[j]!) <= radiusM) group.push(...left.splice(j, 1));

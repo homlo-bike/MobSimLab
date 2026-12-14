@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** nl messages of the reworked project layout; see ./en.ts. */
+export const layoutNl: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Verhaalmodus",
+  "layout.storyExit": "Verhaalmodus verlaten",
+  "layout.street.create": "Lijn maken",
+  "layout.street.close": "Lijn annuleren",
+  "layout.rail.split": "Spoor splitsen",
+  "layout.rail.join": "Sporen samenvoegen",
+  "layout.rail.selectFirst": "Selecteer eerst een spoor",
+  "layout.rail.hint.split": "Klik op het spoor waar het gesplitst moet worden.",
+  "layout.rail.joined": "De sporen zijn samengevoegd tot spoor {a}.",
+  "layout.rail.changeoverOnEnd":
+    "Een systeemovergang ligt op een spooreinde: klik op het einde van een spoor.",
+  "layout.setup.latchHint": "Klik om te selecteren, klik opnieuw om te deselecteren.",
+  "layout.reg.searchButton": "Zoeken",
+  "layout.reg.searching": "Zoeken naar ‘{query}’…",
+  "layout.acc.osmTitle": "Plaatsen uit OpenStreetMap",
+  "layout.acc.osmHint": "Kies welke soorten plaatsen als kansen tellen.",
+  "layout.acc.pointsTitle": "Uw punten",
+  "layout.acc.pointsHint": "Voeg plaatsen toe die op de kaart ontbreken, met wat ze zijn.",
+  "layout.acc.addPoint": "Punt toevoegen",
+  "layout.acc.placing": "Klik op de plaats op de kaart.",
+  "layout.acc.newPoint": "Nieuw punt",
+  "layout.acc.category": "Wat het is",
+  "layout.acc.description": "Beschrijving",
+  "layout.acc.savePoint": "Opslaan",
+  "layout.acc.removePoint": "{name} verwijderen",
+  "layout.acc.cat.health": "Gezondheid",
+  "layout.acc.cat.education": "Onderwijs",
+  "layout.acc.cat.work": "Werk",
+  "layout.acc.cat.shopping": "Winkelen",
+  "layout.acc.cat.leisure": "Vrije tijd",
+  "layout.acc.cat.other": "Overig",
+};

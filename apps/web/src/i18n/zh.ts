@@ -31,6 +31,8 @@ import { pluginsZh } from "./plugins/zh";
 import { mapLayersZh } from "./map-layers/zh";
 import { otherProjectsZh } from "./other-projects/zh";
 import { storyZh } from "./story/zh";
+import { layoutZh } from "./layout/zh";
+import { simlabZh } from "./simlab/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -302,7 +304,7 @@ export const zh: Messages = {
 
   "drawing.population_upload": "人口文件",
   "tab.label": "项目",
-  "tab.simulator": "模拟器",
+  "tab.simulator": "Sim Lab",
   "tab.create": "创建",
   "tab.schematic": "示意图",
   "tab.gis": "GIS",
@@ -603,7 +605,7 @@ export const zh: Messages = {
   "print.intro": "包含项目名称和今天日期的报告。",
   "print.include": "包括",
   "print.map": "地图（当前显示的样子）",
-  "print.mapHidden": "打开“仿真”“创建”或“GIS”选项卡以包含地图。",
+  "print.mapHidden": "打开“Sim Lab”“创建”或“GIS”选项卡以包含地图。",
   "print.tables": "成本表",
   "print.pdfHint": "要保存 PDF，请在打开的对话框中选择“另存为 PDF”作为打印机。",
   "print.print": "打印…",
@@ -639,6 +641,8 @@ export const zh: Messages = {
   ...mapLayersZh,
   ...otherProjectsZh,
   ...storyZh,
+  ...layoutZh,
+  ...simlabZh,
   ...demandSimpleZh,
   ...scenariosUiZh,
   ...prefsPagesZh,

@@ -121,7 +121,6 @@ export function useEditorKeys({
         k: "split",
         e: "takeover",
         c: "changeover",
-        h: "pan",
         l: "line",
       };
       if (tools[k]) toolChange.current(tools[k]);

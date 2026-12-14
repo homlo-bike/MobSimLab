@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (te). */
 export const cargoBikeTe = {
-  "plugin.cargo-bike.tab": "కార్గో సైకిల్",
+  "plugin.cargo-bike.tab": "ఇ-మొబిలిటీ",
   "drawing.cargo-bike": "కార్గో సైకిల్ ప్రయాణం",
-  "cb.title": "కార్గో సైకిల్",
+  "cb.title": "ఇ-మొబిలిటీ",
   "cb.intro":
     "ఎలక్ట్రిక్ కార్గో ట్రైసైకిల్ ఒక్క ఛార్జ్‌తో ఎత్తులను లెక్కలోకి తీసుకుని, సైకిల్ లేన్‌లకు ప్రాధాన్యం ఇస్తూ ఎంత దూరం వెళ్లి తిరిగి రాగలదు, కారుతో పోలిస్తే ఎంత ఆదా చేస్తుంది.",
   "cb.view.trip": "ప్రయాణం",

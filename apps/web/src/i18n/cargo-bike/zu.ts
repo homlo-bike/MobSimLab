@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (zu). */
 export const cargoBikeZu = {
-  "plugin.cargo-bike.tab": "Ibhayisikili lempahla",
+  "plugin.cargo-bike.tab": "Ukuhamba ngogesi",
   "drawing.cargo-bike": "uhambo ngebhayisikili lempahla",
-  "cb.title": "Ibhayisikili lempahla",
+  "cb.title": "Ukuhamba ngogesi",
   "cb.intro":
     "Ukuthi ibhayisikili lempahla elinamasondo amathathu likagesi lingahamba libuye kangakanani ngokushaja okukodwa, likhuphuka amagquma futhi likhetha imizila yamabhayisikili, nokuthi longa malini uma liqhathaniswa nemoto.",
   "cb.view.trip": "Uhambo",

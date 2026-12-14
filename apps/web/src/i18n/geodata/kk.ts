@@ -57,7 +57,7 @@ export const geodataKk = {
   "area.import.queued": "{what}: импорт басталды",
   "area.import.current": "{what}: бұрын импортталған",
   "area.import.failed": "{what}: бастау мүмкін болмады. {reason}",
-  "area.seeMapData": "Импортты ГАЖ, Карта деректері бөлімінен бақылаңыз.",
+  "area.seeMapData": "Импорт барысын «Параметрлер», «Карта деректері» бөлімінен қараңыз.",
   "area.country": "Ел: {name}.",
   "area.crossesBorder": "Аумақ шекарадан өтеді: {countries}. Мерекелер мен бағалар {name} бойынша алынады.",
   "data.liveNotice":

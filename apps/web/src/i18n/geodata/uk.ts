@@ -58,7 +58,7 @@ export const geodataUk = {
   "area.import.queued": "{what}: імпорт розпочато",
   "area.import.current": "{what}: уже імпортовано",
   "area.import.failed": "{what}: не вдалося розпочати. {reason}",
-  "area.seeMapData": "Стежте за імпортом у ГІС, Дані карти.",
+  "area.seeMapData": "Стежте за імпортом у розділі «Параметри», «Дані карти».",
   "area.country": "Країна: {name}.",
   "area.crossesBorder": "Область перетинає кордон: {countries}. Свята й ціни беруться для країни {name}.",
   "data.liveNotice":

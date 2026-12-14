@@ -31,6 +31,8 @@ import { pluginsKo } from "./plugins/ko";
 import { mapLayersKo } from "./map-layers/ko";
 import { otherProjectsKo } from "./other-projects/ko";
 import { storyKo } from "./story/ko";
+import { layoutKo } from "./layout/ko";
+import { simlabKo } from "./simlab/ko";
 import { streetPhotosKo } from "./street-photos/ko";
 import { pluginAdminKo } from "./plugin-admin/ko";
 import type { Messages } from "./en";
@@ -307,7 +309,7 @@ export const ko: Messages = {
 
   "drawing.population_upload": "인구 파일",
   "tab.label": "프로젝트",
-  "tab.simulator": "시뮬레이터",
+  "tab.simulator": "Sim Lab",
   "tab.create": "만들기",
   "tab.schematic": "노선도",
   "tab.gis": "GIS",
@@ -618,7 +620,7 @@ export const ko: Messages = {
   "print.intro": "프로젝트 이름과 오늘 날짜가 들어간 보고서.",
   "print.include": "포함",
   "print.map": "지도(현재 보이는 그대로)",
-  "print.mapHidden": "지도를 포함하려면 시뮬레이터, 만들기 또는 GIS 탭을 여세요.",
+  "print.mapHidden": "지도를 포함하려면 Sim Lab, 만들기 또는 GIS 탭을 여세요.",
   "print.tables": "비용 표",
   "print.pdfHint": "PDF로 저장하려면 열리는 대화 상자에서 프린터로 ‘PDF로 저장’을 선택하세요.",
   "print.print": "인쇄…",
@@ -654,6 +656,8 @@ export const ko: Messages = {
   ...mapLayersKo,
   ...otherProjectsKo,
   ...storyKo,
+  ...layoutKo,
+  ...simlabKo,
   ...demandSimpleKo,
   ...scenariosUiKo,
   ...prefsPagesKo,

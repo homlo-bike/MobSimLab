@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   busDwell,
@@ -7,8 +7,6 @@ import {
   circuitPlaces,
   roadStopDwells,
 } from "../src/features/road-sim/dwells";
-import type { RoadRunsApi } from "../src/features/road-sim/api";
-import { RoadSimulation } from "../src/features/road-sim/RoadSimulation";
 import { buildScenario } from "../src/features/road-sim/scenario";
 import {
   DEFAULT_TIMING,
@@ -267,50 +265,5 @@ describe("road stop dwells", () => {
     );
     expect(out![0]!.dwell_s[0]!).toBeGreaterThan(20);
     expect(roadStopDwells(loop, 0, road(loop), {}, undefined, 7 * H, 8 * H, SHARES, DAY)).toBeNull();
-  });
-});
-
-describe("road run with dwells from passengers", () => {
-  it("sends each line's stop dwells worked out from the planner's own boardings", async () => {
-    const api = {
-      list: vi.fn(async () => []),
-      get: vi.fn(),
-      start: vi.fn(async () => {
-        throw new Error("not saved in this test");
-      }),
-      cancel: vi.fn(),
-      rerun: vi.fn(),
-      remove: vi.fn(),
-      replay: vi.fn(),
-      scenario: vi.fn(),
-    } as unknown as RoadRunsApi;
-    render(
-      <RoadSimulation
-        api={api}
-        canRun
-        streetLines={[bus()]}
-        ownBoardings={{ A: 6000, B: 300, C: 3000, D: 300 }}
-        loadEngine={async () => ({ analyse: vi.fn() }) as never}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
-    await waitFor(() => expect(api.start).toHaveBeenCalledTimes(1));
-    const line = vi.mocked(api.start).mock.calls[0]![1].lines[0]!;
-    expect(line.stop_dwells?.length).toBeGreaterThan(0);
-    expect(line.stop_dwells!.every((h) => h.dwell_s.length === line.points.length)).toBe(true);
-    expect(Math.max(...line.stop_dwells!.flatMap((h) => h.dwell_s))).toBeGreaterThan(line.dwell_s);
-  });
-
-  it("keeps the line's dwell without any boardings", async () => {
-    const api = {
-      list: vi.fn(async () => []),
-      start: vi.fn(async () => {
-        throw new Error("not saved in this test");
-      }),
-    } as unknown as RoadRunsApi;
-    render(<RoadSimulation api={api} canRun streetLines={[bus()]} loadEngine={async () => ({}) as never} />);
-    fireEvent.click(screen.getByRole("button", { name: "Run on the server and save" }));
-    await waitFor(() => expect(api.start).toHaveBeenCalledTimes(1));
-    expect(vi.mocked(api.start).mock.calls[0]![1].lines[0]!.stop_dwells).toBeUndefined();
   });
 });

@@ -19,6 +19,8 @@ import { missingData, type SavedDataId } from "../workspace/savedFiles";
 import { SAVED_DATA_NAMES, sizeText } from "../workspace/SavedFilesSection";
 import type { Tab } from "../shell/route";
 import { engineErrorText } from "../i18n/engine";
+import { useProjectsFeed } from "../collab/live";
+import { STATIC_VIEWER } from "../static/mode";
 
 type Filter = "all" | Shelf | "archived";
 type Dialogs =
@@ -178,6 +180,8 @@ export function ProjectsHome({
     );
   }, [api]);
   useEffect(reload, [reload]);
+  // The lists follow changes others make (and this person makes in another window) without a page reload.
+  useProjectsFeed(!STATIC_VIEWER && import.meta.env.MODE !== "test", reload);
   // Public projects the person is not a member of sit on their own shelf, read-only.
   const projects = useMemo(() => (mine ? [...mine, ...publicProjects] : null), [mine, publicProjects]);
 
@@ -589,7 +593,7 @@ export function ProjectsHome({
           onDownload={(target) => {
             const p = dialog.project;
             setDialog(null);
-            // Map data is downloaded in the GIS tab, the location and economy figures in Project preferences.
+            // Population is imported in the GIS tab; map data, location and economy figures in Project preferences.
             onOpen(p, false, "tab" in target ? target.tab : "preferences");
           }}
         />

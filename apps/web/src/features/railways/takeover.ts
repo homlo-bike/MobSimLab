@@ -21,6 +21,7 @@ import type {
   TakeoverLine,
   TakeoverPlan,
   Track,
+  TurnoutOption,
 } from "./types";
 
 /** OSM statuses, in the order the filter shows them. */
@@ -123,10 +124,11 @@ export interface TakeoverMade {
  * Purpose: add existing lines to a drawing as tracks with the stations and switches OSM has on them.
  * Inputs: the drawing, the lines, the engine's plan for them (`RailEngine.takeoverPlan`), the mode for all (null:
  * each line's own), the day (YYYY-MM-DD), the project's OSM import they come from (null: not known), and the
- * project's turnout for a mode (null: the plan's, the mode's default). Output: the new drawing, the new tracks' ids and what was made. Each planned track is its line's
+ * project's turnout for a mode (null: the plan's, the mode's default) and the mode's catalogue of turnouts. Output: the new drawing, the new tracks' ids and what was made. Each planned track is its line's
  * track ({@link takeOver}) with the plan's ends, corners, level and nodes; stations are named from OSM (or given a
  * free name), count as existing structures and carry the line's mode; switches sit on the planned tracks, and the
- * two turnouts of an OSM three-way switch are marked for the planner to check.
+ * two turnouts of an OSM three-way switch are marked for the planner to check. Where OSM's switches lie closer
+ * together than the turnout is long, a shorter turnout of the catalogue that fits is used ({@link fitTurnouts}).
  */
 export function takeOverWithPlan(
   doc: Network,
@@ -136,6 +138,7 @@ export function takeOverWithPlan(
   today: string,
   osmImport: string | null = null,
   turnoutFor: (m: RailMode) => string | null = () => null,
+  turnoutsFor: (m: RailMode) => readonly TurnoutOption[] = () => [],
 ): { doc: Network; ids: number[]; made: TakeoverMade } {
   let id = nextId(doc);
   const names: string[] = [];
@@ -201,16 +204,60 @@ export function takeOverWithPlan(
       ...(w.three_way ? { osm_three_way: true } : {}),
     };
   });
+  const modeOf = new Map(
+    plan.switches.map((w, i) => {
+      const on = plan.tracks[w.track];
+      return [switchIds[i]!, mode ?? (on ? lines[on.line]?.mode : undefined) ?? doc.mode] as const;
+    }),
+  );
+  const fitted = fitTurnouts(switches, (w) => turnoutsFor(modeOf.get(w.id) ?? doc.mode));
   return {
     doc: {
       ...doc,
       stations: [...doc.stations, ...stations],
       tracks: [...doc.tracks, ...tracks],
-      switches: [...doc.switches, ...switches],
+      switches: [...doc.switches, ...fitted],
     },
     ids: tracks.map((t) => t.id),
     made: { stations: stations.length, switches: switches.length, leftOut: plan.stations_left_out },
   };
+}
+
+/** Purpose: where a turnout lies along its track (m): from its start to its end, the way it faces. */
+const turnoutSpan = (w: Switch, length: number): [number, number] =>
+  w.direction < 0 ? [w.s - length, w.s] : [w.s, w.s + length];
+
+/**
+ * Purpose: turnouts that fit between OSM's switches. OSM places every switch where it is, often 10 to 30 m apart
+ * in a station throat or yard, where a main-line turnout (33 m) overlapped its neighbour: 16 "Two switches
+ * overlap" after taking Damascus Qadam over (O24).
+ * Inputs: the switches as planned and the turnout catalogue of each one's mode. Output: the switches, each turnout
+ * that overlaps a neighbour on its track with the longest turnout of the catalogue that overlaps none (the
+ * shortest when none fits); the rest as they were.
+ */
+export function fitTurnouts(
+  switches: readonly Switch[],
+  catalogue: (w: Switch) => readonly TurnoutOption[],
+): Switch[] {
+  const out = switches.map((w) => ({ ...w }));
+  const lengthOf = (w: Switch) => catalogue(w).find((o) => o.id === w.element)?.total_length_m ?? 0;
+  const overlaps = (w: Switch, length: number) => {
+    const [a, b] = turnoutSpan(w, length);
+    return out.some((o) => {
+      if (o === w || o.track !== w.track) return false;
+      const [c, d] = turnoutSpan(o, lengthOf(o));
+      return a < d - 0.05 && c < b - 0.05;
+    });
+  };
+  for (const w of out) {
+    if (w.kind !== "turnout" || !overlaps(w, lengthOf(w))) continue;
+    const options = catalogue(w)
+      .filter((o) => o.total_length_m != null && o.total_length_m > 0)
+      .sort((x, y) => y.total_length_m! - x.total_length_m!);
+    const fit = options.find((o) => !overlaps(w, o.total_length_m!)) ?? options[options.length - 1];
+    if (fit) w.element = fit.id;
+  }
+  return out;
 }
 
 /**

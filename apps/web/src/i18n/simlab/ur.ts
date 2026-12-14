@@ -1,0 +1,33 @@
+import { simlabEn } from "./en";
+
+/** ur messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabUr: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "پورے نظام یا ایک مدت کو سرور پر چلائیں۔ کنسول ہر مرحلہ چلتے وقت دکھاتا ہے۔",
+  "simlab.full": "مکمل سمیولیشن",
+  "simlab.period": "ایک مدت",
+  "simlab.check.capacity": "زیادہ سے زیادہ گنجائش معلوم کریں",
+  "simlab.check.ridership": "مسافروں کے اندازے",
+  "simlab.check.peaks": "سڑکوں کے رش کی سمیولیشن",
+  "simlab.check.conflicts": "گاڑیوں کے ٹکراؤ گنیں",
+  "simlab.run": "سمیولیشن چلائیں",
+  "simlab.noLines": "پہلے لائنیں شامل کریں",
+  "simlab.journeyFirst": "پہلے مکمل سمیولیشن چلائیں۔",
+  "simlab.step": "مرحلہ {n} از {total}: {step}",
+  "simlab.step.calendar": "دن کے اعداد",
+  "simlab.step.movement": "نقل و حرکت، {day}",
+  "simlab.step.capacity": "گنجائش، {period}",
+  "simlab.step.road": "سڑک کا رش، {peak}",
+  "simlab.done": "سمیولیشن مکمل ہو گئی۔",
+  "simlab.paused": "سمیولیشن رک گئی ہے۔",
+  "simlab.stopped": "سمیولیشن روک دی گئی۔",
+  "simlab.pause": "وقفہ",
+  "simlab.resume": "دوبارہ شروع کریں",
+  "simlab.saved": "محفوظ سمیولیشنز",
+  "simlab.none": "ابھی کوئی محفوظ سمیولیشن نہیں۔",
+  "simlab.status.paused": "رکی ہوئی",
+  "simlab.stopFirst": "پہلے اسے روکیں",
+  "simlab.replay": "ری پلے",
+  "simlab.day": "دن",
+  "simlab.time": "وقت",
+  "simlab.prefs.title": "سمیولیشن",
+};

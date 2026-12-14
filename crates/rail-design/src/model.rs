@@ -455,6 +455,44 @@ pub struct Track {
     /// the ground.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub design_profile: Option<DesignProfile>,
+    /// Bridges, viaducts and tunnels on stretches of the track, by their chainages: the rail top
+    /// there is the structure's, not the ground's, for the gradients and the cost (Damascus test,
+    /// B101: a tram bridge at the deck level of a road bridge).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub structures: Vec<StructureSpan>,
+}
+
+/// A bridge, viaduct or tunnel on a stretch of a track.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
+pub struct StructureSpan {
+    /// Where it begins, m along the track.
+    pub from_m: f64,
+    /// Where it ends, m along the track.
+    pub to_m: f64,
+    /// What it is.
+    pub kind: SpanKind,
+    /// Rail top on it, m above sea level; `None`: a straight grade between the rail tops at its ends.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rail_m: Option<f64>,
+}
+
+/// What carries a stretch of track.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SpanKind {
+    /// A bridge over a river, road or railway.
+    Bridge,
+    /// A long multi-span viaduct across open land or a valley.
+    Viaduct,
+    /// A tunnel.
+    Tunnel,
+}
+
+impl StructureSpan {
+    /// Purpose: whether chainage `s` lies on the structure (its ends in either order).
+    pub fn holds(&self, s: f64) -> bool {
+        s >= self.from_m.min(self.to_m) && s <= self.from_m.max(self.to_m)
+    }
 }
 
 /// A vertical profile given by a design: points of intersection with vertical curves between them.

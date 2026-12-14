@@ -58,7 +58,7 @@ export const geodataRu = {
   "area.import.queued": "{what}: импорт начат",
   "area.import.current": "{what}: уже импортировано",
   "area.import.failed": "{what}: не удалось начать. {reason}",
-  "area.seeMapData": "Следите за импортом в ГИС, Данные карты.",
+  "area.seeMapData": "Следите за импортом в разделе «Параметры», «Данные карты».",
   "area.country": "Страна: {name}.",
   "area.crossesBorder":
     "Область пересекает границу: {countries}. Праздники и цены берутся для страны {name}.",

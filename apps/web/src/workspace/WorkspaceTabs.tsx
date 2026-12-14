@@ -82,14 +82,25 @@ export function ViewSwitch<T extends string>({
   onChoose,
 }: {
   label: string;
-  views: readonly { id: T; label: string; chosen: boolean }[];
+  /** `disabled`: why the view cannot be chosen yet, shown as its hover label. */
+  views: readonly { id: T; label: string; chosen: boolean; disabled?: string }[];
   onChoose: (id: T) => void;
 }) {
   return (
     <div className="shrink-0 overflow-x-auto overscroll-x-contain px-4 pt-3 pb-2 md:px-5 md:pt-5">
       <div className="seg w-max min-w-full" role="tablist" aria-label={label}>
         {views.map((v) => (
-          <button key={v.id} type="button" role="tab" aria-selected={v.chosen} onClick={() => onChoose(v.id)}>
+          <button
+            key={v.id}
+            type="button"
+            role="tab"
+            aria-selected={v.chosen}
+            aria-disabled={v.disabled ? true : undefined}
+            aria-description={v.disabled}
+            data-hover-label={v.disabled}
+            className={v.disabled ? "opacity-50" : undefined}
+            onClick={() => !v.disabled && onChoose(v.id)}
+          >
             {v.label}
           </button>
         ))}

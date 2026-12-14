@@ -31,6 +31,8 @@ import { pluginsFa } from "./plugins/fa";
 import { mapLayersFa } from "./map-layers/fa";
 import { otherProjectsFa } from "./other-projects/fa";
 import { storyFa } from "./story/fa";
+import { layoutFa } from "./layout/fa";
+import { simlabFa } from "./simlab/fa";
 import { streetPhotosFa } from "./street-photos/fa";
 import { pluginAdminFa } from "./plugin-admin/fa";
 import type { Messages } from "./en";
@@ -308,7 +310,7 @@ export const fa: Messages = {
 
   "drawing.population_upload": "پروندهٔ جمعیت",
   "tab.label": "پروژه",
-  "tab.simulator": "شبیه‌ساز",
+  "tab.simulator": "Sim Lab",
   "tab.create": "ساختن",
   "tab.schematic": "نقشهٔ شماتیک",
   "tab.gis": "GIS",
@@ -623,7 +625,7 @@ export const fa: Messages = {
   "print.intro": "گزارشی با نام پروژه و تاریخ امروز.",
   "print.include": "شامل",
   "print.map": "نقشه، همان‌طور که اکنون نمایش داده می‌شود",
-  "print.mapHidden": "برای افزودن نقشه، زبانهٔ شبیه‌ساز، ساخت یا GIS را باز کنید.",
+  "print.mapHidden": "برای افزودن نقشه، زبانهٔ Sim Lab، ساخت یا GIS را باز کنید.",
   "print.tables": "جدول‌های هزینه",
   "print.pdfHint":
     "برای ذخیرهٔ PDF، در پنجره‌ای که باز می‌شود «ذخیره به‌صورت PDF» را به‌عنوان چاپگر انتخاب کنید.",
@@ -660,6 +662,8 @@ export const fa: Messages = {
   ...mapLayersFa,
   ...otherProjectsFa,
   ...storyFa,
+  ...layoutFa,
+  ...simlabFa,
   ...demandSimpleFa,
   ...scenariosUiFa,
   ...prefsPagesFa,

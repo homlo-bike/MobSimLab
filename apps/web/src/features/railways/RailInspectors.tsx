@@ -18,7 +18,7 @@ import {
   Segmented,
 } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
-import type { Signal, SignalKind, Station, Switch } from "./types";
+import type { Network, Signal, SignalKind, Station, Switch } from "./types";
 
 const SIGNAL_KINDS: { id: SignalKind; label: MessageKey }[] = [
   { id: "main", label: "rail.signal.main" },
@@ -106,6 +106,26 @@ export function SignalInspector({ sg, doc, view, actions: a }: Props & { sg: Sig
   );
 }
 
+/** The stops and stations that share a station's name as one interchange, and the button that separates it (O54). */
+function NamePartners({ id, actions: a }: { id: number; actions: Props["actions"] }) {
+  const { t } = useI18n();
+  const partners = a.namePartners(id);
+  if (partners.length === 0) return null;
+  const others = partners.map((p) => `${p.name} (${fmtM(p.distanceM)})`).join(", ");
+  return (
+    <div className="flex items-start gap-2 text-xs text-slate-600">
+      <p className="flex-1">{t("rail.station.sharesName", { others })}</p>
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+        onClick={() => a.separateStation(id)}
+      >
+        {t("rail.station.separate")}
+      </button>
+    </div>
+  );
+}
+
 export function StationInspector({ st, doc, view, actions: a }: Props & { st: Station }) {
   const { t, tn } = useI18n();
   const sv = view.stations.find((s) => s.id === st.id);
@@ -119,6 +139,7 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
         onBlur={(e) => a.renameStation(st.id, e.target.value)}
         className={field}
       />
+      <NamePartners id={st.id} actions={a} />
       <ModeRow
         value={sv?.mode ?? st.mode ?? doc.mode}
         onChange={(m) => set((x) => ({ ...x, mode: m === doc.mode ? null : m }))}
@@ -227,6 +248,19 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
   );
 }
 
+/**
+ * Purpose: the text that says which way a turnout or double junction branches off: left or right looking from
+ * its track's start towards its end, and on a double track the track it sits on.
+ * Inputs: the switch and the drawing. Output: the message key.
+ */
+export function sideKey(sw: Switch, doc: Network): MessageKey {
+  const right = sw.side < 0;
+  const double = doc.tracks.find((t) => t.id === sw.track)?.tracks === 2;
+  if (sw.kind === "turnout" && double)
+    return right ? "rail.switch.side.rightOnDouble" : "rail.switch.side.leftOnDouble";
+  return right ? "rail.switch.side.right" : "rail.switch.side.left";
+}
+
 export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Switch }) {
   const { t } = useI18n();
   const sv = view.switches.find((x) => x.id === sw.id);
@@ -275,6 +309,10 @@ export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Swi
           onChange={(s) => set((x) => ({ ...x, s }))}
         />
       </Row>
+      {/* Which way "Other side" points, said in words: −1 and +1 were not obvious on a double track (O79). */}
+      {(sw.kind === "turnout" || sw.kind === "double_junction") && (
+        <p className="text-xs text-slate-600">{t(sideKey(sw, doc))}</p>
+      )}
       <div className="flex gap-2">
         <button
           type="button"

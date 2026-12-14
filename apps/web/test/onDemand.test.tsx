@@ -41,7 +41,16 @@ import type { PlannerLoader } from "../src/features/journey-planner/types";
 import { dispatchRules, loadKits, zoneSystem } from "../src/kits/engine";
 import type { LonLat, ZoneView } from "../src/kits/types";
 import { type DemandZone, type ZoneDoc, ZoneEditor } from "../src/kits/ZoneEditor";
-import { centralValues, findMode, pluginTools } from "../src/plugins/registry";
+import {
+  ALL_BUNDLED_PLUGINS,
+  centralValues,
+  findMode,
+  pluginTools,
+  setActivePlugins,
+} from "../src/plugins/registry";
+
+// The on-demand bus is turned off in this build; its tool is still tested here with it on.
+setActivePlugins(ALL_BUNDLED_PLUGINS);
 
 beforeAll(async () => {
   // Built by tools/wasm/build-mode-kits.sh; load its bytes from disk.

@@ -57,7 +57,7 @@ export const geodataVi = {
   "area.import.queued": "{what}: đã bắt đầu nhập",
   "area.import.current": "{what}: đã nhập",
   "area.import.failed": "{what}: không thể bắt đầu. {reason}",
-  "area.seeMapData": "Theo dõi việc nhập trong GIS, Dữ liệu bản đồ.",
+  "area.seeMapData": "Theo dõi việc nhập trong Tùy chọn, Dữ liệu bản đồ.",
   "area.country": "Quốc gia: {name}.",
   "area.crossesBorder": "Khu vực vượt qua biên giới: {countries}. Ngày lễ và giá dùng theo {name}.",
   "data.liveNotice":

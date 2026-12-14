@@ -233,6 +233,8 @@ export const editorsUk = {
   "rail.system": "Рейкова система",
   "rail.station": "Станція",
   "rail.stationName": "Назва станції",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} колія",
   "rail.tracksCount.few": "{count} колії",
   "rail.tracksCount.many": "{count} колій",
@@ -305,6 +307,12 @@ export const editorsUk = {
   "rail.kind.doubleJunction": "Двоколійне відгалуження",
   "rail.positionAlong": "Положення вздовж колії",
   "rail.otherSide": "Інший бік",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Розвернути",
   "rail.mirror": "Віддзеркалити",
   "rail.diamonds": "Глухі перетини",
@@ -433,6 +441,15 @@ export const editorsUk = {
     "Клацніть колію, щоб розмістити відгалуження (або двоколійне відгалуження), і намалюйте його гілку.",
   "rail.hint.branch":
     "Тепер намалюйте відгалуження нової стрілки: клацайте, куди воно йде, подвійне клацання завершує. Клацання по тій самій колії ставить ще одну стрілку; Esc залишає стрілку без відгалуження.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Одноколійні ділянки",
   "rail.single.add": "Додати одноколійну ділянку",
   "rail.single.from": "від (м)",
@@ -500,10 +517,10 @@ export const editorsUk = {
   "rail.tool.changeover": "Зміна системи",
   "rail.tool.pan": "Пересунути карту",
   "rail.tool.line": "Створити маршрут",
-  "rail.tool.takeover": "Взяти наявну залізницю",
+  "rail.tool.takeover": "Залізниця OSM",
   "rail.hint.takeover":
     "Показано наявні залізниці території проєкту. Клацніть по лінії, щоб виключити або включити її, потім візьміть їх у проєкт на панелі.",
-  "rail.takeover.title": "Взяти наявну залізницю",
+  "rail.takeover.title": "Залізниця OSM",
   "rail.takeover.loading": "Читання залізниць території проєкту…",
   "rail.takeover.noImport":
     "Проєкт ще не має імпорту OpenStreetMap. Спершу імпортуйте картографічні дані території проєкту.",
@@ -525,6 +542,8 @@ export const editorsUk = {
   "rail.takeover.mode": "Вид транспорту",
   "rail.takeover.modeFromOsm": "Запропоновано за OSM, для кожної лінії",
   "rail.takeover.clickHint": "Клацніть по лінії на карті, щоб виключити або знову включити її.",
+  "rail.takeover.selectAll": "Вибрати все",
+  "rail.takeover.unselectAll": "Зняти вибір",
   "rail.takeover.more": "Не в списку: ще {count} ліній (усі показано на карті).",
   "rail.takeover.button": "Взяти ({count})",
   "rail.takeover.done":
@@ -571,6 +590,10 @@ export const editorsUk = {
     "Занадто близько до кінця колії: розділяйте щонайменше за 5 м від кінців і виходів зі станції.",
   "rail.edit.splitOnRamp": "Колію не можна розділити на рампі між рівнями.",
   "rail.edit.splitInSwitch": "Колію не можна розділити ближче ніж за 5 м від стрілки або з'їзду.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Колію не можна розділити ближче ніж за 5 м від одноколійної ділянки.",
   "rail.edit.joinNoEnds": "Ці колії не сходяться кінцями.",
   "rail.edit.joinTrackCount":

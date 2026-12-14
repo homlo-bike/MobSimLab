@@ -31,6 +31,8 @@ import { pluginsTe } from "./plugins/te";
 import { mapLayersTe } from "./map-layers/te";
 import { otherProjectsTe } from "./other-projects/te";
 import { storyTe } from "./story/te";
+import { layoutTe } from "./layout/te";
+import { simlabTe } from "./simlab/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -311,7 +313,7 @@ export const te: Messages = {
 
   "drawing.population_upload": "జనాభా ఫైల్",
   "tab.label": "ప్రాజెక్టు",
-  "tab.simulator": "సిమ్యులేటర్",
+  "tab.simulator": "Sim Lab",
   "tab.create": "సృష్టించండి",
   "tab.schematic": "రేఖాచిత్రం",
   "tab.gis": "GIS",
@@ -626,7 +628,7 @@ export const te: Messages = {
   "print.intro": "ప్రాజెక్ట్ పేరు, నేటి తేదీతో ఒక నివేదిక.",
   "print.include": "చేర్చు",
   "print.map": "మ్యాప్, ఇప్పుడు కనిపిస్తున్నట్లు",
-  "print.mapHidden": "మ్యాప్‌ను చేర్చడానికి సిమ్యులేటర్, సృష్టించు లేదా GIS ట్యాబ్‌ను తెరవండి.",
+  "print.mapHidden": "మ్యాప్‌ను చేర్చడానికి Sim Lab, సృష్టించు లేదా GIS ట్యాబ్‌ను తెరవండి.",
   "print.tables": "ఖర్చు పట్టికలు",
   "print.pdfHint": "PDF సేవ్ చేయడానికి తెరుచుకునే డైలాగ్‌లో ప్రింటర్‌గా “PDFగా సేవ్ చేయి” ఎంచుకోండి.",
   "print.print": "ముద్రించు…",
@@ -662,6 +664,8 @@ export const te: Messages = {
   ...mapLayersTe,
   ...otherProjectsTe,
   ...storyTe,
+  ...layoutTe,
+  ...simlabTe,
   ...demandSimpleTe,
   ...scenariosUiTe,
   ...prefsPagesTe,

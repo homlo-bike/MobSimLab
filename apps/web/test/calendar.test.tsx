@@ -101,7 +101,7 @@ describe("project calendar", () => {
 
   it("keeps the years and the calendar in the preferences document", () => {
     const today = new Date("2026-11-16T12:00:00Z");
-    expect(simulationYearsFrom(null, today)).toEqual({ first: 2026, last: 2035 });
+    expect(simulationYearsFrom(null, today)).toEqual({ first: 2026, last: 2026 });
     const doc = withSimulationYears(null, { first: 2030, last: 2032 });
     expect(simulationYearsFrom(doc, today)).toEqual({ first: 2030, last: 2032 });
     expect(yearList({ first: 2030, last: 2032 })).toEqual([2030, 2031, 2032]);

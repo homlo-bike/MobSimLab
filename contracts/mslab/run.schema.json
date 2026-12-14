@@ -27,7 +27,8 @@
         "sweep",
         "road",
         "demand",
-        "calendar"
+        "calendar",
+        "simulation"
       ]
     },
     "status": {

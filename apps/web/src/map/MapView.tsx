@@ -37,6 +37,7 @@ import {
 import { useLayerStackState } from "./layerStackContext";
 import type { LegendEntry } from "./LayerPanel";
 import { MapControls } from "./MapControls";
+import { setToolHost } from "./MapTools";
 import { createMap, NoMapNotice } from "./NoMapNotice";
 import "./worker";
 import { markBasemap, switchBasemap } from "./mapLayers";
@@ -121,6 +122,11 @@ export function MapView({ onReady, legends }: Props) {
     map.addControl(new HostControl(el), "top-right");
     setHost(el);
     map.addControl(new NavigationControl(), "top-right");
+    // The tools' own buttons (MapToolGroup) go in clusters under the zoom and north buttons.
+    const tools = document.createElement("div");
+    tools.className = "map-tools";
+    map.addControl(new HostControl(tools), "top-right");
+    setToolHost(map, tools);
     map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
     let gone = false;
     void refreshServerBasemaps();
@@ -147,6 +153,7 @@ export function MapView({ onReady, legends }: Props) {
       ready.current?.(null);
       setMap(null);
       setHost(null);
+      setToolHost(map, null);
       map.remove();
     };
     // The map is made once; later basemap picks switch its style.

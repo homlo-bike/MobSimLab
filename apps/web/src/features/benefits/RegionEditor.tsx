@@ -1,5 +1,6 @@
+import { DrawAreaIcon, ImportPlaceIcon } from "../../shell/icons";
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatInt, tNow, useI18n, withNodes } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -17,6 +18,9 @@ import {
 } from "../area/api";
 import { notifyAreaChanged } from "../area/areaLayer";
 import { type BenefitsApi, benefitsApi, type OsmArea } from "./data";
+import { MapToolButton, MapToolGroup } from "../../map/MapTools";
+
+/** A pencil drawing a polygon; a globe with an arrow in: the region tools' icons. */
 import {
   LAND_USES,
   type LandUse,
@@ -234,35 +238,45 @@ export function RegionEditor({
     [api],
   );
 
-  // Searching by name: places matching the text after a short pause, nearer the map centre first.
-  useEffect(() => {
-    if (mode.kind !== "import" || query.trim().length < 2) {
-      setPlaces(null);
-      setPlaceError(null);
-      return;
-    }
+  // Searching by name, when the Search button is pressed: places matching the text, nearer the map centre first.
+  // Writing new text clears what the last search found, so a new search can start.
+  const [searching, setSearching] = useState(false);
+  const searchCtl = useRef<AbortController | null>(null);
+  useEffect(() => () => searchCtl.current?.abort(), []);
+  const runSearch = () => {
+    if (query.trim().length < 2) return;
+    searchCtl.current?.abort();
     const ctl = new AbortController();
-    const timer = setTimeout(() => {
-      const c = map?.getCenter?.();
-      search(query, {
-        lang: typeof navigator !== "undefined" ? navigator.language : undefined,
-        near: c ? [c.lng, c.lat] : undefined,
-        signal: ctl.signal,
-        areas: true,
+    searchCtl.current = ctl;
+    setSearching(true);
+    setPlaces(null);
+    setPlaceError(null);
+    const c = map?.getCenter?.();
+    search(query, {
+      lang: typeof navigator !== "undefined" ? navigator.language : undefined,
+      near: c ? [c.lng, c.lat] : undefined,
+      signal: ctl.signal,
+      areas: true,
+    })
+      .then((p) => {
+        if (ctl.signal.aborted) return;
+        setPlaces(p);
+        setPlaceError(null);
       })
-        .then((p) => {
-          setPlaces(p);
-          setPlaceError(null);
-        })
-        .catch((e: unknown) => {
-          if (!ctl.signal.aborted) setPlaceError(engineErrorText(e));
-        });
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-      ctl.abort();
-    };
-  }, [query, mode.kind, map, search]);
+      .catch((e: unknown) => {
+        if (!ctl.signal.aborted) setPlaceError(engineErrorText(e));
+      })
+      .finally(() => {
+        if (searchCtl.current === ctl) setSearching(false);
+      });
+  };
+  const changeQuery = (q: string) => {
+    setQuery(q);
+    searchCtl.current?.abort();
+    setSearching(false);
+    setPlaces(null);
+    setPlaceError(null);
+  };
 
   // A place chosen from the search: show it on the map and list the areas it lies in.
   const choosePlace = (p: Place) => {
@@ -383,36 +397,39 @@ export function RegionEditor({
   };
   const listed = useMemo(() => [...regions].sort((a, b) => a.name.localeCompare(b.name)), [regions]);
 
+  const startImport = () => {
+    setAreas(null);
+    setAreaError(null);
+    changeQuery("");
+    setMode({ kind: "import", at: null });
+  };
+  // Draw a region and Import from OpenStreetMap: buttons under the map's zoom and north buttons; pressed again,
+  // they stop.
+  const tools = editable && (
+    <MapToolGroup map={map} label={t("reg.title")} order={20}>
+      <MapToolButton
+        label={t("reg.draw")}
+        icon={<DrawAreaIcon size={17} />}
+        pressed={mode.kind === "draw"}
+        testId="region-draw"
+        onClick={() => setMode(mode.kind === "draw" ? { kind: "idle" } : { kind: "draw", points: [] })}
+      />
+      <MapToolButton
+        label={t("reg.importOsm")}
+        icon={<ImportPlaceIcon size={17} />}
+        pressed={mode.kind === "import"}
+        testId="region-import"
+        onClick={() => (mode.kind === "import" ? setMode({ kind: "idle" }) : startImport())}
+      />
+    </MapToolGroup>
+  );
+
   const body = (
     <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
       <div>
         <h2 className="text-lg font-semibold">{t("reg.title")}</h2>
         <p className="mt-1 text-sm text-slate-600">{t("reg.intro")}</p>
       </div>
-      {editable && mode.kind === "idle" && (
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            className="btn btn-pri min-h-10"
-            onClick={() => setMode({ kind: "draw", points: [] })}
-          >
-            {t("reg.draw")}{" "}
-          </button>
-          <button
-            type="button"
-            className="btn min-h-10"
-            onClick={() => {
-              setAreas(null);
-              setAreaError(null);
-              setQuery("");
-              setPlaces(null);
-              setMode({ kind: "import", at: null });
-            }}
-          >
-            {t("reg.importOsm")}
-          </button>
-        </div>
-      )}
       {mode.kind === "draw" && (
         <section
           aria-label={t("reg.drawing")}
@@ -447,17 +464,45 @@ export function RegionEditor({
           aria-label={t("reg.importing")}
           className="rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm"
         >
-          <label className="flex flex-col gap-1">
-            <span className="font-medium">{t("reg.search")}</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("reg.searchExample")}
-              autoFocus
-              className="min-h-10 rounded border border-slate-300 bg-white px-2"
-            />
-          </label>
+          <form
+            role="search"
+            className="flex flex-col gap-1"
+            onSubmit={(e) => {
+              e.preventDefault();
+              runSearch();
+            }}
+          >
+            <label htmlFor="reg-search" className="font-medium">
+              {t("reg.search")}
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="reg-search"
+                type="search"
+                value={query}
+                onChange={(e) => changeQuery(e.target.value)}
+                placeholder={t("reg.searchExample")}
+                autoFocus
+                className="min-h-10 min-w-0 flex-1 rounded border border-slate-300 bg-white px-2"
+              />
+              <button
+                type="submit"
+                className="btn btn-pri min-h-10"
+                disabled={searching || query.trim().length < 2}
+              >
+                {t("layout.reg.searchButton")}
+              </button>
+            </div>
+          </form>
+          {searching && (
+            <p role="status" className="mt-2 flex items-center gap-2 text-slate-700">
+              <span
+                className="h-3 w-3 animate-spin rounded-full border-2 border-indigo-700 border-t-transparent"
+                aria-hidden="true"
+              />
+              {t("layout.reg.searching", { query: query.trim() })}
+            </p>
+          )}
           <ConsoleLine kind="error" source={t("tab.tables")} text={placeError} />
           {places && places.length === 0 && <p className="mt-2 text-slate-600">{t("reg.noPlaces")}</p>}
           {places && places.length > 0 && (
@@ -653,7 +698,12 @@ export function RegionEditor({
       </section>
     </div>
   );
-  return panel ? createPortal(body, panel) : body;
+  return (
+    <>
+      {tools}
+      {panel ? createPortal(body, panel) : body}
+    </>
+  );
 }
 
 function RegionForm({

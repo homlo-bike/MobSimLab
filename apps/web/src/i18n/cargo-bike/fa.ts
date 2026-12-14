@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (fa). */
 export const cargoBikeFa = {
-  "plugin.cargo-bike.tab": "دوچرخه باری",
+  "plugin.cargo-bike.tab": "تحرک برقی",
   "drawing.cargo-bike": "سفر با دوچرخه باری",
-  "cb.title": "دوچرخه باری",
+  "cb.title": "تحرک برقی",
   "cb.intro":
     "یک سه‌چرخه باری برقی با یک بار شارژ تا کجا می‌رود و برمی‌گردد، با در نظر گرفتن سربالایی‌ها و ترجیح مسیرهای دوچرخه، و در مقایسه با خودرو چقدر صرفه‌جویی می‌کند.",
   "cb.view.trip": "سفر",

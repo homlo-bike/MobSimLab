@@ -57,7 +57,7 @@ export const geodataMr = {
   "area.import.queued": "{what}: आयात सुरू",
   "area.import.current": "{what}: आधीच आयात केलेले",
   "area.import.failed": "{what}: सुरू होऊ शकले नाही. {reason}",
-  "area.seeMapData": "आयातीची प्रगती GIS, नकाशा डेटा येथे पाहा.",
+  "area.seeMapData": "आयातीची प्रगती प्राधान्ये, नकाशाचा डेटा येथे पाहा.",
   "area.country": "देश: {name}.",
   "area.crossesBorder": "क्षेत्र सीमा ओलांडतो: {countries}. सुट्या आणि किमती {name} च्या वापरल्या जातात.",
   "data.liveNotice":

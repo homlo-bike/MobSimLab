@@ -3,6 +3,7 @@ import { writeZip } from "../src/features/gtfs/zip";
 import { emptyNetwork } from "../src/features/railways/doc";
 import {
   addImportedLines,
+  chainLines,
   centreOf,
   ImportError,
   linesFromGeoJson,
@@ -231,6 +232,42 @@ describe("track geometry from a GIS file (#324)", () => {
     expect(centreOf(lines)[0]).toBeCloseTo(36.31, 9);
     expect(centreOf(lines)[1]).toBeCloseTo(33.51, 9);
     expect(() => addImportedLines(doc, [lines[1]!], toLocal, opts)).toThrow(ImportError);
+  });
+
+  it("makes lines that meet end to end and run on one track, and leaves a branch on its own (B057 / O51)", () => {
+    const doc = emptyNetwork("regional_rail", [36.3, 33.5]);
+    const L = (name: string, ...c: [number, number][]) => ({ name, coords: c });
+    const lines = [
+      L("West", [36.3, 33.5], [36.31, 33.5]),
+      // Drawn the other way, from its far end back to the shared point.
+      L("East", [36.33, 33.501], [36.32, 33.5], [36.31, 33.5]),
+      // Off at a right angle from the same point: a junction, so it stays a track of its own.
+      L("Branch", [36.31, 33.5], [36.31, 33.51]),
+      // Its start 0.3 m from the end of the branch, carrying straight on.
+      L("Branch on", [36.31, 33.510003], [36.31, 33.52]),
+    ];
+    expect(chainLines(lines.map((l) => l.coords.map(toLocal)))).toEqual([
+      [
+        { line: 0, reversed: false },
+        { line: 1, reversed: true },
+      ],
+      [
+        { line: 2, reversed: false },
+        { line: 3, reversed: false },
+      ],
+    ]);
+    const r = addImportedLines(doc, lines, toLocal, opts);
+    expect(r.ids).toHaveLength(2);
+    expect(r.pointsRead).toBe(9);
+    const [main, branch] = r.doc.tracks;
+    expect(main!.name).toBe("West");
+    expect(main!.start).toMatchObject({ x: 0, y: 0 });
+    const far = toLocal([36.33, 33.501]);
+    expect((main!.end as { x: number }).x).toBeCloseTo(far[0], 6);
+    // The shared point is a corner of the one track, the straight through it is not.
+    expect(main!.points.map((p) => Math.round(p.x))).toEqual([Math.round(toLocal([36.32, 33.5])[0])]);
+    expect(branch!.name).toBe("Branch");
+    expect(branch!.points).toEqual([]);
   });
 
   it("refuses more corner points than the drawing can take", () => {

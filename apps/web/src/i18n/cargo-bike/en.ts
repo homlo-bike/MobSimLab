@@ -3,9 +3,9 @@
  * like the editor messages; every language has its own file next to this one.
  */
 export const cargoBikeEn = {
-  "plugin.cargo-bike.tab": "Cargo bike",
+  "plugin.cargo-bike.tab": "E-mobility",
   "drawing.cargo-bike": "cargo bike trip",
-  "cb.title": "Cargo bike",
+  "cb.title": "E-mobility",
   "cb.intro":
     "How far an electric cargo tricycle gets there and back on one charge, over the hills and preferring bike lanes, and what it saves against a car.",
   "cb.view.trip": "Trip",

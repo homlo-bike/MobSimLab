@@ -208,6 +208,8 @@ export const editorsTa = {
   "rail.system": "ரயில் அமைப்பு",
   "rail.station": "நிலையம்",
   "rail.stationName": "நிலையத்தின் பெயர்",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} தண்டவாளம்",
   "rail.tracksCount.other": "{count} தண்டவாளங்கள்",
   "rail.edges.one": "{count} நடைமேடை விளிம்பு",
@@ -278,6 +280,12 @@ export const editorsTa = {
   "rail.kind.doubleJunction": "இரட்டை சந்திப்பு",
   "rail.positionAlong": "தண்டவாளத்தில் நிலை",
   "rail.otherSide": "மறுபக்கம்",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "திசையைத் திருப்பு",
   "rail.mirror": "கண்ணாடி",
   "rail.diamonds": "டயமண்ட் கிராசிங்குகள்",
@@ -403,6 +411,15 @@ export const editorsTa = {
     "டர்ன்அவுட் (இரட்டைத் தண்டவாளத்தில் இரட்டைச் சந்திப்பு) வைக்க தண்டவாளத்தைக் கிளிக் செய்து, பின்னர் கிளையை வரையவும்.",
   "rail.hint.branch":
     "இப்போது புதிய தடமாற்றியின் கிளையை வரையுங்கள்: அது செல்லும் இடத்தில் சொடுக்குங்கள், முடிக்க இருமுறை சொடுக்குங்கள். இன்னொரு தடமாற்றியை வைக்க அதே தடத்தில் மீண்டும் சொடுக்குங்கள்; Esc தடமாற்றியைக் கிளையின்றி வைத்திருக்கும்.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "ஒற்றைத் தடப் பகுதிகள்",
   "rail.single.add": "ஒற்றைத் தடப் பகுதியைச் சேர்",
   "rail.single.from": "இருந்து (மீ)",
@@ -478,10 +495,10 @@ export const editorsTa = {
   "rail.tool.changeover": "அமைப்பு மாற்றம்",
   "rail.tool.pan": "வரைபடத்தை நகர்த்து",
   "rail.tool.line": "சேவை வழித்தடத்தை உருவாக்கு",
-  "rail.tool.takeover": "இருக்கும் ரயில்பாதையை ஏற்றுக்கொள்",
+  "rail.tool.takeover": "OSM ரயில்பாதை",
   "rail.hint.takeover":
     "திட்டப் பகுதியின் இருக்கும் ரயில்பாதைகள் காட்டப்படுகின்றன. ஒரு பாதையை விலக்க அல்லது சேர்க்க அதைக் கிளிக் செய்து, பின் பலகத்தில் அவற்றை ஏற்றுக்கொள்ளுங்கள்.",
-  "rail.takeover.title": "இருக்கும் ரயில்பாதையை ஏற்றுக்கொள்",
+  "rail.takeover.title": "OSM ரயில்பாதை",
   "rail.takeover.loading": "திட்டப் பகுதியின் ரயில்பாதைகள் படிக்கப்படுகின்றன…",
   "rail.takeover.noImport":
     "திட்டத்தில் இன்னும் OpenStreetMap இறக்குமதி இல்லை. முதலில் திட்டப் பகுதியின் வரைபடத் தரவை இறக்குமதி செய்யுங்கள்.",
@@ -503,6 +520,8 @@ export const editorsTa = {
   "rail.takeover.mode": "வகை",
   "rail.takeover.modeFromOsm": "OSM இலிருந்து பரிந்துரை, ஒவ்வொரு பாதைக்கும்",
   "rail.takeover.clickHint": "வரைபடத்தில் ஒரு பாதையைக் கிளிக் செய்து விலக்குங்கள் அல்லது மீண்டும் சேருங்கள்.",
+  "rail.takeover.selectAll": "அனைத்தையும் தேர்ந்தெடு",
+  "rail.takeover.unselectAll": "அனைத்தையும் தேர்வுநீக்கு",
   "rail.takeover.more": "பட்டியலில் இல்லை: மேலும் {count} பாதைகள் (அனைத்தும் வரைபடத்தில்).",
   "rail.takeover.button": "ஏற்றுக்கொள் ({count})",
   "rail.takeover.done":
@@ -551,6 +570,10 @@ export const editorsTa = {
   "rail.edit.splitOnRamp": "நிலைகளுக்கு இடையிலான சரிவில் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.splitInSwitch":
     "சந்திப்பு மாற்றி அல்லது கடவுப் பாதையிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "ஒற்றைத் தடப் பகுதியிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.joinNoEnds": "இந்தத் தடங்கள் முனைக்கு முனை சந்திக்கவில்லை.",
   "rail.edit.joinTrackCount":

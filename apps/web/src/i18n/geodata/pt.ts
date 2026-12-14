@@ -57,7 +57,7 @@ export const geodataPt = {
   "area.import.queued": "{what}: importação iniciada",
   "area.import.current": "{what}: já importado",
   "area.import.failed": "{what}: não foi possível iniciar. {reason}",
-  "area.seeMapData": "Acompanhe as importações em SIG, Dados do mapa.",
+  "area.seeMapData": "Acompanhe as importações em Preferências, Dados do mapa.",
   "area.country": "País: {name}.",
   "area.crossesBorder": "A área atravessa uma fronteira: {countries}. Feriados e preços usam {name}.",
   "data.liveNotice":

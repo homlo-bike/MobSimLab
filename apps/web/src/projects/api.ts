@@ -15,6 +15,7 @@ import { projectRoadRuns } from "../features/road-sim/api";
 import { projectResults } from "./results";
 import { projectGeodata } from "../features/geodata/api";
 import { projectCalendarRuns } from "../features/calendar-run/api";
+import { projectSimulations } from "../features/sim-lab/api";
 import { type DrawingKind, loadDrawings, saveDrawing } from "./drawings";
 import { withApiMsg } from "../i18n/engine";
 import { FETCHED_IDS, type FetchedId, type SavedDataId, type SavedDataRow } from "../workspace/savedFiles";
@@ -292,6 +293,8 @@ export function projectsApi(csrf: string) {
     geodata: (id: string) => projectGeodata(id, csrf),
     /** The project's calendar runs: many years, one date or a row of dates (ADR-0020). */
     calendarRuns: (id: string) => projectCalendarRuns(id, csrf),
+    /** The project's simulations of the Sim Lab's Test tab, with their saved replay parts. */
+    simulations: (id: string) => projectSimulations(id, csrf),
     /** The project's demand model runs (AequilibraE) on the background worker, with their OD matrices. */
     demandRuns: (id: string) => projectDemandRuns(id, csrf),
     /** The project's line designs (ADR-0049): lines and headways designed from a demand run, saved as scenarios. */

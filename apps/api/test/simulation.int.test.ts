@@ -263,6 +263,142 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     await as("alice").del(`${runs()}/${n.id}`);
   });
 
+  it("runs the full simulation of every year and day type, saves the movement, and pauses and resumes", async () => {
+    const day = (from_s: number) => ({
+      from_s,
+      to_s: from_s + 2 * 3600,
+      per_day: { vehicle_km: 100, vehicle_hours: 5, passengers: 1000, energy_kwh: null, operating_cost: 50 },
+    });
+    const body = {
+      kind: "simulation",
+      network: { kind: "example" },
+      params: { stability_runs: 1 },
+      plan: {
+        mode: "years",
+        day_types: { weekday: day(25200), saturday: day(25200), sunday: day(32400), holiday: day(32400) },
+        periods: [
+          { label: "2027", counts: { weekday: 258, saturday: 50, sunday: 51, holiday: 6 }, share_of_year: 1 },
+        ],
+        fixed_per_year: { operating_cost: 1000 },
+        currency: null,
+      },
+      simulation: {
+        scope: { kind: "full" },
+        checks: { max_capacity: false, ridership: true, street_peaks: true, conflicts: true },
+        periods: [{ id: "am", ...AM }],
+        street_peaks: [{ id: "am", ...AM }],
+        frame_s: 30,
+      },
+      scenario: null,
+    };
+    expect((await as("bob").post(runs(), body)).status).toBe(403);
+    const res = await as("alice").post(runs(), body);
+    expect(res.status).toBe(201);
+    const id = res.body.run.id as string;
+    expect(res.body.run).toMatchObject({
+      kind: "simulation",
+      simulation: body.simulation,
+      pauseRequested: false,
+    });
+    // Paused while queued or after the step it is on; a simulation this small may finish first.
+    expect((await as("bob").post(`${runs()}/${id}/pause`)).status).toBe(403);
+    expect((await as("alice").post(`${runs()}/${id}/pause`)).status).toBe(200);
+    const paused = await waitFor(id, (r) => ["paused", "done", "failed"].includes(r.status));
+    if (paused.status === "paused") {
+      expect((await as("alice").post(`${runs()}/${id}/pause`)).status).toBe(409);
+      const resumed = await as("alice").post(`${runs()}/${id}/resume`);
+      expect(resumed.status).toBe(200);
+      expect(resumed.body.run).toMatchObject({ status: "queued", pauseRequested: false });
+    }
+    const r = (await waitFor(id)) as unknown as Run & {
+      result: { steps_done: string[]; parts: string[]; calendar: unknown; verdict: string | null };
+    };
+    expect(r.error).toBeNull();
+    expect(r.status).toBe("done");
+    // Every counted day type moves; no street lines, so no street peak.
+    expect(r.result.steps_done).toEqual([
+      "calendar",
+      "movement:weekday",
+      "movement:saturday",
+      "movement:sunday",
+      "movement:holiday",
+    ]);
+    expect(r.result.parts).toEqual([
+      "movement-weekday",
+      "movement-saturday",
+      "movement-sunday",
+      "movement-holiday",
+    ]);
+    expect(r.verdict).toBe(r.result.verdict);
+    const part = await as("bob").get(`${runs()}/${id}/parts/movement-sunday`);
+    expect(part.status).toBe(200);
+    expect(part.body).toBeTruthy();
+    expect((await as("bob").get(`${runs()}/${id}/parts/road-am`)).status).toBe(404);
+    expect((await as("bob").get(`${runs()}/${id}/parts/..%2Fx`)).status).toBe(400);
+    // Only a simulation pauses.
+    const cap = await as("alice").post(runs(), {
+      kind: "capacity",
+      network: { kind: "example" },
+      params: AM,
+      sweep: false,
+    });
+    expect((await as("alice").post(`${runs()}/${cap.body.run.id}/pause`)).status).toBe(400);
+    await waitFor(cap.body.run.id);
+    await as("alice").del(`${runs()}/${cap.body.run.id}`);
+    await as("alice").del(`${runs()}/${id}`);
+  });
+
+  it("stops a paused simulation and keeps the steps it has done", async () => {
+    const su = await db.superuser();
+    try {
+      const res = await as("alice").post(runs(), {
+        kind: "simulation",
+        network: null,
+        params: {},
+        plan: {
+          mode: "date",
+          day_types: Object.fromEntries(
+            ["weekday", "saturday", "sunday", "holiday"].map((d) => [
+              d,
+              {
+                from_s: 25200,
+                to_s: 32400,
+                per_day: {
+                  vehicle_km: 1,
+                  vehicle_hours: 1,
+                  passengers: null,
+                  energy_kwh: null,
+                  operating_cost: 1,
+                },
+              },
+            ]),
+          ),
+          periods: [{ label: "2027-05-01", counts: { holiday: 1 }, share_of_year: 1 / 365 }],
+          fixed_per_year: { operating_cost: null },
+          currency: null,
+        },
+        simulation: {
+          scope: { kind: "full" },
+          checks: { max_capacity: true, ridership: true, street_peaks: true, conflicts: true },
+          periods: [],
+          street_peaks: [],
+        },
+        scenario: null,
+      });
+      const id = res.body.run.id as string;
+      await waitFor(id);
+      // A paused simulation, as the worker leaves one.
+      await su.query("UPDATE simulation.run SET status = 'paused' WHERE id = $1", [id]);
+      const stop = await as("alice").post(`${runs()}/${id}/cancel`);
+      expect(stop.body.run).toMatchObject({ status: "cancelled" });
+      expect(stop.body.run.result.steps_done).toEqual(["calendar"]);
+      expect((await as("alice").post(`${runs()}/${id}/resume`)).status).toBe(409);
+      await as("alice").del(`${runs()}/${id}`);
+    } finally {
+      await su.end();
+    }
+  });
+
   it("stops a run that is cancelled, and keeps what it found", async () => {
     const res = await as("alice").post(runs(), {
       kind: "capacity",
@@ -282,6 +418,10 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     try {
       await su.query("SET ROLE mobsimlab_worker");
       await expect(su.query("SELECT created_by FROM simulation.run")).rejects.toThrow(/permission denied/);
+      await expect(su.query("UPDATE simulation.run SET pause_requested = true")).rejects.toThrow(
+        /permission denied/,
+      );
+      await expect(su.query("DELETE FROM simulation.run_replay_part")).rejects.toThrow(/permission denied/);
       await expect(su.query("UPDATE simulation.run SET cancel_requested = true")).rejects.toThrow(
         /permission denied/,
       );
@@ -479,5 +619,73 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     }
     const r = (await as("alice").get(`${runs()}/${id}`)).body.run as Run;
     expect(r).toMatchObject({ status: "failed", error: WORKER_STOPPED });
+  });
+
+  it("fails a run, and pauses a simulation, whose worker was killed by a restart", async () => {
+    await stopWorker();
+    const cap = await as("alice").post(runs(), {
+      kind: "capacity",
+      network: { kind: "example" },
+      params: AM,
+      sweep: false,
+    });
+    const sim = await as("alice").post(runs(), {
+      kind: "simulation",
+      network: { kind: "example" },
+      params: {},
+      plan: {
+        mode: "date",
+        day_types: Object.fromEntries(
+          ["weekday", "saturday", "sunday", "holiday"].map((d) => [
+            d,
+            {
+              from_s: 25200,
+              to_s: 32400,
+              per_day: {
+                vehicle_km: 1,
+                vehicle_hours: 1,
+                passengers: null,
+                energy_kwh: null,
+                operating_cost: 1,
+              },
+            },
+          ]),
+        ),
+        periods: [{ label: "2027-05-01", counts: { holiday: 1 }, share_of_year: 1 / 365 }],
+        fixed_per_year: { operating_cost: null },
+        currency: null,
+      },
+      simulation: {
+        scope: { kind: "full" },
+        checks: { max_capacity: false, ridership: true, street_peaks: false, conflicts: false },
+        periods: [],
+        street_peaks: [],
+      },
+      scenario: null,
+    });
+    const ids = [cap.body.run.id as string, sim.body.run.id as string];
+    // A worker took both jobs and was killed: no heartbeat for ten minutes, and no API started the queue's
+    // supervisor since.
+    const su = await db.superuser();
+    try {
+      await su.query("UPDATE simulation.run SET status = 'running' WHERE id = ANY($1::uuid[])", [ids]);
+      await su.query(
+        `UPDATE pgboss.job SET state = 'active', started_on = now() - interval '10 minutes',
+           heartbeat_on = now() - interval '10 minutes'
+         FROM simulation.run r WHERE r.id = ANY($1::uuid[]) AND pgboss.job.id = r.job_id`,
+        [ids],
+      );
+    } finally {
+      await su.end();
+    }
+    const [c, s] = await Promise.all(
+      ids.map(async (id) => (await as("alice").get(`${runs()}/${id}`)).body.run),
+    );
+    expect(c).toMatchObject({ status: "failed", error: WORKER_STOPPED });
+    expect(s).toMatchObject({ status: "paused", error: null });
+    startWorker();
+    expect((await as("alice").post(`${runs()}/${ids[1]}/resume`)).status).toBe(200);
+    expect(await waitFor(ids[1]!)).toMatchObject({ status: "done" });
+    for (const id of ids) await as("alice").del(`${runs()}/${id}`);
   });
 });

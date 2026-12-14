@@ -49,6 +49,7 @@ fn track(id: u32, start: Anchor, end: Option<Anchor>, level: Level) -> Track {
         existing_track: None,
         single: Vec::new(),
         design_profile: None,
+        structures: Vec::new(),
     }
 }
 

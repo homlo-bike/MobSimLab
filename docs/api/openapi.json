@@ -10443,7 +10443,7 @@
           "Simulation runs"
         ],
         "summary": "Start a run on the background worker",
-        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "Body: `{ kind: \"capacity\", network, params, sweep }`, where `network` is `{ kind: \"example\" }` or `{ kind: \"files\", topology, topologyName, lines, linesName }`; or `{ kind: \"road\", params, scenario }` for the road simulation; or `{ kind: \"calendar\", network, params, plan }` for many years, a date or a row of dates. `{ kind: \"demand\", bundle, values, summary }` for the demand model. `{ kind: \"line_design\", params }` for street lines and headways designed from a demand run. `{ kind: \"simulation\", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -13683,6 +13683,2819 @@
                       "params"
                     ],
                     "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "simulation"
+                      },
+                      "network": {
+                        "anyOf": [
+                          {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "example"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "files"
+                                  },
+                                  "topology": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "topologyName": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  },
+                                  "linesName": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "topology",
+                                  "topologyName",
+                                  "lines",
+                                  "linesName"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "params": {
+                        "type": "object",
+                        "properties": {
+                          "warmup_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "recovery_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "min_buffer_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "occupancy_limit_share": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "spare_share": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "late_threshold_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "stability_runs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "delayed_share": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          "primary_delay_mean_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "primary_delay_max_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "residual_delay_s": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 172800
+                          },
+                          "seed": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "signalling": {
+                            "type": "object",
+                            "properties": {
+                              "route_setting_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "sight_reaction_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "release_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "sighting_m": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "overlap_release_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "approach_release_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "barrier_closing_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "signal_closing_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "moving_block_margin_m": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "supervision_tolerance_kmh": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "emergency_brake_factor": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "ato_brake_share": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              },
+                              "terminal_separation_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 100000
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "plan": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": [
+                              "years",
+                              "date",
+                              "days"
+                            ]
+                          },
+                          "day_types": {
+                            "type": "object",
+                            "properties": {
+                              "weekday": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "per_day": {
+                                    "type": "object",
+                                    "properties": {
+                                      "vehicle_km": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "vehicle_hours": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "passengers": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "energy_kwh": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "operating_cost": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "vehicle_km",
+                                      "vehicle_hours",
+                                      "passengers",
+                                      "energy_kwh",
+                                      "operating_cost"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "per_day"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "saturday": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "per_day": {
+                                    "type": "object",
+                                    "properties": {
+                                      "vehicle_km": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "vehicle_hours": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "passengers": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "energy_kwh": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "operating_cost": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "vehicle_km",
+                                      "vehicle_hours",
+                                      "passengers",
+                                      "energy_kwh",
+                                      "operating_cost"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "per_day"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "sunday": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "per_day": {
+                                    "type": "object",
+                                    "properties": {
+                                      "vehicle_km": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "vehicle_hours": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "passengers": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "energy_kwh": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "operating_cost": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "vehicle_km",
+                                      "vehicle_hours",
+                                      "passengers",
+                                      "energy_kwh",
+                                      "operating_cost"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "per_day"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "holiday": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "per_day": {
+                                    "type": "object",
+                                    "properties": {
+                                      "vehicle_km": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "vehicle_hours": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "passengers": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "energy_kwh": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "operating_cost": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000000000000
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "vehicle_km",
+                                      "vehicle_hours",
+                                      "passengers",
+                                      "energy_kwh",
+                                      "operating_cost"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "lines": {
+                                    "type": "string",
+                                    "minLength": 2,
+                                    "maxLength": 8388608
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "per_day"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "weekday",
+                              "saturday",
+                              "sunday",
+                              "holiday"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "periods": {
+                            "minItems": 1,
+                            "maxItems": 366,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}(-\\d{2}-\\d{2})?$"
+                                },
+                                "counts": {
+                                  "type": "object",
+                                  "propertyNames": {
+                                    "type": "string",
+                                    "pattern": "^(weekday|saturday|sunday|holiday)(\\.(hot|very_hot|cold))?$"
+                                  },
+                                  "additionalProperties": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 366
+                                  }
+                                },
+                                "share_of_year": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                },
+                                "extra": {
+                                  "type": "object",
+                                  "properties": {
+                                    "hvac_kwh": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1000000000000000
+                                    },
+                                    "switch_heating_kwh": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1000000000000000
+                                    }
+                                  },
+                                  "required": [
+                                    "hvac_kwh",
+                                    "switch_heating_kwh"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "counts",
+                                "share_of_year"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "fixed_per_year": {
+                            "type": "object",
+                            "properties": {
+                              "operating_cost": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1000000000000000
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "operating_cost"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "weather": {
+                            "type": "object",
+                            "properties": {
+                              "hot": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "speed_cap_kmh": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 1000
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "overhead_cap_kmh": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 1000
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "speed_cap_kmh",
+                                  "overhead_cap_kmh"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "very_hot": {
+                                "type": "object",
+                                "properties": {
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "speed_cap_kmh": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 1000
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  },
+                                  "overhead_cap_kmh": {
+                                    "anyOf": [
+                                      {
+                                        "type": "number",
+                                        "exclusiveMinimum": 0,
+                                        "maximum": 1000
+                                      },
+                                      {
+                                        "type": "null"
+                                      }
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "from_s",
+                                  "to_s",
+                                  "speed_cap_kmh",
+                                  "overhead_cap_kmh"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "cold": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "delayed_share": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 1
+                                      },
+                                      "primary_delay_mean_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      },
+                                      "primary_delay_max_s": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      }
+                                    },
+                                    "required": [
+                                      "delayed_share",
+                                      "primary_delay_mean_s",
+                                      "primary_delay_max_s"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "currency": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[A-Z]{3}$"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "mode",
+                          "day_types",
+                          "periods",
+                          "fixed_per_year",
+                          "currency"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "simulation": {
+                        "type": "object",
+                        "properties": {
+                          "scope": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "full"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "const": "period"
+                                  },
+                                  "from_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  },
+                                  "to_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 172800
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "from_s",
+                                  "to_s"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
+                          },
+                          "checks": {
+                            "type": "object",
+                            "properties": {
+                              "max_capacity": {
+                                "type": "boolean"
+                              },
+                              "ridership": {
+                                "type": "boolean"
+                              },
+                              "street_peaks": {
+                                "type": "boolean"
+                              },
+                              "conflicts": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "max_capacity",
+                              "ridership",
+                              "street_peaks",
+                              "conflicts"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "periods": {
+                            "maxItems": 24,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9_]{1,40}$"
+                                },
+                                "from_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                },
+                                "to_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "from_s",
+                                "to_s"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "street_peaks": {
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "pattern": "^[a-z0-9_]{1,40}$"
+                                },
+                                "from_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                },
+                                "to_s": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 172800
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "from_s",
+                                "to_s"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "frame_s": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 60
+                          },
+                          "road": {
+                            "type": "object",
+                            "properties": {
+                              "warmup_s": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 7200
+                              },
+                              "seed": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2147483647
+                              },
+                              "step_s": {
+                                "type": "number",
+                                "minimum": 0.1,
+                                "maximum": 1
+                              }
+                            },
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "scope",
+                          "checks",
+                          "periods",
+                          "street_peaks"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "scenario": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "driving_side": {
+                                "type": "string",
+                                "enum": [
+                                  "right",
+                                  "left"
+                                ]
+                              },
+                              "lines": {
+                                "minItems": 1,
+                                "maxItems": 200,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "index": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 9999
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "maxLength": 200
+                                    },
+                                    "mode": {
+                                      "type": "string",
+                                      "enum": [
+                                        "bus",
+                                        "brt",
+                                        "trolleybus",
+                                        "intercity_bus"
+                                      ]
+                                    },
+                                    "color": {
+                                      "type": "string",
+                                      "pattern": "^#[0-9a-fA-F]{6}$"
+                                    },
+                                    "vehicle": {
+                                      "type": "object",
+                                      "properties": {
+                                        "length_m": {
+                                          "type": "number",
+                                          "minimum": 3,
+                                          "maximum": 30
+                                        },
+                                        "width_m": {
+                                          "type": "number",
+                                          "minimum": 1.5,
+                                          "maximum": 3.5
+                                        },
+                                        "max_speed_kmh": {
+                                          "type": "number",
+                                          "minimum": 10,
+                                          "maximum": 150
+                                        },
+                                        "weight_t": {
+                                          "type": "number",
+                                          "minimum": 1,
+                                          "maximum": 60
+                                        },
+                                        "mass_t": {
+                                          "type": "number",
+                                          "minimum": 1,
+                                          "maximum": 60
+                                        },
+                                        "energy": {
+                                          "type": "string",
+                                          "enum": [
+                                            "battery",
+                                            "trolleybus",
+                                            "other"
+                                          ]
+                                        },
+                                        "battery_kwh": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 2000
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "hvac_kw": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 200
+                                        }
+                                      },
+                                      "required": [
+                                        "length_m",
+                                        "width_m",
+                                        "max_speed_kmh",
+                                        "weight_t",
+                                        "energy",
+                                        "battery_kwh",
+                                        "hvac_kw"
+                                      ]
+                                    },
+                                    "dwell_s": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 3600
+                                    },
+                                    "stop_dwells": {
+                                      "maxItems": 48,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "hour_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          },
+                                          "dwell_s": {
+                                            "maxItems": 1000,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 3600
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "hour_s",
+                                          "dwell_s"
+                                        ]
+                                      }
+                                    },
+                                    "layover_s": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 7200
+                                    },
+                                    "points": {
+                                      "minItems": 2,
+                                      "maxItems": 1000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "maxLength": 200
+                                          },
+                                          "kind": {
+                                            "type": "string",
+                                            "enum": [
+                                              "via",
+                                              "stop",
+                                              "end_stop"
+                                            ]
+                                          },
+                                          "lonlat": {
+                                            "type": "array",
+                                            "prefixItems": [
+                                              {
+                                                "type": "number",
+                                                "minimum": -180,
+                                                "maximum": 180
+                                              },
+                                              {
+                                                "type": "number",
+                                                "minimum": -85,
+                                                "maximum": 85
+                                              }
+                                            ],
+                                            "items": false,
+                                            "minItems": 2,
+                                            "maxItems": 2
+                                          },
+                                          "design": {
+                                            "type": "string",
+                                            "const": "bay"
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "kind",
+                                          "lonlat"
+                                        ]
+                                      }
+                                    },
+                                    "legs": {
+                                      "maxItems": 1000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "coords": {
+                                            "minItems": 2,
+                                            "maxItems": 20000,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "array",
+                                              "prefixItems": [
+                                                {
+                                                  "type": "number",
+                                                  "minimum": -180,
+                                                  "maximum": 180
+                                                },
+                                                {
+                                                  "type": "number",
+                                                  "minimum": -85,
+                                                  "maximum": 85
+                                                }
+                                              ],
+                                              "items": false,
+                                              "minItems": 2,
+                                              "maxItems": 2
+                                            }
+                                          },
+                                          "time_s": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          }
+                                        },
+                                        "required": [
+                                          "coords",
+                                          "time_s"
+                                        ]
+                                      }
+                                    },
+                                    "departures": {
+                                      "maxItems": 5000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 172800
+                                      }
+                                    },
+                                    "pull_out": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "coords": {
+                                              "minItems": 2,
+                                              "maxItems": 20000,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "array",
+                                                "prefixItems": [
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -180,
+                                                    "maximum": 180
+                                                  },
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -85,
+                                                    "maximum": 85
+                                                  }
+                                                ],
+                                                "items": false,
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                              }
+                                            },
+                                            "time_s": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 172800
+                                            },
+                                            "at": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "coords",
+                                            "time_s",
+                                            "at"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "pull_in": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "coords": {
+                                              "minItems": 2,
+                                              "maxItems": 20000,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "array",
+                                                "prefixItems": [
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -180,
+                                                    "maximum": 180
+                                                  },
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -85,
+                                                    "maximum": 85
+                                                  }
+                                                ],
+                                                "items": false,
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                              }
+                                            },
+                                            "time_s": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 172800
+                                            },
+                                            "at": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 9007199254740991
+                                            }
+                                          },
+                                          "required": [
+                                            "coords",
+                                            "time_s",
+                                            "at"
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "depot": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 200
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "signal_priority": {
+                                      "type": "object",
+                                      "properties": {
+                                        "when": {
+                                          "type": "string",
+                                          "enum": [
+                                            "always",
+                                            "late"
+                                          ]
+                                        },
+                                        "actions": {
+                                          "minItems": 1,
+                                          "maxItems": 3,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "extend",
+                                              "early",
+                                              "insert"
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "when",
+                                        "actions"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "index",
+                                    "name",
+                                    "mode",
+                                    "color",
+                                    "vehicle",
+                                    "dwell_s",
+                                    "layover_s",
+                                    "points",
+                                    "legs",
+                                    "departures",
+                                    "pull_out",
+                                    "pull_in",
+                                    "depot"
+                                  ]
+                                }
+                              },
+                              "depots": {
+                                "maxItems": 100,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 200
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "maxLength": 200
+                                    },
+                                    "network": {
+                                      "type": "object",
+                                      "properties": {
+                                        "nodes": {
+                                          "maxItems": 50000,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              },
+                                              "lonlat": {
+                                                "type": "array",
+                                                "prefixItems": [
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -180,
+                                                    "maximum": 180
+                                                  },
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -85,
+                                                    "maximum": 85
+                                                  }
+                                                ],
+                                                "items": false,
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "lonlat"
+                                            ]
+                                          }
+                                        },
+                                        "edges": {
+                                          "maxItems": 50000,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "id": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              },
+                                              "kind": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "gate",
+                                                  "aisle",
+                                                  "lane",
+                                                  "drive"
+                                                ]
+                                              },
+                                              "from": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              },
+                                              "to": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              },
+                                              "one_way": {
+                                                "type": "boolean"
+                                              },
+                                              "coords": {
+                                                "minItems": 2,
+                                                "maxItems": 20000,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "array",
+                                                  "prefixItems": [
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -180,
+                                                      "maximum": 180
+                                                    },
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -85,
+                                                      "maximum": 85
+                                                    }
+                                                  ],
+                                                  "items": false,
+                                                  "minItems": 2,
+                                                  "maxItems": 2
+                                                }
+                                              },
+                                              "length_m": {
+                                                "type": "number"
+                                              },
+                                              "of": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 200
+                                              }
+                                            },
+                                            "required": [
+                                              "id",
+                                              "kind",
+                                              "from",
+                                              "to",
+                                              "one_way",
+                                              "coords"
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "nodes",
+                                        "edges"
+                                      ]
+                                    },
+                                    "lanes": {
+                                      "maxItems": 5000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "slots": {
+                                            "maxItems": 1000,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 200
+                                                },
+                                                "center": {
+                                                  "type": "array",
+                                                  "prefixItems": [
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -180,
+                                                      "maximum": 180
+                                                    },
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -85,
+                                                      "maximum": 85
+                                                    }
+                                                  ],
+                                                  "items": false,
+                                                  "minItems": 2,
+                                                  "maxItems": 2
+                                                },
+                                                "heading_deg": {
+                                                  "type": "number"
+                                                },
+                                                "length_m": {
+                                                  "type": "number",
+                                                  "minimum": 0
+                                                },
+                                                "charger": {
+                                                  "type": "boolean"
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "center",
+                                                "heading_deg",
+                                                "length_m",
+                                                "charger"
+                                              ]
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "id",
+                                          "slots"
+                                        ]
+                                      }
+                                    },
+                                    "assignments": {
+                                      "maxItems": 20000,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "line": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "vehicle": {
+                                            "type": "integer",
+                                            "minimum": 0,
+                                            "maximum": 9007199254740991
+                                          },
+                                          "lane": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "slot": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 200
+                                          },
+                                          "charger": {
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "required": [
+                                          "line",
+                                          "vehicle",
+                                          "lane",
+                                          "slot",
+                                          "charger"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "network",
+                                    "lanes",
+                                    "assignments"
+                                  ]
+                                }
+                              },
+                              "streets": {
+                                "maxItems": 100000,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "way": {
+                                      "type": "integer",
+                                      "exclusiveMinimum": 0,
+                                      "maximum": 9007199254740991
+                                    },
+                                    "oneway": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ]
+                                    },
+                                    "traffic_lanes": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 1,
+                                          "maximum": 12
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "bus_lane": {
+                                      "type": [
+                                        "boolean",
+                                        "null"
+                                      ]
+                                    },
+                                    "sections": {
+                                      "anyOf": [
+                                        {
+                                          "maxItems": 60,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "kind": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "lane",
+                                                  "parking",
+                                                  "island",
+                                                  "green",
+                                                  "protection"
+                                                ]
+                                              },
+                                              "users": {
+                                                "maxItems": 6,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string",
+                                                  "enum": [
+                                                    "car",
+                                                    "bus",
+                                                    "tram",
+                                                    "bike",
+                                                    "taxi",
+                                                    "walk"
+                                                  ]
+                                                }
+                                              },
+                                              "dir": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string",
+                                                    "enum": [
+                                                      "forward",
+                                                      "backward",
+                                                      "both"
+                                                    ]
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              "width": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 50
+                                              },
+                                              "style": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string",
+                                                    "maxLength": 20
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              }
+                                            },
+                                            "required": [
+                                              "kind",
+                                              "width"
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "cars_morning_peak": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 8000
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "cars_evening_peak": {
+                                      "anyOf": [
+                                        {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 8000
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "way"
+                                  ]
+                                }
+                              },
+                              "junctions": {
+                                "maxItems": 50000,
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "nodes": {
+                                      "minItems": 1,
+                                      "maxItems": 50,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "signals": {
+                                      "type": "boolean"
+                                    },
+                                    "control": {
+                                      "type": "string",
+                                      "enum": [
+                                        "signals",
+                                        "two_way_stop",
+                                        "all_way_stop",
+                                        "none"
+                                      ]
+                                    },
+                                    "main": {
+                                      "maxItems": 50,
+                                      "type": "array",
+                                      "items": {
+                                        "type": "integer",
+                                        "minimum": -9007199254740991,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "priority_crossings": {
+                                      "type": "boolean"
+                                    },
+                                    "pedestrians_per_hour": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 5000
+                                    },
+                                    "signal_priority": {
+                                      "type": "object",
+                                      "properties": {
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "off",
+                                            "own"
+                                          ]
+                                        },
+                                        "actions": {
+                                          "maxItems": 3,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "extend",
+                                              "early",
+                                              "insert"
+                                            ]
+                                          }
+                                        },
+                                        "detect_m": {
+                                          "type": "number",
+                                          "minimum": 10,
+                                          "maximum": 500
+                                        }
+                                      },
+                                      "required": [
+                                        "mode"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "nodes"
+                                  ]
+                                }
+                              },
+                              "traffic": {
+                                "type": "object",
+                                "properties": {
+                                  "defaults": {
+                                    "type": "object",
+                                    "properties": {
+                                      "trunk": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 8000
+                                      },
+                                      "primary": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 8000
+                                      },
+                                      "secondary": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 8000
+                                      },
+                                      "tertiary": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 8000
+                                      },
+                                      "local": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 8000
+                                      }
+                                    },
+                                    "required": [
+                                      "trunk",
+                                      "primary",
+                                      "secondary",
+                                      "tertiary",
+                                      "local"
+                                    ]
+                                  },
+                                  "off_peak_share": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "peaks": {
+                                    "maxItems": 4,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        },
+                                        {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        }
+                                      ],
+                                      "items": false,
+                                      "minItems": 2,
+                                      "maxItems": 2
+                                    }
+                                  },
+                                  "matrix": {
+                                    "anyOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "demand_run_id": {
+                                            "type": "string",
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                          }
+                                        },
+                                        "required": [
+                                          "demand_run_id"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "zones": {
+                                            "minItems": 2,
+                                            "maxItems": 3000,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "object",
+                                              "properties": {
+                                                "id": {
+                                                  "type": "string",
+                                                  "minLength": 1,
+                                                  "maxLength": 64
+                                                },
+                                                "lonlat": {
+                                                  "type": "array",
+                                                  "prefixItems": [
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -180,
+                                                      "maximum": 180
+                                                    },
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -85,
+                                                      "maximum": 85
+                                                    }
+                                                  ],
+                                                  "items": false,
+                                                  "minItems": 2,
+                                                  "maxItems": 2
+                                                }
+                                              },
+                                              "required": [
+                                                "id",
+                                                "lonlat"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "trips": {
+                                            "maxItems": 500000,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "array",
+                                              "prefixItems": [
+                                                {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991
+                                                },
+                                                {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 20000
+                                                }
+                                              ],
+                                              "items": false,
+                                              "minItems": 3,
+                                              "maxItems": 3
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "zones",
+                                          "trips"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  "counts": {
+                                    "maxItems": 5000,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 64
+                                        },
+                                        "name": {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        "kind": {
+                                          "type": "string",
+                                          "enum": [
+                                            "street",
+                                            "junction"
+                                          ]
+                                        },
+                                        "way": {
+                                          "type": "integer",
+                                          "minimum": -9007199254740991,
+                                          "maximum": 9007199254740991
+                                        },
+                                        "nodes": {
+                                          "maxItems": 50,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "integer",
+                                            "minimum": -9007199254740991,
+                                            "maximum": 9007199254740991
+                                          }
+                                        },
+                                        "lonlat": {
+                                          "type": "array",
+                                          "prefixItems": [
+                                            {
+                                              "type": "number",
+                                              "minimum": -180,
+                                              "maximum": 180
+                                            },
+                                            {
+                                              "type": "number",
+                                              "minimum": -85,
+                                              "maximum": 85
+                                            }
+                                          ],
+                                          "items": false,
+                                          "minItems": 2,
+                                          "maxItems": 2
+                                        },
+                                        "towards_deg": {
+                                          "anyOf": [
+                                            {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 360
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "from_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        },
+                                        "to_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 172800
+                                        },
+                                        "cars": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "kind",
+                                        "lonlat",
+                                        "from_s",
+                                        "to_s",
+                                        "cars"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "connector_m": {
+                                    "type": "number",
+                                    "minimum": 50,
+                                    "maximum": 5000
+                                  },
+                                  "reroute_period_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 3600
+                                  },
+                                  "geh_ok": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 20
+                                  }
+                                },
+                                "required": [
+                                  "defaults",
+                                  "off_peak_share",
+                                  "peaks"
+                                ]
+                              },
+                              "trolley_charge_kw": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000
+                              },
+                              "crossing_pedestrians_per_hour": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 5000
+                              },
+                              "car_emission_class": {
+                                "type": "string",
+                                "pattern": "^HBEFA4\\/PC_[A-Za-z0-9_-]{1,40}$"
+                              },
+                              "conflicts": {
+                                "type": "object",
+                                "properties": {
+                                  "ttc_s": {
+                                    "type": "number",
+                                    "minimum": 0.1,
+                                    "maximum": 10
+                                  },
+                                  "drac_mps2": {
+                                    "type": "number",
+                                    "minimum": 0.5,
+                                    "maximum": 10
+                                  },
+                                  "pet_s": {
+                                    "type": "number",
+                                    "minimum": 0.1,
+                                    "maximum": 10
+                                  }
+                                },
+                                "required": [
+                                  "ttc_s",
+                                  "drac_mps2",
+                                  "pet_s"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "junction_report": {
+                                "type": "object",
+                                "properties": {
+                                  "saturation_pcphpl": {
+                                    "type": "number",
+                                    "minimum": 500,
+                                    "maximum": 3000
+                                  },
+                                  "left_factor": {
+                                    "type": "number",
+                                    "minimum": 0.1,
+                                    "maximum": 1
+                                  },
+                                  "right_factor": {
+                                    "type": "number",
+                                    "minimum": 0.1,
+                                    "maximum": 1
+                                  },
+                                  "lost_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 15
+                                  },
+                                  "bus_pce": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                  },
+                                  "allway_headway_s": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 10
+                                  }
+                                },
+                                "required": [
+                                  "saturation_pcphpl",
+                                  "left_factor",
+                                  "right_factor",
+                                  "lost_s",
+                                  "bus_pce",
+                                  "allway_headway_s"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "signal_priority": {
+                                "type": "object",
+                                "properties": {
+                                  "detect_m": {
+                                    "type": "number",
+                                    "minimum": 10,
+                                    "maximum": 500
+                                  },
+                                  "max_extension_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 60
+                                  },
+                                  "min_green_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 60
+                                  },
+                                  "insert_green_s": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 60
+                                  },
+                                  "yellow_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 10
+                                  },
+                                  "late_s": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1800
+                                  }
+                                },
+                                "required": [
+                                  "detect_m",
+                                  "max_extension_s",
+                                  "min_green_s",
+                                  "insert_green_s",
+                                  "yellow_s",
+                                  "late_s"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "signal_plan": {
+                                "type": "object",
+                                "properties": {
+                                  "corridors": {
+                                    "maxItems": 50,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        "cycle_s": {
+                                          "type": "number",
+                                          "minimum": 10,
+                                          "maximum": 300
+                                        },
+                                        "weight_a": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
+                                        },
+                                        "junctions": {
+                                          "minItems": 2,
+                                          "maxItems": 40,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "nodes": {
+                                                "minItems": 1,
+                                                "maxItems": 50,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "integer",
+                                                  "minimum": -9007199254740991,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "name": {
+                                                "type": "string",
+                                                "maxLength": 300
+                                              },
+                                              "main": {
+                                                "maxItems": 12,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "integer",
+                                                  "minimum": -9007199254740991,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "main_green_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 300
+                                              },
+                                              "cross_green_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 300
+                                              },
+                                              "offset_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 300
+                                              }
+                                            },
+                                            "required": [
+                                              "nodes",
+                                              "main",
+                                              "main_green_s",
+                                              "cross_green_s",
+                                              "offset_s"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "cycle_s",
+                                        "weight_a",
+                                        "junctions"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "corridors"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "second": {
+                                "type": "object",
+                                "properties": {
+                                  "lines": {
+                                    "maxItems": 200,
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "index": {
+                                          "type": "integer",
+                                          "minimum": 0,
+                                          "maximum": 9999
+                                        },
+                                        "name": {
+                                          "type": "string",
+                                          "maxLength": 200
+                                        },
+                                        "mode": {
+                                          "type": "string",
+                                          "enum": [
+                                            "bus",
+                                            "brt",
+                                            "trolleybus",
+                                            "intercity_bus"
+                                          ]
+                                        },
+                                        "color": {
+                                          "type": "string",
+                                          "pattern": "^#[0-9a-fA-F]{6}$"
+                                        },
+                                        "vehicle": {
+                                          "type": "object",
+                                          "properties": {
+                                            "length_m": {
+                                              "type": "number",
+                                              "minimum": 3,
+                                              "maximum": 30
+                                            },
+                                            "width_m": {
+                                              "type": "number",
+                                              "minimum": 1.5,
+                                              "maximum": 3.5
+                                            },
+                                            "max_speed_kmh": {
+                                              "type": "number",
+                                              "minimum": 10,
+                                              "maximum": 150
+                                            },
+                                            "weight_t": {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 60
+                                            },
+                                            "mass_t": {
+                                              "type": "number",
+                                              "minimum": 1,
+                                              "maximum": 60
+                                            },
+                                            "energy": {
+                                              "type": "string",
+                                              "enum": [
+                                                "battery",
+                                                "trolleybus",
+                                                "other"
+                                              ]
+                                            },
+                                            "battery_kwh": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 2000
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "hvac_kw": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 200
+                                            }
+                                          },
+                                          "required": [
+                                            "length_m",
+                                            "width_m",
+                                            "max_speed_kmh",
+                                            "weight_t",
+                                            "energy",
+                                            "battery_kwh",
+                                            "hvac_kw"
+                                          ]
+                                        },
+                                        "dwell_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 3600
+                                        },
+                                        "stop_dwells": {
+                                          "maxItems": 48,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "hour_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 172800
+                                              },
+                                              "dwell_s": {
+                                                "maxItems": 1000,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 3600
+                                                }
+                                              }
+                                            },
+                                            "required": [
+                                              "hour_s",
+                                              "dwell_s"
+                                            ]
+                                          }
+                                        },
+                                        "layover_s": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 7200
+                                        },
+                                        "points": {
+                                          "minItems": 2,
+                                          "maxItems": 1000,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "name": {
+                                                "type": "string",
+                                                "maxLength": 200
+                                              },
+                                              "kind": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "via",
+                                                  "stop",
+                                                  "end_stop"
+                                                ]
+                                              },
+                                              "lonlat": {
+                                                "type": "array",
+                                                "prefixItems": [
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -180,
+                                                    "maximum": 180
+                                                  },
+                                                  {
+                                                    "type": "number",
+                                                    "minimum": -85,
+                                                    "maximum": 85
+                                                  }
+                                                ],
+                                                "items": false,
+                                                "minItems": 2,
+                                                "maxItems": 2
+                                              },
+                                              "design": {
+                                                "type": "string",
+                                                "const": "bay"
+                                              }
+                                            },
+                                            "required": [
+                                              "name",
+                                              "kind",
+                                              "lonlat"
+                                            ]
+                                          }
+                                        },
+                                        "legs": {
+                                          "maxItems": 1000,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "coords": {
+                                                "minItems": 2,
+                                                "maxItems": 20000,
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "array",
+                                                  "prefixItems": [
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -180,
+                                                      "maximum": 180
+                                                    },
+                                                    {
+                                                      "type": "number",
+                                                      "minimum": -85,
+                                                      "maximum": 85
+                                                    }
+                                                  ],
+                                                  "items": false,
+                                                  "minItems": 2,
+                                                  "maxItems": 2
+                                                }
+                                              },
+                                              "time_s": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 172800
+                                              }
+                                            },
+                                            "required": [
+                                              "coords",
+                                              "time_s"
+                                            ]
+                                          }
+                                        },
+                                        "departures": {
+                                          "maxItems": 5000,
+                                          "type": "array",
+                                          "items": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 172800
+                                          }
+                                        },
+                                        "pull_out": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "coords": {
+                                                  "minItems": 2,
+                                                  "maxItems": 20000,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "array",
+                                                    "prefixItems": [
+                                                      {
+                                                        "type": "number",
+                                                        "minimum": -180,
+                                                        "maximum": 180
+                                                      },
+                                                      {
+                                                        "type": "number",
+                                                        "minimum": -85,
+                                                        "maximum": 85
+                                                      }
+                                                    ],
+                                                    "items": false,
+                                                    "minItems": 2,
+                                                    "maxItems": 2
+                                                  }
+                                                },
+                                                "time_s": {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 172800
+                                                },
+                                                "at": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "coords",
+                                                "time_s",
+                                                "at"
+                                              ]
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "pull_in": {
+                                          "anyOf": [
+                                            {
+                                              "type": "object",
+                                              "properties": {
+                                                "coords": {
+                                                  "minItems": 2,
+                                                  "maxItems": 20000,
+                                                  "type": "array",
+                                                  "items": {
+                                                    "type": "array",
+                                                    "prefixItems": [
+                                                      {
+                                                        "type": "number",
+                                                        "minimum": -180,
+                                                        "maximum": 180
+                                                      },
+                                                      {
+                                                        "type": "number",
+                                                        "minimum": -85,
+                                                        "maximum": 85
+                                                      }
+                                                    ],
+                                                    "items": false,
+                                                    "minItems": 2,
+                                                    "maxItems": 2
+                                                  }
+                                                },
+                                                "time_s": {
+                                                  "type": "number",
+                                                  "minimum": 0,
+                                                  "maximum": 172800
+                                                },
+                                                "at": {
+                                                  "type": "integer",
+                                                  "minimum": 0,
+                                                  "maximum": 9007199254740991
+                                                }
+                                              },
+                                              "required": [
+                                                "coords",
+                                                "time_s",
+                                                "at"
+                                              ]
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "depot": {
+                                          "anyOf": [
+                                            {
+                                              "type": "string",
+                                              "minLength": 1,
+                                              "maxLength": 200
+                                            },
+                                            {
+                                              "type": "null"
+                                            }
+                                          ]
+                                        },
+                                        "signal_priority": {
+                                          "type": "object",
+                                          "properties": {
+                                            "when": {
+                                              "type": "string",
+                                              "enum": [
+                                                "always",
+                                                "late"
+                                              ]
+                                            },
+                                            "actions": {
+                                              "minItems": 1,
+                                              "maxItems": 3,
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "extend",
+                                                  "early",
+                                                  "insert"
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "when",
+                                            "actions"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "required": [
+                                        "index",
+                                        "name",
+                                        "mode",
+                                        "color",
+                                        "vehicle",
+                                        "dwell_s",
+                                        "layover_s",
+                                        "points",
+                                        "legs",
+                                        "departures",
+                                        "pull_out",
+                                        "pull_in",
+                                        "depot"
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "lines"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "driving_side",
+                              "lines",
+                              "depots",
+                              "streets",
+                              "traffic",
+                              "trolley_charge_kw"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "network",
+                      "params",
+                      "plan",
+                      "simulation",
+                      "scenario"
+                    ],
+                    "additionalProperties": false
                   }
                 ]
               }
@@ -13836,7 +16649,7 @@
         "tags": [
           "Simulation runs"
         ],
-        "summary": "Stop a queued or running run",
+        "summary": "Stop a queued, running or paused run",
         "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
@@ -14045,6 +16858,127 @@
         ]
       }
     },
+    "/api/projects/{id}/simulation-runs/{runId}/parts/{part}": {
+      "get": {
+        "operationId": "Runs_part",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "A saved part of a simulation's replay",
+        "description": "The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "part",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/simulation-runs/{runId}/pause": {
+      "post": {
+        "operationId": "Runs_pause",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "Pause a simulation after the step it is on",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/simulation-runs/{runId}/replay": {
       "get": {
         "operationId": "Runs_replay",
@@ -14108,6 +17042,63 @@
           "Simulation runs"
         ],
         "summary": "Run a saved run again with the same network and settings, replacing its result",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
+    "/api/projects/{id}/simulation-runs/{runId}/resume": {
+      "post": {
+        "operationId": "Runs_resume",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "Resume a paused simulation with its next step",
         "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [

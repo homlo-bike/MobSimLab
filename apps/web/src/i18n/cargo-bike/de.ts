@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (de). */
 export const cargoBikeDe = {
-  "plugin.cargo-bike.tab": "Lastenrad",
+  "plugin.cargo-bike.tab": "E-Mobilität",
   "drawing.cargo-bike": "Lastenrad-Fahrt",
-  "cb.title": "Lastenrad",
+  "cb.title": "E-Mobilität",
   "cb.intro":
     "Wie weit ein elektrisches Lastendreirad mit einer Akkuladung hin und zurück kommt, über die Hügel und bevorzugt auf Radwegen, und was es gegenüber einem Auto spart.",
   "cb.view.trip": "Fahrt",

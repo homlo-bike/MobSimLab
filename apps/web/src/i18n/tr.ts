@@ -31,6 +31,8 @@ import { pluginsTr } from "./plugins/tr";
 import { mapLayersTr } from "./map-layers/tr";
 import { otherProjectsTr } from "./other-projects/tr";
 import { storyTr } from "./story/tr";
+import { layoutTr } from "./layout/tr";
+import { simlabTr } from "./simlab/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -311,7 +313,7 @@ export const tr: Messages = {
 
   "drawing.population_upload": "nüfus dosyası",
   "tab.label": "Proje",
-  "tab.simulator": "Simülatör",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Oluştur",
   "tab.schematic": "Şematik",
   "tab.gis": "CBS",
@@ -629,7 +631,7 @@ export const tr: Messages = {
   "print.intro": "Proje adını ve bugünün tarihini içeren bir rapor.",
   "print.include": "Dahil et",
   "print.map": "Harita, şu an göründüğü gibi",
-  "print.mapHidden": "Haritayı eklemek için Simülatör, Oluştur veya CBS sekmesini açın.",
+  "print.mapHidden": "Haritayı eklemek için Sim Lab, Oluştur veya CBS sekmesini açın.",
   "print.tables": "Maliyet tabloları",
   "print.pdfHint": "PDF kaydetmek için açılan pencerede yazıcı olarak “PDF olarak kaydet”i seçin.",
   "print.print": "Yazdır…",
@@ -665,6 +667,8 @@ export const tr: Messages = {
   ...mapLayersTr,
   ...otherProjectsTr,
   ...storyTr,
+  ...layoutTr,
+  ...simlabTr,
   ...demandSimpleTr,
   ...scenariosUiTr,
   ...prefsPagesTr,

@@ -130,8 +130,7 @@ beforeAll(async () => {
     import("../src/features/appraisal/AppraisalSection"),
     import("../src/features/benefits/BenefitTables"),
     import("../src/features/benefits/RegionEditor"),
-    import("../src/features/calendar-run/CalendarRun"),
-    import("../src/features/capacity/CapacityRun"),
+    import("../src/features/sim-lab/SimLabTest"),
     import("../src/features/cargo-bike/CargoBikeTab"),
     import("../src/features/costs/CostTables"),
     import("../src/features/demand/DemandSection"),
@@ -142,7 +141,6 @@ beforeAll(async () => {
     import("../src/features/noise/NoiseMap"),
     import("../src/features/population/PopulationPanel"),
     import("../src/features/railways/RailwayEditor"),
-    import("../src/features/road-sim/RoadSimulation"),
     import("../src/features/schematic/Schematic"),
     import("../src/features/street-lines/StreetLineEditor"),
     import("../src/features/street-setup/StreetSetupEditor"),
@@ -348,7 +346,8 @@ describe("projects home", () => {
     // Only the file was sent and the list read: nothing was asked to download.
     expect(calls.filter((c) => c.method !== "GET").map((c) => c.url)).toEqual(["/api/projects/import"]);
     fireEvent.click(within(dlg).getByRole("button", { name: "Download Elevation" }));
-    expect(window.location.pathname).toBe(`/projects/${NEW}/gis`);
+    // Elevation is imported under Project preferences, Map data.
+    expect(window.location.pathname).toBe(`/projects/${NEW}/preferences`);
   });
 
   it("lists public projects on their own shelf, read-only", async () => {
@@ -435,8 +434,8 @@ describe("projects home", () => {
       modes: ["bus", "tram", "metro"],
     });
     fireEvent.click(screen.getByRole("tab", { name: "Street route" }));
-    expect(await screen.findByRole("toolbar", { name: "Street line tools" })).toBeTruthy();
-    expect(screen.getByRole("complementary", { name: "Street route" })).toBeTruthy();
+    // The line tools are buttons on the map (none here, where the map does not load); the side panel opens.
+    expect(await screen.findByRole("complementary", { name: "Street route" })).toBeTruthy();
   });
 
   it("keeps Viewers from creating projects", async () => {
@@ -495,7 +494,7 @@ describe("project workspace", () => {
       within(nav)
         .getAllByRole("link")
         .map((a) => a.textContent),
-    ).toEqual(["Simulator", "Create", "Schematic", "Story", "GIS", "Tables", "Preferences", "Cargo bike"]);
+    ).toEqual(["Sim Lab", "Create", "Schematic", "GIS", "Tables", "Preferences", "E-mobility"]);
     fireEvent.click(within(nav).getByRole("link", { name: "Create" }));
     // The project plans trams only: Create offers the rail tools and no street route.
     expect(await screen.findByRole("complementary", { name: "Rail route" })).toBeTruthy();

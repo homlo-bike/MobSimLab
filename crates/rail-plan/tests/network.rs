@@ -56,6 +56,7 @@ fn double(id: u32, a: (u32, Vec<usize>), b: (u32, Vec<usize>)) -> Track {
         existing_track: None,
         single: Vec::new(),
         design_profile: None,
+        structures: Vec::new(),
     }
 }
 

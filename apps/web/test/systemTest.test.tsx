@@ -1,6 +1,5 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { CapacityRun } from "../src/features/capacity/CapacityRun";
+import { cleanup } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   demandHourLinks,
   demandLineLoad,
@@ -400,87 +399,6 @@ describe("passenger loads", () => {
     const zone = { name: "A", lines: ["x", "y"], pop: 10000, jobs: 0, students: 0 } as unknown as Zone;
     // Bus: 8 % of residents, 2 trips each, the station shared by two lines.
     expect(estimatedBoardings([zone], "bus", ["A", "Z"], undefined, null)).toEqual({ A: 800 });
-  });
-});
-
-describe("system test panel with street lines and loads", () => {
-  it("runs the street lines and their passengers without a railway", async () => {
-    const loadRidership = vi.fn(async () => ({
-      zones: ["A", "B", "C", "D"].map(
-        (name) => ({ name, lines: ["s"], pop: 20000, jobs: 0, students: 0 }) as unknown as Zone,
-      ),
-      notes: [],
-    }));
-    const onOwn = vi.fn();
-    render(
-      <CapacityRun
-        streetLines={[bus()]}
-        ridership={{ timetable: null, regions: [], prefs: undefined, doc: null, country: null }}
-        loadRidership={loadRidership}
-        onOwnBoardings={onOwn}
-        ownBoardings={{ A: 1000 }}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
-    const result = await screen.findByTestId("street-result");
-    const card = within(result).getByRole("article", { name: /Bus 1/ });
-    expect(within(card).getByText("Keeps to time")).toBeTruthy();
-    await waitFor(() => expect(within(card).getByText("Passengers")).toBeTruthy());
-    expect(within(card).getByText(/Busiest point/)).toBeTruthy();
-    // The planner's own number for A is shown and can be changed.
-    fireEvent.click(screen.getByText("Boardings per station or stop"));
-    const a = screen.getByRole("spinbutton", { name: "A" }) as HTMLInputElement;
-    expect(a.value).toBe("1000");
-    fireEvent.change(a, { target: { value: "2500" } });
-    expect(onOwn).toHaveBeenLastCalledWith({ A: 2500 });
-    fireEvent.change(a, { target: { value: "" } });
-    expect(onOwn).toHaveBeenLastCalledWith({});
-    expect(screen.getAllByText("Estimate 3,200").length).toBe(4);
-  });
-});
-
-describe("system test passenger loads after a failed estimate", () => {
-  const full = {
-    zones: ["A", "B", "C", "D"].map(
-      (name) => ({ name, lines: ["s"], pop: 20000, jobs: 0, students: 0 }) as unknown as Zone,
-    ),
-    notes: [],
-  };
-  const panel = (loadRidership: () => Promise<{ zones: Zone[]; notes: string[]; incomplete?: boolean }>) =>
-    render(
-      <CapacityRun
-        streetLines={[bus()]}
-        ridership={{ timetable: null, regions: [], prefs: undefined, doc: null, country: null }}
-        loadRidership={loadRidership}
-      />,
-    );
-  const runOnce = async () => {
-    fireEvent.click(screen.getByRole("button", { name: /Run the test|Run again/ }));
-    const result = await screen.findByTestId("street-result");
-    return within(result).getByRole("article", { name: /Bus 1/ });
-  };
-
-  it("asks for the estimate again when it came back missing data", async () => {
-    const loadRidership = vi
-      .fn()
-      .mockResolvedValueOnce({ zones: [], notes: [], incomplete: true })
-      .mockResolvedValue(full);
-    panel(loadRidership);
-    let card = await runOnce();
-    await waitFor(() => expect(within(card).getByText(/No boardings for this line/)).toBeTruthy());
-    card = await runOnce();
-    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
-    expect(loadRidership).toHaveBeenCalledTimes(2);
-  });
-
-  it("keeps an estimate that loaded in full", async () => {
-    const loadRidership = vi.fn(async () => full);
-    panel(loadRidership);
-    let card = await runOnce();
-    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
-    card = await runOnce();
-    await waitFor(() => expect(within(card).getByText(/Busiest point/)).toBeTruthy());
-    expect(loadRidership).toHaveBeenCalledTimes(1);
   });
 });
 

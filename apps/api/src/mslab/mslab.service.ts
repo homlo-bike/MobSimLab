@@ -51,6 +51,7 @@ import {
   FORMAT_VERSION_COMMENTS,
   FORMAT_VERSION_FETCHED,
   FORMAT_VERSION_MAP,
+  FORMAT_VERSION_PINS,
   FORMAT_VERSION_POLYGONS,
   FORMAT_VERSION_RESULTS,
   FORMAT_VERSION_WITHOUT_MAP,
@@ -162,6 +163,10 @@ const readResult = z.object({
             }),
           )
           .max(20)
+          .optional(),
+        parts: z
+          .array(z.object({ name: z.string().regex(/^(movement|road)-[a-z0-9_]{1,40}$/), file: scratchName }))
+          .max(40)
           .optional(),
       }),
     )
@@ -476,6 +481,8 @@ export class MslabService {
 
       let runCount = 0;
       let runFileCount = 0;
+      // A simulation of the Sim Lab needs format 1.8.
+      let hasSimulation = false;
       if (includeRuns) {
         const runs = await this.db
           .selectFrom("simulation.run as r")
@@ -543,6 +550,17 @@ export class MslabService {
           add(FILES.runNetwork(r.id), r.network);
           add(FILES.runLines(r.id), r.lines);
           if (r.replay) add(FILES.runReplay(r.id), r.replay);
+          if (r.kind === "simulation") {
+            hasSimulation = true;
+            const parts = await this.db
+              .selectFrom("simulation.run_replay_part")
+              .select(["part", "data"])
+              .where("run_id", "=", r.id)
+              .orderBy("part")
+              .execute();
+            for (const p of parts)
+              if (p.data.length <= MSLAB_ZIP_LIMITS.fileBytes) add(FILES.runPart(r.id, p.part), p.data);
+          }
           runCount++;
         }
       }
@@ -684,19 +702,21 @@ export class MslabService {
         return true;
       });
       // The oldest version that holds what the file carries, so that older readers still open it.
-      const formatVersion = commentExtras
+      const formatVersion = hasSimulation
         ? FORMAT_VERSION
-        : got.count
-          ? FORMAT_VERSION_FETCHED
-          : commentCount || historyCount || runFileCount
-            ? FORMAT_VERSION_COMMENTS
-            : includeMap
-              ? FORMAT_VERSION_MAP
-              : polygons.length
-                ? FORMAT_VERSION_POLYGONS
-                : resultCount
-                  ? FORMAT_VERSION_RESULTS
-                  : FORMAT_VERSION_WITHOUT_MAP;
+        : commentExtras
+          ? FORMAT_VERSION_PINS
+          : got.count
+            ? FORMAT_VERSION_FETCHED
+            : commentCount || historyCount || runFileCount
+              ? FORMAT_VERSION_COMMENTS
+              : includeMap
+                ? FORMAT_VERSION_MAP
+                : polygons.length
+                  ? FORMAT_VERSION_POLYGONS
+                  : resultCount
+                    ? FORMAT_VERSION_RESULTS
+                    : FORMAT_VERSION_WITHOUT_MAP;
       add(
         FILES.attribution,
         attribution(
@@ -808,6 +828,7 @@ export class MslabService {
             result: string | null;
             replay: Buffer | null;
             files: { name: string; mediaType: string; content: Buffer }[];
+            parts: { name: string; data: Buffer }[];
           }[] = [];
           for (const f of res.runs) {
             const meta = runFile.safeParse(JSON.parse((await scratch.read(f.file)).toString("utf8")));
@@ -816,6 +837,13 @@ export class MslabService {
             const network = (await scratch.read(f.network)).toString("utf8");
             const lines = (await scratch.read(f.lines)).toString("utf8");
             const replay = f.replay ? await scratch.read(f.replay) : null;
+            const parts: { name: string; data: Buffer }[] = [];
+            for (const p of f.parts ?? []) {
+              const data = await scratch.read(p.file);
+              if (data.length > RUN_LIMITS.replay)
+                throw new BadRequestException(`simulation run ${m.id} is larger than a run may be`);
+              parts.push({ name: p.name, data });
+            }
             const runFiles: { name: string; mediaType: string; content: Buffer }[] = [];
             for (const rf of f.files ?? []) {
               const content = await scratch.read(rf.file);
@@ -837,7 +865,7 @@ export class MslabService {
               (replay && replay.length > RUN_LIMITS.replay)
             )
               throw new BadRequestException(`simulation run ${m.id} is larger than a run may be`);
-            runs.push({ m, input, network, lines, progress, result, replay, files: runFiles });
+            runs.push({ m, input, network, lines, progress, result, replay, files: runFiles, parts });
           }
 
           const results: { kind: string; inputs: string; computedAt: Date; body: Buffer }[] = [];
@@ -1029,6 +1057,11 @@ export class MslabService {
                 await tx
                   .insertInto("simulation.run_replay")
                   .values({ run_id: run.id, data: r.replay })
+                  .execute();
+              for (const part of r.parts)
+                await tx
+                  .insertInto("simulation.run_replay_part")
+                  .values({ run_id: run.id, part: part.name, data: part.data })
                   .execute();
               for (const f of r.files)
                 await tx

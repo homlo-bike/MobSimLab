@@ -24,7 +24,7 @@ use crate::alignment::TrackGeo;
 use crate::design::Design;
 use crate::geom::{at_s, nearest, P2};
 use crate::issue::{fmt_m, msg, Issue};
-use crate::model::{Anchor, Level};
+use crate::model::{Anchor, Level, StructureSpan};
 use crate::params::{ModeParams, RailMode};
 use std::collections::BTreeMap;
 
@@ -522,9 +522,58 @@ fn within_gradient(
     )
 }
 
+/// Purpose: the rail top on the bridges, viaducts and tunnels a planner marked on a track (B101).
+/// Inputs: the structures, the chainages, the rail top worked out from the ground (changed in place)
+/// and the gradient the approaches climb at (m per m). A structure with its own rail top holds it
+/// from end to end, and the track on either side climbs or falls to meet it at the gradient; one
+/// without runs on a straight grade between the rail tops at its ends.
+fn on_structures(spans: &[StructureSpan], s: &[f64], rail: &mut [f64], g: f64) {
+    let Some(&len) = s.last() else {
+        return;
+    };
+    for x in spans {
+        let (a, b) = (x.from_m.min(x.to_m).max(0.0), x.from_m.max(x.to_m).min(len));
+        if b <= a {
+            continue;
+        }
+        let at = |rail: &[f64], c: f64| {
+            let i = s.partition_point(|v| *v < c).min(s.len() - 1);
+            if i == 0 || (s[i] - c).abs() < 1e-9 {
+                return rail[i];
+            }
+            let k = (c - s[i - 1]) / (s[i] - s[i - 1]);
+            rail[i - 1] + (rail[i] - rail[i - 1]) * k
+        };
+        let (za, zb) = (at(rail, a), at(rail, b));
+        match x.rail_m {
+            None => {
+                for (c, r) in s.iter().zip(rail.iter_mut()) {
+                    if *c >= a && *c <= b {
+                        *r = za + (zb - za) * (c - a) / (b - a);
+                    }
+                }
+            }
+            Some(deck) => {
+                let g = g.max(1e-4);
+                let (la, lb) = ((deck - za).abs() / g, (deck - zb).abs() / g);
+                for (c, r) in s.iter().zip(rail.iter_mut()) {
+                    if *c >= a && *c <= b {
+                        *r = deck;
+                    } else if *c < a && a - c < la {
+                        *r += (deck - za) * (1.0 - (a - c) / la);
+                    } else if *c > b && c - b < lb {
+                        *r += (deck - zb) * (1.0 - (c - b) / lb);
+                    }
+                }
+            }
+        }
+    }
+}
+
 /// Purpose: say what keeping within the maximum gradient costs a track at ground level: one note for
 /// its cuttings and one for its embankments, each with the greatest depth or height and the length in
 /// all. Differences within the mode's tolerance for ground-level track are left out.
+#[allow(clippy::too_many_arguments)]
 fn earthworks(
     g: &TrackGeo,
     id: u32,
@@ -532,6 +581,7 @@ fn earthworks(
     rail: &[f64],
     ground: &[f64],
     p: &ModeParams,
+    spans: &[StructureSpan],
     issues: &mut Vec<Issue>,
 ) {
     let tol = p.terrain_street_level_tolerance_m;
@@ -542,7 +592,10 @@ fn earthworks(
         let (mut worst, mut length) = (None::<usize>, 0.0);
         for i in 0..s.len() {
             let off = sign * (rail[i] - ground[i]);
-            if g.level_at(s[i]) != Some(Level::Street) || off <= tol {
+            if g.level_at(s[i]) != Some(Level::Street)
+                || off <= tol
+                || spans.iter().any(|x| x.holds(s[i]))
+            {
                 continue;
             }
             length += if i + 1 < s.len() {
@@ -631,6 +684,8 @@ fn track_profile(
             rail = limited;
         }
     }
+    // Bridges, viaducts and tunnels the planner marked carry the rail top over or under the ground.
+    on_structures(&t.structures, &s, &mut rail, gt);
     let grade: Vec<f64> = s
         .windows(2)
         .zip(rail.windows(2))
@@ -677,13 +732,15 @@ fn track_profile(
 
     // Street-level track lifted off or sunk into the ground by the tie-ins.
     let tol = p.terrain_street_level_tolerance_m;
+    let spans = &t.structures;
     if !street_running {
-        earthworks(g, id, &s, &rail, &sm, p, issues);
+        earthworks(g, id, &s, &rail, &sm, p, spans, issues);
     }
     let mut i = if street_running { 0 } else { s.len() };
     while i < s.len() {
         let off = rail[i] - sm[i];
-        let street = g.level_at(s[i]) == Some(Level::Street);
+        let street =
+            g.level_at(s[i]) == Some(Level::Street) && !spans.iter().any(|x| x.holds(s[i]));
         if !street || off.abs() <= tol {
             i += 1;
             continue;
@@ -692,6 +749,7 @@ fn track_profile(
         let mut worst = i;
         while i < s.len()
             && g.level_at(s[i]) == Some(Level::Street)
+            && !spans.iter().any(|x| x.holds(s[i]))
             && (rail[i] - sm[i]).abs() > tol
         {
             if (rail[i] - sm[i]).abs() > (rail[worst] - sm[worst]).abs() {
@@ -767,7 +825,7 @@ fn design_profile(
         ));
     }
     if raw.iter().any(|z| z.is_some()) {
-        earthworks(g, id, &s, &rail, &sm, p, issues);
+        earthworks(g, id, &s, &rail, &sm, p, &[], issues);
     }
     Profile {
         s,
@@ -1011,6 +1069,55 @@ mod tests {
         assert_eq!(cut[0].severity, crate::issue::Severity::Info);
         // A tram runs in the street: it follows the ground, and the gradient is reported.
         assert!(steep(&ridge(RailMode::Tram)) > 0);
+    }
+
+    #[test]
+    fn a_bridge_marked_on_a_track_carries_it_over_a_valley_at_its_deck_level() {
+        use crate::model::{SpanKind, StructureSpan};
+        use crate::params::RailMode;
+        let mut net = crate::sample::sample(RailMode::Tram, 13.4, 52.5);
+        let flat = crate::design::build(&net, None);
+        let g = flat.track(3).unwrap();
+        let (len, mid) = (g.length, at_s(&g.centre, g.length / 2.0).p);
+        // A valley 20 m deep across the middle of track 3: a tram follows the ground down and up.
+        let w = 2.0 * (len / 8.0).powi(2);
+        let valley = move |p: P2| {
+            100.0 - 20.0 * (-((p.x - mid.x).powi(2) + (p.y - mid.y).powi(2)) / w).exp()
+        };
+        let on3 = |dz: &Design, what: &str| {
+            dz.issues
+                .iter()
+                .filter(|i| i.text.contains(what) && i.ref_id == Some(3))
+                .count()
+        };
+        assert!(on3(&on_heights(&net, &valley), "‰ over") > 0);
+        // A bridge from valley side to valley side: a straight grade, nothing steep.
+        let (a, b) = (len * 0.1, len * 0.9);
+        let t3 = net.tracks.iter_mut().find(|t| t.id == 3).unwrap();
+        t3.structures = vec![StructureSpan {
+            from_m: a,
+            to_m: b,
+            kind: SpanKind::Bridge,
+            rail_m: None,
+        }];
+        let dz = on_heights(&net, &valley);
+        assert_eq!(on3(&dz, "‰ over"), 0, "{:?}", dz.issues);
+        let prof = &dz.heights.tracks[&3];
+        let at = |c: f64| prof.rail_at(c);
+        assert!((at(len / 2.0) - (at(a) + at(b)) / 2.0).abs() < 0.2);
+        assert_eq!(
+            on3(&dz, "above the ground over") + on3(&dz, "below the ground over"),
+            0
+        );
+        // A deck at 100 m: flat on the bridge.
+        net.tracks
+            .iter_mut()
+            .find(|t| t.id == 3)
+            .unwrap()
+            .structures[0]
+            .rail_m = Some(100.0);
+        let dz = on_heights(&net, &valley);
+        assert!((dz.heights.tracks[&3].rail_at(len / 2.0) - 100.0).abs() < 1e-6);
     }
 
     #[test]

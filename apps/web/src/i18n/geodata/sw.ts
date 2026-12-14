@@ -57,7 +57,7 @@ export const geodataSw = {
   "area.import.queued": "{what}: uingizaji umeanza",
   "area.import.current": "{what}: tayari imeingizwa",
   "area.import.failed": "{what}: haikuweza kuanza. {reason}",
-  "area.seeMapData": "Fuatilia uingizaji katika GIS, Data ya ramani.",
+  "area.seeMapData": "Fuatilia uletaji katika Mapendeleo, Data za ramani.",
   "area.country": "Nchi: {name}.",
   "area.crossesBorder": "Eneo linavuka mpaka: {countries}. Sikukuu na bei ni za {name}.",
   "data.liveNotice":

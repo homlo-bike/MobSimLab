@@ -7,13 +7,11 @@ export const areaPl = {
   "aw.search": "Wyszukaj miejsce, aby przesunąć mapę, np. Homs",
   "aw.tools": "Narzędzia rysowania",
   "aw.draw": "Rysuj wielokąt",
-  "aw.edit": "Edytuj punkty",
-  "aw.pan": "Przesuń",
+  "aw.osm": "Obszar OSM",
   "aw.hint.draw":
     "Kliknij, aby dodać wierzchołki. Kliknij pierwszy wierzchołek lub naciśnij Enter, aby zamknąć wielokąt. Backspace usuwa ostatni wierzchołek.",
   "aw.hint.edit":
     "Kliknij wielokąt, aby go zaznaczyć. Przeciągnij wierzchołek, aby go przesunąć, przeciągnij punkt środkowy, aby dodać wierzchołek, kliknij dwukrotnie wierzchołek, aby go usunąć.",
-  "aw.hint.pan": "Przeciągnij, aby przesunąć mapę. Kliknij wielokąt, aby go zaznaczyć.",
   "aw.statArea": "Powierzchnia",
   "aw.statDownload": "Szacowane pobieranie",
   "aw.mb": "{mb} MB",

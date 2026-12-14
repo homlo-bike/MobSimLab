@@ -180,8 +180,8 @@ export interface SimulationYears {
 
 /** Most years one project simulates. */
 export const MAX_YEARS = 60;
-/** Years shown and simulated by default, from this year on. */
-export const DEFAULT_YEAR_SPAN = 10;
+/** Years shown and simulated by default: this year only. */
+export const DEFAULT_YEAR_SPAN = 1;
 const MIN_YEAR = 1900;
 const MAX_YEAR = 2200;
 

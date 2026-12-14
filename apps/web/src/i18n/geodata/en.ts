@@ -59,7 +59,7 @@ export const geodataEn = {
   "area.import.queued": "{what}: import started",
   "area.import.current": "{what}: already imported",
   "area.import.failed": "{what}: could not start. {reason}",
-  "area.seeMapData": "Follow the imports in GIS, Map data.",
+  "area.seeMapData": "Follow the imports in Preferences, Map data.",
   "area.country": "Country: {name}.",
   "area.crossesBorder": "The area crosses a border: {countries}. Holidays and prices use {name}.",
   "data.liveNotice":

@@ -31,6 +31,8 @@ import { pluginsNl } from "./plugins/nl";
 import { mapLayersNl } from "./map-layers/nl";
 import { otherProjectsNl } from "./other-projects/nl";
 import { storyNl } from "./story/nl";
+import { layoutNl } from "./layout/nl";
+import { simlabNl } from "./simlab/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -313,7 +315,7 @@ export const nl: Messages = {
 
   "drawing.population_upload": "het bevolkingsbestand",
   "tab.label": "Project",
-  "tab.simulator": "Simulator",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Maken",
   "tab.schematic": "Schema",
   "tab.gis": "GIS",
@@ -634,7 +636,7 @@ export const nl: Messages = {
   "print.intro": "Een rapport met de projectnaam en de datum van vandaag.",
   "print.include": "Opnemen",
   "print.map": "Kaart, zoals die nu wordt getoond",
-  "print.mapHidden": "Open het tabblad Simulator, Maken of GIS om de kaart op te nemen.",
+  "print.mapHidden": "Open het tabblad Sim Lab, Maken of GIS om de kaart op te nemen.",
   "print.tables": "Kostentabellen",
   "print.pdfHint": "Kies om een pdf op te slaan „Opslaan als pdf” als printer in het venster dat opent.",
   "print.print": "Afdrukken…",
@@ -670,6 +672,8 @@ export const nl: Messages = {
   ...mapLayersNl,
   ...otherProjectsNl,
   ...storyNl,
+  ...layoutNl,
+  ...simlabNl,
   ...demandSimpleNl,
   ...scenariosUiNl,
   ...prefsPagesNl,
