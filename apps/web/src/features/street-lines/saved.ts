@@ -2,6 +2,7 @@
 import type { StreetLineInput } from "../journey-planner/network";
 import { inputKey } from "../../projects/inputKey";
 import { fullTiming, MODES, type Timing } from "./modes";
+import { timingBands } from "./serviceBands";
 import { distanceM } from "../../map/geo";
 import { tileX, tileY } from "./tiles";
 import type { LineView, LonLat, PointKind, RoutingRules, StopDesign, VehicleProfile } from "./types";
@@ -165,7 +166,7 @@ export function lineInput(line: SavedStreetLine | undefined): StreetLineInput | 
     offPeakHeadwayMin: t.offPeakHeadwayMin,
     firstMin: t.firstMin,
     lastMin: t.lastMin,
-    ...(t.night ? { night: t.night } : {}),
+    ...(timingBands(t).length ? { bands: timingBands(t) } : {}),
     ...(t.shortTurns?.length ? { shortTurns: t.shortTurns } : {}),
   };
 }
