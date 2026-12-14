@@ -145,6 +145,8 @@ export const roadTr = {
   "road.note.pullOutNotFollowed":
     "Garajdan çıkış güzergâhı izlenmiyor ({why}); araçlar en kısa yolu kullanır",
   "road.note.pullInNotFollowed": "Garaja dönüş güzergâhı izlenmiyor ({why}); araçlar en kısa yolu kullanır",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Garaj yok: araçları sokakta başlar ve biter",
   "road.note.noSlot": "{n}. aracın garajda yeri yok: garaj girişinden başlar",
   "road.note.cannotLeave": "{n}. araç garajından çıkamıyor: sokakta başlar",

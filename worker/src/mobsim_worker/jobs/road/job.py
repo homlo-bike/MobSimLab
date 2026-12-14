@@ -182,7 +182,14 @@ def line_results(
             if b - a < 0.5 * abs(pb - pa):
                 bunched += 1
     done = [k for k in starts if k in backs and backs[k] > starts[k]]
-    cycles = [backs[k] - starts[k] for k in done]
+    # The circuit as run: trips of the whole circuit only (a short trip runs less of it).
+    turns_of = {v.id: v.turns for v in plan.vehicles}
+
+    def whole(vid: str, t: int) -> bool:
+        ts = turns_of.get(vid) or []
+        return t >= len(ts) or ts[t] is None
+
+    cycles = [backs[k] - starts[k] for k in done if whole(*k)]
     dwell = float(line["dwell_s"])
     run_cycle = sum(cycles) / len(cycles) if cycles else 0.0
     trips = sum(1 for v in plan.vehicles for d in v.trips if from_s <= d < to_s)

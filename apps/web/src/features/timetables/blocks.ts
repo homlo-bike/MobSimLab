@@ -13,6 +13,7 @@ import { streetLineTimetable, type StreetLineInput } from "../journey-planner/ne
 import type { FrequencyPattern, Period, Timetable } from "../journey-planner/types";
 import type { RailVehicleBlock } from "../railways/types";
 import type { LineView } from "../street-lines/types";
+import { validShortTurn } from "../street-lines/serviceBands";
 
 export type BlockRunKind = "service" | "pull_out" | "pull_in";
 
@@ -273,6 +274,14 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
     pullIn && whole.some((p) => pointOf(p.stops[p.stops.length - 1]!.stop_id) === pullIn.stop)
       ? `${prefix}:${pullIn.stop}`
       : null;
+  // The time of the move between a short turn's two stops (pattern "-turnK" of the first direction).
+  const isStop = v.points.map((p) => p.kind !== "via");
+  const turns = (line.shortTurns ?? []).filter((s) => validShortTurn(s, isStop));
+  const turnS = (p: FrequencyPattern) => {
+    const m = /-turn(\d+)$/.exec(p.pattern_id);
+    if (!m || nextStart[patterns.indexOf(p)] === startOf(whole[0]!)) return 0;
+    return turns[Number(m[1])]?.route?.time_s ?? 0;
+  };
   const fullRun = (d: number) => patternRunS(whole.find((p) => (p.direction_id ?? 0) === d) ?? whole[0]!);
 
   // Every trip, in order of departure.
@@ -372,7 +381,8 @@ export function streetBlocks(input: StreetBlockInput): VehicleBlock[] {
         dirKm(t.p.direction_id ?? 0) *
         (isTurn(t.p) ? patternRunS(t.p) / Math.max(1, fullRun(t.p.direction_id ?? 0)) : 1),
     });
-    waiting.push({ block, arriveS: t.arr, from: t.i, at: nextStart[t.i]! });
+    // At a short turn the vehicle first drives from the turn stop to the stop it starts back from.
+    waiting.push({ block, arriveS: t.arr + turnS(t.p), from: t.i, at: nextStart[t.i]! });
   }
   // At the end of the day every vehicle that can goes back to the depot.
   if (pullIn) for (const w of waiting) if (canPullIn(w)) sendIn(w);

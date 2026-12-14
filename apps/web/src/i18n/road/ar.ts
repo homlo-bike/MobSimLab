@@ -143,6 +143,8 @@ export const roadAr = {
     "توقفت {n} سيارة خلفية أكثر من {min} دقائق فأُخرجت من حركة المرور لفك الازدحام؛ قد تكون الشوارع أكثر ازدحامًا مما تتحمل",
   "road.note.pullOutNotFollowed": "لا يُتَّبع مسار الخروج من المرأب ({why})؛ تسلك مركباته أقصر طريق",
   "road.note.pullInNotFollowed": "لا يُتَّبع مسار الدخول إلى المرأب ({why})؛ تسلك مركباته أقصر طريق",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "لا مرأب: تبدأ مركباته وتنتهي في الشارع",
   "road.note.noSlot": "ليس للمركبة {n} مكان في المرأب: تبدأ عند بوابة المرأب",
   "road.note.cannotLeave": "لا تستطيع المركبة {n} مغادرة مرأبها: تبدأ في الشارع",

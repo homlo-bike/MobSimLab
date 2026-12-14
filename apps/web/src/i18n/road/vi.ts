@@ -144,6 +144,8 @@ export const roadVi = {
     "{n} xe nền đứng yên quá {min} phút và đã được đưa ra khỏi dòng xe để giải tỏa ùn tắc; đường phố có thể đông hơn mức chịu tải",
   "road.note.pullOutNotFollowed": "Không đi theo lộ trình ra bãi ({why}); xe đi đường ngắn nhất",
   "road.note.pullInNotFollowed": "Không đi theo lộ trình về bãi ({why}); xe đi đường ngắn nhất",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Không có bãi xe: xe bắt đầu và kết thúc trên đường",
   "road.note.noSlot": "Xe {n} không có chỗ trong bãi: bắt đầu tại cổng bãi",
   "road.note.cannotLeave": "Xe {n} không thể rời bãi: bắt đầu trên đường",

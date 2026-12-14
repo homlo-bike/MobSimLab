@@ -11,7 +11,7 @@ import { stopName } from "../capacity/streetRun";
 import { depotInput, lineVehicle } from "../depots/model";
 import type { DepotEngine, DepotReports, Report, SavedDepot } from "../depots/types";
 import { projectServiceDay } from "../journey-planner/network";
-import { periodsWithNight } from "../street-lines/serviceBands";
+import { fittingTurns, plannedTrips, type ShortTurn } from "../street-lines/serviceBands";
 import { paramValue } from "../costs/params";
 import { fullTiming } from "../street-lines/modes";
 import { type SavedStreetLine, streetLineColor } from "../street-lines/saved";
@@ -33,18 +33,37 @@ export interface BuiltScenario {
   noDepot: { index: number; name: string }[];
 }
 
+/** Purpose: the line's short turns that fit its route (`validShortTurn`), in the order its trips name them. */
+export function lineTurns(line: SavedStreetLine): ShortTurn[] {
+  return fittingTurns(line.view.points, fullTiming(line.timing).shortTurns);
+}
+
 /**
- * Purpose: a line's planned departures from its first stop in `[from, to)`, as the journey planner has them, with
- * its night band. Short turns do not run in the road run yet: every trip runs the whole route.
+ * Purpose: a line's planned trips from its first stop in `[from, to)`, as the journey planner has them, with
+ * its night band and short turns: each trip's departure, and the short turn it makes (an index into
+ * `lineTurns`; null: the whole route).
  */
-export function lineDepartures(line: SavedStreetLine, from: number, to: number): number[] {
+export function lineTrips(
+  line: SavedStreetLine,
+  from: number,
+  to: number,
+): { at: number; turn: number | null }[] {
   const t = fullTiming(line.timing);
   if (t.headwayMin <= 0 || t.offPeakHeadwayMin <= 0) return [];
-  const out: number[] = [];
-  for (const p of periodsWithNight(lineServiceDay(t), t.headwayMin * 60, t.offPeakHeadwayMin * 60, t.night)) {
-    for (let s = p.start_time; s < p.end_time; s += p.headway_secs) if (s >= from && s < to) out.push(s);
-  }
-  return out;
+  return plannedTrips(
+    lineServiceDay(t),
+    t.headwayMin * 60,
+    t.offPeakHeadwayMin * 60,
+    t.night,
+    lineTurns(line),
+  )
+    .filter((x) => x.at >= from && x.at < to)
+    .map((x) => ({ at: x.at, turn: x.turn }));
+}
+
+/** Purpose: a line's planned departures from its first stop in `[from, to)` (`lineTrips`), short trips too. */
+export function lineDepartures(line: SavedStreetLine, from: number, to: number): number[] {
+  return lineTrips(line, from, to).map((x) => x.at);
 }
 
 /** Purpose: what a line's vehicle runs on: a trolleybus, a battery vehicle, or anything else. */
@@ -69,8 +88,8 @@ export function roadLine(
   const n = v.points.length;
   if (n < 2 || v.legs.length !== n || v.points.filter((p) => p.kind !== "via").length < 2) return "notRouted";
   if (v.legs.some((l) => l.coords.length < 2)) return "notRouted";
-  const departures = lineDepartures(line, from, to);
-  if (!departures.length) return "noService";
+  const trips = lineTrips(line, from, to);
+  if (!trips.length) return "noService";
   const s = Math.max(
     0,
     v.points.findIndex((p) => p.kind === "end_stop"),
@@ -85,6 +104,13 @@ export function roadLine(
     return d ? { coords: d.coords, time_s: d.time_s, at: at(d.stop) } : null;
   };
   const t = fullTiming(line.timing);
+  // The short turns, at their points on the circuit from the first end stop, with the route between the stops.
+  const turns = lineTurns(line).map((x) => ({
+    turn_at: (x.turnAt - s + n) % n,
+    back_from: (x.backFrom - s + n) % n,
+    coords: x.route && x.route.status !== "error" ? x.route.coords : [],
+    time_s: x.route?.time_s ?? 0,
+  }));
   const mode = line.profile.mode;
   const energy = lineEnergy(line);
   const veh = lineVehicle(line);
@@ -116,7 +142,10 @@ export function roadLine(
       };
     }),
     legs: order.map((i) => ({ coords: v.legs[i]!.coords, time_s: v.legs[i]!.time_s })),
-    departures,
+    departures: trips.map((x) => x.at),
+    ...(trips.some((x) => x.turn !== null)
+      ? { short_turns: turns, departure_turns: trips.map((x) => x.turn) }
+      : {}),
     pull_out: trip("pull_out"),
     pull_in: trip("pull_in"),
     depot: line.depotId && depotIds.has(line.depotId) ? line.depotId : null,

@@ -148,6 +148,8 @@ export const roadEs = {
     "No se sigue el recorrido de salida de cochera ({why}); sus vehículos toman el camino más corto",
   "road.note.pullInNotFollowed":
     "No se sigue el recorrido de entrada a cochera ({why}); sus vehículos toman el camino más corto",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Sin cochera: sus vehículos empiezan y terminan en la calle",
   "road.note.noSlot": "El vehículo {n} no tiene plaza en la cochera: empieza en la entrada de la cochera",
   "road.note.cannotLeave": "El vehículo {n} no puede salir de su cochera: empieza en la calle",

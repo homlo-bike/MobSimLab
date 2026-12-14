@@ -356,6 +356,16 @@ impl StreetLineEditor {
         }
     }
 
+    /// Purpose: the route of a short turn from point `from` to point `to` (ids), as a leg view in JSON; "null" when
+    /// the streets are not loaded or a point is not on the line.
+    pub fn turn_leg(&self, from: u32, to: u32) -> String {
+        match &self.graph {
+            Some(g) => serde_json::to_string(&self.line.turn_leg(g, from, to))
+                .unwrap_or_else(|_| "null".into()),
+            None => "null".to_string(),
+        }
+    }
+
     /// Purpose: current line view as JSON (an empty line before streets are loaded).
     pub fn view(&self) -> String {
         match &self.graph {

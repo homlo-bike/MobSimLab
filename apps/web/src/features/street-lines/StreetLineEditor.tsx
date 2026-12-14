@@ -1262,6 +1262,29 @@ export function StreetLineEditor({
   const latestView = useRef(view);
   latestView.current = view;
   const ids = new Map(view.points.map((p, i) => [p.id, i]));
+  // The short turns with the route between their two stops, as the engine routes it on the streets loaded (the
+  // route saved before while it cannot).
+  const routedTiming = useMemo(() => {
+    const e = engine.current;
+    if (!timing.shortTurns?.length) return timing;
+    const shortTurns = timing.shortTurns.map((s) => {
+      const from = view.points[s.turnAt]?.id;
+      const to = view.points[s.backFrom]?.id;
+      const leg = e?.turnLeg && from !== undefined && to !== undefined ? e.turnLeg(from, to) : null;
+      if (!leg) return s;
+      return {
+        ...s,
+        route: {
+          coords: leg.coords,
+          length_m: Math.round(leg.length_m),
+          time_s: Math.round(leg.time_s),
+          status: leg.status,
+          ...(leg.status !== "ok" ? { message: leg.message, message_msg: leg.message_msg ?? null } : {}),
+        },
+      };
+    });
+    return { ...timing, shortTurns };
+  }, [timing, view]);
   const drawnNow: Omit<SavedStreetLine, "view" | "routedWith"> | null =
     profile && rules
       ? {
@@ -1272,7 +1295,7 @@ export function StreetLineEditor({
           profile,
           vehicle,
           rules,
-          timing,
+          timing: routedTiming,
           points: view.points.map((p) => ({
             lonlat: p.lonlat,
             kind: p.kind,

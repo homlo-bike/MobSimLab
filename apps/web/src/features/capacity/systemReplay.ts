@@ -20,9 +20,14 @@ import type { Locate } from "./place";
 import {
   circuit,
   departures,
-  plannedOffsets,
+  lineWays,
+  nextStep,
+  prevStep,
   random,
   runTrips,
+  vehiclesFor,
+  type Way,
+  wayOf,
   type StreetTrip,
   TRAFFIC_FACTOR,
   type Step,
@@ -512,18 +517,12 @@ function joint(a: Piece, b: Piece, spec: MotionSpec): number {
   return Math.min(avg(a), avg(b), spec.topKmh / 3.6);
 }
 
-/** Purpose: how many vehicles a street line's timetable needs: a round trip over the shortest headway. */
-function vehiclesNeeded(planned: readonly number[], deps: readonly { headway: number }[]): number {
-  const headway = Math.min(...deps.map((d) => d.headway));
-  return Math.ceil(planned.at(-1)! / headway);
-}
-
 /** Purpose: how many vehicles a street line runs in the replay of a period (0 when it cannot run). */
 export function lineVehicleCount(line: SavedStreetLine, p: StreetRunParams): number {
   const steps = circuit(line);
   if (!steps) return 0;
   const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
-  return deps.length ? vehiclesNeeded(plannedOffsets(steps), deps) : 0;
+  return vehiclesFor(deps, lineWays(line, steps));
 }
 
 /**
@@ -556,13 +555,14 @@ export function streetVehicles(
   const motion = opts.motion ?? { spec: lineMotionSpec(line) };
   const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
   if (!deps.length) return [];
-  const planned = plannedOffsets(steps);
-  const vehicles = vehiclesNeeded(planned, deps);
+  const routes = lineWays(line, steps);
+  const planned = routes[0]!.planned;
+  const vehicles = vehiclesFor(deps, routes);
   // As planned: every trip meets the expected traffic (the factor's most likely value).
   const [lo, mode, hi] = TRAFFIC_FACTOR;
   const rnd = opts.planned ? () => (mode - lo) / (hi - lo) : random(p.seed * 7919 + index * 31);
   // The trips as the street lines ran together when given, else this line on its own.
-  const trips = opts.trips ?? runTrips(line, steps, deps, planned, vehicles, rnd);
+  const trips = opts.trips ?? runTrips(line, steps, deps, planned, vehicles, rnd, routes);
   const home: LonLat = standAt(steps.at(-1)!);
   const out: Vehicle[] = [];
   const last = frames - 1;
@@ -598,7 +598,7 @@ export function streetVehicles(
     const place = (t: number): ReturnType<typeof placeOnTrips> => {
       if (t < leave) return { at: park, heading: parkedHeading, speed: 0, moving: false };
       if (t < leave + outS) return alongPieces(ways.out, t - leave, motion.spec);
-      if (t < back) return placeOnTrips(mine, steps, home, t, motion);
+      if (t < back) return placeOnTrips(mine, routes, home, t, motion);
       if (t < parkedAgain) return alongPieces(ways.in, t - back, motion.spec);
       return { at: park, heading: parkedHeading, speed: 0, moving: false };
     };
@@ -641,7 +641,7 @@ export function streetVehicles(
       f0,
       s,
       ...(Object.keys(via).length ? { via } : {}),
-      st: streetStops(mine, steps, planned),
+      st: streetStops(mine, routes),
     });
   }
   return out;
@@ -653,7 +653,7 @@ export function streetVehicles(
  */
 function placeOnTrips(
   trips: ReturnType<typeof runTrips>,
-  steps: Step[],
+  ways: readonly Way[],
   home: LonLat,
   t: number,
   motion: StreetMotion = { spec: motionSpec("bus") },
@@ -668,18 +668,22 @@ function placeOnTrips(
   const still = (at: LonLat) => ({ at, heading: 0, speed: 0, moving: false });
   const trip = [...trips].reverse().find((x) => x.start <= t);
   if (!trip || t >= trip.arrive.at(-1)!) return still(home);
+  const { steps } = wayOf(ways, trip.turn);
   let from = trip.start;
   for (let i = 0; i < steps.length; i++) {
+    // A short trip does not pass the points beyond its turn.
+    if (steps[i]!.skip) continue;
     const arrive = trip.arrive[i]!;
     if (t < arrive) {
       const s = steps[i]!;
-      // The leg's route, else straight from the point before.
+      const b = prevStep(steps, i);
+      // The leg's route (or the turn's), else straight from the point before.
       const routed = s.coords.length >= 2;
-      const path = routed ? s.coords : [i === 0 ? home : standAt(steps[i - 1]!), s.at];
+      const path = routed ? s.coords : [b < 0 ? home : standAt(steps[b]!), s.at];
       const span = arrive - from;
       // From a standstill after a stop (and at the start), braking to one at a stop; on through a via point.
-      const before = i === 0 ? null : steps[i - 1]!;
-      const after = i + 1 < steps.length ? steps[i + 1]! : null;
+      const before = b < 0 ? null : steps[b]!;
+      const after = i + 1 < steps.length ? steps[nextStep(steps, i)]! : null;
       const avg = (x: Step) => {
         const len = lengthOf(x.coords.length >= 2 ? x.coords : [x.at, x.at]);
         const time = x.free_s + x.traffic_s;
@@ -710,12 +714,14 @@ function placeOnTrips(
  * departure, kind): the first stop of each trip (kind 1), its stops along the way (0), and the first stop
  * again after its last trip (2).
  */
-function streetStops(trips: ReturnType<typeof runTrips>, steps: Step[], planned: number[]): number[] {
+function streetStops(trips: ReturnType<typeof runTrips>, ways: readonly Way[]): number[] {
   const st: number[] = [];
   trips.forEach((trip, k) => {
+    const { steps, planned } = wayOf(ways, trip.turn);
     st.push(trip.at, trip.start, trip.start, 1);
     for (let i = 0; i < steps.length - 1; i++)
-      if (steps[i]!.stop) st.push(trip.at + planned[i]!, trip.arrive[i]!, trip.depart[i]!, 0);
+      if (steps[i]!.stop && !steps[i]!.skip)
+        st.push(trip.at + planned[i]!, trip.arrive[i]!, trip.depart[i]!, 0);
     if (k === trips.length - 1) {
       const back = trip.arrive.at(-1)!;
       st.push(trip.at + planned.at(-1)!, back, back, 2);

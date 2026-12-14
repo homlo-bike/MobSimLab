@@ -146,6 +146,8 @@ export const roadPt = {
     "O percurso de saída da garagem não é seguido ({why}); os veículos seguem o caminho mais curto",
   "road.note.pullInNotFollowed":
     "O percurso de recolha à garagem não é seguido ({why}); os veículos seguem o caminho mais curto",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Sem garagem: os veículos começam e terminam na rua",
   "road.note.noSlot": "O veículo {n} não tem lugar na garagem: começa à entrada da garagem",
   "road.note.cannotLeave": "O veículo {n} não consegue sair da garagem: começa na rua",

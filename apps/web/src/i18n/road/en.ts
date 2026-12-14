@@ -146,6 +146,8 @@ export const roadEn = {
     "The pull-out run is not followed ({why}); its vehicles take the shortest way",
   "road.note.pullInNotFollowed":
     "The pull-in run is not followed ({why}); its vehicles take the shortest way",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "No depot: its vehicles start and end on the street",
   "road.note.noSlot": "Vehicle {n} has no slot in the depot: it starts at the depot gate",
   "road.note.cannotLeave": "Vehicle {n} cannot leave its depot: it starts on the street",

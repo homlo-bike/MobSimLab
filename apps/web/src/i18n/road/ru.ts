@@ -145,6 +145,8 @@ export const roadRu = {
   "road.note.pullOutNotFollowed":
     "Маршрут выезда из парка не соблюдается ({why}); машины едут кратчайшим путём",
   "road.note.pullInNotFollowed": "Маршрут заезда в парк не соблюдается ({why}); машины едут кратчайшим путём",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Нет парка: машины начинают и заканчивают на улице",
   "road.note.noSlot": "Машине {n} нет места в парке: она начинает у въезда в парк",
   "road.note.cannotLeave": "Машина {n} не может выехать из парка: она начинает на улице",

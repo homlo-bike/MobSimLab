@@ -144,6 +144,8 @@ export const roadJa = {
     "背景の自動車 {n} 台が {min} 分以上止まったため、渋滞解消のため交通から取り除きました。道路の交通量が処理能力を超えている可能性があります",
   "road.note.pullOutNotFollowed": "出庫経路をたどれません（{why}）。車両は最短経路を通ります",
   "road.note.pullInNotFollowed": "入庫経路をたどれません（{why}）。車両は最短経路を通ります",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "車庫なし: 車両は道路上で始まり、道路上で終わります",
   "road.note.noSlot": "車両 {n} は車庫に枠がありません: 車庫の出入口から出発します",
   "road.note.cannotLeave": "車両 {n} は車庫から出られません: 道路上から出発します",

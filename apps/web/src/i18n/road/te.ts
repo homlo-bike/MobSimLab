@@ -146,6 +146,8 @@ export const roadTe = {
     "డిపో నుండి బయలుదేరే మార్గం పాటించలేదు ({why}); దాని వాహనాలు అతి చిన్న దారిలో వెళ్తాయి",
   "road.note.pullInNotFollowed":
     "డిపోకు తిరిగే మార్గం పాటించలేదు ({why}); దాని వాహనాలు అతి చిన్న దారిలో వెళ్తాయి",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "డిపో లేదు: దాని వాహనాలు వీధిలో మొదలై వీధిలో ముగుస్తాయి",
   "road.note.noSlot": "వాహనం {n} కు డిపోలో స్థలం లేదు: అది డిపో గేటు వద్ద మొదలవుతుంది",
   "road.note.cannotLeave": "వాహనం {n} తన డిపో నుండి బయటకు రాలేదు: అది వీధిలో మొదలవుతుంది",

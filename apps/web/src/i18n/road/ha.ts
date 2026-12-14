@@ -147,6 +147,8 @@ export const roadHa = {
     "Ba a bi hanyar fita daga tasha ba ({why}); motocinta suna bin mafi gajeriyar hanya",
   "road.note.pullInNotFollowed":
     "Ba a bi hanyar komawa tasha ba ({why}); motocinta suna bin mafi gajeriyar hanya",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Babu tashar motoci: motocinta suna farawa da ƙarewa a titi",
   "road.note.noSlot": "Mota {n} ba ta da wuri a tasha: tana farawa a ƙofar tasha",
   "road.note.cannotLeave": "Mota {n} ba za ta iya fita daga tasharta ba: tana farawa a titi",

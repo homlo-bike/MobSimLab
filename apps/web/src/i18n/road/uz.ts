@@ -150,6 +150,8 @@ export const roadUz = {
     "Depodan chiqish yoʻnalishiga amal qilinmaydi ({why}); transport vositalari eng qisqa yoʻldan yuradi",
   "road.note.pullInNotFollowed":
     "Depoga qaytish yoʻnalishiga amal qilinmaydi ({why}); transport vositalari eng qisqa yoʻldan yuradi",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Depo yoʻq: transport vositalari koʻchada boshlanib, koʻchada tugaydi",
   "road.note.noSlot": "{n}-transport vositasiga depoda joy yoʻq: u depo kirishidan boshlaydi",
   "road.note.cannotLeave": "{n}-transport vositasi deposidan chiqa olmaydi: u koʻchada boshlaydi",

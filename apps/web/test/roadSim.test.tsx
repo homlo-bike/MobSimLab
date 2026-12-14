@@ -15,6 +15,7 @@ import {
   buildScenario,
   carEmissionClass,
   lineDepartures,
+  roadLine,
   runningMass,
 } from "../src/features/road-sim/scenario";
 import type { Replay } from "../src/features/road-sim/types";
@@ -235,6 +236,36 @@ describe("road scenario", () => {
     expect(scenario.depots[0]!.assignments[0]!.slot).toBe("L1-s1");
     expect(engine.analyse).toHaveBeenCalledTimes(1);
     expect(scenario.streets[0]).toMatchObject({ way: 42, cars_morning_peak: 900, cars_evening_peak: null });
+  });
+
+  it("sends the short turns at their points on the circuit and the turn of each departure", () => {
+    const route = {
+      coords: [
+        [8.52, 47.37],
+        [8.5, 47.37],
+      ] as [number, number][],
+      length_m: 300,
+      time_s: 90,
+      status: "ok" as const,
+    };
+    const line = bus({
+      timing: {
+        ...DEFAULT_TIMING,
+        headwayMin: 10,
+        dwellS: 25,
+        layoverMin: 4,
+        shortTurns: [{ turnAt: 2, backFrom: 0, trips: { every: 2 }, route }],
+      },
+    });
+    const r = roadLine(line, 0, 7 * H, 8 * H, undefined, new Set());
+    if (typeof r === "string") throw new Error(r);
+    // The circuit starts at C: D is its point 1, B its point 3.
+    expect(r.short_turns).toEqual([{ turn_at: 1, back_from: 3, coords: route.coords, time_s: 90 }]);
+    expect(r.departure_turns).toHaveLength(r.departures.length);
+    expect(r.departure_turns!.filter((k) => k === 0).length).toBe(Math.floor(r.departures.length / 2));
+    // Without short turns nothing more is sent.
+    const plain = roadLine(bus(), 0, 7 * H, 8 * H, undefined, new Set());
+    expect(typeof plain !== "string" && "short_turns" in plain).toBe(false);
   });
 
   it("gives no departures without a headway", () => {

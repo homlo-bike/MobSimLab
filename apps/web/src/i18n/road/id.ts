@@ -147,6 +147,8 @@ export const roadId = {
     "Rute keluar depo tidak diikuti ({why}); kendaraannya mengambil jalan terpendek",
   "road.note.pullInNotFollowed":
     "Rute masuk depo tidak diikuti ({why}); kendaraannya mengambil jalan terpendek",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Tanpa depo: kendaraannya mulai dan berakhir di jalan",
   "road.note.noSlot": "Kendaraan {n} tidak punya tempat di depo: mulai dari gerbang depo",
   "road.note.cannotLeave": "Kendaraan {n} tidak bisa keluar dari depo: mulai di jalan",

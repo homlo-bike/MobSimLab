@@ -38,6 +38,13 @@ export interface RoadLine {
   points: { name: string; kind: "via" | "stop" | "end_stop"; lonlat: LonLat; design?: "bay" }[];
   legs: { coords: LonLat[]; time_s: number }[];
   departures: number[];
+  /**
+   * The short turns of the line's trips: the turn stop and the stop it starts back from (indexes into `points`)
+   * with the route between them, and the turn each departure makes (an index into `short_turns`; null: the
+   * whole circuit). Absent: every trip runs the whole circuit.
+   */
+  short_turns?: { turn_at: number; back_from: number; coords: LonLat[]; time_s: number }[];
+  departure_turns?: (number | null)[];
   pull_out: { coords: LonLat[]; time_s: number; at: number } | null;
   pull_in: { coords: LonLat[]; time_s: number; at: number } | null;
   depot: string | null;

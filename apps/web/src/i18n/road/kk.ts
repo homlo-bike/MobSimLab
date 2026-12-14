@@ -144,6 +144,8 @@ export const roadKk = {
     "{n} фондық автокөлік {min} минуттан ұзақ тұрып қалды және кептелісті ашу үшін ағыннан алынды; көшелер өткізу қабілетінен көп жүктелген болуы мүмкін",
   "road.note.pullOutNotFollowed": "Парктен шығу бағыты сақталмайды ({why}); көліктер ең қысқа жолмен жүреді",
   "road.note.pullInNotFollowed": "Паркке кіру бағыты сақталмайды ({why}); көліктер ең қысқа жолмен жүреді",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Парк жоқ: көліктері көшеде басталып, көшеде аяқталады",
   "road.note.noSlot": "{n}-көлікке паркте орын жоқ: ол парк кіреберісінен басталады",
   "road.note.cannotLeave": "{n}-көлік паркінен шыға алмайды: ол көшеде басталады",

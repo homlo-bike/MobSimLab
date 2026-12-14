@@ -150,6 +150,8 @@ export const roadIt = {
     "Il percorso di uscita dal deposito non è seguito ({why}); i suoi veicoli prendono la via più breve",
   "road.note.pullInNotFollowed":
     "Il percorso di rientro al deposito non è seguito ({why}); i suoi veicoli prendono la via più breve",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Nessun deposito: i suoi veicoli iniziano e finiscono in strada",
   "road.note.noSlot": "Il veicolo {n} non ha posto nel deposito: parte dall’accesso del deposito",
   "road.note.cannotLeave": "Il veicolo {n} non può lasciare il deposito: parte dalla strada",

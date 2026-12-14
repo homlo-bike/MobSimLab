@@ -242,6 +242,8 @@ export interface StreetEngine {
   switchSide(id: number): LineView;
   /** Metres the circuit gains (positive) or saves (negative) with the stop on the other sidewalk; NaN when unknown. */
   sideCost(id: number): number;
+  /** The route of a short turn from point `from` to point `to` (ids); null when a point is not on the line. */
+  turnLeg?(from: number, to: number): LegView | null;
   setName(id: number, name: string): LineView;
   /** Sets how a stop is built. */
   setDesign(id: number, design: StopDesign): LineView;
