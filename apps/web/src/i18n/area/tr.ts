@@ -7,11 +7,13 @@ export const areaTr = {
   "aw.search": "Haritayı taşımak için bir yer arayın, örneğin Humus",
   "aw.tools": "Çizim araçları",
   "aw.draw": "Çokgen çiz",
-  "aw.osm": "OSM region",
+  "aw.edit": "Noktaları düzenle",
+  "aw.pan": "Kaydır",
   "aw.hint.draw":
     "Köşe eklemek için tıklayın. Çokgeni kapatmak için ilk köşeye tıklayın veya Enter'a basın. Geri tuşu son köşeyi kaldırır.",
   "aw.hint.edit":
     "Seçmek için bir çokgene tıklayın. Taşımak için bir köşeyi sürükleyin, köşe eklemek için bir orta noktayı sürükleyin, kaldırmak için bir köşeye çift tıklayın.",
+  "aw.hint.pan": "Haritayı taşımak için sürükleyin. Seçmek için bir çokgene tıklayın.",
   "aw.statArea": "Alan",
   "aw.statDownload": "Tahmini indirme",
   "aw.mb": "{mb} MB",

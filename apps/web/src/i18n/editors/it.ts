@@ -493,8 +493,6 @@ export const editorsIt = {
   "rail.takeover.mode": "Modo",
   "rail.takeover.modeFromOsm": "Proposto da OSM, per linea",
   "rail.takeover.clickHint": "Fai clic su una linea della mappa per escluderla o includerla di nuovo.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Non elencate: altre {count} linee (tutte sulla mappa).",
   "rail.takeover.button": "Rileva ({count})",
   "rail.takeover.done":
@@ -1763,6 +1761,16 @@ export const editorsIt = {
   "capacity.replay.none": "Non c’è nulla da riprodurre: nessuna linea ha circolato nel periodo.",
   "capacity.replay.stopped":
     "L’esecuzione si è fermata prima, quindi da quel momento i treni restano fermi: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} salta in avanti alle {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} esce dal suo percorso alle {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} va più veloce di quanto possa alle {time}.",
+  "capacity.replayCheck.collision": "{vehicle} si scontrano alle {time}.",
+  "capacity.replayCheck.appears": "{vehicle} compare dal nulla alle {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} scompare dalla mappa alle {time}.",
+  "capacity.replayCheck.fixed": "Corretto nella riproduzione.",
+  "capacity.replayCheck.notFixed": "Non corretto: la riproduzione lo mostra ancora.",
+  "capacity.replay.noServer":
+    "La riproduzione viene calcolata sul server, quindi il visualizzatore statico non può mostrarla.",
   "capacity.planned.title": "Veicoli come da programma",
   "capacity.planned.note":
     "Non è ancora stato eseguito alcun test. Ogni veicolo è dove lo mette l’orario: parcheggiato nel deposito, in sosta al capolinea o lungo il percorso. I treni viaggiano senza ritardi, i veicoli delle linee stradali con il traffico abituale.",

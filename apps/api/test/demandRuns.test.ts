@@ -80,7 +80,7 @@ describe("runs left loading their streets when the server stopped", () => {
     expect(calls[0]).toEqual(["table", "simulation.run"]);
     expect(calls).toContainEqual(["where", "status", "=", "queued"]);
     expect(calls).toContainEqual(["where", "job_id", "is", null]);
-    expect(calls).toContainEqual(["where", "kind", "in", ["demand", "road", "simulation"]]);
+    expect(calls).toContainEqual(["where", "kind", "in", ["demand", "road"]]);
     const set = calls.find((c) => c[0] === "set")![1] as { status: string; error: string };
     expect(set.status).toBe("failed");
     expect(set.error).toBe(RESTARTED_WHILE_LOADING);

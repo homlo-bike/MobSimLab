@@ -24,7 +24,6 @@ export const storyEs: Record<keyof typeof storyEn, string> = {
   "story.text": "Texto",
   "story.textHint": "Deje una línea en blanco para empezar un párrafo nuevo.",
   "story.useView": "Usar la vista actual del mapa",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Mientras un capítulo está abierto, Capas del mapa fija las capas que muestra.",
   "story.moveUp": "Subir",
   "story.moveDown": "Bajar",

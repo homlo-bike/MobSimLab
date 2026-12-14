@@ -66,7 +66,7 @@ export interface DesignFinding {
   off?: true;
   text: string;
   at?: LonLat;
-  /** The street line's point id, or the railway's station, track or switch id. */
+  /** The street line point's position in its points (from 0), or the railway's station, track or switch id. */
   point?: number;
   element?: number | null;
   /** A railway finding that may be accepted with a reason: pass it to accept_rail_finding as it is. */
@@ -128,7 +128,11 @@ function fromLineCheck(line: SavedStreetLine, c: Check): RawFinding {
     text: c.text,
     ...(c.rule ? { rule: c.rule } : {}),
     ...(c.at ? { at: c.at } : {}),
-    ...(c.point !== undefined ? { point: c.point } : {}),
+    // The engine names a point by its id, which stops matching the point's place once points are added or
+    // removed; the agent reads the line's points by position, so it is given the position (from 0).
+    ...(c.point !== undefined
+      ? { point: line.view?.points.find((p) => p.id === c.point)?.seq ?? c.point }
+      : {}),
   };
 }
 

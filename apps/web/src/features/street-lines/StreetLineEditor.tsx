@@ -91,7 +91,8 @@ import type {
   TileFetcher,
   VehicleProfile,
 } from "./types";
-import { nearestTerminal } from "./summary";
+import { type Check, nearestTerminal } from "./summary";
+import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { engineErrorText } from "../../i18n/engine";
 import {
   ConsoleLine,
@@ -137,6 +138,7 @@ const NO_SURROUNDINGS: RouteSurroundings = { setups: "", delays: "", gates: "", 
 const HINTS: Record<Tool, MessageKey> = {
   select: "street.hint.select",
   add: "street.hint.add",
+  pan: "rail.hint.pan",
   depot: "street.hint.depot",
 };
 
@@ -347,6 +349,8 @@ export function StreetLineEditor({
   const [timing, setTiming] = useState<Timing>(fullTiming(initial?.timing));
   const [vehicle, setVehicle] = useState<string | null>(vehicleById(initial?.vehicle)?.id ?? null);
   const [lineName, setLineName] = useState(initial?.name ?? defaultName ?? tNow("street.defaultName"));
+  // The planner's or an agent's notes on the line, kept with it on every save.
+  const [lineNote, setLineNote] = useState<string | undefined>(initial?.note);
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
   const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
@@ -1008,6 +1012,20 @@ export function StreetLineEditor({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `sweptKey` stands for the job; the setups by their JSON
   }, [sweptKey, setupsJson, side, fetchTile, loadLanes]);
+  // What the last simulation replay found about this line (by its saved id), as warnings of the plan.
+  const findings = useSimulationFindings();
+  const simulationList = useMemo<Check[]>(
+    () =>
+      initial?.id
+        ? planFindings(findings, `street:${initial.id}`, t).map((f) => ({
+            sev: "warn",
+            text: f.text,
+            detail: f.detail,
+            ...(f.at ? { at: f.at } : {}),
+          }))
+        : [],
+    [findings, initial?.id, t],
+  );
   const sweptList = useMemo(
     () => (swept.out ? sweptChecks(swept.out, view, t) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the stop names of the view
@@ -1149,7 +1167,9 @@ export function StreetLineEditor({
   }, [map, run, setNote]);
 
   useEffect(() => {
-    if (map) map.getCanvas().style.cursor = tool === "add" || tool === "depot" ? "crosshair" : "";
+    if (map)
+      map.getCanvas().style.cursor =
+        tool === "add" || tool === "depot" ? "crosshair" : tool === "pan" ? "grab" : "";
   }, [map, tool]);
 
   // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
@@ -1202,7 +1222,7 @@ export function StreetLineEditor({
     return () => markers.forEach((m) => m.remove());
   }, [map, view, selected, color, tool, run, depotId, full]);
 
-  // Keyboard: V, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
+  // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (typingKey(ev)) return;
@@ -1211,12 +1231,13 @@ export function StreetLineEditor({
       const key = ev.key.toLowerCase();
       if (key === "v") setTool("select");
       else if (key === "p") setTool("add");
+      else if (key === "h") setTool("pan");
       else if (key === "d") pickTool("depot");
       else if ((ev.key === "Delete" || ev.key === "Backspace") && sel !== null) {
         run((e) => e.deletePoint(sel));
         setSelected(null);
       } else if (ev.key === "Escape") {
-        // First stop what is going on (adding points, placing the depot), then clear the selection.
+        // First stop what is going on (adding points, placing the depot, panning), then clear the selection.
         if (latest.current.tool !== "select") setTool("select");
         else setSelected(null);
       }
@@ -1249,6 +1270,7 @@ export function StreetLineEditor({
     profile && rules
       ? {
           name: lineName,
+          ...(lineNote ? { note: lineNote } : {}),
           ...(lineColor ? { color: lineColor } : {}),
           ...(profile.mode === "brt" && Object.keys(brtLayout).length ? { brt: brtLayout } : {}),
           profile,
@@ -1280,6 +1302,8 @@ export function StreetLineEditor({
   };
   const savedKey = saved && pending.current === null ? JSON.stringify(saved) : null;
   const lastKey = useRef<string | null>(null);
+  // The line as it opened, without the fingerprint of its route, until the first save since opening.
+  const openedAs = useRef<Omit<SavedStreetLine, "view"> | null>(null);
   // The route as last saved; streets that load later and find more of it save it again.
   const savedRoute = useRef(initial?.view ?? null);
   useEffect(() => {
@@ -1288,6 +1312,18 @@ export function StreetLineEditor({
     lastKey.current = savedKey;
     const line = JSON.parse(savedKey) as Omit<SavedStreetLine, "view">;
     drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
+    // The line without its route's fingerprint and the rules it takes from the project, which apply to every line
+    // and may arrive after the line opened: neither is a change of the line.
+    const content = (l: Omit<SavedStreetLine, "view">) =>
+      JSON.stringify({
+        ...l,
+        rules: Object.fromEntries(
+          Object.entries(l.rules).filter(
+            ([k, v]) => (projectRulesNow.current as Record<string, unknown> | undefined)?.[k] !== v,
+          ),
+        ),
+        routedWith: null,
+      });
     // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
     // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had
     // a fingerprint or before routes were drawn in their lane (routed again on opening, and saved so it opens as
@@ -1298,8 +1334,15 @@ export function StreetLineEditor({
       initial.view.points.length > 0 &&
       initial.routedWith &&
       !beforeLanes(initial.view)
-    )
+    ) {
+      openedAs.current = line;
       return;
+    }
+    // Routed again as the streets around it load, or given the project's rules, with nothing of the line itself
+    // changed, is not a change either: a fuller route is saved by the effect below (O17: opening Line 2 saved it,
+    // v1 to v2, with the project's new stop_junction_clearance_m).
+    if (openedAs.current && content(line) === content(openedAs.current)) return;
+    openedAs.current = null;
     if (drawn.current) {
       savedRoute.current = latestView.current;
       saveTo.current?.({ ...line, view: latestView.current });
@@ -1363,6 +1406,7 @@ export function StreetLineEditor({
 
   const actions: PanelActions = {
     setName: setLineName,
+    setNote: setLineNote,
     setColor: setOwnColor,
     setBrtLayout,
     setPointFeatures: (id, f) => setStopFeatures((m) => ({ ...m, [id]: f })),
@@ -1434,6 +1478,7 @@ export function StreetLineEditor({
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
+      {...(lineNote ? { lineNote } : {})}
       lineColor={color}
       brtLayout={brtLayout}
       view={view}
@@ -1456,6 +1501,7 @@ export function StreetLineEditor({
       showDepot={showDepot}
       showRoads={showRoads}
       swept={{ show: showSwept, busy: swept.busy, error: swept.error, checks: sweptList }}
+      simulation={simulationList}
       crossingSource={railTopology ? t("street.drawingSource") : null}
       routeNotice={
         waiting ? (
@@ -1474,7 +1520,7 @@ export function StreetLineEditor({
 
   return (
     <>
-      <ToolPalette map={map} tool={tool} onTool={pickTool} />
+      <ToolPalette tool={tool} onTool={pickTool} />
       <StreetConsoleMessages
         source={source}
         hint={t(HINTS[tool])}

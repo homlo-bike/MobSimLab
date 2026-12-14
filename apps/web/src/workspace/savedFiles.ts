@@ -88,7 +88,6 @@ export function updateTarget(id: SavedDataId): UpdateTarget | null {
     case "osm":
     case "liveTiles":
     case "elevation":
-      return { section: "map-data" };
     case "population":
     case "uploads":
       return { tab: "gis" };

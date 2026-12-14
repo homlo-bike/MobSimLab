@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ar). */
 export const cargoBikeAr = {
-  "plugin.cargo-bike.tab": "التنقل الكهربائي",
+  "plugin.cargo-bike.tab": "دراجة الشحن",
   "drawing.cargo-bike": "رحلة بدراجة الشحن",
-  "cb.title": "التنقل الكهربائي",
+  "cb.title": "دراجة الشحن",
   "cb.intro":
     "إلى أي مدى تصل دراجة شحن كهربائية ثلاثية العجلات ذهابًا وإيابًا بشحنة واحدة، عبر المرتفعات ومع تفضيل مسارات الدراجات، وكم توفّر مقارنة بالسيارة.",
   "cb.view.trip": "الرحلة",

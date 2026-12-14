@@ -24,7 +24,6 @@ export const storyVi: Record<keyof typeof storyEn, string> = {
   "story.text": "Nội dung",
   "story.textHint": "Để một dòng trống để bắt đầu đoạn mới.",
   "story.useView": "Dùng góc nhìn bản đồ hiện tại",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Khi một chương đang mở, Lớp bản đồ quyết định các lớp chương đó hiện.",
   "story.moveUp": "Lên",
   "story.moveDown": "Xuống",

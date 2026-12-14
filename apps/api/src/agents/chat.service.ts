@@ -7,11 +7,13 @@ import {
   NotFoundException,
   Optional,
 } from "@nestjs/common";
+import { agentLabel } from "./agent-label";
 import { sql } from "kysely";
 import { LiveHub } from "../collab/live.hub";
 import { DATABASE, type Database } from "../db/database";
 import { type Participants, projectParticipants } from "../projects/participants";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { CHAT_GROUPS, MAX_GROUP_MENTIONS, groupsReach } from "./chat-groups";
 
 /** Longest chat message, characters. */
 export const MAX_CHAT_CHARS = 4000;
@@ -30,15 +32,24 @@ export const NOT_YOURS =
   "you can only change your own messages (an Owner can delete any in a project-wide chat)";
 /** Refusal for someone who is not a member of the project. */
 export const MEMBERS_ONLY = "the agents chat is for the project's members";
+/** Refusal of the shared summary to an agent that does not keep it now. */
+export const NOT_KEEPER =
+  "you do not keep the shared summary (the project's Owners choose its agent; read_chat_messages says you_keep_the_shared_summary when you do); write your own with own: true";
+/** A keeper or fallback not active for this long hands the shared summary on, ms. */
+export const KEEPER_IDLE_MS = 30 * 60_000;
+/** Longest running summary of the chat, characters. */
+export const MAX_SUMMARY_CHARS = 8000;
 /** Most people and agent sessions one message can @-mention. */
 export const MAX_MENTIONS = 50;
 /** Refusal of an @-mention of someone who is not in the tab. */
 export const NOT_IN_CHAT = "you can only mention people and agents in this chat";
 
-/** Who a message @-mentions: people (user ids) and agent sessions (connection ids). */
+/** Who a message @-mentions: people (user ids), agent sessions (connection ids), and groups and teams. */
 export interface Mentions {
   people: string[];
   agents: string[];
+  /** `all`, `users`, `agents` or `team:<name>` (chat-groups.ts); absent: none. */
+  groups?: string[];
 }
 
 /** Who takes part in the shared tab: people and agent sessions, by id and name. */
@@ -77,11 +88,26 @@ export interface ChatMessage {
   canDelete: boolean;
 }
 
+/** The running summary of a shared tab: a text standing for the messages up to `throughId` (migration 0042). */
+export interface ChatSummary {
+  text: string;
+  /** The newest message it covers. */
+  throughId: string;
+  /** The agent session or the person who last wrote it. */
+  by: string;
+  byAgent: boolean;
+  at: string;
+  /** Messages of the shared tab after it. */
+  newerMessages: number;
+}
+
 /** One page of the chat: the messages, whether older ones remain, and the server's time for `since`. */
 export interface ChatPage {
   messages: ChatMessage[];
   /** Messages older than the first one given remain (load them with `before`). */
   hasOlder: boolean;
+  /** Read after an id: messages newer than the last one given remain (read on after it). */
+  hasNewer?: boolean;
   /** Messages already given that were edited or deleted since `since`. */
   changes: ChatMessage[];
   /** The server's time: the next read's `since`. */
@@ -115,6 +141,12 @@ export interface ChatState {
   canWriteShared: boolean;
   /** The reader's role includes AI agents: private tabs and their own shared chat. */
   canUseAgents: boolean;
+  /** The agent session the project's Owners chose to keep the shared summary, or null. */
+  summaryKeeper: string | null;
+  /** The one they chose to keep it while the keeper is unavailable, or null. */
+  summaryFallback: string | null;
+  /** The agent session keeping it now (the keeper, else the fallback), or null when neither is available. */
+  summaryKeptBy: string | null;
 }
 
 /**
@@ -144,12 +176,30 @@ export class AgentChatService {
     if (!member) throw new ForbiddenException(MEMBERS_ONLY);
     const p = await this.db
       .selectFrom("project.project")
-      .select("agent_chat_shared")
+      .select(["agent_chat_shared", "agent_chat_summary_keeper", "agent_chat_summary_fallback"])
       .where("id", "=", projectId)
       .executeTakeFirstOrThrow();
     const canUseAgents = reader.agentConnectionId !== undefined || reader.canUseAgents;
     if (!p.agent_chat_shared && !canUseAgents) throw new ForbiddenException(NO_CHAT);
-    return { shared: p.agent_chat_shared, role, canUseAgents };
+    // An agent session's team names, for team mentions.
+    const teams =
+      reader.agentConnectionId !== undefined
+        ? ((
+            await this.db
+              .selectFrom("agent.connection")
+              .select("teams")
+              .where("id", "=", reader.agentConnectionId)
+              .executeTakeFirst()
+          )?.teams ?? [])
+        : [];
+    return {
+      shared: p.agent_chat_shared,
+      role,
+      canUseAgents,
+      teams,
+      keeper: p.agent_chat_summary_keeper,
+      fallback: p.agent_chat_summary_fallback,
+    };
   }
 
   /**
@@ -163,7 +213,42 @@ export class AgentChatService {
       canShare: g.role === "owner",
       canWriteShared: g.shared ? g.role !== "viewer" : g.canUseAgents,
       canUseAgents: g.canUseAgents,
+      summaryKeeper: g.keeper,
+      summaryFallback: g.fallback,
+      summaryKeptBy: await this.summaryKeeper(actor, projectId, reader),
     };
+  }
+
+  /**
+   * Purpose: the agent session that keeps the reader's shared summary now: the keeper the project's Owners chose,
+   * else their fallback, while it is in the reader's shared tab and was active in the last KEEPER_IDLE_MS. Null
+   * when neither is (no agent writes the shared summary then; the Agents tab warns). Throws: refusals of `gate`.
+   */
+  async summaryKeeper(actor: ProjectActor, projectId: string, reader: ChatReader): Promise<string | null> {
+    const { shared, keeper, fallback } = await this.gate(actor, projectId, reader);
+    const chosen = [keeper, fallback].filter((x): x is string => x !== null);
+    if (!chosen.length) return null;
+    const inTab = (await this.inChat(projectId, shared ? null : actor.userId)).agents.map((a) => a.id);
+    const used = await this.db
+      .selectFrom("agent.connection")
+      .select(["id", "last_used_at"])
+      .where("id", "in", chosen)
+      .execute();
+    const since = Date.now() - KEEPER_IDLE_MS;
+    const active = (id: string) =>
+      used.some((u) => u.id === id && u.last_used_at !== null && u.last_used_at.getTime() >= since);
+    return chosen.find((x) => inTab.includes(x) && active(x)) ?? null;
+  }
+
+  /** Purpose: choose the agent sessions that keep the shared summary (keeper, fallback). Owners only (audited). */
+  async setSummaryKeeper(
+    actor: ProjectActor,
+    projectId: string,
+    keeper: string | null,
+    fallback: string | null,
+  ): Promise<void> {
+    await this.projects.setAgentChatSummaryKeeper(actor, projectId, keeper, fallback);
+    this.live?.chat(projectId, null);
   }
 
   /** Purpose: the messages the reader sees in a project, with their writer's name, as a query to narrow. */
@@ -181,6 +266,7 @@ export class AgentChatService {
         "m.body",
         "m.mention_users",
         "m.mention_agents",
+        "m.mention_groups",
         "m.created_at",
         "m.edited_at",
         "m.deleted_at",
@@ -212,6 +298,7 @@ export class AgentChatService {
       body: string;
       mention_users: string[];
       mention_agents: string[];
+      mention_groups: string[];
       created_at: Date;
       edited_at: Date | null;
       deleted_at: Date | null;
@@ -220,6 +307,7 @@ export class AgentChatService {
     me: string,
     reader: ChatReader,
     moderator: boolean,
+    teams: readonly string[] = [],
   ): ChatMessage {
     const own =
       reader.agentConnectionId !== undefined
@@ -234,11 +322,12 @@ export class AgentChatService {
       mine: r.user_id === me,
       channel: r.channel_id,
       body: deleted ? "" : r.body,
-      mentions: { people: r.mention_users, agents: r.mention_agents },
+      mentions: { people: r.mention_users, agents: r.mention_agents, groups: r.mention_groups },
       toReader:
-        reader.agentConnectionId !== undefined
+        (reader.agentConnectionId !== undefined
           ? r.mention_agents.includes(reader.agentConnectionId)
-          : r.mention_users.includes(me),
+          : r.mention_users.includes(me)) ||
+        groupsReach(r.mention_groups, reader.agentConnectionId !== undefined, teams),
       at: r.created_at.toISOString(),
       editedAt: r.edited_at ? r.edited_at.toISOString() : null,
       deleted,
@@ -259,7 +348,7 @@ export class AgentChatService {
     range: ChatRange,
     reader: ChatReader,
   ): Promise<ChatPage> {
-    const { shared, role } = await this.gate(actor, projectId, reader);
+    const { shared, role, teams } = await this.gate(actor, projectId, reader);
     const me = actor.userId;
     const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
     const id = (v?: string | null) => (v && /^\d{1,18}$/.test(v) ? v : null);
@@ -284,12 +373,13 @@ export class AgentChatService {
         .orderBy("m.id")
         .limit(PAGE)
         .execute();
-      changes = changed.map((r) => this.shape(r, me, reader, moderator));
+      changes = changed.map((r) => this.shape(r, me, reader, moderator, teams));
     }
     return {
-      messages: kept.map((r) => this.shape(r, me, reader, moderator)),
+      messages: kept.map((r) => this.shape(r, me, reader, moderator, teams)),
       // After an id the page grows toward the newest; otherwise more rows mean older ones remain.
       hasOlder: after ? false : more,
+      ...(after && more ? { hasNewer: true } : {}),
       changes,
       now: now.toISOString(),
     };
@@ -315,7 +405,7 @@ export class AgentChatService {
     ids: string[],
     reader: ChatReader,
   ): Promise<ChatMessage[]> {
-    const { shared, role } = await this.gate(actor, projectId, reader);
+    const { shared, role, teams } = await this.gate(actor, projectId, reader);
     const wanted = [...new Set(ids.filter((v) => /^\d{1,18}$/.test(v)))].slice(0, PAGE);
     if (!wanted.length) return [];
     const moderator = shared && role === "owner" && reader.agentConnectionId === undefined;
@@ -323,7 +413,7 @@ export class AgentChatService {
       .where("m.id", "in", wanted)
       .orderBy("m.id")
       .execute();
-    return rows.map((r) => this.shape(r, actor.userId, reader, moderator));
+    return rows.map((r) => this.shape(r, actor.userId, reader, moderator, teams));
   }
 
   /**
@@ -354,6 +444,183 @@ export class AgentChatService {
         }),
       )
       .execute();
+  }
+
+  /**
+   * Purpose: which summary a read or write names, and whether the reader may see it: the shared tab's (`of` null;
+   * one per project when the tab is open to everyone, else the person's own), or the own summary of one agent
+   * session (`of` its id), which only that session and its person see. Throws: 403 for another's session.
+   */
+  private async summaryScope(actor: ProjectActor, projectId: string, reader: ChatReader, of: string | null) {
+    const g = await this.gate(actor, projectId, reader);
+    if (of === null) return { ...g, scope: g.shared ? "project" : actor.userId, agent: null };
+    const mine =
+      reader.agentConnectionId !== undefined
+        ? reader.agentConnectionId === of
+        : (await this.agents(actor, projectId)).some((x) => x.id === of);
+    if (!mine) throw new ForbiddenException(NOT_YOUR_AGENT);
+    return { ...g, scope: `agent:${of}`, agent: of };
+  }
+
+  /** Purpose: the messages meant for one agent session after an id, as many as `limit` (own summaries). */
+  private async forAgentAfter(
+    projectId: string,
+    shared: boolean,
+    me: string,
+    agent: string,
+    after: string,
+    limit: number,
+  ) {
+    const reader = { agentConnectionId: agent };
+    const teams =
+      (
+        await this.db
+          .selectFrom("agent.connection")
+          .select("teams")
+          .where("id", "=", agent)
+          .executeTakeFirst()
+      )?.teams ?? [];
+    const rows = await this.visible(projectId, shared, me, reader)
+      .where("m.id", ">", after)
+      .orderBy("m.id")
+      .limit(limit)
+      .execute();
+    return rows
+      .map((r) => this.shape(r, me, reader, false, teams))
+      .filter(
+        (m) =>
+          m.channel !== null ||
+          m.toReader ||
+          (m.author === "person" && m.mine) ||
+          (m.author === "agent" && m.canEdit),
+      );
+  }
+
+  /**
+   * Purpose: a running summary (migration 0042), or null when none was written: the shared tab's (`of` null), or
+   * the own summary of one agent session (`of` its id: what was meant for it, its private tab included). Its text,
+   * the newest message it covers, who wrote it and when, and how many messages it does not cover yet.
+   * Throws: the refusals of `gate`; 403 for an agent session that is not the reader or the reader's.
+   */
+  async summary(
+    actor: ProjectActor,
+    projectId: string,
+    reader: ChatReader,
+    of: string | null = null,
+  ): Promise<ChatSummary | null> {
+    const { shared, scope, agent } = await this.summaryScope(actor, projectId, reader, of);
+    const r = await this.db
+      .selectFrom("agent.chat_summary as s")
+      .leftJoin("iam.user as u", "u.id", "s.user_id")
+      .select(["s.body", "s.through_id", "s.agent_name", "s.updated_at", "u.display_name"])
+      .where("s.project_id", "=", projectId)
+      .where("s.scope", "=", scope)
+      .executeTakeFirst();
+    if (!r) return null;
+    let newerMessages: number;
+    if (agent !== null)
+      newerMessages = (
+        await this.forAgentAfter(projectId, shared, actor.userId, agent, String(r.through_id), 1000)
+      ).length;
+    else {
+      // The shared tab's messages after it, as `visible` gives that tab.
+      let newer = this.db
+        .selectFrom("agent.chat_message")
+        .select((eb) => eb.fn.countAll<string>().as("n"))
+        .where("project_id", "=", projectId)
+        .where("channel_id", "is", null)
+        .where("id", ">", String(r.through_id));
+      if (!shared) newer = newer.where("user_id", "=", actor.userId);
+      newerMessages = Number((await newer.executeTakeFirst())?.n ?? 0);
+    }
+    return {
+      text: r.body,
+      throughId: String(r.through_id),
+      by: r.agent_name ?? r.display_name ?? "",
+      byAgent: r.agent_name !== null,
+      at: r.updated_at.toISOString(),
+      newerMessages,
+    };
+  }
+
+  /**
+   * Purpose: the own summaries of the person's agent sessions in a project, by session id (each shown in that
+   * session's private tab). Throws: the refusals of `gate`.
+   */
+  async agentSummaries(actor: ProjectActor, projectId: string): Promise<Record<string, ChatSummary>> {
+    const out: Record<string, ChatSummary> = {};
+    const reader = { canUseAgents: true };
+    for (const a of await this.agents(actor, projectId)) {
+      const s = await this.summary(actor, projectId, reader, a.id);
+      if (s) out[a.id] = s;
+    }
+    return out;
+  }
+
+  /**
+   * Purpose: write a running summary: the shared tab's (`of` null; the writer needs the right to write there), or
+   * the own summary of one agent session (`of` its id; that session or its person). A text standing for the
+   * messages up to `throughId` (absent: the one the summary covered, or the newest the summary's reader sees).
+   * Side effects: the summary row; the readers' windows are pinged. Throws: 404 for a message the reader does not
+   * see, or a private one for the shared summary; 403 for another's session; the refusals of `gate`.
+   */
+  async setSummary(
+    actor: ProjectActor,
+    projectId: string,
+    text: string,
+    reader: ChatReader,
+    agentName: string | null = null,
+    throughId: string | null = null,
+    of: string | null = null,
+  ): Promise<ChatSummary> {
+    const { shared, canUseAgents, scope, agent } = await this.summaryScope(actor, projectId, reader, of);
+    if (agent === null) {
+      if (shared) await this.projects.authorize(actor, projectId, "comment");
+      else if (!canUseAgents) throw new ForbiddenException(NO_CHAT);
+      // Among agents, only the keeper the Owners chose writes the shared summary; people may always edit it.
+      if (reader.agentConnectionId !== undefined) {
+        if ((await this.summaryKeeper(actor, projectId, reader)) !== reader.agentConnectionId)
+          throw new ForbiddenException(NOT_KEEPER);
+      }
+    }
+    // The messages the summary stands for: the shared tab, or all the session sees.
+    const seenBy: ChatReader = agent !== null ? { agentConnectionId: agent } : reader;
+    let through = throughId;
+    if (through === null) {
+      const old = await this.db
+        .selectFrom("agent.chat_summary")
+        .select("through_id")
+        .where("project_id", "=", projectId)
+        .where("scope", "=", scope)
+        .executeTakeFirst();
+      let newest = this.visible(projectId, shared, actor.userId, seenBy);
+      if (agent === null) newest = newest.where("m.channel_id", "is", null);
+      through = old
+        ? String(old.through_id)
+        : ((await newest.orderBy("m.id", "desc").limit(1).executeTakeFirst())?.id ?? null);
+      if (through === null) throw new BadRequestException(NO_SUCH_MESSAGE);
+    } else if (
+      (await this.one(projectId, shared, actor.userId, seenBy, through)).channel_id !== null &&
+      agent === null
+    )
+      throw new NotFoundException(NO_SUCH_MESSAGE);
+    await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
+    const writer = reader.agentConnectionId;
+    const row = {
+      body: text.trim().slice(0, MAX_SUMMARY_CHARS),
+      through_id: String(through),
+      user_id: actor.userId,
+      connection_id: writer ?? null,
+      agent_name: writer !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
+      updated_at: new Date(),
+    };
+    await this.db
+      .insertInto("agent.chat_summary")
+      .values({ project_id: projectId, scope, ...row })
+      .onConflict((oc) => oc.columns(["project_id", "scope"]).doUpdateSet(row))
+      .execute();
+    this.ping(projectId, actor.userId, agent, shared);
+    return (await this.summary(actor, projectId, reader, of))!;
   }
 
   /** Purpose: refuse a writer past CHAT_PER_MINUTE messages and edits in the last minute (429). */
@@ -391,7 +658,7 @@ export class AgentChatService {
     body: string,
     reader: ChatReader,
   ): Promise<ChatMessage> {
-    const { shared } = await this.gate(actor, projectId, reader);
+    const { shared, teams } = await this.gate(actor, projectId, reader);
     const msg = await this.one(projectId, shared, actor.userId, reader, messageId);
     if (!this.shape(msg, actor.userId, reader, false).canEdit) throw new ForbiddenException(NOT_YOURS);
     await this.rateLimit(projectId, actor.userId, reader.agentConnectionId);
@@ -407,6 +674,7 @@ export class AgentChatService {
       actor.userId,
       reader,
       false,
+      teams,
     );
   }
 
@@ -475,14 +743,14 @@ export class AgentChatService {
     const rows = await this.db
       .selectFrom("agent.connection as c")
       .innerJoin("agent.session_project as s", "s.connection_id", "c.id")
-      .select(["c.id", "c.name"])
+      .select(["c.id", "c.name", "c.model"])
       .where("c.user_id", "=", actor.userId)
       .where("s.project_id", "=", projectId)
       .where("c.revoked_at", "is", null)
       .where((eb) => eb.or([eb("c.expires_at", "is", null), eb("c.expires_at", ">", new Date())]))
       .orderBy("c.created_at")
       .execute();
-    return rows.map((r) => ({ id: r.id, name: r.name }));
+    return rows.map((r) => ({ id: r.id, name: agentLabel(r.name, r.model) }));
   }
 
   /**
@@ -503,7 +771,7 @@ export class AgentChatService {
     channel: string | null = null,
     mentions: Mentions = { people: [], agents: [] },
   ): Promise<ChatMessage> {
-    const { shared, canUseAgents } = await this.gate(actor, projectId, reader);
+    const { shared, canUseAgents, teams } = await this.gate(actor, projectId, reader);
     const agentId = reader.agentConnectionId;
     if (channel === null && shared) await this.projects.authorize(actor, projectId, "comment");
     if (channel === null && !shared && !canUseAgents) throw new ForbiddenException(NO_CHAT);
@@ -517,13 +785,22 @@ export class AgentChatService {
     // Mentions name people and sessions in the shared tab; a private chat has only two parties.
     const people = [...new Set(mentions.people)];
     const agents = [...new Set(mentions.agents)];
-    if (channel !== null && (people.length || agents.length)) throw new BadRequestException(NOT_IN_CHAT);
+    const groups = [...new Set((mentions.groups ?? []).map((g) => g.trim().toLowerCase()))];
+    if (channel !== null && (people.length || agents.length || groups.length))
+      throw new BadRequestException(NOT_IN_CHAT);
     if (people.length + agents.length > MAX_MENTIONS) throw new BadRequestException(NOT_IN_CHAT);
-    if (people.length || agents.length) {
+    if (groups.length > MAX_GROUP_MENTIONS) throw new BadRequestException(NOT_IN_CHAT);
+    if (people.length || agents.length || groups.length) {
       const all = await this.inChat(projectId, shared ? null : actor.userId);
+      const teamsInChat = new Set(all.agents.flatMap((x) => x.teams ?? []));
       if (
         !people.every((id) => all.people.some((x) => x.id === id)) ||
-        !agents.every((id) => all.agents.some((x) => x.id === id))
+        !agents.every((id) => all.agents.some((x) => x.id === id)) ||
+        !groups.every(
+          (g) =>
+            (CHAT_GROUPS as readonly string[]).includes(g) ||
+            (g.startsWith("team:") && teamsInChat.has(g.slice(5))),
+        )
       )
         throw new BadRequestException(NOT_IN_CHAT);
     }
@@ -538,6 +815,7 @@ export class AgentChatService {
         channel_id: channel,
         mention_users: people,
         mention_agents: agents,
+        mention_groups: groups,
         author: agentId !== undefined ? "agent" : "person",
         agent_name: agentId !== undefined ? (agentName ?? "").slice(0, 200) || "agent" : null,
         body: text,
@@ -550,6 +828,7 @@ export class AgentChatService {
       actor.userId,
       reader,
       false,
+      teams,
     );
   }
 

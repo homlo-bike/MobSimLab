@@ -203,32 +203,34 @@ describe.skipIf(!projectRunsBuilt())("the plugin line tools an agent uses", () =
     expect(read.lines!.map((l) => l.name)).toEqual([set.line!.name]);
   });
 
-  it("refuses a service zone while the on-demand bus plugin is turned off in this build", async () => {
-    await expect(
-      buildInThread<Done>(
-        "pluginLineEdit",
-        [
-          docs(null),
-          [],
-          {
-            action: "zone",
-            tool: "on-demand-bus",
-            ring: [
-              [8.5, 47.36],
-              [8.54, 47.36],
-              [8.54, 47.39],
-              [8.5, 47.39],
-            ],
-            requests_per_hour: 30,
-            fleet: 4,
-            from: "06:00",
-            to: "22:00",
-            simulate: true,
-          },
-        ],
-        data([]),
-      ),
-    ).rejects.toThrow(/no plugin tool "on-demand-bus"/);
+  it("estimates a service zone without saving it", async () => {
+    const z = await buildInThread<Done>(
+      "pluginLineEdit",
+      [
+        docs(null),
+        [],
+        {
+          action: "zone",
+          tool: "on-demand-bus",
+          ring: [
+            [8.5, 47.36],
+            [8.54, 47.36],
+            [8.54, 47.39],
+            [8.5, 47.39],
+          ],
+          requests_per_hour: 30,
+          fleet: 4,
+          from: "06:00",
+          to: "22:00",
+          simulate: true,
+        },
+      ],
+      data([]),
+    );
+    expect(z.doc).toBeNull();
+    expect(z.zone!.estimate.area_km2).toBeGreaterThan(5);
+    expect(z.zone!.simulated_day!.requests).toBeGreaterThan(0);
+    expect(z.notes.join(" ")).toMatch(/not saved/);
   });
 });
 

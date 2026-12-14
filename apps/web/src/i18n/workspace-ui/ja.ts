@@ -7,6 +7,11 @@ export const workspaceUiJa = {
   "checks.title": "すべてのモードのチェック",
   "checks.none":
     "まだチェックする項目はありません。路線、鉄道、車庫を描くと、そのチェックがここに表示されます。",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "最後に開いたときの状態",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",
@@ -69,6 +74,6 @@ export const workspaceUiJa = {
   "settings.server.connect": "接続",
   "settings.server.note":
     "アプリはサーバーを確認し、切り替える前に確認を求めます。このコンピューターのプロジェクトはここに残ります。.mslab ファイルとして保存して移してください。アプリの設定（⌘, または Ctrl+,）で元に戻せます。",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (pl). */
 export const cargoBikePl = {
-  "plugin.cargo-bike.tab": "Elektromobilność",
+  "plugin.cargo-bike.tab": "Rower cargo",
   "drawing.cargo-bike": "przejazd rowerem cargo",
-  "cb.title": "Elektromobilność",
+  "cb.title": "Rower cargo",
   "cb.intro":
     "Jak daleko elektryczny trójkołowy rower cargo dojedzie tam i z powrotem na jednym ładowaniu, pod górę i preferując drogi rowerowe, i ile oszczędza w porównaniu z samochodem.",
   "cb.view.trip": "Przejazd",

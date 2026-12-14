@@ -7,6 +7,11 @@ export const workspaceUiId = {
   "checks.title": "Pemeriksaan semua moda",
   "checks.none":
     "Belum ada yang perlu diperiksa. Gambar jalur, rel, atau depo dan pemeriksaannya akan muncul di sini.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "seperti saat terakhir dibuka",
   "checks.ruleDetail": "Aturan: {rule} · {cite}",
   "checkRule.stop_spacing": "Jarak antarhalte",
@@ -69,6 +74,6 @@ export const workspaceUiId = {
   "settings.server.connect": "Hubungkan",
   "settings.server.note":
     "Aplikasi memeriksa server dan bertanya sebelum beralih. Proyek di komputer ini tetap di sini: pindahkan dengan menyimpannya sebagai file .mslab. Anda bisa kembali di Pengaturan aplikasi (⌘, atau Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

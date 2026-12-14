@@ -13,6 +13,13 @@ import { buildingHeight, buildingQuery, crossings } from "../src/terrain/buildin
 import { TerrainModule } from "../src/terrain/terrain.module";
 import { OpenElevationClient } from "../src/gateway/open-elevation.client";
 import {
+  decodeTerrarium,
+  TERRAIN_TILES_SOURCE,
+  TerrainTilesClient,
+  terrainTilesSettings,
+  tilePixel,
+} from "../src/gateway/terrain-tiles.client";
+import {
   HEIGHTS_AT_ONCE,
   TerrainService,
   Turns,
@@ -21,6 +28,7 @@ import {
 } from "../src/terrain/terrain.service";
 
 import { W, buildCog, height } from "./support/cog";
+import { terrarium } from "./support/terrarium";
 
 const COG = buildCog();
 
@@ -258,6 +266,8 @@ describe("terrain profiles", () => {
       .useValue(overpass)
       .overrideProvider(OpenElevationClient)
       .useValue(null)
+      .overrideProvider(TerrainTilesClient)
+      .useValue(null)
       .compile();
     const app = mod.createNestApplication();
     await app.init();
@@ -297,6 +307,8 @@ describe("terrain profiles", () => {
       .useValue(overpass)
       .overrideProvider(OpenElevationClient)
       .useValue(fallback)
+      .overrideProvider(TerrainTilesClient)
+      .useValue(null)
       .compile();
     const app = mod.createNestApplication();
     await app.init();
@@ -317,6 +329,131 @@ describe("terrain profiles", () => {
     expect(res.body.source.id).toBe("open_elevation");
     expect(res.body.sources.map((x: { id: string }) => x.id)).toEqual(["open_elevation"]);
     await app.close();
+  });
+});
+
+describe("Terrain Tiles, the first fallback for heights", () => {
+  it("decodes Terrarium heights, with or without row filters", () => {
+    for (const f of [0, 1]) {
+      const z = decodeTerrarium(new Uint8Array(terrarium((x, y) => x + y * 2 - 100, f)));
+      expect(z[0]).toBe(-100);
+      expect(z[5 * 256 + 3]).toBe(3 + 10 - 100);
+    }
+    expect(() => decodeTerrarium(new Uint8Array([1, 2, 3]))).toThrow(/not a PNG/);
+  });
+
+  it("reads heights at points, and none over the sea floor", async () => {
+    const asked: string[] = [];
+    const client = new TerrainTilesClient({
+      endpoint: "https://tiles.example/terrarium",
+      backoffMs: [],
+      fetchImpl: (async (url: string) => {
+        asked.push(url);
+        return new Response(
+          terrarium((x) => (x < 128 ? 250 : -3000)),
+          { status: 200 },
+        );
+      }) as unknown as typeof fetch,
+    });
+    const { x, y } = tilePixel(7.5, 50.5, 12);
+    const col = Math.floor(x / 256);
+    const lonAt = (px: number) => ((col * 256 + px) / (256 * 4096)) * 360 - 180;
+    const lat = 50.5;
+    const zs = await client.elevations([
+      [lonAt(20), lat],
+      [lonAt(240), lat],
+    ]);
+    expect(zs).toEqual([250, null]);
+    expect(asked[0]).toBe(`https://tiles.example/terrarium/12/${col}/${Math.floor(y / 256)}.png`);
+    // Both points lie in one tile: it is read once.
+    expect(new Set(asked).size).toBe(1);
+  });
+
+  it("is asked when the Copernicus DEM cannot be read, before Open-Elevation", async () => {
+    const { client } = fakeHost({ [cellName(7.5, 50.5)]: 500 });
+    const tiles = new TerrainTilesClient({
+      endpoint: "https://tiles.example/terrarium",
+      backoffMs: [],
+      fetchImpl: (async () =>
+        new Response(
+          terrarium(() => 321),
+          { status: 200 },
+        )) as unknown as typeof fetch,
+    });
+    const openElevation = { elevations: vi.fn() };
+    const mod = await Test.createTestingModule({ imports: [TerrainModule] })
+      .overrideProvider(CopernicusDemClient)
+      .useValue(client)
+      .overrideProvider(OverpassClient)
+      .useValue(overpass)
+      .overrideProvider(OpenElevationClient)
+      .useValue(openElevation)
+      .overrideProvider(TerrainTilesClient)
+      .useValue(tiles)
+      .compile();
+    const app = mod.createNestApplication();
+    await app.init();
+    const res = await request(app.getHttpServer())
+      .post("/api/terrain/points")
+      .send({ points: [[7.5, 50.5]] })
+      .expect(200);
+    expect(res.body.elevationsM).toEqual([321]);
+    expect(res.body.source.id).toBe(TERRAIN_TILES_SOURCE.id);
+    expect(openElevation.elevations).not.toHaveBeenCalled();
+    await app.close();
+  });
+
+  it("gives Open-Elevation the points when Terrain Tiles cannot be read either", async () => {
+    const { client } = fakeHost({ [cellName(7.5, 50.5)]: 500 });
+    const tiles = new TerrainTilesClient({
+      endpoint: "https://tiles.example/terrarium",
+      backoffMs: [],
+      fetchImpl: (async () => new Response("down", { status: 503 })) as unknown as typeof fetch,
+    });
+    const openElevation = { elevations: vi.fn(async () => [42]) };
+    const mod = await Test.createTestingModule({ imports: [TerrainModule] })
+      .overrideProvider(CopernicusDemClient)
+      .useValue(client)
+      .overrideProvider(OverpassClient)
+      .useValue(overpass)
+      .overrideProvider(OpenElevationClient)
+      .useValue(openElevation)
+      .overrideProvider(TerrainTilesClient)
+      .useValue(tiles)
+      .compile();
+    const app = mod.createNestApplication();
+    await app.init();
+    const res = await request(app.getHttpServer())
+      .post("/api/terrain/points")
+      .send({ points: [[7.5, 50.5]] })
+      .expect(200);
+    expect(res.body.elevationsM).toEqual([42]);
+    expect(res.body.source.id).toBe("open_elevation");
+    await app.close();
+  });
+
+  it("reads a box on a 1 arc-second grid for an elevation import", async () => {
+    const tiles = new TerrainTilesClient({
+      endpoint: "https://tiles.example/terrarium",
+      backoffMs: [],
+      fetchImpl: (async () =>
+        new Response(
+          terrarium(() => 100),
+          { status: 200 },
+        )) as unknown as typeof fetch,
+    });
+    const w = (await tiles.window([7.5, 50.5, 7.51, 50.505]))!;
+    expect([w.width, w.height]).toEqual([36, 18]);
+    expect(w.originLon).toBeCloseTo(7.5 + 1 / 7200, 9);
+    expect([...w.values].every((v) => v === 100)).toBe(true);
+  });
+
+  it("can be turned off or pointed at another server", () => {
+    expect(terrainTilesSettings({ MOBSIMLAB_TERRAIN_TILES: "off" })).toBeNull();
+    expect(terrainTilesSettings({ MOBSIMLAB_TERRAIN_TILES_URL: "https://t.example/x/" })).toEqual({
+      endpoint: "https://t.example/x",
+    });
+    expect(() => terrainTilesSettings({ MOBSIMLAB_TERRAIN_TILES_URL: "http://t.example" })).toThrow();
   });
 });
 

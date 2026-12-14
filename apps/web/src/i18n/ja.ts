@@ -28,7 +28,6 @@ import { pluginsJa } from "./plugins/ja";
 import { mapLayersJa } from "./map-layers/ja";
 import { otherProjectsJa } from "./other-projects/ja";
 import { storyJa } from "./story/ja";
-import { layoutJa } from "./layout/ja";
 import { streetPhotosJa } from "./street-photos/ja";
 import { pluginAdminJa } from "./plugin-admin/ja";
 import type { Messages } from "./en";
@@ -303,7 +302,7 @@ export const ja: Messages = {
   "drawing.regions": "地域",
 
   "tab.label": "プロジェクト",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "シミュレーター",
   "tab.create": "作成",
   "tab.schematic": "路線図",
   "tab.gis": "GIS",
@@ -617,7 +616,7 @@ export const ja: Messages = {
   "print.intro": "プロジェクト名と今日の日付を記した報告書です。",
   "print.include": "含める内容",
   "print.map": "地図（現在の表示のまま）",
-  "print.mapHidden": "地図を含めるには「Sim Lab」「作成」「GIS」タブを開いてください。",
+  "print.mapHidden": "地図を含めるには「シミュレーター」「作成」「GIS」タブを開いてください。",
   "print.tables": "費用表",
   "print.pdfHint": "PDF に保存するには、開いたダイアログでプリンターとして「PDF に保存」を選んでください。",
   "print.print": "印刷…",
@@ -653,6 +652,5 @@ export const ja: Messages = {
   ...mapLayersJa,
   ...otherProjectsJa,
   ...storyJa,
-  ...layoutJa,
   ...pluginAdminJa,
 };

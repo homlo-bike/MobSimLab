@@ -24,7 +24,6 @@ export const storyNl: Record<keyof typeof storyEn, string> = {
   "story.text": "Tekst",
   "story.textHint": "Laat een lege regel om een nieuwe alinea te beginnen.",
   "story.useView": "Huidige kaartweergave gebruiken",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Zolang een hoofdstuk open is, bepaalt Kaartlagen welke lagen het toont.",
   "story.moveUp": "Omhoog",
   "story.moveDown": "Omlaag",

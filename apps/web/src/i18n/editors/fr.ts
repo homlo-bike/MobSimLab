@@ -497,8 +497,6 @@ export const editorsFr = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposé d'après OSM, par ligne",
   "rail.takeover.clickHint": "Cliquez sur une ligne de la carte pour l'exclure ou la reprendre.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Non listées : {count} lignes de plus (toutes affichées sur la carte).",
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
@@ -1786,6 +1784,16 @@ export const editorsFr = {
   "capacity.replay.none": "Rien à relire : aucune ligne n’a circulé pendant la période.",
   "capacity.replay.stopped":
     "Le passage s’est arrêté plus tôt, les trains restent donc immobiles à partir de là : {why}",
+  "capacity.replayCheck.teleport": "{vehicle} fait un bond en avant à {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} quitte son itinéraire à {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} va plus vite qu’il ne peut à {time}.",
+  "capacity.replayCheck.collision": "{vehicle} se percutent à {time}.",
+  "capacity.replayCheck.appears": "{vehicle} apparaît de nulle part à {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} disparaît de la carte à {time}.",
+  "capacity.replayCheck.fixed": "Corrigé dans la relecture.",
+  "capacity.replayCheck.notFixed": "Non corrigé : la relecture le montre encore.",
+  "capacity.replay.noServer":
+    "La relecture est calculée sur le serveur, la visionneuse statique ne peut donc pas l’afficher.",
   "capacity.planned.title": "Véhicules selon le plan",
   "capacity.planned.note":
     "Aucun test n’a encore été lancé. Chaque véhicule est là où l’horaire le place : garé au dépôt, en battement au terminus ou sur son parcours. Les trains roulent sans retard, les véhicules des lignes routières avec le trafic habituel.",

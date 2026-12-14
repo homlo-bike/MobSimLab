@@ -97,12 +97,6 @@ export interface PluginEntry {
 /** The core's own ids and the bundled plugins, from tools/plugins/check.py --render. */
 export const BUNDLED: readonly PluginEntry[] = CORE.bundled as unknown as PluginEntry[];
 
-/** Bundled plugins turned off in this build and left out of every plugin list (the on-demand bus, for now). */
-export const HIDDEN_BUNDLED: ReadonlySet<string> = new Set(["org.mobsimlab.on-demand-bus"]);
-
-/** The bundled plugins that MobSimLab offers: all but the hidden ones. */
-export const OFFERED_BUNDLED: readonly PluginEntry[] = BUNDLED.filter((e) => !HIDDEN_BUNDLED.has(e.id));
-
 /** What a new plugin must not clash with: the bundled plugins and the other installed ones. */
 export interface OtherPlugin {
   id: string;

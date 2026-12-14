@@ -28,7 +28,6 @@ import { pluginsYo } from "./plugins/yo";
 import { mapLayersYo } from "./map-layers/yo";
 import { otherProjectsYo } from "./other-projects/yo";
 import { storyYo } from "./story/yo";
-import { layoutYo } from "./layout/yo";
 import { streetPhotosYo } from "./street-photos/yo";
 import { pluginAdminYo } from "./plugin-admin/yo";
 import type { Messages } from "./en";
@@ -304,7 +303,7 @@ export const yo: Messages = {
   "drawing.regions": "àwọn agbègbè",
 
   "tab.label": "Iṣẹ́ àkànṣe",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "Afarawé",
   "tab.create": "Ṣẹ̀dá",
   "tab.schematic": "Àwòrán àtòjọ",
   "tab.gis": "GIS",
@@ -622,7 +621,7 @@ export const yo: Messages = {
   "print.intro": "Ìròyìn tó ní orúkọ iṣẹ́ àkànṣe àti ọjọ́ òní.",
   "print.include": "Fi kún un",
   "print.map": "Máàpù, bí ó ṣe hàn báyìí",
-  "print.mapHidden": "Ṣí táàbù Sim Lab, Ṣẹ̀dá tàbí GIS láti fi máàpù kún un.",
+  "print.mapHidden": "Ṣí táàbù Olùṣàfarawé, Ṣẹ̀dá tàbí GIS láti fi máàpù kún un.",
   "print.tables": "Àwọn tábìlì iye owó",
   "print.pdfHint": "Láti fi PDF pamọ́, yan “Fi pamọ́ bí PDF” gẹ́gẹ́ bí ẹ̀rọ ìtẹ̀wé nínú àpótí tó ṣí sílẹ̀.",
   "print.print": "Tẹ̀ jáde…",
@@ -658,6 +657,5 @@ export const yo: Messages = {
   ...mapLayersYo,
   ...otherProjectsYo,
   ...storyYo,
-  ...layoutYo,
   ...pluginAdminYo,
 };

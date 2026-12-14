@@ -6,6 +6,11 @@ export const workspaceUiSw = {
   "checks.menuCount": "Ukaguzi: makosa {errors}, maonyo {warnings}",
   "checks.title": "Ukaguzi wa njia zote",
   "checks.none": "Bado hakuna cha kukagua. Chora laini, reli au bohari na ukaguzi wake utaonekana hapa.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "kama ilivyokuwa ilipofunguliwa mwisho",
   "checks.ruleDetail": "Kanuni: {rule} · {cite}",
   "checkRule.stop_spacing": "Umbali kati ya vituo",
@@ -68,6 +73,6 @@ export const workspaceUiSw = {
   "settings.server.connect": "Unganisha",
   "settings.server.note":
     "Programu hukagua seva na kuuliza kabla ya kubadilisha. Miradi iliyo kwenye kompyuta hii inabaki hapa: ihamishe kwa kuihifadhi kama faili za .mslab. Unaweza kurudi katika Mipangilio ya programu (⌘, au Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

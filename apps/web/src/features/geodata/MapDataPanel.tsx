@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { JobProgress } from "../../shell/JobProgress";
 import {
+  type DataCheck,
+  type DataProblem,
   type GeodataApi,
   type GeodataStatus,
   type GeofabrikRegion,
@@ -83,9 +85,9 @@ export const importBusy = (r: ImportRun | null | undefined) =>
   r?.status === "queued" || r?.status === "running";
 
 /**
- * Map data in Project preferences (ADR-0046): where the OpenStreetMap data of the project area comes from, and its
- * elevation, with their state, source and licence. Owners and Editors start and cancel imports; the section
- * follows a running import until it ends.
+ * The Map data view of the GIS tab (ADR-0046): the project area (its polygons; the map draws their edges as the
+ * Project area layer), and the OpenStreetMap and elevation imports of it, with their state, source and licence. Owners and
+ * Editors start and cancel imports; the panel follows a running import until it ends.
  */
 export function MapDataPanel({
   api,
@@ -118,6 +120,9 @@ export function MapDataPanel({
   const fileRef = useRef<HTMLInputElement>(null);
   const demFileRef = useRef<HTMLInputElement>(null);
   const [own, setOwn] = useState({ crs: "", source: "", licence: "", accuracy: "" });
+  // The last "Check data" answer, and whether a check is under way.
+  const [checked, setChecked] = useState<DataCheck | null>(null);
+  const [checking, setChecking] = useState(false);
   const lastOsm = useRef<string | null | undefined>(undefined);
   const onOsm = useRef(onOsmImport);
   onOsm.current = onOsmImport;
@@ -130,7 +135,7 @@ export function MapDataPanel({
       const s = await api.status();
       setStatus(s);
       setError(null);
-      const id = s.osm?.current?.id ?? null;
+      const id = s.osm.current?.id ?? null;
       if (lastOsm.current !== id) {
         lastOsm.current = id;
         onOsm.current?.(id);
@@ -151,9 +156,7 @@ export function MapDataPanel({
 
   // Follow a running import.
   const running =
-    importBusy(status?.osm?.latest) ||
-    importBusy(status?.dem?.latest) ||
-    importBusy(status?.demUpload?.latest);
+    importBusy(status?.osm.latest) || importBusy(status?.dem.latest) || importBusy(status?.demUpload.latest);
   useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => void load(), POLL_MS);
@@ -267,6 +270,69 @@ export function MapDataPanel({
     );
   };
 
+  const checkData = async () => {
+    setChecking(true);
+    setFailed(null);
+    try {
+      setChecked(await api.check());
+    } catch (e) {
+      setChecked(null);
+      setError(engineErrorText(e));
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  /**
+   * Purpose: what the current import of a section lacks: the pieces it could not get when it ran ("Incomplete")
+   * and, after "Check data", what is missing or damaged now; with "Fetch missing" for those who may import.
+   */
+  const missingLine = (at: Section, current: ImportRun | null) => {
+    if (!current) return null;
+    const recorded = current.stats.missing ?? [];
+    const found = checked?.imports.find((c) => c.importId === current.id)?.problems ?? [];
+    if (!recorded.length && !found.length) return null;
+    return (
+      <div className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        {recorded.length > 0 && (
+          <p>
+            {t("data.incomplete", {
+              n: num(recorded.length),
+              total: num(current.stats.pieces ?? recorded.length),
+            })}
+          </p>
+        )}
+        {status?.canImport && !importBusy(at === "osm" ? osm?.latest : dem?.latest) && (
+          <button
+            type="button"
+            className="btn mt-2 min-h-9"
+            disabled={sending}
+            onClick={() =>
+              run(at, async () => {
+                await api.fetchMissing(at);
+                setChecked(null);
+              })
+            }
+          >
+            {t("data.fetchMissing")}
+          </button>
+        )}
+      </div>
+    );
+  };
+  // A missing or damaged piece, in the planner's language.
+  const problemText = (p: DataProblem): string =>
+    p.problem === "missing"
+      ? t(`data.piece.${p.piece}`, { name: p.name })
+      : p.problem === "file_missing"
+        ? t("data.problem.fileMissing")
+        : p.problem === "file_damaged"
+          ? t("data.problem.fileDamaged")
+          : p.problem === "rows"
+            ? t("data.problem.rows", { table: p.table, found: num(p.found), expected: num(p.expected) })
+            : t("data.problem.tiles", { found: num(p.found), expected: num(p.expected) });
+  const problems = (checked?.imports.flatMap((c) => c.problems) ?? []).map(problemText);
+
   const osm = status?.osm;
   const dem = status?.dem;
   const demUpload = status?.demUpload;
@@ -274,15 +340,52 @@ export function MapDataPanel({
   const rows = osm?.current?.stats.rows ?? {};
 
   const body = (
-    <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-6">
-      <h2 className="caps m-0">{t("data.title")}</h2>
+    <div className="flex flex-col gap-4 px-4 pt-1 pb-6 md:px-5">
+      <div>
+        <h2 className="text-lg font-semibold">{t("data.title")}</h2>
+        <p className="mt-1 text-sm text-slate-600">{t("data.intro")}</p>
+      </div>
       <ConsoleLine kind="error" source={t("data.title")} text={error} />
       {status && !status.area && (
         <p className="rounded-xl border border-dashed border-slate-300 px-3.5 py-3 text-sm text-slate-600">
           {t("aw.data.noArea")}
         </p>
       )}
+      {status?.area && (
+        <p className="text-sm text-slate-700">
+          {t("aw.data.area", {
+            names: status.area.polygons.map((r) => r.name).join(", "),
+            area: num(status.area.areaKm2),
+          })}
+        </p>
+      )}
       {status && !status.canImport && <p className="text-sm text-slate-600">{t("data.readOnly")}</p>}
+      {(osm?.current || dem?.current || ownGrid) && (
+        <div className="flex flex-col gap-1 text-sm">
+          <button
+            type="button"
+            className="btn min-h-9 self-start"
+            disabled={checking}
+            onClick={() => void checkData()}
+          >
+            {t("data.check")}
+          </button>
+          {checking ? (
+            <span role="status" className="text-slate-600">
+              {t("data.checking")}
+            </span>
+          ) : checked ? (
+            <span role="status" className={problems.length ? "text-amber-900" : "text-slate-700"}>
+              {problems.length
+                ? t("data.missing", {
+                    n: num(problems.length),
+                    list: problems.map((p) => p.replace(/[.。।۔።]$/, "")).join("; "),
+                  })
+                : t("data.complete")}
+            </span>
+          ) : null}
+        </div>
+      )}
 
       {status && (
         <section aria-labelledby="data-osm">
@@ -314,6 +417,7 @@ export function MapDataPanel({
               {t("data.outside")}
             </p>
           )}
+          {missingLine("osm", osm?.current ?? null)}
           {lastProblem(osm?.latest ?? null, osm?.current ?? null)}
           {runningLine(osm?.latest ?? null)}
           {status.canImport && status.area && !importBusy(osm?.latest) && (
@@ -441,6 +545,7 @@ export function MapDataPanel({
               {t("data.outside")}
             </p>
           )}
+          {missingLine("dem", dem?.current ?? null)}
           {lastProblem(dem?.latest ?? null, dem?.current ?? null)}
           {runningLine(dem?.latest ?? null)}
           {status.canImport && status.area && !importBusy(dem?.latest) && (

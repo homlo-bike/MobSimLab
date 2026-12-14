@@ -10,7 +10,7 @@ use pyo3::exceptions::{PyRuntimeError, PyValueError};
 use pyo3::prelude::*;
 use rail_model::Model;
 use rail_plan::LineSpec;
-use rail_sim::capacity::{capacity_run_until, replay, sweep_headways, sweep_point, CapacityParams};
+use rail_sim::capacity::{capacity_run_until, sweep_headways, sweep_point, CapacityParams};
 use rail_sim::capacity_input::{
     compile_network, example_lines_json, line_summaries, note_texts, parse_lines,
 };
@@ -205,15 +205,6 @@ impl PyCapacityRunner {
         )
         .map_err(|e| PyValueError::new_err(e.english()))?;
         serde_json::to_string(&pt).map_err(json_err)
-    }
-
-    /// Purpose: where every train is, frame by frame, over the period as planned and run without
-    /// random delays (JSON `CapacityParams`; `frame_s` s between frames). Output: JSON `Replay`.
-    /// Raises ValueError when the lines cannot be planned or the period is empty.
-    fn replay(&self, params_json: &str, frame_s: f64) -> PyResult<String> {
-        let r = replay(&self.model, &self.lines, &params(params_json)?, frame_s)
-            .map_err(|e| PyValueError::new_err(e.english()))?;
-        serde_json::to_string(&r).map_err(json_err)
     }
 
     /// Purpose: the lines file of the example metro (line M1), as JSON.

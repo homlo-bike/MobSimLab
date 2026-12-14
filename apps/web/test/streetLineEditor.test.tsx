@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { SavedDepot } from "../src/features/depots/types";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -59,6 +60,11 @@ import { LineList } from "../src/features/street-lines/LineList";
 import { dayService, vehicleById, vehiclesFor } from "../src/features/street-lines/service";
 import { setProjectServiceDay } from "../src/features/journey-planner/network";
 import { StreetLineEditor } from "../src/features/street-lines/StreetLineEditor";
+import type { ReplayProblem } from "../src/features/capacity/replayFixes";
+import {
+  SimulationFindingsProvider,
+  useSetSimulationFindings,
+} from "../src/features/capacity/simulationFindings";
 import { lineChecks, lineStats, nearestTerminal } from "../src/features/street-lines/summary";
 import { tilesFor, tileX, tileY } from "../src/features/street-lines/tiles";
 import type { LineView, PointKind, StreetEngine, VehicleProfile } from "../src/features/street-lines/types";
@@ -489,10 +495,8 @@ describe("Street line editor", () => {
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
     expect(consoleText()).toMatch(/Drag a point/);
-    // No Pan tool: the map pans by dragging with any tool.
-    expect(screen.queryByRole("button", { name: /Pan/ })).toBeNull();
-    fireEvent.keyDown(window, { key: "h" });
-    expect(pressed(/Select and move/)).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: /Pan/ }));
+    expect(pressed(/Pan/)).toBe("true");
     fireEvent.keyDown(window, { key: "d" });
     expect(pressed(/Bus depot/)).toBe("true");
     expect(screen.queryByRole("button", { name: /Preview run/ })).toBeNull();
@@ -670,6 +674,46 @@ describe("Street line saved with the project", () => {
         timing: { doorChannels: 7, fareCollection: "off_board" },
       }),
     );
+  });
+
+  it("lists what the last simulation replay found about the line among its checks", async () => {
+    const engine = fakeEngine();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const finding = (vehicle: string, plan: string, fixed: boolean): ReplayProblem => ({
+      kind: "tooFast",
+      vehicle,
+      t: 8 * 3600,
+      at: [7.001, 50],
+      fixed,
+      detail: "",
+      plan: [plan],
+    });
+    function Found() {
+      const set = useSetSimulationFindings();
+      useEffect(
+        () => set([finding("Harbour shuttle 2", "street:L7", true), finding("Other 1", "street:L8", false)]),
+        [set],
+      );
+      return null;
+    }
+    render(
+      withConsole(
+        <SimulationFindingsProvider>
+          <Found />
+          <StreetLineEditor
+            map={map}
+            loadEngine={async () => engine}
+            fetchTile={async () => "<osm/>"}
+            initial={{ ...saved, id: "L7" }}
+          />
+        </SimulationFindingsProvider>,
+      ),
+    );
+    expect(await screen.findByText("Harbour shuttle 2 goes faster than it can at 08:00:00.")).toBeTruthy();
+    expect(screen.getByText("Replay on the map · Fixed in the replay.")).toBeTruthy();
+    // Another line's finding stays with that line.
+    expect(screen.queryByText(/Other 1/)).toBeNull();
   });
 
   it("routes a line saved before routes had a fingerprint again once, and saves it with one", async () => {
@@ -1024,6 +1068,42 @@ describe("Street line saved with the project", () => {
     expect(line.view.length_m).toBe(1200);
     expect(unroutedParts(line.view)).toBeNull();
     expect(line.routedWith).toMatch(/^[0-9a-f]{16}$/);
+  });
+
+  it("opens a line as saved when the project's rules arrive after it opened (O17)", async () => {
+    const engine = fakeEngine();
+    const build = engine.rebuild;
+    engine.rebuild = vi.fn(() => (build(), engine.clear()));
+    const onSave = vi.fn();
+    const { map } = fakeMap(15);
+    Object.assign(map, { fitBounds: vi.fn(), jumpTo: vi.fn() });
+    const fresh = { ...saved, routedWith: routeKey(saved, AROUND) };
+    const editor = (projectRules?: Record<string, unknown>) =>
+      withConsole(
+        <StreetLineEditor
+          map={map}
+          loadEngine={async () => engine}
+          fetchTile={async () => "<osm/>"}
+          initial={fresh}
+          onSave={onSave}
+          projectRules={projectRules as never}
+        />,
+      );
+    const { rerender } = render(editor());
+    expect(await screen.findByText("Street 1")).toBeTruthy();
+    await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
+    // The project's rules, with one the line was saved before (Webtop retest 10 Dec: Line 2 gained
+    // stop_junction_clearance_m and was saved v1 to v2 on opening).
+    rerender(editor({ ...saved.rules, stop_junction_clearance_m: 20 }));
+    await new Promise((r) => setTimeout(r, 30));
+    expect(onSave).not.toHaveBeenCalled();
+    // A change of the planner's own is saved, with the project's rules.
+    fireEvent.change(screen.getByLabelText(/Line name/i), { target: { value: "Harbour loop" } });
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave.mock.calls[0]![0]).toMatchObject({
+      name: "Harbour loop",
+      rules: { stop_junction_clearance_m: 20 },
+    });
   });
 
   it("saves the completed route on opening a line whose points were removed after its route was saved", async () => {

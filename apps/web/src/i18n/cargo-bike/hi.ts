@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (hi). */
 export const cargoBikeHi = {
-  "plugin.cargo-bike.tab": "ई-मोबिलिटी",
+  "plugin.cargo-bike.tab": "कार्गो साइकिल",
   "drawing.cargo-bike": "कार्गो साइकिल यात्रा",
-  "cb.title": "ई-मोबिलिटी",
+  "cb.title": "कार्गो साइकिल",
   "cb.intro":
     "एक इलेक्ट्रिक कार्गो ट्राइसाइकिल एक चार्ज में चढ़ाइयों के साथ और साइकिल लेन को प्राथमिकता देते हुए कितनी दूर जाकर लौट सकती है, और कार की तुलना में कितनी बचत करती है।",
   "cb.view.trip": "यात्रा",

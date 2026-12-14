@@ -27,6 +27,8 @@ import { summarise, validate } from "./scenario";
 import { ScenarioError, ScenariosService } from "./scenarios.service";
 import { WasmMissingError } from "./wasm";
 import { ApiDoc, ApiTag } from "../openapi/doc";
+import { MAX_TEAMS } from "./chat-groups";
+import { MAX_MODEL } from "./agent-label";
 
 const access = z.enum(PROJECT_ACCESS as [ProjectAccess, ...ProjectAccess[]]);
 const settingsBody = z.strictObject({
@@ -37,6 +39,10 @@ const settingsBody = z.strictObject({
     .refine((v) => new Set(v.map((x) => x.projectId)).size === v.length, "each project once"),
   runsPerDay: z.number().int().min(0).max(10_000).nullable(),
   computeMinutesPerDay: z.number().int().min(0).max(100_000).nullable(),
+  /** Team names for team mentions in the agents chat; absent: unchanged. */
+  teams: z.array(z.string().max(30)).max(MAX_TEAMS).optional(),
+  /** The AI model, such as Gemini, shown after the name; null or empty: none; absent: unchanged. */
+  model: z.string().max(MAX_MODEL).nullable().optional(),
 });
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

@@ -16,7 +16,7 @@ export const populationHa = {
   "pop.primary.hint":
     "Taswirar hayaniya, nazarin tafiya da ƙafa da teburorin fa'ida suna karanta wannan layi.",
   "pop.primary.live": "WorldPop, ana karanta shi kai tsaye don kowane yanki (na asali)",
-  "pop.import.title": "Shigo da yawan jama'a",
+  "pop.import.title": "Shigo da shi don yankin aiki",
   "pop.import.source": "Tushe",
   "pop.import.worldpop": "WorldPop (constrained, m 100)",
   "pop.import.ghsl": "GHSL GHS-POP (JRC)",
@@ -60,7 +60,7 @@ export const populationHa = {
   "pop.upload.noZones": "Fara loda yankunan GeoJSON masu filin lambar yanki.",
   "pop.upload.send": "Loda",
   "pop.upload.sending": "Ana loda da karanta fayil…",
-  "pop.layers.title": "Layukan yawan jama'a",
+  "pop.layers.title": "Layuka",
   "pop.layers.none": "Babu layukan yawan jama'a tukuna.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

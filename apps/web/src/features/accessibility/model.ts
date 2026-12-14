@@ -20,48 +20,9 @@ export const ACCESS_DEPARTURES_S: readonly number[] = Array.from(
 export const LIMITS_MIN = [30, 45, 60] as const;
 export type LimitIndex = 0 | 1 | 2;
 
-/**
- * Kinds of opportunity from the demand zones (OpenStreetMap buildings and places): shopping is the zones' retail
- * jobs.
- */
-export const ZONE_KINDS = ["jobs", "shopping", "schools", "universities", "hospitals", "clinics"] as const;
+/** Kinds of opportunity from the demand zones. */
+export const ZONE_KINDS = ["jobs", "schools", "universities", "hospitals", "clinics"] as const;
 export type ZoneKind = (typeof ZONE_KINDS)[number];
-
-/** Categories of the destination points planners add on the map. */
-export const POINT_CATEGORIES = ["health", "education", "work", "shopping", "leisure", "other"] as const;
-export type PointCategory = (typeof POINT_CATEGORIES)[number];
-
-/** A destination point added on the map, saved in the `demand` drawing. */
-export interface AccessPoint {
-  id: string;
-  at: LonLat;
-  category: PointCategory;
-  description: string;
-}
-
-/**
- * Purpose: the destinations the measure counts besides the zones' own: the points added on the map (one
- * category each, in the order of `POINT_CATEGORIES`) and any destinations uploaded before (by agents too).
- * Inputs: the points, the uploaded layer, and the name a category is shown by.
- * Output: one destinations layer, or null when there are none.
- */
-export function mergedDestinations(
-  points: readonly AccessPoint[] | undefined,
-  uploaded: DestinationsDoc | null | undefined,
-  categoryName: (c: PointCategory) => string,
-): DestinationsDoc | null {
-  const used = POINT_CATEGORIES.filter((c) => points?.some((p) => p.category === c));
-  if (!used.length) return uploaded ?? null;
-  const kinds = [...used.map(categoryName), ...(uploaded?.kinds ?? [])];
-  const out: DestinationsDoc["points"] = (points ?? []).map((p) => [
-    p.at[0],
-    p.at[1],
-    used.indexOf(p.category),
-    1,
-  ]);
-  for (const [lon, lat, k, n] of uploaded?.points ?? []) out.push([lon, lat, k + used.length, n]);
-  return { name: uploaded?.name ?? "", kinds, points: out };
-}
 
 /** An opportunity kind: one of the zones' own, or `up:<n>`, the n-th category of the uploaded layer. */
 export type Kind = ZoneKind | `up:${number}`;
@@ -115,18 +76,9 @@ export function walkS(m: number, w: AccessWalk): number {
   return (m * w.detour) / (w.kmh / 3.6);
 }
 
-/**
- * Purpose: the kinds of opportunity counted: the zone kinds chosen (all by default), then each category of the
- * other destinations.
- */
-export function kindsOf(
-  dest: DestinationsDoc | null | undefined,
-  chosen: readonly ZoneKind[] = ZONE_KINDS,
-): Kind[] {
-  return [
-    ...ZONE_KINDS.filter((k) => chosen.includes(k)),
-    ...(dest?.kinds ?? []).map((_, i) => `up:${i}` as const),
-  ];
+/** Purpose: the label of a kind (uploaded categories by their name). */
+export function kindsOf(dest: DestinationsDoc | null | undefined): Kind[] {
+  return [...ZONE_KINDS, ...(dest?.kinds ?? []).map((_, i) => `up:${i}` as const)];
 }
 
 /** Purpose: which zone holds a point (the ring test), or -1. */
@@ -156,7 +108,6 @@ export function accessZones(
     const r = Math.sqrt((Math.max(0, z.area_km2) * 1e6) / Math.PI);
     const opp: Record<string, number> = {
       jobs: z.retail_jobs + z.other_jobs,
-      shopping: z.retail_jobs,
       schools: z.schools,
       universities: z.universities,
       hospitals: z.hospitals,

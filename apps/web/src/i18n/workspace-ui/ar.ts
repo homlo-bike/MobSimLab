@@ -6,6 +6,11 @@ export const workspaceUiAr = {
   "checks.menuCount": "الفحوص: {errors} أخطاء، {warnings} تحذيرات",
   "checks.title": "فحوص جميع الأنماط",
   "checks.none": "لا شيء للفحص بعد. ارسم خطًا أو سكة حديد أو مستودعًا وستظهر فحوصه هنا.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "كما كانت عند آخر فتح",
   "checks.ruleDetail": "القاعدة: {rule} · {cite}",
   "checkRule.stop_spacing": "المسافة بين المحطات",
@@ -66,6 +71,6 @@ export const workspaceUiAr = {
   "settings.server.connect": "اتصال",
   "settings.server.note":
     "يفحص التطبيق الخادم ويسألك قبل التبديل. تبقى المشاريع الموجودة على هذا الحاسوب هنا: انقلها بحفظها كملفات ‎.mslab. يمكنك العودة من إعدادات التطبيق (⌘, أو Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

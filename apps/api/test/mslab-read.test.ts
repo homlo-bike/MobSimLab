@@ -83,7 +83,7 @@ describe("mslab reader", () => {
   });
 
   it("refuses files from a newer MobSimLab", async () => {
-    for (const v of ["1.9.0", "2.0.0"]) {
+    for (const v of ["1.8.0", "2.0.0"]) {
       const files = resign(folder(join(FIXTURES, "1.0.0")), (m) => (m.formatVersion = v));
       await refused(writeZip(files), /newer MobSimLab/);
     }
@@ -193,39 +193,6 @@ describe("mslab reader", () => {
     const bad = folder(join(FIXTURES, "1.0.0"));
     bad.set("collab/comments.json", Buffer.from(JSON.stringify({ comments: [{ ...comment, body: "" }] })));
     await refused(writeZip(resign(bad, (m) => (m.formatVersion = "1.5.0"))), /collab\/comments\.json/);
-  });
-
-  it("reads a simulation of the Sim Lab with the parts of its replay (format 1.8)", async () => {
-    const run = "0194f3a2-6c1d-7b2e-9f00-4a5b6c7d8e9f";
-    const gz = Buffer.from([0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
-    const files = folder(join(FIXTURES, "1.0.0"));
-    const runJson = JSON.parse(files.get(`runs/${run}/run.json`)!.toString()) as Record<string, unknown>;
-    files.set(`runs/${run}/run.json`, Buffer.from(JSON.stringify({ ...runJson, kind: "simulation" })));
-    files.set(`runs/${run}/parts/movement-weekday.json.gz`, gz);
-    files.set(`runs/${run}/parts/road-am.json.gz`, gz);
-    const r = await read(writeZip(resign(files, (m) => (m.formatVersion = "1.8.0"))));
-    expect(r).toMatchObject({
-      formatVersion: "1.8.0",
-      runs: [
-        {
-          parts: [
-            { name: "movement-weekday", file: "run-1-part-1.gz" },
-            { name: "road-am", file: "run-1-part-2.gz" },
-          ],
-        },
-      ],
-    });
-
-    // Parts of another kind of run, parts that are not gzipped and parts with other names are refused.
-    const other = folder(join(FIXTURES, "1.0.0"));
-    other.set(`runs/${run}/parts/road-am.json.gz`, gz);
-    await refused(writeZip(resign(other, (m) => (m.formatVersion = "1.8.0"))), /only a simulation/);
-    const plain = new Map(files);
-    plain.set(`runs/${run}/parts/road-am.json.gz`, Buffer.from("{}"));
-    await refused(writeZip(resign(plain, (m) => (m.formatVersion = "1.8.0"))), /not gzipped/);
-    const odd = new Map(files);
-    odd.set(`runs/${run}/parts/other-am.json.gz`, gz);
-    await refused(writeZip(resign(odd, (m) => (m.formatVersion = "1.8.0"))), /is not a file/);
   });
 
   it("reads fetched and imported data (format 1.6)", async () => {

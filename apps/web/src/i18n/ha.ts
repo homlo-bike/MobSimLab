@@ -28,7 +28,6 @@ import { pluginsHa } from "./plugins/ha";
 import { mapLayersHa } from "./map-layers/ha";
 import { otherProjectsHa } from "./other-projects/ha";
 import { storyHa } from "./story/ha";
-import { layoutHa } from "./layout/ha";
 import { streetPhotosHa } from "./street-photos/ha";
 import { pluginAdminHa } from "./plugin-admin/ha";
 import type { Messages } from "./en";
@@ -306,7 +305,7 @@ export const ha: Messages = {
   "drawing.regions": "yankuna",
 
   "tab.label": "Aiki",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "Mai kwaikwayo",
   "tab.create": "Ƙirƙira",
   "tab.schematic": "Taswirar zane",
   "tab.gis": "GIS",
@@ -624,7 +623,7 @@ export const ha: Messages = {
   "print.intro": "Rahoto mai sunan aikin da kwanan watan yau.",
   "print.include": "Haɗa",
   "print.map": "Taswira, kamar yadda take a yanzu",
-  "print.mapHidden": "Buɗe shafin Sim Lab, Ƙirƙira ko GIS don haɗa taswira.",
+  "print.mapHidden": "Buɗe shafin Na'urar kwaikwayo, Ƙirƙira ko GIS don haɗa taswira.",
   "print.tables": "Teburorin kuɗi",
   "print.pdfHint":
     "Don adana PDF, zaɓi “Adana a matsayin PDF” a matsayin firinta a cikin akwatin da ya buɗe.",
@@ -661,6 +660,5 @@ export const ha: Messages = {
   ...mapLayersHa,
   ...otherProjectsHa,
   ...storyHa,
-  ...layoutHa,
   ...pluginAdminHa,
 };

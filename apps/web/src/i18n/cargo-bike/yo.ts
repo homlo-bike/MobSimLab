@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (yo). */
 export const cargoBikeYo = {
-  "plugin.cargo-bike.tab": "Ìrìnnà oníná",
+  "plugin.cargo-bike.tab": "Kẹ̀kẹ́ ẹrù",
   "drawing.cargo-bike": "ìrìn-àjò kẹ̀kẹ́ ẹrù",
-  "cb.title": "Ìrìnnà oníná",
+  "cb.title": "Kẹ̀kẹ́ ẹrù",
   "cb.intro":
     "Bí kẹ̀kẹ́ ẹrù oníkẹ̀kẹ́ mẹ́ta ti iná mànàmáná ṣe lè lọ jìnnà tó kí ó sì padà pẹ̀lú ẹ̀ẹ̀kan gbígba agbára, lórí òkè àti pẹ̀lú ìfẹ́ sí ọ̀nà kẹ̀kẹ́, àti iye tí ó ń fipamọ́ ní ìfiwéra pẹ̀lú ọkọ̀ ayọ́kẹ́lẹ́.",
   "cb.view.trip": "Ìrìn-àjò",

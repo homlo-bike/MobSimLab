@@ -24,7 +24,6 @@ export const storyPl: Record<keyof typeof storyEn, string> = {
   "story.text": "Tekst",
   "story.textHint": "Pusta linia zaczyna nowy akapit.",
   "story.useView": "Użyj obecnego widoku mapy",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Gdy rozdział jest otwarty, Warstwy mapy ustalają, które warstwy pokazuje.",
   "story.moveUp": "W górę",
   "story.moveDown": "W dół",

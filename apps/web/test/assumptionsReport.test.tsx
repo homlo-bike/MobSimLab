@@ -1,4 +1,3 @@
-import { ALL_BUNDLED_PLUGINS, HIDDEN_PLUGINS } from "../src/plugins/registry";
 import { describe, expect, it } from "vitest";
 import data from "../src/workspace/assumptions-report.generated.json";
 import {
@@ -33,12 +32,8 @@ describe("assumptions report", () => {
     expect(dwell.map((r) => r.mode)).toEqual(["*", "bus", "tram"]);
     expect(dwell.every((r) => !r.changed && r.source !== null)).toBe(true);
     expect(dwell[0]!.value).toBe((dwell[0]!.library as number[])[1]);
-    // Every value but those of plugins turned off in this build (the on-demand bus).
-    const hidden = new Set(
-      ALL_BUNDLED_PLUGINS.filter((p) => HIDDEN_PLUGINS.has(p.id)).flatMap((p) => Object.keys(p.parameters)),
-    );
     expect(new Set(rows.filter((r) => r.mode === "*" && !r.traction).map((r) => r.param.id)).size).toBe(
-      LIBRARY_PARAMS.filter((p) => !hidden.has(p.id)).length,
+      LIBRARY_PARAMS.length,
     );
     const withTraction = LIBRARY_PARAMS.find((p) => p.traction);
     if (withTraction) expect(rows.some((r) => r.param === withTraction && r.traction)).toBe(true);

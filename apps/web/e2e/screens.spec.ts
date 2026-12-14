@@ -112,10 +112,9 @@ test("GIS", async ({ page }) => {
 
 test("Tables", async ({ page }) => {
   await openTab(page, "tables");
-  // Tables starts its calculations a moment after it opens, and the travel times for the benefits start after the
-  // others: wait until nothing has been calculating for 6 s.
+  // Tables starts its calculations a moment after it opens: wait until nothing has been calculating for 3 s.
   const calculating = page.getByText(/^Calculating/);
-  for (let quiet = 0, waited = 0; quiet < 6; waited++) {
+  for (let quiet = 0, waited = 0; quiet < 3; waited++) {
     if (waited > 120) throw new Error("Tables kept calculating for 2 minutes");
     await page.waitForTimeout(1000);
     quiet = (await calculating.count()) === 0 ? quiet + 1 : 0;

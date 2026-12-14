@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ur). */
 export const cargoBikeUr = {
-  "plugin.cargo-bike.tab": "ای-موبلٹی",
+  "plugin.cargo-bike.tab": "کارگو سائیکل",
   "drawing.cargo-bike": "کارگو سائیکل کا سفر",
-  "cb.title": "ای-موبلٹی",
+  "cb.title": "کارگو سائیکل",
   "cb.intro":
     "ایک برقی کارگو ٹرائی سائیکل ایک چارج میں چڑھائیوں کے ساتھ اور سائیکل لین کو ترجیح دیتے ہوئے کتنی دور جا کر واپس آ سکتی ہے، اور کار کے مقابلے میں کتنی بچت کرتی ہے۔",
   "cb.view.trip": "سفر",

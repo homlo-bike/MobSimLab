@@ -7,6 +7,11 @@ export const workspaceUiMr = {
   "checks.title": "सर्व मोडच्या तपासण्या",
   "checks.none":
     "अजून तपासण्यासारखे काही नाही. एखादी लाइन, रेल्वे किंवा डेपो काढा, त्याच्या तपासण्या इथे दिसतील.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",
@@ -69,6 +74,6 @@ export const workspaceUiMr = {
   "settings.server.connect": "जोडा",
   "settings.server.note":
     "ॲप सर्व्हर तपासते आणि बदलण्यापूर्वी विचारते. या संगणकावरील प्रकल्प इथेच राहतात: ते .mslab फाइल म्हणून जतन करून हलवा. ॲपच्या सेटिंग्जमध्ये (⌘, किंवा Ctrl+,) तुम्ही परत जाऊ शकता.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

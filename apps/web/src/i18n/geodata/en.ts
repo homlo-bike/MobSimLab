@@ -57,7 +57,7 @@ export const geodataEn = {
   "area.import.queued": "{what}: import started",
   "area.import.current": "{what}: already imported",
   "area.import.failed": "{what}: could not start. {reason}",
-  "area.seeMapData": "Follow the imports in Preferences, Map data.",
+  "area.seeMapData": "Follow the imports in GIS, Map data.",
   "area.country": "Country: {name}.",
   "area.crossesBorder": "The area crosses a border: {countries}. Holidays and prices use {name}.",
   "data.liveNotice":
@@ -67,6 +67,19 @@ export const geodataEn = {
     "No map data is imported for this project yet: {tiles} map tiles and {heights} heights were read live and are kept for the project now. Import the map data so the tools do not depend on the live services.",
   "data.startImport": "Import map data",
   "data.hideLive": "Hide",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}.",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing.",
+  "data.fetchMissing": "Fetch missing",
+  "data.piece.overpass_tile": "Overpass tile {name}",
+  "data.piece.osm_region": "OpenStreetMap region {name}",
+  "data.piece.dem_cell": "Elevation cell {name}",
+  "data.problem.fileMissing": "The kept map file is missing.",
+  "data.problem.fileDamaged": "The kept map file is damaged.",
+  "data.problem.rows": "Database table {table}: {found} of {expected} rows.",
+  "data.problem.tiles": "Elevation tiles in the database: {found} of {expected}.",
 };
 
 /** A language's Map data messages: every key of the English ones. */

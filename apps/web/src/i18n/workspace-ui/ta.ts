@@ -7,6 +7,11 @@ export const workspaceUiTa = {
   "checks.title": "எல்லா முறைகளின் சரிபார்ப்புகள்",
   "checks.none":
     "இன்னும் சரிபார்க்க எதுவும் இல்லை. ஒரு வழித்தடம், ரயில்பாதை அல்லது பணிமனையை வரையுங்கள், அதன் சரிபார்ப்புகள் இங்கே தோன்றும்.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "கடைசியாகத் திறந்தபோது இருந்தபடி",
   "checks.ruleDetail": "விதி: {rule} · {cite}",
   "checkRule.stop_spacing": "நிறுத்தங்களுக்கு இடையிலான தூரம்",
@@ -69,6 +74,6 @@ export const workspaceUiTa = {
   "settings.server.connect": "இணை",
   "settings.server.note":
     "பயன்பாடு சேவையகத்தைச் சரிபார்த்து, மாறுவதற்கு முன் கேட்கும். இந்தக் கணினியில் உள்ள திட்டங்கள் இங்கேயே இருக்கும்: அவற்றை .mslab கோப்புகளாகச் சேமித்து நகர்த்துங்கள். பயன்பாட்டின் அமைப்புகளில் (⌘, அல்லது Ctrl+,) திரும்ப மாறலாம்.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -6,6 +6,11 @@ export const workspaceUiUr = {
   "checks.menuCount": "جانچیں: {errors} غلطیاں، {warnings} انتباہات",
   "checks.title": "تمام طریقوں کی جانچیں",
   "checks.none": "ابھی جانچنے کو کچھ نہیں۔ کوئی لائن، ریلوے یا ڈپو بنائیں، اس کی جانچیں یہاں نظر آئیں گی۔",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "جیسا آخری بار کھولنے پر تھا",
   "checks.ruleDetail": "قاعدہ: {rule} · {cite}",
   "checkRule.stop_spacing": "اسٹاپوں کا درمیانی فاصلہ",
@@ -68,6 +73,6 @@ export const workspaceUiUr = {
   "settings.server.connect": "جوڑیں",
   "settings.server.note":
     "ایپ سرور کی جانچ کرتی ہے اور بدلنے سے پہلے پوچھتی ہے۔ اس کمپیوٹر کے پراجیکٹ یہیں رہتے ہیں: انہیں ‎.mslab فائلوں کے طور پر محفوظ کر کے منتقل کریں۔ آپ ایپ کی ترتیبات (⌘, یا Ctrl+,) میں واپس جا سکتے ہیں۔",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

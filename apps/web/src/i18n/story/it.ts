@@ -24,7 +24,6 @@ export const storyIt: Record<keyof typeof storyEn, string> = {
   "story.text": "Testo",
   "story.textHint": "Lascia una riga vuota per iniziare un nuovo paragrafo.",
   "story.useView": "Usa la vista attuale della mappa",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Mentre un capitolo è aperto, Livelli della mappa imposta i livelli che mostra.",
   "story.moveUp": "Sposta su",
   "story.moveDown": "Sposta giù",

@@ -1,6 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
-import { GeofabrikClient, regionsCovering, regionsHolding } from "../src/gateway/geofabrik.client";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { createHash } from "node:crypto";
+import { mkdtemp, readFile, rm, writeFile, utimes } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  GeofabrikClient,
+  mirrorFolders,
+  parseListing,
+  regionsCovering,
+  regionsHolding,
+} from "../src/gateway/geofabrik.client";
+import { extractVia } from "../src/geodata/geodata.service";
+import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
@@ -9,7 +20,15 @@ import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
 import { buildTiff } from "./support/tiff";
-import { areaQuery, osmBase, quarters, runtimeError, splitBox } from "../src/geodata/overpass-import";
+import {
+  areaQuery,
+  fetchArea,
+  MAX_FAILED_IN_A_ROW,
+  osmBase,
+  quarters,
+  runtimeError,
+  splitBox,
+} from "../src/geodata/overpass-import";
 import { bboxAreaKm2, geodataSettings } from "../src/geodata/settings";
 
 describe("geodata settings", () => {
@@ -63,6 +82,73 @@ describe("Overpass area fetch", () => {
       /^runtime error: Query timed out/,
     );
     expect(runtimeError("<osm/>")).toBeNull();
+  });
+
+  /** A client whose `run` fails for the tile numbers in `failing` (counted from 0, in asking order). */
+  function fakeClient(failing: (n: number) => boolean) {
+    let n = 0;
+    const run = vi.fn(async (_q: string, _s?: AbortSignal, onAnswer?: (e: string) => void) => {
+      if (failing(n++)) throw new OverpassError("Overpass answered 503", 503);
+      onAnswer?.("https://a.test/api/interpreter");
+      return '<osm><meta osm_base="2026-12-01T00:00:00Z"/></osm>';
+    });
+    return { run } as unknown as OverpassClient & { run: typeof run };
+  }
+
+  async function fetchOpts(dir: string, keepGoing: boolean) {
+    return {
+      tileKm: 3,
+      minTileKm: 0.5,
+      queryTimeoutS: 60,
+      maxBytes: 1_000_000,
+      cacheDir: join(dir, "cache"),
+      cacheDays: 7,
+      endpoint: "https://a.test/api/interpreter",
+      keepGoing,
+    };
+  }
+
+  it("lists the tiles no server gave and keeps the others when asked to keep going", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const box: [number, number, number, number] = [7, 50, 7.08, 50.05]; // 2 × 2 tiles
+      const client = fakeClient((n) => n === 1);
+      const r = await fetchArea(client, box, join(dir, "work"), await fetchOpts(dir, true));
+      expect(r.files).toHaveLength(3);
+      expect(r.missing).toEqual([
+        splitBox(box, 3)[1]!
+          .map((v) => v.toFixed(5))
+          .join(","),
+      ]);
+      expect(r.servers).toEqual(["https://a.test/api/interpreter"]);
+      // Without keepGoing the first failed tile fails the whole fetch.
+      await expect(
+        fetchArea(
+          fakeClient((n) => n === 0),
+          box,
+          join(dir, "work2"),
+          {
+            ...(await fetchOpts(dir, false)),
+            cacheDir: join(dir, "cache2"),
+          },
+        ),
+      ).rejects.toThrow(/503/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("gives up when tiles fail one after the other", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ovp-"));
+    try {
+      const client = fakeClient(() => true);
+      await expect(
+        fetchArea(client, [7, 50, 7.2, 50.1], join(dir, "work"), await fetchOpts(dir, true)),
+      ).rejects.toThrow(/503/);
+      expect(client.run).toHaveBeenCalledTimes(MAX_FAILED_IN_A_ROW);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });
 
@@ -143,6 +229,227 @@ describe("Geofabrik regions", () => {
     await expect(client.regions([6.9, 50.8, 7.1, 50.9])).rejects.toThrow(
       /download\.geofabrik\.de\) cannot be reached from this server \(ECONNREFUSED\)\. Check the server's network/,
     );
+  });
+});
+
+describe("OpenStreetMap files from another server when Geofabrik cannot give them", () => {
+  const GF = "https://download.geofabrik.de";
+  const FR = "https://download.openstreetmap.fr/extracts";
+  const listing = (...hrefs: string[]) =>
+    `<html><body>${hrefs.map((h) => `<a href="${h}">${h}</a>`).join("\n")}</body></html>`;
+  const cyprus = {
+    id: "cyprus",
+    name: "Cyprus",
+    parent: "europe",
+    pbfUrl: `${GF}/europe/cyprus-latest.osm.pbf`,
+    bboxKm2: 1,
+  };
+  const client = (dir: string, fetchImpl: typeof fetch, mirrors = [FR]) =>
+    new GeofabrikClient({
+      baseUrl: GF,
+      mirrors,
+      dir,
+      cacheDays: 7,
+      maxBytes: 1e6,
+      timeoutMs: 1000,
+      fetchImpl,
+    });
+
+  it("reads a mirror's folder listing", () => {
+    const l = parseListing(
+      listing(
+        "../",
+        "germany/",
+        "israel_and_palestine-latest.osm.pbf",
+        "israel_and_palestine.osm.pbf.md5",
+        "x?C=N",
+      ),
+    );
+    expect([...l.files]).toEqual([["israelandpalestine", "israel_and_palestine-latest.osm.pbf"]]);
+    expect(l.folders).toEqual(["germany"]);
+  });
+
+  it("looks in the same folders as on Geofabrik first, then the ones above", () => {
+    expect(mirrorFolders("europe/germany/berlin-latest.osm.pbf")).toEqual(["europe/germany", "europe", ""]);
+    expect(mirrorFolders("australia-oceania/fiji-latest.osm.pbf")).toEqual(["oceania", ""]);
+  });
+
+  it("downloads the region from the mirror when Geofabrik is down, and says where it came from", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string) => {
+        asked.push(url);
+        if (url.startsWith(GF)) return new Response("down", { status: 503 });
+        if (url === `${FR}/europe/`) return new Response(listing("cyprus-latest.osm.pbf"), { status: 200 });
+        if (url === `${FR}/europe/cyprus-latest.osm.pbf`) return new Response("PBF", { status: 200 });
+        return new Response("no", { status: 404 });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl).download(cyprus);
+      expect(got.url).toBe(`${FR}/europe/cyprus-latest.osm.pbf`);
+      expect(await readFile(got.path, "utf8")).toBe("PBF");
+      // Read again from the data volume, still naming the mirror.
+      const again = await client(dir, fetchImpl).download(cyprus);
+      expect(again.url).toBe(got.url);
+      expect(asked.filter((u) => u.endsWith(".pbf"))).toHaveLength(2);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("finds a region a mirror keeps in another folder, and names every server when none has it", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const ca = {
+        ...cyprus,
+        id: "us/california",
+        name: "California",
+        pbfUrl: `${GF}/north-america/us/california-latest.osm.pbf`,
+      };
+      const fetchImpl = (async (url: string) => {
+        if (url.startsWith(GF)) return new Response("down", { status: 502 });
+        if (url === `${FR}/north-america/`)
+          return new Response(listing("us-west/", "canada/"), { status: 200 });
+        if (url === `${FR}/north-america/us-west/`)
+          return new Response(listing("california-latest.osm.pbf"), { status: 200 });
+        if (url.endsWith("california-latest.osm.pbf")) return new Response("CA", { status: 200 });
+        return new Response("no", { status: 404 });
+      }) as unknown as typeof fetch;
+      expect((await client(dir, fetchImpl).download(ca)).url).toBe(
+        `${FR}/north-america/us-west/california-latest.osm.pbf`,
+      );
+      await expect(client(dir, fetchImpl).download(cyprus)).rejects.toThrow(
+        /No server gave the OpenStreetMap file of Cyprus\. download\.geofabrik\.de: Geofabrik answered 502\. download\.openstreetmap\.fr has no file for Cyprus/,
+      );
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("does not ask another server for a file that is too large", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string) => {
+        asked.push(url);
+        return new Response("x", { status: 200, headers: { "content-length": "999999999" } });
+      }) as unknown as typeof fetch;
+      await expect(client(dir, fetchImpl).download(cyprus)).rejects.toMatchObject({ status: 413 });
+      expect(asked.filter((u) => u.endsWith(".pbf"))).toEqual([cyprus.pbfUrl]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("continues a download that broke off, and keeps it when the checksum matches", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const whole = "ABCDEFGHIJ";
+      const md5 = createHash("md5").update(whole).digest("hex");
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string, init?: RequestInit) => {
+        const h = new Headers(init?.headers);
+        asked.push(`${url} ${h.get("Range") ?? ""} ${h.get("If-Range") ?? ""}`.trim());
+        if (url.endsWith(".md5")) return new Response(`${md5}  cyprus-latest.osm.pbf\n`, { status: 200 });
+        if (h.get("Range") === "bytes=4-" && h.get("If-Range") === '"v1"')
+          return new Response(whole.slice(4), {
+            status: 206,
+            headers: { "content-range": "bytes 4-9/10", etag: '"v1"' },
+          });
+        // The first answer announces 10 bytes but ends after 4.
+        return new Response(whole.slice(0, 4), {
+          status: 200,
+          headers: { "content-length": "10", etag: '"v1"' },
+        });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl).download(cyprus);
+      expect(await readFile(got.path, "utf8")).toBe(whole);
+      expect(await readFile(`${got.path}.md5`, "utf8")).toContain(md5);
+      expect(asked.filter((a) => a.includes(".pbf ") || a.endsWith(".pbf"))).toEqual([
+        cyprus.pbfUrl,
+        `${cyprus.pbfUrl} bytes=4- "v1"`,
+      ]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps no file whose checksum does not match, and asks the next server", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string) => {
+        asked.push(url);
+        if (url.startsWith(GF) && url.endsWith(".md5"))
+          return new Response(`${"0".repeat(32)}  x\n`, { status: 200 });
+        if (url.startsWith(GF)) return new Response("DAMAGED", { status: 200 });
+        if (url === `${FR}/europe/`) return new Response(listing("cyprus-latest.osm.pbf"), { status: 200 });
+        if (url.endsWith(".md5")) return new Response("no", { status: 404 });
+        if (url === `${FR}/europe/cyprus-latest.osm.pbf`) return new Response("GOOD", { status: 200 });
+        return new Response("no", { status: 404 });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl).download(cyprus);
+      expect(got.url).toBe(`${FR}/europe/cyprus-latest.osm.pbf`);
+      expect(await readFile(got.path, "utf8")).toBe("GOOD");
+      // Geofabrik's file was fetched twice (it may have changed meanwhile), then the mirror's.
+      expect(asked.filter((u) => u === cyprus.pbfUrl)).toHaveLength(2);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("uses an older copy of Geofabrik's region list when Geofabrik cannot give it", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const index = {
+        features: [
+          {
+            properties: { id: "cyprus", name: "Cyprus", urls: { pbf: cyprus.pbfUrl } },
+            geometry: {
+              type: "Polygon",
+              coordinates: [
+                [
+                  [32, 34],
+                  [35, 34],
+                  [35, 36],
+                  [32, 36],
+                  [32, 34],
+                ],
+              ],
+            },
+          },
+        ],
+      };
+      const file = join(dir, "index-v1.json");
+      await writeFile(file, JSON.stringify(index));
+      const old = new Date(Date.now() - 30 * 86_400_000);
+      await utimes(file, old, old);
+      const fetchImpl = (async () => new Response("down", { status: 503 })) as unknown as typeof fetch;
+      expect((await client(dir, fetchImpl).regions([33, 35, 33.5, 35.2])).map((r) => r.id)).toEqual([
+        "cyprus",
+      ]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("records which server gave each region", () => {
+    const regions = [{ name: "Lebanon" }, { name: "Cyprus" }];
+    expect(
+      extractVia(regions, [`${GF}/asia/lebanon-latest.osm.pbf`, `${GF}/europe/cyprus-latest.osm.pbf`], GF),
+    ).toBe("Geofabrik: Lebanon, Cyprus");
+    expect(
+      extractVia(regions, [`${GF}/asia/lebanon-latest.osm.pbf`, `${FR}/europe/cyprus-latest.osm.pbf`], GF),
+    ).toBe("Geofabrik: Lebanon; download.openstreetmap.fr: Cyprus");
+  });
+
+  it("asks OpenStreetMap France by default, or the servers set, or none", () => {
+    expect(geodataSettings({}).extractMirrors).toEqual([FR]);
+    expect(
+      geodataSettings({ MOBSIMLAB_OSM_EXTRACT_MIRRORS: "https://a.test/x/, https://b.test" }).extractMirrors,
+    ).toEqual(["https://a.test/x", "https://b.test"]);
+    expect(geodataSettings({ MOBSIMLAB_OSM_EXTRACT_MIRRORS: "none" }).extractMirrors).toEqual([]);
+    expect(() => geodataSettings({ MOBSIMLAB_OSM_EXTRACT_MIRRORS: "http://a.test" })).toThrow();
   });
 });
 

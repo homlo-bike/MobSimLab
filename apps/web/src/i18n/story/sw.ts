@@ -24,7 +24,6 @@ export const storySw: Record<keyof typeof storyEn, string> = {
   "story.text": "Maandishi",
   "story.textHint": "Acha mstari mtupu kuanza aya mpya.",
   "story.useView": "Tumia mwonekano wa ramani uliopo sasa",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Sura ikiwa wazi, Tabaka za ramani huamua tabaka inazoonyesha.",
   "story.moveUp": "Panda juu",
   "story.moveDown": "Shuka chini",

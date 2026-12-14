@@ -7,11 +7,13 @@ export const areaIt = {
   "aw.search": "Cerca un luogo per spostare la mappa, ad esempio Homs",
   "aw.tools": "Strumenti di disegno",
   "aw.draw": "Disegna poligono",
-  "aw.osm": "OSM region",
+  "aw.edit": "Modifica punti",
+  "aw.pan": "Sposta",
   "aw.hint.draw":
     "Fai clic per aggiungere vertici. Fai clic sul primo vertice o premi Invio per chiudere il poligono. Backspace rimuove l’ultimo vertice.",
   "aw.hint.edit":
     "Fai clic su un poligono per selezionarlo. Trascina un vertice per spostarlo, trascina un punto medio per aggiungere un vertice, fai doppio clic su un vertice per rimuoverlo.",
+  "aw.hint.pan": "Trascina per spostare la mappa. Fai clic su un poligono per selezionarlo.",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Download stimato",
   "aw.mb": "{mb} MB",

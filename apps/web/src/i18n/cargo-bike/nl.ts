@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (nl). */
 export const cargoBikeNl = {
-  "plugin.cargo-bike.tab": "E-mobiliteit",
+  "plugin.cargo-bike.tab": "Bakfiets",
   "drawing.cargo-bike": "bakfietsrit",
-  "cb.title": "E-mobiliteit",
+  "cb.title": "Bakfiets",
   "cb.intro":
     "Hoe ver een elektrische driewielbakfiets op één acculading heen en terug komt, over de heuvels en bij voorkeur over fietspaden, en wat hij bespaart ten opzichte van een auto.",
   "cb.view.trip": "Rit",

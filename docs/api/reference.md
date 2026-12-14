@@ -443,6 +443,8 @@ Body (JSON):
 | `projects` | object[] | yes |  |
 | `runsPerDay` | integer \\| null | yes |  |
 | `computeMinutesPerDay` | integer \\| null | yes |  |
+| `teams` | string[] | no |  |
+| `model` | string \\| null | no |  |
 
 Answer `200` (application/json): OK.
 
@@ -673,7 +675,7 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `before` | query | string | no |  |
 | `since` | query | string | no |  |
 
-Answer `200` (application/json): `{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents }`.
+Answer `200` (application/json): `{ messages, hasOlder, changes, now, agents, participants, shared, canShare, canWriteShared, canUseAgents, summary }`; `summary` is the shared tab's running summary or null, `agentSummaries` the own summary of each of the caller's agent sessions by id.
 
 ### `POST /api/projects/{id}/agent-chat`
 
@@ -750,6 +752,48 @@ Body (JSON):
 | `shared` | boolean | yes |  |
 
 Answer `200` (application/json): `{ shared }`.
+
+### `PUT /api/projects/{id}/agent-chat/summary`
+
+Write the running summary of the shared tab
+
+A short text standing for the older messages, which agents read instead of them. It keeps the messages it covers; the first summary covers up to the newest message. Needs the right to write in the shared tab.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `text` | string | yes |  |
+| `agent` | string | no |  |
+
+Answer `200` (application/json): `{ summary }`.
+
+### `PUT /api/projects/{id}/agent-chat/summary-keeper`
+
+Choose the agent that keeps the shared summary
+
+Project Owners. Each one of the project's agent sessions, or null. The fallback keeps it while the keeper is gone or idle for 30 minutes; with neither available, no agent writes it. Only the agent keeping it writes the shared summary among the agents.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `keeper` | string \\| null | yes |  |
+| `fallback` | string \\| null | yes |  |
+
+Answer `200` (application/json): `{ summaryKeeper, summaryFallback }`.
 
 ## AI agents: OAuth
 
@@ -1628,6 +1672,20 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/geodata/check`
+
+Check that the current imports are whole
+
+Lists, per current import, the pieces it could not get when it ran, and whether its kept map file and its rows and elevation tiles in the database are all there.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `POST /api/projects/{id}/geodata/dem`
 
 Start a Copernicus GLO-30 elevation import
@@ -1658,6 +1716,26 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `accuracy` | query | number | no |  |
 
 Body: `application/octet-stream`.
+
+Answer `201` (application/json): OK.
+
+### `POST /api/projects/{id}/geodata/fetch-missing`
+
+Get again what the current import is missing
+
+Runs the current OpenStreetMap or elevation import again; what it already had comes from the download caches, so only the missing pieces are downloaded. Refused (409) for an uploaded file.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `kind` | "osm" \\| "dem" | yes |  |
 
 Answer `201` (application/json): OK.
 
@@ -2892,7 +2970,7 @@ Answer `200` (application/json): OK.
 
 Start a run on the background worker
 
-Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run. `{ kind: "simulation", network, params, plan, simulation, scenario }` for a simulation of the Sim Lab: one period or every simulation year, day type and the whole service day, with the checks asked for.
+Body: `{ kind: "capacity", network, params, sweep }`, where `network` is `{ kind: "example" }` or `{ kind: "files", topology, topologyName, lines, linesName }`; or `{ kind: "road", params, scenario }` for the road simulation; or `{ kind: "calendar", network, params, plan }` for many years, a date or a row of dates. `{ kind: "demand", bundle, values, summary }` for the demand model. `{ kind: "line_design", params }` for street lines and headways designed from a demand run.
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -2928,13 +3006,6 @@ Body (JSON):
 | *one of, form 5* | | | |
 | `kind` | "line_design" | yes |  |
 | `params` | object | yes |  |
-| *one of, form 6* | | | |
-| `kind` | "simulation" | yes |  |
-| `network` | object \\| object \\| null | yes |  |
-| `params` | object | yes |  |
-| `plan` | object | yes |  |
-| `simulation` | object | yes |  |
-| `scenario` | object \\| null | yes |  |
 
 Answer `201` (application/json): OK.
 
@@ -2966,7 +3037,7 @@ Answer `200` (application/json): OK.
 
 ### `POST /api/projects/{id}/simulation-runs/{runId}/cancel`
 
-Stop a queued, running or paused run
+Stop a queued or running run
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -3011,35 +3082,6 @@ Body (JSON):
 
 Answer `200` (application/json): The scenarios made and the scenarios drawing's new version.
 
-### `GET /api/projects/{id}/simulation-runs/{runId}/parts/{part}`
-
-A saved part of a simulation's replay
-
-The movement of a day type (`movement-<day type>`) or a street peak's replay (`road-<peak>`): gzipped JSON, sent with `Content-Encoding: gzip`.
-
-Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
-
-| Parameter | In | Type | Required | About |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | yes |  |
-| `runId` | path | string | yes |  |
-| `part` | path | string | yes |  |
-
-Answer `200` (application/octet-stream): OK.
-
-### `POST /api/projects/{id}/simulation-runs/{runId}/pause`
-
-Pause a simulation after the step it is on
-
-Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
-
-| Parameter | In | Type | Required | About |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | yes |  |
-| `runId` | path | string | yes |  |
-
-Answer `200` (application/json): OK.
-
 ### `GET /api/projects/{id}/simulation-runs/{runId}/replay`
 
 The replay of a road run
@@ -3058,19 +3100,6 @@ Answer `200` (application/octet-stream): OK.
 ### `POST /api/projects/{id}/simulation-runs/{runId}/rerun`
 
 Run a saved run again with the same network and settings, replacing its result
-
-Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
-
-| Parameter | In | Type | Required | About |
-| --- | --- | --- | --- | --- |
-| `id` | path | string | yes |  |
-| `runId` | path | string | yes |  |
-
-Answer `200` (application/json): OK.
-
-### `POST /api/projects/{id}/simulation-runs/{runId}/resume`
-
-Resume a paused simulation with its next step
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 

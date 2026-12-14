@@ -7,6 +7,11 @@ export const workspaceUiZu = {
   "checks.title": "Ukuhlola kwazo zonke izindlela",
   "checks.none":
     "Akukho okokuhlola okwamanje. Dweba ulayini, ujantshi noma idepho, ukuhlola kwakho kuzovela lapha.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "njengoba bekunjalo ekuvulweni kokugcina",
   "checks.ruleDetail": "Umthetho: {rule} · {cite}",
   "checkRule.stop_spacing": "Ibanga phakathi kwezitobhi",
@@ -69,6 +74,6 @@ export const workspaceUiZu = {
   "settings.server.connect": "Xhuma",
   "settings.server.note":
     "Uhlelo luhlola iseva futhi lubuze ngaphambi kokushintsha. Amaphrojekthi akule khompyutha ahlala lapha: wahambise ngokuwagcina njengamafayela e-.mslab. Ungabuyela kuZilungiselelo zohlelo (⌘, noma Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -195,6 +195,8 @@ const STATION_STATUSES = [
   "hospital",
   "university",
   "stadium",
+  "closed",
+  "under_construction",
 ] as const;
 const schematic = z.looseObject({
   origin: point.optional(),
@@ -524,7 +526,7 @@ const otherProjects = z.looseObject({
 
 /**
  * The story map (#290): chapters shown one after the other to present the project, each with its title, its
- * text, the map view it moves to (if it has one) and the map layer list it shows (as the Map layers panel keeps it).
+ * text, the map view it moves to and the map layer list it shows (as the Map layers panel keeps it).
  */
 const story = z.looseObject({
   chapters: z
@@ -533,15 +535,12 @@ const story = z.looseObject({
         id: z.string().min(1).max(64),
         title: z.string().max(200),
         text: z.string().max(5000),
-        // Absent: the chapter leaves the map where it is.
-        view: z
-          .looseObject({
-            center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
-            zoom: z.number().min(0).max(24),
-            bearing: z.number().min(-360).max(360),
-            pitch: z.number().min(0).max(85),
-          })
-          .optional(),
+        view: z.looseObject({
+          center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+          zoom: z.number().min(0).max(24),
+          bearing: z.number().min(-360).max(360),
+          pitch: z.number().min(0).max(85),
+        }),
         layers: z.looseObject({}),
       }),
     )
@@ -606,4 +605,31 @@ export const MAX_DRAWING_BYTES = 8 * 1024 * 1024;
 /** Purpose: whether a string names a drawing kind. */
 export function isDrawingKind(kind: string): kind is DrawingKind {
   return Object.hasOwn(DRAWING_KINDS, kind);
+}
+
+/** Purpose: JSON text of a value with every object's keys in order, so two documents compare by content. */
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v && typeof v === "object")
+    return `{${Object.keys(v)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`)
+      .join(",")}}`;
+  return JSON.stringify(v);
+}
+
+/**
+ * Purpose: whether two drawing documents hold the same content, whatever the order of their keys (the database
+ * keeps a document's keys in an order of its own). Inputs: the saved document and the one sent, as JSON values.
+ */
+export function sameDocument(saved: unknown, sent: unknown): boolean {
+  return canonical(saved) === canonical(JSON.parse(JSON.stringify(sent ?? null)));
+}
+
+/** Purpose: a schematic document without the project card's picture, to compare the planner's edits only. */
+export function withoutThumb(doc: unknown): unknown {
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return doc;
+  const rest: Record<string, unknown> = { ...(doc as Record<string, unknown>) };
+  delete rest.thumb;
+  return rest;
 }

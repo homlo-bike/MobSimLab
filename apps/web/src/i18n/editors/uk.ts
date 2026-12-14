@@ -521,8 +521,6 @@ export const editorsUk = {
   "rail.takeover.mode": "Вид транспорту",
   "rail.takeover.modeFromOsm": "Запропоновано за OSM, для кожної лінії",
   "rail.takeover.clickHint": "Клацніть по лінії на карті, щоб виключити або знову включити її.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Не в списку: ще {count} ліній (усі показано на карті).",
   "rail.takeover.button": "Взяти ({count})",
   "rail.takeover.done":
@@ -1808,6 +1806,16 @@ export const editorsUk = {
     "Усі намальовані лінії рухаються разом за одним годинником. Поїзди йдуть за планом, без випадкових затримок; транспорт вуличних ліній потрапляє в рух першого прогону тесту.",
   "capacity.replay.none": "Немає чого відтворювати: у цей період не працювала жодна лінія.",
   "capacity.replay.stopped": "Прогін зупинився раніше, тому з цього моменту поїзди стоять: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} перескакує вперед о {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} сходить зі свого маршруту о {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} їде швидше, ніж може, о {time}.",
+  "capacity.replayCheck.collision": "{vehicle} зіштовхуються о {time}.",
+  "capacity.replayCheck.appears": "{vehicle} з’являється нізвідки о {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} зникає з мапи о {time}.",
+  "capacity.replayCheck.fixed": "Виправлено у відтворенні.",
+  "capacity.replayCheck.notFixed": "Не виправлено: відтворення досі це показує.",
+  "capacity.replay.noServer":
+    "Відтворення обчислюється на сервері, тому статичний переглядач не може його показати.",
   "capacity.planned.title": "Транспорт за планом",
   "capacity.planned.note":
     "Тест ще не запускали. Кожен транспортний засіб там, де його ставить розклад: у депо, на відстої на кінцевій або на маршруті. Потяги йдуть без затримок, транспорт вуличних ліній — у звичайному русі.",

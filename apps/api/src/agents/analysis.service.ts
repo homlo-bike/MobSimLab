@@ -1,10 +1,18 @@
 import { Injectable } from "@nestjs/common";
 import { ruleSettings, values } from "./values";
 import type { CoverageResult } from "../shared/walk-types";
-import { nearStopsNote, NetworkError, NetworkService } from "./network.service";
+import {
+  MAX_TILES,
+  nearStopsNote,
+  NetworkError,
+  NetworkService,
+  boxOfTiles,
+  walkPieces,
+} from "./network.service";
 import {
   clockS,
   HIGH_CAPACITY,
+  distanceM,
   type Line,
   type LonLat,
   modeDefaults,
@@ -373,6 +381,39 @@ export class AnalysisService {
     const reach = (minutes / 60) * settings.walk_speed_kmh * 1000;
     const area = this.studyArea(doc, reach);
     const cands = thin(candidates, 400);
+    const demand = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
+    const ask = (
+      existing: { id: string; lon: number; lat: number }[],
+      cs: { id: string; lon: number; lat: number }[],
+      studyArea: [number, number, number, number],
+      instance: boolean,
+    ) =>
+      JSON.stringify({
+        existing,
+        candidates: cs,
+        demand,
+        street_cells_m: 150,
+        study_area: studyArea,
+        limit_s: minutes * 60,
+        k,
+        min_spacing_m: minSpacing,
+        settings,
+        return_instance: instance,
+      });
+    const existing = doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat }));
+    const near = this.network.nearTiles(area, [...doc.stops, ...cands], reach);
+    if (near.length > MAX_TILES) {
+      const r = await this.suggestInPieces(doc, area, near, reach, existing, cands, minSpacing, k, ask);
+      return {
+        ...this.suggestionReport(r.raw, minutes, minSpacing, cands, doc),
+        pieces: r.pieces,
+        streets_loaded:
+          `The streets within walking reach of the stops and candidates span ${near.length} tiles, more than the ` +
+          `${MAX_TILES} loaded at once, so the area was measured in ${r.pieces} pieces: each counts the demand in ` +
+          "its own part and walks into the next part, so nothing is counted twice. Suggestions are picked from all " +
+          "pieces by the demand they add; a candidate's demand across a piece's edge counts in its own piece only.",
+      };
+    }
     const { graph: w, nearStops } = await this.network.walkGraphNear(
       area,
       [...doc.stops, ...cands],
@@ -381,26 +422,69 @@ export class AnalysisService {
       doc.project_id,
     );
     const r = JSON.parse(
-      await w.suggest_stops(
-        JSON.stringify({
-          existing: doc.stops.map((s) => ({ id: s.id, lon: s.lon, lat: s.lat })),
-          candidates: cands,
-          demand: o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null,
-          street_cells_m: 150,
-          study_area: area,
-          limit_s: minutes * 60,
-          k,
-          min_spacing_m: minSpacing,
-          settings,
-          return_instance: o.returnInstance ?? false,
-        }),
-      ),
+      await w.suggest_stops(ask(existing, cands, area, o.returnInstance ?? false)),
     ) as SuggestRaw;
     const streets = nearStopsNote(nearStops, reach);
     return {
       ...this.suggestionReport(r, minutes, minSpacing, cands, doc),
       ...(streets ? { streets_loaded: streets } : {}),
     };
+  }
+
+  /**
+   * Purpose: suggest_stop_locations over an area too large to load at once: the greedy choice in each piece
+   * (`walkPieces`), merged by the demand each suggestion adds. Greedy gains fall from one pick to the next, and
+   * pieces count disjoint demand, so taking the largest gains of all pieces in turn is the greedy choice over the
+   * whole area, apart from suggestions closer than the spacing across a piece's edge, which are skipped.
+   * Output: the merged result (no covering instance: too large for the exact solver) and the number of pieces.
+   */
+  private async suggestInPieces(
+    doc: ScenarioDoc,
+    area: [number, number, number, number],
+    near: [number, number][],
+    reach: number,
+    existing: { id: string; lon: number; lat: number }[],
+    cands: { id: string; lon: number; lat: number }[],
+    minSpacing: number,
+    k: number,
+    ask: (
+      existing: { id: string; lon: number; lat: number }[],
+      cs: { id: string; lon: number; lat: number }[],
+      studyArea: [number, number, number, number],
+      instance: boolean,
+    ) => string,
+  ): Promise<{ raw: SuggestRaw; pieces: number }> {
+    const pieces = walkPieces(area, near, reach);
+    const inBox = (b: [number, number, number, number]) => (p: { lon: number; lat: number }) =>
+      p.lon >= b[0] && p.lon <= b[2] && p.lat >= b[1] && p.lat <= b[3];
+    const merged: SuggestRaw = {
+      demand_kind: "",
+      total: 0,
+      covered_before: 0,
+      covered_after: 0,
+      suggestions: [],
+    };
+    const found: SuggestRaw["suggestions"] = [];
+    for (const piece of pieces) {
+      const cs = cands.filter(inBox(piece.core));
+      const box = boxOfTiles(piece.tiles);
+      const w = await this.network.pieceGraph(piece, "walk", doc.project_id);
+      const r = JSON.parse(
+        await w.suggest_stops(ask(existing.filter(inBox(box)), cs, piece.core, false)),
+      ) as SuggestRaw;
+      merged.demand_kind ||= r.demand_kind;
+      merged.total += r.total;
+      merged.covered_before += r.covered_before;
+      found.push(...r.suggestions);
+    }
+    found.sort((a, b) => b.gain - a.gain);
+    for (const s of found) {
+      if (merged.suggestions.length >= k) break;
+      if (merged.suggestions.some((c) => distanceM([c.lon, c.lat], [s.lon, s.lat]) < minSpacing)) continue;
+      merged.suggestions.push(s);
+    }
+    merged.covered_after = merged.covered_before + merged.suggestions.reduce((a, s) => a + s.gain, 0);
+    return { raw: merged, pieces: pieces.length };
   }
 
   private suggestionReport(

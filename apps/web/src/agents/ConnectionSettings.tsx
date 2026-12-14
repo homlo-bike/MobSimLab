@@ -13,6 +13,10 @@ interface Settings {
   projects: { projectId: string; name: string; access: Access }[];
   runsPerDay: number | null;
   computeMinutesPerDay: number | null;
+  /** Team names for team mentions in the agents chat, such as tram (migration 0041). */
+  teams?: string[];
+  /** The AI model shown after the agent's name, such as Gemini, or null (migration 0043). */
+  model?: string | null;
   used: { runs: number; computeMinutes: number };
 }
 
@@ -37,9 +41,12 @@ export function ConnectionSettings({
   connectionId,
   csrfToken,
   children,
+  onSaved,
 }: {
   connectionId: string;
   csrfToken: string;
+  /** Called after the settings are saved, so the list shows the new model. */
+  onSaved?: () => Promise<void> | void;
   /** What the window shows first in the settings, such as the name and what the connection is. */
   children?: ReactNode;
 }) {
@@ -48,6 +55,8 @@ export function ConnectionSettings({
   const [projects, setProjects] = useState<ProjectRow[]>([]);
   const [runs, setRuns] = useState("");
   const [minutes, setMinutes] = useState("");
+  const [teams, setTeams] = useState("");
+  const [model, setModel] = useState("");
   const [adding, setAdding] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,6 +66,8 @@ export function ConnectionSettings({
     setS(v);
     setRuns(v.runsPerDay === null ? "" : String(v.runsPerDay));
     setMinutes(v.computeMinutesPerDay === null ? "" : String(v.computeMinutesPerDay));
+    setTeams((v.teams ?? []).join(", "));
+    setModel(v.model ?? "");
   };
   useEffect(() => {
     let live = true;
@@ -107,9 +118,15 @@ export function ConnectionSettings({
         projects: s.projects.map((p) => ({ projectId: p.projectId, access: p.access })),
         runsPerDay: limit(runs),
         computeMinutesPerDay: limit(minutes),
+        teams: teams
+          .split(/[,\s]+/)
+          .map((x) => x.trim().replace(/^@/, ""))
+          .filter(Boolean),
+        model: model.trim() || null,
       });
       show(v);
       setStatus(t("agentx.saved"));
+      await onSaved?.();
     } catch (e) {
       setError(engineErrorText(e));
     }
@@ -243,6 +260,34 @@ export function ConnectionSettings({
         <p className="text-slate-600">
           {t("agentx.used", { runs: s.used.runs, minutes: s.used.computeMinutes })}
         </p>
+      </section>
+      <section aria-label={t("agentx.model")} className="space-y-2">
+        <h4 className="caps">{t("agentx.model")}</h4>
+        <input
+          className="input w-full max-w-md"
+          aria-label={t("agentx.model")}
+          maxLength={40}
+          placeholder="Gemini"
+          value={model}
+          onChange={(e) => {
+            setStatus(null);
+            setModel(e.target.value);
+          }}
+        />
+      </section>
+      <section aria-label={t("agentx.teams")} className="space-y-2">
+        <h4 className="caps">{t("agentx.teams")}</h4>
+        <p className="text-slate-600">{t("agentx.teamsHelp")}</p>
+        <input
+          className="input w-full max-w-md"
+          aria-label={t("agentx.teams")}
+          placeholder="tram, depots"
+          value={teams}
+          onChange={(e) => {
+            setStatus(null);
+            setTeams(e.target.value);
+          }}
+        />
       </section>
       {error && (
         <p role="alert" className="text-red-800">

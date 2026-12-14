@@ -28,7 +28,6 @@ import { pluginsUr } from "./plugins/ur";
 import { mapLayersUr } from "./map-layers/ur";
 import { otherProjectsUr } from "./other-projects/ur";
 import { storyUr } from "./story/ur";
-import { layoutUr } from "./layout/ur";
 import { streetPhotosUr } from "./street-photos/ur";
 import { pluginAdminUr } from "./plugin-admin/ur";
 import type { Messages } from "./en";
@@ -306,7 +305,7 @@ export const ur: Messages = {
   "drawing.regions": "علاقے",
 
   "tab.label": "منصوبہ",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "سمیولیٹر",
   "tab.create": "بنائیں",
   "tab.schematic": "خاکہ",
   "tab.gis": "GIS",
@@ -624,7 +623,7 @@ export const ur: Messages = {
   "print.intro": "منصوبے کے نام اور آج کی تاریخ کے ساتھ ایک رپورٹ۔",
   "print.include": "شامل کریں",
   "print.map": "نقشہ، جیسا ابھی دکھائی دے رہا ہے",
-  "print.mapHidden": "نقشہ شامل کرنے کے لیے Sim Lab، تخلیق یا GIS ٹیب کھولیں۔",
+  "print.mapHidden": "نقشہ شامل کرنے کے لیے سمیولیٹر، تخلیق یا GIS ٹیب کھولیں۔",
   "print.tables": "لاگت کی جدولیں",
   "print.pdfHint":
     "PDF محفوظ کرنے کے لیے کھلنے والے ڈائیلاگ میں پرنٹر کے طور پر “PDF کے طور پر محفوظ کریں” چنیں۔",
@@ -661,6 +660,5 @@ export const ur: Messages = {
   ...mapLayersUr,
   ...otherProjectsUr,
   ...storyUr,
-  ...layoutUr,
   ...pluginAdminUr,
 };

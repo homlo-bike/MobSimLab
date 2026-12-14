@@ -22,7 +22,6 @@ export const storyZh: Record<keyof typeof storyEn, string> = {
   "story.text": "文字",
   "story.textHint": "空一行即开始新段落。",
   "story.useView": "使用当前地图视图",
-  "story.clearView": "Clear map view",
   "story.layersHint": "章节打开时，“地图图层”决定它显示哪些图层。",
   "story.moveUp": "上移",
   "story.moveDown": "下移",

@@ -497,8 +497,6 @@ export const editorsDe = {
   "rail.takeover.modeFromOsm": "Aus OSM vorgeschlagen, je Strecke",
   "rail.takeover.clickHint":
     "Klicken Sie auf eine Strecke in der Karte, um sie aus- oder wieder einzuschließen.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Nicht aufgeführt: {count} weitere Strecken (alle in der Karte gezeigt).",
   "rail.takeover.button": "Übernehmen ({count})",
   "rail.takeover.done":
@@ -1780,6 +1778,16 @@ export const editorsDe = {
   "capacity.replay.none": "Es gibt nichts wiederzugeben: Im Zeitraum ist keine Linie gefahren.",
   "capacity.replay.stopped":
     "Der Lauf wurde vorzeitig angehalten, daher stehen die Züge ab dann still: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} springt um {time} nach vorn.",
+  "capacity.replayCheck.offPath": "{vehicle} verlässt um {time} seine Strecke.",
+  "capacity.replayCheck.tooFast": "{vehicle} fährt um {time} schneller, als es kann.",
+  "capacity.replayCheck.collision": "{vehicle} stoßen um {time} zusammen.",
+  "capacity.replayCheck.appears": "{vehicle} taucht um {time} aus dem Nichts auf.",
+  "capacity.replayCheck.vanishes": "{vehicle} verschwindet um {time} von der Karte.",
+  "capacity.replayCheck.fixed": "In der Wiedergabe behoben.",
+  "capacity.replayCheck.notFixed": "Nicht behoben: die Wiedergabe zeigt es noch.",
+  "capacity.replay.noServer":
+    "Die Wiedergabe wird auf dem Server berechnet, daher kann der statische Viewer sie nicht zeigen.",
   "capacity.planned.title": "Fahrzeuge nach Plan",
   "capacity.planned.note":
     "Es ist noch kein Test gelaufen. Jedes Fahrzeug ist dort, wo der Fahrplan es vorsieht: im Depot abgestellt, in der Wendezeit wartend oder auf seiner Strecke. Züge fahren ohne Verspätungen, Busse mit dem üblichen Verkehr.",

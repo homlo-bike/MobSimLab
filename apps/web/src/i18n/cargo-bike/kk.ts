@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (kk). */
 export const cargoBikeKk = {
-  "plugin.cargo-bike.tab": "Электр мобильділігі",
+  "plugin.cargo-bike.tab": "Жүк велосипеді",
   "drawing.cargo-bike": "жүк велосипедімен сапар",
-  "cb.title": "Электр мобильділігі",
+  "cb.title": "Жүк велосипеді",
   "cb.intro":
     "Электр жүк үшдөңгелегі бір зарядпен көтерілістерді ескеріп, велосипед жолақтарын таңдай отырып қаншалықты алысқа барып қайта алады және көлікпен салыстырғанда қанша үнемдейді.",
   "cb.view.trip": "Сапар",

@@ -29,7 +29,6 @@ function detail(over: Partial<RunDetail> = {}): RunDetail {
     verdict: null,
     error: null,
     cancelRequested: false,
-    pauseRequested: false,
     createdBy: { id: "u1", displayName: "Ana" },
     createdAt: "2026-11-16T07:00:00.000Z",
     startedAt: null,

@@ -7,6 +7,11 @@ export const workspaceUiUz = {
   "checks.title": "Barcha rejimlar tekshiruvlari",
   "checks.none":
     "Hozircha tekshiradigan narsa yoʻq. Liniya, temir yoʻl yoki depo chizing, uning tekshiruvlari shu yerda chiqadi.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "oxirgi marta ochilgandagidek",
   "checks.ruleDetail": "Qoida: {rule} · {cite}",
   "checkRule.stop_spacing": "Bekatlar oralig‘i",
@@ -69,6 +74,6 @@ export const workspaceUiUz = {
   "settings.server.connect": "Ulash",
   "settings.server.note":
     "Ilova serverni tekshiradi va almashtirishdan oldin soʻraydi. Shu kompyuterdagi loyihalar shu yerda qoladi: ularni .mslab fayllari sifatida saqlab koʻchiring. Ilova sozlamalarida (⌘, yoki Ctrl+,) qaytishingiz mumkin.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

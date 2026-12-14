@@ -7,6 +7,11 @@ export const workspaceUiRu = {
   "checks.title": "Проверки всех режимов",
   "checks.none":
     "Пока нечего проверять. Нарисуйте линию, железную дорогу или депо, и проверки появятся здесь.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",
@@ -69,6 +74,6 @@ export const workspaceUiRu = {
   "settings.server.connect": "Подключить",
   "settings.server.note":
     "Приложение проверит сервер и спросит перед переключением. Проекты на этом компьютере останутся здесь: переносите их, сохраняя как файлы .mslab. Вернуться можно в Настройках приложения (⌘, или Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

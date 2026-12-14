@@ -24,7 +24,6 @@ export const storyFa: Record<keyof typeof storyEn, string> = {
   "story.text": "متن",
   "story.textHint": "برای شروع بند تازه یک خط خالی بگذارید.",
   "story.useView": "استفاده از نمای فعلی نقشه",
-  "story.clearView": "Clear map view",
   "story.layersHint": "تا وقتی فصلی باز است، لایه‌های نقشه تعیین می‌کند چه لایه‌هایی نشان داده شود.",
   "story.moveUp": "بالا",
   "story.moveDown": "پایین",

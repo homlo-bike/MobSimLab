@@ -7,6 +7,11 @@ export const workspaceUiUk = {
   "checks.title": "Перевірки всіх режимів",
   "checks.none":
     "Поки що нічого перевіряти. Намалюйте лінію, залізницю або депо, і перевірки з’являться тут.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "станом на останнє відкриття",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Відстань між зупинками",
@@ -69,6 +74,6 @@ export const workspaceUiUk = {
   "settings.server.connect": "Під’єднати",
   "settings.server.note":
     "Застосунок перевірить сервер і запитає перед перемиканням. Проєкти на цьому комп’ютері залишаться тут: переносьте їх, зберігаючи як файли .mslab. Повернутися можна в Налаштуваннях застосунку (⌘, або Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -28,7 +28,6 @@ import { pluginsTa } from "./plugins/ta";
 import { mapLayersTa } from "./map-layers/ta";
 import { otherProjectsTa } from "./other-projects/ta";
 import { storyTa } from "./story/ta";
-import { layoutTa } from "./layout/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -308,7 +307,7 @@ export const ta: Messages = {
   "drawing.regions": "பகுதிகள்",
 
   "tab.label": "திட்டம்",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "உருவகப்படுத்தி",
   "tab.create": "உருவாக்கு",
   "tab.schematic": "வரைபடத் திட்டம்",
   "tab.gis": "GIS",
@@ -631,7 +630,7 @@ export const ta: Messages = {
   "print.intro": "திட்டப் பெயரும் இன்றைய தேதியும் கொண்ட அறிக்கை.",
   "print.include": "சேர்",
   "print.map": "வரைபடம், இப்போது தெரிவது போல",
-  "print.mapHidden": "வரைபடத்தைச் சேர்க்க Sim Lab, உருவாக்கு அல்லது GIS தாவலைத் திறக்கவும்.",
+  "print.mapHidden": "வரைபடத்தைச் சேர்க்க சிமுலேட்டர், உருவாக்கு அல்லது GIS தாவலைத் திறக்கவும்.",
   "print.tables": "செலவு அட்டவணைகள்",
   "print.pdfHint":
     "PDF சேமிக்க, திறக்கும் உரையாடலில் அச்சுப்பொறியாக “PDF ஆகச் சேமி” என்பதைத் தேர்ந்தெடுக்கவும்.",
@@ -668,6 +667,5 @@ export const ta: Messages = {
   ...mapLayersTa,
   ...otherProjectsTa,
   ...storyTa,
-  ...layoutTa,
   ...pluginAdminTa,
 };

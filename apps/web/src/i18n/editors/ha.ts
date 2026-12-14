@@ -480,8 +480,6 @@ export const editorsHa = {
   "rail.takeover.mode": "Yanayi",
   "rail.takeover.modeFromOsm": "Da OSM ta ba da shawara, kowane layi",
   "rail.takeover.clickHint": "Danna layi a taswira don cire shi ko sake sa shi.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Ba a jera ba: ƙarin layuka {count} (duk a taswira).",
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":
@@ -1741,6 +1739,16 @@ export const editorsHa = {
   "capacity.replay.none": "Babu abin da za a sake kunnawa: babu layin da ya yi aiki a wannan lokaci.",
   "capacity.replay.stopped":
     "Zagayen ya tsaya da wuri, don haka jiragen ƙasa suna tsaye tun daga lokacin: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} ya yi tsalle gaba da {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} ya bar hanyarsa da {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} yana gudu fiye da yadda zai iya da {time}.",
+  "capacity.replayCheck.collision": "{vehicle} sun yi karo da juna da {time}.",
+  "capacity.replayCheck.appears": "{vehicle} ya bayyana daga babu inda da {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} ya ɓace daga taswira da {time}.",
+  "capacity.replayCheck.fixed": "An gyara a sake kunnawa.",
+  "capacity.replayCheck.notFixed": "Ba a gyara ba: sake kunnawa yana nuna shi har yanzu.",
+  "capacity.replay.noServer":
+    "Ana lissafa sake kunnawa a kan uwar garken, don haka mai duba na tsaye ba zai iya nuna shi ba.",
   "capacity.planned.title": "Motoci kamar yadda aka tsara",
   "capacity.planned.note":
     "Har yanzu ba a gudanar da gwaji ba. Kowace mota tana inda jadawali ya sanya ta: a tsaye a ma'ajiyarta, tana jira a tasha ta ƙarshe ko a kan hanyarta. Jiragen ƙasa suna tafiya ba tare da jinkiri ba, motocin layukan titi tare da cunkoson da aka saba.",

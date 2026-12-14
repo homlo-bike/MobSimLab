@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (vi). */
 export const cargoBikeVi = {
-  "plugin.cargo-bike.tab": "Di chuyển điện",
+  "plugin.cargo-bike.tab": "Xe đạp chở hàng",
   "drawing.cargo-bike": "chuyến xe đạp chở hàng",
-  "cb.title": "Di chuyển điện",
+  "cb.title": "Xe đạp chở hàng",
   "cb.intro":
     "Xe ba bánh chở hàng chạy điện đi và về được bao xa với một lần sạc, qua dốc và ưu tiên làn xe đạp, và tiết kiệm bao nhiêu so với ô tô.",
   "cb.view.trip": "Chuyến đi",

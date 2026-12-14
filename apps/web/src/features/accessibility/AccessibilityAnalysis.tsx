@@ -1,6 +1,4 @@
-import { AddPointIcon } from "../../shell/icons";
-import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { MapToolButton, MapToolGroup } from "../../map/MapTools";
+import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatInt, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -31,34 +29,23 @@ import {
 } from "./mapLayer";
 import {
   accessWalk,
-  type AccessPoint,
   type AccessZone,
   accessZones,
   type DestinationsDoc,
+  destinationsFromGeoJson,
   gains,
   type Kind,
   kindsOf,
   LIMITS_MIN,
   type LimitIndex,
-  mergedDestinations,
-  POINT_CATEGORIES,
-  type PointCategory,
   type Reached,
   totals,
-  ZONE_KINDS,
   type ZoneKind,
 } from "./model";
 import { reachedOnNetwork } from "./run";
 
-/**
- * The `demand` drawing with the destinations: uploaded ones, points added on the map, and the OpenStreetMap kinds
- * chosen for access to opportunities (all when absent).
- */
-export type DemandWithDestinations = DemandDoc & {
-  destinations?: DestinationsDoc;
-  accessPoints?: AccessPoint[];
-  accessKinds?: ZoneKind[];
-};
+/** The `demand` drawing with the uploaded destinations. */
+export type DemandWithDestinations = DemandDoc & { destinations?: DestinationsDoc };
 
 interface Props {
   map: MapLibreMap | null;
@@ -85,23 +72,11 @@ const PAGE = 25;
 
 const KIND_LABEL: Record<ZoneKind, MessageKey> = {
   jobs: "acc.kind.jobs",
-  shopping: "layout.acc.cat.shopping",
   schools: "acc.kind.schools",
   universities: "acc.kind.universities",
   hospitals: "acc.kind.hospitals",
   clinics: "acc.kind.clinics",
 };
-
-const CATEGORY_LABEL: Record<PointCategory, MessageKey> = {
-  health: "layout.acc.cat.health",
-  education: "layout.acc.cat.education",
-  work: "layout.acc.cat.work",
-  shopping: "layout.acc.cat.shopping",
-  leisure: "layout.acc.cat.leisure",
-  other: "layout.acc.cat.other",
-};
-/** A pin with a plus: add a destination point. */
-const POINTS_SRC = "acc-points";
 
 type Show = "after" | "before" | "gain";
 
@@ -157,12 +132,7 @@ export function AccessibilityAnalysis({
   const points = useMemo(() => linePoints(timetable), [timetable]);
   const auto = useMemo(() => hexZones(points, buffer, maxZones), [points, buffer, maxZones]);
   const zones = useMemo(() => activeZones(doc, auto.zones), [doc, auto.zones]);
-  const chosenKinds = doc?.accessKinds ?? ZONE_KINDS;
-  const accessPoints = doc?.accessPoints;
-  const dest = useMemo(
-    () => mergedDestinations(accessPoints, doc?.destinations, (c) => t(CATEGORY_LABEL[c])),
-    [accessPoints, doc?.destinations, t],
-  );
+  const dest = doc?.destinations ?? null;
   const settings = useMemo(() => journeySettingsFrom(preferences?.values), [preferences]);
   const existing = useMemo(() => {
     const parts = gtfsFeeds.map((f) => prefixTimetable(feedTimetable(f), `gtfs:${f.id}:`));
@@ -177,13 +147,12 @@ export function AccessibilityAnalysis({
         timetable?.trips.length ?? 0,
         timetable?.frequency_patterns.map((p) => [p.pattern_id, p.periods, p.stops.length]),
         gtfsFeeds.map((f) => f.id),
-        dest?.points,
+        dest?.points.length ?? 0,
         dest?.kinds,
-        chosenKinds,
         settings,
         country,
       ]),
-    [zones, timetable, gtfsFeeds, dest, chosenKinds, settings, country],
+    [zones, timetable, gtfsFeeds, dest, settings, country],
   );
 
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -196,19 +165,12 @@ export function AccessibilityAnalysis({
   const [onMap, setOnMap] = useState(true);
   const [selected, setSelected] = useState<string | null>(null);
   const [page, setPage] = useState(0);
-  // Adding a destination point: waiting for the click on the map, then its category and description.
-  const [adding, setAdding] = useState(false);
-  const [pending, setPending] = useState<AccessPoint | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [uploadNote, setUploadNote] = useState<string | null>(null);
   const cancelled = useRef(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const done = state.kind === "done" ? state : null;
-  const kinds = useMemo(
-    () => (done ? kindsOfDone(done) : kindsOf(dest, chosenKinds)),
-    [done, dest, chosenKinds],
-  );
-  // The kind shown is one the result has (a kind left out of the choice is not offered).
-  useEffect(() => {
-    if (kinds.length && !kinds.includes(kind)) setKind(kinds[0]!);
-  }, [kinds, kind]);
+  const kinds = useMemo(() => kindsOf(done ? destOfDone(done) : dest), [done, dest]);
   const label = (k: Kind) =>
     k.startsWith("up:") ? (dest?.kinds[Number(k.slice(3))] ?? k) : t(KIND_LABEL[k as ZoneKind]);
 
@@ -235,7 +197,7 @@ export function AccessibilityAnalysis({
       const walk = accessWalk(settings);
       const rings = new Map(zones.map((z) => [z.id, z.ring]));
       const az = accessZones(est.zones, rings, dest, walk);
-      const ks = kindsOf(dest, chosenKinds);
+      const ks = kindsOf(dest);
       const notes: string[] = [];
       if (data.failed) notes.push(t("dem.data.failed", { count: data.failed }));
       if (data.capped) notes.push(t("acc.note.capped", { count: data.capped }));
@@ -271,83 +233,23 @@ export function AccessibilityAnalysis({
     }
   };
 
-  const setDoc = (patch: Partial<DemandWithDestinations>) =>
-    onDoc?.({ ...(doc ?? { source: "auto" }), ...patch });
-  const toggleKind = (k: ZoneKind) =>
-    setDoc({
-      accessKinds: chosenKinds.includes(k) ? chosenKinds.filter((x) => x !== k) : [...chosenKinds, k],
-    });
-  const savePoint = (p: AccessPoint) => {
-    setDoc({ accessPoints: [...(accessPoints ?? []).filter((x) => x.id !== p.id), p] });
-    setPending(null);
+  const upload = async (f: File) => {
+    setUploadError(null);
+    setUploadNote(null);
+    const r = destinationsFromGeoJson(await f.text(), f.name);
+    if ("error" in r) {
+      setUploadError(t(r.error));
+      return;
+    }
+    if (r.skipped) setUploadNote(t("acc.upload.skipped", { count: r.skipped }));
+    onDoc?.({ ...(doc ?? { source: "auto" }), destinations: r.doc });
   };
-  const removePoint = (id: string) =>
-    setDoc({ accessPoints: (accessPoints ?? []).filter((x) => x.id !== id) });
-
-  // The next click on the map places a new destination point.
-  useEffect(() => {
-    if (!map || !adding) return;
-    const canvas = map.getCanvas();
-    canvas.style.cursor = "crosshair";
-    const drop = (ev: MapMouseEvent) => {
-      setPending({
-        id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-        at: [ev.lngLat.lng, ev.lngLat.lat],
-        category: "health",
-        description: "",
-      });
-      setAdding(false);
-    };
-    map.once("click", drop);
-    return () => {
-      map.off("click", drop);
-      canvas.style.cursor = "";
-    };
-  }, [map, adding]);
-  // The destination points on the map, the one being added included.
-  useEffect(() => {
-    if (!map) return;
-    const pts = [...(accessPoints ?? []), ...(pending ? [pending] : [])];
-    const draw = () => {
-      const data = {
-        type: "FeatureCollection" as const,
-        features: pts.map((p) => ({
-          type: "Feature" as const,
-          properties: { id: p.id, label: p.description || t(CATEGORY_LABEL[p.category]) },
-          geometry: { type: "Point" as const, coordinates: p.at },
-        })),
-      };
-      const src = map.getSource(POINTS_SRC) as GeoJSONSource | undefined;
-      if (src) src.setData(data);
-      else {
-        map.addSource(POINTS_SRC, { type: "geojson", data });
-        map.addLayer({
-          id: POINTS_SRC,
-          type: "circle",
-          source: POINTS_SRC,
-          paint: {
-            "circle-radius": 6,
-            "circle-color": "#7c3aed",
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": 2,
-          },
-        });
-      }
-    };
-    if (map.isStyleLoaded()) draw();
-    else map.once("load", draw);
-    return () => {
-      map.off("load", draw);
-    };
-  }, [map, accessPoints, pending, t]);
-  useEffect(
-    () => () => {
-      if (!map?.getStyle()) return;
-      if (map.getLayer(POINTS_SRC)) map.removeLayer(POINTS_SRC);
-      if (map.getSource(POINTS_SRC)) map.removeSource(POINTS_SRC);
-    },
-    [map],
-  );
+  const removeDest = () => {
+    if (!doc) return;
+    const rest = { ...doc };
+    delete rest.destinations;
+    onDoc?.(rest);
+  };
 
   // The values shown: by zone, before, after and the gain for the chosen kind and limit.
   const rows = useMemo(() => {
@@ -427,106 +329,44 @@ export function AccessibilityAnalysis({
         {existing ? t("acc.beforeGtfs", { count: gtfsFeeds.length }) : t("acc.beforeWalk")}
       </p>
 
-      <fieldset className="flex flex-col gap-1 rounded border border-slate-200 p-2" disabled={!editable}>
-        <legend className="px-1 text-xs font-semibold text-slate-700">{t("layout.acc.osmTitle")}</legend>
-        <p className="text-xs text-slate-600">{t("layout.acc.osmHint")}</p>
-        {ZONE_KINDS.map((k) => (
-          <label key={k} className="flex min-h-9 items-center gap-2 text-sm">
-            <input type="checkbox" checked={chosenKinds.includes(k)} onChange={() => toggleKind(k)} />
-            {t(KIND_LABEL[k])}
-          </label>
-        ))}
-      </fieldset>
-
       <div className="flex flex-col gap-1.5 rounded border border-slate-200 p-2">
-        <h4 className="text-xs font-semibold text-slate-700">{t("layout.acc.pointsTitle")}</h4>
-        {editable && <p className="text-xs text-slate-600">{t("layout.acc.pointsHint")}</p>}
+        <h4 className="text-xs font-semibold text-slate-700">{t("acc.upload.title")}</h4>
+        <p className="text-xs text-slate-600">{t("acc.upload.hint")}</p>
+        {dest && (
+          <p className="text-xs text-slate-700">
+            {t("acc.upload.loaded", {
+              name: dest.name,
+              count: dest.points.length,
+              kinds: dest.kinds.join(", "),
+            })}
+          </p>
+        )}
         {editable && (
-          <MapToolGroup map={map} label={t("layout.acc.pointsTitle")} order={20}>
-            <MapToolButton
-              label={adding ? t("layout.acc.placing") : t("layout.acc.addPoint")}
-              icon={<AddPointIcon size={17} />}
-              pressed={adding}
-              testId="access-point"
-              onClick={() => setAdding((a) => !a)}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn min-h-10" onClick={() => fileInput.current?.click()}>
+              {t(dest ? "acc.upload.replace" : "acc.upload.button")}
+            </button>
+            {dest && (
+              <button type="button" className="btn min-h-10" onClick={removeDest}>
+                {t("acc.upload.remove")}
+              </button>
+            )}
+            <input
+              ref={fileInput}
+              type="file"
+              accept=".geojson,.json,application/geo+json,application/json"
+              className="hidden"
+              aria-label={t("acc.upload.title")}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void upload(f);
+                e.target.value = "";
+              }}
             />
-          </MapToolGroup>
+          </div>
         )}
-        {adding && <p className="text-xs text-violet-900">{t("layout.acc.placing")}</p>}
-        {pending && (
-          <form
-            aria-label={t("layout.acc.newPoint")}
-            className="flex flex-col gap-1.5 rounded bg-violet-50 p-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              savePoint(pending);
-            }}
-          >
-            <label className="flex flex-col gap-1 text-xs">
-              {t("layout.acc.category")}
-              <select
-                className="min-h-9 rounded border border-slate-300 bg-white px-2"
-                value={pending.category}
-                onChange={(e) => setPending({ ...pending, category: e.target.value as PointCategory })}
-              >
-                {POINT_CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {t(CATEGORY_LABEL[c])}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="flex flex-col gap-1 text-xs">
-              {t("layout.acc.description")}
-              <input
-                className="min-h-9 rounded border border-slate-300 bg-white px-2"
-                value={pending.description}
-                maxLength={200}
-                autoFocus
-                onChange={(e) => setPending({ ...pending, description: e.target.value })}
-              />
-            </label>
-            <div className="flex gap-2">
-              <button type="submit" className="btn btn-pri min-h-9">
-                {t("layout.acc.savePoint")}
-              </button>
-              <button type="button" className="btn min-h-9" onClick={() => setPending(null)}>
-                {t("common.cancel")}
-              </button>
-            </div>
-          </form>
-        )}
-        {(accessPoints ?? []).length > 0 && (
-          <ul className="flex flex-col">
-            {(accessPoints ?? []).map((p) => (
-              <li key={p.id} className="flex min-h-9 items-center gap-2 text-sm">
-                <button
-                  type="button"
-                  className="min-w-0 flex-1 truncate text-start hover:underline"
-                  onClick={() => map?.flyTo({ center: p.at, zoom: Math.max(map.getZoom(), 15) })}
-                >
-                  {p.description || t(CATEGORY_LABEL[p.category])}
-                  <span className="ms-1 text-xs text-slate-500">· {t(CATEGORY_LABEL[p.category])}</span>
-                </button>
-                {editable && (
-                  <button
-                    type="button"
-                    className="icon-btn h-8! w-8!"
-                    aria-label={t("layout.acc.removePoint", {
-                      name: p.description || t(CATEGORY_LABEL[p.category]),
-                    })}
-                    title={t("layout.acc.removePoint", {
-                      name: p.description || t(CATEGORY_LABEL[p.category]),
-                    })}
-                    onClick={() => removePoint(p.id)}
-                  >
-                    ✕
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ConsoleLine kind="error" source={t("tab.gis")} text={uploadError} />
+        {uploadNote && <p className="text-xs text-amber-900">{uploadNote}</p>}
       </div>
 
       {noLines ? (
@@ -739,9 +579,8 @@ export function AccessibilityAnalysis({
   );
 }
 
-/** Purpose: the kinds a result was worked out with (they are in its zones' counts). */
-function kindsOfDone(d: Done): Kind[] {
-  const have = new Set(Object.keys(d.before[0] ?? {}));
-  const all = Object.keys(d.zones[0]?.opp ?? {});
-  return (have.size ? all.filter((k) => have.has(k)) : all) as Kind[];
+/** Purpose: the uploaded destinations a result was worked out with (their kinds are in its zones). */
+function destOfDone(d: Done): DestinationsDoc | null {
+  const ups = Object.keys(d.zones[0]?.opp ?? {}).filter((k) => k.startsWith("up:")).length;
+  return ups ? { name: "", kinds: Array.from({ length: ups }, (_, i) => `${i}`), points: [] } : null;
 }

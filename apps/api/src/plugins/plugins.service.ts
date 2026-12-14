@@ -17,7 +17,6 @@ import { forgetPluginsOff, pluginsOff } from "./instance-off";
 import { checkChecksums, checkSignature, parsePublicKey, sha256, type SignatureStatus } from "./signature";
 import {
   BUNDLED,
-  OFFERED_BUNDLED,
   checkPlugin,
   claims,
   compareVersions,
@@ -217,7 +216,7 @@ export class PluginsService {
       })
       .sort((a, b) => a.id.localeCompare(b.id) || compareVersions(b.version, a.version));
     return {
-      bundled: OFFERED_BUNDLED.map(
+      bundled: BUNDLED.map(
         (e) => ({ ...summary(e), projects: use.get(`${e.id}@`) ?? 0 }) satisfies PluginSummary,
       ),
       installed,
@@ -663,7 +662,7 @@ export class PluginsService {
       pluginsOff(db, true),
     ]);
     const choice = new Map(rows.map((r) => [r.plugin_id, r]));
-    const out: ProjectPlugin[] = OFFERED_BUNDLED.map((e) => ({
+    const out: ProjectPlugin[] = BUNDLED.map((e) => ({
       id: e.id,
       name: e.name,
       description: e.description,

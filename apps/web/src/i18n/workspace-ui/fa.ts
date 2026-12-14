@@ -7,6 +7,11 @@ export const workspaceUiFa = {
   "checks.title": "بررسی‌های همهٔ حالت‌ها",
   "checks.none":
     "هنوز چیزی برای بررسی نیست. یک خط، راه‌آهن یا پارکینگ بکشید تا بررسی‌هایش اینجا نمایش داده شود.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",
@@ -69,6 +74,6 @@ export const workspaceUiFa = {
   "settings.server.connect": "اتصال",
   "settings.server.note":
     "برنامه سرور را بررسی می‌کند و پیش از تغییر می‌پرسد. پروژه‌های این رایانه همین‌جا می‌مانند: آن‌ها را با ذخیره به‌صورت فایل‌های ‎.mslab جابه‌جا کنید. می‌توانید در تنظیمات برنامه (⌘, یا Ctrl+,) بازگردید.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

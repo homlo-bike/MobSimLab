@@ -24,7 +24,6 @@ export const storyRu: Record<keyof typeof storyEn, string> = {
   "story.text": "Текст",
   "story.textHint": "Пустая строка начинает новый абзац.",
   "story.useView": "Взять текущий вид карты",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Пока глава открыта, «Слои карты» задают, какие слои она показывает.",
   "story.moveUp": "Выше",
   "story.moveDown": "Ниже",

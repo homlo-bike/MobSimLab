@@ -7,6 +7,11 @@ export const workspaceUiVi = {
   "checks.title": "Kiểm tra của mọi phương thức",
   "checks.none":
     "Chưa có gì để kiểm tra. Hãy vẽ một tuyến, đường sắt hoặc depot, kết quả kiểm tra sẽ hiện ở đây.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "như lần mở gần nhất",
   "checks.ruleDetail": "Quy tắc: {rule} · {cite}",
   "checkRule.stop_spacing": "Khoảng cách giữa các điểm dừng",
@@ -69,6 +74,6 @@ export const workspaceUiVi = {
   "settings.server.connect": "Kết nối",
   "settings.server.note":
     "Ứng dụng kiểm tra máy chủ và hỏi trước khi chuyển. Các dự án trên máy tính này vẫn ở đây: hãy chuyển chúng bằng cách lưu thành tệp .mslab. Bạn có thể chuyển lại trong Cài đặt của ứng dụng (⌘, hoặc Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

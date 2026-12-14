@@ -9,7 +9,7 @@ use crate::geo::{dist, SegmentProjection};
 use crate::graph::RoadGraph;
 use crate::junctions::{is_junction, path_waits, JunctionWaitView, JunctionWaits};
 use crate::profile::{RoutingRules, TrafficSide, VehicleProfile};
-use crate::router::{route, Anchor, Path, SearchOptions};
+use crate::router::{route, segment_speeds_kmh, Anchor, Path, SearchOptions};
 use engine_msg::{msg, Msg};
 use serde::{Deserialize, Serialize};
 use std::cell::RefCell;
@@ -208,6 +208,9 @@ pub struct LegView {
     /// The same route in the lane the vehicle drives in (the kerb-side lane of its direction), for drawing at
     /// street level; empty when the leg failed.
     pub lane_coords: Vec<[f64; 2]>,
+    /// Legal speed on each segment of `coords` (from point `i` to point `i + 1`), km/h, capped at the
+    /// vehicle's top speed; empty when the leg failed.
+    pub speeds_kmh: Vec<f64>,
     /// Length in metres.
     pub length_m: f64,
     /// Running time in seconds, including the expected delay in main-road traffic and the
@@ -1469,6 +1472,11 @@ impl StreetLine {
                         to: self.points[j].id,
                         coords,
                         lane_coords,
+                        speeds_kmh: l
+                            .path
+                            .as_ref()
+                            .map(|p| segment_speeds_kmh(g, &self.profile, p))
+                            .unwrap_or_default(),
                         length_m: l.path.as_ref().map_or(0.0, |p| p.length_m),
                         time_s: l.path.as_ref().map_or(0.0, |p| p.time_s)
                             + crossing_wait_s

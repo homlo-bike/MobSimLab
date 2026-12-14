@@ -7,11 +7,13 @@ export const areaFr = {
   "aw.search": "Rechercher un lieu pour déplacer la carte, par exemple Homs",
   "aw.tools": "Outils de dessin",
   "aw.draw": "Dessiner un polygone",
-  "aw.osm": "OSM region",
+  "aw.edit": "Modifier les points",
+  "aw.pan": "Déplacer",
   "aw.hint.draw":
     "Cliquez pour ajouter des sommets. Cliquez sur le premier sommet ou appuyez sur Entrée pour fermer le polygone. Retour arrière supprime le dernier sommet.",
   "aw.hint.edit":
     "Cliquez sur un polygone pour le sélectionner. Faites glisser un sommet pour le déplacer, un point milieu pour ajouter un sommet, double-cliquez sur un sommet pour le supprimer.",
+  "aw.hint.pan": "Faites glisser pour déplacer la carte. Cliquez sur un polygone pour le sélectionner.",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Téléchargement estimé",
   "aw.mb": "{mb} Mo",

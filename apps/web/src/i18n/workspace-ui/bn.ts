@@ -6,6 +6,11 @@ export const workspaceUiBn = {
   "checks.menuCount": "পরীক্ষা: {errors}টি ত্রুটি, {warnings}টি সতর্কতা",
   "checks.title": "সব মোডের পরীক্ষা",
   "checks.none": "এখনও পরীক্ষার কিছু নেই। একটি লাইন, রেলপথ বা ডিপো আঁকুন, তার পরীক্ষাগুলো এখানে দেখা যাবে।",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "শেষবার খোলার সময়ের মতো",
   "checks.ruleDetail": "নিয়ম: {rule} · {cite}",
   "checkRule.stop_spacing": "স্টপের মধ্যে দূরত্ব",
@@ -68,6 +73,6 @@ export const workspaceUiBn = {
   "settings.server.connect": "যুক্ত করুন",
   "settings.server.note":
     "অ্যাপটি সার্ভার পরীক্ষা করে এবং বদলানোর আগে জিজ্ঞেস করে। এই কম্পিউটারের প্রকল্পগুলো এখানেই থাকে: সেগুলো .mslab ফাইল হিসেবে সংরক্ষণ করে সরান। অ্যাপের সেটিংসে (⌘, বা Ctrl+,) ফিরে যেতে পারেন।",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

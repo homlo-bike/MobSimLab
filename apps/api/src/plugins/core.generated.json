@@ -3166,7 +3166,7 @@
     },
     {
       "id": "org.mobsimlab.cargo-bike",
-      "name": "E-mobility",
+      "name": "Cargo bike",
       "description": "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.",
       "version": "0.1.0",
       "publisher": {
@@ -3374,7 +3374,7 @@
       "tabs": [
         {
           "id": "cargo-bike",
-          "label": "E-mobility",
+          "label": "Cargo bike",
           "view": "cargo-bike",
           "calculations": [
             "cargo_bike_range",
@@ -6700,280 +6700,280 @@
       },
       "translations": {
         "am": {
+          "Cargo bike": "የጭነት ብስክሌት",
           "Cargo bike range": "የጭነት ብስክሌት ርቀት",
           "Cargo bike savings": "የጭነት ብስክሌት ቁጠባ",
           "Cargo bike trip and range": "የጭነት ብስክሌት ጉዞና ርቀት",
-          "E-mobility": "የኤሌክትሪክ ተንቀሳቃሽነት",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "የኤሌክትሪክ ባለሦስት ጎማ የጭነት ብስክሌት በአንድ የባትሪ ኃይል ምን ያህል ርቀት ሄዶ እንደሚመለስ፣ በኮረብቶች ላይና የብስክሌት መስመሮችን እየመረጠ፣ እንዲሁም ከመኪና ጋር ሲነጻጸር የሚያድነው (ግዢ፣ ነዳጅ፣ ግብር፣ መድን፣ ማቆሚያ፣ ጥገና)፣ በራሱ ትር ውስጥ።",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "ከመነሻ ነጥብ ወደ መድረሻ በብስክሌት በሚሄዱ መንገዶች (የብስክሌት መስመሮችን እየመረጠ) የደርሶ መልስ ጉዞ ከመሬቱ አቀማመጥ ጋር የሚውለው ባትሪ፣ እንዲሁም ብስክሌቱ በእያንዳንዱ አቅጣጫ ምን ያህል ሄዶ እንደሚመለስ የሚያሳይ የርቀት ካርታ።",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "ለተመሳሳይ ጉዞዎች የጭነት ብስክሌቱ ዓመታዊ ወጪ ከመኪና ጋር ሲነጻጸር፦ ግዢ፣ ኃይል፣ ግብር፣ መድን፣ ማቆሚያና ጥገና፣ በመነሻ ነጥቡ አገር ገንዘብ።"
         },
         "ar": {
+          "Cargo bike": "دراجة الشحن",
           "Cargo bike range": "مدى دراجة الشحن",
           "Cargo bike savings": "وفورات دراجة الشحن",
           "Cargo bike trip and range": "رحلة دراجة الشحن ومداها",
-          "E-mobility": "التنقل الكهربائي",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "إلى أي مدى تصل دراجة شحن كهربائية ثلاثية العجلات ذهابًا وإيابًا بشحنة بطارية واحدة، عبر التلال مع تفضيل مسارات الدراجات، وكم توفّر مقارنةً بالسيارة (الشراء والوقود والضريبة والتأمين والوقوف والصيانة)، في تبويب خاص بها.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "رحلة ذهاب وإياب من نقطة بداية إلى وجهة على شوارع صالحة للدراجات (مع تفضيل مسارات الدراجات) مع البطارية المستهلكة على التضاريس، وخريطة مدى تبيّن إلى أي حد تصل الدراجة ذهابًا وإيابًا في كل اتجاه.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "التكلفة السنوية لدراجة الشحن مقارنةً بالسيارة للرحلات نفسها: الشراء والطاقة والضريبة والتأمين والوقوف والصيانة، بعملة بلد نقطة البداية."
         },
         "bn": {
+          "Cargo bike": "কার্গো সাইকেল",
           "Cargo bike range": "কার্গো সাইকেলের পাল্লা",
           "Cargo bike savings": "কার্গো সাইকেলে সাশ্রয়",
           "Cargo bike trip and range": "কার্গো সাইকেলের যাত্রা ও পাল্লা",
-          "E-mobility": "ই-মোবিলিটি",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "একটি বৈদ্যুতিক কার্গো ট্রাইসাইকেল এক চার্জে কত দূর গিয়ে ফিরে আসতে পারে, পাহাড় পেরিয়ে এবং সাইকেল লেন পছন্দ করে, আর গাড়ির তুলনায় কত সাশ্রয় করে (কেনা, জ্বালানি, কর, বিমা, পার্কিং, রক্ষণাবেক্ষণ), নিজস্ব ট্যাবে।",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "শুরুর বিন্দু থেকে গন্তব্যে সাইকেল-চলাচলযোগ্য রাস্তায় (সাইকেল লেন পছন্দ করে) আসা-যাওয়ার যাত্রা ও ভূপ্রকৃতিতে খরচ হওয়া ব্যাটারি, এবং সাইকেলটি প্রতিটি দিকে কত দূর গিয়ে ফিরতে পারে তার পাল্লা মানচিত্র।",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "একই যাত্রার জন্য গাড়ির তুলনায় কার্গো সাইকেলের বার্ষিক খরচ: কেনা, শক্তি, কর, বিমা, পার্কিং ও রক্ষণাবেক্ষণ, শুরুর বিন্দুর দেশের মুদ্রায়।"
         },
         "de": {
+          "Cargo bike": "Lastenrad",
           "Cargo bike range": "Reichweite des Lastenrads",
           "Cargo bike savings": "Ersparnis mit dem Lastenrad",
           "Cargo bike trip and range": "Fahrt und Reichweite des Lastenrads",
-          "E-mobility": "E-Mobilität",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Wie weit ein elektrisches Lastendreirad mit einer Akkuladung hin und zurück kommt, über Steigungen und bevorzugt auf Radwegen, und was es gegenüber einem Auto spart (Kauf, Kraftstoff, Steuer, Versicherung, Parken, Wartung), in einem eigenen Tab.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Hin- und Rückfahrt von einem Startpunkt zu einem Ziel auf befahrbaren Straßen (bevorzugt Radwege) mit dem Akkuverbrauch im Gelände, und eine Reichweitenkarte, wie weit das Rad in jede Richtung hin und zurück kommt.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Jährliche Kosten des Lastenrads gegenüber einem Auto für dieselben Fahrten: Kauf, Energie, Steuer, Versicherung, Parken und Wartung, in der Währung des Landes des Startpunkts."
         },
         "es": {
+          "Cargo bike": "Bici de carga",
           "Cargo bike range": "Autonomía de la bici de carga",
           "Cargo bike savings": "Ahorro de la bici de carga",
           "Cargo bike trip and range": "Viaje y autonomía de la bici de carga",
-          "E-mobility": "Movilidad eléctrica",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Hasta dónde llega un triciclo de carga eléctrico ida y vuelta con una carga de batería, por las cuestas y prefiriendo los carriles bici, y cuánto ahorra frente a un coche (compra, combustible, impuestos, seguro, aparcamiento, mantenimiento), en su propia pestaña.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Viaje de ida y vuelta desde un punto de partida hasta un destino por calles aptas para bicis (prefiriendo los carriles bici) con la batería gastada según el terreno, y un mapa de autonomía de hasta dónde llega la bici ida y vuelta en cada dirección.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Coste anual de la bici de carga frente a un coche para los mismos viajes: compra, energía, impuestos, seguro, aparcamiento y mantenimiento, en la moneda del país del punto de partida."
         },
         "fa": {
+          "Cargo bike": "دوچرخه باری",
           "Cargo bike range": "برد دوچرخه باری",
           "Cargo bike savings": "صرفه‌جویی دوچرخه باری",
           "Cargo bike trip and range": "سفر و برد دوچرخه باری",
-          "E-mobility": "تحرک برقی",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "یک سه‌چرخهٔ باری برقی با یک بار شارژ باتری تا کجا می‌رود و برمی‌گردد، از روی تپه‌ها و با ترجیح مسیرهای دوچرخه، و در مقایسه با خودرو چقدر صرفه‌جویی می‌کند (خرید، سوخت، مالیات، بیمه، پارکینگ، نگهداری)، در زبانهٔ خودش.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "سفر رفت‌وبرگشت از نقطهٔ شروع تا مقصد در خیابان‌های قابل‌استفاده برای دوچرخه (با ترجیح مسیرهای دوچرخه) با باتری مصرف‌شده روی پستی‌وبلندی‌ها، و نقشهٔ بردی که نشان می‌دهد دوچرخه در هر جهت تا کجا می‌رود و برمی‌گردد.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "هزینهٔ سالانهٔ دوچرخه باری در برابر خودرو برای همان سفرها: خرید، انرژی، مالیات، بیمه، پارکینگ و نگهداری، به پول کشور نقطهٔ شروع."
         },
         "fr": {
+          "Cargo bike": "Vélo cargo",
           "Cargo bike range": "Autonomie du vélo cargo",
           "Cargo bike savings": "Économies du vélo cargo",
           "Cargo bike trip and range": "Trajet et autonomie du vélo cargo",
-          "E-mobility": "Mobilité électrique",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Jusqu'où un triporteur cargo électrique va et revient avec une charge de batterie, par les côtes et en privilégiant les pistes cyclables, et ce qu'il fait économiser par rapport à une voiture (achat, carburant, taxes, assurance, stationnement, entretien), dans son propre onglet.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Aller-retour d'un point de départ à une destination par des rues praticables à vélo (en privilégiant les pistes cyclables) avec la batterie consommée selon le relief, et une carte d'autonomie de la distance aller-retour dans chaque direction.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Coût annuel du vélo cargo par rapport à une voiture pour les mêmes trajets : achat, énergie, taxes, assurance, stationnement et entretien, dans la monnaie du pays du point de départ."
         },
         "ha": {
+          "Cargo bike": "Keken kaya",
           "Cargo bike range": "Nisan keken kaya",
           "Cargo bike savings": "Tanadin keken kaya",
           "Cargo bike trip and range": "Tafiya da nisan keken kaya",
-          "E-mobility": "Sufuri da lantarki",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Yadda keken kaya mai ƙafa uku na lantarki zai je ya dawo da cajin batir ɗaya, a kan tuddai yana fifita hanyoyin keke, da abin da yake tanadi idan aka kwatanta da mota (saye, mai, haraji, inshora, ajiye mota, gyara), a cikin shafinsa na musamman.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Tafiyar zuwa da dawowa daga wurin farawa zuwa inda za a je a kan titunan da keke zai iya bi (yana fifita hanyoyin keke) tare da batir da aka yi amfani da shi a kan ƙasa, da taswirar nisa ta yadda keken zai je ya dawo ta kowace hanya.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Kuɗin shekara na keken kaya idan aka kwatanta da mota don tafiye-tafiye iri ɗaya: saye, makamashi, haraji, inshora, ajiye mota da gyara, a kuɗin ƙasar wurin farawa."
         },
         "hi": {
+          "Cargo bike": "कार्गो साइकिल",
           "Cargo bike range": "कार्गो साइकिल की रेंज",
           "Cargo bike savings": "कार्गो साइकिल से बचत",
           "Cargo bike trip and range": "कार्गो साइकिल की यात्रा और रेंज",
-          "E-mobility": "ई-मोबिलिटी",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "एक इलेक्ट्रिक कार्गो ट्राइसाइकिल एक बार बैटरी चार्ज पर कितनी दूर जाकर लौट सकती है, पहाड़ियों पर और साइकिल लेन को प्राथमिकता देते हुए, और कार की तुलना में वह कितना बचाती है (खरीद, ईंधन, कर, बीमा, पार्किंग, रखरखाव), अपने अलग टैब में।",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "शुरुआती बिंदु से गंतव्य तक साइकिल-योग्य सड़कों पर (साइकिल लेन को प्राथमिकता देते हुए) आने-जाने की यात्रा और भू-भाग पर खर्च हुई बैटरी, और एक रेंज मानचित्र कि साइकिल हर दिशा में कितनी दूर जाकर लौट सकती है।",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "उन्हीं यात्राओं के लिए कार की तुलना में कार्गो साइकिल की सालाना लागत: खरीद, ऊर्जा, कर, बीमा, पार्किंग और रखरखाव, शुरुआती बिंदु वाले देश की मुद्रा में।"
         },
         "id": {
+          "Cargo bike": "Sepeda kargo",
           "Cargo bike range": "Jangkauan sepeda kargo",
           "Cargo bike savings": "Penghematan sepeda kargo",
           "Cargo bike trip and range": "Perjalanan dan jangkauan sepeda kargo",
-          "E-mobility": "Mobilitas listrik",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Seberapa jauh sepeda kargo roda tiga listrik bisa pergi dan kembali dengan satu kali isi baterai, melewati bukit dan mengutamakan jalur sepeda, dan berapa yang dihematnya dibanding mobil (pembelian, bahan bakar, pajak, asuransi, parkir, perawatan), di tabnya sendiri.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Perjalanan pulang-pergi dari titik awal ke tujuan di jalan yang bisa dilalui sepeda (mengutamakan jalur sepeda) dengan baterai yang terpakai sesuai medan, dan peta jangkauan seberapa jauh sepeda bisa pergi dan kembali ke segala arah.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Biaya tahunan sepeda kargo dibanding mobil untuk perjalanan yang sama: pembelian, energi, pajak, asuransi, parkir, dan perawatan, dalam mata uang negara titik awal."
         },
         "ig": {
+          "Cargo bike": "Ịnyịnya ígwè ibu",
           "Cargo bike range": "Ogologo ịnyịnya ígwè ibu",
           "Cargo bike savings": "Nchekwa ego ịnyịnya ígwè ibu",
           "Cargo bike trip and range": "Njem na ogologo ịnyịnya ígwè ibu",
-          "E-mobility": "Njem eletrik",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Ebe ịnyịnya ígwè ibu nwere ụkwụ atọ eletrik nwere ike ịga ma lọghachi n'otu chaj batrị, n'elu ugwu ma na-ahọrọ ụzọ ịnyịnya ígwè, na ihe ọ na-echekwa ma e jiri ya tụnyere ụgbọ ala (ịzụta, mmanụ, ụtụ isi, inshọransị, ebe nchekwa ụgbọ, nlekọta), n'ime taabụ nke ya.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Njem ịga na ịlọghachi site n'ebe mmalite ruo ebe a na-aga n'okporo ụzọ ịnyịnya ígwè nwere ike iji (na-ahọrọ ụzọ ịnyịnya ígwè) na batrị e jiri n'elu ala, yana map ogologo na-egosi ebe ịnyịnya ígwè nwere ike ịga ma lọghachi n'akụkụ ọ bụla.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Ọnụ ahịa kwa afọ nke ịnyịnya ígwè ibu ma e jiri ya tụnyere ụgbọ ala maka otu njem ahụ: ịzụta, ike, ụtụ isi, inshọransị, ebe nchekwa ụgbọ na nlekọta, n'ego obodo ebe mmalite."
         },
         "it": {
+          "Cargo bike": "Cargo bike",
           "Cargo bike range": "Autonomia della cargo bike",
           "Cargo bike savings": "Risparmio con la cargo bike",
           "Cargo bike trip and range": "Viaggio e autonomia della cargo bike",
-          "E-mobility": "Mobilità elettrica",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Fin dove arriva andata e ritorno un triciclo cargo elettrico con una carica di batteria, sulle salite e preferendo le piste ciclabili, e quanto fa risparmiare rispetto a un'auto (acquisto, carburante, tasse, assicurazione, parcheggio, manutenzione), in una scheda propria.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Viaggio di andata e ritorno da un punto di partenza a una destinazione su strade percorribili in bici (preferendo le piste ciclabili) con la batteria consumata in base al terreno, e una mappa dell'autonomia che mostra fin dove arriva la bici andata e ritorno in ogni direzione.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Costo annuo della cargo bike rispetto a un'auto per gli stessi viaggi: acquisto, energia, tasse, assicurazione, parcheggio e manutenzione, nella valuta del paese del punto di partenza."
         },
         "ja": {
+          "Cargo bike": "カーゴバイク",
           "Cargo bike range": "カーゴバイクの航続距離",
           "Cargo bike savings": "カーゴバイクによる節約",
           "Cargo bike trip and range": "カーゴバイクの走行と航続距離",
-          "E-mobility": "Eモビリティ",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "電動カーゴ三輪車が1回の充電でどこまで往復できるか（坂を越え、自転車レーンを優先）、そして車と比べてどれだけ節約できるか（購入、燃料、税金、保険、駐車、整備）を専用のタブで示します。",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "出発地から目的地まで自転車で通れる道（自転車レーンを優先）を往復するルートと地形に応じたバッテリー消費、そして各方向にどこまで往復できるかを示す航続距離マップ。",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "同じ移動について、カーゴバイクと車の年間費用の比較：購入、エネルギー、税金、保険、駐車、整備。出発地の国の通貨で示します。"
         },
         "kk": {
+          "Cargo bike": "Жүк велосипеді",
           "Cargo bike range": "Жүк велосипедінің жүріс қоры",
           "Cargo bike savings": "Жүк велосипедімен үнемдеу",
           "Cargo bike trip and range": "Жүк велосипедінің сапары мен жүріс қоры",
-          "E-mobility": "Электр мобильділігі",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Электрлі жүк үшдөңгелегі бір зарядпен қаншалықты алысқа барып қайтатыны, төбелер арқылы және велосипед жолдарын таңдап, әрі көлікпен салыстырғанда қанша үнемдейтіні (сатып алу, отын, салық, сақтандыру, тұрақ, қызмет көрсету), жеке қойындыда.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Бастапқы нүктеден межелі жерге дейін велосипедпен жүруге болатын көшелермен (велосипед жолдарын таңдап) барып-қайту сапары және жер бедерінде жұмсалған батарея, сондай-ақ велосипед әр бағытта қаншалықты алысқа барып қайтатынын көрсететін жүріс қорының картасы.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Сол сапарлар үшін жүк велосипедінің көлікпен салыстырғандағы жылдық шығыны: сатып алу, энергия, салық, сақтандыру, тұрақ және қызмет көрсету, бастапқы нүкте елінің валютасында."
         },
         "ko": {
+          "Cargo bike": "카고 자전거",
           "Cargo bike range": "카고 자전거 주행 거리",
           "Cargo bike savings": "카고 자전거 절감액",
           "Cargo bike trip and range": "카고 자전거 이동과 주행 거리",
-          "E-mobility": "전기 모빌리티",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "전기 카고 세발자전거가 배터리 한 번 충전으로 언덕을 넘고 자전거 도로를 우선하며 얼마나 멀리 갔다 올 수 있는지, 그리고 자동차와 비교해 얼마나 절약하는지(구입, 연료, 세금, 보험, 주차, 정비)를 별도 탭에서 보여 줍니다.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "출발지에서 목적지까지 자전거가 다닐 수 있는 길(자전거 도로 우선)로 왕복하는 경로와 지형에 따른 배터리 사용량, 그리고 자전거가 모든 방향으로 얼마나 멀리 갔다 올 수 있는지 보여 주는 주행 거리 지도.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "같은 이동에 대한 카고 자전거와 자동차의 연간 비용 비교: 구입, 에너지, 세금, 보험, 주차, 정비. 출발지 국가의 통화로 표시합니다."
         },
         "mr": {
+          "Cargo bike": "मालवाहू सायकल",
           "Cargo bike range": "मालवाहू सायकलची पल्ला",
           "Cargo bike savings": "मालवाहू सायकलमुळे बचत",
           "Cargo bike trip and range": "मालवाहू सायकलचा प्रवास आणि पल्ला",
-          "E-mobility": "ई-मोबिलिटी",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "एक विद्युत मालवाहू तीनचाकी एका बॅटरी चार्जवर किती दूर जाऊन परत येऊ शकते, टेकड्यांवरून आणि सायकल मार्गांना प्राधान्य देत, आणि गाडीच्या तुलनेत ती किती बचत करते (खरेदी, इंधन, कर, विमा, पार्किंग, देखभाल), स्वतःच्या टॅबमध्ये.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "सुरुवातीच्या बिंदूपासून गंतव्यापर्यंत सायकल चालवता येणाऱ्या रस्त्यांवरून (सायकल मार्गांना प्राधान्य देत) जाऊन-येऊन प्रवास आणि भूप्रदेशावर वापरलेली बॅटरी, आणि सायकल प्रत्येक दिशेने किती दूर जाऊन परत येते याचा पल्ला नकाशा.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "त्याच प्रवासांसाठी गाडीच्या तुलनेत मालवाहू सायकलचा वार्षिक खर्च: खरेदी, ऊर्जा, कर, विमा, पार्किंग आणि देखभाल, सुरुवातीच्या बिंदूच्या देशाच्या चलनात."
         },
         "nl": {
+          "Cargo bike": "Bakfiets",
           "Cargo bike range": "Bereik van de bakfiets",
           "Cargo bike savings": "Besparing met de bakfiets",
           "Cargo bike trip and range": "Rit en bereik van de bakfiets",
-          "E-mobility": "E-mobiliteit",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Hoe ver een elektrische bakdriewieler heen en terug komt op één acculading, over heuvels en bij voorkeur over fietspaden, en wat hij bespaart ten opzichte van een auto (aanschaf, brandstof, belasting, verzekering, parkeren, onderhoud), in een eigen tabblad.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Rit heen en terug van een startpunt naar een bestemming over fietsbare straten (bij voorkeur fietspaden) met het accuverbruik over het terrein, en een bereikkaart van hoe ver de fiets heen en terug komt in elke richting.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Jaarlijkse kosten van de bakfiets tegenover een auto voor dezelfde ritten: aanschaf, energie, belasting, verzekering, parkeren en onderhoud, in de munt van het land van het startpunt."
         },
         "pl": {
+          "Cargo bike": "Rower cargo",
           "Cargo bike range": "Zasięg roweru cargo",
           "Cargo bike savings": "Oszczędności z rowerem cargo",
           "Cargo bike trip and range": "Przejazd i zasięg roweru cargo",
-          "E-mobility": "Elektromobilność",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Jak daleko elektryczny trójkołowy rower cargo dojedzie i wróci na jednym ładowaniu, przez wzniesienia i preferując drogi rowerowe, oraz ile oszczędza w porównaniu z samochodem (zakup, paliwo, podatki, ubezpieczenie, parkowanie, serwis), we własnej karcie.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Przejazd tam i z powrotem z punktu startu do celu ulicami przejezdnymi dla roweru (preferując drogi rowerowe) z baterią zużytą w terenie, oraz mapa zasięgu pokazująca, jak daleko rower dojedzie i wróci w każdym kierunku.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Roczny koszt roweru cargo w porównaniu z samochodem przy tych samych przejazdach: zakup, energia, podatki, ubezpieczenie, parkowanie i serwis, w walucie kraju punktu startu."
         },
         "pt": {
+          "Cargo bike": "Bicicleta de carga",
           "Cargo bike range": "Alcance da bicicleta de carga",
           "Cargo bike savings": "Economia da bicicleta de carga",
           "Cargo bike trip and range": "Viagem e alcance da bicicleta de carga",
-          "E-mobility": "Mobilidade elétrica",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Até onde um triciclo de carga elétrico vai e volta com uma carga de bateria, pelas subidas e preferindo ciclovias, e quanto economiza em relação a um carro (compra, combustível, impostos, seguro, estacionamento, manutenção), em sua própria aba.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Ida e volta de um ponto de partida a um destino por ruas transitáveis de bicicleta (preferindo ciclovias) com a bateria gasta conforme o relevo, e um mapa de alcance de até onde a bicicleta vai e volta em cada direção.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Custo anual da bicicleta de carga em relação a um carro para as mesmas viagens: compra, energia, impostos, seguro, estacionamento e manutenção, na moeda do país do ponto de partida."
         },
         "ru": {
+          "Cargo bike": "Грузовой велосипед",
           "Cargo bike range": "Запас хода грузового велосипеда",
           "Cargo bike savings": "Экономия с грузовым велосипедом",
           "Cargo bike trip and range": "Поездка и запас хода грузового велосипеда",
-          "E-mobility": "Электромобильность",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Как далеко электрический грузовой трицикл доедет туда и обратно на одной зарядке, по холмам и предпочитая велодорожки, и сколько он экономит по сравнению с автомобилем (покупка, топливо, налоги, страховка, парковка, обслуживание), на отдельной вкладке.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Поездка туда и обратно от начальной точки до цели по улицам, пригодным для велосипеда (предпочитая велодорожки), с расходом батареи по рельефу, и карта запаса хода: как далеко велосипед доедет туда и обратно в каждом направлении.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Годовые затраты на грузовой велосипед по сравнению с автомобилем для тех же поездок: покупка, энергия, налоги, страховка, парковка и обслуживание, в валюте страны начальной точки."
         },
         "sw": {
+          "Cargo bike": "Baiskeli ya mizigo",
           "Cargo bike range": "Masafa ya baiskeli ya mizigo",
           "Cargo bike savings": "Akiba ya baiskeli ya mizigo",
           "Cargo bike trip and range": "Safari na masafa ya baiskeli ya mizigo",
-          "E-mobility": "Usafiri wa umeme",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Baiskeli ya magurudumu matatu ya mizigo ya umeme inafika umbali gani kwenda na kurudi kwa chaji moja ya betri, juu ya milima na ikipendelea njia za baiskeli, na inaokoa kiasi gani ikilinganishwa na gari (ununuzi, mafuta, kodi, bima, maegesho, matengenezo), katika kichupo chake.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Safari ya kwenda na kurudi kutoka mahali pa kuanzia hadi mahali unakoenda kwenye barabara zinazofaa baiskeli (ikipendelea njia za baiskeli) na betri inayotumika kulingana na ardhi, pamoja na ramani ya masafa inayoonyesha baiskeli inafika umbali gani kwenda na kurudi kila upande.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Gharama ya mwaka ya baiskeli ya mizigo ikilinganishwa na gari kwa safari zilezile: ununuzi, nishati, kodi, bima, maegesho na matengenezo, kwa sarafu ya nchi ya mahali pa kuanzia."
         },
         "ta": {
+          "Cargo bike": "சரக்கு மிதிவண்டி",
           "Cargo bike range": "சரக்கு மிதிவண்டியின் வரம்பு",
           "Cargo bike savings": "சரக்கு மிதிவண்டியின் சேமிப்பு",
           "Cargo bike trip and range": "சரக்கு மிதிவண்டி பயணமும் வரம்பும்",
-          "E-mobility": "மின் போக்குவரத்து",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "ஒரு மின்சார சரக்கு மூன்று சக்கர வண்டி ஒரு பேட்டரி சார்ஜில் எவ்வளவு தூரம் சென்று திரும்பும், மலைகள் மீது மிதிவண்டிப் பாதைகளை விரும்பி, மற்றும் காருடன் ஒப்பிடும்போது அது எவ்வளவு சேமிக்கிறது (வாங்குதல், எரிபொருள், வரி, காப்பீடு, நிறுத்தம், பராமரிப்பு), அதன் சொந்தத் தாவலில்.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "தொடக்கப் புள்ளியிலிருந்து சேருமிடம் வரை மிதிவண்டி செல்லக்கூடிய தெருக்களில் (மிதிவண்டிப் பாதைகளை விரும்பி) சென்று திரும்பும் பயணம் மற்றும் நிலப்பரப்பில் செலவான பேட்டரி, மேலும் ஒவ்வொரு திசையிலும் மிதிவண்டி எவ்வளவு தூரம் சென்று திரும்பும் என்பதைக் காட்டும் வரம்பு வரைபடம்.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "அதே பயணங்களுக்குக் காருடன் ஒப்பிடும்போது சரக்கு மிதிவண்டியின் ஆண்டுச் செலவு: வாங்குதல், ஆற்றல், வரி, காப்பீடு, நிறுத்தம் மற்றும் பராமரிப்பு, தொடக்கப் புள்ளியின் நாட்டு நாணயத்தில்."
         },
         "te": {
+          "Cargo bike": "కార్గో సైకిల్",
           "Cargo bike range": "కార్గో సైకిల్ పరిధి",
           "Cargo bike savings": "కార్గో సైకిల్ పొదుపు",
           "Cargo bike trip and range": "కార్గో సైకిల్ ప్రయాణం మరియు పరిధి",
-          "E-mobility": "ఇ-మొబిలిటీ",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "విద్యుత్ కార్గో ట్రైసైకిల్ ఒక బ్యాటరీ ఛార్జ్‌తో ఎంత దూరం వెళ్లి తిరిగి రాగలదో, కొండల మీదుగా సైకిల్ లేన్లకు ప్రాధాన్యం ఇస్తూ, మరియు కారుతో పోలిస్తే అది ఎంత పొదుపు చేస్తుందో (కొనుగోలు, ఇంధనం, పన్ను, బీమా, పార్కింగ్, నిర్వహణ), దాని స్వంత ట్యాబ్‌లో.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "ప్రారంభ స్థానం నుండి గమ్యానికి సైకిల్ వెళ్లగల వీధుల్లో (సైకిల్ లేన్లకు ప్రాధాన్యం ఇస్తూ) వెళ్లి రావడం మరియు భూభాగంపై ఖర్చయిన బ్యాటరీ, మరియు ప్రతి దిశలో సైకిల్ ఎంత దూరం వెళ్లి రాగలదో చూపే పరిధి మ్యాప్.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "అవే ప్రయాణాలకు కారుతో పోలిస్తే కార్గో సైకిల్ వార్షిక ఖర్చు: కొనుగోలు, శక్తి, పన్ను, బీమా, పార్కింగ్ మరియు నిర్వహణ, ప్రారంభ స్థానం ఉన్న దేశపు కరెన్సీలో."
         },
         "tr": {
+          "Cargo bike": "Kargo bisikleti",
           "Cargo bike range": "Kargo bisikletinin menzili",
           "Cargo bike savings": "Kargo bisikletiyle tasarruf",
           "Cargo bike trip and range": "Kargo bisikleti yolculuğu ve menzili",
-          "E-mobility": "E-mobilite",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Elektrikli bir kargo üç tekerleklisinin tek şarjla ne kadar uzağa gidip dönebildiği, tepelerden geçerek ve bisiklet yollarını tercih ederek, ve otomobile göre ne kadar tasarruf sağladığı (satın alma, yakıt, vergi, sigorta, otopark, bakım), kendi sekmesinde.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Başlangıç noktasından varış noktasına bisikletle gidilebilen sokaklarda (bisiklet yollarını tercih ederek) gidiş-dönüş yolculuk ve araziye göre harcanan batarya, ayrıca bisikletin her yönde ne kadar uzağa gidip dönebildiğini gösteren menzil haritası.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Aynı yolculuklar için kargo bisikletinin otomobile göre yıllık maliyeti: satın alma, enerji, vergi, sigorta, otopark ve bakım, başlangıç noktasının ülkesinin para biriminde."
         },
         "uk": {
+          "Cargo bike": "Вантажний велосипед",
           "Cargo bike range": "Запас ходу вантажного велосипеда",
           "Cargo bike savings": "Заощадження з вантажним велосипедом",
           "Cargo bike trip and range": "Поїздка і запас ходу вантажного велосипеда",
-          "E-mobility": "Електромобільність",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Як далеко електричний вантажний трицикл доїде туди й назад на одному заряді, через пагорби й надаючи перевагу велодоріжкам, і скільки він заощаджує порівняно з автомобілем (купівля, пальне, податки, страхування, паркування, обслуговування), на окремій вкладці.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Поїздка туди й назад від початкової точки до мети вулицями, придатними для велосипеда (з перевагою велодоріжок), з витратою батареї за рельєфом, і карта запасу ходу: як далеко велосипед доїде туди й назад у кожному напрямку.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Річні витрати на вантажний велосипед порівняно з автомобілем для тих самих поїздок: купівля, енергія, податки, страхування, паркування й обслуговування, у валюті країни початкової точки."
         },
         "ur": {
+          "Cargo bike": "کارگو سائیکل",
           "Cargo bike range": "کارگو سائیکل کی رینج",
           "Cargo bike savings": "کارگو سائیکل سے بچت",
           "Cargo bike trip and range": "کارگو سائیکل کا سفر اور رینج",
-          "E-mobility": "ای-موبلٹی",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "ایک برقی کارگو ٹرائی سائیکل بیٹری کے ایک چارج پر کتنی دور جا کر واپس آ سکتی ہے، پہاڑیوں پر اور سائیکل لین کو ترجیح دیتے ہوئے، اور کار کے مقابلے میں کتنی بچت کرتی ہے (خریداری، ایندھن، ٹیکس، انشورنس، پارکنگ، دیکھ بھال)، اپنے الگ ٹیب میں۔",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "نقطۂ آغاز سے منزل تک سائیکل کے قابل سڑکوں پر (سائیکل لین کو ترجیح دیتے ہوئے) آنے جانے کا سفر اور زمین پر خرچ ہونے والی بیٹری، اور ایک رینج نقشہ کہ سائیکل ہر سمت میں کتنی دور جا کر واپس آ سکتی ہے۔",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "انہی سفروں کے لیے کار کے مقابلے میں کارگو سائیکل کی سالانہ لاگت: خریداری، توانائی، ٹیکس، انشورنس، پارکنگ اور دیکھ بھال، نقطۂ آغاز کے ملک کی کرنسی میں۔"
         },
         "uz": {
+          "Cargo bike": "Yuk velosipedi",
           "Cargo bike range": "Yuk velosipedining yurish masofasi",
           "Cargo bike savings": "Yuk velosipedi bilan tejash",
           "Cargo bike trip and range": "Yuk velosipedi safari va masofasi",
-          "E-mobility": "Elektr harakatchanlik",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Elektr yuk uch gʻildiraklisi bir marta zaryad bilan qancha uzoqqa borib qaytishi, tepaliklar osha va velosiped yoʻlaklarini afzal koʻrgan holda, hamda avtomobilga nisbatan qancha tejashi (sotib olish, yoqilgʻi, soliq, sugʻurta, toʻxtash joyi, xizmat koʻrsatish), alohida varaqda.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Boshlangʻich nuqtadan manzilgacha velosipedda yurish mumkin boʻlgan koʻchalar boʻylab (velosiped yoʻlaklarini afzal koʻrgan holda) borib-qaytish va relyefda sarflangan batareya, hamda velosiped har bir yoʻnalishda qancha uzoqqa borib qaytishini koʻrsatuvchi masofa xaritasi.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Xuddi shu safarlar uchun yuk velosipedining avtomobilga nisbatan yillik xarajati: sotib olish, energiya, soliq, sugʻurta, toʻxtash joyi va xizmat koʻrsatish, boshlangʻich nuqta mamlakati valyutasida."
         },
         "vi": {
+          "Cargo bike": "Xe đạp chở hàng",
           "Cargo bike range": "Tầm đi của xe đạp chở hàng",
           "Cargo bike savings": "Tiết kiệm nhờ xe đạp chở hàng",
           "Cargo bike trip and range": "Chuyến đi và tầm đi của xe đạp chở hàng",
-          "E-mobility": "Di chuyển điện",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Xe ba bánh chở hàng chạy điện đi và về được bao xa với một lần sạc pin, qua đồi dốc và ưu tiên làn xe đạp, và tiết kiệm được bao nhiêu so với ô tô (mua xe, nhiên liệu, thuế, bảo hiểm, đỗ xe, bảo dưỡng), trong thẻ riêng.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Chuyến đi khứ hồi từ điểm xuất phát đến điểm đến trên các phố xe đạp đi được (ưu tiên làn xe đạp) với lượng pin dùng theo địa hình, và bản đồ tầm đi cho thấy xe đi và về được bao xa theo mọi hướng.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Chi phí hằng năm của xe đạp chở hàng so với ô tô cho cùng các chuyến đi: mua xe, năng lượng, thuế, bảo hiểm, đỗ xe và bảo dưỡng, theo tiền tệ của nước có điểm xuất phát."
         },
         "yo": {
+          "Cargo bike": "Kẹ̀kẹ́ ẹrù",
           "Cargo bike range": "Ìjìnnà kẹ̀kẹ́ ẹrù",
           "Cargo bike savings": "Ìfipamọ́ kẹ̀kẹ́ ẹrù",
           "Cargo bike trip and range": "Ìrìnàjò àti ìjìnnà kẹ̀kẹ́ ẹrù",
-          "E-mobility": "Ìrìnnà oníná",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Bí kẹ̀kẹ́ ẹrù oníkẹ̀kẹ́ mẹ́ta oníná ṣe lè lọ jìnnà tó, kí ó sì padà, lórí agbára bátìrì kan, lórí òkè, ó sì ń fẹ́ràn ọ̀nà kẹ̀kẹ́, àti ohun tí ó ń fipamọ́ ní ìfiwéra pẹ̀lú mọ́tò (rírà, epo, owó-orí, ìbánigbófò, ibùdó ọkọ̀, àtúnṣe), nínú táàbù tirẹ̀.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Ìrìnàjò lọ-àti-bọ̀ láti ibi ìbẹ̀rẹ̀ dé ibi tí a ń lọ lórí àwọn òpópónà tí kẹ̀kẹ́ lè gbà (ó ń fẹ́ràn ọ̀nà kẹ̀kẹ́) pẹ̀lú bátìrì tí a lò lórí ilẹ̀, àti máàpù ìjìnnà tí ó fi bí kẹ̀kẹ́ ṣe lè lọ jìnnà tó kí ó padà ní gbogbo ìhà hàn.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Iye owó ọdọọdún kẹ̀kẹ́ ẹrù ní ìfiwéra pẹ̀lú mọ́tò fún àwọn ìrìnàjò kan náà: rírà, agbára, owó-orí, ìbánigbófò, ibùdó ọkọ̀ àti àtúnṣe, ní owó orílẹ̀-èdè ibi ìbẹ̀rẹ̀."
         },
         "zh": {
+          "Cargo bike": "货运自行车",
           "Cargo bike range": "货运自行车续航",
           "Cargo bike savings": "货运自行车节省",
           "Cargo bike trip and range": "货运自行车行程与续航",
-          "E-mobility": "电动出行",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "电动货运三轮车充一次电能往返多远（翻越坡地并优先走自行车道），以及与汽车相比能省多少（购置、燃料、税费、保险、停车、维护），在单独的标签页中显示。",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "从起点到目的地沿可骑行街道（优先走自行车道）的往返行程及地形上消耗的电量，以及显示自行车向各方向能往返多远的续航地图。",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "同样行程下货运自行车与汽车的年度成本对比：购置、能源、税费、保险、停车和维护，以起点所在国家的货币计。"
         },
         "zu": {
+          "Cargo bike": "Ibhayisikili lempahla",
           "Cargo bike range": "Ibanga lebhayisikili lempahla",
           "Cargo bike savings": "Ukonga ngebhayisikili lempahla",
           "Cargo bike trip and range": "Uhambo nebanga lebhayisikili lempahla",
-          "E-mobility": "Ukuhamba ngogesi",
           "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.": "Ukuthi ibhayisikili lempahla elinamasondo amathathu likagesi lingaya libuye kude kangakanani ngokushaja ibhethri kanye, emagqumeni futhi likhetha imizila yamabhayisikili, nokuthi longa malini uma liqhathaniswa nemoto (ukuthenga, uphethiloli, intela, umshwalense, ukupaka, ukulungisa), kuthebhu yalo.",
           "Round trip from a start point to a destination on bike-usable streets (preferring bike lanes) with the battery used over the terrain, and a range map of how far the bike gets out and back in every direction.": "Uhambo lokuya nokubuya kusuka endaweni yokuqala kuya lapho uya khona emigwaqweni esebenziseka ngebhayisikili (likhetha imizila yamabhayisikili) nebhethri elisetshenziswe ezweni, kanye nemephu yebanga ebonisa ukuthi ibhayisikili lingaya libuye kude kangakanani kuzo zonke izinhlangothi.",
           "Yearly cost of the cargo bike against a car for the same trips: purchase, energy, tax, insurance, parking and maintenance, in the currency of the start point's country.": "Izindleko zonyaka zebhayisikili lempahla uma ziqhathaniswa nemoto ohambweni olufanayo: ukuthenga, amandla, intela, umshwalense, ukupaka nokulungisa, ngemali yezwe lendawo yokuqala."

@@ -30,7 +30,6 @@ import { otherProjectsEn } from "./other-projects/en";
 import { storyEn } from "./story/en";
 import { streetPhotosEn } from "./street-photos/en";
 import { pluginAdminEn } from "./plugin-admin/en";
-import { layoutEn } from "./layout/en";
 
 /** English: the source language. Every other language must have every key (the type checker enforces it). */
 export const en = {
@@ -301,7 +300,7 @@ export const en = {
   "drawing.regions": "regions",
 
   "tab.label": "Project",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "Simulator",
   "tab.create": "Create",
   "tab.schematic": "Schematic",
   "tab.gis": "GIS",
@@ -616,7 +615,7 @@ export const en = {
   "print.intro": "A report with the project's name and today's date.",
   "print.include": "Include",
   "print.map": "Map, as it is shown now",
-  "print.mapHidden": "Open the Sim Lab, Create or GIS tab to include the map.",
+  "print.mapHidden": "Open the Simulator, Create or GIS tab to include the map.",
   "print.tables": "Cost tables",
   "print.pdfHint": "To save a PDF, choose “Save as PDF” as the printer in the dialog that opens.",
   "print.print": "Print…",
@@ -653,7 +652,6 @@ export const en = {
   ...otherProjectsEn,
   ...storyEn,
   ...pluginAdminEn,
-  ...layoutEn,
 } as const;
 
 export type MessageKey = keyof typeof en;

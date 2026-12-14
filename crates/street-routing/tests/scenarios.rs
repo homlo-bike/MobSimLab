@@ -1449,3 +1449,49 @@ fn a_stop_just_before_a_junction_is_warned_about() {
         .as_ref()
         .is_some_and(|m| m.key == "street.line.stop_near_junction")));
 }
+
+#[test]
+fn legs_give_the_legal_speed_of_each_segment() {
+    // Row 0 has a 30 km/h limit; the other streets keep the residential speed.
+    let mut o2 = Osm::new();
+    for r in 0..4 {
+        for c in 0..4 {
+            o2.node(10 * r + c + 1, c as f64 * 200.0, r as f64 * 200.0, &[]);
+        }
+    }
+    let ids: Vec<i64> = (0..4).map(|c| c + 1).collect();
+    o2.way(&ids, &[("highway", "residential"), ("maxspeed", "30")]);
+    for r in 1..4 {
+        let ids: Vec<i64> = (0..4).map(|c| 10 * r + c + 1).collect();
+        o2.way(&ids, &[("highway", "residential")]);
+    }
+    for c in 0..4 {
+        let ids: Vec<i64> = (0..4).map(|r| 10 * r + c + 1).collect();
+        o2.way(&ids, &[("highway", "residential")]);
+    }
+    let g = o2.graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, 5.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 5.0, PointKind::Stop);
+    let v = line.view(&g);
+    for l in &v.legs {
+        assert_eq!(
+            l.speeds_kmh.len() + 1,
+            l.coords.len(),
+            "one speed per segment"
+        );
+        assert!(l
+            .speeds_kmh
+            .iter()
+            .all(|&s| s > 0.0 && s <= bus().max_speed_kmh));
+    }
+    // The first leg runs along Row 0 only: every segment at its 30 km/h limit.
+    assert!(
+        v.legs[0]
+            .speeds_kmh
+            .iter()
+            .all(|&s| (s - 30.0).abs() < 1e-9),
+        "{:?}",
+        v.legs[0].speeds_kmh
+    );
+}

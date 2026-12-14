@@ -7,11 +7,13 @@ export const areaYo = {
   "aw.search": "Wá ibì kan láti gbé máàpù, bíi Homs",
   "aw.tools": "Àwọn irinṣẹ́ yíyà",
   "aw.draw": "Ya àwòrán onígun púpọ̀",
-  "aw.osm": "OSM region",
+  "aw.edit": "Ṣàtúnṣe àwọn àmì",
+  "aw.pan": "Gbé",
   "aw.hint.draw":
     "Tẹ̀ láti fi igun kún un. Tẹ igun àkọ́kọ́ tàbí tẹ Enter láti pa àwòrán náà dé. Backspace ń yọ igun tó kẹ́yìn.",
   "aw.hint.edit":
     "Tẹ àwòrán onígun láti yàn án. Fà igun láti gbé e, fà àárín ẹ̀gbẹ́ láti fi igun kún un, tẹ igun lẹ́ẹ̀mejì láti yọ ọ́.",
+  "aw.hint.pan": "Fà láti gbé máàpù. Tẹ àwòrán onígun láti yàn án.",
   "aw.statArea": "Ìwọ̀n ilẹ̀",
   "aw.statDownload": "Ìgbàsílẹ̀ tí a fojú díwọ̀n",
   "aw.mb": "MB {mb}",

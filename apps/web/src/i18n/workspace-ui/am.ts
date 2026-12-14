@@ -6,6 +6,11 @@ export const workspaceUiAm = {
   "checks.menuCount": "ፍተሻዎች፦ {errors} ስህተቶች፣ {warnings} ማስጠንቀቂያዎች",
   "checks.title": "የሁሉም ሁነታዎች ፍተሻዎች",
   "checks.none": "ገና የሚፈተሽ የለም። መስመር፣ የባቡር ሐዲድ ወይም ዴፖ ይሳሉ፣ ፍተሻዎቹ እዚህ ይታያሉ።",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "ለመጨረሻ ጊዜ ሲከፈት እንደነበረው",
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",
@@ -66,6 +71,6 @@ export const workspaceUiAm = {
   "settings.server.connect": "አገናኝ",
   "settings.server.note":
     "መተግበሪያው አገልጋዩን ይፈትሻል እና ከመቀየሩ በፊት ይጠይቃል። በዚህ ኮምፒውተር ላይ ያሉ ፕሮጀክቶች እዚህ ይቆያሉ፦ እንደ .mslab ፋይሎች በማስቀመጥ ያንቀሳቅሷቸው። በመተግበሪያው ቅንብሮች (⌘, ወይም Ctrl+,) ውስጥ መመለስ ይችላሉ።",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

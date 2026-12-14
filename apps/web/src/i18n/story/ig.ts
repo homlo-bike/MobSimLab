@@ -24,7 +24,6 @@ export const storyIg: Record<keyof typeof storyEn, string> = {
   "story.text": "Ederede",
   "story.textHint": "Hapụ ahịrị efu ka ịmalite paragraf ọhụrụ.",
   "story.useView": "Jiri ihe map na-egosi ugbu a",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Mgbe isiakwụkwọ mepere, Ọkwa map na-ekpebi ọkwa ọ na-egosi.",
   "story.moveUp": "Bulie elu",
   "story.moveDown": "Wedata ala",

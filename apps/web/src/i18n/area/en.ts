@@ -9,11 +9,13 @@ export const areaEn = {
   "aw.search": "Search a place to move the map, such as Homs",
   "aw.tools": "Drawing tools",
   "aw.draw": "Draw polygon",
-  "aw.osm": "OSM region",
+  "aw.edit": "Edit points",
+  "aw.pan": "Pan",
   "aw.hint.draw":
     "Click to add corners. Click the first corner or press Enter to close the polygon. Backspace removes the last corner.",
   "aw.hint.edit":
     "Click a polygon to select it. Drag a corner to move it, drag a midpoint to add a corner, double-click a corner to remove it.",
+  "aw.hint.pan": "Drag to move the map. Click a polygon to select it.",
   "aw.statArea": "Area",
   "aw.statDownload": "Estimated download",
   "aw.mb": "{mb} MB",

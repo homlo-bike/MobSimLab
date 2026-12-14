@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (sw). */
 export const cargoBikeSw = {
-  "plugin.cargo-bike.tab": "Usafiri wa umeme",
+  "plugin.cargo-bike.tab": "Baiskeli ya mizigo",
   "drawing.cargo-bike": "safari ya baiskeli ya mizigo",
-  "cb.title": "Usafiri wa umeme",
+  "cb.title": "Baiskeli ya mizigo",
   "cb.intro":
     "Baiskeli ya magurudumu matatu ya mizigo ya umeme inafika umbali gani kwenda na kurudi kwa chaji moja, ikipanda milima na ikipendelea njia za baiskeli, na inaokoa kiasi gani ikilinganishwa na gari.",
   "cb.view.trip": "Safari",

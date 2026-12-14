@@ -7,6 +7,11 @@ export const workspaceUiIg = {
   "checks.title": "Nlele ụzọ niile",
   "checks.none":
     "Ọ dịbeghị ihe a ga-enyocha. See ahịrị, ụzọ ụgbọ oloko ma ọ bụ ebe nchekwa ụgbọ, nlele ya ga-apụta ebe a.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",
@@ -69,6 +74,6 @@ export const workspaceUiIg = {
   "settings.server.connect": "Jikọọ",
   "settings.server.note":
     "Ngwa ahụ na-enyocha sava ahụ ma jụọ tupu ọ gbanwee. Ọrụ ndị dị na kọmputa a na-anọ ebe a: bufee ha site n'ichekwa ha dịka faịlụ .mslab. Ị nwere ike ịlaghachi na Ntọala ngwa ahụ (⌘, ma ọ bụ Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

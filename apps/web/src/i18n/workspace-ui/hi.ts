@@ -6,6 +6,11 @@ export const workspaceUiHi = {
   "checks.menuCount": "जाँचें: {errors} त्रुटियाँ, {warnings} चेतावनियाँ",
   "checks.title": "सभी मोड की जाँचें",
   "checks.none": "अभी जाँचने को कुछ नहीं है। कोई लाइन, रेलवे या डिपो बनाइए, उसकी जाँचें यहाँ दिखेंगी।",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "पिछली बार खोलने के समय जैसी",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",
@@ -68,6 +73,6 @@ export const workspaceUiHi = {
   "settings.server.connect": "जोड़ें",
   "settings.server.note":
     "ऐप सर्वर की जाँच करता है और बदलने से पहले पूछता है। इस कंप्यूटर के प्रोजेक्ट यहीं रहते हैं: उन्हें .mslab फ़ाइलों के रूप में सहेजकर ले जाएँ। आप ऐप की सेटिंग्स (⌘, या Ctrl+,) में वापस जा सकते हैं।",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

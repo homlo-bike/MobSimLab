@@ -7,6 +7,11 @@ export const workspaceUiDe = {
   "checks.title": "Prüfungen aller Modi",
   "checks.none":
     "Noch nichts zu prüfen. Zeichnen Sie eine Linie, eine Bahnstrecke oder ein Depot, dann erscheinen die Prüfungen hier.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "Stand beim letzten Öffnen",
   "checks.ruleDetail": "Regel: {rule} · {cite}",
   "checkRule.stop_spacing": "Haltestellenabstand",
@@ -69,6 +74,6 @@ export const workspaceUiDe = {
   "settings.server.connect": "Verbinden",
   "settings.server.note":
     "Die App prüft den Server und fragt vor dem Wechsel nach. Projekte auf diesem Computer bleiben hier: Übertragen Sie sie als .mslab-Dateien. Zurückwechseln können Sie in den Einstellungen der App (⌘, oder Strg+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

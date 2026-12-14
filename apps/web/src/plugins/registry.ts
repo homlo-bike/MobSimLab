@@ -164,19 +164,8 @@ export interface Plugin {
   translations?: Record<string, Record<string, string>>;
 }
 
-/** Bundled plugins turned off in this build and left out of every plugin list (the on-demand bus, for now). */
-export const HIDDEN_PLUGINS: ReadonlySet<string> = new Set(["org.mobsimlab.on-demand-bus"]);
-
-/**
- * The plugins bundled with this build (ADR-0036 §8), from apps/web/src/plugins/bundled.generated.json, without
- * the hidden ones.
- */
-export const PLUGINS: readonly Plugin[] = (bundled as unknown as { plugins: Plugin[] }).plugins.filter(
-  (p) => !HIDDEN_PLUGINS.has(p.id),
-);
-
-/** Every plugin bundled with this build, the hidden ones too (for their tests, while they are turned off). */
-export const ALL_BUNDLED_PLUGINS: readonly Plugin[] = (bundled as unknown as { plugins: Plugin[] }).plugins;
+/** The plugins bundled with this build (ADR-0036 §8), from apps/web/src/plugins/bundled.generated.json. */
+export const PLUGINS: readonly Plugin[] = (bundled as unknown as { plugins: Plugin[] }).plugins;
 
 /** One plugin as `GET /api/projects/:id/plugins` lists it (ADR-0036 §9). */
 export interface ProjectPlugin {

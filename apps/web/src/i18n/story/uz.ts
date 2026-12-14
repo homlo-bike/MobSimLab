@@ -24,7 +24,6 @@ export const storyUz: Record<keyof typeof storyEn, string> = {
   "story.text": "Matn",
   "story.textHint": "Yangi xatboshi boshlash uchun bo‘sh qator qoldiring.",
   "story.useView": "Xaritaning hozirgi ko‘rinishini olish",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Bob ochiq turganda, u qaysi qatlamlarni ko‘rsatishini Xarita qatlamlari belgilaydi.",
   "story.moveUp": "Yuqoriga",
   "story.moveDown": "Pastga",

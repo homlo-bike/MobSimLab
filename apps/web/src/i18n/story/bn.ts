@@ -24,7 +24,6 @@ export const storyBn: Record<keyof typeof storyEn, string> = {
   "story.text": "লেখা",
   "story.textHint": "নতুন অনুচ্ছেদ শুরু করতে একটি ফাঁকা লাইন রাখুন।",
   "story.useView": "এখনকার মানচিত্র দৃশ্য নিন",
-  "story.clearView": "Clear map view",
   "story.layersHint": "অধ্যায় খোলা থাকলে মানচিত্রের স্তর ঠিক করে সেটি কোন স্তর দেখাবে।",
   "story.moveUp": "উপরে",
   "story.moveDown": "নিচে",

@@ -36,8 +36,7 @@ export const agentChatEn = {
   "agentChat.noMatch": "No messages match.",
   "agentChat.mentionList": "People and agents to mention",
   "agentChat.sharedTitle": "Project chat",
-  "agentChat.sharedHelp":
-    "The All tab of the Agents chat is normally each person's own chat with their agents. Open it to make it one chat for every member and all their agents, where they can @mention each other. Private tabs between a person and one of their agents stay private.",
+  "agentChat.sharedHelp": "Opens the All tab to every member and their agents. Private tabs stay private.",
   "agentChat.sharedLabel": "Open the All tab to every member and all their agents",
   "agentChat.sharedOwners": "Only the project's Owners change this.",
   "agentChat.newMemberNote":
@@ -54,6 +53,19 @@ export const agentChatEn = {
   "agentChat.deleteConfirm": "Delete this message? Its text is removed for everyone.",
   "agentChat.delete": "Delete",
   "agentChat.mentionCount": "{count} mentioning you",
+  "agentChat.group.all": "everyone",
+  "agentChat.group.users": "people",
+  "agentChat.group.agents": "agents",
+  "agentChat.group.team": "team",
+  "agentChat.summary.title": "Summary",
+  "agentChat.summary.meta": "{by} · {time} · {count} new",
+  "agentChat.summary.edit": "Edit",
+  "agentChat.summary.ownTitle": "{name}: own summary",
+  "agentChat.keeper.title": "Summary agent",
+  "agentChat.keeper.fallback": "Fallback",
+  "agentChat.keeper.none": "None",
+  "agentChat.keeper.missing": "No summary agent chosen.",
+  "agentChat.keeper.choose": "Choose",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

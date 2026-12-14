@@ -7,6 +7,11 @@ export const workspaceUiTe = {
   "checks.title": "అన్ని మోడ్‌ల తనిఖీలు",
   "checks.none":
     "ఇంకా తనిఖీ చేయడానికి ఏమీ లేదు. ఒక లైన్, రైల్వే లేదా డిపో గీయండి, దాని తనిఖీలు ఇక్కడ కనిపిస్తాయి.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",
@@ -69,6 +74,6 @@ export const workspaceUiTe = {
   "settings.server.connect": "కనెక్ట్ చేయి",
   "settings.server.note":
     "యాప్ సర్వర్‌ను తనిఖీ చేసి, మారే ముందు అడుగుతుంది. ఈ కంప్యూటర్‌లోని ప్రాజెక్ట్‌లు ఇక్కడే ఉంటాయి: వాటిని .mslab ఫైల్‌లుగా సేవ్ చేసి తరలించండి. యాప్ సెట్టింగ్‌లలో (⌘, లేదా Ctrl+,) తిరిగి మారవచ్చు.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

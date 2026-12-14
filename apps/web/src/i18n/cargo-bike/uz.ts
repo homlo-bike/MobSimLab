@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (uz). */
 export const cargoBikeUz = {
-  "plugin.cargo-bike.tab": "Elektr harakatchanlik",
+  "plugin.cargo-bike.tab": "Yuk velosipedi",
   "drawing.cargo-bike": "yuk velosipedida safar",
-  "cb.title": "Elektr harakatchanlik",
+  "cb.title": "Yuk velosipedi",
   "cb.intro":
     "Elektr yuk triskli bir zaryadda balandliklarni hisobga olib va velosiped yo‘laklarini afzal ko‘rib qanchalik uzoqqa borib qayta oladi va avtomobilga nisbatan qancha tejaydi.",
   "cb.view.trip": "Safar",

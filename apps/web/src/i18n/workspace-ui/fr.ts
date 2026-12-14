@@ -7,6 +7,11 @@ export const workspaceUiFr = {
   "checks.title": "Vérifications de tous les modes",
   "checks.none":
     "Rien à vérifier pour l’instant. Dessinez une ligne, une voie ferrée ou un dépôt et ses vérifications apparaîtront ici.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "état à la dernière ouverture",
   "checks.ruleDetail": "Règle : {rule} · {cite}",
   "checkRule.stop_spacing": "Interdistance des arrêts",
@@ -69,6 +74,6 @@ export const workspaceUiFr = {
   "settings.server.connect": "Se connecter",
   "settings.server.note":
     "L’application vérifie le serveur et demande avant de basculer. Les projets de cet ordinateur restent ici : déplacez-les en les enregistrant en fichiers .mslab. Vous pouvez revenir dans les Réglages de l’application (⌘, ou Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

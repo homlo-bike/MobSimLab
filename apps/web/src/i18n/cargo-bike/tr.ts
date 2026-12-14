@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (tr). */
 export const cargoBikeTr = {
-  "plugin.cargo-bike.tab": "E-mobilite",
+  "plugin.cargo-bike.tab": "Kargo bisikleti",
   "drawing.cargo-bike": "kargo bisikleti yolculuğu",
-  "cb.title": "E-mobilite",
+  "cb.title": "Kargo bisikleti",
   "cb.intro":
     "Elektrikli bir kargo üç tekerlisinin tek şarjla, yokuşlarda ve bisiklet yollarını tercih ederek ne kadar uzağa gidip dönebildiği ve bir otomobile göre ne kadar tasarruf sağladığı.",
   "cb.view.trip": "Yolculuk",

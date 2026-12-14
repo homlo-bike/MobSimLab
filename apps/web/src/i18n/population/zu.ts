@@ -16,7 +16,7 @@ export const populationZu = {
   "pop.primary.hint":
     "Imephu yomsindo, ukuhlaziywa kokuhamba ngezinyawo namathebula ezinzuzo kufunda lolu ngqimba.",
   "pop.primary.live": "I-WorldPop, efundwa bukhoma endaweni ngayinye (okuzenzakalelayo)",
-  "pop.import.title": "Ngenisa inani labantu",
+  "pop.import.title": "Ngenisa endaweni yephrojekthi",
   "pop.import.source": "Umthombo",
   "pop.import.worldpop": "WorldPop (constrained, 100 m)",
   "pop.import.ghsl": "GHSL GHS-POP (JRC)",
@@ -60,7 +60,7 @@ export const populationZu = {
   "pop.upload.noZones": "Qala ngokulayisha izindawo ze-GeoJSON ezinenkambu ye-ID yendawo.",
   "pop.upload.send": "Layisha",
   "pop.upload.sending": "Ilayisha futhi ifunda ifayela…",
-  "pop.layers.title": "Izingqimba zenani labantu",
+  "pop.layers.title": "Izingqimba",
   "pop.layers.none": "Azikho izingqimba zenani labantu okwamanje.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

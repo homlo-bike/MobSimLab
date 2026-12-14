@@ -7,6 +7,11 @@ export const workspaceUiPl = {
   "checks.title": "Kontrole wszystkich trybów",
   "checks.none":
     "Na razie nie ma czego sprawdzać. Narysuj linię, kolej lub zajezdnię, a jej kontrole pojawią się tutaj.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "stan z ostatniego otwarcia",
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",
@@ -69,6 +74,6 @@ export const workspaceUiPl = {
   "settings.server.connect": "Połącz",
   "settings.server.note":
     "Aplikacja sprawdzi serwer i zapyta przed przełączeniem. Projekty na tym komputerze zostaną tutaj: przenieś je, zapisując jako pliki .mslab. Wrócić możesz w Ustawieniach aplikacji (⌘, lub Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

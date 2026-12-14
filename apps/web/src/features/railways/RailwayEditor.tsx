@@ -108,7 +108,7 @@ import type {
   TakenTrack,
   Track,
 } from "./types";
-import { doubleToSingles, editViewOf, joinSelected, remapSlips, type TrackEditResult } from "./trackEdit";
+import { doubleToSingles, editViewOf, remapSlips, type TrackEditResult } from "./trackEdit";
 import {
   importRefreshed,
   markChecked,
@@ -148,9 +148,10 @@ const HINTS: Record<RailTool, MessageKey> = {
   turnout: "rail.hint.turnout",
   crossover: "rail.hint.crossover",
   signal: "rail.hint.signal",
-  split: "layout.rail.hint.split",
+  split: "rail.hint.split",
   takeover: "rail.hint.takeover",
   changeover: "rail.hint.changeover",
+  pan: "rail.hint.pan",
   line: "rail.hint.line",
 };
 
@@ -377,11 +378,7 @@ export function RailwayEditor({
   const [cursor, setCursor] = useState<Cursor | null>(null);
   // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
   // nothing (Syria test, B075).
-  const [tool, setTool] = useState<RailTool>(() => {
-    // Split is used once on the tracks selected, so it does not come back with the editor.
-    const kept = optsKey ? inHand.get(optsKey)?.tool : undefined;
-    return kept && kept !== "split" ? kept : "select";
-  });
+  const [tool, setTool] = useState<RailTool>(() => (optsKey && inHand.get(optsKey)?.tool) || "select");
   // Whether this editor takes over from one just closed by undo or redo (see `inHand`).
   const resumed = useRef(!!optsKey && inHand.has(optsKey));
   useEffect(() => {
@@ -789,7 +786,7 @@ export function RailwayEditor({
     return () => map.doubleClickZoom.enable();
   }, [map]);
   useEffect(() => {
-    if (map) map.getCanvas().style.cursor = tool === "select" ? "" : "crosshair";
+    if (map) map.getCanvas().style.cursor = tool === "pan" ? "grab" : tool === "select" ? "" : "crosshair";
   }, [map, tool]);
 
   // Other tools see these stations, so a bus stop placed next to one takes its name.
@@ -1106,17 +1103,6 @@ export function RailwayEditor({
 
   const anchorAt = (a: Anchor): [number, number] | null => connLocal(a)?.p ?? null;
 
-  // The tracks selected, for Split and Join.
-  const selectedTracks =
-    sel && doc ? [sel.id, ...(sel.more ?? [])].filter((id) => doc.tracks.some((x) => x.id === id)) : [];
-  /** Purpose: Join: merge the selected tracks connected end to end into one track (one track: with its neighbours). */
-  const joinTracksSelected = () => {
-    const now = latest.current;
-    if (!now.doc || !now.view || !selectedTracks.length) return;
-    editTracks(joinSelected(now.doc, editViewOf(now.view), selectedTracks, local), ([a]) =>
-      tNow("layout.rail.joined", { a: a! }),
-    );
-  };
   const changeTool = (t: RailTool) => {
     // Leaving the track tool keeps what was drawn: the track ends at its last point (a click on the tool
     // palette while drawing used to drop it without a word). Escape is the way to discard it.
@@ -1125,10 +1111,8 @@ export function RailwayEditor({
       if (latest.current.draft?.points.length) setNote(tNow("rail.say.trackFinished"));
       finishDraft(null);
     }
-    // Split works on the tracks selected: only with one or more selected, and it keeps them.
-    if (t === "split" && !selectedTracks.length) return;
     // A tool that places something shows its own settings, not the element selected before.
-    if (t !== "select" && t !== "split" && t !== tool) setSel(null);
+    if (t !== "select" && t !== "pan" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
     if (t !== "line") dropEmptyLine();
     setTool(t);
@@ -1597,13 +1581,7 @@ export function RailwayEditor({
 
   return (
     <>
-      <RailToolPalette
-        map={map}
-        tool={tool}
-        onTool={changeTool}
-        tracksSelected={selectedTracks.length > 0}
-        onJoin={joinTracksSelected}
-      />
+      <RailToolPalette tool={tool} onTool={changeTool} />
       <RailConsoleMessages
         source={source}
         hint={t(hintKeyNow)}

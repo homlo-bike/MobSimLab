@@ -43,14 +43,12 @@ export const agentAdminNl = {
   "agentOffer.confirm": "Accepteren en token tonen",
   "bulk.selectAll": "Alles selecteren",
   "bulk.select": "{name} selecteren",
-  "bulk.selected": "Geselecteerd: {count}",
+  "bulk.selected": "{count} geselecteerd",
   "bulk.delete": "Selectie verwijderen",
-  "bulk.deleteUsers": "De geselecteerde personen ({count}) verwijderen? Ze kunnen niet meer inloggen.",
+  "bulk.deleteUsers": "{count} personen verwijderen? Ze kunnen niet meer inloggen.",
   "bulk.disconnect": "Selectie loskoppelen",
-  "bulk.disconnectAgents":
-    "De geselecteerde agents ({count}) loskoppelen? Ze stoppen meteen en hebben een nieuwe verbinding nodig.",
+  "bulk.disconnectAgents": "{count} agents loskoppelen? Ze stoppen meteen.",
   "bulk.revoke": "Selectie intrekken",
-  "bulk.revokeTokens":
-    "De geselecteerde tokens ({count}) intrekken? Scripts die ze gebruiken werken meteen niet meer.",
+  "bulk.revokeTokens": "{count} tokens intrekken? Scripts die ze gebruiken stoppen meteen.",
   "bulk.reason": "Auditreden (optioneel)",
 } satisfies AgentAdminMessages;

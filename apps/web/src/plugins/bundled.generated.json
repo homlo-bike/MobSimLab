@@ -909,7 +909,7 @@
     },
     {
       "id": "org.mobsimlab.cargo-bike",
-      "name": "E-mobility",
+      "name": "Cargo bike",
       "description": "How far an electric cargo tricycle gets out and back on one battery charge, over the hills and preferring bike lanes, and what it saves against a car (purchase, fuel, tax, insurance, parking, maintenance), in its own tab.",
       "version": "0.1.0",
       "publisher": {
@@ -1117,7 +1117,7 @@
       "tabs": [
         {
           "id": "cargo-bike",
-          "label": "E-mobility",
+          "label": "Cargo bike",
           "view": "cargo-bike",
           "calculations": [
             "cargo_bike_range",

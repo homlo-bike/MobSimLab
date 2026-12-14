@@ -6,6 +6,11 @@ export const workspaceUiYo = {
   "checks.menuCount": "Àyẹ̀wò: àṣìṣe {errors}, ìkìlọ̀ {warnings}",
   "checks.title": "Àyẹ̀wò gbogbo ọ̀nà",
   "checks.none": "Kò sí nǹkan láti yẹ̀wò síbẹ̀. Ya ìlà kan, ojú irin tàbí ibùdó ọkọ̀, àyẹ̀wò rẹ̀ yóò hàn níbí.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "bí ó ṣe wà nígbà tí a ṣí i kẹ́yìn",
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",
@@ -68,6 +73,6 @@ export const workspaceUiYo = {
   "settings.server.connect": "Sopọ̀",
   "settings.server.note":
     "Ìṣàfilọ́lẹ̀ náà ń yẹ olupin wò, ó sì ń béèrè kí ó tó yí padà. Àwọn iṣẹ́ àkànṣe tí ó wà lórí kọ̀ǹpútà yìí yóò wà níbí: gbé wọn nípa fífi wọ́n pamọ́ bí fáìlì .mslab. O lè padà sí i nínú Ètò ìṣàfilọ́lẹ̀ náà (⌘, tàbí Ctrl+,).",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

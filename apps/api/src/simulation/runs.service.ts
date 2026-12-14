@@ -28,7 +28,6 @@ import { TerrainService } from "../terrain/terrain.service";
 import type { CalendarPlan, CalendarSettings } from "./calendar";
 import { type LineDesignParams, workerSettings } from "./line-design";
 import { type ProjectPrefs, projectValues } from "../agents/values";
-import type { SimulationSettings } from "./sim-lab";
 
 /** The network of a capacity run: the example metro, or the railway editor's topology with a lines file. */
 export type RunNetwork =
@@ -132,29 +131,8 @@ export interface NewLineDesignRun {
   params: LineDesignParams;
 }
 
-/**
- * A simulation of the Sim Lab (./sim-lab.ts): one period or the full simulation of the project, with the checks
- * the planner leaves on, and the movement of every vehicle saved for the replay. It can be paused and resumed.
- */
-export interface NewSimulationRun {
-  kind: "simulation";
-  /** The rail network, or null when the project has no rail service to run. */
-  network: RunNetwork | null;
-  params: CalendarSettings;
-  plan: CalendarPlan;
-  simulation: SimulationSettings;
-  /** The street lines for the street peaks, or null when the project has none. */
-  scenario: RoadScenario | null;
-}
-
 export type NewRun =
-  | NewCapacityRun
-  | NewSweepRun
-  | NewRoadRun
-  | NewDemandRun
-  | NewCalendarRun
-  | NewLineDesignRun
-  | NewSimulationRun;
+  NewCapacityRun | NewSweepRun | NewRoadRun | NewDemandRun | NewCalendarRun | NewLineDesignRun;
 
 /** What the run list shows about a road run's network: its lines and depots, and how many street tiles. */
 export interface RoadNetworkSummary {
@@ -198,10 +176,6 @@ export interface RunSummary {
   objectives?: NewSweepRun["objectives"];
   /** Line designs only: what the planner or agent asked for. */
   lineDesignParams?: LineDesignParams;
-  /** Simulations only: what is run and checked. */
-  simulation?: SimulationSettings;
-  /** Simulations only: a pause was asked for; the run stops after the step it is on. */
-  pauseRequested: boolean;
   /** Name of the agent connection that started the run, or null when a person did. */
   agent: string | null;
   /** The overall verdict once the period has been planned and run. */
@@ -236,8 +210,6 @@ interface StoredInput {
   /** Line designs: what was asked for, and the worker's settings made from it (`workerSettings`). */
   lineDesignParams?: LineDesignParams;
   lineDesign?: Record<string, unknown>;
-  /** Simulations: what is run and checked. */
-  simulation?: SimulationSettings;
 }
 
 /** A file a run saved next to its result. */
@@ -325,13 +297,6 @@ export const WORKER_STOPPED = "the background worker stopped before the run fini
 
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
-/** Purpose: a run's overall verdict from its result: a simulation's own, or its rail run's; null if none. */
-function runVerdict(result: unknown): string | null {
-  const r = result as { verdict?: unknown; run?: { verdict?: unknown } } | null | undefined;
-  const v = r?.verdict ?? r?.run?.verdict;
-  return typeof v === "string" ? v : null;
-}
-
 /** What the audit trail records about an agent that acted on a run. */
 const agentNote = (v: AgentVia) => ({ connectionId: v.connectionId, client: v.clientName, tool: v.tool });
 
@@ -397,7 +362,7 @@ export class RunsService implements OnApplicationBootstrap {
         .set({ status: "failed", error: RESTARTED_WHILE_LOADING, finished_at: new Date(), progress: null })
         .where("status", "=", "queued")
         .where("job_id", "is", null)
-        .where("kind", "in", ["demand", "road", "simulation"])
+        .where("kind", "in", ["demand", "road"])
         .execute();
     } catch (e) {
       this.log.warn(
@@ -431,7 +396,6 @@ export class RunsService implements OnApplicationBootstrap {
    */
   async start(actor: ProjectActor, projectId: string, input: NewRun, via?: AgentVia): Promise<RunDetail> {
     await this.projects.authorize(actor, projectId, "edit");
-    if (input.kind === "simulation") return this.startSimulation(actor, projectId, input, via);
     const matrixRun = input.kind === "road" ? input.scenario.traffic.matrix : undefined;
     if (matrixRun && "demand_run_id" in matrixRun)
       await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
@@ -572,7 +536,6 @@ export class RunsService implements OnApplicationBootstrap {
           result: null,
           error: null,
           cancel_requested: false,
-          pause_requested: false,
           job_id: null,
           created_by: actor.userId,
           created_at: new Date(),
@@ -583,8 +546,7 @@ export class RunsService implements OnApplicationBootstrap {
         .where("id", "=", runId)
         .execute();
       await tx.deleteFrom("simulation.run_replay").where("run_id", "=", runId).execute();
-      await tx.deleteFrom("simulation.run_replay_part").where("run_id", "=", runId).execute();
-      const verdict = runVerdict(r.result);
+      const verdict = (r.result as { run?: { verdict?: unknown } } | null)?.run?.verdict;
       await this.audit.append(
         {
           chain: projectChain(projectId),
@@ -595,33 +557,13 @@ export class RunsService implements OnApplicationBootstrap {
           actorId: actor.userId,
           actorIpHash: actor.ipHash,
           requestId: actor.requestId,
-          before: { status: r.status, verdict },
+          before: { status: r.status, verdict: typeof verdict === "string" ? verdict : null },
           ...(via ? { after: { agent: agentNote(via) } } : {}),
         },
         tx,
       );
     });
-    await this.requeue(projectId, runId);
-    return this.get(actor, projectId, runId);
-  }
-
-  /**
-   * Purpose: queue a run that was saved, run again or resumed: a demand, road or simulation run whose street
-   * tiles never loaded loads them first, in the background.
-   */
-  private async requeue(projectId: string, runId: string): Promise<void> {
-    const sim = await this.db
-      .selectFrom("simulation.run")
-      .select(["lines"])
-      .where("id", "=", runId)
-      .where("kind", "=", "simulation")
-      .where(sql<number>`strpos(network, '"tiles_gz"')`, "=", 0)
-      .executeTakeFirst();
-    const road = sim ? (JSON.parse(sim.lines) as { road: RoadScenario | null }).road : null;
-    if (road) {
-      void this.prepareStreets(runId, projectId, "simulation", roadTiles(road));
-      return;
-    }
+    // A demand or road run whose streets never loaded loads them again first.
     const stored = await this.db
       .selectFrom("simulation.run")
       .select(["kind", "lines", "input"])
@@ -639,6 +581,7 @@ export class RunsService implements OnApplicationBootstrap {
     else if (stored?.kind === "road")
       void this.prepareStreets(runId, projectId, "road", roadTiles(JSON.parse(stored.lines) as RoadScenario));
     else await this.enqueue(runId);
+    return this.get(actor, projectId, runId);
   }
 
   /**
@@ -656,7 +599,7 @@ export class RunsService implements OnApplicationBootstrap {
         .returning(["status", "input", "job_id", "result"])
         .executeTakeFirst();
       if (!r) throw new NotFoundException("run not found");
-      const verdict = runVerdict(r.result);
+      const verdict = (r.result as { run?: { verdict?: unknown } } | null)?.run?.verdict;
       await this.audit.append(
         {
           chain: projectChain(projectId),
@@ -669,7 +612,7 @@ export class RunsService implements OnApplicationBootstrap {
           requestId: actor.requestId,
           before: {
             status: r.status,
-            verdict,
+            verdict: typeof verdict === "string" ? verdict : null,
             ...(r.input as StoredInput),
           },
         },
@@ -806,20 +749,19 @@ export class RunsService implements OnApplicationBootstrap {
       .where("id", "=", runId)
       .executeTakeFirst();
     if (!r) throw new NotFoundException("run not found");
-    if (r.status === "queued" || r.status === "running" || r.status === "paused") {
+    if (r.status === "queued" || r.status === "running") {
       await this.db.transaction().execute(async (tx) => {
         await tx
           .updateTable("simulation.run")
           .set({ cancel_requested: true })
           .where("id", "=", runId)
           .execute();
-        // A queued or paused run is settled here; if a worker takes its job anyway, it finds the run settled and
-        // skips it. A paused simulation keeps what it found.
+        // A queued run is settled here; if a worker takes its job anyway, it finds the run settled and skips it.
         await tx
           .updateTable("simulation.run")
           .set({ status: "cancelled", finished_at: new Date() })
           .where("id", "=", runId)
-          .where("status", "in", ["queued", "paused"])
+          .where("status", "=", "queued")
           .execute();
         await this.audit.append(
           {
@@ -843,122 +785,6 @@ export class RunsService implements OnApplicationBootstrap {
         });
     }
     return this.get(actor, projectId, runId);
-  }
-
-  /**
-   * Purpose: pause a simulation. A queued one is paused at once; a running one stops after the step it is on
-   * and keeps the steps it has done, so resuming goes on with the next one. 400 for another kind of run, 409
-   * when it is not queued or running. Side effects: audit `simulation.run_paused`.
-   */
-  async pause(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
-    await this.projects.authorize(actor, projectId, "edit");
-    const jobId = await this.db.transaction().execute(async (tx) => {
-      const r = await tx
-        .selectFrom("simulation.run")
-        .select(["kind", "status", "job_id"])
-        .where("project_id", "=", projectId)
-        .where("id", "=", runId)
-        .forUpdate()
-        .executeTakeFirst();
-      if (!r) throw new NotFoundException("run not found");
-      if (r.kind !== "simulation") throw new BadRequestException("only a simulation can be paused");
-      if (r.status !== "queued" && r.status !== "running")
-        throw new ConflictException("the simulation is not running");
-      await tx
-        .updateTable("simulation.run")
-        .set(
-          r.status === "queued"
-            ? { status: "paused", progress: null, finished_at: new Date() }
-            : { pause_requested: true },
-        )
-        .where("id", "=", runId)
-        .execute();
-      await this.audit.append(
-        {
-          chain: projectChain(projectId),
-          action: "simulation.run_paused",
-          objectType: "simulation_run",
-          objectId: runId,
-          projectId,
-          actorId: actor.userId,
-          actorIpHash: actor.ipHash,
-          requestId: actor.requestId,
-          before: { status: r.status },
-        },
-        tx,
-      );
-      return r.status === "queued" ? r.job_id : null;
-    });
-    if (jobId)
-      await this.queue.cancel(jobId).catch((e: unknown) => {
-        this.log.warn(`could not cancel job ${jobId}: ${e instanceof Error ? e.message : String(e)}`);
-      });
-    return this.get(actor, projectId, runId);
-  }
-
-  /**
-   * Purpose: resume a paused simulation: it is queued again and goes on with the step after the last one it
-   * finished. 409 when it is not paused. Side effects: queues a job, audit `simulation.run_resumed`.
-   */
-  async resume(actor: ProjectActor, projectId: string, runId: string): Promise<RunDetail> {
-    await this.projects.authorize(actor, projectId, "edit");
-    await this.db.transaction().execute(async (tx) => {
-      await this.holdUserToLimit(tx, actor.userId);
-      const r = await tx
-        .selectFrom("simulation.run")
-        .select(["status"])
-        .where("project_id", "=", projectId)
-        .where("id", "=", runId)
-        .forUpdate()
-        .executeTakeFirst();
-      if (!r) throw new NotFoundException("run not found");
-      if (r.status !== "paused") throw new ConflictException("the simulation is not paused");
-      await tx
-        .updateTable("simulation.run")
-        .set({
-          status: "queued",
-          pause_requested: false,
-          progress: null,
-          error: null,
-          job_id: null,
-          finished_at: null,
-        })
-        .where("id", "=", runId)
-        .execute();
-      await this.audit.append(
-        {
-          chain: projectChain(projectId),
-          action: "simulation.run_resumed",
-          objectType: "simulation_run",
-          objectId: runId,
-          projectId,
-          actorId: actor.userId,
-          actorIpHash: actor.ipHash,
-          requestId: actor.requestId,
-        },
-        tx,
-      );
-    });
-    await this.requeue(projectId, runId);
-    return this.get(actor, projectId, runId);
-  }
-
-  /**
-   * Purpose: a saved part of a simulation's replay (gzipped JSON): the movement of a day type
-   * (`movement-<day type>`) or the replay of a street peak (`road-<peak>`). 404 when there is no such part.
-   */
-  async replayPart(actor: ProjectActor, projectId: string, runId: string, part: string): Promise<Buffer> {
-    await this.projects.authorize(actor, projectId, "read");
-    const r = await this.db
-      .selectFrom("simulation.run_replay_part as p")
-      .innerJoin("simulation.run as r", "r.id", "p.run_id")
-      .select("p.data")
-      .where("r.project_id", "=", projectId)
-      .where("r.id", "=", runId)
-      .where("p.part", "=", part)
-      .executeTakeFirst();
-    if (!r) throw new NotFoundException("this simulation has no such part");
-    return r.data;
   }
 
   /**
@@ -996,83 +822,6 @@ export class RunsService implements OnApplicationBootstrap {
   }
 
   // ---------------------------------------------------------------------------------------------------------
-
-  /**
-   * Purpose: save a simulation and queue it, or load the street tiles of its street lines first when it runs the
-   * street peaks. The run stores the rail network and street tiles in `network` (`{ rail, tiles_gz }`) and the
-   * rail lines and street lines in `lines` (`{ rail, road }`), for worker `runner.py` `_simulation`.
-   * Output: the queued run. Side effects as `start`.
-   */
-  private async startSimulation(
-    actor: ProjectActor,
-    projectId: string,
-    input: NewSimulationRun,
-    via?: AgentVia,
-  ): Promise<RunDetail> {
-    const s = input.simulation;
-    const peaks = s.checks.street_peaks && (s.scope.kind === "period" || s.street_peaks.length > 0);
-    const scenario = peaks ? input.scenario : null;
-    const matrixRun = scenario?.traffic.matrix;
-    if (matrixRun && "demand_run_id" in matrixRun)
-      await this.finishedDemandRun(projectId, matrixRun.demand_run_id);
-    const streets = scenario ? this.roadNetwork(scenario) : null;
-    const rail = input.network ? await this.resolveNetwork(projectId, input.network) : null;
-    const stored: StoredInput = {
-      network: rail?.stored ?? { kind: "none" },
-      params: input.params,
-      sweep: false,
-      plan: input.plan,
-      simulation: s,
-    };
-    const id = await this.db.transaction().execute(async (tx) => {
-      if (via) await this.holdToLimit(tx, via);
-      else await this.holdUserToLimit(tx, actor.userId);
-      const r = await tx
-        .insertInto("simulation.run")
-        .values({
-          project_id: projectId,
-          kind: "simulation",
-          input: JSON.stringify(stored),
-          network: JSON.stringify({ rail: rail?.network ?? null }),
-          lines: JSON.stringify({ rail: rail?.lines ?? null, road: scenario }),
-          progress: null,
-          result: null,
-          error: null,
-          job_id: null,
-          created_by: actor.userId,
-          started_at: null,
-          finished_at: null,
-          agent_connection_id: via?.connectionId ?? null,
-        })
-        .returning("id")
-        .executeTakeFirstOrThrow();
-      await this.audit.append(
-        {
-          chain: projectChain(projectId),
-          action: "simulation.run_started",
-          objectType: "simulation_run",
-          objectId: r.id,
-          projectId,
-          actorId: actor.userId,
-          actorIpHash: actor.ipHash,
-          requestId: actor.requestId,
-          after: {
-            kind: "simulation",
-            network: stored.network,
-            params: stored.params,
-            simulation: s,
-            streetLines: scenario ? scenario.lines.length : 0,
-            ...(via ? { agent: agentNote(via) } : {}),
-          },
-        },
-        tx,
-      );
-      return r.id;
-    });
-    if (streets) void this.prepareStreets(id, projectId, "simulation", streets.tiles);
-    else await this.enqueue(id);
-    return this.get(actor, projectId, id);
-  }
 
   /**
    * Purpose: what to store for a new road run before its streets are loaded: the scenario, and the street tiles
@@ -1136,7 +885,7 @@ export class RunsService implements OnApplicationBootstrap {
   private async prepareStreets(
     id: string,
     projectId: string,
-    kind: "demand" | "road" | "simulation",
+    kind: "demand" | "road",
     tiles: [number, number][],
     gbfsUrl?: string,
   ): Promise<void> {
@@ -1176,7 +925,7 @@ export class RunsService implements OnApplicationBootstrap {
             failedTile ??= `tile ${TILE_ZOOM}/${x}/${y} of ${tiles.length}: ${e instanceof Error ? e.message : String(e)}`;
             throw e;
           }
-          put(i, kind === "demand" ? xml : await this.roadTileHeights(xml, projectId));
+          put(i, kind === "road" ? await this.roadTileHeights(xml, projectId) : xml);
           done++;
           if (done % 8 === 0 || done === tiles.length) {
             if (!(await open())) stopped = true;
@@ -1212,24 +961,8 @@ export class RunsService implements OnApplicationBootstrap {
         bikes = await this.demandBikes(tiles, gbfsUrl, projectId);
         if (!(await open())) return;
       }
-      // A simulation keeps its rail network next to the street tiles.
-      const rail =
-        kind === "simulation"
-          ? (
-              JSON.parse(
-                (
-                  await this.db
-                    .selectFrom("simulation.run")
-                    .select("network")
-                    .where("id", "=", id)
-                    .executeTakeFirstOrThrow()
-                ).network,
-              ) as { rail?: string | null }
-            ).rail
-          : undefined;
       // A city's street tiles are large; gzipped they fit the run's network column.
       const network = JSON.stringify({
-        ...(kind === "simulation" ? { rail: rail ?? null } : {}),
         tiles_gz: packed.toString("base64"),
         ...(bikes ? { bikes } : {}),
       });
@@ -1239,16 +972,14 @@ export class RunsService implements OnApplicationBootstrap {
           "failed",
           kind === "demand"
             ? "the streets of the model area are too large for one demand run; use a smaller buffer or fewer lines"
-            : kind === "road"
-              ? "The streets along the street lines are too large for one road run."
-              : "The streets along the street lines are too large for one simulation.",
+            : "The streets along the street lines are too large for one road run.",
         );
         return;
       }
       // Loaded: the run waits for the worker ("Waiting") until it takes it.
       await this.db
         .updateTable("simulation.run")
-        .set({ network, ...(kind === "demand" ? {} : { progress: null }) })
+        .set({ network, ...(kind === "road" ? { progress: null } : {}) })
         .where("id", "=", id)
         .execute();
       await this.enqueue(id);
@@ -1473,7 +1204,6 @@ export class RunsService implements OnApplicationBootstrap {
         "r.input",
         "r.error",
         "r.cancel_requested",
-        "r.pause_requested",
         "r.job_id",
         "r.created_by",
         "u.display_name as created_by_name",
@@ -1491,7 +1221,6 @@ export class RunsService implements OnApplicationBootstrap {
     input: unknown;
     error: string | null;
     cancel_requested: boolean;
-    pause_requested: boolean;
     created_by: string | null;
     created_by_name: string | null;
     created_at: Date;
@@ -1500,6 +1229,8 @@ export class RunsService implements OnApplicationBootstrap {
     result?: unknown;
   }): RunSummary {
     const input = r.input as StoredInput;
+    const result = r.result as { run?: { verdict?: unknown } } | null | undefined;
+    const verdict = result?.run?.verdict;
     return {
       id: r.id,
       kind: r.kind,
@@ -1510,12 +1241,10 @@ export class RunsService implements OnApplicationBootstrap {
       ...(input.design ? { design: input.design, objectives: input.objectives ?? [] } : {}),
       ...(input.plan ? { plan: shownPlan(input.plan) } : {}),
       ...(input.lineDesignParams ? { lineDesignParams: input.lineDesignParams } : {}),
-      ...(input.simulation ? { simulation: input.simulation } : {}),
       agent: r.agent_name,
-      verdict: runVerdict(r.result),
+      verdict: typeof verdict === "string" ? verdict : null,
       error: r.error,
       cancelRequested: r.cancel_requested,
-      pauseRequested: r.pause_requested,
       createdBy: r.created_by ? { id: r.created_by, displayName: r.created_by_name } : null,
       createdAt: r.created_at.toISOString(),
       startedAt: iso(r.started_at),

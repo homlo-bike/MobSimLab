@@ -7,11 +7,13 @@ export const areaVi = {
   "aw.search": "Tìm một địa điểm để di chuyển bản đồ, ví dụ Homs",
   "aw.tools": "Công cụ vẽ",
   "aw.draw": "Vẽ đa giác",
-  "aw.osm": "OSM region",
+  "aw.edit": "Sửa điểm",
+  "aw.pan": "Kéo bản đồ",
   "aw.hint.draw":
     "Nhấp để thêm đỉnh. Nhấp vào đỉnh đầu tiên hoặc nhấn Enter để khép đa giác. Backspace xoá đỉnh cuối.",
   "aw.hint.edit":
     "Nhấp vào một đa giác để chọn. Kéo một đỉnh để di chuyển, kéo một trung điểm để thêm đỉnh, nhấp đúp vào một đỉnh để xoá.",
+  "aw.hint.pan": "Kéo để di chuyển bản đồ. Nhấp vào một đa giác để chọn.",
   "aw.statArea": "Diện tích",
   "aw.statDownload": "Dung lượng tải ước tính",
   "aw.mb": "{mb} MB",

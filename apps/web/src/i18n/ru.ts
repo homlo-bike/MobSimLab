@@ -28,7 +28,6 @@ import { pluginsRu } from "./plugins/ru";
 import { mapLayersRu } from "./map-layers/ru";
 import { otherProjectsRu } from "./other-projects/ru";
 import { storyRu } from "./story/ru";
-import { layoutRu } from "./layout/ru";
 import { streetPhotosRu } from "./street-photos/ru";
 import { pluginAdminRu } from "./plugin-admin/ru";
 import type { Messages } from "./en";
@@ -307,7 +306,7 @@ export const ru: Messages = {
   "drawing.regions": "районы",
 
   "tab.label": "Проект",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "Симулятор",
   "tab.create": "Создание",
   "tab.schematic": "Схема",
   "tab.gis": "ГИС",
@@ -627,7 +626,7 @@ export const ru: Messages = {
   "print.intro": "Отчёт с названием проекта и сегодняшней датой.",
   "print.include": "Включить",
   "print.map": "Карта в текущем виде",
-  "print.mapHidden": "Откройте вкладку «Sim Lab», «Создание» или «ГИС», чтобы включить карту.",
+  "print.mapHidden": "Откройте вкладку «Симулятор», «Создание» или «ГИС», чтобы включить карту.",
   "print.tables": "Таблицы затрат",
   "print.pdfHint": "Чтобы сохранить PDF, выберите принтер «Сохранить как PDF» в открывшемся окне.",
   "print.print": "Печать…",
@@ -663,6 +662,5 @@ export const ru: Messages = {
   ...mapLayersRu,
   ...otherProjectsRu,
   ...storyRu,
-  ...layoutRu,
   ...pluginAdminRu,
 };

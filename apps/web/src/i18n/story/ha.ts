@@ -24,7 +24,6 @@ export const storyHa: Record<keyof typeof storyEn, string> = {
   "story.text": "Rubutu",
   "story.textHint": "Bar layi mara komai don fara sabon sakin layi.",
   "story.useView": "Yi amfani da yanayin taswirar yanzu",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Yayin da babi ke buɗe, Matakan taswira ne ke zaɓar layukan da yake nunawa.",
   "story.moveUp": "Hau sama",
   "story.moveDown": "Sauka ƙasa",

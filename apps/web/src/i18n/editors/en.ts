@@ -474,10 +474,10 @@ export const editorsEn = {
   "rail.tool.changeover": "System changeover",
   "rail.tool.pan": "Pan",
   "rail.tool.line": "Create service line",
-  "rail.tool.takeover": "OSM rail",
+  "rail.tool.takeover": "Take over existing railway",
   "rail.hint.takeover":
     "The existing railways of the project area are shown. Click a line to leave it out or take it in, then take them over in the panel.",
-  "rail.takeover.title": "OSM rail",
+  "rail.takeover.title": "Take over existing railway",
   "rail.takeover.loading": "Reading the railways of the project area…",
   "rail.takeover.noImport":
     "The project has no OpenStreetMap import yet. Import the map data of the project area first.",
@@ -499,8 +499,6 @@ export const editorsEn = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposed from OSM, per line",
   "rail.takeover.clickHint": "Click a line on the map to leave it out or take it in again.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Not listed: {count} more lines (all shown on the map).",
   "rail.takeover.button": "Take over ({count})",
   "rail.takeover.done":
@@ -1765,6 +1763,15 @@ export const editorsEn = {
     "All drawn lines move together on one clock. Trains run as planned, without random delays; street line vehicles meet the traffic of the test’s first run.",
   "capacity.replay.none": "There is nothing to replay: no line ran in the period.",
   "capacity.replay.stopped": "The run stopped early, so the trains stand still from then on: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}.",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}.",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}.",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}.",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Vehicles as planned",
   "capacity.planned.note":
     "No test has run yet. Every vehicle is where the timetable puts it: parked in its depot, waiting at its layover or out on its route. Trains run without delays, street line vehicles with the usual traffic.",

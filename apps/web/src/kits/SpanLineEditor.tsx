@@ -1,4 +1,3 @@
-import { AddStationIcon, SelectIcon } from "../shell/icons";
 import { STOP_RULES } from "../map/stopRules";
 import { snappedOr } from "../features/other-projects/snap";
 import { useEngineValue } from "../shell/useEngineValue";
@@ -36,7 +35,6 @@ import { ProfileView } from "./ProfileView";
 import type { SavedPluginLine } from "./saved";
 import type { Kits, KitsLoader, LonLat, SpanView, StationKind, TowerInput } from "./types";
 import { engineErrorText } from "../i18n/engine";
-import { MapToolButton, MapToolGroup } from "../map/MapTools";
 
 const PREFIX = "spans";
 
@@ -363,6 +361,19 @@ export function SpanLineEditor({
           value={doc.name}
           onChange={(e) => setDoc({ ...doc, name: e.target.value })}
         />
+        <div className="seg" role="tablist" aria-label={t("kit.tool")}>
+          <button type="button" role="tab" aria-selected={mode === "add"} onClick={() => setMode("add")}>
+            {t("cable.addStations")}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "select"}
+            onClick={() => setMode("select")}
+          >
+            {t("kit.select")}
+          </button>
+        </div>
       </div>
       <label className="flex flex-col gap-1">
         <span className="text-xs font-medium text-slate-600">{t("cable.modeSystem")}</span>
@@ -727,28 +738,7 @@ export function SpanLineEditor({
       </p>
     </div>
   );
-  return (
-    <>
-      {/* Add stations and Select are buttons under the map's zoom and north buttons. */}
-      <MapToolGroup map={map} label={t("kit.tool")} order={20}>
-        <MapToolButton
-          label={t("cable.addStations")}
-          icon={<AddStationIcon size={17} />}
-          pressed={mode === "add"}
-          testId="cable-add"
-          onClick={() => setMode("add")}
-        />
-        <MapToolButton
-          label={t("kit.select")}
-          icon={<SelectIcon size={17} />}
-          pressed={mode === "select"}
-          testId="cable-select"
-          onClick={() => setMode("select")}
-        />
-      </MapToolGroup>
-      {panel ? createPortal(body, panel) : body}
-    </>
-  );
+  return panel ? createPortal(body, panel) : body;
 }
 
 /** Purpose: the point half way between two, or undefined when either is missing. */

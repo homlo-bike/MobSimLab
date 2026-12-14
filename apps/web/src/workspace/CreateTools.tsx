@@ -224,7 +224,7 @@ export function CreateTools({
                 onSelect={switchStreet}
                 onNew={() => switchStreet(savedStreet.length)}
                 onDelete={deleteStreet}
-                onClose={() => switchStreet(null)}
+                onClose={savedStreet.length > 0 ? () => switchStreet(null) : undefined}
                 onSuggest={suggestStreet ? openSuggest : undefined}
               />
             }
@@ -239,7 +239,6 @@ export function CreateTools({
         // Depots are a street-route tool: the street palette stays on the map with Bus depot pressed, and
         // any other tool goes back to the street lines.
         <ToolPalette
-          map={map}
           tool="depot"
           onTool={(x) => {
             if (x !== "depot") setBuild("street");

@@ -427,53 +427,6 @@ describe("mslab project files", () => {
     expect(JSON.parse(again.get("collab/comments.json")!.toString()).comments).toHaveLength(2);
   });
 
-  it("carries simulations of the Sim Lab with the parts of their replay (format 1.8)", async () => {
-    const source = (await as("alice").post("/api/projects", { name: "Sim Lab", modes: ["metro"] })).body
-      .project.id as string;
-    const part = gzipSync(Buffer.from('{"frames":[]}'));
-    const su = await db.superuser();
-    let sim: string;
-    try {
-      const r = await su.query(
-        `INSERT INTO simulation.run (project_id, kind, status, input, network, lines, result, created_by, finished_at)
-         VALUES ($1, 'simulation', 'done', '{"network":{"kind":"none"}}', '{"rail":null}', '{"rail":null,"road":null}',
-                 '{"parts":["movement-weekday"]}', $2, now()) RETURNING id`,
-        [source, browsers.alice!.id],
-      );
-      sim = r.rows[0].id;
-      await su.query(
-        "INSERT INTO simulation.run_replay_part (run_id, part, data) VALUES ($1, 'movement-weekday', $2)",
-        [sim, part],
-      );
-    } finally {
-      await su.end();
-    }
-    const file = (await as("alice").download(`/api/projects/${source}/mslab?runs=true`)).body as Buffer;
-    const inFile = readZip(file, {
-      zipBytes: 1e9,
-      entries: 1000,
-      fileBytes: 1e9,
-      totalBytes: 1e9,
-      maxRatio: 1e9,
-    });
-    expect(JSON.parse(inFile.get("manifest.json")!.toString()).formatVersion).toBe("1.8.0");
-    expect(inFile.get(`runs/${sim}/parts/movement-weekday.json.gz`)).toEqual(part);
-
-    const opened = await as("bob").upload("/api/projects/import", file);
-    expect(opened.status).toBe(201);
-    const id = opened.body.project.id as string;
-    const runs = (await as("bob").get(`/api/projects/${id}/simulation-runs`)).body.runs as {
-      id: string;
-      kind: string;
-    }[];
-    expect(runs.map((r) => r.kind)).toEqual(["simulation"]);
-    const back = await as("bob").get(
-      `/api/projects/${id}/simulation-runs/${runs[0]!.id}/parts/movement-weekday`,
-    );
-    expect(back.status).toBe(200);
-    expect(back.body).toEqual({ frames: [] });
-  });
-
   it("carries map pins and comments on streets and their strips with their points (format 1.7)", async () => {
     const pid = (await as("alice").post("/api/projects", { name: "Pins" })).body.project.id as string;
     const post = (body: object) => as("alice").post(`/api/projects/${pid}/comments`, body);

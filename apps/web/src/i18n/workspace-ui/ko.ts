@@ -7,6 +7,11 @@ export const workspaceUiKo = {
   "checks.title": "모든 모드의 검사",
   "checks.none":
     "아직 검사할 항목이 없습니다. 노선, 철도 또는 차고지를 그리면 검사 결과가 여기에 표시됩니다.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "마지막으로 열었을 때 기준",
   "checks.ruleDetail": "규칙: {rule} · {cite}",
   "checkRule.stop_spacing": "정류장 간격",
@@ -68,6 +73,6 @@ export const workspaceUiKo = {
   "settings.server.connect": "연결",
   "settings.server.note":
     "앱이 서버를 확인하고 전환하기 전에 묻습니다. 이 컴퓨터의 프로젝트는 여기에 남습니다. .mslab 파일로 저장하여 옮기세요. 앱 설정(⌘, 또는 Ctrl+,)에서 되돌릴 수 있습니다.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

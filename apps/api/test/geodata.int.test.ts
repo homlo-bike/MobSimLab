@@ -6,7 +6,9 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AppConfig } from "../src/config/env";
+import { terrarium } from "./support/terrarium";
 import { cellName } from "../src/gateway/copernicus-dem.client";
+import { OverpassClient } from "../src/gateway/overpass.client";
 import { GeodataService } from "../src/geodata/geodata.service";
 import { tilesFor } from "../src/street-network/street-network.service";
 import { readZip } from "../src/tool-runner/zip.mts";
@@ -26,6 +28,32 @@ const FIXTURE = join(__dirname, "fixtures", "small.osm");
 const OSM_XML = readFileSync(FIXTURE, "utf8");
 const COG = buildCog();
 
+/** Geofabrik's region list: one region holding the test area. */
+const GEOFABRIK_INDEX = {
+  features: [
+    {
+      properties: {
+        id: "rheinland-pfalz",
+        name: "Rheinland-Pfalz",
+        parent: "germany",
+        urls: { pbf: "https://download.geofabrik.de/europe/germany/rheinland-pfalz-latest.osm.pbf" },
+      },
+      geometry: {
+        type: "Polygon",
+        coordinates: [
+          [
+            [6, 49],
+            [8.5, 49],
+            [8.5, 51],
+            [6, 51],
+            [6, 49],
+          ],
+        ],
+      },
+    },
+  ],
+};
+
 describe("geodata import", () => {
   let db: TestDatabase;
   let idp: TestIdp;
@@ -34,6 +62,10 @@ describe("geodata import", () => {
   let dataDir: string;
   let project = "";
   const overpassQueries: string[] = [];
+  /** When set, the GLO-30 bucket answers 503 and heights come from Terrain Tiles. */
+  let copernicusDown = false;
+  /** When set, every Overpass server answers 503 to the tiles it holds. */
+  let overpassDown: ((south: number, north: number) => boolean) | null = null;
   const browsers: Record<string, { cookie: string; csrf: string; id: string }> = {};
 
   async function login(sub: string): Promise<void> {
@@ -80,10 +112,27 @@ describe("geodata import", () => {
     const realFetch = globalThis.fetch;
     vi.stubGlobal("fetch", async (url: string | URL | Request, init?: RequestInit) => {
       const u = String(url);
+      if (overpassDown && u.endsWith("/api/interpreter")) {
+        const q = new URLSearchParams(String(init?.body)).get("data") ?? "";
+        const b = /node\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)\)/.exec(q);
+        if (b && overpassDown(Number(b[1]), Number(b[3]))) return new Response("busy", { status: 503 });
+      }
       if (u.startsWith("https://overpass-api.de/")) {
         overpassQueries.push(new URLSearchParams(String(init?.body)).get("data") ?? "");
         return new Response(OSM_XML, { status: 200 });
       }
+      if (u === "https://download.geofabrik.de/index-v1.json")
+        return new Response(JSON.stringify(GEOFABRIK_INDEX), { status: 200 });
+      // Geofabrik's file server is down and OpenStreetMap France has no such region.
+      if (u.startsWith("https://download.geofabrik.de/")) return new Response("down", { status: 503 });
+      if (u.startsWith("https://download.openstreetmap.fr/")) return new Response("no", { status: 404 });
+      if (u.startsWith("https://elevation-tiles-prod.s3.amazonaws.com/terrarium/"))
+        return new Response(
+          terrarium(() => 123),
+          { status: 200 },
+        );
+      if (u.startsWith("https://copernicus-dem-30m.s3.amazonaws.com/") && copernicusDown)
+        return new Response("down", { status: 503 });
       if (u.startsWith("https://copernicus-dem-30m.s3.amazonaws.com/")) {
         if (u.split("/").at(-2) !== cellName(7.5, 50.5)) return new Response("", { status: 404 });
         const m = /bytes=(\d+)-(\d+)/.exec(new Headers(init?.headers).get("Range") ?? "")!;
@@ -175,6 +224,8 @@ describe("geodata import", () => {
       licence: "© OpenStreetMap contributors, ODbL 1.0",
       dataTimestamp: "2026-11-15T08:00:00Z",
     });
+    // The import names the Overpass server that answered.
+    expect(done.osm.current.source.via).toBe("https://overpass-api.de/api/interpreter");
     // The area is larger than one 3 km tile; every tile answers the same fixture, and the merge keeps each
     // object once.
     expect(overpassQueries.length).toBeGreaterThan(1);
@@ -574,5 +625,146 @@ describe("geodata import", () => {
     expect(listed.full).toContain(`${fx}/${fy}`);
     expect(listed.tiles).not.toContain(`${fx}/${fy}`);
     expect(listed.tiles).toContain(`${x}/${y}`);
+  });
+
+  it("reads the area from Overpass when no server gives the region's file", async () => {
+    const regions = (await as("alice").get(`/api/projects/${project}/geodata/geofabrik-regions`)).body;
+    expect(JSON.stringify(regions)).toContain("rheinland-pfalz");
+    const start = await as("alice").post(`/api/projects/${project}/geodata/osm`, {
+      method: "geofabrik",
+      planned: false,
+    });
+    expect(start.status).toBe(201);
+    await idle();
+    const done = (await as("alice").get(`/api/projects/${project}/geodata`)).body;
+    expect(done.osm.latest.error).toBeNull();
+    expect(done.osm.current).toMatchObject({ status: "done", method: "geofabrik" });
+    expect(done.osm.current.source.via).toBe("https://overpass-api.de/api/interpreter");
+  });
+
+  it("imports heights from Terrain Tiles when the GLO-30 bucket cannot be read", async () => {
+    const other = (await as("alice").post("/api/projects", { name: "Alpine" })).body.project.id;
+    const area = await as("alice").put(`/api/projects/${other}/area`, {
+      polygons: [
+        {
+          id: "a1",
+          name: "Valley",
+          detail: "full",
+          ring: [
+            [10.01, 45.01],
+            [10.02, 45.01],
+            [10.02, 45.02],
+            [10.01, 45.02],
+            [10.01, 45.01],
+          ],
+        },
+      ],
+      import: false,
+    });
+    expect(area.status).toBe(200);
+    copernicusDown = true;
+    try {
+      expect((await as("alice").post(`/api/projects/${other}/geodata/dem`)).status).toBe(201);
+      await idle();
+    } finally {
+      copernicusDown = false;
+    }
+    const st = (await as("alice").get(`/api/projects/${other}/geodata`)).body;
+    expect(st.dem.latest.error).toBeNull();
+    expect(st.dem.current).toMatchObject({ status: "done", method: "copernicus" });
+    expect(st.dem.current.stats).toMatchObject({ cellsFromFallback: 1 });
+    expect(st.dem.current.source).toMatchObject({ id: "terrain_tiles", verticalAccuracyM: 16 });
+    const res = await as("alice").post("/api/terrain/points", {
+      points: [[10.015, 45.015]],
+      projectId: other,
+    });
+    expect(res.body.elevationsM[0]).toBeCloseTo(123, 5);
+    expect(res.body.source.id).toBe("terrain_tiles");
+  });
+
+  it("imports the tiles Overpass gives and lists the ones it does not", async () => {
+    const other = (await as("alice").post("/api/projects", { name: "Twin towns" })).body.project.id;
+    const square = (id: string, w: number, s: number) => ({
+      id,
+      name: id,
+      detail: "full",
+      ring: [
+        [w, s],
+        [w + 0.01, s],
+        [w + 0.01, s + 0.01],
+        [w, s + 0.01],
+        [w, s],
+      ],
+    });
+    const area = await as("alice").put(`/api/projects/${other}/area`, {
+      polygons: [square("a1", 8.005, 49.005), square("a2", 8.305, 49.305)],
+      import: false,
+    });
+    expect(area.status).toBe(200);
+    // The north town's tile cannot be had from any server; the servers are asked without waiting between tries.
+    overpassDown = (south, north) => south <= 49.31 && north >= 49.305;
+    const service = app.get(GeodataService) as unknown as { overpass: OverpassClient };
+    const patient = service.overpass;
+    service.overpass = new OverpassClient({ backoffMs: [], minIntervalMs: 0, retryTimeouts: false });
+    try {
+      expect(
+        (await as("alice").post(`/api/projects/${other}/geodata/osm`, { method: "overpass" })).status,
+      ).toBe(201);
+      await idle();
+    } finally {
+      overpassDown = null;
+      service.overpass = patient;
+    }
+    const st = (await as("alice").get(`/api/projects/${other}/geodata`)).body;
+    expect(st.osm.latest.error).toBeNull();
+    expect(st.osm.current).toMatchObject({ status: "done", method: "overpass" });
+    expect(st.osm.current.stats.pieces).toBeGreaterThan(1);
+    expect(st.osm.current.stats.missing).toHaveLength(1);
+    expect(st.osm.current.stats.missing[0]).toEqual({
+      piece: "overpass_tile",
+      name: expect.stringMatching(/^8\.\d+,49\.\d+,/),
+    });
+
+    // The check lists the missing tile; fetching the missing pieces asks Overpass for that tile only.
+    const check = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(check.complete).toBe(false);
+    expect(check.imports).toEqual([
+      {
+        kind: "osm",
+        importId: st.osm.current.id,
+        pieces: st.osm.current.stats.pieces,
+        problems: [{ problem: "missing", ...st.osm.current.stats.missing[0] }],
+      },
+    ]);
+    expect(
+      (await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "dem" })).status,
+    ).toBe(404);
+    overpassQueries.length = 0;
+    const again = await as("alice").post(`/api/projects/${other}/geodata/fetch-missing`, { kind: "osm" });
+    expect(again.status).toBe(201);
+    expect(again.body.import).toMatchObject({ kind: "osm", method: "overpass", status: "queued" });
+    await idle();
+    // (A lookup of the area's countries, is_in, may run meanwhile.)
+    expect(overpassQueries.filter((q) => !q.includes("is_in("))).toHaveLength(1);
+    const after = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(after).toMatchObject({ complete: true, imports: [{ kind: "osm", problems: [] }] });
+    expect(after.imports[0].importId).not.toBe(st.osm.current.id);
+    // A kept file lost from the data volume, or rows lost from the database, show as damaged.
+    rmSync(app.get(GeodataService).extractPath(other, after.imports[0].importId));
+    const su = await db.superuser();
+    // (This area holds no roads: the record is made to say it had five, as when rows go missing.)
+    await su.query(
+      `UPDATE geo.import SET stats = jsonb_set(stats, '{rows,osm_way_road}', '5') WHERE id = $1`,
+      [after.imports[0].importId],
+    );
+    await su.end();
+    const lost = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
+    expect(lost.complete).toBe(false);
+    expect(lost.imports[0].problems).toEqual(
+      expect.arrayContaining([
+        { problem: "file_missing" },
+        { problem: "rows", table: "osm_way_road", found: 0, expected: 5 },
+      ]),
+    );
   });
 });

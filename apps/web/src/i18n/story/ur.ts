@@ -24,7 +24,6 @@ export const storyUr: Record<keyof typeof storyEn, string> = {
   "story.text": "متن",
   "story.textHint": "نیا پیراگراف شروع کرنے کے لیے ایک خالی سطر چھوڑیں۔",
   "story.useView": "نقشے کا موجودہ منظر استعمال کریں",
-  "story.clearView": "Clear map view",
   "story.layersHint": "جب تک باب کھلا ہے، نقشے کی پرتیں طے کرتی ہیں کہ وہ کون سی پرتیں دکھائے۔",
   "story.moveUp": "اوپر",
   "story.moveDown": "نیچے",

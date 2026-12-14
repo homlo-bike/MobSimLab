@@ -7,8 +7,9 @@ import {
   moveChapter,
   paragraphs,
   showView,
+  splitDraft,
   viewOf,
-  withoutView,
+  withDraft,
 } from "../src/features/story/story";
 import { StoryPanel } from "../src/features/story/StoryPanel";
 import { StoryPresenter } from "../src/features/story/StoryPresenter";
@@ -78,6 +79,42 @@ describe("story map chapters (#290)", () => {
   });
 });
 
+describe("a chapter added but not written yet", () => {
+  const fresh = chapter("n", "Chapter 2");
+
+  it("is shown in its place but not saved until its title or text is written", () => {
+    const saved = [three[0]!, three[1]!];
+    const shown = withDraft(saved, { chapter: fresh, at: 1 });
+    expect(shown.map((c) => c.id)).toEqual(["a", "n", "b"]);
+    // Adding it saves nothing new.
+    expect(splitDraft(shown, { chapter: fresh, at: 1 })).toEqual({
+      save: saved,
+      draft: { chapter: fresh, at: 1 },
+    });
+    // Its layers change, and another chapter is edited: still unwritten, the other edit is saved.
+    const moved = { ...fresh, layers: { visible: { "element:tracks": true } } };
+    const edited = [three[0]!, moved, { ...three[1]!, title: "Hejaz station" }];
+    expect(splitDraft(edited, { chapter: fresh, at: 1 })).toEqual({
+      save: [three[0]!, { ...three[1]!, title: "Hejaz station" }],
+      draft: { chapter: moved, at: 1 },
+    });
+    // Written: saved with the rest, in its place.
+    const written = [three[0]!, { ...fresh, text: "The tram turns here." }, three[1]!];
+    expect(splitDraft(written, { chapter: fresh, at: 1 })).toEqual({ save: written, draft: null });
+    expect(
+      splitDraft(
+        written.map((c) => (c.id === "n" ? { ...fresh, title: "Marjeh" } : c)),
+        {
+          chapter: fresh,
+          at: 1,
+        },
+      ).draft,
+    ).toBeNull();
+    // Deleted: gone, nothing to save of it.
+    expect(splitDraft(saved, { chapter: fresh, at: 1 })).toEqual({ save: saved, draft: null });
+  });
+});
+
 describe("Story tab panel", () => {
   it("adds a chapter after the one open and opens it", () => {
     const onChapters = vi.fn();
@@ -92,7 +129,7 @@ describe("Story tab panel", () => {
         onPresent={() => {}}
         onChapters={onChapters}
         newChapter={newChapter}
-        onView={() => {}}
+        onUseView={() => {}}
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Add chapter" }));
@@ -112,7 +149,7 @@ describe("Story tab panel", () => {
         onPresent={() => {}}
         onChapters={onChapters}
         newChapter={() => null}
-        onView={() => {}}
+        onUseView={() => {}}
       />,
     );
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Hejaz station" } });
@@ -125,41 +162,6 @@ describe("Story tab panel", () => {
     expect(onChapters.mock.calls[1]![0].map((c: Chapter) => c.id)).toEqual(["a", "c"]);
     // The chapter that took its place opens.
     expect(onPick).toHaveBeenLastCalledWith("c");
-  });
-
-  it("sets the chapter's map view with the map button, and a press with a view set clears it", () => {
-    const onView = vi.fn();
-    const noView = withoutView(three[1]!);
-    const { rerender } = render(
-      <StoryPanel
-        chapters={[three[0]!, noView, three[2]!]}
-        picked="b"
-        onPick={() => {}}
-        onPresent={() => {}}
-        onChapters={() => {}}
-        onView={onView}
-      />,
-    );
-    const set = screen.getByRole("button", { name: "Set map view" });
-    expect(set.getAttribute("aria-pressed")).toBe("false");
-    fireEvent.click(set);
-    expect(onView).toHaveBeenLastCalledWith("b", true);
-
-    rerender(
-      <StoryPanel
-        chapters={three}
-        picked="b"
-        onPick={() => {}}
-        onPresent={() => {}}
-        onChapters={() => {}}
-        onView={onView}
-      />,
-    );
-    const clear = screen.getByRole("button", { name: "Clear map view" });
-    expect(clear.getAttribute("aria-pressed")).toBe("true");
-    fireEvent.click(clear);
-    expect(onView).toHaveBeenLastCalledWith("b", false);
-    expect(noView.view).toBeUndefined();
   });
 
   it("shows people who cannot edit the chapters and their text, without editing", () => {

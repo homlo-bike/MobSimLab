@@ -24,7 +24,6 @@ export const storyKk: Record<keyof typeof storyEn, string> = {
   "story.text": "Мәтін",
   "story.textHint": "Жаңа абзац бастау үшін бос жол қалдырыңыз.",
   "story.useView": "Картаның қазіргі көрінісін алу",
-  "story.clearView": "Clear map view",
   "story.layersHint": "Тарау ашық тұрғанда, оның қандай қабаттарды көрсететінін «Карта қабаттары» анықтайды.",
   "story.moveUp": "Жоғары",
   "story.moveDown": "Төмен",

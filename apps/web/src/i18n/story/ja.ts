@@ -24,7 +24,6 @@ export const storyJa: Record<keyof typeof storyEn, string> = {
   "story.text": "本文",
   "story.textHint": "空行を入れると新しい段落になります。",
   "story.useView": "いまの地図の表示を使う",
-  "story.clearView": "Clear map view",
   "story.layersHint": "章を開いている間は、地図レイヤーでその章が表示するレイヤーを設定します。",
   "story.moveUp": "上へ",
   "story.moveDown": "下へ",

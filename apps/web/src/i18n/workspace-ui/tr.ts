@@ -7,6 +7,11 @@ export const workspaceUiTr = {
   "checks.title": "Tüm modların denetimleri",
   "checks.none":
     "Henüz denetlenecek bir şey yok. Bir hat, demiryolu ya da depo çizin, denetimleri burada görünür.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "son açıldığındaki haliyle",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",
@@ -69,6 +74,6 @@ export const workspaceUiTr = {
   "settings.server.connect": "Bağlan",
   "settings.server.note":
     "Uygulama sunucuyu denetler ve geçmeden önce sorar. Bu bilgisayardaki projeler burada kalır: onları .mslab dosyası olarak kaydedip taşıyın. Uygulamanın Ayarlar'ından (⌘, veya Ctrl+,) geri dönebilirsiniz.",
-  "checks.emptyLines": "Street lines without points",
+  "checks.emptyLines": "Empty street lines",
   "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -1,21 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { pluginTabs } from "../plugins/registry";
 
-/**
- * The app's own project tabs, in the order the top bar shows them. "story" is not in the bar: the Story button on
- * the Sim Lab map switches to it and back (story mode).
- */
+/** The app's own project tabs, in the order the top bar shows them. */
 export const CORE_TABS = [
   "simulator",
   "create",
   "schematic",
+  "story",
   "gis",
   "tables",
   "preferences",
-  "story",
 ] as const;
-/** Tabs that have an address but no place in the top bar. */
-export const HIDDEN_TABS: readonly string[] = ["story"];
 export type CoreTab = (typeof CORE_TABS)[number];
 /** A core tab, or the id of a tab a plugin adds (such as "cargo-bike"). */
 export type Tab = CoreTab | (string & {});

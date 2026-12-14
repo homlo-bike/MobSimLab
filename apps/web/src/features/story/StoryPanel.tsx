@@ -1,6 +1,5 @@
 import { useId } from "react";
 import { useI18n } from "../../i18n/i18n";
-import { MapIcon, MapViewIcon } from "../../shell/icons";
 import { type Chapter, MAX_CHAPTERS, MAX_TEXT, MAX_TITLE, moveChapter, paragraphs } from "./story";
 
 /**
@@ -16,7 +15,7 @@ export function StoryPanel({
   onPresent,
   onChapters,
   newChapter,
-  onView,
+  onUseView,
 }: {
   chapters: readonly Chapter[];
   /** The id of the chapter open, or null. */
@@ -28,8 +27,8 @@ export function StoryPanel({
   onChapters?: (next: Chapter[]) => void;
   /** A new chapter showing the map as it is now (null before the map is ready). */
   newChapter?: (title: string) => Chapter | null;
-  /** Give a chapter the map view shown now (`use`), or take its map view away. */
-  onView?: (id: string, use: boolean) => void;
+  /** Give a chapter the map view shown now. */
+  onUseView?: (id: string) => void;
 }) {
   const { t } = useI18n();
   const titleId = useId();
@@ -133,18 +132,13 @@ export function StoryPanel({
             <p className="mt-1 mb-0 text-xs text-slate-500">{t("story.textHint")}</p>
           </div>
           <div className="flex flex-col gap-1.5">
-            {/* A map: press to give the chapter the map view shown now; with a view set it shows a pin, and a
-                press takes the view away. */}
             <button
               type="button"
-              className={`icon-btn self-start ${chapter.view ? "bg-blue-50 text-blue-800" : ""}`}
-              aria-label={chapter.view ? t("story.clearView") : t("story.useView")}
-              aria-pressed={Boolean(chapter.view)}
-              disabled={!onView}
-              data-testid="story-view"
-              onClick={() => onView?.(chapter.id, !chapter.view)}
+              className="btn self-start"
+              disabled={!onUseView}
+              onClick={() => onUseView?.(chapter.id)}
             >
-              {chapter.view ? <MapViewIcon /> : <MapIcon />}
+              {t("story.useView")}
             </button>
             <p className="m-0 text-xs text-slate-500">{t("story.layersHint")}</p>
           </div>

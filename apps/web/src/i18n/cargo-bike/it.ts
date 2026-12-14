@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (it). */
 export const cargoBikeIt = {
-  "plugin.cargo-bike.tab": "Mobilità elettrica",
+  "plugin.cargo-bike.tab": "Cargo bike",
   "drawing.cargo-bike": "viaggio in cargo bike",
-  "cb.title": "Mobilità elettrica",
+  "cb.title": "Cargo bike",
   "cb.intro":
     "Fin dove arriva e torna un triciclo elettrico da carico con una sola carica, sulle salite e preferendo le piste ciclabili, e quanto fa risparmiare rispetto a un'auto.",
   "cb.view.trip": "Viaggio",

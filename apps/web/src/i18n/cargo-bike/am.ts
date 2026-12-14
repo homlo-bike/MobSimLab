@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (am). */
 export const cargoBikeAm = {
-  "plugin.cargo-bike.tab": "የኤሌክትሪክ ተንቀሳቃሽነት",
+  "plugin.cargo-bike.tab": "የጭነት ብስክሌት",
   "drawing.cargo-bike": "የጭነት ብስክሌት ጉዞ",
-  "cb.title": "የኤሌክትሪክ ተንቀሳቃሽነት",
+  "cb.title": "የጭነት ብስክሌት",
   "cb.intro":
     "የኤሌክትሪክ ባለሦስት ጎማ የጭነት ብስክሌት በአንድ ቻርጅ ዳገቶችን እያለፈ እና የብስክሌት መንገዶችን እየመረጠ ምን ያህል ርቀት ሄዶ መመለስ እንደሚችል፣ ከመኪና ጋር ሲነጻጸር ምን ያህል እንደሚቆጥብ።",
   "cb.view.trip": "ጉዞ",

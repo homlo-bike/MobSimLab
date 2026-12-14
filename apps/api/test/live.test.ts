@@ -205,23 +205,6 @@ describe("live connection of a shared project", () => {
     expect(benHeard).toBe(false);
   });
 
-  it("tells the people whose projects list changed, without opening a project", async () => {
-    const ana = open("ana");
-    const ben = open("ben");
-    await Promise.all([connected(ana), connected(ben)]);
-    let benHeard = 0;
-    ben.on("projects", () => benHeard++);
-    const heard = next<unknown>(ana, "projects");
-    hub.projectsChanged([users.ana!.userId]);
-    await heard;
-    hub.projectsChanged([]);
-    await new Promise((r) => setTimeout(r, 50));
-    expect(benHeard).toBe(0);
-    const both = Promise.all([next<unknown>(ana, "projects"), next<unknown>(ben, "projects")]);
-    hub.projectsChanged("everyone");
-    await both;
-  });
-
   it("shows an agent at work like a person, to those who join later too, until it goes idle", async () => {
     hub.agentIdleMs = 300;
     {

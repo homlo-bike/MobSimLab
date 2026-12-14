@@ -58,7 +58,7 @@ function drawLines(map: MapLibreMap, lines: readonly TakeoverLine[] | null, off:
 }
 
 /**
- * Purpose: the "OSM rail" tool's panel: the existing railways of the project area from its
+ * Purpose: the "Take over existing railway" tool's panel: the existing railways of the project area from its
  * OpenStreetMap import, filtered by status and kind, shown on the map and listed with what OSM tags and how well the
  * curves fit; a click on a line on the map (or its box in the list) leaves it out or takes it in again; one mode for
  * all, or each line's own proposed from OSM; whether the stations and switches OSM has on them come too (then
@@ -264,26 +264,6 @@ export function TakeoverPanel({
                 </p>
               )}
               <p className="text-xs text-slate-500">{t("rail.takeover.clickHint")}</p>
-              {found.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    className="btn min-h-9"
-                    disabled={off.size === 0}
-                    onClick={() => setOff(new Set())}
-                  >
-                    {t("rail.takeover.selectAll")}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn min-h-9"
-                    disabled={chosen.length === 0}
-                    onClick={() => setOff(new Set(found.map(lineKey)))}
-                  >
-                    {t("rail.takeover.unselectAll")}
-                  </button>
-                </div>
-              )}
               <ul className="flex max-h-64 flex-col gap-0.5 overflow-y-auto text-xs">
                 {found.slice(0, LISTED).map((l) => (
                   <li key={lineKey(l)}>

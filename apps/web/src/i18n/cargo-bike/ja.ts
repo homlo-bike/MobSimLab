@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ja). */
 export const cargoBikeJa = {
-  "plugin.cargo-bike.tab": "Eモビリティ",
+  "plugin.cargo-bike.tab": "カーゴバイク",
   "drawing.cargo-bike": "カーゴバイクの移動",
-  "cb.title": "Eモビリティ",
+  "cb.title": "カーゴバイク",
   "cb.intro":
     "電動カーゴ三輪車が1回の充電で往復どこまで行けるか（坂を考慮し自転車レーンを優先）、そして車と比べていくら節約できるか。",
   "cb.view.trip": "移動",

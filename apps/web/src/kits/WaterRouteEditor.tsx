@@ -1,4 +1,3 @@
-import { PierIcon, SpeedZoneIcon, ViaIcon } from "../shell/icons";
 import { STOP_RULES } from "../map/stopRules";
 import { snappedOr } from "../features/other-projects/snap";
 import { useEngineValue } from "../shell/useEngineValue";
@@ -35,7 +34,6 @@ import {
   surroundingsBox,
 } from "./waterSurroundings";
 import { engineErrorText } from "../i18n/engine";
-import { MapToolButton, MapToolGroup } from "../map/MapTools";
 
 const PREFIX = "water";
 
@@ -377,6 +375,17 @@ export function WaterRouteEditor({
         value={doc.name}
         onChange={(e) => setDoc({ ...doc, name: e.target.value })}
       />
+      <div className="seg" role="tablist" aria-label={t("kit.tool")}>
+        <button type="button" role="tab" aria-selected={mode === "pier"} onClick={() => setMode("pier")}>
+          {t("ferry.piers")}
+        </button>
+        <button type="button" role="tab" aria-selected={mode === "via"} onClick={() => setMode("via")}>
+          {t("ferry.via")}
+        </button>
+        <button type="button" role="tab" aria-selected={mode === "zone"} onClick={() => setMode("zone")}>
+          {t("ferry.zone")}
+        </button>
+      </div>
       {mode === "zone" && (
         <div className="flex gap-2">
           <button
@@ -674,33 +683,5 @@ export function WaterRouteEditor({
       </p>
     </div>
   );
-  return (
-    <>
-      {/* Piers, via points and speed zones are buttons under the map's zoom and north buttons. */}
-      <MapToolGroup map={map} label={t("kit.tool")} order={20}>
-        <MapToolButton
-          label={t("ferry.piers")}
-          icon={<PierIcon size={17} />}
-          pressed={mode === "pier"}
-          testId="ferry-pier"
-          onClick={() => setMode("pier")}
-        />
-        <MapToolButton
-          label={t("ferry.via")}
-          icon={<ViaIcon size={17} />}
-          pressed={mode === "via"}
-          testId="ferry-via"
-          onClick={() => setMode("via")}
-        />
-        <MapToolButton
-          label={t("ferry.zone")}
-          icon={<SpeedZoneIcon size={17} />}
-          pressed={mode === "zone"}
-          testId="ferry-zone"
-          onClick={() => setMode("zone")}
-        />
-      </MapToolGroup>
-      {panel ? createPortal(body, panel) : body}
-    </>
-  );
+  return panel ? createPortal(body, panel) : body;
 }

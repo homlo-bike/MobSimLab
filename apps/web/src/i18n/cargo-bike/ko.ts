@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ko). */
 export const cargoBikeKo = {
-  "plugin.cargo-bike.tab": "전기 모빌리티",
+  "plugin.cargo-bike.tab": "카고 자전거",
   "drawing.cargo-bike": "카고 자전거 이동",
-  "cb.title": "전기 모빌리티",
+  "cb.title": "카고 자전거",
   "cb.intro":
     "전기 카고 세발자전거가 한 번 충전으로 오르막을 고려하고 자전거 도로를 우선하여 얼마나 멀리 왕복할 수 있는지, 자동차에 비해 얼마를 절약하는지 보여 줍니다.",
   "cb.view.trip": "이동",

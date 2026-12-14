@@ -28,7 +28,6 @@ import { pluginsVi } from "./plugins/vi";
 import { mapLayersVi } from "./map-layers/vi";
 import { otherProjectsVi } from "./other-projects/vi";
 import { storyVi } from "./story/vi";
-import { layoutVi } from "./layout/vi";
 import { streetPhotosVi } from "./street-photos/vi";
 import { pluginAdminVi } from "./plugin-admin/vi";
 import type { Messages } from "./en";
@@ -304,7 +303,7 @@ export const vi: Messages = {
   "drawing.regions": "khu vực",
 
   "tab.label": "Dự án",
-  "tab.simulator": "Sim Lab",
+  "tab.simulator": "Mô phỏng",
   "tab.create": "Tạo",
   "tab.schematic": "Sơ đồ",
   "tab.gis": "GIS",
@@ -619,7 +618,7 @@ export const vi: Messages = {
   "print.intro": "Báo cáo có tên dự án và ngày hôm nay.",
   "print.include": "Bao gồm",
   "print.map": "Bản đồ, như đang hiển thị",
-  "print.mapHidden": "Mở thẻ Sim Lab, Tạo hoặc GIS để đưa bản đồ vào.",
+  "print.mapHidden": "Mở thẻ Mô phỏng, Tạo hoặc GIS để đưa bản đồ vào.",
   "print.tables": "Bảng chi phí",
   "print.pdfHint": "Để lưu PDF, chọn “Lưu dưới dạng PDF” làm máy in trong hộp thoại mở ra.",
   "print.print": "In…",
@@ -655,6 +654,5 @@ export const vi: Messages = {
   ...mapLayersVi,
   ...otherProjectsVi,
   ...storyVi,
-  ...layoutVi,
   ...pluginAdminVi,
 };

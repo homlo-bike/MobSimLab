@@ -12,8 +12,6 @@
  *   runs/<id>/lines.txt        the lines it ran, as saved with the run
  *   runs/<id>/replay.json.gz   a road run's replay (gzipped JSON), when it has one
  *   runs/<id>/files/<name>     (1.5) a file the run saved next to its result: a demand run's OD matrices (od.omx)
- *   runs/<id>/parts/<part>.json.gz  (1.8) a part of a simulation's replay (gzipped JSON): the movement of a day
- *                              type (`movement-<day type>`) or the replay of a street peak (`road-<peak>`)
  *   collab/comments.json       (1.5) the comments on the project's objects and their replies, names kept as text;
  *                              (1.7) map pins and comments on streets and junctions, with their points
  *   history/values.json        (1.5) the history of changed values: who, when, from what to what, and why
@@ -38,10 +36,7 @@
  */
 
 /** Current format version (semantic): a new minor version only adds, a new major version needs a migration. */
-export const FORMAT_VERSION = "1.8.0";
-
-/** The version of a file without simulations of the Sim Lab (MobSimLab 1.7 reads it). */
-export const FORMAT_VERSION_PINS = "1.7.0";
+export const FORMAT_VERSION = "1.7.0";
 
 /** The version of a file with fetched data and no comment status or agent name of format 1.7 (MobSimLab 1.6 reads it). */
 export const FORMAT_VERSION_FETCHED = "1.6.0";
@@ -83,10 +78,9 @@ export const MSLAB_ZIP_LIMITS = {
 /**
  * Run kinds and finished statuses a file may hold (db/migrations/0009_road_runs.sql, 0012_demand_runs.sql,
  * 0015_calendar_runs.sql). From format 1.5 a demand run's files (its OD matrices, `simulation.run_file`) are carried;
- * a run's result lists only the files the file holds. From format 1.8 simulations of the Sim Lab are carried with
- * the parts of their replay (0041_simulation_runs.sql).
+ * a run's result lists only the files the file holds.
  */
-export const RUN_KINDS = ["capacity", "sweep", "road", "demand", "calendar", "simulation"] as const;
+export const RUN_KINDS = ["capacity", "sweep", "road", "demand", "calendar"] as const;
 export const FINISHED_RUN_STATUSES = ["done", "failed", "cancelled"] as const;
 
 /** Modes a project can plan for (apps/api/src/projects/projects.controller.ts PROJECT_MODES). */
@@ -116,7 +110,6 @@ export const FILES = {
   runLines: (id: string) => `runs/${id}/lines.txt`,
   runReplay: (id: string) => `runs/${id}/replay.json.gz`,
   runFile: (id: string, name: string) => `runs/${id}/files/${name}`,
-  runPart: (id: string, part: string) => `runs/${id}/parts/${part}.json.gz`,
   result: (kind: string) => `results/${kind}.json`,
   comments: "collab/comments.json",
   history: "history/values.json",
@@ -178,7 +171,6 @@ export const FILE_PATTERNS = {
   runLines: /^runs\/([0-9a-f-]{36})\/lines\.txt$/,
   runReplay: /^runs\/([0-9a-f-]{36})\/replay\.json\.gz$/,
   runFile: /^runs\/([0-9a-f-]{36})\/files\/([a-z0-9][a-z0-9._-]{0,63})$/,
-  runPart: /^runs\/([0-9a-f-]{36})\/parts\/((?:movement|road)-[a-z0-9_]{1,40})\.json\.gz$/,
   result: /^results\/([a-z][a-z0-9-]{1,39})\.json$/,
   fetchedLive: /^fetched\/live-(osm|height)-(\d{1,4})\.json$/,
   fetchedElevationChunk: /^fetched\/elevation-(\d{1,4})\.bin$/,
