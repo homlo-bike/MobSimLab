@@ -387,7 +387,6 @@ describe("editing, deleting, older messages and the mention count", () => {
     const edit = vi.fn(async () => {});
     const remove = vi.fn(async () => {});
     const loadOlder = vi.fn(async () => {});
-    vi.stubGlobal("confirm", () => true);
     const c: AgentChat = {
       ...base,
       edit,
@@ -425,7 +424,14 @@ describe("editing, deleting, older messages and the mention count", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(edit).toHaveBeenCalledWith("1", "My new note"));
+    // Delete asks in the row first, and Cancel keeps the message.
     fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]!);
+    const ask = screen.getByRole("alertdialog");
+    fireEvent.click(within(ask).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(remove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete" })[0]!);
+    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(remove).toHaveBeenCalledWith("1"));
     fireEvent.click(screen.getByRole("button", { name: "Load older messages" }));
     await waitFor(() => expect(loadOlder).toHaveBeenCalled());
