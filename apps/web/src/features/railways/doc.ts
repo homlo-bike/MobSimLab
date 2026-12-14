@@ -38,7 +38,7 @@ const STATION_NAMES = [
 ];
 
 /** Purpose: the highest id in use in the drawing (0 when nothing is drawn). */
-function highestId(doc: Network): number {
+export function highestId(doc: Network): number {
   let top = 0;
   for (const list of [
     doc.stations,

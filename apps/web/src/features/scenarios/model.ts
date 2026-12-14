@@ -10,6 +10,8 @@
  * saved there before scenarios (`scenarios`).
  */
 import type { DrawingKind } from "../../projects/drawings";
+import { highestId } from "../railways/doc";
+import type { Network } from "../railways/types";
 
 /** One scenario of the project. */
 export interface ScenarioDef {
@@ -327,6 +329,20 @@ export function mergeView(
       : d.yards;
     out = { ...d, yards, last_id: Math.max(lastRailId(full), lastRailId(next)) };
     if (d.yards === undefined) delete (out as Loose).yards;
+    // As `rememberIds`: `last_id` is only kept while it is above every id in use, so a drawing opened and sent
+    // back unchanged stays as saved (Webtop retest 14 Dec: opening Rail route saved railway v1 to v2 with only
+    // "last_id" added).
+    const o = out as Loose;
+    const list = (f: string) => (Array.isArray(o[f]) ? o[f] : []) as never;
+    const inUse = highestId({
+      stations: list("stations"),
+      tracks: list("tracks"),
+      switches: list("switches"),
+      signals: list("signals"),
+      yards: list("yards"),
+      changeovers: list("changeovers"),
+    } as unknown as Network);
+    if ((o.last_id as number) <= inUse) delete o.last_id;
   }
   return out;
 }
