@@ -615,6 +615,56 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         .max(1439 + 1440)
         .optional()
         .describe("minutes after midnight; past midnight is more than 1440"),
+      night: z
+        .object({
+          from_min: z.number().int().min(0).max(1439).describe("start, minutes after midnight"),
+          to_min: z
+            .number()
+            .int()
+            .min(0)
+            .max(1439)
+            .describe("end, minutes after midnight; at or before the start ends the next morning"),
+          headway_min: z.number().min(1).max(480).describe("minutes between departures in the band"),
+        })
+        .nullable()
+        .optional()
+        .describe(
+          "night service: between its hours the line runs every headway_min instead of its day service (weekdays, and other days without their own); null removes it",
+        ),
+      short_turns: z
+        .array(
+          z.object({
+            turn_at: z
+              .number()
+              .int()
+              .min(0)
+              .describe("index in the line's points of the stop the trips turn back at"),
+            back_from: z
+              .number()
+              .int()
+              .min(0)
+              .describe(
+                "index in the line's points of the stop they start back from (the other direction's stop)",
+              ),
+            every: z
+              .union([z.literal(2), z.literal(3), z.literal(4)])
+              .optional()
+              .describe("every 2nd, 3rd or 4th trip of the day turns there"),
+            window_from_min: z
+              .number()
+              .int()
+              .min(0)
+              .max(2879)
+              .optional()
+              .describe(
+                "with window_to_min instead of every: extra trips half a headway after each departure in this window",
+              ),
+            window_to_min: z.number().int().min(1).max(2880).optional(),
+          }),
+        )
+        .max(8)
+        .optional()
+        .describe("trips that turn back before the end of the route; [] removes them"),
       depot: z
         .string()
         .trim()
@@ -645,6 +695,14 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       off_peak_headway_min?: number;
       first_departure_min?: number;
       last_departure_min?: number;
+      night?: { from_min: number; to_min: number; headway_min: number } | null;
+      short_turns?: {
+        turn_at: number;
+        back_from: number;
+        every?: 2 | 3 | 4;
+        window_from_min?: number;
+        window_to_min?: number;
+      }[];
       depot?: string;
       note?: string;
       dry_run?: boolean;
@@ -661,6 +719,27 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(a.off_peak_headway_min !== undefined ? { offPeakHeadwayMin: a.off_peak_headway_min } : {}),
         ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
         ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
+        ...(a.night !== undefined
+          ? {
+              night: a.night && {
+                fromMin: a.night.from_min,
+                toMin: a.night.to_min,
+                headwayMin: a.night.headway_min,
+              },
+            }
+          : {}),
+        ...(a.short_turns !== undefined
+          ? {
+              shortTurns: a.short_turns.map((s) => ({
+                turnAt: s.turn_at,
+                backFrom: s.back_from,
+                trips:
+                  s.every !== undefined
+                    ? { every: s.every }
+                    : { fromMin: s.window_from_min ?? NaN, toMin: s.window_to_min ?? NaN },
+              })),
+            }
+          : {}),
         ...(a.depot !== undefined ? { depot: a.depot } : {}),
         ...(a.note !== undefined ? { note: a.note } : {}),
       };

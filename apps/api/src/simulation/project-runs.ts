@@ -98,6 +98,14 @@ export interface StreetLineAsk {
   offPeakHeadwayMin?: number;
   firstMin?: number;
   lastMin?: number;
+  /** The weekday night band, minutes after midnight; null removes it. */
+  night?: { fromMin: number; toMin: number; headwayMin: number } | null;
+  /** Trips that turn back before the end, by index into the line's points; [] removes them. */
+  shortTurns?: {
+    turnAt: number;
+    backFrom: number;
+    trips: { every: 2 | 3 | 4 } | { fromMin: number; toMin: number };
+  }[];
   depot?: string;
   /** The line's notes (reasoning, sources); "" removes them. */
   note?: string;
