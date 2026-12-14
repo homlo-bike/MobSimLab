@@ -1784,6 +1784,15 @@ export const editorsZu = {
   "capacity.replay.none": "Akukho okungadlalwa futhi: awukho umugqa owahamba kulesi sikhathi.",
   "capacity.replay.stopped":
     "Ukugijima kwama ngaphambi kwesikhathi, ngakho izitimela zimile kusukela lapho: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Izimoto njengoba kuhleliwe",
   "capacity.planned.note":
     "Akukabi khona ukuhlolwa okusebenzile. Imoto ngayinye ikuleyo ndawo isheduli eyibeka kuyo: imile edepho yayo, ilinde esitobhini sokugcina noma isendleleni yayo. Izitimela zihamba ngaphandle kokubambezeleka, izimoto zemizila yemigwaqo nethrafikhi evamile.",

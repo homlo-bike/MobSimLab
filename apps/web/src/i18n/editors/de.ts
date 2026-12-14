@@ -1778,6 +1778,15 @@ export const editorsDe = {
   "capacity.replay.none": "Es gibt nichts wiederzugeben: Im Zeitraum ist keine Linie gefahren.",
   "capacity.replay.stopped":
     "Der Lauf wurde vorzeitig angehalten, daher stehen die Züge ab dann still: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Fahrzeuge nach Plan",
   "capacity.planned.note":
     "Es ist noch kein Test gelaufen. Jedes Fahrzeug ist dort, wo der Fahrplan es vorsieht: im Depot abgestellt, in der Wendezeit wartend oder auf seiner Strecke. Züge fahren ohne Verspätungen, Busse mit dem üblichen Verkehr.",

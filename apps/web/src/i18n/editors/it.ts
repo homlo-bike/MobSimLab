@@ -1761,6 +1761,15 @@ export const editorsIt = {
   "capacity.replay.none": "Non c’è nulla da riprodurre: nessuna linea ha circolato nel periodo.",
   "capacity.replay.stopped":
     "L’esecuzione si è fermata prima, quindi da quel momento i treni restano fermi: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Veicoli come da programma",
   "capacity.planned.note":
     "Non è ancora stato eseguito alcun test. Ogni veicolo è dove lo mette l’orario: parcheggiato nel deposito, in sosta al capolinea o lungo il percorso. I treni viaggiano senza ritardi, i veicoli delle linee stradali con il traffico abituale.",

@@ -1780,6 +1780,15 @@ export const editorsTa = {
   "capacity.replay.none": "மீண்டும் இயக்க எதுவும் இல்லை: இந்தக் காலத்தில் எந்த வழித்தடமும் இயங்கவில்லை.",
   "capacity.replay.stopped":
     "ஓட்டம் முன்னதாகவே நின்றது, எனவே அதன்பின் ரயில்கள் நின்றபடியே இருக்கின்றன: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "திட்டப்படி வாகனங்கள்",
   "capacity.planned.note":
     "இன்னும் எந்தச் சோதனையும் இயக்கப்படவில்லை. ஒவ்வொரு வாகனமும் கால அட்டவணை வைக்கும் இடத்தில் உள்ளது: தன் பணிமனையில் நிறுத்தப்பட்டு, இறுதி நிறுத்தத்தில் காத்திருந்து அல்லது தன் வழித்தடத்தில். ரயில்கள் தாமதமின்றியும், சாலை வழித்தட வாகனங்கள் வழக்கமான போக்குவரத்துடனும் இயங்குகின்றன.",

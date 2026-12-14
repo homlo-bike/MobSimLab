@@ -5,8 +5,9 @@
  *
  * Trains come from the rail engine's replay of the period without random delays (`RailReplay`): the middle of
  * each train on a track, placed on the map along the drawn track (place.ts). Street line vehicles run their
- * timetable as in the test's first run with traffic (streetRun.ts `runTrips`), at constant speed along each
- * leg's route and standing at each stop for as long as they stood there. A vehicle is in service from its first
+ * timetable as in the test's first run with traffic (streetRun.ts `runTrips`), driving each leg's route as
+ * their vehicle can (motion.ts: each street's legal speed, speeding up from a stop and braking into the next,
+ * slower in curves and uphill) and standing at each stop, on the street, for as long as they stood there. A vehicle is in service from its first
  * departure until it is back after its last trip; before, it drives out of its depot to the first stop, and
  * after, back in, and it is parked in its depot slot (else at the line's depot point or its depot's gate, else
  * at the first stop) the rest of the time. No vehicle appears or disappears on the map: a train stands where the rail replay
@@ -28,12 +29,101 @@ import {
   type StreetRunParams,
 } from "./streetRun";
 import type { RailReplay } from "./types";
+import { vehicleById } from "../street-lines/service";
+import { fitProfile, legTrack, type MotionSpec, motionSpec, profileAt, type Profile } from "./motion";
 
 type Vehicle = Replay["vehicles"][number];
 type Line = Replay["lines"][number];
 
-/** Time between frames of the replay, s. */
-export const REPLAY_FRAME_S = 10;
+/** Time between frames of the replay, s: short enough that speeding up and braking show on the map. */
+export const REPLAY_FRAME_S = 2;
+
+/** How a street line's vehicles drive: what the vehicle can do, and the ground height along each leg. */
+export interface StreetMotion {
+  spec: MotionSpec;
+  /** Ground height at each point of a leg's route (by the leg's index in the line's route), m; null: flat. */
+  heights?: (leg: number) => readonly number[] | null;
+}
+
+/**
+ * Purpose: what a street line's vehicle can do: its catalogue vehicle's top speed, power and loaded weight,
+ * else the line's routing profile's, else its mode's usual values.
+ */
+export function lineMotionSpec(line: SavedStreetLine): MotionSpec {
+  const v = vehicleById(line.vehicle);
+  return motionSpec(line.profile.mode, {
+    topKmh: v?.top_speed_kmh ?? line.profile.max_speed_kmh,
+    powerKw: v?.power_kw ?? null,
+    massT: v?.weight_t ?? line.profile.weight_t,
+  });
+}
+
+/** Purpose: a street line's vehicle length and width, m: its catalogue vehicle's, else its profile's length. */
+export function lineSize(line: SavedStreetLine): [number, number] {
+  const v = vehicleById(line.vehicle);
+  return [v?.length_m ?? line.profile.length_m, v?.width_m ?? 2.55];
+}
+
+/**
+ * Purpose: a rail replay with frames `frameS` apart, for a replay made with frames further apart (a saved run's
+ * movement at 10 s): each train's chainage in between is taken along its track, through the stretches it passed
+ * where it changed tracks, and its speed in proportion.
+ */
+export function resampleRail(rail: RailReplay, frameS: number): RailReplay {
+  if (rail.frame_s === frameS || rail.frames < 2) return rail;
+  const end = rail.begin + (rail.frames - 1) * rail.frame_s;
+  const frames = Math.floor((end - rail.begin) / frameS) + 1;
+  const trains = rail.trains.map((tr) => {
+    const s: number[] = [];
+    for (let f = 0; f < frames; f++) {
+      const q = (f * frameS) / rail.frame_s;
+      const k = Math.min(rail.frames - 1, Math.floor(q));
+      const w = q - k;
+      const a = k * 3;
+      if (w < 1e-9 || k + 1 >= rail.frames) {
+        s.push(tr.s[a]!, tr.s[a + 1]!, tr.s[a + 2]!);
+        continue;
+      }
+      const b = a + 3;
+      const speed = tr.s[a + 2]! + (tr.s[b + 2]! - tr.s[a + 2]!) * w;
+      if (tr.s[a]! < 0 || tr.s[b]! < 0) {
+        // Not on the map at one end: where it is at the nearer frame.
+        const c = w < 0.5 ? a : b;
+        s.push(tr.s[c]!, tr.s[c + 1]!, tr.s[c + 2]!);
+      } else if (tr.s[a] === tr.s[b] && !tr.via?.[k + 1]) {
+        s.push(tr.s[a]!, tr.s[a + 1]! + (tr.s[b + 1]! - tr.s[a + 1]!) * w, speed);
+      } else {
+        // Along the stretches it passed: the share of the way in metres.
+        const via = tr.via?.[k + 1];
+        const parts: [number, number, number][] = [];
+        if (via) for (let j = 0; j + 2 < via.length; j += 3) parts.push([via[j]!, via[j + 1]!, via[j + 2]!]);
+        else parts.push([tr.s[a]!, tr.s[a + 1]!, tr.s[a + 1]!], [tr.s[b]!, tr.s[b + 1]!, tr.s[b + 1]!]);
+        const total = parts.reduce((x, [, from, to]) => x + Math.abs(to - from), 0);
+        let left = total * w;
+        let placed = false;
+        for (const [ti, from, to] of parts) {
+          const len = Math.abs(to - from);
+          if (left <= len || ti === parts.at(-1)![0]) {
+            const f2 = len > 0 ? Math.min(1, left / len) : 0;
+            s.push(ti, from + (to - from) * f2, speed);
+            placed = true;
+            break;
+          }
+          left -= len;
+        }
+        if (!placed) s.push(tr.s[b]!, tr.s[b + 1]!, speed);
+      }
+    }
+    // Its frames in between follow the stretches it passed: the frames' own ways are not kept.
+    const rest = { ...tr };
+    delete rest.via;
+    return { ...rest, s };
+  });
+  return { ...rail, frame_s: frameS, frames, trains };
+}
+
+/** Speed limit of a street whose own limit is not known (a line routed before limits were kept), km/h. */
+const URBAN_KMH = 50;
 
 const RAD = Math.PI / 180;
 
@@ -242,10 +332,21 @@ const STRAIGHT_MPS = 5;
 /** How long before its first departure a vehicle is planned to be at the first stop, s (the road run's). */
 const READY_BEFORE_S = 180;
 
+/**
+ * Purpose: where a vehicle stands at a step's point: the end of the leg's route, on the street (the point as
+ * drawn may be off it, by up to the snapping distance), else the point.
+ */
+export function standAt(step: Step): LonLat {
+  return step.coords.length >= 2 ? step.coords.at(-1)! : step.at;
+}
+
 /** One stretch of a vehicle's way to or from its depot: its points and how long it takes, s. */
 interface Piece {
   coords: LonLat[];
   time_s: number;
+  /** Legal speed of each segment, km/h, and ground heights at the points, when known. */
+  speeds?: readonly number[];
+  heights?: readonly number[] | null;
 }
 
 /** Purpose: the length of a polyline, m. */
@@ -264,10 +365,15 @@ function straight(a: LonLat, b: LonLat, mps: number): Piece | null {
  * A line without depot runs drives straight between where it parks and the first stop.
  * Inputs: the line, its circuit, where the vehicle parks. Output: the pieces of the way out and of the way in.
  */
-function depotWays(line: SavedStreetLine, steps: Step[], park: LonLat): { out: Piece[]; in: Piece[] } {
+function depotWays(
+  line: SavedStreetLine,
+  steps: Step[],
+  park: LonLat,
+  heights?: StreetMotion["heights"],
+): { out: Piece[]; in: Piece[] } {
   const v = line.view;
   const n = v.points.length;
-  const home = steps.at(-1)!.at;
+  const home = standAt(steps.at(-1)!);
   const s0 = Math.max(
     0,
     v.points.findIndex((p) => p.kind === "end_stop"),
@@ -279,8 +385,12 @@ function depotWays(line: SavedStreetLine, steps: Step[], park: LonLat): { out: P
   };
   const legPiece = (j: number): Piece => {
     const st = steps[j]!;
-    const coords = st.coords.length >= 2 ? st.coords : [j === 0 ? home : steps[j - 1]!.at, st.at];
-    return { coords, time_s: st.free_s + st.traffic_s };
+    const coords = st.coords.length >= 2 ? st.coords : [j === 0 ? home : standAt(steps[j - 1]!), st.at];
+    return {
+      coords,
+      time_s: st.free_s + st.traffic_s,
+      ...(st.coords.length >= 2 ? { speeds: st.speeds_kmh, heights: heights?.(st.leg) ?? null } : {}),
+    };
   };
   const run = (kind: "pull_out" | "pull_in") =>
     (v.depot_trips ?? []).find((d) => d.kind === kind && d.status !== "error" && d.coords.length >= 2) ??
@@ -311,19 +421,85 @@ function depotWays(line: SavedStreetLine, steps: Step[], park: LonLat): { out: P
   return { out: pieces(out), in: pieces(back) };
 }
 
-/** Purpose: where a vehicle is `dt` seconds into a way of pieces, driving each at its own pace. */
-function alongPieces(pieces: readonly Piece[], dt: number): ReturnType<typeof placeOnTrips> {
+/**
+ * Purpose: how a vehicle drives a route in a time: speeding up from `v0`, braking to `v1` (m/s), under its
+ * streets' limits (kept per route, time and end speeds, as a replay asks again and again).
+ */
+const profiles = new WeakMap<readonly LonLat[], Map<string, Profile>>();
+function driven(
+  coords: readonly LonLat[],
+  timeS: number,
+  spec: MotionSpec,
+  speeds: readonly number[] | undefined,
+  heights: readonly number[] | null | undefined,
+  v0: number,
+  v1: number,
+): Profile {
+  let byKey = profiles.get(coords);
+  if (!byKey) profiles.set(coords, (byKey = new Map()));
+  const key = `${Math.round(timeS * 100)}|${v0.toFixed(2)}|${v1.toFixed(2)}|${spec.topKmh}|${spec.powerKw}`;
+  let p = byKey.get(key);
+  if (!p) {
+    const total = lengthOf(coords);
+    // Where the streets' own limits are not known: the urban limit, or the leg's own average where faster.
+    const fallback = Math.max(URBAN_KMH, timeS > 0 ? (total / timeS) * 3.6 * 1.1 : 0);
+    p = fitProfile(legTrack(coords, speeds, heights, spec, fallback), spec, timeS, v0, v1);
+    byKey.set(key, p);
+  }
+  return p;
+}
+
+/** Purpose: the place, heading and speed (km/h) `dt` seconds into driving a route as profiled. */
+function onProfile(coords: LonLat[], p: Profile, dt: number): ReturnType<typeof placeOnTrips> {
+  const total = p.s.at(-1)!;
+  const { s, v } = profileAt(p, dt);
+  const k = total > 0 ? s / total : 1;
+  const { at, heading } = alongLine(coords, k);
+  return { at, heading, speed: v * 3.6, moving: true, on: { path: coords, k } };
+}
+
+/**
+ * Purpose: where a vehicle is `dt` seconds into a way of pieces, driving each as the vehicle does: out of a
+ * standstill at the start of the way, braking to a stop at its end, and on through the pieces between.
+ */
+function alongPieces(
+  pieces: readonly Piece[],
+  dt: number,
+  spec: MotionSpec,
+): ReturnType<typeof placeOnTrips> {
   let left = dt;
-  for (const p of pieces) {
-    if (left < p.time_s || p === pieces.at(-1)) {
-      const k = p.time_s > 0 ? Math.min(1, Math.max(0, left / p.time_s)) : 1;
-      const { at, heading } = alongLine(p.coords, k);
-      const speed = p.time_s > 0 ? (lengthOf(p.coords) / p.time_s) * 3.6 : 0;
-      return { at, heading, speed, moving: true, on: { path: p.coords, k } };
+  for (let i = 0; i < pieces.length; i++) {
+    const p = pieces[i]!;
+    if (left < p.time_s || i === pieces.length - 1) {
+      // Through a joint between two pieces at the slower of their speeds there.
+      const v0 = i === 0 ? 0 : joint(pieces[i - 1]!, p, spec);
+      const v1 = i === pieces.length - 1 ? 0 : joint(p, pieces[i + 1]!, spec);
+      const prof = driven(p.coords, p.time_s, spec, p.speeds, p.heights, v0, v1);
+      return onProfile(p.coords, prof, Math.min(left, p.time_s));
     }
     left -= p.time_s;
   }
   return { at: [0, 0], heading: 0, speed: 0, moving: false };
+}
+
+/** Purpose: the speed a vehicle passes from one stretch to the next, m/s: the slower of their average speeds. */
+function joint(a: Piece, b: Piece, spec: MotionSpec): number {
+  const avg = (p: Piece) => (p.time_s > 0 ? lengthOf(p.coords) / p.time_s : 0);
+  return Math.min(avg(a), avg(b), spec.topKmh / 3.6);
+}
+
+/** Purpose: how many vehicles a street line's timetable needs: a round trip over the shortest headway. */
+function vehiclesNeeded(planned: readonly number[], deps: readonly { headway: number }[]): number {
+  const headway = Math.min(...deps.map((d) => d.headway));
+  return Math.ceil(planned.at(-1)! / headway);
+}
+
+/** Purpose: how many vehicles a street line runs in the replay of a period (0 when it cannot run). */
+export function lineVehicleCount(line: SavedStreetLine, p: StreetRunParams): number {
+  const steps = circuit(line);
+  if (!steps) return 0;
+  const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
+  return deps.length ? vehiclesNeeded(plannedOffsets(steps), deps) : 0;
 }
 
 /**
@@ -344,21 +520,26 @@ export function streetVehicles(
   p: StreetRunParams,
   begin: number,
   frames: number,
-  opts: { parking?: (vehicle: number) => Parking | null; planned?: boolean; trips?: StreetTrip[] } = {},
+  opts: {
+    parking?: (vehicle: number) => Parking | null;
+    planned?: boolean;
+    trips?: StreetTrip[];
+    motion?: StreetMotion;
+  } = {},
 ): Vehicle[] {
   const steps = circuit(line);
   if (!steps) return [];
+  const motion = opts.motion ?? { spec: lineMotionSpec(line) };
   const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
   if (!deps.length) return [];
   const planned = plannedOffsets(steps);
-  const headway = Math.min(...deps.map((d) => d.headway));
-  const vehicles = Math.ceil(planned.at(-1)! / headway);
+  const vehicles = vehiclesNeeded(planned, deps);
   // As planned: every trip meets the expected traffic (the factor's most likely value).
   const [lo, mode, hi] = TRAFFIC_FACTOR;
   const rnd = opts.planned ? () => (mode - lo) / (hi - lo) : random(p.seed * 7919 + index * 31);
   // The trips as the street lines ran together when given, else this line on its own.
   const trips = opts.trips ?? runTrips(line, steps, deps, planned, vehicles, rnd);
-  const home: LonLat = steps.at(-1)!.at;
+  const home: LonLat = standAt(steps.at(-1)!);
   const out: Vehicle[] = [];
   const last = frames - 1;
   // Where its depot runs start: the depot's gate (a shared depot without slots parks its vehicles there).
@@ -369,7 +550,7 @@ export function streetVehicles(
   for (let v = 0; v < vehicles; v++) {
     const slot = opts.parking?.(v) ?? null;
     const park: LonLat = slot?.at ?? line.view.depot ?? gate ?? home;
-    const ways = depotWays(line, steps, park);
+    const ways = depotWays(line, steps, park, motion.heights);
     const parkedHeading = slot?.heading ?? (ways.out[0] ? alongLine(ways.out[0].coords, 0).heading : 0);
     const mine = trips.filter((x) => x.vehicle === v);
     if (!mine.length) {
@@ -392,9 +573,9 @@ export function streetVehicles(
     const parkedAgain = back + inS;
     const place = (t: number): ReturnType<typeof placeOnTrips> => {
       if (t < leave) return { at: park, heading: parkedHeading, speed: 0, moving: false };
-      if (t < leave + outS) return alongPieces(ways.out, t - leave);
-      if (t < back) return placeOnTrips(mine, steps, home, t);
-      if (t < parkedAgain) return alongPieces(ways.in, t - back);
+      if (t < leave + outS) return alongPieces(ways.out, t - leave, motion.spec);
+      if (t < back) return placeOnTrips(mine, steps, home, t, motion);
+      if (t < parkedAgain) return alongPieces(ways.in, t - back, motion.spec);
       return { at: park, heading: parkedHeading, speed: 0, moving: false };
     };
     // Out of its slot from the frame it leaves (or the first), back in it from the frame it is parked again.
@@ -442,12 +623,16 @@ export function streetVehicles(
   return out;
 }
 
-/** Purpose: where a street vehicle is at time `t` on its trips, and how fast it goes, km/h. */
+/**
+ * Purpose: where a street vehicle is at time `t` on its trips, and how fast it goes, km/h: it leaves each stop
+ * from a standstill, brakes to a stop at the next, and passes a via point without stopping.
+ */
 function placeOnTrips(
   trips: ReturnType<typeof runTrips>,
   steps: Step[],
   home: LonLat,
   t: number,
+  motion: StreetMotion = { spec: motionSpec("bus") },
 ): {
   at: LonLat;
   heading: number;
@@ -465,14 +650,32 @@ function placeOnTrips(
     if (t < arrive) {
       const s = steps[i]!;
       // The leg's route, else straight from the point before.
-      const path = s.coords.length >= 2 ? s.coords : [i === 0 ? home : steps[i - 1]!.at, s.at];
+      const routed = s.coords.length >= 2;
+      const path = routed ? s.coords : [i === 0 ? home : standAt(steps[i - 1]!), s.at];
       const span = arrive - from;
-      const k = span > 0 ? (t - from) / span : 1;
-      const { at, heading } = alongLine(path, k);
-      const len = lengthOf(path);
-      return { at, heading, speed: span > 0 ? (len / span) * 3.6 : 0, moving: true, on: { path, k } };
+      // From a standstill after a stop (and at the start), braking to one at a stop; on through a via point.
+      const before = i === 0 ? null : steps[i - 1]!;
+      const after = i + 1 < steps.length ? steps[i + 1]! : null;
+      const avg = (x: Step) => {
+        const len = lengthOf(x.coords.length >= 2 ? x.coords : [x.at, x.at]);
+        const time = x.free_s + x.traffic_s;
+        return time > 0 ? len / time : 0;
+      };
+      const spanAvg = span > 0 ? lengthOf(path) / span : 0;
+      const v0 = !before || before.stop ? 0 : Math.min(avg(before), spanAvg);
+      const v1 = s.stop || !after ? 0 : Math.min(avg(after), spanAvg);
+      const prof = driven(
+        path,
+        span,
+        motion.spec,
+        routed ? s.speeds_kmh : undefined,
+        routed ? (motion.heights?.(s.leg) ?? null) : null,
+        v0,
+        v1,
+      );
+      return onProfile(path, prof, t - from);
     }
-    if (t < trip.depart[i]!) return still(steps[i]!.at);
+    if (t < trip.depart[i]!) return still(standAt(steps[i]!));
     from = trip.depart[i]!;
   }
   return still(home);
@@ -508,8 +711,14 @@ function streetStops(trips: ReturnType<typeof runTrips>, steps: Step[], planned:
  * Output: the replay, or null when nothing runs.
  */
 export function systemReplay(
-  rail: { replay: RailReplay; locate: Locate; colors: Record<string, string> } | null,
-  streets: readonly { line: SavedStreetLine; index: number; color: string }[],
+  rail: {
+    replay: RailReplay;
+    locate: Locate;
+    colors: Record<string, string>;
+    /** Each rail line's train length and width, m, by the line's id. */
+    sizes?: Record<string, [number, number]>;
+  } | null,
+  streets: readonly { line: SavedStreetLine; index: number; color: string; motion?: StreetMotion }[],
   p: StreetRunParams,
   opts: {
     parking?: (line: number, vehicle: number) => Parking | null;
@@ -518,6 +727,7 @@ export function systemReplay(
     trips?: ReadonlyMap<number, StreetTrip[]>;
   } = {},
 ): Replay | null {
+  if (rail) rail = { ...rail, replay: resampleRail(rail.replay, REPLAY_FRAME_S) };
   const streetBegin = p.from_s - p.warmup_s;
   const streetEnd = p.to_s + p.recovery_s;
   const railSpan = rail
@@ -529,20 +739,30 @@ export function systemReplay(
   const lines: Line[] = [];
   const vehicles: Vehicle[] = [];
   if (rail) {
-    rail.replay.lines.forEach(([id, name], i) =>
-      lines.push({ index: i, name, color: rail.colors[id] ?? "#64748b", mode: "rail" }),
-    );
-    vehicles.push(...railVehicles(rail.replay, rail.locate, begin, 0));
+    const r = rail;
+    r.replay.lines.forEach(([id, name], i) => {
+      const size = r.sizes?.[id];
+      lines.push({
+        index: i,
+        name,
+        color: r.colors[id] ?? "#64748b",
+        mode: "rail",
+        ...(size ? { length_m: size[0], width_m: size[1] } : {}),
+      });
+    });
+    vehicles.push(...railVehicles(r.replay, r.locate, begin, 0));
   }
-  for (const { line, index, color } of streets) {
+  for (const { line, index, color, motion } of streets) {
     const li = lines.length;
     const own = streetVehicles(line, index, li, p, begin, frames, {
       parking: opts.parking ? (v) => opts.parking!(index, v) : undefined,
       planned: opts.planned,
       trips: opts.planned ? undefined : opts.trips?.get(index),
+      motion,
     });
     if (!own.length) continue;
-    lines.push({ index: li, name: line.name, color, mode: line.profile.mode });
+    const [length_m, width_m] = lineSize(line);
+    lines.push({ index: li, name: line.name, color, mode: line.profile.mode, length_m, width_m });
     vehicles.push(...own);
   }
   if (!vehicles.length) return null;

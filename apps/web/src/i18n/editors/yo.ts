@@ -1699,6 +1699,15 @@ export const editorsYo = {
   "capacity.replay.none": "Kò sí nǹkan láti tún ṣe: kò sí ìlà tí ó rìn ní àkókò yìí.",
   "capacity.replay.stopped":
     "Ìṣiṣẹ́ náà dúró ní kùtùkùtù, nítorí náà àwọn ọkọ̀ ojú irin dúró jẹ́ẹ́ láti ìgbà náà: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Àwọn ọkọ̀ gẹ́gẹ́ bí a ti ṣètò",
   "capacity.planned.note":
     "Kò tíì sí ìdánwò kankan tí a ṣe. Ọkọ̀ kọ̀ọ̀kan wà níbi tí ìtòlẹ́sẹẹsẹ àkókò fi sí: ó dúró sí ibùdó rẹ̀, ó ń dúró dè ní ibùdókọ̀ tó kẹ́yìn tàbí ó wà lójú ọ̀nà rẹ̀. Àwọn ọkọ̀ ojú irin ń lọ láìsí ìdádúró, àwọn ọkọ̀ ìlà ojú pópó pẹ̀lú ìrìnnà bí ó ti máa ń rí.",

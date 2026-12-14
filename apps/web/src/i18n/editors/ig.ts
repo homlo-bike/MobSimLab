@@ -1699,6 +1699,15 @@ export const editorsIg = {
   "capacity.replay.none": "Ọ dịghị ihe a ga-akpọghachi: ọ dịghị ahịrị gara n'oge a.",
   "capacity.replay.stopped":
     "Ọsọ ahụ kwụsịrị n'oge, ya mere ụgbọ okporo ígwè na-anọ ọdụ site n'oge ahụ: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Ụgbọala dịka e mere atụmatụ",
   "capacity.planned.note":
     "Enwebeghị ule a gbara. Ụgbọala ọ bụla nọ ebe usoro oge tinyere ya: a dọbara ya n'ebe nchekwa ya, ọ na-eche na ọdụ ikpeazụ ma ọ bụ ọ nọ n'ụzọ ya. Ụgbọ okporo ígwè na-aga n'egbughị oge, ụgbọala ahịrị okporo ámá na-aga n'okporo ụzọ dịka ọ na-adị.",

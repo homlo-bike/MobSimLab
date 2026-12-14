@@ -1756,6 +1756,15 @@ export const editorsUz = {
   "capacity.replay.none": "Qayta ijro etadigan narsa yo‘q: bu davrda hech bir liniya yurmadi.",
   "capacity.replay.stopped":
     "Yurish erta to‘xtadi, shuning uchun o‘shandan keyin poyezdlar turib qoladi: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} jumps ahead at {time}",
+  "capacity.replayCheck.offPath": "{vehicle} leaves its route at {time}",
+  "capacity.replayCheck.tooFast": "{vehicle} goes faster than it can at {time}",
+  "capacity.replayCheck.collision": "{vehicle} run into each other at {time}",
+  "capacity.replayCheck.appears": "{vehicle} appears out of nowhere at {time}",
+  "capacity.replayCheck.vanishes": "{vehicle} disappears from the map at {time}",
+  "capacity.replayCheck.fixed": "Fixed in the replay.",
+  "capacity.replayCheck.notFixed": "Not fixed: the replay still shows it.",
+  "capacity.replay.noServer": "The replay is made on the server, so the static viewer cannot show it.",
   "capacity.planned.title": "Reja boʻyicha transport",
   "capacity.planned.note":
     "Hali hech qanday sinov ishga tushirilmagan. Har bir transport vositasi jadval qoʻygan joyda: deposida turibdi, oxirgi bekatda kutmoqda yoki oʻz yoʻnalishida. Poyezdlar kechikishsiz, koʻcha liniyalari transporti odatiy harakatda yuradi.",
