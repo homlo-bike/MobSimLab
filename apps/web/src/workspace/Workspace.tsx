@@ -1426,7 +1426,6 @@ export function Workspace({
                 type="button"
                 className="icon-btn md:hidden"
                 aria-label={tabLabel(pluginTab ? pluginTab.id : tab)}
-                title={tabLabel(pluginTab ? pluginTab.id : tab)}
                 aria-expanded={panelShown}
                 aria-controls="side-panel"
                 onClick={() => setPanelShown((v) => !v)}
@@ -2106,7 +2105,6 @@ export function Workspace({
                 type="button"
                 className="icon-btn"
                 aria-label={t("common.close")}
-                title={t("common.close")}
                 onClick={() => setPanelShown(false)}
               >
                 <CloseIcon />

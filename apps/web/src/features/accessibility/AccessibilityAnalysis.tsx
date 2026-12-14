@@ -515,9 +515,6 @@ export function AccessibilityAnalysis({
                     aria-label={t("layout.acc.removePoint", {
                       name: p.description || t(CATEGORY_LABEL[p.category]),
                     })}
-                    title={t("layout.acc.removePoint", {
-                      name: p.description || t(CATEGORY_LABEL[p.category]),
-                    })}
                     onClick={() => removePoint(p.id)}
                   >
                     ✕
