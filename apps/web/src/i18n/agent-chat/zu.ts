@@ -35,7 +35,7 @@ export const agentChatZu = {
   "agentChat.mentionList": "Abantu nabamenzeli ongabasho",
   "agentChat.sharedTitle": "Ingxoxo yephrojekthi",
   "agentChat.sharedHelp":
-    "Ithebhu ethi Konke yengxoxo yabamenzeli ngokuvamile iyingxoxo yomuntu ngamunye nabamenzeli bakhe. Yivule ibe ingxoxo eyodwa yawo wonke amalungu nabamenzeli bawo, lapho bengashoana khona nge-@. Amathebhu angasese phakathi komuntu nomenzeli wakhe ahlala engasese.",
+    "Ivula ithebhu ethi Konke kuwo wonke amalungu nabamenzeli bawo. Amathebhu ayimfihlo ahlala eyimfihlo.",
   "agentChat.sharedLabel": "Vulela ithebhu ethi Konke wonke amalungu nabamenzeli bawo",
   "agentChat.sharedOwners": "Ama-Owner ephrojekthi kuphela ashintsha lokhu.",
   "agentChat.newMemberNote":
