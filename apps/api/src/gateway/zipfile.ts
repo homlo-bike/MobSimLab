@@ -2,7 +2,7 @@ import { createReadStream, createWriteStream } from "node:fs";
 import { open, rename, rm } from "node:fs/promises";
 import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { createInflateRaw } from "node:zlib";
+import { crc32, createInflateRaw } from "node:zlib";
 
 /** A ZIP file that cannot be read. */
 export class ZipFileError extends Error {}
@@ -15,6 +15,8 @@ export interface ZipEntry {
   size: number;
   /** Offset of the entry's local header. */
   localOffset: number;
+  /** CRC-32 of the unpacked file, as the archive records it. */
+  crc: number;
 }
 
 /**
@@ -61,6 +63,7 @@ export async function zipEntries(path: string): Promise<ZipEntry[]> {
         throw new ZipFileError("The ZIP directory is damaged");
       const flags = cd.readUInt16LE(p + 8);
       const method = cd.readUInt16LE(p + 10);
+      const crc = cd.readUInt32LE(p + 16);
       let compressedSize = cd.readUInt32LE(p + 20);
       let entrySize = cd.readUInt32LE(p + 24);
       const nameLen = cd.readUInt16LE(p + 28);
@@ -90,7 +93,7 @@ export async function zipEntries(path: string): Promise<ZipEntry[]> {
       }
       p = end + commentLen;
       if (flags & 1) throw new ZipFileError("Encrypted ZIP archives are not supported");
-      if (!name.endsWith("/")) out.push({ name, method, compressedSize, size: entrySize, localOffset });
+      if (!name.endsWith("/")) out.push({ name, method, compressedSize, size: entrySize, localOffset, crc });
     }
     return out;
   } finally {
@@ -99,7 +102,8 @@ export async function zipEntries(path: string): Promise<ZipEntry[]> {
 }
 
 /**
- * Purpose: unpack one entry of a ZIP archive on disk to `dest`, streaming, within `maxBytes`.
+ * Purpose: unpack one entry of a ZIP archive on disk to `dest`, streaming, within `maxBytes`, and keep it only when
+ * its size and CRC-32 are the ones the archive records (a download that was cut or damaged fails here).
  * Side effects: writes `dest` through a temporary name. Throws ZipFileError on damaged data or a too large entry.
  */
 export async function extractEntry(
@@ -123,9 +127,11 @@ export async function extractEntry(
   }
   const tmp = `${dest}.part-${process.pid}-${Date.now()}`;
   let got = 0;
+  let sum = 0;
   const limit = new Transform({
     transform(chunk: Buffer, _enc, done) {
       got += chunk.length;
+      sum = crc32(chunk, sum);
       if (got > maxBytes) done(new ZipFileError("The file in the ZIP archive is above the size limit"));
       else done(null, chunk);
     },
@@ -137,7 +143,8 @@ export async function extractEntry(
   try {
     if (entry.method === 8) await pipeline(source, createInflateRaw(), limit, createWriteStream(tmp));
     else await pipeline(source, limit, createWriteStream(tmp));
-    if (got !== entry.size) throw new ZipFileError("The file in the ZIP archive is damaged");
+    if (got !== entry.size || sum >>> 0 !== entry.crc >>> 0)
+      throw new ZipFileError("The file in the ZIP archive is damaged");
     await rename(tmp, dest);
   } catch (e) {
     await rm(tmp, { force: true });

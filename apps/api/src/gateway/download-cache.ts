@@ -4,6 +4,7 @@ import { basename, join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { TryAgain, withRetries } from "./retry";
+import { answerPlace, dropPart, partToResume, resumeHeaders, writePartInfo } from "./partial-download";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -15,6 +16,8 @@ import { USER_AGENT } from "./user-agent";
  */
 
 const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+/** Attempts at one download, each continuing where the last broke off. */
+const RESUME_TRIES = 3;
 
 /** Settings of one provider's download folder. */
 export interface DownloadCacheOptions {
@@ -63,6 +66,7 @@ export class DownloadCache {
     url: string,
     timeoutMs: number,
     missing: number[] = [],
+    extra: Record<string, string> = {},
   ): Promise<{ res: Response; finish: () => void }> {
     const label = this.o.label;
     return withRetries(this.o, async () => {
@@ -71,7 +75,7 @@ export class DownloadCache {
       const finish = () => clearTimeout(timer);
       try {
         const res = await this.o.fetchImpl(url, {
-          headers: { "User-Agent": USER_AGENT },
+          headers: { "User-Agent": USER_AGENT, ...extra },
           signal: ctrl.signal,
           redirect: "error",
         });
@@ -82,7 +86,8 @@ export class DownloadCache {
           await res.body?.cancel();
           throw new UpstreamStatus(res.status);
         }
-        if (res.status !== 200) throw this.o.error(`${label} answered ${res.status}`, 502);
+        if (res.status !== 200 && !(res.status === 206 && extra.Range))
+          throw this.o.error(`${label} answered ${res.status}`, 502);
         return { res, finish };
       } catch (e) {
         finish();
@@ -113,40 +118,74 @@ export class DownloadCache {
   }
 
   /**
-   * Purpose: download a URL to `path` through a temporary name, within the size limit, making room first.
+   * Purpose: download a URL to `path` through `path.part`, within the size limit, making room first. A download
+   * that broke off is continued where it stopped when the server answers byte ranges for the same version of the
+   * file (`partial-download.ts`), else started again; the file is kept only when its size is the size announced.
    * `missing` statuses throw `UpstreamStatus` (see `request`).
    */
   async download(url: string, path: string, missing: number[] = []): Promise<void> {
     await mkdir(this.o.cacheDir, { recursive: true });
     this.downloads.set(url, { receivedBytes: 0, totalBytes: null });
     try {
-      const { res, finish } = await this.request(url, this.o.downloadTimeoutMs, missing);
-      try {
-        await this.save(res, path, url);
-      } finally {
-        finish();
+      const part = `${path}.part`;
+      for (let tries = 1; ; tries++) {
+        const have = await partToResume(part, url);
+        const { res, finish } = await this.request(
+          url,
+          this.o.downloadTimeoutMs,
+          missing,
+          resumeHeaders(have),
+        );
+        try {
+          await this.save(res, path, url, have);
+          return;
+        } catch (e) {
+          // A body that broke off is asked for again, from where it stopped, a few times.
+          const broke = e instanceof Error && "status" in e && (e as { status: number }).status === 502;
+          if (!broke || tries >= RESUME_TRIES || !(await partToResume(part, url))) throw e;
+        } finally {
+          finish();
+        }
       }
     } finally {
       this.downloads.delete(url);
     }
   }
 
-  private async save(res: Response, path: string, url: string): Promise<void> {
+  private async save(
+    res: Response,
+    path: string,
+    url: string,
+    have: { bytes: number } | null,
+  ): Promise<void> {
     const label = this.o.label;
-    const declared = Number(res.headers.get("content-length") ?? 0);
-    const progress = this.downloads.get(url);
-    if (progress) progress.totalBytes = declared || null;
-    if (declared > this.o.maxFileBytes) {
+    const part = `${path}.part`;
+    const place = answerPlace(res, have);
+    if (!place) {
+      // The answer does not continue the partial file: the next attempt starts again.
       await res.body?.cancel();
+      await dropPart(part);
+      throw this.o.error(`The ${label} download could not be continued; try again`, 502);
+    }
+    const { start, total } = place;
+    const progress = this.downloads.get(url);
+    if (progress) {
+      progress.totalBytes = total;
+      progress.receivedBytes = start;
+    }
+    if (total && total > this.o.maxFileBytes) {
+      await res.body?.cancel();
+      await dropPart(part);
       throw this.o.error(
-        `The ${label} file is ${Math.round(declared / 1e6)} MB, above the ${Math.round(this.o.maxFileBytes / 1e6)} MB limit`,
+        `The ${label} file is ${Math.round(total / 1e6)} MB, above the ${Math.round(this.o.maxFileBytes / 1e6)} MB limit`,
         502,
       );
     }
-    await this.makeRoom(declared);
+    await this.makeRoom((total ?? 0) - start);
     if (!res.body) throw this.o.error(`${label} answered without a body`, 502);
-    const tmp = `${path}.part-${process.pid}-${Date.now()}`;
-    let got = 0;
+    if (!start) await dropPart(part);
+    await writePartInfo(part, res, url, total);
+    let got = start;
     const max = this.o.maxFileBytes;
     const tooBig = this.o.error(`The ${label} file is above the size limit`, 502);
     const limit = new Transform({
@@ -158,16 +197,22 @@ export class DownloadCache {
       },
     });
     try {
-      await pipeline(Readable.fromWeb(res.body as never), limit, createWriteStream(tmp));
-      if (declared && got !== declared) throw this.o.error(`The ${label} download was cut short`, 502);
-      await rename(tmp, path);
+      await pipeline(
+        Readable.fromWeb(res.body as never),
+        limit,
+        createWriteStream(part, { flags: start ? "a" : "w" }),
+      );
     } catch (e) {
-      await rm(tmp, { force: true });
+      // A part cut short by the network is kept for the next attempt; one over the limit is not.
+      if (e === tooBig) await dropPart(part);
       if (e instanceof Error && "status" in e) throw e;
       if (e instanceof Error && e.name === "AbortError")
         throw this.o.error(`The ${label} download timed out`, 504);
       throw this.o.error(`The ${label} download failed: ${e instanceof Error ? e.message : String(e)}`, 502);
     }
+    if (total && got !== total) throw this.o.error(`The ${label} download was cut short`, 502);
+    await rename(part, path);
+    await rm(`${part}.json`, { force: true });
   }
 
   /** Purpose: delete the least recently used files until `incoming` more bytes fit the folder. */
@@ -179,7 +224,9 @@ export class DownloadCache {
         names.map(async (n) => {
           const p = join(dir, n);
           const s = await stat(p).catch(() => null);
-          return s?.isFile() ? { p, size: s.size, used: s.mtimeMs, part: n.includes(".part-") } : null;
+          return s?.isFile()
+            ? { p, size: s.size, used: s.mtimeMs, part: /\.part(-|$|\.json$)/.test(n) }
+            : null;
         }),
       )
     ).filter((f): f is NonNullable<typeof f> => !!f);

@@ -56,6 +56,8 @@ export interface Check {
   at?: LonLat;
   /** The design rule the finding comes from (checkRules.ts), if any. */
   rule?: string;
+  /** A second line, such as where the finding comes from. */
+  detail?: string;
 }
 
 /** Purpose: `{ rule }` of a finding's engine message when it belongs to a design rule, else nothing. */
