@@ -156,6 +156,11 @@ pub struct LineReport {
     /// outbound trip's, or, when none runs (`stations` is empty), the shortest way through its
     /// calls. None when no track joins them.
     pub length_km: Option<f64>,
+    /// The time its trips run, from departure to arrival, summed over the day's trips, s; with
+    /// short trips, less than `trips` times the running time.
+    pub service_s: f64,
+    /// The distance its trips run along the track, summed over the day's trips, km.
+    pub train_km: f64,
     /// Trips moved from their clock-face departure to keep clear of other trains.
     pub shifted: Vec<ShiftedTrip>,
     /// Trips that could not run, with the reason and, for a conflict, the train in the way.
@@ -1021,9 +1026,20 @@ pub fn publish_service_with(
                     .sum::<Option<f64>>()
                     .map(|x| x / 1000.0),
             };
+            let service_s = whole
+                .values()
+                .map(|parts| parts[parts.len() - 1].arrive_s() - parts[0].depart_s())
+                .sum();
+            let train_km = whole
+                .values()
+                .flat_map(|parts| parts.iter())
+                .filter_map(|r| station_km(&m, r).last().map(|s| s.km))
+                .sum();
             LineReport {
                 id: l.id.clone(),
                 trips: whole.len(),
+                service_s,
+                train_km,
                 outbound_s: first(0),
                 return_s: first(1),
                 trains: trains.len(),

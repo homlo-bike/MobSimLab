@@ -166,6 +166,19 @@ fn every_second_trip_turns_back_at_the_station_with_a_crossover() {
         "{:?}",
         back.stop_times
     );
+    // The trips' time and distance count the short ones as short.
+    let full = &plain.lines[0];
+    let per_trip = full.train_km / full.trips as f64;
+    assert!(
+        (per_trip - full.length_km.unwrap()).abs() < 0.01,
+        "{per_trip}"
+    );
+    assert!(
+        r.train_km < r.trips as f64 * per_trip - 0.1,
+        "{}",
+        r.train_km
+    );
+    assert!(r.service_s < r.trips as f64 * full.service_s / full.trips as f64);
     // No trip runs out to Northgate and back for the ones that turned short.
     let to_far = out
         .timetable

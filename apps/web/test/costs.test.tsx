@@ -417,6 +417,22 @@ describe("estimate", () => {
     expect(line.kmPerYear).toBeCloseTo(200 * 2.6 * days);
   });
 
+  it("counts a rail line's short trips as short: the report's own time and distance of its trips", () => {
+    const e = estimate({
+      railway: railway(),
+      view: railView(),
+      reports: { M1: { ...REPORT, service_s: 150 * 3600, train_km: 400 } },
+      streetLines: [],
+      prefs: {},
+      prices: UNIT,
+    });
+    const line = e.lines.find((l) => l.id === "rail:M1")!;
+    const days = libraryValue("cost.days_per_year", "*")[1];
+    expect(line.kmPerYear).toBeCloseTo(400 * days);
+    expect(line.hoursPerWeekday).toBeCloseTo(150);
+    expect(line.hoursPerYear).toBeCloseTo(150 * days);
+  });
+
   it("measures a rail line without trips along the track too, not between its terminals (B078)", () => {
     const e = estimate({
       railway: railway(),

@@ -403,6 +403,11 @@ export interface LineReport {
   /** The line's length along the track, also without trips; null when no track joins its stops (absent from
    * reports published before it). */
   length_km?: number | null;
+  /** The time its trips run, departure to arrival, summed over the day, s (absent from reports published before
+   * it: then trips times the running time). */
+  service_s?: number;
+  /** The distance its trips run along the track, summed over the day, km (absent from older reports). */
+  train_km?: number;
   /** Trips moved from their clock-face departure to keep clear of other trains. */
   shifted: { trip: string; by_s: number }[];
   /** Trips that could not run, with the reason and, for a conflict, the trip in the way. */
