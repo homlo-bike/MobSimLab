@@ -4,6 +4,7 @@ import { useI18n } from "../../i18n/i18n";
 import { JobProgress } from "../../shell/JobProgress";
 import {
   type DataCheck,
+  type DataProblem,
   type GeodataApi,
   type GeodataStatus,
   type GeofabrikRegion,
@@ -319,7 +320,18 @@ export function MapDataPanel({
       </div>
     );
   };
-  const problems = checked?.imports.flatMap((c) => c.problems) ?? [];
+  // A missing or damaged piece, in the planner's language.
+  const problemText = (p: DataProblem): string =>
+    p.problem === "missing"
+      ? t(`data.piece.${p.piece}`, { name: p.name })
+      : p.problem === "file_missing"
+        ? t("data.problem.fileMissing")
+        : p.problem === "file_damaged"
+          ? t("data.problem.fileDamaged")
+          : p.problem === "rows"
+            ? t("data.problem.rows", { table: p.table, found: num(p.found), expected: num(p.expected) })
+            : t("data.problem.tiles", { found: num(p.found), expected: num(p.expected) });
+  const problems = (checked?.imports.flatMap((c) => c.problems) ?? []).map(problemText);
 
   const osm = status?.osm;
   const dem = status?.dem;

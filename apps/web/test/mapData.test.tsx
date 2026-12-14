@@ -340,7 +340,7 @@ describe("Map data panel", () => {
       stats: {
         rows: { osm_way_road: 12 },
         pieces: 9,
-        missing: ["Overpass tile 7.00000,50.00000,7.04000,50.02700"],
+        missing: [{ piece: "overpass_tile", name: "7.00000,50.00000,7.04000,50.02700" }],
       },
     });
     const api = fakeApi(status({ osm: { current: partial, latest: partial } }));
@@ -351,7 +351,10 @@ describe("Map data panel", () => {
           kind: "osm",
           importId: "run-1",
           pieces: 9,
-          problems: ["Overpass tile 7.00000,50.00000,7.04000,50.02700"],
+          problems: [
+            { problem: "missing", piece: "overpass_tile", name: "7.00000,50.00000,7.04000,50.02700" },
+            { problem: "file_damaged" },
+          ],
         },
       ],
     });
@@ -360,7 +363,7 @@ describe("Map data panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check data" }));
     expect(
       await screen.findByText(
-        "1 pieces are missing or damaged: Overpass tile 7.00000,50.00000,7.04000,50.02700",
+        "2 pieces are missing or damaged: Overpass tile 7.00000,50.00000,7.04000,50.02700; The kept map file is damaged",
       ),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Fetch missing" }));

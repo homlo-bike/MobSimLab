@@ -30,8 +30,8 @@ export interface ImportRun {
     notes?: string[];
     /** How many pieces (Overpass tiles, regions, elevation cells) the import is made of. */
     pieces?: number;
-    /** The pieces no source gave when it ran (English, from the API). */
-    missing?: string[];
+    /** The pieces no source gave when it ran. */
+    missing?: MissingPiece[];
   };
   source: {
     name?: string;
@@ -93,10 +93,24 @@ export interface GeofabrikRegion {
   bboxKm2: number;
 }
 
+/** A piece an import could not get (apps/api geodata.service.ts `MissingPiece`). */
+export interface MissingPiece {
+  piece: "overpass_tile" | "osm_region" | "dem_cell";
+  name: string;
+}
+
+/** What Check data finds missing or damaged (apps/api geodata.service.ts `DataProblem`). */
+export type DataProblem =
+  | ({ problem: "missing" } & MissingPiece)
+  | { problem: "file_missing" }
+  | { problem: "file_damaged" }
+  | { problem: "rows"; table: string; found: number; expected: number }
+  | { problem: "tiles"; found: number; expected: number };
+
 /** What `GET /api/projects/:id/geodata/check` answers: per current import, what is missing or damaged. */
 export interface DataCheck {
   complete: boolean;
-  imports: { kind: ImportRun["kind"]; importId: string; pieces: number | null; problems: string[] }[];
+  imports: { kind: ImportRun["kind"]; importId: string; pieces: number | null; problems: DataProblem[] }[];
 }
 
 /** The calls the Map data panel makes for one project; an interface so tests can fake them. */

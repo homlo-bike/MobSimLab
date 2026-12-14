@@ -61,6 +61,23 @@ export type ImportKind = "osm" | "dem" | "dem_upload";
 export type ImportMethod = "overpass" | "geofabrik" | "upload" | "copernicus" | "geotiff";
 export type ImportStatus = "queued" | "running" | "done" | "failed" | "cancelled";
 
+/**
+ * A piece an import could not get when it ran (`stats.missing`): an Overpass tile ("west,south,east,north"), an
+ * OpenStreetMap region (its name) or an elevation cell (its name). The web app words it in the planner's language.
+ */
+export interface MissingPiece {
+  piece: "overpass_tile" | "osm_region" | "dem_cell";
+  name: string;
+}
+
+/** What Check data finds missing or damaged in a current import, worded by the web app. */
+export type DataProblem =
+  | ({ problem: "missing" } & MissingPiece)
+  | { problem: "file_missing" }
+  | { problem: "file_damaged" }
+  | { problem: "rows"; table: string; found: number; expected: number }
+  | { problem: "tiles"; found: number; expected: number };
+
 /** One import run as the API answers it. */
 export interface ImportRun {
   id: string;
@@ -519,20 +536,22 @@ export class GeodataService implements OnApplicationBootstrap {
    */
   async checkData(actor: ProjectActor, projectId: string) {
     await this.projects.access(actor, projectId, "read");
-    const out: { kind: ImportKind; importId: string; pieces: number | null; problems: string[] }[] = [];
+    const out: { kind: ImportKind; importId: string; pieces: number | null; problems: DataProblem[] }[] = [];
     for (const kind of ["osm", "dem", "dem_upload"] as const) {
       const run = await this.current(projectId, kind);
       if (!run) continue;
       const st = run.stats ?? {};
-      const problems = Array.isArray(st.missing) ? st.missing.map(String) : [];
+      const problems: DataProblem[] = Array.isArray(st.missing)
+        ? (st.missing as MissingPiece[]).map((m) => ({ problem: "missing" as const, ...m }))
+        : [];
       if (kind === "osm") {
         const size = await stat(this.extractPath(projectId, run.id)).then(
           (f) => f.size,
           () => null,
         );
-        if (size === null) problems.push("The kept map file is missing");
+        if (size === null) problems.push({ problem: "file_missing" });
         else if (typeof st.extractBytes === "number" && size !== st.extractBytes)
-          problems.push("The kept map file is damaged");
+          problems.push({ problem: "file_damaged" });
         const rows = (st.rows ?? {}) as Record<string, unknown>;
         for (const table of Object.keys(OSM_TABLES)) {
           if (typeof rows[table] !== "number") continue;
@@ -541,14 +560,13 @@ export class GeodataService implements OnApplicationBootstrap {
             this.db,
           );
           const n = Number(found[0]?.n ?? 0);
-          if (n !== rows[table])
-            problems.push(`Database table ${table}: ${n} of ${String(rows[table])} rows`);
+          if (n !== rows[table]) problems.push({ problem: "rows", table, found: n, expected: rows[table] });
         }
       } else if (typeof st.tiles === "number") {
         const { rows: found } = await sql<{ n: string }>`
           SELECT count(*) AS n FROM geo.dem_tile WHERE import_id = ${run.id}`.execute(this.db);
         const n = Number(found[0]?.n ?? 0);
-        if (n !== st.tiles) problems.push(`Elevation tiles in the database: ${n} of ${st.tiles}`);
+        if (n !== st.tiles) problems.push({ problem: "tiles", found: n, expected: st.tiles });
       }
       out.push({
         kind,
@@ -740,7 +758,8 @@ export class GeodataService implements OnApplicationBootstrap {
               502,
             );
           stats.pieces = (o.regions ?? []).length;
-          if (missingRegions.length) stats.missing = missingRegions.map((r) => `OpenStreetMap region ${r}`);
+          if (missingRegions.length)
+            stats.missing = missingRegions.map((r) => ({ piece: "osm_region", name: r }));
           if (parts.length === 1) await rename(parts[0]!, area);
           else await this.tools.merge(parts, area);
           stamps.sort();
@@ -826,7 +845,9 @@ export class GeodataService implements OnApplicationBootstrap {
       cachedTiles: fetched.cachedTiles,
       downloadBytes: fetched.bytes,
       pieces: fetched.tiles + fetched.missing.length,
-      ...(fetched.missing.length ? { missing: fetched.missing.map((b) => `Overpass tile ${b}`) } : {}),
+      ...(fetched.missing.length
+        ? { missing: fetched.missing.map((b) => ({ piece: "overpass_tile", name: b })) }
+        : {}),
     });
     await this.mark(run.id, { progress: { step: "merge" } });
     const sorted: string[] = [];
@@ -970,7 +991,7 @@ export class GeodataService implements OnApplicationBootstrap {
         tiles,
         pixels,
         pieces: cells.length,
-        ...(missing.length ? { missing: missing.map((c) => `Elevation cell ${c}`) } : {}),
+        ...(missing.length ? { missing: missing.map((c) => ({ piece: "dem_cell", name: c })) } : {}),
       },
       // A grid partly from the fallback carries the fallback's (lower) accuracy, as mixed heights do (C-09).
       { ...(fallbackCells ? TERRAIN_TILES_SOURCE : TERRAIN_SOURCE), retrievedAt: new Date().toISOString() },
