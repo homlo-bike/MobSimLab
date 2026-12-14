@@ -14,6 +14,7 @@ import { formatLength } from "../features/street-lines/geojson";
 import { sweptChecks, sweptInput, sweptTiles } from "../features/street-lines/swept";
 import type { SweptOutput } from "../features/street-setup/lanes";
 import { depotRules, lineVehicle } from "../features/depots/model";
+import { type FleetHomes, type FleetInput, homeChecks, homeCheckText } from "../features/depots/fleetHomes";
 import { shownDay, streetWeekday } from "../features/timetables/dayTypes";
 import { DAY_TYPES } from "../workspace/calendar";
 import {
@@ -105,6 +106,8 @@ export interface DesignCheckFns {
   railwayDoc: Network | null;
   railway: () => Promise<{ findings: RawFinding[]; notes: string[] } | null>;
   depots: () => Promise<{ name: string; id: string; issues: { severity: string; message: string }[] }[]>;
+  /** The Vehicle homes step for the street lines and depots (the Checks panel's Vehicle homes), or null. */
+  fleetHomes?: () => Promise<{ input: FleetInput; homes: FleetHomes } | null>;
   swept: (tiles: string[], input: ReturnType<typeof sweptInput>) => Promise<SweptOutput>;
 }
 
@@ -174,8 +177,17 @@ async function streetFindings(
   const notes: string[] = [];
   let tiles = 0;
   for (const line of ask.line ? [pickLine(lines, ask.line)] : lines) {
-    // A line with no points yet is not a problem of the project, as in the panel.
-    if (!line.view || line.view.points.length === 0) continue;
+    // A line with no points: an empty line left behind, as the Checks panel lists it.
+    if (!line.view || line.view.points.length === 0) {
+      findings.push({
+        part: "street_lines",
+        about: line.name || tNow("street.untitled"),
+        ...(line.id ? { id: line.id } : {}),
+        severity: "warning",
+        text: tNow("checks.emptyLine", { name: line.name || tNow("street.untitled") }),
+      });
+      continue;
+    }
     for (const c of [...serviceChecks(line), ...lineChecks(line.view)]) findings.push(fromLineCheck(line, c));
     if (!ask.swept || line.view.legs.length === 0) continue;
     const keys = sweptTiles(line.view);
@@ -245,10 +257,17 @@ export async function designChecks(
         rule: "stop_spacing",
       });
   }
-  if (parts.has("depots"))
+  if (parts.has("depots")) {
     for (const d of await fns.depots())
       for (const i of d.issues)
         raw.push({ part: "depots", about: d.name, id: d.id, severity: i.severity, text: i.message });
+    // Vehicle homes, as the Checks panel lists them: a line whose vehicles find no depot (every depot that fits
+    // is full…), a chosen depot that fails a check, a line split over depots.
+    const fleet = await fns.fleetHomes?.();
+    if (fleet)
+      for (const c of homeChecks(fleet.input, fleet.homes))
+        raw.push({ part: "depots", about: c.name, severity: c.severity, text: homeCheckText(c, tNow) });
+  }
 
   const settings = checkSettingsFrom(prefs);
   const found = new Map<string, number>();

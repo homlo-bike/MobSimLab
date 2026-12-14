@@ -98,4 +98,6 @@ export const workspaceUiId = {
   "settings.server.connect": "Hubungkan",
   "settings.server.note":
     "Aplikasi memeriksa server dan bertanya sebelum beralih. Proyek di komputer ini tetap di sini: pindahkan dengan menyimpannya sebagai file .mslab. Anda bisa kembali di Pengaturan aplikasi (⌘, atau Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

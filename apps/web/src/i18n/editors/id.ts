@@ -1388,6 +1388,7 @@ export const editorsId = {
   "kit.valuesFrom": "Nilai dari asumsi plugin {plugin} ({context}).",
   "kit.keptHere": "Gambar disimpan di perangkat ini.",
   "cable.defaultName": "Kereta gantung 1",
+  "cable.lineN": "Kereta gantung {n}",
   "cable.plugin": "Kereta gantung",
   "cable.engineFailed": "Kit kereta gantung tidak dapat dimulai: {error}",
   "cable.starting": "Memulai kit kereta gantung…",

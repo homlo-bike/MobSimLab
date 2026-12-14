@@ -1,3 +1,4 @@
+import { ScenarioField } from "../scenarios/ScenarioField";
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useEngineValue } from "../../shell/useEngineValue";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -527,6 +528,7 @@ export function DepotEditor({
               ✕
             </button>
           </div>
+          <ScenarioField object={{ kind: "depots", list: "depots", key: selected.id }} className="mt-0" />
           <fieldset>
             <legend className="font-medium">{t("depot.modes")}</legend>
             <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">

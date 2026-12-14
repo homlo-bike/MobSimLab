@@ -1325,15 +1325,10 @@ export function StreetLineEditor({
       });
     // Opening the tool is not a change; the first state after opening is only saved for a new drawing, for a
     // line that was never routed (one made from an imported GTFS route), or for a line saved before routes had
-    // a fingerprint or before routes were drawn in their lane (routed again on opening, and saved so it opens as
-    // saved from then on).
-    if (
-      first &&
-      initial !== null &&
-      initial.view.points.length > 0 &&
-      initial.routedWith &&
-      !beforeLanes(initial.view)
-    ) {
+    // a fingerprint (routed again on opening, and saved so it opens as saved from then on). A line saved before
+    // routes were drawn in their lane is drawn in its lane on opening but saved only with the planner's first
+    // change (O17, Homlo 14 Dec: "Save only on my first edit").
+    if (first && initial !== null && initial.view.points.length > 0 && initial.routedWith) {
       openedAs.current = line;
       return;
     }
@@ -1353,7 +1348,7 @@ export function StreetLineEditor({
   // too, not only the planner's changes. A route with parts still missing never replaces a fuller one.
   useEffect(() => {
     const before = savedRoute.current;
-    const better = before && (routesMore(view, before) || (beforeLanes(before) && !beforeLanes(view)));
+    const better = before && routesMore(view, before);
     if (!lastKey.current || lastKey.current !== savedKey || !better) return;
     savedRoute.current = view;
     saveTo.current?.({ ...(JSON.parse(lastKey.current) as Omit<SavedStreetLine, "view">), view });
@@ -1477,6 +1472,7 @@ export function StreetLineEditor({
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
+      lineId={initial?.id ?? null}
       {...(lineNote ? { lineNote } : {})}
       lineColor={color}
       brtLayout={brtLayout}

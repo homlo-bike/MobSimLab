@@ -1426,6 +1426,7 @@ export const editorsZu = {
   "kit.valuesFrom": "Amanani avela emicabangweni yesengezo se-{plugin} ({context}).",
   "kit.keptHere": "Umdwebo ugcinwa kule divayisi.",
   "cable.defaultName": "Imoto yentambo 1",
+  "cable.lineN": "Imoto yentambo {n}",
   "cable.plugin": "imoto yentambo",
   "cable.engineFailed": "Ikhithi yemoto yentambo ayiqalanga: {error}",
   "cable.starting": "Iqala ikhithi yemoto yentambo…",

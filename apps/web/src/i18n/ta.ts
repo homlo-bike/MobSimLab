@@ -1,3 +1,6 @@
+import { demandSimpleTa } from "./demand-simple/ta";
+import { scenariosUiTa } from "./scenarios-ui/ta";
+import { prefsPagesTa } from "./prefs-pages/ta";
 import { roadTa } from "./road/ta";
 import { adviceTa } from "./advice/ta";
 import { calendarTa } from "./calendar/ta";
@@ -670,5 +673,8 @@ export const ta: Messages = {
   ...mapLayersTa,
   ...otherProjectsTa,
   ...storyTa,
+  ...demandSimpleTa,
+  ...scenariosUiTa,
+  ...prefsPagesTa,
   ...pluginAdminTa,
 };

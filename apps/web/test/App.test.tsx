@@ -537,12 +537,7 @@ describe("project workspace", () => {
       within(costParts)
         .getAllByRole("button")
         .map((x) => x.textContent),
-    ).toEqual([
-      "Overview",
-      "Construction by type",
-      "Yearly operating cost",
-      "Prices and unit costs",
-    ]);
+    ).toEqual(["Overview", "Construction by type", "Yearly operating cost", "Prices and unit costs"]);
     expect(within(costParts).getByRole("button", { name: "Overview" }).getAttribute("aria-current")).toBe(
       "true",
     );
@@ -748,6 +743,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/preferences`);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Demand and traffic" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Running time in traffic" })[0]!);
     const mixed = await screen.findByLabelText("In a main road's general traffic");
     expect((mixed as HTMLInputElement).value).toBe("25");
     expect(screen.getByText("Assumption library: 8 %")).toBeTruthy();
@@ -786,6 +782,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/preferences`);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Demand and traffic" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Road simulation" })[0]!);
     const share = await screen.findByLabelText(
       "Traffic outside the morning and evening peaks, as a share of each street's peak",
     );
@@ -856,6 +853,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/preferences`);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Network design" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Switches" })[0]!);
     const section = await screen.findByRole("region", { name: "Switches" });
     const r50 = within(section).getByRole("checkbox", { name: /turnout R 50 m/ }) as HTMLInputElement;
     // The library's tram default stays in use.
@@ -893,6 +891,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/preferences`);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Assumptions" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "All parameters" })[0]!);
     const params = await screen.findByRole("region", { name: "All parameters" });
     expect((within(params).getByLabelText("Group") as HTMLSelectElement).value).toBe("Modes");
     const dwell = within(params).getByLabelText("Dwell time at a stop") as HTMLInputElement;
@@ -962,6 +961,7 @@ describe("project workspace", () => {
     window.history.replaceState(null, "", `/projects/${P1}/preferences`);
     render(<App />);
     fireEvent.click(await screen.findByRole("button", { name: "Assumptions" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Assumptions report" })[0]!);
     const report = await screen.findByRole("region", { name: "Assumptions report" });
     await within(report).findByRole("button", { name: "Download CSV" });
     // The project uses trams: dwell time shows for all modes and for trams, the tram value marked as changed.

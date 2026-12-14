@@ -1397,6 +1397,7 @@ export const editorsPt = {
   "kit.valuesFrom": "Os valores vêm das premissas do módulo {plugin} ({context}).",
   "kit.keptHere": "O desenho fica guardado neste dispositivo.",
   "cable.defaultName": "Teleférico 1",
+  "cable.lineN": "Teleférico {n}",
   "cable.plugin": "teleférico",
   "cable.engineFailed": "O kit de teleférico não iniciou: {error}",
   "cable.starting": "Iniciando o kit de teleférico…",

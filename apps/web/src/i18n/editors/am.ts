@@ -1333,6 +1333,7 @@ export const editorsAm = {
   "kit.valuesFrom": "እሴቶቹ ከ {plugin} ተሰኪው ግምቶች ናቸው ({context})።",
   "kit.keptHere": "ስዕሉ በዚህ መሣሪያ ላይ ይቀመጣል።",
   "cable.defaultName": "የኬብል መኪና 1",
+  "cable.lineN": "የኬብል መኪና {n}",
   "cable.plugin": "የኬብል መኪና",
   "cable.engineFailed": "የኬብል መኪና ኪቱ አልጀመረም፦ {error}",
   "cable.starting": "የኬብል መኪና ኪቱን በማስጀመር ላይ…",

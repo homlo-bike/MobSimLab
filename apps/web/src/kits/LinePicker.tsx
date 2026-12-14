@@ -1,4 +1,5 @@
 import { useI18n } from "../i18n/i18n";
+import { ScenarioField } from "../features/scenarios/ScenarioField";
 import type { LonLat } from "./types";
 
 /** What a plugin editor needs for its line list (ferry, cable car: several lines per project). */
@@ -83,6 +84,7 @@ export function LinePicker({
           {t("street.deleteLine")}
         </button>
       </div>
+      <ScenarioField object={{ kind: "plugin-lines", list: "tools", key: current }} className="mt-0" />
     </div>
   );
 }

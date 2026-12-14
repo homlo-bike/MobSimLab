@@ -1423,6 +1423,7 @@ export const editorsDe = {
   "kit.valuesFrom": "Die Werte stammen aus den Annahmen des Plugins {plugin} ({context}).",
   "kit.keptHere": "Die Zeichnung wird auf diesem Gerät gespeichert.",
   "cable.defaultName": "Seilbahn 1",
+  "cable.lineN": "Seilbahn {n}",
   "cable.plugin": "Seilbahn",
   "cable.engineFailed": "Das Seilbahn-Kit ist nicht gestartet: {error}",
   "cable.starting": "Seilbahn-Kit wird gestartet…",

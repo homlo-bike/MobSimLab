@@ -171,10 +171,23 @@ const LINE_OPACITY: Record<string, number> = {
   "st-bridges": 1,
 };
 
-/** Purpose: add the street layout's sources and layers when missing. Side effects: adds them to the map. */
-export function ensureStreetLayout(map: MapLibreMap): void {
+/** The street lines' one colour where the transit priority colours are not shown (outside the GIS tab, O23). */
+export const PLAIN_STREET_COLOR = "#cbd5e1";
+/** The street line layers coloured by transit priority. */
+const PRIORITY_LAYERS = ["st-tunnels", "st-streets", "st-bridges"] as const;
+
+/**
+ * Purpose: add the street layout's sources and layers when missing, the street lines coloured by transit priority,
+ * or in one quiet grey with `plain` (map tabs without the priority legend, O23). Side effects: adds them to the map,
+ * or sets the street lines' colour when they are there.
+ */
+export function ensureStreetLayout(map: MapLibreMap, plain = false): void {
   for (const id of SOURCES) if (!map.getSource(id)) map.addSource(id, { type: "geojson", data: EMPTY });
-  if (map.getLayer("st-streets")) return;
+  const color = plain ? PLAIN_STREET_COLOR : STREET_COLOR;
+  if (map.getLayer("st-streets")) {
+    for (const id of PRIORITY_LAYERS) if (map.getLayer(id)) map.setPaintProperty(id, "line-color", color);
+    return;
+  }
   const add = (spec: Record<string, unknown>) => {
     if (!map.getLayer(spec.id as string)) map.addLayer(spec as never);
   };
@@ -250,7 +263,7 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     ...linesFrom,
     filter: ["get", "tunnel"],
     layout: lineLayout,
-    paint: { "line-color": STREET_COLOR, "line-width": lineWidth(0), "line-opacity": TUNNEL_OPACITY },
+    paint: { "line-color": color, "line-width": lineWidth(0), "line-opacity": TUNNEL_OPACITY },
   });
   add({
     id: "st-lanes-tunnel",
@@ -285,7 +298,7 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     ...linesFrom,
     filter: ground,
     layout: lineLayout,
-    paint: { "line-color": STREET_COLOR, "line-width": lineWidth(0), "line-opacity": 0.95 },
+    paint: { "line-color": color, "line-width": lineWidth(0), "line-opacity": 0.95 },
   });
   add({
     id: "st-junctions",
@@ -333,7 +346,7 @@ export function ensureStreetLayout(map: MapLibreMap): void {
     ...linesFrom,
     filter: bridge,
     layout: lineLayout,
-    paint: { "line-color": STREET_COLOR, "line-width": lineWidth(0), "line-opacity": 1 },
+    paint: { "line-color": color, "line-width": lineWidth(0), "line-opacity": 1 },
   });
   // A dark band under the bridge's junctions and lanes: their fills cover its middle, so only the outer edge shows.
   add({
