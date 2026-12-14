@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeodataApi, GeodataStatus } from "../src/features/geodata/api";
 import { ImportsWatcher } from "../src/features/geodata/ImportsWatcher";
 import type { PopulationApi, PopulationLayer, PopulationOverview } from "../src/features/population/api";
-import { JobsBar, JobsProvider } from "../src/shell/jobs";
+import { JobLines, JobsProvider } from "../src/shell/jobs";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import type { FetchedClimate, MonthClimate } from "../src/workspace/climate";
 import { ClimateKeeper } from "../src/workspace/ClimateKeeper";
@@ -33,7 +33,9 @@ describe("bar at the bottom of the project", () => {
     render(
       <JobsProvider>
         <ImportsWatcher api={geodata} population={population} />
-        <JobsBar />
+        <ol>
+          <JobLines />
+        </ol>
       </JobsProvider>,
     );
     const bar = await screen.findByRole("progressbar", { name: "WorldPop 2025" });
@@ -88,7 +90,9 @@ describe("bar at the bottom of the project", () => {
           onPreferences={onPreferences}
           fetcher={fetcher}
         />
-        <JobsBar />
+        <ol>
+          <JobLines />
+        </ol>
       </JobsProvider>,
     );
     expect(await screen.findByRole("progressbar", { name: "Climate" })).toBeTruthy();

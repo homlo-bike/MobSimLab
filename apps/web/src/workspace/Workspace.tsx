@@ -102,7 +102,7 @@ import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
 import { customRulesFrom } from "./customRules";
-import { JobsBar, JobsProvider } from "../shell/jobs";
+import { JobsProvider } from "../shell/jobs";
 import { ConsoleNotice, MessageConsole } from "../shell/messageConsole";
 import { asLayerStack, isOn, type LayerStack } from "../map/layerStack";
 import { LayerStackContext } from "../map/layerStackContext";
@@ -2177,7 +2177,6 @@ export function Workspace({
       )}
       {/* On the tabs without a map, the message console sits at the bottom of the page. */}
       {!onMap && <MessageConsole comments={consoleComments} agentChat={agentChat} />}
-      <JobsBar />
       {bottomTabs}
       {touring && <Tour steps={PROJECT_TOUR} onTab={onTab} onClose={() => setTouring(false)} />}
       {commentsOf && project && (
@@ -2216,7 +2215,7 @@ export function Workspace({
               <JobsProvider key={projectId}>
                 <SimulationFindingsProvider>
                   <LiveSelectionContext.Provider value={setSelected}>{body}</LiveSelectionContext.Provider>
-                  {/* The tabs' calculations show in the bar at the bottom whichever tab is open. */}
+                  {/* The tabs' calculations show in the message console whichever tab is open. */}
                   <CalcJob projectId={projectId} />
                   {/* The agents in the project read the checks and console messages this page shows. */}
                   {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AreaPolygon } from "../src/features/area/api";
 import { weatherPeriods } from "../src/features/calendar-run/model";
 import { variantShares, weatherSettings } from "../src/features/calendar-run/weather";
-import { JobsBar, JobsProvider } from "../src/shell/jobs";
+import { JobLines, JobsProvider } from "../src/shell/jobs";
 import type { FetchedClimate, MonthClimate, ProjectClimate } from "../src/workspace/climate";
 import { ClimateKeeper } from "../src/workspace/ClimateKeeper";
 import { ClimateSection } from "../src/workspace/ClimateSection";
@@ -172,7 +172,9 @@ describe("climate zones in the project", () => {
             onPreferences={setPrefs}
             fetcher={fetcher}
           />
-          <JobsBar />
+          <ol>
+            <JobLines />
+          </ol>
         </JobsProvider>
       );
     }

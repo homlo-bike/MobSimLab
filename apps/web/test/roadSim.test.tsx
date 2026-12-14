@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DepotReports, SavedDepot } from "../src/features/depots/types";
 import { projectRoadRuns } from "../src/features/road-sim/api";
@@ -22,6 +22,7 @@ import { paramValue } from "../src/features/costs/params";
 import { DEFAULT_TIMING } from "../src/features/street-lines/modes";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import type { LegView, LineView, PointView } from "../src/features/street-lines/types";
+import { renderWithJobs } from "./withJobs";
 
 // The depot layout WebAssembly module is not needed: the tests pass their own engine.
 vi.mock("../src/features/depots/engine", () => ({ loadDepotEngine: vi.fn() }));
@@ -314,7 +315,7 @@ describe("road results: cars and conflicts", () => {
   const total = { car_km: 1520, fuel_kg: 98.4, co2_kg: 311.2, nox_g: 420, pm_g: 61 };
 
   it("lists the cars' fuel and emissions for the network and its streets, and names the class", () => {
-    render(
+    renderWithJobs(
       <CarEmissionsTable
         emissions={{
           model: "HBEFA4/PC_petrol_Euro-4",
@@ -336,7 +337,7 @@ describe("road results: cars and conflicts", () => {
 
   it("lists the conflicts by kind and place, and shows a place on the map", () => {
     const onShow = vi.fn();
-    render(
+    renderWithJobs(
       <ConflictsTable
         names={new Map([[0, "Bus 1"]])}
         onShow={onShow}

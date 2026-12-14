@@ -156,8 +156,8 @@ export function CalcJob({ projectId }: { projectId: string }) {
 }
 
 /**
- * Purpose: one progress bar for the calculations the tabs make from the railway: the step number, what is
- * being worked out now, about how long is left, and Cancel. It counts steps; the time is the last
+ * Purpose: the calculations the tabs make from the railway as one line of the message console: the step number,
+ * what is being worked out now, about how long is left, and Cancel. It counts steps; the time is the last
  * calculation's.
  */
 export function CalcProgressBar({ projectId, onCancel }: { projectId: string; onCancel?: () => void }) {
@@ -165,17 +165,15 @@ export function CalcProgressBar({ projectId, onCancel }: { projectId: string; on
   const text = useCalcText(projectId, p);
   if (!p.running.length) return null;
   return (
-    <div data-calc-progress="">
-      <JobProgress
-        label={text.label}
-        step={text.step}
-        index={Math.min(p.done + 1, p.total)}
-        steps={p.total}
-        fraction={null}
-        onCancel={onCancel}
-        jobKey={JOB_KEY}
-      />
-    </div>
+    <JobProgress
+      label={text.label}
+      step={text.step}
+      index={Math.min(p.done + 1, p.total)}
+      steps={p.total}
+      fraction={null}
+      onCancel={onCancel}
+      jobKey={JOB_KEY}
+    />
   );
 }
 

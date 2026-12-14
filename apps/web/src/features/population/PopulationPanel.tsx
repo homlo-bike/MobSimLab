@@ -2,7 +2,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatInt, useI18n } from "../../i18n/i18n";
-import { JobProgress } from "../../shell/JobProgress";
+import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
 import type {
   Confidence,
   LatticeView,
@@ -192,7 +192,7 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
   const body = (
     <div className="flex flex-col gap-5 border-t border-slate-200 px-4 pt-5 pb-6 md:px-5">
       <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
-      <ConsoleLine kind="system" source={t("pop.title")} text={busy ? t("pop.busy") : null} />
+      <ConsoleBusy label={t("pop.title")} step={busy ? t("pop.busy") : null} />
       {content}
     </div>
   );
@@ -633,7 +633,7 @@ function CompareSection({
           </button>
         )}
       </div>
-      {loading && <p role="status">{t("pop.busy")}</p>}
+      <ConsoleBusy label={t("pop.title")} step={loading ? t("pop.busy") : null} />
       <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
       {shown && (
         <figure className="text-xs">
