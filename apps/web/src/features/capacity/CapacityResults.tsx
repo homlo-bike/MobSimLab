@@ -16,6 +16,7 @@ import {
 import { pickStreetParams } from "./loadPlans";
 import type { LineLoad } from "./loads";
 import { STREET_RUN_DEFAULTS, type StopResult, type StreetLineResult, TRAFFIC_FACTOR } from "./streetRun";
+import { NotRunChecks } from "./NotRunChecks";
 import { LoadMetrics, StopQueues, StreetCard } from "./SystemResults";
 import type { CapacityParams, CapacityRun as Run, LineInfo, Point } from "./types";
 
@@ -51,6 +52,7 @@ export function RunResults({
           })}
         </p>
       </div>
+      <NotRunChecks lines={shownLines} />
       {shownLines.map((l) => (
         <LineCard key={l.info.id} line={l} limit={limit} load={loads[`rail:${l.info.id}`]} />
       ))}
