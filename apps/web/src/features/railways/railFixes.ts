@@ -182,6 +182,28 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
         }
       : {};
   };
+  // From the corner point nearest the finding on; a track without corner points changes as a whole.
+  const levelFix = (level: Level): CheckFix[] => {
+    if (!track) return [];
+    const nearest = nearestPoint(track, i.at, a.local);
+    return [
+      {
+        label: level === "elevated" ? tx.makeElevated : tx.makeUnderground,
+        run: () => {
+          if (nearest < 0)
+            a.setDoc({
+              ...a.doc,
+              tracks: a.doc.tracks.map((t) => (t.id === track.id ? { ...t, level } : t)),
+            });
+          else
+            a.setDoc(
+              withPoints(a.doc, track.id, (ps) => ps.map((p, j) => (j === nearest ? { ...p, level } : p))),
+            );
+          a.select({ id: track.id, ...(nearest >= 0 ? { pi: nearest } : {}) });
+        },
+      },
+    ];
+  };
   switch (key) {
     case "rail.alignment.radius_below_minimum": {
       const min = metresArg(i.msg, "minimum");
@@ -222,33 +244,14 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
     case "rail.terrain.design_steep":
       return track ? { fixes: [{ label: tx.showSteepest, run: () => a.showIssue(i.at, track.id) }] } : {};
     case "rail.terrain.street_track_above":
-    case "rail.terrain.street_track_below": {
-      if (!track) return {};
-      const level: Level = key.endsWith("above") ? "elevated" : "underground";
-      const nearest = nearestPoint(track, i.at, a.local);
-      return {
-        fixes: [
-          {
-            label: level === "elevated" ? tx.makeElevated : tx.makeUnderground,
-            run: () => {
-              // From the corner point nearest the stretch on; a track without corner points changes as a whole.
-              if (nearest < 0)
-                a.setDoc({
-                  ...a.doc,
-                  tracks: a.doc.tracks.map((t) => (t.id === track.id ? { ...t, level } : t)),
-                });
-              else
-                a.setDoc(
-                  withPoints(a.doc, track.id, (ps) =>
-                    ps.map((p, j) => (j === nearest ? { ...p, level } : p)),
-                  ),
-                );
-              a.select({ id: track.id, ...(nearest >= 0 ? { pi: nearest } : {}) });
-            },
-          },
-        ],
-      };
-    }
+      return { fixes: levelFix("elevated") };
+    case "rail.terrain.street_track_below":
+      return { fixes: levelFix("underground") };
+    case "rail.street.mode_no_crossing_street":
+    case "rail.street.mode_no_crossing_path":
+    case "rail.street.motorway":
+    case "rail.street.third_rail":
+      return { fixes: [...levelFix("elevated"), ...levelFix("underground")] };
     case "rail.terrain.station_street_falls":
       return { advice: tx.adviceStationGround };
     case "rail.track.open_start":
@@ -303,6 +306,7 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
       return { advice: tx.adviceJoinStorage };
     case "rail.track.joins_other_gauge":
       return { advice: tx.adviceSameGauge };
+    case "rail.existing.other_system":
     case "rail.track.joins_other_system_track":
     case "rail.track.joins_other_system_switch":
     case "rail.track.joins_other_system_station": {

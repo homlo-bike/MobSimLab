@@ -203,4 +203,12 @@ describe("fixes of the railway checks", () => {
     g.fixes![0]!.run();
     expect(b.remove).toHaveBeenCalledWith(id);
   });
+
+  it("offers to take the track over or under a street it may not cross on the level", () => {
+    const a = actions(drawing());
+    const f = railIssueFix(issue("rail.street.motorway", { name: "M5" }, [0.2, 0.05]), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Make elevated", "Make underground"]);
+    f.fixes![1]!.run();
+    expect((a.setDoc.mock.calls[0]![0] as Network).tracks[0]!.points[1]!.level).toBe("underground");
+  });
 });
