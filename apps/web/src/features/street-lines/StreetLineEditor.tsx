@@ -138,7 +138,6 @@ const NO_SURROUNDINGS: RouteSurroundings = { setups: "", delays: "", gates: "", 
 const HINTS: Record<Tool, MessageKey> = {
   select: "street.hint.select",
   add: "street.hint.add",
-  pan: "rail.hint.pan",
   depot: "street.hint.depot",
 };
 
@@ -1167,9 +1166,7 @@ export function StreetLineEditor({
   }, [map, run, setNote]);
 
   useEffect(() => {
-    if (map)
-      map.getCanvas().style.cursor =
-        tool === "add" || tool === "depot" ? "crosshair" : tool === "pan" ? "grab" : "";
+    if (map) map.getCanvas().style.cursor = tool === "add" || tool === "depot" ? "crosshair" : "";
   }, [map, tool]);
 
   // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
@@ -1222,7 +1219,7 @@ export function StreetLineEditor({
     return () => markers.forEach((m) => m.remove());
   }, [map, view, selected, color, tool, run, depotId, full]);
 
-  // Keyboard: V, P, H and D pick tools; Delete removes the selected point; Escape stops what is going on.
+  // Keyboard: V, P and D pick tools; Delete removes the selected point; Escape stops what is going on.
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (typingKey(ev)) return;
@@ -1231,13 +1228,12 @@ export function StreetLineEditor({
       const key = ev.key.toLowerCase();
       if (key === "v") setTool("select");
       else if (key === "p") setTool("add");
-      else if (key === "h") setTool("pan");
       else if (key === "d") pickTool("depot");
       else if ((ev.key === "Delete" || ev.key === "Backspace") && sel !== null) {
         run((e) => e.deletePoint(sel));
         setSelected(null);
       } else if (ev.key === "Escape") {
-        // First stop what is going on (adding points, placing the depot, panning), then clear the selection.
+        // First stop what is going on (adding points, placing the depot), then clear the selection.
         if (latest.current.tool !== "select") setTool("select");
         else setSelected(null);
       }
@@ -1515,7 +1511,7 @@ export function StreetLineEditor({
 
   return (
     <>
-      <ToolPalette tool={tool} onTool={pickTool} />
+      <ToolPalette map={map} tool={tool} onTool={pickTool} />
       <StreetConsoleMessages
         source={source}
         hint={t(HINTS[tool])}

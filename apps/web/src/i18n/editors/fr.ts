@@ -207,6 +207,8 @@ export const editorsFr = {
   "rail.system": "Système ferroviaire",
   "rail.station": "Station",
   "rail.stationName": "Nom de la station",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} voie",
   "rail.tracksCount.other": "{count} voies",
   "rail.edges.one": "{count} bord de quai",
@@ -277,6 +279,12 @@ export const editorsFr = {
   "rail.kind.doubleJunction": "Bifurcation double",
   "rail.positionAlong": "Position le long de la voie",
   "rail.otherSide": "Autre côté",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Inverser",
   "rail.mirror": "Symétrie",
   "rail.diamonds": "Traversées",
@@ -401,6 +409,15 @@ export const editorsFr = {
     "Cliquez sur une voie pour placer un aiguillage (double bifurcation sur voie double), puis dessinez la branche.",
   "rail.hint.branch":
     "Dessinez maintenant la branche du nouvel aiguillage : cliquez là où elle va, double-cliquez pour terminer. Cliquez de nouveau sur la même voie pour placer un autre aiguillage ; Échap garde l'aiguillage sans branche.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Tronçons à voie unique",
   "rail.single.add": "Ajouter un tronçon à voie unique",
   "rail.single.from": "de (m)",
@@ -476,10 +493,10 @@ export const editorsFr = {
   "rail.tool.changeover": "Changement de système",
   "rail.tool.pan": "Déplacer la carte",
   "rail.tool.line": "Créer une ligne",
-  "rail.tool.takeover": "Reprendre une voie existante",
+  "rail.tool.takeover": "Voie OSM",
   "rail.hint.takeover":
     "Les voies ferrées existantes de la zone du projet sont affichées. Cliquez sur une ligne pour l'exclure ou la reprendre, puis reprenez-les dans le panneau.",
-  "rail.takeover.title": "Reprendre une voie existante",
+  "rail.takeover.title": "Voie OSM",
   "rail.takeover.loading": "Lecture des voies ferrées de la zone du projet…",
   "rail.takeover.noImport":
     "Le projet n'a pas encore d'import OpenStreetMap. Importez d'abord les données cartographiques de la zone du projet.",
@@ -501,6 +518,8 @@ export const editorsFr = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposé d'après OSM, par ligne",
   "rail.takeover.clickHint": "Cliquez sur une ligne de la carte pour l'exclure ou la reprendre.",
+  "rail.takeover.selectAll": "Tout sélectionner",
+  "rail.takeover.unselectAll": "Tout désélectionner",
   "rail.takeover.more": "Non listées : {count} lignes de plus (toutes affichées sur la carte).",
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
@@ -549,6 +568,10 @@ export const editorsFr = {
   "rail.edit.splitOnRamp": "Une voie ne peut pas être coupée sur une rampe entre deux niveaux.",
   "rail.edit.splitInSwitch":
     "Une voie ne peut pas être coupée à moins de 5 m d'un aiguillage ou d'une communication.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Une voie ne peut pas être coupée à moins de 5 m d'un tronçon à voie unique.",
   "rail.edit.joinNoEnds": "Ces voies ne se rejoignent pas bout à bout.",
   "rail.edit.joinTrackCount":

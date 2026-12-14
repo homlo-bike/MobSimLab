@@ -1,0 +1,36 @@
+import type { layoutEn } from "./en";
+
+/** it messages of the reworked project layout; see ./en.ts. */
+export const layoutIt: Record<keyof typeof layoutEn, string> = {
+  "layout.story": "Modalità racconto",
+  "layout.storyExit": "Esci dalla modalità racconto",
+  "layout.street.create": "Crea linea",
+  "layout.street.close": "Annulla linea",
+  "layout.rail.split": "Dividi binario",
+  "layout.rail.join": "Unisci binari",
+  "layout.rail.selectFirst": "Seleziona prima un binario",
+  "layout.rail.hint.split": "Fai clic sul binario dove dividerlo.",
+  "layout.rail.joined": "I binari sono uniti nel binario {a}.",
+  "layout.rail.changeoverOnEnd":
+    "Un cambio di sistema va su un’estremità di binario: fai clic sull’estremità di un binario.",
+  "layout.setup.latchHint": "Clic per selezionare, ancora clic per deselezionare.",
+  "layout.reg.searchButton": "Cerca",
+  "layout.reg.searching": "Ricerca di «{query}»…",
+  "layout.acc.osmTitle": "Luoghi da OpenStreetMap",
+  "layout.acc.osmHint": "Scegli quali tipi di luogo contano come opportunità.",
+  "layout.acc.pointsTitle": "I tuoi punti",
+  "layout.acc.pointsHint": "Aggiungi luoghi che mancano nella mappa, con cosa sono.",
+  "layout.acc.addPoint": "Aggiungi punto",
+  "layout.acc.placing": "Fai clic sul luogo sulla mappa.",
+  "layout.acc.newPoint": "Nuovo punto",
+  "layout.acc.category": "Che cos’è",
+  "layout.acc.description": "Descrizione",
+  "layout.acc.savePoint": "Salva",
+  "layout.acc.removePoint": "Rimuovi {name}",
+  "layout.acc.cat.health": "Salute",
+  "layout.acc.cat.education": "Istruzione",
+  "layout.acc.cat.work": "Lavoro",
+  "layout.acc.cat.shopping": "Acquisti",
+  "layout.acc.cat.leisure": "Tempo libero",
+  "layout.acc.cat.other": "Altro",
+};

@@ -205,6 +205,8 @@ export const editorsHa = {
   "rail.system": "Tsarin dogo",
   "rail.station": "Tasha",
   "rail.stationName": "Sunan tasha",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "dogo {count}",
   "rail.tracksCount.other": "dogo {count}",
   "rail.edges.one": "gefen dandamali {count}",
@@ -273,6 +275,12 @@ export const editorsHa = {
   "rail.kind.doubleJunction": "Mahaɗa biyu",
   "rail.positionAlong": "Wuri a kan dogo",
   "rail.otherSide": "Ɗayan gefe",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Juya alƙibla",
   "rail.mirror": "Madubi",
   "rail.diamonds": "Mahaɗar lu'u-lu'u",
@@ -392,6 +400,15 @@ export const editorsHa = {
   "rail.hint.turnout": "Danna dogo don sanya makunni (mahaɗa biyu a kan dogo biyu), sannan zana reshe.",
   "rail.hint.branch":
     "Yanzu zana reshen sabon mai sauya hanya: danna inda yake zuwa, danna sau biyu don gamawa. Sake danna layin dogo ɗaya don saka wani mai sauya hanya; Esc yana barin mai sauya hanya ba tare da reshe ba.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Sassan layin dogo guda",
   "rail.single.add": "Ƙara sashen layin dogo guda",
   "rail.single.from": "daga (m)",
@@ -459,10 +476,10 @@ export const editorsHa = {
   "rail.tool.changeover": "Sauya tsari",
   "rail.tool.pan": "Matsar da taswira",
   "rail.tool.line": "Ƙirƙiri layin sabis",
-  "rail.tool.takeover": "Karɓi layin dogo da ke akwai",
+  "rail.tool.takeover": "Layin dogo na OSM",
   "rail.hint.takeover":
     "Ana nuna layukan dogo da ke akwai a yankin aikin. Danna layi don cire shi ko sa shi, sannan karɓe su a fanel.",
-  "rail.takeover.title": "Karɓi layin dogo da ke akwai",
+  "rail.takeover.title": "Layin dogo na OSM",
   "rail.takeover.loading": "Ana karanta layukan dogo na yankin aikin…",
   "rail.takeover.noImport":
     "Aikin bai shigo da bayanan OpenStreetMap ba tukuna. Fara shigo da bayanan taswirar yankin aikin.",
@@ -484,6 +501,8 @@ export const editorsHa = {
   "rail.takeover.mode": "Yanayi",
   "rail.takeover.modeFromOsm": "Da OSM ta ba da shawara, kowane layi",
   "rail.takeover.clickHint": "Danna layi a taswira don cire shi ko sake sa shi.",
+  "rail.takeover.selectAll": "Zaɓi duka",
+  "rail.takeover.unselectAll": "Cire zaɓin duka",
   "rail.takeover.more": "Ba a jera ba: ƙarin layuka {count} (duk a taswira).",
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":
@@ -527,6 +546,10 @@ export const editorsHa = {
   "rail.edit.splitNearEnd": "Ya yi kusa da ƙarshen layi: raba aƙalla m 5 daga ƙarshe da mahaɗan tasha.",
   "rail.edit.splitOnRamp": "Ba za a iya raba layi a kan gangare tsakanin matakai ba.",
   "rail.edit.splitInSwitch": "Ba za a iya raba layi cikin m 5 daga sauyin hanya ko mahaɗar ketarewa ba.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Ba za a iya raba layi cikin m 5 daga sashen layi ɗaya ba.",
   "rail.edit.joinNoEnds": "Waɗannan layuka ba su haɗu ƙarshe da ƙarshe ba.",
   "rail.edit.joinTrackCount":

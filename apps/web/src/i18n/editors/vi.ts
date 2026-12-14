@@ -191,6 +191,8 @@ export const editorsVi = {
   "rail.system": "Hệ thống ray",
   "rail.station": "Ga",
   "rail.stationName": "Tên ga",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} đường ray",
   "rail.edges.other": "{count} mép ke ga",
   "rail.box": "kết cấu {length} × {width}",
@@ -258,6 +260,12 @@ export const editorsVi = {
   "rail.kind.doubleJunction": "Rẽ nhánh kép",
   "rail.positionAlong": "Vị trí dọc đường ray",
   "rail.otherSide": "Phía bên kia",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Đảo chiều",
   "rail.mirror": "Lật đối xứng",
   "rail.diamonds": "Giao cắt chéo",
@@ -375,6 +383,15 @@ export const editorsVi = {
   "rail.hint.turnout": "Nhấp vào đường ray để đặt rẽ nhánh (hoặc nút rẽ nhánh đường đôi) và vẽ nhánh.",
   "rail.hint.branch":
     "Bây giờ hãy vẽ nhánh của ghi mới: nhấp vào nơi nhánh đi tới, nhấp đúp để kết thúc. Nhấp lại vào cùng đường ray để đặt thêm một ghi; Esc giữ ghi mà không có nhánh.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Đoạn đường đơn",
   "rail.single.add": "Thêm đoạn đường đơn",
   "rail.single.from": "từ (m)",
@@ -442,10 +459,10 @@ export const editorsVi = {
   "rail.tool.changeover": "Chuyển hệ thống",
   "rail.tool.pan": "Di chuyển bản đồ",
   "rail.tool.line": "Tạo tuyến",
-  "rail.tool.takeover": "Tiếp nhận đường sắt hiện có",
+  "rail.tool.takeover": "Đường sắt OSM",
   "rail.hint.takeover":
     "Các đường sắt hiện có trong khu vực dự án đang được hiển thị. Nhấp vào một tuyến để bỏ ra hoặc đưa vào, rồi tiếp nhận trong bảng bên.",
-  "rail.takeover.title": "Tiếp nhận đường sắt hiện có",
+  "rail.takeover.title": "Đường sắt OSM",
   "rail.takeover.loading": "Đang đọc đường sắt của khu vực dự án…",
   "rail.takeover.noImport":
     "Dự án chưa nhập dữ liệu OpenStreetMap. Hãy nhập dữ liệu bản đồ của khu vực dự án trước.",
@@ -467,6 +484,8 @@ export const editorsVi = {
   "rail.takeover.mode": "Loại hình",
   "rail.takeover.modeFromOsm": "Đề xuất từ OSM, theo từng tuyến",
   "rail.takeover.clickHint": "Nhấp vào một tuyến trên bản đồ để bỏ ra hoặc đưa vào lại.",
+  "rail.takeover.selectAll": "Chọn tất cả",
+  "rail.takeover.unselectAll": "Bỏ chọn tất cả",
   "rail.takeover.more": "Không liệt kê: thêm {count} tuyến (tất cả đều trên bản đồ).",
   "rail.takeover.button": "Tiếp nhận ({count})",
   "rail.takeover.done":
@@ -510,6 +529,10 @@ export const editorsVi = {
   "rail.edit.splitNearEnd": "Quá gần đầu đường ray: hãy tách cách các đầu và đoạn nối ga ít nhất 5 m.",
   "rail.edit.splitOnRamp": "Không thể tách đường ray trên dốc chuyển cao độ.",
   "rail.edit.splitInSwitch": "Không thể tách đường ray trong phạm vi 5 m quanh ghi hoặc ghi chuyển tuyến.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Không thể tách đường ray trong phạm vi 5 m quanh đoạn đường đơn.",
   "rail.edit.joinNoEnds": "Các đường ray này không nối đầu với nhau.",
   "rail.edit.joinTrackCount":

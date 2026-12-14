@@ -15,6 +15,7 @@ import type {
   RailMode,
   StorageRole,
   Structure,
+  StructureSpan,
   Track,
   TrackElevation,
   TrackUse,
@@ -93,6 +94,7 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
       {t.tracks === 2 && t.use === "running" && tv && (
         <SingleStretches t={t} length={tv.length_m} set={set} />
       )}
+      {tv && <StructureSpans t={t} length={tv.length_m} set={set} />}
       {t.tracks === 2 && tv && (
         <button
           type="button"
@@ -586,6 +588,124 @@ function SingleStretches({
         {tr("rail.single.add")}
       </button>
       <span className="text-xs text-slate-600">{tr("rail.single.hint")}</span>
+    </div>
+  );
+}
+
+const SPAN_KINDS: { id: StructureSpan["kind"]; label: MessageKey }[] = [
+  { id: "bridge", label: "rail.structure.bridge" },
+  { id: "viaduct", label: "rail.structure.viaduct" },
+  { id: "tunnel", label: "rail.structures.tunnel" },
+];
+
+/**
+ * Purpose: the bridges, viaducts and tunnels on stretches of a track (B101): each with its type, where it starts
+ * and ends along the track, and its rail top (empty: a straight grade between its ends), and a button to add a
+ * bridge in the middle third.
+ * Inputs: the track, its length (m) and the way to change it.
+ */
+function StructureSpans({
+  t,
+  length,
+  set,
+}: {
+  t: Track;
+  length: number;
+  set: (f: (x: Track) => Track) => void;
+}) {
+  const { t: tr } = useI18n();
+  const spans = t.structures ?? [];
+  const put = (k: number, v: StructureSpan | null) =>
+    set((x) => {
+      const next = (x.structures ?? []).flatMap((s, i) => (i !== k ? [s] : v ? [v] : []));
+      const out: Track = { ...x, structures: next };
+      if (!next.length) delete out.structures;
+      return out;
+    });
+  const metres = (v: string) => Math.max(0, Math.min(length, Number(v) || 0));
+  return (
+    <div className="flex flex-col gap-1">
+      <span className="text-xs text-slate-600">{tr("rail.structures.title")}</span>
+      {spans.map((x, k) => (
+        <div key={k} className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label={tr("rail.structures.kind")}
+            value={x.kind}
+            onChange={(e) => put(k, { ...x, kind: e.target.value as StructureSpan["kind"] })}
+            className={input}
+          >
+            {SPAN_KINDS.map((o) => (
+              <option key={o.id} value={o.id}>
+                {tr(o.label)}
+              </option>
+            ))}
+          </select>
+          <label className="flex items-center gap-1">
+            <span className="text-xs text-slate-600">{tr("rail.single.from")}</span>
+            <input
+              type="number"
+              min={0}
+              max={length}
+              step={10}
+              value={Math.round(x.from_m)}
+              onChange={(e) => put(k, { ...x, from_m: metres(e.target.value) })}
+              className={`${input} w-24`}
+            />
+          </label>
+          <label className="flex items-center gap-1">
+            <span className="text-xs text-slate-600">{tr("rail.single.to")}</span>
+            <input
+              type="number"
+              min={0}
+              max={length}
+              step={10}
+              value={Math.round(x.to_m)}
+              onChange={(e) => put(k, { ...x, to_m: metres(e.target.value) })}
+              className={`${input} w-24`}
+            />
+          </label>
+          <label className="flex items-center gap-1">
+            <span className="text-xs text-slate-600">{tr("rail.structures.railTop")}</span>
+            <input
+              type="number"
+              step={0.1}
+              placeholder={tr("rail.structures.straight")}
+              value={x.rail_m ?? ""}
+              onChange={(e) => {
+                const v = e.target.value.trim();
+                const rest: StructureSpan = { from_m: x.from_m, to_m: x.to_m, kind: x.kind };
+                put(k, v === "" || !Number.isFinite(Number(v)) ? rest : { ...rest, rail_m: Number(v) });
+              }}
+              className={`${input} w-28`}
+            />
+          </label>
+          <button
+            type="button"
+            className="rounded px-2 py-1 text-red-700 hover:bg-red-50"
+            aria-label={tr("rail.structures.remove")}
+            title={tr("rail.structures.remove")}
+            onClick={() => put(k, null)}
+          >
+            ×
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="self-start rounded border border-slate-300 px-2 py-1 hover:bg-slate-50"
+        onClick={() =>
+          set((x) => ({
+            ...x,
+            structures: [
+              ...(x.structures ?? []),
+              { from_m: Math.round(length / 3), to_m: Math.round((2 * length) / 3), kind: "bridge" },
+            ],
+          }))
+        }
+      >
+        {tr("rail.structures.add")}
+      </button>
+      <span className="text-xs text-slate-600">{tr("rail.structures.hint")}</span>
     </div>
   );
 }

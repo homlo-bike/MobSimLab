@@ -57,7 +57,7 @@ export const geodataTr = {
   "area.import.queued": "{what}: içe aktarma başladı",
   "area.import.current": "{what}: zaten içe aktarıldı",
   "area.import.failed": "{what}: başlatılamadı. {reason}",
-  "area.seeMapData": "İçe aktarmaları CBS, Harita verileri bölümünde izleyin.",
+  "area.seeMapData": "İçe aktarmaları Tercihler, Harita verileri bölümünde izleyin.",
   "area.country": "Ülke: {name}.",
   "area.crossesBorder": "Alan bir sınırı geçiyor: {countries}. Tatiller ve fiyatlar {name} için alınır.",
   "data.liveNotice":

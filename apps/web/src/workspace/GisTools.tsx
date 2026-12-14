@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { type ComponentProps, type Dispatch, type ElementType, type SetStateAction, Suspense } from "react";
+import { type ComponentProps, type ElementType, Suspense } from "react";
 import type { ProjectsApi } from "../projects/api";
 import type { RegionsDoc } from "../features/benefits/regions";
 import type { DemandDoc } from "../features/demand/zones";
-import { MapDataPanel } from "../features/geodata/MapDataPanel";
-import { setDataProject, setTerrainImports } from "../geodata/projectData";
 import { lazyNamed } from "../shell/lazy";
 import type { Drawings } from "./useDrawings";
 import type { TrafficCountsDoc } from "../features/traffic-counts/types";
@@ -12,14 +10,13 @@ import type { SignalCorridorsDoc } from "../features/signal-plan/types";
 
 const DemandZoneEditor = lazyNamed(() => import("../features/demand/ZoneEditor"), "DemandZoneEditor");
 const RegionEditor = lazyNamed(() => import("../features/benefits/RegionEditor"), "RegionEditor");
-const PopulationPanel = lazyNamed(() => import("../features/population/PopulationPanel"), "PopulationPanel");
 const StreetSetupEditor = lazyNamed(
   () => import("../features/street-setup/StreetSetupEditor"),
   "StreetSetupEditor",
 );
 
-/** The views of the GIS tab. */
-export type GisView = "streets" | "regions" | "zones" | "population" | "data";
+/** The views of the GIS tab (population is part of Regions; map data is in Project preferences). */
+export type GisView = "streets" | "regions" | "zones";
 
 type P<C extends ElementType> = ComponentProps<C>;
 
@@ -36,12 +33,8 @@ export type GisToolsProps = {
   regions: P<typeof RegionEditor>["regions"];
   /** The currency the regions' values are shown in. */
   regionCurrency: P<typeof RegionEditor>["currency"];
-  geodata: P<typeof MapDataPanel>["api"];
   networkTimetable: P<typeof DemandZoneEditor>["timetable"];
   preferences: P<typeof DemandZoneEditor>["preferences"];
-  population: P<typeof PopulationPanel>["api"];
-  /** Counts up when the population layer the project uses changes. */
-  setPopulationVersion: Dispatch<SetStateAction<number>>;
   setups: P<typeof StreetSetupEditor>["setups"];
   changeSetups: P<typeof StreetSetupEditor>["onChange"];
   junctionSetups: P<typeof StreetSetupEditor>["junctions"];
@@ -52,11 +45,10 @@ export type GisToolsProps = {
 };
 
 /**
- * Purpose: the map tools of the GIS tab, one per view: street setups, regions, demand zones, population and
- * map data. Each draws on the map and renders its settings into the side panel.
+ * Purpose: the map tools of the GIS tab, one per view: street setups, regions and demand zones. Each draws on the map and renders its settings into the side panel.
  * Inputs: the view shown, the map and panel, and the project's drawings and values the tools read.
  * Outputs: the tool of the view shown.
- * Side effects: the tools save their documents through `drawings`; map data sets the project's imports.
+ * Side effects: the tools save their documents through `drawings`.
  */
 export function GisTools({
   project,
@@ -69,11 +61,8 @@ export function GisTools({
   panel,
   regions,
   regionCurrency,
-  geodata,
   networkTimetable,
   preferences,
-  population,
-  setPopulationVersion,
   setups,
   changeSetups,
   junctionSetups,
@@ -97,15 +86,6 @@ export function GisTools({
           />
         </Suspense>
       )}
-      {project && gis === "data" && (
-        <MapDataPanel
-          key={projectId}
-          api={geodata}
-          panel={panel}
-          onOsmImport={(id) => setDataProject(projectId, id)}
-          onTerrainImports={setTerrainImports}
-        />
-      )}
       {project && drawings.loaded && gis === "zones" && (
         <Suspense fallback={null}>
           <DemandZoneEditor
@@ -118,20 +98,11 @@ export function GisTools({
           />
         </Suspense>
       )}
-      {project && gis === "population" && (
-        <Suspense fallback={null}>
-          <PopulationPanel
-            map={map}
-            panel={panel}
-            api={population}
-            editable={editable}
-            onPrimaryChange={() => setPopulationVersion((n) => n + 1)}
-          />
-        </Suspense>
-      )}
-      {project && drawings.loaded && gis === "streets" && (
+      {/* Kept on the map in every GIS view, so switching views does not draw the streets again. */}
+      {project && drawings.loaded && (
         <Suspense fallback={null}>
           <StreetSetupEditor
+            active={gis === "streets"}
             map={map}
             panel={panel}
             setups={setups}

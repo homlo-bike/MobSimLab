@@ -8,11 +8,26 @@ const KEYS: [keyof Settings, string][] = [
   ["walk_slope_k", "journey.walk_slope_k"],
   ["min_change_s", "journey.min_change_s"],
   ["level_change_s", "journey.level_change_s"],
+  ["max_access_m", "journey.max_access_m"],
+  ["max_transfer_m", "journey.max_transfer_m"],
+  ["max_rides", "journey.max_rides"],
 ];
 
 /**
- * Purpose: the journey planner settings the project sets in Project preferences → All parameters (its value
- * for every mode). Settings it leaves alone are absent, so the planner's defaults (the library's) apply.
+ * The walking and changing settings of Project preferences → Simulation: the journey planner's field, its
+ * preference key, its label, the planner's own default when the assumption library has none, and the step.
+ */
+export const WALKING_SETTINGS = [
+  ["walk_speed_kmh", "demand.walk_speed_kmh", "jp.set.walkSpeed", null, 0.1],
+  ["max_access_m", "journey.max_access_m", "jp.set.maxAccess", 1000, 50],
+  ["max_transfer_m", "journey.max_transfer_m", "jp.set.maxTransfer", 400, 50],
+  ["min_change_s", "journey.min_change_s", "jp.set.minChange", null, 10],
+  ["max_rides", "journey.max_rides", "jp.set.maxRides", 5, 1],
+] as const satisfies readonly (readonly [keyof Settings, string, string, number | null, number])[];
+
+/**
+ * Purpose: the journey planner settings the project sets in Project preferences (All parameters, and walking and
+ * changing under Simulation). Settings it leaves alone are absent, so the planner's defaults (the library's) apply.
  */
 export function journeySettingsFrom(
   values: Readonly<Record<string, number>> | null | undefined,

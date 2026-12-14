@@ -31,6 +31,8 @@ import { pluginsBn } from "./plugins/bn";
 import { mapLayersBn } from "./map-layers/bn";
 import { otherProjectsBn } from "./other-projects/bn";
 import { storyBn } from "./story/bn";
+import { layoutBn } from "./layout/bn";
+import { simlabBn } from "./simlab/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -309,7 +311,7 @@ export const bn: Messages = {
 
   "drawing.population_upload": "জনসংখ্যার ফাইল",
   "tab.label": "প্রকল্প",
-  "tab.simulator": "সিমুলেটর",
+  "tab.simulator": "Sim Lab",
   "tab.create": "তৈরি",
   "tab.schematic": "নকশাচিত্র",
   "tab.gis": "GIS",
@@ -623,7 +625,7 @@ export const bn: Messages = {
   "print.intro": "প্রকল্পের নাম ও আজকের তারিখসহ একটি প্রতিবেদন।",
   "print.include": "অন্তর্ভুক্ত করুন",
   "print.map": "মানচিত্র, এখন যেমন দেখাচ্ছে",
-  "print.mapHidden": "মানচিত্র যোগ করতে সিমুলেটর, তৈরি করুন বা GIS ট্যাব খুলুন।",
+  "print.mapHidden": "মানচিত্র যোগ করতে Sim Lab, তৈরি করুন বা GIS ট্যাব খুলুন।",
   "print.tables": "খরচের সারণি",
   "print.pdfHint": "PDF সংরক্ষণ করতে খোলা ডায়ালগে প্রিন্টার হিসেবে “PDF হিসেবে সংরক্ষণ” বেছে নিন।",
   "print.print": "মুদ্রণ…",
@@ -659,6 +661,8 @@ export const bn: Messages = {
   ...mapLayersBn,
   ...otherProjectsBn,
   ...storyBn,
+  ...layoutBn,
+  ...simlabBn,
   ...demandSimpleBn,
   ...scenariosUiBn,
   ...prefsPagesBn,

@@ -11,6 +11,51 @@ import { projectElements } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
 
+/** The pin of a comment being written: a stand-in for MapLibre's marker that a test can drag. */
+const markers = vi.hoisted(() => [] as FakeMarker[]);
+interface FakeMarker {
+  at: [number, number] | null;
+  added: boolean;
+  draggable: boolean;
+  drag(to: [number, number]): void;
+}
+vi.mock("maplibre-gl", async (original) => {
+  class Marker {
+    at: [number, number] | null = null;
+    added = false;
+    draggable: boolean;
+    private ends: (() => void)[] = [];
+    constructor(o: { draggable?: boolean }) {
+      this.draggable = !!o.draggable;
+      markers.push(this as unknown as FakeMarker);
+    }
+    setLngLat(at: [number, number]) {
+      this.at = at;
+      return this;
+    }
+    getLngLat() {
+      return { lng: this.at![0], lat: this.at![1] };
+    }
+    addTo() {
+      this.added = true;
+      return this;
+    }
+    remove() {
+      this.added = false;
+      return this;
+    }
+    on(_: string, f: () => void) {
+      this.ends.push(f);
+      return this;
+    }
+    drag(to: [number, number]) {
+      this.at = to;
+      this.ends.forEach((f) => f());
+    }
+  }
+  return { ...(await original<typeof import("maplibre-gl")>()), Marker };
+});
+
 const comment = (over: Partial<ProjectComment>): ProjectComment => ({
   id: "c1",
   objectType: "map-pin",
@@ -185,6 +230,28 @@ describe("comments placed on the map", () => {
     // The card now shows the pin the server made, named by its first comment.
     expect(await screen.findByRole("heading", { name: "Crossing needed" })).toBeTruthy();
     expect(screen.getAllByText("Crossing needed").length).toBeGreaterThan(1);
+  });
+
+  it("shows a pin from the tap until the comment is added, which can be dragged to the exact place", async () => {
+    markers.length = 0;
+    const api = fakeApi([]);
+    const m = fakeMap();
+    setup(api, m);
+    fireEvent.click(await screen.findByRole("button", { name: "Add a comment pin" }));
+    act(() => m.click([36.2, 33.4]));
+    const pin = markers.at(-1)!;
+    expect(pin.added).toBe(true);
+    expect(pin.draggable).toBe(true);
+    expect(pin.at).toEqual([36.2, 33.4]);
+    act(() => pin.drag([36.21, 33.41]));
+    fireEvent.change(screen.getByPlaceholderText("Write a comment…"), { target: { value: "Here" } });
+    fireEvent.click(screen.getByRole("button", { name: "Comment" }));
+    await waitFor(() =>
+      expect(api.add).toHaveBeenCalledWith(expect.objectContaining({ at: [36.21, 33.41] })),
+    );
+    // The pin the server made takes its place.
+    await screen.findByRole("heading", { name: "Here" });
+    expect(pin.added).toBe(false);
   });
 
   it("lets Viewers open and read a pin, without a button to add one", async () => {

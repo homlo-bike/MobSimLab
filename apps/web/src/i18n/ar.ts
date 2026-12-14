@@ -31,6 +31,8 @@ import { pluginsAr } from "./plugins/ar";
 import { mapLayersAr } from "./map-layers/ar";
 import { otherProjectsAr } from "./other-projects/ar";
 import { storyAr } from "./story/ar";
+import { layoutAr } from "./layout/ar";
+import { simlabAr } from "./simlab/ar";
 import { streetPhotosAr } from "./street-photos/ar";
 import { pluginAdminAr } from "./plugin-admin/ar";
 import type { Messages } from "./en";
@@ -304,7 +306,7 @@ export const ar: Messages = {
 
   "drawing.population_upload": "ملف السكان",
   "tab.label": "المشروع",
-  "tab.simulator": "المحاكي",
+  "tab.simulator": "Sim Lab",
   "tab.create": "إنشاء",
   "tab.schematic": "المخطط",
   "tab.gis": "GIS",
@@ -615,7 +617,7 @@ export const ar: Messages = {
   "print.intro": "تقرير يحمل اسم المشروع وتاريخ اليوم.",
   "print.include": "تضمين",
   "print.map": "الخريطة كما تظهر الآن",
-  "print.mapHidden": "افتح علامة تبويب المحاكي أو إنشاء أو نظم المعلومات الجغرافية لتضمين الخريطة.",
+  "print.mapHidden": "افتح علامة تبويب Sim Lab أو إنشاء أو نظم المعلومات الجغرافية لتضمين الخريطة.",
   "print.tables": "جداول التكاليف",
   "print.pdfHint": "لحفظ ملف PDF، اختر «حفظ بتنسيق PDF» طابعةً في مربع الحوار الذي يُفتح.",
   "print.print": "طباعة…",
@@ -651,6 +653,8 @@ export const ar: Messages = {
   ...mapLayersAr,
   ...otherProjectsAr,
   ...storyAr,
+  ...layoutAr,
+  ...simlabAr,
   ...demandSimpleAr,
   ...scenariosUiAr,
   ...prefsPagesAr,

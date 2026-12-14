@@ -204,6 +204,8 @@ export const editorsHi = {
   "rail.system": "रेल प्रणाली",
   "rail.station": "स्टेशन",
   "rail.stationName": "स्टेशन का नाम",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} पटरी",
   "rail.tracksCount.other": "{count} पटरियाँ",
   "rail.edges.one": "{count} प्लेटफ़ॉर्म किनारा",
@@ -272,6 +274,12 @@ export const editorsHi = {
   "rail.kind.doubleJunction": "डबल जंक्शन",
   "rail.positionAlong": "पटरी पर स्थिति",
   "rail.otherSide": "दूसरी ओर",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "दिशा उलटें",
   "rail.mirror": "दर्पण",
   "rail.diamonds": "डायमंड क्रॉसिंग",
@@ -392,6 +400,15 @@ export const editorsHi = {
   "rail.hint.turnout": "टर्नआउट (दोहरी पटरी पर दोहरा जंक्शन) रखने के लिए पटरी पर क्लिक करें, फिर शाखा बनाएँ।",
   "rail.hint.branch":
     "अब नए कांटे की शाखा बनाएँ: जहाँ वह जाती है वहाँ क्लिक करें, समाप्त करने के लिए डबल-क्लिक करें। दूसरा कांटा लगाने के लिए उसी पटरी पर फिर से क्लिक करें; Esc कांटे को बिना शाखा के रखता है।",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "एकल-पटरी हिस्से",
   "rail.single.add": "एकल-पटरी हिस्सा जोड़ें",
   "rail.single.from": "से (मी)",
@@ -459,10 +476,10 @@ export const editorsHi = {
   "rail.tool.changeover": "प्रणाली परिवर्तन",
   "rail.tool.pan": "मानचित्र खिसकाएँ",
   "rail.tool.line": "सेवा लाइन बनाएँ",
-  "rail.tool.takeover": "मौजूदा रेलवे अपनाएँ",
+  "rail.tool.takeover": "OSM रेल",
   "rail.hint.takeover":
     "परियोजना क्षेत्र की मौजूदा रेल लाइनें दिखाई जा रही हैं। किसी लाइन को छोड़ने या शामिल करने के लिए क्लिक करें, फिर पैनल में उन्हें अपनाएँ।",
-  "rail.takeover.title": "मौजूदा रेलवे अपनाएँ",
+  "rail.takeover.title": "OSM रेल",
   "rail.takeover.loading": "परियोजना क्षेत्र की रेल लाइनें पढ़ी जा रही हैं…",
   "rail.takeover.noImport":
     "परियोजना में अभी OpenStreetMap आयात नहीं है। पहले परियोजना क्षेत्र का मानचित्र डेटा आयात करें।",
@@ -484,6 +501,8 @@ export const editorsHi = {
   "rail.takeover.mode": "मोड",
   "rail.takeover.modeFromOsm": "OSM से प्रस्तावित, हर लाइन के लिए",
   "rail.takeover.clickHint": "मानचित्र पर किसी लाइन पर क्लिक करके उसे छोड़ें या फिर से शामिल करें।",
+  "rail.takeover.selectAll": "सभी चुनें",
+  "rail.takeover.unselectAll": "सभी अचयनित करें",
   "rail.takeover.more": "सूची में नहीं: {count} और लाइनें (सभी मानचित्र पर)।",
   "rail.takeover.button": "अपनाएँ ({count})",
   "rail.takeover.done":
@@ -527,6 +546,10 @@ export const editorsHi = {
     "ट्रैक के सिरे के बहुत पास: सिरों और स्टेशन जोड़ों से कम से कम 5 मी दूर विभाजित करें।",
   "rail.edit.splitOnRamp": "स्तरों के बीच रैंप पर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.splitInSwitch": "किसी कांटे या क्रॉसओवर के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "एकल-ट्रैक खंड के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.joinNoEnds": "ये ट्रैक सिरे से सिरा नहीं मिलते।",
   "rail.edit.joinTrackCount":

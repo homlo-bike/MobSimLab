@@ -31,6 +31,8 @@ import { pluginsMr } from "./plugins/mr";
 import { mapLayersMr } from "./map-layers/mr";
 import { otherProjectsMr } from "./other-projects/mr";
 import { storyMr } from "./story/mr";
+import { layoutMr } from "./layout/mr";
+import { simlabMr } from "./simlab/mr";
 import { streetPhotosMr } from "./street-photos/mr";
 import { pluginAdminMr } from "./plugin-admin/mr";
 import type { Messages } from "./en";
@@ -310,7 +312,7 @@ export const mr: Messages = {
 
   "drawing.population_upload": "लोकसंख्या फाइल",
   "tab.label": "प्रकल्प",
-  "tab.simulator": "सिम्युलेटर",
+  "tab.simulator": "Sim Lab",
   "tab.create": "तयार करा",
   "tab.schematic": "आराखडा",
   "tab.gis": "GIS",
@@ -624,7 +626,7 @@ export const mr: Messages = {
   "print.intro": "प्रकल्पाचे नाव आणि आजची तारीख असलेला अहवाल.",
   "print.include": "समाविष्ट करा",
   "print.map": "नकाशा, आता दिसतो तसा",
-  "print.mapHidden": "नकाशा समाविष्ट करण्यासाठी सिम्युलेटर, तयार करा किंवा GIS टॅब उघडा.",
+  "print.mapHidden": "नकाशा समाविष्ट करण्यासाठी Sim Lab, तयार करा किंवा GIS टॅब उघडा.",
   "print.tables": "खर्च तक्ते",
   "print.pdfHint": "PDF जतन करण्यासाठी उघडणाऱ्या संवादात प्रिंटर म्हणून “PDF म्हणून जतन करा” निवडा.",
   "print.print": "छापा…",
@@ -660,6 +662,8 @@ export const mr: Messages = {
   ...mapLayersMr,
   ...otherProjectsMr,
   ...storyMr,
+  ...layoutMr,
+  ...simlabMr,
   ...demandSimpleMr,
   ...scenariosUiMr,
   ...prefsPagesMr,

@@ -58,7 +58,7 @@ export const geodataTa = {
   "area.import.queued": "{what}: இறக்குமதி தொடங்கியது",
   "area.import.current": "{what}: ஏற்கெனவே இறக்குமதியானது",
   "area.import.failed": "{what}: தொடங்க முடியவில்லை. {reason}",
-  "area.seeMapData": "இறக்குமதியை GIS, வரைபடத் தரவில் பார்க்கவும்.",
+  "area.seeMapData": "இறக்குமதி முன்னேற்றத்தை விருப்பங்கள், வரைபடத் தரவு என்பதில் பாருங்கள்.",
   "area.country": "நாடு: {name}.",
   "area.crossesBorder":
     "பகுதி ஒரு எல்லையைக் கடக்கிறது: {countries}. விடுமுறைகளும் விலைகளும் {name} நாட்டுடையவை.",

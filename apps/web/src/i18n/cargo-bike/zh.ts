@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (zh). */
 export const cargoBikeZh = {
-  "plugin.cargo-bike.tab": "货运自行车",
+  "plugin.cargo-bike.tab": "电动出行",
   "drawing.cargo-bike": "货运自行车出行",
-  "cb.title": "货运自行车",
+  "cb.title": "电动出行",
   "cb.intro": "电动货运三轮车充一次电能往返多远（考虑坡道并优先走自行车道），以及与汽车相比能省多少钱。",
   "cb.view.trip": "出行",
   "cb.view.range": "续航地图",

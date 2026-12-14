@@ -57,7 +57,7 @@ export const geodataPl = {
   "area.import.queued": "{what}: import rozpoczęty",
   "area.import.current": "{what}: już zaimportowano",
   "area.import.failed": "{what}: nie udało się rozpocząć. {reason}",
-  "area.seeMapData": "Postęp importów jest w GIS, Dane mapy.",
+  "area.seeMapData": "Postęp importu widać w Preferencje, Dane mapy.",
   "area.country": "Kraj: {name}.",
   "area.crossesBorder": "Obszar przekracza granicę: {countries}. Święta i ceny dotyczą kraju {name}.",
   "data.liveNotice":

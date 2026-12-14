@@ -332,6 +332,7 @@ mod tests {
             existing_track: None,
             single: Vec::new(),
             design_profile: None,
+            structures: Vec::new(),
         }
     }
 

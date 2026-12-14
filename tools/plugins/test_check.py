@@ -112,7 +112,7 @@ def test_cargo_bike_tab_is_rendered_with_its_calculations():
     assert cargo["tabs"] == [
         {
             "id": "cargo-bike",
-            "label": "Cargo bike",
+            "label": "E-mobility",
             "view": "cargo-bike",
             "calculations": ["cargo_bike_range", "cargo_bike_savings"],
         }

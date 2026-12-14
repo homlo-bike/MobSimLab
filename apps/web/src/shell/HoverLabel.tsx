@@ -9,7 +9,9 @@ function labelOf(el: HTMLElement): string {
 }
 
 function iconButtonAt(node: EventTarget | null): HTMLElement | null {
-  return node instanceof Element ? node.closest<HTMLElement>(".icon-btn") : null;
+  return node instanceof Element
+    ? node.closest<HTMLElement>(".icon-btn, [role='tab'][data-hover-label]")
+    : null;
 }
 
 function focusVisible(el: HTMLElement): boolean {
@@ -21,7 +23,7 @@ function focusVisible(el: HTMLElement): boolean {
 }
 
 /**
- * The hover label of every icon button (`.icon-btn`) in the app, mounted once. It shows the button's label after
+ * The hover label of every icon button (`.icon-btn`) in the app, and of a tab that says why it is disabled, mounted once. It shows the button's label after
  * the pointer rests on it for 2 seconds, and at once when the button gets keyboard focus. It hides when the pointer
  * leaves, on a click, on Escape and on scroll. Screen readers already hear the aria-label, so the label is hidden
  * from them. Touch does not show it.

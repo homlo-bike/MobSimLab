@@ -31,6 +31,8 @@ import { pluginsIt } from "./plugins/it";
 import { mapLayersIt } from "./map-layers/it";
 import { otherProjectsIt } from "./other-projects/it";
 import { storyIt } from "./story/it";
+import { layoutIt } from "./layout/it";
+import { simlabIt } from "./simlab/it";
 import { streetPhotosIt } from "./street-photos/it";
 import { pluginAdminIt } from "./plugin-admin/it";
 import type { Messages } from "./en";
@@ -311,7 +313,7 @@ export const it: Messages = {
 
   "drawing.population_upload": "il file della popolazione",
   "tab.label": "Progetto",
-  "tab.simulator": "Simulatore",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Crea",
   "tab.schematic": "Schema",
   "tab.gis": "GIS",
@@ -629,7 +631,7 @@ export const it: Messages = {
   "print.intro": "Una relazione con il nome del progetto e la data di oggi.",
   "print.include": "Includi",
   "print.map": "Mappa, come appare ora",
-  "print.mapHidden": "Apri la scheda Simulatore, Crea o GIS per includere la mappa.",
+  "print.mapHidden": "Apri la scheda Sim Lab, Crea o GIS per includere la mappa.",
   "print.tables": "Tabelle dei costi",
   "print.pdfHint": "Per salvare un PDF, scegli «Salva come PDF» come stampante nella finestra che si apre.",
   "print.print": "Stampa…",
@@ -665,6 +667,8 @@ export const it: Messages = {
   ...mapLayersIt,
   ...otherProjectsIt,
   ...storyIt,
+  ...layoutIt,
+  ...simlabIt,
   ...demandSimpleIt,
   ...scenariosUiIt,
   ...prefsPagesIt,
