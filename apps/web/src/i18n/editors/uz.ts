@@ -1779,6 +1779,16 @@ export const editorsUz = {
   "capacity.replay.none": "Qayta ijro etadigan narsa yo‘q: bu davrda hech bir liniya yurmadi.",
   "capacity.replay.stopped":
     "Yurish erta to‘xtadi, shuning uchun o‘shandan keyin poyezdlar turib qoladi: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} soat {time} da oldinga sakraydi.",
+  "capacity.replayCheck.offPath": "{vehicle} soat {time} da yo‘nalishidan chiqadi.",
+  "capacity.replayCheck.tooFast": "{vehicle} soat {time} da imkoniyatidan tezroq yuradi.",
+  "capacity.replayCheck.collision": "{vehicle} soat {time} da to‘qnashadi.",
+  "capacity.replayCheck.appears": "{vehicle} soat {time} da birdan paydo bo‘ladi.",
+  "capacity.replayCheck.vanishes": "{vehicle} soat {time} da xaritadan yo‘qoladi.",
+  "capacity.replayCheck.fixed": "Qayta ijroda tuzatildi.",
+  "capacity.replayCheck.notFixed": "Tuzatilmadi: qayta ijro uni hali ham ko‘rsatadi.",
+  "capacity.replay.noServer":
+    "Qayta ijro serverda hisoblanadi, shuning uchun statik ko‘ruvchi uni ko‘rsata olmaydi.",
   "capacity.planned.title": "Reja boʻyicha transport",
   "capacity.planned.note":
     "Hali hech qanday sinov ishga tushirilmagan. Har bir transport vositasi jadval qoʻygan joyda: deposida turibdi, oxirgi bekatda kutmoqda yoki oʻz yoʻnalishida. Poyezdlar kechikishsiz, koʻcha liniyalari transporti odatiy harakatda yuradi.",

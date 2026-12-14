@@ -1,0 +1,32 @@
+import { simlabEn } from "./en";
+
+/** zh messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabZh: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "在服务器上仿真整个系统或某一时段。控制台会显示每个运行步骤。",
+  "simlab.full": "完整仿真",
+  "simlab.period": "单个时段",
+  "simlab.check.capacity": "求最大容量",
+  "simlab.check.ridership": "客流估算",
+  "simlab.check.peaks": "仿真道路高峰",
+  "simlab.check.conflicts": "统计车辆冲突",
+  "simlab.run": "运行仿真",
+  "simlab.noLines": "请先添加线路",
+  "simlab.step": "第 {n} 步，共 {total} 步：{step}",
+  "simlab.step.calendar": "日数据",
+  "simlab.step.movement": "运行，{day}",
+  "simlab.step.capacity": "容量，{period}",
+  "simlab.step.road": "道路高峰，{peak}",
+  "simlab.done": "仿真已完成。",
+  "simlab.paused": "仿真已暂停。",
+  "simlab.stopped": "仿真已停止。",
+  "simlab.pause": "暂停",
+  "simlab.resume": "继续",
+  "simlab.saved": "已保存的仿真",
+  "simlab.none": "还没有已保存的仿真。",
+  "simlab.status.paused": "已暂停",
+  "simlab.stopFirst": "请先停止",
+  "simlab.replay": "回放",
+  "simlab.day": "日",
+  "simlab.time": "时间",
+  "simlab.prefs.title": "仿真",
+};

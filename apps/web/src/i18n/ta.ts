@@ -29,6 +29,7 @@ import { mapLayersTa } from "./map-layers/ta";
 import { otherProjectsTa } from "./other-projects/ta";
 import { storyTa } from "./story/ta";
 import { layoutTa } from "./layout/ta";
+import { simlabTa } from "./simlab/ta";
 import { streetPhotosTa } from "./street-photos/ta";
 import { pluginAdminTa } from "./plugin-admin/ta";
 import type { Messages } from "./en";
@@ -669,5 +670,6 @@ export const ta: Messages = {
   ...otherProjectsTa,
   ...storyTa,
   ...layoutTa,
+  ...simlabTa,
   ...pluginAdminTa,
 };

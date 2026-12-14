@@ -29,6 +29,7 @@ import { mapLayersZh } from "./map-layers/zh";
 import { otherProjectsZh } from "./other-projects/zh";
 import { storyZh } from "./story/zh";
 import { layoutZh } from "./layout/zh";
+import { simlabZh } from "./simlab/zh";
 import { streetPhotosZh } from "./street-photos/zh";
 import { pluginAdminZh } from "./plugin-admin/zh";
 import type { Messages } from "./en";
@@ -635,5 +636,6 @@ export const zh: Messages = {
   ...otherProjectsZh,
   ...storyZh,
   ...layoutZh,
+  ...simlabZh,
   ...pluginAdminZh,
 };

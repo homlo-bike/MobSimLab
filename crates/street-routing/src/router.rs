@@ -41,6 +41,16 @@ pub struct Path {
     pub max_off_wire_m: f64,
 }
 
+/// Purpose: the legal speed on each segment of a path's polyline, km/h, capped at the vehicle's top
+/// speed: segment `i` (from `xy[i]` to `xy[i + 1]`) runs along `arcs[i]`. The replay drives each
+/// street at its own speed with this (apps/web/src/features/capacity/motion.ts).
+pub fn segment_speeds_kmh(g: &RoadGraph, v: &VehicleProfile, p: &Path) -> Vec<f64> {
+    p.arcs
+        .iter()
+        .map(|&a| g.arcs[a as usize].speed_kmh.min(v.max_speed_kmh))
+        .collect()
+}
+
 /// Search options.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SearchOptions {

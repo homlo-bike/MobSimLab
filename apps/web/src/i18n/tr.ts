@@ -29,6 +29,7 @@ import { mapLayersTr } from "./map-layers/tr";
 import { otherProjectsTr } from "./other-projects/tr";
 import { storyTr } from "./story/tr";
 import { layoutTr } from "./layout/tr";
+import { simlabTr } from "./simlab/tr";
 import { streetPhotosTr } from "./street-photos/tr";
 import { pluginAdminTr } from "./plugin-admin/tr";
 import type { Messages } from "./en";
@@ -661,5 +662,6 @@ export const tr: Messages = {
   ...otherProjectsTr,
   ...storyTr,
   ...layoutTr,
+  ...simlabTr,
   ...pluginAdminTr,
 };

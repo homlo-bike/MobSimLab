@@ -1807,6 +1807,15 @@ export const editorsZu = {
   "capacity.replay.none": "Akukho okungadlalwa futhi: awukho umugqa owahamba kulesi sikhathi.",
   "capacity.replay.stopped":
     "Ukugijima kwama ngaphambi kwesikhathi, ngakho izitimela zimile kusukela lapho: {why}",
+  "capacity.replayCheck.teleport": "{vehicle} yeqela phambili ngo-{time}.",
+  "capacity.replayCheck.offPath": "{vehicle} iphuma emzileni wayo ngo-{time}.",
+  "capacity.replayCheck.tooFast": "{vehicle} ihamba ngejubane elingaphezu kwamandla ayo ngo-{time}.",
+  "capacity.replayCheck.collision": "{vehicle} ziyashayisana ngo-{time}.",
+  "capacity.replayCheck.appears": "{vehicle} ivela ngokungazelele ngo-{time}.",
+  "capacity.replayCheck.vanishes": "{vehicle} inyamalala ebalazweni ngo-{time}.",
+  "capacity.replayCheck.fixed": "Kulungisiwe ekudlaleni futhi.",
+  "capacity.replayCheck.notFixed": "Akulungisiwe: ukudlala futhi kusakubonisa.",
+  "capacity.replay.noServer": "Ukudlala futhi kubalwa kuseva, ngakho isibukeli esimile asikwazi ukukubonisa.",
   "capacity.planned.title": "Izimoto njengoba kuhleliwe",
   "capacity.planned.note":
     "Akukabi khona ukuhlolwa okusebenzile. Imoto ngayinye ikuleyo ndawo isheduli eyibeka kuyo: imile edepho yayo, ilinde esitobhini sokugcina noma isendleleni yayo. Izitimela zihamba ngaphandle kokubambezeleka, izimoto zemizila yemigwaqo nethrafikhi evamile.",

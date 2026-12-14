@@ -29,6 +29,7 @@ import { mapLayersTe } from "./map-layers/te";
 import { otherProjectsTe } from "./other-projects/te";
 import { storyTe } from "./story/te";
 import { layoutTe } from "./layout/te";
+import { simlabTe } from "./simlab/te";
 import { streetPhotosTe } from "./street-photos/te";
 import { pluginAdminTe } from "./plugin-admin/te";
 import type { Messages } from "./en";
@@ -658,5 +659,6 @@ export const te: Messages = {
   ...otherProjectsTe,
   ...storyTe,
   ...layoutTe,
+  ...simlabTe,
   ...pluginAdminTe,
 };

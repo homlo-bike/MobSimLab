@@ -1525,12 +1525,14 @@ export class RunsService implements OnApplicationBootstrap {
 
   /**
    * Purpose: settle runs whose job ended without the worker settling them: pg-boss failed the job after the
-   * worker stopped beating (a crash, a restart), or deleted it. Runs whose job is still queued or running are
+   * worker stopped beating (a crash, a restart), or deleted it. A simulation that was running is paused
+   * instead, so Resume goes on from its last finished step. Runs whose job is still queued or running are
    * left alone. Mutates the rows it settles, so the caller's answer is current.
    */
   private async reconcile(
     rows: {
       id: string;
+      kind: RunKind;
       status: RunStatus;
       job_id: string | null;
       error: string | null;
@@ -1551,12 +1553,27 @@ export class RunsService implements OnApplicationBootstrap {
       // A completed job settled its run; read the run again rather than guess (the worker settles the run
       // before the job, so this only happens in the instant between the two writes).
       if (s === "completed") continue;
+      if (r.kind === "simulation" && r.status === "running" && (await this.pauseStopped(r.id))) {
+        r.status = "paused";
+        continue;
+      }
       if (await this.settle(r.id, "failed", WORKER_STOPPED)) {
         r.status = "failed";
         r.error = WORKER_STOPPED;
         r.finished_at = new Date();
       }
     }
+  }
+
+  /** Purpose: pause a running simulation whose worker stopped. Output: whether it was still running. */
+  private async pauseStopped(id: string): Promise<boolean> {
+    const r = await this.db
+      .updateTable("simulation.run")
+      .set({ status: "paused", progress: null, pause_requested: false })
+      .where("id", "=", id)
+      .where("status", "=", "running")
+      .executeTakeFirst();
+    return Number(r.numUpdatedRows) > 0;
   }
 
   /** Purpose: settle a run that is still open. Output: whether it was open. */

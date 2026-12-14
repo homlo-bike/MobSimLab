@@ -29,6 +29,7 @@ import { mapLayersBn } from "./map-layers/bn";
 import { otherProjectsBn } from "./other-projects/bn";
 import { storyBn } from "./story/bn";
 import { layoutBn } from "./layout/bn";
+import { simlabBn } from "./simlab/bn";
 import { streetPhotosBn } from "./street-photos/bn";
 import { pluginAdminBn } from "./plugin-admin/bn";
 import type { Messages } from "./en";
@@ -655,5 +656,6 @@ export const bn: Messages = {
   ...otherProjectsBn,
   ...storyBn,
   ...layoutBn,
+  ...simlabBn,
   ...pluginAdminBn,
 };

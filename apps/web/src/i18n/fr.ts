@@ -29,6 +29,7 @@ import { mapLayersFr } from "./map-layers/fr";
 import { otherProjectsFr } from "./other-projects/fr";
 import { storyFr } from "./story/fr";
 import { layoutFr } from "./layout/fr";
+import { simlabFr } from "./simlab/fr";
 import { streetPhotosFr } from "./street-photos/fr";
 import { pluginAdminFr } from "./plugin-admin/fr";
 import type { Messages } from "./en";
@@ -669,5 +670,6 @@ export const fr: Messages = {
   ...otherProjectsFr,
   ...storyFr,
   ...layoutFr,
+  ...simlabFr,
   ...pluginAdminFr,
 };

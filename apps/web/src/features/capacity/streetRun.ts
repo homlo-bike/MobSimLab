@@ -102,6 +102,9 @@ export interface Step {
   /** Where the point is, and the leg's route to it (for the replay on the map). */
   at: LonLat;
   coords: LonLat[];
+  /** The leg's index in the line's route, and the legal speed of each segment of its route, km/h (if known). */
+  leg: number;
+  speeds_kmh?: number[];
 }
 
 /** Purpose: a stop's name as the journey planner and the Tables tab give it. */
@@ -158,7 +161,8 @@ export function circuit(line: SavedStreetLine): Step[] | null {
   const speed = lengthM > 0 && timeS > 0 ? lengthM / timeS : UNROUTED_MPS;
   const steps: Step[] = [];
   for (let k = 1; k <= n; k++) {
-    const leg = v.legs[(startAt + k - 1) % n]!;
+    const legIndex = (startAt + k - 1) % n;
+    const leg = v.legs[legIndex]!;
     const p = v.points[(startAt + k) % n]!;
     const before = v.points[(startAt + k - 1) % n]!;
     const time = unrouted(leg)
@@ -176,6 +180,8 @@ export function circuit(line: SavedStreetLine): Step[] | null {
       name: stopName(p),
       at: p.lonlat,
       coords: leg.coords,
+      leg: legIndex,
+      ...(unrouted(leg) || !leg.speeds_kmh?.length ? {} : { speeds_kmh: leg.speeds_kmh }),
     });
   }
   return steps;

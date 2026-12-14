@@ -29,6 +29,7 @@ import { mapLayersMr } from "./map-layers/mr";
 import { otherProjectsMr } from "./other-projects/mr";
 import { storyMr } from "./story/mr";
 import { layoutMr } from "./layout/mr";
+import { simlabMr } from "./simlab/mr";
 import { streetPhotosMr } from "./street-photos/mr";
 import { pluginAdminMr } from "./plugin-admin/mr";
 import type { Messages } from "./en";
@@ -656,5 +657,6 @@ export const mr: Messages = {
   ...otherProjectsMr,
   ...storyMr,
   ...layoutMr,
+  ...simlabMr,
   ...pluginAdminMr,
 };
