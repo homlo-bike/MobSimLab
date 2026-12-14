@@ -783,7 +783,7 @@ export function MessageConsole({
           className="flex min-h-0 flex-1 flex-col"
         >
           <div className="shrink-0 border-b border-slate-200 px-3 py-1">
-            <div className="seg text-xs" role="radiogroup" aria-label={t("checks.menu")}>
+            <div className="seg w-fit max-w-full text-xs" role="radiogroup" aria-label={t("checks.menu")}>
               {(["all", "error", "warning"] as const).map((f) => (
                 <button
                   key={f}
