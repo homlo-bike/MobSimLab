@@ -605,7 +605,7 @@ export function MessageConsole({
   };
   const problems = checks.errors + checks.warnings;
   const tabClass = (on: boolean) =>
-    `inline-flex min-h-8 items-center gap-1.5 rounded px-2 text-sm font-semibold ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
+    `inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded px-2 text-sm font-semibold whitespace-nowrap ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
   const time = (at: number) =>
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
@@ -637,7 +637,11 @@ export function MessageConsole({
         />
       )}
       <div className="flex min-h-9 shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50 ps-3 pe-1 text-sm">
-        <div role="tablist" aria-label={t("console.title")} className="-ms-2 flex items-center gap-1">
+        <div
+          role="tablist"
+          aria-label={t("console.title")}
+          className="-ms-2 flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+        >
           <button
             type="button"
             role="tab"
@@ -740,7 +744,6 @@ export function MessageConsole({
             </button>
           )}
         </div>
-        <span className="flex-1" />
         {open && tab === "messages" && (
           <button
             type="button"
