@@ -53,6 +53,8 @@ export interface RailPanelActions {
   setMode: (m: RailMode) => void;
   clear: () => void;
   showIssue: (at: LonLat | null, ref: number | null) => void;
+  /** Degrees to the drawing's local metres, for the fixes of the checks; absent where nothing can be fixed. */
+  local?: (ll: LonLat) => [number, number];
   /** Rename a station and the stations next to it; a name used farther away gets a number. */
   renameStation: (id: number, name: string) => void;
   fit: () => void;
