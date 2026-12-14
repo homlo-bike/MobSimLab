@@ -34,7 +34,7 @@ export const agentChatPl = {
   "agentChat.mentionList": "Osoby i agenci do wspomnienia",
   "agentChat.sharedTitle": "Czat projektu",
   "agentChat.sharedHelp":
-    "Karta Wszyscy w czacie agentów to zwykle własny czat każdej osoby z jej agentami. Otwórz ją, by był to jeden czat dla wszystkich członków i ich agentów, którzy mogą wspominać się przez @. Prywatne karty między osobą a jej agentem pozostają prywatne.",
+    "Otwiera kartę Wszyscy dla wszystkich członków i ich agentów. Karty prywatne pozostają prywatne.",
   "agentChat.sharedLabel": "Otwórz kartę Wszyscy dla wszystkich członków i ich agentów",
   "agentChat.sharedOwners": "Zmieniają to tylko Ownerzy projektu.",
   "agentChat.newMemberNote":

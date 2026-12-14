@@ -1,4 +1,5 @@
 import { screen } from "@testing-library/react";
+import { JobsProvider } from "../src/shell/jobs";
 import type { ReactElement } from "react";
 import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 
@@ -6,8 +7,10 @@ import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageCons
 export function withConsole(ui: ReactElement) {
   return (
     <MessageConsoleProvider on kinds={undefined} agents={false}>
-      {ui}
-      <MessageConsole />
+      <JobsProvider>
+        {ui}
+        <MessageConsole />
+      </JobsProvider>
     </MessageConsoleProvider>
   );
 }

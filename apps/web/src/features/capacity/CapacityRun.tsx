@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { JobProgress } from "../../shell/JobProgress";
+import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
 import { parseClock } from "../journey-planner/format";
 import { useI18n } from "../../i18n/i18n";
 import { paramValue } from "../benefits/params";
@@ -76,6 +76,7 @@ import { lineVehicleCount } from "./systemReplay";
 import type { ReplayInput } from "./replayBuild";
 import type { ReplayProblem } from "./replayFixes";
 import { ReplayChecks } from "./ReplayChecks";
+import { useSetSimulationFindings } from "./simulationFindings";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { loadDepotEngine } from "../depots/engine";
 import type { DepotEngineLoader, SavedDepot } from "../depots/types";
@@ -209,6 +210,8 @@ export function CapacityRun({
   const [replayStopped, setReplayStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
   // What the checks found in the replay shown, and fixed (replayFixes.ts).
   const [replayProblems, setReplayProblems] = useState<ReplayProblem[]>([]);
+  // The same findings for the plan: the lines and timetables they come from show them too.
+  const setFindings = useSetSimulationFindings();
   // The railway as the last run in this browser loaded it, for its replay.
   const lastNetwork = useRef<NetworkSource | null>(null);
   const drawn = drawnProblem(railway);
@@ -938,6 +941,7 @@ export function CapacityRun({
     const out = await made(replayInput(net, replayFor.w, false));
     setReplayStopped(out.stopped ? { text: out.stopped.text, msg: out.stopped.msg } : null);
     setReplayProblems(out.problems);
+    setFindings(out.problems);
     if (!out.replay) throw new Error(t("capacity.replay.none"));
     return out.replay;
     // Made once per finished run: later edits to the settings do not change the run it replays.
@@ -982,6 +986,7 @@ export function CapacityRun({
     }
     const out = await made(replayInput(net, w, true));
     setReplayProblems(out.problems);
+    setFindings(out.problems);
     // Nothing runs in the period (a project with only railways and no train then, say): nothing to show, which
     // is no error (Webtop retest: a red "nothing to replay" error on opening a project).
     return out.replay;
@@ -1095,15 +1100,7 @@ export function CapacityRun({
           onCancel={stop}
         />
       ) : (
-        shownStatus && (
-          <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
-            <span
-              className="h-3 w-3 animate-spin rounded-full border-2 border-blue-700 border-t-transparent"
-              aria-hidden
-            />
-            {shownStatus}
-          </p>
-        )
+        <ConsoleBusy label={t("capacity.title")} step={shownStatus} />
       )}
       <ConsoleLine kind="error" source={t("tab.simulator")} text={shownError} />
 

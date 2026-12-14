@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useI18n } from "../../i18n/i18n";
 import { type DrawnNetwork, type DrawnProblem, buildDrawnNetwork, drawnProblem } from "../capacity/drawn";
 import type { SavedStreetLine } from "../street-lines/saved";
@@ -658,9 +659,10 @@ function RunView({ run }: { run: CalendarRunDetail }) {
   if (run.error) return <ConsoleLine kind="error" source={t("tab.simulator")} text={run.error} />;
   if (!r)
     return (
-      <p role="status" className="text-sm text-slate-600">
-        {p && p.step === "day" ? stepText(p) : t("road.status.queued")}
-      </p>
+      <ConsoleBusy
+        label={t("calrun.title")}
+        step={p && p.step === "day" ? stepText(p) : t("road.status.queued")}
+      />
     );
   const totals = Object.fromEntries(
     FIGURES.map((f) => [
@@ -674,11 +676,10 @@ function RunView({ run }: { run: CalendarRunDetail }) {
     r.periods.reduce((s, x) => s + (x.extra?.[k] ?? 0), 0);
   return (
     <div className="space-y-4">
-      {isOpen(run) && p && (
-        <p role="status" className="text-sm text-slate-600">
-          {p.step === "day" ? stepText(p) : t("calrun.step.expanding")}
-        </p>
-      )}
+      <ConsoleBusy
+        label={t("calrun.title")}
+        step={isOpen(run) && p ? (p.step === "day" ? stepText(p) : t("calrun.step.expanding")) : null}
+      />
       {verdict && (
         <p className="text-sm">
           <span className="font-semibold">{verdictText(verdict, t).title}</span>{" "}

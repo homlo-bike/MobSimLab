@@ -31,7 +31,8 @@ import {
 import { ReplayDeck, TRAIL_S } from "../src/features/road-sim/replayDeck";
 import { ReplayPlayer } from "../src/features/road-sim/ReplayPlayer";
 import type { Replay } from "../src/features/road-sim/types";
-import { clockTime, ReplayChecks } from "../src/features/capacity/ReplayChecks";
+import { ReplayChecks } from "../src/features/capacity/ReplayChecks";
+import { clockTime } from "../src/features/capacity/simulationFindings";
 import { makeReplayOnServer, NoReplayServer } from "../src/features/capacity/replayClient";
 import { alongLine } from "../src/features/capacity/systemReplay";
 import { plannedOffsets, runTrips, stopName, type Step } from "../src/features/capacity/streetRun";

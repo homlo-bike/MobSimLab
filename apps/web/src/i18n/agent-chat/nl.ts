@@ -34,7 +34,7 @@ export const agentChatNl = {
   "agentChat.mentionList": "Personen en agents om te noemen",
   "agentChat.sharedTitle": "Projectchat",
   "agentChat.sharedHelp":
-    "Het tabblad Alle van de agentchat is normaal de eigen chat van ieder met zijn agents. Open het om er één chat van te maken voor alle leden en hun agents, die elkaar met @ kunnen noemen. Privétabbladen tussen een persoon en een van zijn agents blijven privé.",
+    "Opent het tabblad Alle voor alle leden en hun agents. Privétabbladen blijven privé.",
   "agentChat.sharedLabel": "Tabblad Alle openen voor alle leden en hun agents",
   "agentChat.sharedOwners": "Alleen de Owners van het project wijzigen dit.",
   "agentChat.newMemberNote":

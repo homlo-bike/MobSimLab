@@ -282,7 +282,7 @@ describe("the appraisal page shows no number that cannot be true", () => {
         />,
       );
       const text = container.textContent ?? "";
-      expect(text).toContain("Economic net present value");
+      expect(text).toContain("ENPV");
       expect(text.match(/NaN|Infinity|undefined/g) ?? []).toEqual([]);
 
       // Switching values: none below −100 %.

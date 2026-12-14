@@ -2,7 +2,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { formatInt, useI18n } from "../../i18n/i18n";
-import { JobProgress } from "../../shell/JobProgress";
+import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
 import type {
   Confidence,
   FileOptions,
@@ -223,7 +223,7 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
         <p className="mt-1 text-sm text-slate-600">{t("pop.intro")}</p>
       </div>
       <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
-      <ConsoleLine kind="system" source={t("pop.title")} text={busy ? t("pop.busy") : null} />
+      <ConsoleBusy label={t("pop.title")} step={busy ? t("pop.busy") : null} />
       {content}
     </div>
   );
@@ -965,7 +965,7 @@ function CompareSection({
           </button>
         )}
       </div>
-      {loading && <p role="status">{t("pop.busy")}</p>}
+      <ConsoleBusy label={t("pop.title")} step={loading ? t("pop.busy") : null} />
       <ConsoleLine kind="error" source={t("pop.title")} text={error ? t("pop.error", { error }) : null} />
       {shown && (
         <figure className="text-xs">
