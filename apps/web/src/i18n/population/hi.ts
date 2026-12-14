@@ -59,7 +59,7 @@ export const populationHi = {
   "pop.upload.noZones": "पहले ज़ोन आईडी फ़ील्ड वाले GeoJSON ज़ोन अपलोड करें।",
   "pop.upload.send": "अपलोड करें",
   "pop.upload.sending": "फ़ाइल अपलोड करके पढ़ी जा रही है…",
-  "pop.layers.title": "आबादी की परतें",
+  "pop.layers.title": "आबादी की परत",
   "pop.layers.none": "अभी कोई जनसंख्या परत नहीं।",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

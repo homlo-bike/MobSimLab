@@ -59,7 +59,7 @@ export const populationUr = {
   "pop.upload.noZones": "پہلے زون شناخت فیلڈ والے GeoJSON زون اپ لوڈ کریں۔",
   "pop.upload.send": "اپ لوڈ کریں",
   "pop.upload.sending": "فائل اپ لوڈ اور پڑھی جا رہی ہے…",
-  "pop.layers.title": "آبادی کی پرتیں",
+  "pop.layers.title": "آبادی کی پرت",
   "pop.layers.none": "ابھی آبادی کی کوئی پرت نہیں۔",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

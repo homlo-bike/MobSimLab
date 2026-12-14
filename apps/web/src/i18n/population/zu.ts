@@ -60,7 +60,7 @@ export const populationZu = {
   "pop.upload.noZones": "Qala ngokulayisha izindawo ze-GeoJSON ezinenkambu ye-ID yendawo.",
   "pop.upload.send": "Layisha",
   "pop.upload.sending": "Ilayisha futhi ifunda ifayela…",
-  "pop.layers.title": "Izingqimba zenani labantu",
+  "pop.layers.title": "Isendlalelo senani labantu",
   "pop.layers.none": "Azikho izingqimba zenani labantu okwamanje.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

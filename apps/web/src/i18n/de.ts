@@ -635,7 +635,7 @@ export const de: Messages = {
   "print.intro": "Ein Bericht mit dem Projektnamen und dem heutigen Datum.",
   "print.include": "Enthalten",
   "print.map": "Karte, wie sie jetzt angezeigt wird",
-  "print.mapHidden": "Öffne den Tab Sim Lab, Erstellen oder GIS, um die Karte aufzunehmen.",
+  "print.mapHidden": "Öffnen Sie den Tab Sim Lab, Erstellen oder GIS, um die Karte aufzunehmen.",
   "print.tables": "Kostentabellen",
   "print.pdfHint": "Um ein PDF zu speichern, wähle im sich öffnenden Dialog „Als PDF speichern“ als Drucker.",
   "print.print": "Drucken…",
