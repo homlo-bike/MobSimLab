@@ -71,4 +71,11 @@ export const geodataYo = {
   "data.missing": "Àwọn apá {n} sọnù tàbí bàjẹ́: {list}",
   "data.incomplete": "Kò pé: apá {n} nínú {total} sọnù",
   "data.fetchMissing": "Mú èyí tó sọnù wá",
+  "data.piece.overpass_tile": "Táìlì Overpass {name}",
+  "data.piece.osm_region": "Agbègbè OpenStreetMap {name}",
+  "data.piece.dem_cell": "Sẹ́ẹ̀lì gíga {name}",
+  "data.problem.fileMissing": "Fáìlì àwòrán ilẹ̀ tí a pamọ́ ti sọnù",
+  "data.problem.fileDamaged": "Fáìlì àwòrán ilẹ̀ tí a pamọ́ ti bàjẹ́",
+  "data.problem.rows": "Tábìlì ibi ìpamọ́ dátà {table}: ìlà {found} nínú {expected}",
+  "data.problem.tiles": "Táìlì gíga inú ibi ìpamọ́ dátà: {found} nínú {expected}",
 } satisfies GeodataMessages;

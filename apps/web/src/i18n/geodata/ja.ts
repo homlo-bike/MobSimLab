@@ -72,4 +72,11 @@ export const geodataJa = {
   "data.missing": "{n} 個のデータが欠けているか壊れています: {list}",
   "data.incomplete": "不完全: {total} 個中 {n} 個が欠けています",
   "data.fetchMissing": "不足分を取得",
+  "data.piece.overpass_tile": "Overpass タイル {name}",
+  "data.piece.osm_region": "OpenStreetMap 地域 {name}",
+  "data.piece.dem_cell": "標高セル {name}",
+  "data.problem.fileMissing": "保存された地図ファイルがありません",
+  "data.problem.fileDamaged": "保存された地図ファイルが壊れています",
+  "data.problem.rows": "データベーステーブル {table}: {expected} 行中 {found} 行",
+  "data.problem.tiles": "データベース内の標高タイル: {expected} 枚中 {found} 枚",
 } satisfies GeodataMessages;

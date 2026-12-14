@@ -72,4 +72,11 @@ export const geodataEs = {
   "data.missing": "Faltan o están dañadas {n} piezas: {list}",
   "data.incomplete": "Incompleto: faltan {n} de {total} piezas",
   "data.fetchMissing": "Descargar lo que falta",
+  "data.piece.overpass_tile": "Tesela de Overpass {name}",
+  "data.piece.osm_region": "Región de OpenStreetMap {name}",
+  "data.piece.dem_cell": "Celda de elevación {name}",
+  "data.problem.fileMissing": "Falta el archivo de mapa guardado",
+  "data.problem.fileDamaged": "El archivo de mapa guardado está dañado",
+  "data.problem.rows": "Tabla de la base de datos {table}: {found} de {expected} filas",
+  "data.problem.tiles": "Teselas de elevación en la base de datos: {found} de {expected}",
 } satisfies GeodataMessages;

@@ -73,4 +73,11 @@ export const geodataDe = {
   "data.missing": "{n} Teile fehlen oder sind beschädigt: {list}",
   "data.incomplete": "Unvollständig: {n} von {total} Teilen fehlen",
   "data.fetchMissing": "Fehlendes laden",
+  "data.piece.overpass_tile": "Overpass-Kachel {name}",
+  "data.piece.osm_region": "OpenStreetMap-Region {name}",
+  "data.piece.dem_cell": "Höhenzelle {name}",
+  "data.problem.fileMissing": "Die gespeicherte Kartendatei fehlt",
+  "data.problem.fileDamaged": "Die gespeicherte Kartendatei ist beschädigt",
+  "data.problem.rows": "Datenbanktabelle {table}: {found} von {expected} Zeilen",
+  "data.problem.tiles": "Höhenkacheln in der Datenbank: {found} von {expected}",
 } satisfies GeodataMessages;

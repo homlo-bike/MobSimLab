@@ -720,7 +720,10 @@ describe("geodata import", () => {
     expect(st.osm.current).toMatchObject({ status: "done", method: "overpass" });
     expect(st.osm.current.stats.pieces).toBeGreaterThan(1);
     expect(st.osm.current.stats.missing).toHaveLength(1);
-    expect(st.osm.current.stats.missing[0]).toMatch(/^Overpass tile 8\.\d+,49\.\d+,/);
+    expect(st.osm.current.stats.missing[0]).toEqual({
+      piece: "overpass_tile",
+      name: expect.stringMatching(/^8\.\d+,49\.\d+,/),
+    });
 
     // The check lists the missing tile; fetching the missing pieces asks Overpass for that tile only.
     const check = (await as("alice").get(`/api/projects/${other}/geodata/check`)).body;
@@ -730,7 +733,7 @@ describe("geodata import", () => {
         kind: "osm",
         importId: st.osm.current.id,
         pieces: st.osm.current.stats.pieces,
-        problems: st.osm.current.stats.missing,
+        problems: [{ problem: "missing", ...st.osm.current.stats.missing[0] }],
       },
     ]);
     expect(
@@ -758,8 +761,8 @@ describe("geodata import", () => {
     expect(lost.complete).toBe(false);
     expect(lost.imports[0].problems).toEqual(
       expect.arrayContaining([
-        "The kept map file is missing",
-        expect.stringMatching(/^Database table osm_way_road: 0 of 5 rows$/),
+        { problem: "file_missing" },
+        { problem: "rows", table: "osm_way_road", found: 0, expected: 5 },
       ]),
     );
   });

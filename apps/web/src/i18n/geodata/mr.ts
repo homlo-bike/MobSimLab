@@ -71,4 +71,11 @@ export const geodataMr = {
   "data.missing": "{n} भाग गायब किंवा खराब आहेत: {list}",
   "data.incomplete": "अपूर्ण: {total} पैकी {n} भाग गायब",
   "data.fetchMissing": "गायब आणा",
+  "data.piece.overpass_tile": "Overpass टाइल {name}",
+  "data.piece.osm_region": "OpenStreetMap क्षेत्र {name}",
+  "data.piece.dem_cell": "उंची सेल {name}",
+  "data.problem.fileMissing": "जतन केलेली नकाशा फाइल गायब आहे",
+  "data.problem.fileDamaged": "जतन केलेली नकाशा फाइल खराब आहे",
+  "data.problem.rows": "डेटाबेस तक्ता {table}: {expected} पैकी {found} ओळी",
+  "data.problem.tiles": "डेटाबेसमधील उंची टाइल: {expected} पैकी {found}",
 } satisfies GeodataMessages;

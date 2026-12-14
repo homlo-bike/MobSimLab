@@ -73,4 +73,11 @@ export const geodataNl = {
   "data.missing": "{n} stukken ontbreken of zijn beschadigd: {list}",
   "data.incomplete": "Onvolledig: {n} van {total} stukken ontbreken",
   "data.fetchMissing": "Ontbrekende ophalen",
+  "data.piece.overpass_tile": "Overpass-tegel {name}",
+  "data.piece.osm_region": "OpenStreetMap-regio {name}",
+  "data.piece.dem_cell": "Hoogtecel {name}",
+  "data.problem.fileMissing": "Het bewaarde kaartbestand ontbreekt",
+  "data.problem.fileDamaged": "Het bewaarde kaartbestand is beschadigd",
+  "data.problem.rows": "Databasetabel {table}: {found} van {expected} rijen",
+  "data.problem.tiles": "Hoogtetegels in de database: {found} van {expected}",
 } satisfies GeodataMessages;

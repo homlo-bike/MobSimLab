@@ -73,4 +73,11 @@ export const geodataUz = {
   "data.missing": "{n} ta qism yo‘q yoki buzilgan: {list}",
   "data.incomplete": "To‘liq emas: {total} ta qismdan {n} tasi yo‘q",
   "data.fetchMissing": "Yo‘qlarini olish",
+  "data.piece.overpass_tile": "Overpass plitkasi {name}",
+  "data.piece.osm_region": "OpenStreetMap hududi {name}",
+  "data.piece.dem_cell": "Balandlik katagi {name}",
+  "data.problem.fileMissing": "Saqlangan xarita fayli yo‘q",
+  "data.problem.fileDamaged": "Saqlangan xarita fayli buzilgan",
+  "data.problem.rows": "Ma‘lumotlar bazasi jadvali {table}: {expected} qatordan {found} tasi",
+  "data.problem.tiles": "Ma‘lumotlar bazasidagi balandlik plitkalari: {expected} tadan {found} tasi",
 } satisfies GeodataMessages;

@@ -71,4 +71,11 @@ export const geodataZu = {
   "data.missing": "Izingxenye ezingu-{n} ziyashoda noma ziyonakele: {list}",
   "data.incomplete": "Akuphelele: izingxenye ezingu-{n} kwezingu-{total} ziyashoda",
   "data.fetchMissing": "Letha okushodayo",
+  "data.piece.overpass_tile": "Ithayela le-Overpass {name}",
+  "data.piece.osm_region": "Isifunda se-OpenStreetMap {name}",
+  "data.piece.dem_cell": "Iseli lokuphakama {name}",
+  "data.problem.fileMissing": "Ifayela lemephu eligciniwe lishodile",
+  "data.problem.fileDamaged": "Ifayela lemephu eligciniwe lonakele",
+  "data.problem.rows": "Ithebula ledathabheyisi {table}: imigqa engu-{found} kweyingu-{expected}",
+  "data.problem.tiles": "Amathayela okuphakama kudathabheyisi: angu-{found} kwangu-{expected}",
 } satisfies GeodataMessages;

@@ -73,4 +73,11 @@ export const geodataTa = {
   "data.missing": "{n} பகுதிகள் இல்லை அல்லது சேதமடைந்துள்ளன: {list}",
   "data.incomplete": "முழுமையற்றது: {total} பகுதிகளில் {n} இல்லை",
   "data.fetchMissing": "இல்லாதவற்றைப் பெறு",
+  "data.piece.overpass_tile": "Overpass ஓடு {name}",
+  "data.piece.osm_region": "OpenStreetMap பகுதி {name}",
+  "data.piece.dem_cell": "உயரக் கலம் {name}",
+  "data.problem.fileMissing": "சேமித்த வரைபடக் கோப்பு இல்லை",
+  "data.problem.fileDamaged": "சேமித்த வரைபடக் கோப்பு சேதமடைந்துள்ளது",
+  "data.problem.rows": "தரவுத்தள அட்டவணை {table}: {expected} வரிசைகளில் {found}",
+  "data.problem.tiles": "தரவுத்தளத்தில் உயர ஓடுகள்: {expected} இல் {found}",
 } satisfies GeodataMessages;

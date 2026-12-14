@@ -69,4 +69,11 @@ export const geodataAm = {
   "data.missing": "{n} ቁርጥራጮች ጠፍተዋል ወይም ተበላሽተዋል፦ {list}",
   "data.incomplete": "ያልተሟላ፦ ከ{total} ቁርጥራጮች {n} ጎድለዋል",
   "data.fetchMissing": "የጎደለውን አምጣ",
+  "data.piece.overpass_tile": "የ Overpass ንጣፍ {name}",
+  "data.piece.osm_region": "የ OpenStreetMap ክልል {name}",
+  "data.piece.dem_cell": "የከፍታ ሴል {name}",
+  "data.problem.fileMissing": "የተቀመጠው የካርታ ፋይል ጠፍቷል",
+  "data.problem.fileDamaged": "የተቀመጠው የካርታ ፋይል ተበላሽቷል",
+  "data.problem.rows": "የመረጃ ቋት ሠንጠረዥ {table}፦ ከ{expected} ረድፎች {found}",
+  "data.problem.tiles": "በመረጃ ቋቱ ውስጥ ያሉ የከፍታ ንጣፎች፦ ከ{expected} {found}",
 } satisfies GeodataMessages;

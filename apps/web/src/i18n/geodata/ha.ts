@@ -71,4 +71,11 @@ export const geodataHa = {
   "data.missing": "Guntuna {n} sun ɓace ko sun lalace: {list}",
   "data.incomplete": "Bai cika ba: guntuna {n} cikin {total} sun ɓace",
   "data.fetchMissing": "Ɗauko abin da ya ɓace",
+  "data.piece.overpass_tile": "Tayal ɗin Overpass {name}",
+  "data.piece.osm_region": "Yankin OpenStreetMap {name}",
+  "data.piece.dem_cell": "Ƙwayar tsayi {name}",
+  "data.problem.fileMissing": "Fayil ɗin taswirar da aka ajiye ya ɓace",
+  "data.problem.fileDamaged": "Fayil ɗin taswirar da aka ajiye ya lalace",
+  "data.problem.rows": "Teburin bayanai {table}: layuka {found} cikin {expected}",
+  "data.problem.tiles": "Tayal ɗin tsayi a cikin rumbun bayanai: {found} cikin {expected}",
 } satisfies GeodataMessages;

@@ -71,4 +71,11 @@ export const geodataKk = {
   "data.missing": "{n} бөлік жоқ немесе бүлінген: {list}",
   "data.incomplete": "Толық емес: {total} бөліктің {n} жоқ",
   "data.fetchMissing": "Жоқтарын алу",
+  "data.piece.overpass_tile": "Overpass тақтасы {name}",
+  "data.piece.osm_region": "OpenStreetMap аймағы {name}",
+  "data.piece.dem_cell": "Биіктік ұясы {name}",
+  "data.problem.fileMissing": "Сақталған карта файлы жоқ",
+  "data.problem.fileDamaged": "Сақталған карта файлы бүлінген",
+  "data.problem.rows": "Дерекқор кестесі {table}: {expected} жолдың {found}",
+  "data.problem.tiles": "Дерекқордағы биіктік тақталары: {expected} ішінен {found}",
 } satisfies GeodataMessages;

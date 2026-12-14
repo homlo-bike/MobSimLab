@@ -72,4 +72,11 @@ export const geodataIt = {
   "data.missing": "{n} parti mancano o sono danneggiate: {list}",
   "data.incomplete": "Incompleto: mancano {n} parti su {total}",
   "data.fetchMissing": "Scarica i mancanti",
+  "data.piece.overpass_tile": "Tile Overpass {name}",
+  "data.piece.osm_region": "Regione OpenStreetMap {name}",
+  "data.piece.dem_cell": "Cella di quota {name}",
+  "data.problem.fileMissing": "Il file mappa conservato manca",
+  "data.problem.fileDamaged": "Il file mappa conservato è danneggiato",
+  "data.problem.rows": "Tabella del database {table}: {found} righe su {expected}",
+  "data.problem.tiles": "Tile di quota nel database: {found} su {expected}",
 } satisfies GeodataMessages;

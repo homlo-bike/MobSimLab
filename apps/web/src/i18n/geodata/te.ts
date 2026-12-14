@@ -73,4 +73,11 @@ export const geodataTe = {
   "data.missing": "{n} భాగాలు లేవు లేదా పాడయ్యాయి: {list}",
   "data.incomplete": "అసంపూర్ణం: {total} భాగాలలో {n} లేవు",
   "data.fetchMissing": "లేనివి తెచ్చుకో",
+  "data.piece.overpass_tile": "Overpass టైల్ {name}",
+  "data.piece.osm_region": "OpenStreetMap ప్రాంతం {name}",
+  "data.piece.dem_cell": "ఎత్తు సెల్ {name}",
+  "data.problem.fileMissing": "భద్రపరచిన మ్యాప్ ఫైల్ లేదు",
+  "data.problem.fileDamaged": "భద్రపరచిన మ్యాప్ ఫైల్ పాడైంది",
+  "data.problem.rows": "డేటాబేస్ పట్టిక {table}: {expected} వరుసలలో {found}",
+  "data.problem.tiles": "డేటాబేస్‌లో ఎత్తు టైల్స్: {expected} లో {found}",
 } satisfies GeodataMessages;

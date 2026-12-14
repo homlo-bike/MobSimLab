@@ -71,4 +71,11 @@ export const geodataUr = {
   "data.missing": "{n} حصے غائب یا خراب ہیں: {list}",
   "data.incomplete": "نامکمل: {total} میں سے {n} حصے غائب ہیں",
   "data.fetchMissing": "غائب حاصل کریں",
+  "data.piece.overpass_tile": "Overpass ٹائل {name}",
+  "data.piece.osm_region": "OpenStreetMap علاقہ {name}",
+  "data.piece.dem_cell": "بلندی کا خانہ {name}",
+  "data.problem.fileMissing": "محفوظ شدہ نقشے کی فائل غائب ہے",
+  "data.problem.fileDamaged": "محفوظ شدہ نقشے کی فائل خراب ہے",
+  "data.problem.rows": "ڈیٹا بیس جدول {table}: {expected} میں سے {found} قطاریں",
+  "data.problem.tiles": "ڈیٹا بیس میں بلندی کے ٹائل: {expected} میں سے {found}",
 } satisfies GeodataMessages;

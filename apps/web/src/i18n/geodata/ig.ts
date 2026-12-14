@@ -72,4 +72,11 @@ export const geodataIg = {
   "data.missing": "Mpempe {n} efunahụla ma ọ bụ mebiri emebi: {list}",
   "data.incomplete": "Ezughị ezu: mpempe {n} n’ime {total} efunahụla",
   "data.fetchMissing": "Weta ihe efunahụrụ",
+  "data.piece.overpass_tile": "Tile Overpass {name}",
+  "data.piece.osm_region": "Mpaghara OpenStreetMap {name}",
+  "data.piece.dem_cell": "Obere ịdị elu {name}",
+  "data.problem.fileMissing": "Faịlụ maapụ echekwara efunahụla",
+  "data.problem.fileDamaged": "Faịlụ maapụ echekwara mebiri emebi",
+  "data.problem.rows": "Tebụl nchekwa data {table}: ahịrị {found} n’ime {expected}",
+  "data.problem.tiles": "Tile ịdị elu dị na nchekwa data: {found} n’ime {expected}",
 } satisfies GeodataMessages;

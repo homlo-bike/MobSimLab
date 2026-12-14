@@ -71,4 +71,11 @@ export const geodataPt = {
   "data.missing": "{n} partes estão em falta ou danificadas: {list}",
   "data.incomplete": "Incompleto: faltam {n} de {total} partes",
   "data.fetchMissing": "Obter o que falta",
+  "data.piece.overpass_tile": "Mosaico Overpass {name}",
+  "data.piece.osm_region": "Região OpenStreetMap {name}",
+  "data.piece.dem_cell": "Célula de elevação {name}",
+  "data.problem.fileMissing": "O ficheiro de mapa guardado está em falta",
+  "data.problem.fileDamaged": "O ficheiro de mapa guardado está danificado",
+  "data.problem.rows": "Tabela da base de dados {table}: {found} de {expected} linhas",
+  "data.problem.tiles": "Mosaicos de elevação na base de dados: {found} de {expected}",
 } satisfies GeodataMessages;

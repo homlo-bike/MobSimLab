@@ -71,4 +71,11 @@ export const geodataVi = {
   "data.missing": "{n} phần bị thiếu hoặc hỏng: {list}",
   "data.incomplete": "Chưa đầy đủ: thiếu {n} trên {total} phần",
   "data.fetchMissing": "Tải phần còn thiếu",
+  "data.piece.overpass_tile": "Ô Overpass {name}",
+  "data.piece.osm_region": "Vùng OpenStreetMap {name}",
+  "data.piece.dem_cell": "Ô cao độ {name}",
+  "data.problem.fileMissing": "Thiếu tệp bản đồ đã lưu",
+  "data.problem.fileDamaged": "Tệp bản đồ đã lưu bị hỏng",
+  "data.problem.rows": "Bảng cơ sở dữ liệu {table}: {found} trên {expected} hàng",
+  "data.problem.tiles": "Ô cao độ trong cơ sở dữ liệu: {found} trên {expected}",
 } satisfies GeodataMessages;

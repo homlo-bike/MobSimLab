@@ -71,4 +71,11 @@ export const geodataPl = {
   "data.missing": "Brakuje lub uszkodzono elementów: {n}: {list}",
   "data.incomplete": "Niekompletne: brakuje {n} z {total} elementów",
   "data.fetchMissing": "Pobierz brakujące",
+  "data.piece.overpass_tile": "Kafelek Overpass {name}",
+  "data.piece.osm_region": "Region OpenStreetMap {name}",
+  "data.piece.dem_cell": "Komórka wysokości {name}",
+  "data.problem.fileMissing": "Brakuje zapisanego pliku mapy",
+  "data.problem.fileDamaged": "Zapisany plik mapy jest uszkodzony",
+  "data.problem.rows": "Tabela bazy danych {table}: {found} z {expected} wierszy",
+  "data.problem.tiles": "Kafelki wysokości w bazie danych: {found} z {expected}",
 } satisfies GeodataMessages;

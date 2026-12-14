@@ -73,4 +73,11 @@ export const geodataRu = {
   "data.missing": "Частей отсутствует или повреждено: {n}: {list}",
   "data.incomplete": "Неполно: не хватает {n} из {total} частей",
   "data.fetchMissing": "Докачать недостающее",
+  "data.piece.overpass_tile": "Тайл Overpass {name}",
+  "data.piece.osm_region": "Регион OpenStreetMap {name}",
+  "data.piece.dem_cell": "Ячейка высот {name}",
+  "data.problem.fileMissing": "Сохранённый файл карты отсутствует",
+  "data.problem.fileDamaged": "Сохранённый файл карты повреждён",
+  "data.problem.rows": "Таблица базы данных {table}: {found} из {expected} строк",
+  "data.problem.tiles": "Тайлы высот в базе данных: {found} из {expected}",
 } satisfies GeodataMessages;

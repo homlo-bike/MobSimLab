@@ -71,4 +71,11 @@ export const geodataId = {
   "data.missing": "{n} bagian hilang atau rusak: {list}",
   "data.incomplete": "Tidak lengkap: {n} dari {total} bagian hilang",
   "data.fetchMissing": "Ambil yang hilang",
+  "data.piece.overpass_tile": "Ubin Overpass {name}",
+  "data.piece.osm_region": "Wilayah OpenStreetMap {name}",
+  "data.piece.dem_cell": "Sel ketinggian {name}",
+  "data.problem.fileMissing": "Berkas peta yang disimpan hilang",
+  "data.problem.fileDamaged": "Berkas peta yang disimpan rusak",
+  "data.problem.rows": "Tabel basis data {table}: {found} dari {expected} baris",
+  "data.problem.tiles": "Ubin ketinggian di basis data: {found} dari {expected}",
 } satisfies GeodataMessages;

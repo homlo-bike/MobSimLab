@@ -72,4 +72,11 @@ export const geodataFa = {
   "data.missing": "{n} قطعه وجود ندارد یا آسیب دیده است: {list}",
   "data.incomplete": "ناقص: {n} قطعه از {total} قطعه وجود ندارد",
   "data.fetchMissing": "دریافت موارد ناقص",
+  "data.piece.overpass_tile": "کاشی Overpass ‏{name}",
+  "data.piece.osm_region": "منطقه OpenStreetMap ‏{name}",
+  "data.piece.dem_cell": "سلول ارتفاع {name}",
+  "data.problem.fileMissing": "پرونده نقشه ذخیره‌شده وجود ندارد",
+  "data.problem.fileDamaged": "پرونده نقشه ذخیره‌شده آسیب دیده است",
+  "data.problem.rows": "جدول پایگاه داده {table}: {found} از {expected} ردیف",
+  "data.problem.tiles": "کاشی‌های ارتفاع در پایگاه داده: {found} از {expected}",
 } satisfies GeodataMessages;

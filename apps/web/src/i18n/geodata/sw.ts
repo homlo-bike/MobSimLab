@@ -71,4 +71,11 @@ export const geodataSw = {
   "data.missing": "Vipande {n} vimepotea au vimeharibika: {list}",
   "data.incomplete": "Haijakamilika: vipande {n} kati ya {total} vimepotea",
   "data.fetchMissing": "Leta vilivyopotea",
+  "data.piece.overpass_tile": "Kigae cha Overpass {name}",
+  "data.piece.osm_region": "Eneo la OpenStreetMap {name}",
+  "data.piece.dem_cell": "Seli ya mwinuko {name}",
+  "data.problem.fileMissing": "Faili ya ramani iliyohifadhiwa haipo",
+  "data.problem.fileDamaged": "Faili ya ramani iliyohifadhiwa imeharibika",
+  "data.problem.rows": "Jedwali la hifadhidata {table}: safu {found} kati ya {expected}",
+  "data.problem.tiles": "Vigae vya mwinuko kwenye hifadhidata: {found} kati ya {expected}",
 } satisfies GeodataMessages;

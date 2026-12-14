@@ -71,4 +71,11 @@ export const geodataBn = {
   "data.missing": "{n}টি অংশ নেই বা নষ্ট: {list}",
   "data.incomplete": "অসম্পূর্ণ: {total}টির মধ্যে {n}টি অংশ নেই",
   "data.fetchMissing": "নেই যা আনুন",
+  "data.piece.overpass_tile": "Overpass টাইল {name}",
+  "data.piece.osm_region": "OpenStreetMap অঞ্চল {name}",
+  "data.piece.dem_cell": "উচ্চতার ঘর {name}",
+  "data.problem.fileMissing": "সংরক্ষিত মানচিত্র ফাইলটি নেই",
+  "data.problem.fileDamaged": "সংরক্ষিত মানচিত্র ফাইলটি নষ্ট",
+  "data.problem.rows": "ডাটাবেস টেবিল {table}: {expected}টির মধ্যে {found}টি সারি",
+  "data.problem.tiles": "ডাটাবেসে উচ্চতার টাইল: {expected}টির মধ্যে {found}টি",
 } satisfies GeodataMessages;

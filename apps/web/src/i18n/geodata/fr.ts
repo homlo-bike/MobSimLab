@@ -72,4 +72,11 @@ export const geodataFr = {
   "data.missing": "{n} éléments sont manquants ou endommagés : {list}",
   "data.incomplete": "Incomplet : {n} éléments sur {total} manquent",
   "data.fetchMissing": "Récupérer le manquant",
+  "data.piece.overpass_tile": "Tuile Overpass {name}",
+  "data.piece.osm_region": "Région OpenStreetMap {name}",
+  "data.piece.dem_cell": "Cellule d’altitude {name}",
+  "data.problem.fileMissing": "Le fichier de carte conservé est manquant",
+  "data.problem.fileDamaged": "Le fichier de carte conservé est endommagé",
+  "data.problem.rows": "Table de la base de données {table} : {found} lignes sur {expected}",
+  "data.problem.tiles": "Tuiles d’altitude dans la base de données : {found} sur {expected}",
 } satisfies GeodataMessages;
