@@ -36,6 +36,15 @@ client."
    - The instant helpers that snap a point to a track or street while drawing, such as the railway editor and
      street line routing (ADR-0031). A round trip to the server would make drawing lag.
 
+7. The Simulator's test replay is made on the server too (2026-12-14, product owner: "the simulation calculated on
+   the server and played on the UI"). The `replay` engine (`features/capacity/replay.worker.ts`) runs the rail
+   engine's replay, drives the street line vehicles as their vehicle can (`motion.ts`: each street's legal speed,
+   speeding up and braking, curves, slopes from the ground heights the page fetches), checks the replay for jumps,
+   vehicles off their route, speeds above the vehicle's top, collisions and vehicles that appear or vanish, fixes
+   what it can (`replayFixes.ts`) and answers with the replay and what it found, which the page lists in Checks.
+   It also runs the test's street lines together. Frames are 2 s apart. The static viewer has no server and shows
+   no test replay.
+
 ## Alternatives considered
 
 - **Rewrite each engine as a REST endpoint.** This would mean a new API and new tests for every engine, and the

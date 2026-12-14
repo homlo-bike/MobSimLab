@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { closestDepot } from "../src/features/depots/model";
 import type { SavedDepot } from "../src/features/depots/types";
-import { replayGeoJson, vehicleRing } from "../src/features/road-sim/replay";
+import { replayGeoJson, vehicleRing, vehicleShape } from "../src/features/road-sim/replay";
 import type { Replay } from "../src/features/road-sim/types";
 import { legsToGeoJson } from "../src/features/street-lines/geojson";
 import type { LineView } from "../src/features/street-lines/types";
@@ -35,6 +35,18 @@ describe("street and bus display", () => {
     expect(Math.min(...lons) * 111_320).toBeCloseTo(-12, 1);
     expect((Math.max(...lats) - Math.min(...lats)) * 111_320).toBeCloseTo(2.55, 1);
     expect(ring[0]).toEqual(ring[ring.length - 1]);
+  });
+
+  it("draws a train around its middle and a street vehicle behind its front", () => {
+    // Heading east, 60 m long: a train spans 30 m either side of its position.
+    const lons = (ring: [number, number][]) => ring.map((p) => p[0] * 111_320);
+    const train = lons(vehicleShape([0, 0], 90, 60, 2.65, "rail"));
+    expect(Math.max(...train)).toBeCloseTo(30, 1);
+    expect(Math.min(...train)).toBeCloseTo(-30, 1);
+    const bus = lons(vehicleShape([0, 0], 90, 12, 2.55, "bus"));
+    expect(Math.max(...bus)).toBeCloseTo(0, 6);
+    expect(Math.min(...bus)).toBeCloseTo(-12, 1);
+    expect(vehicleShape([0, 0], 90, 12, 2.55, undefined)).toEqual(vehicleRing([0, 0], 90, 12, 2.55));
   });
 
   it("gives each vehicle a dot and a to-scale shape, with the line's size", () => {
