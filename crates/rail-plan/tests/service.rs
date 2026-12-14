@@ -49,6 +49,7 @@ fn shuttle() -> ServiceLine {
         supplement_share: None,
         reverse_at: Vec::new(),
         reverse_s: None,
+        bands: Vec::new(),
     }
 }
 
@@ -102,6 +103,62 @@ fn a_long_off_peak_runs_at_its_headway_between_the_ramps() {
     for w in b.windows(2) {
         assert!((w[0].to_s - w[1].from_s).abs() < 1e-6);
     }
+}
+
+#[test]
+fn a_line_s_own_bands_replace_the_day_service_inside_their_hours() {
+    let mut l = shuttle();
+    l.first_s = 5.0 * 3600.0;
+    l.last_s = 24.0 * 3600.0;
+    let band = |from: f64, to: f64, h: f64| rail_plan::Band {
+        from_s: from * 3600.0,
+        to_s: to * 3600.0,
+        headway_s: h,
+    };
+    // An evening band and a night band past the end of the day service; the night band comes later
+    // in the list, so it runs where the two overlap.
+    l.bands = vec![band(19.0, 23.5, 900.0), band(23.0, 29.0, 1800.0)];
+    let b = service_bands(&l);
+    let at = |h: f64| {
+        b.iter()
+            .find(|x| x.from_s <= h * 3600.0 && h * 3600.0 < x.to_s)
+            .map(|x| x.headway_s)
+    };
+    assert_eq!(at(12.0), Some(1200.0));
+    assert_eq!(at(19.0), Some(900.0));
+    assert_eq!(at(22.9), Some(900.0));
+    assert_eq!(at(23.0), Some(1800.0));
+    assert_eq!(at(28.5), Some(1800.0));
+    assert_eq!(at(29.0), None);
+    for w in b.windows(2) {
+        assert!((w[0].to_s - w[1].from_s).abs() < 1e-6);
+    }
+    // A band without a usable headway is left out.
+    l.bands = vec![band(19.0, 23.0, 0.0)];
+    assert!(service_bands(&l).iter().all(|x| x.headway_s != 0.0));
+}
+
+#[test]
+fn a_night_band_after_the_day_service_runs_its_trains_in_the_published_timetable() {
+    let mut l = shuttle();
+    // 10:00 to 11:00, every 15 min, after the day service ends at 10:00.
+    l.bands = vec![rail_plan::Band {
+        from_s: 10.0 * 3600.0,
+        to_s: 11.0 * 3600.0,
+        headway_s: 900.0,
+    }];
+    let out = publish_service(&topology(), &[l], "weekday").unwrap();
+    let late = out
+        .timetable
+        .trips
+        .iter()
+        .filter(|t| t.stop_times[0].departure_time >= 10 * 3600)
+        .count();
+    assert!(
+        late >= 6,
+        "{late} trips after 10:00: {:?}",
+        out.lines[0].issues
+    );
 }
 
 #[test]

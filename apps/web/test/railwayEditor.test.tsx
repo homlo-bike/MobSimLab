@@ -1,3 +1,4 @@
+import { railLineFor } from "../src/features/timetables/dayTypes";
 import { paramNumber } from "../src/workspace/preferences";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
@@ -2284,6 +2285,12 @@ describe("Railway editor", () => {
     expect(access.textContent).toMatch(/Step [+−±]\d+ mm/);
     fireEvent.change(screen.getByLabelText("Peak headway"), { target: { value: "10" } });
     fireEvent.change(screen.getByLabelText("Off-peak headway"), { target: { value: "20" } });
+    // A night band, every 30 min from 23:00 (taken away again below, so the publishing checks keep their trips).
+    fireEvent.click(screen.getByRole("button", { name: "Add band" }));
+    expect((screen.getByLabelText("Band from") as HTMLInputElement).value).toBe("23:00");
+    fireEvent.change(screen.getByLabelText("Band to"), { target: { value: "01:00" } });
+    fireEvent.click(screen.getByRole("button", { name: "Delete band" }));
+    expect(screen.queryByLabelText("Band from")).toBeNull();
     // The calendar's peaks of the day type.
     expect(screen.getByText("Peaks 07:00–09:00, 16:00–19:00.")).toBeTruthy();
     // Only stops between the terminals can be marked as reversals (B065).
@@ -2933,6 +2940,25 @@ describe("service lines", () => {
     const broken = updateLine(d, "line1", (l) => ({ ...l, stations: [1] }));
     expect(lineProblem(broken, broken.lines![0]!)).toBe("rail.line.needsStops");
     expect(engineLines(broken)).toEqual([]);
+    // The line's own bands, in seconds of its service day: one after midnight belongs to that night.
+    const banded = updateLine(d, "line1", (l) => ({
+      ...l,
+      bands: [
+        { fromMin: 20 * 60, toMin: 23 * 60, headwayMin: 15 },
+        { fromMin: 60, toMin: 4 * 60, headwayMin: 30 },
+      ],
+    }));
+    expect(engineLines(banded)[0]!.bands).toEqual([
+      { from_s: 20 * 3600, to_s: 23 * 3600, headway_s: 900 },
+      { from_s: 25 * 3600, to_s: 28 * 3600, headway_s: 1800 },
+    ]);
+    // A day type's own bands, none that day, or the weekday's.
+    const sat = { firstMin: 360, lastMin: 1380, peakHeadwayMin: 10, offPeakHeadwayMin: 20 };
+    const line = banded.lines![0]!;
+    expect(railLineFor({ ...line, days: { saturday: sat } }, "saturday").bands).toEqual(line.bands);
+    expect(
+      railLineFor({ ...line, days: { saturday: { ...sat, bands: [] } } }, "saturday").bands,
+    ).toBeUndefined();
     expect(hhmm(24 * 60 + 30)).toBe("24:30");
     expect(parseHhmm("5:15")).toBe(315);
     expect(parseHhmm("28:00")).toBeNull();
