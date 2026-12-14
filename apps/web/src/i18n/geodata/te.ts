@@ -14,7 +14,7 @@ export const geodataTe = {
   "data.outside":
     "గీత ఇప్పుడు దిగుమతి చేసిన ప్రాంతం దాటి వెళ్తుంది. కొత్త ప్రాంతాన్ని దిగుమతి చేయడానికి రిఫ్రెష్ చేయండి.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "పూర్తి-వివరాల ప్రాంతంలోని {n} భాగాల్లో దిగుమతి చేసిన మ్యాప్ డేటాలో ప్రధాన రోడ్లు మాత్రమే ఉన్నాయి: {list}. అక్కడ మరింత పూర్తి ఫైల్‌ను దిగుమతి చేయండి.",
   "data.method": "డేటా ఇక్కడి నుండి తీసుకోండి",
   "data.method.overpass": "Overpass ({max} చ.కి.మీ వరకు ప్రాంతాలు)",
   "data.method.geofabrik": "Geofabrik",

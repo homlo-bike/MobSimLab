@@ -41,7 +41,7 @@ export const areaId = {
   "aw.confirm.back": "Kembali ke peta",
   "aw.confirm.save": "Simpan dan unduh {mb} MB",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Sebuah poligon kini lebih besar dari {max} km², jadi data peta berasal dari Geofabrik, bukan Overpass: unduhan tiap negara yang dijangkau poligon, dipotong sesuai poligon.",
   "aw.select": "Pilih area",
   "aw.selectHint": "Gambar batas proyek di peta. Data peta hanya diunduh di dalamnya.",
   "aw.change": "Ubah area",

@@ -41,7 +41,7 @@ export const areaRu = {
   "aw.confirm.back": "Вернуться к карте",
   "aw.confirm.save": "Сохранить и загрузить {mb} МБ",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Один из полигонов теперь больше {max} км², поэтому данные карты берутся из Geofabrik, а не из Overpass: загрузка каждой страны, которой касаются полигоны, обрезанная по ним.",
   "aw.select": "Выбрать территорию",
   "aw.selectHint":
     "Нарисуйте границы проекта на карте. Картографические данные загружаются только внутри них.",

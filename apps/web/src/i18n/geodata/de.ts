@@ -14,7 +14,7 @@ export const geodataDe = {
   "data.outside":
     "Die Zeichnung reicht jetzt über das importierte Gebiet hinaus. Aktualisieren Sie, um das neue Gebiet zu importieren.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "In {n} Teilen des Gebiets mit voller Detailtiefe enthalten die importierten Kartendaten nur Hauptstraßen: {list}. Importieren Sie dort eine vollständigere Datei.",
   "data.method": "Daten holen von",
   "data.method.overpass": "Overpass (Gebiete bis {max} km²)",
   "data.method.geofabrik": "Geofabrik",

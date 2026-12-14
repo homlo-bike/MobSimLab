@@ -41,7 +41,7 @@ export const areaHa = {
   "aw.confirm.back": "Koma taswira",
   "aw.confirm.save": "Ajiye ka sauke MB {mb}",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Wani polygon yanzu ya fi {max} km², don haka bayanan taswira suna zuwa daga Geofabrik maimakon Overpass: zazzagewar kowace ƙasa da polygon ɗin ke kaiwa, an yanke ta daidai da su.",
   "aw.select": "Zaɓi yanki",
   "aw.selectHint": "Zana iyakokin aikin a taswira. Ana sauke bayanan taswira a cikinsu kawai.",
   "aw.change": "Canza yanki",

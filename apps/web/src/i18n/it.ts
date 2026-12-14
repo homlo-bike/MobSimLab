@@ -304,9 +304,9 @@ export const it: Messages = {
   "drawing.benefits": "le formule dei benefici",
   "drawing.regions": "le aree",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "l’importazione della popolazione",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "il file della popolazione",
   "tab.label": "Progetto",
   "tab.simulator": "Simulatore",
   "tab.create": "Crea",

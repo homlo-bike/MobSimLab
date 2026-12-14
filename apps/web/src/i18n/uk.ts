@@ -305,9 +305,9 @@ export const uk: Messages = {
   "drawing.benefits": "формули вигод",
   "drawing.regions": "райони",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "імпорт населення",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "файл населення",
   "tab.label": "Проєкт",
   "tab.simulator": "Симулятор",
   "tab.create": "Створення",

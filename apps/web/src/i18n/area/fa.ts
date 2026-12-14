@@ -41,7 +41,7 @@ export const areaFa = {
   "aw.confirm.back": "بازگشت به نقشه",
   "aw.confirm.save": "ذخیره و دانلود {mb} مگابایت",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "یک چندضلعی اکنون بزرگ‌تر از {max} کیلومترمربع است، پس داده‌های نقشه از Geofabrik می‌آید نه Overpass: دانلود هر کشوری که چندضلعی‌ها به آن می‌رسند، بریده‌شده به اندازهٔ آن‌ها.",
   "aw.select": "انتخاب محدوده",
   "aw.selectHint": "مرزهای پروژه را روی نقشه بکشید. دادهٔ نقشه فقط درون آن‌ها دانلود می‌شود.",
   "aw.change": "تغییر محدوده",

@@ -302,9 +302,9 @@ export const vi: Messages = {
   "drawing.benefits": "công thức lợi ích",
   "drawing.regions": "khu vực",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "nhập dân số",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "tệp dân số",
   "tab.label": "Dự án",
   "tab.simulator": "Mô phỏng",
   "tab.create": "Tạo",

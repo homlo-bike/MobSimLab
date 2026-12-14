@@ -13,7 +13,7 @@ export const geodataEs = {
   "data.dataDate": "datos del {date}",
   "data.outside": "El dibujo ya sale de la zona importada. Actualiza para importar la zona nueva.",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "En {n} partes del área con detalle completo, los datos de mapa importados solo tienen carreteras principales: {list}. Importe allí un archivo más completo.",
   "data.method": "Obtener los datos de",
   "data.method.overpass": "Overpass (zonas de hasta {max} km²)",
   "data.method.geofabrik": "Geofabrik",

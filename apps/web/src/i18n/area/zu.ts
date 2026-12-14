@@ -42,7 +42,7 @@ export const areaZu = {
   "aw.confirm.back": "Buyela emephini",
   "aw.confirm.save": "Londoloza bese ulanda u-{mb} MB",
   "aw.confirm.toGeofabrik":
-    "A polygon is now larger than {max} km², so the map data comes from Geofabrik instead of Overpass: a download of each country the polygons reach, cut to them.",
+    "Ipholigoni manje inkulu kuno-{max} km², ngakho idatha yemephu iqhamuka eGeofabrik esikhundleni se-Overpass: ukulanda kwezwe ngalinye amapholigoni alifinyelelayo, kunqunywe kuwo.",
   "aw.select": "Khetha indawo",
   "aw.selectHint": "Dweba imingcele yephrojekthi emephini. Idatha yemephu ilandwa ngaphakathi kwayo kuphela.",
   "aw.change": "Shintsha indawo",

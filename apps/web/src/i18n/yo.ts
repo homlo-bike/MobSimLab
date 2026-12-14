@@ -302,9 +302,9 @@ export const yo: Messages = {
   "drawing.benefits": "àwọn àgbékalẹ̀ àǹfààní",
   "drawing.regions": "àwọn agbègbè",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "ìgbéwọlé iye ènìyàn",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "fáìlì iye ènìyàn",
   "tab.label": "Iṣẹ́ àkànṣe",
   "tab.simulator": "Afarawé",
   "tab.create": "Ṣẹ̀dá",

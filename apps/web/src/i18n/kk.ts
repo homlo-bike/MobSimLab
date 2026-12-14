@@ -303,9 +303,9 @@ export const kk: Messages = {
   "drawing.benefits": "пайда формулалары",
   "drawing.regions": "аймақтар",
 
-  "drawing.population_import": "population import",
+  "drawing.population_import": "халықты импорттау",
 
-  "drawing.population_upload": "population file",
+  "drawing.population_upload": "халық файлы",
   "tab.label": "Жоба",
   "tab.simulator": "Симулятор",
   "tab.create": "Жасау",

@@ -13,7 +13,7 @@ export const geodataAm = {
   "data.dataDate": "የ{date} ውሂብ",
   "data.outside": "ሥዕሉ አሁን ከመጣው አካባቢ ውጭ ይዘልቃል። አዲሱን አካባቢ ለማስመጣት ያድሱ።",
   "data.mainRoadsOnly":
-    "In {n} parts of the full-detail area the imported map data has main roads only: {list}. Import a fuller file there.",
+    "ሙሉ ዝርዝር ባለው አካባቢ በ{n} ክፍሎች የገባው የካርታ መረጃ ዋና መንገዶች ብቻ አሉት፦ {list}። እዚያ የተሟላ ፋይል ያስገቡ።",
   "data.method": "ውሂቡን ከዚህ ያግኙ",
   "data.method.overpass": "Overpass (እስከ {max} ኪ.ሜ² ያሉ አካባቢዎች)",
   "data.method.geofabrik": "Geofabrik",
