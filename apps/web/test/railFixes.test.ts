@@ -22,6 +22,13 @@ const tx: FixTexts = {
   deleteChangeover: "Delete changeover point",
   adviceJoinStorage: "Join its station track.",
   adviceSameGauge: "Join the same gauge.",
+  lengthenPlatform: (l) => `Lengthen platform to ${l}`,
+  selectStation: "Select station",
+  selectSwitch: "Select switch",
+  selectSignal: "Select signal",
+  makeMainSignal: "Make main signal",
+  deleteSignal: "Delete signal",
+  adviceDiamondFlat: "Change the angle.",
 };
 
 /** A drawing with one track bending at three corner points; local metres are the degrees times 1000. */
@@ -107,7 +114,43 @@ describe("fixes of the railway checks", () => {
     expect(railIssueFix(issue("rail.track.joins_other_gauge", {}, null), a, tx)).toEqual({
       advice: "Join the same gauge.",
     });
-    expect(railIssueFix(issue("rail.station.track_unreached", {}, null), a, tx)).toEqual({});
+    expect(railIssueFix({ ...issue("rail.station.track_unreached", {}, null), ref_id: null }, a, tx)).toEqual(
+      {},
+    );
+  });
+
+  it("selects what a finding without a fix of its own is about", () => {
+    const a = actions(drawing());
+    const f = railIssueFix(issue("rail.track.through_station", {}, [0.1, 0]), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Select track"]);
+    f.fixes![0]!.run();
+    expect(a.select).toHaveBeenCalledWith({ id: 1 });
+  });
+
+  it("lengthens a short platform to the train plus the stopping tolerance", () => {
+    const d = drawing();
+    d.stations = [
+      {
+        id: 7,
+        name: "A",
+        x: 0,
+        y: 0,
+        rotation_deg: 0,
+        level: "street",
+        side_platforms: 2,
+        island_platforms: 0,
+        platform_length_m: 30,
+      },
+    ];
+    const a = actions(d);
+    const f = railIssueFix(
+      { ...issue("rail.station.platform_short", { train: "40 m", tolerance: "5 m" }, [0, 0]), ref_id: 7 },
+      a,
+      tx,
+    );
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Lengthen platform to 45 m"]);
+    f.fixes![0]!.run();
+    expect((a.setDoc.mock.calls[0]![0] as Network).stations[0]!.platform_length_m).toBe(45);
   });
 
   it("ends an open track at a buffer stop by making it a storage track", () => {

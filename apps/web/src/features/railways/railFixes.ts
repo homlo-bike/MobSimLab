@@ -1,8 +1,8 @@
 import type { EngineMsg } from "../../i18n/engine";
 import type { CheckFix } from "../../shell/checks";
 import type { Selection } from "./editorState";
-import { addChangeover } from "./doc";
-import type { IssueView, Level, LonLat, Network, Pi, Track } from "./types";
+import { addChangeover, kindOf, updateSignal } from "./doc";
+import type { IssueView, Level, LonLat, Network, Pi, SignalView, Track } from "./types";
 
 /** How far from a finding's place a track's corner point may be and still be the one it is about, m. */
 const AT_POINT_M = 2;
@@ -26,6 +26,13 @@ export interface FixTexts {
   deleteChangeover: string;
   adviceJoinStorage: string;
   adviceSameGauge: string;
+  lengthenPlatform: (length: string) => string;
+  selectStation: string;
+  selectSwitch: string;
+  selectSignal: string;
+  makeMainSignal: string;
+  deleteSignal: string;
+  adviceDiamondFlat: string;
 }
 
 /** What the fixes may do in the railway editor. */
@@ -38,6 +45,8 @@ export interface FixActions {
   local: (ll: LonLat) => [number, number];
   /** Delete an element of the drawing by id, as the editor's Delete does. */
   remove: (id: number) => void;
+  /** The plan's signals, generated ones too, so a finding on one can select it. */
+  signals?: SignalView[];
 }
 
 /** What to show under a check: advice and the changes that mend it. */
@@ -148,6 +157,31 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
       a.select({ id });
     },
   });
+  // A finding with no fix of its own: select what it is about, so its inspector shows.
+  const selectRef = (): IssueFix => {
+    const id = i.ref_id;
+    if (id === null) return {};
+    const labels: Record<string, string> = {
+      track: tx.selectTrack,
+      station: tx.selectStation,
+      switch: tx.selectSwitch,
+      signal: tx.selectSignal,
+    };
+    const label = labels[kindOf(a.doc, id, a.signals) ?? ""];
+    return label
+      ? {
+          fixes: [
+            {
+              label,
+              run: () => {
+                a.showIssue(i.at, id);
+                a.select({ id });
+              },
+            },
+          ],
+        }
+      : {};
+  };
   switch (key) {
     case "rail.alignment.radius_below_minimum": {
       const min = metresArg(i.msg, "minimum");
@@ -318,8 +352,72 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
         ? { fixes: [{ label: tx.deleteChangeover, run: () => a.remove(id) }] }
         : {};
     }
+    case "rail.station.platform_short": {
+      const st = a.doc.stations.find((x) => x.id === i.ref_id);
+      const train = metresArg(i.msg, "train");
+      const tol = metresArg(i.msg, "tolerance");
+      if (!st || train === null || tol === null) return selectRef();
+      const need = Math.ceil(train + tol);
+      return {
+        fixes: [
+          {
+            label: tx.lengthenPlatform(metres(need)),
+            run: () => {
+              a.setDoc({
+                ...a.doc,
+                stations: a.doc.stations.map((x) => (x.id === st.id ? { ...x, platform_length_m: need } : x)),
+              });
+              a.select({ id: st.id });
+            },
+          },
+        ],
+      };
+    }
+    case "rail.switch.on_curve": {
+      const sw = a.doc.switches.find((x) => x.id === i.ref_id);
+      const host = sw ? a.doc.tracks.find((t) => t.id === sw.track) : undefined;
+      const limit = metresArg(i.msg, "limit");
+      const n = host ? nearestPoint(host, i.at, a.local) : -1;
+      if (!host || limit === null || n < 0) return selectRef();
+      return {
+        fixes: [
+          {
+            label: tx.setRadius(metres(Math.ceil(limit))),
+            run: () =>
+              a.setDoc(
+                withPoints(a.doc, host.id, (ps) =>
+                  ps.map((p, j) => (j === n ? { ...p, radius_m: Math.ceil(limit) } : p)),
+                ),
+              ),
+          },
+        ],
+      };
+    }
+    case "rail.crossing.diamond_too_flat":
+      return { advice: tx.adviceDiamondFlat };
+    case "rail.signal.not_main": {
+      const id = i.ref_id;
+      if (id === null || !a.doc.signals?.some((x) => x.id === id)) return selectRef();
+      return {
+        fixes: [
+          {
+            label: tx.makeMainSignal,
+            run: () => {
+              a.setDoc(updateSignal(a.doc, id, (x) => ({ ...x, kind: "main" }), a.signals));
+              a.select({ id });
+            },
+          },
+        ],
+      };
+    }
+    case "rail.signal.off_track": {
+      const id = i.ref_id;
+      return id !== null && kindOf(a.doc, id, a.signals) === "signal"
+        ? { fixes: [{ label: tx.deleteSignal, run: () => a.remove(id) }] }
+        : {};
+    }
     default:
-      return {};
+      return i.severity === "error" || i.severity === "warning" ? selectRef() : {};
   }
 }
 
