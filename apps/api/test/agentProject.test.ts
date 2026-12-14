@@ -6,7 +6,13 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { NotFoundException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
-import { asProposed, buildMcpServer, type ToolDeps } from "../src/agents/mcp.tools";
+import {
+  asProposed,
+  buildMcpServer,
+  INDENTED_MAX_CHARS,
+  replyText,
+  type ToolDeps,
+} from "../src/agents/mcp.tools";
 import type { AgentPrincipal } from "../src/agents/oauth.service";
 import { outline, pick } from "../src/agents/project.tools";
 import { MAX_FULL_RESULT_CHARS } from "../src/agents/run.tools";
@@ -441,7 +447,13 @@ describe("project tools", () => {
     expect(part.json!.value).toBe("Harbour");
     const missing = await call("read_project_data", { project_id: PROJECT, kind: "railway", path: ["nope"] });
     expect(missing.isError).toBe(true);
-    expect(missing.text).toContain('nothing at ["nope"]');
+    expect(missing.text).toContain('nothing at ["nope"]: the document has the keys ');
+    const pastEnd = await call("read_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      path: ["stations", 9],
+    });
+    expect(pastEnd.text).toContain('nothing at ["stations",9]: ["stations"] is a list of');
     const never = await call("read_project_data", { project_id: PROJECT, kind: "depots" });
     expect(never.json!.saved).toBe(false);
   });
@@ -806,6 +818,11 @@ describe("pick and outline", () => {
     expect(pick({ a: [{ b: 1 }] }, ["a", 0, "b"])).toBe(1);
     expect(() => pick({ a: [] }, ["a", 0])).toThrow('nothing at ["a",0]');
     expect(() => pick({ a: 1 }, ["toString"])).toThrow();
+    expect(() => pick({ a: [1, 2] }, ["a", "b"])).toThrow(
+      'nothing at ["a","b"]: ["a"] is a list of 2 items; give a position from 0 to 1, not a key',
+    );
+    expect(() => pick({ a: { b: 1 } }, ["a", 0])).toThrow('["a"] has the keys b; give a key, not a position');
+    expect(() => pick({ a: 1 }, ["a", "b"])).toThrow('["a"] is a number, which has no parts');
   });
 
   it("size each key", () => {
@@ -859,5 +876,15 @@ describe("a write tool's answer when the agent proposes its changes", () => {
     expect(asProposed(saved, [])).toBe(saved);
     const refused = { saved: false, note: "no" };
     expect(asProposed(refused, [part])).toBe(refused);
+  });
+});
+
+describe("replyText", () => {
+  it("indents a short answer and sends a long one without white space", () => {
+    expect(replyText({ a: [1, 2] })).toBe('{\n "a": [\n  1,\n  2\n ]\n}');
+    const points = Array.from({ length: 5000 }, (_, i) => [i, i]);
+    const long = replyText({ points });
+    expect(long).toBe(JSON.stringify({ points }));
+    expect(JSON.stringify({ points }, null, 1).length).toBeGreaterThan(INDENTED_MAX_CHARS);
   });
 });

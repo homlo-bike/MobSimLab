@@ -32,8 +32,7 @@ export const agentChatTr = {
   "agentChat.noMatch": "Eşleşen mesaj yok.",
   "agentChat.mentionList": "Anılabilecek kişiler ve ajanlar",
   "agentChat.sharedTitle": "Proje sohbeti",
-  "agentChat.sharedHelp":
-    "Ajan sohbetinin Tümü sekmesi normalde her kişinin kendi ajanlarıyla sohbetidir. Açıldığında tüm üyeler ve ajanları için tek bir sohbet olur; birbirlerini @ ile anabilirler. Bir kişi ile ajanı arasındaki özel sekmeler özel kalır.",
+  "agentChat.sharedHelp": "Tümü sekmesini tüm üyelere ve ajanlarına açar. Özel sekmeler özel kalır.",
   "agentChat.sharedLabel": "Tümü sekmesini tüm üyelere ve ajanlarına aç",
   "agentChat.sharedOwners": "Bunu yalnızca projenin Owner'ları değiştirir.",
   "agentChat.newMemberNote":

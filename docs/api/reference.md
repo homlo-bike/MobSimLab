@@ -1672,6 +1672,20 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/geodata/check`
+
+Check that the current imports are whole
+
+Lists, per current import, the pieces it could not get when it ran, and whether its kept map file and its rows and elevation tiles in the database are all there.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
 ### `POST /api/projects/{id}/geodata/dem`
 
 Start a Copernicus GLO-30 elevation import
@@ -1702,6 +1716,26 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `accuracy` | query | number | no |  |
 
 Body: `application/octet-stream`.
+
+Answer `201` (application/json): OK.
+
+### `POST /api/projects/{id}/geodata/fetch-missing`
+
+Get again what the current import is missing
+
+Runs the current OpenStreetMap or elevation import again; what it already had comes from the download caches, so only the missing pieces are downloaded. Refused (409) for an uploaded file.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `kind` | "osm" \\| "dem" | yes |  |
 
 Answer `201` (application/json): OK.
 

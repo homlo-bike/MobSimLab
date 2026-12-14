@@ -91,7 +91,8 @@ import type {
   TileFetcher,
   VehicleProfile,
 } from "./types";
-import { nearestTerminal } from "./summary";
+import { type Check, nearestTerminal } from "./summary";
+import { planFindings, useSimulationFindings } from "../capacity/simulationFindings";
 import { engineErrorText } from "../../i18n/engine";
 import {
   ConsoleLine,
@@ -347,6 +348,8 @@ export function StreetLineEditor({
   const [timing, setTiming] = useState<Timing>(fullTiming(initial?.timing));
   const [vehicle, setVehicle] = useState<string | null>(vehicleById(initial?.vehicle)?.id ?? null);
   const [lineName, setLineName] = useState(initial?.name ?? defaultName ?? tNow("street.defaultName"));
+  // The planner's or an agent's notes on the line, kept with it on every save.
+  const [lineNote, setLineNote] = useState<string | undefined>(initial?.note);
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
   const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
@@ -1008,6 +1011,20 @@ export function StreetLineEditor({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `sweptKey` stands for the job; the setups by their JSON
   }, [sweptKey, setupsJson, side, fetchTile, loadLanes]);
+  // What the last simulation replay found about this line (by its saved id), as warnings of the plan.
+  const findings = useSimulationFindings();
+  const simulationList = useMemo<Check[]>(
+    () =>
+      initial?.id
+        ? planFindings(findings, `street:${initial.id}`, t).map((f) => ({
+            sev: "warn",
+            text: f.text,
+            detail: f.detail,
+            ...(f.at ? { at: f.at } : {}),
+          }))
+        : [],
+    [findings, initial?.id, t],
+  );
   const sweptList = useMemo(
     () => (swept.out ? sweptChecks(swept.out, view, t) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the stop names of the view
@@ -1249,6 +1266,7 @@ export function StreetLineEditor({
     profile && rules
       ? {
           name: lineName,
+          ...(lineNote ? { note: lineNote } : {}),
           ...(lineColor ? { color: lineColor } : {}),
           ...(profile.mode === "brt" && Object.keys(brtLayout).length ? { brt: brtLayout } : {}),
           profile,
@@ -1290,15 +1308,14 @@ export function StreetLineEditor({
     lastKey.current = savedKey;
     const line = JSON.parse(savedKey) as Omit<SavedStreetLine, "view">;
     drawn.current ||= line.points.length > 0 || line.depot !== null || !!line.depotId;
-    // The line without its route's fingerprint and the rules it takes from the project, which apply to every line
-    // and may arrive after the line opened: neither is a change of the line.
+    // The line without its route's fingerprint and the rules the project sets, which apply to every line, replace
+    // the line's own value or the engine's default, and may arrive after the line opened: neither is a change of
+    // the line (Webtop retest 14 Dec: the engine's default stop_junction_clearance_m gave way to the project's).
     const content = (l: Omit<SavedStreetLine, "view">) =>
       JSON.stringify({
         ...l,
         rules: Object.fromEntries(
-          Object.entries(l.rules).filter(
-            ([k, v]) => (projectRulesNow.current as Record<string, unknown> | undefined)?.[k] !== v,
-          ),
+          Object.entries(l.rules).filter(([k]) => !(k in (projectRulesNow.current ?? {}))),
         ),
         routedWith: null,
       });
@@ -1384,6 +1401,7 @@ export function StreetLineEditor({
 
   const actions: PanelActions = {
     setName: setLineName,
+    setNote: setLineNote,
     setColor: setOwnColor,
     setBrtLayout,
     setPointFeatures: (id, f) => setStopFeatures((m) => ({ ...m, [id]: f })),
@@ -1455,6 +1473,7 @@ export function StreetLineEditor({
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
+      {...(lineNote ? { lineNote } : {})}
       lineColor={color}
       brtLayout={brtLayout}
       view={view}
@@ -1477,6 +1496,7 @@ export function StreetLineEditor({
       showDepot={showDepot}
       showRoads={showRoads}
       swept={{ show: showSwept, busy: swept.busy, error: swept.error, checks: sweptList }}
+      simulation={simulationList}
       crossingSource={railTopology ? t("street.drawingSource") : null}
       routeNotice={
         waiting ? (

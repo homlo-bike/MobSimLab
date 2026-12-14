@@ -16,7 +16,7 @@
 //! people walk to the stop. Without heights every walk is timed as flat. The same code runs in the API
 //! (WebAssembly for Node), in the browser and in the worker.
 
-use crate::geo::{dist, project_on_segment, LocalProjection};
+use crate::geo::{dist, geo_dist, project_on_segment, LocalProjection};
 use crate::osm::{OsmData, Tags};
 use engine_msg::{msg, Msg};
 use serde::{Deserialize, Serialize};
@@ -1664,32 +1664,36 @@ pub struct SpacingResult {
 /// Inputs: the request; the walk graph when one is loaded (else `walk_m` stays empty).
 /// Output: per-segment distances, statistics, histogram and flags.
 pub fn stop_spacing(req: &SpacingRequest, walk: Option<&WalkGraph>) -> SpacingResult {
-    let proj = walk.map(|w| w.proj).unwrap_or_else(|| {
-        let p = req.stops.first().map_or((0.0, 0.0), |p| (p.lon, p.lat));
-        LocalProjection::new(p.0, p.1)
-    });
-    let xy: Vec<(f64, f64)> = req.stops.iter().map(|p| proj.to_xy(p.lon, p.lat)).collect();
+    // Distances are measured piece by piece at each piece's own latitude, not in one projection for the whole
+    // line, so a long line (a national railway) gets the same lengths as validate_scenario gives.
+    let ll: Vec<(f64, f64)> = req.stops.iter().map(|p| (p.lon, p.lat)).collect();
     let route: Option<Vec<(f64, f64)>> = req
         .route
         .as_ref()
         .filter(|r| r.len() >= 2)
-        .map(|r| r.iter().map(|c| proj.to_xy(c[0], c[1])).collect());
+        .map(|r| r.iter().map(|c| (c[0], c[1])).collect());
     // Chainage of each stop on the route, never going backwards (routes may loop or overlap).
     let chain: Vec<f64> = match &route {
         Some(r) => {
             let cum: Vec<f64> = std::iter::once(0.0)
                 .chain(r.windows(2).scan(0.0, |acc, w| {
-                    *acc += dist(w[0], w[1]);
+                    *acc += geo_dist(w[0], w[1]);
                     Some(*acc)
                 }))
                 .collect();
-            let mut out = Vec::with_capacity(xy.len());
+            let mut out = Vec::with_capacity(ll.len());
             let mut from_seg = 0usize;
             let mut last = 0.0f64;
-            for p in &xy {
+            for p in &ll {
                 let mut best: Option<(f64, f64, usize)> = None;
                 for i in from_seg..r.len() - 1 {
-                    let pr = project_on_segment(*p, r[i], r[i + 1]);
+                    // Where the stop falls on this piece, in a small frame around the piece's start.
+                    let local = LocalProjection::new(r[i].0, r[i].1);
+                    let pr = project_on_segment(
+                        local.to_xy(p.0, p.1),
+                        (0.0, 0.0),
+                        local.to_xy(r[i + 1].0, r[i + 1].1),
+                    );
                     let ch = cum[i] + pr.t * (cum[i + 1] - cum[i]);
                     if ch + 1e-6 < last {
                         continue;
@@ -1706,8 +1710,8 @@ pub fn stop_spacing(req: &SpacingRequest, walk: Option<&WalkGraph>) -> SpacingRe
             out
         }
         None => std::iter::once(0.0)
-            .chain(xy.windows(2).scan(0.0, |acc, w| {
-                *acc += dist(w[0], w[1]);
+            .chain(ll.windows(2).scan(0.0, |acc, w| {
+                *acc += geo_dist(w[0], w[1]);
                 Some(*acc)
             }))
             .collect(),
@@ -1715,7 +1719,7 @@ pub fn stop_spacing(req: &SpacingRequest, walk: Option<&WalkGraph>) -> SpacingRe
     let mut segments = Vec::new();
     for i in 1..req.stops.len() {
         let along = chain[i] - chain[i - 1];
-        let straight = dist(xy[i - 1], xy[i]);
+        let straight = geo_dist(ll[i - 1], ll[i]);
         let walk_m = walk.and_then(|w| {
             let (a, b) = (&req.stops[i - 1], &req.stops[i]);
             w.walk_distance(

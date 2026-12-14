@@ -84,6 +84,8 @@ function fakeApi(
     cancel: vi.fn(async () => run({ status: "cancelled" })),
     uploadDem: vi.fn(async () => run({ kind: "dem_upload", method: "geotiff", status: "queued" })),
     remove: vi.fn(async () => undefined),
+    check: vi.fn(async () => ({ complete: true, imports: [] })),
+    fetchMissing: vi.fn(async () => run({ status: "queued" })),
   };
 }
 
@@ -329,5 +331,43 @@ describe("Map data panel", () => {
     expect(screen.getByText("The file has 2 bands; the first was read.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Remove" }));
     await waitFor(() => expect(api.remove).toHaveBeenCalledWith("own-1"));
+  });
+
+  it("says an import is incomplete, checks the data and fetches what is missing", async () => {
+    const partial = run({
+      stats: {
+        rows: { osm_way_road: 12 },
+        pieces: 9,
+        missing: [{ piece: "overpass_tile", name: "7.00000,50.00000,7.04000,50.02700" }],
+      },
+    });
+    const api = fakeApi(status({ osm: { current: partial, latest: partial } }));
+    vi.mocked(api.check).mockResolvedValueOnce({
+      complete: false,
+      imports: [
+        {
+          kind: "osm",
+          importId: "run-1",
+          pieces: 9,
+          problems: [
+            { problem: "missing", piece: "overpass_tile", name: "7.00000,50.00000,7.04000,50.02700" },
+            { problem: "file_damaged" },
+          ],
+        },
+      ],
+    });
+    render(<MapDataPanel api={api} />);
+    expect(await screen.findByText("Incomplete: 1 of 9 pieces missing.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Check data" }));
+    expect(
+      await screen.findByText(
+        "2 pieces are missing or damaged: Overpass tile 7.00000,50.00000,7.04000,50.02700; The kept map file is damaged.",
+      ),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Fetch missing" }));
+    await waitFor(() => expect(api.fetchMissing).toHaveBeenCalledWith("osm"));
+    // After it, a check finds everything there.
+    fireEvent.click(screen.getByRole("button", { name: "Check data" }));
+    expect(await screen.findByText("All downloaded data is complete.")).toBeTruthy();
   });
 });

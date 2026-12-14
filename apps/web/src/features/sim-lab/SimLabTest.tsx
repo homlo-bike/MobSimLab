@@ -9,6 +9,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { type EngineMsg, engineErrorText, useEngineText } from "../../i18n/engine";
 import { ReplayChecks } from "../capacity/ReplayChecks";
+import { useSetSimulationFindings } from "../capacity/simulationFindings";
 import {
   makeReplayOnServer,
   NoReplayServer,
@@ -919,6 +920,8 @@ function MovementReplay({
   // What the server's checks found in the replay shown (replayFixes.ts), and why the trains stop early, if they do.
   const [problems, setProblems] = useState<ReplayProblem[]>([]);
   const [stopped, setStopped] = useState<{ text: string; msg?: EngineMsg | null } | null>(null);
+  // The same findings for the plan: the lines and timetables they come from show them too.
+  const setFindings = useSetSimulationFindings();
   const load = async (): Promise<Replay | null> => {
     if (!part) return null;
     const rail = await api.part<RailReplay>(sim.id, part);
@@ -954,6 +957,7 @@ function MovementReplay({
       throw e instanceof NoReplayServer ? new Error(t("capacity.replay.noServer")) : e;
     }
     setProblems(out.problems);
+    setFindings(out.problems);
     setStopped(out.stopped);
     return out.replay;
   };

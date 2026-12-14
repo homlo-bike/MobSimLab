@@ -69,7 +69,9 @@ export const DRAWING_TEXT: Record<DrawingKind, string> = {
   "street-lines":
     "Create tab, street line tool: bus, BRT, trolleybus and intercity bus lines, their stops and service",
   railway:
-    "Create tab, railway tool: stations, tracks, switches, signals, platforms, yards and service lines",
+    "Create tab, railway tool: stations, tracks, switches, signals, platforms, yards and service lines (a station's " +
+    "rotation_deg is the direction of its platforms in degrees counter-clockwise from east, 0 east–west and 90 " +
+    "north–south, not a compass bearing)",
   "street-setups":
     "GIS tab, street setups: lanes, bus and bike lanes, separation and tram share per OpenStreetMap way",
   "junction-setups":
@@ -200,9 +202,26 @@ export function pick(value: unknown, at: readonly (string | number)[] = []): unk
     if (Array.isArray(v) && typeof k === "number" && k < v.length) v = v[k];
     else if (v && typeof v === "object" && !Array.isArray(v) && typeof k === "string" && Object.hasOwn(v, k))
       v = (v as Record<string, unknown>)[k];
-    else throw new ProjectToolError(`nothing at ${JSON.stringify(here)}`);
+    else throw new ProjectToolError(`nothing at ${JSON.stringify(here)}: ${whatIsAt(v, at.slice(0, i), k)}`);
   }
   return v;
+}
+
+/** Purpose: what a path step could have named, for the agent whose step named nothing. */
+function whatIsAt(v: unknown, at: readonly (string | number)[], k: string | number): string {
+  const where = at.length ? JSON.stringify(at) : "the document";
+  if (Array.isArray(v))
+    return v.length === 0
+      ? `${where} is an empty list`
+      : `${where} is a list of ${v.length} items; give a position from 0 to ${v.length - 1}${typeof k === "string" ? ", not a key" : ""}`;
+  if (v && typeof v === "object") {
+    const keys = Object.keys(v);
+    const shown = keys.slice(0, 50).join(", ");
+    return keys.length === 0
+      ? `${where} is an empty object`
+      : `${where} has the keys ${shown}${keys.length > 50 ? ` and ${keys.length - 50} more` : ""}${typeof k === "number" ? "; give a key, not a position" : ""}`;
+  }
+  return `${where} is ${v === null ? "null" : `a ${typeof v}`}, which has no parts`;
 }
 
 /** Purpose: what a large value holds, one level down: each key (or the list's length) with its size as JSON. */
@@ -290,7 +309,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
     {
       title: "Get project",
       description:
-        "What a project is and what it has saved, as its members see it: name, area, modes, your role, each saved part " +
+        "What a project is and what it has saved, as its members see it: name, area, modes, your role, what this connection may do there (agent_access: write, propose or read, as " +
+        "list_projects gives it), each saved part " +
         "(railway, street lines, depots, fleet, zones, preferences, Tables tab settings…) with its version, size and who " +
         "saved it last, the results its tools worked out, what its saved .mslab file would hold, and its plugins. Read " +
         "a part with read_project_data, a result with read_project_result.",
@@ -313,6 +333,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           area: p.areaName,
           modes: p.modes,
           my_role: p.myRole,
+          // What the person allowed this connection here, as list_projects gives it.
+          agent_access: agentAccess(p.id) ?? "write",
+          can_start_runs: (p.myRole === "owner" || p.myRole === "editor") && agentAccess(p.id) !== "read",
           visibility: p.visibility,
           owner: p.owner.displayName,
           members: p.memberCount,
@@ -557,6 +580,19 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
     });
     const lineFields = {
       name: z.string().trim().min(1).max(120).optional(),
+      note: z
+        .string()
+        .max(2000)
+        .optional()
+        .describe(
+          "your notes on this line (reasoning, sources), shown with the line in the street line tool; not used in calculations; an empty text removes them",
+        ),
+      dry_run: z
+        .boolean()
+        .optional()
+        .describe(
+          "route and check the line as a save would, and save nothing: the answer gives the checks and unrouted legs; base_version is not compared",
+        ),
       mode: z.enum(["bus", "brt", "trolleybus", "intercity_bus"]).optional(),
       color: z
         .string()
@@ -610,6 +646,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       first_departure_min?: number;
       last_departure_min?: number;
       depot?: string;
+      note?: string;
+      dry_run?: boolean;
     };
     const change = async (action: StreetLineAsk["action"], a: LineArgs, tool: string) => {
       const ask: StreetLineAsk = {
@@ -624,6 +662,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
         ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
         ...(a.depot !== undefined ? { depot: a.depot } : {}),
+        ...(a.note !== undefined ? { note: a.note } : {}),
       };
       let r;
       try {
@@ -632,6 +671,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           a.project_id,
           ask,
           a.base_version,
+          a.dry_run === true,
         );
       } catch (e) {
         if (e instanceof ConflictException)
@@ -640,6 +680,19 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           );
         throw e;
       }
+      if (a.dry_run)
+        return {
+          saved: false,
+          dry_run: true,
+          kind: "street-lines",
+          version: r.version,
+          ...(r.line ? { line: r.line } : {}),
+          checks: r.checks,
+          unrouted: r.unrouted,
+          note: r.unrouted?.legs
+            ? `Not saved: a dry run. ${r.unrouted.legs} legs could not be routed on the streets; move those points onto streets a bus may use (read_street_layout), or check them again, before saving.`
+            : "Not saved: a dry run. The line routes on the streets as given; call again without dry_run (base_version from get_project) to save it.",
+        };
       return {
         saved: true,
         kind: "street-lines",
@@ -649,6 +702,11 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(r.line ? { line: r.line } : {}),
         checks: r.checks,
         unrouted: r.unrouted,
+        ...(r.unrouted?.legs
+          ? {
+              warning: `${r.unrouted.legs} legs of this line could not be routed on the streets; it runs in straight lines there. Move those points onto streets a bus may use, and check a change first with dry_run.`,
+            }
+          : {}),
         note:
           action === "remove"
             ? "Removed. Everyone with the project open now sees the change; it is in the project's audit trail."
@@ -673,7 +731,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           "OpenStreetMap streets (the project's import where it has one). A line is a closed circuit: it runs through the " +
           "points in order and the last is routed back to the first. Give the stops of both directions in order (out, " +
           "then back), with end stops at the turning points; the way from the last point back to the first has no stops." +
-          " Owners and Editors; saves the project's street-lines part as a new version.",
+          " Check the routing first with dry_run, which saves nothing. Owners and Editors; saves the project's " +
+          "street-lines part as a new version.",
         inputSchema: {
           project_id: projectId,
           base_version: baseVersion,
@@ -690,9 +749,10 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       {
         title: "Change street line",
         description:
-          "Change one street line of a project: its name, colour, mode, headways and service hours, and with points " +
+          "Change one street line of a project: its name, notes, colour, mode, headways and service hours, and with points " +
           "all of its points in order (then it is routed again on the streets, as in the street line tool). A change " +
-          "of only the name, colour or timetable keeps the route. Owners and Editors; saves the project's " +
+          "of only the name, notes, colour or timetable keeps the route. dry_run checks the change and saves nothing. " +
+          "Owners and Editors; saves the project's " +
           "street-lines part as a new version.",
         inputSchema: {
           project_id: projectId,
