@@ -416,7 +416,6 @@ function LayerRow({
           {...attributes}
           {...listeners}
           aria-label={t("layers.drag", { name })}
-          title={t("layers.drag", { name })}
           className="icon-btn h-9! w-7! cursor-grab touch-none text-slate-400 active:cursor-grabbing"
         >
           <GripIcon size={16} />
@@ -437,7 +436,6 @@ function LayerRow({
           aria-expanded={open}
           aria-controls={id}
           aria-label={t("layers.settings", { name })}
-          title={t("layers.settings", { name })}
           onClick={() => setOpen((o) => !o)}
         >
           <span className={`inline-flex ${open ? "rotate-180" : ""}`}>

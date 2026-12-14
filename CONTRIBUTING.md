@@ -14,6 +14,7 @@ By signing off you certify the [Developer Certificate of Origin 1.1](https://dev
 
 ## Before you open a pull request
 
+- Changes to the interface follow the [UI and text standard](docs/ui-standard.md).
 - Read the architecture in `docs/architecture/` and the ADRs in `docs/adr/`. A change to a decision needs a new or updated ADR.
 - Run the checks for the parts you changed:
   - Web and API: `pnpm install && pnpm lint && pnpm typecheck && pnpm test`
