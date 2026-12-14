@@ -59,7 +59,7 @@ export const populationYo = {
   "pop.upload.noZones": "Kọ́kọ́ gbé àwọn agbègbè GeoJSON pẹ̀lú pápá ìdánimọ̀ agbègbè sókè.",
   "pop.upload.send": "Gbé sókè",
   "pop.upload.sending": "Ń gbé fáìlì sókè, ó sì ń kà á…",
-  "pop.layers.title": "Àwọn ìpele iye ènìyàn",
+  "pop.layers.title": "Ìpele iye ènìyàn",
   "pop.layers.none": "Kò sí ìpele iye ènìyàn síbẹ̀.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

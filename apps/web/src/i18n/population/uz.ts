@@ -59,7 +59,7 @@ export const populationUz = {
   "pop.upload.noZones": "Avval zona ID maydoni bor GeoJSON zonalarini yuklang.",
   "pop.upload.send": "Yuklash",
   "pop.upload.sending": "Fayl yuklanmoqda va o‘qilmoqda…",
-  "pop.layers.title": "Aholi qatlamlari",
+  "pop.layers.title": "Aholi qatlami",
   "pop.layers.none": "Hali aholi qatlamlari yo‘q.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

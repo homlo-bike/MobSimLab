@@ -59,7 +59,7 @@ export const populationVi = {
   "pop.upload.noZones": "Hãy tải lên trước các vùng GeoJSON có trường mã vùng.",
   "pop.upload.send": "Tải lên",
   "pop.upload.sending": "Đang tải lên và đọc tệp…",
-  "pop.layers.title": "Các lớp dân số",
+  "pop.layers.title": "Lớp dân số",
   "pop.layers.none": "Chưa có lớp dân số nào.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

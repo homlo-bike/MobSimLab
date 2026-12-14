@@ -59,7 +59,7 @@ export const populationFa = {
   "pop.upload.noZones": "ابتدا پهنه‌های GeoJSON با فیلد شناسهٔ پهنه بارگذاری کنید.",
   "pop.upload.send": "بارگذاری",
   "pop.upload.sending": "در حال بارگذاری و خواندن پرونده…",
-  "pop.layers.title": "لایه‌های جمعیت",
+  "pop.layers.title": "لایهٔ جمعیت",
   "pop.layers.none": "هنوز لایهٔ جمعیتی نیست.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

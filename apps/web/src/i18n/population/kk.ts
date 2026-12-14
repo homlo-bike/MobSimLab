@@ -59,7 +59,7 @@ export const populationKk = {
   "pop.upload.noZones": "Алдымен аймақ ID өрісі бар GeoJSON аймақтарын жүктеңіз.",
   "pop.upload.send": "Жүктеу",
   "pop.upload.sending": "Файл жүктеліп, оқылуда…",
-  "pop.layers.title": "Халық қабаттары",
+  "pop.layers.title": "Халық қабаты",
   "pop.layers.none": "Әзірге халық қабаттары жоқ.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

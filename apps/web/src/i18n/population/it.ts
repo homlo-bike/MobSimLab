@@ -60,7 +60,7 @@ export const populationIt = {
   "pop.upload.noZones": "Carica prima zone GeoJSON con un campo identificativo di zona.",
   "pop.upload.send": "Carica",
   "pop.upload.sending": "Caricamento e lettura del file…",
-  "pop.layers.title": "Livelli della popolazione",
+  "pop.layers.title": "Livello della popolazione",
   "pop.layers.none": "Ancora nessun livello di popolazione.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

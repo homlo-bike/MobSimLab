@@ -60,7 +60,7 @@ export const populationHa = {
   "pop.upload.noZones": "Fara loda yankunan GeoJSON masu filin lambar yanki.",
   "pop.upload.send": "Loda",
   "pop.upload.sending": "Ana loda da karanta fayil…",
-  "pop.layers.title": "Layukan yawan jama'a",
+  "pop.layers.title": "Layin yawan jama'a",
   "pop.layers.none": "Babu layukan yawan jama'a tukuna.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

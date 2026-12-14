@@ -59,7 +59,7 @@ export const populationRu = {
   "pop.upload.noZones": "Сначала загрузите зоны GeoJSON с полем идентификатора зоны.",
   "pop.upload.send": "Загрузить",
   "pop.upload.sending": "Загрузка и чтение файла…",
-  "pop.layers.title": "Слои населения",
+  "pop.layers.title": "Слой населения",
   "pop.layers.none": "Слоёв населения пока нет.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

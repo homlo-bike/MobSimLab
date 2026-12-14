@@ -57,7 +57,7 @@ export const populationAm = {
   "pop.upload.noZones": "መጀመሪያ የዞን መለያ መስክ ያላቸውን የGeoJSON ዞኖች ይጫኑ።",
   "pop.upload.send": "ጫን",
   "pop.upload.sending": "ፋይሉ እየተጫነና እየተነበበ ነው…",
-  "pop.layers.title": "የሕዝብ ብዛት ንብርብሮች",
+  "pop.layers.title": "የሕዝብ ብዛት ንብርብር",
   "pop.layers.none": "እስካሁን የሕዝብ ንብርብር የለም።",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

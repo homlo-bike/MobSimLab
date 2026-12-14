@@ -59,7 +59,7 @@ export const populationTa = {
   "pop.upload.noZones": "முதலில் மண்டல அடையாளப் புலம் கொண்ட GeoJSON மண்டலங்களைப் பதிவேற்றுங்கள்.",
   "pop.upload.send": "பதிவேற்று",
   "pop.upload.sending": "கோப்பு பதிவேற்றப்பட்டுப் படிக்கப்படுகிறது…",
-  "pop.layers.title": "மக்கள்தொகை அடுக்குகள்",
+  "pop.layers.title": "மக்கள்தொகை அடுக்கு",
   "pop.layers.none": "இன்னும் மக்கள்தொகை அடுக்குகள் இல்லை.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",
