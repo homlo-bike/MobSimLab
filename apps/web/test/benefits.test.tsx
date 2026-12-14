@@ -244,8 +244,8 @@ describe("formula language", () => {
     expect(formulaProblem("pop * x", ["pop"])).toBe('Unknown variable "x" (at character 7)');
     expect(formulaProblem("foo(1)", [])).toContain('Unknown function "foo"');
     expect(formulaProblem("ln(1, 2)", [])).toContain('"ln" takes 1 values');
-    expect(formulaProblem("1 +", [])).toContain("ends too early");
-    expect(formulaProblem("1 2", [])).toContain("Unexpected text");
+    expect(formulaProblem("1 +", [])).toContain("Formula incomplete");
+    expect(formulaProblem("1 2", [])).toContain("Extra text at end");
     expect(formulaProblem("1 $ 2", [])).toContain('Unexpected "$"');
     expect(formulaProblem("constructor", [])).toContain("Unknown variable");
     expect(formulaProblem("pop", ["pop"])).toBeNull();
@@ -750,11 +750,11 @@ describe("benefit tables", () => {
     const near = screen.getByRole("heading", { name: "Per station" }).closest("section")!;
     expect(near.querySelectorAll("tbody tr").length).toBeGreaterThan(1);
     expect(near.textContent).toContain("Central");
-    expect(screen.getAllByText("Land and property value uplift").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Land value uplift").length).toBeGreaterThan(0);
     expect(screen.getByRole("option", { name: "M1" })).toBeTruthy();
     expect(screen.getByRole("option", { name: "All Metro lines" })).toBeTruthy();
     // Edit the ridership formula: a broken one is flagged and not saved; a good one is saved.
-    const box = screen.getByLabelText("Ridership: boardings on a weekday at a station");
+    const box = screen.getByLabelText("Weekday station boardings");
     fireEvent.change(box, { target: { value: "pop * share" } });
     expect(screen.getByRole("alert").textContent).toContain('Unknown variable "share"');
     fireEvent.blur(box);
