@@ -4,6 +4,15 @@ import { join } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
+import {
+  answerPlace,
+  dropPart,
+  md5Of,
+  parseMd5,
+  partToResume,
+  resumeHeaders,
+  writePartInfo,
+} from "./partial-download";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -21,6 +30,13 @@ export class GeofabrikError extends Error {
     readonly status: number,
   ) {
     super(message);
+  }
+}
+
+/** A download whose body ended early; the partial file is kept and the next attempt continues it. */
+class BrokeOff extends GeofabrikError {
+  constructor(message: string) {
+    super(message, 502);
   }
 }
 
@@ -205,6 +221,9 @@ export interface DownloadedExtract {
   url: string;
 }
 
+/** Attempts at one download from one server, each continuing where the last broke off. */
+const RESUME_TRIES = 3;
+
 /** Statuses after which another server is asked: the file is gone, or the server is down, busy, slow or unreachable. */
 const FAILOVER_STATUS = new Set([404, 502, 503, 504]);
 /** How long a mirror's folder listing is reused, ms. */
@@ -340,7 +359,13 @@ export class GeofabrikClient {
     );
   }
 
-  /** Purpose: download `url` into `file` (through `file.part`), at most `maxBytes`. */
+  /**
+   * Purpose: download `url` into `file`, at most `maxBytes`, and keep it only when it is whole: its size is the size
+   * the server announced and, where the server publishes an MD5 checksum, the checksum matches. A broken download
+   * continues where it stopped (`partial-download.ts`), up to `RESUME_TRIES` times; a file whose checksum does not
+   * match is fetched once more from the start (the server may have replaced it meanwhile).
+   * Side effects: `file.md5` holds the checksum of the kept file, for later checks.
+   */
   private async fetchTo(
     url: string,
     file: string,
@@ -348,36 +373,119 @@ export class GeofabrikClient {
     progress?: (bytes: number, total: number | null) => void,
     signal?: AbortSignal,
   ): Promise<void> {
-    const res = await this.get(url, 6 * 3600 * 1000, signal);
-    const declared = Number(res.headers.get("content-length") ?? 0) || null;
-    if (declared && declared > this.o.maxBytes)
+    const part = `${file}.part`;
+    for (let fresh = 0; ; fresh++) {
+      const expected = await this.md5For(url, signal);
+      for (let tries = 1; ; tries++) {
+        try {
+          await this.fetchPart(url, part, name, progress, signal);
+          break;
+        } catch (e) {
+          if (signal?.aborted) {
+            await dropPart(part);
+            throw new GeofabrikError("Download cancelled", 499);
+          }
+          const err =
+            e instanceof GeofabrikError
+              ? e
+              : new GeofabrikError(`Download failed: ${(e as Error).message}`, 502);
+          if (err.status === 413) await dropPart(part);
+          // Only a body that broke off is asked for again here; a server that fails to answer is left for the next.
+          if (!(err instanceof BrokeOff) || tries >= RESUME_TRIES) throw err;
+        }
+      }
+      const actual = await md5Of(part);
+      if (expected && actual !== expected) {
+        await dropPart(part);
+        if (fresh < 1) continue;
+        throw new GeofabrikError(
+          `The file from ${serverName(url, this.o.baseUrl)} does not match its published checksum`,
+          502,
+        );
+      }
+      await rename(part, file);
+      await rm(`${part}.json`, { force: true });
+      await writeFile(`${file}.md5`, `${actual}  ${url}\n`);
+      return;
+    }
+  }
+
+  /**
+   * Purpose: one attempt at a download into `part`: the rest of it when an earlier attempt broke off, else all of
+   * it. Throws 502 when the body ends before the announced size (the part is kept for the next attempt).
+   */
+  private async fetchPart(
+    url: string,
+    part: string,
+    name: string,
+    progress?: (bytes: number, total: number | null) => void,
+    signal?: AbortSignal,
+  ): Promise<void> {
+    let have = await partToResume(part, url);
+    let res = await this.get(url, 6 * 3600 * 1000, signal, resumeHeaders(have));
+    let place = answerPlace(res, have);
+    if (!place) {
+      // The answer does not continue the partial file: start again.
+      await res.body?.cancel();
+      await dropPart(part);
+      have = null;
+      res = await this.get(url, 6 * 3600 * 1000, signal);
+      place = answerPlace(res, null)!;
+    }
+    const { start, total } = place;
+    if (total && total > this.o.maxBytes) {
+      await res.body?.cancel();
       throw new GeofabrikError(
-        `${name} is ${Math.round(declared / 1e6)} MB, more than the ${Math.round(this.o.maxBytes / 1e6)} MB limit`,
+        `${name} is ${Math.round(total / 1e6)} MB, more than the ${Math.round(this.o.maxBytes / 1e6)} MB limit`,
         413,
       );
-    const part = `${file}.part`;
-    let bytes = 0;
+    }
+    if (!start) await dropPart(part);
+    await writePartInfo(part, res, url, total);
+    let bytes = start;
     const max = this.o.maxBytes;
     const count = new Transform({
       transform(chunk: Buffer, _enc, cb) {
         bytes += chunk.length;
         if (bytes > max) return cb(new GeofabrikError("The download is larger than the limit", 413));
-        progress?.(bytes, declared);
+        progress?.(bytes, total);
         cb(null, chunk);
       },
     });
     try {
-      await pipeline(Readable.fromWeb(res.body as WebReadableStream), count, createWriteStream(part), {
-        signal,
-      });
-      await rename(part, file);
+      await pipeline(
+        Readable.fromWeb(res.body as WebReadableStream),
+        count,
+        createWriteStream(part, { flags: start ? "a" : "w" }),
+        { signal },
+      );
     } catch (e) {
-      await rm(part, { force: true });
-      if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
-      throw e instanceof GeofabrikError
-        ? e
-        : new GeofabrikError(`Download failed: ${(e as Error).message}`, 502);
+      if (e instanceof GeofabrikError) throw e;
+      throw new BrokeOff(`Download broke off: ${(e as Error).message}`);
     }
+    if (total !== null && bytes !== total)
+      throw new BrokeOff(`Download broke off at ${Math.round(bytes / 1e6)} of ${Math.round(total / 1e6)} MB`);
+  }
+
+  /**
+   * Purpose: the MD5 checksum a server publishes for a file (`<file>.md5`, or without `-latest` as OpenStreetMap
+   * France names it); null when it publishes none or it cannot be read.
+   */
+  private async md5For(url: string, signal?: AbortSignal): Promise<string | null> {
+    const tries = [`${url}.md5`];
+    if (/-latest\.osm\.pbf$/.test(url)) tries.push(`${url.replace(/-latest\.osm\.pbf$/, ".osm.pbf")}.md5`);
+    for (const u of tries) {
+      try {
+        const res = await this.get(u, 60_000, signal);
+        const text = (await res.text()).slice(0, 1000);
+        const md5 = parseMd5(text);
+        if (md5) return md5;
+      } catch (e) {
+        if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
+        if (!(e instanceof GeofabrikError) || e.status !== 404) return null;
+      }
+    }
+    return null;
   }
 
   /**
@@ -469,7 +577,12 @@ export class GeofabrikClient {
     return parsed;
   }
 
-  private async get(url: string, timeoutMs: number, signal?: AbortSignal): Promise<Response> {
+  private async get(
+    url: string,
+    timeoutMs: number,
+    signal?: AbortSignal,
+    extra: Record<string, string> = {},
+  ): Promise<Response> {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), Math.max(timeoutMs, this.o.timeoutMs));
     timer.unref();
@@ -478,7 +591,7 @@ export class GeofabrikClient {
     else signal?.addEventListener("abort", () => ctrl.abort(), { once: true });
     try {
       const res = await this.o.fetchImpl(url, {
-        headers: { "User-Agent": USER_AGENT },
+        headers: { "User-Agent": USER_AGENT, ...extra },
         signal: ctrl.signal,
         redirect: "error",
       });
