@@ -272,6 +272,12 @@ export const editorsUr = {
   "rail.kind.doubleJunction": "ڈبل جنکشن",
   "rail.positionAlong": "پٹری پر مقام",
   "rail.otherSide": "دوسری طرف",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "سمت الٹیں",
   "rail.mirror": "آئینہ",
   "rail.diamonds": "ڈائمنڈ کراسنگ",
@@ -386,6 +392,15 @@ export const editorsUr = {
   "rail.hint.turnout": "ٹرن آؤٹ (دوہری پٹری پر دوہرا جنکشن) رکھنے کے لیے پٹری پر کلک کریں، پھر شاخ بنائیں۔",
   "rail.hint.branch":
     "اب نئے کانٹے کی شاخ بنائیں: جہاں وہ جاتی ہے وہاں کلک کریں، ختم کرنے کے لیے ڈبل کلک کریں۔ ایک اور کانٹا لگانے کے لیے اسی پٹری پر دوبارہ کلک کریں؛ Esc کانٹے کو بغیر شاخ کے رکھتا ہے۔",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "سنگل ٹریک حصے",
   "rail.single.add": "سنگل ٹریک حصہ شامل کریں",
   "rail.single.from": "سے (میٹر)",

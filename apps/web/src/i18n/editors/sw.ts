@@ -274,6 +274,12 @@ export const editorsSw = {
   "rail.kind.doubleJunction": "Makutano mawili",
   "rail.positionAlong": "Mahali kando ya reli",
   "rail.otherSide": "Upande mwingine",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Geuza mwelekeo",
   "rail.mirror": "Kioo",
   "rail.diamonds": "Vivuko vya almasi",
@@ -391,6 +397,15 @@ export const editorsSw = {
     "Bofya kwenye reli kuweka swichi (makutano mawili kwenye reli mbili), kisha chora tawi.",
   "rail.hint.branch":
     "Sasa chora tawi la kibadilisha njia kipya: bofya linapoelekea, bofya mara mbili kumaliza. Bofya njia ileile tena kuweka kibadilisha kingine; Esc huacha kibadilisha bila tawi.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Sehemu za njia moja",
   "rail.single.add": "Ongeza sehemu ya njia moja",
   "rail.single.from": "kutoka (m)",

@@ -271,6 +271,12 @@ export const editorsBn = {
   "rail.kind.doubleJunction": "ডাবল জংশন",
   "rail.positionAlong": "লাইনে অবস্থান",
   "rail.otherSide": "অন্য দিক",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "দিক উল্টান",
   "rail.mirror": "আয়না",
   "rail.diamonds": "ডায়মন্ড ক্রসিং",
@@ -386,6 +392,15 @@ export const editorsBn = {
   "rail.hint.turnout": "টার্নআউট (দ্বৈত লাইনে দ্বৈত জংশন) বসাতে একটি লাইনে ক্লিক করুন, তারপর শাখাটি আঁকুন।",
   "rail.hint.branch":
     "এখন নতুন পয়েন্টের শাখা আঁকুন: যেখানে যায় সেখানে ক্লিক করুন, শেষ করতে ডাবল-ক্লিক করুন। আরেকটি পয়েন্ট বসাতে একই লাইনে আবার ক্লিক করুন; Esc পয়েন্টটি শাখা ছাড়া রাখে।",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "একক-লাইনের অংশ",
   "rail.single.add": "একক-লাইনের অংশ যোগ করুন",
   "rail.single.from": "থেকে (মি)",

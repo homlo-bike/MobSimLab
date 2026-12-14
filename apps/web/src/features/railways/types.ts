@@ -90,6 +90,15 @@ export interface Pi {
   level?: Level | null;
 }
 
+/** A bridge, viaduct or tunnel on a stretch of a track. */
+export interface StructureSpan {
+  from_m: number;
+  to_m: number;
+  kind: "bridge" | "viaduct" | "tunnel";
+  /** Rail top on it, m above sea level; absent = a straight grade between the rail tops at its ends. */
+  rail_m?: number | null;
+}
+
 export interface Track {
   id: number;
   name: string;
@@ -141,6 +150,12 @@ export interface Track {
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
    */
   single?: [number, number][];
+  /**
+   * Bridges, viaducts and tunnels on stretches of the track, by their chainages (m): the rail top there is the
+   * structure's (its own height above sea level, or a straight grade between its ends), for the gradients and
+   * the cost (B101).
+   */
+  structures?: StructureSpan[];
   /**
    * Rail top heights fixed by an imported design (#291): points of intersection by chainage, with the length of the
    * parabolic vertical curve on each; used instead of the profile worked out from the ground.

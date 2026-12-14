@@ -264,6 +264,12 @@ export const editorsAm = {
   "rail.kind.doubleJunction": "ድርብ መጋጠሚያ",
   "rail.positionAlong": "በሐዲዱ ላይ ያለ ቦታ",
   "rail.otherSide": "ሌላኛው ጎን",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "አቅጣጫ ቀይር",
   "rail.mirror": "መስታወት",
   "rail.diamonds": "የአልማዝ መሻገሪያዎች",
@@ -378,6 +384,15 @@ export const editorsAm = {
   "rail.hint.turnout": "መቀየሪያ (በሁለት ሐዲድ ላይ ድርብ መጋጠሚያ) ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ፣ ከዚያ ቅርንጫፉን ይሳሉ።",
   "rail.hint.branch":
     "አሁን የአዲሱን መቀየሪያ ቅርንጫፍ ይሳሉ፦ የሚሄድበትን ቦታ ይጫኑ፣ ለመጨረስ ሁለቴ ይጫኑ። ሌላ መቀየሪያ ለማስቀመጥ ያንኑ ሀዲድ እንደገና ይጫኑ፤ Esc መቀየሪያውን ያለ ቅርንጫፍ ያስቀራል።",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "የአንድ ሀዲድ ክፍሎች",
   "rail.single.add": "የአንድ ሀዲድ ክፍል ያክሉ",
   "rail.single.from": "ከ (ሜ)",

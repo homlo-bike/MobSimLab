@@ -126,6 +126,7 @@ import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
 import { hintKey, trackHint, type TrackHint } from "./connectionHint";
+import { parallelCorners } from "./parallelBranch";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
@@ -347,6 +348,8 @@ export function RailwayEditor({
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
+  // The OSM rail tool found no OSM import, so its hint says that instead of "the railways are shown" (O25).
+  const [takeoverNoImport, setTakeoverNoImport] = useState(false);
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
   const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
@@ -1022,6 +1025,12 @@ export function RailwayEditor({
           end: { type: "free", x: last.x, y: last.y, level: last.level ?? t.level },
         };
       }
+      // A branch from a turnout to a station keeps beside the main line where it curves (O65).
+      if (!t.points.length)
+        t = {
+          ...t,
+          points: parallelCorners(d, t, (a) => (a.type === "free" ? [a.x, a.y] : (connLocal(a)?.p ?? null))),
+        };
       const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
       // A new turnout faces the way its branch goes.
       const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
@@ -1513,11 +1522,21 @@ export function RailwayEditor({
             area={areaRings}
             areaKey={areaKey}
             fetchArea={fetchArea}
+            onNoImport={setTakeoverNoImport}
             onTakeOver={(lines, mode, plan) => {
               const today = new Date().toISOString().slice(0, 10);
               const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
               const r = plan
-                ? takeOverWithPlan(doc, lines, plan, mode, today, osmImport, turnoutFor)
+                ? takeOverWithPlan(
+                    doc,
+                    lines,
+                    plan,
+                    mode,
+                    today,
+                    osmImport,
+                    turnoutFor,
+                    (m) => view.modes[m]?.turnouts ?? view.turnouts,
+                  )
                 : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
               setDoc(r.doc);
               setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
@@ -1593,7 +1612,11 @@ export function RailwayEditor({
 
   // Drawing a new turnout's branch says so, with the way out (Damascus test, B097).
   const hintKeyNow: MessageKey =
-    tool === "track" && branching(draft, branchOf.current) ? "rail.hint.branch" : HINTS[tool];
+    tool === "track" && branching(draft, branchOf.current)
+      ? "rail.hint.branch"
+      : tool === "takeover" && takeoverNoImport
+        ? "rail.takeover.noImport"
+        : HINTS[tool];
 
   return (
     <>

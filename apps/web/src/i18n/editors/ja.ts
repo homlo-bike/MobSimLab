@@ -255,6 +255,12 @@ export const editorsJa = {
   "rail.kind.doubleJunction": "複線分岐",
   "rail.positionAlong": "線路上の位置",
   "rail.otherSide": "反対側",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "向きを反転",
   "rail.mirror": "左右反転",
   "rail.diamonds": "ダイヤモンドクロッシング",
@@ -367,6 +373,15 @@ export const editorsJa = {
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
   "rail.hint.branch":
     "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "単線区間",
   "rail.single.add": "単線区間を追加",
   "rail.single.from": "始点 (m)",

@@ -258,6 +258,12 @@ export const editorsYo = {
   "rail.kind.doubleJunction": "Ìsopọ̀ méjì",
   "rail.positionAlong": "Ipò lórí ojú irin",
   "rail.otherSide": "Ẹ̀gbẹ́ kejì",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Yí ìdarí padà",
   "rail.mirror": "Dígí",
   "rail.diamonds": "Ìkọjá dáyámọ́ńdì",
@@ -371,6 +377,15 @@ export const editorsYo = {
     "Tẹ ojú irin láti gbé ìyípadà sí (ìsopọ̀ méjì lórí ojú irin méjì), lẹ́yìn náà ya ẹ̀ka náà.",
   "rail.hint.branch":
     "Ní báyìí ya ẹ̀ka ìyípadà ọ̀nà tuntun náà: tẹ ibi tí ó ń lọ, tẹ ẹ̀ẹ̀mejì láti parí. Tún tẹ ọ̀nà ojú irin kan náà láti gbé ìyípadà mìíràn; Esc máa ń pa ìyípadà náà mọ́ láìsí ẹ̀ka.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Àwọn apá ọ̀nà ojú irin kan",
   "rail.single.add": "Ṣàfikún apá ọ̀nà ojú irin kan",
   "rail.single.from": "láti (m)",

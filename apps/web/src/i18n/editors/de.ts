@@ -276,6 +276,12 @@ export const editorsDe = {
   "rail.kind.doubleJunction": "Doppelte Abzweigung",
   "rail.positionAlong": "Lage am Gleis",
   "rail.otherSide": "Andere Seite",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Umkehren",
   "rail.mirror": "Spiegeln",
   "rail.diamonds": "Kreuzungen",
@@ -396,6 +402,15 @@ export const editorsDe = {
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
   "rail.hint.branch":
     "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Eingleisige Abschnitte",
   "rail.single.add": "Eingleisigen Abschnitt hinzufügen",
   "rail.single.from": "von (m)",

@@ -278,6 +278,12 @@ export const editorsTa = {
   "rail.kind.doubleJunction": "இரட்டை சந்திப்பு",
   "rail.positionAlong": "தண்டவாளத்தில் நிலை",
   "rail.otherSide": "மறுபக்கம்",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "திசையைத் திருப்பு",
   "rail.mirror": "கண்ணாடி",
   "rail.diamonds": "டயமண்ட் கிராசிங்குகள்",
@@ -398,6 +404,15 @@ export const editorsTa = {
     "டர்ன்அவுட் (இரட்டைத் தண்டவாளத்தில் இரட்டைச் சந்திப்பு) வைக்க தண்டவாளத்தைக் கிளிக் செய்து, பின்னர் கிளையை வரையவும்.",
   "rail.hint.branch":
     "இப்போது புதிய தடமாற்றியின் கிளையை வரையுங்கள்: அது செல்லும் இடத்தில் சொடுக்குங்கள், முடிக்க இருமுறை சொடுக்குங்கள். இன்னொரு தடமாற்றியை வைக்க அதே தடத்தில் மீண்டும் சொடுக்குங்கள்; Esc தடமாற்றியைக் கிளையின்றி வைத்திருக்கும்.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "ஒற்றைத் தடப் பகுதிகள்",
   "rail.single.add": "ஒற்றைத் தடப் பகுதியைச் சேர்",
   "rail.single.from": "இருந்து (மீ)",

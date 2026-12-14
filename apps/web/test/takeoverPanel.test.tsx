@@ -165,7 +165,8 @@ describe("OSM rail panel", () => {
     await screen.findByText("Lines: 3 · 3.0 km · double track: 0");
   });
 
-  it("says when the project has no import", async () => {
+  it("says when the project has no import, and tells the editor so its hint says it too (O25)", async () => {
+    const onNoImport = vi.fn();
     render(
       <TakeoverPanel
         map={null}
@@ -175,8 +176,10 @@ describe("OSM rail panel", () => {
         areaKey="p2"
         fetchArea={async () => null}
         onTakeOver={() => {}}
+        onNoImport={onNoImport}
       />,
     );
     await screen.findByText(/no OpenStreetMap import yet/);
+    expect(onNoImport).toHaveBeenLastCalledWith(true);
   });
 });

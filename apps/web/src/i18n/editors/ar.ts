@@ -303,6 +303,12 @@ export const editorsAr = {
   "rail.kind.doubleJunction": "تفرّع مزدوج",
   "rail.positionAlong": "الموضع على السكة",
   "rail.otherSide": "الجهة الأخرى",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "عكس",
   "rail.mirror": "انعكاس",
   "rail.diamonds": "التقاطعات الماسية",
@@ -423,6 +429,15 @@ export const editorsAr = {
   "rail.hint.turnout": "انقر على سكة لوضع محوّل (تفرّع مزدوج على السكة المزدوجة)، ثم ارسم الفرع.",
   "rail.hint.branch":
     "ارسم الآن فرع المحوّلة الجديدة: انقر حيث يمتد، وانقر نقرًا مزدوجًا للإنهاء. انقر على المسار نفسه مرة أخرى لوضع محوّلة أخرى؛ ويُبقي Esc المحوّلة دون فرع.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "مقاطع المسار المفرد",
   "rail.single.add": "إضافة مقطع مسار مفرد",
   "rail.single.from": "من (م)",

@@ -245,6 +245,12 @@ export const editorsZh = {
   "rail.kind.doubleJunction": "双线分岔",
   "rail.positionAlong": "沿轨道位置",
   "rail.otherSide": "另一侧",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "反向",
   "rail.mirror": "镜像",
   "rail.diamonds": "菱形交叉",
@@ -353,6 +359,15 @@ export const editorsZh = {
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
   "rail.hint.branch":
     "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "单线区段",
   "rail.single.add": "添加单线区段",
   "rail.single.from": "起点 (米)",

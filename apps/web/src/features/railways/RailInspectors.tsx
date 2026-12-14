@@ -18,7 +18,7 @@ import {
   Segmented,
 } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
-import type { Signal, SignalKind, Station, Switch } from "./types";
+import type { Network, Signal, SignalKind, Station, Switch } from "./types";
 
 const SIGNAL_KINDS: { id: SignalKind; label: MessageKey }[] = [
   { id: "main", label: "rail.signal.main" },
@@ -227,6 +227,19 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
   );
 }
 
+/**
+ * Purpose: the text that says which way a turnout or double junction branches off: left or right looking from
+ * its track's start towards its end, and on a double track the track it sits on.
+ * Inputs: the switch and the drawing. Output: the message key.
+ */
+export function sideKey(sw: Switch, doc: Network): MessageKey {
+  const right = sw.side < 0;
+  const double = doc.tracks.find((t) => t.id === sw.track)?.tracks === 2;
+  if (sw.kind === "turnout" && double)
+    return right ? "rail.switch.side.rightOnDouble" : "rail.switch.side.leftOnDouble";
+  return right ? "rail.switch.side.right" : "rail.switch.side.left";
+}
+
 export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Switch }) {
   const { t } = useI18n();
   const sv = view.switches.find((x) => x.id === sw.id);
@@ -275,6 +288,10 @@ export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Swi
           onChange={(s) => set((x) => ({ ...x, s }))}
         />
       </Row>
+      {/* Which way "Other side" points, said in words: −1 and +1 were not obvious on a double track (O79). */}
+      {(sw.kind === "turnout" || sw.kind === "double_junction") && (
+        <p className="text-xs text-slate-600">{t(sideKey(sw, doc))}</p>
+      )}
       <div className="flex gap-2">
         <button
           type="button"

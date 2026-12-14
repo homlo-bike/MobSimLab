@@ -131,6 +131,25 @@ const trackFields = {
     .max(50)
     .optional()
     .describe("double track: stretches built as one track, [from, to] m along the track"),
+  structures: z
+    .array(
+      z.object({
+        from_m: z.number().min(0).describe("where it begins, m along the track"),
+        to_m: z.number().min(0).describe("where it ends, m along the track"),
+        kind: z.enum(["bridge", "viaduct", "tunnel"]),
+        rail_m: z
+          .number()
+          .nullable()
+          .optional()
+          .describe("rail top on it, m above sea level; absent: a straight grade between its ends"),
+      }),
+    )
+    .max(50)
+    .optional()
+    .describe(
+      "bridges, viaducts and tunnels on stretches of the track: the rail top there is the structure's, for the " +
+        "gradients and the cost; replaces them all",
+    ),
 };
 const via = z
   .array(lonlat)
@@ -501,7 +520,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "Change a track of a project's railway: its corner points (via replaces them all), name, single or double " +
         "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land, mode, " +
         "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
-        "trains run on each track, its storage role and stretches built as one track. " +
+        "trains run on each track, its storage role, stretches built as one track and its bridges, viaducts and " +
+        "tunnels. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,

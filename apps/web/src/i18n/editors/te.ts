@@ -273,6 +273,12 @@ export const editorsTe = {
   "rail.kind.doubleJunction": "డబుల్ జంక్షన్",
   "rail.positionAlong": "పట్టాపై స్థానం",
   "rail.otherSide": "మరో వైపు",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "దిశ తిప్పండి",
   "rail.mirror": "అద్దం",
   "rail.diamonds": "డైమండ్ క్రాసింగ్‌లు",
@@ -390,6 +396,15 @@ export const editorsTe = {
     "టర్నౌట్ (రెండు పట్టాలపై ద్వంద్వ జంక్షన్) ఉంచడానికి పట్టాపై క్లిక్ చేసి, తర్వాత శాఖను గీయండి.",
   "rail.hint.branch":
     "ఇప్పుడు కొత్త పాయింట్ శాఖను గీయండి: అది వెళ్లే చోట క్లిక్ చేయండి, ముగించడానికి డబుల్-క్లిక్ చేయండి. మరో పాయింట్ ఉంచడానికి అదే ట్రాక్‌పై మళ్లీ క్లిక్ చేయండి; Esc పాయింట్‌ను శాఖ లేకుండా ఉంచుతుంది.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "ఒకే ట్రాక్ భాగాలు",
   "rail.single.add": "ఒకే ట్రాక్ భాగాన్ని జోడించండి",
   "rail.single.from": "నుండి (మీ)",

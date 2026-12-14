@@ -307,6 +307,12 @@ export const editorsRu = {
   "rail.kind.doubleJunction": "Двухпутное ответвление",
   "rail.positionAlong": "Положение на пути",
   "rail.otherSide": "Другая сторона",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Развернуть",
   "rail.mirror": "Отразить",
   "rail.diamonds": "Глухие пересечения",
@@ -431,6 +437,15 @@ export const editorsRu = {
     "Нажмите на путь, чтобы поставить стрелку (двойное ответвление на двухпутном участке), затем нарисуйте ответвление.",
   "rail.hint.branch":
     "Теперь нарисуйте ответвление новой стрелки: щёлкайте, куда оно идёт, двойной щелчок завершает. Щелчок по тому же пути ставит ещё одну стрелку; Esc оставляет стрелку без ответвления.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Однопутные участки",
   "rail.single.add": "Добавить однопутный участок",
   "rail.single.from": "от (м)",

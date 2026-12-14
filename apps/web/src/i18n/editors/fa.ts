@@ -257,6 +257,12 @@ export const editorsFa = {
   "rail.kind.doubleJunction": "انشعاب دوخطه",
   "rail.positionAlong": "موقعیت در طول ریل",
   "rail.otherSide": "سمت دیگر",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "وارونه",
   "rail.mirror": "قرینه",
   "rail.diamonds": "تقاطع‌های الماسی",
@@ -369,6 +375,15 @@ export const editorsFa = {
   "rail.hint.turnout": "روی یک ریل کلیک کنید تا انشعاب (یا انشعاب دوخطه) قرار گیرد و شاخه را ترسیم کنید.",
   "rail.hint.branch":
     "اکنون شاخهٔ سوزن جدید را بکشید: جایی که می‌رود کلیک کنید و برای پایان دوبار کلیک کنید. برای گذاشتن سوزن دیگر دوباره روی همان خط کلیک کنید؛ Esc سوزن را بدون شاخه نگه می‌دارد.",
+  "rail.structures.title": "Bridges, viaducts and tunnels",
+  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "straight between the ends",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "بخش‌های تک‌خطه",
   "rail.single.add": "افزودن بخش تک‌خطه",
   "rail.single.from": "از (متر)",
