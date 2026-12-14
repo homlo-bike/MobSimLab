@@ -1,3 +1,6 @@
+import { demandSimpleTr } from "./demand-simple/tr";
+import { scenariosUiTr } from "./scenarios-ui/tr";
+import { prefsPagesTr } from "./prefs-pages/tr";
 import { roadTr } from "./road/tr";
 import { adviceTr } from "./advice/tr";
 import { calendarTr } from "./calendar/tr";
@@ -662,5 +665,8 @@ export const tr: Messages = {
   ...mapLayersTr,
   ...otherProjectsTr,
   ...storyTr,
+  ...demandSimpleTr,
+  ...scenariosUiTr,
+  ...prefsPagesTr,
   ...pluginAdminTr,
 };

@@ -1,7 +1,6 @@
 /**
- * Zones of the demand model (ADR-0019, 09 §2.1): the model area around the published lines, automatic
- * hexagons over it, and the planner's own zones uploaded as GeoJSON and edited in the Tables tab and the GIS
- * tab. Saved with the project as the `demand` drawing.
+ * Zones of the demand model (ADR-0019, 09 §2.1): the model area around the published lines and automatic
+ * hexagons over it. The `demand` drawing keeps the run whose ridership the project uses.
  */
 import { tNow } from "../../i18n/i18n";
 import type { Timetable } from "../journey-planner/types";
@@ -86,11 +85,13 @@ export interface ObservedDoc {
   counts?: ObservedCount[];
 }
 
-/** Purpose: the zones a run uses: the own zones, or the automatic ones with the planner's values on them. */
-export function activeZones(doc: DemandDoc | null | undefined, auto: DemandZone[]): DemandZone[] {
-  if (doc?.source === "own") return doc.zones ?? [];
-  const own = doc?.autoValues ?? {};
-  return auto.map((z) => (own[z.id] ? { ...z, values: own[z.id]! } : z));
+/**
+ * Purpose: the zones a run uses: always the automatic hexagons, filled from the population, the GIS tab's
+ * regions and country defaults. Zones and zone values saved by earlier versions (`source: "own"`, `zones`,
+ * `autoValues`) are kept in the document but no longer used.
+ */
+export function activeZones(_doc: DemandDoc | null | undefined, auto: DemandZone[]): DemandZone[] {
+  return auto;
 }
 
 /** Purpose: the document with one zone's values replaced (own zones by id, or the automatic zones' values). */

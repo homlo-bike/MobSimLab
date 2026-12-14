@@ -12,14 +12,13 @@ import {
 import { PARAMS as BENEFIT_PARAMS } from "../features/benefits/params";
 import { PARAMS as COST_PARAMS } from "../features/costs/params";
 import { DEMAND_PARAMS } from "../features/demand/params";
-import { ELECTRIC_SHARE, GRID } from "../features/energy/params";
 import { DELAY_PREFS, SAME_NAME_PREF } from "./preferences";
 
 /** Road traffic outside the peak (Project preferences → Road traffic). */
 export const OFF_PEAK_PREF = "road.off_peak_traffic_share";
-/** The longest wait at an end stop: set in All parameters, shown read-only in Tables → Timetables (Syria test). */
+/** The longest wait at an end stop: set in All parameters. */
 export const TERMINAL_WAIT_PREF = "timetable.max_terminal_wait_min";
-/** The spare vehicles kept on top of those in service, per mode (Tables → Timetables). */
+/** The spare vehicles kept on top of those in service, per mode (Project preferences → Spare vehicles). */
 export const SPARE_PREF = "mode.spare_share";
 /** Riders of a day type as a share of a weekday's (Simulator → Calendar run). */
 export const RIDER_SHARE_PREFS = [
@@ -49,7 +48,7 @@ const OWN_SECTION: ReadonlySet<string> = new Set([
   // Project preferences → Running time in traffic and Road simulation.
   ...DELAY_PREFS.map((p) => p.id),
   OFF_PEAK_PREF,
-  // Tables → Costs (units used, prices), Benefits (parameters), Appraisal (settings), Energy, Timetables.
+  // Tables → Costs (units used, prices), Benefits (parameters), Appraisal (settings).
   ...Object.keys(COST_PARAMS).filter((k) => !COST_WITHOUT_ROW.has(k)),
   ...Object.keys(BENEFIT_PARAMS),
   ...appraisalSettingGroups(null).flatMap((g) => g.keys),
@@ -64,8 +63,7 @@ const OWN_SECTION: ReadonlySet<string> = new Set([
   "ferry.cost.pier_each",
   "ferry.cost.vessel_each",
   "ferry.cost.vessel_hour",
-  GRID,
-  ELECTRIC_SHARE,
+  // Project preferences → Spare vehicles.
   SPARE_PREF,
   // Simulator → Calendar run.
   ...RIDER_SHARE_PREFS,

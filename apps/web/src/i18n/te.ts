@@ -1,3 +1,6 @@
+import { demandSimpleTe } from "./demand-simple/te";
+import { scenariosUiTe } from "./scenarios-ui/te";
+import { prefsPagesTe } from "./prefs-pages/te";
 import { roadTe } from "./road/te";
 import { adviceTe } from "./advice/te";
 import { calendarTe } from "./calendar/te";
@@ -659,5 +662,8 @@ export const te: Messages = {
   ...mapLayersTe,
   ...otherProjectsTe,
   ...storyTe,
+  ...demandSimpleTe,
+  ...scenariosUiTe,
+  ...prefsPagesTe,
   ...pluginAdminTe,
 };

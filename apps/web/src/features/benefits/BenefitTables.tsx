@@ -59,6 +59,7 @@ import { TablePart } from "../tables/sections";
 import { RIDER_SHARE_PREFS } from "../../workspace/editedElsewhere";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { Dialog } from "../../shell/Dialog";
 
 /** The benefit model's version in the fingerprint of kept zones. */
 const PREPARED_VERSION = codeVersion(import.meta.url);
@@ -850,17 +851,55 @@ function PerLine({ est, money }: { est: Estimate; money: (v: number) => string }
 
 function Formulas({ doc, onDoc }: { doc: BenefitsDoc | null; onDoc?: (d: BenefitsDoc) => void }) {
   const { t } = useI18n();
+  const [variables, setVariables] = useState(false);
   return (
     <details className={card}>
       <summary className="cursor-pointer">
         <span className="caps">{t("ben.formulas")}</span>
         <span className="ml-2 text-sm text-slate-500">{t("ben.formulasHint")}</span>
       </summary>
-      <p className="mt-2 text-xs text-slate-500">{t("ben.formulasNote")}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+        <p className="m-0 flex-1 text-xs text-slate-500">{t("ben.formulasNote")}</p>
+        <button type="button" className="btn min-h-10 text-sm" onClick={() => setVariables(true)}>
+          {t("ben.variablesShow")}
+        </button>
+      </div>
       {FORMULAS.map((f) => (
         <FormulaEditor key={f.id} def={f} doc={doc} onDoc={onDoc} />
       ))}
+      {variables && <FormulaVariables onClose={() => setVariables(false)} />}
     </details>
+  );
+}
+
+/**
+ * Purpose: every variable the formulas can use, formula by formula, with what each one is, in a window that
+ * Escape, the close button or a click beside it closes.
+ */
+function FormulaVariables({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
+  return (
+    <Dialog
+      title={t("ben.variablesTitle")}
+      subtitle={t("ben.formulasNote")}
+      onClose={onClose}
+      width="max-w-2xl"
+    >
+      {FORMULAS.map((f) => (
+        <section key={f.id} className="mt-3 first:mt-0">
+          <h3 className="m-0 text-sm font-semibold">{t(`ben.f.${f.id}`)}</h3>
+          <ul className="m-0 mt-1 list-none p-0 text-sm text-slate-700">
+            {f.vars.map((v) => (
+              <li key={v.name} className="border-t border-slate-100 py-1.5 first:border-t-0">
+                <code className="font-mono text-slate-900">{v.name}</code>:{" "}
+                {t(`ben.fv.${f.id}.${v.name}` as MessageKey)}
+                {v.param ? t("ben.isParam") : ""}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </Dialog>
   );
 }
 
@@ -904,7 +943,6 @@ function FormulaEditor({
         value={text}
         readOnly={!onDoc}
         aria-invalid={!!problem}
-        aria-describedby={`${id}-vars`}
         onChange={(e) => setText(e.target.value)}
         onBlur={() => !problem && onDoc && text.trim() !== (saved ?? def.default) && save(text)}
       />
@@ -918,15 +956,6 @@ function FormulaEditor({
           {t("ben.reset")}
         </button>
       )}
-      <ul id={`${id}-vars`} className="mt-1 grid gap-x-4 text-xs text-slate-600 sm:grid-cols-2">
-        {def.vars.map((v) => (
-          <li key={v.name}>
-            <code className="font-mono text-slate-800">{v.name}</code>:{" "}
-            {t(`ben.fv.${def.id}.${v.name}` as MessageKey)}
-            {v.param ? t("ben.isParam") : ""}
-          </li>
-        ))}
-      </ul>
       {!problem && saved && formulaText(doc, def.id) !== saved && (
         <p className="text-xs text-amber-700">{t("ben.savedUnreadable")}</p>
       )}

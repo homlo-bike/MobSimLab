@@ -1,3 +1,6 @@
+import { demandSimpleUz } from "./demand-simple/uz";
+import { scenariosUiUz } from "./scenarios-ui/uz";
+import { prefsPagesUz } from "./prefs-pages/uz";
 import { roadUz } from "./road/uz";
 import { adviceUz } from "./advice/uz";
 import { calendarUz } from "./calendar/uz";
@@ -401,7 +404,7 @@ export const uz: Messages = {
   "prefs.checkAsFound": "Tekshiruv topganidek",
   "prefs.checkOff": "O‘chiq",
   "prefs.checkRecommendation": "Tavsiya",
-  "prefs.customTitle": "O‘z qoidalaringiz",
+  "prefs.customTitle": "Oʻz qoidalaringiz",
   "prefs.customIntro":
     "Loyiha o‘zi tuzadigan qoidalar: nima o‘lchanadi, qaysi transport turi uchun, eng kam yoki eng ko‘p qiymat va tekshiruvlar buzilishni qanday ko‘rsatadi.",
   "prefs.customName": "Qoida nomi",
@@ -668,5 +671,8 @@ export const uz: Messages = {
   ...mapLayersUz,
   ...otherProjectsUz,
   ...storyUz,
+  ...demandSimpleUz,
+  ...scenariosUiUz,
+  ...prefsPagesUz,
   ...pluginAdminUz,
 };

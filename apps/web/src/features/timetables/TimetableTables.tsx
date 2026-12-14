@@ -1,9 +1,7 @@
 import { Fragment, useMemo, useState } from "react";
 import { ConsoleBusy } from "../../shell/JobProgress";
-import { card, fmtQty, num, NumberField, td, th } from "../costs/CostTables";
-import { paramValue, prefId } from "../costs/params";
-import { loadWasmGtfs } from "../gtfs/engine";
-import { gtfsAvailable, saveFeed } from "../gtfs/GtfsSection";
+import { card, fmtQty, num, td, th } from "../costs/CostTables";
+import { paramValue } from "../costs/params";
 import type { GtfsEngineLoader } from "../gtfs/types";
 import { pluginLineTimetable, prefixTimetable } from "../journey-planner/network";
 import type { Timetable } from "../journey-planner/types";
@@ -11,15 +9,9 @@ import { lineMode } from "../railways/serviceLines";
 import type { Network, PublishOptions, RailEngineLoader } from "../railways/types";
 import { fullTiming } from "../street-lines/modes";
 import type { StreetLinesDoc } from "../street-lines/saved";
-import {
-  calendarFrom,
-  DAY_TYPES,
-  type DayTypeId,
-  type ServiceCalendar,
-  weekendOf,
-} from "../../workspace/calendar";
-import { englishDayTypeNames, useDayTypeText } from "../../workspace/dayTypeLabel";
-import { type PreferencesDoc, withPref } from "../../workspace/preferences";
+import { calendarFrom, DAY_TYPES, type DayTypeId, type ServiceCalendar } from "../../workspace/calendar";
+import { useDayTypeText } from "../../workspace/dayTypeLabel";
+import type { PreferencesDoc } from "../../workspace/preferences";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { useModeLabel } from "../schematic/common";
@@ -37,22 +29,11 @@ import { activePlugins } from "../../plugins/registry";
 import { ferryLines, type FerryLine } from "../tables/ferries";
 import { ropewayLines, type RopewayLine } from "../tables/ropeways";
 import { railLineFor } from "./dayTypes";
-import { feedHolidays, mergeDays, streetDay } from "./feed";
-import {
-  clockS,
-  directionGrids,
-  downloadText,
-  type LineDayTrips,
-  printableTimetable,
-  printDocument,
-  routeTrips,
-  timetableCsv,
-  type TripTimes,
-} from "./departures";
+import { mergeDays, streetDay } from "./feed";
+import { clockS, directionGrids, routeTrips, type TripTimes } from "./departures";
 import { type DayPublications, publishOptionsFrom, useRailPublications } from "./railPublish";
 import { TablePart } from "../tables/sections";
 import { SPARE_PREF, TERMINAL_WAIT_PREF } from "../../workspace/editedElsewhere";
-import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
 import { ConsoleLine } from "../../shell/messageConsole";
 
@@ -62,14 +43,13 @@ interface Props {
   /** The plugin tools' lines by line key (the cable cars and ferries are listed). */
   pluginLines?: Readonly<Record<string, SavedPluginLine>>;
   preferences: PreferencesDoc | null;
-  /** Saves the project's own values (longest terminal wait, spare share); absent when read only. */
+  /** Kept for callers; the values these tables use are set in Project preferences. */
   onPreferences?: (d: PreferencesDoc) => void;
-  /** Opens Project preferences, where the longest wait at a terminal is set. */
-  onOpenPreferences?: () => void;
-  /** Project name, for the file names of the downloads. */
+  /** Kept for callers. */
   projectName?: string;
   /** Tests inject the engines. */
   loadRail?: RailEngineLoader;
+  /** Kept for callers. */
   loadGtfs?: GtfsEngineLoader;
 }
 
@@ -219,20 +199,11 @@ export function allDays(
 /**
  * The timetables of the Tables tab, per day type (weekday, Saturday, Sunday, public holiday): the vehicle
  * blocks (FR-TT-04), each vehicle's runs from pull-out to pull-in with the fleet each line needs, and the
- * departures of each line (FR-TT-05) with CSV, PDF (print) and GTFS downloads. The downloads stay in English.
+ * departures of each line (FR-TT-05). The spare vehicles and the longest wait at a terminal are set in Project
+ * preferences.
  * Side effects: publishes the railway's service lines with the rail engine.
  */
-export function TimetableTables({
-  railway,
-  streetLines,
-  preferences,
-  onPreferences,
-  onOpenPreferences,
-  projectName = "",
-  pluginLines,
-  loadRail,
-  loadGtfs = loadWasmGtfs,
-}: Props) {
+export function TimetableTables({ railway, streetLines, preferences, pluginLines, loadRail }: Props) {
   const { t } = useI18n();
   const dayText = useDayTypeText();
   const prefs = preferences?.values;
@@ -271,43 +242,7 @@ export function TimetableTables({
   );
   const lines = byDay[day];
 
-  const editable = !!onPreferences;
-  const setPref = (id: string, v: number | null) => onPreferences?.(withPref(preferences, id, v));
   const nothing = !DAY_TYPES.some((d) => byDay[d].length) && !busy;
-  const [failed, setFailed] = useState<string | null>(null);
-
-  const rows = (): LineDayTrips[] =>
-    DAY_TYPES.flatMap((d) =>
-      byDay[d].map((l) => ({ line: l.name, mode: l.mode, day: d, trips: l.trips, blocks: l.blocks })),
-    );
-  const base = (projectName.trim() || "timetables").replace(/[^\p{L}\p{N}._-]+/gu, "-");
-  const downloadCsv = () =>
-    downloadText(`${base}-timetables.csv`, timetableCsv(rows()), "text/csv;charset=utf-8");
-  const print = () =>
-    printDocument(
-      printableTimetable(
-        rows(),
-        englishDayTypeNames(weekendOf(cal)),
-        `${projectName || "MobSimLab"} timetables`,
-      ),
-    );
-  const exporter = gtfsAvailable().exporter;
-  const downloadGtfs = async () => {
-    setFailed(null);
-    const tt = allDays(byDay, publications);
-    if (!tt) return;
-    try {
-      const today = new Date();
-      await saveFeed(loadGtfs, tt, {
-        projectName,
-        lang: "en",
-        holidays: feedHolidays(cal, today, new Date(today.getTime() + 365 * 86_400_000)),
-        weekend: weekendOf(cal),
-      });
-    } catch (e) {
-      setFailed(engineErrorText(e));
-    }
-  };
 
   return (
     <section aria-labelledby="timetables-title" className="mt-10">
@@ -329,23 +264,7 @@ export function TimetableTables({
             ))}
           </select>
         </label>
-        {!nothing && (
-          <span className="flex flex-wrap gap-2">
-            <button type="button" className="btn" disabled={busy} onClick={downloadCsv}>
-              {t("tt.tbl.csv")}
-            </button>
-            <button type="button" className="btn" disabled={busy} onClick={print}>
-              {t("tt.tbl.print")}
-            </button>
-            {exporter && (
-              <button type="button" className="btn" disabled={busy} onClick={() => void downloadGtfs()}>
-                {t("tt.tbl.gtfs")}
-              </button>
-            )}
-          </span>
-        )}
       </div>
-      {!nothing && <p className="mt-1 text-xs text-slate-500">{t("tt.tbl.downloadsNote")}</p>}
       <ConsoleLine
         kind="error"
         source={t("tab.tables")}
@@ -354,20 +273,7 @@ export function TimetableTables({
       <ConsoleLine
         kind="error"
         source={t("tab.tables")}
-        text={
-          designErrors
-            ? null
-            : error
-              ? t("tt.tbl.railError", { error })
-              : failed
-                ? t("tt.tbl.gtfsError", { error: failed })
-                : null
-        }
-      />
-      <ConsoleLine
-        kind="error"
-        source={t("tab.tables")}
-        text={designErrors && failed ? t("tt.tbl.gtfsError", { error: failed }) : null}
+        text={designErrors ? null : error ? t("tt.tbl.railError", { error }) : null}
       />
       {nothing ? (
         <p className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
@@ -376,15 +282,7 @@ export function TimetableTables({
       ) : (
         <>
           <TablePart id="timetables.blocks">
-            <VehicleBlocks
-              lines={lines}
-              day={day}
-              busy={busy}
-              prefs={prefs}
-              editable={editable}
-              setPref={setPref}
-              onOpenPreferences={onOpenPreferences}
-            />
+            <VehicleBlocks lines={lines} day={day} busy={busy} prefs={prefs} />
           </TablePart>
           <TablePart id="timetables.departures">
             <Departures lines={lines} day={day} />
@@ -526,17 +424,11 @@ function VehicleBlocks({
   day,
   busy,
   prefs,
-  editable,
-  setPref,
-  onOpenPreferences,
 }: {
   lines: LineBlocks[];
   day: DayTypeId;
   busy: boolean;
   prefs: PreferencesDoc["values"] | undefined;
-  editable: boolean;
-  setPref: (id: string, v: number | null) => void;
-  onOpenPreferences?: () => void;
 }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const line = lines.find((l) => l.key === chosen) ?? lines[0] ?? null;
@@ -548,9 +440,6 @@ function VehicleBlocks({
         ? ferryFleetRow(l.ferry)
         : fleetRow(l.name, l.mode, l.blocks, paramValue(SPARE_KEY, l.mode, prefs)[1], l.units),
   }));
-  // Cable cars and ferries keep their reserve from their plugin's own values.
-  const modes = [...new Set(lines.filter((l) => !l.ropeway && !l.ferry).map((l) => l.mode))];
-  const waitLib = paramValue(WAIT_KEY, "*", undefined)[1];
   const { t } = useI18n();
   const dayText = useDayTypeText();
   const modeLabel = useModeLabel();
@@ -559,35 +448,7 @@ function VehicleBlocks({
       <h3 id="blocks-title" className="caps m-0">
         {t("tt.tbl.blocksTitle", { day: dayText(day, DAY_IN_KEY) })}
       </h3>
-      <p className="mt-1 text-sm text-slate-600">{t("tt.tbl.blocksIntro")}</p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-        {/* Set in Project preferences, where search finds it and a reason goes with it (Syria test). */}
-        <p className="m-0 flex flex-wrap items-center gap-2">
-          <span>{t("tt.tbl.wait")}</span>
-          <strong className="tabular-nums">{fmtQty(prefs?.[WAIT_KEY] ?? waitLib)}</strong>
-          {onOpenPreferences && (
-            <button type="button" className="min-h-10 text-blue-700 underline" onClick={onOpenPreferences}>
-              {t("tt.tbl.waitInPrefs")}
-            </button>
-          )}
-        </p>
-        {modes.map((m) => {
-          const id = prefId(SPARE_KEY, m);
-          const own = prefs?.[id];
-          return (
-            <label key={m} className="flex items-center gap-2">
-              <span>{t("tt.tbl.spare", { mode: modeLabel(m) })}</span>
-              <NumberField
-                label={t("tt.tbl.spareAria", { mode: modeLabel(m) })}
-                value={own === undefined ? undefined : Number((own * 100).toPrecision(4))}
-                placeholder={fmtQty(paramValue(SPARE_KEY, m, undefined)[1] * 100)}
-                editable={editable}
-                onCommit={(v) => setPref(id, v === null ? null : v / 100)}
-              />
-            </label>
-          );
-        })}
-      </div>
+      <p className="mt-1 text-sm text-slate-600">{t("tt.tbl.blocksText")}</p>
       <ConsoleBusy label={t("tt.tbl.title")} step={busy ? t("tt.tbl.planning") : null} />
       <div className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[44rem] text-sm">

@@ -1,3 +1,6 @@
+import { demandSimpleNl } from "./demand-simple/nl";
+import { scenariosUiNl } from "./scenarios-ui/nl";
+import { prefsPagesNl } from "./prefs-pages/nl";
 import { roadNl } from "./road/nl";
 import { adviceNl } from "./advice/nl";
 import { calendarNl } from "./calendar/nl";
@@ -667,5 +670,8 @@ export const nl: Messages = {
   ...mapLayersNl,
   ...otherProjectsNl,
   ...storyNl,
+  ...demandSimpleNl,
+  ...scenariosUiNl,
+  ...prefsPagesNl,
   ...pluginAdminNl,
 };

@@ -10,6 +10,7 @@ import { type Place, searchPlaces } from "./places";
 import { StreetPhotoPanel } from "./StreetPhotoPanel";
 import { onStreetPhotoSources, refreshStreetPhotoSources, streetPhotoSources } from "./streetPhotos";
 import { engineErrorText } from "../i18n/engine";
+import { useScenariosState } from "../features/scenarios/useScenarios";
 
 type Open = "search" | "layers" | "photos" | null;
 
@@ -276,6 +277,31 @@ function showPin(map: MapLibreMap, at: [number, number]) {
 }
 
 /**
+ * Purpose: the scenario the map, the tools and the tables show, chosen at the top of Map layers; archived
+ * scenarios are left out. Nothing outside a project.
+ */
+function ScenarioPicker() {
+  const { t } = useI18n();
+  const state = useScenariosState();
+  if (!state) return null;
+  const open = state.list.filter((s) => !s.archived);
+  return (
+    <label className="flex items-center gap-2 px-3 pt-2">
+      <span className="text-xs font-semibold text-slate-600">{t("scn2.mapLabel")}</span>
+      <span className="field min-w-0 flex-1">
+        <select value={state.shown} onChange={(e) => state.choose(e.target.value)}>
+          {open.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+      </span>
+    </label>
+  );
+}
+
+/**
  * Purpose: the Map layers panel: the layer list (every layer the map can show, in drawing order, with switches,
  * opacity and blend) above the basemap picker.
  */
@@ -294,6 +320,7 @@ function LayerPanel({
   return (
     <div aria-label={t("map.layers")} role="group">
       <PanelHead title={t("map.layers")} onClose={onClose} />
+      <ScenarioPicker />
       <LayerList
         rows={layers.rows}
         others={layers.base}

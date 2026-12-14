@@ -184,12 +184,14 @@ describe("Project preferences → Saved project files", () => {
         onTab={onTab}
       />,
     );
+    fireEvent.click(screen.getAllByRole("button", { name: "Saved project files" })[0]!);
     const facts = await waitFor(() => item("Location facts (country, holidays, climate)"));
     fireEvent.click(within(facts).getByRole("button", { name: /^Update/ }));
     expect(screen.getByRole("button", { name: "Calendar and climate" }).getAttribute("aria-current")).toBe(
       "true",
     );
     fireEvent.click(screen.getByRole("button", { name: "Project" }));
+    fireEvent.click(screen.getAllByRole("button", { name: "Saved project files" })[0]!);
     fireEvent.click(
       within(await waitFor(() => item("Simulation and demand runs (with OD matrices)"))).getByRole("button", {
         name: /^Update/,

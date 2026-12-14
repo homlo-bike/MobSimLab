@@ -1,3 +1,6 @@
+import { demandSimpleFa } from "./demand-simple/fa";
+import { scenariosUiFa } from "./scenarios-ui/fa";
+import { prefsPagesFa } from "./prefs-pages/fa";
 import { roadFa } from "./road/fa";
 import { adviceFa } from "./advice/fa";
 import { calendarFa } from "./calendar/fa";
@@ -657,5 +660,8 @@ export const fa: Messages = {
   ...mapLayersFa,
   ...otherProjectsFa,
   ...storyFa,
+  ...demandSimpleFa,
+  ...scenariosUiFa,
+  ...prefsPagesFa,
   ...pluginAdminFa,
 };

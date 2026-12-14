@@ -18,7 +18,7 @@ import {
   rulesForModes,
   withCheckSetting,
 } from "../src/workspace/checkRules";
-import { DesignRulesSection } from "../src/workspace/DesignRules";
+import { CustomRulesSection, DesignRulesSection } from "../src/workspace/DesignRules";
 import { type PreferencesDoc, ruleRange } from "../src/workspace/preferences";
 import type { Network } from "../src/features/railways/types";
 import type { StreetLinesDoc } from "../src/features/street-lines/saved";
@@ -453,10 +453,10 @@ describe("custom rules", () => {
     expect(short.map((f) => f.what.station)).toEqual(["S1"]);
   });
 
-  it("lets the planner add a rule in Design rules", () => {
+  it("lets the planner add a rule in Custom rules", () => {
     const onPreferences = vi.fn();
     render(
-      <DesignRulesSection
+      <CustomRulesSection
         projectModes={["tram"]}
         preferences={null}
         editable
@@ -472,7 +472,7 @@ describe("custom rules", () => {
     const onPreferences = vi.fn();
     const preferences = withCustomRules({ values: {} }, [rule({ name: "", limit: 0 })]);
     render(
-      <DesignRulesSection
+      <CustomRulesSection
         projectModes={["tram"]}
         preferences={preferences}
         editable

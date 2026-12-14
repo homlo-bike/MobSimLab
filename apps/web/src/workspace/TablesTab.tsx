@@ -45,8 +45,6 @@ type P<C extends ElementType> = ComponentProps<C>;
 
 /** What the Tables tab shows: the project's drawings as last calculated and the figures its groups share. */
 export type TablesTabProps = {
-  /** Opens Project preferences (the longest wait at a terminal is set there). */
-  onOpenPreferences?: () => void;
   project: { name: string } | null;
   drawings: Drawings;
   editable: boolean;
@@ -65,6 +63,8 @@ export type TablesTabProps = {
   calcPreferences: P<typeof NetworkTables>["preferences"];
   setPreferencesInTab: P<typeof NetworkTables>["onPreferences"];
   riders: P<typeof NetworkTables>["riders"];
+  /** The benefit tables' estimate: the Demand section's quick riders before a run. */
+  benefitEstimate: P<typeof DemandSection>["quick"];
   setEnergyEst: P<typeof NetworkTables>["onEnergy"];
   currency: P<typeof CostTables>["currency"];
   onCostEstimate: P<typeof CostTables>["onEstimate"];
@@ -123,6 +123,7 @@ export function TablesTab({
   calcPreferences,
   setPreferencesInTab,
   riders,
+  benefitEstimate,
   setEnergyEst,
   currency,
   onCostEstimate,
@@ -150,7 +151,6 @@ export function TablesTab({
   fareInput,
   energyEst,
   appraisalFacts,
-  onOpenPreferences,
 }: TablesTabProps) {
   const { t } = useI18n();
   const scroll = useRef<HTMLDivElement>(null);
@@ -254,7 +254,6 @@ export function TablesTab({
                         pluginLines={calcPluginSaved}
                         preferences={calcPreferences}
                         onPreferences={setPreferencesInTab}
-                        onOpenPreferences={onOpenPreferences}
                       />
                     </LoadingScreen>
                   </div>
@@ -325,7 +324,7 @@ export function TablesTab({
                         streetSetups={setups}
                         stopAccess={stopAccess}
                         capacities={lineCapacities}
-                        onPreferences={setPreferencesInTab}
+                        quick={benefitEstimate}
                         api={benefitsApiOfProject}
                       />
                     </LoadingScreen>
@@ -402,6 +401,7 @@ export function TablesTab({
                     <LoadingScreen>
                       <Scenarios
                         railway={calculated.doc}
+                        notCalculated={calculated.pending}
                         streetLines={calcStreetLines}
                         preferences={calcPreferences}
                         doc={drawings.doc<ScenariosDoc>("scenarios")}

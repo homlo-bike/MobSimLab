@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DesignRulesSection } from "../src/workspace/DesignRules";
 import { ReasonField } from "../src/workspace/ReasonField";
@@ -124,14 +124,21 @@ describe("project preferences", () => {
       />
     );
     const { rerender } = render(show(null));
-    expect(screen.queryByText(/Outside the assumption library's range/)).toBeNull();
+    // The warning is laid out but hidden, so the row is as tall with it as without it.
+    const warning = () =>
+      within(screen.getByText(rule.label, { selector: "label" }).parentElement!).getByText(
+        /Outside the assumption library's range/,
+      );
+    expect(warning().className).toContain("invisible");
+    expect(screen.queryAllByRole("status")).toHaveLength(0);
     rerender(show(withPref(null, id, (low + high) / 2)));
-    expect(screen.queryByText(/Outside the assumption library's range/)).toBeNull();
+    expect(warning().className).toContain("invisible");
     // The reason is one link in the hints row, not a new row of its own.
     expect(screen.getAllByRole("button", { name: "Reason for this value (optional)" })).toHaveLength(1);
     expect(screen.queryByRole("textbox")).toBeNull();
     rerender(show(withPref(null, id, low / 100)));
-    expect(screen.getByText(/Outside the assumption library's range/)).toBeTruthy();
+    expect(warning().className).not.toContain("invisible");
+    expect(screen.getAllByRole("status")).toHaveLength(1);
     expect(screen.getByLabelText(rule.label).getAttribute("aria-invalid")).toBe("true");
   });
 

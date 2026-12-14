@@ -1,3 +1,6 @@
+import { demandSimpleDe } from "./demand-simple/de";
+import { scenariosUiDe } from "./scenarios-ui/de";
+import { prefsPagesDe } from "./prefs-pages/de";
 import { roadDe } from "./road/de";
 import { adviceDe } from "./advice/de";
 import { calendarDe } from "./calendar/de";
@@ -673,5 +676,8 @@ export const de: Messages = {
   ...mapLayersDe,
   ...otherProjectsDe,
   ...storyDe,
+  ...demandSimpleDe,
+  ...scenariosUiDe,
+  ...prefsPagesDe,
   ...pluginAdminDe,
 };

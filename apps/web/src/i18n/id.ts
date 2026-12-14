@@ -1,3 +1,6 @@
+import { demandSimpleId } from "./demand-simple/id";
+import { scenariosUiId } from "./scenarios-ui/id";
+import { prefsPagesId } from "./prefs-pages/id";
 import { roadId } from "./road/id";
 import { adviceId } from "./advice/id";
 import { calendarId } from "./calendar/id";
@@ -664,5 +667,8 @@ export const id: Messages = {
   ...mapLayersId,
   ...otherProjectsId,
   ...storyId,
+  ...demandSimpleId,
+  ...scenariosUiId,
+  ...prefsPagesId,
   ...pluginAdminId,
 };

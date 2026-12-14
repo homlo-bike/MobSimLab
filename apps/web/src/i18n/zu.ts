@@ -1,3 +1,6 @@
+import { demandSimpleZu } from "./demand-simple/zu";
+import { scenariosUiZu } from "./scenarios-ui/zu";
+import { prefsPagesZu } from "./prefs-pages/zu";
 import { roadZu } from "./road/zu";
 import { adviceZu } from "./advice/zu";
 import { calendarZu } from "./calendar/zu";
@@ -670,5 +673,8 @@ export const zu: Messages = {
   ...mapLayersZu,
   ...otherProjectsZu,
   ...storyZu,
+  ...demandSimpleZu,
+  ...scenariosUiZu,
+  ...prefsPagesZu,
   ...pluginAdminZu,
 };
