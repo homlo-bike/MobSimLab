@@ -67,4 +67,10 @@ export const geodataNl = {
     "Voor dit project zijn nog geen kaartgegevens geïmporteerd: {tiles} kaarttegels en {heights} hoogten zijn live gelezen en worden nu bij het project bewaard. Importeer de kaartgegevens, zodat de gereedschappen niet van de live diensten afhangen.",
   "data.startImport": "Kaartgegevens importeren",
   "data.hideLive": "Verbergen",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

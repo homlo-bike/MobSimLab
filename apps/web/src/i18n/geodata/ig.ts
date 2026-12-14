@@ -66,4 +66,10 @@ export const geodataIg = {
     "Ebubatabeghị data map maka ọrụ a: a gụrụ taịl map {tiles} na ịdị elu {heights} ozugbo, a na-edebekwa ha n'ọrụ a ugbu a. Bubata data map ka ngwá ọrụ ghara ịdabere na ọrụ ozugbo.",
   "data.startImport": "Bubata data map",
   "data.hideLive": "Zoo",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

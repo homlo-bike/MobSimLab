@@ -65,4 +65,10 @@ export const geodataTr = {
     "Bu proje için henüz harita verisi içe aktarılmadı: {tiles} harita döşemesi ve {heights} yükseklik canlı okundu ve artık projede saklanıyor. Araçların canlı hizmetlere bağlı kalmaması için harita verisini içe aktarın.",
   "data.startImport": "Harita verisini içe aktar",
   "data.hideLive": "Gizle",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

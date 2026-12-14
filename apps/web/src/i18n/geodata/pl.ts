@@ -65,4 +65,10 @@ export const geodataPl = {
     "Dla tego projektu nie zaimportowano jeszcze danych mapy: {tiles} kafli mapy i {heights} wysokości odczytano na żywo i są teraz zachowane w projekcie. Zaimportuj dane mapy, aby narzędzia nie zależały od usług na żywo.",
   "data.startImport": "Importuj dane mapy",
   "data.hideLive": "Ukryj",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

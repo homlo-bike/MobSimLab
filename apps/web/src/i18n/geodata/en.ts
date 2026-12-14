@@ -67,6 +67,12 @@ export const geodataEn = {
     "No map data is imported for this project yet: {tiles} map tiles and {heights} heights were read live and are kept for the project now. Import the map data so the tools do not depend on the live services.",
   "data.startImport": "Import map data",
   "data.hideLive": "Hide",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 };
 
 /** A language's Map data messages: every key of the English ones. */

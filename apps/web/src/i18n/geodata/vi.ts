@@ -65,4 +65,10 @@ export const geodataVi = {
     "Dự án này chưa nhập dữ liệu bản đồ: {tiles} ô bản đồ và {heights} độ cao đã được đọc trực tiếp và nay được lưu trong dự án. Hãy nhập dữ liệu bản đồ để các công cụ không phụ thuộc vào dịch vụ trực tiếp.",
   "data.startImport": "Nhập dữ liệu bản đồ",
   "data.hideLive": "Ẩn",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

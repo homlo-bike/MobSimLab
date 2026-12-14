@@ -66,4 +66,10 @@ export const geodataIt = {
     "Per questo progetto non sono ancora stati importati dati cartografici: {tiles} tessere di mappa e {heights} quote sono state lette dal vivo e ora sono conservate nel progetto. Importare i dati cartografici perché gli strumenti non dipendano dai servizi dal vivo.",
   "data.startImport": "Importa dati cartografici",
   "data.hideLive": "Nascondi",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

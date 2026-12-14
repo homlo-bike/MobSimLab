@@ -67,4 +67,10 @@ export const geodataRu = {
     "Для этого проекта картографические данные ещё не импортированы: {tiles} тайлов карты и {heights} высот прочитаны напрямую и теперь сохранены в проекте. Импортируйте картографические данные, чтобы инструменты не зависели от внешних сервисов.",
   "data.startImport": "Импортировать данные карты",
   "data.hideLive": "Скрыть",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

@@ -66,4 +66,10 @@ export const geodataUk = {
     "Для цього проєкту картографічні дані ще не імпортовано: {tiles} тайлів карти та {heights} висот прочитано наживо, і тепер вони збережені в проєкті. Імпортуйте картографічні дані, щоб інструменти не залежали від зовнішніх сервісів.",
   "data.startImport": "Імпортувати дані карти",
   "data.hideLive": "Сховати",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

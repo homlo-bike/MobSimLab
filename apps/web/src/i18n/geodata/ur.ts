@@ -65,4 +65,10 @@ export const geodataUr = {
     "اس منصوبے کے لیے ابھی تک نقشے کا ڈیٹا درآمد نہیں کیا گیا: {tiles} نقشہ ٹائلیں اور {heights} بلندیاں براہِ راست پڑھی گئیں اور اب منصوبے میں محفوظ ہیں۔ نقشے کا ڈیٹا درآمد کریں تاکہ ٹولز براہِ راست خدمات پر منحصر نہ رہیں۔",
   "data.startImport": "نقشے کا ڈیٹا درآمد کریں",
   "data.hideLive": "چھپائیں",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

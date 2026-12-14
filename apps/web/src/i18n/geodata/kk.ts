@@ -65,4 +65,10 @@ export const geodataKk = {
     "Бұл жоба үшін карта деректері әлі импортталмаған: {tiles} карта тайлы мен {heights} биіктік тікелей оқылды және енді жобада сақталады. Құралдар тікелей қызметтерге тәуелді болмауы үшін карта деректерін импорттаңыз.",
   "data.startImport": "Карта деректерін импорттау",
   "data.hideLive": "Жасыру",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

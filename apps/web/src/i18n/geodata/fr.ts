@@ -66,4 +66,10 @@ export const geodataFr = {
     "Aucune donnée cartographique n'est encore importée pour ce projet : {tiles} tuiles de carte et {heights} altitudes ont été lues en direct et sont maintenant conservées dans le projet. Importez les données cartographiques pour que les outils ne dépendent pas des services en direct.",
   "data.startImport": "Importer les données cartographiques",
   "data.hideLive": "Masquer",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

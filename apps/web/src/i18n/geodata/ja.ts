@@ -66,4 +66,10 @@ export const geodataJa = {
     "このプロジェクトにはまだ地図データがインポートされていません。地図タイル {tiles} 枚と標高 {heights} 点をライブで読み込み、プロジェクトに保存しました。ツールがライブのサービスに依存しないよう、地図データをインポートしてください。",
   "data.startImport": "地図データをインポート",
   "data.hideLive": "閉じる",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

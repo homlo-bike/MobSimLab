@@ -65,4 +65,10 @@ export const geodataKo = {
     "이 프로젝트에는 아직 가져온 지도 데이터가 없습니다. 지도 타일 {tiles}개와 고도 {heights}개를 실시간으로 읽어 이제 프로젝트에 보관합니다. 도구가 실시간 서비스에 의존하지 않도록 지도 데이터를 가져오세요.",
   "data.startImport": "지도 데이터 가져오기",
   "data.hideLive": "숨기기",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

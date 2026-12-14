@@ -65,4 +65,10 @@ export const geodataSw = {
     "Bado hakuna data ya ramani iliyoingizwa kwa mradi huu: vigae {tiles} vya ramani na miinuko {heights} vilisomwa moja kwa moja na sasa vimehifadhiwa kwenye mradi. Ingiza data ya ramani ili zana zisitegemee huduma za moja kwa moja.",
   "data.startImport": "Ingiza data ya ramani",
   "data.hideLive": "Ficha",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

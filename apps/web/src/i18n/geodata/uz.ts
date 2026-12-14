@@ -67,4 +67,10 @@ export const geodataUz = {
     "Bu loyiha uchun xarita maʼlumotlari hali import qilinmagan: {tiles} ta xarita plitkasi va {heights} ta balandlik jonli oʻqildi va endi loyihada saqlanadi. Asboblar jonli xizmatlarga bogʻliq boʻlmasligi uchun xarita maʼlumotlarini import qiling.",
   "data.startImport": "Xarita maʼlumotlarini import qilish",
   "data.hideLive": "Yashirish",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

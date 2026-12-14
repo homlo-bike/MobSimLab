@@ -67,4 +67,10 @@ export const geodataDe = {
     "Für dieses Projekt sind noch keine Kartendaten importiert: {tiles} Kartenkacheln und {heights} Höhen wurden live gelesen und sind jetzt im Projekt gespeichert. Importieren Sie die Kartendaten, damit die Werkzeuge nicht von den Live-Diensten abhängen.",
   "data.startImport": "Kartendaten importieren",
   "data.hideLive": "Ausblenden",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

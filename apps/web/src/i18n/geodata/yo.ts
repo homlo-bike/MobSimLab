@@ -65,4 +65,10 @@ export const geodataYo = {
     "A kò tíì kó dátà àwòrán-ilẹ̀ wọlé fún iṣẹ́ yìí: a ka àwọn táìlì àwòrán-ilẹ̀ {tiles} àti gíga {heights} tààrà, a sì ti pa wọ́n mọ́ nínú iṣẹ́ náà báyìí. Kó dátà àwòrán-ilẹ̀ wọlé kí àwọn irinṣẹ́ má baà gbára lé àwọn iṣẹ́ tààrà.",
   "data.startImport": "Kó dátà àwòrán-ilẹ̀ wọlé",
   "data.hideLive": "Fi pamọ́",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

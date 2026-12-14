@@ -65,4 +65,10 @@ export const geodataAr = {
     "لم تُستورد بعد بيانات خريطة لهذا المشروع: قُرئت {tiles} من مربعات الخريطة و{heights} من الارتفاعات مباشرة وهي محفوظة الآن في المشروع. استورد بيانات الخريطة حتى لا تعتمد الأدوات على الخدمات المباشرة.",
   "data.startImport": "استيراد بيانات الخريطة",
   "data.hideLive": "إخفاء",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

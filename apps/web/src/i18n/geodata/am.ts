@@ -63,4 +63,10 @@ export const geodataAm = {
     "ለዚህ ፕሮጀክት እስካሁን የካርታ ውሂብ አልገባም፦ {tiles} የካርታ ንጣፎች እና {heights} ከፍታዎች በቀጥታ ተነበዋል፣ አሁን በፕሮጀክቱ ውስጥ ተቀምጠዋል። መሣሪያዎቹ በቀጥታ አገልግሎቶች ላይ እንዳይመኩ የካርታ ውሂቡን ያስገቡ።",
   "data.startImport": "የካርታ ውሂብ አስገባ",
   "data.hideLive": "ደብቅ",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

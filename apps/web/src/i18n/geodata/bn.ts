@@ -65,4 +65,10 @@ export const geodataBn = {
     "এই প্রকল্পের জন্য এখনও কোনো মানচিত্র ডেটা আমদানি করা হয়নি: {tiles}টি মানচিত্র টাইল ও {heights}টি উচ্চতা সরাসরি পড়া হয়েছে এবং এখন প্রকল্পে রাখা আছে। মানচিত্র ডেটা আমদানি করুন, যাতে টুলগুলো সরাসরি পরিষেবার ওপর নির্ভর না করে।",
   "data.startImport": "মানচিত্র ডেটা আমদানি করুন",
   "data.hideLive": "লুকান",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

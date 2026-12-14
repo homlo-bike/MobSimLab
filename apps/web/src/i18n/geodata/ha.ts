@@ -65,4 +65,10 @@ export const geodataHa = {
     "Har yanzu ba a shigo da bayanan taswira ga wannan aikin ba: an karanta tayal ɗin taswira {tiles} da tsayi {heights} kai tsaye kuma yanzu an adana su a aikin. Shigo da bayanan taswira don kada kayan aiki su dogara da sabis na kai tsaye.",
   "data.startImport": "Shigo da bayanan taswira",
   "data.hideLive": "Ɓoye",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

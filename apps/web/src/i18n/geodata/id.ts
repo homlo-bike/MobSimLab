@@ -65,4 +65,10 @@ export const geodataId = {
     "Belum ada data peta yang diimpor untuk proyek ini: {tiles} ubin peta dan {heights} ketinggian dibaca langsung dan kini disimpan dalam proyek. Impor data peta agar alat tidak bergantung pada layanan langsung.",
   "data.startImport": "Impor data peta",
   "data.hideLive": "Sembunyikan",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

@@ -66,4 +66,10 @@ export const geodataHi = {
     "इस परियोजना के लिए अभी तक कोई मानचित्र डेटा आयात नहीं किया गया है: {tiles} मानचित्र टाइलें और {heights} ऊँचाइयाँ लाइव पढ़ी गईं और अब परियोजना में रखी गई हैं। मानचित्र डेटा आयात करें ताकि टूल लाइव सेवाओं पर निर्भर न रहें।",
   "data.startImport": "मानचित्र डेटा आयात करें",
   "data.hideLive": "छिपाएँ",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

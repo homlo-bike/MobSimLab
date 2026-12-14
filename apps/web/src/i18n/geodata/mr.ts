@@ -65,4 +65,10 @@ export const geodataMr = {
     "या प्रकल्पासाठी अजून नकाशा डेटा आयात केलेला नाही: {tiles} नकाशा टाइल्स आणि {heights} उंची थेट वाचल्या गेल्या आणि आता प्रकल्पात ठेवल्या आहेत. साधने थेट सेवांवर अवलंबून राहू नयेत म्हणून नकाशा डेटा आयात करा.",
   "data.startImport": "नकाशा डेटा आयात करा",
   "data.hideLive": "लपवा",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

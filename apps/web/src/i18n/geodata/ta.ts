@@ -67,4 +67,10 @@ export const geodataTa = {
     "இந்தத் திட்டத்திற்கு இன்னும் வரைபடத் தரவு இறக்குமதி செய்யப்படவில்லை: {tiles} வரைபட ஓடுகளும் {heights} உயரங்களும் நேரடியாகப் படிக்கப்பட்டு இப்போது திட்டத்தில் வைக்கப்பட்டுள்ளன. கருவிகள் நேரடிச் சேவைகளைச் சார்ந்திருக்காமல் இருக்க வரைபடத் தரவை இறக்குமதி செய்யவும்.",
   "data.startImport": "வரைபடத் தரவை இறக்குமதி செய்",
   "data.hideLive": "மறை",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

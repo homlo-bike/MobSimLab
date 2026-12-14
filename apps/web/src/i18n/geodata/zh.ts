@@ -63,4 +63,10 @@ export const geodataZh = {
     "此项目尚未导入地图数据：已实时读取 {tiles} 个地图瓦片和 {heights} 个高程，现已保存在项目中。请导入地图数据，使工具不依赖实时服务。",
   "data.startImport": "导入地图数据",
   "data.hideLive": "隐藏",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;

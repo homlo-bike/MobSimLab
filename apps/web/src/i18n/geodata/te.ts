@@ -67,4 +67,10 @@ export const geodataTe = {
     "ఈ ప్రాజెక్ట్ కోసం ఇంకా మ్యాప్ డేటా దిగుమతి కాలేదు: {tiles} మ్యాప్ టైల్స్, {heights} ఎత్తులు నేరుగా చదవబడ్డాయి, ఇప్పుడు ప్రాజెక్ట్‌లో ఉంచబడ్డాయి. సాధనాలు ప్రత్యక్ష సేవలపై ఆధారపడకుండా మ్యాప్ డేటాను దిగుమతి చేయండి.",
   "data.startImport": "మ్యాప్ డేటాను దిగుమతి చేయండి",
   "data.hideLive": "దాచు",
+  "data.check": "Check data",
+  "data.checking": "Checking downloads…",
+  "data.complete": "All downloaded data is complete.",
+  "data.missing": "{n} pieces are missing or damaged: {list}",
+  "data.incomplete": "Incomplete: {n} of {total} pieces missing",
+  "data.fetchMissing": "Fetch missing",
 } satisfies GeodataMessages;
