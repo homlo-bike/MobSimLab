@@ -282,14 +282,12 @@ export const economicsUz = {
   "reg.f.employmentRate": "Ishlovchi aholi",
   "reg.fu.employmentRate": "barcha aholining %",
   "reg.delete": "Hududni o‘chirish",
-  "dem.note.run": "Yo‘lovchilar talab modeli ishga tushirilishidan, formulalardagi past–yuqori oraliq bilan.",
-  "dem.note.runUncal":
-    "Yo‘lovchilar talab modeli ishga tushirilishidan (kalibrlanmagan), formulalardagi past–yuqori oraliq bilan.",
-  "dem.note.runOf":
-    "Yo‘lovchilar {date} dagi talab modeli ishga tushirilishidan, formulalardagi past–yuqori oraliq bilan.",
+  "dem.note.run": "Talab modeli ishga tushirilishidan, past–yuqori oraliq bilan.",
+  "dem.note.runUncal": "Kalibrlanmagan talab modeli ishga tushirilishidan, past–yuqori oraliq bilan.",
+  "dem.note.runOf": "{date} dagi talab modeli ishga tushirilishidan, past–yuqori oraliq bilan.",
   "dem.note.runOfUncal":
-    "Yo‘lovchilar {date} dagi talab modeli ishga tushirilishidan (kalibrlanmagan), formulalardagi past–yuqori oraliq bilan.",
-  "dem.file.notJson": "Bu fayl GeoJSON emas (JSON emas).",
+    "{date} dagi kalibrlanmagan talab modeli ishga tushirilishidan, past–yuqori oraliq bilan.",
+  "dem.file.notJson": "GeoJSON fayli emas.",
   "dem.file.noFeatures": "Bu faylda GeoJSON obyektlari yo‘q.",
   "dem.file.capped": "Faqat dastlabki {max} ta zona saqlandi.",
   "dem.file.skipped": "Ko‘pburchak bo‘lmagan {count} ta obyekt o‘tkazib yuborildi.",
@@ -320,9 +318,9 @@ export const economicsUz = {
   "dem.zu.visits": "ish kunidagi mehmon qatnovlari",
   "dem.zf.parking_cost": "Avtoturargoh",
   "dem.zu.parking_cost": "har bir qatnov uchida",
-  "dem.note.noChildren": "Jahon banki bolalar ulushi mavjud emas; aholining 18% bola hisoblanadi.",
+  "dem.note.noChildren": "Jahon bankining bolalar ulushi yo‘q: 18% ishlatildi.",
   "dem.note.uncovered":
-    "{count} ta zona yuklangan OpenStreetMap binolari va joylaridan tashqarida: ularning ish o‘rinlari ishlovchilariga teng, kiritmaguningizcha maktab, kasalxona yoki poliklinika yo‘q.",
+    "{count} ta zona yuklangan OpenStreetMap ma’lumotlaridan tashqarida: ish joylari ishchilarga teng, kiritilmasa maktab va klinikalar yo‘q.",
   "dem.note.noPeople": "{count} ta zonada hech kim yashamaydi.",
   "dem.mode.transit": "Jamoat transporti",
   "dem.mode.car": "Avtomobil",
@@ -344,17 +342,14 @@ export const economicsUz = {
   "dem.src.country": "Jahon banki nisbatlari",
   "dem.src.none": "noma’lum",
   "dem.step.skims": "qatnov vaqtlari",
-  "dem.step.feedback": "qatnovlar va avtomobil harakati",
+  "dem.step.feedback": "Safarlar va harakat",
   "dem.step.assignment": "jamoat transporti yuklamalari",
-  "dem.block.noLines":
-    "Avval yo‘nalish e’lon qiling: modelga uning bekatlari, ish vaqti va qatnov oralig‘i kerak.",
+  "dem.block.noLines": "Avval liniyani e’lon qiling.",
   "dem.block.noZones": "Zonalar yo‘q.",
-  "dem.block.noWorldBank":
-    "Jahon banki ko‘rsatkichlari mavjud emas ({error}), shuning uchun vaqt qiymatini belgilab bo‘lmaydi.",
-  "dem.block.waiting":
-    "Xarajat jadvallaridan mamlakat va Jahon banki ko‘rsatkichlari kutilmoqda (vaqt qiymati jon boshiga YaIMdan olinadi).",
+  "dem.block.noWorldBank": "Jahon banki mavjud emas ({error}): vaqt qiymatlarini belgilab bo‘lmaydi.",
+  "dem.block.waiting": "Jahon banki raqamlari kutilmoqda.",
   "dem.tooLarge":
-    "Zonalar bitta ishga tushirish uchun juda keng ({tiles} ta ko‘cha plitkasi, eng ko‘pi {max}). Loyiha sozlamalarida bufer kengligini kamaytiring yoki kamroq zona ishlating.",
+    "Zonalar juda katta maydonni qoplaydi ({tiles} ta ko‘cha plitkasi, ko‘pi bilan {max}). Kichikroq bufer yoki kamroq zona ishlating.",
   "dem.zonesRead": "{file} dan {count} ta zona o‘qildi.",
   "dem.title": "Talab modeli",
   "dem.intro":
@@ -372,7 +367,7 @@ export const economicsUz = {
     "Oltiburchaklar model hududini {max} tagacha qamraydi. Chizish, shaklini o‘zgartirish, nomlash va o‘chirish uchun GIS yorlig‘ida (Talab zonalari) ularni o‘z zonalaringizga aylantiring.",
   "dem.estimateAgain": "Zona qiymatlarini qayta baholash",
   "dem.estimate": "Zona qiymatlarini baholash",
-  "dem.loading": "WorldPop aholisi va OpenStreetMap binolari hamda joylari yuklanmoqda… {pct}%",
+  "dem.loading": "Zona ma’lumotlari yuklanmoqda… {pct}%",
   "dem.run": "Ishga tushirish",
   "dem.runSummary":
     "{zones} ta zona, {lines} ta yo‘nalish, {stops} ta bekat. Server zonalarning OpenStreetMap ko‘chalarini qo‘shadi; bir necha yuz zonali ishga tushirish taxminan bir daqiqa oladi.",
@@ -382,7 +377,7 @@ export const economicsUz = {
   "dem.data.people": "Odamlar: WorldPop {year} (CC BY 4.0).",
   "dem.data.capped":
     "Model hududiga {tiles} ta OpenStreetMap bino plitkasi kerak; markazga eng yaqin {max} tasi yuklandi.",
-  "dem.data.failed": "{count} ta bino va joy plitkasini yuklab bo‘lmadi.",
+  "dem.data.failed": "{count} ta bino plitkasi yuklanmadi.",
   "dem.findZone": "Zona qidirish",
   "dem.greyHint":
     "Kulrang qiymatlar — baholar. O‘z qiymatingizni ishlatish uchun son kiriting; bahoga qaytish uchun katakni bo‘shating.",
@@ -399,13 +394,13 @@ export const economicsUz = {
   "dem.yourValue": "Sizning qiymatingiz",
   "dem.from": "{source} dan",
   "dem.valueIn": "{zone} zonasida {value}",
-  "dem.status.streets": "Zonalarning OpenStreetMap ko‘chalari yuklanmoqda: {of} tadan {done} ta plitka…",
-  "dem.status.bikes": "Velosiped turargohlari va umumiy velosiped stansiyalari yuklanmoqda…",
+  "dem.status.streets": "Ko‘chalar yuklanmoqda: {done}/{of}…",
+  "dem.status.bikes": "Velosiped to‘xtash joylari yuklanmoqda…",
   "dem.status.waiting": "Server kutilmoqda…",
   "dem.status.running": "Ishlamoqda: {step}{calibration}…",
   "dem.status.preparing": "tayyorlanmoqda",
   "dem.status.round": "{n}-bosqich",
-  "dem.status.calibration": " (kalibrlash, ko‘pi bilan {of} tadan {n}-bosqich)",
+  "dem.status.calibration": " ({of} dan {n}-raund)",
   "dem.status.failed": "Ishga tushirish muvaffaqiyatsiz: {error}",
   "dem.status.noReason": "sababsiz",
   "dem.status.stopped": "Ishga tushirish to‘xtatildi.",
@@ -443,9 +438,9 @@ export const economicsUz = {
   "dem.byPurpose": "Maqsad bo‘yicha qatnovlar",
   "dem.lines": "Yo‘nalishlar",
   "dem.peakHint": "Ertalabki tig‘izlikda eng band qismdagi soatlik yo‘lovchilar",
-  "dem.col.peak": "Tig‘iz soat yuklamasi",
+  "dem.col.peak": "Eng yuqori soatlik yuk",
   "dem.busiestHint": "Eng band qismdagi ish kuni yo‘lovchilari",
-  "dem.col.busiest": "Eng band qism, kun",
+  "dem.col.busiest": "Eng band kunlik yuk",
   "dem.busiestStops": "Eng band bekatlar",
   "dem.desire": "Eng katta jamoat transporti istak chiziqlari",
   "dem.unserved": "Jamoat transporti yomon xizmat koʻrsatadigan qatnovlar",
@@ -478,20 +473,19 @@ export const economicsUz = {
   "dem.c.bikeRide": "Velosiped va transport",
   "dem.c.bikeRideV": "{count} yo‘lovchi bekatga velosipedda kelib, uni qoldiradi",
   "dem.c.title": "Bog‘lovchi transport, ish kuni",
-  "dem.rid.label": "Loyihada ishlatiladigan yo‘lovchilar",
+  "dem.rid.label": "Loyiha yo‘lovchilari",
   "dem.rid.title": "Loyiha yo‘lovchilari",
-  "dem.rid.used":
-    "Bu ishga tushirishning chiqishlari loyiha yo‘lovchilaridir: Jadvallar yorlig‘i, ekspluatatsiya jadvalidagi yo‘lovchilar ustuni, yo‘lkira daromadi jadvali va tizim sinovi yuklamalari.",
-  "dem.rid.other": "Loyiha yo‘lovchilari boshqa ishga tushirishning chiqishlaridir.",
+  "dem.rid.used": "Ushbu ishga tushirishdagi chiqishlar barcha jadvallarda loyiha yo‘lovchilaridir.",
+  "dem.rid.other": "Loyiha yo‘lovchilarini boshqa ishga tushirish belgilaydi.",
   "dem.rid.formula":
-    "Loyiha yo‘lovchilari Jadvallar yorlig‘idagi formula bahosidan olinadi. O‘rniga bu ishga tushirishning chiqishlari ishlatilsinmi?",
-  "dem.rid.typedFirst": "Tizim sinovida siz kiritgan chiqishlar baribir ustun.",
-  "dem.rid.back": "Formula bahosiga qaytish",
-  "dem.rid.use": "Yo‘lovchilar uchun bu ishga tushirishni ishlatish",
+    "Yo‘lovchilar formula bahosidan olingan. Uning o‘rniga ushbu ishga tushirish ishlatilsinmi?",
+  "dem.rid.typedFirst": "Tizim testida kiritilgan chiqishlar hamon ustuvor.",
+  "dem.rid.back": "Formula bahosini ishlatish",
+  "dem.rid.use": "Ushbu ishga tushirishni ishlatish",
   "dem.csv.bad":
-    "{rows}-qator o‘tkazib yuborildi: har bir qatorga line yoki stop, id yoki nom va chiqishlar soni kerak.",
+    "{rows} qatorlar o‘tkazib yuborildi: har biriga liniya yoki bekat, id yoki nom va chiqishlar kerak.",
   "dem.csv.badMore":
-    "{rows} qatorlar va yana {more} tasi o‘tkazib yuborildi: har bir qatorga line yoki stop, id yoki nom va chiqishlar soni kerak.",
+    "{rows} qatorlar va yana {more} ta o‘tkazib yuborildi: har biriga liniya yoki bekat, id yoki nom va chiqishlar kerak.",
   "dem.csv.capped": "Faqat dastlabki {max} ta hisob saqlanadi.",
   "dem.countsRead": "{file} dan {count} ta hisob o‘qildi.",
   "dem.obs.title": "Kuzatilgan ma’lumotlar",
@@ -1015,7 +1009,7 @@ export const economicsUz = {
   "apr.bd.wageNote":
     "Iqtisodiy xarajatlar mehnat ulushini soya ish haqida hisoblaydi: to‘langan ish haqiga nisbatan {wage}.",
   "dem.note.frequency":
-    "Chastotaga moslangan, to‘liq talab hisobi emas: {n} ta liniya hisobdagidan boshqa sondagi reyslarni qatnaydi, ularning yo‘lovchilari {e} chastota elastikligi bilan unga ergashadi. Natijasi uchun talab modelini qayta ishga tushiring.",
+    "{n} ta liniyada qatnov chastotasiga moslangan (elastiklik {e}). To‘liq natija uchun talab modelini qayta ishga tushiring.",
   "apr.group.backcheck": "Yo‘lovchilar sonini tekshirish",
   "apr.bc.title": "Yo‘lovchilar sonini tekshirish",
   "apr.bc.note":

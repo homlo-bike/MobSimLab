@@ -291,18 +291,15 @@ export const economicsFr = {
   "reg.f.employmentRate": "Habitants ayant un emploi",
   "reg.fu.employmentRate": "% de tous les habitants",
   "reg.delete": "Supprimer la région",
-  "dem.note.run":
-    "La fréquentation provient de l'exécution du modèle de demande, avec la plage bas–haut de la formule.",
-  "dem.note.runUncal":
-    "La fréquentation provient de l'exécution du modèle de demande (non calibré), avec la plage bas–haut de la formule.",
-  "dem.note.runOf":
-    "La fréquentation provient de l'exécution du modèle de demande du {date}, avec la plage bas–haut de la formule.",
+  "dem.note.run": "Issu de l’exécution du modèle de demande, avec fourchette basse–haute.",
+  "dem.note.runUncal": "Issu de l’exécution du modèle de demande non calibré, avec fourchette basse–haute.",
+  "dem.note.runOf": "Issu de l’exécution du modèle de demande du {date}, avec fourchette basse–haute.",
   "dem.note.runOfUncal":
-    "La fréquentation provient de l'exécution du modèle de demande du {date} (non calibré), avec la plage bas–haut de la formule.",
-  "dem.file.notJson": "Le fichier n'est pas du GeoJSON (ce n'est pas du JSON).",
+    "Issu de l’exécution du modèle de demande non calibré du {date}, avec fourchette basse–haute.",
+  "dem.file.notJson": "Pas un fichier GeoJSON.",
   "dem.file.noFeatures": "Le fichier ne contient aucun objet GeoJSON.",
   "dem.file.capped": "Seules les {max} premières zones ont été conservées.",
-  "dem.file.skipped": "{count} objets n'étaient pas des polygones et ont été ignorés.",
+  "dem.file.skipped": "{count} entités non polygonales ignorées.",
   "dem.file.noPolygons": "Le fichier ne contient aucune zone polygonale.",
   "dem.zf.population": "Personnes",
   "dem.zu.population": "habitants",
@@ -330,10 +327,9 @@ export const economicsFr = {
   "dem.zu.visits": "trajets de visiteurs par jour ouvré",
   "dem.zf.parking_cost": "Stationnement",
   "dem.zu.parking_cost": "par fin de trajet",
-  "dem.note.noChildren":
-    "Pas de part d'enfants de la Banque mondiale : 18 % des habitants sont comptés comme enfants.",
+  "dem.note.noChildren": "Pas de part d’enfants de la Banque mondiale : 18 % utilisé.",
   "dem.note.uncovered":
-    "{count} zones sont hors des bâtiments et lieux OpenStreetMap chargés : leurs emplois sont égaux à leurs actifs, et elles n'ont ni écoles, ni hôpitaux, ni cliniques sauf si vous en saisissez.",
+    "{count} zones sont hors des données OpenStreetMap chargées : les emplois égalent les actifs, sans écoles ni cliniques sauf saisie.",
   "dem.note.noPeople": "Personne ne vit dans {count} zones.",
   "dem.mode.transit": "Transport public",
   "dem.mode.car": "Voiture",
@@ -355,17 +351,15 @@ export const economicsFr = {
   "dem.src.country": "part de la Banque mondiale",
   "dem.src.none": "inconnu",
   "dem.step.skims": "Temps de trajet",
-  "dem.step.feedback": "Déplacements et trafic routier",
+  "dem.step.feedback": "Trajets et trafic",
   "dem.step.assignment": "Charges du transport public",
-  "dem.block.noLines":
-    "Publiez d'abord une ligne : le modèle a besoin d'arrêts, de temps de parcours et de fréquences.",
+  "dem.block.noLines": "Publiez d’abord une ligne.",
   "dem.block.noZones": "Il n'y a aucune zone.",
   "dem.block.noWorldBank":
-    "Les chiffres de la Banque mondiale ne sont pas disponibles ({error}), la valeur du temps ne peut donc pas être fixée.",
-  "dem.block.waiting":
-    "En attente du pays tiré des tableaux des coûts et des chiffres de la Banque mondiale (la valeur du temps vient du PIB par habitant).",
+    "Banque mondiale indisponible ({error}) : les valeurs du temps ne peuvent pas être définies.",
+  "dem.block.waiting": "En attente des chiffres de la Banque mondiale.",
   "dem.tooLarge":
-    "Les zones couvrent une surface trop grande pour une exécution ({tiles} tuiles de rues, maximum {max}). Utilisez une marge plus petite dans les paramètres du projet, ou moins de zones.",
+    "Les zones couvrent une surface trop grande ({tiles} tuiles de rues, maximum {max}). Utilisez un tampon plus petit ou moins de zones.",
   "dem.zonesRead": "{count} zones lues dans {file}.",
   "dem.title": "Modèle de demande",
   "dem.intro":
@@ -383,7 +377,7 @@ export const economicsFr = {
     "Des hexagones couvrent l'aire du modèle, {max} au plus. Appropriez-vous-les dans l'onglet SIG (Zones de demande) pour dessiner, remodeler, renommer ou supprimer des zones.",
   "dem.estimateAgain": "Réestimer les valeurs des zones",
   "dem.estimate": "Estimer les valeurs des zones",
-  "dem.loading": "Chargement de la population WorldPop et des bâtiments et lieux OpenStreetMap… {pct} %",
+  "dem.loading": "Chargement des données de zones… {pct} %",
   "dem.run": "Exécution",
   "dem.runSummary":
     "{zones} zones, {lines} lignes et {stops} arrêts. Le serveur ajoute les rues OpenStreetMap des zones. Une exécution de quelques centaines de zones prend environ une minute.",
@@ -393,7 +387,7 @@ export const economicsFr = {
   "dem.data.people": "Personnes : WorldPop {year} (CC BY 4.0).",
   "dem.data.capped":
     "L'aire du modèle nécessite {tiles} tuiles de bâtiments OpenStreetMap ; les {max} plus proches de son centre ont été chargées.",
-  "dem.data.failed": "{count} tuiles de bâtiments et de lieux n'ont pas pu être chargées.",
+  "dem.data.failed": "{count} tuiles de bâtiments n’ont pas pu être chargées.",
   "dem.findZone": "Trouver une zone",
   "dem.greyHint":
     "Les valeurs grises sont estimées ; saisissez un nombre pour utiliser le vôtre et videz le champ pour revenir à l'estimation.",
@@ -410,16 +404,16 @@ export const economicsFr = {
   "dem.yourValue": "Votre valeur",
   "dem.from": "D'après {source}",
   "dem.valueIn": "{value} dans la zone {zone}",
-  "dem.status.streets": "Chargement des rues OpenStreetMap des zones : {done} tuiles sur {of}…",
-  "dem.status.bikes": "Chargement des stationnements vélo et des stations de vélos en libre-service…",
+  "dem.status.streets": "Chargement des rues : {done}/{of}…",
+  "dem.status.bikes": "Chargement des stationnements vélo…",
   "dem.status.waiting": "En attente du serveur…",
   "dem.status.running": "En cours : {step}{calibration}…",
   "dem.status.preparing": "préparation",
   "dem.status.round": "tour {n}",
-  "dem.status.calibration": " (tour de calibrage {n} sur {of} au plus)",
-  "dem.status.failed": "L'exécution a échoué : {error}",
+  "dem.status.calibration": " (tour {n} sur {of})",
+  "dem.status.failed": "Échec de l’exécution : {error}",
   "dem.status.noReason": "aucune raison donnée",
-  "dem.status.stopped": "L'exécution a été arrêtée.",
+  "dem.status.stopped": "Exécution arrêtée.",
   "dem.status.done": "Exécution du {when}.",
   "dem.savedRuns": "Exécutions enregistrées ({count})",
   "dem.savedRun": "{status}, {zones} zones, {lines} lignes",
@@ -454,9 +448,9 @@ export const economicsFr = {
   "dem.byPurpose": "Déplacements par motif",
   "dem.lines": "Lignes",
   "dem.peakHint": "Voyageurs par heure sur le tronçon le plus chargé à la pointe du matin",
-  "dem.col.peak": "Charge maximale par heure",
+  "dem.col.peak": "Charge horaire de pointe",
   "dem.busiestHint": "Voyageurs par jour ouvré sur le tronçon le plus chargé",
-  "dem.col.busiest": "Tronçon le plus chargé du jour",
+  "dem.col.busiest": "Charge quotidienne maximale",
   "dem.busiestStops": "Arrêts les plus fréquentés",
   "dem.desire": "Principales lignes de désir en transport public",
   "dem.unserved": "Déplacements mal desservis par les transports publics",
@@ -489,20 +483,17 @@ export const economicsFr = {
   "dem.c.bikeRide": "Vélo + transport public",
   "dem.c.bikeRideV": "{count} voyageurs vont à vélo jusqu'à un arrêt et le garent",
   "dem.c.title": "Rabattement, un jour ouvré",
-  "dem.rid.label": "Fréquentation utilisée dans le projet",
-  "dem.rid.title": "Fréquentation dans le projet",
-  "dem.rid.used":
-    "Les montées de cette exécution sont la fréquentation de l'onglet Tableaux, de la colonne Voyageurs du tableau de l'offre, du tableau des recettes et des charges de l'essai du système.",
-  "dem.rid.other": "Les montées d'une autre exécution sont la fréquentation du projet.",
-  "dem.rid.formula":
-    "La fréquentation du projet vient de l'estimation par formule de l'onglet Tableaux. Utiliser plutôt les montées de cette exécution ?",
-  "dem.rid.typedFirst": "Les montées saisies dans l'essai du système restent prioritaires.",
-  "dem.rid.back": "Revenir à l'estimation par formule",
-  "dem.rid.use": "Utiliser cette exécution pour la fréquentation",
-  "dem.csv.bad":
-    "Lignes {rows} ignorées : chaque ligne doit avoir line ou stop, un identifiant ou un nom, et un nombre de montées.",
+  "dem.rid.label": "Fréquentation du projet",
+  "dem.rid.title": "Fréquentation du projet",
+  "dem.rid.used": "Les montées de cette exécution sont la fréquentation du projet dans tous les tableaux.",
+  "dem.rid.other": "Une autre exécution fixe la fréquentation du projet.",
+  "dem.rid.formula": "La fréquentation vient de l’estimation par formule. Utiliser plutôt cette exécution ?",
+  "dem.rid.typedFirst": "Les montées saisies dans le test système restent prioritaires.",
+  "dem.rid.back": "Utiliser l’estimation par formule",
+  "dem.rid.use": "Utiliser cette exécution",
+  "dem.csv.bad": "Lignes {rows} ignorées : chacune exige ligne ou arrêt, id ou nom, et montées.",
   "dem.csv.badMore":
-    "Lignes {rows} et {more} autres ignorées : chaque ligne doit avoir line ou stop, un identifiant ou un nom, et un nombre de montées.",
+    "Lignes {rows} et {more} autres ignorées : chacune exige ligne ou arrêt, id ou nom, et montées.",
   "dem.csv.capped": "Seuls les {max} premiers comptages sont conservés.",
   "dem.countsRead": "{count} comptages lus dans {file}.",
   "dem.obs.title": "Données observées",
@@ -1030,7 +1021,7 @@ export const economicsFr = {
   "apr.bd.wageNote":
     "Les coûts économiques comptent la part de main-d’œuvre au salaire fictif : {wage} contre les salaires payés.",
   "dem.note.frequency":
-    "Ajusté pour la fréquence, pas une simulation complète de la demande : {n} lignes ont un nombre de départs différent de celui de la simulation, et leur fréquentation suit avec une élasticité de fréquence de {e}. Relancez le modèle de demande pour en obtenir le résultat.",
+    "Ajusté selon la fréquence sur {n} lignes (élasticité {e}). Relancez le modèle de demande pour un résultat complet.",
   "apr.group.backcheck": "Contrôle de la fréquentation",
   "apr.bc.title": "Contrôle de la fréquentation",
   "apr.bc.note":

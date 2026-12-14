@@ -286,18 +286,17 @@ export const economicsZu = {
   "reg.f.employmentRate": "Izakhamuzi ezisebenzayo",
   "reg.fu.employmentRate": "% yazo zonke izakhamuzi",
   "reg.delete": "Susa indawo",
-  "dem.note.run":
-    "Abagibeli abavela ekusebenzeni kwemodeli yesidingo, nebanga eliphansi–eliphezulu elivela kumafomula.",
+  "dem.note.run": "Kusuka ekuqhubekeni kwemodeli yesidingo, kanye nobubanzi obuphansi–obuphezulu.",
   "dem.note.runUncal":
-    "Abagibeli abavela ekusebenzeni kwemodeli yesidingo (engalinganisiwe), nebanga eliphansi–eliphezulu elivela kumafomula.",
+    "Kusuka ekuqhubekeni kwemodeli yesidingo engalungiswanga, kanye nobubanzi obuphansi–obuphezulu.",
   "dem.note.runOf":
-    "Abagibeli abavela ekusebenzeni kwemodeli yesidingo kwangomhla ka-{date}, nebanga eliphansi–eliphezulu elivela kumafomula.",
+    "Kusuka ekuqhubekeni kwemodeli yesidingo kwangomhla ka-{date}, kanye nobubanzi obuphansi–obuphezulu.",
   "dem.note.runOfUncal":
-    "Abagibeli abavela ekusebenzeni kwemodeli yesidingo kwangomhla ka-{date} (engalinganisiwe), nebanga eliphansi–eliphezulu elivela kumafomula.",
-  "dem.file.notJson": "Leli fayela akuyona i-GeoJSON (akuyona i-JSON).",
+    "Kusuka ekuqhubekeni kwemodeli yesidingo engalungiswanga kwangomhla ka-{date}, kanye nobubanzi obuphansi–obuphezulu.",
+  "dem.file.notJson": "Akulona ifayela le-GeoJSON.",
   "dem.file.noFeatures": "Leli fayela alinazo izici ze-GeoJSON.",
   "dem.file.capped": "Kulondolozwe izindawo ezingu-{max} zokuqala kuphela.",
-  "dem.file.skipped": "Izici ezingu-{count} ezingewona amapholigoni zeqiwe.",
+  "dem.file.skipped": "Izici ezingu-{count} ezingezona ipholigoni ziweqiwe.",
   "dem.file.noPolygons": "Leli fayela alinazo izindawo zamapholigoni.",
   "dem.zf.population": "Abantu",
   "dem.zu.population": "izakhamuzi",
@@ -325,10 +324,9 @@ export const economicsZu = {
   "dem.zu.visits": "uhambo lwezivakashi ngosuku lokusebenza",
   "dem.zf.parking_cost": "Ukupaka",
   "dem.zu.parking_cost": "ekugcineni kohambo ngakunye",
-  "dem.note.noChildren":
-    "Ingxenye yezingane yeBhange Lomhlaba ayitholakali; u-18% wezakhamuzi ubalwa njengezingane.",
+  "dem.note.noChildren": "Asikho isabelo sezingane seBhange Lomhlaba: kusetshenziswe u-18%.",
   "dem.note.uncovered":
-    "Izindawo ezingu-{count} zingaphandle kwezakhiwo nezindawo ze-OpenStreetMap ezilayishiwe: imisebenzi yazo ilingana nezisebenzi zazo, futhi azinazo izikole, izibhedlela noma imitholampilo uze uzibeke.",
+    "Izindawo ezingu-{count} ziphandle kwedatha ye-OpenStreetMap elayishiwe: imisebenzi ilingana nabasebenzi, ngaphandle kwezikole noma amakliniki ngaphandle uma kufakiwe.",
   "dem.note.noPeople": "Akekho ohlala ezindaweni ezingu-{count}.",
   "dem.mode.transit": "Izithuthi zomphakathi",
   "dem.mode.car": "Imoto",
@@ -350,17 +348,14 @@ export const economicsZu = {
   "dem.src.country": "Isilinganiso seBhange Lomhlaba",
   "dem.src.none": "akwaziwa",
   "dem.step.skims": "izikhathi zohambo",
-  "dem.step.feedback": "uhambo nethrafikhi yezimoto",
+  "dem.step.feedback": "Uhambo nethrafikhi",
   "dem.step.assignment": "imithwalo yezithuthi zomphakathi",
-  "dem.block.noLines":
-    "Shicilela imigqa kuqala: imodeli idinga iziteshi zayo, amashejuli nesikhawu phakathi kwezinhambo.",
+  "dem.block.noLines": "Qala ushicilele umzila.",
   "dem.block.noZones": "Azikho izindawo.",
-  "dem.block.noWorldBank":
-    "Izibalo zeBhange Lomhlaba azitholakali ({error}), ngakho inani lesikhathi alikwazi ukubekwa.",
-  "dem.block.waiting":
-    "Kulindwe izwe elivela kumathebula ezindleko nezibalo zeBhange Lomhlaba (inani lesikhathi livela ku-GDP ngomuntu ngamunye).",
+  "dem.block.noWorldBank": "IBhange Lomhlaba alitholakali ({error}): amanani esikhathi awakwazi ukusethwa.",
+  "dem.block.waiting": "Kulindwe izibalo zeBhange Lomhlaba.",
   "dem.tooLarge":
-    "Izindawo zisabalele kakhulu ukuze zisebenze kanye (amathayela emigwaqo angu-{tiles}, ubuningi {max}). Nciphisa indawo eyengeziwe ezilungiselelweni zephrojekthi noma usebenzise izindawo ezimbalwa.",
+    "Izindawo zimboza indawo enkulu kakhulu (amathayela emigwaqo angu-{tiles}, ubuningi {max}). Sebenzisa ibhafa elincane noma izindawo ezimbalwa.",
   "dem.zonesRead": "Izindawo ezingu-{count} zifundwe kusuka ku-{file}.",
   "dem.title": "Imodeli yesidingo",
   "dem.intro":
@@ -379,7 +374,7 @@ export const economicsZu = {
     "Ama-hexagon amboza indawo yemodeli, kuze kufike ku-{max}. Wenze abe yizindawo zakho kuthebhu ye-GIS (Izindawo zesidingo) ukuze uwadwebe, ushintshe isimo, uwaqambe futhi uwasuse.",
   "dem.estimateAgain": "Linganisa amanani ezindawo futhi",
   "dem.estimate": "Linganisa amanani ezindawo",
-  "dem.loading": "Kulayishwa inani labantu le-WorldPop nezakhiwo nezindawo ze-OpenStreetMap… {pct}%",
+  "dem.loading": "Iyalayisha idatha yendawo… {pct}%",
   "dem.run": "Ukusebenza",
   "dem.runSummary":
     "Izindawo ezingu-{zones}, imigqa engu-{lines}, iziteshi ezingu-{stops}. Iseva yengeza imigwaqo ye-OpenStreetMap yezindawo; ukusebenza kwamakhulu ambalwa ezindawo kuthatha cishe umzuzu.",
@@ -389,7 +384,7 @@ export const economicsZu = {
   "dem.data.people": "Abantu: WorldPop {year} (CC BY 4.0).",
   "dem.data.capped":
     "Indawo yemodeli idinga amathayela ezakhiwo ze-OpenStreetMap angu-{tiles}; kulayishwe angu-{max} aseduze kakhulu nesikhungo.",
-  "dem.data.failed": "Amathayela ezakhiwo nezindawo angu-{count} awakwazanga ukulayishwa.",
+  "dem.data.failed": "Amathayela ezakhiwo angu-{count} ehlulekile ukulayisha.",
   "dem.findZone": "Thola indawo",
   "dem.greyHint":
     "Amanani ampunga yizilinganiso. Bhala inombolo ukuze usebenzise inani lakho; sula ibhokisi ukuze ubuyele esilinganisweni.",
@@ -406,16 +401,16 @@ export const economicsZu = {
   "dem.yourValue": "Inani lakho",
   "dem.from": "Kusuka ku-{source}",
   "dem.valueIn": "{value} endaweni {zone}",
-  "dem.status.streets": "Kulayishwa imigwaqo ye-OpenStreetMap yezindawo: ithayela {done} kwangu-{of}…",
-  "dem.status.bikes": "Kulayishwa izindawo zokupaka amabhayisikili neziteshi zamabhayisikili okwabelana…",
+  "dem.status.streets": "Iyalayisha imigwaqo: {done}/{of}…",
+  "dem.status.bikes": "Iyalayisha izindawo zokupaka amabhayisikili…",
   "dem.status.waiting": "Kulindwe iseva…",
   "dem.status.running": "Kuyasebenza: {step}{calibration}…",
   "dem.status.preparing": "kuyalungiswa",
   "dem.status.round": "umzuliswano {n}",
-  "dem.status.calibration": " (ukulinganisa, umzuliswano {n} kwangu-{of} eyengeziwe)",
-  "dem.status.failed": "Ukusebenza kwehlulekile: {error}",
+  "dem.status.calibration": " (umjikelezo {n} kwangu-{of})",
+  "dem.status.failed": "Ukuqhuba kuhlulekile: {error}",
   "dem.status.noReason": "asikho isizathu",
-  "dem.status.stopped": "Ukusebenza kumisiwe.",
+  "dem.status.stopped": "Ukuqhuba kumisiwe.",
   "dem.status.done": "Kusebenze {when}.",
   "dem.savedRuns": "Ukusebenza okulondoloziwe ({count})",
   "dem.savedRun": "{status}, izindawo ezingu-{zones}, imigqa engu-{lines}",
@@ -450,9 +445,9 @@ export const economicsZu = {
   "dem.byPurpose": "Uhambo ngenhloso",
   "dem.lines": "Imigqa",
   "dem.peakHint": "Abagibeli ngehora engxenyeni eminyene kakhulu ngesikhathi sokuminyana kwasekuseni",
-  "dem.col.peak": "Umthwalo wehora lokuminyana",
+  "dem.col.peak": "Umthwalo wehora eliphezulu",
   "dem.busiestHint": "Abagibeli bosuku lokusebenza engxenyeni eminyene kakhulu",
-  "dem.col.busiest": "Ingxenye eminyene kakhulu, usuku",
+  "dem.col.busiest": "Umthwalo wansuku zonke ovelele",
   "dem.busiestStops": "Iziteshi eziminyene kakhulu",
   "dem.desire": "Imigqa yesifiso yezithuthi zomphakathi emikhulu kakhulu",
   "dem.unserved": "Uhambo izithuthi zomphakathi eziluphatha kabi",
@@ -485,20 +480,17 @@ export const economicsZu = {
   "dem.c.bikeRide": "Ibhayisikili nesithuthi",
   "dem.c.bikeRideV": "Abagibeli abangu-{count} bafika esiteshini ngebhayisikili bese beyipaka",
   "dem.c.title": "Izithuthi ezixhumanisayo, usuku lokusebenza",
-  "dem.rid.label": "Abagibeli abasetshenziswa ephrojekthini",
+  "dem.rid.label": "Abagibeli bephrojekthi",
   "dem.rid.title": "Abagibeli bephrojekthi",
-  "dem.rid.used":
-    "Ukugibela kwalokhu kusebenza kungabagibeli bephrojekthi: ithebhu ethi Amathebula, umugqa wabagibeli wethebula lokusebenza, ithebula lemali engenayo yemali yokugibela nemithwalo yokuhlolwa kwesistimu.",
-  "dem.rid.other": "Abagibeli bephrojekthi bangukugibela kokunye ukusebenza.",
-  "dem.rid.formula":
-    "Abagibeli bephrojekthi bavela esilinganisweni sefomula kuthebhu ethi Amathebula. Sebenzisa ukugibela kwalokhu kusebenza esikhundleni salokho?",
-  "dem.rid.typedFirst": "Ukugibela okubhalayo ekuhlolweni kwesistimu kusahamba phambili.",
-  "dem.rid.back": "Buyela esilinganisweni sefomula",
-  "dem.rid.use": "Sebenzisa lokhu kusebenza kwabagibeli",
-  "dem.csv.bad":
-    "Imigqa engu-{rows} yeqiwe: umugqa ngamunye udinga i-line noma i-stop, i-id noma igama, nenani lokugibela.",
+  "dem.rid.used": "Ukugibela kwalokhu kuqhuba kungabagibeli bephrojekthi kumathebula wonke.",
+  "dem.rid.other": "Okunye ukuqhuba kuyabeka abagibeli bephrojekthi.",
+  "dem.rid.formula": "Abagibeli bavela esilinganisweni sefomula. Sebenzisa lokhu kuqhuba esikhundleni?",
+  "dem.rid.typedFirst": "Ukugibela okuthayiphiwe ekuhlolweni kwesistimu kusahamba phambili.",
+  "dem.rid.back": "Sebenzisa isilinganiso sefomula",
+  "dem.rid.use": "Sebenzisa lokhu kuqhuba",
+  "dem.csv.bad": "Imigqa {rows} iweqiwe: ngamunye udinga umzila noma isiteshi, i-id noma igama, nokugibela.",
   "dem.csv.badMore":
-    "Imigqa engu-{rows} nengu-{more} eyengeziwe yeqiwe: umugqa ngamunye udinga i-line noma i-stop, i-id noma igama, nenani lokugibela.",
+    "Imigqa {rows} nemigqa eyengeziwe engu-{more} iweqiwe: ngamunye udinga umzila noma isiteshi, i-id noma igama, nokugibela.",
   "dem.csv.capped": "Kugcinwa izibalo ezingu-{max} zokuqala kuphela.",
   "dem.countsRead": "Izibalo ezingu-{count} zifundwe kusuka ku-{file}.",
   "dem.obs.title": "Idatha ebonwe",
@@ -1022,7 +1014,7 @@ export const economicsZu = {
   "apr.bd.wageNote":
     "Izindleko zomnotho zibala ingxenye yomsebenzi ngeholo elisithunzi: {wage} uma kuqhathaniswa namaholo akhokhiwe.",
   "dem.note.frequency":
-    "Kulungisiwe ngenani lamabhizinisi, hhayi ukuhamba kwesidingo okuphelele: imizila engu-{n} iqhuba inani elihlukile lokuhamba kunalokho okwenzeka ekuhambeni, abagibeli bayo balandela ngokuguquguquka kwenani lokuhamba okungu-{e}. Phinda uqhube imodeli yesidingo ukuze uthole umphumela wayo.",
+    "Kulungisiwe ngokuvama kwemizila engu-{n} (ukuguquguquka {e}). Qhuba imodeli yesidingo futhi ukuze uthole umphumela ogcwele.",
   "apr.group.backcheck": "Ukuhlolwa kwenani labagibeli",
   "apr.bc.title": "Ukuhlolwa kwenani labagibeli",
   "apr.bc.note":

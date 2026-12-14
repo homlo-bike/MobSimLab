@@ -286,18 +286,15 @@ export const economicsEs = {
   "reg.f.employmentRate": "Residentes con empleo",
   "reg.fu.employmentRate": "% de todos los residentes",
   "reg.delete": "Eliminar región",
-  "dem.note.run":
-    "La demanda procede de la ejecución del modelo de demanda, con el rango bajo–alto de la fórmula.",
-  "dem.note.runUncal":
-    "La demanda procede de la ejecución del modelo de demanda (sin calibrar), con el rango bajo–alto de la fórmula.",
-  "dem.note.runOf":
-    "La demanda procede de la ejecución del modelo de demanda del {date}, con el rango bajo–alto de la fórmula.",
+  "dem.note.run": "De la ejecución del modelo de demanda, con rango bajo–alto.",
+  "dem.note.runUncal": "De la ejecución del modelo de demanda sin calibrar, con rango bajo–alto.",
+  "dem.note.runOf": "De la ejecución del modelo de demanda del {date}, con rango bajo–alto.",
   "dem.note.runOfUncal":
-    "La demanda procede de la ejecución del modelo de demanda del {date} (sin calibrar), con el rango bajo–alto de la fórmula.",
-  "dem.file.notJson": "El archivo no es GeoJSON (no es JSON).",
+    "De la ejecución del modelo de demanda sin calibrar del {date}, con rango bajo–alto.",
+  "dem.file.notJson": "No es un archivo GeoJSON.",
   "dem.file.noFeatures": "El archivo no tiene elementos GeoJSON.",
   "dem.file.capped": "Solo se conservaron las primeras {max} zonas.",
-  "dem.file.skipped": "{count} elementos no eran polígonos y se omitieron.",
+  "dem.file.skipped": "Se omitieron {count} elementos que no son polígonos.",
   "dem.file.noPolygons": "El archivo no tiene zonas poligonales.",
   "dem.zf.population": "Personas",
   "dem.zu.population": "residentes",
@@ -325,10 +322,9 @@ export const economicsEs = {
   "dem.zu.visits": "viajes de visitantes por día laborable",
   "dem.zf.parking_cost": "Aparcamiento",
   "dem.zu.parking_cost": "por final de viaje",
-  "dem.note.noChildren":
-    "Sin proporción de niños del Banco Mundial: el 18 % de los residentes se cuenta como niños.",
+  "dem.note.noChildren": "Sin proporción de niños del Banco Mundial: se usó 18 %.",
   "dem.note.uncovered":
-    "{count} zonas quedan fuera de los edificios y lugares de OpenStreetMap cargados: sus empleos igualan a sus trabajadores y no tienen escuelas, hospitales ni clínicas salvo que usted los introduzca.",
+    "{count} zonas quedan fuera de los datos de OpenStreetMap cargados: los empleos igualan a los trabajadores, sin escuelas ni clínicas salvo que se introduzcan.",
   "dem.note.noPeople": "Nadie vive en {count} zonas.",
   "dem.mode.transit": "Transporte público",
   "dem.mode.car": "Coche",
@@ -350,17 +346,15 @@ export const economicsEs = {
   "dem.src.country": "proporción del Banco Mundial",
   "dem.src.none": "desconocido",
   "dem.step.skims": "Tiempos de viaje",
-  "dem.step.feedback": "Viajes y tráfico de coches",
+  "dem.step.feedback": "Viajes y tráfico",
   "dem.step.assignment": "Cargas del transporte público",
-  "dem.block.noLines":
-    "Publique primero una línea: el modelo necesita paradas, tiempos de recorrido y frecuencias.",
+  "dem.block.noLines": "Publique primero una línea.",
   "dem.block.noZones": "No hay zonas.",
   "dem.block.noWorldBank":
-    "Las cifras del Banco Mundial no están disponibles ({error}), así que no se puede fijar el valor del tiempo.",
-  "dem.block.waiting":
-    "Esperando el país de las tablas de costes y las cifras del Banco Mundial (el valor del tiempo sale del PIB per cápita).",
+    "Banco Mundial no disponible ({error}): no se pueden fijar los valores del tiempo.",
+  "dem.block.waiting": "Esperando las cifras del Banco Mundial.",
   "dem.tooLarge":
-    "Las zonas cubren un área demasiado grande para una ejecución ({tiles} teselas de calles, máximo {max}). Use un margen menor en los ajustes del proyecto o menos zonas.",
+    "Las zonas cubren un área demasiado grande ({tiles} teselas de calles, máximo {max}). Use un búfer menor o menos zonas.",
   "dem.zonesRead": "Se leyeron {count} zonas de {file}.",
   "dem.title": "Modelo de demanda",
   "dem.intro":
@@ -378,7 +372,7 @@ export const economicsEs = {
     "Los hexágonos cubren el área del modelo, {max} como máximo. Hágalos suyos en la pestaña SIG (Zonas de demanda) para dibujar, modificar, renombrar o eliminar zonas.",
   "dem.estimateAgain": "Volver a estimar los valores de las zonas",
   "dem.estimate": "Estimar los valores de las zonas",
-  "dem.loading": "Cargando la población de WorldPop y los edificios y lugares de OpenStreetMap… {pct} %",
+  "dem.loading": "Cargando datos de zonas… {pct} %",
   "dem.run": "Ejecución",
   "dem.runSummary":
     "{zones} zonas, {lines} líneas y {stops} paradas. El servidor añade las calles de OpenStreetMap de las zonas. Una ejecución con unos cientos de zonas tarda alrededor de un minuto.",
@@ -388,7 +382,7 @@ export const economicsEs = {
   "dem.data.people": "Personas: WorldPop {year} (CC BY 4.0).",
   "dem.data.capped":
     "El área del modelo necesita {tiles} teselas de edificios de OpenStreetMap; se cargaron las {max} más cercanas a su centro.",
-  "dem.data.failed": "No se pudieron cargar {count} teselas de edificios y lugares.",
+  "dem.data.failed": "No se pudieron cargar {count} teselas de edificios.",
   "dem.findZone": "Buscar una zona",
   "dem.greyHint":
     "Los valores en gris son estimados; escriba un número para usar el suyo y vacíe el campo para volver a la estimación.",
@@ -405,16 +399,16 @@ export const economicsEs = {
   "dem.yourValue": "Su valor",
   "dem.from": "Según {source}",
   "dem.valueIn": "{value} en la zona {zone}",
-  "dem.status.streets": "Cargando las calles de OpenStreetMap de las zonas: {done} de {of} teselas…",
-  "dem.status.bikes": "Cargando aparcamientos de bicicletas y estaciones de bicicleta compartida…",
+  "dem.status.streets": "Cargando calles: {done}/{of}…",
+  "dem.status.bikes": "Cargando aparcamientos de bicicletas…",
   "dem.status.waiting": "Esperando al servidor…",
   "dem.status.running": "En ejecución: {step}{calibration}…",
   "dem.status.preparing": "preparando",
   "dem.status.round": "ronda {n}",
-  "dem.status.calibration": " (ronda de calibración {n} de {of} como máximo)",
+  "dem.status.calibration": " (ronda {n} de {of})",
   "dem.status.failed": "La ejecución falló: {error}",
   "dem.status.noReason": "sin motivo indicado",
-  "dem.status.stopped": "La ejecución se detuvo.",
+  "dem.status.stopped": "Ejecución detenida.",
   "dem.status.done": "Ejecución del {when}.",
   "dem.savedRuns": "Ejecuciones guardadas ({count})",
   "dem.savedRun": "{status}, {zones} zonas, {lines} líneas",
@@ -451,7 +445,7 @@ export const economicsEs = {
   "dem.peakHint": "Pasajeros por hora en el tramo más cargado en la punta de la mañana",
   "dem.col.peak": "Carga máxima por hora",
   "dem.busiestHint": "Pasajeros por día laborable en el tramo más cargado",
-  "dem.col.busiest": "Tramo más cargado del día",
+  "dem.col.busiest": "Carga diaria máxima",
   "dem.busiestStops": "Paradas con más movimiento",
   "dem.desire": "Principales líneas de deseo en transporte público",
   "dem.unserved": "Viajes que el transporte público atiende mal",
@@ -484,20 +478,17 @@ export const economicsEs = {
   "dem.c.bikeRide": "Bici y transporte público",
   "dem.c.bikeRideV": "{count} pasajeros van en bici a una parada y la aparcan",
   "dem.c.title": "Acceso, un día laborable",
-  "dem.rid.label": "Demanda usada en el proyecto",
-  "dem.rid.title": "Demanda en el proyecto",
-  "dem.rid.used":
-    "Las subidas de esta ejecución son la demanda de la pestaña Tablas, de la columna Pasajeros de la tabla de oferta, de la tabla de tarifas y de las cargas de la prueba del sistema.",
-  "dem.rid.other": "Las subidas de otra ejecución son la demanda del proyecto.",
-  "dem.rid.formula":
-    "La demanda del proyecto procede de la estimación por fórmula de la pestaña Tablas. ¿Usar en su lugar las subidas de esta ejecución?",
-  "dem.rid.typedFirst": "Las subidas escritas en la prueba del sistema siguen teniendo prioridad.",
-  "dem.rid.back": "Volver a la estimación por fórmula",
-  "dem.rid.use": "Usar esta ejecución para la demanda",
-  "dem.csv.bad":
-    "Se omitieron las filas {rows}: cada fila necesita line o stop, un id o nombre y un número de subidas.",
+  "dem.rid.label": "Viajeros del proyecto",
+  "dem.rid.title": "Viajeros del proyecto",
+  "dem.rid.used": "Las subidas de esta ejecución son los viajeros del proyecto en todas las tablas.",
+  "dem.rid.other": "Otra ejecución fija los viajeros del proyecto.",
+  "dem.rid.formula": "Los viajeros provienen de la estimación por fórmula. ¿Usar esta ejecución en su lugar?",
+  "dem.rid.typedFirst": "Las subidas escritas en la prueba del sistema siguen prevaleciendo.",
+  "dem.rid.back": "Usar estimación por fórmula",
+  "dem.rid.use": "Usar esta ejecución",
+  "dem.csv.bad": "Filas {rows} omitidas: cada una necesita línea o parada, id o nombre, y subidas.",
   "dem.csv.badMore":
-    "Se omitieron las filas {rows} y {more} más: cada fila necesita line o stop, un id o nombre y un número de subidas.",
+    "Filas {rows} y {more} más omitidas: cada una necesita línea o parada, id o nombre, y subidas.",
   "dem.csv.capped": "Solo se conservan los primeros {max} conteos.",
   "dem.countsRead": "Se leyeron {count} conteos de {file}.",
   "dem.obs.title": "Datos observados",
@@ -1025,7 +1016,7 @@ export const economicsEs = {
   "apr.bd.wageNote":
     "Los costes económicos cuentan la parte de mano de obra al salario sombra: {wage} frente a los salarios pagados.",
   "dem.note.frequency":
-    "Ajustado por frecuencia, no una simulación de demanda completa: {n} líneas funcionan con un número de salidas distinto al de la simulación, y sus viajeros siguen con una elasticidad de frecuencia de {e}. Vuelva a ejecutar el modelo de demanda para obtener su resultado.",
+    "Ajustado por frecuencia en {n} líneas (elasticidad {e}). Ejecute de nuevo el modelo de demanda para un resultado completo.",
   "apr.group.backcheck": "Comprobación de los viajeros",
   "apr.bc.title": "Comprobación de los viajeros",
   "apr.bc.note":
