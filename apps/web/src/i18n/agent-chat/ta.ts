@@ -57,4 +57,13 @@ export const agentChatTa = {
   "agentChat.group.users": "நபர்கள்",
   "agentChat.group.agents": "முகவர்கள்",
   "agentChat.group.team": "குழு",
+  "agentChat.summary.title": "சுருக்கம்",
+  "agentChat.summary.meta": "{by} · {time} · {count} புதியவை",
+  "agentChat.summary.edit": "திருத்து",
+  "agentChat.summary.ownTitle": "{name}: சொந்தச் சுருக்கம்",
+  "agentChat.keeper.title": "சுருக்க முகவர்",
+  "agentChat.keeper.fallback": "மாற்று",
+  "agentChat.keeper.none": "எதுவுமில்லை",
+  "agentChat.keeper.missing": "சுருக்க முகவர் தேர்ந்தெடுக்கப்படவில்லை.",
+  "agentChat.keeper.choose": "தேர்ந்தெடு",
 } satisfies AgentChatMessages;

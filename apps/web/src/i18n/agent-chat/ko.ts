@@ -54,4 +54,13 @@ export const agentChatKo = {
   "agentChat.group.users": "사람",
   "agentChat.group.agents": "에이전트",
   "agentChat.group.team": "팀",
+  "agentChat.summary.title": "요약",
+  "agentChat.summary.meta": "{by} · {time} · 새 메시지 {count}",
+  "agentChat.summary.edit": "편집",
+  "agentChat.summary.ownTitle": "{name}: 자체 요약",
+  "agentChat.keeper.title": "요약 에이전트",
+  "agentChat.keeper.fallback": "대체",
+  "agentChat.keeper.none": "없음",
+  "agentChat.keeper.missing": "요약 에이전트가 선택되지 않았습니다.",
+  "agentChat.keeper.choose": "선택",
 } satisfies AgentChatMessages;

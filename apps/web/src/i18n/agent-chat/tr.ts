@@ -54,4 +54,13 @@ export const agentChatTr = {
   "agentChat.group.users": "kişiler",
   "agentChat.group.agents": "ajanlar",
   "agentChat.group.team": "ekip",
+  "agentChat.summary.title": "Özet",
+  "agentChat.summary.meta": "{by} · {time} · {count} yeni",
+  "agentChat.summary.edit": "Düzenle",
+  "agentChat.summary.ownTitle": "{name}: kendi özeti",
+  "agentChat.keeper.title": "Özet ajanı",
+  "agentChat.keeper.fallback": "Yedek",
+  "agentChat.keeper.none": "Yok",
+  "agentChat.keeper.missing": "Özet ajanı seçilmedi.",
+  "agentChat.keeper.choose": "Seç",
 } satisfies AgentChatMessages;

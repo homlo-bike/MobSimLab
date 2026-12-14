@@ -55,4 +55,13 @@ export const agentChatUr = {
   "agentChat.group.users": "لوگ",
   "agentChat.group.agents": "ایجنٹ",
   "agentChat.group.team": "ٹیم",
+  "agentChat.summary.title": "خلاصہ",
+  "agentChat.summary.meta": "{by} · {time} · {count} نئے",
+  "agentChat.summary.edit": "ترمیم",
+  "agentChat.summary.ownTitle": "{name}: اپنا خلاصہ",
+  "agentChat.keeper.title": "خلاصہ ایجنٹ",
+  "agentChat.keeper.fallback": "متبادل",
+  "agentChat.keeper.none": "کوئی نہیں",
+  "agentChat.keeper.missing": "کوئی خلاصہ ایجنٹ منتخب نہیں۔",
+  "agentChat.keeper.choose": "منتخب کریں",
 } satisfies AgentChatMessages;

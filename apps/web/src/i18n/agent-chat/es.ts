@@ -56,4 +56,13 @@ export const agentChatEs = {
   "agentChat.group.users": "personas",
   "agentChat.group.agents": "agentes",
   "agentChat.group.team": "equipo",
+  "agentChat.summary.title": "Resumen",
+  "agentChat.summary.meta": "{by} · {time} · {count} nuevos",
+  "agentChat.summary.edit": "Editar",
+  "agentChat.summary.ownTitle": "{name}: resumen propio",
+  "agentChat.keeper.title": "Agente de resumen",
+  "agentChat.keeper.fallback": "Suplente",
+  "agentChat.keeper.none": "Ninguno",
+  "agentChat.keeper.missing": "No hay agente de resumen elegido.",
+  "agentChat.keeper.choose": "Elegir",
 } satisfies AgentChatMessages;

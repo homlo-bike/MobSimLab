@@ -56,4 +56,13 @@ export const agentChatJa = {
   "agentChat.group.users": "人",
   "agentChat.group.agents": "エージェント",
   "agentChat.group.team": "チーム",
+  "agentChat.summary.title": "要約",
+  "agentChat.summary.meta": "{by} · {time} · 新着 {count}",
+  "agentChat.summary.edit": "編集",
+  "agentChat.summary.ownTitle": "{name}: 自分用の要約",
+  "agentChat.keeper.title": "要約エージェント",
+  "agentChat.keeper.fallback": "代替",
+  "agentChat.keeper.none": "なし",
+  "agentChat.keeper.missing": "要約エージェントが選ばれていません。",
+  "agentChat.keeper.choose": "選ぶ",
 } satisfies AgentChatMessages;

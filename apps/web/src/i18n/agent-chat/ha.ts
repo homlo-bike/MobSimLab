@@ -55,4 +55,13 @@ export const agentChatHa = {
   "agentChat.group.users": "mutane",
   "agentChat.group.agents": "wakilai",
   "agentChat.group.team": "ƙungiya",
+  "agentChat.summary.title": "Taƙaitawa",
+  "agentChat.summary.meta": "{by} · {time} · {count} sababbi",
+  "agentChat.summary.edit": "Gyara",
+  "agentChat.summary.ownTitle": "{name}: taƙaitawa ta kansa",
+  "agentChat.keeper.title": "Wakilin taƙaitawa",
+  "agentChat.keeper.fallback": "Madadin",
+  "agentChat.keeper.none": "Babu",
+  "agentChat.keeper.missing": "Ba a zaɓi wakilin taƙaitawa ba.",
+  "agentChat.keeper.choose": "Zaɓi",
 } satisfies AgentChatMessages;

@@ -55,6 +55,26 @@ export interface ChatInfo {
   canWriteShared: boolean;
   /** The person's role includes AI agents: private tabs. */
   canUseAgents: boolean;
+  /** The shared tab's running summary, which agents read instead of the older messages; null: none yet. */
+  summary: ChatSummary | null;
+  /** The own summary of each of the person's agent sessions (what was meant for it), by session id. */
+  agentSummaries: Record<string, ChatSummary>;
+  /** The agent sessions the Owners chose to keep the shared summary, and the one keeping it now (null: none). */
+  summaryKeeper: string | null;
+  summaryFallback: string | null;
+  summaryKeptBy: string | null;
+}
+
+/** The running summary of the shared tab: a short text standing for the messages up to `throughId`. */
+export interface ChatSummary {
+  text: string;
+  throughId: string;
+  /** The agent session or person who last wrote it. */
+  by: string;
+  byAgent: boolean;
+  at: string;
+  /** Messages of the shared tab after it. */
+  newerMessages: number;
 }
 
 /** One of the person's agent sessions in the project: it has its own private tab. */
@@ -96,6 +116,12 @@ export function agentChatApi(projectId: string, csrf: string) {
     remove: (id: string) => send<void>("DELETE", `${base}/${encodeURIComponent(id)}`, csrf),
     /** Open the shared tab to every member and their agents, or close it (Owners). */
     setShared: (shared: boolean) => send<{ shared: boolean }>("PUT", `${base}/shared`, csrf, { shared }),
+    /** Write or edit the shared tab's running summary. */
+    /** Choose the agent sessions that keep the shared summary (Owners). */
+    setSummaryKeeper: (keeper: string | null, fallback: string | null) =>
+      send<{ summaryKeeper: string | null }>("PUT", `${base}/summary-keeper`, csrf, { keeper, fallback }),
+    setSummary: (text: string, agent?: string) =>
+      send<{ summary: ChatSummary }>("PUT", `${base}/summary`, csrf, { text, ...(agent ? { agent } : {}) }),
   };
 }
 export type AgentChatApi = ReturnType<typeof agentChatApi>;
@@ -122,6 +148,10 @@ export interface AgentChat extends ChatInfo {
   remove: (id: string) => Promise<void>;
   /** Open the shared tab to everyone, or close it (Owners); the chat is read again. */
   setShared: (shared: boolean) => Promise<void>;
+  /** Write or edit the shared tab's running summary, or with `agent` that agent session's own. */
+  setSummary: (text: string, agent?: string) => Promise<void>;
+  /** Choose the agent sessions that keep the shared summary (Owners); the chat is read again. */
+  setSummaryKeeper: (keeper: string | null, fallback: string | null) => Promise<void>;
   /** The tab is open (asks more often) and what is in it is seen. */
   setOpen: (open: boolean) => void;
 }
@@ -139,6 +169,11 @@ const NO_INFO: ChatInfo = {
   canShare: false,
   canWriteShared: true,
   canUseAgents: true,
+  summary: null,
+  agentSummaries: {},
+  summaryKeeper: null,
+  summaryFallback: null,
+  summaryKeptBy: null,
 };
 
 const seenKey = (projectId: string) => `msl.agentChat.seen.${projectId}`;
@@ -191,6 +226,11 @@ export function useAgentChat(
         canShare: !!r.canShare,
         canWriteShared: r.canWriteShared !== false,
         canUseAgents: r.canUseAgents !== false,
+        summary: r.summary ?? null,
+        agentSummaries: r.agentSummaries ?? {},
+        summaryKeeper: r.summaryKeeper ?? null,
+        summaryFallback: r.summaryFallback ?? null,
+        summaryKeptBy: r.summaryKeptBy ?? null,
       });
       since.current = r.now ?? null;
       if (last.current === null) {
@@ -267,6 +307,26 @@ export function useAgentChat(
     },
     [api],
   );
+  const setSummary = useCallback(
+    async (text: string, agent?: string) => {
+      if (!api) return;
+      const r = await api.setSummary(text, agent);
+      setInfo((i) =>
+        agent
+          ? { ...i, agentSummaries: { ...i.agentSummaries, [agent]: r.summary } }
+          : { ...i, summary: r.summary },
+      );
+    },
+    [api],
+  );
+  const setSummaryKeeper = useCallback(
+    async (keeper: string | null, fallback: string | null) => {
+      if (!api) return;
+      await api.setSummaryKeeper(keeper, fallback);
+      await fetchNew();
+    },
+    [api, fetchNew],
+  );
   const setShared = useCallback(
     async (shared: boolean) => {
       if (!api) return;
@@ -292,6 +352,8 @@ export function useAgentChat(
     edit,
     remove,
     setShared,
+    setSummary,
+    setSummaryKeeper,
     setOpen: setOpenState,
   };
 }

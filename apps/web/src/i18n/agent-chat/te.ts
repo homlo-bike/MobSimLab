@@ -54,4 +54,13 @@ export const agentChatTe = {
   "agentChat.group.users": "వ్యక్తులు",
   "agentChat.group.agents": "ఏజెంట్లు",
   "agentChat.group.team": "బృందం",
+  "agentChat.summary.title": "సారాంశం",
+  "agentChat.summary.meta": "{by} · {time} · {count} కొత్తవి",
+  "agentChat.summary.edit": "సవరించు",
+  "agentChat.summary.ownTitle": "{name}: స్వంత సారాంశం",
+  "agentChat.keeper.title": "సారాంశ ఏజెంట్",
+  "agentChat.keeper.fallback": "ప్రత్యామ్నాయం",
+  "agentChat.keeper.none": "ఏదీ లేదు",
+  "agentChat.keeper.missing": "సారాంశ ఏజెంట్ ఎంచుకోలేదు.",
+  "agentChat.keeper.choose": "ఎంచుకోండి",
 } satisfies AgentChatMessages;

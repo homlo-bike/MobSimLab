@@ -54,4 +54,13 @@ export const agentChatRu = {
   "agentChat.group.users": "люди",
   "agentChat.group.agents": "агенты",
   "agentChat.group.team": "команда",
+  "agentChat.summary.title": "Сводка",
+  "agentChat.summary.meta": "{by} · {time} · новых: {count}",
+  "agentChat.summary.edit": "Изменить",
+  "agentChat.summary.ownTitle": "{name}: своя сводка",
+  "agentChat.keeper.title": "Агент сводки",
+  "agentChat.keeper.fallback": "Запасной",
+  "agentChat.keeper.none": "Нет",
+  "agentChat.keeper.missing": "Агент сводки не выбран.",
+  "agentChat.keeper.choose": "Выбрать",
 } satisfies AgentChatMessages;

@@ -2,7 +2,9 @@ import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "reac
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
 import { PenIcon, TrashIcon } from "../../shell/icons";
-import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants } from "./chat";
+import { HintButton } from "../../shell/HintButton";
+import { Ask } from "../../shell/Ask";
+import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants, ChatSummary } from "./chat";
 
 /** What the filter shows. */
 type Filter = "all" | "people" | "agents" | "toMe" | "mine";
@@ -71,6 +73,92 @@ function shows(m: AgentChatMessage, filter: Filter, query: string): boolean {
 }
 
 /**
+ * A running summary pinned above a tab's messages: the shared tab's, a short text standing for its older messages,
+ * which agents read instead of them; or, in an agent's private tab, that agent's own summary of what was meant for
+ * it. Agents write them with set_chat_summary. Who may write in the shared tab edits its summary; the person edits
+ * their agents' own.
+ */
+function SummaryCard({
+  chat,
+  summary,
+  when,
+  agent,
+}: {
+  chat: AgentChat;
+  summary: ChatSummary;
+  when: string;
+  agent?: { id: string; name: string };
+}) {
+  const { t } = useI18n();
+  const [draft, setDraft] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const title = agent ? t("agentChat.summary.ownTitle", { name: agent.name }) : t("agentChat.summary.title");
+  const save = async () => {
+    if (draft === null || !draft.trim()) return;
+    setError(null);
+    try {
+      await chat.setSummary(draft.trim(), agent?.id);
+      setDraft(null);
+    } catch (x) {
+      setError(engineErrorText(x));
+    }
+  };
+  return (
+    <section
+      data-testid="agent-chat-summary"
+      aria-label={title}
+      className="shrink-0 border-b border-slate-200 px-3 py-1 text-[13px]"
+    >
+      <div className="flex items-center gap-2">
+        <span className="font-medium text-slate-900">{title}</span>
+        <span className="min-w-0 flex-1 truncate text-xs text-slate-500">
+          {t("agentChat.summary.meta", { by: summary.by, time: when, count: summary.newerMessages })}
+        </span>
+        {draft === null && (agent || chat.canWriteShared) && (
+          <HintButton
+            label={t("agentChat.summary.edit")}
+            icon={<PenIcon size={18} />}
+            onClick={() => setDraft(summary.text)}
+          />
+        )}
+      </div>
+      {draft === null ? (
+        <p className="m-0 max-h-24 overflow-y-auto whitespace-pre-wrap text-slate-800">{summary.text}</p>
+      ) : (
+        <div className="space-y-2 pb-1">
+          <textarea
+            className="input w-full py-2"
+            rows={6}
+            maxLength={8000}
+            aria-label={title}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <div className="flex justify-end gap-2">
+            <button type="button" className="btn" onClick={() => setDraft(null)}>
+              {t("agentChat.cancelEdit")}
+            </button>
+            <button
+              type="button"
+              className="btn btn-pri"
+              disabled={!draft.trim()}
+              onClick={() => void save()}
+            >
+              {t("agentChat.saveEdit")}
+            </button>
+          </div>
+        </div>
+      )}
+      {error && (
+        <p role="alert" className="m-0 text-red-800">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/**
  * The console's Agents tab: the project's agents chat, oldest first, with a filter, a search and a box to write.
  * An All tab holds the shared chat: the person's own chat with all their agents in the project, or, when the
  * project's Owners open it, one chat for every member and all their agents, where people and agents @-mention each
@@ -89,6 +177,8 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
   // The message being edited, and its new text.
   const [editing, setEditing] = useState<{ id: string; text: string } | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
+  // The message whose deletion is being asked about.
+  const [asking, setAsking] = useState<string | null>(null);
   const list = useRef<HTMLOListElement>(null);
   const input = useRef<HTMLInputElement>(null);
   // A tab per agent session in the project, and per older private chat still in the list (a session since removed).
@@ -164,8 +254,6 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       : m.mine
         ? t("agentChat.you")
         : m.personName;
-  const tabClass = (on: boolean) =>
-    `max-w-[12rem] truncate rounded px-2 py-0.5 text-xs ${on ? "bg-violet-100 font-medium text-violet-900" : "text-slate-600 hover:bg-slate-100"}`;
   const placeholder = current
     ? t("agentChat.placeholderTo", { name: current.name })
     : chat.shared
@@ -173,14 +261,14 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       : t("agentChat.placeholder");
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 flex-wrap items-center gap-1 border-b border-slate-200 px-3 py-1">
-        <div role="tablist" aria-label={t("agentChat.tab")} className="flex flex-wrap gap-1">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-1.5">
+        <div role="tablist" aria-label={t("agentChat.tab")} className="seg max-w-full overflow-x-auto">
           <button
             type="button"
             role="tab"
             aria-selected={channel === null}
-            className={tabClass(channel === null)}
             onClick={() => setChannel(null)}
+            className="flex-none"
             data-testid="agent-chat-all"
           >
             {t("agentChat.all")}
@@ -191,7 +279,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
               type="button"
               role="tab"
               aria-selected={channel === a.id}
-              className={tabClass(channel === a.id)}
+              className="flex-none"
               onClick={() => setChannel(a.id)}
               data-testid="agent-chat-agent"
             >
@@ -201,7 +289,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         </div>
         <span className="flex-1" />
         <select
-          className="rounded border border-slate-300 bg-white px-1 text-xs"
+          className="input"
           aria-label={t("agentChat.filter")}
           value={filter}
           onChange={(e) => setFilter(e.target.value as Filter)}
@@ -215,13 +303,24 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         </select>
         <input
           type="search"
-          className="w-40 rounded border border-slate-300 px-1 text-xs"
+          className="input w-48"
           aria-label={t("agentChat.search")}
           placeholder={t("agentChat.search")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+      {!current && chat.summary && (
+        <SummaryCard chat={chat} summary={chat.summary} when={time(chat.summary.at)} />
+      )}
+      {current && chat.agentSummaries[current.id] && (
+        <SummaryCard
+          chat={chat}
+          summary={chat.agentSummaries[current.id]!}
+          when={time(chat.agentSummaries[current.id]!.at)}
+          agent={current}
+        />
+      )}
       <ol
         ref={list}
         role="log"
@@ -234,7 +333,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           <li className="px-3 py-1 text-center">
             <button
               type="button"
-              className="text-xs text-violet-800 underline"
+              className="btn btn-ghost"
               disabled={loadingOlder}
               onClick={() =>
                 void act(async () => {
@@ -267,7 +366,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           <li
             key={m.id}
             data-to-me={m.toReader ? "true" : undefined}
-            className={`grid grid-cols-[auto_1fr] items-baseline gap-x-2 border-b border-slate-100 px-3 py-1 sm:grid-cols-[auto_10rem_1fr] ${m.toReader ? "bg-amber-50" : ""}`}
+            className={`grid grid-cols-[auto_1fr] items-center gap-x-2 border-b border-slate-100 px-3 py-1 sm:grid-cols-[auto_10rem_1fr] ${m.toReader ? "bg-amber-50" : ""}`}
           >
             <span className="font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
               {time(m.at)}
@@ -303,42 +402,45 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                   aria-label={t("agentChat.editLabel")}
                   onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
                 />
-                <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
-                  {t("agentChat.saveEdit")}
-                </button>
                 <button type="button" className="btn" onClick={() => setEditing(null)}>
                   {t("agentChat.cancelEdit")}
                 </button>
+                <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
+                  {t("agentChat.saveEdit")}
+                </button>
               </form>
             ) : (
-              <span className="group col-span-2 flex items-baseline gap-2 sm:col-span-1">
+              <span className="col-span-2 flex flex-wrap items-center gap-1 sm:col-span-1">
                 <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
                   {m.body}
                   {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
                 </span>
                 {m.canEdit && (
-                  <button
-                    type="button"
-                    className="self-center text-slate-400 hover:text-violet-800"
-                    aria-label={t("agentChat.edit")}
-                    title={t("agentChat.edit")}
+                  <HintButton
+                    label={t("agentChat.edit")}
+                    icon={<PenIcon size={18} />}
                     onClick={() => setEditing({ id: m.id, text: m.body })}
-                  >
-                    <PenIcon size={14} />
-                  </button>
+                  />
                 )}
                 {m.canDelete && (
-                  <button
-                    type="button"
-                    className="self-center text-slate-400 hover:text-red-800"
-                    aria-label={t("agentChat.delete")}
-                    title={t("agentChat.delete")}
-                    onClick={() => {
-                      if (window.confirm(t("agentChat.deleteConfirm"))) void act(() => chat.remove(m.id));
+                  <HintButton
+                    label={t("agentChat.delete")}
+                    icon={<TrashIcon size={18} />}
+                    className="icon-btn text-red-700 hover:bg-red-50"
+                    aria-expanded={asking === m.id}
+                    onClick={() => setAsking(asking === m.id ? null : m.id)}
+                  />
+                )}
+                {asking === m.id && (
+                  <Ask
+                    text={t("agentChat.deleteConfirm")}
+                    yes={t("agentChat.delete")}
+                    onNo={() => setAsking(null)}
+                    onYes={() => {
+                      setAsking(null);
+                      void act(() => chat.remove(m.id));
                     }}
-                  >
-                    <TrashIcon size={14} />
-                  </button>
+                  />
                 )}
               </span>
             )}
@@ -357,7 +459,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
                 type="button"
                 role="option"
                 aria-selected={false}
-                className="rounded bg-slate-100 px-2 py-0.5 text-xs hover:bg-violet-100"
+                className="chip hover:bg-slate-100"
                 onClick={() => pick(m)}
               >
                 @{m.name}
@@ -377,7 +479,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       >
         <input
           ref={input}
-          className="input min-h-8 min-w-0 flex-1 py-1 text-sm"
+          className="input min-w-0 flex-1"
           value={text}
           maxLength={4000}
           disabled={!canWrite}
@@ -385,11 +487,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           placeholder={placeholder}
           onChange={(e) => setText(e.target.value)}
         />
-        <button
-          type="submit"
-          className="btn btn-pri min-h-8 px-3 text-sm"
-          disabled={busy || !text.trim() || !canWrite}
-        >
+        <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
           {t("agentChat.send")}
         </button>
       </form>
@@ -450,6 +548,44 @@ export function AgentChatSharing({ chat }: { chat: AgentChat }) {
         {t("agentChat.sharedLabel")}
       </label>
       {!chat.canShare && <p className="mt-2 text-sm text-slate-500">{t("agentChat.sharedOwners")}</p>}
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {(["keeper", "fallback"] as const).map((which) => (
+          <div key={which}>
+            <label className="mb-1.5 block font-semibold" htmlFor={`pp-chat-${which}`}>
+              {t(which === "keeper" ? "agentChat.keeper.title" : "agentChat.keeper.fallback")}
+            </label>
+            <div className="field">
+              <select
+                id={`pp-chat-${which}`}
+                disabled={!chat.canShare || busy}
+                value={(which === "keeper" ? chat.summaryKeeper : chat.summaryFallback) ?? ""}
+                onChange={async (e) => {
+                  const v = e.target.value || null;
+                  setBusy(true);
+                  setError(null);
+                  try {
+                    await chat.setSummaryKeeper(
+                      which === "keeper" ? v : chat.summaryKeeper,
+                      which === "fallback" ? v : chat.summaryFallback,
+                    );
+                  } catch (x) {
+                    setError(engineErrorText(x));
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                <option value="">{t("agentChat.keeper.none")}</option>
+                {chat.participants.agents.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {t("agentChat.agentOf", { agent: a.name, person: a.personName })}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        ))}
+      </div>
       {error && (
         <p role="alert" className="mt-2 text-sm text-red-800">
           {error}
