@@ -508,7 +508,7 @@ describe("scenarios", () => {
         loadRail={loadRail}
       />,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     expect(within(table).getByText("Without the spur")).toBeTruthy();
     expect(within(table).getByText("Current design")).toBeTruthy();
     const row = () => within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
@@ -541,7 +541,7 @@ describe("scenarios", () => {
         notCalculated
       />,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     await new Promise((r) => setTimeout(r, 50));
     expect(spy).not.toHaveBeenCalled();
     const row = within(table).getByRole("rowheader", { name: "Railway route length" }).closest("tr")!;
@@ -577,7 +577,7 @@ describe("scenarios", () => {
         />
       </ScenariosContext.Provider>,
     );
-    const table = await screen.findByRole("region", { name: "Scenarios side by side" });
+    const table = await screen.findByRole("region", { name: "Scenario comparison" });
     expect(within(table).getByText("Base")).toBeTruthy();
     expect(within(table).getByText("With spur")).toBeTruthy();
     expect(within(table).getByText("On map")).toBeTruthy();

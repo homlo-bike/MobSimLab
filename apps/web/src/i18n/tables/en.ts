@@ -139,12 +139,12 @@ export const tablesEn = {
   "scn.intro":
     "Save the current railway design and street lines as a scenario, change the design, and compare. Every scenario is measured with the project's current preferences.",
   "scn.name": "Scenario name",
-  "scn.placeholder": "For example: Metro to the harbour",
+  "scn.placeholder": "e.g. Harbour metro",
   "scn.save": "Save current design",
   "scn.full": "A project keeps {max} scenarios. Delete one to save another.",
   "scn.error": "A design could not be measured: {error}",
   "scn.none": "No scenarios saved yet.",
-  "scn.aria": "Scenarios side by side",
+  "scn.aria": "Scenario comparison",
   "scn.figure": "Figure",
   "scn.current": "Current design",
   "scn.saved": "saved {date}",
@@ -155,17 +155,17 @@ export const tablesEn = {
   "scn.vsCurrent": "{change} vs current",
   "scn.row.railKm": "Railway route length",
   "scn.row.trackKm": "Railway track length",
-  "scn.row.streetKm": "Street line route length",
+  "scn.row.streetKm": "Street route length",
   "scn.row.stations": "Stations",
   "scn.row.stops": "Street stops",
-  "scn.row.inService": "In service at the peak",
-  "scn.row.capacity": "Peak capacity, places an hour",
+  "scn.row.inService": "Peak vehicles",
+  "scn.row.capacity": "Peak hourly capacity",
   "scn.row.construction": "Construction (medium)",
-  "scn.row.operating": "Operating a year (medium)",
+  "scn.row.operating": "Yearly operating (medium)",
   "scn.note.usd":
-    "Costs are medium estimates at the assumption library's price base, before the conversion to the project's country, so scenarios compare on equal terms; they are in US dollars. The cost tables above give the current design at the country's prices.",
+    "Medium costs in US dollars at the library's price base, so scenarios compare equally. The cost tables give local prices.",
   "scn.note.converted":
-    "Costs are medium estimates at the assumption library's price base, before the conversion to the project's country, so scenarios compare on equal terms; they are US dollars shown in {currency} at {rate} {currency} per US$. The cost tables above give the current design at the country's prices.",
+    "Medium costs at the library's price base, in {currency} at {rate} per US$, so scenarios compare equally. The cost tables give local prices.",
 
   // Energy and emissions.
   "nrg.title": "Energy and emissions",
