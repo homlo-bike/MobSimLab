@@ -32,7 +32,7 @@ function sim(over: Partial<SimulationDetail> = {}, s?: NewSimulation): Simulatio
     plan: s?.plan ?? {
       mode: "years",
       day_types: {} as never,
-      periods: [{ label: "2027", counts: {} }],
+      periods: [{ label: "2027", counts: {}, share_of_year: 1 }] as never,
       fixed_per_year: { operating_cost: null },
       currency: null,
     },
