@@ -45,6 +45,12 @@ Tag mappings are data (a YAML file under source control), not code, so they can 
   buffer). The GIS tab's **Map data** view starts an import, shows its progress and the current one, and offers
   Refresh. Overpass areas go up to `MOBSIMLAB_OSM_OVERPASS_MAX_KM2` (400 km²) in tiles that split on timeouts;
   larger ones use a Geofabrik region holding the whole area or an uploaded `.osm.pbf`, cut with `osmium extract`.
+  When Geofabrik cannot give a region's file, it comes from the first server in `MOBSIMLAB_OSM_EXTRACT_MIRRORS`
+  that has it (default OpenStreetMap France's extracts, found by name in its folders); when none has it and the
+  area is within the Overpass limit, the import reads it from Overpass instead. An older copy of Geofabrik's
+  region list is used when the list cannot be fetched. The import's source records the server that gave the data
+  (`via`). Overpass queries go to overpass-api.de, maps.mail.ru, overpass.private.coffee and overpass.kumi.systems
+  in turn (`MOBSIMLAB_OVERPASS_URL`).
   `osm2pgsql` loads the flex style `tools/osm/mobsimlab-flex.lua` with the data-file mapping
   `tools/osm/tag_mapping.lua` (Lua, as osm2pgsql has no YAML parser) into the tables above, keyed by project and
   import (`db/migrations/0017_osm_dem_import.sql`, runs in `geo.import`). Street, walk and rail tiles, buildings,
@@ -79,7 +85,7 @@ Every population layer stores `source`, `confidence` (user-set or derived from s
 
 Rasters are clipped to the project area buffered by 2 km, reprojected to the working CRS, and stored as tiled `raster`. Zone aggregation uses area-weighted `ST_SummaryStats`.
 
-- Built so far: the API reads WorldPop's constrained 100 m grid (release R2025A, the current year or the nearest one it has) for the noise map's population exposure (ADR-0038). WorldPop's file server does not answer byte ranges, so each country's GeoTIFF is downloaded once into `MOBSIMLAB_DATA_DIR/worldpop` (the `/data` volume; at most `MOBSIMLAB_WORLDPOP_MAX_FILE_MB`, default 2,000, per file and `MOBSIMLAB_WORLDPOP_CACHE_MB`, default 6,000, in all, least recently used first out) and read tile by tile (`apps/api/src/gateway/worldpop.client.ts`, catalogue `MOBSIMLAB_WORLDPOP_API`). The countries of an area come from OpenStreetMap through Overpass. `POST /api/population/grid` answers the people per cell over a box, or `loading` while a country is still downloading.
+- Built so far: the API reads WorldPop's constrained 100 m grid (release R2025A, the current year or the nearest one it has) for the noise map's population exposure (ADR-0038). WorldPop's file server does not answer byte ranges, so each country's GeoTIFF is downloaded once into `MOBSIMLAB_DATA_DIR/worldpop` (the `/data` volume; at most `MOBSIMLAB_WORLDPOP_MAX_FILE_MB`, default 2,000, per file and `MOBSIMLAB_WORLDPOP_CACHE_MB`, default 6,000, in all, least recently used first out) and read tile by tile (`apps/api/src/gateway/worldpop.client.ts`, catalogue `MOBSIMLAB_WORLDPOP_API`). The countries of an area come from OpenStreetMap through Overpass. `POST /api/population/grid` answers the people per cell over a box, or `loading` while a country is still downloading. When WorldPop cannot give them (its server fails, it has no grid for the country, or the countries cannot be read), they come from GHSL's 3 arc-second grid of the epoch nearest this year, and when GHSL cannot either, from Meta's High Resolution Population Density Maps (1 arc second, read by byte range from the COGs on AWS, `apps/api/src/gateway/hrsl.client.ts`, `MOBSIMLAB_HRSL_URL`, off with `MOBSIMLAB_HRSL=off`) summed into the same cells. The answer names the source used.
 - Built so far, per project (`apps/api/src/population`, migration `0014_population.sql`, tables `geo.population_layer` and `geo.population_feature`):
   - **Project area**: the box around everything drawn in the project (street lines, depots, regions, cargo-bike areas and the railway), widened by a buffer the planner sets (`project.project.area_buffer_km`, default 2 km, 0 to 50). A planner can instead pick one or more OpenStreetMap regions (boundaries and named places, admin levels 4 to 11) in the new-project dialog or Preferences, Area (`project.project.area_regions`, at most 10, outlines thinned to 1,500 points); the area is their union, and imports cover the regions' box joined with the buffered drawing. Saving the regions queues the OpenStreetMap (Overpass up to its limit, else the smallest Geofabrik region), elevation and WorldPop imports once, skipping those that already cover the area (`PUT /api/projects/:id/area`, #140). An import covers at most `MOBSIMLAB_POPULATION_MAX_AREA_KM2` (default 50,000 km², as for map data and elevation).
   - **Imports**: WorldPop (as above, any year from 2015 to 2030) and GHSL GHS-POP R2023A (`apps/api/src/gateway/ghsl.client.ts`; default 3 arc seconds, about 100 m, or 30 arc seconds; the epoch nearest the year asked, 1975 to 2030 in steps of 5). GHSL comes in 10° tiles zipped on the JRC server; each tile is downloaded once into `MOBSIMLAB_DATA_DIR/ghsl` (`MOBSIMLAB_GHSL_URL`, `_PATH`, `_MAX_FILE_MB` 1,000, `_MAX_TIF_MB` 2,000, `_CACHE_MB` 6,000, `_TILE_DEG`, `_ORIGIN_LON`, `_ORIGIN_LAT`). A tile the server does not have is sea. The cells of the project area are stored as polygons with their people; the import runs in the background and the layer shows its progress.
@@ -100,8 +106,12 @@ Rasters are clipped to the project area buffered by 2 km, reprojected to the wor
 - Open-Elevation and Elevation-API.eu adapters as fallbacks for areas without imported DEM, with batching (up to provider limit per request) and caching.
 - Built so far: the API reads GLO-30 straight from the public COG bucket with range requests (`apps/api/src/gateway/copernicus-dem.client.ts`, endpoint `MOBSIMLAB_COPERNICUS_URL`) and serves `POST /api/terrain/points` and `POST /api/terrain/profile` (several lines per request, optional OpenStreetMap buildings each line passes over). The web helper `apps/web/src/terrain/terrain.ts` is the one shared source for the railway and cable car tools. The GLO-30 cells of a project area are imported into `geo.dem_tile` (float32 tiles, ADR-0046) from the same
   **Map data** view and read first, with the live bucket for points outside them. Where neither answers, heights
-  come from Open-Elevation (`apps/api/src/gateway/open-elevation.client.ts`, `MOBSIMLAB_OPEN_ELEVATION_URL`, off
-  with `MOBSIMLAB_ELEVATION_FALLBACK=off`); answers name every source used. A planner's own GeoTIFF
+  come from Terrain Tiles on AWS (`apps/api/src/gateway/terrain-tiles.client.ts`, Terrarium PNG tiles at zoom 12,
+  `MOBSIMLAB_TERRAIN_TILES_URL`, off with `MOBSIMLAB_TERRAIN_TILES=off`), and where those cannot be read either,
+  from Open-Elevation (`apps/api/src/gateway/open-elevation.client.ts`, `MOBSIMLAB_OPEN_ELEVATION_URL`, off
+  with `MOBSIMLAB_ELEVATION_FALLBACK=off`); answers name every source used, and only GLO-30 heights are kept in
+  the project's cache. An elevation import reads a cell the GLO-30 bucket cannot give from Terrain Tiles on a
+  1 arc-second grid and records Terrain Tiles as its source (`stats.cellsFromFallback`). A planner's own GeoTIFF
   (any coordinate system, resampled to WGS 84 at about its own resolution, `apps/api/src/geodata/dem-upload.ts`)
   is stored with a higher priority and wins where it has heights. The Elevation-API.eu adapter comes later.
 
@@ -123,7 +133,9 @@ ProviderAdapter
 |----------|---------|-------|
 | WorldPop | Population rasters | REST catalogue + file download |
 | GHSL | Population rasters | File download from JRC |
+| Terrain Tiles on AWS | First elevation fallback | Terrarium PNG tiles, no key |
 | Open-Elevation, Elevation-API.eu | Elevation fallback | Rate-limited |
+| Meta High Resolution Population Density Maps | Last population fallback for the noise map | COGs on AWS read by byte range |
 | Mobility Database | Find GTFS/GBFS feeds for an area | Catalog API, needs refresh token |
 | GTFS | Import existing schedules | Upload or URL |
 | MobilityData GTFS Validator | Validate imports and exports | Local JRE tool, no network |

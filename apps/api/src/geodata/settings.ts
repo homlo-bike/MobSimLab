@@ -32,6 +32,8 @@ export interface GeodataSettings {
   maxPbfMb: number;
   /** Geofabrik download server (https). */
   geofabrikUrl: string;
+  /** Servers asked in order for a region's file when Geofabrik cannot give it (https; `none` for no other). */
+  extractMirrors: string[];
   /** How long a downloaded Geofabrik extract is reused before it is fetched again, days. */
   geofabrikCacheDays: number;
   dem: {
@@ -45,6 +47,12 @@ export interface GeodataSettings {
   /** Longest a single osmium or osm2pgsql run may take, minutes. */
   toolTimeoutMin: number;
 }
+
+/**
+ * Servers with country extracts asked when Geofabrik cannot give a region's file, in order. OpenStreetMap France
+ * keeps continents, many countries and regions under the same kind of folders.
+ */
+export const DEFAULT_EXTRACT_MIRRORS = ["https://download.openstreetmap.fr/extracts"];
 
 const num = (min: number, max: number, dflt: number) =>
   z.preprocess(
@@ -68,6 +76,25 @@ const schema = z.object({
     z.url({ protocol: /^https$/ }).default("https://download.geofabrik.de"),
   ),
   MOBSIMLAB_GEOFABRIK_CACHE_DAYS: num(0, 365, 7),
+  MOBSIMLAB_OSM_EXTRACT_MIRRORS: z.preprocess(
+    (v) => (v === undefined || v === "" ? DEFAULT_EXTRACT_MIRRORS.join(",") : v),
+    z.string().transform((v, ctx) => {
+      if (v.trim().toLowerCase() === "none") return [];
+      const out: string[] = [];
+      for (const x of v
+        .split(",")
+        .map((y) => y.trim())
+        .filter(Boolean)) {
+        const ok = z.url({ protocol: /^https$/ }).safeParse(x);
+        if (!ok.success) {
+          ctx.addIssue({ code: "custom", message: `Not an https address: ${x}` });
+          return z.NEVER;
+        }
+        out.push(x.replace(/\/+$/, ""));
+      }
+      return out;
+    }),
+  ),
   MOBSIMLAB_DEM_MAX_AREA_KM2: num(1, 1_000_000, 50_000),
   MOBSIMLAB_DEM_UPLOAD_MAX_MB: num(1, 50_000, 500),
   MOBSIMLAB_DEM_UPLOAD_MAX_CELLS: num(10_000, 500_000_000, 25_000_000),
@@ -91,6 +118,7 @@ export function geodataSettings(env: NodeJS.ProcessEnv = process.env): GeodataSe
     maxAreaKm2: e.MOBSIMLAB_OSM_MAX_AREA_KM2,
     maxPbfMb: e.MOBSIMLAB_OSM_PBF_MAX_MB,
     geofabrikUrl: e.MOBSIMLAB_GEOFABRIK_URL.replace(/\/+$/, ""),
+    extractMirrors: e.MOBSIMLAB_OSM_EXTRACT_MIRRORS,
     geofabrikCacheDays: e.MOBSIMLAB_GEOFABRIK_CACHE_DAYS,
     dem: {
       maxAreaKm2: e.MOBSIMLAB_DEM_MAX_AREA_KM2,
