@@ -51,7 +51,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.population.import_proposal_changed": "The proposal changed meanwhile; propose the import again",
   "api.population.only_agent_proposes_upload": "Only an agent proposes an upload",
   "api.population.upload_proposal_changed": "The proposal changed meanwhile; propose the upload again",
-  "api.population.proposed_file_too_large": "A proposed file may be at most {max} MB; ask the person to upload it",
+  "api.population.proposed_file_too_large":
+    "A proposed file may be at most {max} MB; ask the person to upload it",
   "api.population.only_ready_layer_primary": "Only a ready layer can be primary",
   "api.population.population_layer_not_found": "population layer not found",
   "api.population.info_missing": "info is missing",
