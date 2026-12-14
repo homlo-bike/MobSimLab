@@ -496,10 +496,10 @@ export const editorsUk = {
   "rail.tool.changeover": "Зміна системи",
   "rail.tool.pan": "Пересунути карту",
   "rail.tool.line": "Створити маршрут",
-  "rail.tool.takeover": "Взяти наявну залізницю",
+  "rail.tool.takeover": "Залізниця OSM",
   "rail.hint.takeover":
     "Показано наявні залізниці території проєкту. Клацніть по лінії, щоб виключити або включити її, потім візьміть їх у проєкт на панелі.",
-  "rail.takeover.title": "Взяти наявну залізницю",
+  "rail.takeover.title": "Залізниця OSM",
   "rail.takeover.loading": "Читання залізниць території проєкту…",
   "rail.takeover.noImport":
     "Проєкт ще не має імпорту OpenStreetMap. Спершу імпортуйте картографічні дані території проєкту.",
@@ -521,8 +521,8 @@ export const editorsUk = {
   "rail.takeover.mode": "Вид транспорту",
   "rail.takeover.modeFromOsm": "Запропоновано за OSM, для кожної лінії",
   "rail.takeover.clickHint": "Клацніть по лінії на карті, щоб виключити або знову включити її.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Вибрати все",
+  "rail.takeover.unselectAll": "Зняти вибір",
   "rail.takeover.more": "Не в списку: ще {count} ліній (усі показано на карті).",
   "rail.takeover.button": "Взяти ({count})",
   "rail.takeover.done":

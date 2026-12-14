@@ -468,10 +468,10 @@ export const editorsZu = {
   "rail.tool.changeover": "Ukushintsha kohlelo",
   "rail.tool.pan": "Hambisa imephu",
   "rail.tool.line": "Dala umugqa wesevisi",
-  "rail.tool.takeover": "Thatha ujantshi okhona",
+  "rail.tool.takeover": "Ujantshi we-OSM",
   "rail.hint.takeover":
     "Kuboniswa ojantshi abakhona endaweni yephrojekthi. Chofoza umzila ukuze uwukhiphe noma uwufake, bese uwathatha kuphaneli.",
-  "rail.takeover.title": "Thatha ujantshi okhona",
+  "rail.takeover.title": "Ujantshi we-OSM",
   "rail.takeover.loading": "Kufundwa ojantshi bendawo yephrojekthi…",
   "rail.takeover.noImport":
     "Iphrojekthi ayikabi nokungenisa kwe-OpenStreetMap. Qala ungenise idatha yemephu yendawo yephrojekthi.",
@@ -493,8 +493,8 @@ export const editorsZu = {
   "rail.takeover.mode": "Uhlobo",
   "rail.takeover.modeFromOsm": "Kuphakanyiswe yi-OSM, umzila ngamunye",
   "rail.takeover.clickHint": "Chofoza umzila emephini ukuze uwukhiphe noma uwufake futhi.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Khetha konke",
+  "rail.takeover.unselectAll": "Susa konke okukhethiwe",
   "rail.takeover.more": "Akubhaliwe: eminye imizila engu-{count} (yonke isemephini).",
   "rail.takeover.button": "Thatha ({count})",
   "rail.takeover.done":

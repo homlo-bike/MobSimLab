@@ -7,7 +7,7 @@ export const areaVi = {
   "aw.search": "Tìm một địa điểm để di chuyển bản đồ, ví dụ Homs",
   "aw.tools": "Công cụ vẽ",
   "aw.draw": "Vẽ đa giác",
-  "aw.osm": "OSM region",
+  "aw.osm": "Khu vực OSM",
   "aw.hint.draw":
     "Nhấp để thêm đỉnh. Nhấp vào đỉnh đầu tiên hoặc nhấn Enter để khép đa giác. Backspace xoá đỉnh cuối.",
   "aw.hint.edit":

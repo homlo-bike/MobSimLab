@@ -457,10 +457,10 @@ export const editorsId = {
   "rail.tool.changeover": "Peralihan sistem",
   "rail.tool.pan": "Geser peta",
   "rail.tool.line": "Buat layanan",
-  "rail.tool.takeover": "Ambil alih rel yang ada",
+  "rail.tool.takeover": "Rel OSM",
   "rail.hint.takeover":
     "Rel yang ada di area proyek ditampilkan. Klik sebuah jalur untuk mengecualikan atau menyertakannya, lalu ambil alih di panel.",
-  "rail.takeover.title": "Ambil alih rel yang ada",
+  "rail.takeover.title": "Rel OSM",
   "rail.takeover.loading": "Membaca rel di area proyek…",
   "rail.takeover.noImport": "Proyek belum punya impor OpenStreetMap. Impor dulu data peta area proyek.",
   "rail.takeover.status": "Status",
@@ -481,8 +481,8 @@ export const editorsId = {
   "rail.takeover.mode": "Moda",
   "rail.takeover.modeFromOsm": "Diusulkan dari OSM, per jalur",
   "rail.takeover.clickHint": "Klik jalur di peta untuk mengecualikan atau menyertakannya kembali.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Pilih semua",
+  "rail.takeover.unselectAll": "Batalkan semua",
   "rail.takeover.more": "Tidak tercantum: {count} jalur lagi (semua ada di peta).",
   "rail.takeover.button": "Ambil alih ({count})",
   "rail.takeover.done":

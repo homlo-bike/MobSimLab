@@ -497,10 +497,10 @@ export const editorsPl = {
   "rail.tool.changeover": "Zmiana systemu",
   "rail.tool.pan": "Przesuń mapę",
   "rail.tool.line": "Utwórz połączenie",
-  "rail.tool.takeover": "Przejmij istniejącą kolej",
+  "rail.tool.takeover": "Kolej OSM",
   "rail.hint.takeover":
     "Pokazano istniejące linie kolejowe obszaru projektu. Kliknij linię, aby ją pominąć lub dołączyć, a potem przejmij je w panelu.",
-  "rail.takeover.title": "Przejmij istniejącą kolej",
+  "rail.takeover.title": "Kolej OSM",
   "rail.takeover.loading": "Wczytywanie linii kolejowych obszaru projektu…",
   "rail.takeover.noImport":
     "Projekt nie ma jeszcze importu OpenStreetMap. Najpierw zaimportuj dane mapy obszaru projektu.",
@@ -522,8 +522,8 @@ export const editorsPl = {
   "rail.takeover.mode": "Rodzaj transportu",
   "rail.takeover.modeFromOsm": "Zaproponowany z OSM, dla każdej linii",
   "rail.takeover.clickHint": "Kliknij linię na mapie, aby ją pominąć lub dołączyć z powrotem.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Zaznacz wszystko",
+  "rail.takeover.unselectAll": "Odznacz wszystko",
   "rail.takeover.more": "Niewymienione: jeszcze {count} linii (wszystkie na mapie).",
   "rail.takeover.button": "Przejmij ({count})",
   "rail.takeover.done":

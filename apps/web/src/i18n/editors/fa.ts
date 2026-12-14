@@ -436,10 +436,10 @@ export const editorsFa = {
   "rail.tool.changeover": "تغییر سامانه",
   "rail.tool.pan": "جابه‌جایی نقشه",
   "rail.tool.line": "ساخت سرویس",
-  "rail.tool.takeover": "تحویل‌گرفتن راه‌آهن موجود",
+  "rail.tool.takeover": "راه‌آهن OSM",
   "rail.hint.takeover":
     "راه‌آهن‌های موجود در محدودهٔ پروژه نمایش داده می‌شوند. روی یک خط کلیک کنید تا کنار گذاشته یا افزوده شود، سپس آن‌ها را در پنل تحویل بگیرید.",
-  "rail.takeover.title": "تحویل‌گرفتن راه‌آهن موجود",
+  "rail.takeover.title": "راه‌آهن OSM",
   "rail.takeover.loading": "در حال خواندن راه‌آهن‌های محدودهٔ پروژه…",
   "rail.takeover.noImport":
     "پروژه هنوز داده‌ای از OpenStreetMap وارد نکرده است. ابتدا داده‌های نقشهٔ محدودهٔ پروژه را وارد کنید.",
@@ -461,8 +461,8 @@ export const editorsFa = {
   "rail.takeover.mode": "نوع حمل‌ونقل",
   "rail.takeover.modeFromOsm": "پیشنهادی از OSM، برای هر خط",
   "rail.takeover.clickHint": "روی خطی در نقشه کلیک کنید تا کنار گذاشته یا دوباره افزوده شود.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "انتخاب همه",
+  "rail.takeover.unselectAll": "لغو انتخاب همه",
   "rail.takeover.more": "فهرست‌نشده: {count} خط دیگر (همه روی نقشه).",
   "rail.takeover.button": "تحویل گرفتن ({count})",
   "rail.takeover.done":

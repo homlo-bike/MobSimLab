@@ -7,7 +7,7 @@ export const areaDe = {
   "aw.search": "Ort suchen, um die Karte zu verschieben, z. B. Homs",
   "aw.tools": "Zeichenwerkzeuge",
   "aw.draw": "Polygon zeichnen",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM-Gebiet",
   "aw.hint.draw":
     "Klicken Sie, um Ecken zu setzen. Klicken Sie auf die erste Ecke oder drücken Sie die Eingabetaste, um das Polygon zu schließen. Die Rücktaste entfernt die letzte Ecke.",
   "aw.hint.edit":

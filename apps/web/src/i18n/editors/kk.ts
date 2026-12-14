@@ -455,10 +455,10 @@ export const editorsKk = {
   "rail.tool.changeover": "Жүйені ауыстыру",
   "rail.tool.pan": "Картаны жылжыту",
   "rail.tool.line": "Қызмет желісін жасау",
-  "rail.tool.takeover": "Бар темір жолды қабылдау",
+  "rail.tool.takeover": "OSM темір жолы",
   "rail.hint.takeover":
     "Жоба аумағындағы бар темір жолдар көрсетілген. Желіні шығару не қосу үшін оны басыңыз, содан кейін панельде қабылдаңыз.",
-  "rail.takeover.title": "Бар темір жолды қабылдау",
+  "rail.takeover.title": "OSM темір жолы",
   "rail.takeover.loading": "Жоба аумағының темір жолдары оқылуда…",
   "rail.takeover.noImport":
     "Жобада әлі OpenStreetMap импорты жоқ. Алдымен жоба аумағының карта деректерін импорттаңыз.",
@@ -480,8 +480,8 @@ export const editorsKk = {
   "rail.takeover.mode": "Түрі",
   "rail.takeover.modeFromOsm": "OSM бойынша ұсынылған, әр желіге",
   "rail.takeover.clickHint": "Картадағы желіні басып, оны шығарыңыз не қайта қосыңыз.",
-  "rail.takeover.selectAll": "Select all",
-  "rail.takeover.unselectAll": "Unselect all",
+  "rail.takeover.selectAll": "Барлығын таңдау",
+  "rail.takeover.unselectAll": "Таңдауды алып тастау",
   "rail.takeover.more": "Тізімде жоқ: тағы {count} желі (бәрі картада).",
   "rail.takeover.button": "Қабылдау ({count})",
   "rail.takeover.done":

@@ -7,7 +7,7 @@ export const areaTr = {
   "aw.search": "Haritayı taşımak için bir yer arayın, örneğin Humus",
   "aw.tools": "Çizim araçları",
   "aw.draw": "Çokgen çiz",
-  "aw.osm": "OSM region",
+  "aw.osm": "OSM bölgesi",
   "aw.hint.draw":
     "Köşe eklemek için tıklayın. Çokgeni kapatmak için ilk köşeye tıklayın veya Enter'a basın. Geri tuşu son köşeyi kaldırır.",
   "aw.hint.edit":

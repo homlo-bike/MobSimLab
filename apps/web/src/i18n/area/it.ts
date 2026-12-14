@@ -7,7 +7,7 @@ export const areaIt = {
   "aw.search": "Cerca un luogo per spostare la mappa, ad esempio Homs",
   "aw.tools": "Strumenti di disegno",
   "aw.draw": "Disegna poligono",
-  "aw.osm": "OSM region",
+  "aw.osm": "Regione OSM",
   "aw.hint.draw":
     "Fai clic per aggiungere vertici. Fai clic sul primo vertice o premi Invio per chiudere il poligono. Backspace rimuove l’ultimo vertice.",
   "aw.hint.edit":
