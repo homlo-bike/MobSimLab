@@ -40,7 +40,7 @@ export const advicePt = {
   "advice.cap.pileUp": "{line}: os atrasos acumulam-se e ainda são de {late} em média no fim do período",
   "advice.cap.pileUpFix":
     "Acrescente tempo de recuperação nos terminais, ou circule um pouco menos vezes, para que um comboio atrasado não retenha o seguinte.",
-  "advice.cap.full": "{line}: os veículos vão a {share} de {from} a {to}, {time}",
+  "advice.cap.full": "{line}: a procura é {share} dos lugares de {from} a {to}, {time}",
   "advice.cap.fullMore":
     "{left} pessoas ficam para trás ao longo do período. A via permite até {n} comboios por hora e sentido: circule mais vezes, ou use comboios mais longos.",
   "advice.cap.fullLonger":

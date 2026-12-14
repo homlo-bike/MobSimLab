@@ -39,7 +39,7 @@ export const adviceUr = {
   "advice.cap.pileUp": "{line}: تاخیریں جمع ہوتی ہیں اور دورانیہ ختم ہونے پر اوسطاً اب بھی {late} ہیں",
   "advice.cap.pileUpFix":
     "ٹرمینلوں پر ریکوری ٹائم بڑھائیں، یا تھوڑا کم چلائیں، تاکہ ایک لیٹ ٹرین اگلی کو نہ روکے۔",
-  "advice.cap.full": "{line}: {from} سے {to} تک گاڑیاں {share} بھری ہیں، {time}",
+  "advice.cap.full": "{line}: {from} سے {to} تک طلب نشستوں کا {share} ہے، {time}",
   "advice.cap.fullMore":
     "اس دورانیے میں {left} لوگ پیچھے رہ جاتے ہیں۔ ٹریک ہر سمت میں فی گھنٹہ {n} ٹرینوں تک کی اجازت دیتا ہے: زیادہ چلائیں، یا لمبی ٹرینیں استعمال کریں۔",
   "advice.cap.fullLonger":

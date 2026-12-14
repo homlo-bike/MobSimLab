@@ -39,7 +39,7 @@ export const adviceJa = {
   "advice.cap.pileUp": "{line}：遅れが積み重なり、時間帯の終わりにも平均 {late} 残っています",
   "advice.cap.pileUpFix":
     "終端駅に回復時間を加えるか、運行本数を少し減らして、遅れた列車が次の列車を足止めしないようにしてください。",
-  "advice.cap.full": "{line}：{from} から {to} までの乗車率が {share}、{time}",
+  "advice.cap.full": "{line}：{from} から {to} までの需要は定員の {share}、{time}",
   "advice.cap.fullMore":
     "この時間帯に {left} 人が乗れずに残されます。線路は片方向 1 時間あたり最大 {n} 本まで対応できます。本数を増やすか、編成を長くしてください。",
   "advice.cap.fullLonger":

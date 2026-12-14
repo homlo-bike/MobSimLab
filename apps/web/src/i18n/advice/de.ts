@@ -41,7 +41,7 @@ export const adviceDe = {
     "{line}: Verspätungen schaukeln sich auf und betragen am Ende des Zeitraums im Mittel noch {late}",
   "advice.cap.pileUpFix":
     "Planen Sie mehr Pufferzeit an den Endbahnhöfen ein oder fahren Sie etwas seltener, damit ein verspäteter Zug nicht den nächsten aufhält.",
-  "advice.cap.full": "{line}: Die Fahrzeuge sind von {from} bis {to} zu {share} ausgelastet, {time}",
+  "advice.cap.full": "{line}: Die Nachfrage beträgt von {from} bis {to} {share} der Plätze, {time}",
   "advice.cap.fullMore":
     "{left} Fahrgäste bleiben über den Zeitraum zurück. Die Strecke erlaubt bis zu {n} Züge pro Stunde und Richtung: Fahren Sie öfter oder setzen Sie längere Züge ein.",
   "advice.cap.fullLonger":
