@@ -309,7 +309,8 @@ function registerChatTools(h: RunToolHost, actor: ProjectActor, chat: AgentChatS
           const all = page.messages;
           // After an id the page runs oldest first from it; otherwise it ends with the newest (or before_id).
           const messages = after ? all.slice(0, count) : all.slice(-count);
-          const moreAfter = after ? all.length > count : false;
+          // The page holds at most 200 messages after the id, so newer ones may remain past a full page too.
+          const moreAfter = after ? all.length > count || page.hasNewer === true : false;
           const older = !after && (all.length > count || page.hasOlder);
           const forMe = messages.some((m) => (m.author === "person" && m.mine) || m.toReader);
           if (forMe || Date.now() >= deadline || signal?.aborted) {

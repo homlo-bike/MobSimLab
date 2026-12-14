@@ -527,3 +527,42 @@ fn walk_paths_follow_the_streets_in_walking_order() {
     // Too long for the limit.
     assert!(g.walk_paths(a, &[b], true, 60.0, &s)[0].is_none());
 }
+
+#[test]
+fn spacing_measures_each_piece_at_its_own_latitude() {
+    // A line from 33° N up to 36° N, then 1° east: the east piece is measured at 36° N, not at the first stop's
+    // latitude, as validate_scenario measures it.
+    let at = |id: &str, lon: f64, lat: f64| StopPoint {
+        id: id.into(),
+        lon,
+        lat,
+    };
+    let stops = vec![
+        at("A", 36.0, 33.0),
+        at("B", 36.0, 36.0),
+        at("C", 37.0, 36.0),
+    ];
+    let east = 111_195.08 * 36.0_f64.to_radians().cos();
+    for route in [None, Some(vec![[36.0, 33.0], [36.0, 36.0], [37.0, 36.0]])] {
+        let r = stop_spacing(
+            &SpacingRequest {
+                stops: stops.clone(),
+                route,
+                guidance_m: None,
+                settings: WalkSettings::default(),
+            },
+            None,
+        );
+        assert!(
+            (r.segments[0].along_m - 333_585.0).abs() <= 1.0,
+            "{}",
+            r.segments[0].along_m
+        );
+        assert!(
+            (r.segments[1].along_m - east).abs() <= 1.0,
+            "{}",
+            r.segments[1].along_m
+        );
+        assert!((r.segments[1].straight_m - east).abs() <= 1.0);
+    }
+}

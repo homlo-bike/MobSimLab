@@ -2200,6 +2200,8 @@ export interface StreetLineAsk {
   lastMin?: number;
   /** The shared road depot: a depot's id or name, "auto" (the closest the vehicle fits) or "none". */
   depot?: string;
+  /** The line's notes (reasoning, sources); "" removes them. */
+  note?: string;
 }
 
 /** What a street line change gives: the whole new document to save, and the line as routed. */
@@ -2337,6 +2339,7 @@ export async function streetLineChange(
     line = {
       id: newLineId(),
       name: ask.name?.trim() || `Line ${doc.lines.length + 1}`,
+      ...(ask.note?.trim() ? { note: ask.note.trim() } : {}),
       ...(ask.color !== undefined
         ? { color: ask.color }
         : { color: nextLineColor(doc.lines.map((l) => l.color)) }),
@@ -2379,6 +2382,10 @@ export async function streetLineChange(
       },
       ...(points ? { points, depotStops: {} } : {}),
     };
+    if (ask.note !== undefined) {
+      if (ask.note.trim()) line.note = ask.note.trim();
+      else delete line.note;
+    }
     if (reroute) delete line.routedWith;
     doc.lines[at] = line;
   }

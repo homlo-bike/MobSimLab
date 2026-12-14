@@ -37,4 +37,9 @@ describe("notes on a station, track or switch (#325)", () => {
     unmount();
     expect(seen.mock.calls).toEqual([["Check the bridge clearance"]]);
   });
+
+  it("shows a note it may not change as read only", () => {
+    render(<Notes value="From the 2023 census" readOnly onChange={vi.fn()} />);
+    expect((screen.getByLabelText("Notes") as HTMLTextAreaElement).readOnly).toBe(true);
+  });
 });

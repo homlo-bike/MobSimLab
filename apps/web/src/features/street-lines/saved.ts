@@ -36,6 +36,8 @@ export interface SavedStreetLine {
   /** Stable id, so comments stay on the line when lines before it are deleted; absent on lines saved before ids. */
   id?: string;
   name: string;
+  /** The planner's notes on the line (reasoning, sources); not used in calculations. Absent: none. */
+  note?: string;
   /** The line's own colour (#rrggbb) on the map, the schematic and in the legends; absent: its mode's colour. */
   color?: string | null;
   profile: VehicleProfile;

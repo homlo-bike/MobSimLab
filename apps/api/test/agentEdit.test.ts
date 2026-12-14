@@ -209,8 +209,22 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
       };
     }),
     streetLineChange: vi.fn(
-      async (_a: unknown, id: string, ask: { action: string; line?: string }, base: number | null) => {
+      async (
+        _a: unknown,
+        id: string,
+        ask: { action: string; line?: string },
+        base: number | null,
+        dryRun = false,
+      ) => {
         known(id);
+        if (dryRun)
+          return {
+            version: 3,
+            updatedAt: "2026-12-08T08:00:00.000Z",
+            line: { id: "l1", name: "Ring", mode: "bus", stops: 3 },
+            checks: [{ severity: "error", text: "After point 2: no legal path" }],
+            unrouted: { legs: 2, depotRuns: 0, straightM: 900 },
+          };
         if (base !== 3)
           throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
         if (ask.line === "Nope")
@@ -481,6 +495,36 @@ describe("street line tools", () => {
     const removed = await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "Ring" });
     expect(removed.json.line).toBeUndefined();
     expect(removed.json.note).toContain("Removed");
+  });
+
+  it("check a line without saving it, and keep notes with it", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const tried = await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 1,
+      points,
+      dry_run: true,
+      note: "Feeder to T1; stops from the 2024 survey",
+    });
+    expect(tried.isError).toBe(false);
+    expect(tried.json).toMatchObject({ saved: false, dry_run: true, version: 3, unrouted: { legs: 2 } });
+    expect(tried.json.note).toContain("Not saved: a dry run. 2 legs could not be routed");
+    const [, , ask, , dry] = projectRuns.streetLineChange.mock.calls[0]!;
+    expect(ask).toMatchObject({ action: "add", note: "Feeder to T1; stops from the 2024 survey" });
+    expect(dry).toBe(true);
+    const saved = await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "Ring",
+      note: "",
+    });
+    expect(saved.json.saved).toBe(true);
+    expect(projectRuns.streetLineChange.mock.calls[1]![2]).toEqual({
+      action: "change",
+      line: "Ring",
+      note: "",
+    });
+    expect(projectRuns.streetLineChange.mock.calls[1]![4]).toBe(false);
   });
 
   it("refuse a stale version, an unknown line and a line of one point", async () => {
@@ -837,8 +881,14 @@ describe("GIS tools: corridors, regions and zone values", () => {
       name: "Old town",
       ring,
       values: { landUse: "mixed", jobs: 1200 },
+      note: "Jobs from the 2023 census",
     });
-    expect(a.json).toMatchObject({ saved: true, kind: "regions", version: 1, region: { name: "Old town" } });
+    expect(a.json).toMatchObject({
+      saved: true,
+      kind: "regions",
+      version: 1,
+      region: { name: "Old town", note: "Jobs from the 2023 census" },
+    });
     const saved = store.regions!.doc as Loose;
     expect(saved.regions[0]).toMatchObject({ source: "drawn", values: { landUse: "mixed", jobs: 1200 } });
     expect(saved.regions[0].ring).toHaveLength(4);
@@ -849,15 +899,23 @@ describe("GIS tools: corridors, regions and zone values", () => {
       values: { jobs: null, populationDensity: 8000 },
     });
     expect(c.json.region.values).toEqual({ landUse: "mixed", populationDensity: 8000 });
+    expect(c.json.region.note).toBe("Jobs from the 2023 census");
+    const cleared = await call("change_region", {
+      project_id: PROJECT,
+      base_version: 2,
+      region: "old town",
+      note: "",
+    });
+    expect(cleared.json.region.note).toBeNull();
     expect(
-      (await call("change_region", { project_id: PROJECT, base_version: 2, region: "nowhere", name: "x" }))
+      (await call("change_region", { project_id: PROJECT, base_version: 3, region: "nowhere", name: "x" }))
         .text,
     ).toContain("no region nowhere");
     expect(
       (await call("remove_region", { project_id: PROJECT, base_version: 1, region: "Old town" })).text,
     ).toContain("nothing was saved");
-    const r = await call("remove_region", { project_id: PROJECT, base_version: 2, region: "Old town" });
-    expect(r.json.version).toBe(3);
+    const r = await call("remove_region", { project_id: PROJECT, base_version: 3, region: "Old town" });
+    expect(r.json.version).toBe(4);
     expect((store.regions!.doc as Loose).regions).toEqual([]);
   });
 

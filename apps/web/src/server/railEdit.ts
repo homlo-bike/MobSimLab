@@ -81,7 +81,8 @@ import type {
 import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
 
 /** One end of a track an agent draws: a station (the end facing the track), or a point on the map. */
-export type TrackEndAsk = { station: number } | { lonlat: LonLat } | { switch: number; leg?: number };
+export type TrackEndAsk =
+  { station: number; station_tracks?: number[] } | { lonlat: LonLat } | { switch: number; leg?: number };
 
 /** The properties of a track an agent may set. */
 export interface TrackProps {
@@ -152,7 +153,14 @@ export type RailEditAsk =
   | ({ action: "add_station"; lonlat: LonLat; network_mode?: RailMode } & StationProps)
   | ({ action: "change_station"; station: number } & StationProps)
   | ({ action: "add_track"; from: TrackEndAsk; to: TrackEndAsk; via?: LonLat[] } & TrackProps)
-  | ({ action: "change_track"; track: number; via?: LonLat[]; corners?: CornerAsk[] } & TrackProps)
+  | ({
+      action: "change_track";
+      track: number;
+      via?: LonLat[];
+      corners?: CornerAsk[];
+      start_station_tracks?: number[];
+      end_station_tracks?: number[];
+    } & TrackProps)
   | { action: "remove"; id: number }
   | { action: "add_switch"; kind: SwitchKind; near: LonLat; element?: string; side?: 1 | -1; note?: string }
   | {
@@ -668,6 +676,45 @@ export async function railwayChange(
           const s = station(end.station);
           return [s.x, s.y];
         };
+        // The station tracks an agent named (numbered from 1, as the railway's findings number them), at the
+        // station end facing where the track comes from.
+        const chosenTracks = (
+          s: { id: number; name: string },
+          wanted: number[],
+          toward: [number, number],
+          not: Anchor | null,
+        ): Anchor => {
+          const want = [...wanted].sort((a, b) => a - b).map((n) => n - 1);
+          if (want.length !== tracks)
+            throw new Error(
+              `a ${tracks === 2 ? "double" : "single"} track joins ${tracks === 2 ? "two adjacent station tracks" : "one station track"}; station_tracks names ${wanted.length}`,
+            );
+          const atStation = conns.filter(
+            (c) => c.anchor.type === "station" && c.anchor.station === s.id && c.tracks === tracks,
+          );
+          const fit = atStation.filter(
+            (c) =>
+              c.anchor.type === "station" &&
+              [...c.anchor.tracks].sort((a, b) => a - b).join(",") === want.join(",") &&
+              !(not && sameAnchor(c.anchor, not)),
+          );
+          const options = [
+            ...new Set(
+              atStation.map((c) =>
+                c.anchor.type === "station" ? c.anchor.tracks.map((k) => k + 1).join(" and ") : "",
+              ),
+            ),
+          ];
+          if (!fit.length)
+            throw new Error(
+              `station ${s.id} ${s.name} has no ${tracks === 2 ? "pair of adjacent station tracks" : "station track"} ${wanted.join(" and ")} to join; it has ${options.join("; ") || "none"} for a ${tracks === 2 ? "double" : "single"} track`,
+            );
+          const d = (c: (typeof fit)[number]) => {
+            const [x, y] = local(c.lonlat);
+            return Math.hypot(x - toward[0], y - toward[1]);
+          };
+          return fit.reduce((a, b) => (d(b) < d(a) ? b : a)).anchor;
+        };
         const anchorAt = (end: TrackEndAsk, toward: [number, number], not: Anchor | null): Anchor => {
           if ("lonlat" in end) {
             const [x, y] = local(end.lonlat);
@@ -675,6 +722,7 @@ export async function railwayChange(
           }
           if ("switch" in end) return switchAnchor(end);
           const s = station(end.station);
+          if (end.station_tracks) return chosenTracks(s, end.station_tracks, toward, not);
           const hits = conns
             .filter(
               (c) =>
@@ -734,10 +782,52 @@ export async function railwayChange(
             level: c.level ?? ask.level ?? old.level,
           };
         });
+        // Join an end at a station to other station tracks of the same station end (numbered from 1).
+        const rejoin = <A extends Anchor | null>(
+          a: A,
+          wanted: number[] | undefined,
+          which: string,
+        ): A | Anchor => {
+          if (!wanted) return a;
+          if (!a || a.type !== "station")
+            throw new Error(`${which}_station_tracks: the track's ${which} is not at a station`);
+          const want = [...wanted].sort((x, y) => x - y).map((n) => n - 1);
+          const count = ask.tracks ?? old.tracks;
+          if (want.length !== count)
+            throw new Error(
+              `a ${count === 2 ? "double" : "single"} track joins ${count === 2 ? "two adjacent station tracks" : "one station track"}; ${which}_station_tracks names ${wanted.length}`,
+            );
+          const conns = e
+            .build(doc, null)
+            .connections.filter(
+              (c) => c.anchor.type === "station" && c.anchor.station === a.station && c.anchor.end === a.end,
+            );
+          const fit = conns.find(
+            (c) =>
+              c.anchor.type === "station" &&
+              c.tracks === count &&
+              [...c.anchor.tracks].sort((x, y) => x - y).join(",") === want.join(","),
+          );
+          if (!fit) {
+            const options = conns
+              .filter((c) => c.tracks === count && c.anchor.type === "station")
+              .map((c) =>
+                c.anchor.type === "station" ? c.anchor.tracks.map((k) => k + 1).join(" and ") : "",
+              );
+            throw new Error(
+              `station ${a.station} has no ${count === 2 ? "pair of adjacent station tracks" : "station track"} ${wanted.join(" and ")} at this end; it has ${[...new Set(options)].join("; ") || "none"}`,
+            );
+          }
+          return fit.anchor;
+        };
+        const start = rejoin(old.start, ask.start_station_tracks, "start");
+        const finish = rejoin(old.end, ask.end_station_tracks, "end");
         doc = update(doc, "tracks", ask.track, (t) => ({
           ...setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>),
           ...(ask.via ? { points: points(ask.via, ask.level ?? old.level) } : {}),
           ...(corners ? { points: corners } : {}),
+          start,
+          end: finish,
         }));
         made = ask.track;
         break;

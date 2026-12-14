@@ -43,6 +43,8 @@ export interface Region {
   /** OpenStreetMap id (`r123`, `w456`) of an imported area. */
   osmId?: string;
   values: RegionValues;
+  /** The planner's notes (reasoning, the sources of its values); not used in calculations. */
+  note?: string;
 }
 
 /** The drawing kind `regions`. */

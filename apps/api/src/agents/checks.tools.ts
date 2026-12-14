@@ -36,7 +36,8 @@ export function registerChecksTools(h: RunToolHost, d: ChecksToolDeps): void {
         "(found_as gives the tool's own). The answer also lists the rules for the project's modes with their " +
         "setting, guideline citation and sources. Use line for one street line; swept also checks street lines' " +
         "swept paths at their turns and stops, which loads street tiles (best with line). Change the settings " +
-        "with set_project_values' checks.",
+        "with set_project_values' checks. A street line finding's point is the point's position in the line's points, " +
+        "counted from 0 as read_project_data's path counts; the finding's text counts points from 1, as the panel does.",
       inputSchema: {
         project_id: projectId,
         parts: z

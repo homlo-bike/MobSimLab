@@ -95,7 +95,17 @@ type Region = {
   source: "drawn" | "osm";
   osmId?: string;
   values: Record<string, unknown>;
+  /** The planner's notes (reasoning, sources); not used in calculations. */
+  note?: string;
 };
+
+/** A region's notes, as the agent gives them. */
+export const regionNote = z
+  .string()
+  .max(2000)
+  .describe(
+    "your notes on this region (reasoning, the sources of its values), shown with the region in GIS → Regions; not used in calculations; an empty text removes them",
+  );
 
 /** Purpose: register the GIS tools. */
 export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
@@ -293,6 +303,7 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
         name: z.string().trim().min(1).max(200),
         ring: z.array(lonlat).min(3).max(2000).describe("the corners [longitude, latitude] in order"),
         values: regionValues.optional(),
+        note: regionNote.optional(),
       },
       annotations: write,
     },
@@ -304,6 +315,7 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
         name: string;
         ring: [number, number][];
         values?: Record<string, unknown>;
+        note?: string;
       }) => {
         const region: Region = {
           id: `rg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
@@ -311,6 +323,7 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
           ring: closed(a.ring),
           source: "drawn",
           values: patched({}, a.values ?? {}),
+          ...(a.note?.trim() ? { note: a.note.trim() } : {}),
         };
         const r = await saveFrom<{ regions: Region[] }>(
           "add_region",
@@ -323,7 +336,10 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
             return { ...(doc ?? {}), regions: [...regions, region] };
           },
         );
-        return { ...r, region: { id: region.id, name: region.name, values: region.values } };
+        return {
+          ...r,
+          region: { id: region.id, name: region.name, values: region.values, note: region.note ?? null },
+        };
       },
     ),
   );
@@ -333,7 +349,7 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
     {
       title: "Change region",
       description:
-        "Change a region's name, outline or values, as the region's form does: values given replace those " +
+        "Change a region's name, outline, values or notes, as the region's form does: values given replace those " +
         "kept, null clears one (the sourced data is used again), values left out stay. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
@@ -342,6 +358,7 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
         name: z.string().trim().min(1).max(200).optional(),
         ring: z.array(lonlat).min(3).max(2000).optional(),
         values: regionValues.optional(),
+        note: regionNote.optional(),
       },
       annotations: { ...write, idempotentHint: true },
     },
@@ -354,8 +371,10 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
         name?: string;
         ring?: [number, number][];
         values?: Record<string, unknown>;
+        note?: string;
       }) => {
-        if (a.name === undefined && !a.ring && !a.values) throw new GisToolError("nothing to change");
+        if (a.name === undefined && !a.ring && !a.values && a.note === undefined)
+          throw new GisToolError("nothing to change");
         let changed: Region | null = null;
         const r = await saveFrom<{ regions: Region[] }>(
           "change_region",
@@ -372,12 +391,19 @@ export function registerGisTools(h: RunToolHost, d: GisToolDeps): void {
               ...(a.ring ? { ring: closed(a.ring) } : {}),
               values: patched(old.values ?? {}, a.values ?? {}),
             };
+            if (a.note !== undefined) {
+              if (a.note.trim()) changed.note = a.note.trim();
+              else delete changed.note;
+            }
             regions[at] = changed;
             return { ...(doc ?? {}), regions };
           },
         );
         const c = changed as Region | null;
-        return { ...r, region: c && { id: c.id, name: c.name, source: c.source, values: c.values } };
+        return {
+          ...r,
+          region: c && { id: c.id, name: c.name, source: c.source, values: c.values, note: c.note ?? null },
+        };
       },
     ),
   );

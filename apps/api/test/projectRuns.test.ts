@@ -768,6 +768,29 @@ describe.skipIf(!projectRunsBuilt())("street lines an agent adds, changes and re
     expect(r.unrouted).toBeNull();
   });
 
+  it("keeps an agent's notes with a line, and removes them with an empty text", async () => {
+    const added = await buildInThread<Done & { doc: { lines: { note?: string }[] } }>(
+      "streetLineChange",
+      [
+        { "street-lines": null, preferences: null },
+        { action: "add", name: "Ring", points, note: " Feeder to T1 " },
+      ],
+      streets([]),
+    );
+    expect(added.doc.lines[0]!.note).toBe("Feeder to T1");
+    const asked: string[] = [];
+    const cleared = await buildInThread<Done & { doc: { lines: { note?: string }[] } }>(
+      "streetLineChange",
+      [
+        { "street-lines": added.doc, preferences: null },
+        { action: "change", line: "Ring", note: "" },
+      ],
+      streets(asked),
+    );
+    expect(cleared.doc.lines[0]!.note).toBeUndefined();
+    expect(asked).toEqual([]);
+  });
+
   it("changes a line's timetable without routing it again, and its points with routing", async () => {
     const added = await buildInThread<Done>(
       "streetLineChange",
@@ -942,6 +965,62 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
     // A double-track terminus with no crossover: the tool's error, about the new station.
     expect(tr.findings[0]).toMatchObject({ severity: "error", element: qadam.id });
     expect(tr.findings[0]!.text).toContain("no crossover");
+  });
+
+  it("joins the station tracks an agent names, and moves a track's end to others", async () => {
+    const docs = exampleDocs();
+    const st = await edit(docs, {
+      action: "add_station",
+      name: "Qadam",
+      lonlat: [36.3006, 33.4788],
+      rotation_deg: 90,
+      side_platforms: 2,
+      island_platforms: 1,
+    });
+    type End = { type: string; station?: number; end?: number; tracks?: number[] };
+    const siding = await edit(
+      { ...docs, railway: st.doc },
+      {
+        action: "add_track",
+        from: { station: st.made, station_tracks: [4] },
+        to: { lonlat: [36.3006, 33.4745] },
+        tracks: 1,
+        use: "storage",
+      },
+    );
+    const t = siding.doc.tracks.find((x) => x.id === siding.made)!;
+    expect(t.start as End).toMatchObject({ type: "station", station: st.made, end: 0, tracks: [3] });
+    const moved = await edit(
+      { ...docs, railway: siding.doc },
+      { action: "change_track", track: siding.made, start_station_tracks: [1] },
+    );
+    expect(moved.doc.tracks.find((x) => x.id === siding.made)!.start as End).toMatchObject({
+      station: st.made,
+      end: 0,
+      tracks: [0],
+    });
+    await expect(
+      edit(
+        { ...docs, railway: siding.doc },
+        { action: "change_track", track: siding.made, start_station_tracks: [9] },
+      ),
+    ).rejects.toThrow(/no station track 9 at this end; it has 1; 2; 3; 4/);
+    await expect(
+      edit(
+        { ...docs, railway: st.doc },
+        {
+          action: "add_track",
+          from: { station: st.made, station_tracks: [2] },
+          to: { lonlat: [36.3006, 33.4745] },
+        },
+      ),
+    ).rejects.toThrow("a double track joins two adjacent station tracks");
+    await expect(
+      edit(
+        { ...docs, railway: siding.doc },
+        { action: "change_track", track: siding.made, end_station_tracks: [1] },
+      ),
+    ).rejects.toThrow("the track's end is not at a station");
   });
 
   it("adds, changes and removes a service line, and says what the timetables need", async () => {
@@ -1733,6 +1812,20 @@ describe.skipIf(!projectRunsBuilt())("the design checks an agent reads", () => {
       found_as: "warning",
     });
     expect(error.findings[0]!.rule).toBe("line_directness");
+  });
+
+  it("names a street line finding's point by its position in the line, not the engine's point id", async () => {
+    const lines = (await ring()) as unknown as {
+      lines: { view: { points: Record<string, unknown>[] } }[];
+    };
+    const pts = lines.lines[0]!.view.points;
+    // Points added in the street line tool keep their ids, so ids no longer follow the positions.
+    pts.forEach((p, i) => Object.assign(p, { id: 100 + (pts.length - i) }));
+    Object.assign(pts[1]!, { status: "warning", message: "The stop is close to a junction" });
+    const r = await check({ "street-lines": lines, preferences: null }, {});
+    const f = r.findings.find((x) => x.text.includes("close to a junction")) as Finding & { point?: number };
+    expect(f.point).toBe(1);
+    expect(f.text).toContain("2");
   });
 
   it("checks stop spacing against the project's own range of the line's mode", async () => {

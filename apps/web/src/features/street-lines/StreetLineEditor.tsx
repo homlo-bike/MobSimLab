@@ -348,6 +348,8 @@ export function StreetLineEditor({
   const [timing, setTiming] = useState<Timing>(fullTiming(initial?.timing));
   const [vehicle, setVehicle] = useState<string | null>(vehicleById(initial?.vehicle)?.id ?? null);
   const [lineName, setLineName] = useState(initial?.name ?? defaultName ?? tNow("street.defaultName"));
+  // The planner's or an agent's notes on the line, kept with it on every save.
+  const [lineNote, setLineNote] = useState<string | undefined>(initial?.note);
   // The line's own colour; absent (a line saved before lines had colours, no default given): its mode's.
   const [lineColor, setOwnColor] = useState<string | null>(initial?.color ?? defaultColor ?? null);
   const [brtLayout, setBrtLayout] = useState<BrtLayout>(initial?.brt ?? {});
@@ -1253,6 +1255,7 @@ export function StreetLineEditor({
     profile && rules
       ? {
           name: lineName,
+          ...(lineNote ? { note: lineNote } : {}),
           ...(lineColor ? { color: lineColor } : {}),
           ...(profile.mode === "brt" && Object.keys(brtLayout).length ? { brt: brtLayout } : {}),
           profile,
@@ -1388,6 +1391,7 @@ export function StreetLineEditor({
 
   const actions: PanelActions = {
     setName: setLineName,
+    setNote: setLineNote,
     setColor: setOwnColor,
     setBrtLayout,
     setPointFeatures: (id, f) => setStopFeatures((m) => ({ ...m, [id]: f })),
@@ -1459,6 +1463,7 @@ export function StreetLineEditor({
   const sidePanel = profile && rules && (
     <LinePanel
       lineName={lineName}
+      {...(lineNote ? { lineNote } : {})}
       lineColor={color}
       brtLayout={brtLayout}
       view={view}

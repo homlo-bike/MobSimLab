@@ -171,7 +171,13 @@ describe("agent connection settings", () => {
     const ro = listed.find((p: { id: string }) => p.id === readOnly);
     expect(ro.agent_access).toBe("read");
     expect(ro.can_start_runs).toBe(false);
-    expect((await tool(a.token, "get_project", { project_id: readOnly })).error).toBe(false);
+    const roProject = await tool(a.token, "get_project", { project_id: readOnly });
+    expect(roProject.error).toBe(false);
+    expect(roProject.json.project.agent_access).toBe("read");
+    expect(roProject.json.project.can_start_runs).toBe(false);
+    expect((await tool(a.token, "get_project", { project_id: open })).json.project.agent_access).toBe(
+      "write",
+    );
     const elsewhere = await tool(a.token, "get_project", { project_id: other });
     expect(elsewhere.error).toBe(true);
     expect(elsewhere.text).toBe(OTHER_PROJECT);

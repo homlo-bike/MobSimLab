@@ -98,6 +98,8 @@ export interface StreetLineAsk {
   firstMin?: number;
   lastMin?: number;
   depot?: string;
+  /** The line's notes (reasoning, sources); "" removes them. */
+  note?: string;
 }
 
 /** The line a street line change gives (apps/web/src/server/projectRuns.ts `StreetLineDone`). */
@@ -108,10 +110,10 @@ export interface StreetLineDone {
   unrouted: { legs: number; depotRuns: number; straightM: number } | null;
 }
 
-/** A street line change as saved. */
+/** A street line change as saved (for a dry run: the version and time of the street lines as they stay). */
 export interface StreetLineSaved {
-  version: number;
-  updatedAt: string;
+  version: number | null;
+  updatedAt: string | null;
   line: StreetLineDone["line"];
   checks: StreetLineDone["checks"];
   unrouted: StreetLineDone["unrouted"];
@@ -1233,8 +1235,9 @@ export class ProjectRunsService {
    * `streetLineChange`: the mode's vehicle, the project's street rules, the points routed on the streets by the
    * tool's engine), and save the project's street lines.
    * Inputs: the caller (Owner or Editor, with the agent acting for them), the project, the change, and the version
-   * of the street lines the caller read (null when none were saved).
-   * Output: the saved version, the line as routed and the tool's checks of it.
+   * of the street lines the caller read (null when none were saved); `dryRun` routes and checks the change and
+   * saves nothing (the version is not compared then).
+   * Output: the saved version (a dry run: the version as it stays), the line as routed and the tool's checks of it.
    * Throws: the projects service's refusal (404, 403, 409 when someone saved first); 400 when the change could
    * not be made; 503 when the bundle is missing.
    */
@@ -1243,11 +1246,12 @@ export class ProjectRunsService {
     projectId: string,
     ask: StreetLineAsk,
     baseVersion: number | null,
+    dryRun = false,
   ): Promise<StreetLineSaved> {
     await this.projects.access(actor, projectId, "edit");
     const all = await this.projects.drawings(actor, projectId);
     const have = all["street-lines"]?.version ?? null;
-    if (have !== baseVersion)
+    if (!dryRun && have !== baseVersion)
       throw new ConflictException({
         message: "someone else saved this drawing since you opened it",
         current: have,
@@ -1269,6 +1273,15 @@ export class ProjectRunsService {
     const doc = DRAWING_KINDS["street-lines"].schema.parse(done.doc);
     if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
       throw new BadRequestException("the drawing is too large to save");
+    // A dry run routes and checks the line as a save would, and saves nothing.
+    if (dryRun)
+      return {
+        version: have,
+        updatedAt: all["street-lines"]?.updatedAt ?? null,
+        line: done.line,
+        checks: done.checks,
+        unrouted: done.unrouted,
+      };
     const saved = await this.projects.saveDrawing(actor, projectId, "street-lines", doc, baseVersion);
     return {
       version: saved.version,

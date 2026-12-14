@@ -196,9 +196,12 @@ export const NOTE_MAX = 4000;
 export function Notes({
   value,
   onChange,
+  readOnly = false,
 }: {
   value: string | undefined;
   onChange: (v: string | undefined) => void;
+  /** Shown but not changed (a member who may only look). */
+  readOnly?: boolean;
 }) {
   const { t } = useI18n();
   const id = useId();
@@ -225,6 +228,7 @@ export function Notes({
         maxLength={NOTE_MAX}
         className={`${field} w-full`}
         value={text}
+        readOnly={readOnly}
         onChange={(e) => setTyped({ text: e.target.value, of: stored })}
         onBlur={() => {
           keep();

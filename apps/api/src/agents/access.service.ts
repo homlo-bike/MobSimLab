@@ -3,7 +3,15 @@ import { AnalysisService, type DemandPoint, headwayIn, median, type Period } fro
 import { values } from "./values";
 import { DESTINATION_CATEGORIES, DESTINATION_LIST_VERSION, type DestinationPoint } from "./destinations";
 import { solveMaxCover } from "./mclp";
-import { nearStopsNote, NetworkError, NetworkService } from "./network.service";
+import {
+  boxOfTiles,
+  MAX_TILES,
+  nearStopsNote,
+  NetworkError,
+  NetworkService,
+  walkPieces,
+} from "./network.service";
+import { tilesFor } from "../street-network/street-network.service";
 import { type Mode, type ScenarioDoc } from "./scenario";
 import { newJourneyPlanner } from "./wasm";
 
@@ -214,6 +222,22 @@ export class AccessService {
       throw new NetworkError("Set a study area (set_study_area) or add stops first.");
     const area = this.analysis.studyArea(doc, (minutes / 60) * speed * 1000);
 
+    const reachM = (minutes / 60) * speed * 1000;
+    const profile = o.mode === "cycle" ? "cycle" : "walk";
+    const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
+    // Too many street tiles to load at once (#M005): measure the area in pieces, each loading the streets within
+    // walking reach of its own part, and merge.
+    const areaTiles = tilesFor(area);
+    const pieces =
+      areaTiles.length > MAX_TILES
+        ? walkPieces(
+            area,
+            demandIn ? demandTiles(area, demandIn) : areaTiles,
+            reachM,
+            demandIn ? "" : ", or give demand points",
+          )
+        : null;
+
     let points: DestinationPoint[];
     let source: string;
     if (o.destinations) {
@@ -225,7 +249,10 @@ export class AccessService {
       }));
       source = "the destinations given";
     } else {
-      points = await this.network.destinations(area);
+      points = await this.network.destinations(
+        area,
+        pieces ? unionTiles(pieces.map((p) => p.tiles)) : undefined,
+      );
       source = `OpenStreetMap (© OpenStreetMap contributors, ODbL), destination list ${DESTINATION_LIST_VERSION}`;
     }
     const flat = thin(
@@ -243,37 +270,98 @@ export class AccessService {
       step_free: false,
       max_snap_m: 250,
     };
-    const g = await this.network.walkGraph(area, o.mode === "cycle" ? "cycle" : "walk", doc.project_id);
-    const demandIn = o.demand?.map((d) => ({ lon: d.lon, lat: d.lat, weight: d.weight ?? 1 })) ?? null;
-    const raw = JSON.parse(
-      await g.reach_counts(
-        JSON.stringify({
-          destinations: flat,
-          categories: catIds.length,
-          origins: demandIn,
-          cell_m: 200,
-          study_area: area,
-          limit_s: minutes * 60,
-          settings,
-        }),
-      ),
-    ) as ReachRaw;
+    const reachAsk = (
+      dests: typeof flat,
+      origins: { lon: number; lat: number; weight: number }[] | null,
+      studyArea: [number, number, number, number],
+    ) =>
+      JSON.stringify({
+        destinations: dests,
+        categories: catIds.length,
+        origins,
+        cell_m: 200,
+        study_area: studyArea,
+        limit_s: minutes * 60,
+        settings,
+      });
+    let raw: ReachRaw;
+    let pairs: Pairs;
+    if (!pieces) {
+      const g = await this.network.walkGraph(area, profile, doc.project_id);
+      raw = JSON.parse(await g.reach_counts(reachAsk(flat, demandIn, area))) as ReachRaw;
+      pairs = async (sources) => {
+        const out: Pair[][][] = [];
+        for (const list of sources) out.push(await matrixPairs(g, list, flat, minutes * 60, settings));
+        return out;
+      };
+    } else {
+      raw = {
+        demand_kind: demandIn ? "points" : "street_cells",
+        origins: [],
+        origins_off_network: 0,
+        destinations_off_network: catIds.map(() => 0),
+      };
+      for (const piece of pieces) {
+        const box = boxOfTiles(piece.tiles);
+        const inCore = within(piece.core);
+        const g = await this.network.pieceGraph(piece, profile, doc.project_id);
+        const r = JSON.parse(
+          await g.reach_counts(
+            reachAsk(flat.filter(within(box)), demandIn?.filter(inCore) ?? null, piece.core),
+          ),
+        ) as ReachRaw;
+        raw.origins.push(...r.origins);
+        raw.origins_off_network += r.origins_off_network;
+        // Each destination counts off the network in the piece whose part holds it, not in every piece it is near.
+        const off = JSON.parse(
+          await g.reach_counts(reachAsk(flat.filter(inCore), [], piece.core)),
+        ) as ReachRaw;
+        off.destinations_off_network.forEach((v, i) => (raw.destinations_off_network[i]! += v));
+      }
+      pairs = async (sources) => {
+        const out: Pair[][][] = sources.map((list) => list.map(() => []));
+        for (const piece of pieces) {
+          const inCore = within(piece.core);
+          const here = sources.map((list) => list.flatMap((p, i) => (inCore(p) ? [i] : [])));
+          if (here.every((h) => h.length === 0)) continue;
+          const box = within(boxOfTiles(piece.tiles));
+          const dIdx = flat.flatMap((d, i) => (box(d) ? [i] : []));
+          const g = await this.network.pieceGraph(piece, profile, doc.project_id);
+          for (const [li, idx] of here.entries()) {
+            if (idx.length === 0) continue;
+            const got = await matrixPairs(
+              g,
+              idx.map((i) => sources[li]![i]!),
+              dIdx.map((i) => flat[i]!),
+              minutes * 60,
+              settings,
+            );
+            got.forEach((ps, k) => (out[li]![idx[k]!] = ps.map(([d, c]) => [dIdx[d]!, c] as Pair)));
+          }
+        }
+        return out;
+      };
+    }
     let origins = raw.origins.map((r) => ({ ...r, counts: r.counts as number[] }));
     let transitNote: string | null = null;
     if (o.mode === "walk_transit") {
       const r = await this.withTransit(
         doc,
-        g,
+        pairs,
         flat,
         origins,
         minutes,
-        settings,
         o.window ?? [7 * 3600, 9 * 3600],
         o.stepMin ?? 10,
       );
       origins = r.origins;
       transitNote = r.note;
     }
+    const piecesNote = pieces
+      ? `The area spans ${areaTiles.length} street tiles, more than the ${MAX_TILES} loaded at once, so it was ` +
+        `measured in ${pieces.length} pieces: each counts the origins in its own part and walks into the next part, ` +
+        "so no origin or destination is counted twice."
+      : null;
     const total = origins.reduce((a, r) => a + r.weight, 0);
     const share = (pred: (r: (typeof origins)[number]) => boolean) =>
       total > 0 ? pct(origins.filter(pred).reduce((a, r) => a + r.weight, 0) / total) : 0;
@@ -318,7 +406,9 @@ export class AccessService {
         o.mode === "cycle" ? "analysis.cycle_speed_kmh" : "demand.walk_speed_kmh",
         "walk.crossing_delay_s",
       ],
+      ...(pieces ? { pieces: pieces.length } : {}),
       notes: [
+        ...(piecesNote ? [piecesNote] : []),
         ...(transitNote ? [transitNote] : []),
         ...(flat.length === MAX_DESTINATIONS ? [`destinations thinned to ${MAX_DESTINATIONS}`] : []),
       ],
@@ -347,35 +437,17 @@ export class AccessService {
    */
   private async withTransit(
     doc: ScenarioDoc,
-    g: { matrix(json: string): Promise<string> },
+    pairs: Pairs,
     dests: { category: number; lon: number; lat: number }[],
     walkOrigins: ReachRaw["origins"],
     minutes: number,
-    settings: object,
     window: [number, number],
     stepMin: number,
   ) {
     const limit = minutes * 60;
     const origins = thin(walkOrigins, MAX_TRANSIT_ORIGINS);
     const k = Math.max(0, ...dests.map((d) => d.category)) + 1;
-    const pairs = async (sources: { lon: number; lat: number }[]) => {
-      const m = JSON.parse(
-        await g.matrix(
-          JSON.stringify({
-            sources: sources.map((s) => ({ lon: s.lon, lat: s.lat })),
-            targets: dests.map((d) => ({ lon: d.lon, lat: d.lat })),
-            metric: "time",
-            limit,
-            settings,
-          }),
-        ),
-      ) as MatrixRaw;
-      const out: [number, number][][] = sources.map(() => []);
-      m.from.forEach((s, i) => out[s]!.push([m.to[i]!, m.cost[i]!]));
-      return out;
-    };
-    const fromOrigin = await pairs(origins);
-    const fromStop = await pairs(doc.stops);
+    const [fromOrigin, fromStop] = (await pairs([origins, doc.stops])) as [Pair[][], Pair[][]];
     const p = await newJourneyPlanner(JSON.stringify(this.analysis.timetable(doc)), "{}");
     const stopIndex = new Map(doc.stops.map((s, i) => [s.id, i]));
     const departures: number[] = [];
@@ -433,6 +505,13 @@ export class AccessService {
     const { instance: inst, suggestions_raw: greedyPicks, context, ...report } = greedy;
     void context;
     const limitS = o.timeLimitS ?? 10;
+    // An area measured in pieces has no one covering problem to solve exactly.
+    if ("pieces" in report)
+      return {
+        ...report,
+        solver: "greedy only: the area was measured in pieces, too large for the exact solver",
+        optimal: false,
+      };
     if (!inst || inst.candidates.length === 0)
       return { ...report, solver: "nothing left to cover; no MIP needed", optimal: true };
     const sol = await solveMaxCover(inst, k, limitS);
@@ -483,6 +562,53 @@ function clock(s: number): string {
 }
 
 /** Purpose: keep at most `n` items, evenly spread. */
+/** A destination's index and the walk to it in seconds. */
+type Pair = [number, number];
+/** Purpose: for each list of places, the destinations each place reaches on foot within the limit. */
+type Pairs = (sources: { lon: number; lat: number }[][]) => Promise<Pair[][][]>;
+
+/** Purpose: the walk times from the sources to the targets within the limit, by source (WASM `matrix`). */
+async function matrixPairs(
+  g: { matrix(json: string): Promise<string> },
+  sources: { lon: number; lat: number }[],
+  targets: { lon: number; lat: number }[],
+  limit: number,
+  settings: object,
+): Promise<Pair[][]> {
+  const m = JSON.parse(
+    await g.matrix(
+      JSON.stringify({
+        sources: sources.map((s) => ({ lon: s.lon, lat: s.lat })),
+        targets: targets.map((d) => ({ lon: d.lon, lat: d.lat })),
+        metric: "time",
+        limit,
+        settings,
+      }),
+    ),
+  ) as MatrixRaw;
+  const out: Pair[][] = sources.map(() => []);
+  m.from.forEach((s, i) => out[s]!.push([m.to[i]!, m.cost[i]!]));
+  return out;
+}
+
+/** Purpose: a test of whether a place lies in the [west, south, east, north] box. */
+function within(b: [number, number, number, number]) {
+  return (p: { lon: number; lat: number }) =>
+    p.lon >= b[0] && p.lon <= b[2] && p.lat >= b[1] && p.lat <= b[3];
+}
+
+/** Purpose: the street tiles that hold the demand points inside the area. */
+function demandTiles(area: [number, number, number, number], demand: { lon: number; lat: number }[]) {
+  return unionTiles(demand.filter(within(area)).map((d) => tilesFor([d.lon, d.lat, d.lon, d.lat])));
+}
+
+/** Purpose: the tiles of all the lists, each once, in tile order. */
+function unionTiles(lists: [number, number][][]): [number, number][] {
+  const m = new Map<string, [number, number]>();
+  for (const l of lists) for (const [x, y] of l) m.set(`${x}/${y}`, [x, y]);
+  return [...m.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
 function thin<T>(v: T[], n: number): T[] {
   if (v.length <= n) return v;
   return Array.from({ length: n }, (_, i) => v[Math.floor((i * v.length) / n)]!);

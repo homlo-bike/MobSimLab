@@ -14,6 +14,7 @@ import {
 import { AgentRefusal } from "./raw";
 import { agentFile, type FileFetchOptions, readAgentFile, streamAgentFile } from "./agent-file";
 import type { RunToolHost } from "./run.tools";
+import { regionNote } from "./gis.tools";
 
 /**
  * Agent tools that import data into a project the way the GIS tab does (batch 6): OpenStreetMap and elevation
@@ -600,6 +601,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
                 .describe("share of all residents with a job"),
             })
             .optional(),
+          note: regionNote.optional(),
         },
         annotations: write,
       },
@@ -612,6 +614,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
           wide?: boolean;
           name?: string;
           values?: Record<string, number | string>;
+          note?: string;
         }) => {
           await projects.access(actor, a.project_id, "edit");
           const areas = await areasAt(a.project_id, a.lonlat, a.wide ?? false);
@@ -638,6 +641,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
             source: "osm",
             osmId: area.id,
             values: Object.fromEntries(Object.entries(a.values ?? {}).filter(([, v]) => v !== undefined)),
+            ...(a.note?.trim() ? { note: a.note.trim() } : {}),
           };
           const saved = await projects.saveDrawing(
             as("add_osm_region"),
@@ -654,6 +658,7 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
               osm_id: area.id,
               area_km2: area.areaKm2,
               values: region.values,
+              note: region.note ?? null,
             },
             kind: "regions",
             version: saved.version,

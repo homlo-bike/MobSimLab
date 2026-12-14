@@ -80,7 +80,14 @@ function setup() {
             (!range.after || Number(m.id) > Number(range.after)) &&
             (!range.before || Number(m.id) < Number(range.before)),
         );
-        if (range.after) return { messages: all.slice(0, 200), hasOlder: false, changes: [], now: "" };
+        if (range.after)
+          return {
+            messages: all.slice(0, 200),
+            hasOlder: false,
+            ...(all.length > 200 ? { hasNewer: true } : {}),
+            changes: [],
+            now: "",
+          };
         return { messages: all.slice(-200), hasOlder: all.length > 200, changes: [], now: "" };
       },
     ),
@@ -195,6 +202,21 @@ describe("the agents chat", () => {
     expect(end.messages.map((m) => m.text)).toEqual(["message 7"]);
     expect(end.more_after).toBeUndefined();
     await expect(read({ after_id: "1", before_id: "3" })).rejects.toThrow("not both");
+  });
+
+  it("says more messages remain after a full page read after an id", async () => {
+    const { handlers, add } = setup();
+    for (let i = 1; i <= 250; i++) add("agent", `message ${i}`, { agentName: "Bus" });
+    const read = (a: Record<string, unknown>) =>
+      handlers.get("read_chat_messages")!({ project_id: P, wait_s: 0, ...a }) as Promise<
+        Read & { more_after?: boolean }
+      >;
+    const first = await read({ after_id: "10" });
+    expect(first.messages).toHaveLength(200);
+    expect(first.more_after).toBe(true);
+    const rest = await read({ after_id: first.last_id });
+    expect(rest.messages.map((m) => m.text)[0]).toBe("message 211");
+    expect(rest.more_after).toBeUndefined();
   });
 
   it("marks other members' messages as theirs, not requests, and flags a mention of this session", async () => {
