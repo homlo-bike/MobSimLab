@@ -57,7 +57,15 @@ import {
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
-import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
+import {
+  describeClash,
+  groupOf,
+  normaliseName,
+  placeToPlaceM,
+  renamePlace,
+  STATION_GROUPING_M,
+  uniqueName,
+} from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import {
   drawRail,
@@ -126,6 +134,7 @@ import type { Timetable } from "../journey-planner/types";
 import { useEditHandles } from "./useEditHandles";
 import { useEditorKeys } from "./useEditorKeys";
 import { hintKey, trackHint, type TrackHint } from "./connectionHint";
+import { parallelCorners } from "./parallelBranch";
 import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
@@ -347,6 +356,8 @@ export function RailwayEditor({
   // Catalogue trains the project does not use (Project preferences → Vehicles).
   const vehiclesOff = useVehiclesOff();
   const [ready, setReady] = useState(false);
+  // The OSM rail tool found no OSM import, so its hint says that instead of "the railways are shown" (O25).
+  const [takeoverNoImport, setTakeoverNoImport] = useState(false);
   // A drawing saved with tracks that point at a deleted station is repaired as it opens.
   const [doc, setDocState] = useState<Network | null>(() => (initial ? repairAnchors(initial) : initial));
   // A new drawing's mode: the first rail mode the project plans to use (metro when the plan names none).
@@ -431,6 +442,11 @@ export function RailwayEditor({
     },
     [post, source],
   );
+  // A note that must follow the hint of a tool just chosen: posted once that hint is (child effects run first).
+  const [afterHint, setAfterHint] = useState<{ text: string } | null>(null);
+  useEffect(() => {
+    if (afterHint) setNote(afterHint.text);
+  }, [afterHint, setNote]);
   const [published, setPublished] = useState<Published | null>(null);
   // The last network check of the service lines on the track, for the drawing it was made on.
   const [netCheck, setNetCheck] = useState<NetCheck | null>(null);
@@ -1022,6 +1038,12 @@ export function RailwayEditor({
           end: { type: "free", x: last.x, y: last.y, level: last.level ?? t.level },
         };
       }
+      // A branch from a turnout to a station keeps beside the main line where it curves (O65).
+      if (!t.points.length)
+        t = {
+          ...t,
+          points: parallelCorners(d, t, (a) => (a.type === "free" ? [a.x, a.y] : (connLocal(a)?.p ?? null))),
+        };
       const endC = t.end && t.end.type !== "free" ? connLocal(t.end) : null;
       // A new turnout faces the way its branch goes.
       const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
@@ -1122,7 +1144,9 @@ export function RailwayEditor({
     // palette while drawing used to drop it without a word). Escape is the way to discard it.
     if (t !== "track") {
       // Said, so a click meant for the map under the palette does not end the track unnoticed.
-      if (latest.current.draft?.points.length) setNote(tNow("rail.say.trackFinished"));
+      // After the new tool's hint, as the newest line in Messages: posted at once, it sat under the hint and was
+      // missed (retest 14 Dec, O03).
+      if (latest.current.draft?.points.length) setAfterHint({ text: tNow("rail.say.trackFinished") });
       finishDraft(null);
     }
     // Split works on the tracks selected: only with one or more selected, and it keeps them.
@@ -1414,6 +1438,26 @@ export function RailwayEditor({
       setDoc({ ...doc, stations: doc.stations.map((s) => (members.has(s.id) ? { ...s, name: r.name } : s)) });
       setNote(describeClash(r, stationGroupingM), "warning");
     },
+    namePartners: (id: number) => {
+      if (!doc) return [];
+      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const self = places.find((p) => p.id === `rail:${id}`);
+      if (!self) return [];
+      return groupOf(self.id, places, stationGroupingM)
+        .filter((p) => p.id !== self.id && normaliseName(p.name) === normaliseName(self.name))
+        .map((p) => ({ name: p.name, distanceM: Math.round(placeToPlaceM(self, p)) }))
+        .sort((a, b) => a.distanceM - b.distanceM);
+    },
+    separateStation: (id: number) => {
+      const st = doc?.stations.find((s) => s.id === id);
+      if (!doc || !st) return;
+      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const name = uniqueName(st.name, places, new Set([`rail:${id}`]));
+      setDoc({
+        ...doc,
+        stations: doc.stations.map((s) => (s.id === id ? { ...s, name, separate: true } : s)),
+      });
+    },
     showIssue: (at: LonLat | null, ref: number | null) => {
       if (ref) setSel({ id: ref });
       // Without a place of its own, the check is shown at the station or track it is about.
@@ -1513,11 +1557,21 @@ export function RailwayEditor({
             area={areaRings}
             areaKey={areaKey}
             fetchArea={fetchArea}
+            onNoImport={setTakeoverNoImport}
             onTakeOver={(lines, mode, plan) => {
               const today = new Date().toISOString().slice(0, 10);
               const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
               const r = plan
-                ? takeOverWithPlan(doc, lines, plan, mode, today, osmImport, turnoutFor)
+                ? takeOverWithPlan(
+                    doc,
+                    lines,
+                    plan,
+                    mode,
+                    today,
+                    osmImport,
+                    turnoutFor,
+                    (m) => view.modes[m]?.turnouts ?? view.turnouts,
+                  )
                 : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
               setDoc(r.doc);
               setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
@@ -1593,7 +1647,11 @@ export function RailwayEditor({
 
   // Drawing a new turnout's branch says so, with the way out (Damascus test, B097).
   const hintKeyNow: MessageKey =
-    tool === "track" && branching(draft, branchOf.current) ? "rail.hint.branch" : HINTS[tool];
+    tool === "track" && branching(draft, branchOf.current)
+      ? "rail.hint.branch"
+      : tool === "takeover" && takeoverNoImport
+        ? "rail.takeover.noImport"
+        : HINTS[tool];
 
   return (
     <>

@@ -189,6 +189,8 @@ export const editorsJa = {
   "rail.system": "鉄道システム",
   "rail.station": "駅",
   "rail.stationName": "駅名",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count}線",
   "rail.edges.other": "ホーム {count}面",
   "rail.box": "躯体 {length} × {width}",
@@ -255,6 +257,12 @@ export const editorsJa = {
   "rail.kind.doubleJunction": "複線分岐",
   "rail.positionAlong": "線路上の位置",
   "rail.otherSide": "反対側",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "向きを反転",
   "rail.mirror": "左右反転",
   "rail.diamonds": "ダイヤモンドクロッシング",
@@ -367,6 +375,15 @@ export const editorsJa = {
   "rail.hint.turnout": "線路をクリックして分岐（複線では両渡り分岐）を配置し、分岐線を描きます。",
   "rail.hint.branch":
     "新しい分岐の分岐線を描きます。行き先をクリックし、ダブルクリックで終了します。同じ線路をもう一度クリックすると次の分岐を配置し、Esc で分岐線なしの分岐を残します。",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "単線区間",
   "rail.single.add": "単線区間を追加",
   "rail.single.from": "始点 (m)",
@@ -501,6 +518,10 @@ export const editorsJa = {
   "rail.edit.splitNearEnd": "線路の端に近すぎます。端と駅への接続部から5 m以上離れた位置で分割してください。",
   "rail.edit.splitOnRamp": "高さの異なる区間を結ぶ勾配区間では線路を分割できません。",
   "rail.edit.splitInSwitch": "分岐器や渡り線から5 m以内では線路を分割できません。",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "単線区間から5 m以内では線路を分割できません。",
   "rail.edit.joinNoEnds": "これらの線路は端どうしで接していません。",
   "rail.edit.joinTrackCount": "単線と複線は接続できません。先に両方の線数をそろえてください。",

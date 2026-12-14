@@ -210,6 +210,41 @@ export function structureOf(
   return URBAN.includes(mode) ? "elevated" : "viaduct";
 }
 
+/**
+ * Purpose: a track's stretches by construction type: its levels, with the bridges, viaducts and tunnels the
+ * planner marked on it (B101) in place of what lies under them.
+ * Inputs: the track as built (its level zones, length and mode) and as drawn. Output: the stretches, each with its
+ * construction type and where it begins and ends along the track (m), in order.
+ */
+export function trackStretches(
+  tv: { levels: { from_m: number; to_m: number; level: Level | "ramp" }[]; length_m: number; mode: RailMode },
+  doc: Pick<Track, "level" | "tunnel" | "structure" | "structures">,
+): { category: StructureCategory; from_m: number; to_m: number }[] {
+  const zones = tv.levels.length
+    ? tv.levels
+    : [{ from_m: 0, to_m: tv.length_m, level: doc.level as Level | "ramp" }];
+  let out = zones.map((z) => ({
+    category: structureOf(z.level, doc, tv.mode),
+    from_m: z.from_m,
+    to_m: z.to_m,
+  }));
+  for (const x of doc.structures ?? []) {
+    const a = Math.max(0, Math.min(x.from_m, x.to_m));
+    const b = Math.min(tv.length_m, Math.max(x.from_m, x.to_m));
+    if (!(b > a)) continue;
+    const category: StructureCategory =
+      x.kind === "tunnel" ? structureOf("underground", doc, tv.mode) : x.kind;
+    out = [
+      ...out.flatMap((z) => [
+        ...(z.from_m < a ? [{ ...z, to_m: Math.min(z.to_m, a) }] : []),
+        ...(z.to_m > b ? [{ ...z, from_m: Math.max(z.from_m, b) }] : []),
+      ]),
+      { category, from_m: a, to_m: b },
+    ].sort((p, q) => p.from_m - q.from_m);
+  }
+  return out;
+}
+
 const CIVIL_PARAM: Record<StructureCategory, string> = {
   at_grade: "cost.civil.at_grade_per_km",
   elevated: "cost.civil.elevated_per_km",
@@ -413,11 +448,11 @@ export function estimate(input: EstimateInput): Estimate {
         kind: t(tv.tracks === 2 ? "cost.x.double" : "cost.x.single"),
       });
       const byStructure = new Map<StructureCategory, number>();
-      for (const z of tv.levels) {
-        const s = structureOf(z.level, doc, mode);
-        byStructure.set(s, (byStructure.get(s) ?? 0) + Math.max(0, z.to_m - z.from_m) / 1000);
-      }
-      if (!tv.levels.length) byStructure.set(structureOf(doc.level, doc, mode), tv.length_m / 1000);
+      for (const z of trackStretches(tv, doc))
+        byStructure.set(
+          z.category,
+          (byStructure.get(z.category) ?? 0) + Math.max(0, z.to_m - z.from_m) / 1000,
+        );
       // A track through an existing tunnel, bridge or viaduct pays for refurbishing it, not for a new one. An
       // existing railway's structures exist; at grade, an upgrade rebuilds its formation and curves, and a
       // renewal leaves them as they are.
@@ -552,11 +587,8 @@ export function estimate(input: EstimateInput): Estimate {
         for (const a of [doc.start, doc.end]) if (a?.type === "station") reached.add(a.station);
         const width = v(tv.tracks === 2 ? "cost.land.width_double_m" : "cost.land.width_single_m", tv.mode);
         let km = 0;
-        const levels = tv.levels.length
-          ? tv.levels
-          : [{ from_m: 0, to_m: tv.length_m, level: doc.level as Level | "ramp" }];
-        for (const z of levels) {
-          const st = structureOf(z.level, doc, tv.mode);
+        for (const z of trackStretches(tv, doc)) {
+          const st = z.category;
           if (st === "tbm" || st === "cut_and_cover" || st === "bridge") continue;
           km += Math.max(0, z.to_m - z.from_m) / 1000;
         }

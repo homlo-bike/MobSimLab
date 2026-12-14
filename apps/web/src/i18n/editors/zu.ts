@@ -207,6 +207,8 @@ export const editorsZu = {
   "rail.system": "Uhlelo lukajantshi",
   "rail.station": "Isiteshi",
   "rail.stationName": "Igama lesiteshi",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "ujantshi ongu-{count}",
   "rail.tracksCount.other": "ojantshi abangu-{count}",
   "rail.edges.one": "unqenqema lwepulatifomu olungu-{count}",
@@ -278,6 +280,12 @@ export const editorsZu = {
   "rail.kind.doubleJunction": "Ihlanganiso eliphindwe kabili",
   "rail.positionAlong": "Indawo kujantshi",
   "rail.otherSide": "Olunye uhlangothi",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Phendula isiqondiso",
   "rail.mirror": "Isibuko",
   "rail.diamonds": "Iziwela zedayimane",
@@ -398,6 +406,15 @@ export const editorsZu = {
     "Chofoza ujantshi ukuze ubeke isishintshi (ukuhlangana okuphindwe kabili kujantshi ophindwe kabili), bese udweba igatsha.",
   "rail.hint.branch":
     "Manje dweba igatsha lesishintshi esisha: chofoza lapho liya khona, chofoza kabili ukuqeda. Chofoza ujantshi ofanayo futhi ukuze ubeke esinye isishintshi; u-Esc ugcina isishintshi singenalo igatsha.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Izingxenye zomzila owodwa",
   "rail.single.add": "Engeza ingxenye yomzila owodwa",
   "rail.single.from": "kusuka (m)",
@@ -544,6 +561,10 @@ export const editorsZu = {
   "rail.edit.splitOnRamp": "Ujantshi awukwazi ukuhlukaniswa emthambekeni phakathi kwamazinga.",
   "rail.edit.splitInSwitch":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka kuswishi noma ekuweleni.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Ujantshi awukwazi ukuhlukaniswa ngaphakathi kuka-5 m ukusuka engxenyeni kajantshi oyedwa.",
   "rail.edit.joinNoEnds": "Laba jantshi abahlangani isiphetho nesiphetho.",

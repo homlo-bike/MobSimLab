@@ -68,6 +68,7 @@ function drawLines(map: MapLibreMap, lines: readonly TakeoverLine[] | null, off:
  * (the project and its OSM import),
  * how to read them (null: none), and `onTakeOver` with the chosen lines, the mode and the plan of stations and
  * switches (null: tracks only).
+ * `onNoImport` is told whether the project has no import to read railways from.
  * Side effects: reads the project's railways into the engine; draws the lines on the map while open.
  */
 export function TakeoverPanel({
@@ -78,6 +79,7 @@ export function TakeoverPanel({
   areaKey,
   fetchArea,
   onTakeOver,
+  onNoImport,
 }: {
   map: MapLibreMap | null;
   engine: RailEditorEngine | null;
@@ -86,6 +88,8 @@ export function TakeoverPanel({
   areaKey: string;
   fetchArea: () => Promise<string | null>;
   onTakeOver: (lines: TakeoverLine[], mode: RailMode | null, plan: TakeoverPlan | null) => void;
+  /** Told whether the project has no OSM import to take railways from (true), once that is known. */
+  onNoImport?: (none: boolean) => void;
 }) {
   const { t } = useI18n();
   const [state, setState] = useState<"loading" | "ready" | "none" | { error: string }>("loading");
@@ -119,6 +123,13 @@ export function TakeoverPanel({
       alive = false;
     };
   }, [engine, areaKey, fetchArea]);
+
+  // The editor's hint must not say the railways are shown when there are none to show (O25).
+  const onNoImportRef = useRef(onNoImport);
+  onNoImportRef.current = onNoImport;
+  useEffect(() => {
+    if (state === "none" || state === "ready") onNoImportRef.current?.(state === "none");
+  }, [state]);
 
   // The lines the filter keeps, without those already taken over.
   const taken = useMemo(() => takenWays(doc), [doc]);

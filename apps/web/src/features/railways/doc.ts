@@ -241,6 +241,7 @@ export function stationPlaces(doc: Network, view: RailView | null): NamedPlace[]
             lonlat: sv.lonlat,
             halfLengthM: s.platform_length_m / 2,
             rotationDeg: s.rotation_deg,
+            separate: s.separate,
           },
         ]
       : [];

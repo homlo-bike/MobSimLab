@@ -203,6 +203,8 @@ export const editorsId = {
   "rail.system": "Sistem rel",
   "rail.station": "Stasiun",
   "rail.stationName": "Nama stasiun",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} rel",
   "rail.tracksCount.other": "{count} rel",
   "rail.edges.one": "{count} sisi peron",
@@ -272,6 +274,12 @@ export const editorsId = {
   "rail.kind.doubleJunction": "Percabangan ganda",
   "rail.positionAlong": "Posisi di sepanjang rel",
   "rail.otherSide": "Sisi lain",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Balik",
   "rail.mirror": "Cerminkan",
   "rail.diamonds": "Persilangan rel",
@@ -389,6 +397,15 @@ export const editorsId = {
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
   "rail.hint.branch":
     "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Petak jalur tunggal",
   "rail.single.add": "Tambah petak jalur tunggal",
   "rail.single.from": "dari (m)",
@@ -528,6 +545,10 @@ export const editorsId = {
     "Terlalu dekat dengan ujung jalur: pisahkan minimal 5 m dari ujung dan sambungan stasiun.",
   "rail.edit.splitOnRamp": "Jalur tidak dapat dipisah di tanjakan antar level.",
   "rail.edit.splitInSwitch": "Jalur tidak dapat dipisah dalam jarak 5 m dari wesel atau perlintasan sepur.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Jalur tidak dapat dipisah dalam jarak 5 m dari bagian jalur tunggal.",
   "rail.edit.joinNoEnds": "Jalur-jalur ini tidak bertemu ujung ke ujung.",
   "rail.edit.joinTrackCount":

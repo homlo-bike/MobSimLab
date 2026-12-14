@@ -1704,7 +1704,7 @@ describe("Railway editor", () => {
     expect(screen.getByRole("button", { name: /Station/ }).getAttribute("aria-pressed")).toBe("true");
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     expect(await screen.findByDisplayValue("Riverside")).toBeTruthy();
-    expect(screen.getByText(/2 tracks · 2 platform edges/)).toBeTruthy();
+    expect(await screen.findByText(/2 tracks · 2 platform edges/)).toBeTruthy();
   });
 
   it("rotates a station smoothly: its handle stays while it is dragged round", async () => {
@@ -1799,6 +1799,13 @@ describe("Railway editor", () => {
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     expect(await screen.findByDisplayValue("Harbour")).toBeTruthy();
     expect(consoleText()).toMatch(/one station with the station next to it/);
+    // The panel says which stop it is one interchange with, and can separate it (O54).
+    expect(
+      await screen.findByText(/Shares its name with Harbour \(\d+ m\) as one interchange\./),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Separate" }));
+    expect(await screen.findByDisplayValue("Harbour 2")).toBeTruthy();
+    expect(screen.queryByText(/Shares its name/)).toBeNull();
     // Far from everything and nothing on the map: a fictional name no other stop uses.
     fireEvent.click(screen.getByRole("button", { name: /Station/ }));
     act(() =>
@@ -2042,8 +2049,10 @@ describe("Railway editor", () => {
     const track = saved!.tracks[0]!;
     expect(track.end?.type).toBe("free");
     expect(track.points.length).toBeGreaterThan(0);
-    // And it is said, so the track does not end unnoticed.
+    // And it is said, so the track does not end unnoticed: as the newest line, after the new tool's hint (O03).
     expect(screen.getByText(/The track drawn so far was saved/)).toBeTruthy();
+    const lines = within(screen.getByTestId("message-console")).getAllByRole("listitem");
+    expect(lines.at(-1)!.textContent).toMatch(/The track drawn so far was saved/);
   });
 
   it("does not pile points of a track being drawn on one spot (Syria test, Homs–Hama)", async () => {

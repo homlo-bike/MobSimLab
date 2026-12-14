@@ -207,6 +207,8 @@ export const editorsDe = {
   "rail.system": "Bahnsystem",
   "rail.station": "Station",
   "rail.stationName": "Name der Station",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} Gleis",
   "rail.tracksCount.other": "{count} Gleise",
   "rail.edges.one": "{count} Bahnsteigkante",
@@ -276,6 +278,12 @@ export const editorsDe = {
   "rail.kind.doubleJunction": "Doppelte Abzweigung",
   "rail.positionAlong": "Lage am Gleis",
   "rail.otherSide": "Andere Seite",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Umkehren",
   "rail.mirror": "Spiegeln",
   "rail.diamonds": "Kreuzungen",
@@ -396,6 +404,15 @@ export const editorsDe = {
     "Klicken Sie auf ein Gleis, um eine Weiche zu setzen (doppelte Abzweigung auf zweigleisiger Strecke), und zeichnen Sie dann den Abzweig.",
   "rail.hint.branch":
     "Zeichnen Sie jetzt den Abzweig der neuen Weiche: Klicken Sie, wohin er führt, Doppelklick beendet ihn. Ein Klick auf dasselbe Gleis setzt eine weitere Weiche; Esc behält die Weiche ohne Abzweig.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Eingleisige Abschnitte",
   "rail.single.add": "Eingleisigen Abschnitt hinzufügen",
   "rail.single.from": "von (m)",
@@ -547,6 +564,10 @@ export const editorsDe = {
   "rail.edit.splitOnRamp": "Ein Gleis kann nicht auf einer Rampe zwischen Ebenen geteilt werden.",
   "rail.edit.splitInSwitch":
     "Ein Gleis kann nicht innerhalb von 5 m an einer Weiche oder einem Gleiswechsel geteilt werden.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle":
     "Ein Gleis kann nicht innerhalb von 5 m an einem eingleisigen Abschnitt geteilt werden.",
   "rail.edit.joinNoEnds": "Diese Gleise treffen nicht Ende an Ende.",

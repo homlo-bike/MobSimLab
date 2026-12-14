@@ -233,6 +233,8 @@ export const editorsRu = {
   "rail.system": "Система железной дороги",
   "rail.station": "Станция",
   "rail.stationName": "Название станции",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} путь",
   "rail.tracksCount.few": "{count} пути",
   "rail.tracksCount.many": "{count} путей",
@@ -307,6 +309,12 @@ export const editorsRu = {
   "rail.kind.doubleJunction": "Двухпутное ответвление",
   "rail.positionAlong": "Положение на пути",
   "rail.otherSide": "Другая сторона",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Развернуть",
   "rail.mirror": "Отразить",
   "rail.diamonds": "Глухие пересечения",
@@ -431,6 +439,15 @@ export const editorsRu = {
     "Нажмите на путь, чтобы поставить стрелку (двойное ответвление на двухпутном участке), затем нарисуйте ответвление.",
   "rail.hint.branch":
     "Теперь нарисуйте ответвление новой стрелки: щёлкайте, куда оно идёт, двойной щелчок завершает. Щелчок по тому же пути ставит ещё одну стрелку; Esc оставляет стрелку без ответвления.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Однопутные участки",
   "rail.single.add": "Добавить однопутный участок",
   "rail.single.from": "от (м)",
@@ -572,6 +589,10 @@ export const editorsRu = {
   "rail.edit.splitNearEnd": "Слишком близко к концу пути: делите не ближе 5 м к концам и выходам со станции.",
   "rail.edit.splitOnRamp": "Путь нельзя разделить на рампе между уровнями.",
   "rail.edit.splitInSwitch": "Путь нельзя разделить ближе 5 м к стрелке или съезду.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Путь нельзя разделить ближе 5 м к однопутному участку.",
   "rail.edit.joinNoEnds": "Эти пути не сходятся концами.",
   "rail.edit.joinTrackCount":

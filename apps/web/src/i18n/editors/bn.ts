@@ -203,6 +203,8 @@ export const editorsBn = {
   "rail.system": "রেল ব্যবস্থা",
   "rail.station": "স্টেশন",
   "rail.stationName": "স্টেশনের নাম",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count}টি লাইন",
   "rail.tracksCount.other": "{count}টি লাইন",
   "rail.edges.one": "{count}টি প্ল্যাটফর্ম প্রান্ত",
@@ -271,6 +273,12 @@ export const editorsBn = {
   "rail.kind.doubleJunction": "ডাবল জংশন",
   "rail.positionAlong": "লাইনে অবস্থান",
   "rail.otherSide": "অন্য দিক",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "দিক উল্টান",
   "rail.mirror": "আয়না",
   "rail.diamonds": "ডায়মন্ড ক্রসিং",
@@ -386,6 +394,15 @@ export const editorsBn = {
   "rail.hint.turnout": "টার্নআউট (দ্বৈত লাইনে দ্বৈত জংশন) বসাতে একটি লাইনে ক্লিক করুন, তারপর শাখাটি আঁকুন।",
   "rail.hint.branch":
     "এখন নতুন পয়েন্টের শাখা আঁকুন: যেখানে যায় সেখানে ক্লিক করুন, শেষ করতে ডাবল-ক্লিক করুন। আরেকটি পয়েন্ট বসাতে একই লাইনে আবার ক্লিক করুন; Esc পয়েন্টটি শাখা ছাড়া রাখে।",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "একক-লাইনের অংশ",
   "rail.single.add": "একক-লাইনের অংশ যোগ করুন",
   "rail.single.from": "থেকে (মি)",
@@ -521,6 +538,10 @@ export const editorsBn = {
     "লাইনের প্রান্তের খুব কাছে: প্রান্ত ও স্টেশন সংযোগ থেকে অন্তত 5 মি দূরে ভাগ করুন।",
   "rail.edit.splitOnRamp": "দুই স্তরের মাঝের ঢালে লাইন ভাগ করা যায় না।",
   "rail.edit.splitInSwitch": "পয়েন্ট বা ক্রসওভারের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "একক লাইনের অংশের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
   "rail.edit.joinNoEnds": "এই লাইনগুলো প্রান্তে প্রান্তে মেলে না।",
   "rail.edit.joinTrackCount": "একক লাইন ডাবল লাইনের সঙ্গে যুক্ত করা যায় না। আগে দুটির লাইনসংখ্যা সমান করুন।",

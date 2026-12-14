@@ -69,6 +69,19 @@ describe("outsideDrawings", () => {
     ]);
   });
 
+  it("leaves out tracks taken over from OSM and their stations, kept whole past the edge (O27)", () => {
+    const station = { type: "station", station: 5 };
+    const railway = (osm: boolean) => ({
+      origin: [36.3, 33.5] as [number, number],
+      stations: [{ id: 5, x: 0, y: 150_000 }],
+      tracks: [
+        { points: [{ x: 0, y: 150_000 }], start: station, end: null, ...(osm ? { osm_ways: [7] } : {}) },
+      ],
+    });
+    expect(outsideDrawings({ railway: railway(true) }, area)).toEqual([]);
+    expect(outsideDrawings({ railway: railway(false) }, area)).toEqual([{ kind: "railway", name: "" }]);
+  });
+
   it("counts a point in any of several polygons as inside", () => {
     const two = [...area, square(37.1, 36.2, 0.2)];
     const docs = {

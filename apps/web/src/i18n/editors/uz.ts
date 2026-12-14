@@ -206,6 +206,8 @@ export const editorsUz = {
   "rail.system": "Relsli tizim",
   "rail.station": "Stansiya",
   "rail.stationName": "Stansiya nomi",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} ta yoʻl",
   "rail.tracksCount.other": "{count} ta yoʻl",
   "rail.edges.one": "{count} ta platforma qirrasi",
@@ -274,6 +276,12 @@ export const editorsUz = {
   "rail.kind.doubleJunction": "Ikki yo‘lli tarmoqlanish",
   "rail.positionAlong": "Yoʻldagi joylashuv",
   "rail.otherSide": "Boshqa tomon",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Teskari",
   "rail.mirror": "Oyna",
   "rail.diamonds": "Romb kesishmalar",
@@ -392,6 +400,15 @@ export const editorsUz = {
     "Strelkali oʻtkazgich (ikki yoʻlli liniyada ikki tomonlama tutashma) qoʻyish uchun yoʻlni bosing, keyin tarmoqni chizing.",
   "rail.hint.branch":
     "Endi yangi strelkaning tarmog'ini chizing: u boradigan joyni bosing, tugatish uchun ikki marta bosing. Yana bir strelka qo'yish uchun o'sha yo'lni qayta bosing; Esc strelkani tarmoqsiz qoldiradi.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Bir yo'lli uchastkalar",
   "rail.single.add": "Bir yo'lli uchastka qo'shish",
   "rail.single.from": "dan (m)",
@@ -533,6 +550,10 @@ export const editorsUz = {
     "Yo'l uchiga juda yaqin: uchlar va stansiya ulanishlaridan kamida 5 m uzoqda bo'ling.",
   "rail.edit.splitOnRamp": "Sathlar orasidagi qiyalikda yo'lni bo'lib bo'lmaydi.",
   "rail.edit.splitInSwitch": "Strelka yoki o'tish yo'lidan 5 m ichida yo'lni bo'lib bo'lmaydi.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Yakka yo'lli qismdan 5 m ichida yo'lni bo'lib bo'lmaydi.",
   "rail.edit.joinNoEnds": "Bu yo'llar uchma-uch tutashmaydi.",
   "rail.edit.joinTrackCount":
