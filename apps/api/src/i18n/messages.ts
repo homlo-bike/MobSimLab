@@ -47,6 +47,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.population.draw_project_area_first_project":
     "Draw the project area first (Project preferences, Project area)",
   "api.population.file_empty": "The file is empty",
+  "api.population.only_agent_proposes_import": "Only an agent proposes an import",
+  "api.population.import_proposal_changed": "The proposal changed meanwhile; propose the import again",
   "api.population.only_ready_layer_primary": "Only a ready layer can be primary",
   "api.population.population_layer_not_found": "population layer not found",
   "api.population.info_missing": "info is missing",
