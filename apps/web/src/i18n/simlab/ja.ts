@@ -12,7 +12,7 @@ export const simlabJa: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "車両の競合を数える",
   "simlab.run": "シミュレーションを実行",
   "simlab.noLines": "先に路線を追加してください",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "先にフルシミュレーションを実行してください。",
   "simlab.step": "ステップ {n} / {total}: {step}",
   "simlab.step.calendar": "日の数値",
   "simlab.step.movement": "移動、{day}",

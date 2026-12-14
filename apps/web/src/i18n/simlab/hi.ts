@@ -11,7 +11,7 @@ export const simlabHi: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "वाहन टकराव गिनें",
   "simlab.run": "सिमुलेशन चलाएँ",
   "simlab.noLines": "पहले लाइनें जोड़ें",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "पहले पूरा सिमुलेशन चलाएँ।",
   "simlab.step": "चरण {n} / {total}: {step}",
   "simlab.step.calendar": "दिन के आँकड़े",
   "simlab.step.movement": "गतिविधि, {day}",

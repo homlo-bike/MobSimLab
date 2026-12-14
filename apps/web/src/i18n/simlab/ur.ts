@@ -11,7 +11,7 @@ export const simlabUr: Record<keyof typeof simlabEn, string> = {
   "simlab.check.conflicts": "گاڑیوں کے ٹکراؤ گنیں",
   "simlab.run": "سمیولیشن چلائیں",
   "simlab.noLines": "پہلے لائنیں شامل کریں",
-  "simlab.journeyFirst": "Run a full simulation first.",
+  "simlab.journeyFirst": "پہلے مکمل سمیولیشن چلائیں۔",
   "simlab.step": "مرحلہ {n} از {total}: {step}",
   "simlab.step.calendar": "دن کے اعداد",
   "simlab.step.movement": "نقل و حرکت، {day}",
