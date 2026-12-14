@@ -60,7 +60,7 @@ export function StoryPresenter({
         type="button"
         className="icon-btn absolute top-3 end-3 z-20 bg-white/90 shadow-md"
         aria-label={t("story.stop")}
-        title={`${t("story.stop")} (Esc)`}
+        data-hover-label={`${t("story.stop")} (Esc)`}
         onClick={onClose}
       >
         <CloseIcon />

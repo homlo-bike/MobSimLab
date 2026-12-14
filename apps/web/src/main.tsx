@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { HoverLabel } from "./shell/HoverLabel";
 import { preloadLanguage } from "./i18n/i18n";
 import "./index.css";
 import { logUncaughtErrors } from "./logging/logger";
@@ -27,6 +28,7 @@ void preloadLanguage().then(() =>
   createRoot(root).render(
     <StrictMode>
       <App />
+      <HoverLabel />
     </StrictMode>,
   ),
 );

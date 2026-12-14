@@ -13,7 +13,6 @@ export function HelpMenu({ onTour }: { onTour: () => void }) {
         type="button"
         className="icon-btn"
         aria-label={t("help.menu")}
-        title={t("help.menu")}
         aria-haspopup="menu"
         aria-expanded={Boolean(at)}
         data-tour="help"
