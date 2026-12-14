@@ -1,4 +1,5 @@
 import { Fragment, useContext, useEffect, useMemo } from "react";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -316,11 +317,7 @@ export function AppraisalSection({
       <p className="mt-1 max-w-3xl text-slate-600">
         {t("apr.intro", { draws: result?.draws ?? draws ?? 200 })}
       </p>
-      {!costs && (
-        <p role="status" className="mt-4 text-sm text-slate-500">
-          {t("apr.waiting")}
-        </p>
-      )}
+      <ConsoleBusy label={t("apr.title")} step={costs ? null : t("apr.waiting")} />
       {costs && !lines.length && (
         <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("apr.noLines")}

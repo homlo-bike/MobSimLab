@@ -35,7 +35,7 @@ export const agentChatUz = {
   "agentChat.mentionList": "Eslatish mumkin bo‘lgan odamlar va agentlar",
   "agentChat.sharedTitle": "Loyiha chati",
   "agentChat.sharedHelp":
-    "Agentlar chatining «Hammasi» varag‘i odatda har kimning o‘z agentlari bilan chati. Uni ochsangiz, barcha a’zolar va ularning agentlari uchun bitta chat bo‘ladi va ular bir-birini @ bilan eslatishi mumkin. Odam va uning agenti orasidagi shaxsiy varaqlar shaxsiyligicha qoladi.",
+    "«Hammasi» varag‘ini barcha a’zolar va ularning agentlariga ochadi. Shaxsiy varaqlar shaxsiy bo‘lib qoladi.",
   "agentChat.sharedLabel": "«Hammasi» varag‘ini barcha a’zolar va ularning agentlariga ochish",
   "agentChat.sharedOwners": "Buni faqat loyiha Owner-lari o‘zgartiradi.",
   "agentChat.newMemberNote":

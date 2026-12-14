@@ -239,9 +239,16 @@ export function WaterRouteEditor({
   changed.current = onLineChange;
   const save = useRef(onSave);
   save.current = onSave;
+  // A line opened with nothing drawn is saved only once the planner changes it: opening the tool's tab saved an
+  // empty line (Webtop retest 14 Dec: "Cable car 1").
+  const openedEmpty = useRef(doc.piers.length === 0 ? JSON.stringify(doc) : null);
   useEffect(() => {
     // Until the kit is loaded there is nothing new to say about the line.
     if (!view) return;
+    if (openedEmpty.current !== null) {
+      if (JSON.stringify(doc) === openedEmpty.current) return;
+      openedEmpty.current = null;
+    }
     const saved = waterSaved(doc, view, color, lineId ?? tool.id);
     changed.current?.(saved.line);
     save.current?.(saved);

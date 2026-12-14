@@ -32,8 +32,7 @@ export const agentChatKo = {
   "agentChat.noMatch": "일치하는 메시지가 없습니다.",
   "agentChat.mentionList": "언급할 사람과 에이전트",
   "agentChat.sharedTitle": "프로젝트 채팅",
-  "agentChat.sharedHelp":
-    "에이전트 채팅의 전체 탭은 보통 각자가 자기 에이전트와 나누는 채팅입니다. 열면 모든 구성원과 그 에이전트가 함께 쓰는 채팅이 되어 @로 서로 언급할 수 있습니다. 한 사람과 그 에이전트 사이의 비공개 탭은 그대로 비공개입니다.",
+  "agentChat.sharedHelp": "전체 탭을 모든 구성원과 그 에이전트에게 엽니다. 비공개 탭은 비공개로 유지됩니다.",
   "agentChat.sharedLabel": "전체 탭을 모든 구성원과 그 에이전트에게 열기",
   "agentChat.sharedOwners": "프로젝트 Owner만 변경할 수 있습니다.",
   "agentChat.newMemberNote":
