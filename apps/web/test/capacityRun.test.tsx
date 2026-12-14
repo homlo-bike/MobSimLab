@@ -564,8 +564,9 @@ describe("capacity runs on the server", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Run on the server and save" }));
     fireEvent.click(await screen.findByRole("button", { name: "Stop" }));
     await waitFor(() => expect(runs.cancel).toHaveBeenCalledWith("r1"));
-    expect((await screen.findByTestId("console-job")).textContent).toContain(
-      "Stopping after the current step",
+    // The job's line changes its text once the stop is asked; wait for it, not for the line alone.
+    await waitFor(() =>
+      expect(screen.getByTestId("console-job").textContent).toContain("Stopping after the current step"),
     );
   });
 
