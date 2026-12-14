@@ -27,6 +27,7 @@ import {
   type Timing,
 } from "./modes";
 import { vehicleById, vehiclesFor } from "./service";
+import type { NightBand, ShortTurn, ShortTurnTrips } from "./serviceBands";
 import { usedVehicles } from "../../workspace/preferences";
 import { useVehiclesOff } from "../../workspace/projectVehicles";
 import { usePublishChecks } from "../../shell/checks";
@@ -284,6 +285,168 @@ function NumberField({
   );
 }
 
+/** The default night band when the planner switches night service on: 23:00 to 05:00, every 30 min. */
+const NEW_NIGHT: NightBand = { fromMin: 23 * 60, toMin: 5 * 60, headwayMin: 30 };
+
+/**
+ * Purpose: the Service section's night band and short turns of a line.
+ * Inputs: the night band shown for the day type (null: none), the line's short turns, its stops (point index
+ * and name) and the change handlers. Side effects: none; changes go through `onNight` and `onTurns`.
+ */
+function NightAndShortTurns({
+  night,
+  turns,
+  stops,
+  onNight,
+  onTurns,
+}: {
+  night: NightBand | null;
+  turns: ShortTurn[];
+  stops: { index: number; name: string }[];
+  onNight: (n: NightBand | null) => void;
+  onTurns: (t: ShortTurn[]) => void;
+}) {
+  const { t } = useI18n();
+  const setTurn = (i: number, patch: Partial<ShortTurn>) =>
+    onTurns(turns.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+  const which = (x: ShortTurnTrips) => ("every" in x ? String(x.every) : "window");
+  const stopSelect = (label: string, value: number, onChange: (v: number) => void) => (
+    <label className="flex items-center justify-between gap-2">
+      <span>{label}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="max-w-[10rem] rounded border border-slate-300 bg-slate-50 p-1"
+      >
+        {stops.map((s) => (
+          <option key={s.index} value={s.index}>
+            {s.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  return (
+    <>
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={!!night}
+          onChange={(e) => onNight(e.target.checked ? NEW_NIGHT : null)}
+        />
+        {t("street.night")}
+      </label>
+      {night && (
+        <>
+          <label className="flex items-center justify-between gap-2">
+            <span>{t("street.nightFrom")}</span>
+            <span className="flex items-center gap-1">
+              <TimeInput
+                label={t("street.nightFrom")}
+                value={night.fromMin}
+                onChange={(v) => onNight({ ...night, fromMin: v % (24 * 60) })}
+              />
+              <span className="w-6" />
+            </span>
+          </label>
+          <label className="flex items-center justify-between gap-2">
+            <span>{t("street.nightTo")}</span>
+            <span className="flex items-center gap-1">
+              <TimeInput
+                label={t("street.nightTo")}
+                value={night.toMin}
+                onChange={(v) => onNight({ ...night, toMin: v % (24 * 60) })}
+              />
+              <span className="w-6" />
+            </span>
+          </label>
+          <NumberField
+            label={t("street.nightHeadway")}
+            value={night.headwayMin}
+            unit="min"
+            onChange={(v) => onNight({ ...night, headwayMin: v })}
+          />
+        </>
+      )}
+      <h4 className="mt-1 font-medium">{t("street.shortTurns")}</h4>
+      <p className="text-xs text-slate-500">{t("street.shortTurnsHint")}</p>
+      {turns.map((x, i) => (
+        <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
+          {stopSelect(t("street.turnAt"), x.turnAt, (v) => setTurn(i, { turnAt: v }))}
+          {stopSelect(t("street.backFrom"), x.backFrom, (v) => setTurn(i, { backFrom: v }))}
+          <label className="flex items-center justify-between gap-2">
+            <span>{t("street.whichTrips")}</span>
+            <select
+              value={which(x.trips)}
+              onChange={(e) => {
+                const v = e.target.value;
+                setTurn(i, {
+                  trips:
+                    v === "window" ? { fromMin: 7 * 60, toMin: 9 * 60 } : { every: Number(v) as 2 | 3 | 4 },
+                });
+              }}
+              className="rounded border border-slate-300 bg-slate-50 p-1"
+            >
+              {(["2", "3", "4"] as const).map((n) => (
+                <option key={n} value={n}>
+                  {t(`street.every${n}`)}
+                </option>
+              ))}
+              <option value="window">{t("street.extraInWindow")}</option>
+            </select>
+          </label>
+          {"fromMin" in x.trips && (
+            <>
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.windowFrom")}</span>
+                <span className="flex items-center gap-1">
+                  <TimeInput
+                    label={t("street.windowFrom")}
+                    value={x.trips.fromMin}
+                    onChange={(v) =>
+                      "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, fromMin: v } })
+                    }
+                  />
+                  <span className="w-6" />
+                </span>
+              </label>
+              <label className="flex items-center justify-between gap-2">
+                <span>{t("street.windowTo")}</span>
+                <span className="flex items-center gap-1">
+                  <TimeInput
+                    label={t("street.windowTo")}
+                    value={x.trips.toMin}
+                    onChange={(v) => "fromMin" in x.trips && setTurn(i, { trips: { ...x.trips, toMin: v } })}
+                  />
+                  <span className="w-6" />
+                </span>
+              </label>
+            </>
+          )}
+          <button
+            type="button"
+            className="self-end text-xs text-slate-500 hover:text-red-700"
+            onClick={() => onTurns(turns.filter((_, k) => k !== i))}
+          >
+            {t("street.deleteShortTurn")}
+          </button>
+        </fieldset>
+      ))}
+      {stops.length >= 2 && (
+        <button
+          type="button"
+          className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
+          onClick={() =>
+            onTurns([...turns, { turnAt: stops[1]!.index, backFrom: stops[1]!.index, trips: { every: 2 } }])
+          }
+        >
+          {t("street.addShortTurn")}
+        </button>
+      )}
+    </>
+  );
+}
+
 /**
  * Purpose: the street line side panel, laid out like the line and track drawing mockup:
  * mode, name and vehicle, stat tiles, route points in circuit order, checks, depot runs and service. The
@@ -312,6 +475,14 @@ export function LinePanel(props: Props) {
       offPeakHeadwayMin: next.weekday.offPeakHeadwayMin,
       days: next.days,
     });
+  };
+  // The night band of the day type: a day type with its own service may have its own (null: none that day).
+  const ownDay = day !== "weekday" ? timing.days?.[day] : undefined;
+  const shownNight = (ownDay && ownDay.night !== undefined ? ownDay.night : timing.night) ?? null;
+  const setNight = (n: NightBand | null) => {
+    if (ownDay && day !== "weekday")
+      a.setTiming({ ...timing, days: withDay(timing.days, day, { ...ownDay, night: n }) });
+    else a.setTiming({ ...timing, night: n ?? undefined });
   };
   const mode = MODES[profile.mode];
   const rank: Record<Severity, number> = { error: 0, warn: 1, ok: 2, info: 3 };
@@ -913,6 +1084,21 @@ export function LinePanel(props: Props) {
                 value={shown.offPeakHeadwayMin}
                 unit="min"
                 onChange={(v) => setDayService({ offPeakHeadwayMin: v })}
+              />
+              <NightAndShortTurns
+                night={shownNight}
+                turns={timing.shortTurns ?? []}
+                stops={view.points
+                  .map((p, index) => ({ p, index }))
+                  .filter(({ p }) => p.kind !== "via")
+                  .map(({ p, index }) => ({
+                    index,
+                    name: p.name ? `${p.seq + 1}. ${p.name}` : String(p.seq + 1),
+                  }))}
+                onNight={setNight}
+                onTurns={(shortTurns) =>
+                  a.setTiming({ ...timing, shortTurns: shortTurns.length ? shortTurns : undefined })
+                }
               />
               <NumberField
                 label={t("street.dwell")}

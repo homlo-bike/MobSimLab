@@ -19,8 +19,8 @@ export interface DayService {
   lastMin: number;
   peakHeadwayMin: number;
   offPeakHeadwayMin: number;
-  /** Street lines: this day type's own night band; absent: the weekday's. */
-  night?: NightBand;
+  /** Street lines: this day type's own night band; null: none that day; absent: the weekday's. */
+  night?: NightBand | null;
 }
 
 /** A line's own service on the other day types; a day type that is absent runs as on a weekday. */
@@ -81,7 +81,7 @@ export function streetWeekday(t: Partial<Timing> | undefined): DayService {
 export function streetTimingFor(t: Partial<Timing> | undefined, day: DayTypeId): Timing {
   const f = fullTiming(t);
   const d = dayServiceOf(streetWeekday(f), f.days, day);
-  const night = d.night ?? f.night;
+  const night = d.night === undefined ? f.night : (d.night ?? undefined);
   return {
     ...f,
     ...(night ? { night } : {}),
