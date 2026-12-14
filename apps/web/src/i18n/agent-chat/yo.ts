@@ -35,7 +35,7 @@ export const agentChatYo = {
   "agentChat.mentionList": "Ènìyàn àti aṣojú láti mẹ́nu bà",
   "agentChat.sharedTitle": "Ìjíròrò iṣẹ́ akanṣe",
   "agentChat.sharedHelp":
-    "Táàbù Gbogbo ti ìjíròrò àwọn aṣojú sábà máa ń jẹ́ ìjíròrò ẹnìkọ̀ọ̀kan pẹ̀lú àwọn aṣojú rẹ̀. Ṣí i kí ó di ìjíròrò kan fún gbogbo ọmọ ẹgbẹ́ àti àwọn aṣojú wọn, tí wọ́n lè fi @ mẹ́nu ba ara wọn. Àwọn táàbù àdáni láàárín ènìyàn kan àti aṣojú rẹ̀ ṣì jẹ́ àdáni.",
+    "Ó ṣí táàbù Gbogbo fún gbogbo ọmọ ẹgbẹ́ àti àwọn aṣojú wọn. Àwọn táàbù ìkọ̀kọ̀ á wà ní ìkọ̀kọ̀.",
   "agentChat.sharedLabel": "Ṣí táàbù Gbogbo fún gbogbo ọmọ ẹgbẹ́ àti àwọn aṣojú wọn",
   "agentChat.sharedOwners": "Àwọn Owner iṣẹ́ akanṣe nìkan ló ń yí èyí padà.",
   "agentChat.newMemberNote":

@@ -35,7 +35,7 @@ export const agentChatFr = {
   "agentChat.mentionList": "Personnes et agents à mentionner",
   "agentChat.sharedTitle": "Discussion du projet",
   "agentChat.sharedHelp":
-    "L’onglet Tous de la discussion des agents est d’habitude la discussion de chaque personne avec ses agents. Ouvert, il devient une discussion pour tous les membres et tous leurs agents, qui peuvent se mentionner avec @. Les onglets privés entre une personne et un de ses agents restent privés.",
+    "Ouvre l’onglet Tous à tous les membres et à leurs agents. Les onglets privés restent privés.",
   "agentChat.sharedLabel": "Ouvrir l’onglet Tous à tous les membres et leurs agents",
   "agentChat.sharedOwners": "Seuls les Owners du projet modifient ce réglage.",
   "agentChat.newMemberNote":

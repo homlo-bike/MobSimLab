@@ -35,7 +35,7 @@ export const agentChatDe = {
   "agentChat.mentionList": "Personen und Agenten zum Erwähnen",
   "agentChat.sharedTitle": "Projekt-Chat",
   "agentChat.sharedHelp":
-    "Der Tab Alle im Agenten-Chat ist sonst der eigene Chat jeder Person mit ihren Agenten. Geöffnet wird er ein Chat für alle Mitglieder und alle ihre Agenten, die sich mit @ erwähnen können. Private Tabs zwischen einer Person und einem ihrer Agenten bleiben privat.",
+    "Öffnet den Tab Alle für alle Mitglieder und ihre Agenten. Private Tabs bleiben privat.",
   "agentChat.sharedLabel": "Tab Alle für alle Mitglieder und ihre Agenten öffnen",
   "agentChat.sharedOwners": "Nur die Owner des Projekts ändern das.",
   "agentChat.newMemberNote":

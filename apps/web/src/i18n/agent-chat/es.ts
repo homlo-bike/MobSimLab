@@ -35,7 +35,7 @@ export const agentChatEs = {
   "agentChat.mentionList": "Personas y agentes para mencionar",
   "agentChat.sharedTitle": "Chat del proyecto",
   "agentChat.sharedHelp":
-    "La pestaña Todos del chat de agentes suele ser el chat de cada persona con sus agentes. Ábrela para que sea un chat de todos los miembros y sus agentes, que pueden mencionarse con @. Las pestañas privadas entre una persona y uno de sus agentes siguen siendo privadas.",
+    "Abre la pestaña Todos a todos los miembros y sus agentes. Las pestañas privadas siguen siendo privadas.",
   "agentChat.sharedLabel": "Abrir la pestaña Todos a todos los miembros y sus agentes",
   "agentChat.sharedOwners": "Solo los Owners del proyecto cambian esto.",
   "agentChat.newMemberNote":

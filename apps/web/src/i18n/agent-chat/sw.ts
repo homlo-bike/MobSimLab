@@ -35,7 +35,7 @@ export const agentChatSw = {
   "agentChat.mentionList": "Watu na mawakala wa kutaja",
   "agentChat.sharedTitle": "Gumzo la mradi",
   "agentChat.sharedHelp":
-    "Kichupo cha Yote katika gumzo la mawakala kwa kawaida ni gumzo la kila mtu na mawakala wake. Kifungue kiwe gumzo moja la wanachama wote na mawakala wao, wanaoweza kutajana kwa @. Vichupo vya faragha kati ya mtu na wakala wake hubaki vya faragha.",
+    "Hufungua kichupo cha Yote kwa wanachama wote na mawakala wao. Vichupo vya faragha hubaki vya faragha.",
   "agentChat.sharedLabel": "Fungua kichupo cha Yote kwa wanachama wote na mawakala wao",
   "agentChat.sharedOwners": "Ni Owner wa mradi pekee wanaobadilisha hili.",
   "agentChat.newMemberNote":

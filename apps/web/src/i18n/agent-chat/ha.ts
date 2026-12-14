@@ -34,7 +34,7 @@ export const agentChatHa = {
   "agentChat.mentionList": "Mutane da wakilai don ambato",
   "agentChat.sharedTitle": "Hirar aiki",
   "agentChat.sharedHelp":
-    "Shafin Duka na hirar wakilai yawanci hirar kowane mutum ne da wakilansa. Buɗe shi ya zama hira ɗaya ga duk membobi da wakilansu, inda za su iya ambaton juna da @. Shafukan sirri tsakanin mutum da wakilinsa suna zama na sirri.",
+    "Yana buɗe shafin Duka ga duk membobi da wakilansu. Shafuka masu zaman kansu suna nan a asirce.",
   "agentChat.sharedLabel": "Buɗe shafin Duka ga duk membobi da wakilansu",
   "agentChat.sharedOwners": "Owner na aikin ne kaɗai ke canza wannan.",
   "agentChat.newMemberNote":

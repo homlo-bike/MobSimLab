@@ -35,7 +35,7 @@ export const agentChatIt = {
   "agentChat.mentionList": "Persone e agenti da menzionare",
   "agentChat.sharedTitle": "Chat del progetto",
   "agentChat.sharedHelp":
-    "La scheda Tutti della chat degli agenti è di solito la chat di ogni persona con i propri agenti. Aprila per farne una chat di tutti i membri e dei loro agenti, che possono menzionarsi con @. Le schede private tra una persona e un suo agente restano private.",
+    "Apre la scheda Tutti a tutti i membri e ai loro agenti. Le schede private restano private.",
   "agentChat.sharedLabel": "Apri la scheda Tutti a tutti i membri e ai loro agenti",
   "agentChat.sharedOwners": "Solo gli Owner del progetto cambiano questa impostazione.",
   "agentChat.newMemberNote":

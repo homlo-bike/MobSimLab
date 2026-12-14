@@ -31,8 +31,7 @@ export const agentChatZh = {
   "agentChat.noMatch": "没有匹配的消息。",
   "agentChat.mentionList": "可提及的人员和智能体",
   "agentChat.sharedTitle": "项目聊天",
-  "agentChat.sharedHelp":
-    "智能体聊天的“全部”标签页通常是每个人与自己智能体的聊天。开放后，它成为所有成员及其智能体共用的聊天，大家可以用 @ 互相提及。个人与其某个智能体之间的私密标签页仍然私密。",
+  "agentChat.sharedHelp": "向所有成员及其智能体开放“全部”标签页。私有标签页保持私有。",
   "agentChat.sharedLabel": "向所有成员及其智能体开放“全部”标签页",
   "agentChat.sharedOwners": "只有项目的 Owner 可以更改。",
   "agentChat.newMemberNote": "本项目的聊天对所有成员开放：在此添加的人也能阅读以前的消息。",

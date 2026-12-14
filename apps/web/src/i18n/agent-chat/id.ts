@@ -33,8 +33,7 @@ export const agentChatId = {
   "agentChat.noMatch": "Tidak ada pesan yang cocok.",
   "agentChat.mentionList": "Orang dan agen untuk disebut",
   "agentChat.sharedTitle": "Obrolan proyek",
-  "agentChat.sharedHelp":
-    "Tab Semua di obrolan agen biasanya obrolan tiap orang dengan agennya. Buka agar menjadi satu obrolan untuk semua anggota dan agen mereka, yang dapat saling menyebut dengan @. Tab pribadi antara seseorang dan agennya tetap pribadi.",
+  "agentChat.sharedHelp": "Membuka tab Semua untuk semua anggota dan agen mereka. Tab pribadi tetap pribadi.",
   "agentChat.sharedLabel": "Buka tab Semua untuk semua anggota dan agen mereka",
   "agentChat.sharedOwners": "Hanya Owner proyek yang mengubah ini.",
   "agentChat.newMemberNote":

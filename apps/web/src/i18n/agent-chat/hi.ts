@@ -33,8 +33,7 @@ export const agentChatHi = {
   "agentChat.noMatch": "कोई संदेश नहीं मिला।",
   "agentChat.mentionList": "उल्लेख के लिए लोग और एजेंट",
   "agentChat.sharedTitle": "प्रोजेक्ट चैट",
-  "agentChat.sharedHelp":
-    "एजेंट चैट का सब टैब सामान्यतः हर व्यक्ति की अपने एजेंटों से चैट है। इसे खोलें तो यह सभी सदस्यों और उनके एजेंटों की एक चैट बन जाता है, जहाँ वे @ से एक-दूसरे का उल्लेख कर सकते हैं। व्यक्ति और उसके एजेंट के निजी टैब निजी रहते हैं।",
+  "agentChat.sharedHelp": "सब टैब को सभी सदस्यों और उनके एजेंटों के लिए खोलता है। निजी टैब निजी रहते हैं।",
   "agentChat.sharedLabel": "सब टैब सभी सदस्यों और उनके एजेंटों के लिए खोलें",
   "agentChat.sharedOwners": "इसे केवल प्रोजेक्ट के Owner बदलते हैं।",
   "agentChat.newMemberNote":
