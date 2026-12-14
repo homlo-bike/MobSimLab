@@ -84,6 +84,23 @@ describe("scenario views of a drawing", () => {
     ]);
   });
 
+  it("sends a railway back as saved when the tool changed nothing, and remembers the id of one deleted", () => {
+    const station = (id: number) => ({ id, name: `S${id}`, lonlat: [0, 0], platforms: [] });
+    const full = {
+      origin: [0, 0],
+      mode: "tram",
+      stations: [station(1), station(133)],
+      tracks: [],
+      switches: [],
+    };
+    // Opening Rail route sent the drawing back unchanged and saved it with "last_id": 133 added (Webtop retest
+    // 14 Dec, railway v1 to v2).
+    expect(mergeView("railway", full, structuredClone(full), "default", "default")).toEqual(full);
+    // The newest object deleted: its id is remembered, so it is not given again.
+    const sent = { ...structuredClone(full), stations: [station(1)] };
+    expect(mergeView("railway", full, sent, "default", "default")).toMatchObject({ last_id: 133 });
+  });
+
   it("deletes a scenario with the objects that belonged to it alone", () => {
     const full = {
       lines: [

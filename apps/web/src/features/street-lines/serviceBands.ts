@@ -1,8 +1,9 @@
 /**
  * A street line's night service and short turns (plan "Night service and short turns for street lines", step 1).
  *
- * Night band: from its start to its end (past midnight allowed) the line runs every night headway instead of
- * its day service. The first and last departure keep meaning the day service.
+ * Service bands (night, evening, ...): from a band's start to its end (past midnight allowed) the line runs every
+ * band headway instead of its day service. A line has any number of bands; where two overlap, the later one in
+ * the list runs. The first and last departure keep meaning the day service.
  *
  * Short turns: some trips turn back before the end of the route, at two stops of the line (one per direction):
  * they run the route as far as `turnAt`, go from there to `backFrom` the way the line turns at its end stops,
@@ -11,10 +12,11 @@
  */
 import { servicePeriods, type ServiceDay } from "../journey-planner/network";
 import type { Period } from "../journey-planner/types";
+import type { EngineMsg } from "../../i18n/engine";
 
 const DAY_S = 24 * 3600;
 
-/** A line's night band, minutes after midnight; `toMin` at or before `fromMin` ends the next morning. */
+/** A line's service band (the night band), minutes after midnight; `toMin` at or before `fromMin` ends the next morning. */
 export interface NightBand {
   fromMin: number;
   toMin: number;
@@ -27,7 +29,35 @@ export type ShortTurnTrips =
   /** Every 2nd, 3rd or 4th departure of the day turns short (counted from the first departure). */
   | { every: 2 | 3 | 4 }
   /** In this window (minutes after midnight), extra trips half a headway after each departure turn short. */
-  | { fromMin: number; toMin: number };
+  | { fromMin: number; toMin: number }
+  /** This share of the day's departures turns short (0 to 1), spread evenly over them. */
+  | { share: number };
+
+/** A line's bands: one band (as saved before a line could have several), a list, or none. */
+export type Bands = NightBand | readonly NightBand[] | null | undefined;
+
+/** Purpose: the usable bands (`validNight`) of a band or a list of them, in order. */
+export function bandList(b: Bands): NightBand[] {
+  if (!b) return [];
+  const list: readonly NightBand[] = Array.isArray(b) ? b : [b as NightBand];
+  return list.filter((x) => validNight(x));
+}
+
+/** Purpose: a line's timing's bands: its list, else the one night band saved before lines had several. */
+export function timingBands(t: { bands?: NightBand[]; night?: NightBand } | undefined): NightBand[] {
+  return bandList(t?.bands ?? t?.night);
+}
+
+/** The route a short turn takes from the turn stop to the stop it starts back from, as the line tool routed it. */
+export interface TurnRoute {
+  coords: [number, number][];
+  length_m: number;
+  time_s: number;
+  status: "ok" | "warning" | "error";
+  /** Why it is a warning or an error, in English and as an engine message for the app language. */
+  message?: string | null;
+  message_msg?: EngineMsg | null;
+}
 
 /** A short turn: where its trips turn back, as indexes into the line's points, and which trips do. */
 export interface ShortTurn {
@@ -36,6 +66,8 @@ export interface ShortTurn {
   /** The stop it starts back from (the stop for the other direction; the same stop turns on the spot). */
   backFrom: number;
   trips: ShortTurnTrips;
+  /** The route between the two stops, saved by the line tool; absent until it was routed. */
+  route?: TurnRoute;
 }
 
 /** Purpose: whether a value is a usable night band: times within the day, not equal, a headway of at least a minute. */
@@ -65,35 +97,37 @@ export function nightWindow(day: ServiceDay, n: NightBand): [number, number] {
 }
 
 /**
- * Purpose: a line's service periods with its night band: the day service (peak and off-peak headways) outside
- * the band, the night headway inside it. The band may run past the last departure of the day service.
- * Night periods count as off-peak for the journey planner.
+ * Purpose: a line's service periods with its bands: the day service (peak and off-peak headways) outside the
+ * bands, each band's headway inside it (the later band where two overlap). A band may run past the last
+ * departure of the day service. Band periods count as off-peak for the journey planner.
  */
 export function periodsWithNight(
   day: ServiceDay,
   peakS: number,
   offPeakS: number,
-  night: NightBand | null | undefined,
+  bands: Bands,
   offsetS = 0,
 ): Period[] {
-  const base = servicePeriods(day, peakS, offPeakS, offsetS);
-  if (!validNight(night)) return base;
-  const [from, to] = nightWindow(day, night);
-  const out: Period[] = [];
-  for (const p of base) {
-    if (p.end_time <= from || p.start_time >= to) out.push(p);
-    else {
-      if (p.start_time < from) out.push({ ...p, end_time: from });
-      if (p.end_time > to) out.push({ ...p, start_time: to });
+  let out = servicePeriods(day, peakS, offPeakS, offsetS);
+  for (const band of bandList(bands)) {
+    const [from, to] = nightWindow(day, band);
+    const next: Period[] = [];
+    for (const p of out) {
+      if (p.end_time <= from || p.start_time >= to) next.push(p);
+      else {
+        if (p.start_time < from) next.push({ ...p, end_time: from });
+        if (p.end_time > to) next.push({ ...p, start_time: to });
+      }
     }
+    next.push({
+      start_time: from,
+      end_time: to,
+      headway_secs: Math.round(band.headwayMin * 60),
+      offset_secs: offsetS,
+      kind: "off_peak",
+    });
+    out = next;
   }
-  out.push({
-    start_time: from,
-    end_time: to,
-    headway_secs: Math.round(night.headwayMin * 60),
-    offset_secs: offsetS,
-    kind: "off_peak",
-  });
   return out.sort((a, b) => a.start_time - b.start_time);
 }
 
@@ -103,7 +137,7 @@ export interface PlannedTrip {
   at: number;
   /** The headway of the period it leaves in, s. */
   headwayS: number;
-  /** In the night band. */
+  /** In one of the line's bands. */
   night: boolean;
   /** The short turn it makes, as an index into the line's short turns; null: the whole route. */
   turn: number | null;
@@ -113,6 +147,7 @@ export interface PlannedTrip {
 function validTrips(t: ShortTurnTrips | undefined): t is ShortTurnTrips {
   if (!t) return false;
   if ("every" in t) return t.every === 2 || t.every === 3 || t.every === 4;
+  if ("share" in t) return Number.isFinite(t.share) && t.share > 0 && t.share <= 1;
   return Number.isFinite(t.fromMin) && Number.isFinite(t.toMin) && t.toMin > t.fromMin;
 }
 
@@ -131,36 +166,55 @@ export function validShortTurn(s: ShortTurn | null | undefined, stops: readonly 
   );
 }
 
+/** Purpose: whether a short turn's trips are extra trips in a window (not some of the line's own departures). */
+export function windowTrips(t: ShortTurnTrips): t is { fromMin: number; toMin: number } {
+  return "fromMin" in t;
+}
+
 /**
- * Purpose: a line's departures over a service day, with the night band and the short turns.
+ * Purpose: whether a short turn takes departure `i` (from 0) of the day: every Nth, or a share spread evenly
+ * (departure i turns when the share's running count reaches a new whole number there). A window takes none.
+ */
+function takes(t: ShortTurnTrips, i: number): boolean {
+  if ("every" in t) return (i + 1) % t.every === 0;
+  if ("share" in t) return Math.floor((i + 1) * t.share + 1e-9) > Math.floor(i * t.share + 1e-9);
+  return false;
+}
+
+/**
+ * Purpose: a line's departures over a service day, with its bands and short turns.
  * Inputs: the service day (first and last departure, peak windows), the peak and off-peak headways (s), the
- * night band, and the short turns that fit the line (`validShortTurn`).
- * Output: the departures in time order. Every Nth departure of the day takes the first short turn that picks
- * it; in a short turn's window an extra trip leaves half a headway after each departure (when that is still
- * in the window and before the next departure).
+ * bands, and the short turns that fit the line (`validShortTurn`).
+ * Output: the departures in time order. Every Nth departure of the day, or a share of them spread evenly, takes
+ * the first short turn that picks it; in a short turn's window an extra trip leaves half a headway after each
+ * departure (when that is still in the window and before the next departure).
  */
 export function plannedTrips(
   day: ServiceDay,
   peakS: number,
   offPeakS: number,
-  night: NightBand | null | undefined,
+  bands: Bands,
   turns: readonly ShortTurn[] = [],
 ): PlannedTrip[] {
   if (!(peakS > 0) || !(offPeakS > 0)) return [];
   const regular: PlannedTrip[] = [];
-  const nightOn = validNight(night);
-  const [nFrom, nTo] = nightOn ? nightWindow(day, night) : [0, 0];
-  for (const p of periodsWithNight(day, peakS, offPeakS, night)) {
+  const windows = bandList(bands).map((b) => nightWindow(day, b));
+  for (const p of periodsWithNight(day, peakS, offPeakS, bands)) {
     for (let at = p.start_time; at < p.end_time; at += p.headway_secs)
-      regular.push({ at, headwayS: p.headway_secs, night: nightOn && at >= nFrom && at < nTo, turn: null });
+      regular.push({
+        at,
+        headwayS: p.headway_secs,
+        night: windows.some(([a, b]) => at >= a && at < b),
+        turn: null,
+      });
   }
   regular.forEach((trip, i) => {
-    const k = turns.findIndex((s) => "every" in s.trips && (i + 1) % s.trips.every === 0);
+    const k = turns.findIndex((s) => takes(s.trips, i));
     if (k >= 0) trip.turn = k;
   });
   const extra: PlannedTrip[] = [];
   turns.forEach((s, k) => {
-    if ("every" in s.trips) return;
+    if (!windowTrips(s.trips)) return;
     const [from, to] = [s.trips.fromMin * 60, s.trips.toMin * 60];
     regular.forEach((trip, i) => {
       const at = trip.at + Math.round(trip.headwayS / 2);
@@ -172,6 +226,15 @@ export function plannedTrips(
   return [...regular, ...extra].sort((a, b) => a.at - b.at);
 }
 
+/** Purpose: the short turns that fit a route (`validShortTurn`), in the order its trips name them (`plannedTrips`). */
+export function fittingTurns(
+  points: readonly { kind: string }[],
+  turns: readonly ShortTurn[] | undefined,
+): ShortTurn[] {
+  const isStop = points.map((p) => p.kind !== "via");
+  return (turns ?? []).filter((s) => validShortTurn(s, isStop));
+}
+
 /** Purpose: the short turns whose trips are usable (every 2nd to 4th, or a window that is not empty). */
 export function tripsOfTurns(turns: readonly ShortTurn[] | undefined): ShortTurn[] {
   return (turns ?? []).filter((s) => validTrips(s.trips));
@@ -180,7 +243,7 @@ export function tripsOfTurns(turns: readonly ShortTurn[] | undefined): ShortTurn
 /**
  * Purpose: the circuit time of a short turn, min: running time from the first point to the turn stop and from
  * the stop it starts back from to the end of the circuit, dwell at the stops on the way and a layover at each
- * end (the turn counts as an end). The move between the two turn stops is not routed yet and counts as nothing.
+ * end (the turn counts as an end), and the move between the two turn stops as routed (nothing until it was).
  * Inputs: the route's points (kinds), legs (leg k from point k to point k + 1) and the line's dwell and layover.
  * Output: null when the turn stop does not come before the stop it starts back from on the circuit.
  */
@@ -197,5 +260,5 @@ export function shortCycleMin(
     if (k < turn.turnAt || k >= turn.backFrom) runS += l.time_s;
   });
   const stops = points.filter((p, k) => p.kind !== "via" && (k <= turn.turnAt || k >= turn.backFrom)).length;
-  return runS / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
+  return (runS + (turn.route?.time_s ?? 0)) / 60 + (stops * dwellS) / 60 + 2 * layoverMin;
 }

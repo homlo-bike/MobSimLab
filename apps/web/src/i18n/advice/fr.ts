@@ -42,7 +42,7 @@ export const adviceFr = {
     "{line} : les retards s’accumulent et sont encore de {late} en moyenne à la fin de la période",
   "advice.cap.pileUpFix":
     "Ajoutez du temps de régulation aux terminus, ou circulez un peu moins souvent, pour qu’un train en retard ne retienne pas le suivant.",
-  "advice.cap.full": "{line} : les véhicules sont remplis à {share} de {from} à {to}, {time}",
+  "advice.cap.full": "{line} : la demande atteint {share} des places de {from} à {to}, {time}",
   "advice.cap.fullMore":
     "{left} personnes restent à quai sur la période. La voie permet jusqu’à {n} trains par heure et par sens : circulez plus souvent, ou utilisez des trains plus longs.",
   "advice.cap.fullLonger":

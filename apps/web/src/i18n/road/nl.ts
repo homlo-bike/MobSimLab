@@ -146,6 +146,8 @@ export const roadNl = {
   "road.note.pullOutNotFollowed":
     "De uitrukrit wordt niet gevolgd ({why}); de voertuigen nemen de kortste weg",
   "road.note.pullInNotFollowed": "De inrukrit wordt niet gevolgd ({why}); de voertuigen nemen de kortste weg",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Geen remise: de voertuigen beginnen en eindigen op straat",
   "road.note.noSlot": "Voertuig {n} heeft geen plek in de remise: het begint bij de ingang van de remise",
   "road.note.cannotLeave": "Voertuig {n} kan de remise niet verlaten: het begint op straat",

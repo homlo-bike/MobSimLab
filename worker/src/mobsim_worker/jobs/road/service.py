@@ -5,6 +5,9 @@ planned departures from that stop in the run's window, its dwell and layover, an
 
 - **Blocks.** Departures are given to vehicles in order: a vehicle takes the next departure once it is planned
   back at the first stop (as the system test's street run does); a new vehicle pulls out when none is back.
+- **Short turns.** A departure may make one of the line's short turns (``departure_turns``, ``short_turns``):
+  it runs the circuit as far as the turn stop, waits there for its planned departure (the turn counts as an
+  end), takes the turn's route to the stop it starts back from and runs the rest of the circuit from there.
 - **Routes.** A vehicle's route is: its depot slot, out of the depot (gate), the pull-out run, its circuits,
   the rest of the circuit to the pull-in stop, the pull-in run, in through the depot gate, to a slot. Drawn
   routes are matched to the SUMO edges; gaps are closed with the shortest bus path.
@@ -81,6 +84,8 @@ class TransitVehicle:
     slot_out: LonLat | None
     slot_in: LonLat | None
     depot: str | None
+    #: The short turn each trip makes (an index into the line's ``short_turns``); None: the whole circuit.
+    turns: list[int | None] = field(default_factory=list)
 
 
 @dataclass
@@ -165,17 +170,82 @@ def stop_dwell(line: Mapping[str, Any], point: int, planned_dep: float) -> float
 
 def blocks(departures: Sequence[float], cycle_s: float) -> list[list[float]]:
     """Give each departure to a vehicle: the one planned back first, else a new one."""
+    deps = sorted(departures)
+    return [[deps[i] for i in b] for b in trip_blocks([(d, cycle_s) for d in deps])]
+
+
+def trip_blocks(trips: Sequence[tuple[float, float]]) -> list[list[int]]:
+    """Give each trip (departure, circuit time) to a vehicle: the one planned back first, else a new one.
+
+    Returns:
+        Each vehicle's trips, as indexes into ``trips``, in departure order.
+    """
     free: list[float] = []
-    out: list[list[float]] = []
-    for d in sorted(departures):
-        best = min(range(len(free)), key=lambda i: free[i], default=-1)
+    out: list[list[int]] = []
+    for i in sorted(range(len(trips)), key=lambda k: trips[k][0]):
+        d, cycle = trips[i]
+        best = min(range(len(free)), key=lambda k: free[k], default=-1)
         if best < 0 or free[best] > d:
-            free.append(d + cycle_s)
-            out.append([d])
+            free.append(d + cycle)
+            out.append([i])
         else:
-            free[best] = d + cycle_s
-            out[best].append(d)
+            free[best] = d + cycle
+            out[best].append(i)
     return out
+
+
+@dataclass
+class ShortTurn:
+    """A short turn of a line: the turn stop, the stop it starts back from (circuit points) and its route."""
+
+    turn_at: int
+    back_from: int
+    time_s: float
+    coords: list[LonLat]
+
+
+def short_turns(line: Mapping[str, Any]) -> list[ShortTurn | None]:
+    """The line's short turns, in order; None for one that does not fit its circuit (its trips run it all).
+
+    A turn fits when both stops are stops of the line after its first stop, the turn stop not after the other.
+    """
+    points = line["points"]
+    n = len(points)
+    out: list[ShortTurn | None] = []
+    for s in line.get("short_turns") or []:
+        t, b = int(s.get("turn_at", -1)), int(s.get("back_from", -1))
+        ok = 0 < t <= b < n and points[t]["kind"] != "via" and points[b]["kind"] != "via"
+        out.append(
+            ShortTurn(t, b, max(0.0, float(s.get("time_s") or 0.0)), [_pt(c) for c in s.get("coords") or []])
+            if ok
+            else None
+        )
+    return out
+
+
+def short_offsets(
+    line: Mapping[str, Any], offs: Sequence[float], cycle: float, turn: ShortTurn
+) -> tuple[dict[int, float], float]:
+    """Planned departure of each point a short trip calls at after its start, and its circuit time.
+
+    As far as the turn stop as on the whole circuit, with a layover at the turn stop (it counts as an end);
+    the turn's running time to the stop it starts back from, the dwell there, and the rest of the circuit as
+    on the whole one.
+    """
+    points = line["points"]
+    dwell = float(line["dwell_s"])
+    layover = float(line["layover_s"])
+    t, b = turn.turn_at, turn.back_from
+    out = {p: offs[p] for p in range(t + 1)}
+    if points[t]["kind"] != "end_stop":
+        out[t] += layover
+    if b == t:
+        shift = out[t] - offs[t]
+        out.update({p: offs[p] + shift for p in range(t + 1, len(offs))})
+        return out, cycle + shift
+    at_b = out[t] + turn.time_s + dwell + (layover if points[b]["kind"] == "end_stop" else 0.0)
+    out.update({p: at_b + offs[p] - offs[b] for p in range(b, len(offs))})
+    return out, at_b + cycle - offs[b]
 
 
 @dataclass
@@ -406,6 +476,26 @@ def _pull_run(
         return []
 
 
+def _turn_run(
+    net: RoadNet, turn: ShortTurn, points: Sequence[Mapping[str, Any]], notes: list[Note]
+) -> list[str]:
+    """Match a short turn's route; without one (or without a bus path) its trips take the shortest way."""
+    if len(turn.coords) < 2:
+        return []
+    try:
+        return net.match(turn.coords)
+    except NoBusLink as e:
+        why = no_link(e, points)
+        notes.append(
+            note(
+                f"a short turn's route is not followed ({why['text']}); its trips take the shortest way.",
+                "road.note.turnNotFollowed",
+                why=why["msg"],
+            )
+        )
+        return []
+
+
 def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan:
     """Plan a line's vehicles: blocks, routes, stops and depot slots."""
     index = int(line["index"])
@@ -424,6 +514,13 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
     offs, cycle = planned_offsets(line)
     plan.cycle_s = cycle
     deps = [float(d) for d in line.get("departures", [])]
+    turns = short_turns(line)
+    given = list(line.get("departure_turns") or [])
+    # The short turn of each departure, when it fits the circuit.
+    dep_turns: list[int | None] = []
+    for i in range(len(deps)):
+        k = given[i] if i < len(given) else None
+        dep_turns.append(int(k) if k is not None and 0 <= int(k) < len(turns) and turns[int(k)] else None)
     if not deps:
         return plan.fail(note("it has no departures in the period", "road.problem.noDepartures"))
     m = match_circuit(net, line)
@@ -443,7 +540,17 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
         plan.notes.append(note("no depot: its vehicles start and end on the street", "road.note.noDepot"))
     stops_order = [i for i in range(len(points)) if points[i]["kind"] != "via"]
     circuit = m.edges
-    for number, trips in enumerate(blocks(deps, cycle)):
+    # Each short turn's planned offsets, circuit time and route between its two stops.
+    short: dict[int, tuple[dict[int, float], float, list[str]]] = {}
+    for k, st_k in enumerate(turns):
+        if st_k is None or k not in dep_turns:
+            continue
+        s_offs, s_cycle = short_offsets(line, offs, cycle, st_k)
+        short[k] = (s_offs, s_cycle, _turn_run(net, st_k, points, plan.notes))
+    cycle_of = [cycle if k is None else short[k][1] for k in dep_turns]
+    for number, block in enumerate(trip_blocks(list(zip(deps, cycle_of, strict=True)))):
+        trips = [deps[i] for i in block]
+        trip_turns = [dep_turns[i] for i in block]
         place_out = depots.place(f"street:{index}", number) if depot_id else None
         if depot_id and place_out is None:
             log.warning(
@@ -493,22 +600,40 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
         ready_index = max(0, len(rb.edges) - 1)
         stops: list[PlannedStop] = []
         for t_i, dep in enumerate(trips):
-            base = rb.add(circuit)
-            if base is None:
+            k = trip_turns[t_i]
+            turn = turns[k] if k is not None else None
+            if turn is None or turn.back_from == turn.turn_at:
+                pieces = [circuit]
+            else:
+                # As far as the turn stop, the turn, and on from the stop it starts back from.
+                pieces = [
+                    circuit[: m.at[turn.turn_at][0] + 1],
+                    short[k][2] if k is not None else [],
+                    circuit[m.at[turn.back_from][0] :],
+                ]
+            if any(rb.add(piece) is None for piece in pieces):
                 return plan.fail(
                     note("its circuit is not closed on the streets", "road.problem.notClosed")
                     if t_i
                     else note("it cannot be reached", "road.problem.unreachable")
                 )
+            t_offs = short[k][0] if k is not None and turn is not None else dict(enumerate(offs))
             for p_i in stops_order:
+                if p_i not in t_offs:
+                    continue
                 ei, lane, pos = m.at[p_i]
-                st = _stop(points, p_i, t_i, dep + (offs[p_i] if p_i < len(offs) else 0.0), lane, pos)
+                st = _stop(points, p_i, t_i, dep + t_offs[p_i], lane, pos)
                 st.first = p_i == 0
+                if turn is not None and p_i == turn.turn_at:
+                    # The turn counts as an end: the vehicle waits there for its planned departure.
+                    st.kind = "end_stop"
                 st.dwell = stop_dwell(line, p_i, st.planned_dep)
                 stops.append(st)
         # Back at the first stop for the last time: passengers get off.
         _, lane, pos = m.end_at
-        last = _stop(points, 0, len(trips) - 1, trips[-1] + cycle, lane, pos)
+        k_last = trip_turns[-1]
+        last_cycle = short[k_last][1] if k_last is not None else cycle
+        last = _stop(points, 0, len(trips) - 1, trips[-1] + last_cycle, lane, pos)
         last.kind = "last"
         last.dwell = stop_dwell(line, 0, last.planned_dep)
         stops.append(last)
@@ -553,6 +678,7 @@ def plan_line(net: RoadNet, line: Mapping[str, Any], depots: Depots) -> LinePlan
                 slot_out=place_out.center if place_out else None,
                 slot_in=place_in.center if ends_in_slot and place_in is not None else None,
                 depot=place_out.depot if place_out else depot_id,
+                turns=trip_turns,
             )
         )
     return plan

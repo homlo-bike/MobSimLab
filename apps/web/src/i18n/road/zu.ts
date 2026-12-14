@@ -150,6 +150,8 @@ export const roadZu = {
     "Umzila wokuphuma edepho awulandelwa ({why}); izimoto zayo zithatha indlela emfushane kakhulu",
   "road.note.pullInNotFollowed":
     "Umzila wokubuyela edepho awulandelwa ({why}); izimoto zayo zithatha indlela emfushane kakhulu",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Ayikho idepho: izimoto zayo ziqala futhi ziphele emgwaqweni",
   "road.note.noSlot": "Imoto {n} ayinayo indawo edepho: iqala esangweni ledepho",
   "road.note.cannotLeave": "Imoto {n} ayikwazi ukuphuma edepho yayo: iqala emgwaqweni",

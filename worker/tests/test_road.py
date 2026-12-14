@@ -22,7 +22,14 @@ from mobsim_worker.jobs.road.osm import (
     mapped_signals,
     merge_tiles,
 )
-from mobsim_worker.jobs.road.service import blocks, planned_offsets, stop_dwell
+from mobsim_worker.jobs.road.service import (
+    blocks,
+    planned_offsets,
+    short_offsets,
+    short_turns,
+    stop_dwell,
+    trip_blocks,
+)
 from mobsim_worker.jobs.road.traffic import gap_capacity, intervals, way_rate
 
 H = 3600.0
@@ -1265,3 +1272,70 @@ def test_a_corridor_light_starts_its_streets_green_at_its_offset_in_every_cycle(
         assert starts and all(s % 60 == 17 for s in starts)
     finally:
         libsumo.close()
+
+
+def short_line() -> dict[str, Any]:
+    """The fixture line with a stop each way at Middle, and every 2nd departure turning short there."""
+    ln = line(0, "battery")
+    a, b, c = (p["lonlat"] for p in ln["points"])
+    b2 = [b[0], b[1]]
+    back = ln["legs"][2]["coords"]
+    ln["points"].append({"name": "Middle", "kind": "stop", "lonlat": b2})
+    ln["legs"][2] = {"coords": [*back[:3], b2], "time_s": 50.0}
+    ln["legs"].append({"coords": [b2, *back[3:]], "time_s": 50.0})
+    ln["short_turns"] = [{"turn_at": 1, "back_from": 3, "coords": [], "time_s": 90.0}]
+    ln["departure_turns"] = [None if k % 2 == 0 else 0 for k in range(len(ln["departures"]))]
+    return ln
+
+
+def test_a_short_trip_waits_at_the_turn_stop_and_comes_back_without_the_far_end() -> None:
+    ln = short_line()
+    offs, cycle = planned_offsets(ln)
+    turn = short_turns(ln)[0]
+    assert turn is not None
+    s_offs, s_cycle = short_offsets(ln, offs, cycle, turn)
+    # As far as the turn stop as planned, with the layover there; not the far end; the turn's time back.
+    assert s_offs[1] == offs[1] + ln["layover_s"]
+    assert 2 not in s_offs
+    assert s_offs[3] == pytest.approx(s_offs[1] + 90.0 + ln["dwell_s"])
+    assert s_cycle < cycle
+    # A turn that does not fit the circuit (the turn stop after the other) is left out: its trips run it all.
+    assert short_turns({**ln, "short_turns": [{"turn_at": 3, "back_from": 1}]}) == [None]
+    # Trips go to the vehicle planned back first, each with its own circuit time.
+    assert trip_blocks([(0, 1000), (600, 300), (900, 1000)]) == [[0], [1, 2]]
+
+
+def test_a_line_with_short_trips_runs_them_in_traffic(tmp_path: Path) -> None:
+    pytest.importorskip("libsumo")
+    from mobsim_worker.jobs.road import osm, service  # noqa: PLC0415
+    from mobsim_worker.jobs.road.job import run_road  # noqa: PLC0415 (needs SUMO)
+    from mobsim_worker.jobs.road.network import RoadNet, netconvert  # noqa: PLC0415
+
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    data = osm.merge_tiles(tiles())
+    d = depot()
+    ways = {"d1": osm.add_depot(data, d["network"])}
+    keep = [str(i) for i in data.ways if i >= osm.ADDED_ID_BASE]
+    osm.write(data, str(tmp_path / "streets.osm"))
+    netconvert(str(tmp_path / "streets.osm"), str(tmp_path / "net.net.xml"), str(tmp_path), False, keep)
+    net = RoadNet(str(tmp_path / "net.net.xml"))
+    ln = short_line()
+    plan = service.plan_line(net, ln, service.Depots(net, [d], ways))
+    assert plan.problem is None
+    short = [(v, t) for v in plan.vehicles for t, k in enumerate(v.turns) if k == 0]
+    assert len(short) == 3
+    for v, t in short:
+        calls = [s for s in v.stops if s.trip == t and s.kind != "last"]
+        # It calls at West End, Middle (where it turns and waits) and Middle the other way, not at East End.
+        assert [s.point for s in calls] == [0, 1, 3]
+        assert calls[1].kind == "end_stop"
+        assert calls[1].planned_dep == pytest.approx(v.trips[t] + 60 + 20 + 120)
+
+    scenario = {**SCENARIO, "lines": [ln], "depots": [depot()]}
+    settings = {"params": {"from_s": 7 * H, "to_s": 7.5 * H, "warmup_s": 600, "seed": 1}}
+    (tmp_path / "run").mkdir()
+    outcome, result, _ = run_road(settings, scenario, tiles(), Recorder(), str(tmp_path / "run"))
+    assert outcome == "done"
+    r = result["lines"][0]
+    assert r["problem"] is None and r["trips_run"] == r["trips"] == 6
+    assert result["run"]["teleports"] == 0

@@ -146,6 +146,8 @@ export const roadFa = {
     "مسیر خروج از پایانه دنبال نمی‌شود ({why})؛ وسایل نقلیه کوتاه‌ترین راه را می‌روند",
   "road.note.pullInNotFollowed":
     "مسیر ورود به پایانه دنبال نمی‌شود ({why})؛ وسایل نقلیه کوتاه‌ترین راه را می‌روند",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "بدون پایانه: وسایل نقلیه در خیابان شروع و تمام می‌کنند",
   "road.note.noSlot": "وسیله {n} در پایانه جا ندارد: از ورودی پایانه شروع می‌کند",
   "road.note.cannotLeave": "وسیله {n} نمی‌تواند از پایانه بیرون برود: در خیابان شروع می‌کند",

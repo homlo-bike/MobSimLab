@@ -1262,12 +1262,14 @@ export function RailwayEditor({
    */
   /**
    * Purpose: send the network check's findings to the message console (App settings), with what each is about
-   * (line operation or capacity): a warning as a warning, a note as a suggestion. Nothing while it is off.
+   * (line operation or capacity): an error as an error, a warning as a warning, a note as a suggestion. Nothing
+   * while it is off.
    */
   const postFindings = (findings: readonly NetworkFinding[]) => {
     for (const f of findings) {
       const layer = tNow(f.layer === 3 ? "rail.netcheck.layer3" : "rail.netcheck.layer2");
-      post(f.severity === "warning" ? "warning" : "suggestion", source, `${layer} · ${engineTextNow(f)}`);
+      const kind = f.severity === "error" || f.severity === "warning" ? f.severity : "suggestion";
+      post(kind, source, `${layer} · ${engineTextNow(f)}`);
     }
   };
   const checkNetwork = async (built = false) => {

@@ -41,7 +41,7 @@ export const adviceUz = {
   "advice.cap.pileUp": "{line}: kechikishlar to‘planib, davr oxirida o‘rtacha hali {late}",
   "advice.cap.pileUpFix":
     "Kechikkan poyezd keyingisini ushlab qolmasligi uchun oxirgi bekatlarda tiklanish vaqtini qo‘shing yoki biroz kamroq qatnating.",
-  "advice.cap.full": "{line}: transport {from} dan {to} gacha {share} to‘la, {time}",
+  "advice.cap.full": "{line}: {from} dan {to} gacha talab o‘rinlarning {share} qismi, {time}",
   "advice.cap.fullMore":
     "Davr davomida {left} kishi chiqa olmay qoladi. Yo‘l har bir yo‘nalishda soatiga {n} tagacha poyezdga imkon beradi: tez-tez qatnating yoki uzunroq poyezdlardan foydalaning.",
   "advice.cap.fullLonger":

@@ -16,6 +16,7 @@ import {
 import { pickStreetParams } from "./loadPlans";
 import type { LineLoad } from "./loads";
 import { STREET_RUN_DEFAULTS, type StopResult, type StreetLineResult, TRAFFIC_FACTOR } from "./streetRun";
+import { NotRunChecks } from "./NotRunChecks";
 import { LoadMetrics, StopQueues, StreetCard } from "./SystemResults";
 import type { CapacityParams, CapacityRun as Run, LineInfo, Point } from "./types";
 
@@ -51,6 +52,7 @@ export function RunResults({
           })}
         </p>
       </div>
+      <NotRunChecks lines={shownLines} />
       {shownLines.map((l) => (
         <LineCard key={l.info.id} line={l} limit={limit} load={loads[`rail:${l.info.id}`]} />
       ))}
@@ -150,11 +152,10 @@ function LineCard({ line, limit, load }: { line: LineState; limit: number; load?
   // that ran; with none run there is nothing to measure.
   const ran = ranText(p, t, tn);
   const noneRan = p.unplaced > 0 && p.trips === 0;
-  const metric = (label: string, value: string, hint?: string, qualifier?: string | null) => (
+  const metric = (label: string, value: string, hint?: string) => (
     <div className="rounded-lg bg-slate-50 px-2.5 py-2">
       <dt className="text-xs text-slate-500">{label}</dt>
       <dd className="font-semibold">{value}</dd>
-      {qualifier && <dd className="text-xs font-medium text-amber-800">{qualifier}</dd>}
       {hint && <dd className="text-xs text-slate-500">{hint}</dd>}
     </div>
   );
@@ -192,7 +193,6 @@ function LineCard({ line, limit, load }: { line: LineState; limit: number; load?
           t("capacity.onTime"),
           noneRan ? "–" : pct(p.punctuality),
           noneRan ? undefined : t("capacity.onTimeHint", { share: pct(p.disturbed_punctuality) }),
-          ran,
         )}
         {metric(
           t("capacity.delays"),
@@ -200,9 +200,10 @@ function LineCard({ line, limit, load }: { line: LineState; limit: number; load?
           noneRan
             ? undefined
             : t("capacity.delaysHint", { passed: secs(p.knock_on_s, t), left: secs(p.residual_delay_s, t) }),
-          ran,
         )}
       </dl>
+      {/* Once for both figures above, which describe only the trips that ran (retest, 14 Dec). */}
+      {ran && <p className="mt-1.5 text-xs font-medium text-amber-800">{ran}</p>}
       {(line.sweep.length > 0 || line.sweeping) && (
         <div className="mt-3">
           <p className="text-sm font-medium">

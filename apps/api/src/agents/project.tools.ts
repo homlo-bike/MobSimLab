@@ -53,6 +53,18 @@ export interface ProjectToolDeps {
 export const MAX_PROJECT_FILE_BYTES = 20 * 1024 * 1024;
 
 /** The kinds of fetched and imported data a .mslab file can carry (apps/api/src/mslab/fetched.ts). */
+/** A street line's service band for the agents' tools: its hours and headway. */
+const BAND = z.object({
+  from_min: z.number().int().min(0).max(1439).describe("start, minutes after midnight"),
+  to_min: z
+    .number()
+    .int()
+    .min(0)
+    .max(1439)
+    .describe("end, minutes after midnight; at or before the start ends the next morning"),
+  headway_min: z.number().min(1).max(480).describe("minutes between departures in the band"),
+});
+
 const FETCHED_KINDS = [
   "facts",
   "economy",
@@ -615,22 +627,15 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         .max(1439 + 1440)
         .optional()
         .describe("minutes after midnight; past midnight is more than 1440"),
-      night: z
-        .object({
-          from_min: z.number().int().min(0).max(1439).describe("start, minutes after midnight"),
-          to_min: z
-            .number()
-            .int()
-            .min(0)
-            .max(1439)
-            .describe("end, minutes after midnight; at or before the start ends the next morning"),
-          headway_min: z.number().min(1).max(480).describe("minutes between departures in the band"),
-        })
-        .nullable()
+      bands: z
+        .array(BAND)
         .optional()
         .describe(
-          "night service: between its hours the line runs every headway_min instead of its day service (weekdays, and other days without their own); null removes it",
+          "service bands (evening, night, ...): between each band's hours the line runs every headway_min instead of its day service (weekdays, and other days without their own); where two overlap the later one runs; [] removes them",
         ),
+      night: BAND.nullable()
+        .optional()
+        .describe("one night band: the same as bands with just this band; null removes the bands"),
       short_turns: z
         .array(
           z.object({
@@ -650,6 +655,14 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
               .union([z.literal(2), z.literal(3), z.literal(4)])
               .optional()
               .describe("every 2nd, 3rd or 4th trip of the day turns there"),
+            share: z
+              .number()
+              .gt(0)
+              .max(1)
+              .optional()
+              .describe(
+                "instead of every: this share of the day's trips (0.3 for 30 %) turns there, spread evenly",
+              ),
             window_from_min: z
               .number()
               .int()
@@ -695,11 +708,13 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       off_peak_headway_min?: number;
       first_departure_min?: number;
       last_departure_min?: number;
+      bands?: { from_min: number; to_min: number; headway_min: number }[];
       night?: { from_min: number; to_min: number; headway_min: number } | null;
       short_turns?: {
         turn_at: number;
         back_from: number;
         every?: 2 | 3 | 4;
+        share?: number;
         window_from_min?: number;
         window_to_min?: number;
       }[];
@@ -719,6 +734,15 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         ...(a.off_peak_headway_min !== undefined ? { offPeakHeadwayMin: a.off_peak_headway_min } : {}),
         ...(a.first_departure_min !== undefined ? { firstMin: a.first_departure_min } : {}),
         ...(a.last_departure_min !== undefined ? { lastMin: a.last_departure_min } : {}),
+        ...(a.bands !== undefined
+          ? {
+              bands: a.bands.map((b) => ({
+                fromMin: b.from_min,
+                toMin: b.to_min,
+                headwayMin: b.headway_min,
+              })),
+            }
+          : {}),
         ...(a.night !== undefined
           ? {
               night: a.night && {
@@ -736,7 +760,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
                 trips:
                   s.every !== undefined
                     ? { every: s.every }
-                    : { fromMin: s.window_from_min ?? NaN, toMin: s.window_to_min ?? NaN },
+                    : s.share !== undefined
+                      ? { share: s.share }
+                      : { fromMin: s.window_from_min ?? NaN, toMin: s.window_to_min ?? NaN },
               })),
             }
           : {}),

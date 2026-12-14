@@ -50,15 +50,31 @@ describe("night band", () => {
   });
 
   it("a Saturday without its own band runs the weekday's, one with its own runs that", () => {
+    // A line saved with one night band, before lines had several: it reads as a list of one.
     const timing = {
       night,
       days: { saturday: { firstMin: 360, lastMin: 1380, peakHeadwayMin: 15, offPeakHeadwayMin: 20 } },
     };
-    expect(streetTimingFor(timing, "saturday").night).toEqual(night);
+    expect(streetTimingFor(timing, "saturday").bands).toEqual([night]);
     const own = { fromMin: 22 * 60, toMin: 6 * 60, headwayMin: 60 };
     const withOwn = { ...timing, days: { saturday: { ...timing.days.saturday, night: own } } };
-    expect(streetTimingFor(withOwn, "saturday").night).toEqual(own);
-    expect(streetTimingFor(withOwn, "weekday").night).toEqual(night);
+    expect(streetTimingFor(withOwn, "saturday").bands).toEqual([own]);
+    expect(streetTimingFor(withOwn, "weekday").bands).toEqual([night]);
+    // A day type's own empty list: no band that day.
+    const none = { ...timing, days: { saturday: { ...timing.days.saturday, bands: [] } } };
+    expect(streetTimingFor(none, "saturday").bands).toBeUndefined();
+  });
+
+  it("runs several bands, each its own headway, the later one where two overlap", () => {
+    const evening = { fromMin: 19 * 60, toMin: 23 * 60 + 30, headwayMin: 15 };
+    const trips = plannedTrips(day, 600, 1200, [evening, night]);
+    const at = (h: number) => trips.find((t) => t.at === h * H);
+    expect(at(19)?.headwayS).toBe(900);
+    expect(at(22.75)?.headwayS).toBe(900);
+    // From 23:00 the night band runs (it comes later in the list).
+    expect(at(23)?.headwayS).toBe(1800);
+    expect(trips.some((t) => t.at === 23.25 * H)).toBe(false);
+    expect(trips.filter((t) => t.night && t.at < 23 * H).length).toBe(16);
   });
 });
 
@@ -73,6 +89,17 @@ describe("short turns", () => {
     expect(validShortTurn({ turnAt: 1, backFrom: 3, trips: { fromMin: 480, toMin: 420 } }, stops)).toBe(
       false,
     );
+  });
+
+  it("turns a share of the departures short, spread evenly", () => {
+    const turns: ShortTurn[] = [{ turnAt: 1, backFrom: 3, trips: { share: 0.3 } }];
+    expect(validShortTurn(turns[0], stops)).toBe(true);
+    expect(validShortTurn({ turnAt: 1, backFrom: 3, trips: { share: 0 } }, stops)).toBe(false);
+    const trips = plannedTrips(day, 600, 1200, undefined, turns);
+    const short = trips.filter((t) => t.turn === 0).length;
+    expect(Math.abs(short - 0.3 * trips.length)).toBeLessThanOrEqual(1);
+    // Never two short trips in a row at 30 %.
+    expect(trips.some((t, i) => t.turn === 0 && trips[i + 1]?.turn === 0)).toBe(false);
   });
 
   it("turns every Nth departure of the day short", () => {
@@ -236,6 +263,19 @@ describe("short trips in the timetable and the vehicle blocks", () => {
       });
     }
     // About half of the direction (its share of the running time).
+    // With a 10 min move between the turn stops, the trip back leaves at least that long after the arrival.
+    const routed = {
+      ...line,
+      shortTurns: [
+        { ...line.shortTurns[0]!, route: { coords: [], length_m: 3000, time_s: 600, status: "ok" as const } },
+      ],
+    };
+    for (const b of streetBlocks({ line: routed, layoverMin: 2, hasDepot: false, maxWaitMin: 60 }))
+      b.runs.forEach((r, i) => {
+        const next = b.runs[i + 1];
+        if (r.trip.startsWith("street-T-0-turn0@") && next)
+          expect(next.departS - r.arriveS).toBeGreaterThanOrEqual(720);
+      });
     expect(outShort[0]!.km).toBeGreaterThan(0.9);
     expect(outShort[0]!.km).toBeLessThan(1.1);
   });
@@ -247,8 +287,20 @@ describe("night band in the simulator", () => {
     const { departures } = await import("../src/features/capacity/streetRun");
     const line = {
       timing: { headwayMin: 10, offPeakHeadwayMin: 20, firstMin: 300, lastMin: 1440, night },
+      view: { points: [] },
     } as never;
     expect(lineDepartures(line, 23 * H, 25 * H)).toEqual([23, 23.5, 24, 24.5].map((h) => h * H));
     expect(departures(line, 23 * H, 25 * H, day).map((d) => d.headway)).toEqual([1800, 1800, 1800, 1800]);
+  });
+});
+
+describe("the routed move between the two turn stops", () => {
+  it("counts in the short circuit", () => {
+    const pts = [{ kind: "end_stop" }, { kind: "stop" }, { kind: "end_stop" }, { kind: "stop" }];
+    const legs = [{ time_s: 600 }, { time_s: 600 }, { time_s: 600 }, { time_s: 600 }];
+    const route = { coords: [], length_m: 400, time_s: 120, status: "ok" as const };
+    expect(
+      shortCycleMin(pts, legs, { turnAt: 1, backFrom: 3, trips: { every: 2 }, route }, 30, 5),
+    ).toBeCloseTo(33.5);
   });
 });

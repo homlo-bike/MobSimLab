@@ -1362,6 +1362,123 @@ impl StreetLine {
         }
     }
 
+    /// Purpose: a leg as the UI sees it: its path in degrees and lane, speeds, waits and checks.
+    /// Inputs: the leg, its index, the indexes of the points it runs from and to, and their positions (drawn as a
+    /// straight line when the leg failed).
+    #[allow(clippy::too_many_arguments)]
+    fn leg_view(
+        &self,
+        g: &RoadGraph,
+        l: &Leg,
+        i_leg: usize,
+        i: usize,
+        j: usize,
+        from_ll: [f64; 2],
+        to_ll: [f64; 2],
+    ) -> LegView {
+        let coords = match &l.path {
+            Some(p) => to_lonlat(g, &p.xy),
+            None => vec![from_ll, to_ll],
+        };
+        let lane_coords = l
+            .path
+            .as_ref()
+            .map(|p| self.leg_lane(g, p, i, j))
+            .unwrap_or_default();
+        let mut ways: Vec<i64> = Vec::new();
+        for a in l.path.iter().flat_map(|p| &p.arcs) {
+            let w = g.arcs[*a as usize].way;
+            if ways.last() != Some(&w) {
+                ways.push(w);
+            }
+        }
+        let level_crossings: Vec<LegCrossingView> = l
+            .path
+            .iter()
+            .flat_map(|p| {
+                self.level_crossings
+                    .iter()
+                    .enumerate()
+                    .filter_map(move |(k, lc)| {
+                        let n = passes(g, p, lc);
+                        (n > 0).then_some(LegCrossingView {
+                            crossing: k,
+                            passes: n,
+                            wait_s: n as f64 * lc.wait.wait_s,
+                        })
+                    })
+            })
+            .collect();
+        let crossing_wait_s = level_crossings.iter().map(|c| c.wait_s).sum();
+        let junction_waits = l
+            .path
+            .as_ref()
+            .map(|p| path_waits(g, p, &self.junction_waits))
+            .unwrap_or_default();
+        LegView {
+            index: i_leg,
+            from: self.points[i].id,
+            to: self.points[j].id,
+            coords,
+            lane_coords,
+            speeds_kmh: l
+                .path
+                .as_ref()
+                .map(|p| segment_speeds_kmh(g, &self.profile, p))
+                .unwrap_or_default(),
+            length_m: l.path.as_ref().map_or(0.0, |p| p.length_m),
+            time_s: l.path.as_ref().map_or(0.0, |p| p.time_s)
+                + crossing_wait_s
+                + junction_waits.wait_s,
+            crossing_wait_s,
+            level_crossings,
+            junction_waits,
+            traffic_delay_s: l.path.as_ref().map_or(0.0, |p| p.traffic_delay_s),
+            mixed_traffic_m: l.path.as_ref().map_or(0.0, |p| p.mixed_traffic_m),
+            bus_lane_m: l.path.as_ref().map_or(0.0, |p| p.bus_lane_m),
+            direct_m: l.direct_m,
+            status: l.status,
+            message: l.message.as_ref().map(Msg::english),
+            message_msg: l.message.clone(),
+            ways,
+            setup_detour: None,
+        }
+    }
+
+    /// Purpose: the route a short turn takes from the stop where its trips turn back to the stop they start back
+    /// from (`from` and `to` are point ids), routed and checked like a leg of the line. Its index is the line's
+    /// number of legs. None when either point is not on the line.
+    pub fn turn_leg(&self, g: &RoadGraph, from: u32, to: u32) -> Option<LegView> {
+        let i = self.points.iter().position(|p| p.id == from)?;
+        let j = self.points.iter().position(|p| p.id == to)?;
+        let lonlat = |k: usize| {
+            let (x, y) = self.display_xy(g, &self.points[k]);
+            let (lon, lat) = g.proj.to_lonlat(x, y);
+            [lon, lat]
+        };
+        let leg = match (self.points[i].anchor, self.points[j].anchor) {
+            (Some(a), Some(b)) => {
+                let path = route(
+                    g,
+                    &self.profile,
+                    a,
+                    b,
+                    SearchOptions {
+                        allow_u_turns: false,
+                    },
+                );
+                self.judge(g, a, b, path)
+            }
+            _ => Leg {
+                path: None,
+                direct_m: None,
+                status: Status::Error,
+                message: Some(msg!("street.line.not_on_road")),
+            },
+        };
+        Some(self.leg_view(g, &leg, self.points.len(), i, j, lonlat(i), lonlat(j)))
+    }
+
     /// Purpose: everything the editor draws and lists.
     pub fn view(&self, g: &RoadGraph) -> LineView {
         let n = self.points.len();
@@ -1428,72 +1545,7 @@ impl StreetLine {
                 .enumerate()
                 .map(|(i, l)| {
                     let j = (i + 1) % n;
-                    let coords = match &l.path {
-                        Some(p) => to_lonlat(g, &p.xy),
-                        None => vec![points[i].lonlat, points[j].lonlat],
-                    };
-                    let lane_coords = l
-                        .path
-                        .as_ref()
-                        .map(|p| self.leg_lane(g, p, i, j))
-                        .unwrap_or_default();
-                    let mut ways: Vec<i64> = Vec::new();
-                    for a in l.path.iter().flat_map(|p| &p.arcs) {
-                        let w = g.arcs[*a as usize].way;
-                        if ways.last() != Some(&w) {
-                            ways.push(w);
-                        }
-                    }
-                    let level_crossings: Vec<LegCrossingView> =
-                        l.path
-                            .iter()
-                            .flat_map(|p| {
-                                self.level_crossings.iter().enumerate().filter_map(
-                                    move |(k, lc)| {
-                                        let n = passes(g, p, lc);
-                                        (n > 0).then_some(LegCrossingView {
-                                            crossing: k,
-                                            passes: n,
-                                            wait_s: n as f64 * lc.wait.wait_s,
-                                        })
-                                    },
-                                )
-                            })
-                            .collect();
-                    let crossing_wait_s = level_crossings.iter().map(|c| c.wait_s).sum();
-                    let junction_waits = l
-                        .path
-                        .as_ref()
-                        .map(|p| path_waits(g, p, &self.junction_waits))
-                        .unwrap_or_default();
-                    LegView {
-                        index: i,
-                        from: self.points[i].id,
-                        to: self.points[j].id,
-                        coords,
-                        lane_coords,
-                        speeds_kmh: l
-                            .path
-                            .as_ref()
-                            .map(|p| segment_speeds_kmh(g, &self.profile, p))
-                            .unwrap_or_default(),
-                        length_m: l.path.as_ref().map_or(0.0, |p| p.length_m),
-                        time_s: l.path.as_ref().map_or(0.0, |p| p.time_s)
-                            + crossing_wait_s
-                            + junction_waits.wait_s,
-                        crossing_wait_s,
-                        level_crossings,
-                        junction_waits,
-                        traffic_delay_s: l.path.as_ref().map_or(0.0, |p| p.traffic_delay_s),
-                        mixed_traffic_m: l.path.as_ref().map_or(0.0, |p| p.mixed_traffic_m),
-                        bus_lane_m: l.path.as_ref().map_or(0.0, |p| p.bus_lane_m),
-                        direct_m: l.direct_m,
-                        status: l.status,
-                        message: l.message.as_ref().map(Msg::english),
-                        message_msg: l.message.clone(),
-                        ways,
-                        setup_detour: None,
-                    }
+                    self.leg_view(g, l, i, i, j, points[i].lonlat, points[j].lonlat)
                 })
                 .collect()
         };

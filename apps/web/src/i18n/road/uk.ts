@@ -146,6 +146,8 @@ export const roadUk = {
     "Маршрут виїзду з депо не дотримується ({why}); машини їдуть найкоротшим шляхом",
   "road.note.pullInNotFollowed":
     "Маршрут заїзду в депо не дотримується ({why}); машини їдуть найкоротшим шляхом",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Немає депо: машини починають і закінчують на вулиці",
   "road.note.noSlot": "Машині {n} немає місця в депо: вона починає біля в'їзду в депо",
   "road.note.cannotLeave": "Машина {n} не може виїхати з депо: вона починає на вулиці",

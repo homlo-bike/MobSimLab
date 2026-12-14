@@ -9,9 +9,13 @@
  * layover soaks up delay. Each trip meets its own traffic: the routed delay in main-road traffic (from the
  * project's `street.mixed_traffic_delay_share` and `street.bus_lane_delay_share`) is scaled by a factor drawn
  * between the assumption's low and high ends (triangular, most likely the central value).
+ *
+ * Short turns: a trip that makes one runs the circuit as far as the turn stop, waits there for its scheduled
+ * departure (the turn counts as an end), takes the turn's route to the stop it starts back from (its routed
+ * time, without traffic) and runs the rest of the circuit from there.
  */
 import { projectServiceDay, type ServiceDay } from "../journey-planner/network";
-import { periodsWithNight } from "../street-lines/serviceBands";
+import { fittingTurns, plannedTrips, type ShortTurn, timingBands } from "../street-lines/serviceBands";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
 import { distanceM } from "../../map/geo";
@@ -106,6 +110,14 @@ export interface Step {
   /** The leg's index in the line's route, and the legal speed of each segment of its route, km/h (if known). */
   leg: number;
   speeds_kmh?: number[];
+  /** A short trip does not pass this point (a step of the circuit beyond its turn). */
+  skip?: boolean;
+}
+
+/** A way a trip runs round the circuit: its steps (the whole circuit's, or a short turn's) and planned offsets. */
+export interface Way {
+  steps: Step[];
+  planned: number[];
 }
 
 /** Purpose: a stop's name as the journey planner and the Tables tab give it. */
@@ -188,24 +200,123 @@ export function circuit(line: SavedStreetLine): Step[] | null {
   return steps;
 }
 
+/** A departure from the first end stop: when, the headway it leaves in, and its short turn (null: the whole route). */
+export interface Departure {
+  at: number;
+  headway: number;
+  turn: number | null;
+}
+
+/** Purpose: the line's short turns that fit its route, in the order its departures name them. */
+export function lineShortTurns(line: SavedStreetLine): ShortTurn[] {
+  return fittingTurns(line.view.points, line.timing.shortTurns);
+}
+
 /**
  * Purpose: the departures from the first end stop in a window, as the journey planner's timetable has them, with
- * the line's night band. Short turns do not run in the system test yet: every trip runs the whole route.
+ * the line's night band and its short trips (each with the short turn it makes, an index into `lineShortTurns`).
  */
 export function departures(
   line: SavedStreetLine,
   fromS: number,
   toS: number,
   day: ServiceDay = projectServiceDay(),
-): { at: number; headway: number }[] {
+): Departure[] {
   const off = Math.max(1, Math.round(line.timing.headwayMin * 60));
   const peak = Math.max(60, Math.round(off / 2));
-  const out: { at: number; headway: number }[] = [];
-  for (const p of periodsWithNight(day, peak, off, line.timing.night)) {
-    for (let t = p.start_time; t < p.end_time; t += p.headway_secs)
-      if (t >= fromS && t < toS) out.push({ at: t, headway: p.headway_secs });
+  return plannedTrips(day, peak, off, timingBands(line.timing), lineShortTurns(line))
+    .filter((x) => x.at >= fromS && x.at < toS)
+    .map((x) => ({ at: x.at, headway: x.headwayS, turn: x.turn }));
+}
+
+/**
+ * Purpose: the circuit as a short trip runs it: as far as the turn stop, which becomes an end (dwell and layover,
+ * and the trip waits there for its scheduled departure), then the turn's route to the stop it starts back from
+ * (its routed time; straight at 18 km/h before it was routed), then on round the circuit. The points between are
+ * skipped. Output: null when the turn does not fit the circuit from its first end stop (the trip runs it all).
+ */
+export function turnSteps(line: SavedStreetLine, steps: Step[], turn: ShortTurn): Step[] | null {
+  const v = line.view;
+  const n = v.points.length;
+  const s0 = Math.max(
+    0,
+    v.points.findIndex((p) => p.kind === "end_stop"),
+  );
+  const t = (turn.turnAt - s0 + n) % n;
+  const b = (turn.backFrom - s0 + n) % n;
+  if (t < 1 || b < t || steps.length !== n) return null;
+  const layover = line.timing.layoverMin * 60;
+  const r = turn.route;
+  return steps.map((st, k) => {
+    // Step k arrives at point k + 1 of the circuit from its first end stop.
+    const q = k + 1;
+    if (q === t && !st.end) return { ...st, end: true, stop_s: st.stop_s + layover };
+    if (q > t && q < b) return { ...st, skip: true, free_s: 0, traffic_s: 0, stop_s: 0 };
+    if (q === b && b > t) {
+      const routed = !!r && r.status !== "error" && r.coords.length >= 2;
+      const time = r && r.time_s > 0 ? r.time_s : distanceM(steps[t - 1]!.at, st.at) / UNROUTED_MPS;
+      const out: Step = { ...st, free_s: time, traffic_s: 0, coords: routed ? r.coords : [], leg: -1 };
+      // The turn's route has no legal speeds of its own.
+      delete out.speeds_kmh;
+      return out;
+    }
+    return st;
+  });
+}
+
+/**
+ * Purpose: the ways a line's trips run: the whole circuit first, then one per short turn (`lineShortTurns`
+ * order; the whole circuit for a turn that does not fit). A departure's way is `ways[turn + 1]`.
+ */
+export function lineWays(line: SavedStreetLine, steps: Step[]): Way[] {
+  const whole = { steps, planned: plannedOffsets(steps) };
+  return [
+    whole,
+    ...lineShortTurns(line).map((s) => {
+      const st = turnSteps(line, steps, s);
+      return st ? { steps: st, planned: plannedOffsets(st) } : whole;
+    }),
+  ];
+}
+
+/** Purpose: the way a departure runs (`lineWays`). */
+export function wayOf(ways: readonly Way[], turn: number | null | undefined): Way {
+  return ways[(turn ?? -1) + 1] ?? ways[0]!;
+}
+
+/** Purpose: the next step a trip passes after step `i` (a short trip skips some), or the last. */
+export function nextStep(steps: readonly Step[], i: number): number {
+  let j = i + 1;
+  while (j < steps.length - 1 && steps[j]!.skip) j++;
+  return j;
+}
+
+/** Purpose: the step a trip passed before step `i` (a short trip skips some); -1 before the first. */
+export function prevStep(steps: readonly Step[], i: number): number {
+  let j = i - 1;
+  while (j >= 0 && steps[j]!.skip) j--;
+  return j;
+}
+
+/**
+ * Purpose: how many vehicles a line's departures need: a circuit over the shortest headway, or more when its short
+ * trips need them (each departure takes the vehicle planned back first, as the road run gives them out).
+ */
+export function vehiclesFor(deps: readonly Departure[], ways: readonly Way[]): number {
+  if (!deps.length) return 0;
+  const headway = Math.min(...deps.map((d) => d.headway));
+  const round = Math.ceil(ways[0]!.planned.at(-1)! / headway);
+  if (deps.every((d) => d.turn === null)) return round;
+  const free: number[] = [];
+  for (const d of deps) {
+    const back = d.at + wayOf(ways, d.turn).planned.at(-1)!;
+    let best = -1;
+    for (let i = 0; i < free.length; i++)
+      if (free[i]! <= d.at && (best < 0 || free[i]! < free[best]!)) best = i;
+    if (best < 0) free.push(back);
+    else free[best] = back;
   }
-  return out;
+  return Math.max(round, free.length);
 }
 
 /** One trip of a street line vehicle as run. */
@@ -219,6 +330,8 @@ export interface StreetTrip {
   /** When it got to each step's point, and when it left it (the last step: when it was back), s. */
   arrive: number[];
   depart: number[];
+  /** The short turn it made (an index into `lineShortTurns`); absent or null: the whole circuit. */
+  turn?: number | null;
 }
 
 /**
@@ -230,23 +343,37 @@ export interface StreetTrip {
  */
 export function runTrips(
   line: SavedStreetLine,
-  steps: Step[],
-  deps: { at: number }[],
-  planned: number[],
+  whole: Step[],
+  deps: { at: number; turn?: number | null }[],
+  wholePlanned: number[],
   vehicles: number,
   rnd: () => number,
+  ways: readonly Way[] = [{ steps: whole, planned: wholePlanned }],
 ): StreetTrip[] {
   // When each vehicle is back at the first stop and ready.
   const free: number[] = new Array<number>(vehicles).fill(-Infinity);
   const trips: StreetTrip[] = [];
   for (const d of deps) {
+    const { steps, planned } = wayOf(ways, d.turn);
     let v = 0;
     for (let i = 1; i < free.length; i++) if (free[i]! < free[v]!) v = i;
     const f = triangular(rnd(), TRAFFIC_FACTOR);
     let at = Math.max(d.at, free[v]!);
-    const trip: StreetTrip = { vehicle: v, at: d.at, start: at, arrive: [], depart: [] };
+    const trip: StreetTrip = {
+      vehicle: v,
+      at: d.at,
+      start: at,
+      arrive: [],
+      depart: [],
+      turn: d.turn ?? null,
+    };
     for (let i = 0; i < steps.length; i++) {
       const s = steps[i]!;
+      if (s.skip) {
+        trip.arrive.push(NaN);
+        trip.depart.push(NaN);
+        continue;
+      }
       at += s.free_s + s.traffic_s * f;
       trip.arrive.push(at);
       if (i === steps.length - 1) {
@@ -280,9 +407,11 @@ interface Prepared {
   line: SavedStreetLine;
   index: number;
   steps: Step[];
-  deps: { at: number; headway: number }[];
-  inPeriod: { at: number; headway: number }[];
+  deps: Departure[];
+  inPeriod: Departure[];
   planned: number[];
+  /** The ways its trips run (`lineWays`). */
+  ways: Way[];
   vehicles: number;
   /** The shared stop of each step (index into the stops), -1 at a via point. */
   stopAt: number[];
@@ -350,10 +479,10 @@ function prepare(line: SavedStreetLine, index: number, p: StreetRunParams): Prep
   const deps = departures(line, p.from_s - p.warmup_s, p.to_s + p.recovery_s);
   const inPeriod = deps.filter((d) => d.at >= p.from_s && d.at < p.to_s);
   if (!inPeriod.length) return null;
-  const planned = plannedOffsets(steps);
-  const headway = Math.min(...inPeriod.map((d) => d.headway));
-  const vehicles = Math.ceil(planned.at(-1)! / headway);
-  return { line, index, steps, deps, inPeriod, planned, vehicles, stopAt: [] };
+  const ways = lineWays(line, steps);
+  const planned = ways[0]!.planned;
+  const vehicles = vehiclesFor(inPeriod, ways);
+  return { line, index, steps, deps, inPeriod, planned, ways, vehicles, stopAt: [] };
 }
 
 /**
@@ -474,6 +603,8 @@ function runTogether(
   const inUse = stops.map(() => 0);
   const queue: { l: number; k: number; i: number; asked: number }[][] = stops.map(() => []);
   const slot = (l: number, i: number) => lines[l]!.stopAt[i]!;
+  /** The way departure k of line l runs. */
+  const way = (l: number, k: number) => wayOf(lines[l]!.ways, lines[l]!.deps[k]!.turn);
 
   lines.forEach((L, l) =>
     L.deps.forEach((d, k) => ev.push(d.at - L.line.timing.dwellS, { kind: "due", l, k })),
@@ -497,12 +628,14 @@ function runTogether(
       });
       return;
     }
-    const s = L.steps[i]!;
-    const dep = s.end ? Math.max(t + dwell, trip.at + L.planned[i]!) : t + s.stop_s;
+    const w = way(l, k);
+    const s = w.steps[i]!;
+    const dep = s.end ? Math.max(t + dwell, trip.at + w.planned[i]!) : t + s.stop_s;
     trip.depart[i] = dep;
     ev.push(dep, { kind: "leave", stop: slot(l, i) });
-    const n = L.steps[i + 1]!;
-    ev.push(dep + n.free_s + n.traffic_s * factors[l]![k]!, { kind: "arrive", l, k, i: i + 1 });
+    const j = nextStep(w.steps, i);
+    const n = w.steps[j]!;
+    ev.push(dep + n.free_s + n.traffic_s * factors[l]![k]!, { kind: "arrive", l, k, i: j });
   };
 
   /** Asks for a loading area at step i (-1: the first stop) at `t`. */
@@ -529,7 +662,15 @@ function runTogether(
       if (v < 0) return;
       const k = waiting[l]!.shift()!;
       idle[l]![v] = false;
-      trips[l]![k] = { vehicle: v, at: L.deps[k]!.at, start: 0, arrive: [], depart: [] };
+      const n = L.steps.length;
+      trips[l]![k] = {
+        vehicle: v,
+        at: L.deps[k]!.at,
+        start: 0,
+        arrive: new Array<number>(n).fill(NaN),
+        depart: new Array<number>(n).fill(NaN),
+        turn: L.deps[k]!.turn,
+      };
       ask(l, k, -1, t);
     }
   };
@@ -551,7 +692,8 @@ function runTogether(
     } else if (e.kind === "arrive") {
       const L = lines[e.l]!;
       const trip = trips[e.l]![e.k]!;
-      const s = L.steps[e.i]!;
+      const w = way(e.l, e.k);
+      const s = w.steps[e.i]!;
       trip.arrive[e.i] = t;
       if (e.i === L.steps.length - 1) {
         // Back at the first stop: ready for its next departure.
@@ -561,16 +703,17 @@ function runTogether(
         ev.push(t, { kind: "ready", l: e.l });
       } else if (!s.stop) {
         trip.depart[e.i] = t;
-        const n = L.steps[e.i + 1]!;
+        const j = nextStep(w.steps, e.i);
+        const n = w.steps[j]!;
         ev.push(t + n.free_s + n.traffic_s * factors[e.l]![e.k]!, {
           kind: "arrive",
           l: e.l,
           k: e.k,
-          i: e.i + 1,
+          i: j,
         });
       } else if (s.end) {
         // Waits off the stop for its departure, and comes in to board for the dwell before it.
-        const come = Math.max(t, trip.at + L.planned[e.i]! - L.line.timing.dwellS);
+        const come = Math.max(t, trip.at + w.planned[e.i]! - L.line.timing.dwellS);
         if (come > t) ev.push(come, { kind: "ask", l: e.l, k: e.k, i: e.i });
         else ask(e.l, e.k, e.i, t);
       } else ask(e.l, e.k, e.i, t);
@@ -627,12 +770,16 @@ function lineResult(L: Prepared, runs: StreetTrip[][], p: StreetRunParams): Stre
     const act: number[][] = steps.map(() => []);
     const plan: number[][] = steps.map(() => []);
     for (const trip of trips) {
-      cycles++;
-      cycleSum += trip.arrive.at(-1)! - trip.start;
+      const w = wayOf(L.ways, trip.turn);
+      // The circuit as run: whole circuits only (a short trip runs less of it).
+      if (w === L.ways[0]) {
+        cycles++;
+        cycleSum += trip.arrive.at(-1)! - trip.start;
+      }
       for (let i = 0; i < steps.length - 1; i++) {
-        if (!steps[i]!.stop) continue;
+        if (!w.steps[i]!.stop || w.steps[i]!.skip) continue;
         act[i]!.push(trip.depart[i]!);
-        plan[i]!.push(trip.at + planned[i]!);
+        plan[i]!.push(trip.at + w.planned[i]!);
       }
     }
     for (let i = 0; i < steps.length; i++) {
