@@ -697,6 +697,7 @@ export function NetworkMap({
                 label={LABEL_DIRS[dirK]!}
                 straight={straighten}
                 shape={doc.stationShape}
+                style={doc.mapStyle}
               />
               {/* What is clicked and dragged: the mark's area, not drawn. */}
               <circle

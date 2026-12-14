@@ -15,6 +15,7 @@ import {
   type SchematicDoc,
   useModeLabel,
   STATION_SHAPES,
+  MAP_STYLES,
 } from "./common";
 import { pluginVehicleFacts, useLineProfile, useSchematicDetailsState, withPluginVehicles } from "./details";
 import { useConsoleMessage } from "../../shell/messageConsole";
@@ -265,7 +266,10 @@ export function Schematic({
   const onPanStart = (e: React.PointerEvent<HTMLDivElement>) => {
     const tg = e.target as Element;
     // Stations, names, area corners and the pop-up keep their own pointer.
-    if (e.button !== 0 || tg.closest("[data-station], [data-corner], [data-placed], [role=dialog], .maplibregl-ctrl"))
+    if (
+      e.button !== 0 ||
+      tg.closest("[data-station], [data-corner], [data-placed], [role=dialog], .maplibregl-ctrl")
+    )
       return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     startGesture();
@@ -687,6 +691,25 @@ export function Schematic({
                 </span>
               </label>
             )}
+            <label className="flex flex-col gap-1.5">
+              <span className="caps">{t("schematic.mapStyle")}</span>
+              <span className="field">
+                <select
+                  value={d.mapStyle ?? ""}
+                  disabled={!onDoc}
+                  onChange={(e) =>
+                    set({ mapStyle: (e.target.value || undefined) as SchematicDoc["mapStyle"] })
+                  }
+                >
+                  <option value="">{t("schematic.mapStyle.berlin")}</option>
+                  {MAP_STYLES.map((k) => (
+                    <option key={k} value={k}>
+                      {t(`schematic.mapStyle.${k}`)}
+                    </option>
+                  ))}
+                </select>
+              </span>
+            </label>
             <label className="flex flex-col gap-1.5">
               <span className="caps">{t("schematic.stationShape")}</span>
               <span className="field">

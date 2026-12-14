@@ -169,3 +169,29 @@ describe("badges and icons placed on the map", () => {
     );
   });
 });
+
+describe("city styles", () => {
+  it("saves the city style and draws rings at interchanges in the London style", () => {
+    const onDoc = vi.fn();
+    const { unmount } = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    const bars = screen
+      .getByRole("img", { name: "Schematic network map" })
+      .querySelectorAll('line[stroke="var(--diagram-paper, #ffffff)"]').length;
+    expect(bars).toBeGreaterThan(0);
+    fireEvent.change(screen.getByRole("combobox", { name: "City style" }), { target: { value: "london" } });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ mapStyle: "london" }));
+    unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{ pins: {}, labels: {}, mapStyle: "london" }}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    expect(map.querySelectorAll('circle[stroke="var(--diagram-ink, #1e293b)"]').length).toBeGreaterThan(0);
+  });
+});

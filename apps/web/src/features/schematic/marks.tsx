@@ -4,9 +4,11 @@
  * without stopping run beside it); where lines meet from different directions (an interchange, also between
  * modes), each direction gets its bar and the bars are joined. The planner can choose circles, squares or
  * diamonds instead: a stop of one line is then that shape, white with the line's colour round it, and the bars
- * of several lines get square ends for squares and diamonds.
+ * of several lines get square ends for squares and diamonds. Other city styles: London keeps the ticks and
+ * rings the lines where several stop; Paris draws every stop as a small dot and rings interchanges; Hong Kong
+ * draws every stop as a circle and keeps the bars.
  */
-import { GAP, INK, LINE_W, PAPER, type StationShape } from "./common";
+import { GAP, INK, LINE_W, type MapStyle, PAPER, type StationShape } from "./common";
 import { callsAt, routeOf } from "./corridors";
 import type { Pt } from "./layout";
 import type { SchematicLine } from "./lines";
@@ -87,18 +89,21 @@ const SHAPE_W = 2;
 /**
  * Purpose: a station's mark. Inputs: the lines drawn through it, the direction its name is placed in (a tick
  * of a lone line points away from the other lines, else towards the name), whether lines run at 45° steps
- * (bars are then set square to the nearest step) and the planner's shape (Berlin ticks and bars when absent).
+ * (bars are then set square to the nearest step), the planner's shape and the map's city style (Berlin ticks
+ * and bars when both are absent).
  */
 export function StationMark({
   hits,
   label,
   straight,
   shape,
+  style,
 }: {
   hits: readonly StationHit[];
   label: Pt;
   straight: boolean;
   shape?: StationShape;
+  style?: MapStyle;
 }) {
   const stop = hits.filter((h) => h.stops);
   if (!stop.length) return null;
@@ -114,6 +119,20 @@ export function StationMark({
     const merged = [h, ...near.flat()];
     for (const g of near) groups.splice(groups.indexOf(g), 1);
     groups.push(merged);
+  }
+  // The city styles' marks for a stop of one line, unless the planner chose a shape.
+  if (stop.length === 1 && !shape && (style === "paris" || style === "hongkong")) {
+    const h = stop[0]!;
+    return (
+      <circle
+        cx={f(h.p[0])}
+        cy={f(h.p[1])}
+        r={style === "paris" ? LINE_W * 0.5 : SHAPE_R}
+        fill={PAPER}
+        stroke={h.line.color}
+        strokeWidth={style === "paris" ? 1.5 : SHAPE_W}
+      />
+    );
   }
   if (stop.length === 1 && shape) {
     const h = stop[0]!;
@@ -189,6 +208,30 @@ export function StationMark({
       strokeLinecap={shape === "square" || shape === "diamond" ? "square" : "round"}
     />
   );
+  if (style === "london" || style === "paris") {
+    // A white ring round the lines at each place they stop, joined by a white band edged in ink.
+    const rings = bars.map((x) => ({
+      c: x.c,
+      r: Math.hypot(x.b[0] - x.a[0], x.b[1] - x.a[1]) / 2 + (style === "paris" ? 4 : 5),
+    }));
+    return (
+      <g>
+        {links.map((s, k) => seg(s, LINK_OUT + 2, INK, `lo${k}`))}
+        {links.map((s, k) => seg(s, LINK_IN + 2, PAPER, `li${k}`))}
+        {rings.map((x, k) => (
+          <circle
+            key={`r${k}`}
+            cx={f(x.c[0])}
+            cy={f(x.c[1])}
+            r={f(x.r)}
+            fill={PAPER}
+            stroke={INK}
+            strokeWidth={style === "paris" ? 2 : 2.5}
+          />
+        ))}
+      </g>
+    );
+  }
   return (
     <g>
       {links.map((s, k) => seg(s, LINK_OUT, INK, `lo${k}`))}

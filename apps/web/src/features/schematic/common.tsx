@@ -59,6 +59,8 @@ export interface SchematicDoc {
   showAreas?: boolean;
   /** Mode layers switched off. */
   hidden?: Layer[];
+  /** The city style of the station marks (Berlin when absent). */
+  mapStyle?: MapStyle;
   /** The mark of a stop: Berlin ticks and bars when absent, else circles, squares or diamonds. */
   stationShape?: StationShape;
   /** How each line is drawn, by line id (solid without an outline when absent). */
@@ -80,6 +82,10 @@ export interface SchematicDoc {
   /** The network as last drawn, small, for the project card (written by the network map). */
   thumb?: SchematicThumb;
 }
+
+/** City styles other than Berlin's for the station marks. */
+export const MAP_STYLES = ["london", "paris", "hongkong"] as const;
+export type MapStyle = (typeof MAP_STYLES)[number];
 
 /** Stop marks other than the Berlin ticks and bars. */
 export const STATION_SHAPES = ["circle", "square", "diamond"] as const;
