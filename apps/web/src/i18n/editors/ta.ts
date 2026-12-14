@@ -404,12 +404,12 @@ export const editorsTa = {
     "டர்ன்அவுட் (இரட்டைத் தண்டவாளத்தில் இரட்டைச் சந்திப்பு) வைக்க தண்டவாளத்தைக் கிளிக் செய்து, பின்னர் கிளையை வரையவும்.",
   "rail.hint.branch":
     "இப்போது புதிய தடமாற்றியின் கிளையை வரையுங்கள்: அது செல்லும் இடத்தில் சொடுக்குங்கள், முடிக்க இருமுறை சொடுக்குங்கள். இன்னொரு தடமாற்றியை வைக்க அதே தடத்தில் மீண்டும் சொடுக்குங்கள்; Esc தடமாற்றியைக் கிளையின்றி வைத்திருக்கும்.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -566,7 +566,7 @@ export const editorsTa = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "ஒற்றைத் தடப் பகுதியிலிருந்து 5 மீக்குள் தடத்தைப் பிரிக்க முடியாது.",
   "rail.edit.joinNoEnds": "இந்தத் தடங்கள் முனைக்கு முனை சந்திக்கவில்லை.",
   "rail.edit.joinTrackCount":

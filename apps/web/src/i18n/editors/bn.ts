@@ -392,12 +392,12 @@ export const editorsBn = {
   "rail.hint.turnout": "টার্নআউট (দ্বৈত লাইনে দ্বৈত জংশন) বসাতে একটি লাইনে ক্লিক করুন, তারপর শাখাটি আঁকুন।",
   "rail.hint.branch":
     "এখন নতুন পয়েন্টের শাখা আঁকুন: যেখানে যায় সেখানে ক্লিক করুন, শেষ করতে ডাবল-ক্লিক করুন। আরেকটি পয়েন্ট বসাতে একই লাইনে আবার ক্লিক করুন; Esc পয়েন্টটি শাখা ছাড়া রাখে।",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -539,7 +539,7 @@ export const editorsBn = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "একক লাইনের অংশের 5 মি-এর মধ্যে লাইন ভাগ করা যায় না।",
   "rail.edit.joinNoEnds": "এই লাইনগুলো প্রান্তে প্রান্তে মেলে না।",
   "rail.edit.joinTrackCount": "একক লাইন ডাবল লাইনের সঙ্গে যুক্ত করা যায় না। আগে দুটির লাইনসংখ্যা সমান করুন।",

@@ -392,12 +392,12 @@ export const editorsUr = {
   "rail.hint.turnout": "ٹرن آؤٹ (دوہری پٹری پر دوہرا جنکشن) رکھنے کے لیے پٹری پر کلک کریں، پھر شاخ بنائیں۔",
   "rail.hint.branch":
     "اب نئے کانٹے کی شاخ بنائیں: جہاں وہ جاتی ہے وہاں کلک کریں، ختم کرنے کے لیے ڈبل کلک کریں۔ ایک اور کانٹا لگانے کے لیے اسی پٹری پر دوبارہ کلک کریں؛ Esc کانٹے کو بغیر شاخ کے رکھتا ہے۔",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -540,7 +540,7 @@ export const editorsUr = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "اکہری پٹری والے حصے سے 5 میٹر کے اندر پٹری تقسیم نہیں ہو سکتی۔",
   "rail.edit.joinNoEnds": "یہ پٹریاں سرے سے سرا نہیں ملتیں۔",
   "rail.edit.joinTrackCount":

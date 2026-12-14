@@ -369,12 +369,12 @@ export const editorsKo = {
   "rail.hint.turnout": "선로를 클릭해 분기(복선에서는 복선 분기)를 배치하고 분기선을 그립니다.",
   "rail.hint.branch":
     "이제 새 분기기의 분기선을 그리세요. 가는 곳을 클릭하고 두 번 클릭하면 끝납니다. 같은 선로를 다시 클릭하면 분기기를 하나 더 놓고, Esc는 분기선 없이 분기기만 남깁니다.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -514,7 +514,7 @@ export const editorsKo = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "단선 구간에서 5 m 이내에서는 선로를 분할할 수 없습니다.",
   "rail.edit.joinNoEnds": "이 선로들은 끝과 끝이 맞닿아 있지 않습니다.",
   "rail.edit.joinTrackCount": "단선과 복선은 연결할 수 없습니다. 먼저 두 선로의 선 수를 같게 하세요.",

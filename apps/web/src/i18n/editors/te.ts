@@ -396,12 +396,12 @@ export const editorsTe = {
     "టర్నౌట్ (రెండు పట్టాలపై ద్వంద్వ జంక్షన్) ఉంచడానికి పట్టాపై క్లిక్ చేసి, తర్వాత శాఖను గీయండి.",
   "rail.hint.branch":
     "ఇప్పుడు కొత్త పాయింట్ శాఖను గీయండి: అది వెళ్లే చోట క్లిక్ చేయండి, ముగించడానికి డబుల్-క్లిక్ చేయండి. మరో పాయింట్ ఉంచడానికి అదే ట్రాక్‌పై మళ్లీ క్లిక్ చేయండి; Esc పాయింట్‌ను శాఖ లేకుండా ఉంచుతుంది.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -548,7 +548,7 @@ export const editorsTe = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "సింగిల్ ట్రాక్ భాగం నుండి 5 మీ లోపు ట్రాక్‌ను విభజించలేరు.",
   "rail.edit.joinNoEnds": "ఈ ట్రాక్‌లు చివర చివర కలవడం లేదు.",
   "rail.edit.joinTrackCount":

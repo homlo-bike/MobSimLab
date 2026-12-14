@@ -359,12 +359,12 @@ export const editorsZh = {
   "rail.hint.turnout": "点击轨道放置道岔（双线上为双向分岔），然后绘制分支。",
   "rail.hint.branch":
     "现在绘制新道岔的支线：点击它要去的位置，双击结束。再次点击同一条线路可放置下一个道岔；按 Esc 保留道岔而不画支线。",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -496,7 +496,7 @@ export const editorsZh = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "不能在单线区段 5 m 范围内拆分线路。",
   "rail.edit.joinNoEnds": "这些线路没有首尾相接。",
   "rail.edit.joinTrackCount": "单线不能与双线连接。请先使两者的股道数相同。",

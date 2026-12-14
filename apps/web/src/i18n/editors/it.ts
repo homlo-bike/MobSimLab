@@ -401,12 +401,12 @@ export const editorsIt = {
     "Fai clic su un binario per posizionare una diramazione (o un bivio a doppio binario) e disegnane il ramo.",
   "rail.hint.branch":
     "Ora disegna la diramazione del nuovo deviatoio: fai clic dove va, doppio clic per terminare. Fai di nuovo clic sullo stesso binario per collocare un altro deviatoio; Esc tiene il deviatoio senza diramazione.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -559,7 +559,7 @@ export const editorsIt = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Un binario non può essere diviso entro 5 m da un tratto a binario semplice.",
   "rail.edit.joinNoEnds": "Questi binari non si incontrano estremità contro estremità.",
   "rail.edit.joinTrackCount":

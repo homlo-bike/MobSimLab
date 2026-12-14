@@ -412,12 +412,12 @@ export const editorsEn = {
     "Click on a track to place a turnout (double junction on double track), then draw the branch.",
   "rail.hint.branch":
     "Now draw the new turnout's branch: click where it goes, double-click to finish. Click the same track again to place another turnout; Esc keeps the turnout without a branch.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -572,7 +572,7 @@ export const editorsEn = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.singlesStationEnd":
     "A station end has no single station track for each line. Add station tracks there first.",
   "rail.osmUnauthorised": "Sign in to load existing railways.",

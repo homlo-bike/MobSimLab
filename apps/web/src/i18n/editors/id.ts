@@ -395,12 +395,12 @@ export const editorsId = {
     "Klik rel untuk menempatkan percabangan (atau percabangan jalur ganda) dan gambar cabangnya.",
   "rail.hint.branch":
     "Sekarang gambar cabang wesel baru: klik ke mana cabang itu pergi, klik dua kali untuk selesai. Klik lagi jalur yang sama untuk memasang wesel berikutnya; Esc mempertahankan wesel tanpa cabang.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -546,7 +546,7 @@ export const editorsId = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Jalur tidak dapat dipisah dalam jarak 5 m dari bagian jalur tunggal.",
   "rail.edit.joinNoEnds": "Jalur-jalur ini tidak bertemu ujung ke ujung.",
   "rail.edit.joinTrackCount":

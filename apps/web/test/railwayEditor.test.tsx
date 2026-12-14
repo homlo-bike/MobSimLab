@@ -1704,7 +1704,7 @@ describe("Railway editor", () => {
     expect(screen.getByRole("button", { name: /Station/ }).getAttribute("aria-pressed")).toBe("true");
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     expect(await screen.findByDisplayValue("Riverside")).toBeTruthy();
-    expect(screen.getByText(/2 tracks · 2 platform edges/)).toBeTruthy();
+    expect(await screen.findByText(/2 tracks · 2 platform edges/)).toBeTruthy();
   });
 
   it("rotates a station smoothly: its handle stays while it is dragged round", async () => {

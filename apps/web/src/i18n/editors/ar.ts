@@ -429,12 +429,12 @@ export const editorsAr = {
   "rail.hint.turnout": "انقر على سكة لوضع محوّل (تفرّع مزدوج على السكة المزدوجة)، ثم ارسم الفرع.",
   "rail.hint.branch":
     "ارسم الآن فرع المحوّلة الجديدة: انقر حيث يمتد، وانقر نقرًا مزدوجًا للإنهاء. انقر على المسار نفسه مرة أخرى لوضع محوّلة أخرى؛ ويُبقي Esc المحوّلة دون فرع.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -573,7 +573,7 @@ export const editorsAr = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "لا يمكن تقسيم المسار ضمن 5 م من مقطع مفرد.",
   "rail.edit.joinNoEnds": "هذان المساران لا يلتقيان طرفًا بطرف.",
   "rail.edit.joinTrackCount": "لا يمكن وصل مسار مفرد بمسار مزدوج. اجعل لكليهما عدد الخطوط نفسه أولًا.",

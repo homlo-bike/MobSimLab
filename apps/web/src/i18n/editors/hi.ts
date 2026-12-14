@@ -394,12 +394,12 @@ export const editorsHi = {
   "rail.hint.turnout": "टर्नआउट (दोहरी पटरी पर दोहरा जंक्शन) रखने के लिए पटरी पर क्लिक करें, फिर शाखा बनाएँ।",
   "rail.hint.branch":
     "अब नए कांटे की शाखा बनाएँ: जहाँ वह जाती है वहाँ क्लिक करें, समाप्त करने के लिए डबल-क्लिक करें। दूसरा कांटा लगाने के लिए उसी पटरी पर फिर से क्लिक करें; Esc कांटे को बिना शाखा के रखता है।",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -543,7 +543,7 @@ export const editorsHi = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "एकल-ट्रैक खंड के 5 मी के भीतर ट्रैक विभाजित नहीं हो सकता।",
   "rail.edit.joinNoEnds": "ये ट्रैक सिरे से सिरा नहीं मिलते।",
   "rail.edit.joinTrackCount":

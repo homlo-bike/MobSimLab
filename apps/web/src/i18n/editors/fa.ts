@@ -375,12 +375,12 @@ export const editorsFa = {
   "rail.hint.turnout": "روی یک ریل کلیک کنید تا انشعاب (یا انشعاب دوخطه) قرار گیرد و شاخه را ترسیم کنید.",
   "rail.hint.branch":
     "اکنون شاخهٔ سوزن جدید را بکشید: جایی که می‌رود کلیک کنید و برای پایان دوبار کلیک کنید. برای گذاشتن سوزن دیگر دوباره روی همان خط کلیک کنید؛ Esc سوزن را بدون شاخه نگه می‌دارد.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -523,7 +523,7 @@ export const editorsFa = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "خط را نمی‌توان در فاصلهٔ کمتر از ۵ متر از بخش تک‌خطه تقسیم کرد.",
   "rail.edit.joinNoEnds": "این خط‌ها سربه‌سر به هم نمی‌رسند.",
   "rail.edit.joinTrackCount": "خط تک را نمی‌توان به خط دوخطه وصل کرد. ابتدا تعداد خط هر دو را یکسان کنید.",

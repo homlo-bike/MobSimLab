@@ -437,12 +437,12 @@ export const editorsRu = {
     "Нажмите на путь, чтобы поставить стрелку (двойное ответвление на двухпутном участке), затем нарисуйте ответвление.",
   "rail.hint.branch":
     "Теперь нарисуйте ответвление новой стрелки: щёлкайте, куда оно идёт, двойной щелчок завершает. Щелчок по тому же пути ставит ещё одну стрелку; Esc оставляет стрелку без ответвления.",
-  "rail.structures.title": "Bridges, viaducts and tunnels",
-  "rail.structures.add": "Add a bridge, viaduct or tunnel",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
   "rail.structures.kind": "Type",
   "rail.structures.tunnel": "Tunnel",
   "rail.structures.railTop": "Rail top (m above sea level)",
-  "rail.structures.straight": "straight between the ends",
+  "rail.structures.straight": "Straight grade",
   "rail.structures.remove": "Remove this structure",
   "rail.structures.hint":
     "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
@@ -590,7 +590,7 @@ export const editorsRu = {
   "rail.edit.stationTooFewTracks":
     "The station has fewer tracks than the track. Give it more platforms first.",
   "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
-  "rail.say.stationNotOnTrack": "The station is placed beside the track, not on it: {why}",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Путь нельзя разделить ближе 5 м к однопутному участку.",
   "rail.edit.joinNoEnds": "Эти пути не сходятся концами.",
   "rail.edit.joinTrackCount":
