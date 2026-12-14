@@ -13,6 +13,8 @@ export const geodataIg = {
   "data.dataDate": "data nke {date}",
   "data.outside":
     "Ihe osise ahụ agafeela mpaghara ebubatara ugbu a. Mee ka ọ dị ọhụrụ iji bubata mpaghara ọhụrụ.",
+  "data.mainRoadsOnly":
+    "N’akụkụ {n} nke mpaghara zuru ezu, data maapụ ebubatara nwere naanị okporo ụzọ ndị bụ isi: {list}. Bubata faịlụ zuru ezu karị ebe ahụ.",
   "data.method": "Nweta data site na",
   "data.method.overpass": "Overpass (mpaghara ruo {max} km²)",
   "data.method.geofabrik": "Geofabrik",

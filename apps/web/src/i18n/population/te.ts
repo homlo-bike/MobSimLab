@@ -54,6 +54,11 @@ export const populationTe = {
   "pop.upload.modeZones": "మండల ఐడీ వారీ విలువలు",
   "pop.upload.lonField": "రేఖాంశం లేదా x నిలువు వరుస",
   "pop.upload.latField": "అక్షాంశం లేదా y నిలువు వరుస",
+  "pop.upload.spread": "ప్రతి బిందువును విస్తరించు (మీ)",
+  "pop.upload.spreadHint":
+    "ప్రతి బిందువులోని ప్రజలు ఈ దూరంలో విస్తరిస్తారు, మ్యాప్ డేటాలో భవనాలు ఉన్న చోట వాటిపై, తద్వారా క్యాచ్‌మెంట్‌లు వాటి లోపలి వాటాను లెక్కిస్తాయి.",
+  "pop.upload.radiusField": "వ్యాసార్థం నిలువు వరుస (ఐచ్ఛికం)",
+  "pop.upload.householdSize": "కుటుంబ పరిమాణం",
   "pop.upload.zoneColumn": "మండల ఐడీ నిలువు వరుస",
   "pop.upload.zonesLayer": "జోడించాల్సిన మండలాలు",
   "pop.upload.noZones": "ముందుగా మండల ఐడీ ఫీల్డ్ ఉన్న GeoJSON మండలాలను అప్‌లోడ్ చేయండి.",

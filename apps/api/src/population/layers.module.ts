@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { AuditService } from "../audit/audit.service";
 import { BenefitsModule } from "../benefits/benefits.module";
+import { ProjectDataCache } from "../projects/data-cache";
 import { ProjectsService } from "../projects/projects.service";
 import { PopulationLayersService } from "./layers.service";
 import { PopulationModule } from "./population.module";
@@ -12,7 +13,7 @@ import { PopulationModule } from "./population.module";
  */
 @Module({
   imports: [PopulationModule, BenefitsModule],
-  providers: [PopulationLayersService, AuditService, ProjectsService],
+  providers: [PopulationLayersService, AuditService, ProjectsService, ProjectDataCache],
   exports: [PopulationLayersService, PopulationModule, BenefitsModule],
 })
 export class PopulationLayersModule {}

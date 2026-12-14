@@ -761,9 +761,15 @@ describe("RoadSimulation", () => {
 
   it("shows a saved run's measures, events and the replay controls", async () => {
     const api = fakeApi([run()]);
-    renderWithJobs(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
+    const { rerender } = renderWithJobs(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
     fireEvent.click(await screen.findByRole("button", { name: /07:00–09:00 · Bus 1/ }));
     expect(await screen.findByText("Back in the depot: 3 of 3")).toBeTruthy();
+    // Drawing the page anew does not load the replay again (O30: asked every 2 min all morning).
+    await waitFor(() => expect(api.replay).toHaveBeenCalledTimes(1));
+    rerender(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
+    rerender(<RoadSimulation api={api} canRun streetLines={[bus()]} />);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(api.replay).toHaveBeenCalledTimes(1);
     expect(screen.getByText("Background cars: 1379")).toBeTruthy();
     expect(screen.getByText("Collisions: 6")).toBeTruthy();
     expect(screen.getByText("82 %")).toBeTruthy();

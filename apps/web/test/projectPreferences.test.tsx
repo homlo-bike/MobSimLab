@@ -98,6 +98,18 @@ describe("Project preferences navigation", () => {
       }),
     ).toBeTruthy();
 
+    // Words in any order, and as part of longer words: the timetable's "Longest wait at a terminal" finds the
+    // parameter "Longest a vehicle waits at a terminal…" (O77).
+    for (const words of ["terminal", "Terminal wait", "Longest wait at a terminal"]) {
+      fireEvent.change(screen.getByLabelText("Search preferences"), { target: { value: words } });
+      expect(headings(), words).toContain("All parameters");
+      expect(
+        screen.getByLabelText(/^Longest a vehicle waits at a terminal for its next trip/, {
+          selector: "input",
+        }),
+      ).toBeTruthy();
+    }
+
     fireEvent.change(screen.getByLabelText("Search preferences"), { target: { value: "zzzz nothing" } });
     expect(screen.getByRole("status").textContent).toBe("Nothing matches “zzzz nothing”.");
   });

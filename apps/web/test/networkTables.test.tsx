@@ -459,6 +459,12 @@ describe("network tables", () => {
     render(<NetworkTables railway={null} streetLines={null} preferences={null} notCalculated />);
     expect(screen.queryByText(/Nothing to measure yet/)).toBeNull();
   });
+
+  it("shows no summary of the street lines alone before the railway was calculated (O29)", () => {
+    render(<NetworkTables railway={null} streetLines={STREET} preferences={null} notCalculated />);
+    expect(screen.queryByText(/Nothing to measure yet/)).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Summary" })).toBeNull();
+  });
 });
 
 describe("scenarios", () => {

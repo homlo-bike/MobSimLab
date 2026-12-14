@@ -295,6 +295,9 @@ export const zh: Messages = {
   "drawing.benefits": "效益公式",
   "drawing.regions": "区域",
 
+  "drawing.population_import": "人口导入",
+
+  "drawing.population_upload": "人口文件",
   "tab.label": "项目",
   "tab.simulator": "模拟器",
   "tab.create": "创建",

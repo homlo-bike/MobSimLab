@@ -47,6 +47,7 @@ import {
   storedPolygons,
 } from "../projects/area-polygons";
 import { projectArea } from "../projects/project-area";
+import { mainRoadsOnlyTiles } from "./main-roads";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 
 import { cutTiles, type DemTile, encodeValues, tileBounds } from "./dem-tiles";
@@ -781,6 +782,11 @@ export class GeodataService implements OnApplicationBootstrap {
       await this.mark(run.id, { progress: { step: "database" } });
       const rows = await this.loadIntoDatabase(run, projectId, area, o.planned);
       stats.rows = rows;
+      // Parts of a full-detail area where the data has main roads only (an extract made for intercity work).
+      if (polygons.length) {
+        const only = await mainRoadsOnlyTiles(this.db, run.id, polygons);
+        if (only.length) stats.mainRoadsOnly = only;
+      }
       this.check(run.id);
       const dir = this.dirs.project(projectId);
       await mkdir(dir, { recursive: true });

@@ -73,7 +73,7 @@ The **Simulator**, **Create** and **GIS** tabs, and the map tabs of plugins, dra
 | Zoom | What the map shows |
 | --- | --- |
 | Below 13 | The basemap's own roads |
-| 13 to 16 | Streets as lines, main roads wider, coloured by transit priority as above |
+| 13 to 16 | Streets as lines, main roads wider: coloured by transit priority as above in the GIS tab, grey on the other tabs |
 | 16 and closer | Lanes, junctions (amber where there are traffic lights), road markings and tram rails in the street |
 
 Bridges are drawn over the streets they cross, with a dark edge. Tunnels are dashed and faded, under the streets above them. Both follow OpenStreetMap's `bridge`, `tunnel` and `layer` tags.

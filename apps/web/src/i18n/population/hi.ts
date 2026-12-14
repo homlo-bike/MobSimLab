@@ -54,6 +54,11 @@ export const populationHi = {
   "pop.upload.modeZones": "प्रति ज़ोन आईडी मान",
   "pop.upload.lonField": "देशांतर या x स्तंभ",
   "pop.upload.latField": "अक्षांश या y स्तंभ",
+  "pop.upload.spread": "हर बिंदु को फैलाएँ (मी)",
+  "pop.upload.spreadHint":
+    "हर बिंदु के लोग इस दूरी में फैलाए जाते हैं, जहाँ मानचित्र डेटा में इमारतें हों वहाँ उन पर, ताकि पहुँच क्षेत्र अपने भीतर का हिस्सा गिनें।",
+  "pop.upload.radiusField": "त्रिज्या कॉलम (वैकल्पिक)",
+  "pop.upload.householdSize": "परिवार का आकार",
   "pop.upload.zoneColumn": "ज़ोन आईडी स्तंभ",
   "pop.upload.zonesLayer": "जोड़ने के लिए ज़ोन",
   "pop.upload.noZones": "पहले ज़ोन आईडी फ़ील्ड वाले GeoJSON ज़ोन अपलोड करें।",

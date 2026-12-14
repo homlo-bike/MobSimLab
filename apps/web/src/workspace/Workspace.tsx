@@ -112,6 +112,7 @@ import { TransferWalkChecks } from "../features/walk/TransferWalkChecks";
 import { PlatformWidthChecks } from "../features/railways/PlatformWidthChecks";
 import { StopBuildChecks } from "../features/street-lines/StopBuildChecks";
 import { BrtChecks } from "../features/street-lines/BrtChecks";
+import { EmptyLineChecks } from "../features/street-lines/EmptyLineChecks";
 import { CustomRuleChecks } from "./CustomRuleChecks";
 import { customRulesFrom } from "./customRules";
 import { JobsProvider } from "../shell/jobs";
@@ -1639,11 +1640,15 @@ export function Workspace({
             heights: liveData.heights,
           })}
           actions={[
-            ...(tab !== "gis"
+            ...(tab !== "gis" || gis !== "data"
               ? [
                   {
                     label: t(liveData.noImport ? "data.startImport" : "data.extendImport"),
-                    run: () => onTab("gis"),
+                    // The imports are in GIS, Map data, not in the view GIS last showed.
+                    run: () => {
+                      setGis("data");
+                      onTab("gis");
+                    },
                   },
                 ]
               : []),
@@ -2312,6 +2317,12 @@ export function Workspace({
                   {project && <PlatformWidthChecks railway={railway} values={designValues} />}
                   {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
                   {project && <BrtChecks streetLines={streetLines} />}
+                  {project && (
+                    <EmptyLineChecks
+                      streetLines={streetLines}
+                      editing={tab === "create" ? streetIndex : null}
+                    />
+                  )}
                   {project && (
                     <CustomRuleChecks rules={customRules} streetLines={streetLines} railway={railway} />
                   )}

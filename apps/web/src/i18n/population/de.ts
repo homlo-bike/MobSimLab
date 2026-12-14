@@ -54,6 +54,11 @@ export const populationDe = {
   "pop.upload.modeZones": "Werte je Zonenkennung",
   "pop.upload.lonField": "Spalte Längengrad oder x",
   "pop.upload.latField": "Spalte Breitengrad oder y",
+  "pop.upload.spread": "Jeden Punkt verteilen auf (m)",
+  "pop.upload.spreadHint":
+    "Die Personen jedes Punkts werden über diese Strecke verteilt, auf Gebäude, wo die Kartendaten sie haben, damit Einzugsgebiete den Anteil in ihnen zählen.",
+  "pop.upload.radiusField": "Spalte Radius (optional)",
+  "pop.upload.householdSize": "Haushaltsgröße",
   "pop.upload.zoneColumn": "Spalte Zonenkennung",
   "pop.upload.zonesLayer": "Zu verknüpfende Zonen",
   "pop.upload.noZones": "Laden Sie zuerst GeoJSON-Zonen mit einem Zonenkennungsfeld hoch.",

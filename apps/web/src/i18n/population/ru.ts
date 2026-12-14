@@ -54,6 +54,11 @@ export const populationRu = {
   "pop.upload.modeZones": "Значения по идентификатору зоны",
   "pop.upload.lonField": "Столбец долготы или x",
   "pop.upload.latField": "Столбец широты или y",
+  "pop.upload.spread": "Распределить каждую точку на (м)",
+  "pop.upload.spreadHint":
+    "Люди каждой точки распределяются на этом расстоянии, по зданиям там, где они есть в данных карты, чтобы зоны охвата учитывали долю внутри них.",
+  "pop.upload.radiusField": "Столбец радиуса (необязательно)",
+  "pop.upload.householdSize": "Размер домохозяйства",
   "pop.upload.zoneColumn": "Столбец идентификатора зоны",
   "pop.upload.zonesLayer": "Зоны для связывания",
   "pop.upload.noZones": "Сначала загрузите зоны GeoJSON с полем идентификатора зоны.",

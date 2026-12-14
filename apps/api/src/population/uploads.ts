@@ -23,6 +23,8 @@ export interface PopulationFeatureIn {
   geom: Geometry;
   people: number;
   zoneId: string | null;
+  /** Metres a point's people are spread over (points only; 0 or absent: the cell holding the point). */
+  spreadM?: number;
 }
 
 /** What a parsed upload holds. */
@@ -37,6 +39,19 @@ export interface ParsedUpload {
 
 const text = (max: number) => z.string().trim().max(max);
 const field = z.string().trim().min(1).max(200);
+
+/** Farthest a point's people are spread, metres. */
+export const MAX_SPREAD_M = 5_000;
+
+/** How points spread their people and count households (points only; plan for bug O89). */
+const pointOptions = {
+  /** Metres each point's people are spread over, on buildings where the map data has them (0: the cell). */
+  spreadM: z.number().min(0).max(MAX_SPREAD_M).default(0),
+  /** Field giving a point's own spread radius, metres; it wins over spreadM where it holds a number. */
+  radiusField: field.optional(),
+  /** People per household, when the people field gives households (IOM DTM files often do). */
+  householdSize: z.number().positive().max(100).optional(),
+};
 
 /** What the planner says about an upload. */
 export const uploadMeta = z.union([
@@ -53,6 +68,7 @@ export const uploadMeta = z.union([
     peopleField: field,
     zoneField: field.optional(),
     crs: text(20_000).optional(),
+    ...pointOptions,
   }),
   z.strictObject({
     format: z.literal("csv"),
@@ -61,6 +77,7 @@ export const uploadMeta = z.union([
     latField: field,
     peopleField: field,
     crs: text(20_000).optional(),
+    ...pointOptions,
   }),
   z.strictObject({
     format: z.literal("csv"),
@@ -72,6 +89,8 @@ export const uploadMeta = z.union([
   }),
 ]);
 export type UploadMeta = z.infer<typeof uploadMeta>;
+/** What a parser accepts: the options as given, defaults not yet filled in. */
+type UploadMetaIn = z.input<typeof uploadMeta>;
 
 /** Limits of one upload. */
 export interface UploadLimits {
@@ -105,6 +124,15 @@ const validLonLat = (p: [number, number]) =>
   Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90;
 
 /** Purpose: a people value from a property or a CSV cell ("1 234", "1234,5" with a semicolon CSV). */
+/**
+ * Purpose: a point's spread radius from its own field, or the layer's when the field is absent or holds no
+ * number; at most MAX_SPREAD_M.
+ */
+function spreadOf(v: unknown, layerM: number, decimalComma = false): number {
+  const own = v === undefined || v === null || v === "" ? null : peopleValue(v, decimalComma);
+  return Math.min(MAX_SPREAD_M, own ?? layerM);
+}
+
 export function peopleValue(v: unknown, decimalComma = false): number | null {
   if (typeof v === "number") return Number.isFinite(v) && v >= 0 ? v : null;
   if (typeof v !== "string") return null;
@@ -244,7 +272,7 @@ function legacyCrs(json: Record<string, unknown>): number | null {
  */
 export function parseGeoJson(
   buf: Uint8Array,
-  meta: Extract<UploadMeta, { format: "geojson" }>,
+  meta: Extract<UploadMetaIn, { format: "geojson" }>,
   limits: UploadLimits,
 ): ParsedUpload {
   let json: Record<string, unknown>;
@@ -295,7 +323,8 @@ export function parseGeoJson(
       missingField++;
       continue;
     }
-    const people = peopleValue(props[meta.peopleField]);
+    const value = peopleValue(props[meta.peopleField]);
+    const people = value === null ? null : value * (meta.householdSize ?? 1);
     if (people === null || !g) {
       skipped++;
       continue;
@@ -315,6 +344,9 @@ export function parseGeoJson(
     } else if (g.type === "Point") {
       geom = { type: "Point", coordinates: pt(g.coordinates) };
       points++;
+      const spreadM = spreadOf(meta.radiusField ? props[meta.radiusField] : undefined, meta.spreadM ?? 0);
+      features.push({ geom, people, zoneId, ...(spreadM > 0 ? { spreadM } : {}) });
+      continue;
     } else {
       skipped++;
       continue;
@@ -380,7 +412,7 @@ export function parseCsv(textIn: string): { header: string[]; rows: string[][]; 
  */
 export function parseCsvPoints(
   buf: Uint8Array,
-  meta: Extract<UploadMeta, { format: "csv"; mode: "points" }>,
+  meta: Extract<UploadMetaIn, { format: "csv"; mode: "points" }>,
   limits: UploadLimits,
 ): ParsedUpload {
   const { header, rows, delimiter } = parseCsv(new TextDecoder().decode(buf));
@@ -390,6 +422,7 @@ export function parseCsvPoints(
     return i;
   };
   const [ix, iy, ip] = [col(meta.lonField), col(meta.latField), col(meta.peopleField)];
+  const ir = meta.radiusField ? col(meta.radiusField) : -1;
   if (rows.length > limits.maxFeatures)
     throw new UploadError(`The CSV has more than ${limits.maxFeatures.toLocaleString("en")} rows`);
   let conv: Converter;
@@ -404,7 +437,8 @@ export function parseCsvPoints(
   for (const r of rows) {
     const x = Number((r[ix] ?? "").trim().replace(comma ? "," : "\u0000", "."));
     const y = Number((r[iy] ?? "").trim().replace(comma ? "," : "\u0000", "."));
-    const people = peopleValue(r[ip] ?? "", comma);
+    const value = peopleValue(r[ip] ?? "", comma);
+    const people = value === null ? null : value * (meta.householdSize ?? 1);
     if (!Number.isFinite(x) || !Number.isFinite(y) || people === null || (r[ix] ?? "").trim() === "") {
       skipped++;
       continue;
@@ -414,7 +448,13 @@ export function parseCsvPoints(
       skipped++;
       continue;
     }
-    features.push({ geom: { type: "Point", coordinates: ll }, people, zoneId: null });
+    const spreadM = spreadOf(ir >= 0 ? r[ir]?.trim() : undefined, meta.spreadM ?? 0, comma);
+    features.push({
+      geom: { type: "Point", coordinates: ll },
+      people,
+      zoneId: null,
+      ...(spreadM > 0 ? { spreadM } : {}),
+    });
   }
   if (!features.length) throw new UploadError("No row has coordinates and a people value that can be read");
   return {

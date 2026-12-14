@@ -54,6 +54,11 @@ export const populationJa = {
   "pop.upload.modeZones": "ゾーン ID ごとの値",
   "pop.upload.lonField": "経度または x の列",
   "pop.upload.latField": "緯度または y の列",
+  "pop.upload.spread": "各点を広げる範囲 (m)",
+  "pop.upload.spreadHint":
+    "各点の人数をこの距離に広げ、地図データに建物があればその上に置きます。これにより、利用圏が内側の割合を数えます。",
+  "pop.upload.radiusField": "半径の列（任意）",
+  "pop.upload.householdSize": "世帯人数",
   "pop.upload.zoneColumn": "ゾーン ID の列",
   "pop.upload.zonesLayer": "結合するゾーン",
   "pop.upload.noZones": "まずゾーン ID フィールドを持つ GeoJSON ゾーンをアップロードしてください。",

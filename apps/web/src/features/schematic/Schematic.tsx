@@ -746,7 +746,6 @@ export function Schematic({
                             type="button"
                             className="icon-btn"
                             aria-label={t("schematic.placed.remove", { name })}
-                            title={t("schematic.placed.remove", { name })}
                             onClick={() => set({ placed: placed.filter((x) => x.id !== m.id) })}
                           >
                             ×

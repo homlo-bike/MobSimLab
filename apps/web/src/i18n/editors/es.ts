@@ -1598,9 +1598,23 @@ export const editorsEs = {
   "agents.notAllowed":
     "Solo los editores y roles superiores pueden conectar agentes de IA. Pide el rol a un administrador.",
   "agents.connect": "Conectar",
-  "agents.connectTitle": "Conectar Claude u otra aplicación MCP",
-  "agents.connectHelp":
-    "Añade un conector personalizado con esta dirección, inicia sesión y elige qué puede hacer. MobSimLab nunca ejecuta ni paga un modelo de IA; el agente usa tu propia cuenta de IA.",
+  "agents.connectTitle": "Conectar tu IA",
+  "agents.connectHelp": "Elige tu app de IA y copia su configuración. La IA funciona con tu propia cuenta.",
+  "agents.guide.claude": "Claude",
+  "agents.guide.claudeCode": "Claude Code",
+  "agents.guide.chatgpt": "ChatGPT",
+  "agents.guide.geminiCli": "Gemini CLI",
+  "agents.guide.opencode": "OpenCode",
+  "agents.guide.other": "Otra",
+  "agents.guide.claude.help": "En Claude, añade un conector personalizado con esta dirección.",
+  "agents.guide.claudeCode.help": "Ejecuta esto en una terminal.",
+  "agents.guide.chatgpt.help":
+    "Activa el modo de desarrollador y luego añade un conector con esta dirección.",
+  "agents.guide.geminiCli.help": "Añade esto a ~/.gemini/settings.json.",
+  "agents.guide.opencode.help":
+    "Añade esto a opencode.json. Funciona con OpenRouter, OpenAI y otros proveedores.",
+  "agents.guide.copy": "Copiar configuración",
+  "agents.guide.other.help": "Envía un token de acceso personal como cabecera Bearer a esta dirección.",
   "agents.connected": "Agentes conectados",
   "agents.connectedTitle": "Agentes conectados y tokens",
   "agents.nothing": "Todavía no hay nada conectado.",

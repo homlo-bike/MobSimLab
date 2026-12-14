@@ -12,6 +12,7 @@ import {
   type PopulationLayersService,
 } from "../population/layers.service";
 import { AgentRefusal } from "./raw";
+import { agentAccess } from "./agent-call";
 import { agentFile, type FileFetchOptions, readAgentFile, streamAgentFile } from "./agent-file";
 import type { RunToolHost } from "./run.tools";
 import { regionNote } from "./gis.tools";
@@ -246,13 +247,22 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
         title: "Import population",
         description:
           "Import WorldPop or GHSL population for the project area as a new layer, as the Population panel does. " +
-          "Runs in the background; follow it with list_population_layers. Owners and Editors.",
+          "Runs in the background; follow it with list_population_layers. Owners and Editors. A connection that " +
+          "proposes its changes proposes the import instead: it starts when the person accepts the proposal.",
         inputSchema: { project_id: projectId, request: importRequest },
         annotations: write,
       },
-      run("project:write", async (a: { project_id: string; request: z.infer<typeof importRequest> }) => ({
-        layer: await layers.startImport(as("import_population"), a.project_id, a.request),
-      })),
+      run("project:write", async (a: { project_id: string; request: z.infer<typeof importRequest> }) => {
+        if (agentAccess(a.project_id) === "propose") {
+          const p = await layers.proposeImport(as("import_population"), a.project_id, a.request);
+          return {
+            proposed: true,
+            proposal_id: p.proposalId,
+            note: "The import is proposed: it starts when the person who connected you accepts the proposal.",
+          };
+        }
+        return { layer: await layers.startImport(as("import_population"), a.project_id, a.request) };
+      }),
     );
 
     server.registerTool(
@@ -281,6 +291,21 @@ export function registerImportTools(h: RunToolHost, d: ImportToolDeps): void {
           format: z.infer<typeof uploadMeta>;
         }) => {
           const f = await readAgentFile(a.file, populationSettings().maxUploadBytes, "population", files);
+          if (agentAccess(a.project_id) === "propose") {
+            const p = await layers.proposeUpload(
+              as("upload_population_file"),
+              a.project_id,
+              a.details,
+              a.format,
+              f.bytes,
+              f.name,
+            );
+            return {
+              proposed: true,
+              proposal_id: p.proposalId,
+              note: "The upload is proposed: the layer is added when the person who connected you accepts the proposal.",
+            };
+          }
           return {
             layer: await layers.upload(
               as("upload_population_file"),

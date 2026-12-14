@@ -53,6 +53,11 @@ export const populationZh = {
   "pop.upload.modeZones": "按分区编号的数值",
   "pop.upload.lonField": "经度或 x 列",
   "pop.upload.latField": "纬度或 y 列",
+  "pop.upload.spread": "将每个点扩散到（米）",
+  "pop.upload.spreadHint":
+    "每个点的人口会在这个距离内扩散，地图数据有建筑物的地方落在建筑物上，这样服务范围统计其内部的占比。",
+  "pop.upload.radiusField": "半径列（可选）",
+  "pop.upload.householdSize": "家庭规模",
   "pop.upload.zoneColumn": "分区编号列",
   "pop.upload.zonesLayer": "要关联的分区",
   "pop.upload.noZones": "请先上传带分区编号字段的 GeoJSON 分区。",
