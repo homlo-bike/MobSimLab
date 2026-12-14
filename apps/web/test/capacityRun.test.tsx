@@ -292,7 +292,8 @@ describe("capacity run panel", () => {
     await waitFor(() => expect(screen.getByText("Works up to 12 trains an hour each way")).toBeTruthy());
     expect(engine.sweepPoint).toHaveBeenCalledTimes(2);
     expect(screen.getAllByText("1 trip does not fit").length).toBe(2);
-    expect(screen.queryByRole("status")).toBeNull();
+    // The job's line goes once the run has ended; on a slow machine a moment after the results show.
+    await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
   });
 
   it("offers the replay of the run on the map, from the drawn railway's trains", async () => {
@@ -454,12 +455,14 @@ describe("capacity runs on the server", () => {
     );
     // The browser's engine is not used for a run on the server.
     expect(loader).not.toHaveBeenCalled();
-    expect((await screen.findByTestId("console-job")).textContent).toContain("Waiting for the server");
+    await waitFor(() =>
+      expect(screen.getByTestId("console-job").textContent).toContain("Waiting for the server"),
+    );
     await screen.findByText("Trying M1 every 4 min (1 of 2)…");
     const shown = await screen.findByTestId("capacity-result");
     expect(within(shown).getAllByText("Works, close to the limit").length).toBeGreaterThan(0);
     expect(screen.getByText("1 trip does not fit")).toBeTruthy();
-    expect(screen.queryByRole("status")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("status")).toBeNull());
   });
 
   it("qualifies On time and Delays by the trips that ran when planned trips were left out", async () => {
