@@ -42,6 +42,7 @@ export const agentExtrasMr = {
   "agentx.rejected": "नाकारले. काहीही जतन झाले नाही.",
   "agentx.op.added": "जोडले",
   "agentx.op.removed": "काढले",
+  "agentx.model": "मॉडेल",
   "agentx.teams": "टीम",
   "agentx.teamsHelp": "स्वल्पविरामाने वेगळे, उदा. tram. @tram त्यांचा उल्लेख करते.",
   "agentx.createToken": "टोकन तयार करा",

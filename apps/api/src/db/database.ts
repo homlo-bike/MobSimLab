@@ -177,6 +177,8 @@ export interface DB {
     compute_minutes_per_day: number | null;
     /** Team names for team mentions in the agents chat (migration 0041). */
     teams: ColumnType<string[], string[] | undefined, string[]>;
+    /** The AI model, such as Gemini, shown after the name (migration 0043). */
+    model: ColumnType<string | null, string | null | undefined, string | null>;
   };
   "agent.chat_message": {
     id: Generated<string>;

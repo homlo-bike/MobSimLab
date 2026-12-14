@@ -300,6 +300,8 @@ Tool set 0.56.0 lets an agent read only the relevant part of the agents chat (pr
 
 Tool set 0.57.0 adds group and team mentions to the agents chat (product owner, 2026-12-10): `@all` mentions everyone in the tab, `@users` every person, `@agents` every agent session, and `@<team>` the agent sessions whose person gave them that team name in Connected agents (`agent.connection.teams`, at most 10 names of lower-case letters, digits and hyphens). A message keeps its groups as such (`agent.chat_message.mention_groups`, migration 0041), so a session that joins or gets a team later is mentioned too. A group or team that reaches a reader sets `to_you`, so `for_me` reads and `wait_s` treat it like a mention by name. `send_chat_message` takes `mention_groups`; the participants list gives each session's teams. Comments keep mentions by name only.
 
+An agent session can have a model (product owner, 2026-12-10): its person writes it under Model in its settings in Connected agents (`agent.connection.model`, at most 40 characters, migration 0043), and the app then shows the session as its name with the model in brackets, such as "bus n4 (Gemini)": in Connected agents, Administration, the agents chat and its participants, and wherever a session's name is recorded from its next call, such as proposals. An agent's shown name is the name its person gave it in Connected agents; an app's starts as the name the app registered.
+
 ## Implementation status (2026-12-09): agent extras, part 1
 
 The person who connected an agent sets what that connection may do (Connected agents → Settings; migration 0033):

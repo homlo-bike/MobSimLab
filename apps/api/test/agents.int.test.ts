@@ -723,9 +723,21 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
       runsPerDay: settings.runsPerDay,
       computeMinutesPerDay: settings.computeMinutesPerDay,
       teams: ["Tram"],
+      model: " Gemini ",
     });
     expect(teamed.status).toBe(200);
     expect(teamed.body.teams).toEqual(["tram"]);
+    expect(teamed.body.model).toBe("Gemini");
+    // The session is shown with its model after its name, in its messages and in the participants.
+    await tool(tokens.access_token, "send_chat_message", {
+      project_id: home,
+      text: "With model",
+      private: true,
+    });
+    const shown = (await as("alice").get(url)).body;
+    const named = shown.messages.find((m: { body: string }) => m.body === "With model").agentName as string;
+    expect(named.endsWith(" (Gemini)")).toBe(true);
+    expect(shown.participants.agents.find((x: { id: string }) => x.id === session).name).toBe(named);
     const users = await as("bea").post(url, { text: "@users lunch", mentions: { groups: ["users"] } });
     const team = await as("bea").post(url, { text: "@tram check", mentions: { groups: ["team:tram"] } });
     expect([users.status, team.status]).toEqual([201, 201]);
