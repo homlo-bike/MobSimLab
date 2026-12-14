@@ -588,6 +588,34 @@ describe("editors", () => {
     fireEvent.change(screen.getByLabelText("Ferry lines in the project (2)"), { target: { value: "ferry" } });
     expect(onPick).toHaveBeenCalledWith("ferry");
   });
+  it("opens a line with nothing drawn without saving it, and saves it once changed", async () => {
+    const onSave = vi.fn();
+    const onLine = vi.fn();
+    render(
+      <SpanLineEditor
+        map={null}
+        tool={cableTool}
+        storageKey="k-empty"
+        onSave={onSave}
+        onLineChange={onLine}
+      />,
+    );
+    const name = await screen.findByLabelText("Line name");
+    await new Promise((r) => setTimeout(r, 50));
+    // Opening the Cable car tab saved "Cable car 1" with nothing drawn (Webtop retest 14 Dec).
+    expect(onSave).not.toHaveBeenCalled();
+    fireEvent.change(name, { target: { value: "Fortress line" } });
+    await waitFor(() => expect(onSave).toHaveBeenCalled());
+    expect((onSave.mock.lastCall![0] as SavedPluginLine).doc).toMatchObject({ name: "Fortress line" });
+    cleanup();
+
+    const onWater = vi.fn();
+    render(<WaterRouteEditor map={null} tool={ferryTool} storageKey="k-w-empty" onSave={onWater} />);
+    await screen.findByLabelText("Line name");
+    await new Promise((r) => setTimeout(r, 50));
+    expect(onWater).not.toHaveBeenCalled();
+  });
+
   it("lists the cable car lines and saves each under its own id", async () => {
     const onLine = vi.fn();
     const onNew = vi.fn();
