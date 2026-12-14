@@ -455,10 +455,10 @@ export const editorsHa = {
   "rail.tool.changeover": "Sauya tsari",
   "rail.tool.pan": "Matsar da taswira",
   "rail.tool.line": "Ƙirƙiri layin sabis",
-  "rail.tool.takeover": "Karɓi layin dogo da ke akwai",
+  "rail.tool.takeover": "Layin dogo na OSM",
   "rail.hint.takeover":
     "Ana nuna layukan dogo da ke akwai a yankin aikin. Danna layi don cire shi ko sa shi, sannan karɓe su a fanel.",
-  "rail.takeover.title": "Karɓi layin dogo da ke akwai",
+  "rail.takeover.title": "Layin dogo na OSM",
   "rail.takeover.loading": "Ana karanta layukan dogo na yankin aikin…",
   "rail.takeover.noImport":
     "Aikin bai shigo da bayanan OpenStreetMap ba tukuna. Fara shigo da bayanan taswirar yankin aikin.",
@@ -480,6 +480,8 @@ export const editorsHa = {
   "rail.takeover.mode": "Yanayi",
   "rail.takeover.modeFromOsm": "Da OSM ta ba da shawara, kowane layi",
   "rail.takeover.clickHint": "Danna layi a taswira don cire shi ko sake sa shi.",
+  "rail.takeover.selectAll": "Zaɓi duka",
+  "rail.takeover.unselectAll": "Cire zaɓin duka",
   "rail.takeover.more": "Ba a jera ba: ƙarin layuka {count} (duk a taswira).",
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":

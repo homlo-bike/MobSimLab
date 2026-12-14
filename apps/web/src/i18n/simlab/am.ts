@@ -1,4 +1,32 @@
 import { simlabEn } from "./en";
 
-/** am messages of the Sim Lab's Test tab; see ./en.ts. In English until the approved texts are translated. */
-export const simlabAm: Record<keyof typeof simlabEn, string> = { ...simlabEn };
+/** am messages of the Sim Lab's Test tab; see ./en.ts. */
+export const simlabAm: Record<keyof typeof simlabEn, string> = {
+  "simlab.intro": "ሙሉውን ሥርዓት ወይም አንድ ጊዜ በአገልጋዩ ላይ ያሂዱ። ኮንሶሉ እያንዳንዱን ደረጃ ሲሄድ ያሳያል።",
+  "simlab.full": "ሙሉ ማስመሰል",
+  "simlab.period": "አንድ ጊዜ",
+  "simlab.check.capacity": "ከፍተኛ አቅም ፈልግ",
+  "simlab.check.ridership": "የተሳፋሪ ግምቶች",
+  "simlab.check.peaks": "የመንገድ ከፍታዎችን አስመስል",
+  "simlab.check.conflicts": "የተሽከርካሪ ግጭቶችን ቁጠር",
+  "simlab.run": "ማስመሰልን አሂድ",
+  "simlab.noLines": "መጀመሪያ መስመሮችን ያክሉ",
+  "simlab.step": "ደረጃ {n} ከ{total}፦ {step}",
+  "simlab.step.calendar": "የቀን አሃዞች",
+  "simlab.step.movement": "እንቅስቃሴ፣ {day}",
+  "simlab.step.capacity": "አቅም፣ {period}",
+  "simlab.step.road": "የመንገድ ከፍታ፣ {peak}",
+  "simlab.done": "ማስመሰሉ ተጠናቋል።",
+  "simlab.paused": "ማስመሰሉ ለአፍታ ቆሟል።",
+  "simlab.stopped": "ማስመሰሉ ተቋርጧል።",
+  "simlab.pause": "ለአፍታ አቁም",
+  "simlab.resume": "ቀጥል",
+  "simlab.saved": "የተቀመጡ ማስመሰሎች",
+  "simlab.none": "እስካሁን የተቀመጠ ማስመሰል የለም።",
+  "simlab.status.paused": "ለአፍታ ቆሟል",
+  "simlab.stopFirst": "መጀመሪያ ያቁሙት",
+  "simlab.replay": "ድጋሚ ማጫወት",
+  "simlab.day": "ቀን",
+  "simlab.time": "ሰዓት",
+  "simlab.prefs.title": "ማስመሰል",
+};

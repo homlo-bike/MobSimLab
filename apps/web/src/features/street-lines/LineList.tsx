@@ -9,15 +9,19 @@ interface Props {
   /** The line being edited; `names.length` for a new line not drawn yet. */
   current: number;
   onSelect: (index: number) => void;
+  onNew: () => void;
   onDelete: (index: number) => void;
+  /** Finish editing: close the line and go back to the list of lines; absent while the project has none. */
+  onClose?: () => void;
+  /** Open "Suggest lines"; absent, it is not offered. */
+  onSuggest?: () => void;
 }
 
 /**
- * Purpose: the project's street lines at the top of the street line panel: pick the one to edit, or delete the one
- * being edited (after asking). A new line, closing the line and "Suggest lines" are buttons under the map's zoom
- * buttons.
+ * Purpose: the project's street lines at the top of the street line panel: finish editing the line open, pick the
+ * one to edit, start a new one, or delete the one being edited (after asking).
  */
-export function LineList({ names, ids = [], current, onSelect, onDelete }: Props) {
+export function LineList({ names, ids = [], current, onSelect, onNew, onDelete, onClose, onSuggest }: Props) {
   const { t } = useI18n();
   const open = useOpenThreads();
   const id = ids[current];
@@ -44,7 +48,20 @@ export function LineList({ names, ids = [], current, onSelect, onDelete }: Props
           {isNew && <option value={names.length}>{t("street.newLineDraft")}</option>}
         </select>
       </label>
+      {onClose && (
+        <button type="button" className="btn btn-pri self-start" onClick={onClose}>
+          {t("street.finishEditing")}
+        </button>
+      )}
       <div className="flex gap-2">
+        <button
+          type="button"
+          className="rounded border border-slate-300 bg-white px-2 py-1 hover:bg-slate-100 disabled:opacity-40"
+          disabled={isNew}
+          onClick={onNew}
+        >
+          {t("street.newLine")}
+        </button>
         <button
           type="button"
           className="rounded border border-slate-300 bg-white px-2 py-1 text-red-700 hover:bg-red-50 disabled:opacity-40"
@@ -55,6 +72,15 @@ export function LineList({ names, ids = [], current, onSelect, onDelete }: Props
         >
           {t("street.deleteLine")}
         </button>
+        {onSuggest && (
+          <button
+            type="button"
+            className="rounded border border-slate-300 bg-white px-2 py-1 hover:bg-slate-100"
+            onClick={onSuggest}
+          >
+            {t("suggest.open")}
+          </button>
+        )}
       </div>
       {id && <ObjectComments type="street-line" id={id} />}
     </div>

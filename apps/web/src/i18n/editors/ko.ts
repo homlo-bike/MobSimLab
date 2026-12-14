@@ -428,10 +428,10 @@ export const editorsKo = {
   "rail.tool.changeover": "시스템 전환",
   "rail.tool.pan": "지도 이동",
   "rail.tool.line": "계통 만들기",
-  "rail.tool.takeover": "기존 철도 가져오기",
+  "rail.tool.takeover": "OSM 철도",
   "rail.hint.takeover":
     "프로젝트 구역의 기존 철도가 표시됩니다. 노선을 클릭해 제외하거나 포함한 뒤 패널에서 가져오세요.",
-  "rail.takeover.title": "기존 철도 가져오기",
+  "rail.takeover.title": "OSM 철도",
   "rail.takeover.loading": "프로젝트 구역의 철도를 읽는 중…",
   "rail.takeover.noImport":
     "프로젝트에 아직 OpenStreetMap 가져오기가 없습니다. 먼저 프로젝트 구역의 지도 데이터를 가져오세요.",
@@ -453,6 +453,8 @@ export const editorsKo = {
   "rail.takeover.mode": "모드",
   "rail.takeover.modeFromOsm": "OSM 기준 제안(노선별)",
   "rail.takeover.clickHint": "지도에서 노선을 클릭해 제외하거나 다시 포함하세요.",
+  "rail.takeover.selectAll": "모두 선택",
+  "rail.takeover.unselectAll": "모두 선택 해제",
   "rail.takeover.more": "목록에 없음: {count}개 노선 더(모두 지도에 표시).",
   "rail.takeover.button": "가져오기({count})",
   "rail.takeover.done":

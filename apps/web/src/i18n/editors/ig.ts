@@ -432,10 +432,10 @@ export const editorsIg = {
   "rail.tool.changeover": "Mgbanwe usoro",
   "rail.tool.pan": "Bugharịa maapụ",
   "rail.tool.line": "Mepụta ahịrị ọrụ",
-  "rail.tool.takeover": "Were ụzọ ụgbọ oloko dị adị",
+  "rail.tool.takeover": "Ụzọ ígwè OSM",
   "rail.hint.takeover":
     "A na-egosi ụzọ ụgbọ oloko dị n'ógbè ọrụ ahụ. Pịa ahịrị ka ịhapụ ya ma ọ bụ tinye ya, wee were ha na panel.",
-  "rail.takeover.title": "Were ụzọ ụgbọ oloko dị adị",
+  "rail.takeover.title": "Ụzọ ígwè OSM",
   "rail.takeover.loading": "A na-agụ ụzọ ụgbọ oloko nke ógbè ọrụ ahụ…",
   "rail.takeover.noImport":
     "Ọrụ ahụ enwebeghị data OpenStreetMap ebubatara. Buru ụzọ bubata data maapụ nke ógbè ọrụ ahụ.",
@@ -457,6 +457,8 @@ export const editorsIg = {
   "rail.takeover.mode": "Ụdị",
   "rail.takeover.modeFromOsm": "OSM tụrụ aro, maka ahịrị ọ bụla",
   "rail.takeover.clickHint": "Pịa ahịrị na maapụ ka ịhapụ ya ma ọ bụ tinye ya ọzọ.",
+  "rail.takeover.selectAll": "Họrọ niile",
+  "rail.takeover.unselectAll": "Wepụ nhọrọ niile",
   "rail.takeover.more": "Edepụtaghị: ahịrị {count} ọzọ (ha niile nọ na maapụ).",
   "rail.takeover.button": "Were ({count})",
   "rail.takeover.done":
