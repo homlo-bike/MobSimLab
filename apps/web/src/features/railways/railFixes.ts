@@ -33,6 +33,7 @@ export interface FixTexts {
   makeMainSignal: string;
   deleteSignal: string;
   adviceDiamondFlat: string;
+  resetSignals: string;
 }
 
 /** What the fixes may do in the railway editor. */
@@ -47,6 +48,8 @@ export interface FixActions {
   remove: (id: number) => void;
   /** The plan's signals, generated ones too, so a finding on one can select it. */
   signals?: SignalView[];
+  /** Drop the planner's signal changes, so the plan is the generated one again. */
+  resetSignals?: () => void;
 }
 
 /** What to show under a check: advice and the changes that mend it. */
@@ -396,6 +399,11 @@ export function railIssueFix(i: IssueView, a: FixActions, tx: FixTexts): IssueFi
           },
         ],
       };
+    }
+    case "rail.plan.storage_no_exit_signal":
+    case "rail.signal.removed_storage_exit": {
+      const reset = a.resetSignals;
+      return reset ? { fixes: [{ label: tx.resetSignals, run: reset }] } : {};
     }
     case "rail.crossing.diamond_too_flat":
       return { advice: tx.adviceDiamondFlat };

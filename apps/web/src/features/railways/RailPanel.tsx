@@ -120,6 +120,7 @@ export function RailPanel(props: Props) {
         makeMainSignal: t("fix.makeMainSignal"),
         deleteSignal: t("fix.deleteSignal"),
         adviceDiamondFlat: t("fix.advice.diamondFlat"),
+        resetSignals: t("rail.resetSignals"),
       },
     );
     return {

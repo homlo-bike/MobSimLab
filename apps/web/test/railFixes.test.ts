@@ -29,6 +29,7 @@ const tx: FixTexts = {
   makeMainSignal: "Make main signal",
   deleteSignal: "Delete signal",
   adviceDiamondFlat: "Change the angle.",
+  resetSignals: "Reset to generated signals",
 };
 
 /** A drawing with one track bending at three corner points; local metres are the degrees times 1000. */
@@ -210,5 +211,13 @@ describe("fixes of the railway checks", () => {
     expect(f.fixes?.map((x) => x.label)).toEqual(["Make elevated", "Make underground"]);
     f.fixes![1]!.run();
     expect((a.setDoc.mock.calls[0]![0] as Network).tracks[0]!.points[1]!.level).toBe("underground");
+  });
+
+  it("puts back the generated signals where a storage track has no signal to leave by", () => {
+    const a = { ...actions(drawing()), resetSignals: vi.fn() };
+    const f = railIssueFix(issue("rail.plan.storage_no_exit_signal", { track: "S1" }, null), a, tx);
+    expect(f.fixes?.map((x) => x.label)).toEqual(["Reset to generated signals"]);
+    f.fixes![0]!.run();
+    expect(a.resetSignals).toHaveBeenCalled();
   });
 });
