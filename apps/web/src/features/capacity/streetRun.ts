@@ -10,7 +10,8 @@
  * project's `street.mixed_traffic_delay_share` and `street.bus_lane_delay_share`) is scaled by a factor drawn
  * between the assumption's low and high ends (triangular, most likely the central value).
  */
-import { projectServiceDay, servicePeriods, type ServiceDay } from "../journey-planner/network";
+import { projectServiceDay, type ServiceDay } from "../journey-planner/network";
+import { periodsWithNight } from "../street-lines/serviceBands";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
 import { distanceM } from "../../map/geo";
@@ -187,7 +188,10 @@ export function circuit(line: SavedStreetLine): Step[] | null {
   return steps;
 }
 
-/** Purpose: the departures from the first end stop in a window, as the journey planner's timetable has them. */
+/**
+ * Purpose: the departures from the first end stop in a window, as the journey planner's timetable has them, with
+ * the line's night band. Short turns do not run in the system test yet: every trip runs the whole route.
+ */
 export function departures(
   line: SavedStreetLine,
   fromS: number,
@@ -197,7 +201,7 @@ export function departures(
   const off = Math.max(1, Math.round(line.timing.headwayMin * 60));
   const peak = Math.max(60, Math.round(off / 2));
   const out: { at: number; headway: number }[] = [];
-  for (const p of servicePeriods(day, peak, off)) {
+  for (const p of periodsWithNight(day, peak, off, line.timing.night)) {
     for (let t = p.start_time; t < p.end_time; t += p.headway_secs)
       if (t >= fromS && t < toS) out.push({ at: t, headway: p.headway_secs });
   }

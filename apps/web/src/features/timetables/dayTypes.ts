@@ -8,6 +8,7 @@ import { serviceDayFor } from "../../workspace/calendar";
 import type { ServiceDay } from "../journey-planner/network";
 import type { EngineServiceLine, ServiceLine } from "../railways/types";
 import { fullTiming, type Timing } from "../street-lines/modes";
+import type { NightBand } from "../street-lines/serviceBands";
 
 /** Day types a line can set its own service for (weekday is the line's own times). */
 export type OtherDayType = Exclude<DayTypeId, "weekday">;
@@ -18,6 +19,8 @@ export interface DayService {
   lastMin: number;
   peakHeadwayMin: number;
   offPeakHeadwayMin: number;
+  /** Street lines: this day type's own night band; null: none that day; absent: the weekday's. */
+  night?: NightBand | null;
 }
 
 /** A line's own service on the other day types; a day type that is absent runs as on a weekday. */
@@ -78,8 +81,10 @@ export function streetWeekday(t: Partial<Timing> | undefined): DayService {
 export function streetTimingFor(t: Partial<Timing> | undefined, day: DayTypeId): Timing {
   const f = fullTiming(t);
   const d = dayServiceOf(streetWeekday(f), f.days, day);
+  const night = d.night === undefined ? f.night : (d.night ?? undefined);
   return {
     ...f,
+    ...(night ? { night } : {}),
     firstMin: d.firstMin,
     lastMin: d.lastMin,
     headwayMin: d.peakHeadwayMin,
