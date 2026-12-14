@@ -7,13 +7,11 @@ export const areaIg = {
   "aw.search": "Chọọ ebe iji bugharịa maapụ, dịka Homs",
   "aw.tools": "Ngwá ọrụ ise ihe",
   "aw.draw": "See ọtụtụ akụkụ",
-  "aw.edit": "Dezie ntụpọ",
-  "aw.pan": "Bugharịa",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Pịa iji tinye nkuku. Pịa nkuku mbụ ma ọ bụ pịa Enter iji mechie ọdịdị ahụ. Backspace na-ewepụ nkuku ikpeazụ.",
   "aw.hint.edit":
     "Pịa ọdịdị iji họrọ ya. Dọkpụ nkuku iji bugharịa ya, dọkpụ etiti akụkụ iji tinye nkuku, pịa nkuku ugboro abụọ iji wepụ ya.",
-  "aw.hint.pan": "Dọkpụ iji bugharịa maapụ. Pịa ọdịdị iji họrọ ya.",
   "aw.statArea": "Obosara",
   "aw.statDownload": "Nbudata a tụrụ anya",
   "aw.mb": "MB {mb}",

@@ -7,13 +7,11 @@ export const areaNl = {
   "aw.search": "Zoek een plaats om de kaart te verplaatsen, zoals Homs",
   "aw.tools": "Tekengereedschap",
   "aw.draw": "Polygoon tekenen",
-  "aw.edit": "Punten bewerken",
-  "aw.pan": "Verschuiven",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Klik om hoekpunten toe te voegen. Klik op het eerste hoekpunt of druk op Enter om de polygoon te sluiten. Backspace verwijdert het laatste hoekpunt.",
   "aw.hint.edit":
     "Klik op een polygoon om hem te selecteren. Sleep een hoekpunt om het te verplaatsen, sleep een middenpunt om een hoekpunt toe te voegen, dubbelklik op een hoekpunt om het te verwijderen.",
-  "aw.hint.pan": "Sleep om de kaart te verschuiven. Klik op een polygoon om hem te selecteren.",
   "aw.statArea": "Oppervlakte",
   "aw.statDownload": "Geschatte download",
   "aw.mb": "{mb} MB",

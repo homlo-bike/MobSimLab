@@ -24,6 +24,7 @@ export const storyMr: Record<keyof typeof storyEn, string> = {
   "story.text": "मजकूर",
   "story.textHint": "नवा परिच्छेद सुरू करण्यासाठी एक रिकामी ओळ सोडा.",
   "story.useView": "आत्ताचे नकाशा दृश्य वापरा",
+  "story.clearView": "Clear map view",
   "story.layersHint": "प्रकरण उघडे असताना नकाशा स्तर ठरवतात की ते कोणते स्तर दाखवेल.",
   "story.moveUp": "वर",
   "story.moveDown": "खाली",

@@ -24,6 +24,7 @@ export const storyUk: Record<keyof typeof storyEn, string> = {
   "story.text": "Текст",
   "story.textHint": "Порожній рядок починає новий абзац.",
   "story.useView": "Узяти поточний вигляд карти",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Поки розділ відкритий, «Шари карти» задають, які шари він показує.",
   "story.moveUp": "Вище",
   "story.moveDown": "Нижче",

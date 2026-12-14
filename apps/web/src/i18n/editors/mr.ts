@@ -478,6 +478,8 @@ export const editorsMr = {
   "rail.takeover.mode": "प्रकार",
   "rail.takeover.modeFromOsm": "OSM वरून सुचवलेला, प्रत्येक मार्गासाठी",
   "rail.takeover.clickHint": "नकाशावरील मार्गावर क्लिक करून तो वगळा किंवा पुन्हा समाविष्ट करा.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "यादीत नाहीत: आणखी {count} मार्ग (सर्व नकाशावर).",
   "rail.takeover.button": "स्वीकारा ({count})",
   "rail.takeover.done":

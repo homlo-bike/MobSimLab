@@ -136,6 +136,7 @@ import {
   showView,
   type StoryDoc,
   viewOf,
+  withoutView,
 } from "../features/story/story";
 import { HelperLayers, helperLegends } from "./HelperLayers";
 import { FleetLayer } from "./FleetLayer";
@@ -1040,9 +1041,10 @@ export function Workspace({
     [project, canStack, onStack, stack, elements, otherRows],
   );
   // The map flies to the chapter opened, and again when its view is changed.
-  const chapterView = storyChapter ? JSON.stringify(storyChapter.view) : null;
+  const chapterView = storyChapter?.view ? JSON.stringify(storyChapter.view) : null;
   useEffect(() => {
-    if (map && storyChapter) showView(map, storyChapter.view);
+    // A chapter without a map view of its own leaves the map where it is.
+    if (map && storyChapter?.view) showView(map, storyChapter.view);
     // The chapter's id and view say when to move; its title and text do not.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the chapter's id and view say when to move
   }, [map, storyChapter?.id, chapterView]);
@@ -2182,10 +2184,14 @@ export function Workspace({
                     onPresent={startStory}
                     onChapters={saveChapters}
                     newChapter={map ? (title) => chapterFrom(viewOf(map), stack, title) : undefined}
-                    onUseView={
+                    onView={
                       map && saveChapters
-                        ? (id) =>
-                            saveChapters(chapters.map((c) => (c.id === id ? { ...c, view: viewOf(map) } : c)))
+                        ? (id, use) =>
+                            saveChapters(
+                              chapters.map((c) =>
+                                c.id !== id ? c : use ? { ...c, view: viewOf(map) } : withoutView(c),
+                              ),
+                            )
                         : undefined
                     }
                   />

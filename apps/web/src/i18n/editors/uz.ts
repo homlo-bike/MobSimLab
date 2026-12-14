@@ -486,6 +486,8 @@ export const editorsUz = {
   "rail.takeover.mode": "Turi",
   "rail.takeover.modeFromOsm": "OSM bo'yicha taklif, har bir liniya uchun",
   "rail.takeover.clickHint": "Xaritadagi liniyani bosib, uni chiqaring yoki qayta qo'shing.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Ro'yxatda yo'q: yana {count} liniya (hammasi xaritada).",
   "rail.takeover.button": "Qabul qilish ({count})",
   "rail.takeover.done":

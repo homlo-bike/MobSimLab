@@ -463,6 +463,8 @@ export const editorsVi = {
   "rail.takeover.mode": "Loại hình",
   "rail.takeover.modeFromOsm": "Đề xuất từ OSM, theo từng tuyến",
   "rail.takeover.clickHint": "Nhấp vào một tuyến trên bản đồ để bỏ ra hoặc đưa vào lại.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Không liệt kê: thêm {count} tuyến (tất cả đều trên bản đồ).",
   "rail.takeover.button": "Tiếp nhận ({count})",
   "rail.takeover.done":

@@ -467,6 +467,8 @@ export const editorsTr = {
   "rail.takeover.mode": "Tür",
   "rail.takeover.modeFromOsm": "OSM'den önerilen, hat başına",
   "rail.takeover.clickHint": "Haritada bir hatta tıklayarak onu dışarıda bırakın ya da yeniden ekleyin.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Listede olmayan: {count} hat daha (hepsi haritada).",
   "rail.takeover.button": "Devral ({count})",
   "rail.takeover.done":

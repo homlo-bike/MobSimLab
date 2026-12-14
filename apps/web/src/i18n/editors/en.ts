@@ -474,10 +474,10 @@ export const editorsEn = {
   "rail.tool.changeover": "System changeover",
   "rail.tool.pan": "Pan",
   "rail.tool.line": "Create service line",
-  "rail.tool.takeover": "Take over existing railway",
+  "rail.tool.takeover": "OSM rail",
   "rail.hint.takeover":
     "The existing railways of the project area are shown. Click a line to leave it out or take it in, then take them over in the panel.",
-  "rail.takeover.title": "Take over existing railway",
+  "rail.takeover.title": "OSM rail",
   "rail.takeover.loading": "Reading the railways of the project area…",
   "rail.takeover.noImport":
     "The project has no OpenStreetMap import yet. Import the map data of the project area first.",
@@ -499,6 +499,8 @@ export const editorsEn = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposed from OSM, per line",
   "rail.takeover.clickHint": "Click a line on the map to leave it out or take it in again.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Not listed: {count} more lines (all shown on the map).",
   "rail.takeover.button": "Take over ({count})",
   "rail.takeover.done":

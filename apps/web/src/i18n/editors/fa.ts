@@ -461,6 +461,8 @@ export const editorsFa = {
   "rail.takeover.mode": "نوع حمل‌ونقل",
   "rail.takeover.modeFromOsm": "پیشنهادی از OSM، برای هر خط",
   "rail.takeover.clickHint": "روی خطی در نقشه کلیک کنید تا کنار گذاشته یا دوباره افزوده شود.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "فهرست‌نشده: {count} خط دیگر (همه روی نقشه).",
   "rail.takeover.button": "تحویل گرفتن ({count})",
   "rail.takeover.done":

@@ -327,6 +327,20 @@ export const ImportPlaceIcon = (p: P) => (
     <path d="M12 3a9 9 0 1 0 9 9M12 3c-2.5 3-2.5 15 0 18M3 12h9m6-9v6m-3-3 3 3 3-3" />
   </Icon>
 );
+/** A folded map: a story chapter without a map view of its own. */
+export const MapIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14" />
+  </Icon>
+);
+/** A folded map with a pin: a story chapter has its map view set. */
+export const MapViewIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 6l6-2 6 2 6-2v6M3 6v14l6-2 4 1.3M9 4v14m6-12v4" />
+    <path d="M18 21s-3.5-3-3.5-5.5a3.5 3.5 0 017 0C21.5 18 18 21 18 21z" />
+    <circle cx="18" cy="15.5" r="1" />
+  </Icon>
+);
 export const CommentPinIcon = (p: P) => (
   <Icon {...p}>
     <path d="M4 5h16v11H9l-5 4zM12 8v5m-2.5-2.5h5" />

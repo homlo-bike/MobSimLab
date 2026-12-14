@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { describe, expect, it, vi } from "vitest";
 import type { RailEditorEngine } from "../src/features/railways/editorEngine";
@@ -65,7 +65,7 @@ const plan: TakeoverPlan = {
   stations_left_out: ["Mill Lane"],
 };
 
-describe("Take over existing railway panel", () => {
+describe("OSM rail panel", () => {
   it("reads the area's railways once, filters, draws, leaves out a clicked line and takes the rest over", async () => {
     const asked: TakeoverFilter[] = [];
     const engine = {
@@ -132,6 +132,37 @@ describe("Take over existing railway panel", () => {
     // Unticking a status asks the engine again without it.
     fireEvent.click(screen.getByRole("checkbox", { name: "Disused" }));
     await waitFor(() => expect(asked.at(-1)?.statuses).not.toContain("disused"));
+  });
+
+  it("selects and unselects every line at once", async () => {
+    cleanup();
+    const engine = {
+      addRailTile: vi.fn(async () => {}),
+      takeoverLines: vi.fn(async () => [line(1), line(2), line(3)]),
+      takeoverPlan: vi.fn(async () => plan),
+    } as unknown as RailEditorEngine;
+    render(
+      <TakeoverPanel
+        map={null}
+        engine={engine}
+        doc={doc}
+        area={[]}
+        areaKey="p-all"
+        fetchArea={async () => "<osm/>"}
+        onTakeOver={() => {}}
+      />,
+    );
+    await screen.findByText("Lines: 3 · 3.0 km · double track: 0");
+    expect(screen.getByRole("heading", { name: "OSM rail" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Select all" })).toHaveProperty("disabled", true);
+    fireEvent.click(screen.getByRole("button", { name: "Unselect all" }));
+    await screen.findByText("Lines: 0 · 0.0 km · double track: 0");
+    expect(
+      screen.getAllByRole("checkbox", { name: /^Line \d/ }).every((c) => !(c as HTMLInputElement).checked),
+    ).toBe(true);
+    expect(screen.getByRole("button", { name: "Unselect all" })).toHaveProperty("disabled", true);
+    fireEvent.click(screen.getByRole("button", { name: "Select all" }));
+    await screen.findByText("Lines: 3 · 3.0 km · double track: 0");
   });
 
   it("says when the project has no import", async () => {

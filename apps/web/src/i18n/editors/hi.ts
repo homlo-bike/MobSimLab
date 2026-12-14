@@ -480,6 +480,8 @@ export const editorsHi = {
   "rail.takeover.mode": "मोड",
   "rail.takeover.modeFromOsm": "OSM से प्रस्तावित, हर लाइन के लिए",
   "rail.takeover.clickHint": "मानचित्र पर किसी लाइन पर क्लिक करके उसे छोड़ें या फिर से शामिल करें।",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "सूची में नहीं: {count} और लाइनें (सभी मानचित्र पर)।",
   "rail.takeover.button": "अपनाएँ ({count})",
   "rail.takeover.done":

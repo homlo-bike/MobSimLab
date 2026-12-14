@@ -24,6 +24,7 @@ export const storyZu: Record<keyof typeof storyEn, string> = {
   "story.text": "Umbhalo",
   "story.textHint": "Shiya umugqa ongenalutho ukuze uqale isigaba esisha.",
   "story.useView": "Sebenzisa ukubuka kwebalazwe kwamanje",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Uma isahluko sivuliwe, Izendlalelo zemephu zinquma izendlalelo esizibonisayo.",
   "story.moveUp": "Khuphula",
   "story.moveDown": "Yehlisa",

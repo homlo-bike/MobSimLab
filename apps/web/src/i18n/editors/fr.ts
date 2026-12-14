@@ -497,6 +497,8 @@ export const editorsFr = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposé d'après OSM, par ligne",
   "rail.takeover.clickHint": "Cliquez sur une ligne de la carte pour l'exclure ou la reprendre.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Non listées : {count} lignes de plus (toutes affichées sur la carte).",
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":

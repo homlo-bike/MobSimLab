@@ -453,6 +453,8 @@ export const editorsKo = {
   "rail.takeover.mode": "모드",
   "rail.takeover.modeFromOsm": "OSM 기준 제안(노선별)",
   "rail.takeover.clickHint": "지도에서 노선을 클릭해 제외하거나 다시 포함하세요.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "목록에 없음: {count}개 노선 더(모두 지도에 표시).",
   "rail.takeover.button": "가져오기({count})",
   "rail.takeover.done":

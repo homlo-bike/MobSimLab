@@ -7,13 +7,11 @@ export const areaEs = {
   "aw.search": "Busque un lugar para mover el mapa, como Homs",
   "aw.tools": "Herramientas de dibujo",
   "aw.draw": "Dibujar polígono",
-  "aw.edit": "Editar puntos",
-  "aw.pan": "Mover",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Haga clic para añadir vértices. Haga clic en el primer vértice o pulse Intro para cerrar el polígono. Retroceso quita el último vértice.",
   "aw.hint.edit":
     "Haga clic en un polígono para seleccionarlo. Arrastre un vértice para moverlo, arrastre un punto medio para añadir un vértice y haga doble clic en un vértice para quitarlo.",
-  "aw.hint.pan": "Arrastre para mover el mapa. Haga clic en un polígono para seleccionarlo.",
   "aw.statArea": "Superficie",
   "aw.statDownload": "Descarga estimada",
   "aw.mb": "{mb} MB",

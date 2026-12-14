@@ -498,6 +498,8 @@ export const editorsTa = {
   "rail.takeover.mode": "வகை",
   "rail.takeover.modeFromOsm": "OSM இலிருந்து பரிந்துரை, ஒவ்வொரு பாதைக்கும்",
   "rail.takeover.clickHint": "வரைபடத்தில் ஒரு பாதையைக் கிளிக் செய்து விலக்குங்கள் அல்லது மீண்டும் சேருங்கள்.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "பட்டியலில் இல்லை: மேலும் {count} பாதைகள் (அனைத்தும் வரைபடத்தில்).",
   "rail.takeover.button": "ஏற்றுக்கொள் ({count})",
   "rail.takeover.done":

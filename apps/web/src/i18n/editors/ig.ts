@@ -457,6 +457,8 @@ export const editorsIg = {
   "rail.takeover.mode": "Ụdị",
   "rail.takeover.modeFromOsm": "OSM tụrụ aro, maka ahịrị ọ bụla",
   "rail.takeover.clickHint": "Pịa ahịrị na maapụ ka ịhapụ ya ma ọ bụ tinye ya ọzọ.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Edepụtaghị: ahịrị {count} ọzọ (ha niile nọ na maapụ).",
   "rail.takeover.button": "Were ({count})",
   "rail.takeover.done":

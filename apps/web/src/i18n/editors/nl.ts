@@ -487,6 +487,8 @@ export const editorsNl = {
   "rail.takeover.mode": "Modaliteit",
   "rail.takeover.modeFromOsm": "Voorgesteld uit OSM, per lijn",
   "rail.takeover.clickHint": "Klik op een lijn op de kaart om die weg te laten of weer mee te nemen.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Niet in de lijst: nog {count} lijnen (alle op de kaart).",
   "rail.takeover.button": "Overnemen ({count})",
   "rail.takeover.done":

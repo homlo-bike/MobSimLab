@@ -483,6 +483,8 @@ export const editorsTe = {
   "rail.takeover.mode": "మోడ్",
   "rail.takeover.modeFromOsm": "OSM నుండి సూచించినది, ప్రతి మార్గానికి",
   "rail.takeover.clickHint": "మ్యాప్‌లో ఒక మార్గంపై క్లిక్ చేసి దాన్ని వదిలేయండి లేదా మళ్లీ చేర్చండి.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "జాబితాలో లేనివి: మరో {count} మార్గాలు (అన్నీ మ్యాప్‌లో).",
   "rail.takeover.button": "స్వీకరించు ({count})",
   "rail.takeover.done":

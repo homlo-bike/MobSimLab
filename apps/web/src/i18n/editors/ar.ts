@@ -514,6 +514,8 @@ export const editorsAr = {
   "rail.takeover.mode": "النمط",
   "rail.takeover.modeFromOsm": "مقترح من OSM، لكل خط",
   "rail.takeover.clickHint": "انقر على خط في الخريطة لاستبعاده أو ضمه من جديد.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "غير مدرجة: {count} خطوط أخرى (كلها على الخريطة).",
   "rail.takeover.button": "استلام ({count})",
   "rail.takeover.done": "استُلمت كمسارات: {count} خطوط، {km} كم. يمكن الآن تحريرها كالمسارات المرسومة.",

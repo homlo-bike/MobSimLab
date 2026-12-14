@@ -24,6 +24,7 @@ export const storyTr: Record<keyof typeof storyEn, string> = {
   "story.text": "Metin",
   "story.textHint": "Yeni paragraf için boş bir satır bırakın.",
   "story.useView": "Şu anki harita görünümünü kullan",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Bir bölüm açıkken Harita katmanları onun gösterdiği katmanları belirler.",
   "story.moveUp": "Yukarı taşı",
   "story.moveDown": "Aşağı taşı",

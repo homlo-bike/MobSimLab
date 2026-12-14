@@ -24,6 +24,7 @@ export const storyId: Record<keyof typeof storyEn, string> = {
   "story.text": "Teks",
   "story.textHint": "Sisakan satu baris kosong untuk memulai paragraf baru.",
   "story.useView": "Pakai tampilan peta saat ini",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Selama sebuah bab terbuka, Lapisan peta menentukan lapisan yang ditampilkannya.",
   "story.moveUp": "Naik",
   "story.moveDown": "Turun",

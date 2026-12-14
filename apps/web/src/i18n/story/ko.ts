@@ -24,6 +24,7 @@ export const storyKo: Record<keyof typeof storyEn, string> = {
   "story.text": "글",
   "story.textHint": "빈 줄을 두면 새 문단이 시작됩니다.",
   "story.useView": "지금 지도 보기 사용",
+  "story.clearView": "Clear map view",
   "story.layersHint": "장이 열려 있는 동안 지도 레이어가 그 장에 보일 레이어를 정합니다.",
   "story.moveUp": "위로",
   "story.moveDown": "아래로",

@@ -497,6 +497,8 @@ export const editorsDe = {
   "rail.takeover.modeFromOsm": "Aus OSM vorgeschlagen, je Strecke",
   "rail.takeover.clickHint":
     "Klicken Sie auf eine Strecke in der Karte, um sie aus- oder wieder einzuschließen.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Nicht aufgeführt: {count} weitere Strecken (alle in der Karte gezeigt).",
   "rail.takeover.button": "Übernehmen ({count})",
   "rail.takeover.done":

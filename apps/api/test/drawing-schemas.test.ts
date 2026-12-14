@@ -121,8 +121,13 @@ describe("story map (#290)", () => {
     expect(r.data).toEqual({ chapters: [chapter] });
   });
 
-  it("refuses a chapter without a view, a place off the earth, too long a text or too many chapters", () => {
-    expect(schema.safeParse({ chapters: [{ ...chapter, view: undefined }] }).success).toBe(false);
+  it("keeps a chapter without a map view (the map stays where it is)", () => {
+    const noView: Partial<typeof chapter> = { ...chapter };
+    delete noView.view;
+    expect(schema.safeParse({ chapters: [noView] }).success).toBe(true);
+  });
+
+  it("refuses a place off the earth, too long a text or too many chapters", () => {
     const far = { ...chapter, view: { ...chapter.view, center: [200, 33] } };
     expect(schema.safeParse({ chapters: [far] }).success).toBe(false);
     expect(schema.safeParse({ chapters: [{ ...chapter, text: "x".repeat(5001) }] }).success).toBe(false);

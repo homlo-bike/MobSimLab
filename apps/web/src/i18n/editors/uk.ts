@@ -521,6 +521,8 @@ export const editorsUk = {
   "rail.takeover.mode": "Вид транспорту",
   "rail.takeover.modeFromOsm": "Запропоновано за OSM, для кожної лінії",
   "rail.takeover.clickHint": "Клацніть по лінії на карті, щоб виключити або знову включити її.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Не в списку: ще {count} ліній (усі показано на карті).",
   "rail.takeover.button": "Взяти ({count})",
   "rail.takeover.done":

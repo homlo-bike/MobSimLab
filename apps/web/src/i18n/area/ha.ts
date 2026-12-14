@@ -7,13 +7,11 @@ export const areaHa = {
   "aw.search": "Nemi wuri don motsa taswira, kamar Homs",
   "aw.tools": "Kayan zane",
   "aw.draw": "Zana siffa mai kusurwa",
-  "aw.edit": "Gyara maki",
-  "aw.pan": "Motsa",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Danna don ƙara kusurwoyi. Danna kusurwa ta farko ko danna Enter don rufe siffar. Backspace yana cire kusurwa ta ƙarshe.",
   "aw.hint.edit":
     "Danna siffa don zaɓar ta. Ja kusurwa don motsa ta, ja tsakiyar gefe don ƙara kusurwa, danna kusurwa sau biyu don cire ta.",
-  "aw.hint.pan": "Ja don motsa taswira. Danna siffa don zaɓar ta.",
   "aw.statArea": "Faɗi",
   "aw.statDownload": "Kiyasin saukewa",
   "aw.mb": "MB {mb}",

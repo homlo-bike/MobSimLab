@@ -467,6 +467,8 @@ export const editorsAm = {
   "rail.takeover.mode": "ሁነታ",
   "rail.takeover.modeFromOsm": "ከOSM የቀረበ፣ ለእያንዳንዱ መስመር",
   "rail.takeover.clickHint": "በካርታው ላይ መስመርን ጠቅ አድርገው ያስወጡት ወይም እንደገና ያካትቱት።",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "ያልተዘረዘሩ: ተጨማሪ {count} መስመሮች (ሁሉም በካርታው ላይ)።",
   "rail.takeover.button": "ተረከብ ({count})",
   "rail.takeover.done": "እንደ ሐዲድ ተረክበዋል: {count} መስመሮች፣ {km} ኪሜ። አሁን እንደተሳሉ ሐዲዶች ሊስተካከሉ ይችላሉ።",

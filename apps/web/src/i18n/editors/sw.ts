@@ -482,6 +482,8 @@ export const editorsSw = {
   "rail.takeover.mode": "Aina",
   "rail.takeover.modeFromOsm": "Iliyopendekezwa na OSM, kwa kila laini",
   "rail.takeover.clickHint": "Bofya laini kwenye ramani ili kuiacha au kuijumuisha tena.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Hazijaorodheshwa: laini {count} zaidi (zote kwenye ramani).",
   "rail.takeover.button": "Chukua ({count})",
   "rail.takeover.done":

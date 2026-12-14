@@ -24,6 +24,7 @@ export const storyDe: Record<keyof typeof storyEn, string> = {
   "story.text": "Text",
   "story.textHint": "Eine Leerzeile beginnt einen neuen Absatz.",
   "story.useView": "Aktuelle Kartenansicht übernehmen",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Solange ein Kapitel offen ist, legen die Kartenebenen fest, welche Ebenen es zeigt.",
   "story.moveUp": "Nach oben",
   "story.moveDown": "Nach unten",

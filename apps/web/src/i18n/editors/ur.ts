@@ -478,6 +478,8 @@ export const editorsUr = {
   "rail.takeover.mode": "موڈ",
   "rail.takeover.modeFromOsm": "OSM سے تجویز کردہ، ہر لائن کے لیے",
   "rail.takeover.clickHint": "نقشے پر کسی لائن پر کلک کر کے اسے نکالیں یا دوبارہ شامل کریں۔",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "فہرست میں نہیں: مزید {count} لائنیں (سب نقشے پر)۔",
   "rail.takeover.button": "اپنائیں ({count})",
   "rail.takeover.done":

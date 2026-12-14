@@ -7,13 +7,11 @@ export const areaSw = {
   "aw.search": "Tafuta mahali ili kusogeza ramani, kama Homs",
   "aw.tools": "Zana za kuchora",
   "aw.draw": "Chora poligoni",
-  "aw.edit": "Hariri pointi",
-  "aw.pan": "Sogeza",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Bofya kuongeza kona. Bofya kona ya kwanza au bonyeza Enter kufunga poligoni. Backspace huondoa kona ya mwisho.",
   "aw.hint.edit":
     "Bofya poligoni kuichagua. Buruta kona kuisogeza, buruta pointi ya kati kuongeza kona, bofya mara mbili kona kuiondoa.",
-  "aw.hint.pan": "Buruta kusogeza ramani. Bofya poligoni kuichagua.",
   "aw.statArea": "Eneo",
   "aw.statDownload": "Upakuaji unaokadiriwa",
   "aw.mb": "MB {mb}",

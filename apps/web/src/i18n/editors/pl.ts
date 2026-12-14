@@ -522,6 +522,8 @@ export const editorsPl = {
   "rail.takeover.mode": "Rodzaj transportu",
   "rail.takeover.modeFromOsm": "Zaproponowany z OSM, dla każdej linii",
   "rail.takeover.clickHint": "Kliknij linię na mapie, aby ją pominąć lub dołączyć z powrotem.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Niewymienione: jeszcze {count} linii (wszystkie na mapie).",
   "rail.takeover.button": "Przejmij ({count})",
   "rail.takeover.done":

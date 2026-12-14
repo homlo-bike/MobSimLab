@@ -23,6 +23,7 @@ export const storyAr: Record<keyof typeof storyEn, string> = {
   "story.text": "النص",
   "story.textHint": "اترك سطرًا فارغًا لبدء فقرة جديدة.",
   "story.useView": "استخدام عرض الخريطة الحالي",
+  "story.clearView": "Clear map view",
   "story.layersHint": "ما دام الفصل مفتوحًا، تحدد طبقات الخريطة الطبقات التي يعرضها.",
   "story.moveUp": "إلى الأعلى",
   "story.moveDown": "إلى الأسفل",

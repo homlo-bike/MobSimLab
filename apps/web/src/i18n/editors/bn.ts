@@ -478,6 +478,8 @@ export const editorsBn = {
   "rail.takeover.mode": "মোড",
   "rail.takeover.modeFromOsm": "OSM থেকে প্রস্তাবিত, প্রতিটি লাইনের জন্য",
   "rail.takeover.clickHint": "মানচিত্রে কোনো লাইনে ক্লিক করে সেটি বাদ দিন বা আবার যোগ করুন।",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "তালিকায় নেই: আরও {count}টি লাইন (সব মানচিত্রে)।",
   "rail.takeover.button": "গ্রহণ করুন ({count})",
   "rail.takeover.done":

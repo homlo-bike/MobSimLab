@@ -458,6 +458,8 @@ export const editorsJa = {
   "rail.takeover.mode": "種別",
   "rail.takeover.modeFromOsm": "OSMから提案（路線ごと）",
   "rail.takeover.clickHint": "地図上の路線をクリックすると、除外または再追加できます。",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "一覧外: さらに{count}路線（すべて地図に表示）。",
   "rail.takeover.button": "取り込む（{count}）",
   "rail.takeover.done":

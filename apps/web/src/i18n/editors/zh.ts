@@ -439,6 +439,8 @@ export const editorsZh = {
   "rail.takeover.mode": "模式",
   "rail.takeover.modeFromOsm": "按 OSM 建议，逐条线路",
   "rail.takeover.clickHint": "点击地图上的线路可将其排除或重新纳入。",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "未列出：另有 {count} 条线路（均显示在地图上）。",
   "rail.takeover.button": "接管（{count}）",
   "rail.takeover.done": "已接管为线路：{count} 条，{km} 公里。现在可像手绘线路一样编辑。",

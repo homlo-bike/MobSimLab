@@ -7,13 +7,11 @@ export const areaDe = {
   "aw.search": "Ort suchen, um die Karte zu verschieben, z. B. Homs",
   "aw.tools": "Zeichenwerkzeuge",
   "aw.draw": "Polygon zeichnen",
-  "aw.edit": "Punkte bearbeiten",
-  "aw.pan": "Verschieben",
+  "aw.osm": "OSM region",
   "aw.hint.draw":
     "Klicken Sie, um Ecken zu setzen. Klicken Sie auf die erste Ecke oder drücken Sie die Eingabetaste, um das Polygon zu schließen. Die Rücktaste entfernt die letzte Ecke.",
   "aw.hint.edit":
     "Klicken Sie auf ein Polygon, um es auszuwählen. Ziehen Sie eine Ecke, um sie zu verschieben, ziehen Sie einen Mittelpunkt, um eine Ecke hinzuzufügen, doppelklicken Sie auf eine Ecke, um sie zu entfernen.",
-  "aw.hint.pan": "Ziehen Sie, um die Karte zu verschieben. Klicken Sie auf ein Polygon, um es auszuwählen.",
   "aw.statArea": "Fläche",
   "aw.statDownload": "Geschätzter Download",
   "aw.mb": "{mb} MB",

@@ -24,6 +24,7 @@ export const storyHi: Record<keyof typeof storyEn, string> = {
   "story.text": "पाठ",
   "story.textHint": "नया अनुच्छेद शुरू करने के लिए एक खाली पंक्ति छोड़ें।",
   "story.useView": "अभी दिख रहा मानचित्र दृश्य लें",
+  "story.clearView": "Clear map view",
   "story.layersHint": "जब तक अध्याय खुला है, मानचित्र परतें तय करती हैं कि वह कौन-सी परतें दिखाए।",
   "story.moveUp": "ऊपर",
   "story.moveDown": "नीचे",

@@ -1,6 +1,12 @@
 import { CommentPinIcon } from "../../shell/icons";
-import type { GeoJSONSource, Map as MapLibreMap, MapLayerMouseEvent, MapMouseEvent } from "maplibre-gl";
-import { useEffect, useMemo, useState } from "react";
+import {
+  type GeoJSONSource,
+  type Map as MapLibreMap,
+  type MapLayerMouseEvent,
+  type MapMouseEvent,
+  Marker,
+} from "maplibre-gl";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import {
@@ -88,7 +94,23 @@ export function pinName(text: string): string {
   return line.length > 48 ? `${line.slice(0, 47)}…` : line;
 }
 
-/** A speech bubble with a plus: drop a comment pin. */
+/** Purpose: the pin of a comment being written: drawn like an open pin on the map, and dragged to move it. */
+function draftPinElement(label: string): HTMLElement {
+  const el = document.createElement("div");
+  el.setAttribute("aria-label", label);
+  el.dataset.testid = "comment-pin-draft";
+  Object.assign(el.style, {
+    width: "20px",
+    height: "20px",
+    boxSizing: "border-box",
+    borderRadius: "50%",
+    background: OPEN,
+    border: "3px solid #ffffff",
+    boxShadow: "0 1px 4px rgba(0,0,0,.45)",
+    cursor: "grab",
+  });
+  return el;
+}
 
 /** What the card on the map shows: a placed object's threads, or a new pin being written. */
 type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "new"; at: CommentPoint };
@@ -210,6 +232,29 @@ export function MapComments({
       canvas.style.cursor = "";
     };
   }, [map, placing]);
+
+  // The pin being written stands on the map from the tap until its first comment is added, and can be dragged
+  // to the exact place first.
+  const newAt = card?.kind === "new" ? card.at : null;
+  const hasNew = newAt !== null;
+  const draft = useRef<Marker | null>(null);
+  const pinLabel = t("comments.pin.new");
+  useEffect(() => {
+    if (!map || !hasNew) return;
+    const m = new Marker({ element: draftPinElement(pinLabel), draggable: true });
+    m.on("dragend", () => {
+      const ll = m.getLngLat();
+      setCard((c) => (c?.kind === "new" ? { kind: "new", at: [ll.lng, ll.lat] } : c));
+    });
+    draft.current = m;
+    return () => {
+      m.remove();
+      draft.current = null;
+    };
+  }, [map, hasNew, pinLabel]);
+  useEffect(() => {
+    if (map && newAt) draft.current?.setLngLat(newAt).addTo(map);
+  }, [map, newAt]);
 
   // The console's Comments tab asks to open a pin or street (it flies the map there itself).
   const { focus, done } = useCommentFocus(PLACED_TYPES);

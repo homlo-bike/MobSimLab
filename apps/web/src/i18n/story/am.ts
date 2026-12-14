@@ -22,6 +22,7 @@ export const storyAm: Record<keyof typeof storyEn, string> = {
   "story.text": "ጽሑፍ",
   "story.textHint": "አዲስ አንቀጽ ለመጀመር ባዶ መስመር ይተዉ።",
   "story.useView": "አሁን የሚታየውን የካርታ እይታ ተጠቀም",
+  "story.clearView": "Clear map view",
   "story.layersHint": "ምዕራፍ ክፍት እስካለ ድረስ የካርታ ንብርብሮች የሚያሳያቸውን ንብርብሮች ይወስናሉ።",
   "story.moveUp": "ወደ ላይ",
   "story.moveDown": "ወደ ታች",

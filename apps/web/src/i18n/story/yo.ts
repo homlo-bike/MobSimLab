@@ -24,6 +24,7 @@ export const storyYo: Record<keyof typeof storyEn, string> = {
   "story.text": "Ọ̀rọ̀",
   "story.textHint": "Fi ìlà òfo sílẹ̀ láti bẹ̀rẹ̀ ìpínrọ̀ tuntun.",
   "story.useView": "Lo ìwo máàpù tí ó wà báyìí",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Nígbà tí orí kan bá ṣí, Àwọn ìpele máàpù ló ń pinnu àwọn ìpele tí ó ń fi hàn.",
   "story.moveUp": "Sókè",
   "story.moveDown": "Sísàlẹ̀",

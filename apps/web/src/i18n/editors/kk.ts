@@ -480,6 +480,8 @@ export const editorsKk = {
   "rail.takeover.mode": "Түрі",
   "rail.takeover.modeFromOsm": "OSM бойынша ұсынылған, әр желіге",
   "rail.takeover.clickHint": "Картадағы желіні басып, оны шығарыңыз не қайта қосыңыз.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Тізімде жоқ: тағы {count} желі (бәрі картада).",
   "rail.takeover.button": "Қабылдау ({count})",
   "rail.takeover.done":

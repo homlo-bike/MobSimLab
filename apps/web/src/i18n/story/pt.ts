@@ -24,6 +24,7 @@ export const storyPt: Record<keyof typeof storyEn, string> = {
   "story.text": "Texto",
   "story.textHint": "Deixe uma linha em branco para começar um novo parágrafo.",
   "story.useView": "Usar a vista atual do mapa",
+  "story.clearView": "Clear map view",
   "story.layersHint": "Enquanto um capítulo está aberto, Camadas do mapa define as camadas que ele mostra.",
   "story.moveUp": "Subir",
   "story.moveDown": "Descer",

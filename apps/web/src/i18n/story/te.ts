@@ -24,6 +24,7 @@ export const storyTe: Record<keyof typeof storyEn, string> = {
   "story.text": "పాఠ్యం",
   "story.textHint": "కొత్త పేరా మొదలుపెట్టడానికి ఒక ఖాళీ పంక్తి వదలండి.",
   "story.useView": "ఇప్పటి పట దృశ్యాన్ని వాడు",
+  "story.clearView": "Clear map view",
   "story.layersHint": "అధ్యాయం తెరిచి ఉన్నప్పుడు, అది చూపే పొరలను మ్యాప్ పొరలు నిర్ణయిస్తాయి.",
   "story.moveUp": "పైకి",
   "story.moveDown": "కిందికి",

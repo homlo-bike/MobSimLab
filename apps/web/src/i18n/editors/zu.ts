@@ -493,6 +493,8 @@ export const editorsZu = {
   "rail.takeover.mode": "Uhlobo",
   "rail.takeover.modeFromOsm": "Kuphakanyiswe yi-OSM, umzila ngamunye",
   "rail.takeover.clickHint": "Chofoza umzila emephini ukuze uwukhiphe noma uwufake futhi.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Akubhaliwe: eminye imizila engu-{count} (yonke isemephini).",
   "rail.takeover.button": "Thatha ({count})",
   "rail.takeover.done":

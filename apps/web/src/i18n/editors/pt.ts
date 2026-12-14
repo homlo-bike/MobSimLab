@@ -487,6 +487,8 @@ export const editorsPt = {
   "rail.takeover.mode": "Modo",
   "rail.takeover.modeFromOsm": "Proposto pelo OSM, por linha",
   "rail.takeover.clickHint": "Clique numa linha do mapa para a excluir ou voltar a incluir.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Não listadas: mais {count} linhas (todas no mapa).",
   "rail.takeover.button": "Assumir ({count})",
   "rail.takeover.done": "Assumidas como vias: {count} linhas, {km} km. Agora editam-se como vias desenhadas.",

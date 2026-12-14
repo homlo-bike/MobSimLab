@@ -480,6 +480,8 @@ export const editorsHa = {
   "rail.takeover.mode": "Yanayi",
   "rail.takeover.modeFromOsm": "Da OSM ta ba da shawara, kowane layi",
   "rail.takeover.clickHint": "Danna layi a taswira don cire shi ko sake sa shi.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Ba a jera ba: ƙarin layuka {count} (duk a taswira).",
   "rail.takeover.button": "Karɓa ({count})",
   "rail.takeover.done":

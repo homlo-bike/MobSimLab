@@ -481,6 +481,8 @@ export const editorsId = {
   "rail.takeover.mode": "Moda",
   "rail.takeover.modeFromOsm": "Diusulkan dari OSM, per jalur",
   "rail.takeover.clickHint": "Klik jalur di peta untuk mengecualikan atau menyertakannya kembali.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Tidak tercantum: {count} jalur lagi (semua ada di peta).",
   "rail.takeover.button": "Ambil alih ({count})",
   "rail.takeover.done":

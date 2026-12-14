@@ -525,6 +525,8 @@ export const editorsRu = {
   "rail.takeover.mode": "Вид транспорта",
   "rail.takeover.modeFromOsm": "Предложен по OSM, для каждой линии",
   "rail.takeover.clickHint": "Щёлкните по линии на карте, чтобы исключить или снова включить её.",
+  "rail.takeover.selectAll": "Select all",
+  "rail.takeover.unselectAll": "Unselect all",
   "rail.takeover.more": "Не в списке: ещё {count} линий (все показаны на карте).",
   "rail.takeover.button": "Взять ({count})",
   "rail.takeover.done":
