@@ -1,4 +1,5 @@
 import { useEngineText } from "../../i18n/engine";
+import { ConsoleBusy } from "../../shell/JobProgress";
 import { useState } from "react";
 import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
@@ -1004,15 +1005,17 @@ export function LinePanel(props: Props) {
                 />
                 {t("street.swept.show")}
               </label>
-              {props.swept.show && (
+              <ConsoleBusy
+                label={t("street.swept.show")}
+                step={props.swept.show && props.swept.busy ? t("street.swept.busy") : null}
+              />
+              {props.swept.show && !props.swept.busy && (
                 <p className="text-xs text-slate-500" role="status">
-                  {props.swept.busy
-                    ? t("street.swept.busy")
-                    : props.swept.error
-                      ? t("street.swept.failed", { error: props.swept.error })
-                      : props.swept.checks.length === 0
-                        ? t("street.swept.none")
-                        : t("street.swept.hint")}
+                  {props.swept.error
+                    ? t("street.swept.failed", { error: props.swept.error })
+                    : props.swept.checks.length === 0
+                      ? t("street.swept.none")
+                      : t("street.swept.hint")}
                 </p>
               )}
             </div>

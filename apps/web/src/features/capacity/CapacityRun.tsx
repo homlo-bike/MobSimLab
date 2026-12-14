@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { JobProgress } from "../../shell/JobProgress";
+import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
 import { parseClock } from "../journey-planner/format";
 import { useI18n } from "../../i18n/i18n";
 import { paramValue } from "../benefits/params";
@@ -1085,15 +1085,7 @@ export function CapacityRun({
           onCancel={stop}
         />
       ) : (
-        shownStatus && (
-          <p role="status" className="flex items-center gap-2 text-sm text-slate-700">
-            <span
-              className="h-3 w-3 animate-spin rounded-full border-2 border-blue-700 border-t-transparent"
-              aria-hidden
-            />
-            {shownStatus}
-          </p>
-        )
+        <ConsoleBusy label={t("capacity.title")} step={shownStatus} />
       )}
       <ConsoleLine kind="error" source={t("tab.simulator")} text={shownError} />
 

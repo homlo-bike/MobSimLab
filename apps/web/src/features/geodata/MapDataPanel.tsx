@@ -231,37 +231,35 @@ export function MapDataPanel({
     const isStopping = stopping.has(r!.id);
     const job = importProgress(r!, t, locale);
     return (
-      <div className="mt-2">
-        <JobProgress
-          label={job.label}
-          step={isStopping ? t("capacity.stopping") : job.step}
-          index={job.index}
-          steps={job.steps}
-          fraction={job.fraction}
-          jobKey={`import:${r!.id}`}
-          onCancel={
-            status?.canImport && !isStopping
-              ? () => {
-                  const id = r!.id;
-                  setStopping((x) => new Set(x).add(id));
-                  void run(r!.kind === "osm" ? "osm" : "dem", async () => {
-                    try {
-                      await api.cancel(id);
-                    } catch (e) {
-                      // The cancel did not go through: show the run as it is, with its Cancel again.
-                      setStopping((x) => {
-                        const next = new Set(x);
-                        next.delete(id);
-                        return next;
-                      });
-                      throw e;
-                    }
-                  });
-                }
-              : undefined
-          }
-        />
-      </div>
+      <JobProgress
+        label={job.label}
+        step={isStopping ? t("capacity.stopping") : job.step}
+        index={job.index}
+        steps={job.steps}
+        fraction={job.fraction}
+        jobKey={`import:${r!.id}`}
+        onCancel={
+          status?.canImport && !isStopping
+            ? () => {
+                const id = r!.id;
+                setStopping((x) => new Set(x).add(id));
+                void run(r!.kind === "osm" ? "osm" : "dem", async () => {
+                  try {
+                    await api.cancel(id);
+                  } catch (e) {
+                    // The cancel did not go through: show the run as it is, with its Cancel again.
+                    setStopping((x) => {
+                      const next = new Set(x);
+                      next.delete(id);
+                      return next;
+                    });
+                    throw e;
+                  }
+                });
+              }
+            : undefined
+        }
+      />
     );
   };
 
