@@ -7,7 +7,8 @@ import { fmtM, fmtTime } from "./modes";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
 import { type DayService, editDay, hasOwnDay, railWeekday, shownDay, withDay } from "../timetables/dayTypes";
 import { type DayTypeId, serviceDayFor, type ServiceCalendar } from "../../workspace/calendar";
-import { Num, Row, Section } from "./panelControls";
+import { Notes, Num, Row, Section } from "./panelControls";
+import { typingKey } from "../../shell/typing";
 import {
   hhmm,
   lineMode,
@@ -162,6 +163,18 @@ export function ServiceLinesPanel({
       0,
     );
   }, [focus, done, doc.lines, view.stations, fitPlaces]);
+
+  // Escape closes the open line, as it closes a station's or track's panel (B056 / O50); while its stops are
+  // being picked, Escape ends the picking instead (the editor's keys).
+  useEffect(() => {
+    if (!open || picking) return;
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape" || typingKey(ev) || ev.defaultPrevented) return;
+      setOpen(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, picking]);
 
   // The line whose stops are being picked on the map is the one open here.
   useEffect(() => {
@@ -737,6 +750,7 @@ function LineEditor({
         />
       )}
 
+      <Notes key={l.id} value={l.note} onChange={(note) => set((x) => withNote(x, note))} />
       <button
         type="button"
         onClick={remove}
@@ -746,6 +760,13 @@ function LineEditor({
       </button>
     </div>
   );
+}
+
+/** Purpose: the line with its planner's note set, or without one when the note is empty. */
+function withNote(l: ServiceLine, note: string | undefined): ServiceLine {
+  const out: ServiceLine = { ...l, note };
+  if (!note) delete out.note;
+  return out;
 }
 
 const ACCESS_STYLE: Record<Access, string> = {

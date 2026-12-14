@@ -84,4 +84,29 @@ describe("publish result of the service lines", () => {
     panel(2, false);
     expect(screen.getByText("Fix the errors under Checks before publishing.")).toBeTruthy();
   });
+
+  it("has a Notes field on an open line, and Escape closes the line (O50)", () => {
+    const setDoc = vi.fn();
+    render(
+      <ServiceLinesPanel
+        doc={doc}
+        view={{ ...view(0), stations: [], tracks: [], connections: [], modes: {} } as unknown as RailView}
+        setDoc={setDoc}
+        publication={null}
+        publish={vi.fn()}
+        picking={null}
+        setPicking={vi.fn()}
+        show={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { expanded: false }));
+    const notes = screen.getByLabelText("Notes");
+    fireEvent.change(notes, { target: { value: "Why T1 runs every 6 min" } });
+    fireEvent.blur(notes);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByLabelText("Notes")).toBeNull();
+    expect(setDoc).toHaveBeenCalled();
+    const saved = setDoc.mock.calls.at(-1)![0] as Network;
+    expect(saved.lines?.[0]?.note).toBe("Why T1 runs every 6 min");
+  });
 });

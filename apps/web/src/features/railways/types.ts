@@ -336,6 +336,8 @@ export interface CatalogueTrain {
 export interface ServiceLine {
   id: string;
   name: string;
+  /** The planner's own notes on the line (reasoning, sources); absent = none. Not used in any calculation. */
+  note?: string;
   /** "#rrggbb". */
   color: string;
   /** Station ids of the document, first terminal to last; the return runs them in reverse. */
