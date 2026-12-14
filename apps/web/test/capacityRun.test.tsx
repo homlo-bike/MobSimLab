@@ -1,4 +1,10 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { buildReplay, type ReplayInput } from "../src/features/capacity/replayBuild";
+import type { ReplayProblem } from "../src/features/capacity/replayFixes";
+import {
+  SimulationFindingsProvider,
+  useSimulationFindings,
+} from "../src/features/capacity/simulationFindings";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CapacityRun, explain, practicalMaximum } from "../src/features/capacity/CapacityRun";
 import { buildDrawnNetwork } from "../src/features/capacity/drawn";
@@ -303,20 +309,54 @@ describe("capacity run panel", () => {
         },
       ],
     });
+    // The server's replay engine, here in the test: the rail engine's replay comes from the fake engine.
+    // One problem found, about a planned rail line: it goes to the plan too.
+    const found: ReplayProblem = {
+      kind: "tooFast",
+      vehicle: "S1 1",
+      t: 8 * H,
+      at: null,
+      fixed: true,
+      detail: "",
+      plan: ["rail:s1"],
+    };
+    const makeReplay = vi.fn(async (input: ReplayInput) => {
+      const out = buildReplay({
+        ...input,
+        rail: input.rail && { ...input.rail, replay: await engine.replay({}, 2) },
+      });
+      return { ...out, problems: [found] };
+    });
+    function Findings() {
+      return <span>{`plan findings ${useSimulationFindings().length}`}</span>;
+    }
     render(
-      <CapacityRun
-        loadEngine={loader}
-        railway={drawn()}
-        buildDrawn={vi.fn(async () => ({ ...BUILT, topology }))}
-      />,
+      <SimulationFindingsProvider>
+        <CapacityRun
+          loadEngine={loader}
+          railway={drawn()}
+          buildDrawn={vi.fn(async () => ({ ...BUILT, topology }))}
+          makeReplay={makeReplay}
+          fetchHeights={async (pts) => pts.map(() => 0)}
+        />
+        <Findings />
+      </SimulationFindingsProvider>,
     );
+    expect(screen.getByText("plan findings 0")).toBeTruthy();
     fireEvent.click(screen.getByRole("checkbox"));
     fireEvent.click(screen.getByRole("button", { name: "Run the test" }));
     const replay = await screen.findByRole("heading", { name: "Replay on the map" });
-    expect(engine.replay).toHaveBeenCalledWith({ from_s: 7 * H, to_s: 9 * H }, 10);
+    // The replay is made on the server from the network the run loaded, for the period of the run.
+    await waitFor(() => expect(makeReplay).toHaveBeenCalled());
+    const input = makeReplay.mock.calls[0]![0];
+    expect(input.rail?.topology).toBe(topology);
+    expect(input.rail?.lines).toBeTruthy();
+    expect(input.railParams).toMatchObject({ from_s: 7 * H, to_s: 9 * H });
+    expect(input.planned).toBe(false);
     const box = replay.closest("section")!;
     await waitFor(() => expect(within(box).getByRole("button", { name: "Play" })).toBeTruthy());
     expect(within(box).getByText(/All drawn lines move together on one clock/)).toBeTruthy();
+    expect(screen.getByText("plan findings 1")).toBeTruthy();
   });
 
   it("runs another period and refuses an end before the start", async () => {
