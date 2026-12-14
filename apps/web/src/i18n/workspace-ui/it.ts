@@ -99,4 +99,6 @@ export const workspaceUiIt = {
   "settings.server.connect": "Connetti",
   "settings.server.note":
     "L’app controlla il server e chiede conferma prima di passare. I progetti su questo computer restano qui: spostali salvandoli come file .mslab. Puoi tornare indietro nelle Impostazioni dell’app (⌘, o Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

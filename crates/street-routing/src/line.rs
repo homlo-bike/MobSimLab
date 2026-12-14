@@ -19,6 +19,10 @@ use std::collections::HashMap;
 /// threshold longer) is reported as a likely wrong-side point.
 const WRONG_SIDE_RATIO: f64 = 2.5;
 
+/// Turning round that adds less than this is not flagged by the share of the direct distance alone, m: about a
+/// short urban block, the least a bus goes round when it cannot turn (the detour limit still applies).
+const DETOUR_SHARE_MIN_M: f64 = 100.0;
+
 /// Role of a route point.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -917,11 +921,10 @@ impl StreetLine {
         let mut message = None;
         if let Some(d) = direct {
             let extra = path.length_m - d;
-            if extra
-                > self
-                    .rules
-                    .detour_warn_m
-                    .max(self.rules.detour_warn_ratio * d)
+            // Either limit is enough: more than the detour limit, or more than its share of the direct
+            // distance once the extra is at least `DETOUR_SHARE_MIN_M` (so short legs are not all flagged).
+            if extra > self.rules.detour_warn_m
+                || (extra > self.rules.detour_warn_ratio * d && extra >= DETOUR_SHARE_MIN_M)
             {
                 status = Status::Warning;
                 message = Some(msg!(
@@ -1542,7 +1545,9 @@ impl StreetLine {
         let mixed_traffic_m: f64 = legs.iter().map(|l| l.mixed_traffic_m).sum();
         let bus_lane_m = legs.iter().map(|l| l.bus_lane_m).sum();
         let mixed_streets = mixed_streets(g, &self.legs);
-        if mixed_traffic_m >= MIXED_WARN_M {
+        // Only when the traffic holds the buses up by a minute or more a round: the text says they run late, and
+        // "about 0 min" says they don't.
+        if mixed_traffic_m >= MIXED_WARN_M && traffic_delay_s >= 30.0 {
             let names: Vec<&str> = mixed_streets
                 .iter()
                 .filter(|m| !m.name.is_empty())

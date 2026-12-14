@@ -66,7 +66,7 @@ The Track tool stays on after a track is finished, ready for the next one. (Afte
 
 After drawing, select the track to change it:
 
-- Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius, its transition length or level, or to remove it. An empty radius takes the largest that fits; an empty transition length takes the one the mode's rules give for the radius and speed, and 0 gives an arc without transition curves.
+- Drag a point to move it. Drag the line of a selected track to add a point there and move it; a click on the line adds none. Click a point to set its radius, its transition length or level, or to remove it. An empty radius takes the largest that fits; where a tram turns from one street into another at street level, that is the largest whose curve stays off the corner of the block; an empty transition length takes the one the mode's rules give for the radius and speed, and 0 gives an arc without transition curves.
 - Drag the square handles to make the straight out of a station or switch longer or shorter.
 - Drag a free end onto a connection point, or onto the free end of another track, to connect it.
 - Where an end joins a station, **Start joins** and **End joins** in the panel change which station tracks it joins at that station end, for example from tracks 1–2 to tracks 2–3, without drawing the track again. Only station tracks no other track joins there are offered. Changing a track from single to double (or back) moves each station end to as many station tracks: the ones it joined and the free one beside them. A double track that still joins only one station track is joined to neither there, and the design check says so.

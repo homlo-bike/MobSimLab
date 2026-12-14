@@ -98,4 +98,6 @@ export const workspaceUiPl = {
   "settings.server.connect": "Połącz",
   "settings.server.note":
     "Aplikacja sprawdzi serwer i zapyta przed przełączeniem. Projekty na tym komputerze zostaną tutaj: przenieś je, zapisując jako pliki .mslab. Wrócić możesz w Ustawieniach aplikacji (⌘, lub Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

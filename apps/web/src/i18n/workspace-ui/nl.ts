@@ -98,4 +98,6 @@ export const workspaceUiNl = {
   "settings.server.connect": "Verbinden",
   "settings.server.note":
     "De app controleert de server en vraagt het voordat hij overschakelt. Projecten op deze computer blijven hier: verplaats ze door ze als .mslab-bestanden op te slaan. Terugschakelen kan in de Instellingen van de app (⌘, of Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;
