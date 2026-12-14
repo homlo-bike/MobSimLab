@@ -8,7 +8,7 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
 
 ## Connect Claude
 
-1. In MobSimLab, open the account menu and click **Connected agents**, then the key button at the top (**Create token**). Copy the address shown under _Connect Claude or another MCP app_. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
+1. In MobSimLab, open the account menu and click **Connected agents**, then the key button at the top (**Create token**). Under _Connect your AI_, pick the **Claude** tab and copy the address. It is your instance address followed by `/mcp`, for example `https://mobsimlab.example.org/mcp`.
 2. In Claude, add a **custom connector** with that address (Settings → Connectors → Add custom connector). Claude finds MobSimLab's sign-in by itself.
 3. Your browser opens MobSimLab. Sign in if asked, then the consent page shows the app's name, where it will send you back, and what it may do:
    - **project:read**: read your agent scenarios (stops, lines, service levels, validation) and the projects you are a member of: everything they have saved, their results, value history and assumptions report.
@@ -20,6 +20,10 @@ Owners, Admins and Editors (the "user" role). Viewers and Restricted users canno
 4. Ask Claude, for example: _"Create a scenario with a bus line from the station to the hospital every 10 minutes, then tell me what share of the area is within a 15-minute walk of a stop and where the gaps are."_
 
 The instance must be reachable from the AI app over HTTPS. For an instance on a private network, use a client that runs inside that network (for example Claude Code on your computer) or a personal access token from a script.
+
+### Other AI apps
+
+The _Connect your AI_ section has a tab for each app, with its setup ready to copy: **Claude**, **Claude Code**, **ChatGPT**, **Gemini CLI**, **OpenCode** and **Other**. Claude and ChatGPT (with developer mode on) sign in by themselves with the address. The others send a personal access token: create one below the guide first, and the setup shown then contains it. OpenCode reaches models from OpenRouter, OpenAI, Google, Anthropic, Mistral, xAI, DeepSeek and others, so it is the way to connect a provider without an app of its own.
 
 ### Projects per session
 
