@@ -29,6 +29,7 @@ import { mapLayersHi } from "./map-layers/hi";
 import { otherProjectsHi } from "./other-projects/hi";
 import { storyHi } from "./story/hi";
 import { layoutHi } from "./layout/hi";
+import { simlabHi } from "./simlab/hi";
 import { streetPhotosHi } from "./street-photos/hi";
 import { pluginAdminHi } from "./plugin-admin/hi";
 import type { Messages } from "./en";
@@ -659,5 +660,6 @@ export const hi: Messages = {
   ...otherProjectsHi,
   ...storyHi,
   ...layoutHi,
+  ...simlabHi,
   ...pluginAdminHi,
 };

@@ -29,6 +29,7 @@ import { mapLayersSw } from "./map-layers/sw";
 import { otherProjectsSw } from "./other-projects/sw";
 import { storySw } from "./story/sw";
 import { layoutSw } from "./layout/sw";
+import { simlabSw } from "./simlab/sw";
 import { streetPhotosSw } from "./street-photos/sw";
 import { pluginAdminSw } from "./plugin-admin/sw";
 import type { Messages } from "./en";
@@ -661,5 +662,6 @@ export const sw: Messages = {
   ...otherProjectsSw,
   ...storySw,
   ...layoutSw,
+  ...simlabSw,
   ...pluginAdminSw,
 };

@@ -29,6 +29,7 @@ import { mapLayersAm } from "./map-layers/am";
 import { otherProjectsAm } from "./other-projects/am";
 import { storyAm } from "./story/am";
 import { layoutAm } from "./layout/am";
+import { simlabAm } from "./simlab/am";
 import { streetPhotosAm } from "./street-photos/am";
 import { pluginAdminAm } from "./plugin-admin/am";
 import type { Messages } from "./en";
@@ -643,5 +644,6 @@ export const am: Messages = {
   ...otherProjectsAm,
   ...storyAm,
   ...layoutAm,
+  ...simlabAm,
   ...pluginAdminAm,
 };

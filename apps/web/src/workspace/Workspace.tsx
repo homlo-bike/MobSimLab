@@ -485,10 +485,6 @@ export function Workspace({
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
   const projectKey = project?.id ?? null;
-  const runs = useMemo(
-    () => (projectKey && typeof api.runs === "function" ? api.runs(projectKey) : null),
-    [api, projectKey],
-  );
   // Comments on the project's objects: everyone who can read the project reads them; Commenters and up write.
   const commentsApi = useMemo(
     () => (projectKey && typeof api.comments === "function" ? api.comments(projectKey) : null),
@@ -498,10 +494,6 @@ export function Workspace({
   const noticesApi = useMemo(
     () => (typeof api.commentNotices === "function" ? api.commentNotices() : null),
     [api],
-  );
-  const roadRuns = useMemo(
-    () => (projectKey && typeof api.roadRuns === "function" ? api.roadRuns(projectKey) : null),
-    [api, projectKey],
   );
   const results = useMemo(
     () => (projectKey && typeof api.results === "function" ? api.results(projectKey) : null),
@@ -522,8 +514,8 @@ export function Workspace({
     // The right to save follows `editable` from the call above while rendering.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the right to save follows `editable` from the call above while rendering
   }, [answersApi, projectId]);
-  const calendarRuns = useMemo(
-    () => (projectKey && typeof api.calendarRuns === "function" ? api.calendarRuns(projectKey) : null),
+  const simulations = useMemo(
+    () => (projectKey && typeof api.simulations === "function" ? api.simulations(projectKey) : null),
     [api, projectKey],
   );
   const demandRuns = useMemo(
@@ -1336,8 +1328,7 @@ export function Workspace({
         (["street", "rail", "depots"].includes(w.view) || PLUGIN_TOOLS.some((x) => x.id === w.view))
       )
         setBuild(w.view);
-      else if (w.tab === "simulator" && ["test", "journey", "road", "calendar"].includes(w.view))
-        setSim(w.view as SimView);
+      else if (w.tab === "simulator" && ["test", "journey"].includes(w.view)) setSim(w.view as SimView);
       else if (w.tab === "gis" && ["streets", "regions", "zones"].includes(w.view)) setGis(w.view as GisView);
     }
     const b = shapeBounds(w.shape);
@@ -2117,8 +2108,6 @@ export function Workspace({
                 views={[
                   { id: "test", label: t("sim.test"), chosen: sim === "test" },
                   { id: "journey", label: t("sim.journey"), chosen: sim === "journey" },
-                  { id: "road", label: t("sim.road"), chosen: sim === "road" },
-                  { id: "calendar", label: t("calrun.tab"), chosen: sim === "calendar" },
                 ]}
               />
             )}
@@ -2156,29 +2145,18 @@ export function Workspace({
             <div className="min-h-0 flex-1 overflow-auto overscroll-contain">
               {tab === "simulator" && (
                 <SimulatorPanel
-                  project={project}
-                  drawings={drawings}
                   sim={sim}
                   editable={editable}
                   onTab={onTab}
                   map={map}
                   preferences={preferences}
-                  usedRidership={usedRidership}
-                  runs={runs}
-                  results={results}
                   railway={railway}
                   streetLines={streetLines}
-                  networkTimetable={networkTimetable}
-                  regions={regions}
-                  benefitsDoc={benefitsDoc}
-                  roadRuns={roadRuns}
                   depotsDoc={depotsDoc}
-                  fleet={drawings.loaded ? fleet : null}
                   setups={setups}
                   junctionSetups={junctionSetups}
                   corridors={drawings.doc<SignalCorridorsDoc>("signal-corridors")?.corridors}
-                  calendarRuns={calendarRuns}
-                  savedStreet={savedStreet}
+                  simulations={simulations}
                   tableFigures={tableFigures}
                   costCurrency={costInfo?.currency ?? null}
                 />

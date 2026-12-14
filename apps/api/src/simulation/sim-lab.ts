@@ -33,10 +33,13 @@ export const simulationSettings = z.strictObject({
   }),
   /** The periods of the day, each run for its maximum capacity. */
   periods: z.array(window).max(24),
-  /** The street peaks the road simulator runs; each covers at most 4 hours. */
+  /**
+   * The street peaks the road simulator runs, each at most 4 hours: the scenario's street lines have their
+   * departures in the first, and in its `second` those of the second, as a road run of both peaks has them.
+   */
   street_peaks: z
     .array(window.refine((w) => w.to_s - w.from_s <= 4 * 3600, "a street peak covers at most 4 hours"))
-    .max(4),
+    .max(2),
   /** Seconds between two frames of the rail movement. */
   frame_s: z.number().finite().min(1).max(60).optional(),
   /** The road simulator's settings; each street peak sets its own period. */

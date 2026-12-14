@@ -29,6 +29,7 @@ import { mapLayersPt } from "./map-layers/pt";
 import { otherProjectsPt } from "./other-projects/pt";
 import { storyPt } from "./story/pt";
 import { layoutPt } from "./layout/pt";
+import { simlabPt } from "./simlab/pt";
 import { streetPhotosPt } from "./street-photos/pt";
 import { pluginAdminPt } from "./plugin-admin/pt";
 import type { Messages } from "./en";
@@ -664,5 +665,6 @@ export const pt: Messages = {
   ...otherProjectsPt,
   ...storyPt,
   ...layoutPt,
+  ...simlabPt,
   ...pluginAdminPt,
 };

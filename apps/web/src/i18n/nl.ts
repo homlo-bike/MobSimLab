@@ -29,6 +29,7 @@ import { mapLayersNl } from "./map-layers/nl";
 import { otherProjectsNl } from "./other-projects/nl";
 import { storyNl } from "./story/nl";
 import { layoutNl } from "./layout/nl";
+import { simlabNl } from "./simlab/nl";
 import { streetPhotosNl } from "./street-photos/nl";
 import { pluginAdminNl } from "./plugin-admin/nl";
 import type { Messages } from "./en";
@@ -666,5 +667,6 @@ export const nl: Messages = {
   ...otherProjectsNl,
   ...storyNl,
   ...layoutNl,
+  ...simlabNl,
   ...pluginAdminNl,
 };

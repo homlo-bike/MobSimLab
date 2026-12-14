@@ -29,6 +29,7 @@ import { EMPTY_FLEET, type FleetDoc } from "../features/fleet/model";
 import type { SavedDepot } from "../features/depots/types";
 import { CalendarSection } from "./CalendarSection";
 import { ClimateSection } from "./ClimateSection";
+import { SimulationSection } from "./SimulationSection";
 import { ParametersSection, ParamSearch } from "./Parameters";
 import { AssumptionsReportSection } from "./AssumptionsReport";
 import { roadValue } from "../features/road-sim/params";
@@ -439,6 +440,12 @@ export function ProjectPreferences({
           lines={climateLines}
         />
       ),
+    },
+    {
+      id: "simulation",
+      group: "time",
+      title: "simlab.prefs.title",
+      node: <SimulationSection preferences={preferences} editable={prefsEditable} onPreferences={setPrefs} />,
     },
     {
       id: "visuals",
