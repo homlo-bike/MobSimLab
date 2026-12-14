@@ -123,6 +123,11 @@ export const OSM_AREA_SOURCE = {
   url: "https://www.openstreetmap.org/copyright",
 } as const;
 
+/** Population grids read at once for one catchments request (each may wait on OpenStreetMap and WorldPop). */
+const GRIDS_AT_ONCE = 4;
+/** What the population service answers for one box. */
+type PopulationGrid = Awaited<ReturnType<PopulationService["grid"]>>;
+
 const PLACE_KINDS = "city|town|village|borough|suburb|quarter|neighbourhood|district|city_block";
 
 /**
@@ -288,44 +293,69 @@ export class BenefitsService {
     const reasons = new Set<string>();
     let failed = 0;
     let year: number | null = null;
-    for (const g of groupAreas(areas)) {
-      const pad = 0.001;
-      const box: Bbox = [g.box[0] - pad, g.box[1] - pad, g.box[2] + pad, g.box[3] + pad];
-      let ans: Awaited<ReturnType<PopulationService["grid"]>>;
-      try {
-        ans = projectId ? await this.population_.gridFor(box, projectId) : await this.population_.grid(box);
-      } catch (e) {
-        ans = { status: "unavailable", reason: e instanceof Error ? e.message : String(e) };
+    // The groups' grids are read a few at a time: one after another, a national railway's catchments (Syria: dozens
+    // of groups, each with its own OpenStreetMap country lookup) took 79 s, past the proxy's 90 s for some calls
+    // (retest O14, 14 Dec 2026). They are then counted in the groups' order, so the answer is the same.
+    const groups = groupAreas(areas);
+    // Per group: why its grid was not there, or the grid's source and the people of each of its areas.
+    type Counted =
+      { reason: string } | { src: Extract<PopulationGrid, { status: "ready" }>["source"]; sums: number[] };
+    const counted = new Array<Counted>(groups.length);
+    let next = 0;
+    const reader = async () => {
+      while (next < groups.length) {
+        const gi = next++;
+        const g = groups[gi]!;
+        const pad = 0.001;
+        const box: Bbox = [g.box[0] - pad, g.box[1] - pad, g.box[2] + pad, g.box[3] + pad];
+        let ans: PopulationGrid;
+        try {
+          ans = projectId ? await this.population_.gridFor(box, projectId) : await this.population_.grid(box);
+        } catch (e) {
+          ans = { status: "unavailable", reason: e instanceof Error ? e.message : String(e) };
+        }
+        if (ans.status !== "ready") {
+          counted[gi] = { reason: ans.reason };
+          continue;
+        }
+        const { x0, y0, dx, dy, nx, ny, people } = ans.grid;
+        counted[gi] = {
+          src: ans.source,
+          sums: g.areas.map((a) => {
+            const [w, s, e, n] = ringBox(a.ring);
+            const i0 = Math.max(0, Math.floor((w - x0) / dx));
+            const i1 = Math.min(nx - 1, Math.ceil((e - x0) / dx));
+            const j0 = Math.max(0, Math.floor((s - y0) / dy));
+            const j1 = Math.min(ny - 1, Math.ceil((n - y0) / dy));
+            let sum = 0;
+            for (let j = j0; j <= j1; j++)
+              for (let i = i0; i <= i1; i++)
+                if (inRing(x0 + (i + 0.5) * dx, y0 + (j + 0.5) * dy, a.ring)) sum += people[j * nx + i] ?? 0;
+            return sum;
+          }),
+        };
       }
-      if (ans.status !== "ready") {
-        reasons.add(ans.reason);
+    };
+    await Promise.all(Array.from({ length: Math.min(GRIDS_AT_ONCE, groups.length) }, reader));
+    groups.forEach((g, gi) => {
+      const c = counted[gi]!;
+      if ("reason" in c) {
+        reasons.add(c.reason);
         for (const a of g.areas) populations[a.id] = null;
         failed += g.areas.length;
-        continue;
+        return;
       }
-      year = ans.source.year;
+      year = c.src.year;
       source = {
-        id: ans.source.id,
-        name: ans.source.name,
-        dataset: ans.source.dataset,
-        url: ans.source.url,
-        licence: ans.source.licence,
-        citation: ans.source.citation,
+        id: c.src.id,
+        name: c.src.name,
+        dataset: c.src.dataset,
+        url: c.src.url,
+        licence: c.src.licence,
+        citation: c.src.citation,
       };
-      const { x0, y0, dx, dy, nx, ny, people } = ans.grid;
-      for (const a of g.areas) {
-        const [w, s, e, n] = ringBox(a.ring);
-        const i0 = Math.max(0, Math.floor((w - x0) / dx));
-        const i1 = Math.min(nx - 1, Math.ceil((e - x0) / dx));
-        const j0 = Math.max(0, Math.floor((s - y0) / dy));
-        const j1 = Math.min(ny - 1, Math.ceil((n - y0) / dy));
-        let sum = 0;
-        for (let j = j0; j <= j1; j++)
-          for (let i = i0; i <= i1; i++)
-            if (inRing(x0 + (i + 0.5) * dx, y0 + (j + 0.5) * dy, a.ring)) sum += people[j * nx + i] ?? 0;
-        populations[a.id] = sum;
-      }
-    }
+      g.areas.forEach((a, k) => (populations[a.id] = c.sums[k]!));
+    });
     return { year, populations, failed, reasons: [...reasons], source };
   }
 

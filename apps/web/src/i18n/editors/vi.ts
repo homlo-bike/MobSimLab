@@ -1356,6 +1356,7 @@ export const editorsVi = {
   "kit.valuesFrom": "Giá trị từ giả định của plugin {plugin} ({context}).",
   "kit.keptHere": "Bản vẽ được lưu trên thiết bị này.",
   "cable.defaultName": "Cáp treo 1",
+  "cable.lineN": "Cáp treo {n}",
   "cable.plugin": "Cáp treo",
   "cable.engineFailed": "Không thể khởi động bộ công cụ cáp treo: {error}",
   "cable.starting": "Đang khởi động bộ công cụ cáp treo…",

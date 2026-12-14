@@ -401,6 +401,16 @@ pub fn build_with_choice(
             .and_then(|s| s.radius_m)
             .unwrap_or(p.min_radius_m)
     };
+    // Streets at ground level, for the room a curve at a street corner has (O80).
+    let corners =
+        crate::street_running::corner_streets(streets, &LocalTm::new(net.origin[0], net.origin[1]));
+    let half_widths = |t: &Track, tm: RailMode, tp: &ModeParams, embedded: bool| {
+        if embedded && tm.street_running() && !streets.is_empty() {
+            crate::street_running::corner_half_widths(t, tp, &corners)
+        } else {
+            Vec::new()
+        }
+    };
     let stations: Vec<StationGeo> = net
         .stations
         .iter()
@@ -461,6 +471,7 @@ pub fn build_with_choice(
                     storage_radius: storage_radius(tp),
                     embedded,
                     keep_clear: &[],
+                    street_half_width: &half_widths(t, tm, tp, embedded),
                 }));
             }
             let narrowing = narrowings(net, &tracks, |id| {
@@ -656,6 +667,7 @@ pub fn build_with_choice(
             storage_radius: storage_radius(tp),
             embedded,
             keep_clear: &clear,
+            street_half_width: &half_widths(t, tm, tp, embedded),
         });
         if again.centre.len() == g.centre.len() {
             *g = again;

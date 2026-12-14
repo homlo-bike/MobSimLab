@@ -99,4 +99,6 @@ export const workspaceUiZu = {
   "settings.server.connect": "Xhuma",
   "settings.server.note":
     "Uhlelo luhlola iseva futhi lubuze ngaphambi kokushintsha. Amaphrojekthi akule khompyutha ahlala lapha: wahambise ngokuwagcina njengamafayela e-.mslab. Ungabuyela kuZilungiselelo zohlelo (⌘, noma Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

@@ -98,4 +98,6 @@ export const workspaceUiTr = {
   "settings.server.connect": "Bağlan",
   "settings.server.note":
     "Uygulama sunucuyu denetler ve geçmeden önce sorar. Bu bilgisayardaki projeler burada kalır: onları .mslab dosyası olarak kaydedip taşıyın. Uygulamanın Ayarlar'ından (⌘, veya Ctrl+,) geri dönebilirsiniz.",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

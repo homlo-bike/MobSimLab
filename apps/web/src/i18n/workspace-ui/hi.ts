@@ -97,4 +97,6 @@ export const workspaceUiHi = {
   "settings.server.connect": "जोड़ें",
   "settings.server.note":
     "ऐप सर्वर की जाँच करता है और बदलने से पहले पूछता है। इस कंप्यूटर के प्रोजेक्ट यहीं रहते हैं: उन्हें .mslab फ़ाइलों के रूप में सहेजकर ले जाएँ। आप ऐप की सेटिंग्स (⌘, या Ctrl+,) में वापस जा सकते हैं।",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

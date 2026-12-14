@@ -97,4 +97,6 @@ export const workspaceUiYo = {
   "settings.server.connect": "Sopọ̀",
   "settings.server.note":
     "Ìṣàfilọ́lẹ̀ náà ń yẹ olupin wò, ó sì ń béèrè kí ó tó yí padà. Àwọn iṣẹ́ àkànṣe tí ó wà lórí kọ̀ǹpútà yìí yóò wà níbí: gbé wọn nípa fífi wọ́n pamọ́ bí fáìlì .mslab. O lè padà sí i nínú Ètò ìṣàfilọ́lẹ̀ náà (⌘, tàbí Ctrl+,).",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;

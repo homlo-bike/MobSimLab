@@ -46,6 +46,8 @@ export interface StreetLayoutOptions {
   fetchOverview?: OverviewFetcher;
   /** Whether a layer must stay above the street layout; by default the drawn network's and tools' layers. */
   isAbove?: (layerId: string) => boolean;
+  /** Draw the street lines in one grey, not by transit priority (map tabs without its legend, O23). */
+  plain?: boolean;
 }
 
 export interface StreetLayout {
@@ -84,6 +86,7 @@ export function useStreetLayout(
     loadLanes = loadLaneEngine,
     fetchOverview = fetchStreetOverview,
     isAbove = notStreetLayout,
+    plain = false,
   }: StreetLayoutOptions,
 ): StreetLayout {
   const [parse, setParse] = useState<((xml: string) => StreetInfo[]) | null>(null);
@@ -94,6 +97,8 @@ export function useStreetLayout(
   const [drawn, setDrawn] = useState<StreetLayout["drawn"]>(null);
   const isAboveRef = useRef(isAbove);
   isAboveRef.current = isAbove;
+  const plainRef = useRef(plain);
+  plainRef.current = plain;
 
   useEffect(() => {
     let alive = true;
@@ -136,11 +141,14 @@ export function useStreetLayout(
 
   useEffect(() => {
     if (!map) return;
-    ensureStreetLayout(map);
+    ensureStreetLayout(map, plainRef.current);
     // Under the drawn network and the tools; from then on the layer list keeps its rows in order (map/applyStack).
     sinkStreetLayout(map, isAboveRef.current);
     return () => removeStreetLayout(map);
   }, [map]);
+  useEffect(() => {
+    if (map) ensureStreetLayout(map, plain);
+  }, [map, plain]);
 
   // Streets on screen, loaded when the map stops moving: from zoom 13 to 16 the street lines of the view from the
   // project's import, one 0.05° square at a time (a quick database read each), else and from zoom 16 tile by tile

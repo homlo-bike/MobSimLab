@@ -1375,6 +1375,7 @@ export const editorsMr = {
   "kit.valuesFrom": "मूल्ये {plugin} प्लगइनच्या गृहीतकांतून ({context}).",
   "kit.keptHere": "रेखाचित्र या उपकरणावर ठेवले जाते.",
   "cable.defaultName": "केबल कार 1",
+  "cable.lineN": "केबल कार {n}",
   "cable.plugin": "केबल कार",
   "cable.engineFailed": "केबल कार किट सुरू झाले नाही: {error}",
   "cable.starting": "केबल कार किट सुरू होत आहे…",

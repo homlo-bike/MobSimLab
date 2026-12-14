@@ -98,4 +98,6 @@ export const workspaceUiMr = {
   "settings.server.connect": "जोडा",
   "settings.server.note":
     "ॲप सर्व्हर तपासते आणि बदलण्यापूर्वी विचारते. या संगणकावरील प्रकल्प इथेच राहतात: ते .mslab फाइल म्हणून जतन करून हलवा. ॲपच्या सेटिंग्जमध्ये (⌘, किंवा Ctrl+,) तुम्ही परत जाऊ शकता.",
+  "checks.emptyLines": "Empty street lines",
+  "checks.emptyLine": "{name} has no points. Draw its route, or delete the line.",
 } satisfies WorkspaceUiMessages;
