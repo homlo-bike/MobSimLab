@@ -1495,3 +1495,23 @@ fn legs_give_the_legal_speed_of_each_segment() {
         v.legs[0].speeds_kmh
     );
 }
+
+#[test]
+fn a_short_turn_is_routed_from_the_turn_stop_to_the_stop_it_starts_back_from() {
+    let g = grid().graph();
+    let mut line = StreetLine::new(bus(), RoutingRules::default());
+    add(&mut line, &g, 100.0, 5.0, PointKind::EndStop);
+    let out = add(&mut line, &g, 300.0, 5.0, PointKind::Stop);
+    add(&mut line, &g, 500.0, 5.0, PointKind::EndStop);
+    let back = add(&mut line, &g, 300.0, -5.0, PointKind::Stop);
+    let v = line.view(&g);
+    let turn = line
+        .turn_leg(&g, out, back)
+        .expect("both points are on the line");
+    assert_ne!(turn.status, Status::Error, "{turn:?}");
+    assert_eq!(turn.index, v.legs.len());
+    assert_eq!((turn.from, turn.to), (out, back));
+    assert!(turn.length_m > 0.0 && turn.time_s > 0.0);
+    assert!(turn.coords.len() >= 2);
+    assert!(line.turn_leg(&g, out, 999).is_none());
+}

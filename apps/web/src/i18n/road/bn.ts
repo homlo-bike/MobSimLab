@@ -144,6 +144,8 @@ export const roadBn = {
   "road.note.pullOutNotFollowed":
     "ডিপো থেকে বের হওয়ার পথ অনুসরণ করা হয়নি ({why}); এর যানগুলো সবচেয়ে ছোট পথ নেয়",
   "road.note.pullInNotFollowed": "ডিপোতে ফেরার পথ অনুসরণ করা হয়নি ({why}); এর যানগুলো সবচেয়ে ছোট পথ নেয়",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "কোনো ডিপো নেই: এর যানগুলো রাস্তায় শুরু ও শেষ হয়",
   "road.note.noSlot": "যান {n}-এর জন্য ডিপোতে জায়গা নেই: এটি ডিপোর গেট থেকে শুরু করে",
   "road.note.cannotLeave": "যান {n} তার ডিপো থেকে বের হতে পারে না: এটি রাস্তায় শুরু করে",

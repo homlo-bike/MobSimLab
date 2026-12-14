@@ -140,6 +140,8 @@ export const roadAm = {
     "{n} የጀርባ መኪኖች ከ{min} ደቂቃ በላይ ቆመው መጨናነቅን ለመፍታት ከትራፊክ ወጥተዋል፤ መንገዶቹ ከአቅማቸው በላይ የተጨናነቁ ሊሆኑ ይችላሉ",
   "road.note.pullOutNotFollowed": "ከዴፖ የመውጫ መስመር አልተከተለም ({why})፤ ተሽከርካሪዎቹ አጭሩን መንገድ ይይዛሉ",
   "road.note.pullInNotFollowed": "ወደ ዴፖ የመመለሻ መስመር አልተከተለም ({why})፤ ተሽከርካሪዎቹ አጭሩን መንገድ ይይዛሉ",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "ዴፖ የለም፦ ተሽከርካሪዎቹ በመንገድ ላይ ይጀምራሉ ያበቃሉም",
   "road.note.noSlot": "ተሽከርካሪ {n} በዴፖው ቦታ የለውም፦ ከዴፖው በር ይጀምራል",
   "road.note.cannotLeave": "ተሽከርካሪ {n} ከዴፖው መውጣት አይችልም፦ በመንገድ ላይ ይጀምራል",

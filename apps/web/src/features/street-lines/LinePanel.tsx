@@ -497,6 +497,18 @@ export function LinePanel(props: Props) {
     ...(shown.peakHeadwayMin < 1 || shown.offPeakHeadwayMin < 1
       ? [{ sev: "error" as const, text: t("rail.line.headwayMin") }]
       : []),
+    // A short turn whose move between its two stops is long or impossible, as the engine says for a leg.
+    ...(timing.shortTurns ?? []).flatMap((s) => {
+      const r = s.route;
+      if (!r || r.status === "ok") return [];
+      const name = (i: number) => view.points[i]?.name || String(i + 1);
+      return [
+        {
+          sev: r.status === "error" ? ("error" as const) : ("warn" as const),
+          text: `${name(s.turnAt)} → ${name(s.backFrom)}: ${engineText({ text: r.message ?? "", msg: r.message_msg })}`,
+        },
+      ];
+    }),
   ];
   const checks = [
     ...serviceChecks,

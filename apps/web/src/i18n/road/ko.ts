@@ -143,6 +143,8 @@ export const roadKo = {
     "배경 차량 {n}대가 {min}분 넘게 멈춰 정체를 풀기 위해 교통에서 제외되었습니다. 도로 교통량이 처리 용량을 넘을 수 있습니다",
   "road.note.pullOutNotFollowed": "출고 경로를 따르지 않습니다({why}). 차량은 최단 경로로 갑니다",
   "road.note.pullInNotFollowed": "입고 경로를 따르지 않습니다({why}). 차량은 최단 경로로 갑니다",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "차고지 없음: 차량이 도로에서 시작하고 끝납니다",
   "road.note.noSlot": "차량 {n}은(는) 차고지에 자리가 없습니다: 차고지 출입구에서 출발합니다",
   "road.note.cannotLeave": "차량 {n}은(는) 차고지를 나갈 수 없습니다: 도로에서 출발합니다",

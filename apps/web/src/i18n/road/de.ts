@@ -150,6 +150,8 @@ export const roadDe = {
     "Die Ausrückfahrt wird nicht befolgt ({why}); die Fahrzeuge nehmen den kürzesten Weg",
   "road.note.pullInNotFollowed":
     "Die Einrückfahrt wird nicht befolgt ({why}); die Fahrzeuge nehmen den kürzesten Weg",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Kein Betriebshof: Die Fahrzeuge beginnen und enden auf der Straße",
   "road.note.noSlot": "Fahrzeug {n} hat keinen Abstellplatz im Betriebshof: Es beginnt an der Zufahrt",
   "road.note.cannotLeave": "Fahrzeug {n} kann seinen Betriebshof nicht verlassen: Es beginnt auf der Straße",

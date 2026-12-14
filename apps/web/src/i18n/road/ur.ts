@@ -145,6 +145,8 @@ export const roadUr = {
     "ڈپو سے نکلنے کا راستہ نہیں اپنایا گیا ({why})؛ اس کی گاڑیاں سب سے مختصر راستہ لیتی ہیں",
   "road.note.pullInNotFollowed":
     "ڈپو میں واپسی کا راستہ نہیں اپنایا گیا ({why})؛ اس کی گاڑیاں سب سے مختصر راستہ لیتی ہیں",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "کوئی ڈپو نہیں: اس کی گاڑیاں سڑک پر شروع اور ختم ہوتی ہیں",
   "road.note.noSlot": "گاڑی {n} کے لیے ڈپو میں جگہ نہیں: یہ ڈپو کے دروازے سے شروع ہوتی ہے",
   "road.note.cannotLeave": "گاڑی {n} اپنے ڈپو سے نہیں نکل سکتی: یہ سڑک پر شروع ہوتی ہے",

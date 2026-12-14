@@ -149,6 +149,8 @@ export const roadSw = {
     "Njia ya kutoka boharini haifuatwi ({why}); magari yake huchukua njia fupi zaidi",
   "road.note.pullInNotFollowed":
     "Njia ya kurudi boharini haifuatwi ({why}); magari yake huchukua njia fupi zaidi",
+  "road.note.turnNotFollowed":
+    "A short turn's route is not followed ({why}); its trips take the shortest way.",
   "road.note.noDepot": "Hakuna bohari: magari yake yanaanza na kumalizia barabarani",
   "road.note.noSlot": "Gari {n} halina nafasi boharini: linaanzia kwenye lango la bohari",
   "road.note.cannotLeave": "Gari {n} haliwezi kutoka boharini: linaanzia barabarani",
