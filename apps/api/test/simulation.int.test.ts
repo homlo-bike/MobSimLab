@@ -620,4 +620,72 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     const r = (await as("alice").get(`${runs()}/${id}`)).body.run as Run;
     expect(r).toMatchObject({ status: "failed", error: WORKER_STOPPED });
   });
+
+  it("fails a run, and pauses a simulation, whose worker was killed by a restart", async () => {
+    await stopWorker();
+    const cap = await as("alice").post(runs(), {
+      kind: "capacity",
+      network: { kind: "example" },
+      params: AM,
+      sweep: false,
+    });
+    const sim = await as("alice").post(runs(), {
+      kind: "simulation",
+      network: { kind: "example" },
+      params: {},
+      plan: {
+        mode: "date",
+        day_types: Object.fromEntries(
+          ["weekday", "saturday", "sunday", "holiday"].map((d) => [
+            d,
+            {
+              from_s: 25200,
+              to_s: 32400,
+              per_day: {
+                vehicle_km: 1,
+                vehicle_hours: 1,
+                passengers: null,
+                energy_kwh: null,
+                operating_cost: 1,
+              },
+            },
+          ]),
+        ),
+        periods: [{ label: "2027-05-01", counts: { holiday: 1 }, share_of_year: 1 / 365 }],
+        fixed_per_year: { operating_cost: null },
+        currency: null,
+      },
+      simulation: {
+        scope: { kind: "full" },
+        checks: { max_capacity: false, ridership: true, street_peaks: false, conflicts: false },
+        periods: [],
+        street_peaks: [],
+      },
+      scenario: null,
+    });
+    const ids = [cap.body.run.id as string, sim.body.run.id as string];
+    // A worker took both jobs and was killed: no heartbeat for ten minutes, and no API started the queue's
+    // supervisor since.
+    const su = await db.superuser();
+    try {
+      await su.query("UPDATE simulation.run SET status = 'running' WHERE id = ANY($1::uuid[])", [ids]);
+      await su.query(
+        `UPDATE pgboss.job SET state = 'active', started_on = now() - interval '10 minutes',
+           heartbeat_on = now() - interval '10 minutes'
+         FROM simulation.run r WHERE r.id = ANY($1::uuid[]) AND pgboss.job.id = r.job_id`,
+        [ids],
+      );
+    } finally {
+      await su.end();
+    }
+    const [c, s] = await Promise.all(
+      ids.map(async (id) => (await as("alice").get(`${runs()}/${id}`)).body.run),
+    );
+    expect(c).toMatchObject({ status: "failed", error: WORKER_STOPPED });
+    expect(s).toMatchObject({ status: "paused", error: null });
+    startWorker();
+    expect((await as("alice").post(`${runs()}/${ids[1]}/resume`)).status).toBe(200);
+    expect(await waitFor(ids[1]!)).toMatchObject({ status: "done" });
+    for (const id of ids) await as("alice").del(`${runs()}/${id}`);
+  });
 });

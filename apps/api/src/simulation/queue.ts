@@ -32,8 +32,14 @@ export interface RunJob {
   runId: string;
 }
 
-/** pg-boss job states, as the API reads them to tell whether a worker stopped. */
-export type JobState = "created" | "retry" | "active" | "completed" | "cancelled" | "failed";
+/**
+ * pg-boss job states, as the API reads them to tell whether a worker stopped; `lost` is an active job whose
+ * worker has not beaten its heartbeat for twice `heartbeatSeconds` (a worker killed by a restart).
+ */
+export type JobState = "created" | "retry" | "active" | "completed" | "cancelled" | "failed" | "lost";
+
+/** Seconds without a heartbeat after which an active job's worker is taken for gone. */
+export const LOST_AFTER_SECONDS = 2 * RUN_QUEUE_OPTIONS.heartbeatSeconds;
 
 /**
  * Sends simulation runs to the background workers through pg-boss. pg-boss starts on the first use, so the API
@@ -75,9 +81,21 @@ export class RunQueue implements OnApplicationShutdown {
       this.db,
     );
     if (!exists.rows[0]?.t) return out;
+    // pg-boss's supervisor fails a job whose worker stopped beating, but only while some API has started the
+    // queue: after a restart that sends no run, an active job of a killed worker stayed "running" until it
+    // expired hours later. A job silent for twice the heartbeat is failed here, whoever started the queue.
     const { rows } = await sql<{ id: string; state: JobState }>`
-      SELECT id::text AS id, state::text AS state FROM pgboss.job
-      WHERE name = ${RUN_QUEUE} AND id = ANY(${jobIds}::uuid[])`.execute(this.db);
+      WITH lost AS (
+        UPDATE pgboss.job SET state = 'failed', completed_on = now(), heartbeat_on = NULL,
+          output = '{"message":"the worker stopped beating its heartbeat"}'::jsonb
+        WHERE name = ${RUN_QUEUE} AND id = ANY(${jobIds}::uuid[]) AND state = 'active'
+          AND COALESCE(heartbeat_on, started_on) < now() - make_interval(secs => ${LOST_AFTER_SECONDS})
+        RETURNING id
+      )
+      SELECT j.id::text AS id,
+        CASE WHEN j.id IN (SELECT id FROM lost) THEN 'lost' ELSE j.state::text END AS state
+      FROM pgboss.job j
+      WHERE j.name = ${RUN_QUEUE} AND j.id = ANY(${jobIds}::uuid[])`.execute(this.db);
     for (const r of rows) out.set(r.id, r.state);
     return out;
   }
