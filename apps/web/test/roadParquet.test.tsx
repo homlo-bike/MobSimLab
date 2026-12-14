@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { readZip } from "../src/features/gtfs/zip";
 import { roadTables } from "../src/features/road-sim/export";
 import { parquetFile } from "../src/features/road-sim/parquet";
-import { ParquetDownload } from "../src/features/road-sim/RoadSimulation";
+import { ParquetDownload } from "../src/features/road-sim/RoadResults";
 import type { Replay, RoadResult } from "../src/features/road-sim/types";
 
 afterEach(cleanup);

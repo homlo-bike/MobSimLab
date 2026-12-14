@@ -1,9 +1,8 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import * as railWasm from "../src/wasm/rail-design/rail_design_wasm.js";
-import { GtfsSection } from "../src/features/gtfs/GtfsSection";
 import {
   addTerminalCrossovers,
   convertibleRoutes,
@@ -15,8 +14,7 @@ import {
   toStreetLine,
 } from "../src/features/gtfs/toLines";
 import type { GtfsFeed } from "../src/features/gtfs/types";
-import { JourneyPlanner } from "../src/features/journey-planner/JourneyPlanner";
-import type { PlannerEngine, PlannerLoader, Timetable } from "../src/features/journey-planner/types";
+import type { Timetable } from "../src/features/journey-planner/types";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { lineProblem } from "../src/features/railways/serviceLines";
 import type { RoutingRules, VehicleProfile } from "../src/features/street-lines/types";
@@ -188,56 +186,5 @@ describe("imported routes as lines", () => {
     expect(again.tracks).toHaveLength(2);
     expect(again.lines).toHaveLength(2);
     engine.dispose();
-  });
-
-  it("offers each route in the journey planner's GTFS section", () => {
-    const onEdit = vi.fn();
-    render(
-      <GtfsSection
-        map={null}
-        feeds={[feed()]}
-        skipped={new Set()}
-        onToggle={() => {}}
-        onChange={() => {}}
-        ownLines={null}
-        projectName="Harbour"
-        onEditRoute={onEdit}
-      />,
-    );
-    fireEvent.click(screen.getByText("Edit imported routes as lines (2)"));
-    expect(screen.getByText(/^T1 · railway · \d+ departures$/)).toBeTruthy();
-    fireEvent.click(screen.getAllByRole("button", { name: "Edit as a line" })[1]!);
-    expect(onEdit).toHaveBeenCalledWith("f1", "7");
-  });
-});
-
-describe("the journey planner after a route became a line", () => {
-  it("leaves the route out of the feed and offers the others", async () => {
-    const calls: Timetable[] = [];
-    const loader: PlannerLoader = async (tt) => {
-      calls.push(tt);
-      return {
-        summary: () => ({ stops: 0, routes: tt.routes.length, trips: 0, warnings: [] }),
-        plan: () => ({ journeys: [] }),
-        profile: () => [],
-        dispose: () => {},
-      } as unknown as PlannerEngine;
-    };
-    const onEdit = vi.fn();
-    render(
-      <JourneyPlanner
-        map={null}
-        loadPlanner={loader}
-        gtfsFeeds={[feed({ converted: ["T1"] })]}
-        onGtfsFeeds={() => {}}
-        onEditGtfsRoute={onEdit}
-      />,
-    );
-    await waitFor(() => expect(calls.length).toBeGreaterThan(0));
-    expect(calls.at(-1)!.routes.map((r) => r.route_id)).toEqual(["gtfs:f1:7", "gtfs:f1:F"]);
-    fireEvent.click(screen.getByText("Edit imported routes as lines (1)"));
-    expect(screen.getByText("Routes now edited as lines: 1")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Edit as a line" }));
-    expect(onEdit).toHaveBeenCalledWith("f1", "7");
   });
 });

@@ -31,6 +31,8 @@ import { pluginsPl } from "./plugins/pl";
 import { mapLayersPl } from "./map-layers/pl";
 import { otherProjectsPl } from "./other-projects/pl";
 import { storyPl } from "./story/pl";
+import { layoutPl } from "./layout/pl";
+import { simlabPl } from "./simlab/pl";
 import { streetPhotosPl } from "./street-photos/pl";
 import { pluginAdminPl } from "./plugin-admin/pl";
 import type { Messages } from "./en";
@@ -311,7 +313,7 @@ export const pl: Messages = {
 
   "drawing.population_upload": "plik ludności",
   "tab.label": "Projekt",
-  "tab.simulator": "Symulator",
+  "tab.simulator": "Sim Lab",
   "tab.create": "Tworzenie",
   "tab.schematic": "Schemat",
   "tab.gis": "GIS",
@@ -630,7 +632,7 @@ export const pl: Messages = {
   "print.intro": "Raport z nazwą projektu i dzisiejszą datą.",
   "print.include": "Uwzględnij",
   "print.map": "Mapa w obecnym widoku",
-  "print.mapHidden": "Otwórz kartę Symulator, Tworzenie lub GIS, aby uwzględnić mapę.",
+  "print.mapHidden": "Otwórz kartę Sim Lab, Tworzenie lub GIS, aby uwzględnić mapę.",
   "print.tables": "Tabele kosztów",
   "print.pdfHint": "Aby zapisać PDF, wybierz „Zapisz jako PDF” jako drukarkę w otwartym oknie.",
   "print.print": "Drukuj…",
@@ -666,6 +668,8 @@ export const pl: Messages = {
   ...mapLayersPl,
   ...otherProjectsPl,
   ...storyPl,
+  ...layoutPl,
+  ...simlabPl,
   ...demandSimplePl,
   ...scenariosUiPl,
   ...prefsPagesPl,

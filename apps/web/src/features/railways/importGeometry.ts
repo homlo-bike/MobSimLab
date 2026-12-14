@@ -2,9 +2,10 @@
  * Track geometry from a GIS file (#324): the lines of a GeoJSON, KML or KMZ file become tracks of the drawing,
  * so a network drawn elsewhere does not have to be clicked in again point by point.
  *
- * Only lines are read. Each line becomes one track with free ends; its corner points are the line's vertices,
- * thinned so that points which do not change the course by more than SIMPLIFY_M are left out. Stations and
- * switches are not made: a GIS line does not say where they are.
+ * Only lines are read. Lines that meet end to end and run on (B057 / O51) become one track, as OSM ways do in
+ * the take-over; every other line becomes one track with free ends. A track's corner points are the line's
+ * vertices, thinned so that points which do not change the course by more than SIMPLIFY_M are left out.
+ * Stations and switches are not made: a GIS line does not say where they are.
  */
 import { readZip } from "../gtfs/zip";
 import { nextId } from "./doc";
@@ -25,6 +26,10 @@ export const MAX_IMPORT_LINES = 2000;
 export const MAX_IMPORT_POINTS = 20_000;
 /** A vertex nearer than this to the straight line between its kept neighbours is left out, in metres. */
 export const SIMPLIFY_M = 5;
+/** Line ends nearer than this to each other are on one spot, in metres (as in the OSM take-over). */
+export const SAME_SPOT_M = 0.5;
+/** Two lines meeting on one spot carry on as one track when the course turns there by less than this (rad). */
+const CARRY_ON_RAD = Math.PI / 4;
 
 /** Why a file could not be imported; `key` is the message's translation key. */
 export class ImportError extends Error {
@@ -191,6 +196,79 @@ export function simplify(points: [number, number][], toleranceM = SIMPLIFY_M): [
   return points.filter((_, i) => keep[i]);
 }
 
+type XY = [number, number];
+
+/**
+ * Purpose: chain lines that meet end to end into one line each (B057 / O51). A line drawn in a GIS often stops
+ * at a node and the next one starts there; as separate tracks their ends stayed free although they share the
+ * spot. Inputs: the lines in local metres. Output: the chains, each as the indexes of its lines in order with
+ * whether each is reversed. On a spot where ends meet, the two that turn least (under 45°) carry on, then the
+ * next two, and the rest end there (a junction, which needs a switch the file does not give).
+ */
+export function chainLines(lines: readonly XY[][]): { line: number; reversed: boolean }[][] {
+  // End e of line i is 2i (its start) or 2i + 1 (its end); `out` points away from the line.
+  const at = (e: number): XY => {
+    const l = lines[e >> 1]!;
+    return e & 1 ? l[l.length - 1]! : l[0]!;
+  };
+  const out = (e: number): XY => {
+    const l = lines[e >> 1]!;
+    const [p, q] = e & 1 ? [l[l.length - 1]!, l[l.length - 2]!] : [l[0]!, l[1]!];
+    const len = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1;
+    return [(p[0] - q[0]) / len, (p[1] - q[1]) / len];
+  };
+  const cell = (p: XY) => `${Math.floor(p[0] / SAME_SPOT_M)},${Math.floor(p[1] / SAME_SPOT_M)}`;
+  const grid = new Map<string, number[]>();
+  for (let e = 0; e < lines.length * 2; e++) {
+    const k = cell(at(e));
+    grid.set(k, [...(grid.get(k) ?? []), e]);
+  }
+  const cands: [number, number, number][] = [];
+  for (let a = 0; a < lines.length * 2; a++) {
+    const [x, y] = at(a);
+    const [cx, cy] = [Math.floor(x / SAME_SPOT_M), Math.floor(y / SAME_SPOT_M)];
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (const b of grid.get(`${cx + dx},${cy + dy}`) ?? []) {
+          if (b <= a || b >> 1 === a >> 1) continue;
+          const q = at(b);
+          if (Math.hypot(q[0] - x, q[1] - y) > SAME_SPOT_M) continue;
+          const [da, db] = [out(a), out(b)];
+          const turn = Math.acos(Math.min(1, Math.max(-1, -(da[0] * db[0] + da[1] * db[1]))));
+          if (turn < CARRY_ON_RAD) cands.push([turn, a, b]);
+        }
+  }
+  cands.sort((p, q) => p[0] - q[0]);
+  const partner = new Map<number, number>();
+  for (const [, a, b] of cands) {
+    if (partner.has(a) || partner.has(b)) continue;
+    partner.set(a, b);
+    partner.set(b, a);
+  }
+  const seen = new Uint8Array(lines.length);
+  const chains: { line: number; reversed: boolean }[][] = [];
+  const walk = (line: number, entry: number) => {
+    const chain: { line: number; reversed: boolean }[] = [];
+    let [i, e] = [line, entry];
+    while (!seen[i]) {
+      seen[i] = 1;
+      chain.push({ line: i, reversed: (e & 1) === 1 });
+      const next = partner.get(e ^ 1);
+      if (next === undefined) break;
+      [i, e] = [next >> 1, next];
+    }
+    chains.push(chain);
+  };
+  // From each free end first, so a chain runs from end to end; what is left is closed loops.
+  for (let i = 0; i < lines.length; i++) {
+    if (seen[i]) continue;
+    if (!partner.has(2 * i)) walk(i, 2 * i);
+    else if (!partner.has(2 * i + 1)) walk(i, 2 * i + 1);
+  }
+  for (let i = 0; i < lines.length; i++) if (!seen[i]) walk(i, 2 * i);
+  return chains.sort((p, q) => p[0]!.line - q[0]!.line);
+}
+
 /** What an import did, for the note the planner reads. */
 export interface ImportResult {
   doc: Network;
@@ -207,8 +285,8 @@ export interface ImportResult {
  * Purpose: add imported lines to a drawing as tracks.
  * Inputs: the drawing, the lines, `toLocal` (degrees to the drawing's metres) and the settings of new tracks
  * (single or double, level, power, use), which every imported track takes.
- * Output: the new drawing and what was done. Each line is one track from a free end to a free end with the
- * line's thinned vertices as corner points and automatic curve radii. Throws ImportError when the lines hold
+ * Output: the new drawing and what was done. Each line, or chain of lines meeting end to end (chainLines), is
+ * one track from a free end to a free end, named after its first line, with the thinned vertices as corner points and automatic curve radii. Throws ImportError when the lines hold
  * more corner points than MAX_IMPORT_POINTS.
  */
 export function addImportedLines(
@@ -222,15 +300,25 @@ export function addImportedLines(
   let pointsRead = 0;
   let pointsKept = 0;
   let skipped = 0;
-  for (const l of lines) {
-    pointsRead += l.coords.length;
-    const pts = simplify(l.coords.map(toLocal));
-    const [first, last] = [pts[0]!, pts[pts.length - 1]!];
-    const length = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i]![0], p[1] - pts[i]![1]), 0);
-    if (length < 1) {
-      skipped++;
-      continue;
+  const pathLength = (p: XY[]) =>
+    p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i]![0], q[1] - p[i]![1]), 0);
+  // Lines shorter than a metre are left out before chaining, so that they do not join others.
+  const kept: { line: ImportedLine; local: XY[] }[] = [];
+  for (const line of lines) {
+    pointsRead += line.coords.length;
+    const p = line.coords.map(toLocal);
+    if (pathLength(p) < 1) skipped++;
+    else kept.push({ line, local: p });
+  }
+  for (const chain of chainLines(kept.map((k) => k.local))) {
+    const l = kept[chain[0]!.line]!.line;
+    const joined: XY[] = [];
+    for (const { line, reversed } of chain) {
+      const p = reversed ? [...kept[line]!.local].reverse() : kept[line]!.local;
+      joined.push(...(joined.length ? p.slice(1) : p));
     }
+    const pts = simplify(joined);
+    const [first, last] = [pts[0]!, pts[pts.length - 1]!];
     pointsKept += pts.length;
     if (pointsKept > MAX_IMPORT_POINTS) throw new ImportError("rail.import.tooLarge");
     tracks.push({

@@ -276,6 +276,9 @@ function fakeMap(): MapLibreMap {
     off: vi.fn(),
     getStyle: () => ({}),
     getLayer: () => undefined,
+    getSource: () => undefined,
+    addSource: vi.fn(),
+    addLayer: vi.fn(),
     flyTo: vi.fn(),
     getZoom: () => 12,
   } as unknown as MapLibreMap;

@@ -185,7 +185,7 @@ describe("Map data panel", () => {
       status({ osm: { current: null, latest: run({ status: "running", progress: { step: "extract" } }) } }),
     );
     renderWithJobs(<MapDataPanel api={api} />);
-    await screen.findByText(/only these polygons, 80 km²/);
+    await screen.findAllByRole("button", { name: "Import" });
     fireEvent.click(screen.getByLabelText(/Keep planned roads/));
     fireEvent.click(screen.getAllByRole("button", { name: "Import" })[0]!);
     await waitFor(() => expect(api.startOsm).toHaveBeenCalledWith({ method: "overpass", planned: true }));
@@ -298,7 +298,7 @@ describe("Map data panel", () => {
   it("starts the elevation import and hides imports from viewers", async () => {
     const api = fakeApi(status());
     renderWithJobs(<MapDataPanel api={api} />);
-    await screen.findByText(/only these polygons, 80 km²/);
+    await screen.findAllByRole("button", { name: "Import" });
     const buttons = screen.getAllByRole("button", { name: "Import" });
     fireEvent.click(buttons[buttons.length - 1]!);
     await waitFor(() => expect(api.startDem).toHaveBeenCalled());
@@ -308,11 +308,9 @@ describe("Map data panel", () => {
     expect(screen.queryByRole("button", { name: "Import" })).toBeNull();
   });
 
-  it("names the project area's polygons and has no buffer to set", async () => {
+  it("has no buffer to set", async () => {
     renderWithJobs(<MapDataPanel api={fakeApi(status())} />);
-    expect(
-      await screen.findByText("Project area: Trier. The imports cover only these polygons, 80 km²."),
-    ).toBeTruthy();
+    await screen.findAllByRole("button", { name: "Import" });
     expect(screen.queryByLabelText("Buffer (km)")).toBeNull();
   });
 
@@ -332,7 +330,7 @@ describe("Map data panel", () => {
     });
     const api = fakeApi(status(), status({ demUpload: { current: own, latest: own } }));
     renderWithJobs(<MapDataPanel api={api} />);
-    await screen.findByText(/only these polygons, 80 km²/);
+    await screen.findAllByRole("button", { name: "Import" });
     fireEvent.change(screen.getByLabelText("Source"), { target: { value: "City LiDAR" } });
     fireEvent.change(screen.getByLabelText("Vertical accuracy (m)"), { target: { value: "0.15" } });
     const file = new File([new Uint8Array([73, 73, 42, 0])], "lidar.tif", { type: "image/tiff" });

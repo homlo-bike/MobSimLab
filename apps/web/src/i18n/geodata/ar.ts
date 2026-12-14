@@ -57,7 +57,7 @@ export const geodataAr = {
   "area.import.queued": "{what}: بدأ الاستيراد",
   "area.import.current": "{what}: مستورد بالفعل",
   "area.import.failed": "{what}: تعذّر البدء. {reason}",
-  "area.seeMapData": "تابع الاستيراد في نظم المعلومات الجغرافية، بيانات الخريطة.",
+  "area.seeMapData": "تابع عمليات الاستيراد في التفضيلات، بيانات الخريطة.",
   "area.country": "الدولة: {name}.",
   "area.crossesBorder": "تعبر المنطقة حدودًا: {countries}. تُستخدم العطلات والأسعار الخاصة بـ {name}.",
   "data.liveNotice":

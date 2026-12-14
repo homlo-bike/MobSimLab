@@ -28,6 +28,7 @@ import { EMPTY_FLEET, type FleetDoc } from "../features/fleet/model";
 import type { SavedDepot } from "../features/depots/types";
 import { CalendarSection } from "./CalendarSection";
 import { ClimateSection } from "./ClimateSection";
+import { SimulationSection } from "./SimulationSection";
 import { holdsWords, ParametersSection, ParamSearch } from "./Parameters";
 import { AssumptionsReportSection } from "./AssumptionsReport";
 import { roadValue } from "../features/road-sim/params";
@@ -64,6 +65,7 @@ export function ProjectPreferences({
   place = null,
   climateLines,
   imports = null,
+  mapData = null,
   mapExports = null,
   onRecalculate = null,
   onTab,
@@ -92,6 +94,8 @@ export function ProjectPreferences({
   climateLines?: readonly (readonly [number, number])[][];
   /** The Import section: files whose geometry is added to the project's drawings (the railway's tracks). */
   imports?: ReactNode;
+  /** Map data: where the OpenStreetMap data comes from, and the elevation. */
+  mapData?: ReactNode;
   /** The Export section: the project's schematic maps to download or print. */
   mapExports?: ReactNode;
   /** Set while worked-out results are out of date: works them out again from the project as it is now. */
@@ -455,6 +459,12 @@ export function ProjectPreferences({
       ),
     },
     {
+      id: "simulation",
+      group: "time",
+      title: "simlab.prefs.title",
+      node: <SimulationSection preferences={preferences} editable={prefsEditable} onPreferences={setPrefs} />,
+    },
+    {
       id: "visuals",
       group: "visuals",
       title: "visuals.vehiclesTitle",
@@ -496,6 +506,7 @@ export function ProjectPreferences({
           } as const,
         ]
       : []),
+    ...(mapData ? [{ id: "map-data", group: "project", title: "data.title", node: mapData } as const] : []),
     ...(imports
       ? [{ id: "import", group: "files", title: "prefs.importTitle", node: imports } as const]
       : []),

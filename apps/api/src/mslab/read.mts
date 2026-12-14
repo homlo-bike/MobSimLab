@@ -60,6 +60,8 @@ export interface ReadRun {
   replay: string | null;
   /** Format 1.5: the files the run saved next to its result, by name. */
   files?: { name: string; mediaType: string; file: string }[];
+  /** Format 1.8: the parts of a simulation's replay, by name. */
+  parts?: { name: string; file: string }[];
 }
 
 /** A saved result (format 1.2) the API should keep, and the scratch file holding its `results/<kind>.json`. */
@@ -407,7 +409,7 @@ function readFiles(input: Map<string, Buffer>, ctx: ToolContext): MslabReadResul
       runIds.add(r[1]!);
       continue;
     }
-    const rf = FILE_PATTERNS.runFile.exec(name);
+    const rf = FILE_PATTERNS.runFile.exec(name) ?? FILE_PATTERNS.runPart.exec(name);
     if (rf) {
       // Checked with its run below: the run must list it.
       runIds.add(rf[1]!);
@@ -491,12 +493,23 @@ function readFiles(input: Map<string, Buffer>, ctx: ToolContext): MslabReadResul
       ctx.write(file, bytes);
       saved.push({ name: f.name, mediaType: f.mediaType, file });
     }
+    const parts: { name: string; file: string }[] = [];
+    for (const [name, bytes] of [...files.entries()].sort(([a], [b]) => (a < b ? -1 : 1))) {
+      const m = FILE_PATTERNS.runPart.exec(name);
+      if (!m || m[1] !== id) continue;
+      if (run.kind !== "simulation") throw new MslabError(`${name}: only a simulation has replay parts`);
+      if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) throw new MslabError(`${name} is not gzipped`);
+      const file = `${base}-part-${parts.length + 1}.gz`;
+      ctx.write(file, bytes);
+      parts.push({ name: m[2]!, file });
+    }
     runs.push({
       file: `${base}.json`,
       network: `${base}-network.txt`,
       lines: `${base}-lines.txt`,
       replay: replay ? `${base}-replay.gz` : null,
       files: saved,
+      ...(parts.length ? { parts } : {}),
     });
   }
 

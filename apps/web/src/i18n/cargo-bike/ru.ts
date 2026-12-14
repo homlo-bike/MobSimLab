@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (ru). */
 export const cargoBikeRu = {
-  "plugin.cargo-bike.tab": "Грузовой велосипед",
+  "plugin.cargo-bike.tab": "Электромобильность",
   "drawing.cargo-bike": "поездка на грузовом велосипеде",
-  "cb.title": "Грузовой велосипед",
+  "cb.title": "Электромобильность",
   "cb.intro":
     "Как далеко электрический грузовой трицикл доедет туда и обратно на одном заряде, с учётом подъёмов и предпочитая велодорожки, и сколько он экономит по сравнению с автомобилем.",
   "cb.view.trip": "Поездка",

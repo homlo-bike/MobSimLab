@@ -495,8 +495,10 @@ describe("Street line editor", () => {
     fireEvent.keyDown(window, { key: "v" });
     expect(pressed(/Select and move/)).toBe("true");
     expect(consoleText()).toMatch(/Drag a point/);
-    fireEvent.click(screen.getByRole("button", { name: /Pan/ }));
-    expect(pressed(/Pan/)).toBe("true");
+    // No Pan tool: the map pans by dragging with any tool.
+    expect(screen.queryByRole("button", { name: /Pan/ })).toBeNull();
+    fireEvent.keyDown(window, { key: "h" });
+    expect(pressed(/Select and move/)).toBe("true");
     fireEvent.keyDown(window, { key: "d" });
     expect(pressed(/Bus depot/)).toBe("true");
     expect(screen.queryByRole("button", { name: /Preview run/ })).toBeNull();

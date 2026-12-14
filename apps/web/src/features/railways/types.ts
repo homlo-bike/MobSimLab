@@ -72,6 +72,11 @@ export interface Station {
   features?: string[];
   /** The station re-uses an existing structure (an old station box or hall): costed as refurbished, not new. */
   existing?: boolean;
+  /**
+   * The planner separated it from the stations and stops next to it (O54): it keeps a name of its own and is
+   * not renamed with them. Absent = one station with every stop and station within the grouping distance.
+   */
+  separate?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }
@@ -88,6 +93,15 @@ export interface Pi {
   /** Length of each transition (clothoid), m; worked out from the speed and cant when absent. */
   transition_m?: number | null;
   level?: Level | null;
+}
+
+/** A bridge, viaduct or tunnel on a stretch of a track. */
+export interface StructureSpan {
+  from_m: number;
+  to_m: number;
+  kind: "bridge" | "viaduct" | "tunnel";
+  /** Rail top on it, m above sea level; absent = a straight grade between the rail tops at its ends. */
+  rail_m?: number | null;
 }
 
 export interface Track {
@@ -141,6 +155,12 @@ export interface Track {
    * chainages on the centre line, m. A crossover at each end leads the right track onto the left one (B091).
    */
   single?: [number, number][];
+  /**
+   * Bridges, viaducts and tunnels on stretches of the track, by their chainages (m): the rail top there is the
+   * structure's (its own height above sea level, or a straight grade between its ends), for the gradients and
+   * the cost (B101).
+   */
+  structures?: StructureSpan[];
   /**
    * Rail top heights fixed by an imported design (#291): points of intersection by chainage, with the length of the
    * parabolic vertical curve on each; used instead of the profile worked out from the ground.
@@ -321,6 +341,8 @@ export interface CatalogueTrain {
 export interface ServiceLine {
   id: string;
   name: string;
+  /** The planner's own notes on the line (reasoning, sources); absent = none. Not used in any calculation. */
+  note?: string;
   /** "#rrggbb". */
   color: string;
   /** Station ids of the document, first terminal to last; the return runs them in reverse. */

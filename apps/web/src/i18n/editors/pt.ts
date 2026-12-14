@@ -205,6 +205,8 @@ export const editorsPt = {
   "rail.system": "Sistema ferroviário",
   "rail.station": "Estação",
   "rail.stationName": "Nome da estação",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} via",
   "rail.tracksCount.other": "{count} vias",
   "rail.edges.one": "{count} borda de plataforma",
@@ -275,6 +277,12 @@ export const editorsPt = {
   "rail.kind.doubleJunction": "Bifurcação dupla",
   "rail.positionAlong": "Posição ao longo da via",
   "rail.otherSide": "Outro lado",
+  "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.right": "Branches off to the right, looking from the track's start towards its end.",
+  "rail.switch.side.leftOnDouble":
+    "On the left track, branching off to the left, looking from the track's start towards its end.",
+  "rail.switch.side.rightOnDouble":
+    "On the right track, branching off to the right, looking from the track's start towards its end.",
   "rail.reverse": "Inverter",
   "rail.mirror": "Espelhar",
   "rail.diamonds": "Cruzamentos de vias",
@@ -397,6 +405,15 @@ export const editorsPt = {
     "Clique em uma via para colocar um AMV (bifurcação dupla em via dupla) e depois desenhe o ramal.",
   "rail.hint.branch":
     "Agora desenhe o ramal do novo aparelho de mudança de via: clique por onde ele vai e dê um duplo clique para terminar. Clique de novo na mesma via para colocar outro; Esc mantém o aparelho sem ramal.",
+  "rail.structures.title": "Structures",
+  "rail.structures.add": "Add structure",
+  "rail.structures.kind": "Type",
+  "rail.structures.tunnel": "Tunnel",
+  "rail.structures.railTop": "Rail top (m above sea level)",
+  "rail.structures.straight": "Straight grade",
+  "rail.structures.remove": "Remove this structure",
+  "rail.structures.hint":
+    "On these stretches the rail top is the structure's, not the ground's: used for the gradients and the cost. Leave the rail top empty for a straight grade between the ends.",
   "rail.single.title": "Trechos de via única",
   "rail.single.add": "Adicionar um trecho de via única",
   "rail.single.from": "de (m)",
@@ -466,10 +483,10 @@ export const editorsPt = {
   "rail.tool.changeover": "Mudança de sistema",
   "rail.tool.pan": "Mover mapa",
   "rail.tool.line": "Criar linha de serviço",
-  "rail.tool.takeover": "Assumir via existente",
+  "rail.tool.takeover": "Via OSM",
   "rail.hint.takeover":
     "São mostradas as ferrovias existentes da área do projeto. Clique numa linha para a excluir ou incluir e depois assuma-as no painel.",
-  "rail.takeover.title": "Assumir via existente",
+  "rail.takeover.title": "Via OSM",
   "rail.takeover.loading": "A ler as ferrovias da área do projeto…",
   "rail.takeover.noImport":
     "O projeto ainda não tem uma importação do OpenStreetMap. Importe primeiro os dados do mapa da área do projeto.",
@@ -491,6 +508,8 @@ export const editorsPt = {
   "rail.takeover.mode": "Modo",
   "rail.takeover.modeFromOsm": "Proposto pelo OSM, por linha",
   "rail.takeover.clickHint": "Clique numa linha do mapa para a excluir ou voltar a incluir.",
+  "rail.takeover.selectAll": "Selecionar tudo",
+  "rail.takeover.unselectAll": "Desmarcar tudo",
   "rail.takeover.more": "Não listadas: mais {count} linhas (todas no mapa).",
   "rail.takeover.button": "Assumir ({count})",
   "rail.takeover.done": "Assumidas como vias: {count} linhas, {km} km. Agora editam-se como vias desenhadas.",
@@ -536,6 +555,10 @@ export const editorsPt = {
   "rail.edit.splitOnRamp": "Uma via não pode ser dividida numa rampa entre níveis.",
   "rail.edit.splitInSwitch":
     "Uma via não pode ser dividida a menos de 5 m de um aparelho de mudança de via ou travessão.",
+  "rail.edit.stationTooFewTracks":
+    "The station has fewer tracks than the track. Give it more platforms first.",
+  "rail.say.stationOnTrack": "The station is on the track, which now runs through it.",
+  "rail.say.stationNotOnTrack": "{why} The station is placed beside the track, not on it.",
   "rail.edit.splitInSingle": "Uma via não pode ser dividida a menos de 5 m de um troço de via única.",
   "rail.edit.joinNoEnds": "Estas vias não se encontram ponta com ponta.",
   "rail.edit.joinTrackCount":

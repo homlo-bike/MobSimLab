@@ -10,6 +10,7 @@ import {
   splitDraft,
   viewOf,
   withDraft,
+  withoutView,
 } from "../src/features/story/story";
 import { StoryPanel } from "../src/features/story/StoryPanel";
 import { StoryPresenter } from "../src/features/story/StoryPresenter";
@@ -129,7 +130,7 @@ describe("Story tab panel", () => {
         onPresent={() => {}}
         onChapters={onChapters}
         newChapter={newChapter}
-        onUseView={() => {}}
+        onView={() => {}}
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Add chapter" }));
@@ -149,7 +150,7 @@ describe("Story tab panel", () => {
         onPresent={() => {}}
         onChapters={onChapters}
         newChapter={() => null}
-        onUseView={() => {}}
+        onView={() => {}}
       />,
     );
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Hejaz station" } });
@@ -162,6 +163,41 @@ describe("Story tab panel", () => {
     expect(onChapters.mock.calls[1]![0].map((c: Chapter) => c.id)).toEqual(["a", "c"]);
     // The chapter that took its place opens.
     expect(onPick).toHaveBeenLastCalledWith("c");
+  });
+
+  it("sets the chapter's map view with the map button, and a press with a view set clears it", () => {
+    const onView = vi.fn();
+    const noView = withoutView(three[1]!);
+    const { rerender } = render(
+      <StoryPanel
+        chapters={[three[0]!, noView, three[2]!]}
+        picked="b"
+        onPick={() => {}}
+        onPresent={() => {}}
+        onChapters={() => {}}
+        onView={onView}
+      />,
+    );
+    const set = screen.getByRole("button", { name: "Set map view" });
+    expect(set.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(set);
+    expect(onView).toHaveBeenLastCalledWith("b", true);
+
+    rerender(
+      <StoryPanel
+        chapters={three}
+        picked="b"
+        onPick={() => {}}
+        onPresent={() => {}}
+        onChapters={() => {}}
+        onView={onView}
+      />,
+    );
+    const clear = screen.getByRole("button", { name: "Clear map view" });
+    expect(clear.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(clear);
+    expect(onView).toHaveBeenLastCalledWith("b", false);
+    expect(noView.view).toBeUndefined();
   });
 
   it("shows people who cannot edit the chapters and their text, without editing", () => {

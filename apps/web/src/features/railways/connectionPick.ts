@@ -23,7 +23,8 @@ const key = (tracks: number[]) => tracks.join(",");
  * and where the track being drawn comes from (local m; null when a track starts here).
  * Output: the connection: with both ends of a station under the cursor, the end facing where the
  * track comes from (or, starting a track, an end no track joins yet); among a station end's
- * connection points that are one target on screen, one no track joins yet, then the station tracks
+ * connection points that are one target on screen, one whose station tracks no track joins yet (alone or
+ * as part of a double track), then the station tracks
  * the track at the station's other end joins, then the middle ones; otherwise the nearest.
  */
 export function pickConnection(
@@ -74,8 +75,17 @@ export function pickConnection(
       const t = stationOf(h.c)!.tracks;
       return Math.abs(t.reduce((a, b) => a + b, 0) / t.length - (count - 1) / 2);
     };
+    // Station tracks a track already joins at this end, also as one of a double track's pair: a branch
+    // drawn to a loop track beside a double main line took a main track, because its own single
+    // connection point was not marked used (Syria test, O78).
+    const joined = new Set(
+      all
+        .filter((c) => c.used && stationOf(c)?.station === st.station && stationOf(c)!.end === end)
+        .flatMap((c) => stationOf(c)!.tracks),
+    );
+    const taken = (h: ConnectionHit) => h.c.used || stationOf(h.c)!.tracks.some((t) => joined.has(t));
     const rank = (h: ConnectionHit): [number, number, number, number] => [
-      h.c.used ? 1 : 0,
+      taken(h) ? 1 : 0,
       through.has(key(stationOf(h.c)!.tracks)) ? 0 : 1,
       off(h),
       h.px,

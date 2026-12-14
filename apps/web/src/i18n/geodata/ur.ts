@@ -57,7 +57,7 @@ export const geodataUr = {
   "area.import.queued": "{what}: درآمد شروع",
   "area.import.current": "{what}: پہلے سے درآمد شدہ",
   "area.import.failed": "{what}: شروع نہ ہو سکا۔ {reason}",
-  "area.seeMapData": "درآمد کی پیش رفت GIS، نقشہ ڈیٹا میں دیکھیں۔",
+  "area.seeMapData": "درآمد کی پیش رفت ترجیحات، نقشے کا ڈیٹا میں دیکھیں۔",
   "area.country": "ملک: {name}۔",
   "area.crossesBorder": "علاقہ ایک سرحد پار کرتا ہے: {countries}۔ تعطیلات اور قیمتیں {name} کی لی جاتی ہیں۔",
   "data.liveNotice":

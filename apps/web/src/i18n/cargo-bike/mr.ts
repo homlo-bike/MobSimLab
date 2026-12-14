@@ -2,9 +2,9 @@ import type { CargoBikeMessages } from "./en";
 
 /** Cargo bike tab messages (mr). */
 export const cargoBikeMr = {
-  "plugin.cargo-bike.tab": "मालवाहू सायकल",
+  "plugin.cargo-bike.tab": "ई-मोबिलिटी",
   "drawing.cargo-bike": "मालवाहू सायकल प्रवास",
-  "cb.title": "मालवाहू सायकल",
+  "cb.title": "ई-मोबिलिटी",
   "cb.intro":
     "इलेक्ट्रिक मालवाहू तीनचाकी एका चार्जमध्ये चढ लक्षात घेऊन आणि सायकल मार्गिकांना प्राधान्य देऊन किती दूर जाऊन परत येऊ शकते, आणि कारच्या तुलनेत किती बचत करते.",
   "cb.view.trip": "प्रवास",

@@ -526,7 +526,7 @@ const otherProjects = z.looseObject({
 
 /**
  * The story map (#290): chapters shown one after the other to present the project, each with its title, its
- * text, the map view it moves to and the map layer list it shows (as the Map layers panel keeps it).
+ * text, the map view it moves to (if it has one) and the map layer list it shows (as the Map layers panel keeps it).
  */
 const story = z.looseObject({
   chapters: z
@@ -535,12 +535,15 @@ const story = z.looseObject({
         id: z.string().min(1).max(64),
         title: z.string().max(200),
         text: z.string().max(5000),
-        view: z.looseObject({
-          center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
-          zoom: z.number().min(0).max(24),
-          bearing: z.number().min(-360).max(360),
-          pitch: z.number().min(0).max(85),
-        }),
+        // Absent: the chapter leaves the map where it is.
+        view: z
+          .looseObject({
+            center: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]),
+            zoom: z.number().min(0).max(24),
+            bearing: z.number().min(-360).max(360),
+            pitch: z.number().min(0).max(85),
+          })
+          .optional(),
         layers: z.looseObject({}),
       }),
     )

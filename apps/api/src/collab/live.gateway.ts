@@ -13,7 +13,7 @@ import { DATABASE, type Database } from "../db/database";
 import type { AppConfig } from "../config/env";
 import { can } from "../iam/policy";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
-import { LiveHub, projectRoom } from "./live.hub";
+import { LiveHub, projectRoom, userRoom } from "./live.hub";
 import { type Peer, type Report, reportBody, type Where, whereBody } from "./live.types";
 
 /** Where the browser connects: under /api, so reverse proxies that pass the API pass this too. */
@@ -75,7 +75,8 @@ const peer = (s: { id: string; data: unknown }): Peer => {
  * - `join` projectId, ack → `{ ok: true, me, peers }` or `{ ok: false, error }`. Joining another project leaves
  *   the one before.
  * - `where` Where → passed on to the others as `peer`.
- * - from the server: `peer` Peer (someone joined or moved), `left` { id }, `saved` Saved.
+ * - from the server: `peer` Peer (someone joined or moved), `left` { id }, `saved` Saved, and `projects` when the
+ *   person's projects list changed (LiveHub.projectsChanged).
  */
 @WebSocketGateway({
   path: LIVE_PATH,
@@ -139,6 +140,8 @@ export class LiveGateway implements OnGatewayInit, OnGatewayConnection, OnGatewa
 
   handleConnection(socket: Socket): void {
     const data = socket.data as LiveData;
+    // The person's own room: their projects list is told when it changes.
+    void socket.join(userRoom(data.userId));
     socket.on("join", (projectId: unknown, ack?: unknown) => {
       const reply = typeof ack === "function" ? (ack as (r: unknown) => void) : () => undefined;
       void this.join(socket, projectId).then(reply, () => reply({ ok: false, error: "not found" }));
