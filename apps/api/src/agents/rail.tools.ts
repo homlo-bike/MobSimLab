@@ -1,7 +1,7 @@
 import { ConflictException } from "@nestjs/common";
 import { z } from "zod";
 import type { ProjectActor } from "../projects/projects.service";
-import type { ProjectRunsService } from "../simulation/project-runs";
+import type { ProjectRunsService, RailwayChecked } from "../simulation/project-runs";
 import { AgentRefusal } from "./raw";
 import type { RunToolHost } from "./run.tools";
 
@@ -16,6 +16,59 @@ import type { RunToolHost } from "./run.tools";
 export class RailToolError extends AgentRefusal {}
 
 const projectId = z.uuid().describe("project id from list_projects");
+
+/** The parts of check_railway's answer an agent may ask for (#O92: a large railway's answer ran to 650k characters). */
+export const CHECK_PARTS = [
+  "findings",
+  "line_problems",
+  "builds_with",
+  "switches",
+  "signals",
+  "diamonds",
+  "yards",
+] as const;
+export type CheckPart = (typeof CHECK_PARTS)[number];
+/** Most switches, signals, diamond crossings or yards one check_railway answer gives of each. */
+export const MAX_CHECK_PIECE = 500;
+const DRAWN = ["switches", "signals", "diamonds", "yards"] as const;
+
+/**
+ * Purpose: the parts of the railway's checks an agent asked for, with the drawn elements from position `from` on
+ * (#O92). Inputs: the checks; the parts (default all), from (default 0) and count (default all).
+ * Output: check_railway's answer: the summary, the parts, and, when a list is read in pieces, its totals and
+ * next_from.
+ */
+export function railwayCheckPiece(
+  r: RailwayChecked,
+  a: { parts?: readonly CheckPart[]; from?: number; count?: number },
+): Record<string, unknown> {
+  const want = new Set<CheckPart>(a.parts ?? CHECK_PARTS);
+  const from = a.from ?? 0;
+  const cat = r.catalogue;
+  const catalogue: Record<string, unknown> = {};
+  if (want.has("builds_with"))
+    for (const k of ["turnouts", "slip_elements", "trains"]) if (k in cat) catalogue[k] = cat[k];
+  const totals: Record<string, number> = {};
+  let more = false;
+  for (const k of DRAWN) {
+    if (!want.has(k)) continue;
+    const all = Array.isArray(cat[k]) ? (cat[k] as unknown[]) : [];
+    const end = a.count === undefined ? all.length : Math.min(all.length, from + a.count);
+    catalogue[k] = all.slice(from, end);
+    totals[k] = all.length;
+    if (end < all.length) more = true;
+  }
+  const paged = a.from !== undefined || a.count !== undefined;
+  return {
+    railway: r.summary,
+    ...(want.has("findings") ? { findings: r.findings } : {}),
+    ...(want.has("line_problems") ? { line_problems: r.line_problems } : {}),
+    ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+    ...(Object.keys(catalogue).length ? { catalogue } : {}),
+    ...(paged && Object.keys(totals).length ? { totals, from } : {}),
+    ...(more ? { next_from: from + a.count! } : {}),
+  };
+}
 const lonlat = z
   .tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
   .describe("[longitude, latitude]");
@@ -319,21 +372,45 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "with its terrain heights, its errors and warnings (curves, gradients, platforms, turnbacks, crossings…) with " +
         "the station, track or switch each is about, its size, and the service lines the timetables cannot run yet. " +
         "Its catalogue lists what the tool builds with (turnouts, slip elements, trains of the vehicles the project " +
-        "uses) and the switches, signals, diamond crossings and yards drawn, with their ids.",
-      inputSchema: { project_id: projectId },
+        "uses) and the switches, signals, diamond crossings and yards drawn, with their ids. A large railway's " +
+        "answer is long: name the parts to give with parts (the summary always comes), and read the switches, " +
+        "signals, diamond crossings and yards drawn in pieces with from and count, which give the totals and next_from.",
+      inputSchema: {
+        project_id: projectId,
+        parts: z
+          .array(z.enum(CHECK_PARTS))
+          .min(1)
+          .optional()
+          .describe(
+            "the parts to give besides the summary: findings, line_problems, builds_with (turnouts, slip elements, " +
+              "trains), switches, signals, diamonds, yards; default all",
+          ),
+        from: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe(
+            "the position of the first switch, signal, diamond crossing and yard to give (default 0)",
+          ),
+        count: z
+          .number()
+          .int()
+          .min(1)
+          .max(MAX_CHECK_PIECE)
+          .optional()
+          .describe(`how many of each to give from from (at most ${MAX_CHECK_PIECE}; default all)`),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    run("project:read", async ({ project_id }: { project_id: string }) => {
-      const r = await d.projectRuns.railwayChecks(actor, project_id);
-      if (!r) return { railway: null, note: "The project has no railway drawn." };
-      return {
-        railway: r.summary,
-        findings: r.findings,
-        line_problems: r.line_problems,
-        ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
-        catalogue: r.catalogue,
-      };
-    }),
+    run(
+      "project:read",
+      async (a: { project_id: string; parts?: CheckPart[]; from?: number; count?: number }) => {
+        const r = await d.projectRuns.railwayChecks(actor, a.project_id);
+        if (!r) return { railway: null, note: "The project has no railway drawn." };
+        return railwayCheckPiece(r, a);
+      },
+    ),
   );
 
   const statuses = z
