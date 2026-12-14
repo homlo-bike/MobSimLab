@@ -16,7 +16,7 @@ interface follows it.
 
 | Where | Rule |
 |---|---|
-| Buttons, options, menu items, tabs, column headers | Key words only: 1 to 3 words, no full sentence, no full stop. |
+| Buttons, options, menu items, tabs, column headers | Key words only: 1 to 3 words, no full sentence, no full stop. Values filled in, such as a name, time or count, are not counted. |
 | Text blocks (help, descriptions, notices, empty states) | Two sentences at most. |
 | Errors and warnings | What is wrong and what to do, two sentences at most. |
 | Units | Shown with the number or in the header, never explained in prose. |

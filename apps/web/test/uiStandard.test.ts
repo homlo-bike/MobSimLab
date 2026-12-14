@@ -28,6 +28,11 @@ export function wordsOf(text: string): string[] {
   return text.split(/\s+/).filter((w) => /[\p{L}\p{N}{]/u.test(w));
 }
 
+/** Key words of a label: its words without the {placeholders}, which stand for values (a name, a time, a count). */
+export function keyWordsOf(text: string): string[] {
+  return wordsOf(text).filter((w) => !/^\{[^}]+\}[^\p{L}\p{N}]*$/u.test(w));
+}
+
 /** Sentences of a text: split after . ! or ? followed by a space and a capital letter, a digit or a placeholder. */
 export function sentencesOf(text: string): string[] {
   return text
@@ -49,7 +54,7 @@ function textBreaches(): { longLabels: string[]; longTexts: string[] } {
     if (typeof value !== "string" || value.trim() === "") continue;
     if (isTextBlock(value)) {
       if (sentencesOf(value).length > MAX_SENTENCES) longTexts.push(key);
-    } else if (wordsOf(value).length > MAX_LABEL_WORDS) {
+    } else if (keyWordsOf(value).length > MAX_LABEL_WORDS) {
       longLabels.push(key);
     }
   }
@@ -121,6 +126,8 @@ describe("UI and text standard", () => {
     expect(isTextBlock("Show on the map")).toBe(false);
     expect(isTextBlock("Nothing to improve.")).toBe(true);
     expect(wordsOf("{line} · {n} trips")).toEqual(["{line}", "{n}", "trips"]);
+    expect(keyWordsOf("{by} · {time} · {count} new")).toEqual(["new"]);
+    expect(keyWordsOf("{line}: {n} trips left")).toEqual(["trips", "left"]);
     expect(sentencesOf("Run it at 2.5 km/h. Then stop. {n} left.")).toHaveLength(3);
     expect(sentencesOf("Use e.g. a tram.")).toHaveLength(1);
   });
