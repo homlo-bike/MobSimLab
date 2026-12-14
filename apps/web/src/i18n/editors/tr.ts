@@ -442,10 +442,10 @@ export const editorsTr = {
   "rail.tool.changeover": "Sistem geçişi",
   "rail.tool.pan": "Haritayı kaydır",
   "rail.tool.line": "Sefer oluştur",
-  "rail.tool.takeover": "Mevcut demiryolunu devral",
+  "rail.tool.takeover": "OSM demiryolu",
   "rail.hint.takeover":
     "Proje alanındaki mevcut demiryolları gösteriliyor. Bir hattı dışarıda bırakmak ya da eklemek için tıklayın, sonra paneldeki düğmeyle devralın.",
-  "rail.takeover.title": "Mevcut demiryolunu devral",
+  "rail.takeover.title": "OSM demiryolu",
   "rail.takeover.loading": "Proje alanının demiryolları okunuyor…",
   "rail.takeover.noImport":
     "Projede henüz OpenStreetMap içe aktarımı yok. Önce proje alanının harita verilerini içe aktarın.",
@@ -467,6 +467,8 @@ export const editorsTr = {
   "rail.takeover.mode": "Tür",
   "rail.takeover.modeFromOsm": "OSM'den önerilen, hat başına",
   "rail.takeover.clickHint": "Haritada bir hatta tıklayarak onu dışarıda bırakın ya da yeniden ekleyin.",
+  "rail.takeover.selectAll": "Tümünü seç",
+  "rail.takeover.unselectAll": "Tüm seçimi kaldır",
   "rail.takeover.more": "Listede olmayan: {count} hat daha (hepsi haritada).",
   "rail.takeover.button": "Devral ({count})",
   "rail.takeover.done":

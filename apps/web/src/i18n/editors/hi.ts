@@ -455,10 +455,10 @@ export const editorsHi = {
   "rail.tool.changeover": "प्रणाली परिवर्तन",
   "rail.tool.pan": "मानचित्र खिसकाएँ",
   "rail.tool.line": "सेवा लाइन बनाएँ",
-  "rail.tool.takeover": "मौजूदा रेलवे अपनाएँ",
+  "rail.tool.takeover": "OSM रेल",
   "rail.hint.takeover":
     "परियोजना क्षेत्र की मौजूदा रेल लाइनें दिखाई जा रही हैं। किसी लाइन को छोड़ने या शामिल करने के लिए क्लिक करें, फिर पैनल में उन्हें अपनाएँ।",
-  "rail.takeover.title": "मौजूदा रेलवे अपनाएँ",
+  "rail.takeover.title": "OSM रेल",
   "rail.takeover.loading": "परियोजना क्षेत्र की रेल लाइनें पढ़ी जा रही हैं…",
   "rail.takeover.noImport":
     "परियोजना में अभी OpenStreetMap आयात नहीं है। पहले परियोजना क्षेत्र का मानचित्र डेटा आयात करें।",
@@ -480,6 +480,8 @@ export const editorsHi = {
   "rail.takeover.mode": "मोड",
   "rail.takeover.modeFromOsm": "OSM से प्रस्तावित, हर लाइन के लिए",
   "rail.takeover.clickHint": "मानचित्र पर किसी लाइन पर क्लिक करके उसे छोड़ें या फिर से शामिल करें।",
+  "rail.takeover.selectAll": "सभी चुनें",
+  "rail.takeover.unselectAll": "सभी अचयनित करें",
   "rail.takeover.more": "सूची में नहीं: {count} और लाइनें (सभी मानचित्र पर)।",
   "rail.takeover.button": "अपनाएँ ({count})",
   "rail.takeover.done":

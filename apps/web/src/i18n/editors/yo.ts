@@ -438,10 +438,10 @@ export const editorsYo = {
   "rail.tool.changeover": "Ìyípadà ètò",
   "rail.tool.pan": "Gbé máàpù",
   "rail.tool.line": "Ṣẹ̀dá ìlà iṣẹ́",
-  "rail.tool.takeover": "Gba ọ̀nà ojú irin tó wà",
+  "rail.tool.takeover": "Ojú irin OSM",
   "rail.hint.takeover":
     "À ń fi àwọn ọ̀nà ojú irin tó wà ní agbègbè iṣẹ́ náà hàn. Tẹ ìlà kan láti yọ ọ́ tàbí fi í kún, lẹ́yìn náà gbà wọ́n nínú pánẹ́ẹ̀lì.",
-  "rail.takeover.title": "Gba ọ̀nà ojú irin tó wà",
+  "rail.takeover.title": "Ojú irin OSM",
   "rail.takeover.loading": "À ń ka àwọn ọ̀nà ojú irin agbègbè iṣẹ́ náà…",
   "rail.takeover.noImport":
     "Iṣẹ́ náà kò tíì kó dátà OpenStreetMap wọlé. Kọ́kọ́ kó dátà máàpù agbègbè iṣẹ́ náà wọlé.",
@@ -463,6 +463,8 @@ export const editorsYo = {
   "rail.takeover.mode": "Irú",
   "rail.takeover.modeFromOsm": "OSM ló dábàá, fún ìlà kọ̀ọ̀kan",
   "rail.takeover.clickHint": "Tẹ ìlà kan lórí máàpù láti yọ ọ́ tàbí fi í kún padà.",
+  "rail.takeover.selectAll": "Yan gbogbo",
+  "rail.takeover.unselectAll": "Yọ gbogbo yíyàn kúrò",
   "rail.takeover.more": "Kò sí nínú àkójọ: ìlà {count} míì (gbogbo wọn wà lórí máàpù).",
   "rail.takeover.button": "Gbà á ({count})",
   "rail.takeover.done": "A ti gbà wọ́n bí ọ̀nà: ìlà {count}, km {km}. A lè ṣàtúnṣe wọn báyìí bí ọ̀nà tí a yà.",

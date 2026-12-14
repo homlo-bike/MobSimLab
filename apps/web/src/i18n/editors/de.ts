@@ -471,10 +471,10 @@ export const editorsDe = {
   "rail.tool.changeover": "Systemwechsel",
   "rail.tool.pan": "Verschieben",
   "rail.tool.line": "Linie anlegen",
-  "rail.tool.takeover": "Bestehende Bahn übernehmen",
+  "rail.tool.takeover": "OSM-Bahn",
   "rail.hint.takeover":
     "Die bestehenden Bahnen des Projektgebiets werden angezeigt. Klicken Sie auf eine Strecke, um sie aus- oder wieder einzuschließen, und übernehmen Sie sie dann im Seitenbereich.",
-  "rail.takeover.title": "Bestehende Bahn übernehmen",
+  "rail.takeover.title": "OSM-Bahn",
   "rail.takeover.loading": "Bahnen des Projektgebiets werden gelesen…",
   "rail.takeover.noImport":
     "Das Projekt hat noch keinen OpenStreetMap-Import. Importieren Sie zuerst die Kartendaten des Projektgebiets.",
@@ -497,6 +497,8 @@ export const editorsDe = {
   "rail.takeover.modeFromOsm": "Aus OSM vorgeschlagen, je Strecke",
   "rail.takeover.clickHint":
     "Klicken Sie auf eine Strecke in der Karte, um sie aus- oder wieder einzuschließen.",
+  "rail.takeover.selectAll": "Alle auswählen",
+  "rail.takeover.unselectAll": "Alle abwählen",
   "rail.takeover.more": "Nicht aufgeführt: {count} weitere Strecken (alle in der Karte gezeigt).",
   "rail.takeover.button": "Übernehmen ({count})",
   "rail.takeover.done":

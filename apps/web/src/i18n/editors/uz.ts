@@ -461,10 +461,10 @@ export const editorsUz = {
   "rail.tool.changeover": "Tizim almashinuvi",
   "rail.tool.pan": "Xaritani siljitish",
   "rail.tool.line": "Xizmat liniyasini yaratish",
-  "rail.tool.takeover": "Mavjud temir yo'lni qabul qilish",
+  "rail.tool.takeover": "OSM temir yoʻli",
   "rail.hint.takeover":
     "Loyiha hududidagi mavjud temir yo'llar ko'rsatilmoqda. Liniyani chiqarish yoki qo'shish uchun ustiga bosing, so'ng ularni panelda qabul qiling.",
-  "rail.takeover.title": "Mavjud temir yo'lni qabul qilish",
+  "rail.takeover.title": "OSM temir yoʻli",
   "rail.takeover.loading": "Loyiha hududining temir yo'llari o'qilmoqda…",
   "rail.takeover.noImport":
     "Loyihada hali OpenStreetMap importi yo'q. Avval loyiha hududining xarita ma'lumotlarini import qiling.",
@@ -486,6 +486,8 @@ export const editorsUz = {
   "rail.takeover.mode": "Turi",
   "rail.takeover.modeFromOsm": "OSM bo'yicha taklif, har bir liniya uchun",
   "rail.takeover.clickHint": "Xaritadagi liniyani bosib, uni chiqaring yoki qayta qo'shing.",
+  "rail.takeover.selectAll": "Hammasini tanlash",
+  "rail.takeover.unselectAll": "Tanlovni bekor qilish",
   "rail.takeover.more": "Ro'yxatda yo'q: yana {count} liniya (hammasi xaritada).",
   "rail.takeover.button": "Qabul qilish ({count})",
   "rail.takeover.done":

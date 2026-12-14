@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { type ComponentProps, lazy, Suspense, useEffect } from "react";
+import { type ComponentProps, lazy, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { type SavedStreetLine, streetLineColor } from "./saved";
@@ -21,28 +21,19 @@ interface Props {
   lines: readonly SavedStreetLine[];
   /** Open the line at this index of `lines`. */
   onPick: (index: number) => void;
+  onNew: () => void;
   suggest?: SuggestSetup;
-  /** "Suggest lines" is open (its button under the map's zoom buttons). */
-  suggesting?: boolean;
-  /** Close "Suggest lines". */
-  onCloseSuggest?: () => void;
+  /** Open with "Suggest lines" shown. */
+  suggestFirst?: boolean;
 }
 
 /**
  * Purpose: the street route tool while no line is open: the project's lines to pick from, in the panel or by
- * clicking one on the map. A line's settings only show once it is picked; a new line and "Suggest lines" are
- * buttons under the map's zoom buttons.
+ * clicking one on the map, and a new line. A line's settings only show once it is picked.
  */
-export function StreetLinePicker({
-  map,
-  panel,
-  lines,
-  onPick,
-  suggest,
-  suggesting = false,
-  onCloseSuggest = () => {},
-}: Props) {
+export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, suggestFirst = false }: Props) {
   const { t, tn } = useI18n();
+  const [suggesting, setSuggesting] = useState(suggestFirst);
 
   useEffect(() => {
     if (!map) return;
@@ -99,9 +90,19 @@ export function StreetLinePicker({
           </li>
         ))}
       </ul>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn self-start" onClick={onNew}>
+          {t("street.newLine")}
+        </button>
+        {suggest && !suggesting && (
+          <button type="button" className="btn-ghost self-start" onClick={() => setSuggesting(true)}>
+            {t("suggest.open")}
+          </button>
+        )}
+      </div>
       {suggest && suggesting && (
         <Suspense fallback={null}>
-          <SuggestLines {...suggest} map={map} lines={lines} onClose={onCloseSuggest} />
+          <SuggestLines {...suggest} map={map} lines={lines} onClose={() => setSuggesting(false)} />
         </Suspense>
       )}
     </div>

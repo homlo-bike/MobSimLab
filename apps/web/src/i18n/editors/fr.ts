@@ -472,10 +472,10 @@ export const editorsFr = {
   "rail.tool.changeover": "Changement de système",
   "rail.tool.pan": "Déplacer la carte",
   "rail.tool.line": "Créer une ligne",
-  "rail.tool.takeover": "Reprendre une voie existante",
+  "rail.tool.takeover": "Voie OSM",
   "rail.hint.takeover":
     "Les voies ferrées existantes de la zone du projet sont affichées. Cliquez sur une ligne pour l'exclure ou la reprendre, puis reprenez-les dans le panneau.",
-  "rail.takeover.title": "Reprendre une voie existante",
+  "rail.takeover.title": "Voie OSM",
   "rail.takeover.loading": "Lecture des voies ferrées de la zone du projet…",
   "rail.takeover.noImport":
     "Le projet n'a pas encore d'import OpenStreetMap. Importez d'abord les données cartographiques de la zone du projet.",
@@ -497,6 +497,8 @@ export const editorsFr = {
   "rail.takeover.mode": "Mode",
   "rail.takeover.modeFromOsm": "Proposé d'après OSM, par ligne",
   "rail.takeover.clickHint": "Cliquez sur une ligne de la carte pour l'exclure ou la reprendre.",
+  "rail.takeover.selectAll": "Tout sélectionner",
+  "rail.takeover.unselectAll": "Tout désélectionner",
   "rail.takeover.more": "Non listées : {count} lignes de plus (toutes affichées sur la carte).",
   "rail.takeover.button": "Reprendre ({count})",
   "rail.takeover.done":
