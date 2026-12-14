@@ -23,6 +23,7 @@ import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
 import { useLoomLayout } from "./loom";
 import { INTERCHANGE_GAPS } from "./interchanges";
 import { readLogo } from "./logo";
+import { STATION_FEATURES, type StationFeature, symbolLabel } from "../stations/features";
 import type { LonLat } from "../street-lines/types";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
@@ -264,7 +265,7 @@ export function Schematic({
   const onPanStart = (e: React.PointerEvent<HTMLDivElement>) => {
     const tg = e.target as Element;
     // Stations, names, area corners and the pop-up keep their own pointer.
-    if (e.button !== 0 || tg.closest("[data-station], [data-corner], [role=dialog], .maplibregl-ctrl"))
+    if (e.button !== 0 || tg.closest("[data-station], [data-corner], [data-placed], [role=dialog], .maplibregl-ctrl"))
       return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     startGesture();
@@ -354,6 +355,7 @@ export function Schematic({
   useConsoleMessage("error", t("schematic.title"), logoFailed ? t("schematic.logo.failed") : null);
   const shownDoc = laid.loom && laid.loom !== d.loom ? { ...d, loom: laid.loom } : d;
   const areas = d.areas ?? [];
+  const placed = d.placed ?? [];
   const area = areas.find((a) => a.id === areaId) ?? null;
   const setArea = (patch: Partial<SchematicArea>) =>
     set({ areas: areas.map((a) => (a.id === areaId ? { ...a, ...patch } : a)) });
@@ -704,6 +706,91 @@ export function Schematic({
                 </select>
               </span>
             </label>
+            <section aria-label={t("schematic.placed")} className="flex flex-col gap-2">
+              <h2 className="caps">{t("schematic.placed")}</h2>
+              {placed.length > 0 && (
+                <ul className="flex flex-col gap-1">
+                  {placed.map((m) => {
+                    const name =
+                      m.kind === "icon"
+                        ? t(symbolLabel(m.icon))
+                        : (net.lines.find((l) => l.id === m.line)?.name ?? m.line);
+                    return (
+                      <li key={m.id} className="flex items-center gap-2 text-sm">
+                        <span className="flex-1">{name}</span>
+                        {onDoc && (
+                          <button
+                            type="button"
+                            className="icon-btn"
+                            aria-label={t("schematic.placed.remove", { name })}
+                            title={t("schematic.placed.remove", { name })}
+                            onClick={() => set({ placed: placed.filter((x) => x.id !== m.id) })}
+                          >
+                            ×
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {onDoc && (
+                <>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-slate-500">{t("schematic.placed.badge")}</span>
+                    <span className="field">
+                      <select
+                        value=""
+                        onChange={(e) =>
+                          e.target.value &&
+                          set({
+                            placed: [
+                              ...placed,
+                              { id: `p${Date.now().toString(36)}`, kind: "badge", line: e.target.value },
+                            ],
+                          })
+                        }
+                      >
+                        <option value="">…</option>
+                        {net.lines.map((l) => (
+                          <option key={l.id} value={l.id}>
+                            {l.name}
+                          </option>
+                        ))}
+                      </select>
+                    </span>
+                  </label>
+                  <label className="flex flex-col gap-1">
+                    <span className="text-xs text-slate-500">{t("schematic.placed.icon")}</span>
+                    <span className="field">
+                      <select
+                        value=""
+                        onChange={(e) =>
+                          e.target.value &&
+                          set({
+                            placed: [
+                              ...placed,
+                              {
+                                id: `p${Date.now().toString(36)}`,
+                                kind: "icon",
+                                icon: e.target.value as StationFeature,
+                              },
+                            ],
+                          })
+                        }
+                      >
+                        <option value="">…</option>
+                        {STATION_FEATURES.map((f) => (
+                          <option key={f} value={f}>
+                            {t(symbolLabel(f))}
+                          </option>
+                        ))}
+                      </select>
+                    </span>
+                  </label>
+                </>
+              )}
+            </section>
             <section aria-label={t("schematic.areas")} className="flex flex-col gap-2">
               <h2 className="caps">{t("schematic.areas")}</h2>
               {areas.length > 0 && (

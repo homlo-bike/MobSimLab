@@ -26,6 +26,7 @@ import {
   type SchematicArea,
   type SchematicDoc,
   sectionKey,
+  textOn,
   sized,
   SYMBOL_SIZE,
   useFooter,
@@ -129,6 +130,8 @@ export function NetworkMap({
     [laid, links, interchangeGap, net, doc.pins],
   );
   const [drag, setDrag] = useState<{ i: number; at: Pt } | null>(null);
+  // A placed badge or icon being dragged, and where to (world metres).
+  const [markDrag, setMarkDrag] = useState<{ id: string; at: Pt } | null>(null);
   // The line section clicked: its line, stations and where on the drawing (for its pop-up).
   const [lineSel, setLineSel] = useState<{
     id: string;
@@ -284,8 +287,12 @@ export function NetworkMap({
     return [(p.x - PAD - 60) / s + fMinX, fMaxY - (p.y - PAD - 40) / s];
   };
   const onMove = (e: ReactPointerEvent) => {
-    const w = drag || cornerDrag ? toWorld(e) : null;
+    const w = drag || cornerDrag || markDrag ? toWorld(e) : null;
     if (!w) return;
+    if (markDrag) {
+      setMarkDrag({ id: markDrag.id, at: w });
+      return;
+    }
     if (cornerDrag) {
       setCornerDrag({ ...cornerDrag, at: w });
       return;
@@ -301,6 +308,14 @@ export function NetworkMap({
     setDrag({ i: drag.i, at });
   };
   const onUp = () => {
+    if (markDrag) {
+      onDoc({
+        origin,
+        placed: (doc.placed ?? []).map((m) => (m.id === markDrag.id ? { ...m, at: markDrag.at } : m)),
+      });
+      setMarkDrag(null);
+      return;
+    }
     if (cornerDrag) {
       const list = (doc.areas ?? []).map((a) =>
         a.id === cornerDrag.area
@@ -436,7 +451,7 @@ export function NetworkMap({
         viewBox={`0 0 ${Math.round(width)} ${Math.round(height)}`}
         style={{
           ...sized(width, height, zoom),
-          touchAction: drag || cornerDrag ? "none" : undefined,
+          touchAction: drag || cornerDrag || markDrag ? "none" : undefined,
           cursor: draft ? "crosshair" : undefined,
         }}
         className="max-w-none rounded-xl bg-white shadow-sm"
@@ -445,6 +460,7 @@ export function NetworkMap({
         onPointerCancel={() => {
           setDrag(null);
           setCornerDrag(null);
+          setMarkDrag(null);
         }}
         onClick={onBackground}
       >
@@ -735,6 +751,50 @@ export function NetworkMap({
               >
                 {st.name}
               </text>
+            </g>
+          );
+        })}
+        {/* Badges and icons the planner placed; without a place yet, in the middle of the map. */}
+        {(doc.placed ?? []).map((m) => {
+          const world = markDrag?.id === m.id ? markDrag.at : m.at;
+          const [x, y] = world ? screen(world) : [width / 2, (52 + drawH) / 2];
+          const l = m.kind === "badge" ? net.lines.find((n) => n.id === m.line) : null;
+          if (m.kind === "badge" && !l) return null;
+          const label = m.kind === "icon" ? t(symbolLabel(m.icon)) : (l?.name ?? "");
+          const w = l ? Math.max(28, l.name.length * 7.5 + 14) : 22;
+          return (
+            <g
+              key={m.id}
+              data-placed={m.id}
+              style={editable ? { cursor: markDrag?.id === m.id ? "grabbing" : "grab" } : undefined}
+              onPointerDown={(e) => {
+                if (!editable || draft) return;
+                e.stopPropagation();
+                e.preventDefault();
+                (e.currentTarget.ownerSVGElement as SVGSVGElement | null)?.setPointerCapture?.(e.pointerId);
+                setMarkDrag({ id: m.id, at: m.at ?? toWorld(e) ?? [0, 0] });
+              }}
+            >
+              <title>{label}</title>
+              {l ? (
+                <>
+                  <rect x={x - w / 2} y={y - 10} width={w} height={20} rx={10} fill={l.color} />
+                  <text
+                    x={x}
+                    y={y}
+                    fontFamily={FONT}
+                    fontSize={12}
+                    fontWeight={700}
+                    fill={textOn(l.color)}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                  >
+                    {l.name}
+                  </text>
+                </>
+              ) : (
+                m.kind === "icon" && <SymbolMark id={m.icon} x={x} y={y} size={22} />
+              )}
             </g>
           );
         })}

@@ -126,3 +126,46 @@ describe("subtitle and logo", () => {
     expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ logo: undefined }));
   });
 });
+
+describe("badges and icons placed on the map", () => {
+  it("adds a line badge and an icon, draws them and removes them", () => {
+    const onDoc = vi.fn();
+    const { unmount } = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: "Add line badge" }), {
+      target: { value: "street:0" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ placed: [expect.objectContaining({ kind: "badge", line: "street:0" })] }),
+    );
+    fireEvent.change(screen.getByRole("combobox", { name: "Add icon" }), { target: { value: "elevator" } });
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ placed: [expect.objectContaining({ kind: "icon", icon: "elevator" })] }),
+    );
+    unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{
+          pins: {},
+          labels: {},
+          placed: [
+            { id: "b", kind: "badge", line: "street:0" },
+            { id: "i", kind: "icon", icon: "elevator", at: [0, 0] },
+          ],
+        }}
+        onDoc={onDoc}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    expect(map.querySelector('[data-placed="b"] text')!.textContent).toBe("Bus 22");
+    expect(map.querySelector('[data-placed="i"] circle')).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Bus 22" }));
+    expect(onDoc).toHaveBeenLastCalledWith(
+      expect.objectContaining({ placed: [expect.objectContaining({ id: "i" })] }),
+    );
+  });
+});

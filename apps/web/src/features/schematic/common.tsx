@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { findMode } from "../../plugins/registry";
 import { RAIL_MODES } from "../railways/modes";
-import type { StationStatus } from "../stations/features";
+import type { StationFeature, StationStatus } from "../stations/features";
 import { MODES } from "../street-lines/modes";
 import type { LonLat } from "../street-lines/types";
 import type { Pt } from "./layout";
@@ -63,6 +63,8 @@ export interface SchematicDoc {
   stationShape?: StationShape;
   /** How each line is drawn, by line id (solid without an outline when absent). */
   lineStyles?: Record<string, LineStyle>;
+  /** Line badges and feature icons the planner placed freely on the map. */
+  placed?: PlacedMark[];
   /** A line under the title. */
   subtitle?: string;
   /** The planner's logo, top right: a PNG data URL and its size in px of the drawing. */
@@ -103,6 +105,14 @@ export const OUTLINES = [0, 1, 2, 3] as const;
 export function sectionKey(a: string, b: string): string {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
+
+/**
+ * A line's badge or a feature icon placed on the network map. `at` is metres east and north of `origin`;
+ * absent until it is first dragged (drawn in the middle of the map).
+ */
+export type PlacedMark = { id: string; at?: Pt } & (
+  { kind: "badge"; line: string } | { kind: "icon"; icon: StationFeature }
+);
 
 /** The tallest and widest a logo is drawn, px of the drawing. */
 export const LOGO_H = 48;
