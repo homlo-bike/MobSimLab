@@ -1,5 +1,6 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { formatDateTime, useI18n } from "../i18n/i18n";
+import { agentLabel } from "../agents/agentLabel";
 import { get, send } from "../session/api";
 import { BulkBar, SelectAll, table, tableBox, thead, tr, useSelection } from "./Bulk";
 
@@ -15,6 +16,8 @@ interface AdminConnection {
   id: string;
   kind: "oauth" | "pat";
   name: string;
+  /** The AI model shown after the name, or null. */
+  model?: string | null;
   app: string | null;
   user: Person;
   scopes: string[];
@@ -170,14 +173,14 @@ export function AgentsAdmin({
                       <input
                         type="checkbox"
                         className="h-4 w-4"
-                        aria-label={t("bulk.select", { name: c.name })}
+                        aria-label={t("bulk.select", { name: agentLabel(c.name, c.model) })}
                         checked={sel.picked.has(c.id)}
                         onChange={() => sel.toggle(c.id)}
                       />
                     </td>
                     <td>
                       {/* Names come from people and apps: shown as text, never as markup. */}
-                      {c.name}
+                      {agentLabel(c.name, c.model)}
                       <div className="text-slate-500">
                         {c.kind === "pat" ? t("agents.kindToken") : (c.app ?? t("agents.kindApp"))}
                       </div>
