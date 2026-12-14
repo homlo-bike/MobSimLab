@@ -59,7 +59,7 @@ export const populationDe = {
   "pop.upload.noZones": "Laden Sie zuerst GeoJSON-Zonen mit einem Zonenkennungsfeld hoch.",
   "pop.upload.send": "Hochladen",
   "pop.upload.sending": "Datei wird hochgeladen und gelesen…",
-  "pop.layers.title": "Bevölkerungsebenen",
+  "pop.layers.title": "Bevölkerungsebene",
   "pop.layers.none": "Noch keine Bevölkerungsebenen.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

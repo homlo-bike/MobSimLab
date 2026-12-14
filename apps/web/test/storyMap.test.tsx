@@ -7,7 +7,9 @@ import {
   moveChapter,
   paragraphs,
   showView,
+  splitDraft,
   viewOf,
+  withDraft,
   withoutView,
 } from "../src/features/story/story";
 import { StoryPanel } from "../src/features/story/StoryPanel";
@@ -75,6 +77,42 @@ describe("story map chapters (#290)", () => {
       pitch: 40,
       duration: 2500,
     });
+  });
+});
+
+describe("a chapter added but not written yet", () => {
+  const fresh = chapter("n", "Chapter 2");
+
+  it("is shown in its place but not saved until its title or text is written", () => {
+    const saved = [three[0]!, three[1]!];
+    const shown = withDraft(saved, { chapter: fresh, at: 1 });
+    expect(shown.map((c) => c.id)).toEqual(["a", "n", "b"]);
+    // Adding it saves nothing new.
+    expect(splitDraft(shown, { chapter: fresh, at: 1 })).toEqual({
+      save: saved,
+      draft: { chapter: fresh, at: 1 },
+    });
+    // Its layers change, and another chapter is edited: still unwritten, the other edit is saved.
+    const moved = { ...fresh, layers: { visible: { "element:tracks": true } } };
+    const edited = [three[0]!, moved, { ...three[1]!, title: "Hejaz station" }];
+    expect(splitDraft(edited, { chapter: fresh, at: 1 })).toEqual({
+      save: [three[0]!, { ...three[1]!, title: "Hejaz station" }],
+      draft: { chapter: moved, at: 1 },
+    });
+    // Written: saved with the rest, in its place.
+    const written = [three[0]!, { ...fresh, text: "The tram turns here." }, three[1]!];
+    expect(splitDraft(written, { chapter: fresh, at: 1 })).toEqual({ save: written, draft: null });
+    expect(
+      splitDraft(
+        written.map((c) => (c.id === "n" ? { ...fresh, title: "Marjeh" } : c)),
+        {
+          chapter: fresh,
+          at: 1,
+        },
+      ).draft,
+    ).toBeNull();
+    // Deleted: gone, nothing to save of it.
+    expect(splitDraft(saved, { chapter: fresh, at: 1 })).toEqual({ save: saved, draft: null });
   });
 });
 

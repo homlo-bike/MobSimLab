@@ -7,6 +7,11 @@ export const workspaceUiPl = {
   "checks.title": "Kontrole wszystkich trybów",
   "checks.none":
     "Na razie nie ma czego sprawdzać. Narysuj linię, kolej lub zajezdnię, a jej kontrole pojawią się tutaj.",
+  "checks.filter.all": "All",
+  "checks.filter.error": "Errors",
+  "checks.filter.warning": "Warnings",
+  "checks.noErrors": "No errors",
+  "checks.noWarnings": "No warnings",
   "checks.lastOpened": "stan z ostatniego otwarcia",
   "checks.ruleDetail": "Zasada: {rule} · {cite}",
   "checkRule.stop_spacing": "Odległość między przystankami",

@@ -86,6 +86,41 @@ export function chaptersOf(doc: StoryDoc | null | undefined): Chapter[] {
   return Array.isArray(doc?.chapters) ? doc.chapters : [];
 }
 
+/**
+ * A chapter just added and not written yet (its title and text as it was made): kept on this device and shown in
+ * its place, and saved with the story only once its title or text changes, so a story is not saved with empty
+ * placeholder chapters (agents' bug log, 11 Dec: "Chapter 1", "Chapter 2" with no text).
+ */
+export interface ChapterDraft {
+  chapter: Chapter;
+  /** Its place among the chapters. */
+  at: number;
+}
+
+/** Purpose: the saved chapters with the unwritten chapter in its place, as the Story tab shows them. */
+export function withDraft(saved: readonly Chapter[], draft: ChapterDraft | null): Chapter[] {
+  if (!draft || saved.some((c) => c.id === draft.chapter.id)) return [...saved];
+  const at = Math.min(Math.max(draft.at, 0), saved.length);
+  return [...saved.slice(0, at), draft.chapter, ...saved.slice(at)];
+}
+
+/**
+ * Purpose: split the chapters the Story tab would save into what is saved and the chapter still unwritten.
+ * Inputs: the chapters after a change, and the unwritten chapter before it (null: none). Output: the chapters to
+ * save and the unwritten chapter now: null once its title or text changed (it is saved then) or it was deleted.
+ */
+export function splitDraft(
+  next: readonly Chapter[],
+  draft: ChapterDraft | null,
+): { save: Chapter[]; draft: ChapterDraft | null } {
+  const at = draft ? next.findIndex((c) => c.id === draft.chapter.id) : -1;
+  if (!draft || at < 0) return { save: [...next], draft: null };
+  const now = next[at]!;
+  if (now.title !== draft.chapter.title || now.text !== draft.chapter.text)
+    return { save: [...next], draft: null };
+  return { save: next.filter((_, k) => k !== at), draft: { chapter: now, at } };
+}
+
 /** Purpose: move chapter `i` by `by` places (−1 up, +1 down); the same list when it cannot move. */
 export function moveChapter(chapters: readonly Chapter[], i: number, by: number): Chapter[] {
   const j = i + by;

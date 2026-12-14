@@ -31,7 +31,8 @@ import {
   type ProjectRole,
   type ProjectVisibility,
 } from "../db/database";
-import { DRAWING_KINDS, type DrawingKind } from "./drawings";
+import { projectParticipants } from "./participants";
+import { DRAWING_KINDS, type DrawingKind, sameDocument, withoutThumb } from "./drawings";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON, type ValueState, valueChanges } from "./value-history";
 import { checkTokenProject, grantTokenProject, tokenSeesProject } from "../iam/api-tokens";
 
@@ -671,6 +672,46 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: choose the agent sessions that keep the shared summary of the project's agents chat: the keeper and
+   * a fallback (each one of the project's live agent sessions, or null). Owners only.
+   * Side effects: audit `project.agent_chat_summary_keeper_changed` when it changes.
+   * Throws: 400 for a session that does not work in the project; the refusals of `load`.
+   */
+  async setAgentChatSummaryKeeper(
+    actor: ProjectActor,
+    id: string,
+    keeper: string | null,
+    fallback: string | null,
+  ): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const agents = (await projectParticipants(this.db, id, null)).agents;
+      for (const x of [keeper, fallback])
+        if (x !== null && !agents.some((a) => a.id === x))
+          throw new BadRequestException("that agent session does not work in this project");
+      const row = await tx
+        .selectFrom("project.project")
+        .select(["agent_chat_summary_keeper", "agent_chat_summary_fallback"])
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.agent_chat_summary_keeper === keeper && row.agent_chat_summary_fallback === fallback) return;
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_summary_keeper: keeper, agent_chat_summary_fallback: fallback })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.agent_chat_summary_keeper_changed",
+        { keeper: row.agent_chat_summary_keeper, fallback: row.agent_chat_summary_fallback },
+        { keeper, fallback },
+        tx,
+      );
+    });
+  }
+
+  /**
    * Purpose: let the project's Viewers comment on its objects, or stop them (Project preferences). Owners only.
    * Side effects: audit `project.viewers_comment_changed` when it changes.
    */
@@ -824,7 +865,8 @@ export class ProjectsService {
    * Purpose: save one drawing of a project. Owners and Editors (05 §3.2).
    * Inputs: the kind, the whole document (already checked against its outline), and `baseVersion`: the version
    * the caller started from, or null when the caller has never seen a saved drawing of this kind.
-   * Output: the saved drawing with its new version.
+   * Output: the saved drawing with its new version, or as it was when the document holds nothing new (a schematic
+   * whose card picture alone changed keeps the new picture without a new version).
    * Side effects: replaces the document and bumps its version and the project's `updated_at`; audit
    * `project.drawing_saved` (kind, versions and size, not the document, and the agent when one saved it), and for the preferences one
    * `project.value_changed` or `project.value_reason` per value changed (who, when, old, new, reason). 409 with the current drawing when
@@ -841,7 +883,7 @@ export class ProjectsService {
     // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
     if (actor.agent && agentAccess(id) === "propose")
       return this.proposeDrawing(actor, id, kind, doc, baseVersion);
-    await this.db.transaction().execute(async (tx) => {
+    const result = await this.db.transaction().execute(async (tx) => {
       await this.load(actor, id, "edit", tx, true);
       const cur = await this.drawingQuery(tx)
         .where("d.project_id", "=", id)
@@ -852,6 +894,21 @@ export class ProjectsService {
           message: "someone else saved this drawing since you opened it",
           current: cur ? this.drawing(cur) : null,
         });
+      // The same document again is no change: no new version, audit or change feed (opening the Schematic tab made
+      // a new version, O32).
+      if (cur && sameDocument(cur.doc, doc)) return { row: cur, changed: false };
+      // The schematic's card picture follows the network by itself: a new picture alone is kept without a new
+      // version, so opening the Schematic tab on another device or after a recalculation is not a change (O32).
+      if (cur && kind === "schematic" && sameDocument(withoutThumb(cur.doc), withoutThumb(doc))) {
+        await tx
+          .updateTable("project.drawing")
+          .set({ doc: json })
+          .where("project_id", "=", id)
+          .where("kind", "=", kind)
+          .where("version", "=", cur.version)
+          .execute();
+        return { row: { ...cur, doc: JSON.parse(json) as unknown }, changed: false };
+      }
       const schemaVersion = DRAWING_KINDS[kind].schemaVersion;
       const now = new Date();
       if (cur)
@@ -923,13 +980,16 @@ export class ProjectsService {
             },
             tx,
           );
-    });
-    const saved = this.drawing(
-      await this.drawingQuery(this.db)
+      // Read in the same transaction: read after it, a save by someone else in between gave this caller their
+      // version, and its next save then replaced their change without a clash (two saves both v21 from v20).
+      const row = await this.drawingQuery(tx)
         .where("d.project_id", "=", id)
         .where("d.kind", "=", kind)
-        .executeTakeFirstOrThrow(),
-    );
+        .executeTakeFirstOrThrow();
+      return { row, changed: true };
+    });
+    const saved = this.drawing(result.row);
+    if (!result.changed) return saved;
     // Everyone with the project open loads the new version (10 §1.2 change feed).
     this.live?.saved(id, {
       kind,

@@ -43,14 +43,12 @@ export const agentAdminUr = {
   "agentOffer.confirm": "قبول کریں اور ٹوکن دکھائیں",
   "bulk.selectAll": "سب منتخب کریں",
   "bulk.select": "{name} منتخب کریں",
-  "bulk.selected": "منتخب: {count}",
+  "bulk.selected": "{count} منتخب",
   "bulk.delete": "منتخب حذف کریں",
-  "bulk.deleteUsers": "منتخب افراد ({count}) کو حذف کریں؟ وہ مزید سائن ان نہیں کر سکیں گے۔",
+  "bulk.deleteUsers": "{count} افراد کو حذف کریں؟ وہ مزید سائن ان نہیں کر سکیں گے۔",
   "bulk.disconnect": "منتخب کا کنکشن منقطع کریں",
-  "bulk.disconnectAgents":
-    "منتخب ایجنٹس ({count}) کا کنکشن منقطع کریں؟ وہ فوراً رک جائیں گے اور نیا کنکشن درکار ہوگا۔",
+  "bulk.disconnectAgents": "{count} ایجنٹس کا کنکشن منقطع کریں؟ وہ فوراً رک جائیں گے۔",
   "bulk.revoke": "منتخب منسوخ کریں",
-  "bulk.revokeTokens":
-    "منتخب ٹوکن ({count}) منسوخ کریں؟ انہیں استعمال کرنے والے اسکرپٹ فوراً کام کرنا بند کر دیں گے۔",
+  "bulk.revokeTokens": "{count} ٹوکن منسوخ کریں؟ انہیں استعمال کرنے والے اسکرپٹ فوراً رک جائیں گے۔",
   "bulk.reason": "آڈٹ کی وجہ (اختیاری)",
 } satisfies AgentAdminMessages;

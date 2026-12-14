@@ -59,7 +59,7 @@ export const populationAr = {
   "pop.upload.noZones": "ارفع أولًا مناطق GeoJSON بحقل لمعرّف المنطقة.",
   "pop.upload.send": "ارفع",
   "pop.upload.sending": "جارٍ رفع الملف وقراءته…",
-  "pop.layers.title": "طبقات السكان",
+  "pop.layers.title": "طبقة السكان",
   "pop.layers.none": "لا توجد طبقات سكان بعد.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",

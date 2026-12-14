@@ -60,7 +60,7 @@ export const populationFr = {
   "pop.upload.noZones": "Téléversez d’abord des zones GeoJSON avec un champ d’identifiant de zone.",
   "pop.upload.send": "Téléverser",
   "pop.upload.sending": "Téléversement et lecture du fichier…",
-  "pop.layers.title": "Couches de population",
+  "pop.layers.title": "Couche de population",
   "pop.layers.none": "Aucune couche de population pour l’instant.",
   "pop.source.worldpop": "WorldPop",
   "pop.source.ghsl": "GHSL",
