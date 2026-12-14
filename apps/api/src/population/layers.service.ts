@@ -4,6 +4,7 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
   type OnModuleInit,
 } from "@nestjs/common";
 import { refuseWhenProposing } from "../agents/agent-call";
@@ -30,6 +31,8 @@ import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polyg
 import { coarsenMain } from "./coarsen";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import type { AreaCountries } from "../projects/area-facts";
+import { factKey, ProjectDataCache } from "../projects/data-cache";
 import { type Lattice, layerLattice } from "./lattice";
 import { POPULATION_SOURCE, PopulationService } from "./population.service";
 import {
@@ -224,6 +227,7 @@ export class PopulationLayersService implements OnModuleInit {
     private readonly population: PopulationService,
     private readonly worldpop: WorldPopClient,
     private readonly ghsl: GhslClient,
+    @Optional() private readonly kept?: ProjectDataCache,
   ) {}
 
   /** Imports do not survive a restart: mark those left unfinished as failed. */
@@ -395,7 +399,7 @@ export class PopulationLayersService implements OnModuleInit {
     const started = await this.layer(projectId, id);
     const job = (
       isWp
-        ? this.importWorldPop(id, area.bbox, area.polygons, refYear)
+        ? this.importWorldPop(id, projectId, area.bbox, area.polygons, refYear)
         : this.importGhsl(id, area.bbox, area.polygons, refYear, res!)
     )
       .then(async () => {
@@ -687,13 +691,14 @@ export class PopulationLayersService implements OnModuleInit {
   /** Purpose: WorldPop cells whose centre lies in the polygons, from the grid over their box. */
   private async importWorldPop(
     id: string,
+    projectId: string,
     bbox: Bbox,
     polygons: readonly AreaPolygon[],
     year: number,
   ): Promise<void> {
     const inside = new AreaIndex(polygons);
     await this.progress(id, { step: "countries" });
-    const codes = await this.population.countriesOf(bbox);
+    const codes = await this.countriesFor(projectId, bbox);
     if (!codes.length) throw new Error("OpenStreetMap places no country in the project area");
     const entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c, year)))).filter(
       (e): e is WorldPopEntry => !!e,
@@ -750,6 +755,22 @@ export class PopulationLayersService implements OnModuleInit {
         entries[0]!.year !== year ? [`WorldPop has no ${year}; ${entries[0]!.year} was used.`] : [];
       await this.finish(tx, id, { countries: entries.map((e) => e.iso3) }, notes);
     });
+  }
+
+  /**
+   * Purpose: the countries (ISO 3166-1 alpha-3) of the project area: those the project keeps for its area (its
+   * location facts), else asked of OpenStreetMap. An import no longer fails because Overpass is busy when the
+   * project already knows its countries (O89: Damascus's WorldPop import failed on an Overpass timeout).
+   */
+  private async countriesFor(projectId: string, bbox: Bbox): Promise<string[]> {
+    const body = await this.kept?.get(projectId, "facts", factKey.areaCountries).catch(() => null);
+    if (body) {
+      const c = JSON.parse(body) as AreaCountries;
+      const codes = (c.countries ?? []).map((x) => x.iso3).filter((x): x is string => !!x);
+      if (codes.length && c.bbox.every((v, i) => Math.abs(v - bbox[i]!) < 1e-9))
+        return [...new Set(codes)].sort();
+    }
+    return this.population.countriesOf(bbox);
   }
 
   /** Purpose: GHSL cells whose centre lies in the polygons. */

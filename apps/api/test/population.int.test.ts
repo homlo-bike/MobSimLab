@@ -7,7 +7,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
 import { GhslClient } from "../src/gateway/ghsl.client";
 import { HrslClient } from "../src/gateway/hrsl.client";
-import { OverpassClient } from "../src/gateway/overpass.client";
+import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
+import { factKey, ProjectDataCache } from "../src/projects/data-cache";
+import { PopulationService } from "../src/population/population.service";
 import { WorldPopClient } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
 import { PopulationLayersService } from "../src/population/layers.service";
@@ -101,7 +103,10 @@ describe("population layers", () => {
       downloadProgress: () => null,
     };
     const overpass = {
-      run: async () => JSON.stringify({ elements: [{ tags: { "ISO3166-1:alpha3": "LUX" } }] }),
+      run: async () => {
+        if (overpassDown) throw new OverpassError("Overpass did not answer within 40 s", 504);
+        return JSON.stringify({ elements: [{ tags: { "ISO3166-1:alpha3": "LUX" } }] });
+      },
     };
     app = await createApp(config, (b) =>
       b
@@ -133,6 +138,8 @@ describe("population layers", () => {
   });
 
   let project = "";
+  /** When set, the Overpass country lookup fails as it did for Damascus. */
+  let overpassDown = false;
   const base = () => `/api/projects/${project}/population`;
   const waitReady = async (layerId: string) => {
     for (let i = 0; i < 100; i++) {
@@ -430,5 +437,31 @@ describe("population layers", () => {
     // The earlier layer is gone, and the new one is used by the project as that one was.
     expect(layers.some((l) => l.id === worldpop)).toBe(false);
     expect(layers.find((l) => l.id === started.id)).toMatchObject({ status: "ready", isPrimary: true });
+  });
+
+  it("imports WorldPop with the countries the project keeps when Overpass does not answer (O89)", async () => {
+    overpassDown = true;
+    try {
+      // (The countries looked up earlier are held in memory for the box: a server restarted since has none.)
+      app.get(PopulationService)["countryCache"].clear();
+      const failed = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      expect(await waitReady(failed.body.layer.id)).toMatchObject({ status: "failed" });
+      const bbox = (await as("alice").get(base())).body.area.bbox;
+      const country = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
+      await app
+        .get(ProjectDataCache, { strict: false })
+        .put(
+          project,
+          "facts",
+          factKey.areaCountries,
+          JSON.stringify({ bbox, main: country, countries: [country] }),
+        );
+      const w = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      const wl = await waitReady(w.body.layer.id);
+      expect(wl).toMatchObject({ status: "ready", source: "worldpop" });
+      expect(wl.options.countries).toEqual(["LUX"]);
+    } finally {
+      overpassDown = false;
+    }
   });
 });
