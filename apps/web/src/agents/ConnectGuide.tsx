@@ -68,6 +68,7 @@ export function ConnectGuide({ mcpUrl, token }: { mcpUrl: string; token: string 
       <div role="tabpanel" aria-label={t(`agents.guide.${app}`)}>
         <p className="mb-2">{t(`agents.guide.${app}.help`)}</p>
         <pre
+          dir="ltr"
           className="mb-2 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 whitespace-pre-wrap break-all select-all"
           data-testid="connect-guide-setup"
         >
