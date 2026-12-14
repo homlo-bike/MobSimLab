@@ -1,9 +1,13 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { interchangeLinks, spaceInterchanges } from "../src/features/schematic/interchanges";
 import type { SchematicNetwork } from "../src/features/schematic/lines";
 import { Schematic } from "../src/features/schematic/Schematic";
 import { RAILWAY, STREET_LINES } from "./fixtures/schematic";
+
+vi.mock("../src/features/schematic/logo", () => ({
+  readLogo: vi.fn(async () => ({ src: "data:image/png;base64,AAAA", w: 96, h: 48 })),
+}));
 
 afterEach(cleanup);
 
@@ -80,5 +84,45 @@ describe("line colours and rivers", () => {
       target: { value: "40" },
     });
     expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ interchangeGap: 40 }));
+  });
+});
+
+describe("subtitle and logo", () => {
+  it("saves a subtitle and a logo, and draws them", async () => {
+    const onDoc = vi.fn();
+    const { unmount } = render(
+      <Schematic railway={RAILWAY} streetLines={STREET_LINES} doc={null} onDoc={onDoc} projectName="A" />,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Subtitle" }), {
+      target: { value: "Network 2030" },
+    });
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ subtitle: "Network 2030" }));
+    const file = new File(["x"], "logo.png", { type: "image/png" });
+    fireEvent.change(screen.getByLabelText("Logo"), { target: { files: [file] } });
+    await waitFor(() =>
+      expect(onDoc).toHaveBeenLastCalledWith(
+        expect.objectContaining({ logo: { src: "data:image/png;base64,AAAA", w: 96, h: 48 } }),
+      ),
+    );
+    unmount();
+    render(
+      <Schematic
+        railway={RAILWAY}
+        streetLines={STREET_LINES}
+        doc={{
+          pins: {},
+          labels: {},
+          subtitle: "Network 2030",
+          logo: { src: "data:image/png;base64,AAAA", w: 96, h: 48 },
+        }}
+        onDoc={onDoc}
+        projectName="A"
+      />,
+    );
+    const map = screen.getByRole("img", { name: "Schematic network map" });
+    expect(within(map).getByText("Network 2030")).toBeTruthy();
+    expect(map.querySelector("image")!.getAttribute("width")).toBe("96");
+    fireEvent.click(screen.getByRole("button", { name: "Remove logo" }));
+    expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ logo: undefined }));
   });
 });

@@ -16,6 +16,7 @@ import {
   FONT,
   GAP,
   INK,
+  MUTED,
   PAPER,
   labelSizeOf,
   legend,
@@ -527,6 +528,21 @@ export function NetworkMap({
         <text x={PAD / 2} y={36} fontFamily={FONT} fontSize={20} fontWeight={700} fill={INK}>
           {title}
         </text>
+        {doc.subtitle && (
+          <text x={PAD / 2} y={58} fontFamily={FONT} fontSize={13} fill={MUTED}>
+            {doc.subtitle}
+          </text>
+        )}
+        {doc.logo && (
+          <image
+            href={doc.logo.src}
+            x={width - PAD / 2 - doc.logo.w}
+            y={14}
+            width={doc.logo.w}
+            height={doc.logo.h}
+            preserveAspectRatio="xMaxYMin meet"
+          />
+        )}
         <g fill="none" strokeLinecap="round" strokeLinejoin="round">
           {/* Outlines first, so a line's outline never covers the line beside it. */}
           {drawn.map(({ line: l, d }) => {

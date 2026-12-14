@@ -63,6 +63,10 @@ export interface SchematicDoc {
   stationShape?: StationShape;
   /** How each line is drawn, by line id (solid without an outline when absent). */
   lineStyles?: Record<string, LineStyle>;
+  /** A line under the title. */
+  subtitle?: string;
+  /** The planner's logo, top right: a PNG data URL and its size in px of the drawing. */
+  logo?: { src: string; w: number; h: number };
   /** Rivers drawn as wide bands instead of thin lines. */
   riverStyle?: "wide";
   /** How far apart the stations of an interchange are drawn, px (as laid out when absent; `interchanges.ts`). */
@@ -99,6 +103,10 @@ export const OUTLINES = [0, 1, 2, 3] as const;
 export function sectionKey(a: string, b: string): string {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
+
+/** The tallest and widest a logo is drawn, px of the drawing. */
+export const LOGO_H = 48;
+export const LOGO_W = 180;
 
 export const EMPTY_SCHEMATIC: SchematicDoc = { pins: {}, labels: {} };
 

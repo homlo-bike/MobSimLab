@@ -22,6 +22,7 @@ import type { SavedPluginLine } from "../../kits/saved";
 import { DEFAULT_LONG_RUN, defaultOrigin, LONG_RUN_CHOICES } from "./layout";
 import { useLoomLayout } from "./loom";
 import { INTERCHANGE_GAPS } from "./interchanges";
+import { readLogo } from "./logo";
 import type { LonLat } from "../street-lines/types";
 import { LAYERS, schematicNetwork } from "./lines";
 import { type AreaDraft, NetworkMap } from "./NetworkMap";
@@ -349,6 +350,8 @@ export function Schematic({
     t("schematic.title"),
     laid.error !== null ? t("schematic.layout.failed", { error: laid.error }) : null,
   );
+  const [logoFailed, setLogoFailed] = useState(false);
+  useConsoleMessage("error", t("schematic.title"), logoFailed ? t("schematic.logo.failed") : null);
   const shownDoc = laid.loom && laid.loom !== d.loom ? { ...d, loom: laid.loom } : d;
   const areas = d.areas ?? [];
   const area = areas.find((a) => a.id === areaId) ?? null;
@@ -577,6 +580,47 @@ export function Schematic({
 
         {view === "network" && (
           <>
+            <label className="flex flex-col gap-1.5">
+              <span className="caps">{t("schematic.subtitle")}</span>
+              <span className="field">
+                <input
+                  value={d.subtitle ?? ""}
+                  maxLength={120}
+                  disabled={!onDoc}
+                  onChange={(e) => set({ subtitle: e.target.value || undefined })}
+                />
+              </span>
+            </label>
+            <div className="flex flex-col gap-1.5">
+              <label className="caps" htmlFor="schematic-logo">
+                {t("schematic.logo")}
+              </label>
+              <input
+                id="schematic-logo"
+                type="file"
+                accept="image/*"
+                className="text-sm"
+                disabled={!onDoc}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  // The latest edits, since reading the file takes a moment.
+                  if (file)
+                    readLogo(file).then(
+                      (logo) => {
+                        setLogoFailed(false);
+                        latestSet.current({ logo });
+                      },
+                      () => setLogoFailed(true),
+                    );
+                }}
+              />
+              {d.logo && onDoc && (
+                <button type="button" className="btn self-start" onClick={() => set({ logo: undefined })}>
+                  {t("schematic.logo.remove")}
+                </button>
+              )}
+            </div>
             <label className="flex flex-col gap-1.5">
               <span className="caps">{t("schematic.nameSize")}</span>
               <span className="flex items-center gap-3">
