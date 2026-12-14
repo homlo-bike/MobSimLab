@@ -72,6 +72,11 @@ export interface Station {
   features?: string[];
   /** The station re-uses an existing structure (an old station box or hall): costed as refurbished, not new. */
   existing?: boolean;
+  /**
+   * The planner separated it from the stations and stops next to it (O54): it keeps a name of its own and is
+   * not renamed with them. Absent = one station with every stop and station within the grouping distance.
+   */
+  separate?: boolean;
   /** The planner's own notes on this element (reasoning, sources); absent = none. Not used in any calculation. */
   note?: string;
 }

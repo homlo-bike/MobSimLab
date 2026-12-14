@@ -233,6 +233,8 @@ export const editorsRu = {
   "rail.system": "Система железной дороги",
   "rail.station": "Станция",
   "rail.stationName": "Название станции",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} путь",
   "rail.tracksCount.few": "{count} пути",
   "rail.tracksCount.many": "{count} путей",

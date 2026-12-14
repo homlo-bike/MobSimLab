@@ -231,6 +231,8 @@ export const editorsPl = {
   "rail.system": "System kolejowy",
   "rail.station": "Stacja",
   "rail.stationName": "Nazwa stacji",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} tor",
   "rail.tracksCount.few": "{count} tory",
   "rail.tracksCount.many": "{count} torów",

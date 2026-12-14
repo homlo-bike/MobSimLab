@@ -203,6 +203,8 @@ export const editorsId = {
   "rail.system": "Sistem rel",
   "rail.station": "Stasiun",
   "rail.stationName": "Nama stasiun",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} rel",
   "rail.tracksCount.other": "{count} rel",
   "rail.edges.one": "{count} sisi peron",

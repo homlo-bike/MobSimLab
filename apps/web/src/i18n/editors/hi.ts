@@ -204,6 +204,8 @@ export const editorsHi = {
   "rail.system": "रेल प्रणाली",
   "rail.station": "स्टेशन",
   "rail.stationName": "स्टेशन का नाम",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} पटरी",
   "rail.tracksCount.other": "{count} पटरियाँ",
   "rail.edges.one": "{count} प्लेटफ़ॉर्म किनारा",

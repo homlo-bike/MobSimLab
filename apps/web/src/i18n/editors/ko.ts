@@ -188,6 +188,8 @@ export const editorsKo = {
   "rail.system": "철도 시스템",
   "rail.station": "역",
   "rail.stationName": "역 이름",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "선로 {count}개",
   "rail.edges.other": "승강장 면 {count}개",
   "rail.box": "구조물 {length} × {width}",

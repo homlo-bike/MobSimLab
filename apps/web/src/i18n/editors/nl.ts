@@ -206,6 +206,8 @@ export const editorsNl = {
   "rail.system": "Spoorsysteem",
   "rail.station": "Station",
   "rail.stationName": "Naam van het station",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} spoor",
   "rail.tracksCount.other": "{count} sporen",
   "rail.edges.one": "{count} perronrand",

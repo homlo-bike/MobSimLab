@@ -191,6 +191,8 @@ export const editorsYo = {
   "rail.system": "Ètò ojú irin",
   "rail.station": "Ibùdókọ̀",
   "rail.stationName": "Orúkọ ibùdókọ̀",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "ojú irin {count}",
   "rail.edges.other": "etí pẹpẹ {count}",
   "rail.box": "àpótí {length} × {width}",

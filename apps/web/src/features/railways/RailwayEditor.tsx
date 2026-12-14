@@ -57,7 +57,15 @@ import {
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
 import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
-import { describeClash, renamePlace, STATION_GROUPING_M } from "../naming/names";
+import {
+  describeClash,
+  groupOf,
+  normaliseName,
+  placeToPlaceM,
+  renamePlace,
+  STATION_GROUPING_M,
+  uniqueName,
+} from "../naming/names";
 import { placesOtherThan, publishPlaces } from "../naming/registry";
 import {
   drawRail,
@@ -1429,6 +1437,26 @@ export function RailwayEditor({
       members.add(id);
       setDoc({ ...doc, stations: doc.stations.map((s) => (members.has(s.id) ? { ...s, name: r.name } : s)) });
       setNote(describeClash(r, stationGroupingM), "warning");
+    },
+    namePartners: (id: number) => {
+      if (!doc) return [];
+      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const self = places.find((p) => p.id === `rail:${id}`);
+      if (!self) return [];
+      return groupOf(self.id, places, stationGroupingM)
+        .filter((p) => p.id !== self.id && normaliseName(p.name) === normaliseName(self.name))
+        .map((p) => ({ name: p.name, distanceM: Math.round(placeToPlaceM(self, p)) }))
+        .sort((a, b) => a.distanceM - b.distanceM);
+    },
+    separateStation: (id: number) => {
+      const st = doc?.stations.find((s) => s.id === id);
+      if (!doc || !st) return;
+      const places = [...placesOtherThan("rail"), ...stationPlaces(doc, view)];
+      const name = uniqueName(st.name, places, new Set([`rail:${id}`]));
+      setDoc({
+        ...doc,
+        stations: doc.stations.map((s) => (s.id === id ? { ...s, name, separate: true } : s)),
+      });
     },
     showIssue: (at: LonLat | null, ref: number | null) => {
       if (ref) setSel({ id: ref });

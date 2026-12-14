@@ -207,6 +207,8 @@ export const editorsDe = {
   "rail.system": "Bahnsystem",
   "rail.station": "Station",
   "rail.stationName": "Name der Station",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} Gleis",
   "rail.tracksCount.other": "{count} Gleise",
   "rail.edges.one": "{count} Bahnsteigkante",

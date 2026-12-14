@@ -206,6 +206,8 @@ export const editorsUz = {
   "rail.system": "Relsli tizim",
   "rail.station": "Stansiya",
   "rail.stationName": "Stansiya nomi",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} ta yoʻl",
   "rail.tracksCount.other": "{count} ta yoʻl",
   "rail.edges.one": "{count} ta platforma qirrasi",

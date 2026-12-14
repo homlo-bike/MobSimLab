@@ -191,6 +191,8 @@ export const editorsFa = {
   "rail.system": "سامانهٔ ریلی",
   "rail.station": "ایستگاه",
   "rail.stationName": "نام ایستگاه",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} خط",
   "rail.edges.other": "{count} لبهٔ سکو",
   "rail.box": "سازه {length} × {width}",

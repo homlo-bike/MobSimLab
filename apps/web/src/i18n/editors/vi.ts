@@ -191,6 +191,8 @@ export const editorsVi = {
   "rail.system": "Hệ thống ray",
   "rail.station": "Ga",
   "rail.stationName": "Tên ga",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} đường ray",
   "rail.edges.other": "{count} mép ke ga",
   "rail.box": "kết cấu {length} × {width}",

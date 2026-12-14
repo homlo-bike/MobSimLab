@@ -199,6 +199,8 @@ export const editorsAm = {
   "rail.system": "የሐዲድ ስርዓት",
   "rail.station": "ጣቢያ",
   "rail.stationName": "የጣቢያ ስም",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} ሐዲድ",
   "rail.tracksCount.other": "{count} ሐዲዶች",
   "rail.edges.one": "{count} የመድረክ ጠርዝ",

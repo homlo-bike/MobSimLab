@@ -54,6 +54,10 @@ export interface RailPanelActions {
   showIssue: (at: LonLat | null, ref: number | null) => void;
   /** Rename a station and the stations next to it; a name used farther away gets a number. */
   renameStation: (id: number, name: string) => void;
+  /** The stops and stations that share this station's name as one interchange, with their distance (m). */
+  namePartners: (id: number) => { name: string; distanceM: number }[];
+  /** Separate a station from those next to it: it takes a name of its own, which no other place uses. */
+  separateStation: (id: number) => void;
   fit: () => void;
   /** Bring the map onto these places (a service line's stations), close in on one. */
   fitPlaces: (points: LonLat[]) => void;

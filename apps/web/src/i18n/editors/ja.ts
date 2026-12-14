@@ -189,6 +189,8 @@ export const editorsJa = {
   "rail.system": "鉄道システム",
   "rail.station": "駅",
   "rail.stationName": "駅名",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count}線",
   "rail.edges.other": "ホーム {count}面",
   "rail.box": "躯体 {length} × {width}",

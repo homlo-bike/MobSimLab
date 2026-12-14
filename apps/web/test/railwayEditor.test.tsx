@@ -1799,6 +1799,13 @@ describe("Railway editor", () => {
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     expect(await screen.findByDisplayValue("Harbour")).toBeTruthy();
     expect(consoleText()).toMatch(/one station with the station next to it/);
+    // The panel says which stop it is one interchange with, and can separate it (O54).
+    expect(
+      await screen.findByText(/Shares its name with Harbour \(\d+ m\) as one interchange\./),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Separate" }));
+    expect(await screen.findByDisplayValue("Harbour 2")).toBeTruthy();
+    expect(screen.queryByText(/Shares its name/)).toBeNull();
     // Far from everything and nothing on the map: a fictional name no other stop uses.
     fireEvent.click(screen.getByRole("button", { name: /Station/ }));
     act(() =>

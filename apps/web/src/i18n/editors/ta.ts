@@ -208,6 +208,8 @@ export const editorsTa = {
   "rail.system": "ரயில் அமைப்பு",
   "rail.station": "நிலையம்",
   "rail.stationName": "நிலையத்தின் பெயர்",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} தண்டவாளம்",
   "rail.tracksCount.other": "{count} தண்டவாளங்கள்",
   "rail.edges.one": "{count} நடைமேடை விளிம்பு",

@@ -184,6 +184,8 @@ export const editorsZh = {
   "rail.system": "铁路系统",
   "rail.station": "车站",
   "rail.stationName": "车站名称",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} 条轨道",
   "rail.edges.other": "{count} 个站台边",
   "rail.box": "结构 {length} × {width}",

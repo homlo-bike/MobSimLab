@@ -191,6 +191,8 @@ export const editorsTr = {
   "rail.system": "Ray sistemi",
   "rail.station": "İstasyon",
   "rail.stationName": "İstasyon adı",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "{count} hat",
   "rail.edges.other": "{count} peron kenarı",
   "rail.box": "yapı {length} × {width}",

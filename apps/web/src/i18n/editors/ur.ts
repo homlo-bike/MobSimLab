@@ -203,6 +203,8 @@ export const editorsUr = {
   "rail.system": "ریل کا نظام",
   "rail.station": "اسٹیشن",
   "rail.stationName": "اسٹیشن کا نام",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} پٹری",
   "rail.tracksCount.other": "{count} پٹریاں",
   "rail.edges.one": "{count} پلیٹ فارم کنارہ",

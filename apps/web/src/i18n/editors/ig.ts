@@ -188,6 +188,8 @@ export const editorsIg = {
   "rail.system": "Sistemụ ụzọ ígwè",
   "rail.station": "Ọdụ",
   "rail.stationName": "Aha ọdụ",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.other": "ụzọ ígwè {count}",
   "rail.edges.other": "nsọtụ ikpo okwu {count}",
   "rail.box": "igbe {length} × {width}",

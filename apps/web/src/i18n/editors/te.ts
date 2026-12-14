@@ -205,6 +205,8 @@ export const editorsTe = {
   "rail.system": "రైలు వ్యవస్థ",
   "rail.station": "స్టేషన్",
   "rail.stationName": "స్టేషన్ పేరు",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} పట్టా",
   "rail.tracksCount.other": "{count} పట్టాలు",
   "rail.edges.one": "{count} ప్లాట్‌ఫాం అంచు",

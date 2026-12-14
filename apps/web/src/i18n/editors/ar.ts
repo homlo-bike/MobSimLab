@@ -232,6 +232,8 @@ export const editorsAr = {
   "rail.system": "نظام السكك الحديدية",
   "rail.station": "المحطة",
   "rail.stationName": "اسم المحطة",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "سكة واحدة",
   "rail.tracksCount.two": "سكتان",
   "rail.tracksCount.few": "{count} سكك",

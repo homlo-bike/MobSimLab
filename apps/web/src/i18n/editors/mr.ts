@@ -203,6 +203,8 @@ export const editorsMr = {
   "rail.system": "रेल्वे प्रणाली",
   "rail.station": "स्थानक",
   "rail.stationName": "स्थानकाचे नाव",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} रूळ",
   "rail.tracksCount.other": "{count} रूळ",
   "rail.edges.one": "{count} फलाट कडा",

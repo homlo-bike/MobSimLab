@@ -106,6 +106,26 @@ export function SignalInspector({ sg, doc, view, actions: a }: Props & { sg: Sig
   );
 }
 
+/** The stops and stations that share a station's name as one interchange, and the button that separates it (O54). */
+function NamePartners({ id, actions: a }: { id: number; actions: Props["actions"] }) {
+  const { t } = useI18n();
+  const partners = a.namePartners(id);
+  if (partners.length === 0) return null;
+  const others = partners.map((p) => `${p.name} (${fmtM(p.distanceM)})`).join(", ");
+  return (
+    <div className="flex items-start gap-2 text-xs text-slate-600">
+      <p className="flex-1">{t("rail.station.sharesName", { others })}</p>
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+        onClick={() => a.separateStation(id)}
+      >
+        {t("rail.station.separate")}
+      </button>
+    </div>
+  );
+}
+
 export function StationInspector({ st, doc, view, actions: a }: Props & { st: Station }) {
   const { t, tn } = useI18n();
   const sv = view.stations.find((s) => s.id === st.id);
@@ -119,6 +139,7 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
         onBlur={(e) => a.renameStation(st.id, e.target.value)}
         className={field}
       />
+      <NamePartners id={st.id} actions={a} />
       <ModeRow
         value={sv?.mode ?? st.mode ?? doc.mode}
         onChange={(m) => set((x) => ({ ...x, mode: m === doc.mode ? null : m }))}

@@ -204,6 +204,8 @@ export const editorsSw = {
   "rail.system": "Mfumo wa reli",
   "rail.station": "Stesheni",
   "rail.stationName": "Jina la stesheni",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "reli {count}",
   "rail.tracksCount.other": "reli {count}",
   "rail.edges.one": "ukingo {count} wa jukwaa",

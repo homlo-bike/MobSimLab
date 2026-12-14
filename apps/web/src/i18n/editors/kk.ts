@@ -203,6 +203,8 @@ export const editorsKk = {
   "rail.system": "Рельсті жүйе",
   "rail.station": "Станция",
   "rail.stationName": "Станция атауы",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} жол",
   "rail.tracksCount.other": "{count} жол",
   "rail.edges.one": "{count} перрон жиегі",

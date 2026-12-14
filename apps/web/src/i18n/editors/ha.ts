@@ -205,6 +205,8 @@ export const editorsHa = {
   "rail.system": "Tsarin dogo",
   "rail.station": "Tasha",
   "rail.stationName": "Sunan tasha",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "dogo {count}",
   "rail.tracksCount.other": "dogo {count}",
   "rail.edges.one": "gefen dandamali {count}",

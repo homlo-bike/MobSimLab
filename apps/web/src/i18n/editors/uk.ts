@@ -233,6 +233,8 @@ export const editorsUk = {
   "rail.system": "Рейкова система",
   "rail.station": "Станція",
   "rail.stationName": "Назва станції",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} колія",
   "rail.tracksCount.few": "{count} колії",
   "rail.tracksCount.many": "{count} колій",

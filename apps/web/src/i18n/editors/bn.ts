@@ -203,6 +203,8 @@ export const editorsBn = {
   "rail.system": "রেল ব্যবস্থা",
   "rail.station": "স্টেশন",
   "rail.stationName": "স্টেশনের নাম",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count}টি লাইন",
   "rail.tracksCount.other": "{count}টি লাইন",
   "rail.edges.one": "{count}টি প্ল্যাটফর্ম প্রান্ত",

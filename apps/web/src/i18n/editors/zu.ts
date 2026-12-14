@@ -207,6 +207,8 @@ export const editorsZu = {
   "rail.system": "Uhlelo lukajantshi",
   "rail.station": "Isiteshi",
   "rail.stationName": "Igama lesiteshi",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "ujantshi ongu-{count}",
   "rail.tracksCount.other": "ojantshi abangu-{count}",
   "rail.edges.one": "unqenqema lwepulatifomu olungu-{count}",

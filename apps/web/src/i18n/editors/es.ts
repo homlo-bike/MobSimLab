@@ -205,6 +205,8 @@ export const editorsEs = {
   "rail.system": "Sistema ferroviario",
   "rail.station": "Estación",
   "rail.stationName": "Nombre de la estación",
+  "rail.station.sharesName": "Shares its name with {others} as one interchange.",
+  "rail.station.separate": "Separate",
   "rail.tracksCount.one": "{count} vía",
   "rail.tracksCount.other": "{count} vías",
   "rail.edges.one": "{count} borde de andén",
