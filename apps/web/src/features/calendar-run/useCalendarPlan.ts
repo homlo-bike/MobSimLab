@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { type DrawnNetwork, buildDrawnNetwork, drawnProblem } from "../capacity/drawn";
+import { fetchStreetTile } from "../street-lines/engine";
+import { tNow } from "../../i18n/i18n";
+import type { StreetTileFetcher } from "../railways/streetsUnder";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { weekdayServiceHours } from "../costs/model";
 import { dayShares } from "../timetables/feed";
@@ -55,7 +58,7 @@ export interface CalendarInput {
   network: ServerNetwork | null;
   plan: CalendarPlan;
   params: Partial<CapacityParams>;
-  /** The drawn lines the timetable planner cannot run, with why. */
+  /** The drawn lines the timetable planner cannot run, with why; and where streets did not load, so level crossings are missing. */
   cannotRun: string[];
   /** The railway editor's topology export, for where a train is on the map; null without rail. */
   topology: string | null;
@@ -190,6 +193,7 @@ export function useCalendarPlan({
   const prepare = async (
     buildDrawn: typeof buildDrawnNetwork = buildDrawnNetwork,
     onBuilding?: () => void,
+    fetchStreets: StreetTileFetcher = (x, y) => fetchStreetTile(x, y),
   ): Promise<CalendarInput | "errors"> => {
     let network: ServerNetwork | null = null;
     let topology: string | null = null;
@@ -198,10 +202,15 @@ export function useCalendarPlan({
     let cannotRun: string[] = [];
     if (rail === null) {
       onBuilding?.();
-      const built = await buildDrawn(railway, undefined, undefined, prefs, cal);
+      // With the streets under the railway, so the trains close the streets at its level crossings, as on the server.
+      const streetsNote: string[] = [];
+      const built = await buildDrawn(railway, undefined, undefined, prefs, cal, {
+        fetch: fetchStreets,
+        failed: (why) => streetsNote.push(`${why} ${tNow("rail.crossingsWhereLoaded")}`),
+      });
       if (built === "errors") return "errors";
       if (typeof built !== "string") {
-        cannotRun = built.cannotRun;
+        cannotRun = [...built.cannotRun, ...streetsNote];
         switches = switchesIn(built.topology);
         topology = built.topology;
         network = {

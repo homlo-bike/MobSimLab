@@ -2,7 +2,9 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Worker } from "node:worker_threads";
-import { BadRequestException, Injectable, ServiceUnavailableException } from "@nestjs/common";
+import { BadRequestException, Injectable, Optional, ServiceUnavailableException } from "@nestjs/common";
+import { AreaDetailService } from "../geodata/area-detail";
+import { StreetNetworkService } from "../street-network/street-network.service";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { TerrainService } from "../terrain/terrain.service";
 import { wasmDir } from "../agents/wasm";
@@ -14,7 +16,8 @@ import { wasmDir } from "../agents/wasm";
  * The build is the web app's own code (apps/web/src/server/drawnNetwork.ts), bundled for Node with the rail engine
  * into `<wasm dir>/drawn-network` by `vite build -c vite.server.config.ts`. It runs in a worker thread of its own
  * for each build, so the seconds a large railway takes do not hold other requests; the thread asks this one for
- * terrain heights, which come from the project's terrain source as the browser's do.
+ * terrain heights, which come from the project's terrain source as the browser's do, and for the street tiles under
+ * the railway, so its topology has the level crossings the railway tool finds.
  */
 
 /** The bundle and the engine next to it. */
@@ -42,13 +45,22 @@ export interface DrawnNetwork {
   cannotRun: string[];
   /** The run settings the project sets (Project preferences → All parameters). */
   settings: Record<string, unknown>;
+  /** What the build left out, such as level crossings where some streets did not load. */
+  notes?: string[];
 }
 
 type FromThread =
   | { heights: number; points: [number, number][] }
+  | { tile: number; x: number; y: number }
   | {
       done:
-        | { topology: string; lines: string; cannotRun: string[]; settings: Record<string, unknown> }
+        | {
+            topology: string;
+            lines: string;
+            cannotRun: string[];
+            settings: Record<string, unknown>;
+            notes?: string[];
+          }
         | { problem: string };
     }
   | { error: string };
@@ -60,9 +72,10 @@ const { readFileSync } = require("node:fs");
 let next = 1;
 const asked = new Map();
 parentPort.on("message", (m) => {
-  const w = asked.get(m.heights);
+  const id = m.heights ?? m.tile;
+  const w = asked.get(id);
   if (!w) return;
-  asked.delete(m.heights);
+  asked.delete(id);
   if (m.error !== undefined) w.reject(new Error(m.error));
   else w.resolve(m.values);
 });
@@ -72,11 +85,25 @@ const heights = (points) =>
     asked.set(id, { resolve, reject });
     parentPort.postMessage({ heights: id, points });
   });
+const streetTile = workerData.streets
+  ? (x, y) =>
+      new Promise((resolve, reject) => {
+        const id = next++;
+        asked.set(id, { resolve, reject });
+        parentPort.postMessage({ tile: id, x, y });
+      })
+  : undefined;
 (async () => {
   try {
     const m = await import(workerData.bundle);
     m.initEngine(readFileSync(workerData.engine));
-    const done = await m.projectNetwork(workerData.railway, workerData.preferences, workerData.fleet, heights);
+    const done = await m.projectNetwork(
+      workerData.railway,
+      workerData.preferences,
+      workerData.fleet,
+      heights,
+      streetTile,
+    );
     parentPort.postMessage({ done });
   } catch (e) {
     parentPort.postMessage({ error: e instanceof Error ? e.message : String(e) });
@@ -91,13 +118,15 @@ export function drawnNetworkDir(): string {
 
 /**
  * Purpose: build a railway drawing in a thread of its own.
- * Inputs: the project's railway, preferences and fleet documents; `heights` gives ground heights at points.
+ * Inputs: the project's railway, preferences and fleet documents; `heights` gives ground heights at points;
+ * `streetTile`, when given, the OSM XML of a street tile at zoom 14, for the level crossings.
  * Output: the network, or `{ problem }` (noTrack, noLines, errors). Throws when the bundle is missing, the build
  * failed (terrain heights that did not load among them) or took too long.
  */
 export function buildDrawnNetwork(
   docs: { railway: unknown; preferences: unknown; fleet: unknown },
   heights: (points: [number, number][]) => Promise<(number | null)[]>,
+  streetTile?: (x: number, y: number) => Promise<string>,
 ): Promise<DrawnNetwork | { problem: string }> {
   const dir = drawnNetworkDir();
   const bundle = join(dir, BUNDLE);
@@ -113,6 +142,7 @@ export function buildDrawnNetwork(
       railway: docs.railway ?? null,
       preferences: docs.preferences ?? null,
       fleet: docs.fleet ?? null,
+      streets: streetTile !== undefined,
     },
   });
   return new Promise((resolve, reject) => {
@@ -135,6 +165,11 @@ export function buildDrawnNetwork(
           (e: unknown) =>
             t.postMessage({ heights: m.heights, error: e instanceof Error ? e.message : String(e) }),
         );
+      else if ("tile" in m)
+        streetTile!(m.x, m.y).then(
+          (values) => t.postMessage({ tile: m.tile, values }),
+          (e: unknown) => t.postMessage({ tile: m.tile, error: e instanceof Error ? e.message : String(e) }),
+        );
       else if ("done" in m) finish(() => resolve(m.done));
       else finish(() => reject(new Error(m.error)));
     });
@@ -149,11 +184,13 @@ export class DrawnNetworkService {
   constructor(
     private readonly projects: ProjectsService,
     private readonly terrain: TerrainService,
+    @Optional() private readonly streets?: StreetNetworkService,
+    @Optional() private readonly details?: AreaDetailService,
   ) {}
 
   /**
    * Purpose: the project's drawn railway and service lines for a capacity run, built with its terrain heights,
-   * design rules, own vehicles and running values.
+   * design rules, own vehicles and running values, and with the streets under it for its level crossings.
    * Throws: the projects service's refusal when the caller may not read the project; 400 when the drawing cannot
    * be tested (nothing drawn, no line ready, errors in it) or its heights did not load.
    */
@@ -165,11 +202,20 @@ export class DrawnNetworkService {
         out.push(...(await this.terrain.points(points.slice(i, i + HEIGHTS_PER_CALL), projectId)));
       return out;
     };
+    // The street tiles the street line tool reads, as the project-runs thread answers them.
+    const streets = this.streets;
+    const streetTile = streets
+      ? async (x: number, y: number) => {
+          const main = (await this.details?.isMain(projectId, x, y)) ?? false;
+          return streets.tile(x, y, projectId, undefined, main);
+        }
+      : undefined;
     let r: DrawnNetwork | { problem: string };
     try {
       r = await buildDrawnNetwork(
         { railway: d.railway?.doc, preferences: d.preferences?.doc, fleet: d.fleet?.doc },
         heights,
+        streetTile,
       );
     } catch (e) {
       if (e instanceof ServiceUnavailableException) throw e;
