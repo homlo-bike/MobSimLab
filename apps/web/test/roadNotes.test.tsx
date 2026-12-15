@@ -26,7 +26,7 @@ describe("road run notes from the worker", () => {
       text: "vehicle 1 has no slot in the depot: it starts at the depot gate",
       msg: { key: "road.note.noSlot", args: { n: 1 } },
     };
-    expect(roadNoteText(tOf(roadAr), slot)).toBe("ليس للمركبة 1 مكان في المرأب: تبدأ عند بوابة المرأب");
+    expect(roadNoteText(tOf(roadAr), slot)).toBe("المركبة 1 بلا موضع في المستودع: تبدأ عند البوابة.");
     const line = {
       problem: "no way for a bus from Main Street onto …",
       problem_msg: {
@@ -41,7 +41,7 @@ describe("road run notes from the worker", () => {
     };
     const text = roadProblemText(t, line);
     expect(text).toContain(
-      "von eine Straße ohne Namen (OSM-Weg 410002334) auf Col 2, nahe Haltestelle 3 (40 m",
+      "keine Busabbiegung von eine Straße ohne Namen (OSM-Weg 410002334) nach Col 2 nahe Haltestelle 3 (40 m).",
     );
   });
 
