@@ -335,6 +335,8 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     expect(part.body).toBeTruthy();
     expect((await as("bob").get(`${runs()}/${id}/parts/road-am`)).status).toBe(404);
     expect((await as("bob").get(`${runs()}/${id}/parts/..%2Fx`)).status).toBe(400);
+    // Run on the example network, which is a name and not a drawn layout: no track layout is saved.
+    expect((await as("bob").get(`${runs()}/${id}/topology`)).status).toBe(404);
     // Only a simulation pauses.
     const cap = await as("alice").post(runs(), {
       kind: "capacity",
@@ -430,6 +432,51 @@ describe.skipIf(!haveWorker)("simulation runs on the background worker", () => {
     } finally {
       await su.end();
     }
+  });
+
+  it("sends the track layout a simulation ran on, saved with it, for its replay", async () => {
+    const layout = '{"sections":[],"nodes":[]}';
+    const day = {
+      ...AM,
+      per_day: { vehicle_km: 100, vehicle_hours: 5, passengers: 1000, energy_kwh: null, operating_cost: 50 },
+    };
+    const sent = await as("alice").post(runs(), {
+      kind: "simulation",
+      network: { kind: "files", topology: layout, topologyName: "t.json", lines: "[]", linesName: "l.json" },
+      params: { stability_runs: 1 },
+      plan: {
+        mode: "date",
+        day_types: { weekday: day, saturday: day, sunday: day, holiday: day },
+        periods: [{ label: "2027-05-03", counts: { weekday: 1 }, share_of_year: 1 / 365 }],
+        fixed_per_year: { operating_cost: null },
+        currency: null,
+      },
+      simulation: {
+        scope: { kind: "period", ...AM },
+        checks: { max_capacity: false, ridership: false, street_peaks: false, conflicts: false },
+        periods: [],
+        street_peaks: [],
+      },
+      scenario: null,
+    });
+    expect(sent.status).toBe(201);
+    const id = sent.body.run.id as string;
+    const got = await as("bob").get(`${runs()}/${id}/topology`);
+    expect(got.status).toBe(200);
+    expect(got.headers["content-type"]).toMatch(/application\/json/);
+    expect(got.body).toEqual(JSON.parse(layout));
+    await waitFor(id);
+    // Another kind of run has none to send.
+    const cap = await as("alice").post(runs(), {
+      kind: "capacity",
+      network: { kind: "files", topology: layout, topologyName: "t.json", lines: "[]", linesName: "l.json" },
+      params: AM,
+      sweep: false,
+    });
+    expect((await as("bob").get(`${runs()}/${cap.body.run.id}/topology`)).status).toBe(404);
+    await waitFor(cap.body.run.id);
+    await as("alice").del(`${runs()}/${id}`);
+    await as("alice").del(`${runs()}/${cap.body.run.id}`);
   });
 
   it("runs a saved run again in place, replacing its result", async () => {

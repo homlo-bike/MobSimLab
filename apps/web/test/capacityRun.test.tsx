@@ -1,8 +1,7 @@
 import { cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { explain, practicalMaximum } from "../src/features/capacity/capacityText";
-import { buildDrawnNetwork, buildDrawnTopology } from "../src/features/capacity/drawn";
-import type { RailEngineAway } from "../src/features/railways/engine";
+import { buildDrawnNetwork } from "../src/features/capacity/drawn";
 import type { Point } from "../src/features/capacity/types";
 import type { Network, RailEngine, RailView } from "../src/features/railways/types";
 
@@ -112,58 +111,6 @@ function fakeRail(errors = 0): { loadRail: () => Promise<RailEngine>; engine: Ra
   } as unknown as RailEngine;
   return { loadRail: vi.fn(async () => engine), engine };
 }
-
-function fakeAway(errors = 0, missing: [number, number][] = []) {
-  const view = { counts: { errors, warnings: 0, track_km: 2, route_km: 2 } } as RailView;
-  const engine = {
-    build: vi.fn(async () => view),
-    missingTerrainTiles: vi.fn(async () => missing),
-    terrainTilePoints: vi.fn(() => [[36.3, 33.5]]),
-    addTerrainTile: vi.fn(),
-    topology: vi.fn(async () => '{"version":1,"parts":["away"]}'),
-    publishLines: vi.fn(),
-    dispose: vi.fn(),
-  } as unknown as RailEngineAway;
-  return { loadAway: vi.fn(async () => engine), engine };
-}
-
-describe("drawn railway's topology for a replay", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("is built on the server's rail engine, not in the page", async () => {
-    vi.stubGlobal("Worker", class {});
-    const { loadAway, engine } = fakeAway();
-    const inPage = vi.fn();
-    const out = await buildDrawnTopology(drawn(), loadAway, async (pts) => pts.map(() => 0), inPage);
-    expect(out).toEqual({ topology: '{"version":1,"parts":["away"]}' });
-    expect(engine.build).toHaveBeenCalled();
-    expect(inPage).not.toHaveBeenCalled();
-    expect(engine.dispose).toHaveBeenCalled();
-  });
-
-  it("says what is missing or wrong, and fails when the terrain heights do not load", async () => {
-    vi.stubGlobal("Worker", class {});
-    expect(await buildDrawnTopology(null)).toBe("noTrack");
-    expect(await buildDrawnTopology({ ...drawn(), lines: [] })).toBe("noLines");
-    expect(await buildDrawnTopology(drawn(), fakeAway(2).loadAway, async (pts) => pts.map(() => 0))).toBe(
-      "errors",
-    );
-    const { loadAway, engine } = fakeAway(0, [[1, 2]]);
-    await expect(
-      buildDrawnTopology(drawn(), loadAway, async () => Promise.reject(new Error("offline"))),
-    ).rejects.toThrow();
-    expect(engine.dispose).toHaveBeenCalled();
-  });
-
-  it("builds in the page where there are no workers (tests, the static viewer's fallbacks)", async () => {
-    vi.stubGlobal("Worker", undefined);
-    const { loadRail } = fakeRail();
-    const out = await buildDrawnTopology(drawn(), undefined, undefined, (r, _l, h) =>
-      buildDrawnNetwork(r, loadRail, h),
-    );
-    expect(out).toEqual({ topology: JSON.stringify({ version: 1, parts: [] }) });
-  });
-});
 
 describe("drawn railway for the test", () => {
   it("gives the topology and the service lines ready to publish", async () => {

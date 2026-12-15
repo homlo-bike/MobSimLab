@@ -1,4 +1,4 @@
-import { createGzip } from "node:zlib";
+import { createGzip, gzipSync } from "node:zlib";
 import { agentUsage } from "../agents/agent-call";
 import {
   BadRequestException,
@@ -245,6 +245,14 @@ export interface RunFile {
   name: string;
   mediaType: string;
   content: Buffer;
+}
+
+/**
+ * Purpose: the drawn railway's topology among a simulation's saved rail network, or null when it ran on none or on
+ * the example network (a name, not a layout).
+ */
+export function savedTopology(rail: string | null): string | null {
+  return rail !== null && rail.trimStart().startsWith("{") ? rail : null;
 }
 
 /** The one example network the kernels know by name (crates/rail-sim/src/capacity_input.rs). */
@@ -959,6 +967,26 @@ export class RunsService implements OnApplicationBootstrap {
       .executeTakeFirst();
     if (!r) throw new NotFoundException("this simulation has no such part");
     return r.data;
+  }
+
+  /**
+   * Purpose: the track layout (rail topology) a simulation ran on, as saved with the run (`network.rail`), gzipped,
+   * so its replay draws the trains on the very railway they moved on without building the drawing again.
+   * 404 when the run is not a simulation of the project or ran without a drawn railway (none, or the example).
+   */
+  async simulationTopology(actor: ProjectActor, projectId: string, runId: string): Promise<Buffer> {
+    await this.projects.authorize(actor, projectId, "read");
+    const r = await this.db
+      .selectFrom("simulation.run")
+      // Only the rail text: the street tiles next to it in the same column can be large.
+      .select(sql<string | null>`(network::json) ->> 'rail'`.as("rail"))
+      .where("project_id", "=", projectId)
+      .where("id", "=", runId)
+      .where("kind", "=", "simulation")
+      .executeTakeFirst();
+    const topology = savedTopology(r?.rail ?? null);
+    if (topology === null) throw new NotFoundException("this simulation has no such part");
+    return gzipSync(topology);
   }
 
   /**

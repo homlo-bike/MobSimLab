@@ -284,7 +284,7 @@ export class CachedDesignerAway {
   }
 
   /** Purpose: the topology of the last build (asked of the engine once per build; not kept). */
-  topology(): Promise<string> {
+  private topology(): Promise<string> {
     if (this.topo?.built !== this.built) {
       const value = this.catchUp().then(() => this.run({ method: "topology", args: [] }));
       this.topo = { built: this.built, value };
