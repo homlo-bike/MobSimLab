@@ -36,8 +36,9 @@ export const agentExtrasTe = {
   "agentx.accept": "అంగీకరించు",
   "agentx.reject": "తిరస్కరించు",
   "agentx.acceptConflict":
-    "ఏజెంట్ మొదలుపెట్టిన తర్వాత ఎవరో {parts} సేవ్ చేశారు. అయినా అంగీకరిస్తే ఆ మార్పులు మారిపోతాయి.",
-  "agentx.acceptAnyway": "అయినా అంగీకరించు",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "సేవ్ అయింది: {parts}.",
   "agentx.rejected": "తిరస్కరించబడింది. ఏదీ సేవ్ కాలేదు.",
   "agentx.op.added": "జోడించబడింది",

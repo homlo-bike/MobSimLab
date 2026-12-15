@@ -36,8 +36,9 @@ export const agentExtrasUk = {
   "agentx.accept": "Прийняти",
   "agentx.reject": "Відхилити",
   "agentx.acceptConflict":
-    "Хтось зберіг {parts} після початку роботи агента. «Все одно прийняти» замінить ці зміни.",
-  "agentx.acceptAnyway": "Все одно прийняти",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Збережено: {parts}.",
   "agentx.rejected": "Відхилено. Нічого не збережено.",
   "agentx.op.added": "додано",

@@ -34,8 +34,10 @@ export const agentExtrasZh = {
   "agentx.partConflict": "自代理以此为起点后，有人保存了它。",
   "agentx.accept": "接受",
   "agentx.reject": "拒绝",
-  "agentx.acceptConflict": "自代理开始后有人保存了{parts}。“仍要接受”会替换这些更改。",
-  "agentx.acceptAnyway": "仍要接受",
+  "agentx.acceptConflict":
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "已保存：{parts}。",
   "agentx.rejected": "已拒绝。未保存任何内容。",
   "agentx.op.added": "已添加",

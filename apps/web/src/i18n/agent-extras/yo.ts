@@ -36,8 +36,9 @@ export const agentExtrasYo = {
   "agentx.accept": "Gbà",
   "agentx.reject": "Kọ̀",
   "agentx.acceptConflict":
-    "Ẹnìkan fi {parts} pamọ́ láti ìgbà tí aṣojú náà ti bẹ̀rẹ̀. Gbà lọ́nàkọnà yóò rọ́pò àwọn àyípadà náà.",
-  "agentx.acceptAnyway": "Gbà lọ́nàkọnà",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Ti fi pamọ́: {parts}.",
   "agentx.rejected": "A kọ̀ ọ́. Kò sí ohun tí a fi pamọ́.",
   "agentx.op.added": "a fi kún",

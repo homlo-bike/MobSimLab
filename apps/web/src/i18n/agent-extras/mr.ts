@@ -36,8 +36,9 @@ export const agentExtrasMr = {
   "agentx.accept": "स्वीकारा",
   "agentx.reject": "नाकारा",
   "agentx.acceptConflict":
-    "एजंटने सुरुवात केल्यानंतर कोणीतरी {parts} जतन केले. तरीही स्वीकारल्यास ते बदल बदलले जातात.",
-  "agentx.acceptAnyway": "तरीही स्वीकारा",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "जतन केले: {parts}.",
   "agentx.rejected": "नाकारले. काहीही जतन झाले नाही.",
   "agentx.op.added": "जोडले",

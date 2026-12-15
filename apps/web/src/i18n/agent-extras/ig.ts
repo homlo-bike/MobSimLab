@@ -36,8 +36,9 @@ export const agentExtrasIg = {
   "agentx.accept": "Nabata",
   "agentx.reject": "Jụ",
   "agentx.acceptConflict":
-    "Mmadụ chekwara {parts} kemgbe onye nnọchite malitere. Nabata n'agbanyeghị na-edochi mgbanwe ndị ahụ.",
-  "agentx.acceptAnyway": "Nabata n'agbanyeghị",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Echekwara: {parts}.",
   "agentx.rejected": "A jụrụ ya. Ọ dịghị ihe echekwara.",
   "agentx.op.added": "agbakwunyere",

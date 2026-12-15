@@ -36,8 +36,9 @@ export const agentExtrasEs = {
   "agentx.accept": "Aceptar",
   "agentx.reject": "Rechazar",
   "agentx.acceptConflict":
-    "Alguien guardó {parts} desde que empezó el agente. Aceptar igualmente reemplaza esos cambios.",
-  "agentx.acceptAnyway": "Aceptar igualmente",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Guardado: {parts}.",
   "agentx.rejected": "Rechazada. No se guardó nada.",
   "agentx.op.added": "añadido",

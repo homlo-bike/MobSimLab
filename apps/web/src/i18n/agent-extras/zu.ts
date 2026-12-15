@@ -36,8 +36,9 @@ export const agentExtrasZu = {
   "agentx.accept": "Yamukela",
   "agentx.reject": "Yenqaba",
   "agentx.acceptConflict":
-    "Othile ulondoloze {parts} kusukela i-ejenti iqale. Yamukela noma kunjalo kuzongena esikhundleni salezo zinguquko.",
-  "agentx.acceptAnyway": "Yamukela noma kunjalo",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Kulondoloziwe: {parts}.",
   "agentx.rejected": "Kwenqatshiwe. Akukho okulondoloziwe.",
   "agentx.op.added": "kungeziwe",

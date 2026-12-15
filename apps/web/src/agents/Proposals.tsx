@@ -62,7 +62,8 @@ export function groupChanges(changes: Proposal["parts"][number]["changes"]) {
  * changes), in their own window. Each proposal is drawn rather than listed: per saved part, a bar of how many
  * things are added, changed and removed, and a chip for each item touched, coloured the same way. The change by
  * change list is behind a toggle. Accept saves it as the person's own change; Reject drops it. When someone saved
- * a part since the agent started from it, Accept asks first.
+ * a part since the agent started from it, Accept puts only the agent's changes onto the saved part, and says which
+ * places both changed when they clash (nothing is saved then; there is no accepting anyway).
  * Inputs: the proposals (null until loaded), why loading them failed, reloading them (after one is answered, and
  * from Try again), and closing the window.
  */
@@ -86,7 +87,7 @@ export function ProposalsWindow({
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const decide = async (id: string, how: "accept" | "reject", force = false) => {
+  const decide = async (id: string, how: "accept" | "reject") => {
     setError(null);
     setStatus(null);
     try {
@@ -98,9 +99,10 @@ export function ProposalsWindow({
           "POST",
           `/api/agents/proposals/${id}/accept`,
           csrfToken,
-          force ? { force: true } : {},
+          {},
         );
-        if (r.conflicts.length && !force) return setAsked({ id, conflicts: r.conflicts });
+        // Changes merged onto later saves unless both changed the same places: then nothing was saved.
+        if (r.conflicts.length) return setAsked({ id, conflicts: r.conflicts });
         setStatus(t("agentx.acceptDone", { parts: r.saved.map(part).join(", ") }));
       }
       setAsked(null);
@@ -233,22 +235,21 @@ export function ProposalsWindow({
             </div>
             {asked?.id === p.id && (
               <div
-                role="alertdialog"
-                aria-label={t("agentx.acceptAnyway")}
+                role="alert"
                 className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2"
               >
                 <span className="min-w-0 flex-1">
-                  {t("agentx.acceptConflict", { parts: asked.conflicts.map((c) => part(c.kind)).join(", ") })}
+                  {asked.conflicts.some((c) => c.objects?.length)
+                    ? t("agentx.acceptConflict", {
+                        parts: asked.conflicts.map((c) => part(c.kind)).join(", "),
+                        objects: asked.conflicts.flatMap((c) => c.objects ?? []).join("; "),
+                      })
+                    : t("agentx.acceptTooOld", {
+                        parts: asked.conflicts.map((c) => part(c.kind)).join(", "),
+                      })}
                 </span>
                 <button type="button" autoFocus className="btn" onClick={() => setAsked(null)}>
-                  {t("common.cancel")}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  onClick={() => void decide(p.id, "accept", true)}
-                >
-                  {t("agentx.acceptAnyway")}
+                  {t("common.close")}
                 </button>
               </div>
             )}

@@ -36,8 +36,9 @@ export const agentExtrasJa = {
   "agentx.accept": "承認",
   "agentx.reject": "却下",
   "agentx.acceptConflict":
-    "エージェントの開始後に誰かが{parts}を保存しました。「それでも承認」はその変更を置き換えます。",
-  "agentx.acceptAnyway": "それでも承認",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "保存しました：{parts}。",
   "agentx.rejected": "却下しました。何も保存されていません。",
   "agentx.op.added": "追加",

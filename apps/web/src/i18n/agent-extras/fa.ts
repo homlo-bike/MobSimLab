@@ -36,8 +36,9 @@ export const agentExtrasFa = {
   "agentx.accept": "پذیرفتن",
   "agentx.reject": "رد کردن",
   "agentx.acceptConflict":
-    "از زمانی که عامل شروع کرد، کسی {parts} را ذخیره کرده است. «به هر حال پذیرفتن» آن تغییرات را جایگزین می‌کند.",
-  "agentx.acceptAnyway": "به هر حال پذیرفتن",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "ذخیره شد: {parts}.",
   "agentx.rejected": "رد شد. چیزی ذخیره نشد.",
   "agentx.op.added": "افزوده شد",

@@ -36,8 +36,9 @@ export const agentExtrasKo = {
   "agentx.accept": "수락",
   "agentx.reject": "거절",
   "agentx.acceptConflict":
-    "에이전트가 시작한 후 누군가 {parts}을(를) 저장했습니다. 그래도 수락하면 그 변경이 대체됩니다.",
-  "agentx.acceptAnyway": "그래도 수락",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "저장됨: {parts}.",
   "agentx.rejected": "거절됨. 아무것도 저장되지 않았습니다.",
   "agentx.op.added": "추가됨",

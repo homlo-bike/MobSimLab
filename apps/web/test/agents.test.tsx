@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ConsentPage } from "../src/agents/ConsentPage";
 import { scenarioToGeoJson } from "../src/agents/scenarioLayer";
@@ -582,6 +582,66 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
     await screen.findByText("Saved: railway.");
     expect(posts).toEqual(["/api/agents/proposals/x1/accept"]);
     expect(screen.queryByText("Planner bot proposes changes to Damascus")).toBeNull();
+  });
+
+  it("says which places clash when a proposal cannot be merged onto later saves, with no accepting anyway", async () => {
+    const posts: { url: string; body: unknown }[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const json = (o: unknown) => new Response(JSON.stringify(o), { status: 200 });
+        if (init?.method === "POST") {
+          posts.push({ url, body: JSON.parse(String(init.body ?? "{}")) });
+          return json({
+            saved: [],
+            conflicts: [
+              {
+                kind: "railway",
+                version: 30,
+                savedBy: "Ann",
+                savedAt: null,
+                objects: ["stations › id 46 (Nasib) › x"],
+              },
+            ],
+          });
+        }
+        if (url.endsWith("/info")) return json({ mcpUrl: "https://x/mcp", scopes: [] });
+        if (url.endsWith("/connections")) return json({ connections: [] });
+        if (url.endsWith("/scenarios")) return json({ scenarios: [] });
+        if (url.endsWith("/offers")) return json({ offers: [] });
+        return json({
+          proposals: [
+            {
+              id: "x1",
+              clientName: "Planner bot",
+              projectName: "Syria",
+              updatedAt: "2026-12-15T10:00:00Z",
+              parts: [
+                {
+                  kind: "railway",
+                  tools: ["add_rail_station"],
+                  conflict: true,
+                  changes: [],
+                  totalChanges: 0,
+                },
+              ],
+            },
+          ],
+        });
+      }),
+    );
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Proposals from agents" }));
+    await screen.findByText("Planner bot proposes changes to Syria");
+    fireEvent.click(screen.getByRole("button", { name: "Accept" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("stations › id 46 (Nasib) › x");
+    expect(alert.textContent).toContain("Nothing was saved.");
+    expect(screen.queryByRole("button", { name: "Accept anyway" })).toBeNull();
+    expect(posts).toEqual([{ url: "/api/agents/proposals/x1/accept", body: {} }]);
+    fireEvent.click(within(alert).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("says when the proposals did not load, and loads them again on Try again and each opening", async () => {

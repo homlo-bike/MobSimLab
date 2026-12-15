@@ -36,8 +36,9 @@ export const agentExtrasIt = {
   "agentx.accept": "Accetta",
   "agentx.reject": "Rifiuta",
   "agentx.acceptConflict":
-    "Qualcuno ha salvato {parts} da quando l'agente ha iniziato. Accetta comunque sostituisce quelle modifiche.",
-  "agentx.acceptAnyway": "Accetta comunque",
+    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+  "agentx.acceptTooOld":
+    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
   "agentx.acceptDone": "Salvato: {parts}.",
   "agentx.rejected": "Rifiutata. Non è stato salvato nulla.",
   "agentx.op.added": "aggiunto",
