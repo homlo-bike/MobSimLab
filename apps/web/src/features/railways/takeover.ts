@@ -30,8 +30,26 @@ export const TAKEOVER_STATUSES = ["active", "construction", "disused", "abandone
 /** OSM railway kinds the filter offers, in its order. */
 export const TAKEOVER_KINDS = ["rail", "narrow_gauge", "light_rail", "tram", "subway"] as const;
 
-/** Purpose: a line's identity across runs of the engine: its first OSM way. */
-export const lineKey = (l: TakeoverLine): number => l.ways[0] ?? 0;
+/**
+ * Purpose: a line's identity across runs of the engine (the same OSM data gives the same key). One OSM way cut at
+ * junctions gives several lines that start with the same way, so the key comes from the line's first way and its
+ * first and last OSM edges, which no other line shares: a whole number below 2^53.
+ */
+export function lineKey(l: TakeoverLine): number {
+  const n = l.nodes;
+  const text = `${l.ways[0] ?? 0}:${n[0] ?? 0}:${n[1] ?? 0}:${n[n.length - 2] ?? 0}:${n[n.length - 1] ?? 0}`;
+  // cyrb53: two 32-bit FNV-like halves folded into 53 bits.
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
 
 /** Purpose: the track power OSM's `electrified` gives; "auto" (the mode's) when OSM does not say. */
 export function powerOf(electrified: string): Power {
@@ -44,6 +62,30 @@ export function powerOf(electrified: string): Power {
 /** Purpose: the OSM ways the drawing's tracks were taken over from. */
 export function takenWays(doc: Network): Set<number> {
   return new Set(doc.tracks.flatMap((t) => t.osm_ways ?? []));
+}
+
+/** Purpose: an OSM edge between two nodes, either way round. */
+const edge = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+
+/**
+ * Purpose: whether lines on offer are taken over already. A line is taken when a track has any of its OSM edges
+ * (node to node): one OSM way cut at junctions gives several lines, and taking one must not hide the others. A
+ * track without its OSM nodes counts its whole ways as taken. Input: the drawing. Output: the test for a line.
+ */
+export function takenTest(doc: Network): (l: TakeoverLine) => boolean {
+  const edges = new Set<string>();
+  const ways = new Set<number>();
+  for (const t of doc.tracks) {
+    const n = t.osm_source?.nodes;
+    if (n && n.length >= 2) for (let i = 0; i + 1 < n.length; i++) edges.add(edge(n[i]!, n[i + 1]!));
+    else for (const w of t.osm_ways ?? []) ways.add(w);
+  }
+  const has = (n: readonly number[] | undefined) => {
+    if (!n) return false;
+    for (let i = 0; i + 1 < n.length; i++) if (edges.has(edge(n[i]!, n[i + 1]!))) return true;
+    return false;
+  };
+  return (l) => l.ways.some((w) => ways.has(w)) || has(l.nodes) || has(l.nodes_other);
 }
 
 /** Purpose: a line's track as taken over (id, ends, corners, level and nodes still to be set by the caller). */

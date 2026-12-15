@@ -6,7 +6,7 @@ import type { MessageKey } from "../../i18n/messages";
 import type { RailEditorEngine } from "./editorEngine";
 import { RAIL_MODES } from "./modes";
 import { field, Section } from "./panelControls";
-import { lineKey, railAreaXml, summary, TAKEOVER_STATUSES, takenWays } from "./takeover";
+import { lineKey, railAreaXml, summary, TAKEOVER_STATUSES, takenTest } from "./takeover";
 import type { LonLat, Network, RailMode, TakeoverLine, TakeoverPlan } from "./types";
 
 const SOURCE = "rail-takeover";
@@ -132,12 +132,12 @@ export function TakeoverPanel({
   }, [state]);
 
   // The lines the filter keeps, without those already taken over.
-  const taken = useMemo(() => takenWays(doc), [doc]);
+  const taken = useMemo(() => takenTest(doc), [doc]);
   useEffect(() => {
     if (state !== "ready" || !engine) return;
     let alive = true;
     engine.takeoverLines(doc.origin, area, { statuses, kinds, through: places }).then(
-      (ls) => alive && setFound(ls.filter((l) => !l.ways.some((w) => taken.has(w)))),
+      (ls) => alive && setFound(ls.filter((l) => !taken(l))),
       (err: unknown) => alive && setState({ error: engineErrorText(err) }),
     );
     return () => {
