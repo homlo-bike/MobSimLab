@@ -487,6 +487,39 @@ describe("OpenStreetMap files from another server when Geofabrik cannot give the
     }
   });
 
+  it("follows Geofabrik's redirect to the dated file, but not to another server", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const dated = `${GF}/europe/cyprus-251214.osm.pbf`;
+      const fetchImpl = (async (url: string, init?: RequestInit) => {
+        expect(init?.redirect).toBe("manual");
+        if (url === cyprus.pbfUrl) return new Response(null, { status: 302, headers: { location: dated } });
+        if (url === `${cyprus.pbfUrl}.md5`)
+          return new Response(null, { status: 302, headers: { location: "cyprus-251214.osm.pbf.md5" } });
+        if (url === `${dated}.md5`)
+          return new Response(`${createHash("md5").update("PBF").digest("hex")}  x\n`, { status: 200 });
+        if (url === dated) return new Response("PBF", { status: 200 });
+        return new Response("no", { status: 404 });
+      }) as unknown as typeof fetch;
+      const got = await client(dir, fetchImpl, []).download(cyprus);
+      expect(await readFile(got.path, "utf8")).toBe("PBF");
+
+      const away = (async () =>
+        new Response(null, {
+          status: 302,
+          headers: { location: "https://elsewhere.example/cyprus.osm.pbf" },
+        })) as unknown as typeof fetch;
+      const other = await mkdtemp(join(tmpdir(), "gf-"));
+      try {
+        await expect(client(other, away, []).download(cyprus)).rejects.toThrow(/another server/);
+      } finally {
+        await rm(other, { recursive: true, force: true });
+      }
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("uses an older copy of Geofabrik's region list when Geofabrik cannot give it", async () => {
     const dir = await mkdtemp(join(tmpdir(), "gf-"));
     try {
