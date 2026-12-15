@@ -4,7 +4,7 @@ import type { Network, RailEngineLoader } from "../railways/types";
 import { dayEngineLines } from "../timetables/railPublish";
 import { DAY_TYPES, type DayTypeId, type ServiceCalendar } from "../../workspace/calendar";
 import { defaultHeights, type HeightsFetcher } from "../tables/railBuild";
-import { buildWithTerrain } from "../railways/terrainTiles";
+import { buildWithTerrain, type StreetsUnder } from "../railways/terrainTiles";
 import { lineCannotRunNotes } from "../railways/cannotRun";
 
 /** The drawn railway as the capacity run loads it. */
@@ -39,9 +39,11 @@ export function drawnProblem(railway: Network | null | undefined): DrawnProblem 
  * Purpose: build the project's railway with its terrain heights, as the Tables tab does, and give the
  * capacity run its track topology and service lines (the lines the railway tool can publish).
  * Inputs: the railway document; the engine loader and height source (tests inject them); the project's
- * preference values (running values of the lines); the project calendar, for the service of every day type.
+ * preference values (running values of the lines); the project calendar, for the service of every day type;
+ * the streets under the railway (a run on the server), so its topology has the level crossings the railway tool
+ * finds and the trains close the streets at them.
  * Output: the network, or a problem when nothing can be tested. Throws when the terrain heights did not load.
- * Side effects: loads the rail engine (WebAssembly) and fetches terrain heights.
+ * Side effects: loads the rail engine (WebAssembly) and fetches terrain heights (and street tiles).
  */
 export async function buildDrawnNetwork(
   railway: Network | null | undefined,
@@ -49,13 +51,14 @@ export async function buildDrawnNetwork(
   fetchHeights: HeightsFetcher = defaultHeights,
   values?: Readonly<Record<string, number>> | null,
   cal?: ServiceCalendar,
+  streets?: StreetsUnder,
 ): Promise<DrawnNetwork | DrawnProblem> {
   const problem = drawnProblem(railway);
   if (problem || !railway) return problem ?? "noTrack";
   const engine = await loadRail();
   try {
     // Throws when the heights did not load: the trains would run as if the line were flat.
-    const view = await buildWithTerrain(engine, railway, fetchHeights);
+    const view = await buildWithTerrain(engine, railway, fetchHeights, streets);
     if (view.counts.errors > 0) return "errors";
     const topology = JSON.stringify(engine.topology());
     const cannotRun = await lineCannotRunNotes(
