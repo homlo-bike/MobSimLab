@@ -341,6 +341,35 @@ describe("area window", () => {
     fireEvent.keyDown(document.body, { key: "Escape" });
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("closes only the list of places on Escape while it is open", async () => {
+    const onClose = vi.fn();
+    const search = vi.fn(async () => [
+      {
+        name: "Homs",
+        context: "Syria",
+        kind: "city",
+        lonLat: [36.72, 34.73] as [number, number],
+        bbox: null,
+      },
+    ]);
+    render(
+      <AreaWindow
+        initial={[damascus]}
+        estimate={async (ps) => estimateOf(ps)}
+        onSave={() => {}}
+        onClose={onClose}
+        search={search}
+      />,
+    );
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Homs" } });
+    expect(await screen.findByRole("button", { name: /Homs/ })).toBeTruthy();
+    fireEvent.keyDown(screen.getByRole("searchbox"), { key: "Escape" });
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Homs/ })).toBeNull());
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(onClose).toHaveBeenCalled();
+  });
 });
 
 describe("Project preferences, Project area", () => {

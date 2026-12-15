@@ -118,6 +118,78 @@ describe("project area polygons (large-area projects, step 1)", () => {
     expect(tiles.every((t) => t.detail === "main")).toBe(true);
   });
 
+  it("finds the same tiles as testing every tile of the box, also for odd shapes", () => {
+    // What areaTiles found before it worked row by row: each tile of the box tested on its own.
+    const byBox = (ring: [number, number][], z: number) => {
+      const [x0, y1] = tileOf([Math.min(...ring.map((p) => p[0])), Math.min(...ring.map((p) => p[1]))], z);
+      const [x1, y0] = tileOf([Math.max(...ring.map((p) => p[0])), Math.max(...ring.map((p) => p[1]))], z);
+      const out: string[] = [];
+      for (let y = y0; y <= y1; y++)
+        for (let x = x0; x <= x1; x++) if (ringMeetsBox(ring, tileBox(x, y, z))) out.push(`${x}/${y}`);
+      return out.sort();
+    };
+    let seed = 3;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (let k = 0; k < 40; k++) {
+      // A star-shaped ring with 3 to 30 corners round Homs, some sides crossing others.
+      const corners = 3 + Math.floor(rnd() * 28);
+      const ring: [number, number][] = [];
+      for (let i = 0; i < corners; i++) {
+        const a = (i / corners) * 2 * Math.PI + (k % 3 === 0 ? rnd() * 3 : 0);
+        const r = 0.005 + rnd() * 0.06;
+        ring.push([36.72 + r * Math.cos(a), 34.73 + r * Math.sin(a)]);
+      }
+      ring.push(ring[0]!);
+      const z = k % 2 ? 14 : 12;
+      const got = areaTiles([poly("a1", ring)], z)
+        .map((t) => `${t.x}/${t.y}`)
+        .sort();
+      expect(got, `ring ${k}`).toEqual(byBox(ring, z));
+    }
+  });
+
+  it("estimates a national area of 50 polygons quickly", () => {
+    // Syria, 15 Dec: a corridor round the railways (main detail) and 49 station circles (full) took 20 to 40 s.
+    const spine: [number, number][] = [
+      [36.3, 33.5],
+      [36.7, 34.7],
+      [37.1, 36.2],
+      [38.0, 35.9],
+      [40.1, 35.3],
+      [41.2, 37.0],
+    ];
+    const left: [number, number][] = [];
+    const right: [number, number][] = [];
+    for (let i = 0; i + 1 < spine.length; i++) {
+      const [a, b] = [spine[i]!, spine[i + 1]!];
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const [nx, ny] = [(-(b[1] - a[1]) / l) * 0.04, ((b[0] - a[0]) / l) * 0.04];
+      for (let k = 0; k < 25; k++) {
+        const [x, y] = [a[0] + ((b[0] - a[0]) * k) / 25, a[1] + ((b[1] - a[1]) * k) / 25];
+        left.push([x + nx, y + ny]);
+        right.push([x - nx, y - ny]);
+      }
+    }
+    const corridor = [...left, ...right.reverse()];
+    corridor.push(corridor[0]!);
+    const stations = Array.from({ length: 49 }, (_, i) => {
+      const [x, y] = [36.3 + (i % 7) * 0.7, 33.5 + Math.floor(i / 7) * 0.5];
+      const ring: [number, number][] = Array.from({ length: 24 }, (_, k) => [
+        x + 0.03 * Math.cos((k / 24) * 2 * Math.PI),
+        y + 0.025 * Math.sin((k / 24) * 2 * Math.PI),
+      ]);
+      ring.push(ring[0]!);
+      return poly(`a${i + 1}`, ring);
+    });
+    const area = [poly("a0", corridor, "main"), ...stations];
+    const t = performance.now();
+    const est = estimateArea(area, 1000, area);
+    expect(performance.now() - t).toBeLessThan(3000);
+    expect(est.tiles.full + est.tiles.main).toBe(areaTiles(area).length);
+    expect(est.tiles.full).toBeGreaterThan(500);
+    expect(est.added).toEqual({ tiles: 0, bytes: 0 });
+  });
+
   it("holds a tile at the highest detail of the polygons touching it", () => {
     const city = poly("a1", square(36.25, 33.45, 0.05), "full");
     const corridor = poly("a2", square(36.27, 33.47, 0.2), "main");
