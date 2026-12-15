@@ -117,9 +117,13 @@ describe("agent connection settings", () => {
     expect(set.body.session).toBe("account");
     expect(set.body.defaultAccess).toBe("none");
     expect(set.body.used).toEqual({ runs: 0, computeMinutes: 0 });
-    const ids = (await tool(a.token, "list_projects")).json.projects.map((p: { id: string }) => p.id);
+    const listed = (await tool(a.token, "list_projects")).json;
+    const ids = listed.projects.map((p: { id: string }) => p.id);
     expect(ids).toContain(open);
     expect(ids).not.toContain(hidden);
+    // The agent is told that the project tools stay out of reach of an account session.
+    expect(listed.note).toContain("This connection is an account session");
+    expect(listed.note).toContain("ask your person for a connection made for that project");
 
     // It reads no project's data: the project tools are not there at all.
     const no = await tool(a.token, "get_project", { project_id: open });

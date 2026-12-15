@@ -25,7 +25,7 @@ import { registerLayersTools } from "./layers.tools";
 import { registerKitsTools } from "./kits.tools";
 import { registerNoiseTools } from "./noise.tools";
 import { registerLayoutTools } from "./layout.tools";
-import { registerRailTools } from "./rail.tools";
+import { railwayDocProblems, registerRailTools } from "./rail.tools";
 import { assumptionsReport, type ReportLine } from "./report";
 import { MAX_FULL_RESULT_CHARS, type RunToolHost } from "./run.tools";
 
@@ -473,7 +473,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         "version, recorded in the project's audit trail with this agent's name, and loaded by everyone who has the " +
         "project open. If someone saved the part since base_version, nothing is saved: read it again and redo the " +
         "change. Owners and Editors of the project only. Keep the document's own fields and ids; give new objects " +
-        "ids not used yet in the document.",
+        "ids not used yet in the document. For the railway prefer its own tools (add_rail_station, " +
+        "change_rail_track…): stations and tracks added or changed here get their checks, and a station with a " +
+        "field the format does not have is refused.",
       inputSchema: {
         project_id: projectId,
         kind: z.enum(drawingKinds).describe("the part to change"),
@@ -551,6 +553,20 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
                 .map((i) => `${i.path.length ? i.path.join("/") : "(document)"}: ${i.message}`)
                 .join("; "),
           );
+        // A railway written by hand gets the checks the railway tools make of what they add (rail.tools.ts).
+        const rail =
+          a.kind === "railway"
+            ? railwayDocProblems(got?.doc ?? null, checked.data)
+            : { refused: [], warnings: [] };
+        if (rail.refused.length)
+          throw new ProjectToolError(
+            "the railway was not saved: " +
+              rail.refused.slice(0, 10).join("; ") +
+              (rail.refused.length > 10 ? `; and ${rail.refused.length - 10} more` : "") +
+              ". x and y are metres east and north of the railway's origin, not longitude and latitude; add and " +
+              "change stations and tracks with add_rail_station, change_rail_station, add_rail_track and " +
+              "change_rail_track, which place them by lonlat and check them",
+          );
         const bytes = Buffer.byteLength(JSON.stringify(checked.data));
         if (bytes > MAX_DRAWING_BYTES)
           throw new ProjectToolError(
@@ -580,6 +596,12 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           previous_version: a.base_version,
           bytes,
           updated_at: saved.updatedAt,
+          ...(rail.warnings.length
+            ? {
+                warnings: rail.warnings.slice(0, 20),
+                check: "run check_railway for the railway tool's findings on the saved railway",
+              }
+            : {}),
           note:
             agentAccess(a.project_id) === "propose"
               ? "Saved in your proposal for this project, which its person reviews and accepts or rejects in MobSimLab; you read your proposal's version from now on, others still see the saved one."

@@ -159,7 +159,13 @@ const trackFields = {
   use: z.enum(["running", "storage"]).optional(),
   bed: z.enum(["auto", "ballast", "embedded"]).optional(),
   tunnel: z.enum(["auto", "cut_and_cover", "tbm"]).optional(),
-  structure: z.enum(["auto", "elevated", "viaduct", "bridge"]).optional(),
+  structure: z
+    .enum(["auto", "elevated", "viaduct", "bridge"])
+    .optional()
+    .describe(
+      "what carries the track's elevated stretches, for the cost: it applies to the WHOLE track, all its " +
+        "stretches off the ground; a bridge, viaduct or tunnel on part of the track goes in structures instead",
+    ),
   existing: z.boolean().optional().describe("re-uses an existing tunnel, bridge or viaduct"),
   land: z.boolean().optional().describe("runs outside public roads and needs land bought"),
   mode: mode.nullable().optional(),
@@ -215,8 +221,9 @@ const trackFields = {
     .max(50)
     .optional()
     .describe(
-      "bridges, viaducts and tunnels on stretches of the track: the rail top there is the structure's, for the " +
-        "gradients and the cost; replaces them all",
+      "bridges, viaducts and tunnels on stretches of the track (from_m to to_m): the rail top there is the " +
+        "structure's, for the gradients and the cost; replaces them all. Use this, not structure, for a bridge " +
+        "on part of the track",
     ),
 };
 const via = z
@@ -393,6 +400,105 @@ const lineFields = {
       "trips from the first terminal that turn back at a station before the last one and go back the way they came, on a track trains can turn on; [] removes them",
     ),
 };
+
+/** A station as the railway document keeps it (the web app's `Station`, x and y in m from the origin). */
+const docStation = z.strictObject({
+  id: elementId,
+  name: z.string().max(120),
+  x: z.number().finite(),
+  y: z.number().finite(),
+  rotation_deg: z.number().min(-360).max(360).optional(),
+  level,
+  side_platforms: z.number().int().min(0).max(4),
+  island_platforms: z.number().int().min(0).max(6),
+  platform_length_m: z.number().min(10).max(800),
+  mode: stationFields.mode,
+  features: stationFields.features,
+  existing: z.boolean().optional(),
+  separate: z.boolean().optional(),
+  note: note.optional(),
+});
+const STATION_KEYS = Object.keys(docStation.shape);
+const xy = z.looseObject({ x: z.number().finite(), y: z.number().finite() });
+
+/**
+ * Purpose: the checks of a railway an agent writes whole or patches (edit_project_data), for the stations and
+ * tracks it adds or changes, so that a raw edit does not save what the railway tool's own tools would refuse or
+ * the rail engine cannot read: stations with fields the station format does not have, or without their position
+ * or platforms; track points and free ends without x and y; track ends at stations that are not there.
+ * Inputs: the railway the change starts from (null: never saved) and the new one (its outline already checked).
+ * Output: what refuses the change (empty: none), and warnings to give with the saved answer.
+ */
+export function railwayDocProblems(
+  before: unknown,
+  next: unknown,
+): { refused: string[]; warnings: string[] } {
+  const list = (doc: unknown, key: string): Record<string, unknown>[] => {
+    const v = doc && typeof doc === "object" ? (doc as Record<string, unknown>)[key] : undefined;
+    return Array.isArray(v) ? (v as Record<string, unknown>[]) : [];
+  };
+  const was = (key: string) => new Map(list(before, key).map((o) => [o.id, JSON.stringify(o)]));
+  const changed = (key: string) => {
+    const old = was(key);
+    return list(next, key).filter((o) => old.get(o.id) !== JSON.stringify(o));
+  };
+  const name = (what: string, o: Record<string, unknown>) =>
+    `${what} ${String(o.id)}${typeof o.name === "string" && o.name ? ` "${o.name}"` : ""}`;
+  const refused: string[] = [];
+  const warnings: string[] = [];
+  const stations = new Set(list(next, "stations").map((o) => o.id));
+  const oldStations = was("stations");
+  for (const st of changed("stations")) {
+    const extra = Object.keys(st).filter((k) => !STATION_KEYS.includes(k));
+    if (extra.length)
+      refused.push(
+        `${name("station", st)} has fields the station format does not have: ${extra.join(", ")} (a station ` +
+          `has ${STATION_KEYS.join(", ")}; put other facts in note)`,
+      );
+    const got = docStation.safeParse(
+      Object.fromEntries(Object.entries(st).filter(([k]) => STATION_KEYS.includes(k))),
+    );
+    if (!got.success)
+      refused.push(
+        `${name("station", st)}: ` +
+          got.error.issues
+            .slice(0, 5)
+            .map((i) => `${i.path.join(".") || "(station)"}: ${i.message}`)
+            .join("; "),
+      );
+  }
+  const tracks = list(next, "tracks");
+  for (const t of changed("tracks")) {
+    const problems: string[] = [];
+    const points = Array.isArray(t.points) ? (t.points as unknown[]) : [];
+    points.forEach((p, i) => {
+      if (!xy.safeParse(p).success) problems.push(`points.${i} needs x and y, m from the railway's origin`);
+    });
+    for (const end of ["start", "end"] as const) {
+      const a = t[end] as Record<string, unknown> | null | undefined;
+      if (!a || typeof a !== "object") continue;
+      if (a.type === "free" && !xy.safeParse(a).success)
+        problems.push(`${end} is a free end and needs x and y, m from the railway's origin`);
+      if (a.type === "station" && !stations.has(a.station))
+        problems.push(`${end} is at station ${String(a.station)}, which the railway does not have`);
+    }
+    if (problems.length) refused.push(`${name("track", t)}: ${problems.slice(0, 5).join("; ")}`);
+  }
+  // A station new in the railway that no track reaches: add_rail_station leaves it so too, but says to join it.
+  const reached = new Set(
+    tracks.flatMap((t) =>
+      [t.start, t.end].flatMap((a) =>
+        a && typeof a === "object" && (a as { type?: unknown }).type === "station"
+          ? [(a as { station?: unknown }).station]
+          : [],
+      ),
+    ),
+  );
+  for (const st of list(next, "stations"))
+    if (!oldStations.has(st.id) && !reached.has(st.id))
+      warnings.push(`${name("station", st)} is at no track's end yet: join it with add_rail_track`);
+  return { refused, warnings };
+}
 
 /** Purpose: a rail line's fields as the railway tool keeps them: bands and short turns in its own shape. */
 function lineAsk(a: Record<string, unknown>): Record<string, unknown> {
@@ -698,11 +804,12 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Change rail track",
       description:
         "Change a track of a project's railway: its corner points (via replaces them all), name, single or double " +
-        "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land, mode, " +
+        "track, level, power, use (running or storage), track bed, tunnel method, structure (what carries the " +
+        "whole track where it is elevated, not one stretch), existing, land, mode, " +
         "construction (new, keep, renew, upgrade or abandoned), " +
         "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
         "trains run on each track, its storage role, stretches built as one track, its bridges, viaducts and " +
-        "tunnels, and the station tracks its ends join. " +
+        "tunnels on stretches (structures, from_m to to_m), and the station tracks its ends join. " +
         "Owners and Editors.",
       inputSchema: {
         project_id: projectId,
