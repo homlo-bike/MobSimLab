@@ -241,6 +241,9 @@ export const editorsPt = {
   "rail.construction.keep": "Manter",
   "rail.construction.renew": "Renovar",
   "rail.construction.upgrade": "Modernizar",
+  "rail.construction.abandoned": "Abandonada",
+  "rail.construction.abandonedHint":
+    "Uma ferrovia existente fora de uso: nenhum trem circula nela, e ela não é verificada nem orçada.",
   "rail.construction.newHint": "Construída de raiz e orçada como construção nova.",
   "rail.construction.keepHint": "Uma ferrovia existente mantida como está: sem custo de construção.",
   "rail.construction.renewHint":

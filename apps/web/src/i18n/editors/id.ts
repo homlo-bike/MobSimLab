@@ -238,6 +238,9 @@ export const editorsId = {
   "rail.construction.keep": "Pertahankan",
   "rail.construction.renew": "Perbarui",
   "rail.construction.upgrade": "Tingkatkan",
+  "rail.construction.abandoned": "Ditinggalkan",
+  "rail.construction.abandonedHint":
+    "Jalur kereta yang ada tetapi tidak dipakai: tidak ada kereta yang melintas, dan jalur ini tidak diperiksa maupun dihitung biayanya.",
   "rail.construction.newHint": "Dibangun baru dan dihitung sebagai konstruksi baru.",
   "rail.construction.keepHint": "Jalur kereta yang ada dipertahankan apa adanya: tanpa biaya konstruksi.",
   "rail.construction.renewHint":

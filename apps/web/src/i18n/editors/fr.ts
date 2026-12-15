@@ -242,6 +242,9 @@ export const editorsFr = {
   "rail.construction.keep": "Conserver",
   "rail.construction.renew": "Renouveler",
   "rail.construction.upgrade": "Moderniser",
+  "rail.construction.abandoned": "Abandonnée",
+  "rail.construction.abandonedHint":
+    "Une voie ferrée existante hors service : aucun train n’y circule, elle n’est ni vérifiée ni chiffrée.",
   "rail.construction.newHint": "Construite à neuf et chiffrée comme construction neuve.",
   "rail.construction.keepHint":
     "Une voie ferrée existante conservée telle quelle : aucun coût de construction.",

@@ -224,6 +224,9 @@ export const editorsTr = {
   "rail.construction.keep": "Koru",
   "rail.construction.renew": "Yenile",
   "rail.construction.upgrade": "İyileştir",
+  "rail.construction.abandoned": "Terk edilmiş",
+  "rail.construction.abandonedHint":
+    "Kullanım dışı mevcut demiryolu: üzerinde tren işlemez, denetlenmez ve maliyeti hesaplanmaz.",
   "rail.construction.newHint": "Yeni yapılır ve yeni yapım olarak maliyetlendirilir.",
   "rail.construction.keepHint": "Olduğu gibi korunan mevcut demiryolu: yapım maliyeti yok.",
   "rail.construction.renewHint":

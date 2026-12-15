@@ -242,6 +242,9 @@ export const editorsDe = {
   "rail.construction.keep": "Behalten",
   "rail.construction.renew": "Erneuern",
   "rail.construction.upgrade": "Ausbauen",
+  "rail.construction.abandoned": "Stillgelegt",
+  "rail.construction.abandonedHint":
+    "Eine bestehende Bahn außer Betrieb: Es fahren keine Züge darauf, sie wird weder geprüft noch kalkuliert.",
   "rail.construction.newHint": "Neu gebaut und als Neubau gerechnet.",
   "rail.construction.keepHint": "Eine bestehende Bahn, die bleibt, wie sie ist: keine Baukosten.",
   "rail.construction.renewHint":

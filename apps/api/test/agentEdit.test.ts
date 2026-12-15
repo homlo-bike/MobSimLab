@@ -789,12 +789,18 @@ describe("railway tools", () => {
       ],
       [
         "change_rail_track",
-        { track: 3, corners: [{ lonlat: [36.3, 33.48], radius_m: 200 }], directions: ["forward", "back"] },
+        {
+          track: 3,
+          corners: [{ lonlat: [36.3, 33.48], radius_m: 200 }],
+          directions: ["forward", "back"],
+          construction: "abandoned",
+        },
         {
           action: "change_track",
           track: 3,
           corners: [{ lonlat: [36.3, 33.48], radius_m: 200 }],
           directions: ["forward", "back"],
+          construction: "abandoned",
         },
       ],
     ];

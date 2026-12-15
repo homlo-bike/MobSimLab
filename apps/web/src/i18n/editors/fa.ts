@@ -224,6 +224,9 @@ export const editorsFa = {
   "rail.construction.keep": "نگه‌داشتن",
   "rail.construction.renew": "نوسازی",
   "rail.construction.upgrade": "ارتقا",
+  "rail.construction.abandoned": "متروکه",
+  "rail.construction.abandonedHint":
+    "راه‌آهن موجودی که از کار افتاده است: هیچ قطاری روی آن نمی‌رود و نه بررسی می‌شود و نه هزینه‌ای برایش حساب می‌شود.",
   "rail.construction.newHint": "نو ساخته می‌شود و هزینه‌اش مانند ساخت جدید حساب می‌شود.",
   "rail.construction.keepHint": "راه‌آهن موجودی که همان‌طور می‌ماند: بدون هزینهٔ ساخت.",
   "rail.construction.renewHint":

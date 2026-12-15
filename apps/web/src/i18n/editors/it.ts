@@ -242,6 +242,9 @@ export const editorsIt = {
   "rail.construction.keep": "Mantieni",
   "rail.construction.renew": "Rinnova",
   "rail.construction.upgrade": "Potenzia",
+  "rail.construction.abandoned": "Abbandonata",
+  "rail.construction.abandonedHint":
+    "Una ferrovia esistente fuori servizio: nessun treno vi circola, e non è né verificata né stimata nei costi.",
   "rail.construction.newHint": "Costruita ex novo e stimata come nuova costruzione.",
   "rail.construction.keepHint": "Una ferrovia esistente mantenuta com’è: nessun costo di costruzione.",
   "rail.construction.renewHint":

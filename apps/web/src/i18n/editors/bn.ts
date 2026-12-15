@@ -238,6 +238,9 @@ export const editorsBn = {
   "rail.construction.keep": "রাখা",
   "rail.construction.renew": "নবায়ন",
   "rail.construction.upgrade": "উন্নয়ন",
+  "rail.construction.abandoned": "পরিত্যক্ত",
+  "rail.construction.abandonedHint":
+    "অব্যবহৃত বিদ্যমান রেলপথ: এতে কোনো ট্রেন চলে না, এবং এটি যাচাই বা খরচে ধরা হয় না।",
   "rail.construction.newHint": "নতুন নির্মিত, নতুন নির্মাণ হিসেবে খরচ ধরা হয়।",
   "rail.construction.keepHint": "বিদ্যমান রেলপথ যেমন আছে তেমন রাখা হয়: কোনো নির্মাণ খরচ নেই।",
   "rail.construction.renewHint":

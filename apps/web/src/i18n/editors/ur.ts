@@ -238,6 +238,9 @@ export const editorsUr = {
   "rail.construction.keep": "برقرار رکھیں",
   "rail.construction.renew": "تجدید",
   "rail.construction.upgrade": "اپ گریڈ",
+  "rail.construction.abandoned": "متروک",
+  "rail.construction.abandonedHint":
+    "استعمال سے باہر موجودہ ریلوے: اس پر کوئی ٹرین نہیں چلتی، اور نہ اس کی جانچ ہوتی ہے نہ لاگت شمار ہوتی ہے۔",
   "rail.construction.newHint": "نیا بنایا جاتا ہے اور نئی تعمیر کے طور پر لاگت شمار ہوتی ہے۔",
   "rail.construction.keepHint": "موجودہ ریلوے جیسی ہے ویسی رکھی جاتی ہے: کوئی تعمیراتی لاگت نہیں۔",
   "rail.construction.renewHint":

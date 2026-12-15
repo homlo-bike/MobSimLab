@@ -260,6 +260,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         "existing",
         "corridors",
         "connections",
+        "abandoned",
     ] {
         ly.out.insert(k.into(), String::new());
     }
@@ -972,10 +973,27 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         }));
     }
 
+    // Abandoned tracks: their centre line only.
+    for (_, g) in &dz.abandoned {
+        if g.length >= 0.1 {
+            ly.line(
+                "abandoned",
+                &g.centre.iter().map(|q| q.p).collect::<Vec<_>>(),
+                json!({"kind": "track", "ref": g.id}),
+            );
+        }
+    }
+
     // Edit handles.
     let mut handles = Vec::new();
-    for g in &dz.tracks {
-        let Some(t) = dz.doc_track(g.id) else {
+    let abandoned = dz.abandoned.iter().map(|(t, g)| (g, Some(t)));
+    for (g, t) in dz
+        .tracks
+        .iter()
+        .map(|g| (g, dz.doc_track(g.id)))
+        .chain(abandoned)
+    {
+        let Some(t) = t else {
             continue;
         };
         for (i, v) in g.verts.iter().enumerate() {
@@ -1374,6 +1392,26 @@ mod tests {
     use crate::design::build;
     use crate::params::RailMode;
     use crate::sample::sample;
+
+    #[test]
+    fn an_abandoned_track_is_drawn_on_its_own_layer_with_its_handles() {
+        let mut net = sample(RailMode::Tram, 7.0, 50.9);
+        for t in net.tracks.iter_mut().filter(|t| t.id == 7) {
+            t.existing_track = Some(crate::model::ExistingTrack::Abandoned);
+        }
+        let v = view(&build(&net, None));
+        let drawn = v["layers"]["abandoned"]["features"].as_array().unwrap();
+        assert_eq!(drawn.len(), 1);
+        assert_eq!(drawn[0]["properties"]["ref"], 7);
+        assert!(!v["tracks"].as_array().unwrap().iter().any(|t| t["id"] == 7));
+        assert!(v["handles"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|h| h["track"] == 7));
+        let corridors = v["layers"]["corridors"]["features"].as_array().unwrap();
+        assert!(!corridors.iter().any(|f| f["properties"]["ref"] == 7));
+    }
 
     #[test]
     fn a_view_drawn_from_kept_coordinates_is_the_same_text() {

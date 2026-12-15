@@ -253,12 +253,15 @@ export const editorsEn = {
   "rail.construction.keep": "Keep",
   "rail.construction.renew": "Renew",
   "rail.construction.upgrade": "Upgrade",
+  "rail.construction.abandoned": "Abandoned",
   "rail.construction.newHint": "Built new and costed as new construction.",
   "rail.construction.keepHint": "An existing railway kept as it is: no construction cost.",
   "rail.construction.renewHint":
     "An existing railway renewed like for like: new rails, sleepers and ballast; its structures refurbished.",
   "rail.construction.upgradeHint":
     "An existing railway upgraded: stronger formation and eased curves, new track, signalling and power; its structures refurbished.",
+  "rail.construction.abandonedHint":
+    "An existing railway out of use: no trains run on it, and it is not checked or costed.",
   "rail.existingStation": "In an existing structure",
   "rail.existingStationHint":
     "The station box or hall already exists and is costed as refurbished and fitted out.",

@@ -240,6 +240,9 @@ export const editorsSw = {
   "rail.construction.keep": "Hifadhi",
   "rail.construction.renew": "Fanya upya",
   "rail.construction.upgrade": "Boresha",
+  "rail.construction.abandoned": "Iliyotelekezwa",
+  "rail.construction.abandonedHint":
+    "Reli iliyopo isiyotumika: hakuna treni zinazopita juu yake, na haikaguliwi wala kugharimiwa.",
   "rail.construction.newHint": "Hujengwa upya na gharama yake huhesabiwa kama ujenzi mpya.",
   "rail.construction.keepHint": "Reli iliyopo inayobaki kama ilivyo: hakuna gharama ya ujenzi.",
   "rail.construction.renewHint":

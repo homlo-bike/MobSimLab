@@ -240,6 +240,9 @@ export const editorsTe = {
   "rail.construction.keep": "అలాగే ఉంచు",
   "rail.construction.renew": "పునరుద్ధరించు",
   "rail.construction.upgrade": "మెరుగుపరచు",
+  "rail.construction.abandoned": "వదిలివేసినది",
+  "rail.construction.abandonedHint":
+    "వాడుకలో లేని ఉన్న రైలుమార్గం: దానిపై రైళ్లు నడవవు, దాన్ని తనిఖీ చేయరు, ఖర్చు లెక్కించరు.",
   "rail.construction.newHint": "కొత్తగా నిర్మించి, కొత్త నిర్మాణంగా ఖర్చు లెక్కిస్తారు.",
   "rail.construction.keepHint": "ఉన్న రైలుమార్గం అలాగే ఉంచబడుతుంది: నిర్మాణ ఖర్చు లేదు.",
   "rail.construction.renewHint":
