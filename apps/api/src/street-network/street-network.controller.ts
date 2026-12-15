@@ -24,8 +24,8 @@ import { Requires } from "../iam/requires";
 import { NoStoreOnError } from "./no-store-on-error";
 import { EMPTY_OSM_XML, StreetNetworkService, TILE_ZOOM } from "./street-network.service";
 import { type Bbox, MAX_WATER_SPAN_DEG } from "./water";
-import { buildingClashes, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
-import type { BuildingFootprint } from "./street-network.service";
+import { type ClashItem, clashBody, MAX_TILES, NEAR_M, TOUCH_M, tilesFor } from "./building-clashes";
+import { type ClashAnswer, ClashStoppedError, clashKey, startClashThread } from "./clash-runs";
 import { ApiDoc, ApiTag } from "../openapi/doc";
 
 /**
@@ -324,32 +324,64 @@ export class StreetNetworkController {
     @Body() body: unknown,
     @Query("project") project: string | undefined,
     @Req() req: MslRequest,
-  ) {
+    @Res({ passthrough: true })
+    res?: { on(event: "close", f: () => void): unknown; writableFinished?: boolean },
+  ): Promise<ClashAnswer> {
     const parsed = clashBody.safeParse(body);
     if (!parsed.success) throw new BadRequestException(z.prettifyError(parsed.error));
     const { items } = parsed.data;
     const near = parsed.data.near_m ?? NEAR_M;
     const projectId = await this.gate?.readable(req, project);
-    const all = tilesFor(items, near + TOUCH_M);
-    const tiles = all.slice(0, MAX_TILES);
-    const buildings: BuildingFootprint[] = [];
+    // Stopped for this caller when it hangs up; the check itself goes on while others wait for it.
+    const ended = new AbortController();
+    res?.on("close", () => {
+      if (!res.writableFinished) ended.abort();
+    });
     try {
-      // A few tiles at a time: uncached tiles each cost an Overpass request.
-      for (let i = 0; i < tiles.length; i += 6)
-        await Promise.all(
-          tiles.slice(i, i + 6).map(async (key) => {
-            const [x, y] = key.split("/").map(Number) as [number, number];
-            if (await this.main(projectId, x, y)) return;
-            const json = await this.streets.buildingTile(x, y, projectId);
-            buildings.push(...(JSON.parse(json) as { buildings: BuildingFootprint[] }).buildings);
-          }),
-        );
+      return await this.streets.clashes.get(
+        clashKey(projectId, items, near),
+        (stop) => this.workOutClashes(items, near, projectId, stop),
+        ended.signal,
+      );
     } catch (e) {
       if (e instanceof OverpassError)
         throw new HttpException("OpenStreetMap buildings are unavailable right now", e.status);
       throw e;
     }
-    return { ...buildingClashes(items, buildings, near), truncated: all.length > tiles.length };
+  }
+
+  /**
+   * Purpose: read the building tiles under the items and check them in a thread of its own (clash-runs.ts), so
+   * the main thread stays free for other requests. Stops reading when `stop` is aborted.
+   */
+  private async workOutClashes(
+    items: readonly ClashItem[],
+    near: number,
+    projectId: string | undefined,
+    stop: AbortSignal,
+  ): Promise<ClashAnswer> {
+    const all = tilesFor(items, near + TOUCH_M);
+    const tiles = all.slice(0, MAX_TILES);
+    const thread = startClashThread(items, near);
+    const end = () => thread.stop();
+    stop.addEventListener("abort", end, { once: true });
+    try {
+      // A few tiles at a time: uncached tiles each cost an Overpass request.
+      for (let i = 0; i < tiles.length; i += 6) {
+        if (stop.aborted) throw new ClashStoppedError("the building check was stopped");
+        await Promise.all(
+          tiles.slice(i, i + 6).map(async (key) => {
+            const [x, y] = key.split("/").map(Number) as [number, number];
+            if (await this.main(projectId, x, y)) return;
+            thread.add(await this.streets.buildingTile(x, y, projectId));
+          }),
+        );
+      }
+      return { ...(await thread.finish()), truncated: all.length > tiles.length };
+    } finally {
+      stop.removeEventListener("abort", end);
+      thread.stop();
+    }
   }
 
   /**

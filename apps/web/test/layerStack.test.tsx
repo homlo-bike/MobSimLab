@@ -9,7 +9,7 @@ import { isOn, layerRows, opacityOf, orderRows, ownerOf, switchesOf, withRow } f
 import { markBasemap } from "../src/map/mapLayers";
 import type { RailView } from "../src/features/railways/types";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
-import { clashItems, gradeOfOrder, serviceStreets } from "../src/workspace/HelperLayers";
+import { clashItems, gradeOfOrder, HelperLayers, serviceStreets } from "../src/workspace/HelperLayers";
 import {
   DEFAULT_HELPER_COLORS,
   helperColorsFrom,
@@ -379,6 +379,44 @@ describe("helper layers", () => {
     ]);
     // Via points are not stops.
     expect(items[5]!.coords).toEqual([[8.6, 47.4]]);
+  });
+
+  it("asks for one building check at a time, cancelling the one for a network no longer shown", async () => {
+    vi.useFakeTimers();
+    try {
+      const asked: { signal?: AbortSignal; settle: () => void }[] = [];
+      const check = vi.fn(
+        (_body: unknown, signal?: AbortSignal) =>
+          new Promise<never>((_, reject) => {
+            const settle = () => reject(new Error("aborted"));
+            signal?.addEventListener("abort", settle);
+            asked.push({ signal, settle });
+          }),
+      );
+      const moved = {
+        ...bus,
+        view: { ...bus.view, points: [{ kind: "stop", lonlat: [8.7, 47.5] }] },
+      } as unknown as SavedStreetLine;
+      const props = {
+        map: null,
+        buildings: true,
+        streets: false,
+        railway: null,
+        colors: DEFAULT_HELPER_COLORS,
+        checkBuildings: check,
+      };
+      const { rerender } = render(<HelperLayers {...props} streetLines={[bus]} />);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(check).toHaveBeenCalledTimes(1);
+      rerender(<HelperLayers {...props} streetLines={[moved]} />);
+      // The first answer is no longer wanted: its request is cancelled before the next is sent.
+      expect(asked[0]!.signal?.aborted).toBe(true);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(check).toHaveBeenCalledTimes(2);
+      expect(asked[1]!.signal?.aborted).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("keeps the project's helper colours, and only those changed", () => {

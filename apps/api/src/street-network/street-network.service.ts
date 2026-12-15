@@ -6,6 +6,7 @@ import { Waiting } from "../gateway/waiting";
 import { GeodataReader } from "../geodata/geodata-reader";
 import { type Bbox, waterQuery, waterShapes } from "./water";
 import { crossingsQuery, waterCrossings } from "./water-crossings";
+import { ClashRuns } from "./clash-runs";
 
 /** Street tiles use this web-mercator zoom: about 2.4 km × 2.4 km at the equator, 1.5 km at 50° N. */
 export const TILE_ZOOM = 14;
@@ -501,6 +502,8 @@ export class StreetNetworkService {
   private readonly waiting = new Waiting();
   /** Project keys in `cache` that came from the project's data cache (fetched live before), not its import. */
   private readonly fromCache = new Set<string>();
+  /** The "Buildings near infrastructure" checks under way and their answers (clash-runs.ts). */
+  readonly clashes = new ClashRuns();
 
   constructor(
     private readonly overpass: OverpassClient,
@@ -702,6 +705,7 @@ export class StreetNetworkService {
 
   /** Purpose: forget what was cached from a project's import (called when the import changes). */
   forgetProject(projectId: string): void {
+    this.clashes.forgetProject(projectId);
     for (const k of [...this.cache.keys()])
       if (k.startsWith(`${projectId}:`)) {
         this.cache.delete(k);

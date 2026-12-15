@@ -230,6 +230,54 @@ export interface ClashFeature {
   geometry: { type: "Polygon"; coordinates: LonLat[][] };
 }
 
+/** Buildings checked one batch at a time (each tile's as it is read), and the answer once all are in. */
+export interface ClashCollector {
+  add(buildings: Iterable<BuildingFootprint>): void;
+  result(): { type: "FeatureCollection"; features: ClashFeature[] };
+}
+
+/**
+ * Purpose: check buildings against the items batch by batch, so a thread can work through each tile as it comes
+ * in instead of holding every building of a long railway at once.
+ * Inputs: the items and the near distance in metres. Output: the collector; a building seen in an earlier batch
+ * (read from two tiles) is counted once.
+ */
+export function clashCollector(items: readonly ClashItem[], near_m = NEAR_M): ClashCollector {
+  const grid = indexSegments(items);
+  const seen = new Set<string>();
+  const features: ClashFeature[] = [];
+  return {
+    add(buildings) {
+      for (const bld of buildings) {
+        if (seen.has(bld.id) || bld.ring.length < 4) continue;
+        seen.add(bld.id);
+        const ring = bld.ring as LonLat[];
+        let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const [x, y] of ring) {
+          w = Math.min(w, x);
+          e = Math.max(e, x);
+          s = Math.min(s, y);
+          n = Math.max(n, y);
+        }
+        const dLat = near_m / M_PER_DEG;
+        const dLon = dLat / Math.max(0.01, Math.cos((s * Math.PI) / 180));
+        const near = new Set<Seg>();
+        for (let x = Math.floor((w - dLon) / CELL); x <= Math.floor((e + dLon) / CELL); x++)
+          for (let y = Math.floor((s - dLat) / CELL); y <= Math.floor((n + dLat) / CELL); y++)
+            for (const sg of grid.get(`${x}/${y}`) ?? []) near.add(sg);
+        const clash = clashOf(ring, [...near], near_m);
+        if (clash)
+          features.push({
+            type: "Feature",
+            properties: { id: bld.id, clash },
+            geometry: { type: "Polygon", coordinates: [ring] },
+          });
+      }
+    },
+    result: () => ({ type: "FeatureCollection", features }),
+  };
+}
+
 /**
  * Purpose: the buildings that meet the items, as a GeoJSON FeatureCollection with `clash` on each.
  * Inputs: the items, the buildings read for their tiles (duplicates across tiles are counted once), and the near
@@ -240,33 +288,7 @@ export function buildingClashes(
   buildings: Iterable<BuildingFootprint>,
   near_m = NEAR_M,
 ): { type: "FeatureCollection"; features: ClashFeature[] } {
-  const grid = indexSegments(items);
-  const seen = new Set<string>();
-  const features: ClashFeature[] = [];
-  for (const bld of buildings) {
-    if (seen.has(bld.id) || bld.ring.length < 4) continue;
-    seen.add(bld.id);
-    const ring = bld.ring as LonLat[];
-    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
-    for (const [x, y] of ring) {
-      w = Math.min(w, x);
-      e = Math.max(e, x);
-      s = Math.min(s, y);
-      n = Math.max(n, y);
-    }
-    const dLat = near_m / M_PER_DEG;
-    const dLon = dLat / Math.max(0.01, Math.cos((s * Math.PI) / 180));
-    const near = new Set<Seg>();
-    for (let x = Math.floor((w - dLon) / CELL); x <= Math.floor((e + dLon) / CELL); x++)
-      for (let y = Math.floor((s - dLat) / CELL); y <= Math.floor((n + dLat) / CELL); y++)
-        for (const sg of grid.get(`${x}/${y}`) ?? []) near.add(sg);
-    const clash = clashOf(ring, [...near], near_m);
-    if (clash)
-      features.push({
-        type: "Feature",
-        properties: { id: bld.id, clash },
-        geometry: { type: "Polygon", coordinates: [ring] },
-      });
-  }
-  return { type: "FeatureCollection", features };
+  const c = clashCollector(items, near_m);
+  c.add(buildings);
+  return c.result();
 }

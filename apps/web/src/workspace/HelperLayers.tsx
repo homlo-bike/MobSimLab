@@ -195,7 +195,7 @@ export function HelperLayers({
   railway: Network | null;
   streetLines: readonly SavedStreetLine[];
   colors: Record<HelperColor, string>;
-  checkBuildings: ((body: { items: ClashItem[] }) => Promise<BuildingClashes>) | null;
+  checkBuildings: ((body: { items: ClashItem[] }, signal?: AbortSignal) => Promise<BuildingClashes>) | null;
   loadRail?: RailEngineLoader;
 }) {
   const { t } = useI18n();
@@ -265,6 +265,9 @@ export function HelperLayers({
   );
   const [result, setResult] = useState<BuildingClashes | null>(null);
   const had = useRef(false);
+  // The check asked last: a new one is asked only once it has ended, so the API never works on two at once for
+  // this map (a long railway takes a while, and the railway can change meanwhile).
+  const asking = useRef<Promise<void>>(Promise.resolve());
   const source = t("layers.buildings.source");
   useEffect(() => {
     if (!buildings || !checkBuildings) {
@@ -278,33 +281,42 @@ export function HelperLayers({
       return;
     }
     let live = true;
+    const cancel = new AbortController();
     const timer = setTimeout(() => {
-      say.current("system", source, t("layers.buildings.checking"));
-      checkBuildings({ items }).then(
-        (r) => {
-          if (!live) return;
-          had.current = true;
-          setResult(r);
-          const n = (c: string) => r.features.filter((f) => f.properties.clash === c).length;
-          say.current(
-            "system",
-            source,
-            t("layers.buildings.done", {
-              through: n("through"),
-              touching: n("touching"),
-              under: n("under"),
-              near: n("near"),
-            }),
-          );
-          if (r.truncated) say.current("warning", source, t("layers.buildings.partly"));
-        },
-        (e) =>
-          live && say.current("error", source, t("layers.buildings.failed", { error: engineErrorText(e) })),
-      );
+      asking.current = asking.current.then(() => {
+        // The network changed again while the check before was still being answered: only the newest is asked.
+        if (!live) return;
+        say.current("system", source, t("layers.buildings.checking"));
+        return checkBuildings({ items }, cancel.signal).then(
+          (r) => {
+            if (!live) return;
+            had.current = true;
+            setResult(r);
+            const n = (c: string) => r.features.filter((f) => f.properties.clash === c).length;
+            say.current(
+              "system",
+              source,
+              t("layers.buildings.done", {
+                through: n("through"),
+                touching: n("touching"),
+                under: n("under"),
+                near: n("near"),
+              }),
+            );
+            if (r.truncated) say.current("warning", source, t("layers.buildings.partly"));
+          },
+          (e) => {
+            if (live)
+              say.current("error", source, t("layers.buildings.failed", { error: engineErrorText(e) }));
+          },
+        );
+      });
     }, ASK_DELAY_MS);
     return () => {
       live = false;
       clearTimeout(timer);
+      // An answer for a network that is no longer shown is not waited for.
+      cancel.abort();
     };
     // `t` and `source` follow the language, which does not ask again.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the language does not ask the API again

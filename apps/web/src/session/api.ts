@@ -75,19 +75,22 @@ export async function fetchMe(): Promise<Me> {
 
 /**
  * Purpose: send a state-changing request with the session's CSRF token.
- * Inputs: method, path, CSRF token, optional JSON body. Output: parsed JSON response.
+ * Inputs: method, path, CSRF token, optional JSON body, and a signal that cancels the request. Output: parsed JSON
+ * response.
  */
 export async function send<T>(
   method: "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
   csrfToken: string,
   body?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const res = await fetch(path, {
     method,
     credentials: "same-origin",
     headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken },
     body: body === undefined ? undefined : JSON.stringify(body),
+    signal,
   });
   if (!res.ok) throw await apiError(res, `${method} ${path}`);
   return (await res.json()) as T;
