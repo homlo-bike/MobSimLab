@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Deutsch: messages of the other projects shown as read-only map layers. */
-export const otherProjectsDe: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsDe: OtherProjectsMessages = {
   "otherProjects.tag": "Anderes Projekt",
   "otherProjects.unnamed": "Anderes Projekt",
   "otherProjects.add": "Ein anderes Projekt zeigen…",
@@ -16,7 +16,11 @@ export const otherProjectsDe: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Schließen",
   "otherProjects.full": "Höchstens {n} andere Projekte können gezeigt werden.",
   "otherProjects.snapshot": "Momentaufnahme vom {date}:",
-  "otherProjects.counts": "{lines} Linien, {stops} Haltestellen, {stations} Bahnhöfe, {depots} Betriebshöfe.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} Linien",
+  "otherProjects.count.stops.other": "{count} Haltestellen",
+  "otherProjects.count.stations.other": "{count} Bahnhöfe",
+  "otherProjects.count.depots.other": "{count} Betriebshöfe",
   "otherProjects.readOnly":
     "Schreibgeschützt. Klicken Sie auf eine Linie, Haltestelle, einen Bahnhof, Betriebshof oder ein Gleis, um zu sehen, was es ist. Neue Haltestellen und Bahnhöfe rasten an seinen Haltestellen und Bahnhöfen ein.",
   "otherProjects.show": "Zeigen",

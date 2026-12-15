@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Русский: messages of the other projects shown as read-only map layers. */
-export const otherProjectsRu: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsRu: OtherProjectsMessages = {
   "otherProjects.tag": "Другой проект",
   "otherProjects.unnamed": "Другой проект",
   "otherProjects.add": "Показать другой проект…",
@@ -16,7 +16,11 @@ export const otherProjectsRu: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Закрыть",
   "otherProjects.full": "Можно показать не более {n} других проектов.",
   "otherProjects.snapshot": "Снимок от {date}:",
-  "otherProjects.counts": "Линии: {lines}, остановки: {stops}, станции: {stations}, депо: {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Линии: {count}",
+  "otherProjects.count.stops.other": "остановки: {count}",
+  "otherProjects.count.stations.other": "станции: {count}",
+  "otherProjects.count.depots.other": "депо: {count}",
   "otherProjects.readOnly":
     "Только для чтения. Нажмите на линию, остановку, станцию, депо или путь, чтобы узнать, что это. Новые остановки и станции притягиваются к его остановкам и станциям.",
   "otherProjects.show": "Показать",

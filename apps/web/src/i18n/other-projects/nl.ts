@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Nederlands: messages of the other projects shown as read-only map layers. */
-export const otherProjectsNl: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsNl: OtherProjectsMessages = {
   "otherProjects.tag": "Ander project",
   "otherProjects.unnamed": "Ander project",
   "otherProjects.add": "Een ander project tonen…",
@@ -16,7 +16,11 @@ export const otherProjectsNl: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Sluiten",
   "otherProjects.full": "Er kunnen hoogstens {n} andere projecten worden getoond.",
   "otherProjects.snapshot": "Momentopname van {date}:",
-  "otherProjects.counts": "{lines} lijnen, {stops} haltes, {stations} stations, {depots} remises.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} lijnen",
+  "otherProjects.count.stops.other": "{count} haltes",
+  "otherProjects.count.stations.other": "{count} stations",
+  "otherProjects.count.depots.other": "{count} remises",
   "otherProjects.readOnly":
     "Alleen-lezen. Klik op een lijn, halte, station, remise of spoor om te zien wat het is. Nieuwe haltes en stations klikken vast aan de haltes en stations ervan.",
   "otherProjects.show": "Tonen",

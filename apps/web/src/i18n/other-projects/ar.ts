@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** العربية: messages of the other projects shown as read-only map layers. */
-export const otherProjectsAr: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsAr: OtherProjectsMessages = {
   "otherProjects.tag": "مشروع آخر",
   "otherProjects.unnamed": "مشروع آخر",
   "otherProjects.add": "عرض مشروع آخر…",
@@ -16,7 +16,11 @@ export const otherProjectsAr: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "إغلاق",
   "otherProjects.full": "يمكن عرض {n} مشاريع أخرى على الأكثر.",
   "otherProjects.snapshot": "لقطة بتاريخ {date}:",
-  "otherProjects.counts": "{lines} خطوط، {stops} مواقف، {stations} محطات، {depots} مستودعات.",
+  "otherProjects.counts": "{lines}، {stops}، {stations}، {depots}.",
+  "otherProjects.count.lines.other": "{count} خطوط",
+  "otherProjects.count.stops.other": "{count} مواقف",
+  "otherProjects.count.stations.other": "{count} محطات",
+  "otherProjects.count.depots.other": "{count} مستودعات",
   "otherProjects.readOnly":
     "للقراءة فقط. انقر خطًا أو موقفًا أو محطة أو مستودعًا أو سكة لترى ما هو. المواقف والمحطات الجديدة تلتصق بمواقفه ومحطاته.",
   "otherProjects.show": "عرض",

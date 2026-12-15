@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** తెలుగు: messages of the other projects shown as read-only map layers. */
-export const otherProjectsTe: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsTe: OtherProjectsMessages = {
   "otherProjects.tag": "మరో ప్రాజెక్ట్",
   "otherProjects.unnamed": "మరో ప్రాజెక్ట్",
   "otherProjects.add": "మరో ప్రాజెక్ట్ చూపించు…",
@@ -16,7 +16,11 @@ export const otherProjectsTe: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "మూసివేయి",
   "otherProjects.full": "గరిష్టంగా {n} ఇతర ప్రాజెక్ట్‌లను చూపించవచ్చు.",
   "otherProjects.snapshot": "{date} స్నాప్‌షాట్:",
-  "otherProjects.counts": "{lines} లైన్లు, {stops} స్టాప్‌లు, {stations} స్టేషన్లు, {depots} డిపోలు.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} లైన్లు",
+  "otherProjects.count.stops.other": "{count} స్టాప్‌లు",
+  "otherProjects.count.stations.other": "{count} స్టేషన్లు",
+  "otherProjects.count.depots.other": "{count} డిపోలు",
   "otherProjects.readOnly":
     "చదవడానికి మాత్రమే. లైన్, స్టాప్, స్టేషన్, డిపో లేదా ట్రాక్‌పై క్లిక్ చేసి అది ఏమిటో చూడండి. కొత్త స్టాప్‌లు, స్టేషన్లు దీని స్టాప్‌లకు, స్టేషన్లకు అతుక్కుంటాయి.",
   "otherProjects.show": "చూపించు",

@@ -40,7 +40,7 @@ export function useOtherProjectRows({
   doc: OtherProjectsDoc | null;
   onDoc?: (next: OtherProjectsDoc) => void;
 }): ProjectLayerRows {
-  const { t, language } = useI18n();
+  const { t, tn, language } = useI18n();
   const layers = doc?.layers ?? NO_LAYERS;
   // The project being snapshotted now (added or refreshed), and the last thing that went wrong, by project
   // (`""` for the picker).
@@ -136,10 +136,10 @@ export function useOtherProjectRows({
           <p className="m-0 text-slate-600">
             {t("otherProjects.snapshot", { date })}{" "}
             {t("otherProjects.counts", {
-              lines: c.lines,
-              stops: c.stops,
-              stations: c.stations,
-              depots: c.depots,
+              lines: tn("otherProjects.count.lines", c.lines),
+              stops: tn("otherProjects.count.stops", c.stops),
+              stations: tn("otherProjects.count.stations", c.stations),
+              depots: tn("otherProjects.count.depots", c.depots),
             })}
           </p>
           <p className="m-0 text-slate-500">{t("otherProjects.readOnly")}</p>
@@ -200,7 +200,7 @@ export function useOtherProjectRows({
 
     const rows = layers.map((l) => ({ id: l.projectId, name: l.name }));
     return { rows, settings, footer };
-  }, [layers, editable, busy, errors, language, t, api, projectId, snapshot, setShown, remove]);
+  }, [layers, editable, busy, errors, language, t, tn, api, projectId, snapshot, setShown, remove]);
 }
 
 /**

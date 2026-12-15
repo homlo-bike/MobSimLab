@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Português: messages of the other projects shown as read-only map layers. */
-export const otherProjectsPt: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsPt: OtherProjectsMessages = {
   "otherProjects.tag": "Outro projeto",
   "otherProjects.unnamed": "Outro projeto",
   "otherProjects.add": "Mostrar outro projeto…",
@@ -16,7 +16,11 @@ export const otherProjectsPt: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Fechar",
   "otherProjects.full": "Podem ser mostrados no máximo {n} outros projetos.",
   "otherProjects.snapshot": "Instantâneo de {date}:",
-  "otherProjects.counts": "{lines} linhas, {stops} paragens, {stations} estações, {depots} garagens.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} linhas",
+  "otherProjects.count.stops.other": "{count} paragens",
+  "otherProjects.count.stations.other": "{count} estações",
+  "otherProjects.count.depots.other": "{count} garagens",
   "otherProjects.readOnly":
     "Só de leitura. Clique numa linha, paragem, estação, garagem ou via para ver o que é. As novas paragens e estações encaixam nas suas paragens e estações.",
   "otherProjects.show": "Mostrar",

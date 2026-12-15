@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Tiếng Việt: messages of the other projects shown as read-only map layers. */
-export const otherProjectsVi: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsVi: OtherProjectsMessages = {
   "otherProjects.tag": "Dự án khác",
   "otherProjects.unnamed": "Dự án khác",
   "otherProjects.add": "Hiển thị một dự án khác…",
@@ -16,7 +16,11 @@ export const otherProjectsVi: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Đóng",
   "otherProjects.full": "Có thể hiển thị tối đa {n} dự án khác.",
   "otherProjects.snapshot": "Ảnh chụp ngày {date}:",
-  "otherProjects.counts": "{lines} tuyến, {stops} điểm dừng, {stations} ga, {depots} bãi xe.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} tuyến",
+  "otherProjects.count.stops.other": "{count} điểm dừng",
+  "otherProjects.count.stations.other": "{count} ga",
+  "otherProjects.count.depots.other": "{count} bãi xe",
   "otherProjects.readOnly":
     "Chỉ đọc. Nhấp vào tuyến, điểm dừng, ga, bãi xe hoặc đường ray để xem đó là gì. Điểm dừng và ga mới sẽ bám vào điểm dừng và ga của nó.",
   "otherProjects.show": "Hiển thị",

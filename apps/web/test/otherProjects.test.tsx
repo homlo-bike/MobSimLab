@@ -357,6 +357,24 @@ describe("picking other projects", () => {
     expect(onDoc).toHaveBeenLastCalledWith({ layers: [] });
   });
 
+  it("counts what the snapshot holds, one and more in the right form", () => {
+    // Damascus bug log 11:59Z: a railway of one station read "0 lines, 0 stops, 1 stations, 0 depots".
+    const api = { list: vi.fn(), get: vi.fn(), drawings: vi.fn() };
+    const station = {
+      type: "Feature" as const,
+      properties: { kind: "station" as const, name: "Damascus Kadam" },
+      geometry: { type: "Point" as const, coordinates: [36.28, 33.48] as [number, number] },
+    };
+    const railOnly = layer({ snapshot: { lines: [], stops: [station], depots: [], tracks: [] } });
+    render(<Panel doc={{ layers: [railOnly] }} api={api as never} />);
+    fireEvent.click(screen.getByRole("button", { name: "Settings of Syria rail" }));
+    expect(screen.getByText(/0 lines, 0 stops, 1 station, 0 depots\./)).toBeTruthy();
+    cleanup();
+    render(<Panel doc={{ layers: [layer()] }} api={api as never} />);
+    fireEvent.click(screen.getByRole("button", { name: "Settings of Syria rail" }));
+    expect(screen.getByText(/2 lines, 4 stops, 1 station, 1 depot\./)).toBeTruthy();
+  });
+
   it("shows the layers to members who cannot edit, without changing them", () => {
     const api = { list: vi.fn(), get: vi.fn(), drawings: vi.fn() };
     render(<Panel doc={{ layers: [layer()] }} api={api as never} />);

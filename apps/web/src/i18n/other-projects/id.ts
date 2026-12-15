@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Bahasa Indonesia: messages of the other projects shown as read-only map layers. */
-export const otherProjectsId: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsId: OtherProjectsMessages = {
   "otherProjects.tag": "Proyek lain",
   "otherProjects.unnamed": "Proyek lain",
   "otherProjects.add": "Tampilkan proyek lain…",
@@ -16,7 +16,11 @@ export const otherProjectsId: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Tutup",
   "otherProjects.full": "Paling banyak {n} proyek lain dapat ditampilkan.",
   "otherProjects.snapshot": "Cuplikan tanggal {date}:",
-  "otherProjects.counts": "{lines} jalur, {stops} halte, {stations} stasiun, {depots} depo.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} jalur",
+  "otherProjects.count.stops.other": "{count} halte",
+  "otherProjects.count.stations.other": "{count} stasiun",
+  "otherProjects.count.depots.other": "{count} depo",
   "otherProjects.readOnly":
     "Baca-saja. Klik jalur, halte, stasiun, depo, atau rel untuk melihat apa itu. Halte dan stasiun baru menempel ke halte dan stasiunnya.",
   "otherProjects.show": "Tampilkan",

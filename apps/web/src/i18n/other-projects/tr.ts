@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Türkçe: messages of the other projects shown as read-only map layers. */
-export const otherProjectsTr: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsTr: OtherProjectsMessages = {
   "otherProjects.tag": "Başka proje",
   "otherProjects.unnamed": "Başka proje",
   "otherProjects.add": "Başka bir proje göster…",
@@ -16,7 +16,11 @@ export const otherProjectsTr: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Kapat",
   "otherProjects.full": "En fazla {n} başka proje gösterilebilir.",
   "otherProjects.snapshot": "{date} tarihli anlık görüntü:",
-  "otherProjects.counts": "{lines} hat, {stops} durak, {stations} istasyon, {depots} garaj.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} hat",
+  "otherProjects.count.stops.other": "{count} durak",
+  "otherProjects.count.stations.other": "{count} istasyon",
+  "otherProjects.count.depots.other": "{count} garaj",
   "otherProjects.readOnly":
     "Salt okunur. Ne olduğunu görmek için bir hatta, durağa, istasyona, garaja veya raya tıklayın. Yeni duraklar ve istasyonlar onun duraklarına ve istasyonlarına yapışır.",
   "otherProjects.show": "Göster",
