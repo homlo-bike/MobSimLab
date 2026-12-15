@@ -977,6 +977,22 @@ async function slotsOf(
  * Purpose: the replay of the rail movement saved with a simulation, at a time of a day of the simulation years:
  * a day shows the movement of its day type, with the street lines as timetabled.
  */
+/**
+ * Purpose: the track layout a simulation's replay draws its trains on. The layout saved with the run is the
+ * railway the trains moved on and needs no build; a run without one (or a server that cannot send it) builds the
+ * drawing in the page as before. Null when the drawing has no railway to build.
+ */
+export async function replayLayout(
+  api: Pick<SimulationsApi, "topology">,
+  id: string,
+  build: () => ReturnType<typeof buildDrawnNetwork>,
+): Promise<string | null> {
+  const saved = await api.topology(id).catch(() => null);
+  if (saved !== null) return saved;
+  const built = await build();
+  return typeof built === "string" ? null : built.topology;
+}
+
 function MovementReplay({
   sim,
   api,
@@ -1036,8 +1052,10 @@ function MovementReplay({
   const setFindings = useSetSimulationFindings();
   const loadNow = async (): Promise<Replay | null> => {
     if (!part) return null;
-    const rail = await api.part<RailReplay>(sim.id, part);
-    const built = await buildDrawn(railway, undefined, undefined, preferences?.values, cal);
+    const [rail, topology] = await Promise.all([
+      api.part<RailReplay>(sim.id, part),
+      replayLayout(api, sim.id, () => buildDrawn(railway, undefined, undefined, preferences?.values, cal)),
+    ]);
     const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
     const w =
       sim.simulation.scope.kind === "period"
@@ -1054,7 +1072,7 @@ function MovementReplay({
     let out;
     try {
       out = await makeReplay({
-        rail: typeof built === "string" ? null : { topology: built.topology, colors, replay: rail },
+        rail: topology === null ? null : { topology, colors, replay: rail },
         streetParams,
         streets: streets.map(({ line, index }) => ({ line, index, color: streetLineColor(line) })),
         stopSettings: {

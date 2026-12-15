@@ -8,7 +8,8 @@ import {
 } from "../src/features/sim-lab/api";
 import { ViewSwitch } from "../src/workspace/WorkspaceTabs";
 import { SimulationSection } from "../src/workspace/SimulationSection";
-import { SimLabTest } from "../src/features/sim-lab/SimLabTest";
+import type { buildDrawnNetwork } from "../src/features/capacity/drawn";
+import { replayLayout, SimLabTest } from "../src/features/sim-lab/SimLabTest";
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { withSimulationYears } from "../src/workspace/calendar";
 
@@ -73,6 +74,7 @@ function fakeApi(list: SimulationDetail[] = []): SimulationsApi & { sent: NewSim
     rerun: vi.fn(async (id: string) => sim({ id, status: "queued" })),
     remove: vi.fn(async () => undefined),
     part: vi.fn(async () => ({}) as never),
+    topology: vi.fn(async () => null),
   };
 }
 
@@ -312,5 +314,29 @@ describe("walking and changing in Project preferences", () => {
     // Back to the planner's own value: the project's goes.
     fireEvent.change(screen.getByLabelText("Most vehicles"), { target: { value: "5" } });
     expect(onPreferences.mock.calls.at(-1)![0].values["journey.max_rides"]).toBeUndefined();
+  });
+});
+
+describe("the track layout a simulation's replay draws on", () => {
+  it("takes the layout saved with the run and builds nothing", async () => {
+    const build = vi.fn(async () => "errors" as const);
+    const api = { topology: vi.fn(async () => '{"sections":[]}') };
+    expect(await replayLayout(api, "s1", build)).toBe('{"sections":[]}');
+    expect(api.topology).toHaveBeenCalledWith("s1");
+    expect(build).not.toHaveBeenCalled();
+  });
+
+  it("builds the drawing when the run has no saved layout, or the server cannot send it", async () => {
+    const built = { topology: '{"built":true}' } as unknown as Awaited<ReturnType<typeof buildDrawnNetwork>>;
+    const build = vi.fn(async () => built);
+    expect(await replayLayout({ topology: async () => null }, "s1", build)).toBe('{"built":true}');
+    expect(
+      await replayLayout({ topology: async () => Promise.reject(new Error("offline")) }, "s1", build),
+    ).toBe('{"built":true}');
+    expect(build).toHaveBeenCalledTimes(2);
+  });
+
+  it("has no layout when the drawing has errors and none was saved", async () => {
+    expect(await replayLayout({ topology: async () => null }, "s1", async () => "errors")).toBeNull();
   });
 });

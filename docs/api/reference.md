@@ -3206,6 +3206,21 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/simulation-runs/{runId}/topology`
+
+The track layout a simulation ran on
+
+The rail topology saved with the simulation: JSON, gzipped and sent with `Content-Encoding: gzip`. 404 when the simulation ran without a drawn railway.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `runId` | path | string | yes |  |
+
+Answer `200` (application/octet-stream): OK.
+
 ## Street photos
 
 Street-level photos near a point.

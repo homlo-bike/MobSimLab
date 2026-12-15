@@ -17202,6 +17202,62 @@
         ]
       }
     },
+    "/api/projects/{id}/simulation-runs/{runId}/topology": {
+      "get": {
+        "operationId": "Runs_topology",
+        "tags": [
+          "Simulation runs"
+        ],
+        "summary": "The track layout a simulation ran on",
+        "description": "The rail topology saved with the simulation: JSON, gzipped and sent with `Content-Encoding: gzip`. 404 when the simulation ran without a drawn railway.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "application/octet-stream"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/unarchive": {
       "post": {
         "operationId": "Projects_unarchive",

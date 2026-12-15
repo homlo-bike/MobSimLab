@@ -102,6 +102,8 @@ export interface SimulationsApi {
   remove(id: string): Promise<void>;
   /** A saved part of the replay: `movement-<day type>`, `movement-test` or `road-<peak>`. */
   part<T = unknown>(id: string, part: string): Promise<T>;
+  /** The track layout (rail topology JSON) the simulation ran on, as saved with it; null when it has none. */
+  topology(id: string): Promise<string | null>;
 }
 
 /** Purpose: the simulations of one project, through the session cookie and CSRF token. */
@@ -127,6 +129,13 @@ export function projectSimulations(projectId: string, csrf: string): Simulations
     },
     // Sent gzipped with Content-Encoding: the browser unpacks it.
     part: (id, part) => get(`${one(id)}/parts/${encodeURIComponent(part)}`),
+    // As text: the replay engine takes the layout as the same JSON text the railway build makes.
+    topology: async (id) => {
+      const res = await fetch(`${one(id)}/topology`, { credentials: "same-origin" });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`GET ${one(id)}/topology: ${res.status}`);
+      return res.text();
+    },
   };
 }
 
