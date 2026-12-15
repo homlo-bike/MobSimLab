@@ -182,6 +182,14 @@ export class McpController {
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
     });
+    // The transport answers a request it refuses (bad JSON, a message that is not JSON-RPC, an unsupported
+    // MCP-Protocol-Version, a wrong Accept or Content-Type) with a 4xx of its own and says why only here.
+    const refused: string[] = [];
+    transport.onerror = (e) => refused.push(e.message);
+    res.on("finish", () => {
+      if (res.statusCode < 400 || res.statusCode >= 500) return;
+      this.refusal(req, res.statusCode, refused.join("; ") || "no reason given", principal.clientName);
+    });
     res.on("close", () => {
       void transport.close();
       void server.close();
@@ -218,5 +226,32 @@ export class McpController {
           .status(500)
           .json({ jsonrpc: "2.0", error: { code: -32603, message: "Internal error" }, id: null });
     }
+  }
+
+  /**
+   * Purpose: log why the MCP transport refused a request, with what the client sent that decides it, so the cause
+   * of an agent's 400s can be seen. Side effects: one WARN line.
+   */
+  private refusal(req: MslRequest, status: number, reason: string, client: string | null): void {
+    const header = (name: string) => req.header(name)?.slice(0, 200) ?? null;
+    const method = ([req.body] as unknown[])
+      .flat()
+      .map((m) => (m as { method?: unknown } | null)?.method)
+      .filter((m): m is string => typeof m === "string")
+      .join(",");
+    const fields = {
+      module: "mcp",
+      status,
+      reason,
+      ...(client ? { client: client.slice(0, 100) } : {}),
+      userAgent: header("user-agent"),
+      protocolVersion: header("mcp-protocol-version"),
+      accept: header("accept"),
+      contentType: header("content-type"),
+      rpcMethod: method || null,
+    };
+    const message = `MCP request refused with ${status}: ${reason}`;
+    if (this.logger) this.logger.warn(message, fields);
+    else this.log.warn(`${message} ${JSON.stringify(fields)}`);
   }
 }
