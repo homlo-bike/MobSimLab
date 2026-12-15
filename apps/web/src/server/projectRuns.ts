@@ -85,7 +85,11 @@ import {
   weatherSettings,
 } from "../features/calendar-run/weather";
 import { weekdayServiceHours } from "../features/costs/model";
-import { buildWithTerrain } from "../features/railways/terrainTiles";
+import {
+  buildWithTerrain,
+  type HeightsSource,
+  type TileHeightsFetcher,
+} from "../features/railways/terrainTiles";
 import { dayShares } from "../features/timetables/feed";
 import { dayEngineLines, type DayPublications, publishOptionsFrom } from "../features/timetables/railPublish";
 import { DAY_TYPES, simulationYearsFrom } from "../workspace/calendar";
@@ -2541,7 +2545,7 @@ export async function railwayEdit(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
   ask: RailEditAsk,
-  api: Pick<CostApi, "heights"> & Partial<RailAreaApi>,
+  api: Pick<CostApi, "heights"> & Partial<RailAreaApi & TerrainTilesApi>,
 ): Promise<RailEditDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
@@ -2551,11 +2555,24 @@ export async function railwayEdit(
         (docs.railway ?? null) as Network | null,
         prefs,
         ask,
-        (points) => api.heights(points),
+        railHeights(api),
         api.railArea ? () => api.railArea!() : undefined,
       ),
     ),
   );
+}
+
+/** The data call for whole terrain tiles, which the API keeps between the agents' railway changes. */
+export interface TerrainTilesApi {
+  terrainTiles: TileHeightsFetcher;
+}
+
+/**
+ * Purpose: the terrain heights a railway change or check is built with: whole tiles the API keeps between
+ * calls when it answers them, so a change of a large railway does not read every height of it again.
+ */
+function railHeights(api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi>): HeightsSource {
+  return api.terrainTiles ? { tiles: (t) => api.terrainTiles!(t) } : (points) => api.heights(points);
 }
 
 /** The page's data call for the railways of the project's OSM import (the API answers it in the thread). */
@@ -2622,13 +2639,13 @@ export async function depotEdit(
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  api: Pick<CostApi, "heights">,
+  api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi>,
 ): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
-      railwayCheck((docs.railway ?? null) as Network | null, prefs, (points) => api.heights(points)),
+      railwayCheck((docs.railway ?? null) as Network | null, prefs, railHeights(api)),
     ),
   );
 }

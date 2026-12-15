@@ -142,6 +142,8 @@ export interface RailwayDone {
   truncated?: boolean;
   /** Every track a take-over made, when it made several. */
   made_ids?: number[];
+  /** Keys a take-over was given that no line on offer has: left out. */
+  skipped?: number[];
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -219,6 +221,7 @@ const api = {
   countryAt: call("countryAt"),
   economy: call("economy"),
   heights: call("heights"),
+  terrainTiles: call("terrainTiles"),
   appraisal: call("appraisal"),
   water: call("water"),
   waterCrossings: call("waterCrossings"),
@@ -763,6 +766,12 @@ export class ProjectRunsService {
           for (let i = 0; i < points.length; i += HEIGHTS_PER_CALL)
             out.push(...(await terrain.points(points.slice(i, i + HEIGHTS_PER_CALL), projectId)));
           return out;
+        }
+        case "terrainTiles": {
+          // Whole tiles of the rail engine, kept between the agents' railway changes (TerrainService).
+          const terrain = this.terrain;
+          if (!terrain) throw new Error("terrain heights are not available");
+          return terrain.tileHeights(projectId, args[0] as { key: string; points?: [number, number][] }[]);
         }
         case "water": {
           const [w, so, e, n] = (args[0] as number[]).map(Number);
@@ -1752,6 +1761,7 @@ export class ProjectRunsService {
       updatedAt: saved.updatedAt,
       made: done.made,
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
+      ...(done.skipped ? { skipped: done.skipped } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,

@@ -41,7 +41,7 @@ import {
   updateLine,
 } from "../features/railways/serviceLines";
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
-import { buildWithTerrain } from "../features/railways/terrainTiles";
+import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
 import { joinAtFreeEnds } from "../features/railways/trackEnds";
 import {
   lineKey,
@@ -307,6 +307,8 @@ export interface RailEditDone {
   terrain: string | null;
   /** Every track a take-over made, when it made several. */
   made_ids?: number[];
+  /** Keys a take-over was given that no line on offer has (taken over since they were listed): left out. */
+  skipped?: number[];
 }
 
 /** An existing line on offer to take over, for an agent. */
@@ -435,7 +437,7 @@ const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 async function buildIt(
   e: RailEngine,
   doc: Network,
-  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  heights: HeightsSource,
 ): Promise<{ view: RailView; terrain: string | null }> {
   try {
     return { view: await buildWithTerrain(e, doc, heights), terrain: null };
@@ -569,7 +571,7 @@ export async function railwayChange(
   railway: Network | null,
   prefs: PreferencesDoc | null,
   ask: RailEditAsk,
-  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  heights: HeightsSource,
   railArea?: () => Promise<RailArea | null>,
 ): Promise<RailEditDone> {
   const e = await loadRailEngine();
@@ -689,6 +691,7 @@ export async function railwayChange(
       });
     let made: number | string | null = null;
     let madeIds: number[] | undefined;
+    let skipped: number[] = [];
 
     switch (ask.action) {
       case "add_station": {
@@ -1131,12 +1134,13 @@ export async function railwayChange(
         let lines = offer;
         if (ask.lines?.length) {
           const by = new Map(offer.map((l) => [lineKey(l), l]));
-          const missing = ask.lines.filter((k) => !by.has(k));
-          if (missing.length)
+          // Keys no longer on offer (taken over since they were listed) are left out and named in the answer.
+          skipped = [...new Set(ask.lines.filter((k) => !by.has(k)))];
+          if (skipped.length === new Set(ask.lines).size)
             throw new Error(
-              `no line on offer has the key ${missing.join(", ")}; list_existing_railways gives the keys of the lines the filters keep (lines already taken over are not offered)`,
+              `no line on offer has the key ${skipped.join(", ")}; list_existing_railways gives the keys of the lines the filters keep (lines already taken over are not offered)`,
             );
-          lines = [...new Set(ask.lines)].map((k) => by.get(k)!);
+          lines = [...new Set(ask.lines)].flatMap((k) => (by.has(k) ? [by.get(k)!] : []));
         }
         if (!lines.length)
           throw new Error(
@@ -1160,7 +1164,11 @@ export async function railwayChange(
     // A line's stops checked as the tool checks each stop picked: whether trains can get from one to the next.
     const changed = typeof made === "string" ? doc.lines?.find((l) => l.id === made) : undefined;
     const out = done(doc, view, terrain, made, changed ? unreachable(e, doc, changed) : []);
-    return madeIds && madeIds.length > 1 ? { ...out, made_ids: madeIds } : out;
+    return {
+      ...out,
+      ...(madeIds && madeIds.length > 1 ? { made_ids: madeIds } : {}),
+      ...(skipped.length ? { skipped } : {}),
+    };
   } finally {
     e.dispose();
   }
@@ -1272,7 +1280,7 @@ function catalogueOf(doc: Network, view: RailView, vehiclesOff: ReadonlySet<stri
 export async function railwayCheck(
   railway: Network | null,
   prefs: PreferencesDoc | null,
-  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  heights: HeightsSource,
   max = MAX_FINDINGS,
 ): Promise<(Omit<RailEditDone, "doc" | "made"> & { catalogue: RailCatalogue }) | null> {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
@@ -1326,7 +1334,7 @@ export interface RailPublishDone {
 export async function railwayPublishing(
   railway: Network | null,
   prefs: PreferencesDoc | null,
-  heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  heights: HeightsSource,
 ): Promise<RailPublishDone> {
   if (!railway?.tracks.length || !(railway.lines?.length ?? 0))
     throw new Error("the railway has no tracks or no service lines to publish");

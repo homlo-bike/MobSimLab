@@ -454,6 +454,13 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       updated_at: r.updatedAt,
       made: r.made,
       ...(r.made_ids ? { made_ids: r.made_ids } : {}),
+      ...(r.skipped
+        ? {
+            skipped: r.skipped,
+            skipped_note:
+              "no line on offer has these keys (taken over since they were listed), so they were left out; the other lines were taken over",
+          }
+        : {}),
       railway: r.summary,
       findings: r.findings,
       ...(r.truncated ? { findings_truncated: true } : {}),
@@ -600,7 +607,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .max(20000)
           .optional()
           .describe(
-            "keys of the lines to take, from list_existing_railways; default every line the filters keep",
+            "keys of the lines to take, from list_existing_railways; default every line the filters keep. Keys no " +
+              "longer on offer (taken over since) are left out and listed as skipped",
           ),
         mode: mode
           .nullable()

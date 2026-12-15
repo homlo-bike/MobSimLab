@@ -108,6 +108,7 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         ],
         line_problems: [],
         terrain: null,
+        ...(ask.action === "take_over" ? { skipped: [389633560] } : {}),
       };
     }),
     railwayExisting: vi.fn(async (_a: unknown, id: string) => {
@@ -670,6 +671,9 @@ describe("railway tools", () => {
     const [actor, , ask] = projectRuns.railwayEdit.mock.calls.at(-1)!;
     expect(actor).toMatchObject({ agent: { tool: "take_over_existing_railways" } });
     expect(ask).toEqual({ action: "take_over", lines: [501], mode: "tram" });
+    // Keys no longer on offer are named, and the rest is saved.
+    expect(r.json).toMatchObject({ saved: true, skipped: [389633560] });
+    expect(r.json.skipped_note).toMatch(/left out/);
   });
 
   it("pass each change to the railway tool with the agent recorded", async () => {
