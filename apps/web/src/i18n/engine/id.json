@@ -411,6 +411,7 @@
   "rail.plan.no_train": "tidak ada kereta: {reason}",
   "rail.plan.no_train_for_siding": "tidak ada rel parkir malam yang memiliki kereta untuk dibawa ke sepur simpang stasiun ujung {track} tepat waktu",
   "rail.plan.no_trips": "Tidak ada perjalanan antara {from} dan {to}.",
+  "rail.plan.no_turn_track": "{station}: tidak ada jalur tempat kereta dapat berbalik arah.",
   "rail.plan.no_way_on": "kereta dari {track} mencapai {to} tanpa jalan lanjut untuk memulai perjalanan",
   "rail.plan.not_stabled": "Kereta {train} bermalam di {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Peron {platform} tidak memiliki posisi dalam desain; ditempatkan di tengah {station}.",

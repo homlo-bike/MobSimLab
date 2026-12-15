@@ -42,7 +42,7 @@ use crate::blocking::{
     route_steps, run_profile, starts_between, timing_with_profile, Blocking, BlockingParams,
     RunTiming, TrainRun,
 };
-use crate::line::{resolve, LineSpec};
+use crate::line::{resolve, LineSpec, ShortTrips};
 use crate::path::{
     arrival_dir, departure_routes, find_path, find_path_costed, stop_at, Candidate, FoundPath,
     Place,
@@ -243,6 +243,14 @@ pub enum Issue {
         /// The empty run, km.
         km: f64,
     },
+    /// A short turn's station has no track where the trains can turn back: its trips run the
+    /// whole line.
+    NoTurnTrack {
+        /// Line id.
+        line: String,
+        /// The station's name.
+        station: String,
+    },
     /// A train could not be stabled and stays in its last platform.
     NotStabled {
         /// Vehicle.
@@ -298,6 +306,18 @@ struct Trip {
     /// line's trip, see [`crate::line::Chain`]): the time standing there, s. Such a trip runs
     /// only after the one before it.
     turn_s: Option<f64>,
+}
+
+/// A trip that turns short, before it is added ([`Planner::add_short_trips`]).
+struct ShortTrip {
+    /// The line made for the short turn.
+    line: usize,
+    /// Its running time out and back, s.
+    run_s: [f64; 2],
+    /// Departure from the first terminal, s (before the line's phase).
+    dep: f64,
+    out_name: String,
+    back_name: String,
 }
 
 /// Where a trip's train came from when it had none ([`Planner::pull_out_near_first`]).
@@ -621,9 +641,11 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
     // B092). Not simply the most trips: a line of many short trips placed first ran 2 trips more
     // in all while both intercity lines lost every trip (Syria N1 retest, B092).
     let nl = lines.len();
+    // Lines planned on their own: a short turn's line goes with its line.
+    let own = lines.iter().filter(|l| l.short.is_none()).count();
     let service = |pl: &Planner| line_service(lines, &trips, pl);
     let total = |x: &[(u8, usize)]| x.iter().map(|y| y.1).sum::<usize>();
-    if nl > 1 && total(&placed(&pl)) < trips.len() {
+    if own > 1 && total(&placed(&pl)) < trips.len() {
         let count = |l: usize| trips.iter().filter(|t| t.line == l).count();
         let mut most: Vec<usize> = (0..nl).collect();
         most.sort_by_key(|&l| (std::cmp::Reverse(count(l)), l));
@@ -640,6 +662,12 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             for (i, &l) in order.iter().enumerate() {
                 key[l] = u32::from(lines[l].priority) * nl as u32 + (nl - i) as u32;
             }
+            // A short turn's trips go with the line whose trips turn short.
+            for l in 0..nl {
+                if let Some(sh) = lines[l].short {
+                    key[l] = key[sh.of];
+                }
+            }
             let mut alt = base.clone();
             alt.construct_by(trips.clone(), Some(&key));
             if better_service(&service(&alt), &service(&pl)) {
@@ -647,7 +675,7 @@ pub fn plan(m: &Model, lines: &[LineSpec], p: &PlanParams) -> Result<Plan, Msg> 
             }
         }
     }
-    if nl > 1 {
+    if own > 1 {
         pl = repair(lines, &trips, &base, pl, p.max_idle_s);
     }
     pl.clear_layovers();
@@ -1342,6 +1370,10 @@ impl<'a> Planner<'a> {
         let mut order: Vec<usize> = (0..self.lines.len()).collect();
         order.sort_by_key(|&li| std::cmp::Reverse(self.lines[li].priority));
         for li in order {
+            // A line made for a short turn is planned with the line whose trips turn short.
+            if self.lines[li].short.is_some() {
+                continue;
+            }
             // A line whose trains reverse on the way is planned as one line over its parts.
             let (parts, reverse_s) = match self.lines[li].chain {
                 Some(c) if c.part > 0 => continue,
@@ -1417,6 +1449,7 @@ impl<'a> Planner<'a> {
                 }
                 t_run[dir] = at;
             }
+            let usable = self.short_turns(li);
             // Whether the terminal each direction ends at has only one platform trains can turn in.
             let one_platform = [
                 self.turning_platforms(last, 0) == 1,
@@ -1575,6 +1608,7 @@ impl<'a> Planner<'a> {
                     }
                 }
             }
+            let shorts = self.take_short_trips(&mut trips, first, &usable);
             // Minimum-layover matching at each terminal; at a terminal with one platform trains can
             // turn in, first in, first out (see `match_one_platform`).
             for term_dir in 0..2u8 {
@@ -1636,8 +1670,304 @@ impl<'a> Planner<'a> {
                     reverse_s,
                 ));
             }
+            self.add_short_trips(&mut trips, first, li, shorts, phase, one_platform[1]);
         }
         trips
+    }
+
+    /// Purpose: the short turns of a line that its trains can make: the line made for each
+    /// ([`LineSpec::short`]) with usable trips, a path each way, and a platform at its station
+    /// where trains can come in and leave back the way they came. A short turn whose station has
+    /// none is reported ([`Issue::NoTurnTrack`]), and its trips run the whole line.
+    /// Inputs: the line. Output: per usable short turn, its line and running time each way, s.
+    fn short_turns(&mut self, li: usize) -> Vec<(usize, [f64; 2])> {
+        let lines = self.lines;
+        let mut out = Vec::new();
+        for s in 0..lines.len() {
+            let Some(short) = lines[s].short.filter(|x| x.of == li) else {
+                continue;
+            };
+            if !short.trips.usable() {
+                continue;
+            }
+            // The short trips keep to the tracks the whole line's trains run on each way.
+            for dir in 0..2u8 {
+                let heads = self.heads.get(&(li, dir)).cloned().unwrap_or_default();
+                self.heads.insert((s, dir), heads);
+            }
+            self.forget_paths();
+            // They turn only in the platforms trains can turn in.
+            let turn = self.turn_platforms(s, li);
+            let mut ok = !turn.is_empty();
+            let mut t_s = [0.0f64; 2];
+            if ok {
+                let n = self.cands[s][0].len();
+                self.cands[s][0][n - 1] = turn.clone();
+                self.cands[s][1][0] = turn;
+                self.seed_tracks(s);
+                self.forget_paths();
+                for dir in 0..2u8 {
+                    match self.template_run(s, dir) {
+                        Ok((t, _, _)) => t_s[dir as usize] = t,
+                        Err(_) => ok = false,
+                    }
+                }
+            }
+            if ok {
+                out.push((s, t_s));
+            } else {
+                let station = self.cands[s][0]
+                    .last()
+                    .and_then(|c| c.first())
+                    .map(|&p| {
+                        let st = self.m.platforms[p as usize].station;
+                        self.m.stations[st as usize].name.clone()
+                    })
+                    .unwrap_or_default();
+                self.issues.push(Issue::NoTurnTrack {
+                    line: lines[li].id.clone(),
+                    station,
+                });
+            }
+        }
+        out
+    }
+
+    /// Purpose: where the trains of a short turn's line can turn at its last station: the platforms
+    /// there that trains come into on the way out and leave from back the way they came, neither
+    /// way running against the other direction for more than a crossover's length outside the
+    /// station, on the track the whole line's trains use: trains would otherwise run back on the
+    /// track the trains behind them come in on.
+    /// Inputs: the short turn's line and the whole line, with the whole line's paths worked out
+    /// ([`Planner::template_run`]). Output: the platforms trains can turn in.
+    fn turn_platforms(&self, s: usize, li: usize) -> Vec<PlatformId> {
+        let Some(last) = self.cands[s][0].last() else {
+            return Vec::new();
+        };
+        let st = self.m.platforms[last[0] as usize].station;
+        let origins: Vec<Place> = self.candidates(s, 0, 0).into_iter().map(|c| c.0).collect();
+        last.iter()
+            .copied()
+            .filter(|&p| {
+                let end = Place::Platform(p);
+                let banned: Vec<Place> = last
+                    .iter()
+                    .filter(|&&x| x != p)
+                    .map(|&x| Place::Platform(x))
+                    .collect();
+                origins.iter().any(|&o| {
+                    [Dir::Up, Dir::Down].into_iter().any(|d| {
+                        let Some(path) = self.trip_path(s, 0, o, d, &banned) else {
+                            return false;
+                        };
+                        if self.against_m(li, 0, &path.routes, st) > AGAINST_TOLERANCE_M {
+                            return false;
+                        }
+                        let Some(a) = route_steps(self.m, &path.routes)
+                            .ok()
+                            .and_then(|steps| arrival_dir(self.m, &steps, end))
+                        else {
+                            return false;
+                        };
+                        self.trip_path(s, 1, end, a.reverse(), &[])
+                            .is_some_and(|back| {
+                                self.against_m(li, 1, &back.routes, st) <= AGAINST_TOLERANCE_M
+                            })
+                    })
+                })
+            })
+            .collect()
+    }
+
+    /// Purpose: take the trips that turn short out of a line's trips, before they are matched.
+    /// The Nth departure from the first terminal (every 2nd to 4th, or a share spread evenly) takes
+    /// the first short turn that picks it, and the Nth return trip is not run: its train is the
+    /// short trip's, coming back from the turn. In a short turn's window, an extra short trip leaves
+    /// half a headway after each departure (when that is still in the window).
+    /// Inputs: the day's trips (the line's from `first`), the usable short turns ([`Planner::
+    /// short_turns`]).
+    /// Output: the short trips to add ([`Planner::add_short_trips`]); the trips they replace are
+    /// gone from `trips`.
+    fn take_short_trips(
+        &self,
+        trips: &mut Vec<Trip>,
+        first: usize,
+        usable: &[(usize, [f64; 2])],
+    ) -> Vec<ShortTrip> {
+        let mut out: Vec<ShortTrip> = Vec::new();
+        if usable.is_empty() {
+            return out;
+        }
+        let lines = self.lines;
+        let by_dep = |dir: u8, trips: &[Trip]| {
+            let mut v: Vec<usize> = (first..trips.len())
+                .filter(|&i| trips[i].dir == dir)
+                .collect();
+            v.sort_by(|&a, &b| trips[a].dep.total_cmp(&trips[b].dep));
+            v
+        };
+        let outs = by_dep(0, trips);
+        let backs = by_dep(1, trips);
+        let Some(id) = outs.first().map(|&i| lines[trips[i].line].id.clone()) else {
+            return out;
+        };
+        let trips_of = |s: usize| lines[s].short.map(|x| x.trips);
+        let mut gone: HashSet<usize> = HashSet::new();
+        for (n, &i) in outs.iter().enumerate() {
+            let Some(&(s, t_s)) = usable
+                .iter()
+                .find(|(s, _)| trips_of(*s).is_some_and(|t| t.takes(n)))
+            else {
+                continue;
+            };
+            let back = backs.get(n).copied();
+            gone.insert(i);
+            gone.extend(back);
+            out.push(ShortTrip {
+                line: s,
+                run_s: t_s,
+                dep: trips[i].dep,
+                out_name: trips[i].name.clone(),
+                back_name: back
+                    .map_or_else(|| format!("{id}-1-s{n:03}"), |b| trips[b].name.clone()),
+            });
+        }
+        let mut x = 0;
+        for &(s, t_s) in usable {
+            let Some(ShortTrips::Window { from_s, to_s }) = trips_of(s) else {
+                continue;
+            };
+            for w in outs.windows(2) {
+                let (a, b) = (trips[w[0]].dep, trips[w[1]].dep);
+                let at = a + ((b - a) / 2.0).round();
+                if a >= from_s && at < to_s && !out.iter().any(|t| (t.dep - at).abs() < 1.0) {
+                    out.push(ShortTrip {
+                        line: s,
+                        run_s: t_s,
+                        dep: at,
+                        out_name: format!("{id}-0-x{x:03}"),
+                        back_name: format!("{id}-1-x{x:03}"),
+                    });
+                    x += 1;
+                }
+            }
+        }
+        let tail: Vec<Trip> = trips
+            .split_off(first)
+            .into_iter()
+            .enumerate()
+            .filter(|(j, _)| !gone.contains(&(first + j)))
+            .map(|(_, t)| t)
+            .collect();
+        trips.extend(tail);
+        out
+    }
+
+    /// Purpose: add a line's short trips, out to the turn and back, the train going straight back
+    /// after the line's turn-back time, and match the trains at the first terminal again with
+    /// the short trips in: a train back from a short turn takes a departure left without a train,
+    /// and a short trip takes a train left standing there.
+    /// Inputs: the day's trips (the line's from `first`, matched), the line, its short trips
+    /// ([`Planner::take_short_trips`]) and the line's phase, s. Effect: the trips added and linked.
+    fn add_short_trips(
+        &self,
+        trips: &mut Vec<Trip>,
+        first: usize,
+        li: usize,
+        shorts: Vec<ShortTrip>,
+        phase: f64,
+        one_platform: bool,
+    ) {
+        if shorts.is_empty() {
+            return;
+        }
+        let lines = self.lines;
+        for t in shorts {
+            let tb = lines[t.line].turnback_s;
+            let dep = t.dep + phase;
+            let arr = dep + t.run_s[0];
+            // Straight back: a train standing longer in a platform trains run through holds up
+            // the trains behind it.
+            let back = arr + tb;
+            let o = trips.len();
+            trips.push(Trip {
+                line: t.line,
+                dir: 0,
+                extra_s: 0.0,
+                dep,
+                arr,
+                name: t.out_name,
+                pred: None,
+                succ: Some(o + 1),
+                turn_s: None,
+            });
+            trips.push(Trip {
+                line: t.line,
+                dir: 1,
+                extra_s: 0.0,
+                dep: back,
+                arr: back + t.run_s[1],
+                name: t.back_name,
+                pred: Some(o),
+                succ: None,
+                turn_s: Some(tb),
+            });
+        }
+        let ours = |t: &Trip| t.line == li || lines[t.line].short.is_some_and(|x| x.of == li);
+        let tb = lines[li].turnback_s;
+        if one_platform {
+            // Trains leave the one platform in the order they came: matched again from the start.
+            for a in first..trips.len() {
+                if let Some(d) = trips[a].succ {
+                    if ours(&trips[a]) && trips[a].dir == 1 && trips[d].dir == 0 {
+                        trips[a].succ = None;
+                        trips[d].pred = None;
+                    }
+                }
+            }
+            let arr: Vec<usize> = (first..trips.len())
+                .filter(|&i| ours(&trips[i]) && trips[i].dir == 1 && trips[i].succ.is_none())
+                .collect();
+            let dep: Vec<usize> = (first..trips.len())
+                .filter(|&i| {
+                    ours(&trips[i])
+                        && trips[i].dir == 0
+                        && trips[i].pred.is_none()
+                        && trips[i].turn_s.is_none()
+                })
+                .collect();
+            self.match_in_order(trips, arr, dep, tb);
+            return;
+        }
+        let mut arr: Vec<usize> = (first..trips.len())
+            .filter(|&i| ours(&trips[i]) && trips[i].dir == 1 && trips[i].succ.is_none())
+            .collect();
+        arr.sort_by(|&a, &b| trips[a].arr.total_cmp(&trips[b].arr));
+        let mut dep: Vec<usize> = (first..trips.len())
+            .filter(|&i| {
+                ours(&trips[i])
+                    && trips[i].dir == 0
+                    && trips[i].pred.is_none()
+                    && trips[i].turn_s.is_none()
+            })
+            .collect();
+        dep.sort_by(|&a, &b| trips[a].dep.total_cmp(&trips[b].dep));
+        for d in dep {
+            let td = trips[d].dep;
+            let pick = arr
+                .iter()
+                .copied()
+                .filter(|&a| {
+                    trips[a].succ.is_none()
+                        && trips[a].arr + tb <= td + 1e-6
+                        && td - trips[a].arr <= self.p.max_idle_s
+                })
+                .max_by(|&a, &b| trips[a].arr.total_cmp(&trips[b].arr));
+            if let Some(a) = pick {
+                trips[a].succ = Some(d);
+                trips[d].pred = Some(a);
+            }
+        }
     }
 
     /// Purpose: how many platforms of the terminal a line direction ends at its trains can turn in:
@@ -1756,13 +2086,27 @@ impl<'a> Planner<'a> {
             return;
         };
         let tb = self.lines[line].turnback_s;
-        let mut arr: Vec<usize> = (first..trips.len())
+        let arr: Vec<usize> = (first..trips.len())
             .filter(|&i| trips[i].dir == term_dir)
             .collect();
-        arr.sort_by(|&a, &b| trips[a].arr.total_cmp(&trips[b].arr));
-        let mut dep: Vec<usize> = (first..trips.len())
+        let dep: Vec<usize> = (first..trips.len())
             .filter(|&i| trips[i].dir != term_dir)
             .collect();
+        self.match_in_order(trips, arr, dep, tb);
+    }
+
+    /// Purpose: match arrivals at a terminal with one platform trains can turn in to the
+    /// departures back, in the order the trains come ([`Planner::match_one_platform`]).
+    /// Inputs: the trips, the arrivals and departures to match, and the turn-back time, s.
+    /// Effect: their successors and predecessors.
+    fn match_in_order(
+        &self,
+        trips: &mut [Trip],
+        mut arr: Vec<usize>,
+        mut dep: Vec<usize>,
+        tb: f64,
+    ) {
+        arr.sort_by(|&a, &b| trips[a].arr.total_cmp(&trips[b].arr));
         dep.sort_by(|&a, &b| trips[a].dep.total_cmp(&trips[b].dep));
         let mut j = 0;
         for (k, &a) in arr.iter().enumerate() {
@@ -2676,6 +3020,10 @@ impl<'a> Planner<'a> {
                         // The rest of a trip whose part before the reversal did not run does not
                         // run either: no train is there to go on.
                         if trips[i].turn_s.is_some() && trips[i].pred.is_none() {
+                            // A short trip's way back: the trip out is reported already.
+                            if self.lines[trips[i].line].short.is_some() {
+                                continue;
+                            }
                             self.issues.push(Issue::Unplaced {
                                 trip: trips[i].name.clone(),
                                 reason: msg!("rail.plan.part_before_not_run"),
@@ -4046,8 +4394,10 @@ impl<'a> Planner<'a> {
             // Only a platform no other line stops at: a train standing there all night and morning
             // would keep that line's trains out (Syria test: fewer trips ran when S1 took the
             // platforms at Qadam the trains from Daraa and Homs turn in).
+            // A short turn's line is the same line.
+            let group = |l: usize| self.lines[l].short.map_or(l, |x| x.of);
             let shared = self.cands.iter().enumerate().any(|(k, c)| {
-                k != trip.line
+                group(k) != group(trip.line)
                     && c.iter()
                         .flatten()
                         .flatten()
@@ -5330,8 +5680,10 @@ fn repair<'a>(
         .collect();
     // Trips left out, with the line each was left out for.
     let mut left_out: BTreeMap<usize, usize> = BTreeMap::new();
-    // Lines a repair did not serve better are not tried again.
-    let mut done = vec![false; lines.len()];
+    // Lines a repair did not serve better are not tried again. A short turn's line goes with the
+    // line whose trips turn short: neither is served at the cost of the other.
+    let mut done: Vec<bool> = lines.iter().map(|l| l.short.is_some()).collect();
+    let group = |l: usize| lines[l].short.map_or(l, |x| x.of);
     let mut tries = 0;
     while tries < REPAIR_TRIES {
         let share = line_shares(lines, trips, &pl);
@@ -5358,7 +5710,7 @@ fn repair<'a>(
             };
             let bl = trips[bi].line;
             if trips[ti].line == s
-                && bl != s
+                && group(bl) != s
                 && lines[bl].priority <= lines[s].priority
                 && lines[bl].chain.is_none()
                 && share[bl] > share[s] + REPAIR_MIN_GAP

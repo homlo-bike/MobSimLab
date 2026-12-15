@@ -411,6 +411,7 @@
   "rail.plan.no_train": "गाडी नाही: {reason}",
   "rail.plan.no_train_for_siding": "शेवटच्या स्थानकाच्या साइडिंग {track} वर वेळेत आणण्यासाठी कोणत्याही रात्रीच्या रुळावर गाडी नाही",
   "rail.plan.no_trips": "{from} आणि {to} दरम्यान फेऱ्या नाहीत.",
+  "rail.plan.no_turn_track": "{station}: गाडी परत वळू शकेल असा रूळ नाही.",
   "rail.plan.no_way_on": "{track} वरून येणारी गाडी {to} येथे पोहोचते, पण फेरी सुरू करण्यासाठी पुढे जाण्याचा मार्ग नाही",
   "rail.plan.not_stabled": "गाडी {train} रात्रभर {at} येथे राहते: {reason}.",
   "rail.plan.note.platform_estimated": "फलाट {platform} ला रचनेत स्थान नाही; {station} च्या मध्यभागी ठेवला.",

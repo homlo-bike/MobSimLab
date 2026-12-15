@@ -411,6 +411,7 @@
   "rail.plan.no_train": "nessun treno: {reason}",
   "rail.plan.no_train_for_siding": "nessun binario di ricovero notturno ha un treno da portare in tempo al binario di ricovero del capolinea {track}",
   "rail.plan.no_trips": "Nessuna corsa tra {from} e {to}.",
+  "rail.plan.no_turn_track": "{station}: nessun binario dove un treno possa invertire la marcia.",
   "rail.plan.no_way_on": "un treno da {track} raggiunge {to} senza poter proseguire per iniziare la corsa",
   "rail.plan.not_stabled": "Il treno {train} passa la notte a {at}: {reason}.",
   "rail.plan.note.platform_estimated": "La banchina {platform} non ha una posizione nel progetto; è stata posta al centro di {station}.",

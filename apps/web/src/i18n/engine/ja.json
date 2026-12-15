@@ -411,6 +411,7 @@
   "rail.plan.no_train": "列車なし：{reason}",
   "rail.plan.no_train_for_siding": "終端駅の側線 {track} へ間に合うように送れる列車が、どの夜間留置線にもない",
   "rail.plan.no_trips": "{from} と {to} の間に便がありません。",
+  "rail.plan.no_turn_track": "{station}: 列車が折り返せる線路がありません。",
   "rail.plan.no_way_on": "{track} からの列車は {to} に着いても、便を始めるための先への進路がない",
   "rail.plan.not_stabled": "列車 {train} は {at} で夜間留置します：{reason}。",
   "rail.plan.note.platform_estimated": "ホーム {platform} は設計上の位置がないため、{station} の中央に配置しました。",

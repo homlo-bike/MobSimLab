@@ -150,3 +150,34 @@ describe("a service line needs two stations", () => {
     expect(savable(picked([]), null).lines!.some((l) => l.id === "new")).toBe(true);
   });
 });
+
+describe("an agent's service bands and short turns on a rail line", () => {
+  it("keeps them on the line, refuses a station the trips cannot turn at, and takes them away with []", async () => {
+    const { railwayChange } = await import("../src/server/railEdit");
+    const l = railway.lines!.find((x) => x.stations.length >= 3 && !x.reverse_at?.length)!;
+    const change = (props: Record<string, unknown>, doc = railway) =>
+      railwayChange(doc, null, { action: "change_line", line: l.id, ...props }, async (p) => p.map(() => 0));
+    const mid = l.stations[1]!;
+    const r = await change({
+      bands: [{ fromMin: 23 * 60, toMin: 5 * 60, headwayMin: 30 }],
+      short_turns: [{ at: mid, trips: { every: 2 } }],
+    });
+    const got = r.doc.lines!.find((x) => x.id === l.id)!;
+    expect(got.bands).toEqual([{ fromMin: 23 * 60, toMin: 5 * 60, headwayMin: 30 }]);
+    expect(got.short_turns).toEqual([{ at: mid, trips: { every: 2 } }]);
+    // A terminal is no place to turn short: the trips end there anyway.
+    await expect(change({ short_turns: [{ at: l.stations[0]!, trips: { every: 2 } }] })).rejects.toThrow(
+      /short turn's station/,
+    );
+    await expect(change({ short_turns: [{ at: mid, trips: { share: 0 } }] })).rejects.toThrow(
+      /every 2, 3 or 4/,
+    );
+    await expect(change({ bands: [{ fromMin: 60, toMin: 60, headwayMin: 30 }] })).rejects.toThrow(
+      /a band needs/,
+    );
+    const gone = await change({ bands: [], short_turns: [] }, r.doc);
+    const back = gone.doc.lines!.find((x) => x.id === l.id)!;
+    expect(back).not.toHaveProperty("bands");
+    expect(back).not.toHaveProperty("short_turns");
+  }, 120_000);
+});

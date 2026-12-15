@@ -652,6 +652,8 @@ export const editorsKk = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Бірінші станциядан шыққан рейстер соңына дейінгі станцияда кері бұрылып, келген жолымен қайтады.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

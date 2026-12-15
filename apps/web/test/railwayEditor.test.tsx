@@ -114,9 +114,17 @@ import {
   removeLine,
   suggestTrain,
   trainById,
+  turnStations,
   updateLine,
 } from "../src/features/railways/serviceLines";
-import type { Network, RailEngine, RailMode, RailView, Track } from "../src/features/railways/types";
+import type {
+  Network,
+  RailEngine,
+  RailMode,
+  RailView,
+  ServiceLine,
+  Track,
+} from "../src/features/railways/types";
 
 beforeAll(async () => {
   // The engine module is built by tools/wasm/build-rail-design.sh; load its bytes from disk.
@@ -2296,6 +2304,9 @@ describe("Railway editor", () => {
     // Only stops between the terminals can be marked as reversals (B065).
     expect(screen.queryByRole("button", { name: /Trains reverse at/ })).toBeNull();
     expect(screen.queryByLabelText("Time to reverse")).toBeNull();
+    // A line between two terminals has no station to turn short at.
+    expect(screen.getByText("Short turns")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Add short turn" })).toBeNull();
     // The line's own turnaround and recovery margin; the project's until it sets them (B047).
     const turn = screen.getByLabelText("Shortest turnaround at the ends") as HTMLInputElement;
     const recovery = screen.getByLabelText("Recovery margin") as HTMLInputElement;
@@ -3024,5 +3035,34 @@ describe("service lines", () => {
     const none = withReversal(withReversal(l, 2, false), 4, false);
     expect(none).not.toHaveProperty("reverse_at");
     expect(engineLines(d, [none])[0]).not.toHaveProperty("reverse_at");
+  });
+
+  it("gives the engine a line's short turns by their place in the line, the window in seconds", () => {
+    const [d0] = addLine(doc(), 115);
+    const d = updateLine(d0, "line1", (l) => ({ ...l, stations: [1, 2, 4] }));
+    const l: ServiceLine = {
+      ...d.lines![0]!,
+      short_turns: [
+        { at: 2, trips: { every: 2 } },
+        { at: 2, trips: { share: 0.3 } },
+        { at: 2, trips: { fromMin: 7 * 60, toMin: 9 * 60 } },
+        // Terminals, unknown stations and unusable trips are left out.
+        { at: 4, trips: { every: 2 } },
+        { at: 9, trips: { every: 2 } },
+        { at: 2, trips: { share: 0 } },
+        { at: 2, trips: { fromMin: 9 * 60, toMin: 9 * 60 } },
+      ],
+    };
+    expect(turnStations(l)).toEqual([2]);
+    expect(engineLines(d, [l])[0]!.short_turns).toEqual([
+      { at: 1, trips: { every: 2 } },
+      { at: 1, trips: { share: 0.3 } },
+      { at: 1, trips: { from_s: 7 * 3600, to_s: 9 * 3600 } },
+    ]);
+    // Not past a reversal: those trips would reverse on the way.
+    const rev = withReversal(l, 2, true);
+    expect(turnStations(rev)).toEqual([]);
+    expect(engineLines(d, [rev])[0]).not.toHaveProperty("short_turns");
+    expect(engineLines(d, [{ ...l, short_turns: [] }])[0]).not.toHaveProperty("short_turns");
   });
 });

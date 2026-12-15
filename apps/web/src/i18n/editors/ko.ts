@@ -616,6 +616,7 @@ export const editorsKo = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint": "첫 역에서 출발한 운행은 종점 전의 역에서 회차하여 온 길로 되돌아갑니다.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

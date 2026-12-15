@@ -411,6 +411,7 @@
   "rail.plan.no_train": "brak pociągu: {reason}",
   "rail.plan.no_train_for_siding": "żaden tor do postoju nocnego nie ma pociągu, który można na czas przyprowadzić na tor boczny {track} na stacji końcowej",
   "rail.plan.no_trips": "Brak kursów między {from} a {to}.",
+  "rail.plan.no_turn_track": "{station}: brak toru, na którym pociąg może zawrócić.",
   "rail.plan.no_way_on": "pociąg z toru {track} dojeżdża do: {to} i nie ma dalszej drogi, by rozpocząć kurs",
   "rail.plan.not_stabled": "Pociąg {train} nocuje w miejscu {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Peron {platform} nie ma położenia w projekcie; umieszczono go na środku stacji {station}.",

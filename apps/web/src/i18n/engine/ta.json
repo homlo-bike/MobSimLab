@@ -411,6 +411,7 @@
   "rail.plan.no_train": "ரயில் இல்லை: {reason}",
   "rail.plan.no_train_for_siding": "முனைய நிலையப் பக்கப்பாதை {track} க்கு நேரத்திற்குக் கொண்டுவர எந்த இரவு நிறுத்தத் தண்டவாளத்திலும் ரயில் இல்லை",
   "rail.plan.no_trips": "{from} க்கும் {to} க்கும் இடையே பயணங்கள் இல்லை.",
+  "rail.plan.no_turn_track": "{station}: ரயில் திரும்பக்கூடிய தண்டவாளம் இல்லை.",
   "rail.plan.no_way_on": "{track} இலிருந்து வரும் ரயில் {to} ஐ அடைகிறது, ஆனால் பயணத்தைத் தொடங்க முன்செல்லும் வழி இல்லை",
   "rail.plan.not_stabled": "ரயில் {train} {at} இல் இரவு தங்குகிறது: {reason}.",
   "rail.plan.note.platform_estimated": "நடைமேடை {platform} க்கு வடிவமைப்பில் நிலை இல்லை; {station} நிலையத்தின் நடுவில் வைக்கப்பட்டது.",

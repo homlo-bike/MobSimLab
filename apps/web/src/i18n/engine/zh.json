@@ -411,6 +411,7 @@
   "rail.plan.no_train": "没有列车：{reason}",
   "rail.plan.no_train_for_siding": "没有夜间停放线能及时将列车送到终点站侧线 {track}",
   "rail.plan.no_trips": "{from} 与 {to} 之间没有班次。",
+  "rail.plan.no_turn_track": "{station}：没有可供列车折返的轨道。",
   "rail.plan.no_way_on": "来自 {track} 的列车到达 {to} 后无路可走，无法开始该班次",
   "rail.plan.not_stabled": "列车 {train} 在 {at} 过夜：{reason}。",
   "rail.plan.note.platform_estimated": "站台 {platform} 在设计中没有位置；已放在 {station} 的中部。",

@@ -326,7 +326,82 @@ const lineFields = {
     .nullable()
     .optional()
     .describe("recovery margin, 0.07 = 7 %; null: the project's"),
+  bands: z
+    .array(
+      z.object({
+        from_min: z.number().int().min(0).max(1439).describe("start, minutes after midnight"),
+        to_min: z
+          .number()
+          .int()
+          .min(0)
+          .max(1439)
+          .describe("end, minutes after midnight; at or before the start ends the next morning"),
+        headway_min: z.number().min(1).max(480).describe("minutes between departures in the band"),
+      }),
+    )
+    .max(8)
+    .optional()
+    .describe(
+      "service bands (evening, night, ...): between each band's hours the line runs every headway_min instead of its day service (weekdays, and other days without their own); where two overlap the later one runs; [] removes them",
+    ),
+  short_turns: z
+    .array(
+      z.object({
+        at: elementId.describe(
+          "station the trips turn back at: one of the line's stations after the first terminal and before the last one and the first reversal",
+        ),
+        every: z
+          .union([z.literal(2), z.literal(3), z.literal(4)])
+          .optional()
+          .describe("every 2nd, 3rd or 4th departure from the first terminal turns there"),
+        share: z
+          .number()
+          .gt(0)
+          .max(1)
+          .optional()
+          .describe(
+            "instead of every: this share of the departures (0.3 for 30 %) turns there, spread evenly",
+          ),
+        window_from_min: z
+          .number()
+          .int()
+          .min(0)
+          .max(2879)
+          .optional()
+          .describe(
+            "with window_to_min instead of every: extra trips half a headway after each departure in this window",
+          ),
+        window_to_min: z.number().int().min(1).max(2880).optional(),
+      }),
+    )
+    .max(8)
+    .optional()
+    .describe(
+      "trips from the first terminal that turn back at a station before the last one and go back the way they came, on a track trains can turn on; [] removes them",
+    ),
 };
+
+/** Purpose: a rail line's fields as the railway tool keeps them: bands and short turns in its own shape. */
+function lineAsk(a: Record<string, unknown>): Record<string, unknown> {
+  const out = { ...a };
+  const bands = a.bands as { from_min: number; to_min: number; headway_min: number }[] | undefined;
+  if (bands)
+    out.bands = bands.map((b) => ({ fromMin: b.from_min, toMin: b.to_min, headwayMin: b.headway_min }));
+  const turns = a.short_turns as
+    | { at: number; every?: number; share?: number; window_from_min?: number; window_to_min?: number }[]
+    | undefined;
+  if (turns)
+    out.short_turns = turns.map((s) => ({
+      at: s.at,
+      trips:
+        s.every !== undefined
+          ? { every: s.every }
+          : s.share !== undefined
+            ? { share: s.share }
+            : { fromMin: s.window_from_min ?? NaN, toMin: s.window_to_min ?? NaN },
+    }));
+  return out;
+}
 
 /** What the railway tools need. */
 export interface RailToolDeps {
@@ -667,7 +742,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       annotations: write,
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
-      edit("add_rail_service_line", a, { action: "add_line", ...rest(a) }),
+      edit("add_rail_service_line", a, { action: "add_line", ...lineAsk(rest(a)) }),
     ),
   );
 
@@ -677,7 +752,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Change rail service line",
       description:
         "Change a service line of a project's railway: stations (the whole list), train, units, headways, service " +
-        "hours, dwell, turnaround, reversals, recovery margin, name or colour. Owners and Editors.",
+        "hours, service bands, short turns, dwell, turnaround, reversals, recovery margin, name or colour. Owners and " +
+        "Editors.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
@@ -692,7 +768,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       annotations: write,
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
-      edit("change_rail_service_line", a, { action: "change_line", ...rest(a) }),
+      edit("change_rail_service_line", a, { action: "change_line", ...lineAsk(rest(a)) }),
     ),
   );
 

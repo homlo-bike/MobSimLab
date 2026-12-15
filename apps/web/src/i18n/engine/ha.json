@@ -411,6 +411,7 @@
   "rail.plan.no_train": "babu jirgin ƙasa: {reason}",
   "rail.plan.no_train_for_siding": "babu dogon kwana da ke da jirgin ƙasa da za a kawo zuwa dogon gefe na tashar ƙarshe {track} a kan lokaci",
   "rail.plan.no_trips": "Babu tafiye-tafiye tsakanin {from} da {to}.",
+  "rail.plan.no_turn_track": "{station}: babu dogo da jirgin ƙasa zai iya juyawa a kai.",
   "rail.plan.no_way_on": "jirgin ƙasa daga {track} yana isa {to} ba tare da hanyar ci gaba don fara tafiyar ba",
   "rail.plan.not_stabled": "Jirgin ƙasa {train} yana kwana a {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Dandamali {platform} ba shi da matsayi a ƙirar; an sanya shi a tsakiyar {station}.",

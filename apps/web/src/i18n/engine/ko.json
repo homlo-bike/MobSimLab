@@ -411,6 +411,7 @@
   "rail.plan.no_train": "열차 없음: {reason}",
   "rail.plan.no_train_for_siding": "종착역 측선 {track}에 제시간에 보낼 열차가 야간 유치선에 없음",
   "rail.plan.no_trips": "{from}~{to} 사이에 운행이 없습니다.",
+  "rail.plan.no_turn_track": "{station}: 열차가 회차할 수 있는 선로가 없습니다.",
   "rail.plan.no_way_on": "{track}에서 온 열차가 {to}에 닿지만 운행을 시작할 다음 경로가 없음",
   "rail.plan.not_stabled": "열차 {train}이(가) {at}에서 밤을 보냅니다: {reason}.",
   "rail.plan.note.platform_estimated": "승강장 {platform}은(는) 설계에 위치가 없어 {station}의 가운데에 두었습니다.",

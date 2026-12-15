@@ -411,6 +411,7 @@
   "rail.plan.no_train": "কোনো ট্রেন নেই: {reason}",
   "rail.plan.no_train_for_siding": "শেষ স্টেশনের সাইডিং {track}-এ সময়মতো আনার মতো কোনো ট্রেন কোনো রাতের ট্র্যাকে নেই",
   "rail.plan.no_trips": "{from} ও {to}-এর মধ্যে কোনো যাত্রা নেই।",
+  "rail.plan.no_turn_track": "{station}: ট্রেন ফিরে যেতে পারে এমন কোনো ট্র্যাক নেই।",
   "rail.plan.no_way_on": "{track} থেকে একটি ট্রেন {to}-এ পৌঁছায়, কিন্তু যাত্রা শুরু করতে সামনে যাওয়ার কোনো পথ নেই",
   "rail.plan.not_stabled": "ট্রেন {train} রাত কাটায় এখানে: {at}। কারণ: {reason}।",
   "rail.plan.note.platform_estimated": "নকশায় প্ল্যাটফর্ম {platform}-এর কোনো অবস্থান নেই; {station}-এর মাঝখানে বসানো হয়েছে।",
