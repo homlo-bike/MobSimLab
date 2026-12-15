@@ -21,7 +21,7 @@ describe("road run notes from the worker", () => {
       text: "Junction setup: 21 junctions given traffic lights, 0 without",
       msg: { key: "road.note.junctionSetup", args: { on: 21, off: 0 } },
     };
-    expect(roadNoteText(t, note)).toBe("Knotenpunkte: 21 Knotenpunkte mit Ampel, 0 ohne");
+    expect(roadNoteText(t, note)).toBe("Knoten: 21 mit Ampeln, 0 ohne.");
     const slot: RoadNote = {
       text: "vehicle 1 has no slot in the depot: it starts at the depot gate",
       msg: { key: "road.note.noSlot", args: { n: 1 } },
