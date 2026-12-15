@@ -45,6 +45,8 @@ export const workspaceUiJa = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "最後に開いたときの状態",
   "checks.ruleDetail": "ルール: {rule} · {cite}",
   "checkRule.stop_spacing": "停留所間隔",

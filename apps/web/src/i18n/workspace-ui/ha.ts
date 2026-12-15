@@ -45,6 +45,8 @@ export const workspaceUiHa = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "kamar yadda yake lokacin buɗewa ta ƙarshe",
   "checks.ruleDetail": "Doka: {rule} · {cite}",
   "checkRule.stop_spacing": "Tazarar tasha",

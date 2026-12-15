@@ -45,6 +45,8 @@ export const workspaceUiFa = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "مانند آخرین باز شدن",
   "checks.ruleDetail": "قاعده: {rule} · {cite}",
   "checkRule.stop_spacing": "فاصلهٔ ایستگاه‌ها",

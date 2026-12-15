@@ -44,6 +44,8 @@ export const workspaceUiYo = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "bí ó ṣe wà nígbà tí a ṣí i kẹ́yìn",
   "checks.ruleDetail": "Òfin: {rule} · {cite}",
   "checkRule.stop_spacing": "Àyè láàrin ibùdó",

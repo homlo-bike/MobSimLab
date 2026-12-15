@@ -46,6 +46,8 @@ export const workspaceUiIt = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "come all’ultima apertura",
   "checks.ruleDetail": "Regola: {rule} · {cite}",
   "checkRule.stop_spacing": "Distanza tra le fermate",

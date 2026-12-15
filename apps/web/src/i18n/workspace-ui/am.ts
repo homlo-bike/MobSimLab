@@ -44,6 +44,8 @@ export const workspaceUiAm = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "ለመጨረሻ ጊዜ ሲከፈት እንደነበረው",
   "checks.ruleDetail": "ደንብ፦ {rule} · {cite}",
   "checkRule.stop_spacing": "በማቆሚያዎች መካከል ያለ ርቀት",

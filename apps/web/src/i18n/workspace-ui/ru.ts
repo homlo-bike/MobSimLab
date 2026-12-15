@@ -45,6 +45,8 @@ export const workspaceUiRu = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "на момент последнего открытия",
   "checks.ruleDetail": "Правило: {rule} · {cite}",
   "checkRule.stop_spacing": "Расстояние между остановками",

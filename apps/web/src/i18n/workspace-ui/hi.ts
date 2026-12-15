@@ -44,6 +44,8 @@ export const workspaceUiHi = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "पिछली बार खोलने के समय जैसी",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "स्टॉप के बीच दूरी",

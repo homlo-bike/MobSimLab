@@ -45,6 +45,8 @@ export const workspaceUiTe = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "చివరిసారి తెరిచినప్పటిలా",
   "checks.ruleDetail": "నియమం: {rule} · {cite}",
   "checkRule.stop_spacing": "స్టాప్‌ల మధ్య దూరం",

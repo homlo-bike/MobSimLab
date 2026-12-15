@@ -45,6 +45,8 @@ export const workspaceUiMr = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "शेवटच्या वेळी उघडले तेव्हासारख्या",
   "checks.ruleDetail": "नियम: {rule} · {cite}",
   "checkRule.stop_spacing": "थांब्यांमधील अंतर",

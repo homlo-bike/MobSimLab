@@ -45,6 +45,8 @@ export const workspaceUiIg = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "dịka ọ dị mgbe e mepere ya ikpeazụ",
   "checks.ruleDetail": "Iwu: {rule} · {cite}",
   "checkRule.stop_spacing": "Oghere n'etiti ebe nkwụsị",

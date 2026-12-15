@@ -7,6 +7,7 @@ import { useConsoleMessage } from "../shell/messageConsole";
 import { findMode, projectValues, type PluginTool } from "../plugins/registry";
 import { dispatchRules, loadKits, zoneSystem } from "./engine";
 import { fmtInt } from "./format";
+import { zoneIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
 import { drawKit, ensureKitLayers, loadLocal, removeKitLayers, saveLocal, setKitColor } from "./mapLayers";
 import type { DispatchResult, Kits, KitsLoader, LonLat, ZoneView } from "./types";
@@ -321,7 +322,19 @@ export function ZoneEditor({
           <Stat label={t("drt.vhours")} value={fmtInt(view.vehicle_hours_per_day)} />
         </div>
       )}
-      {view && <Issues issues={view.issues} where={() => null} source={tool.id} label={tool.label} />}
+      {view && (
+        <Issues
+          issues={view.issues}
+          where={() => null}
+          source={tool.id}
+          label={tool.label}
+          fixes={(i) =>
+            zoneIssueFixes(i, (fleet) => setDoc((d) => ({ ...d, fleet })), {
+              setFleet: (n) => t("fix.setFleet", { count: n }),
+            })
+          }
+        />
+      )}
       {kits && simInput && (
         <button type="button" className="btn self-start" disabled={simulating} onClick={simulate}>
           {simulating ? t("drt.simulating") : t("drt.simulate")}

@@ -45,6 +45,8 @@ export const workspaceUiTr = {
   "fix.addChargers.one": "Add {count} charger",
   "fix.addChargers.other": "Add {count} chargers",
   "fix.openDepots": "Open depots",
+  "fix.removeCall": "Remove call",
+  "fix.setFleet": "Set fleet to {count}",
   "checks.lastOpened": "son açıldığındaki haliyle",
   "checks.ruleDetail": "Kural: {rule} · {cite}",
   "checkRule.stop_spacing": "Durak aralığı",

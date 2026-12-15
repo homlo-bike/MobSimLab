@@ -21,6 +21,7 @@ import {
 } from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
+import { spanIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
 import {
   drawKit,
@@ -486,6 +487,15 @@ export function SpanLineEditor({
           where={where}
           source={tool.id}
           label={tool.label}
+          fixes={(i) =>
+            spanIssueFixes(
+              i,
+              view,
+              system.tower_height_m,
+              { setTowers, selectStation: setSelected },
+              { addTower: t("cable.addTower"), selectStation: t("fix.selectStation") },
+            )
+          }
           onShow={(i) => {
             const at =
               i.station !== undefined
