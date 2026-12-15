@@ -985,7 +985,7 @@ export class RunsService implements OnApplicationBootstrap {
       .where("kind", "=", "simulation")
       .executeTakeFirst();
     const topology = savedTopology(r?.rail ?? null);
-    if (topology === null) throw new NotFoundException("this simulation has no saved track layout");
+    if (topology === null) throw new NotFoundException("this simulation has no such part");
     return gzipSync(topology);
   }
 
