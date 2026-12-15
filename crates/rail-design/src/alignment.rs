@@ -497,6 +497,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
     }
     let n = verts.len();
     let storage = t.usage == TrackUse::Storage;
+    let kept_speed = t.kept_speed_kmh();
     let mut info: Vec<Option<VertexInfo>> = (0..n).map(|_| None).collect();
     for i in 1..n.saturating_sub(1) {
         let (a0, a1, a2) = (verts[i - 1], verts[i], verts[i + 1]);
@@ -677,8 +678,15 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             cant_mm: cs.cant_mm,
             cant_deficiency_mm: cs.deficiency_mm,
         });
+        // An existing railway kept as it is is checked against its own speed from OSM: the radius
+        // whose curve speed reaches it (R = 11.8 v² / (D + I)), not the minimum for new track at
+        // the mode's design speed (Syria test: 472 errors on five main lines taken over).
+        let kept = kept_speed.filter(|_| !storage);
         let min_r = if storage {
             inp.storage_radius
+        } else if let Some(v) = kept {
+            let emax = if inp.embedded { 0.0 } else { p.max_cant_mm };
+            11.8 * v * v / (emax + p.max_cant_deficiency_mm).max(1.0)
         } else {
             p.min_radius_m
         };
@@ -688,7 +696,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
             } else {
                 msg!(
                     "rail.alignment.for_speed",
-                    speed = format!("{} km/h", p.design_speed_kmh)
+                    speed = format!("{} km/h", kept.map_or(p.design_speed_kmh, f64::round))
                 )
             };
             issues.push(Issue::error(
@@ -1000,6 +1008,7 @@ mod tests {
             renews_existing: false,
             osm_ways: Vec::new(),
             existing_track: None,
+            osm_source: None,
             single: Vec::new(),
             design_profile: None,
             structures: Vec::new(),
@@ -1055,6 +1064,64 @@ mod tests {
         let last = g.centre.last().unwrap();
         assert!(last.p.dist(P2::new(1000.0, 1000.0)) < 1e-6);
         assert!(g.issues.is_empty(), "{:?}", g.issues);
+    }
+
+    #[test]
+    fn an_existing_track_kept_is_checked_against_its_own_speed() {
+        use crate::model::{ExistingTrack, OsmSource};
+        let p = defaults().mode(RailMode::LongDistanceRail);
+        let pi = Pi {
+            x: 1000.0,
+            y: 0.0,
+            radius_m: Some(300.0),
+            transition_m: None,
+            level: None,
+        };
+        let errors = |t: &Track| -> Vec<String> {
+            let g = fit(&FitInput {
+                track: t,
+                start: free(0.0, 0.0),
+                end: Some(free(1000.0, 1000.0)),
+                params: p,
+                storage_radius: 190.0,
+                embedded: false,
+                keep_clear: &[],
+                street_half_width: &[],
+            });
+            g.issues
+                .iter()
+                .filter(|i| i.msg.key == "rail.alignment.radius_below_minimum")
+                .map(|i| format!("{:?}", i.msg.args))
+                .collect()
+        };
+        let speed = |v: f64| {
+            let mut t = track(vec![pi.clone()], 1);
+            t.existing_track = Some(ExistingTrack::Keep);
+            t.osm_source = Some(OsmSource {
+                maxspeed_kmh: Some(v),
+            });
+            t
+        };
+        // New track: below the minimum for the mode's design speed.
+        let new = errors(&track(vec![pi.clone()], 1));
+        assert_eq!(new.len(), 1);
+        assert!(
+            new[0].contains(&format!("{} km/h", p.design_speed_kmh)),
+            "{new:?}"
+        );
+        // Kept at 80 km/h, which 300 m allows: no error.
+        assert_eq!(errors(&speed(80.0)), Vec::<String>::new());
+        // Kept at 160 km/h, which needs a wider curve: an error for 160 km/h.
+        let fast = errors(&speed(160.0));
+        assert_eq!(fast.len(), 1);
+        assert!(fast[0].contains("160 km/h"), "{fast:?}");
+        // Kept without a speed from OSM, or upgraded: the mode's rules.
+        let mut unknown = speed(80.0);
+        unknown.osm_source = Some(OsmSource::default());
+        assert_eq!(errors(&unknown).len(), 1);
+        let mut upgraded = speed(80.0);
+        upgraded.existing_track = Some(ExistingTrack::Upgrade);
+        assert_eq!(errors(&upgraded).len(), 1);
     }
 
     #[test]
