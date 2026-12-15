@@ -73,13 +73,13 @@ export const mapLayersZu: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.fixedFails": "{name}: idepho ekhethiwe ayiphumeleli ekuhlolweni: {reason}.",
   "fleetHomes.split":
     "{name}: ayikho idepho ethatha wonke umzila, ngakho izimoto zawo zihlukaniswe kumadepho angu-{count}.",
-  "fleetHomes.layer.no_depot": "iphrojekthi ayinayo idepho yamabhasi",
-  "fleetHomes.layer.mode": "ayikho idepho eyamukela lolu hlobo",
-  "fleetHomes.layer.size": "ayikho indawo yedepho ende noma ebanzi ngokwanele",
-  "fleetHomes.layer.reach": "ayikho idepho efanele enesango lokuphuma",
-  "fleetHomes.layer.energy": "ayikho idepho efanele enendawo yokushaja",
-  "fleetHomes.layer.capacity": "yonke idepho efanele igcwele",
+  "fleetHomes.layer.no_depot": "alikho idepho yamabhasi",
+  "fleetHomes.layer.mode": "imodi ayikhonzwa",
+  "fleetHomes.layer.size": "izindawo zincane kakhulu",
+  "fleetHomes.layer.reach": "akukho sango lokuphuma",
+  "fleetHomes.layer.energy": "akukho ndawo yokushaja",
+  "fleetHomes.layer.capacity": "amadepho ayagcwala",
   "fleetHomes.railNoRoom":
     "{name}: izitimela ezilondoloziwe ezingu-{count} azitholi ndawo kujantshi wokugcina.",
-  "fleetHomes.layer.rail_capacity": "awukho ujantshi wokugcina ofinyelelwa umzila onendawo",
+  "fleetHomes.layer.rail_capacity": "akukho ndawo yokupaka",
 };

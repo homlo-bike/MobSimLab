@@ -73,13 +73,13 @@ export const mapLayersFr: Record<keyof typeof mapLayersEn, string> = {
   "fleetHomes.fixedFails": "{name} : le dépôt choisi ne passe pas une vérification : {reason}.",
   "fleetHomes.split":
     "{name} : aucun dépôt ne contient toute la ligne, ses véhicules sont répartis sur {count} dépôts.",
-  "fleetHomes.layer.no_depot": "le projet n’a pas de dépôt de bus",
-  "fleetHomes.layer.mode": "aucun dépôt n’accepte ce mode",
-  "fleetHomes.layer.size": "aucune place de dépôt n’est assez longue ou large",
-  "fleetHomes.layer.reach": "aucun dépôt adapté n’a de portail de sortie",
-  "fleetHomes.layer.energy": "aucun dépôt adapté n’a de place de recharge",
-  "fleetHomes.layer.capacity": "tous les dépôts adaptés sont pleins",
+  "fleetHomes.layer.no_depot": "pas de dépôt de bus",
+  "fleetHomes.layer.mode": "mode non desservi",
+  "fleetHomes.layer.size": "places trop petites",
+  "fleetHomes.layer.reach": "pas de portail de sortie",
+  "fleetHomes.layer.energy": "pas de place de recharge",
+  "fleetHomes.layer.capacity": "dépôts pleins",
   "fleetHomes.railNoRoom":
     "{name} : {count} rames de réserve ne trouvent pas de place sur une voie de garage.",
-  "fleetHomes.layer.rail_capacity": "aucune voie de garage atteinte par la ligne n’a de place",
+  "fleetHomes.layer.rail_capacity": "pas de place de remisage",
 };
