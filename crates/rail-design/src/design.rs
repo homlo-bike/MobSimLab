@@ -75,6 +75,9 @@ pub struct Design {
     pub stations: Vec<StationGeo>,
     /// Track geometry (tracks whose start could be resolved).
     pub tracks: Vec<TrackGeo>,
+    /// The abandoned tracks with their geometry: drawn only, out of the services, the checks and
+    /// the costs (they are not in `tracks` or in `network`).
+    pub abandoned: Vec<(Track, TrackGeo)>,
     /// Switch geometry.
     pub switches: Vec<SwitchGeo>,
     /// Crossings between tracks.
@@ -360,6 +363,8 @@ pub fn build_with_terrain(
 
 /// Purpose: as [`build_with_terrain`], with the project's choice from the switches and crossings
 /// catalogue: the default turnout per mode, and the elements the panel offers (pure).
+/// Abandoned tracks are left out of the design and its checks, with the switches and signals on
+/// them; they are fitted on their own afterwards, to be drawn ([`Design::abandoned`]).
 pub fn build_with_choice(
     net: &Network,
     draft: Option<u32>,
@@ -368,6 +373,118 @@ pub fn build_with_choice(
     values: &BTreeMap<String, f64>,
     choice: &crate::params::SwitchChoice,
     terrain: &crate::terrain::Terrain,
+) -> Design {
+    if !net.tracks.iter().any(Track::abandoned) {
+        return build_used(net, draft, streets, railways, values, choice, terrain, true);
+    }
+    // The whole drawing's geometry first, without the checks: the abandoned tracks are drawn as
+    // fitted there, and the ends of tracks in use at switches on abandoned tracks stay where they
+    // were.
+    let all = build_used(net, draft, streets, &[], values, choice, terrain, false);
+    let used = without_abandoned(net, &all.switches);
+    // The ways an abandoned track was taken over from are that track: not existing railways.
+    let taken: std::collections::BTreeSet<i64> = net
+        .tracks
+        .iter()
+        .filter(|t| t.abandoned())
+        .flat_map(|t| t.osm_ways.iter().copied())
+        .collect();
+    let railways: Vec<_> = railways
+        .iter()
+        .filter(|r| !taken.contains(&r.way))
+        .cloned()
+        .collect();
+    let mut design = build_used(
+        &used, draft, streets, &railways, values, choice, terrain, true,
+    );
+    design.abandoned = all
+        .tracks
+        .into_iter()
+        .filter_map(|g| {
+            let t = net.tracks.iter().find(|t| t.id == g.id && t.abandoned())?;
+            Some((t.clone(), g))
+        })
+        .collect();
+    design
+}
+
+/// Purpose: the document without its abandoned tracks and what lies on them: the switches on
+/// them, the planner's signals on them or on those switches, slips in their crossings and their
+/// places in yards. A track in use that starts or ends at a switch on an abandoned track gets a
+/// free end there, where the switch's leg was built (`built`, the whole drawing's switches; pure).
+fn without_abandoned(net: &Network, built: &[SwitchGeo]) -> Network {
+    use crate::signal::SignalAt;
+    let gone: std::collections::BTreeSet<u32> = net
+        .tracks
+        .iter()
+        .filter(|t| t.abandoned())
+        .map(|t| t.id)
+        .collect();
+    let mut used = net.clone();
+    used.tracks.retain(|t| !gone.contains(&t.id));
+    used.switches.retain(|s| !gone.contains(&s.track));
+    let switches: std::collections::BTreeSet<u32> = used.switches.iter().map(|s| s.id).collect();
+    let on_used = |at: &SignalAt| match at {
+        SignalAt::Track { track, .. } => !gone.contains(track),
+        SignalAt::Leg { switch, .. } => switches.contains(switch),
+        SignalAt::Station { .. } => true,
+    };
+    if let Some(signals) = used.signals.as_mut() {
+        signals.retain(|s| on_used(&s.at));
+    }
+    used.signals_removed.retain(|k| on_used(&k.at));
+    // A crossing's id is `x{trackA}-{trackB}-{n}`.
+    used.slips.retain(|s| {
+        !s.crossing
+            .trim_start_matches('x')
+            .split('-')
+            .take(2)
+            .filter_map(|id| id.parse::<u32>().ok())
+            .any(|id| gone.contains(&id))
+    });
+    for y in &mut used.yards {
+        y.tracks.retain(|id| !gone.contains(id));
+    }
+    let free = |a: &mut Anchor| {
+        let Anchor::Switch { switch, leg } = *a else {
+            return;
+        };
+        if switches.contains(&switch) {
+            return;
+        }
+        let at = built
+            .iter()
+            .find(|g| g.id == switch)
+            .and_then(|g| g.anchors.get(leg));
+        if let Some(r) = at {
+            *a = Anchor::Free {
+                x: r.p.x,
+                y: r.p.y,
+                level: r.level,
+            };
+        }
+    };
+    for t in &mut used.tracks {
+        free(&mut t.start);
+        if let Some(e) = t.end.as_mut() {
+            free(e);
+        }
+    }
+    used
+}
+
+/// Purpose: [`build_with_choice`] for a document without abandoned tracks; with `checks` false,
+/// only the geometry of its stations, tracks and switches (pure).
+#[allow(clippy::too_many_arguments)]
+fn build_used(
+    net: &Network,
+    draft: Option<u32>,
+    streets: &[crate::street::Street],
+    railways: &[crate::existing::ExistingRail],
+    values: &BTreeMap<String, f64>,
+    choice: &crate::params::SwitchChoice,
+    terrain: &crate::terrain::Terrain,
+    checks: bool,
 ) -> Design {
     let d = defaults();
     let params = net
@@ -686,6 +803,7 @@ pub fn build_with_choice(
         train_length,
         stations,
         tracks,
+        abandoned: vec![],
         switches,
         crossings: vec![],
         level_crossings: vec![],
@@ -702,6 +820,9 @@ pub fn build_with_choice(
         network: net.clone(),
         switch_choice: choice.clone(),
     };
+    if !checks {
+        return design;
+    }
     design.existing = crate::existing::locate(&design, railways);
     // Joins before the checks: an end joining an existing railway is not an open end.
     design.joins = crate::existing::joins(&design);
@@ -2195,6 +2316,56 @@ fn track_label(dz: &Design, id: u32) -> engine_msg::Arg {
 mod tests {
     use super::*;
     use crate::model::{Level, Power};
+
+    /// The tram example with one track marked abandoned.
+    fn abandoned_in_sample(id: u32) -> (Network, Design) {
+        let mut net = crate::sample::sample(RailMode::Tram, 36.3, 33.5);
+        for t in net.tracks.iter_mut().filter(|t| t.id == id) {
+            t.existing_track = Some(crate::model::ExistingTrack::Abandoned);
+        }
+        let d = build(&net, None);
+        (net, d)
+    }
+
+    #[test]
+    fn abandoned_track_is_drawn_but_not_run_or_checked() {
+        let before = build(&crate::sample::sample(RailMode::Tram, 36.3, 33.5), None);
+        assert!(before.crossings.iter().any(|c| c.tracks.contains(&7)));
+        let (_, d) = abandoned_in_sample(7);
+        assert!(d.track(7).is_none());
+        assert_eq!(
+            d.abandoned.iter().map(|(t, _)| t.id).collect::<Vec<_>>(),
+            [7]
+        );
+        assert!(d.abandoned[0].1.length > 10.0);
+        assert!(!d.crossings.iter().any(|c| c.tracks.contains(&7)));
+        assert!(!d.issues.iter().any(|i| i.ref_id == Some(7)));
+        let topo = crate::topology::topology(&d);
+        assert!(!topo
+            .sections
+            .iter()
+            .any(|s| s.source.kind == "track" && s.source.id == 7));
+        assert!(topo
+            .sections
+            .iter()
+            .any(|s| s.source.kind == "track" && s.source.id == 3));
+    }
+
+    #[test]
+    fn track_off_a_switch_on_an_abandoned_track_keeps_its_place() {
+        let before = build(&crate::sample::sample(RailMode::Tram, 36.3, 33.5), None);
+        let siding = before.track(6).expect("the example has its siding").clone();
+        let (_, d) = abandoned_in_sample(3);
+        assert!(d.track(3).is_none());
+        assert!(d.switches.is_empty());
+        let after = d.track(6).expect("the siding is still built");
+        let (a, b) = (siding.centre[0].p, after.centre[0].p);
+        assert!((a.x - b.x).abs() < 0.01 && (a.y - b.y).abs() < 0.01);
+        assert!(!d
+            .issues
+            .iter()
+            .any(|i| [3, 4, 5].contains(&i.ref_id.unwrap_or(0))));
+    }
 
     fn straight(id: u32, a: (f64, f64), b: (f64, f64), mode: Option<RailMode>) -> Track {
         Track {

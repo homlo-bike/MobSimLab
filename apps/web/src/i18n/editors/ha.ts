@@ -240,6 +240,9 @@ export const editorsHa = {
   "rail.construction.keep": "Ajiye",
   "rail.construction.renew": "Sabunta",
   "rail.construction.upgrade": "Ingantawa",
+  "rail.construction.abandoned": "Watsattacce",
+  "rail.construction.abandonedHint":
+    "Layin dogo da ke akwai wanda ba a amfani da shi: babu jirgin da ke bi a kai, ba a duba shi kuma ba a ƙididdige kuɗinsa.",
   "rail.construction.newHint": "Ana gina shi sabo kuma ana kirga kuɗinsa a matsayin sabon gini.",
   "rail.construction.keepHint": "Layin dogo da ke akwai da aka bar shi yadda yake: babu kuɗin gini.",
   "rail.construction.renewHint":

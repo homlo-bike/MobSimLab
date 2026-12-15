@@ -244,6 +244,9 @@ export const editorsTa = {
   "rail.construction.keep": "வைத்திரு",
   "rail.construction.renew": "புதுப்பி",
   "rail.construction.upgrade": "மேம்படுத்து",
+  "rail.construction.abandoned": "கைவிடப்பட்டது",
+  "rail.construction.abandonedHint":
+    "பயன்பாட்டில் இல்லாத இருக்கும் ரயில்பாதை: இதில் ரயில்கள் ஓடாது, இது சரிபார்க்கப்படவோ செலவு கணக்கிடப்படவோ இல்லை.",
   "rail.construction.newHint": "புதிதாகக் கட்டப்பட்டு, புதிய கட்டுமானமாகச் செலவு கணக்கிடப்படும்.",
   "rail.construction.keepHint": "இருக்கும் ரயில்பாதை அப்படியே வைக்கப்படும்: கட்டுமானச் செலவு இல்லை.",
   "rail.construction.renewHint":

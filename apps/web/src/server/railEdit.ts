@@ -59,6 +59,7 @@ import type {
   AcceptAt,
   Anchor,
   Bed,
+  ExistingTrack,
   Level,
   LonLat,
   Network,
@@ -109,6 +110,8 @@ export interface TrackProps {
   directions?: ("forward" | "back" | "both")[];
   storage_role?: StorageRole | null;
   renews_existing?: boolean;
+  /** New construction, or what the project does to the existing railway the track is (`existing_track`). */
+  construction?: "new" | ExistingTrack;
   single?: [number, number][];
   structures?: StructureSpan[];
 }
@@ -474,6 +477,18 @@ function done(
   };
 }
 
+/**
+ * Purpose: set what the project does with a track when asked: new construction drops `existing_track`, an existing
+ * railway sets it. Output: the track, unchanged without the ask.
+ */
+function withConstruction(t: Track, construction: TrackProps["construction"]): Track {
+  if (!construction) return t;
+  if (construction !== "new") return { ...t, existing_track: construction };
+  const out = { ...t };
+  delete out.existing_track;
+  return out;
+}
+
 /** Purpose: copy the properties given onto an object, leaving the others as they are. */
 function setProps<T extends object>(o: T, props: Partial<T>): T {
   const out = { ...o };
@@ -801,7 +816,7 @@ export async function railwayChange(
           points: via,
           end,
         };
-        t = setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>);
+        t = withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction);
         const leadMin = Math.max(8, view.params.recommended_radius_m * 0.08);
         const rule: LeadRule = {
           min: leadMin,
@@ -874,7 +889,7 @@ export async function railwayChange(
         const start = rejoin(old.start, ask.start_station_tracks, "start");
         const finish = rejoin(old.end, ask.end_station_tracks, "end");
         doc = update(doc, "tracks", ask.track, (t) => ({
-          ...setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>),
+          ...withConstruction(setProps(t, pickKeys(ask, TRACK_KEYS) as Partial<Track>), ask.construction),
           ...(ask.via ? { points: points(ask.via, ask.level ?? old.level) } : {}),
           ...(corners ? { points: corners } : {}),
           start,

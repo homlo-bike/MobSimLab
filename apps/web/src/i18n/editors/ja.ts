@@ -222,6 +222,9 @@ export const editorsJa = {
   "rail.construction.keep": "現状維持",
   "rail.construction.renew": "更新",
   "rail.construction.upgrade": "改良",
+  "rail.construction.abandoned": "廃線",
+  "rail.construction.abandonedHint":
+    "使われていない既存の鉄道です。列車は走らず、チェックも費用計算もされません。",
   "rail.construction.newHint": "新たに建設し、新設として費用を計上します。",
   "rail.construction.keepHint": "既存の鉄道をそのまま使います。建設費はかかりません。",
   "rail.construction.renewHint":

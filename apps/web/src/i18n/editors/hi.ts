@@ -239,6 +239,9 @@ export const editorsHi = {
   "rail.construction.keep": "रखें",
   "rail.construction.renew": "नवीनीकरण",
   "rail.construction.upgrade": "उन्नयन",
+  "rail.construction.abandoned": "परित्यक्त",
+  "rail.construction.abandonedHint":
+    "उपयोग से बाहर मौजूदा रेलवे: इस पर कोई ट्रेन नहीं चलती, और न इसकी जाँच होती है न लागत गिनी जाती है।",
   "rail.construction.newHint": "नया बनाया जाता है और नए निर्माण के रूप में लागत गिनी जाती है।",
   "rail.construction.keepHint": "मौजूदा रेलवे जैसी है वैसी रखी जाती है: कोई निर्माण लागत नहीं।",
   "rail.construction.renewHint":

@@ -222,6 +222,9 @@ export const editorsIg = {
   "rail.construction.keep": "Debe",
   "rail.construction.renew": "Megharịa",
   "rail.construction.upgrade": "Kwalite",
+  "rail.construction.abandoned": "Agbahapụrụ",
+  "rail.construction.abandonedHint":
+    "Ụzọ ụgbọ oloko dị adị a naghị eji: ọ dịghị ụgbọ oloko na-agba na ya, a naghị enyocha ya ma ọ bụ gụọ ọnụ ya.",
   "rail.construction.newHint": "E wuru ya ọhụrụ, a gụkwara ọnụ ya dịka iwu ọhụrụ.",
   "rail.construction.keepHint": "Ụzọ ụgbọ oloko dị adị a hapụrụ ka ọ dị: enweghị ọnụ iwu.",
   "rail.construction.renewHint":

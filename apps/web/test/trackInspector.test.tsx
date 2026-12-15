@@ -55,6 +55,7 @@ describe("track inspector", () => {
       ["Keep", "keep"],
       ["Renew", "renew"],
       ["Upgrade", "upgrade"],
+      ["Abandoned", "abandoned"],
     ] as const) {
       fireEvent.click(screen.getByRole("radio", { name: label }));
       expect((setDoc.mock.lastCall![0] as Network).tracks[0]!.existing_track).toBe(how);

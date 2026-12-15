@@ -241,6 +241,9 @@ export const editorsUz = {
   "rail.construction.keep": "Saqlash",
   "rail.construction.renew": "Yangilash",
   "rail.construction.upgrade": "Modernizatsiya",
+  "rail.construction.abandoned": "Tashlab ketilgan",
+  "rail.construction.abandonedHint":
+    "Foydalanilmaydigan mavjud temir yoʻl: unda poyezdlar yurmaydi, u tekshirilmaydi va xarajati hisoblanmaydi.",
   "rail.construction.newHint": "Yangidan quriladi va yangi qurilish sifatida hisoblanadi.",
   "rail.construction.keepHint": "Mavjud temir yoʻl boricha qoladi: qurilish xarajati yoʻq.",
   "rail.construction.renewHint":
