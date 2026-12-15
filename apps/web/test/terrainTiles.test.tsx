@@ -7,7 +7,11 @@ import { buildDrawnNetwork } from "../src/features/capacity/drawn";
 import { designSources } from "../src/features/noise/inputs";
 import { loadRailEngine } from "../src/features/railways/engine";
 import { addLine, engineLines } from "../src/features/railways/serviceLines";
-import { buildWithTerrain, type HeightsFetcher } from "../src/features/railways/terrainTiles";
+import {
+  buildWithTerrain,
+  type HeightsFetcher,
+  type TerrainTileAsk,
+} from "../src/features/railways/terrainTiles";
 import type { Network } from "../src/features/railways/types";
 import { buildRailway, useRailBuild } from "../src/features/tables/railBuild";
 import { projectFeed } from "../src/features/timetables/feed";
@@ -46,6 +50,51 @@ describe("building a railway with its terrain heights", () => {
     const [line] = e.publishLines(engineLines(net), "weekday").lines;
     expect(line!.trips).toBe(0);
     expect(line!.issues.join(" ")).toMatch(/stalls on a gradient too steep/);
+    e.dispose();
+  });
+
+  it("reads only the tiles a kept-tile source does not hold, and builds as with heights at points", async () => {
+    const net = metro();
+    const kept = new Map<string, (number | null)[]>();
+    const asked: { key: string; points: boolean }[][] = [];
+    const tiles = {
+      tiles: vi.fn(async (asks: TerrainTileAsk[]) => {
+        asked.push(asks.map((a) => ({ key: a.key, points: !!a.points })));
+        return Promise.all(
+          asks.map(async (a) => {
+            if (!a.points) return kept.get(a.key) ?? null;
+            const h = await steep(a.points);
+            kept.set(a.key, h);
+            return h;
+          }),
+        );
+      }),
+    };
+    const byPoints = await loadRailEngine();
+    const want = await buildWithTerrain(byPoints, net, steep);
+    byPoints.dispose();
+
+    const first = await loadRailEngine();
+    expect(await buildWithTerrain(first, net, tiles)).toEqual(want);
+    first.dispose();
+    expect(kept.size).toBeGreaterThan(0);
+    // The first asks without points; nothing is kept yet, so every tile is read with its points.
+    expect(asked[0]!.every((a) => !a.points)).toBe(true);
+    expect(
+      asked
+        .slice(1)
+        .flat()
+        .every((a) => a.points),
+    ).toBe(true);
+
+    // Built again (a new thread for the next change): every tile is kept, so none is read.
+    asked.length = 0;
+    const e = await loadRailEngine();
+    const points = vi.spyOn(e, "terrainTilePoints");
+    expect(await buildWithTerrain(e, net, tiles)).toEqual(want);
+    expect(asked).toHaveLength(1);
+    expect(asked[0]!.every((a) => !a.points)).toBe(true);
+    expect(points).not.toHaveBeenCalled();
     e.dispose();
   });
 
