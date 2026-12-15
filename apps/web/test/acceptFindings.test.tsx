@@ -86,8 +86,8 @@ describe("accepting findings one by one", () => {
     };
     const setDoc = vi.fn();
     const { rerender } = render(<AcceptFindings doc={doc} issues={[issue]} setDoc={setDoc} />);
-    fireEvent.click(screen.getByRole("button", { name: "Accept with a reason" }));
-    const accept = screen.getByRole("button", { name: "Accept with a reason" }) as HTMLButtonElement;
+    fireEvent.click(screen.getByRole("button", { name: "Accept" }));
+    const accept = screen.getByRole("button", { name: "Accept" }) as HTMLButtonElement;
     expect(accept.disabled).toBe(true);
     fireEvent.change(screen.getByLabelText("Reason"), { target: { value: " As built in 1908 " } });
     fireEvent.click(accept);
