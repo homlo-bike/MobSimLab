@@ -3,7 +3,13 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { CalendarModule } from "../src/calendar/calendar.module";
 import { NagerClient } from "../src/gateway/nager.client";
-import { monthlyClimate, OpenMeteoClient, openMeteoSettings } from "../src/gateway/openmeteo.client";
+import {
+  LIMITED_FOR_MS,
+  monthlyClimate,
+  OpenMeteoClient,
+  OpenMeteoError,
+  openMeteoSettings,
+} from "../src/gateway/openmeteo.client";
 
 /** Two years of daily temperatures: each month's mean is its number, max 5 °C above, min 5 °C below ±1. */
 function daily() {
@@ -94,6 +100,53 @@ describe("Open-Meteo client", () => {
     expect(calls).toHaveLength(2);
     expect(() => client.climate(91, 0)).toThrow();
   });
+
+  it("does not wait through retries for a timeout", async () => {
+    const calls: string[] = [];
+    const client = new OpenMeteoClient({
+      fetchImpl: ((url: string, init: RequestInit) => {
+        calls.push(url);
+        return new Promise((_, reject) =>
+          init.signal!.addEventListener("abort", () => reject(new Error("aborted"))),
+        );
+      }) as unknown as typeof fetch,
+      sleep: async () => {},
+      timeoutMs: 5,
+      endpoint: "https://meteo.test/v1/archive",
+      apiKey: null,
+    });
+    await expect(client.climate(35, 38)).rejects.toMatchObject({ status: 504 });
+    expect(calls).toHaveLength(1);
+  });
+
+  it("does not ask again for a while after Open-Meteo's request limit, and says why", async () => {
+    let t = 0;
+    const calls: string[] = [];
+    const client = new OpenMeteoClient({
+      fetchImpl: (async (url: string) => {
+        calls.push(url);
+        return new Response(
+          JSON.stringify({
+            reason: "Daily API request limit exceeded. Please try again tomorrow.",
+            error: true,
+          }),
+          { status: 429 },
+        );
+      }) as unknown as typeof fetch,
+      sleep: async () => {},
+      now: () => t,
+      endpoint: "https://meteo.test/v1/archive",
+      apiKey: null,
+    });
+    const limit = { status: 503, message: expect.stringMatching(/Daily API request limit exceeded/) };
+    await expect(client.climate(35, 38)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(1);
+    await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(1);
+    t += LIMITED_FOR_MS;
+    await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(2);
+  });
 });
 
 describe("climate route", () => {
@@ -113,6 +166,22 @@ describe("climate route", () => {
     expect(r.body.source).toMatchObject({ name: "Open-Meteo", licence: "CC BY 4.0" });
     await http().get("/api/calendar/climate?lat=95&lon=0").expect(400);
     await http().get("/api/calendar/climate?lat=x&lon=0").expect(400);
+    await app.close();
+  });
+
+  it("answers 503 at once when Open-Meteo's request limit is reached", async () => {
+    const mod = await Test.createTestingModule({ imports: [CalendarModule] })
+      .overrideProvider(OpenMeteoClient)
+      .useValue({
+        climate: () => Promise.reject(new OpenMeteoError("Open-Meteo request limit: Daily", 503)),
+      })
+      .overrideProvider(NagerClient)
+      .useValue({})
+      .compile();
+    const app = mod.createNestApplication();
+    await app.init();
+    const r = await request(app.getHttpServer()).get("/api/calendar/climate?lat=35&lon=38").expect(503);
+    expect(r.body.message).toBe("The climate is unavailable right now");
     await app.close();
   });
 });

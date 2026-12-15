@@ -79,7 +79,8 @@ export function ClimateSection({
     if ((!need && attempt === 0) || !place) return;
     let stop = false;
     setState("loading");
-    fetcher(place[1], place[0])
+    // Try again asks at once, even for a place that failed a moment ago.
+    fetcher(place[1], place[0], attempt > 0)
       .then((got) => {
         if (stop) return;
         setState("idle");
