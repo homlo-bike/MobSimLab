@@ -15,6 +15,7 @@ import { draftParts, proposeDraft, recordEdit } from "../agents/edits";
 import {
   agentAccess,
   agentCall,
+  agentProjectFilter,
   grantMadeProject,
   NO_ACCESS,
   noteProposed,
@@ -34,7 +35,7 @@ import {
 import { projectParticipants } from "./participants";
 import { DRAWING_KINDS, type DrawingKind, sameDocument, withoutThumb } from "./drawings";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON, type ValueState, valueChanges } from "./value-history";
-import { checkTokenProject, grantTokenProject, tokenSeesProject } from "../iam/api-tokens";
+import { checkTokenProject, grantTokenProject, narrowToToken } from "../iam/api-tokens";
 
 /** Who is acting, with what they need for the audit record. */
 export interface ProjectActor {
@@ -194,6 +195,9 @@ export function allows(role: ProjectRole | null, action: ProjectAction): boolean
   return role !== null && ALLOWED[action].includes(role);
 }
 
+/** Keeps an `in` list from being empty when the caller may see no project. */
+const NO_PROJECT = "00000000-0000-0000-0000-000000000000";
+
 const iso = (d: Date | null) => (d ? d.toISOString() : null);
 
 /** Projects, their memberships and the actions on the projects home (rename, share, duplicate, archive, delete). */
@@ -210,21 +214,28 @@ export class ProjectsService {
    * Inputs: actor; `archived` selects archived projects instead of active ones. Deleted projects never show.
    */
   async list(actor: ProjectActor, archived: boolean): Promise<ProjectSummary[]> {
+    // An agent connection does not see the projects its person hid from it (ADR-0035, agent extras), nor an API
+    // token the projects it does not reach. Filtered in the query, before the limit: filtered after it, a session's
+    // projects outside the person's 500 newest were left out, and the agent got an empty list.
+    const seen = narrowToToken(agentProjectFilter());
     const rows = await this.baseQuery()
       .innerJoin("project.member as me", (j) =>
         j.onRef("me.project_id", "=", "p.id").on("me.user_id", "=", actor.userId),
       )
       .select("me.role as my_role")
       .where("p.archived_at", archived ? "is not" : "is", null)
+      .$if(seen !== null && "only" in seen, (q) =>
+        q.where("p.id", "in", [...(seen as { only: string[] }).only, NO_PROJECT]),
+      )
+      .$if(seen !== null && "except" in seen, (q) =>
+        q.where("p.id", "not in", (seen as { except: string[] }).except),
+      )
       .orderBy("p.updated_at", "desc")
       .limit(500)
       .execute();
     return rows.flatMap((r) => {
       const role = effectiveRole(actor.role, r.my_role);
-      // An agent connection does not see the projects its person hid from it (ADR-0035, agent extras).
-      return role && agentAccess(r.id) !== "none" && tokenSeesProject(r.id)
-        ? [this.summary(r, role, false, actor.role)]
-        : [];
+      return role ? [this.summary(r, role, false, actor.role)] : [];
     });
   }
 
@@ -235,9 +246,17 @@ export class ProjectsService {
   async listPublic(actor: ProjectActor): Promise<ProjectSummary[]> {
     const role = effectiveRole(actor.role, "viewer");
     if (!role) return [];
+    const seen = narrowToToken(agentProjectFilter());
     const rows = await this.baseQuery()
       .where("p.visibility", "=", "public")
       .where("p.archived_at", "is", null)
+      // Held to the agent's and token's projects in the query, before the limit, as in `list`.
+      .$if(seen !== null && "only" in seen, (q) =>
+        q.where("p.id", "in", [...(seen as { only: string[] }).only, NO_PROJECT]),
+      )
+      .$if(seen !== null && "except" in seen, (q) =>
+        q.where("p.id", "not in", (seen as { except: string[] }).except),
+      )
       .where(({ not, exists, selectFrom }) =>
         not(
           exists(
@@ -251,9 +270,7 @@ export class ProjectsService {
       .orderBy("p.updated_at", "desc")
       .limit(500)
       .execute();
-    return rows
-      .filter((r) => agentAccess(r.id) !== "none" && tokenSeesProject(r.id))
-      .map((r) => this.summary(r, role, true, actor.role));
+    return rows.map((r) => this.summary(r, role, true, actor.role));
   }
 
   /** Purpose: one project the caller may read (as a member, or any signed-in person when public). 404 otherwise. */
