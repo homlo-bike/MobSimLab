@@ -295,6 +295,31 @@ describe("Map data panel", () => {
     expect((screen.getByLabelText("Get the data from") as HTMLSelectElement).value).toBe("upload");
   });
 
+  it("says why the automatic import at project creation failed, next to Not imported yet", async () => {
+    // Damascus test: the panel said only "Not imported yet."; the reason was in the API's latest import.
+    const failed = run({
+      method: "geofabrik",
+      status: "failed",
+      stats: {},
+      source: {},
+      error: "download.geofabrik.de: Geofabrik is unreachable: fetch failed.",
+    });
+    const api = fakeApi(
+      status({
+        area: { bbox: [36, 33.3, 36.6, 33.7], areaKm2: 1127, polygons: [] },
+        osm: { current: null, latest: failed },
+        suggestedMethod: "geofabrik",
+      }),
+    );
+    render(withConsole(<MapDataPanel api={api} />));
+    await waitFor(() =>
+      expect(consoleText()).toMatch(
+        "The last import failed: download.geofabrik.de: Geofabrik is unreachable: fetch failed.",
+      ),
+    );
+    expect(screen.getAllByText("Not imported yet.").length).toBeGreaterThan(0);
+  });
+
   it("stops looking up regions and says why when the planner picks Geofabrik and it cannot be reached", async () => {
     const api = fakeApi(status());
     api.regions = vi.fn(async () => {
