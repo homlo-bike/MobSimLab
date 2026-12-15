@@ -46,6 +46,8 @@ export type ProjectNetwork =
       cannotRun: string[];
       /** The run settings the project sets (Project preferences → All parameters), as the Simulator tab uses. */
       settings: Record<string, unknown>;
+      /** What the build left out, such as level crossings where some streets did not load. */
+      notes: string[];
     }
   | { problem: DrawnProblem };
 
@@ -53,7 +55,8 @@ export type ProjectNetwork =
  * Purpose: build the project's drawn railway with its terrain heights, its design rules and its own vehicles, and
  * give the capacity run its topology and service lines, as the Simulator tab does.
  * Inputs: the project's railway, preferences and fleet documents (as saved); `heights` gives ground heights at
- * points, m (null without data), from the project's terrain source.
+ * points, m (null without data), from the project's terrain source; `streetTile` the OSM XML of a street tile at
+ * zoom 14, so the topology has the level crossings the railway tool finds (none without it).
  * Output: the network, or the problem that keeps the drawing from a test. Throws when the heights did not load,
  * or when `initEngine` was not called first.
  */
@@ -62,6 +65,7 @@ export async function projectNetwork(
   preferences: unknown,
   fleet: unknown,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
+  streetTile?: (x: number, y: number) => Promise<string>,
 ): Promise<ProjectNetwork> {
   if (!ready) throw new Error("the rail engine was not loaded");
   const prefs = (preferences ?? null) as PreferencesDoc | null;
@@ -72,11 +76,18 @@ export async function projectNetwork(
   });
   try {
     const values = prefs?.values ?? undefined;
+    const notes: string[] = [];
     const built = await buildDrawnNetwork(
       (railway ?? null) as Network | null,
       loadRailEngine,
       heights,
       values,
+      undefined,
+      streetTile && {
+        fetch: streetTile,
+        failed: (why) =>
+          notes.push(`the run has no level crossings where some streets did not load (${why})`),
+      },
     );
     if (typeof built === "string") return { problem: built };
     return {
@@ -84,6 +95,7 @@ export async function projectNetwork(
       lines: built.lines,
       cannotRun: built.cannotRun,
       settings: projectRunSettings(values),
+      notes,
     };
   } finally {
     setOwnVehicles([]);
