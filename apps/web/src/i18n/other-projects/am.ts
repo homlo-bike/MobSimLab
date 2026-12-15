@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** አማርኛ: messages of the other projects shown as read-only map layers. */
-export const otherProjectsAm: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsAm: OtherProjectsMessages = {
   "otherProjects.tag": "ሌላ ፕሮጀክት",
   "otherProjects.unnamed": "ሌላ ፕሮጀክት",
   "otherProjects.add": "ሌላ ፕሮጀክት አሳይ…",
@@ -16,7 +16,11 @@ export const otherProjectsAm: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "ዝጋ",
   "otherProjects.full": "ቢበዛ {n} ሌሎች ፕሮጀክቶች ሊታዩ ይችላሉ።",
   "otherProjects.snapshot": "የ{date} ቅጽበታዊ ምስል፦",
-  "otherProjects.counts": "{lines} መስመሮች፣ {stops} ፌርማታዎች፣ {stations} ጣቢያዎች፣ {depots} ዴፖዎች።",
+  "otherProjects.counts": "{lines}፣ {stops}፣ {stations}፣ {depots}።",
+  "otherProjects.count.lines.other": "{count} መስመሮች",
+  "otherProjects.count.stops.other": "{count} ፌርማታዎች",
+  "otherProjects.count.stations.other": "{count} ጣቢያዎች",
+  "otherProjects.count.depots.other": "{count} ዴፖዎች",
   "otherProjects.readOnly":
     "ለንባብ ብቻ። ምን እንደሆነ ለማየት መስመር፣ ፌርማታ፣ ጣቢያ፣ ዴፖ ወይም ሐዲድ ይጫኑ። አዲስ ፌርማታዎችና ጣቢያዎች ከፌርማታዎቹና ከጣቢያዎቹ ጋር ይጣበቃሉ።",
   "otherProjects.show": "አሳይ",

@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** বাংলা: messages of the other projects shown as read-only map layers. */
-export const otherProjectsBn: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsBn: OtherProjectsMessages = {
   "otherProjects.tag": "অন্য প্রকল্প",
   "otherProjects.unnamed": "অন্য প্রকল্প",
   "otherProjects.add": "অন্য একটি প্রকল্প দেখান…",
@@ -16,7 +16,11 @@ export const otherProjectsBn: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "বন্ধ করুন",
   "otherProjects.full": "সর্বোচ্চ {n}টি অন্য প্রকল্প দেখানো যায়।",
   "otherProjects.snapshot": "{date} তারিখের স্ন্যাপশট:",
-  "otherProjects.counts": "{lines}টি লাইন, {stops}টি স্টপ, {stations}টি স্টেশন, {depots}টি ডিপো।",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}।",
+  "otherProjects.count.lines.other": "{count}টি লাইন",
+  "otherProjects.count.stops.other": "{count}টি স্টপ",
+  "otherProjects.count.stations.other": "{count}টি স্টেশন",
+  "otherProjects.count.depots.other": "{count}টি ডিপো",
   "otherProjects.readOnly":
     "শুধু পড়ার জন্য। কোনো লাইন, স্টপ, স্টেশন, ডিপো বা রেলপথে ক্লিক করে দেখুন সেটি কী। নতুন স্টপ ও স্টেশন এর স্টপ ও স্টেশনে আটকে যায়।",
   "otherProjects.show": "দেখান",

@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Français: messages of the other projects shown as read-only map layers. */
-export const otherProjectsFr: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsFr: OtherProjectsMessages = {
   "otherProjects.tag": "Autre projet",
   "otherProjects.unnamed": "Autre projet",
   "otherProjects.add": "Afficher un autre projet…",
@@ -16,7 +16,11 @@ export const otherProjectsFr: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Fermer",
   "otherProjects.full": "Au plus {n} autres projets peuvent être affichés.",
   "otherProjects.snapshot": "Instantané du {date} :",
-  "otherProjects.counts": "{lines} lignes, {stops} arrêts, {stations} gares, {depots} dépôts.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} lignes",
+  "otherProjects.count.stops.other": "{count} arrêts",
+  "otherProjects.count.stations.other": "{count} gares",
+  "otherProjects.count.depots.other": "{count} dépôts",
   "otherProjects.readOnly":
     "Lecture seule. Cliquez sur une ligne, un arrêt, une gare, un dépôt ou une voie pour voir de quoi il s'agit. Les nouveaux arrêts et gares s'aimantent à ses arrêts et gares.",
   "otherProjects.show": "Afficher",

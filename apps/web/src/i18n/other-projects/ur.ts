@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** اردو: messages of the other projects shown as read-only map layers. */
-export const otherProjectsUr: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsUr: OtherProjectsMessages = {
   "otherProjects.tag": "دوسرا منصوبہ",
   "otherProjects.unnamed": "دوسرا منصوبہ",
   "otherProjects.add": "کوئی اور منصوبہ دکھائیں…",
@@ -16,7 +16,11 @@ export const otherProjectsUr: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "بند کریں",
   "otherProjects.full": "زیادہ سے زیادہ {n} دوسرے منصوبے دکھائے جا سکتے ہیں۔",
   "otherProjects.snapshot": "{date} کا اسنیپ شاٹ:",
-  "otherProjects.counts": "{lines} لائنیں، {stops} اسٹاپ، {stations} اسٹیشن، {depots} ڈپو۔",
+  "otherProjects.counts": "{lines}، {stops}، {stations}، {depots}۔",
+  "otherProjects.count.lines.other": "{count} لائنیں",
+  "otherProjects.count.stops.other": "{count} اسٹاپ",
+  "otherProjects.count.stations.other": "{count} اسٹیشن",
+  "otherProjects.count.depots.other": "{count} ڈپو",
   "otherProjects.readOnly":
     "صرف پڑھنے کے لیے۔ لائن، اسٹاپ، اسٹیشن، ڈپو یا پٹری پر کلک کر کے دیکھیں کہ وہ کیا ہے۔ نئے اسٹاپ اور اسٹیشن اس کے اسٹاپ اور اسٹیشنوں سے جڑ جاتے ہیں۔",
   "otherProjects.show": "دکھائیں",
