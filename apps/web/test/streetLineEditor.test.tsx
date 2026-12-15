@@ -473,11 +473,11 @@ describe("Street line editor", () => {
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
     expect(engine.setLevelCrossings).toHaveBeenCalledWith(JSON.stringify(topology), "");
     await waitFor(() =>
-      expect(screen.getByRole("list", { name: "Level crossings on the line" }).textContent).toMatch(
+      expect(screen.getByRole("list", { name: "Level crossings" }).textContent).toMatch(
         /Station Road · Regional rail · barriers/,
       ),
     );
-    expect(screen.getByText(/\+1\.7 s per pass \(peak\)/)).toBeTruthy();
+    expect(screen.getByText(/\+1\.7 s\/pass \(peak\)/)).toBeTruthy();
     expect(screen.getByText(/assumed service$/)).toBeTruthy();
     expect(screen.getByText(/^Railway: /).textContent).toMatch(
       /Railway: railway tool drawing\. Closures: assumed service\./,
@@ -577,7 +577,7 @@ describe("Street line editor", () => {
       ),
     );
     await waitFor(() => expect(engine.rebuild).toHaveBeenCalled());
-    fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Show swept paths" }));
     await waitFor(() => expect(swept).toHaveBeenCalledTimes(1));
     const [keys, , side, input] = swept.mock.calls[0]!;
     // The lanes of the tiles under the route, handed over once each.
@@ -589,11 +589,11 @@ describe("Street line editor", () => {
     expect(input.clearance_m).toBe(0.5);
     expect(input.legs).toHaveLength(3);
     expect(input.stops.map((s) => s.id)).toEqual([1, 3]);
-    const check = await screen.findByText("Swept path at stop 3 · Street 3: over the kerb by 0.4 m");
+    const check = await screen.findByText("Swept path at stop 3 · Street 3: over kerb 0.4 m");
     fireEvent.click(check);
     expect(easeTo).toHaveBeenCalledWith(expect.objectContaining({ center: [7.0021, 50.0001] }));
     // Off again: nothing more is worked out and the warning goes.
-    fireEvent.click(screen.getByRole("checkbox", { name: "Show swept paths at turns and stops" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Show swept paths" }));
     await waitFor(() => expect(screen.queryByText(/Swept path at stop 3/)).toBeNull());
   });
 
@@ -1903,7 +1903,7 @@ describe("a saved street route", () => {
         within(log).getByText(/OpenStreetMap streets are unavailable right now\. Move the map/),
       ).toBeTruthy(),
     );
-    expect(within(log).getByText("Starting the routing engine…")).toBeTruthy();
+    expect(within(log).getByText("Starting routing…")).toBeTruthy();
     expect(within(log).getByText(/Drag a point to move it/)).toBeTruthy();
     // The hint is not over the map as well.
     expect(screen.getAllByText(/Drag a point to move it/)).toHaveLength(1);
