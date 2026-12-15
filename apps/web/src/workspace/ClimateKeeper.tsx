@@ -140,7 +140,8 @@ export function ClimateKeeper({
           if (twelve(f)) got.set(`${lon},${lat}`, f);
           save();
         } catch {
-          // Left without a climate: Preferences → Climate shows the zone empty, and opening the project asks again.
+          // Left without a climate: Preferences → Climate shows the zone empty, and it is asked again after a
+          // while (climateFetcher waits longer after each failure).
         }
         if (!stop) setZonesDone({ done: i + 1, of: want.length });
       }
