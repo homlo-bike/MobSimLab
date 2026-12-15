@@ -2715,7 +2715,7 @@ describe("Railway editor", () => {
       ).toContainEqual([
         "warning",
         "S1 1 + S1 2 run into each other at 08:00:30.",
-        "Replay on the map · Not fixed: the replay still shows it.",
+        "Map replay · Not fixed: the replay still shows it.",
       ]),
     );
     // A street line's finding is not the railway's.
