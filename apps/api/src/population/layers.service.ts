@@ -989,6 +989,9 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     read: () => { receivedBytes: number; totalBytes: number | null } | null,
     wait: Promise<T>,
   ): Promise<T> {
+    // `wait` is under way already: one that fails while the step is written is still handled (awaited below),
+    // not left as an unhandled rejection (a GHSL download that could not make its folder).
+    wait.catch(() => undefined);
     await this.progress(id, { step });
     const timer = setInterval(() => {
       const p = read();
