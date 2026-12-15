@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Logger } from "@nestjs/common";
 import { z } from "zod";
 import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
@@ -13,14 +14,22 @@ import { USER_AGENT } from "./user-agent";
  * Licence: the data is CC BY 4.0 (credit "Weather data by Open-Meteo.com"). The free API is for
  * non-commercial use; a commercial installation sets its own endpoint and key (`MOBSIMLAB_OPENMETEO_URL`, and
  * the secret file `openmeteo_api_key`). Same outbound rules as the other providers: https endpoint, identifying
- * User-Agent, timeout, size limit, retries with backoff on 429/5xx and timeouts. Answers are cached for a day.
+ * User-Agent, timeout, size limit, retries with backoff on 5xx and failed connections. Answers are cached for a
+ * day. A request limit (429) and a timeout are not tried again: either would only hold the request longer (up to
+ * 90 s) and spend more of the limit. After a 429 the service is not asked for a few minutes, or until the next UTC
+ * day when it says its daily limit is exceeded; requests meanwhile fail at once. Every failure is logged with its
+ * cause.
  */
 
 export const DEFAULT_OPENMETEO_URL = "https://archive-api.open-meteo.com/v1/archive";
 /** The climate normal period the monthly figures cover (WMO standard normal). */
 export const CLIMATE_YEARS = { from: 1991, to: 2020 } as const;
-const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+const RETRY_STATUS = new Set([500, 502, 503, 504]);
 const DAY_MS = 24 * 3600 * 1000;
+/** How long Open-Meteo is not asked after it answered 429 (its minutely, hourly or daily request limit), ms. */
+export const LIMITED_FOR_MS = 5 * 60_000;
+
+const log = new Logger("OpenMeteo");
 
 /** Settings, with defaults for production. */
 export interface OpenMeteoOptions {
@@ -31,12 +40,17 @@ export interface OpenMeteoOptions {
   backoffMs: number[];
   cacheMs: number;
   cacheSize: number;
+  /** How long the service is not asked after a 429, ms. */
+  limitedForMs: number;
   fetchImpl: typeof fetch;
   sleep: (ms: number) => Promise<void>;
   now: () => number;
 }
 
-/** Error with an HTTP status the API can pass on (502 upstream failure, 504 timeout, 400 bad place). */
+/**
+ * Error with an HTTP status the API can pass on (502 upstream failure, 503 request limit reached, 504 timeout,
+ * 400 bad place).
+ */
 export class OpenMeteoError extends Error {
   constructor(
     message: string,
@@ -150,6 +164,8 @@ export function monthlyClimate(
 export class OpenMeteoClient {
   private readonly o: OpenMeteoOptions;
   private readonly cache = new Map<string, { at: number; value: Promise<Climate> }>();
+  /** Until when the service is not asked (it answered 429), and what it said. */
+  private limited: { until: number; reason: string } | null = null;
 
   constructor(options: Partial<OpenMeteoOptions> = {}) {
     this.o = {
@@ -159,6 +175,7 @@ export class OpenMeteoClient {
       backoffMs: [1_000, 3_000],
       cacheMs: DAY_MS,
       cacheSize: 200,
+      limitedForMs: LIMITED_FOR_MS,
       fetchImpl: (...a) => fetch(...a),
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
       now: () => Date.now(),
@@ -179,6 +196,11 @@ export class OpenMeteoClient {
     const key = `${la}/${lo}`;
     const hit = this.cache.get(key);
     if (hit && this.o.now() - hit.at < this.o.cacheMs) return hit.value;
+    // Open-Meteo refused requests a moment ago (request limit): answer at once instead of spending more of it.
+    if (this.limited && this.o.now() < this.limited.until) {
+      log.warn(`climate at ${key} not asked: Open-Meteo request limit (${this.limited.reason})`);
+      return Promise.reject(new OpenMeteoError(`Open-Meteo request limit: ${this.limited.reason}`, 503));
+    }
     const q = new URLSearchParams({
       latitude: String(la),
       longitude: String(lo),
@@ -200,7 +222,10 @@ export class OpenMeteoClient {
         months: monthlyClimate(d.time, d.temperature_2m_mean, d.temperature_2m_max, d.temperature_2m_min),
       };
     });
-    value.catch(() => this.cache.delete(key));
+    value.catch((e: unknown) => {
+      this.cache.delete(key);
+      log.warn(`climate at ${key} failed: ${e instanceof Error ? e.message : String(e)}`);
+    });
     if (this.cache.size >= this.o.cacheSize) this.cache.delete(this.cache.keys().next().value!);
     this.cache.set(key, { at: this.o.now(), value });
     return value;
@@ -212,8 +237,10 @@ export class OpenMeteoClient {
         return await this.once(url);
       } catch (e) {
         const err = e instanceof OpenMeteoError ? e : new OpenMeteoError(String(e), 502);
-        // A timeout and what `once` marks with "retry" may be tried again.
-        throw err.status === 504 || err.message.startsWith("retry") ? new TryAgain(err) : err;
+        // What `once` marks with "retry" (a busy host, a failed connection) may be tried again.
+        if (!err.message.startsWith("retry: ")) throw err;
+        log.warn(`${err.message.slice(7)}; trying again`);
+        throw new TryAgain(new OpenMeteoError(err.message.slice(7), err.status));
       }
     });
   }
@@ -227,6 +254,11 @@ export class OpenMeteoClient {
         signal: ctrl.signal,
         redirect: "error",
       });
+      if (res.status === 429) {
+        const reason = await limitReason(res);
+        this.limited = { until: limitedUntil(this.o.now(), this.o.limitedForMs, reason), reason };
+        throw new OpenMeteoError(`Open-Meteo request limit: ${reason}`, 503);
+      }
       if (RETRY_STATUS.has(res.status))
         throw new OpenMeteoError(`retry: Open-Meteo answered ${res.status}`, 502);
       if (res.status === 400) throw new OpenMeteoError("Open-Meteo has no weather for this place", 400);
@@ -242,10 +274,34 @@ export class OpenMeteoClient {
       }
     } catch (e) {
       if (e instanceof OpenMeteoError) throw e;
-      if (ctrl.signal.aborted) throw new OpenMeteoError("Open-Meteo request timed out", 504);
+      if (ctrl.signal.aborted)
+        throw new OpenMeteoError(`Open-Meteo request timed out after ${this.o.timeoutMs / 1000} s`, 504);
       throw new OpenMeteoError(`retry: ${e instanceof Error ? e.message : String(e)}`, 502);
     } finally {
       clearTimeout(timer);
     }
   }
+}
+
+/**
+ * Purpose: until when Open-Meteo is not asked after a 429: the start of the next UTC day when it says the daily
+ * limit is exceeded ("Daily API request limit exceeded. Please try again tomorrow."; the free API's day is UTC),
+ * else `forMs` from now (the minutely or hourly limit).
+ */
+export function limitedUntil(now: number, forMs: number, reason: string): number {
+  if (!/\bdaily\b/i.test(reason)) return now + forMs;
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
+}
+
+/** Purpose: what Open-Meteo said with its 429 (`{"reason": "Daily API request limit exceeded…"}`), short. */
+async function limitReason(res: Response): Promise<string> {
+  const text = await res.text().catch(() => "");
+  try {
+    const reason = (JSON.parse(text) as { reason?: unknown }).reason;
+    if (typeof reason === "string" && reason) return reason.slice(0, 200);
+  } catch {
+    // not JSON
+  }
+  return "answered 429";
 }

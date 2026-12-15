@@ -170,16 +170,35 @@ export function needsClimate(
   return lon < w - 0.05 || lon > e + 0.05 || lat < s - 0.05 || lat > n + 0.05;
 }
 
-/** The call the climate makes; tests pass their own. */
-export type ClimateFetcher = (lat: number, lon: number) => Promise<FetchedClimate>;
+/**
+ * The call the climate makes; tests pass their own. `again`: the planner asked again (Try again), so a place
+ * that failed a moment ago is asked at once.
+ */
+export type ClimateFetcher = (lat: number, lon: number, again?: boolean) => Promise<FetchedClimate>;
 
-/** Purpose: the climate at a place from the API (Open-Meteo, 1991–2020), asked once per place a session. */
-export function climateFetcher(fetchImpl: typeof fetch = (...a) => fetch(...a)): ClimateFetcher {
-  const cache = new Map<string, Promise<FetchedClimate>>();
-  return (lat, lon) => {
+/**
+ * After a place's climate failed, how long it is not asked again, ms: the first wait, doubled after each further
+ * failure up to the second.
+ */
+export const CLIMATE_RETRY_MS = [60_000, 30 * 60_000] as const;
+
+/**
+ * Purpose: the climate at a place from the API (Open-Meteo, 1991–2020), asked once per place a session. A
+ * failure is kept too, for a minute and twice as long after each further failure (up to half an hour), so the
+ * project's climate keeper, its zones and Preferences → Climate get it at once instead of asking again each time
+ * they render or reopen (a project asked 92 times in 24 minutes while Open-Meteo refused).
+ */
+export function climateFetcher(
+  fetchImpl: typeof fetch = (...a) => fetch(...a),
+  now: () => number = () => Date.now(),
+): ClimateFetcher {
+  const cache = new Map<string, { p: Promise<FetchedClimate>; until?: number }>();
+  /** The last wait after a failure, per place. */
+  const waited = new Map<string, number>();
+  return (lat, lon, again = false) => {
     const key = `${lat.toFixed(1)},${lon.toFixed(1)}`;
     const hit = cache.get(key);
-    if (hit) return hit;
+    if (hit && (hit.until === undefined || (!again && now() < hit.until))) return hit.p;
     const p = fetchImpl(
       withProjectFacts(`/api/calendar/climate?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`),
       {
@@ -192,8 +211,17 @@ export function climateFetcher(fetchImpl: typeof fetch = (...a) => fetch(...a)):
       }
       return (await res.json()) as FetchedClimate;
     });
-    p.catch(() => cache.delete(key));
-    cache.set(key, p);
+    p.then(
+      () => waited.delete(key),
+      () => {
+        if (cache.get(key)?.p !== p) return;
+        const [first, most] = CLIMATE_RETRY_MS;
+        const wait = Math.min(most, waited.has(key) ? waited.get(key)! * 2 : first);
+        waited.set(key, wait);
+        cache.set(key, { p, until: now() + wait });
+      },
+    );
+    cache.set(key, { p });
     return p;
   };
 }
