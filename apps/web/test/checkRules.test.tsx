@@ -27,6 +27,9 @@ import { SPACING_PREF, spacingFindings, spacingRange } from "../src/features/wal
 import { transferFindings } from "../src/features/walk/transferChecks";
 import { platformWidthFindings } from "../src/features/railways/platformWidth";
 import { stopBuildFindings } from "../src/features/street-lines/stopBuildChecks";
+import { StopBuildChecks } from "../src/features/street-lines/StopBuildChecks";
+import { ChecksProvider } from "../src/shell/checks";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { brtFindings } from "../src/features/street-lines/brtChecks";
 import {
   type CustomRule,
@@ -387,6 +390,28 @@ describe("stop length and step-free boarding", () => {
     expect(stopBuildFindings(doc("bus", [{ kerb_height_mm: 600 }]), undefined)[0]).toMatchObject({
       kind: "step",
     });
+  });
+
+  it("sets the stop's length from the fix under its check, except on the line open in the editor", () => {
+    const onSetStop = vi.fn(() => true);
+    const lines = doc("bus", [{ length_m: 20, loading_areas: 2 }]);
+    const page = (openLine: number | null) => (
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <ChecksProvider>
+          <StopBuildChecks streetLines={lines} values={undefined} onSetStop={onSetStop} openLine={openLine} />
+          <MessageConsole />
+        </ChecksProvider>
+      </MessageConsoleProvider>
+    );
+    const { rerender } = render(page(null));
+    fireEvent.click(screen.getByRole("tab", { name: /Checks/ }));
+    fireEvent.click(screen.getByRole("button", { name: /B1/ }));
+    const need = stopBuildFindings(lines, undefined)[0]!;
+    const m = need.kind === "length" ? Math.ceil(need.needM) : 0;
+    fireEvent.click(screen.getByRole("button", { name: `Lengthen stop to ${m} m` }));
+    expect(onSetStop).toHaveBeenCalledWith(0, 0, "length_m", m);
+    rerender(page(0));
+    expect(screen.queryByRole("button", { name: /Lengthen stop/ })).toBeNull();
   });
 });
 
