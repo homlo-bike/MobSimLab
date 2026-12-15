@@ -603,6 +603,7 @@ mod tests {
             renews_existing: false,
             osm_ways: Vec::new(),
             existing_track: None,
+            osm_source: None,
             single: Vec::new(),
             design_profile: None,
             structures: Vec::new(),

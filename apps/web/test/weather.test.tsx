@@ -12,8 +12,11 @@ import {
   weatherSettings,
 } from "../src/features/calendar-run/weather";
 import type { Estimate } from "../src/features/costs/model";
+import { MessageConsole, MessageConsoleProvider } from "../src/shell/messageConsole";
 import { ClimateSection } from "../src/workspace/ClimateSection";
 import {
+  CLIMATE_RETRY_MS,
+  climateFetcher,
   climatePlace,
   type FetchedClimate,
   type MonthClimate,
@@ -169,7 +172,7 @@ describe("climate in Project preferences", () => {
       />,
     );
     await waitFor(() => expect(prefs?.climate?.fetched?.months).toHaveLength(12));
-    expect(fetcher).toHaveBeenCalledWith(52.52, 13.41);
+    expect(fetcher).toHaveBeenCalledWith(52.52, 13.41, false);
     rerender(
       <ClimateSection
         preferences={prefs}
@@ -183,6 +186,67 @@ describe("climate in Project preferences", () => {
     fireEvent.change(screen.getByLabelText("Jul · Average high (°C)"), { target: { value: "33" } });
     expect(monthsOf(prefs!.climate!)![6]!.max_c).toBe(33);
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells the planner the climate is unavailable and asks again on Try again", async () => {
+    const fetcher = vi.fn(async (_lat: number, _lon: number, again?: boolean) => {
+      if (!again) throw new Error("The climate is unavailable right now");
+      return FETCHED;
+    });
+    let prefs: PreferencesDoc | null = null;
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <ClimateSection
+          preferences={prefs}
+          editable
+          onPreferences={(d) => (prefs = d)}
+          place={[13.41, 52.52]}
+          fetcher={fetcher}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await screen.findByText(/Could not fetch the climate: The climate is unavailable right now/);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(prefs?.climate?.fetched?.months).toHaveLength(12));
+    expect(fetcher).toHaveBeenLastCalledWith(52.52, 13.41, true);
+  });
+
+  it("tells the planner a zone's climate is unavailable instead of showing an empty table", async () => {
+    // A large area: the workspace fetches each zone's climate and keeps quiet when it fails (Damascus bug log
+    // 11:50Z: Open-Meteo's daily limit, and Preferences → Climate showed an empty table with no message).
+    const fetcher = vi.fn(async (_lat: number, _lon: number, again?: boolean) => {
+      if (!again) throw new Error("The climate is unavailable right now");
+      return FETCHED;
+    });
+    let prefs: PreferencesDoc | null = {
+      values: {},
+      climate: {
+        zones: [
+          { id: "a", name: "Damascus", at: [36.3, 33.5] },
+          { id: "b", name: "Suburbs", at: [36.5, 33.6] },
+        ],
+      },
+    };
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <ClimateSection
+          preferences={prefs}
+          editable
+          onPreferences={(d) => (prefs = d)}
+          place={[36.4, 33.5]}
+          fetcher={fetcher}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await screen.findByText(/Could not fetch the climate: The climate is unavailable right now/);
+    expect(fetcher).toHaveBeenCalledWith(33.5, 36.3, false);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(prefs?.climate?.zones?.[0]?.fetched?.months).toHaveLength(12));
+    expect(fetcher).toHaveBeenLastCalledWith(33.5, 36.3, true);
+    expect(prefs?.climate?.zones?.[1]?.fetched).toBeUndefined();
   });
 
   it("asks for a location before fetching", () => {
@@ -214,5 +278,53 @@ describe("climate in Project preferences", () => {
     expect(needsClimate(withFetchedClimate({}, FETCHED), null)).toBe(false);
     // The area moved to Munich: the Berlin climate is fetched again.
     expect(needsClimate(withFetchedClimate({}, FETCHED), [11.36, 48.06, 11.72, 48.25])).toBe(true);
+  });
+});
+
+describe("climate fetcher", () => {
+  const answer = (status: number) =>
+    new Response(JSON.stringify(status === 200 ? FETCHED : { message: "unavailable" }), { status });
+
+  it("asks once per place and keeps the answer", async () => {
+    const fetchImpl = vi.fn(async () => answer(200));
+    const f = climateFetcher(fetchImpl as unknown as typeof fetch);
+    await f(52.52, 13.41);
+    await f(52.51, 13.39);
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits longer after each failure before asking the place again, unless asked again", async () => {
+    let t = 0;
+    let status = 503;
+    const fetchImpl = vi.fn(async () => answer(status));
+    const f = climateFetcher(fetchImpl as unknown as typeof fetch, () => t);
+    const fails = async () =>
+      expect(
+        await f(52.5, 13.4).then(
+          () => "ok",
+          () => "failed",
+        ),
+      ).toBe("failed");
+    await fails();
+    // Re-renders and re-opened projects get the failure at once.
+    await fails();
+    await fails();
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    t += CLIMATE_RETRY_MS[0];
+    await fails();
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    // Twice as long after the second failure.
+    t += CLIMATE_RETRY_MS[0];
+    await fails();
+    expect(fetchImpl).toHaveBeenCalledTimes(2);
+    t += CLIMATE_RETRY_MS[0];
+    await fails();
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    // Try again asks at once.
+    status = 200;
+    expect((await f(52.5, 13.4, true)).months).toHaveLength(12);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    await f(52.5, 13.4);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
   });
 });

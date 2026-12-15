@@ -446,6 +446,10 @@ pub struct Track {
     /// `renews_existing`, lying on top of the existing line is the plan. `None` is new construction.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub existing_track: Option<ExistingTrack>,
+    /// What OpenStreetMap said of a taken-over track (the drawing keeps more there for the planner
+    /// and a later OSM refresh).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub osm_source: Option<OsmSource>,
     /// Stretches of a double track built as one track that trains use both ways (a single-track
     /// bridge), by their chainages on the centre line, m: a crossover at each end leads the
     /// right track onto the left one (Syria test, B091).
@@ -493,6 +497,27 @@ impl Track {
     pub fn abandoned(&self) -> bool {
         self.existing_track == Some(ExistingTrack::Abandoned)
     }
+
+    /// Purpose: the speed an existing railway kept as it is runs at, from OSM's `maxspeed`, km/h:
+    /// its curves are checked against it, not against the mode's design speed for new track.
+    /// None for new, renewed or upgraded track and where OSM gives no speed.
+    pub fn kept_speed_kmh(&self) -> Option<f64> {
+        if self.existing_track != Some(ExistingTrack::Keep) {
+            return None;
+        }
+        self.osm_source
+            .as_ref()
+            .and_then(|o| o.maxspeed_kmh)
+            .filter(|v| v.is_finite() && *v > 0.0)
+    }
+}
+
+/// What OpenStreetMap said of a taken-over track that the engine uses.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct OsmSource {
+    /// Speed limit from OSM, km/h.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub maxspeed_kmh: Option<f64>,
 }
 
 impl StructureSpan {

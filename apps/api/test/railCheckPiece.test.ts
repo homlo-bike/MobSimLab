@@ -16,6 +16,7 @@ const checks: RailwayChecked = {
     signals,
     diamonds: [],
     yards: [],
+    level_crossings: [{ id: "lc1-100-0", street: "Station Road" }],
   },
 };
 
@@ -49,5 +50,13 @@ describe("check_railway in parts (#O92)", () => {
       signals.slice(1000).map((s) => s.id),
     );
     expect(last.next_from).toBeUndefined();
+  });
+
+  it("gives the level crossings, and says when streets did not load", () => {
+    const r = railwayCheckPiece(checks, { parts: ["level_crossings"] });
+    expect(r.catalogue).toEqual({ level_crossings: [{ id: "lc1-100-0", street: "Station Road" }] });
+    expect(r.streets).toBeUndefined();
+    const missing = railwayCheckPiece({ ...checks, streets: "offline" }, { parts: ["findings"] });
+    expect(missing.streets).toBe("checked without some streets, so level crossings may be missing: offline");
   });
 });

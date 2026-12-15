@@ -1,5 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { agentAccess } from "./agent-call";
+import { agentAccess, agentSession } from "./agent-call";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { InstanceRole } from "../db/database";
@@ -315,7 +315,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
     projectId: string,
     n: z.infer<typeof network>,
     params: CapacitySettings,
-  ): Promise<{ network: RunNetwork; params: CapacitySettings; cannotRun: string[] }> => {
+  ): Promise<{ network: RunNetwork; params: CapacitySettings; cannotRun: string[]; notes?: string[] }> => {
     if (n.kind !== "project") return { network: toNetwork(n), params, cannotRun: [] };
     const b = await d.drawn.build(actor, projectId);
     return {
@@ -328,6 +328,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
       },
       params: overProject(b.settings, params),
       cannotRun: b.cannotRun,
+      ...(b.notes?.length ? { notes: b.notes } : {}),
     };
   };
   const started = (r: RunDetail, cannotRun: string[] = []) => ({
@@ -362,6 +363,17 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         can_start_runs: (x.myRole === "owner" || x.myRole === "editor") && agentAccess(x.id) !== "read",
         updated_at: x.updatedAt,
       })),
+      // An account session keeps only its account tools, whatever projects its person gives it later: say so here,
+      // where the agent sees the projects, instead of leaving it to find get_project "not found".
+      ...(agentSession() === null
+        ? {
+            note:
+              "This connection is an account session: it can list, create, copy and open project files only. " +
+              "get_project and the tools that read or change a project are not available to it, also for the " +
+              "projects listed here and those its person gives it in its settings. To work in a project, ask your " +
+              "person for a connection made for that project.",
+          }
+        : {}),
     })),
   );
 
@@ -405,15 +417,18 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         sweep_headways: boolean;
       }) => {
         const w = await withNetwork(a.project_id, a.network, a.params);
-        return started(
-          await d.runs.start(
-            actor,
-            a.project_id,
-            { kind: "capacity", network: w.network, params: w.params, sweep: a.sweep_headways },
-            via("start_run"),
+        return {
+          ...started(
+            await d.runs.start(
+              actor,
+              a.project_id,
+              { kind: "capacity", network: w.network, params: w.params, sweep: a.sweep_headways },
+              via("start_run"),
+            ),
+            w.cannotRun,
           ),
-          w.cannotRun,
-        );
+          ...(w.notes ? { notes: w.notes } : {}),
+        };
       },
     ),
   );
@@ -815,6 +830,7 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         );
         return {
           ...started(r, w.cannotRun),
+          ...(w.notes ? { notes: w.notes } : {}),
           variants: variantCount(a.design),
           varied: [...varied],
         };
