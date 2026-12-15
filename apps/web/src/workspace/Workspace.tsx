@@ -1043,7 +1043,7 @@ export function Workspace({
   const checkBuildings = useMemo(
     () =>
       typeof api.buildingClashes === "function"
-        ? (body: { items: ClashItem[] }) => api.buildingClashes(projectId, body)
+        ? (body: { items: ClashItem[] }, signal?: AbortSignal) => api.buildingClashes(projectId, body, signal)
         : null,
     [api, projectId],
   );
