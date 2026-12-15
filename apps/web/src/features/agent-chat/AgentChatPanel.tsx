@@ -1,4 +1,4 @@
-import { type FormEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { engineErrorText } from "../../i18n/engine";
 import { PenIcon, TrashIcon } from "../../shell/icons";
@@ -202,7 +202,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
   // The message whose deletion is being asked about.
   const [asking, setAsking] = useState<string | null>(null);
   const list = useRef<HTMLOListElement>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
   // A tab per agent session in the project, and per older private chat still in the list (a session since removed).
   const tabs = useMemo(() => {
     const out = chat.agents.map((a) => ({ id: a.id, name: a.name }));
@@ -227,6 +227,13 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
     const el = list.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [newest]);
+  // The message box grows with its text, so long text wraps onto more lines, up to its max-height.
+  useLayoutEffect(() => {
+    const el = input.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+  }, [text]);
   const current = tabs.find((x) => x.id === channel);
   const canWrite = current ? true : chat.canWriteShared;
   // The name being typed after "@", for suggestions (All tab only).
@@ -239,7 +246,7 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
     setText((v) => `${v.slice(0, v.length - (typing?.length ?? 0))}${m.name} `);
     input.current?.focus();
   };
-  const submit = async (e: FormEvent) => {
+  const submit = async (e: { preventDefault(): void }) => {
     e.preventDefault();
     const body = text.trim();
     if (!body || busy || !canWrite) return;
@@ -527,17 +534,22 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
       )}
       <form
         onSubmit={(e) => void submit(e)}
-        className="flex shrink-0 items-center gap-2 border-t border-slate-200 px-3 py-1.5"
+        className="flex shrink-0 items-end gap-2 border-t border-slate-200 px-3 py-1.5"
       >
-        <input
+        <textarea
           ref={input}
-          className="input min-w-0 flex-1"
+          className="input max-h-40 min-w-0 flex-1 resize-none overflow-y-auto py-2 leading-normal"
+          rows={1}
           value={text}
           maxLength={4000}
           disabled={!canWrite}
           aria-label={placeholder}
           placeholder={placeholder}
           onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            // Enter sends, as it did when this was a one-line box.
+            if (e.key === "Enter" && !e.nativeEvent.isComposing) void submit(e);
+          }}
         />
         <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
           {t("agentChat.send")}
