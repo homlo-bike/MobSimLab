@@ -639,4 +639,25 @@ describe("agent connection settings", () => {
       peopleTotal: 50,
     });
   });
+
+  it("lists a session's projects when the person has more than 500 newer ones", async () => {
+    const one = await project("Session one of many");
+    const two = await project("Session two of many");
+    const a = await agent([one, two]);
+    // 520 newer projects of the same person: the list's limit of 500 must not cut the session's two off.
+    const sql = await db.superuser();
+    await sql.query(
+      `WITH p AS (
+         INSERT INTO project.project (name, description, modes, updated_at)
+         SELECT 'Newer ' || g, '', '{}', now() + interval '1 day' FROM generate_series(1, 520) g RETURNING id)
+       INSERT INTO project.member (project_id, user_id, role, added_by)
+       SELECT p.id, m.user_id, 'owner', m.user_id FROM p, project.member m WHERE m.project_id = $1`,
+      [one],
+    );
+    await sql.end();
+    const listed = (await tool(a.token, "list_projects")).json.projects.map((p: { id: string }) => p.id);
+    expect(listed.sort()).toEqual([one, two].sort());
+    // The person still sees their 500 newest.
+    expect((await as("alice").get("/api/projects")).body.projects).toHaveLength(500);
+  });
 });
