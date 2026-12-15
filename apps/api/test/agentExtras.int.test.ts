@@ -1,9 +1,10 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
 import { waitPoll } from "../src/agents/extras.tools";
 import type { AppConfig } from "../src/config/env";
+import { type AppLogger, LOGGER } from "../src/logging/logger";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -574,5 +575,43 @@ describe("agent connection settings", () => {
       kind: "points",
       peopleTotal: 50,
     });
+  });
+
+  it("logs why the MCP transport refused a request, with what the client sent", async () => {
+    const a = await agent(null);
+    const warn = vi.spyOn(app.get<AppLogger>(LOGGER), "warn");
+    try {
+      const post = () =>
+        request(server())
+          .post("/mcp")
+          .set("Authorization", `Bearer ${a.token}`)
+          .set("Accept", "application/json, text/event-stream")
+          .set("Content-Type", "application/json")
+          .set("User-Agent", "test-client/1.0");
+      const version = await post()
+        .set("MCP-Protocol-Version", "1999-01-01")
+        .send({ jsonrpc: "2.0", id: rpcId++, method: "tools/list" });
+      expect(version.status).toBe(400);
+      const noRpc = await post().send({ hello: "world" });
+      expect(noRpc.status).toBe(400);
+      const lines = (warn.mock.calls as unknown as [string, object][]).filter(([m]) =>
+        String(m).startsWith("MCP request refused"),
+      );
+      expect(lines).toHaveLength(2);
+      expect(lines[0]![0]).toContain("Unsupported protocol version: 1999-01-01");
+      expect(lines[0]![1]).toMatchObject({
+        module: "mcp",
+        status: 400,
+        userAgent: "test-client/1.0",
+        protocolVersion: "1999-01-01",
+        rpcMethod: "tools/list",
+      });
+      expect(lines[1]![0]).toContain("Invalid JSON-RPC message");
+      // A request the transport answers is not logged.
+      expect((await tool(a.token, "list_projects")).error).toBe(false);
+      expect(warn.mock.calls.filter(([m]) => String(m).startsWith("MCP request refused"))).toHaveLength(2);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
