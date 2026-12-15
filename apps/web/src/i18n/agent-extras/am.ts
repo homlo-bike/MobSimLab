@@ -45,6 +45,7 @@ export const agentExtrasAm = {
   "agentx.teamsHelp": "በኮማ ይለዩ፣ ለምሳሌ tram። @tram ይጠቅሳቸዋል።",
   "agentx.createToken": "ቶከን ፍጠር",
   "agentx.noProposals": "የሚጠብቅ ሐሳብ የለም።",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "ለውጦች፦ {count}",
   "agentx.conflictTag": "ከዚያ ወዲህ ተቀምጧል",
   "agentx.op.changed": "ተቀይሯል",

@@ -288,6 +288,7 @@ export const te: Messages = {
   "session.staleToken":
     "ఈ పేజీ తెరిచి ఉండగా సర్వర్ మళ్లీ ప్రారంభమైనందున మీ మార్పులు ఇకపై సేవ్ కావడం లేదు. పని కొనసాగించడానికి పేజీని మళ్లీ లోడ్ చేయండి.",
   "session.reload": "పేజీని మళ్లీ లోడ్ చేయండి",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "మీరు {drawing} మారుస్తున్నప్పుడు {who} దాన్ని సేవ్ చేశారు. ప్రాజెక్టు ఏది ఉంచాలి?",
   "save.someone": "మరొకరు",
   "save.keepMine": "నాది ఉంచండి",

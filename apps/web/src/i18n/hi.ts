@@ -288,6 +288,7 @@ export const hi: Messages = {
   "session.staleToken":
     "आपके बदलाव अब सहेजे नहीं जा रहे हैं, क्योंकि यह पेज खुला रहते हुए सर्वर फिर से शुरू हुआ। काम जारी रखने के लिए पेज फिर से लोड करें।",
   "session.reload": "पेज फिर से लोड करें",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "आपके बदलाव करते समय {who} ने {drawing} सहेज दिया। प्रोजेक्ट में कौन-सा रखा जाए?",
   "save.someone": "कोई और",
   "save.keepMine": "मेरा रखें",

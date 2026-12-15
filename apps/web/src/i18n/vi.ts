@@ -286,6 +286,7 @@ export const vi: Messages = {
   "session.staleToken":
     "Các thay đổi của bạn không còn được lưu vì máy chủ đã khởi động lại trong khi trang này đang mở. Hãy tải lại trang để tiếp tục làm việc.",
   "session.reload": "Tải lại trang",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} đã lưu trong khi bạn thay đổi {drawing}. Bạn muốn giữ bản nào?",
   "save.someone": "Người khác",
   "save.keepMine": "Giữ bản của tôi",

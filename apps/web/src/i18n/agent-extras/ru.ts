@@ -47,6 +47,7 @@ export const agentExtrasRu = {
   "agentx.teamsHelp": "Через запятую, например tram. @tram упоминает их.",
   "agentx.createToken": "Создать токен",
   "agentx.noProposals": "Нет ожидающих предложений.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Изменения: {count}",
   "agentx.conflictTag": "Сохранено с тех пор",
   "agentx.op.changed": "изменено",

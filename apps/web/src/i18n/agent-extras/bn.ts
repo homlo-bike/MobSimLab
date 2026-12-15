@@ -47,6 +47,7 @@ export const agentExtrasBn = {
   "agentx.teamsHelp": "কমা দিয়ে আলাদা, যেমন tram। @tram তাদের উল্লেখ করে।",
   "agentx.createToken": "টোকেন তৈরি করুন",
   "agentx.noProposals": "কোনো প্রস্তাব অপেক্ষায় নেই।",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "পরিবর্তন: {count}",
   "agentx.conflictTag": "তারপর থেকে সংরক্ষিত",
   "agentx.op.changed": "পরিবর্তিত",

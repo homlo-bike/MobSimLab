@@ -47,6 +47,7 @@ export const agentExtrasHi = {
   "agentx.teamsHelp": "अल्पविराम से अलग, जैसे tram। @tram उनका उल्लेख करता है।",
   "agentx.createToken": "टोकन बनाएँ",
   "agentx.noProposals": "कोई प्रस्ताव प्रतीक्षा में नहीं है।",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "बदलाव: {count}",
   "agentx.conflictTag": "तब से सहेजा गया",
   "agentx.op.changed": "बदला गया",

@@ -47,6 +47,7 @@ export const agentExtrasSw = {
   "agentx.teamsHelp": "Tenganisha kwa koma, mf. tram. @tram inawataja.",
   "agentx.createToken": "Unda tokeni",
   "agentx.noProposals": "Hakuna mapendekezo yanayosubiri.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Mabadiliko: {count}",
   "agentx.conflictTag": "Imehifadhiwa tangu hapo",
   "agentx.op.changed": "imebadilishwa",

@@ -583,4 +583,48 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
     expect(posts).toEqual(["/api/agents/proposals/x1/accept"]);
     expect(screen.queryByText("Planner bot proposes changes to Damascus")).toBeNull();
   });
+
+  it("says when the proposals did not load, and loads them again on Try again and each opening", async () => {
+    let calls = 0;
+    let busy = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status });
+        if (url.endsWith("/info")) return json({ mcpUrl: "https://x/mcp", scopes: [] });
+        if (url.endsWith("/connections")) return json({ connections: [] });
+        if (url.endsWith("/scenarios")) return json({ scenarios: [] });
+        if (url.endsWith("/offers")) return json({ offers: [] });
+        calls++;
+        if (busy) return json({ message: "Gateway Timeout" }, 504);
+        return json({
+          proposals: [
+            {
+              id: "x1",
+              clientName: "Planner bot",
+              projectName: "Damascus",
+              updatedAt: "2026-12-09T10:00:00Z",
+              parts: [],
+            },
+          ],
+        });
+      }),
+    );
+    const { AgentsPanel } = await import("../src/agents/AgentsPanel");
+    render(<AgentsPanel role="user" csrfToken="csrf" map={null} onClose={() => {}} />);
+    await waitFor(() => expect(calls).toBe(1));
+    fireEvent.click(screen.getByRole("button", { name: "Proposals from agents" }));
+    const dialog = await screen.findByRole("dialog", { name: "Proposals from agents" });
+    // Opening the window loads the list again; it failed again, which is not "No proposals waiting."
+    await waitFor(() => expect(calls).toBe(2));
+    await waitFor(() =>
+      expect(dialog.textContent).toContain("The proposals could not be loaded. Gateway Timeout"),
+    );
+    expect(screen.queryByText("No proposals waiting.")).toBeNull();
+    busy = false;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByText("Planner bot proposes changes to Damascus");
+    expect(dialog.textContent).not.toContain("could not be loaded");
+    expect(calls).toBe(3);
+  });
 });

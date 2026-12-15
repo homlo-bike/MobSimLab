@@ -46,6 +46,7 @@ export const agentExtrasAr = {
   "agentx.teamsHelp": "مفصولة بفواصل، مثل tram. ‎@tram يشير إليهم.",
   "agentx.createToken": "إنشاء رمز",
   "agentx.noProposals": "لا توجد اقتراحات بانتظار الرد.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "التغييرات: {count}",
   "agentx.conflictTag": "حُفظ منذ ذلك",
   "agentx.op.changed": "تغيّر",

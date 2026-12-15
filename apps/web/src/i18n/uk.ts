@@ -289,6 +289,7 @@ export const uk: Messages = {
   "session.staleToken":
     "Ваші зміни більше не зберігаються, бо сервер перезапустився, поки ця сторінка була відкрита. Перезавантажте сторінку, щоб продовжити роботу.",
   "session.reload": "Перезавантажити сторінку",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} зберіг(ла) зміни, поки ви змінювали {drawing}. Яку версію залишити?",
   "save.someone": "Хтось інший",
   "save.keepMine": "Залишити мою",

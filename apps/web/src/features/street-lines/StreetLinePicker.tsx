@@ -1,13 +1,12 @@
 import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
-import { type ComponentProps, lazy, Suspense, useEffect, useState } from "react";
+import { type ComponentProps, Suspense, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
+import { lazyNamed } from "../../shell/lazy";
 import { type SavedStreetLine, streetLineColor } from "./saved";
 import type { SuggestLines as SuggestPanel } from "../line-suggest/SuggestLines";
 
-const SuggestLines = lazy(() =>
-  import("../line-suggest/SuggestLines").then((m) => ({ default: m.SuggestLines })),
-);
+const SuggestLines = lazyNamed(() => import("../line-suggest/SuggestLines"), "SuggestLines");
 
 /** What "Suggest lines" needs besides the map and the lines: absent, the button is not shown. */
 export type SuggestSetup = Omit<ComponentProps<typeof SuggestPanel>, "map" | "lines" | "onClose">;

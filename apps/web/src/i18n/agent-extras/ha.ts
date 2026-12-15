@@ -47,6 +47,7 @@ export const agentExtrasHa = {
   "agentx.teamsHelp": "Raba da waƙafi, misali tram. @tram yana ambatonsu.",
   "agentx.createToken": "Ƙirƙiri tokin",
   "agentx.noProposals": "Babu shawarwarin da ke jira.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Canje-canje: {count}",
   "agentx.conflictTag": "An adana tun lokacin",
   "agentx.op.changed": "an canza",

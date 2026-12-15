@@ -47,6 +47,7 @@ export const agentExtrasTa = {
   "agentx.teamsHelp": "காற்புள்ளியால் பிரித்து, எ.கா. tram. @tram அவர்களைக் குறிப்பிடும்.",
   "agentx.createToken": "டோக்கனை உருவாக்கு",
   "agentx.noProposals": "காத்திருக்கும் முன்மொழிவுகள் இல்லை.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "மாற்றங்கள்: {count}",
   "agentx.conflictTag": "அதன் பின் சேமிக்கப்பட்டது",
   "agentx.op.changed": "மாற்றப்பட்டது",

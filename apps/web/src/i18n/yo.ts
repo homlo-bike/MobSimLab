@@ -286,6 +286,7 @@ export const yo: Messages = {
   "session.staleToken":
     "A kò tún ń fi àwọn àyípadà rẹ pamọ́ mọ́ nítorí pé sáfà tún bẹ̀rẹ̀ nígbà tí ojú-ìwé yìí ṣí sílẹ̀. Tún ojú-ìwé náà gbé láti máa bá iṣẹ́ lọ.",
   "session.reload": "Tún ojú-ìwé gbé",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} tọ́jú {drawing} nígbà tí o ń yí i padà. Èwo ni iṣẹ́ àkànṣe náà kí ó pa mọ́?",
   "save.someone": "Ẹlòmíràn",
   "save.keepMine": "Pa tèmi mọ́",

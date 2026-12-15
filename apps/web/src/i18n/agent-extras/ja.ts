@@ -47,6 +47,7 @@ export const agentExtrasJa = {
   "agentx.teamsHelp": "カンマ区切り（例: tram）。@tram でメンション。",
   "agentx.createToken": "トークンを作成",
   "agentx.noProposals": "保留中の提案はありません。",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "変更: {count}",
   "agentx.conflictTag": "その後に保存あり",
   "agentx.op.changed": "変更",

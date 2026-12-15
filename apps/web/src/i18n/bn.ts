@@ -286,6 +286,7 @@ export const bn: Messages = {
   "session.staleToken":
     "এই পৃষ্ঠা খোলা থাকার সময় সার্ভার পুনরায় চালু হয়েছে, তাই আপনার পরিবর্তনগুলি আর সংরক্ষিত হচ্ছে না। কাজ চালিয়ে যেতে পৃষ্ঠাটি পুনরায় লোড করুন।",
   "session.reload": "পৃষ্ঠা পুনরায় লোড করুন",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "আপনি পরিবর্তন করার সময় {who} {drawing} সংরক্ষণ করেছেন। প্রকল্পে কোনটি রাখা হবে?",
   "save.someone": "অন্য কেউ",
   "save.keepMine": "আমারটা রাখুন",

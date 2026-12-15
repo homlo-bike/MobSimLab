@@ -47,6 +47,7 @@ export const agentExtrasIg = {
   "agentx.teamsHelp": "Kewaa site na rịkọm, dịka tram. @tram na-akpọ ha.",
   "agentx.createToken": "Mepụta tokin",
   "agentx.noProposals": "Enweghị atụmatụ na-eche.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Mgbanwe: {count}",
   "agentx.conflictTag": "Echekwara kemgbe ahụ",
   "agentx.op.changed": "agbanweela",

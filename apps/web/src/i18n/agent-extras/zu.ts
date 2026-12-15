@@ -47,6 +47,7 @@ export const agentExtrasZu = {
   "agentx.teamsHelp": "Hlukanisa ngamakhefu, isb. tram. @tram iyabaphawula.",
   "agentx.createToken": "Dala ithokheni",
   "agentx.noProposals": "Azikho iziphakamiso ezilindile.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Izinguquko: {count}",
   "agentx.conflictTag": "Kulondolozwe kusukela lapho",
   "agentx.op.changed": "kushintshiwe",

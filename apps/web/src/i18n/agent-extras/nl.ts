@@ -47,6 +47,7 @@ export const agentExtrasNl = {
   "agentx.teamsHelp": "Gescheiden door komma's, bijv. tram. @tram noemt ze.",
   "agentx.createToken": "Token maken",
   "agentx.noProposals": "Er wachten geen voorstellen.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Wijzigingen: {count}",
   "agentx.conflictTag": "Sindsdien opgeslagen",
   "agentx.op.changed": "gewijzigd",

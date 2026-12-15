@@ -47,6 +47,7 @@ export const agentExtrasUr = {
   "agentx.teamsHelp": "کوما سے الگ، مثلاً tram۔ ‎@tram ان کا ذکر کرتا ہے۔",
   "agentx.createToken": "ٹوکن بنائیں",
   "agentx.noProposals": "کوئی تجویز منتظر نہیں۔",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "تبدیلیاں: {count}",
   "agentx.conflictTag": "تب سے محفوظ کیا گیا",
   "agentx.op.changed": "تبدیل ہوا",

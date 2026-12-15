@@ -47,6 +47,7 @@ export const agentExtrasUk = {
   "agentx.teamsHelp": "Через кому, наприклад tram. @tram згадує їх.",
   "agentx.createToken": "Створити токен",
   "agentx.noProposals": "Немає пропозицій, що очікують.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Зміни: {count}",
   "agentx.conflictTag": "Збережено відтоді",
   "agentx.op.changed": "змінено",

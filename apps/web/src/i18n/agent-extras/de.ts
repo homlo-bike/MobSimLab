@@ -47,6 +47,7 @@ export const agentExtrasDe = {
   "agentx.teamsHelp": "Durch Kommas getrennt, z. B. tram. @tram erwähnt sie.",
   "agentx.createToken": "Token erstellen",
   "agentx.noProposals": "Keine Vorschläge warten.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Änderungen: {count}",
   "agentx.conflictTag": "Seitdem gespeichert",
   "agentx.op.changed": "geändert",

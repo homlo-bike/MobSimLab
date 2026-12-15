@@ -45,6 +45,7 @@ export const agentExtrasPl = {
   "agentx.teamsHelp": "Oddzielone przecinkami, np. tram. @tram je wspomina.",
   "agentx.createToken": "Utwórz token",
   "agentx.noProposals": "Brak oczekujących propozycji.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Zmiany: {count}",
   "agentx.conflictTag": "Zapisano w międzyczasie",
   "agentx.op.changed": "zmieniono",

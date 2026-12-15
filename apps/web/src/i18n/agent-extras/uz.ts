@@ -47,6 +47,7 @@ export const agentExtrasUz = {
   "agentx.teamsHelp": "Vergul bilan, masalan tram. @tram ularni eslatadi.",
   "agentx.createToken": "Token yaratish",
   "agentx.noProposals": "Kutayotgan takliflar yoʻq.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Oʻzgarishlar: {count}",
   "agentx.conflictTag": "Shundan beri saqlangan",
   "agentx.op.changed": "oʻzgartirildi",

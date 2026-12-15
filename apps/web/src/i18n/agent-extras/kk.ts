@@ -47,6 +47,7 @@ export const agentExtrasKk = {
   "agentx.teamsHelp": "Үтірмен бөліңіз, мысалы tram. @tram оларды атап өтеді.",
   "agentx.createToken": "Токен жасау",
   "agentx.noProposals": "Күтіп тұрған ұсыныстар жоқ.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Өзгерістер: {count}",
   "agentx.conflictTag": "Содан бері сақталған",
   "agentx.op.changed": "өзгертілді",

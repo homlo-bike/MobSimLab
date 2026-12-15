@@ -280,6 +280,7 @@ export const am: Messages = {
   "save.failed": "አልተቀመጠም፦ {error}",
   "session.staleToken": "ይህ ገጽ ክፍት ሆኖ ሳለ አገልጋዩ እንደገና ስለጀመረ ለውጦችዎ ከአሁን በኋላ አይቀመጡም። መስራት ለመቀጠል ገጹን እንደገና ይጫኑ።",
   "session.reload": "ገጹን እንደገና ጫን",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "እርስዎ እየቀየሩት ሳለ {who} {drawing}ን አስቀመጠ። ፕሮጀክቱ የትኛውን ይያዝ?",
   "save.someone": "ሌላ ሰው",
   "save.keepMine": "የእኔን ያዝ",

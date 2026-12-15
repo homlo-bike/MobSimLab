@@ -47,6 +47,7 @@ export const agentExtrasYo = {
   "agentx.teamsHelp": "Ya sọ́tọ̀ pẹ̀lú kọ́mà, bíi tram. @tram máa dárúkọ wọn.",
   "agentx.createToken": "Ṣẹ̀dá tókìnì",
   "agentx.noProposals": "Kò sí àbá tó ń dúró.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Àwọn àyípadà: {count}",
   "agentx.conflictTag": "Wọ́n ti fipamọ́ láti ìgbà náà",
   "agentx.op.changed": "ti yípadà",

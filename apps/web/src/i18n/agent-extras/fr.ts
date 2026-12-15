@@ -47,6 +47,7 @@ export const agentExtrasFr = {
   "agentx.teamsHelp": "Séparées par des virgules, ex. tram. @tram les mentionne.",
   "agentx.createToken": "Créer un jeton",
   "agentx.noProposals": "Aucune proposition en attente.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Modifications : {count}",
   "agentx.conflictTag": "Enregistré depuis",
   "agentx.op.changed": "modifié",

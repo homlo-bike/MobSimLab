@@ -63,16 +63,19 @@ export function groupChanges(changes: Proposal["parts"][number]["changes"]) {
  * things are added, changed and removed, and a chip for each item touched, coloured the same way. The change by
  * change list is behind a toggle. Accept saves it as the person's own change; Reject drops it. When someone saved
  * a part since the agent started from it, Accept asks first.
- * Inputs: the proposals, what to do after one is answered (reload them), and closing the window.
+ * Inputs: the proposals (null until loaded), why loading them failed, reloading them (after one is answered, and
+ * from Try again), and closing the window.
  */
 export function ProposalsWindow({
   csrfToken,
   proposals,
+  loadError,
   onDecided,
   onClose,
 }: {
   csrfToken: string;
-  proposals: Proposal[];
+  proposals: Proposal[] | null;
+  loadError: string | null;
   onDecided: () => Promise<void> | void;
   onClose: () => void;
 }) {
@@ -110,8 +113,23 @@ export function ProposalsWindow({
   return (
     <Dialog title={t("agentx.proposals")} onClose={onClose} width="max-w-2xl">
       <section aria-label={t("agentx.proposals")} className="space-y-3 text-sm">
-        {proposals.length === 0 && <p className="text-slate-600">{t("agentx.noProposals")}</p>}
-        {proposals.map((p) => (
+        {/* A failed load is not an empty list: say so, with a way to load again. */}
+        {loadError && (
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-red-800"
+          >
+            <span className="min-w-0 flex-1">
+              {t("agentx.proposalsFailed")} {loadError}
+            </span>
+            <button type="button" className="btn" onClick={() => void onDecided()}>
+              {t("save.retry")}
+            </button>
+          </div>
+        )}
+        {!proposals && !loadError && <p role="status">{t("common.loading")}</p>}
+        {proposals?.length === 0 && !loadError && <p className="text-slate-600">{t("agentx.noProposals")}</p>}
+        {proposals?.map((p) => (
           <article key={p.id} className="space-y-3 rounded-xl border border-violet-200 bg-white px-4 py-3">
             <div className="flex flex-wrap items-center gap-2">
               <strong className="min-w-0 flex-1 font-semibold">
