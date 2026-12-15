@@ -220,6 +220,9 @@ export const editorsKo = {
   "rail.construction.keep": "유지",
   "rail.construction.renew": "갱신",
   "rail.construction.upgrade": "개량",
+  "rail.construction.abandoned": "폐선",
+  "rail.construction.abandonedHint":
+    "사용하지 않는 기존 철도: 열차가 운행하지 않으며, 검사하거나 비용을 산정하지 않습니다.",
   "rail.construction.newHint": "새로 건설하며 신설 공사비로 계산합니다.",
   "rail.construction.keepHint": "기존 철도를 그대로 둡니다: 건설비 없음.",
   "rail.construction.renewHint": "기존 철도를 동등하게 갱신합니다: 레일·침목·도상 교체, 구조물은 개보수.",

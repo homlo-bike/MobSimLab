@@ -215,6 +215,8 @@ export const editorsZh = {
   "rail.construction.keep": "保留",
   "rail.construction.renew": "更新",
   "rail.construction.upgrade": "改造",
+  "rail.construction.abandoned": "废弃",
+  "rail.construction.abandonedHint": "停用的既有铁路：不运行列车，不做检查，也不计费用。",
   "rail.construction.newHint": "新建，按新建工程计算费用。",
   "rail.construction.keepHint": "保持现状的既有铁路：无建设费用。",
   "rail.construction.renewHint": "按原标准更新的既有铁路：更换钢轨、轨枕和道砟；其结构物翻新。",

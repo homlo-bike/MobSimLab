@@ -272,6 +272,9 @@ export const editorsUk = {
   "rail.construction.keep": "Зберегти",
   "rail.construction.renew": "Оновити",
   "rail.construction.upgrade": "Модернізувати",
+  "rail.construction.abandoned": "Покинута",
+  "rail.construction.abandonedHint":
+    "Наявна залізниця, що не використовується: потяги нею не ходять, її не перевіряють і не враховують у вартості.",
   "rail.construction.newHint": "Будується заново й рахується як нове будівництво.",
   "rail.construction.keepHint": "Наявна залізниця лишається як є: без витрат на будівництво.",
   "rail.construction.renewHint":

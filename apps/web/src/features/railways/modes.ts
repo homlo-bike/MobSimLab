@@ -48,6 +48,8 @@ export const COLORS = {
   wire: "#9c6c00",
   third: "#c9470f",
   storage: "#858b90",
+  /** Abandoned tracks: out of use, drawn only. */
+  abandoned: "#8a9099",
   accent: "#0c6a60",
   error: "#bf3a2b",
   warn: "#b97300",

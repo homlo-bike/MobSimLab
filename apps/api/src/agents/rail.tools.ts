@@ -181,6 +181,12 @@ const trackFields = {
     .boolean()
     .optional()
     .describe("renews an existing railway on the same alignment (no warning that it lies on top of it)"),
+  construction: z
+    .enum(["new", "keep", "renew", "upgrade", "abandoned"])
+    .optional()
+    .describe(
+      "new construction, or an existing railway the project keeps as it is, renews, upgrades or leaves abandoned; abandoned track is drawn only: no trains run on it, it is not checked or costed, and the switches and signals on it go with it",
+    ),
   single: z
     .array(z.tuple([z.number().min(0), z.number().min(0)]))
     .max(50)
@@ -684,6 +690,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "Change a track of a project's railway: its corner points (via replaces them all), name, single or double " +
         "track, level, power, use (running or storage), track bed, tunnel method, structure, existing, land, mode, " +
+        "construction (new, keep, renew, upgrade or abandoned), " +
         "the curve radius and level at each corner (corners), the leads and their radii at the ends, the direction " +
         "trains run on each track, its storage role, stretches built as one track, its bridges, viaducts and " +
         "tunnels, and the station tracks its ends join. " +

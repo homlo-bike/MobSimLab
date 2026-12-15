@@ -43,7 +43,7 @@ export const HIT_LAYERS = [SIGNAL_LAYER, CHANGEOVER_LAYER].concat(
     `${P}z${z}-structures`,
     `${P}z${z}-platforms`,
   ]),
-  [`${P}corridors`],
+  [`${P}corridors`, `${P}abandoned`],
 );
 /** The error and warning markers: a click on one in Select and move says what it is about. */
 export const ISSUE_LAYERS = [`${P}issues-error`, `${P}issues-warn`];
@@ -175,6 +175,18 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       "line-color": ["case", ["==", ["get", "use"], "storage"], COLORS.storage, COLORS.rail],
       "line-width": 3,
       "line-opacity": ["case", ["get", "underground"], 0.55, 1],
+    },
+  });
+  // Abandoned tracks: out of use, drawn only, as a thin grey dashed line.
+  layers.push({
+    id: `${P}abandoned`,
+    type: "line",
+    source: `${P}abandoned`,
+    layout: { "line-join": "round" },
+    paint: {
+      "line-color": COLORS.abandoned,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 17, 3],
+      "line-dasharray": [3, 2],
     },
   });
   for (const z of LEVEL_ORDERS) {

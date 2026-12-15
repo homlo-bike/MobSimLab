@@ -243,6 +243,9 @@ export const editorsZu = {
   "rail.construction.keep": "Gcina",
   "rail.construction.renew": "Vuselela",
   "rail.construction.upgrade": "Thuthukisa",
+  "rail.construction.abandoned": "Elishiywe",
+  "rail.construction.abandonedHint":
+    "Ujantshi okhona ongasasetshenziswa: azikho izitimela ezihamba kuwo, futhi awuhlolwa noma ubalelwe izindleko.",
   "rail.construction.newHint": "Kwakhiwa kabusha futhi kubalwa njengokwakha okusha.",
   "rail.construction.keepHint": "Ujantshi okhona ugcinwa unjalo: azikho izindleko zokwakha.",
   "rail.construction.renewHint":

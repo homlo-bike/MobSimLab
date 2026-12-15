@@ -272,6 +272,9 @@ export const editorsRu = {
   "rail.construction.keep": "Сохранить",
   "rail.construction.renew": "Обновить",
   "rail.construction.upgrade": "Модернизировать",
+  "rail.construction.abandoned": "Заброшенная",
+  "rail.construction.abandonedHint":
+    "Существующая железная дорога, выведенная из эксплуатации: поезда по ней не ходят, она не проверяется и не учитывается в стоимости.",
   "rail.construction.newHint": "Строится заново и считается как новое строительство.",
   "rail.construction.keepHint":
     "Существующая железная дорога остаётся как есть: без затрат на строительство.",

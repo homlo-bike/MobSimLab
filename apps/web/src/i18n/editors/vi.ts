@@ -225,6 +225,9 @@ export const editorsVi = {
   "rail.construction.keep": "Giữ nguyên",
   "rail.construction.renew": "Thay mới",
   "rail.construction.upgrade": "Nâng cấp",
+  "rail.construction.abandoned": "Bỏ hoang",
+  "rail.construction.abandonedHint":
+    "Đường sắt hiện có không còn sử dụng: không có tàu chạy, không được kiểm tra và không tính chi phí.",
   "rail.construction.newHint": "Xây mới và tính chi phí như công trình mới.",
   "rail.construction.keepHint": "Đường sắt hiện có được giữ nguyên: không có chi phí xây dựng.",
   "rail.construction.renewHint":

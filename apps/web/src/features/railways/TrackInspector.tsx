@@ -36,7 +36,7 @@ const TUNNEL_OPTS: TunnelMethod[] = ["auto", "cut_and_cover", "tbm"];
 const STRUCTURE_OPTS: Structure[] = ["auto", "elevated", "viaduct", "bridge"];
 
 /** How a track is costed: built new, or an existing railway kept, renewed or upgraded. */
-const CONSTRUCTION: ("new" | ExistingTrack)[] = ["new", "keep", "renew", "upgrade"];
+const CONSTRUCTION: ("new" | ExistingTrack)[] = ["new", "keep", "renew", "upgrade", "abandoned"];
 
 /** What trains stand on a storage track for. */
 const STORAGE_ROLES: StorageRole[] = ["layover", "overnight", "both"];

@@ -244,6 +244,28 @@ describe("taking existing railways over", () => {
     const again = (await railwayExisting(r.doc, {}, railArea))!;
     expect(again.lines.map((l) => l.kind)).toEqual(["rail"]);
     expect(again.osm_changes).toEqual([]);
+    // An agent marks the track abandoned: kept in the drawing, drawn on its own, out of the tracks trains use.
+    const id = r.doc.tracks[0]!.id;
+    const gone = await railwayChange(
+      r.doc,
+      null,
+      { action: "change_track", track: id, construction: "abandoned" },
+      heights,
+      railArea,
+    );
+    expect(gone.doc.tracks[0]!.existing_track).toBe("abandoned");
+    const view = e.build(gone.doc, null);
+    expect(view.tracks.map((t) => t.id)).not.toContain(id);
+    expect(view.layers.abandoned.features.map((f) => f.properties?.ref)).toEqual([id]);
+    expect(view.issues.filter((i) => i.ref_id === id)).toEqual([]);
+    const back = await railwayChange(
+      gone.doc,
+      null,
+      { action: "change_track", track: id, construction: "new" },
+      heights,
+      railArea,
+    );
+    expect(back.doc.tracks[0]!.existing_track).toBeUndefined();
     await expect(
       railwayChange(r.doc, null, { action: "take_over", lines: [tram] }, heights, railArea),
     ).rejects.toThrow(/no line on offer/);

@@ -241,6 +241,9 @@ export const editorsEs = {
   "rail.construction.keep": "Mantener",
   "rail.construction.renew": "Renovar",
   "rail.construction.upgrade": "Mejorar",
+  "rail.construction.abandoned": "Abandonada",
+  "rail.construction.abandonedHint":
+    "Una vía férrea existente fuera de uso: no circulan trenes por ella y no se comprueba ni se presupuesta.",
   "rail.construction.newHint": "Construida de nuevo y costeada como obra nueva.",
   "rail.construction.keepHint":
     "Un ferrocarril existente que se mantiene tal cual: sin coste de construcción.",

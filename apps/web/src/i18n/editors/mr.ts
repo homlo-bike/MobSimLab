@@ -238,6 +238,9 @@ export const editorsMr = {
   "rail.construction.keep": "ठेवा",
   "rail.construction.renew": "नूतनीकरण",
   "rail.construction.upgrade": "सुधारणा",
+  "rail.construction.abandoned": "सोडून दिलेली",
+  "rail.construction.abandonedHint":
+    "वापरात नसलेली विद्यमान रेल्वे: तिच्यावर गाड्या धावत नाहीत, आणि तिची तपासणी किंवा खर्च मोजणी होत नाही.",
   "rail.construction.newHint": "नव्याने बांधले जाते आणि नवीन बांधकाम म्हणून खर्च मोजला जातो.",
   "rail.construction.keepHint": "विद्यमान रेल्वे जशी आहे तशी ठेवली जाते: बांधकाम खर्च नाही.",
   "rail.construction.renewHint":

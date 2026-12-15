@@ -225,6 +225,9 @@ export const editorsYo = {
   "rail.construction.keep": "Fi sílẹ̀",
   "rail.construction.renew": "Ṣe àtúnṣe",
   "rail.construction.upgrade": "Ṣe ìgbéga",
+  "rail.construction.abandoned": "Tí a pa tì",
+  "rail.construction.abandonedHint":
+    "Ojú irin tó wà tẹ́lẹ̀ tí a kò lò mọ́: kò sí ọkọ̀ ojú irin tó ń sáré lórí rẹ̀, a kò sì ṣàyẹ̀wò rẹ̀ tàbí ka owó rẹ̀.",
   "rail.construction.newHint": "A kọ́ ọ tuntun, a sì ṣírò owó rẹ̀ bí ìkọ́lé tuntun.",
   "rail.construction.keepHint": "Ojú irin tó wà tẹ́lẹ̀ tí a fi sílẹ̀ bó ṣe wà: kò sí owó ìkọ́lé.",
   "rail.construction.renewHint":

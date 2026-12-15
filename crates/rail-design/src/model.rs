@@ -488,6 +488,13 @@ pub enum SpanKind {
     Tunnel,
 }
 
+impl Track {
+    /// Purpose: whether the track is an abandoned railway, left out of the services and checks.
+    pub fn abandoned(&self) -> bool {
+        self.existing_track == Some(ExistingTrack::Abandoned)
+    }
+}
+
 impl StructureSpan {
     /// Purpose: whether chainage `s` lies on the structure (its ends in either order).
     pub fn holds(&self, s: f64) -> bool {
@@ -566,6 +573,9 @@ pub enum ExistingTrack {
     Renew,
     /// Upgraded for higher speed or axle load.
     Upgrade,
+    /// Out of use and left as it is: drawn, but no trains run on it, it is not checked and costs
+    /// nothing.
+    Abandoned,
 }
 
 /// What a storage track is for.

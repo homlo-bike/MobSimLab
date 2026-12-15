@@ -270,6 +270,9 @@ export const editorsAr = {
   "rail.construction.keep": "إبقاء",
   "rail.construction.renew": "تجديد",
   "rail.construction.upgrade": "تطوير",
+  "rail.construction.abandoned": "مهجورة",
+  "rail.construction.abandonedHint":
+    "سكة حديد قائمة خارج الخدمة: لا تسير عليها القطارات، ولا تُفحص ولا تُحسب لها تكلفة.",
   "rail.construction.newHint": "يُبنى جديدًا وتُحسب تكلفته كإنشاء جديد.",
   "rail.construction.keepHint": "سكة حديد قائمة تبقى كما هي: بلا تكلفة إنشاء.",
   "rail.construction.renewHint": "سكة حديد قائمة تُجدَّد بالمثل: قضبان وعوارض وحصى جديدة، وتُجدَّد منشآتها.",

@@ -238,6 +238,9 @@ export const editorsKk = {
   "rail.construction.keep": "Сақтау",
   "rail.construction.renew": "Жаңарту",
   "rail.construction.upgrade": "Жетілдіру",
+  "rail.construction.abandoned": "Тасталған",
+  "rail.construction.abandonedHint":
+    "Пайдаланылмайтын бар теміржол: онымен пойыздар жүрмейді, ол тексерілмейді және құны есептелмейді.",
   "rail.construction.newHint": "Жаңадан салынады және жаңа құрылыс ретінде есептеледі.",
   "rail.construction.keepHint": "Бар теміржол сол күйінде қалады: құрылыс құны жоқ.",
   "rail.construction.renewHint":

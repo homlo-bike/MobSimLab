@@ -233,6 +233,8 @@ export const editorsAm = {
   "rail.construction.keep": "ማቆየት",
   "rail.construction.renew": "ማደስ",
   "rail.construction.upgrade": "ማሻሻል",
+  "rail.construction.abandoned": "የተተወ",
+  "rail.construction.abandonedHint": "ከአገልግሎት ውጭ የሆነ ነባር የባቡር መስመር፦ ባቡሮች አይሄዱበትም፣ አይፈተሽም ወጪም አይሰላለትም።",
   "rail.construction.newHint": "በአዲስ የሚገነባ፣ እንደ አዲስ ግንባታ የሚሰላ።",
   "rail.construction.keepHint": "እንዳለ የሚቆይ ነባር የባቡር መስመር፦ የግንባታ ወጪ የለውም።",
   "rail.construction.renewHint": "እንደነበረው የሚታደስ ነባር የባቡር መስመር፦ አዲስ ሐዲዶች፣ ተሸካሚዎችና ጠጠር፤ መዋቅሮቹ ይጠገናሉ።",

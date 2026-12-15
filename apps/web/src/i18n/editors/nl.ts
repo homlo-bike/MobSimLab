@@ -241,6 +241,9 @@ export const editorsNl = {
   "rail.construction.keep": "Behouden",
   "rail.construction.renew": "Vernieuwen",
   "rail.construction.upgrade": "Opwaarderen",
+  "rail.construction.abandoned": "Verlaten",
+  "rail.construction.abandonedHint":
+    "Een bestaande spoorlijn buiten gebruik: er rijden geen treinen op, en hij wordt niet gecontroleerd of begroot.",
   "rail.construction.newHint": "Nieuw gebouwd en gerekend als nieuwbouw.",
   "rail.construction.keepHint": "Een bestaande spoorlijn die blijft zoals hij is: geen bouwkosten.",
   "rail.construction.renewHint":

@@ -24,8 +24,11 @@ export type Bed = "auto" | "ballast" | "embedded";
 /** How underground stretches are built; auto: cut and cover on the first level, TBM on the second. */
 export type TunnelMethod = "auto" | "cut_and_cover" | "tbm";
 
-/** What the project does to an existing railway a track is (cost estimate): keep, renew or upgrade. */
-export type ExistingTrack = "keep" | "renew" | "upgrade";
+/**
+ * What the project does to an existing railway a track is (cost estimate): keep, renew or upgrade; or abandoned, out
+ * of use: drawn only, with no trains, checks or cost.
+ */
+export type ExistingTrack = "keep" | "renew" | "upgrade" | "abandoned";
 
 /** What carries elevated stretches; auto: elevated guideway for tram, light rail and metro, else viaduct. */
 export type Structure = "auto" | "elevated" | "viaduct" | "bridge";
@@ -148,7 +151,8 @@ export interface Track {
   /**
    * The track is an existing railway, and what the project does to it (cost estimate and appraisal): kept as it is
    * (no construction cost), renewed like for like, or upgraded. It lies on the existing line on purpose, and its
-   * structures count as existing. Absent = new construction.
+   * structures count as existing. Abandoned: out of use, drawn only; no trains run on it, it is not checked or costed,
+   * and the switches and signals on it go with it. Absent = new construction.
    */
   existing_track?: ExistingTrack;
   /**
@@ -775,6 +779,7 @@ export const LAYER_NAMES = [
   "existing",
   "corridors",
   "connections",
+  "abandoned",
 ] as const;
 export type LayerName = (typeof LAYER_NAMES)[number];
 

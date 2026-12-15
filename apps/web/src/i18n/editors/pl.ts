@@ -271,6 +271,9 @@ export const editorsPl = {
   "rail.construction.keep": "Zachowaj",
   "rail.construction.renew": "Odnów",
   "rail.construction.upgrade": "Modernizuj",
+  "rail.construction.abandoned": "Opuszczona",
+  "rail.construction.abandonedHint":
+    "Istniejąca linia kolejowa wyłączona z użytku: nie kursują po niej pociągi, nie jest sprawdzana ani wyceniana.",
   "rail.construction.newHint": "Budowany od nowa i liczony jako nowa budowa.",
   "rail.construction.keepHint": "Istniejąca linia kolejowa zachowana bez zmian: bez kosztów budowy.",
   "rail.construction.renewHint":
