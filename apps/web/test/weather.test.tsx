@@ -213,6 +213,42 @@ describe("climate in Project preferences", () => {
     expect(fetcher).toHaveBeenLastCalledWith(52.52, 13.41, true);
   });
 
+  it("tells the planner a zone's climate is unavailable instead of showing an empty table", async () => {
+    // A large area: the workspace fetches each zone's climate and keeps quiet when it fails (Damascus bug log
+    // 11:50Z: Open-Meteo's daily limit, and Preferences → Climate showed an empty table with no message).
+    const fetcher = vi.fn(async (_lat: number, _lon: number, again?: boolean) => {
+      if (!again) throw new Error("The climate is unavailable right now");
+      return FETCHED;
+    });
+    let prefs: PreferencesDoc | null = {
+      values: {},
+      climate: {
+        zones: [
+          { id: "a", name: "Damascus", at: [36.3, 33.5] },
+          { id: "b", name: "Suburbs", at: [36.5, 33.6] },
+        ],
+      },
+    };
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <ClimateSection
+          preferences={prefs}
+          editable
+          onPreferences={(d) => (prefs = d)}
+          place={[36.4, 33.5]}
+          fetcher={fetcher}
+        />
+        <MessageConsole />
+      </MessageConsoleProvider>,
+    );
+    await screen.findByText(/Could not fetch the climate: The climate is unavailable right now/);
+    expect(fetcher).toHaveBeenCalledWith(33.5, 36.3, false);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(prefs?.climate?.zones?.[0]?.fetched?.months).toHaveLength(12));
+    expect(fetcher).toHaveBeenLastCalledWith(33.5, 36.3, true);
+    expect(prefs?.climate?.zones?.[1]?.fetched).toBeUndefined();
+  });
+
   it("asks for a location before fetching", () => {
     const fetcher = vi.fn(async () => FETCHED);
     render(

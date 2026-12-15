@@ -14,6 +14,7 @@ import {
   withClimate,
   withClimateValue,
   withFetchedClimate,
+  type ZoneClimate,
 } from "./climate";
 import { zoneShares } from "./climateZones";
 import type { PreferencesDoc } from "./preferences";
@@ -59,43 +60,76 @@ export function ClimateSection({
   const climate = climateFrom(preferences);
   // Fetched this session for a viewer, who cannot keep it in the project.
   const [session, setSession] = useState<FetchedClimate | null>(null);
-  const [state, setState] = useState<"idle" | "loading" | { error: string }>("idle");
+  // A failure names the zone it was for (null: the project's one climate).
+  const [state, setState] = useState<"idle" | "loading" | { error: string; zone: string | null }>("idle");
   const [attempt, setAttempt] = useState(0);
+  // Set by Try again and Fetch again: the next request asks at once, even for a place that failed a moment ago.
+  const again = useRef(false);
+  const askAgain = () => {
+    again.current = true;
+    setAttempt((a) => a + 1);
+  };
   const latest = useRef(preferences);
   latest.current = preferences;
   // A large area: a climate per zone (climateZones.ts), kept by the workspace; the table shows one zone.
   const zones = climate.zones && climate.zones.length > 1 ? climate.zones : null;
   const [zoneId, setZoneId] = useState<string | null>(null);
   const zone = zones ? (zones.find((z) => z.id === zoneId) ?? zones[0]!) : null;
+  // A zone's climate fetched this session for a viewer, by zone id.
+  const [zoneSession, setZoneSession] = useState<Record<string, FetchedClimate>>({});
   const zonePart = useMemo(
     () => (zones ? zoneShares(zones, lines as [number, number][][]) : null),
     [zones, lines],
   );
-  const view: ProjectClimate =
-    zone ?? (climate.fetched || !session ? climate : withFetchedClimate(climate, session));
+  const zoneGot = zone && !zone.fetched ? zoneSession[zone.id] : undefined;
+  const view: ProjectClimate = zone
+    ? zoneGot
+      ? withFetchedClimate(zone, zoneGot)
+      : zone
+    : climate.fetched || !session
+      ? climate
+      : withFetchedClimate(climate, session);
   const need = !zones && !climate.fetched && !session && place !== null;
+  // The shown zone has no climate yet: the workspace fetches it, and this asks too (the same request while it is
+  // under way, or its failure kept by the fetcher), so a failure is shown here instead of an empty table.
+  const zoneNeed = !!zone && !zone.fetched && !zoneGot;
+  const askAt = zone ? zone.at : place;
 
   useEffect(() => {
-    if ((!need && attempt === 0) || !place) return;
+    if ((zone ? !zoneNeed : !need && attempt === 0) || !askAt) return;
     let stop = false;
+    const forZone = zone?.id ?? null;
     setState("loading");
-    // Try again asks at once, even for a place that failed a moment ago.
-    fetcher(place[1], place[0], attempt > 0)
+    fetcher(askAt[1], askAt[0], again.current)
       .then((got) => {
         if (stop) return;
         setState("idle");
-        if (editable)
-          onPreferences(withClimate(latest.current, withFetchedClimate(climateFrom(latest.current), got)));
-        else setSession(got);
+        if (forZone === null) {
+          if (editable)
+            onPreferences(withClimate(latest.current, withFetchedClimate(climateFrom(latest.current), got)));
+          else setSession(got);
+          return;
+        }
+        if (!editable) {
+          setZoneSession((s) => ({ ...s, [forZone]: got }));
+          return;
+        }
+        const c = climateFrom(latest.current);
+        if (!c.zones?.some((z) => z.id === forZone && !z.fetched)) return;
+        const kept = c.zones.map((z) =>
+          z.id === forZone && !z.fetched ? (withFetchedClimate(z, got) as ZoneClimate) : z,
+        );
+        onPreferences(withClimate(latest.current, { ...c, zones: kept }));
       })
       .catch((e: unknown) => {
-        if (!stop) setState({ error: engineErrorText(e) });
+        if (!stop) setState({ error: engineErrorText(e), zone: forZone });
       });
+    again.current = false;
     return () => {
       stop = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once per place, compared by its coordinates, and on Try again
-  }, [need, attempt, place?.[0], place?.[1]]);
+  }, [need, zoneNeed, attempt, zone?.id, askAt?.[0], askAt?.[1]]);
 
   const w = weatherSettings(preferences);
   const rows = climateRows(view);
@@ -158,13 +192,13 @@ export function ClimateSection({
         source={t("tab.preferences")}
         text={state === "loading" ? t("climate.loading") : null}
       />
-      {typeof state === "object" && (
+      {typeof state === "object" && state.zone === (zone?.id ?? null) && (
         <ConsoleNotice
           id="ClimateSection.fetch"
           kind="error"
           source={t("tab.preferences")}
           text={t("climate.failed", { error: state.error })}
-          actions={[{ label: t("cal.retry"), run: () => setAttempt((a) => a + 1) }]}
+          actions={[{ label: t("cal.retry"), run: askAgain }]}
         />
       )}
       <div className="mt-3 overflow-x-auto">
@@ -246,11 +280,7 @@ export function ClimateSection({
             })}
           </span>
           {editable && place && !zones && state !== "loading" && (
-            <button
-              type="button"
-              className="min-h-10 text-blue-700 underline"
-              onClick={() => setAttempt((a) => a + 1)}
-            >
+            <button type="button" className="min-h-10 text-blue-700 underline" onClick={askAgain}>
               {t("climate.refetch")}
             </button>
           )}

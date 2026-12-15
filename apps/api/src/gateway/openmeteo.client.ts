@@ -16,8 +16,9 @@ import { USER_AGENT } from "./user-agent";
  * the secret file `openmeteo_api_key`). Same outbound rules as the other providers: https endpoint, identifying
  * User-Agent, timeout, size limit, retries with backoff on 5xx and failed connections. Answers are cached for a
  * day. A request limit (429) and a timeout are not tried again: either would only hold the request longer (up to
- * 90 s) and spend more of the limit. After a 429 the service is not asked for a few minutes; requests meanwhile
- * fail at once. Every failure is logged with its cause.
+ * 90 s) and spend more of the limit. After a 429 the service is not asked for a few minutes, or until the next UTC
+ * day when it says its daily limit is exceeded; requests meanwhile fail at once. Every failure is logged with its
+ * cause.
  */
 
 export const DEFAULT_OPENMETEO_URL = "https://archive-api.open-meteo.com/v1/archive";
@@ -255,7 +256,7 @@ export class OpenMeteoClient {
       });
       if (res.status === 429) {
         const reason = await limitReason(res);
-        this.limited = { until: this.o.now() + this.o.limitedForMs, reason };
+        this.limited = { until: limitedUntil(this.o.now(), this.o.limitedForMs, reason), reason };
         throw new OpenMeteoError(`Open-Meteo request limit: ${reason}`, 503);
       }
       if (RETRY_STATUS.has(res.status))
@@ -280,6 +281,17 @@ export class OpenMeteoClient {
       clearTimeout(timer);
     }
   }
+}
+
+/**
+ * Purpose: until when Open-Meteo is not asked after a 429: the start of the next UTC day when it says the daily
+ * limit is exceeded ("Daily API request limit exceeded. Please try again tomorrow."; the free API's day is UTC),
+ * else `forMs` from now (the minutely or hourly limit).
+ */
+export function limitedUntil(now: number, forMs: number, reason: string): number {
+  if (!/\bdaily\b/i.test(reason)) return now + forMs;
+  const d = new Date(now);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1);
 }
 
 /** Purpose: what Open-Meteo said with its 429 (`{"reason": "Daily API request limit exceeded…"}`), short. */

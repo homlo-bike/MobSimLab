@@ -5,6 +5,7 @@ import { CalendarModule } from "../src/calendar/calendar.module";
 import { NagerClient } from "../src/gateway/nager.client";
 import {
   LIMITED_FOR_MS,
+  limitedUntil,
   monthlyClimate,
   OpenMeteoClient,
   OpenMeteoError,
@@ -119,33 +120,66 @@ describe("Open-Meteo client", () => {
     expect(calls).toHaveLength(1);
   });
 
-  it("does not ask again for a while after Open-Meteo's request limit, and says why", async () => {
-    let t = 0;
-    const calls: string[] = [];
-    const client = new OpenMeteoClient({
+  /** A client whose Open-Meteo answers 429 with `reason`, at the time `clock.t`. */
+  function limitedClient(reason: string, clock: { t: number }, calls: string[]) {
+    return new OpenMeteoClient({
       fetchImpl: (async (url: string) => {
         calls.push(url);
-        return new Response(
-          JSON.stringify({
-            reason: "Daily API request limit exceeded. Please try again tomorrow.",
-            error: true,
-          }),
-          { status: 429 },
-        );
+        return new Response(JSON.stringify({ reason, error: true }), { status: 429 });
       }) as unknown as typeof fetch,
       sleep: async () => {},
-      now: () => t,
+      now: () => clock.t,
       endpoint: "https://meteo.test/v1/archive",
       apiKey: null,
     });
-    const limit = { status: 503, message: expect.stringMatching(/Daily API request limit exceeded/) };
+  }
+
+  it("does not ask again for a while after Open-Meteo's minutely request limit, and says why", async () => {
+    const clock = { t: 0 };
+    const calls: string[] = [];
+    const client = limitedClient(
+      "Minutely API request limit exceeded. Please try again in one minute.",
+      clock,
+      calls,
+    );
+    const limit = { status: 503, message: expect.stringMatching(/Minutely API request limit exceeded/) };
     await expect(client.climate(35, 38)).rejects.toMatchObject(limit);
     expect(calls).toHaveLength(1);
     await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
     expect(calls).toHaveLength(1);
-    t += LIMITED_FOR_MS;
+    clock.t += LIMITED_FOR_MS;
     await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
     expect(calls).toHaveLength(2);
+  });
+
+  it("does not ask again until the next UTC day after Open-Meteo's daily request limit", async () => {
+    const clock = { t: Date.UTC(2026, 11, 15, 11, 50) };
+    const calls: string[] = [];
+    const client = limitedClient(
+      "Daily API request limit exceeded. Please try again tomorrow.",
+      clock,
+      calls,
+    );
+    const limit = { status: 503, message: expect.stringMatching(/Daily API request limit exceeded/) };
+    await expect(client.climate(35, 38)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(1);
+    clock.t += LIMITED_FOR_MS;
+    await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
+    clock.t = Date.UTC(2026, 11, 15, 23, 59, 59);
+    await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(1);
+    clock.t = Date.UTC(2026, 11, 16, 0, 0);
+    await expect(client.climate(33, 36)).rejects.toMatchObject(limit);
+    expect(calls).toHaveLength(2);
+  });
+
+  it("waits a minute or hour limit for a while and a daily limit until the next UTC day", () => {
+    const at = Date.UTC(2026, 11, 15, 23, 58);
+    expect(limitedUntil(at, LIMITED_FOR_MS, "Hourly API request limit exceeded.")).toBe(at + LIMITED_FOR_MS);
+    expect(limitedUntil(at, LIMITED_FOR_MS, "answered 429")).toBe(at + LIMITED_FOR_MS);
+    expect(limitedUntil(at, LIMITED_FOR_MS, "Daily API request limit exceeded.")).toBe(
+      Date.UTC(2026, 11, 16),
+    );
   });
 });
 
