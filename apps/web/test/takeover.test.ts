@@ -269,9 +269,65 @@ describe("taking existing railways over", () => {
     await expect(
       railwayChange(r.doc, null, { action: "take_over", lines: [tram] }, heights, railArea),
     ).rejects.toThrow(/no line on offer/);
+    // A batch with a key taken over since it was listed takes the others and names the key as skipped.
+    const rhine = listed.lines[0]!.key;
+    const rest = await railwayChange(
+      r.doc,
+      null,
+      { action: "take_over", lines: [tram, rhine, tram] },
+      heights,
+      railArea,
+    );
+    expect(rest.skipped).toEqual([tram]);
+    expect(rest.doc.tracks.map((t) => t.osm_ways)).toEqual([[3], [1, 2]]);
+    expect(r.skipped).toBeUndefined();
     await expect(
       railwayChange(null, null, { action: "take_over" }, heights, async () => null),
     ).rejects.toThrow(/no OpenStreetMap import/);
+  });
+});
+
+describe("taking over a line in use that runs on into an abandoned one", () => {
+  // Way 20 is in use for 800 m; way 21, abandoned, carries on straight from its end for 1.2 km.
+  const xml = osm([
+    [
+      20,
+      3000,
+      { railway: "rail", name: "Coast Line" },
+      [
+        [0, 0],
+        [800, 0],
+      ],
+    ],
+    [
+      21,
+      3001,
+      { railway: "abandoned", name: "Coast Line" },
+      [
+        [800, 0],
+        [2000, 0],
+      ],
+    ],
+  ]).replace(/<node id="3001"[^>]*\/><node id="3002"/, '<node id="3002"');
+
+  it("gives each its own status and takes the abandoned one over as abandoned track", async () => {
+    const e = await loadRailEngine();
+    e.addRailTile(xml);
+    const lines = e.takeoverLines!(ORIGIN, [], {});
+    expect(lines.map((l) => [l.ways, l.status]).sort()).toEqual([
+      [[20], "active"],
+      [[21], "abandoned"],
+    ]);
+    const r = takeOver(empty(), lines, null, "2026-12-15");
+    expect(r.doc.tracks.map((t) => [t.osm_ways, t.existing_track, t.osm_source?.status]).sort()).toEqual([
+      [[20], "keep", "active"],
+      [[21], "abandoned", "abandoned"],
+    ]);
+    // Only the line in use is track trains run on.
+    const view = e.build(r.doc, null)!;
+    const gone = r.doc.tracks.find((t) => t.existing_track === "abandoned")!.id;
+    expect(view.tracks.map((t) => t.id)).not.toContain(gone);
+    expect(view.layers.abandoned.features.map((f) => f.properties?.ref)).toEqual([gone]);
   });
 });
 

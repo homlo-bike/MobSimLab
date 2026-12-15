@@ -431,11 +431,8 @@ export function MapDataPanel({
                   </select>
                 </span>
               </label>
-              <ConsoleLine
-                kind="error"
-                source={t("data.title")}
-                text={chosen !== "geofabrik" && regionsError ? regionsError : null}
-              />
+              {/* Said whichever method is chosen: also when the planner picks Geofabrik after it failed. */}
+              <ConsoleLine kind="error" source={t("data.title")} text={regionsError} />
               {chosen === "overpass" && tooLarge && (
                 <p className="text-sm text-amber-900">{t("data.tooLarge", { area: num(largestKm2) })}</p>
               )}

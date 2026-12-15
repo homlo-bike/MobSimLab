@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { usePublishJob, useRunningJobs } from "../../shell/jobs";
-import { useMessageConsole } from "../../shell/messageConsole";
+import { ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
+import { engineErrorText } from "../../i18n/engine";
 import type { PopulationApi, PopulationLayer } from "../population/api";
-import { layerFraction, layerJobKey, layerStepIndex, layerStepText } from "../population/progress";
+import { canRetry, layerFraction, layerJobKey, layerStepIndex, layerStepText } from "../population/progress";
 import type { GeodataApi, GeodataStatus, ImportRun } from "./api";
 import { importBusy, importProgress } from "./MapDataPanel";
 
@@ -38,6 +39,23 @@ function PopulationJob({ layer: l }: { layer: PopulationLayer }) {
   return null;
 }
 
+/**
+ * One population import that failed, in the message console for as long as it stays failed, so the planner sees it
+ * whenever the page was opened (Syria test: the import the area started failed and the page did not say so).
+ */
+function FailedPopulation({ layer: l, onRetry }: { layer: PopulationLayer; onRetry?: () => void }) {
+  const { t } = useI18n();
+  return (
+    <ConsoleNotice
+      id={`population.failed:${l.id}`}
+      kind="error"
+      source={t("pop.title")}
+      text={t("console.job.failed", { job: l.name, error: l.error ?? "" })}
+      actions={onRetry ? [{ label: t("pop.retry"), run: onRetry, primary: true }] : []}
+    />
+  );
+}
+
 interface Watched {
   geo: GeodataStatus | null;
   population: PopulationLayer[];
@@ -47,9 +65,18 @@ interface Watched {
  * Purpose: keep the project's OpenStreetMap, elevation and population imports in the bar at the bottom of the page while they
  * run, on every tab, also after the Map data panel is closed. Renders nothing itself.
  * Side effects: reads the import status and the population layers now and then (every few seconds while one runs);
- * with the message console on (App settings), says there when an import it saw running finished or failed.
+ * with the message console on (App settings), says there when an import it saw running finished or failed, and
+ * keeps a failed population import there, with Try again for Owners and Editors (`editable`).
  */
-export function ImportsWatcher({ api, population }: { api: GeodataApi; population?: PopulationApi | null }) {
+export function ImportsWatcher({
+  api,
+  population,
+  editable = false,
+}: {
+  api: GeodataApi;
+  population?: PopulationApi | null;
+  editable?: boolean;
+}) {
   const [status, setStatus] = useState<Watched | null>(null);
   // An import the Map data or Population panel shows, so it is followed at once when that panel closes.
   const panelImport = useRunningJobs().some(
@@ -59,6 +86,7 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
     ? [status.geo.osm?.latest, status.geo.dem?.latest, status.geo.demUpload?.latest].filter(importBusy)
     : [];
   const layers = status?.population.filter((l) => l.status === "importing") ?? [];
+  const failed = status?.population.filter((l) => l.status === "failed") ?? [];
   const busy = runs.length > 0 || layers.length > 0 || panelImport;
   const { t, language } = useI18n();
   const { on, post } = useMessageConsole();
@@ -81,8 +109,8 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
     }
     for (const l of status.population) {
       if (!said(`population:${l.id}`, l.status === "importing")) continue;
+      // A failed one stays in the console as a notice while it is failed (FailedPopulation).
       if (l.status === "ready") post("system", t("pop.title"), t("console.job.done", { job: l.name }));
-      else post("error", t("pop.title"), t("console.job.failed", { job: l.name, error: l.error ?? "" }));
     }
     // Once per answer from the server.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per answer from the server
@@ -111,6 +139,13 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
       clearTimeout(timer);
     };
   }, [api, population, status, busy]);
+  /** Starts a failed population import again, then follows it. */
+  const retry = (id: string) => {
+    population?.retry(id).then(
+      (l) => setStatus((s) => s && { ...s, population: s.population.map((x) => (x.id === l.id ? l : x)) }),
+      (e: unknown) => post("error", t("pop.title"), t("pop.error", { error: engineErrorText(e) })),
+    );
+  };
   return (
     <>
       {runs.map((r) => (
@@ -118,6 +153,13 @@ export function ImportsWatcher({ api, population }: { api: GeodataApi; populatio
       ))}
       {layers.map((l) => (
         <PopulationJob key={l.id} layer={l} />
+      ))}
+      {failed.map((l) => (
+        <FailedPopulation
+          key={l.id}
+          layer={l}
+          onRetry={editable && canRetry(l) ? () => retry(l.id) : undefined}
+        />
       ))}
     </>
   );

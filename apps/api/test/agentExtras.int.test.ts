@@ -1,9 +1,10 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { NOT_PROPOSABLE, OTHER_PROJECT, READ_ONLY } from "../src/agents/agent-call";
 import { waitPoll } from "../src/agents/extras.tools";
 import type { AppConfig } from "../src/config/env";
+import { type AppLogger, LOGGER } from "../src/logging/logger";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -117,9 +118,13 @@ describe("agent connection settings", () => {
     expect(set.body.session).toBe("account");
     expect(set.body.defaultAccess).toBe("none");
     expect(set.body.used).toEqual({ runs: 0, computeMinutes: 0 });
-    const ids = (await tool(a.token, "list_projects")).json.projects.map((p: { id: string }) => p.id);
+    const listed = (await tool(a.token, "list_projects")).json;
+    const ids = listed.projects.map((p: { id: string }) => p.id);
     expect(ids).toContain(open);
     expect(ids).not.toContain(hidden);
+    // The agent is told that the project tools stay out of reach of an account session.
+    expect(listed.note).toContain("This connection is an account session");
+    expect(listed.note).toContain("ask your person for a connection made for that project");
 
     // It reads no project's data: the project tools are not there at all.
     const no = await tool(a.token, "get_project", { project_id: open });
@@ -429,8 +434,12 @@ describe("agent connection settings", () => {
     expect(
       (await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 35 } })).json.version,
     ).toBe(3);
-    const stale = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 1 } });
+    // A base that is neither the proposal's version nor the project's own is refused, saying which to pass.
+    const stale = await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 1 } });
     expect(stale.error).toBe(true);
+    expect(stale.text).toContain(
+      `Pass base_version 3 to change your proposal's preferences further, or 1 to start your proposal's preferences again`,
+    );
     // Changes that cannot be proposed are refused, with why.
     const details = await tool(a.token, "change_project", { project_id: pid, name: "Renamed" });
     expect(details.error).toBe(true);
@@ -475,11 +484,71 @@ describe("agent connection settings", () => {
       version: 3,
       doc: { values: { "mode.dwell_s": 25 } },
     });
-    // With the proposal gone the agent reads the saved part again.
+    // With the proposal gone the agent reads the saved part again, and sees what became of its proposals.
     expect(
       (await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" })).json.version,
     ).toBe(3);
+    const after = (await tool(a.token, "get_project", { project_id: pid })).json;
+    expect(after.saved_parts.find((x: { kind: string }) => x.kind === "preferences")).toMatchObject({
+      version: 3,
+      from_your_proposal: false,
+      live_version: 3,
+    });
+    expect(after.your_proposals).toMatchObject([
+      { id: second.id, status: "rejected", parts: ["preferences"] },
+      { id: p.id, status: "accepted", parts: ["preferences"] },
+    ]);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
+  });
+
+  it("lets an agent start its proposal's part again from the project's own version", async () => {
+    const pid = await project("Proposal started again");
+    const put = (doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/preferences`, { doc, baseVersion });
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    // A part the project never saved: the proposal's version, or null again for a new start.
+    expect(
+      (await agentEdit(a.token, pid, "preferences", null, { values: { "mode.dwell_s": 30 } })).json,
+    ).toMatchObject({
+      version: 1,
+      proposed_parts: [{ kind: "preferences", proposal_version: 1, live_version: null }],
+    });
+    const again = await agentEdit(a.token, pid, "preferences", null, { values: { "mode.dwell_s": 40 } });
+    expect(again.error).toBe(false);
+    expect(again.json.version).toBe(2);
+    // The person saves the part; the agent starts its proposal's part again from that version.
+    expect((await put({ values: { "mode.dwell_s": 20 } }, null)).status).toBe(200);
+    const behind = await agentEdit(a.token, pid, "preferences", 2, { values: { "mode.dwell_s": 50 } });
+    expect(behind.error).toBe(false);
+    let list = (await as("alice").get("/api/agents/proposals")).body.proposals;
+    expect(list.find((x: { projectId: string }) => x.projectId === pid).parts[0].conflict).toBe(true);
+    const fresh = await agentEdit(a.token, pid, "preferences", 1, { values: { "mode.dwell_s": 25 } });
+    expect(fresh.error).toBe(false);
+    expect(fresh.json).toMatchObject({
+      version: 4,
+      proposed_parts: [{ kind: "preferences", proposal_version: 4, live_version: 1 }],
+    });
+    list = (await as("alice").get("/api/agents/proposals")).body.proposals;
+    expect(list.find((x: { projectId: string }) => x.projectId === pid).parts[0]).toMatchObject({
+      conflict: false,
+      changes: [{ path: "values › mode.dwell_s", op: "changed", before: "20", after: "25" }],
+    });
+    const read = await tool(a.token, "read_project_data", { project_id: pid, kind: "preferences" });
+    expect(read.json).toMatchObject({
+      version: 4,
+      live_version: 1,
+      value: { values: { "mode.dwell_s": 25 } },
+    });
+    // The patch route starts from the project's own document too.
+    const patched = await tool(a.token, "edit_project_data", {
+      project_id: pid,
+      kind: "preferences",
+      base_version: 1,
+      patch: [{ op: "test", path: "/values/mode.dwell_s", value: 20 }],
+    });
+    expect(patched.error).toBe(false);
+    expect(patched.json.version).toBe(5);
   });
 
   it("lets an agent that proposes its changes propose a population import, started when accepted (O89)", async () => {
@@ -574,5 +643,64 @@ describe("agent connection settings", () => {
       kind: "points",
       peopleTotal: 50,
     });
+  });
+
+  it("logs why the MCP transport refused a request, with what the client sent", async () => {
+    const a = await agent(null);
+    const warn = vi.spyOn(app.get<AppLogger>(LOGGER), "warn");
+    try {
+      const post = () =>
+        request(server())
+          .post("/mcp")
+          .set("Authorization", `Bearer ${a.token}`)
+          .set("Accept", "application/json, text/event-stream")
+          .set("Content-Type", "application/json")
+          .set("User-Agent", "test-client/1.0");
+      const version = await post()
+        .set("MCP-Protocol-Version", "1999-01-01")
+        .send({ jsonrpc: "2.0", id: rpcId++, method: "tools/list" });
+      expect(version.status).toBe(400);
+      const noRpc = await post().send({ hello: "world" });
+      expect(noRpc.status).toBe(400);
+      const lines = (warn.mock.calls as unknown as [string, object][]).filter(([m]) =>
+        String(m).startsWith("MCP request refused"),
+      );
+      expect(lines).toHaveLength(2);
+      expect(lines[0]![0]).toContain("Unsupported protocol version: 1999-01-01");
+      expect(lines[0]![1]).toMatchObject({
+        module: "mcp",
+        status: 400,
+        userAgent: "test-client/1.0",
+        protocolVersion: "1999-01-01",
+        rpcMethod: "tools/list",
+      });
+      expect(lines[1]![0]).toContain("Invalid JSON-RPC message");
+      // A request the transport answers is not logged.
+      expect((await tool(a.token, "list_projects")).error).toBe(false);
+      expect(warn.mock.calls.filter(([m]) => String(m).startsWith("MCP request refused"))).toHaveLength(2);
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it("lists a session's projects when the person has more than 500 newer ones", async () => {
+    const one = await project("Session one of many");
+    const two = await project("Session two of many");
+    const a = await agent([one, two]);
+    // 520 newer projects of the same person: the list's limit of 500 must not cut the session's two off.
+    const sql = await db.superuser();
+    await sql.query(
+      `WITH p AS (
+         INSERT INTO project.project (name, description, modes, updated_at)
+         SELECT 'Newer ' || g, '', '{}', now() + interval '1 day' FROM generate_series(1, 520) g RETURNING id)
+       INSERT INTO project.member (project_id, user_id, role, added_by)
+       SELECT p.id, m.user_id, 'owner', m.user_id FROM p, project.member m WHERE m.project_id = $1`,
+      [one],
+    );
+    await sql.end();
+    const listed = (await tool(a.token, "list_projects")).json.projects.map((p: { id: string }) => p.id);
+    expect(listed.sort()).toEqual([one, two].sort());
+    // The person still sees their 500 newest.
+    expect((await as("alice").get("/api/projects")).body.projects).toHaveLength(500);
   });
 });

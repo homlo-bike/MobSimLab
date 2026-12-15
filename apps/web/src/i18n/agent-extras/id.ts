@@ -47,6 +47,7 @@ export const agentExtrasId = {
   "agentx.teamsHelp": "Pisahkan dengan koma, mis. tram. @tram menyebut mereka.",
   "agentx.createToken": "Buat token",
   "agentx.noProposals": "Tidak ada usulan yang menunggu.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Perubahan: {count}",
   "agentx.conflictTag": "Disimpan sejak itu",
   "agentx.op.changed": "diubah",

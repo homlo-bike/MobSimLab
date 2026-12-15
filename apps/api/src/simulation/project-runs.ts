@@ -23,7 +23,7 @@ import { DATABASE, type Database } from "../db/database";
 import { AreaDetailService } from "../geodata/area-detail";
 import { mainRoadsOnlyIn } from "../geodata/main-roads";
 import { factKey, ProjectDataCache } from "../projects/data-cache";
-import { type ProjectActor, ProjectsService } from "../projects/projects.service";
+import { type ProjectActor, ProjectsService, savedSince } from "../projects/projects.service";
 import { PluginsService } from "../plugins/plugins.service";
 import { StreetNetworkService } from "../street-network/street-network.service";
 import { wasmDir } from "../agents/wasm";
@@ -142,6 +142,8 @@ export interface RailwayDone {
   truncated?: boolean;
   /** Every track a take-over made, when it made several. */
   made_ids?: number[];
+  /** Keys a take-over was given that no line on offer has: left out. */
+  skipped?: number[];
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -157,7 +159,11 @@ export interface RailwayExisting {
 export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
 
 /** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
-export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & { catalogue: Record<string, unknown> };
+export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
+  /** Why some street tiles did not load, so level crossings may be missing there; null when they all did. */
+  streets?: string | null;
+  catalogue: Record<string, unknown>;
+};
 
 /** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
 export interface RailwayPublishDone {
@@ -219,6 +225,7 @@ const api = {
   countryAt: call("countryAt"),
   economy: call("economy"),
   heights: call("heights"),
+  terrainTiles: call("terrainTiles"),
   appraisal: call("appraisal"),
   water: call("water"),
   waterCrossings: call("waterCrossings"),
@@ -764,6 +771,12 @@ export class ProjectRunsService {
             out.push(...(await terrain.points(points.slice(i, i + HEIGHTS_PER_CALL), projectId)));
           return out;
         }
+        case "terrainTiles": {
+          // Whole tiles of the rail engine, kept between the agents' railway changes (TerrainService).
+          const terrain = this.terrain;
+          if (!terrain) throw new Error("terrain heights are not available");
+          return terrain.tileHeights(projectId, args[0] as { key: string; points?: [number, number][] }[]);
+        }
         case "water": {
           const [w, so, e, n] = (args[0] as number[]).map(Number);
           return JSON.parse(await this.streets.water([w!, so!, e!, n!], projectId)) as unknown;
@@ -1262,13 +1275,14 @@ export class ProjectRunsService {
     dryRun = false,
   ): Promise<StreetLineSaved> {
     await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !dryRun ? { kind: "street-lines", version: baseVersion } : undefined,
+    );
     const have = all["street-lines"]?.version ?? null;
-    if (!dryRun && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!dryRun && have !== baseVersion) throw savedSince(all["street-lines"]);
     const docs = {
       "street-lines": all["street-lines"]?.doc ?? null,
       preferences: all.preferences?.doc ?? null,
@@ -1318,13 +1332,14 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
     const reading = ask.action === "read";
     if (!reading) await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !reading ? { kind: "fleet", version: baseVersion } : undefined,
+    );
     const have = all.fleet?.version ?? null;
-    if (!reading && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!reading && have !== baseVersion) throw savedSince(all.fleet);
     const docs = Object.fromEntries(FLEET_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: { doc: unknown } & Record<string, unknown>;
@@ -1439,13 +1454,14 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
     const saving = ask.action !== "read" && ask.action !== "zone";
     if (saving) await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      saving ? { kind: "plugin-lines", version: baseVersion } : undefined,
+    );
     const have = all["plugin-lines"]?.version ?? null;
-    if (saving && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (saving && have !== baseVersion) throw savedSince(all["plugin-lines"]);
     const docs = Object.fromEntries(PLUGIN_LINE_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: { doc: unknown } & Record<string, unknown>;
@@ -1554,13 +1570,14 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
     const reading = ask.action === "read";
     if (!reading) await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !reading ? { kind: "schematic", version: baseVersion } : undefined,
+    );
     const have = all.schematic?.version ?? null;
-    if (!reading && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!reading && have !== baseVersion) throw savedSince(all.schematic);
     const docs = Object.fromEntries(SCHEMATIC_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: { doc: unknown } & Record<string, unknown>;
@@ -1595,13 +1612,16 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null } & Record<string, unknown>> {
     const reading = ask.action === "read";
     if (!reading) await this.projects.access(actor, projectId, "edit");
-    const cur = (await this.projects.drawings(actor, projectId, "preferences")).preferences;
+    const cur = (
+      await this.projects.drawings(
+        actor,
+        projectId,
+        "preferences",
+        !reading ? { kind: "preferences", version: baseVersion } : undefined,
+      )
+    ).preferences;
     const have = cur?.version ?? null;
-    if (!reading && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!reading && have !== baseVersion) throw savedSince(cur);
     let done: { doc: unknown } & Record<string, unknown>;
     try {
       done = await buildInThread(
@@ -1637,14 +1657,15 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null; corridors: unknown }> {
     const reading = ask.action === "read";
     if (!reading) await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !reading ? { kind: "signal-corridors", version: baseVersion } : undefined,
+    );
     const cur = all["signal-corridors"];
     const have = cur?.version ?? null;
-    if (!reading && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!reading && have !== baseVersion) throw savedSince(cur);
     const docs = Object.fromEntries(CORRIDOR_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     let done: { doc: unknown; corridors: unknown };
     try {
@@ -1678,13 +1699,14 @@ export class ProjectRunsService {
   ): Promise<{ version: number | null; updatedAt: string | null; depots: unknown; layout_issues?: unknown }> {
     const reading = ask.action === "read";
     if (!reading) await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(
+      actor,
+      projectId,
+      undefined,
+      !reading ? { kind: "depots", version: baseVersion } : undefined,
+    );
     const have = all.depots?.version ?? null;
-    if (!reading && have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (!reading && have !== baseVersion) throw savedSince(all.depots);
     const docs = Object.fromEntries(DEPOT_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: { doc: unknown; depots: unknown; layout_issues?: unknown };
@@ -1725,13 +1747,12 @@ export class ProjectRunsService {
     baseVersion: number | null,
   ): Promise<RailwaySaved> {
     await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(actor, projectId, undefined, {
+      kind: "railway",
+      version: baseVersion,
+    });
     const have = all.railway?.version ?? null;
-    if (have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (have !== baseVersion) throw savedSince(all.railway);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: RailwayDone;
@@ -1752,6 +1773,7 @@ export class ProjectRunsService {
       updatedAt: saved.updatedAt,
       made: done.made,
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
+      ...(done.skipped ? { skipped: done.skipped } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
@@ -1849,13 +1871,12 @@ export class ProjectRunsService {
     baseVersion: number | null,
   ): Promise<RailwayPublished> {
     await this.projects.access(actor, projectId, "edit");
-    const all = await this.projects.drawings(actor, projectId);
+    const all = await this.projects.drawings(actor, projectId, undefined, {
+      kind: "railway",
+      version: baseVersion,
+    });
     const have = all.railway?.version ?? null;
-    if (have !== baseVersion)
-      throw new ConflictException({
-        message: "someone else saved this drawing since you opened it",
-        current: have,
-      });
+    if (have !== baseVersion) throw savedSince(all.railway);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: RailwayPublishDone;

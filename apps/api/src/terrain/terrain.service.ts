@@ -27,6 +27,11 @@ const LIVE_BATCH = 500;
  * points for Syria N1, which filled the API's heap (alpha retest, 10 Dec).
  */
 export const HEIGHTS_AT_ONCE = 8;
+/**
+ * Rail engine terrain tiles whose heights are kept in memory between the agents' railway changes, over every
+ * project (1,089 heights, about 9 KB, each; Syria's 950 km railway needs about 1,600).
+ */
+export const MAX_KEPT_TILES = 4_000;
 
 /** Runs at most `max` tasks at once; the others start in the order they came as earlier ones end. */
 export class Turns {
@@ -117,6 +122,12 @@ export interface Heights {
   live?: number;
 }
 
+/** A rail engine terrain tile asked for by its key ("x/y"), with its points when they are to be read. */
+export interface TileAsk {
+  key: string;
+  points?: LonLat[];
+}
+
 /** Purpose: the cache key of a point: lon,lat to 5 decimals (about a metre). */
 const heightKey = (p: LonLat) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`;
 
@@ -141,6 +152,8 @@ export function mainSource(sources: HeightSource[]): HeightSource {
 export class TerrainService {
   private readonly buildingCache = new Map<string, BuildingCrossing[]>();
   private readonly turns = new Turns(HEIGHTS_AT_ONCE);
+  /** Heights of rail engine terrain tiles by project and tile, least recently used first (NaN: no data). */
+  private readonly keptTiles = new Map<string, Float64Array>();
 
   constructor(
     private readonly dem: CopernicusDemClient,
@@ -149,7 +162,12 @@ export class TerrainService {
     @Optional() private readonly fallback?: OpenElevationClient,
     @Optional() private readonly kept?: ProjectDataCache,
     @Optional() private readonly tiles?: TerrainTilesClient,
-  ) {}
+  ) {
+    // A new or removed elevation import changes the project's heights.
+    imported?.onChange?.((projectId) => {
+      for (const k of this.keptTiles.keys()) if (k.startsWith(`${projectId}\u0000`)) this.keptTiles.delete(k);
+    });
+  }
 
   /**
    * Purpose: buildings each line passes over, from the project's OpenStreetMap import when it holds the line,
@@ -284,6 +302,49 @@ export class TerrainService {
     for (let k = 0; k < points.length; k += LIVE_BATCH) {
       const part = points.slice(k, k + LIVE_BATCH);
       for (const z of await Promise.all(part.map(([lon, lat]) => this.dem.elevation(lon, lat)))) out.push(z);
+    }
+    return out;
+  }
+
+  /**
+   * Purpose: heights of the rail engine's terrain tiles for a project, kept in memory between calls: each change
+   * of a railway by an agent builds it in a new thread, which asked for every height of the whole railway again
+   * (1.8 million for Syria's 950 km, read from the cache a few hundred at a time; up to 5 minutes a change).
+   * Inputs: the tiles by key, with their points when they are to be read. Output: each tile's heights in the order
+   * of its points (null where no source has data), or null for a tile asked without points that is not kept.
+   * Heights from a fallback source are not kept, as for `heights`. Side effects: reads heights; keeps tiles.
+   */
+  async tileHeights(projectId: string, asks: TileAsk[]): Promise<Array<Array<number | null> | null>> {
+    const out = asks.map((a): Array<number | null> | null => {
+      const id = `${projectId}\u0000${a.key}`;
+      const h = this.keptTiles.get(id);
+      if (!h || (a.points && a.points.length !== h.length)) return null;
+      this.keptTiles.delete(id);
+      this.keptTiles.set(id, h);
+      return Array.from(h, (v) => (Number.isNaN(v) ? null : v));
+    });
+    const read = asks.flatMap((a, i) => (out[i] === null && a.points?.length ? [i] : []));
+    const values: Array<number | null> = [];
+    let keep = true;
+    const points = read.flatMap((i) => asks[i]!.points!);
+    for (let k = 0; k < points.length; k += MAX_SAMPLES) {
+      const h = await this.heights(points.slice(k, k + MAX_SAMPLES), projectId);
+      values.push(...h.values);
+      if (h.sources.some((s) => s === TERRAIN_TILES_SOURCE || s === OPEN_ELEVATION_SOURCE)) keep = false;
+    }
+    let k = 0;
+    for (const i of read) {
+      const h = values.slice(k, (k += asks[i]!.points!.length));
+      out[i] = h;
+      if (!keep) continue;
+      this.keptTiles.set(
+        `${projectId}\u0000${asks[i]!.key}`,
+        Float64Array.from(h, (v) => v ?? NaN),
+      );
+      for (const old of this.keptTiles.keys()) {
+        if (this.keptTiles.size <= MAX_KEPT_TILES) break;
+        this.keptTiles.delete(old);
+      }
     }
     return out;
   }

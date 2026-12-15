@@ -38,7 +38,7 @@ import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.62.0";
+export const TOOLS_VERSION = "0.63.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -248,7 +248,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "works in the projects its person ticked when connecting it (list_projects shows them; name project_id " +
         "when creating a scenario in one of several) and reaches no other; to work in another project, ask your " +
         "person to add it to this session in its settings. An account session " +
-        "(no project) can only list, create, copy and open project files. " +
+        "(no project) can only list, create, copy and open project files, also when its person later gives it " +
+        "projects in its settings (those set which projects it lists): to work in a project, ask your person for a " +
+        "connection made for that project. " +
         "If a call ends with the connection closed (ECONNRESET, or the server not connected), MobSimLab was " +
         "restarting or the connection dropped: wait about 15 seconds and call again, one call at a time at first. " +
         "Such a call may or may not have been done, so before repeating a change or a chat message, read the part, " +

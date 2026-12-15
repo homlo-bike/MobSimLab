@@ -149,14 +149,16 @@ export function projectsApi(csrf: string) {
     get: (id: string) => get<{ project: Project }>(one(id)).then((r) => r.project),
     /**
      * The buildings the project's network comes near, touches or runs through (map helper layer), worked out by
-     * the API from the OSM buildings under the network the map sends.
+     * the API from the OSM buildings under the network the map sends. `signal` cancels the request (the API stops
+     * the check when nobody else waits for it).
      */
-    buildingClashes: (id: string, body: { items: ClashItem[] }) =>
+    buildingClashes: (id: string, body: { items: ClashItem[] }, signal?: AbortSignal) =>
       send<BuildingClashes>(
         "POST",
         `/api/street-network/building-clashes?project=${encodeURIComponent(id)}`,
         csrf,
         body,
+        signal,
       ),
     create: (body: { name: string; areaName?: string | null; modes?: string[]; description?: string }) =>
       send<{ project: Project }>("POST", base, csrf, body).then((r) => r.project),

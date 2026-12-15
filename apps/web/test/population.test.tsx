@@ -107,6 +107,7 @@ function fakeApi(layers: PopulationLayer[]): PopulationApi & { setPrimary: Retur
     startImport: vi.fn(),
     upload: vi.fn(),
     layer: vi.fn(),
+    retry: vi.fn(),
     update: vi.fn(),
     remove: vi.fn(),
     setPrimary,
@@ -173,5 +174,34 @@ describe("Population view", () => {
     fireEvent.click(within(import_).getByRole("button", { name: "Import" }));
     expect(await within(import_).findByText(/1,424,741 people in 13,396/)).toBeTruthy();
     expect(within(import_).queryByRole("progressbar")).toBeNull();
+  });
+
+  it("starts a failed import again with Try again, and offers it only for WorldPop and GHSL imports", async () => {
+    const failed = layer({
+      id: "wp",
+      name: "WorldPop 2026",
+      source: "worldpop",
+      kind: "grid",
+      status: "failed",
+      error: "OpenStreetMap's Overpass service did not answer within 40 s.",
+    });
+    const api = fakeApi([failed]);
+    (api.retry as ReturnType<typeof vi.fn>).mockResolvedValue({ ...failed, status: "importing" });
+    renderWithJobs(<PopulationPanel map={noMap} api={api} editable onPrimaryChange={() => undefined} />);
+    const card = await screen.findByRole("article", { name: "WorldPop 2026" });
+    expect(within(card).getByRole("alert").textContent).toMatch(/did not answer within 40 s/);
+    fireEvent.click(within(card).getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(api.retry).toHaveBeenCalledWith("wp"));
+    cleanup();
+    renderWithJobs(
+      <PopulationPanel
+        map={noMap}
+        api={fakeApi([{ ...failed, source: "upload" }])}
+        editable
+        onPrimaryChange={() => undefined}
+      />,
+    );
+    await screen.findByRole("article", { name: "WorldPop 2026" });
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
   });
 });

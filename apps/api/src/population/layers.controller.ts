@@ -141,6 +141,20 @@ export class PopulationLayersController {
     return { layer: await this.layers.get(this.actor(req), parse(uuid, id), parse(uuid, layerId)) };
   }
 
+  /**
+   * Purpose: start a failed WorldPop or GHSL import again, for the area it was started for.
+   * Output: `{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.
+   */
+  @Post("layers/:layerId/retry")
+  @ApiDoc({
+    summary: "Start a failed WorldPop or GHSL import again",
+    returns: "`{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.",
+  })
+  @Requires("projects.read")
+  async retry(@Param("id") id: string, @Param("layerId") layerId: string, @Req() req: MslRequest) {
+    return { layer: await this.layers.retry(this.actor(req), parse(uuid, id), parse(uuid, layerId)) };
+  }
+
   /** Purpose: change a layer's details. Body: any of `{ name, licence, sourceUrl, citation, confidence, referenceYear }`. */
   @Patch("layers/:layerId")
   @ApiDoc({

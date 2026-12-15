@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Igbo: messages of the other projects shown as read-only map layers. */
-export const otherProjectsIg: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsIg: OtherProjectsMessages = {
   "otherProjects.tag": "Ọrụ ọzọ",
   "otherProjects.unnamed": "Ọrụ ọzọ",
   "otherProjects.add": "Gosi ọrụ ọzọ…",
@@ -16,7 +16,11 @@ export const otherProjectsIg: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Mechie",
   "otherProjects.full": "Enwere ike igosi ọrụ ndị ọzọ ruo {n}.",
   "otherProjects.snapshot": "Foto nke {date}:",
-  "otherProjects.counts": "Ụzọ {lines}, ebe nkwụsị {stops}, ọdụ ụgbọ oloko {stations}, ebe nchekwa {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Ụzọ {count}",
+  "otherProjects.count.stops.other": "ebe nkwụsị {count}",
+  "otherProjects.count.stations.other": "ọdụ ụgbọ oloko {count}",
+  "otherProjects.count.depots.other": "ebe nchekwa {count}",
   "otherProjects.readOnly":
     "Naanị-ọgụgụ. Pịa ụzọ, ebe nkwụsị, ọdụ, ebe nchekwa ma ọ bụ okporo ígwè ka ịhụ ihe ọ bụ. Ebe nkwụsị na ọdụ ọhụrụ na-arapara n'ebe nkwụsị na ọdụ ya.",
   "otherProjects.show": "Gosi",

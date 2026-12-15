@@ -11,6 +11,7 @@ import { terrainDataKey } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { answersReady, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
 import type { LonLat, Network, RailEngine, RailView } from "./types";
+import { addStreetsUnder, type StreetTileFetcher } from "./streetsUnder";
 
 /** Terrain tiles fetched in one request (1,089 points each; the API takes up to 20,000). */
 const TERRAIN_TILES_PER_REQUEST = 18;
@@ -19,6 +20,22 @@ const MAX_PASSES = 8;
 
 /** Ground heights at points, m (null without data). */
 export type HeightsFetcher = (points: LonLat[]) => Promise<(number | null)[]>;
+
+/** A terrain tile asked for by its place in the engine's grid ("x/y"), with its points when they are to be read. */
+export interface TerrainTileAsk {
+  key: string;
+  points?: LonLat[];
+}
+
+/**
+ * Ground heights of whole terrain tiles, from a source that keeps them between builds (the API, for the agents'
+ * railway tools): a tile's heights in the order of its points, or null for a tile asked without its points that
+ * the source does not hold.
+ */
+export type TileHeightsFetcher = (tiles: TerrainTileAsk[]) => Promise<((number | null)[] | null)[]>;
+
+/** Where a build's terrain heights come from: heights at points, or whole tiles kept between builds. */
+export type HeightsSource = HeightsFetcher | { tiles: TileHeightsFetcher };
 
 /**
  * Height requests under way at once, over every build of the page. A large railway needs hundreds of them
@@ -75,24 +92,50 @@ export const fetchTerrainHeights: HeightsFetcher = async (points) => {
 export async function loadTerrainTiles(
   e: Pick<RailEngine, "terrainTilePoints" | "addTerrainTile">,
   tiles: [number, number][],
-  fetchHeights: HeightsFetcher,
+  source: HeightsSource,
 ): Promise<{ added: number; failed: string | null }> {
+  const tileKey = ([x, y]: [number, number]) => `${x}/${y}`;
+  let added = 0;
+  if (typeof source !== "function") {
+    // Tiles the source kept from an earlier build need neither their points nor a read: a large railway has
+    // thousands, and reading all of them again made every change of the Syria railway slower (log, 15 Dec 2026).
+    let kept: ((number | null)[] | null)[] = [];
+    try {
+      kept = await source.tiles(tiles.map((t) => ({ key: tileKey(t) })));
+    } catch {
+      // Not answered: every tile is read.
+    }
+    const rest: [number, number][] = [];
+    tiles.forEach((t, i) => {
+      const h = kept[i];
+      if (h) {
+        e.addTerrainTile!(t[0], t[1], h);
+        added++;
+      } else rest.push(t);
+    });
+    tiles = rest;
+  }
+  const read = async (b: [number, number][], pts: LonLat[][]): Promise<(number | null)[][]> => {
+    if (typeof source !== "function") {
+      const got = await source.tiles(b.map((t, i) => ({ key: tileKey(t), points: pts[i] })));
+      if (got.length !== b.length || got.some((h, i) => h?.length !== pts[i]!.length))
+        throw new Error("Terrain heights did not load.");
+      return got as (number | null)[][];
+    }
+    const heights = await source(pts.flat());
+    let k = 0;
+    return pts.map((p) => heights.slice((k += p.length) - p.length, k));
+  };
   const batches: [number, number][][] = [];
   for (let i = 0; i < tiles.length; i += TERRAIN_TILES_PER_REQUEST)
     batches.push(tiles.slice(i, i + TERRAIN_TILES_PER_REQUEST));
   const res = await Promise.allSettled(
     batches.map(async (b) => {
       const pts = b.map(([x, y]) => e.terrainTilePoints!(x, y));
-      const heights = await fetchHeights(pts.flat());
-      let k = 0;
-      return b.map(([x, y], i) => {
-        const h = heights.slice(k, k + pts[i]!.length);
-        k += pts[i]!.length;
-        return { x, y, h };
-      });
+      const heights = await read(b, pts);
+      return b.map(([x, y], i) => ({ x, y, h: heights[i]! }));
     }),
   );
-  let added = 0;
   let failed: string | null = null;
   for (const r of res) {
     if (r.status === "rejected") {
@@ -117,7 +160,7 @@ export async function loadTerrainTiles(
 export async function loadAllTerrain(
   e: RailEngine,
   rebuild: () => void,
-  fetchHeights: HeightsFetcher,
+  fetchHeights: HeightsSource,
 ): Promise<{ failed: string | null; added: number }> {
   if (!e.missingTerrainTiles || !e.terrainTilePoints || !e.addTerrainTile) return { failed: null, added: 0 };
   let added = 0;
@@ -135,22 +178,37 @@ export async function loadAllTerrain(
 }
 
 /**
- * Purpose: build a railway with every terrain height it needs, before trains are planned on it.
+ * Purpose: build a railway with every terrain height it needs, before trains are planned on it; with `streets`,
+ * also with the streets under it, so it has the level crossings the railway editor finds.
  * Output: the view of the build with heights. Throws, with the reason in the app language, when the heights
  * did not load, so no view plans trains as if the line were flat.
- * Side effects: builds with the engine; fetches heights.
+ * Side effects: builds with the engine; fetches heights (and street tiles).
  */
 export async function buildWithTerrain(
   engine: RailEngine,
   railway: Network,
-  fetchHeights: HeightsFetcher = fetchTerrainHeights,
+  fetchHeights: HeightsSource = fetchTerrainHeights,
+  streets?: StreetsUnder,
 ): Promise<RailView> {
   // Platforms checked against the trains of the service lines, as in the editor.
   railway = withLineTrains(railway);
   let view = engine.build(railway, null);
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+  if (streets) {
+    // The streets under the drawing, for its level crossings, as the railway editor loads them.
+    const r = await addStreetsUnder(engine, view, streets.fetch);
+    if (r.added) view = engine.build(railway, null);
+    if (r.failed) streets.failed?.(r.failed);
+  }
   return view;
+}
+
+/** The streets to build a railway with, for its level crossings (streetsUnder.ts). */
+export interface StreetsUnder {
+  fetch: StreetTileFetcher;
+  /** Told why some street tiles did not load: the build then has no level crossings there. */
+  failed?: (reason: string) => void;
 }
 
 /**
