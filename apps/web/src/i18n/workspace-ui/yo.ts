@@ -41,6 +41,7 @@ export const workspaceUiYo = {
   "fix.setKerb": "Ṣètò etí òpópónà sí {height}",
   "fix.selectLane": "Yan ọ̀nà",
   "fix.straightLanes": "Lo àwọn ọ̀nà tààrà",
+  "fix.addChargers.one": "Fi àwọn ẹ̀rọ ìgbaná {count} kún",
   "fix.addChargers.other": "Fi àwọn ẹ̀rọ ìgbaná {count} kún",
   "fix.openDepots": "Ṣí àwọn ibùdó ọkọ̀",
   "fix.removeCall": "Yọ ìdúró kúrò",

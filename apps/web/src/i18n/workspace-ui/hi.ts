@@ -41,6 +41,7 @@ export const workspaceUiHi = {
   "fix.setKerb": "कर्ब को {height} पर सेट करें",
   "fix.selectLane": "लेन चुनें",
   "fix.straightLanes": "सीधी लेन इस्तेमाल करें",
+  "fix.addChargers.one": "{count} चार्जर जोड़ें",
   "fix.addChargers.other": "{count} चार्जर जोड़ें",
   "fix.openDepots": "डिपो खोलें",
   "fix.removeCall": "ठहराव हटाएँ",

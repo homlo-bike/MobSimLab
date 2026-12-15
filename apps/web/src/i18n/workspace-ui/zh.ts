@@ -41,6 +41,7 @@ export const workspaceUiZh = {
   "fix.setKerb": "将路缘设为{height}",
   "fix.selectLane": "选择车道",
   "fix.straightLanes": "使用直线车道",
+  "fix.addChargers.one": "增加{count}个充电桩",
   "fix.addChargers.other": "增加{count}个充电桩",
   "fix.openDepots": "打开车场",
   "fix.removeCall": "删除停靠",

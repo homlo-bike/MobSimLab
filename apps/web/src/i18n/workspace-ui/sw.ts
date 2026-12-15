@@ -41,6 +41,7 @@ export const workspaceUiSw = {
   "fix.setKerb": "Weka kingo ya barabara kuwa {height}",
   "fix.selectLane": "Chagua njia",
   "fix.straightLanes": "Tumia njia zilizonyooka",
+  "fix.addChargers.one": "Ongeza chaja {count}",
   "fix.addChargers.other": "Ongeza chaja {count}",
   "fix.openDepots": "Fungua karakana",
   "fix.removeCall": "Ondoa kusimama",

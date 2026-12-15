@@ -42,6 +42,7 @@ export const workspaceUiKk = {
   "fix.setKerb": "Бордюрды {height} етіп орнату",
   "fix.selectLane": "Жолақты таңдау",
   "fix.straightLanes": "Түзу жолақтарды пайдалану",
+  "fix.addChargers.one": "{count} зарядтағыш қосу",
   "fix.addChargers.other": "{count} зарядтағыш қосу",
   "fix.openDepots": "Деполарды ашу",
   "fix.removeCall": "Тоқтауды жою",

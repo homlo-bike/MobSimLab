@@ -42,6 +42,7 @@ export const workspaceUiVi = {
   "fix.setKerb": "Đặt bó vỉa ở {height}",
   "fix.selectLane": "Chọn làn",
   "fix.straightLanes": "Dùng làn thẳng",
+  "fix.addChargers.one": "Thêm {count} bộ sạc",
   "fix.addChargers.other": "Thêm {count} bộ sạc",
   "fix.openDepots": "Mở các depot",
   "fix.removeCall": "Xóa lượt dừng",

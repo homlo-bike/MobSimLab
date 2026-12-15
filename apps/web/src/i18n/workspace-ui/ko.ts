@@ -42,6 +42,7 @@ export const workspaceUiKo = {
   "fix.setKerb": "연석을 {height}(으)로 설정",
   "fix.selectLane": "차로 선택",
   "fix.straightLanes": "직선 차로 사용",
+  "fix.addChargers.one": "충전기 {count}개 추가",
   "fix.addChargers.other": "충전기 {count}개 추가",
   "fix.openDepots": "차고지 열기",
   "fix.removeCall": "정차 삭제",

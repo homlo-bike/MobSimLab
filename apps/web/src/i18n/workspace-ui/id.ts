@@ -42,6 +42,7 @@ export const workspaceUiId = {
   "fix.setKerb": "Setel trotoar ke {height}",
   "fix.selectLane": "Pilih lajur",
   "fix.straightLanes": "Gunakan lajur lurus",
+  "fix.addChargers.one": "Tambah {count} pengisi daya",
   "fix.addChargers.other": "Tambah {count} pengisi daya",
   "fix.openDepots": "Buka depo",
   "fix.removeCall": "Hapus perhentian",

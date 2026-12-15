@@ -43,6 +43,7 @@ export const workspaceUiZu = {
   "fix.setKerb": "Setha ikhebhu ibe ngu-{height}",
   "fix.selectLane": "Khetha umzila",
   "fix.straightLanes": "Sebenzisa imizila eqondile",
+  "fix.addChargers.one": "Engeza amashaja angu-{count}",
   "fix.addChargers.other": "Engeza amashaja angu-{count}",
   "fix.openDepots": "Vula amadiphu",
   "fix.removeCall": "Susa ukumisa",

@@ -44,6 +44,7 @@ export const workspaceUiTa = {
   "fix.setKerb": "விளிம்புக்கல்லை {height} ஆக அமை",
   "fix.selectLane": "பாதையைத் தேர்ந்தெடு",
   "fix.straightLanes": "நேரான பாதைகளைப் பயன்படுத்து",
+  "fix.addChargers.one": "{count} சார்ஜர்களைச் சேர்",
   "fix.addChargers.other": "{count} சார்ஜர்களைச் சேர்",
   "fix.openDepots": "டிப்போக்களைத் திற",
   "fix.removeCall": "நிறுத்தத்தை நீக்கு",

@@ -41,6 +41,7 @@ export const workspaceUiAm = {
   "fix.setKerb": "የመንገድ ዳር ድንጋይን ወደ {height} አዘጋጅ",
   "fix.selectLane": "መስመርን ምረጥ",
   "fix.straightLanes": "ቀጥተኛ መስመሮችን ተጠቀም",
+  "fix.addChargers.one": "{count} ቻርጀሮችን ጨምር",
   "fix.addChargers.other": "{count} ቻርጀሮችን ጨምር",
   "fix.openDepots": "ዴፖዎችን ክፈት",
   "fix.removeCall": "ማቆምን አስወግድ",

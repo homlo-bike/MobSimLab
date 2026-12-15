@@ -42,6 +42,7 @@ export const workspaceUiUz = {
   "fix.setKerb": "Bordyurni {height} qilib o‘rnatish",
   "fix.selectLane": "Bo‘lakni tanlash",
   "fix.straightLanes": "To‘g‘ri bo‘laklardan foydalanish",
+  "fix.addChargers.one": "{count} ta zaryadlagich qo‘shish",
   "fix.addChargers.other": "{count} ta zaryadlagich qo‘shish",
   "fix.openDepots": "Depolarni ochish",
   "fix.removeCall": "To‘xtashni olib tashlash",

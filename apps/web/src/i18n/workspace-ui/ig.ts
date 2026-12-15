@@ -42,6 +42,7 @@ export const workspaceUiIg = {
   "fix.setKerb": "Tọọ nsọtụ ụzọ na {height}",
   "fix.selectLane": "Họrọ ahịrị ụzọ",
   "fix.straightLanes": "Jiri ahịrị ụzọ kwụ ọtọ",
+  "fix.addChargers.one": "Tinye ihe nchaji {count}",
   "fix.addChargers.other": "Tinye ihe nchaji {count}",
   "fix.openDepots": "Meghe ebe a na-edebe ụgbọ",
   "fix.removeCall": "Wepụ nkwụsị",

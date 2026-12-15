@@ -42,6 +42,7 @@ export const workspaceUiTe = {
   "fix.setKerb": "కెర్బ్‌ను {height}కు సెట్ చేయండి",
   "fix.selectLane": "లేన్‌ను ఎంచుకోండి",
   "fix.straightLanes": "నేరు లేన్లను వాడండి",
+  "fix.addChargers.one": "{count} ఛార్జర్లను జోడించండి",
   "fix.addChargers.other": "{count} ఛార్జర్లను జోడించండి",
   "fix.openDepots": "డిపోలను తెరవండి",
   "fix.removeCall": "ఆగడాన్ని తొలగించండి",

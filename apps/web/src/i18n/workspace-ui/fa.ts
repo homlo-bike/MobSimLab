@@ -42,6 +42,7 @@ export const workspaceUiFa = {
   "fix.setKerb": "لبه پیاده‌رو را روی {height} بگذار",
   "fix.selectLane": "انتخاب خط عبور",
   "fix.straightLanes": "استفاده از خطوط مستقیم",
+  "fix.addChargers.one": "افزودن {count} شارژر",
   "fix.addChargers.other": "افزودن {count} شارژر",
   "fix.openDepots": "باز کردن دپوها",
   "fix.removeCall": "حذف توقف",

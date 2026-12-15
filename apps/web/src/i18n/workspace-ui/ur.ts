@@ -41,6 +41,7 @@ export const workspaceUiUr = {
   "fix.setKerb": "کرب کو {height} پر سیٹ کریں",
   "fix.selectLane": "لین منتخب کریں",
   "fix.straightLanes": "سیدھی لینیں استعمال کریں",
+  "fix.addChargers.one": "{count} چارجر شامل کریں",
   "fix.addChargers.other": "{count} چارجر شامل کریں",
   "fix.openDepots": "ڈپو کھولیں",
   "fix.removeCall": "ٹھہراؤ ہٹائیں",

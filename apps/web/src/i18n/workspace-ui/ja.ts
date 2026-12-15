@@ -42,6 +42,7 @@ export const workspaceUiJa = {
   "fix.setKerb": "縁石を{height}に設定",
   "fix.selectLane": "車線を選択",
   "fix.straightLanes": "直線の車線を使う",
+  "fix.addChargers.one": "充電器を{count}基追加",
   "fix.addChargers.other": "充電器を{count}基追加",
   "fix.openDepots": "車庫を開く",
   "fix.removeCall": "停車を削除",

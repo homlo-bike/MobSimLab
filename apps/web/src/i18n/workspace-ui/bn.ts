@@ -41,6 +41,7 @@ export const workspaceUiBn = {
   "fix.setKerb": "কার্ব {height}-এ সেট করুন",
   "fix.selectLane": "লেন নির্বাচন করুন",
   "fix.straightLanes": "সোজা লেন ব্যবহার করুন",
+  "fix.addChargers.one": "{count}টি চার্জার যোগ করুন",
   "fix.addChargers.other": "{count}টি চার্জার যোগ করুন",
   "fix.openDepots": "ডিপো খুলুন",
   "fix.removeCall": "থামা সরান",

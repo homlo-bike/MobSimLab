@@ -42,6 +42,7 @@ export const workspaceUiMr = {
   "fix.setKerb": "कर्ब {height} वर ठेवा",
   "fix.selectLane": "लेन निवडा",
   "fix.straightLanes": "सरळ लेन वापरा",
+  "fix.addChargers.one": "{count} चार्जर जोडा",
   "fix.addChargers.other": "{count} चार्जर जोडा",
   "fix.openDepots": "डेपो उघडा",
   "fix.removeCall": "थांबा काढा",

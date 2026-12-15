@@ -42,6 +42,7 @@ export const workspaceUiHa = {
   "fix.setKerb": "Saita gefen titi zuwa {height}",
   "fix.selectLane": "Zaɓi layi",
   "fix.straightLanes": "Yi amfani da layuka madaidaita",
+  "fix.addChargers.one": "Ƙara na'urorin caji {count}",
   "fix.addChargers.other": "Ƙara na'urorin caji {count}",
   "fix.openDepots": "Buɗe wuraren ajiye motoci",
   "fix.removeCall": "Cire tsayawa",
