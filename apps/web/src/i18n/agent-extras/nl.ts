@@ -36,9 +36,9 @@ export const agentExtrasNl = {
   "agentx.accept": "Accepteren",
   "agentx.reject": "Afwijzen",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "Iemand heeft {parts} opgeslagen sinds de agent begon en dezelfde plekken gewijzigd als de agent: {objects}. Er is niets opgeslagen. Wijs het voorstel af en vraag de agent zijn wijzigingen opnieuw te maken op de opgeslagen versie.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "Iemand heeft {parts} opgeslagen sinds de agent begon, en dit voorstel is te oud om samen te voegen. Er is niets opgeslagen. Wijs het af en vraag de agent zijn wijzigingen opnieuw te maken op de opgeslagen versie.",
   "agentx.acceptDone": "Opgeslagen: {parts}.",
   "agentx.rejected": "Afgewezen. Er is niets opgeslagen.",
   "agentx.op.added": "toegevoegd",

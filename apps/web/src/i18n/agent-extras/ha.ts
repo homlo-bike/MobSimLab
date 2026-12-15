@@ -36,9 +36,9 @@ export const agentExtrasHa = {
   "agentx.accept": "Karɓa",
   "agentx.reject": "Ƙi",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "Wani ya ajiye {parts} tun da wakilin ya fara, kuma ya canza wurare iri ɗaya da wakilin: {objects}. Ba a ajiye komai ba. Ƙi shawarar kuma ka nemi wakilin ya sake yin canje-canjensa a kan sigar da aka ajiye.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "Wani ya ajiye {parts} tun da wakilin ya fara, kuma wannan shawarar ta tsufa sosai don a haɗa ta. Ba a ajiye komai ba. Ƙi ta kuma ka nemi wakilin ya sake yin canje-canjensa a kan sigar da aka ajiye.",
   "agentx.acceptDone": "An ajiye: {parts}.",
   "agentx.rejected": "An ƙi. Ba a ajiye komai ba.",
   "agentx.op.added": "an ƙara",

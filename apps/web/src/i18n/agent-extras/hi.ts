@@ -36,9 +36,9 @@ export const agentExtrasHi = {
   "agentx.accept": "स्वीकार करें",
   "agentx.reject": "अस्वीकार करें",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "एजेंट के शुरू करने के बाद किसी ने {parts} सहेजा और वही जगहें बदलीं जो एजेंट ने बदलीं: {objects}। कुछ नहीं सहेजा गया। प्रस्ताव अस्वीकार करें और एजेंट से सहेजे गए संस्करण पर अपने बदलाव फिर से करने को कहें।",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "एजेंट के शुरू करने के बाद किसी ने {parts} सहेजा, और यह प्रस्ताव मिलाने के लिए बहुत पुराना है। कुछ नहीं सहेजा गया। इसे अस्वीकार करें और एजेंट से सहेजे गए संस्करण पर अपने बदलाव फिर से करने को कहें।",
   "agentx.acceptDone": "सहेजा गया: {parts}।",
   "agentx.rejected": "अस्वीकार किया गया। कुछ नहीं सहेजा गया।",
   "agentx.op.added": "जोड़ा गया",

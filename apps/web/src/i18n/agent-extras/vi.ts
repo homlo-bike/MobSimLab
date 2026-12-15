@@ -35,9 +35,9 @@ export const agentExtrasVi = {
   "agentx.accept": "Chấp nhận",
   "agentx.reject": "Từ chối",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "Ai đó đã lưu {parts} kể từ khi tác tử bắt đầu và đã thay đổi đúng những chỗ tác tử thay đổi: {objects}. Không có gì được lưu. Hãy từ chối đề xuất và yêu cầu tác tử thực hiện lại các thay đổi trên phiên bản đã lưu.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "Ai đó đã lưu {parts} kể từ khi tác tử bắt đầu, và đề xuất này quá cũ để hợp nhất. Không có gì được lưu. Hãy từ chối và yêu cầu tác tử thực hiện lại các thay đổi trên phiên bản đã lưu.",
   "agentx.acceptDone": "Đã lưu: {parts}.",
   "agentx.rejected": "Đã từ chối. Không có gì được lưu.",
   "agentx.op.added": "đã thêm",

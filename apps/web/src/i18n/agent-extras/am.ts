@@ -35,9 +35,9 @@ export const agentExtrasAm = {
   "agentx.accept": "ተቀበል",
   "agentx.reject": "ውድቅ አድርግ",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "ወኪሉ ከጀመረ በኋላ አንድ ሰው {parts} አስቀምጧል፣ እና ወኪሉ የቀየራቸውን ቦታዎች ቀይሯል፦ {objects}። ምንም አልተቀመጠም። ሐሳቡን ውድቅ አድርገው ወኪሉ ለውጦቹን በተቀመጠው ስሪት ላይ እንደገና እንዲያደርግ ይጠይቁት።",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "ወኪሉ ከጀመረ በኋላ አንድ ሰው {parts} አስቀምጧል፣ እና ይህ ሐሳብ ለማዋሃድ በጣም የቆየ ነው። ምንም አልተቀመጠም። ውድቅ አድርገው ወኪሉ ለውጦቹን በተቀመጠው ስሪት ላይ እንደገና እንዲያደርግ ይጠይቁት።",
   "agentx.acceptDone": "ተቀምጧል፦ {parts}።",
   "agentx.rejected": "ውድቅ ተደርጓል። ምንም አልተቀመጠም።",
   "agentx.op.added": "ታክሏል",

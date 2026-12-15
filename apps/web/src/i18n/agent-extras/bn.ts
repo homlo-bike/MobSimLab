@@ -36,9 +36,9 @@ export const agentExtrasBn = {
   "agentx.accept": "গ্রহণ করুন",
   "agentx.reject": "প্রত্যাখ্যান করুন",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "এজেন্ট শুরু করার পরে কেউ {parts} সংরক্ষণ করেছেন এবং এজেন্টের মতো একই জায়গাগুলি বদলেছেন: {objects}। কিছুই সংরক্ষিত হয়নি। প্রস্তাবটি প্রত্যাখ্যান করুন এবং এজেন্টকে সংরক্ষিত সংস্করণে তার পরিবর্তনগুলি আবার করতে বলুন।",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "এজেন্ট শুরু করার পরে কেউ {parts} সংরক্ষণ করেছেন, এবং এই প্রস্তাবটি মিলিয়ে নেওয়ার পক্ষে খুব পুরনো। কিছুই সংরক্ষিত হয়নি। এটি প্রত্যাখ্যান করুন এবং এজেন্টকে সংরক্ষিত সংস্করণে তার পরিবর্তনগুলি আবার করতে বলুন।",
   "agentx.acceptDone": "সংরক্ষিত: {parts}।",
   "agentx.rejected": "প্রত্যাখ্যাত। কিছুই সংরক্ষিত হয়নি।",
   "agentx.op.added": "যোগ করা হয়েছে",

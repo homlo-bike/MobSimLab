@@ -36,9 +36,9 @@ export const agentExtrasKk = {
   "agentx.accept": "Қабылдау",
   "agentx.reject": "Қабылдамау",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "Агент бастағаннан бері біреу {parts} сақтап, агент өзгерткен орындарды өзгертті: {objects}. Ештеңе сақталған жоқ. Ұсынысты қабылдамай, агенттен өзгерістерін сақталған нұсқада қайта жасауды сұраңыз.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "Агент бастағаннан бері біреу {parts} сақтады, ал бұл ұсыныс біріктіру үшін тым ескі. Ештеңе сақталған жоқ. Оны қабылдамай, агенттен өзгерістерін сақталған нұсқада қайта жасауды сұраңыз.",
   "agentx.acceptDone": "Сақталды: {parts}.",
   "agentx.rejected": "Қабылданбады. Ештеңе сақталған жоқ.",
   "agentx.op.added": "қосылды",

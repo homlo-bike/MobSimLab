@@ -36,9 +36,9 @@ export const agentExtrasId = {
   "agentx.accept": "Terima",
   "agentx.reject": "Tolak",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "Seseorang menyimpan {parts} sejak agen mulai dan mengubah tempat yang sama dengan agen: {objects}. Tidak ada yang disimpan. Tolak usulan ini dan minta agen membuat perubahannya lagi pada versi yang tersimpan.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "Seseorang menyimpan {parts} sejak agen mulai, dan usulan ini terlalu lama untuk digabungkan. Tidak ada yang disimpan. Tolak usulan ini dan minta agen membuat perubahannya lagi pada versi yang tersimpan.",
   "agentx.acceptDone": "Tersimpan: {parts}.",
   "agentx.rejected": "Ditolak. Tidak ada yang disimpan.",
   "agentx.op.added": "ditambahkan",

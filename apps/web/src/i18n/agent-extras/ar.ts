@@ -36,9 +36,9 @@ export const agentExtrasAr = {
   "agentx.accept": "قبول",
   "agentx.reject": "رفض",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "حفظ أحدهم {parts} منذ أن بدأ الوكيل، وغيّر الأماكن نفسها التي غيّرها الوكيل: {objects}. لم يُحفظ شيء. ارفض الاقتراح واطلب من الوكيل إجراء تغييراته مرة أخرى على النسخة المحفوظة.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "حفظ أحدهم {parts} منذ أن بدأ الوكيل، وهذا الاقتراح أقدم من أن يُدمج. لم يُحفظ شيء. ارفضه واطلب من الوكيل إجراء تغييراته مرة أخرى على النسخة المحفوظة.",
   "agentx.acceptDone": "تم الحفظ: {parts}.",
   "agentx.rejected": "تم الرفض. لم يُحفظ شيء.",
   "agentx.op.added": "أُضيف",

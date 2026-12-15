@@ -36,9 +36,9 @@ export const agentExtrasUr = {
   "agentx.accept": "قبول کریں",
   "agentx.reject": "رد کریں",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "ایجنٹ کے شروع کرنے کے بعد کسی نے {parts} محفوظ کیا اور وہی جگہیں بدلیں جو ایجنٹ نے بدلیں: {objects}۔ کچھ محفوظ نہیں ہوا۔ تجویز رد کریں اور ایجنٹ سے کہیں کہ محفوظ شدہ ورژن پر اپنی تبدیلیاں دوبارہ کرے۔",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "ایجنٹ کے شروع کرنے کے بعد کسی نے {parts} محفوظ کیا، اور یہ تجویز ملانے کے لیے بہت پرانی ہے۔ کچھ محفوظ نہیں ہوا۔ اسے رد کریں اور ایجنٹ سے کہیں کہ محفوظ شدہ ورژن پر اپنی تبدیلیاں دوبارہ کرے۔",
   "agentx.acceptDone": "محفوظ ہو گیا: {parts}۔",
   "agentx.rejected": "رد کر دیا گیا۔ کچھ محفوظ نہیں ہوا۔",
   "agentx.op.added": "شامل کیا گیا",

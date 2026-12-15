@@ -36,9 +36,9 @@ export const agentExtrasTa = {
   "agentx.accept": "ஏற்கவும்",
   "agentx.reject": "நிராகரி",
   "agentx.acceptConflict":
-    "Someone saved {parts} since the agent started and changed the same places as the agent: {objects}. Nothing was saved. Reject the proposal and ask the agent to make its changes again on the saved version.",
+    "முகவர் தொடங்கிய பிறகு யாரோ {parts} சேமித்து, முகவர் மாற்றிய அதே இடங்களை மாற்றினர்: {objects}. எதுவும் சேமிக்கப்படவில்லை. முன்மொழிவை நிராகரித்து, சேமிக்கப்பட்ட பதிப்பில் மாற்றங்களை மீண்டும் செய்யுமாறு முகவரிடம் கேளுங்கள்.",
   "agentx.acceptTooOld":
-    "Someone saved {parts} since the agent started, and this proposal is too old to merge. Nothing was saved. Reject it and ask the agent to make its changes again on the saved version.",
+    "முகவர் தொடங்கிய பிறகு யாரோ {parts} சேமித்தனர், இந்த முன்மொழிவு இணைக்க மிகவும் பழையது. எதுவும் சேமிக்கப்படவில்லை. அதை நிராகரித்து, சேமிக்கப்பட்ட பதிப்பில் மாற்றங்களை மீண்டும் செய்யுமாறு முகவரிடம் கேளுங்கள்.",
   "agentx.acceptDone": "சேமிக்கப்பட்டது: {parts}.",
   "agentx.rejected": "நிராகரிக்கப்பட்டது. எதுவும் சேமிக்கப்படவில்லை.",
   "agentx.op.added": "சேர்க்கப்பட்டது",
