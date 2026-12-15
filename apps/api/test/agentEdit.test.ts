@@ -19,12 +19,13 @@ const PROJECT = "11111111-1111-4111-8111-111111111111";
 const OTHER = "33333333-3333-4333-8333-333333333333";
 const VIEWER = "44444444-4444-4444-8444-444444444444";
 
+const PLATFORMS = { level: "street", side_platforms: 0, island_platforms: 1, platform_length_m: 120 };
 const RAILWAY = {
   origin: [36.3, 33.5],
   mode: "metro",
   stations: [
-    { id: 1, name: "Central" },
-    { id: 2, name: "Harbour" },
+    { id: 1, name: "Central", ...PLATFORMS, x: 0, y: 0 },
+    { id: 2, name: "Harbour", ...PLATFORMS, x: 800, y: 0 },
   ],
   tracks: [{ id: 1, from: 1, to: 2 }],
   switches: [],
@@ -391,6 +392,77 @@ describe("edit_project_data", () => {
     });
     expect(both.text).toContain("send either patch or doc");
     expect(projects.saveDrawing).not.toHaveBeenCalled();
+  });
+
+  it("checks the stations and tracks a raw railway edit adds or changes", async () => {
+    const { call, projects } = await connect(["project:write"]);
+    const station = {
+      id: 3,
+      name: "Rayak",
+      x: 120,
+      y: -40,
+      rotation_deg: 0,
+      level: "street",
+      side_platforms: 0,
+      island_platforms: 1,
+      platform_length_m: 200,
+    };
+    // Fields the station format does not have, and a station given by longitude and latitude, are refused.
+    const extra = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "add", path: "/stations/-", value: { ...station, status: "planned", name_ar: "رياق" } }],
+    });
+    expect(extra.isError).toBe(true);
+    expect(extra.text).toContain(
+      'station 3 "Rayak" has fields the station format does not have: status, name_ar (a station has id, name, x, y,',
+    );
+    const lonlat = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [
+        { op: "add", path: "/stations/-", value: { ...station, x: undefined, lonlat: [36.01, 33.85] } },
+      ],
+    });
+    expect(lonlat.text).toContain('station 3 "Rayak": x: ');
+    expect(lonlat.text).toContain(
+      "not longitude and latitude; add and change stations and tracks with add_rail_station",
+    );
+    // A track point without x and y, and a track end at a station that is not there.
+    const track = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [
+        {
+          op: "add",
+          path: "/tracks/-",
+          value: {
+            id: 2,
+            start: { type: "station", station: 9, end: 0, tracks: [0] },
+            points: [{ lonlat: [1, 2] }],
+          },
+        },
+      ],
+    });
+    expect(track.text).toContain(
+      "track 2: points.0 needs x and y, m from the railway's origin; start is at station 9, which the railway does not have",
+    );
+    expect(projects.saveDrawing).not.toHaveBeenCalled();
+    // A good station is saved; that no track reaches it yet is said with the answer. Stations left as they were
+    // are not checked again.
+    const good = await call("edit_project_data", {
+      project_id: PROJECT,
+      kind: "railway",
+      base_version: 7,
+      patch: [{ op: "add", path: "/stations/-", value: { ...station, note: "رياق, planned" } }],
+    });
+    expect(good.isError).toBe(false);
+    expect(good.json.warnings).toEqual([
+      'station 3 "Rayak" is at no track\'s end yet: join it with add_rail_track',
+    ]);
   });
 
   it("refuses a patch that cannot be applied and a document that does not fit its outline", async () => {
