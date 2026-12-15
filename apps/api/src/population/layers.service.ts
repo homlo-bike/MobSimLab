@@ -6,6 +6,7 @@ import {
   Logger,
   NotFoundException,
   Optional,
+  type OnModuleDestroy,
   type OnModuleInit,
 } from "@nestjs/common";
 import { noteProposed, refuseWhenProposing } from "../agents/agent-call";
@@ -25,10 +26,18 @@ import {
   GHSL_RESOLUTION_M,
   GHSL_SOURCE,
   GhslClient,
+  GhslError,
   type GhslResolution,
   nearestEpoch,
 } from "../gateway/ghsl.client";
-import { CELL_DEG, emptyGrid, WorldPopClient, type WorldPopEntry } from "../gateway/worldpop.client";
+import { BACKGROUND_DEADLINE_MS, OverpassError } from "../gateway/overpass.client";
+import {
+  CELL_DEG,
+  emptyGrid,
+  WorldPopClient,
+  type WorldPopEntry,
+  WorldPopError,
+} from "../gateway/worldpop.client";
 import { AreaIndex, type AreaPolygon, polygonsKm2 } from "../projects/area-polygons";
 import { coarsenMain } from "./coarsen";
 import { type Bbox, type ProjectArea, projectArea } from "../projects/project-area";
@@ -199,6 +208,23 @@ export const viewRequest = z.strictObject({
 });
 export type ViewRequest = z.infer<typeof viewRequest>;
 
+/**
+ * How long after an import failed on an outage that passes (Overpass busy or slow) it is started again, ms: one
+ * wait per try, so an import is tried at most four times. The first wait is past Overpass's usual pause for a slow
+ * server (a few minutes).
+ */
+export const RETRY_AFTER_MS = [5 * 60_000, 15 * 60_000, 45 * 60_000];
+
+/**
+ * Purpose: whether an import failed on an outage that passes, so the same import may work later: no Overpass
+ * server answered in time or one was busy (429, 502, 503, 504), or a download timed out. A query a server
+ * rejected, a file that cannot be read and an area without a country are not.
+ */
+export function isTemporary(e: unknown): boolean {
+  if (e instanceof OverpassError) return !e.rejected && [429, 502, 503, 504].includes(e.status);
+  return (e instanceof WorldPopError || e instanceof GhslError) && e.status === 504;
+}
+
 /** One arc second of latitude, metres. */
 const ARC_SECOND_M = 30.87;
 /** Rows inserted per statement. */
@@ -225,11 +251,15 @@ export function cellDegrees(cellM: number): number {
 }
 
 @Injectable()
-export class PopulationLayersService implements OnModuleInit {
+export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
   private readonly log = new Logger("PopulationLayers");
   private readonly settings = populationSettings();
   /** Imports under way, so tests and shutdown can wait for them. */
   readonly running = new Set<Promise<void>>();
+  /** Imports that failed on an outage that passes, waiting to be started again, by layer. */
+  private readonly retries = new Map<string, NodeJS.Timeout>();
+  /** The waits before each new try (`RETRY_AFTER_MS`; shorter in tests). */
+  private readonly retryAfterMs: readonly number[] = RETRY_AFTER_MS;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -252,6 +282,12 @@ export class PopulationLayersService implements OnModuleInit {
       .where("status", "=", "importing")
       .execute()
       .catch((e: unknown) => this.log.warn(`could not mark unfinished imports: ${String(e)}`));
+  }
+
+  /** Imports waiting to be tried again stay failed when the server stops. */
+  onModuleDestroy(): void {
+    for (const t of this.retries.values()) clearTimeout(t);
+    this.retries.clear();
   }
 
   /** Purpose: the limits in use. */
@@ -428,8 +464,14 @@ export class PopulationLayersService implements OnModuleInit {
     const res = isWp ? null : req.resolution;
     const name =
       req.name ?? (isWp ? `WorldPop ${refYear}` : `GHSL ${refYear}, ${res === "3ss" ? "100 m" : "1 km"}`);
-    // The polygons the import holds, for whether it still fits the area later; and whether it followed the area.
-    const held = { bbox: area.bbox, polygons: area.polygons.map((p) => ({ ring: p.ring })), auto: !!origin };
+    // The polygons the import holds, for whether it still fits the area later and for trying it again; whether it
+    // followed the area, and the layer it takes the place of.
+    const held = {
+      bbox: area.bbox,
+      polygons: area.polygons.map((p) => ({ ring: p.ring, detail: p.detail })),
+      auto: !!origin,
+      ...(origin?.replaces ? { replaces: origin.replaces } : {}),
+    };
     const options = isWp ? { year: refYear, ...held } : { epoch: refYear, resolution: res, ...held };
     const id = await this.db.transaction().execute(async (tx) => {
       const row = await tx
@@ -468,11 +510,63 @@ export class PopulationLayersService implements OnModuleInit {
     });
     // Read the layer before the import starts: with a fast source it may be ready before a later read.
     const started = await this.layer(projectId, id);
-    const job = (
-      isWp
-        ? this.importWorldPop(id, projectId, area.bbox, area.polygons, refYear)
-        : this.importGhsl(id, area.bbox, area.polygons, refYear, res!)
-    )
+    this.launch(
+      actor,
+      projectId,
+      id,
+      () =>
+        isWp
+          ? this.importWorldPop(id, projectId, area.bbox, area.polygons, refYear)
+          : this.importGhsl(id, area.bbox, area.polygons, refYear, res!),
+      origin,
+    );
+    return started;
+  }
+
+  /**
+   * Purpose: start a failed WorldPop or GHSL import again, for the area and choices it was started with. Output:
+   * the layer, `importing`. 400 when the layer did not fail or is not an import.
+   */
+  async retry(actor: ProjectActor, projectId: string, layerId: string): Promise<PopulationLayer> {
+    await this.projects.access(actor, projectId, "edit");
+    refuseWhenProposing(projectId);
+    const l = await this.layer(projectId, layerId);
+    const run = this.rerun(projectId, l);
+    if (l.status !== "failed" || !run)
+      throw new BadRequestException("Only a failed WorldPop or GHSL import can be started again");
+    if (!(await this.reopen(layerId)))
+      throw new ConflictException("The layer changed meanwhile; look at it again");
+    await this.projects.logProject(
+      actor,
+      projectId,
+      "project.population_imported",
+      null,
+      { layer: layerId, source: l.source, again: true },
+      this.db,
+    );
+    const started = await this.layer(projectId, layerId);
+    const replaces = l.options.replaces;
+    this.launch(actor, projectId, layerId, run, typeof replaces === "string" ? { replaces } : undefined);
+    return started;
+  }
+
+  /**
+   * Purpose: run a layer's import in the background. The layer turns `ready`, or `failed` with the reason; when
+   * it failed on an outage that passes (Overpass busy), it is started again after a wait, a few times at most.
+   * `origin` names the layer it takes the place of once it is ready (an import that followed the project area).
+   */
+  private launch(
+    actor: ProjectActor,
+    projectId: string,
+    id: string,
+    run: () => Promise<void>,
+    origin?: AreaImportOrigin,
+    tries = 0,
+  ): void {
+    const pending = this.retries.get(id);
+    if (pending) clearTimeout(pending);
+    this.retries.delete(id);
+    const job = run()
       .then(async () => {
         if (!origin?.replaces) return;
         // The new layer is ready whether or not the earlier one could be taken away.
@@ -482,17 +576,83 @@ export class PopulationLayersService implements OnModuleInit {
       })
       .catch(async (e: unknown) => {
         const msg = e instanceof Error ? e.message : String(e);
-        this.log.warn(`population import ${id} failed: ${msg}`);
+        const wait = isTemporary(e) ? this.retryAfterMs[tries] : undefined;
+        this.log.warn(
+          `population import ${id} failed: ${msg}` +
+            (wait === undefined ? "" : `; trying again in ${Math.round(wait / 1000)} s (try ${tries + 2})`),
+        );
         await this.db.deleteFrom("geo.population_feature").where("layer_id", "=", id).execute();
         await this.db
           .updateTable("geo.population_layer")
           .set({ status: "failed", error: msg.slice(0, 2000), progress: null, updated_at: new Date() })
           .where("id", "=", id)
           .execute();
+        if (wait === undefined) return;
+        // Failed meanwhile so the page says so; started again once Overpass's pause for a slow server is over.
+        const timer = setTimeout(() => {
+          this.retries.delete(id);
+          this.reopen(id)
+            .then((again) => again && this.launch(actor, projectId, id, run, origin, tries + 1))
+            .catch((err: unknown) =>
+              this.log.warn(`population import ${id} was not started again: ${String(err)}`),
+            );
+        }, wait);
+        timer.unref();
+        this.retries.set(id, timer);
       })
       .finally(() => this.running.delete(job));
     this.running.add(job);
-    return started;
+  }
+
+  /**
+   * Purpose: turn a failed layer back to importing, unless someone deleted it or started it again meanwhile.
+   * Output: whether it did.
+   */
+  private async reopen(id: string): Promise<boolean> {
+    const r = await this.db
+      .updateTable("geo.population_layer")
+      .set({
+        status: "importing",
+        error: null,
+        progress: JSON.stringify({ step: "starting" }),
+        updated_at: new Date(),
+      })
+      .where("id", "=", id)
+      .where("status", "=", "failed")
+      .executeTakeFirst();
+    return Number(r.numUpdatedRows) > 0;
+  }
+
+  /**
+   * Purpose: the import that fills a layer again, from the area and choices its options hold; null for a layer
+   * that is not a WorldPop or GHSL import (an upload), or one from before imports kept their area.
+   */
+  private rerun(projectId: string, l: PopulationLayer): (() => Promise<void>) | null {
+    const o = l.options as {
+      bbox?: Bbox;
+      polygons?: { ring: AreaPolygon["ring"]; detail?: AreaPolygon["detail"] }[];
+      year?: number;
+      epoch?: number;
+      resolution?: GhslResolution;
+    };
+    if (!o.bbox || !o.polygons?.length) return null;
+    const bbox = o.bbox;
+    // Layers from before imports kept each polygon's detail are imported again in full detail.
+    const polygons: AreaPolygon[] = o.polygons.map((p, i) => ({
+      id: `a${i}`,
+      name: "",
+      detail: p.detail ?? "full",
+      ring: p.ring,
+    }));
+    if (l.source === "worldpop" && typeof o.year === "number") {
+      const year = o.year;
+      return () => this.importWorldPop(l.id, projectId, bbox, polygons, year);
+    }
+    if (l.source === "ghsl" && typeof o.epoch === "number" && o.resolution) {
+      const { epoch, resolution } = o;
+      return () => this.importGhsl(l.id, bbox, polygons, epoch, resolution);
+    }
+    return null;
   }
 
   /**
@@ -923,7 +1083,8 @@ export class PopulationLayersService implements OnModuleInit {
       if (codes.length && c.bbox.every((v, i) => Math.abs(v - bbox[i]!) < 1e-9))
         return [...new Set(codes)].sort();
     }
-    return this.population.countriesOf(bbox);
+    // Nobody waits on the import: a busy Overpass server is given longer than a person would wait (Syria test).
+    return this.population.countriesOf(bbox, BACKGROUND_DEADLINE_MS);
   }
 
   /** Purpose: GHSL cells whose centre lies in the polygons. */

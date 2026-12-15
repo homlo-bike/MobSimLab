@@ -117,6 +117,18 @@ describe("Overpass client queue", () => {
     expect(calls).toBe(1);
   });
 
+  it("waits longer for a query given its own deadline (an import in the background)", async () => {
+    // Answers after 120 ms: past the client's deadline, within the query's own.
+    const fetchImpl = (() =>
+      new Promise((r) =>
+        setTimeout(() => r(new Response("ok", { status: 200 })), 120),
+      )) as unknown as typeof fetch;
+    for (const endpoints of [[ONE], [ONE, "https://overpass2.test/api/interpreter"]]) {
+      const c = new OverpassClient({ endpoints, fetchImpl, minIntervalMs: 0, deadlineMs: 50 });
+      await expect(c.run("A", undefined, undefined, { deadlineMs: 2_000 })).resolves.toBe("ok");
+    }
+  });
+
   it("does not sleep through its deadline while backing off before a retry", async () => {
     const fetchImpl = (async () => new Response("busy", { status: 503 })) as unknown as typeof fetch;
     const c = new OverpassClient({

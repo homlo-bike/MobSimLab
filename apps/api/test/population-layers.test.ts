@@ -7,7 +7,9 @@ import { extractEntry, zipEntries } from "../src/gateway/zipfile";
 import { converterFor, CrsError, epsgDefinition } from "../src/population/crs";
 import { bufferReader, openGeoTiff, packBitsDecode } from "../src/population/geotiff";
 import { addFeature, inPolygon, latticeOver, spreadPoint } from "../src/population/lattice";
-import { boxAreaKm2, cellDegrees } from "../src/population/layers.service";
+import { boxAreaKm2, cellDegrees, isTemporary } from "../src/population/layers.service";
+import { OverpassError } from "../src/gateway/overpass.client";
+import { WorldPopError } from "../src/gateway/worldpop.client";
 import {
   parseCsv,
   parseCsvPoints,
@@ -561,5 +563,19 @@ describe("GHSL", () => {
     await expect(client.read([7, 50, 7.1, 50.1], 2025, "3ss", () => undefined)).rejects.toThrow(
       /does not cover/,
     );
+  });
+});
+
+describe("population imports tried again", () => {
+  it("tries again after an outage that passes, not after an error that would come again", () => {
+    // Syria test: no Overpass server answered within 40 s.
+    expect(isTemporary(new OverpassError("did not answer within 40 s", 503))).toBe(true);
+    expect(isTemporary(new OverpassError("No OpenStreetMap Overpass server answered", 504))).toBe(true);
+    expect(isTemporary(new OverpassError("too many requests", 429))).toBe(true);
+    expect(isTemporary(new WorldPopError("The WorldPop download timed out", 504))).toBe(true);
+    expect(isTemporary(new OverpassError("bad query", 400, true))).toBe(false);
+    expect(isTemporary(new OverpassError("cancelled", 499))).toBe(false);
+    expect(isTemporary(new WorldPopError("Not a TIFF file", 502))).toBe(false);
+    expect(isTemporary(new Error("OpenStreetMap places no country in the project area"))).toBe(false);
   });
 });
