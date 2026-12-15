@@ -3,19 +3,21 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { HttpException } from "@nestjs/common";
 import {
+  CONNECT_BACKOFF_MS,
   GeofabrikClient,
+  GeofabrikError,
   mirrorFolders,
   parseListing,
   regionsCovering,
   regionsHolding,
 } from "../src/gateway/geofabrik.client";
-import { extractVia } from "../src/geodata/geodata.service";
+import { extractVia, GeodataService } from "../src/geodata/geodata.service";
 import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
-import type { GeodataService } from "../src/geodata/geodata.service";
 import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
@@ -224,11 +226,98 @@ describe("Geofabrik regions", () => {
       fetchImpl: vi.fn(async () => {
         throw refused;
       }) as unknown as typeof fetch,
+      sleep: async () => {},
     });
     // The server's own network, not Geofabrik: the message says so (Syria test, a container without a route).
     await expect(client.regions([6.9, 50.8, 7.1, 50.9])).rejects.toThrow(
       /download\.geofabrik\.de\) cannot be reached from this server \(ECONNREFUSED\)\. Check the server's network/,
     );
+  });
+
+  it("asks again with growing waits when a connection fails, and goes on when it answers", async () => {
+    // Damascus test: the automatic import failed in 1.2 s with "fetch failed"; Geofabrik answered minutes later.
+    const failed = new TypeError("fetch failed");
+    let calls = 0;
+    const waits: number[] = [];
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    const client = new GeofabrikClient({
+      baseUrl: "https://download.geofabrik.de",
+      dir,
+      cacheDays: 7,
+      maxBytes: 1e6,
+      timeoutMs: 1000,
+      fetchImpl: (async () => {
+        calls += 1;
+        if (calls < 3) throw failed;
+        return new Response(JSON.stringify({ features: [] }), { status: 200 });
+      }) as unknown as typeof fetch,
+      sleep: async (ms) => {
+        waits.push(ms);
+      },
+    });
+    try {
+      expect(await client.regions([6.9, 50.8, 7.1, 50.9])).toEqual([]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+    expect(calls).toBe(3);
+    expect(waits).toHaveLength(2);
+    expect(waits[0]).toBeGreaterThanOrEqual(CONNECT_BACKOFF_MS[0]);
+    expect(waits[1]).toBeGreaterThanOrEqual(CONNECT_BACKOFF_MS[1]);
+  });
+
+  it("gives up after a few failed connections with the reason, and does not ask again after an answer", async () => {
+    let calls = 0;
+    const client = (fetchImpl: typeof fetch) =>
+      new GeofabrikClient({
+        baseUrl: "https://download.geofabrik.de",
+        dir: "/nonexistent/geofabrik",
+        cacheDays: 7,
+        maxBytes: 1e6,
+        timeoutMs: 1000,
+        fetchImpl,
+        sleep: async () => {},
+      });
+    const failing = (async () => {
+      calls += 1;
+      throw new TypeError("fetch failed");
+    }) as unknown as typeof fetch;
+    await expect(client(failing).regions([6.9, 50.8, 7.1, 50.9])).rejects.toMatchObject({
+      status: 502,
+      message: "Geofabrik is unreachable: fetch failed",
+    });
+    expect(calls).toBe(1 + CONNECT_BACKOFF_MS.length);
+    calls = 0;
+    const busy = (async () => {
+      calls += 1;
+      return new Response("busy", { status: 503 });
+    }) as unknown as typeof fetch;
+    await expect(client(busy).regions([6.9, 50.8, 7.1, 50.9])).rejects.toMatchObject({ status: 502 });
+    expect(calls).toBe(1);
+  });
+
+  it("answers an import with Geofabrik's reason and status when it cannot be reached, not a 500", async () => {
+    const unreachable = new GeofabrikError(
+      "Geofabrik (download.geofabrik.de) cannot be reached from this server (ECONNREFUSED).",
+      503,
+    );
+    const service = Object.assign(Object.create(GeodataService.prototype) as GeodataService, {
+      geofabrik: {
+        regions: vi.fn(async () => {
+          throw unreachable;
+        }),
+      },
+    }) as unknown as { regionsFor: (p: { name: string; ring: [number, number][] }[]) => Promise<unknown> };
+    const ring: [number, number][] = [
+      [6.9, 50.8],
+      [7.1, 50.8],
+      [7.1, 50.9],
+      [6.9, 50.8],
+    ];
+    const e = (await service.regionsFor([{ name: "Area", ring }]).catch((x: unknown) => x)) as HttpException;
+    expect(e).toBeInstanceOf(HttpException);
+    expect(e.getStatus()).toBe(503);
+    expect(e.message).toBe(unreachable.message);
   });
 });
 
