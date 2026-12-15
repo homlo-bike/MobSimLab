@@ -1680,6 +1680,14 @@ export function Workspace({
                 fleet={fleetRaw ? fleet : null}
                 prefs={preferences?.values}
                 railway={railway}
+                onOpenDepots={
+                  editable
+                    ? () => {
+                        if (tab !== "create") onTab("create");
+                        setBuild("depots");
+                      }
+                    : undefined
+                }
               />
             )}
             {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it,
