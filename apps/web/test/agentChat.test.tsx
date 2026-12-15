@@ -215,6 +215,24 @@ describe("tabs, mentions, filter and search", () => {
     expect(screen.getByTestId("agent-chat").textContent).not.toContain("Hello all");
   });
 
+  it("shows the writer's name once over messages they send in a row, and again after a pause", () => {
+    const at = (min: number) => `2026-12-09T10:${String(min).padStart(2, "0")}:00Z`;
+    const bea = { mine: false, personName: "Bea" };
+    open(
+      chat({
+        messages: [
+          msg(1, "person", "First", { ...bea, at: at(0) }),
+          msg(2, "person", "Second", { ...bea, at: at(1) }),
+          msg(3, "person", "Third", { ...bea, at: at(30) }),
+        ],
+      }),
+    );
+    const names = [...screen.getByTestId("agent-chat").querySelectorAll("li .truncate")].map(
+      (e) => e.textContent,
+    );
+    expect(names).toEqual(["Bea", "Bea"]);
+  });
+
   it("filters and searches", () => {
     open(chat());
     fireEvent.change(screen.getByTestId("agent-chat-filter"), { target: { value: "agents" } });
