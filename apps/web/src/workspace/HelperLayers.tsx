@@ -305,8 +305,10 @@ export function HelperLayers({
             );
             if (r.truncated) say.current("warning", source, t("layers.buildings.partly"));
           },
-          (e) =>
-            live && say.current("error", source, t("layers.buildings.failed", { error: engineErrorText(e) })),
+          (e) => {
+            if (live)
+              say.current("error", source, t("layers.buildings.failed", { error: engineErrorText(e) }));
+          },
         );
       });
     }, ASK_DELAY_MS);
