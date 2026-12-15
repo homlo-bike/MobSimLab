@@ -70,6 +70,7 @@ import {
 import { type ArchiveInputs, archiveSimulation, simulationDwells, simulationLoads } from "./archive";
 import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
+import { PeriodAdvice } from "./PeriodAdvice";
 import type { ResultsApi } from "../../projects/results";
 
 /** No passenger loads (one object, so the results do not draw anew). */
@@ -740,6 +741,9 @@ function SimulationPanel({
       live = false;
     };
   }, [withRiders, capacity, steps]);
+  // The period whose crowding shows on the map: the first with loads, until the user picks another or none.
+  const [crowdKey, setCrowdKey] = useState<string | null | undefined>(undefined);
+  const shownCrowd = crowdKey === undefined ? (Object.keys(periodLoads)[0] ?? null) : crowdKey;
   // One loader per street peak, so the player does not load the replay again each time the page draws (O30).
   const loaders = useRef(new Map<string, () => Promise<Replay>>());
   const peakLoader = (peak: string) => {
@@ -893,6 +897,16 @@ function SimulationPanel({
             <h3 className="caps">
               {stepName(stepOf(`capacity:${key}`) ?? { key, kind: "capacity", period: key })}
             </h3>
+            <PeriodAdvice
+              run={cap.run}
+              lines={cap.lines}
+              loads={periodLoads[key] ?? NO_LOADS}
+              railway={railway}
+              streetLines={streetLines}
+              map={map}
+              crowdOnMap={shownCrowd === key}
+              setCrowdOnMap={(on) => setCrowdKey(on ? key : null)}
+            />
             <RunResults
               run={cap.run}
               lines={cap.lines}
