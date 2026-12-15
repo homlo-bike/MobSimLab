@@ -5,6 +5,11 @@
 import { formatInt, type Translate } from "../../i18n/i18n";
 import type { PopulationLayer } from "./api";
 
+/** Purpose: whether a layer is a WorldPop or GHSL import that failed, which the server can start again. */
+export function canRetry(l: PopulationLayer): boolean {
+  return l.status === "failed" && (l.source === "worldpop" || l.source === "ghsl");
+}
+
 /** Purpose: the bottom bar's key for a layer's import, so the panel and the project's watcher show it once. */
 export function layerJobKey(id: string): string {
   return `population:${id}`;

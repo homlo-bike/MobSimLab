@@ -120,11 +120,19 @@ export class OverpassClient {
   /**
    * Purpose: run one Overpass QL query on the first server that answers.
    * Output: the response body. Throws OverpassError when no server answered: the last server's error, naming
-   * what each server did when there were several. `onAnswer` is told which server answered.
+   * what each server did when there were several. `onAnswer` is told which server answered. `deadlineMs` takes
+   * the place of the client's deadline for this query (work in the background waits longer than a person).
    */
-  async run(query: string, signal?: AbortSignal, onAnswer?: (endpoint: string) => void): Promise<string> {
+  async run(
+    query: string,
+    signal?: AbortSignal,
+    onAnswer?: (endpoint: string) => void,
+    opts: { deadlineMs?: number } = {},
+  ): Promise<string> {
     if (this.servers.length === 1) {
-      const body = await this.servers[0]!.run(query, signal);
+      const body = await (opts.deadlineMs === undefined
+        ? this.servers[0]!.run(query, signal)
+        : this.servers[0]!.run(query, signal, { deadlineMs: opts.deadlineMs }));
       onAnswer?.(this.servers[0]!.endpoint);
       return body;
     }
@@ -137,7 +145,7 @@ export class OverpassClient {
       const isLast = i === order.length - 1;
       // With a deadline, a server is waited for a short while when others are left, and the last one for the
       // rest of the time.
-      let deadline = this.deadlineMs;
+      let deadline = opts.deadlineMs ?? this.deadlineMs;
       if (deadline !== undefined) {
         const left = deadline - (Date.now() - started);
         if (left <= 0) break;
@@ -177,6 +185,12 @@ export class OverpassClient {
  * instead of waiting for minutes (GIS showed "Loading streets…").
  */
 export const INTERACTIVE_DEADLINE_MS = 40_000;
+
+/**
+ * Longest work in the background that nobody waits on (the countries of a population import) waits for Overpass,
+ * ms: a busy server is given more time than a person would wait, so one slow answer does not stop the import.
+ */
+export const BACKGROUND_DEADLINE_MS = 3 * 60_000;
 
 /** Codes of a connection that could not be made at all (refused, no route, no such host). */
 const UNREACHABLE = new Set(["ECONNREFUSED", "EHOSTUNREACH", "ENETUNREACH", "ENOTFOUND", "EAI_AGAIN"]);

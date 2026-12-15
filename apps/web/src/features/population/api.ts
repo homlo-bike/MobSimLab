@@ -112,6 +112,8 @@ export interface PopulationApi {
   startImport(req: ImportRequest): Promise<PopulationLayer>;
   upload(details: LayerDetails, file: FileOptions, bytes: Blob): Promise<PopulationLayer>;
   layer(id: string): Promise<PopulationLayer>;
+  /** Starts a failed WorldPop or GHSL import again; the layer is importing. */
+  retry(id: string): Promise<PopulationLayer>;
   update(id: string, patch: Partial<LayerDetails>): Promise<PopulationLayer>;
   remove(id: string): Promise<void>;
   setPrimary(id: string | null): Promise<PopulationLayer[]>;
@@ -154,6 +156,7 @@ export function projectPopulation(projectId: string, csrf: string): PopulationAp
       return body.layer;
     },
     layer: async (id) => (await get<{ layer: PopulationLayer }>(one(id))).layer,
+    retry: async (id) => (await send<{ layer: PopulationLayer }>("POST", `${one(id)}/retry`, csrf)).layer,
     update: async (id, patch) =>
       (await send<{ layer: PopulationLayer }>("PATCH", one(id), csrf, patch)).layer,
     remove: async (id) => {

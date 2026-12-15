@@ -2228,6 +2228,19 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): OK.
 
+### `POST /api/projects/{id}/population/layers/{layerId}/retry`
+
+Start a failed WorldPop or GHSL import again
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `layerId` | path | string | yes |  |
+
+Answer `201` (application/json): `{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.
+
 ### `PUT /api/projects/{id}/population/primary`
 
 Choose the primary layer, or none (WorldPop's live grid)

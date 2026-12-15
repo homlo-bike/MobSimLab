@@ -2252,7 +2252,9 @@ export function Workspace({
                     <CalcJob projectId={projectId} />
                     {/* The agents in the project read the checks and console messages this page shows. */}
                     {project && !STATIC_VIEWER && <ShareReport sendReport={live.sendReport} />}
-                    {project && !STATIC_VIEWER && <ImportsWatcher api={geodata} population={population} />}
+                    {project && !STATIC_VIEWER && (
+                      <ImportsWatcher api={geodata} population={population} editable={editable} />
+                    )}
                     {project && !STATIC_VIEWER && <RunsWatcher projectId={projectId} />}
                     {project && !STATIC_VIEWER && (
                       <ClimateKeeper

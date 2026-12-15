@@ -12,7 +12,7 @@ import { factKey, ProjectDataCache } from "../src/projects/data-cache";
 import { PopulationService } from "../src/population/population.service";
 import { WorldPopClient } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
-import { PopulationLayersService } from "../src/population/layers.service";
+import { PopulationLayersService, RETRY_AFTER_MS } from "../src/population/layers.service";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -516,6 +516,61 @@ describe("population layers", () => {
       expect(wl.options.countries).toEqual(["LUX"]);
     } finally {
       overpassDown = false;
+    }
+  });
+
+  it("starts an import that failed on a busy Overpass again after a wait, and when asked (Syria test)", async () => {
+    const layers = app.get(PopulationLayersService);
+    const cache = app.get(PopulationService)["countryCache"];
+    const bbox = (await as("alice").get(base())).body.area.bbox as number[];
+    // The project keeps no countries for this area: they are asked of Overpass.
+    const country = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
+    await app
+      .get(ProjectDataCache, { strict: false })
+      .put(
+        project,
+        "facts",
+        factKey.areaCountries,
+        JSON.stringify({ bbox: bbox.map((v) => v + 1), main: country, countries: [country] }),
+      );
+    const until = async (layerId: string, status: string) => {
+      for (let i = 0; i < 100; i++) {
+        const l = (await as("alice").get(`${base()}/layers/${layerId}`)).body.layer;
+        if (l.status === status) return l;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      throw new Error(`the layer did not turn ${status}`);
+    };
+    overpassDown = true;
+    try {
+      Object.assign(layers, { retryAfterMs: [300] });
+      cache.clear();
+      const w = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      // Failed meanwhile, so the page says so; then started again by itself once Overpass answers.
+      expect(await until(w.body.layer.id, "failed")).toMatchObject({ error: expect.stringMatching(/40 s/) });
+      overpassDown = false;
+      cache.clear();
+      expect((await until(w.body.layer.id, "ready")).options.countries).toEqual(["LUX"]);
+
+      // Without a wait left, it stays failed until someone starts it again.
+      Object.assign(layers, { retryAfterMs: [] });
+      overpassDown = true;
+      cache.clear();
+      const f = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      const id = f.body.layer.id as string;
+      await until(id, "failed");
+      overpassDown = false;
+      cache.clear();
+      expect((await as("bob").post(`${base()}/layers/${id}/retry`)).status).toBe(404);
+      const again = await as("alice").post(`${base()}/layers/${id}/retry`);
+      expect(again.status).toBe(201);
+      expect(again.body.layer).toMatchObject({ id, status: "importing", error: null });
+      expect(await waitReady(id)).toMatchObject({ status: "ready", source: "worldpop" });
+      // Only a failed import is started again.
+      expect((await as("alice").post(`${base()}/layers/${id}/retry`)).status).toBe(400);
+    } finally {
+      overpassDown = false;
+      Object.assign(layers, { retryAfterMs: RETRY_AFTER_MS });
     }
   });
 });

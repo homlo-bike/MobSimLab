@@ -10014,6 +10014,63 @@
         ]
       }
     },
+    "/api/projects/{id}/population/layers/{layerId}/retry": {
+      "post": {
+        "operationId": "PopulationLayers_retry",
+        "tags": [
+          "Population"
+        ],
+        "summary": "Start a failed WorldPop or GHSL import again",
+        "description": "Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "layerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "`{ layer }`, importing; poll `GET layers/:layerId` until it is ready or failed.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
+          }
+        ]
+      }
+    },
     "/api/projects/{id}/population/primary": {
       "put": {
         "operationId": "PopulationLayers_setPrimary",

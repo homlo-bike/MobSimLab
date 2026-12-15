@@ -54,6 +54,8 @@ export const API_MESSAGES: Record<string, string> = {
   "api.population.proposed_file_too_large":
     "A proposed file may be at most {max} MB; ask the person to upload it",
   "api.population.only_ready_layer_primary": "Only a ready layer can be primary",
+  "api.population.only_failed_import_again": "Only a failed WorldPop or GHSL import can be started again",
+  "api.population.layer_changed_meanwhile": "The layer changed meanwhile; look at it again",
   "api.population.population_layer_not_found": "population layer not found",
   "api.population.info_missing": "info is missing",
   "api.population.info_not_json": "info is not JSON",
