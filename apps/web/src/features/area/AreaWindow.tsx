@@ -232,8 +232,8 @@ export function AreaWindow({
   const [places, setPlaces] = useState<Place[] | null>(null);
 
   // The handlers read the latest state through this, so they are bound once per map.
-  const now = useRef({ polygons, selected, tool, draft });
-  now.current = { polygons, selected, tool, draft };
+  const now = useRef({ polygons, selected, tool, draft, places, osmAt });
+  now.current = { polygons, selected, tool, draft, places, osmAt };
   const close = useRef(onClose);
   close.current = onClose;
 
@@ -490,7 +490,8 @@ export function AreaWindow({
   pickTool.current = choose;
 
   // Keys: D starts or stops drawing; Enter closes the polygon being drawn, Backspace takes back its last corner;
-  // Escape drops it, or else closes the window. Focus stays inside the window.
+  // Escape drops it, or else closes the list of places or regions that is open, or else the window. Focus stays
+  // inside the window.
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     box.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus({ preventScroll: true });
@@ -498,8 +499,15 @@ export function AreaWindow({
       const typing = (e.target as HTMLElement | null)?.closest?.("input,textarea,select");
       if (e.key === "Escape") {
         e.stopPropagation();
-        if (now.current.draft.length) setDraft([]);
-        else close.current();
+        const n = now.current;
+        if (n.draft.length) setDraft([]);
+        else if (n.places?.length) setPlaces(null);
+        else if (n.osmAt) {
+          asked.current = null;
+          setOsmAt(null);
+          setOsmFound(null);
+          setOsmError(null);
+        } else close.current();
         return;
       }
       if (e.key === "Tab" && box.current) {

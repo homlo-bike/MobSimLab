@@ -154,22 +154,68 @@ export interface AreaTile {
 /** Purpose: the tiles at zoom z touching any polygon, each at the highest detail of the polygons it touches. */
 export function areaTiles(polygons: readonly AreaPolygon[], z = ESTIMATE_ZOOM): AreaTile[] {
   const out = new Map<string, AreaTile>();
-  for (const p of polygons) {
-    const box = polygonsBox([p]);
-    if (!box) continue;
-    const [x0, y1] = tileOf([box[0], box[1]], z);
-    const [x1, y0] = tileOf([box[2], box[3]], z);
-    for (let y = y0; y <= y1; y++)
-      for (let x = x0; x <= x1; x++) {
-        const key = `${x}/${y}`;
-        const had = out.get(key);
-        if (had?.detail === "full") continue;
-        if (had && p.detail === "main") continue;
-        if (!ringMeetsBox(p.ring, tileBox(x, y, z))) continue;
-        out.set(key, { x, y, detail: p.detail });
-      }
-  }
+  for (const p of polygons)
+    for (const [x, y] of ringTiles(p.ring, z)) {
+      const key = `${x}/${y}`;
+      const had = out.get(key);
+      if (had?.detail === "full") continue;
+      if (had && p.detail === "main") continue;
+      out.set(key, { x, y, detail: p.detail });
+    }
   return [...out.values()].sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+/**
+ * Purpose: the tiles at zoom z a ring touches (what `ringMeetsBox` says of each tile of the box round it), row by
+ * row: testing every tile of the box took seconds for a national area (Syria, 15 Dec: corridors round the
+ * railways, 1,300 corners), and blocked every other request meanwhile. Method: within a row's band of latitude,
+ * the ring covers the longitudes of its edges there (clipped to the band) and those inside it along the band's
+ * edges; the tiles whose columns meet them are touched. Output: `[x, y]` of each tile, each once.
+ */
+export function ringTiles(ring: readonly LonLat[], z: number): [number, number][] {
+  const box = polygonsBox([{ ring }]);
+  if (!box) return [];
+  const n = 2 ** z;
+  const [x0, y1] = tileOf([box[0], box[1]], z);
+  const [x1, y0] = tileOf([box[2], box[3]], z);
+  const column = (lon: number) => ((lon + 180) / 360) * n;
+  const out: [number, number][] = [];
+  for (let y = y0; y <= y1; y++) {
+    const [, s, , north] = tileBox(x0, y, z);
+    // The stretches of longitude the ring covers in the band, as [from, to].
+    const spans: number[] = [];
+    for (let i = 0; i + 1 < ring.length; i++) {
+      const [ax, ay] = ring[i]!;
+      const [bx, by] = ring[i + 1]!;
+      if (Math.max(ay, by) < s || Math.min(ay, by) > north) continue;
+      if (ay === by) {
+        spans.push(Math.min(ax, bx), Math.max(ax, bx));
+        continue;
+      }
+      const at = (lat: number) => ax + (bx - ax) * Math.min(1, Math.max(0, (lat - ay) / (by - ay)));
+      const [p, q] = [at(s), at(north)];
+      spans.push(Math.min(p, q), Math.max(p, q));
+    }
+    for (const lat of [s, north]) {
+      const xs: number[] = [];
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i]!;
+        const [xj, yj] = ring[j]!;
+        if (yi > lat !== yj > lat) xs.push(((xj - xi) * (lat - yi)) / (yj - yi) + xi);
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) spans.push(xs[k]!, xs[k + 1]!);
+    }
+    // A tile's west and east edges count as touched, as in ringMeetsBox.
+    const cols = new Set<number>();
+    for (let k = 0; k + 1 < spans.length; k += 2) {
+      const from = Math.max(x0, Math.ceil(column(spans[k]!)) - 1);
+      const to = Math.min(x1, Math.floor(column(spans[k + 1]!)));
+      for (let x = from; x <= to; x++) cols.add(x);
+    }
+    for (const x of [...cols].sort((a, b) => a - b)) out.push([x, y]);
+  }
+  return out;
 }
 
 /**
