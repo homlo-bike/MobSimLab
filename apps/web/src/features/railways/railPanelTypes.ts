@@ -67,6 +67,8 @@ export interface RailPanelActions {
   resetSignals: () => void;
   /** Make a double track into two single tracks side by side. */
   doubleToSingles: (id: number) => void;
+  /** Join this track's free ends to the tracks they meet (one track, or a turnout), and say what was made. */
+  joinEnds: (id: number) => void;
   /** Select every track joined end to end with this one, and say how many in the message console. */
   selectConnected: (id: number) => void;
 }

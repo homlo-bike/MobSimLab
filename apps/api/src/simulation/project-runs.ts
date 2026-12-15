@@ -144,6 +144,8 @@ export interface RailwayDone {
   made_ids?: number[];
   /** Keys a take-over was given that no line on offer has: left out. */
   skipped?: number[];
+  /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
+  joined?: { joined: number; switches: number };
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -1774,6 +1776,7 @@ export class ProjectRunsService {
       made: done.made,
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       ...(done.skipped ? { skipped: done.skipped } : {}),
+      ...(done.joined ? { joined: done.joined } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,

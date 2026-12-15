@@ -30,6 +30,7 @@ import {
   withdrawFinding,
 } from "../features/railways/doc";
 import { sameAnchor } from "../features/railways/editorState";
+import { joinEnds, type JoinMade } from "../features/railways/joinEnds";
 import { loadRailEngine } from "../features/railways/engine";
 import { namedReadError } from "./jsonWhere";
 import {
@@ -221,7 +222,8 @@ export type RailEditAsk =
   | ({ action: "add_line" } & LineProps)
   | ({ action: "change_line"; line: string } & LineProps)
   | { action: "remove_line"; line: string }
-  | ({ action: "take_over" } & TakeoverAsk);
+  | ({ action: "take_over" } & TakeoverAsk)
+  | { action: "join_ends"; tracks?: number[] };
 
 /** Which existing railways of the project's OSM import an agent takes over, as the tool's filters choose them. */
 export interface TakeoverAsk {
@@ -311,6 +313,8 @@ export interface RailEditDone {
   made_ids?: number[];
   /** Keys a take-over was given that no line on offer has (taken over since they were listed): left out. */
   skipped?: number[];
+  /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
+  joined?: JoinMade;
 }
 
 /** An existing line on offer to take over, for an agent. */
@@ -718,6 +722,7 @@ export async function railwayChange(
     let made: number | string | null = null;
     let madeIds: number[] | undefined;
     let skipped: number[] = [];
+    let joinMade: JoinMade | null = null;
 
     switch (ask.action) {
       case "add_station": {
@@ -1179,9 +1184,21 @@ export async function railwayChange(
           new Date().toISOString().slice(0, 10),
           osm!.importId,
         );
-        doc = r.doc;
-        made = r.ids[0] ?? null;
-        madeIds = r.ids;
+        // Ends that meet become one track, and lines that end on another leave it by a turnout.
+        const j = await joinEnds(r.doc, e, r.ids);
+        doc = j.doc;
+        made = j.ids[0] ?? null;
+        madeIds = j.ids;
+        joinMade = j.made;
+        break;
+      }
+      case "join_ends": {
+        for (const id of ask.tracks ?? []) track(id);
+        const j = await joinEnds(doc, e, ask.tracks?.length ? ask.tracks : null);
+        doc = j.doc;
+        made = j.ids[0] ?? null;
+        if (j.ids.length > 1) madeIds = j.ids;
+        joinMade = j.made;
         break;
       }
     }
@@ -1194,6 +1211,7 @@ export async function railwayChange(
       ...out,
       ...(madeIds && madeIds.length > 1 ? { made_ids: madeIds } : {}),
       ...(skipped.length ? { skipped } : {}),
+      ...(joinMade ? { joined: joinMade } : {}),
     };
   } finally {
     e.dispose();

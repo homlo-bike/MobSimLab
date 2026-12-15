@@ -193,7 +193,7 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "version, send a JSON Patch or the whole document), and its bus-type street lines with add_street_line, " +
         "change_street_line and remove_street_line, routed on the streets as the street line tool routes them, and its " +
         "railway with add_rail_station, change_rail_station, add_rail_track, change_rail_track, remove_rail_element, " +
-        "add_ and change_rail_switch, add_ and change_rail_signal, reset_rail_signals, set_ and remove_rail_yard, " +
+        "join_rail_track_ends, add_ and change_rail_switch, add_ and change_rail_signal, reset_rail_signals, set_ and remove_rail_yard, " +
         "set_rail_slip, accept_ and withdraw_rail_finding, add_, change_ and remove_rail_service_line, and " +
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +

@@ -139,6 +139,7 @@ import { pickConnection } from "./connectionPick";
 import { useMapEditing } from "./useMapEditing";
 import { IssuePopover, useSelectCursor } from "./IssuePopover";
 import { drawingTiles } from "./drawingTiles";
+import { joinEnds } from "./joinEnds";
 import { useRailTiles } from "./useRailTiles";
 import { fetchTerrainHeights, useTerrainHeights } from "./useTerrainHeights";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
@@ -1490,6 +1491,19 @@ export function RailwayEditor({
       setSel(null);
       setNote(tNow("rail.signalsReset"));
     },
+    joinEnds: (id: number) => {
+      const e = engine.current;
+      if (!doc || !e) return;
+      joinEnds(doc, e, [id]).then(
+        (j) => {
+          if (j.made.joined + j.made.switches === 0) return setNote(tNow("rail.joinEnds.none"));
+          setDoc(j.doc);
+          setSel(j.ids[0] !== undefined ? { id: j.ids[0] } : null);
+          setNote(tNow("rail.joinEnds.done", { joined: j.made.joined, switches: j.made.switches }));
+        },
+        (err: unknown) => setError(engineErrorText(err)),
+      );
+    },
     selectConnected: (id: number) => {
       if (!doc) return;
       const [first, ...more] = connectedTracks(doc, id);
@@ -1565,7 +1579,7 @@ export function RailwayEditor({
             areaKey={areaKey}
             fetchArea={fetchArea}
             onNoImport={setTakeoverNoImport}
-            onTakeOver={(lines, mode, plan) => {
+            onTakeOver={async (lines, mode, plan) => {
               const today = new Date().toISOString().slice(0, 10);
               const turnoutFor = (m: RailMode) => view.modes[m]?.params.default_turnout || null;
               const r = plan
@@ -1580,11 +1594,21 @@ export function RailwayEditor({
                     (m) => view.modes[m]?.turnouts ?? view.turnouts,
                   )
                 : { ...takeOver(doc, lines, mode, today, osmImport), made: null };
-              setDoc(r.doc);
-              setSel(r.ids.length ? { id: r.ids[0]!, more: r.ids.slice(1) } : null);
+              // Ends that meet become one track, and lines that end on another leave it by a turnout.
+              const e = engine.current;
+              let joined: Awaited<ReturnType<typeof joinEnds>> | null = null;
+              if (e)
+                try {
+                  joined = await joinEnds(r.doc, e, r.ids);
+                } catch {
+                  joined = null;
+                }
+              const ids = joined ? joined.ids : r.ids;
+              setDoc(joined ? joined.doc : r.doc);
+              setSel(ids.length ? { id: ids[0]!, more: ids.slice(1) } : null);
               setTool("select");
-              if (plan?.slips.length && r.ids.length)
-                pendingSlips.current = { track: r.ids[0]!, slips: plan.slips };
+              if (plan?.slips.length && ids.length)
+                pendingSlips.current = { track: ids[0]!, slips: plan.slips };
               const km = lines.reduce((s, l) => s + l.length_m, 0) / 1000;
               const done = t("rail.takeover.done", { count: lines.length, km: km.toFixed(1) });
               const places = r.made
@@ -1593,7 +1617,11 @@ export function RailwayEditor({
                     ? ` ${t("rail.takeover.noRoom", { names: r.made.leftOut.join(", ") })}`
                     : "")
                 : "";
-              setNote(done + places, "tool");
+              const joins =
+                joined && joined.made.joined + joined.made.switches > 0
+                  ? ` ${t("rail.joinEnds.done", { joined: joined.made.joined, switches: joined.made.switches })}`
+                  : "";
+              setNote(done + places + joins, "tool");
             }}
           />
         )

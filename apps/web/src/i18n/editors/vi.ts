@@ -23,6 +23,9 @@ export const editorsVi = {
   "rail.connectedSelected":
     "Đã chọn các đường ray nối liền: {count}. Thay đổi chúng cùng lúc trong bảng bên.",
   "rail.connectedNone": "Không có đường ray nào khác nối đầu với đường này.",
+  "rail.joinEnds": "Nối đầu đường ray",
+  "rail.joinEnds.done": "Đầu đường ray đã nối: {joined}. Ghi đã thêm: {switches}.",
+  "rail.joinEnds.none": "Không đầu tự do nào của đường ray này gặp đường ray khác.",
   "rail.multi.stations": "Ga đã chọn: {count}",
   "rail.multi.hint": "Một cài đặt chỉ hiện giá trị khi tất cả đều giống nhau. Thay đổi áp dụng cho tất cả.",
   "rail.multi.shiftHint": "Shift-nhấp vào thêm đường ray hoặc ga để thay đổi chúng cùng lúc.",
