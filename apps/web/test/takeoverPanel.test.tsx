@@ -3,6 +3,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { describe, expect, it, vi } from "vitest";
 import type { RailEditorEngine } from "../src/features/railways/editorEngine";
 import { TakeoverPanel } from "../src/features/railways/TakeoverPanel";
+import { lineKey } from "../src/features/railways/takeover";
 import type { Network, TakeoverFilter, TakeoverLine, TakeoverPlan } from "../src/features/railways/types";
 
 function line(way: number, over: Partial<TakeoverLine> = {}): TakeoverLine {
@@ -109,7 +110,7 @@ describe("OSM rail panel", () => {
     const drawn = sources.get("rail-takeover")!.data as { features: unknown[] };
     expect(drawn.features).toHaveLength(2);
     // A click on line 2 on the map leaves it out.
-    handlers[0]!({ features: [{ properties: { key: 2 } }] });
+    handlers[0]!({ features: [{ properties: { key: lineKey(line(2)) } }] });
     await screen.findByText("1 lines · 1.0 km · 1 double");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
     // Stations and switches come along: the lines run on through junctions, and the plan is counted.

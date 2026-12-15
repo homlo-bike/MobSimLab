@@ -182,7 +182,8 @@ jobs:
           v=$(curl -fsSL "$maven/maven-metadata.xml" | grep -o '<version>17\.[0-9.]*</version>' | sed 's/<[^>]*>//g' | sort -V | tail -1)
           echo "PostgreSQL $v (EDB build, packaged by zonky)"
           curl -fsSLo pg.jar "$maven/$v/embedded-postgres-binaries-windows-amd64-$v.jar"
-          unzip -o -q pg.jar postgres-windows-x86_64.txz
+          # The Windows runner has no unzip any more (release 2026.12.3 and 2026.12.4); 7-Zip is part of its image.
+          7z x -y -bso0 -bsp0 pg.jar postgres-windows-x86_64.txz
           mkdir -p desktop/runtime/pgsql
           tar -xJf postgres-windows-x86_64.txz -C desktop/runtime/pgsql
           base=https://download.osgeo.org/postgis/windows/pg17
@@ -193,7 +194,7 @@ jobs:
           [ -n "$z" ] || { echo "no PostGIS bundle listed at $base/" >&2; get "$base/" | grep -o 'href="[^"]*"' >&2; exit 1; }
           echo "PostGIS $z"
           get -o postgis.zip "$base/$z"
-          unzip -q postgis.zip -d postgis
+          7z x -y -bso0 -bsp0 -opostgis postgis.zip
           src=$(dirname "$(find postgis -maxdepth 3 -type d -name bin | head -1)")
           for d in bin lib share; do cp -r "$src/$d/." "desktop/runtime/pgsql/$d/"; done
           # The Microsoft C++ runtime, deployed next to the programs (not every Windows has it installed).
