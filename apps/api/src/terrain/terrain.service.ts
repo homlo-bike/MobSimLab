@@ -164,7 +164,7 @@ export class TerrainService {
     @Optional() private readonly tiles?: TerrainTilesClient,
   ) {
     // A new or removed elevation import changes the project's heights.
-    imported?.onChange((projectId) => {
+    imported?.onChange?.((projectId) => {
       for (const k of this.keptTiles.keys()) if (k.startsWith(`${projectId}\u0000`)) this.keptTiles.delete(k);
     });
   }
