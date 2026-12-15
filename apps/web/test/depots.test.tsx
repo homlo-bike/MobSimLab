@@ -285,7 +285,7 @@ describe("Depot tool", () => {
     expect(gate.kind).toBe("both");
     expect(gate.lonlat[1]).toBeCloseTo(43.73, 6);
 
-    fireEvent.click(screen.getByRole("button", { name: "Zone over the whole outline" }));
+    fireEvent.click(screen.getByRole("button", { name: "Whole-outline zone" }));
     expect(docs.at(-1)!.depots[0]!.zones[0]).toMatchObject({ kind: "parking", ring: RING, angle_deg: 90 });
 
     await waitFor(() =>
@@ -308,7 +308,7 @@ describe("Depot tool", () => {
     // The outline (about 1.3 ha) is far bigger than the 2,400 m² the fleet needs: shrink it, keeping its shape.
     fireEvent.click(
       screen.getByRole("button", {
-        name: "Shrink the outline to the area for 90° parking, keeping its shape, and lay out again",
+        name: "Shrink to 90° area",
       }),
     );
     await waitFor(() => expect(ringArea(docs.at(-1)!.depots[0]!.boundary)).toBeCloseTo(2400, -1));

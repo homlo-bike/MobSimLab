@@ -26,7 +26,7 @@ describe("track inspector", () => {
       actions: { setDoc } as unknown as RailPanelActions,
     } as unknown as RailPanelProps;
     render(<TrackInspector {...props} t={doc.tracks[0]!} />);
-    const box = screen.getByRole("checkbox", { name: /^Replaces an existing railway/ }) as HTMLInputElement;
+    const box = screen.getByRole("checkbox", { name: /^Replaces existing/ }) as HTMLInputElement;
     expect(box.checked).toBe(false);
     fireEvent.click(box);
     expect((setDoc.mock.calls[0]![0] as Network).tracks[0]!.renews_existing).toBe(true);
@@ -64,7 +64,7 @@ describe("track inspector", () => {
     const kept = { ...doc.tracks[0]!, existing_track: "keep" as const };
     rerender(<TrackInspector {...props} t={kept} />);
     expect(screen.getByText(/no construction cost/)).toBeTruthy();
-    expect(screen.queryByRole("checkbox", { name: /^Replaces an existing railway/ })).toBeNull();
+    expect(screen.queryByRole("checkbox", { name: /^Replaces existing/ })).toBeNull();
     fireEvent.click(screen.getByRole("radio", { name: "New" }));
     expect((setDoc.mock.lastCall![0] as Network).tracks[0]!.existing_track).toBeUndefined();
   });
@@ -152,11 +152,11 @@ describe("track inspector", () => {
         "tram-r50",
         "db-ew-300-1-9",
       ]);
-      act(() => fireEvent.click(screen.getByRole("button", { name: /Replace with the default/ })));
+      act(() => fireEvent.click(screen.getByRole("button", { name: /Use default/ })));
       // Only the switch on this track that was not the default changed.
       expect(docs.at(-1)!.switches.map((w) => w.element)).toEqual(["tram-r50", "tram-r50", "db-ew-300-1-9"]);
       expect(consoleText()).toContain("turnouts and crossovers replaced with Tram R 50");
-      expect(screen.queryByRole("button", { name: /Replace with the default/ })).toBeNull();
+      expect(screen.queryByRole("button", { name: /Use default/ })).toBeNull();
     });
 
     it("keeps the turnouts when the planner declines", () => {
@@ -167,9 +167,9 @@ describe("track inspector", () => {
       fireEvent.change(screen.getByRole("combobox", { name: "Railway system" }), {
         target: { value: "tram" },
       });
-      act(() => fireEvent.click(screen.getByRole("button", { name: /Keep as they are/ })));
+      act(() => fireEvent.click(screen.getByRole("button", { name: /Keep/ })));
       expect(docs.at(-1)!.switches[0]!.element).toBe("db-ew-300-1-9");
-      expect(screen.queryByRole("button", { name: /Replace with the default/ })).toBeNull();
+      expect(screen.queryByRole("button", { name: /Use default/ })).toBeNull();
     });
 
     it("offers nothing when every turnout already is the new default", () => {

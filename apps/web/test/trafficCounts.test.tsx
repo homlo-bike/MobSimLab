@@ -215,7 +215,7 @@ describe("count results", () => {
     const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
     expect(rows.map((r) => r.textContent?.slice(0, 4))).toEqual(["Ring", "Main", "Gone"]);
     expect(rows[2]!.textContent).toContain("not found");
-    expect(screen.getByText(/Counts not found on the simulated streets: 1/)).toBeTruthy();
+    expect(screen.getByText(/Counts not found: 1/)).toBeTruthy();
   });
 
   it("exports the counts as a Parquet table", () => {

@@ -46,13 +46,13 @@ describe("simulation findings for the plan", () => {
     expect(a).toEqual([
       {
         text: "Line 2 3 goes faster than it can at 08:01:01.",
-        detail: "Replay on the map · Fixed in the replay.",
+        detail: "Map replay · Fixed in the replay.",
         at: [36.3, 33.5],
       },
     ]);
     const rail = planFindings(problems, "rail:", t);
     expect(rail).toHaveLength(1);
-    expect(rail[0]!.detail).toBe("Replay on the map · Not fixed: the replay still shows it.");
+    expect(rail[0]!.detail).toBe("Map replay · Not fixed: the replay still shows it.");
     expect(rail[0]!.at).toBeNull();
     expect(planFindings(problems, "street:", t)).toHaveLength(2);
     expect(planFindings(problems, "street:c", t)).toEqual([]);

@@ -211,7 +211,7 @@ describe("road run tables", () => {
         save={save}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Download results as Parquet" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download Parquet" }));
     await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
     const [blob, name] = save.mock.calls[0] as [Blob, string];
     expect(name).toBe("road-run-07-00-09-00-parquet.zip");
@@ -233,7 +233,7 @@ describe("road run tables", () => {
         save={save}
       />,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Download results as Parquet" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download Parquet" }));
     await waitFor(() => expect(save).toHaveBeenCalledTimes(2));
     const second = await readZip(
       new Uint8Array(await (save.mock.calls[1]![0] as Blob).arrayBuffer()),

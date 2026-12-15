@@ -73,9 +73,9 @@ describe("a line card of a system test with trips left out", () => {
       </ChecksProvider>,
     );
     const t2 = screen.getByRole("article", { name: "Line T2" });
-    expect(within(t2).getAllByText("Trips that ran: 7 of 40 planned (18 %), 33 left out")).toHaveLength(1);
+    expect(within(t2).getAllByText("Ran 7 of 40, 18 %, 33 out")).toHaveLength(1);
     const t1 = screen.getByRole("article", { name: "Line T1" });
-    expect(within(t1).getAllByText("None of the 40 planned trips ran")).toHaveLength(1);
+    expect(within(t1).getAllByText("40 planned, none ran")).toHaveLength(1);
     expect(groups.find((g) => g.source === "system-test")?.items.map((i) => i.severity)).toEqual([
       "error",
       "error",
@@ -102,7 +102,7 @@ describe("trips of a system test that could not run", () => {
     expect(g.items).toEqual([
       { severity: "error", text: "S1: 9 of 23 planned trips could not run. The line's report says why." },
       // A run saved before the trips that ran were counted.
-      { severity: "error", text: "T9: 2 trips do not fit" },
+      { severity: "error", text: "T9: 2 trips don't fit" },
     ]);
     rerender(
       <ChecksProvider>

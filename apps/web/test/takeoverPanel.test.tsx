@@ -101,7 +101,7 @@ describe("OSM rail panel", () => {
       />,
     );
     // Line 3 is taken over already: two lines on offer, 2 km, one double track.
-    await screen.findByText("Lines: 2 · 2.0 km · double track: 1");
+    await screen.findByText("2 lines · 2.0 km · 1 double");
     expect(fetchArea).toHaveBeenCalledTimes(1);
     expect(engine.addRailTile).toHaveBeenCalledWith("<osm/>");
     expect(screen.getByText(/speed on 50%, gauge on 0% and power on 50% of the length/)).toBeTruthy();
@@ -111,7 +111,7 @@ describe("OSM rail panel", () => {
     expect(drawn.features).toHaveLength(2);
     // A click on line 2 on the map leaves it out.
     handlers[0]!({ features: [{ properties: { key: lineKey(line(2)) } }] });
-    await screen.findByText("Lines: 1 · 1.0 km · double track: 1");
+    await screen.findByText("1 lines · 1.0 km · 1 double");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "tram" } });
     // Stations and switches come along: the lines run on through junctions, and the plan is counted.
     expect(asked.every((f) => f.through)).toBe(true);
@@ -127,9 +127,9 @@ describe("OSM rail panel", () => {
       expect.objectContaining({ of: 1 }),
     );
     // Without them: tracks only, and lines from junction to junction.
-    fireEvent.click(screen.getByRole("checkbox", { name: "Also take over stations and switches" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Include stations, switches" }));
     await waitFor(() => expect(asked.at(-1)?.through).toBe(false));
-    await screen.findByText("Lines: 1 · 1.0 km · double track: 1");
+    await screen.findByText("1 lines · 1.0 km · 1 double");
     fireEvent.click(screen.getByRole("button", { name: "Take over (1)" }));
     expect(onTakeOver).toHaveBeenLastCalledWith([expect.objectContaining({ ways: [1] })], "tram", null);
     // Unticking a status asks the engine again without it.
@@ -155,17 +155,17 @@ describe("OSM rail panel", () => {
         onTakeOver={() => {}}
       />,
     );
-    await screen.findByText("Lines: 3 · 3.0 km · double track: 0");
+    await screen.findByText("3 lines · 3.0 km · 0 double");
     expect(screen.getByRole("heading", { name: "OSM rail" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Select all" })).toHaveProperty("disabled", true);
     fireEvent.click(screen.getByRole("button", { name: "Unselect all" }));
-    await screen.findByText("Lines: 0 · 0.0 km · double track: 0");
+    await screen.findByText("0 lines · 0.0 km · 0 double");
     expect(
       screen.getAllByRole("checkbox", { name: /^Line \d/ }).every((c) => !(c as HTMLInputElement).checked),
     ).toBe(true);
     expect(screen.getByRole("button", { name: "Unselect all" })).toHaveProperty("disabled", true);
     fireEvent.click(screen.getByRole("button", { name: "Select all" }));
-    await screen.findByText("Lines: 3 · 3.0 km · double track: 0");
+    await screen.findByText("3 lines · 3.0 km · 0 double");
   });
 
   it("says when the project has no import, and tells the editor so its hint says it too (O25)", async () => {

@@ -190,7 +190,7 @@ describe("Auto: the step chooses the depot", () => {
     );
     const f = done.findings.find((x) => x.about === trolley[k]!.name)!;
     expect(f).toMatchObject({ part: "depots", severity: "warning" });
-    expect(f.text).toMatch(/vehicles have no depot: no depot takes this mode/);
+    expect(f.text).toMatch(/vehicles have no depot: mode not served/);
   });
 });
 

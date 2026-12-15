@@ -176,10 +176,10 @@ describe("the player", () => {
   it("says it is loading, then offers play, reset, speed and the time", async () => {
     let done: (r: Replay) => void = () => {};
     const load = () => new Promise<Replay>((ok) => (done = ok));
-    render(<ReplayPlayer load={load} map={null} visuals={visuals} title="Replay on the map" />);
+    render(<ReplayPlayer load={load} map={null} visuals={visuals} title="Map replay" />);
     expect(screen.getByText(/Loading the replay/)).toBeTruthy();
     await act(async () => done(REPLAY));
-    expect(screen.getByRole("heading", { name: "Replay on the map" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Map replay" })).toBeTruthy();
     const slider = screen.getByRole("slider") as HTMLInputElement;
     expect(slider.step).toBe("2");
     expect(slider.min).toBe(String(7 * H));
@@ -235,7 +235,7 @@ describe("the replay's checks", () => {
       </ChecksProvider>,
     );
     const g = groups.find((x) => x.source === "replay")!;
-    expect(g.label).toBe("Replay on the map");
+    expect(g.label).toBe("Map replay");
     expect(g.items.map((i) => [i.severity, i.text, i.detail])).toEqual([
       ["info", "Line 2 3 jumps ahead at 08:00:00.", "Fixed in the replay."],
       [

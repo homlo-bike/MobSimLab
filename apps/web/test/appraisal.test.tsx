@@ -1737,7 +1737,7 @@ describe("appraisal section", () => {
         doc={null}
       />,
     );
-    expect(screen.getByTestId("console-job").textContent).toMatch(/cost tables/);
+    expect(screen.getByTestId("console-job").textContent).toMatch(/Waiting for costs/);
   });
 
   it("shows the results, the sensitivity and the multi-criteria analysis, and saves values", () => {
@@ -1762,7 +1762,7 @@ describe("appraisal section", () => {
     const check = screen.getByRole("region", { name: "Ridership back-check" });
     expect(within(check).getByText("Boardings a weekday")).toBeTruthy();
     expect(within(check).getByText("Weekday linked trips")).toBeTruthy();
-    expect(screen.getByLabelText("Tornado chart of the economic net present value")).toBeTruthy();
+    expect(screen.getByLabelText("ENPV tornado")).toBeTruthy();
     expect(screen.getByText("Construction cost +40 %")).toBeTruthy();
     // The growth scenarios, the core ratio next to the full one and the value for money category.
     expect(screen.getByText("High growth")).toBeTruthy();
@@ -1777,9 +1777,9 @@ describe("appraisal section", () => {
     const settings = screen.getByRole("region", { name: "Appraisal settings" });
     expect(
       within(settings)
-        .getAllByText(/applies to this project's country/)[0]!
-        .closest("tr")!.textContent,
-    ).toMatch(/high-income countries/);
+        .getAllByText(/\bin use\b/)
+        .some((el) => /high-income countries/.test(el.closest("tr")?.textContent ?? "")),
+    ).toBe(true);
     const rate = within(settings).getByLabelText("Social discount rate (real), high-income countries");
     fireEvent.change(rate, { target: { value: "0.02" } });
     fireEvent.blur(rate);

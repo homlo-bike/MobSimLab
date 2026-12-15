@@ -259,7 +259,7 @@ describe("cargo bike tab", () => {
   it("rides the round trip and shows whether it fits in one charge", async () => {
     const { engine } = setup();
     await screen.findByRole("combobox", { name: /Kit/ });
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     const result = await screen.findByRole("region", { name: /trip/i });
     expect(within(result).getByText(/Fits in one charge/)).toBeTruthy();
     expect(within(result).getByText("12.0 km")).toBeTruthy();
@@ -289,7 +289,7 @@ describe("cargo bike tab", () => {
         }),
     );
     setup({ trip } as never);
-    fireEvent.click(await screen.findByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Calculate round trip" }));
     expect(await screen.findByRole("progressbar")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
@@ -299,7 +299,7 @@ describe("cargo bike tab", () => {
 
   it("explains a destination that is too far", async () => {
     setup({ trip: vi.fn(async () => Promise.reject(new TripError("too_far"))) });
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     await waitFor(() => expect(consoleText()).toMatch(/far/i));
   });
 
@@ -309,7 +309,7 @@ describe("cargo bike tab", () => {
     fireEvent.change(field, { target: { value: "1200" } });
     fireEvent.blur(field);
     expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ values: { battery_wh: 1200 } }));
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     await waitFor(() =>
       expect(engine.trip).toHaveBeenCalledWith(
         expect.anything(),
@@ -324,10 +324,10 @@ describe("cargo bike tab", () => {
 
   it("shows the savings in the start point's country", async () => {
     const { engine, economy } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     await screen.findByRole("region", { name: /trip/i });
     fireEvent.click(screen.getByRole("tab", { name: "Savings" }));
-    const section = await screen.findByRole("region", { name: "Savings against a car" });
+    const section = await screen.findByRole("region", { name: "Savings vs car" });
     expect(economy.countryAt).toHaveBeenCalledWith(KOBLENZ);
     expect(engine.savings).toHaveBeenCalledWith(
       { km: 12, whPerKm: 7.5, riderWh: 45, timeS: 2400 },
@@ -339,18 +339,18 @@ describe("cargo bike tab", () => {
     const impact = within(section).getByRole("region", { name: "Climate and health" });
     expect(within(impact).getByText("469 kg less CO₂ a year than by car.")).toBeTruthy();
     expect(within(impact).getByText("176 kcal")).toBeTruthy();
-    expect(within(impact).getByText(/133 % of the 150 minutes/)).toBeTruthy();
+    expect(within(impact).getByText(/133 % of WHO's 150 min\/week/)).toBeTruthy();
   });
 
   it("lists the bike-lane gaps and the secure parkings along the trip", async () => {
     const { engine } = setup();
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     const gaps = await screen.findByRole("region", { name: "Bike lane gaps" });
     // One gap on the way there and one back, both on the Hauptstraße.
     expect(within(gaps).getAllByRole("button", { name: /Hauptstraße/ })).toHaveLength(2);
-    const near = await screen.findByRole("region", { name: "Charging and secure parking" });
+    const near = await screen.findByRole("region", { name: "Charging and parking" });
     expect(await within(near).findByText(/Secure bike parking · Radstation/)).toBeTruthy();
-    expect(within(near).getByText(/0.7 km into the trip, 7 m off the route · 40 places · fee/)).toBeTruthy();
+    expect(within(near).getByText(/0.7 km · 7 m off · 40 places · fee/)).toBeTruthy();
     expect(engine.amenities).toHaveBeenCalledWith([...TRIP_ROUTE, ...TRIP_ROUTE]);
   });
 
@@ -362,7 +362,7 @@ describe("cargo bike tab", () => {
     fireEvent.change(kit, { target: { value: "trike-1800" } });
     expect(onDoc).toHaveBeenLastCalledWith(expect.objectContaining({ kit: "trike-1800", values: {} }));
     expect(screen.getByText(/1800 Wh battery · 40 kg · €4,700/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Calculate the trip there and back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Calculate round trip" }));
     await waitFor(() =>
       expect(engine.trip).toHaveBeenLastCalledWith(
         expect.anything(),

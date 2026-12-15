@@ -969,7 +969,7 @@ describe("Railway editor", () => {
     );
     await waitFor(() => expect(engine).not.toBeNull());
     const log = screen.getByRole("log");
-    await waitFor(() => expect(within(log).getByText("Starting the railway engine…")).toBeTruthy());
+    await waitFor(() => expect(within(log).getByText("Starting engine…")).toBeTruthy());
     // The tool opens with Select and move in hand.
     const hint =
       "Click a station, track, switch or signal to edit it. Drag stations and track points; drag a switch or signal along its track.";
@@ -1021,7 +1021,7 @@ describe("Railway editor", () => {
         />
       </PlannedModesProvider>,
     );
-    const mode = (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    const mode = (await screen.findByLabelText("New-track mode")) as HTMLSelectElement;
     expect(mode.value).toBe("tram");
   });
 
@@ -1041,8 +1041,7 @@ describe("Railway editor", () => {
         />
       </PlannedModesProvider>
     );
-    const mode = async () =>
-      (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    const mode = async () => (await screen.findByLabelText("New-track mode")) as HTMLSelectElement;
     const { rerender } = render(editor(1, null));
     fireEvent.click(await screen.findByRole("button", { name: /^Station/ }));
     expect((await mode()).value).toBe("tram");
@@ -1100,7 +1099,7 @@ describe("Railway editor", () => {
       </PlannedModesProvider>
     );
     const { rerender } = render(editor(["bus", "tram"]));
-    const mode = (await screen.findByLabelText("Mode for new stations and tracks")) as HTMLSelectElement;
+    const mode = (await screen.findByLabelText("New-track mode")) as HTMLSelectElement;
     expect(mode.value).toBe("tram");
     rerender(editor(["regional_rail"]));
     await waitFor(() => expect(mode.value).toBe("regional_rail"));
@@ -1921,18 +1920,18 @@ describe("Railway editor", () => {
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     const list = await screen.findByRole("list", { name: "Switches" });
     fireEvent.click(within(list).getAllByRole("button")[0]!);
-    expect(screen.getByRole("button", { name: "Back to the network" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
     // Picking a tool that places something puts the selected element down and shows the tool's settings (#328).
     fireEvent.keyDown(window, { key: "x" });
     expect(screen.getByRole("button", { name: /Crossover/ }).getAttribute("aria-pressed")).toBe("true");
-    expect(screen.queryByRole("button", { name: "Back to the network" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     expect(screen.getByText("New crossover")).toBeTruthy();
   });
 
   it("places one turnout by default, also on double track", async () => {
     await opened({ mode: "regional_rail" });
     fireEvent.keyDown(window, { key: "b" });
-    const box = screen.getByRole("checkbox", { name: "Double junction on double track" }) as HTMLInputElement;
+    const box = screen.getByRole("checkbox", { name: "Double junction" }) as HTMLInputElement;
     expect(box.checked).toBe(false);
   });
 
@@ -1940,9 +1939,9 @@ describe("Railway editor", () => {
     const { handlers } = await opened();
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
     await screen.findByDisplayValue("Riverside");
-    expect(screen.getByRole("button", { name: "Back to the network" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Back" })).toBeTruthy();
     fireEvent.keyDown(window, { key: "t" });
-    expect(screen.queryByRole("button", { name: "Back to the network" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     expect(screen.getByText("New track")).toBeTruthy();
   });
 
@@ -1950,7 +1949,7 @@ describe("Railway editor", () => {
     const { handlers, engine } = await opened({ mode: "regional_rail" });
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     expect(screen.getByText(/Signals · [1-9]/)).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /Reset to generated/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Reset signals/ })).toBeNull();
     fireEvent.keyDown(window, { key: "g" });
     expect(screen.getByRole("button", { name: /Signal/ }).getAttribute("aria-pressed")).toBe("true");
     // A point on the first track of the example.
@@ -1963,12 +1962,12 @@ describe("Railway editor", () => {
     fireEvent.keyDown(window, { key: "f" });
     // The network's signal list, with its reset, shows once the signal is put down again and "Select and move"
     // is the tool.
-    fireEvent.click(screen.getByRole("button", { name: "Back to the network" }));
-    expect(screen.queryByRole("button", { name: /Reset to generated/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.queryByRole("button", { name: /Reset signals/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Reset to generated/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Reset signals/ }));
     expect(consoleText()).toMatch(/reset/);
-    await waitFor(() => expect(screen.queryByRole("button", { name: /Reset to generated/ })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Reset signals/ })).toBeNull());
   });
 
   it("keeps what is drawn in its own railway system when the mode for new elements changes", async () => {
@@ -2123,7 +2122,7 @@ describe("Railway editor", () => {
     expect(a!.tracks).toBe(1);
     // Nothing was drawn, so the drawing sits where the file is.
     expect(saved.origin[0]).toBeCloseTo(ORIGIN[0] + 0.215, 6);
-    expect(await screen.findByText("Imported. Tracks: 2. Corner points: 8 of 8 in the file.")).toBeTruthy();
+    expect(await screen.findByText("Imported 2 tracks, 8 of 8 points.")).toBeTruthy();
   });
 
   it("imports a LandXML alignment with its curve and profile as a track (#291)", async () => {
@@ -2166,11 +2165,7 @@ describe("Railway editor", () => {
     expect(tr.points[0]!.transition_m).toBe(0);
     expect(tr.design_profile?.pvis.map((p) => p.z_m)).toEqual([50, 53, 50]);
     expect(tr.design_profile?.pvis[1]!.curve_m).toBeCloseTo(100, 0);
-    expect(
-      await screen.findByText(
-        "Imported from EPSG:32632. Tracks: 1. Left out (station tracks, alignments without plan geometry): 0.",
-      ),
-    ).toBeTruthy();
+    expect(await screen.findByText("Imported 1 tracks from EPSG:32632; 0 skipped.")).toBeTruthy();
   });
 
   it("says why a LandXML file without a grid is not imported (#291)", async () => {
@@ -2308,7 +2303,7 @@ describe("Railway editor", () => {
     expect(screen.getByText("Short turns")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Add short turn" })).toBeNull();
     // The line's own turnaround and recovery margin; the project's until it sets them (B047).
-    const turn = screen.getByLabelText("Shortest turnaround at the ends") as HTMLInputElement;
+    const turn = screen.getByLabelText("Min turnaround") as HTMLInputElement;
     const recovery = screen.getByLabelText("Recovery margin") as HTMLInputElement;
     expect(Number(turn.value)).toBeGreaterThan(0);
     expect(Number(recovery.value)).toBeGreaterThan(0);
@@ -2335,9 +2330,7 @@ describe("Railway editor", () => {
     // Without ground heights, publishing stops and says why instead of planning on flat ground.
     fireEvent.click(screen.getByRole("button", { name: "Publish timetable" }));
     await waitFor(() =>
-      expect(consoleText()).toMatch(
-        /Ground heights did not load: terrain source offline\. The timetable was not published/,
-      ),
+      expect(consoleText()).toMatch(/Ground heights failed: terrain source offline\. Not published/),
     );
     expect(screen.queryByTestId("lines-published")).toBeNull();
     expect(onPublish).toHaveBeenCalledWith(null);
@@ -2350,7 +2343,7 @@ describe("Railway editor", () => {
     // takes longer than the default one second.
     const done = await screen.findByTestId("lines-published", {}, { timeout: 15_000 });
     expect(engine!.missingTerrainTiles!()).toEqual([]);
-    expect(done.textContent).toMatch(/Published 1 line · \d+ of \d+ planned trips? runs?/);
+    expect(done.textContent).toMatch(/Published 1 line · \d+\/\d+ trips run/);
     // The outcome is announced in one box, and the progress bar is gone.
     expect(done.getAttribute("role")).toBe("status");
     await waitFor(() => expect(screen.queryByRole("progressbar", { name: "Publish timetable" })).toBeNull());
@@ -2722,7 +2715,7 @@ describe("Railway editor", () => {
       ).toContainEqual([
         "warning",
         "S1 1 + S1 2 run into each other at 08:00:30.",
-        "Replay on the map · Not fixed: the replay still shows it.",
+        "Map replay · Not fixed: the replay still shows it.",
       ]),
     );
     // A street line's finding is not the railway's.
@@ -2755,7 +2748,7 @@ describe("Railway editor", () => {
     await waitFor(() => expect(onDocChange).toHaveBeenLastCalledWith(saved));
     fireEvent.click(screen.getByRole("button", { name: /Select and move/ }));
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
-    fireEvent.click(await screen.findByRole("button", { name: "Add a single-track stretch" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Add single track" }));
     const doc = () => onDocChange.mock.lastCall![0] as Network;
     await waitFor(() => expect(doc().tracks[0]!.single).toHaveLength(1));
     const [a, b] = doc().tracks[0]!.single![0]!;

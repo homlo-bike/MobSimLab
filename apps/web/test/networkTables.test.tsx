@@ -389,11 +389,11 @@ describe("network tables", () => {
     const service = await screen.findByRole("region", { name: "Service and fleet per line" });
     await waitFor(() =>
       expect(service.textContent).toMatch(
-        /No service figures: Ground heights did not load: Failed to fetch\. Without them the trains would run as if the line were flat, so no service was planned/,
+        /No service figures: Ground heights failed: Failed to fetch\. No service planned/,
       ),
     );
     expect(screen.getByRole("region", { name: "Railway" }).textContent).toMatch(
-      /Ground heights did not load: Failed to fetch/,
+      /Ground heights failed: Failed to fetch/,
     );
   });
 
