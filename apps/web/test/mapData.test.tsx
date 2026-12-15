@@ -295,6 +295,19 @@ describe("Map data panel", () => {
     expect((screen.getByLabelText("Get the data from") as HTMLSelectElement).value).toBe("upload");
   });
 
+  it("stops looking up regions and says why when the planner picks Geofabrik and it cannot be reached", async () => {
+    const api = fakeApi(status());
+    api.regions = vi.fn(async () => {
+      throw new Error("Geofabrik (download.geofabrik.de) cannot be reached from this server (ECONNREFUSED).");
+    });
+    render(withConsole(<MapDataPanel api={api} />));
+    fireEvent.change(await screen.findByLabelText("Get the data from"), { target: { value: "geofabrik" } });
+    await waitFor(() => expect(consoleText()).toMatch(/cannot be reached from this server \(ECONNREFUSED\)/));
+    expect(screen.queryByText("Looking up regions…")).toBeNull();
+    expect(screen.queryByText("No Geofabrik region holds the whole area.")).toBeNull();
+    expect((screen.getAllByRole("button", { name: "Import" })[0] as HTMLButtonElement).disabled).toBe(true);
+  });
+
   it("starts the elevation import and hides imports from viewers", async () => {
     const api = fakeApi(status());
     renderWithJobs(<MapDataPanel api={api} />);

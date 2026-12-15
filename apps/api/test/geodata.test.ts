@@ -3,19 +3,20 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { HttpException } from "@nestjs/common";
 import {
   GeofabrikClient,
+  GeofabrikError,
   mirrorFolders,
   parseListing,
   regionsCovering,
   regionsHolding,
 } from "../src/gateway/geofabrik.client";
-import { extractVia } from "../src/geodata/geodata.service";
+import { extractVia, GeodataService } from "../src/geodata/geodata.service";
 import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { cutTiles, decodeValues, encodeValues, sample, tileBounds } from "../src/geodata/dem-tiles";
 import { DemUploadError, resampleDem } from "../src/geodata/dem-upload";
 import { clipTo, GeodataReader, holds, railKind, toElement } from "../src/geodata/geodata-reader";
-import type { GeodataService } from "../src/geodata/geodata.service";
 import type { ProjectDataCache } from "../src/projects/data-cache";
 import type { Database } from "../src/db/database";
 import { bufferReader } from "../src/population/geotiff";
@@ -229,6 +230,30 @@ describe("Geofabrik regions", () => {
     await expect(client.regions([6.9, 50.8, 7.1, 50.9])).rejects.toThrow(
       /download\.geofabrik\.de\) cannot be reached from this server \(ECONNREFUSED\)\. Check the server's network/,
     );
+  });
+
+  it("answers an import with Geofabrik's reason and status when it cannot be reached, not a 500", async () => {
+    const unreachable = new GeofabrikError(
+      "Geofabrik (download.geofabrik.de) cannot be reached from this server (ECONNREFUSED).",
+      503,
+    );
+    const service = Object.assign(Object.create(GeodataService.prototype) as GeodataService, {
+      geofabrik: {
+        regions: vi.fn(async () => {
+          throw unreachable;
+        }),
+      },
+    }) as unknown as { regionsFor: (p: { name: string; ring: [number, number][] }[]) => Promise<unknown> };
+    const ring: [number, number][] = [
+      [6.9, 50.8],
+      [7.1, 50.8],
+      [7.1, 50.9],
+      [6.9, 50.8],
+    ];
+    const e = (await service.regionsFor([{ name: "Area", ring }]).catch((x: unknown) => x)) as HttpException;
+    expect(e).toBeInstanceOf(HttpException);
+    expect(e.getStatus()).toBe(503);
+    expect(e.message).toBe(unreachable.message);
   });
 });
 

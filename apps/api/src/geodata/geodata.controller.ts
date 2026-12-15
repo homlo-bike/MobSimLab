@@ -6,7 +6,6 @@ import {
   ForbiddenException,
   Get,
   HttpCode,
-  HttpException,
   Param,
   Post,
   Query,
@@ -14,7 +13,6 @@ import {
 } from "@nestjs/common";
 import { z } from "zod";
 import { type MslRequest, SessionService } from "../auth/session.service";
-import { GeofabrikError } from "../gateway/geofabrik.client";
 import { Requires } from "../iam/requires";
 import type { ProjectActor } from "../projects/projects.service";
 import { GeodataService } from "./geodata.service";
@@ -77,12 +75,7 @@ export class GeodataController {
   })
   @Requires("projects.read")
   async regions(@Param("id") id: string, @Req() req: MslRequest) {
-    try {
-      return { regions: await this.geodata.regions(this.actor(req), parse(uuid, id)) };
-    } catch (e) {
-      if (e instanceof GeofabrikError) throw new HttpException(e.message, e.status);
-      throw e;
-    }
+    return { regions: await this.geodata.regions(this.actor(req), parse(uuid, id)) };
   }
 
   /** Purpose: start an OpenStreetMap import. Body: `{ method: "overpass" | "geofabrik", region?, planned? }`. */
