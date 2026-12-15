@@ -114,7 +114,8 @@ function lineTrack(
     lead_start_m: 30,
     lead_end_m: 30,
     ...(m !== doc.mode ? { mode: m } : {}),
-    existing_track: "keep",
+    // An abandoned railway comes in as abandoned track: drawn, with no trains, checks or cost.
+    existing_track: l.status === "abandoned" ? "abandoned" : "keep",
     osm_ways: l.ways,
     osm_source: {
       nodes: l.nodes,
@@ -136,7 +137,7 @@ function lineTrack(
  * Inputs: the drawing, the lines, the mode for all of them (null: each line's mode proposed from OSM) and the day
  * (YYYY-MM-DD), and the project's OSM import they come from (null: not known). Output: the new drawing and the new
  * tracks' ids. Each line becomes one track between free ends with its fitted corners and radii, single or double,
- * its power from OSM, sidings and yards as storage tracks; it keeps its OSM ways, nodes, status, what was guessed,
+ * its power from OSM, sidings and yards as storage tracks, abandoned lines as abandoned track; it keeps its OSM ways, nodes, status, what was guessed,
  * how far the fit lies from OSM, and the marks of its ways and their neighbours for a later OSM import.
  */
 export function takeOver(

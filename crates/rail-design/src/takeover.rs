@@ -270,7 +270,8 @@ fn leaving(p: &Piece, at_end: bool) -> P2 {
 
 /// Purpose: chain pieces end to end through nodes where exactly two piece ends meet and both are
 /// the same kind of railway (also where the status or service changes there, as long as the line
-/// runs straight on, under 45°, even at a buffer stop: alpha retest 10 Dec, where each such node
+/// runs straight on, under 45°, and neither or both are abandoned, even at a buffer stop: alpha
+/// retest 10 Dec, where each such node
 /// left two tracks that were not joined; ends at separate nodes on one spot count as one node);
 /// with `through`, also through junctions: there the two ends of the
 /// same kind that turn least (under 45°) carry on, then the next two, and the rest end there.
@@ -326,12 +327,16 @@ fn chains(
                 -leaving(&ps[x.0], x.1).dot(leaving(&ps[y.0], y.1))
                     > std::f64::consts::FRAC_PI_4.cos()
             };
-            // Across a buffer stop too, where a way in use ends and an abandoned one carries on
-            // (Homlo, 14 Dec, O24): one track, not two free ends on one point.
+            // Across a buffer stop too (Homlo, 14 Dec, O24): one track, not two free ends on one
+            // point. But never from track there into abandoned track: the line takes one status,
+            // and an abandoned stretch taken over as track in use ran trains on track that is gone
+            // (Syria test, 15 Dec); abandoned track is now a track of its own, out of the checks.
             let _ = buffer_stops;
+            let (rx, ry) = (&rails[ps[x.0].rail], &rails[ps[y.0].rail]);
             if same(&x, &y)
                 || (x.0 != y.0
-                    && rails[ps[x.0].rail].kind == rails[ps[y.0].rail].kind
+                    && rx.kind == ry.kind
+                    && (rx.status == "abandoned") == (ry.status == "abandoned")
                     && straight_on())
             {
                 pair.insert(here[0], here[1]);
@@ -1276,9 +1281,9 @@ mod tests {
     #[test]
     fn ways_meeting_end_to_end_with_another_status_make_one_line_unless_they_turn() {
         let tm = LocalTm::new(O[0], O[1]);
-        // 800 m in use and 300 m abandoned, straight on: one line, in use as most of it is.
+        // 800 m in use and 300 m disused, straight on: one line, in use as most of it is.
         let mut old = way(2, 101, &[(800.0, 0.0), (1100.0, 0.0)], &tm);
-        old.status = "abandoned".into();
+        old.status = "disused".into();
         let rails = vec![way(1, 100, &[(0.0, 0.0), (800.0, 0.0)], &tm), old.clone()];
         let all = lines(&rails, &tm, &[], &Filter::default());
         assert_eq!(all.len(), 1, "{all:#?}");
@@ -1299,9 +1304,33 @@ mod tests {
         assert_eq!(lines(&two, &tm, &[], &Filter::default()).len(), 1);
         // So does a sharp turn.
         let mut bent = way(2, 101, &[(800.0, 0.0), (900.0, 300.0)], &tm);
-        bent.status = "abandoned".into();
-        let rails = vec![rails[0].clone(), bent];
-        assert_eq!(lines(&rails, &tm, &[], &Filter::default()).len(), 2);
+        bent.status = "disused".into();
+        let two = vec![rails[0].clone(), bent];
+        assert_eq!(lines(&two, &tm, &[], &Filter::default()).len(), 2);
+        // An abandoned way carrying on straight is a line of its own, with its own status,
+        // whichever is longer.
+        let mut gone = way(2, 101, &[(800.0, 0.0), (3000.0, 0.0)], &tm);
+        gone.status = "abandoned".into();
+        let rails = vec![rails[0].clone(), gone];
+        let mut parts: Vec<(Vec<i64>, String)> = lines(&rails, &tm, &[], &Filter::default())
+            .into_iter()
+            .map(|l| (l.ways, l.status))
+            .collect();
+        parts.sort();
+        assert_eq!(
+            parts,
+            vec![
+                (vec![1], "active".to_string()),
+                (vec![2], "abandoned".to_string())
+            ]
+        );
+        // So do two abandoned ways meeting straight on.
+        let mut more = way(3, 201, &[(3000.0, 0.0), (4000.0, 0.0)], &tm);
+        more.nodes[0] = rails[1].nodes[rails[1].nodes.len() - 1];
+        more.status = "abandoned".into();
+        let all = lines(&[rails[1].clone(), more], &tm, &[], &Filter::default());
+        assert_eq!(all.len(), 1, "{all:#?}");
+        assert_eq!(all[0].status, "abandoned");
     }
 
     #[test]
