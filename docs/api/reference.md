@@ -509,19 +509,13 @@ Answer `200` (application/json): OK.
 
 Accept a proposal: its parts are saved as the user's change
 
-With conflicts and no `force` nothing is saved.
+A part saved since the agent started from it gets only the agent's changes, merged onto it. When the agent and the later saves changed the same places, nothing is saved and `conflicts` names them.
 
 Who may call it: Owners, Admins and Users.
 
 | Parameter | In | Type | Required | About |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
-
-Body (JSON):
-
-| Field | Type | Required | About |
-| --- | --- | --- | --- |
-| `force` | boolean | no |  |
 
 Answer `200` (application/json): `{ saved, conflicts }`.
 
