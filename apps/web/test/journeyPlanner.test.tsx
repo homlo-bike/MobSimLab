@@ -384,7 +384,7 @@ describe("JourneyPlanner panel", () => {
     // Clear starts over with A.
     fireEvent.click(screen.getByRole("button", { name: "Clear" }));
     expect(screen.getByRole("button", { name: "A: Click the map…" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "B: Pick on the map" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "B: Pick on map" })).toBeTruthy();
     // Pressing A again while it waits for its click keeps it waiting, so the next map click sets it.
     fireEvent.click(screen.getByRole("button", { name: "A: Click the map…" }));
     expect(screen.getByRole("button", { name: "A: Click the map…" })).toBeTruthy();
@@ -510,7 +510,7 @@ describe("JourneyPlanner panel", () => {
     render(<JourneyPlanner map={null} loadPlanner={loader} railLines={published} />);
     await waitFor(() => expect(calls.length).toBe(1));
     expect(calls[0]!.timetable.trips.map((t) => t.trip_id)).toEqual(["lines:S1-0-000"]);
-    const toggle = screen.getByRole("checkbox", { name: /Rail lines from the railway tool: S1 · 1 trips/ });
+    const toggle = screen.getByRole("checkbox", { name: /Rail: S1 · 1 trips/ });
     fireEvent.click(toggle);
     expect(screen.getByText(/No timetable yet/)).toBeTruthy();
   });
@@ -616,7 +616,7 @@ describe("JourneyPlanner panel", () => {
     expect(walks.access[0]).toMatchObject({ distance_m: 640, duration_s: 512 });
     expect(tiles).toHaveBeenCalled();
     expect(added.length).toBe(tiles.mock.calls.length);
-    expect(screen.getByText(/Walks from A and to B follow the streets/)).toBeTruthy();
+    expect(screen.getByText(/Walks follow the streets/)).toBeTruthy();
     // The map draws the walk to the first stop along its path, once it is redrawn with the walks (a moment after the
     // planner's answer with them, so on a slow machine the last drawing may not have them yet).
     const stopId = walks.access[0]!.stop_id;
@@ -809,10 +809,10 @@ describe("JourneyPlanner panel", () => {
     // Step-free journeys only: the planner is compiled again with that setting.
     fireEvent.click(screen.getByLabelText("Step-free journeys only"));
     await waitFor(() => expect(calls.at(-1)!.settings?.step_free).toBe(true));
-    expect(screen.getByText(/A stop with nothing recorded counts as not step-free/)).toBeTruthy();
+    expect(screen.getByText(/unrecorded counts as not/)).toBeTruthy();
 
     // By car: the drive from A goes to the park and ride station along the streets open to cars.
-    fireEvent.change(screen.getByLabelText("To the first station"), { target: { value: "car" } });
+    fireEvent.change(screen.getByLabelText("To first station"), { target: { value: "car" } });
     fireEvent.click(screen.getByRole("button", { name: /^A: / }));
     act(() => map.click(offset([10, 50], -2600, -300)));
     act(() => map.click(offset([10, 50], 300, 1650)));
@@ -831,6 +831,6 @@ describe("JourneyPlanner panel", () => {
 
     // One ticket at the flat fare, in the project's currency.
     await waitFor(() => expect(screen.getByTestId("fare").textContent).toContain("€1.60"));
-    expect(screen.getByTestId("fare").textContent).toContain("changes free");
+    expect(screen.getByTestId("fare").textContent).toContain("flat");
   });
 });

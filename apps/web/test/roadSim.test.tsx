@@ -363,7 +363,7 @@ describe("road results: cars and conflicts", () => {
     expect(rows[1]!.textContent).toContain("1520");
     expect(rows[1]!.textContent).toContain("311");
     expect(within(rows[2]!).getByRole("rowheader").textContent).toBe("Baghdad Street");
-    expect(screen.getByText(/PC petrol Euro-4 car/)).toBeTruthy();
+    expect(screen.getByText(/PC petrol Euro-4 \(HBEFA/)).toBeTruthy();
   });
 
   it("lists the conflicts by kind and place, and shows a place on the map", () => {

@@ -226,7 +226,7 @@ describe("corridor results", () => {
     const first = within(lights!).getByRole("row", { name: /First/ });
     expect(first.textContent).toMatch(/15\.0\s?s → 8\.0\s?s/);
     expect(first.textContent).toMatch(/25\.0\s?s → 30\.0\s?s/);
-    expect(within(lights!).getByRole("row", { name: /Last/ }).textContent).toContain("Keeps its own program");
+    expect(within(lights!).getByRole("row", { name: /Last/ }).textContent).toContain("Own program");
     expect(screen.getByRole("img", { name: /Main Street/ })).toBeTruthy();
   });
 

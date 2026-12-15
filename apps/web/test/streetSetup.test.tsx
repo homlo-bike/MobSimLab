@@ -424,7 +424,7 @@ describe("Street setup editor", () => {
     // A template: bus lanes in the middle behind kerbs, so buses are not held up.
     fireEvent.click(screen.getByRole("button", { name: "Centre bus lanes" }));
     expect(within(form).getByText(/Separated bus lane/)).toBeTruthy();
-    const strip = screen.getByRole("listbox", { name: "Sections, left to right" });
+    const strip = screen.getByRole("listbox", { name: "Sections, left → right" });
     expect(within(strip).getAllByRole("option")).toHaveLength(11);
 
     // Add a section after the first one and make it a tram lane both ways: a tram in its own lane.
@@ -451,7 +451,7 @@ describe("Street setup editor", () => {
     expect((onChange.mock.lastCall![0][0] as StreetSetup).sections).toHaveLength(11);
 
     // Trams and people only: no cars and no buses on the street.
-    fireEvent.click(screen.getByRole("button", { name: "Trams and people only" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trams and people" }));
     expect(within(form).getByText(/No lane for cars/)).toBeTruthy();
     expect(within(form).getByText(/No lane lets buses in/)).toBeTruthy();
     expect(screen.queryByRole("group", { name: "Traffic at peak" })).toBeNull();
@@ -647,7 +647,7 @@ describe("Street setup editor", () => {
     tapJunction("1");
     expect(screen.queryByRole("group", { name: "Traffic control" })).toBeNull();
     tapJunction("2");
-    expect(screen.getByText("OpenStreetMap: no traffic lights or stop signs")).toBeTruthy();
+    expect(screen.getByText("OSM: no control")).toBeTruthy();
 
     // A click on another junction adds it: one choice for both.
     tapJunction("1");
@@ -669,9 +669,7 @@ describe("Street setup editor", () => {
     expect(within(control).getByRole("button", { name: "All-way stop", pressed: true })).toBeTruthy();
     expect(screen.getByText("Junctions set up · 2")).toBeTruthy();
     // Different settings: no choice is marked until one is made for all.
-    fireEvent.click(
-      within(panel).getByRole("button", { name: "Take High Street / Back Lane out of the selection" }),
-    );
+    fireEvent.click(within(panel).getByRole("button", { name: "Deselect High Street / Back Lane" }));
     fireEvent.click(screen.getByRole("button", { name: "Traffic lights", pressed: false }));
     tapJunction("1", true);
     const mixed = screen.getByRole("region", { name: "Junctions selected: 2" });
@@ -689,9 +687,7 @@ describe("Street setup editor", () => {
     ).toHaveProperty("disabled", false);
 
     // Take one out of the selection; back to the panel of one junction.
-    fireEvent.click(
-      within(mixed).getByRole("button", { name: "Take High Street / Back Lane out of the selection" }),
-    );
+    fireEvent.click(within(mixed).getByRole("button", { name: "Deselect High Street / Back Lane" }));
     expect(screen.getByRole("region", { name: "Junction" })).toBeTruthy();
     expect(
       within(screen.getByRole("group", { name: "Pedestrian crossings" })).getByRole("button", {
@@ -857,8 +853,8 @@ describe("Street setup editor", () => {
     tap(200);
     const panel = screen.getByRole("region", { name: "Streets selected: 2" });
     // Only what they share: no cross-section of one street.
-    expect(screen.queryByRole("listbox", { name: "Sections, left to right" })).toBeNull();
-    fireEvent.click(within(panel).getByRole("button", { name: "Use the layout of High Street for all" }));
+    expect(screen.queryByRole("listbox", { name: "Sections, left → right" })).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Copy High Street layout" }));
     let last = onChange.mock.lastCall![0] as StreetSetup[];
     expect(last.find((s) => s.way === 200)?.sections).toEqual(sections);
     // Peak traffic differs until it is typed once for both.
@@ -886,7 +882,7 @@ describe("Street setup editor", () => {
       dispose: () => {},
     };
     render(withConsole(<Harness map={map} onChange={() => {}} loadLanes={async () => engine} />));
-    expect(await screen.findByText(/The lanes could not be drawn/)).toBeTruthy();
+    expect(await screen.findByText(/Lanes failed/)).toBeTruthy();
     // The street lines stay at every zoom.
     expect(setLayerZoomRange).toHaveBeenCalledWith("st-streets", 13, 24);
   });
@@ -961,14 +957,14 @@ describe("Street setup changes that re-route saved bus lines", () => {
       }),
     );
     expect(onChange).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Trams and people only" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trams and people" }));
     const ask = screen.getByRole("alertdialog", { name: /sends saved bus lines round a street/ });
-    expect(within(ask).getByText("Line 12 no longer drives along High Street")).toBeTruthy();
+    expect(within(ask).getByText("Line 12 no longer on High Street")).toBeTruthy();
     expect(onChange).toHaveBeenCalledTimes(1);
     fireEvent.click(within(ask).getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(onChange).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Trams and people only" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trams and people" }));
     fireEvent.click(screen.getByRole("button", { name: "Save anyway" }));
     expect(onChange).toHaveBeenCalledTimes(2);
     expect((onChange.mock.lastCall![0][0] as StreetSetup).sections).toHaveLength(6);

@@ -31,8 +31,7 @@ const metro = (): Network =>
 /** Ground rising 10 % to the east (1° of longitude is about 70 km at 50.9° N): too steep for the metro. */
 const steep: HeightsFetcher = async (pts) => pts.map(([lon]) => 100 + 0.1 * (lon - ORIGIN[0]) * 70_200);
 const offline: HeightsFetcher = () => Promise.reject(new Error("offline"));
-const REFUSED =
-  "Ground heights did not load: offline. Without them the trains would run as if the line were flat, so no service was planned.";
+const REFUSED = "Ground heights failed: offline. No service planned; try again later.";
 
 describe("building a railway with its terrain heights", () => {
   it("loads every tile before trains are planned, so they stall where the ground is too steep", async () => {
