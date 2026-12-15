@@ -26,11 +26,12 @@ export const CHECK_PARTS = [
   "signals",
   "diamonds",
   "yards",
+  "level_crossings",
 ] as const;
 export type CheckPart = (typeof CHECK_PARTS)[number];
-/** Most switches, signals, diamond crossings or yards one check_railway answer gives of each. */
+/** Most switches, signals, diamond crossings, yards or level crossings one check_railway answer gives of each. */
 export const MAX_CHECK_PIECE = 500;
-const DRAWN = ["switches", "signals", "diamonds", "yards"] as const;
+const DRAWN = ["switches", "signals", "diamonds", "yards", "level_crossings"] as const;
 
 /**
  * Purpose: the parts of the railway's checks an agent asked for, with the drawn elements from position `from` on
@@ -66,6 +67,9 @@ export function railwayCheckPiece(
       : {}),
     ...(want.has("line_problems") ? { line_problems: r.line_problems } : {}),
     ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
+    ...(r.streets
+      ? { streets: `checked without some streets, so level crossings may be missing: ${r.streets}` }
+      : {}),
     ...(Object.keys(catalogue).length ? { catalogue } : {}),
     ...(paged && Object.keys(totals).length ? { totals, from } : {}),
     ...(more ? { next_from: from + a.count! } : {}),
@@ -466,7 +470,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       ...(r.truncated ? { findings_truncated: true } : {}),
       line_problems: r.line_problems,
       ...(r.terrain ? { terrain: `checked without ground heights: ${r.terrain}` } : {}),
-      note: "Saved and built by the railway tool's engine; findings are its Checks, errors first. Everyone with the project open sees the change; it is in the project's audit trail.",
+      note: "Saved and built by the railway tool's engine; findings are its Checks, errors first, without the level crossings with streets (check_railway gives those). Everyone with the project open sees the change; it is in the project's audit trail.",
     };
   };
   /** The arguments of a tool without the project and version, as the change the bundle takes. */
@@ -479,12 +483,16 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Check railway",
       description:
         "The railway tool's checks of a project's saved railway, as its Checks list shows them: the railway built " +
-        "with its terrain heights, its errors and warnings (curves, gradients, platforms, turnbacks, crossings…) with " +
-        "the station, track or switch each is about, its size, and the service lines the timetables cannot run yet. " +
-        "Its catalogue lists what the tool builds with (turnouts, slip elements, trains of the vehicles the project " +
-        "uses) and the switches, signals, diamond crossings and yards drawn, with their ids. A large railway's " +
-        "answer is long: name the parts to give with parts (the summary always comes), and read the switches, " +
-        "signals, diamond crossings and yards drawn in pieces with from and count, which give the totals and next_from.",
+        "with its terrain heights and the OpenStreetMap streets under it, its errors and warnings (curves, gradients, " +
+        "platforms, turnbacks, crossings, level crossings…) with the station, track or switch each is about, its " +
+        "size, and the service lines the timetables cannot run yet. Its catalogue lists what the tool builds with " +
+        "(turnouts, slip elements, trains of the vehicles the project uses), the switches, signals, diamond crossings " +
+        "and yards drawn, with their ids, and the level crossings: where street-level track crosses an OSM street or " +
+        "path, which the tool finds from the streets itself (they are not drawn), with the street, its OSM highway " +
+        "class, the protection (barriers, traffic_signals, path_gates, marked) and whether it needs special safety " +
+        "measures. A large railway's answer is long: name the parts to give with parts (the summary always comes), " +
+        "and read the switches, signals, diamond crossings, yards and level crossings in pieces with from and count, " +
+        "which give the totals and next_from.",
       inputSchema: {
         project_id: projectId,
         parts: z
@@ -493,7 +501,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .optional()
           .describe(
             "the parts to give besides the summary: findings, line_problems, builds_with (turnouts, slip elements, " +
-              "trains), switches, signals, diamonds, yards; default all",
+              "trains), switches, signals, diamonds, yards, level_crossings; default all",
           ),
         from: z
           .number()
@@ -501,7 +509,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
           .min(0)
           .optional()
           .describe(
-            "the position of the first switch, signal, diamond crossing and yard to give (default 0)",
+            "the position of the first switch, signal, diamond crossing, yard and level crossing to give (default 0)",
           ),
         count: z
           .number()

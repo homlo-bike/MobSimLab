@@ -209,6 +209,7 @@ import {
   type StreetLayoutRead,
 } from "./streetLayout";
 import {
+  MAX_FINDINGS,
   type RailArea,
   type RailEditAsk,
   type RailEditDone,
@@ -1934,7 +1935,7 @@ export async function calendarRun(
   areaCountry: string | null,
   demandRun: DemandRunIn | null,
   ask: CalendarRunAsk,
-  api: CostApi & BenefitsApi,
+  api: CostApi & BenefitsApi & StreetTileApi,
 ): Promise<CalendarRunBuilt> {
   const tables = await networkTables(docs, plugins, areaCountry, demandRun, api);
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
@@ -2016,7 +2017,12 @@ export async function calendarRun(
       let switches = 0;
       let cannotRun: string[] = [];
       if (drawnProblem(railway) === null) {
-        const built = await buildDrawnNetwork(railway, loadRailEngine, heights, values, cal);
+        // With the streets under it, so the trains close the streets at its level crossings (as the railway tool finds them).
+        const built = await buildDrawnNetwork(railway, loadRailEngine, heights, values, cal, {
+          fetch: (x, y) => api.streetTile(x, y),
+          failed: (why) =>
+            notes.push(`the run has no level crossings where some streets did not load (${why})`),
+        });
         if (built === "errors")
           return out("the railway drawing has errors: fix them in the Create tab first");
         if (typeof built !== "string") {
@@ -2633,19 +2639,26 @@ export async function depotEdit(
 }
 
 /**
- * Purpose: the railway tool's checks of the project's saved railway, for an agent. Output: null without a railway.
+ * Purpose: the railway tool's checks of the project's saved railway, for an agent, built with the streets under
+ * it as the railway tool builds it, so its level crossings are there. Output: null without a railway.
  * Throws when the rail engine was not loaded.
  */
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi>,
+  api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
 ): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
-      railwayCheck((docs.railway ?? null) as Network | null, prefs, railHeights(api)),
+      railwayCheck(
+        (docs.railway ?? null) as Network | null,
+        prefs,
+        railHeights(api),
+        MAX_FINDINGS,
+        api.streetTile ? (x, y) => api.streetTile!(x, y) : undefined,
+      ),
     ),
   );
 }
@@ -2717,6 +2730,7 @@ export async function designChecks(
             prefs,
             (p) => api.heights(p),
             Infinity,
+            (x, y) => api.streetTile(x, y),
           );
           if (!r) return null;
           return {
@@ -2729,6 +2743,9 @@ export async function designChecks(
             notes: [
               ...r.line_problems.map((p) => `railway service line ${p.line}: ${p.problem}`),
               ...(r.terrain ? [`railway checked without ground heights: ${r.terrain}`] : []),
+              ...(r.streets
+                ? [`railway checked without some streets, so level crossings may be missing: ${r.streets}`]
+                : []),
             ],
           };
         },

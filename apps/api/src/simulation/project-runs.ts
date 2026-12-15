@@ -159,7 +159,11 @@ export interface RailwayExisting {
 export type RailwaySaved = Omit<RailwayDone, "doc"> & { version: number; updatedAt: string };
 
 /** The railway's checks with what the railway tool offers to build with (`railEdit.ts` `railwayCheck`). */
-export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & { catalogue: Record<string, unknown> };
+export type RailwayChecked = Omit<RailwayDone, "doc" | "made"> & {
+  /** Why some street tiles did not load, so level crossings may be missing there; null when they all did. */
+  streets?: string | null;
+  catalogue: Record<string, unknown>;
+};
 
 /** What publishing the railway's timetable gives (apps/web/src/server/railEdit.ts `RailPublishDone`). */
 export interface RailwayPublishDone {
