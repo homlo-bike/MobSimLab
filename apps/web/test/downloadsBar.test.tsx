@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeodataApi, GeodataStatus } from "../src/features/geodata/api";
 import { ImportsWatcher } from "../src/features/geodata/ImportsWatcher";
@@ -67,6 +67,65 @@ describe("bar at the bottom of the project", () => {
       timeout: 4000,
     });
     expect(log.textContent).toContain("WorldPop 2025 finished.");
+  });
+
+  it("keeps a failed population import in the console, also one it never saw running, with Try again", async () => {
+    // Syria test: the import the project area started failed before the page was opened.
+    const failed = {
+      ...importing,
+      source: "worldpop",
+      status: "failed",
+      error: "OpenStreetMap's Overpass service did not answer within 40 s.",
+    } as unknown as PopulationLayer;
+    let layers = [failed];
+    const retry = vi.fn(async (id: string) => {
+      layers = [{ ...importing, id }];
+      return layers[0]!;
+    });
+    const population = {
+      overview: () => Promise.resolve({ layers } as unknown as PopulationOverview),
+      retry,
+    } as unknown as PopulationApi;
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <JobsProvider>
+          <ImportsWatcher api={geodata} population={population} editable />
+          <MessageConsole />
+          <ol>
+            <JobLines />
+          </ol>
+        </JobsProvider>
+      </MessageConsoleProvider>,
+    );
+    const log = screen.getByRole("log");
+    await waitFor(() =>
+      expect(log.textContent).toContain(
+        "WorldPop 2025 failed: OpenStreetMap's Overpass service did not answer",
+      ),
+    );
+    fireEvent.click(within(log).getByRole("button", { name: "Try again" }));
+    expect(retry).toHaveBeenCalledWith("l1");
+    // Followed again in the bottom bar, and the notice goes.
+    expect((await screen.findAllByRole("progressbar", { name: "WorldPop 2025" })).length).toBeGreaterThan(0);
+    await waitFor(() => expect(within(log).queryByRole("button", { name: "Try again" })).toBeNull());
+  });
+
+  it("offers no Try again to a reader", async () => {
+    const failed = { ...importing, source: "worldpop", status: "failed", error: "busy" };
+    const population = {
+      overview: () => Promise.resolve({ layers: [failed] } as unknown as PopulationOverview),
+    } as unknown as PopulationApi;
+    render(
+      <MessageConsoleProvider on kinds={undefined} agents={false}>
+        <JobsProvider>
+          <ImportsWatcher api={geodata} population={population} />
+          <MessageConsole />
+        </JobsProvider>
+      </MessageConsoleProvider>,
+    );
+    const log = screen.getByRole("log");
+    await waitFor(() => expect(log.textContent).toContain("WorldPop 2025 failed: busy"));
+    expect(within(log).queryByRole("button", { name: "Try again" })).toBeNull();
   });
 
   it("shows the climate while it is fetched, then keeps it in the project", async () => {

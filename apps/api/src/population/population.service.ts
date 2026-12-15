@@ -306,12 +306,15 @@ export class PopulationService {
     };
   }
 
-  /** Purpose: the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box, from OpenStreetMap. */
-  countriesOf(b: Bbox): Promise<string[]> {
+  /**
+   * Purpose: the countries (ISO 3166-1 alpha-3) at the corners and the centre of a box, from OpenStreetMap.
+   * `deadlineMs` takes the place of the Overpass client's deadline (an import in the background waits longer).
+   */
+  countriesOf(b: Bbox, deadlineMs?: number): Promise<string[]> {
     const key = b.map((v) => v.toFixed(3)).join(",");
     let p = this.countryCache.get(key);
     if (!p) {
-      p = this.overpass.run(countryQuery(b)).then(countries);
+      p = this.overpass.run(countryQuery(b), undefined, undefined, { deadlineMs }).then(countries);
       p.catch(() => this.countryCache.delete(key));
       if (this.countryCache.size > 512) this.countryCache.delete(this.countryCache.keys().next().value!);
       this.countryCache.set(key, p);

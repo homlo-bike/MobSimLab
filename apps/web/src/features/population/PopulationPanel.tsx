@@ -11,7 +11,7 @@ import type {
   PopulationLayer,
   PopulationOverview,
 } from "./api";
-import { layerFraction, layerJobKey, layerStepIndex, layerStepText } from "./progress";
+import { canRetry, layerFraction, layerJobKey, layerStepIndex, layerStepText } from "./progress";
 import { drawLattice, legend, removeLattice, scaleTop } from "./mapLayer";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine, ConsoleNotice } from "../../shell/messageConsole";
@@ -169,6 +169,12 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
               onSave={(patch) =>
                 run(async () => {
                   await api.update(l.id, patch);
+                  await refresh();
+                })
+              }
+              onRetry={() =>
+                run(async () => {
+                  await api.retry(l.id);
                   await refresh();
                 })
               }
@@ -390,6 +396,7 @@ function LayerCard({
   busy,
   onUse,
   onSave,
+  onRetry,
   onDelete,
 }: {
   layer: PopulationLayer;
@@ -397,6 +404,8 @@ function LayerCard({
   busy: boolean;
   onUse: () => void;
   onSave: (patch: Partial<LayerDetails>) => void;
+  /** Starts the failed import again. */
+  onRetry: () => void;
   onDelete: () => void;
 }) {
   const { t } = useI18n();
@@ -502,6 +511,11 @@ function LayerCard({
           {l.status === "ready" && !l.isPrimary && (
             <button type="button" className="btn min-h-10" disabled={busy} onClick={onUse}>
               {t("pop.layer.use")}
+            </button>
+          )}
+          {canRetry(l) && (
+            <button type="button" className="btn btn-pri min-h-10" disabled={busy} onClick={onRetry}>
+              {t("pop.retry")}
             </button>
           )}
           {editing ? (
