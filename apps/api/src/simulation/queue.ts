@@ -4,6 +4,7 @@ import type { PgBoss } from "pg-boss" with { "resolution-mode": "import" };
 import { APP_CONFIG } from "../config/config.module";
 import type { AppConfig } from "../config/env";
 import { DATABASE, type Database } from "../db/database";
+import { outsideRequest } from "../logging/context";
 
 /**
  * The pg-boss queue simulation runs go through (ADR-0023). The Python sim-worker takes jobs from it with the
@@ -26,6 +27,19 @@ export const RUN_QUEUE_OPTIONS = {
   retentionSeconds: 7 * 24 * 3600,
   deleteAfterSeconds: 7 * 24 * 3600,
 } as const;
+
+/**
+ * Purpose: the text of an error pg-boss reports. Some of its timers report a copy of the error as a plain object
+ * (its message and the queue), which logged as "[object Object]".
+ */
+export function queueError(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  if (typeof e === "object" && e !== null && typeof (e as { message?: unknown }).message === "string") {
+    const { message, queue } = e as { message: string; queue?: unknown };
+    return typeof queue === "string" ? `${message} (queue ${queue})` : message;
+  }
+  return String(e);
+}
 
 /** What a job carries: the run to do. Everything else is read from `simulation.run`. */
 export interface RunJob {
@@ -107,7 +121,10 @@ export class RunQueue implements OnApplicationShutdown {
   }
 
   private started(): Promise<PgBoss> {
-    this.boss ??= this.start().catch((e: unknown) => {
+    // pg-boss's supervision and queue-cache timers run for the life of the API: started inside the request that
+    // queued the first run, all their warnings carried that request's ID and project (15 Dec 2026: 63 "connection
+    // timeout" warnings over three hours, all under one run request).
+    this.boss ??= outsideRequest(() => this.start()).catch((e: unknown) => {
       this.boss = null;
       throw e;
     });
@@ -130,7 +147,7 @@ export class RunQueue implements OnApplicationShutdown {
       supervise: true,
       schedule: false,
     });
-    boss.on("error", (e: unknown) => this.log.warn(`queue: ${e instanceof Error ? e.message : String(e)}`));
+    boss.on("error", (e: unknown) => this.log.warn(`queue: ${queueError(e)}`));
     await boss.start();
     if (!(await boss.getQueue(RUN_QUEUE))) await boss.createQueue(RUN_QUEUE, { ...RUN_QUEUE_OPTIONS });
     // The tables belong to the app role, which pg-boss's own upgrades run as; the worker may only take and
