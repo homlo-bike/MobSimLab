@@ -71,6 +71,9 @@ describe("the layer list", () => {
     expect(switchesOf("rd-z2-platforms")).toEqual(["tool:railways", "element:stations"]);
     expect(switchesOf("sl-stop-names")).toEqual(["tool:streetLines", "element:stops"]);
     expect(switchesOf("sl-legs-error")).toEqual(["tool:streetLines", "mark:errors"]);
+    // The street setup tool's layers stay tappable while Street setups (off by default) is off.
+    expect(switchesOf("ss-streets-hit")).toEqual(["tool:streetSetups"]);
+    expect(switchesOf("ss-junctions")).toEqual(["tool:streetSetups"]);
   });
 
   it("gives every layer of the street layout a row, and hides a bridge's lanes with Bridges or Lanes", () => {
