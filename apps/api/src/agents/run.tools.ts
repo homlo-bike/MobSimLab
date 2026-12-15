@@ -1,5 +1,5 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { agentAccess } from "./agent-call";
+import { agentAccess, agentSession } from "./agent-call";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import type { InstanceRole } from "../db/database";
@@ -363,6 +363,17 @@ export function registerRunTools(h: RunToolHost, d: RunToolDeps): void {
         can_start_runs: (x.myRole === "owner" || x.myRole === "editor") && agentAccess(x.id) !== "read",
         updated_at: x.updatedAt,
       })),
+      // An account session keeps only its account tools, whatever projects its person gives it later: say so here,
+      // where the agent sees the projects, instead of leaving it to find get_project "not found".
+      ...(agentSession() === null
+        ? {
+            note:
+              "This connection is an account session: it can list, create, copy and open project files only. " +
+              "get_project and the tools that read or change a project are not available to it, also for the " +
+              "projects listed here and those its person gives it in its settings. To work in a project, ask your " +
+              "person for a connection made for that project.",
+          }
+        : {}),
     })),
   );
 
