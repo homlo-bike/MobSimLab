@@ -411,6 +411,7 @@
   "rail.plan.no_train": "пойыз жоқ: {reason}",
   "rail.plan.no_train_for_siding": "ешбір түнгі тұрақ жолында соңғы станцияның тұйық жолына ({track}) уақытында әкелетін пойыз жоқ",
   "rail.plan.no_trips": "Рейстер жоқ, қайдан: {from}, қайда: {to}.",
+  "rail.plan.no_turn_track": "{station}: пойыз кері бұрыла алатын жол жоқ.",
   "rail.plan.no_way_on": "жолдан ({track}) келген пойыз мына жерге жетеді: {to}, бірақ рейсті бастау үшін әрі қарай жол жоқ",
   "rail.plan.not_stabled": "{train} пойызы түнде мына жерде қалады: {at}. Себебі: {reason}.",
   "rail.plan.note.platform_estimated": "{platform} платформасының жобада орны жоқ; станцияның ортасына қойылды ({station}).",

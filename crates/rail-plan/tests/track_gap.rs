@@ -77,6 +77,7 @@ fn all_stops() -> ServiceLine {
         reverse_at: Vec::new(),
         reverse_s: None,
         bands: Vec::new(),
+        short_turns: Vec::new(),
     }
 }
 

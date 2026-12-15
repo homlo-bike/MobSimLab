@@ -411,6 +411,7 @@
   "rail.plan.no_train": "hakuna treni: {reason}",
   "rail.plan.no_train_for_siding": "hakuna reli ya kulala usiku yenye treni ya kupeleka kwenye reli ya pembeni ya stesheni ya mwisho {track} kwa wakati",
   "rail.plan.no_trips": "Hakuna safari kati ya {from} na {to}.",
+  "rail.plan.no_turn_track": "{station}: hakuna reli ambapo treni inaweza kugeuka.",
   "rail.plan.no_way_on": "treni kutoka {track} inafika {to} bila njia ya kuendelea kuanza safari",
   "rail.plan.not_stabled": "Treni {train} inalala usiku kwenye {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Jukwaa {platform} halina mahali katika muundo; limewekwa katikati ya {station}.",

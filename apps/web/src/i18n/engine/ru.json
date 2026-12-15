@@ -411,6 +411,7 @@
   "rail.plan.no_train": "нет поезда: {reason}",
   "rail.plan.no_train_for_siding": "ни на одном пути ночного отстоя нет поезда, который можно вовремя подать в тупик на конечной станции {track}",
   "rail.plan.no_trips": "Нет рейсов между {from} и {to}.",
+  "rail.plan.no_turn_track": "{station}: нет пути, где поезд может развернуться.",
   "rail.plan.no_way_on": "поезд с пути {track} доходит до {to}, но не может проследовать дальше, чтобы начать рейс",
   "rail.plan.not_stabled": "Поезд {train} остаётся на ночь: {at}. Причина: {reason}.",
   "rail.plan.note.platform_estimated": "У платформы {platform} нет положения в проекте; она поставлена в середину станции {station}.",

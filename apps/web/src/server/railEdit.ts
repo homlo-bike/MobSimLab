@@ -37,8 +37,10 @@ import {
   removeLine,
   trainById,
   trainsFor,
+  turnStations,
   updateLine,
 } from "../features/railways/serviceLines";
+import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain } from "../features/railways/terrainTiles";
 import { joinAtFreeEnds } from "../features/railways/trackEnds";
 import {
@@ -66,6 +68,7 @@ import type {
   RailEngine,
   RailMode,
   RailView,
+  RailShortTurn,
   ServiceLine,
   SignalKind,
   Station,
@@ -148,6 +151,10 @@ export interface LineProps {
   turnback_min?: number | null;
   reverse_at?: number[];
   recovery_share?: number | null;
+  /** Service bands (evening, night, ...); [] removes them. */
+  bands?: NightBand[];
+  /** Short turns; [] removes them. */
+  short_turns?: RailShortTurn[];
 }
 
 /** A change to the railway an agent asks for, as the railway tool makes it. */
@@ -523,6 +530,8 @@ const LINE_KEYS = [
   "turnback_min",
   "reverse_at",
   "recovery_share",
+  "bands",
+  "short_turns",
 ] as const satisfies readonly (keyof LineProps)[];
 
 const pickKeys = <K extends string>(ask: Partial<Record<K, unknown>>, keys: readonly K[]) =>
@@ -626,6 +635,36 @@ export async function railwayChange(
         );
       if (l.color && !/^#[0-9a-fA-F]{6}$/.test(l.color))
         throw new Error("color is #rrggbb, for example #1d4ed8");
+      for (const b of l.bands ?? [])
+        if (!validNight(b))
+          throw new Error(
+            "a band needs a start and an end that differ, within the day, and a headway of at least a minute",
+          );
+      const turnAt = turnStations(l);
+      for (const s of l.short_turns ?? []) {
+        if (!turnAt.includes(s.at))
+          throw new Error(
+            `a short turn's station must be one of the line's stations after the first terminal and before the last one and the first reversal: ${turnAt.join(", ") || "the line has none"}`,
+          );
+        const t = s.trips;
+        const ok =
+          "every" in t
+            ? [2, 3, 4].includes(t.every)
+            : "share" in t
+              ? t.share > 0 && t.share <= 1
+              : Number.isFinite(t.fromMin) && Number.isFinite(t.toMin) && t.toMin > t.fromMin;
+        if (!ok)
+          throw new Error(
+            "a short turn takes every 2, 3 or 4, a share above 0 up to 1, or window_from_min and window_to_min with the end after the start",
+          );
+      }
+    };
+    // An empty list of bands or short turns removes them.
+    const tidy = (l: ServiceLine): ServiceLine => {
+      const out = { ...l };
+      if (out.bands && !out.bands.length) delete out.bands;
+      if (out.short_turns && !out.short_turns.length) delete out.short_turns;
+      return out;
     };
     const points = (via: LonLat[] | undefined, level: Level): Pi[] =>
       (via ?? []).map((ll) => {
@@ -1049,9 +1088,11 @@ export async function railwayChange(
           vehiclesOff: vehiclesOffFrom(prefs),
           electrification: view.params.electrification,
         });
-        const l = setProps(
-          d.lines!.find((x) => x.id === id)!,
-          pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>,
+        const l = tidy(
+          setProps(
+            d.lines!.find((x) => x.id === id)!,
+            pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>,
+          ),
         );
         checkLine(l);
         doc = updateLine(d, id, () => l);
@@ -1060,7 +1101,7 @@ export async function railwayChange(
       }
       case "change_line": {
         const old = line(ask.line);
-        const l = setProps(old, pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>);
+        const l = tidy(setProps(old, pickKeys(ask, LINE_KEYS) as Partial<ServiceLine>));
         checkLine(l);
         doc = updateLine(doc, old.id, () => l);
         made = old.id;

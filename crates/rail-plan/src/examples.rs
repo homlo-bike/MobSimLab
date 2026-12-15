@@ -60,5 +60,6 @@ pub fn metro_m1() -> LineSpec {
         return_offset_s: None,
         priority: 0,
         chain: None,
+        short: None,
     }
 }

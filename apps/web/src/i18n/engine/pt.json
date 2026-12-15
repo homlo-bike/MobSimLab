@@ -411,6 +411,7 @@
   "rail.plan.no_train": "sem trem: {reason}",
   "rail.plan.no_train_for_siding": "nenhuma via de estacionamento noturno tem um trem para levar a tempo ao desvio da estação terminal {track}",
   "rail.plan.no_trips": "Nenhuma viagem entre {from} e {to}.",
+  "rail.plan.no_turn_track": "{station}: não há via onde um comboio possa inverter a marcha.",
   "rail.plan.no_way_on": "um trem vindo de {track} chega a {to} sem caminho para seguir e iniciar a viagem",
   "rail.plan.not_stabled": "O trem {train} pernoita em {at}: {reason}.",
   "rail.plan.note.platform_estimated": "A plataforma {platform} não tem posição no projeto; foi colocada no meio de {station}.",

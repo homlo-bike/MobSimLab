@@ -353,6 +353,11 @@ export function lineTracks(railway: Network, view: RailView): Map<string, Set<nu
   return out;
 }
 
+/** Purpose: the time a rail line's trips run on the day, s: the report's sum, else trips times the running time. */
+function railServiceS(r: LineReport): number {
+  return r.service_s ?? r.trips * oneWayS(r);
+}
+
 /**
  * Purpose: the hours each line's vehicles run on a weekday, worked out as the estimate does but without the
  * prices, so the calendar runs can count heating and air conditioning before the Tables tab has been opened.
@@ -370,8 +375,7 @@ export function weekdayServiceHours(
   for (const l of railway?.lines ?? []) {
     const r = byId.get(l.id);
     if (!r || !trainById(l.vehicle) || r.trains === 0) continue;
-    const runS = oneWayS(r);
-    out.push({ mode: lineMode(railway!, l), hours: (r.trips * runS) / 3600 });
+    out.push({ mode: lineMode(railway!, l), hours: railServiceS(r) / 3600 });
   }
   for (const l of streetLines) {
     if (l.view.points.length < 2) continue;
@@ -693,9 +697,10 @@ export function estimate(input: EstimateInput): Estimate {
         r.trains * (1 + spare[1]),
         r.trains * (1 + spare[2]),
       ].map(Math.ceil) as Triple;
-      const runS = oneWayS(r);
-      const trainHours: Triple = mul(days, (r.trips * runS) / 3600);
-      const trainKm: Triple = mul(days, r.trips * lengthKm);
+      // The trips' own time and distance: short trips count as short (older reports: whole trips).
+      const serviceS = railServiceS(r);
+      const trainHours: Triple = mul(days, serviceS / 3600);
+      const trainKm: Triple = mul(days, r.train_km ?? r.trips * lengthKm);
       lines.push({
         id,
         name,
@@ -706,7 +711,7 @@ export function estimate(input: EstimateInput): Estimate {
         fleet: fleet[1] * units,
         hoursPerYear: trainHours[1],
         kmPerYear: trainKm[1],
-        hoursPerWeekday: (r.trips * runS) / 3600,
+        hoursPerWeekday: serviceS / 3600,
       });
       const vehicleRate = mul(v("cost.vehicle_per_train_m", mode), market * 1e6 * trainM);
       items.push({

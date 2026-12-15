@@ -411,6 +411,7 @@
   "rail.plan.no_train": "రైలు లేదు: {reason}",
   "rail.plan.no_train_for_siding": "చివరి స్టేషన్ సైడింగ్ {track}కు సమయానికి తీసుకురావడానికి ఏ రాత్రి నిలుపుదల పట్టాలోనూ రైలు లేదు",
   "rail.plan.no_trips": "{from} మరియు {to} మధ్య ట్రిప్‌లు లేవు.",
+  "rail.plan.no_turn_track": "{station}: రైలు వెనక్కి తిరగగలిగే పట్టా లేదు.",
   "rail.plan.no_way_on": "{track} నుండి వచ్చిన రైలు ట్రిప్ ప్రారంభించడానికి ముందుకు దారి లేకుండా {to}ను చేరుతుంది",
   "rail.plan.not_stabled": "రైలు {train} రాత్రి {at} వద్ద ఉంటుంది: {reason}.",
   "rail.plan.note.platform_estimated": "ప్లాట్‌ఫాం {platform}కు డిజైన్‌లో స్థానం లేదు; {station} మధ్యలో ఉంచబడింది.",

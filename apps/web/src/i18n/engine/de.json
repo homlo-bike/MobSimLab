@@ -411,6 +411,7 @@
   "rail.plan.no_train": "kein Zug: {reason}",
   "rail.plan.no_train_for_siding": "kein Übernachtungsgleis hat einen Zug, der rechtzeitig zum Abstellgleis {track} an der Endstation gebracht werden kann",
   "rail.plan.no_trips": "Keine Fahrten zwischen {from} und {to}.",
+  "rail.plan.no_turn_track": "{station}: kein Gleis, auf dem ein Zug wenden kann.",
   "rail.plan.no_way_on": "ein Zug von {track} erreicht {to} ohne Weiterfahrmöglichkeit, um die Fahrt zu beginnen",
   "rail.plan.not_stabled": "Zug {train} übernachtet bei {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Bahnsteig {platform} hat keine Position im Entwurf; in die Mitte von {station} gesetzt.",

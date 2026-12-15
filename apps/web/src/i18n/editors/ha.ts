@@ -649,6 +649,8 @@ export const editorsHa = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Tafiye-tafiye daga tasha ta farko suna juyawa a wata tasha kafin ƙarshe su koma ta hanyar da suka zo.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

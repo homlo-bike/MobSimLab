@@ -411,6 +411,7 @@
   "rail.plan.no_train": "لا قطار: {reason}",
   "rail.plan.no_train_for_siding": "لا توجد سكة مبيت فيها قطار يمكن جلبه في الوقت المناسب إلى السكة الجانبية {track} في المحطة النهائية",
   "rail.plan.no_trips": "لا رحلات بين {from} و{to}.",
+  "rail.plan.no_turn_track": "{station}: لا توجد سكة يمكن للقطار أن يعود عليها.",
   "rail.plan.no_way_on": "يصل قطار من {track} إلى {to} ولا طريق أمامه لبدء الرحلة",
   "rail.plan.not_stabled": "يبيت القطار {train} ليلًا في {at}: {reason}.",
   "rail.plan.note.platform_estimated": "ليس للرصيف {platform} موضع في التصميم؛ وُضع في منتصف {station}.",

@@ -647,6 +647,8 @@ export const editorsHi = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "पहले स्टेशन से चलने वाली यात्राएँ अंत से पहले किसी स्टेशन पर मुड़कर उसी रास्ते लौटती हैं जिससे आई थीं।",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

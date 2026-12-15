@@ -628,6 +628,8 @@ export const editorsYo = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "Àwọn ìrìn àjò láti ibùdókọ̀ àkọ́kọ́ ń yí padà ní ibùdókọ̀ kan ṣáájú òpin, wọ́n sì ń padà sí ọ̀nà tí wọ́n gbà wá.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

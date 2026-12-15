@@ -411,6 +411,7 @@
   "rail.plan.no_train": "asikho isitimela: {reason}",
   "rail.plan.no_train_for_siding": "akukho jantshi wokulala izitimela onesitimela esingalethwa ngesikhathi kujantshi oseceleni wesiteshi sokugcina {track}",
   "rail.plan.no_trips": "Alukho uhambo phakathi kuka-{from} no-{to}.",
+  "rail.plan.no_turn_track": "{station}: awukho ujantshi lapho isitimela singaphenduka khona.",
   "rail.plan.no_way_on": "isitimela esisuka ku-{track} sifika ku-{to} singenayo indlela yokuqhubeka ukuze siqale uhambo",
   "rail.plan.not_stabled": "Isitimela {train} silala ku-{at}: {reason}.",
   "rail.plan.note.platform_estimated": "Ipulatifomu {platform} ayinayo indawo ekuklameni; ibekwe maphakathi ne-{station}.",

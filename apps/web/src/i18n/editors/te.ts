@@ -653,6 +653,8 @@ export const editorsTe = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "మొదటి స్టేషన్ నుండి బయలుదేరే ట్రిప్పులు చివరికి ముందున్న ఒక స్టేషన్‌లో వెనక్కి తిరిగి వచ్చిన దారిలోనే వెళ్తాయి.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

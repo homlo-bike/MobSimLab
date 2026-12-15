@@ -411,6 +411,7 @@
   "rail.plan.no_train": "немає поїзда: {reason}",
   "rail.plan.no_train_for_siding": "на жодній колії нічного відстою немає поїзда, який можна вчасно подати в тупик на кінцевій станції {track}",
   "rail.plan.no_trips": "Немає рейсів між {from} і {to}.",
+  "rail.plan.no_turn_track": "{station}: немає колії, де поїзд може розвернутися.",
   "rail.plan.no_way_on": "поїзд із колії {track} доходить до {to}, але не має куди рухатися далі, щоб почати рейс",
   "rail.plan.not_stabled": "Поїзд {train} ночує в {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Платформа {platform} не має положення в проєкті колій; розміщено посередині станції {station}.",

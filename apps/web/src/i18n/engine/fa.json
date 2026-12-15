@@ -411,6 +411,7 @@
   "rail.plan.no_train": "قطاری نیست: {reason}",
   "rail.plan.no_train_for_siding": "هیچ خط توقف شبانه‌ای قطاری ندارد که به‌موقع به خط فرعی ایستگاه انتهایی {track} آورده شود",
   "rail.plan.no_trips": "هیچ سفری میان {from} و {to} نیست.",
+  "rail.plan.no_turn_track": "{station}: هیچ خطی برای برگشت قطار نیست.",
   "rail.plan.no_way_on": "قطاری از {track} به {to} می‌رسد و راهی برای ادامه و آغاز سفر ندارد",
   "rail.plan.not_stabled": "قطار {train} شب را در {at} می‌ماند: {reason}.",
   "rail.plan.note.platform_estimated": "سکوی {platform} در طراحی موقعیتی ندارد؛ در میانه {station} قرار داده شد.",

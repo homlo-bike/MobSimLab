@@ -270,6 +270,7 @@
   "rail.plan.no_train": "no train: {reason}",
   "rail.plan.no_train_for_siding": "no overnight track has a train to bring to the end-station siding {track} in time",
   "rail.plan.no_trips": "No trips between {from} and {to}.",
+  "rail.plan.no_turn_track": "{station}: no track where a train can turn back.",
   "rail.plan.no_way_on": "a train from {track} reaches {to} with no way on to start the trip",
   "rail.plan.not_stabled": "Train {train} stays overnight at {at}: {reason}.",
   "rail.plan.far_pull_out": "The train of {trip} comes {km} km empty from {track}: no stabling nearby had a train and no terminal platform was free for one overnight. More stabling near the line's ends saves these runs.",

@@ -280,6 +280,7 @@ export function engineLines(
     const reverseAt = stations.flatMap((id, i) =>
       i > 0 && i < stations.length - 1 && reversesAt(l, id) ? [i] : [],
     );
+    const shortTurns = railShortTurns(l, stations);
     return [
       {
         id: l.id,
@@ -316,8 +317,44 @@ export function engineLines(
         ...(reverseAt.length && l.reverse_min != null && l.reverse_min >= 0
           ? { reverse_s: l.reverse_min * 60 }
           : {}),
+        ...(shortTurns.length ? { short_turns: shortTurns } : {}),
       },
     ];
+  });
+}
+
+/** Purpose: the stations a line's trips can turn back at: after the first terminal, before the last one and the
+ * first reversal. */
+export function turnStations(l: ServiceLine): number[] {
+  const end = l.stations.findIndex((id, i) => i > 0 && reversesAt(l, id));
+  return l.stations.slice(1, end > 0 ? end : l.stations.length - 1);
+}
+
+/**
+ * Purpose: the planner's short turns of a line: each at a station after the first terminal and before the last
+ * one and the first reversal, with usable trips (every 2nd to 4th, a share above 0 up to 1, a window that is not
+ * empty), as an index into the stations the line runs and with the window in s.
+ * Inputs: the line and its stations (ids, as sent). Output: the short turns, in the line's order.
+ */
+export function railShortTurns(
+  l: ServiceLine,
+  stations: readonly number[],
+): NonNullable<EngineServiceLine["short_turns"]> {
+  const reversal = stations.findIndex((id, i) => i > 0 && reversesAt(l, id));
+  const end = reversal > 0 ? reversal : stations.length - 1;
+  type Turn = NonNullable<EngineServiceLine["short_turns"]>[number];
+  return (l.short_turns ?? []).flatMap((s): Turn[] => {
+    const at = stations.indexOf(s.at);
+    if (at <= 0 || at >= end) return [];
+    const t = s.trips;
+    if ("every" in t) return [2, 3, 4].includes(t.every) ? [{ at, trips: { every: t.every } }] : [];
+    if ("share" in t)
+      return Number.isFinite(t.share) && t.share > 0 && t.share <= 1
+        ? [{ at, trips: { share: t.share } }]
+        : [];
+    return Number.isFinite(t.fromMin) && Number.isFinite(t.toMin) && t.toMin > t.fromMin
+      ? [{ at, trips: { from_s: t.fromMin * 60, to_s: t.toMin * 60 } }]
+      : [];
   });
 }
 

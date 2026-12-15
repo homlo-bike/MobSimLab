@@ -678,6 +678,8 @@ export const editorsTa = {
   "street.bandHeadway": "Band headway",
   "street.shortTurns": "Short turns",
   "street.shortTurnsHint": "Trips turn back at a stop before the end. Pick the stop for each direction.",
+  "rail.line.shortTurnsHint":
+    "முதல் நிலையத்திலிருந்து புறப்படும் பயணங்கள் இறுதிக்கு முந்தைய ஒரு நிலையத்தில் திரும்பி வந்த வழியே செல்கின்றன.",
   "street.addShortTurn": "Add short turn",
   "street.deleteShortTurn": "Delete short turn",
   "street.turnAt": "Turn at",

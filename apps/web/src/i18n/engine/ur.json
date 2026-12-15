@@ -411,6 +411,7 @@
   "rail.plan.no_train": "کوئی ٹرین نہیں: {reason}",
   "rail.plan.no_train_for_siding": "رات بھر کی کسی پٹری پر ایسی ٹرین نہیں جو وقت پر آخری اسٹیشن کی سائڈنگ {track} تک لائی جا سکے",
   "rail.plan.no_trips": "{from} اور {to} کے درمیان کوئی سفر نہیں۔",
+  "rail.plan.no_turn_track": "{station}: کوئی ایسی پٹری نہیں جہاں ٹرین واپس مڑ سکے۔",
   "rail.plan.no_way_on": "{track} سے آنے والی ٹرین {to} پہنچتی ہے لیکن سفر شروع کرنے کے لیے آگے کا کوئی راستہ نہیں",
   "rail.plan.not_stabled": "ٹرین {train} رات بھر {at} پر رہتی ہے: {reason}۔",
   "rail.plan.note.platform_estimated": "پلیٹ فارم {platform} کا ڈیزائن میں کوئی مقام نہیں؛ اسے {station} کے بیچ میں رکھا گیا۔",

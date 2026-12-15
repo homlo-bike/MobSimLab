@@ -80,6 +80,70 @@ pub struct LineSpec {
     /// into the next part after reversing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chain: Option<Chain>,
+    /// Set on a line made for a short turn of another line: its calls are that line's from the
+    /// first terminal to the station where the short trips turn back. It has no service of its
+    /// own; the other line's trips that turn short run on it, out and back.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub short: Option<Short>,
+}
+
+/// A short turn of a line, set on the line made for it ([`LineSpec::short`]).
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Short {
+    /// The line whose trips turn short, as an index into the plan's lines.
+    pub of: usize,
+    /// Which of its trips do.
+    pub trips: ShortTrips,
+}
+
+/// Which trips of a line make a short turn, as on street lines.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ShortTrips {
+    /// Every 2nd, 3rd or 4th departure from the first terminal (counted from the first of the day).
+    Every {
+        /// 2, 3 or 4.
+        every: u32,
+    },
+    /// This share of the departures (0 to 1), spread evenly over the day.
+    Share {
+        /// The share.
+        share: f64,
+    },
+    /// In this window, extra trips leave half a headway after each departure, s after midnight.
+    Window {
+        /// Window start.
+        from_s: f64,
+        /// Window end.
+        to_s: f64,
+    },
+}
+
+impl ShortTrips {
+    /// Purpose: whether the trips are usable: every 2nd to 4th, a share above 0 up to 1, or a
+    /// window that is not empty.
+    pub fn usable(&self) -> bool {
+        match *self {
+            ShortTrips::Every { every } => (2..=4).contains(&every),
+            ShortTrips::Share { share } => share.is_finite() && share > 0.0 && share <= 1.0,
+            ShortTrips::Window { from_s, to_s } => {
+                from_s.is_finite() && to_s.is_finite() && to_s > from_s
+            }
+        }
+    }
+
+    /// Purpose: whether departure `i` (from 0) of the day turns short: every Nth, or a share
+    /// spread evenly (departure i turns when the share's running count reaches a new whole
+    /// number there). A window takes none of the line's own departures.
+    pub fn takes(&self, i: usize) -> bool {
+        match *self {
+            ShortTrips::Every { every } => every > 0 && (i + 1).is_multiple_of(every as usize),
+            ShortTrips::Share { share } => {
+                ((i + 1) as f64 * share + 1e-9).floor() > (i as f64 * share + 1e-9).floor()
+            }
+            ShortTrips::Window { .. } => false,
+        }
+    }
 }
 
 /// Where a line part sits in a line whose trains reverse on the way: the parts are consecutive

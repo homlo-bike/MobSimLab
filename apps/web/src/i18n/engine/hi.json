@@ -411,6 +411,7 @@
   "rail.plan.no_train": "कोई ट्रेन नहीं: {reason}",
   "rail.plan.no_train_for_siding": "किसी रात्रि ठहराव पटरी पर ऐसी ट्रेन नहीं जो समय पर अंतिम स्टेशन की साइडिंग {track} तक लाई जा सके",
   "rail.plan.no_trips": "{from} और {to} के बीच कोई यात्रा नहीं।",
+  "rail.plan.no_turn_track": "{station}: ऐसी कोई पटरी नहीं जहाँ ट्रेन मुड़कर लौट सके।",
   "rail.plan.no_way_on": "{track} से एक ट्रेन {to} तक पहुँचती है पर यात्रा शुरू करने के लिए आगे का कोई रास्ता नहीं है",
   "rail.plan.not_stabled": "ट्रेन {train} रात में {at} पर रुकती है: {reason}।",
   "rail.plan.note.platform_estimated": "प्लेटफ़ॉर्म {platform} की डिज़ाइन में कोई स्थिति नहीं; {station} के बीच में रखा गया।",

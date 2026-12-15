@@ -2,7 +2,7 @@
 
 import type { EngineMsg } from "../../i18n/engine";
 import type { DayServices } from "../timetables/dayTypes";
-import type { NightBand } from "../street-lines/serviceBands";
+import type { NightBand, ShortTurnTrips } from "../street-lines/serviceBands";
 import type { Timetable } from "../journey-planner/types";
 import type { StreetSetup } from "../street-setup/types";
 
@@ -375,6 +375,16 @@ export interface ServiceLine {
   days?: DayServices;
   /** Service bands (evening, night, ...): each its own headway between its hours, instead of the day service. */
   bands?: NightBand[];
+  /** Short turns: some trips from the first terminal turn back at a station (id) before the last one and go
+   * back the way they came; which trips as on street lines. */
+  short_turns?: RailShortTurn[];
+}
+
+/** A rail line's short turn: the station its trips turn back at and which trips do. */
+export interface RailShortTurn {
+  /** Station id, between the first terminal and the last one (and before the first reversal). */
+  at: number;
+  trips: ShortTurnTrips;
 }
 
 /** What publishing found for one line (Rust `rail_plan::LineReport`). */
@@ -393,6 +403,11 @@ export interface LineReport {
   /** The line's length along the track, also without trips; null when no track joins its stops (absent from
    * reports published before it). */
   length_km?: number | null;
+  /** The time its trips run, departure to arrival, summed over the day, s (absent from reports published before
+   * it: then trips times the running time). */
+  service_s?: number;
+  /** The distance its trips run along the track, summed over the day, km (absent from older reports). */
+  train_km?: number;
   /** Trips moved from their clock-face departure to keep clear of other trains. */
   shifted: { trip: string; by_s: number }[];
   /** Trips that could not run, with the reason and, for a conflict, the trip in the way. */
@@ -495,6 +510,11 @@ export interface EngineServiceLine {
   peaks?: [number, number][];
   /** The line's own bands on the service day, s after midnight (past 24:00 after midnight), in the line's order. */
   bands?: { from_s: number; to_s: number; headway_s: number }[];
+  /** Short turns: the index into `stations` the trips turn back at, and which trips (a window in s after midnight). */
+  short_turns?: {
+    at: number;
+    trips: { every: number } | { share: number } | { from_s: number; to_s: number };
+  }[];
   /** The project's running values (Project preferences); absent ones take the mode's. */
   turnback_s?: number;
   supplement_share?: number;

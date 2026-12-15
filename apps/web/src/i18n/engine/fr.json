@@ -411,6 +411,7 @@
   "rail.plan.no_train": "aucun train : {reason}",
   "rail.plan.no_train_for_siding": "aucune voie de garage de nuit n'a de train à amener à temps sur la voie de garage {track} de la station terminus",
   "rail.plan.no_trips": "Aucune course entre {from} et {to}.",
+  "rail.plan.no_turn_track": "{station} : aucune voie où un train peut faire demi-tour.",
   "rail.plan.no_way_on": "un train venant de {track} atteint {to} sans pouvoir continuer pour commencer la course",
   "rail.plan.not_stabled": "Le train {train} passe la nuit à {at} : {reason}.",
   "rail.plan.note.platform_estimated": "Le quai {platform} n'a pas de position dans la conception ; il est placé au milieu de {station}.",

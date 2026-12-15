@@ -411,6 +411,7 @@
   "rail.plan.no_train": "tren yok: {reason}",
   "rail.plan.no_train_for_siding": "hiçbir gece park hattında son istasyondaki yan hatta ({track}) zamanında getirilecek tren yok",
   "rail.plan.no_trips": "{from} ile {to} arasında sefer yok.",
+  "rail.plan.no_turn_track": "{station}: trenin geri dönebileceği bir hat yok.",
   "rail.plan.no_way_on": "{track} hattından gelen bir tren {to} noktasına ulaşıyor ama seferi başlatmak için ilerleyecek yol yok",
   "rail.plan.not_stabled": "Tren {train} geceyi şurada geçiriyor: {at}. Neden: {reason}.",
   "rail.plan.note.platform_estimated": "Peron {platform} tasarımda konumu yok; {station} istasyonunun ortasına yerleştirildi.",

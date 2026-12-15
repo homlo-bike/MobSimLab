@@ -411,6 +411,7 @@
   "rail.plan.no_train": "enweghị ụgbọ oloko: {reason}",
   "rail.plan.no_train_for_siding": "enweghị ụzọ ígwè abalị nwere ụgbọ oloko a ga-ebuga n'ụzọ ígwè n'akụkụ {track} dị n'ọdụ ikpeazụ n'oge",
   "rail.plan.no_trips": "Enweghị njem n'etiti {from} na {to}.",
+  "rail.plan.no_turn_track": "{station}: enweghị ụzọ ígwè ụgbọ oloko nwere ike ịtụgharị na ya.",
   "rail.plan.no_way_on": "ụgbọ oloko si na {track} na-eru {to} na-enweghị ụzọ ọ ga-esi gaa n'ihu iji malite njem ahụ",
   "rail.plan.not_stabled": "Ụgbọ oloko {train} na-anọ n'abalị na {at}: {reason}.",
   "rail.plan.note.platform_estimated": "Ikpo okwu {platform} enweghị ọnọdụ na nhazi ahụ; e tinyere ya n'etiti {station}.",

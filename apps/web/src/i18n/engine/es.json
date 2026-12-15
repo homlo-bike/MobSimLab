@@ -411,6 +411,7 @@
   "rail.plan.no_train": "ningún tren: {reason}",
   "rail.plan.no_train_for_siding": "ninguna vía de estacionamiento nocturno tiene un tren que llevar a tiempo al apartadero de la estación terminal {track}",
   "rail.plan.no_trips": "No hay viajes entre {from} y {to}.",
+  "rail.plan.no_turn_track": "{station}: no hay vía donde un tren pueda dar la vuelta.",
   "rail.plan.no_way_on": "un tren de {track} llega a {to} sin poder seguir para empezar el viaje",
   "rail.plan.not_stabled": "El tren {train} pasa la noche en {at}: {reason}.",
   "rail.plan.note.platform_estimated": "El andén {platform} no tiene posición en el diseño; se coloca en el centro de {station}.",

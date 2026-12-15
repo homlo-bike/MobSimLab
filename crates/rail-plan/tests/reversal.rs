@@ -96,6 +96,7 @@ fn line(reverse: bool) -> ServiceLine {
         reverse_at: if reverse { vec![1] } else { Vec::new() },
         reverse_s: Some(240.0),
         bands: Vec::new(),
+        short_turns: Vec::new(),
     }
 }
 
