@@ -1,10 +1,11 @@
-import { loadRailEngine } from "../railways/engine";
+import { canBuildAway, loadRailEngine, loadRailEngineAway, type RailEngineAway } from "../railways/engine";
 import { engineLines } from "../railways/serviceLines";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { dayEngineLines } from "../timetables/railPublish";
 import { DAY_TYPES, type DayTypeId, type ServiceCalendar } from "../../workspace/calendar";
 import { defaultHeights, type HeightsFetcher } from "../tables/railBuild";
-import { buildWithTerrain } from "../railways/terrainTiles";
+import { buildWithTerrain, buildWithTerrainAway } from "../railways/terrainTiles";
+import { tNow } from "../../i18n/i18n";
 import { lineCannotRunNotes } from "../railways/cannotRun";
 
 /** The drawn railway as the capacity run loads it. */
@@ -77,6 +78,38 @@ export async function buildDrawnNetwork(
       if (own !== lines) dayLines[d] = own;
     }
     return { topology, lines, dayLines, cannotRun };
+  } finally {
+    engine.dispose();
+  }
+}
+
+/**
+ * Purpose: the drawn railway's track topology for a replay, built on the server's rail engine (ADR-0048) with
+ * its terrain heights, so the page does not build the railway itself (for Syria N1 that held the page for
+ * about 5 s before each replay). Without workers (tests) it builds in the page as buildDrawnNetwork does.
+ * Inputs: the railway document; the server engine's loader, the height source and the in-page build (tests
+ * inject them).
+ * Output: `{ topology }` (JSON text), or a problem when nothing can be shown. Throws when the terrain heights
+ * did not load. Side effects: starts the server's rail engine for the build; fetches terrain heights.
+ */
+export async function buildDrawnTopology(
+  railway: Network | null | undefined,
+  loadAway: () => Promise<RailEngineAway> = loadRailEngineAway,
+  fetchHeights: HeightsFetcher = defaultHeights,
+  inPage: typeof buildDrawnNetwork = buildDrawnNetwork,
+): Promise<{ topology: string } | DrawnProblem> {
+  const problem = drawnProblem(railway);
+  if (problem || !railway) return problem ?? "noTrack";
+  if (!canBuildAway()) {
+    const built = await inPage(railway, undefined, fetchHeights);
+    return typeof built === "string" ? built : { topology: built.topology };
+  }
+  const engine = await loadAway();
+  try {
+    const { view, failed } = await buildWithTerrainAway(engine, railway, fetchHeights);
+    if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+    if (view.counts.errors > 0) return "errors";
+    return { topology: await engine.topology() };
   } finally {
     engine.dispose();
   }
