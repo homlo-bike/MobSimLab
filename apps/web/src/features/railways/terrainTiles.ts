@@ -11,6 +11,7 @@ import { terrainDataKey } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
 import { answersReady, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
 import type { LonLat, Network, RailEngine, RailView } from "./types";
+import { addStreetsUnder, type StreetTileFetcher } from "./streetsUnder";
 
 /** Terrain tiles fetched in one request (1,089 points each; the API takes up to 20,000). */
 const TERRAIN_TILES_PER_REQUEST = 18;
@@ -135,22 +136,37 @@ export async function loadAllTerrain(
 }
 
 /**
- * Purpose: build a railway with every terrain height it needs, before trains are planned on it.
+ * Purpose: build a railway with every terrain height it needs, before trains are planned on it; with `streets`,
+ * also with the streets under it, so it has the level crossings the railway editor finds.
  * Output: the view of the build with heights. Throws, with the reason in the app language, when the heights
  * did not load, so no view plans trains as if the line were flat.
- * Side effects: builds with the engine; fetches heights.
+ * Side effects: builds with the engine; fetches heights (and street tiles).
  */
 export async function buildWithTerrain(
   engine: RailEngine,
   railway: Network,
   fetchHeights: HeightsFetcher = fetchTerrainHeights,
+  streets?: StreetsUnder,
 ): Promise<RailView> {
   // Platforms checked against the trains of the service lines, as in the editor.
   railway = withLineTrains(railway);
   let view = engine.build(railway, null);
   const { failed } = await loadAllTerrain(engine, () => (view = engine.build(railway, null)), fetchHeights);
   if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+  if (streets) {
+    // The streets under the drawing, for its level crossings, as the railway editor loads them.
+    const r = await addStreetsUnder(engine, view, streets.fetch);
+    if (r.added) view = engine.build(railway, null);
+    if (r.failed) streets.failed?.(r.failed);
+  }
   return view;
+}
+
+/** The streets to build a railway with, for its level crossings (streetsUnder.ts). */
+export interface StreetsUnder {
+  fetch: StreetTileFetcher;
+  /** Told why some street tiles did not load: the build then has no level crossings there. */
+  failed?: (reason: string) => void;
 }
 
 /**

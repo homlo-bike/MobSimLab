@@ -53,6 +53,7 @@ import {
 } from "../features/railways/takeover";
 import { publishedLinePaths } from "../features/railways/linePaths";
 import { loadAllTerrain } from "../features/railways/terrainTiles";
+import type { StreetTileFetcher } from "../features/railways/streetsUnder";
 import { type DayPublications, dayEngineLines, publishOptionsFrom } from "../features/timetables/railPublish";
 import { calendarFrom, DAY_TYPES } from "../workspace/calendar";
 import type {
@@ -428,18 +429,26 @@ export function railFindings(view: RailView, max = MAX_FINDINGS): RailFinding[] 
 const round = (v: number, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 
 /**
- * Purpose: build a railway with its terrain heights, as the editor does. Output: the view, and why the heights did
- * not load (null when they did); the build without them otherwise.
+ * Purpose: build a railway with its terrain heights, as the editor does, and with `streets` the streets under it
+ * for its level crossings. Output: the view, why the heights did not load (null when they did; the build is then
+ * without them) and why some street tiles did not load (null when they all did).
  */
 async function buildIt(
   e: RailEngine,
   doc: Network,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
-): Promise<{ view: RailView; terrain: string | null }> {
+  streets?: StreetTileFetcher,
+): Promise<{ view: RailView; terrain: string | null; streets: string | null }> {
+  let failed: string | null = null;
   try {
-    return { view: await buildWithTerrain(e, doc, heights), terrain: null };
+    const under = streets ? { fetch: streets, failed: (why: string) => (failed = why) } : undefined;
+    return { view: await buildWithTerrain(e, doc, heights, under), terrain: null, streets: failed };
   } catch (err) {
-    return { view: e.build(doc, null), terrain: err instanceof Error ? err.message : String(err) };
+    return {
+      view: e.build(doc, null),
+      terrain: err instanceof Error ? err.message : String(err),
+      streets: null,
+    };
   }
 }
 
@@ -1213,6 +1222,19 @@ export interface RailCatalogue {
   signals: { id: number; kind: string; name: string; facing: number; lonlat: LonLat; generated: boolean }[];
   diamonds: { id: string; tracks: [number, number]; angle_deg: number; slip: string | null }[];
   yards: Yard[];
+  /** Where street-level track crosses an OpenStreetMap street or path, as the railway tool finds them. */
+  level_crossings: {
+    id: string;
+    track: number;
+    street: string;
+    class: string;
+    protection: string;
+    path: string | null;
+    angle_deg: number;
+    standard: boolean;
+    special_measures: string[];
+    lonlat: LonLat;
+  }[];
 }
 
 /** Purpose: the catalogue and the named parts of a build, for an agent. */
@@ -1257,27 +1279,43 @@ function catalogueOf(doc: Network, view: RailView, vehiclesOff: ReadonlySet<stri
         slip: doc.slips?.find((x) => x.crossing === c.id)?.element ?? null,
       })),
     yards: doc.yards ?? [],
+    level_crossings: (view.level_crossings ?? []).map((x) => ({
+      id: x.id,
+      track: x.track,
+      street: x.street,
+      class: x.class,
+      protection: x.protection,
+      path: x.path,
+      angle_deg: round(x.angle_deg, 1),
+      standard: x.standard,
+      special_measures: x.special_measures,
+      lonlat: x.lonlat,
+    })),
   };
 }
 
 /**
  * Purpose: the railway tool's checks of the saved railway, for an agent: the railway built with its terrain
  * heights, its findings, the service lines the timetables cannot run yet, and what the tool offers to build with
- * (turnouts, slips, trains) with the switches, signals, diamond crossings and yards drawn.
- * Inputs: the railway, the project's preferences, the terrain heights, and the most findings to list (the
- * summary counts them all). Output: null without a railway. Call with the rail engine loaded and the project's
- * rail rules set.
+ * (turnouts, slips, trains) with the switches, signals, diamond crossings, yards and level crossings drawn.
+ * Inputs: the railway, the project's preferences, the terrain heights, the most findings to list (the summary
+ * counts them all), and the street tiles: with them the railway is built with the streets under it, as the
+ * railway tool builds it, so its level crossings and their findings are there. Output: null without a railway.
+ * Call with the rail engine loaded and the project's rail rules set.
  */
 export async function railwayCheck(
   railway: Network | null,
   prefs: PreferencesDoc | null,
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
   max = MAX_FINDINGS,
-): Promise<(Omit<RailEditDone, "doc" | "made"> & { catalogue: RailCatalogue }) | null> {
+  streetTile?: StreetTileFetcher,
+): Promise<
+  (Omit<RailEditDone, "doc" | "made"> & { streets: string | null; catalogue: RailCatalogue }) | null
+> {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
   const e = await loadRailEngine();
   try {
-    const { view, terrain } = await buildIt(e, railway, heights);
+    const { view, terrain, streets } = await buildIt(e, railway, heights, streetTile);
     const reach = (railway.lines ?? []).flatMap((l) => unreachable(e, railway, l));
     const r = done(railway, view, terrain, null, reach, max);
     return {
@@ -1286,6 +1324,7 @@ export async function railwayCheck(
       ...(r.truncated ? { truncated: true } : {}),
       line_problems: r.line_problems,
       terrain: r.terrain,
+      streets,
       catalogue: catalogueOf(railway, view, vehiclesOffFrom(prefs)),
     };
   } finally {
