@@ -9,6 +9,7 @@ import {
   BadRequestException,
   ConflictException,
   Inject,
+  HttpException,
   Injectable,
   Logger,
   NotFoundException,
@@ -289,7 +290,8 @@ export class GeodataService implements OnApplicationBootstrap {
   /**
    * Purpose: the Geofabrik regions an import of the project area downloads: for each polygon the smallest region
    * holding it, each region once (a project across a border needs one per country).
-   * Throws 400 naming a polygon no region holds.
+   * Throws 400 naming a polygon no region holds, and Geofabrik's own answer (503 when it cannot be reached) when
+   * its region index cannot be read.
    */
   async regions(actor: ProjectActor, projectId: string): Promise<GeofabrikRegion[]> {
     await this.projects.access(actor, projectId, "read");
@@ -299,18 +301,25 @@ export class GeodataService implements OnApplicationBootstrap {
 
   private async regionsFor(polygons: readonly AreaPolygon[]): Promise<GeofabrikRegion[]> {
     const out = new Map<string, GeofabrikRegion>();
-    for (const p of polygons) {
-      const box = polygonsBox([p])!;
-      // Never a whole continent: a polygon across a border takes the countries it reaches instead.
-      const held = (await this.geofabrik.regions(box)).filter((r) => !CONTINENTS.has(r.id));
-      // A region already chosen for another polygon is reused when it holds this one too.
-      const pick = held.find((r) => out.has(r.id)) ?? held[0];
-      const picks = pick ? [pick] : await this.geofabrik.regionsCovering(p.ring, new Set(out.keys()));
-      if (!picks.length)
-        throw new BadRequestException(
-          `No Geofabrik region holds the polygon ${p.name}. Use Overpass or upload an .osm.pbf file.`,
-        );
-      for (const r of picks) out.set(r.id, r);
+    try {
+      for (const p of polygons) {
+        const box = polygonsBox([p])!;
+        // Never a whole continent: a polygon across a border takes the countries it reaches instead.
+        const held = (await this.geofabrik.regions(box)).filter((r) => !CONTINENTS.has(r.id));
+        // A region already chosen for another polygon is reused when it holds this one too.
+        const pick = held.find((r) => out.has(r.id)) ?? held[0];
+        const picks = pick ? [pick] : await this.geofabrik.regionsCovering(p.ring, new Set(out.keys()));
+        if (!picks.length)
+          throw new BadRequestException(
+            `No Geofabrik region holds the polygon ${p.name}. Use Overpass or upload an .osm.pbf file.`,
+          );
+        for (const r of picks) out.set(r.id, r);
+      }
+    } catch (e) {
+      // The index could not be read (Syria test: the server had no route to Geofabrik): its reason, with its
+      // status, for the planner, not a 500.
+      if (e instanceof GeofabrikError) throw new HttpException(e.message, e.status);
+      throw e;
     }
     return [...out.values()];
   }

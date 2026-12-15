@@ -13,6 +13,7 @@ import {
   resumeHeaders,
   writePartInfo,
 } from "./partial-download";
+import { TryAgain, withRetries } from "./retry";
 import { USER_AGENT } from "./user-agent";
 
 /**
@@ -39,6 +40,9 @@ class BrokeOff extends GeofabrikError {
     super(message, 502);
   }
 }
+
+/** A request that got no answer at all (the connection failed): it may be asked again. */
+class NoConnection extends GeofabrikError {}
 
 /** One region a planner can pick, smallest first. */
 export interface GeofabrikRegion {
@@ -213,7 +217,20 @@ export interface GeofabrikOptions {
   maxBytes: number;
   timeoutMs: number;
   fetchImpl: typeof fetch;
+  /**
+   * Waits before asking again after a connection failed (no answer at all, not a timeout), ms; default
+   * `CONNECT_BACKOFF_MS`. Tests pass `[]` or their own `sleep`.
+   */
+  backoffMs?: readonly number[];
+  sleep?: (ms: number) => Promise<void>;
 }
+
+/**
+ * A connection that failed is asked again after these waits: a short outage or a failed connection attempt (an
+ * automatic import at project creation failed in 1.2 s with "fetch failed" while the same address answered a few
+ * minutes later, Damascus test) should not fail the import.
+ */
+export const CONNECT_BACKOFF_MS = [1_000, 3_000, 9_000] as const;
 
 /** A region's downloaded file and the address it came from. */
 export interface DownloadedExtract {
@@ -475,7 +492,8 @@ export class GeofabrikClient {
     if (/-latest\.osm\.pbf$/.test(url)) tries.push(`${url.replace(/-latest\.osm\.pbf$/, ".osm.pbf")}.md5`);
     for (const u of tries) {
       try {
-        const res = await this.get(u, 60_000, signal);
+        // Not asked again on a failed connection: the download itself is, and goes on without a checksum.
+        const res = await this.get(u, 60_000, signal, {}, false);
         const text = (await res.text()).slice(0, 1000);
         const md5 = parseMd5(text);
         if (md5) return md5;
@@ -576,7 +594,37 @@ export class GeofabrikClient {
     return parsed;
   }
 
+  /**
+   * Purpose: one GET under the gateway's rules (`getOnce`); a connection that failed (no answer at all, not a
+   * timeout, not a cancelled import) is asked again after each of the waits in `backoffMs` unless `retry` is false.
+   */
   private async get(
+    url: string,
+    timeoutMs: number,
+    signal?: AbortSignal,
+    extra: Record<string, string> = {},
+    retry = true,
+  ): Promise<Response> {
+    const sleep = this.o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms).unref()));
+    return withRetries(
+      {
+        backoffMs: retry ? (this.o.backoffMs ?? CONNECT_BACKOFF_MS) : [],
+        sleep: async (ms) => {
+          await sleep(ms);
+          if (signal?.aborted) throw new GeofabrikError("Download cancelled", 499);
+        },
+      },
+      async () => {
+        try {
+          return await this.getOnce(url, timeoutMs, signal, extra);
+        } catch (e) {
+          throw e instanceof NoConnection ? new TryAgain(e) : e;
+        }
+      },
+    );
+  }
+
+  private async getOnce(
     url: string,
     timeoutMs: number,
     signal?: AbortSignal,
@@ -606,19 +654,17 @@ export class GeofabrikClient {
       // container was refused while the host reached Geofabrik).
       const code = ctrl.signal.aborted ? null : unreachableCode(e);
       if (code && !url.startsWith(`${this.o.baseUrl}/`))
-        throw new GeofabrikError(`${new URL(url).host} cannot be reached from this server (${code})`, 503);
+        throw new NoConnection(`${new URL(url).host} cannot be reached from this server (${code})`, 503);
       if (code)
-        throw new GeofabrikError(
+        throw new NoConnection(
           `Geofabrik (${new URL(url).host}) cannot be reached from this server (${code}). Check the server's ` +
             "network: a container may have no route to the internet although its host has one. An area of up to " +
             "400 km² is read from Overpass instead.",
           503,
         );
       const who = serverName(url, this.o.baseUrl);
-      throw new GeofabrikError(
-        ctrl.signal.aborted ? `${who} did not answer in time` : `${who} is unreachable: ${reason(e)}`,
-        ctrl.signal.aborted ? 504 : 502,
-      );
+      if (ctrl.signal.aborted) throw new GeofabrikError(`${who} did not answer in time`, 504);
+      throw new NoConnection(`${who} is unreachable: ${reason(e)}`, 502);
     } finally {
       // The body of a download is read after `get` returns; keep the timer for small requests only.
       if (timeoutMs <= 120_000) clearTimeout(timer);
