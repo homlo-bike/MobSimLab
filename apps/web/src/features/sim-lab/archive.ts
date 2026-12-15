@@ -8,7 +8,10 @@ import { paramValue } from "../benefits/params";
 import { periodWindows } from "../demand/bundle";
 import { type DemandRidership, demandStopBoardings } from "../demand/ridership";
 import { pickStreetParams, railLoadPlans, streetLoadPlans } from "../capacity/loadPlans";
-import { demandLineLoad, type LineLoad, type LoadLine, lineLoad } from "../capacity/loads";
+import { demandLineLoad, type LineLoad, type LoadLine, type LoadShares, lineLoad } from "../capacity/loads";
+import { dwellModel, stopDwells, trainsPerHour } from "../capacity/dwells";
+import type { LineInfo } from "../capacity/types";
+import { engineLines } from "../railways/serviceLines";
 import { projectRunSettings } from "../capacity/projectSettings";
 import { type StreetRunner, runStreetsOnServer } from "../capacity/replayClient";
 import {
@@ -80,39 +83,9 @@ export async function simulationTest(
         )
       ).lines
     : [];
-  const shares = {
-    peakHour: paramValue("benefit.ridership.peak_hour_share", "*", prefs)[1],
-    peakDirection: paramValue("benefit.ridership.peak_direction_share", "*", prefs)[1],
-  };
+  const shares = loadShares(prefs);
   const infos = cap.lines.map((l) => l.info);
-  const plans = [...(railway ? railLoadPlans(railway, infos) : []), ...streetLoadPlans(streets, prefs)];
-  const linesAt = (n: string) => plans.filter((p) => p.sequences.some((s) => s.includes(n))).length;
-  const zones: RidershipZones = input.ridership
-    ? await (input.loadRidership ?? loadZones)(input.ridership).catch(() => ({ zones: [], notes: [] }))
-    : { zones: [], notes: [] };
-  const demand = input.demandRidership;
-  const windows = periodWindows({ values: prefs ?? {} });
-  const loads: Record<string, LineLoad> = {};
-  for (const p of plans) {
-    const sections = demand?.sections?.[p.key];
-    if (sections?.length && demand?.periodHours) {
-      loads[p.key] = demandLineLoad(
-        p,
-        demand.lines[p.key] ?? 0,
-        { patterns: sections, hours: demand.periodHours, windows, factor: demand.frequency?.[p.key] ?? 1 },
-        w.from_s,
-        w.to_s,
-      );
-      continue;
-    }
-    const names = [...new Set(p.sequences.flat())];
-    const est = {
-      ...estimatedBoardings(zones.zones, p.mode, names, prefs, input.ridership?.doc ?? null),
-      ...(demand ? demandStopBoardings(names, demand, linesAt) : {}),
-    };
-    const line: LoadLine = { ...p, boardings: lineBoardings(names, est, input.ownBoardings, linesAt) };
-    loads[p.key] = lineLoad(line, w.from_s, w.to_s, shares);
-  }
+  const loads = await simulationLoads(input, infos, w);
   if (!Object.values(loads).some((l) => l.daily > 0)) return null;
   const summary = testSummary(
     cap.lines.map((l) => ({ id: l.info.id, name: l.info.name, planned: l.planned })),
@@ -125,6 +98,124 @@ export async function simulationTest(
   );
   if (!Object.keys(summary.lines).length) return null;
   return { key: networkKey(railway, input.streetLines), summary };
+}
+
+/** Purpose: the shares of the day's riders in the peak hour and in its busier direction (project or library). */
+function loadShares(prefs: Record<string, number> | undefined): LoadShares {
+  return {
+    peakHour: paramValue("benefit.ridership.peak_hour_share", "*", prefs)[1],
+    peakDirection: paramValue("benefit.ridership.peak_direction_share", "*", prefs)[1],
+  };
+}
+
+/**
+ * Purpose: the riders of each line, and the stops the drawn trains stand longer at, from the Tables tab's
+ * estimate, the demand run picked for ridership and the planner's own boardings, as the system test worked them
+ * out. Output: per drawn rail line its boardings and the dwell at each of its stations in the period.
+ */
+async function ridersOf(input: ArchiveInputs, infos: readonly LineInfo[]) {
+  const { railway, prefs } = input;
+  const streets = input.streetLines
+    .map((line, index) => ({ line, index }))
+    .filter(({ line }) => circuit(line) !== null);
+  const plans = [...(railway ? railLoadPlans(railway, [...infos]) : []), ...streetLoadPlans(streets, prefs)];
+  const linesAt = (n: string) => plans.filter((p) => p.sequences.some((s) => s.includes(n))).length;
+  const zones: RidershipZones = input.ridership
+    ? await (input.loadRidership ?? loadZones)(input.ridership).catch(() => ({ zones: [], notes: [] }))
+    : { zones: [], notes: [] };
+  const demand = input.demandRidership;
+  const boardingsOf = (p: { mode: string; sequences: string[][] }) => {
+    const names = [...new Set(p.sequences.flat())];
+    const est = {
+      ...estimatedBoardings(zones.zones, p.mode, names, prefs, input.ridership?.doc ?? null),
+      ...(demand ? demandStopBoardings(names, demand, linesAt) : {}),
+    };
+    return lineBoardings(names, est, input.ownBoardings, linesAt);
+  };
+  return { plans, boardingsOf };
+}
+
+/**
+ * Purpose: with the ridership estimates on, how long the drawn trains stand at each station in the period:
+ * longer where many people board and alight (capacity/dwells.ts), as the system test sent them to the server.
+ * Output: per rail line id the dwell at each of its stations (null: the usual one); empty without riders.
+ */
+export async function simulationDwells(
+  input: ArchiveInputs,
+  w: { from_s: number; to_s: number },
+): Promise<Record<string, (number | null)[]>> {
+  const { railway, prefs } = input;
+  if (!railway) return {};
+  const { plans, boardingsOf } = await ridersOf(input, []);
+  const byId = new Map(plans.filter((p) => p.key.startsWith("rail:")).map((p) => [p.id, p]));
+  const out: Record<string, (number | null)[]> = {};
+  for (const l of engineLines(railway, railway.lines ?? [], prefs)) {
+    const p = byId.get(l.id);
+    if (!p) continue;
+    const line: LoadLine = { ...p, perHour: (h) => trainsPerHour(l, h), boardings: boardingsOf(p) };
+    const usual = l.dwell_s ?? paramNumber("mode.dwell_s", prefs, l.mode);
+    out[l.id] = stopDwells(
+      line,
+      l.vehicle.length_m * l.units,
+      usual,
+      dwellModel(prefs, l.mode),
+      w.from_s,
+      w.to_s,
+      loadShares(prefs),
+    ).dwells;
+  }
+  return out;
+}
+
+/**
+ * Purpose: every line's passenger load in a period of a simulation: the demand run's riders on each section
+ * where it assigned the line, else the boardings at its stops; each drawn rail line with the stop its trains
+ * stand longest at. Output: loads by line key (`rail:<id>`, `street:<index>`).
+ */
+export async function simulationLoads(
+  input: ArchiveInputs,
+  infos: readonly LineInfo[],
+  w: { from_s: number; to_s: number },
+): Promise<Record<string, LineLoad>> {
+  const { railway, prefs } = input;
+  const { plans, boardingsOf } = await ridersOf(input, infos);
+  const demand = input.demandRidership;
+  const windows = periodWindows({ values: prefs ?? {} });
+  const shares = loadShares(prefs);
+  const rail = new Map(
+    railway ? engineLines(railway, railway.lines ?? [], prefs).map((l) => [l.id, l] as const) : [],
+  );
+  const loads: Record<string, LineLoad> = {};
+  for (const p of plans) {
+    const sections = demand?.sections?.[p.key];
+    if (sections?.length && demand?.periodHours) {
+      loads[p.key] = demandLineLoad(
+        p,
+        demand.lines[p.key] ?? 0,
+        { patterns: sections, hours: demand.periodHours, windows, factor: demand.frequency?.[p.key] ?? 1 },
+        w.from_s,
+        w.to_s,
+      );
+    } else {
+      const line: LoadLine = { ...p, boardings: boardingsOf(p) };
+      loads[p.key] = lineLoad(line, w.from_s, w.to_s, shares);
+    }
+    const l = p.key.startsWith("rail:") ? rail.get(p.id) : undefined;
+    if (l) {
+      const line: LoadLine = { ...p, perHour: (h) => trainsPerHour(l, h), boardings: boardingsOf(p) };
+      const { longest } = stopDwells(
+        line,
+        l.vehicle.length_m * l.units,
+        l.dwell_s ?? paramNumber("mode.dwell_s", prefs, l.mode),
+        dwellModel(prefs, l.mode),
+        w.from_s,
+        w.to_s,
+        shares,
+      );
+      if (longest) loads[p.key]!.dwell = longest;
+    }
+  }
+  return loads;
 }
 
 /**
