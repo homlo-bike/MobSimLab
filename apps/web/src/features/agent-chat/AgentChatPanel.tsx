@@ -547,8 +547,8 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
           placeholder={placeholder}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
-            // Enter sends, as it did when this was a one-line box.
-            if (e.key === "Enter" && !e.nativeEvent.isComposing) void submit(e);
+            // Enter sends, as it did when this was a one-line box; Shift+Enter starts a new line.
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) void submit(e);
           }}
         />
         <button type="submit" className="btn btn-pri" disabled={busy || !text.trim() || !canWrite}>
