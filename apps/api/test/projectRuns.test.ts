@@ -899,9 +899,21 @@ describe.skipIf(!projectRunsBuilt())("street lines an agent adds, changes and re
 });
 
 describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railway tool does", () => {
-  // Ground heights everywhere 700 m (Damascus), no other data.
-  const data = async (name: string, args: unknown[]) =>
-    name === "heights" ? (args[0] as unknown[]).map(() => 700) : [];
+  // Ground heights everywhere 700 m (Damascus), no other data. Whole terrain tiles as TerrainService.tileHeights
+  // answers them: kept between calls, null for a tile asked without points that is not kept yet.
+  const tiles = new Map<string, number[]>();
+  const data = async (name: string, args: unknown[]) => {
+    if (name === "heights") return (args[0] as unknown[]).map(() => 700);
+    if (name !== "terrainTiles") return [];
+    return (args[0] as { key: string; points?: unknown[] }[]).map((a) => {
+      if (!a.points) return tiles.get(a.key) ?? null;
+      tiles.set(
+        a.key,
+        a.points.map(() => 700),
+      );
+      return tiles.get(a.key)!;
+    });
+  };
   type Rail = {
     stations: { id: number; name: string; rotation_deg: number; island_platforms: number }[];
     tracks: {

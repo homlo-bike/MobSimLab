@@ -269,6 +269,18 @@ describe("taking existing railways over", () => {
     await expect(
       railwayChange(r.doc, null, { action: "take_over", lines: [tram] }, heights, railArea),
     ).rejects.toThrow(/no line on offer/);
+    // A batch with a key taken over since it was listed takes the others and names the key as skipped.
+    const rhine = listed.lines[0]!.key;
+    const rest = await railwayChange(
+      r.doc,
+      null,
+      { action: "take_over", lines: [tram, rhine, tram] },
+      heights,
+      railArea,
+    );
+    expect(rest.skipped).toEqual([tram]);
+    expect(rest.doc.tracks.map((t) => t.osm_ways)).toEqual([[3], [1, 2]]);
+    expect(r.skipped).toBeUndefined();
     await expect(
       railwayChange(null, null, { action: "take_over" }, heights, async () => null),
     ).rejects.toThrow(/no OpenStreetMap import/);

@@ -3,6 +3,7 @@ import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import {
   CopernicusDemClient,
+  DemError,
   cellName,
   copernicusEndpoint,
   decodeTile,
@@ -504,5 +505,57 @@ describe("heights under load (alpha retest, 10 Dec)", () => {
     );
     for (const a of answers) expect(a).toEqual(points.map(([lon]) => lon));
     expect(most).toBeLessThanOrEqual(500 * HEIGHTS_AT_ONCE);
+  });
+});
+
+describe("terrain tiles kept between the agents' railway changes (Syria take-over, 15 Dec)", () => {
+  const tile = (n: number): [number, number][] => Array.from({ length: 4 }, (_, i) => [n + i, 30]);
+  const setup = (down = false) => {
+    let read = 0;
+    const dem = {
+      elevation: async (lon: number) => {
+        read++;
+        if (down) throw new DemError("down", 503);
+        return lon >= 6 ? null : lon * 100;
+      },
+    };
+    let changed: (projectId: string) => void = () => undefined;
+    const imported = {
+      heights: async (_: string, p: unknown[]) => ({ values: p.map(() => undefined), sources: [] }),
+      onChange: (fn: (projectId: string) => void) => (changed = fn),
+    };
+    const fallback = { elevations: async (p: [number, number][]) => p.map(() => 7) };
+    const terrain = new TerrainService(dem as never, {} as never, imported as never, fallback as never);
+    return { terrain, reads: () => read, change: (id: string) => changed(id) };
+  };
+
+  it("reads a tile once, answers it from memory after, and null for a tile asked without points", async () => {
+    const { terrain, reads, change } = setup();
+    expect(await terrain.tileHeights("p", [{ key: "1/1" }])).toEqual([null]);
+    const first = await terrain.tileHeights("p", [
+      { key: "1/1", points: tile(1) },
+      { key: "6/1", points: tile(6) },
+    ]);
+    expect(first).toEqual([
+      [100, 200, 300, 400],
+      [null, null, null, null],
+    ]);
+    expect(reads()).toBe(8);
+    expect(await terrain.tileHeights("p", [{ key: "6/1" }, { key: "1/1" }, { key: "2/1" }])).toEqual([
+      [null, null, null, null],
+      [100, 200, 300, 400],
+      null,
+    ]);
+    expect(reads()).toBe(8);
+    // Kept for the project only, and dropped when its elevation imports change.
+    expect(await terrain.tileHeights("q", [{ key: "1/1" }])).toEqual([null]);
+    change("p");
+    expect(await terrain.tileHeights("p", [{ key: "1/1" }])).toEqual([null]);
+  });
+
+  it("does not keep heights from a fallback source", async () => {
+    const { terrain } = setup(true);
+    expect(await terrain.tileHeights("p", [{ key: "1/1", points: tile(1) }])).toEqual([[7, 7, 7, 7]]);
+    expect(await terrain.tileHeights("p", [{ key: "1/1" }])).toEqual([null]);
   });
 });
