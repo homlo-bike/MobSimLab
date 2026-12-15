@@ -183,6 +183,71 @@ describe("Sim Lab Test tab", () => {
   });
 });
 
+describe("a finished simulation's capacity period", () => {
+  it("lists what to improve above the line cards (lost in the Sim Lab rework)", async () => {
+    const planned = {
+      headway_s: 300,
+      per_hour: 12,
+      unplaced: 4,
+      trips: 20,
+      consumption: 0.7,
+      terminal: "Westpark",
+      terminal_share: 0.5,
+      bottleneck: "t1#0",
+      bottleneck_share: 0.7,
+      theoretical_per_hour: 14,
+      limit_per_hour: 12,
+      punctuality: 1,
+      max_delay_s: 0,
+      knock_on_s: 0,
+      disturbed_punctuality: 1,
+      residual_delay_s: 0,
+      stable: true,
+      problems: [],
+      verdict: "not_enough_capacity",
+    };
+    const done = sim({
+      status: "done",
+      result: {
+        steps: [{ key: "capacity:am", kind: "capacity", period: "am", from_s: 7 * 3600, to_s: 9 * 3600 }],
+        steps_done: ["capacity:am"],
+        calendar: null,
+        capacity: {
+          am: {
+            run: {
+              params: { from_s: 7 * 3600, to_s: 9 * 3600, occupancy_limit_share: 0.85 },
+              verdict: "not_enough_capacity",
+              lines: [],
+              fleet: { trips: 20, vehicles: 4, peak_out: 4, reserve: 1, routes_locked: 0 },
+              issues: [],
+            },
+            lines: [{ info: { id: "M1", name: "M1", bands: [] }, planned, sweep: [], sweeping: false }],
+            notes: [],
+          },
+        } as never,
+        road: {},
+        parts: [],
+        checks: { max_capacity: false, ridership: false, street_peaks: false, conflicts: false },
+        verdict: null,
+      },
+    });
+    render(
+      <SimLabTest
+        api={fakeApi([done])}
+        canRun
+        railway={null}
+        preferences={PREFS}
+        tables={TABLES}
+        currency={null}
+        today={TODAY}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: /Full simulation · 2027/ }));
+    const advice = await screen.findByRole("region", { name: "What to improve" });
+    expect(advice.textContent).toContain("M1: trips that do not fit on the track: 4");
+  });
+});
+
 describe("the Journey view", () => {
   it("opens once a full simulation has finished", async () => {
     const period = sim({ id: "p", status: "done" }, {
