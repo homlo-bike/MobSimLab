@@ -33,7 +33,7 @@ use crate::geom::{BBox, P2};
 use crate::model::{Level, SwitchKind};
 use crate::params::{defaults, RailMode};
 use crate::proj::LocalTm;
-use crate::takeover::{chainage_of, dist_to, length, point_at, Corner};
+use crate::takeover::{dist_to, length, point_at, Chunked, Corner};
 
 /// A station node is matched to a running line this near, m.
 const STATION_NEAR_M: f64 = 100.0;
@@ -327,6 +327,8 @@ struct St {
 struct Geo {
     c: Vec<P2>,
     len: f64,
+    /// `c` in runs, for finding where the line's nodes lie on it.
+    runs: Chunked,
 }
 
 impl Geo {
@@ -344,9 +346,9 @@ impl Geo {
     }
     /// Signed distance of `q` from the line, left positive.
     fn offset(&self, q: P2) -> f64 {
-        let s = chainage_of(&self.c, q);
+        let s = self.runs.chainage(&self.c, q);
         let p = point_at(&self.c, s);
-        let d = dist_to(&self.c, q);
+        let d = self.runs.dist(&self.c, q, f64::INFINITY);
         if self.heading(s).cross(q.sub(p)) >= 0.0 {
             d
         } else {
@@ -368,7 +370,7 @@ fn leg_m(mode: RailMode) -> f64 {
 fn level_along(l: &PlanLine, g: &Geo, s: f64) -> Level {
     let mut lv = l.level;
     for c in &l.corners {
-        if chainage_of(&g.c, P2::new(c.x, c.y)) > s {
+        if g.runs.chainage(&g.c, P2::new(c.x, c.y)) > s {
             break;
         }
         if let Some(x) = c.level {
@@ -390,7 +392,8 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         .map(|l| {
             let c: Vec<P2> = l.osm.iter().map(|p| P2::new(p[0], p[1])).collect();
             let len = length(&c);
-            Geo { c, len }
+            let runs = Chunked::new(&c);
+            Geo { c, len, runs }
         })
         .collect();
     let mut pos: HashMap<i64, P2> = HashMap::new();
@@ -408,9 +411,11 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         for (k, ns) in [&l.nodes, &l.nodes_other].into_iter().enumerate() {
             for n in ns {
                 if let Some(p) = pos.get(n) {
-                    on.entry(*n)
-                        .or_default()
-                        .push((i, chainage_of(&geo[i].c, *p), k as u8));
+                    on.entry(*n).or_default().push((
+                        i,
+                        geo[i].runs.chainage(&geo[i].c, *p),
+                        k as u8,
+                    ));
                 }
             }
         }
@@ -584,7 +589,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
                         break;
                     };
                     if q.dist(*p) >= 15.0 || j == 0 || j as usize + 1 == r.nodes.len() {
-                        let off = dist_to(&geo[m].c, *q);
+                        let off = geo[m].runs.dist(&geo[m].c, *q, f64::INFINITY);
                         if off > 1.5 && best.is_none_or(|b| off > b.0) {
                             best = Some((off, *q));
                         }
@@ -655,7 +660,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         // The nearest running line, but the line a passing loop leaves rather than the loop.
         let mut near: Vec<(usize, f64)> = (0..lines.len())
             .filter(|&i| !dropped[i] && lines[i].service.is_empty() && geo[i].len > 0.0)
-            .map(|i| (i, dist_to(&geo[i].c, q)))
+            .map(|i| (i, geo[i].runs.dist(&geo[i].c, q, f64::INFINITY)))
             .filter(|x| x.1 <= STATION_NEAR_M)
             .collect();
         near.sort_by(|a, b| a.1.total_cmp(&b.1));
@@ -677,15 +682,17 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         let (mut sides, mut islands) = (0u8, 0u8);
         for pl in &platforms {
             let mid = point_at(pl, length(pl) / 2.0);
-            if mid.dist(q) > PLATFORM_NEAR_M || dist_to(&g.c, mid) > PLATFORM_BESIDE_M {
+            if mid.dist(q) > PLATFORM_NEAR_M
+                || g.runs.dist(&g.c, mid, f64::INFINITY) > PLATFORM_BESIDE_M
+            {
                 continue;
             }
             for x in pl {
-                let s = chainage_of(&g.c, *x);
+                let s = g.runs.chainage(&g.c, *x);
                 lo = lo.min(s);
                 hi = hi.max(s);
             }
-            let h = g.heading(chainage_of(&g.c, mid));
+            let h = g.heading(g.runs.chainage(&g.c, mid));
             let (mut left, mut right) = (false, false);
             let probe = BBox::of([mid]);
             for (bb, pts) in &rail_boxes {
@@ -712,7 +719,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
         let (c, mut platform) = if from_osm {
             ((lo + hi) / 2.0, (hi - lo).clamp(MIN_PLATFORM_M, 1_000.0))
         } else {
-            (chainage_of(&g.c, q), p.platform_length_m)
+            (g.runs.chainage(&g.c, q), p.platform_length_m)
         };
         // Room between the switches, the line's ends and other stations.
         let mut room = c.min(g.len - c);
@@ -749,7 +756,10 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
             }
             let (s0, s1) = (sws[w0].s.min(sws[w1].s), sws[w0].s.max(sws[w1].s));
             let mid = point_at(&geo[b].c, geo[b].len / 2.0);
-            if s0 < c - half && s1 > c + half && dist_to(&g.c, mid) <= LOOP_BESIDE_M {
+            if s0 < c - half
+                && s1 > c + half
+                && g.runs.dist(&g.c, mid, f64::INFINITY) <= LOOP_BESIDE_M
+            {
                 by.push((b, g.offset(mid)));
             }
         }
@@ -865,7 +875,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
                 .corners
                 .iter()
                 .filter(|c| {
-                    let s = chainage_of(&g.c, P2::new(c.x, c.y));
+                    let s = g.runs.chainage(&g.c, P2::new(c.x, c.y));
                     s > ca && s < cz
                 })
                 .copied()
@@ -875,7 +885,7 @@ pub fn plan(lines: &[PlanLine], rails: &[ExistingRail], osm: &OsmFeatures, tm: &
                 .iter()
                 .filter(|n| {
                     pos.get(n)
-                        .is_some_and(|p| (a..=z).contains(&chainage_of(&g.c, *p)))
+                        .is_some_and(|p| (a..=z).contains(&g.runs.chainage(&g.c, *p)))
                 })
                 .copied()
                 .collect();

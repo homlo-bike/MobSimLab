@@ -292,12 +292,27 @@ fn chains(
             ends.push((*b, *pb));
         }
     }
+    // Looked up by grid cell: comparing every end with every other took seconds for a national network.
+    let cell_of = |q: P2| {
+        (
+            (q.x / SAME_SPOT_M).floor() as i64,
+            (q.y / SAME_SPOT_M).floor() as i64,
+        )
+    };
+    let mut by_cell: HashMap<(i64, i64), Vec<usize>> = HashMap::new();
+    for (i, &(_, q)) in ends.iter().enumerate() {
+        by_cell.entry(cell_of(q)).or_default().push(i);
+    }
     let mut same_spot: HashMap<i64, i64> = HashMap::new();
     for &(n, q) in &ends {
-        let k = ends
-            .iter()
+        let (cx, cy) = cell_of(q);
+        let k = (cx - 1..=cx + 1)
+            .flat_map(|x| (cy - 1..=cy + 1).map(move |y| (x, y)))
+            .filter_map(|c| by_cell.get(&c))
+            .flatten()
+            .map(|&i| ends[i])
             .filter(|(_, o)| o.dist(q) <= SAME_SPOT_M)
-            .map(|(m, _)| *m)
+            .map(|(m, _)| m)
             .min()
             .unwrap_or(n);
         if k != n {
@@ -508,9 +523,9 @@ pub(crate) fn nearest(line: &[P2], q: P2) -> (P2, P2) {
     (best.1, best.2)
 }
 
-/// Purpose: whether `a` runs beside `b` (track centres apart) along at least `PAIR_SHARE` of its
-/// length, in the same or the opposite direction. Output: whether `b` runs the other way.
-fn beside(a: &[P2], b: &[P2]) -> Option<bool> {
+/// Purpose: whether `a` runs beside line `b` (track centres apart) along at least `PAIR_SHARE` of
+/// its length, in the same or the opposite direction. Output: whether `b` runs the other way.
+fn beside(a: &[P2], b: usize, grid: &SegGrid) -> Option<bool> {
     let sa = resample(a, STEP_M);
     if sa.len() < 3 {
         return None;
@@ -518,8 +533,10 @@ fn beside(a: &[P2], b: &[P2]) -> Option<bool> {
     let mut near = 0usize;
     let mut same = 0i64;
     for w in sa.windows(2) {
-        let (p, dir) = nearest(b, w[0]);
-        let d = p.dist(w[0]);
+        // Nothing of `b` within PAIR_MAX_M: not beside it there.
+        let Some((d, _, dir)) = grid.nearest(b, w[0]) else {
+            continue;
+        };
         if (PAIR_MIN_M..=PAIR_MAX_M).contains(&d) {
             let along = w[1].sub(w[0]).unit().dot(dir);
             if along.abs() > 0.98 {
@@ -531,18 +548,124 @@ fn beside(a: &[P2], b: &[P2]) -> Option<bool> {
     (near as f64 >= PAIR_SHARE * (sa.len() - 1) as f64).then_some(same < 0)
 }
 
-/// Purpose: the line midway between two lines side by side (`b` in the same direction as `a`).
-fn midway(a: &[P2], b: &[P2]) -> Vec<P2> {
+/// Purpose: the line midway between two lines side by side (`b` in the same direction as `a`;
+/// line `j` of the grid, perhaps the other way round).
+fn midway(a: &[P2], b: &[P2], j: usize, grid: &SegGrid) -> Vec<P2> {
     let sa = resample(a, STEP_M);
     let mut mid: Vec<P2> = sa
         .iter()
         .map(|q| {
-            let (p, _) = nearest(b, *q);
+            // Beside it, the grid finds the nearest point at once; elsewhere it is looked for.
+            let p = grid
+                .nearest(j, *q)
+                .map_or_else(|| nearest(b, *q).0, |(_, p, _)| p);
             q.add(p).mul(0.5)
         })
         .collect();
     mid.dedup_by(|x, y| x.dist(*y) < 0.5);
     mid
+}
+
+/// The segments of some lines by the grid cells (`PAIR_MAX_M` across) they pass through, to find
+/// what lies within `PAIR_MAX_M` of a point without measuring every line: pairing the lines of a
+/// national network (2,000 OSM ways) two by two took many minutes (Syria, 15 Dec).
+struct SegGrid<'a> {
+    lines: Vec<&'a [P2]>,
+    cells: HashMap<(i64, i64), Vec<(u32, u32)>>,
+}
+
+impl<'a> SegGrid<'a> {
+    /// Purpose: index the segments (line, index) of the lines by every cell each passes through.
+    fn new(lines: Vec<&'a [P2]>) -> Self {
+        let mut cells: HashMap<(i64, i64), Vec<(u32, u32)>> = HashMap::new();
+        let c = |v: f64| (v / PAIR_MAX_M).floor() as i64;
+        for (l, pts) in lines.iter().enumerate() {
+            for (k, w) in pts.windows(2).enumerate() {
+                let (a, b) = (w[0], w[1]);
+                // Row by row, the stretch of the segment within the row's band.
+                for row in c(a.y.min(b.y))..=c(a.y.max(b.y)) {
+                    let (lo, hi) = (row as f64 * PAIR_MAX_M, (row + 1) as f64 * PAIR_MAX_M);
+                    let (x0, x1) = if a.y == b.y {
+                        (a.x, b.x)
+                    } else {
+                        let at =
+                            |y: f64| a.x + (b.x - a.x) * ((y - a.y) / (b.y - a.y)).clamp(0.0, 1.0);
+                        (at(lo), at(hi))
+                    };
+                    for col in c(x0.min(x1))..=c(x0.max(x1)) {
+                        cells
+                            .entry((col, row))
+                            .or_default()
+                            .push((l as u32, k as u32));
+                    }
+                }
+            }
+        }
+        SegGrid { lines, cells }
+    }
+
+    /// Purpose: the segments (line, index) in the cells round `q`: every segment within
+    /// `PAIR_MAX_M` of it is among them, some more than once.
+    fn around(&self, q: P2) -> impl Iterator<Item = (usize, usize)> + '_ {
+        let (cx, cy) = (
+            (q.x / PAIR_MAX_M).floor() as i64,
+            (q.y / PAIR_MAX_M).floor() as i64,
+        );
+        (cx - 1..=cx + 1)
+            .flat_map(move |x| (cy - 1..=cy + 1).map(move |y| (x, y)))
+            .filter_map(|c| self.cells.get(&c))
+            .flatten()
+            .map(|&(l, k)| (l as usize, k as usize))
+    }
+
+    /// Purpose: the nearest point of line `l` to `q` (its distance, the point and the line's
+    /// direction there), as [`nearest`] finds it, when it is within `PAIR_MAX_M`; else None.
+    fn nearest(&self, l: usize, q: P2) -> Option<(f64, P2, P2)> {
+        let pts = self.lines[l];
+        // Compared squared, the root taken once.
+        let mut best: Option<(f64, usize, P2, P2)> = None;
+        for (m, k) in self.around(q) {
+            if m != l {
+                continue;
+            }
+            let (a, b) = (pts[k], pts[k + 1]);
+            if a == b {
+                continue;
+            }
+            let (v, u, _) = foot(a, b, q);
+            let e2 = v.dot(v);
+            // The first segment of the nearest, as `nearest` takes it.
+            if best.is_none_or(|x| e2 < x.0 || (e2 == x.0 && k < x.1)) {
+                let d = b.sub(a);
+                best = Some((e2, k, a.add(d.mul(u)), d.unit()));
+            }
+        }
+        best.map(|(_, _, p, dir)| (p.dist(q), p, dir))
+            .filter(|x| x.0 <= PAIR_MAX_M)
+    }
+
+    /// Purpose: the lines other than `l` that come within `PAIR_MAX_M` of at least `share` of
+    /// the samples of `l` (every line `l` runs beside is among them), in order.
+    fn near_lines(&self, l: usize, samples: &[P2], share: f64) -> Vec<usize> {
+        let mut count: HashMap<usize, usize> = HashMap::new();
+        let mut here: Vec<usize> = vec![];
+        for q in samples {
+            here.clear();
+            here.extend(self.around(*q).map(|(m, _)| m).filter(|&m| m != l));
+            here.sort_unstable();
+            here.dedup();
+            for &m in &here {
+                *count.entry(m).or_default() += 1;
+            }
+        }
+        let mut out: Vec<usize> = count
+            .into_iter()
+            .filter(|&(_, n)| n as f64 >= share)
+            .map(|(m, _)| m)
+            .collect();
+        out.sort_unstable();
+        out
+    }
 }
 
 /// Purpose: fit straights and circular curves to a line.
@@ -612,11 +735,12 @@ pub fn fit(pts: &[P2]) -> (Vec<Corner>, f64) {
         let d = h[b.min(h.len() - 1)] - h[a.saturating_sub(1)];
         d.abs() > std::f64::consts::FRAC_PI_2 && b - a >= 4
     });
+    let chunks = Chunked::new(&s);
     let mut corners: Vec<Corner>;
     let mut rounds = 0;
     loop {
         let made: Vec<Option<Corner>> = (0..runs.len())
-            .map(|r| corner(&s, &h, &runs, r, step))
+            .map(|r| corner(&s, &chunks, &h, &runs, r, step))
             .collect();
         corners = made.iter().flatten().copied().collect();
         rounds += 1;
@@ -643,18 +767,109 @@ pub fn fit(pts: &[P2]) -> (Vec<Corner>, f64) {
     }
     // The quick look-up can only overstate a distance: where it says far, measure exactly.
     let fitted = alignment(s[0], s[n - 1], &corners);
+    let exact = Chunked::new(&fitted);
     let off = offsets(&s, &fitted)
         .into_iter()
         .zip(&s)
         .map(|(d, q)| {
             if d > SPLIT_OFF_M {
-                dist_to(&fitted, *q)
+                exact.dist(&fitted, *q, d)
             } else {
                 d
             }
         })
         .fold(0.0, f64::max);
     (corners, off)
+}
+
+/// A polyline in runs of segments with the box round each, to measure the distance to it from a
+/// point without measuring every segment: measuring every segment for every corner, sample and
+/// node took most of a minute for the long lines of a national network (Syria, 15 Dec).
+pub(crate) struct Chunked {
+    /// The first point of each run, how far along the line it is, and the box round its points.
+    runs: Vec<(usize, f64, BBox)>,
+}
+
+impl Chunked {
+    const RUN: usize = 64;
+
+    /// Purpose: cut a polyline into runs of `RUN` segments, each with its box.
+    pub(crate) fn new(line: &[P2]) -> Self {
+        let mut at = 0.0;
+        let mut runs = vec![];
+        for k in 0..line.len().saturating_sub(1) {
+            if k % Self::RUN == 0 {
+                let end = (k + Self::RUN).min(line.len() - 1);
+                runs.push((k, at, BBox::of(line[k..=end].iter().copied())));
+            }
+            // Summed as chainage_of sums them, so the chainages are the same.
+            let d = line[k + 1].sub(line[k]);
+            at += d.dot(d).sqrt();
+        }
+        Chunked { runs }
+    }
+
+    /// Purpose: the distance from `q` to the polyline, as [`dist_to`] gives it, knowing it is at
+    /// most `upto` (a distance to some point of the line, or infinity): runs whose box is
+    /// further away are skipped. Distances are compared squared and the root taken once (a root
+    /// for each segment, in software in the browser, made this most of the work there).
+    pub(crate) fn dist(&self, line: &[P2], q: P2, upto: f64) -> f64 {
+        let mut best = (upto * upto, None);
+        for &(k, _, b) in &self.runs {
+            if box_dist2(&b, q) > best.0 {
+                continue;
+            }
+            for w in line[k..=(k + Self::RUN).min(line.len() - 1)].windows(2) {
+                let (v, _, _) = foot(w[0], w[1], q);
+                let e2 = v.dot(v);
+                if e2 < best.0 {
+                    best = (e2, Some(v));
+                }
+            }
+        }
+        best.1.map_or(upto, |v: P2| v.len().min(upto))
+    }
+
+    /// Purpose: how far along the polyline its nearest point to `q` is, as [`chainage_of`] gives
+    /// it (the first of equally near points).
+    pub(crate) fn chainage(&self, line: &[P2], q: P2) -> f64 {
+        let (mut best, mut out) = (f64::INFINITY, 0.0);
+        for &(k, start, b) in &self.runs {
+            if box_dist2(&b, q) > best {
+                continue;
+            }
+            let mut at = start;
+            for w in line[k..=(k + Self::RUN).min(line.len() - 1)].windows(2) {
+                let (v, u, l2) = foot(w[0], w[1], q);
+                let e2 = v.dot(v);
+                if e2 < best {
+                    (best, out) = (e2, at + u * l2.sqrt());
+                }
+                at += l2.sqrt();
+            }
+        }
+        out
+    }
+}
+
+/// Purpose: the nearest point of segment `a`–`b` to `q`: the vector from `q` to it, how far
+/// along the segment it is (0 to 1), and the segment's squared length.
+fn foot(a: P2, b: P2, q: P2) -> (P2, f64, f64) {
+    let d = b.sub(a);
+    let l2 = d.dot(d);
+    let u = if l2 > 0.0 {
+        (q.sub(a).dot(d) / l2).clamp(0.0, 1.0)
+    } else {
+        0.0
+    };
+    (a.add(d.mul(u)).sub(q), u, l2)
+}
+
+/// Purpose: the squared distance from a point to a box (0 inside it).
+fn box_dist2(b: &BBox, q: P2) -> f64 {
+    let dx = (b.min.x - q.x).max(q.x - b.max.x).max(0.0);
+    let dy = (b.min.y - q.y).max(q.y - b.max.y).max(0.0);
+    dx * dx + dy * dy
 }
 
 /// Purpose: the distance from each sample of a line to a polyline that runs the same way: each
@@ -665,15 +880,18 @@ fn offsets(samples: &[P2], line: &[P2]) -> Vec<f64> {
     samples
         .iter()
         .map(|q| {
-            let mut best = (f64::INFINITY, j);
+            // Compared squared, the root taken of the nearest only (a root for each segment made
+            // this most of the work in the browser).
+            let mut best = (f64::INFINITY, j, P2::new(f64::INFINITY, 0.0));
             for k in j.saturating_sub(5)..(j + AHEAD).min(line.len().saturating_sub(1)) {
-                let d = dist_to(&line[k..k + 2], *q);
-                if d < best.0 {
-                    best = (d, k);
+                let (v, _, _) = foot(line[k], line[k + 1], *q);
+                let e2 = v.dot(v);
+                if e2 < best.0 {
+                    best = (e2, k, v);
                 }
             }
             j = best.1;
-            best.0
+            best.2.len()
         })
         .collect()
 }
@@ -699,7 +917,14 @@ fn halve_while(
 
 /// Purpose: the corner of run `r` of a resampled line: where the straights either side meet,
 /// with the radius whose arc passes the corner as far off as the line does.
-fn corner(s: &[P2], h: &[f64], runs: &[(usize, usize)], r: usize, step: f64) -> Option<Corner> {
+fn corner(
+    s: &[P2],
+    chunks: &Chunked,
+    h: &[f64],
+    runs: &[(usize, usize)],
+    r: usize,
+    step: f64,
+) -> Option<Corner> {
     let n = s.len();
     let (a, b) = runs[r];
     // The straights either side: up to 100 m of them, not into the next curve.
@@ -730,7 +955,7 @@ fn corner(s: &[P2], h: &[f64], runs: &[(usize, usize)], r: usize, step: f64) -> 
     let t = p1.sub(p0).cross(dout) / den;
     let pi = p0.add(din.mul(t));
     // External distance E = R (sec Δ/2 − 1); for a slight turn, the curve's length over its turn.
-    let e = dist_to(s, pi);
+    let e = chunks.dist(s, pi, dist_to(&s[a..=b.min(n - 1)], pi));
     let sec = 1.0 / (defl.abs() / 2.0).cos() - 1.0;
     let by_length = step * (b - a) as f64 / defl.abs();
     let radius = if defl.abs() > 0.05 && e > 0.05 {
@@ -995,20 +1220,27 @@ pub fn lines_with(
     raw.sort_by_key(|(_, _, ways, _, _)| ways.first().copied().unwrap_or(0));
     // Pair running lines side by side into double track.
     let boxes: Vec<BBox> = raw.iter().map(|r| BBox::of(r.0.iter().copied())).collect();
+    let grid = SegGrid::new(raw.iter().map(|r| r.0.as_slice()).collect());
     let mut partner: BTreeMap<usize, (usize, bool)> = BTreeMap::new();
     for i in 0..raw.len() {
         if partner.contains_key(&i) || !rails[raw[i].3].service.is_empty() {
             continue;
         }
-        for j in i + 1..raw.len() {
+        // Only the lines near enough to run beside this one along its length are measured.
+        let sa = resample(&raw[i].0, STEP_M);
+        let near = if sa.len() < 3 {
+            vec![]
+        } else {
+            grid.near_lines(i, &sa[..sa.len() - 1], PAIR_SHARE * (sa.len() - 1) as f64)
+        };
+        for j in near.into_iter().filter(|&j| j > i) {
             if partner.contains_key(&j)
                 || !boxes[i].overlaps(&boxes[j], PAIR_MAX_M)
                 || !same_line(&rails[raw[i].3], &rails[raw[j].3])
             {
                 continue;
             }
-            if let (Some(rev), Some(_)) =
-                (beside(&raw[i].0, &raw[j].0), beside(&raw[j].0, &raw[i].0))
+            if let (Some(rev), Some(_)) = (beside(&raw[i].0, j, &grid), beside(&raw[j].0, i, &grid))
             {
                 partner.insert(i, (j, rev));
                 partner.insert(j, (i, rev));
@@ -1034,7 +1266,7 @@ pub fn lines_with(
                 }
                 let mut ways = raw[i].2.clone();
                 ways.extend(raw[j].2.iter().copied());
-                (midway(&raw[i].0, &b), ways, 2u8, other)
+                (midway(&raw[i].0, &b, j, &grid), ways, 2u8, other)
             }
             None => (
                 raw[i].0.clone(),
@@ -1331,6 +1563,143 @@ mod tests {
         let all = lines(&[rails[1].clone(), more], &tm, &[], &Filter::default());
         assert_eq!(all.len(), 1, "{all:#?}");
         assert_eq!(all[0].status, "abandoned");
+    }
+
+    /// A national network of about 2,000 OSM ways and 2,900 km (Syria, 15 Dec: the take-over
+    /// panel never finished): eight meandering main lines of 360 km cut into 1.5 km ways with
+    /// nodes every 50 m, one of them double track, a passing loop every 20 km, and each line
+    /// after the first leaving the first at a junction.
+    fn national_network(tm: &LocalTm) -> Vec<ExistingRail> {
+        let mut seed = 7u64;
+        let mut rnd = move || {
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (seed >> 33) as f64 / (1u64 << 31) as f64
+        };
+        let (mut rails, mut next_way, mut next_node) = (vec![], 1i64, 1i64);
+        let push = |pts: &[P2], nodes: Vec<i64>, rails: &mut Vec<ExistingRail>, id: &mut i64| {
+            let mut r = way(
+                *id,
+                0,
+                &pts.iter().map(|p| (p.x, p.y)).collect::<Vec<_>>(),
+                tm,
+            );
+            r.nodes = nodes;
+            rails.push(r);
+            *id += 1;
+        };
+        let mut first: Vec<(i64, P2)> = vec![];
+        for line in 0..8 {
+            // The line's points: straights and curves of 600 m to 3 km radius.
+            let (mut at, mut heading) = match line {
+                0 => (P2::new(-180_000.0, 0.0), 0.0),
+                _ => (first[line * 800].1, (line as f64 * 0.7).sin() * 1.4 + 1.6),
+            };
+            let mut pts: Vec<(i64, P2)> = vec![];
+            if line > 0 {
+                pts.push(first[line * 800]);
+            } else {
+                pts.push((next_node, at));
+                next_node += 1;
+            }
+            let (mut turn, mut left) = (0.0, 0.0);
+            while pts.len() < 7_200 {
+                if left <= 0.0 {
+                    let r = 600.0 + 2_400.0 * rnd();
+                    turn = if rnd() < 0.5 {
+                        0.0
+                    } else {
+                        (rnd() - 0.5).signum() * 50.0 / r
+                    };
+                    left = 500.0 + 3_000.0 * rnd();
+                }
+                heading += turn;
+                left -= 50.0;
+                at = at.add(P2::dir(heading).mul(50.0));
+                pts.push((next_node, at));
+                next_node += 1;
+            }
+            if line == 0 {
+                first = pts.clone();
+            }
+            // Ways of 1.5 km, and the second track of line 1 4.5 m to the left.
+            for c in 0..240 {
+                let part = &pts[c * 30..=(c * 30 + 30).min(pts.len() - 1)];
+                let p: Vec<P2> = part.iter().map(|x| x.1).collect();
+                push(
+                    &p,
+                    part.iter().map(|x| x.0).collect(),
+                    &mut rails,
+                    &mut next_way,
+                );
+                if line == 1 {
+                    let q: Vec<P2> = p
+                        .iter()
+                        .enumerate()
+                        .map(|(k, x)| {
+                            let d = p[(k + 1).min(p.len() - 1)]
+                                .sub(p[k.saturating_sub(1)])
+                                .unit();
+                            x.add(d.left().mul(4.5))
+                        })
+                        .collect();
+                    let n: Vec<i64> = (0..q.len() as i64)
+                        .map(|k| 10_000_000 + c as i64 * 30 + k)
+                        .collect();
+                    push(&q, n, &mut rails, &mut next_way);
+                }
+            }
+            // A passing loop every 20 km: 800 m beside the line, joined to it at both ends.
+            for s in (200..7_000).step_by(400) {
+                let p: Vec<P2> = (0..=16)
+                    .map(|k| {
+                        let (a, b) = (pts[s + k].1, pts[s + k + 1].1);
+                        let off = if k == 0 || k == 16 { 0.0 } else { -4.5 };
+                        a.add(b.sub(a).unit().left().mul(off))
+                    })
+                    .collect();
+                let mut n: Vec<i64> = (0..17)
+                    .map(|k| 20_000_000 + line as i64 * 1_000_000 + s as i64 * 20 + k)
+                    .collect();
+                n[0] = pts[s].0;
+                n[16] = pts[s + 16].0;
+                push(&p, n, &mut rails, &mut next_way);
+            }
+        }
+        rails
+    }
+
+    /// Run with `cargo test --release -p rail-design -- --ignored national`: a measure, too slow
+    /// for a debug build. Before 15 Dec the lines alone took more than three minutes; now 2 to 4 s
+    /// for each filter, and about 2 s for the plan of stations and switches.
+    #[test]
+    #[ignore]
+    fn a_national_network_is_taken_over_in_seconds() {
+        let tm = LocalTm::new(O[0], O[1]);
+        let rails = national_network(&tm);
+        assert!(rails.len() > 1_900, "{}", rails.len());
+        for through in [false, true] {
+            let f = Filter {
+                through,
+                ..Default::default()
+            };
+            let t = std::time::Instant::now();
+            let got = lines(&rails, &tm, &[], &f);
+            let took = t.elapsed();
+            eprintln!("through {through}: {} lines in {took:?}", got.len());
+            // The double track is paired, the passing loops are not.
+            assert!(got.iter().any(|l| l.tracks == 2));
+            assert!(took.as_secs_f64() < 20.0, "{took:?}");
+            if through {
+                let plan_lines: Vec<crate::takeover_plan::PlanLine> =
+                    serde_json::from_str(&serde_json::to_string(&got).unwrap()).unwrap();
+                let t = std::time::Instant::now();
+                crate::takeover_plan::plan(&plan_lines, &rails, &Default::default(), &tm);
+                eprintln!("plan in {:?}", t.elapsed());
+                assert!(t.elapsed().as_secs_f64() < 20.0);
+            }
+        }
     }
 
     #[test]
