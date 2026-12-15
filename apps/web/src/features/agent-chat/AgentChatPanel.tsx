@@ -72,6 +72,28 @@ function shows(m: AgentChatMessage, filter: Filter, query: string): boolean {
   return [m.body, m.agentName ?? "", m.personName].some((s) => s.toLocaleLowerCase().includes(q));
 }
 
+/** Messages from one writer this close together are shown as one group, under one name. */
+const GROUP_MS = 5 * 60 * 1000;
+
+/** Purpose: whether a message continues the group of the one before it: same writer, within a few minutes. */
+function sameSender(prev: AgentChatMessage | undefined, m: AgentChatMessage): boolean {
+  return (
+    !!prev &&
+    prev.author === m.author &&
+    prev.mine === m.mine &&
+    prev.personName === m.personName &&
+    prev.agentName === m.agentName &&
+    Math.abs(Date.parse(m.at) - Date.parse(prev.at)) < GROUP_MS
+  );
+}
+
+/** Purpose: the first letter of a name for its avatar, whole even when it is built of several code points. */
+function initial(name: string): string {
+  for (const g of new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(name.trim()))
+    return g.segment.toLocaleUpperCase();
+  return "?";
+}
+
 /**
  * A running summary pinned above a tab's messages: the shared tab's, a short text standing for its older messages,
  * which agents read instead of them; or, in an agent's private tab, that agent's own summary of what was meant for
@@ -243,7 +265,6 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
     new Date(at).toLocaleTimeString(language, {
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit",
       numberingSystem: "latn",
     });
   const who = (m: AgentChatMessage) =>
@@ -362,90 +383,121 @@ export function AgentChatPanel({ chat }: { chat: AgentChat }) {
         {inTab.length > 0 && shown.length === 0 && (
           <li className="px-3 py-2 text-slate-500">{t("agentChat.noMatch")}</li>
         )}
-        {shown.map((m) => (
-          <li
-            key={m.id}
-            data-to-me={m.toReader ? "true" : undefined}
-            className={`grid grid-cols-[auto_1fr] items-center gap-x-2 border-b border-slate-100 px-3 py-1 sm:grid-cols-[auto_10rem_1fr] ${m.toReader ? "bg-amber-50" : ""}`}
-          >
-            <span className="font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
-              {time(m.at)}
-            </span>
-            <span
-              className={`inline-flex min-w-0 items-center gap-1.5 text-xs font-medium ${m.author === "agent" ? "text-violet-800" : "text-slate-700"}`}
+        {shown.map((m, i) => {
+          const first = !sameSender(shown[i - 1], m);
+          const name = who(m);
+          return (
+            <li
+              key={m.id}
+              data-to-me={m.toReader ? "true" : undefined}
+              className={`group grid grid-cols-[2rem_1fr_auto] gap-x-2 px-3 pb-1 ${first ? "border-t border-slate-100 pt-1.5" : ""} ${m.toReader ? "bg-amber-50" : ""}`}
             >
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 shrink-0 rounded-full ${m.toReader ? "bg-amber-500" : m.author === "agent" ? "bg-violet-500" : "bg-slate-400"}`}
-              />
-              <span className="truncate">{who(m)}</span>
-            </span>
-            {m.deleted ? (
-              <span className="col-span-2 text-slate-500 italic sm:col-span-1">{t("agentChat.deleted")}</span>
-            ) : editing?.id === m.id ? (
-              <form
-                className="col-span-2 flex items-center gap-1 sm:col-span-1"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const text = editing.text.trim();
-                  if (!text) return;
-                  void act(async () => {
-                    await chat.edit(m.id, text);
-                    setEditing(null);
-                  });
-                }}
-              >
-                <input
-                  className="input min-w-0 flex-1"
-                  value={editing.text}
-                  maxLength={4000}
-                  aria-label={t("agentChat.editLabel")}
-                  onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
-                />
-                <button type="button" className="btn" onClick={() => setEditing(null)}>
-                  {t("agentChat.cancelEdit")}
-                </button>
-                <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
-                  {t("agentChat.saveEdit")}
-                </button>
-              </form>
-            ) : (
-              <span className="col-span-2 flex flex-wrap items-center gap-1 sm:col-span-1">
-                <span className="min-w-0 flex-1 break-words whitespace-pre-wrap text-slate-800">
-                  {m.body}
-                  {m.editedAt && <span className="ml-1 text-xs text-slate-500">{t("agentChat.edited")}</span>}
+              {first ? (
+                <span
+                  aria-hidden="true"
+                  className={`mt-0.5 grid h-7 w-7 place-items-center rounded-full text-xs font-semibold text-white ${m.author === "agent" ? "bg-violet-500" : "bg-slate-400"}`}
+                >
+                  {initial(
+                    m.author === "agent" ? (m.agentName ?? "") : m.mine ? t("agentChat.you") : m.personName,
+                  )}
                 </span>
-                {m.canEdit && (
-                  <HintButton
-                    label={t("agentChat.edit")}
-                    icon={<PenIcon size={18} />}
-                    onClick={() => setEditing({ id: m.id, text: m.body })}
-                  />
+              ) : (
+                <time
+                  dateTime={m.at}
+                  className="self-start pt-0.5 text-[10px] whitespace-nowrap text-slate-500 tabular-nums opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
+                >
+                  {time(m.at)}
+                </time>
+              )}
+              <div className="min-w-0">
+                {first && (
+                  <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+                    <span
+                      className={`min-w-0 truncate font-semibold ${m.author === "agent" ? "text-violet-800" : "text-slate-900"}`}
+                    >
+                      {name}
+                    </span>
+                    <time dateTime={m.at} className="text-xs whitespace-nowrap text-slate-500 tabular-nums">
+                      {time(m.at)}
+                    </time>
+                  </div>
                 )}
-                {m.canDelete && (
-                  <HintButton
-                    label={t("agentChat.delete")}
-                    icon={<TrashIcon size={18} />}
-                    className="icon-btn text-red-700 hover:bg-red-50"
-                    aria-expanded={asking === m.id}
-                    onClick={() => setAsking(asking === m.id ? null : m.id)}
-                  />
-                )}
-                {asking === m.id && (
-                  <Ask
-                    text={t("agentChat.deleteConfirm")}
-                    yes={t("agentChat.delete")}
-                    onNo={() => setAsking(null)}
-                    onYes={() => {
-                      setAsking(null);
-                      void act(() => chat.remove(m.id));
+                {m.deleted ? (
+                  <span className="text-slate-500 italic">{t("agentChat.deleted")}</span>
+                ) : editing?.id === m.id ? (
+                  <form
+                    className="flex items-center gap-1"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const text = editing.text.trim();
+                      if (!text) return;
+                      void act(async () => {
+                        await chat.edit(m.id, text);
+                        setEditing(null);
+                      });
                     }}
-                  />
+                  >
+                    <input
+                      className="input min-w-0 flex-1"
+                      value={editing.text}
+                      maxLength={4000}
+                      aria-label={t("agentChat.editLabel")}
+                      onChange={(e) => setEditing({ id: m.id, text: e.target.value })}
+                    />
+                    <button type="button" className="btn" onClick={() => setEditing(null)}>
+                      {t("agentChat.cancelEdit")}
+                    </button>
+                    <button type="submit" className="btn btn-pri" disabled={!editing.text.trim()}>
+                      {t("agentChat.saveEdit")}
+                    </button>
+                  </form>
+                ) : (
+                  <>
+                    <p className="m-0 break-words whitespace-pre-wrap text-slate-800">
+                      {m.body}
+                      {m.editedAt && (
+                        <span className="ms-1 text-xs text-slate-500">{t("agentChat.edited")}</span>
+                      )}
+                    </p>
+                    {asking === m.id && (
+                      <Ask
+                        text={t("agentChat.deleteConfirm")}
+                        yes={t("agentChat.delete")}
+                        onNo={() => setAsking(null)}
+                        onYes={() => {
+                          setAsking(null);
+                          void act(() => chat.remove(m.id));
+                        }}
+                      />
+                    )}
+                  </>
                 )}
-              </span>
-            )}
-          </li>
-        ))}
+              </div>
+              {!m.deleted && editing?.id !== m.id && (m.canEdit || m.canDelete) ? (
+                <div className="flex items-start gap-1">
+                  {m.canEdit && (
+                    <HintButton
+                      label={t("agentChat.edit")}
+                      icon={<PenIcon size={18} />}
+                      onClick={() => setEditing({ id: m.id, text: m.body })}
+                    />
+                  )}
+                  {m.canDelete && (
+                    <HintButton
+                      label={t("agentChat.delete")}
+                      icon={<TrashIcon size={18} />}
+                      className="icon-btn text-red-700 hover:bg-red-50"
+                      aria-expanded={asking === m.id}
+                      onClick={() => setAsking(asking === m.id ? null : m.id)}
+                    />
+                  )}
+                </div>
+              ) : (
+                <span />
+              )}
+            </li>
+          );
+        })}
       </ol>
       {suggestions.length > 0 && (
         <ul
