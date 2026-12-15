@@ -7,6 +7,7 @@ import { crowdLinks, linkPaths, type StopPlaces } from "../src/features/capacity
 import type { SavedStreetLine } from "../src/features/street-lines/saved";
 import { lineLoad, type LineLoad, type LoadLine } from "../src/features/capacity/loads";
 import { topologyLocator } from "../src/features/capacity/place";
+import { railLonLat } from "../src/features/area/outside";
 import type { BottleneckSection, Point } from "../src/features/capacity/types";
 import { roadFindings } from "../src/features/road-sim/advice";
 import type { RoadResult } from "../src/features/road-sim/types";
@@ -413,5 +414,48 @@ describe("road run advice", () => {
     expect(
       roadFindings(result({ hotspots: undefined }), undefined, t).some((f) => f.key.startsWith("spot")),
     ).toBe(false);
+  });
+});
+
+describe("track places", () => {
+  it("finds a chainage on a long drawn line as walking the line would, past points drawn twice", () => {
+    const geometry: [number, number][] = [[0, 0]];
+    for (let i = 1; i < 500; i++) {
+      const [x, y] = geometry[i - 1]!;
+      // Now and then a point drawn twice (a segment of no length).
+      geometry.push(i % 37 === 0 ? [x, y] : [x + 10 + (i % 7), y + ((i * 13) % 11) - 5]);
+    }
+    const drawn = geometry
+      .slice(1)
+      .reduce((a, p, i) => a + Math.hypot(p[0] - geometry[i]![0], p[1] - geometry[i]![1]), 0);
+    const text = JSON.stringify({ origin: [36.3, 33.5], sections: [{ id: "t", length_m: drawn, geometry }] });
+    const at = topologyLocator(text)!;
+    // Walking the line: the point `m` metres along it.
+    const walk = (m: number): [number, number] => {
+      let left = m;
+      for (let i = 1; i < geometry.length; i++) {
+        const [a, b] = [geometry[i - 1]!, geometry[i]!];
+        const d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (left <= d && d > 0) return [a[0] + ((b[0] - a[0]) * left) / d, a[1] + ((b[1] - a[1]) * left) / d];
+        left -= d;
+      }
+      return geometry.at(-1)!;
+    };
+    for (const m of [0, 1, 123.4, drawn / 2, drawn - 0.5, drawn, drawn + 50, -5]) {
+      const [x, y] = walk(Math.max(0, Math.min(m, drawn)));
+      const [lon, lat] = railLonLat([36.3, 33.5], x, y);
+      expect(at("t", m)![0]).toBeCloseTo(lon, 9);
+      expect(at("t", m)![1]).toBeCloseTo(lat, 9);
+    }
+  });
+
+  it("places every chainage of a one-point section at that point", () => {
+    const text = JSON.stringify({
+      origin: [36.3, 33.5],
+      sections: [{ id: "p", length_m: 0, geometry: [[0, 0]] }],
+    });
+    const [lon, lat] = topologyLocator(text)!("p", 10)!;
+    expect(lon).toBeCloseTo(36.3, 6);
+    expect(lat).toBeCloseTo(33.5, 6);
   });
 });
