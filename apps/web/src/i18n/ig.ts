@@ -288,6 +288,7 @@ export const ig: Messages = {
   "session.staleToken":
     "A naghị echekwa mgbanwe gị ọzọ n'ihi na sava malitere ọzọ mgbe ibe a mepere emepe. Bugharịa ibe ahụ ka ị gaa n'ihu na-arụ ọrụ.",
   "session.reload": "Bugharịa ibe",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} chekwara {drawing} mgbe ị na-agbanwe ya. Kedu nke ọrụ ahụ ga-edebe?",
   "save.someone": "Onye ọzọ",
   "save.keepMine": "Debe nke m",

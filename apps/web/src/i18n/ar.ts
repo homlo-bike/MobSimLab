@@ -281,6 +281,7 @@ export const ar: Messages = {
   "session.staleToken":
     "لم تعد تغييراتك تُحفظ لأن الخادم أُعيد تشغيله بينما كانت هذه الصفحة مفتوحة. أعد تحميل الصفحة لمتابعة العمل.",
   "session.reload": "إعادة تحميل الصفحة",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "حفظ {who} {drawing} بينما كنت تغيّره. أيّ نسخة يجب أن يحتفظ بها المشروع؟",
   "save.someone": "شخص آخر",
   "save.keepMine": "الاحتفاظ بنسختي",

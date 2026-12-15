@@ -47,6 +47,7 @@ export const agentExtrasKo = {
   "agentx.teamsHelp": "쉼표로 구분, 예: tram. @tram으로 멘션.",
   "agentx.createToken": "토큰 만들기",
   "agentx.noProposals": "대기 중인 제안이 없습니다.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "변경: {count}",
   "agentx.conflictTag": "그 후 저장됨",
   "agentx.op.changed": "변경됨",

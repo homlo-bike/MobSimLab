@@ -47,6 +47,7 @@ export const agentExtrasTe = {
   "agentx.teamsHelp": "కామాలతో వేరు, ఉదా. tram. @tram వారిని ప్రస్తావిస్తుంది.",
   "agentx.createToken": "టోకెన్ సృష్టించు",
   "agentx.noProposals": "ఎదురుచూస్తున్న ప్రతిపాదనలు లేవు.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "మార్పులు: {count}",
   "agentx.conflictTag": "అప్పటి నుండి సేవ్ చేయబడింది",
   "agentx.op.changed": "మార్చబడింది",

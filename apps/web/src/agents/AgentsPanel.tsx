@@ -95,7 +95,9 @@ export function AgentsPanel({
   const sec = useOneSection();
   // The window open over this one: making a token (with how to connect), or the agents' proposals.
   const [windowOpen, setWindowOpen] = useState<"token" | "proposals" | null>(null);
-  const [proposals, setProposals] = useState<Proposal[]>([]);
+  // The agents' proposals: null until the first load, and why the last load failed.
+  const [proposals, setProposals] = useState<Proposal[] | null>(null);
+  const [proposalsError, setProposalsError] = useState<string | null>(null);
   // The projects a new token's session works in, or an account session; chosen on purpose.
   const [tokenProject, setTokenProject] = useState<SessionChoice>([]);
   const [shown, setShown] = useState<{ id: string; coverage: Coverage | null } | null>(null);
@@ -114,13 +116,15 @@ export function AgentsPanel({
       setError(engineErrorText(e));
     }
   }, []);
-  const loadProposals = useCallback(
-    () =>
-      run(async () =>
-        setProposals((await get<{ proposals: Proposal[] }>("/api/agents/proposals")).proposals),
-      ),
-    [run],
-  );
+  // Kept apart from the panel's other errors, so the proposals window can say the list did not load.
+  const loadProposals = useCallback(async () => {
+    try {
+      setProposals((await get<{ proposals: Proposal[] }>("/api/agents/proposals")).proposals);
+      setProposalsError(null);
+    } catch (e) {
+      setProposalsError(engineErrorText(e));
+    }
+  }, []);
   const reload = useCallback(
     () =>
       run(async () => {
@@ -214,8 +218,12 @@ export function AgentsPanel({
       <HintButton
         label={t("agentx.proposals")}
         icon={<InboxIcon />}
-        badge={proposals.length}
-        onClick={() => setWindowOpen("proposals")}
+        badge={proposals?.length ?? 0}
+        onClick={() => {
+          // The list may have changed since the panel opened: load it again with each opening.
+          setWindowOpen("proposals");
+          void loadProposals();
+        }}
       />
       {info && (
         <HintButton
@@ -234,9 +242,9 @@ export function AgentsPanel({
     <>
       <Dialog title={t("user.agents")} onClose={close} width="max-w-2xl" actions={toolbar}>
         <div className="space-y-6 text-sm">
-          {error && (
+          {(error ?? proposalsError) && (
             <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-red-800">
-              {error}
+              {error ?? proposalsError}
             </p>
           )}
           {!allowed && <p>{t("agents.notAllowed")}</p>}
@@ -488,6 +496,7 @@ export function AgentsPanel({
         <ProposalsWindow
           csrfToken={csrfToken}
           proposals={proposals}
+          loadError={proposalsError}
           onDecided={loadProposals}
           onClose={() => setWindowOpen(null)}
         />

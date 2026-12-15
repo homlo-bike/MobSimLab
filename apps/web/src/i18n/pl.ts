@@ -288,6 +288,7 @@ export const pl: Messages = {
   "session.staleToken":
     "Zmiany nie są już zapisywane, ponieważ serwer został ponownie uruchomiony, gdy ta strona była otwarta. Odśwież stronę, aby kontynuować pracę.",
   "session.reload": "Odśwież stronę",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} zapisał(a) zmiany, gdy zmieniałeś(-aś) {drawing}. Którą wersję zachować?",
   "save.someone": "Ktoś inny",
   "save.keepMine": "Zachowaj moją",

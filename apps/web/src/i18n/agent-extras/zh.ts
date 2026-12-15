@@ -45,6 +45,7 @@ export const agentExtrasZh = {
   "agentx.teamsHelp": "用逗号分隔，例如 tram。@tram 会提及他们。",
   "agentx.createToken": "创建令牌",
   "agentx.noProposals": "没有待处理的提案。",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "更改：{count}",
   "agentx.conflictTag": "此后已保存",
   "agentx.op.changed": "已更改",

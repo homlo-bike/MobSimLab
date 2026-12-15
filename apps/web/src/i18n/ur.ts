@@ -288,6 +288,7 @@ export const ur: Messages = {
   "session.staleToken":
     "آپ کی تبدیلیاں اب محفوظ نہیں ہو رہیں کیونکہ یہ صفحہ کھلا ہونے کے دوران سرور دوبارہ شروع ہوا۔ کام جاری رکھنے کے لیے صفحہ دوبارہ لوڈ کریں۔",
   "session.reload": "صفحہ دوبارہ لوڈ کریں",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "{who} نے {drawing} محفوظ کر دیا جب آپ اسے بدل رہے تھے۔ منصوبہ کون سا رکھے؟",
   "save.someone": "کسی اور",
   "save.keepMine": "میرا رکھیں",
