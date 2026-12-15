@@ -1122,6 +1122,19 @@ export function Workspace({
     next[editedStreet] = { ...l, id: savedStreet[editedStreet]?.id ?? l.id ?? newLineId() };
     drawings.set("street-lines", { lines: next } satisfies StreetLinesDoc);
   };
+  // The fix under a stop length or kerb check: sets the stop's value in the saved lines. A line open in the editor
+  // keeps its own copy of the stops, so it is set there (the stop's panel) and not from here.
+  const setStopBuild = (line: number, point: number, field: "length_m" | "kerb_height_mm", value: number) => {
+    if (line === editedStreet || !savedStreet[line]?.points[point]) return false;
+    drawings.set("street-lines", {
+      lines: savedStreet.map((l, i) =>
+        i === line
+          ? { ...l, points: l.points.map((p, k) => (k === point ? { ...p, [field]: value } : p)) }
+          : l,
+      ),
+    } satisfies StreetLinesDoc);
+    return true;
+  };
   // The street line whose checks were last listed, so a check of it chosen in the bell opens that line again.
   const lastStreetLine = useRef<string | null>(null);
   if (editedStreet !== null && savedStreet[editedStreet]?.id)
@@ -1667,6 +1680,14 @@ export function Workspace({
                 fleet={fleetRaw ? fleet : null}
                 prefs={preferences?.values}
                 railway={railway}
+                onOpenDepots={
+                  editable
+                    ? () => {
+                        if (tab !== "create") onTab("create");
+                        setBuild("depots");
+                      }
+                    : undefined
+                }
               />
             )}
             {/* Map pins and comments on streets, on every map tab (Map layers switches them). Tapping one opens it,
@@ -2261,7 +2282,14 @@ export function Workspace({
                       />
                     )}
                     {project && <PlatformWidthChecks railway={railway} values={designValues} />}
-                    {project && <StopBuildChecks streetLines={streetLines} values={preferences?.values} />}
+                    {project && (
+                      <StopBuildChecks
+                        streetLines={streetLines}
+                        values={preferences?.values}
+                        onSetStop={editable && drawings.loaded ? setStopBuild : undefined}
+                        openLine={editedStreet}
+                      />
+                    )}
                     {project && <BrtChecks streetLines={streetLines} />}
                     {project && (
                       <EmptyLineChecks

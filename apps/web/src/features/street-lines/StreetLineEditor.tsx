@@ -1456,6 +1456,7 @@ export function StreetLineEditor({
     select: setSelected,
     setKind,
     switchSide: (id) => run((e) => e.switchSide(id)),
+    movePoint: (id, to) => run((e) => e.movePoint(id, to)),
     setDesign: (id, design) => run((e) => e.setDesign(id, design)),
     sideCost: (id) => {
       const c = engine.current?.sideCost(id);

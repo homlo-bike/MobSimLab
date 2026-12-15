@@ -13,6 +13,7 @@ import { contextLabel, findMode, projectValues, type PluginTool } from "../plugi
 import { loadKits } from "./engine";
 import { type WaterDoc, waterSaved, waterSettingsOf } from "./lineSave";
 import { fmtDur, fmtInt, fmtLen } from "./format";
+import { waterIssueFixes } from "./kitFixes";
 import { Issues, Stat } from "./Issues";
 import { LinePicker, type LineList, sharedStop } from "./LinePicker";
 import {
@@ -496,6 +497,15 @@ export function WaterRouteEditor({
           where={where}
           source={tool.id}
           label={tool.label}
+          fixes={(i) =>
+            waterIssueFixes(
+              i,
+              doc.piers.length,
+              doc.calls,
+              (keep) => setDoc((d) => ({ ...d, calls: d.calls.filter((_, k) => keep(k)) })),
+              { removeCall: t("fix.removeCall") },
+            )
+          }
           onShow={(i) => {
             const at = i.station !== undefined ? doc.piers[i.station]?.lonlat : undefined;
             if (!at || !map) return null;

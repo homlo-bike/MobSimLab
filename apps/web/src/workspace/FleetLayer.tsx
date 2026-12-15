@@ -118,6 +118,7 @@ export function FleetLayer({
   fleet,
   prefs,
   railway = null,
+  onOpenDepots,
   loadDepots = loadDepotEngine,
   loadRail = loadRailHomes,
 }: {
@@ -129,6 +130,8 @@ export function FleetLayer({
   prefs: PreferencesDoc["values"] | undefined;
   /** The railway: its trains where the planner stables them overnight, and their spares. */
   railway?: Network | null;
+  /** Opens the Depots tool, for the fix of a line whose vehicles have no home; none when the project is read-only. */
+  onOpenDepots?: () => void;
   loadDepots?: DepotEngineLoader;
   loadRail?: typeof loadRailHomes;
 }) {
@@ -186,7 +189,14 @@ export function FleetLayer({
         const v = vehicles.find((x) => x.group === c.group && (x.problem || split.has(c.group)));
         if (v && map) map.flyTo({ center: v.at, zoom: Math.max(map.getZoom(), 16) });
       };
-      items.push({ severity: c.severity, text: homeCheckText(c, t), onShow: show });
+      items.push({
+        severity: c.severity,
+        text: homeCheckText(c, t),
+        onShow: show,
+        ...(onOpenDepots && c.kind !== "split"
+          ? { fixes: [{ label: t("fix.openDepots"), run: onOpenDepots }] }
+          : {}),
+      });
     }
   }
   const railShort = new Map<string, RailHome[]>();
