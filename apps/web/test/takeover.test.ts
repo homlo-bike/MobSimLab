@@ -275,6 +275,66 @@ describe("taking existing railways over", () => {
   });
 });
 
+describe("taking over one OSM way cut at junctions into several lines", () => {
+  // Way 10 runs 3 km east; way 11 leaves it at its node 1020, 1 km along, so way 10 gives two lines.
+  const straight: [number, number][] = [];
+  for (let x = 0; x <= 3000; x += 50) straight.push([x, 0]);
+  const xml = osm([
+    [10, 1000, { railway: "rail", usage: "main", name: "Long Line" }, straight],
+    [
+      11,
+      2000,
+      { railway: "rail", name: "Branch" },
+      [
+        [1000, 0],
+        [1000, 400],
+        [1000, 800],
+      ],
+    ],
+  ])
+    .replace('<node id="2000"', '<node id="9999"')
+    .replace('<nd ref="2000"/>', '<nd ref="1020"/>')
+    .replace(/<node id="9999"[^>]*\/>/, "");
+  const area = [[deg(-1000, -1000), deg(4000, -1000), deg(4000, 2000), deg(-1000, 2000)]];
+  const railArea = async () => ({ xml, importId: "imp-1", area });
+  const heights = async (pts: [number, number][]) => pts.map(() => 100);
+
+  it("gives each line its own key and takes every one of them over as its own track", async () => {
+    const listed = (await railwayExisting(null, {}, railArea))!;
+    const long = listed.lines.filter((l) => l.name === "Long Line");
+    expect(long.map((l) => Math.round(l.length_km))).toEqual([2, 1]);
+    expect(new Set(listed.lines.map((l) => l.key)).size).toBe(listed.lines.length);
+    const r = await railwayChange(
+      null,
+      null,
+      { action: "take_over", lines: long.map((l) => l.key) },
+      heights,
+      railArea,
+    );
+    expect(r.doc.tracks.map((t) => t.osm_ways)).toEqual([[10], [10]]);
+    expect(r.doc.tracks.map((t) => t.osm_source!.nodes.length).sort((a, b) => a - b)).toEqual([21, 41]);
+    const again = (await railwayExisting(r.doc, {}, railArea))!;
+    expect(again.lines.map((l) => l.name)).toEqual(["Branch"]);
+  });
+
+  it("still offers the rest of a way when only one of its lines was taken over", async () => {
+    const listed = (await railwayExisting(null, {}, railArea))!;
+    const short = listed.lines.find((l) => l.name === "Long Line" && Math.round(l.length_km) === 1)!;
+    const r = await railwayChange(null, null, { action: "take_over", lines: [short.key] }, heights, railArea);
+    const again = (await railwayExisting(r.doc, {}, railArea))!;
+    expect(again.lines.map((l) => [l.name, Math.round(l.length_km)])).toEqual([
+      ["Long Line", 2],
+      ["Branch", 1],
+    ]);
+    // A track kept without its OSM nodes still hides its whole way.
+    const bare = {
+      ...r.doc,
+      tracks: r.doc.tracks.map((t) => ({ ...t, osm_source: { ...t.osm_source!, nodes: [] } })),
+    };
+    expect((await railwayExisting(bare, {}, railArea))!.lines.map((l) => l.name)).toEqual(["Branch"]);
+  });
+});
+
 describe("taking stations and switches over with the lines", () => {
   let e: RailEngine;
   beforeAll(async () => {

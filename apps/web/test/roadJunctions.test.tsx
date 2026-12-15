@@ -109,7 +109,7 @@ describe("junction report", () => {
         .map((r) => within(r).getAllByRole("cell").at(-3)!.textContent);
     expect(within(table).getAllByRole("row")).toHaveLength(7);
     expect(within(table).getAllByText("Roundabout")).toHaveLength(2);
-    expect(within(table).getAllByText("Junction without a name")).toHaveLength(2);
+    expect(within(table).getAllByText("Unnamed junction")).toHaveLength(2);
     expect(within(table).getAllByText("Bus lane")).toHaveLength(3);
     fireEvent.click(within(table).getByRole("button", { name: /Delay/ }));
     expect(firstCells()[0]).toBe("90.0 s");

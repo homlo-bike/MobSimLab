@@ -137,7 +137,9 @@ const ELEMENT_TOOL_LAYERS: Record<Element, RegExp | null> = {
     /^rd-(z\d-(track-line|sleepers|rails|structures|third-rail|edges|wires|masts|cantilevers|crossing-deck)|corridors|tram-lanes)$/,
   depots: /^sl-depot$/,
   vehicles: null,
-  streetSetups: /^ss-/,
+  // The GIS street tool's own layers (ids `ss-`) follow only their tool's row: Street setups is off by default
+  // and listed only once the project has a setup, so tying them to it left nothing to tap in GIS → Streets.
+  streetSetups: null,
   regions: null,
   comments: null,
 };
