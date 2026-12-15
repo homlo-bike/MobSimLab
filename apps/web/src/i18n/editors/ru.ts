@@ -24,6 +24,9 @@ export const editorsRu = {
   "rail.selectConnected": "Выбрать связанные пути",
   "rail.connectedSelected": "Выбрано связанных путей: {count}. Измените их вместе на боковой панели.",
   "rail.connectedNone": "Ни один другой путь не примыкает к этому.",
+  "rail.joinEnds": "Соединить концы путей",
+  "rail.joinEnds.done": "Соединено концов путей: {joined}. Добавлено стрелок: {switches}.",
+  "rail.joinEnds.none": "Ни один свободный конец этого пути не сходится с другим путём.",
   "rail.multi.stations": "Выбрано станций: {count}",
   "rail.multi.hint":
     "Настройка показывает значение, когда у всех оно одинаковое. Изменение применяется ко всем.",

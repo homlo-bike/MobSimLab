@@ -355,7 +355,7 @@ describe("taking over one OSM way cut at junctions into several lines", () => {
   const railArea = async () => ({ xml, importId: "imp-1", area });
   const heights = async (pts: [number, number][]) => pts.map(() => 100);
 
-  it("gives each line its own key and takes every one of them over as its own track", async () => {
+  it("gives each line its own key, and joins the two lines of the way where they meet into one track", async () => {
     const listed = (await railwayExisting(null, {}, railArea))!;
     const long = listed.lines.filter((l) => l.name === "Long Line");
     expect(long.map((l) => Math.round(l.length_km))).toEqual([2, 1]);
@@ -367,8 +367,8 @@ describe("taking over one OSM way cut at junctions into several lines", () => {
       heights,
       railArea,
     );
-    expect(r.doc.tracks.map((t) => t.osm_ways)).toEqual([[10], [10]]);
-    expect(r.doc.tracks.map((t) => t.osm_source!.nodes.length).sort((a, b) => a - b)).toEqual([21, 41]);
+    expect(r.doc.tracks.map((t) => t.osm_ways)).toEqual([[10]]);
+    expect(r.doc.tracks[0]!.osm_source!.nodes).toHaveLength(61);
     const again = (await railwayExisting(r.doc, {}, railArea))!;
     expect(again.lines.map((l) => l.name)).toEqual(["Branch"]);
   });

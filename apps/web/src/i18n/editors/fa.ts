@@ -22,6 +22,9 @@ export const editorsFa = {
   "rail.selectConnected": "انتخاب خطوط متصل",
   "rail.connectedSelected": "خطوط متصل انتخاب‌شده: {count}. آن‌ها را با هم در پنل کناری تغییر دهید.",
   "rail.connectedNone": "هیچ خط دیگری از انتها به این خط متصل نیست.",
+  "rail.joinEnds": "اتصال انتهای خطوط",
+  "rail.joinEnds.done": "انتهای خطوط متصل‌شده: {joined}. سوزن‌های افزوده: {switches}.",
+  "rail.joinEnds.none": "هیچ انتهای آزادی از این خط به خط دیگری نمی‌رسد.",
   "rail.multi.stations": "ایستگاه‌های انتخاب‌شده: {count}",
   "rail.multi.hint":
     "هر تنظیم وقتی مقدارش را نشان می‌دهد که در همه یکسان باشد. هر تغییر روی همه اعمال می‌شود.",

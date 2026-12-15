@@ -717,6 +717,7 @@ describe("railway tools", () => {
         "add_rail_track",
         "change_rail_track",
         "remove_rail_element",
+        "join_rail_track_ends",
         "add_rail_service_line",
         "change_rail_service_line",
         "remove_rail_service_line",
@@ -881,6 +882,7 @@ describe("railway tools", () => {
       ["reset_rail_signals", {}, { action: "reset_signals" }],
       ["set_rail_yard", { tracks: [3], charging: true }, { action: "set_yard", tracks: [3], charging: true }],
       ["remove_rail_yard", { yard: 8 }, { action: "remove_yard", yard: 8 }],
+      ["join_rail_track_ends", { tracks: [3, 4] }, { action: "join_ends", tracks: [3, 4] }],
       [
         "set_rail_slip",
         { crossing: "x1-2-0", element: null },
