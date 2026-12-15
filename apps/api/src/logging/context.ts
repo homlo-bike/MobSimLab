@@ -21,6 +21,14 @@ export function currentLogContext(): LogContext | undefined {
 }
 
 /**
+ * Purpose: run something outside any request's context, so the timers and loops it starts do not log as the
+ * request that happened to start them. Output: what `f` gives.
+ */
+export function outsideRequest<T>(f: () => T): T {
+  return storage.exit(f);
+}
+
+/**
  * Purpose: add fields to the current request's context (the access guard adds the user, project and run).
  * Side effects: changes the context every later log entry of this request reads. Does nothing outside a request.
  */
