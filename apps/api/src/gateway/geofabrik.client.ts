@@ -18,7 +18,7 @@ import { USER_AGENT } from "./user-agent";
 
 /**
  * Geofabrik extracts (06-gis §2.1, PBF path): the region index and the `.osm.pbf` downloads, through the outbound
- * gateway's rules (https only, identifying User-Agent, timeouts, size limits, no redirects off the server).
+ * gateway's rules (https only, identifying User-Agent, timeouts, size limits, redirects followed only on the same server).
  * Files are kept on the data volume and reused for `cacheDays`. Data © OpenStreetMap contributors, ODbL.
  */
 
@@ -243,6 +243,18 @@ const RESUME_TRIES = 3;
 
 /** Statuses after which another server is asked: the file is gone, or the server is down, busy, slow or unreachable. */
 const FAILOVER_STATUS = new Set([404, 502, 503, 504]);
+/** Most redirects followed for one request (Geofabrik's `-latest` files redirect to the dated file). */
+const MAX_REDIRECTS = 5;
+
+/** Purpose: `location` read against `base`, or null when it is not an address. */
+function safeUrl(location: string, base: string): URL | null {
+  try {
+    return new URL(location, base);
+  } catch {
+    return null;
+  }
+}
+
 /** How long a mirror's folder listing is reused, ms. */
 const LISTING_MAX_AGE_MS = 24 * 3600 * 1000;
 /** Largest folder listing read from a mirror. */
@@ -624,6 +636,40 @@ export class GeofabrikClient {
     );
   }
 
+  /**
+   * Purpose: fetch an address, following redirects only to https addresses on the same host (Geofabrik
+   * answers `*-latest.osm.pbf` with a redirect to the dated file), at most MAX_REDIRECTS times. Throws
+   * GeofabrikError (502) for a redirect elsewhere, without a Location, or one too many.
+   */
+  private async fetchFollowing(
+    url: string,
+    signal: AbortSignal,
+    extra: Record<string, string>,
+  ): Promise<Response> {
+    let at = url;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      const res = await this.o.fetchImpl(at, {
+        headers: { "User-Agent": USER_AGENT, ...extra },
+        signal,
+        redirect: "manual",
+      });
+      if (res.status < 300 || res.status >= 400 || res.status === 304) return res;
+      const location = res.headers.get("location");
+      await res.body?.cancel().catch(() => undefined);
+      const next = location ? safeUrl(location, at) : null;
+      if (!next || next.protocol !== "https:" || next.host !== new URL(at).host)
+        throw new GeofabrikError(
+          `${serverName(url, this.o.baseUrl)} redirected to an address on another server (${(location ?? "none").slice(0, 200)})`,
+          502,
+        );
+      at = next.toString();
+    }
+    throw new GeofabrikError(
+      `${serverName(url, this.o.baseUrl)} redirected more than ${MAX_REDIRECTS} times`,
+      502,
+    );
+  }
+
   private async getOnce(
     url: string,
     timeoutMs: number,
@@ -637,11 +683,7 @@ export class GeofabrikClient {
     if (signal?.aborted) ctrl.abort();
     else signal?.addEventListener("abort", () => ctrl.abort(), { once: true });
     try {
-      const res = await this.o.fetchImpl(url, {
-        headers: { "User-Agent": USER_AGENT, ...extra },
-        signal: ctrl.signal,
-        redirect: "error",
-      });
+      const res = await this.fetchFollowing(url, ctrl.signal, extra);
       if (res.status === 404)
         throw new GeofabrikError(`${serverName(url, this.o.baseUrl)} answered 404`, 404);
       if (!res.ok || !res.body)
