@@ -6,13 +6,14 @@ import type { MslabContentsService } from "../mslab/contents";
 import type { PluginsService } from "../plugins/plugins.service";
 import { ConflictException } from "@nestjs/common";
 import { DRAWING_KINDS, MAX_DRAWING_BYTES, type DrawingKind } from "../projects/drawings";
-import type { ProjectActor, ProjectsService } from "../projects/projects.service";
+import { savedSince, type ProjectActor, type ProjectsService } from "../projects/projects.service";
 import type { ExportedFile, ProjectRunsService, StreetLineAsk } from "../simulation/project-runs";
 import type { MslabService } from "../mslab/mslab.service";
 import { MSLAB_MEDIA_TYPE } from "../mslab/format.mts";
 import { RESULT_KINDS, type ProjectResultsService, type ResultKind } from "../projects/results";
 import { applyPatch, MAX_PATCH_OPS, PatchError, patchOp, type PatchOp } from "./json-patch";
 import { AgentRefusal, Raw } from "./raw";
+import { staleBaseText } from "./stale-base";
 import { registerDepotTools } from "./depot.tools";
 import { registerGisTools } from "./gis.tools";
 import { registerPrefsTools } from "./prefs.tools";
@@ -144,12 +145,14 @@ const path = z
 
 /**
  * Purpose: what an agent that proposes its changes is told about a part it reads from its own open proposal: that
- * it is the proposal's version, and the project's own version (Propose changes). Nothing for a saved part.
+ * it is the proposal's version, and the project's own version (Propose changes). For a saved part, to such an
+ * agent (`proposes`), that it is the project's own version; nothing to other agents.
  */
-export function proposalAbout(x: {
-  proposal?: { id: string; liveVersion: number | null };
-}): Record<string, unknown> {
-  if (!x.proposal) return {};
+export function proposalAbout(
+  x: { version: number; proposal?: { id: string; liveVersion: number | null } },
+  proposes = false,
+): Record<string, unknown> {
+  if (!x.proposal) return proposes ? { from_your_proposal: false, live_version: x.version } : {};
   return {
     from_your_proposal: true,
     proposal_id: x.proposal.id,
@@ -325,17 +328,21 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         "list_projects gives it), each saved part " +
         "(railway, street lines, depots, fleet, zones, preferences, Tables tab settings…) with its version, size and who " +
         "saved it last, the results its tools worked out, what its saved .mslab file would hold, and its plugins. Read " +
-        "a part with read_project_data, a result with read_project_result.",
+        "a part with read_project_data, a result with read_project_result. An agent that proposes its changes also " +
+        "gets each part's live_version (the project's own) and your_proposals: its latest proposals here, open, " +
+        "accepted or rejected.",
       inputSchema: { project_id: projectId },
       annotations: read,
     },
     run("project:read", async ({ project_id }: { project_id: string }) => {
-      const [p, drawings, results, contents, plugins] = await Promise.all([
+      const proposes = agentAccess(project_id) === "propose";
+      const [p, drawings, results, contents, plugins, proposals] = await Promise.all([
         d.projects.get(actor, project_id),
         d.projects.drawingList(actor, project_id),
         d.results.list(actor, project_id),
         d.contents.contents(actor, project_id),
         d.plugins.forProject(actor, project_id),
+        proposes ? d.projects.agentProposals(actor, project_id) : [],
       ]);
       return {
         project: {
@@ -363,9 +370,21 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           bytes: x.bytes,
           updated_at: x.updatedAt,
           updated_by: x.updatedBy?.displayName ?? null,
-          ...proposalAbout(x),
+          ...proposalAbout(x, proposes),
         })),
         parts_never_saved: drawingKinds.filter((k) => !drawings.some((x) => x.kind === k)),
+        // An agent that proposes its changes sees what became of its proposals.
+        ...(proposes
+          ? {
+              your_proposals: proposals.map((x) => ({
+                id: x.id,
+                status: x.status,
+                parts: x.kinds,
+                updated_at: x.updatedAt.toISOString(),
+                decided_at: x.decidedAt?.toISOString() ?? null,
+              })),
+            }
+          : {}),
         results: results.map((r) => ({
           kind: r.kind,
           holds: RESULT_TEXT[r.kind as ResultKind] ?? null,
@@ -430,7 +449,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           schema_version: got.schemaVersion,
           updated_at: got.updatedAt,
           updated_by: got.updatedBy?.displayName ?? null,
-          ...proposalAbout(got),
+          ...proposalAbout(got, agentAccess(a.project_id) === "propose"),
           ...(a.path?.length ? { path: a.path } : {}),
         };
         const piece = page(pick(got.doc, a.path), a);
@@ -446,9 +465,11 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       title: "Edit project data",
       description:
         "Change one saved part of a project, as its editor in the web app saves it. Read the part first with " +
-        "read_project_data and pass its version as base_version (null for a part the project has never saved). Send " +
-        "either patch, a JSON Patch (RFC 6902: add, remove, replace, move, copy, test, with JSON Pointer paths such as " +
-        '"/lines/0/name"), or doc, the whole new document. The part is checked against its outline, saved as a new ' +
+        "read_project_data and pass its version as base_version (null for a part the project has never saved; for a " +
+        "part read from your open proposal, its live_version starts the proposal's part again from the project's " +
+        "own). Send either patch, a JSON Patch (RFC 6902: add, remove, replace, move, copy, test, with JSON Pointer " +
+        'paths such as "/lines/0/name"), or doc, the whole new document as an object (the only way for a part never ' +
+        "saved). The part is checked against its outline, saved as a new " +
         "version, recorded in the project's audit trail with this agent's name, and loaded by everyone who has the " +
         "project open. If someone saved the part since base_version, nothing is saved: read it again and redo the " +
         "change. Owners and Editors of the project only. Keep the document's own fields and ids; give new objects " +
@@ -461,7 +482,9 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           .int()
           .min(1)
           .nullable()
-          .describe("the version read_project_data gave; null when the part was never saved"),
+          .describe(
+            "the version read_project_data gave (or its live_version, for a part from your open proposal); null when the part was never saved",
+          ),
         patch: z
           .array(patchOp)
           .min(1)
@@ -488,17 +511,29 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       }) => {
         if ((a.patch === undefined) === (a.doc === undefined))
           throw new ProjectToolError("send either patch or doc, not both and not neither");
-        const got = (await d.projects.drawings(actor, a.project_id, a.kind))[a.kind];
+        const got = (
+          await d.projects.drawings(actor, a.project_id, a.kind, { kind: a.kind, version: a.base_version })
+        )[a.kind];
         if ((got?.version ?? null) !== a.base_version)
           throw new ProjectToolError(
-            got
-              ? `${a.kind} is at version ${got.version}, saved ${got.updatedAt} by ${got.updatedBy?.displayName ?? "someone"}, not ${a.base_version ?? "never saved"}; read it again with read_project_data and redo the change`
-              : `the project has never saved ${a.kind}; pass base_version null`,
+            got?.proposal
+              ? staleBaseText(a.kind, a.base_version, savedSince(got))!
+              : got
+                ? `${a.kind} is at version ${got.version}, saved ${got.updatedAt} by ${got.updatedBy?.displayName ?? "someone"}, not ${a.base_version ?? "never saved"}; read it again with read_project_data and redo the change with base_version ${got.version}`
+                : `the project has never saved ${a.kind}; pass base_version null`,
           );
         let next: unknown;
         if (a.patch) {
           if (!got)
-            throw new ProjectToolError(`the project has never saved ${a.kind}; send the whole doc instead`);
+            throw new ProjectToolError(
+              `the project has never saved ${a.kind}, so there is nothing to patch; nothing was saved. Send the ` +
+                `whole document in the doc argument (an object, not inside patch) with base_version null` +
+                (a.kind === "railway"
+                  ? ', e.g. doc: {"origin": [lon, lat], "mode": "metro", "stations": [], "tracks": [], ' +
+                    '"switches": []}; or start the railway with add_rail_station, add_rail_track or ' +
+                    "take_over_existing_railways (base_version null), which also check what they add"
+                  : ""),
+            );
           try {
             next = applyPatch(got.doc, a.patch);
           } catch (e) {
@@ -534,10 +569,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
             a.base_version,
           );
         } catch (e) {
-          if (e instanceof ConflictException)
-            throw new ProjectToolError(
-              `someone saved ${a.kind} while this change was made, so it was not saved; read it again with read_project_data and redo the change`,
-            );
+          const stale = staleBaseText(a.kind, a.base_version, e);
+          if (stale) throw new ProjectToolError(stale);
           throw e;
         }
         return {

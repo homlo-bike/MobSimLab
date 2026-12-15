@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { ProjectActor } from "../projects/projects.service";
 import type { ProjectRunsService, RailwayChecked } from "../simulation/project-runs";
 import { AgentRefusal } from "./raw";
+import { staleBaseText } from "./stale-base";
 import type { RunToolHost } from "./run.tools";
 
 /**
@@ -84,7 +85,9 @@ const baseVersion = z
   .min(1)
   .nullable()
   .describe(
-    "the version of the railway that get_project or read_project_data gave; null when none was saved",
+    "the version of the railway that get_project or read_project_data gave; null when none was saved. When it " +
+      "is your open proposal's version, its live_version (null: never saved) starts your proposal's railway again " +
+      "from the project's own",
   );
 const level = z
   .enum(["underground2", "underground", "cutting", "street", "elevated", "elevated2"])
@@ -444,10 +447,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         a.base_version,
       );
     } catch (e) {
-      if (e instanceof ConflictException)
-        throw new RailToolError(
-          "someone saved the railway since base_version, so nothing was saved; read railway again (get_project gives its version) and redo the change",
-        );
+      const stale = staleBaseText("railway", a.base_version, e);
+      if (stale) throw new RailToolError(stale);
       throw e;
     }
     return {
