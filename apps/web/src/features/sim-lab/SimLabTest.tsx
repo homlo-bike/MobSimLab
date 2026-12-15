@@ -740,7 +740,22 @@ function SimulationPanel({
     return () => {
       live = false;
     };
-  }, [withRiders, capacity, steps]);
+    // Worked out again once what the loads come from has loaded: a run opened before the project's timetable,
+    // estimate or demand run arrived would otherwise keep no loads (retest of 15 Dec).
+  }, [
+    withRiders,
+    capacity,
+    steps,
+    riders.railway,
+    riders.streetLines,
+    riders.prefs,
+    riders.ridership?.timetable,
+    riders.ridership?.regions,
+    riders.ridership?.doc,
+    riders.ridership?.country,
+    riders.demandRidership,
+    riders.ownBoardings,
+  ]);
   // The period whose crowding shows on the map: the first with loads, until the user picks another or none.
   const [crowdKey, setCrowdKey] = useState<string | null | undefined>(undefined);
   const shownCrowd = crowdKey === undefined ? (Object.keys(periodLoads)[0] ?? null) : crowdKey;
