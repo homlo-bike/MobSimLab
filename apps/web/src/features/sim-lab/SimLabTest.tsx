@@ -26,7 +26,7 @@ import type { FleetDoc } from "../fleet/model";
 import { fetchTerrainHeights, type HeightsFetcher } from "../railways/terrainTiles";
 import { paramNumber, sameNameStationM } from "../../workspace/preferences";
 import { clock } from "../journey-planner/format";
-import { buildDrawnNetwork } from "../capacity/drawn";
+import { buildDrawnNetwork, buildDrawnTopology } from "../capacity/drawn";
 import { RunResults } from "../capacity/CapacityResults";
 import { isVerdict, verdictText } from "../capacity/capacityText";
 import { PERIODS } from "../capacity/loadPlans";
@@ -1022,7 +1022,10 @@ function MovementReplay({
   const loadNow = async (): Promise<Replay | null> => {
     if (!part) return null;
     const rail = await api.part<RailReplay>(sim.id, part);
-    const built = await buildDrawn(railway, undefined, undefined, preferences?.values, cal);
+    // The railway is built on the server's rail engine; only its topology comes back for the replay.
+    const built = await buildDrawnTopology(railway, undefined, undefined, (r, load, heights) =>
+      buildDrawn(r, load, heights, preferences?.values, cal),
+    );
     const colors = Object.fromEntries((railway?.lines ?? []).map((l) => [l.id, l.color]));
     const w =
       sim.simulation.scope.kind === "period"
