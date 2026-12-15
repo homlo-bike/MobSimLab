@@ -6,6 +6,7 @@ import { useCommentFocus } from "../comments/focus";
 import { type Translate, useI18n } from "../../i18n/i18n";
 import { fmtM, fmtTime } from "./modes";
 import { DayTypeChoice } from "../timetables/DayTypeChoice";
+import type { NightBand } from "../street-lines/serviceBands";
 import { type DayService, editDay, hasOwnDay, railWeekday, shownDay, withDay } from "../timetables/dayTypes";
 import { type DayTypeId, serviceDayFor, type ServiceCalendar } from "../../workspace/calendar";
 import { Notes, Num, Row, Section } from "./panelControls";
@@ -490,6 +491,17 @@ function LineEditor({
       };
     });
 
+  // The bands of the day type: the weekday's are the line's own; another day type with its own service keeps
+  // its own ([]: none that day).
+  const setBands = (b: NightBand[]) =>
+    set((x) => {
+      const own = day !== "weekday" ? x.days?.[day] : undefined;
+      if (own && day !== "weekday") return { ...x, days: withDay(x.days, day, { ...own, bands: b }) };
+      const next = { ...x };
+      delete next.bands;
+      return b.length ? { ...next, bands: b } : next;
+    });
+
   return (
     <div className="flex flex-col gap-2 border-t border-slate-200 p-2">
       <div className="flex gap-2">
@@ -673,6 +685,7 @@ function LineEditor({
         />
       </Row>
       <p className="text-xs text-slate-500">{peaks && t("rail.line.peaks", { peaks })}</p>
+      <RailBands bands={shown.bands ?? []} onBands={setBands} />
       <Row label={t("rail.line.dwell")}>
         <Num
           label={t("rail.line.dwell")}
@@ -1018,6 +1031,66 @@ function CrossSection({ stop: s }: { stop: StopAccess }) {
         </text>
       </g>
     </svg>
+  );
+}
+
+/** A new service band: 23:00 to 05:00, every 30 min (the night). */
+const NEW_BAND: NightBand = { fromMin: 23 * 60, toMin: 5 * 60, headwayMin: 30 };
+
+/**
+ * Purpose: a rail line's service bands (the street lines' texts): each its hours and headway, with Add band and
+ * Delete band. Side effects: none; changes go through `onBands`.
+ */
+function RailBands({ bands, onBands }: { bands: NightBand[]; onBands: (b: NightBand[]) => void }) {
+  const { t } = useI18n();
+  const setBand = (i: number, patch: Partial<NightBand>) =>
+    onBands(bands.map((x, k) => (k === i ? { ...x, ...patch } : x)));
+  return (
+    <>
+      <h4 className="mt-1 font-medium">{t("street.bands")}</h4>
+      {bands.map((b, i) => (
+        <fieldset key={i} className="flex flex-col gap-1 border-s-2 border-slate-200 ps-2">
+          <Row label={t("street.bandFrom")}>
+            <TimeInput
+              label={t("street.bandFrom")}
+              value={b.fromMin}
+              onChange={(v) => setBand(i, { fromMin: v % (24 * 60) })}
+            />
+          </Row>
+          <Row label={t("street.bandTo")}>
+            <TimeInput
+              label={t("street.bandTo")}
+              value={b.toMin}
+              onChange={(v) => setBand(i, { toMin: v % (24 * 60) })}
+            />
+          </Row>
+          <Row label={t("street.bandHeadway")}>
+            <Num
+              label={t("street.bandHeadway")}
+              unit="min"
+              min={1}
+              step={0.5}
+              value={b.headwayMin}
+              onChange={(v) => setBand(i, { headwayMin: v })}
+            />
+          </Row>
+          <button
+            type="button"
+            className="self-end text-xs text-slate-500 hover:text-red-700"
+            onClick={() => onBands(bands.filter((_, k) => k !== i))}
+          >
+            {t("street.deleteBand")}
+          </button>
+        </fieldset>
+      ))}
+      <button
+        type="button"
+        className="self-start rounded border border-slate-300 bg-white px-2 py-0.5"
+        onClick={() => onBands([...bands, NEW_BAND])}
+      >
+        {t("street.addBand")}
+      </button>
+    </>
   );
 }
 

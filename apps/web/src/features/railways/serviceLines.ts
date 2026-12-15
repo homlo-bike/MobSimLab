@@ -7,6 +7,7 @@ import type { MessageKey } from "../../i18n/messages";
 import { railVehicles } from "../fleet/registry";
 import { paramNumber, usedVehicles } from "../../workspace/preferences";
 import type { CatalogueTrain, EngineServiceLine, Network, RailMode, ServiceLine } from "./types";
+import { bandList, nightWindow } from "../street-lines/serviceBands";
 
 /** Line colours in the order new lines take them. */
 export const LINE_COLORS = ["#1d4ed8", "#b91c1c", "#15803d", "#7e22ce", "#c2410c", "#0e7490", "#a16207"];
@@ -292,6 +293,18 @@ export function engineLines(
         last_s: l.last_min * 60,
         peak_headway_s: l.peak_headway_min * 60,
         offpeak_headway_s: l.offpeak_headway_min * 60,
+        // The line's own bands on its service day (a band before the first departure is that night's).
+        ...(bandList(l.bands).length
+          ? {
+              bands: bandList(l.bands).map((b) => {
+                const [from, to] = nightWindow(
+                  { firstS: l.first_min * 60, lastS: l.last_min * 60, peaks: [] },
+                  b,
+                );
+                return { from_s: from, to_s: to, headway_s: b.headwayMin * 60 };
+              }),
+            }
+          : {}),
         ...own,
         dwell_s: l.dwell_s ?? own.dwell_s ?? null,
         // The line's own timetable values (Syria test, B047) win over the project's.

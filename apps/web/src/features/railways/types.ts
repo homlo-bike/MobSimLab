@@ -2,6 +2,7 @@
 
 import type { EngineMsg } from "../../i18n/engine";
 import type { DayServices } from "../timetables/dayTypes";
+import type { NightBand } from "../street-lines/serviceBands";
 import type { Timetable } from "../journey-planner/types";
 import type { StreetSetup } from "../street-setup/types";
 
@@ -372,6 +373,8 @@ export interface ServiceLine {
   recovery_share?: number | null;
   /** Its own first and last departure and headways on Saturdays, Sundays and holidays; absent: as on a weekday. */
   days?: DayServices;
+  /** Service bands (evening, night, ...): each its own headway between its hours, instead of the day service. */
+  bands?: NightBand[];
 }
 
 /** What publishing found for one line (Rust `rail_plan::LineReport`). */
@@ -490,6 +493,8 @@ export interface EngineServiceLine {
   reverse_s?: number;
   /** Peak windows `[from, to)`, s after midnight; the planner's 07–09 and 16–19 when absent. */
   peaks?: [number, number][];
+  /** The line's own bands on the service day, s after midnight (past 24:00 after midnight), in the line's order. */
+  bands?: { from_s: number; to_s: number; headway_s: number }[];
   /** The project's running values (Project preferences); absent ones take the mode's. */
   turnback_s?: number;
   supplement_share?: number;
