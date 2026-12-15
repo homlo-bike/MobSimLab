@@ -46,6 +46,7 @@ export const agentExtrasVi = {
   "agentx.teamsHelp": "Cách nhau bằng dấu phẩy, vd. tram. @tram nhắc đến họ.",
   "agentx.createToken": "Tạo mã thông báo",
   "agentx.noProposals": "Không có đề xuất nào đang chờ.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Thay đổi: {count}",
   "agentx.conflictTag": "Đã lưu kể từ đó",
   "agentx.op.changed": "đã thay đổi",

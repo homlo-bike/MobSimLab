@@ -47,6 +47,7 @@ export const agentExtrasFa = {
   "agentx.teamsHelp": "جدا با ویرگول، مثلاً tram. ‎@tram از آن‌ها نام می‌برد.",
   "agentx.createToken": "ساخت توکن",
   "agentx.noProposals": "پیشنهادی در انتظار نیست.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "تغییرات: {count}",
   "agentx.conflictTag": "از آن زمان ذخیره شده",
   "agentx.op.changed": "تغییر کرد",

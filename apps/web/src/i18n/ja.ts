@@ -285,6 +285,7 @@ export const ja: Messages = {
   "session.staleToken":
     "このページを開いている間にサーバーが再起動したため、変更が保存されなくなっています。作業を続けるにはページを再読み込みしてください。",
   "session.reload": "ページを再読み込み",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict": "あなたが{drawing}を変更している間に{who}が保存しました。どちらを残しますか？",
   "save.someone": "他のユーザー",
   "save.keepMine": "自分のものを残す",

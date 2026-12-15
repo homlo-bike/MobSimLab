@@ -289,6 +289,7 @@ export const nl: Messages = {
   "session.staleToken":
     "Uw wijzigingen worden niet meer opgeslagen, omdat de server opnieuw is gestart terwijl deze pagina open was. Laad de pagina opnieuw om verder te werken.",
   "session.reload": "Pagina opnieuw laden",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} heeft {drawing} opgeslagen terwijl jij het aanpaste. Welke versie moet het project houden?",
   "save.someone": "Iemand anders",

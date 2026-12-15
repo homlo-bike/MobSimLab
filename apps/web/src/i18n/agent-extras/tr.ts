@@ -47,6 +47,7 @@ export const agentExtrasTr = {
   "agentx.teamsHelp": "Virgülle ayrılmış, ör. tram. @tram onlardan bahseder.",
   "agentx.createToken": "Belirteç oluştur",
   "agentx.noProposals": "Bekleyen öneri yok.",
+  "agentx.proposalsFailed": "The proposals could not be loaded.",
   "agentx.changeCount": "Değişiklikler: {count}",
   "agentx.conflictTag": "O zamandan beri kaydedildi",
   "agentx.op.changed": "değiştirildi",

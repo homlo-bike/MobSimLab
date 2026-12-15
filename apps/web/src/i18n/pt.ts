@@ -289,6 +289,7 @@ export const pt: Messages = {
   "session.staleToken":
     "As suas alterações já não estão a ser guardadas porque o servidor reiniciou enquanto esta página estava aberta. Recarregue a página para continuar.",
   "session.reload": "Recarregar página",
+  "lazy.failed": "This part of the app did not load.",
   "save.conflict":
     "{who} salvou {drawing} enquanto você fazia alterações. Qual versão o projeto deve manter?",
   "save.someone": "Outra pessoa",
