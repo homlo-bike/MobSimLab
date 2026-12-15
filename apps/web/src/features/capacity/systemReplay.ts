@@ -270,9 +270,18 @@ export function railVehicles(rail: RailReplay, locate: Locate, begin: number, li
     const via: Record<number, number[]> = {};
     let last = at[first]!;
     let heading = 0;
+    // The next frame at least a metre away, kept while the train stands (a search from each frame of a long
+    // stand again, copying the frames each time, made a day at 2 s frames take minutes).
+    let ahead = -1;
+    let aheadOf: LonLat | null = null;
     for (let k = first; k < rail.frames; k++) {
       const p = at[k] ?? last;
-      const next = at.slice(k + 1).find((q) => q !== null && distance(p, q) > 1);
+      if (ahead <= k || aheadOf === null || aheadOf[0] !== p[0] || aheadOf[1] !== p[1]) {
+        ahead = k + 1;
+        while (ahead < rail.frames && (at[ahead] === null || distance(p, at[ahead]!) <= 1)) ahead++;
+        aheadOf = p;
+      }
+      const next = ahead < rail.frames ? at[ahead]! : null;
       if (next) heading = bearing(p, next);
       s.push(...sample(p, heading, at[k] ? tr.s[k * 3 + 2]! : 0));
       const way = k > first && at[k - 1] && at[k] ? railWay(rail, tr, k, locate) : null;

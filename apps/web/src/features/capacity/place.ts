@@ -26,24 +26,40 @@ export function topologyLocator(text: string | null): Locate | null {
   }
   const origin = doc.origin;
   if (!origin || !Array.isArray(doc.sections)) return null;
-  const byId = new Map(doc.sections.map((s) => [s.id, s]));
+  // Each section's drawn length up to each point, worked out once: a replay asks for thousands of places.
+  const byId = new Map(
+    doc.sections.map((s) => {
+      const g = s.geometry ?? [];
+      const upTo = [0];
+      for (let i = 1; i < g.length; i++)
+        upTo.push(upTo[i - 1]! + Math.hypot(g[i]![0] - g[i - 1]![0], g[i]![1] - g[i - 1]![1]));
+      return [s.id, { s, upTo }] as const;
+    }),
+  );
   return (track, atM) => {
-    const s = byId.get(track);
-    const g = s?.geometry;
-    if (!s || !g || g.length === 0) return null;
-    const seg = g.slice(1).map((p, i) => Math.hypot(p[0] - g[i]![0], p[1] - g[i]![1]));
-    const drawn = seg.reduce((a, b) => a + b, 0);
-    let left = s.length_m > 0 ? (Math.max(0, Math.min(atM, s.length_m)) / s.length_m) * drawn : 0;
-    for (let i = 0; i < seg.length; i++) {
-      const d = seg[i]!;
-      if (left <= d && d > 0) {
-        const k = left / d;
-        const [a, b] = [g[i]!, g[i + 1]!];
-        return railLonLat(origin, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k);
-      }
-      left -= d;
+    const found = byId.get(track);
+    const g = found?.s.geometry;
+    if (!found || !g || g.length === 0) return null;
+    const { s, upTo } = found;
+    const drawn = upTo[upTo.length - 1]!;
+    const left = s.length_m > 0 ? (Math.max(0, Math.min(atM, s.length_m)) / s.length_m) * drawn : 0;
+    // The first segment that reaches `left` (a segment of no length is passed over).
+    let lo = 0;
+    let hi = g.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (upTo[mid]! < left) lo = mid;
+      else hi = mid;
     }
-    const last = g[g.length - 1]!;
-    return railLonLat(origin, last[0], last[1]);
+    while (hi > 0 && hi < g.length && upTo[hi]! - upTo[hi - 1]! <= 0) hi++;
+    if (g.length === 1 || hi >= g.length) {
+      const last = g[g.length - 1]!;
+      return railLonLat(origin, last[0], last[1]);
+    }
+    const i = hi - 1;
+    const d = upTo[hi]! - upTo[i]!;
+    const k = Math.max(0, Math.min(1, (left - upTo[i]!) / d));
+    const [a, b] = [g[i]!, g[hi]!];
+    return railLonLat(origin, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k);
   };
 }

@@ -328,3 +328,48 @@ describe("ground heights along the street lines", () => {
     expect(await streetHeights([], async () => [])).toBeUndefined();
   });
 });
+
+describe("a long railway's replay", () => {
+  // One 200 km track drawn with 4000 points, 40 trains over 3 h at 10 s frames, standing at stops a third of
+  // the time: a national rail network's morning, which took minutes to make before.
+  const n = 4000;
+  const L = 200_000;
+  const geometry = Array.from({ length: n }, (_, i) => [(i / (n - 1)) * L, Math.sin(i / 50) * 200]);
+  const topology = JSON.stringify({ origin: [36.3, 33.5], sections: [{ id: "s1", length_m: L, geometry }] });
+  const frames = 3 * 360 + 1;
+  const rail: RailReplay = {
+    begin: 6 * H,
+    frame_s: 10,
+    frames,
+    tracks: [["s1", 0]],
+    lines: [["n1", "N1"]],
+    trains: Array.from({ length: 40 }, (_, v) => {
+      const s: number[] = [];
+      let x = v * 4000;
+      for (let f = 0; f < frames; f++) {
+        const standing = Math.floor(f / 30) % 3 === 0;
+        if (!standing) x = Math.min(L, x + 250);
+        s.push(0, x, standing ? 0 : 90);
+      }
+      return { vehicle: v, line: 0, s, st: [] };
+    }),
+    stopped: null,
+  };
+
+  it("is made in seconds, every train placed on its track and facing the way it goes", () => {
+    const t0 = performance.now();
+    const out = buildReplay({
+      rail: { topology, colors: {}, replay: rail },
+      streetParams: { ...STREET_RUN_DEFAULTS, from_s: 7 * H, to_s: 9 * H },
+      streets: [],
+      planned: true,
+    });
+    // About 1 s here; minutes before the track's places were kept.
+    expect(performance.now() - t0).toBeLessThan(15_000);
+    expect(out.replay!.vehicles).toHaveLength(40);
+    // A train running east along the track faces east (heading 90° ± the track's wiggle).
+    const moving = vehiclesAt(out.replay!, 6 * H + 31 * 10 + 4).filter((v) => v.speed_kmh > 0);
+    expect(moving.length).toBeGreaterThan(0);
+    for (const v of moving) expect(Math.abs(v.heading - 90)).toBeLessThan(30);
+  }, 60_000);
+});
