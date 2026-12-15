@@ -87,8 +87,18 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
   const projectRuns = {
     railwayEdit: vi.fn(async (_a: unknown, id: string, ask: { action: string }, base: number | null) => {
       known(id);
+      // Base 3 or 4 against an open proposal at 5 whose project's own railway is at 4.
+      if (base === 3)
+        throw new ConflictException({
+          message: "someone else saved this drawing since you opened it",
+          current: 5,
+          proposal: { id: "p1", liveVersion: 4 },
+        });
       if (base !== 5)
-        throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+        throw new ConflictException({
+          message: "someone else saved this drawing since you opened it",
+          current: 5,
+        });
       if (ask.action === "remove")
         throw new BadRequestException(
           "the railway could not be changed: the railway has no station, track, switch or signal 99",
@@ -196,8 +206,18 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
     }),
     railwayPublish: vi.fn(async (_a: unknown, id: string, base: number | null) => {
       known(id);
+      // Base 3 or 4 against an open proposal at 5 whose project's own railway is at 4.
+      if (base === 3)
+        throw new ConflictException({
+          message: "someone else saved this drawing since you opened it",
+          current: 5,
+          proposal: { id: "p1", liveVersion: 4 },
+        });
       if (base !== 5)
-        throw new ConflictException({ message: "someone else saved this drawing since you opened it" });
+        throw new ConflictException({
+          message: "someone else saved this drawing since you opened it",
+          current: 5,
+        });
       return {
         version: 2,
         updatedAt: "2026-12-09T09:00:00.000Z",
@@ -381,7 +401,9 @@ describe("edit_project_data", () => {
       base_version: null,
       patch: [{ op: "add", path: "/depots", value: [] }],
     });
-    expect(patchNothing.text).toContain("send the whole doc instead");
+    expect(patchNothing.text).toContain(
+      "Send the whole document in the doc argument (an object, not inside patch) with base_version null",
+    );
     const both = await call("edit_project_data", {
       project_id: PROJECT,
       kind: "railway",
@@ -424,7 +446,7 @@ describe("edit_project_data", () => {
       patch: [{ op: "replace", path: "/mode", value: "tram" }],
     });
     expect(r.isError).toBe(true);
-    expect(r.text).toContain("someone saved railway while this change was made");
+    expect(r.text).toContain("someone saved the railway since base_version 7, so nothing was saved");
     const { call } = await connect(["project:write"]);
     const viewer = await call("edit_project_data", {
       project_id: VIEWER,
@@ -728,7 +750,19 @@ describe("railway tools", () => {
       base_version: 4,
       line: "T1",
     });
-    expect(stale.text).toContain("someone saved the railway since base_version");
+    expect(stale.text).toBe(
+      "someone saved the railway since base_version 4, so nothing was saved: it is now at version 5. Read it " +
+        "again with read_project_data and redo the change with base_version 5.",
+    );
+    // An agent with an open proposal is told both versions it may start from.
+    const proposing = await call("remove_rail_service_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "T1",
+    });
+    expect(proposing.text).toContain(
+      "Pass base_version 5 to change your proposal's railway further, or 4 to start",
+    );
     const gone = await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 99 });
     expect(gone.isError).toBe(true);
     expect(gone.text).toContain("no station, track, switch or signal 99");

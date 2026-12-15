@@ -11,7 +11,7 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { sql } from "kysely";
 import { geodataDirs, geodataSettings } from "../geodata/settings";
-import { draftParts, proposeDraft, recordEdit } from "../agents/edits";
+import { draftParts, lastProposals, proposeDraft, recordEdit, type ProposalState } from "../agents/edits";
 import {
   agentAccess,
   agentCall,
@@ -114,6 +114,19 @@ export interface ProjectDrawing {
    * the proposal, and the part's version in the project, which the proposal leaves alone (null: never saved).
    */
   proposal?: { id: string; liveVersion: number | null };
+}
+
+/**
+ * Purpose: the 409 for a change of a part that started neither from the version the caller reads nor, for an agent
+ * that proposes its changes, from the project's own version. Inputs: the part as the caller reads it (absent:
+ * never saved). Output: the refusal, with that version (`current`) and the agent's proposal holding the part.
+ */
+export function savedSince(cur: ProjectDrawing | undefined): ConflictException {
+  return new ConflictException({
+    message: "someone else saved this drawing since you opened it",
+    current: cur?.version ?? null,
+    ...(cur?.proposal ? { proposal: cur.proposal } : {}),
+  });
 }
 
 /** One entry of a project value's change history, newest first. */
@@ -777,11 +790,15 @@ export class ProjectsService {
   /**
    * Purpose: every drawing saved in a project the caller may read, by kind, or only the one of `kind`. Kinds never
    * saved are absent.
+   * Inputs: `from`, for a change about to be saved: the part and the version the caller starts from. An agent that
+   * proposes its changes reads its proposal's parts; when it starts from the project's own version of a part its
+   * proposal holds (not the proposal's), it gets the project's part, so its change starts that part again from it.
    */
   async drawings(
     actor: ProjectActor,
     id: string,
     kind?: DrawingKind,
+    from?: { kind: DrawingKind; version: number | null },
   ): Promise<Partial<Record<DrawingKind, ProjectDrawing>>> {
     await this.load(actor, id, "read");
     let q = this.drawingQuery(this.db).where("d.project_id", "=", id);
@@ -790,8 +807,15 @@ export class ProjectsService {
     const out: Partial<Record<DrawingKind, ProjectDrawing>> = {};
     for (const r of rows)
       if (Object.hasOwn(DRAWING_KINDS, r.kind)) out[r.kind as DrawingKind] = this.drawing(r);
-    // An agent that proposes its changes reads its proposal's parts in place of the saved ones.
-    for (const d of await this.drafts(id))
+    // An agent that proposes its changes reads its proposal's parts in place of the saved ones, except a part it
+    // starts again from the project's own version.
+    for (const d of await this.drafts(id)) {
+      const live = rows.find((r) => r.kind === d.kind)?.version ?? null;
+      if (from?.kind === d.kind && from.version !== d.version && from.version === live) {
+        // The project's own part, never saved: the agent starts from nothing.
+        if (live === null) delete out[d.kind as DrawingKind];
+        continue;
+      }
       if (Object.hasOwn(DRAWING_KINDS, d.kind) && (!kind || d.kind === kind))
         out[d.kind as DrawingKind] = {
           kind: d.kind as DrawingKind,
@@ -800,11 +824,9 @@ export class ProjectsService {
           version: d.version,
           updatedAt: d.updatedAt.toISOString(),
           updatedBy: { id: actor.userId, displayName: null },
-          proposal: {
-            id: d.proposalId,
-            liveVersion: rows.find((r) => r.kind === d.kind)?.version ?? null,
-          },
+          proposal: { id: d.proposalId, liveVersion: live },
         };
+    }
     return out;
   }
 
@@ -1035,11 +1057,22 @@ export class ProjectsService {
         baseVersion,
         saved: cur ? { version: cur.version } : null,
       });
-      if (r === "conflict")
-        throw new ConflictException({
-          message: "someone else saved this drawing since you opened it",
-          current: null,
-        });
+      if (r === "conflict") {
+        const part = (await draftParts(tx, agent.connectionId, id)).find((x) => x.kind === kind);
+        throw savedSince(
+          part
+            ? {
+                kind,
+                schemaVersion: DRAWING_KINDS[kind].schemaVersion,
+                doc: null,
+                version: part.version,
+                updatedAt: part.updatedAt.toISOString(),
+                updatedBy: null,
+                proposal: { id: part.proposalId, liveVersion: cur?.version ?? null },
+              }
+            : cur && this.drawing(cur),
+        );
+      }
       await this.log(
         actor,
         id,
@@ -1170,6 +1203,17 @@ export class ProjectsService {
   }
 
   // ---------------------------------------------------------------------------------------------------------
+
+  /**
+   * Purpose: the latest proposals of the agent calling for a project it may read, newest first, so it can tell
+   * whether its person accepted or rejected them. None without an agent.
+   */
+  async agentProposals(actor: ProjectActor, id: string): Promise<ProposalState[]> {
+    const call = agentCall();
+    if (!call) return [];
+    await this.load(actor, id, "read");
+    return lastProposals(this.db, call.connectionId, id);
+  }
 
   /** Purpose: the open proposal's parts of the agent calling, when it proposes its changes to this project. */
   private async drafts(id: string) {

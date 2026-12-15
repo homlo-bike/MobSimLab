@@ -31,6 +31,7 @@ import {
 } from "../features/railways/doc";
 import { sameAnchor } from "../features/railways/editorState";
 import { loadRailEngine } from "../features/railways/engine";
+import { namedReadError } from "./jsonWhere";
 import {
   addLine,
   lineProblem,
@@ -361,7 +362,7 @@ export async function railwayExisting(
 ): Promise<RailExisting | null> {
   const osm = await railArea();
   if (!osm) return null;
-  const e = await loadRailEngine();
+  const e = naming(await loadRailEngine());
   try {
     e.addRailTile(osm.xml);
     const origin = railway?.origin ?? areaMiddle(osm.area) ?? [0, 0];
@@ -451,6 +452,22 @@ async function buildIt(
       streets: null,
     };
   }
+}
+
+/**
+ * Purpose: the engine, refusing a railway it cannot read with the element named (a station or track point
+ * without its x, ...), not only the reader's position in the JSON text, so an agent can fix the document.
+ */
+function naming(e: RailEngine): RailEngine {
+  const build = e.build.bind(e);
+  e.build = (doc, draft) => {
+    try {
+      return build(doc, draft);
+    } catch (err) {
+      throw new Error(namedReadError(doc, err), { cause: err });
+    }
+  };
+  return e;
 }
 
 /** Purpose: what the change and its build give back. */
@@ -581,7 +598,7 @@ export async function railwayChange(
   heights: (points: LonLat[]) => Promise<(number | null)[]>,
   railArea?: () => Promise<RailArea | null>,
 ): Promise<RailEditDone> {
-  const e = await loadRailEngine();
+  const e = naming(await loadRailEngine());
   try {
     // Taking existing railways over reads the project's OSM import first.
     let osm: RailArea | null = null;
@@ -1314,7 +1331,7 @@ export async function railwayCheck(
   (Omit<RailEditDone, "doc" | "made"> & { streets: string | null; catalogue: RailCatalogue }) | null
 > {
   if (!railway || railway.stations.length + railway.tracks.length === 0) return null;
-  const e = await loadRailEngine();
+  const e = naming(await loadRailEngine());
   try {
     const { view, terrain, streets } = await buildIt(e, railway, heights, streetTile);
     const reach = (railway.lines ?? []).flatMap((l) => unreachable(e, railway, l));
@@ -1371,7 +1388,7 @@ export async function railwayPublishing(
     throw new Error("the railway has no tracks or no service lines to publish");
   const cal = calendarFrom(prefs);
   const values = prefs?.values;
-  const e = await loadRailEngine();
+  const e = naming(await loadRailEngine());
   const out: RailPublishDone = { timetable: null, error: null, lines: [], checks: [], days: [] };
   try {
     e.build(railway, null);

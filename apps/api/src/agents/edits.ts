@@ -96,13 +96,59 @@ export async function draftParts(
   }));
 }
 
+/** One of a connection's proposals for a project, as the agent is told about it. */
+export interface ProposalState {
+  id: string;
+  status: "open" | "accepted" | "rejected";
+  /** The parts it changes. */
+  kinds: string[];
+  updatedAt: Date;
+  decidedAt: Date | null;
+}
+
+/** Purpose: a connection's latest proposals for a project, newest first (at most `max`). */
+export async function lastProposals(
+  db: Database,
+  connectionId: string,
+  projectId: string,
+  max = 5,
+): Promise<ProposalState[]> {
+  const rows = await db
+    .selectFrom("agent.proposal as p")
+    .select((eb) => [
+      "p.id",
+      "p.status",
+      "p.updated_at",
+      "p.decided_at",
+      eb
+        .selectFrom("agent.proposal_part as x")
+        .select(sql<string[]>`coalesce(array_agg(x.kind order by x.kind), '{}')`.as("kinds"))
+        .whereRef("x.proposal_id", "=", "p.id")
+        .as("kinds"),
+    ])
+    .where("p.connection_id", "=", connectionId)
+    .where("p.project_id", "=", projectId)
+    .orderBy("p.updated_at", "desc")
+    .limit(max)
+    .execute();
+  return rows.map((r) => ({
+    id: r.id,
+    status: r.status,
+    kinds: r.kinds ?? [],
+    updatedAt: r.updated_at,
+    decidedAt: r.decided_at,
+  }));
+}
+
 /**
  * Purpose: save an agent's change of a project part into its open proposal for the project instead of the
  * project (opening one when there is none).
  * Inputs: the transaction; the agent, the project, the part, the whole new document, the version the agent
  * started from, and the part as saved now (null when never saved).
- * Output: the proposal's new version of the part, or "conflict" when the agent did not start from the version
- * it would read (the proposal's, or the saved one while the proposal has not changed the part).
+ * Output: the proposal's new version of the part, or "conflict" when the agent started neither from the version
+ * it reads (the proposal's, or the saved one while the proposal has not changed the part) nor from the saved one.
+ * Starting from the saved version of a part the proposal has changed starts the proposal's part again from the
+ * saved part: the new document replaces the proposal's, with the saved version as its base.
  */
 export async function proposeDraft(
   tx: Database,
@@ -136,8 +182,11 @@ export async function proposeDraft(
         .where("kind", "=", e.kind)
         .executeTakeFirst()
     : undefined;
-  const expected = part ? part.version : (e.saved?.version ?? null);
-  if (expected !== e.baseVersion) return "conflict";
+  const saved = e.saved?.version ?? null;
+  const expected = part ? part.version : saved;
+  // Started again from the project's own part (the proposal's version wins when the two are the same number).
+  const again = part !== undefined && expected !== e.baseVersion && saved === e.baseVersion;
+  if (expected !== e.baseVersion && !again) return "conflict";
   if (!p)
     p = await tx
       .insertInto("agent.proposal")
@@ -154,7 +203,13 @@ export async function proposeDraft(
   if (part)
     await tx
       .updateTable("agent.proposal_part")
-      .set({ version, doc: JSON.stringify(e.doc), tools, updated_at: new Date() })
+      .set({
+        version,
+        doc: JSON.stringify(e.doc),
+        tools,
+        updated_at: new Date(),
+        ...(again ? { base_version: saved } : {}),
+      })
       .where("proposal_id", "=", p.id)
       .where("kind", "=", e.kind)
       .execute();
