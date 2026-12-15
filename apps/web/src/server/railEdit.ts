@@ -48,6 +48,7 @@ import {
   TAKEOVER_KINDS,
   TAKEOVER_STATUSES,
   takenTracks,
+  takenTest,
   takenWays,
   takeOver,
 } from "../features/railways/takeover";
@@ -257,13 +258,13 @@ function linesOnOffer(
   ask: TakeoverAsk,
 ): TakeoverLine[] {
   if (!e.takeoverLines) throw new Error("this engine cannot take existing railways over");
-  const taken = takenWays(doc);
+  const taken = takenTest(doc);
   return e
     .takeoverLines(doc.origin, area, {
       statuses: ask.statuses ?? [...TAKEOVER_STATUSES],
       kinds: ask.kinds ?? [...TAKEOVER_KINDS],
     })
-    .filter((l) => !l.ways.some((w) => taken.has(w)));
+    .filter((l) => !taken(l));
 }
 
 /** A finding of the railway tool. */
