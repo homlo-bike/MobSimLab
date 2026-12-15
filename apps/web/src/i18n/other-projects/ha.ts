@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Hausa: messages of the other projects shown as read-only map layers. */
-export const otherProjectsHa: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsHa: OtherProjectsMessages = {
   "otherProjects.tag": "Wani aiki",
   "otherProjects.unnamed": "Wani aiki",
   "otherProjects.add": "Nuna wani aiki…",
@@ -16,7 +16,11 @@ export const otherProjectsHa: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Rufe",
   "otherProjects.full": "Ana iya nuna wasu ayyuka {n} a mafi yawa.",
   "otherProjects.snapshot": "Hoton {date}:",
-  "otherProjects.counts": "Layuka {lines}, tasha {stops}, tashoshin jirgi {stations}, garejoji {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Layuka {count}",
+  "otherProjects.count.stops.other": "tasha {count}",
+  "otherProjects.count.stations.other": "tashoshin jirgi {count}",
+  "otherProjects.count.depots.other": "garejoji {count}",
   "otherProjects.readOnly":
     "Karatu kawai. Danna layi, tasha, tashar jirgi, gareji ko dogo don ganin menene. Sababbin tashoshi suna manne wa tashoshinsa.",
   "otherProjects.show": "Nuna",

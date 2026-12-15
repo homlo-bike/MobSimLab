@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Yorùbá: messages of the other projects shown as read-only map layers. */
-export const otherProjectsYo: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsYo: OtherProjectsMessages = {
   "otherProjects.tag": "Iṣẹ́ àkànṣe mìíràn",
   "otherProjects.unnamed": "Iṣẹ́ àkànṣe mìíràn",
   "otherProjects.add": "Fi iṣẹ́ àkànṣe mìíràn hàn…",
@@ -16,7 +16,11 @@ export const otherProjectsYo: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Pa dé",
   "otherProjects.full": "Iṣẹ́ àkànṣe mìíràn tí kò ju {n} lọ ni a lè fi hàn.",
   "otherProjects.snapshot": "Àwòrán ti {date}:",
-  "otherProjects.counts": "Ìlà {lines}, ibùdókọ̀ {stops}, ibùdó ọkọ̀ ojú irin {stations}, gáréèjì {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Ìlà {count}",
+  "otherProjects.count.stops.other": "ibùdókọ̀ {count}",
+  "otherProjects.count.stations.other": "ibùdó ọkọ̀ ojú irin {count}",
+  "otherProjects.count.depots.other": "gáréèjì {count}",
   "otherProjects.readOnly":
     "Kíkà-nìkan. Tẹ ìlà, ibùdókọ̀, ibùdó, gáréèjì tàbí ojú irin láti rí ohun tí ó jẹ́. Àwọn ibùdókọ̀ àti ibùdó tuntun ń lẹ̀ mọ́ àwọn ibùdókọ̀ àti ibùdó rẹ̀.",
   "otherProjects.show": "Fi hàn",

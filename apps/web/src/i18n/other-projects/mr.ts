@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** मराठी: messages of the other projects shown as read-only map layers. */
-export const otherProjectsMr: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsMr: OtherProjectsMessages = {
   "otherProjects.tag": "दुसरा प्रकल्प",
   "otherProjects.unnamed": "दुसरा प्रकल्प",
   "otherProjects.add": "दुसरा प्रकल्प दाखवा…",
@@ -16,7 +16,11 @@ export const otherProjectsMr: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "बंद करा",
   "otherProjects.full": "जास्तीत जास्त {n} इतर प्रकल्प दाखवता येतात.",
   "otherProjects.snapshot": "{date} चा स्नॅपशॉट:",
-  "otherProjects.counts": "{lines} मार्ग, {stops} थांबे, {stations} स्थानके, {depots} आगार.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} मार्ग",
+  "otherProjects.count.stops.other": "{count} थांबे",
+  "otherProjects.count.stations.other": "{count} स्थानके",
+  "otherProjects.count.depots.other": "{count} आगार",
   "otherProjects.readOnly":
     "फक्त वाचनासाठी. मार्ग, थांबा, स्थानक, आगार किंवा रूळ काय आहे हे पाहण्यासाठी त्यावर क्लिक करा. नवीन थांबे आणि स्थानके त्याच्या थांब्यांना आणि स्थानकांना चिकटतात.",
   "otherProjects.show": "दाखवा",

@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Kiswahili: messages of the other projects shown as read-only map layers. */
-export const otherProjectsSw: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsSw: OtherProjectsMessages = {
   "otherProjects.tag": "Mradi mwingine",
   "otherProjects.unnamed": "Mradi mwingine",
   "otherProjects.add": "Onyesha mradi mwingine…",
@@ -16,7 +16,11 @@ export const otherProjectsSw: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Funga",
   "otherProjects.full": "Miradi mingine isiyozidi {n} inaweza kuonyeshwa.",
   "otherProjects.snapshot": "Picha ya {date}:",
-  "otherProjects.counts": "Njia {lines}, vituo {stops}, stesheni {stations}, karakana {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Njia {count}",
+  "otherProjects.count.stops.other": "vituo {count}",
+  "otherProjects.count.stations.other": "stesheni {count}",
+  "otherProjects.count.depots.other": "karakana {count}",
   "otherProjects.readOnly":
     "Kusoma tu. Bofya njia, kituo, stesheni, karakana au reli kuona ni nini. Vituo na stesheni mpya hujishikiza kwenye vituo na stesheni zake.",
   "otherProjects.show": "Onyesha",

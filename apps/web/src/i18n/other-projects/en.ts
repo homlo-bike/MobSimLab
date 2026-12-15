@@ -17,7 +17,15 @@ export const otherProjectsEn = {
   "otherProjects.close": "Close",
   "otherProjects.full": "At most {n} other projects can be shown.",
   "otherProjects.snapshot": "Snapshot of {date}:",
-  "otherProjects.counts": "{lines} lines, {stops} stops, {stations} stations, {depots} depots.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.one": "{count} line",
+  "otherProjects.count.lines.other": "{count} lines",
+  "otherProjects.count.stops.one": "{count} stop",
+  "otherProjects.count.stops.other": "{count} stops",
+  "otherProjects.count.stations.one": "{count} station",
+  "otherProjects.count.stations.other": "{count} stations",
+  "otherProjects.count.depots.one": "{count} depot",
+  "otherProjects.count.depots.other": "{count} depots",
   "otherProjects.readOnly":
     "Read-only. Click a line, stop, station, depot or track to see what it is. New stops and stations snap to its stops and stations.",
   "otherProjects.show": "Show",
@@ -38,4 +46,15 @@ export const otherProjectsEn = {
   "otherProjects.kind.track": "Track",
   "otherProjects.click.lines": "Lines: {lines}",
   "otherProjects.click.note": "Other project, read-only (snapshot of {date})",
-};
+} as const;
+
+type OtherProjectsKey = keyof typeof otherProjectsEn;
+type OtherProjectsPlural = OtherProjectsKey extends infer K
+  ? K extends `${infer B}.other`
+    ? B
+    : never
+  : never;
+type OtherProjectsPluralForm = `${OtherProjectsPlural}.${"zero" | "one" | "two" | "few" | "many"}`;
+/** A language's messages of the other projects: every key of the English ones but plural forms, which it picks. */
+export type OtherProjectsMessages = Record<Exclude<OtherProjectsKey, OtherProjectsPluralForm>, string> &
+  Partial<Record<OtherProjectsPluralForm, string>>;

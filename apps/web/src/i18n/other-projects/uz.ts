@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Oʻzbekcha: messages of the other projects shown as read-only map layers. */
-export const otherProjectsUz: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsUz: OtherProjectsMessages = {
   "otherProjects.tag": "Boshqa loyiha",
   "otherProjects.unnamed": "Boshqa loyiha",
   "otherProjects.add": "Boshqa loyihani ko‘rsatish…",
@@ -16,7 +16,11 @@ export const otherProjectsUz: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Yopish",
   "otherProjects.full": "Ko‘pi bilan {n} ta boshqa loyihani ko‘rsatish mumkin.",
   "otherProjects.snapshot": "{date} dagi surat:",
-  "otherProjects.counts": "{lines} ta yo‘nalish, {stops} ta bekat, {stations} ta stansiya, {depots} ta depo.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} ta yo‘nalish",
+  "otherProjects.count.stops.other": "{count} ta bekat",
+  "otherProjects.count.stations.other": "{count} ta stansiya",
+  "otherProjects.count.depots.other": "{count} ta depo",
   "otherProjects.readOnly":
     "Faqat o‘qish uchun. Nima ekanini ko‘rish uchun yo‘nalish, bekat, stansiya, depo yoki relsni bosing. Yangi bekat va stansiyalar uning bekat va stansiyalariga yopishadi.",
   "otherProjects.show": "Ko‘rsatish",

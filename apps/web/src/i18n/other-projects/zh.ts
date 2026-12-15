@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** 中文: messages of the other projects shown as read-only map layers. */
-export const otherProjectsZh: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsZh: OtherProjectsMessages = {
   "otherProjects.tag": "其他项目",
   "otherProjects.unnamed": "其他项目",
   "otherProjects.add": "显示另一个项目…",
@@ -16,7 +16,11 @@ export const otherProjectsZh: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "关闭",
   "otherProjects.full": "最多可显示 {n} 个其他项目。",
   "otherProjects.snapshot": "{date} 的快照：",
-  "otherProjects.counts": "{lines} 条线路，{stops} 个站点，{stations} 个车站，{depots} 个车场。",
+  "otherProjects.counts": "{lines}，{stops}，{stations}，{depots}。",
+  "otherProjects.count.lines.other": "{count} 条线路",
+  "otherProjects.count.stops.other": "{count} 个站点",
+  "otherProjects.count.stations.other": "{count} 个车站",
+  "otherProjects.count.depots.other": "{count} 个车场",
   "otherProjects.readOnly":
     "只读。点击线路、站点、车站、车场或轨道可查看它是什么。新站点和车站会吸附到它的站点和车站上。",
   "otherProjects.show": "显示",

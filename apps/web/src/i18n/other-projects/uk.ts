@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Українська: messages of the other projects shown as read-only map layers. */
-export const otherProjectsUk: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsUk: OtherProjectsMessages = {
   "otherProjects.tag": "Інший проєкт",
   "otherProjects.unnamed": "Інший проєкт",
   "otherProjects.add": "Показати інший проєкт…",
@@ -16,7 +16,11 @@ export const otherProjectsUk: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Закрити",
   "otherProjects.full": "Можна показати щонайбільше {n} інших проєктів.",
   "otherProjects.snapshot": "Знімок від {date}:",
-  "otherProjects.counts": "Лінії: {lines}, зупинки: {stops}, станції: {stations}, депо: {depots}.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "Лінії: {count}",
+  "otherProjects.count.stops.other": "зупинки: {count}",
+  "otherProjects.count.stations.other": "станції: {count}",
+  "otherProjects.count.depots.other": "депо: {count}",
   "otherProjects.readOnly":
     "Лише для читання. Натисніть на лінію, зупинку, станцію, депо чи колію, щоб побачити, що це. Нові зупинки й станції притягуються до його зупинок і станцій.",
   "otherProjects.show": "Показати",

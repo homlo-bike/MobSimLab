@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** 日本語: messages of the other projects shown as read-only map layers. */
-export const otherProjectsJa: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsJa: OtherProjectsMessages = {
   "otherProjects.tag": "他のプロジェクト",
   "otherProjects.unnamed": "他のプロジェクト",
   "otherProjects.add": "他のプロジェクトを表示…",
@@ -16,7 +16,11 @@ export const otherProjectsJa: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "閉じる",
   "otherProjects.full": "表示できる他のプロジェクトは最大 {n} 件です。",
   "otherProjects.snapshot": "{date} のスナップショット：",
-  "otherProjects.counts": "路線 {lines}、停留所 {stops}、駅 {stations}、車庫 {depots}。",
+  "otherProjects.counts": "{lines}、{stops}、{stations}、{depots}。",
+  "otherProjects.count.lines.other": "路線 {count}",
+  "otherProjects.count.stops.other": "停留所 {count}",
+  "otherProjects.count.stations.other": "駅 {count}",
+  "otherProjects.count.depots.other": "車庫 {count}",
   "otherProjects.readOnly":
     "読み取り専用です。路線、停留所、駅、車庫、線路をクリックすると内容が表示されます。新しい停留所と駅は、その停留所と駅にスナップします。",
   "otherProjects.show": "表示",

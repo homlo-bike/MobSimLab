@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** Қазақша: messages of the other projects shown as read-only map layers. */
-export const otherProjectsKk: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsKk: OtherProjectsMessages = {
   "otherProjects.tag": "Басқа жоба",
   "otherProjects.unnamed": "Басқа жоба",
   "otherProjects.add": "Басқа жобаны көрсету…",
@@ -16,7 +16,11 @@ export const otherProjectsKk: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "Жабу",
   "otherProjects.full": "Ең көбі {n} басқа жобаны көрсетуге болады.",
   "otherProjects.snapshot": "{date} күнгі сурет:",
-  "otherProjects.counts": "{lines} бағыт, {stops} аялдама, {stations} станция, {depots} депо.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "{count} бағыт",
+  "otherProjects.count.stops.other": "{count} аялдама",
+  "otherProjects.count.stations.other": "{count} станция",
+  "otherProjects.count.depots.other": "{count} депо",
   "otherProjects.readOnly":
     "Тек оқуға арналған. Не екенін көру үшін бағытты, аялдаманы, станцияны, депоны немесе жолды басыңыз. Жаңа аялдамалар мен станциялар оның аялдамалары мен станцияларына жабысады.",
   "otherProjects.show": "Көрсету",

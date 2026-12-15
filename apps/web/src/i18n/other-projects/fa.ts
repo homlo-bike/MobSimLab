@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** فارسی: messages of the other projects shown as read-only map layers. */
-export const otherProjectsFa: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsFa: OtherProjectsMessages = {
   "otherProjects.tag": "پروژهٔ دیگر",
   "otherProjects.unnamed": "پروژهٔ دیگر",
   "otherProjects.add": "نمایش پروژه‌ای دیگر…",
@@ -16,7 +16,11 @@ export const otherProjectsFa: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "بستن",
   "otherProjects.full": "حداکثر {n} پروژهٔ دیگر را می‌توان نمایش داد.",
   "otherProjects.snapshot": "عکس لحظه‌ای {date}:",
-  "otherProjects.counts": "{lines} خط، {stops} ایستگاه اتوبوس، {stations} ایستگاه قطار، {depots} پارکینگ.",
+  "otherProjects.counts": "{lines}، {stops}، {stations}، {depots}.",
+  "otherProjects.count.lines.other": "{count} خط",
+  "otherProjects.count.stops.other": "{count} ایستگاه اتوبوس",
+  "otherProjects.count.stations.other": "{count} ایستگاه قطار",
+  "otherProjects.count.depots.other": "{count} پارکینگ",
   "otherProjects.readOnly":
     "فقط‌خواندنی. روی یک خط، ایستگاه، پارکینگ یا ریل کلیک کنید تا ببینید چیست. ایستگاه‌های تازه به ایستگاه‌های آن می‌چسبند.",
   "otherProjects.show": "نمایش",

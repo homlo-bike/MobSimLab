@@ -1,7 +1,7 @@
-import type { otherProjectsEn } from "./en";
+import type { OtherProjectsMessages } from "./en";
 
 /** 한국어: messages of the other projects shown as read-only map layers. */
-export const otherProjectsKo: Record<keyof typeof otherProjectsEn, string> = {
+export const otherProjectsKo: OtherProjectsMessages = {
   "otherProjects.tag": "다른 프로젝트",
   "otherProjects.unnamed": "다른 프로젝트",
   "otherProjects.add": "다른 프로젝트 표시…",
@@ -16,7 +16,11 @@ export const otherProjectsKo: Record<keyof typeof otherProjectsEn, string> = {
   "otherProjects.close": "닫기",
   "otherProjects.full": "다른 프로젝트는 최대 {n}개까지 표시할 수 있습니다.",
   "otherProjects.snapshot": "{date} 스냅샷:",
-  "otherProjects.counts": "노선 {lines}개, 정류장 {stops}개, 역 {stations}개, 차고지 {depots}개.",
+  "otherProjects.counts": "{lines}, {stops}, {stations}, {depots}.",
+  "otherProjects.count.lines.other": "노선 {count}개",
+  "otherProjects.count.stops.other": "정류장 {count}개",
+  "otherProjects.count.stations.other": "역 {count}개",
+  "otherProjects.count.depots.other": "차고지 {count}개",
   "otherProjects.readOnly":
     "읽기 전용입니다. 노선, 정류장, 역, 차고지 또는 선로를 클릭하면 무엇인지 볼 수 있습니다. 새 정류장과 역은 그 정류장과 역에 맞춰집니다.",
   "otherProjects.show": "표시",
