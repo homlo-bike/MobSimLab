@@ -103,6 +103,11 @@ pub struct ServiceLine {
     /// absent.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reverse_s: Option<f64>,
+    /// The line's own service bands (evening, night…): inside each, its headway replaces the day
+    /// service (and its gradual start, finish and peak steps); where two overlap, the later one
+    /// runs. A band may reach past `last_s`. Times are s after midnight of the service day.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bands: Vec<Band>,
 }
 
 fn one() -> u32 {
@@ -374,8 +379,43 @@ pub fn train_params_with(
 /// headway runs from the peak's start; in the hour after it, two steps back; and the day ends in
 /// reverse of how it started, while the trains go back to the depot. Ramps share an off-peak
 /// stretch shorter than two hours. Headways are rounded to whole minutes.
+/// The line's own bands ([`ServiceLine::bands`]) then replace the day service inside their hours.
 /// Inputs: the line. Output: the bands, in time order.
 pub fn service_bands(l: &ServiceLine) -> Vec<Band> {
+    let mut out = day_bands(l);
+    for b in &l.bands {
+        let fine = b.from_s.is_finite() && b.to_s.is_finite() && b.headway_s.is_finite();
+        if !fine || b.to_s <= b.from_s || b.headway_s < 60.0 {
+            continue;
+        }
+        let mut next: Vec<Band> = Vec::new();
+        for x in out {
+            if x.to_s <= b.from_s || x.from_s >= b.to_s {
+                next.push(x);
+                continue;
+            }
+            if x.from_s < b.from_s {
+                next.push(Band {
+                    to_s: b.from_s,
+                    ..x
+                });
+            }
+            if x.to_s > b.to_s {
+                next.push(Band {
+                    from_s: b.to_s,
+                    ..x
+                });
+            }
+        }
+        next.push(*b);
+        next.sort_by(|a, c| a.from_s.total_cmp(&c.from_s));
+        out = next;
+    }
+    out
+}
+
+/// Purpose: the day service's bands of a line, without its own bands (see [`service_bands`]).
+fn day_bands(l: &ServiceLine) -> Vec<Band> {
     let peak = l.peak_headway_s.max(60.0);
     let off = l.offpeak_headway_s.max(60.0);
     // The plain bands: (from, to, peak?).

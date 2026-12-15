@@ -85,6 +85,7 @@ fn line(headway_s: f64) -> ServiceLine {
         supplement_share: None,
         reverse_at: Vec::new(),
         reverse_s: None,
+        bands: Vec::new(),
     }
 }
 

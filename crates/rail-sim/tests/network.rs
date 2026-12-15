@@ -254,6 +254,7 @@ fn trains_stabled_in_terminal_platforms_run_their_day() {
         supplement_share: None,
         reverse_at: Vec::new(),
         reverse_s: None,
+        bands: Vec::new(),
     };
     let imp = rail_model::topology::import_json(&topo, &Default::default()).unwrap();
     let m = Model::compile(&imp.spec).unwrap();

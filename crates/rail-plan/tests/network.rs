@@ -126,6 +126,7 @@ fn line(name: &str, stops: &[u32], mode: &str) -> ServiceLine {
         supplement_share: None,
         reverse_at: Vec::new(),
         reverse_s: None,
+        bands: Vec::new(),
     }
 }
 

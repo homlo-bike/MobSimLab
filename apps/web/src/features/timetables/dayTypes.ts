@@ -106,19 +106,24 @@ export function railWeekday(l: ServiceLine): DayService {
     lastMin: l.last_min,
     peakHeadwayMin: l.peak_headway_min,
     offPeakHeadwayMin: l.offpeak_headway_min,
+    ...(l.bands?.length ? { bands: l.bands } : {}),
   };
 }
 
 /** Purpose: a rail service line on a day type: its weekday line with that day's times and headways. */
 export function railLineFor(l: ServiceLine, day: DayTypeId): ServiceLine {
   const d = dayServiceOf(railWeekday(l), l.days, day);
-  return {
+  // The day type's own bands ([]: none that day), else the weekday's.
+  const bands = d.bands ?? l.bands ?? [];
+  const out: ServiceLine = {
     ...l,
     first_min: d.firstMin,
     last_min: d.lastMin,
     peak_headway_min: d.peakHeadwayMin,
     offpeak_headway_min: d.offPeakHeadwayMin,
   };
+  delete out.bands;
+  return bands.length ? { ...out, bands } : out;
 }
 
 /** Purpose: the engine's lines with the day type's peak windows from the calendar (seconds). */
