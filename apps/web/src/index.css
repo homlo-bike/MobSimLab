@@ -484,7 +484,20 @@ html.reduce-motion .job-sweep {
   }
 }
 
-/* The tools' button clusters under the map's zoom and north buttons (map/MapTools.tsx). */
+/*
+ * The tools' button clusters under the map's zoom and north buttons (map/MapTools.tsx). They end at the bottom
+ * of the map, above the message console, and scroll up and down when there are more than fit. The column reaches
+ * far to the left, out of sight and not taking clicks, so the buttons' names beside them are not cut off.
+ */
+.maplibregl-ctrl-top-right:has(> .map-tools) {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.maplibregl-ctrl-top-right:has(> .map-tools) > * {
+  flex-shrink: 0;
+}
 .map-tools {
   clear: both;
   float: right;
@@ -492,6 +505,15 @@ html.reduce-motion .job-sweep {
   flex-direction: column;
   align-items: flex-end;
   pointer-events: none;
+}
+.maplibregl-ctrl-top-right > .map-tools {
+  flex-shrink: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  margin-left: -400px;
+  padding: 0 0 10px 400px;
 }
 .map-tools > .map-tool-group {
   pointer-events: auto;
@@ -558,6 +580,10 @@ html.dark .map-tool-group .map-tool-item + .map-tool-item > button {
     right: 100%;
     clear: none;
     float: none;
+    /* The rows end at the bottom of the map too; room under the last row for its buttons' names. */
+    max-height: 100%;
+    margin-left: 0;
+    padding: 0 0 32px;
   }
   .map-tools > .map-tool-group {
     display: flex;
