@@ -13,6 +13,7 @@ import type { PreferencesDoc } from "../../workspace/preferences";
 import type { SavedStreetLine } from "../street-lines/saved";
 import { MODES } from "../street-lines/modes";
 import type { LonLat, Mode } from "../street-lines/types";
+import { depotIssueFixes } from "./depotFixes";
 import { loadDepotEngine } from "./engine";
 import {
   DEPOT_LAYERS,
@@ -120,7 +121,7 @@ export function DepotEditor({
   prefs,
   loadEngine = loadDepotEngine,
 }: Props) {
-  const { t } = useI18n();
+  const { t, tn } = useI18n();
   const engineText = useEngineText();
   // One list while there is no document, so the map layers are not set again on every render.
   const depots = useMemo(() => doc?.depots ?? [], [doc?.depots]);
@@ -402,6 +403,63 @@ export function DepotEditor({
     }, 20);
   };
 
+  // Set a zone to straight lanes and lay the depot out again, for a vehicle that cannot turn into angled ones.
+  const straightLanes = (zoneId: string) => {
+    if (!engine || !selected) return;
+    const next = {
+      ...selected,
+      zones: selected.zones.map((z) => (z.id === zoneId ? { ...z, angle_deg: 90 as LaneAngle } : z)),
+    };
+    save(selected.id, next);
+    setBusy("depot.busy.layout");
+    setTimeout(async () => {
+      try {
+        const g = await engine.generate({ ...depotInput(next, lines, prefs), layout: null });
+        save(selected.id, { ...next, layout: g.layout });
+        setLayoutIssues(g.issues);
+        setLaneId(null);
+        setError(null);
+      } catch (err) {
+        setError(engineErrorText(err));
+      }
+      setBusy(null);
+    }, 20);
+  };
+
+  const fixActions = {
+    drawOutline: () => setTool({ kind: "outline", points: [] }),
+    addGate: (gate: GateKind) => setTool({ kind: "gate", gate }),
+    drawZone: () => setTool({ kind: "zone", points: [] }),
+    autoLayout,
+    selectLane: (id: string) => setLaneId(id),
+    removeLane: (id: string) => {
+      setLanes((ls) => ls.filter((x) => x.id !== id));
+      if (laneId === id) setLaneId(null);
+    },
+    straightLanes,
+    addChargers: (slots: { lane: string; slot: string }[]) =>
+      setLanes((ls) =>
+        ls.map((l) => ({
+          ...l,
+          slots: l.slots.map((s) =>
+            slots.some((x) => x.lane === l.id && x.slot === s.id) ? { ...s, charger: true } : s,
+          ),
+        })),
+      ),
+  };
+  const fixTexts = {
+    drawOutline: t("depot.drawOutline"),
+    addEntrance: t("depot.addGate", { kind: t("depot.gate.entrance") }),
+    addExit: t("depot.addGate", { kind: t("depot.gate.exit") }),
+    drawZone: t("depot.drawZone"),
+    autoLayout: t("depot.autoLayout"),
+    relayout: t("depot.relayout"),
+    selectLane: t("fix.selectLane"),
+    removeLane: t("depot.removeLane"),
+    straightLanes: t("fix.straightLanes"),
+    addChargers: (count: number) => tn("fix.addChargers", count),
+  };
+
   const drawing = tool.kind === "outline" || tool.kind === "zone";
   const using = selected ? linesOf(selected, lines) : [];
   // The vehicles of the lines using the depot, for the zones' "sized for", and the typical vehicle of each
@@ -440,6 +498,7 @@ export function DepotEditor({
           severity: i.severity,
           text: i.message,
           ...(map && selected.boundary.length >= 3 ? { onShow: () => fitDepot(map, selected.boundary) } : {}),
+          fixes: depotIssueFixes(i, selected, report, fixActions, fixTexts),
         }))
       : [],
   );

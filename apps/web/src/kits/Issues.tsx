@@ -1,6 +1,6 @@
 import { useEngineText } from "../i18n/engine";
 import { useI18n } from "../i18n/i18n";
-import { usePublishChecks } from "../shell/checks";
+import { type CheckFix, usePublishChecks } from "../shell/checks";
 import type { Issue } from "./types";
 
 const STYLE: Record<Issue["level"], string> = {
@@ -19,11 +19,14 @@ export function Issues({
   source,
   label,
   onShow,
+  fixes,
 }: {
   issues: Issue[];
   where: (i: Issue) => string | null;
   /** Shows the station or section a check is about, when it names one (from the notifications list). */
   onShow?: (i: Issue) => (() => void) | null;
+  /** The fixes the Checks tab offers under a check. */
+  fixes?: (i: Issue) => CheckFix[];
   /** The tool's id and name, for the notifications list. */
   source: string;
   label: string;
@@ -39,6 +42,7 @@ export function Issues({
       text: where(i) ? `${where(i)}: ${text(i)}` : text(i),
       ...(i.parameter ? { detail: t("kit.parameter", { name: i.parameter }) } : {}),
       ...(onShow?.(i) ? { onShow: onShow(i)! } : {}),
+      ...(fixes ? { fixes: fixes(i) } : {}),
     })),
   );
   if (elsewhere || !issues.length) return null;

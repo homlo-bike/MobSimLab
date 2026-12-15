@@ -11,6 +11,9 @@ import type { StreetLinesDoc } from "./saved";
 export type StopBuildFinding =
   | {
       kind: "length";
+      /** Where the stop is: the line's and the point's index in the saved street lines. */
+      lineIndex: number;
+      pointIndex: number;
       line: string;
       stop: string;
       lengthM: number;
@@ -20,6 +23,8 @@ export type StopBuildFinding =
     }
   | {
       kind: "step";
+      lineIndex: number;
+      pointIndex: number;
       line: string;
       stop: string;
       kerbMm: number;
@@ -53,6 +58,8 @@ export function stopBuildFindings(
         if (p.length_m < need - 1e-6)
           out.push({
             kind: "length",
+            lineIndex: i,
+            pointIndex: k,
             line,
             stop,
             lengthM: p.length_m,
@@ -66,6 +73,8 @@ export function stopBuildFindings(
         if (Math.abs(step) > limit + 1e-6)
           out.push({
             kind: "step",
+            lineIndex: i,
+            pointIndex: k,
             line,
             stop,
             kerbMm: p.kerb_height_mm,

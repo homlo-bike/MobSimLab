@@ -1,4 +1,5 @@
 import { ScenarioField } from "../scenarios/ScenarioField";
+import { streetCheckFix } from "./streetFixes";
 import { useEngineText } from "../../i18n/engine";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useState } from "react";
@@ -79,6 +80,8 @@ export interface PanelActions {
   /** Set a stop's length (m) or kerb height (mm); null clears it. */
   setPointBuild: (id: number, field: keyof StopBuild, value: number | null) => void;
   deletePoint: (id: number) => void;
+  /** Moves a point to a place, as dragging it does. */
+  movePoint: (id: number, to: LonLat) => void;
   optimise: () => void;
   clear: () => void;
   placeDepot: () => void;
@@ -556,6 +559,13 @@ export function LinePanel(props: Props) {
       text: c.text,
       ...(c.detail ? { detail: c.detail } : {}),
       ...(c.rule ? { rule: c.rule } : {}),
+      ...(() => {
+        const fixes = streetCheckFix(c.msg, c.point, view, a.movePoint, {
+          moveTo: (street) => t("fix.moveTo", { street }),
+          moveBack: (distance) => t("fix.moveBack", { distance }),
+        });
+        return fixes.length ? { fixes } : {};
+      })(),
       ...(c.at
         ? { onShow: () => a.showAt(c.at!) }
         : c.point !== undefined

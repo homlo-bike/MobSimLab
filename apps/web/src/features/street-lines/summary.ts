@@ -1,4 +1,4 @@
-import { engineTextNow } from "../../i18n/engine";
+import { engineTextNow, type EngineMsg } from "../../i18n/engine";
 import { tNow } from "../../i18n/i18n";
 import { ruleOfMessage } from "../../workspace/checkRules";
 import type { Timing } from "./modes";
@@ -58,6 +58,8 @@ export interface Check {
   rule?: string;
   /** A second line, such as where the finding comes from. */
   detail?: string;
+  /** The engine's message, for the fix under the check (streetFixes.ts). */
+  msg?: EngineMsg | null;
 }
 
 /** Purpose: `{ rule }` of a finding's engine message when it belongs to a design rule, else nothing. */
@@ -79,6 +81,7 @@ export function lineChecks(view: LineView): Check[] {
           message: engineTextNow({ text: p.message, msg: p.message_msg }),
         }),
         point: p.id,
+        msg: p.message_msg ?? null,
         ...ruled(p.message_msg?.key),
       });
   }
