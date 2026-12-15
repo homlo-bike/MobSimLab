@@ -193,7 +193,7 @@ describe("Map data panel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(api.cancel).toHaveBeenCalledWith("run-1"));
     // It answers at once: the bar says it is stopping, and Cancel is not offered twice.
-    expect(screen.getByText("Stopping after the current step…")).toBeTruthy();
+    expect(screen.getByText("Stopping…")).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Cancel" })).toBeNull();
   });
 

@@ -713,7 +713,7 @@ describe("Street line saved with the project", () => {
       ),
     );
     expect(await screen.findByText("Harbour shuttle 2 goes faster than it can at 08:00:00.")).toBeTruthy();
-    expect(screen.getByText("Replay on the map · Fixed in the replay.")).toBeTruthy();
+    expect(screen.getByText("Map replay · Fixed in the replay.")).toBeTruthy();
     // Another line's finding stays with that line.
     expect(screen.queryByText(/Other 1/)).toBeNull();
   });
@@ -1371,7 +1371,7 @@ describe("Street line saved with the project", () => {
     // A depot that does not take trolleybuses cannot be chosen.
     const other = [...pick.options].find((o) => o.value === "dp2")!;
     expect(other.disabled).toBe(true);
-    expect(other.textContent).toContain("does not take this mode");
+    expect(other.textContent).toContain("wrong mode");
     fireEvent.change(pick, { target: { value: "dp1" } });
     await waitFor(() =>
       expect(engine.setDepotGates).toHaveBeenCalledWith(
