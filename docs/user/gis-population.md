@@ -1,6 +1,6 @@
 # Population
 
-In the **GIS** tab, switch to **Population** to bring population data into the project: WorldPop or GHSL for the project area, or your own files. You then choose which layer the [noise map](gis-streets.md), the [walk analysis](gis-walk.md) and the [benefit tables](benefit-tables.md) use. Until you choose one, they read WorldPop live for each area, as before.
+In the **GIS** tab, switch to **Regions** and scroll to the bottom of its panel, under the regions, to bring population data into the project: WorldPop or GHSL for the project area, or your own files. You then choose which layer the [noise map](gis-streets.md), the [walk analysis](gis-walk.md) and the [benefit tables](benefit-tables.md) use. Until you choose one, they read WorldPop live for each area, as before.
 
 ## Project area
 
