@@ -205,65 +205,9 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
       const b = freeAt(other, "start");
       return b && Math.hypot(b.x - a.x, b.y - a.y) < SAME_M ? "start" : "end";
     })();
-    // The track that runs first keeps its id and chainages; the second is turned round if needed and
-    // its chainages move, so it must be one nothing refers to.
-    const tPinned = pinned(d, t);
-    const oPinned = pinned(d, other);
-    const otherFirst = !tPinned && (otherEnd === "end" || !oPinned);
-    const mineFirst = !oPinned && (mine === "end" || !tPinned);
-    const pick =
-      otherFirst && otherEnd === "end"
-        ? "other"
-        : mineFirst && mine === "end"
-          ? "mine"
-          : otherFirst
-            ? "other"
-            : mineFirst
-              ? "mine"
-              : null;
-    if (!pick) {
-      // A pinned track met at its start by a track nothing refers to: that one goes before it.
-      const [kept, add, addEnd] =
-        tPinned && !oPinned && mine === "start"
-          ? [t, other, otherEnd]
-          : oPinned && !tPinned && otherEnd === "start"
-            ? [other, t, mine]
-            : [null, null, null];
-      if (!kept || !geometry) continue;
-      const first = addEnd === "end" ? add : reverseTrack(add);
-      const moved = lengthBefore(first, kept, geometry);
-      if (moved === null) continue;
-      const joined = prepend(first, kept);
-      const next: Network = {
-        ...d,
-        tracks: d.tracks.filter((x) => x.id !== add.id).map((x) => (x.id === kept.id ? joined : x)),
-        switches: d.switches.map((w) => (w.track === kept.id ? { ...w, s: w.s + moved } : w)),
-      };
-      if (d.signals)
-        next.signals = d.signals.map((g) =>
-          g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
-        );
-      if (d.signals_removed)
-        next.signals_removed = d.signals_removed.map((g) =>
-          g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
-        );
-      d = next;
-      cur = kept.id;
-      continue;
-    }
-    const ending = (x: Track, e: "start" | "end") => (e === "end" ? x : reverseTrack(x));
-    const starting = (x: Track, e: "start" | "end") => (e === "start" ? x : reverseTrack(x));
-    const [first, second] =
-      pick === "other"
-        ? [ending(other, otherEnd), starting(t, mine)]
-        : [ending(t, mine), starting(other, otherEnd)];
-    const joined = chain(first, second);
-    const gone = joined.id === t.id ? other.id : t.id;
-    d = {
-      ...d,
-      tracks: d.tracks.filter((x) => x.id !== gone).map((x) => (x.id === joined.id ? joined : x)),
-    };
-    cur = joined.id;
+    const r = joinTwo(d, t, mine, other, otherEnd, geometry);
+    if (!r) continue;
+    [d, cur] = r;
   }
   return [d, cur];
 }
@@ -349,4 +293,78 @@ export function connectedTracks(doc: Network, id: number): number[] {
         out.push(n);
       }
   return out;
+}
+
+/**
+ * Purpose: join two tracks whose free ends meet into one track. A track that switches or signals refer to keeps its
+ * id, start and direction; when the other meets it at its start, the other goes before it and the switches and
+ * signals on it move along by the added length (given `geometry`). Two tracks that both carry switches or signals
+ * are not joined, unless the one runs on into the other.
+ * Inputs: the drawing, the one track and its meeting end, the other track and its meeting end, and the geometry.
+ * Output: the drawing and the id of the joined track, or null when they cannot be joined.
+ */
+export function joinTwo(
+  d: Network,
+  t: Track,
+  mine: "start" | "end",
+  other: Track,
+  otherEnd: "start" | "end",
+  geometry?: JoinGeometry,
+): [Network, number] | null {
+  // The track that runs first keeps its id and chainages; the second is turned round if needed and
+  // its chainages move, so it must be one nothing refers to.
+  const tPinned = pinned(d, t);
+  const oPinned = pinned(d, other);
+  const otherFirst = !tPinned && (otherEnd === "end" || !oPinned);
+  const mineFirst = !oPinned && (mine === "end" || !tPinned);
+  const pick =
+    otherFirst && otherEnd === "end"
+      ? "other"
+      : mineFirst && mine === "end"
+        ? "mine"
+        : otherFirst
+          ? "other"
+          : mineFirst
+            ? "mine"
+            : null;
+  if (!pick) {
+    // A pinned track met at its start by a track nothing refers to: that one goes before it.
+    const [kept, add, addEnd] =
+      tPinned && !oPinned && mine === "start"
+        ? [t, other, otherEnd]
+        : oPinned && !tPinned && otherEnd === "start"
+          ? [other, t, mine]
+          : [null, null, null];
+    if (!kept || !geometry) return null;
+    const first = addEnd === "end" ? add : reverseTrack(add);
+    const moved = lengthBefore(first, kept, geometry);
+    if (moved === null) return null;
+    const joined = prepend(first, kept);
+    const next: Network = {
+      ...d,
+      tracks: d.tracks.filter((x) => x.id !== add.id).map((x) => (x.id === kept.id ? joined : x)),
+      switches: d.switches.map((w) => (w.track === kept.id ? { ...w, s: w.s + moved } : w)),
+    };
+    if (d.signals)
+      next.signals = d.signals.map((g) =>
+        g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
+      );
+    if (d.signals_removed)
+      next.signals_removed = d.signals_removed.map((g) =>
+        g.at.type === "track" && g.at.track === kept.id ? { ...g, at: { ...g.at, s: g.at.s + moved } } : g,
+      );
+    return [next, kept.id];
+  }
+  const ending = (x: Track, e: "start" | "end") => (e === "end" ? x : reverseTrack(x));
+  const starting = (x: Track, e: "start" | "end") => (e === "start" ? x : reverseTrack(x));
+  const [first, second] =
+    pick === "other"
+      ? [ending(other, otherEnd), starting(t, mine)]
+      : [ending(t, mine), starting(other, otherEnd)];
+  const joined = chain(first, second);
+  const gone = joined.id === t.id ? other.id : t.id;
+  return [
+    { ...d, tracks: d.tracks.filter((x) => x.id !== gone).map((x) => (x.id === joined.id ? joined : x)) },
+    joined.id,
+  ];
 }

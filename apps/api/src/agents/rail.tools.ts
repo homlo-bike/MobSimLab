@@ -565,6 +565,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       updated_at: r.updatedAt,
       made: r.made,
       ...(r.made_ids ? { made_ids: r.made_ids } : {}),
+      ...(r.joined ? { joined: r.joined } : {}),
       ...(r.skipped
         ? {
             skipped: r.skipped,
@@ -709,7 +710,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         'tool\'s "Take over existing railway" does: the lines the filters keep (or only those whose keys you give, ' +
         "from list_existing_railways), each one track between free ends with its fitted corners, radii and levels, " +
         "single or double, its power from OSM, sidings and yards as storage tracks, marked as existing (kept), with " +
-        "its OSM ways and what OSM did not say. One mode for all, or each line's own proposed from OSM. Owners and " +
+        "its OSM ways and what OSM did not say. Ends that meet are joined as join_rail_track_ends joins them. One mode " +
+        "for all, or each line's own proposed from OSM. Owners and " +
         "Editors; saves the railway as a new version and gives the new tracks' ids and the tool's findings.",
       inputSchema: {
         project_id: projectId,
@@ -922,6 +924,35 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     },
     run("project:write", (a: { project_id: string; base_version: number | null; line: string }) =>
       edit("remove_rail_service_line", a, { action: "remove_line", line: a.line }),
+    ),
+  );
+
+  server.registerTool(
+    "join_rail_track_ends",
+    {
+      title: "Join rail track ends",
+      description:
+        "Join the free ends of a project's tracks that meet, as the track inspector's Join track ends does: two ends " +
+        "on one spot (the same OSM node, or within 0.5 m) of tracks of the same kind become one track; where three " +
+        "or more meet, the straightest two become one track and the others leave it by a turnout (a double junction " +
+        "for double track off double track); a free end on another track (at one of its OSM nodes, or within 1 m) " +
+        "leaves it by a turnout there. Ends of tracks that differ (number of tracks, mode, power, construction, OSM " +
+        "status, speed or gauge) stay two tracks that meet. Owners and Editors; joined says how many pairs became " +
+        "one track and how many switches were added.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        tracks: z
+          .array(elementId)
+          .min(1)
+          .max(20000)
+          .optional()
+          .describe("the tracks whose free ends to join (read_project_data railway); default every track"),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("join_rail_track_ends", a, { action: "join_ends", ...rest(a) }),
     ),
   );
 

@@ -24,6 +24,9 @@ export const editorsIt = {
   "rail.connectedSelected":
     "Binari collegati selezionati: {count}. Modificali insieme nel pannello laterale.",
   "rail.connectedNone": "Nessun altro binario è collegato a questo alle estremità.",
+  "rail.joinEnds": "Unisci estremità binari",
+  "rail.joinEnds.done": "Estremità di binario unite: {joined}. Scambi aggiunti: {switches}.",
+  "rail.joinEnds.none": "Nessuna estremità libera di questo binario incontra un altro binario.",
   "rail.multi.stations": "Stazioni selezionate: {count}",
   "rail.multi.hint":
     "Un’impostazione mostra il suo valore quando tutti hanno lo stesso. Una modifica vale per tutti.",
