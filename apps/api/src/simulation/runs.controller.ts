@@ -295,6 +295,31 @@ export class RunsController {
     return new StreamableFile(data);
   }
 
+  /**
+   * Purpose: the track layout a simulation ran on, as saved with the run: the rail topology JSON, gzipped and
+   * sent with `Content-Encoding: gzip`. Its replay uses it instead of building the railway drawing again.
+   */
+  @Get(":runId/topology")
+  @ApiDoc({
+    summary: "The track layout a simulation ran on",
+    description:
+      "The rail topology saved with the simulation: JSON, gzipped and sent with `Content-Encoding: gzip`. 404 when the simulation ran without a drawn railway.",
+    response: "binary",
+  })
+  @Requires("projects.read")
+  async topology(
+    @Param("id") id: string,
+    @Param("runId") runId: string,
+    @Req() req: MslRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const data = await this.runs.simulationTopology(this.actor(req), parse(uuid, id), parse(uuid, runId));
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Encoding", "gzip");
+    res.setHeader("Cache-Control", "private, no-cache");
+    return new StreamableFile(data);
+  }
+
   /** Purpose: the scenario a road run ran, as JSON (`RoadScenario`, ./road.ts). */
   @Get(":runId/scenario")
   @ApiDoc({ summary: "The scenario a road run ran, as JSON" })
