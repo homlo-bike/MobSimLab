@@ -2767,12 +2767,11 @@ describe("Railway editor", () => {
       const c = centreOf(id);
       return c[Math.floor(c.length / 2)]!;
     };
+    // Once the drawing is built and shown (its open ends are warnings).
+    await screen.findByText(/\d+ warnings?/);
     fireEvent.keyDown(window, { key: "x" });
-    // Once the engine is there.
-    await waitFor(() => {
-      click(mid(10));
-      expect(consoleText()).toMatch(/Now click the track beside it/);
-    });
+    click(mid(10));
+    await waitFor(() => expect(consoleText()).toMatch(/Now click the track beside it/));
     click(mid(11));
     await waitFor(() => expect(doc()?.switches).toHaveLength(2));
     const [a, b] = doc()!.switches;
