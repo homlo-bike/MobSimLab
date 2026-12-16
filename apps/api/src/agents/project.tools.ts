@@ -26,6 +26,7 @@ import { registerKitsTools } from "./kits.tools";
 import { registerNoiseTools } from "./noise.tools";
 import { registerLayoutTools } from "./layout.tools";
 import { railwayDocProblems, registerRailTools } from "./rail.tools";
+import { registerStageTools } from "./stages.tools";
 import { assumptionsReport, type ReportLine } from "./report";
 import { MAX_FULL_RESULT_CHARS, type RunToolHost } from "./run.tools";
 
@@ -654,6 +655,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
   // ---- Street lines, as the street line tool draws them (batch 5) ----------------------------------
   const runs = d.projectRuns;
   if (runs) registerRailTools(h, { projectRuns: runs });
+  if (runs) registerStageTools(h, { projectRuns: runs });
   if (runs) registerLayoutTools(h, { projectRuns: runs });
   if (runs) registerDepotTools(h, { projectRuns: runs });
   if (runs) registerPrefsTools(h, { projectRuns: runs });
