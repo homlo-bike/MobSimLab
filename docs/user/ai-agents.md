@@ -281,6 +281,8 @@ Agents that can see images (Claude can) look at the map with `view_map`, for exa
 
 Agents can build a railway in stages, using the project's scenarios (**Project preferences → Scenarios**) in their order. Give a railway tool a `scenario` and it works on what that scenario shows, as the railway tool does when you choose the scenario under **Map layers**. What the agent adds there also belongs to every scenario after it. What it removes leaves that scenario and the later ones. When it changes something that also belongs to an earlier scenario, the earlier scenarios keep it as it was, and the change goes into a new version (with a new id) from that scenario on, together with the tracks, switches, signals, yards and service lines that hang on it. The answer lists those new versions. With `scenarios`, the agent puts what it adds or changes in exactly the scenarios it names. `check_railway` and `publish_rail_timetable` take a `scenario` too.
 
+The street line tools (`add_street_line`, `change_street_line`, `remove_street_line`) take a `scenario` and `scenarios` in the same way, with the line's stops going with it. An intercity bus can so run in the early stages and leave from the stage where a rail link takes over: add it with `scenarios` naming only the stages it runs in, or remove it with `scenario` set to the stage the rail link opens in.
+
 ## Rail lines and the project's drawn track
 
 A rail, metro or tram line has no street to follow. Its path comes from one of three places, and every answer that describes the line names which one in `source`:

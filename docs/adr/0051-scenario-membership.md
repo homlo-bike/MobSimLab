@@ -53,4 +53,5 @@ before the scenario changed show as out of date until they are worked out again.
 The agents' railway tools can work in one scenario, taking the scenarios in their order as stages built on each
 other (product owner, 2026-12-16; ADR-0035, tool set 0.64.0): what is added in a stage belongs to every later
 one, and a change from a stage on gives the object a new version there while the earlier stages keep the old
-one. This uses the same membership lists; the page's own tools keep the rule above.
+one. This uses the same membership lists; the page's own tools keep the rule above. The agents' street line tools work in stages the same
+way (tool set 0.65.0).

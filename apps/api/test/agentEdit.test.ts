@@ -273,6 +273,9 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
           line: ask.action === "remove" ? null : { id: "l1", name: "Ring", mode: "bus", stops: 3 },
           checks: [{ severity: "warn", text: "Point 2: far from a street" }],
           unrouted: null,
+          ...((ask as { scenario?: string }).scenario && ask.action === "change"
+            ? { versions: [{ list: "street-lines", from: "l1", to: "l1b", scenarios: ["s2", "s3"] }] }
+            : {}),
         };
       },
     ),
@@ -714,6 +717,49 @@ describe("street line tools", () => {
       points: [points[0]],
     });
     expect(short.isError).toBe(true);
+  });
+});
+
+describe("street line tools in stages", () => {
+  it("pass the stage and the scenarios a line belongs to, and give the new versions", async () => {
+    const { call, projectRuns } = await connect(["project:write"]);
+    const pts = [
+      { lonlat: [36.72, 34.73], name: "Homs" },
+      { lonlat: [38.28, 34.56], name: "Palmyra" },
+    ];
+    await call("add_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      mode: "intercity_bus",
+      points: pts,
+      scenario: "default",
+      scenarios: ["default", "s2"],
+    });
+    expect(projectRuns.streetLineChange.mock.calls[0]![2]).toMatchObject({
+      action: "add",
+      scenario: "default",
+      scenarios: ["default", "s2"],
+    });
+    const ch = await call("change_street_line", {
+      project_id: PROJECT,
+      base_version: 3,
+      line: "l1",
+      headway_min: 60,
+      scenario: "s2",
+    });
+    expect(ch.json).toMatchObject({ saved: true, versions: [{ from: "l1", to: "l1b" }] });
+    expect(projectRuns.streetLineChange.mock.calls[1]![2]).toEqual({
+      action: "change",
+      line: "l1",
+      headwayMin: 60,
+      scenario: "s2",
+    });
+    await call("remove_street_line", { project_id: PROJECT, base_version: 3, line: "l1", scenario: "s3" });
+    expect(projectRuns.streetLineChange.mock.calls[2]![2]).toEqual({
+      action: "remove",
+      line: "l1",
+      scenario: "s3",
+    });
   });
 });
 
