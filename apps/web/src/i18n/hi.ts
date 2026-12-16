@@ -11,6 +11,7 @@ import { apiTokensHi } from "./api-tokens/hi";
 import { liveHi } from "./live/hi";
 import { agentExtrasHi } from "./agent-extras/hi";
 import { agentSessionsHi } from "./agent-sessions/hi";
+import { versionHistoryHi } from "./version-history/hi";
 import { agentChatHi } from "./agent-chat/hi";
 import { agentAdminHi } from "./agent-admin/hi";
 import { depotsHi } from "./depots/hi";
@@ -649,6 +650,7 @@ export const hi: Messages = {
   ...liveHi,
   ...agentExtrasHi,
   ...agentSessionsHi,
+  ...versionHistoryHi,
   ...agentChatHi,
   ...agentAdminHi,
   ...mslabHi,

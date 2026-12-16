@@ -11,6 +11,7 @@ import { apiTokensTe } from "./api-tokens/te";
 import { liveTe } from "./live/te";
 import { agentExtrasTe } from "./agent-extras/te";
 import { agentSessionsTe } from "./agent-sessions/te";
+import { versionHistoryTe } from "./version-history/te";
 import { agentChatTe } from "./agent-chat/te";
 import { agentAdminTe } from "./agent-admin/te";
 import { depotsTe } from "./depots/te";
@@ -648,6 +649,7 @@ export const te: Messages = {
   ...liveTe,
   ...agentExtrasTe,
   ...agentSessionsTe,
+  ...versionHistoryTe,
   ...agentChatTe,
   ...agentAdminTe,
   ...mslabTe,

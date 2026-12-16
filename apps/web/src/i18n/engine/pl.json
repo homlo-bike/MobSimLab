@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "zaznacz co najmniej jedno uprawnienie",
   "api.tokens.choose_projects": "wybierz wszystkie projekty lub co najmniej jeden projekt",
   "api.tokens.only_member_projects": "token może sięgać tylko projektów, których jesteś członkiem",
-  "api.tokens.not_found": "nie ma takiego tokenu API"
+  "api.tokens.not_found": "nie ma takiego tokenu API",
+  "api.projects.version_not_kept": "ta wersja nie jest już przechowywana",
+  "api.projects.version_cannot_open": "aplikacja nie może już otworzyć tej wersji",
+  "api.projects.version_preview_railway_only": "na mapie można podejrzeć tylko wersje kolei"
 }

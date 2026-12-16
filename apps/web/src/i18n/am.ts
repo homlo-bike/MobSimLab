@@ -11,6 +11,7 @@ import { apiTokensAm } from "./api-tokens/am";
 import { liveAm } from "./live/am";
 import { agentExtrasAm } from "./agent-extras/am";
 import { agentSessionsAm } from "./agent-sessions/am";
+import { versionHistoryAm } from "./version-history/am";
 import { agentChatAm } from "./agent-chat/am";
 import { agentAdminAm } from "./agent-admin/am";
 import { depotsAm } from "./depots/am";
@@ -633,6 +634,7 @@ export const am: Messages = {
   ...liveAm,
   ...agentExtrasAm,
   ...agentSessionsAm,
+  ...versionHistoryAm,
   ...agentChatAm,
   ...agentAdminAm,
   ...mslabAm,

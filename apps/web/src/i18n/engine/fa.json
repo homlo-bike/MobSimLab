@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "دست‌کم یک مجوز را علامت بزنید",
   "api.tokens.choose_projects": "همه پروژه‌ها یا دست‌کم یک پروژه را انتخاب کنید",
   "api.tokens.only_member_projects": "توکن فقط به پروژه‌هایی می‌رسد که شما عضو آن‌ها هستید",
-  "api.tokens.not_found": "چنین توکن API وجود ندارد"
+  "api.tokens.not_found": "چنین توکن API وجود ندارد",
+  "api.projects.version_not_kept": "این نسخه دیگر نگه داشته نمی‌شود",
+  "api.projects.version_cannot_open": "برنامه دیگر نمی‌تواند این نسخه را باز کند",
+  "api.projects.version_preview_railway_only": "فقط نسخه‌های راه‌آهن را می‌توان روی نقشه پیش‌نمایش کرد"
 }

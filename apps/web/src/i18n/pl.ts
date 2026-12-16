@@ -11,6 +11,7 @@ import { apiTokensPl } from "./api-tokens/pl";
 import { livePl } from "./live/pl";
 import { agentExtrasPl } from "./agent-extras/pl";
 import { agentSessionsPl } from "./agent-sessions/pl";
+import { versionHistoryPl } from "./version-history/pl";
 import { agentChatPl } from "./agent-chat/pl";
 import { agentAdminPl } from "./agent-admin/pl";
 import { depotsPl } from "./depots/pl";
@@ -652,6 +653,7 @@ export const pl: Messages = {
   ...livePl,
   ...agentExtrasPl,
   ...agentSessionsPl,
+  ...versionHistoryPl,
   ...agentChatPl,
   ...agentAdminPl,
   ...mslabPl,

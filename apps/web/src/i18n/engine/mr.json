@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "किमान एक परवानगी निवडा",
   "api.tokens.choose_projects": "सर्व प्रकल्प किंवा किमान एक प्रकल्प निवडा",
   "api.tokens.only_member_projects": "टोकन फक्त तुम्ही सदस्य असलेल्या प्रकल्पांपर्यंत पोहोचू शकतो",
-  "api.tokens.not_found": "असा API टोकन नाही"
+  "api.tokens.not_found": "असा API टोकन नाही",
+  "api.projects.version_not_kept": "ती आवृत्ती आता ठेवलेली नाही",
+  "api.projects.version_cannot_open": "ॲप आता ही आवृत्ती उघडू शकत नाही",
+  "api.projects.version_preview_railway_only": "नकाशावर फक्त रेल्वेच्या आवृत्त्या पाहता येतात"
 }

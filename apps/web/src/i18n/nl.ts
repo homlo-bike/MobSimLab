@@ -11,6 +11,7 @@ import { apiTokensNl } from "./api-tokens/nl";
 import { liveNl } from "./live/nl";
 import { agentExtrasNl } from "./agent-extras/nl";
 import { agentSessionsNl } from "./agent-sessions/nl";
+import { versionHistoryNl } from "./version-history/nl";
 import { agentChatNl } from "./agent-chat/nl";
 import { agentAdminNl } from "./agent-admin/nl";
 import { depotsNl } from "./depots/nl";
@@ -656,6 +657,7 @@ export const nl: Messages = {
   ...liveNl,
   ...agentExtrasNl,
   ...agentSessionsNl,
+  ...versionHistoryNl,
   ...agentChatNl,
   ...agentAdminNl,
   ...mslabNl,

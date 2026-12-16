@@ -56,7 +56,8 @@ import {
 import { preloadRailEngine } from "../features/railways/engine";
 import { forgetSetups, loadSetups } from "../features/street-setup/model";
 import type { JunctionSetup, StreetSetup } from "../features/street-setup/types";
-import { useI18n } from "../i18n/i18n";
+import { formatDateTime, useI18n } from "../i18n/i18n";
+import { engineErrorText } from "../i18n/engine";
 import type { MessageKey } from "../i18n/messages";
 import {
   lineToolId,
@@ -80,6 +81,7 @@ import {
   CloseIcon,
   ErrorIcon,
   GearIcon,
+  HistoryIcon,
   LayersIcon,
   PenIcon,
   PlayIcon,
@@ -93,6 +95,9 @@ import {
   WarningIcon,
 } from "../shell/icons";
 import { ProjectName } from "./ProjectName";
+import { VersionHistory } from "./VersionHistory";
+import { clearVersionPreview, showVersionPreview } from "./versionPreview";
+import type { DrawingVersion } from "../projects/versions";
 import { ChecksProvider } from "../shell/checks";
 import { checkSettingsFrom } from "./checkRules";
 import { StopSpacingChecks } from "../features/walk/StopSpacingChecks";
@@ -470,6 +475,28 @@ export function Workspace({
 
   const onMap = MAP_TABS.includes(tab);
   const editable = project ? can.edit(project) : false;
+  // Version history: the panel, and an earlier railway version shown on the map.
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [previewed, setPreviewed] = useState<DrawingVersion | null>(null);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+  useEffect(() => {
+    if (!map || !previewed || typeof api.versionPreview !== "function") return;
+    let gone = false;
+    setPreviewError(null);
+    api.versionPreview(projectId, previewed.version).then(
+      (data) => {
+        if (!gone) showVersionPreview(map, data);
+      },
+      (e: unknown) => {
+        if (!gone) setPreviewError(engineErrorText(e));
+      },
+    );
+    return () => {
+      gone = true;
+      clearVersionPreview(map);
+    };
+  }, [map, previewed, api, projectId]);
+  useEffect(() => setPreviewed(null), [projectId]);
   // A Commenter cannot change the network but can comment: the badge and the Create tab say so.
   const commenter = !editable && project?.myRole === "commenter" && !project.viaPublic;
   const projectKey = project?.id ?? null;
@@ -1366,6 +1393,17 @@ export function Workspace({
                 </button>
               </>
             )}
+            {drawings.loaded && typeof api.versions === "function" && (
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t("history.title")}
+                data-hover-label={t("history.title")}
+                onClick={() => setHistoryOpen(true)}
+              >
+                <HistoryIcon />
+              </button>
+            )}
             <PeopleBar people={people} projectId={projectId} place={peerPlace} onGo={goToPeer} />
             {/* Help is in the account menu; the static viewer has none. */}
             {!account && <HelpMenu onTour={() => setTouring(true)} />}
@@ -1573,6 +1611,50 @@ export function Workspace({
             { label: t("save.keepMine"), run: drawings.keepMine },
             { label: t("save.takeTheirs"), run: drawings.takeTheirs, primary: true },
           ]}
+        />
+      )}
+      {drawings.removal && (
+        <ConsoleNotice
+          id="project.bigRemoval"
+          kind="warning"
+          source={t("tab.label")}
+          text={t("history.bigRemoval", {
+            removed: drawings.removal.before - drawings.removal.after,
+            total: drawings.removal.before,
+          })}
+          actions={[
+            { label: t("history.saveAnyway"), run: drawings.saveRemoval },
+            { label: t("undo.undo"), run: drawings.undo, primary: true },
+          ]}
+        />
+      )}
+      {previewed && (
+        <ConsoleNotice
+          id="project.versionPreview"
+          kind={previewError ? "error" : "suggestion"}
+          source={t("history.title")}
+          text={
+            previewError ??
+            t("history.previewing", { n: previewed.version, when: formatDateTime(previewed.savedAt) })
+          }
+          actions={[
+            { label: t("history.back"), run: () => setHistoryOpen(true), primary: true },
+            { label: t("history.closePreview"), run: () => setPreviewed(null) },
+          ]}
+        />
+      )}
+      {historyOpen && project && typeof api.versions === "function" && (
+        <VersionHistory
+          api={api}
+          projectId={projectId}
+          drawings={drawings}
+          editable={editable}
+          onPreview={(v) => {
+            setPreviewed(v);
+            setHistoryOpen(false);
+            if (!onMap) onTab("create");
+          }}
+          onClose={() => setHistoryOpen(false)}
         />
       )}
       {agentChat && agentChat.participants.agents.length > 0 && agentChat.summaryKeptBy === null && (

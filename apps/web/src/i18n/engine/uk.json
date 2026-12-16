@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "позначте хоча б один дозвіл",
   "api.tokens.choose_projects": "виберіть усі проєкти або хоча б один проєкт",
   "api.tokens.only_member_projects": "токен може мати доступ лише до проєктів, учасником яких ви є",
-  "api.tokens.not_found": "такого API-токена немає"
+  "api.tokens.not_found": "такого API-токена немає",
+  "api.projects.version_not_kept": "ця версія більше не зберігається",
+  "api.projects.version_cannot_open": "застосунок більше не може відкрити цю версію",
+  "api.projects.version_preview_railway_only": "на мапі можна переглянути лише версії залізниці"
 }

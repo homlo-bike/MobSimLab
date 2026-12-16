@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "chagua angalau ruhusa moja",
   "api.tokens.choose_projects": "chagua miradi yote au angalau mradi mmoja",
   "api.tokens.only_member_projects": "tokeni inaweza kufikia tu miradi ambayo wewe ni mwanachama",
-  "api.tokens.not_found": "hakuna tokeni hiyo ya API"
+  "api.tokens.not_found": "hakuna tokeni hiyo ya API",
+  "api.projects.version_not_kept": "toleo hilo halihifadhiwi tena",
+  "api.projects.version_cannot_open": "programu haiwezi tena kufungua toleo hili",
+  "api.projects.version_preview_railway_only": "matoleo ya reli pekee yanaweza kuhakikiwa kwenye ramani"
 }

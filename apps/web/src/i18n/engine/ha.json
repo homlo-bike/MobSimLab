@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "zaɓi aƙalla izini ɗaya",
   "api.tokens.choose_projects": "zaɓi duk ayyuka ko aƙalla aiki ɗaya",
   "api.tokens.only_member_projects": "alama tana iya kaiwa ga ayyukan da kake memba kawai",
-  "api.tokens.not_found": "babu irin wannan alamar API"
+  "api.tokens.not_found": "babu irin wannan alamar API",
+  "api.projects.version_not_kept": "ba a adana wannan sigar kuma ba",
+  "api.projects.version_cannot_open": "manhajar ba za ta iya buɗe wannan sigar ba kuma",
+  "api.projects.version_preview_railway_only": "sigogin layin dogo kaɗai ake iya dubawa a taswira"
 }

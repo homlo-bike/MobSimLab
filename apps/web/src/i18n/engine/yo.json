@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "yan ó kéré tán ìyọ̀ǹda kan",
   "api.tokens.choose_projects": "yan gbogbo iṣẹ́ akanṣe tàbí ó kéré tán ọ̀kan",
   "api.tokens.only_member_projects": "àmì lè dé ọ̀dọ̀ iṣẹ́ akanṣe tí o jẹ́ ọmọ ẹgbẹ́ nìkan",
-  "api.tokens.not_found": "kò sí àmì API bẹ́ẹ̀"
+  "api.tokens.not_found": "kò sí àmì API bẹ́ẹ̀",
+  "api.projects.version_not_kept": "a kò tọ́jú ẹ̀yà yẹn mọ́",
+  "api.projects.version_cannot_open": "ìṣàfilọ́lẹ̀ kò lè ṣí ẹ̀yà yìí mọ́",
+  "api.projects.version_preview_railway_only": "àwọn ẹ̀yà ọ̀nà ọkọ̀ ojú irin nìkan ni a lè wò lórí máàpù"
 }

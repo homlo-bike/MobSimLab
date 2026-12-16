@@ -386,6 +386,20 @@ export interface DB {
     updated_by: string | null;
     updated_at: Timestamp;
   };
+  /** Saved versions of the project's drawings (db/migrations/0046_drawing_versions.sql). */
+  "project.drawing_version": {
+    project_id: string;
+    kind: string;
+    version: number;
+    schema_version: Generated<number>;
+    doc: ColumnType<unknown, string, string>;
+    saved_by: string | null;
+    saved_at: Timestamp;
+    agent_client: string | null;
+    agent_tool: string | null;
+    restored_from: number | null;
+    stats: ColumnType<Record<string, number> | null, string | null, string | null>;
+  };
   "geo.population_layer": {
     id: Generated<string>;
     project_id: string;

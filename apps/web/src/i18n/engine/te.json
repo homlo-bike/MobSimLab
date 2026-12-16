@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "కనీసం ఒక అనుమతిని ఎంచుకోండి",
   "api.tokens.choose_projects": "అన్ని ప్రాజెక్ట్‌లు లేదా కనీసం ఒక ప్రాజెక్ట్ ఎంచుకోండి",
   "api.tokens.only_member_projects": "మీరు సభ్యులుగా ఉన్న ప్రాజెక్ట్‌లను మాత్రమే టోకెన్ చేరగలదు",
-  "api.tokens.not_found": "అలాంటి API టోకెన్ లేదు"
+  "api.tokens.not_found": "అలాంటి API టోకెన్ లేదు",
+  "api.projects.version_not_kept": "ఆ వెర్షన్ ఇక ఉంచబడలేదు",
+  "api.projects.version_cannot_open": "యాప్ ఇక ఈ వెర్షన్‌ను తెరవలేదు",
+  "api.projects.version_preview_railway_only": "మ్యాప్‌లో రైల్వే వెర్షన్లను మాత్రమే చూడగలరు"
 }

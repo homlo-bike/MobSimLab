@@ -11,6 +11,7 @@ import { apiTokensUz } from "./api-tokens/uz";
 import { liveUz } from "./live/uz";
 import { agentExtrasUz } from "./agent-extras/uz";
 import { agentSessionsUz } from "./agent-sessions/uz";
+import { versionHistoryUz } from "./version-history/uz";
 import { agentChatUz } from "./agent-chat/uz";
 import { agentAdminUz } from "./agent-admin/uz";
 import { depotsUz } from "./depots/uz";
@@ -657,6 +658,7 @@ export const uz: Messages = {
   ...liveUz,
   ...agentExtrasUz,
   ...agentSessionsUz,
+  ...versionHistoryUz,
   ...agentChatUz,
   ...agentAdminUz,
   ...mslabUz,

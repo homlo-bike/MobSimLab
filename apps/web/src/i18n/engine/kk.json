@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "кемінде бір рұқсатты белгілеңіз",
   "api.tokens.choose_projects": "барлық жобаларды немесе кемінде бір жобаны таңдаңыз",
   "api.tokens.only_member_projects": "токен тек сіз мүше болған жобаларға қол жеткізе алады",
-  "api.tokens.not_found": "мұндай API токені жоқ"
+  "api.tokens.not_found": "мұндай API токені жоқ",
+  "api.projects.version_not_kept": "бұл нұсқа енді сақталмайды",
+  "api.projects.version_cannot_open": "қолданба бұл нұсқаны енді аша алмайды",
+  "api.projects.version_preview_railway_only": "картада тек теміржол нұсқаларын қарауға болады"
 }

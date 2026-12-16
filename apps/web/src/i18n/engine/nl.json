@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "vink minstens één recht aan",
   "api.tokens.choose_projects": "kies alle projecten of minstens één project",
   "api.tokens.only_member_projects": "een token kan alleen projecten bereiken waarvan je lid bent",
-  "api.tokens.not_found": "dit API-token bestaat niet"
+  "api.tokens.not_found": "dit API-token bestaat niet",
+  "api.projects.version_not_kept": "die versie wordt niet meer bewaard",
+  "api.projects.version_cannot_open": "de app kan deze versie niet meer openen",
+  "api.projects.version_preview_railway_only": "alleen versies van het spoor zijn op de kaart te bekijken"
 }
