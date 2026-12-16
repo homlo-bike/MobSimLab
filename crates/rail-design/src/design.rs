@@ -251,6 +251,91 @@ fn mode_of(net: &Network, t: &Track, depth: u8) -> RailMode {
     }
 }
 
+/// Purpose: the ends of a track that begin at a free point where a track already built has a free end, given
+/// that track's direction there, so the new track continues it without a kink. Tracks drawn on from a track end
+/// at another level (a tunnel brought up to the street) stayed two tracks meeting at an angle (Homlo, Hijaz
+/// lines). An end that would turn back by more than a right angle, or where more than one track ends, is left
+/// free. Its straight lead runs at most half way to the next point of the track.
+/// Output: the two ends, and the track with its leads for them when either end was given a direction.
+fn continued_ends(
+    net: &Network,
+    t: &crate::model::Track,
+    mut start: ResolvedAnchor,
+    mut end: Option<ResolvedAnchor>,
+    built: &[TrackGeo],
+) -> (ResolvedAnchor, Option<ResolvedAnchor>, Option<crate::model::Track>) {
+    let mut own: Option<crate::model::Track> = None;
+    let first = t
+        .points
+        .first()
+        .map(|q| P2::new(q.x, q.y))
+        .or(end.map(|e| e.p));
+    let last = t
+        .points
+        .last()
+        .map(|q| P2::new(q.x, q.y))
+        .or(Some(start.p));
+    if matches!(t.start, Anchor::Free { .. }) && start.dir.is_none() {
+        if let Some((dir, lead)) = continue_at(net, t.id, start.p, first, t.lead_start_m, built) {
+            start.dir = Some(dir);
+            own.get_or_insert_with(|| t.clone()).lead_start_m = lead;
+        }
+    }
+    if let (Some(Anchor::Free { .. }), Some(e)) = (&t.end, end.as_mut()) {
+        if e.dir.is_none() {
+            if let Some((dir, lead)) = continue_at(net, t.id, e.p, last, t.lead_end_m, built) {
+                e.dir = Some(dir);
+                own.get_or_insert_with(|| t.clone()).lead_end_m = lead;
+            }
+        }
+    }
+    (start, end, own)
+}
+
+/// Purpose: the direction a track leaves the free point `p` by to continue the one built track with a free end
+/// there, and its lead: at most `lead`, at most half way to `next`, at least 1 m. None when no track or more
+/// than one ends there, or when the track turns back from it.
+fn continue_at(
+    net: &Network,
+    id: u32,
+    p: P2,
+    next: Option<P2>,
+    lead: f64,
+    built: &[TrackGeo],
+) -> Option<(P2, f64)> {
+    let next = next?;
+    let mut found: Option<P2> = None;
+    for g in built.iter().filter(|g| g.id != id) {
+        let Some(nt) = net.tracks.iter().find(|x| x.id == g.id) else {
+            continue;
+        };
+        // The direction from the point into the other track.
+        let mut into = Vec::new();
+        if let (Anchor::Free { .. }, Some(q)) = (&nt.start, g.centre.first()) {
+            if q.p.dist(p) <= ENDS_MEET_M {
+                into.push(P2::dir(q.h));
+            }
+        }
+        if let (Some(Anchor::Free { .. }), Some(q)) = (&nt.end, g.centre.last()) {
+            if q.p.dist(p) <= ENDS_MEET_M {
+                into.push(P2::dir(q.h).mul(-1.0));
+            }
+        }
+        for d in into {
+            if found.is_some() {
+                return None;
+            }
+            found = Some(d.mul(-1.0));
+        }
+    }
+    let dir = found?;
+    let along = next.sub(p).dot(dir);
+    if along <= 0.0 {
+        return None;
+    }
+    Some((dir, lead.min(0.5 * along).max(1.0)))
+}
+
 /// Control points of a track closer than this (m) are on top of each other.
 const STACKED_POINTS_M: f64 = 0.5;
 
@@ -555,6 +640,8 @@ fn build_used(
     // that join each other's switches in a ring (taken-over networks, alpha retest 10 Dec) are
     // built again with these, so no end is lost.
     let mut late_ends: BTreeMap<u32, ResolvedAnchor> = BTreeMap::new();
+    // Tracks with leads set for a free end that continues another track (`continued_ends`).
+    let mut continued: BTreeMap<u32, crate::model::Track> = BTreeMap::new();
     for round in 0..2 {
         tracks.clear();
         switches.clear();
@@ -587,6 +674,18 @@ fn build_used(
                         }
                         None => None,
                     },
+                };
+                // A free end on another track's free end leaves in that track's direction.
+                let (start, end, own) = continued_ends(net, t, start, end, &tracks);
+                let t = match own {
+                    Some(o) => {
+                        continued.insert(t.id, o);
+                        &continued[&t.id]
+                    }
+                    None => {
+                        continued.remove(&t.id);
+                        t
+                    }
                 };
                 let tm = track_modes[&t.id];
                 let tp = mode_params(tm);
@@ -772,7 +871,10 @@ fn build_used(
             .filter(|sw| sw.track == g.id)
             .map(|sw| [sw.s0, sw.s1])
             .collect();
-        let Some(t) = net.tracks.iter().find(|t| t.id == g.id) else {
+        let Some(t) = continued
+            .get(&g.id)
+            .or_else(|| net.tracks.iter().find(|t| t.id == g.id))
+        else {
             continue;
         };
         if clear.is_empty()
@@ -2436,6 +2538,43 @@ mod tests {
             design_profile: None,
             structures: Vec::new(),
         }
+    }
+
+    #[test]
+    fn a_track_drawn_on_from_a_track_end_at_another_level_leaves_in_its_direction() {
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks[0].level = Level::Underground;
+        // Drawn on from the tunnel's end at street level, towards a point off its line.
+        let mut up = straight(2, (400.0, 0.0), (900.0, 150.0), None);
+        up.start = Anchor::Free {
+            x: 400.0,
+            y: 0.0,
+            level: Some(Level::Underground),
+        };
+        net.tracks.push(up);
+        let dz = build(&net, None);
+        let g = dz.track(2).expect("built");
+        assert!(g.centre[0].h.abs() < 1e-6, "leaves at {} rad", g.centre[0].h);
+        assert!(g.centre.last().unwrap().p.dist(P2::new(900.0, 150.0)) < 0.01);
+        assert!(dz.ends_met.contains(&(2, 0)));
+
+        // The same track ending on the tunnel's start: it arrives in the tunnel's direction.
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (-500.0, -150.0), (0.0, 0.0), None));
+        net.tracks[1].level = Level::Underground;
+        let g = build(&net, None).track(2).expect("built").clone();
+        assert!(g.centre.last().unwrap().h.abs() < 1e-6);
+
+        // A track that turns back from the end is left as drawn.
+        let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+        net.tracks.push(straight(1, (0.0, 0.0), (400.0, 0.0), None));
+        net.tracks
+            .push(straight(2, (400.0, 0.0), (100.0, 300.0), None));
+        let g = build(&net, None).track(2).expect("built").clone();
+        assert!((g.centre[0].h - 135f64.to_radians()).abs() < 1e-6);
     }
 
     #[test]
