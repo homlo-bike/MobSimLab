@@ -3468,7 +3468,7 @@
           "AI agents"
         ],
         "summary": "Accept a proposal: its parts are saved as the user's change",
-        "description": "With conflicts and no `force` nothing is saved.\n\nWho may call it: Owners, Admins and Users.",
+        "description": "A part saved since the agent started from it gets only the agent's changes, merged onto it. When the agent and the later saves changed the same places, nothing is saved and `conflicts` names them.\n\nWho may call it: Owners, Admins and Users.",
         "x-mobsimlab-action": "agents.connect",
         "parameters": [
           {
@@ -3480,21 +3480,6 @@
             }
           }
         ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "force": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "description": "`{ saved, conflicts }`.",
@@ -3503,9 +3488,6 @@
                 "schema": {}
               }
             }
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"

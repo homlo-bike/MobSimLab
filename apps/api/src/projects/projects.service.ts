@@ -1081,7 +1081,7 @@ export class ProjectsService {
         tool: agent.tool,
         doc,
         baseVersion,
-        saved: cur ? { version: cur.version } : null,
+        saved: cur ? { version: cur.version, doc: cur.doc } : null,
       });
       if (r === "conflict") {
         const part = (await draftParts(tx, agent.connectionId, id)).find((x) => x.kind === kind);

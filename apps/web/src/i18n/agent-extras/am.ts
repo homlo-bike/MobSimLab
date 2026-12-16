@@ -34,8 +34,10 @@ export const agentExtrasAm = {
   "agentx.partConflict": "ወኪሉ ከዚህ ከጀመረ በኋላ አንድ ሰው ይህን አስቀምጧል።",
   "agentx.accept": "ተቀበል",
   "agentx.reject": "ውድቅ አድርግ",
-  "agentx.acceptConflict": "ወኪሉ ከጀመረ በኋላ አንድ ሰው {parts} አስቀምጧል። ቢሆንም ተቀበል እነዚያን ለውጦች ይተካል።",
-  "agentx.acceptAnyway": "ቢሆንም ተቀበል",
+  "agentx.acceptConflict":
+    "ወኪሉ ከጀመረ በኋላ አንድ ሰው {parts} አስቀምጧል፣ እና ወኪሉ የቀየራቸውን ቦታዎች ቀይሯል፦ {objects}። ምንም አልተቀመጠም። ሐሳቡን ውድቅ አድርገው ወኪሉ ለውጦቹን በተቀመጠው ስሪት ላይ እንደገና እንዲያደርግ ይጠይቁት።",
+  "agentx.acceptTooOld":
+    "ወኪሉ ከጀመረ በኋላ አንድ ሰው {parts} አስቀምጧል፣ እና ይህ ሐሳብ ለማዋሃድ በጣም የቆየ ነው። ምንም አልተቀመጠም። ውድቅ አድርገው ወኪሉ ለውጦቹን በተቀመጠው ስሪት ላይ እንደገና እንዲያደርግ ይጠይቁት።",
   "agentx.acceptDone": "ተቀምጧል፦ {parts}።",
   "agentx.rejected": "ውድቅ ተደርጓል። ምንም አልተቀመጠም።",
   "agentx.op.added": "ታክሏል",

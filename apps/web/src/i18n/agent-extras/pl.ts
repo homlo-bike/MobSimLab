@@ -34,8 +34,10 @@ export const agentExtrasPl = {
   "agentx.partConflict": "Ktoś zapisał to, odkąd agent zaczął od tej wersji.",
   "agentx.accept": "Przyjmij",
   "agentx.reject": "Odrzuć",
-  "agentx.acceptConflict": "Ktoś zapisał {parts}, odkąd agent zaczął. Przyjmij mimo to zastąpi te zmiany.",
-  "agentx.acceptAnyway": "Przyjmij mimo to",
+  "agentx.acceptConflict":
+    "Ktoś zapisał {parts}, odkąd agent zaczął, i zmienił te same miejsca co agent: {objects}. Niczego nie zapisano. Odrzuć propozycję i poproś agenta, aby ponownie wprowadził zmiany w zapisanej wersji.",
+  "agentx.acceptTooOld":
+    "Ktoś zapisał {parts}, odkąd agent zaczął, a ta propozycja jest zbyt stara, by ją scalić. Niczego nie zapisano. Odrzuć ją i poproś agenta, aby ponownie wprowadził zmiany w zapisanej wersji.",
   "agentx.acceptDone": "Zapisano: {parts}.",
   "agentx.rejected": "Odrzucono. Niczego nie zapisano.",
   "agentx.op.added": "dodano",

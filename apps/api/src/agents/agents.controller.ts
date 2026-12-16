@@ -236,21 +236,22 @@ export class AgentsController {
   }
 
   /**
-   * Purpose: accept a proposal: its parts are saved as the user's change. Body `{ force? }`. Answers
-   * `{ saved, conflicts }`; with conflicts and no force nothing was saved.
+   * Purpose: accept a proposal: its parts are saved as the user's change; a part saved since the agent started
+   * from it gets only the agent's changes, merged onto it. Answers `{ saved, conflicts }`; with conflicts (places
+   * both changed, in each conflict's `objects`) nothing was saved.
    */
   @Post("proposals/:id/accept")
   @ApiDoc({
     summary: "Accept a proposal: its parts are saved as the user's change",
-    description: "With conflicts and no `force` nothing is saved.",
+    description:
+      "A part saved since the agent started from it gets only the agent's changes, merged onto it. When the agent and the later saves changed the same places, nothing is saved and `conflicts` names them.",
     returns: "`{ saved, conflicts }`.",
-    body: forceBody,
   })
   @Requires("agents.connect")
   @HttpCode(200)
-  async accept(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+  async accept(@Param("id") id: string, @Req() req: MslRequest) {
     if (!UUID.test(id)) throw new NotFoundException();
-    const r = await this.edits.accept(this.person(req), id, forceOf(body));
+    const r = await this.edits.accept(this.person(req), id);
     if (!r) throw new NotFoundException();
     return r;
   }

@@ -257,7 +257,8 @@ export async function proposeDraft(
     tool: string;
     doc: unknown;
     baseVersion: number | null;
-    saved: { version: number } | null;
+    /** The part as saved now; its document is kept as what the proposal started from. */
+    saved: { version: number; doc?: unknown } | null;
   },
 ): Promise<{ version: number; proposalId: string } | "conflict"> {
   await sql`SELECT pg_advisory_xact_lock(hashtext(${"agent-proposal:" + e.connectionId + ":" + e.projectId}))`.execute(
@@ -295,6 +296,8 @@ export async function proposeDraft(
       .returning("id")
       .executeTakeFirstOrThrow();
   const version = (expected ?? 0) + 1;
+  // What the proposal's part starts from, so accepting it later merges only the agent's changes (0045).
+  const baseDoc = e.saved?.doc === undefined ? null : JSON.stringify(e.saved.doc);
   const tools = [...new Set([...(part?.tools ?? []), e.tool])].slice(0, 50);
   if (part)
     await tx
@@ -304,7 +307,7 @@ export async function proposeDraft(
         doc: JSON.stringify(e.doc),
         tools,
         updated_at: new Date(),
-        ...(again ? { base_version: saved } : {}),
+        ...(again ? { base_version: saved, base_doc: baseDoc } : {}),
       })
       .where("proposal_id", "=", p.id)
       .where("kind", "=", e.kind)
@@ -316,6 +319,7 @@ export async function proposeDraft(
         proposal_id: p.id,
         kind: e.kind,
         base_version: e.saved?.version ?? null,
+        base_doc: baseDoc,
         version,
         doc: JSON.stringify(e.doc),
         tools,

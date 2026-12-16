@@ -36,8 +36,9 @@ export const agentExtrasUz = {
   "agentx.accept": "Qabul qilish",
   "agentx.reject": "Rad etish",
   "agentx.acceptConflict":
-    "Agent boshlaganidan beri kimdir {parts} ni saqladi. «Baribir qabul qilish» o'sha o'zgarishlarni almashtiradi.",
-  "agentx.acceptAnyway": "Baribir qabul qilish",
+    "Agent boshlaganidan beri kimdir {parts} saqladi va agent oʻzgartirgan joylarni oʻzgartirdi: {objects}. Hech narsa saqlanmadi. Taklifni rad eting va agentdan oʻzgarishlarini saqlangan versiyada qayta qilishni soʻrang.",
+  "agentx.acceptTooOld":
+    "Agent boshlaganidan beri kimdir {parts} saqladi va bu taklif birlashtirish uchun juda eski. Hech narsa saqlanmadi. Uni rad eting va agentdan oʻzgarishlarini saqlangan versiyada qayta qilishni soʻrang.",
   "agentx.acceptDone": "Saqlandi: {parts}.",
   "agentx.rejected": "Rad etildi. Hech narsa saqlanmadi.",
   "agentx.op.added": "qo'shildi",

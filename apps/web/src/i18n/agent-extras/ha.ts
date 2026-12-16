@@ -36,8 +36,9 @@ export const agentExtrasHa = {
   "agentx.accept": "Karɓa",
   "agentx.reject": "Ƙi",
   "agentx.acceptConflict":
-    "Wani ya ajiye {parts} tun da wakilin ya fara. Karɓa duk da haka yana maye gurbin waɗannan canje-canjen.",
-  "agentx.acceptAnyway": "Karɓa duk da haka",
+    "Wani ya ajiye {parts} tun da wakilin ya fara, kuma ya canza wurare iri ɗaya da wakilin: {objects}. Ba a ajiye komai ba. Ƙi shawarar kuma ka nemi wakilin ya sake yin canje-canjensa a kan sigar da aka ajiye.",
+  "agentx.acceptTooOld":
+    "Wani ya ajiye {parts} tun da wakilin ya fara, kuma wannan shawarar ta tsufa sosai don a haɗa ta. Ba a ajiye komai ba. Ƙi ta kuma ka nemi wakilin ya sake yin canje-canjensa a kan sigar da aka ajiye.",
   "agentx.acceptDone": "An ajiye: {parts}.",
   "agentx.rejected": "An ƙi. Ba a ajiye komai ba.",
   "agentx.op.added": "an ƙara",

@@ -478,7 +478,15 @@ describe("agent connection settings", () => {
     expect(second.parts[0].conflict).toBe(true);
     const asks = await as("alice").post(`/api/agents/proposals/${second.id}/accept`, {});
     expect(asks.body.saved).toEqual([]);
-    expect(asks.body.conflicts[0]).toMatchObject({ kind: "preferences", version: 3 });
+    expect(asks.body.conflicts[0]).toMatchObject({
+      kind: "preferences",
+      version: 3,
+      objects: ["values › mode.dwell_s"],
+    });
+    // There is no accepting anyway: force does not replace the newer save.
+    expect(
+      (await as("alice").post(`/api/agents/proposals/${second.id}/accept`, { force: true })).body.saved,
+    ).toEqual([]);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(200);
     expect(await saved(pid, "preferences")).toMatchObject({
       version: 3,
@@ -499,6 +507,38 @@ describe("agent connection settings", () => {
       { id: p.id, status: "accepted", parts: ["preferences"] },
     ]);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
+  });
+
+  it("merges a proposal built on an older version onto the saves made since, keeping them (Syria bug log)", async () => {
+    const pid = await project("Proposal merged");
+    const put = (doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/preferences`, { doc, baseVersion });
+    expect((await put({ values: { "mode.dwell_s": 20, "mode.layover_min": 5 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    expect(
+      (
+        await agentEdit(a.token, pid, "preferences", 1, {
+          values: { "mode.dwell_s": 30, "mode.layover_min": 5 },
+        })
+      ).error,
+    ).toBe(false);
+    // The person saves another value meanwhile: version 2.
+    expect((await put({ values: { "mode.dwell_s": 20, "mode.layover_min": 8 } }, 1)).status).toBe(200);
+    const p = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    // The review shows what the agent changed, not the person's later save undone.
+    expect(p.parts[0]).toMatchObject({
+      conflict: true,
+      changes: [{ path: "values › mode.dwell_s", op: "changed", before: "20", after: "30" }],
+    });
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["preferences"], conflicts: [] });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 3,
+      doc: { values: { "mode.dwell_s": 30, "mode.layover_min": 8 } },
+    });
   });
 
   it("lets an agent start its proposal's part again from the project's own version", async () => {

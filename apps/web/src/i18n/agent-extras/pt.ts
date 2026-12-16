@@ -36,8 +36,9 @@ export const agentExtrasPt = {
   "agentx.accept": "Aceitar",
   "agentx.reject": "Rejeitar",
   "agentx.acceptConflict":
-    "Alguém salvou {parts} desde que o agente começou. Aceitar mesmo assim substitui essas alterações.",
-  "agentx.acceptAnyway": "Aceitar mesmo assim",
+    "Alguém salvou {parts} desde que o agente começou e alterou os mesmos lugares que o agente: {objects}. Nada foi salvo. Rejeite a proposta e peça ao agente que refaça suas alterações na versão salva.",
+  "agentx.acceptTooOld":
+    "Alguém salvou {parts} desde que o agente começou, e esta proposta é antiga demais para ser mesclada. Nada foi salvo. Rejeite-a e peça ao agente que refaça suas alterações na versão salva.",
   "agentx.acceptDone": "Salvo: {parts}.",
   "agentx.rejected": "Rejeitada. Nada foi salvo.",
   "agentx.op.added": "adicionado",
