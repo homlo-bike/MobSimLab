@@ -111,6 +111,10 @@ export interface StreetLineAsk {
   depot?: string;
   /** The line's notes (reasoning, sources); "" removes them. */
   note?: string;
+  /** The project scenario (stage) worked in: the change applies from it on (apps/web/src/server/streetStages.ts). */
+  scenario?: string;
+  /** The scenarios the line added or changed belongs to, exactly. */
+  scenarios?: string[];
 }
 
 /** The line a street line change gives (apps/web/src/server/projectRuns.ts `StreetLineDone`). */
@@ -119,6 +123,8 @@ export interface StreetLineDone {
   line: Record<string, unknown> | null;
   checks: { severity: string; text: string }[];
   unrouted: { legs: number; depotRuns: number; straightM: number } | null;
+  /** New versions made for the stage worked in and the later ones. */
+  versions?: { list: string; from: string; to: string; scenarios: string[] }[];
 }
 
 /** A street line change as saved (for a dry run: the version and time of the street lines as they stay). */
@@ -128,6 +134,7 @@ export interface StreetLineSaved {
   line: StreetLineDone["line"];
   checks: StreetLineDone["checks"];
   unrouted: StreetLineDone["unrouted"];
+  versions?: StreetLineDone["versions"];
 }
 
 /** What a railway change gives (apps/web/src/server/railEdit.ts `RailEditDone`). */
@@ -1310,6 +1317,7 @@ export class ProjectRunsService {
       "street-lines": all["street-lines"]?.doc ?? null,
       preferences: all.preferences?.doc ?? null,
       depots: all.depots?.doc ?? null,
+      scenarios: all.scenarios?.doc ?? null,
     };
     let done: StreetLineDone;
     try {
@@ -1331,6 +1339,7 @@ export class ProjectRunsService {
         line: done.line,
         checks: done.checks,
         unrouted: done.unrouted,
+        ...(done.versions ? { versions: done.versions } : {}),
       };
     const saved = await this.projects.saveDrawing(actor, projectId, "street-lines", doc, baseVersion);
     return {
@@ -1339,6 +1348,7 @@ export class ProjectRunsService {
       line: done.line,
       checks: done.checks,
       unrouted: done.unrouted,
+      ...(done.versions ? { versions: done.versions } : {}),
     };
   }
 
