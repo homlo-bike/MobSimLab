@@ -29,7 +29,6 @@ export const editorsYo = {
   "rail.multi.hint": "Ètò kan máa ń fi ìye rẹ̀ hàn tí gbogbo wọn bá jọ. Àyípadà kan kàn gbogbo wọn.",
   "rail.multi.shiftHint": "Tẹ Shift kí o tẹ àwọn ọ̀nà ojú irin tàbí ibùdó míràn láti yí wọn padà papọ̀.",
   "rail.zoomAll": "Sún mọ́ láti rí gbogbo rẹ̀",
-  "rail.clear": "Pa gbogbo rẹ̀ rẹ́",
   "rail.level.underground2": "Abẹ́ ilẹ̀ −2",
   "rail.level.underground": "Abẹ́ ilẹ̀ −1",
   "rail.level.cutting": "Kòtò ṣíṣí",

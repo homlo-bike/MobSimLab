@@ -1425,14 +1425,6 @@ export function RailwayEditor({
       if (kept) kept.mode = mode;
       setDoc(withNewMode(doc, mode, view));
     },
-    clear: () => {
-      if (!map) return;
-      const c = map.getCenter();
-      setDoc(emptyNetwork(doc?.mode ?? newMode, [c.lng, c.lat]));
-      setSel(null);
-      setDraft(null);
-      setTool("station");
-    },
     renameStation: (id: number, name: string) => {
       if (!doc || !name.trim()) return;
       const r = renamePlace(

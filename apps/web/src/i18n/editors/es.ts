@@ -29,7 +29,6 @@ export const editorsEs = {
   "rail.multi.hint": "Un ajuste muestra su valor cuando todos tienen el mismo. Un cambio se aplica a todos.",
   "rail.multi.shiftHint": "Haz Mayús-clic en más vías o estaciones para cambiarlas juntas.",
   "rail.zoomAll": "Ver todo",
-  "rail.clear": "Borrar",
   "rail.level.underground2": "Subterráneo −2",
   "rail.level.underground": "Subterráneo −1",
   "rail.level.cutting": "Trinchera abierta",

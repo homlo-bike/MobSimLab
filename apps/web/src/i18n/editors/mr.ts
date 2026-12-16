@@ -29,7 +29,6 @@ export const editorsMr = {
   "rail.multi.hint": "सर्वांचे मूल्य एकच असेल तेव्हाच सेटिंग ते दाखवते. बदल सर्वांना लागू होतो.",
   "rail.multi.shiftHint": "एकत्र बदलण्यासाठी आणखी रूळ किंवा स्थानकांवर Shift-क्लिक करा.",
   "rail.zoomAll": "सर्व दिसण्यासाठी झूम करा",
-  "rail.clear": "सर्व पुसा",
   "rail.level.underground2": "भूमिगत −2",
   "rail.level.underground": "भूमिगत −1",
   "rail.level.cutting": "खुली कटिंग",

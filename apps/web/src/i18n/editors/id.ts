@@ -28,7 +28,6 @@ export const editorsId = {
   "rail.multi.hint": "Pengaturan menampilkan nilainya bila semuanya sama. Perubahan berlaku untuk semuanya.",
   "rail.multi.shiftHint": "Shift-klik rel atau stasiun lain untuk mengubahnya bersama.",
   "rail.zoomAll": "Perbesar ke semua",
-  "rail.clear": "Hapus semua",
   "rail.level.underground2": "Bawah tanah −2",
   "rail.level.underground": "Bawah tanah −1",
   "rail.level.cutting": "Galian terbuka",

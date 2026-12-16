@@ -33,7 +33,6 @@ export const editorsEn = {
     "A setting shows its value when all of them have the same one. A change applies to all of them.",
   "rail.multi.shiftHint": "Shift-click more tracks or stations to change them together.",
   "rail.zoomAll": "Zoom to all",
-  "rail.clear": "Clear",
   "rail.level.underground2": "Underground −2",
   "rail.level.underground": "Underground −1",
   "rail.level.cutting": "Open cutting",

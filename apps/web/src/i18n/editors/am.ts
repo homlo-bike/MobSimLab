@@ -29,7 +29,6 @@ export const editorsAm = {
   "rail.multi.hint": "ቅንብር እሴቱን የሚያሳየው ሁሉም አንድ ዓይነት ሲሆኑ ነው። ለውጥ በሁሉም ላይ ይተገበራል።",
   "rail.multi.shiftHint": "በአንድ ላይ ለመቀየር ተጨማሪ ሐዲዶችን ወይም ጣቢያዎችን በShift ጠቅ ያድርጉ።",
   "rail.zoomAll": "ሁሉንም ለማየት አጉላ",
-  "rail.clear": "ሁሉንም አጽዳ",
   "rail.level.underground2": "ከመሬት በታች −2",
   "rail.level.underground": "ከመሬት በታች −1",
   "rail.level.cutting": "ክፍት ቁፋሮ",

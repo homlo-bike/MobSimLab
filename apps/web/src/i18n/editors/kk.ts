@@ -29,7 +29,6 @@ export const editorsKk = {
   "rail.multi.hint": "Баптау мәнін бәрінде бірдей болғанда ғана көрсетеді. Өзгеріс бәріне қолданылады.",
   "rail.multi.shiftHint": "Бірге өзгерту үшін басқа жолдарды не станцияларды Shift басып шертіңіз.",
   "rail.zoomAll": "Барлығын көру үшін масштабтау",
-  "rail.clear": "Барлығын тазалау",
   "rail.level.underground2": "Жер асты −2",
   "rail.level.underground": "Жер асты −1",
   "rail.level.cutting": "Ашық ойық",

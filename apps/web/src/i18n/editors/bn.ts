@@ -30,7 +30,6 @@ export const editorsBn = {
   "rail.multi.hint": "সবগুলোর মান এক হলে সেটিং তার মান দেখায়। পরিবর্তন সবগুলোর ওপর প্রযোজ্য হয়।",
   "rail.multi.shiftHint": "একসাথে বদলাতে আরও ট্র্যাক বা স্টেশনে Shift-ক্লিক করুন।",
   "rail.zoomAll": "সব দেখতে জুম করুন",
-  "rail.clear": "সব মুছুন",
   "rail.level.underground2": "ভূগর্ভ −2",
   "rail.level.underground": "ভূগর্ভ −1",
   "rail.level.cutting": "খোলা কাটিং",

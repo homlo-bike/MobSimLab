@@ -30,7 +30,6 @@ export const editorsUz = {
   "rail.multi.hint": "Sozlama qiymatini hammasida bir xil bo‘lsa ko‘rsatadi. O‘zgarish hammasiga qo‘llanadi.",
   "rail.multi.shiftHint": "Birga o‘zgartirish uchun boshqa yo‘l yoki bekatlarni Shift bilan bosing.",
   "rail.zoomAll": "Hammasini koʻrish uchun masshtablash",
-  "rail.clear": "Hammasini tozalash",
   "rail.level.underground2": "Yer osti −2",
   "rail.level.underground": "Yer osti −1",
   "rail.level.cutting": "Ochiq o‘yiq",

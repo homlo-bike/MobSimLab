@@ -28,7 +28,6 @@ export const editorsKo = {
   "rail.multi.hint": "모두 같은 값일 때만 설정에 값이 표시됩니다. 변경은 모두에 적용됩니다.",
   "rail.multi.shiftHint": "Shift를 누른 채 다른 선로나 역을 클릭하면 함께 바꿀 수 있습니다.",
   "rail.zoomAll": "전체 보기",
-  "rail.clear": "모두 지우기",
   "rail.level.underground2": "지하 −2",
   "rail.level.underground": "지하 −1",
   "rail.level.cutting": "개착 절토",

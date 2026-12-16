@@ -29,7 +29,6 @@ export const editorsHi = {
   "rail.multi.hint": "कोई सेटिंग अपना मान तभी दिखाती है जब सबमें वही हो। बदलाव सब पर लागू होता है।",
   "rail.multi.shiftHint": "और पटरियों या स्टेशनों पर Shift-क्लिक करें ताकि उन्हें एक साथ बदला जा सके।",
   "rail.zoomAll": "सब देखने के लिए ज़ूम करें",
-  "rail.clear": "सब साफ़ करें",
   "rail.level.underground2": "भूमिगत −2",
   "rail.level.underground": "भूमिगत −1",
   "rail.level.cutting": "खुली कटिंग",

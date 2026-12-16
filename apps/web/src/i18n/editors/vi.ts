@@ -30,7 +30,6 @@ export const editorsVi = {
   "rail.multi.hint": "Một cài đặt chỉ hiện giá trị khi tất cả đều giống nhau. Thay đổi áp dụng cho tất cả.",
   "rail.multi.shiftHint": "Shift-nhấp vào thêm đường ray hoặc ga để thay đổi chúng cùng lúc.",
   "rail.zoomAll": "Thu phóng toàn bộ",
-  "rail.clear": "Xóa tất cả",
   "rail.level.underground2": "Ngầm −2",
   "rail.level.underground": "Ngầm −1",
   "rail.level.cutting": "Hào hở",

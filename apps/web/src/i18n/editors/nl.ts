@@ -31,7 +31,6 @@ export const editorsNl = {
     "Een instelling toont haar waarde als ze allemaal dezelfde hebben. Een wijziging geldt voor allemaal.",
   "rail.multi.shiftHint": "Shift-klik op meer sporen of stations om ze samen te wijzigen.",
   "rail.zoomAll": "Alles tonen",
-  "rail.clear": "Wissen",
   "rail.level.underground2": "Ondergronds −2",
   "rail.level.underground": "Ondergronds −1",
   "rail.level.cutting": "Open uitgraving",

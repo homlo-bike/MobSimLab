@@ -1183,8 +1183,16 @@ describe("Railway editor", () => {
     await waitFor(() => expect(map.fitBounds).toHaveBeenCalledTimes(1));
     expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
     expect(onDocChange).toHaveBeenLastCalledWith(saved);
-    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
-    expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
+    // There is no Clear: one click of it emptied a national railway, which saved itself (Syria, 16 Dec 2026).
+    expect(screen.queryByRole("button", { name: "Clear" })).toBeNull();
+    fireEvent.click(await screen.findByRole("button", { name: /^Station/ }));
+    fireEvent.change(await screen.findByLabelText("New-track mode"), { target: { value: "metro" } });
+    await waitFor(() =>
+      expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ mode: "metro" })),
+    );
+    const sent = onDocChange.mock.lastCall![0] as Network;
+    expect(sent.stations.map((s) => s.name)).toEqual(saved.stations.map((s) => s.name));
+    expect(sent.tracks).toHaveLength(saved.tracks.length);
   });
 
   it("downloads the tracks as LandXML and IFC for civil and BIM tools from Project preferences (#291)", async () => {
@@ -1257,8 +1265,13 @@ describe("Railway editor", () => {
     expect(screen.getAllByText(/Old Town/).length).toBeGreaterThan(0);
     expect(onDocChange).not.toHaveBeenCalled();
     // The next change is saved with the repair.
-    fireEvent.click(screen.getByRole("button", { name: "Clear" }));
-    expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ stations: [], tracks: [] }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Station/ }));
+    fireEvent.change(await screen.findByLabelText("New-track mode"), { target: { value: "metro" } });
+    await waitFor(() => expect(onDocChange).toHaveBeenCalled());
+    const sent = onDocChange.mock.lastCall![0] as Network;
+    expect(sent.mode).toBe("metro");
+    // The yard that listed only the deleted track went with the repair.
+    expect(sent.yards ?? []).toEqual([]);
   });
 
   it("sends a dragged station once, when the drag ends, so the drag is one change to undo", async () => {

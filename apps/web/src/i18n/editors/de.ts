@@ -33,7 +33,6 @@ export const editorsDe = {
   "rail.multi.shiftHint":
     "Mit Umschalt-Klick weitere Gleise oder Stationen auswählen, um sie gemeinsam zu ändern.",
   "rail.zoomAll": "Alles zeigen",
-  "rail.clear": "Leeren",
   "rail.level.underground2": "Tunnel −2",
   "rail.level.underground": "Tunnel −1",
   "rail.level.cutting": "Offener Einschnitt",

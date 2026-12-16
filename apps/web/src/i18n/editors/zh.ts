@@ -28,7 +28,6 @@ export const editorsZh = {
   "rail.multi.hint": "只有全部相同时，设置才显示其值。更改会应用到全部。",
   "rail.multi.shiftHint": "按住 Shift 点击更多轨道或车站，可一起修改。",
   "rail.zoomAll": "显示全部",
-  "rail.clear": "清空",
   "rail.level.underground2": "地下 −2",
   "rail.level.underground": "地下 −1",
   "rail.level.cutting": "开放路堑",

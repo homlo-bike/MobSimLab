@@ -28,7 +28,6 @@ export const editorsJa = {
   "rail.multi.hint": "すべて同じ値のときだけ設定に値が表示されます。変更はすべてに適用されます。",
   "rail.multi.shiftHint": "Shiftキーを押しながら他の線路や駅をクリックすると、まとめて変更できます。",
   "rail.zoomAll": "全体を表示",
-  "rail.clear": "すべて消去",
   "rail.level.underground2": "地下 −2",
   "rail.level.underground": "地下 −1",
   "rail.level.cutting": "開削（切通し）",

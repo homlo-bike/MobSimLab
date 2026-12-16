@@ -32,7 +32,6 @@ export const editorsFr = {
     "Un réglage affiche sa valeur quand tous ont la même. Une modification s’applique à tous.",
   "rail.multi.shiftHint": "Maj-clic sur d’autres voies ou stations pour les modifier ensemble.",
   "rail.zoomAll": "Tout afficher",
-  "rail.clear": "Effacer",
   "rail.level.underground2": "Souterrain −2",
   "rail.level.underground": "Souterrain −1",
   "rail.level.cutting": "Tranchée ouverte",
