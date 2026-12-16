@@ -194,10 +194,12 @@ export const editorsVi = {
   "rail.edges.other": "{count} mép ke ga",
   "rail.box": "kết cấu {length} × {width}",
   "rail.platformLength": "Chiều dài ke ga",
-  "rail.rotation": "Xoay",
+  "rail.bearing": "Hướng",
+  "rail.bearingHint":
+    "Hướng la bàn của nhà ga: theo chiều kim đồng hồ từ hướng bắc (0° bắc, 90° đông). Kéo tay nắm tròn hoặc nhấn [ và ] để xoay 5° (Shift: 15°).",
+  "rail.alignToTrack": "Căn theo đường ray",
+  "rail.alignToTrack.none": "Không có đường ray nào khác trong phạm vi {m} m quanh ga để căn theo.",
   "rail.checking": "đang kiểm tra…",
-  "rail.rotationHint":
-    "Ngược chiều kim đồng hồ từ hướng đông (0° đông, 90° bắc): phương vị la bàn {bearing}°.",
   "rail.trackN": "Đường ray {id}",
   "rail.trackName": "Tên đường ray",
   "rail.singleTrack": "Đường đơn",
@@ -397,7 +399,8 @@ export const editorsVi = {
   "rail.single.remove": "Xóa đoạn này",
   "rail.single.hint":
     "Phần của đường đôi được xây thành một đường mà tàu dùng cả hai chiều, như một cây cầu hẹp. Một ghi chéo ở mỗi đầu nối hai đường; đoạn này cách hai đầu đường một chiều dài ghi chéo.",
-  "rail.hint.crossover": "Nhấp vào đường đôi để đặt đường chuyển tuyến.",
+  "rail.hint.crossover":
+    "Nhấp vào đường đôi để đặt đường chuyển, hoặc nhấp vào một đường ray rồi vào đường ray bên cạnh.",
   "rail.hint.signal": "Nhấp vào đường ray để đặt tín hiệu. F đảo hướng tín hiệu đang chọn.",
   "rail.hint.changeover":
     "Nhấp vào nơi đường ray của hai hệ thống đường sắt cố ý nối với nhau (ví dụ một tuyến nối tàu điện - tàu hỏa) để đánh dấu điểm chuyển hệ thống.",
@@ -421,7 +424,11 @@ export const editorsVi = {
   "rail.pick.start": "Nhấp vào ga đầu tiên của tuyến mới.",
   "rail.say.clickTrackSwitch": "Nhấp vào đường ray để đặt ghi.",
   "rail.say.straightOnly": "Ghi trong danh mục được đặt trên đoạn thẳng. Hãy nhấp vào phần thẳng.",
-  "rail.say.doubleOnly": "Đường chuyển tuyến nối hai đường ray song song. Hãy chọn đường đôi.",
+  "rail.say.crossoverPickOther": "Giờ hãy nhấp vào đường ray bên cạnh để chuyển sang.",
+  "rail.say.crossoverNotParallel":
+    "Hai đường ray ở đây không song song. Hãy nhấp vào chỗ chúng chạy cạnh nhau.",
+  "rail.say.crossoverTooClose":
+    "Hai đường ray cách nhau {m} m: quá gần cho đường chuyển với hai ghi loại này.",
   "rail.swap.offer":
     "{track} giờ là {mode}. Rẽ nhánh và đường chuyển tuyến trên đường này không phải rẽ nhánh mặc định của {mode} ({element}): {count}.",
   "rail.swap.replace": "Dùng mặc định",

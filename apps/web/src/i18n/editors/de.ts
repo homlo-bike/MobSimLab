@@ -214,9 +214,13 @@ export const editorsDe = {
   "rail.edges.other": "{count} Bahnsteigkanten",
   "rail.box": "Bauwerk {length} × {width}",
   "rail.platformLength": "Bahnsteiglänge",
-  "rail.rotation": "Drehung",
+  "rail.bearing": "Richtung",
+  "rail.bearingHint":
+    "Kompassrichtung der Station: im Uhrzeigersinn ab Norden (0° Norden, 90° Osten). Ziehe den runden Griff oder drücke [ und ], um sie um 5° zu drehen (Umschalt: 15°).",
+  "rail.alignToTrack": "Am Gleis ausrichten",
+  "rail.alignToTrack.none":
+    "Kein anderes Gleis im Umkreis von {m} m der Station, an dem sie ausgerichtet werden kann.",
   "rail.checking": "wird geprüft…",
-  "rail.rotationHint": "Gegen den Uhrzeigersinn ab Osten (0° Osten, 90° Norden): Kompasskurs {bearing}°.",
   "rail.trackN": "Gleis {id}",
   "rail.trackName": "Name des Gleises",
   "rail.singleTrack": "eingleisig",
@@ -425,7 +429,8 @@ export const editorsDe = {
   "rail.single.remove": "Diesen Abschnitt entfernen",
   "rail.single.hint":
     "Teil der zweigleisigen Strecke, der als ein Gleis gebaut wird, das Züge in beide Richtungen nutzen, etwa eine schmale Brücke. Ein Gleiswechsel an jedem Ende verbindet die beiden Gleise; der Abschnitt hält eine Gleiswechsellänge Abstand zu den Enden des Gleises.",
-  "rail.hint.crossover": "Klicken Sie auf eine zweigleisige Strecke, um einen Gleiswechsel zu setzen.",
+  "rail.hint.crossover":
+    "Klicke auf ein Doppelgleis, um einen Gleiswechsel zu setzen, oder klicke ein Gleis und dann das Gleis daneben.",
   "rail.hint.signal": "Klicken Sie auf ein Gleis, um ein Signal zu setzen. F dreht das gewählte Signal um.",
   "rail.hint.changeover":
     "Klicken Sie dort, wo Gleise zweier Bahnsysteme absichtlich zusammentreffen (zum Beispiel bei einer Stadtbahn-Verknüpfung), um einen Systemwechselpunkt zu setzen.",
@@ -455,8 +460,11 @@ export const editorsDe = {
   "rail.say.clickTrackSwitch": "Klicken Sie auf ein Gleis, um eine Weiche zu setzen.",
   "rail.say.straightOnly":
     "Katalogweichen liegen auf geradem Gleis. Klicken Sie auf einen geraden Abschnitt.",
-  "rail.say.doubleOnly":
-    "Gleiswechsel verbinden zwei parallele Gleise. Wählen Sie eine zweigleisige Strecke.",
+  "rail.say.crossoverPickOther": "Klicke jetzt auf das Gleis daneben, zu dem gewechselt wird.",
+  "rail.say.crossoverNotParallel":
+    "Die beiden Gleise sind hier nicht parallel. Klicke dort, wo sie nebeneinander liegen.",
+  "rail.say.crossoverTooClose":
+    "Die Gleise liegen {m} m auseinander: zu nah für zwei Weichen dieser Art mit einem Gleiswechsel dazwischen.",
   "rail.swap.offer":
     "{track} ist jetzt {mode}. Weichen und Gleiswechsel darauf, die nicht die Standardweiche für {mode} ({element}) sind: {count}.",
   "rail.swap.replace": "Standard verwenden",

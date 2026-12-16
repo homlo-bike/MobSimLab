@@ -80,6 +80,11 @@ fn write_number(out: &mut String, v: f64) {
     }
 }
 
+/// Fingerprint kinds of a track's centre line and lines in the view's cache (layer coordinates use
+/// 0 and 1).
+const CENTRE_KIND: u64 = 2;
+const LINES_KIND: u64 = 3;
+
 struct Layers<'a> {
     proj: crate::proj::LocalTm,
     /// The features of each layer as JSON text, one per line (JSON text has no line breaks).
@@ -141,6 +146,70 @@ impl Layers<'_> {
             // A ring ends where it starts.
             c.push(',');
             self.write_ll(&mut c, kept[0]);
+            c.push(']');
+        }
+        c.push(']');
+        let c: Box<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: a track's centre line as JSON `[[lon, lat], ...]` text, from the cache when the
+    /// same points were written in the build before.
+    fn centre_text(&mut self, pts: &[P2]) -> Box<str> {
+        let key = fingerprint(pts, CENTRE_KIND);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let mut c = String::with_capacity(pts.len() * 24 + 2);
+        c.push('[');
+        for (i, p) in pts.iter().enumerate() {
+            if i > 0 {
+                c.push(',');
+            }
+            self.write_ll(&mut c, *p);
+        }
+        c.push(']');
+        let c: Box<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: a double track's lines as JSON `[[[lon, lat, s], ...], ...]` text (at most about 400
+    /// points a line, and its last one; chainage on the centre line, m, to 0.1 m), from the cache
+    /// when the same samples were written in the build before.
+    fn lines_text(&mut self, lines: &[Vec<Sample>]) -> Box<str> {
+        let pts: Vec<P2> = lines
+            .iter()
+            .flat_map(|l| {
+                std::iter::once(P2::new(l.len() as f64, f64::NAN))
+                    .chain(l.iter().flat_map(|q| [q.p, P2::new(q.s, 0.0)]))
+            })
+            .collect();
+        let key = fingerprint(&pts, LINES_KIND);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let mut c = String::from("[");
+        for (k, l) in lines.iter().enumerate() {
+            if k > 0 {
+                c.push(',');
+            }
+            c.push('[');
+            let step = (l.len() / 400).max(1);
+            let last = l.last().filter(|_| (l.len() - 1) % step != 0);
+            for (i, q) in l.iter().step_by(step).chain(last).enumerate() {
+                if i > 0 {
+                    c.push(',');
+                }
+                self.write_ll(&mut c, q.p);
+                c.pop();
+                c.push(',');
+                write_number(&mut c, (q.s * 10.0).round() / 10.0);
+                c.push(']');
+            }
             c.push(']');
         }
         c.push(']');
@@ -1054,10 +1123,24 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         })
         .collect();
 
-    let tracks: Vec<Value> = dz
+    // Each track as JSON text: its centre line and lines in degrees, the most of it, come from the
+    // cache when the track's samples did not change (Damascus, Hijaz: every drag step wrote them all again).
+    let tracks: Vec<String> = dz
         .tracks
         .iter()
         .map(|g| {
+            let centre = ly.centre_text(
+                &slice(&g.centre, 0.0, g.length)
+                    .iter()
+                    .step_by((g.centre.len() / 400).max(1))
+                    .map(|q| q.p)
+                    .collect::<Vec<_>>(),
+            );
+            let lines = if g.ntracks == 2 {
+                ly.lines_text(&g.lines)
+            } else {
+                "[]".into()
+            };
             let sp = dz.speeds.get(&g.id);
             let mut pi_s: Vec<Option<f64>> = vec![
                 None;
@@ -1074,7 +1157,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                     }
                 }
             }
-            json!({
+            let v = json!({
                 "id": g.id, "length_m": g.length, "tracks": g.ntracks, "mode": dz.track_mode(g.id),
                 "curves": g.curves.iter().map(|c| json!({
                     "pi": c.pi, "kind": format!("{:?}", c.kind).to_lowercase(), "radius_m": c.radius, "nominal_radius_m": c.nominal_radius,
@@ -1101,22 +1184,17 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                             .map(|(_, ((a, b), c))| json!([a, b, c])).collect::<Vec<_>>(),
                     })
                 }),
-                "centre": slice(&g.centre, 0.0, g.length).iter().step_by((g.centre.len() / 400).max(1)).map(|q| ly.ll(q.p)).collect::<Vec<_>>(),
-                // Each line of a double track as [lon, lat, chainage on the centre line m], so a map can draw a
-                // service line on the side it runs on; empty for a single track.
-                "lines": if g.ntracks == 2 { g.lines.iter().map(|l| {
-                    let step = (l.len() / 400).max(1);
-                    let mut pts: Vec<Value> = l.iter().step_by(step).map(|q| {
-                        let ll = ly.ll(q.p);
-                        json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0])
-                    }).collect();
-                    if let Some(q) = l.last().filter(|_| (l.len() - 1) % step != 0) {
-                        let ll = ly.ll(q.p);
-                        pts.push(json!([ll[0], ll[1], (q.s * 10.0).round() / 10.0]));
-                    }
-                    pts
-                }).collect::<Vec<_>>() } else { vec![] },
-            })
+            });
+            // The centre line and, for a double track, each line as [lon, lat, chainage on the centre
+            // line m], so a map can draw a service line on the side it runs on; empty for a single track.
+            let mut text = v.to_string();
+            text.pop();
+            text.push_str(",\"centre\":");
+            text.push_str(&centre);
+            text.push_str(",\"lines\":");
+            text.push_str(&lines);
+            text.push('}');
+            text
         })
         .collect();
 
@@ -1230,7 +1308,8 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         "connections": conn_out,
         "handles": handles,
         "stations": stations,
-        "tracks": tracks,
+        // Written as text below.
+        "tracks": Value::Null,
         "switches": switches,
         "issues": issues,
         "params": dz.params,
@@ -1270,7 +1349,13 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             }
             out.push_str(&Value::String(k.clone()).to_string());
             out.push(':');
-            out.push_str(&v.to_string());
+            if k == "tracks" {
+                out.push('[');
+                out.push_str(&tracks.join(","));
+                out.push(']');
+            } else {
+                out.push_str(&v.to_string());
+            }
         }
     }
     if head.len() > 1 {

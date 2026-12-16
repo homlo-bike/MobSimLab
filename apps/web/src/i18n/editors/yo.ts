@@ -193,10 +193,12 @@ export const editorsYo = {
   "rail.edges.other": "etí pẹpẹ {count}",
   "rail.box": "àpótí {length} × {width}",
   "rail.platformLength": "Gígùn pẹpẹ",
-  "rail.rotation": "Yíyí",
+  "rail.bearing": "Ìdarí",
+  "rail.bearingHint":
+    "Ìdarí kọ́ńpáàsì ibùdó: ní ọ̀nà aago láti àríwá (0° àríwá, 90° ìlà-oòrùn). Fa ìdìmú yíká tàbí tẹ [ àti ] láti yí i ní 5° (Shift: 15°).",
+  "rail.alignToTrack": "Tò ó mọ́ ọ̀nà",
+  "rail.alignToTrack.none": "Kò sí ọ̀nà mìíràn láàrin mítà {m} sí ibùdó láti tò ó mọ́.",
   "rail.checking": "ń ṣàyẹ̀wò…",
-  "rail.rotationHint":
-    "Ní òdìkejì aago láti ìlà oòrùn (0° ìlà oòrùn, 90° àríwá): ìtọ́sọ́nà kọ́ńpáàsì {bearing}°.",
   "rail.trackN": "Ojú irin {id}",
   "rail.trackName": "Orúkọ ojú irin",
   "rail.singleTrack": "ojú irin ẹyọ kan",
@@ -396,7 +398,7 @@ export const editorsYo = {
   "rail.single.remove": "Yọ apá yìí kúrò",
   "rail.single.hint":
     "Apá kan nínú ọ̀nà ojú irin méjì tí a kọ́ bí ọ̀nà kan tí ọkọ̀ ojú irin ń lò ní ọ̀nà méjèèjì, bí afárá tóóró. Ìsopọ̀ ìkọjá ní òpin kọ̀ọ̀kan so àwọn ọ̀nà méjèèjì pọ̀; apá náà jìnnà sí òpin ọ̀nà ní gígùn ìsopọ̀ ìkọjá kan.",
-  "rail.hint.crossover": "Tẹ ojú irin méjì láti gbé ìkọjá sí.",
+  "rail.hint.crossover": "Tẹ ọ̀nà méjì láti fi ọ̀nà ìkọjá sí, tàbí tẹ ọ̀nà kan lẹ́yìn náà ọ̀nà tó wà lẹ́gbẹ̀ẹ́ rẹ̀.",
   "rail.hint.signal": "Tẹ ojú irin láti gbé àmì sí. F ń yí àmì tí a yàn padà.",
   "rail.hint.changeover":
     "Tẹ ibi tí ojú irin ètò ojú irin méjì ti pàdé ní ìmọ̀ọ́mọ̀ (fún àpẹẹrẹ ìsopọ̀ tram-ọkọ̀ ojú irin) láti sàmì sí ibi ìyípadà ètò.",
@@ -420,7 +422,10 @@ export const editorsYo = {
   "rail.pick.start": "Tẹ ibùdókọ̀ àkọ́kọ́ ìlà tuntun náà.",
   "rail.say.clickTrackSwitch": "Tẹ ojú irin láti gbé ìyípadà sí.",
   "rail.say.straightOnly": "A ń gbé àwọn ìyípadà àkójọ sórí ojú irin títọ́. Tẹ apá títọ́ kan.",
-  "rail.say.doubleOnly": "Àwọn ìkọjá ń so ojú irin méjì tó jọra pọ̀. Yan ojú irin méjì.",
+  "rail.say.crossoverPickOther": "Tẹ ọ̀nà tó wà lẹ́gbẹ̀ẹ́ tí a ó kọjá sí báyìí.",
+  "rail.say.crossoverNotParallel": "Ọ̀nà méjì náà kò bára dọ́gba níbí. Tẹ ibi tí wọ́n ti ń lọ lẹ́gbẹ̀ẹ́ ara wọn.",
+  "rail.say.crossoverTooClose":
+    "Àlàfo ọ̀nà náà jẹ́ mítà {m}: ó súnmọ́ jù fún ọ̀nà ìkọjá pẹ̀lú ìyípadà méjì irú èyí.",
   "rail.swap.offer":
     "{track} ti di {mode} báyìí. Àwọn ìyípadà àti ìkọjá lórí ojú irin yìí tí kì í ṣe ìyípadà àtilẹ̀wá ti {mode} ({element}): {count}.",
   "rail.swap.replace": "Lo àìyípadà",

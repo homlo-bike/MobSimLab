@@ -191,9 +191,12 @@ export const editorsKo = {
   "rail.edges.other": "승강장 면 {count}개",
   "rail.box": "구조물 {length} × {width}",
   "rail.platformLength": "승강장 길이",
-  "rail.rotation": "회전",
+  "rail.bearing": "방위",
+  "rail.bearingHint":
+    "역 방향의 나침반 방위: 북쪽에서 시계 방향 (0° 북, 90° 동). 둥근 핸들을 끌거나 [ 와 ] 를 눌러 5°씩 돌립니다 (Shift: 15°).",
+  "rail.alignToTrack": "선로에 맞추기",
+  "rail.alignToTrack.none": "역에서 {m} m 이내에 맞출 다른 선로가 없습니다.",
   "rail.checking": "확인 중…",
-  "rail.rotationHint": "동쪽에서 반시계 방향(0° 동쪽, 90° 북쪽): 나침반 방위 {bearing}°.",
   "rail.trackN": "선로 {id}",
   "rail.trackName": "선로 이름",
   "rail.singleTrack": "단선",
@@ -388,7 +391,7 @@ export const editorsKo = {
   "rail.single.remove": "이 구간 삭제",
   "rail.single.hint":
     "복선 중 열차가 양방향으로 쓰는 한 선로로 짓는 부분입니다(좁은 다리 등). 양 끝의 건넘선이 두 선로를 잇고, 구간은 선로 끝에서 건넘선 하나 길이만큼 떨어집니다.",
-  "rail.hint.crossover": "복선을 클릭해 건넘선을 배치합니다.",
+  "rail.hint.crossover": "복선을 클릭해 건넘선을 놓거나, 선로를 클릭한 다음 옆 선로를 클릭하세요.",
   "rail.hint.signal": "선로를 클릭해 신호기를 배치합니다. F로 선택한 신호기의 방향을 반전합니다.",
   "rail.hint.changeover":
     "두 철도 시스템의 선로가 의도적으로 접속하는 곳(예: 트램-트레인 연결)을 클릭하여 시스템 전환점을 표시하세요.",
@@ -412,7 +415,10 @@ export const editorsKo = {
   "rail.pick.start": "새 계통의 첫 역을 클릭하세요.",
   "rail.say.clickTrackSwitch": "선로를 클릭해 분기기를 배치하세요.",
   "rail.say.straightOnly": "카탈로그 분기기는 직선 구간에 놓입니다. 직선 부분을 클릭하세요.",
-  "rail.say.doubleOnly": "건넘선은 나란한 두 선로를 연결합니다. 복선을 선택하세요.",
+  "rail.say.crossoverPickOther": "이제 건너갈 옆 선로를 클릭하세요.",
+  "rail.say.crossoverNotParallel": "두 선로가 여기서 평행하지 않습니다. 나란히 놓인 곳을 클릭하세요.",
+  "rail.say.crossoverTooClose":
+    "선로 간격이 {m} m입니다: 이 종류의 분기기 두 개로 건넘선을 만들기에는 너무 가깝습니다.",
   "rail.swap.offer": "{track}: 이제 {mode}입니다. {mode} 기본 분기({element})가 아닌 분기와 건넘선: {count}.",
   "rail.swap.replace": "기본값 사용",
   "rail.swap.keep": "유지",

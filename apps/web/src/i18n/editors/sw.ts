@@ -209,10 +209,12 @@ export const editorsSw = {
   "rail.edges.other": "kingo {count} za jukwaa",
   "rail.box": "sanduku {length} × {width}",
   "rail.platformLength": "Urefu wa jukwaa",
-  "rail.rotation": "Mzunguko",
+  "rail.bearing": "Uelekeo",
+  "rail.bearingHint":
+    "Uelekeo wa dira wa kituo: kwa mwendo wa saa kutoka kaskazini (0° kaskazini, 90° mashariki). Buruta mpini wa duara au bonyeza [ na ] kuzungusha kwa 5° (Shift: 15°).",
+  "rail.alignToTrack": "Panga na njia",
+  "rail.alignToTrack.none": "Hakuna njia nyingine ndani ya m {m} kutoka kituo ili kukipanga nayo.",
   "rail.checking": "inakagua…",
-  "rail.rotationHint":
-    "Kinyume na saa kutoka mashariki (0° mashariki, 90° kaskazini): mwelekeo wa dira {bearing}°.",
   "rail.trackN": "Reli {id}",
   "rail.trackName": "Jina la reli",
   "rail.singleTrack": "reli moja",
@@ -417,7 +419,7 @@ export const editorsSw = {
   "rail.single.remove": "Ondoa sehemu hii",
   "rail.single.hint":
     "Sehemu ya njia mbili inayojengwa kama njia moja ambayo treni hutumia pande zote mbili, kama daraja jembamba. Kivuko katika kila mwisho huunganisha njia mbili; sehemu hii hukaa umbali wa urefu wa kivuko kutoka miisho ya njia.",
-  "rail.hint.crossover": "Bofya kwenye reli mbili kuweka kivuko cha reli.",
+  "rail.hint.crossover": "Bofya njia mbili kuweka kivuko, au bofya njia moja kisha njia iliyo kando yake.",
   "rail.hint.signal": "Bofya kwenye reli kuweka ishara. F huigeuza ishara iliyochaguliwa.",
   "rail.hint.changeover":
     "Bofya mahali ambapo reli za mifumo miwili ya reli zinaungana kwa makusudi (kwa mfano kiungo cha tramu-treni) ili kuweka kituo cha badiliko la mfumo.",
@@ -441,7 +443,10 @@ export const editorsSw = {
   "rail.pick.start": "Bofya stesheni ya kwanza ya njia mpya.",
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
   "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
-  "rail.say.doubleOnly": "Vivuko vya reli huunganisha reli mbili sambamba. Chagua reli mbili.",
+  "rail.say.crossoverPickOther": "Sasa bofya njia iliyo kando ya kuvukia.",
+  "rail.say.crossoverNotParallel": "Njia hizi mbili hazilingani hapa. Bofya mahali zinapokwenda sambamba.",
+  "rail.say.crossoverTooClose":
+    "Njia ziko m {m} mbali: karibu mno kwa kivuko chenye swichi mbili za aina hii.",
   "rail.swap.offer":
     "{track} sasa ni {mode}. Swichi na vivuko vya reli kwenye reli hii ambavyo si swichi chaguo-msingi ya {mode} ({element}): {count}.",
   "rail.swap.replace": "Tumia chaguomsingi",

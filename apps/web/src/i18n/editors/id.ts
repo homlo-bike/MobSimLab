@@ -208,9 +208,12 @@ export const editorsId = {
   "rail.edges.other": "{count} sisi peron",
   "rail.box": "bangunan {length} × {width}",
   "rail.platformLength": "Panjang peron",
-  "rail.rotation": "Rotasi",
+  "rail.bearing": "Arah",
+  "rail.bearingHint":
+    "Arah kompas stasiun: searah jarum jam dari utara (0° utara, 90° timur). Seret pegangan bulat atau tekan [ dan ] untuk memutarnya 5° (Shift: 15°).",
+  "rail.alignToTrack": "Sejajarkan dengan jalur",
+  "rail.alignToTrack.none": "Tidak ada jalur lain dalam {m} m dari stasiun untuk menyejajarkannya.",
   "rail.checking": "memeriksa…",
-  "rail.rotationHint": "Berlawanan arah jarum jam dari timur (0° timur, 90° utara): arah kompas {bearing}°.",
   "rail.trackN": "Rel {id}",
   "rail.trackName": "Nama rel",
   "rail.singleTrack": "Jalur tunggal",
@@ -415,7 +418,8 @@ export const editorsId = {
   "rail.single.remove": "Hapus petak ini",
   "rail.single.hint":
     "Bagian jalur ganda yang dibangun sebagai satu jalur yang dipakai kereta dua arah, misalnya jembatan sempit. Wesel silang di tiap ujung menghubungkan kedua jalur; petak ini berjarak sepanjang satu wesel silang dari ujung jalur.",
-  "rail.hint.crossover": "Klik jalur ganda untuk menempatkan penyeberangan rel.",
+  "rail.hint.crossover":
+    "Klik jalur ganda untuk memasang jalur silang, atau klik satu jalur lalu jalur di sebelahnya.",
   "rail.hint.signal": "Klik rel untuk menempatkan sinyal. F membalik arah sinyal yang dipilih.",
   "rail.hint.changeover":
     "Klik di tempat rel dari dua sistem perkeretaapian sengaja tersambung (misalnya sambungan tram-kereta) untuk menandai titik peralihan sistem.",
@@ -441,7 +445,10 @@ export const editorsId = {
   "rail.pick.start": "Klik stasiun pertama layanan baru.",
   "rail.say.clickTrackSwitch": "Klik rel untuk menempatkan wesel.",
   "rail.say.straightOnly": "Wesel katalog dipasang di bagian lurus. Klik bagian yang lurus.",
-  "rail.say.doubleOnly": "Penyeberangan rel menghubungkan dua rel sejajar. Pilih jalur ganda.",
+  "rail.say.crossoverPickOther": "Sekarang klik jalur di sebelahnya yang dituju.",
+  "rail.say.crossoverNotParallel": "Kedua jalur tidak sejajar di sini. Klik di tempat keduanya berdampingan.",
+  "rail.say.crossoverTooClose":
+    "Jarak jalur {m} m: terlalu dekat untuk jalur silang dengan dua wesel jenis ini.",
   "rail.swap.offer":
     "{track} sekarang {mode}. Percabangan dan penyeberangan rel di jalur ini yang bukan percabangan bawaan {mode} ({element}): {count}.",
   "rail.swap.replace": "Pakai bawaan",
