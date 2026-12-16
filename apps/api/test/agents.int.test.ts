@@ -263,6 +263,7 @@ describe.skipIf(!WASM)("AI agent integration (ADR-0035)", () => {
         "remove_rail_element",
         "join_rail_track_ends",
         "add_rail_switch",
+        "add_rail_crossovers",
         "change_rail_switch",
         "add_rail_signal",
         "change_rail_signal",

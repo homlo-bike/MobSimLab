@@ -3,6 +3,9 @@
  * track between their branches. A crossover could only be placed on a double track, so stations drawn as separate
  * tracks (Damascus, Hijaz: three platforms, three pairs of tracks) could not have one.
  */
+import { addSwitch, newTrack, update } from "./doc";
+import type { Network, Track } from "./types";
+
 type XY = [number, number];
 
 /** The most the two tracks may be out of parallel there, degrees. */
@@ -151,4 +154,41 @@ export function crossoverBetween(
     spacing,
     next: { s: b0 + (way * dirB === 1 ? 1 : -1) * LADDER_GAP_M, way: way * dirB === 1 ? 1 : -1 },
   };
+}
+
+/**
+ * Purpose: the drawing with a planned crossover between two separate tracks: a turnout on each, as planned, and a
+ * track between their branches with the first track's level, power, use and bed.
+ * Inputs: the drawing, the first and second track, the plan (`crossoverBetween`) and the turnout's catalogue id.
+ * Output: the drawing, and the ids of the two turnouts and of the track between them.
+ */
+export function addCrossoverBetween(
+  doc: Network,
+  a: Track,
+  b: number,
+  plan: { a: CrossoverEnd; b: CrossoverEnd },
+  element: string,
+): [Network, { a: number; b: number; link: number }] {
+  const [d1, ia] = addSwitch(doc, { kind: "turnout", track: a.id, s: plan.a.s, element, side: plan.a.side });
+  const [d2, ib] = addSwitch(
+    update(d1, "switches", ia, (x) => ({ ...x, direction: plan.a.direction })),
+    { kind: "turnout", track: b, s: plan.b.s, element, side: plan.b.side },
+  );
+  const d = update(d2, "switches", ib, (x) => ({ ...x, direction: plan.b.direction }));
+  // The branches lie on one straight line: the shortest leads keep the track between them straight.
+  const link: Track = {
+    ...newTrack(
+      d,
+      { type: "switch", switch: ia, leg: 0 },
+      { tracks: 1, level: a.level, power: a.power, use: a.use },
+    ),
+    end: { type: "switch", switch: ib, leg: 0 },
+    bed: a.bed,
+    lead_start_m: 1,
+    lead_end_m: 1,
+  };
+  return [
+    { ...d, tracks: [...d.tracks, link] },
+    { a: ia, b: ib, link: link.id },
+  ];
 }

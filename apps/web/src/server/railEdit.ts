@@ -45,6 +45,7 @@ import {
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
 import { joinAtFreeEnds } from "../features/railways/trackEnds";
+import { addCrossoverBetween, crossoverBetween, type LadderStep } from "../features/railways/crossoverLink";
 import {
   lineKey,
   TAKEOVER_KINDS,
@@ -179,6 +180,7 @@ export type RailEditAsk =
     } & TrackProps)
   | { action: "remove"; id: number }
   | { action: "add_switch"; kind: SwitchKind; near: LonLat; element?: string; side?: 1 | -1; note?: string }
+  | { action: "add_crossovers"; near: LonLat[]; element?: string; note?: string }
   | {
       action: "change_switch";
       switch: number;
@@ -309,7 +311,7 @@ export interface RailEditDone {
   line_problems: { line: string; problem: string }[];
   /** Why the ground heights did not load, or null: gradients and levels are then checked without them. */
   terrain: string | null;
-  /** Every track a take-over made, when it made several. */
+  /** Every track a take-over made, or every track between the turnouts of a crossover ladder, when it made several. */
   made_ids?: number[];
   /** Keys a take-over was given that no line on offer has (taken over since they were listed): left out. */
   skipped?: number[];
@@ -994,6 +996,78 @@ export async function railwayChange(
           made = id;
         }
         if (ask.note) doc = update(doc, "switches", made, (w) => ({ ...w, note: ask.note }));
+        break;
+      }
+      case "add_crossovers": {
+        // A crossover between two separate tracks side by side, or a ladder across several, as the Crossover tool
+        // makes them: a point on each track in order, the first crossover centred on the first point.
+        if (ask.near.length < 2) throw new Error("near needs a point on each of at least two tracks");
+        const view = e.build(doc, null);
+        const hits = ask.near.map((p, i) => {
+          const hit = e.nearestTrack(p, 30);
+          if (!hit || !doc.tracks.some((t) => t.id === hit.track))
+            throw new Error(`no track within 30 m of near[${i}]: give a point on a drawn track`);
+          if (hit.tracks !== 1)
+            throw new Error(`near[${i}] is on a double track: use add_rail_switch with kind crossover there`);
+          if (!hit.straight) throw new Error(`near[${i}] is on a curve: a crossover needs straight track`);
+          return hit;
+        });
+        if (new Set(hits.map((h) => h.track)).size !== hits.length)
+          throw new Error("near names a track more than once: give one point on each track, in order");
+        const first = view.tracks.find((t) => t.id === hits[0]!.track);
+        const trackMode = first?.mode ?? doc.mode;
+        const catalogue = view.modes[trackMode];
+        const turnouts = catalogue?.turnouts ?? view.turnouts;
+        const element = ask.element ?? catalogue?.params.default_turnout ?? view.params.default_turnout ?? "";
+        const turnout = turnouts.find((t) => t.id === element);
+        if (!turnout?.length_a_m || !turnout.crossing_ratio_n)
+          throw new Error(
+            `no turnout "${element}" with its lengths for ${trackMode}; the catalogue has: ${turnouts.map((t) => t.id).join(", ")}`,
+          );
+        const a = turnout.length_a_m;
+        const shape = {
+          a,
+          b: Math.max(0, (turnout.total_length_m ?? 2 * a) - a),
+          n: turnout.crossing_ratio_n,
+        };
+        const within = (id: number, st: [number, number] | null | undefined): [number, number] => {
+          const length = view.tracks.find((t) => t.id === id)?.length_m ?? Infinity;
+          return [Math.max(0, st?.[0] ?? 0), Math.min(length, st?.[1] ?? length)];
+        };
+        const line = (id: number) => (view.tracks.find((t) => t.id === id)?.centre ?? []).map(local);
+        let from = { s: hits[0]!.s, ladder: null as LadderStep | null };
+        const links: number[] = [];
+        for (let i = 1; i < hits.length; i++) {
+          const ha = hits[i - 1]!;
+          const hb = hits[i]!;
+          const plan = crossoverBetween(
+            line(ha.track),
+            from.s,
+            within(ha.track, ha.straight_m),
+            line(hb.track),
+            within(hb.track, hb.straight_m),
+            shape,
+            from.ladder,
+          );
+          if (!plan.ok)
+            throw new Error(
+              `crossover ${i} (near[${i - 1}] to near[${i}]): ` +
+                (plan.why === "notParallel"
+                  ? "the tracks are not parallel there (within 1°)"
+                  : plan.why === "tooClose"
+                    ? `the tracks are ${plan.spacing.toFixed(1)} m apart, too close for two turnouts of this kind`
+                    : `it needs ${plan.need} m of straight parallel track; there are ${plan.have} m`),
+            );
+          const ta = doc.tracks.find((t) => t.id === ha.track)!;
+          const [d, made] = addCrossoverBetween(doc, ta, hb.track, plan, element);
+          doc = d;
+          links.push(made.link);
+          for (const id of [made.a, made.b])
+            if (ask.note) doc = update(doc, "switches", id, (w) => ({ ...w, note: ask.note }));
+          from = { s: plan.next.s, ladder: { from: plan.next.s, way: plan.next.way } };
+        }
+        made = links[0]!;
+        madeIds = links;
         break;
       }
       case "change_switch": {
