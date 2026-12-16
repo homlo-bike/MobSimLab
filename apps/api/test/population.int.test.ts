@@ -5,12 +5,12 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
-import { GhslClient } from "../src/gateway/ghsl.client";
+import { GhslClient, GhslError } from "../src/gateway/ghsl.client";
 import { HrslClient } from "../src/gateway/hrsl.client";
 import { OverpassClient, OverpassError } from "../src/gateway/overpass.client";
 import { factKey, ProjectDataCache } from "../src/projects/data-cache";
 import { PopulationService } from "../src/population/population.service";
-import { WorldPopClient } from "../src/gateway/worldpop.client";
+import { WorldPopClient, WorldPopError } from "../src/gateway/worldpop.client";
 import { converterFor } from "../src/population/crs";
 import { PopulationLayersService, RETRY_AFTER_MS } from "../src/population/layers.service";
 import { createApp, testConfig } from "./support/app";
@@ -87,15 +87,22 @@ describe("population layers", () => {
           ? new Response(tile, { status: 200 })
           : new Response("no", { status: 404 })) as unknown as typeof fetch,
     });
+    // GHSL as if its server did not answer, while `ghslDown` is set.
+    const read = ghsl.read.bind(ghsl);
+    ghsl.read = (...a: Parameters<GhslClient["read"]>) =>
+      ghslDown ? Promise.reject(new GhslError("The GHSL download timed out", 504)) : read(...a);
     // WorldPop: one Luxembourg grid, half a person per 100 m cell.
     const worldpop = {
-      entry: async (iso3: string, year?: number) => ({
-        iso3,
-        year: year === 2020 ? 2020 : 2025,
-        url: "https://data.worldpop.org/GIS/x/lux.tif",
-        citation: "WorldPop test citation",
-        doi: "",
-      }),
+      entry: async (iso3: string, year?: number) => {
+        if (worldpopDown) throw new WorldPopError("WorldPop request timed out", 504);
+        return {
+          iso3,
+          year: year === 2020 ? 2020 : 2025,
+          url: "https://data.worldpop.org/GIS/x/lux.tif",
+          citation: "WorldPop test citation",
+          doi: "",
+        };
+      },
       file: async () => ({ path: "", header: {} }),
       addTo: async (grid: { people: Float64Array }) => {
         grid.people.fill(0.5);
@@ -140,6 +147,10 @@ describe("population layers", () => {
   let project = "";
   /** When set, the Overpass country lookup fails as it did for Damascus. */
   let overpassDown = false;
+  /** When set, WorldPop times out as it did for the Syria rebuild. */
+  let worldpopDown = false;
+  /** When set, GHSL does not answer either. */
+  let ghslDown = false;
   const base = () => `/api/projects/${project}/population`;
   const waitReady = async (layerId: string) => {
     for (let i = 0; i < 100; i++) {
@@ -498,8 +509,13 @@ describe("population layers", () => {
     try {
       // (The countries looked up earlier are held in memory for the box: a server restarted since has none.)
       app.get(PopulationService)["countryCache"].clear();
+      // Without the countries WorldPop cannot be read; GHSL needs none, so it fills the layer.
+      const g = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
+      expect(await waitReady(g.body.layer.id)).toMatchObject({ status: "ready", source: "ghsl" });
+      ghslDown = true;
       const failed = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
       expect(await waitReady(failed.body.layer.id)).toMatchObject({ status: "failed" });
+      ghslDown = false;
       const bbox = (await as("alice").get(base())).body.area.bbox;
       const country = { iso2: "LU", iso3: "LUX", name: "Luxembourg", share: 1 };
       await app
@@ -516,6 +532,35 @@ describe("population layers", () => {
       expect(wl.options.countries).toEqual(["LUX"]);
     } finally {
       overpassDown = false;
+      ghslDown = false;
+    }
+  });
+
+  it("imports GHSL in place of WorldPop when WorldPop times out, and says so", async () => {
+    worldpopDown = true;
+    try {
+      const w = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2025 });
+      const l = await waitReady(w.body.layer.id);
+      expect(l).toMatchObject({
+        status: "ready",
+        source: "ghsl",
+        name: "GHSL 2025, 100 m",
+        referenceYear: 2025,
+        resolutionM: 100,
+      });
+      expect(l.peopleTotal).toBeGreaterThan(0);
+      expect(l.options.notes[0]).toMatch(
+        /WorldPop could not give the grid \(WorldPop request timed out\); GHSL 2025 was used/,
+      );
+      // GHSL failing too: the layer fails with both reasons and stays WorldPop's.
+      ghslDown = true;
+      const f = await as("alice").post(`${base()}/imports`, { source: "worldpop", year: 2020 });
+      const fl = await waitReady(f.body.layer.id);
+      expect(fl).toMatchObject({ status: "failed", source: "worldpop" });
+      expect(fl.error).toMatch(/WorldPop request timed out; GHSL could not give it either/);
+    } finally {
+      worldpopDown = false;
+      ghslDown = false;
     }
   });
 
@@ -542,6 +587,7 @@ describe("population layers", () => {
       throw new Error(`the layer did not turn ${status}`);
     };
     overpassDown = true;
+    ghslDown = true;
     try {
       Object.assign(layers, { retryAfterMs: [300] });
       cache.clear();
@@ -570,6 +616,7 @@ describe("population layers", () => {
       expect((await as("alice").post(`${base()}/layers/${id}/retry`)).status).toBe(400);
     } finally {
       overpassDown = false;
+      ghslDown = false;
       Object.assign(layers, { retryAfterMs: RETRY_AFTER_MS });
     }
   });
