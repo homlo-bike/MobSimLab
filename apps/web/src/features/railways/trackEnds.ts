@@ -10,7 +10,12 @@ export interface TrackEnd {
   level: Level;
   tracks: 1 | 2;
   lonlat: LonLat;
+  /** On a double track's end, the line (0 left, 1 right) a single track can carry on alone; absent for the whole end. */
+  line?: 0 | 1;
 }
+
+/** Metres per degree of latitude. */
+const M_PER_DEG = 111_320;
 
 /** Ends this close (m) are the same point. */
 const SAME_M = 0.01;
@@ -33,14 +38,26 @@ export function freeTrackEnds(
       if (!a || a.type !== "free") continue;
       const h = view.handles.find((x) => "track" in x && x.track === t.id && x.kind === end);
       if (!h) continue;
-      out.push({
-        track: t.id,
-        end,
-        x: a.x,
-        y: a.y,
-        level: a.level ?? t.level,
-        tracks: t.tracks,
-        lonlat: h.lonlat,
+      const level = a.level ?? t.level;
+      out.push({ track: t.id, end, x: a.x, y: a.y, level, tracks: t.tracks, lonlat: h.lonlat });
+      // Each line of a double track's end too: a single track snapped there carries on that line alone, and the
+      // other line ends at a buffer stop (Homlo: a single track snapped to one side of a double track).
+      if (t.tracks !== 2) continue;
+      const lines = (view.tracks ?? []).find((v) => v.id === t.id)?.lines ?? [];
+      lines.slice(0, 2).forEach((l, line) => {
+        const q = end === "start" ? l[0] : l[l.length - 1];
+        if (!q) return;
+        const kx = Math.cos((h.lonlat[1] * Math.PI) / 180);
+        out.push({
+          track: t.id,
+          end,
+          x: a.x + (q[0] - h.lonlat[0]) * kx * M_PER_DEG,
+          y: a.y + (q[1] - h.lonlat[1]) * M_PER_DEG,
+          level,
+          tracks: 1,
+          lonlat: [q[0], q[1]],
+          line: line as 0 | 1,
+        });
       });
     }
   }
