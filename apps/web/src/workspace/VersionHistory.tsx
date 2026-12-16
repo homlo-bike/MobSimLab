@@ -25,6 +25,9 @@ export interface VersionsDrawings {
   remoteSaved(kind: DrawingKind, version: number, by: string | null): void;
 }
 
+/** Purpose: a part's name as a list item ("Railway"), from the name used within a sentence ("railway"). */
+const upperFirst = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
 /** Purpose: a change with its sign ("+3", "−12.5"), or nothing when there is none. */
 function delta(now: number, before: number | undefined, digits = 0): string {
   if (before === undefined) return "";
@@ -144,7 +147,7 @@ export function VersionHistory({
           <select className="field" value={kind} onChange={(e) => setKind(e.target.value as DrawingKind)}>
             {parts.map((p) => (
               <option key={p.kind} value={p.kind}>
-                {part(p.kind)}
+                {upperFirst(part(p.kind))}
               </option>
             ))}
           </select>
