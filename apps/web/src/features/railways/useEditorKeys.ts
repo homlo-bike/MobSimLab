@@ -79,7 +79,12 @@ export function useEditorKeys({
         }
       }
       if (s.tool === "line" && (ev.key === "Enter" || ev.key === "Escape")) return fns.current.finishLine();
-      if (ev.key === "Escape") return setSel(null);
+      // Escape with nothing being drawn: any other tool goes back to Select and move, keeping the selection
+      // (a tool left active after Escape did nothing useful: Damascus Hijaz, 16 Dec); in Select it clears it.
+      if (ev.key === "Escape") {
+        if (s.tool !== "select") return toolChange.current("select");
+        return setSel(null);
+      }
       if (k === "f" && s.sel && s.doc && kindOf(s.doc, s.sel.id, sigs(s.view)) === "signal") {
         setDoc(
           updateSignal(s.doc, s.sel.id, (x) => ({ ...x, facing: x.facing === 1 ? -1 : 1 }), sigs(s.view)),

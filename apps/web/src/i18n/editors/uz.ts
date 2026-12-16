@@ -540,6 +540,9 @@ export const editorsUz = {
     "Yo'lni o'sha joyda bo'lish uchun ustiga bosing yoki ikki yo'l uchma-uch tutashgan joyni bosib, ularni ulang.",
   "rail.edit.splitDone":
     "{a}-yo'l ikkiga bo'lindi: bo'linishdan keyingi qismi {b}-yo'l. Poyezdlar hamon o'tadi.",
+  "rail.edit.splitMoved": "Bosilgan joydan {m} m narida, eng yaqin toʻgʻri va tekis qismda ajratildi.",
+  "rail.say.sideTurnout":
+    "Yoʻl yangi strelka orqali {track}-yoʻlda tugaydi. Oʻzgartirish uchun strelkani tanlang.",
   "rail.edit.joinDone": "{a} va {b} yo'llari {a}-yo'lga ulandi.",
   "rail.edit.singlesDone":
     "{a}-yo'l endi ikki yakka yo'l, {a} va {b}; ularni bir-biridan uzoqlashtirish mumkin.",

@@ -553,6 +553,9 @@ export const editorsDe = {
     "Klicken Sie auf ein Gleis, um es dort zu teilen, oder dort, wo zwei Gleise Ende an Ende treffen, um sie zu verbinden.",
   "rail.edit.splitDone":
     "Gleis {a} geteilt: Der Teil nach der Teilung ist Gleis {b}. Züge fahren weiter durch.",
+  "rail.edit.splitMoved": "{m} m neben dem Klick geteilt, am nächsten geraden, ebenen Abschnitt.",
+  "rail.say.sideTurnout":
+    "Das Gleis endet mit einer neuen Weiche an Gleis {track}. Wähle die Weiche, um sie zu ändern.",
   "rail.edit.joinDone": "Gleise {a} und {b} zu Gleis {a} verbunden.",
   "rail.edit.singlesDone":
     "Gleis {a} ist jetzt zwei eingleisige Strecken, {a} und {b}, die auseinandergerückt werden können.",

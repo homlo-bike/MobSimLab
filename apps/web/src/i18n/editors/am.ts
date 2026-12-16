@@ -512,6 +512,8 @@ export const editorsAm = {
   "rail.tool.split": "ክፈል ወይም አገናኝ",
   "rail.hint.split": "ሐዲዱን እዚያው ለመክፈል ጠቅ ያድርጉ፣ ወይም ሁለት ሐዲዶች ጫፍ ለጫፍ በሚገናኙበት ቦታ ጠቅ አድርገው ያገናኙ።",
   "rail.edit.splitDone": "ሐዲድ {a} ለሁለት ተከፍሏል፤ ከክፍፍሉ በኋላ ያለው ክፍል ሐዲድ {b} ነው። ባቡሮች አሁንም ያልፋሉ።",
+  "rail.edit.splitMoved": "ከጠቅታው {m} ሜ ርቆ፣ በቅርቡ ባለው ቀጥ ያለ እና ደረጃማ ክፍል ላይ ተከፍሏል።",
+  "rail.say.sideTurnout": "ሐዲዱ በአዲስ መቀየሪያ በሐዲድ {track} ላይ ያበቃል። ለመቀየር መቀየሪያውን ይምረጡ።",
   "rail.edit.joinDone": "ሐዲዶች {a} እና {b} ተገናኝተው ሐዲድ {a} ሆነዋል።",
   "rail.edit.singlesDone": "ሐዲድ {a} አሁን ሁለት ነጠላ ሐዲዶች ነው፣ {a} እና {b}፣ እነዚህም ሊራራቁ ይችላሉ።",
   "rail.edit.makeSingles": "ወደ ነጠላዎች ክፈል",

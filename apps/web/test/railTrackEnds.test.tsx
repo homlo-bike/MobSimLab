@@ -68,6 +68,26 @@ describe("snap points on drawn tracks", () => {
     expect(t.end).toMatchObject({ x: 200, y: 80 });
   });
 
+  it("keeps sections drawn on from a track end as tracks of their own when their settings differ", () => {
+    // Damascus, Qadam–Hijaz: an existing tunnel, then a cutting, then a new tunnel became one track with the
+    // first one's settings.
+    const a = { ...track(base, 1, [0, 0], [100, 0]), level: "underground" as const, existing: true };
+    const b = { ...track(base, 2, [100, 0], [200, 0]), level: "cutting" as const };
+    const c = {
+      ...track(base, 3, [200, 0], [300, 0]),
+      level: "underground" as const,
+      tunnel: "tbm" as const,
+    };
+    const [d1, id1] = joinAtFreeEnds({ ...base, tracks: [a, b] }, 2);
+    expect(id1).toBe(2);
+    expect(d1.tracks).toEqual([a, b]);
+    const [d2] = joinAtFreeEnds({ ...base, tracks: [b, c] }, 3);
+    expect(d2.tracks).toEqual([b, c]);
+    // The same settings still make one track.
+    const e = { ...track(base, 4, [100, 0], [200, 0]), level: "underground" as const, existing: true };
+    expect(joinAtFreeEnds({ ...base, tracks: [a, e] }, 4)[0].tracks).toHaveLength(1);
+  });
+
   it("turns a new track round to join an end-to-end snap, and joins both ends across a gap", () => {
     const a = track(base, 1, [0, 0], [100, 0]);
     const c = track(base, 3, [300, 0], [400, 0]);
@@ -122,7 +142,7 @@ describe("snap points on drawn tracks", () => {
       ],
     } as Network;
     // Drawn from a's start onwards (so it has to be turned round), straight on: 100 m more.
-    const more = { ...track(base, 3, [100, 0], [200, 0]), name: "new part", power: "none" as const };
+    const more = { ...track(base, 3, [100, 0], [200, 0]), name: "new part" };
     const [d, id] = joinAtFreeEnds({ ...pinned, tracks: [a, more] }, 3, geometry);
     expect(id).toBe(1);
     expect(d.tracks).toHaveLength(1);
@@ -131,7 +151,7 @@ describe("snap points on drawn tracks", () => {
     expect(t.start).toMatchObject({ x: 200, y: 0 });
     expect(t.end).toEqual(a.end);
     expect(t.points.map((p) => [p.x, p.y])).toEqual([[100, 0]]);
-    expect([t.id, t.name, t.power]).toEqual([1, "", "auto"]);
+    expect([t.id, t.name]).toEqual([1, ""]);
     // What stood on a is where it was: 100 m further along the longer track; the rest is untouched.
     expect(d.switches.map((w) => [w.id, w.s])).toEqual([
       [9, 120],

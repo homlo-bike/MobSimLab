@@ -551,6 +551,9 @@ export const editorsFr = {
     "Cliquez sur une voie pour la couper à cet endroit, ou là où deux voies se rejoignent bout à bout pour les raccorder.",
   "rail.edit.splitDone":
     "Voie {a} coupée en deux : la partie après la coupure est la voie {b}. Les trains continuent de passer.",
+  "rail.edit.splitMoved": "Coupée à {m} m du clic, sur la ligne droite de niveau la plus proche.",
+  "rail.say.sideTurnout":
+    "La voie se termine sur la voie {track} par un nouvel aiguillage. Sélectionnez l'aiguillage pour le modifier.",
   "rail.edit.joinDone": "Voies {a} et {b} raccordées en voie {a}.",
   "rail.edit.singlesDone":
     "La voie {a} est maintenant deux voies uniques, {a} et {b}, qui peuvent être écartées.",

@@ -512,6 +512,8 @@ export const editorsYo = {
   "rail.hint.split":
     "Tẹ ọ̀nà kan láti pín in níbẹ̀, tàbí tẹ ibi tí ọ̀nà méjì ti pàdé ní òpin sí òpin láti so wọ́n pọ̀.",
   "rail.edit.splitDone": "A ti pín ọ̀nà {a} sí méjì: apá tó wà lẹ́yìn ìpín ni ọ̀nà {b}. Ọkọ̀ ojú irin ṣì ń kọjá.",
+  "rail.edit.splitMoved": "A pín in ní mítà {m} sí ibi tí o tẹ̀, ní apá tó tọ́ tó sì tẹ́jú tó súnmọ́ jùlọ.",
+  "rail.say.sideTurnout": "Ọ̀nà náà parí sí ọ̀nà {track} pẹ̀lú ìyípadà ọ̀nà tuntun. Yan án láti yí i padà.",
   "rail.edit.joinDone": "A ti so ọ̀nà {a} àti {b} pọ̀ di ọ̀nà {a}.",
   "rail.edit.singlesDone": "Ọ̀nà {a} ti di ọ̀nà ẹyọkan méjì báyìí, {a} àti {b}, tí a lè yà sọ́tọ̀.",
   "rail.edit.makeSingles": "Pín sí ẹyọkan",

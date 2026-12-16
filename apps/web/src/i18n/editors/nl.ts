@@ -542,6 +542,9 @@ export const editorsNl = {
     "Klik op een spoor om het daar te splitsen, of waar twee sporen eind aan eind samenkomen om ze te koppelen.",
   "rail.edit.splitDone":
     "Spoor {a} in tweeën gesplitst: het deel na de splitsing is spoor {b}. Treinen rijden nog steeds door.",
+  "rail.edit.splitMoved": "Gesplitst {m} m van de klik, op het dichtstbijzijnde rechte, vlakke stuk.",
+  "rail.say.sideTurnout":
+    "Het spoor eindigt op spoor {track} met een nieuwe wissel. Selecteer de wissel om hem te wijzigen.",
   "rail.edit.joinDone": "Sporen {a} en {b} gekoppeld tot spoor {a}.",
   "rail.edit.singlesDone":
     "Spoor {a} is nu twee enkelsporen, {a} en {b}, die uit elkaar kunnen worden gelegd.",

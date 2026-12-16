@@ -577,6 +577,8 @@ export const editorsPl = {
     "Kliknij tor, aby go tam podzielić, albo miejsce, gdzie dwa tory stykają się końcami, aby je połączyć.",
   "rail.edit.splitDone":
     "Tor {a} podzielony na dwa: część za podziałem to tor {b}. Pociągi nadal przejeżdżają.",
+  "rail.edit.splitMoved": "Podzielono {m} m od kliknięcia, na najbliższym prostym, poziomym odcinku.",
+  "rail.say.sideTurnout": "Tor kończy się na torze {track} nowym rozjazdem. Zaznacz rozjazd, aby go zmienić.",
   "rail.edit.joinDone": "Tory {a} i {b} połączone w tor {a}.",
   "rail.edit.singlesDone": "Tor {a} to teraz dwa tory pojedyncze, {a} i {b}, które można rozsunąć.",
   "rail.edit.makeSingles": "Podziel na pojedyncze",

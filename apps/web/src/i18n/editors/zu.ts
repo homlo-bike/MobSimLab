@@ -550,6 +550,10 @@ export const editorsZu = {
     "Chofoza ujantshi ukuze uwuhlukanise lapho, noma uchofoze lapho ojantshi ababili behlangana khona isiphetho nesiphetho ukuze ubaxhume.",
   "rail.edit.splitDone":
     "Ujantshi {a} uhlukaniswe kabili: ingxenye engemva kokuhlukanisa ingujantshi {b}. Izitimela zisadlula.",
+  "rail.edit.splitMoved":
+    "Kuhlukaniswe ku-{m} m ukusuka lapho uchofoze khona, engxenyeni eqondile neyisicaba eseduze.",
+  "rail.say.sideTurnout":
+    "Ujantshi uphela kujantshi {track} ngesiguquli esisha. Khetha isiguquli ukuze usishintshe.",
   "rail.edit.joinDone": "Ojantshi {a} no-{b} baxhunywe baba ujantshi {a}.",
   "rail.edit.singlesDone":
     "Ujantshi {a} manje ungojantshi ababili abangabodwa, {a} no-{b}, abangahlukaniswa.",

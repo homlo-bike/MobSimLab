@@ -516,6 +516,8 @@ export const editorsVi = {
     "Nhấp vào một đường ray để tách tại đó, hoặc nhấp vào chỗ hai đường ray nối đầu với nhau để nối chúng.",
   "rail.edit.splitDone":
     "Đã tách đường ray {a} làm hai: phần sau chỗ tách là đường ray {b}. Tàu vẫn chạy qua được.",
+  "rail.edit.splitMoved": "Đã tách cách chỗ nhấp {m} m, tại đoạn thẳng và bằng gần nhất.",
+  "rail.say.sideTurnout": "Đường ray kết thúc trên đường ray {track} bằng một ghi mới. Chọn ghi để thay đổi.",
   "rail.edit.joinDone": "Đã nối đường ray {a} và {b} thành đường ray {a}.",
   "rail.edit.singlesDone": "Đường ray {a} giờ là hai đường đơn, {a} và {b}, có thể dời xa nhau.",
   "rail.edit.makeSingles": "Tách thành đường đơn",

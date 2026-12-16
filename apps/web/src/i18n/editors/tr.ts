@@ -519,6 +519,9 @@ export const editorsTr = {
   "rail.hint.split":
     "Bir hattı orada bölmek için üzerine, iki hattı birleştirmek için uç uca buluştukları yere tıklayın.",
   "rail.edit.splitDone": "Hat {a} ikiye bölündü: bölmeden sonraki kısım hat {b}. Trenler yine geçer.",
+  "rail.edit.splitMoved": "Tıklamadan {m} m ötede, en yakın düz ve eğimsiz kesimde bölündü.",
+  "rail.say.sideTurnout":
+    "Hat, yeni bir makasla {track} numaralı hatta biter. Değiştirmek için makası seçin.",
   "rail.edit.joinDone": "Hat {a} ve {b}, hat {a} olarak birleştirildi.",
   "rail.edit.singlesDone": "Hat {a} artık birbirinden uzaklaştırılabilen iki tek hat: {a} ve {b}.",
   "rail.edit.makeSingles": "Tek hatlara böl",
