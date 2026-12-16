@@ -56,7 +56,14 @@ import {
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
-import { editorEngineInPage, loadEditorEngine, type RailEditorEngine } from "./editorEngine";
+import {
+  editorEngineInPage,
+  keepEngine,
+  type LoadedTiles,
+  loadEditorEngine,
+  type RailEditorEngine,
+  takeKeptEngine,
+} from "./editorEngine";
 import {
   describeClash,
   groupOf,
@@ -453,21 +460,34 @@ export function RailwayEditor({
   const [netCheck, setNetCheck] = useState<NetCheck | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
 
+  // The tiles in the engine (`useRailTiles`), kept with it.
+  const loadedTiles = useRef<LoadedTiles>({ keys: new Set(), rails: null });
   useEffect(() => {
     let alive = true;
-    (loadEngine ? loadEngine().then(editorEngineInPage) : loadEditorEngine())
-      .then((e) => {
-        if (!alive) return e.dispose();
-        engine.current = e;
-        setReady(true);
-      })
-      .catch((err) => setError(tNow("rail.engineFailed", { error: engineErrorText(err) })));
+    // The engine of the editor just closed on this project (a scenario chosen, undo, redo) is taken over with
+    // what it loaded; a worker's only, as tests load their own.
+    const keepKey = !loadEngine && optsKey && typeof Worker !== "undefined" ? optsKey : null;
+    const kept = keepKey ? takeKeptEngine(keepKey) : null;
+    if (kept) {
+      engine.current = kept.engine;
+      loadedTiles.current = kept.tiles;
+      setReady(true);
+    } else
+      (loadEngine ? loadEngine().then(editorEngineInPage) : loadEditorEngine())
+        .then((e) => {
+          if (!alive) return e.dispose();
+          engine.current = e;
+          setReady(true);
+        })
+        .catch((err) => setError(tNow("rail.engineFailed", { error: engineErrorText(err) })));
     return () => {
       alive = false;
-      engine.current?.dispose();
+      const e = engine.current;
       engine.current = null;
+      if (e && keepKey) keepEngine(keepKey, e, loadedTiles.current);
+      else e?.dispose();
     };
-  }, [loadEngine]);
+  }, [loadEngine, optsKey]);
 
   const { streets, setStreets, streetNote, loadUnder } = useRailTiles({
     map,
@@ -482,6 +502,7 @@ export function RailwayEditor({
     designValues,
     designTexts,
     switchChoice,
+    tiles: loadedTiles,
   });
 
   // A new drawing starts at the map centre.
