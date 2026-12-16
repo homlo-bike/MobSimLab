@@ -29,7 +29,7 @@ import { StreetNetworkService } from "../street-network/street-network.service";
 import { wasmDir } from "../agents/wasm";
 import { RunsService } from "./runs.service";
 import { ProjectResultsService } from "../projects/results";
-import { DRAWING_KINDS, MAX_DRAWING_BYTES } from "../projects/drawings";
+import { DRAWING_KINDS, type DrawingKind, MAX_DRAWING_BYTES } from "../projects/drawings";
 
 /**
  * The Simulator tab's runs and the Tables tab's calculations as the page makes them, made on the server for agents
@@ -146,6 +146,8 @@ export interface RailwayDone {
   skipped?: number[];
   /** Track ends a take-over or a join joined: pairs of tracks made one track, and switches added. */
   joined?: { joined: number; switches: number };
+  /** New versions made for the stage worked in and the later ones (apps/web/src/features/scenarios/stages.ts). */
+  versions?: { list: string; from: number | string; to: number | string; scenarios: string[] }[];
 }
 
 /** The existing railways on offer to take over (apps/web/src/server/railEdit.ts `RailExisting`). */
@@ -497,9 +499,28 @@ export interface StreetLayoutChange {
 }
 
 /** What a railway edit reads: the railway with the rules, vehicles and plugins of the project. */
-const RAIL_DOCS = ["railway", "preferences", "fleet"] as const;
+const RAIL_DOCS = ["railway", "preferences", "fleet", "scenarios"] as const;
 /** What the agent's design checks read: the drawings the Checks panel checks, with their settings. */
 const CHECK_DOCS = ["railway", "street-lines", "depots", "street-setups", "preferences", "fleet"] as const;
+/** The drawings whose objects belong to scenarios (apps/web/src/features/scenarios/model.ts), and the list. */
+const MEMBER_DOCS = [
+  "railway",
+  "street-lines",
+  "depots",
+  "plugin-lines",
+  "street-setups",
+  "junction-setups",
+  "scenarios",
+] as const;
+
+/** The project's scenarios as an agent reads or changes them (apps/web/src/server/scenarioEdit.ts). */
+export interface ProjectScenariosDone {
+  scenarios: { id: string; name: string; archived?: boolean }[];
+  base: string;
+  made?: string;
+  /** The drawings saved, with their new versions. */
+  saved: { kind: string; version: number }[];
+}
 
 /** What the signal corridors read: the corridors, the street lines a wave follows, the setups and values. */
 const CORRIDOR_DOCS = ["signal-corridors", "street-lines", "street-setups", "preferences"] as const;
@@ -1777,11 +1798,53 @@ export class ProjectRunsService {
       ...(done.made_ids ? { made_ids: done.made_ids } : {}),
       ...(done.skipped ? { skipped: done.skipped } : {}),
       ...(done.joined ? { joined: done.joined } : {}),
+      ...(done.versions ? { versions: done.versions } : {}),
       summary: done.summary,
       findings: done.findings,
       line_problems: done.line_problems,
       terrain: done.terrain,
     };
+  }
+
+  /**
+   * Purpose: list, create or rename the project's scenarios (stages) as Project preferences → Scenarios does (the
+   * bundle's `scenarioEdit`). A new scenario made with the objects of another saves each drawing with objects in
+   * it, then the list.
+   * Inputs: the caller (any member to list; Owner or Editor to change), the project and the ask.
+   * Output: the scenarios in order, the base scenario, the one made or renamed, and the drawings saved.
+   * Throws: the projects service's refusal (404, 403, 409 when someone saved a drawing meanwhile); 400 when the
+   * ask could not be done; 503 when the bundle is missing.
+   */
+  async projectScenarios(
+    actor: ProjectActor,
+    projectId: string,
+    ask:
+      | { action: "list" }
+      | { action: "create"; name: string; copy_from?: string | null }
+      | { action: "rename"; scenario: string; name: string },
+  ): Promise<ProjectScenariosDone> {
+    if (ask.action !== "list") await this.projects.access(actor, projectId, "edit");
+    const all = await this.projects.drawings(actor, projectId);
+    const docs = Object.fromEntries(MEMBER_DOCS.map((k) => [k, all[k]?.doc ?? null]));
+    let done: Omit<ProjectScenariosDone, "saved"> & { save: Partial<Record<DrawingKind, unknown>> };
+    try {
+      done = await buildInThread("scenarioEdit", [docs, ask], this.data(projectId));
+    } catch (e) {
+      if (e instanceof ServiceUnavailableException) throw e;
+      throw new BadRequestException(e instanceof Error ? e.message : String(e));
+    }
+    const { save, ...rest } = done;
+    const saved: { kind: string; version: number }[] = [];
+    // The objects first, then the list, so a scenario is never listed without the objects it was given.
+    for (const kind of MEMBER_DOCS) {
+      if (!(kind in save)) continue;
+      const doc = DRAWING_KINDS[kind].schema.parse(save[kind]);
+      if (Buffer.byteLength(JSON.stringify(doc)) > MAX_DRAWING_BYTES)
+        throw new BadRequestException("the drawing is too large to save");
+      const r = await this.projects.saveDrawing(actor, projectId, kind, doc, all[kind]?.version ?? null);
+      saved.push({ kind, version: r.version });
+    }
+    return { ...rest, saved };
   }
 
   /**
@@ -1813,12 +1876,20 @@ export class ProjectRunsService {
    * Output: the findings and the service lines that cannot run yet; null without a railway.
    * Throws: the projects service's refusal; 400 when the build failed; 503 when the bundle is missing.
    */
-  async railwayChecks(actor: ProjectActor, projectId: string): Promise<RailwayChecked | null> {
+  async railwayChecks(
+    actor: ProjectActor,
+    projectId: string,
+    scenario?: string,
+  ): Promise<RailwayChecked | null> {
     const all = await this.projects.drawings(actor, projectId);
     const docs = Object.fromEntries(RAIL_DOCS.map((k) => [k, all[k]?.doc ?? null]));
     const plugins = await this.plugins.forProject(actor, projectId);
     try {
-      return await buildInThread("railwayChecks", [docs, plugins], this.data(projectId));
+      return await buildInThread(
+        "railwayChecks",
+        [docs, plugins, scenario ? { scenario } : {}],
+        this.data(projectId),
+      );
     } catch (e) {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(
@@ -1872,6 +1943,7 @@ export class ProjectRunsService {
     actor: ProjectActor,
     projectId: string,
     baseVersion: number | null,
+    scenario?: string,
   ): Promise<RailwayPublished> {
     await this.projects.access(actor, projectId, "edit");
     const all = await this.projects.drawings(actor, projectId, undefined, {
@@ -1884,7 +1956,11 @@ export class ProjectRunsService {
     const plugins = await this.plugins.forProject(actor, projectId);
     let done: RailwayPublishDone;
     try {
-      done = await buildInThread<RailwayPublishDone>("railwayPublish", [docs, plugins], this.data(projectId));
+      done = await buildInThread<RailwayPublishDone>(
+        "railwayPublish",
+        [docs, plugins, scenario ? { scenario } : {}],
+        this.data(projectId),
+      );
     } catch (e) {
       if (e instanceof ServiceUnavailableException) throw e;
       throw new BadRequestException(

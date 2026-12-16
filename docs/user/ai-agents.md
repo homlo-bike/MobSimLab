@@ -99,6 +99,7 @@ An agent sees only the tools its connection's scopes allow; the others are not l
 | `take_over_existing_railways` | Takes those railways over as tracks as the tool does: all the filters keep, or the lines named by their keys, in one mode or each line's own, and joins the ends that meet | project:write |
 | `join_rail_track_ends` | Joins track ends that meet: two ends on one spot become one track, and an end on another track (or a third end where two meet) leaves it by a turnout | project:write |
 | `publish_rail_timetable` | Publishes the railway's timetable as the tool's Publish does and saves it as the project's rail timetable, with how many of the weekday's planned trips run, each line's trips, trains and running times and the network check's findings | project:write |
+| `list_project_scenarios`, `create_project_scenario`, `rename_project_scenario` | Lists the project's scenarios (stages) in their order, adds one (empty, or with every object of another scenario) or renames one, as **Project preferences → Scenarios** does | project:read to list, project:write to change |
 | `get_map_data_status` | What the GIS tab's Map data panel shows: the project area, the OpenStreetMap and elevation imports and whether they cover it, the suggested method and the limits | project:read |
 | `import_osm` | Imports OpenStreetMap for the project area from Overpass, Geofabrik, or an .osm.pbf file | project:write |
 | `import_elevation` | Imports Copernicus GLO-30 ground heights, or your own GeoTIFF terrain model | project:write |
@@ -275,6 +276,10 @@ New messages appear at once over the project's live connection. The tab turns vi
 ### Looking at the map
 
 Agents that can see images (Claude can) look at the map with `view_map`, for example to check where a tram stop fits: whether the street is wide enough, what is next to it, where people would walk from. The picture shows the project's lines, stations and stops, the streets from OpenStreetMap, the agent's own scenario and up to 50 numbered points it marks, north up, with longitudes and latitudes at the edges. With `background` aerial it is drawn over Esri World Imagery, only when an Admin has set it up under **Admin**; the imagery is fetched for the picture and not kept. `export_schematic_map` in PNG also gives the schematic as a picture.
+
+### Stages (project scenarios)
+
+Agents can build a railway in stages, using the project's scenarios (**Project preferences → Scenarios**) in their order. Give a railway tool a `scenario` and it works on what that scenario shows, as the railway tool does when you choose the scenario under **Map layers**. What the agent adds there also belongs to every scenario after it. What it removes leaves that scenario and the later ones. When it changes something that also belongs to an earlier scenario, the earlier scenarios keep it as it was, and the change goes into a new version (with a new id) from that scenario on, together with the tracks, switches, signals, yards and service lines that hang on it. The answer lists those new versions. With `scenarios`, the agent puts what it adds or changes in exactly the scenarios it names. `check_railway` and `publish_rail_timetable` take a `scenario` too.
 
 ## Rail lines and the project's drawn track
 

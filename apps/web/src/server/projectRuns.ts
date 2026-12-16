@@ -220,6 +220,7 @@ import {
   railwayCheck,
   railwayPublishing,
 } from "./railEdit";
+import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "./railStages";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
 import {
@@ -2550,23 +2551,34 @@ const NO_LINE_ROUTE: LineView = {
 export async function railwayEdit(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
-  ask: RailEditAsk,
+  ask: RailEditAsk & StageAsk,
   api: Pick<CostApi, "heights"> & Partial<RailAreaApi & TerrainTilesApi>,
-): Promise<RailEditDone> {
+): Promise<RailEditDone & Pick<StageDone, "versions">> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
-  return withRailRules(docs, () =>
+  const { scenario, scenarios, ...change } = ask;
+  // In a stage, the tool works on what that scenario shows, and the change is merged into the whole railway.
+  const where = stageOf(docs.scenarios, { scenario, scenarios });
+  const full = (docs.railway ?? null) as Network | null;
+  const start = railwayIn(full, where.stage, where.base);
+  const done = await withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayChange(
-        (docs.railway ?? null) as Network | null,
+        start,
         prefs,
-        ask,
+        change as RailEditAsk,
         railHeights(api),
         api.railArea ? () => api.railArea!() : undefined,
       ),
     ),
   );
+  if (!where.stage && !scenarios) return done;
+  const changesOne = change.action.startsWith("change_") || change.action === "set_yard";
+  return { ...done, ...stageResult(full, start, done, where, scenarios, changesOne) };
 }
+
+/** The project's scenarios for an agent: list, create and rename them (`scenarioEdit.ts`). */
+export { scenarioEdit } from "./scenarioEdit";
 
 /** The data call for whole terrain tiles, which the API keeps between the agents' railway changes. */
 export interface TerrainTilesApi {
@@ -2646,14 +2658,16 @@ export async function depotEdit(
 export async function railwayChecks(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
+  ask: Pick<StageAsk, "scenario">,
   api: Pick<CostApi, "heights"> & Partial<TerrainTilesApi> & Partial<Pick<StreetTileApi, "streetTile">>,
 ): Promise<Awaited<ReturnType<typeof railwayCheck>>> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  const where = stageOf(docs.scenarios, { scenario: ask.scenario });
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
       railwayCheck(
-        (docs.railway ?? null) as Network | null,
+        railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base),
         prefs,
         railHeights(api),
         MAX_FINDINGS,
@@ -2672,13 +2686,17 @@ export async function railwayChecks(
 export async function railwayPublish(
   docs: ProjectDocs,
   plugins: readonly ProjectPlugin[],
+  ask: Pick<StageAsk, "scenario">,
   api: Pick<CostApi, "heights">,
 ): Promise<RailPublishDone> {
   if (!railReady) throw new Error("the rail engine was not loaded");
   const prefs = (docs.preferences ?? null) as PreferencesDoc | null;
+  // As the railway tool publishes the scenario it shows.
+  const where = stageOf(docs.scenarios, { scenario: ask.scenario });
+  const railway = railwayIn((docs.railway ?? null) as Network | null, where.stage, where.base);
   return withRailRules(docs, () =>
     inProject(prefs, docs.fleet, plugins, () =>
-      railwayPublishing((docs.railway ?? null) as Network | null, prefs, (points) => api.heights(points)),
+      railwayPublishing(railway, prefs, (points) => api.heights(points)),
     ),
   );
 }
