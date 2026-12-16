@@ -56,6 +56,7 @@ import {
   branching,
 } from "./editorState";
 import { fetchRailArea, fetchRailOverview, fetchRailTile } from "./engine";
+import { straightNeeds } from "./straightNeeds";
 import {
   editorEngineInPage,
   keepEngine,
@@ -79,6 +80,8 @@ import {
   drawStorageLabels,
   drawTrackEnds,
   drawStationMarks,
+  drawNeeds,
+  NEEDS_LAYER,
   ensureRailLayers,
   STATION_MARKS,
   removeRailLayers,
@@ -793,6 +796,21 @@ export function RailwayEditor({
       ),
     );
   }, [map, view, doc, t]);
+  // What the track drawn or selected needs room for, with the lengths: the straight out of a station or turnout,
+  // the turnouts and the ramps (Homlo asked why turnouts and station exits need such long straights).
+  useEffect(() => {
+    if (!map || !view || !shown || !map.getSource(NEEDS_LAYER)) return;
+    const ids =
+      shown.draftId !== null
+        ? [shown.draftId]
+        : sel && kindOf(shown.doc, sel.id) === "track"
+          ? [sel.id, ...(sel.more ?? [])]
+          : [];
+    drawNeeds(
+      map,
+      straightNeeds(shown.doc, view, ids, (kind, m) => t(`rail.need.${kind}`, { m })),
+    );
+  }, [map, view, shown, sel, t]);
   useEffect(() => {
     if (map) showConnections(map, tool === "track" || dragging.current?.kind === "end");
   }, [map, tool, view]);
