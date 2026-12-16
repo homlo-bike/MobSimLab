@@ -637,7 +637,7 @@ describe("undoing an agent's changes and its proposals (ADR-0035, agent extras)"
     fireEvent.click(screen.getByRole("button", { name: "Accept" }));
     const alert = await screen.findByRole("alert");
     expect(alert.textContent).toContain("stations › id 46 (Nasib) › x");
-    expect(alert.textContent).toContain("Nothing was saved.");
+    expect(alert.textContent).toContain("nothing was saved");
     expect(screen.queryByRole("button", { name: "Accept anyway" })).toBeNull();
     expect(posts).toEqual([{ url: "/api/agents/proposals/x1/accept", body: {} }]);
     fireEvent.click(within(alert).getByRole("button", { name: "Close" }));
