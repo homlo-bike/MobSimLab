@@ -439,17 +439,6 @@ export function RailPanel(props: Props) {
           actions={a}
         />
       )}
-
-      {/* Clearing removes the whole drawing, so it sits at the end, away from the everyday buttons. */}
-      {network && doc.tracks.length + doc.stations.length > 0 && (
-        <button
-          type="button"
-          onClick={a.clear}
-          className="mt-2 self-start rounded border border-red-200 px-2 py-1 text-red-800 hover:bg-red-50"
-        >
-          {t("rail.clear")}
-        </button>
-      )}
     </div>
   );
 }

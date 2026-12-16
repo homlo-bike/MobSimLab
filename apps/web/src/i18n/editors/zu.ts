@@ -31,7 +31,6 @@ export const editorsZu = {
     "Isilungiselelo sikhombisa inani laso uma zonke zinelifanayo. Ushintsho lusebenza kuzo zonke.",
   "rail.multi.shiftHint": "Chofoza ngo-Shift eminye imizila noma iziteshi ukuze uzishintshe ndawonye.",
   "rail.zoomAll": "Sondeza ukuze ubone konke",
-  "rail.clear": "Sula konke",
   "rail.level.underground2": "Ngaphansi komhlaba −2",
   "rail.level.underground": "Ngaphansi komhlaba −1",
   "rail.level.cutting": "Umsele ovulekile",

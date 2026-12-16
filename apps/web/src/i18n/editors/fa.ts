@@ -30,7 +30,6 @@ export const editorsFa = {
     "هر تنظیم وقتی مقدارش را نشان می‌دهد که در همه یکسان باشد. هر تغییر روی همه اعمال می‌شود.",
   "rail.multi.shiftHint": "با Shift روی خطوط ریلی یا ایستگاه‌های دیگر کلیک کنید تا با هم تغییر کنند.",
   "rail.zoomAll": "نمایش همه",
-  "rail.clear": "پاک کردن همه",
   "rail.level.underground2": "زیرزمینی −2",
   "rail.level.underground": "زیرزمینی −1",
   "rail.level.cutting": "ترانشهٔ باز",

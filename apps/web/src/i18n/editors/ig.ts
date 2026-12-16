@@ -28,7 +28,6 @@ export const editorsIg = {
   "rail.multi.hint": "Ntọala na-egosi ụkpụrụ ya mgbe ha niile nwere otu. Mgbanwe na-emetụta ha niile.",
   "rail.multi.shiftHint": "Jiri Shift pịa ụzọ ụgbọ oloko ma ọ bụ ọdụ ndị ọzọ ka ịgbanwee ha ọnụ.",
   "rail.zoomAll": "Bubata ka ịhụ ha niile",
-  "rail.clear": "Hichapụ ha niile",
   "rail.level.underground2": "N'okpuru ala −2",
   "rail.level.underground": "N'okpuru ala −1",
   "rail.level.cutting": "Ọwa mepere emepe",

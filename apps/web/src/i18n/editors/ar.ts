@@ -34,7 +34,6 @@ export const editorsAr = {
   "rail.multi.hint": "يظهر الإعداد بقيمته عندما تكون متطابقة في الجميع. ويُطبَّق التغيير على الجميع.",
   "rail.multi.shiftHint": "انقر مع Shift على سكك أو محطات أخرى لتغييرها معًا.",
   "rail.zoomAll": "عرض الكل",
-  "rail.clear": "مسح",
   "rail.level.underground2": "تحت الأرض −2",
   "rail.level.underground": "تحت الأرض −1",
   "rail.level.cutting": "خندق مكشوف",

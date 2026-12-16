@@ -32,7 +32,6 @@ export const editorsIt = {
     "Un’impostazione mostra il suo valore quando tutti hanno lo stesso. Una modifica vale per tutti.",
   "rail.multi.shiftHint": "Maiusc-clic su altri binari o stazioni per modificarli insieme.",
   "rail.zoomAll": "Zoom su tutto",
-  "rail.clear": "Cancella tutto",
   "rail.level.underground2": "Sotterraneo −2",
   "rail.level.underground": "Sotterraneo −1",
   "rail.level.cutting": "Trincea aperta",

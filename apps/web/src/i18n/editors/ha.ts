@@ -29,7 +29,6 @@ export const editorsHa = {
   "rail.multi.hint": "Saiti yana nuna ƙimarsa idan duka suna da iri ɗaya. Canji yana shafar duka.",
   "rail.multi.shiftHint": "Danna da Shift a kan ƙarin hanyoyin dogo ko tashoshi don canza su tare.",
   "rail.zoomAll": "Zuƙowa don ganin duka",
-  "rail.clear": "Share duka",
   "rail.level.underground2": "Ƙarƙashin ƙasa −2",
   "rail.level.underground": "Ƙarƙashin ƙasa −1",
   "rail.level.cutting": "Rami a buɗe",

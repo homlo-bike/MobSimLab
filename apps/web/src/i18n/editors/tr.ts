@@ -29,7 +29,6 @@ export const editorsTr = {
   "rail.multi.hint": "Bir ayar, hepsinde aynıysa değerini gösterir. Bir değişiklik hepsine uygulanır.",
   "rail.multi.shiftHint": "Birlikte değiştirmek için diğer hatlara veya istasyonlara Shift ile tıklayın.",
   "rail.zoomAll": "Tümüne yakınlaştır",
-  "rail.clear": "Tümünü temizle",
   "rail.level.underground2": "Yeraltı −2",
   "rail.level.underground": "Yeraltı −1",
   "rail.level.cutting": "Açık yarma",
