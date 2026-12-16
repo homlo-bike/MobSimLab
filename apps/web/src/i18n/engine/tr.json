@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "en az bir izin işaretleyin",
   "api.tokens.choose_projects": "tüm projeleri veya en az bir projeyi seçin",
   "api.tokens.only_member_projects": "bir belirteç yalnızca üyesi olduğunuz projelere erişebilir",
-  "api.tokens.not_found": "böyle bir API belirteci yok"
+  "api.tokens.not_found": "böyle bir API belirteci yok",
+  "api.projects.version_not_kept": "bu sürüm artık saklanmıyor",
+  "api.projects.version_cannot_open": "uygulama bu sürümü artık açamıyor",
+  "api.projects.version_preview_railway_only": "haritada yalnızca demiryolu sürümleri önizlenebilir"
 }

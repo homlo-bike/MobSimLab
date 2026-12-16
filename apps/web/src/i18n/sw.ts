@@ -11,6 +11,7 @@ import { apiTokensSw } from "./api-tokens/sw";
 import { liveSw } from "./live/sw";
 import { agentExtrasSw } from "./agent-extras/sw";
 import { agentSessionsSw } from "./agent-sessions/sw";
+import { versionHistorySw } from "./version-history/sw";
 import { agentChatSw } from "./agent-chat/sw";
 import { agentAdminSw } from "./agent-admin/sw";
 import { depotsSw } from "./depots/sw";
@@ -651,6 +652,7 @@ export const sw: Messages = {
   ...liveSw,
   ...agentExtrasSw,
   ...agentSessionsSw,
+  ...versionHistorySw,
   ...agentChatSw,
   ...agentAdminSw,
   ...mslabSw,

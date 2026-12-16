@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "권한을 하나 이상 선택하세요",
   "api.tokens.choose_projects": "모든 프로젝트 또는 하나 이상의 프로젝트를 선택하세요",
   "api.tokens.only_member_projects": "토큰은 내가 구성원인 프로젝트에만 접근할 수 있습니다",
-  "api.tokens.not_found": "해당 API 토큰이 없습니다"
+  "api.tokens.not_found": "해당 API 토큰이 없습니다",
+  "api.projects.version_not_kept": "그 버전은 더 이상 보관되지 않습니다",
+  "api.projects.version_cannot_open": "앱에서 더 이상 이 버전을 열 수 없습니다",
+  "api.projects.version_preview_railway_only": "지도에서는 철도 버전만 미리 볼 수 있습니다"
 }

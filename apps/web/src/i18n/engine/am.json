@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "ቢያንስ አንድ ፈቃድ ምልክት ያድርጉ",
   "api.tokens.choose_projects": "ሁሉንም ፕሮጀክቶች ወይም ቢያንስ አንድ ፕሮጀክት ይምረጡ",
   "api.tokens.only_member_projects": "ቶከን መድረስ የሚችለው አባል በሆኑባቸው ፕሮጀክቶች ብቻ ነው",
-  "api.tokens.not_found": "እንዲህ ያለ የAPI ቶከን የለም"
+  "api.tokens.not_found": "እንዲህ ያለ የAPI ቶከን የለም",
+  "api.projects.version_not_kept": "ያ ስሪት ከእንግዲህ አልተያዘም",
+  "api.projects.version_cannot_open": "መተግበሪያው ይህን ስሪት ከእንግዲህ መክፈት አይችልም",
+  "api.projects.version_preview_railway_only": "በካርታ ላይ ቅድመ ዕይታ የሚቻለው የባቡር መስመር ስሪቶች ብቻ ነው"
 }

@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "haken Sie mindestens eine Berechtigung an",
   "api.tokens.choose_projects": "wählen Sie alle Projekte oder mindestens ein Projekt",
   "api.tokens.only_member_projects": "ein Token kann nur Projekte erreichen, in denen Sie Mitglied sind",
-  "api.tokens.not_found": "dieses API-Token gibt es nicht"
+  "api.tokens.not_found": "dieses API-Token gibt es nicht",
+  "api.projects.version_not_kept": "diese Version ist nicht mehr aufbewahrt",
+  "api.projects.version_cannot_open": "diese Version kann die App nicht mehr öffnen",
+  "api.projects.version_preview_railway_only": "nur Versionen der Bahn lassen sich auf der Karte ansehen"
 }

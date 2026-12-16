@@ -135,6 +135,9 @@ export const API_MESSAGES: Record<string, string> = {
   "api.projects.area_map_data_too_large":
     "The area holds about {mb} MB of map data, more than the {max} MB a project may hold. Make it smaller, or set polygons along routes to main roads and railways only.",
   "api.projects.unknown_drawing_kind": 'unknown drawing kind "{kind}"',
+  "api.projects.version_not_kept": "that version is no longer kept",
+  "api.projects.version_cannot_open": "this version can no longer be opened by the app",
+  "api.projects.version_preview_railway_only": "only railway versions can be previewed on the map",
   "api.projects.already_archived": "project is already archived",
   "api.projects.not_archived": "project is not archived",
   "api.street_network.bbox_water": "bbox must be west,south,east,north and at most {max}° on a side",

@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "権限を少なくとも1つチェックしてください",
   "api.tokens.choose_projects": "すべてのプロジェクトか、少なくとも1つのプロジェクトを選んでください",
   "api.tokens.only_member_projects": "トークンが使えるのは、あなたがメンバーのプロジェクトだけです",
-  "api.tokens.not_found": "そのAPIトークンはありません"
+  "api.tokens.not_found": "そのAPIトークンはありません",
+  "api.projects.version_not_kept": "そのバージョンはもう残っていません",
+  "api.projects.version_cannot_open": "アプリはこのバージョンをもう開けません",
+  "api.projects.version_preview_railway_only": "地図でプレビューできるのは鉄道のバージョンだけです"
 }

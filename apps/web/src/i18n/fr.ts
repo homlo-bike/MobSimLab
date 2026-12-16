@@ -11,6 +11,7 @@ import { apiTokensFr } from "./api-tokens/fr";
 import { liveFr } from "./live/fr";
 import { agentExtrasFr } from "./agent-extras/fr";
 import { agentSessionsFr } from "./agent-sessions/fr";
+import { versionHistoryFr } from "./version-history/fr";
 import { agentChatFr } from "./agent-chat/fr";
 import { agentAdminFr } from "./agent-admin/fr";
 import { depotsFr } from "./depots/fr";
@@ -659,6 +660,7 @@ export const fr: Messages = {
   ...liveFr,
   ...agentExtrasFr,
   ...agentSessionsFr,
+  ...versionHistoryFr,
   ...agentChatFr,
   ...agentAdminFr,
   ...mslabFr,

@@ -11,6 +11,7 @@ import { apiTokensIt } from "./api-tokens/it";
 import { liveIt } from "./live/it";
 import { agentExtrasIt } from "./agent-extras/it";
 import { agentSessionsIt } from "./agent-sessions/it";
+import { versionHistoryIt } from "./version-history/it";
 import { agentChatIt } from "./agent-chat/it";
 import { agentAdminIt } from "./agent-admin/it";
 import { depotsIt } from "./depots/it";
@@ -651,6 +652,7 @@ export const it: Messages = {
   ...liveIt,
   ...agentExtrasIt,
   ...agentSessionsIt,
+  ...versionHistoryIt,
   ...agentChatIt,
   ...agentAdminIt,
   ...mslabIt,

@@ -11,6 +11,7 @@ import { apiTokensPt } from "./api-tokens/pt";
 import { livePt } from "./live/pt";
 import { agentExtrasPt } from "./agent-extras/pt";
 import { agentSessionsPt } from "./agent-sessions/pt";
+import { versionHistoryPt } from "./version-history/pt";
 import { agentChatPt } from "./agent-chat/pt";
 import { agentAdminPt } from "./agent-admin/pt";
 import { depotsPt } from "./depots/pt";
@@ -654,6 +655,7 @@ export const pt: Messages = {
   ...livePt,
   ...agentExtrasPt,
   ...agentSessionsPt,
+  ...versionHistoryPt,
   ...agentChatPt,
   ...agentAdminPt,
   ...mslabPt,

@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "குறைந்தது ஒரு அனுமதியைத் தேர்ந்தெடுக்கவும்",
   "api.tokens.choose_projects": "அனைத்துத் திட்டங்களையும் அல்லது குறைந்தது ஒரு திட்டத்தையும் தேர்ந்தெடுக்கவும்",
   "api.tokens.only_member_projects": "நீங்கள் உறுப்பினராக உள்ள திட்டங்களை மட்டுமே டோக்கன் அணுக முடியும்",
-  "api.tokens.not_found": "அத்தகைய API டோக்கன் இல்லை"
+  "api.tokens.not_found": "அத்தகைய API டோக்கன் இல்லை",
+  "api.projects.version_not_kept": "அந்தப் பதிப்பு இனி வைக்கப்படவில்லை",
+  "api.projects.version_cannot_open": "செயலியால் இனி இந்தப் பதிப்பைத் திறக்க முடியாது",
+  "api.projects.version_preview_railway_only": "வரைபடத்தில் இருப்புப்பாதை பதிப்புகளை மட்டுமே முன்னோட்டமிட முடியும்"
 }

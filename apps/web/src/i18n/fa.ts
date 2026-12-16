@@ -11,6 +11,7 @@ import { apiTokensFa } from "./api-tokens/fa";
 import { liveFa } from "./live/fa";
 import { agentExtrasFa } from "./agent-extras/fa";
 import { agentSessionsFa } from "./agent-sessions/fa";
+import { versionHistoryFa } from "./version-history/fa";
 import { agentChatFa } from "./agent-chat/fa";
 import { agentAdminFa } from "./agent-admin/fa";
 import { depotsFa } from "./depots/fa";
@@ -646,6 +647,7 @@ export const fa: Messages = {
   ...liveFa,
   ...agentExtrasFa,
   ...agentSessionsFa,
+  ...versionHistoryFa,
   ...agentChatFa,
   ...agentAdminFa,
   ...mslabFa,

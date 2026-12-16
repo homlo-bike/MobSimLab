@@ -11,6 +11,7 @@ import { apiTokensVi } from "./api-tokens/vi";
 import { liveVi } from "./live/vi";
 import { agentExtrasVi } from "./agent-extras/vi";
 import { agentSessionsVi } from "./agent-sessions/vi";
+import { versionHistoryVi } from "./version-history/vi";
 import { agentChatVi } from "./agent-chat/vi";
 import { agentAdminVi } from "./agent-admin/vi";
 import { depotsVi } from "./depots/vi";
@@ -646,6 +647,7 @@ export const vi: Messages = {
   ...liveVi,
   ...agentExtrasVi,
   ...agentSessionsVi,
+  ...versionHistoryVi,
   ...agentChatVi,
   ...agentAdminVi,
   ...mslabVi,

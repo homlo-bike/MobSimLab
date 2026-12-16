@@ -8,6 +8,7 @@ import { apiTokensEn } from "./api-tokens/en";
 import { liveEn } from "./live/en";
 import { agentExtrasEn } from "./agent-extras/en";
 import { agentSessionsEn } from "./agent-sessions/en";
+import { versionHistoryEn } from "./version-history/en";
 import { agentChatEn } from "./agent-chat/en";
 import { agentAdminEn } from "./agent-admin/en";
 import { depotsEn } from "./depots/en";
@@ -642,6 +643,7 @@ export const en = {
   ...liveEn,
   ...agentExtrasEn,
   ...agentSessionsEn,
+  ...versionHistoryEn,
   ...agentChatEn,
   ...agentAdminEn,
   ...mslabEn,

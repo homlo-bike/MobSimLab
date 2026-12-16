@@ -11,6 +11,7 @@ import { apiTokensJa } from "./api-tokens/ja";
 import { liveJa } from "./live/ja";
 import { agentExtrasJa } from "./agent-extras/ja";
 import { agentSessionsJa } from "./agent-sessions/ja";
+import { versionHistoryJa } from "./version-history/ja";
 import { agentChatJa } from "./agent-chat/ja";
 import { agentAdminJa } from "./agent-admin/ja";
 import { depotsJa } from "./depots/ja";
@@ -644,6 +645,7 @@ export const ja: Messages = {
   ...liveJa,
   ...agentExtrasJa,
   ...agentSessionsJa,
+  ...versionHistoryJa,
   ...agentChatJa,
   ...agentAdminJa,
   ...mslabJa,

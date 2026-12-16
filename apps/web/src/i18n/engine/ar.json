@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "حدد إذنًا واحدًا على الأقل",
   "api.tokens.choose_projects": "اختر كل المشاريع أو مشروعًا واحدًا على الأقل",
   "api.tokens.only_member_projects": "لا يصل الرمز إلا إلى المشاريع التي أنت عضو فيها",
-  "api.tokens.not_found": "لا يوجد رمز API بهذا المعرّف"
+  "api.tokens.not_found": "لا يوجد رمز API بهذا المعرّف",
+  "api.projects.version_not_kept": "لم يعد هذا الإصدار محفوظًا",
+  "api.projects.version_cannot_open": "لم يعد التطبيق قادرًا على فتح هذا الإصدار",
+  "api.projects.version_preview_railway_only": "لا يمكن معاينة سوى إصدارات السكة الحديدية على الخريطة"
 }
