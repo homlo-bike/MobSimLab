@@ -443,6 +443,8 @@ export const editorsSw = {
   "rail.pick.start": "Bofya stesheni ya kwanza ya njia mpya.",
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
   "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
+  "rail.say.crossoverLadder":
+    "Kivuko kimewekwa. Bofya njia inayofuata kando yake kuendelea na ngazi, au bofya njia mara mbili kuanza kivuko kipya.",
   "rail.say.crossoverPickOther": "Sasa bofya njia iliyo kando ya kuvukia.",
   "rail.say.crossoverNotParallel": "Njia hizi mbili hazilingani hapa. Bofya mahali zinapokwenda sambamba.",
   "rail.say.crossoverTooClose":

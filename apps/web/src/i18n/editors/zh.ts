@@ -406,6 +406,8 @@ export const editorsZh = {
   "rail.pick.start": "点击新线路的第一个车站。",
   "rail.say.clickTrackSwitch": "点击轨道放置道岔。",
   "rail.say.straightOnly": "目录中的道岔需铺设在直线段上。请点击直线部分。",
+  "rail.say.crossoverLadder":
+    "已放置渡线。点击旁边的下一条轨道继续梯形渡线，或在一条轨道上点击两次开始新的渡线。",
   "rail.say.crossoverPickOther": "现在点击要渡到的旁边轨道。",
   "rail.say.crossoverNotParallel": "这两条轨道在此处不平行。请点击它们并行的地方。",
   "rail.say.crossoverTooClose": "两条轨道相距 {m} 米：用两个此类道岔做渡线太近了。",

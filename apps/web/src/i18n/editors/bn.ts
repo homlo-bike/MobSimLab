@@ -441,6 +441,8 @@ export const editorsBn = {
   "rail.pick.start": "নতুন লাইনের প্রথম স্টেশনে ক্লিক করুন।",
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
   "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
+  "rail.say.crossoverLadder":
+    "ক্রসওভার বসানো হয়েছে। মই চালিয়ে যেতে পাশের পরের ট্র্যাকে ক্লিক করুন, অথবা নতুন ক্রসওভার শুরু করতে একটি ট্র্যাকে দুবার ক্লিক করুন।",
   "rail.say.crossoverPickOther": "এখন পাশের যে ট্র্যাকে যেতে হবে তাতে ক্লিক করুন।",
   "rail.say.crossoverNotParallel": "এখানে দুটি ট্র্যাক সমান্তরাল নয়। যেখানে পাশাপাশি চলে সেখানে ক্লিক করুন।",
   "rail.say.crossoverTooClose":

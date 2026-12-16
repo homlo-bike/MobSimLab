@@ -61,3 +61,40 @@ describe("a crossover between two separate tracks", () => {
     });
   });
 });
+
+describe("a ladder of crossovers", () => {
+  it("starts the next crossover where the last came onto its track and goes on the same way", () => {
+    const first = crossoverBetween(east(0), 500, [0, 1000], east(5), [0, 1000], ew300);
+    if (!first.ok) throw new Error(first.why);
+    expect(first.next).toEqual({ s: first.b.s + 1, way: 1 });
+    const step = { from: first.next.s, way: first.next.way };
+    const second = crossoverBetween(east(5), first.next.s, [0, 1000], east(10), [0, 1000], ew300, step);
+    if (!second.ok) throw new Error(second.why);
+    expect(second.a).toMatchObject({ s: first.b.s + 1, direction: 1, side: 1 });
+    expect(second.b.direction).toBe(-1);
+    // Too near the end of the straight to go on: it says so rather than going back over the last one.
+    expect(
+      crossoverBetween(east(5), 980, [0, 1000], east(10), [0, 1000], ew300, { from: 980, way: 1 }),
+    ).toMatchObject({ ok: false, why: "noRoom" });
+  });
+
+  it("goes on along a track drawn the other way", () => {
+    const west = (y: number): XY[] => [
+      [1000, y],
+      [0, y],
+    ];
+    const first = crossoverBetween(east(0), 500, [0, 1000], west(5), [0, 1000], ew300);
+    if (!first.ok) throw new Error(first.why);
+    // East along track 1 is down the chainage of the second.
+    expect(first.next.way).toBe(-1);
+    const second = crossoverBetween(west(5), first.next.s, [0, 1000], east(10), [0, 1000], ew300, {
+      from: first.next.s,
+      way: first.next.way,
+    });
+    if (!second.ok) throw new Error(second.why);
+    expect(second.a).toMatchObject({ s: first.b.s - 1, direction: -1 });
+    // The third, drawn east, has its toe further east than where the ladder came on.
+    expect(second.b.s).toBeGreaterThan(1000 - first.b.s);
+    expect(second.b.direction).toBe(-1);
+  });
+});

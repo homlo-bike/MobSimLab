@@ -422,6 +422,8 @@ export const editorsYo = {
   "rail.pick.start": "Tẹ ibùdókọ̀ àkọ́kọ́ ìlà tuntun náà.",
   "rail.say.clickTrackSwitch": "Tẹ ojú irin láti gbé ìyípadà sí.",
   "rail.say.straightOnly": "A ń gbé àwọn ìyípadà àkójọ sórí ojú irin títọ́. Tẹ apá títọ́ kan.",
+  "rail.say.crossoverLadder":
+    "A ti fi ọ̀nà ìkọjá sí. Tẹ ọ̀nà tó kàn lẹ́gbẹ̀ẹ́ láti tẹ̀síwájú pẹ̀lú àkàbà, tàbí tẹ ọ̀nà kan lẹ́ẹ̀mejì láti bẹ̀rẹ̀ ọ̀nà ìkọjá tuntun.",
   "rail.say.crossoverPickOther": "Tẹ ọ̀nà tó wà lẹ́gbẹ̀ẹ́ tí a ó kọjá sí báyìí.",
   "rail.say.crossoverNotParallel": "Ọ̀nà méjì náà kò bára dọ́gba níbí. Tẹ ibi tí wọ́n ti ń lọ lẹ́gbẹ̀ẹ́ ara wọn.",
   "rail.say.crossoverTooClose":

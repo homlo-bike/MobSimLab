@@ -424,6 +424,8 @@ export const editorsVi = {
   "rail.pick.start": "Nhấp vào ga đầu tiên của tuyến mới.",
   "rail.say.clickTrackSwitch": "Nhấp vào đường ray để đặt ghi.",
   "rail.say.straightOnly": "Ghi trong danh mục được đặt trên đoạn thẳng. Hãy nhấp vào phần thẳng.",
+  "rail.say.crossoverLadder":
+    "Đã đặt đường chuyển. Nhấp vào đường ray kế tiếp bên cạnh để nối tiếp thành thang, hoặc nhấp hai lần vào một đường ray để bắt đầu đường chuyển mới.",
   "rail.say.crossoverPickOther": "Giờ hãy nhấp vào đường ray bên cạnh để chuyển sang.",
   "rail.say.crossoverNotParallel":
     "Hai đường ray ở đây không song song. Hãy nhấp vào chỗ chúng chạy cạnh nhau.",

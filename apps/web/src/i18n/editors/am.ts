@@ -429,6 +429,8 @@ export const editorsAm = {
   "rail.pick.start": "የአዲሱን መስመር የመጀመሪያ ጣቢያ ጠቅ ያድርጉ።",
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
+  "rail.say.crossoverLadder":
+    "መሻገሪያው ተቀምጧል። መሰላሉን ለመቀጠል ከጎኑ ያለውን ቀጣይ ሐዲድ ጠቅ ያድርጉ፣ ወይም አዲስ መሻገሪያ ለመጀመር አንድ ሐዲድ ሁለት ጊዜ ጠቅ ያድርጉ።",
   "rail.say.crossoverPickOther": "አሁን የሚሻገሩበትን ከጎኑ ያለውን ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.crossoverNotParallel": "ሁለቱ ሐዲዶች እዚህ ትይዩ አይደሉም። ጎን ለጎን በሚሄዱበት ቦታ ጠቅ ያድርጉ።",
   "rail.say.crossoverTooClose": "ሐዲዶቹ {m} ሜ ይራራቃሉ፦ በዚህ ዓይነት ሁለት መቀየሪያዎች ለመሻገሪያ በጣም ቅርብ ናቸው።",

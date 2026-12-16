@@ -452,6 +452,8 @@ export const editorsEs = {
   "rail.pick.start": "Haz clic en la primera estación de la nueva línea.",
   "rail.say.clickTrackSwitch": "Haz clic en una vía para colocar un desvío.",
   "rail.say.straightOnly": "Los desvíos del catálogo van en vía recta. Haz clic en un tramo recto.",
+  "rail.say.crossoverLadder":
+    "Escape colocado. Haz clic en la siguiente vía de al lado para seguir con una escalera, o haz clic dos veces en una vía para empezar un escape nuevo.",
   "rail.say.crossoverPickOther": "Ahora haz clic en la vía de al lado a la que se cruza.",
   "rail.say.crossoverNotParallel":
     "Las dos vías no son paralelas aquí. Haz clic donde corren una junto a la otra.",

@@ -440,6 +440,8 @@ export const editorsHa = {
   "rail.pick.start": "Danna tasha ta farko ta sabon layi.",
   "rail.say.clickTrackSwitch": "Danna dogo don sanya makunni.",
   "rail.say.straightOnly": "Ana sanya makunnan kundin a kan miƙaƙƙen dogo. Danna miƙaƙƙen sashe.",
+  "rail.say.crossoverLadder":
+    "An saka mahaɗa. Danna hanya ta gaba da ke gefe don ci gaba da tsani, ko danna hanya sau biyu don fara sabon mahaɗa.",
   "rail.say.crossoverPickOther": "Yanzu danna hanyar da ke gefe da za a tsallaka zuwa gare ta.",
   "rail.say.crossoverNotParallel":
     "Hanyoyin biyu ba su yi daidai a nan ba. Danna inda suke tafiya gefe da gefe.",
