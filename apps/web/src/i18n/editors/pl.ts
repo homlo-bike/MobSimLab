@@ -31,7 +31,6 @@ export const editorsPl = {
   "rail.multi.hint": "Ustawienie pokazuje wartość, gdy wszystkie mają tę samą. Zmiana dotyczy wszystkich.",
   "rail.multi.shiftHint": "Kliknij z Shiftem kolejne tory lub stacje, aby zmienić je razem.",
   "rail.zoomAll": "Pokaż wszystko",
-  "rail.clear": "Wyczyść wszystko",
   "rail.level.underground2": "Pod ziemią −2",
   "rail.level.underground": "Pod ziemią −1",
   "rail.level.cutting": "Otwarty wykop",

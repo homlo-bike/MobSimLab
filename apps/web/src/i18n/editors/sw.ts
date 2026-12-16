@@ -30,7 +30,6 @@ export const editorsSw = {
   "rail.multi.hint": "Mpangilio huonyesha thamani yake zote zikiwa sawa. Badiliko linatumika kwa zote.",
   "rail.multi.shiftHint": "Bofya kwa Shift reli au vituo zaidi ili kuvibadilisha pamoja.",
   "rail.zoomAll": "Kuza kuona yote",
-  "rail.clear": "Futa yote",
   "rail.level.underground2": "Chini ya ardhi −2",
   "rail.level.underground": "Chini ya ardhi −1",
   "rail.level.cutting": "Mtaro wazi",

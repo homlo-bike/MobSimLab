@@ -29,7 +29,6 @@ export const editorsUr = {
   "rail.multi.hint": "ترتیب اپنی قدر تب دکھاتی ہے جب سب میں ایک جیسی ہو۔ تبدیلی سب پر لاگو ہوتی ہے۔",
   "rail.multi.shiftHint": "مزید پٹریوں یا اسٹیشنوں پر Shift کے ساتھ کلک کریں تاکہ انہیں ایک ساتھ بدلا جائے۔",
   "rail.zoomAll": "سب دیکھنے کے لیے زوم کریں",
-  "rail.clear": "سب صاف کریں",
   "rail.level.underground2": "زیر زمین −2",
   "rail.level.underground": "زیر زمین −1",
   "rail.level.cutting": "کھلی کٹنگ",

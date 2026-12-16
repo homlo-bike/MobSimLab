@@ -32,7 +32,6 @@ export const editorsRu = {
     "Настройка показывает значение, когда у всех оно одинаковое. Изменение применяется ко всем.",
   "rail.multi.shiftHint": "Щёлкните с Shift по другим путям или станциям, чтобы изменить их вместе.",
   "rail.zoomAll": "Показать всё",
-  "rail.clear": "Очистить",
   "rail.level.underground2": "Подземный −2",
   "rail.level.underground": "Подземный −1",
   "rail.level.cutting": "Открытая выемка",

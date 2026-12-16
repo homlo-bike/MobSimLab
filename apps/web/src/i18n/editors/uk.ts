@@ -32,7 +32,6 @@ export const editorsUk = {
     "Налаштування показує значення, коли в усіх воно однакове. Зміна застосовується до всіх.",
   "rail.multi.shiftHint": "Клацніть із Shift інші колії або станції, щоб змінити їх разом.",
   "rail.zoomAll": "Показати все",
-  "rail.clear": "Очистити все",
   "rail.level.underground2": "Підземний −2",
   "rail.level.underground": "Підземний −1",
   "rail.level.cutting": "Відкрита виїмка",

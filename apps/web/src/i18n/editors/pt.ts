@@ -30,7 +30,6 @@ export const editorsPt = {
     "Uma definição mostra o valor quando todos têm o mesmo. Uma alteração aplica-se a todos.",
   "rail.multi.shiftHint": "Shift-clique em mais vias ou estações para as alterar em conjunto.",
   "rail.zoomAll": "Ver tudo",
-  "rail.clear": "Limpar",
   "rail.level.underground2": "Subterrâneo −2",
   "rail.level.underground": "Subterrâneo −1",
   "rail.level.cutting": "Trincheira aberta",
