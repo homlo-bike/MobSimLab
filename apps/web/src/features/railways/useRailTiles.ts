@@ -237,6 +237,6 @@ export function useRailTiles({
       reload.current = null;
       map.off("moveend", onMove);
     };
-  }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways]);
+  }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways, tiles]);
   return { streets, setStreets, streetNote, loadUnder };
 }

@@ -8,7 +8,12 @@ const centre = Array.from({ length: 21 }, (_, i) => [i * 10 * M, 0] as [number, 
 
 const doc = {
   tracks: [
-    { id: 1, start: { type: "station", station: 9, end: 1, tracks: [0] }, end: { type: "free", x: 200, y: 0 }, points: [] },
+    {
+      id: 1,
+      start: { type: "station", station: 9, end: 1, tracks: [0] },
+      end: { type: "free", x: 200, y: 0 },
+      points: [],
+    },
     { id: 2, start: { type: "switch", switch: 5, leg: 0 }, end: { type: "free", x: 0, y: 50 }, points: [] },
   ],
 } as unknown as Network;
