@@ -681,14 +681,20 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 }
             }
         }
-        // Buffer stops at free ends, not where a track carries on.
+        // Buffer stops at free ends, not where a track carries on: on a double track's end that a single
+        // track carries on from one line of, the other line's.
         for (anchor, at_start) in [(Some(&t.start), true), (t.end.as_ref(), false)] {
             let free = anchor.is_none_or_free();
-            if !free || dz.ends_met.contains(&(g.id, if at_start { 0 } else { 1 })) {
+            let end = if at_start { 0 } else { 1 };
+            if !free {
                 continue;
             }
+            let met = dz.ends_met.contains(&(g.id, end));
             for line in &g.lines {
                 let q = if at_start { line.first() } else { line.last() };
+                if met && q.is_some_and(|q| crate::design::line_end_met(dz, g.id, end, q.p)) {
+                    continue;
+                }
                 if let Some(q) = q {
                     ly.line(
                         "markers",

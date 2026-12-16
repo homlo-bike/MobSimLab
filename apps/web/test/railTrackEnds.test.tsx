@@ -52,6 +52,33 @@ describe("snap points on drawn tracks", () => {
     ]);
   });
 
+  it("lists each line of a double track's free end as a snap point for a single track", () => {
+    const a = track(base, 1, [0, 0], [100, 0]);
+    // Lines 2 m either side of the end, as the view draws them.
+    const dLat = 2 / 111_320;
+    const view = {
+      handles: [{ track: 1, kind: "end", index: null, lonlat: [7.001, 50.9], level: "street" }],
+      tracks: [
+        {
+          id: 1,
+          lines: [[[7.001, 50.9 + dLat, 100]], [[7.001, 50.9 - dLat, 100]]],
+        },
+      ],
+    } as unknown as RailView;
+    const ends = freeTrackEnds(
+      { ...base, tracks: [{ ...a, start: { type: "station", station: 9, end: 0, tracks: [0, 1] } }] },
+      view,
+    );
+    expect(ends.map((e) => [e.end, e.tracks, e.line ?? null])).toEqual([
+      ["end", 2, null],
+      ["end", 1, 0],
+      ["end", 1, 1],
+    ]);
+    expect(ends[1]!.x).toBeCloseTo(100, 6);
+    expect(ends[1]!.y).toBeCloseTo(2, 3);
+    expect(ends[2]!.y).toBeCloseTo(-2, 3);
+  });
+
   it("continues a track drawn from another's free end into one track that keeps the old id", () => {
     const a = track(base, 1, [0, 0], [100, 0], [[50, 0]]);
     const b = track(base, 2, [100, 0], [200, 80], [[150, 0]]);

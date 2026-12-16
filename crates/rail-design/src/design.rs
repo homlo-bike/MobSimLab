@@ -276,14 +276,14 @@ fn continued_ends(
         .or(end.map(|e| e.p));
     let last = t.points.last().map(|q| P2::new(q.x, q.y)).or(Some(start.p));
     if matches!(t.start, Anchor::Free { .. }) && start.dir.is_none() {
-        if let Some((dir, lead)) = continue_at(net, t.id, start.p, first, t.lead_start_m, built) {
+        if let Some((dir, lead)) = continue_at(net, t, start.p, first, t.lead_start_m, built) {
             start.dir = Some(dir);
             own.get_or_insert_with(|| t.clone()).lead_start_m = lead;
         }
     }
     if let (Some(Anchor::Free { .. }), Some(e)) = (&t.end, end.as_mut()) {
         if e.dir.is_none() {
-            if let Some((dir, lead)) = continue_at(net, t.id, e.p, last, t.lead_end_m, built) {
+            if let Some((dir, lead)) = continue_at(net, t, e.p, last, t.lead_end_m, built) {
                 e.dir = Some(dir);
                 own.get_or_insert_with(|| t.clone()).lead_end_m = lead;
             }
@@ -293,11 +293,12 @@ fn continued_ends(
 }
 
 /// Purpose: the direction a track leaves the free point `p` by to continue the one built track with a free end
-/// there, and its lead: at most `lead`, at most half way to `next`, at least 1 m. None when no track or more
-/// than one ends there, or when the track turns back from it.
+/// there, and its lead: at most `lead`, at most half way to `next`, at least 1 m. A single track continues one
+/// line of a double track's end, and a double track a single track that ends on one of its lines. None when no
+/// track or more than one ends there, or when the track turns back from it.
 fn continue_at(
     net: &Network,
-    id: u32,
+    t: &crate::model::Track,
     p: P2,
     next: Option<P2>,
     lead: f64,
@@ -305,20 +306,37 @@ fn continue_at(
 ) -> Option<(P2, f64)> {
     let next = next?;
     let mut found: Option<P2> = None;
-    for g in built.iter().filter(|g| g.id != id) {
+    for g in built.iter().filter(|g| g.id != t.id) {
         let Some(nt) = net.tracks.iter().find(|x| x.id == g.id) else {
             continue;
         };
         // The direction from the point into the other track.
         let mut into = Vec::new();
-        if let (Anchor::Free { .. }, Some(q)) = (&nt.start, g.centre.first()) {
-            if q.p.dist(p) <= ENDS_MEET_M {
-                into.push(P2::dir(q.h));
+        for (free, start) in [
+            (matches!(nt.start, Anchor::Free { .. }), true),
+            (matches!(nt.end, Some(Anchor::Free { .. })), false),
+        ] {
+            if !free {
+                continue;
             }
-        }
-        if let (Some(Anchor::Free { .. }), Some(q)) = (&nt.end, g.centre.last()) {
-            if q.p.dist(p) <= ENDS_MEET_M {
-                into.push(P2::dir(q.h).mul(-1.0));
+            let towards = |q: &Sample| P2::dir(q.h).mul(if start { 1.0 } else { -1.0 });
+            let points: Vec<Sample> = if t.tracks == 1 && g.ntracks == 2 {
+                g.lines.iter().filter_map(|l| end_sample(l, start)).collect()
+            } else {
+                end_sample(&g.centre, start).into_iter().collect()
+            };
+            for q in &points {
+                let meets = if t.tracks == 2 && g.ntracks == 1 {
+                    // A single track ending on one line of this double track: half a track spacing to its side.
+                    let off = q.p.sub(p);
+                    let d = off.len();
+                    (1.0..=3.5).contains(&d) && (off.dot(P2::dir(q.h)) / d).abs() < 0.1
+                } else {
+                    q.p.dist(p) <= ENDS_MEET_M
+                };
+                if meets {
+                    into.push(towards(q));
+                }
             }
         }
         for d in into {
@@ -1233,42 +1251,89 @@ fn station_layout(dz: &Design, net: &Network, draft: Option<u32>, iss: &mut Vec<
 /// Two free ends this close meet, m: a drawing tolerance (a split leaves both ends on one point).
 pub const ENDS_MEET_M: f64 = 0.5;
 
+/// Purpose: the first or last sample of a line.
+fn end_sample(line: &[Sample], start: bool) -> Option<Sample> {
+    if start {
+        line.first().copied()
+    } else {
+        line.last().copied()
+    }
+}
+
+/// Purpose: the places a track's end can meet another: its centre line's end, then on a double track each
+/// line's end, with the heading outward (away from the track). Inputs: the track, 0 for its start, 1 its end.
+fn end_points(g: &TrackGeo, end: u8) -> Vec<Sample> {
+    let start = end == 0;
+    std::iter::once(g.centre.as_slice())
+        .chain(g.lines.iter().map(|l| l.as_slice()))
+        .filter_map(|l| end_sample(l, start))
+        .map(|mut q| {
+            if start {
+                q.h += std::f64::consts::PI;
+            }
+            q
+        })
+        .collect()
+}
+
+/// Purpose: whether two track ends meet, leaving each other in opposite directions (within 10°): end to end
+/// with the same number of tracks, or a single track on one line of a double track's end (Homlo: a single
+/// track drawn on from one line of a double track). Inputs: the two tracks with their ends (0 start, 1 end).
+fn ends_meet(a: &TrackGeo, ea: u8, b: &TrackGeo, eb: u8) -> bool {
+    let (pa, pb) = (end_points(a, ea), end_points(b, eb));
+    let opposite = |x: &Sample, y: &Sample| {
+        x.p.dist(y.p) <= ENDS_MEET_M
+            && P2::dir(x.h).dot(P2::dir(y.h)) < -10f64.to_radians().cos()
+    };
+    match (a.ntracks, b.ntracks) {
+        (x, y) if x == y => opposite(&pa[0], &pb[0]),
+        (1, 2) => pb[1..].iter().any(|q| opposite(&pa[0], q)),
+        (2, 1) => pa[1..].iter().any(|q| opposite(q, &pb[0])),
+        _ => false,
+    }
+}
+
 /// Purpose: the free track ends that meet another track's free end, leaving it in the opposite
-/// direction (within 10°) with the same number of tracks: where a track was split in two.
+/// direction (within 10°) with the same number of tracks, or a single track on one line of a double
+/// track's end ([`ends_meet`]): where a track was split in two, or drawn on from it.
 pub fn ends_met(dz: &Design) -> std::collections::BTreeSet<(u32, u8)> {
-    let mut ends: Vec<(u32, u8, Sample, u8)> = Vec::new();
+    let mut ends: Vec<(&TrackGeo, u8)> = Vec::new();
     for t in &dz.network.tracks {
         let Some(g) = dz.track(t.id) else {
             continue;
         };
-        if matches!(t.start, Anchor::Free { .. }) {
-            if let Some(q) = g.centre.first() {
-                // Outward: against the drawing direction.
-                let mut q = *q;
-                q.h += std::f64::consts::PI;
-                ends.push((t.id, 0, q, g.ntracks));
-            }
+        if matches!(t.start, Anchor::Free { .. }) && !g.centre.is_empty() {
+            ends.push((g, 0));
         }
-        if matches!(t.end, Some(Anchor::Free { .. }) | None) {
-            if let Some(q) = g.centre.last() {
-                ends.push((t.id, 1, *q, g.ntracks));
-            }
+        if matches!(t.end, Some(Anchor::Free { .. }) | None) && !g.centre.is_empty() {
+            ends.push((g, 1));
         }
     }
     let mut out = std::collections::BTreeSet::new();
-    let cos10 = 10f64.to_radians().cos();
     for (i, a) in ends.iter().enumerate() {
         for b in &ends[i + 1..] {
-            if a.0 == b.0 || a.3 != b.3 || a.2.p.dist(b.2.p) > ENDS_MEET_M {
-                continue;
-            }
-            if P2::dir(a.2.h).dot(P2::dir(b.2.h)) < -cos10 {
-                out.insert((a.0, a.1));
-                out.insert((b.0, b.1));
+            if a.0.id != b.0.id && ends_meet(a.0, a.1, b.0, b.1) {
+                out.insert((a.0.id, a.1));
+                out.insert((b.0.id, b.1));
             }
         }
     }
     out
+}
+
+/// Purpose: whether the end of one line of a track (its centre on a single track) meets the free end of
+/// another track there, so no buffer stop goes on it. Inputs: the design, the track, its end (0 start, 1 end),
+/// and where the line ends.
+pub fn line_end_met(dz: &Design, id: u32, end: u8, at: P2) -> bool {
+    let Some(g) = dz.track(id) else {
+        return false;
+    };
+    dz.ends_met.iter().any(|&(u, f)| {
+        u != id
+            && dz.track(u).is_some_and(|ug| {
+                ends_meet(g, end, ug, f) && end_points(ug, f).iter().any(|q| q.p.dist(at) <= ENDS_MEET_M)
+            })
+    })
 }
 
 /// How near a system changeover point a join of two railway systems must be to be marked by it, m.
@@ -1395,21 +1460,22 @@ pub fn changeover_modes(
     modes
 }
 
-/// Purpose: the track with a higher id than `id` whose free end meets the free end of `id` at `at`
-/// (see `ends_met`), with that end: `(track id, 0 start / 1 end)`, so a meeting is judged once.
-fn met_end(dz: &Design, id: u32, at: P2) -> Option<(u32, u8)> {
+/// Purpose: the track with a higher id than `id` whose free end meets the free end `e` of `id` (see
+/// `ends_met`), with that end: `(track id, 0 start / 1 end)`, so a meeting is judged once.
+fn met_end(dz: &Design, id: u32, e: u8) -> Option<(u32, u8)> {
+    let g = dz.track(id)?;
     dz.network.tracks.iter().find_map(|u| {
         if u.id <= id {
             return None;
         }
+        let ug = dz.track(u.id)?;
         [(0u8, Some(&u.start)), (1u8, u.end.as_ref())]
             .into_iter()
-            .find_map(|(e, a)| match a {
-                Some(Anchor::Free { x, y, .. })
-                    if dz.ends_met.contains(&(u.id, e))
-                        && P2::new(*x, *y).dist(at) <= ENDS_MEET_M =>
+            .find_map(|(f, a)| match a {
+                Some(Anchor::Free { .. })
+                    if dz.ends_met.contains(&(u.id, f)) && ends_meet(g, e, ug, f) =>
                 {
-                    Some((u.id, e))
+                    Some((u.id, f))
                 }
                 _ => None,
             })
@@ -1460,7 +1526,7 @@ fn join_levels(dz: &mut Design) {
             // The other side of the join: its track, chainage and level.
             let (other, os, ol, switch) = match a {
                 Anchor::Free { .. } if dz.ends_met.contains(&(t.id, e)) => {
-                    let Some((u, f)) = met_end(dz, t.id, at) else {
+                    let Some((u, f)) = met_end(dz, t.id, e) else {
                         continue;
                     };
                     let Some(ug) = dz.track(u) else { continue };
@@ -2579,6 +2645,79 @@ mod tests {
             .push(straight(2, (400.0, 0.0), (100.0, 300.0), None));
         let g = build(&net, None).track(2).expect("built").clone();
         assert!((g.centre[0].h - 135f64.to_radians()).abs() < 1e-6);
+    }
+
+    #[test]
+    fn a_single_track_drawn_on_from_one_line_of_a_double_track_carries_it_on() {
+        let issues = |dz: &Design, id: u32| -> Vec<String> {
+            dz.issues
+                .iter()
+                .filter(|i| i.ref_id == Some(id) && i.severity != Severity::Info)
+                .map(|i| i.text.clone())
+                .collect()
+        };
+        for single_first in [false, true] {
+            let mut net = Network::new(RailMode::RegionalRail, [7.0, 50.9]);
+            let mut double = straight(1, (0.0, 0.0), (400.0, 0.0), None);
+            double.tracks = 2;
+            let left = build(
+                &Network {
+                    tracks: vec![double.clone()],
+                    ..net.clone()
+                },
+                None,
+            )
+            .track(1)
+            .unwrap()
+            .lines[0]
+                .last()
+                .unwrap()
+                .p;
+            // On from the left line's end, towards a point off its line.
+            let single = straight(2, (left.x, left.y), (2000.0, 100.0), None);
+            net.tracks = if single_first {
+                vec![Track { id: 1, ..single }, Track { id: 2, ..double }]
+            } else {
+                vec![double, single]
+            };
+            let (d, s) = if single_first { (2, 1) } else { (1, 2) };
+            let dz = build(&net, None);
+            assert!(dz.ends_met.contains(&(d, 1)) && dz.ends_met.contains(&(s, 0)));
+            // No open ends at the join, and no clearance error between the two.
+            let at_join = |id: u32, other_end: &str| -> Vec<String> {
+                issues(&dz, id)
+                    .into_iter()
+                    .filter(|t| {
+                        (t.starts_with("Open track") && !t.starts_with(other_end))
+                            || t.contains("clearance marker")
+                    })
+                    .collect()
+            };
+            assert_eq!(at_join(s, "Open track end"), Vec::<String>::new());
+            assert_eq!(at_join(d, "Open track start"), Vec::<String>::new());
+            // The single track leaves in the line's direction (the track drawn second follows the first), and
+            // trains run from the line onto it.
+            let (h0, h1) = (
+                dz.track(s).unwrap().centre[0].h,
+                dz.track(d).unwrap().lines[0].last().unwrap().h,
+            );
+            assert!((h0 - h1).abs() < 1e-3, "{h0} rad on from {h1} rad");
+            let topo = crate::topology::topology(&dz);
+            assert!(topo.links.iter().any(|l| {
+                let secs = [l.a.section.as_str(), l.b.section.as_str()];
+                secs.iter().any(|x| x.starts_with(&format!("t{d}.0.")))
+                    && secs.iter().any(|x| x.starts_with(&format!("t{s}.0.")))
+            }));
+            // A buffer stop on the other line's end only.
+            let v = crate::view::view(&dz);
+            let buffers = v["layers"]["markers"]["features"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|f| f["properties"]["kind"] == "buffer" && f["properties"]["ref"] == d)
+                .count();
+            assert_eq!(buffers, 3, "two at the start, one on the right line at the end");
+        }
     }
 
     #[test]
