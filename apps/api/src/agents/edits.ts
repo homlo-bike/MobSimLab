@@ -96,6 +96,102 @@ export async function draftParts(
   }));
 }
 
+/** An open proposal of another agent of the same person, as an agent that checks proposals is told about it. */
+export interface OtherProposal {
+  id: string;
+  /** The name of the agent that made it. */
+  clientName: string;
+  /** Each part it changes: the project's version it started from (null: never saved) and its own version. */
+  parts: { kind: string; baseVersion: number | null; version: number }[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+/**
+ * Purpose: the open proposals for a project of the other connections of the person who connected `connectionId`,
+ * newest change first (at most `max`), so one of their agents can check another's work before the person
+ * decides. Proposals of revoked connections are left out, as in the person's Proposals window.
+ */
+export async function otherOpenProposals(
+  db: Database,
+  userId: string,
+  connectionId: string,
+  projectId: string,
+  max = 50,
+): Promise<OtherProposal[]> {
+  const rows = await db
+    .selectFrom("agent.proposal as p")
+    .innerJoin("agent.connection as c", "c.id", "p.connection_id")
+    .select(["p.id", "p.client_name", "p.created_at", "p.updated_at"])
+    .where("p.user_id", "=", userId)
+    .where("p.project_id", "=", projectId)
+    .where("p.connection_id", "<>", connectionId)
+    .where("p.status", "=", "open")
+    .where("c.revoked_at", "is", null)
+    .orderBy("p.updated_at", "desc")
+    .limit(max)
+    .execute();
+  if (!rows.length) return [];
+  const parts = await db
+    .selectFrom("agent.proposal_part")
+    .select(["proposal_id", "kind", "base_version", "version"])
+    .where(
+      "proposal_id",
+      "in",
+      rows.map((r) => r.id),
+    )
+    .orderBy("kind")
+    .execute();
+  return rows.map((r) => ({
+    id: r.id,
+    clientName: r.client_name,
+    parts: parts
+      .filter((x) => x.proposal_id === r.id)
+      .map((x) => ({ kind: x.kind, baseVersion: x.base_version, version: x.version })),
+    createdAt: r.created_at,
+    updatedAt: r.updated_at,
+  }));
+}
+
+/**
+ * Purpose: one part of an open proposal of the same person's agents for a project, as that proposal has it.
+ * Output: null when there is no such open proposal, or it does not change the part.
+ */
+export async function openProposalPart(
+  db: Database,
+  userId: string,
+  projectId: string,
+  proposalId: string,
+  kind: string,
+): Promise<{
+  clientName: string;
+  baseVersion: number | null;
+  version: number;
+  doc: unknown;
+  updatedAt: Date;
+} | null> {
+  const r = await db
+    .selectFrom("agent.proposal as p")
+    .innerJoin("agent.connection as c", "c.id", "p.connection_id")
+    .innerJoin("agent.proposal_part as x", "x.proposal_id", "p.id")
+    .select(["p.client_name", "x.base_version", "x.version", "x.doc", "x.updated_at"])
+    .where("p.id", "=", proposalId)
+    .where("p.user_id", "=", userId)
+    .where("p.project_id", "=", projectId)
+    .where("p.status", "=", "open")
+    .where("c.revoked_at", "is", null)
+    .where("x.kind", "=", kind)
+    .executeTakeFirst();
+  if (!r) return null;
+  return {
+    clientName: r.client_name,
+    baseVersion: r.base_version,
+    version: r.version,
+    doc: r.doc,
+    updatedAt: r.updated_at,
+  };
+}
+
 /** One of a connection's proposals for a project, as the agent is told about it. */
 export interface ProposalState {
   id: string;
