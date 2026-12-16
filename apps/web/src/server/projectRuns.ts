@@ -221,6 +221,8 @@ import {
   railwayPublishing,
 } from "./railEdit";
 import { railwayIn, type StageAsk, type StageDone, stageOf, stageResult } from "./railStages";
+import { type StreetLineVersion, streetStageResult } from "./streetStages";
+import { scenarioView } from "../features/scenarios/model";
 import { type BenefitIndicators, countryFigures } from "../features/benefits/data";
 import { countryOfCurrency } from "../features/costs/currencies";
 import {
@@ -2245,6 +2247,8 @@ export interface StreetLineDone {
     peak_headway_min: number;
     off_peak_headway_min: number;
     vehicles_in_peak: number;
+    /** The project scenarios (stages) the line belongs to, when the agent worked in one or named them. */
+    scenarios?: string[];
   } | null;
   /** The tool's checks of the route, worst first, as its Checks list shows them. */
   checks: { severity: string; text: string }[];
@@ -2317,6 +2321,35 @@ async function routeOnStreets(line: SavedStreetLine, api: StreetTileApi): Promis
  * Errors: a message for the agent when the line is not found, has fewer than two points or a value is wrong.
  */
 export async function streetLineChange(
+  docs: ProjectDocs,
+  ask: StreetLineAsk & StageAsk,
+  api: StreetTileApi,
+): Promise<StreetLineDone & { versions?: StreetLineVersion[] }> {
+  const { scenario, scenarios, ...change } = ask;
+  if (!scenario && !scenarios) return streetLineChangeIn(docs, change, api);
+  // In a stage, the tool works on the lines that scenario shows, and the change is merged into the whole drawing.
+  const where = stageOf(docs.scenarios, { scenario, scenarios });
+  const full = docs["street-lines"] ?? null;
+  const start = where.stage && full ? scenarioView("street-lines", full, where.stage, where.base) : full;
+  const done = await streetLineChangeIn({ ...docs, "street-lines": start }, change, api);
+  const r = streetStageResult(
+    full,
+    start,
+    { doc: done.doc, lineId: done.line?.id ?? null },
+    where,
+    change.action === "remove" ? undefined : scenarios,
+  );
+  return {
+    ...done,
+    doc: r.doc as unknown as StreetLinesDoc,
+    line:
+      done.line && r.lineId ? { ...done.line, id: r.lineId, scenarios: r.lineScenarios ?? [] } : done.line,
+    ...(r.versions ? { versions: r.versions } : {}),
+  };
+}
+
+/** Purpose: `streetLineChange` on the drawing given, without scenarios. */
+async function streetLineChangeIn(
   docs: ProjectDocs,
   ask: StreetLineAsk,
   api: StreetTileApi,

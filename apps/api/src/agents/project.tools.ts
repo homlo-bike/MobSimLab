@@ -793,8 +793,32 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
       .describe(
         "the version of street-lines that get_project or read_project_data gave; null when none were saved",
       );
+    const scenarioId = z.string().min(1).max(64);
+    /** The stage an agent works in, as the railway tools take it (rail.tools.ts). */
+    const stage = scenarioId
+      .optional()
+      .describe(
+        "work in this project scenario (stage), from list_project_scenarios: the tool sees the street lines it shows. " +
+          "A line you add belongs to it and every scenario after it in the project's order; a line you remove leaves " +
+          "it and the later ones; a change applies from it on: a line that also belongs to earlier scenarios keeps " +
+          "its old form there, and a new version with a new id (versions in the answer) takes the change. The " +
+          "line's stops go with it. Without scenario the tool works on every scenario's lines together",
+      );
+    /** The scenarios a line added or changed belongs to. */
+    const members = z
+      .array(scenarioId)
+      .min(1)
+      .max(50)
+      .optional()
+      .describe(
+        "put the line added or changed, with its stops, in exactly these project scenarios (ids from " +
+          "list_project_scenarios); with scenario, only that one and those after it. Without it, a new line belongs " +
+          "to scenario and every later one, or to the base scenario when scenario is not given either",
+      );
     type LineArgs = {
       project_id: string;
+      scenario?: string;
+      scenarios?: string[];
       base_version: number | null;
       line?: string;
       name?: string;
@@ -865,6 +889,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           : {}),
         ...(a.depot !== undefined ? { depot: a.depot } : {}),
         ...(a.note !== undefined ? { note: a.note } : {}),
+        ...(a.scenario !== undefined ? { scenario: a.scenario } : {}),
+        ...(a.scenarios !== undefined ? { scenarios: a.scenarios } : {}),
       };
       let r;
       try {
@@ -882,6 +908,14 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           );
         throw e;
       }
+      const versions = r.versions?.length
+        ? {
+            versions: r.versions,
+            versions_note:
+              "new versions for the scenario worked in and the later ones: from keeps the old form in the earlier " +
+              "scenarios; use to in this scenario and after it",
+          }
+        : {};
       if (a.dry_run)
         return {
           saved: false,
@@ -889,6 +923,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
           kind: "street-lines",
           version: r.version,
           ...(r.line ? { line: r.line } : {}),
+          ...versions,
           checks: r.checks,
           unrouted: r.unrouted,
           note: r.unrouted?.legs
@@ -902,6 +937,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         previous_version: a.base_version,
         updated_at: r.updatedAt,
         ...(r.line ? { line: r.line } : {}),
+        ...versions,
         checks: r.checks,
         unrouted: r.unrouted,
         ...(r.unrouted?.legs
@@ -938,6 +974,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
         inputSchema: {
           project_id: projectId,
           base_version: baseVersion,
+          scenario: stage,
+          scenarios: members,
           points: z.array(streetPoint).min(2).max(300).describe("the line's stops and via points, in order"),
           ...lineFields,
         },
@@ -965,6 +1003,8 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
             .min(1)
             .max(120)
             .describe("the line's id, or its name when no other line has it"),
+          scenario: stage,
+          scenarios: members,
           points: z
             .array(streetPoint)
             .min(2)
@@ -993,6 +1033,7 @@ export function registerProjectTools(h: RunToolHost, d: ProjectToolDeps): void {
             .min(1)
             .max(120)
             .describe("the line's id, or its name when no other line has it"),
+          scenario: stage,
         },
         annotations: {
           readOnlyHint: false,
