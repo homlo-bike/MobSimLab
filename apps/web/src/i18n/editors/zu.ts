@@ -214,10 +214,12 @@ export const editorsZu = {
   "rail.edges.other": "imiphetho yepulatifomu engu-{count}",
   "rail.box": "ibhokisi {length} × {width}",
   "rail.platformLength": "Ubude bepulatifomu",
-  "rail.rotation": "Ukuzungeza",
+  "rail.bearing": "Indlela",
+  "rail.bearingHint":
+    "Indlela yekhampasi yesiteshi: ngokwewashi kusukela enyakatho (0° enyakatho, 90° empumalanga). Hudula isibambo esiyindilinga noma cindezela u-[ no-] ukuze usijikise ngo-5° (Shift: 15°).",
+  "rail.alignToTrack": "Qondanisa nojantshi",
+  "rail.alignToTrack.none": "Akukho mnye ujantshi ongaphakathi kuka-{m} m wesiteshi ongasiqondanisa nawo.",
   "rail.checking": "kuyahlolwa…",
-  "rail.rotationHint":
-    "Ngokuphambene newashi kusukela empumalanga (0° empumalanga, 90° enyakatho): inkomba yekhampasi {bearing}°.",
   "rail.trackN": "Ujantshi {id}",
   "rail.trackName": "Igama likajantshi",
   "rail.singleTrack": "ujantshi owodwa",
@@ -427,7 +429,8 @@ export const editorsZu = {
   "rail.single.remove": "Susa le ngxenye",
   "rail.single.hint":
     "Ingxenye yomzila ophindiwe eyakhiwa njengomzila owodwa izitimela ezisebenzisa ezinhlangothini zombili, njengebhuloho elincane. Isiwela ekugcineni ngakunye sixhuma imizila emibili; ingxenye ihlala ibanga lobude besiwela elilodwa ukusuka emaphethelweni omzila.",
-  "rail.hint.crossover": "Chofoza ujantshi ophindwe kabili ukuze ubeke isiwela.",
+  "rail.hint.crossover":
+    "Chofoza ujantshi okabili ukuze ubeke ukuwela, noma uchofoze ujantshi bese uchofoza ujantshi oseceleni kwawo.",
   "rail.hint.signal": "Chofoza ujantshi ukuze ubeke isiginali. U-F uphendula isiginali ekhethiwe.",
   "rail.hint.changeover":
     "Chofoza lapho ujantshi wezinhlelo ezimbili zikajantshi uhlangana ngamabomu (isibonelo uxhumano lwe-tram nesitimela) ukuze umake indawo yokushintsha uhlelo.",
@@ -453,7 +456,11 @@ export const editorsZu = {
   "rail.pick.start": "Chofoza isiteshi sokuqala somugqa omusha.",
   "rail.say.clickTrackSwitch": "Chofoza ujantshi ukuze ubeke isishintshi.",
   "rail.say.straightOnly": "Izishintshi zekhathalogi zibekwa kujantshi oqondile. Chofoza ingxenye eqondile.",
-  "rail.say.doubleOnly": "Iziwela zixhuma ojantshi ababili abahambisanayo. Khetha ujantshi ophindwe kabili.",
+  "rail.say.crossoverPickOther": "Manje chofoza ujantshi oseceleni ozowelela kuwo.",
+  "rail.say.crossoverNotParallel":
+    "Lezi zitimela ezimbili azihambisani lapha. Chofoza lapho zihamba eceleni kwezinye.",
+  "rail.say.crossoverTooClose":
+    "Ojantshi bahlukene ngo-{m} m: basondelene kakhulu ukuwela ngamaswishi amabili alolu hlobo.",
   "rail.swap.offer":
     "{track} manje ingu-{mode}. Izishintshi neziwela kulo ujantshi ezingesona isishintshi esizenzakalelayo se-{mode} ({element}): {count}.",
   "rail.swap.replace": "Sebenzisa okuzenzakalelayo",

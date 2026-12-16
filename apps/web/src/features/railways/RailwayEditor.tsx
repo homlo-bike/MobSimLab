@@ -584,11 +584,12 @@ export function RailwayEditor({
     return engine.current && d ? engine.current.toLocal(d.origin, ll) : [0, 0];
   }, []);
 
+  // Platforms are checked against the longest train of the service lines (the mode's default without lines):
+  // worked out once per drawing, not again on every move of the pointer while a track is drawn.
+  const withTrains = useMemo(() => (doc ? withLineTrains(doc) : null), [doc]);
   // The draft with its end at the cursor (or the connection under it).
   const shown = useMemo(() => {
-    if (!doc) return null;
-    // Platforms are checked against the longest train of the service lines (the mode's default without lines).
-    const withTrains = withLineTrains(doc);
+    if (!doc || !withTrains) return null;
     if (!draft) return { doc: withTrains, draftId: null };
     const end: Anchor | null = cursor?.conn
       ? cursor.conn.anchor
@@ -596,7 +597,7 @@ export function RailwayEditor({
         ? { type: "free", x: cursor.at[0], y: cursor.at[1], level: draftLevel(draft) }
         : null;
     return { doc: { ...withTrains, tracks: [...doc.tracks, { ...draft, end }] }, draftId: draft.id };
-  }, [doc, draft, cursor]);
+  }, [doc, withTrains, draft, cursor]);
 
   // The engine builds away from the page and answers later: the view is of the last build that came back,
   // which is the drawing as it was a moment ago while a newer build is under way.
@@ -1491,7 +1492,9 @@ export function RailwayEditor({
     joinEnds: (id: number) => {
       const e = engine.current;
       if (!doc || !e) return;
-      joinEnds(doc, e, [id]).then(
+      // The view on screen is the engine's last build of this drawing when no build is under way.
+      const known = view && !view.quick && !checking && !draft ? view : null;
+      joinEnds(doc, e, [id], known).then(
         (j) => {
           if (j.made.joined + j.made.switches === 0) return setNote(tNow("rail.joinEnds.none"));
           setDoc(j.doc);

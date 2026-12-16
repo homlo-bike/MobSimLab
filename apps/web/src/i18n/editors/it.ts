@@ -213,9 +213,12 @@ export const editorsIt = {
   "rail.edges.other": "{count} bordi di banchina",
   "rail.box": "struttura {length} × {width}",
   "rail.platformLength": "Lunghezza della banchina",
-  "rail.rotation": "Rotazione",
+  "rail.bearing": "Direzione",
+  "rail.bearingHint":
+    "Direzione della stazione secondo la bussola: in senso orario dal nord (0° nord, 90° est). Trascina la maniglia rotonda o premi [ e ] per ruotarla di 5° (Maiusc: 15°).",
+  "rail.alignToTrack": "Allinea al binario",
+  "rail.alignToTrack.none": "Nessun altro binario entro {m} m dalla stazione con cui allinearla.",
   "rail.checking": "verifica in corso…",
-  "rail.rotationHint": "In senso antiorario da est (0° est, 90° nord): rotta di bussola {bearing}°.",
   "rail.trackN": "Binario {id}",
   "rail.trackName": "Nome del binario",
   "rail.singleTrack": "Binario semplice",
@@ -423,7 +426,8 @@ export const editorsIt = {
   "rail.single.remove": "Rimuovi questo tratto",
   "rail.single.hint":
     "Parte del doppio binario costruita come un solo binario che i treni usano in entrambi i sensi, come un ponte stretto. Una comunicazione a ogni estremità collega i due binari; il tratto resta a una lunghezza di comunicazione dalle estremità del binario.",
-  "rail.hint.crossover": "Fai clic su un doppio binario per posizionare una comunicazione.",
+  "rail.hint.crossover":
+    "Fai clic su un binario doppio per inserire una comunicazione, oppure fai clic su un binario e poi sul binario accanto.",
   "rail.hint.signal": "Fai clic su un binario per posizionare un segnale. F inverte il segnale selezionato.",
   "rail.hint.changeover":
     "Fai clic dove binari di due sistemi ferroviari si collegano di proposito (per esempio un collegamento tram-treno) per segnare un punto di cambio di sistema.",
@@ -451,7 +455,10 @@ export const editorsIt = {
   "rail.say.clickTrackSwitch": "Fai clic su un binario per posizionare un deviatoio.",
   "rail.say.straightOnly":
     "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
-  "rail.say.doubleOnly": "Una comunicazione collega due binari paralleli. Scegli un doppio binario.",
+  "rail.say.crossoverPickOther": "Ora fai clic sul binario accanto verso cui passare.",
+  "rail.say.crossoverNotParallel": "I due binari qui non sono paralleli. Fai clic dove corrono affiancati.",
+  "rail.say.crossoverTooClose":
+    "I binari distano {m} m: troppo vicini per una comunicazione con due deviatoi di questo tipo.",
   "rail.swap.offer":
     "{track} ora è {mode}. Diramazioni e comunicazioni su questo binario diverse dalla diramazione predefinita di {mode} ({element}): {count}.",
   "rail.swap.replace": "Usa predefinito",
