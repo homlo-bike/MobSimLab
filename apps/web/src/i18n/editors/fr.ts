@@ -459,6 +459,8 @@ export const editorsFr = {
   "rail.say.clickTrackSwitch": "Cliquez sur une voie pour placer un aiguillage.",
   "rail.say.straightOnly":
     "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
+  "rail.say.crossoverLadder":
+    "Communication placée. Cliquez sur la voie voisine suivante pour continuer un faisceau en échelle, ou cliquez deux fois sur une voie pour commencer une nouvelle communication.",
   "rail.say.crossoverPickOther": "Cliquez maintenant sur la voie voisine vers laquelle passer.",
   "rail.say.crossoverNotParallel":
     "Les deux voies ne sont pas parallèles ici. Cliquez là où elles sont côte à côte.",

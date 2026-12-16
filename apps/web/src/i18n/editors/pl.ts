@@ -485,6 +485,8 @@ export const editorsPl = {
   "rail.pick.start": "Kliknij pierwszą stację nowego połączenia.",
   "rail.say.clickTrackSwitch": "Kliknij tor, aby umieścić rozjazd.",
   "rail.say.straightOnly": "Rozjazdy z katalogu leżą na prostym odcinku. Kliknij prostą część.",
+  "rail.say.crossoverLadder":
+    "Połączenie wstawione. Kliknij następny tor obok, aby kontynuować drabinkę, albo kliknij dwa razy tor, aby zacząć nowe połączenie.",
   "rail.say.crossoverPickOther": "Teraz kliknij tor obok, na który ma prowadzić połączenie.",
   "rail.say.crossoverNotParallel": "Te dwa tory nie są tu równoległe. Kliknij tam, gdzie biegną obok siebie.",
   "rail.say.crossoverTooClose":

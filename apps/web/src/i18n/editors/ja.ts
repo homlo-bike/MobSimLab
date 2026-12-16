@@ -421,6 +421,8 @@ export const editorsJa = {
   "rail.pick.start": "新しい系統の最初の駅をクリックしてください。",
   "rail.say.clickTrackSwitch": "線路をクリックして分岐器を配置します。",
   "rail.say.straightOnly": "カタログの分岐器は直線区間に配置します。直線部分をクリックしてください。",
+  "rail.say.crossoverLadder":
+    "渡り線を置きました。隣の次の線路をクリックすると渡り線を連続して続けます。新しい渡り線を始めるには線路を 2 回クリックします。",
   "rail.say.crossoverPickOther": "次に渡る先の隣の線路をクリックしてください。",
   "rail.say.crossoverNotParallel":
     "ここでは 2 本の線路が平行ではありません。並んで走っている所をクリックしてください。",

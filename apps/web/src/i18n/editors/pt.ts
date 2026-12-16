@@ -449,6 +449,8 @@ export const editorsPt = {
   "rail.pick.start": "Clique na primeira estação da nova linha.",
   "rail.say.clickTrackSwitch": "Clique em uma via para colocar um AMV.",
   "rail.say.straightOnly": "Os AMVs do catálogo ficam em via reta. Clique em um trecho reto.",
+  "rail.say.crossoverLadder":
+    "Comunicação colocada. Clique na via seguinte ao lado para continuar uma escada, ou clique duas vezes numa via para começar uma nova comunicação.",
   "rail.say.crossoverPickOther": "Agora clique na via ao lado para onde se passa.",
   "rail.say.crossoverNotParallel": "As duas vias não são paralelas aqui. Clique onde correm lado a lado.",
   "rail.say.crossoverTooClose":
