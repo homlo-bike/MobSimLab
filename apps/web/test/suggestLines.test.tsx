@@ -155,8 +155,8 @@ describe("Suggest lines", () => {
     expect(screen.getByRole("heading", { name: "Frequent lines" })).toBeTruthy();
     expect(screen.getByText(/1 lines · every 10 min · \d+ buses/)).toBeTruthy();
     expect(screen.getByText(/Trips served a weekday: 13,000 direct/)).toBeTruthy();
-    // Drawn dashed on the map: one line and its stops.
-    expect(layers.has("line-suggest-lines")).toBe(true);
+    // Drawn dashed on the map: one line and its stops (drawn by an effect after the text shows).
+    await waitFor(() => expect(layers.has("line-suggest-lines")).toBe(true), SLOW);
     const drawn = sources.get("line-suggest")!.data as { features: { geometry: { type: string } }[] };
     expect(drawn.features.filter((f) => f.geometry.type === "LineString")).toHaveLength(1);
 

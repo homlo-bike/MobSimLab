@@ -50,6 +50,10 @@ async function connect(
   };
   const projects = {
     list: vi.fn(async () => []),
+    otherAgentProposals: vi.fn(async (_a: unknown, id: string) => {
+      known(id);
+      return [];
+    }),
     get: vi.fn(async (_a: unknown, id: string) => {
       known(id);
       return {
@@ -423,6 +427,7 @@ describe("project tools", () => {
     expect(r.json!.project.name).toBe("Metro");
     expect(r.json!.saved_parts[0]).toMatchObject({ kind: "railway", version: 7, updated_by: "Ana" });
     expect(r.json!.parts_never_saved).toContain("street-lines");
+    expect(r.json!.other_agents_proposals).toEqual([]);
     expect(r.json!.results[0].kind).toBe("noise");
     expect(r.json!.plugins[0]).toMatchObject({ id: "ferries", enabled: false });
   });
