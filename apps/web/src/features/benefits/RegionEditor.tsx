@@ -612,18 +612,11 @@ export function RegionEditor({
           ) : (
             <p className="mt-2 text-xs text-slate-700">{t("aw.out.adds")}</p>
           )}
-          <div className="mt-2 flex flex-wrap gap-2">
+          {/* One button a row, the download first: the side panel is too narrow for the three side by side. */}
+          <div className="mt-2 grid gap-2">
             <button
               type="button"
-              className="btn min-h-10"
-              disabled={extending}
-              onClick={() => addImported(mode.area)}
-            >
-              {t("aw.out.keep")}
-            </button>
-            <button
-              type="button"
-              className="btn btn-pri min-h-10"
+              className="btn btn-pri min-h-10 w-full"
               disabled={extending || !mode.estimate || mode.estimate.overLimit}
               onClick={() => void extendArea(mode.area, mode.polygons, mode.detail)}
             >
@@ -635,7 +628,15 @@ export function RegionEditor({
             </button>
             <button
               type="button"
-              className="btn min-h-10"
+              className="btn min-h-10 w-full"
+              disabled={extending}
+              onClick={() => addImported(mode.area)}
+            >
+              {t("aw.out.keep")}
+            </button>
+            <button
+              type="button"
+              className="btn min-h-10 w-full"
               disabled={extending}
               onClick={() => setMode({ kind: "idle" })}
             >
