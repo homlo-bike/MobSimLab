@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildingClashes, type ClashItem } from "../src/street-network/building-clashes";
+import {
+  buildingClashes,
+  type ClashItem,
+  NEAR_M,
+  TOUCH_M,
+  tilesFor,
+} from "../src/street-network/building-clashes";
 import { ClashRuns, ClashStoppedError, clashKey, startClashThread } from "../src/street-network/clash-runs";
 import { StreetNetworkController } from "../src/street-network/street-network.controller";
 import type { BuildingFootprint } from "../src/street-network/street-network.service";
@@ -51,6 +57,13 @@ function setup(per = 2000) {
       return tiles.get(k)!;
     },
   };
+  /** Builds every tile the check reads beforehand, so the test's own tile building is not counted as the check's. */
+  const warm = () => {
+    for (const k of tilesFor([line], NEAR_M + TOUCH_M)) {
+      const [x, y] = k.split("/").map(Number) as [number, number];
+      tiles.set(`${x}/${y}`, tile(x, y, per));
+    }
+  };
   const c = new StreetNetworkController(streets as never);
   const ask = (signal?: AbortSignal) => {
     const closers: (() => void)[] = [];
@@ -60,7 +73,7 @@ function setup(per = 2000) {
       writableFinished: false,
     });
   };
-  return { ask, reads: () => reads, tiles };
+  return { ask, reads: () => reads, tiles, warm };
 }
 
 describe("building checks off the main thread", () => {
@@ -89,7 +102,10 @@ describe("building checks off the main thread", () => {
   });
 
   it("keeps the event loop answering while a large check runs", async () => {
-    const { ask } = setup(20_000);
+    const { ask, warm } = setup(20_000);
+    // Building 20,000 buildings a tile takes the test itself a while; on a busy machine six of them read at once held
+    // the loop for most of a second, which is the test's work, not the check's.
+    warm();
     let gap = 0;
     let last = performance.now();
     const tick = setInterval(() => {
