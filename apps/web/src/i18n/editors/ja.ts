@@ -194,9 +194,12 @@ export const editorsJa = {
   "rail.edges.other": "ホーム {count}面",
   "rail.box": "躯体 {length} × {width}",
   "rail.platformLength": "ホーム長",
-  "rail.rotation": "回転",
+  "rail.bearing": "方位",
+  "rail.bearingHint":
+    "駅の向きの方位角：北から時計回り（0° 北、90° 東）。丸いハンドルをドラッグするか、[ と ] で 5° ずつ回転します（Shift: 15°）。",
+  "rail.alignToTrack": "線路に合わせる",
+  "rail.alignToTrack.none": "駅から {m} m 以内に向きを合わせられる他の線路がありません。",
   "rail.checking": "確認中…",
-  "rail.rotationHint": "東から反時計回り（0° 東、90° 北）：方位角 {bearing}°。",
   "rail.trackN": "線路 {id}",
   "rail.trackName": "線路名",
   "rail.singleTrack": "単線",
@@ -394,7 +397,7 @@ export const editorsJa = {
   "rail.single.remove": "この区間を削除",
   "rail.single.hint":
     "複線のうち、列車が両方向に使う1本の線路として造る部分です（狭い橋など）。両端の渡り線で2本の線路を結びます。区間は線路の端から渡り線1つ分の長さを空けます。",
-  "rail.hint.crossover": "複線をクリックして渡り線を配置します。",
+  "rail.hint.crossover": "複線をクリックして渡り線を置くか、線路をクリックしてから隣の線路をクリックします。",
   "rail.hint.signal": "線路をクリックして信号機を配置します。F で選択中の信号機の向きを反転します。",
   "rail.hint.changeover":
     "2つの鉄道システムの線路を意図的に接続する場所（例：トラムトレインの接続）をクリックして、システム切替点を設定します。",
@@ -418,7 +421,11 @@ export const editorsJa = {
   "rail.pick.start": "新しい系統の最初の駅をクリックしてください。",
   "rail.say.clickTrackSwitch": "線路をクリックして分岐器を配置します。",
   "rail.say.straightOnly": "カタログの分岐器は直線区間に配置します。直線部分をクリックしてください。",
-  "rail.say.doubleOnly": "渡り線は平行する2本の線路をつなぎます。複線を選んでください。",
+  "rail.say.crossoverPickOther": "次に渡る先の隣の線路をクリックしてください。",
+  "rail.say.crossoverNotParallel":
+    "ここでは 2 本の線路が平行ではありません。並んで走っている所をクリックしてください。",
+  "rail.say.crossoverTooClose":
+    "線路の間隔は {m} m です。この種類の分岐器 2 つで渡り線を作るには近すぎます。",
   "rail.swap.offer":
     "{track} は {mode} になりました。{mode} の既定の分岐（{element}）ではない分岐・渡り線: {count}。",
   "rail.swap.replace": "既定を使用",

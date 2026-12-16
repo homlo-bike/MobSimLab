@@ -212,10 +212,12 @@ export const editorsEs = {
   "rail.edges.other": "{count} bordes de andén",
   "rail.box": "cajón {length} × {width}",
   "rail.platformLength": "Longitud del andén",
-  "rail.rotation": "Rotación",
+  "rail.bearing": "Rumbo",
+  "rail.bearingHint":
+    "Rumbo de la estación según la brújula: en sentido horario desde el norte (0° norte, 90° este). Arrastra el asa redonda o pulsa [ y ] para girarla 5° (Mayús: 15°).",
+  "rail.alignToTrack": "Alinear con la vía",
+  "rail.alignToTrack.none": "No hay otra vía a menos de {m} m de la estación con la que alinearla.",
   "rail.checking": "comprobando…",
-  "rail.rotationHint":
-    "En sentido antihorario desde el este (0° este, 90° norte): rumbo de brújula {bearing}°.",
   "rail.trackN": "Vía {id}",
   "rail.trackName": "Nombre de la vía",
   "rail.singleTrack": "vía sencilla",
@@ -424,7 +426,8 @@ export const editorsEs = {
   "rail.single.remove": "Quitar este tramo",
   "rail.single.hint":
     "Parte de la vía doble construida como una sola vía que los trenes usan en ambos sentidos, como un puente estrecho. Un escape en cada extremo une las dos vías; el tramo deja la longitud de un escape libre hasta los extremos de la vía.",
-  "rail.hint.crossover": "Haz clic en una vía doble para colocar un escape.",
+  "rail.hint.crossover":
+    "Haz clic en una vía doble para colocar un escape, o haz clic en una vía y luego en la vía de al lado.",
   "rail.hint.signal": "Haz clic en una vía para colocar una señal. F gira la señal seleccionada.",
   "rail.hint.changeover":
     "Haz clic donde se unen a propósito vías de dos sistemas ferroviarios (por ejemplo, un enlace de tren-tranvía) para marcar un punto de cambio de sistema.",
@@ -449,7 +452,11 @@ export const editorsEs = {
   "rail.pick.start": "Haz clic en la primera estación de la nueva línea.",
   "rail.say.clickTrackSwitch": "Haz clic en una vía para colocar un desvío.",
   "rail.say.straightOnly": "Los desvíos del catálogo van en vía recta. Haz clic en un tramo recto.",
-  "rail.say.doubleOnly": "Los escapes unen dos vías paralelas. Elige una vía doble.",
+  "rail.say.crossoverPickOther": "Ahora haz clic en la vía de al lado a la que se cruza.",
+  "rail.say.crossoverNotParallel":
+    "Las dos vías no son paralelas aquí. Haz clic donde corren una junto a la otra.",
+  "rail.say.crossoverTooClose":
+    "Las vías están a {m} m: demasiado cerca para un escape con dos desvíos de este tipo.",
   "rail.swap.offer":
     "{track} ahora es {mode}. Desvíos y escapes de esta vía que no son el desvío predeterminado de {mode} ({element}): {count}.",
   "rail.swap.replace": "Usar predeterminado",

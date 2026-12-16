@@ -242,10 +242,12 @@ export const editorsPl = {
   "rail.edges.other": "{count} krawędzi peronowej",
   "rail.box": "konstrukcja {length} × {width}",
   "rail.platformLength": "Długość peronu",
-  "rail.rotation": "Obrót",
+  "rail.bearing": "Kierunek",
+  "rail.bearingHint":
+    "Kierunek stacji według kompasu: zgodnie z ruchem wskazówek zegara od północy (0° północ, 90° wschód). Przeciągnij okrągły uchwyt lub naciśnij [ i ], aby obrócić ją o 5° (Shift: 15°).",
+  "rail.alignToTrack": "Wyrównaj do toru",
+  "rail.alignToTrack.none": "Brak innego toru w promieniu {m} m od stacji, do którego można ją wyrównać.",
   "rail.checking": "sprawdzanie…",
-  "rail.rotationHint":
-    "Przeciwnie do ruchu wskazówek zegara od wschodu (0° wschód, 90° północ): kurs kompasowy {bearing}°.",
   "rail.trackN": "Tor {id}",
   "rail.trackName": "Nazwa toru",
   "rail.singleTrack": "Jednotorowa",
@@ -457,7 +459,8 @@ export const editorsPl = {
   "rail.single.remove": "Usuń ten odcinek",
   "rail.single.hint":
     "Część linii dwutorowej zbudowana jako jeden tor, z którego pociągi korzystają w obu kierunkach, np. wąski most. Przejazd na każdym końcu łączy oba tory; odcinek zachowuje długość przejazdu od końców toru.",
-  "rail.hint.crossover": "Kliknij tor dwutorowy, aby umieścić przejazd międzytorowy.",
+  "rail.hint.crossover":
+    "Kliknij tor dwutorowy, aby wstawić połączenie torów, albo kliknij tor, a potem tor obok.",
   "rail.hint.signal": "Kliknij tor, aby umieścić sygnalizator. F odwraca zaznaczony sygnalizator.",
   "rail.hint.changeover":
     "Kliknij tam, gdzie tory dwóch systemów kolejowych celowo się łączą (na przykład połączenie tramwaju dwusystemowego), aby oznaczyć punkt zmiany systemu.",
@@ -482,7 +485,10 @@ export const editorsPl = {
   "rail.pick.start": "Kliknij pierwszą stację nowego połączenia.",
   "rail.say.clickTrackSwitch": "Kliknij tor, aby umieścić rozjazd.",
   "rail.say.straightOnly": "Rozjazdy z katalogu leżą na prostym odcinku. Kliknij prostą część.",
-  "rail.say.doubleOnly": "Przejazd międzytorowy łączy dwa równoległe tory. Wybierz tor dwutorowy.",
+  "rail.say.crossoverPickOther": "Teraz kliknij tor obok, na który ma prowadzić połączenie.",
+  "rail.say.crossoverNotParallel": "Te dwa tory nie są tu równoległe. Kliknij tam, gdzie biegną obok siebie.",
+  "rail.say.crossoverTooClose":
+    "Tory są {m} m od siebie: za blisko na połączenie z dwóch rozjazdów tego rodzaju.",
   "rail.swap.offer":
     "{track} to teraz {mode}. Odgałęzienia i przejazdy międzytorowe na tym torze inne niż domyślne odgałęzienie dla {mode} ({element}): {count}.",
   "rail.swap.replace": "Użyj domyślnego",

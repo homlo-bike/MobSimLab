@@ -213,9 +213,12 @@ export const editorsFr = {
   "rail.edges.other": "{count} bords de quai",
   "rail.box": "boîte {length} × {width}",
   "rail.platformLength": "Longueur de quai",
-  "rail.rotation": "Rotation",
+  "rail.bearing": "Cap",
+  "rail.bearingHint":
+    "Cap de la station à la boussole : dans le sens horaire depuis le nord (0° nord, 90° est). Faites glisser la poignée ronde ou appuyez sur [ et ] pour la tourner de 5° (Maj : 15°).",
+  "rail.alignToTrack": "Aligner sur la voie",
+  "rail.alignToTrack.none": "Aucune autre voie à moins de {m} m de la station pour l'aligner.",
   "rail.checking": "vérification…",
-  "rail.rotationHint": "Dans le sens antihoraire depuis l’est (0° est, 90° nord) : cap boussole {bearing}°.",
   "rail.trackN": "Voie {id}",
   "rail.trackName": "Nom de la voie",
   "rail.singleTrack": "voie unique",
@@ -425,7 +428,8 @@ export const editorsFr = {
   "rail.single.remove": "Supprimer ce tronçon",
   "rail.single.hint":
     "Partie de la double voie construite en une seule voie que les trains empruntent dans les deux sens, comme un pont étroit. Une communication à chaque extrémité relie les deux voies ; le tronçon reste à une longueur de communication des extrémités de la voie.",
-  "rail.hint.crossover": "Cliquez sur une voie double pour placer une communication.",
+  "rail.hint.crossover":
+    "Cliquez sur une voie double pour placer une communication, ou cliquez sur une voie puis sur la voie voisine.",
   "rail.hint.signal": "Cliquez sur une voie pour placer un signal. F retourne le signal sélectionné.",
   "rail.hint.changeover":
     "Cliquez là où des voies de deux systèmes ferroviaires se rejoignent volontairement (par exemple un raccordement tram-train) pour marquer un point de changement de système.",
@@ -455,7 +459,11 @@ export const editorsFr = {
   "rail.say.clickTrackSwitch": "Cliquez sur une voie pour placer un aiguillage.",
   "rail.say.straightOnly":
     "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
-  "rail.say.doubleOnly": "Une communication relie deux voies parallèles. Choisissez une voie double.",
+  "rail.say.crossoverPickOther": "Cliquez maintenant sur la voie voisine vers laquelle passer.",
+  "rail.say.crossoverNotParallel":
+    "Les deux voies ne sont pas parallèles ici. Cliquez là où elles sont côte à côte.",
+  "rail.say.crossoverTooClose":
+    "Les voies sont à {m} m l'une de l'autre : trop proches pour une communication avec deux aiguillages de ce type.",
   "rail.swap.offer":
     "Système de {track} : {mode}. Aiguillages et communications de cette voie qui ne sont pas l'aiguillage par défaut en {mode} ({element}) : {count}.",
   "rail.swap.replace": "Utiliser le défaut",

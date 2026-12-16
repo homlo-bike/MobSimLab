@@ -191,10 +191,12 @@ export const editorsIg = {
   "rail.edges.other": "nsọtụ ikpo okwu {count}",
   "rail.box": "igbe {length} × {width}",
   "rail.platformLength": "Ogologo ikpo okwu",
-  "rail.rotation": "Ntụgharị",
+  "rail.bearing": "Ntụziaka",
+  "rail.bearingHint":
+    "Ntụziaka kompas nke ọdụ: n'ụzọ elekere site n'ugwu (0° ugwu, 90° ọwụwa anyanwụ). Dọrọ njide gburugburu ma ọ bụ pịa [ na ] iji tụgharịa ya 5° (Shift: 15°).",
+  "rail.alignToTrack": "Hazie ya na ụzọ",
+  "rail.alignToTrack.none": "Enweghị ụzọ ọzọ n'ime {m} m nke ọdụ iji hazie ya.",
   "rail.checking": "na-enyocha…",
-  "rail.rotationHint":
-    "N'akụkụ megidere elekere site n'ọwụwa anyanwụ (0° ọwụwa anyanwụ, 90° ugwu): ntụzịaka kompas {bearing}°.",
   "rail.trackN": "Ụzọ ígwè {id}",
   "rail.trackName": "Aha ụzọ ígwè",
   "rail.singleTrack": "otu ụzọ ígwè",
@@ -392,7 +394,7 @@ export const editorsIg = {
   "rail.single.remove": "Wepụ akụkụ a",
   "rail.single.hint":
     "Akụkụ nke ụzọ ụgbọ oloko abụọ a rụrụ dị ka otu ụzọ nke ụgbọ oloko na-eji n'akụkụ abụọ, dị ka àkwà mmiri dị warara. Ihe ngafe n'isi ọ bụla na-ejikọ ụzọ abụọ ahụ; akụkụ a na-anọ ogologo otu ihe ngafe site na nsọtụ ụzọ ahụ.",
-  "rail.hint.crossover": "Pịa ụzọ ígwè abụọ iji tinye ngafe.",
+  "rail.hint.crossover": "Pịa ụzọ abụọ iji tinye ụzọ ngafe, ma ọ bụ pịa otu ụzọ ma pịa ụzọ dị n'akụkụ ya.",
   "rail.hint.signal": "Pịa ụzọ ígwè iji tinye akara. F na-atụgharị akara a họpụtara.",
   "rail.hint.changeover":
     "Pịa ebe ụzọ ígwè nke usoro ụzọ ụgbọ oloko abụọ na-ejikọ n'ebumnuche (dịka njikọ tram na ụgbọ oloko) iji kaa ebe mgbanwe usoro akara.",
@@ -416,7 +418,10 @@ export const editorsIg = {
   "rail.pick.start": "Pịa ọdụ mbụ nke ahịrị ọhụrụ ahụ.",
   "rail.say.clickTrackSwitch": "Pịa ụzọ ígwè iji tinye ihe ntụgharị.",
   "rail.say.straightOnly": "A na-etinye ihe ntụgharị katalọgụ n'ụzọ ígwè kwụ ọtọ. Pịa akụkụ kwụ ọtọ.",
-  "rail.say.doubleOnly": "Ngafe na-ejikọ ụzọ ígwè abụọ yitere. Họrọ ụzọ ígwè abụọ.",
+  "rail.say.crossoverPickOther": "Ugbu a pịa ụzọ dị n'akụkụ ịgafe na ya.",
+  "rail.say.crossoverNotParallel": "Ụzọ abụọ ahụ adịghị n'ahịrị otu ebe a. Pịa ebe ha na-aga n'akụkụ ibe ha.",
+  "rail.say.crossoverTooClose":
+    "Ụzọ ndị ahụ dị {m} m n'etiti: ha dị nso nke ukwuu maka ụzọ ngafe nwere ngbanwe abụọ ụdị a.",
   "rail.swap.offer":
     "{track} bụ ugbu a {mode}. Ihe ntụgharị na ngafe dị n'ụzọ ígwè a nke na-abụghị ihe ntụgharị ndabara nke {mode} ({element}): {count}.",
   "rail.swap.replace": "Jiri ndabara",

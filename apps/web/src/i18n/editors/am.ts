@@ -204,9 +204,12 @@ export const editorsAm = {
   "rail.edges.other": "{count} የመድረክ ጠርዞች",
   "rail.box": "ሳጥን {length} × {width}",
   "rail.platformLength": "የመድረክ ርዝመት",
-  "rail.rotation": "ማዞሪያ",
+  "rail.bearing": "አቅጣጫ",
+  "rail.bearingHint":
+    "የጣቢያው የኮምፓስ አቅጣጫ፦ ከሰሜን በሰዓት አቅጣጫ (0° ሰሜን፣ 90° ምሥራቅ)። ለማዞር ክብ መያዣውን ይጎትቱ ወይም [ እና ] ይጫኑ፣ 5° (Shift: 15°)።",
+  "rail.alignToTrack": "ከሐዲድ ጋር አሰልፍ",
+  "rail.alignToTrack.none": "ጣቢያውን የሚያሰልፉበት ሌላ ሐዲድ በ{m} ሜ ውስጥ የለም።",
   "rail.checking": "በመፈተሽ ላይ…",
-  "rail.rotationHint": "ከምሥራቅ በሰዓት አቅጣጫ ተቃራኒ (0° ምሥራቅ፣ 90° ሰሜን)፦ የኮምፓስ አቅጣጫ {bearing}°።",
   "rail.trackN": "ሐዲድ {id}",
   "rail.trackName": "የሐዲድ ስም",
   "rail.singleTrack": "ነጠላ ሐዲድ",
@@ -402,7 +405,7 @@ export const editorsAm = {
   "rail.single.remove": "ይህን ክፍል ያስወግዱ",
   "rail.single.hint":
     "ባቡሮች በሁለቱም አቅጣጫ የሚጠቀሙበት አንድ ሀዲድ ሆኖ የሚሠራ የድርብ ሀዲድ ክፍል፣ ለምሳሌ ጠባብ ድልድይ። በእያንዳንዱ ጫፍ ያለ መሻገሪያ ሁለቱን ሀዲዶች ያገናኛል፤ ክፍሉ ከሀዲዱ ጫፎች የአንድ መሻገሪያ ርዝመት ይርቃል።",
-  "rail.hint.crossover": "መሻገሪያ ለማስቀመጥ ድርብ ሐዲድ ጠቅ ያድርጉ።",
+  "rail.hint.crossover": "መሻገሪያ ለማስቀመጥ ድርብ ሐዲድ ላይ ጠቅ ያድርጉ፣ ወይም አንድ ሐዲድ ከዚያም ከጎኑ ያለውን ሐዲድ ጠቅ ያድርጉ።",
   "rail.hint.signal": "ምልክት ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ። F የተመረጠውን ምልክት ያዞራል።",
   "rail.hint.changeover":
     "የሁለት የባቡር ስርዓቶች ሐዲዶች ሆን ተብሎ የሚገናኙበትን ቦታ (ለምሳሌ የትራም-ባቡር ማገናኛ) ጠቅ በማድረግ የስርዓት መለወጫ ነጥብ ያስቀምጡ።",
@@ -426,7 +429,9 @@ export const editorsAm = {
   "rail.pick.start": "የአዲሱን መስመር የመጀመሪያ ጣቢያ ጠቅ ያድርጉ።",
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
   "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
-  "rail.say.doubleOnly": "መሻገሪያዎች ሁለት ትይዩ ሐዲዶችን ያገናኛሉ። ድርብ ሐዲድ ይምረጡ።",
+  "rail.say.crossoverPickOther": "አሁን የሚሻገሩበትን ከጎኑ ያለውን ሐዲድ ጠቅ ያድርጉ።",
+  "rail.say.crossoverNotParallel": "ሁለቱ ሐዲዶች እዚህ ትይዩ አይደሉም። ጎን ለጎን በሚሄዱበት ቦታ ጠቅ ያድርጉ።",
+  "rail.say.crossoverTooClose": "ሐዲዶቹ {m} ሜ ይራራቃሉ፦ በዚህ ዓይነት ሁለት መቀየሪያዎች ለመሻገሪያ በጣም ቅርብ ናቸው።",
   "rail.swap.offer":
     "{track} አሁን {mode} ነው። በዚህ ሐዲድ ላይ የ{mode} ነባሪ መቀየሪያ ({element}) ያልሆኑ መቀየሪያዎችና መሻገሪያዎች: {count}።",
   "rail.swap.replace": "ነባሪውን ተጠቀም",

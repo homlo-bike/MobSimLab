@@ -211,9 +211,12 @@ export const editorsNl = {
   "rail.edges.other": "{count} perronranden",
   "rail.box": "bouwput {length} × {width}",
   "rail.platformLength": "Perronlengte",
-  "rail.rotation": "Draaiing",
+  "rail.bearing": "Koers",
+  "rail.bearingHint":
+    "Kompaskoers van de richting van het station: met de klok mee vanaf het noorden (0° noord, 90° oost). Sleep de ronde greep of druk op [ en ] om het 5° te draaien (Shift: 15°).",
+  "rail.alignToTrack": "Uitlijnen op spoor",
+  "rail.alignToTrack.none": "Geen ander spoor binnen {m} m van het station om het op uit te lijnen.",
   "rail.checking": "bezig met controleren…",
-  "rail.rotationHint": "Tegen de klok in vanaf het oosten (0° oost, 90° noord): kompaskoers {bearing}°.",
   "rail.trackN": "Spoor {id}",
   "rail.trackName": "Naam van het spoor",
   "rail.singleTrack": "enkelspoor",
@@ -421,7 +424,8 @@ export const editorsNl = {
   "rail.single.remove": "Dit stuk verwijderen",
   "rail.single.hint":
     "Deel van het dubbelspoor dat als één spoor wordt gebouwd dat treinen in beide richtingen gebruiken, zoals een smalle brug. Een overloopwissel aan elk einde verbindt de twee sporen; het stuk blijft een overlooplengte van de einden van het spoor.",
-  "rail.hint.crossover": "Klik op dubbelspoor om een overloopwissel te plaatsen.",
+  "rail.hint.crossover":
+    "Klik op een dubbelspoor om een overloopwissel te plaatsen, of klik op een spoor en daarna op het spoor ernaast.",
   "rail.hint.signal": "Klik op een spoor om een sein te plaatsen. F draait het gekozen sein om.",
   "rail.hint.changeover":
     "Klik waar sporen van twee spoorwegsystemen bewust op elkaar aansluiten (bijvoorbeeld een tramtreinverbinding) om een systeemwisselpunt te markeren.",
@@ -447,7 +451,11 @@ export const editorsNl = {
   "rail.pick.start": "Klik op het eerste station van de nieuwe lijn.",
   "rail.say.clickTrackSwitch": "Klik op een spoor om een wissel te plaatsen.",
   "rail.say.straightOnly": "Cataloguswissels liggen op recht spoor. Klik op een recht stuk.",
-  "rail.say.doubleOnly": "Overloopwissels verbinden twee evenwijdige sporen. Kies dubbelspoor.",
+  "rail.say.crossoverPickOther": "Klik nu op het spoor ernaast om naar over te steken.",
+  "rail.say.crossoverNotParallel":
+    "De twee sporen lopen hier niet evenwijdig. Klik waar ze naast elkaar liggen.",
+  "rail.say.crossoverTooClose":
+    "De sporen liggen {m} m uit elkaar: te dicht voor een overloopwissel met twee wissels van deze soort.",
   "rail.swap.offer":
     "{track} is nu {mode}. Wissels en overloopwissels op dit spoor die niet de standaardwissel voor {mode} ({element}) zijn: {count}.",
   "rail.swap.replace": "Standaard gebruiken",

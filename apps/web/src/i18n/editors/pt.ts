@@ -210,10 +210,12 @@ export const editorsPt = {
   "rail.edges.other": "{count} bordas de plataforma",
   "rail.box": "caixa {length} × {width}",
   "rail.platformLength": "Comprimento da plataforma",
-  "rail.rotation": "Rotação",
+  "rail.bearing": "Rumo",
+  "rail.bearingHint":
+    "Rumo da estação segundo a bússola: no sentido horário a partir do norte (0° norte, 90° leste). Arraste a pega redonda ou prima [ e ] para a rodar 5° (Shift: 15°).",
+  "rail.alignToTrack": "Alinhar com a via",
+  "rail.alignToTrack.none": "Nenhuma outra via a menos de {m} m da estação para a alinhar.",
   "rail.checking": "a verificar…",
-  "rail.rotationHint":
-    "No sentido anti-horário a partir do leste (0° leste, 90° norte): rumo de bússola {bearing}°.",
   "rail.trackN": "Via {id}",
   "rail.trackName": "Nome da via",
   "rail.singleTrack": "via singela",
@@ -420,7 +422,8 @@ export const editorsPt = {
   "rail.single.remove": "Remover este trecho",
   "rail.single.hint":
     "Parte da via dupla construída como uma só via que os comboios usam nos dois sentidos, como uma ponte estreita. Uma comunicação em cada extremo liga as duas vias; o trecho fica a um comprimento de comunicação das pontas da via.",
-  "rail.hint.crossover": "Clique em uma via dupla para colocar um travessão.",
+  "rail.hint.crossover":
+    "Clique numa via dupla para colocar uma comunicação, ou clique numa via e depois na via ao lado.",
   "rail.hint.signal": "Clique em uma via para colocar um sinal. F inverte o sentido do sinal selecionado.",
   "rail.hint.changeover":
     "Clique onde vias de dois sistemas ferroviários se ligam de propósito (por exemplo, uma ligação tram-train) para marcar um ponto de mudança de sistema.",
@@ -446,7 +449,10 @@ export const editorsPt = {
   "rail.pick.start": "Clique na primeira estação da nova linha.",
   "rail.say.clickTrackSwitch": "Clique em uma via para colocar um AMV.",
   "rail.say.straightOnly": "Os AMVs do catálogo ficam em via reta. Clique em um trecho reto.",
-  "rail.say.doubleOnly": "Travessões ligam duas vias paralelas. Escolha uma via dupla.",
+  "rail.say.crossoverPickOther": "Agora clique na via ao lado para onde se passa.",
+  "rail.say.crossoverNotParallel": "As duas vias não são paralelas aqui. Clique onde correm lado a lado.",
+  "rail.say.crossoverTooClose":
+    "As vias estão a {m} m: demasiado próximas para uma comunicação com dois aparelhos de mudança deste tipo.",
   "rail.swap.offer":
     "{track} agora é {mode}. AMVs e travessões nesta via que não são o AMV padrão de {mode} ({element}): {count}.",
   "rail.swap.replace": "Usar predefinição",

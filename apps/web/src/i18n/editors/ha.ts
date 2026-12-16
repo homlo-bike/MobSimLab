@@ -209,9 +209,12 @@ export const editorsHa = {
   "rail.edges.other": "gefunan dandamali {count}",
   "rail.box": "akwati {length} × {width}",
   "rail.platformLength": "Tsawon dandamali",
-  "rail.rotation": "Juyawa",
+  "rail.bearing": "Alkibla",
+  "rail.bearingHint":
+    "Alkiblar tashar bisa kamfas: daga arewa bisa tafiyar agogo (0° arewa, 90° gabas). Ja hannun mai zagaye ko danna [ da ] don juya shi da 5° (Shift: 15°).",
+  "rail.alignToTrack": "Daidaita da hanya",
+  "rail.alignToTrack.none": "Babu wata hanya a cikin mita {m} daga tashar da za a daidaita ta da ita.",
   "rail.checking": "ana dubawa…",
-  "rail.rotationHint": "Akasin agogo daga gabas (0° gabas, 90° arewa): alƙiblar kamfas {bearing}°.",
   "rail.trackN": "Dogo {id}",
   "rail.trackName": "Sunan dogo",
   "rail.singleTrack": "dogo ɗaya",
@@ -413,7 +416,7 @@ export const editorsHa = {
   "rail.single.remove": "Cire wannan sashe",
   "rail.single.hint":
     "Wani ɓangare na layin dogo biyu da aka gina a matsayin layi ɗaya da jiragen ƙasa ke amfani da shi a hanyoyi biyu, kamar ƙunƙuntar gada. Mahaɗin ketarewa a kowane ƙarshe yana haɗa layukan biyu; sashen yana nisa da ƙarshen layin da tsawon mahaɗin ketarewa ɗaya.",
-  "rail.hint.crossover": "Danna dogo biyu don sanya mahaɗar dogo.",
+  "rail.hint.crossover": "Danna kan hanya biyu don saka mahaɗa, ko danna hanya sannan hanyar da ke gefenta.",
   "rail.hint.signal": "Danna dogo don sanya alama. F yana juya alamar da aka zaɓa.",
   "rail.hint.changeover":
     "Danna inda dogayen tsare-tsaren layin dogo biyu ke haɗuwa da gangan (misali mahaɗar tram da jirgin ƙasa) don sanya wurin sauya tsari.",
@@ -437,7 +440,11 @@ export const editorsHa = {
   "rail.pick.start": "Danna tasha ta farko ta sabon layi.",
   "rail.say.clickTrackSwitch": "Danna dogo don sanya makunni.",
   "rail.say.straightOnly": "Ana sanya makunnan kundin a kan miƙaƙƙen dogo. Danna miƙaƙƙen sashe.",
-  "rail.say.doubleOnly": "Mahaɗar dogo suna haɗa dogo biyu masu layi ɗaya. Zaɓi dogo biyu.",
+  "rail.say.crossoverPickOther": "Yanzu danna hanyar da ke gefe da za a tsallaka zuwa gare ta.",
+  "rail.say.crossoverNotParallel":
+    "Hanyoyin biyu ba su yi daidai a nan ba. Danna inda suke tafiya gefe da gefe.",
+  "rail.say.crossoverTooClose":
+    "Tazarar hanyoyin mita {m} ce: sun yi kusa sosai don mahaɗa da sauya hanya biyu na wannan iri.",
   "rail.swap.offer":
     "{track} yanzu {mode} ne. Makunni da mahaɗar dogo a kan wannan dogo waɗanda ba makunnin tsoho na {mode} ({element}) ba: {count}.",
   "rail.swap.replace": "Yi amfani da tsoho",

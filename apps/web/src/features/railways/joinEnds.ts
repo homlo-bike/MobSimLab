@@ -211,14 +211,15 @@ interface Branch {
  * mode's default, shortened where they would overlap ({@link fitTurnouts}); two at one place are marked for the
  * planner to check, as an OSM three-way switch is. Ends of different kinds that meet stay as they are (the engine
  * runs trains through ends that meet in line).
- * Inputs: the drawing, the engine (builds the drawing; its turnouts are the design's), and the tracks whose ends to join
- * (null: all). Output, once built: the new drawing, the ids that replaced the tracks given (a joined track keeps one id), and
+ * Inputs: the drawing, the engine (builds the drawing; its turnouts are the design's), the tracks whose ends to join
+ * (null: all), and the engine's last full build of this drawing when the caller has it (null: it is built). Output, once built: the new drawing, the ids that replaced the tracks given (a joined track keeps one id), and
  * what was made.
  */
 export async function joinEnds(
   doc: Network,
   e: JoinEngine,
   tracks: readonly number[] | null = null,
+  known: RailView | null = null,
 ): Promise<{ doc: Network; made: JoinMade; ids: number[] }> {
   const wanted = tracks ? new Set(tracks) : null;
   let d = doc;
@@ -234,7 +235,9 @@ export async function joinEnds(
     if (!v) throw new Error("the railway could not be built to join its track ends");
     return v;
   };
-  const view0 = await built(d);
+  // The editor's last full build of this very drawing, when it has one, is not built again (the button waited
+  // for two builds of the whole network one after the other: Damascus, Hijaz).
+  const view0 = known ?? (await built(d));
   // The design's turnout for a mode, and its catalogue.
   const turnoutFor = (m: RailMode) => view0.modes[m]?.params.default_turnout || view0.params.default_turnout;
   const turnoutsFor = (m: RailMode): readonly TurnoutOption[] => view0.modes[m]?.turnouts ?? view0.turnouts;
@@ -328,7 +331,8 @@ export async function joinEnds(
   }
 
   // Step 2: ends on other tracks, and the branches of step 1, leave their track by a switch.
-  const view = await built(d);
+  // Nothing joined in step 1: the drawing is the one built.
+  const view = d === doc ? view0 : await built(d);
   const at = anchorAt(view);
   const centres = new Map<number, { pts: P[]; box: [number, number, number, number] }>();
   const centre = (id: number) => {

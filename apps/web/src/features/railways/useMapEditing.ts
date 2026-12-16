@@ -15,6 +15,7 @@ import {
   fallbackStationName,
   insertPoint,
   kindOf,
+  newTrack,
   pickElement,
   type LeadRule,
   type LocalConnection,
@@ -39,12 +40,13 @@ import { updateLine } from "./serviceLines";
 import { facingStart } from "./connectionPick";
 import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
-import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track } from "./types";
+import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track, TrackHit } from "./types";
 import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
 import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
 import { type SideHit, sideTrackAt, turnoutToward } from "./turnoutFollow";
+import { crossoverBetween } from "./crossoverLink";
 
 /** How far a split may move from the click to a straight, level stretch, m. */
 const SPLIT_SEARCH_M = 300;
@@ -190,6 +192,76 @@ export function useMapEditing({
       snapped = null;
       snapAsked++;
     };
+    // The first of two separate tracks clicked for a crossover between them: where, and its straight stretch.
+    let crossFrom: { track: number; s: number; straight: [number, number] } | null = null;
+    // A crossover between two separate tracks side by side: a turnout on each and a short track between them.
+    const crossBetween = (from: NonNullable<typeof crossFrom>, to: TrackHit, element: string) => {
+      const now = latest.current;
+      const e = engine.current;
+      if (!now.doc || !now.view || !e) return;
+      const origin = now.doc.origin;
+      const g = (id: number) => now.view!.tracks.find((x) => x.id === id);
+      const ga = g(from.track);
+      const gb = g(to.track);
+      const ta = now.doc.tracks.find((t) => t.id === from.track);
+      const turnout = (now.view.modes[ga?.mode ?? now.doc.mode]?.turnouts ?? now.view.turnouts).find(
+        (x) => x.id === element,
+      );
+      const a = turnout?.length_a_m;
+      const n = turnout?.crossing_ratio_n;
+      if (!ga || !gb || !ta || !a || !n) return say(tNow("rail.say.clickTrackSwitch"));
+      const within = (st: [number, number] | null | undefined, length: number): [number, number] => [
+        Math.max(0, st?.[0] ?? 0),
+        Math.min(length, st?.[1] ?? length),
+      ];
+      const plan = crossoverBetween(
+        ga.centre.map((p) => e.toLocal(origin, p)),
+        from.s,
+        within(from.straight, ga.length_m),
+        gb.centre.map((p) => e.toLocal(origin, p)),
+        within(to.straight_m, gb.length_m),
+        { a, b: Math.max(0, (turnout.total_length_m ?? 2 * a) - a), n },
+      );
+      if (!plan.ok) {
+        if (plan.why === "notParallel") return say(tNow("rail.say.crossoverNotParallel"));
+        if (plan.why === "tooClose")
+          return say(tNow("rail.say.crossoverTooClose", { m: Math.round(plan.spacing * 10) / 10 }));
+        return say(tNow("rail.say.crossoverNoRoom", { need: plan.need, have: plan.have }));
+      }
+      crossFrom = null;
+      const [d1, ia] = addSwitch(now.doc, {
+        kind: "turnout",
+        track: from.track,
+        s: plan.a.s,
+        element,
+        side: plan.a.side,
+      });
+      const [d2, ib] = addSwitch(
+        update(d1, "switches", ia, (x) => ({ ...x, direction: plan.a.direction })),
+        {
+          kind: "turnout",
+          track: to.track,
+          s: plan.b.s,
+          element,
+          side: plan.b.side,
+        },
+      );
+      const d = update(d2, "switches", ib, (x) => ({ ...x, direction: plan.b.direction }));
+      // The branches lie on one straight line: the shortest leads keep the track between them straight.
+      const link = {
+        ...newTrack(
+          d,
+          { type: "switch", switch: ia, leg: 0 },
+          { tracks: 1, level: ta.level, power: ta.power, use: ta.use },
+        ),
+        end: { type: "switch", switch: ib, leg: 0 } as const,
+        bed: ta.bed,
+        lead_start_m: 1,
+        lead_end_m: 1,
+      };
+      setDoc({ ...d, tracks: [...d.tracks, link] });
+      setSel({ id: link.id });
+    };
     // Places a turnout or crossover on the track under a click, and starts a turnout's branch.
     const placeSwitch = (e: RailEditorEngine, ll: LonLat, crossover: boolean) => {
       const params = latest.current.view?.params;
@@ -213,8 +285,18 @@ export function useMapEditing({
             catalogue?.params.default_turnout ??
             params?.default_turnout ??
             "";
+          if (crossover && hit.tracks === 1) {
+            // Two separate tracks: the first click picks one, the second the one beside it.
+            if (!crossFrom || crossFrom.track === hit.track) {
+              crossFrom = { track: hit.track, s: hit.s, straight: hit.straight_m ?? [hit.s, hit.s] };
+              const text = tNow("rail.say.crossoverPickOther");
+              flashAt(ll, text);
+              return say(text);
+            }
+            return crossBetween(crossFrom, hit, element);
+          }
           if (crossover) {
-            if (hit.tracks !== 2) return say(tNow("rail.say.doubleOnly"));
+            crossFrom = null;
             const t = (catalogue?.turnouts ?? now.view?.turnouts)?.find((x) => x.id === element);
             const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
             // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
@@ -598,6 +680,8 @@ export function useMapEditing({
     const onMove = (ev: MapMouseEvent) => {
       const s = latest.current;
       const e = engine.current;
+      // A crossover's first track is forgotten once another tool is taken.
+      if (s.tool !== "crossover") crossFrom = null;
       if (!e || !s.doc) return;
       const ll: LonLat = [ev.lngLat.lng, ev.lngLat.lat];
       const dr = dragging.current;

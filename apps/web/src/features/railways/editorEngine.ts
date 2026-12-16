@@ -133,8 +133,11 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     quick: boolean;
     done: (v: Promise<RailView | null>) => void;
   } | null = null;
-  /** The last build sent, by its fingerprint: the same drawing on the same inputs is not built twice in a row. */
-  let sent: { key: string; view: Promise<RailView | null> } | null = null;
+  /**
+   * The last build sent, by what it was built from: the same drawing on the same inputs is not built twice in a
+   * row. Compared as text, not by a fingerprint: hashing the whole drawing on every drag step cost the page time.
+   */
+  let sent: { what: string; view: Promise<RailView | null> } | null = null;
   /** Builds sent and not answered yet. */
   let building = 0;
   /** The page's layers follow the builds in their order. */
@@ -151,16 +154,16 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       waiting.set(id, { resolve, reject });
       worker.postMessage({ id, ...call });
     });
-  const buildKey = (doc: string, draft: number, quick: boolean) =>
-    hashText(`${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`);
+  const buildText = (doc: string, draft: number, quick: boolean) =>
+    `${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`;
   const sendBuild = (doc: string, draft: number, quick = false): Promise<RailView | null> => {
-    const key = buildKey(doc, draft, quick);
+    const what = buildText(doc, draft, quick);
     building++;
     const answered = post({ method: "build", args: [doc, draft, quick] })
       .then((a) => {
         // The engine's last build from now on, also for what is asked before the page has drawn it. A quick
         // build is no build a publication is kept for.
-        if (!("error" in a)) built = quick ? "" : key;
+        if (!("error" in a)) built = quick ? "" : hashText(what);
         return a;
       })
       .finally(() => {
@@ -175,7 +178,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       return { ...(JSON.parse(b.rest) as RailView), layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     drawn = view.catch(() => undefined);
-    sent = { key, view };
+    sent = { what, view };
     return view;
   };
   function sendHeld() {
@@ -208,7 +211,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       const d = JSON.stringify(doc);
       const quick = !must && !!quickAsked;
       // One click can ask for the same build twice (the drawing and what is shown of it change in turn).
-      if (!held && sent?.key === buildKey(d, draft ?? 0, quick)) return sent.view;
+      if (!held && sent?.what === buildText(d, draft ?? 0, quick)) return sent.view;
       if (must || !building) {
         sendHeld();
         return sendBuild(d, draft ?? 0, quick);

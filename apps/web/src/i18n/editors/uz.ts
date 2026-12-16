@@ -212,9 +212,12 @@ export const editorsUz = {
   "rail.edges.other": "{count} ta platforma qirrasi",
   "rail.box": "Quti {length} × {width}",
   "rail.platformLength": "Platforma uzunligi",
-  "rail.rotation": "Burilish",
+  "rail.bearing": "Yoʻnalish",
+  "rail.bearingHint":
+    "Bekat yoʻnalishining kompas azimuti: shimoldan soat yoʻnalishida (0° shimol, 90° sharq). Burish uchun dumaloq dastani torting yoki [ va ] ni bosing, 5° (Shift: 15°).",
+  "rail.alignToTrack": "Yoʻlga tekislash",
+  "rail.alignToTrack.none": "Bekatdan {m} m ichida tekislash uchun boshqa yoʻl yoʻq.",
   "rail.checking": "tekshirilmoqda…",
-  "rail.rotationHint": "Sharqdan soat miliga teskari (0° sharq, 90° shimol): kompas yoʻnalishi {bearing}°.",
   "rail.trackN": "Yoʻl {id}",
   "rail.trackName": "Yoʻl nomi",
   "rail.singleTrack": "Bir yoʻlli",
@@ -419,7 +422,8 @@ export const editorsUz = {
   "rail.single.remove": "Bu uchastkani olib tashlash",
   "rail.single.hint":
     "Ikki yo'lli liniyaning poyezdlar ikki yo'nalishda foydalanadigan bitta yo'l sifatida quriladigan qismi, masalan, tor ko'prik. Har bir uchidagi o'tish strelkasi ikki yo'lni bog'laydi; uchastka yo'l uchlaridan bitta o'tish uzunligicha uzoqda turadi.",
-  "rail.hint.crossover": "Oʻtish yoʻlini qoʻyish uchun ikki yoʻlli liniyani bosing.",
+  "rail.hint.crossover":
+    "Oʻtish yoʻli qoʻyish uchun ikki yoʻlli qismni bosing yoki bir yoʻlni, soʻng uning yonidagi yoʻlni bosing.",
   "rail.hint.signal": "Svetofor qoʻyish uchun yoʻlni bosing. F tanlangan svetoforni buradi.",
   "rail.hint.changeover":
     "Ikki temir yoʻl tizimining yoʻllari ataylab ulanadigan joyni (masalan, tramvay-poyezd ulanishi) bosib, tizim almashinuvi nuqtasini belgilang.",
@@ -446,7 +450,10 @@ export const editorsUz = {
   "rail.pick.start": "Yangi liniyaning birinchi stansiyasini bosing.",
   "rail.say.clickTrackSwitch": "Strelka qoʻyish uchun yoʻlni bosing.",
   "rail.say.straightOnly": "Katalog strelkalari toʻgʻri yoʻlga qoʻyiladi. Toʻgʻri qismni bosing.",
-  "rail.say.doubleOnly": "Oʻtish yoʻli ikki parallel yoʻlni bogʻlaydi. Ikki yoʻlli liniyani tanlang.",
+  "rail.say.crossoverPickOther": "Endi oʻtiladigan yondagi yoʻlni bosing.",
+  "rail.say.crossoverNotParallel": "Bu ikki yoʻl bu yerda parallel emas. Yonma-yon yotgan joyni bosing.",
+  "rail.say.crossoverTooClose":
+    "Yoʻllar orasi {m} m: bu turdagi ikki strelkali oʻtish yoʻli uchun juda yaqin.",
   "rail.swap.offer":
     "{track} endi {mode}. Bu yoʻldagi {mode} uchun standart strelkali oʻtkazgich ({element}) boʻlmagan strelkali oʻtkazgichlar va oʻtish yoʻllari: {count}.",
   "rail.swap.replace": "Standartni ishlatish",

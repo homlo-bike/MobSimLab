@@ -1643,16 +1643,24 @@ describe("Railway editor", () => {
     expect(onDocChange).toHaveBeenLastCalledWith(expect.objectContaining({ origin: ORIGIN }));
   });
 
-  it("wraps a negative station rotation instead of setting it to 0°", async () => {
-    const { handlers } = await opened();
+  it("shows a station's direction as a compass bearing and wraps a negative one instead of setting it to 0°", async () => {
+    const onDocChange = vi.fn();
+    const { handlers } = await opened({ onDocChange });
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
-    const field = (await screen.findByRole("spinbutton", { name: "Rotation" })) as HTMLInputElement;
-    fireEvent.change(field, { target: { value: "-139" } });
+    const field = (await screen.findByRole("spinbutton", { name: "Bearing" })) as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "-131" } });
     // A number that needs wrapping is taken when the field is left, not under the cursor.
     fireEvent.blur(field);
-    await waitFor(() => expect(field.value).toBe("221"));
-    // It says it is not a compass bearing, and gives the bearing (221° counter-clockwise from east is 229°).
-    expect(screen.getByText(/Counter-clockwise from east.*compass bearing of 229°/)).toBeTruthy();
+    await waitFor(() => expect(field.value).toBe("229"));
+    // A bearing of 229° (clockwise from north) is stored as 221° counter-clockwise from east.
+    await waitFor(() =>
+      expect(onDocChange).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          stations: expect.arrayContaining([expect.objectContaining({ rotation_deg: 221 })]),
+        }),
+      ),
+    );
+    expect(screen.getByText(/clockwise from north/)).toBeTruthy();
   });
 
   it("changes the level of the next points with + and − after the first point too", async () => {
@@ -1738,7 +1746,7 @@ describe("Railway editor", () => {
     const { handlers } = await opened();
     markers.length = 0;
     act(() => handlers.get("click")!({ lngLat: { lng: ORIGIN[0], lat: ORIGIN[1] }, point: { x: 0, y: 0 } }));
-    const rotation = () => (screen.getByRole("spinbutton", { name: "Rotation" }) as HTMLInputElement).value;
+    const rotation = () => (screen.getByRole("spinbutton", { name: "Bearing" }) as HTMLInputElement).value;
     await waitFor(() => expect(markers.some((m) => m.draggable && !m.removed)).toBe(true));
     const handle = markers.find((m) => m.draggable && !m.removed)!;
     const seen: string[] = [];
@@ -1770,11 +1778,12 @@ describe("Railway editor", () => {
     await waitFor(() => expect(num("Side platforms").value).toBe("0"));
     fireEvent.change(num("Island platforms"), { target: { value: "0" } });
     await waitFor(() => expect(num("Side platforms").value).toBe("1"));
-    const before = Number(num("Rotation").value);
+    // ] turns the bearing clockwise, [ back (Shift: 15°).
+    const before = Number(num("Bearing").value);
     fireEvent.keyDown(window, { key: "]" });
-    await waitFor(() => expect(Number(num("Rotation").value)).toBe((before + 5) % 360));
+    await waitFor(() => expect(Number(num("Bearing").value)).toBe((before + 5) % 360));
     fireEvent.keyDown(window, { key: "{", shiftKey: true });
-    await waitFor(() => expect(Number(num("Rotation").value)).toBe((before + 350) % 360));
+    await waitFor(() => expect(Number(num("Bearing").value)).toBe((before + 350) % 360));
   });
 
   it("stays in the track tool after drawing a track", async () => {
@@ -2709,6 +2718,77 @@ describe("Railway editor", () => {
     await waitFor(() => expect(doc().switches[1]).toMatchObject({ track: 10, side: 1, direction: 1 }));
     act(() => handlers.get("mousemove")!(at([low[0] + 200 / 70_000, low[1] - 300 / 111_000])));
     await waitFor(() => expect(doc().switches[1]).toMatchObject({ track: 10, side: -1, direction: -1 }));
+  });
+
+  it("places a crossover between two separate tracks side by side: a turnout on each and a track between", async () => {
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const base = emptyNetwork("regional_rail", ORIGIN);
+    // Damascus, Hijaz: two tracks drawn eastwards, 5 m apart, each its own track.
+    const line = (id: number, y: number) => ({
+      ...newTrack(base, { type: "free", x: 0, y }, opts),
+      id,
+      end: { type: "free" as const, x: 1500, y },
+    });
+    const saved: Network = { ...base, tracks: [line(10, 0), line(11, 5)] };
+    const eng = await loadRailEngine();
+    const built = eng.build(saved, null);
+    const centreOf = (id: number) => built.tracks.find((t) => t.id === id)!.centre;
+    eng.dispose();
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      withConsole(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          onDocChange={onDocChange}
+        />,
+      ),
+    );
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const click = (ll: [number, number]) =>
+      act(() =>
+        handlers.get("click")!({
+          lngLat: { lng: ll[0], lat: ll[1] },
+          point: project(ll),
+          originalEvent: { detail: 1 },
+        }),
+      );
+    const doc = () => onDocChange.mock.lastCall?.[0] as Network | undefined;
+    const mid = (id: number) => {
+      const c = centreOf(id);
+      return c[Math.floor(c.length / 2)]!;
+    };
+    // Once the drawing is built and shown (its open ends are warnings).
+    await screen.findByText(/\d+ warnings?/);
+    fireEvent.keyDown(window, { key: "x" });
+    click(mid(10));
+    await waitFor(() => expect(consoleText()).toMatch(/Now click the track beside it/));
+    click(mid(11));
+    await waitFor(() => expect(doc()?.switches).toHaveLength(2));
+    const [a, b] = doc()!.switches;
+    // The first faces east and leaves to the north (left); the second faces back west and leaves to the south,
+    // which is its right.
+    expect(a).toMatchObject({ kind: "turnout", track: 10, side: 1, direction: 1 });
+    expect(b).toMatchObject({ kind: "turnout", track: 11, side: -1, direction: -1 });
+    expect(b!.s).toBeGreaterThan(a!.s);
+    const link = doc()!.tracks[2]!;
+    expect(link.start).toEqual({ type: "switch", switch: a!.id, leg: 0 });
+    expect(link.end).toEqual({ type: "switch", switch: b!.id, leg: 0 });
+    // It is built without errors: the two branches line up, and the track between them is straight.
+    const check = await loadRailEngine();
+    const v = check.build(doc()!, null);
+    check.dispose();
+    expect(v.issues.filter((i) => i.severity === "error").map((i) => i.text)).toEqual([]);
+    expect(v.issues.filter((i) => i.ref_id === link.id).map((i) => i.text)).toEqual([]);
   });
 
   it("keeps the console's checks of the drawing while a track is drawn (B098)", async () => {

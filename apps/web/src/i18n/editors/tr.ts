@@ -195,9 +195,12 @@ export const editorsTr = {
   "rail.edges.other": "{count} peron kenarı",
   "rail.box": "yapı {length} × {width}",
   "rail.platformLength": "Peron uzunluğu",
-  "rail.rotation": "Döndürme",
+  "rail.bearing": "Yön",
+  "rail.bearingHint":
+    "İstasyonun pusula yönü: kuzeyden saat yönünde (0° kuzey, 90° doğu). Döndürmek için yuvarlak tutamağı sürükleyin ya da [ ve ] tuşlarına basın, 5° (Shift: 15°).",
+  "rail.alignToTrack": "Hatta hizala",
+  "rail.alignToTrack.none": "İstasyonun {m} m yakınında hizalanacak başka hat yok.",
   "rail.checking": "denetleniyor…",
-  "rail.rotationHint": "Doğudan saat yönünün tersine (0° doğu, 90° kuzey): pusula yönü {bearing}°.",
   "rail.trackN": "Ray {id}",
   "rail.trackName": "Ray adı",
   "rail.singleTrack": "Tek hat",
@@ -400,7 +403,8 @@ export const editorsTr = {
   "rail.single.remove": "Bu kesimi kaldır",
   "rail.single.hint":
     "Çift hattın, trenlerin iki yönde kullandığı tek hat olarak yapılan kısmı; örneğin dar bir köprü. Her uçtaki bir makas bağlantısı iki hattı birleştirir; kesim hattın uçlarından bir makas bağlantısı uzunluğu uzak durur.",
-  "rail.hint.crossover": "Geçiş makası yerleştirmek için çift hatta tıklayın.",
+  "rail.hint.crossover":
+    "Makas geçişi koymak için çift hatta tıklayın ya da bir hatta, sonra yanındaki hatta tıklayın.",
   "rail.hint.signal": "Sinyal yerleştirmek için bir raya tıklayın. F seçili sinyalin yönünü çevirir.",
   "rail.hint.changeover":
     "İki demiryolu sisteminin hatlarının bilerek birleştiği yere (örneğin bir tram-tren bağlantısı) tıklayarak bir sistem geçiş noktası işaretleyin.",
@@ -426,7 +430,9 @@ export const editorsTr = {
   "rail.pick.start": "Yeni seferin ilk istasyonuna tıklayın.",
   "rail.say.clickTrackSwitch": "Makas yerleştirmek için bir raya tıklayın.",
   "rail.say.straightOnly": "Katalog makasları düz bölüme oturur. Düz bir kısma tıklayın.",
-  "rail.say.doubleOnly": "Geçiş makası iki paralel rayı bağlar. Çift hat seçin.",
+  "rail.say.crossoverPickOther": "Şimdi geçilecek yandaki hatta tıklayın.",
+  "rail.say.crossoverNotParallel": "İki hat burada paralel değil. Yan yana gittikleri yere tıklayın.",
+  "rail.say.crossoverTooClose": "Hatlar arası {m} m: bu türden iki makasla geçiş için çok yakın.",
   "rail.swap.offer":
     "{track} artık {mode}. Bu hattaki, {mode} için varsayılan ayrılma ({element}) olmayan ayrılma ve geçiş makasları: {count}.",
   "rail.swap.replace": "Varsayılanı kullan",

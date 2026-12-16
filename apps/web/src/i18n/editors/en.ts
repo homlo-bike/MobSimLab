@@ -219,9 +219,12 @@ export const editorsEn = {
   "rail.edges.other": "{count} platform edges",
   "rail.box": "box {length} × {width}",
   "rail.platformLength": "Platform length",
-  "rail.rotation": "Rotation",
+  "rail.bearing": "Bearing",
+  "rail.bearingHint":
+    "Compass bearing of the station's direction: clockwise from north (0° north, 90° east). Drag the round handle, or press [ and ] to turn it by 5° (Shift: 15°).",
+  "rail.alignToTrack": "Align to track",
+  "rail.alignToTrack.none": "No other track within {m} m of the station to align it with.",
   "rail.checking": "checking…",
-  "rail.rotationHint": "Counter-clockwise from east (0° east, 90° north): a compass bearing of {bearing}°.",
   "rail.trackN": "Track {id}",
   "rail.trackName": "Track name",
   "rail.singleTrack": "single track",
@@ -431,7 +434,8 @@ export const editorsEn = {
   "rail.single.remove": "Remove this stretch",
   "rail.single.hint":
     "Part of the double track built as one track that trains use both ways, such as a narrow bridge. A crossover at each end joins the two tracks; the stretch keeps a crossover's length clear of the track's ends.",
-  "rail.hint.crossover": "Click on a double track to place a crossover.",
+  "rail.hint.crossover":
+    "Click on a double track to place a crossover, or click a track and then the track beside it.",
   "rail.hint.signal": "Click on a track to place a signal. F turns the selected signal round.",
   "rail.hint.changeover":
     "Click where tracks of two railway systems join on purpose (for example a tram-train link) to mark a system changeover point.",
@@ -456,7 +460,10 @@ export const editorsEn = {
   "rail.pick.start": "Click the first station of the new line.",
   "rail.say.clickTrackSwitch": "Click on a track to place a switch.",
   "rail.say.straightOnly": "Catalogue switches go on straight track. Click on a straight part.",
-  "rail.say.doubleOnly": "Crossovers join two parallel tracks. Pick a double track.",
+  "rail.say.crossoverPickOther": "Now click the track beside it to cross over to.",
+  "rail.say.crossoverNotParallel": "The two tracks are not parallel here. Click where they run side by side.",
+  "rail.say.crossoverTooClose":
+    "The tracks are {m} m apart: too close for two turnouts of this kind to cross over between them.",
   "rail.swap.offer":
     "{track} is now {mode}. Turnouts and crossovers on it that are not the {mode} default turnout ({element}): {count}.",
   "rail.swap.replace": "Use default",

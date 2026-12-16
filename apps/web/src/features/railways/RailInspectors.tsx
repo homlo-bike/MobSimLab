@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { cleanFeatures, STATION_FEATURES, SymbolPicker } from "../stations/features";
 import { useEngineText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
@@ -18,6 +19,7 @@ import {
   Segmented,
 } from "./panelControls";
 import type { RailPanelProps as Props } from "./railPanelTypes";
+import { ALIGN_NEAR_M, bearingOf, rotationAlongTrack, rotationOf } from "./stationAlign";
 import type { Network, Signal, SignalKind, Station, Switch } from "./types";
 
 const SIGNAL_KINDS: { id: SignalKind; label: MessageKey }[] = [
@@ -126,6 +128,28 @@ function NamePartners({ id, actions: a }: { id: number; actions: Props["actions"
   );
 }
 
+/** Purpose: the Align to track button, and why it did nothing when no track is near. */
+function AlignToTrack({ onAlign }: { onAlign: () => boolean }) {
+  const { t } = useI18n();
+  const [none, setNone] = useState(false);
+  return (
+    <div>
+      <button
+        type="button"
+        className="rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+        onClick={() => setNone(!onAlign())}
+      >
+        {t("rail.alignToTrack")}
+      </button>
+      {none && (
+        <p role="status" className="text-xs text-slate-600">
+          {t("rail.alignToTrack.none", { m: ALIGN_NEAR_M })}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function StationInspector({ st, doc, view, actions: a }: Props & { st: Station }) {
   const { t, tn } = useI18n();
   const sv = view.stations.find((s) => s.id === st.id);
@@ -221,19 +245,27 @@ export function StationInspector({ st, doc, view, actions: a }: Props & { st: St
           onChange={(v) => set((s) => ({ ...s, platform_length_m: v }))}
         />
       </Row>
-      <Row label={t("rail.rotation")}>
+      {/* A compass bearing, as on a map: the stored angle is counter-clockwise from east, and typed as a bearing
+          the station turned the wrong way (Syria test). */}
+      <Row label={t("rail.bearing")}>
         <Num
-          label={t("rail.rotation")}
+          label={t("rail.bearing")}
           unit="°"
           wrap={360}
-          value={st.rotation_deg}
-          onChange={(v) => set((s) => ({ ...s, rotation_deg: v }))}
+          value={bearingOf(st.rotation_deg)}
+          onChange={(v) => set((s) => ({ ...s, rotation_deg: rotationOf(v) }))}
         />
       </Row>
-      {/* A math angle, not a compass bearing: typed as a bearing the station turned 90° the wrong way (Syria test). */}
-      <p className="text-xs text-slate-600">
-        {t("rail.rotationHint", { bearing: Math.round((((90 - st.rotation_deg) % 360) + 360) % 360) })}
-      </p>
+      <p className="text-xs text-slate-600">{t("rail.bearingHint")}</p>
+      {a.local && (
+        <AlignToTrack
+          onAlign={() => {
+            const r = rotationAlongTrack(st, doc, view, a.local!);
+            if (r !== null) set((s) => ({ ...s, rotation_deg: r }));
+            return r !== null;
+          }}
+        />
+      )}
       <span className="text-slate-700">{t("station.features")}</span>
       <SymbolPicker
         options={STATION_FEATURES}
