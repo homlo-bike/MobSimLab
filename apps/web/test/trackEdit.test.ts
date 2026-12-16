@@ -86,6 +86,39 @@ describe("track editing", () => {
     expect(joinTracks(mixed, editViewOf(mv), 1, 2, local)).toEqual({ error: "rail.edit.joinModes" });
   });
 
+  it("splits at the nearest straight when the click is on a curve, and cuts the bridges and tunnels there", () => {
+    const doc: Network = {
+      ...line(),
+      tracks: line().tracks.map((t) => ({
+        ...t,
+        structures: [
+          { from_m: 100, to_m: 300, kind: "tunnel" as const },
+          { from_m: 350, to_m: 600, kind: "bridge" as const },
+        ],
+      })),
+    };
+    const v = e.build(doc, null)!;
+    const bend = v.tracks[0]!.curves[0]!;
+    const mid = (bend.s0_m! + bend.s1_m!) / 2;
+    // Without room to move, the curve is the reason; with it, the split goes to the straight before or after.
+    expect(splitTrack(doc, editViewOf(v), 1, mid, local)).toEqual({ error: "rail.edit.splitOnCurve" });
+    const r = splitTrack(doc, editViewOf(v), 1, mid, local, 2000);
+    if ("error" in r) throw new Error(r.error);
+    const moved = r.movedM!;
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeLessThanOrEqual(Math.max(mid - bend.s0_m!, bend.s1_m! - mid) + 6);
+    // A split on a straight does not move.
+    const at = splitTrack(doc, editViewOf(v), 1, 450, local, 2000);
+    if ("error" in at) throw new Error(at.error);
+    expect(at.movedM).toBeUndefined();
+    const [a, b] = at.doc.tracks;
+    expect(a!.structures).toEqual([
+      { from_m: 100, to_m: 300, kind: "tunnel" },
+      { from_m: 350, to_m: 450, kind: "bridge" },
+    ]);
+    expect(b!.structures).toEqual([{ from_m: 0, to_m: 150, kind: "bridge" }]);
+  });
+
   it("puts a station dropped on a track onto it, with the track running through (O53)", () => {
     const [doc, id] = addStation(line(), [700, 4], {
       level: "street",

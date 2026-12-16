@@ -543,6 +543,9 @@ export const editorsEs = {
     "Haga clic en una vía para dividirla allí, o donde dos vías se encuentran extremo con extremo para unirlas.",
   "rail.edit.splitDone":
     "Vía {a} dividida en dos: la parte tras la división es la vía {b}. Los trenes siguen pasando.",
+  "rail.edit.splitMoved": "Dividida a {m} m del clic, en el tramo recto y llano más cercano.",
+  "rail.say.sideTurnout":
+    "La vía termina en la vía {track} con un nuevo desvío. Selecciona el desvío para cambiarlo.",
   "rail.edit.joinDone": "Vías {a} y {b} unidas en la vía {a}.",
   "rail.edit.singlesDone": "La vía {a} ahora son dos vías únicas, {a} y {b}, que se pueden separar.",
   "rail.edit.makeSingles": "Dividir en vías únicas",

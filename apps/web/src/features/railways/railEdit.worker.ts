@@ -13,7 +13,7 @@ import type { LayerName } from "./types";
 
 /** The engine calls of the editor, by the engine's own names. */
 export type EditCall =
-  | { method: "build"; args: [doc: string, draft: number] }
+  | { method: "build"; args: [doc: string, draft: number, quick?: boolean] }
   | {
       method: "nearest_track" | "existing_snap" | "signal_anchor";
       args: [lon: number, lat: number, maxM: number];
@@ -45,12 +45,22 @@ const differ = new LayerDiffer();
 /** Calls run one after the other, in the order they arrived. */
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Purpose: build, and compare the layers with the build before. */
-function build(d: RailDesigner, doc: string, draft: number): BuildAnswer {
+/**
+ * Layers a quick build (geometry only) does not make: they stay as the last full build drew them, instead of going
+ * and coming back with every drag step.
+ */
+const KEPT_IN_QUICK: ReadonlySet<string> = new Set(["signals", "level_crossings", "street_running"]);
+
+/**
+ * Purpose: build, and compare the layers with the build before. A quick build (`quick`) builds the geometry only,
+ * for a drag or a track being drawn, and leaves the layers it does not make as they were.
+ */
+function build(d: RailDesigner, doc: string, draft: number, quick = false): BuildAnswer {
   // The view's text before and after its layers, then each layer's name and features (one per line).
-  const parts = d.build_parts(doc, draft);
+  const parts = quick ? d.build_parts_quick(doc, draft) : d.build_parts(doc, draft);
   const patches: LayerPatch[] = [];
   for (let i = 2; i + 1 < parts.length; i += 2) {
+    if (quick && KEPT_IN_QUICK.has(parts[i]!)) continue;
     const p = differ.diff(parts[i] as LayerName, parts[i + 1]!);
     if (p) patches.push(p);
   }

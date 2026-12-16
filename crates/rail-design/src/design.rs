@@ -408,6 +408,21 @@ pub fn build_with_choice(
     design
 }
 
+/// Purpose: the geometry of the drawing only, as [`build_with_choice`] lays it out, without the
+/// checks, the terrain profiles, street running and level crossings: a quick build for the editor
+/// to show while something is dragged or a track is drawn, followed by a full build once the
+/// planner lets go (Damascus, Hijaz: every drag step waited for the whole network's checks).
+/// Abandoned tracks are fitted with the rest (pure).
+pub fn build_geometry(
+    net: &Network,
+    draft: Option<u32>,
+    values: &BTreeMap<String, f64>,
+    choice: &crate::params::SwitchChoice,
+    terrain: &crate::terrain::Terrain,
+) -> Design {
+    build_used(net, draft, &[], &[], values, choice, terrain, false)
+}
+
 /// Purpose: the document without its abandoned tracks and what lies on them: the switches on
 /// them, the planner's signals on them or on those switches, slips in their crossings and their
 /// places in yards. A track in use that starts or ends at a switch on an abandoned track gets a
@@ -2316,6 +2331,23 @@ fn track_label(dz: &Design, id: u32) -> engine_msg::Arg {
 mod tests {
     use super::*;
     use crate::model::{Level, Power};
+
+    #[test]
+    fn a_geometry_build_lays_out_the_same_tracks_without_the_checks() {
+        let net = crate::sample::sample(RailMode::RegionalRail, 7.0, 50.9);
+        let terrain = crate::terrain::Terrain::new();
+        let (values, choice) = (BTreeMap::new(), crate::params::SwitchChoice::default());
+        let full = build_with_choice(&net, None, &[], &[], &values, &choice, &terrain);
+        let quick = build_geometry(&net, None, &values, &choice, &terrain);
+        assert_eq!(quick.tracks.len(), full.tracks.len());
+        for (a, b) in quick.tracks.iter().zip(&full.tracks) {
+            assert_eq!(a.id, b.id);
+            assert!((a.length - b.length).abs() < 1e-9);
+        }
+        assert_eq!(quick.switches.len(), full.switches.len());
+        assert!(!full.signals.is_empty());
+        assert!(quick.signals.is_empty());
+    }
 
     /// The tram example with one track marked abandoned.
     fn abandoned_in_sample(id: u32) -> (Network, Design) {

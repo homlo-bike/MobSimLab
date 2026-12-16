@@ -46,7 +46,7 @@ export type TrackEditError =
   | "rail.edit.stationTooFewTracks";
 
 /** A changed document and the ids of the tracks it made or kept, or why it could not be changed. */
-export type TrackEditResult = { doc: Network; ids: number[] } | { error: TrackEditError };
+export type TrackEditResult = { doc: Network; ids: number[]; movedM?: number } | { error: TrackEditError };
 
 type XY = [number, number];
 
@@ -133,35 +133,69 @@ function replaceTrack(doc: Network, id: number, by: Track[]): Track[] {
   return doc.tracks.flatMap((t) => (t.id === id ? by : [t]));
 }
 
+/** Purpose: why a track cannot be split at chainage `s`, or null when it can. */
+function splitBlock(t: Track, v: TrackView, view: EditView, s: number): TrackEditError | null {
+  const leadIn = t.start.type === "free" ? 0 : t.lead_start_m;
+  const leadOut = t.end && t.end.type !== "free" ? t.lead_end_m : 0;
+  if (s < leadIn + SPLIT_CLEAR_M || s > v.length_m - leadOut - SPLIT_CLEAR_M) return "rail.edit.splitNearEnd";
+  if (v.curves.some((c) => c.s0_m !== undefined && s > c.s0_m - SPLIT_CLEAR_M && s < c.s1_m! + SPLIT_CLEAR_M))
+    return "rail.edit.splitOnCurve";
+  if (!levelAt(v, s)) return "rail.edit.splitOnRamp";
+  if (view.switches.some((w) => w.track === t.id && s > w.s0 - SPLIT_CLEAR_M && s < w.s1 + SPLIT_CLEAR_M))
+    return "rail.edit.splitInSwitch";
+  if ((t.single ?? []).some(([a, b]) => s > a - SPLIT_CLEAR_M && s < b + SPLIT_CLEAR_M))
+    return "rail.edit.splitInSingle";
+  return null;
+}
+
 /**
- * Purpose: split a track in two at a chainage, on a straight and level stretch.
- * Inputs: the document, the last build's view, the track's id, the chainage on its centre line (m), and the
- * conversion from degrees to local metres. Output: the document with the track ending at the split and a new track
- * (next id) carrying on from there with the same settings and the rest of the points, or why not: on or near a
- * curve, a ramp, a switch, a single-track stretch or the track's ends.
+ * Purpose: the chainage nearest to `s` where a track can be split, searched in steps of 1 m up to `within` m either
+ * way; null when there is none.
+ */
+function nearestSplit(t: Track, v: TrackView, view: EditView, s: number, within: number): number | null {
+  for (let d = 1; d <= within; d++)
+    for (const at of [s - d, s + d]) if (at > 0 && at < v.length_m && !splitBlock(t, v, view, at)) return at;
+  return null;
+}
+
+/** Purpose: the bridges, viaducts and tunnels of a track between two chainages, measured from the first. */
+function cutStructures(spans: Track["structures"], from: number, to: number): Track["structures"] {
+  const out = (spans ?? []).flatMap((x) => {
+    const [a, b] = [Math.max(x.from_m, from), Math.min(x.to_m, to)];
+    return b - a > 0.01 ? [{ ...x, from_m: a - from, to_m: b - from }] : [];
+  });
+  return out.length ? out : undefined;
+}
+
+/**
+ * Purpose: split a track in two at a chainage, on a straight and level stretch. A click on a curve, a ramp or near a
+ * switch splits at the nearest place where it can, within `nearestM` (a winding alignment has few straights, and
+ * every click was refused: Damascus, Qadam–Hijaz).
+ * Inputs: the document, the last build's view, the track's id, the chainage on its centre line (m), the conversion
+ * from degrees to local metres, and how far the split may move (m, 0: not at all). Output: the document with the
+ * track ending at the split and a new track (next id) carrying on from there with the same settings, the rest of the
+ * points and the bridges and tunnels after the split, with how far the split moved (m); or why not: on or near a
+ * curve, a ramp, a switch, a single-track stretch or the track's ends, with no place to split nearby.
  */
 export function splitTrack(
   doc: Network,
   view: EditView,
   id: number,
-  s: number,
+  sAsked: number,
   toLocal: (ll: LonLat) => XY,
+  nearestM = 0,
 ): TrackEditResult {
   const t = doc.tracks.find((x) => x.id === id);
   const v = view.tracks.find((x) => x.id === id);
   if (!t || !v) return { error: "rail.edit.unknownTrack" };
-  const leadIn = t.start.type === "free" ? 0 : t.lead_start_m;
-  const leadOut = t.end && t.end.type !== "free" ? t.lead_end_m : 0;
-  if (s < leadIn + SPLIT_CLEAR_M || s > v.length_m - leadOut - SPLIT_CLEAR_M)
-    return { error: "rail.edit.splitNearEnd" };
-  if (v.curves.some((c) => c.s0_m !== undefined && s > c.s0_m - SPLIT_CLEAR_M && s < c.s1_m! + SPLIT_CLEAR_M))
-    return { error: "rail.edit.splitOnCurve" };
-  const level = levelAt(v, s);
-  if (!level) return { error: "rail.edit.splitOnRamp" };
-  if (view.switches.some((w) => w.track === id && s > w.s0 - SPLIT_CLEAR_M && s < w.s1 + SPLIT_CLEAR_M))
-    return { error: "rail.edit.splitInSwitch" };
-  if ((t.single ?? []).some(([a, b]) => s > a - SPLIT_CLEAR_M && s < b + SPLIT_CLEAR_M))
-    return { error: "rail.edit.splitInSingle" };
+  let s = sAsked;
+  const blocked = splitBlock(t, v, view, s);
+  if (blocked) {
+    const near = nearestM > 0 ? nearestSplit(t, v, view, s, nearestM) : null;
+    if (near === null) return { error: blocked };
+    s = near;
+  }
+  const level = levelAt(v, s)!;
 
   const line = measured(v.centre.map(toLocal));
   // The centre line's samples measure the chainage the engine gives; scale for the small difference.
@@ -186,6 +220,7 @@ export function splitTrack(
     radius_end_m: null,
     single: (t.single ?? []).filter(([, b]) => b < s),
     design_profile: t.design_profile ? cutProfile(t.design_profile, 0, s) : t.design_profile,
+    structures: cutStructures(t.structures, 0, s),
   };
   const second: Track = {
     ...t,
@@ -196,9 +231,12 @@ export function splitTrack(
     radius_start_m: null,
     single: (t.single ?? []).filter(([a]) => a > s).map(([a, b]) => [a - s, b - s] as [number, number]),
     design_profile: t.design_profile ? cutProfile(t.design_profile, s, v.length_m) : t.design_profile,
+    structures: cutStructures(t.structures, s, v.length_m),
   };
   if (!first.single?.length) delete first.single;
   if (!second.single?.length) delete second.single;
+  if (!first.structures) delete first.structures;
+  if (!second.structures) delete second.structures;
   const after = (at2: SignalAt): SignalAt =>
     onTrack(at2, id) && at2.s > s ? { ...at2, track: newId, s: at2.s - s } : at2;
   const findingS = (f: AcceptedFinding) => chainageOf(line, [f.x, f.y]) * scale;
@@ -219,7 +257,7 @@ export function splitTrack(
       ? { yards: doc.yards.map((y) => (y.tracks.includes(id) ? { ...y, tracks: [...y.tracks, newId] } : y)) }
       : {}),
   };
-  return { doc: out, ids: [id, newId] };
+  return { doc: out, ids: [id, newId], ...(s !== sAsked ? { movedM: Math.abs(s - sAsked) } : {}) };
 }
 
 /** Purpose: the part of a design profile between two chainages, measured from the first. */

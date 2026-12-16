@@ -815,6 +815,12 @@ export interface RailView {
   signals_removed: number;
   counts: { errors: number; warnings: number; track_km: number; route_km: number };
   bbox: [number, number, number, number] | null;
+  /**
+   * A quick build of the geometry only, shown while something is dragged or a track is drawn: no checks, so its
+   * issues, signals, level crossings and street running are not the drawing's (the editor keeps the last full
+   * build's). Absent: a full build.
+   */
+  quick?: boolean;
 }
 
 export interface TrackHit {

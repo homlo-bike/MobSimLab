@@ -105,6 +105,27 @@ describe("the railway editor's engine in a worker", () => {
     expect(e.layers.collection("tracks").features).toHaveLength(all);
   });
 
+  it("builds the geometry only when asked for a quick build, keeping the layers of the checks, then in full", async () => {
+    const full = (await e.build(sample, null))!;
+    expect(full.quick).toBeUndefined();
+    const signals = e.layers.collection("signals").features.length;
+    expect(signals).toBeGreaterThan(0);
+    const moved = structuredClone(sample);
+    moved.tracks.find((t) => t.points.length)!.points[0]!.y += 5;
+    const quick = (await e.build(moved, null, false, true))!;
+    expect(quick.quick).toBe(true);
+    // No checks: no generated signals, and the layer drawn from the full build stays as it was.
+    expect(quick.issues.length).toBeLessThan(full.issues.length);
+    expect(quick.signals).toEqual([]);
+    expect(e.layers.collection("signals").features).toHaveLength(signals);
+    expect(quick.tracks.map((t) => t.id)).toEqual(full.tracks.map((t) => t.id));
+    // The same drawing in full is built again, with its checks; a build that must run is never quick.
+    const again = (await e.build(moved, null))!;
+    expect(again.quick).toBeUndefined();
+    expect(again.signals.length).toBeGreaterThan(0);
+    expect((await e.build(moved, null, true, true))!.quick).toBeUndefined();
+  });
+
   it("builds only the latest of the edits made while a build runs", async () => {
     const at = (k: number) => {
       const n = structuredClone(sample);
