@@ -222,6 +222,45 @@ describe("the layer list", () => {
     expect(m.vis).toMatchObject({ background: "visible", water: "visible" });
   });
 
+  it("draws the basemap's station names over the project's shapes and under its own station names", () => {
+    const m = fakeMap([
+      { id: "background", type: "background" },
+      { id: "poi_r1", type: "symbol", "source-layer": "poi" },
+      { id: "poi_r1~stations", type: "symbol", "source-layer": "poi" },
+      { id: "place_city", type: "symbol" },
+    ]);
+    markBasemap(m.map);
+    m.add({ id: "om-rail-platforms", type: "fill" });
+    m.add({ id: "om-lines", type: "line" });
+    const rows = ["element:serviceLines", "element:stations"];
+    const base = ["base:labels", "base:map"];
+    applyStack(m.map, {}, rows, base);
+    expect(m.ids()).toEqual([
+      "background",
+      "poi_r1",
+      "place_city",
+      "om-rail-platforms",
+      "om-lines",
+      "poi_r1~stations",
+    ]);
+    // Already there: nothing moves; the names' switch hides them with the other names.
+    m.raw.moveLayer.mockClear();
+    applyStack(m.map, { visible: { "base:labels": false } }, rows, base);
+    expect(m.raw.moveLayer).not.toHaveBeenCalled();
+    expect(m.vis["poi_r1~stations"]).toBe("none");
+    // The project's own station names stay on top of them, so they keep their place where the two overlap.
+    m.add({ id: "rd-z3-platforms", type: "fill" });
+    m.add({ id: "rd-station-name-bus", type: "symbol" });
+    m.add({ id: "rd-station-name-hub", type: "symbol" });
+    applyStack(m.map, {}, ["tool:railways", ...rows], base);
+    expect(m.ids().slice(-4)).toEqual([
+      "rd-z3-platforms",
+      "poi_r1~stations",
+      "rd-station-name-bus",
+      "rd-station-name-hub",
+    ]);
+  });
+
   it("starts with the map and its names on, imagery off, names over imagery over the map", () => {
     expect(isOn({}, "base:map")).toBe(true);
     expect(isOn({}, "base:labels")).toBe(true);
