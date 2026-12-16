@@ -1,6 +1,6 @@
 # ADR-0035: AI agents connect from outside through an MCP server; MobSimLab supplies deterministic scenario, benchmark and walk-coverage tools
 
-- Status: Accepted, phases A and B implemented (2026-11-02), PTAL, the 15-minute city, exact stop placement, GTFS export, and simulation runs and sweeps on the worker (2026-11-16); see _Implementation status_ at the end
+- Status: Accepted, phases A and B implemented (2026-11-02), PTAL, the 15-minute city, exact stop placement, GTFS export, and simulation runs and sweeps on the worker (2026-11-16); see *Implementation status* at the end
 - Date: 2026-11-01
 - Deciders: product owner, architecture
 - Related: FR-PLAT-05, FR-PLAT-06, FR-ASM-01..05, FR-DEM-03, FR-NET-01, C-10, ADR-0012 (audit), ADR-0013 (scenario overlays), ADR-0014 (results storage), ADR-0015 (OIDC), ADR-0017 (outbound gateway), ADR-0018 (no built-in AI), ADR-0020 (day types), ADR-0023 (job queue), ADR-0027 (collaboration), ADR-0031 (street routing), ADR-0032 (railway operations), ADR-0034 (journey time planner, in progress), [06 §9.3](../architecture/06-gis.md), [09 §2.2](../architecture/09-planning-models.md)
@@ -11,20 +11,20 @@ The product owner asked (2026-11-01) for a way to connect MobSimLab to AI, for e
 
 Forces:
 
-1. **ADR-0018 still holds.** There is no built-in AI. Results must be reproducible and every value cited, documented or a labelled educated guess. An agent is a _user of the simulator_, not part of it. Its reasoning is never an input to a result; only the scenario it builds is.
+1. **ADR-0018 still holds.** There is no built-in AI. Results must be reproducible and every value cited, documented or a labelled educated guess. An agent is a *user of the simulator*, not part of it. Its reasoning is never an input to a result; only the scenario it builds is.
 2. **Users already have agents.** Claude (claude.ai, Claude Desktop, Claude Code, the Claude API and Agent SDK) and other clients speak the **Model Context Protocol (MCP)**, an open protocol for exposing tools, resources and prompts to AI applications. Building an MCP server once makes MobSimLab usable from all of them, with the user's own subscription or API key. MobSimLab never holds a model key and never calls a model.
 3. **Agents are fast and careless.** They will try hundreds of variants and can be steered by text they read (prompt injection). They must work only inside scenarios, within the user's permissions, with budgets, and leave an audit trail.
 4. **The analyses must be useful without AI.** Stop spacing and walk coverage are standard planning checks. They belong in the product (map layers, reports), and the agent tools are thin wrappers over the same services.
 5. **"The 15-minute rule" has several meanings** in practice, and each has a published method:
 
-| Meaning                                              | Established method                                                                                                                                                                          | Reference                                                                                                                         |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Everyone lives within an X-minute walk of a stop     | Network walk catchment (isochrone) on the pedestrian graph, population covered                                                                                                              | TCQSM 3rd ed. (TCRP Report 165, 2013), ch. 3 and 5 (service coverage); already used for `mode.catchment_m`                        |
-| Access to public transport as a UN indicator         | **SDG indicator 11.2.1**: share of population within 500 m walking distance of a low-capacity stop (bus, tram) or 1000 m of a high-capacity one (rail, metro, ferry), on the street network | UN-Habitat, SDG 11.2.1 metadata and _Global Urban Indicators_ guidance                                                            |
-| Access weighted by service level                     | **PTAL** (Public Transport Accessibility Level): walk time to stops (default 8 min to bus, 12 min to rail at 80 m/min) plus half the headway, summed as equivalent doorstep frequency       | Transport for London, _Assessing transport connectivity in London_ (PTAL methodology), 2015                                       |
-| Frequent service only                                | "People near frequent transit": as above, counting only stops with a headway ≤ 15 min (or a set value) in the period                                                                        | ITDP, _People Near Frequent Transit_ metric; TCQSM service frequency LOS                                                          |
-| Daily needs within 15 minutes (the "15-minute city") | Cumulative-opportunity accessibility: number of destinations by category reachable within 15 min walk (or cycle, or walk + transit)                                                         | Moreno et al., "Introducing the 15-Minute City", _Smart Cities_ 4(1), 2021; Geurs & van Wee, _J. Transport Geography_ 12(2), 2004 |
-| Stop spacing                                         | Distance between consecutive stops along the route, compared with mode guidance                                                                                                             | TCQSM 3rd ed. (stop spacing and its trade-off with walk access); assumption library entries                                       |
+| Meaning | Established method | Reference |
+|---------|--------------------|-----------|
+| Everyone lives within an X-minute walk of a stop | Network walk catchment (isochrone) on the pedestrian graph, population covered | TCQSM 3rd ed. (TCRP Report 165, 2013), ch. 3 and 5 (service coverage); already used for `mode.catchment_m` |
+| Access to public transport as a UN indicator | **SDG indicator 11.2.1**: share of population within 500 m walking distance of a low-capacity stop (bus, tram) or 1000 m of a high-capacity one (rail, metro, ferry), on the street network | UN-Habitat, SDG 11.2.1 metadata and *Global Urban Indicators* guidance |
+| Access weighted by service level | **PTAL** (Public Transport Accessibility Level): walk time to stops (default 8 min to bus, 12 min to rail at 80 m/min) plus half the headway, summed as equivalent doorstep frequency | Transport for London, *Assessing transport connectivity in London* (PTAL methodology), 2015 |
+| Frequent service only | "People near frequent transit": as above, counting only stops with a headway ≤ 15 min (or a set value) in the period | ITDP, *People Near Frequent Transit* metric; TCQSM service frequency LOS |
+| Daily needs within 15 minutes (the "15-minute city") | Cumulative-opportunity accessibility: number of destinations by category reachable within 15 min walk (or cycle, or walk + transit) | Moreno et al., "Introducing the 15-Minute City", *Smart Cities* 4(1), 2021; Geurs & van Wee, *J. Transport Geography* 12(2), 2004 |
+| Stop spacing | Distance between consecutive stops along the route, compared with mode guidance | TCQSM 3rd ed. (stop spacing and its trade-off with walk access); assumption library entries |
 
 ## Decision
 
@@ -43,16 +43,15 @@ Forces:
 - **Client registration:** Client ID Metadata Documents where the client supports them, else **Dynamic Client Registration (RFC 7591)**, which an Admin can switch off in instance settings (then only pre-registered clients work).
 - **Consent screen** shows the client name, the projects and the scopes. Scopes:
 
-| Scope            | Allows                                                                                                                                        |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `project:read`   | Read network, lines, stops, timetables, assumptions, KPIs and run results of the chosen projects                                              |
-| `analysis:run`   | Run analyses (stop spacing, catchments, coverage, accessibility). Read-only on project data                                                   |
-| `scenario:write` | Create agent scenarios and edit them. Never the base network                                                                                  |
-| `simulation:run` | Start, cancel and read simulation runs and experiments on scenarios, within the agent budget                                                  |
-| `project:write`  | Change a project's saved parts (lines, railway, zones, fares, preferences…) as its editors do. Never members, sharing, visibility or deletion |
+| Scope | Allows |
+|-------|--------|
+| `project:read` | Read network, lines, stops, timetables, assumptions, KPIs and run results of the chosen projects |
+| `analysis:run` | Run analyses (stop spacing, catchments, coverage, accessibility). Read-only on project data |
+| `scenario:write` | Create agent scenarios and edit them. Never the base network |
+| `simulation:run` | Start, cancel and read simulation runs and experiments on scenarios, within the agent budget |
+| `project:write` | Change a project's saved parts (lines, railway, zones, fares, preferences…) as its editors do. Never members, sharing, visibility or deletion |
 
-The effective permission is always **the intersection** of the token's scopes and the user's current project role (05). An agent can never do more than its user, and if the user loses a role the token loses it immediately.
-
+  The effective permission is always **the intersection** of the token's scopes and the user's current project role (05). An agent can never do more than its user, and if the user loses a role the token loses it immediately.
 - **Only Editors and above can connect agents** (product owner, 2026-11-01). Users whose role in a project is Viewer cannot authorise an agent for that project, not even with `project:read`; the consent screen lists only projects where the user is Editor or higher, and a token loses a project as soon as the user is demoted to Viewer there.
 - Access tokens live 1 hour, refresh tokens rotate and expire after 30 days of non-use; both are revocable on a **Connected agents** page in the user's settings, which lists each client, its scopes, last use and recent actions. Tokens are stored hashed. For headless use (CI) a user can create a **personal access token** with the same scopes and an expiry date.
 
@@ -68,13 +67,13 @@ The effective permission is always **the intersection** of the token's scopes an
 
 The first set of tools (names are stable API; each declares MCP tool annotations such as `readOnlyHint`, `destructiveHint` and `idempotentHint`):
 
-| Group                    | Tools                                                                                                                                                        | Notes                                                                                                               |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Discover                 | `list_projects`, `get_project`, `list_scenarios`, `get_network_summary`, `list_lines`, `get_line`, `list_stops`, `search_places`                             | `search_places` searches the project's own OSM import, not the internet                                             |
-| Scenarios                | `create_scenario` (from base or a parent scenario), `apply_changes` (command batch), `validate_scenario`, `diff_scenarios`, `delete_agent_scenario`          | `delete_agent_scenario` only for scenarios the same client created                                                  |
-| Analysis                 | `measure_stop_spacing`, `walk_catchment`, `coverage_report`, `find_coverage_gaps`, `suggest_stop_locations`, `accessibility_to_destinations`, `plan_journey` | §5 and §6; `plan_journey` wraps the journey time planner (ADR-0034)                                                 |
-| Simulation and benchmark | `start_run`, `get_run_status`, `cancel_run`, `get_kpis`, `create_experiment`, `run_sweep`, `compare_results`                                                 | §7; long runs return a job id at once and report progress with MCP progress notifications                           |
-| Export                   | `export_gtfs`, `export_report`                                                                                                                               | GTFS Schedule zip validated by the MobilityData GTFS Validator; report as PDF/HTML from the existing report service |
+| Group | Tools | Notes |
+|-------|-------|-------|
+| Discover | `list_projects`, `get_project`, `list_scenarios`, `get_network_summary`, `list_lines`, `get_line`, `list_stops`, `search_places` | `search_places` searches the project's own OSM import, not the internet |
+| Scenarios | `create_scenario` (from base or a parent scenario), `apply_changes` (command batch), `validate_scenario`, `diff_scenarios`, `delete_agent_scenario` | `delete_agent_scenario` only for scenarios the same client created |
+| Analysis | `measure_stop_spacing`, `walk_catchment`, `coverage_report`, `find_coverage_gaps`, `suggest_stop_locations`, `accessibility_to_destinations`, `plan_journey` | §5 and §6; `plan_journey` wraps the journey time planner (ADR-0034) |
+| Simulation and benchmark | `start_run`, `get_run_status`, `cancel_run`, `get_kpis`, `create_experiment`, `run_sweep`, `compare_results` | §7; long runs return a job id at once and report progress with MCP progress notifications |
+| Export | `export_gtfs`, `export_report` | GTFS Schedule zip validated by the MobilityData GTFS Validator; report as PDF/HTML from the existing report service |
 
 **Resources** (read-only, addressable by URI, so the agent can cite them): the KPI catalogue (§7), the assumption library with sources, the project's assumptions report, the JSON Schemas of the command model, and the result manifests of runs (ADR-0014). Map geometries are returned as **GeoJSON (RFC 7946)**, large tables as links to Parquet files the user can also download, never as megabytes of text in the conversation.
 
@@ -96,19 +95,18 @@ The first set of tools (names are stable API; each declares MCP tool annotations
 - **Population.** Population comes from the project's population layer (WorldPop or GHSL, 06) disaggregated to buildings where they exist, else to H3 cells at the resolution the demand model uses (09 §2.1). Coverage is the population of covered cells or buildings; the share is against the study area's total.
 - **Rules are presets, the minutes are variables.** `coverage_report(scenario, preset, period, day_type)` with presets:
 
-| Preset                | Rule                                                                                                                                                             | Default                                                                                                     |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `walk_minutes`        | Walk time to the nearest stop or station ≤ X min. **The headline number on every report** (product owner, 2026-11-01)                                            | X = **15** (new entry `analysis.walk_rule_minutes`, editable); about 1.1 km at the central 4.5 km/h         |
-| `sdg_11_2_1`          | 500 m to low-capacity, 1000 m to high-capacity stops, network distance                                                                                           | UN-Habitat definition, fixed so results are comparable between cities                                       |
-| `catchment_by_mode`   | Mode catchment from `mode.catchment_m`                                                                                                                           | Matches the demand model's access links                                                                     |
-| `frequent_only`       | As `walk_minutes`, counting only stops with headway ≤ H in the period                                                                                            | H = 15 min (`analysis.frequent_headway_min`)                                                                |
-| `ptal`                | TfL PTAL index and bands 0 to 6b per cell                                                                                                                        | TfL 2015 parameters, with the walk speed and access times taken from TfL's method rather than the project's |
-| `fifteen_minute_city` | Count of destinations per category (food shop, primary school, GP or clinic, pharmacy, park, workplace) reachable within X min by walk, cycle, or walk + transit | Categories from OSM tags (list versioned in the library), X = 15                                            |
+| Preset | Rule | Default |
+|--------|------|---------|
+| `walk_minutes` | Walk time to the nearest stop or station ≤ X min. **The headline number on every report** (product owner, 2026-11-01) | X = **15** (new entry `analysis.walk_rule_minutes`, editable); about 1.1 km at the central 4.5 km/h |
+| `sdg_11_2_1` | 500 m to low-capacity, 1000 m to high-capacity stops, network distance | UN-Habitat definition, fixed so results are comparable between cities |
+| `catchment_by_mode` | Mode catchment from `mode.catchment_m` | Matches the demand model's access links |
+| `frequent_only` | As `walk_minutes`, counting only stops with headway ≤ H in the period | H = 15 min (`analysis.frequent_headway_min`) |
+| `ptal` | TfL PTAL index and bands 0 to 6b per cell | TfL 2015 parameters, with the walk speed and access times taken from TfL's method rather than the project's |
+| `fifteen_minute_city` | Count of destinations per category (food shop, primary school, GP or clinic, pharmacy, park, workplace) reachable within X min by walk, cycle, or walk + transit | Categories from OSM tags (list versioned in the library), X = 15 |
 
-Every report states the preset, the parameters and their basis, so "15-minute coverage: 82 %" is never shown without "walk, 4.5 km/h, network distance, all stops, weekday AM peak".
-
+  Every report states the preset, the parameters and their basis, so "15-minute coverage: 82 %" is never shown without "walk, 4.5 km/h, network distance, all stops, weekday AM peak".
 - **Walk + transit door to door.** "Within 15 minutes by walk and public transport" uses the journey time planner (ADR-0034, `crates/journey-planner`, RAPTOR over the scenario's timetable), not a separate router. It needs a **one-to-many** variant of the planner (every stop and cell reachable from an origin within a time budget), which the RAPTOR rounds already compute internally. Origins are sampled on the H3 grid and evaluated with the planner's `profile` query over the period's departure-time window; the reported value is the median over the window, as in standard accessibility analysis, so a single lucky departure does not count. Access and egress walks come from the walk-graph Dijkstra above, replacing the planner's current straight-line × detour-factor estimate once the walk graph exists.
-- **Gaps and candidate stops.** `find_coverage_gaps` returns uncovered populated areas as GeoJSON polygons with their population. `suggest_stop_locations(k, line?)` solves the **Maximal Covering Location Problem** (Church & ReVelle, _Papers of the Regional Science Association_ 32, 1974) on candidate points along existing routes (or along streets the mode may use, per ADR-0029), with a minimum spacing from `mode.stop_spacing_m`. It is solved with a greedy start and an exact MIP (HiGHS, MIT licence) under a time limit, and returns the population gained per added stop. It is a deterministic optimiser, not AI.
+- **Gaps and candidate stops.** `find_coverage_gaps` returns uncovered populated areas as GeoJSON polygons with their population. `suggest_stop_locations(k, line?)` solves the **Maximal Covering Location Problem** (Church & ReVelle, *Papers of the Regional Science Association* 32, 1974) on candidate points along existing routes (or along streets the mode may use, per ADR-0029), with a minimum spacing from `mode.stop_spacing_m`. It is solved with a greedy start and an exact MIP (HiGHS, MIT licence) under a time limit, and returns the population gained per added stop. It is a deterministic optimiser, not AI.
 
 ### 7. Benchmarking and optimisation
 
@@ -127,27 +125,27 @@ Every report states the preset, the parameters and their basis, so "15-minute co
 
 ### 9. Delivery in phases
 
-| Phase | Scope                                                                                                                                               | Depends on                                              |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| A     | MCP endpoint, OAuth 2.1 and consent, read tools, resources; `measure_stop_spacing`, `walk_catchment`, `coverage_report` (walk, SDG 11.2.1, by mode) | Phase 1 auth (done), walk graph build, population layer |
-| B     | Agent scenarios, `apply_changes`, `validate_scenario`, `diff_scenarios`; Connected agents page                                                      | Scenario overlays, editor command model                 |
-| C     | Runs, KPI catalogue, experiments and `compare_results`; `frequent_only`, `ptal`                                                                     | Simulation, timetables (ADR-0032)                       |
-| D     | Sweeps, `find_coverage_gaps`, `suggest_stop_locations`, `fifteen_minute_city`, `plan_journey`, prompts, stdio bridge                                | Journey planner (ADR-0034), demand model                |
+| Phase | Scope | Depends on |
+|-------|-------|------------|
+| A | MCP endpoint, OAuth 2.1 and consent, read tools, resources; `measure_stop_spacing`, `walk_catchment`, `coverage_report` (walk, SDG 11.2.1, by mode) | Phase 1 auth (done), walk graph build, population layer |
+| B | Agent scenarios, `apply_changes`, `validate_scenario`, `diff_scenarios`; Connected agents page | Scenario overlays, editor command model |
+| C | Runs, KPI catalogue, experiments and `compare_results`; `frequent_only`, `ptal` | Simulation, timetables (ADR-0032) |
+| D | Sweeps, `find_coverage_gaps`, `suggest_stop_locations`, `fifteen_minute_city`, `plan_journey`, prompts, stdio bridge | Journey planner (ADR-0034), demand model |
 
 The coverage and spacing analyses ship as map layers and reports in the same phases, so planners without an agent get them too.
 
 ## Alternatives considered
 
-| Option                                                                                 | Why not                                                                                                                                                                                                              |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Option | Why not |
+|--------|---------|
 | Built-in chat with Claude through the outbound gateway, using an instance-wide API key | Contradicts ADR-0018; the instance would send project data to a model provider and pay for it; results would depend on model output. The product owner confirmed (2026-11-01) that no optional in-app chat is wanted |
-| REST API only, let each user write their own agent glue                                | Works for scripts (and stays available), but every agent client would need custom setup and tool descriptions; MCP is the open standard the major AI clients support                                                 |
-| A separate MCP service or container calling the REST API                               | A third container (ADR-0003) and a second place for permissions and audit; an in-process module reuses both                                                                                                          |
-| Delegate token issuing for agents to the OIDC provider                                 | Most providers lack dynamic client registration and audience-bound tokens for third-party MCP clients; a small authorization server in front of OIDC works with every provider                                       |
-| Agents edit the base network directly                                                  | One bad prompt changes everyone's base; scenarios plus human promotion make every agent change reviewable and reversible                                                                                             |
-| Circular buffers for catchments                                                        | Overstate coverage across rivers, rail lines and motorways; network distance is the SDG 11.2.1 and TCQSM practice                                                                                                    |
-| Agents call `start_run` hundreds of times to optimise numbers                          | Slow, costly in tokens, hard to reproduce; in-worker sweeps with a documented design do the same deterministically                                                                                                   |
-| A built-in genetic or black-box optimiser for whole networks                           | Out of scope for now; structural design stays with the planner or the planner's agent, numeric tuning with sweeps and MCLP                                                                                           |
+| REST API only, let each user write their own agent glue | Works for scripts (and stays available), but every agent client would need custom setup and tool descriptions; MCP is the open standard the major AI clients support |
+| A separate MCP service or container calling the REST API | A third container (ADR-0003) and a second place for permissions and audit; an in-process module reuses both |
+| Delegate token issuing for agents to the OIDC provider | Most providers lack dynamic client registration and audience-bound tokens for third-party MCP clients; a small authorization server in front of OIDC works with every provider |
+| Agents edit the base network directly | One bad prompt changes everyone's base; scenarios plus human promotion make every agent change reviewable and reversible |
+| Circular buffers for catchments | Overstate coverage across rivers, rail lines and motorways; network distance is the SDG 11.2.1 and TCQSM practice |
+| Agents call `start_run` hundreds of times to optimise numbers | Slow, costly in tokens, hard to reproduce; in-worker sweeps with a documented design do the same deterministically |
+| A built-in genetic or black-box optimiser for whole networks | Out of scope for now; structural design stays with the planner or the planner's agent, numeric tuning with sweeps and MCLP |
 
 ## Consequences
 
