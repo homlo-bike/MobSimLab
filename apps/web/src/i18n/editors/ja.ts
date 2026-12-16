@@ -511,6 +511,9 @@ export const editorsJa = {
     "線路をクリックするとその位置で分割し、2本の線路の端どうしが接する所をクリックすると接続します。",
   "rail.edit.splitDone":
     "線路 {a} を2つに分割しました。分割後の部分は線路 {b} です。列車は引き続き通過できます。",
+  "rail.edit.splitMoved": "クリック位置から {m} m 離れた、最も近い直線かつ平坦な区間で分割しました。",
+  "rail.say.sideTurnout":
+    "線路は新しい分岐器で線路 {track} につながります。変更するには分岐器を選択してください。",
   "rail.edit.joinDone": "線路 {a} と {b} を線路 {a} に接続しました。",
   "rail.edit.singlesDone": "線路 {a} は2本の単線 {a} と {b} になり、離して配置できます。",
   "rail.edit.makeSingles": "単線に分割",

@@ -163,9 +163,39 @@ function lengthBefore(first: Track, kept: Track, g: JoinGeometry): number | null
 }
 
 /**
+ * Purpose: whether two tracks that meet end to end can become one track without losing a setting: the same
+ * number of tracks, level, railway system, power, use, bed, construction (new or existing, tunnel method,
+ * elevated structure, land) and storage role, and neither with stretches by chainage (bridges, tunnels,
+ * single-track stretches, an imported profile) that a join would drop or misplace. Sections drawn one after
+ * another with different settings stayed one track with the first one's settings (Damascus, Qadam–Hijaz: existing
+ * tunnel, cutting and new tunnel became one); they now stay tracks of their own that meet, which trains run through.
+ * Inputs: the drawing (its mode is a track's mode when it has none) and the two tracks. Output: true when they can.
+ */
+export function sameSettings(doc: Network, a: Track, b: Track): boolean {
+  const stretches = (t: Track) => !!(t.structures?.length || t.single?.length || t.design_profile);
+  return (
+    a.tracks === b.tracks &&
+    a.level === b.level &&
+    (a.mode ?? doc.mode) === (b.mode ?? doc.mode) &&
+    a.power === b.power &&
+    a.use === b.use &&
+    a.bed === b.bed &&
+    (a.tunnel ?? "auto") === (b.tunnel ?? "auto") &&
+    (a.structure ?? "auto") === (b.structure ?? "auto") &&
+    !!a.existing === !!b.existing &&
+    !!a.land === !!b.land &&
+    !!a.renews_existing === !!b.renews_existing &&
+    (a.existing_track ?? null) === (b.existing_track ?? null) &&
+    (a.storage_role ?? null) === (b.storage_role ?? null) &&
+    !stretches(a) &&
+    !stretches(b)
+  );
+}
+
+/**
  * Purpose: join a track to the drawn tracks whose free ends it was snapped to, so they become one
- * connected track. A track that switches or signals refer to keeps its id, start and direction. When the other
- * track meets it at its start, the other goes before it and the switches and signals on it move along by the
+ * connected track, when they have the same settings ({@link sameSettings}); otherwise they only meet. A track
+ * that switches or signals refer to keeps its id, start and direction. When the other track meets it at its start, the other goes before it and the switches and signals on it move along by the
  * added length (given `geometry`; a track with a switch could not be extended at its start, and the app drew a
  * second track without a word: Syria test run, B035). Two tracks that both carry switches or signals only meet,
  * unless the one runs on into the other.
@@ -194,7 +224,7 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
     const other = d.tracks.find(
       (o) =>
         o.id !== cur &&
-        o.tracks === t.tracks &&
+        sameSettings(d, o, t) &&
         (["start", "end"] as const).some((oe) => {
           const b = freeAt(o, oe);
           return b && Math.hypot(b.x - a.x, b.y - a.y) < SAME_M;

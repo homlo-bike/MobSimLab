@@ -41,8 +41,10 @@ export interface RailEditorEngine {
    * Builds the drawing; `draft` is the id of a track still being drawn. Resolves with the view, or with null
    * when a newer build was asked for before this one started (while the cursor moves with a track being drawn,
    * only the latest position is built). `must` builds it in any case (before a timetable is planned on it).
+   * `quick` builds the geometry only, without the checks (while something is dragged or a track is drawn: a
+   * full build follows); a build that `must` run is always full. Its view says so (`quick`).
    */
-  build(doc: Network, draft: number | null, must?: boolean): Promise<RailView | null>;
+  build(doc: Network, draft: number | null, must?: boolean, quick?: boolean): Promise<RailView | null>;
   nearestTrack(at: LonLat, maxM: number): Promise<TrackHit | null>;
   /** Chainage on a track nearest to a position (NaN when the track is unknown). */
   chainage(track: number, at: LonLat): Promise<number>;
@@ -125,7 +127,12 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
 
   /** A build asked for while another is running: it starts when that one is done, unless a newer one comes. */
-  let held: { doc: string; draft: number; done: (v: Promise<RailView | null>) => void } | null = null;
+  let held: {
+    doc: string;
+    draft: number;
+    quick: boolean;
+    done: (v: Promise<RailView | null>) => void;
+  } | null = null;
   /** The last build sent, by its fingerprint: the same drawing on the same inputs is not built twice in a row. */
   let sent: { key: string; view: Promise<RailView | null> } | null = null;
   /** Builds sent and not answered yet. */
@@ -144,13 +151,16 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       waiting.set(id, { resolve, reject });
       worker.postMessage({ id, ...call });
     });
-  const sendBuild = (doc: string, draft: number): Promise<RailView | null> => {
-    const key = hashText(`${inputs}\u0000build\u0000${draft}\u0000${doc}`);
+  const buildKey = (doc: string, draft: number, quick: boolean) =>
+    hashText(`${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`);
+  const sendBuild = (doc: string, draft: number, quick = false): Promise<RailView | null> => {
+    const key = buildKey(doc, draft, quick);
     building++;
-    const answered = post({ method: "build", args: [doc, draft] })
+    const answered = post({ method: "build", args: [doc, draft, quick] })
       .then((a) => {
-        // The engine's last build from now on, also for what is asked before the page has drawn it.
-        if (!("error" in a)) built = key;
+        // The engine's last build from now on, also for what is asked before the page has drawn it. A quick
+        // build is no build a publication is kept for.
+        if (!("error" in a)) built = quick ? "" : key;
         return a;
       })
       .finally(() => {
@@ -162,7 +172,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
       await layers.apply(b.patches);
-      return { ...(JSON.parse(b.rest) as RailView), layers: layers.all() };
+      return { ...(JSON.parse(b.rest) as RailView), layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     drawn = view.catch(() => undefined);
     sent = { key, view };
@@ -171,7 +181,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   function sendHeld() {
     const h = held;
     held = null;
-    if (h) h.done(sendBuild(h.doc, h.draft));
+    if (h) h.done(sendBuild(h.doc, h.draft, h.quick));
   }
   /**
    * Any other call runs after the builds asked for before it. A question about what is under the pointer
@@ -194,18 +204,18 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
 
   return {
     layers,
-    build: (doc, draft, must) => {
+    build: (doc, draft, must, quickAsked) => {
       const d = JSON.stringify(doc);
+      const quick = !must && !!quickAsked;
       // One click can ask for the same build twice (the drawing and what is shown of it change in turn).
-      if (!held && sent?.key === hashText(`${inputs}\u0000build\u0000${draft ?? 0}\u0000${d}`))
-        return sent.view;
+      if (!held && sent?.key === buildKey(d, draft ?? 0, quick)) return sent.view;
       if (must || !building) {
         sendHeld();
-        return sendBuild(d, draft ?? 0);
+        return sendBuild(d, draft ?? 0, quick);
       }
       // Only the latest of the builds that wait is built.
       held?.done(Promise.resolve(null));
-      return new Promise((done) => (held = { doc: d, draft: draft ?? 0, done }));
+      return new Promise((done) => (held = { doc: d, draft: draft ?? 0, quick, done }));
     },
     nearestTrack: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "nearest_track", args: [lon, lat, maxM] }, true)) as TrackHit | null,

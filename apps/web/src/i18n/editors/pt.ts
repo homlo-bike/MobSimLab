@@ -541,6 +541,9 @@ export const editorsPt = {
     "Clique numa via para a dividir nesse ponto, ou onde duas vias se encontram ponta com ponta para as unir.",
   "rail.edit.splitDone":
     "Via {a} dividida em duas: a parte após a divisão é a via {b}. Os comboios continuam a passar.",
+  "rail.edit.splitMoved": "Dividida a {m} m do clique, no troço reto e nivelado mais próximo.",
+  "rail.say.sideTurnout":
+    "A via termina na via {track} com um novo aparelho de mudança de via. Selecione-o para o alterar.",
   "rail.edit.joinDone": "Vias {a} e {b} unidas na via {a}.",
   "rail.edit.singlesDone": "A via {a} passou a ser duas vias simples, {a} e {b}, que podem ser afastadas.",
   "rail.edit.makeSingles": "Dividir em vias simples",

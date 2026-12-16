@@ -503,6 +503,8 @@ export const editorsKo = {
   "rail.hint.split": "선로를 클릭하면 그 지점에서 분할하고, 두 선로의 끝이 맞닿은 곳을 클릭하면 연결합니다.",
   "rail.edit.splitDone":
     "선로 {a}를 둘로 분할했습니다. 분할 지점 뒤 부분은 선로 {b}입니다. 열차는 계속 통과합니다.",
+  "rail.edit.splitMoved": "클릭한 곳에서 {m} m 떨어진 가장 가까운 직선 평탄 구간에서 나눴습니다.",
+  "rail.say.sideTurnout": "선로가 새 분기기로 선로 {track}에 연결됩니다. 바꾸려면 분기기를 선택하세요.",
   "rail.edit.joinDone": "선로 {a}와 {b}를 선로 {a}로 연결했습니다.",
   "rail.edit.singlesDone": "선로 {a}는 이제 서로 떨어뜨릴 수 있는 두 단선 {a}와 {b}입니다.",
   "rail.edit.makeSingles": "단선으로 분할",

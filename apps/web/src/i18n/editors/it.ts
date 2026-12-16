@@ -548,6 +548,9 @@ export const editorsIt = {
     "Fai clic su un binario per dividerlo in quel punto, o dove due binari si incontrano estremità contro estremità per unirli.",
   "rail.edit.splitDone":
     "Binario {a} diviso in due: la parte dopo la divisione è il binario {b}. I treni continuano a passare.",
+  "rail.edit.splitMoved": "Divisa a {m} m dal clic, sul tratto rettilineo e in piano più vicino.",
+  "rail.say.sideTurnout":
+    "Il binario termina sul binario {track} con un nuovo deviatoio. Seleziona il deviatoio per modificarlo.",
   "rail.edit.joinDone": "Binari {a} e {b} uniti nel binario {a}.",
   "rail.edit.singlesDone":
     "Il binario {a} ora è composto da due binari semplici, {a} e {b}, che possono essere allontanati.",

@@ -532,6 +532,9 @@ export const editorsHa = {
     "Danna layin dogo don raba shi a wurin, ko danna inda layuka biyu suka haɗu ƙarshe da ƙarshe don haɗa su.",
   "rail.edit.splitDone":
     "An raba layi {a} gida biyu: ɓangaren bayan rabuwa shi ne layi {b}. Jiragen ƙasa har yanzu suna wucewa.",
+  "rail.edit.splitMoved": "An raba a mita {m} daga dannawa, a mafi kusa sashe madaidaici kuma mai daidai.",
+  "rail.say.sideTurnout":
+    "Hanyar ta ƙare a kan hanya {track} ta sabon makunnin hanya. Zaɓi makunnin don canza shi.",
   "rail.edit.joinDone": "An haɗa layi {a} da {b} su zama layi {a}.",
   "rail.edit.singlesDone": "Layi {a} yanzu layuka guda biyu ne, {a} da {b}, waɗanda za a iya raba su.",
   "rail.edit.makeSingles": "Raba zuwa ɗaya-ɗaya",

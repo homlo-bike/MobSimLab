@@ -390,7 +390,7 @@ export function RailwayEditor({
   // The tool opens with Select and move in hand, as every Create tool does, so a stray click on the map places
   // nothing (Syria test, B075).
   const [tool, setTool] = useState<RailTool>(() => {
-    // Split is used once on the tracks selected, so it does not come back with the editor.
+    // Split is used once, so it does not come back with the editor.
     const kept = optsKey ? inHand.get(optsKey)?.tool : undefined;
     return kept && kept !== "split" ? kept : "select";
   });
@@ -605,19 +605,25 @@ export function RailwayEditor({
   // drawing before the last edit, and say so instead of a few seconds of wrong numbers (Syria test).
   const [checking, setChecking] = useState(false);
   const builds = useRef(0);
+  // The last full build's view: a quick build shows its checks until the next full one.
+  const fullView = useRef<RailView | null>(null);
   useEffect(() => {
     const e = engine.current;
     if (!ready || !shown || !e) return;
     const n = ++builds.current;
     setChecking(true);
     const done = () => n === builds.current && setChecking(false);
-    e.build(shown.doc, shown.draftId).then(
+    // While something is dragged or a track is drawn, the geometry only: the whole network's checks on every
+    // step made dragging and drawing lag (Damascus, Hijaz). The full build follows when it ends.
+    const quick = holding.current || shown.draftId !== null;
+    e.build(shown.doc, shown.draftId, false, quick).then(
       (v) => {
         done();
         // Null: a newer build was asked for before this one started.
         if (engine.current !== e || !v) return;
         setError(null);
-        setView(v);
+        setView(v.quick ? withChecksOf(v, fullView.current) : v);
+        if (!v.quick) fullView.current = v;
       },
       (err: unknown) => {
         done();
@@ -626,8 +632,9 @@ export function RailwayEditor({
         setView(null);
       },
     );
-    // `streets` changes when new streets arrive; the engine holds them.
-  }, [ready, shown, streets]);
+    // `streets` changes when new streets arrive; the engine holds them. `released`: a drag ended, so the
+    // drawing is built in full.
+  }, [ready, shown, streets, released]);
   // The streets and existing railways under the whole drawing load, not only where the map has been (B082).
   useEffect(() => {
     if (view) loadUnder(drawingTiles(view));
@@ -1150,8 +1157,6 @@ export function RailwayEditor({
       if (latest.current.draft?.points.length) setAfterHint({ text: tNow("rail.say.trackFinished") });
       finishDraft(null);
     }
-    // Split works on the tracks selected: only with one or more selected, and it keeps them.
-    if (t === "split" && !selectedTracks.length) return;
     // A tool that places something shows its own settings, not the element selected before.
     if (t !== "select" && t !== "split" && t !== tool) setSel(null);
     if (t === "line" && !(picking && doc?.lines?.some((l) => l.id === picking))) return newLine();
@@ -1725,4 +1730,22 @@ function RailConsoleMessages({
   useConsoleMessage("error", source, error);
   useConsoleMessage("warning", source, streetNote);
   return null;
+}
+
+/**
+ * Purpose: a quick build's view (geometry only) with the checks of the last full build: its issues and their
+ * counts, signals, level crossings, street running and joins to existing railways, so they do not drop out and
+ * come back with every drag step. Inputs: the quick view and the last full one (null: none yet). Output: the view.
+ */
+export function withChecksOf(v: RailView, full: RailView | null): RailView {
+  if (!full) return v;
+  return {
+    ...v,
+    issues: full.issues,
+    counts: { ...v.counts, errors: full.counts.errors, warnings: full.counts.warnings },
+    signals: full.signals,
+    level_crossings: full.level_crossings,
+    street_running: full.street_running,
+    existing_joins: full.existing_joins,
+  };
 }

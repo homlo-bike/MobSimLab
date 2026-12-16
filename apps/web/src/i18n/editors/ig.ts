@@ -510,6 +510,9 @@ export const editorsIg = {
     "Pịa ụzọ ka ịkewaa ya n'ebe ahụ, ma ọ bụ pịa ebe ụzọ abụọ zutere isi na isi ka ijikọta ha.",
   "rail.edit.splitDone":
     "E kewaala ụzọ {a} ụzọ abụọ: akụkụ dị n'azụ nkewa bụ ụzọ {b}. Ụgbọ oloko ka na-agafe.",
+  "rail.edit.splitMoved": "Ekewara ya {m} m site na ebe ịpịrị, n'akụkụ kwụ ọtọ dị larịị kacha nso.",
+  "rail.say.sideTurnout":
+    "Ụzọ ahụ na-akwụsị n'ụzọ {track} site na ihe ntụgharị ọhụrụ. Họrọ ya iji gbanwee ya.",
   "rail.edit.joinDone": "E jikọtala ụzọ {a} na {b} ka ha bụrụ ụzọ {a}.",
   "rail.edit.singlesDone": "Ụzọ {a} bụzi ụzọ otu abụọ, {a} na {b}, enwere ike ịkewapụ ha.",
   "rail.edit.makeSingles": "Kewaa n'otu otu",

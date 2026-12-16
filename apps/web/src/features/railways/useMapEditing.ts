@@ -1,4 +1,4 @@
-import type { Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
+import { Marker, type Map as MapLibreMap, type MapMouseEvent } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect } from "react";
 import { useShiftClickSelect } from "../../map/shiftClick";
 import { activeLanguage, tNow } from "../../i18n/i18n";
@@ -23,7 +23,7 @@ import {
   updateChangeover,
   updateSignal,
 } from "./doc";
-import { stationAt } from "./editorDom";
+import { labelElement, stationAt } from "./editorDom";
 import {
   type Cursor,
   type DraggingRef,
@@ -44,6 +44,14 @@ import { engineErrorText, engineTextNow } from "../../i18n/engine";
 import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
 import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
+import { type SideHit, sideTrackAt, turnoutToward } from "./turnoutFollow";
+
+/** How far a split may move from the click to a straight, level stretch, m. */
+const SPLIT_SEARCH_M = 300;
+/** How close to a drawn track's outer line a click is on its side, px. */
+const SIDE_PX = 8;
+/** How long a note beside a click stays on the map, ms. */
+const FLASH_MS = 4000;
 
 /** A click this close to a station end (px) that hit no connection point meant the station end. */
 const MISSED_END_PX = 30;
@@ -162,6 +170,20 @@ export function useMapEditing({
         () => null,
       );
     };
+    // A short note beside a click on the map, gone after a few seconds.
+    let flash: Marker | null = null;
+    let flashTimer: ReturnType<typeof setTimeout> | undefined;
+    const flashAt = (ll: LonLat, text: string) => {
+      flash?.remove();
+      clearTimeout(flashTimer);
+      const el = labelElement(text);
+      el.dataset.mapNote = "";
+      flash = new Marker({ element: el, anchor: "top-left", offset: [14, 10] }).setLngLat(ll).addTo(map);
+      flashTimer = setTimeout(() => {
+        flash?.remove();
+        flash = null;
+      }, FLASH_MS);
+    };
     const snapAt = (pt: { x: number; y: number }) =>
       snapped && Math.hypot(snapped.x - pt.x, snapped.y - pt.y) <= 2 ? snapped.snap : null;
     const onMapMove = () => {
@@ -236,6 +258,52 @@ export function useMapEditing({
         // Never a click that does nothing and says nothing.
         (err: unknown) => say(engineErrorText(err), "error"),
       );
+    };
+    // The drawn track whose side a click is on, at `level` there, other than the track being drawn.
+    const sideAt = (at: [number, number], exclude: number | null, level: string) => {
+      const s = latest.current;
+      const e = engine.current;
+      if (!s.view || !s.doc || !e) return null;
+      const origin = s.doc.origin;
+      return sideTrackAt(
+        s.view.tracks,
+        new Set(s.doc.tracks.map((t) => t.id)),
+        at,
+        exclude,
+        level,
+        pxToM(SIDE_PX),
+        s.view.params.track_centre_m ?? 0,
+        (ll) => e.toLocal(origin, ll),
+      );
+    };
+    // Ends the track being drawn on the side of a drawn track: a turnout there, facing the way the new track comes
+    // from and leaving to its side, takes the track's end (Damascus, Hijaz: a track could only end on another's
+    // turnout placed beforehand, or on its ends).
+    const finishOnSide = (dr: Track, hit: SideHit) => {
+      const now = latest.current;
+      if (!now.doc) return;
+      const from = comesFrom(dr);
+      const want = from ? turnoutToward(hit.centre, hit.s, from) : null;
+      const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;
+      const element =
+        (trackMode === now.doc.mode ? now.switchOpts.element : null) ??
+        now.view?.modes[trackMode]?.params.default_turnout ??
+        now.view?.params.default_turnout ??
+        "";
+      const junction = hit.tracks === 2 && dr.tracks === 2;
+      const [d0, id] = addSwitch(now.doc, {
+        kind: junction ? "double_junction" : "turnout",
+        track: hit.track,
+        s: hit.s,
+        element,
+        side: want?.side ?? 1,
+      });
+      const d = want ? update(d0, "switches", id, (x) => ({ ...x, direction: want.direction })) : d0;
+      // The drawing the track is finished on.
+      latest.current.doc = d;
+      setDoc(d);
+      finishDraft({ type: "switch", switch: id, leg: 0 });
+      setNote(tNow("rail.say.sideTurnout", { track: hit.track }), "tool");
     };
     const onClick = (ev: MapMouseEvent) => {
       const s = latest.current;
@@ -374,11 +442,21 @@ export function useMapEditing({
           const c = connectionAt(ev.point, s.trackOpts.tracks);
           const te = c ? null : trackEndAt(ev.point, null);
           if (c) startDraft(c.anchor, s.doc, c.level, c.tracks === 2 ? 2 : 1);
+          // From a track end the new track is at the level chosen in the panel; the end keeps its own, so a
+          // different one ramps from there (it took the end's level, and a cutting drawn on from a tunnel
+          // stayed a tunnel: Damascus, Qadam–Hijaz).
           else if (te)
-            startDraft({ type: "free", x: te.x, y: te.y, level: te.level }, s.doc, te.level, te.tracks);
+            startDraft(
+              { type: "free", x: te.x, y: te.y, level: te.level },
+              s.doc,
+              s.trackOpts.level,
+              te.tracks,
+            );
           // A click just beside a station end meant it: a free start there is a track that joins nothing.
           else if (stationEndNear(ev.point, MISSED_END_PX, s.trackOpts.tracks))
             say(tNow("rail.say.missedStationEnd"));
+          // On the side of a drawn track at the level chosen: the new track leaves it by a turnout there.
+          else if (sideAt(at, null, s.trackOpts.level)) placeSwitch(e, ll, false);
           else startDraft({ type: "free", x: p[0], y: p[1] }, s.doc, s.trackOpts.level, s.trackOpts.tracks);
           return;
         }
@@ -388,6 +466,11 @@ export function useMapEditing({
         if (c) return finishDraft(c.anchor);
         const te = trackEndAt(ev.point, dr.tracks);
         if (te) return finishDraft({ type: "free", x: te.x, y: te.y, level: te.level });
+        // Not right where the track starts: a click there next to its own turnout or track end adds a point.
+        const start = connLocal(dr.start)?.p ?? (dr.start.type === "free" ? [dr.start.x, dr.start.y] : null);
+        const nearStart = !dr.points.length && !!start && Math.hypot(at[0] - start[0], at[1] - start[1]) < 30;
+        const side = snap || nearStart ? null : sideAt(at, dr.id, draftLevel(dr));
+        if (side) return finishOnSide(dr, side);
         // A click on the point just placed (a double click's first half, or a click while the map moved) adds
         // no second point there.
         const last = dr.points[dr.points.length - 1];
@@ -425,10 +508,18 @@ export function useMapEditing({
           (hit) => {
             const now = latest.current;
             if (engine.current !== e || !now.doc || !now.view) return;
-            if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
+            if (!hit || !now.doc.tracks.some((t) => t.id === hit.track)) {
+              flashAt(ll, tNow("rail.edit.clickTrack"));
               return say(tNow("rail.edit.clickTrack"));
-            const r = splitTrack(now.doc, editViewOf(now.view), hit.track, hit.s, local);
-            editTracks(r, ([a, b]) => tNow("rail.edit.splitDone", { a: a!, b: b! }));
+            }
+            const r = splitTrack(now.doc, editViewOf(now.view), hit.track, hit.s, local, SPLIT_SEARCH_M);
+            // Why not, also beside the click: only in Messages it went unseen (Damascus Hijaz, 16 Dec).
+            if ("error" in r) flashAt(ll, tNow(r.error));
+            editTracks(r, ([a, b]) => {
+              const done = tNow("rail.edit.splitDone", { a: a!, b: b! });
+              const moved = "error" in r ? 0 : Math.round(r.movedM ?? 0);
+              return moved >= 1 ? `${done} ${tNow("rail.edit.splitMoved", { m: moved })}` : done;
+            });
             if (!("error" in r)) setTool("select");
           },
           (err: unknown) => say(engineErrorText(err), "error"),
@@ -595,6 +686,20 @@ export function useMapEditing({
       if (s.tool === "track" && s.draft) {
         const origin = s.doc.origin;
         const here = e.toLocal(origin, ll);
+        // A turnout just placed, its branch without a point yet: it leaves to the pointer's side and faces
+        // the way the pointer is along the track.
+        const br = branching(s.draft, branchOf.current);
+        const sw = br ? s.doc.switches.find((x) => x.id === br.switch) : null;
+        const host = sw ? s.view?.tracks.find((t) => t.id === sw.track) : null;
+        if (sw && host && (sw.kind === "turnout" || sw.kind === "double_junction")) {
+          const want = turnoutToward(
+            host.centre.map((c) => e.toLocal(origin, c)),
+            sw.s,
+            here,
+          );
+          if (want && (want.side !== sw.side || want.direction !== sw.direction))
+            setDoc((d) => d && update(d, "switches", sw.id, (x) => ({ ...x, ...want })));
+        }
         const drawn = faced(s.draft, here);
         const conn = connectionAt(ev.point, s.draft.tracks, comesFrom(drawn), drawn.start);
         showHint(conn);
@@ -700,6 +805,8 @@ export function useMapEditing({
       map.off("mousedown", onDown);
       map.off("mouseup", onUp);
       cancelAnimationFrame(frame);
+      clearTimeout(flashTimer);
+      flash?.remove();
     };
   }, [
     map,

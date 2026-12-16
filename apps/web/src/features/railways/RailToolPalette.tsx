@@ -37,15 +37,15 @@ interface Props {
   map: MapLibreMap | null;
   tool: RailTool;
   onTool: (t: RailTool) => void;
-  /** Whether one or more tracks are selected: Split and Join work on them only. */
+  /** Whether one or more tracks are selected: Join works on them only. */
   tracksSelected: boolean;
   /** Merge the selected tracks connected end to end. */
   onJoin: () => void;
 }
 
 /**
- * Purpose: the railway tools as icon buttons under the map's zoom and north buttons. Split and Join are enabled only
- * while tracks are selected: Split cuts the track clicked next and goes back to Select; Join merges at once.
+ * Purpose: the railway tools as icon buttons under the map's zoom and north buttons. Split cuts the track clicked
+ * next, any track, and goes back to Select; Join is enabled only while tracks are selected and merges them at once.
  */
 export function RailToolPalette({ map, tool, onTool, tracksSelected, onJoin }: Props) {
   const { t: tr } = useI18n();
@@ -64,11 +64,9 @@ export function RailToolPalette({ map, tool, onTool, tracksSelected, onJoin }: P
       {TOOLS.slice(0, 6).map(button)}
       <MapToolButton
         label={tr("layout.rail.split")}
-        disabledLabel={tr("layout.rail.selectFirst")}
         shortcut="K"
         icon={<SplitIcon size={17} />}
         pressed={tool === "split"}
-        disabled={!tracksSelected}
         testId="rail-split"
         onClick={() => onTool("split")}
       />

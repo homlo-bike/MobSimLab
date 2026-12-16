@@ -534,6 +534,8 @@ export const editorsId = {
     "Klik jalur untuk memisahkannya di situ, atau klik tempat dua jalur bertemu ujung ke ujung untuk menyambungnya.",
   "rail.edit.splitDone":
     "Jalur {a} dipisah menjadi dua: bagian setelah pemisahan adalah jalur {b}. Kereta tetap bisa lewat.",
+  "rail.edit.splitMoved": "Dipisah {m} m dari klik, pada bagian lurus dan datar terdekat.",
+  "rail.say.sideTurnout": "Jalur berakhir di jalur {track} dengan wesel baru. Pilih wesel untuk mengubahnya.",
   "rail.edit.joinDone": "Jalur {a} dan {b} disambung menjadi jalur {a}.",
   "rail.edit.singlesDone": "Jalur {a} kini menjadi dua jalur tunggal, {a} dan {b}, yang dapat dijauhkan.",
   "rail.edit.makeSingles": "Pisah jadi jalur tunggal",

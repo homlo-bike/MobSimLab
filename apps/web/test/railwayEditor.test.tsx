@@ -2057,6 +2057,26 @@ describe("Railway editor", () => {
     await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
   });
 
+  it("goes back to Select and move with Escape when nothing is being drawn", async () => {
+    await opened();
+    fireEvent.keyDown(window, { key: "b" });
+    expect(screen.getByRole("button", { name: /^Turnout/ }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Select and move/ }).getAttribute("aria-pressed")).toBe(
+        "true",
+      ),
+    );
+    fireEvent.keyDown(window, { key: "k" });
+    expect(screen.getByRole("button", { name: /Split track/ }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Select and move/ }).getAttribute("aria-pressed")).toBe(
+        "true",
+      ),
+    );
+  });
+
   it("keeps the track being drawn when another tool is picked, ending it at its last point (#339)", async () => {
     let saved: Network | null = null;
     const { handlers } = await opened({ onDocChange: (d) => (saved = d) });
@@ -2619,6 +2639,76 @@ describe("Railway editor", () => {
     );
     expect(doc().switches).toHaveLength(2);
     expect(doc().tracks).toHaveLength(1);
+  });
+
+  it("ends a track drawn to the side of another on a new turnout, and starts one there that follows the pointer", async () => {
+    const base = twoStations();
+    const opts = {
+      tracks: 1 as const,
+      level: "street" as const,
+      power: "none" as const,
+      use: "running" as const,
+    };
+    const saved: Network = {
+      ...base,
+      tracks: [
+        {
+          ...newTrack(base, { type: "station", station: 1, end: 1, tracks: [1] }, opts),
+          id: 10,
+          end: { type: "station", station: 2, end: 0, tracks: [1] },
+        },
+      ],
+    };
+    const eng = await loadRailEngine();
+    const centre = eng.build(saved, null).tracks[0]!.centre;
+    eng.dispose();
+    const onDocChange = vi.fn();
+    const { map, handlers } = fakeMap();
+    render(
+      withConsole(
+        <RailwayEditor
+          map={map}
+          fetchTile={() => Promise.reject(new Error("offline"))}
+          loadEngine={loadRailEngine}
+          initial={saved}
+          onDocChange={onDocChange}
+        />,
+      ),
+    );
+    await screen.findByText(/\d+ errors?/);
+    const project = (map as unknown as { project: (ll: [number, number]) => { x: number; y: number } })
+      .project;
+    const at = (ll: [number, number]) => ({
+      lngLat: { lng: ll[0], lat: ll[1] },
+      point: project(ll),
+      originalEvent: { detail: 1 },
+    });
+    const click = (ll: [number, number]) => act(() => handlers.get("click")!(at(ll)));
+    const doc = () => onDocChange.mock.lastCall![0] as Network;
+    // Damascus, Hijaz: a track drawn from the south-east to the side of track 10 ends on a turnout there, which
+    // leaves to the right (east) of the track drawn northwards and faces back south, towards where it comes from.
+    const mid = centre[Math.floor(centre.length / 2)]!;
+    fireEvent.keyDown(window, { key: "t" });
+    click([mid[0] + 300 / 70_000, mid[1] - 200 / 111_000]);
+    expect(await screen.findByText("Drawing track")).toBeTruthy();
+    click(mid);
+    await waitFor(() => expect(doc().switches).toHaveLength(1));
+    const sw = doc().switches[0]!;
+    expect(sw).toMatchObject({ kind: "turnout", track: 10, side: -1, direction: -1 });
+    expect(doc().tracks).toHaveLength(2);
+    expect(doc().tracks[1]!.end).toEqual({ type: "switch", switch: sw.id, leg: 0 });
+    await waitFor(() => expect(screen.queryByText("Drawing track")).toBeNull());
+    // A click on the side of track 10 with the Track tool places a turnout there and starts its branch, and the
+    // turnout follows the pointer: west and north of it, it leaves to the left and faces north.
+    const low = centre[Math.floor(centre.length / 4)]!;
+    await screen.findByText(/\d+ errors?/);
+    click(low);
+    await waitFor(() => expect(doc().switches).toHaveLength(2));
+    expect(await screen.findByText("Drawing track")).toBeTruthy();
+    act(() => handlers.get("mousemove")!(at([low[0] - 200 / 70_000, low[1] + 300 / 111_000])));
+    await waitFor(() => expect(doc().switches[1]).toMatchObject({ track: 10, side: 1, direction: 1 }));
+    act(() => handlers.get("mousemove")!(at([low[0] + 200 / 70_000, low[1] - 300 / 111_000])));
+    await waitFor(() => expect(doc().switches[1]).toMatchObject({ track: 10, side: -1, direction: -1 }));
   });
 
   it("keeps the console's checks of the drawing while a track is drawn (B098)", async () => {
