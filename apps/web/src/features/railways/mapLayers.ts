@@ -454,13 +454,13 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       },
     },
     {
-      // Signals: post and an arm pointing in the direction of travel the signal governs.
+      // Signals: post and an arm pointing in the direction of travel the signal governs, one line each.
       id: `${P}signal-posts`,
       type: "line",
       source: `${P}signals`,
       minzoom: 15,
       filter: ["==", ["geometry-type"], "LineString"] as FilterSpecification,
-      layout: { "line-cap": "round" },
+      layout: { "line-join": "round", "line-cap": "round" },
       paint: { "line-color": COLORS.signalPost, "line-width": metres(0.25, lat, 1.5) },
     },
     {

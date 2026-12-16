@@ -8,7 +8,7 @@
 
 use crate::alignment::VertexKind;
 use crate::design::{CrossingKind, Design};
-use crate::geom::{simplify, slice, with_headings, Grid, Sample, P2};
+use crate::geom::{slice, with_headings, Grid, Sample, P2};
 use crate::issue::Severity;
 use crate::model::{Anchor, Level, Network, SwitchKind, TrackUse};
 use crate::params::{defaults, Element};
@@ -133,7 +133,7 @@ impl Layers<'_> {
             c.1 = build;
             return c.0.clone();
         }
-        let kept = simplify(pts, tol);
+        let kept = simplify_within(pts, tol);
         let mut c = String::with_capacity(kept.len() * 24 + 8);
         c.push_str(if ring { "[[" } else { "[" });
         for (i, p) in kept.iter().enumerate() {
@@ -221,14 +221,14 @@ impl Layers<'_> {
         if pts.len() < 2 {
             return;
         }
-        let c = self.coordinates(pts, 0.002, false);
+        let c = self.coordinates(pts, MAP_TOLERANCE_M, false);
         self.push(layer, "LineString", &c, &props);
     }
     fn polygon(&mut self, layer: &str, ring: &[P2], props: Value) {
         if ring.len() < 3 {
             return;
         }
-        let c = self.coordinates(ring, 0.005, true);
+        let c = self.coordinates(ring, MAP_TOLERANCE_M, true);
         self.push(layer, "Polygon", &c, &props);
     }
     fn point(&mut self, layer: &str, p: P2, props: Value) {
@@ -236,6 +236,44 @@ impl Layers<'_> {
         self.write_ll(&mut c, p);
         self.push(layer, "Point", &c, &props);
     }
+}
+
+/// How far a line or outline drawn on the map may stray from its points, m: a few centimetres, under a pixel
+/// at the closest zoom. Points kept every few millimetres made the map layers of a large network megabytes
+/// that the map tiled anew on each edit (Homlo: the rail editor is slow).
+const MAP_TOLERANCE_M: f64 = 0.03;
+/// Points a kept stretch may span at most, so that the check of a long straight stays short.
+const MAX_SPAN: usize = 256;
+
+/// Purpose: the points of a line to draw, without those that lie within `tol` of the line between the
+/// points kept on either side of them (every point left out is checked, so the drawn line strays by at most
+/// `tol` from any of them).
+fn simplify_within(pts: &[P2], tol: f64) -> Vec<P2> {
+    if pts.len() < 3 {
+        return pts.to_vec();
+    }
+    let mut out = vec![pts[0]];
+    let mut a = 0;
+    let mut i = 1;
+    while i < pts.len() - 1 {
+        let b = pts[i + 1];
+        let (pa, ab) = (pts[a], b.sub(pts[a]));
+        let l = ab.len();
+        let strays = |p: P2| {
+            if l > 0.0 {
+                ab.cross(p.sub(pa)).abs() / l > tol
+            } else {
+                p.dist(pa) > tol
+            }
+        };
+        if i + 1 - a > MAX_SPAN || pts[a + 1..=i].iter().any(|&p| strays(p)) {
+            out.push(pts[i]);
+            a = i;
+        }
+        i += 1;
+    }
+    out.push(pts[pts.len() - 1]);
+    out
 }
 
 fn offset_line(pts: &[Sample], o: f64) -> Vec<P2> {
@@ -903,11 +941,12 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 .is_some_and(|p| crate::signal::system_of(p) == crate::signal::System::Cab));
         let props = |kind: &str| json!({"kind": kind, "z": z, "ref": sg.id, "signal": sg.kind, "lineside": lineside, "auto": ps.auto});
         let (foot, head) = (p.add(right.mul(1.6)), p.add(right.mul(3.0)));
-        ly.line("signals", &[foot, head], props("signal_post"));
+        // Post and arm in one line, and only what draws it: a network of a few hundred kilometres has thousands
+        // of signals, each two lines with every property made the layer megabytes.
         ly.line(
             "signals",
-            &[head, head.add(dir.mul(2.0))],
-            props("signal_arm"),
+            &[foot, head, head.add(dir.mul(2.0))],
+            json!({"kind": "signal_post"}),
         );
         ly.point("signals", head, props("signal"));
         signal_list.push(json!({
@@ -1496,6 +1535,58 @@ mod tests {
             .any(|h| h["track"] == 7));
         let corridors = v["layers"]["corridors"]["features"].as_array().unwrap();
         assert!(!corridors.iter().any(|f| f["properties"]["ref"] == 7));
+    }
+
+    #[test]
+    fn a_line_on_the_map_keeps_few_points_and_strays_from_none_by_more_than_the_tolerance() {
+        // A 300 m curve sampled every metre, and a straight after it.
+        let r = 300.0;
+        let mut pts: Vec<P2> = (0..=200)
+            .map(|i| {
+                let a = f64::from(i) / r;
+                P2::new(r * a.sin(), r * (1.0 - a.cos()))
+            })
+            .collect();
+        let end = *pts.last().unwrap();
+        pts.extend((1..=500).map(|i| P2::new(end.x + f64::from(i), end.y)));
+        let kept = simplify_within(&pts, MAP_TOLERANCE_M);
+        assert!(kept.len() < 60, "{} points kept", kept.len());
+        assert_eq!(kept[0], pts[0]);
+        assert_eq!(*kept.last().unwrap(), *pts.last().unwrap());
+        // Every point lies within the tolerance of the drawn line.
+        for p in &pts {
+            let off = kept
+                .windows(2)
+                .map(|w| {
+                    let (a, b) = (w[0], w[1]);
+                    let ab = b.sub(a);
+                    let t = (p.sub(a).dot(ab) / ab.dot(ab)).clamp(0.0, 1.0);
+                    p.dist(a.add(ab.mul(t)))
+                })
+                .fold(f64::INFINITY, f64::min);
+            assert!(
+                off <= MAP_TOLERANCE_M + 1e-9,
+                "a point {off} m off the line"
+            );
+        }
+    }
+
+    #[test]
+    fn a_signal_is_one_line_and_one_point_on_the_map() {
+        let net = sample(RailMode::RegionalRail, 7.0, 50.9);
+        let v = view(&build(&net, None));
+        let signals = v["signals"].as_array().unwrap().len();
+        assert!(signals > 0);
+        let drawn = v["layers"]["signals"]["features"].as_array().unwrap();
+        let posts = drawn
+            .iter()
+            .filter(|f| f["properties"]["kind"] == "signal_post")
+            .count();
+        let heads = drawn
+            .iter()
+            .filter(|f| f["properties"]["kind"] == "signal")
+            .count();
+        assert_eq!((posts, heads, drawn.len()), (signals, signals, 2 * signals));
     }
 
     #[test]
