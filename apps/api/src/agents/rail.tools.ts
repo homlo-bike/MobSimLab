@@ -1064,6 +1064,40 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
   );
 
   server.registerTool(
+    "add_rail_crossovers",
+    {
+      title: "Add rail crossovers between separate tracks",
+      description:
+        "Put a crossover between two separate single tracks side by side, or a ladder of crossovers across " +
+        "several, as the railway tool's Crossover tool does when its tracks are clicked one after the other. near " +
+        "gives a point on each track in order (within 30 m of it). The first crossover is centred on near[0]: a " +
+        "turnout on each track, facing each other, and a straight track between their branches. Each next one starts " +
+        "where the last came onto its track and leads on the same way, so a train from the first track reaches every " +
+        "track of the ladder (an end station's throat). The tracks must be straight and parallel (within 1°) over each " +
+        "crossover, and far enough apart for the turnouts' branches to meet. For a double track use add_rail_switch " +
+        "with kind crossover. element is a turnout id from check_railway's catalogue (default: the design's choice " +
+        "for the mode). Owners and Editors.",
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
+        near: z
+          .array(lonlat)
+          .min(2)
+          .max(12)
+          .describe("a point on each track, in order, [longitude, latitude]"),
+        element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
+        note: note.optional(),
+      },
+      annotations: write,
+    },
+    run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
+      edit("add_rail_crossovers", a, { action: "add_crossovers", ...rest(a) }),
+    ),
+  );
+
+  server.registerTool(
     "change_rail_switch",
     {
       title: "Change rail switch",

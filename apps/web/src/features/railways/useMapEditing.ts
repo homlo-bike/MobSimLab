@@ -15,7 +15,6 @@ import {
   fallbackStationName,
   insertPoint,
   kindOf,
-  newTrack,
   pickElement,
   type LeadRule,
   type LocalConnection,
@@ -46,7 +45,7 @@ import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
 import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
 import { type SideHit, sideTrackAt, turnoutToward } from "./turnoutFollow";
-import { crossoverBetween, type LadderStep } from "./crossoverLink";
+import { addCrossoverBetween, crossoverBetween, type LadderStep } from "./crossoverLink";
 
 /** How far a split may move from the click to a straight, level stretch, m. */
 const SPLIT_SEARCH_M = 300;
@@ -247,38 +246,9 @@ export function useMapEditing({
         straight: within(to.straight_m, gb.length_m),
         ladder: { from: plan.next.s, way: plan.next.way },
       };
-      const [d1, ia] = addSwitch(now.doc, {
-        kind: "turnout",
-        track: from.track,
-        s: plan.a.s,
-        element,
-        side: plan.a.side,
-      });
-      const [d2, ib] = addSwitch(
-        update(d1, "switches", ia, (x) => ({ ...x, direction: plan.a.direction })),
-        {
-          kind: "turnout",
-          track: to.track,
-          s: plan.b.s,
-          element,
-          side: plan.b.side,
-        },
-      );
-      const d = update(d2, "switches", ib, (x) => ({ ...x, direction: plan.b.direction }));
-      // The branches lie on one straight line: the shortest leads keep the track between them straight.
-      const link = {
-        ...newTrack(
-          d,
-          { type: "switch", switch: ia, leg: 0 },
-          { tracks: 1, level: ta.level, power: ta.power, use: ta.use },
-        ),
-        end: { type: "switch", switch: ib, leg: 0 } as const,
-        bed: ta.bed,
-        lead_start_m: 1,
-        lead_end_m: 1,
-      };
-      setDoc({ ...d, tracks: [...d.tracks, link] });
-      setSel({ id: link.id });
+      const [d, made] = addCrossoverBetween(now.doc, ta, to.track, plan, element);
+      setDoc(d);
+      setSel({ id: made.link });
       say(tNow("rail.say.crossoverLadder"));
     };
     // Places a turnout or crossover on the track under a click, and starts a turnout's branch.
