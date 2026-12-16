@@ -320,6 +320,25 @@ describe("map controls", () => {
     expect(screen.getByRole("combobox", { name: "Blend" })).toBeTruthy();
   });
 
+  it("closes Map layers on a press anywhere outside it, the map included, but not on a press inside it", () => {
+    const { container } = render(
+      <div className="maplibregl-map">
+        <canvas data-testid="canvas" />
+        <MapControls map={fakeMap([]).map} basemap={DEFAULT_BASEMAP} onBasemap={vi.fn()} />
+      </div>,
+    );
+    const open = () => fireEvent.click(screen.getByRole("button", { name: "Map layers" }));
+    const panel = () => screen.queryByRole("group", { name: "Map layers" });
+    open();
+    fireEvent.pointerDown(panel()!);
+    expect(panel()).toBeTruthy();
+    fireEvent.pointerDown(screen.getByTestId("canvas"));
+    expect(panel()).toBeNull();
+    open();
+    fireEvent.pointerDown(container.ownerDocument.body);
+    expect(panel()).toBeNull();
+  });
+
   it("picks the OpenFreeMap style in the map row of the basemap group", () => {
     const onBasemap = vi.fn();
     render(<MapControls map={fakeMap([]).map} basemap={DEFAULT_BASEMAP} onBasemap={onBasemap} />);

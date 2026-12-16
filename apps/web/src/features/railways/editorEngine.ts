@@ -203,6 +203,20 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     return call(c);
   };
   const quiet = (p: Promise<unknown>) => void p.catch(() => undefined);
+  /**
+   * What was set last, by kind: the same settings set again change nothing, so an editor that takes this engine
+   * over from one just closed builds nothing again.
+   */
+  const lastSet = new Map<string, string>();
+  const setOnce = (
+    kind: "setups" | "values" | "switches",
+    method: "set_street_setups" | "set_values" | "set_switch_choice",
+    j: string,
+  ) => {
+    if (lastSet.get(kind) === j) return;
+    lastSet.set(kind, j);
+    quiet(change(`${kind}\u0000${j}`, { method, args: [j] }));
+  };
   const planning = new Set<() => void>();
 
   return {
@@ -279,18 +293,9 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       const h = JSON.stringify(heights);
       quiet(change(terrainToken(x, y, h), { method: "add_terrain_tile", args: [x, y, h] }));
     },
-    setStreetSetups: (s) => {
-      const j = JSON.stringify(s);
-      quiet(change(`setups\u0000${j}`, { method: "set_street_setups", args: [j] }));
-    },
-    setValues: (v) => {
-      const j = JSON.stringify(v);
-      quiet(change(`values\u0000${j}`, { method: "set_values", args: [j] }));
-    },
-    setSwitchChoice: (s) => {
-      const j = JSON.stringify(s);
-      quiet(change(`switches\u0000${j}`, { method: "set_switch_choice", args: [j] }));
-    },
+    setStreetSetups: (s) => setOnce("setups", "set_street_setups", JSON.stringify(s)),
+    setValues: (v) => setOnce("values", "set_values", JSON.stringify(v)),
+    setSwitchChoice: (s) => setOnce("switches", "set_switch_choice", JSON.stringify(s)),
     publishLines: async (lines, serviceId, options) => {
       const l = JSON.stringify(lines);
       const o = options ? JSON.stringify(options) : undefined;
@@ -319,6 +324,51 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
  * same calls, each answered once the page's current work is done.
  * Input: the engine; it is closed with the editor's.
  */
+/** The tiles in an engine, and whether existing railways were loaded with them. */
+export interface LoadedTiles {
+  keys: Set<string>;
+  rails: boolean | null;
+}
+
+/** How long the engine of a closed editor is kept for the next editor of the same drawing. */
+const KEEP_ENGINE_MS = 60_000;
+let keptEngine: {
+  key: string;
+  engine: RailEditorEngine;
+  tiles: LoadedTiles;
+  timer: ReturnType<typeof setTimeout>;
+} | null = null;
+
+function dropKeptEngine() {
+  if (!keptEngine) return;
+  clearTimeout(keptEngine.timer);
+  keptEngine.engine.dispose();
+  keptEngine = null;
+}
+
+/**
+ * Purpose: keep the engine of an editor that closes, with the tiles loaded into it, for the editor that opens
+ * next on the same project. Choosing a scenario, undo and redo open the editor again; a new engine loaded the
+ * streets, railways and terrain again and built the drawing several times over (Homlo: switching scenarios was
+ * too slow). An engine kept before is closed; this one is closed after a minute unless taken.
+ */
+export function keepEngine(key: string, engine: RailEditorEngine, tiles: LoadedTiles) {
+  dropKeptEngine();
+  keptEngine = { key, engine, tiles, timer: setTimeout(dropKeptEngine, KEEP_ENGINE_MS) };
+}
+
+/** The engine kept for this project, taken (null when there is none; one of another project is closed). */
+export function takeKeptEngine(key: string): { engine: RailEditorEngine; tiles: LoadedTiles } | null {
+  if (keptEngine?.key !== key) {
+    dropKeptEngine();
+    return null;
+  }
+  clearTimeout(keptEngine.timer);
+  const { engine, tiles } = keptEngine;
+  keptEngine = null;
+  return { engine, tiles };
+}
+
 export function editorEngineInPage(e: RailEngine): RailEditorEngine {
   const layers = new RailLayers();
   let nextId = 1;

@@ -54,6 +54,8 @@ export const STORAGE_LABEL_LAYER = `${P}storage-labels`;
 export const TRACK_END_LAYER = `${P}track-ends`;
 /** Stations as dots, symbols and markers, with their names (map/stopRules). */
 export const STATION_MARKS = `${P}station-marks`;
+/** What a track drawn or selected needs room for: straights, turnouts and ramps with their lengths. */
+export const NEEDS_LAYER = `${P}needs`;
 /** Name layer of the selected station (always shown); the layers below it are the classes' names. */
 const SELECTED_NAME = `${P}station-name-selected`;
 /** Purpose: the name layer of a station class; `hub` is the highest in the stack, `bus` the lowest. */
@@ -90,6 +92,17 @@ const kindIs = (...kinds: string[]): FilterSpecification =>
 const atZ = (z: number, f?: FilterSpecification): FilterSpecification =>
   (f ? ["all", ["==", ["get", "z"], z], f] : ["==", ["get", "z"], z]) as FilterSpecification;
 
+/** The colour of a stretch a track needs room for, by its kind. */
+const needColor = [
+  "match",
+  ["get", "kind"],
+  "turnout",
+  COLORS.accent,
+  "ramp",
+  COLORS.warn,
+  COLORS.ok,
+] as ExpressionSpecification;
+
 /**
  * Purpose: add the railway sources and layers once. One stack per level, lowest level first;
  * inside a level all beds and sleepers come before all rails, so tracks that meet or cross on one
@@ -106,6 +119,7 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   map.addSource(STORAGE_LABEL_LAYER, { type: "geojson", data: EMPTY as never });
   map.addSource(OVERVIEW, { type: "geojson", data: EMPTY as never });
   map.addSource(STATION_MARKS, { type: "geojson", data: EMPTY as never });
+  map.addSource(NEEDS_LAYER, { type: "geojson", data: EMPTY as never });
   const layers: LayerSpecification[] = [];
   // The overview of existing railways from the project's import, while the map is zoomed out past where the
   // railway tiles load; from there on the tiles' railways (below) take over.
@@ -454,13 +468,13 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       },
     },
     {
-      // Signals: post and an arm pointing in the direction of travel the signal governs.
+      // Signals: post and an arm pointing in the direction of travel the signal governs, one line each.
       id: `${P}signal-posts`,
       type: "line",
       source: `${P}signals`,
       minzoom: 15,
       filter: ["==", ["geometry-type"], "LineString"] as FilterSpecification,
-      layout: { "line-cap": "round" },
+      layout: { "line-join": "round", "line-cap": "round" },
       paint: { "line-color": COLORS.signalPost, "line-width": metres(0.25, lat, 1.5) },
     },
     {
@@ -565,6 +579,32 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
       minzoom: 15,
       layout: { "text-field": ["get", "label"], "text-size": 11, "text-offset": [0, 1.2] },
       paint: { "text-color": COLORS.storage, "text-halo-color": "#fff", "text-halo-width": 1.5 },
+    },
+    {
+      // What the track drawn or selected needs room for, beside it: straights green, turnouts teal, ramps amber.
+      id: NEEDS_LAYER,
+      type: "line",
+      source: NEEDS_LAYER,
+      layout: { "line-cap": "butt" },
+      paint: {
+        "line-color": needColor,
+        "line-width": 6,
+        "line-opacity": 0.45,
+        "line-offset": -9,
+      },
+    },
+    {
+      id: `${NEEDS_LAYER}-labels`,
+      type: "symbol",
+      source: NEEDS_LAYER,
+      layout: {
+        "symbol-placement": "line-center",
+        "text-field": ["get", "label"],
+        "text-size": 11,
+        "text-offset": [0, -1.6],
+        "text-allow-overlap": true,
+      },
+      paint: { "text-color": needColor, "text-halo-color": "#fff", "text-halo-width": 1.5 },
     },
     {
       id: TRACK_END_LAYER,
@@ -711,6 +751,11 @@ export function drawRailOverview(map: MapLibreMap, lines: FeatureCollection): vo
 /** Purpose: label the storage tracks. Side effects: replaces the source's data. */
 export function drawStorageLabels(map: MapLibreMap, labels: FeatureCollection): void {
   (map.getSource(STORAGE_LABEL_LAYER) as GeoJSONSource | undefined)?.setData(labels as never);
+}
+
+/** Purpose: draw what the track drawn or selected needs room for (`straightNeeds`). Side effects: replaces the data. */
+export function drawNeeds(map: MapLibreMap, needs: FeatureCollection): void {
+  (map.getSource(NEEDS_LAYER) as GeoJSONSource | undefined)?.setData(needs as never);
 }
 
 /** Purpose: show or hide the connection points (while drawing track). */
