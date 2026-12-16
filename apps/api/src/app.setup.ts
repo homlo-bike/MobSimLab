@@ -102,6 +102,10 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // Nest adds no JSON parser of its own once one is registered, so both are registered here.
   app.use("/api/projects/:id/drawings", json({ limit: "8mb" }));
   app.use("/api/terrain", json({ limit: "2mb" }));
+  // The project area: up to 50 polygons of up to 2000 corners, sent twice by the estimate (the drawn area and the
+  // saved one), about 5 MB of JSON. A region imported from OpenStreetMap alone has up to 1500 corners.
+  app.use("/api/projects/:id/area", json({ limit: "8mb" }));
+  app.use("/api/area/estimate", json({ limit: "8mb" }));
   // The map's "Buildings near infrastructure" layer sends the drawn network (tracks, lines and stops).
   app.use("/api/street-network/building-clashes", json({ limit: "4mb" }));
   // Station catchments for the benefit tables: up to 400 areas of up to 200 corners (about 3.5 MB of JSON).
