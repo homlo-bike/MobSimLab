@@ -35,8 +35,10 @@ export const agentExtrasAr = {
   "agentx.partConflict": "حفظ أحدهم هذا منذ أن بدأ الوكيل منه.",
   "agentx.accept": "قبول",
   "agentx.reject": "رفض",
-  "agentx.acceptConflict": "حفظ أحدهم {parts} منذ أن بدأ الوكيل. «قبول على أي حال» يستبدل تلك التغييرات.",
-  "agentx.acceptAnyway": "قبول على أي حال",
+  "agentx.acceptConflict":
+    "حفظ أحدهم {parts} منذ أن بدأ الوكيل، وغيّر الأماكن نفسها التي غيّرها الوكيل: {objects}. لم يُحفظ شيء. ارفض الاقتراح واطلب من الوكيل إجراء تغييراته مرة أخرى على النسخة المحفوظة.",
+  "agentx.acceptTooOld":
+    "حفظ أحدهم {parts} منذ أن بدأ الوكيل، وهذا الاقتراح أقدم من أن يُدمج. لم يُحفظ شيء. ارفضه واطلب من الوكيل إجراء تغييراته مرة أخرى على النسخة المحفوظة.",
   "agentx.acceptDone": "تم الحفظ: {parts}.",
   "agentx.rejected": "تم الرفض. لم يُحفظ شيء.",
   "agentx.op.added": "أُضيف",

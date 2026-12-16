@@ -11,7 +11,16 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { sql } from "kysely";
 import { geodataDirs, geodataSettings } from "../geodata/settings";
-import { draftParts, lastProposals, proposeDraft, recordEdit, type ProposalState } from "../agents/edits";
+import {
+  draftParts,
+  lastProposals,
+  openProposalPart,
+  otherOpenProposals,
+  type OtherProposal,
+  proposeDraft,
+  recordEdit,
+  type ProposalState,
+} from "../agents/edits";
 import {
   agentAccess,
   agentCall,
@@ -1072,7 +1081,7 @@ export class ProjectsService {
         tool: agent.tool,
         doc,
         baseVersion,
-        saved: cur ? { version: cur.version } : null,
+        saved: cur ? { version: cur.version, doc: cur.doc } : null,
       });
       if (r === "conflict") {
         const part = (await draftParts(tx, agent.connectionId, id)).find((x) => x.kind === kind);
@@ -1230,6 +1239,29 @@ export class ProjectsService {
     if (!call) return [];
     await this.load(actor, id, "read");
     return lastProposals(this.db, call.connectionId, id);
+  }
+
+  /**
+   * Purpose: the open proposals for a project the agent calling may read, made by the other agents its person
+   * connected, so it can check them before the person decides. None without an agent.
+   */
+  async otherAgentProposals(actor: ProjectActor, id: string): Promise<OtherProposal[]> {
+    const call = agentCall();
+    if (!call) return [];
+    await this.load(actor, id, "read");
+    return otherOpenProposals(this.db, call.userId, call.connectionId, id);
+  }
+
+  /**
+   * Purpose: one part as an open proposal of the agent calling, or of another agent its person connected, has
+   * it, for a project the agent may read. Output: null when there is no such open proposal or it does not
+   * change the part.
+   */
+  async agentProposalPart(actor: ProjectActor, id: string, proposalId: string, kind: DrawingKind) {
+    const call = agentCall();
+    if (!call) return null;
+    await this.load(actor, id, "read");
+    return openProposalPart(this.db, call.userId, id, proposalId, kind);
   }
 
   /** Purpose: the open proposal's parts of the agent calling, when it proposes its changes to this project. */

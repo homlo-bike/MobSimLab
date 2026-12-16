@@ -150,14 +150,17 @@ export interface AreaImportOrigin {
 }
 
 /**
- * Purpose: whether a layer is the WorldPop grid downloaded for the project area when the area was saved, and
+ * Purpose: whether a layer is the WorldPop grid downloaded for the project area when the area was saved (or GHSL's
+ * in its place, when WorldPop could not give it), and
  * not one the planner imported or uploaded. Layers from before imports recorded it count when they still have
  * the name and confidence such a download gives.
  */
 export function isAreaWorldPop(
   l: Pick<PopulationLayer, "source" | "name" | "confidence" | "options">,
 ): boolean {
-  if (l.source !== "worldpop") return false;
+  // A WorldPop download that GHSL filled in its place keeps the year it was asked for.
+  const filled = l.source === "ghsl" && typeof l.options.year === "number";
+  if (l.source !== "worldpop" && !filled) return false;
   if (typeof l.options.auto === "boolean") return l.options.auto;
   return l.confidence === "medium" && l.name === `WorldPop ${String(l.options.year)}`;
 }
@@ -222,6 +225,8 @@ export const RETRY_AFTER_MS = [5 * 60_000, 15 * 60_000, 45 * 60_000];
  */
 export function isTemporary(e: unknown): boolean {
   if (e instanceof OverpassError) return !e.rejected && [429, 502, 503, 504].includes(e.status);
+  // WorldPop failed and GHSL in its place too, one of them on an outage that passes.
+  if (e instanceof Error && (e as { temporary?: unknown }).temporary === true) return true;
   return (e instanceof WorldPopError || e instanceof GhslError) && e.status === 504;
 }
 
@@ -1013,29 +1018,38 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     year: number,
   ): Promise<void> {
     const inside = new AreaIndex(polygons);
-    await this.progress(id, { step: "countries" });
-    const codes = await this.countriesFor(projectId, bbox);
-    if (!codes.length) throw new Error("OpenStreetMap places no country in the project area");
-    const entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c, year)))).filter(
-      (e): e is WorldPopEntry => !!e,
-    );
-    if (!entries.length) throw new Error(`WorldPop has no population grid for ${codes.join(", ")}`);
-    const files = await this.withProgress(
-      id,
-      "download",
-      () => {
-        const each = entries.map((e) => this.worldpop.downloadProgress(e)).filter((p) => !!p);
-        return each.length
-          ? {
-              receivedBytes: each.reduce((a, p) => a + p.receivedBytes, 0),
-              totalBytes: each.some((p) => p.totalBytes === null)
-                ? null
-                : each.reduce((a, p) => a + p.totalBytes!, 0),
-            }
-          : null;
-      },
-      Promise.all(entries.map((e) => this.worldpop.file(e))),
-    );
+    let entries: WorldPopEntry[];
+    let files: Awaited<ReturnType<WorldPopClient["file"]>>[];
+    try {
+      await this.progress(id, { step: "countries" });
+      const codes = await this.countriesFor(projectId, bbox);
+      if (!codes.length) throw new Error("OpenStreetMap places no country in the project area");
+      entries = (await Promise.all(codes.map((c) => this.worldpop.entry(c, year)))).filter(
+        (e): e is WorldPopEntry => !!e,
+      );
+      if (!entries.length) throw new Error(`WorldPop has no population grid for ${codes.join(", ")}`);
+      const wanted = entries;
+      files = await this.withProgress(
+        id,
+        "download",
+        () => {
+          const each = wanted.map((e) => this.worldpop.downloadProgress(e)).filter((p) => !!p);
+          return each.length
+            ? {
+                receivedBytes: each.reduce((a, p) => a + p.receivedBytes, 0),
+                totalBytes: each.some((p) => p.totalBytes === null)
+                  ? null
+                  : each.reduce((a, p) => a + p.totalBytes!, 0),
+              }
+            : null;
+        },
+        Promise.all(wanted.map((e) => this.worldpop.file(e))),
+      );
+    } catch (e) {
+      // WorldPop could not give the grid (timed out, failed, no grid or no country for the area): GHSL's 100 m
+      // grid of the nearest epoch covers the same area and needs no country, as the point lookups do.
+      return this.ghslInstead(id, bbox, polygons, year, e);
+    }
     await this.progress(id, { step: "store" });
     const grid = emptyGrid(bbox);
     for (const f of files) await this.worldpop.addTo(grid, f);
@@ -1090,13 +1104,70 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
     return this.population.countriesOf(bbox, BACKGROUND_DEADLINE_MS);
   }
 
-  /** Purpose: GHSL cells whose centre lies in the polygons. */
+  /**
+   * Purpose: fill a WorldPop layer from GHSL's 100 m grid of the epoch nearest its year, when WorldPop could not
+   * give the grid. Once it is ready the layer names GHSL as its source (licence, address, citation, and the
+   * name when it was WorldPop's own), with a note why. When GHSL fails too, both reasons are given and the layer
+   * stays WorldPop's, so trying it again asks WorldPop first.
+   */
+  private async ghslInstead(
+    id: string,
+    bbox: Bbox,
+    polygons: readonly AreaPolygon[],
+    year: number,
+    cause: unknown,
+  ): Promise<void> {
+    const why = cause instanceof Error ? cause.message : String(cause);
+    const epoch = nearestEpoch(year);
+    this.log.warn(`population import ${id}: WorldPop could not give the grid (${why}); trying GHSL ${epoch}`);
+    try {
+      await this.importGhsl(id, bbox, polygons, epoch, "3ss", {
+        note: `WorldPop could not give the grid (${why}); GHSL ${epoch} was used.`,
+        before: async (tx) => {
+          const l = await tx
+            .selectFrom("geo.population_layer")
+            .select(["name", "options"])
+            .where("id", "=", id)
+            .executeTakeFirstOrThrow();
+          const o = l.options as { year?: unknown };
+          await tx
+            .updateTable("geo.population_layer")
+            .set({
+              source: "ghsl",
+              ...(l.name === `WorldPop ${String(o.year)}` ? { name: `GHSL ${epoch}, 100 m` } : {}),
+              licence: GHSL_SOURCE.licence,
+              source_url: GHSL_SOURCE.url,
+              citation: GHSL_SOURCE.citation,
+              reference_year: epoch,
+              resolution_m: GHSL_RESOLUTION_M["3ss"],
+            })
+            .where("id", "=", id)
+            .execute();
+          await sql`UPDATE geo.population_layer SET options = options || ${JSON.stringify({ epoch, resolution: "3ss" })}::jsonb WHERE id = ${id}`.execute(
+            tx,
+          );
+        },
+      });
+    } catch (e) {
+      const err = new Error(
+        `${why}; GHSL could not give it either: ${e instanceof Error ? e.message : String(e)}`,
+      );
+      // Tried again later when either source failed on an outage that passes.
+      throw isTemporary(cause) || isTemporary(e) ? Object.assign(err, { temporary: true }) : err;
+    }
+  }
+
+  /**
+   * Purpose: GHSL cells whose centre lies in the polygons. `instead` is given when GHSL fills a WorldPop layer:
+   * its note, and the change of the layer's details made as it turns ready.
+   */
   private async importGhsl(
     id: string,
     bbox: Bbox,
     polygons: readonly AreaPolygon[],
     epoch: number,
     res: GhslResolution,
+    instead?: { note: string; before: (tx: Database) => Promise<void> },
   ): Promise<void> {
     const inside = new AreaIndex(polygons);
     const urls = this.ghsl.urls(bbox, epoch, res);
@@ -1125,13 +1196,19 @@ export class PopulationLayersService implements OnModuleInit, OnModuleDestroy {
         p.push(people);
       }),
     );
+    // An area GHSL has no tile for at all would be a layer with nobody in it, not a stand-in for WorldPop.
+    if (instead && !got.tiles.length) throw new Error("GHSL has no tile for the project area");
     await this.progress(id, { step: "store" });
     const kept = coarsenMain({ w, s, e, n, p }, polygons);
     await this.insertCells(id, kept.w, kept.s, kept.e, kept.n, kept.p);
     const notes = got.missing.length
       ? [`GHSL has no tile ${got.missing.join(", ")} (open sea); it counts as nobody.`]
       : [];
-    await this.db.transaction().execute(async (tx) => this.finish(tx, id, { tiles: got.tiles }, notes));
+    if (instead) notes.unshift(instead.note);
+    await this.db.transaction().execute(async (tx) => {
+      await instead?.before(tx);
+      await this.finish(tx, id, { tiles: got.tiles }, notes);
+    });
   }
 
   // -------------------------------------------------------------------------------------------------------

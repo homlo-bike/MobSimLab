@@ -36,8 +36,9 @@ export const agentExtrasDe = {
   "agentx.accept": "Annehmen",
   "agentx.reject": "Ablehnen",
   "agentx.acceptConflict":
-    "Jemand hat {parts} gespeichert, seit der Agent begann. Trotzdem annehmen ersetzt diese Änderungen.",
-  "agentx.acceptAnyway": "Trotzdem annehmen",
+    "Jemand hat {parts} gespeichert, seit der Agent begann, und dieselben Stellen geändert wie der Agent: {objects}. Nichts wurde gespeichert. Lehnen Sie den Vorschlag ab und bitten Sie den Agenten, seine Änderungen auf der gespeicherten Version erneut vorzunehmen.",
+  "agentx.acceptTooOld":
+    "Jemand hat {parts} gespeichert, seit der Agent begann, und dieser Vorschlag ist zu alt zum Zusammenführen. Nichts wurde gespeichert. Lehnen Sie ihn ab und bitten Sie den Agenten, seine Änderungen auf der gespeicherten Version erneut vorzunehmen.",
   "agentx.acceptDone": "Gespeichert: {parts}.",
   "agentx.rejected": "Abgelehnt. Nichts wurde gespeichert.",
   "agentx.op.added": "hinzugefügt",

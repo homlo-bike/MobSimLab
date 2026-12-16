@@ -478,7 +478,15 @@ describe("agent connection settings", () => {
     expect(second.parts[0].conflict).toBe(true);
     const asks = await as("alice").post(`/api/agents/proposals/${second.id}/accept`, {});
     expect(asks.body.saved).toEqual([]);
-    expect(asks.body.conflicts[0]).toMatchObject({ kind: "preferences", version: 3 });
+    expect(asks.body.conflicts[0]).toMatchObject({
+      kind: "preferences",
+      version: 3,
+      objects: ["values › mode.dwell_s"],
+    });
+    // There is no accepting anyway: force does not replace the newer save.
+    expect(
+      (await as("alice").post(`/api/agents/proposals/${second.id}/accept`, { force: true })).body.saved,
+    ).toEqual([]);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(200);
     expect(await saved(pid, "preferences")).toMatchObject({
       version: 3,
@@ -499,6 +507,38 @@ describe("agent connection settings", () => {
       { id: p.id, status: "accepted", parts: ["preferences"] },
     ]);
     expect((await as("alice").post(`/api/agents/proposals/${second.id}/reject`)).status).toBe(404);
+  });
+
+  it("merges a proposal built on an older version onto the saves made since, keeping them (Syria bug log)", async () => {
+    const pid = await project("Proposal merged");
+    const put = (doc: object, baseVersion: number | null) =>
+      as("alice").put(`/api/projects/${pid}/drawings/preferences`, { doc, baseVersion });
+    expect((await put({ values: { "mode.dwell_s": 20, "mode.layover_min": 5 } }, null)).status).toBe(200);
+    const a = await agent([pid]);
+    expect((await settings(a.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    expect(
+      (
+        await agentEdit(a.token, pid, "preferences", 1, {
+          values: { "mode.dwell_s": 30, "mode.layover_min": 5 },
+        })
+      ).error,
+    ).toBe(false);
+    // The person saves another value meanwhile: version 2.
+    expect((await put({ values: { "mode.dwell_s": 20, "mode.layover_min": 8 } }, 1)).status).toBe(200);
+    const p = (await as("alice").get("/api/agents/proposals")).body.proposals.find(
+      (x: { projectId: string }) => x.projectId === pid,
+    );
+    // The review shows what the agent changed, not the person's later save undone.
+    expect(p.parts[0]).toMatchObject({
+      conflict: true,
+      changes: [{ path: "values › mode.dwell_s", op: "changed", before: "20", after: "30" }],
+    });
+    const accepted = await as("alice").post(`/api/agents/proposals/${p.id}/accept`, {});
+    expect(accepted.body).toEqual({ saved: ["preferences"], conflicts: [] });
+    expect(await saved(pid, "preferences")).toMatchObject({
+      version: 3,
+      doc: { values: { "mode.dwell_s": 30, "mode.layover_min": 8 } },
+    });
   });
 
   it("lets an agent start its proposal's part again from the project's own version", async () => {
@@ -549,6 +589,76 @@ describe("agent connection settings", () => {
     });
     expect(patched.error).toBe(false);
     expect(patched.json.version).toBe(5);
+  });
+
+  it("lets the person's other agents list and read an agent's open proposal, to check it (Syria checker)", async () => {
+    const pid = await project("Proposal checked");
+    expect(
+      (
+        await as("alice").put(`/api/projects/${pid}/drawings/preferences`, {
+          doc: { values: { "mode.dwell_s": 20 } },
+          baseVersion: null,
+        })
+      ).status,
+    ).toBe(200);
+    const maker = await agent([pid]);
+    const checker = await agent([pid]);
+    for (const c of [maker, checker])
+      expect((await settings(c.id, { projects: [{ projectId: pid, access: "propose" }] })).status).toBe(200);
+    const made = await agentEdit(maker.token, pid, "preferences", 1, { values: { "mode.dwell_s": 30 } });
+    expect(made.error).toBe(false);
+    const id = made.json.proposal_id as string;
+
+    // The checker has no proposal of its own, and sees the maker's open one with what it changes.
+    const seen = (await tool(checker.token, "get_project", { project_id: pid })).json;
+    expect(seen.your_proposals).toEqual([]);
+    expect(seen.other_agents_proposals).toEqual([
+      expect.objectContaining({
+        id,
+        agent: expect.any(String),
+        parts: [{ kind: "preferences", base_version: 1, version: 2 }],
+      }),
+    ]);
+    // The maker does not see its own proposal there.
+    expect((await tool(maker.token, "get_project", { project_id: pid })).json.other_agents_proposals).toEqual(
+      [],
+    );
+    // The checker reads the part as the proposal has it, and the project's own without proposal_id.
+    const proposed = await tool(checker.token, "read_project_data", {
+      project_id: pid,
+      kind: "preferences",
+      proposal_id: id,
+    });
+    expect(proposed.json).toMatchObject({
+      proposal_id: id,
+      version: 2,
+      base_version: 1,
+      value: { values: { "mode.dwell_s": 30 } },
+    });
+    expect(
+      (await tool(checker.token, "read_project_data", { project_id: pid, kind: "preferences" })).json,
+    ).toMatchObject({ version: 1, value: { values: { "mode.dwell_s": 20 } } });
+    // A part the proposal does not change, or a proposal no longer open, is refused.
+    const other = await tool(checker.token, "read_project_data", {
+      project_id: pid,
+      kind: "fleet",
+      proposal_id: id,
+    });
+    expect(other.error).toBe(true);
+    expect(other.text).toContain("is not an open proposal of this project that changes the fleet");
+    expect((await as("alice").post(`/api/agents/proposals/${id}/reject`)).status).toBe(200);
+    expect(
+      (await tool(checker.token, "get_project", { project_id: pid })).json.other_agents_proposals,
+    ).toEqual([]);
+    expect(
+      (
+        await tool(checker.token, "read_project_data", {
+          project_id: pid,
+          kind: "preferences",
+          proposal_id: id,
+        })
+      ).error,
+    ).toBe(true);
   });
 
   it("lets an agent that proposes its changes propose a population import, started when accepted (O89)", async () => {

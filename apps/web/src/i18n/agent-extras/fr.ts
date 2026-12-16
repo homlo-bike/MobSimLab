@@ -36,8 +36,9 @@ export const agentExtrasFr = {
   "agentx.accept": "Accepter",
   "agentx.reject": "Refuser",
   "agentx.acceptConflict":
-    "Quelqu'un a enregistré {parts} depuis le début de l'agent. Accepter quand même remplace ces modifications.",
-  "agentx.acceptAnyway": "Accepter quand même",
+    "Quelqu'un a enregistré {parts} depuis que l'agent a commencé et a modifié les mêmes endroits que l'agent : {objects}. Rien n'a été enregistré. Refusez la proposition et demandez à l'agent de refaire ses modifications sur la version enregistrée.",
+  "agentx.acceptTooOld":
+    "Quelqu'un a enregistré {parts} depuis que l'agent a commencé, et cette proposition est trop ancienne pour être fusionnée. Rien n'a été enregistré. Refusez-la et demandez à l'agent de refaire ses modifications sur la version enregistrée.",
   "agentx.acceptDone": "Enregistré : {parts}.",
   "agentx.rejected": "Refusée. Rien n'a été enregistré.",
   "agentx.op.added": "ajouté",

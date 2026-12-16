@@ -36,8 +36,9 @@ export const agentExtrasTr = {
   "agentx.accept": "Kabul et",
   "agentx.reject": "Reddet",
   "agentx.acceptConflict":
-    "Ajan başladığından beri biri {parts} kaydetti. Yine de kabul et, bu değişikliklerin yerine geçer.",
-  "agentx.acceptAnyway": "Yine de kabul et",
+    "Ajan başladığından beri biri {parts} kaydetti ve ajanla aynı yerleri değiştirdi: {objects}. Hiçbir şey kaydedilmedi. Öneriyi reddedin ve ajandan değişikliklerini kaydedilmiş sürüm üzerinde yeniden yapmasını isteyin.",
+  "agentx.acceptTooOld":
+    "Ajan başladığından beri biri {parts} kaydetti ve bu öneri birleştirilemeyecek kadar eski. Hiçbir şey kaydedilmedi. Reddedin ve ajandan değişikliklerini kaydedilmiş sürüm üzerinde yeniden yapmasını isteyin.",
   "agentx.acceptDone": "Kaydedildi: {parts}.",
   "agentx.rejected": "Reddedildi. Hiçbir şey kaydedilmedi.",
   "agentx.op.added": "eklendi",
