@@ -77,6 +77,39 @@ describe("project drawings", () => {
     expect(h.result.current.doc("railway")).toEqual({ stations: [9] });
   });
 
+  it("holds a change that removes most of the railway until the person saves it anyway or undoes it", async () => {
+    const rail = (n: number) => ({
+      stations: [],
+      tracks: Array.from({ length: n }, (_, i) => ({ id: i })),
+      switches: [],
+    });
+    const { api, store } = fakeApi({ railway: drawing("railway", rail(10), 3) });
+    const h = await open(api);
+    vi.useFakeTimers();
+    // Removing a few tracks saves as usual.
+    act(() => h.result.current.set("railway", rail(8)));
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(store.railway?.version).toBe(4);
+    // Removing most of them waits.
+    act(() => h.result.current.set("railway", rail(1)));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(api.saveDrawing).toHaveBeenCalledTimes(1);
+    expect(h.result.current.removal).toEqual({ kind: "railway", before: 8, after: 1 });
+    // Undo takes the change back and nothing is saved.
+    act(() => h.result.current.undo());
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(h.result.current.removal).toBeNull();
+    expect(api.saveDrawing).toHaveBeenCalledTimes(1);
+    expect(h.result.current.status).toBe("saved");
+    // Confirmed, it is saved.
+    act(() => h.result.current.set("railway", rail(0)));
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(h.result.current.removal).toEqual({ kind: "railway", before: 8, after: 0 });
+    await act(async () => h.result.current.saveRemoval());
+    expect(store.railway).toMatchObject({ version: 5, doc: rail(0) });
+    expect(h.result.current.removal).toBeNull();
+  });
+
   it("stops at a clash until the person keeps their drawing or takes the other one", async () => {
     const { api, store } = fakeApi({ "street-setups": drawing("street-setups", [{ way: 1 }], 1) });
     const h = await open(api);

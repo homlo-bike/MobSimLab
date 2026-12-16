@@ -11,6 +11,7 @@ import { apiTokensIg } from "./api-tokens/ig";
 import { liveIg } from "./live/ig";
 import { agentExtrasIg } from "./agent-extras/ig";
 import { agentSessionsIg } from "./agent-sessions/ig";
+import { versionHistoryIg } from "./version-history/ig";
 import { agentChatIg } from "./agent-chat/ig";
 import { agentAdminIg } from "./agent-admin/ig";
 import { depotsIg } from "./depots/ig";
@@ -652,6 +653,7 @@ export const ig: Messages = {
   ...liveIg,
   ...agentExtrasIg,
   ...agentSessionsIg,
+  ...versionHistoryIg,
   ...agentChatIg,
   ...agentAdminIg,
   ...mslabIg,

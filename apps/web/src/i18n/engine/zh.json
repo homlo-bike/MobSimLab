@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "请至少勾选一项权限",
   "api.tokens.choose_projects": "请选择所有项目或至少一个项目",
   "api.tokens.only_member_projects": "令牌只能访问你所在的项目",
-  "api.tokens.not_found": "没有这个 API 令牌"
+  "api.tokens.not_found": "没有这个 API 令牌",
+  "api.projects.version_not_kept": "该版本已不再保留",
+  "api.projects.version_cannot_open": "应用已无法打开此版本",
+  "api.projects.version_preview_railway_only": "只有铁路版本可以在地图上预览"
 }

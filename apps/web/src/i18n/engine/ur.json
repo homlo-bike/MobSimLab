@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "کم از کم ایک اجازت منتخب کریں",
   "api.tokens.choose_projects": "تمام پراجیکٹس یا کم از کم ایک پراجیکٹ منتخب کریں",
   "api.tokens.only_member_projects": "ٹوکن صرف ان پراجیکٹس تک پہنچ سکتا ہے جن کے آپ رکن ہیں",
-  "api.tokens.not_found": "ایسا کوئی API ٹوکن نہیں"
+  "api.tokens.not_found": "ایسا کوئی API ٹوکن نہیں",
+  "api.projects.version_not_kept": "یہ ورژن اب محفوظ نہیں",
+  "api.projects.version_cannot_open": "ایپ اب یہ ورژن نہیں کھول سکتی",
+  "api.projects.version_preview_railway_only": "نقشے پر صرف ریلوے کے ورژن دیکھے جا سکتے ہیں"
 }

@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "centang setidaknya satu izin",
   "api.tokens.choose_projects": "pilih semua proyek atau setidaknya satu proyek",
   "api.tokens.only_member_projects": "token hanya dapat menjangkau proyek tempat Anda menjadi anggota",
-  "api.tokens.not_found": "token API itu tidak ada"
+  "api.tokens.not_found": "token API itu tidak ada",
+  "api.projects.version_not_kept": "versi itu tidak lagi disimpan",
+  "api.projects.version_cannot_open": "aplikasi tidak bisa lagi membuka versi ini",
+  "api.projects.version_preview_railway_only": "hanya versi jalur kereta yang dapat dilihat di peta"
 }

@@ -11,6 +11,7 @@ import { apiTokensTr } from "./api-tokens/tr";
 import { liveTr } from "./live/tr";
 import { agentExtrasTr } from "./agent-extras/tr";
 import { agentSessionsTr } from "./agent-sessions/tr";
+import { versionHistoryTr } from "./version-history/tr";
 import { agentChatTr } from "./agent-chat/tr";
 import { agentAdminTr } from "./agent-admin/tr";
 import { depotsTr } from "./depots/tr";
@@ -651,6 +652,7 @@ export const tr: Messages = {
   ...liveTr,
   ...agentExtrasTr,
   ...agentSessionsTr,
+  ...versionHistoryTr,
   ...agentChatTr,
   ...agentAdminTr,
   ...mslabTr,

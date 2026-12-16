@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "họrọ opekata mpe otu ikike",
   "api.tokens.choose_projects": "họrọ ọrụ niile ma ọ bụ opekata mpe otu ọrụ",
   "api.tokens.only_member_projects": "akara nwere ike iru naanị ọrụ ị bụ onye otu",
-  "api.tokens.not_found": "enweghị akara API dị otú ahụ"
+  "api.tokens.not_found": "enweghị akara API dị otú ahụ",
+  "api.projects.version_not_kept": "a naghị edobe ụdị ahụ ọzọ",
+  "api.projects.version_cannot_open": "ngwa ahụ enweghịzi ike imeghe ụdị a",
+  "api.projects.version_preview_railway_only": "ọ bụ naanị ụdị ụzọ ụgbọ oloko ka a pụrụ ilele na maapụ"
 }

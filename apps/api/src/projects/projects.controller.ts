@@ -75,6 +75,9 @@ const visibilityBody = z.strictObject({
   visibility: z.enum(PROJECT_VISIBILITIES),
   licenceAccepted: z.boolean().optional(),
 });
+const versionsQuery = z.strictObject({ before: z.coerce.number().int().positive().optional() });
+const versionParam = z.coerce.number().int().positive();
+const restoreBody = z.strictObject({ baseVersion: z.number().int().positive().nullable() });
 const historyQuery = z.strictObject({
   id: z
     .string()
@@ -302,6 +305,103 @@ export class ProjectsController {
       throw new BadRequestException("the drawing is too large to save");
     return {
       drawing: await this.projects.saveDrawing(this.actor(req), parse(uuid, id), kind, doc, b.baseVersion),
+    };
+  }
+
+  /**
+   * Purpose: the kept versions of one drawing, newest first, with the parts that have versions and the current
+   * version. Query: `before` (a version, for the next page).
+   */
+  @Get(":id/drawings/:kind/versions")
+  @ApiDoc({
+    summary: "The kept versions of one drawing, newest first",
+    description:
+      "Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day. Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).",
+    query: versionsQuery,
+  })
+  @Requires("projects.read")
+  async drawingVersions(
+    @Param("id") id: string,
+    @Param("kind") kind: string,
+    @Query() query: unknown,
+    @Req() req: MslRequest,
+  ) {
+    if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    const q = parse(versionsQuery, query);
+    return this.projects.drawingVersions(this.actor(req), parse(uuid, id), kind, q.before);
+  }
+
+  /** Purpose: one kept version of a drawing with its document. */
+  @Get(":id/drawings/:kind/versions/:version")
+  @ApiDoc({ summary: "One kept version of a drawing with its document" })
+  @Requires("projects.read")
+  async drawingVersion(
+    @Param("id") id: string,
+    @Param("kind") kind: string,
+    @Param("version") version: string,
+    @Req() req: MslRequest,
+  ) {
+    if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    return {
+      version: await this.projects.drawingVersion(
+        this.actor(req),
+        parse(uuid, id),
+        kind,
+        parse(versionParam, version),
+      ),
+    };
+  }
+
+  /** Purpose: a kept railway version as GeoJSON (track and stations), to preview it on the map. */
+  @Get(":id/drawings/:kind/versions/:version/preview")
+  @ApiDoc({ summary: "A kept railway version as GeoJSON (track and stations), to preview it on the map" })
+  @Requires("projects.read")
+  async drawingVersionPreview(
+    @Param("id") id: string,
+    @Param("kind") kind: string,
+    @Param("version") version: string,
+    @Req() req: MslRequest,
+  ) {
+    if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    return {
+      preview: await this.projects.drawingVersionPreview(
+        this.actor(req),
+        parse(uuid, id),
+        kind,
+        parse(versionParam, version),
+      ),
+    };
+  }
+
+  /**
+   * Purpose: restore a kept version of a drawing: it is saved again as a new version. Body: `{ baseVersion }`,
+   * the version the caller has open. 409 `{ current }` when someone else saved first.
+   */
+  @Post(":id/drawings/:kind/versions/:version/restore")
+  @ApiDoc({
+    summary: "Restore a kept version of a drawing (saved again as a new version)",
+    description:
+      "Body: `{ baseVersion }`, the version the caller has open. 409 `{ current }` when someone else saved first.",
+    body: restoreBody,
+  })
+  @Requires("projects.read")
+  async restoreDrawingVersion(
+    @Param("id") id: string,
+    @Param("kind") kind: string,
+    @Param("version") version: string,
+    @Body() body: unknown,
+    @Req() req: MslRequest,
+  ) {
+    if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    const b = parse(restoreBody, body);
+    return {
+      drawing: await this.projects.restoreDrawingVersion(
+        this.actor(req),
+        parse(uuid, id),
+        kind,
+        parse(versionParam, version),
+        b.baseVersion,
+      ),
     };
   }
 

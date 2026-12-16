@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "khetha okungenani imvume eyodwa",
   "api.tokens.choose_projects": "khetha wonke amaphrojekthi noma okungenani iphrojekthi eyodwa",
   "api.tokens.only_member_projects": "ithokheni ingafinyelela kuphela amaphrojekthi oyilungu lawo",
-  "api.tokens.not_found": "ayikho ithokheni ye-API enjalo"
+  "api.tokens.not_found": "ayikho ithokheni ye-API enjalo",
+  "api.projects.version_not_kept": "leyo nguqulo ayisagcinwa",
+  "api.projects.version_cannot_open": "uhlelo lokusebenza alusakwazi ukuvula le nguqulo",
+  "api.projects.version_preview_railway_only": "izinguqulo zesitimela kuphela ezingabukwa kuqala emephini"
 }

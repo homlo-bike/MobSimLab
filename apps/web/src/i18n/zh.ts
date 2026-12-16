@@ -11,6 +11,7 @@ import { apiTokensZh } from "./api-tokens/zh";
 import { liveZh } from "./live/zh";
 import { agentExtrasZh } from "./agent-extras/zh";
 import { agentSessionsZh } from "./agent-sessions/zh";
+import { versionHistoryZh } from "./version-history/zh";
 import { agentChatZh } from "./agent-chat/zh";
 import { agentAdminZh } from "./agent-admin/zh";
 import { depotsZh } from "./depots/zh";
@@ -625,6 +626,7 @@ export const zh: Messages = {
   ...liveZh,
   ...agentExtrasZh,
   ...agentSessionsZh,
+  ...versionHistoryZh,
   ...agentChatZh,
   ...agentAdminZh,
   ...mslabZh,

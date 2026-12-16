@@ -11,6 +11,7 @@ import { apiTokensKk } from "./api-tokens/kk";
 import { liveKk } from "./live/kk";
 import { agentExtrasKk } from "./agent-extras/kk";
 import { agentSessionsKk } from "./agent-sessions/kk";
+import { versionHistoryKk } from "./version-history/kk";
 import { agentChatKk } from "./agent-chat/kk";
 import { agentAdminKk } from "./agent-admin/kk";
 import { depotsKk } from "./depots/kk";
@@ -651,6 +652,7 @@ export const kk: Messages = {
   ...liveKk,
   ...agentExtrasKk,
   ...agentSessionsKk,
+  ...versionHistoryKk,
   ...agentChatKk,
   ...agentAdminKk,
   ...mslabKk,

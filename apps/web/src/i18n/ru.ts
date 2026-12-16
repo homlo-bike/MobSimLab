@@ -11,6 +11,7 @@ import { apiTokensRu } from "./api-tokens/ru";
 import { liveRu } from "./live/ru";
 import { agentExtrasRu } from "./agent-extras/ru";
 import { agentSessionsRu } from "./agent-sessions/ru";
+import { versionHistoryRu } from "./version-history/ru";
 import { agentChatRu } from "./agent-chat/ru";
 import { agentAdminRu } from "./agent-admin/ru";
 import { depotsRu } from "./depots/ru";
@@ -654,6 +655,7 @@ export const ru: Messages = {
   ...liveRu,
   ...agentExtrasRu,
   ...agentSessionsRu,
+  ...versionHistoryRu,
   ...agentChatRu,
   ...agentAdminRu,
   ...mslabRu,

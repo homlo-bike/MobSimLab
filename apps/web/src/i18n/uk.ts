@@ -11,6 +11,7 @@ import { apiTokensUk } from "./api-tokens/uk";
 import { liveUk } from "./live/uk";
 import { agentExtrasUk } from "./agent-extras/uk";
 import { agentSessionsUk } from "./agent-sessions/uk";
+import { versionHistoryUk } from "./version-history/uk";
 import { agentChatUk } from "./agent-chat/uk";
 import { agentAdminUk } from "./agent-admin/uk";
 import { depotsUk } from "./depots/uk";
@@ -654,6 +655,7 @@ export const uk: Messages = {
   ...liveUk,
   ...agentExtrasUk,
   ...agentSessionsUk,
+  ...versionHistoryUk,
   ...agentChatUk,
   ...agentAdminUk,
   ...mslabUk,

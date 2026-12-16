@@ -11,6 +11,7 @@ import { apiTokensTa } from "./api-tokens/ta";
 import { liveTa } from "./live/ta";
 import { agentExtrasTa } from "./agent-extras/ta";
 import { agentSessionsTa } from "./agent-sessions/ta";
+import { versionHistoryTa } from "./version-history/ta";
 import { agentChatTa } from "./agent-chat/ta";
 import { agentAdminTa } from "./agent-admin/ta";
 import { depotsTa } from "./depots/ta";
@@ -659,6 +660,7 @@ export const ta: Messages = {
   ...liveTa,
   ...agentExtrasTa,
   ...agentSessionsTa,
+  ...versionHistoryTa,
   ...agentChatTa,
   ...agentAdminTa,
   ...mslabTa,

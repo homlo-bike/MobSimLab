@@ -1,4 +1,5 @@
 import type { SchematicThumb } from "../features/schematic/thumb";
+import { loadVersionPreview, loadVersions, restoreVersion } from "./versions";
 import { areaEstimator, projectAreaApi } from "../features/area/api";
 import { setPluginRuntime } from "../plugins/code/context";
 import type { PluginLimits } from "../plugins/code/runtime";
@@ -285,6 +286,11 @@ export function projectsApi(csrf: string) {
     drawings: (id: string, kind?: DrawingKind) => loadDrawings(id, kind),
     saveDrawing: <T>(id: string, kind: DrawingKind, doc: T, baseVersion: number | null) =>
       saveDrawing(csrf, id, kind, doc, baseVersion),
+    /** Kept versions of a part, a railway version's map preview, and restoring one (version history). */
+    versions: (id: string, kind: DrawingKind, before?: number) => loadVersions(id, kind, before),
+    versionPreview: (id: string, version: number) => loadVersionPreview(id, version),
+    restoreVersion: (id: string, kind: DrawingKind, version: number, baseVersion: number | null) =>
+      restoreVersion(csrf, id, kind, version, baseVersion),
     /** The project's simulation runs on the background worker, saved with the project. */
     runs: (id: string) => projectRuns(id, csrf),
     /** The project's road simulation runs (SUMO) on the background worker, with their replays. */

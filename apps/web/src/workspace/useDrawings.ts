@@ -19,6 +19,12 @@ interface Entry {
   json: string;
   /** The JSON of the save on its way, if any. */
   sending: string | null;
+  /** The document as the server has it (last loaded or saved), to see how much a change removes. */
+  saved: unknown;
+  /** A railway save held because it removes most of the railway, until the person confirms or undoes it. */
+  removal: BigRemoval | null;
+  /** The JSON the person confirmed saving although it removes most of the railway. */
+  allowed: string | null;
   version: number | null;
   dirty: boolean;
   inFlight: boolean;
@@ -79,6 +85,40 @@ const EMPTY_DOCS: Record<string, (from: Record<string, unknown>) => unknown> = {
   schematic: () => ({ pins: {}, labels: {} }),
 };
 
+/** A change that removes most of the railway, held before it is saved: how many objects there were and are. */
+export interface BigRemoval {
+  kind: DrawingKind;
+  /** Stations, tracks and switches the saved railway has. */
+  before: number;
+  /** Stations, tracks and switches the change leaves. */
+  after: number;
+}
+
+/** A save is held when it removes more than this share of the railway's objects… */
+const BIG_REMOVAL_SHARE = 0.5;
+/** …and at least this many of them. */
+const BIG_REMOVAL_MIN = 5;
+
+/** Purpose: how many stations, tracks and switches a railway document has (0 for anything else). */
+export function railwayObjects(doc: unknown): number {
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) return 0;
+  const d = doc as Record<string, unknown>;
+  const n = (v: unknown) => (Array.isArray(v) ? v.length : 0);
+  return n(d.stations) + n(d.tracks) + n(d.switches);
+}
+
+/**
+ * Purpose: whether a change of a drawing removes most of the railway (more than half of its stations, tracks and
+ * switches, and at least 5 of them), so it is held until the person confirms it. Output: the counts, or null.
+ */
+export function bigRemoval(kind: DrawingKind, saved: unknown, doc: unknown): BigRemoval | null {
+  if (kind !== "railway" || !saved) return null;
+  const before = railwayObjects(saved);
+  const after = railwayObjects(doc);
+  const removed = before - after;
+  return removed >= BIG_REMOVAL_MIN && removed > before * BIG_REMOVAL_SHARE ? { kind, before, after } : null;
+}
+
 /** Purpose: the empty document of a kind, made from the document it replaces; null for a kind without one. */
 export function emptyDoc(kind: DrawingKind, from: unknown): unknown {
   const make = EMPTY_DOCS[kind];
@@ -111,6 +151,9 @@ const empty = (): Entry => ({
   doc: null,
   json: "null",
   sending: null,
+  saved: null,
+  removal: null,
+  allowed: null,
   version: null,
   dirty: false,
   inFlight: false,
@@ -212,6 +255,14 @@ export function useDrawings(
       const { api: client, projectId: pid } = live.current;
       const doc = e.doc;
       const json = JSON.stringify(doc);
+      // A change that removes most of the railway waits for the person to confirm it (or undo it).
+      const big = e.allowed === json ? null : bigRemoval(kind, e.saved, doc);
+      if (big) {
+        e.removal = big;
+        tick();
+        return;
+      }
+      e.removal = null;
       e.inFlight = true;
       e.sending = json;
       e.dirty = false;
@@ -223,6 +274,8 @@ export function useDrawings(
           e.sending = null;
           e.version = d.version;
           e.json = json;
+          e.saved = doc;
+          e.allowed = null;
           e.failures = 0;
           e.error = null;
           if (e.dirty) push(kind);
@@ -257,6 +310,10 @@ export function useDrawings(
     e.doc = doc;
     const json = JSON.stringify(doc);
     const changed = json !== (e.sending ?? e.json);
+    if (!changed || e.removal) {
+      e.removal = null;
+      if (changed) tick();
+    }
     if (!changed) {
       if (e.dirty) {
         e.dirty = false;
@@ -347,6 +404,8 @@ export function useDrawings(
         if ((newer.current.get(kind)?.version ?? 0) <= d.version) newer.current.delete(kind);
         now.doc = d.doc;
         now.json = JSON.stringify(d.doc);
+        now.saved = d.doc;
+        now.removal = null;
         now.version = d.version;
         now.error = null;
         // The tool showing it opens again from the new drawing; undo no longer goes back over someone else's work.
@@ -404,6 +463,7 @@ export function useDrawings(
           const e = entry(k);
           e.doc = d.doc;
           e.json = JSON.stringify(d.doc);
+          e.saved = d.doc;
           e.version = d.version;
         }
         // Changes left on this device by a reload, a closed tab or a crash.
@@ -447,7 +507,7 @@ export function useDrawings(
             ?.put(projectId, { kind: k, doc: e.doc, baseVersion: e.version, at: Date.now() })
             .catch(() => undefined);
         }
-        if (e.dirty && !e.inFlight && e.clash === undefined && live.current.editable)
+        if (e.dirty && !e.inFlight && e.clash === undefined && !e.removal && live.current.editable)
           void live.current.api.saveDrawing(projectId, k, e.doc, e.version).catch(() => undefined);
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the session counter is meant to be read when the cleanup runs
@@ -528,6 +588,20 @@ export function useDrawings(
     },
     /** The last drawing someone else changed that this window loaded, to say so. */
     changed,
+    /** A change that removes most of the railway, held until the person saves it anyway or undoes it. */
+    removal: all.find(([, e]) => e.removal)?.[1].removal ?? null,
+    /** Purpose: save the held change that removes most of the railway after all. */
+    saveRemoval: () => {
+      for (const [k, e] of entries.current) {
+        if (!e.removal) continue;
+        e.allowed = JSON.stringify(e.doc);
+        e.removal = null;
+        push(k);
+      }
+      tick();
+    },
+    /** Purpose: the version of a drawing this window has (null: never saved), for a restore to be based on. */
+    versionOf: (kind: DrawingKind) => entries.current.get(kind)?.version ?? null,
     /** Purpose: after a refused save (say an expired session), send every unsaved drawing again. */
     retry: () => {
       for (const [k, e] of entries.current) {
@@ -544,6 +618,7 @@ export function useDrawings(
       if (!clashAt) return;
       const [k, e] = clashAt;
       e.version = e.clash?.version ?? null;
+      e.saved = e.clash?.doc ?? null;
       e.clash = undefined;
       e.dirty = true;
       push(k);
@@ -554,6 +629,8 @@ export function useDrawings(
       const [, e] = clashAt;
       e.doc = e.clash?.doc ?? null;
       e.json = JSON.stringify(e.doc);
+      e.saved = e.doc;
+      e.removal = null;
       e.version = e.clash?.version ?? null;
       e.clash = undefined;
       e.dirty = false;

@@ -11,6 +11,7 @@ import { apiTokensKo } from "./api-tokens/ko";
 import { liveKo } from "./live/ko";
 import { agentExtrasKo } from "./agent-extras/ko";
 import { agentSessionsKo } from "./agent-sessions/ko";
+import { versionHistoryKo } from "./version-history/ko";
 import { agentChatKo } from "./agent-chat/ko";
 import { agentAdminKo } from "./agent-admin/ko";
 import { depotsKo } from "./depots/ko";
@@ -640,6 +641,7 @@ export const ko: Messages = {
   ...liveKo,
   ...agentExtrasKo,
   ...agentSessionsKo,
+  ...versionHistoryKo,
   ...agentChatKo,
   ...agentAdminKo,
   ...mslabKo,

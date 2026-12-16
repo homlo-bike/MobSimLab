@@ -11,6 +11,7 @@ import { apiTokensZu } from "./api-tokens/zu";
 import { liveZu } from "./live/zu";
 import { agentExtrasZu } from "./agent-extras/zu";
 import { agentSessionsZu } from "./agent-sessions/zu";
+import { versionHistoryZu } from "./version-history/zu";
 import { agentChatZu } from "./agent-chat/zu";
 import { agentAdminZu } from "./agent-admin/zu";
 import { depotsZu } from "./depots/zu";
@@ -659,6 +660,7 @@ export const zu: Messages = {
   ...liveZu,
   ...agentExtrasZu,
   ...agentSessionsZu,
+  ...versionHistoryZu,
   ...agentChatZu,
   ...agentAdminZu,
   ...mslabZu,

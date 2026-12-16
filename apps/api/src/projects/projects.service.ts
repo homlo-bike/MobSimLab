@@ -43,6 +43,15 @@ import {
 } from "../db/database";
 import { projectParticipants } from "./participants";
 import { DRAWING_KINDS, type DrawingKind, sameDocument, withoutThumb } from "./drawings";
+import {
+  hasVersion,
+  keepVersion,
+  lastKeptVersion,
+  MAX_VERSIONS_LISTED,
+  railwayPreview,
+  type VersionStats,
+  versionStats,
+} from "./drawing-versions";
 import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON, type ValueState, valueChanges } from "./value-history";
 import { checkTokenProject, grantTokenProject, narrowToToken } from "../iam/api-tokens";
 
@@ -124,6 +133,26 @@ export interface ProjectDrawing {
    * the proposal, and the part's version in the project, which the proposal leaves alone (null: never saved).
    */
   proposal?: { id: string; liveVersion: number | null };
+}
+
+/** One kept version of a project's part, as the History panel lists it (db/migrations/0046_drawing_versions.sql). */
+export interface DrawingVersion {
+  version: number;
+  savedAt: string;
+  savedBy: { id: string; displayName: string | null } | null;
+  /** The agent that saved it for its person; null when the person saved it. */
+  agent: { client: string; tool: string | null } | null;
+  /** The version this one restored; null for an ordinary save. */
+  restoredFrom: number | null;
+  stats: VersionStats | null;
+}
+
+/** One kept version's document. */
+export interface DrawingVersionDoc {
+  kind: DrawingKind;
+  version: number;
+  savedAt: string;
+  doc: unknown;
 }
 
 /**
@@ -926,6 +955,7 @@ export class ProjectsService {
     kind: DrawingKind,
     doc: unknown,
     baseVersion: number | null,
+    opts: { restoredFrom?: number } = {},
   ): Promise<ProjectDrawing> {
     const json = JSON.stringify(doc);
     // An agent that proposes its changes to this project saves into its proposal (ADR-0035, agent extras).
@@ -959,6 +989,20 @@ export class ProjectsService {
       }
       const schemaVersion = DRAWING_KINDS[kind].schemaVersion;
       const now = new Date();
+      // A part saved before version history began, or copied or imported, keeps the version it replaces too.
+      if (cur && !(await hasVersion(tx, id, kind, cur.version)))
+        await keepVersion(tx, {
+          projectId: id,
+          kind,
+          version: cur.version,
+          schemaVersion: cur.schema_version,
+          json: JSON.stringify(cur.doc),
+          doc: cur.doc,
+          savedBy: cur.updated_by,
+          savedAt: cur.updated_at,
+        });
+      // A part taken away and saved again goes on counting from its history, so its versions stay apart.
+      const next = cur ? cur.version + 1 : (await lastKeptVersion(tx, id, kind)) + 1;
       if (cur)
         await tx
           .updateTable("project.drawing")
@@ -981,10 +1025,23 @@ export class ProjectsService {
             kind,
             schema_version: schemaVersion,
             doc: json,
+            version: next,
             updated_by: actor.userId,
             updated_at: now,
           })
           .execute();
+      await keepVersion(tx, {
+        projectId: id,
+        kind,
+        version: next,
+        schemaVersion,
+        json,
+        doc,
+        savedBy: actor.userId,
+        savedAt: now,
+        agent: actor.agent ? { client: actor.agent.client, tool: actor.agent.tool } : null,
+        restoredFrom: opts.restoredFrom ?? null,
+      });
       await tx.updateTable("project.project").set({ updated_at: now }).where("id", "=", id).execute();
       // What an agent changes is kept with what it replaced, so its person can undo it.
       if (actor.agent)
@@ -995,7 +1052,7 @@ export class ProjectsService {
           kind,
           tool: actor.agent.tool,
           before: cur ? { version: cur.version, doc: cur.doc } : null,
-          afterVersion: (cur?.version ?? 0) + 1,
+          afterVersion: next,
         });
       await this.log(
         actor,
@@ -1004,8 +1061,9 @@ export class ProjectsService {
         cur ? { kind, version: cur.version } : null,
         {
           kind,
-          version: (cur?.version ?? 0) + 1,
+          version: next,
           bytes: Buffer.byteLength(json),
+          ...(opts.restoredFrom !== undefined ? { restoredFrom: opts.restoredFrom } : {}),
           ...(actor.agent ? { agent: actor.agent } : {}),
         },
         tx,
@@ -1125,6 +1183,159 @@ export class ProjectsService {
       updatedBy: { id: actor.userId, displayName: null },
       proposal: { id: version.proposalId, liveVersion: version.liveVersion },
     };
+  }
+
+  /**
+   * Purpose: the kept versions of one part of a project, newest first, for anyone who may read the project
+   * (db/migrations/0046_drawing_versions.sql). Inputs: the part, and `before` (a version: list only older ones,
+   * for the next page). Output: the parts that have kept versions (with how many), the part's current version
+   * (null: not saved now), at most MAX_VERSIONS_LISTED versions, and whether there are older ones.
+   */
+  async drawingVersions(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    before?: number,
+  ): Promise<{
+    parts: { kind: DrawingKind; versions: number }[];
+    current: number | null;
+    versions: DrawingVersion[];
+    more: boolean;
+  }> {
+    await this.load(actor, id, "read");
+    const parts = await this.db
+      .selectFrom("project.drawing_version")
+      .select(["kind", (eb) => eb.fn.countAll<string>().as("n")])
+      .where("project_id", "=", id)
+      .groupBy("kind")
+      .orderBy("kind")
+      .execute();
+    const cur = await this.db
+      .selectFrom("project.drawing as d")
+      .leftJoin("iam.user as du", "du.id", "d.updated_by")
+      .select(["d.version", "d.doc", "d.updated_at", "d.updated_by", "du.display_name as updated_by_name"])
+      .where("d.project_id", "=", id)
+      .where("d.kind", "=", kind)
+      .executeTakeFirst();
+    let q = this.db
+      .selectFrom("project.drawing_version as v")
+      .leftJoin("iam.user as u", "u.id", "v.saved_by")
+      .select([
+        "v.version",
+        "v.saved_at",
+        "v.saved_by",
+        "u.display_name",
+        "v.agent_client",
+        "v.agent_tool",
+        "v.restored_from",
+        "v.stats",
+      ])
+      .where("v.project_id", "=", id)
+      .where("v.kind", "=", kind)
+      .orderBy("v.version", "desc")
+      .limit(MAX_VERSIONS_LISTED + 1);
+    if (before !== undefined) q = q.where("v.version", "<", before);
+    const rows = await q.execute();
+    const versions: DrawingVersion[] = rows.slice(0, MAX_VERSIONS_LISTED).map((r) => ({
+      version: r.version,
+      savedAt: r.saved_at.toISOString(),
+      savedBy: r.saved_by ? { id: r.saved_by, displayName: r.display_name } : null,
+      agent: r.agent_client ? { client: r.agent_client, tool: r.agent_tool } : null,
+      restoredFrom: r.restored_from,
+      stats: r.stats as VersionStats | null,
+    }));
+    // A part saved before version history began, or copied or imported, is listed at its current version too.
+    if (cur && before === undefined && !versions.some((v) => v.version === cur.version))
+      versions.unshift({
+        version: cur.version,
+        savedAt: cur.updated_at.toISOString(),
+        savedBy: cur.updated_by ? { id: cur.updated_by, displayName: cur.updated_by_name } : null,
+        agent: null,
+        restoredFrom: null,
+        stats: versionStats(kind, cur.doc),
+      });
+    const listed = parts.filter((p) => Object.hasOwn(DRAWING_KINDS, p.kind));
+    if (cur && !listed.some((p) => p.kind === kind)) listed.push({ kind, n: "1" });
+    return {
+      parts: listed.map((p) => ({ kind: p.kind as DrawingKind, versions: Number(p.n) })),
+      current: cur?.version ?? null,
+      versions,
+      more: rows.length > MAX_VERSIONS_LISTED,
+    };
+  }
+
+  /**
+   * Purpose: one kept version of a part with its document, for anyone who may read the project; the current
+   * version too when it was saved before version history began. 404 when that version is not kept.
+   */
+  async drawingVersion(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    version: number,
+  ): Promise<DrawingVersionDoc> {
+    await this.load(actor, id, "read");
+    return this.keptVersion(this.db, id, kind, version);
+  }
+
+  /**
+   * Purpose: a railway version as map features (track and stations), to preview it on the map. Anyone who may
+   * read the project. 404 when that version is not kept; 400 for another kind of part.
+   */
+  async drawingVersionPreview(actor: ProjectActor, id: string, kind: DrawingKind, version: number) {
+    if (kind !== "railway")
+      throw new BadRequestException("only railway versions can be previewed on the map");
+    const v = await this.drawingVersion(actor, id, kind, version);
+    return railwayPreview(v.doc);
+  }
+
+  /**
+   * Purpose: restore a kept version of a part: its document is saved again as a new version (so a restore can be
+   * undone by restoring the version before it). Owners and Editors. Inputs: the part, the version to restore and
+   * `baseVersion`, the version the caller has open (as for a save).
+   * Output: the saved part. Side effects: as saveDrawing, with `restoredFrom` in its version and audit entry; 409
+   * when someone saved since `baseVersion`; 404 when that version is not kept.
+   */
+  async restoreDrawingVersion(
+    actor: ProjectActor,
+    id: string,
+    kind: DrawingKind,
+    version: number,
+    baseVersion: number | null,
+  ): Promise<ProjectDrawing> {
+    await this.load(actor, id, "edit");
+    const v = await this.keptVersion(this.db, id, kind, version);
+    const ok = (DRAWING_KINDS[kind].schema as { safeParse(x: unknown): { success: boolean } }).safeParse(
+      v.doc,
+    );
+    if (!ok.success) throw new BadRequestException("this version can no longer be opened by the app");
+    return this.saveDrawing(actor, id, kind, v.doc, baseVersion, { restoredFrom: version });
+  }
+
+  /** Purpose: a kept version of a part, or its current one when the history does not hold it; 404 when neither. */
+  private async keptVersion(
+    db: Database,
+    id: string,
+    kind: DrawingKind,
+    version: number,
+  ): Promise<DrawingVersionDoc> {
+    const r = await db
+      .selectFrom("project.drawing_version")
+      .select(["version", "doc", "saved_at"])
+      .where("project_id", "=", id)
+      .where("kind", "=", kind)
+      .where("version", "=", version)
+      .executeTakeFirst();
+    if (r) return { kind, version: r.version, savedAt: r.saved_at.toISOString(), doc: r.doc };
+    const cur = await db
+      .selectFrom("project.drawing")
+      .select(["version", "doc", "updated_at"])
+      .where("project_id", "=", id)
+      .where("kind", "=", kind)
+      .where("version", "=", version)
+      .executeTakeFirst();
+    if (!cur) throw new NotFoundException("that version is no longer kept");
+    return { kind, version: cur.version, savedAt: cur.updated_at.toISOString(), doc: cur.doc };
   }
 
   /**

@@ -11,6 +11,7 @@ import { apiTokensAr } from "./api-tokens/ar";
 import { liveAr } from "./live/ar";
 import { agentExtrasAr } from "./agent-extras/ar";
 import { agentSessionsAr } from "./agent-sessions/ar";
+import { versionHistoryAr } from "./version-history/ar";
 import { agentChatAr } from "./agent-chat/ar";
 import { agentAdminAr } from "./agent-admin/ar";
 import { depotsAr } from "./depots/ar";
@@ -637,6 +638,7 @@ export const ar: Messages = {
   ...liveAr,
   ...agentExtrasAr,
   ...agentSessionsAr,
+  ...versionHistoryAr,
   ...agentChatAr,
   ...agentAdminAr,
   ...mslabAr,

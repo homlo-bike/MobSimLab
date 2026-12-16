@@ -2556,6 +2556,72 @@ Body (JSON):
 
 Answer `200` (application/json): OK.
 
+### `GET /api/projects/{id}/drawings/{kind}/versions`
+
+The kept versions of one drawing, newest first
+
+Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day. Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `kind` | path | string | yes |  |
+| `before` | query | integer | no |  |
+
+Answer `200` (application/json): OK.
+
+### `GET /api/projects/{id}/drawings/{kind}/versions/{version}`
+
+One kept version of a drawing with its document
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `kind` | path | string | yes |  |
+| `version` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `GET /api/projects/{id}/drawings/{kind}/versions/{version}/preview`
+
+A kept railway version as GeoJSON (track and stations), to preview it on the map
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `kind` | path | string | yes |  |
+| `version` | path | string | yes |  |
+
+Answer `200` (application/json): OK.
+
+### `POST /api/projects/{id}/drawings/{kind}/versions/{version}/restore`
+
+Restore a kept version of a drawing (saved again as a new version)
+
+Body: `{ baseVersion }`, the version the caller has open. 409 `{ current }` when someone else saved first.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `kind` | path | string | yes |  |
+| `version` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `baseVersion` | integer \\| null | yes |  |
+
+Answer `201` (application/json): OK.
+
 ### `POST /api/projects/{id}/duplicate`
 
 Copy into a new project the caller owns

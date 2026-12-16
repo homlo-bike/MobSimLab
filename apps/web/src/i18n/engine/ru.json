@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "отметьте хотя бы одно разрешение",
   "api.tokens.choose_projects": "выберите все проекты или хотя бы один проект",
   "api.tokens.only_member_projects": "токен может получать доступ только к проектам, в которых вы участвуете",
-  "api.tokens.not_found": "такого API-токена нет"
+  "api.tokens.not_found": "такого API-токена нет",
+  "api.projects.version_not_kept": "эта версия больше не хранится",
+  "api.projects.version_cannot_open": "приложение больше не может открыть эту версию",
+  "api.projects.version_preview_railway_only": "на карте можно посмотреть только версии железной дороги"
 }

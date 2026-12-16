@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "marca al menos un permiso",
   "api.tokens.choose_projects": "elige todos los proyectos o al menos uno",
   "api.tokens.only_member_projects": "un token solo puede llegar a proyectos de los que eres miembro",
-  "api.tokens.not_found": "no existe ese token de API"
+  "api.tokens.not_found": "no existe ese token de API",
+  "api.projects.version_not_kept": "esa versión ya no se conserva",
+  "api.projects.version_cannot_open": "la aplicación ya no puede abrir esta versión",
+  "api.projects.version_preview_railway_only": "solo las versiones del ferrocarril se pueden ver en el mapa"
 }

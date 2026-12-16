@@ -660,5 +660,8 @@
   "api.tokens.tick_permission": "অন্তত একটি অনুমতিতে টিক দিন",
   "api.tokens.choose_projects": "সব প্রকল্প বা অন্তত একটি প্রকল্প বেছে নিন",
   "api.tokens.only_member_projects": "টোকেন শুধু সেই প্রকল্পে পৌঁছাতে পারে যার আপনি সদস্য",
-  "api.tokens.not_found": "এমন কোনো API টোকেন নেই"
+  "api.tokens.not_found": "এমন কোনো API টোকেন নেই",
+  "api.projects.version_not_kept": "সেই সংস্করণ আর রাখা নেই",
+  "api.projects.version_cannot_open": "অ্যাপটি আর এই সংস্করণ খুলতে পারে না",
+  "api.projects.version_preview_railway_only": "মানচিত্রে শুধু রেলপথের সংস্করণ দেখা যায়"
 }

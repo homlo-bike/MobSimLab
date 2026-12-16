@@ -11,6 +11,7 @@ import { apiTokensDe } from "./api-tokens/de";
 import { liveDe } from "./live/de";
 import { agentExtrasDe } from "./agent-extras/de";
 import { agentSessionsDe } from "./agent-sessions/de";
+import { versionHistoryDe } from "./version-history/de";
 import { agentChatDe } from "./agent-chat/de";
 import { agentAdminDe } from "./agent-admin/de";
 import { depotsDe } from "./depots/de";
@@ -662,6 +663,7 @@ export const de: Messages = {
   ...liveDe,
   ...agentExtrasDe,
   ...agentSessionsDe,
+  ...versionHistoryDe,
   ...agentChatDe,
   ...agentAdminDe,
   ...mslabDe,

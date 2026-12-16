@@ -11,6 +11,7 @@ import { apiTokensMr } from "./api-tokens/mr";
 import { liveMr } from "./live/mr";
 import { agentExtrasMr } from "./agent-extras/mr";
 import { agentSessionsMr } from "./agent-sessions/mr";
+import { versionHistoryMr } from "./version-history/mr";
 import { agentChatMr } from "./agent-chat/mr";
 import { agentAdminMr } from "./agent-admin/mr";
 import { depotsMr } from "./depots/mr";
@@ -646,6 +647,7 @@ export const mr: Messages = {
   ...liveMr,
   ...agentExtrasMr,
   ...agentSessionsMr,
+  ...versionHistoryMr,
   ...agentChatMr,
   ...agentAdminMr,
   ...mslabMr,
