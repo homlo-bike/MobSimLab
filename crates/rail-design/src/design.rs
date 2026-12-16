@@ -263,18 +263,18 @@ fn continued_ends(
     mut start: ResolvedAnchor,
     mut end: Option<ResolvedAnchor>,
     built: &[TrackGeo],
-) -> (ResolvedAnchor, Option<ResolvedAnchor>, Option<crate::model::Track>) {
+) -> (
+    ResolvedAnchor,
+    Option<ResolvedAnchor>,
+    Option<crate::model::Track>,
+) {
     let mut own: Option<crate::model::Track> = None;
     let first = t
         .points
         .first()
         .map(|q| P2::new(q.x, q.y))
         .or(end.map(|e| e.p));
-    let last = t
-        .points
-        .last()
-        .map(|q| P2::new(q.x, q.y))
-        .or(Some(start.p));
+    let last = t.points.last().map(|q| P2::new(q.x, q.y)).or(Some(start.p));
     if matches!(t.start, Anchor::Free { .. }) && start.dir.is_none() {
         if let Some((dir, lead)) = continue_at(net, t.id, start.p, first, t.lead_start_m, built) {
             start.dir = Some(dir);
@@ -2555,7 +2555,11 @@ mod tests {
         net.tracks.push(up);
         let dz = build(&net, None);
         let g = dz.track(2).expect("built");
-        assert!(g.centre[0].h.abs() < 1e-6, "leaves at {} rad", g.centre[0].h);
+        assert!(
+            g.centre[0].h.abs() < 1e-6,
+            "leaves at {} rad",
+            g.centre[0].h
+        );
         assert!(g.centre.last().unwrap().p.dist(P2::new(900.0, 150.0)) < 0.01);
         assert!(dz.ends_met.contains(&(2, 0)));
 
