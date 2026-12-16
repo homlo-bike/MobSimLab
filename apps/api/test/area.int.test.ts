@@ -109,6 +109,33 @@ describe("project area polygons", () => {
     ).toBe(400);
   });
 
+  it("takes areas larger than the 100 kB default body, as regions imported from OpenStreetMap make them", async () => {
+    // A region from OpenStreetMap has up to 1500 corners: a few of them, sent with the saved area, pass 100 kB.
+    const round = (id: string, lon: number): typeof damascus => ({
+      id,
+      name: `Region ${id}`,
+      detail: "full",
+      ring: Array.from({ length: 1500 }, (_, i) => {
+        const a = (2 * Math.PI * i) / 1500;
+        return [lon + 0.05 * Math.cos(a), 33.5 + 0.05 * Math.sin(a)];
+      }),
+    });
+    const regions = [round("a1", 36.1), round("a2", 36.3), round("a3", 36.5)];
+    expect(JSON.stringify({ polygons: regions, previous: regions.slice(0, 2) }).length).toBeGreaterThan(
+      150_000,
+    );
+    const est = await as("bob").post("/api/area/estimate", {
+      polygons: regions,
+      previous: regions.slice(0, 2),
+    });
+    expect(est.status).toBe(200);
+    expect(est.body.added.bytes).toBeGreaterThan(0);
+    const p = (await as("bob").post("/api/projects", { name: "Many regions" })).body.project;
+    expect(
+      (await as("bob").put(`/api/projects/${p.id}/area`, { polygons: regions, import: false })).status,
+    ).toBe(200);
+  });
+
   it("saves polygons as the area, which alone set the box imports cover", async () => {
     const p = (await as("alice").post("/api/projects", { name: "Syria intercity" })).body.project;
     const base = `/api/projects/${p.id}/area`;
