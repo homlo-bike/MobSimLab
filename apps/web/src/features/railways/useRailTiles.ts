@@ -4,7 +4,7 @@ import { tNow } from "../../i18n/i18n";
 import { MAX_TILES_PER_VIEW, MIN_LOAD_ZOOM, tilesFor } from "../street-lines/tiles";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
-import type { RailEditorEngine } from "./editorEngine";
+import type { LoadedTiles, RailEditorEngine } from "./editorEngine";
 import { drawRailOverview } from "./mapLayers";
 import type { FeatureCollection, SwitchChoice } from "./types";
 
@@ -31,6 +31,7 @@ export function useRailTiles({
   designValues,
   designTexts = null,
   switchChoice,
+  tiles,
 }: {
   map: MapLibreMap | null;
   ready: boolean;
@@ -46,13 +47,14 @@ export function useRailTiles({
   /** The project's text design values (electrification, colour…), as `<mode>.<field>` or `<field>`. */
   designTexts?: Readonly<Record<string, string>> | null;
   switchChoice: SwitchChoice | null;
+  /** The tiles in the engine: kept with it, so an engine taken over from an editor just closed loads none again. */
+  tiles: MutableRefObject<LoadedTiles>;
 }) {
   // Streets for level crossings and existing railways for joins: the tiles on screen, loaded when
   // the map stops moving, the same tiles the street line tool routes on. Each batch of new tiles
   // triggers one rebuild.
   const [streets, setStreets] = useState(0);
   const [streetNote, setStreetNote] = useState<string | null>(null);
-  const tiles = useRef(new Set<string>());
   // The tiles under the drawing (`loadUnder`), and the loader of the map shown now.
   const under = useRef<string[]>([]);
   const reload = useRef<(() => void) | null>(null);
@@ -102,14 +104,19 @@ export function useRailTiles({
   }, [engine, ready, switchJson]);
   useEffect(() => {
     if (!map || !ready) return;
+    // The tiles in the engine, loaded again once existing railways are turned on or off.
+    const loaded = tiles.current;
     // Turning existing railways off forgets them; turning them on reloads the tiles on screen.
-    if (!existingRailways) {
+    if (!existingRailways && loaded.rails !== false) {
       engine.current?.clearRails();
       drawRailOverview(map, { type: "FeatureCollection", features: [] });
       setStreets((n) => n + 1);
     }
-    // The one set of loaded tiles, emptied when the map or what is loaded changes.
-    const loaded = tiles.current;
+    if (loaded.rails !== existingRailways) {
+      loaded.keys.clear();
+      loaded.rails = existingRailways;
+    }
+    const keys = loaded.keys;
     let busy = false;
     let again = false;
     let stopped = false;
@@ -149,14 +156,14 @@ export function useRailTiles({
       }
       // The tiles under the drawing load whatever the map shows, a batch at a time, so the checks against
       // existing railways and streets cover the whole drawing (Syria B082); then the tiles on screen.
-      const drawing = under.current.filter((k) => !tiles.current.has(k));
+      const drawing = under.current.filter((k) => !keys.has(k));
       const zoomedOut = map.getZoom() < MIN_LOAD_ZOOM;
       const b = map.getBounds();
       const onScreen = zoomedOut
         ? []
         : tilesFor([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]).map(([x, y]) => `${x}/${y}`);
       const want = [...new Set([...drawing.slice(0, MAX_TILES_PER_VIEW), ...onScreen])].filter(
-        (k) => !tiles.current.has(k),
+        (k) => !keys.has(k),
       );
       const zoomNote = !zoomedOut
         ? null
@@ -168,7 +175,7 @@ export function useRailTiles({
       // More of the drawing's tiles wait for the next batch.
       if (drawing.length > MAX_TILES_PER_VIEW) again = true;
       busy = true;
-      want.forEach((k) => tiles.current.add(k));
+      want.forEach((k) => keys.add(k));
       const fetchAll = (f: TileFetcher) =>
         Promise.allSettled(
           want.map((k) => {
@@ -182,7 +189,7 @@ export function useRailTiles({
       ]);
       if (stopped || engine.current !== e) {
         busy = false;
-        want.forEach((k) => tiles.current.delete(k));
+        want.forEach((k) => keys.delete(k));
         return;
       }
       // The engine reads each tile and says which it could not read.
@@ -195,21 +202,19 @@ export function useRailTiles({
         add(rails, (xml) => e.addRailTile(xml)),
       ]);
       busy = false;
-      if (stopped || engine.current !== e) {
-        want.forEach((k) => tiles.current.delete(k));
-        return;
-      }
+      // The tiles are in the engine now, also when this editor closed meanwhile (the next one takes the engine).
+      if (stopped || engine.current !== e) return;
       let added = 0;
       let reason: string | null = null;
       let railReason: string | null = null;
       streetsIn.forEach((r, i) => {
         if (r.status === "fulfilled") return added++;
-        tiles.current.delete(want[i]!);
+        keys.delete(want[i]!);
         reason ??= r.reason instanceof Error ? r.reason.message : tNow("rail.streetsFailed");
       });
       railsIn.forEach((r, i) => {
         if (r.status === "fulfilled") return added++;
-        tiles.current.delete(want[i]!);
+        keys.delete(want[i]!);
         railReason ??= r.reason instanceof Error ? r.reason.message : tNow("rail.railsFailed");
       });
       if (added) setStreets((n) => n + 1);
@@ -231,8 +236,7 @@ export function useRailTiles({
       stopped = true;
       reload.current = null;
       map.off("moveend", onMove);
-      loaded.clear();
     };
-  }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways]);
+  }, [engine, map, ready, fetchTile, fetchRails, fetchOverview, existingRailways, tiles]);
   return { streets, setStreets, streetNote, loadUnder };
 }

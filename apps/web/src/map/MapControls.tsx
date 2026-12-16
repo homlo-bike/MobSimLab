@@ -71,7 +71,8 @@ export function MapControls({
   }, []);
   const photos = streetPhotoSources().length > 0;
 
-  // Close on Escape and on a click elsewhere on the page (not on the map itself, so the planner can pan).
+  // Close on Escape and on a press anywhere else, the map included (Homlo: it should close as easily as a menu);
+  // the press still pans the map, as nothing stops it. Street photos, picked on the map, close on Escape or elsewhere.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -79,7 +80,9 @@ export function MapControls({
     };
     const onDown = (e: PointerEvent) => {
       const el = e.target as Element | null;
-      if (root.current?.contains(el) || el?.closest?.(".maplibregl-map")) return;
+      if (root.current?.contains(el)) return;
+      // Street photos are picked by a click on the map, so that panel stays open over it.
+      if (open === "photos" && el?.closest?.(".maplibregl-map")) return;
       setOpen(null);
     };
     document.addEventListener("keydown", onKey);
