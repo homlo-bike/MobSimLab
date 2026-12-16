@@ -321,7 +321,10 @@ fn continue_at(
             }
             let towards = |q: &Sample| P2::dir(q.h).mul(if start { 1.0 } else { -1.0 });
             let points: Vec<Sample> = if t.tracks == 1 && g.ntracks == 2 {
-                g.lines.iter().filter_map(|l| end_sample(l, start)).collect()
+                g.lines
+                    .iter()
+                    .filter_map(|l| end_sample(l, start))
+                    .collect()
             } else {
                 end_sample(&g.centre, start).into_iter().collect()
             };
@@ -1282,8 +1285,7 @@ fn end_points(g: &TrackGeo, end: u8) -> Vec<Sample> {
 fn ends_meet(a: &TrackGeo, ea: u8, b: &TrackGeo, eb: u8) -> bool {
     let (pa, pb) = (end_points(a, ea), end_points(b, eb));
     let opposite = |x: &Sample, y: &Sample| {
-        x.p.dist(y.p) <= ENDS_MEET_M
-            && P2::dir(x.h).dot(P2::dir(y.h)) < -10f64.to_radians().cos()
+        x.p.dist(y.p) <= ENDS_MEET_M && P2::dir(x.h).dot(P2::dir(y.h)) < -10f64.to_radians().cos()
     };
     match (a.ntracks, b.ntracks) {
         (x, y) if x == y => opposite(&pa[0], &pb[0]),
@@ -1331,7 +1333,10 @@ pub fn line_end_met(dz: &Design, id: u32, end: u8, at: P2) -> bool {
     dz.ends_met.iter().any(|&(u, f)| {
         u != id
             && dz.track(u).is_some_and(|ug| {
-                ends_meet(g, end, ug, f) && end_points(ug, f).iter().any(|q| q.p.dist(at) <= ENDS_MEET_M)
+                ends_meet(g, end, ug, f)
+                    && end_points(ug, f)
+                        .iter()
+                        .any(|q| q.p.dist(at) <= ENDS_MEET_M)
             })
     })
 }
@@ -2716,7 +2721,10 @@ mod tests {
                 .iter()
                 .filter(|f| f["properties"]["kind"] == "buffer" && f["properties"]["ref"] == d)
                 .count();
-            assert_eq!(buffers, 3, "two at the start, one on the right line at the end");
+            assert_eq!(
+                buffers, 3,
+                "two at the start, one on the right line at the end"
+            );
         }
     }
 
