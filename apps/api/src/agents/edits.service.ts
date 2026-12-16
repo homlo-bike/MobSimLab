@@ -4,6 +4,7 @@ import { DATABASE, type Database, type InstanceRole } from "../db/database";
 import { DRAWING_KINDS, type DrawingKind } from "../projects/drawings";
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { type DiffEntry, jsonDiff, KEEP_EDITS_DAYS } from "./edits";
+import { mergeJson } from "./merge";
 import {
   POPULATION_IMPORT_PART,
   POPULATION_UPLOAD_PART,
@@ -39,6 +40,11 @@ export interface PartConflict {
   version: number | null;
   savedBy: string | null;
   savedAt: string | null;
+  /**
+   * For a proposal: the places the agent and the later saves both changed, differently (`stations › id 46 › x`),
+   * so its changes cannot be merged onto the saved part; empty when the proposal is too old to merge at all.
+   */
+  objects?: string[];
 }
 
 /** One open proposal with what each of its parts changes against what the project has saved. */
@@ -251,7 +257,9 @@ export class AgentEditsService {
         updatedAt: p.updated_at.toISOString(),
         parts: parts.map((x) => {
           const cur = saved.get(x.kind);
-          const d = jsonDiff(cur?.doc ?? null, x.doc);
+          // What the agent changed: from the part it started from when it is kept (0045), else from the saved part.
+          const from = x.base_doc !== null || x.base_version === null ? x.base_doc : (cur?.doc ?? null);
+          const d = jsonDiff(from, x.doc);
           return {
             kind: x.kind,
             tools: x.tools,
@@ -268,7 +276,7 @@ export class AgentEditsService {
   private parts(proposalId: string) {
     return this.db
       .selectFrom("agent.proposal_part")
-      .select(["kind", "base_version", "doc", "tools"])
+      .select(["kind", "base_version", "base_doc", "doc", "tools"])
       .where("proposal_id", "=", proposalId)
       .orderBy("kind")
       .execute();
@@ -296,43 +304,60 @@ export class AgentEditsService {
 
   /**
    * Purpose: accept a proposal: every part it changed is saved as the person's own change, with their role on the
-   * project. Inputs: `force` to save even parts someone saved since the agent started from them (their changes
-   * to those parts are then replaced).
-   * Output: null when it is not an open proposal of the person's; else the parts saved, or, without force, the
-   * parts saved since by someone else, in which case nothing is saved.
+   * project. A part someone saved since the agent started from it gets only the agent's changes, merged onto the
+   * saved part (`mergeJson`), so the later saves stay (Syria bug log, 15 Dec: a stale proposal replaced them).
+   * Inputs: the person; the proposal. There is no "accept anyway": a proposal never replaces newer saves.
+   * Output: null when it is not an open proposal of the person's; else the parts saved, or the parts that cannot
+   * be merged (both sides changed the same places, named in `objects`, or a proposal from before its parts kept
+   * what they started from), in which case nothing is saved.
    * Side effects: the saves (audit, change feed), the proposal marked accepted, audit `agent.proposal_accepted`.
    */
-  async accept(
-    a: EditsActor,
-    id: string,
-    force: boolean,
-  ): Promise<{ saved: string[]; conflicts: PartConflict[] } | null> {
+  async accept(a: EditsActor, id: string): Promise<{ saved: string[]; conflicts: PartConflict[] } | null> {
     const p = await this.open(a.userId, id);
     if (!p) return null;
     const actor = this.actor(a);
     const parts = (await this.parts(p.id)).filter((x) => isKind(x.kind));
     const cur = await this.projects.drawings(actor, p.project_id);
-    const conflicts: PartConflict[] = parts.flatMap((x) => {
-      const c = cur[x.kind as DrawingKind];
-      return (c?.version ?? null) === x.base_version
-        ? []
-        : [
-            {
-              kind: x.kind,
-              version: c?.version ?? null,
-              savedBy: c?.updatedBy?.displayName ?? null,
-              savedAt: c?.updatedAt ?? null,
-            },
-          ];
-    });
-    if (conflicts.length && !force) return { saved: [], conflicts };
+    const docs: { kind: DrawingKind; doc: unknown }[] = [];
+    const merged: string[] = [];
+    const conflicts: PartConflict[] = [];
+    for (const x of parts) {
+      const kind = x.kind as DrawingKind;
+      const c = cur[kind];
+      if ((c?.version ?? null) === x.base_version) {
+        docs.push({ kind, doc: x.doc });
+        continue;
+      }
+      const about = {
+        kind: x.kind,
+        version: c?.version ?? null,
+        savedBy: c?.updatedBy?.displayName ?? null,
+        savedAt: c?.updatedAt ?? null,
+      };
+      // A proposal from before its parts kept what they started from cannot be merged.
+      if (x.base_version !== null && x.base_doc === null) {
+        conflicts.push({ ...about, objects: [] });
+        continue;
+      }
+      const m = mergeJson(x.base_doc ?? undefined, x.doc, c?.doc ?? undefined);
+      if ("conflicts" in m) {
+        conflicts.push({
+          ...about,
+          objects: m.more ? [...m.conflicts, `+${m.more}`] : m.conflicts,
+        });
+        continue;
+      }
+      docs.push({ kind, doc: m.doc });
+      merged.push(kind);
+    }
+    if (conflicts.length) return { saved: [], conflicts };
     // Every part is checked by the role first, so a person who may not change the project saves nothing.
     await this.projects.authorize(actor, p.project_id, "edit");
     const done: string[] = [];
-    for (const x of parts) {
-      const kind = x.kind as DrawingKind;
-      await this.projects.saveDrawing(actor, p.project_id, kind, x.doc, cur[kind]?.version ?? null);
-      done.push(kind);
+    for (const x of docs) {
+      // Saved on the version read above: a save meanwhile is refused (409), not overwritten.
+      await this.projects.saveDrawing(actor, p.project_id, x.kind, x.doc, cur[x.kind]?.version ?? null);
+      done.push(x.kind);
     }
     // A population import the agent proposed starts now, as the person's own (O89).
     const imp = (await this.parts(p.id)).find((x) => x.kind === POPULATION_IMPORT_PART);
@@ -359,8 +384,8 @@ export class AgentEditsService {
         done.push(POPULATION_UPLOAD_PART);
       }
     }
-    await this.decide(a, p, "accepted", { parts: done, forced: force && conflicts.length > 0 });
-    return { saved: done, conflicts: force ? conflicts : [] };
+    await this.decide(a, p, "accepted", { parts: done, merged });
+    return { saved: done, conflicts: [] };
   }
 
   /** Purpose: reject a proposal; nothing is saved. Output: false when it is not an open proposal of the person's. */

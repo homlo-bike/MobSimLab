@@ -36,8 +36,9 @@ export const agentExtrasZu = {
   "agentx.accept": "Yamukela",
   "agentx.reject": "Yenqaba",
   "agentx.acceptConflict":
-    "Othile ulondoloze {parts} kusukela i-ejenti iqale. Yamukela noma kunjalo kuzongena esikhundleni salezo zinguquko.",
-  "agentx.acceptAnyway": "Yamukela noma kunjalo",
+    "Othile ulondoloze {parts} kusukela i-ejenti iqalile, washintsha izindawo ezifanayo ne-ejenti: {objects}. Akukho okulondoloziwe. Yenqaba isiphakamiso bese ucela i-ejenti ukuthi yenze kabusha izinguquko zayo enguqulweni elondoloziwe.",
+  "agentx.acceptTooOld":
+    "Othile ulondoloze {parts} kusukela i-ejenti iqalile, futhi lesi siphakamiso sidala kakhulu ukuthi sihlanganiswe. Akukho okulondoloziwe. Yenqabe bese ucela i-ejenti ukuthi yenze kabusha izinguquko zayo enguqulweni elondoloziwe.",
   "agentx.acceptDone": "Kulondoloziwe: {parts}.",
   "agentx.rejected": "Kwenqatshiwe. Akukho okulondoloziwe.",
   "agentx.op.added": "kungeziwe",

@@ -283,6 +283,8 @@ export interface DB {
     updated_at: Generated<Date>;
     /** A file the part proposes to upload (a population file), until the person decides (migration 0044). */
     file: ColumnType<Buffer | null, Buffer | null | undefined, Buffer | null>;
+    /** The saved part the agent started from (base_version's document); null when never saved (migration 0045). */
+    base_doc: ColumnType<unknown, string | null | undefined, string | null>;
   };
   "agent.token": {
     token_hash: Buffer;

@@ -36,8 +36,9 @@ export const agentExtrasYo = {
   "agentx.accept": "Gbà",
   "agentx.reject": "Kọ̀",
   "agentx.acceptConflict":
-    "Ẹnìkan fi {parts} pamọ́ láti ìgbà tí aṣojú náà ti bẹ̀rẹ̀. Gbà lọ́nàkọnà yóò rọ́pò àwọn àyípadà náà.",
-  "agentx.acceptAnyway": "Gbà lọ́nàkọnà",
+    "Ẹnìkan fi {parts} pamọ́ láti ìgbà tí aṣojú náà ti bẹ̀rẹ̀, ó sì yí àwọn ibi kan náà tí aṣojú náà yí padà: {objects}. Kò sí ohun tí a fi pamọ́. Kọ àbá náà kí o sì ní kí aṣojú náà tún ṣe àwọn àyípadà rẹ̀ lórí ẹ̀dà tí a fi pamọ́.",
+  "agentx.acceptTooOld":
+    "Ẹnìkan fi {parts} pamọ́ láti ìgbà tí aṣojú náà ti bẹ̀rẹ̀, àbá yìí sì ti pẹ́ jù láti dà pọ̀. Kò sí ohun tí a fi pamọ́. Kọ ọ́ kí o sì ní kí aṣojú náà tún ṣe àwọn àyípadà rẹ̀ lórí ẹ̀dà tí a fi pamọ́.",
   "agentx.acceptDone": "Ti fi pamọ́: {parts}.",
   "agentx.rejected": "A kọ̀ ọ́. Kò sí ohun tí a fi pamọ́.",
   "agentx.op.added": "a fi kún",

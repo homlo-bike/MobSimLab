@@ -20,6 +20,8 @@ export interface PartConflict {
   kind: string;
   version: number | null;
   savedBy: string | null;
+  /** For a proposal: the places both the agent and the later saves changed. */
+  objects?: string[];
 }
 
 /** Purpose: the name people know a saved part by ("railway", "project preferences"), or its kind. */

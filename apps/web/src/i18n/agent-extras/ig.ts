@@ -36,8 +36,9 @@ export const agentExtrasIg = {
   "agentx.accept": "Nabata",
   "agentx.reject": "Jụ",
   "agentx.acceptConflict":
-    "Mmadụ chekwara {parts} kemgbe onye nnọchite malitere. Nabata n'agbanyeghị na-edochi mgbanwe ndị ahụ.",
-  "agentx.acceptAnyway": "Nabata n'agbanyeghị",
+    "Mmadụ chekwara {parts} kemgbe onye nnọchite malitere, ma gbanwee otu ebe ahụ onye nnọchite gbanwere: {objects}. Ọ dịghị ihe echekwara. Jụ atụmatụ ahụ ma gwa onye nnọchite ka o mee mgbanwe ya ọzọ na ụdị echekwara.",
+  "agentx.acceptTooOld":
+    "Mmadụ chekwara {parts} kemgbe onye nnọchite malitere, atụmatụ a dịkwa ochie nke ukwuu ijikọ ya. Ọ dịghị ihe echekwara. Jụ ya ma gwa onye nnọchite ka o mee mgbanwe ya ọzọ na ụdị echekwara.",
   "agentx.acceptDone": "Echekwara: {parts}.",
   "agentx.rejected": "A jụrụ ya. Ọ dịghị ihe echekwara.",
   "agentx.op.added": "agbakwunyere",

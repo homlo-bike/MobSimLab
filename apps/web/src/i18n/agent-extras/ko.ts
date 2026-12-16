@@ -36,8 +36,9 @@ export const agentExtrasKo = {
   "agentx.accept": "수락",
   "agentx.reject": "거절",
   "agentx.acceptConflict":
-    "에이전트가 시작한 후 누군가 {parts}을(를) 저장했습니다. 그래도 수락하면 그 변경이 대체됩니다.",
-  "agentx.acceptAnyway": "그래도 수락",
+    "에이전트가 시작한 후 누군가 {parts}을(를) 저장했고 에이전트와 같은 곳을 바꿨습니다: {objects}. 아무것도 저장되지 않았습니다. 제안을 거절하고 저장된 버전에서 변경을 다시 하도록 에이전트에게 요청하세요.",
+  "agentx.acceptTooOld":
+    "에이전트가 시작한 후 누군가 {parts}을(를) 저장했고, 이 제안은 너무 오래되어 병합할 수 없습니다. 아무것도 저장되지 않았습니다. 거절하고 저장된 버전에서 변경을 다시 하도록 에이전트에게 요청하세요.",
   "agentx.acceptDone": "저장됨: {parts}.",
   "agentx.rejected": "거절됨. 아무것도 저장되지 않았습니다.",
   "agentx.op.added": "추가됨",

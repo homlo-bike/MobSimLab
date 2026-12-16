@@ -36,8 +36,9 @@ export const agentExtrasSw = {
   "agentx.accept": "Kubali",
   "agentx.reject": "Kataa",
   "agentx.acceptConflict":
-    "Mtu alihifadhi {parts} tangu wakala alipoanza. Kubali hata hivyo kunabadilisha mabadiliko hayo.",
-  "agentx.acceptAnyway": "Kubali hata hivyo",
+    "Mtu alihifadhi {parts} tangu wakala alipoanza na akabadilisha sehemu zilezile alizobadilisha wakala: {objects}. Hakuna kilichohifadhiwa. Kataa pendekezo na umwombe wakala afanye mabadiliko yake tena kwenye toleo lililohifadhiwa.",
+  "agentx.acceptTooOld":
+    "Mtu alihifadhi {parts} tangu wakala alipoanza, na pendekezo hili ni la zamani mno kuunganishwa. Hakuna kilichohifadhiwa. Likatae na umwombe wakala afanye mabadiliko yake tena kwenye toleo lililohifadhiwa.",
   "agentx.acceptDone": "Imehifadhiwa: {parts}.",
   "agentx.rejected": "Imekataliwa. Hakuna kilichohifadhiwa.",
   "agentx.op.added": "imeongezwa",
