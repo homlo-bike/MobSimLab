@@ -1,5 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { keptOverImagery } from "./basemaps";
+import { isStationNames, keptOverImagery } from "./basemaps";
 import {
   BASE_LABELS,
   BASE_MAP,
@@ -146,8 +146,9 @@ export function applyStack(
   // The basemap group first: its layers at the bottom of the map, its bottom row first.
   if (baseRows.length) {
     const brank = new Map(baseRows.map((r, i) => [r, baseRows.length - i]));
+    // The basemap's station names are not kept at the bottom: they go over the project's layers (liftStationNames).
     const inBase = layers
-      .map((l, i) => ({ id: l.id, r: brank.get(baseRowOf(l) ?? "") ?? 0, i }))
+      .map((l, i) => ({ id: l.id, r: isStationNames(l.id) ? 0 : (brank.get(baseRowOf(l) ?? "") ?? 0), i }))
       .filter((x) => x.r > 0);
     const want = [...inBase].sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.id);
     const now = layers.slice(0, want.length).map((l) => l.id);
@@ -166,17 +167,54 @@ export function applyStack(
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .map((x) => x.id);
   if (
-    same(
+    !same(
       want,
       managed.map((l) => l.id),
     )
+  ) {
+    // The managed layers end up together, under the first other layer above the topmost of them.
+    const last = after.findIndex((l) => l.id === managed[managed.length - 1]!.id);
+    let before = after.slice(last + 1).find((l) => !rank.has(ownerOf(l.id) ?? ""))?.id;
+    for (const id of [...want].reverse()) {
+      map.moveLayer(id, before);
+      before = id;
+    }
+  }
+  liftStationNames(map, base);
+}
+
+/** The project's own station and stop names (railways/mapLayers, street-lines/mapLayers). */
+const OWN_STATION_NAMES = /^(rd-station-name-.+|sl-stop-names|sl-stop-name-selected)$/;
+
+/**
+ * Purpose: draw the basemap's station and stop names (basemaps `withStationNamesApart`) over the project's
+ * tracks, platforms and lines, which otherwise cover them, and under the project's own station and stop names,
+ * so those keep their place where the two would overlap (MapLibre places the labels highest in the stack first).
+ * Side effects: moves those basemap layers; nothing when they are already there.
+ */
+function liftStationNames(map: MapLibreMap, base: ReadonlySet<string> | undefined): void {
+  if (!base) return;
+  const all = layersOf(map);
+  const names = all.filter((l) => base.has(l.id) && isStationNames(l.id)).map((l) => l.id);
+  if (!names.length) return;
+  const rest = all.filter((l) => !names.includes(l.id));
+  let lastBase = -1;
+  let lastShape = -1;
+  rest.forEach((l, i) => {
+    if (base.has(l.id)) lastBase = i;
+    else if (l.type !== "symbol") lastShape = i;
+  });
+  let at = Math.max(lastBase, lastShape) + 1;
+  const own = rest.findIndex((l) => OWN_STATION_NAMES.test(l.id));
+  if (own > lastBase && own < at) at = own;
+  const want = [...rest.slice(0, at).map((l) => l.id), ...names, ...rest.slice(at).map((l) => l.id)];
+  if (
+    same(
+      want,
+      all.map((l) => l.id),
+    )
   )
     return;
-  // The managed layers end up together, under the first other layer above the topmost of them.
-  const last = after.findIndex((l) => l.id === managed[managed.length - 1]!.id);
-  let before = after.slice(last + 1).find((l) => !rank.has(ownerOf(l.id) ?? ""))?.id;
-  for (const id of [...want].reverse()) {
-    map.moveLayer(id, before);
-    before = id;
-  }
+  const before = rest[at]?.id;
+  for (const id of names) map.moveLayer(id, before);
 }

@@ -1,4 +1,4 @@
-import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
+import type { FilterSpecification, LayerSpecification, StyleSpecification } from "maplibre-gl";
 import { activePlugins, type Plugin, type PluginBasemap, pluginBasemaps } from "../plugins/registry";
 
 /** A basemap the user can pick. Attribution is mandatory and always rendered. */
@@ -333,13 +333,72 @@ function withoutTileCredits(style: StyleSpecification): StyleSpecification {
   return changed ? { ...style, sources } : style;
 }
 
+/** Id suffix of a basemap's station and stop names, split from its other points of interest (`withStationNamesApart`). */
+export const STATION_NAMES_SUFFIX = "~stations";
+
+/** The OpenMapTiles point of interest classes of stations and stops (railway, bus, ferry and cable car). */
+const STATION_CLASSES = ["railway", "rail", "bus", "ferry_terminal", "aerialway"];
+
+/** Purpose: whether a basemap layer draws the names of stations and stops only (drawn over the project's layers). */
+export function isStationNames(layerId: string): boolean {
+  return layerId.endsWith(STATION_NAMES_SUFFIX);
+}
+
+/**
+ * Purpose: a style whose points of interest (OpenMapTiles `poi`) are drawn by two layers each: the stations and
+ * stops in a layer of their own (id + STATION_NAMES_SUFFIX), which the layer list draws over the project's tracks
+ * and platforms so the station's name is not covered by them (map/applyStack), and the other points as before.
+ * A layer with an older-syntax filter cannot be joined to an expression, so it stays as it is.
+ */
+function withStationNamesApart(style: StyleSpecification): StyleSpecification {
+  const isStation = ["match", ["get", "class"], STATION_CLASSES, true, false];
+  const layers = style.layers.flatMap((l): LayerSpecification[] => {
+    if (l.type !== "symbol" || l["source-layer"] !== "poi") return [l];
+    if (l.filter && !isExpression(l.filter)) return [l];
+    const both = (f: unknown) => (l.filter ? ["all", l.filter, f] : f) as FilterSpecification;
+    return [
+      { ...l, filter: both(["!", isStation]) },
+      { ...l, id: `${l.id}${STATION_NAMES_SUFFIX}`, filter: both(isStation) },
+    ];
+  });
+  return layers.length === style.layers.length ? style : { ...style, layers };
+}
+
+/** Purpose: whether a filter is an expression, not the older syntax (`["==", "class", "rail"]`), as MapLibre tells them apart. */
+function isExpression(f: unknown): boolean {
+  if (!Array.isArray(f)) return typeof f === "boolean";
+  const [op, a, b] = f as unknown[];
+  switch (op) {
+    case "has":
+      return f.length >= 2 && a !== "$id" && a !== "$type";
+    case "in":
+      return f.length >= 3 && (typeof a !== "string" || Array.isArray(b));
+    case "!in":
+    case "!has":
+    case "none":
+      return false;
+    case "==":
+    case "!=":
+    case ">":
+    case ">=":
+    case "<":
+    case "<=":
+      return f.length !== 3 || Array.isArray(a) || Array.isArray(b);
+    case "any":
+    case "all":
+      return f.slice(1).every((x) => typeof x === "boolean" || isExpression(x));
+    default:
+      return true;
+  }
+}
+
 /**
  * Purpose: the style a basemap draws, from the style loaded from its `styleUrl`.
  * Street basemaps are used as they come. Aerial basemaps keep the vector source (place and street names,
  * which the naming rules also read) and its labels and borders, and draw the imagery under them.
  */
 export function basemapStyle(basemap: Basemap, given: StyleSpecification): StyleSpecification {
-  const loaded = withoutTileCredits(given);
+  const loaded = withStationNamesApart(withoutTileCredits(given));
   const img = basemap.imagery;
   if (!img) return loaded;
   return {
