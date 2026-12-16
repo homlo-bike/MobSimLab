@@ -456,6 +456,8 @@ export const editorsZu = {
   "rail.pick.start": "Chofoza isiteshi sokuqala somugqa omusha.",
   "rail.say.clickTrackSwitch": "Chofoza ujantshi ukuze ubeke isishintshi.",
   "rail.say.straightOnly": "Izishintshi zekhathalogi zibekwa kujantshi oqondile. Chofoza ingxenye eqondile.",
+  "rail.say.crossoverLadder":
+    "Ukuwela kubekiwe. Chofoza ujantshi olandelayo oseceleni ukuze uqhubeke nesitebhisi, noma uchofoze ujantshi kabili ukuze uqale ukuwela okusha.",
   "rail.say.crossoverPickOther": "Manje chofoza ujantshi oseceleni ozowelela kuwo.",
   "rail.say.crossoverNotParallel":
     "Lezi zitimela ezimbili azihambisani lapha. Chofoza lapho zihamba eceleni kwezinye.",

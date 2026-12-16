@@ -460,6 +460,8 @@ export const editorsEn = {
   "rail.pick.start": "Click the first station of the new line.",
   "rail.say.clickTrackSwitch": "Click on a track to place a switch.",
   "rail.say.straightOnly": "Catalogue switches go on straight track. Click on a straight part.",
+  "rail.say.crossoverLadder":
+    "Crossover placed. Click the next track beside it to go on with a ladder, or click a track twice to start a new crossover.",
   "rail.say.crossoverPickOther": "Now click the track beside it to cross over to.",
   "rail.say.crossoverNotParallel": "The two tracks are not parallel here. Click where they run side by side.",
   "rail.say.crossoverTooClose":

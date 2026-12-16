@@ -430,6 +430,8 @@ export const editorsTr = {
   "rail.pick.start": "Yeni seferin ilk istasyonuna tıklayın.",
   "rail.say.clickTrackSwitch": "Makas yerleştirmek için bir raya tıklayın.",
   "rail.say.straightOnly": "Katalog makasları düz bölüme oturur. Düz bir kısma tıklayın.",
+  "rail.say.crossoverLadder":
+    "Makas geçişi kondu. Merdiveni sürdürmek için yandaki sonraki hatta tıklayın ya da yeni bir geçiş başlatmak için bir hatta iki kez tıklayın.",
   "rail.say.crossoverPickOther": "Şimdi geçilecek yandaki hatta tıklayın.",
   "rail.say.crossoverNotParallel": "İki hat burada paralel değil. Yan yana gittikleri yere tıklayın.",
   "rail.say.crossoverTooClose": "Hatlar arası {m} m: bu türden iki makasla geçiş için çok yakın.",

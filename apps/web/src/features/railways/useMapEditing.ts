@@ -46,7 +46,7 @@ import { type Branch, branching } from "./editorState";
 import type { ConsoleKind } from "../../shell/messageConsole";
 import { editViewOf, splitTrack, stationOnTrack, type TrackEditResult } from "./trackEdit";
 import { type SideHit, sideTrackAt, turnoutToward } from "./turnoutFollow";
-import { crossoverBetween } from "./crossoverLink";
+import { crossoverBetween, type LadderStep } from "./crossoverLink";
 
 /** How far a split may move from the click to a straight, level stretch, m. */
 const SPLIT_SEARCH_M = 300;
@@ -193,9 +193,18 @@ export function useMapEditing({
       snapAsked++;
     };
     // The first of two separate tracks clicked for a crossover between them: where, and its straight stretch.
-    let crossFrom: { track: number; s: number; straight: [number, number] } | null = null;
+    // After a crossover, the second track, from where the next click goes on with a ladder of crossovers.
+    let crossFrom: { track: number; s: number; straight: [number, number]; ladder?: LadderStep } | null =
+      null;
+    // The first track of a crossover picked by a click on it.
+    const pickCrossFrom = (hit: TrackHit, ll: LonLat) => {
+      crossFrom = { track: hit.track, s: hit.s, straight: hit.straight_m ?? [hit.s, hit.s] };
+      const text = tNow("rail.say.crossoverPickOther");
+      flashAt(ll, text);
+      say(text);
+    };
     // A crossover between two separate tracks side by side: a turnout on each and a short track between them.
-    const crossBetween = (from: NonNullable<typeof crossFrom>, to: TrackHit, element: string) => {
+    const crossBetween = (from: NonNullable<typeof crossFrom>, to: TrackHit, element: string, ll: LonLat) => {
       const now = latest.current;
       const e = engine.current;
       if (!now.doc || !now.view || !e) return;
@@ -221,14 +230,23 @@ export function useMapEditing({
         gb.centre.map((p) => e.toLocal(origin, p)),
         within(to.straight_m, gb.length_m),
         { a, b: Math.max(0, (turnout.total_length_m ?? 2 * a) - a), n },
+        from.ladder ?? null,
       );
+      // A click that cannot go on with a ladder starts a new crossover there.
+      if (!plan.ok && from.ladder) return pickCrossFrom(to, ll);
       if (!plan.ok) {
         if (plan.why === "notParallel") return say(tNow("rail.say.crossoverNotParallel"));
         if (plan.why === "tooClose")
           return say(tNow("rail.say.crossoverTooClose", { m: Math.round(plan.spacing * 10) / 10 }));
         return say(tNow("rail.say.crossoverNoRoom", { need: plan.need, have: plan.have }));
       }
-      crossFrom = null;
+      // The next click on a track beside the second goes on with a ladder from there.
+      crossFrom = {
+        track: to.track,
+        s: plan.next.s,
+        straight: within(to.straight_m, gb.length_m),
+        ladder: { from: plan.next.s, way: plan.next.way },
+      };
       const [d1, ia] = addSwitch(now.doc, {
         kind: "turnout",
         track: from.track,
@@ -261,6 +279,7 @@ export function useMapEditing({
       };
       setDoc({ ...d, tracks: [...d.tracks, link] });
       setSel({ id: link.id });
+      say(tNow("rail.say.crossoverLadder"));
     };
     // Places a turnout or crossover on the track under a click, and starts a turnout's branch.
     const placeSwitch = (e: RailEditorEngine, ll: LonLat, crossover: boolean) => {
@@ -287,13 +306,8 @@ export function useMapEditing({
             "";
           if (crossover && hit.tracks === 1) {
             // Two separate tracks: the first click picks one, the second the one beside it.
-            if (!crossFrom || crossFrom.track === hit.track) {
-              crossFrom = { track: hit.track, s: hit.s, straight: hit.straight_m ?? [hit.s, hit.s] };
-              const text = tNow("rail.say.crossoverPickOther");
-              flashAt(ll, text);
-              return say(text);
-            }
-            return crossBetween(crossFrom, hit, element);
+            if (!crossFrom || crossFrom.track === hit.track) return pickCrossFrom(hit, ll);
+            return crossBetween(crossFrom, hit, element, ll);
           }
           if (crossover) {
             crossFrom = null;

@@ -445,6 +445,8 @@ export const editorsId = {
   "rail.pick.start": "Klik stasiun pertama layanan baru.",
   "rail.say.clickTrackSwitch": "Klik rel untuk menempatkan wesel.",
   "rail.say.straightOnly": "Wesel katalog dipasang di bagian lurus. Klik bagian yang lurus.",
+  "rail.say.crossoverLadder":
+    "Jalur silang dipasang. Klik jalur berikutnya di sebelahnya untuk melanjutkan tangga, atau klik satu jalur dua kali untuk memulai jalur silang baru.",
   "rail.say.crossoverPickOther": "Sekarang klik jalur di sebelahnya yang dituju.",
   "rail.say.crossoverNotParallel": "Kedua jalur tidak sejajar di sini. Klik di tempat keduanya berdampingan.",
   "rail.say.crossoverTooClose":

@@ -415,6 +415,8 @@ export const editorsKo = {
   "rail.pick.start": "새 계통의 첫 역을 클릭하세요.",
   "rail.say.clickTrackSwitch": "선로를 클릭해 분기기를 배치하세요.",
   "rail.say.straightOnly": "카탈로그 분기기는 직선 구간에 놓입니다. 직선 부분을 클릭하세요.",
+  "rail.say.crossoverLadder":
+    "건넘선을 놓았습니다. 옆의 다음 선로를 클릭하면 사다리로 이어지고, 선로를 두 번 클릭하면 새 건넘선을 시작합니다.",
   "rail.say.crossoverPickOther": "이제 건너갈 옆 선로를 클릭하세요.",
   "rail.say.crossoverNotParallel": "두 선로가 여기서 평행하지 않습니다. 나란히 놓인 곳을 클릭하세요.",
   "rail.say.crossoverTooClose":

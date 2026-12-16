@@ -7,6 +7,8 @@ type XY = [number, number];
 
 /** The most the two tracks may be out of parallel there, degrees. */
 export const PARALLEL_DEG = 1;
+/** Rail between the toes of two crossovers of a ladder, m: switches that touch overlap. */
+const LADDER_GAP_M = 1;
 /** The shortest straight between the two turnouts' branches, m: each end of it needs a 1 m lead. */
 const LINK_MIN_M = 2;
 
@@ -18,7 +20,14 @@ export interface CrossoverEnd {
 }
 
 export type CrossoverPlan =
-  | { ok: true; a: CrossoverEnd; b: CrossoverEnd; spacing: number }
+  | {
+      ok: true;
+      a: CrossoverEnd;
+      b: CrossoverEnd;
+      spacing: number;
+      /** Where a ladder goes on from the second track: its toe, and the way along that track's chainage. */
+      next: { s: number; way: 1 | -1 };
+    }
   | { ok: false; why: "notParallel" }
   | { ok: false; why: "tooClose"; spacing: number }
   | { ok: false; why: "noRoom"; need: number; have: number };
@@ -31,6 +40,15 @@ export interface CrossoverTurnout {
   b: number;
   /** Crossing ratio (1 in n). */
   n: number;
+}
+
+/**
+ * A crossover that continues a ladder: it starts no earlier than `from` on the first track, going the `way` along
+ * its chainage, so that a train coming off the last crossover can take this one too.
+ */
+export interface LadderStep {
+  from: number;
+  way: 1 | -1;
 }
 
 /** The point and unit direction (towards increasing chainage) of a polyline at chainage `s`. */
@@ -76,7 +94,9 @@ function chainageOf(line: XY[], q: XY): number {
  * the first, so their branches lie on one straight line across.
  * Inputs: each track's centre line in local metres (in the order of its chainage), the chainage clicked on the
  * first, each track's straight stretch around the click ([from, to] m), and the turnout.
- * Output: the two turnouts and the spacing, or why it cannot go there (not parallel, too close for the turnout's
+ * With `ladder`, it starts at the ladder's last crossover instead and goes on the same way (Hijaz: a ladder of
+ * crossovers across the station tracks, so that an approach track reaches every platform track).
+ * Output: the two turnouts, the spacing and where a ladder goes on, or why it cannot go there (not parallel, too close for the turnout's
  * branches, or not enough straight track on either).
  */
 export function crossoverBetween(
@@ -86,6 +106,7 @@ export function crossoverBetween(
   lineB: XY[],
   straightB: [number, number],
   turnout: CrossoverTurnout,
+  ladder: LadderStep | null = null,
 ): CrossoverPlan {
   const ha = at(lineA, sA);
   if (!ha) return { ok: false, why: "notParallel" };
@@ -109,17 +130,25 @@ export function crossoverBetween(
   const hi = Math.min(straightA[1], Math.max(...mapped)) - len;
   if (hi < lo)
     return { ok: false, why: "noRoom", need: Math.ceil(len), have: Math.max(0, Math.floor(hi + len - lo)) };
-  // Centred on the click, moved onto the straight where it runs past its end.
-  const a0 = Math.min(Math.max(sA - len / 2, lo), hi);
-  const b0 = sB + dirB * (a0 + len - sA);
+  const way = ladder?.way ?? 1;
+  // The lower end of the crossover along the first track: centred on the click, or from the ladder's last
+  // crossover; moved onto the straight where it runs past its end.
+  const want = ladder ? (way === 1 ? ladder.from : ladder.from - len) : sA - len / 2;
+  const low = Math.min(Math.max(want, lo), hi);
+  // A ladder's next crossover never goes back over the last one.
+  if (ladder && way * (low - want) < -1e-6)
+    return { ok: false, why: "noRoom", need: Math.ceil(len), have: Math.max(0, Math.floor(hi + len - want)) };
+  const a0 = way === 1 ? low : low + len;
+  const b0 = sB + dirB * (a0 + way * len - sA);
   // Left of a track's drawing direction is side 1.
   const leftOfA = ha.u[0] * v[1] - ha.u[1] * v[0] >= 0;
   const leftOfB = hb.u[0] * -v[1] - hb.u[1] * -v[0] >= 0;
   return {
     ok: true,
-    a: { s: a0, side: leftOfA ? 1 : -1, direction: 1 },
-    // Faces back along the first track's chainage.
-    b: { s: b0, side: leftOfB ? 1 : -1, direction: dirB === 1 ? -1 : 1 },
+    a: { s: a0, side: leftOfA ? 1 : -1, direction: way },
+    // Faces back the way the first one faces.
+    b: { s: b0, side: leftOfB ? 1 : -1, direction: way * dirB === 1 ? -1 : 1 },
     spacing,
+    next: { s: b0 + (way * dirB === 1 ? 1 : -1) * LADDER_GAP_M, way: way * dirB === 1 ? 1 : -1 },
   };
 }

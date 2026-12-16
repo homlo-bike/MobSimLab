@@ -451,6 +451,8 @@ export const editorsNl = {
   "rail.pick.start": "Klik op het eerste station van de nieuwe lijn.",
   "rail.say.clickTrackSwitch": "Klik op een spoor om een wissel te plaatsen.",
   "rail.say.straightOnly": "Cataloguswissels liggen op recht spoor. Klik op een recht stuk.",
+  "rail.say.crossoverLadder":
+    "Overloopwissel geplaatst. Klik op het volgende spoor ernaast om met een ladder door te gaan, of klik twee keer op een spoor om een nieuwe overloopwissel te beginnen.",
   "rail.say.crossoverPickOther": "Klik nu op het spoor ernaast om naar over te steken.",
   "rail.say.crossoverNotParallel":
     "De twee sporen lopen hier niet evenwijdig. Klik waar ze naast elkaar liggen.",

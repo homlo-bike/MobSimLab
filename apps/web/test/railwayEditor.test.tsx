@@ -2720,7 +2720,7 @@ describe("Railway editor", () => {
     await waitFor(() => expect(doc().switches[1]).toMatchObject({ track: 10, side: -1, direction: -1 }));
   });
 
-  it("places a crossover between two separate tracks side by side: a turnout on each and a track between", async () => {
+  it("places a crossover between two separate tracks side by side, and a ladder on across a third", async () => {
     const opts = {
       tracks: 1 as const,
       level: "street" as const,
@@ -2734,7 +2734,7 @@ describe("Railway editor", () => {
       id,
       end: { type: "free" as const, x: 1500, y },
     });
-    const saved: Network = { ...base, tracks: [line(10, 0), line(11, 5)] };
+    const saved: Network = { ...base, tracks: [line(10, 0), line(11, 5), line(12, 10)] };
     const eng = await loadRailEngine();
     const built = eng.build(saved, null);
     const centreOf = (id: number) => built.tracks.find((t) => t.id === id)!.centre;
@@ -2780,7 +2780,7 @@ describe("Railway editor", () => {
     expect(a).toMatchObject({ kind: "turnout", track: 10, side: 1, direction: 1 });
     expect(b).toMatchObject({ kind: "turnout", track: 11, side: -1, direction: -1 });
     expect(b!.s).toBeGreaterThan(a!.s);
-    const link = doc()!.tracks[2]!;
+    const link = doc()!.tracks[3]!;
     expect(link.start).toEqual({ type: "switch", switch: a!.id, leg: 0 });
     expect(link.end).toEqual({ type: "switch", switch: b!.id, leg: 0 });
     // It is built without errors: the two branches line up, and the track between them is straight.
@@ -2789,6 +2789,20 @@ describe("Railway editor", () => {
     check.dispose();
     expect(v.issues.filter((i) => i.severity === "error").map((i) => i.text)).toEqual([]);
     expect(v.issues.filter((i) => i.ref_id === link.id).map((i) => i.text)).toEqual([]);
+    // A click on the next track goes on with a ladder (Hijaz): a crossover from track 11 to 12 starting where the
+    // last one came onto track 11, facing on the same way, so a train from track 10 reaches track 12.
+    expect(consoleText()).toMatch(/go on with a ladder/);
+    click(mid(12));
+    await waitFor(() => expect(doc()?.switches).toHaveLength(4));
+    const [, , c, d] = doc()!.switches;
+    expect(c).toMatchObject({ kind: "turnout", track: 11, side: 1, direction: 1 });
+    expect(d).toMatchObject({ kind: "turnout", track: 12, side: -1, direction: -1 });
+    expect(c!.s).toBeCloseTo(b!.s + 1, 6);
+    expect(d!.s).toBeGreaterThan(c!.s);
+    const check2 = await loadRailEngine();
+    const v2 = check2.build(doc()!, null);
+    check2.dispose();
+    expect(v2.issues.filter((i) => i.severity === "error").map((i) => i.text)).toEqual([]);
   });
 
   it("keeps the console's checks of the drawing while a track is drawn (B098)", async () => {

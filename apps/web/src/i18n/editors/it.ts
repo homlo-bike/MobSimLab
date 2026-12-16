@@ -455,6 +455,8 @@ export const editorsIt = {
   "rail.say.clickTrackSwitch": "Fai clic su un binario per posizionare un deviatoio.",
   "rail.say.straightOnly":
     "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
+  "rail.say.crossoverLadder":
+    "Comunicazione inserita. Fai clic sul binario accanto successivo per proseguire una comunicazione a scala, oppure fai clic due volte su un binario per iniziarne una nuova.",
   "rail.say.crossoverPickOther": "Ora fai clic sul binario accanto verso cui passare.",
   "rail.say.crossoverNotParallel": "I due binari qui non sono paralleli. Fai clic dove corrono affiancati.",
   "rail.say.crossoverTooClose":

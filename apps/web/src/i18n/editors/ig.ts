@@ -418,6 +418,8 @@ export const editorsIg = {
   "rail.pick.start": "Pịa ọdụ mbụ nke ahịrị ọhụrụ ahụ.",
   "rail.say.clickTrackSwitch": "Pịa ụzọ ígwè iji tinye ihe ntụgharị.",
   "rail.say.straightOnly": "A na-etinye ihe ntụgharị katalọgụ n'ụzọ ígwè kwụ ọtọ. Pịa akụkụ kwụ ọtọ.",
+  "rail.say.crossoverLadder":
+    "Etinyela ụzọ ngafe. Pịa ụzọ ọzọ dị n'akụkụ ka ị gaa n'ihu na ubube, ma ọ bụ pịa otu ụzọ ugboro abụọ ka ịmalite ụzọ ngafe ọhụrụ.",
   "rail.say.crossoverPickOther": "Ugbu a pịa ụzọ dị n'akụkụ ịgafe na ya.",
   "rail.say.crossoverNotParallel": "Ụzọ abụọ ahụ adịghị n'ahịrị otu ebe a. Pịa ebe ha na-aga n'akụkụ ibe ha.",
   "rail.say.crossoverTooClose":

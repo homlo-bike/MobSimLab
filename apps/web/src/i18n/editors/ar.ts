@@ -473,6 +473,8 @@ export const editorsAr = {
   "rail.pick.start": "انقر على أول محطة في الخط الجديد.",
   "rail.say.clickTrackSwitch": "انقر على سكة لوضع محوّل.",
   "rail.say.straightOnly": "توضع محوّلات الكتالوج على سكة مستقيمة. انقر على جزء مستقيم.",
+  "rail.say.crossoverLadder":
+    "وُضعت وصلة العبور. انقر على المسار المجاور التالي لمتابعة سلّم وصلات، أو انقر مرتين على مسار لبدء وصلة جديدة.",
   "rail.say.crossoverPickOther": "انقر الآن على المسار المجاور للعبور إليه.",
   "rail.say.crossoverNotParallel": "المساران غير متوازيين هنا. انقر حيث يسيران جنبًا إلى جنب.",
   "rail.say.crossoverTooClose": "المساران على بعد {m} م: قريبان جدًا لوصلة عبور بمحولتين من هذا النوع.",

@@ -460,6 +460,8 @@ export const editorsDe = {
   "rail.say.clickTrackSwitch": "Klicken Sie auf ein Gleis, um eine Weiche zu setzen.",
   "rail.say.straightOnly":
     "Katalogweichen liegen auf geradem Gleis. Klicken Sie auf einen geraden Abschnitt.",
+  "rail.say.crossoverLadder":
+    "Gleiswechsel gesetzt. Klicke auf das nächste Gleis daneben, um eine Weichenstraße fortzusetzen, oder klicke zweimal auf ein Gleis, um einen neuen Gleiswechsel zu beginnen.",
   "rail.say.crossoverPickOther": "Klicke jetzt auf das Gleis daneben, zu dem gewechselt wird.",
   "rail.say.crossoverNotParallel":
     "Die beiden Gleise sind hier nicht parallel. Klicke dort, wo sie nebeneinander liegen.",
