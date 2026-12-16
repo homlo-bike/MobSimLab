@@ -78,6 +78,53 @@ describe("basemaps and project layers", () => {
     expect(basemapStyle(DEFAULT_BASEMAP, loaded)).toBe(loaded);
   });
 
+  it("draws the stations' and stops' names of the basemap in layers of their own", () => {
+    const rank = [">=", ["get", "rank"], 1];
+    const loaded = {
+      version: 8,
+      sources: { openmaptiles: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
+      layers: [
+        { id: "background", type: "background" },
+        { id: "poi_r1", type: "symbol", source: "openmaptiles", "source-layer": "poi", filter: rank },
+        { id: "poi_any", type: "symbol", source: "openmaptiles", "source-layer": "poi" },
+        // The older filter syntax cannot be joined to an expression: kept as it is.
+        {
+          id: "poi_old",
+          type: "symbol",
+          source: "openmaptiles",
+          "source-layer": "poi",
+          filter: ["==", "class", "x"],
+        },
+        { id: "label", type: "symbol", source: "openmaptiles", "source-layer": "place" },
+      ],
+    } as unknown as StyleSpecification;
+    const style = basemapStyle(DEFAULT_BASEMAP, loaded);
+    expect(style.layers.map((l) => l.id)).toEqual([
+      "background",
+      "poi_r1",
+      "poi_r1~stations",
+      "poi_any",
+      "poi_any~stations",
+      "poi_old",
+      "label",
+    ]);
+    const station = [
+      "match",
+      ["get", "class"],
+      ["railway", "rail", "bus", "ferry_terminal", "aerialway"],
+      true,
+      false,
+    ];
+    const byId = (id: string) => style.layers.find((l) => l.id === id) as { filter?: unknown };
+    expect(byId("poi_r1").filter).toEqual(["all", rank, ["!", station]]);
+    expect(byId("poi_r1~stations").filter).toEqual(["all", rank, station]);
+    expect(byId("poi_any~stations").filter).toEqual(station);
+    expect(byId("poi_old").filter).toEqual(["==", "class", "x"]);
+    // Kept over aerial imagery with the other names.
+    const aerial = basemapStyle(basemapById("eox-s2cloudless-2016"), loaded);
+    expect(aerial.layers.map((l) => l.id)).toContain("poi_r1~stations");
+  });
+
   it("shows the OpenFreeMap credit once: the basemap's own, not the tiles' as well", () => {
     const loaded = {
       version: 8,
