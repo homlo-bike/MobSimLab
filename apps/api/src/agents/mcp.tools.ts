@@ -38,7 +38,7 @@ import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
-export const TOOLS_VERSION = "0.63.0";
+export const TOOLS_VERSION = "0.64.0";
 
 /** Purpose: what `initialize` gives as the server's version: the app's version and build ("2026.11.3-alpha+1dc3df1"). */
 export function serverVersion(info: BuildInfo = BUILD_INFO): string {
@@ -198,7 +198,9 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
         "take_over_existing_railways (existing railways of its OpenStreetMap import as tracks; list_existing_railways " +
         "lists them and what a refreshed import changed under tracks taken over before), made by the " +
         "railway tool and answered with its findings (check_railway gives them for the saved railway, with the " +
-        "tool's catalogue), and publish its timetable with publish_rail_timetable; everyone with the project open " +
+        "tool's catalogue), and publish its timetable with publish_rail_timetable; the railway tools take a project " +
+        "scenario (stage) to work in, and list_project_scenarios, create_project_scenario and " +
+        "rename_project_scenario list and make the scenarios; everyone with the project open " +
         "sees the change. Import map data and population as the GIS tab does with get_map_data_status, import_osm, " +
         "import_elevation, cancel_ and remove_map_data_import, list_population_layers, import_population, " +
         "upload_population_file, change_population_layer, set_primary_population_layer and remove_population_layer, " +

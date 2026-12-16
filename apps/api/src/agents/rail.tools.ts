@@ -106,6 +106,34 @@ const note = z
   .max(2000)
   .describe("your notes on this element (reasoning, sources); not used in calculations");
 const elementId = z.number().int().min(1);
+const scenarioId = z.string().min(1).max(64);
+/** The stage an agent works in (ADR-0051 scenarios, taken in the project's order as stages). */
+const stage = scenarioId
+  .optional()
+  .describe(
+    "work in this project scenario (stage), from list_project_scenarios: the tool sees what it shows and the " +
+      "findings are its. What you add belongs to it and every scenario after it in the project's order; what " +
+      "you remove leaves it and the later ones; a change applies from it on: an object that also belongs to " +
+      "earlier scenarios keeps its old form there, and a new version with a new id (versions in the answer) " +
+      "takes the change, with the objects that hang on it. Without scenario the tool works on every scenario's " +
+      "objects together and a change applies to the object in all its scenarios",
+  );
+/** The scenarios an object added or changed belongs to. */
+const members = z
+  .array(scenarioId)
+  .min(1)
+  .max(50)
+  .optional()
+  .describe(
+    "put the object added or changed in exactly these project scenarios (ids from list_project_scenarios); " +
+      "with scenario, only that one and those after it. Without it, new objects belong to scenario and every " +
+      "later one, or to the base scenario when scenario is not given either",
+  );
+/** The scenarios the objects a join or a take-over makes belong to. */
+const madeMembers = members.describe(
+  "put the tracks and switches this makes in exactly these project scenarios (ids from list_project_scenarios); " +
+    "with scenario, only that one and those after it",
+);
 
 const stationFields = {
   name: z.string().trim().min(1).max(120).optional(),
@@ -417,6 +445,7 @@ const docStation = z.strictObject({
   existing: z.boolean().optional(),
   separate: z.boolean().optional(),
   note: note.optional(),
+  scenarios: z.array(scenarioId).max(50).optional(),
 });
 const STATION_KEYS = Object.keys(docStation.shape);
 const xy = z.looseObject({ x: z.number().finite(), y: z.number().finite() });
@@ -566,6 +595,14 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       made: r.made,
       ...(r.made_ids ? { made_ids: r.made_ids } : {}),
       ...(r.joined ? { joined: r.joined } : {}),
+      ...(r.versions
+        ? {
+            versions: r.versions,
+            versions_note:
+              "new versions for the scenario worked in and the later ones: from keeps the old form in the earlier " +
+              "scenarios; use to in this scenario and after it",
+          }
+        : {}),
       ...(r.skipped
         ? {
             skipped: r.skipped,
@@ -584,6 +621,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
   /** The arguments of a tool without the project and version, as the change the bundle takes. */
   const rest = (a: Record<string, unknown>) =>
     Object.fromEntries(Object.entries(a).filter(([k]) => k !== "project_id" && k !== "base_version"));
+  /** The stage a change is made in, when the agent named one. */
+  const inStage = (a: { scenario?: string }) => (a.scenario ? { scenario: a.scenario } : {});
 
   server.registerTool(
     "check_railway",
@@ -603,6 +642,11 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "which give the totals and next_from.",
       inputSchema: {
         project_id: projectId,
+        scenario: scenarioId
+          .optional()
+          .describe(
+            "check what this project scenario (stage) shows, from list_project_scenarios; default every scenario's objects together",
+          ),
         parts: z
           .array(z.enum(CHECK_PARTS))
           .min(1)
@@ -631,8 +675,14 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     },
     run(
       "project:read",
-      async (a: { project_id: string; parts?: CheckPart[]; from?: number; count?: number }) => {
-        const r = await d.projectRuns.railwayChecks(actor, a.project_id);
+      async (a: {
+        project_id: string;
+        scenario?: string;
+        parts?: CheckPart[];
+        from?: number;
+        count?: number;
+      }) => {
+        const r = await d.projectRuns.railwayChecks(actor, a.project_id, a.scenario);
         if (!r) return { railway: null, note: "The project has no railway drawn." };
         return railwayCheckPiece(r, a);
       },
@@ -716,6 +766,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: madeMembers,
         statuses,
         kinds,
         lines: z
@@ -751,6 +803,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         lonlat,
         network_mode: mode.optional().describe("the railway's mode, for the first station of a project"),
         ...stationFields,
@@ -772,6 +826,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         station: elementId.describe("the station's id (read_project_data railway, or a tool's made)"),
         lonlat: lonlat.optional(),
         ...stationFields,
@@ -796,6 +852,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         from: trackEnd,
         to: trackEnd,
         via: via.optional(),
@@ -824,6 +882,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         track: elementId.describe("the track's id"),
         via: via.optional(),
         corners: corners.optional(),
@@ -853,12 +913,15 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
         id: elementId.describe("the element's id"),
       },
       annotations: remove,
     },
-    run("project:write", (a: { project_id: string; base_version: number | null; id: number }) =>
-      edit("remove_rail_element", a, { action: "remove", id: a.id }),
+    run(
+      "project:write",
+      (a: { project_id: string; base_version: number | null; id: number; scenario?: string }) =>
+        edit("remove_rail_element", a, { action: "remove", id: a.id, ...inStage(a) }),
     ),
   );
 
@@ -871,7 +934,13 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "the train (by default the one that suits the platforms, of the vehicles the project uses), the headways in " +
         "and out of the peaks and the service hours (default 05:00 to 24:00 with the mode's headways). Owners and " +
         "Editors; line_problems says what the timetables still need.",
-      inputSchema: { project_id: projectId, base_version: baseVersion, ...lineFields },
+      inputSchema: {
+        project_id: projectId,
+        base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
+        ...lineFields,
+      },
       annotations: write,
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
@@ -890,6 +959,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         line: z
           .string()
           .trim()
@@ -913,6 +984,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
         line: z
           .string()
           .trim()
@@ -922,8 +994,10 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       },
       annotations: remove,
     },
-    run("project:write", (a: { project_id: string; base_version: number | null; line: string }) =>
-      edit("remove_rail_service_line", a, { action: "remove_line", line: a.line }),
+    run(
+      "project:write",
+      (a: { project_id: string; base_version: number | null; line: string; scenario?: string }) =>
+        edit("remove_rail_service_line", a, { action: "remove_line", line: a.line, ...inStage(a) }),
     ),
   );
 
@@ -942,6 +1016,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: madeMembers,
         tracks: z
           .array(elementId)
           .min(1)
@@ -969,6 +1045,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         kind: z.enum(["turnout", "double_junction", "crossover", "scissors"]),
         near: lonlat.describe("a point on the track, [longitude, latitude]"),
         element: z.string().max(100).optional().describe("turnout id from check_railway's catalogue"),
@@ -995,6 +1073,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         switch: elementId.describe("the switch's id (check_railway's catalogue lists them)"),
         element: z.string().max(100).optional(),
         side: z.union([z.literal(1), z.literal(-1)]).optional(),
@@ -1028,6 +1108,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         near: lonlat.describe("a point by the track, [longitude, latitude]"),
         kind: signalKind.optional().describe("default main"),
         facing: facing.optional(),
@@ -1057,6 +1139,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         signal: elementId.describe("the signal's id (check_railway's catalogue lists them)"),
         near: lonlat.optional(),
         kind: signalKind.optional(),
@@ -1078,11 +1162,11 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "Remove every placed signal and bring back every generated one removed, as the railway tool's Reset " +
         "signals does. Owners and Editors.",
-      inputSchema: { project_id: projectId, base_version: baseVersion },
+      inputSchema: { project_id: projectId, base_version: baseVersion, scenario: stage },
       annotations: remove,
     },
-    run("project:write", (a: { project_id: string; base_version: number | null }) =>
-      edit("reset_rail_signals", a, { action: "reset_signals" }),
+    run("project:write", (a: { project_id: string; base_version: number | null; scenario?: string }) =>
+      edit("reset_rail_signals", a, { action: "reset_signals", ...inStage(a) }),
     ),
   );
 
@@ -1097,6 +1181,8 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
+        scenarios: members,
         yard: elementId.optional().describe("the yard's id to change; leave out to make a new yard"),
         name: z.string().trim().max(120).optional(),
         tracks: z.array(elementId).max(200).optional().describe("the storage tracks of the yard"),
@@ -1115,11 +1201,13 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "Remove rail yard",
       description: "Remove a depot yard of a project's railway; its tracks stay. Owners and Editors.",
-      inputSchema: { project_id: projectId, base_version: baseVersion, yard: elementId },
+      inputSchema: { project_id: projectId, base_version: baseVersion, scenario: stage, yard: elementId },
       annotations: remove,
     },
-    run("project:write", (a: { project_id: string; base_version: number | null; yard: number }) =>
-      edit("remove_rail_yard", a, { action: "remove_yard", yard: a.yard }),
+    run(
+      "project:write",
+      (a: { project_id: string; base_version: number | null; yard: number; scenario?: string }) =>
+        edit("remove_rail_yard", a, { action: "remove_yard", yard: a.yard, ...inStage(a) }),
     ),
   );
 
@@ -1134,6 +1222,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
         crossing: z
           .string()
           .min(1)
@@ -1170,6 +1259,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
+        scenario: stage,
         finding: findingAt,
         reason: z.string().trim().min(1).max(500).describe("why it is acceptable"),
       },
@@ -1187,7 +1277,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       description:
         "Withdraw the acceptance of a railway finding, so it shows again. Pass the accepted finding as " +
         "accept_rail_finding took it. Owners and Editors.",
-      inputSchema: { project_id: projectId, base_version: baseVersion, finding: findingAt },
+      inputSchema: { project_id: projectId, base_version: baseVersion, scenario: stage, finding: findingAt },
       annotations: write,
     },
     run("project:write", (a: Record<string, unknown> & { project_id: string; base_version: number | null }) =>
@@ -1211,56 +1301,65 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         base_version: baseVersion.describe(
           "the version of the railway you checked (get_project or a railway tool gave it); the timetable is of that railway",
         ),
+        scenario: scenarioId
+          .optional()
+          .describe(
+            "publish the timetable of what this project scenario (stage) shows, as the railway tool publishes the scenario chosen under Map layers; default every scenario's objects together",
+          ),
       },
       annotations: write,
     },
-    run("project:write", async (a: { project_id: string; base_version: number | null }) => {
-      let r;
-      try {
-        r = await d.projectRuns.railwayPublish(
-          {
-            ...actor,
-            agent: { connectionId: h.connectionId, client: h.clientName, tool: "publish_rail_timetable" },
-          },
-          a.project_id,
-          a.base_version,
-        );
-      } catch (e) {
-        if (e instanceof ConflictException)
-          throw new RailToolError(
-            "someone saved the railway or its timetable since you read it, so nothing was published; read the railway again and publish again",
+    run(
+      "project:write",
+      async (a: { project_id: string; base_version: number | null; scenario?: string }) => {
+        let r;
+        try {
+          r = await d.projectRuns.railwayPublish(
+            {
+              ...actor,
+              agent: { connectionId: h.connectionId, client: h.clientName, tool: "publish_rail_timetable" },
+            },
+            a.project_id,
+            a.base_version,
+            a.scenario,
           );
-        throw e;
-      }
-      if (r.version === null)
+        } catch (e) {
+          if (e instanceof ConflictException)
+            throw new RailToolError(
+              "someone saved the railway or its timetable since you read it, so nothing was published; read the railway again and publish again",
+            );
+          throw e;
+        }
+        if (r.version === null)
+          return {
+            published: false,
+            error: r.error,
+            lines: r.lines,
+            checks: r.checks,
+            note: "Nothing was saved; the timetable the project had stays.",
+          };
+        // The headline counts the weekday's trips that run against those planned (O91: "trips: 119" read as the
+        // whole timetable while 83 more could not run).
+        const ran = r.lines.reduce((n, l) => n + (typeof l.trips === "number" ? l.trips : 0), 0);
+        const notRun = r.lines.reduce(
+          (n, l) => n + (Array.isArray(l.trips_not_run) ? l.trips_not_run.length : 0),
+          0,
+        );
         return {
-          published: false,
-          error: r.error,
+          summary:
+            `${ran} of ${ran + notRun} planned weekday trips run` +
+            (notRun > 0 ? `; ${notRun} could not run (each line's trips_not_run says why).` : "."),
+          published: true,
+          kind: "rail-timetable",
+          version: r.version,
+          updated_at: r.updatedAt,
+          trips: r.trips,
+          days: r.days,
           lines: r.lines,
           checks: r.checks,
-          note: "Nothing was saved; the timetable the project had stays.",
+          note: "Saved as the project's rail timetable. Everyone with the project open sees it; it is in the project's audit trail.",
         };
-      // The headline counts the weekday's trips that run against those planned (O91: "trips: 119" read as the
-      // whole timetable while 83 more could not run).
-      const ran = r.lines.reduce((n, l) => n + (typeof l.trips === "number" ? l.trips : 0), 0);
-      const notRun = r.lines.reduce(
-        (n, l) => n + (Array.isArray(l.trips_not_run) ? l.trips_not_run.length : 0),
-        0,
-      );
-      return {
-        summary:
-          `${ran} of ${ran + notRun} planned weekday trips run` +
-          (notRun > 0 ? `; ${notRun} could not run (each line's trips_not_run says why).` : "."),
-        published: true,
-        kind: "rail-timetable",
-        version: r.version,
-        updated_at: r.updatedAt,
-        trips: r.trips,
-        days: r.days,
-        lines: r.lines,
-        checks: r.checks,
-        note: "Saved as the project's rail timetable. Everyone with the project open sees it; it is in the project's audit trail.",
-      };
-    }),
+      },
+    ),
   );
 }

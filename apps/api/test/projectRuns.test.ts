@@ -945,12 +945,12 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
 
   it("checks the saved railway as the tool's Checks list does", async () => {
     const docs = exampleDocs();
-    const r = await buildInThread<Omit<Done, "doc" | "made">>("railwayChecks", [docs, []], data);
+    const r = await buildInThread<Omit<Done, "doc" | "made">>("railwayChecks", [docs, [], {}], data);
     expect(r.summary.stations).toBe((docs.railway as Rail).stations.length);
     expect(r.summary.errors).toBe(0);
     expect(r.findings[0]!.severity).toBe("warning");
     expect(r.terrain).toBeNull();
-    expect(await buildInThread("railwayChecks", [{ ...docs, railway: null }, []], data)).toBeNull();
+    expect(await buildInThread("railwayChecks", [{ ...docs, railway: null }, [], {}], data)).toBeNull();
   });
 
   it("adds a station and joins it with a track on the end facing it", async () => {
@@ -977,6 +977,54 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
     // A double-track terminus with no crossover: the tool's error, about the new station.
     expect(tr.findings[0]).toMatchObject({ severity: "error", element: qadam.id });
     expect(tr.findings[0]!.text).toContain("no crossover");
+  });
+
+  it("works in a stage: what is added carries on into later stages, a change makes a new version", async () => {
+    const example = exampleDocs();
+    // Every object of the example is in all three stages, as create_project_scenario's copy_from leaves them.
+    const all = ["default", "s2", "s3"];
+    const inAll = (list: unknown) =>
+      Array.isArray(list) ? list.map((x: Record<string, unknown>) => ({ ...x, scenarios: all })) : list;
+    const rail = example.railway as Record<string, unknown>;
+    const docs = {
+      ...example,
+      railway: Object.fromEntries(
+        Object.entries(rail).map(([k, v]) => [
+          k,
+          ["stations", "tracks", "switches", "signals", "yards", "lines"].includes(k) ? inAll(v) : v,
+        ]),
+      ),
+      scenarios: {
+        scenarios: [],
+        list: [
+          { id: "default", name: "Stage 1" },
+          { id: "s2", name: "Stage 2" },
+          { id: "s3", name: "Stage 3" },
+        ],
+      },
+    };
+    const st = await edit(docs, {
+      action: "add_station",
+      name: "Qadam",
+      lonlat: [36.3006, 33.4788],
+      rotation_deg: 90,
+      scenario: "s2",
+    });
+    const qadam = st.doc.stations.find((s) => s.id === st.made)! as unknown as { scenarios: string[] };
+    expect(qadam.scenarios).toEqual(["s2", "s3"]);
+    // Station 1 belongs to stage 1 too: stage 1 keeps it, stages 2 and 3 get a new version with two islands.
+    const ch = await edit(
+      { ...docs, railway: st.doc },
+      { action: "change_station", station: 1, island_platforms: 2, scenario: "s2" },
+    );
+    const done = ch as Done & { versions: { list: string; from: number; to: number }[] };
+    expect(done.made).not.toBe(1);
+    expect(done.versions).toContainEqual(
+      expect.objectContaining({ list: "stations", from: 1, to: done.made }),
+    );
+    const one = done.doc.stations.find((s) => s.id === 1)! as unknown as Record<string, unknown>;
+    expect(one.scenarios).toEqual(["default"]);
+    await expect(edit(docs, { action: "remove", id: 1, scenario: "s9" })).rejects.toThrow(/no scenario "s9"/);
   });
 
   it("joins the station tracks an agent names, and moves a track's end to others", async () => {
@@ -1150,7 +1198,7 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
         switches: unknown[];
         diamonds: unknown[];
       };
-    }>("railwayChecks", [docs, []], data);
+    }>("railwayChecks", [docs, [], {}], data);
     expect(c.catalogue.turnouts.map((t) => t.id)).toContain("tram-r50");
     expect(c.catalogue.trains.length).toBeGreaterThan(0);
     expect(c.catalogue.switches.length).toBeGreaterThan(0);
@@ -1160,13 +1208,13 @@ describe.skipIf(!projectRunsBuilt())("the railway an agent changes, as the railw
       error: string | null;
       lines: { line: string; trips: number }[];
       days: string[];
-    }>("railwayPublish", [docs, []], data);
+    }>("railwayPublish", [docs, [], {}], data);
     expect(p.error).toBeNull();
     expect(p.days).toContain("weekday");
     expect(p.timetable!.trips.length).toBeGreaterThan(0);
     expect(p.timetable!.line_paths).toBeDefined();
     expect(p.lines[0]!.trips).toBeGreaterThan(0);
-    await expect(buildInThread("railwayPublish", [{ ...docs, railway: null }, []], data)).rejects.toThrow(
+    await expect(buildInThread("railwayPublish", [{ ...docs, railway: null }, [], {}], data)).rejects.toThrow(
       "no tracks or no service lines",
     );
   }, 180_000);

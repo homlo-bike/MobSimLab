@@ -120,6 +120,20 @@ async function connect(scopes: AgentPrincipal["scopes"], over: { listing?: boole
         line_problems: [],
         terrain: null,
         ...(ask.action === "take_over" ? { skipped: [389633560] } : {}),
+        ...((ask as { scenario?: string }).scenario
+          ? { versions: [{ list: "stations", from: 42, to: 43, scenarios: ["s2", "s3"] }] }
+          : {}),
+      };
+    }),
+    projectScenarios: vi.fn(async (_a: unknown, id: string, ask: { action: string; name?: string }) => {
+      known(id);
+      const scenarios = [{ id: "default", name: "Stage 1" }];
+      if (ask.action === "create") scenarios.push({ id: "s2", name: ask.name! });
+      return {
+        scenarios,
+        base: "default",
+        ...(ask.action === "create" ? { made: "s2" } : {}),
+        saved: ask.action === "list" ? [] : [{ kind: "scenarios", version: 2 }],
       };
     }),
     railwayExisting: vi.fn(async (_a: unknown, id: string) => {
@@ -700,6 +714,76 @@ describe("street line tools", () => {
       points: [points[0]],
     });
     expect(short.isError).toBe(true);
+  });
+});
+
+describe("project scenario tools", () => {
+  it("list, create and rename the project's scenarios", async () => {
+    const read = await connect(["project:read"], { listing: true });
+    const names = (await read.client.listTools()).tools.map((t) => t.name);
+    expect(names).toContain("list_project_scenarios");
+    expect(names).not.toContain("create_project_scenario");
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const list = await call("list_project_scenarios", { project_id: PROJECT });
+    expect(list.json).toMatchObject({ scenarios: [{ id: "default" }], base: "default" });
+    const made = await call("create_project_scenario", {
+      project_id: PROJECT,
+      name: "Stage 2",
+      copy_from: "default",
+    });
+    expect(made.json).toMatchObject({ made: "s2", saved: [{ kind: "scenarios", version: 2 }] });
+    const [actor, , ask] = projectRuns.projectScenarios.mock.calls[1]!;
+    expect(actor).toMatchObject({ agent: { tool: "create_project_scenario" } });
+    expect(ask).toEqual({ action: "create", name: "Stage 2", copy_from: "default" });
+    await call("rename_project_scenario", { project_id: PROJECT, scenario: "default", name: "Stage 1" });
+    expect(projectRuns.projectScenarios.mock.calls[2]![2]).toEqual({
+      action: "rename",
+      scenario: "default",
+      name: "Stage 1",
+    });
+  });
+
+  it("let the railway tools work in a stage and put objects in scenarios", async () => {
+    const { call, projectRuns } = await connect(["project:write", "project:read"]);
+    const r = await call("change_rail_station", {
+      project_id: PROJECT,
+      base_version: 5,
+      station: 42,
+      scenario: "s2",
+      island_platforms: 2,
+    });
+    expect(r.json).toMatchObject({ versions: [{ from: 42, to: 43 }] });
+    expect(projectRuns.railwayEdit.mock.calls[0]![2]).toEqual({
+      action: "change_station",
+      station: 42,
+      scenario: "s2",
+      island_platforms: 2,
+    });
+    await call("add_rail_switch", {
+      project_id: PROJECT,
+      base_version: 5,
+      kind: "turnout",
+      near: [36.3, 33.48],
+      scenarios: ["s2", "s3"],
+    });
+    expect(projectRuns.railwayEdit.mock.calls[1]![2]).toMatchObject({ scenarios: ["s2", "s3"] });
+    await call("remove_rail_element", { project_id: PROJECT, base_version: 5, id: 7, scenario: "s3" });
+    expect(projectRuns.railwayEdit.mock.calls[2]![2]).toEqual({ action: "remove", id: 7, scenario: "s3" });
+    await call("join_rail_track_ends", {
+      project_id: PROJECT,
+      base_version: 5,
+      scenario: "s2",
+      scenarios: ["s2"],
+    });
+    expect(projectRuns.railwayEdit.mock.calls[3]![2]).toEqual({
+      action: "join_ends",
+      scenario: "s2",
+      scenarios: ["s2"],
+    });
+    await call("check_railway", { project_id: PROJECT, scenario: "s2" });
+    expect((projectRuns.railwayChecks.mock.calls[0] as unknown[])[2]).toBe("s2");
+    await call("publish_rail_timetable", { project_id: PROJECT, base_version: 5, scenario: "s2" });
+    expect((projectRuns.railwayPublish.mock.calls[0] as unknown[])[3]).toBe("s2");
   });
 });
 
