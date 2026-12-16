@@ -852,6 +852,7 @@ describe("railway tools", () => {
         "change_rail_service_line",
         "remove_rail_service_line",
         "add_rail_switch",
+        "add_rail_crossovers",
         "change_rail_switch",
         "add_rail_signal",
         "change_rail_signal",
