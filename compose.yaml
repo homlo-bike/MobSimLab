@@ -72,6 +72,17 @@ services:
       # A path inside the container, where Docker mounts the secret: keep it as it is.
       POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
     secrets: [db_admin_password]
+    # Timing logs (performance plan, Step 0): every statement over 0.5 s, from the API, the worker and agents
+    # alike, and every wait for a lock over 1 s, go to the container's log (docker logs postgres). Parameters
+    # are left out, since they can carry project data.
+    command:
+      - postgres
+      - -c
+      - log_min_duration_statement=500
+      - -c
+      - log_parameter_max_length=0
+      - -c
+      - log_lock_waits=on
     networks: { default: { aliases: [mobsimlab-db] } }
     volumes: ["pgdata:/var/lib/postgresql/data"]
     # No host port: only the mobsimlab container can reach the database.

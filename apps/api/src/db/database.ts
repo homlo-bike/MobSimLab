@@ -3,6 +3,7 @@ import { Kysely, PostgresDialect } from "kysely";
 import { Logger } from "@nestjs/common";
 import { Pool } from "pg";
 import type { AppConfig } from "../config/env";
+import { onQuery } from "../logging/timing";
 
 /** Instance roles (05 §3.2), highest first. */
 export const INSTANCE_ROLES = ["owner", "admin", "user", "viewer", "restricted"] as const;
@@ -614,7 +615,7 @@ export type Database = Kysely<DB>;
 /**
  * Purpose: create the connection pool for the app role.
  * Inputs: validated config. Output: a Kysely instance; no connection is opened until the first query.
- * Side effects: logs errors of idle connections, such as the server closing them on a restart, instead of
+ * Side effects: times every query (logging/timing.ts); logs errors of idle connections, such as the server closing them on a restart, instead of
  * letting them end the process; the pool opens a new connection for the next query.
  */
 export function createDatabase(config: AppConfig): Database {
@@ -627,5 +628,6 @@ export function createDatabase(config: AppConfig): Database {
     max: 10,
   });
   pool.on("error", (e) => new Logger("Database").warn(`Idle database connection closed: ${e.message}`));
-  return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
+  // Every query is timed for its request and slow ones are logged (logging/timing.ts).
+  return new Kysely<DB>({ dialect: new PostgresDialect({ pool }), log: onQuery });
 }

@@ -1,12 +1,13 @@
 import type { NextFunction, Request, Response } from "express";
 import { logContextOf } from "./context";
 import type { AppLogger } from "./logger";
+import { recordRequest, requestTiming } from "./timing";
 
 /** What the request log reads from a request: the guard has filled these in by the time the answer is sent. */
 type Logged = Request & { requestId?: string; session?: { actor?: { userId?: string } } };
 
 /** A request that takes at least this long is written as a WARN line, at any log level (ms). */
-export const SLOW_REQUEST_MS = 10_000;
+export const SLOW_REQUEST_MS = 1_000;
 
 /**
  * Paths whose requests may rightly take long, so their time alone is no warning: an MCP request is one tool call,
@@ -52,6 +53,8 @@ export function requestsInFlight(limit = 10): InFlight[] {
 /**
  * Purpose: Express middleware that writes one line per request: method, path, status, how long it took, and the
  * request's user, project and run.
+ * - Each line carries the request's database time and query count (timing.ts), and every request is counted in
+ *   its route's per-minute summary (MCP calls aside, which wait on purpose).
  * - A server error (5xx) is an ERROR line and a request slower than {@link SLOW_REQUEST_MS} a WARN line, at any
  *   log level, so both reach the database log and the message console.
  * - A caller that hangs up before the answer (a client or proxy timeout) is a WARN line when it waited that long,
@@ -78,6 +81,10 @@ export function requestLog(logger: AppLogger) {
       written = true;
       const durationMs = Math.round(Number(process.hrtime.bigint() - start) / 1e5) / 10;
       const status = res.statusCode;
+      const ctx = logContextOf(req);
+      // The database time this request spent, added up by the query hook (timing.ts).
+      const timing = requestTiming(ctx);
+      if (Number.isFinite(slowMs)) recordRequest(req.method, path, status, durationMs, timing?.dbMs ?? 0);
       const level = aborted
         ? durationMs >= slowMs
           ? "warn"
@@ -89,7 +96,6 @@ export function requestLog(logger: AppLogger) {
             : "debug";
       if (!logger.isLevelEnabled(level)) return;
       const r = req as Logged;
-      const ctx = logContextOf(req);
       const message = aborted
         ? `${req.method} ${path}: the caller hung up after ${durationMs} ms, before the answer`
         : `${req.method} ${path} ${status} ${durationMs} ms`;
@@ -104,6 +110,9 @@ export function requestLog(logger: AppLogger) {
         path,
         status: aborted ? undefined : status,
         durationMs,
+        ...(timing && timing.dbQueries > 0
+          ? { dbMs: Math.round(timing.dbMs * 10) / 10, dbQueries: timing.dbQueries }
+          : {}),
         ...(aborted ? { aborted: true } : {}),
       });
     };

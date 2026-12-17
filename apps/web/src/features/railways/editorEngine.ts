@@ -10,6 +10,7 @@ import type { StreetSetup } from "../street-setup/types";
 import { publishToken, terrainToken } from "./designerCache";
 import { type LayerPatch, RailLayers } from "./editorLayers";
 import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./engine";
+import { timeEngine } from "../../logging/timing";
 import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
@@ -189,11 +190,15 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   let railTiles = 0;
 
   const post = (lane: Lane, call: EditCall) =>
-    new Promise<EditAnswer>((resolve, reject) => {
-      const id = nextCallId++;
-      waiting.set(id, { resolve, reject });
-      lane.worker.postMessage({ id, ...call });
-    });
+    timeEngine(
+      `railEditor.${lane.layers}`,
+      call.method,
+      new Promise<EditAnswer>((resolve, reject) => {
+        const id = nextCallId++;
+        waiting.set(id, { resolve, reject });
+        lane.worker.postMessage({ id, ...call });
+      }),
+    );
   const buildText = (doc: string, draft: number, quick: boolean) =>
     `${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`;
   const sendBuild = (lane: Lane, doc: string, draft: number, quick: boolean): Promise<RailView | null> => {

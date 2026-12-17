@@ -5,6 +5,7 @@ import { HoverLabel } from "./shell/HoverLabel";
 import { preloadLanguage } from "./i18n/i18n";
 import "./index.css";
 import { logUncaughtErrors } from "./logging/logger";
+import { startTiming } from "./logging/timing";
 import { STATIC_VIEWER } from "./static/mode";
 import { setTheme, storedTheme } from "./shell/theme";
 import { staticFetch } from "./static/shim";
@@ -18,6 +19,8 @@ if (STATIC_VIEWER) {
 // A page left open across a server restart can no longer save: warn the person (StaleTokenBar).
 if (!STATIC_VIEWER) watchStaleToken();
 logUncaughtErrors();
+// Every click, freeze, request and engine call is timed and slow ones logged (performance plan, Step 0).
+if (!STATIC_VIEWER) startTiming();
 // The theme last used in this browser, until the account's own has loaded: no flash of the other one.
 setTheme(storedTheme());
 
