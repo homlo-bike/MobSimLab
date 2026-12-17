@@ -38,14 +38,14 @@ function bytes(size: string): number {
 
 /** The JSON body limits of the API: the routes with their own, in order, then the default for every other. */
 function jsonLimits(): { route: RegExp; path: string; limit: number }[] {
-  const out = [...SETUP.matchAll(/app\.use\(\s*"([^"]+)",\s*json\(\{\s*limit:\s*"([^"]+)"\s*\}\)\s*\)/g)].map(
-    (m) => ({
-      path: m[1]!,
-      route: new RegExp(`^${m[1]!.replace(/:[a-zA-Z]+/g, "[^/]+")}(?:[/?]|$)`),
-      limit: bytes(m[2]!),
-    }),
-  );
-  const fallback = /app\.use\(\s*json\(\{\s*limit:\s*"([^"]+)"\s*\}\)\s*\)/.exec(SETUP);
+  const out = [
+    ...SETUP.matchAll(/app\.use\(\s*"([^"]+)",\s*json\(\{\s*limit:\s*"([^"]+)"[^}]*\}\)\s*\)/g),
+  ].map((m) => ({
+    path: m[1]!,
+    route: new RegExp(`^${m[1]!.replace(/:[a-zA-Z]+/g, "[^/]+")}(?:[/?]|$)`),
+    limit: bytes(m[2]!),
+  }));
+  const fallback = /app\.use\(\s*json\(\{\s*limit:\s*"([^"]+)"[^}]*\}\)\s*\)/.exec(SETUP);
   if (!fallback) throw new Error("the API's default JSON body limit was not found in app.setup.ts");
   out.push({ path: "(every other route)", route: /^\/api\//, limit: bytes(fallback[1]!) });
   return out;

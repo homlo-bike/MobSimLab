@@ -63,6 +63,35 @@ describe("input hardening", () => {
     expect((await post("/api/projects", { name: "Line \\u0000" })).status).toBe(201);
   });
 
+  it("refuses a NUL character in JSON in another character set, and in a form", async () => {
+    // Sent with fetch: supertest would write a Buffer as JSON of its bytes. The server stays open for the
+    // other requests and is closed with the app.
+    const server = app.getHttpServer();
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+    const { port } = server.address() as { port: number };
+    const res = await fetch(`http://127.0.0.1:${port}/api/projects`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=utf-16be",
+        Cookie: cookie,
+        Origin: config.publicUrl.origin,
+        "X-CSRF-Token": csrf,
+      },
+      body: Buffer.from(JSON.stringify({ name: "River\u0000side" }), "utf16le").swap16(),
+    });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { message: string }).message).toMatch(/NUL character/);
+    const form = await request(app.getHttpServer())
+      .post("/oauth/revoke")
+      .type("form")
+      .send("token=abc%00def");
+    expect(form.status).toBe(400);
+    // A form without one still reaches the route.
+    expect(
+      (await request(app.getHttpServer()).post("/oauth/revoke").type("form").send("token=abc")).status,
+    ).toBe(200);
+  });
+
   it("refuses a NUL character in an address with 400", async () => {
     const r = await request(app.getHttpServer())
       .get(`/api/projects/${project}/comments?object=%00`)

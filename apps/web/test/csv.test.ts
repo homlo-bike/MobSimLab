@@ -3,7 +3,7 @@ import { csvText, notFormula } from "../src/workspace/csv";
 
 describe("CSV text for spreadsheets", () => {
   it("puts an apostrophe before text a spreadsheet would run as a formula", () => {
-    for (const s of ["=1+1", "+1", "@SUM(A1)", "-1+2", "-cmd|' /C calc'!A0", "\tx", "\rx", "-"])
+    for (const s of ["=1+1", "+1", "@SUM(A1)", "-1+2", "-cmd|' /C calc'!A0", "\tx", "\rx", "-\n=A1", "-"])
       expect(notFormula(s), s).toBe(s === "-" ? "-" : `'${s}`);
   });
 

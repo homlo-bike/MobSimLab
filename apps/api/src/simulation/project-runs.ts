@@ -604,11 +604,16 @@ const INSIDE_HREF = /^(?:#|data:image\/(?:png|jpeg|gif|webp);)/i;
  * Purpose: the SVG with every link to a picture outside it emptied. resvg reads an `<image href="/a/path">` from the
  * server's own disk, so a path saved in a project (a logo, say) would put a server file into the PNG. Only links to
  * the drawing's own parts and raster data URLs are kept; an SVG data URL is dropped too, as it could link further.
- * Inputs: the SVG text. Output: the same text with those `href` and `xlink:href` values made empty.
+ * Inputs: the SVG text. Output: the same text with those `href` values (under any prefix) made empty.
+ * Throws: when the SVG declares a document type.
  */
 export function withoutOutsideImages(svg: string): string {
+  // A document type could declare entities that spell a path only once resvg parses them; no drawing has one.
+  if (/<!(?:DOCTYPE|ENTITY)/i.test(svg))
+    throw new Error("the drawing holds a document type, which is not drawn");
   return svg.replace(
-    /(\s(?:xlink:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
+    // `href` under any namespace prefix (xlink:, or another bound to the xlink namespace).
+    /(\s(?:[\w.-]+:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
     (all: string, attr: string, dq: string | undefined, sq: string | undefined) =>
       INSIDE_HREF.test((dq ?? sq ?? "").trim()) ? all : `${attr}""`,
   );
@@ -621,9 +626,13 @@ export function withoutOutsideImages(svg: string): string {
  * Throws: when the drawing failed, crashed or took too long, with what resvg said.
  */
 export function svgToPng(svg: string, scale: number): Promise<Uint8Array> {
-  svg = withoutOutsideImages(svg);
   if (!Number.isFinite(scale) || scale <= 0)
     return Promise.reject(new Error(`the PNG's scale must be a positive number, not ${scale}`));
+  try {
+    svg = withoutOutsideImages(svg);
+  } catch (e) {
+    return Promise.reject(e instanceof Error ? e : new Error(String(e)));
+  }
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, ["-e", PNG_PROCESS], {
       env: {

@@ -8,7 +8,7 @@
  * Text a spreadsheet would run as a formula: one starting with =, +, @, a tab or a carriage return, or with a minus
  * sign that does not start a plain number ("-12.5" stays a number, "-1+2" or "-cmd" does not).
  */
-const FORMULA = /^(?:[=+@\t\r]|-(?=.)(?!\d*\.?\d+(?:[eE][+-]?\d+)?$))/;
+const FORMULA = /^(?:[=+@\t\r]|-(?=[\s\S])(?!\d*\.?\d+(?:[eE][+-]?\d+)?$))/;
 
 /** Purpose: text made safe to open in a spreadsheet: a formula gets a leading apostrophe, anything else is kept. */
 export function notFormula(s: string): string {

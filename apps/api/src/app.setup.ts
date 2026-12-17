@@ -6,7 +6,7 @@ import { SessionService } from "./auth/session.service";
 import { sameOrigin } from "./iam/access.guard";
 import { can } from "./iam/policy";
 import cookieParser from "cookie-parser";
-import { json, type NextFunction, raw, type Request, type Response } from "express";
+import { json, type NextFunction, raw, type Request, type Response, urlencoded } from "express";
 import helmet from "helmet";
 import type { AppConfig } from "./config/env";
 import { compressResponses } from "./compress";
@@ -16,7 +16,7 @@ import { ApiTokenService } from "./iam/api-token.service";
 import { LOGGER } from "./logging/logger";
 import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
-import { refuseNulInJson, refuseNulInUrl } from "./http/nul";
+import { refuseNulInBody, refuseNulInJson, refuseNulInUrl } from "./http/nul";
 
 /**
  * The only other sites the browser loads from: the basemap tile servers, including NASA GIBS for the bundled
@@ -153,6 +153,10 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
     raw({ type: "application/octet-stream", limit: populationSettings().maxUploadBytes }),
   );
   app.use(json({ limit: "100kb", verify: refuseNulInJson }));
+  // Forms (the OAuth token and revocation endpoints take them), as Nest would add them; registered here so the NUL
+  // check below sees them parsed. Nest adds no parser of its own once one of the same name is registered.
+  app.use(urlencoded({ extended: true, limit: "100kb" }));
+  app.use(refuseNulInBody);
   // After the body parsers, whose stream callbacks would lose the context: every log entry of the request
   // carries its request ID (ADR-0022).
   app.use(requestLogContext);
