@@ -9,6 +9,7 @@
  */
 import init, { RailDesigner } from "../../wasm/rail-design/rail_design_wasm.js";
 import { LayerDiffer, type LayerPatch } from "./editorLayers";
+import { viewPieces, type RestPieces } from "./editorRest";
 import type { LayerName } from "./types";
 
 /** The engine calls of the editor, by the engine's own names. */
@@ -47,9 +48,9 @@ export const CHECK_LAYERS: ReadonlySet<string> = new Set([
   "existing",
 ]);
 
-/** A build's answer: the view's JSON text without its layers, and what changed in the layers. */
+/** A build's answer: the view without its layers in pieces (editorRest.ts), and what changed in the layers. */
 export interface BuildAnswer {
-  rest: string;
+  rest: RestPieces;
   patches: LayerPatch[];
 }
 
@@ -84,7 +85,7 @@ function build(
     const p = differ.diff(parts[i] as LayerName, parts[i + 1]!);
     if (p) patches.push(p);
   }
-  return { rest: `${parts[0]}{}${parts[1]}`, patches };
+  return { rest: viewPieces(`${parts[0]}{}${parts[1]}`), patches };
 }
 
 /** Purpose: run one call other than a build on the engine; its answer as JSON text. */
