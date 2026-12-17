@@ -551,6 +551,20 @@ export function ensureRailLayers(
         "circle-stroke-width": 1.5,
       },
     },
+    {
+      // Diamonds between two tracks (the checks find them; drawn with the level crossings).
+      id: `${P}crossing-diamonds`,
+      type: "circle",
+      source: `${P}level_crossings`,
+      minzoom: 14,
+      filter: kindIs("diamond", "clash"),
+      paint: {
+        "circle-radius": 4,
+        "circle-color": "rgba(0,0,0,0)",
+        "circle-stroke-color": ["case", ["==", ["get", "kind"], "clash"], COLORS.error, COLORS.info],
+        "circle-stroke-width": 1.5,
+      },
+    },
     // Errors and warnings in layers of their own, so the layer control can hide each.
     ...(["error", "warn"] as const).map((k): LayerSpecification => ({
       id: `${P}issues-${k}`,
@@ -788,6 +802,24 @@ export function removeRailLayers(map: MapLibreMap): void {
 const shown = new WeakMap<GeoJSONSource, number>();
 
 /**
+ * Layers drawn only from a zoom on (their map layers' `minzoom`): the rails, the masts and cantilevers, and the
+ * contact wires and third rails. Most of a build's features are these; handing them to the map on every edit while
+ * zoomed out made it re-tile them for nothing (Homlo: the map took a second to follow each edit).
+ */
+const DRAWN_FROM: Partial<Record<(typeof LAYER_NAMES)[number], number>> = {
+  rails: RAILS_ZOOM,
+  masts: 16,
+  wires: 15,
+};
+/** Zoom levels before a layer shows from which its source is kept up to date, so it is there when it shows. */
+const DRAWN_EARLY = 1;
+
+/** Purpose: whether zooming from one zoom to another brings a layer drawn only from a zoom on into reach. */
+export function zoomNeedsRedraw(before: number, after: number): boolean {
+  return Object.values(DRAWN_FROM).some((z) => before < z - DRAWN_EARLY && after >= z - DRAWN_EARLY);
+}
+
+/**
  * Purpose: draw a built design.
  * Inputs: the map, the layers of the build, its view (for the issues) and the selection.
  * Side effects: gives every railway source the features that came and went since it was last drawn (the
@@ -799,9 +831,13 @@ export function drawRail(
   view: RailView,
   selection: FeatureCollection,
 ): void {
+  const zoom = map.getZoom();
   for (const n of LAYER_NAMES) {
     const source = map.getSource(`${P}${n}`) as GeoJSONSource | undefined;
     if (!source) continue;
+    // Not drawn at this zoom: the map is not given the build's features to tile until it is zoomed in.
+    const from = DRAWN_FROM[n];
+    if (from !== undefined && zoom < from - DRAWN_EARLY) continue;
     const behind = layers.since(n, shown.get(source));
     if (behind === null) continue;
     if (behind === "all")

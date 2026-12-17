@@ -518,15 +518,17 @@ pub fn build_with_choice(
 /// checks, the terrain profiles, street running and level crossings: a quick build for the editor
 /// to show while something is dragged or a track is drawn, followed by a full build once the
 /// planner lets go (Damascus, Hijaz: every drag step waited for the whole network's checks).
-/// Abandoned tracks are fitted with the rest (pure).
+/// Abandoned tracks are fitted with the rest. With the streets, its tracks lie as in the full build
+/// (a tram curve at a street corner keeps off the corner), so the editor can draw them from it (pure).
 pub fn build_geometry(
     net: &Network,
     draft: Option<u32>,
+    streets: &[crate::street::Street],
     values: &BTreeMap<String, f64>,
     choice: &crate::params::SwitchChoice,
     terrain: &crate::terrain::Terrain,
 ) -> Design {
-    build_used(net, draft, &[], &[], values, choice, terrain, false)
+    build_used(net, draft, streets, &[], values, choice, terrain, false)
 }
 
 /// Purpose: the document without its abandoned tracks and what lies on them: the switches on
@@ -2506,7 +2508,7 @@ mod tests {
         let terrain = crate::terrain::Terrain::new();
         let (values, choice) = (BTreeMap::new(), crate::params::SwitchChoice::default());
         let full = build_with_choice(&net, None, &[], &[], &values, &choice, &terrain);
-        let quick = build_geometry(&net, None, &values, &choice, &terrain);
+        let quick = build_geometry(&net, None, &[], &values, &choice, &terrain);
         assert_eq!(quick.tracks.len(), full.tracks.len());
         for (a, b) in quick.tracks.iter().zip(&full.tracks) {
             assert_eq!(a.id, b.id);
