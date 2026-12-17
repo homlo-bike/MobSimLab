@@ -49,7 +49,13 @@ export function awayCalls(worker: WorkerLike, stoppedText: string, engine = "eng
     if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
     else w.resolve(e.data.out);
   };
-  worker.onerror = (e) => fail(new Error(e.message || stoppedText));
+  // Once the engine stopped (the connection to the server was lost, the server restarted, it was idle too long),
+  // a later call fails at once: posted to an engine that is gone, it waited for an answer that never comes.
+  let stopped: Error | null = null;
+  worker.onerror = (e) => {
+    stopped = new Error(e.message || stoppedText);
+    fail(stopped);
+  };
   return {
     call: <T>(method: string, ...args: unknown[]) =>
       timeEngine(
@@ -57,6 +63,7 @@ export function awayCalls(worker: WorkerLike, stoppedText: string, engine = "eng
         method,
         new Promise<T>((resolve, reject) => {
           if (ended) return reject(new Error(stoppedText));
+          if (stopped) return reject(stopped);
           const id = next++;
           waiting.set(id, { resolve: resolve as (out: unknown) => void, reject });
           worker.postMessage({ id, method, args } satisfies AwayMessage);

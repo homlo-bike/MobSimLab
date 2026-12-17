@@ -62,4 +62,19 @@ describe("calls to an engine in a worker (code review P2)", () => {
     broken.worker.onerror?.({ message: "out of memory" });
     expect(await lost).toBe("out of memory");
   });
+
+  it("refuses calls at once after the engine stopped, instead of waiting for ever", async () => {
+    // The server's engine ended with the connection: what is posted to it after that is never answered.
+    const { worker } = pair();
+    const posted: string[] = [];
+    const post = worker.postMessage;
+    worker.postMessage = (m: AwayMessage) => {
+      posted.push(m.method);
+      post(m);
+    };
+    const away = awayCalls(worker as unknown as Worker, "the journey planner stopped");
+    worker.onerror?.({ message: "the connection to the server was lost" });
+    await expect(away.call("plan")).rejects.toThrow("the connection to the server was lost");
+    expect(posted).toEqual([]);
+  });
 });

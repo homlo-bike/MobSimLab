@@ -101,6 +101,8 @@ export interface RailEditorEngine {
     options?: PublishOptions,
   ): Promise<ServicePublication>;
   dispose(): void;
+  /** Whether the engine stopped (the server's engine ended with the connection): its calls fail at once. */
+  stopped?(): boolean;
 }
 
 export type RailEditorEngineLoader = () => Promise<RailEditorEngine>;
@@ -166,7 +168,11 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   const [wasm] = await Promise.all([initWasm(), answersReady()]);
   const layers = new RailLayers();
   const waiting = new Map<number, { resolve: (a: EditAnswer) => void; reject: (e: Error) => void }>();
+  // Once an engine stopped (the connection to the server was lost, the server restarted, it was idle too long),
+  // later calls fail at once: posted to an engine that is gone, they waited for an answer that never comes.
+  let stopped: Error | null = null;
   const fail = (e: Error) => {
+    stopped ??= e;
     for (const w of waiting.values()) w.reject(e);
     waiting.clear();
   };
@@ -195,6 +201,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       `railEditor.${lane.layers}`,
       call.method,
       new Promise<EditAnswer>((resolve, reject) => {
+        if (stopped) return reject(stopped);
         const id = nextCallId++;
         waiting.set(id, { resolve, reject });
         lane.worker.postMessage({ id, ...call });
@@ -381,6 +388,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       }
       fail(new Error("the rail engine was closed"));
     },
+    stopped: () => stopped !== null,
   };
 };
 
@@ -422,9 +430,13 @@ export function keepEngine(key: string, engine: RailEditorEngine, tiles: LoadedT
   keptEngine = { key, engine, tiles, timer: setTimeout(dropKeptEngine, KEEP_ENGINE_MS) };
 }
 
-/** The engine kept for this project, taken (null when there is none; one of another project is closed). */
+/**
+ * The engine kept for this project, taken (null when there is none or it stopped; one of another project, or one
+ * that stopped, is closed).
+ */
 export function takeKeptEngine(key: string): { engine: RailEditorEngine; tiles: LoadedTiles } | null {
-  if (keptEngine?.key !== key) {
+  // An engine that stopped while kept (the connection to the server was lost) answers nothing: a new one loads.
+  if (keptEngine?.key !== key || keptEngine.engine.stopped?.()) {
     dropKeptEngine();
     return null;
   }
