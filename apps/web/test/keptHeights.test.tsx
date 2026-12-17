@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { setDataProject, setTerrainImports } from "../src/geodata/projectData";
 import { fetchTerrainHeights } from "../src/features/railways/terrainTiles";
-import { forgetAnswers, keepAnswersFor } from "../src/projects/keptAnswers";
+import { forgetAnswers, keepAnswersFor, SAVE_AFTER_MS } from "../src/projects/keptAnswers";
 import type { ResultsApi } from "../src/projects/results";
 
 const POINTS: [number, number][] = [
@@ -56,7 +56,7 @@ describe("terrain heights kept with the project", () => {
     setTerrainImports("a|");
     keepAnswersFor("p1", api, true);
     await fetchTerrainHeights(POINTS);
-    await vi.advanceTimersByTimeAsync(31_000);
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS + 1_000);
     expect(api.saved.has("kept-answers")).toBe(true);
 
     // The page opened again: nothing in memory, the saved answers are read back.
