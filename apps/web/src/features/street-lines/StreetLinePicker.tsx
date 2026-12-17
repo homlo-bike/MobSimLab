@@ -5,6 +5,7 @@ import { useI18n } from "../../i18n/i18n";
 import { lazyNamed } from "../../shell/lazy";
 import { type SavedStreetLine, streetLineColor } from "./saved";
 import type { SuggestLines as SuggestPanel } from "../line-suggest/SuggestLines";
+import { MAP_CURSOR, setMapCursor, useCursorOwner } from "../../map/mapCursor";
 
 const SuggestLines = lazyNamed(() => import("../line-suggest/SuggestLines"), "SuggestLines");
 
@@ -33,6 +34,7 @@ interface Props {
 export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, suggestFirst = false }: Props) {
   const { t, tn } = useI18n();
   const [suggesting, setSuggesting] = useState(suggestFirst);
+  const hoverOwner = useCursorOwner();
 
   useEffect(() => {
     if (!map) return;
@@ -53,16 +55,16 @@ export function StreetLinePicker({ map, panel, lines, onPick, onNew, suggest, su
       if (i >= 0) onPick(i);
     };
     const onMove = (ev: MapMouseEvent) => {
-      map.getCanvas().style.cursor = near(ev).length ? "pointer" : "";
+      setMapCursor(map, hoverOwner, "hover", near(ev).length ? MAP_CURSOR.pointer : null);
     };
     map.on("click", onClick);
     map.on("mousemove", onMove);
     return () => {
       map.off("click", onClick);
       map.off("mousemove", onMove);
-      map.getCanvas().style.cursor = "";
+      setMapCursor(map, hoverOwner, "hover", null);
     };
-  }, [map, lines, onPick]);
+  }, [map, lines, onPick, hoverOwner]);
 
   const body = (
     <div className="flex flex-col gap-3 p-4 text-sm">

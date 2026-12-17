@@ -49,6 +49,7 @@ import {
   type ZoneKind,
 } from "./model";
 import { reachedOnNetwork } from "./run";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 /**
  * The `demand` drawing with the destinations: uploaded ones, points added on the map, and the OpenStreetMap kinds
@@ -287,8 +288,6 @@ export function AccessibilityAnalysis({
   // The next click on the map places a new destination point.
   useEffect(() => {
     if (!map || !adding) return;
-    const canvas = map.getCanvas();
-    canvas.style.cursor = "crosshair";
     const drop = (ev: MapMouseEvent) => {
       setPending({
         id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
@@ -301,9 +300,9 @@ export function AccessibilityAnalysis({
     map.once("click", drop);
     return () => {
       map.off("click", drop);
-      canvas.style.cursor = "";
     };
   }, [map, adding]);
+  useMapCursor(map, "pick", adding ? MAP_CURSOR.pin : null);
   // The destination points on the map, the one being added included.
   useEffect(() => {
     if (!map) return;

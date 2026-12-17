@@ -35,6 +35,7 @@ import { engineErrorText } from "../../i18n/engine";
 import { draftGeoJson, ensureDraftLayers, removeLayersAndSources } from "../../geodata/draftRing";
 import { ConsoleLine } from "../../shell/messageConsole";
 import { Notes } from "../railways/panelControls";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 const SRC = "regions";
 const FILL = "regions-fill";
@@ -190,6 +191,11 @@ export function RegionEditor({
 }) {
   const { t, tn } = useI18n();
   const [mode, setMode] = useState<Mode>({ kind: "idle" });
+  useMapCursor(
+    map,
+    "tool",
+    mode.kind === "draw" ? MAP_CURSOR.draw : mode.kind === "import" ? MAP_CURSOR.aim : null,
+  );
   // Importing by name: the text, the places found, and any error.
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[] | null>(null);
@@ -307,11 +313,8 @@ export function RegionEditor({
       setSelected(typeof id === "string" ? id : null);
     };
     map.on("click", onClick);
-    const canvas = map.getCanvas?.();
-    if (canvas) canvas.style.cursor = mode.kind === "idle" ? "" : "crosshair";
     return () => {
       map.off("click", onClick);
-      if (canvas) canvas.style.cursor = "";
     };
   }, [map, mode, lookUp]);
 

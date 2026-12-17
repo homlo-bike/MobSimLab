@@ -13,6 +13,7 @@ import {
   streetPhotoSources,
 } from "./streetPhotos";
 import { engineErrorText } from "../i18n/engine";
+import { MAP_CURSOR, useMapCursor } from "../map/mapCursor";
 
 /** How far the pointer may move between press and release for a press to count as a click, px. */
 const CLICK_TOLERANCE_PX = 5;
@@ -46,6 +47,7 @@ export function StreetPhotoPanel({ map, onClose }: { map: MapLibreMap | null; on
   const request = useRef<AbortController | null>(null);
   const stateNow = useRef(state);
   stateNow.current = state;
+  useMapCursor(map, "pick", MAP_CURSOR.pin);
 
   const search = (at: [number, number]) => {
     if (!source) return;
@@ -121,13 +123,10 @@ export function StreetPhotoPanel({ map, onClose }: { map: MapLibreMap | null; on
     el.addEventListener("pointerdown", onDown, true);
     el.addEventListener("click", onClick, true);
     map.on("zoomend", onZoom);
-    const cursor = map.getCanvas().style.cursor;
-    map.getCanvas().style.cursor = "crosshair";
     return () => {
       el.removeEventListener("pointerdown", onDown, true);
       el.removeEventListener("click", onClick, true);
       map.off("zoomend", onZoom);
-      map.getCanvas().style.cursor = cursor;
     };
   }, [map]);
   useEffect(() => () => request.current?.abort(), []);
