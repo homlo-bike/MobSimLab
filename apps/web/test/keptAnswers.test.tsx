@@ -103,10 +103,10 @@ describe("long calculations' answers saved with the project", () => {
     const s = store();
     keepAnswersFor("p1", s.api, true);
     rememberAnswer("k1", "v1");
-    await vi.advanceTimersByTimeAsync(20_000);
+    await vi.advanceTimersByTimeAsync(8_000);
     rememberAnswer("k2", "v2");
-    await vi.advanceTimersByTimeAsync(20_000);
-    // A new answer 20 s after the one before: still none saved.
+    await vi.advanceTimersByTimeAsync(8_000);
+    // A new answer 8 s after the one before: still none saved.
     expect(s.saves()).toBe(0);
     const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
     document.dispatchEvent(new Event("visibilitychange"));

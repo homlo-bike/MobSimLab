@@ -16,9 +16,10 @@ const SAVE_MAX_CHARS = 40_000_000;
 /**
  * Wait after the last new answer before saving, so a run of answers is saved once. Every edit of the railway brings
  * new answers: 5 s packed and sent up to 40 MB a few seconds after each edit while someone was still editing
- * (Syria, 17 Dec). They are also saved when the page is hidden or closed.
+ * (Syria, 17 Dec); they are packed away from the page now. A save is also started when the page is hidden, though
+ * one started as the window closes may not finish, so the wait stays short.
  */
-const SAVE_AFTER_MS = 30_000;
+const SAVE_AFTER_MS = 10_000;
 /** Format of the saved answers; another one is not read. */
 const FORMAT = "answers-1";
 
@@ -72,7 +73,7 @@ function put(key: string, value: string) {
 
 /**
  * Purpose: keep a newly worked out answer; with an open project the planner may change, it is saved with the
- * project half a minute after the last new answer, or when the page is hidden. Side effects: may save the project's
+ * project ten seconds after the last new answer, or when the page is hidden. Side effects: may save the project's
  * answers.
  */
 export function rememberAnswer(key: string, value: string) {

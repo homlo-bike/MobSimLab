@@ -1,4 +1,5 @@
 import { STOP_RULES } from "../map/stopRules";
+import { projectRailRules, type ProjectRailRules } from "../features/railways/projectRules";
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Region } from "../features/benefits/regions";
@@ -212,7 +213,11 @@ export function PinnedLayers({
   const railway = content.railway;
   const [view, setView] = useState<RailView | null>(null);
   // One engine for as long as the layers are shown: starting one for each change cost a second on a large railway.
-  const engine = useRef<{ load: () => Promise<PinEngine>; ready: Promise<PinEngine> } | null>(null);
+  const engine = useRef<{
+    load: () => Promise<PinEngine>;
+    rules: ProjectRailRules;
+    ready: Promise<PinEngine>;
+  } | null>(null);
   useEffect(
     () => () => {
       void engine.current?.ready.then(
@@ -232,12 +237,14 @@ export function PinnedLayers({
     // Built away from the page, once the railway has stopped changing for a moment: built on the page, every edit of
     // the Syria railway held it for half a second or more (17 Dec).
     const timer = setTimeout(() => {
-      if (engine.current?.load !== loadRail) {
+      // A new engine when the project's design rules changed too: an engine takes them once, when it starts.
+      const rules = projectRailRules();
+      if (engine.current?.load !== loadRail || engine.current.rules !== rules) {
         void engine.current?.ready.then(
           (e) => e.dispose(),
           () => undefined,
         );
-        engine.current = { load: loadRail, ready: loadRail() };
+        engine.current = { load: loadRail, rules, ready: loadRail() };
       }
       const mine = engine.current;
       mine.ready
@@ -246,8 +253,12 @@ export function PinnedLayers({
           (v) => live && setView(v),
           () => {
             if (live) setView(null);
-            // The engine could not start or stopped: the next change starts another.
+            // The engine could not start or stopped: the next change starts another, and this one is ended.
             if (engine.current === mine) engine.current = null;
+            void mine.ready.then(
+              (e) => e.dispose(),
+              () => undefined,
+            );
           },
         );
     }, PIN_BUILD_DELAY_MS);

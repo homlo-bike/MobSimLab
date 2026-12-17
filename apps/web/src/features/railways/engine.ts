@@ -1,4 +1,5 @@
 import { startEngine, type WorkerLike } from "../../shell/serverWorker";
+import { wasmTilePoints } from "./tilePoints";
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
@@ -101,7 +102,7 @@ export const loadRailEngine: RailEngineLoader = async () => {
     },
     clearRails: () => c.change("clear-rails", (e) => e.clear_rails()),
     missingTerrainTiles: () => JSON.parse(c.missingTerrainTiles()),
-    terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)),
+    terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => {
       const h = JSON.stringify(heights);
       c.change(terrainToken(x, y, h), (e) => e.add_terrain_tile(x, y, h));
@@ -359,7 +360,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
-    terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
+    terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
     topology: () => c.topology(),
     publishLines: (lines, serviceId, options) => {

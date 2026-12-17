@@ -122,7 +122,13 @@ async function packResult(value: unknown, size: number): Promise<Blob> {
     return await new Promise<Blob>((resolve, reject) => {
       worker.onmessage = (e: MessageEvent<{ blob?: Blob; error?: string }>) =>
         e.data.blob ? resolve(e.data.blob) : reject(new Error(e.data.error ?? "packing the result failed"));
-      worker.onerror = (e) => reject(new Error(e.message || "packing the result failed"));
+      // The worker could not load or start (no module workers, a chunk that failed): packed on the page instead.
+      worker.onerror = (e) => {
+        e.preventDefault();
+        Promise.resolve()
+          .then(() => gzip(resultToJson(value)))
+          .then(resolve, reject);
+      };
       worker.postMessage({ id: 0, value });
     });
   } finally {
