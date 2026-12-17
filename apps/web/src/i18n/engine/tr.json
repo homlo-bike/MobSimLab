@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} ile yapıldı, çünkü {chosen} kolları {spacing} hat eksenleri arası mesafede buluşamaz.",
   "rail.switch.built_with_scissors": "{switch}: {built} ile yapıldı, çünkü {chosen} ile art arda iki geçiş makası buradaki düz hatta sığmaz.",
   "rail.switch.crossover_needs_double": "Geçiş makasları bir çift hattın iki hattını birleştirir.",
+  "rail.switch.crossover_on_curve": "{name}, {radius} yarıçaplı bir kurbada; bu, kurbadaki bir geçiş makasının sahip olması gereken {limit} değerinden daha dar. Katalogdaki geçiş makası onu temsil ediyor; daha geniş bir kurbaya taşıyın veya ulusal kurallara göre kontrol edin.",
   "rail.switch.in_spread": "{name}, hatların peronlara doğru açıldığı yerde. Onu paralel hatta taşıyın.",
   "rail.switch.incomplete_geometry": "{element}, geometrisi tam olan bir makas değil.",
   "rail.switch.junction_needs_double": "Çift kavşak bir çift hat gerektirir.",

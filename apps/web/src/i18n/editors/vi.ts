@@ -429,7 +429,6 @@ export const editorsVi = {
   "rail.pick.added": "Đã thêm {name}. Nhấp vào ga tiếp theo, hoặc Enter để kết thúc.",
   "rail.pick.start": "Nhấp vào ga đầu tiên của tuyến mới.",
   "rail.say.clickTrackSwitch": "Nhấp vào đường ray để đặt ghi.",
-  "rail.say.straightOnly": "Ghi trong danh mục được đặt trên đoạn thẳng. Hãy nhấp vào phần thẳng.",
   "rail.say.crossoverLadder":
     "Đã đặt đường chuyển. Nhấp vào đường ray kế tiếp bên cạnh để nối tiếp thành thang, hoặc nhấp hai lần vào một đường ray để bắt đầu đường chuyển mới.",
   "rail.say.crossoverPickOther": "Giờ hãy nhấp vào đường ray bên cạnh để chuyển sang.",
@@ -443,7 +442,7 @@ export const editorsVi = {
   "rail.swap.keep": "Giữ",
   "rail.swap.done": "{track}: đã thay rẽ nhánh và đường chuyển tuyến bằng {element}.",
   "rail.say.crossoverNoRoom":
-    "Ghi chéo này cần {need} m đường đôi thẳng; đoạn thẳng ở đây dài {have} m. Hãy nhấp vào đoạn thẳng dài hơn.",
+    "Đường chuyển tuyến này cần {need} m đường song song; ở đây có {have} m. Hãy nhấp vào đoạn dài hơn.",
   "rail.under.track": "{station} · đường {a}",
   "rail.under.tracks": "{station} · đường {a}–{b}",
   "rail.under.station": "Ga",

@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: e wuru ya na {built} n'ihi na alaka {chosen} apụghị izute na oghere etiti ụzọ ígwè {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: e wuru ya na {built} n'ihi na ngafe abụọ n'usoro nwere {chosen} adabaghị n'ụzọ ígwè kwụ ọtọ ebe a.",
   "rail.switch.crossover_needs_double": "Ngafe na-ejikọ ụzọ ígwè abụọ nke ụzọ ígwè abụọ.",
+  "rail.switch.crossover_on_curve": "{name} dị n'ọkpụkpụ nwere radius {radius}, nke dị warara karịa {limit} ngafe n'ọkpụkpụ kwesịrị inwe. Ngafe katalọgụ na-anọchi anya ya; bugharịa ya gaa n'ọkpụkpụ sara mbara ma ọ bụ lelee ya dịka iwu mba si dị.",
   "rail.switch.in_spread": "{name} dị ebe ụzọ ígwè na-agbasa gaa n'ikpo okwu. Bugharịa ya gaa n'ụzọ ígwè yitere.",
   "rail.switch.incomplete_geometry": "{element} abụghị ihe ntụgharị nwere geometry zuru ezu.",
   "rail.switch.junction_needs_double": "Njikọ abụọ chọrọ ụzọ ígwè abụọ.",

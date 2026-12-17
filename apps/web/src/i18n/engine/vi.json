@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: được xây bằng {built} vì các nhánh của {chosen} không thể gặp nhau ở khoảng cách tim đường {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: được xây bằng {built} vì hai đường chuyển tuyến liên tiếp bằng {chosen} không vừa trên đoạn đường thẳng tại đây.",
   "rail.switch.crossover_needs_double": "Đường chuyển tuyến (crossover) nối hai đường ray của một đường đôi.",
+  "rail.switch.crossover_on_curve": "{name} nằm trên đường cong bán kính {radius}, gắt hơn {limit} mà một đường chuyển tuyến trên đường cong nên có. Đường chuyển tuyến trong danh mục đại diện cho nó; hãy dời nó sang đường cong rộng hơn hoặc kiểm tra theo quy định quốc gia.",
   "rail.switch.in_spread": "{name} nằm ở chỗ các đường ray tách ra hướng về sân ga. Hãy dời nó lên đoạn đường ray song song.",
   "rail.switch.incomplete_geometry": "{element} không phải là ghi có hình học đầy đủ.",
   "rail.switch.junction_needs_double": "Nút rẽ đường đôi cần một đường đôi.",

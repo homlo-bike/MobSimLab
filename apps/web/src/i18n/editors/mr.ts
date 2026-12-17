@@ -446,7 +446,6 @@ export const editorsMr = {
   "rail.pick.added": "{name} जोडले. पुढील स्थानकावर क्लिक करा, किंवा पूर्ण करण्यासाठी Enter दाबा.",
   "rail.pick.start": "नवीन मार्गाच्या पहिल्या स्थानकावर क्लिक करा.",
   "rail.say.clickTrackSwitch": "स्विच ठेवण्यासाठी रुळावर क्लिक करा.",
-  "rail.say.straightOnly": "सूचीतील स्विच सरळ रुळावर ठेवले जातात. सरळ भागावर क्लिक करा.",
   "rail.say.crossoverLadder":
     "क्रॉसओव्हर ठेवला. शिडी पुढे नेण्यासाठी शेजारच्या पुढच्या ट्रॅकवर क्लिक करा, किंवा नवीन क्रॉसओव्हर सुरू करण्यासाठी एखाद्या ट्रॅकवर दोनदा क्लिक करा.",
   "rail.say.crossoverPickOther": "आता ज्या शेजारच्या ट्रॅकवर जायचे त्यावर क्लिक करा.",
@@ -459,7 +458,7 @@ export const editorsMr = {
   "rail.swap.keep": "ठेवा",
   "rail.swap.done": "{track}: टर्नआउट आणि क्रॉसओव्हर {element} ने बदलले.",
   "rail.say.crossoverNoRoom":
-    "या क्रॉसओव्हरला {need} मी सरळ दुहेरी मार्ग लागतो; येथे सरळ भाग {have} मी आहे. अधिक लांब सरळ भागावर क्लिक करा.",
+    "या क्रॉसओव्हरला {need} मी समांतर रूळ लागतो; येथे {have} मी आहे. अधिक लांब भागावर क्लिक करा.",
   "rail.under.track": "{station} · रूळ {a}",
   "rail.under.tracks": "{station} · रूळ {a}–{b}",
   "rail.under.station": "स्थानक",

@@ -427,7 +427,6 @@ export const editorsYo = {
   "rail.pick.added": "A fi {name} kún un. Tẹ ibùdókọ̀ tó kàn, tàbí tẹ Enter láti parí.",
   "rail.pick.start": "Tẹ ibùdókọ̀ àkọ́kọ́ ìlà tuntun náà.",
   "rail.say.clickTrackSwitch": "Tẹ ojú irin láti gbé ìyípadà sí.",
-  "rail.say.straightOnly": "A ń gbé àwọn ìyípadà àkójọ sórí ojú irin títọ́. Tẹ apá títọ́ kan.",
   "rail.say.crossoverLadder":
     "A ti fi ọ̀nà ìkọjá sí. Tẹ ọ̀nà tó kàn lẹ́gbẹ̀ẹ́ láti tẹ̀síwájú pẹ̀lú àkàbà, tàbí tẹ ọ̀nà kan lẹ́ẹ̀mejì láti bẹ̀rẹ̀ ọ̀nà ìkọjá tuntun.",
   "rail.say.crossoverPickOther": "Tẹ ọ̀nà tó wà lẹ́gbẹ̀ẹ́ tí a ó kọjá sí báyìí.",
@@ -440,7 +439,7 @@ export const editorsYo = {
   "rail.swap.keep": "Pa mọ́",
   "rail.swap.done": "{track}: a ti fi {element} rọ́pò àwọn ìyípadà àti ìkọjá.",
   "rail.say.crossoverNoRoom":
-    "Ìsopọ̀ ọ̀nà yìí nílò {need} m ọ̀nà méjì tó tọ́; apá tó tọ́ níbí jẹ́ {have} m. Tẹ apá tó tọ́ tó gùn ju.",
+    "Ìkọjá-ọ̀nà yìí nílò {need} m ojú irin tó jọra; {have} m ló wà níbí. Tẹ apá tó gùn jù.",
   "rail.under.track": "{station} · ojú irin {a}",
   "rail.under.tracks": "{station} · àwọn ojú irin {a}–{b}",
   "rail.under.station": "Ibùdókọ̀",

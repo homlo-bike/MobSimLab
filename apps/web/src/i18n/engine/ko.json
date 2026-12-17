@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {chosen}의 분기 선로가 선로 중심 간격 {spacing}에서 만날 수 없어 {built}(으)로 구성했습니다.",
   "rail.switch.built_with_scissors": "{switch}: {chosen}(으)로 건넘선 두 개를 잇달아 놓으면 이곳 직선 선로에 들어가지 않아 {built}(으)로 구성했습니다.",
   "rail.switch.crossover_needs_double": "건넘선은 복선의 두 선로를 잇습니다.",
+  "rail.switch.crossover_on_curve": "{name}은(는) 반경 {radius}의 곡선 위에 있으며, 곡선 내 건넘선에 필요한 {limit}보다 급합니다. 카탈로그 건넘선이 이를 대신합니다. 더 완만한 곡선으로 옮기거나 국가 기준으로 확인하세요.",
   "rail.switch.in_spread": "{name}이(가) 선로가 승강장 쪽으로 벌어지는 구간에 있습니다. 평행한 선로 위로 옮기세요.",
   "rail.switch.incomplete_geometry": "{element}은(는) 형상이 완전한 분기기가 아닙니다.",
   "rail.switch.junction_needs_double": "복선 분기점에는 복선이 필요합니다.",

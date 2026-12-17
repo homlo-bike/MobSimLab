@@ -411,7 +411,6 @@ export const editorsZh = {
   "rail.pick.added": "已添加 {name}。请点击下一个车站，或按 Enter 结束。",
   "rail.pick.start": "点击新线路的第一个车站。",
   "rail.say.clickTrackSwitch": "点击轨道放置道岔。",
-  "rail.say.straightOnly": "目录中的道岔需铺设在直线段上。请点击直线部分。",
   "rail.say.crossoverLadder":
     "已放置渡线。点击旁边的下一条轨道继续梯形渡线，或在一条轨道上点击两次开始新的渡线。",
   "rail.say.crossoverPickOther": "现在点击要渡到的旁边轨道。",
@@ -421,7 +420,7 @@ export const editorsZh = {
   "rail.swap.replace": "使用默认",
   "rail.swap.keep": "保留",
   "rail.swap.done": "{track}：道岔和渡线已替换为 {element}。",
-  "rail.say.crossoverNoRoom": "此渡线需要 {need} 米直线双线；此处直线段为 {have} 米。请点击更长的直线段。",
+  "rail.say.crossoverNoRoom": "此渡线需要 {need} m 的平行轨道；这里只有 {have} m。请点击更长的一段。",
   "rail.under.track": "{station} · {a} 道",
   "rail.under.tracks": "{station} · {a}–{b} 道",
   "rail.under.station": "车站",

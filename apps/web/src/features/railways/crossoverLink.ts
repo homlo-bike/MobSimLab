@@ -93,14 +93,14 @@ function chainageOf(line: XY[], q: XY): number {
 
 /**
  * Purpose: where the two turnouts of a crossover between two separate tracks go, centred on the first track's
- * clicked point (moved along where that runs off the straight of either): the first faces along it and leaves towards the second, the second faces back and leaves towards
+ * clicked point (moved along where it runs off the stretch either may use): the first faces along it and leaves towards the second, the second faces back and leaves towards
  * the first, so their branches lie on one straight line across.
  * Inputs: each track's centre line in local metres (in the order of its chainage), the chainage clicked on the
- * first, each track's straight stretch around the click ([from, to] m), and the turnout.
+ * first, the stretch of each track it may use ([from, to] m: the whole track, as a crossover may sit on a curve), and the turnout.
  * With `ladder`, it starts at the ladder's last crossover instead and goes on the same way (Hijaz: a ladder of
  * crossovers across the station tracks, so that an approach track reaches every platform track).
  * Output: the two turnouts, the spacing and where a ladder goes on, or why it cannot go there (not parallel, too close for the turnout's
- * branches, or not enough straight track on either).
+ * branches, or not enough track on either).
  */
 export function crossoverBetween(
   lineA: XY[],

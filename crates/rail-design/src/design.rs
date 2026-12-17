@@ -1880,6 +1880,32 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             ));
         }
     }
+    // Turnouts that make a crossover between two separate tracks: a track runs from the branch of one to the
+    // branch of the other (`crossoverLink.ts`).
+    let paired: std::collections::BTreeSet<u32> = dz
+        .network
+        .tracks
+        .iter()
+        .filter_map(|t| match (&t.start, &t.end) {
+            (
+                Anchor::Switch {
+                    switch: a, leg: 0, ..
+                },
+                Some(Anchor::Switch {
+                    switch: b, leg: 0, ..
+                }),
+            ) => Some([*a, *b]),
+            _ => None,
+        })
+        .filter(|ids| {
+            ids.iter().all(|id| {
+                dz.switches
+                    .iter()
+                    .any(|x| x.id == *id && x.kind == SwitchKind::Turnout)
+            })
+        })
+        .flatten()
+        .collect();
     // Switches.
     for sw in &dz.switches {
         let Some(g) = dz.track(sw.track) else {
@@ -1898,10 +1924,28 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 sw.id,
             ));
         }
+        let crossover = matches!(sw.kind, SwitchKind::Crossover | SwitchKind::Scissors)
+            || paired.contains(&sw.id);
         if let Some(r) = min_radius(g, sw.s0, sw.s1) {
             let limit = dz.track_params(sw.track).switch_min_main_radius_m;
             let radius = format!("{r:.0} m");
-            if r >= limit {
+            if crossover {
+                // A crossover may sit on a curve no tighter than a curved turnout's main track, as it is
+                // made of two; on a tighter one it is still built, with a warning (Homlo, Damascus airport:
+                // a station track with a slight curve had no straight part long enough for a crossover).
+                if r < limit {
+                    iss.push(Issue::warning(
+                        msg!(
+                            "rail.switch.crossover_on_curve",
+                            name = name,
+                            radius = radius,
+                            limit = format!("{limit:.0} m")
+                        ),
+                        at,
+                        sw.id,
+                    ));
+                }
+            } else if r >= limit {
                 iss.push(Issue::warning(
                     msg!("rail.switch.on_gentle_curve", name = name, radius = radius),
                     at,
@@ -3133,6 +3177,67 @@ mod tests {
         let tight = issue(limit * 0.7).expect("a turnout on a tight curve is reported");
         assert_eq!(tight.msg.key, "rail.switch.on_curve");
         assert_eq!(tight.severity, Severity::Error);
+    }
+
+    #[test]
+    fn a_crossover_on_a_gentle_curve_is_fine_and_on_a_tight_one_a_warning() {
+        // Damascus airport: a station's double track with a slight curve had no straight part long
+        // enough for a crossover.
+        use crate::model::Pi;
+        for mode in [RailMode::Tram, RailMode::RegionalRail] {
+            let limit = defaults().mode(mode).switch_min_main_radius_m;
+            let issues = |radius: f64| {
+                let mut net = Network::new(mode, [7.0, 50.9]);
+                let mut t = straight(1, (0.0, 0.0), (4000.0, 0.0), None);
+                t.tracks = 2;
+                t.points = vec![Pi {
+                    x: 2000.0,
+                    y: radius / 4.0,
+                    radius_m: Some(radius),
+                    transition_m: None,
+                    level: None,
+                }];
+                net.tracks.push(t);
+                let g = build(&net, None).track(1).cloned().unwrap();
+                let bent: Vec<f64> = g
+                    .centre
+                    .iter()
+                    .filter(|q| q.k.abs() > 1e-7)
+                    .map(|q| q.s)
+                    .collect();
+                assert!(!bent.is_empty());
+                net.switches.push(crate::model::Switch {
+                    id: 2,
+                    kind: SwitchKind::Crossover,
+                    track: 1,
+                    s: (bent[0] + bent[bent.len() - 1]) / 2.0 - 20.0,
+                    element: defaults().mode(mode).default_turnout.clone(),
+                    side: 1,
+                    direction: 1,
+                    flip: false,
+                });
+                build(&net, None)
+                    .issues
+                    .into_iter()
+                    .filter(|i| i.ref_id == Some(2))
+                    .collect::<Vec<_>>()
+            };
+            let gentle = issues(limit * 2.0);
+            assert!(
+                !gentle.iter().any(|i| i.msg.key.contains("curve")),
+                "{mode:?}: {gentle:?}"
+            );
+            let tight = issues(limit * 0.7);
+            let on_curve = tight
+                .iter()
+                .find(|i| i.msg.key == "rail.switch.crossover_on_curve")
+                .unwrap_or_else(|| panic!("{mode:?}: {tight:?}"));
+            assert_eq!(on_curve.severity, Severity::Warning);
+            assert!(
+                !tight.iter().any(|i| i.msg.key == "rail.switch.on_curve"),
+                "{mode:?}: {tight:?}"
+            );
+        }
     }
 
     #[test]

@@ -490,7 +490,6 @@ export const editorsPl = {
   "rail.pick.added": "Dodano: {name}. Kliknij następną stację lub naciśnij Enter, aby zakończyć.",
   "rail.pick.start": "Kliknij pierwszą stację nowego połączenia.",
   "rail.say.clickTrackSwitch": "Kliknij tor, aby umieścić rozjazd.",
-  "rail.say.straightOnly": "Rozjazdy z katalogu leżą na prostym odcinku. Kliknij prostą część.",
   "rail.say.crossoverLadder":
     "Połączenie wstawione. Kliknij następny tor obok, aby kontynuować drabinkę, albo kliknij dwa razy tor, aby zacząć nowe połączenie.",
   "rail.say.crossoverPickOther": "Teraz kliknij tor obok, na który ma prowadzić połączenie.",
@@ -503,7 +502,7 @@ export const editorsPl = {
   "rail.swap.keep": "Zachowaj",
   "rail.swap.done": "{track}: odgałęzienia i przejazdy międzytorowe zastąpione przez {element}.",
   "rail.say.crossoverNoRoom":
-    "Ten przejazd międzytorowy wymaga {need} m prostego toru dwutorowego; prosty odcinek ma tu {have} m. Kliknij dłuższy prosty odcinek.",
+    "Ten przejazd międzytorowy potrzebuje {need} m równoległego toru; tutaj jest {have} m. Kliknij dłuższy odcinek.",
   "rail.under.track": "{station} · tor {a}",
   "rail.under.tracks": "{station} · tory {a}–{b}",
   "rail.under.station": "Stacja",

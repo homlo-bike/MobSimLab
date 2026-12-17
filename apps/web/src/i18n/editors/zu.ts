@@ -461,7 +461,6 @@ export const editorsZu = {
     "I-{name} yengeziwe. Chofoza isiteshi esilandelayo, noma ucindezele u-Enter ukuze uqede.",
   "rail.pick.start": "Chofoza isiteshi sokuqala somugqa omusha.",
   "rail.say.clickTrackSwitch": "Chofoza ujantshi ukuze ubeke isishintshi.",
-  "rail.say.straightOnly": "Izishintshi zekhathalogi zibekwa kujantshi oqondile. Chofoza ingxenye eqondile.",
   "rail.say.crossoverLadder":
     "Ukuwela kubekiwe. Chofoza ujantshi olandelayo oseceleni ukuze uqhubeke nesitebhisi, noma uchofoze ujantshi kabili ukuze uqale ukuwela okusha.",
   "rail.say.crossoverPickOther": "Manje chofoza ujantshi oseceleni ozowelela kuwo.",
@@ -475,7 +474,7 @@ export const editorsZu = {
   "rail.swap.keep": "Gcina",
   "rail.swap.done": "{track}: izishintshi neziwela kushintshwe nge-{element}.",
   "rail.say.crossoverNoRoom":
-    "Lokhu kuwela kudinga u-{need} m kajantshi ophindwe kabili oqondile; ingxenye eqondile lapha ingu-{have} m. Chofoza ingxenye eqondile ende.",
+    "Le-crossover idinga u-{need} m kajantshi ohambisanayo; lapha kuno-{have} m. Chofoza ingxenye ende.",
   "rail.under.track": "{station} · umzila {a}",
   "rail.under.tracks": "{station} · imizila {a}–{b}",
   "rail.under.station": "Isiteshi",

@@ -2454,6 +2454,7 @@
    "messages": [
     "rail.switch.on_curve",
     "rail.switch.on_gentle_curve",
+    "rail.switch.crossover_on_curve",
     "rail.switch.on_ramp",
     "rail.switch.in_spread"
    ],

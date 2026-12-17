@@ -457,7 +457,6 @@ export const editorsEs = {
   "rail.pick.added": "{name} añadida. Haz clic en la siguiente estación o pulsa Intro para terminar.",
   "rail.pick.start": "Haz clic en la primera estación de la nueva línea.",
   "rail.say.clickTrackSwitch": "Haz clic en una vía para colocar un desvío.",
-  "rail.say.straightOnly": "Los desvíos del catálogo van en vía recta. Haz clic en un tramo recto.",
   "rail.say.crossoverLadder":
     "Escape colocado. Haz clic en la siguiente vía de al lado para seguir con una escalera, o haz clic dos veces en una vía para empezar un escape nuevo.",
   "rail.say.crossoverPickOther": "Ahora haz clic en la vía de al lado a la que se cruza.",
@@ -471,7 +470,7 @@ export const editorsEs = {
   "rail.swap.keep": "Mantener",
   "rail.swap.done": "{track}: desvíos y escapes sustituidos por {element}.",
   "rail.say.crossoverNoRoom":
-    "Este escape necesita {need} m de vía doble en recta; la recta aquí tiene {have} m. Haga clic en un tramo recto más largo.",
+    "Este escape necesita {need} m de vía paralela; aquí hay {have} m. Haga clic en un tramo más largo.",
   "rail.under.track": "{station} · vía {a}",
   "rail.under.tracks": "{station} · vías {a}–{b}",
   "rail.under.station": "Estación",

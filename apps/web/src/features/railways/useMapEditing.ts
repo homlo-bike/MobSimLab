@@ -191,13 +191,14 @@ export function useMapEditing({
       snapped = null;
       snapAsked++;
     };
-    // The first of two separate tracks clicked for a crossover between them: where, and its straight stretch.
+    // The first of two separate tracks clicked for a crossover between them: where, and the stretch it may use
+    // (the whole track: a crossover may sit on a curve, which the checks judge).
     // After a crossover, the second track, from where the next click goes on with a ladder of crossovers.
     let crossFrom: { track: number; s: number; straight: [number, number]; ladder?: LadderStep } | null =
       null;
     // The first track of a crossover picked by a click on it.
     const pickCrossFrom = (hit: TrackHit, ll: LonLat) => {
-      crossFrom = { track: hit.track, s: hit.s, straight: hit.straight_m ?? [hit.s, hit.s] };
+      crossFrom = { track: hit.track, s: hit.s, straight: [0, Infinity] };
       const text = tNow("rail.say.crossoverPickOther");
       flashAt(ll, text);
       say(text);
@@ -227,7 +228,7 @@ export function useMapEditing({
         from.s,
         within(from.straight, ga.length_m),
         gb.centre.map((p) => e.toLocal(origin, p)),
-        within(to.straight_m, gb.length_m),
+        within(null, gb.length_m),
         { a, b: Math.max(0, (turnout.total_length_m ?? 2 * a) - a), n },
         from.ladder ?? null,
       );
@@ -243,7 +244,7 @@ export function useMapEditing({
       crossFrom = {
         track: to.track,
         s: plan.next.s,
-        straight: within(to.straight_m, gb.length_m),
+        straight: within(null, gb.length_m),
         ladder: { from: plan.next.s, way: plan.next.way },
       };
       const [d, made] = addCrossoverBetween(now.doc, ta, to.track, plan, element);
@@ -262,9 +263,8 @@ export function useMapEditing({
           // Never on the track being drawn, which the last build holds up to the cursor (B099).
           if (!hit || !now.doc.tracks.some((t) => t.id === hit.track))
             return say(tNow("rail.say.clickTrackSwitch"));
-          // A turnout may sit on a curve (a curved turnout): the check judges its radius. A
-          // crossover needs the two tracks straight and parallel.
-          if (!hit.straight && crossover) return say(tNow("rail.say.straightOnly"));
+          // A turnout or crossover may sit on a curve: the checks judge its radius (Homlo: a crossover
+          // needing straight track made a station on a slight curve impossible to design).
           // The panel's element is from the catalogue of the mode for new elements; a track of
           // another railway system gets its own mode's default turnout.
           const trackMode = now.view?.tracks.find((t) => t.id === hit.track)?.mode ?? now.doc.mode;
@@ -285,11 +285,9 @@ export function useMapEditing({
             const len = t ? 2 * (t.length_a_m ?? 0) + hit.spacing * (t.crossing_ratio_n ?? 0) : 0;
             // Keep it on the parallel stretch: not past the track's ends, nor where the tracks spread
             // towards a platform (both are errors the planner then has to fix by dragging).
-            // Nor onto the curve on either side of the straight clicked (Syria test, B051).
             const g = now.view?.tracks.find((x) => x.id === hit.track);
-            const [from, to] = hit.straight_m ?? [-Infinity, Infinity];
-            const lo = Math.max(g?.spread_m[0] ?? -Infinity, from);
-            const hi = Math.min(g ? g.length_m - g.spread_m[1] : Infinity, to) - len;
+            const lo = Math.max(g?.spread_m[0] ?? -Infinity, 0);
+            const hi = (g ? g.length_m - g.spread_m[1] : Infinity) - len;
             if (hi < lo)
               return say(
                 tNow("rail.say.crossoverNoRoom", {

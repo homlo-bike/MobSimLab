@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: dibangun dengan {built} karena kaki-kaki {chosen} tidak dapat bertemu pada jarak antarsumbu rel {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: dibangun dengan {built} karena dua penyeberangan rel berturut-turut dengan {chosen} tidak muat pada rel lurus di sini.",
   "rail.switch.crossover_needs_double": "Penyeberangan rel menyambungkan dua rel dari satu rel ganda.",
+  "rail.switch.crossover_on_curve": "{name} berada di lengkung berjari-jari {radius}, lebih tajam dari {limit} yang seharusnya untuk penyeberangan rel di lengkung. Penyeberangan rel katalog mewakilinya; pindahkan ke lengkung yang lebih landai atau periksa sesuai aturan nasional.",
   "rail.switch.in_spread": "{name} berada di tempat rel-rel melebar menuju peron. Pindahkan ke rel yang sejajar.",
   "rail.switch.incomplete_geometry": "{element} bukan wesel dengan geometri lengkap.",
   "rail.switch.junction_needs_double": "Simpang ganda memerlukan rel ganda.",

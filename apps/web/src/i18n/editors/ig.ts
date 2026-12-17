@@ -423,7 +423,6 @@ export const editorsIg = {
   "rail.pick.added": "Etinyere {name}. Pịa ọdụ ọzọ, ma ọ bụ pịa Enter iji mechaa.",
   "rail.pick.start": "Pịa ọdụ mbụ nke ahịrị ọhụrụ ahụ.",
   "rail.say.clickTrackSwitch": "Pịa ụzọ ígwè iji tinye ihe ntụgharị.",
-  "rail.say.straightOnly": "A na-etinye ihe ntụgharị katalọgụ n'ụzọ ígwè kwụ ọtọ. Pịa akụkụ kwụ ọtọ.",
   "rail.say.crossoverLadder":
     "Etinyela ụzọ ngafe. Pịa ụzọ ọzọ dị n'akụkụ ka ị gaa n'ihu na ubube, ma ọ bụ pịa otu ụzọ ugboro abụọ ka ịmalite ụzọ ngafe ọhụrụ.",
   "rail.say.crossoverPickOther": "Ugbu a pịa ụzọ dị n'akụkụ ịgafe na ya.",
@@ -436,7 +435,7 @@ export const editorsIg = {
   "rail.swap.keep": "Debe",
   "rail.swap.done": "{track}: ejirila {element} dochie ihe ntụgharị na ngafe.",
   "rail.say.crossoverNoRoom":
-    "Mgbanwe a chọrọ {need} m nke ụzọ abụọ kwụ ọtọ; akụkụ kwụ ọtọ ebe a bụ {have} m. Pịa akụkụ kwụ ọtọ ka ogologo.",
+    "Ngafe a chọrọ {need} m nke ụzọ ígwè yiri onwe ha; e nwere {have} m ebe a. Pịa akụkụ ka ogologo.",
   "rail.under.track": "{station} · ụzọ {a}",
   "rail.under.tracks": "{station} · ụzọ {a}–{b}",
   "rail.under.station": "Ọdụ",

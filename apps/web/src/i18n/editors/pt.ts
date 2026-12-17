@@ -454,7 +454,6 @@ export const editorsPt = {
   "rail.pick.added": "{name} adicionada. Clique na próxima estação ou pressione Enter para concluir.",
   "rail.pick.start": "Clique na primeira estação da nova linha.",
   "rail.say.clickTrackSwitch": "Clique em uma via para colocar um AMV.",
-  "rail.say.straightOnly": "Os AMVs do catálogo ficam em via reta. Clique em um trecho reto.",
   "rail.say.crossoverLadder":
     "Comunicação colocada. Clique na via seguinte ao lado para continuar uma escada, ou clique duas vezes numa via para começar uma nova comunicação.",
   "rail.say.crossoverPickOther": "Agora clique na via ao lado para onde se passa.",
@@ -467,7 +466,7 @@ export const editorsPt = {
   "rail.swap.keep": "Manter",
   "rail.swap.done": "{track}: AMVs e travessões substituídos por {element}.",
   "rail.say.crossoverNoRoom":
-    "Esta comunicação precisa de {need} m de via dupla em reta; a reta aqui tem {have} m. Clique numa parte reta mais longa.",
+    "Este travessão precisa de {need} m de via paralela; aqui há {have} m. Clique num troço mais longo.",
   "rail.under.track": "{station} · via {a}",
   "rail.under.tracks": "{station} · vias {a}–{b}",
   "rail.under.station": "Estação",

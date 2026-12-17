@@ -448,7 +448,6 @@ export const editorsSw = {
   "rail.pick.added": "{name} kimeongezwa. Bofya stesheni inayofuata, au bonyeza Enter kumaliza.",
   "rail.pick.start": "Bofya stesheni ya kwanza ya njia mpya.",
   "rail.say.clickTrackSwitch": "Bofya kwenye reli kuweka swichi.",
-  "rail.say.straightOnly": "Swichi za katalogi huwekwa kwenye reli iliyonyooka. Bofya sehemu iliyonyooka.",
   "rail.say.crossoverLadder":
     "Kivuko kimewekwa. Bofya njia inayofuata kando yake kuendelea na ngazi, au bofya njia mara mbili kuanza kivuko kipya.",
   "rail.say.crossoverPickOther": "Sasa bofya njia iliyo kando ya kuvukia.",
@@ -461,7 +460,7 @@ export const editorsSw = {
   "rail.swap.keep": "Weka",
   "rail.swap.done": "{track}: swichi na vivuko vya reli vimebadilishwa kwa {element}.",
   "rail.say.crossoverNoRoom":
-    "Kivuko hiki kinahitaji m {need} za njia mbili iliyonyooka; sehemu iliyonyooka hapa ni m {have}. Bofya sehemu iliyonyooka ndefu zaidi.",
+    "Kivuko hiki cha kubadilisha reli kinahitaji {need} m za reli sambamba; hapa kuna {have} m. Bofya sehemu ndefu zaidi.",
   "rail.under.track": "{station} · njia {a}",
   "rail.under.tracks": "{station} · njia {a}–{b}",
   "rail.under.station": "Stesheni",

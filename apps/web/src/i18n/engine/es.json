@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: construido con {built} porque los ramales de {chosen} no pueden encontrarse con un entreeje de {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: construido con {built} porque dos escapes seguidos con {chosen} no caben aquí en la vía recta.",
   "rail.switch.crossover_needs_double": "Los escapes unen las dos vías de una vía doble.",
+  "rail.switch.crossover_on_curve": "{name} está en una curva de {radius}, más cerrada que los {limit} que debería tener un escape en curva. El escape del catálogo lo representa; muévalo a una curva más amplia o compruébelo según las normas nacionales.",
   "rail.switch.in_spread": "{name} está donde las vías se abren hacia los andenes. Muévelo a vía paralela.",
   "rail.switch.incomplete_geometry": "{element} no es un desvío con geometría completa.",
   "rail.switch.junction_needs_double": "Una bifurcación doble necesita una vía doble.",

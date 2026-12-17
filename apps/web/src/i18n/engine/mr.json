@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} ने बांधला कारण {chosen} च्या शाखा {spacing} रूळ केंद्र अंतरावर मिळू शकत नाहीत.",
   "rail.switch.built_with_scissors": "{switch}: {built} ने बांधला कारण {chosen} सह लागोपाठ दोन क्रॉसओव्हर येथील सरळ रुळावर बसत नाहीत.",
   "rail.switch.crossover_needs_double": "क्रॉसओव्हर दुहेरी रुळाचे दोन रूळ जोडतात.",
+  "rail.switch.crossover_on_curve": "{name} {radius} त्रिज्येच्या वळणावर आहे, जे वळणावरील क्रॉसओव्हरसाठी आवश्यक {limit} पेक्षा तीव्र आहे. कॅटलॉगमधील क्रॉसओव्हर त्याचे प्रतिनिधित्व करतो; तो रुंद वळणावर हलवा किंवा राष्ट्रीय नियमांनुसार तपासा.",
   "rail.switch.in_spread": "{name} जिथे रूळ फलाटांकडे पसरतात तिथे आहे. तो समांतर रुळावर हलवा.",
   "rail.switch.incomplete_geometry": "{element} पूर्ण भूमितीचा टर्नआउट नाही.",
   "rail.switch.junction_needs_double": "दुहेरी जंक्शनला दुहेरी रूळ लागतो.",

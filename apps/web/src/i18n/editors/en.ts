@@ -465,7 +465,6 @@ export const editorsEn = {
   "rail.pick.added": "{name} added. Click the next station, or press Enter to finish.",
   "rail.pick.start": "Click the first station of the new line.",
   "rail.say.clickTrackSwitch": "Click on a track to place a switch.",
-  "rail.say.straightOnly": "Catalogue switches go on straight track. Click on a straight part.",
   "rail.say.crossoverLadder":
     "Crossover placed. Click the next track beside it to go on with a ladder, or click a track twice to start a new crossover.",
   "rail.say.crossoverPickOther": "Now click the track beside it to cross over to.",
@@ -478,7 +477,7 @@ export const editorsEn = {
   "rail.swap.keep": "Keep",
   "rail.swap.done": "{track}: turnouts and crossovers replaced with {element}.",
   "rail.say.crossoverNoRoom":
-    "This crossover needs {need} m of straight double track; the straight here has {have} m. Click on a longer straight part.",
+    "This crossover needs {need} m of parallel track; there are {have} m here. Click on a longer stretch.",
   "rail.under.track": "{station} · track {a}",
   "rail.under.tracks": "{station} · tracks {a}–{b}",
   "rail.under.station": "Station",

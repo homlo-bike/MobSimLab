@@ -444,7 +444,6 @@ export const editorsUr = {
   "rail.pick.added": "{name} شامل ہو گیا۔ اگلے اسٹیشن پر کلک کریں، یا مکمل کرنے کے لیے Enter دبائیں۔",
   "rail.pick.start": "نئی لائن کے پہلے اسٹیشن پر کلک کریں۔",
   "rail.say.clickTrackSwitch": "سوئچ رکھنے کے لیے پٹری پر کلک کریں۔",
-  "rail.say.straightOnly": "فہرست کے سوئچ سیدھی پٹری پر رکھے جاتے ہیں۔ سیدھے حصے پر کلک کریں۔",
   "rail.say.crossoverLadder":
     "کراس اوور لگ گیا۔ سیڑھی جاری رکھنے کے لیے ساتھ والے اگلے ٹریک پر کلک کریں، یا نیا کراس اوور شروع کرنے کے لیے کسی ٹریک پر دو بار کلک کریں۔",
   "rail.say.crossoverPickOther": "اب ساتھ والے ٹریک پر کلک کریں جس پر جانا ہے۔",
@@ -458,7 +457,7 @@ export const editorsUr = {
   "rail.swap.keep": "رکھیں",
   "rail.swap.done": "{track}: ٹرن آؤٹ اور کراس اوور {element} سے بدل دیے گئے۔",
   "rail.say.crossoverNoRoom":
-    "اس کراس اوور کو {need} میٹر سیدھی ڈبل لائن چاہیے؛ یہاں سیدھا حصہ {have} میٹر ہے۔ کسی لمبے سیدھے حصے پر کلک کریں۔",
+    "اس کراس اوور کو {need} میٹر متوازی پٹری چاہیے؛ یہاں {have} میٹر ہے۔ کسی لمبے حصے پر کلک کریں۔",
   "rail.under.track": "{station} · پٹری {a}",
   "rail.under.tracks": "{station} · پٹریاں {a}–{b}",
   "rail.under.station": "اسٹیشن",

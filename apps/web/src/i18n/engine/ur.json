@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} سے بنایا گیا کیونکہ {chosen} کی شاخیں {spacing} کے پٹریوں کے مراکز کے فاصلے پر نہیں مل سکتیں۔",
   "rail.switch.built_with_scissors": "{switch}: {built} سے بنایا گیا کیونکہ {chosen} کے ساتھ لگاتار دو کراس اوور یہاں سیدھی پٹری پر نہیں سماتے۔",
   "rail.switch.crossover_needs_double": "کراس اوور دوہری پٹری کی دونوں پٹریوں کو جوڑتے ہیں۔",
+  "rail.switch.crossover_on_curve": "{name} {radius} رداس کے موڑ پر ہے، جو موڑ پر کراس اوور کے لیے درکار {limit} سے تنگ ہے۔ کیٹلاگ کا کراس اوور اس کی نمائندگی کرتا ہے؛ اسے کشادہ موڑ پر منتقل کریں یا قومی قواعد کے مطابق جانچیں۔",
   "rail.switch.in_spread": "{name} وہاں ہے جہاں پٹریاں پلیٹ فارموں کی طرف پھیلتی ہیں۔ اسے متوازی پٹری پر لے جائیں۔",
   "rail.switch.incomplete_geometry": "{element} مکمل جیومیٹری والا سوئچ نہیں ہے۔",
   "rail.switch.junction_needs_double": "ڈبل جنکشن کو دوہری پٹری چاہیے۔",

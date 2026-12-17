@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: realizzato con {built} perché i rami di {chosen} non possono incontrarsi con un interasse di {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: realizzato con {built} perché qui due comunicazioni consecutive con {chosen} non entrano nel binario rettilineo.",
   "rail.switch.crossover_needs_double": "Le comunicazioni collegano i due binari di un doppio binario.",
+  "rail.switch.crossover_on_curve": "{name} si trova su una curva di {radius}, più stretta dei {limit} che una comunicazione in curva dovrebbe avere. La comunicazione del catalogo la rappresenta; spostarla in una curva più ampia o verificarla secondo le norme nazionali.",
   "rail.switch.in_spread": "{name} si trova dove i binari si allargano verso le banchine. Spostalo su binari paralleli.",
   "rail.switch.incomplete_geometry": "{element} non è un deviatoio con geometria completa.",
   "rail.switch.junction_needs_double": "Un bivio a doppio binario richiede un doppio binario.",

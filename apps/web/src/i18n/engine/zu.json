@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: kwakhiwe nge-{built} ngoba imilenze ye-{chosen} ayikwazi ukuhlangana ebangeni phakathi kwamaphakathi kajantshi elingu-{spacing}.",
   "rail.switch.built_with_scissors": "{switch}: kwakhiwe nge-{built} ngoba ama-crossover amabili alandelanayo ane-{chosen} awangeni kujantshi oqondile lapha.",
   "rail.switch.crossover_needs_double": "Ama-crossover ahlanganisa ujantshi ababili bukajantshi ophindwe kabili.",
+  "rail.switch.crossover_on_curve": "{name} isejikeni elinerediyasi engu-{radius}, elincane kune-{limit} okufanele kube nayo i-crossover esejikeni. I-crossover yekhathalogu iyayimela; yihambise ejikeni elibanzi noma uyihlole ngokwemithetho kazwelonke.",
   "rail.switch.in_spread": "{name} ikulapho ujantshi usabalala khona uya emapulatifomini. Yihambise kujantshi ohambisanayo.",
   "rail.switch.incomplete_geometry": "{element} ayisiso isishintshi esinejometri ephelele.",
   "rail.switch.junction_needs_double": "I-double junction idinga ujantshi ophindwe kabili.",
