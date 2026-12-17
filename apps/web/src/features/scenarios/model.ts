@@ -380,8 +380,11 @@ export function objectMembers(doc: unknown, ref: ObjectRef, base: string): strin
  * object's scenarios added also go to the objects that hang on it (the tracks ending at a station or a switch, the
  * switches on a track, the signals at any of them), and on to what hangs on those, as far as an object had to take
  * one: else they would be left in scenarios that cannot show them, and seen in none (Homlo, 17 Dec: the airport
- * station moved to stages 3 and 4, and its tracks were seen on no stage). Scenarios taken off are not taken off what
- * hangs on it: the map leaves those out there anyway, and they show again if the object comes back.
+ * station moved to stages 3 and 4, and its tracks were seen on no stage). They also go to what the object and those
+ * hang on (the station or switch at a track's ends, the track a switch sits on, and on to what that hangs on), since
+ * a stage shows a track only with them (Homlo, 17 Dec: tracks ticked into stages 2 to 4 were not all seen on stage
+ * 4). What an object hangs on does not take along the rest that hangs on it. Scenarios taken off are not taken off
+ * what hangs on it: the map leaves those out there anyway, and they show again if the object comes back.
  * Inputs: the whole drawing, the object, its scenarios, and the base scenario.
  */
 export function withObjectMembers(
@@ -414,7 +417,7 @@ function withHangersIn(
 ): unknown {
   const d = obj(doc);
   const lists: Record<string, Loose[]> = {};
-  for (const f of ["tracks", "switches", "signals"])
+  for (const f of ["stations", "tracks", "switches", "signals"])
     lists[f] = Array.isArray(d[f]) ? (d[f] as Loose[]).map((x) => obj(x)) : [];
   /** Whether an anchor or a signal's place is on this station (`station`), switch or track. */
   const anchorOn = (a: unknown, type: string, id: string) => {
@@ -440,28 +443,55 @@ function withHangersIn(
     }
     return out;
   };
-  let changed = false;
-  const seen = new Set<string>([`${list}:${key}`]);
-  const queue: [string, string][] = [[list, key]];
+  /** What one object hangs on, as [list, index] pairs: a track's end stations and switches, a switch's track. */
+  const supports = (from: string, id: string): [string, number][] => {
+    const out: [string, number][] = [];
+    const find = (f: string, ref: unknown) => {
+      const i = lists[f]!.findIndex((x) => String(x.id) === String(ref));
+      if (i >= 0) out.push([f, i]);
+    };
+    if (from === "tracks") {
+      const t = lists.tracks!.find((x) => String(x.id) === id);
+      for (const a of [t?.start, t?.end]) {
+        const x = obj(a);
+        if (x.type === "station") find("stations", x.station);
+        if (x.type === "switch") find("switches", x.switch);
+      }
+    } else if (from === "switches") {
+      find("tracks", lists.switches!.find((x) => String(x.id) === id)?.track);
+    }
+    return out;
+  };
+  /** Objects that took a scenario here. */
+  const took = new Set<string>();
+  /** Objects reached, and whether what hangs on them was taken along too (only for the object and its hangers). */
+  const seen = new Map<string, boolean>([[`${list}:${key}`, true]]);
+  const queue: [string, string, boolean][] = [[list, key, true]];
   while (queue.length) {
-    const [from, id] = queue.shift()!;
-    for (const [f, i] of hangers(from, id)) {
+    const [from, id, down] = queue.shift()!;
+    const next: [string, number, boolean][] = [
+      ...(down ? hangers(from, id).map(([f, i]): [string, number, boolean] => [f, i, true]) : []),
+      ...supports(from, id).map(([f, i]): [string, number, boolean] => [f, i, false]),
+    ];
+    for (const [f, i, takesHangers] of next) {
       const x = lists[f]![i]!;
       const k = `${f}:${String(x.id)}`;
-      if (seen.has(k)) continue;
-      seen.add(k);
+      if (seen.has(k) && (seen.get(k) || !takesHangers)) continue;
+      seen.set(k, takesHangers || seen.get(k) === true);
       const was = membersOf(x, base);
       const more = added.filter((s) => !was.includes(s));
-      // One that already had every scenario added keeps what hangs on it as it is.
-      if (!more.length) continue;
-      lists[f]![i] = { ...x, scenarios: [...was, ...more] };
-      changed = true;
-      queue.push([f, String(x.id)]);
+      if (more.length) {
+        lists[f]![i] = { ...x, scenarios: [...was, ...more] };
+        took.add(k);
+      }
+      // One that already had every scenario added keeps what hangs on it as it is, but what it hangs on is still
+      // followed: that may lack one (a switch ticked into a stage whose track was not).
+      queue.push([f, String(x.id), takesHangers && took.has(k)]);
     }
   }
-  if (!changed) return doc;
+  if (!took.size) return doc;
   const out: Loose = { ...d };
-  for (const f of ["tracks", "switches", "signals"]) if (Array.isArray(d[f])) out[f] = lists[f];
+  for (const f of ["stations", "tracks", "switches", "signals"]) if (Array.isArray(d[f])) out[f] = lists[f];
   return out;
 }
 

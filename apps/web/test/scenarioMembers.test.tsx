@@ -207,6 +207,45 @@ describe("scenario views of a drawing", () => {
     expect(ids(scenarioView("railway", on, "s3", "s1"), "tracks")).toEqual([30, 31, 32, 33]);
   });
 
+  it("takes what a track hangs on along when the track is ticked into a stage, so it shows there", () => {
+    // The airport built in stages 2 and 3, then its crossover alone ticked into stage 4 (Homlo, 17 Dec: tracks
+    // ticked into stages 2 to 4 were not all seen on stage 4).
+    const built = withObjectMembers(
+      airport(),
+      { kind: "railway", list: "stations", key: "1" },
+      ["s2", "s3"],
+      "s1",
+    );
+    expect(ids(scenarioView("railway", built, "s4", "s1"), "tracks")).toEqual([30]);
+    const crossover = { kind: "railway" as const, list: "tracks", key: "33" };
+    const ticked = withObjectMembers(built, crossover, ["s2", "s3", "s4"], "s1");
+    const view = scenarioView("railway", ticked, "s4", "s1");
+    // Its switches, the tracks they sit on, and the station those tracks end at come along.
+    expect(ids(view, "tracks")).toEqual([30, 31, 32, 33]);
+    expect(ids(view, "switches")).toEqual([40, 41, 42]);
+    expect((view as ReturnType<typeof airport>).stations.map((x) => x.id)).toEqual([1]);
+    // What hangs on those (the signals) is not taken along: only the crossover was ticked.
+    expect(ids(view, "signals")).toEqual([]);
+    // Nothing that already was in stage 4 changes.
+    const t = ticked as ReturnType<typeof airport>;
+    expect(t.tracks[0]).toEqual(airport().tracks[0]);
+    expect(t.switches[0]).toEqual(airport().switches[0]);
+  });
+
+  it("follows a switch already in the stage on to its track that is not", () => {
+    const doc = {
+      ...airport(),
+      stations: [{ id: 1, name: "Airport", scenarios: ["s2", "s3", "s4"] }],
+      switches: [
+        { id: 40, track: 30, scenarios: ["s1", "s2", "s3", "s4"] },
+        { id: 41, track: 31, scenarios: ["s2", "s4"] },
+        { id: 42, track: 32, scenarios: ["s2", "s4"] },
+      ],
+    };
+    const ticked = withObjectMembers(doc, { kind: "railway", list: "tracks", key: "33" }, ["s2", "s4"], "s1");
+    expect(ids(scenarioView("railway", ticked, "s4", "s1"), "tracks")).toEqual([30, 31, 32, 33]);
+  });
+
   it("keeps tracks no stage shows when a stage is deleted, so they can be brought back", () => {
     const stranded = { ...airport(), stations: [{ id: 1, name: "Airport", scenarios: ["s3", "s4"] }] };
     const after = withoutScenarioIn("railway", stranded, "s1", "s1", ["s2", "s3", "s4"], "s2");
