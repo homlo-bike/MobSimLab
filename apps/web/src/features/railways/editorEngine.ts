@@ -151,10 +151,8 @@ interface Lane {
   building: number;
   /** The page's layers follow the worker's builds in their order. */
   drawn: Promise<unknown>;
-  /** The view without its layers, kept up to date with the worker's builds (editorRest.ts). */
+  /** The view without its layers of the build before, whose unchanged pieces are not parsed again (editorRest.ts). */
   rest: RestState;
-  /** The page could not follow a build's view: the next build sends the whole of it. */
-  restLost: boolean;
 }
 
 /**
@@ -192,7 +190,6 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       building: 0,
       drawn: Promise.resolve(),
       rest: new RestState(),
-      restLost: false,
     };
   };
   const geometry = start("geometry");
@@ -219,9 +216,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   const sendBuild = (lane: Lane, doc: string, draft: number, quick: boolean): Promise<RailView | null> => {
     const what = buildText(doc, draft, quick);
     lane.building++;
-    const fresh = lane.restLost;
-    lane.restLost = false;
-    const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers, fresh] })
+    const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers] })
       .then((a) => {
         // The engine's last full build from now on, also for what is asked before the page has drawn it. A
         // quick build is no build a publication is kept for.
@@ -236,15 +231,8 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
-      let rest: RailView;
-      try {
-        rest = lane.rest.apply(b.rest) as unknown as RailView;
-      } catch (e) {
-        // The worker has moved on to this build: the next one sends its whole view.
-        lane.restLost = true;
-        throw e;
-      }
       await layers.apply(b.patches);
+      const rest = lane.rest.apply(b.rest) as unknown as RailView;
       return { ...rest, layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     lane.drawn = view.catch(() => undefined);

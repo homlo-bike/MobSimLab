@@ -9,16 +9,12 @@
  */
 import init, { RailDesigner } from "../../wasm/rail-design/rail_design_wasm.js";
 import { LayerDiffer, type LayerPatch } from "./editorLayers";
-import { RestDiffer, type RestPatch } from "./editorRest";
+import { viewPieces, type RestPieces } from "./editorRest";
 import type { LayerName } from "./types";
 
 /** The engine calls of the editor, by the engine's own names. */
 export type EditCall =
-  | {
-      method: "build";
-      /** `fresh`: the page lost track of the view, so the whole of it comes back. */
-      args: [doc: string, draft: number, quick?: boolean, layers?: BuildLayers, fresh?: boolean];
-    }
+  | { method: "build"; args: [doc: string, draft: number, quick?: boolean, layers?: BuildLayers] }
   | {
       method: "nearest_track" | "existing_snap" | "signal_anchor";
       args: [lon: number, lat: number, maxM: number];
@@ -52,9 +48,9 @@ export const CHECK_LAYERS: ReadonlySet<string> = new Set([
   "existing",
 ]);
 
-/** A build's answer: what changed in the view without its layers (editorRest.ts), and in the layers. */
+/** A build's answer: the view without its layers in pieces (editorRest.ts), and what changed in the layers. */
 export interface BuildAnswer {
-  rest: RestPatch;
+  rest: RestPieces;
   patches: LayerPatch[];
 }
 
@@ -64,8 +60,6 @@ export type EditAnswer = { id: number } & (
 
 let designer: Promise<RailDesigner> | null = null;
 const differ = new LayerDiffer();
-/** The view without layers, compared per kind of build sent (each of the editor's workers sends one kind). */
-const restDiffers = new Map<BuildLayers, RestDiffer>();
 /** Calls run one after the other, in the order they arrived. */
 let queue: Promise<unknown> = Promise.resolve();
 
@@ -80,7 +74,6 @@ function build(
   draft: number,
   quick = false,
   layers: BuildLayers = "all",
-  fresh = false,
 ): BuildAnswer {
   // The view's text before and after its layers, then each layer's name and features (one per line).
   const parts = quick ? d.build_parts_quick(doc, draft) : d.build_parts(doc, draft);
@@ -92,10 +85,7 @@ function build(
     const p = differ.diff(parts[i] as LayerName, parts[i + 1]!);
     if (p) patches.push(p);
   }
-  let rest = restDiffers.get(layers);
-  if (!rest) restDiffers.set(layers, (rest = new RestDiffer()));
-  if (fresh) rest.reset();
-  return { rest: rest.diff(`${parts[0]}{}${parts[1]}`), patches };
+  return { rest: viewPieces(`${parts[0]}{}${parts[1]}`), patches };
 }
 
 /** Purpose: run one call other than a build on the engine; its answer as JSON text. */

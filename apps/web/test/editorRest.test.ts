@@ -1,79 +1,76 @@
 import { describe, expect, it } from "vitest";
-import { jsonEntries, RestDiffer, RestState } from "../src/features/railways/editorRest";
+import { jsonEntries, RestState, viewPieces } from "../src/features/railways/editorRest";
 
-const big = (n: number, mark = "") =>
-  Array.from({ length: n }, (_, i) => ({
-    id: i,
-    name: `t${i}${mark}`,
-    centre: [[i, i + 0.5]],
-    note: 'a "q" , ] }',
+/** A view's text like the engine's: short members, and a long list of tracks. */
+function viewText(tracks: { id: number; name: string }[], checks: string[]): string {
+  const list = tracks.map((t) => ({
+    ...t,
+    line: Array.from({ length: 200 }, (_, i) => [t.id + i / 1000, i]),
   }));
+  return JSON.stringify({ draft: 1, tracks: list, checks, layers: {}, empty: [], note: null });
+}
 
-describe("the rail editor's view sent as what changed", () => {
-  it("splits compact JSON into members and entries, past strings with brackets, commas and escapes", () => {
-    const text = JSON.stringify({ a: [1, { b: 'x,]}\\"' }], c: "d", e: { f: [2, 3] } });
-    const m = jsonEntries(text, 0, text.length);
-    expect(m.map((e) => e.key)).toEqual(["a", "c", "e"]);
-    expect(m.map((e) => JSON.parse(text.slice(e.from, e.to)) as unknown)).toEqual([
-      [1, { b: 'x,]}\\"' }],
-      "d",
-      { f: [2, 3] },
+const tracks = Array.from({ length: 30 }, (_, i) => ({ id: i, name: `track "${i}" \\ ok` }));
+
+describe("rail view pieces", () => {
+  it("finds the entries of an object and an array, past strings with escapes and brackets", () => {
+    const t = JSON.stringify({ a: 'x,}"]', b: [1, [2, 3], { c: "{" }], d: null });
+    expect(jsonEntries(t, 0, t.length).map((e) => [e.key, JSON.parse(t.slice(e.from, e.to))])).toEqual([
+      ["a", 'x,}"]'],
+      ["b", [1, [2, 3], { c: "{" }]],
+      ["d", null],
     ]);
-    const a = text.slice(m[0]!.from, m[0]!.to);
-    expect(jsonEntries(a, 0, a.length).map((e) => a.slice(e.from, e.to))).toEqual([
-      "1",
-      '{"b":"x,]}\\\\\\""}',
+    const a = '[{"x":"]"},[],"a\\"b"]';
+    expect(jsonEntries(a, 0, a.length).map((e) => JSON.parse(a.slice(e.from, e.to)))).toEqual([
+      { x: "]" },
+      [],
+      'a"b',
     ]);
+    expect(jsonEntries("[]", 0, 2)).toEqual([]);
   });
 
-  it("gives the page the same view as parsing it whole, build after build, sending only what changed", () => {
-    const differ = new RestDiffer();
+  it("gives the same view as parsing the whole text, build after build", () => {
     const state = new RestState();
-    const tracks = big(2000);
-    const views = [
-      { counts: { errors: 1 }, layers: {}, tracks, signals: big(3000, "s") },
-      // One track changed, one gone, one new.
-      {
-        counts: { errors: 2 },
-        layers: {},
-        tracks: [
-          ...tracks.slice(0, 5),
-          { ...tracks[5]!, name: "moved" },
-          ...tracks.slice(7),
-          ...big(1, "new"),
-        ],
-        signals: big(3000, "s"),
-      },
-      { counts: { errors: 2 }, layers: {}, tracks: [], signals: big(3000, "s") },
+    const builds = [
+      viewText(tracks, ["a"]),
+      viewText(tracks, ["a"]),
+      viewText(
+        tracks.map((t) => (t.id === 7 ? { ...t, name: "moved" } : t)),
+        ["a", "b"],
+      ),
+      viewText(tracks.slice(3), []),
+      viewText([...tracks, tracks[0]!], ["c"]),
     ];
-    const sent: number[] = [];
-    let before: Record<string, unknown> | null = null;
-    for (const v of views) {
-      const patch = differ.diff(JSON.stringify(v));
-      sent.push(JSON.stringify(patch).length);
-      const got = state.apply(JSON.parse(JSON.stringify(patch)) as typeof patch);
-      expect(got).toEqual(v);
-      if (before) expect(got.signals).toBe(before.signals);
-      before = got;
-    }
-    // The second build sends the changed tracks only, not the lists again.
-    expect(sent[1]).toBeLessThan(sent[0]! / 10);
+    for (const text of builds) expect(state.apply(viewPieces(text))).toEqual(JSON.parse(text));
   });
 
-  it("keeps an unchanged entry as the same object, and starts again after a missed build", () => {
-    const differ = new RestDiffer();
+  it("cuts only long lists into entries", () => {
+    const p = viewPieces(viewText(tracks, ["a"]));
+    const kinds = Object.fromEntries(
+      p.members.map(([k, v]) => [k, typeof v === "string" ? "text" : v.length]),
+    );
+    expect(kinds).toEqual({
+      draft: "text",
+      tracks: 30,
+      checks: "text",
+      layers: "text",
+      empty: "text",
+      note: "text",
+    });
+  });
+
+  it("keeps what did not change as the same objects, and parses what changed", () => {
     const state = new RestState();
-    const v1 = { tracks: big(3000) };
-    const a = state.apply(differ.diff(JSON.stringify(v1))) as { tracks: unknown[] };
-    const v2 = {
-      tracks: [...v1.tracks.slice(0, 10), { ...v1.tracks[10]!, name: "x" }, ...v1.tracks.slice(11)],
-    };
-    const b = state.apply(differ.diff(JSON.stringify(v2))) as { tracks: unknown[] };
-    expect(b.tracks[0]).toBe(a.tracks[0]);
-    expect(b.tracks[10]).not.toBe(a.tracks[10]);
-    differ.diff(JSON.stringify(v1));
-    expect(() => state.apply(differ.diff(JSON.stringify(v2)))).toThrow();
-    differ.reset();
-    expect(state.apply(differ.diff(JSON.stringify(v2)))).toEqual(v2);
+    const a = state.apply(viewPieces(viewText(tracks, ["a"]))) as { tracks: unknown[]; checks: unknown };
+    const moved = tracks.map((t) => (t.id === 7 ? { ...t, name: "moved" } : t));
+    const b = state.apply(viewPieces(viewText(moved, ["a"]))) as { tracks: unknown[]; checks: unknown };
+    expect(b.checks).toBe(a.checks);
+    expect(b.tracks[6]).toBe(a.tracks[6]);
+    expect(b.tracks[7]).not.toBe(a.tracks[7]);
+    expect(b.tracks[7]).toMatchObject({ name: "moved" });
+    // Only the build just before is remembered: a track back as it was two builds ago is parsed again.
+    const c = state.apply(viewPieces(viewText(tracks, ["a"]))) as { tracks: unknown[] };
+    expect(c.tracks[7]).toEqual(a.tracks[7]);
+    expect(c.tracks[6]).toBe(a.tracks[6]);
   });
 });
