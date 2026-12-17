@@ -19,7 +19,14 @@ const SAVE_MAX_CHARS = 40_000_000;
  * (Syria, 17 Dec); they are packed away from the page now. A save is also started when the page is hidden, though
  * one started as the window closes may not finish, so the wait stays short.
  */
-const SAVE_AFTER_MS = 10_000;
+export const SAVE_AFTER_MS = 10_000;
+/** An answer at least this long (a whole railway built) is a large answer. */
+export const LARGE_CHARS = 1_000_000;
+/**
+ * Most large answers saved, most recently used first: each edit of a railway builds it anew, and the builds of
+ * the drawing before an edit are not asked for again.
+ */
+export const SAVE_MAX_LARGE = 3;
 /** Format of the saved answers; another one is not read. */
 const FORMAT = "answers-1";
 
@@ -39,6 +46,8 @@ interface OpenProject {
   /** Whether they were read. */
   done: boolean;
   timer: ReturnType<typeof setTimeout> | null;
+  /** What was last saved or read back (the keys and lengths, in order): the same again is not sent. */
+  saved: string | null;
 }
 
 /** The open project. */
@@ -105,20 +114,46 @@ function watchHidden() {
   });
 }
 
-/** Purpose: save the open project's kept answers, most recently used first, up to `SAVE_MAX_CHARS`. */
-async function saveAnswers(p: OpenProject) {
+/**
+ * Purpose: the open project's answers to save: most recently used first, up to `SAVE_MAX_CHARS` and at most
+ * `SAVE_MAX_LARGE` large ones; oldest first in the list, so reading them back keeps the order of use.
+ */
+export function answersToSave(keys: ReadonlySet<string>): [string, string][] {
   const out: [string, string][] = [];
   let chars = 0;
+  let large = 0;
   for (const [k, v] of [...kept].reverse()) {
-    if (!p.keys.has(k)) continue;
+    if (!keys.has(k)) continue;
     if (chars + v.length > SAVE_MAX_CHARS) continue;
+    if (v.length >= LARGE_CHARS) {
+      if (large >= SAVE_MAX_LARGE) continue;
+      large++;
+    }
     out.push([k, v]);
     chars += v.length;
   }
-  // Oldest first, so reading them back keeps the order of use.
-  out.reverse();
+  return out.reverse();
+}
+
+/**
+ * Purpose: what a list of answers is, to tell whether it changed: its keys and their lengths. Their order (of
+ * use) alone is no reason to send them again.
+ */
+function signature(answers: readonly [string, string][]): string {
+  return answers
+    .map(([k, v]) => `${k}:${v.length}`)
+    .sort()
+    .join(",");
+}
+
+/** Purpose: save the open project's kept answers (answersToSave), unless they are the same as last saved or read. */
+async function saveAnswers(p: OpenProject) {
+  const out = answersToSave(p.keys);
+  const sig = signature(out);
+  if (sig === p.saved) return;
   try {
     await p.api.save("kept-answers", out, FORMAT);
+    p.saved = sig;
   } catch {
     // Not saved (offline, no right to change the project): worked out again next time.
   }
@@ -147,6 +182,7 @@ export function keepAnswersFor(id: string | null, api: ResultsApi | null, canSav
     ready: null,
     done: false,
     timer: null,
+    saved: null,
   };
   open = p;
 }
@@ -168,11 +204,15 @@ export function answersReady(): Promise<void> {
     .then(
       (r) => {
         if (!r || r.inputs !== FORMAT || !Array.isArray(r.value)) return;
+        const read: [string, string][] = [];
         for (const e of r.value) {
           if (!Array.isArray(e) || typeof e[0] !== "string" || typeof e[1] !== "string") continue;
           if (!kept.has(e[0])) put(e[0], e[1]);
           p.keys.add(e[0]);
+          read.push([e[0], e[1]]);
         }
+        // Saved as they were read: not sent back unchanged.
+        p.saved = signature(read);
       },
       () => undefined,
     )
