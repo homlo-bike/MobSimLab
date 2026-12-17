@@ -100,17 +100,33 @@ html.reduce-motion *::after {
   scroll-behavior: auto !important;
 }
 
-/* A moving bar for a job step that cannot say how far it is. */
+/* A moving bar for a job step that cannot say how far it is. Moved with transform, not its position, so the page
+   is not laid out again on every frame while a job runs (the Tables tab: 60 layouts a second, 17 Dec). The bar is a
+   quarter of its track: -100% to 400% of its own width is just out of the track on either side. */
 @keyframes job-sweep {
   from {
-    inset-inline-start: -25%;
+    transform: translateX(-100%);
   }
   to {
-    inset-inline-start: 100%;
+    transform: translateX(400%);
+  }
+}
+@keyframes job-sweep-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-400%);
   }
 }
 .job-sweep {
+  inset-inline-start: 0;
   animation: job-sweep 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [dir="rtl"] .job-sweep {
+    animation-name: job-sweep-rtl;
+  }
 }
 html.reduce-motion .job-sweep {
   animation: none;
