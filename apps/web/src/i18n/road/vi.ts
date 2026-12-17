@@ -120,6 +120,9 @@ export const roadVi = {
   "visuals.trackHint": "Nêu tên đường ga dưới con trỏ",
   "visuals.trackHintNote":
     "Khi vẽ một đường ray, các đường ga mà lần nhấp tiếp theo nối vào được nêu tên cạnh con trỏ ở nơi nhiều điểm nối chồng lên nhau.",
+  "visuals.levelColors": "Màu theo cao độ",
+  "visuals.levelColorsNote":
+    "Đường ray và nhà ga mang màu cao độ của chúng trên bản đồ; phần ngầm được vẽ nét đứt.",
   "visuals.defaultMin": "Mặc định: {value} phút",
   "visuals.reset": "Dùng mặc định",
   "visuals.legend.onTime": "Đúng giờ (trễ tối đa {min} phút)",

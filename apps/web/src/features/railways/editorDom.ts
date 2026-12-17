@@ -34,6 +34,9 @@ export function stationAt(
 }
 
 /** Purpose: DOM element for an edit handle. */
+/** The fill of the track point picked for editing. */
+const SELECTED_POINT = "#f59e0b";
+
 export function handleElement(kind: string, selected: boolean): HTMLElement {
   const el = document.createElement("div");
   el.setAttribute("role", "button");
@@ -74,16 +77,20 @@ export function handleElement(kind: string, selected: boolean): HTMLElement {
     el.title = tNow("rail.handle.rotateHint");
     return el;
   }
+  // The point picked for editing is filled and larger, so it reads as the one the panel edits (Homlo).
   Object.assign(el.style, {
-    width: kind === "rotate" ? "16px" : "13px",
-    height: kind === "rotate" ? "16px" : "13px",
+    width: selected ? "17px" : "13px",
+    height: selected ? "17px" : "13px",
     boxSizing: "border-box",
     borderRadius: lead ? "3px" : "50%",
-    background: kind === "rotate" ? COLORS.accent : "#ffffff",
-    border: `2px solid ${COLORS.accent}`,
-    boxShadow: selected ? `0 0 0 3px #f59e0b` : "0 1px 3px rgba(0,0,0,.35)",
+    background: selected ? SELECTED_POINT : "#ffffff",
+    border: `2px solid ${selected ? "#ffffff" : COLORS.accent}`,
+    boxShadow: selected
+      ? `0 0 0 2px ${SELECTED_POINT}, 0 1px 4px rgba(0,0,0,.45)`
+      : "0 1px 3px rgba(0,0,0,.35)",
     cursor: "grab",
   });
+  if (selected) el.dataset.selected = "true";
   el.title =
     kind === "rotate"
       ? tNow("rail.handle.rotateHint")

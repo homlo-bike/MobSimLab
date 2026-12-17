@@ -71,11 +71,20 @@ export function useEditHandles({
     let frame = 0;
     for (const h of hs) {
       const key = "track" in h ? `${h.track}:${h.kind}:${h.index}` : `r${h.station}`;
-      const el = handleElement(h.kind, "track" in h && h.kind === "pi" && latest.current.sel?.pi === h.index);
+      const picked = latest.current.sel;
+      const el = handleElement(
+        h.kind,
+        "track" in h &&
+          ((h.kind === "pi" && picked?.pi === h.index) ||
+            ((h.kind === "start" || h.kind === "end") && picked?.end === h.kind)),
+      );
       const m = new Marker({ element: el, draggable: true }).setLngLat(h.lonlat).addTo(map);
       el.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        if ("track" in h && h.kind === "pi" && h.index !== null) setSel({ id: h.track, pi: h.index });
+        if (!("track" in h)) return;
+        if (h.kind === "pi" && h.index !== null) setSel({ id: h.track, pi: h.index });
+        // A free end is the track's first or last point: picked like the others, for its level (Homlo).
+        else if (h.kind === "start" || h.kind === "end") setSel({ id: h.track, end: h.kind });
       });
       const apply = (final: boolean) => {
         const s = latest.current;
@@ -171,6 +180,7 @@ export function useEditHandles({
     hold,
     handleKey,
     sel?.pi,
+    sel?.end,
     connLocal,
     connectionAt,
     trackEndAt,

@@ -20,7 +20,13 @@ import type { LineList as KitLineList } from "../kits/LinePicker";
 import type { WaterDoc } from "../kits/WaterRouteEditor";
 import { lazyNamed } from "../shell/lazy";
 import { calendarFrom } from "./calendar";
-import { junctionTimingFrom, paramNumber, type PreferencesDoc, trackHintFrom } from "./preferences";
+import {
+  junctionTimingFrom,
+  levelColorsFrom,
+  paramNumber,
+  type PreferencesDoc,
+  trackHintFrom,
+} from "./preferences";
 import type { JunctionSetup } from "../features/street-setup/types";
 import type { Drawings } from "./useDrawings";
 
@@ -171,6 +177,7 @@ export function CreateTools({
   // Junction setups of the GIS tab and the waits at junctions: the street line tool adds them to running times.
   const junctions = drawings.doc<JunctionSetup[]>("junction-setups") ?? NO_JUNCTIONS;
   const junctionTiming = useMemo(() => junctionTimingFrom(preferences), [preferences]);
+  const levelColors = useMemo(() => levelColorsFrom(preferences), [preferences]);
   return (
     <>
       {project && drawings.loaded && editable && chosen === "street" && editedStreet === null && (
@@ -274,6 +281,7 @@ export function CreateTools({
             calendar={calendarFrom(preferences)}
             switchChoice={switchChoice}
             trackHint={trackHintFrom(preferences)}
+            levelColors={levelColors}
             stationGroupingM={paramNumber("analysis.station_grouping_m", preferences?.values)}
             otherStops={otherStops}
             existingRailways={existingRailways}

@@ -143,13 +143,13 @@ pub fn slice(samples: &[Sample], s0: f64, s1: f64) -> Vec<Sample> {
     if samples.is_empty() || s1 < s0 {
         return vec![];
     }
-    let mut out = vec![at_s(samples, s0)];
-    out.extend(
-        samples
-            .iter()
-            .filter(|q| q.s > s0 + 1e-6 && q.s < s1 - 1e-6)
-            .copied(),
-    );
+    // The samples run in chainage order: find the ones inside by bisection, not by a scan of the whole
+    // line (the topology slices each line at every switch and signal on it: Hijaz, 17 Dec).
+    let a = samples.partition_point(|q| q.s <= s0 + 1e-6);
+    let b = samples.partition_point(|q| q.s < s1 - 1e-6).max(a);
+    let mut out = Vec::with_capacity(b - a + 2);
+    out.push(at_s(samples, s0));
+    out.extend_from_slice(&samples[a..b]);
     out.push(at_s(samples, s1));
     out
 }
@@ -248,21 +248,45 @@ pub fn seg_cross(p1: P2, p2: P2, q1: P2, q2: P2) -> Option<Hit> {
 /// Purpose: call `f(hit, i, j)` for every crossing between polylines `a` and `b`
 /// (`i`, `j` are the segment indices).
 pub fn poly_cross(a: &[P2], b: &[P2], mut f: impl FnMut(Hit, usize, usize)) {
+    // `b`'s segments in blocks with their boxes, so a segment of `a` skips the blocks far from it:
+    // every track was compared with every other segment by segment on each build (Hijaz, 17 Dec).
+    const BLOCK: usize = 32;
+    let nb = b.len().saturating_sub(1);
+    let boxes: Vec<[f64; 4]> = (0..nb)
+        .step_by(BLOCK)
+        .map(|j0| {
+            let pts = &b[j0..=(j0 + BLOCK).min(nb)];
+            pts.iter().fold(
+                [
+                    f64::INFINITY,
+                    f64::INFINITY,
+                    f64::NEG_INFINITY,
+                    f64::NEG_INFINITY,
+                ],
+                |m, q| [m[0].min(q.x), m[1].min(q.y), m[2].max(q.x), m[3].max(q.y)],
+            )
+        })
+        .collect();
     for i in 0..a.len().saturating_sub(1) {
         let (p1, p2) = (a[i], a[i + 1]);
         let (x0, x1) = (p1.x.min(p2.x), p1.x.max(p2.x));
         let (y0, y1) = (p1.y.min(p2.y), p1.y.max(p2.y));
-        for j in 0..b.len().saturating_sub(1) {
-            let (q1, q2) = (b[j], b[j + 1]);
-            if q1.x.max(q2.x) < x0
-                || q1.x.min(q2.x) > x1
-                || q1.y.max(q2.y) < y0
-                || q1.y.min(q2.y) > y1
-            {
+        for (k, bx) in boxes.iter().enumerate() {
+            if bx[2] < x0 || bx[0] > x1 || bx[3] < y0 || bx[1] > y1 {
                 continue;
             }
-            if let Some(h) = seg_cross(p1, p2, q1, q2) {
-                f(h, i, j);
+            for j in k * BLOCK..((k + 1) * BLOCK).min(nb) {
+                let (q1, q2) = (b[j], b[j + 1]);
+                if q1.x.max(q2.x) < x0
+                    || q1.x.min(q2.x) > x1
+                    || q1.y.max(q2.y) < y0
+                    || q1.y.min(q2.y) > y1
+                {
+                    continue;
+                }
+                if let Some(h) = seg_cross(p1, p2, q1, q2) {
+                    f(h, i, j);
+                }
             }
         }
     }
@@ -322,10 +346,39 @@ pub fn with_headings(pts: &[P2]) -> Vec<Sample> {
     out
 }
 
+/// A quick hash for grid cells (FxHash's multiply and rotate): the standard library's SipHash, made to
+/// resist crafted keys, took most of the time of filling a grid of a large network (Hijaz, 17 Dec).
+#[derive(Default, Clone, Copy)]
+pub struct CellHasher(u64);
+
+impl std::hash::Hasher for CellHasher {
+    fn finish(&self) -> u64 {
+        self.0
+    }
+    fn write(&mut self, bytes: &[u8]) {
+        for b in bytes {
+            self.write_u64(u64::from(*b));
+        }
+    }
+    fn write_u64(&mut self, n: u64) {
+        self.0 = (self.0.rotate_left(5) ^ n).wrapping_mul(0x51_7c_c1_b7_27_22_0a_95);
+    }
+    fn write_i64(&mut self, n: i64) {
+        self.write_u64(n as u64);
+    }
+}
+
+/// Grid cells by their (x, y) index, hashed with [`CellHasher`].
+type Cells = std::collections::HashMap<
+    (i64, i64),
+    Vec<(usize, usize)>,
+    std::hash::BuildHasherDefault<CellHasher>,
+>;
+
 /// Uniform grid over polylines for "what is near this point" queries.
 pub struct Grid<'a> {
     cell: f64,
-    cells: std::collections::HashMap<(i64, i64), Vec<(usize, usize)>>,
+    cells: Cells,
     lines: Vec<(u32, &'a [Sample])>,
 }
 
@@ -348,18 +401,40 @@ impl<'a> Grid<'a> {
     pub fn add(&mut self, owner: u32, line: &'a [Sample]) {
         let li = self.lines.len();
         self.lines.push((owner, line));
-        for i in 0..line.len().saturating_sub(1) {
-            let (a, b) = (self.key(line[i].p), self.key(line[i + 1].p));
-            for x in a.0.min(b.0)..=a.0.max(b.0) {
-                for y in a.1.min(b.1)..=a.1.max(b.1) {
-                    self.cells.entry((x, y)).or_default().push((li, i));
+        let Some(first) = line.first() else {
+            return;
+        };
+        let mut a = self.key(first.p);
+        for i in 0..line.len() - 1 {
+            let b = self.key(line[i + 1].p);
+            if a == b {
+                // Most segments lie in one cell.
+                self.cells.entry(a).or_default().push((li, i));
+            } else {
+                for x in a.0.min(b.0)..=a.0.max(b.0) {
+                    for y in a.1.min(b.1)..=a.1.max(b.1) {
+                        self.cells.entry((x, y)).or_default().push((li, i));
+                    }
                 }
             }
+            a = b;
         }
     }
     /// Purpose: call `f(owner, distance, chainage)` for every segment within `r` of `p`
     /// (a segment may be reported more than once).
-    pub fn near(&self, p: P2, r: f64, mut f: impl FnMut(u32, f64, f64)) {
+    pub fn near(&self, p: P2, r: f64, f: impl FnMut(u32, f64, f64)) {
+        self.near_others(p, r, None, f);
+    }
+    /// Purpose: [`Grid::near`] leaving out the segments of `except`'s own lines before measuring
+    /// them: a track's clearance check asks along all of its own lines, whose segments fill the
+    /// cells it asks about.
+    pub fn near_others(
+        &self,
+        p: P2,
+        r: f64,
+        except: Option<u32>,
+        mut f: impl FnMut(u32, f64, f64),
+    ) {
         let (a, b) = (
             self.key(p.sub(P2::new(r, r))),
             self.key(p.add(P2::new(r, r))),
@@ -371,6 +446,9 @@ impl<'a> Grid<'a> {
                 };
                 for &(li, i) in v {
                     let (owner, line) = self.lines[li];
+                    if except == Some(owner) {
+                        continue;
+                    }
                     let (q0, q1) = (line[i], line[i + 1]);
                     let ab = q1.p.sub(q0.p);
                     let l2 = ab.dot(ab);

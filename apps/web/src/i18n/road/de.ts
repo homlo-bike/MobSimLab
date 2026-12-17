@@ -124,6 +124,9 @@ export const roadDe = {
   "visuals.trackHint": "Bahnhofsgleise unter dem Zeiger benennen",
   "visuals.trackHintNote":
     "Beim Zeichnen eines Gleises werden die Bahnhofsgleise, an die der nächste Klick anschließt, neben dem Zeiger benannt, wo mehrere Anschlusspunkte übereinanderliegen.",
+  "visuals.levelColors": "Farben der Ebenen",
+  "visuals.levelColorsNote":
+    "Gleise und Bahnhöfe haben auf der Karte die Farbe ihrer Ebene; unterirdische sind gestrichelt.",
   "visuals.defaultMin": "Standard: {value} min",
   "visuals.reset": "Standard verwenden",
   "visuals.legend.onTime": "Pünktlich (bis {min} min Verspätung)",

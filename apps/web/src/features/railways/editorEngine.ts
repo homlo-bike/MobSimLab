@@ -224,8 +224,15 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     build: (doc, draft, must, quickAsked) => {
       const d = JSON.stringify(doc);
       const quick = !must && !!quickAsked;
-      // One click can ask for the same build twice (the drawing and what is shown of it change in turn).
-      if (!held && sent?.what === buildText(d, draft ?? 0, quick)) return sent.view;
+      // One click can ask for the same build twice (the drawing and what is shown of it change in turn). A quick
+      // build of the drawing just built in full is that full build.
+      if (
+        !held &&
+        sent &&
+        (sent.what === buildText(d, draft ?? 0, quick) ||
+          (quick && sent.what === buildText(d, draft ?? 0, false)))
+      )
+        return sent.view;
       if (must || !building) {
         sendHeld();
         return sendBuild(d, draft ?? 0, quick);

@@ -119,6 +119,9 @@ export const roadYo = {
   "visuals.trackHint": "Dárúkọ àwọn ojú irin ibùdókọ̀ lábẹ́ atọ́ka",
   "visuals.trackHintNote":
     "Nígbà tí o bá ń ya ojú irin, a máa dárúkọ àwọn ojú irin ibùdókọ̀ tí títẹ̀ tó kàn yóò so mọ́ lẹ́gbẹ̀ẹ́ atọ́ka níbi tí ọ̀pọ̀ ojú ìsopọ̀ bá wà lórí ara wọn.",
+  "visuals.levelColors": "Àwọ̀ ìpele",
+  "visuals.levelColorsNote":
+    "Àwọn ọ̀nà ojú irin àti ibùdó máa ń mú àwọ̀ ìpele wọn lórí máàpù; àwọn tó wà lábẹ́ ilẹ̀ jẹ́ ìlà onífọ́.",
   "visuals.defaultMin": "Àìyípadà: ìṣẹ́jú {value}",
   "visuals.reset": "Lo àìyípadà",
   "visuals.legend.onTime": "Ní àkókò (títí dé ìṣẹ́jú {min})",

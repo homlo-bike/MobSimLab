@@ -125,6 +125,9 @@ export const roadUz = {
   "visuals.trackHint": "Ko‘rsatkich ostidagi stansiya yo‘llarini nomlash",
   "visuals.trackHintNote":
     "Yo‘l chizayotganda, bir nechta ulanish nuqtasi ustma-ust tushgan joyda keyingi bosish ulanadigan stansiya yo‘llari ko‘rsatkich yonida nomlanadi.",
+  "visuals.levelColors": "Sath ranglari",
+  "visuals.levelColorsNote":
+    "Yoʻllar va bekatlar xaritada oʻz sathining rangini oladi; yer ostidagilar uzuq chiziq bilan chiziladi.",
   "visuals.defaultMin": "Standart: {value} daq",
   "visuals.reset": "Standartni ishlatish",
   "visuals.legend.onTime": "O‘z vaqtida ({min} daq kechikishgacha)",

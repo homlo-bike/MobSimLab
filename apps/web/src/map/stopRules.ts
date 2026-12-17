@@ -89,7 +89,10 @@ export function stopRadius(rule: StopRule, scale = 1): ExpressionSpecification {
 }
 
 /** Purpose: the fill of a class's mark: solid while it is a dot, white once it is a symbol (a ringed circle). */
-export function stopFill(rule: StopRule, color: string): DataDrivenPropertyValueSpecification<string> {
+export function stopFill(
+  rule: StopRule,
+  color: string | ExpressionSpecification,
+): DataDrivenPropertyValueSpecification<string> {
   return ["step", ["zoom"], color, rule.name, "#ffffff"] as ExpressionSpecification;
 }
 

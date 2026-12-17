@@ -8,6 +8,7 @@ import libraryData from "../features/walk/defaults.generated.json";
 import type { SavedDataId } from "./savedFiles";
 import type { CheckSetting } from "./checkRules";
 import type { CustomRule } from "./customRules";
+import type { Level } from "../features/railways/types";
 
 /**
  * The project's preferences document (drawing kind `preferences`): assumption library values the project
@@ -66,6 +67,60 @@ export interface VisualsDoc {
   track_hint?: boolean;
   /** Colours of the map's helper layers (Map layers), `#rrggbb`; absent: the defaults. */
   map_colors?: Partial<Record<HelperColor, string>>;
+  /** Railway editor: the colour of the tracks and stations on each level (`#rrggbb`); absent: the defaults. */
+  level_colors?: Partial<Record<Level, string>>;
+}
+
+/** The levels a track or station can be on, lowest first (crates/rail-design `Level`). */
+export const RAIL_LEVELS: readonly Level[] = [
+  "underground2",
+  "underground",
+  "cutting",
+  "street",
+  "elevated",
+  "elevated2",
+];
+
+/**
+ * The default level colours (Homlo's pick, 17 Dec): tunnels dark grey, cuttings brown, street level the rails'
+ * own colour, +1 blue, +2 dark blue.
+ */
+export const DEFAULT_LEVEL_COLORS: Record<Level, string> = {
+  underground2: "#1f2937",
+  underground: "#4b5563",
+  cutting: "#8a5a2b",
+  street: "#2c3034",
+  elevated: "#2563eb",
+  elevated2: "#1e3a8a",
+};
+
+/** Purpose: the railway editor's level colours: the project's own where it set them, else the defaults. */
+export function levelColorsFrom(doc: PreferencesDoc | null | undefined): Record<Level, string> {
+  const out = { ...DEFAULT_LEVEL_COLORS };
+  for (const k of RAIL_LEVELS) {
+    const c = doc?.visuals?.level_colors?.[k];
+    if (typeof c === "string" && HEX_COLOR.test(c)) out[k] = c.toLowerCase();
+  }
+  return out;
+}
+
+/** Purpose: the document with one level colour changed; `null` (or the default) puts the default back. */
+export function withLevelColor(
+  doc: PreferencesDoc | null | undefined,
+  level: Level,
+  color: string | null,
+): PreferencesDoc {
+  const visuals: VisualsDoc = { ...(doc?.visuals ?? {}) };
+  const colors = { ...(visuals.level_colors ?? {}) };
+  if (color && HEX_COLOR.test(color) && color.toLowerCase() !== DEFAULT_LEVEL_COLORS[level])
+    colors[level] = color.toLowerCase();
+  else delete colors[level];
+  if (Object.keys(colors).length) visuals.level_colors = colors;
+  else delete visuals.level_colors;
+  const next: PreferencesDoc = { ...(doc ?? {}), values: { ...(doc?.values ?? {}) } };
+  if (Object.keys(visuals).length) next.visuals = visuals;
+  else delete next.visuals;
+  return next;
 }
 
 /**

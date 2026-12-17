@@ -6,6 +6,8 @@ import type { Anchor, ConnectionView, Network, RailView, SignalView, Track } fro
 export interface Selection {
   id: number;
   pi?: number;
+  /** A free end of the track picked as its first or last point (its level can be set). */
+  end?: "start" | "end";
   /** More tracks or stations Shift-clicked into the selection, of the same kind as `id`. */
   more?: number[];
 }

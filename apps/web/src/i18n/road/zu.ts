@@ -124,6 +124,9 @@ export const roadZu = {
   "visuals.trackHint": "Qamba imizila yesiteshi engaphansi kwesikhombi",
   "visuals.trackHintNote":
     "Lapho udweba umzila, imizila yesiteshi okuzoxhuma kuyo ukuchofoza okulandelayo iqanjwa eceleni kwesikhombi lapho amaphuzu amaningi okuxhuma elele phezu kwamanye.",
+  "visuals.levelColors": "Imibala yamazinga",
+  "visuals.levelColorsNote":
+    "Imizila neziteshi kuthatha umbala wezinga lazo emephini; ezingaphansi komhlaba zidwetshwa ngomugqa onamachashaza.",
   "visuals.defaultMin": "Okuzenzakalelayo: imiz. {value}",
   "visuals.reset": "Sebenzisa okuzenzakalelayo",
   "visuals.legend.onTime": "Ngesikhathi (kuze kube imiz. {min})",

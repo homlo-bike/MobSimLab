@@ -123,6 +123,9 @@ export const roadSw = {
   "visuals.trackHint": "Taja njia za stesheni chini ya kielekezi",
   "visuals.trackHintNote":
     "Unapochora njia ya reli, njia za stesheni ambazo mbofyo unaofuata utaungana nazo hutajwa kando ya kielekezi pale ambapo sehemu kadhaa za kuungana zinalaliana.",
+  "visuals.levelColors": "Rangi za viwango",
+  "visuals.levelColorsNote":
+    "Njia na stesheni huchukua rangi ya kiwango chao kwenye ramani; za chini ya ardhi huchorwa kwa mistari ya vipande.",
   "visuals.defaultMin": "Chaguo-msingi: {value} dk",
   "visuals.reset": "Tumia chaguo-msingi",
   "visuals.legend.onTime": "Kwa wakati (hadi dk {min} za kuchelewa)",

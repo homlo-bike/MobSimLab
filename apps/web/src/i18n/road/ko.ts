@@ -120,6 +120,8 @@ export const roadKo = {
   "visuals.trackHint": "포인터 아래 역 선로 이름 표시",
   "visuals.trackHintNote":
     "선로를 그릴 때 여러 연결점이 겹쳐 있는 곳에서는 다음 클릭이 이어질 역 선로가 포인터 옆에 표시됩니다.",
+  "visuals.levelColors": "레벨 색상",
+  "visuals.levelColorsNote": "선로와 역은 지도에서 해당 레벨의 색을 띱니다. 지하는 점선으로 표시됩니다.",
   "visuals.defaultMin": "기본값: {value}분",
   "visuals.reset": "기본값 사용",
   "visuals.legend.onTime": "정시({min}분 지연까지)",

@@ -75,9 +75,9 @@ describe("stationMarks", () => {
       2,
     );
     expect(marks.features.map((f) => f.properties)).toEqual([
-      { id: 1, name: "S1", cls: "main", selected: false },
-      { id: 2, name: "S2", cls: "main", selected: true },
-      { id: 3, name: "S3", cls: "hub", selected: false },
+      { id: 1, name: "S1", cls: "main", selected: false, z: 3 },
+      { id: 2, name: "S2", cls: "main", selected: true, z: 3 },
+      { id: 3, name: "S3", cls: "hub", selected: false, z: 3 },
     ]);
   });
 });
