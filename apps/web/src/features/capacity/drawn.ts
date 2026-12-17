@@ -1,11 +1,12 @@
-import { loadRailEngine } from "../railways/engine";
+import { canBuildAway, loadRailEngine, loadRailEngineAway } from "../railways/engine";
 import { engineLines } from "../railways/serviceLines";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { dayEngineLines } from "../timetables/railPublish";
 import { DAY_TYPES, type DayTypeId, type ServiceCalendar } from "../../workspace/calendar";
 import { defaultHeights, type HeightsFetcher } from "../tables/railBuild";
-import { buildWithTerrain, type StreetsUnder } from "../railways/terrainTiles";
-import { lineCannotRunNotes } from "../railways/cannotRun";
+import { buildWithTerrain, buildWithTerrainAway, type StreetsUnder } from "../railways/terrainTiles";
+import { tNow } from "../../i18n/i18n";
+import { cannotRunNotes, lineCannotRunNotes } from "../railways/cannotRun";
 
 /** The drawn railway as the capacity run loads it. */
 export interface DrawnNetwork {
@@ -55,6 +56,30 @@ export async function buildDrawnNetwork(
 ): Promise<DrawnNetwork | DrawnProblem> {
   const problem = drawnProblem(railway);
   if (problem || !railway) return problem ?? "noTrack";
+  // In the page, the railway is built in a worker (or on the server), so the page keeps answering meanwhile:
+  // built here, it held the page for a second or more on every tab and after every railway edit (FleetLayer's
+  // rail homes). The streets under the railway (a run on the server) are only loaded by the page's own engine.
+  if (loadRail === loadRailEngine && !streets && canBuildAway()) {
+    const e = await loadRailEngineAway();
+    try {
+      const { view, failed } = await buildWithTerrainAway(e, railway, fetchHeights);
+      // The trains would run as if the line were flat.
+      if (failed) throw new Error(tNow("rail.terrainRequired", { reason: failed }));
+      if (view.counts.errors > 0) return "errors";
+      const topology = await e.topology();
+      // As lineCannotRunNotes, with the weekday planned in the worker.
+      const weekday = engineLines(railway, railway.lines ?? [], values);
+      let cannotRun: string[] = [];
+      if (weekday.length)
+        cannotRun = await e.publishLines(weekday, "weekday").then(
+          (pub) => cannotRunNotes(railway, pub.lines),
+          () => [],
+        );
+      return drawnNetwork(railway, topology, cannotRun, values, cal);
+    } finally {
+      e.dispose();
+    }
+  }
   const engine = await loadRail();
   try {
     // Throws when the heights did not load: the trains would run as if the line were flat.
@@ -66,21 +91,32 @@ export async function buildDrawnNetwork(
       railway,
       engineLines(railway, railway.lines ?? [], values),
     );
-    if (!cal)
-      return {
-        topology,
-        lines: JSON.stringify({ service_lines: engineLines(railway, railway.lines ?? [], values) }),
-        cannotRun,
-      };
-    const text = (d: DayTypeId) => JSON.stringify({ service_lines: dayEngineLines(railway, d, cal, values) });
-    const lines = text("weekday");
-    const dayLines: Partial<Record<DayTypeId, string>> = {};
-    for (const d of DAY_TYPES) {
-      const own = d === "weekday" ? lines : text(d);
-      if (own !== lines) dayLines[d] = own;
-    }
-    return { topology, lines, dayLines, cannotRun };
+    return drawnNetwork(railway, topology, cannotRun, values, cal);
   } finally {
     engine.dispose();
   }
+}
+
+/** Purpose: the drawn network from a built railway's topology: its service lines, of each day type with a calendar. */
+function drawnNetwork(
+  railway: Network,
+  topology: string,
+  cannotRun: string[],
+  values?: Readonly<Record<string, number>> | null,
+  cal?: ServiceCalendar,
+): DrawnNetwork {
+  if (!cal)
+    return {
+      topology,
+      lines: JSON.stringify({ service_lines: engineLines(railway, railway.lines ?? [], values) }),
+      cannotRun,
+    };
+  const text = (d: DayTypeId) => JSON.stringify({ service_lines: dayEngineLines(railway, d, cal, values) });
+  const lines = text("weekday");
+  const dayLines: Partial<Record<DayTypeId, string>> = {};
+  for (const d of DAY_TYPES) {
+    const own = d === "weekday" ? lines : text(d);
+    if (own !== lines) dayLines[d] = own;
+  }
+  return { topology, lines, dayLines, cannotRun };
 }

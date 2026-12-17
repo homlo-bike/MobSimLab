@@ -6,7 +6,10 @@ import {
   forgetAnswers,
   keepAnswersFor,
   recallAnswer,
+  LARGE_CHARS,
   rememberAnswer,
+  SAVE_AFTER_MS,
+  SAVE_MAX_LARGE,
 } from "../src/projects/keptAnswers";
 import type { ResultKind, ResultsApi, SavedResult } from "../src/projects/results";
 
@@ -55,7 +58,7 @@ describe("long calculations' answers saved with the project", () => {
     const view = a.build("railway", 0);
     const pub = a.publishLines("[lines]", "weekday");
     expect(one.runs()).toBe(2);
-    await vi.advanceTimersByTimeAsync(31_000);
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS + 1_000);
     expect(s.saves()).toBe(1);
 
     // The page opened again: nothing kept in memory, the project's saved answers read back.
@@ -68,7 +71,7 @@ describe("long calculations' answers saved with the project", () => {
     expect(b.publishLines("[lines]", "weekday")).toBe(pub);
     expect(two.runs()).toBe(0);
     // Nothing new: not saved again.
-    await vi.advanceTimersByTimeAsync(31_000);
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS + 1_000);
     expect(s.saves()).toBe(1);
 
     // Another engine works them out again.
@@ -82,7 +85,7 @@ describe("long calculations' answers saved with the project", () => {
     const s = store();
     keepAnswersFor("p1", s.api, false);
     rememberAnswer("k1", "v1");
-    await vi.advanceTimersByTimeAsync(31_000);
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS + 1_000);
     expect(s.saves()).toBe(0);
 
     keepAnswersFor("p1", s.api, true);
@@ -115,6 +118,33 @@ describe("long calculations' answers saved with the project", () => {
     state.mockRestore();
     // Nothing waits any more: the timer was taken back.
     await vi.advanceTimersByTimeAsync(60_000);
+    expect(s.saves()).toBe(1);
+  });
+
+  it("saves only the last few whole railways built, and nothing when the answers did not change", async () => {
+    vi.useFakeTimers();
+    const s = store();
+    keepAnswersFor("p1", s.api, true);
+    await answersReady();
+    // Each edit of the railway builds it anew: a large answer each.
+    for (let i = 0; i < SAVE_MAX_LARGE + 2; i++) rememberAnswer(`build${i}`, String(i).repeat(LARGE_CHARS));
+    rememberAnswer("heights", "[1,2]");
+    // One save after the edits pause, not one per answer.
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS - 1_000);
+    expect(s.saves()).toBe(0);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(s.saves()).toBe(1);
+
+    forgetAnswers();
+    keepAnswersFor("p1", s.api, true);
+    await answersReady();
+    // The latest builds and the small answer were kept; the older builds were not.
+    expect(recallAnswer("heights")).toBe("[1,2]");
+    expect(recallAnswer(`build${SAVE_MAX_LARGE + 1}`)).toBeDefined();
+    expect(recallAnswer("build0")).toBeUndefined();
+    // The same answers again, used in another order: not sent again.
+    rememberAnswer("heights", "[1,2]");
+    await vi.advanceTimersByTimeAsync(SAVE_AFTER_MS + 1_000);
     expect(s.saves()).toBe(1);
   });
 });
