@@ -64,4 +64,25 @@ export const agentChatUr = {
   "agentChat.keeper.none": "کوئی نہیں",
   "agentChat.keeper.missing": "کوئی خلاصہ ایجنٹ منتخب نہیں۔",
   "agentChat.keeper.choose": "منتخب کریں",
+  "agentChat.history.title": "چیٹ کی تاریخ",
+  "agentChat.keep.label": "پیغامات رکھیں",
+  "agentChat.keep.forever": "ہمیشہ",
+  "agentChat.keep.d30": "30 دن",
+  "agentChat.keep.d90": "90 دن",
+  "agentChat.keep.d180": "6 ماہ",
+  "agentChat.keep.d365": "1 سال",
+  "agentChat.keep.help":
+    "پرانے پیغامات اس پروجیکٹ کے ہر ٹیب میں، نجی ٹیبز سمیت، ہمیشہ کے لیے حذف ہو جاتے ہیں۔ خلاصے باقی رہتے ہیں۔ صرف پروجیکٹ کے مالکان اسے بدلتے ہیں۔",
+  "agentChat.keep.confirm":
+    "پیغامات {limit} تک رکھیں؟ پرانے پیغامات اب اس پروجیکٹ کے ہر ٹیب میں ہمیشہ کے لیے حذف ہو جائیں گے۔",
+  "agentChat.keep.apply": "لاگو کریں",
+  "agentChat.clear.own": "میری چیٹ کی تاریخ حذف کریں",
+  "agentChat.clear.shared": "پورے پروجیکٹ کی چیٹ حذف کریں",
+  "agentChat.clear.ownConfirm":
+    "اس پروجیکٹ میں اپنے ایجنٹس کے ساتھ اپنی چیٹ (سب ٹیب اور نجی ٹیبز) اور اس کے خلاصے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+  "agentChat.clear.ownConfirmShared":
+    "اس پروجیکٹ میں اپنے ایجنٹس کے ساتھ اپنے نجی ٹیبز اور ان کے خلاصے حذف کریں؟ سب کے لیے کھلا سب ٹیب باقی رہے گا۔ یہ واپس نہیں ہو سکتا۔",
+  "agentChat.clear.sharedConfirm":
+    "سب ٹیب کا ہر پیغام، ہر رکن اور ایجنٹ کے لیے، اور اس کا خلاصہ حذف کریں؟ نجی ٹیبز باقی رہیں گے۔ یہ واپس نہیں ہو سکتا۔",
+  "agentChat.clear.done": "چیٹ کی تاریخ حذف ہو گئی۔",
 } satisfies AgentChatMessages;

@@ -63,4 +63,25 @@ export const agentChatHi = {
   "agentChat.keeper.none": "कोई नहीं",
   "agentChat.keeper.missing": "कोई सारांश एजेंट नहीं चुना गया।",
   "agentChat.keeper.choose": "चुनें",
+  "agentChat.history.title": "चैट इतिहास",
+  "agentChat.keep.label": "संदेश रखें",
+  "agentChat.keep.forever": "हमेशा",
+  "agentChat.keep.d30": "30 दिन",
+  "agentChat.keep.d90": "90 दिन",
+  "agentChat.keep.d180": "6 महीने",
+  "agentChat.keep.d365": "1 साल",
+  "agentChat.keep.help":
+    "पुराने संदेश इस प्रोजेक्ट के हर टैब में, निजी टैब सहित, हमेशा के लिए हटा दिए जाते हैं। सारांश बने रहते हैं। इसे केवल प्रोजेक्ट के स्वामी बदलते हैं।",
+  "agentChat.keep.confirm":
+    "संदेश {limit} तक रखें? पुराने संदेश अभी इस प्रोजेक्ट के हर टैब में हमेशा के लिए हटा दिए जाएँगे।",
+  "agentChat.keep.apply": "लागू करें",
+  "agentChat.clear.own": "मेरा चैट इतिहास हटाएँ",
+  "agentChat.clear.shared": "पूरे प्रोजेक्ट की चैट हटाएँ",
+  "agentChat.clear.ownConfirm":
+    "इस प्रोजेक्ट में अपने एजेंटों के साथ अपनी चैट (सभी टैब और निजी टैब) और उसके सारांश हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+  "agentChat.clear.ownConfirmShared":
+    "इस प्रोजेक्ट में अपने एजेंटों के साथ अपने निजी टैब और उनके सारांश हटाएँ? सबके लिए खुला सभी टैब बना रहेगा। इसे पूर्ववत नहीं किया जा सकता।",
+  "agentChat.clear.sharedConfirm":
+    "सभी टैब का हर संदेश, हर सदस्य और एजेंट के लिए, और उसका सारांश हटाएँ? निजी टैब बने रहेंगे। इसे पूर्ववत नहीं किया जा सकता।",
+  "agentChat.clear.done": "चैट इतिहास हटा दिया गया।",
 } satisfies AgentChatMessages;

@@ -63,4 +63,25 @@ export const agentChatFa = {
   "agentChat.keeper.none": "هیچ",
   "agentChat.keeper.missing": "هیچ عامل خلاصه‌ای انتخاب نشده است.",
   "agentChat.keeper.choose": "انتخاب",
+  "agentChat.history.title": "تاریخچهٔ گفتگو",
+  "agentChat.keep.label": "نگه‌داشتن پیام‌ها به مدت",
+  "agentChat.keep.forever": "همیشه",
+  "agentChat.keep.d30": "۳۰ روز",
+  "agentChat.keep.d90": "۹۰ روز",
+  "agentChat.keep.d180": "۶ ماه",
+  "agentChat.keep.d365": "۱ سال",
+  "agentChat.keep.help":
+    "پیام‌های قدیمی‌تر در همهٔ زبانه‌های این پروژه، از جمله زبانه‌های خصوصی، برای همیشه حذف می‌شوند. خلاصه‌ها می‌مانند. فقط مالکان پروژه این را تغییر می‌دهند.",
+  "agentChat.keep.confirm":
+    "پیام‌ها {limit} نگه داشته شوند؟ پیام‌های قدیمی‌تر اکنون برای همیشه در همهٔ زبانه‌های این پروژه حذف می‌شوند.",
+  "agentChat.keep.apply": "اعمال",
+  "agentChat.clear.own": "حذف تاریخچهٔ گفتگوی من",
+  "agentChat.clear.shared": "حذف گفتگوی کل پروژه",
+  "agentChat.clear.ownConfirm":
+    "گفتگوی شما با عامل‌هایتان در این پروژه (زبانهٔ همه و زبانه‌های خصوصی) و خلاصه‌هایش حذف شود؟ این کار برگشت‌پذیر نیست.",
+  "agentChat.clear.ownConfirmShared":
+    "زبانه‌های خصوصی شما با عامل‌هایتان در این پروژه و خلاصه‌هایشان حذف شوند؟ زبانهٔ همه که برای همه باز است می‌ماند. این کار برگشت‌پذیر نیست.",
+  "agentChat.clear.sharedConfirm":
+    "همهٔ پیام‌های زبانهٔ همه، برای هر عضو و عامل، و خلاصه‌اش حذف شوند؟ زبانه‌های خصوصی می‌مانند. این کار برگشت‌پذیر نیست.",
+  "agentChat.clear.done": "تاریخچهٔ گفتگو حذف شد.",
 } satisfies AgentChatMessages;

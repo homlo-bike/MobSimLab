@@ -65,4 +65,25 @@ export const agentChatZu = {
   "agentChat.keeper.none": "Akukho",
   "agentChat.keeper.missing": "Akukho menzeli wesifinyezo okhethiwe.",
   "agentChat.keeper.choose": "Khetha",
+  "agentChat.history.title": "Umlando wengxoxo",
+  "agentChat.keep.label": "Gcina imilayezo isikhathi",
+  "agentChat.keep.forever": "Unomphela",
+  "agentChat.keep.d30": "Izinsuku ezingu-30",
+  "agentChat.keep.d90": "Izinsuku ezingu-90",
+  "agentChat.keep.d180": "Izinyanga ezingu-6",
+  "agentChat.keep.d365": "Unyaka ongu-1",
+  "agentChat.keep.help":
+    "Imilayezo emidala isuswa unomphela kuwo wonke amathebhu ale phrojekthi, kuhlanganise namathebhu ayimfihlo. Izifinyezo ziyasala. Abanikazi bephrojekthi kuphela abashintsha lokhu.",
+  "agentChat.keep.confirm":
+    "Gcina imilayezo {limit}? Imilayezo emidala izosuswa manje unomphela kuwo wonke amathebhu ale phrojekthi.",
+  "agentChat.keep.apply": "Sebenzisa",
+  "agentChat.clear.own": "Susa umlando wengxoxo yami",
+  "agentChat.clear.shared": "Susa ingxoxo yephrojekthi yonke",
+  "agentChat.clear.ownConfirm":
+    "Susa ingxoxo yakho nama-ejenti akho kule phrojekthi (ithebhu ethi Konke namathebhu ayimfihlo) nezifinyezo zayo? Lokhu akunakuhlehliswa.",
+  "agentChat.clear.ownConfirmShared":
+    "Susa amathebhu akho ayimfihlo nama-ejenti akho kule phrojekthi nezifinyezo zawo? Ithebhu ethi Konke evulekele bonke iyasala. Lokhu akunakuhlehliswa.",
+  "agentChat.clear.sharedConfirm":
+    "Susa yonke imilayezo yethebhu ethi Konke, yawo wonke amalungu nama-ejenti, nesifinyezo sayo? Amathebhu ayimfihlo ayasala. Lokhu akunakuhlehliswa.",
+  "agentChat.clear.done": "Umlando wengxoxo usususiwe.",
 } satisfies AgentChatMessages;

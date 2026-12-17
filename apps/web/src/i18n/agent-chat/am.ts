@@ -60,4 +60,24 @@ export const agentChatAm = {
   "agentChat.keeper.none": "የለም",
   "agentChat.keeper.missing": "የማጠቃለያ ወኪል አልተመረጠም።",
   "agentChat.keeper.choose": "ምረጥ",
+  "agentChat.history.title": "የውይይት ታሪክ",
+  "agentChat.keep.label": "መልዕክቶችን ለማቆየት",
+  "agentChat.keep.forever": "ለዘላለም",
+  "agentChat.keep.d30": "30 ቀናት",
+  "agentChat.keep.d90": "90 ቀናት",
+  "agentChat.keep.d180": "6 ወራት",
+  "agentChat.keep.d365": "1 ዓመት",
+  "agentChat.keep.help":
+    "የቆዩ መልዕክቶች በዚህ ፕሮጀክት በእያንዳንዱ ትር፣ የግል ትሮችን ጨምሮ፣ ለዘለቄታው ይሰረዛሉ። ማጠቃለያዎች ይቀራሉ። ይህን የሚቀይሩት የፕሮጀክቱ ባለቤቶች ብቻ ናቸው።",
+  "agentChat.keep.confirm": "መልዕክቶች ለ{limit} ይቆዩ? የቆዩ መልዕክቶች አሁን በዚህ ፕሮጀክት በእያንዳንዱ ትር ለዘለቄታው ይሰረዛሉ።",
+  "agentChat.keep.apply": "ተግብር",
+  "agentChat.clear.own": "የውይይት ታሪኬን ሰርዝ",
+  "agentChat.clear.shared": "የመላው ፕሮጀክቱን ውይይት ሰርዝ",
+  "agentChat.clear.ownConfirm":
+    "በዚህ ፕሮጀክት ከወኪሎችዎ ጋር ያደረጉትን ውይይት (የሁሉም ትር እና የግል ትሮች) እና ማጠቃለያዎቹን ይሰረዝ? ይህ ሊቀለበስ አይችልም።",
+  "agentChat.clear.ownConfirmShared":
+    "በዚህ ፕሮጀክት ከወኪሎችዎ ጋር ያሉ የግል ትሮችዎን እና ማጠቃለያዎቻቸውን ይሰረዝ? ለሁሉም ክፍት የሆነው የሁሉም ትር ይቀራል። ይህ ሊቀለበስ አይችልም።",
+  "agentChat.clear.sharedConfirm":
+    "የሁሉም ትር እያንዳንዱን መልዕክት ለእያንዳንዱ አባል እና ወኪል ከማጠቃለያው ጋር ይሰረዝ? የግል ትሮች ይቀራሉ። ይህ ሊቀለበስ አይችልም።",
+  "agentChat.clear.done": "የውይይት ታሪክ ተሰርዟል።",
 } satisfies AgentChatMessages;

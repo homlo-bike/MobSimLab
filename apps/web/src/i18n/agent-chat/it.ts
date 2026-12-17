@@ -65,4 +65,25 @@ export const agentChatIt = {
   "agentChat.keeper.none": "Nessuno",
   "agentChat.keeper.missing": "Nessun agente di riepilogo scelto.",
   "agentChat.keeper.choose": "Scegli",
+  "agentChat.history.title": "Cronologia della chat",
+  "agentChat.keep.label": "Conserva i messaggi per",
+  "agentChat.keep.forever": "Sempre",
+  "agentChat.keep.d30": "30 giorni",
+  "agentChat.keep.d90": "90 giorni",
+  "agentChat.keep.d180": "6 mesi",
+  "agentChat.keep.d365": "1 anno",
+  "agentChat.keep.help":
+    "I messaggi più vecchi vengono eliminati per sempre in ogni scheda di questo progetto, anche in quelle private. I riepiloghi restano. Solo i proprietari del progetto lo modificano.",
+  "agentChat.keep.confirm":
+    "Conservare i messaggi per {limit}? I messaggi più vecchi vengono eliminati ora, per sempre, in ogni scheda di questo progetto.",
+  "agentChat.keep.apply": "Applica",
+  "agentChat.clear.own": "Elimina la mia cronologia",
+  "agentChat.clear.shared": "Elimina la chat di tutto il progetto",
+  "agentChat.clear.ownConfirm":
+    "Eliminare la tua chat con i tuoi agenti in questo progetto (scheda Tutti e schede private) e i suoi riepiloghi? Non si può annullare.",
+  "agentChat.clear.ownConfirmShared":
+    "Eliminare le tue schede private con i tuoi agenti in questo progetto e i loro riepiloghi? La scheda Tutti aperta a tutti resta. Non si può annullare.",
+  "agentChat.clear.sharedConfirm":
+    "Eliminare tutti i messaggi della scheda Tutti, per ogni membro e agente, e il suo riepilogo? Le schede private restano. Non si può annullare.",
+  "agentChat.clear.done": "Cronologia della chat eliminata.",
 } satisfies AgentChatMessages;

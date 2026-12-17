@@ -64,4 +64,25 @@ export const agentChatHa = {
   "agentChat.keeper.none": "Babu",
   "agentChat.keeper.missing": "Ba a zaɓi wakilin taƙaitawa ba.",
   "agentChat.keeper.choose": "Zaɓi",
+  "agentChat.history.title": "Tarihin hira",
+  "agentChat.keep.label": "Ajiye saƙonni na",
+  "agentChat.keep.forever": "Har abada",
+  "agentChat.keep.d30": "Kwanaki 30",
+  "agentChat.keep.d90": "Kwanaki 90",
+  "agentChat.keep.d180": "Watanni 6",
+  "agentChat.keep.d365": "Shekara 1",
+  "agentChat.keep.help":
+    "Ana goge tsofaffin saƙonni har abada a kowane shafi na wannan aikin, har da shafuka na sirri. Taƙaitattun bayanai suna nan. Masu aikin ne kaɗai ke canza wannan.",
+  "agentChat.keep.confirm":
+    "A ajiye saƙonni na {limit}? Za a goge tsofaffin saƙonni yanzu har abada a kowane shafi na wannan aikin.",
+  "agentChat.keep.apply": "Aiwatar",
+  "agentChat.clear.own": "Goge tarihin hirata",
+  "agentChat.clear.shared": "Goge hirar dukan aikin",
+  "agentChat.clear.ownConfirm":
+    "A goge hirarka da wakilanka a wannan aikin (shafin Duka da shafuka na sirri) da taƙaitattun bayanansa? Ba za a iya maido da wannan ba.",
+  "agentChat.clear.ownConfirmShared":
+    "A goge shafukanka na sirri da wakilanka a wannan aikin da taƙaitattun bayanansu? Shafin Duka da ke buɗe ga kowa zai kasance. Ba za a iya maido da wannan ba.",
+  "agentChat.clear.sharedConfirm":
+    "A goge kowane saƙo na shafin Duka, ga kowane memba da wakili, da taƙaitaccen bayaninsa? Shafuka na sirri za su kasance. Ba za a iya maido da wannan ba.",
+  "agentChat.clear.done": "An goge tarihin hira.",
 } satisfies AgentChatMessages;

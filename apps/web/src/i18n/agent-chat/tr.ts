@@ -62,4 +62,25 @@ export const agentChatTr = {
   "agentChat.keeper.none": "Yok",
   "agentChat.keeper.missing": "Özet ajanı seçilmedi.",
   "agentChat.keeper.choose": "Seç",
+  "agentChat.history.title": "Sohbet geçmişi",
+  "agentChat.keep.label": "Mesajları sakla",
+  "agentChat.keep.forever": "Her zaman",
+  "agentChat.keep.d30": "30 gün",
+  "agentChat.keep.d90": "90 gün",
+  "agentChat.keep.d180": "6 ay",
+  "agentChat.keep.d365": "1 yıl",
+  "agentChat.keep.help":
+    "Daha eski mesajlar bu projenin her sekmesinde, özel sekmeler dahil, kalıcı olarak silinir. Özetler kalır. Bunu yalnızca projenin sahipleri değiştirir.",
+  "agentChat.keep.confirm":
+    "Mesajlar {limit} saklansın mı? Daha eski mesajlar bu projenin her sekmesinde şimdi kalıcı olarak silinir.",
+  "agentChat.keep.apply": "Uygula",
+  "agentChat.clear.own": "Sohbet geçmişimi sil",
+  "agentChat.clear.shared": "Tüm projenin sohbetini sil",
+  "agentChat.clear.ownConfirm":
+    "Bu projedeki ajanlarınızla sohbetiniz (Tümü sekmesi ve özel sekmeler) ve özetleri silinsin mi? Bu geri alınamaz.",
+  "agentChat.clear.ownConfirmShared":
+    "Bu projedeki ajanlarınızla özel sekmeleriniz ve özetleri silinsin mi? Herkese açık Tümü sekmesi kalır. Bu geri alınamaz.",
+  "agentChat.clear.sharedConfirm":
+    "Tümü sekmesindeki her mesaj, her üye ve ajan için, özetiyle birlikte silinsin mi? Özel sekmeler kalır. Bu geri alınamaz.",
+  "agentChat.clear.done": "Sohbet geçmişi silindi.",
 } satisfies AgentChatMessages;

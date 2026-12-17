@@ -61,4 +61,25 @@ export const agentChatAr = {
   "agentChat.keeper.none": "لا أحد",
   "agentChat.keeper.missing": "لم يتم اختيار وكيل للملخص.",
   "agentChat.keeper.choose": "اختيار",
+  "agentChat.history.title": "سجل الدردشة",
+  "agentChat.keep.label": "الاحتفاظ بالرسائل لمدة",
+  "agentChat.keep.forever": "دائمًا",
+  "agentChat.keep.d30": "30 يومًا",
+  "agentChat.keep.d90": "90 يومًا",
+  "agentChat.keep.d180": "6 أشهر",
+  "agentChat.keep.d365": "سنة واحدة",
+  "agentChat.keep.help":
+    "تُحذف الرسائل الأقدم نهائيًا في كل تبويبات هذا المشروع، بما فيها التبويبات الخاصة. تبقى الملخصات. لا يغيّر هذا إلا مالكو المشروع.",
+  "agentChat.keep.confirm":
+    "الاحتفاظ بالرسائل لمدة {limit}؟ ستُحذف الرسائل الأقدم الآن نهائيًا في كل تبويبات هذا المشروع.",
+  "agentChat.keep.apply": "تطبيق",
+  "agentChat.clear.own": "حذف سجل دردشتي",
+  "agentChat.clear.shared": "حذف دردشة المشروع كله",
+  "agentChat.clear.ownConfirm":
+    "حذف دردشتك مع وكلائك في هذا المشروع (تبويب الكل والتبويبات الخاصة) وملخصاتها؟ لا يمكن التراجع عن ذلك.",
+  "agentChat.clear.ownConfirmShared":
+    "حذف تبويباتك الخاصة مع وكلائك في هذا المشروع وملخصاتها؟ يبقى تبويب الكل المفتوح للجميع. لا يمكن التراجع عن ذلك.",
+  "agentChat.clear.sharedConfirm":
+    "حذف كل رسائل تبويب الكل لكل عضو ووكيل، وملخصه؟ تبقى التبويبات الخاصة. لا يمكن التراجع عن ذلك.",
+  "agentChat.clear.done": "تم حذف سجل الدردشة.",
 } satisfies AgentChatMessages;

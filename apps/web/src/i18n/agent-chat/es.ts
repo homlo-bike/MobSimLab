@@ -65,4 +65,25 @@ export const agentChatEs = {
   "agentChat.keeper.none": "Ninguno",
   "agentChat.keeper.missing": "No hay agente de resumen elegido.",
   "agentChat.keeper.choose": "Elegir",
+  "agentChat.history.title": "Historial del chat",
+  "agentChat.keep.label": "Conservar mensajes durante",
+  "agentChat.keep.forever": "Siempre",
+  "agentChat.keep.d30": "30 días",
+  "agentChat.keep.d90": "90 días",
+  "agentChat.keep.d180": "6 meses",
+  "agentChat.keep.d365": "1 año",
+  "agentChat.keep.help":
+    "Los mensajes más antiguos se eliminan para siempre en todas las pestañas de este proyecto, también en las privadas. Los resúmenes se conservan. Solo los propietarios del proyecto cambian esto.",
+  "agentChat.keep.confirm":
+    "¿Conservar los mensajes durante {limit}? Los mensajes más antiguos se eliminan ahora, para siempre, en todas las pestañas de este proyecto.",
+  "agentChat.keep.apply": "Aplicar",
+  "agentChat.clear.own": "Eliminar mi historial",
+  "agentChat.clear.shared": "Eliminar el chat de todo el proyecto",
+  "agentChat.clear.ownConfirm":
+    "¿Eliminar tu chat con tus agentes en este proyecto (la pestaña Todos y las privadas) y sus resúmenes? No se puede deshacer.",
+  "agentChat.clear.ownConfirmShared":
+    "¿Eliminar tus pestañas privadas con tus agentes en este proyecto y sus resúmenes? La pestaña Todos abierta a todos se mantiene. No se puede deshacer.",
+  "agentChat.clear.sharedConfirm":
+    "¿Eliminar todos los mensajes de la pestaña Todos, para cada miembro y agente, y su resumen? Las pestañas privadas se mantienen. No se puede deshacer.",
+  "agentChat.clear.done": "Historial del chat eliminado.",
 } satisfies AgentChatMessages;

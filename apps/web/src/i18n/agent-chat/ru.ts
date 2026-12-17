@@ -63,4 +63,25 @@ export const agentChatRu = {
   "agentChat.keeper.none": "Нет",
   "agentChat.keeper.missing": "Агент сводки не выбран.",
   "agentChat.keeper.choose": "Выбрать",
+  "agentChat.history.title": "История чата",
+  "agentChat.keep.label": "Хранить сообщения",
+  "agentChat.keep.forever": "Всегда",
+  "agentChat.keep.d30": "30 дней",
+  "agentChat.keep.d90": "90 дней",
+  "agentChat.keep.d180": "6 месяцев",
+  "agentChat.keep.d365": "1 год",
+  "agentChat.keep.help":
+    "Более старые сообщения удаляются навсегда во всех вкладках этого проекта, в том числе в личных. Сводки остаются. Изменять это могут только владельцы проекта.",
+  "agentChat.keep.confirm":
+    "Хранить сообщения {limit}? Более старые сообщения будут удалены сейчас и навсегда во всех вкладках этого проекта.",
+  "agentChat.keep.apply": "Применить",
+  "agentChat.clear.own": "Удалить мою историю чата",
+  "agentChat.clear.shared": "Удалить общий чат проекта",
+  "agentChat.clear.ownConfirm":
+    "Удалить ваш чат с вашими агентами в этом проекте (вкладка «Все» и личные вкладки) и его сводки? Это нельзя отменить.",
+  "agentChat.clear.ownConfirmShared":
+    "Удалить ваши личные вкладки с агентами в этом проекте и их сводки? Вкладка «Все», открытая для всех, останется. Это нельзя отменить.",
+  "agentChat.clear.sharedConfirm":
+    "Удалить все сообщения вкладки «Все» для всех участников и агентов, а также её сводку? Личные вкладки останутся. Это нельзя отменить.",
+  "agentChat.clear.done": "История чата удалена.",
 } satisfies AgentChatMessages;

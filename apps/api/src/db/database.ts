@@ -332,6 +332,10 @@ export interface DB {
     agent_chat_summary_keeper: ColumnType<string | null, string | null | undefined, string | null>;
     /** The agent session that keeps it while the keeper is unavailable, or null (migration 0042). */
     agent_chat_summary_fallback: ColumnType<string | null, string | null | undefined, string | null>;
+    /** Days the agents chat's messages are kept, or null for good (migration 0048). */
+    agent_chat_keep_days: ColumnType<number | null, number | null | undefined, number | null>;
+    /** When a chat history of the project was last deleted, or null (migration 0048). */
+    agent_chat_cleared_at: ColumnType<Date | null, Date | null | undefined, Date | null>;
     /** Owners let the project's Viewers comment (db/migrations/0038_comment_status_mentions.sql). */
     viewers_comment: Generated<boolean>;
   };

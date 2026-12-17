@@ -63,4 +63,25 @@ export const agentChatId = {
   "agentChat.keeper.none": "Tidak ada",
   "agentChat.keeper.missing": "Belum ada agen ringkasan.",
   "agentChat.keeper.choose": "Pilih",
+  "agentChat.history.title": "Riwayat obrolan",
+  "agentChat.keep.label": "Simpan pesan selama",
+  "agentChat.keep.forever": "Selamanya",
+  "agentChat.keep.d30": "30 hari",
+  "agentChat.keep.d90": "90 hari",
+  "agentChat.keep.d180": "6 bulan",
+  "agentChat.keep.d365": "1 tahun",
+  "agentChat.keep.help":
+    "Pesan yang lebih lama dihapus permanen di setiap tab proyek ini, termasuk tab pribadi. Ringkasan tetap ada. Hanya Pemilik proyek yang mengubah ini.",
+  "agentChat.keep.confirm":
+    "Simpan pesan selama {limit}? Pesan yang lebih lama akan dihapus permanen sekarang di setiap tab proyek ini.",
+  "agentChat.keep.apply": "Terapkan",
+  "agentChat.clear.own": "Hapus riwayat obrolan saya",
+  "agentChat.clear.shared": "Hapus obrolan seluruh proyek",
+  "agentChat.clear.ownConfirm":
+    "Hapus obrolan Anda dengan agen Anda di proyek ini (tab Semua dan tab pribadi) beserta ringkasannya? Ini tidak dapat dibatalkan.",
+  "agentChat.clear.ownConfirmShared":
+    "Hapus tab pribadi Anda dengan agen Anda di proyek ini beserta ringkasannya? Tab Semua yang terbuka untuk semua orang tetap ada. Ini tidak dapat dibatalkan.",
+  "agentChat.clear.sharedConfirm":
+    "Hapus setiap pesan di tab Semua, untuk setiap anggota dan agen, beserta ringkasannya? Tab pribadi tetap ada. Ini tidak dapat dibatalkan.",
+  "agentChat.clear.done": "Riwayat obrolan dihapus.",
 } satisfies AgentChatMessages;

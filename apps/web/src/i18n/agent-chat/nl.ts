@@ -64,4 +64,25 @@ export const agentChatNl = {
   "agentChat.keeper.none": "Geen",
   "agentChat.keeper.missing": "Geen samenvattingsagent gekozen.",
   "agentChat.keeper.choose": "Kiezen",
+  "agentChat.history.title": "Chatgeschiedenis",
+  "agentChat.keep.label": "Berichten bewaren",
+  "agentChat.keep.forever": "Altijd",
+  "agentChat.keep.d30": "30 dagen",
+  "agentChat.keep.d90": "90 dagen",
+  "agentChat.keep.d180": "6 maanden",
+  "agentChat.keep.d365": "1 jaar",
+  "agentChat.keep.help":
+    "Oudere berichten worden definitief verwijderd in elk tabblad van dit project, ook in privé-tabbladen. Samenvattingen blijven. Alleen de eigenaren van het project wijzigen dit.",
+  "agentChat.keep.confirm":
+    "Berichten {limit} bewaren? Oudere berichten worden nu definitief verwijderd in elk tabblad van dit project.",
+  "agentChat.keep.apply": "Toepassen",
+  "agentChat.clear.own": "Mijn chatgeschiedenis verwijderen",
+  "agentChat.clear.shared": "Chat van het hele project verwijderen",
+  "agentChat.clear.ownConfirm":
+    "Je chat met je agents in dit project (tabblad Alle en privé-tabbladen) en de samenvattingen verwijderen? Dit kan niet ongedaan worden gemaakt.",
+  "agentChat.clear.ownConfirmShared":
+    "Je privé-tabbladen met je agents in dit project en hun samenvattingen verwijderen? Het tabblad Alle dat voor iedereen open is blijft. Dit kan niet ongedaan worden gemaakt.",
+  "agentChat.clear.sharedConfirm":
+    "Elk bericht van het tabblad Alle, voor elk lid en elke agent, en de samenvatting verwijderen? Privé-tabbladen blijven. Dit kan niet ongedaan worden gemaakt.",
+  "agentChat.clear.done": "Chatgeschiedenis verwijderd.",
 } satisfies AgentChatMessages;
