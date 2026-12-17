@@ -6,7 +6,7 @@ import {
   type MapMouseEvent,
   Marker,
 } from "maplibre-gl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import {
@@ -19,6 +19,7 @@ import {
 import { ObjectComments, useProjectComments } from "./Comments";
 import { useCommentFocus } from "./focus";
 import { MapToolButton, MapToolGroup } from "../../map/MapTools";
+import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
 
 /** Map layer ids of the comments placed on the map (layerStack `element:comments`). */
 export const MAP_COMMENT_LAYERS = ["cm-places", "cm-places-count"] as const;
@@ -112,6 +113,39 @@ function draftPinElement(label: string): HTMLElement {
   return el;
 }
 
+/** Space between a pin and its card, and between the card and the map's edges, px. */
+const CARD_GAP_PX = 18;
+const CARD_MARGIN_PX = 8;
+
+/**
+ * Purpose: where a pin's card goes on the map: beside the pin (after it, else before it), else under or over it,
+ * kept inside the map.
+ * Inputs: the pin on screen, the card's and the map's size (px).
+ * Output: the card's top-left corner (px from the map's top-left).
+ */
+export function cardPlace(
+  pin: { x: number; y: number },
+  card: { w: number; h: number },
+  view: { w: number; h: number },
+): { left: number; top: number } {
+  const m = CARD_MARGIN_PX;
+  const g = CARD_GAP_PX;
+  const fits = (left: number, top: number) =>
+    left >= m && top >= m && left + card.w <= view.w - m && top + card.h <= view.h - m;
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
+  const top = clamp(pin.y - 28, m, view.h - m - card.h);
+  const left = clamp(pin.x - card.w / 2, m, view.w - m - card.w);
+  const tries: [number, number][] = [
+    [pin.x + g, top],
+    [pin.x - g - card.w, top],
+    [left, pin.y + g],
+    [left, pin.y - g - card.h],
+  ];
+  for (const [l, t] of tries) if (fits(l, t)) return { left: l, top: t };
+  // Too small a map for the card beside the pin: under it, as far as the map lets it.
+  return { left, top: clamp(pin.y + g, m, view.h - m - card.h) };
+}
+
 /** What the card on the map shows: a placed object's threads, or a new pin being written. */
 type Card = { kind: "object"; type: CommentObjectType; id: string } | { kind: "new"; at: CommentPoint };
 
@@ -140,6 +174,7 @@ export function MapComments({
   const placed = useMemo(() => placedObjects(comments ?? []), [comments]);
   const [card, setCard] = useState<Card | null>(null);
   const [placing, setPlacing] = useState(false);
+  const hoverOwner = useCursorOwner();
 
   const data = useMemo(
     () => ({
@@ -202,8 +237,8 @@ export function MapComments({
       if (p && typeof p.type === "string" && typeof p.id === "string")
         setCard({ kind: "object", type: p.type as CommentObjectType, id: p.id });
     };
-    const enter = () => (map.getCanvas().style.cursor = "pointer");
-    const leave = () => (map.getCanvas().style.cursor = "");
+    const enter = () => setMapCursor(map, hoverOwner, "hover", MAP_CURSOR.pointer);
+    const leave = () => setMapCursor(map, hoverOwner, "hover", null);
     map.on("click", "cm-places", open);
     map.on("mouseenter", "cm-places", enter);
     map.on("mouseleave", "cm-places", leave);
@@ -211,14 +246,13 @@ export function MapComments({
       map.off("click", "cm-places", open);
       map.off("mouseenter", "cm-places", enter);
       map.off("mouseleave", "cm-places", leave);
+      leave();
     };
-  }, [map, visible, clickable, on]);
+  }, [map, visible, clickable, on, hoverOwner]);
 
   // Dropping a pin: the next tap on the map says where.
   useEffect(() => {
     if (!map || !placing) return;
-    const canvas = map.getCanvas();
-    canvas.style.cursor = "crosshair";
     const drop = (e: MapMouseEvent) => {
       setCard({ kind: "new", at: [e.lngLat.lng, e.lngLat.lat] });
       setPlacing(false);
@@ -229,9 +263,9 @@ export function MapComments({
     return () => {
       map.off("click", drop);
       window.removeEventListener("keydown", esc);
-      canvas.style.cursor = "";
     };
   }, [map, placing]);
+  useMapCursor(map, "pick", placing ? MAP_CURSOR.pin : null);
 
   // The pin being written stands on the map from the tap until its first comment is added, and can be dragged
   // to the exact place first.
@@ -264,6 +298,76 @@ export function MapComments({
     done(focus.n);
   }, [focus, done, on]);
 
+  // The card stands beside its pin and follows it as the map moves.
+  const cardAt =
+    card?.kind === "new"
+      ? card.at
+      : card
+        ? (placed.find((o) => o.type === card.type && o.id === card.id)?.at ?? null)
+        : null;
+  const cardRef = useRef<HTMLElement | null>(null);
+  const [cardPos, setCardPos] = useState<{ left: number; top: number } | null>(null);
+  const [cardWidth, setCardWidth] = useState<number | undefined>(undefined);
+  const placeCard = useCallback(() => {
+    const el = cardRef.current;
+    const box = map?.getContainer?.()?.getBoundingClientRect?.();
+    if (!map || !el || !cardAt || !box || !box.width || !map.project) return setCardPos(null);
+    const w = Math.min(352, box.width - 2 * CARD_MARGIN_PX);
+    const p = map.project(cardAt);
+    const at = cardPlace({ x: p.x, y: p.y }, { w, h: el.offsetHeight }, { w: box.width, h: box.height });
+    // The card is placed from the box it sits in (under the map's own corner).
+    const base = el.offsetParent?.getBoundingClientRect?.() ?? { left: 0, top: 0 };
+    setCardWidth(w);
+    setCardPos({ left: box.left - base.left + at.left, top: box.top - base.top + at.top });
+  }, [map, cardAt]);
+  useLayoutEffect(() => {
+    if (!map || !cardAt) return;
+    placeCard();
+    const el = cardRef.current;
+    const seen = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => placeCard()) : null;
+    if (el) seen?.observe(el);
+    map.on("move", placeCard);
+    map.on("resize", placeCard);
+    window.addEventListener("resize", placeCard);
+    return () => {
+      seen?.disconnect();
+      map.off("move", placeCard);
+      map.off("resize", placeCard);
+      window.removeEventListener("resize", placeCard);
+    };
+  }, [map, cardAt, placeCard]);
+
+  // The card closes with Escape, or a tap on the map away from it (not while a comment is half written there).
+  const cardShown = !!card;
+  useEffect(() => {
+    if (!cardShown) return;
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented) setCard(null);
+    };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [cardShown]);
+  useEffect(() => {
+    if (!map || !cardShown || placing) return;
+    const away = (e: MapMouseEvent & { features?: unknown[] }) => {
+      // A tap on another marker opens that one instead.
+      const onMarker =
+        (e.features?.length ?? 0) > 0 ||
+        (map.getLayer("cm-places") && e.point && map.queryRenderedFeatures
+          ? map.queryRenderedFeatures(e.point, { layers: ["cm-places"] }).length > 0
+          : false);
+      if (onMarker) return;
+      const typing = [...(cardRef.current?.querySelectorAll("textarea") ?? [])].some(
+        (x) => x.value.trim() !== "",
+      );
+      if (!typing) setCard(null);
+    };
+    map.on("click", away);
+    return () => {
+      map.off("click", away);
+    };
+  }, [map, cardShown, placing]);
+
   if (!ctx) return null;
   const shown = card?.kind === "object" ? placed.find((o) => o.type === card.type && o.id === card.id) : null;
   // A pin whose threads were all deleted or archived leaves the map, and its card closes.
@@ -278,11 +382,18 @@ export function MapComments({
         : "";
 
   return (
-    <div className="pointer-events-none absolute start-2 bottom-9 z-10 flex w-[min(22rem,calc(100%-1rem))] flex-col items-start gap-2">
+    <>
       {cardOpen && (
         <section
+          ref={cardRef}
           aria-label={title}
-          className="pointer-events-auto flex max-h-[50vh] w-full flex-col gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-lg"
+          data-testid="comment-card"
+          style={
+            cardPos
+              ? { left: cardPos.left, top: cardPos.top, right: "auto", bottom: "auto", width: cardWidth }
+              : undefined
+          }
+          className="pointer-events-auto absolute start-2 bottom-9 z-20 flex max-h-[50vh] w-[min(22rem,calc(100%-1rem))] flex-col gap-1 overflow-y-auto rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-lg"
         >
           <div className="flex items-start gap-2">
             <div className="min-w-0 flex-1">
@@ -330,6 +441,6 @@ export function MapComments({
           />
         </MapToolGroup>
       )}
-    </div>
+    </>
   );
 }

@@ -77,6 +77,7 @@ import { approachesOf } from "../signal-plan/inputs";
 import type { SignalCorridor } from "../signal-plan/types";
 import { bearingOf, CountForm } from "../traffic-counts/CountPanel";
 import type { TrafficCountsDoc } from "../traffic-counts/types";
+import { MAP_CURSOR, setMapCursor, useCursorOwner } from "../../map/mapCursor";
 
 const NO_COUNTS: TrafficCountsDoc = { counts: [] };
 
@@ -219,6 +220,7 @@ export function StreetSetupEditor({
   // The signal corridor whose panel is open.
   const [openCorridor, setOpenCorridor] = useState<string | null>(null);
   const corridor = corridors.find((c) => c.id === openCorridor) ?? null;
+  const hoverOwner = useCursorOwner();
   const { t, tn } = useI18n();
 
   // The streets on screen, drawn as every map tab draws them (features/street-layout), with the setups as they
@@ -326,16 +328,17 @@ export function StreetSetupEditor({
     };
     // A hand points at what a click selects, instead of the map's grab hand.
     const onMove = (ev: MapMouseEvent) => {
-      map.getCanvas().style.cursor = junctionHit(ev.point) || streetHit(ev.point) !== null ? "pointer" : "";
+      const over = junctionHit(ev.point) || streetHit(ev.point) !== null;
+      setMapCursor(map, hoverOwner, "hover", over ? MAP_CURSOR.pointer : null);
     };
     map.on("click", onClick);
     map.on("mousemove", onMove);
     return () => {
       map.off("click", onClick);
       map.off("mousemove", onMove);
-      map.getCanvas().style.cursor = "";
+      setMapCursor(map, hoverOwner, "hover", null);
     };
-  }, [map, active]);
+  }, [map, active, hoverOwner]);
 
   const setupOf = (way: number) => setups.find((s) => s.way === way);
   // A change that would send saved bus lines round a street waits here until the planner confirms it.

@@ -5,6 +5,7 @@ import { useI18n } from "../../i18n/i18n";
 import { HIT_LAYERS, ISSUE_LAYERS } from "./mapLayers";
 import { COLORS } from "./modes";
 import type { IssueView } from "./types";
+import { MAP_CURSOR, setMapCursor, useCursorOwner } from "../../map/mapCursor";
 
 /**
  * Purpose: what the error and warning markers under a click on the map are about, in a small window next to
@@ -100,16 +101,17 @@ export function IssuePopover({
  * Inputs: the map, and whether Select and move is the tool.
  */
 export function useSelectCursor(map: MapLibreMap | null, on: boolean) {
+  const owner = useCursorOwner();
   useEffect(() => {
     if (!map || !on) return;
-    const canvas = map.getCanvas();
+    const show = (c: string | null) => setMapCursor(map, owner, "hover", c);
     let frame = 0;
     let last: { x: number; y: number } | null = null;
     const look = () => {
       frame = 0;
       if (!last) return;
       if (map.isMoving()) {
-        canvas.style.cursor = "";
+        show(null);
         return;
       }
       const layers = [...ISSUE_LAYERS, ...HIT_LAYERS].filter((l) => map.getLayer(l));
@@ -122,7 +124,7 @@ export function useSelectCursor(map: MapLibreMap | null, on: boolean) {
           ],
           { layers },
         ).length > 0;
-      canvas.style.cursor = hit ? "pointer" : "";
+      show(hit ? MAP_CURSOR.pointer : null);
     };
     const onMove = (ev: { point: { x: number; y: number } }) => {
       last = ev.point;
@@ -130,7 +132,7 @@ export function useSelectCursor(map: MapLibreMap | null, on: boolean) {
     };
     const onOut = () => {
       last = null;
-      canvas.style.cursor = "";
+      show(null);
     };
     map.on("mousemove", onMove);
     map.on("mouseout", onOut);
@@ -140,7 +142,7 @@ export function useSelectCursor(map: MapLibreMap | null, on: boolean) {
       map.off("mouseout", onOut);
       map.off("dragstart", onOut);
       cancelAnimationFrame(frame);
-      canvas.style.cursor = "";
+      show(null);
     };
-  }, [map, on]);
+  }, [map, on, owner]);
 }

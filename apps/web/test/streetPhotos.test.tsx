@@ -6,6 +6,7 @@ vi.mock("maplibre-gl", () => ({ Marker: undefined }));
 
 import { DEFAULT_BASEMAP } from "../src/map/basemaps";
 import { MapControls } from "../src/map/MapControls";
+import { MAP_CURSOR } from "../src/map/mapCursor";
 import {
   loadStreetPhotoSources,
   photoUrl,
@@ -130,7 +131,7 @@ describe("Street photos panel", () => {
       type: "vector",
       tiles: ["https://api.panoramax.xyz/api/map/{z}/{x}/{y}.mvt"],
     });
-    expect(canvas.style.cursor).toBe("crosshair");
+    expect(canvas.style.cursor).toBe(MAP_CURSOR.pin);
     expect(screen.getByText(/Click a point on the map/)).toBeTruthy();
 
     fireEvent.pointerDown(canvas, { clientX: 10, clientY: 20 });

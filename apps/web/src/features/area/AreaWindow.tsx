@@ -27,6 +27,7 @@ import {
 } from "./api";
 import { engineErrorText } from "../../i18n/engine";
 import { benefitsApi, type OsmArea } from "../benefits/data";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 /** The OpenStreetMap regions that contain a point, smallest first (the GIS tab's region import uses the same). */
 type OsmAreasAt = (at: LonLat) => Promise<OsmArea[]>;
@@ -288,10 +289,9 @@ export function AreaWindow({
   useEffect(() => {
     if (map) setData(map, DRAFT, draftFeatures(draft));
   }, [map, draft]);
+  useMapCursor(map, "tool", tool === "draw" ? MAP_CURSOR.draw : tool === "osm" ? MAP_CURSOR.aim : null);
   useEffect(() => {
     if (!map) return;
-    const canvas = map.getCanvas?.();
-    if (canvas) canvas.style.cursor = tool === "select" ? "" : "crosshair";
     if (tool === "select") map.doubleClickZoom?.disable();
     else map.doubleClickZoom?.enable();
   }, [map, tool]);

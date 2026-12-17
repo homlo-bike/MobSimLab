@@ -30,6 +30,7 @@ import {
 import { engineErrorText } from "../../i18n/engine";
 import { withUnit } from "../../i18n/units";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 type View = "trip" | "range" | "savings";
 type Pick = "start" | "destination" | null;
@@ -275,10 +276,7 @@ export function CargoBikeTab({
       map.off("click", onClick);
     };
   }, [map]);
-  useEffect(() => {
-    const canvas = map?.getCanvas?.();
-    if (canvas) canvas.style.cursor = picking ? "crosshair" : "";
-  }, [map, picking]);
+  useMapCursor(map, "pick", picking ? MAP_CURSOR.pin : null);
 
   // Draggable start (S) and destination (D) markers.
   const markers = useRef<{ start?: Marker; destination?: Marker }>({});

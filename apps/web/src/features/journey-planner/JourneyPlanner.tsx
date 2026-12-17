@@ -58,6 +58,7 @@ import { distanceKm } from "../../map/geo";
 import { LIBRARY_SAME_NAME_M } from "../../workspace/preferences";
 import { shortTrips } from "./shortTrips";
 import { ConsoleLine } from "../../shell/messageConsole";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 const NO_STREET_LINES: readonly StreetLineInput[] = [];
 
@@ -576,11 +577,7 @@ export function JourneyPlanner({
       map.off("click", onClick);
     };
   }, [map, b]);
-  useEffect(() => {
-    if (!map) return;
-    const canvas = map.getCanvas?.();
-    if (canvas) canvas.style.cursor = picking && !done ? "crosshair" : "";
-  }, [map, picking, done]);
+  useMapCursor(map, "pick", picking && !done ? MAP_CURSOR.pin : null);
 
   // Draggable A and B markers.
   const markers = useRef<{ a?: Marker; b?: Marker }>({});

@@ -37,6 +37,7 @@ import {
 } from "./waterSurroundings";
 import { engineErrorText } from "../i18n/engine";
 import { MapToolButton, MapToolGroup } from "../map/MapTools";
+import { MAP_CURSOR, useMapCursor } from "../map/mapCursor";
 
 const PREFIX = "water";
 
@@ -129,6 +130,7 @@ export function WaterRouteEditor({
     initial ? { ...emptyDoc(tool), ...initial } : loadLocal(storageKey, emptyDoc(tool)),
   );
   const [mode, setMode] = useState<Tool>("pier");
+  useMapCursor(map, "tool", mode === "pier" ? MAP_CURSOR.pin : MAP_CURSOR.draw);
   const [leg, setLeg] = useState<number | null>(null);
   // The pier whose settings show in the panel; the others are one line each.
   const [pier, setPierShown] = useState<number | null>(null);
