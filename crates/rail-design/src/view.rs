@@ -30,7 +30,7 @@ pub struct ViewCache {
     /// The projection the coordinates were worked out with; another one starts again.
     proj: Option<crate::proj::LocalTm>,
     /// GeoJSON coordinates text by the fingerprint of the points, and the build that last used it.
-    coords: HashMap<(u64, u64), (Box<str>, u32)>,
+    coords: HashMap<(u64, u64), (std::rc::Rc<str>, u32)>,
     /// Number of the build under way.
     build: u32,
 }
@@ -48,26 +48,40 @@ impl ViewCache {
     }
 }
 
-/// Purpose: fingerprint of points and how they are drawn (128 bits, so that two different lines
-/// sharing one is not a practical concern).
-fn fingerprint(pts: &[P2], kind: u64) -> (u64, u64) {
-    let (mut a, mut b) = (
-        0x9e37_79b9_7f4a_7c15_u64 ^ kind,
-        0xc2b2_ae3d_27d4_eb4f_u64 ^ kind,
-    );
-    let mut add = |x: u64| {
-        a = (a.rotate_left(5) ^ x).wrapping_mul(0x517c_c1b7_2722_0a95);
+/// A fingerprint under way (see [`fingerprint`]).
+struct Fingerprint(u64, u64);
+
+impl Fingerprint {
+    fn new(kind: u64) -> Self {
+        Self(
+            0x9e37_79b9_7f4a_7c15_u64 ^ kind,
+            0xc2b2_ae3d_27d4_eb4f_u64 ^ kind,
+        )
+    }
+    fn add(&mut self, x: u64) {
+        self.0 = (self.0.rotate_left(5) ^ x).wrapping_mul(0x517c_c1b7_2722_0a95);
         let mut y = x ^ (x >> 33);
         y = y.wrapping_mul(0xff51_afd7_ed55_8ccd);
         y ^= y >> 29;
-        b = (b ^ y).wrapping_mul(0x9e37_79b9_7f4a_7c15).rotate_left(27);
-    };
-    add(pts.len() as u64);
-    for p in pts {
-        add(p.x.to_bits());
-        add(p.y.to_bits());
+        self.1 = (self.1 ^ y)
+            .wrapping_mul(0x9e37_79b9_7f4a_7c15)
+            .rotate_left(27);
     }
-    (a, b)
+    fn add_p(&mut self, p: P2) {
+        self.add(p.x.to_bits());
+        self.add(p.y.to_bits());
+    }
+}
+
+/// Purpose: fingerprint of points and how they are drawn (128 bits, so that two different lines
+/// sharing one is not a practical concern).
+fn fingerprint(pts: &[P2], kind: u64) -> (u64, u64) {
+    let mut f = Fingerprint::new(kind);
+    f.add(pts.len() as u64);
+    for p in pts {
+        f.add_p(*p);
+    }
+    (f.0, f.1)
 }
 
 /// Purpose: write a number as JSON (null when it is not finite), as `serde_json` does.
@@ -84,6 +98,11 @@ fn write_number(out: &mut String, v: f64) {
 /// 0 and 1).
 const CENTRE_KIND: u64 = 2;
 const LINES_KIND: u64 = 3;
+/// Fingerprint kinds of a line and a band beside a track's samples (see [`Layers::offset_text`]).
+const OFFSET_KIND: u64 = 4;
+const BAND_KIND: u64 = 5;
+/// Fingerprint kind of a track's centre samples (see [`Layers::track_centre_text`]).
+const TRACK_CENTRE_KIND: u64 = 6;
 
 struct Layers<'a> {
     proj: crate::proj::LocalTm,
@@ -108,6 +127,10 @@ impl Layers<'_> {
     }
     /// Purpose: add a feature to a layer. `coordinates` is its GeoJSON coordinates as JSON text.
     fn push(&mut self, layer: &str, kind: &str, coordinates: &str, props: &Value) {
+        self.push_text(layer, kind, coordinates, &props.to_string());
+    }
+    /// Purpose: [`Layers::push`] with the properties already written as JSON text.
+    fn push_text(&mut self, layer: &str, kind: &str, coordinates: &str, props: &str) {
         let fc = match self.out.get_mut(layer) {
             Some(fc) => fc,
             None => self.out.entry(layer.to_string()).or_default(),
@@ -121,12 +144,12 @@ impl Layers<'_> {
         fc.push_str(",\"type\":\"");
         fc.push_str(kind);
         fc.push_str("\"},\"properties\":");
-        fc.push_str(&props.to_string());
+        fc.push_str(props);
         fc.push_str(",\"type\":\"Feature\"}");
     }
     /// Purpose: the coordinates text of a line or a polygon's ring, from the cache when these
     /// points were drawn in the last build.
-    fn coordinates(&mut self, pts: &[P2], tol: f64, ring: bool) -> Box<str> {
+    fn coordinates(&mut self, pts: &[P2], tol: f64, ring: bool) -> std::rc::Rc<str> {
         let key = fingerprint(pts, u64::from(ring));
         let build = self.cache.build;
         if let Some(c) = self.cache.coords.get_mut(&key) {
@@ -149,13 +172,13 @@ impl Layers<'_> {
             c.push(']');
         }
         c.push(']');
-        let c: Box<str> = c.into();
+        let c: std::rc::Rc<str> = c.into();
         self.cache.coords.insert(key, (c.clone(), build));
         c
     }
     /// Purpose: a track's centre line as JSON `[[lon, lat], ...]` text, from the cache when the
     /// same points were written in the build before.
-    fn centre_text(&mut self, pts: &[P2]) -> Box<str> {
+    fn centre_text(&mut self, pts: &[P2]) -> std::rc::Rc<str> {
         let key = fingerprint(pts, CENTRE_KIND);
         let build = self.cache.build;
         if let Some(c) = self.cache.coords.get_mut(&key) {
@@ -171,22 +194,54 @@ impl Layers<'_> {
             self.write_ll(&mut c, *p);
         }
         c.push(']');
-        let c: Box<str> = c.into();
+        let c: std::rc::Rc<str> = c.into();
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: [`Layers::centre_text`] of a track's centre line from 0 to `length` m, at most about
+    /// 400 points, from the cache when the same samples were drawn in the build before: they are then
+    /// not cut and thinned out again.
+    fn track_centre_text(&mut self, centre: &[Sample], length: f64) -> std::rc::Rc<str> {
+        let mut f = Fingerprint::new(TRACK_CENTRE_KIND);
+        f.add(centre.len() as u64);
+        f.add(length.to_bits());
+        for q in centre {
+            f.add_p(q.p);
+            f.add(q.h.to_bits());
+            f.add(q.k.to_bits());
+            f.add(q.s.to_bits());
+        }
+        let key = (f.0, f.1);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let c = self.centre_text(
+            &slice(centre, 0.0, length)
+                .iter()
+                .step_by((centre.len() / 400).max(1))
+                .map(|q| q.p)
+                .collect::<Vec<_>>(),
+        );
         self.cache.coords.insert(key, (c.clone(), build));
         c
     }
     /// Purpose: a double track's lines as JSON `[[[lon, lat, s], ...], ...]` text (at most about 400
     /// points a line, and its last one; chainage on the centre line, m, to 0.1 m), from the cache
     /// when the same samples were written in the build before.
-    fn lines_text(&mut self, lines: &[Vec<Sample>]) -> Box<str> {
-        let pts: Vec<P2> = lines
-            .iter()
-            .flat_map(|l| {
-                std::iter::once(P2::new(l.len() as f64, f64::NAN))
-                    .chain(l.iter().flat_map(|q| [q.p, P2::new(q.s, 0.0)]))
-            })
-            .collect();
-        let key = fingerprint(&pts, LINES_KIND);
+    fn lines_text(&mut self, lines: &[Vec<Sample>]) -> std::rc::Rc<str> {
+        // The fingerprint of each line's length and its points and chainages, without gathering them first.
+        let mut f = Fingerprint::new(LINES_KIND);
+        f.add(lines.iter().map(|l| 1 + 2 * l.len()).sum::<usize>() as u64);
+        for l in lines {
+            f.add_p(P2::new(l.len() as f64, f64::NAN));
+            for q in l {
+                f.add_p(q.p);
+                f.add_p(P2::new(q.s, 0.0));
+            }
+        }
+        let key = (f.0, f.1);
         let build = self.cache.build;
         if let Some(c) = self.cache.coords.get_mut(&key) {
             c.1 = build;
@@ -213,7 +268,7 @@ impl Layers<'_> {
             c.push(']');
         }
         c.push(']');
-        let c: Box<str> = c.into();
+        let c: std::rc::Rc<str> = c.into();
         self.cache.coords.insert(key, (c.clone(), build));
         c
     }
@@ -229,6 +284,60 @@ impl Layers<'_> {
             return;
         }
         let c = self.coordinates(ring, MAP_TOLERANCE_M, true);
+        self.push(layer, "Polygon", &c, &props);
+    }
+    /// Purpose: the coordinates text of a line beside the samples `pts`, `o(sample)` metres to the
+    /// left, or with `band` of the outline `o(sample)` metres to each side (see [`band`]), from the
+    /// cache when the same samples and distances were drawn in the build before: the points beside a
+    /// track are then not worked out again (most of redrawing a large network after one edit went
+    /// into the rails, beds and walls of the tracks that had not changed: Syria test).
+    fn offset_text(
+        &mut self,
+        pts: &[Sample],
+        o: impl Fn(&Sample) -> f64,
+        band_of: bool,
+    ) -> std::rc::Rc<str> {
+        let mut f = Fingerprint::new(if band_of { BAND_KIND } else { OFFSET_KIND });
+        f.add(pts.len() as u64);
+        for q in pts {
+            f.add_p(q.p);
+            f.add(q.h.to_bits());
+            f.add(o(q).to_bits());
+        }
+        let key = (f.0, f.1);
+        let build = self.cache.build;
+        if let Some(c) = self.cache.coords.get_mut(&key) {
+            c.1 = build;
+            return c.0.clone();
+        }
+        let c = if band_of {
+            self.coordinates(&band(pts, o), MAP_TOLERANCE_M, true)
+        } else {
+            self.coordinates(&offset_line(pts, |q| o(q)), MAP_TOLERANCE_M, false)
+        };
+        self.cache.coords.insert(key, (c.clone(), build));
+        c
+    }
+    /// Purpose: [`Layers::line`] of the line `o(sample)` metres left of the samples `pts`.
+    fn offset_line(
+        &mut self,
+        layer: &str,
+        pts: &[Sample],
+        o: impl Fn(&Sample) -> f64,
+        props: Value,
+    ) {
+        if pts.len() < 2 {
+            return;
+        }
+        let c = self.offset_text(pts, o, false);
+        self.push(layer, "LineString", &c, &props);
+    }
+    /// Purpose: [`Layers::polygon`] of the band `half(sample)` metres each side of the samples `pts`.
+    fn band(&mut self, layer: &str, pts: &[Sample], half: impl Fn(&Sample) -> f64, props: Value) {
+        if 2 * pts.len() < 3 {
+            return;
+        }
+        let c = self.offset_text(pts, half, true);
         self.push(layer, "Polygon", &c, &props);
     }
     fn point(&mut self, layer: &str, p: P2, props: Value) {
@@ -276,8 +385,8 @@ fn simplify_within(pts: &[P2], tol: f64) -> Vec<P2> {
     out
 }
 
-fn offset_line(pts: &[Sample], o: f64) -> Vec<P2> {
-    pts.iter().map(|q| q.offset(o)).collect()
+fn offset_line(pts: &[Sample], o: impl Fn(&Sample) -> f64) -> Vec<P2> {
+    pts.iter().map(|q| q.offset(o(q))).collect()
 }
 
 /// Band polygon round a centre line, `half(sample)` metres each side.
@@ -500,7 +609,8 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         );
     }
 
-    let mut grid = Grid::new(25.0);
+    // Coarse cells: only the masts ask, a few metres round each, and each cell made is an allocation.
+    let mut grid = Grid::new(100.0);
     for g in &dz.tracks {
         for l in &g.lines {
             grid.add(g.id, l);
@@ -545,75 +655,75 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             };
             match lvl {
                 Some(l) if l.underground() => {
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, half),
+                        &centre,
+                        half,
                         props(json!({"kind": "tunnel", "deep": l == Level::Underground2})),
                     );
                     for sg in [1.0, -1.0] {
-                        let e: Vec<P2> = centre
-                            .iter()
-                            .map(|q| q.offset(sg * (half(q) + 0.3)))
-                            .collect();
-                        ly.line(
+                        ly.offset_line(
                             "edges",
-                            &e,
+                            &centre,
+                            |q| sg * (half(q) + 0.3),
                             props(json!({"kind": "tunnel_wall", "deep": l == Level::Underground2})),
                         );
                     }
                 }
                 Some(l) if l.elevated() => {
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, half),
+                        &centre,
+                        half,
                         props(json!({"kind": "deck", "deep": l == Level::Elevated2})),
                     );
                     for sg in [1.0, -1.0] {
-                        let e: Vec<P2> = centre.iter().map(|q| q.offset(sg * half(q))).collect();
-                        ly.line(
+                        ly.offset_line(
                             "edges",
-                            &e,
+                            &centre,
+                            |q| sg * half(q),
                             props(json!({"kind": "deck_edge", "deep": l == Level::Elevated2})),
                         );
                     }
                 }
                 Some(Level::Cutting) => {
                     // An open cutting: the trench with its walls, the track bed in it.
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, |q| half(q) + 0.3),
+                        &centre,
+                        |q| half(q) + 0.3,
                         props(json!({"kind": "cutting"})),
                     );
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, |q| half(q) - 0.4),
+                        &centre,
+                        |q| half(q) - 0.4,
                         props(json!({"kind": "ballast"})),
                     );
                     for sg in [1.0, -1.0] {
-                        let e: Vec<P2> = centre
-                            .iter()
-                            .map(|q| q.offset(sg * (half(q) + 0.3)))
-                            .collect();
-                        ly.line(
+                        ly.offset_line(
                             "edges",
-                            &e,
+                            &centre,
+                            |q| sg * (half(q) + 0.3),
                             props(json!({"kind": "cutting_edge", "deep": false})),
                         );
                     }
                 }
                 Some(_) => {
                     let kind = if embedded { "paving" } else { "ballast" };
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, |q| half(q) - 0.4),
+                        &centre,
+                        |q| half(q) - 0.4,
                         props(json!({"kind": kind})),
                     );
                 }
                 None => {
                     let r = &g.ramps[z.ramp.unwrap_or(0)];
-                    ly.polygon(
+                    ly.band(
                         "structures",
-                        &band(&centre, half),
+                        &centre,
+                        half,
                         props(json!({"kind": "ramp", "underground": underground})),
                     );
                     // A ramp into an open cutting runs between cutting walls, not on a deck.
@@ -626,8 +736,12 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                         "deck_edge"
                     };
                     for sg in [1.0, -1.0] {
-                        let e: Vec<P2> = centre.iter().map(|q| q.offset(sg * half(q))).collect();
-                        ly.line("edges", &e, props(json!({"kind": edge, "deep": false})));
+                        ly.offset_line(
+                            "edges",
+                            &centre,
+                            |q| sg * half(q),
+                            props(json!({"kind": edge, "deep": false})),
+                        );
                     }
                     // Portal or abutment across the deep (or high) end; none where a cutting meets the street.
                     let deep_start = r.from.height_m(p).abs() >= r.to.height_m(p).abs();
@@ -708,6 +822,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         if overhead {
             let span = p.ocl_span_m.max(10.0);
             let mut s = span / 2.0;
+            let mut mast_props: Option<(u8, String, String)> = None;
             while s < g.length {
                 let open = g.level_at(s).is_some_and(|l| !l.underground());
                 if open {
@@ -725,13 +840,24 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                         if blocked {
                             continue;
                         }
+                        // The properties written once for each level along the track: a long
+                        // electrified network has tens of thousands of masts.
                         let z = g.order_at(s);
-                        ly.point("masts", mast, json!({"kind": "mast", "z": z, "ref": g.id}));
-                        ly.line(
-                            "masts",
-                            &[mast, q.offset(sg * e)],
-                            json!({"kind": "cantilever", "z": z, "ref": g.id}),
-                        );
+                        if mast_props.as_ref().is_none_or(|m| m.0 != z) {
+                            mast_props = Some((
+                                z,
+                                json!({"kind": "mast", "z": z, "ref": g.id}).to_string(),
+                                json!({"kind": "cantilever", "z": z, "ref": g.id}).to_string(),
+                            ));
+                        }
+                        let Some((_, mp, cp)) = mast_props.as_ref() else {
+                            continue;
+                        };
+                        let mut at = String::with_capacity(32);
+                        ly.write_ll(&mut at, mast);
+                        ly.push_text("masts", "Point", &at, mp);
+                        let arm = ly.coordinates(&[mast, q.offset(sg * e)], MAP_TOLERANCE_M, false);
+                        ly.push_text("masts", "LineString", &arm, cp);
                     }
                 }
                 s += span;
@@ -763,16 +889,18 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 } else {
                     "deck"
                 };
-                ly.polygon(
+                ly.band(
                     "structures",
-                    &band(path, |_| half_w),
+                    path,
+                    |_| half_w,
                     json!({"kind": kind, "z": z, "ref": sw.id, "deep": false}),
                 );
             } else {
                 let kind = if embedded { "paving" } else { "ballast" };
-                ly.polygon(
+                ly.band(
                     "structures",
-                    &band(path, |_| half_w - 0.4),
+                    path,
+                    |_| half_w - 0.4,
                     json!({"kind": kind, "z": z, "ref": sw.id}),
                 );
             }
@@ -897,7 +1025,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         for side in [-1.0, 1.0] {
             ly.line(
                 "street_running",
-                &offset_line(&pts, side * r.tram_lane_m / 2.0),
+                &offset_line(&pts, |_| side * r.tram_lane_m / 2.0),
                 json!({"kind": kind, "z": z, "ref": r.track, "id": r.id}),
             );
         }
@@ -994,8 +1122,8 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         ly.line("tracks", &centre, props.clone());
         let mut rp = props.clone();
         rp["kind"] = json!("rail");
-        ly.line("rails", &offset_line(pts, gauge / 2.0), rp.clone());
-        ly.line("rails", &offset_line(pts, -gauge / 2.0), rp);
+        ly.offset_line("rails", pts, |_| gauge / 2.0, rp.clone());
+        ly.offset_line("rails", pts, |_| -gauge / 2.0, rp);
         let underground = props["underground"].as_bool().unwrap_or(false);
         let z = props["z"].clone();
         let r = props["ref"].clone();
@@ -1176,13 +1304,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
         .tracks
         .iter()
         .map(|g| {
-            let centre = ly.centre_text(
-                &slice(&g.centre, 0.0, g.length)
-                    .iter()
-                    .step_by((g.centre.len() / 400).max(1))
-                    .map(|q| q.p)
-                    .collect::<Vec<_>>(),
-            );
+            let centre = ly.track_centre_text(&g.centre, g.length);
             let lines = if g.ntracks == 2 {
                 ly.lines_text(&g.lines)
             } else {
@@ -1524,6 +1646,28 @@ mod tests {
     use crate::design::build;
     use crate::params::RailMode;
     use crate::sample::sample;
+
+    #[test]
+    fn a_view_drawn_with_the_cache_of_the_build_before_is_the_view_drawn_anew() {
+        for mode in [RailMode::Tram, RailMode::RegionalRail, RailMode::Metro] {
+            let mut net = sample(mode, 7.0, 50.9);
+            let mut cache = ViewCache::default();
+            let before = view_json(&build(&net, None), &mut cache);
+            assert_eq!(before, view_json(&build(&net, None), &mut cache));
+            // One track moved: the others are drawn from the cache, this one anew.
+            let t = net
+                .tracks
+                .iter_mut()
+                .find(|t| !t.points.is_empty())
+                .unwrap();
+            t.points[0].x += 3.0;
+            t.points[0].y -= 2.0;
+            let dz = build(&net, None);
+            let warm = view_json(&dz, &mut cache);
+            assert_ne!(warm, before);
+            assert_eq!(warm, view_json(&dz, &mut ViewCache::default()), "{mode:?}");
+        }
+    }
 
     #[test]
     fn an_abandoned_track_is_drawn_on_its_own_layer_with_its_handles() {
