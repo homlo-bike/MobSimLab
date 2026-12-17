@@ -162,11 +162,12 @@ export class MslabContentsService {
       else add("elevation", num(r.bytes), num(r.n), iso(r.at), DEM_SOURCES[r.method] ?? "Copernicus GLO-30");
 
     // Street tiles and heights the tools fetched live, held once for the instance.
+    // Sizes and dates kept on the project's own pointers (0047): no join with every copy it used.
     const shared = await sql<{ kind: string; bytes: string; n: string; at: Date | null }>`
-      SELECT s.kind, sum(octet_length(s.body)) AS bytes, count(*) AS n, max(s.data_date) AS at
-      FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
-      WHERE u.project_id = ${id}
-      GROUP BY s.kind`.execute(this.db);
+      SELECT kind, coalesce(sum(bytes), 0) AS bytes, count(*) AS n, max(data_date) AS at
+      FROM project.data_use
+      WHERE project_id = ${id}
+      GROUP BY kind`.execute(this.db);
     for (const r of shared.rows)
       add(
         r.kind === "osm" ? "liveTiles" : "elevation",

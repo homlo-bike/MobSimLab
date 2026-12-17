@@ -6,8 +6,11 @@ import { geodataSettings } from "./settings";
 /** The kinds a project points at (`project.data_use`). */
 export type ProjectSharedKind = "osm" | "height";
 
-/** Most keys read or written in one statement. */
-const BATCH = 500;
+/**
+ * Most keys read or written in one statement, sent as arrays: a tile of a national railway's terrain is up
+ * to 20,000 heights, and 500 at a time took about 160 statements and 1.6 s in the database (Syria, 17 Dec).
+ */
+const ARRAY_BATCH = 20_000;
 
 /** How often, at most, copies no project uses any more are removed. */
 const SWEEP_MS = 60 * 60 * 1000;
@@ -51,14 +54,14 @@ export class SharedDataStore {
     const out = new Map<string, string>();
     if (!this.db || keys.length === 0) return out;
     try {
-      for (let i = 0; i < keys.length; i += BATCH) {
+      for (let i = 0; i < keys.length; i += ARRAY_BATCH) {
         const rows = await this.db
           .selectFrom("project.data_use as u")
           .innerJoin("geo.shared_data as s", "s.id", "u.shared_id")
           .select(["u.key", "s.body"])
           .where("u.project_id", "=", projectId)
           .where("u.kind", "=", kind)
-          .where("u.key", "in", keys.slice(i, i + BATCH))
+          .where("u.key", "=", anyOf(keys.slice(i, i + ARRAY_BATCH)))
           .execute();
         for (const r of rows) out.set(r.key, r.body.toString("utf8"));
       }
@@ -80,13 +83,13 @@ export class SharedDataStore {
     const out = new Map<string, string>();
     if (!this.db || keys.length === 0) return out;
     try {
-      for (let i = 0; i < keys.length; i += BATCH) {
+      for (let i = 0; i < keys.length; i += ARRAY_BATCH) {
         let q = this.db
           .selectFrom("geo.shared_data")
           .select(["id", "key", "body"])
           .distinctOn("key")
           .where("kind", "=", kind)
-          .where("key", "in", keys.slice(i, i + BATCH))
+          .where("key", "=", anyOf(keys.slice(i, i + ARRAY_BATCH)))
           .orderBy("key")
           .orderBy("data_date", "desc");
         if (kind === "osm") q = q.where("data_date", ">=", new Date(Date.now() - this.osmDays * 86_400_000));
@@ -114,18 +117,17 @@ export class SharedDataStore {
     if (!this.db || entries.length === 0) return;
     const unique = [...new Map(entries).entries()];
     try {
-      for (let i = 0; i < unique.length; i += BATCH) {
-        const rows = await this.db
-          .insertInto("geo.shared_data")
-          .values(
-            unique.slice(i, i + BATCH).map(([key, body]) => ({ kind, key, body: Buffer.from(body, "utf8") })),
-          )
-          .returning(["id", "key"])
-          .execute();
+      for (let i = 0; i < unique.length; i += ARRAY_BATCH) {
+        const part = unique.slice(i, i + ARRAY_BATCH);
+        const rows = await sql<{ id: string; key: string }>`
+          INSERT INTO geo.shared_data (kind, key, body)
+          SELECT ${kind}, e.key, convert_to(e.body, 'UTF8')
+          FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, b]) => b)}::text[]) AS e (key, body)
+          RETURNING id, key`.execute(this.db);
         await this.point(
           projectId,
           kind,
-          rows.map((r) => [r.key, r.id]),
+          rows.rows.map((r) => [r.key, r.id]),
         );
       }
     } catch {
@@ -171,15 +173,14 @@ export class SharedDataStore {
 
   private async point(projectId: string, kind: ProjectSharedKind, ids: [string, string][]): Promise<void> {
     if (!this.db || ids.length === 0) return;
-    await this.db
-      .insertInto("project.data_use")
-      .values(ids.map(([key, id]) => ({ project_id: projectId, kind, key, shared_id: id })))
-      .onConflict((oc) =>
-        oc
-          .columns(["project_id", "kind", "key"])
-          .doUpdateSet((eb) => ({ shared_id: eb.ref("excluded.shared_id") })),
-      )
-      .execute();
+    for (let i = 0; i < ids.length; i += ARRAY_BATCH) {
+      const part = ids.slice(i, i + ARRAY_BATCH);
+      await sql`
+        INSERT INTO project.data_use (project_id, kind, key, shared_id)
+        SELECT ${projectId}::uuid, ${kind}, e.key, e.shared_id
+        FROM unnest(${part.map(([k]) => k)}::text[], ${part.map(([, id]) => id)}::bigint[]) AS e (key, shared_id)
+        ON CONFLICT (project_id, kind, key) DO UPDATE SET shared_id = excluded.shared_id`.execute(this.db);
+    }
   }
 
   /**
@@ -199,4 +200,9 @@ export class SharedDataStore {
       // Tried again later.
     }
   }
+}
+
+/** Purpose: `= any($1)` for a list of keys sent as one text array, however many there are. */
+function anyOf(keys: readonly string[]) {
+  return sql<string>`any(${[...keys]}::text[])`;
 }
