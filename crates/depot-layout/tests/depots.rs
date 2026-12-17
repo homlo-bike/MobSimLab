@@ -475,4 +475,9 @@ fn vehicle_without_width_ends() {
     d.rules.lateral_spacing_m = 0.0;
     let g = generate(&d);
     assert!(g.layout.lanes.is_empty());
+    // A width too small to step along the aisle ends the same way.
+    for v in &mut d.vehicles {
+        v.width_m = 1e-15;
+    }
+    assert!(generate(&d).layout.lanes.is_empty());
 }
