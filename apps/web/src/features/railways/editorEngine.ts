@@ -12,6 +12,7 @@ import { publishToken, terrainToken } from "./designerCache";
 import { type LayerPatch, RailLayers } from "./editorLayers";
 import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./engine";
 import { timeEngine } from "../../logging/timing";
+import { RestState } from "./editorRest";
 import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
@@ -150,6 +151,10 @@ interface Lane {
   building: number;
   /** The page's layers follow the worker's builds in their order. */
   drawn: Promise<unknown>;
+  /** The view without its layers, kept up to date with the worker's builds (editorRest.ts). */
+  rest: RestState;
+  /** The page could not follow a build's view: the next build sends the whole of it. */
+  restLost: boolean;
 }
 
 /**
@@ -179,7 +184,16 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       w.resolve(e.data);
     };
     worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
-    return { worker, layers: kind, held: null, sent: null, building: 0, drawn: Promise.resolve() };
+    return {
+      worker,
+      layers: kind,
+      held: null,
+      sent: null,
+      building: 0,
+      drawn: Promise.resolve(),
+      rest: new RestState(),
+      restLost: false,
+    };
   };
   const geometry = start("geometry");
   const checks = start("checks");
@@ -205,7 +219,9 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   const sendBuild = (lane: Lane, doc: string, draft: number, quick: boolean): Promise<RailView | null> => {
     const what = buildText(doc, draft, quick);
     lane.building++;
-    const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers] })
+    const fresh = lane.restLost;
+    lane.restLost = false;
+    const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers, fresh] })
       .then((a) => {
         // The engine's last full build from now on, also for what is asked before the page has drawn it. A
         // quick build is no build a publication is kept for.
@@ -220,8 +236,16 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
+      let rest: RailView;
+      try {
+        rest = lane.rest.apply(b.rest) as unknown as RailView;
+      } catch (e) {
+        // The worker has moved on to this build: the next one sends its whole view.
+        lane.restLost = true;
+        throw e;
+      }
       await layers.apply(b.patches);
-      return { ...(JSON.parse(b.rest) as RailView), layers: layers.all(), ...(quick ? { quick } : {}) };
+      return { ...rest, layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     lane.drawn = view.catch(() => undefined);
     lane.sent = { what, view };
