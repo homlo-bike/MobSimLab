@@ -3,7 +3,7 @@ import { useState } from "react";
 import { engineErrorText } from "../../i18n/engine";
 import { useI18n } from "../../i18n/i18n";
 import type { DepotsDoc } from "../depots/types";
-import { loadRailEngine } from "../railways/engine";
+import { buildRailView, loadRailEngine } from "../railways/engine";
 import type { LinePaths } from "../railways/linePaths";
 import type { Network, RailEngineLoader, RailView } from "../railways/types";
 import { download, fileName } from "../schematic/export";
@@ -81,14 +81,7 @@ export function GisExport({
     setNote(null);
     try {
       let railView: RailView | null = null;
-      if (railway?.tracks?.length) {
-        const e = await loadRail();
-        try {
-          railView = e.build(railway, null);
-        } finally {
-          e.dispose();
-        }
-      }
+      if (railway?.tracks?.length) railView = await buildRailView(railway, loadRail);
       const layers = projectLayers({ streetLines, railway, railView, railPaths, depots });
       if (!layers.length) {
         setNote(t("gisx.empty"));

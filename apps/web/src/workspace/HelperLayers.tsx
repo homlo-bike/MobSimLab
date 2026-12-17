@@ -1,6 +1,6 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { loadRailEngine } from "../features/railways/engine";
+import { buildRailView, loadRailEngine } from "../features/railways/engine";
 import type { Level, Network, RailEngineLoader, RailView } from "../features/railways/types";
 import { legsToGeoJson } from "../features/street-lines/geojson";
 import type { SavedStreetLine } from "../features/street-lines/saved";
@@ -210,16 +210,8 @@ export function HelperLayers({
       return;
     }
     let live = true;
-    loadRail().then(
-      (e) => {
-        try {
-          if (live) setView(e.build(railway, null));
-        } catch {
-          if (live) setView(null);
-        } finally {
-          e.dispose();
-        }
-      },
+    buildRailView(railway, loadRail).then(
+      (v) => live && setView(v),
       () => live && setView(null),
     );
     return () => {

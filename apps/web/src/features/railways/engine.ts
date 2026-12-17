@@ -7,6 +7,7 @@ import type {
   EngineServiceLine,
   FeatureCollection,
   LonLat,
+  Network,
   PublishOptions,
   RailEngine,
   RailEngineLoader,
@@ -422,3 +423,40 @@ export const fetchRailTile: TileFetcher = async (x, y) => {
     throw new Error(res.status === 400 ? tNow("rail.osmInvalidTile") : tNow("rail.osmUnavailable"));
   return res.text();
 };
+
+/** Builds under way in a worker, by document: the same railway asked for by several panels at once is one build. */
+const viewsBuilding = new Map<string, Promise<RailView>>();
+
+/**
+ * Purpose: the railway as the engine builds it without terrain, for panels that only draw or read the built
+ * stations and tracks. Built in a Web Worker where there is one, so a large railway does not hold the page
+ * (Syria, 30 tracks: about a second each time a panel opened); a given `loadRail` (tests) builds in the page.
+ * Side effects: loads the WebAssembly module; may start and end a worker.
+ */
+export async function buildRailView(
+  doc: Network,
+  loadRail: RailEngineLoader = loadRailEngine,
+): Promise<RailView> {
+  if (loadRail !== loadRailEngine || !canBuildAway()) {
+    const e = await loadRail();
+    try {
+      return e.build(doc, null);
+    } finally {
+      e.dispose();
+    }
+  }
+  const key = JSON.stringify(doc);
+  let p = viewsBuilding.get(key);
+  if (!p) {
+    p = (async () => {
+      const e = await loadRailEngineAway();
+      try {
+        return await e.build(doc);
+      } finally {
+        e.dispose();
+      }
+    })().finally(() => viewsBuilding.delete(key));
+    viewsBuilding.set(key, p);
+  }
+  return p;
+}

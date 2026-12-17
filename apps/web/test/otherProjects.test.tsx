@@ -6,6 +6,17 @@ vi.mock("maplibre-gl", () => ({ Marker: undefined, Popup: class {} }));
 // The railway engine is handed in where a test needs one.
 vi.mock("../src/features/railways/engine", () => ({
   loadRailEngine: () => Promise.reject(new Error("no engine")),
+  buildRailView: async (
+    doc: unknown,
+    load: () => Promise<{ build(d: unknown, t: null): unknown; dispose(): void }>,
+  ) => {
+    const e = await load();
+    try {
+      return e.build(doc, null);
+    } finally {
+      e.dispose();
+    }
+  },
 }));
 
 import {

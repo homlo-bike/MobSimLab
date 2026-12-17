@@ -37,7 +37,7 @@ import type { FaresDoc } from "../fares/model";
 import { fmtFare } from "../fares/FareTables";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import type { WalkEngineLoader, WalkTileFetcher } from "../walk/types";
-import { loadRailEngine } from "../railways/engine";
+import { buildRailView, loadRailEngine } from "../railways/engine";
 import type { Network, RailEngineLoader } from "../railways/types";
 import type { LineView } from "../street-lines/types";
 import type {
@@ -498,14 +498,9 @@ export function JourneyPlanner({
       return;
     }
     let live = true;
-    void loadRail()
-      .then((e) => {
-        try {
-          const view = e.build(JSON.parse(railKey) as Network, null);
-          if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
-        } finally {
-          e.dispose();
-        }
+    void buildRailView(JSON.parse(railKey) as Network, loadRail)
+      .then((view) => {
+        if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
       })
       .catch(() => live && setTracks([]));
     return () => {

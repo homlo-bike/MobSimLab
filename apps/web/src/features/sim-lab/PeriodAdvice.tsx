@@ -15,7 +15,7 @@ import { crowdLinks, drawCrowding, linkPaths, removeCrowding, stopPlaces } from 
 import type { LineLoad } from "../capacity/loads";
 import type { CapacityRun as Run } from "../capacity/types";
 import { railLinkLines, trackLayerLines } from "../journey-planner/rides";
-import { loadRailEngine } from "../railways/engine";
+import { buildRailView } from "../railways/engine";
 import type { Network } from "../railways/types";
 import type { SavedStreetLine } from "../street-lines/saved";
 import type { LonLat } from "../street-lines/types";
@@ -61,14 +61,9 @@ export function PeriodAdvice({
   useEffect(() => {
     if (!railKey) return;
     let live = true;
-    void loadRailEngine()
-      .then((e) => {
-        try {
-          const view = e.build(JSON.parse(railKey) as Network, null);
-          if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
-        } finally {
-          e.dispose();
-        }
+    void buildRailView(JSON.parse(railKey) as Network)
+      .then((view) => {
+        if (live) setTracks(railLinkLines(trackLayerLines(view), view.stations));
       })
       .catch(() => live && setTracks([]));
     return () => {
