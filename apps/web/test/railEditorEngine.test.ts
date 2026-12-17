@@ -7,23 +7,25 @@ import type { LayerFeature } from "../src/features/railways/editorLayers";
 import { loadRailEngine } from "../src/features/railways/engine";
 import type { Network } from "../src/features/railways/types";
 
-/** The messages the page sent to the worker, by engine call. */
+/** The messages the page sent to the workers, by engine call (a build with its worker's layers). */
 const posted: string[] = [];
 
 /**
  * A worker that runs railEdit.worker.ts in the test's own thread: messages cross as copies, a task later, as
- * they do between a page and its worker.
+ * they do between a page and its worker. The editor's two workers share the one engine of the test's thread;
+ * each answer goes to both, and each takes only its own (the call numbers are unique).
  */
 class WorkerInTest {
-  static current: WorkerInTest | null = null;
+  static all: WorkerInTest[] = [];
   onmessage: ((e: { data: unknown }) => void) | null = null;
   onerror: ((e: { message: string }) => void) | null = null;
   private ended = false;
   constructor() {
-    WorkerInTest.current = this;
+    WorkerInTest.all.push(this);
   }
-  postMessage(msg: { method: string }) {
-    posted.push(msg.method);
+  postMessage(msg: { method: string; args?: unknown[] }) {
+    // A build says which of the two workers it is for, by the layers it sends.
+    posted.push(msg.method === "build" ? `build:${String(msg.args?.[3])}` : msg.method);
     const data = structuredClone(msg);
     setTimeout(() => {
       if (!this.ended) (self as unknown as { onmessage: (e: { data: unknown }) => void }).onmessage({ data });
@@ -46,7 +48,9 @@ beforeAll(async () => {
   // What the worker answers goes to the page's side of the worker.
   vi.stubGlobal("postMessage", (a: unknown) => {
     const data = structuredClone(a);
-    setTimeout(() => WorkerInTest.current?.onmessage?.({ data }), 0);
+    setTimeout(() => {
+      for (const w of WorkerInTest.all) w.onmessage?.({ data });
+    }, 0);
   });
   await import("../src/features/railways/railEdit.worker");
   e = await loadEditorEngine();
@@ -135,13 +139,14 @@ describe("the railway editor's engine in a worker", () => {
     posted.length = 0;
     const builds = [1, 2, 3, 4].map((k) => e.build(at(k), null));
     const views = await Promise.all(builds);
-    // The first runs; the second and third gave way to the fourth.
+    // The first runs; the second and third gave way to the fourth, in each worker.
     expect(views.map((v) => v !== null)).toEqual([true, false, false, true]);
-    expect(posted.filter((m) => m === "build")).toHaveLength(2);
+    expect(posted.filter((m) => m === "build:geometry")).toHaveLength(2);
+    expect(posted.filter((m) => m === "build:checks")).toHaveLength(2);
     expect(views[3]!.stations.map((s) => s.name)).toContain("Edit 4");
     // The same drawing again is the build just made.
     posted.length = 0;
-    expect(await e.build(at(4), null)).toBe(views[3]);
+    expect(await e.build(at(4), null)).toEqual(views[3]);
     expect(posted).toEqual([]);
   });
 
@@ -158,11 +163,11 @@ describe("the railway editor's engine in a worker", () => {
     const first = e.build(at(1), null);
     const second = e.build(at(2), null);
     const hit = e.nearestTrack([lon, lat], 50);
-    expect(posted).toEqual(["build", "nearest_track"]);
+    expect(posted).toEqual(["build:geometry", "build:checks", "nearest_track"]);
     const third = e.build(at(3), null);
     // The topology is of the last build asked for: that one is built before it is answered.
     const topology = e.topology();
-    expect(posted).toEqual(["build", "nearest_track", "build", "topology"]);
+    expect(posted).toEqual(["build:geometry", "build:checks", "nearest_track", "build:checks", "topology"]);
     expect((await hit)!.distance).toBeLessThan(10);
     expect(await first).not.toBeNull();
     expect(await second).toBeNull();
@@ -176,7 +181,7 @@ describe("the railway editor's engine in a worker", () => {
     posted.length = 0;
     const running = e.build(sample, null);
     const must = e.build(other, null, true);
-    expect(posted).toEqual(["build", "build"]);
+    expect(posted).toEqual(["build:geometry", "build:checks", "build:geometry", "build:checks"]);
     expect(await running).not.toBeNull();
     expect((await must)!.stations.map((s) => s.name)).toContain("Must");
     await expect(e.build({ nonsense: true } as unknown as Network, null, true)).rejects.toThrow();
@@ -184,18 +189,35 @@ describe("the railway editor's engine in a worker", () => {
     expect(await e.build(sample, null, true)).not.toBeNull();
   });
 
-  it("shows an edit from a quick build first, then builds it in full, and builds no quick one of a full build", async () => {
+  it("builds an edit's geometry in one worker and its checks in the other, each once", async () => {
     const moved = structuredClone(sample);
     moved.stations[0]!.x += 3;
     posted.length = 0;
     const quick = e.build(moved, null, false, true);
     const full = e.build(moved, null);
     expect((await quick)?.quick).toBe(true);
-    expect((await full)?.quick).toBeUndefined();
-    expect(posted.filter((m) => m === "build")).toHaveLength(2);
-    // The same drawing asked again, quick or not: the full build is the answer.
+    const done = await full;
+    expect(done?.quick).toBeUndefined();
+    expect(done!.signals.length).toBeGreaterThan(0);
+    expect(posted).toEqual(["build:geometry", "build:checks"]);
+    // The same drawing asked again, quick or not: nothing is built again.
     posted.length = 0;
-    expect((await e.build(moved, null, false, true))?.quick).toBeUndefined();
+    expect((await e.build(moved, null, false, true))?.quick).toBe(true);
+    expect((await e.build(moved, null))?.quick).toBeUndefined();
     expect(posted).toEqual([]);
+  });
+
+  it("answers what is under the pointer while the checks of the last edit are still being built", async () => {
+    const moved = structuredClone(sample);
+    moved.stations[0]!.x += 5;
+    const open = e.layers.collection("tracks").features.find((f) => f.properties!.kind !== "station")!;
+    const [lon, lat] = (open.geometry as { coordinates: [number, number][] }).coordinates[1]!;
+    posted.length = 0;
+    const full = e.build(moved, null);
+    const hit = e.nearestTrack([lon, lat], 50);
+    // The question goes to the geometry worker, not behind the full build.
+    expect(posted).toEqual(["build:geometry", "build:checks", "nearest_track"]);
+    expect((await hit)!.distance).toBeLessThan(10);
+    expect(await full).not.toBeNull();
   });
 });

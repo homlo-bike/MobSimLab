@@ -205,6 +205,7 @@ impl RailDesigner {
             build_geometry(
                 &net,
                 draft,
+                &self.street_list,
                 &self.values,
                 &self.switch_choice,
                 &self.terrain,
