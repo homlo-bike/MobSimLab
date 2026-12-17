@@ -636,6 +636,59 @@ fn ranges<T: Clone + PartialEq>(span: [f64; 2], items: &[(f64, f64, T)]) -> Vec<
 /// How far a fouling point is searched along a route from a switch point, m.
 const FOULING_SEARCH_M: f64 = 400.0;
 
+/// Segments in square cells as wide as the distance asked about, so a point is compared with the
+/// few segments around it instead of all near the stretch of route: the fouling search compared
+/// every half metre of every route with every segment near it, most of a build of a large network
+/// (Hijaz, 17 Dec).
+#[derive(Default)]
+struct SegmentCells {
+    cell: f64,
+    cells: std::collections::HashMap<
+        (i64, i64),
+        Vec<u32>,
+        std::hash::BuildHasherDefault<crate::geom::CellHasher>,
+    >,
+}
+
+impl SegmentCells {
+    fn key(&self, x: f64, y: f64) -> (i64, i64) {
+        (
+            (x / self.cell).floor() as i64,
+            (y / self.cell).floor() as i64,
+        )
+    }
+    /// Purpose: put each segment in every cell its box touches; cells `within` metres wide.
+    fn fill(&mut self, segs: &[[P2; 2]], within: f64) {
+        self.cell = within.max(1.0);
+        self.cells.clear();
+        for (k, w) in segs.iter().enumerate() {
+            let a = self.key(w[0].x.min(w[1].x), w[0].y.min(w[1].y));
+            let b = self.key(w[0].x.max(w[1].x), w[0].y.max(w[1].y));
+            for x in a.0..=b.0 {
+                for y in a.1..=b.1 {
+                    self.cells.entry((x, y)).or_default().push(k as u32);
+                }
+            }
+        }
+    }
+    /// Purpose: the squared distance from `q` to the nearest segment, exact for any segment within
+    /// `within` metres (one farther may be left out: the answer is then `within`² or more).
+    fn nearest2(&self, segs: &[[P2; 2]], q: P2, within: f64) -> f64 {
+        let a = self.key(q.x - within, q.y - within);
+        let b = self.key(q.x + within, q.y + within);
+        let mut best = f64::INFINITY;
+        for x in a.0..=b.0 {
+            for y in a.1..=b.1 {
+                for &k in self.cells.get(&(x, y)).map_or(&[][..], Vec::as_slice) {
+                    let w = segs[k as usize];
+                    best = best.min(dist2_to_segment(q, w[0], w[1]));
+                }
+            }
+        }
+        best
+    }
+}
+
 /// Purpose: squared distance from a point to the segment `a`–`b`.
 /// The fouling search asks this every half metre along every route near a switch, so it compares
 /// squared distances and takes one square root: `hypot` per segment is slow in WebAssembly, where
@@ -1143,6 +1196,7 @@ pub fn topology(dz: &Design) -> Topology {
                 // whole length, and one through a long section against every point of the others
                 // took seconds on a national network (Syria test).
                 let mut close: Vec<[P2; 2]> = Vec::new();
+                let mut cells = SegmentCells::default();
                 let mut close_to = f64::NEG_INFINITY;
                 while d <= total {
                     if d > close_to {
@@ -1158,15 +1212,15 @@ pub fn topology(dz: &Design) -> Topology {
                                 segments_near(&o.pts, &blocks[j], &reach, cm, &mut close);
                             }
                         }
+                        cells.fill(&close, cm);
                     }
-                    let q = crate::geom::at_s(&line, d).p;
-                    let near = close
-                        .iter()
-                        .map(|w| dist2_to_segment(q, w[0], w[1]))
-                        .fold(f64::INFINITY, f64::min)
-                        .sqrt();
-                    if near < cm - 1e-6 {
-                        last = d;
+                    // Only the segments in the cells around the point can be within the distance.
+                    if !close.is_empty() {
+                        let q = crate::geom::at_s(&line, d).p;
+                        let near = cells.nearest2(&close, q, cm).sqrt();
+                        if near < cm - 1e-6 {
+                            last = d;
+                        }
                     }
                     d += step;
                 }
