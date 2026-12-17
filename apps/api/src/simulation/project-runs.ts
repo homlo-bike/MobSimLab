@@ -597,6 +597,23 @@ function pngFailure(stderr: string, code: number | null, signal: NodeJS.Signals 
   return what ?? (signal ? `the drawing stopped (${signal})` : `the drawing stopped (exit code ${code})`);
 }
 
+/** An `href` resvg may follow: a part of the drawing itself (`#id`) or a raster picture carried in the drawing. */
+const INSIDE_HREF = /^(?:#|data:image\/(?:png|jpeg|gif|webp);)/i;
+
+/**
+ * Purpose: the SVG with every link to a picture outside it emptied. resvg reads an `<image href="/a/path">` from the
+ * server's own disk, so a path saved in a project (a logo, say) would put a server file into the PNG. Only links to
+ * the drawing's own parts and raster data URLs are kept; an SVG data URL is dropped too, as it could link further.
+ * Inputs: the SVG text. Output: the same text with those `href` and `xlink:href` values made empty.
+ */
+export function withoutOutsideImages(svg: string): string {
+  return svg.replace(
+    /(\s(?:xlink:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
+    (all: string, attr: string, dq: string | undefined, sq: string | undefined) =>
+      INSIDE_HREF.test((dq ?? sq ?? "").trim()) ? all : `${attr}""`,
+  );
+}
+
 /**
  * Purpose: an SVG drawn as a PNG on white, at `scale` times its size, as the page draws it on a canvas.
  * The drawing runs in a process of its own, so an SVG resvg cannot draw fails this one call and never the API.
@@ -604,6 +621,7 @@ function pngFailure(stderr: string, code: number | null, signal: NodeJS.Signals 
  * Throws: when the drawing failed, crashed or took too long, with what resvg said.
  */
 export function svgToPng(svg: string, scale: number): Promise<Uint8Array> {
+  svg = withoutOutsideImages(svg);
   if (!Number.isFinite(scale) || scale <= 0)
     return Promise.reject(new Error(`the PNG's scale must be a positive number, not ${scale}`));
   return new Promise((resolve, reject) => {

@@ -103,14 +103,15 @@ export class GeodataController {
   @Requires("projects.read")
   async osmUpload(
     @Param("id") id: string,
-    @Query("name") name: string | undefined,
+    @Query("name") name: unknown,
     @Query("planned") planned: string | undefined,
     @Req() req: MslRequest,
   ) {
     if (!/^application\/octet-stream\b/.test(req.headers["content-type"] ?? ""))
       throw new BadRequestException("Send the .osm.pbf file as application/octet-stream");
     const run = await this.geodata.uploadPbf(this.actor(req), parse(uuid, id), req, {
-      fileName: (name ?? "upload.osm.pbf").trim() || "upload.osm.pbf",
+      // A repeated `name=` arrives as a list; the name is only kept for the record.
+      fileName: (typeof name === "string" ? name.trim() : "") || "upload.osm.pbf",
       planned: planned === "true",
     });
     return { import: run };

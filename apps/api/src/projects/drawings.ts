@@ -227,6 +227,21 @@ const schematic = z.looseObject({
     )
     .max(200)
     .optional(),
+  /**
+   * The planner's logo, top right (web `readLogo`): always a PNG data URL the page made from the chosen file. Any
+   * other address is refused: the server draws the map as a PNG with resvg, which would read a file path from the
+   * server's own disk, and a web address would make every viewer's browser or exported SVG call that site.
+   */
+  logo: z
+    .object({
+      src: z
+        .string()
+        .max(2 * 1024 * 1024)
+        .regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/, "the logo must be a PNG data URL"),
+      w: z.number().positive().max(1000),
+      h: z.number().positive().max(1000),
+    })
+    .optional(),
   /** A small picture of the network for the project card, written when the Schematic tab draws it. */
   thumb: z
     .object({
