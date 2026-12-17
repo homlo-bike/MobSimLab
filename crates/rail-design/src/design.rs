@@ -960,13 +960,15 @@ fn build_used(
         network: net.clone(),
         switch_choice: choice.clone(),
     };
+    // Ends that meet in the quick build too: the editor draws the buffer stops from it, and put them on both
+    // lines of a double track's end that single tracks carry on from (Hijaz, 17 Dec).
+    design.ends_met = ends_met(&design);
     if !checks {
         return design;
     }
     design.existing = crate::existing::locate(&design, railways);
     // Joins before the checks: an end joining an existing railway is not an open end.
     design.joins = crate::existing::joins(&design);
-    design.ends_met = ends_met(&design);
     validate(&mut design, draft);
     crate::existing::check(&mut design);
     crate::slip::check(&mut design);
@@ -2768,6 +2770,22 @@ mod tests {
                 buffers, 3,
                 "two at the start, one on the right line at the end"
             );
+            // The same in the quick build the editor draws them from.
+            let quick = build_geometry(
+                &net,
+                None,
+                &[],
+                &BTreeMap::new(),
+                &Default::default(),
+                &crate::terrain::Terrain::new(),
+            );
+            let buffers = crate::view::view(&quick)["layers"]["markers"]["features"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|f| f["properties"]["kind"] == "buffer" && f["properties"]["ref"] == d)
+                .count();
+            assert_eq!(buffers, 3, "quick build");
         }
     }
 
