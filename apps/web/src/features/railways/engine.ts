@@ -276,6 +276,8 @@ export interface RailEngineAway {
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
+  /** Track topology of the last build, as JSON text (contracts/rail-topology.schema.json). */
+  topology(): Promise<string>;
   /** Plans a day's service in a worker of its own, so several day types are planned at once. */
   publishLines(
     lines: EngineServiceLine[],
@@ -359,6 +361,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
+    topology: () => c.topology(),
     publishLines: (lines, serviceId, options) => {
       const l = JSON.stringify(lines);
       const o = options ? JSON.stringify(options) : undefined;

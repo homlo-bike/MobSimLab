@@ -131,7 +131,7 @@ export async function loadTerrainTiles(
     batches.push(tiles.slice(i, i + TERRAIN_TILES_PER_REQUEST));
   const res = await Promise.allSettled(
     batches.map(async (b) => {
-      const pts = b.map(([x, y]) => e.terrainTilePoints!(x, y));
+      const pts = b.map(([x, y]) => tilePoints(e, x, y));
       const heights = await read(b, pts);
       return b.map(([x, y], i) => ({ x, y, h: heights[i]! }));
     }),
@@ -148,6 +148,30 @@ export async function loadTerrainTiles(
     }
   }
   return { added, failed };
+}
+
+/** Grid points of terrain tiles worked out so far, by tile (they depend on the tile alone). */
+const tilePointsKept = new Map<string, LonLat[]>();
+/** Most tiles whose points are kept (a national railway needs a few thousand). */
+const MAX_TILE_POINTS = 20_000;
+
+/**
+ * Purpose: a terrain tile's grid points, worked out once: every build of a large railway asked the engine again for
+ * the points of the same tiles, on the page (Syria, 17 Dec: a fifth of a second for each build).
+ */
+function tilePoints(
+  e: { terrainTilePoints?: (x: number, y: number) => LonLat[] },
+  x: number,
+  y: number,
+): LonLat[] {
+  const key = `${x},${y}`;
+  let p = tilePointsKept.get(key);
+  if (!p) {
+    p = e.terrainTilePoints!(x, y);
+    if (tilePointsKept.size >= MAX_TILE_POINTS) tilePointsKept.clear();
+    tilePointsKept.set(key, p);
+  }
+  return p;
 }
 
 /**

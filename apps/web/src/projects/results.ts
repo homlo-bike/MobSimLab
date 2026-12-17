@@ -98,9 +98,44 @@ export function resultFromJson<T>(text: string): T | undefined {
   return doc.version === VERSION ? doc.value : undefined;
 }
 
-async function gzip(text: string): Promise<Blob> {
+export async function gzip(text: string): Promise<Blob> {
   const stream = new Response(text).body!.pipeThrough(new CompressionStream("gzip"));
   return new Response(stream).blob();
+}
+
+/** A result this large or larger is packed in a Web Worker, so the page keeps answering meanwhile. */
+const PACK_AWAY_CHARS = 1_000_000;
+
+/**
+ * Purpose: a result as the API keeps it (gzip of `resultToJson`), packed in a Web Worker where there is one.
+ * `size` is a guess of its length in characters: small results are packed on the page, at once.
+ */
+async function packResult(value: unknown, size: number): Promise<Blob> {
+  if (size < PACK_AWAY_CHARS || typeof Worker === "undefined") return gzip(resultToJson(value));
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("./packResult.worker.ts", import.meta.url), { type: "module" });
+  } catch {
+    return gzip(resultToJson(value));
+  }
+  try {
+    return await new Promise<Blob>((resolve, reject) => {
+      worker.onmessage = (e: MessageEvent<{ blob?: Blob; error?: string }>) =>
+        e.data.blob ? resolve(e.data.blob) : reject(new Error(e.data.error ?? "packing the result failed"));
+      worker.onerror = (e) => reject(new Error(e.message || "packing the result failed"));
+      worker.postMessage({ id: 0, value });
+    });
+  } finally {
+    worker.terminate();
+  }
+}
+
+/** Purpose: a rough length in characters of a result made of strings (the kept answers); 0 for anything else. */
+function textSize(value: unknown): number {
+  if (!Array.isArray(value)) return 0;
+  let n = 0;
+  for (const e of value) if (Array.isArray(e)) for (const x of e) if (typeof x === "string") n += x.length;
+  return n;
 }
 
 /** Purpose: the text of a saved body: gzip as the API keeps it, or plain JSON as the static viewer serves it. */
@@ -139,7 +174,7 @@ export function projectResults(
         method: "PUT",
         credentials: "same-origin",
         headers: { "Content-Type": "application/octet-stream", ...csrfHeader() },
-        body: await gzip(resultToJson(value)),
+        body: await packResult(value, textSize(value)),
       });
       if (!res.ok) {
         const json = (await res.json().catch(() => ({}))) as { message?: string };

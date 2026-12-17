@@ -13,8 +13,12 @@ import type { ResultsApi } from "./results";
 const MAX_CHARS = 64_000_000;
 /** Most characters of answers saved with the project (most recently used first; gzip makes it far smaller). */
 const SAVE_MAX_CHARS = 40_000_000;
-/** Wait after the last new answer before saving, so a run of answers is saved once. */
-const SAVE_AFTER_MS = 5_000;
+/**
+ * Wait after the last new answer before saving, so a run of answers is saved once. Every edit of the railway brings
+ * new answers: 5 s packed and sent up to 40 MB a few seconds after each edit while someone was still editing
+ * (Syria, 17 Dec). They are also saved when the page is hidden or closed.
+ */
+const SAVE_AFTER_MS = 30_000;
 /** Format of the saved answers; another one is not read. */
 const FORMAT = "answers-1";
 
@@ -68,7 +72,8 @@ function put(key: string, value: string) {
 
 /**
  * Purpose: keep a newly worked out answer; with an open project the planner may change, it is saved with the
- * project a few seconds after the last new answer. Side effects: may save the project's answers.
+ * project half a minute after the last new answer, or when the page is hidden. Side effects: may save the project's
+ * answers.
  */
 export function rememberAnswer(key: string, value: string) {
   put(key, value);
@@ -77,10 +82,26 @@ export function rememberAnswer(key: string, value: string) {
   if (!open.canSave) return;
   const p = open;
   if (p.timer) clearTimeout(p.timer);
+  watchHidden();
   p.timer = setTimeout(() => {
     p.timer = null;
     if (open === p) void saveAnswers(p);
   }, SAVE_AFTER_MS);
+}
+
+let watching = false;
+
+/** Purpose: save answers still waiting when the page is hidden (another tab, the window closed): it may not come back. */
+function watchHidden() {
+  if (watching || typeof document === "undefined") return;
+  watching = true;
+  document.addEventListener("visibilitychange", () => {
+    const p = open;
+    if (document.visibilityState !== "hidden" || !p?.timer) return;
+    clearTimeout(p.timer);
+    p.timer = null;
+    if (p.canSave) void saveAnswers(p);
+  });
 }
 
 /** Purpose: save the open project's kept answers, most recently used first, up to `SAVE_MAX_CHARS`. */

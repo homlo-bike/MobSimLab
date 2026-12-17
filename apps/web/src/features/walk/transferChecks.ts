@@ -58,13 +58,22 @@ function segmentsMeet(p1: XY, p2: XY, q1: XY, q2: XY): boolean {
 
 const CELL_M = 250;
 
-/** Purpose: the grid cells a segment's bounding box covers. */
+/**
+ * Purpose: the grid cells a segment passes through (those of the bounding boxes of its pieces of at most a cell's
+ * length). The bounding box of the whole segment was millions of cells for a railway line drawn straight between
+ * stations hundreds of km apart, and the check held the page for every edit of the Syria railway (17 Dec).
+ */
 function cells(a: XY, b: XY): string[] {
-  const out: string[] = [];
-  const [x0, x1] = [Math.floor(Math.min(a[0], b[0]) / CELL_M), Math.floor(Math.max(a[0], b[0]) / CELL_M)];
-  const [y0, y1] = [Math.floor(Math.min(a[1], b[1]) / CELL_M), Math.floor(Math.max(a[1], b[1]) / CELL_M)];
-  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push(`${x}:${y}`);
-  return out;
+  const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / CELL_M));
+  const out = new Set<string>();
+  for (let i = 0; i < n; i++) {
+    const p: XY = [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n];
+    const q: XY = [a[0] + ((b[0] - a[0]) * (i + 1)) / n, a[1] + ((b[1] - a[1]) * (i + 1)) / n];
+    const [x0, x1] = [Math.floor(Math.min(p[0], q[0]) / CELL_M), Math.floor(Math.max(p[0], q[0]) / CELL_M)];
+    const [y0, y1] = [Math.floor(Math.min(p[1], q[1]) / CELL_M), Math.floor(Math.max(p[1], q[1]) / CELL_M)];
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.add(`${x}:${y}`);
+  }
+  return [...out];
 }
 
 /** Purpose: whether two routes cross anywhere (segments looked up on a grid, so long lines stay quick). */
