@@ -132,7 +132,7 @@ export function useScenarios(
     setMembers: (ref, ids) => {
       if (!editable || !ids.length) return;
       const full = raw.doc(ref.kind);
-      const next = withObjectMembers(full, ref, ids);
+      const next = withObjectMembers(full, ref, ids, base);
       if (next === full) return;
       raw.set(ref.kind, next);
       // The tools open again from the drawing, so an object taken out of the scenario shown leaves them.

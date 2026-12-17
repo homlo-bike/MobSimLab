@@ -375,21 +375,99 @@ export function objectMembers(doc: unknown, ref: ObjectRef, base: string): strin
   return hit ? membersOf(hit[1], base) : null;
 }
 
-/** Purpose: the drawing with one object in these scenarios (at least one); unchanged when it is not there. */
-export function withObjectMembers(doc: unknown, ref: ObjectRef, scenarios: readonly string[]): unknown {
+/**
+ * Purpose: the drawing with one object in these scenarios (at least one); unchanged when it is not there. A railway
+ * object's scenarios added also go to the objects that hang on it (the tracks ending at a station or a switch, the
+ * switches on a track, the signals at any of them), and on to what hangs on those, as far as an object had to take
+ * one: else they would be left in scenarios that cannot show them, and seen in none (Homlo, 17 Dec: the airport
+ * station moved to stages 3 and 4, and its tracks were seen on no stage). Scenarios taken off are not taken off what
+ * hangs on it: the map leaves those out there anyway, and they show again if the object comes back.
+ * Inputs: the whole drawing, the object, its scenarios, and the base scenario.
+ */
+export function withObjectMembers(
+  doc: unknown,
+  ref: ObjectRef,
+  scenarios: readonly string[],
+  base: string,
+): unknown {
   const c = SCOPED[ref.kind]?.[ref.list];
   if (!c || !scenarios.length) return doc;
   const items = c.get(doc);
-  if (!items.some(([k]) => k === ref.key)) return doc;
-  return c.put(
+  const hit = items.find(([k]) => k === ref.key);
+  if (!hit) return doc;
+  const added = scenarios.filter((s) => !membersOf(hit[1], base).includes(s));
+  const out = c.put(
     doc,
     items.map(([k, x]) => [k, k === ref.key ? { ...obj(x), scenarios: [...scenarios] } : x]),
   );
+  if (ref.kind !== "railway" || !added.length) return out;
+  return withHangersIn(out, ref.list, ref.key, added, base);
+}
+
+/** Purpose: the railway with these scenarios added to what hangs on one object, as `withObjectMembers` says. */
+function withHangersIn(
+  doc: unknown,
+  list: string,
+  key: string,
+  added: readonly string[],
+  base: string,
+): unknown {
+  const d = obj(doc);
+  const lists: Record<string, Loose[]> = {};
+  for (const f of ["tracks", "switches", "signals"])
+    lists[f] = Array.isArray(d[f]) ? (d[f] as Loose[]).map((x) => obj(x)) : [];
+  /** Whether an anchor or a signal's place is on this station (`station`), switch or track. */
+  const anchorOn = (a: unknown, type: string, id: string) => {
+    const x = obj(a);
+    return x.type === type && String(x[type]) === id;
+  };
+  /** What hangs directly on one object, as [list, index] pairs. */
+  const hangers = (from: string, id: string): [string, number][] => {
+    const out: [string, number][] = [];
+    const add = (f: string, ok: (x: Loose) => boolean) =>
+      lists[f]!.forEach((x, i) => {
+        if (ok(x)) out.push([f, i]);
+      });
+    if (from === "stations") {
+      add("tracks", (t) => anchorOn(t.start, "station", id) || anchorOn(t.end, "station", id));
+      add("signals", (s) => anchorOn(s.at, "station", id));
+    } else if (from === "switches") {
+      add("tracks", (t) => anchorOn(t.start, "switch", id) || anchorOn(t.end, "switch", id));
+      add("signals", (s) => obj(s.at).type === "leg" && String(obj(s.at).switch) === id);
+    } else if (from === "tracks") {
+      add("switches", (w) => String(w.track) === id);
+      add("signals", (s) => anchorOn(s.at, "track", id));
+    }
+    return out;
+  };
+  let changed = false;
+  const seen = new Set<string>([`${list}:${key}`]);
+  const queue: [string, string][] = [[list, key]];
+  while (queue.length) {
+    const [from, id] = queue.shift()!;
+    for (const [f, i] of hangers(from, id)) {
+      const x = lists[f]![i]!;
+      const k = `${f}:${String(x.id)}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      const was = membersOf(x, base);
+      const more = added.filter((s) => !was.includes(s));
+      // One that already had every scenario added keeps what hangs on it as it is.
+      if (!more.length) continue;
+      lists[f]![i] = { ...x, scenarios: [...was, ...more] };
+      changed = true;
+      queue.push([f, String(x.id)]);
+    }
+  }
+  if (!changed) return doc;
+  const out: Loose = { ...d };
+  for (const f of ["tracks", "switches", "signals"]) if (Array.isArray(d[f])) out[f] = lists[f];
+  return out;
 }
 
 /**
  * Purpose: a drawing without one scenario: objects that belonged only to it are removed, the others leave it. Then
- * railway objects no remaining scenario can show (a switch whose track went) are removed too.
+ * railway objects no remaining scenario can show any more (a switch whose track went) are removed too.
  * Inputs: the kind, the whole document, the scenario removed, the base before, and the scenarios that stay.
  */
 export function withoutScenarioIn(
@@ -419,16 +497,23 @@ export function withoutScenarioIn(
     out = c.put(out, items);
   }
   if (kind !== "railway") return out;
-  const seen: Shown = {};
-  for (const s of remaining) {
-    for (const [name, keys] of Object.entries(railShown(out, s, nextBase))) {
-      const into = (seen[name] ??= new Set());
-      for (const k of keys) into.add(k);
+  const shownAnywhere = (d: unknown, scenarios: readonly string[], b: string): Shown => {
+    const seen: Shown = {};
+    for (const s of scenarios) {
+      for (const [name, keys] of Object.entries(railShown(d, s, b))) {
+        const into = (seen[name] ??= new Set());
+        for (const k of keys) into.add(k);
+      }
     }
-  }
+    return seen;
+  };
+  // Only objects the deleted scenario left without a place go: one no scenario showed before is kept, to be
+  // shown again when what it hangs on comes back (tracks of a station moved to other stages).
+  const before = shownAnywhere(doc, [...remaining, scenario], base);
+  const seen = shownAnywhere(out, remaining, nextBase);
   for (const [name, c] of Object.entries(lists)) {
     const items = c.get(out);
-    const keep = items.filter(([k]) => seen[name]?.has(k));
+    const keep = items.filter(([k]) => seen[name]?.has(k) || !before[name]?.has(k));
     if (keep.length !== items.length) out = c.put(out, keep);
   }
   return out;
