@@ -304,6 +304,16 @@ fn place(
     let (lo, hi) = bbox(&local);
     let dir = V2::dir(p.theta);
     let period = p.depth + p.aisle;
+    // A lane of no width (a vehicle given as 0 m or less wide, with no spacing) would step on the spot for ever.
+    if !(period > 0.0
+        && p.pitch > 0.0
+        && lo.x.is_finite()
+        && lo.y.is_finite()
+        && hi.x.is_finite()
+        && hi.y.is_finite())
+    {
+        return Vec::new();
+    }
     let v0 = lo.y - period + phase_v * period;
     let u0 = lo.x - p.lane_len - p.pitch + phase_u * p.pitch;
     let taken_boxes: Vec<_> = taken.iter().map(|r| bbox(r)).collect();

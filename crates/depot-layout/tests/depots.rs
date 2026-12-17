@@ -445,3 +445,34 @@ fn lanes_without_room_for_an_aisle_behind_are_dead_ends() {
         .as_ref()
         .is_some_and(|m| m.key.starts_with("depot.lane.no_aisle"))));
 }
+
+/// A vehicle given as no wider than nothing (0 m or less, with no lateral spacing) gets no lanes, and the
+/// layout ends: the lanes were laid at one place along the aisle for ever.
+#[test]
+fn vehicle_without_width_ends() {
+    let p = Proj::around(&[ORIGIN]);
+    let mut d = depot(
+        &[(0., 0.), (180., 0.), (180., 140.), (0., 140.)],
+        &[
+            (180., 30., GateKind::Entrance),
+            (180., 110., GateKind::Exit),
+        ],
+        vec![Zone {
+            aisle_width_m: Some(10.0),
+            ..zone(
+                "park",
+                ZoneKind::Parking,
+                ring(&p, &[(10., 10.), (150., 10.), (150., 70.), (10., 70.)]),
+                90.0,
+                None,
+            )
+        }],
+        fleet(3, 0),
+    );
+    for v in &mut d.vehicles {
+        v.width_m = -3.0;
+    }
+    d.rules.lateral_spacing_m = 0.0;
+    let g = generate(&d);
+    assert!(g.layout.lanes.is_empty());
+}
