@@ -17,6 +17,7 @@ import type {
 } from "./types";
 import { noteSource, withProject } from "../../geodata/projectData";
 import { hashText } from "../../projects/inputKey";
+import { timeEngine } from "../../logging/timing";
 import { type AwayCall, CachedDesigner, CachedDesignerAway, terrainToken } from "./designerCache";
 import { answersReady, codeVersion } from "../../projects/keptAnswers";
 import { projectRailRules } from "./projectRules";
@@ -304,36 +305,40 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
     waiting.clear();
   };
   const run = (call: AwayCall) =>
-    new Promise<string>((resolve, reject) => {
-      if (!worker) {
-        // On the server (shell/serverWorker.ts); in the page only in the static viewer.
-        worker = startEngine(
-          "rail-build",
-          () => new Worker(new URL("./railBuild.worker.ts", import.meta.url), { type: "module" }),
-        );
-        worker.onmessage = (
-          e: MessageEvent<{ id: number } & ({ out: string } | { error: string; msg?: EngineMsg })>,
-        ) => {
-          const w = waiting.get(e.data.id);
-          if (!w) return;
-          waiting.delete(e.data.id);
-          if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
-          else w.resolve(e.data.out);
-        };
-        // The engine stopped (the connection was lost, the server restarted, or it was idle too long): the next
-        // call starts another, told the settings and the build again, instead of waiting for an answer that
-        // never comes (B108).
-        const stopped = worker;
-        worker.onerror = (e) => {
-          if (worker === stopped) worker = null;
-          c.reset();
-          fail(new Error(e.message || "the rail engine stopped"));
-        };
-      }
-      const id = next++;
-      waiting.set(id, { resolve, reject });
-      worker.postMessage({ id, ...call });
-    });
+    timeEngine(
+      "railBuild",
+      call.method,
+      new Promise<string>((resolve, reject) => {
+        if (!worker) {
+          // On the server (shell/serverWorker.ts); in the page only in the static viewer.
+          worker = startEngine(
+            "rail-build",
+            () => new Worker(new URL("./railBuild.worker.ts", import.meta.url), { type: "module" }),
+          );
+          worker.onmessage = (
+            e: MessageEvent<{ id: number } & ({ out: string } | { error: string; msg?: EngineMsg })>,
+          ) => {
+            const w = waiting.get(e.data.id);
+            if (!w) return;
+            waiting.delete(e.data.id);
+            if ("error" in e.data) w.reject(errorWithMsg(e.data.error, e.data.msg));
+            else w.resolve(e.data.out);
+          };
+          // The engine stopped (the connection was lost, the server restarted, or it was idle too long): the next
+          // call starts another, told the settings and the build again, instead of waiting for an answer that
+          // never comes (B108).
+          const stopped = worker;
+          worker.onerror = (e) => {
+            if (worker === stopped) worker = null;
+            c.reset();
+            fail(new Error(e.message || "the rail engine stopped"));
+          };
+        }
+        const id = next++;
+        waiting.set(id, { resolve, reject });
+        worker.postMessage({ id, ...call });
+      }),
+    );
   const c = new CachedDesignerAway(run, ENGINE_VERSION);
   // Built with the project's design rules, as the editor's Checks are (Syria test, bug 49).
   const rules = projectRailRules();

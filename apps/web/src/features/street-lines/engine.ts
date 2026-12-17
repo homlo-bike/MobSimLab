@@ -138,6 +138,7 @@ export const loadWalkEngine: WalkEngineLoader = async () => {
       // On the server (shell/serverWorker.ts); in the page only in the static viewer.
       startEngine("walk", () => new Worker(new URL("./walk.worker.ts", import.meta.url), { type: "module" })),
       "the walk analysis stopped",
+      "walk",
     );
     const json = async <T>(method: string, ...args: unknown[]) =>
       JSON.parse(await away.call<string>(method, ...args)) as T;

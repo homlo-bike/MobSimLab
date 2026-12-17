@@ -40,6 +40,9 @@ HEARTBEAT_EVERY_S = 30.0
 #: Seconds between checks of ``cancel_requested`` while a run reports progress.
 CANCEL_CHECK_EVERY_S = 1.0
 
+#: A run that waited at least this long for a worker is logged as a warning (seconds).
+SLOW_QUEUE_S = 10.0
+
 STOPPED = "the background worker was stopped before the run finished; start it again"
 
 # A resumed simulation keeps when it first started, and reads the steps it has done from its result.
@@ -269,7 +272,10 @@ def process(
         return "skipped"
     kind, settings, network, lines, cancel_requested, before = row
     bound = log.bind(run=run_id, job=job.id, kind=kind)
-    bound.info("run started")
+    # How long the run waited for a worker: a wait the planner sees before anything happens.
+    if job.queued_s >= SLOW_QUEUE_S:
+        bound.warning("run waited in the queue", queued_seconds=job.queued_s)
+    bound.info("run started", queued_seconds=job.queued_s)
     started = time.monotonic()
 
     def took() -> float:
@@ -354,6 +360,7 @@ def process(
             bound.info(
                 "run done",
                 seconds=took(),
+                queued_seconds=job.queued_s,
                 verdict=(
                     result.get("verdict")
                     if kind == "simulation"

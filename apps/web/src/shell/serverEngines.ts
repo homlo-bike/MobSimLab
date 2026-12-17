@@ -22,7 +22,7 @@ export function serverCall(method: string, ...args: unknown[]): Promise<string> 
       "engines",
       () => new Worker(new URL("../server/engines.worker.ts", import.meta.url), { type: "module" }),
     );
-    const c = awayCalls(worker, STOPPED);
+    const c = awayCalls(worker, STOPPED, "engines");
     // The engine is gone (the connection was lost, or it was idle too long): the next call starts another.
     const failed = worker.onerror;
     worker.onerror = (e) => {

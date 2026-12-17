@@ -1,6 +1,6 @@
 import Transport from "winston-transport";
 import type { Database } from "../db/database";
-import { LOG_LINE, type LogLine } from "./logger";
+import { LOG_LINE, type LogLine, SEVERITY } from "./logger";
 
 /** Entries written in one INSERT at most. */
 const BATCH = 100;
@@ -57,8 +57,14 @@ export function toLogRow(line: LogLine): LogRow | null {
   };
 }
 
+/** WARN's severity (logger.ts): lines below it are kept only when they are timing summaries. */
+const WARN_SEVERITY = SEVERITY.warn;
+/** The module of the per-minute timing summaries (timing.ts). */
+const TIMING_MODULE = "timing";
+
 /**
- * The PostgreSQL log sink (ADR-0022): WARN and above into logs.entry, in batches. A failed write is reported
+ * The PostgreSQL log sink (ADR-0022): WARN and above into logs.entry, in batches, and the INFO timing summaries
+ * (module "timing", one line a minute: timing.ts), so request times can be read from the database too. A failed write is reported
  * once on stderr (never through the logger, which would loop) and the batch is dropped; logging never stops
  * or slows the API.
  */
@@ -69,12 +75,13 @@ export class DatabaseTransport extends Transport {
   private failing = false;
 
   constructor(private readonly db: Database) {
-    super({ level: "warn" });
+    super({ level: "info" });
   }
 
   override log(info: Record<string | symbol, unknown>, next: () => void): void {
     const line = info[LOG_LINE] as LogLine | undefined;
-    const row = line ? toLogRow(line) : null;
+    const kept = line && (line.severity >= WARN_SEVERITY || line.module === TIMING_MODULE);
+    const row = line && kept ? toLogRow(line) : null;
     if (row) {
       this.pending.push(row);
       if (this.pending.length > MAX_PENDING) this.pending.splice(0, this.pending.length - MAX_PENDING);
