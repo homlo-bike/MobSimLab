@@ -12,6 +12,7 @@ import { publishToken, terrainToken } from "./designerCache";
 import { type LayerPatch, RailLayers } from "./editorLayers";
 import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./engine";
 import { timeEngine } from "../../logging/timing";
+import { RestState } from "./editorRest";
 import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
@@ -150,6 +151,8 @@ interface Lane {
   building: number;
   /** The page's layers follow the worker's builds in their order. */
   drawn: Promise<unknown>;
+  /** The view without its layers of the build before, whose unchanged pieces are not parsed again (editorRest.ts). */
+  rest: RestState;
 }
 
 /**
@@ -179,7 +182,15 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       w.resolve(e.data);
     };
     worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
-    return { worker, layers: kind, held: null, sent: null, building: 0, drawn: Promise.resolve() };
+    return {
+      worker,
+      layers: kind,
+      held: null,
+      sent: null,
+      building: 0,
+      drawn: Promise.resolve(),
+      rest: new RestState(),
+    };
   };
   const geometry = start("geometry");
   const checks = start("checks");
@@ -221,7 +232,8 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
       await layers.apply(b.patches);
-      return { ...(JSON.parse(b.rest) as RailView), layers: layers.all(), ...(quick ? { quick } : {}) };
+      const rest = lane.rest.apply(b.rest) as unknown as RailView;
+      return { ...rest, layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     lane.drawn = view.catch(() => undefined);
     lane.sent = { what, view };
