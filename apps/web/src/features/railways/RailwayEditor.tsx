@@ -163,6 +163,8 @@ import {
   useConsoleNotice,
   useMessageConsole,
 } from "../../shell/messageConsole";
+import { RAIL_TOOL_CURSOR } from "./railCursor";
+import { useMapCursor } from "../../map/mapCursor";
 
 const HINTS: Record<RailTool, MessageKey> = {
   select: "rail.hint.select",
@@ -880,9 +882,7 @@ export function RailwayEditor({
     map.doubleClickZoom.disable();
     return () => map.doubleClickZoom.enable();
   }, [map]);
-  useEffect(() => {
-    if (map) map.getCanvas().style.cursor = tool === "select" ? "" : "crosshair";
-  }, [map, tool]);
+  useMapCursor(map, "tool", RAIL_TOOL_CURSOR[tool]);
 
   // Other tools see these stations, so a bus stop placed next to one takes its name.
   useEffect(() => {

@@ -5,8 +5,15 @@ import type { CommentsApi, ProjectComment } from "../src/features/comments/api";
 import { CommentsProvider } from "../src/features/comments/Comments";
 import { CommentsPanel } from "../src/features/comments/CommentsPanel";
 import { focusCommentObject, pendingCommentFocus } from "../src/features/comments/focus";
-import { junctionCommentId, MapComments, pinName, placedObjects } from "../src/features/comments/MapComments";
+import {
+  cardPlace,
+  junctionCommentId,
+  MapComments,
+  pinName,
+  placedObjects,
+} from "../src/features/comments/MapComments";
 import { isOn, ownerOf } from "../src/map/layerStack";
+import { MAP_CURSOR, setMapCursor } from "../src/map/mapCursor";
 import { projectElements } from "../src/workspace/PinnedLayers";
 
 afterEach(cleanup);
@@ -212,7 +219,7 @@ describe("comments placed on the map", () => {
     const m = fakeMap();
     setup(api, m);
     fireEvent.click(await screen.findByRole("button", { name: "Add a comment pin" }));
-    expect(m.canvas.style.cursor).toBe("crosshair");
+    expect(m.canvas.style.cursor).toBe(MAP_CURSOR.pin);
     act(() => m.click([36.2, 33.4]));
     expect(screen.getByRole("heading", { name: "New comment pin" })).toBeTruthy();
     fireEvent.change(screen.getByPlaceholderText("Write a comment…"), {
@@ -316,5 +323,56 @@ describe("comments placed on the map", () => {
         }),
       ),
     );
+  });
+});
+
+describe("a pin's card", () => {
+  it("stands beside its pin, else before it, under or over it, inside the map", () => {
+    const card = { w: 300, h: 200 };
+    const view = { w: 1000, h: 700 };
+    expect(cardPlace({ x: 400, y: 300 }, card, view)).toEqual({ left: 418, top: 272 });
+    // Near the map's end: before the pin.
+    expect(cardPlace({ x: 900, y: 300 }, card, view)).toEqual({ left: 582, top: 272 });
+    // Near the bottom: the card's foot stays inside the map.
+    expect(cardPlace({ x: 400, y: 680 }, card, view).top).toBe(492);
+    // A narrow map (a phone): under the pin.
+    expect(cardPlace({ x: 180, y: 100 }, { w: 340, h: 200 }, { w: 360, h: 700 })).toEqual({
+      left: 10,
+      top: 118,
+    });
+  });
+
+  it("closes with Escape, or a tap on the map away from it unless a comment is half written", async () => {
+    const api = fakeApi([comment({})]);
+    const m = fakeMap();
+    setup(api, m);
+    await waitFor(() => expect(m.layers.has("cm-places")).toBe(true));
+    const open = () => act(() => m.click([36.3, 33.5], { type: "map-pin", id: "p1" }));
+    const heading = () => screen.queryByRole("heading", { name: "A bus shelter here?" });
+    open();
+    expect(heading()).toBeTruthy();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(heading()).toBeNull();
+    open();
+    act(() => m.click([36.0, 33.0]));
+    expect(heading()).toBeNull();
+    open();
+    fireEvent.change(screen.getAllByRole("textbox")[0]!, { target: { value: "Half written" } });
+    act(() => m.click([36.0, 33.0]));
+    expect(heading()).toBeTruthy();
+  });
+
+  it("leaves a pin's pointer while placing to the pin, whatever a hover elsewhere says", async () => {
+    const api = fakeApi([]);
+    const m = fakeMap();
+    setup(api, m);
+    fireEvent.click(await screen.findByRole("button", { name: "Add a comment pin" }));
+    setMapCursor(m.map, "other-tool-hover", "hover", null);
+    setMapCursor(m.map, "rail-tool", "tool", MAP_CURSOR.draw);
+    expect(m.canvas.style.cursor).toBe(MAP_CURSOR.pin);
+    act(() => m.click([36.2, 33.4]));
+    expect(m.canvas.style.cursor).toBe(MAP_CURSOR.draw);
+    setMapCursor(m.map, "rail-tool", "tool", null);
+    expect(m.canvas.style.cursor).toBe("");
   });
 });

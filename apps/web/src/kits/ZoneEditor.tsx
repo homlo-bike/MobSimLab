@@ -12,6 +12,7 @@ import { Issues, Stat } from "./Issues";
 import { drawKit, ensureKitLayers, loadLocal, removeKitLayers, saveLocal, setKitColor } from "./mapLayers";
 import type { DispatchResult, Kits, KitsLoader, LonLat, ZoneView } from "./types";
 import { engineErrorText } from "../i18n/engine";
+import { MAP_CURSOR, useMapCursor } from "../map/mapCursor";
 
 const PREFIX = "zone";
 
@@ -85,6 +86,7 @@ export function ZoneEditor({
   onZoneChange,
   preferences,
 }: Props) {
+  useMapCursor(map, "tool", MAP_CURSOR.draw);
   const { t } = useI18n();
   const [kits, setKits] = useState<Kits | null>(null);
   const [error, setError] = useState<string | null>(null);

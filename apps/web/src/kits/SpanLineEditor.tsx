@@ -38,6 +38,7 @@ import type { SavedPluginLine } from "./saved";
 import type { Kits, KitsLoader, LonLat, SpanView, StationKind, TowerInput } from "./types";
 import { engineErrorText } from "../i18n/engine";
 import { MapToolButton, MapToolGroup } from "../map/MapTools";
+import { MAP_CURSOR, useMapCursor } from "../map/mapCursor";
 
 const PREFIX = "spans";
 
@@ -136,6 +137,7 @@ export function SpanLineEditor({
   );
   // Select and move in hand on opening, as in every Create tool.
   const [mode, setMode] = useState<Tool>("select");
+  useMapCursor(map, "tool", mode === "add" ? MAP_CURSOR.draw : null);
   const [selected, setSelected] = useState<number | null>(null);
 
   useEffect(() => {

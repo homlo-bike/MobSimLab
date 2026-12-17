@@ -101,6 +101,7 @@ import {
   useMessageConsole,
 } from "../../shell/messageConsole";
 import { typingKey } from "../../shell/typing";
+import { MAP_CURSOR, setMapCursor, useCursorOwner, useMapCursor } from "../../map/mapCursor";
 
 const EMPTY_VIEW: LineView = {
   points: [],
@@ -285,6 +286,7 @@ export function StreetLineEditor({
   defaultAreas = 1,
   loadLanes = loadLaneEngine,
 }: Props) {
+  const hoverOwner = useCursorOwner();
   const { t } = useI18n();
   const engine = useRef<StreetEngine | null>(null);
   // A saved route with a fingerprint opens as saved: the engine is given the line only when the planner changes
@@ -1139,7 +1141,8 @@ export function StreetLineEditor({
     };
     // Lines that can be clicked or pulled show a pointer.
     const onHover = (ev: MapMouseEvent) => {
-      if (latest.current.tool !== "select" || pull) return;
+      if (pull) return;
+      if (latest.current.tool !== "select") return setMapCursor(map, hoverOwner, "hover", null);
       const layers = [HIT_LAYER, OTHERS_HIT_LAYER].filter((l) => map.getLayer(l));
       const { x, y } = ev.point;
       const over = layers.length
@@ -1151,7 +1154,7 @@ export function StreetLineEditor({
             { layers },
           ).length > 0
         : false;
-      map.getCanvas().style.cursor = over ? "pointer" : "";
+      setMapCursor(map, hoverOwner, "hover", over ? MAP_CURSOR.pointer : null);
     };
     map.on("click", onClick);
     map.on("mousedown", onDown);
@@ -1162,12 +1165,11 @@ export function StreetLineEditor({
       map.off("mousedown", onDown);
       map.off("mouseup", onUp);
       map.off("mousemove", onHover);
+      setMapCursor(map, hoverOwner, "hover", null);
     };
-  }, [map, run, setNote]);
+  }, [map, run, setNote, hoverOwner]);
 
-  useEffect(() => {
-    if (map) map.getCanvas().style.cursor = tool === "add" || tool === "depot" ? "crosshair" : "";
-  }, [map, tool]);
+  useMapCursor(map, "tool", tool === "add" || tool === "depot" ? MAP_CURSOR.pin : null);
 
   // Stop names as map labels (map/stopRules): a stop group is named once, at its first stop.
   useEffect(() => {

@@ -62,6 +62,7 @@ import type {
 import { withUnit } from "../../i18n/units";
 import { typingKey } from "../../shell/typing";
 import { useConsoleMessage } from "../../shell/messageConsole";
+import { MAP_CURSOR, useMapCursor } from "../../map/mapCursor";
 
 /** No swept path: one value, so the map is not redrawn on each render. */
 const NO_PATH: never[] = [];
@@ -73,6 +74,16 @@ type Tool =
   | { kind: "gate"; gate: GateKind }
   | { kind: "move" }
   | { kind: "copy" };
+
+/** The map's pointer with each depot tool (none: the map's grab hand). */
+const DEPOT_TOOL_CURSOR: Record<Tool["kind"], string | null> = {
+  idle: null,
+  outline: MAP_CURSOR.draw,
+  zone: MAP_CURSOR.draw,
+  gate: MAP_CURSOR.aim,
+  move: MAP_CURSOR.move,
+  copy: MAP_CURSOR.copy,
+};
 
 const GATE_LABEL: Record<GateKind, MessageKey> = {
   entrance: "depot.gate.entrance",
@@ -289,13 +300,7 @@ export function DepotEditor({
     };
   });
 
-  useEffect(() => {
-    if (!map) return;
-    map.getCanvas().style.cursor = tool.kind === "idle" ? "" : "crosshair";
-    return () => {
-      map.getCanvas().style.cursor = "";
-    };
-  }, [map, tool.kind]);
+  useMapCursor(map, "tool", DEPOT_TOOL_CURSOR[tool.kind]);
 
   // Escape stops drawing; Enter finishes an outline or a zone.
   useEffect(() => {
