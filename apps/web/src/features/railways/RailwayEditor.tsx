@@ -85,6 +85,7 @@ import {
   NEEDS_LAYER,
   ensureRailLayers,
   setLevelColors,
+  zoomNeedsRedraw,
   STATION_MARKS,
   removeRailLayers,
   showConnections,
@@ -334,6 +335,9 @@ const NEW_SWITCH: NewSwitchOpts = { junction: false, scissors: false, element: n
  * everything to scale and checks the design live.
  * Side effects: adds layers, markers and handlers to the map while mounted.
  */
+/** How long the edits must pause before the whole network's checks are built, ms. */
+const CHECKS_PAUSE_MS = 350;
+
 export function RailwayEditor({
   map,
   panel = null,
@@ -647,33 +651,52 @@ export function RailwayEditor({
     // While something is dragged or a track is drawn, the geometry only: the whole network's checks on every
     // step made dragging and drawing lag (Damascus, Hijaz). The full build follows when it ends.
     const quick = holding.current || shown.draftId !== null;
+    const shownFull = (v: RailView) => {
+      setError(null);
+      setView(v.quick ? withChecksOf(v, fullView.current) : v);
+      if (!v.quick) fullView.current = v;
+    };
+    // The pause before the full build, cleared when the quick build already brought the checks.
+    const pause: { t?: ReturnType<typeof setTimeout> } = {};
     // Any other edit shows its geometry from a quick build first, and its checks when the full build behind it
     // comes back: the map took a second to follow each click on a large drawing (Hijaz, 17 Dec).
     if (!quick)
       e.build(shown.doc, shown.draftId, false, true).then(
         (v) => {
-          // A full view here is the full build of this drawing, shown by the build below.
-          if (engine.current !== e || !v?.quick || n !== builds.current) return;
+          if (engine.current !== e || !v || n !== builds.current) return;
+          // An engine that builds in full anyway (in the page) answered with the checks: nothing to wait for.
+          if (!v.quick) {
+            clearTimeout(pause.t);
+            done();
+            shownFull(v);
+            return;
+          }
           setView(withChecksOf(v, fullView.current));
         },
         () => {},
       );
-    e.build(shown.doc, shown.draftId, false, quick).then(
-      (v) => {
-        done();
-        // Null: a newer build was asked for before this one started.
-        if (engine.current !== e || !v) return;
-        setError(null);
-        setView(v.quick ? withChecksOf(v, fullView.current) : v);
-        if (!v.quick) fullView.current = v;
-      },
-      (err: unknown) => {
-        done();
-        if (engine.current !== e) return;
-        setError(engineErrorText(err));
-        setView(null);
-      },
-    );
+    const full = () =>
+      e.build(shown.doc, shown.draftId, false, quick).then(
+        (v) => {
+          done();
+          // Null: a newer build was asked for before this one started.
+          if (engine.current !== e || !v) return;
+          shownFull(v);
+        },
+        (err: unknown) => {
+          done();
+          if (engine.current !== e) return;
+          setError(engineErrorText(err));
+          setView(null);
+        },
+      );
+    if (quick) {
+      void full();
+      return;
+    }
+    // The checks once the edits pause: clicks in a row do not each wait for the whole network's checks.
+    pause.t = setTimeout(() => void full(), CHECKS_PAUSE_MS);
+    return () => clearTimeout(pause.t);
     // `streets` changes when new streets arrive; the engine holds them. `released`: a drag ended, so the
     // drawing is built in full.
   }, [ready, shown, streets, released]);
@@ -786,6 +809,23 @@ export function RailwayEditor({
     if (map && view && engine.current && map.getSource("rd-tracks"))
       drawRail(map, engine.current.layers, view, selection);
   }, [map, view, selection]);
+  // Rails, masts and wires are handed to the map only once it is zoomed in far enough to show them: zooming in
+  // that far draws them.
+  const drawnWith = useRef({ view, selection });
+  drawnWith.current = { view, selection };
+  useEffect(() => {
+    if (!map) return;
+    let before = map.getZoom();
+    const onZoom = () => {
+      const now = map.getZoom();
+      const { view: v, selection: s } = drawnWith.current;
+      if (zoomNeedsRedraw(before, now) && v && engine.current && map.getSource("rd-tracks"))
+        drawRail(map, engine.current.layers, v, s);
+      before = now;
+    };
+    map.on("zoomend", onZoom);
+    return () => void map.off("zoomend", onZoom);
+  }, [map]);
   // The selected element is shown to the others in the project, outlined on their maps (10 §1.2 presence).
   const shared = useMemo(() => {
     if (!sel || !doc || !view) return null;

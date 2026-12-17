@@ -10,7 +10,7 @@ import type { StreetSetup } from "../street-setup/types";
 import { publishToken, terrainToken } from "./designerCache";
 import { type LayerPatch, RailLayers } from "./editorLayers";
 import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./engine";
-import type { BuildAnswer, EditAnswer, EditCall } from "./railEdit.worker";
+import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
   type AlignmentFormat,
@@ -103,104 +103,165 @@ export interface RailEditorEngine {
 
 export type RailEditorEngineLoader = () => Promise<RailEditorEngine>;
 
+/** Numbers of the calls to the workers, unique across the editor's two workers. */
+let nextCallId = 0;
+
+/** Calls the editor's geometry worker answers: what is under the pointer, on the geometry of the last edit. */
+const GEOMETRY_CALLS: ReadonlySet<EditCall["method"]> = new Set([
+  "nearest_track",
+  "chainage",
+  "signal_anchor",
+]);
+
+/** Settings both workers build on: the streets bend tram curves at corners, the rest shape every build. */
+const SHARED_CALLS: ReadonlySet<EditCall["method"]> = new Set([
+  "add_street_tile",
+  "clear_streets",
+  "set_street_setups",
+  "set_values",
+  "set_switch_choice",
+  "add_terrain_tile",
+]);
+
+/** A build waiting for the one running in its worker. */
+interface Held {
+  what: string;
+  doc: string;
+  draft: number;
+  quick: boolean;
+  view: Promise<RailView | null>;
+  done: (v: Promise<RailView | null>) => void;
+}
+
+/** One of the editor's workers, with the build it holds back and the last one it was sent. */
+interface Lane {
+  worker: Worker;
+  /** Which layers its builds send (railEdit.worker.ts `BuildLayers`). */
+  layers: BuildLayers;
+  held: Held | null;
+  /**
+   * The last build sent, by what it was built from: the same drawing on the same inputs is not built twice in a
+   * row. Compared as text, not by a fingerprint: hashing the whole drawing on every drag step cost the page time.
+   */
+  sent: { what: string; view: Promise<RailView | null> } | null;
+  /** Builds sent and not answered yet. */
+  building: number;
+  /** The page's layers follow the worker's builds in their order. */
+  drawn: Promise<unknown>;
+}
+
 /**
- * Purpose: the editor's engine in a Web Worker. Without workers (tests, very old browsers) it runs in the
- * page (`editorEngineInPage`).
- * Side effects: loads the WebAssembly module; starts a worker, ended by `dispose`.
+ * Purpose: the editor's engine in two Web Workers. One builds the geometry of each edit (a quick build) and
+ * answers what is under the pointer; the other builds in full, for the checks, signals and level crossings and
+ * every question about the whole network. A click, and the map following an edit, never wait for the checks of
+ * the edit before (Homlo: placing a turnout or crossover was slow on a large drawing). Each worker sends the
+ * layers only it makes, so the page's layers stay one set. Without workers (tests, very old browsers) it runs
+ * in the page (`editorEngineInPage`).
+ * Side effects: loads the WebAssembly module; starts two workers, ended by `dispose`.
  */
 export const loadEditorEngine: RailEditorEngineLoader = async () => {
   if (typeof Worker === "undefined") return editorEngineInPage(await loadRailEngine());
   const [wasm] = await Promise.all([initWasm(), answersReady()]);
-  const worker = new Worker(new URL("./railEdit.worker.ts", import.meta.url), { type: "module" });
   const layers = new RailLayers();
-  let nextId = 0;
   const waiting = new Map<number, { resolve: (a: EditAnswer) => void; reject: (e: Error) => void }>();
   const fail = (e: Error) => {
     for (const w of waiting.values()) w.reject(e);
     waiting.clear();
   };
-  worker.onmessage = (e: MessageEvent<EditAnswer>) => {
-    const w = waiting.get(e.data.id);
-    waiting.delete(e.data.id);
-    w?.resolve(e.data);
+  const start = (kind: BuildLayers): Lane => {
+    const worker = new Worker(new URL("./railEdit.worker.ts", import.meta.url), { type: "module" });
+    worker.onmessage = (e: MessageEvent<EditAnswer>) => {
+      const w = waiting.get(e.data.id);
+      if (!w) return;
+      waiting.delete(e.data.id);
+      w.resolve(e.data);
+    };
+    worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
+    return { worker, layers: kind, held: null, sent: null, building: 0, drawn: Promise.resolve() };
   };
-  worker.onerror = (e) => fail(new Error(e.message || "the rail engine stopped"));
+  const geometry = start("geometry");
+  const checks = start("checks");
 
-  /** A build asked for while another is running: it starts when that one is done, unless a newer one comes. */
-  let held: {
-    doc: string;
-    draft: number;
-    quick: boolean;
-    done: (v: Promise<RailView | null>) => void;
-  } | null = null;
-  /**
-   * The last build sent, by what it was built from: the same drawing on the same inputs is not built twice in a
-   * row. Compared as text, not by a fingerprint: hashing the whole drawing on every drag step cost the page time.
-   */
-  let sent: { what: string; view: Promise<RailView | null> } | null = null;
-  /** Builds sent and not answered yet. */
-  let building = 0;
-  /** The page's layers follow the builds in their order. */
-  let drawn: Promise<unknown> = Promise.resolve();
   /** Fingerprints as `CachedDesigner` makes them, so a publication is found by the build it was planned on. */
   let inputs = hashText(`engine\u0000${ENGINE_VERSION}`);
   let built = "";
   /** Railway tiles in the engine: without any there is nothing to snap to. */
   let railTiles = 0;
 
-  const post = (call: EditCall) =>
+  const post = (lane: Lane, call: EditCall) =>
     new Promise<EditAnswer>((resolve, reject) => {
-      const id = nextId++;
+      const id = nextCallId++;
       waiting.set(id, { resolve, reject });
-      worker.postMessage({ id, ...call });
+      lane.worker.postMessage({ id, ...call });
     });
   const buildText = (doc: string, draft: number, quick: boolean) =>
     `${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`;
-  const sendBuild = (doc: string, draft: number, quick = false): Promise<RailView | null> => {
+  const sendBuild = (lane: Lane, doc: string, draft: number, quick: boolean): Promise<RailView | null> => {
     const what = buildText(doc, draft, quick);
-    building++;
-    const answered = post({ method: "build", args: [doc, draft, quick] })
+    lane.building++;
+    const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers] })
       .then((a) => {
-        // The engine's last build from now on, also for what is asked before the page has drawn it. A quick
-        // build is no build a publication is kept for.
-        if (!("error" in a)) built = quick ? "" : hashText(what);
+        // The engine's last full build from now on, also for what is asked before the page has drawn it. A
+        // quick build is no build a publication is kept for.
+        if (!("error" in a) && !quick) built = hashText(what);
         return a;
       })
       .finally(() => {
-        building--;
+        lane.building--;
         // The build that waited for this one starts now.
-        if (!building) sendHeld();
+        if (!lane.building) sendHeld(lane);
       });
-    const view = Promise.all([answered, drawn]).then(async ([a]) => {
+    const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
       if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
       await layers.apply(b.patches);
       return { ...(JSON.parse(b.rest) as RailView), layers: layers.all(), ...(quick ? { quick } : {}) };
     });
-    drawn = view.catch(() => undefined);
-    sent = { what, view };
+    lane.drawn = view.catch(() => undefined);
+    lane.sent = { what, view };
     return view;
   };
-  function sendHeld() {
-    const h = held;
-    held = null;
-    if (h) h.done(sendBuild(h.doc, h.draft, h.quick));
+  function sendHeld(lane: Lane) {
+    const h = lane.held;
+    lane.held = null;
+    if (h) h.done(sendBuild(lane, h.doc, h.draft, h.quick));
   }
+  /** Purpose: a build in one worker: at once when it is idle or the build must run, else held as the latest. */
+  const buildIn = (lane: Lane, doc: string, draft: number, quick: boolean, must: boolean) => {
+    const what = buildText(doc, draft, quick);
+    // One click can ask for the same build twice (the drawing and what is shown of it change in turn).
+    if (lane.held?.what === what) return lane.held.view;
+    if (!lane.held && lane.sent?.what === what) return lane.sent.view;
+    if (must || !lane.building) {
+      sendHeld(lane);
+      return sendBuild(lane, doc, draft, quick);
+    }
+    // Only the latest of the builds that wait is built.
+    lane.held?.done(Promise.resolve(null));
+    let done: Held["done"] = () => undefined;
+    const view = new Promise<RailView | null>((r) => (done = r));
+    lane.held = { what, doc, draft, quick, view, done };
+    return view;
+  };
   /**
-   * Any other call runs after the builds asked for before it. A question about what is under the pointer
-   * (`pointer`) does not make a build that waits start: while something is dragged, each position asks one,
-   * and only the latest position needs building.
+   * Any other call runs after the builds asked for before it in its worker. A question about what is under the
+   * pointer (`pointer`) does not make a build that waits start: while something is dragged, each position asks
+   * one, and only the latest position needs building.
    */
   const call = async (c: Exclude<EditCall, { method: "build" }>, pointer = false): Promise<string> => {
-    if (!pointer) sendHeld();
-    const a = await post(c);
+    const lane = GEOMETRY_CALLS.has(c.method) ? geometry : checks;
+    if (!pointer) sendHeld(lane);
+    const a = await post(lane, c);
     if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
     return (a as { out: string }).out;
   };
-  /** A change of what the engine builds on: sent in order; a failure shows with the next build. */
-  const change = (token: string, c: Exclude<EditCall, { method: "build" }>) => {
+  /** A change of what the engine builds on: sent in order, to both workers where both build on it. */
+  const change = async (token: string, c: Exclude<EditCall, { method: "build" }>) => {
     inputs = hashText(`${inputs}\u0000${token}`);
-    return call(c);
+    const lanes = SHARED_CALLS.has(c.method) ? [geometry, checks] : [checks];
+    const answers = await Promise.all(lanes.map((lane) => post(lane, c)));
+    for (const a of answers) if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
+    return "";
   };
   const quiet = (p: Promise<unknown>) => void p.catch(() => undefined);
   /**
@@ -221,25 +282,14 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
 
   return {
     layers,
-    build: (doc, draft, must, quickAsked) => {
+    build: async (doc, draft, must, quickAsked) => {
       const d = JSON.stringify(doc);
       const quick = !must && !!quickAsked;
-      // One click can ask for the same build twice (the drawing and what is shown of it change in turn). A quick
-      // build of the drawing just built in full is that full build.
-      if (
-        !held &&
-        sent &&
-        (sent.what === buildText(d, draft ?? 0, quick) ||
-          (quick && sent.what === buildText(d, draft ?? 0, false)))
-      )
-        return sent.view;
-      if (must || !building) {
-        sendHeld();
-        return sendBuild(d, draft ?? 0, quick);
-      }
-      // Only the latest of the builds that wait is built.
-      held?.done(Promise.resolve(null));
-      return new Promise((done) => (held = { doc: d, draft: draft ?? 0, quick, done }));
+      // The geometry of every build comes from the geometry worker; a full build adds the checks.
+      const shape = buildIn(geometry, d, draft ?? 0, true, !!must);
+      if (quick) return shape;
+      const [, full] = await Promise.all([shape, buildIn(checks, d, draft ?? 0, false, !!must)]);
+      return full && { ...full, layers: layers.all() };
     },
     nearestTrack: async ([lon, lat], maxM) =>
       JSON.parse(await call({ method: "nearest_track", args: [lon, lat, maxM] }, true)) as TrackHit | null,
@@ -318,9 +368,11 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
     dispose: () => {
       for (const stop of [...planning]) stop();
       planning.clear();
-      worker.terminate();
-      held?.done(Promise.resolve(null));
-      held = null;
+      for (const lane of [geometry, checks]) {
+        lane.worker.terminate();
+        lane.held?.done(Promise.resolve(null));
+        lane.held = null;
+      }
       fail(new Error("the rail engine was closed"));
     },
   };

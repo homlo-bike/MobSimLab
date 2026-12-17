@@ -13,7 +13,7 @@ import type { LayerName } from "./types";
 
 /** The engine calls of the editor, by the engine's own names. */
 export type EditCall =
-  | { method: "build"; args: [doc: string, draft: number, quick?: boolean] }
+  | { method: "build"; args: [doc: string, draft: number, quick?: boolean, layers?: BuildLayers] }
   | {
       method: "nearest_track" | "existing_snap" | "signal_anchor";
       args: [lon: number, lat: number, maxM: number];
@@ -29,6 +29,23 @@ export type EditCall =
   | { method: "takeover_plan"; args: [lon: number, lat: number, lines: string] }
   | { method: "takeover_changes"; args: [xml: string, tracks: string, taken: string] }
   | { method: "export_alignments"; args: [format: string, project: string, fileName: string, stamp: string] };
+
+/**
+ * Which layers a build sends: all of them; those of the geometry (a quick build in the editor's geometry worker);
+ * or those only the checks make (a full build in its checks worker).
+ */
+export type BuildLayers = "all" | "geometry" | "checks";
+
+/**
+ * Layers only a full build makes, from its checks: the signals, level crossings and crossings of tracks, street
+ * running and the existing railways joined. Every other layer is the same in a quick build (with the streets).
+ */
+export const CHECK_LAYERS: ReadonlySet<string> = new Set([
+  "signals",
+  "level_crossings",
+  "street_running",
+  "existing",
+]);
 
 /** A build's answer: the view's JSON text without its layers, and what changed in the layers. */
 export interface BuildAnswer {
@@ -46,21 +63,24 @@ const differ = new LayerDiffer();
 let queue: Promise<unknown> = Promise.resolve();
 
 /**
- * Layers a quick build (geometry only) does not make: they stay as the last full build drew them, instead of going
- * and coming back with every drag step.
- */
-const KEPT_IN_QUICK: ReadonlySet<string> = new Set(["signals", "level_crossings", "street_running"]);
-
-/**
  * Purpose: build, and compare the layers with the build before. A quick build (`quick`) builds the geometry only,
- * for a drag or a track being drawn, and leaves the layers it does not make as they were.
+ * for a drag, a track being drawn or the editor's geometry worker; it leaves the layers it does not make as they
+ * were. `layers` says which layers to send.
  */
-function build(d: RailDesigner, doc: string, draft: number, quick = false): BuildAnswer {
+function build(
+  d: RailDesigner,
+  doc: string,
+  draft: number,
+  quick = false,
+  layers: BuildLayers = "all",
+): BuildAnswer {
   // The view's text before and after its layers, then each layer's name and features (one per line).
   const parts = quick ? d.build_parts_quick(doc, draft) : d.build_parts(doc, draft);
+  const send = quick && layers === "all" ? "geometry" : layers;
   const patches: LayerPatch[] = [];
   for (let i = 2; i + 1 < parts.length; i += 2) {
-    if (quick && KEPT_IN_QUICK.has(parts[i]!)) continue;
+    const check = CHECK_LAYERS.has(parts[i]!);
+    if ((send === "geometry" && check) || (send === "checks" && !check)) continue;
     const p = differ.diff(parts[i] as LayerName, parts[i + 1]!);
     if (p) patches.push(p);
   }

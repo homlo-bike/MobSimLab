@@ -798,6 +798,8 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             );
         }
     }
+    // Crossings of two tracks come from the checks: drawn with the level crossings, which only a full
+    // build makes, so the editor can draw the geometry from a quick build and these from the full one.
     for c in &dz.crossings {
         let kind = match c.kind {
             CrossingKind::Diamond => "diamond",
@@ -805,7 +807,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             CrossingKind::Clash => "clash",
         };
         ly.point(
-            "markers",
+            "level_crossings",
             c.p,
             json!({"kind": kind, "z": 4, "ref": c.tracks[1]}),
         );
