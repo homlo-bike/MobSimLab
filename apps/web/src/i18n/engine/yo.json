@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: a kọ́ ọ pẹ̀lú {built} nítorí ẹsẹ̀ {chosen} kò lè pàdé ní ìjìnnà àárín ojú irin {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: a kọ́ ọ pẹ̀lú {built} nítorí ìkọjá-ọ̀nà méjì tó tẹ̀lé ara wọn pẹ̀lú {chosen} kò wọ̀ sórí ojú irin títọ́ níbí.",
   "rail.switch.crossover_needs_double": "Ìkọjá-ọ̀nà ń so ojú irin méjèèjì ti ojú irin méjì pọ̀.",
+  "rail.switch.crossover_on_curve": "{name} wà lórí títẹ̀ tó ní radius {radius}, tó há ju {limit} tí ìkọjá-ọ̀nà lórí títẹ̀ yẹ kó ní lọ. Ìkọjá-ọ̀nà inú àkójọ dúró fún un; gbé e lọ sí títẹ̀ tó gbòòrò síi tàbí ṣàyẹ̀wò rẹ̀ gẹ́gẹ́ bí òfin orílẹ̀-èdè.",
   "rail.switch.in_spread": "{name} wà níbi tí àwọn ojú irin ti ń yà sí ọ̀nà pẹpẹ. Sún un sórí ojú irin tó dọ́gba.",
   "rail.switch.incomplete_geometry": "{element} kì í ṣe ìyípadà ojú irin pẹ̀lú ìrísí kíkún.",
   "rail.switch.junction_needs_double": "Ìsopọ̀ méjì (double junction) nílò ojú irin méjì.",

@@ -456,7 +456,6 @@ export const editorsNl = {
   "rail.pick.added": "{name} toegevoegd. Klik op het volgende station of druk op Enter om af te ronden.",
   "rail.pick.start": "Klik op het eerste station van de nieuwe lijn.",
   "rail.say.clickTrackSwitch": "Klik op een spoor om een wissel te plaatsen.",
-  "rail.say.straightOnly": "Cataloguswissels liggen op recht spoor. Klik op een recht stuk.",
   "rail.say.crossoverLadder":
     "Overloopwissel geplaatst. Klik op het volgende spoor ernaast om met een ladder door te gaan, of klik twee keer op een spoor om een nieuwe overloopwissel te beginnen.",
   "rail.say.crossoverPickOther": "Klik nu op het spoor ernaast om naar over te steken.",
@@ -470,7 +469,7 @@ export const editorsNl = {
   "rail.swap.keep": "Behouden",
   "rail.swap.done": "{track}: wissels en overloopwissels vervangen door {element}.",
   "rail.say.crossoverNoRoom":
-    "Deze overloopwissel heeft {need} m recht dubbelspoor nodig; het rechte stuk hier is {have} m. Klik op een langer recht stuk.",
+    "Deze overloopwissel heeft {need} m evenwijdig spoor nodig; hier is {have} m. Klik op een langer stuk.",
   "rail.under.track": "{station} · spoor {a}",
   "rail.under.tracks": "{station} · sporen {a}–{b}",
   "rail.under.station": "Station",

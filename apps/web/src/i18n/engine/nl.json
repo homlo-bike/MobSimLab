@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: gebouwd met {built} omdat de benen van {chosen} niet samenkomen bij een spoorafstand van {spacing} hart op hart.",
   "rail.switch.built_with_scissors": "{switch}: gebouwd met {built} omdat twee overloopwissels achter elkaar met {chosen} hier niet op het rechte spoor passen.",
   "rail.switch.crossover_needs_double": "Overloopwissels verbinden de twee sporen van een dubbelspoor.",
+  "rail.switch.crossover_on_curve": "{name} ligt in een boog van {radius}, krapper dan de {limit} die een overloopwissel in een boog zou moeten hebben. De overloopwissel uit de catalogus staat ervoor; verplaats hem naar een ruimere boog of controleer hem volgens de nationale regels.",
   "rail.switch.in_spread": "{name} ligt waar de sporen naar de perrons uit elkaar gaan. Verplaats het naar evenwijdig spoor.",
   "rail.switch.incomplete_geometry": "{element} is geen wissel met volledige geometrie.",
   "rail.switch.junction_needs_double": "Een dubbele aftakking vraagt een dubbelspoor.",

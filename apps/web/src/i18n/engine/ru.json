@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: построено с {built}, так как ветви {chosen} не сходятся при междупутье {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: построено с {built}, так как два съезда подряд с {chosen} не помещаются здесь на прямом пути.",
   "rail.switch.crossover_needs_double": "Съезды соединяют два пути двухпутного участка.",
+  "rail.switch.crossover_on_curve": "{name} лежит на кривой радиусом {radius}, круче, чем {limit}, которые должен иметь съезд в кривой. Съезд из каталога заменяет его; перенесите его на более пологую кривую или проверьте по национальным нормам.",
   "rail.switch.in_spread": "{name} стоит там, где пути расходятся к платформам. Перенесите её на параллельные пути.",
   "rail.switch.incomplete_geometry": "{element} не является стрелочным переводом с полной геометрией.",
   "rail.switch.junction_needs_double": "Для двойного примыкания нужен двухпутный участок.",

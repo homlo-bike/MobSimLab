@@ -446,7 +446,6 @@ export const editorsBn = {
   "rail.pick.added": "{name} যোগ হয়েছে। পরের স্টেশনে ক্লিক করুন, বা শেষ করতে Enter চাপুন।",
   "rail.pick.start": "নতুন লাইনের প্রথম স্টেশনে ক্লিক করুন।",
   "rail.say.clickTrackSwitch": "সুইচ বসাতে লাইনে ক্লিক করুন।",
-  "rail.say.straightOnly": "তালিকার সুইচ সোজা লাইনে বসানো হয়। একটি সোজা অংশে ক্লিক করুন।",
   "rail.say.crossoverLadder":
     "ক্রসওভার বসানো হয়েছে। মই চালিয়ে যেতে পাশের পরের ট্র্যাকে ক্লিক করুন, অথবা নতুন ক্রসওভার শুরু করতে একটি ট্র্যাকে দুবার ক্লিক করুন।",
   "rail.say.crossoverPickOther": "এখন পাশের যে ট্র্যাকে যেতে হবে তাতে ক্লিক করুন।",
@@ -459,7 +458,7 @@ export const editorsBn = {
   "rail.swap.keep": "রাখুন",
   "rail.swap.done": "{track}: টার্নআউট ও ক্রসওভার {element} দিয়ে বদলানো হয়েছে।",
   "rail.say.crossoverNoRoom":
-    "এই ক্রসওভারের জন্য {need} মি সোজা ডাবল লাইন দরকার; এখানে সোজা অংশ {have} মি। আরও লম্বা সোজা অংশে ক্লিক করুন।",
+    "এই ক্রসওভারের জন্য {need} মি সমান্তরাল ট্র্যাক দরকার; এখানে আছে {have} মি। আরও লম্বা অংশে ক্লিক করুন।",
   "rail.under.track": "{station} · লাইন {a}",
   "rail.under.tracks": "{station} · লাইন {a}–{b}",
   "rail.under.station": "স্টেশন",

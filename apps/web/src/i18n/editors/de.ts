@@ -464,8 +464,6 @@ export const editorsDe = {
     "{name} hinzugefügt. Klicken Sie auf die nächste Station oder drücken Sie Enter zum Beenden.",
   "rail.pick.start": "Klicken Sie auf die erste Station der neuen Linie.",
   "rail.say.clickTrackSwitch": "Klicken Sie auf ein Gleis, um eine Weiche zu setzen.",
-  "rail.say.straightOnly":
-    "Katalogweichen liegen auf geradem Gleis. Klicken Sie auf einen geraden Abschnitt.",
   "rail.say.crossoverLadder":
     "Gleiswechsel gesetzt. Klicke auf das nächste Gleis daneben, um eine Weichenstraße fortzusetzen, oder klicke zweimal auf ein Gleis, um einen neuen Gleiswechsel zu beginnen.",
   "rail.say.crossoverPickOther": "Klicke jetzt auf das Gleis daneben, zu dem gewechselt wird.",
@@ -479,7 +477,7 @@ export const editorsDe = {
   "rail.swap.keep": "Behalten",
   "rail.swap.done": "{track}: Weichen und Gleiswechsel durch {element} ersetzt.",
   "rail.say.crossoverNoRoom":
-    "Dieser Gleiswechsel braucht {need} m gerades Doppelgleis; die Gerade hier hat {have} m. Klicken Sie auf ein längeres gerades Stück.",
+    "Dieser Gleiswechsel braucht {need} m paralleles Gleis; hier sind es {have} m. Klicken Sie auf ein längeres Stück.",
   "rail.under.track": "{station} · Gleis {a}",
   "rail.under.tracks": "{station} · Gleise {a}–{b}",
   "rail.under.station": "Bahnhof",

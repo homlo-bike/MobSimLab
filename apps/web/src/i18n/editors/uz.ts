@@ -455,7 +455,6 @@ export const editorsUz = {
   "rail.pick.added": "{name} qoʻshildi. Keyingi stansiyani bosing yoki tugatish uchun Enter ni bosing.",
   "rail.pick.start": "Yangi liniyaning birinchi stansiyasini bosing.",
   "rail.say.clickTrackSwitch": "Strelka qoʻyish uchun yoʻlni bosing.",
-  "rail.say.straightOnly": "Katalog strelkalari toʻgʻri yoʻlga qoʻyiladi. Toʻgʻri qismni bosing.",
   "rail.say.crossoverLadder":
     "Oʻtish yoʻli qoʻyildi. Narvonni davom ettirish uchun yondagi keyingi yoʻlni bosing yoki yangi oʻtish yoʻlini boshlash uchun yoʻlni ikki marta bosing.",
   "rail.say.crossoverPickOther": "Endi oʻtiladigan yondagi yoʻlni bosing.",
@@ -468,7 +467,7 @@ export const editorsUz = {
   "rail.swap.keep": "Saqlash",
   "rail.swap.done": "{track}: strelkali oʻtkazgichlar va oʻtish yoʻllari {element} bilan almashtirildi.",
   "rail.say.crossoverNoRoom":
-    "Bu o'tish strelkasiga {need} m to'g'ri ikki yo'lli qism kerak; bu yerdagi to'g'ri qism {have} m. Uzunroq to'g'ri qismni bosing.",
+    "Bu oʻtish yoʻliga {need} m parallel yoʻl kerak; bu yerda {have} m bor. Uzunroq qismni bosing.",
   "rail.under.track": "{station} · {a}-yo‘l",
   "rail.under.tracks": "{station} · {a}–{b}-yo‘llar",
   "rail.under.station": "Stansiya",

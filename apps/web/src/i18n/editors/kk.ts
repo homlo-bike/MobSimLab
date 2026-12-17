@@ -448,7 +448,6 @@ export const editorsKk = {
   "rail.pick.added": "{name} қосылды. Келесі станцияны басыңыз немесе аяқтау үшін Enter басыңыз.",
   "rail.pick.start": "Жаңа желінің бірінші станциясын басыңыз.",
   "rail.say.clickTrackSwitch": "Бағыттама қою үшін жолды басыңыз.",
-  "rail.say.straightOnly": "Каталог бағыттамалары түзу жолға қойылады. Түзу бөлікті басыңыз.",
   "rail.say.crossoverLadder":
     "Өтпе қойылды. Сатыны жалғастыру үшін жанындағы келесі жолды басыңыз, немесе жаңа өтпе бастау үшін жолды екі рет басыңыз.",
   "rail.say.crossoverPickOther": "Енді өтетін жанындағы жолды басыңыз.",
@@ -460,7 +459,7 @@ export const editorsKk = {
   "rail.swap.keep": "Сақтау",
   "rail.swap.done": "{track}: бағыттамалар мен өтпе жолдар {element} етіп ауыстырылды.",
   "rail.say.crossoverNoRoom":
-    "Бұл айқасқан өткелге {need} м түзу қос жол қажет; мұндағы түзу бөлік {have} м. Ұзынырақ түзу бөлікті басыңыз.",
+    "Бұл өтпе жолға {need} м параллель жол керек; мұнда {have} м бар. Ұзынырақ бөлікті басыңыз.",
   "rail.under.track": "{station} · {a}-жол",
   "rail.under.tracks": "{station} · {a}–{b}-жолдар",
   "rail.under.station": "Станция",

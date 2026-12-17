@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}：采用 {built} 建造，因为 {chosen} 的分支无法在 {spacing} 的线间距下衔接。",
   "rail.switch.built_with_scissors": "{switch}：采用 {built} 建造，因为采用 {chosen} 的两组连续渡线无法容纳在此处的直线轨道上。",
   "rail.switch.crossover_needs_double": "渡线连接双线的两条轨道。",
+  "rail.switch.crossover_on_curve": "{name} 位于半径 {radius} 的曲线上，比曲线上渡线应有的 {limit} 更急。目录中的渡线代表它；请移到更平缓的曲线上，或按国家规范核查。",
   "rail.switch.in_spread": "{name}位于轨道向站台展开的区段。请将其移到平行轨道上。",
   "rail.switch.incomplete_geometry": "{element} 不是几何数据完整的道岔。",
   "rail.switch.junction_needs_double": "双向分岔需要双线轨道。",
