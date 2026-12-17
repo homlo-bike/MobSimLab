@@ -93,6 +93,27 @@ const ConsoleContext = createContext<Store | null>(null);
 
 const OFF: Pick<Store, "on" | "post" | "kinds"> = { on: false, post: () => {}, kinds: new Set() };
 
+/** Time-of-day formatters by language. */
+const timeFormats = new Map<string, Intl.DateTimeFormat>();
+
+/**
+ * Purpose: one formatter of the rows' times for a language: toLocaleTimeString made a new one for every row, a
+ * sixth of a second for a full console on every change of the railway (17 Dec).
+ */
+function timeFormatFor(language: string): Intl.DateTimeFormat {
+  let f = timeFormats.get(language);
+  if (!f) {
+    f = new Intl.DateTimeFormat(language, {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      numberingSystem: "latn",
+    });
+    timeFormats.set(language, f);
+  }
+  return f;
+}
+
 /**
  * Purpose: keep the messages of the map tools and connected agents for the message console (App settings), so
  * they stay readable after they change instead of floating over the map. The history lasts while the page is
@@ -628,13 +649,8 @@ export function MessageConsole({
   const problems = checks.errors + checks.warnings;
   const tabClass = (on: boolean) =>
     `inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded px-2 text-sm font-semibold whitespace-nowrap ${on ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:bg-slate-100"}`;
-  const time = (at: number) =>
-    new Date(at).toLocaleTimeString(language, {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      numberingSystem: "latn",
-    });
+  const timeFormat = timeFormatFor(language);
+  const time = (at: number) => timeFormat.format(new Date(at));
   return (
     <section
       ref={box}

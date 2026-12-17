@@ -11,7 +11,10 @@
  */
 import { paramValue } from "../costs/params";
 import type { Network } from "../railways/types";
-import { buildDrawnNetwork } from "./drawn";
+import { canBuildAway, loadRailEngineAway } from "../railways/engine";
+import { engineLines } from "../railways/serviceLines";
+import { buildWithTerrainAway } from "../railways/terrainTiles";
+import { buildDrawnNetwork, drawnProblem } from "./drawn";
 import { loadWorkerEngine } from "./engine";
 import { topologyLocator } from "./place";
 import type { EngineLoader, RailReplay } from "./types";
@@ -163,6 +166,36 @@ export function railHomes(
   return out;
 }
 
+/** Heights of flat ground: only positions are needed. */
+const flat = async (pts: readonly unknown[]) => pts.map(() => 0);
+
+/**
+ * Purpose: the railway built on flat ground in a Web Worker, with its topology and service lines, as
+ * `buildDrawnNetwork` gives them without a calendar. Built on the page, it held every edit of a large railway for a
+ * second or more (Syria, 17 Dec: the page froze 1.5 s after each change in the rail editor).
+ * Output: the topology and lines, or a problem when there is nothing to plan.
+ * Side effects: starts and ends a worker.
+ */
+async function flatAway(
+  railway: Network,
+  prefs: Readonly<Record<string, number>> | undefined,
+): Promise<{ topology: string; lines: string } | string> {
+  const problem = drawnProblem(railway);
+  if (problem) return problem;
+  const engine = await loadRailEngineAway();
+  try {
+    const { view } = await buildWithTerrainAway(engine, railway, flat);
+    if (view.counts.errors > 0) return "errors";
+    const topology = await engine.topology();
+    return {
+      topology,
+      lines: JSON.stringify({ service_lines: engineLines(railway, railway.lines ?? [], prefs) }),
+    };
+  } finally {
+    engine.dispose();
+  }
+}
+
 /**
  * Purpose: the rail vehicles' homes for a railway: the network built on flat ground (only positions are needed), the
  * whole day planned, and each train's place at its start.
@@ -176,7 +209,9 @@ export async function loadRailHomes(
   loadEngine: EngineLoader = loadWorkerEngine,
 ): Promise<RailHome[]> {
   if (!railway?.lines?.length) return [];
-  const built = await buildDrawnNetwork(railway, undefined, async (pts) => pts.map(() => 0), prefs);
+  const built = canBuildAway()
+    ? await flatAway(railway, prefs)
+    : await buildDrawnNetwork(railway, undefined, flat, prefs);
   if (typeof built === "string") return [];
   const locate = topologyLocator(built.topology);
   if (!locate) return [];

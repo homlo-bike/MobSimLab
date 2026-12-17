@@ -3,6 +3,7 @@
  * build: building a national network took seconds on every edit and minutes when the page opened, with the
  * page frozen meanwhile. Every call is answered later; calls are run in the order they were made.
  */
+import { wasmTilePoints } from "./tilePoints";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import { hashText } from "../../projects/inputKey";
 import { answersReady, recallAnswer, rememberAnswer } from "../../projects/keptAnswers";
@@ -338,7 +339,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       const v = wasm.RailDesigner.to_local(olon, olat, lon, lat);
       return [v[0]!, v[1]!];
     },
-    terrainTilePoints: (x, y) => JSON.parse(wasm.RailDesigner.terrain_tile_points(x, y)) as LonLat[],
+    terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addStreetTile: async (xml) => {
       await change(`street\u0000${hashText(xml)}`, { method: "add_street_tile", args: [xml] });
     },

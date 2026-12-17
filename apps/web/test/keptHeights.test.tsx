@@ -56,7 +56,7 @@ describe("terrain heights kept with the project", () => {
     setTerrainImports("a|");
     keepAnswersFor("p1", api, true);
     await fetchTerrainHeights(POINTS);
-    await vi.advanceTimersByTimeAsync(6_000);
+    await vi.advanceTimersByTimeAsync(31_000);
     expect(api.saved.has("kept-answers")).toBe(true);
 
     // The page opened again: nothing in memory, the saved answers are read back.

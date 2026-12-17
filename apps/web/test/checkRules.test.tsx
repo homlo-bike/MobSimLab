@@ -297,6 +297,30 @@ describe("transfer walk", () => {
     expect(found[0]!.distanceM).toBeGreaterThan(200);
   });
 
+  it("finds lines hundreds of km long crossing at a slant, at once", () => {
+    // Two intercity lines drawn straight between stations 300 km apart, crossing midway: the grid of their whole
+    // bounding boxes was millions of cells.
+    const long = {
+      mode: "rail",
+      origin: [36, 34],
+      stations: [
+        station(1, 0, 0),
+        station(2, 300_000, 300_000),
+        station(3, 0, 300_000),
+        station(4, 300_000, 0),
+      ],
+      lines: [
+        { id: "A", name: "A", stations: [1, 2] },
+        { id: "B", name: "B", stations: [3, 4] },
+      ],
+    } as unknown as Network;
+    const t0 = performance.now();
+    const found = transferFindings(null, long, 500);
+    expect(performance.now() - t0).toBeLessThan(200);
+    expect(found).toHaveLength(1);
+    expect(found[0]).toMatchObject({ a: "A", b: "B" });
+  });
+
   it("leaves lines alone that have stops near the crossing, or do not cross", () => {
     // A NS stop 50 m from S2.
     expect(
