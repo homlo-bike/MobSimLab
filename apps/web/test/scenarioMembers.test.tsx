@@ -126,9 +126,104 @@ describe("scenario views of a drawing", () => {
 
   it("puts one object in the scenarios ticked", () => {
     const doc = { depots: [{ id: "d1" }] };
-    expect(withObjectMembers(doc, { kind: "depots", list: "depots", key: "d1" }, ["default", "s2"])).toEqual({
+    expect(
+      withObjectMembers(doc, { kind: "depots", list: "depots", key: "d1" }, ["default", "s2"], "default"),
+    ).toEqual({
       depots: [{ id: "d1", scenarios: ["default", "s2"] }],
     });
+  });
+
+  /**
+   * A station drawn in stage 2 with its tracks: track 31 from switch 40 on the main line (track 30, every stage) to
+   * the station, track 32 from the station to a buffer, a crossover (track 33) from switch 41 on track 31 to switch
+   * 42 on track 32, and a signal at the station and one on track 32.
+   */
+  const airport = () => ({
+    origin: [0, 0],
+    mode: "rail",
+    stations: [{ id: 1, name: "Airport", scenarios: ["s2"] }],
+    tracks: [
+      {
+        id: 30,
+        start: { type: "free", x: 0, y: 0 },
+        end: { type: "free", x: 9, y: 0 },
+        scenarios: ["s1", "s2", "s3", "s4"],
+      },
+      {
+        id: 31,
+        start: { type: "switch", switch: 40, leg: 1 },
+        end: { type: "station", station: 1, end: 0, tracks: [] },
+        scenarios: ["s2"],
+      },
+      { id: 32, start: { type: "station", station: 1, end: 1, tracks: [] }, end: null, scenarios: ["s2"] },
+      {
+        id: 33,
+        start: { type: "switch", switch: 41, leg: 1 },
+        end: { type: "switch", switch: 42, leg: 1 },
+        scenarios: ["s2"],
+      },
+    ],
+    switches: [
+      { id: 40, track: 30, scenarios: ["s1", "s2", "s3", "s4"] },
+      { id: 41, track: 31, scenarios: ["s2"] },
+      { id: 42, track: 32, scenarios: ["s2"] },
+    ],
+    signals: [
+      { id: 50, at: { type: "station", station: 1 }, scenarios: ["s2"] },
+      { id: 51, at: { type: "track", track: 32, line: 0, s: 5 }, scenarios: ["s2"] },
+    ],
+  });
+  const ids = (doc: unknown, list: "tracks" | "switches" | "signals") =>
+    ((doc as Record<string, { id: number }[]>)[list] ?? []).map((x) => x.id);
+
+  it("takes a station's tracks along when it is moved to other stages, so they show there", () => {
+    const station = { kind: "railway" as const, list: "stations", key: "1" };
+    // Before the fix, its tracks stayed in stage 2 only and were seen in no stage (Homlo, 17 Dec).
+    const moved = withObjectMembers(airport(), station, ["s3", "s4"], "s1");
+    for (const s of ["s3", "s4"]) {
+      const view = scenarioView("railway", moved, s, "s1");
+      expect(ids(view, "tracks")).toEqual([30, 31, 32, 33]);
+      expect(ids(view, "switches")).toEqual([40, 41, 42]);
+      expect(ids(view, "signals")).toEqual([50, 51]);
+    }
+    // Nothing is taken off: back in stage 2, the station shows there with all of it again.
+    const back = withObjectMembers(moved, station, ["s2", "s3", "s4"], "s1");
+    expect(ids(scenarioView("railway", back, "s2", "s1"), "tracks")).toEqual([30, 31, 32, 33]);
+    // The main line and its switch already were in every stage, and are left as they were.
+    const m = moved as ReturnType<typeof airport>;
+    expect(m.tracks[0]).toEqual(airport().tracks[0]);
+    expect(m.switches[0]).toEqual(airport().switches[0]);
+    expect(m.tracks[1]!.scenarios).toEqual(["s2", "s3", "s4"]);
+  });
+
+  it("brings back tracks left out of every stage once their station is ticked into a stage again", () => {
+    // The airport as Homlo's project has it now: the station in stages 3 and 4, its tracks in stage 2 alone.
+    const stranded = { ...airport(), stations: [{ id: 1, name: "Airport", scenarios: ["s3", "s4"] }] };
+    for (const s of ["s1", "s2", "s3", "s4"])
+      expect(ids(scenarioView("railway", stranded, s, "s1"), "tracks")).toEqual([30]);
+    const station = { kind: "railway" as const, list: "stations", key: "1" };
+    const off = withObjectMembers(stranded, station, ["s4"], "s1");
+    const on = withObjectMembers(off, station, ["s3", "s4"], "s1");
+    expect(ids(scenarioView("railway", on, "s3", "s1"), "tracks")).toEqual([30, 31, 32, 33]);
+  });
+
+  it("keeps tracks no stage shows when a stage is deleted, so they can be brought back", () => {
+    const stranded = { ...airport(), stations: [{ id: 1, name: "Airport", scenarios: ["s3", "s4"] }] };
+    const after = withoutScenarioIn("railway", stranded, "s1", "s1", ["s2", "s3", "s4"], "s2");
+    expect(ids(after, "tracks")).toEqual([30, 31, 32, 33]);
+    // A switch and a track of other stages too that hang on a track of the deleted stage alone still go.
+    const own = {
+      ...airport(),
+      tracks: [
+        ...airport().tracks,
+        { id: 34, start: { type: "switch", switch: 43, leg: 1 }, end: null, scenarios: ["s1", "s3"] },
+        { id: 35, start: { type: "free", x: 0, y: 0 }, end: null, scenarios: ["s1"] },
+      ],
+      switches: [...airport().switches, { id: 43, track: 35, scenarios: ["s1", "s3"] }],
+    };
+    const gone = withoutScenarioIn("railway", own, "s1", "s1", ["s2", "s3", "s4"], "s2");
+    expect(ids(gone, "tracks")).toEqual([30, 31, 32, 33]);
+    expect(ids(gone, "switches")).not.toContain(43);
   });
 });
 
