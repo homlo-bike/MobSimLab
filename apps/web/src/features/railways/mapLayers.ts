@@ -19,7 +19,8 @@ import {
 import { COLORS } from "./modes";
 import type { TrackEnd } from "./trackEnds";
 import type { RailLayers } from "./editorLayers";
-import { LAYER_NAMES, type FeatureCollection, type IssueView, type RailView } from "./types";
+import { LAYER_NAMES, type FeatureCollection, type IssueView, type Level, type RailView } from "./types";
+import { DEFAULT_LEVEL_COLORS, RAIL_LEVELS } from "../../workspace/preferences";
 
 const P = "rd-";
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
@@ -110,8 +111,12 @@ const needColor = [
  * Inputs: the map and the latitude used for metre widths. Track widths follow each feature's gauge.
  * Side effects: adds sources and layers to the map.
  */
-export function ensureRailLayers(map: MapLibreMap, lat: number): void {
-  if (map.getSource(`${P}tracks`)) return;
+export function ensureRailLayers(
+  map: MapLibreMap,
+  lat: number,
+  levelColors: Record<Level, string> = DEFAULT_LEVEL_COLORS,
+): void {
+  if (map.getSource(`${P}tracks`)) return setLevelColors(map, levelColors);
   for (const n of LAYER_NAMES) map.addSource(`${P}${n}`, { type: "geojson", data: EMPTY as never });
   map.addSource(`${P}issues`, { type: "geojson", data: EMPTY as never });
   map.addSource(`${P}selection`, { type: "geojson", data: EMPTY as never });
@@ -621,6 +626,78 @@ export function ensureRailLayers(map: MapLibreMap, lat: number): void {
   );
   layers.push(...stationMarkLayers());
   for (const l of layers) map.addLayer(l);
+  setLevelColors(map, levelColors);
+}
+
+/** The drawing order (`z`) of the street level: drawn as before, in the rails' own colours. */
+const STREET_Z = 3;
+
+/** Dashes of an underground line, in line widths. */
+const UNDERGROUND_DASH = [2, 1.5];
+
+/**
+ * Purpose: colour the tracks and stations by their level (Project preferences → Visuals): the corridor lines
+ * when zoomed out, the track lines, the outlines and bands of tunnels, cuttings and decks, and the station
+ * marks; underground lines dashed. Street level keeps the rails' own colours (Homlo, 17 Dec: a point raised
+ * from −1 to +1 looked the same).
+ * Inputs: the map with the railway layers, the colour of each level. Side effects: changes layer paint.
+ */
+export function setLevelColors(map: MapLibreMap, colors: Record<Level, string>): void {
+  const paint = (id: string, prop: string, value: unknown) => {
+    if (map.getLayer(id)) map.setPaintProperty(id, prop as never, value as never);
+  };
+  const byZ = (otherwise: unknown) => [
+    "match",
+    ["get", "z"],
+    ...RAIL_LEVELS.flatMap((l, z) => (z === STREET_Z ? [] : [z, colors[l]])),
+    otherwise,
+  ];
+  const storage = ["case", ["==", ["get", "use"], "storage"], COLORS.storage, colors.street];
+  paint(`${P}corridors`, "line-color", byZ(storage));
+  paint(`${P}corridors`, "line-dasharray", [
+    "case",
+    ["<", ["get", "z"], 2],
+    ["literal", UNDERGROUND_DASH],
+    ["literal", [1, 0]],
+  ]);
+  for (const z of LEVEL_ORDERS) {
+    const c = colors[RAIL_LEVELS[z]!];
+    const street = z === STREET_Z;
+    paint(`${P}z${z}-track-line`, "line-color", street ? storage : c);
+    if (z < 2) paint(`${P}z${z}-track-line`, "line-dasharray", UNDERGROUND_DASH);
+    paint(
+      `${P}z${z}-edges`,
+      "line-color",
+      street
+        ? [
+            "match",
+            ["get", "kind"],
+            ["tunnel_wall", "portal"],
+            COLORS.tunnel,
+            "cutting_edge",
+            COLORS.cutting,
+            COLORS.deck,
+          ]
+        : c,
+    );
+    if (z < 2) paint(`${P}z${z}-edges`, "line-dasharray", UNDERGROUND_DASH);
+    if (!street)
+      paint(`${P}z${z}-structures`, "fill-color", [
+        "match",
+        ["get", "kind"],
+        ["tunnel", "station_box", "deck", "cutting", "ramp"],
+        c,
+        "paving",
+        COLORS.paving,
+        COLORS.ballast,
+      ]);
+  }
+  for (const cls of CLASS_ORDER) {
+    const rule = STOP_RULES[cls];
+    const c = byZ(colors.street) as ExpressionSpecification;
+    paint(`${P}station-mark-${cls}`, "circle-color", stopFill(rule, c));
+    paint(`${P}station-mark-${cls}`, "circle-stroke-color", c);
+  }
 }
 
 /**

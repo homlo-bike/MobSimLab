@@ -15,6 +15,7 @@ import { createPortal } from "react-dom";
 import { tNow, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { fetchStreetTile } from "../street-lines/engine";
+import { DEFAULT_LEVEL_COLORS } from "../../workspace/preferences";
 import type { DelayShares, TileFetcher } from "../street-lines/types";
 import type { StreetSetup } from "../street-setup/types";
 import {
@@ -83,6 +84,7 @@ import {
   drawNeeds,
   NEEDS_LAYER,
   ensureRailLayers,
+  setLevelColors,
   STATION_MARKS,
   removeRailLayers,
   showConnections,
@@ -125,6 +127,7 @@ import type {
   TakeoverPlan,
   TakenTrack,
   Track,
+  Level,
 } from "./types";
 import { doubleToSingles, editViewOf, joinSelected, remapSlips, type TrackEditResult } from "./trackEdit";
 import {
@@ -244,6 +247,8 @@ interface Props {
    * on when absent.
    */
   trackHint?: boolean;
+  /** The colour of the tracks and stations on each level (Project preferences → Visuals); the defaults when absent. */
+  levelColors?: Record<Level, string>;
   /** Stations closer than this share a name, m (`analysis.station_grouping_m`); the library's when absent. */
   stationGroupingM?: number;
   /** Stops of the project's other modes (street lines, cable cars, ferries): a station beside one is a hub. */
@@ -348,6 +353,7 @@ export function RailwayEditor({
   calendar = NO_CALENDAR,
   switchChoice = null,
   trackHint: trackHintOn = true,
+  levelColors,
   stationGroupingM = STATION_GROUPING_M,
   otherStops = NO_STOPS,
   area,
@@ -753,6 +759,10 @@ export function RailwayEditor({
     ensureRailLayers(map, lat);
     return () => removeRailLayers(map);
   }, [map, lat]);
+  // The level colours, on the layers just made (the effect above runs first) and when the project changes them.
+  useEffect(() => {
+    if (map) setLevelColors(map, levelColors ?? DEFAULT_LEVEL_COLORS);
+  }, [map, levelColors]);
   const selection: FeatureCollection = useMemo(() => {
     const features = [
       ...(view?.layers.tracks.features ?? []),
@@ -826,7 +836,14 @@ export function RailwayEditor({
   const marks = useMemo(
     () =>
       view && doc
-        ? stationMarks(view.stations, doc.lines ?? [], otherStops, stationGroupingM, sel?.id ?? null)
+        ? stationMarks(
+            view.stations,
+            doc.lines ?? [],
+            otherStops,
+            stationGroupingM,
+            sel?.id ?? null,
+            doc.stations,
+          )
         : null,
     [view, doc, otherStops, stationGroupingM, sel],
   );

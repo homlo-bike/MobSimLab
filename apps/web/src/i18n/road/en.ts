@@ -121,6 +121,9 @@ export const roadEn = {
   "visuals.trackHint": "Name the station tracks under the pointer",
   "visuals.trackHintNote":
     "While you draw a track, the station tracks the next click joins are named beside the pointer where several connection points lie on top of each other.",
+  "visuals.levelColors": "Level colours",
+  "visuals.levelColorsNote":
+    "Tracks and stations take the colour of their level on the map; underground ones are dashed.",
   "visuals.defaultMin": "Default: {value} min",
   "visuals.reset": "Use the default",
   "visuals.legend.onTime": "On time (up to {min} min late)",

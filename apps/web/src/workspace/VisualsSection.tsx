@@ -1,12 +1,16 @@
 import { useId, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
+import type { Level } from "../features/railways/types";
 import {
   DEFAULT_VEHICLE_VISUALS,
   HELPER_COLORS,
   type HelperColor,
   helperColorsFrom,
+  levelColorsFrom,
+  RAIL_LEVELS,
   withHelperColor,
+  withLevelColor,
   MAX_VISUAL_DELAY_MIN,
   type PreferencesDoc,
   VEHICLE_STATES,
@@ -27,6 +31,15 @@ const HELPER_LABEL = {
   street_above: "layers.streets.above",
 } as const satisfies Record<HelperColor, MessageKey>;
 
+const LEVEL_LABEL = {
+  underground2: "rail.level.underground2",
+  underground: "rail.level.underground",
+  cutting: "rail.level.cutting",
+  street: "rail.level.street",
+  elevated: "rail.level.elevated",
+  elevated2: "rail.level.elevated2",
+} as const satisfies Record<Level, MessageKey>;
+
 const COLOR_LABEL = {
   on_time: "visuals.onTime",
   late: "visuals.late",
@@ -39,7 +52,8 @@ const COLOR_LABEL = {
  * Purpose: the Preferences section for how vehicles look in the simulation (Simulator → Road simulation's
  * replay): up to how many minutes late a vehicle in service is on time and late (later is very late), and the
  * colour of each: on time, late, very late, out of service on the street, parked in the depot. Also the colours
- * of the map's helper layers (Map layers). `editable` false shows the values only.
+ * of the map's helper layers (Map layers), and the railway editor's colour of each level. `editable` false shows
+ * the values only.
  */
 export function VisualsSection({
   preferences,
@@ -53,6 +67,7 @@ export function VisualsSection({
   const { t } = useI18n();
   const v = vehicleVisualsFrom(preferences);
   const helper = helperColorsFrom(preferences);
+  const levels = levelColorsFrom(preferences);
   return (
     <section
       aria-labelledby="pp-visuals"
@@ -108,6 +123,20 @@ export function VisualsSection({
           <span className="block text-xs text-slate-500">{t("visuals.trackHintNote")}</span>
         </span>
       </label>
+      <h4 className="mt-3 mb-1 text-sm font-semibold">{t("visuals.levelColors")}</h4>
+      <p className="m-0 text-sm text-slate-600">{t("visuals.levelColorsNote")}</p>
+      <ul className="m-0 flex list-none flex-col p-0">
+        {RAIL_LEVELS.map((k) => (
+          <ColorField
+            key={k}
+            label={t(LEVEL_LABEL[k])}
+            value={levels[k]}
+            own={preferences?.visuals?.level_colors?.[k] !== undefined}
+            editable={editable}
+            onChange={(c) => onPreferences(withLevelColor(preferences, k, c))}
+          />
+        ))}
+      </ul>
       <h3 className="caps mt-4 mb-1">{t("visuals.mapTitle")}</h3>
       <p className="m-0 text-sm text-slate-600">{t("visuals.mapIntro")}</p>
       <ul className="m-0 flex list-none flex-col p-0">

@@ -123,6 +123,9 @@ export const roadFr = {
   "visuals.trackHint": "Nommer les voies de gare sous le pointeur",
   "visuals.trackHintNote":
     "Pendant le tracé d'une voie, les voies de gare que le prochain clic rejoint sont nommées à côté du pointeur là où plusieurs points de raccordement se superposent.",
+  "visuals.levelColors": "Couleurs des niveaux",
+  "visuals.levelColorsNote":
+    "Les voies et les gares prennent la couleur de leur niveau sur la carte ; celles en souterrain sont en tirets.",
   "visuals.defaultMin": "Par défaut : {value} min",
   "visuals.reset": "Utiliser la valeur par défaut",
   "visuals.legend.onTime": "À l'heure (jusqu'à {min} min de retard)",

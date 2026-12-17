@@ -121,6 +121,9 @@ export const roadId = {
   "visuals.trackHint": "Sebutkan jalur stasiun di bawah penunjuk",
   "visuals.trackHintNote":
     "Saat menggambar jalur, jalur stasiun yang akan disambung oleh klik berikutnya disebutkan di samping penunjuk bila beberapa titik sambung saling bertumpuk.",
+  "visuals.levelColors": "Warna level",
+  "visuals.levelColorsNote":
+    "Jalur dan stasiun memakai warna levelnya di peta; yang di bawah tanah digambar putus-putus.",
   "visuals.defaultMin": "Bawaan: {value} mnt",
   "visuals.reset": "Gunakan bawaan",
   "visuals.legend.onTime": "Tepat waktu (terlambat hingga {min} mnt)",

@@ -49,7 +49,7 @@ describe("point inspector", () => {
     expect(screen.getByText(/Point 1/)).toBeTruthy();
     fireEvent.click(screen.getByRole("radio", { name: "+1" }));
     expect((setDoc.mock.calls[0]![0] as Network).tracks[0]!.points[0]!.level).toBe("elevated");
-    fireEvent.click(screen.getByRole("button", { name: "Back to the track" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back to track" }));
     expect(select).toHaveBeenCalledWith({ id });
   });
 });

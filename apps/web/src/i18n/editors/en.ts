@@ -272,7 +272,7 @@ export const editorsEn = {
   "rail.structure.viaduct": "Viaduct",
   "rail.structure.bridge": "Bridge",
   "rail.pointN": "Point {n}",
-  "rail.backToTrack": "Back to the track",
+  "rail.backToTrack": "Back to track",
   "rail.pointStart": "First point",
   "rail.pointEnd": "Last point",
   "rail.pointLevel": "Point level",

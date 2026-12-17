@@ -121,6 +121,8 @@ export const roadJa = {
   "visuals.trackHint": "ポインタ下の駅構内線の名前を表示",
   "visuals.trackHintNote":
     "線路を描くとき、複数の接続点が重なっている場所では、次のクリックでつながる駅構内線がポインタの横に表示されます。",
+  "visuals.levelColors": "レベルの色",
+  "visuals.levelColorsNote": "線路と駅は地図上でそのレベルの色になります。地下のものは破線です。",
   "visuals.defaultMin": "既定値：{value} 分",
   "visuals.reset": "既定値に戻す",
   "visuals.legend.onTime": "定時（{min} 分以内の遅れ）",

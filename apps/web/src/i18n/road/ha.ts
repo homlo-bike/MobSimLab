@@ -121,6 +121,9 @@ export const roadHa = {
   "visuals.trackHint": "Faɗi sunan layukan tasha a ƙarƙashin mai nuni",
   "visuals.trackHintNote":
     "Yayin zana layi, ana faɗin layukan tashar da danna na gaba zai haɗa da su a gefen mai nuni inda wuraren haɗi da yawa suka hau kan juna.",
+  "visuals.levelColors": "Launukan mataki",
+  "visuals.levelColorsNote":
+    "Layukan dogo da tashoshi suna ɗaukar launin matakinsu a taswira; na ƙarƙashin ƙasa ana zana su da layin tsinke-tsinke.",
   "visuals.defaultMin": "Tsoho: minti {value}",
   "visuals.reset": "Yi amfani da tsoho",
   "visuals.legend.onTime": "A kan lokaci (jinkiri har minti {min})",

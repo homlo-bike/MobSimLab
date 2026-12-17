@@ -896,6 +896,7 @@ function fakeMap(center: { lng: number; lat: number } = { lng: ORIGIN[0], lat: O
     }),
     getSource: () => undefined,
     getLayer: () => undefined,
+    setPaintProperty: () => {},
     queryRenderedFeatures: () => [],
     getCanvas: () => canvas,
     isMoving: () => false,

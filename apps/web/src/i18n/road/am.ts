@@ -117,6 +117,8 @@ export const roadAm = {
   "visuals.railTitle": "የባቡር መስመር አርታዒ",
   "visuals.trackHint": "ከጠቋሚው ስር ያሉትን የጣቢያ ሐዲዶች ሰይም",
   "visuals.trackHintNote": "ሐዲድ ሲስሉ፣ ብዙ የመገናኛ ነጥቦች በተደራረቡበት ቦታ ቀጣዩ ጠቅታ የሚገናኝባቸው የጣቢያ ሐዲዶች ከጠቋሚው አጠገብ ይሰየማሉ።",
+  "visuals.levelColors": "የደረጃ ቀለሞች",
+  "visuals.levelColorsNote": "ሐዲዶችና ጣቢያዎች በካርታው ላይ የደረጃቸውን ቀለም ይይዛሉ፤ ከመሬት በታች ያሉት በነጠብጣብ መስመር ይታያሉ።",
   "visuals.defaultMin": "ነባሪ፦ {value} ደቂቃ",
   "visuals.reset": "ነባሪውን ተጠቀም",
   "visuals.legend.onTime": "በሰዓቱ (እስከ {min} ደቂቃ መዘግየት)",
