@@ -1,7 +1,7 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useState } from "react";
 import type { SavedDepot } from "../features/depots/types";
-import { loadRailEngine } from "../features/railways/engine";
+import { buildRailView, loadRailEngine } from "../features/railways/engine";
 import type { Network, RailEngineLoader } from "../features/railways/types";
 import { baysToGeoJson, sidedLegs } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
@@ -280,23 +280,11 @@ export function OtherModesLayer({
       return;
     }
     let live = true;
-    loadRail().then(
-      (e) => {
-        try {
-          if (!live) return;
-          const v = e.build(railway, null);
-          setRailGeo(
-            fc([...v.layers.tracks.features, ...v.layers.platforms.features] as unknown as Feature[]),
-          );
-          setRailsGeo(fc((v.layers.rails?.features ?? []) as unknown as Feature[]));
-        } catch {
-          if (live) {
-            setRailGeo(null);
-            setRailsGeo(null);
-          }
-        } finally {
-          e.dispose();
-        }
+    buildRailView(railway, loadRail).then(
+      (v) => {
+        if (!live) return;
+        setRailGeo(fc([...v.layers.tracks.features, ...v.layers.platforms.features] as unknown as Feature[]));
+        setRailsGeo(fc((v.layers.rails?.features ?? []) as unknown as Feature[]));
       },
       () => {
         if (live) {
