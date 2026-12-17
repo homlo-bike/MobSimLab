@@ -183,4 +183,19 @@ describe("the railway editor's engine in a worker", () => {
     // The engine goes on after an error.
     expect(await e.build(sample, null, true)).not.toBeNull();
   });
+
+  it("shows an edit from a quick build first, then builds it in full, and builds no quick one of a full build", async () => {
+    const moved = structuredClone(sample);
+    moved.stations[0]!.x += 3;
+    posted.length = 0;
+    const quick = e.build(moved, null, false, true);
+    const full = e.build(moved, null);
+    expect((await quick)?.quick).toBe(true);
+    expect((await full)?.quick).toBeUndefined();
+    expect(posted.filter((m) => m === "build")).toHaveLength(2);
+    // The same drawing asked again, quick or not: the full build is the answer.
+    posted.length = 0;
+    expect((await e.build(moved, null, false, true))?.quick).toBeUndefined();
+    expect(posted).toEqual([]);
+  });
 });

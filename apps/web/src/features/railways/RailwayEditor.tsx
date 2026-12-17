@@ -647,6 +647,17 @@ export function RailwayEditor({
     // While something is dragged or a track is drawn, the geometry only: the whole network's checks on every
     // step made dragging and drawing lag (Damascus, Hijaz). The full build follows when it ends.
     const quick = holding.current || shown.draftId !== null;
+    // Any other edit shows its geometry from a quick build first, and its checks when the full build behind it
+    // comes back: the map took a second to follow each click on a large drawing (Hijaz, 17 Dec).
+    if (!quick)
+      e.build(shown.doc, shown.draftId, false, true).then(
+        (v) => {
+          // A full view here is the full build of this drawing, shown by the build below.
+          if (engine.current !== e || !v?.quick || n !== builds.current) return;
+          setView(withChecksOf(v, fullView.current));
+        },
+        () => {},
+      );
     e.build(shown.doc, shown.draftId, false, quick).then(
       (v) => {
         done();
