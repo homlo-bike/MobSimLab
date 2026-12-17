@@ -73,17 +73,17 @@ export const agentChatYo = {
   "agentChat.keep.d180": "Oṣù 6",
   "agentChat.keep.d365": "Ọdún 1",
   "agentChat.keep.help":
-    "Àwọn ìfiránṣẹ́ àtijọ́ ni a ń pa rẹ́ títí láé ní gbogbo táàbù iṣẹ́ yìí, títí kan àwọn táàbù àdáni. Àwọn àkópọ̀ wà níbẹ̀. Àwọn Olóhun iṣẹ́ nìkan ló ń yí èyí padà.",
+    "Àwọn ìfiránṣẹ́ àtijọ́ ni a ń pa rẹ́ títí láé ní gbogbo táàbù iṣẹ́ yìí, títí kan àwọn táàbù àdáni. Àwọn Olóhun iṣẹ́ nìkan ló ń yí èyí padà.",
   "agentChat.keep.confirm":
     "Pa àwọn ìfiránṣẹ́ mọ́ fún {limit}? A ó pa àwọn ìfiránṣẹ́ àtijọ́ rẹ́ báyìí títí láé ní gbogbo táàbù iṣẹ́ yìí.",
   "agentChat.keep.apply": "Lò ó",
-  "agentChat.clear.own": "Pa ìtàn ìjíròrò mi rẹ́",
-  "agentChat.clear.shared": "Pa ìjíròrò gbogbo iṣẹ́ rẹ́",
+  "agentChat.clear.own": "Pa ìjíròrò mi rẹ́",
+  "agentChat.clear.shared": "Pa ìjíròrò iṣẹ́ rẹ́",
   "agentChat.clear.ownConfirm":
     "Pa ìjíròrò rẹ pẹ̀lú àwọn aṣojú rẹ nínú iṣẹ́ yìí (táàbù Gbogbo àti àwọn táàbù àdáni) àti àwọn àkópọ̀ rẹ̀ rẹ́? Kò ṣeé dá padà.",
   "agentChat.clear.ownConfirmShared":
-    "Pa àwọn táàbù àdáni rẹ pẹ̀lú àwọn aṣojú rẹ nínú iṣẹ́ yìí àti àwọn àkópọ̀ wọn rẹ́? Táàbù Gbogbo tí ó ṣí sílẹ̀ fún gbogbo ènìyàn yóò wà. Kò ṣeé dá padà.",
+    "Pa àwọn táàbù àdáni rẹ pẹ̀lú àwọn aṣojú rẹ nínú iṣẹ́ yìí àti àwọn àkópọ̀ wọn rẹ́? Táàbù Gbogbo tí ó ṣí sílẹ̀ fún gbogbo ènìyàn yóò wà.",
   "agentChat.clear.sharedConfirm":
-    "Pa gbogbo ìfiránṣẹ́ táàbù Gbogbo rẹ́, fún gbogbo ọmọ ẹgbẹ́ àti aṣojú, àti àkópọ̀ rẹ̀? Àwọn táàbù àdáni yóò wà. Kò ṣeé dá padà.",
+    "Pa gbogbo ìfiránṣẹ́ táàbù Gbogbo rẹ́, fún gbogbo ọmọ ẹgbẹ́ àti aṣojú, àti àkópọ̀ rẹ̀? Àwọn táàbù àdáni yóò wà.",
   "agentChat.clear.done": "A ti pa ìtàn ìjíròrò rẹ́.",
 } satisfies AgentChatMessages;

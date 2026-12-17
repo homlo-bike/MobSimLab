@@ -70,17 +70,17 @@ export const agentChatVi = {
   "agentChat.keep.d180": "6 tháng",
   "agentChat.keep.d365": "1 năm",
   "agentChat.keep.help":
-    "Tin nhắn cũ hơn bị xóa vĩnh viễn trong mọi thẻ của dự án này, kể cả thẻ riêng. Bản tóm tắt vẫn còn. Chỉ chủ sở hữu dự án thay đổi được mục này.",
+    "Tin nhắn cũ hơn bị xóa vĩnh viễn trong mọi thẻ của dự án này, kể cả thẻ riêng. Chỉ chủ sở hữu dự án thay đổi được mục này.",
   "agentChat.keep.confirm":
     "Giữ tin nhắn trong {limit}? Tin nhắn cũ hơn sẽ bị xóa vĩnh viễn ngay bây giờ trong mọi thẻ của dự án này.",
   "agentChat.keep.apply": "Áp dụng",
-  "agentChat.clear.own": "Xóa lịch sử trò chuyện của tôi",
-  "agentChat.clear.shared": "Xóa cuộc trò chuyện của cả dự án",
+  "agentChat.clear.own": "Xóa trò chuyện",
+  "agentChat.clear.shared": "Xóa trò chuyện chung",
   "agentChat.clear.ownConfirm":
     "Xóa cuộc trò chuyện của bạn với các tác tử trong dự án này (thẻ Tất cả và các thẻ riêng) cùng bản tóm tắt? Không thể hoàn tác.",
   "agentChat.clear.ownConfirmShared":
-    "Xóa các thẻ riêng của bạn với các tác tử trong dự án này cùng bản tóm tắt? Thẻ Tất cả mở cho mọi người vẫn còn. Không thể hoàn tác.",
+    "Xóa các thẻ riêng của bạn với các tác tử trong dự án này cùng bản tóm tắt? Thẻ Tất cả mở cho mọi người vẫn còn.",
   "agentChat.clear.sharedConfirm":
-    "Xóa mọi tin nhắn của thẻ Tất cả, cho mọi thành viên và tác tử, cùng bản tóm tắt? Các thẻ riêng vẫn còn. Không thể hoàn tác.",
+    "Xóa mọi tin nhắn của thẻ Tất cả, cho mọi thành viên và tác tử, cùng bản tóm tắt? Các thẻ riêng vẫn còn.",
   "agentChat.clear.done": "Đã xóa lịch sử trò chuyện.",
 } satisfies AgentChatMessages;

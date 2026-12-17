@@ -73,17 +73,17 @@ export const agentChatSw = {
   "agentChat.keep.d180": "Miezi 6",
   "agentChat.keep.d365": "Mwaka 1",
   "agentChat.keep.help":
-    "Ujumbe wa zamani zaidi hufutwa kabisa katika kila kichupo cha mradi huu, pamoja na vichupo binafsi. Muhtasari hubaki. Wamiliki wa mradi pekee hubadilisha hili.",
+    "Ujumbe wa zamani zaidi hufutwa kabisa katika kila kichupo cha mradi huu, pamoja na vichupo binafsi. Wamiliki wa mradi pekee hubadilisha hili.",
   "agentChat.keep.confirm":
     "Hifadhi ujumbe kwa {limit}? Ujumbe wa zamani zaidi utafutwa kabisa sasa katika kila kichupo cha mradi huu.",
   "agentChat.keep.apply": "Tumia",
-  "agentChat.clear.own": "Futa historia yangu ya gumzo",
-  "agentChat.clear.shared": "Futa gumzo la mradi mzima",
+  "agentChat.clear.own": "Futa gumzo langu",
+  "agentChat.clear.shared": "Futa gumzo la mradi",
   "agentChat.clear.ownConfirm":
     "Futa gumzo lako na mawakala wako katika mradi huu (kichupo cha Wote na vichupo binafsi) pamoja na muhtasari wake? Hili haliwezi kutenduliwa.",
   "agentChat.clear.ownConfirmShared":
-    "Futa vichupo vyako binafsi na mawakala wako katika mradi huu pamoja na muhtasari wake? Kichupo cha Wote kilicho wazi kwa wote kinabaki. Hili haliwezi kutenduliwa.",
+    "Futa vichupo vyako binafsi na mawakala wako katika mradi huu pamoja na muhtasari wake? Kichupo cha Wote kilicho wazi kwa wote kinabaki.",
   "agentChat.clear.sharedConfirm":
-    "Futa kila ujumbe wa kichupo cha Wote, kwa kila mwanachama na wakala, pamoja na muhtasari wake? Vichupo binafsi vinabaki. Hili haliwezi kutenduliwa.",
+    "Futa kila ujumbe wa kichupo cha Wote, kwa kila mwanachama na wakala, pamoja na muhtasari wake? Vichupo binafsi vinabaki.",
   "agentChat.clear.done": "Historia ya gumzo imefutwa.",
 } satisfies AgentChatMessages;

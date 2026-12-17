@@ -68,16 +68,15 @@ export const agentChatZh = {
   "agentChat.keep.d180": "6 个月",
   "agentChat.keep.d365": "1 年",
   "agentChat.keep.help":
-    "更早的消息会在本项目的所有标签页中被永久删除,包括私人标签页。摘要会保留。只有项目所有者可以更改此设置。",
+    "更早的消息会在本项目的所有标签页中被永久删除,包括私人标签页。只有项目所有者可以更改此设置。",
   "agentChat.keep.confirm": "消息保留 {limit}?更早的消息将立即在本项目的所有标签页中被永久删除。",
   "agentChat.keep.apply": "应用",
-  "agentChat.clear.own": "删除我的聊天记录",
-  "agentChat.clear.shared": "删除整个项目的聊天",
+  "agentChat.clear.own": "删除我的聊天",
+  "agentChat.clear.shared": "删除项目聊天",
   "agentChat.clear.ownConfirm":
     "删除你在本项目中与你的代理的聊天(“全部”标签页和私人标签页)及其摘要?此操作无法撤销。",
   "agentChat.clear.ownConfirmShared":
-    "删除你在本项目中与你的代理的私人标签页及其摘要?对所有人开放的“全部”标签页会保留。此操作无法撤销。",
-  "agentChat.clear.sharedConfirm":
-    "为所有成员和代理删除“全部”标签页中的每条消息及其摘要?私人标签页会保留。此操作无法撤销。",
+    "删除你在本项目中与你的代理的私人标签页及其摘要?对所有人开放的“全部”标签页会保留。",
+  "agentChat.clear.sharedConfirm": "为所有成员和代理删除“全部”标签页中的每条消息及其摘要?私人标签页会保留。",
   "agentChat.clear.done": "聊天记录已删除。",
 } satisfies AgentChatMessages;

@@ -73,17 +73,17 @@ export const agentChatUz = {
   "agentChat.keep.d180": "6 oy",
   "agentChat.keep.d365": "1 yil",
   "agentChat.keep.help":
-    "Eskiroq xabarlar ushbu loyihaning har bir varag‘ida, shaxsiy varaqlar ham, butunlay o‘chiriladi. Xulosalar qoladi. Buni faqat loyiha egalari o‘zgartiradi.",
+    "Eskiroq xabarlar ushbu loyihaning har bir varag‘ida, shaxsiy varaqlar ham, butunlay o‘chiriladi. Buni faqat loyiha egalari o‘zgartiradi.",
   "agentChat.keep.confirm":
     "Xabarlar {limit} saqlansinmi? Eskiroq xabarlar hozir ushbu loyihaning har bir varag‘ida butunlay o‘chiriladi.",
   "agentChat.keep.apply": "Qo‘llash",
-  "agentChat.clear.own": "Chat tarixini o‘chirish",
-  "agentChat.clear.shared": "Butun loyiha chatini o‘chirish",
+  "agentChat.clear.own": "Chatimni o‘chirish",
+  "agentChat.clear.shared": "Loyiha chatini o‘chirish",
   "agentChat.clear.ownConfirm":
     "Ushbu loyihadagi agentlaringiz bilan chatingiz («Hammasi» varag‘i va shaxsiy varaqlar) hamda uning xulosalari o‘chirilsinmi? Buni qaytarib bo‘lmaydi.",
   "agentChat.clear.ownConfirmShared":
-    "Ushbu loyihadagi agentlaringiz bilan shaxsiy varaqlaringiz va ularning xulosalari o‘chirilsinmi? Hammaga ochiq «Hammasi» varag‘i qoladi. Buni qaytarib bo‘lmaydi.",
+    "Ushbu loyihadagi agentlaringiz bilan shaxsiy varaqlaringiz va ularning xulosalari o‘chirilsinmi? Hammaga ochiq «Hammasi» varag‘i qoladi.",
   "agentChat.clear.sharedConfirm":
-    "«Hammasi» varag‘idagi har bir xabar, har bir a’zo va agent uchun, hamda uning xulosasi o‘chirilsinmi? Shaxsiy varaqlar qoladi. Buni qaytarib bo‘lmaydi.",
+    "«Hammasi» varag‘idagi har bir xabar, har bir a’zo va agent uchun, hamda uning xulosasi o‘chirilsinmi? Shaxsiy varaqlar qoladi.",
   "agentChat.clear.done": "Chat tarixi o‘chirildi.",
 } satisfies AgentChatMessages;

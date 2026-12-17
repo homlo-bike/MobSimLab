@@ -72,17 +72,17 @@ export const agentChatPl = {
   "agentChat.keep.d180": "6 miesięcy",
   "agentChat.keep.d365": "1 rok",
   "agentChat.keep.help":
-    "Starsze wiadomości są trwale usuwane we wszystkich kartach tego projektu, także prywatnych. Podsumowania zostają. Zmieniają to tylko właściciele projektu.",
+    "Starsze wiadomości są trwale usuwane we wszystkich kartach tego projektu, także prywatnych. Zmieniają to tylko właściciele projektu.",
   "agentChat.keep.confirm":
     "Przechowywać wiadomości przez {limit}? Starsze wiadomości zostaną teraz trwale usunięte we wszystkich kartach tego projektu.",
   "agentChat.keep.apply": "Zastosuj",
-  "agentChat.clear.own": "Usuń moją historię czatu",
-  "agentChat.clear.shared": "Usuń czat całego projektu",
+  "agentChat.clear.own": "Usuń mój czat",
+  "agentChat.clear.shared": "Usuń czat projektu",
   "agentChat.clear.ownConfirm":
     "Usunąć twój czat z agentami w tym projekcie (karta „Wszyscy” i karty prywatne) oraz jego podsumowania? Tego nie można cofnąć.",
   "agentChat.clear.ownConfirmShared":
-    "Usunąć twoje prywatne karty z agentami w tym projekcie i ich podsumowania? Karta „Wszyscy” otwarta dla wszystkich zostaje. Tego nie można cofnąć.",
+    "Usunąć twoje prywatne karty z agentami w tym projekcie i ich podsumowania? Karta „Wszyscy” otwarta dla wszystkich zostaje.",
   "agentChat.clear.sharedConfirm":
-    "Usunąć każdą wiadomość z karty „Wszyscy”, dla każdego członka i agenta, oraz jej podsumowanie? Karty prywatne zostają. Tego nie można cofnąć.",
+    "Usunąć każdą wiadomość z karty „Wszyscy”, dla każdego członka i agenta, oraz jej podsumowanie? Karty prywatne zostają.",
   "agentChat.clear.done": "Historia czatu usunięta.",
 } satisfies AgentChatMessages;

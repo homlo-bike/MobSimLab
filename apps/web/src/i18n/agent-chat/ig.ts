@@ -73,17 +73,17 @@ export const agentChatIg = {
   "agentChat.keep.d180": "Ọnwa 6",
   "agentChat.keep.d365": "Afọ 1",
   "agentChat.keep.help":
-    "A na-ehichapụ ozi ochie kpamkpam na taabụ ọ bụla nke ọrụ a, gụnyere taabụ nzuzo. Nchịkọta na-anọgide. Naanị ndị nwe ọrụ a na-agbanwe nke a.",
+    "A na-ehichapụ ozi ochie kpamkpam na taabụ ọ bụla nke ọrụ a, gụnyere taabụ nzuzo. Naanị ndị nwe ọrụ a na-agbanwe nke a.",
   "agentChat.keep.confirm":
     "Debe ozi maka {limit}? A ga-ehichapụ ozi ochie kpamkpam ugbu a na taabụ ọ bụla nke ọrụ a.",
   "agentChat.keep.apply": "Tinye",
-  "agentChat.clear.own": "Hichapụ akụkọ mkparịta ụka m",
-  "agentChat.clear.shared": "Hichapụ mkparịta ụka ọrụ niile",
+  "agentChat.clear.own": "Hichapụ mkparịta m",
+  "agentChat.clear.shared": "Hichapụ mkparịta ọrụ",
   "agentChat.clear.ownConfirm":
     "Hichapụ mkparịta ụka gị na ndị nnọchite gị n'ọrụ a (taabụ Niile na taabụ nzuzo) na nchịkọta ya? A gaghị enwe ike ịlaghachi ya.",
   "agentChat.clear.ownConfirmShared":
-    "Hichapụ taabụ nzuzo gị na ndị nnọchite gị n'ọrụ a na nchịkọta ha? Taabụ Niile mepere emepe nye mmadụ niile ga-anọgide. A gaghị enwe ike ịlaghachi ya.",
+    "Hichapụ taabụ nzuzo gị na ndị nnọchite gị n'ọrụ a na nchịkọta ha? Taabụ Niile mepere emepe nye mmadụ niile ga-anọgide.",
   "agentChat.clear.sharedConfirm":
-    "Hichapụ ozi ọ bụla nke taabụ Niile, maka onye otu na onye nnọchite ọ bụla, na nchịkọta ya? Taabụ nzuzo ga-anọgide. A gaghị enwe ike ịlaghachi ya.",
+    "Hichapụ ozi ọ bụla nke taabụ Niile, maka onye otu na onye nnọchite ọ bụla, na nchịkọta ya? Taabụ nzuzo ga-anọgide.",
   "agentChat.clear.done": "E hichapụla akụkọ mkparịta ụka.",
 } satisfies AgentChatMessages;

@@ -448,8 +448,8 @@ describe("Project preferences: the project chat", () => {
     const clear = vi.fn<(chat: "own" | "shared") => Promise<void>>(async () => {});
     const chat = { ...base, clear, messages: [], unseen: 0, send: vi.fn(), setOpen: vi.fn() };
     const { unmount } = render(<AgentChatSharing chat={chat} />);
-    expect(screen.queryByRole("button", { name: "Delete the project-wide chat" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Delete my chat history" }));
+    expect(screen.queryByRole("button", { name: "Delete project chat" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Delete my chat" }));
     expect(screen.getByRole("alertdialog").textContent).toContain("the All tab and private tabs");
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(clear).toHaveBeenCalledWith("own"));
@@ -457,11 +457,11 @@ describe("Project preferences: the project chat", () => {
     unmount();
     clear.mockClear();
     render(<AgentChatSharing chat={{ ...chat, shared: true, canShare: true, canClearShared: true }} />);
-    fireEvent.click(screen.getByRole("button", { name: "Delete my chat history" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete my chat" }));
     // While the All tab is open to everyone, one's own history is the private tabs only.
     expect(screen.getByRole("alertdialog").textContent).toContain("The All tab open to everyone stays.");
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    fireEvent.click(screen.getByRole("button", { name: "Delete the project-wide chat" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete project chat" }));
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(clear).toHaveBeenCalledWith("shared"));
     expect(clear).toHaveBeenCalledTimes(1);

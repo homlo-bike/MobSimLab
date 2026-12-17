@@ -70,17 +70,17 @@ export const agentChatKo = {
   "agentChat.keep.d180": "6개월",
   "agentChat.keep.d365": "1년",
   "agentChat.keep.help":
-    "그보다 오래된 메시지는 비공개 탭을 포함해 이 프로젝트의 모든 탭에서 영구 삭제됩니다. 요약은 남습니다. 프로젝트 소유자만 변경할 수 있습니다.",
+    "그보다 오래된 메시지는 비공개 탭을 포함해 이 프로젝트의 모든 탭에서 영구 삭제됩니다. 프로젝트 소유자만 변경할 수 있습니다.",
   "agentChat.keep.confirm":
     "메시지를 {limit} 보관할까요? 그보다 오래된 메시지는 지금 이 프로젝트의 모든 탭에서 영구 삭제됩니다.",
   "agentChat.keep.apply": "적용",
-  "agentChat.clear.own": "내 채팅 기록 삭제",
-  "agentChat.clear.shared": "프로젝트 전체 채팅 삭제",
+  "agentChat.clear.own": "내 채팅 삭제",
+  "agentChat.clear.shared": "프로젝트 채팅 삭제",
   "agentChat.clear.ownConfirm":
     "이 프로젝트에서 에이전트와 나눈 채팅(전체 탭과 비공개 탭)과 그 요약을 삭제할까요? 되돌릴 수 없습니다.",
   "agentChat.clear.ownConfirmShared":
-    "이 프로젝트에서 에이전트와의 비공개 탭과 그 요약을 삭제할까요? 모두에게 열린 전체 탭은 남습니다. 되돌릴 수 없습니다.",
+    "이 프로젝트에서 에이전트와의 비공개 탭과 그 요약을 삭제할까요? 모두에게 열린 전체 탭은 남습니다.",
   "agentChat.clear.sharedConfirm":
-    "모든 멤버와 에이전트를 위해 전체 탭의 모든 메시지와 그 요약을 삭제할까요? 비공개 탭은 남습니다. 되돌릴 수 없습니다.",
+    "모든 멤버와 에이전트를 위해 전체 탭의 모든 메시지와 그 요약을 삭제할까요? 비공개 탭은 남습니다.",
   "agentChat.clear.done": "채팅 기록을 삭제했습니다.",
 } satisfies AgentChatMessages;

@@ -73,17 +73,17 @@ export const agentChatDe = {
   "agentChat.keep.d180": "6 Monate",
   "agentChat.keep.d365": "1 Jahr",
   "agentChat.keep.help":
-    "Ältere Nachrichten werden in jedem Tab dieses Projekts endgültig gelöscht, auch in privaten Tabs. Zusammenfassungen bleiben. Nur die Eigentümer des Projekts ändern das.",
+    "Ältere Nachrichten werden in jedem Tab dieses Projekts endgültig gelöscht, auch in privaten Tabs. Nur die Eigentümer des Projekts ändern das.",
   "agentChat.keep.confirm":
     "Nachrichten {limit} behalten? Ältere Nachrichten werden jetzt in jedem Tab dieses Projekts endgültig gelöscht.",
   "agentChat.keep.apply": "Übernehmen",
-  "agentChat.clear.own": "Meinen Chatverlauf löschen",
-  "agentChat.clear.shared": "Projektweiten Chat löschen",
+  "agentChat.clear.own": "Meinen Chat löschen",
+  "agentChat.clear.shared": "Projektchat löschen",
   "agentChat.clear.ownConfirm":
     "Ihren Chat mit Ihren Agenten in diesem Projekt (Tab „Alle“ und private Tabs) und seine Zusammenfassungen löschen? Das lässt sich nicht rückgängig machen.",
   "agentChat.clear.ownConfirmShared":
-    "Ihre privaten Tabs mit Ihren Agenten in diesem Projekt und ihre Zusammenfassungen löschen? Der für alle geöffnete Tab „Alle“ bleibt. Das lässt sich nicht rückgängig machen.",
+    "Ihre privaten Tabs mit Ihren Agenten in diesem Projekt und ihre Zusammenfassungen löschen? Der für alle geöffnete Tab „Alle“ bleibt.",
   "agentChat.clear.sharedConfirm":
-    "Jede Nachricht im Tab „Alle“ für alle Mitglieder und Agenten sowie seine Zusammenfassung löschen? Private Tabs bleiben. Das lässt sich nicht rückgängig machen.",
+    "Jede Nachricht im Tab „Alle“ für alle Mitglieder und Agenten sowie seine Zusammenfassung löschen? Private Tabs bleiben.",
   "agentChat.clear.done": "Chatverlauf gelöscht.",
 } satisfies AgentChatMessages;
