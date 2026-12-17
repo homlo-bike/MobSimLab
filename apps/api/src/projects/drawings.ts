@@ -233,7 +233,7 @@ const schematic = z.looseObject({
    * server's own disk, and a web address would make every viewer's browser or exported SVG call that site.
    */
   logo: z
-    .object({
+    .looseObject({
       src: z
         .string()
         .max(2 * 1024 * 1024)
