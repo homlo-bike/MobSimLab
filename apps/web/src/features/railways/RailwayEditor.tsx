@@ -339,6 +339,8 @@ const NEW_SWITCH: NewSwitchOpts = { junction: false, scissors: false, element: n
  */
 /** How long the edits must pause before the whole network's checks are built, ms. */
 const CHECKS_PAUSE_MS = 350;
+/** How much nearer (px) one line of a double track's end must be than the whole end to be picked instead. */
+const LINE_END_PX = 4;
 
 export function RailwayEditor({
   map,
@@ -1064,7 +1066,11 @@ export function RailwayEditor({
         if (wantTracks !== null && e.tracks !== wantTracks) continue;
         const p = map.project(e.lonlat);
         const d = Math.hypot(p.x - pt.x, p.y - pt.y);
-        if (d <= 10 && (!best || d < best.d)) best = { e, d };
+        // One line of a double track's end only when the click is clearly on it: zoomed out, the lines are a
+        // pixel apart, and a click on the end took one of them, so a double track drawn on from there became a
+        // single track 2 m beside the end that joined nothing (Syria test, 17 Dec).
+        const rank = d + (e.line === undefined ? 0 : LINE_END_PX);
+        if (d <= 10 && (!best || rank < best.d)) best = { e, d: rank };
       }
       return best?.e ?? null;
     },

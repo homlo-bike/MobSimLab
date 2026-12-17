@@ -55,7 +55,7 @@ describe("long calculations' answers saved with the project", () => {
     const view = a.build("railway", 0);
     const pub = a.publishLines("[lines]", "weekday");
     expect(one.runs()).toBe(2);
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(31_000);
     expect(s.saves()).toBe(1);
 
     // The page opened again: nothing kept in memory, the project's saved answers read back.
@@ -68,7 +68,7 @@ describe("long calculations' answers saved with the project", () => {
     expect(b.publishLines("[lines]", "weekday")).toBe(pub);
     expect(two.runs()).toBe(0);
     // Nothing new: not saved again.
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(31_000);
     expect(s.saves()).toBe(1);
 
     // Another engine works them out again.
@@ -82,7 +82,7 @@ describe("long calculations' answers saved with the project", () => {
     const s = store();
     keepAnswersFor("p1", s.api, false);
     rememberAnswer("k1", "v1");
-    await vi.advanceTimersByTimeAsync(10_000);
+    await vi.advanceTimersByTimeAsync(31_000);
     expect(s.saves()).toBe(0);
 
     keepAnswersFor("p1", s.api, true);
@@ -96,5 +96,25 @@ describe("long calculations' answers saved with the project", () => {
     // Both answers of the project were saved, and read back.
     expect(recallAnswer("k1")).toBe("v1");
     expect(recallAnswer("k2")).toBe("v2");
+  });
+
+  it("waits for the edits to pause before saving, and saves at once when the page is hidden", async () => {
+    vi.useFakeTimers();
+    const s = store();
+    keepAnswersFor("p1", s.api, true);
+    rememberAnswer("k1", "v1");
+    await vi.advanceTimersByTimeAsync(8_000);
+    rememberAnswer("k2", "v2");
+    await vi.advanceTimersByTimeAsync(8_000);
+    // A new answer 8 s after the one before: still none saved.
+    expect(s.saves()).toBe(0);
+    const state = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(s.saves()).toBe(1);
+    state.mockRestore();
+    // Nothing waits any more: the timer was taken back.
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(s.saves()).toBe(1);
   });
 });

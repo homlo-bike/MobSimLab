@@ -1,9 +1,10 @@
 import { STOP_RULES } from "../map/stopRules";
+import { projectRailRules, type ProjectRailRules } from "../features/railways/projectRules";
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Region } from "../features/benefits/regions";
-import { loadRailEngine } from "../features/railways/engine";
-import type { Network, RailEngineLoader, RailView } from "../features/railways/types";
+import { loadRailEngineAway } from "../features/railways/engine";
+import type { Network, RailView } from "../features/railways/types";
 import type { SavedStreetLine } from "../features/street-lines/saved";
 import { lineRoutes } from "../features/railways/lineRoutes";
 import type { LinePaths } from "../features/railways/linePaths";
@@ -182,6 +183,15 @@ export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record
   };
 }
 
+/** What the pinned layers need of the rail engine. */
+export interface PinEngine {
+  build(doc: Network): Promise<RailView>;
+  dispose(): void;
+}
+
+/** Wait after the railway last changed before it is built again for the pinned layers. */
+const PIN_BUILD_DELAY_MS = 300;
+
 /**
  * Purpose: draw the elements switched on in Map layers that the network backdrop does not draw (PINNABLE) on every
  * map tab, whatever tool is open, under the tools' own layers. They answer no clicks.
@@ -191,36 +201,70 @@ export function PinnedLayers({
   map,
   pinned,
   content,
-  loadRail = loadRailEngine,
+  loadRail = loadRailEngineAway,
 }: {
   map: MapLibreMap | null;
   pinned: ReadonlySet<PinnedLayer>;
   content: ProjectContent;
-  loadRail?: RailEngineLoader;
+  /** Starts the engine the railway is built on, in a Web Worker (tests give one of their own). */
+  loadRail?: () => Promise<PinEngine>;
 }) {
   const needRail = pinned.has("stations") || pinned.has("serviceLines");
   const railway = content.railway;
   const [view, setView] = useState<RailView | null>(null);
+  // One engine for as long as the layers are shown: starting one for each change cost a second on a large railway.
+  const engine = useRef<{
+    load: () => Promise<PinEngine>;
+    rules: ProjectRailRules;
+    ready: Promise<PinEngine>;
+  } | null>(null);
+  useEffect(
+    () => () => {
+      void engine.current?.ready.then(
+        (e) => e.dispose(),
+        () => undefined,
+      );
+      engine.current = null;
+    },
+    [],
+  );
   useEffect(() => {
     if (!needRail || !railway || !(railway.tracks.length || railway.stations.length)) {
       setView(null);
       return;
     }
     let live = true;
-    loadRail().then(
-      (e) => {
-        try {
-          if (live) setView(e.build(railway, null));
-        } catch {
-          if (live) setView(null);
-        } finally {
-          e.dispose();
-        }
-      },
-      () => live && setView(null),
-    );
+    // Built away from the page, once the railway has stopped changing for a moment: built on the page, every edit of
+    // the Syria railway held it for half a second or more (17 Dec).
+    const timer = setTimeout(() => {
+      // A new engine when the project's design rules changed too: an engine takes them once, when it starts.
+      const rules = projectRailRules();
+      if (engine.current?.load !== loadRail || engine.current.rules !== rules) {
+        void engine.current?.ready.then(
+          (e) => e.dispose(),
+          () => undefined,
+        );
+        engine.current = { load: loadRail, rules, ready: loadRail() };
+      }
+      const mine = engine.current;
+      mine.ready
+        .then((e) => e.build(railway))
+        .then(
+          (v) => live && setView(v),
+          () => {
+            if (live) setView(null);
+            // The engine could not start or stopped: the next change starts another, and this one is ended.
+            if (engine.current === mine) engine.current = null;
+            void mine.ready.then(
+              (e) => e.dispose(),
+              () => undefined,
+            );
+          },
+        );
+    }, PIN_BUILD_DELAY_MS);
     return () => {
       live = false;
+      clearTimeout(timer);
     };
   }, [railway, needRail, loadRail]);
 
