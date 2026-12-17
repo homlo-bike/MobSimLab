@@ -1,5 +1,5 @@
 import type { SavedDepot } from "../depots/types";
-import { loadRailEngine } from "../railways/engine";
+import { buildRailView, loadRailEngine } from "../railways/engine";
 import type { LinePaths } from "../railways/linePaths";
 import type { Network, RailEngineLoader, RailView } from "../railways/types";
 import { sidedLegs } from "../street-lines/geojson";
@@ -220,12 +220,7 @@ export async function takeSnapshot(
   let view: RailView | null = null;
   if (src.railway && (src.railway.tracks.length || src.railway.stations.length)) {
     try {
-      const e = await loadRail();
-      try {
-        view = e.build(src.railway, null);
-      } finally {
-        e.dispose();
-      }
+      view = await buildRailView(src.railway, loadRail);
     } catch {
       view = null;
     }

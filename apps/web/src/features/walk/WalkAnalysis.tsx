@@ -8,7 +8,7 @@ import {
   type PopulationFetcher,
   type PopulationSource,
 } from "../noise/population";
-import { loadRailEngine } from "../railways/engine";
+import { buildRailView, loadRailEngine } from "../railways/engine";
 import type { Network, RailEngineLoader } from "../railways/types";
 import { fetchWalkTile, loadWalkEngine } from "../street-lines/engine";
 import { fetchGroundHeights, type HeightFetcher } from "../journey-planner/heights";
@@ -166,14 +166,9 @@ export function WalkAnalysis({
       setRail({ stops: [], lines: [] });
       return;
     }
-    void loadRail()
-      .then((e) => {
-        try {
-          const view = e.build(railway, null);
-          if (live) setRail(railNetwork(railway, view));
-        } finally {
-          e.dispose();
-        }
+    void buildRailView(railway, loadRail)
+      .then((view) => {
+        if (live) setRail(railNetwork(railway, view));
       })
       .catch(() => live && setRail({ stops: [], lines: [] }));
     return () => {
