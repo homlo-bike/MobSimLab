@@ -120,6 +120,9 @@ export const roadPt = {
   "visuals.trackHint": "Indicar as vias da estação sob o ponteiro",
   "visuals.trackHintNote":
     "Ao desenhar uma via, as vias da estação a que o próximo clique se liga são indicadas junto ao ponteiro onde vários pontos de ligação se sobrepõem.",
+  "visuals.levelColors": "Cores dos níveis",
+  "visuals.levelColorsNote":
+    "Vias e estações assumem no mapa a cor do seu nível; as subterrâneas ficam tracejadas.",
   "visuals.defaultMin": "Padrão: {value} min",
   "visuals.reset": "Usar o padrão",
   "visuals.legend.onTime": "Pontual (até {min} min de atraso)",

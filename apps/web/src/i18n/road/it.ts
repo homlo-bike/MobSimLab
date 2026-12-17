@@ -124,6 +124,9 @@ export const roadIt = {
   "visuals.trackHint": "Indica i binari di stazione sotto il puntatore",
   "visuals.trackHintNote":
     "Mentre si disegna un binario, i binari di stazione a cui si collega il clic successivo sono indicati accanto al puntatore dove più punti di collegamento si sovrappongono.",
+  "visuals.levelColors": "Colori dei livelli",
+  "visuals.levelColorsNote":
+    "Binari e stazioni prendono sulla mappa il colore del loro livello; quelli sotterranei sono tratteggiati.",
   "visuals.defaultMin": "Predefinito: {value} min",
   "visuals.reset": "Usa il predefinito",
   "visuals.legend.onTime": "Puntuale (fino a {min} min di ritardo)",

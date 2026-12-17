@@ -23,6 +23,7 @@ import { MultiStationInspector, MultiTrackInspector } from "./MultiInspector";
 import { SignalInspector, StationInspector, SwitchInspector } from "./RailInspectors";
 import type { RailPanelProps as Props } from "./railPanelTypes";
 import { ServiceLinesPanel } from "./ServiceLinesPanel";
+import { PointInspector } from "./PointInspector";
 import { TrackInspector } from "./TrackInspector";
 import { ScenarioField } from "../scenarios/ScenarioField";
 
@@ -168,6 +169,8 @@ export function RailPanel(props: Props) {
   // A selected object shows only its own settings; the tools that place new elements show their settings and the
   // mode they use; otherwise the network: its figures, lines and lists.
   const inspecting = kind !== null && sel !== null;
+  // A point of a track picked on the map: only its settings, so it reads as the one being edited (Homlo).
+  const point = inspecting && kind === "track" && (sel.pi !== undefined || !!sel.end);
   // Several tracks or stations picked with Shift-click: only the settings they share.
   const multiIds = sel ? [sel.id, ...(sel.more ?? [])] : [];
   const multi = multiIds.length > 1;
@@ -225,7 +228,8 @@ export function RailPanel(props: Props) {
           )}
         </>
       )}
-      {inspecting && (
+      {point && <PointInspector t={doc.tracks.find((s) => s.id === sel!.id)!} {...props} />}
+      {inspecting && !point && (
         <button
           type="button"
           onClick={() => a.select(null)}
@@ -234,7 +238,7 @@ export function RailPanel(props: Props) {
           {t("rail.backToNetwork")}
         </button>
       )}
-      {inspecting && (kind === "track" || kind === "station") && (
+      {inspecting && !point && (kind === "track" || kind === "station") && (
         <p className="text-xs text-slate-500">{t("rail.multi.shiftHint")}</p>
       )}
 
@@ -375,7 +379,7 @@ export function RailPanel(props: Props) {
       {inspecting && !multi && kind === "station" && (
         <StationInspector st={doc.stations.find((s) => s.id === sel!.id)!} {...props} />
       )}
-      {inspecting && !multi && kind === "track" && (
+      {inspecting && !point && !multi && kind === "track" && (
         <TrackInspector t={doc.tracks.find((s) => s.id === sel!.id)!} {...props} />
       )}
       {inspecting && kind === "switch" && (
@@ -387,11 +391,12 @@ export function RailPanel(props: Props) {
       {inspecting && kind === "changeover" && (
         <ChangeoverInspector c={doc.changeovers!.find((x) => x.id === sel!.id)!} {...props} />
       )}
-      {inspecting && !multi && sel && kind && RAIL_LISTS[kind] && (
+      {inspecting && !point && !multi && sel && kind && RAIL_LISTS[kind] && (
         <ScenarioField object={{ kind: "railway", list: RAIL_LISTS[kind]!, key: String(sel.id) }} />
       )}
       {/* Generated signals get new ids when the design changes, so only the planner's own carry comments. */}
       {kind &&
+        !point &&
         kind !== "changeover" &&
         sel &&
         !multi &&

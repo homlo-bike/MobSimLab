@@ -119,6 +119,9 @@ export const roadAr = {
   "visuals.trackHint": "تسمية سكك المحطة تحت المؤشر",
   "visuals.trackHintNote":
     "أثناء رسم سكة، تُسمّى بجانب المؤشر سكك المحطة التي ستتصل بها النقرة التالية حيث تتراكب عدة نقاط اتصال.",
+  "visuals.levelColors": "ألوان المستويات",
+  "visuals.levelColorsNote":
+    "تأخذ المسارات والمحطات لون مستواها على الخريطة؛ وتُرسم التي تحت الأرض بخط متقطع.",
   "visuals.defaultMin": "الافتراضي: {value} دقيقة",
   "visuals.reset": "استخدام الافتراضي",
   "visuals.legend.onTime": "في الموعد (تأخير حتى {min} دقيقة)",

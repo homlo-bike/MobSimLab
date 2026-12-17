@@ -104,6 +104,8 @@ export function useEditorKeys({
       }
       if ((ev.key === "Delete" || ev.key === "Backspace") && s.sel && s.doc) {
         ev.preventDefault();
+        // A track's free end picked as its first or last point is not deleted with its track.
+        if (s.sel.end) return;
         if (s.sel.pi !== undefined) {
           const { id, pi } = s.sel;
           setDoc(update(s.doc, "tracks", id, (t) => ({ ...t, points: t.points.filter((_, i) => i !== pi) })));

@@ -117,6 +117,8 @@ export const roadZh = {
   "visuals.railTitle": "铁路编辑器",
   "visuals.trackHint": "显示指针下的站线名称",
   "visuals.trackHintNote": "绘制轨道时，在多个连接点重叠的地方，指针旁会显示下一次点击将接入的站线。",
+  "visuals.levelColors": "层级颜色",
+  "visuals.levelColorsNote": "轨道和车站在地图上显示其所在层级的颜色；地下的以虚线表示。",
   "visuals.defaultMin": "默认：{value} 分钟",
   "visuals.reset": "使用默认值",
   "visuals.legend.onTime": "准点（晚点不超过 {min} 分钟）",

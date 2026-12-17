@@ -121,6 +121,9 @@ export const roadTr = {
   "visuals.trackHint": "İşaretçinin altındaki istasyon hatlarını adlandır",
   "visuals.trackHintNote":
     "Bir hat çizerken, birkaç bağlantı noktasının üst üste geldiği yerde sonraki tıklamanın bağlanacağı istasyon hatları işaretçinin yanında adlandırılır.",
+  "visuals.levelColors": "Seviye renkleri",
+  "visuals.levelColorsNote":
+    "Hatlar ve istasyonlar haritada seviyelerinin rengini alır; yeraltındakiler kesikli çizilir.",
   "visuals.defaultMin": "Varsayılan: {value} dk",
   "visuals.reset": "Varsayılanı kullan",
   "visuals.legend.onTime": "Zamanında ({min} dk gecikmeye kadar)",

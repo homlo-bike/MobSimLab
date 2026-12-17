@@ -121,6 +121,9 @@ export const roadPl = {
   "visuals.trackHint": "Nazywaj tory stacyjne pod wskaźnikiem",
   "visuals.trackHintNote":
     "Podczas rysowania toru tory stacyjne, do których dołączy następne kliknięcie, są nazywane obok wskaźnika tam, gdzie kilka punktów połączenia nakłada się na siebie.",
+  "visuals.levelColors": "Kolory poziomów",
+  "visuals.levelColorsNote":
+    "Tory i stacje mają na mapie kolor swojego poziomu; podziemne są rysowane linią przerywaną.",
   "visuals.defaultMin": "Domyślnie: {value} min",
   "visuals.reset": "Użyj domyślnej",
   "visuals.legend.onTime": "Punktualny (do {min} min opóźnienia)",

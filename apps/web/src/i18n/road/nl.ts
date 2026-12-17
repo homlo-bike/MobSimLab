@@ -122,6 +122,9 @@ export const roadNl = {
   "visuals.trackHint": "Stationssporen onder de aanwijzer benoemen",
   "visuals.trackHintNote":
     "Tijdens het tekenen van een spoor worden de stationssporen waarop de volgende klik aansluit naast de aanwijzer benoemd waar meerdere aansluitpunten over elkaar liggen.",
+  "visuals.levelColors": "Kleuren per niveau",
+  "visuals.levelColorsNote":
+    "Sporen en stations krijgen op de kaart de kleur van hun niveau; ondergrondse zijn gestippeld.",
   "visuals.defaultMin": "Standaard: {value} min",
   "visuals.reset": "Standaard gebruiken",
   "visuals.legend.onTime": "Op tijd (tot {min} min te laat)",

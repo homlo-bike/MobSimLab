@@ -41,12 +41,11 @@ const CONSTRUCTION: ("new" | ExistingTrack)[] = ["new", "keep", "renew", "upgrad
 /** What trains stand on a storage track for. */
 const STORAGE_ROLES: StorageRole[] = ["layover", "overnight", "both"];
 
-export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props & { t: Track }) {
+export function TrackInspector({ t: track, doc, view, actions: a }: Props & { t: Track }) {
   const { t: tr } = useI18n();
   const t = track;
   const tv = view.tracks.find((x) => x.id === t.id);
   const set = (f: (x: Track) => Track) => a.setDoc(update(doc, "tracks", t.id, f));
-  const pi = sel?.pi !== undefined ? t.points[sel.pi] : undefined;
   // The railway system the planner just chose for a track, while its turnouts are offered for a swap.
   const [swap, setSwap] = useState<{ track: number; mode: RailMode } | null>(null);
   return (
@@ -296,61 +295,6 @@ export function TrackInspector({ t: track, doc, view, sel, actions: a }: Props &
         </Row>
       )}
       {t.use === "storage" && <YardControl track={t} doc={doc} view={view} setDoc={a.setDoc} />}
-      {pi && sel?.pi !== undefined && (
-        <div className="flex flex-col gap-2 rounded border border-amber-300 bg-amber-50 p-2">
-          <b>{tr("rail.pointN", { n: sel.pi + 1 })}</b>
-          <Segmented
-            label={tr("rail.pointLevel")}
-            value={pi.level ?? t.level}
-            options={levelOpts(tr)}
-            onChange={(level) =>
-              set((x) => ({ ...x, points: x.points.map((q, i) => (i === sel.pi ? { ...q, level } : q)) }))
-            }
-          />
-          <Row label={tr("rail.radiusEmpty")}>
-            <input
-              type="number"
-              aria-label={tr("rail.curveRadius")}
-              value={pi.radius_m ?? ""}
-              min={0}
-              onChange={(e) => {
-                const v = e.target.value === "" ? null : Math.max(1, Number(e.target.value));
-                set((x) => ({
-                  ...x,
-                  points: x.points.map((q, i) => (i === sel.pi ? { ...q, radius_m: v } : q)),
-                }));
-              }}
-              className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
-            />
-          </Row>
-          <Row label={tr("rail.transitionEmpty")}>
-            <input
-              type="number"
-              aria-label={tr("rail.transition")}
-              value={pi.transition_m ?? ""}
-              min={0}
-              onChange={(e) => {
-                const v = e.target.value === "" ? null : Math.max(0, Number(e.target.value));
-                set((x) => ({
-                  ...x,
-                  points: x.points.map((q, i) => (i === sel.pi ? { ...q, transition_m: v } : q)),
-                }));
-              }}
-              className="w-20 rounded border border-slate-300 px-1 py-0.5 text-end"
-            />
-          </Row>
-          <button
-            type="button"
-            className="rounded border border-red-300 px-2 py-1 text-red-700"
-            onClick={() => {
-              set((x) => ({ ...x, points: x.points.filter((_, i) => i !== sel.pi) }));
-              a.select({ id: t.id });
-            }}
-          >
-            {tr("rail.removePoint")}
-          </button>
-        </div>
-      )}
       {tv && tv.curves.length > 0 && (
         <table className="w-full text-xs">
           <thead className="text-slate-500">

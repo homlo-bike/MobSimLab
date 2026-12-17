@@ -122,6 +122,9 @@ export const roadEs = {
   "visuals.trackHint": "Nombrar las vías de estación bajo el puntero",
   "visuals.trackHintNote":
     "Al dibujar una vía, las vías de estación a las que se une el siguiente clic se nombran junto al puntero donde varios puntos de conexión quedan superpuestos.",
+  "visuals.levelColors": "Colores por nivel",
+  "visuals.levelColorsNote":
+    "Las vías y estaciones toman el color de su nivel en el mapa; las subterráneas van discontinuas.",
   "visuals.defaultMin": "Predeterminado: {value} min",
   "visuals.reset": "Usar el valor predeterminado",
   "visuals.legend.onTime": "Puntual (hasta {min} min de retraso)",

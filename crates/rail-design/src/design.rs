@@ -2137,11 +2137,9 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 continue;
             };
             let m = at_anchor.entry((a.id, start)).or_default();
-            grid.near(e.p, reach, |owner, dd, _| {
-                if owner != a.id {
-                    let d = m.entry(owner).or_insert(f64::INFINITY);
-                    *d = d.min(dd);
-                }
+            grid.near_others(e.p, reach, Some(a.id), |owner, dd, _| {
+                let d = m.entry(owner).or_insert(f64::INFINITY);
+                *d = d.min(dd);
             });
         }
     }
@@ -2165,10 +2163,7 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 if anchored_near(a, q.s) || crossings.iter().any(|c| c.p.dist(q.p) < 40.0) {
                     continue;
                 }
-                grid.near(q.p, reach, |owner, dd, sb| {
-                    if owner == a.id {
-                        return;
-                    }
+                grid.near_others(q.p, reach, Some(a.id), |owner, dd, sb| {
                     let b = by_id[&owner];
                     if anchored_near(b, sb) || a.order_at(q.s) != b.order_at(sb) {
                         return;
