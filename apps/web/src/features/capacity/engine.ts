@@ -1,3 +1,4 @@
+import { timeEngine } from "../../logging/timing";
 import { startEngine } from "../../shell/serverWorker";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { CapacityEngine, EngineLoader } from "./types";
@@ -34,12 +35,16 @@ export const loadWorkerEngine: EngineLoader = async (src) => {
     waiting.clear();
   };
   const call = <T>(op: string, args: Record<string, unknown> = {}) =>
-    new Promise<T>((ok, fail) => {
-      if (stopped) return fail(stopped);
-      const id = next++;
-      waiting.set(id, { ok: ok as (v: unknown) => void, fail });
-      worker.postMessage({ id, op, ...args });
-    });
+    timeEngine(
+      "capacity",
+      op,
+      new Promise<T>((ok, fail) => {
+        if (stopped) return fail(stopped);
+        const id = next++;
+        waiting.set(id, { ok: ok as (v: unknown) => void, fail });
+        worker.postMessage({ id, op, ...args });
+      }),
+    );
   try {
     await call("load", { network: src.topology, lines: src.lines });
   } catch (e) {

@@ -36,6 +36,7 @@ export const loadWasmPlanner: PlannerLoader = async (timetable, settings) => {
         () => new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
       ),
       "the journey planner stopped",
+      "journeyPlanner",
     );
     const json = async <T>(method: string, ...args: unknown[]) =>
       JSON.parse(await away.call<string>(method, ...args)) as T;
@@ -83,6 +84,7 @@ export const loadWasmReach: ReachLoader = async (timetable, settings) => {
         () => new Worker(new URL("./journeyPlanner.worker.ts", import.meta.url), { type: "module" }),
       ),
       "the journey planner stopped",
+      "journeyPlanner",
     );
     try {
       await away.call("compile", JSON.stringify(timetable), JSON.stringify(settings));

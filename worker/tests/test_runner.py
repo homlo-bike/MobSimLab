@@ -184,3 +184,25 @@ def test_a_resumed_simulation_goes_on_with_the_next_step(monkeypatch: Any) -> No
     settled = next(p for sql, p in conn.statements if sql == runner.SETTLE)
     assert settled["result"].obj["steps_done"] == ["road:am", "road:pm"]
     assert settled["result"].obj["parts"] == ["road-am", "road-pm"]
+
+
+def test_a_taken_job_says_how_long_it_waited_in_the_queue() -> None:
+    from mobsim_worker.queue import Queue
+
+    class Conn:
+        def __init__(self, row: Any) -> None:
+            self.row = row
+
+        def execute(self, _sql: str, _params: Any = None) -> Any:
+            row = self.row
+
+            class Rows:
+                def fetchone(self) -> Any:
+                    return row
+
+            return Rows()
+
+    job = Queue(Conn(("j1", {"runId": "r"}, 0, 12.345))).fetch()
+    assert job is not None and job.queued_s == 12.3
+    old = Queue(Conn(("j2", {}, 1))).fetch()
+    assert old is not None and old.queued_s == 0.0

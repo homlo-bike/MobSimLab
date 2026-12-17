@@ -17,6 +17,7 @@ import { LogLevelController } from "./log-level.controller";
 import { LogsController } from "./logs.controller";
 import { NestWinstonLogger } from "./nest-logger";
 import { RecentLogs } from "./recent.transport";
+import { setTimingLogger, SUMMARY_EVERY_MS, watchEventLoop, writeRouteSummary } from "./timing";
 
 /** How often the log partitions are created ahead and old ones dropped. */
 const MAINTAIN_EVERY_MS = 60 * 60 * 1000;
@@ -29,6 +30,8 @@ const MAINTAIN_EVERY_MS = 60 * 60 * 1000;
 export class LogMaintenance implements OnApplicationBootstrap, BeforeApplicationShutdown {
   private readonly transport: DatabaseTransport;
   private timer: NodeJS.Timeout | null = null;
+  /** Writes the per-minute request times (timing.ts). */
+  private summaryTimer: NodeJS.Timeout | null = null;
   private running: Promise<void> = Promise.resolve();
 
   constructor(
@@ -40,6 +43,9 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
 
   onApplicationBootstrap(): void {
     this.logger.add(this.transport);
+    setTimingLogger(this.logger);
+    watchEventLoop(true);
+    this.summaryTimer = setInterval(() => writeRouteSummary(), SUMMARY_EVERY_MS).unref();
     this.running = this.maintain();
     this.timer = setInterval(() => {
       this.running = this.maintain();
@@ -49,6 +55,10 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
   /** Runs before any module's shutdown hook, so the database is still open for the last entries. */
   async beforeApplicationShutdown(): Promise<void> {
     if (this.timer) clearInterval(this.timer);
+    if (this.summaryTimer) clearInterval(this.summaryTimer);
+    writeRouteSummary();
+    watchEventLoop(false);
+    setTimingLogger(null);
     await this.running;
     this.logger.remove(this.transport);
     await this.transport.flush();

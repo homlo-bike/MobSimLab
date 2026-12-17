@@ -39,7 +39,8 @@ UPDATE pgboss.job j SET
   retry_count = CASE WHEN j.started_on IS NOT NULL THEN j.retry_count + 1 ELSE j.retry_count END
 FROM next
 WHERE j.name = %(name)s AND j.id = next.id
-RETURNING j.id::text, j.data, j.retry_count
+RETURNING j.id::text, j.data, j.retry_count,
+  EXTRACT(EPOCH FROM (j.started_on - COALESCE(j.start_after, j.created_on)))::float8
 """
 
 # Every settle names the attempt the worker took, as pg-boss's attempt fence does.
@@ -75,11 +76,13 @@ class Job:
         id: pg-boss job ID.
         data: The job's data (``{"runId": ...}``).
         attempt: ``retry_count`` at the time it was taken; it names this attempt.
+        queued_s: Seconds the job waited in the queue before this worker took it.
     """
 
     id: str
     data: dict[str, Any]
     attempt: int
+    queued_s: float = 0.0
 
 
 class Queue:
@@ -116,8 +119,11 @@ class Queue:
         row = self.conn.execute(FETCH, {"name": self.name}).fetchone()
         if row is None:
             return None
-        job_id, data, attempt = row
-        return Job(id=str(job_id), data=dict(data or {}), attempt=int(attempt))
+        job_id, data, attempt, *rest = row
+        queued = float(rest[0]) if rest and rest[0] is not None else 0.0
+        return Job(
+            id=str(job_id), data=dict(data or {}), attempt=int(attempt), queued_s=round(max(queued, 0.0), 1)
+        )
 
     def touch(self, job: Job) -> bool:
         """Beat the job's heartbeat, so pg-boss's supervisor knows the worker is alive.

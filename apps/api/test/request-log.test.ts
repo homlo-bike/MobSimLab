@@ -121,7 +121,7 @@ describe("request log (#340)", () => {
     answer(logger, "/mcp", 200, { tookMs: SLOW_REQUEST_MS + 500 });
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatchObject({ level: "WARN", context: { status: 200 } });
-    expect(lines[0]!.message).toMatch(/^GET \/api\/projects\/p-1\/drawings\/railway 200 10500 ms$/);
+    expect(lines[0]!.message).toMatch(/^GET \/api\/projects\/p-1\/drawings\/railway 200 1500 ms$/);
   });
 
   it("writes a caller that hung up after waiting long as WARN, and a quick hang-up only at DEBUG", () => {

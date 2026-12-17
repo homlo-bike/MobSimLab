@@ -1,3 +1,4 @@
+import { timeEngine } from "../logging/timing";
 import { type EngineMsg, errorWithMsg } from "../i18n/engine";
 import type { WorkerLike } from "./serverWorker";
 
@@ -28,10 +29,11 @@ export interface AwayCalls {
 export const canRunAway = () => typeof Worker !== "undefined";
 
 /**
- * Purpose: the calls of a worker. Inputs: the worker (already started) and what stopped means in words, for the
- * error of calls that were waiting. Side effects: takes over the worker's `onmessage` and `onerror`.
+ * Purpose: the calls of a worker. Inputs: the worker (already started), what stopped means in words, for the
+ * error of calls that were waiting, and the engine's name for the timing log (logging/timing.ts).
+ * Side effects: takes over the worker's `onmessage` and `onerror`; every call is timed.
  */
-export function awayCalls(worker: WorkerLike, stoppedText: string): AwayCalls {
+export function awayCalls(worker: WorkerLike, stoppedText: string, engine = "engine"): AwayCalls {
   let next = 0;
   let ended = false;
   const waiting = new Map<number, { resolve: (out: unknown) => void; reject: (e: Error) => void }>();
@@ -50,12 +52,16 @@ export function awayCalls(worker: WorkerLike, stoppedText: string): AwayCalls {
   worker.onerror = (e) => fail(new Error(e.message || stoppedText));
   return {
     call: <T>(method: string, ...args: unknown[]) =>
-      new Promise<T>((resolve, reject) => {
-        if (ended) return reject(new Error(stoppedText));
-        const id = next++;
-        waiting.set(id, { resolve: resolve as (out: unknown) => void, reject });
-        worker.postMessage({ id, method, args } satisfies AwayMessage);
-      }),
+      timeEngine(
+        engine,
+        method,
+        new Promise<T>((resolve, reject) => {
+          if (ended) return reject(new Error(stoppedText));
+          const id = next++;
+          waiting.set(id, { resolve: resolve as (out: unknown) => void, reject });
+          worker.postMessage({ id, method, args } satisfies AwayMessage);
+        }),
+      ),
     end: () => {
       if (ended) return;
       ended = true;
