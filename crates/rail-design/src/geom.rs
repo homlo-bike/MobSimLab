@@ -369,17 +369,29 @@ impl std::hash::Hasher for CellHasher {
 }
 
 /// Grid cells by their (x, y) index, hashed with [`CellHasher`].
-type Cells = std::collections::HashMap<
-    (i64, i64),
-    Vec<(usize, usize)>,
-    std::hash::BuildHasherDefault<CellHasher>,
->;
+type Cells =
+    std::collections::HashMap<(i64, i64), Vec<usize>, std::hash::BuildHasherDefault<CellHasher>>;
+
+/// Segments of a line kept together in a grid's cells: one entry in a cell for a run of segments
+/// instead of one for each. Adding every segment of a national network's lines to the cells one by
+/// one took a fifth of drawing it (Syria test).
+const GRID_RUN: usize = 16;
+
+/// A run of a line's segments in a grid: the line, its first segment, the segment after its last,
+/// and the box round its points.
+struct GridRun {
+    line: usize,
+    i0: usize,
+    i1: usize,
+    bbox: BBox,
+}
 
 /// Uniform grid over polylines for "what is near this point" queries.
 pub struct Grid<'a> {
     cell: f64,
     cells: Cells,
     lines: Vec<(u32, &'a [Sample])>,
+    runs: Vec<GridRun>,
 }
 
 impl<'a> Grid<'a> {
@@ -389,6 +401,7 @@ impl<'a> Grid<'a> {
             cell,
             cells: Default::default(),
             lines: vec![],
+            runs: vec![],
         }
     }
     fn key(&self, p: P2) -> (i64, i64) {
@@ -401,27 +414,31 @@ impl<'a> Grid<'a> {
     pub fn add(&mut self, owner: u32, line: &'a [Sample]) {
         let li = self.lines.len();
         self.lines.push((owner, line));
-        let Some(first) = line.first() else {
+        if line.len() < 2 {
             return;
-        };
-        let mut a = self.key(first.p);
-        for i in 0..line.len() - 1 {
-            let b = self.key(line[i + 1].p);
-            if a == b {
-                // Most segments lie in one cell.
-                self.cells.entry(a).or_default().push((li, i));
-            } else {
-                for x in a.0.min(b.0)..=a.0.max(b.0) {
-                    for y in a.1.min(b.1)..=a.1.max(b.1) {
-                        self.cells.entry((x, y)).or_default().push((li, i));
-                    }
+        }
+        let mut i0 = 0;
+        while i0 < line.len() - 1 {
+            let i1 = (i0 + GRID_RUN).min(line.len() - 1);
+            let bbox = BBox::of(line[i0..=i1].iter().map(|q| q.p));
+            let (a, b) = (self.key(bbox.min), self.key(bbox.max));
+            let ri = self.runs.len();
+            self.runs.push(GridRun {
+                line: li,
+                i0,
+                i1,
+                bbox,
+            });
+            for x in a.0..=b.0 {
+                for y in a.1..=b.1 {
+                    self.cells.entry((x, y)).or_default().push(ri);
                 }
             }
-            a = b;
+            i0 = i1;
         }
     }
     /// Purpose: call `f(owner, distance, chainage)` for every segment within `r` of `p`
-    /// (a segment may be reported more than once).
+    /// (a segment may be reported more than once, and in any order).
     pub fn near(&self, p: P2, r: f64, f: impl FnMut(u32, f64, f64)) {
         self.near_others(p, r, None, f);
     }
@@ -439,32 +456,36 @@ impl<'a> Grid<'a> {
             self.key(p.sub(P2::new(r, r))),
             self.key(p.add(P2::new(r, r))),
         );
+        let reach = BBox { min: p, max: p };
         for x in a.0..=b.0 {
             for y in a.1..=b.1 {
                 let Some(v) = self.cells.get(&(x, y)) else {
                     continue;
                 };
-                for &(li, i) in v {
-                    let (owner, line) = self.lines[li];
-                    if except == Some(owner) {
+                for &ri in v {
+                    let run = &self.runs[ri];
+                    let (owner, line) = self.lines[run.line];
+                    if except == Some(owner) || !run.bbox.overlaps(&reach, r) {
                         continue;
                     }
-                    let (q0, q1) = (line[i], line[i + 1]);
-                    let ab = q1.p.sub(q0.p);
-                    let l2 = ab.dot(ab);
-                    let t = if l2 > 0.0 {
-                        (p.sub(q0.p).dot(ab) / l2).clamp(0.0, 1.0)
-                    } else {
-                        0.0
-                    };
-                    let e = p.sub(q0.p.add(ab.mul(t)));
-                    // Squared first: `hypot` is slow in WebAssembly and most segments are far.
-                    if e.dot(e) > r * r * (1.0 + 1e-9) + 1e-9 {
-                        continue;
-                    }
-                    let d = e.len();
-                    if d <= r {
-                        f(owner, d, q0.s + (q1.s - q0.s) * t);
+                    for i in run.i0..run.i1 {
+                        let (q0, q1) = (line[i], line[i + 1]);
+                        let ab = q1.p.sub(q0.p);
+                        let l2 = ab.dot(ab);
+                        let t = if l2 > 0.0 {
+                            (p.sub(q0.p).dot(ab) / l2).clamp(0.0, 1.0)
+                        } else {
+                            0.0
+                        };
+                        let e = p.sub(q0.p.add(ab.mul(t)));
+                        // Squared first: `hypot` is slow in WebAssembly and most segments are far.
+                        if e.dot(e) > r * r * (1.0 + 1e-9) + 1e-9 {
+                            continue;
+                        }
+                        let d = e.len();
+                        if d <= r {
+                            f(owner, d, q0.s + (q1.s - q0.s) * t);
+                        }
                     }
                 }
             }

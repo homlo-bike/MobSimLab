@@ -2106,7 +2106,9 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
         (g.start.dir.is_some() && s < lead)
             || (g.end.is_some_and(|e| e.dir.is_some()) && s > g.length - lead)
     };
-    let mut grid = Grid::new(25.0);
+    // Coarse cells: each cell made is an allocation, and the runs of segments in a cell that are not
+    // near are passed over by their boxes.
+    let mut grid = Grid::new(100.0);
     for g in geos {
         for l in &g.lines {
             grid.add(g.id, l);
