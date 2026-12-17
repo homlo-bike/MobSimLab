@@ -2243,9 +2243,19 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             b,
         ));
     }
-    // Tracks running through a station box on its level without being attached to it.
+    // Tracks running through a station box on its level without being attached to it. Only tracks that come
+    // near the station are looked along (every station against every point of every track took a fifth of a
+    // large railway's build: Syria, 17 Dec).
     for st in &dz.stations {
-        for g in geos {
+        let reach = st.half_len.hypot(st.half_w);
+        let near = BBox {
+            min: P2::new(st.centre.x - reach, st.centre.y - reach),
+            max: P2::new(st.centre.x + reach, st.centre.y + reach),
+        };
+        for (g, b) in geos.iter().zip(&boxes) {
+            if !b.overlaps(&near, 0.0) {
+                continue;
+            }
             let attached =
                 |a: &Anchor| matches!(a, Anchor::Station { station, .. } if *station == st.id);
             let t = net.tracks.iter().find(|t| t.id == g.id);

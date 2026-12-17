@@ -22,7 +22,7 @@ use crate::issue::Severity;
 use crate::model::{Level, StorageRole, TrackUse};
 use crate::params::RailMode;
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Schema id of the export.
 pub const SCHEMA: &str = "mobsimlab.rail-topology/1";
@@ -2208,14 +2208,17 @@ fn generate_signals(
         areas[i].iter().any(|(a, b, _)| x > a + 0.5 && x < b - 0.5)
     };
     let mut out: Vec<SecSignal> = Vec::new();
-    let push = |out: &mut Vec<SecSignal>, sig: SecSignal| {
-        if !out
-            .iter()
-            .any(|o| o.seg == sig.seg && o.to == sig.to && (o.x - sig.x).abs() < 1.0)
-        {
-            out.push(sig);
-        }
-    };
+    // The signals of each section and direction, by their place in `out`: looking through all of them for
+    // each new one took most of a large railway's build (Syria, 17 Dec).
+    let mut by: HashMap<(usize, bool), Vec<usize>> = HashMap::new();
+    let push =
+        |out: &mut Vec<SecSignal>, by: &mut HashMap<(usize, bool), Vec<usize>>, sig: SecSignal| {
+            let here = by.entry((sig.seg, sig.to)).or_default();
+            if !here.iter().any(|&k| (out[k].x - sig.x).abs() < 1.0) {
+                here.push(out.len());
+                out.push(sig);
+            }
+        };
     // The legs of a double junction or scissors crossover cross the other track inside the
     // switch: the whole leg is one switch area for train detection, so a signal part-way along
     // it would split that area and the layout could not be used (Damascus test, bug 8). A
@@ -2289,7 +2292,7 @@ fn generate_signals(
         {
             continue;
         }
-        push(&mut out, c);
+        push(&mut out, &mut by, c);
     }
     // Starters at the ends of platform tracks that continue.
     let mut seen = std::collections::BTreeSet::new();
@@ -2308,6 +2311,7 @@ fn generate_signals(
             if continues {
                 push(
                     &mut out,
+                    &mut by,
                     SecSignal {
                         seg: i,
                         x: if e == 1 { len[i] } else { 0.0 },
@@ -2339,11 +2343,12 @@ fn generate_signals(
                     .all(|&s| !storage(s) && segs[s].source.kind != "switch");
             let to = e == 1;
             let x = if to { len[i] } else { 0.0 };
-            if !plain_join || inside(i, x, &areas) || out.iter().any(|o| o.seg == i && o.to == to) {
+            if !plain_join || inside(i, x, &areas) || by.contains_key(&(i, to)) {
                 continue;
             }
             push(
                 &mut out,
+                &mut by,
                 SecSignal {
                     seg: i,
                     x,
@@ -2370,7 +2375,7 @@ fn generate_signals(
         let block = block_length_m(p, vmax);
         for to in [true, false] {
             let mut cuts: Vec<f64> = vec![0.0, len[i]];
-            cuts.extend(out.iter().filter(|o| o.seg == i && o.to == to).map(|o| o.x));
+            cuts.extend(by.get(&(i, to)).into_iter().flatten().map(|&k| out[k].x));
             for (a, b, _) in &areas[i] {
                 cuts.push(*a);
                 cuts.push(*b);
@@ -2388,6 +2393,7 @@ fn generate_signals(
                     if !inside(i, x, &areas) {
                         push(
                             &mut out,
+                            &mut by,
                             SecSignal {
                                 seg: i,
                                 x,
@@ -2414,13 +2420,16 @@ fn generate_signals(
         let kmh = speed_at(&sections[o.seg], o.x).unwrap_or(p.design_speed_kmh);
         let back = |x: f64| if o.to { o.x - x } else { x - o.x };
         let block = block_length_m(p, kmh);
-        let announced = out.iter().any(|q| {
-            q.seg == o.seg
-                && q.to == o.to
-                && matches!(q.kind, SignalKind::Main | SignalKind::Block)
-                && back(q.x) > 0.5
-                && back(q.x) <= block
-        });
+        let announced = by
+            .get(&(o.seg, o.to))
+            .into_iter()
+            .flatten()
+            .map(|&k| &out[k])
+            .any(|q| {
+                matches!(q.kind, SignalKind::Main | SignalKind::Block)
+                    && back(q.x) > 0.5
+                    && back(q.x) <= block
+            });
         let d = crate::signal::braking_m(p, kmh) + p.sighting_m;
         let x = if o.to { o.x - d } else { o.x + d };
         if announced || x < 0.0 || x > len[o.seg] || inside(o.seg, x, &areas) {
@@ -2436,7 +2445,7 @@ fn generate_signals(
         });
     }
     for d in distant {
-        push(&mut out, d);
+        push(&mut out, &mut by, d);
     }
     // Speed signals where the line speed drops along a section, and their announcement at
     // braking distance from the higher speed to the lower (lineside fixed block only).
@@ -2462,6 +2471,7 @@ fn generate_signals(
             let d = ((high / 3.6).powi(2) - (low / 3.6).powi(2)) / (2.0 * b) + p.sighting_m;
             push(
                 &mut out,
+                &mut by,
                 SecSignal {
                     seg: i,
                     x,
@@ -2475,6 +2485,7 @@ fn generate_signals(
             if (0.0..=len[i]).contains(&xw) {
                 push(
                     &mut out,
+                    &mut by,
                     SecSignal {
                         seg: i,
                         x: xw,
