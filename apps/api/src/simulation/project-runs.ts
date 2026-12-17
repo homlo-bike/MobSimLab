@@ -613,7 +613,7 @@ export function withoutOutsideImages(svg: string): string {
     throw new Error("the drawing holds a document type, which is not drawn");
   return svg.replace(
     // `href` under any namespace prefix (xlink:, or another bound to the xlink namespace).
-    /(\s(?:[\w.-]+:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
+    /(\s(?:[^\s=:"'<>]+:)?href\s*=\s*)(?:"([^"]*)"|'([^']*)')/gi,
     (all: string, attr: string, dq: string | undefined, sq: string | undefined) =>
       INSIDE_HREF.test((dq ?? sq ?? "").trim()) ? all : `${attr}""`,
   );
