@@ -125,6 +125,16 @@ describe("shared map data", () => {
       copies.rows[0].id,
     ]);
     expect(uses.rows.map((r) => r.project_id).sort()).toEqual([a, b].sort());
+    // Each pointer carries the copy's size and date (0047), for the project's saved data list.
+    const sized = await su.query(
+      `SELECT u.bytes = octet_length(s.body) AS bytes, u.data_date = s.data_date AS date FROM project.data_use u
+       JOIN geo.shared_data s ON s.id = u.shared_id WHERE u.shared_id = $1`,
+      [copies.rows[0].id],
+    );
+    expect(sized.rows).toEqual([
+      { bytes: true, date: true },
+      { bytes: true, date: true },
+    ]);
 
     // A copy older than MOBSIMLAB_OSM_CACHE_DAYS (7) is not taken by a new project, which gets a copy of its own.
     await su.query(`UPDATE geo.shared_data SET data_date = now() - interval '30 days' WHERE kind = 'osm'`);

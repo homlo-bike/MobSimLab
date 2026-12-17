@@ -356,6 +356,9 @@ export interface DB {
     kind: "osm" | "height";
     key: string;
     shared_id: string;
+    /** Size and date of the shared copy, set by the database when the pointer is set (0047). */
+    bytes: Generated<string | null>;
+    data_date: Generated<Date | null>;
   };
   /** The history of changed values opened from a .mslab file, read-only (0029_file_comments_history.sql). */
   "project.file_value_history": {
