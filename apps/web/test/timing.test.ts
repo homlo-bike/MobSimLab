@@ -42,7 +42,7 @@ describe("web timing (performance plan, Step 0)", () => {
     let t = 0;
     now.mockImplementation(() => t);
     const target = {
-      fetch: vi.fn(async () => {
+      fetch: vi.fn<typeof fetch>(async () => {
         t += SLOW_REQUEST_MS + 200;
         return new Response("{}", { status: 200, headers: { "X-Request-Id": "req-1" } });
       }),
