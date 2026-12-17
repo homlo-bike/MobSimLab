@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: mit {built} gebaut, weil sich die Schenkel von {chosen} bei einem Gleisabstand von {spacing} nicht treffen können.",
   "rail.switch.built_with_scissors": "{switch}: mit {built} gebaut, weil zwei aufeinanderfolgende Gleiswechsel mit {chosen} hier nicht auf das gerade Gleis passen.",
   "rail.switch.crossover_needs_double": "Gleiswechsel verbinden die beiden Gleise einer zweigleisigen Strecke.",
+  "rail.switch.crossover_on_curve": "{name} liegt in einem Bogen mit {radius}, enger als die {limit}, die ein Gleiswechsel im Bogen haben sollte. Der Katalog-Gleiswechsel steht stellvertretend dafür; in einen flacheren Bogen verschieben oder nach den nationalen Regeln prüfen.",
   "rail.switch.in_spread": "{name} liegt dort, wo die Gleise zu den Bahnsteigen auseinanderlaufen. Verschieben Sie die Weiche auf paralleles Gleis.",
   "rail.switch.incomplete_geometry": "{element} ist keine Weiche mit vollständiger Geometrie.",
   "rail.switch.junction_needs_double": "Eine doppelte Abzweigung braucht eine zweigleisige Strecke.",

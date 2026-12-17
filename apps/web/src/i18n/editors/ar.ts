@@ -478,7 +478,6 @@ export const editorsAr = {
   "rail.pick.added": "تمت إضافة {name}. انقر على المحطة التالية، أو اضغط Enter للإنهاء.",
   "rail.pick.start": "انقر على أول محطة في الخط الجديد.",
   "rail.say.clickTrackSwitch": "انقر على سكة لوضع محوّل.",
-  "rail.say.straightOnly": "توضع محوّلات الكتالوج على سكة مستقيمة. انقر على جزء مستقيم.",
   "rail.say.crossoverLadder":
     "وُضعت وصلة العبور. انقر على المسار المجاور التالي لمتابعة سلّم وصلات، أو انقر مرتين على مسار لبدء وصلة جديدة.",
   "rail.say.crossoverPickOther": "انقر الآن على المسار المجاور للعبور إليه.",
@@ -490,7 +489,7 @@ export const editorsAr = {
   "rail.swap.keep": "إبقاء",
   "rail.swap.done": "{track}: استُبدلت المحوّلات ووصلات العبور بـ{element}.",
   "rail.say.crossoverNoRoom":
-    "يحتاج هذا التحويل المتقاطع إلى {need} م من خط مزدوج مستقيم؛ الجزء المستقيم هنا {have} م. انقر على جزء مستقيم أطول.",
+    "تحتاج وصلة العبور هذه إلى {need} م من السكة المتوازية؛ وهنا {have} م فقط. انقر على امتداد أطول.",
   "rail.under.track": "{station} · السكة {a}",
   "rail.under.tracks": "{station} · السكتان {a}–{b}",
   "rail.under.station": "محطة",

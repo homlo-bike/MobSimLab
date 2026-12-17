@@ -448,7 +448,6 @@ export const editorsHi = {
   "rail.pick.added": "{name} जोड़ा गया। अगले स्टेशन पर क्लिक करें, या पूरा करने के लिए Enter दबाएँ।",
   "rail.pick.start": "नई लाइन के पहले स्टेशन पर क्लिक करें।",
   "rail.say.clickTrackSwitch": "स्विच रखने के लिए पटरी पर क्लिक करें।",
-  "rail.say.straightOnly": "सूची के स्विच सीधी पटरी पर रखे जाते हैं। किसी सीधे हिस्से पर क्लिक करें।",
   "rail.say.crossoverLadder":
     "क्रॉसओवर लगा दिया गया। सीढ़ी जारी रखने के लिए बगल के अगले ट्रैक पर क्लिक करें, या नया क्रॉसओवर शुरू करने के लिए किसी ट्रैक पर दो बार क्लिक करें।",
   "rail.say.crossoverPickOther": "अब बगल वाले ट्रैक पर क्लिक करें जिस पर जाना है।",
@@ -461,7 +460,7 @@ export const editorsHi = {
   "rail.swap.keep": "रखें",
   "rail.swap.done": "{track}: टर्नआउट और क्रॉसओवर {element} से बदल दिए गए।",
   "rail.say.crossoverNoRoom":
-    "इस क्रॉसओवर को {need} मी सीधी दोहरी लाइन चाहिए; यहाँ सीधा भाग {have} मी है। किसी लंबे सीधे भाग पर क्लिक करें।",
+    "इस क्रॉसओवर को {need} मी समानांतर पटरी चाहिए; यहाँ {have} मी है। किसी लंबे हिस्से पर क्लिक करें।",
   "rail.under.track": "{station} · पटरी {a}",
   "rail.under.tracks": "{station} · पटरियाँ {a}–{b}",
   "rail.under.station": "स्टेशन",

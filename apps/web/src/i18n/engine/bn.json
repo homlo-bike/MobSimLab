@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} দিয়ে তৈরি, কারণ {chosen}-এর শাখাগুলো {spacing} ট্র্যাক কেন্দ্র দূরত্বে মিলতে পারে না।",
   "rail.switch.built_with_scissors": "{switch}: {built} দিয়ে তৈরি, কারণ {chosen} দিয়ে পরপর দুটি ক্রসওভার এখানকার সোজা ট্র্যাকে বসে না।",
   "rail.switch.crossover_needs_double": "ক্রসওভার একটি ডাবল ট্র্যাকের দুটি ট্র্যাক যুক্ত করে।",
+  "rail.switch.crossover_on_curve": "{name} {radius} ব্যাসার্ধের বাঁকে আছে, যা বাঁকে ক্রসওভারের জন্য প্রয়োজনীয় {limit}-এর চেয়ে সরু। ক্যাটালগের ক্রসওভার এর প্রতিনিধিত্ব করে; এটি আরও প্রশস্ত বাঁকে সরান বা জাতীয় নিয়ম অনুযায়ী যাচাই করুন।",
   "rail.switch.in_spread": "{name} সেখানে আছে যেখানে ট্র্যাকগুলো প্ল্যাটফর্মের দিকে ছড়িয়ে যায়। এটিকে সমান্তরাল ট্র্যাকে সরান।",
   "rail.switch.incomplete_geometry": "{element} সম্পূর্ণ জ্যামিতিসহ কোনো টার্নআউট নয়।",
   "rail.switch.junction_needs_double": "ডাবল জংশনের জন্য ডাবল ট্র্যাক লাগে।",

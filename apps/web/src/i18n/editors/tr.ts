@@ -435,7 +435,6 @@ export const editorsTr = {
   "rail.pick.added": "{name} eklendi. Sonraki istasyona tıklayın veya bitirmek için Enter.",
   "rail.pick.start": "Yeni seferin ilk istasyonuna tıklayın.",
   "rail.say.clickTrackSwitch": "Makas yerleştirmek için bir raya tıklayın.",
-  "rail.say.straightOnly": "Katalog makasları düz bölüme oturur. Düz bir kısma tıklayın.",
   "rail.say.crossoverLadder":
     "Makas geçişi kondu. Merdiveni sürdürmek için yandaki sonraki hatta tıklayın ya da yeni bir geçiş başlatmak için bir hatta iki kez tıklayın.",
   "rail.say.crossoverPickOther": "Şimdi geçilecek yandaki hatta tıklayın.",
@@ -447,7 +446,7 @@ export const editorsTr = {
   "rail.swap.keep": "Koru",
   "rail.swap.done": "{track}: ayrılma ve geçiş makasları {element} ile değiştirildi.",
   "rail.say.crossoverNoRoom":
-    "Bu makas bağlantısı {need} m düz çift hat gerektirir; buradaki düz kısım {have} m. Daha uzun bir düz kısma tıklayın.",
+    "Bu geçiş makası {need} m paralel hat gerektirir; burada {have} m var. Daha uzun bir kesime tıklayın.",
   "rail.under.track": "{station} · hat {a}",
   "rail.under.tracks": "{station} · hatlar {a}–{b}",
   "rail.under.station": "İstasyon",

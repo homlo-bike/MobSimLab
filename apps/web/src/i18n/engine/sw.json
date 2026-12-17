@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: imejengwa kwa {built} kwa sababu matawi ya {chosen} hayawezi kukutana kwa umbali wa vitovu vya reli wa {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: imejengwa kwa {built} kwa sababu vivuko viwili vya kubadilisha reli mfululizo kwa {chosen} havitoshei kwenye reli iliyonyooka hapa.",
   "rail.switch.crossover_needs_double": "Vivuko vya kubadilisha reli (crossover) huunganisha reli mbili za reli maradufu.",
+  "rail.switch.crossover_on_curve": "{name} iko kwenye mkunjo wa nusu kipenyo {radius}, mwembamba kuliko {limit} kivuko cha kubadilisha reli kwenye mkunjo kinapaswa kuwa nacho. Kivuko cha katalogi kinakiwakilisha; kisogeze kwenye mkunjo mpana zaidi au kikague kwa kanuni za kitaifa.",
   "rail.switch.in_spread": "{name} iko mahali reli zinapoachana kuelekea majukwaa. Isogeze kwenye reli sambamba.",
   "rail.switch.incomplete_geometry": "{element} si swichi yenye jiometri kamili.",
   "rail.switch.junction_needs_double": "Makutano maradufu yanahitaji reli maradufu.",

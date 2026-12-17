@@ -429,7 +429,6 @@ export const editorsFa = {
   "rail.pick.added": "{name} اضافه شد. روی ایستگاه بعدی کلیک کنید یا با Enter تمام کنید.",
   "rail.pick.start": "روی نخستین ایستگاه سرویس جدید کلیک کنید.",
   "rail.say.clickTrackSwitch": "روی یک ریل کلیک کنید تا سوزن قرار گیرد.",
-  "rail.say.straightOnly": "سوزن‌های کاتالوگ روی بخش مستقیم قرار می‌گیرند. روی بخشی مستقیم کلیک کنید.",
   "rail.say.crossoverLadder":
     "رابط گذاشته شد. برای ادامه نردبان روی خط کناری بعدی کلیک کنید، یا برای شروع رابط تازه دو بار روی یک خط کلیک کنید.",
   "rail.say.crossoverPickOther": "اکنون روی خط کناری که باید به آن رفت کلیک کنید.",
@@ -441,7 +440,7 @@ export const editorsFa = {
   "rail.swap.keep": "نگه داشتن",
   "rail.swap.done": "{track}: انشعاب‌ها و خطوط رابط با {element} جایگزین شدند.",
   "rail.say.crossoverNoRoom":
-    "این تقاطع سوزنی به {need} متر خط دوخطه مستقیم نیاز دارد؛ بخش مستقیم اینجا {have} متر است. روی بخش مستقیم بلندتری کلیک کنید.",
+    "این خط رابط به {need} متر خط موازی نیاز دارد؛ اینجا {have} متر است. روی بخشی بلندتر کلیک کنید.",
   "rail.under.track": "{station} · خط {a}",
   "rail.under.tracks": "{station} · خط‌های {a}–{b}",
   "rail.under.station": "ایستگاه",

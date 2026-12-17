@@ -450,7 +450,6 @@ export const editorsId = {
   "rail.pick.added": "{name} ditambahkan. Klik stasiun berikutnya, atau Enter untuk selesai.",
   "rail.pick.start": "Klik stasiun pertama layanan baru.",
   "rail.say.clickTrackSwitch": "Klik rel untuk menempatkan wesel.",
-  "rail.say.straightOnly": "Wesel katalog dipasang di bagian lurus. Klik bagian yang lurus.",
   "rail.say.crossoverLadder":
     "Jalur silang dipasang. Klik jalur berikutnya di sebelahnya untuk melanjutkan tangga, atau klik satu jalur dua kali untuk memulai jalur silang baru.",
   "rail.say.crossoverPickOther": "Sekarang klik jalur di sebelahnya yang dituju.",
@@ -463,7 +462,7 @@ export const editorsId = {
   "rail.swap.keep": "Pertahankan",
   "rail.swap.done": "{track}: percabangan dan penyeberangan rel diganti dengan {element}.",
   "rail.say.crossoverNoRoom":
-    "Perlintasan wesel ini memerlukan {need} m jalur ganda lurus; bagian lurus di sini {have} m. Klik bagian lurus yang lebih panjang.",
+    "Penyeberangan rel ini membutuhkan {need} m rel sejajar; di sini ada {have} m. Klik bagian yang lebih panjang.",
   "rail.under.track": "{station} · jalur {a}",
   "rail.under.tracks": "{station} · jalur {a}–{b}",
   "rail.under.station": "Stasiun",

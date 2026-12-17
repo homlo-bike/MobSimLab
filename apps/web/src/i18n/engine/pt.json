@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: construído com {built} porque as pernas de {chosen} não se encontram com um entre-eixos de {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: construído com {built} porque dois travessões seguidos com {chosen} não cabem aqui na via reta.",
   "rail.switch.crossover_needs_double": "Os travessões ligam as duas vias de uma via dupla.",
+  "rail.switch.crossover_on_curve": "{name} está numa curva de {radius}, mais apertada do que os {limit} que um travessão em curva deveria ter. O travessão do catálogo representa-o; mova-o para uma curva mais ampla ou verifique-o segundo as normas nacionais.",
   "rail.switch.in_spread": "{name} está onde as vias se afastam em direção às plataformas. Mova-o para via paralela.",
   "rail.switch.incomplete_geometry": "{element} não é um AMV com geometria completa.",
   "rail.switch.junction_needs_double": "Uma bifurcação dupla precisa de uma via dupla.",

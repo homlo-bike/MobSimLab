@@ -416,6 +416,7 @@
   "rail.switch.built_with_legs": "{switch}: built with {built} because the legs of {chosen} cannot meet at {spacing} track centres.",
   "rail.switch.built_with_scissors": "{switch}: built with {built} because two crossovers in a row with {chosen} do not fit on the straight track here.",
   "rail.switch.crossover_needs_double": "Crossovers join the two tracks of a double track.",
+  "rail.switch.crossover_on_curve": "{name} sits on a curve of {radius}, tighter than the {limit} a crossover in a curve should have. The catalogue crossover stands in for it; move it to a wider curve or check it against the national rules.",
   "rail.switch.in_spread": "{name} is where the tracks spread towards the platforms. Move it onto parallel track.",
   "rail.switch.incomplete_geometry": "{element} is not a turnout with complete geometry.",
   "rail.switch.junction_needs_double": "A double junction needs a double track.",

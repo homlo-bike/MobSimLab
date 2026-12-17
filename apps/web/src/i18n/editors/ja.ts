@@ -426,7 +426,6 @@ export const editorsJa = {
   "rail.pick.added": "{name}を追加しました。次の駅をクリックするか、Enter で終了します。",
   "rail.pick.start": "新しい系統の最初の駅をクリックしてください。",
   "rail.say.clickTrackSwitch": "線路をクリックして分岐器を配置します。",
-  "rail.say.straightOnly": "カタログの分岐器は直線区間に配置します。直線部分をクリックしてください。",
   "rail.say.crossoverLadder":
     "渡り線を置きました。隣の次の線路をクリックすると渡り線を連続して続けます。新しい渡り線を始めるには線路を 2 回クリックします。",
   "rail.say.crossoverPickOther": "次に渡る先の隣の線路をクリックしてください。",
@@ -440,7 +439,7 @@ export const editorsJa = {
   "rail.swap.keep": "そのまま",
   "rail.swap.done": "{track}: 分岐と渡り線を {element} に置き換えました。",
   "rail.say.crossoverNoRoom":
-    "この渡り線には直線の複線が {need} m 必要です。ここの直線は {have} m です。もっと長い直線部分をクリックしてください。",
+    "この渡り線には平行な線路が {need} m 必要です。ここには {have} m あります。もっと長い区間をクリックしてください。",
   "rail.under.track": "{station} · {a} 番線",
   "rail.under.tracks": "{station} · {a}–{b} 番線",
   "rail.under.station": "駅",

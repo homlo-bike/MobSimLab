@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} арқылы салынған, өйткені {chosen} тармақтары жол осьтері арасындағы {spacing} қашықтықта түйісе алмайды.",
   "rail.switch.built_with_scissors": "{switch}: {built} арқылы салынған, өйткені {chosen} бар қатарынан екі өтпе жол мұндағы түзу жолға сыймайды.",
   "rail.switch.crossover_needs_double": "Өтпе жолдар қос жолдың екі жолын қосады.",
+  "rail.switch.crossover_on_curve": "{name} радиусы {radius} қисықта тұр, бұл қисықтағы өтпе жолға қажет {limit} мәнінен тар. Каталогтағы өтпе жол оны білдіреді; оны кеңірек қисыққа жылжытыңыз немесе ұлттық ережелер бойынша тексеріңіз.",
   "rail.switch.in_spread": "{name} жолдар платформаларға қарай ажырайтын жерде тұр. Оны параллель жолға жылжытыңыз.",
   "rail.switch.incomplete_geometry": "{element} — геометриясы толық бағыттама емес.",
   "rail.switch.junction_needs_double": "Екі жақты түйісуге қос жол қажет.",

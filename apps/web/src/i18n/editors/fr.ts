@@ -463,8 +463,6 @@ export const editorsFr = {
   "rail.pick.added": "{name} ajouté. Cliquez sur la station suivante, ou appuyez sur Entrée pour terminer.",
   "rail.pick.start": "Cliquez sur la première station de la nouvelle ligne.",
   "rail.say.clickTrackSwitch": "Cliquez sur une voie pour placer un aiguillage.",
-  "rail.say.straightOnly":
-    "Les aiguillages du catalogue se posent en alignement droit. Cliquez sur une partie droite.",
   "rail.say.crossoverLadder":
     "Communication placée. Cliquez sur la voie voisine suivante pour continuer un faisceau en échelle, ou cliquez deux fois sur une voie pour commencer une nouvelle communication.",
   "rail.say.crossoverPickOther": "Cliquez maintenant sur la voie voisine vers laquelle passer.",
@@ -478,7 +476,7 @@ export const editorsFr = {
   "rail.swap.keep": "Garder",
   "rail.swap.done": "{track} : aiguillages et communications remplacés par {element}.",
   "rail.say.crossoverNoRoom":
-    "Cette communication nécessite {need} m de double voie en alignement ; l'alignement ici fait {have} m. Cliquez sur une partie droite plus longue.",
+    "Cette communication nécessite {need} m de voies parallèles ; il y en a {have} m ici. Cliquez sur une partie plus longue.",
   "rail.under.track": "{station} · voie {a}",
   "rail.under.tracks": "{station} · voies {a}–{b}",
   "rail.under.station": "Gare",

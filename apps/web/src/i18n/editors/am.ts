@@ -434,7 +434,6 @@ export const editorsAm = {
   "rail.pick.added": "{name} ታክሏል። ቀጣዩን ጣቢያ ጠቅ ያድርጉ፣ ወይም ለመጨረስ Enter ይጫኑ።",
   "rail.pick.start": "የአዲሱን መስመር የመጀመሪያ ጣቢያ ጠቅ ያድርጉ።",
   "rail.say.clickTrackSwitch": "መቀየሪያ ለማስቀመጥ ሐዲድ ጠቅ ያድርጉ።",
-  "rail.say.straightOnly": "የካታሎግ መቀየሪያዎች ቀጥ ባለ ሐዲድ ላይ ይቀመጣሉ። ቀጥ ያለ ክፍል ጠቅ ያድርጉ።",
   "rail.say.crossoverLadder":
     "መሻገሪያው ተቀምጧል። መሰላሉን ለመቀጠል ከጎኑ ያለውን ቀጣይ ሐዲድ ጠቅ ያድርጉ፣ ወይም አዲስ መሻገሪያ ለመጀመር አንድ ሐዲድ ሁለት ጊዜ ጠቅ ያድርጉ።",
   "rail.say.crossoverPickOther": "አሁን የሚሻገሩበትን ከጎኑ ያለውን ሐዲድ ጠቅ ያድርጉ።",
@@ -445,8 +444,7 @@ export const editorsAm = {
   "rail.swap.replace": "ነባሪውን ተጠቀም",
   "rail.swap.keep": "አቆይ",
   "rail.swap.done": "{track}: መቀየሪያዎችና መሻገሪያዎች በ{element} ተተክተዋል።",
-  "rail.say.crossoverNoRoom":
-    "ይህ መሻገሪያ {need} ሜ ቀጥ ያለ ድርብ መስመር ያስፈልገዋል፤ እዚህ ያለው ቀጥ ክፍል {have} ሜ ነው። ረዘም ያለ ቀጥ ክፍል ላይ ጠቅ ያድርጉ።",
+  "rail.say.crossoverNoRoom": "ይህ መሻገሪያ {need} ሜ ትይዩ ሐዲድ ያስፈልገዋል፤ እዚህ {have} ሜ አለ። ረዘም ያለ ክፍል ላይ ጠቅ ያድርጉ።",
   "rail.under.track": "{station} · ሐዲድ {a}",
   "rail.under.tracks": "{station} · ሐዲዶች {a}–{b}",
   "rail.under.station": "ጣቢያ",

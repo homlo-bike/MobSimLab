@@ -459,8 +459,6 @@ export const editorsIt = {
   "rail.pick.added": "{name} aggiunta. Fai clic sulla stazione successiva o premi Invio per terminare.",
   "rail.pick.start": "Fai clic sulla prima stazione del nuovo servizio.",
   "rail.say.clickTrackSwitch": "Fai clic su un binario per posizionare un deviatoio.",
-  "rail.say.straightOnly":
-    "I deviatoi del catalogo vanno su un tratto rettilineo. Fai clic su una parte rettilinea.",
   "rail.say.crossoverLadder":
     "Comunicazione inserita. Fai clic sul binario accanto successivo per proseguire una comunicazione a scala, oppure fai clic due volte su un binario per iniziarne una nuova.",
   "rail.say.crossoverPickOther": "Ora fai clic sul binario accanto verso cui passare.",
@@ -473,7 +471,7 @@ export const editorsIt = {
   "rail.swap.keep": "Mantieni",
   "rail.swap.done": "{track}: diramazioni e comunicazioni sostituite con {element}.",
   "rail.say.crossoverNoRoom":
-    "Questa comunicazione richiede {need} m di doppio binario in rettilineo; il rettilineo qui misura {have} m. Fai clic su un tratto rettilineo più lungo.",
+    "Questa comunicazione richiede {need} m di binari paralleli; qui ce ne sono {have} m. Fare clic su un tratto più lungo.",
   "rail.under.track": "{station} · binario {a}",
   "rail.under.tracks": "{station} · binari {a}–{b}",
   "rail.under.station": "Stazione",

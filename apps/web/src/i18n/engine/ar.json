@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: بُني باستخدام {built} لأن فرعي {chosen} لا يلتقيان عند مسافة {spacing} بين محوري السكتين.",
   "rail.switch.built_with_scissors": "{switch}: بُني باستخدام {built} لأن وصلتي عبور متتاليتين باستخدام {chosen} لا تتسعان على السكة المستقيمة هنا.",
   "rail.switch.crossover_needs_double": "تربط وصلات العبور سكتي السكة المزدوجة.",
+  "rail.switch.crossover_on_curve": "{name} يقع على منحنى نصف قطره {radius}، وهو أضيق من {limit} الذي ينبغي لوصلة عبور على منحنى. تمثّلها وصلة العبور من الكتالوج؛ انقلها إلى منحنى أوسع أو تحقّق منها وفق القواعد الوطنية.",
   "rail.switch.in_spread": "{name} يقع حيث تتباعد السكك نحو الأرصفة. انقله إلى سكة متوازية.",
   "rail.switch.incomplete_geometry": "{element} ليس محوّلًا ذا هندسة كاملة.",
   "rail.switch.junction_needs_double": "يحتاج التفرّع المزدوج إلى سكة مزدوجة.",

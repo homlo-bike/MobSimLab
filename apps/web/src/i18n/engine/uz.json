@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: {built} bilan qurilgan, chunki {chosen} shoxobchalari yoʻl oʻqlari orasidagi {spacing} masofada uchrasha olmaydi.",
   "rail.switch.built_with_scissors": "{switch}: {built} bilan qurilgan, chunki {chosen} bilan ketma-ket ikki oʻtish yoʻli bu yerdagi toʻgʻri yoʻlga sigʻmaydi.",
   "rail.switch.crossover_needs_double": "Oʻtish yoʻllari ikki yoʻlli yoʻlning ikki yoʻlini ulaydi.",
+  "rail.switch.crossover_on_curve": "{name} radiusi {radius} boʻlgan egrilikda joylashgan, bu egrilikdagi oʻtish yoʻli uchun kerak boʻlgan {limit} dan torroq. Katalogdagi oʻtish yoʻli uni ifodalaydi; uni kengroq egrilikka koʻchiring yoki milliy qoidalar boʻyicha tekshiring.",
   "rail.switch.in_spread": "{name} yoʻllar platformalar tomon ajraladigan joyda. Uni parallel yoʻlga koʻchiring.",
   "rail.switch.incomplete_geometry": "{element} toʻliq geometriyaga ega strelka oʻtkazgichi emas.",
   "rail.switch.junction_needs_double": "Ikki yoʻlli tutashma uchun ikki yoʻlli yoʻl kerak.",

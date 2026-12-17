@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: an gina shi da {built} domin ƙafafun {chosen} ba za su iya haɗuwa a tazarar tsakiyoyin dogo ta {spacing} ba.",
   "rail.switch.built_with_scissors": "{switch}: an gina shi da {built} domin makunnan ketarewa biyu a jere da {chosen} ba su dace a dogo madaidaici a nan ba.",
   "rail.switch.crossover_needs_double": "Makunnan ketarewa (crossover) suna haɗa dogayen biyu na dogo biyu.",
+  "rail.switch.crossover_on_curve": "{name} yana kan lanƙwasa mai radius {radius}, wanda ya fi {limit} da makullin ketarewa (crossover) a lanƙwasa ya kamata ya samu matsewa. Makullin ketarewar kundin yana wakiltar sa; matsar da shi zuwa lanƙwasa mai faɗi ko duba shi bisa ƙa'idojin ƙasa.",
   "rail.switch.in_spread": "{name} yana inda dogaye ke buɗewa zuwa dandamali. Matsar da shi zuwa inda dogayen ke tafiya kafaɗa da kafaɗa (parallel).",
   "rail.switch.incomplete_geometry": "{element} ba makunni ba ne mai cikakken siffa.",
   "rail.switch.junction_needs_double": "Mahaɗa biyu tana buƙatar dogo biyu.",

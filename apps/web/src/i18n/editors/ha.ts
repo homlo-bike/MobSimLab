@@ -445,7 +445,6 @@ export const editorsHa = {
   "rail.pick.added": "An ƙara {name}. Danna tasha ta gaba, ko danna Enter don gamawa.",
   "rail.pick.start": "Danna tasha ta farko ta sabon layi.",
   "rail.say.clickTrackSwitch": "Danna dogo don sanya makunni.",
-  "rail.say.straightOnly": "Ana sanya makunnan kundin a kan miƙaƙƙen dogo. Danna miƙaƙƙen sashe.",
   "rail.say.crossoverLadder":
     "An saka mahaɗa. Danna hanya ta gaba da ke gefe don ci gaba da tsani, ko danna hanya sau biyu don fara sabon mahaɗa.",
   "rail.say.crossoverPickOther": "Yanzu danna hanyar da ke gefe da za a tsallaka zuwa gare ta.",
@@ -459,7 +458,7 @@ export const editorsHa = {
   "rail.swap.keep": "Riƙe",
   "rail.swap.done": "{track}: an musanya makunni da mahaɗar dogo da {element}.",
   "rail.say.crossoverNoRoom":
-    "Wannan mahaɗar layi tana buƙatar {need} m na layi biyu madaidaici; madaidaicin sashe a nan {have} m ne. Danna kan sashe madaidaici mafi tsawo.",
+    "Wannan makullin ketarewa yana buƙatar dogo mai layi ɗaya na {need} m; a nan akwai {have} m. Danna wani yanki mafi tsawo.",
   "rail.under.track": "{station} · layi {a}",
   "rail.under.tracks": "{station} · layuka {a}–{b}",
   "rail.under.station": "Tasha",

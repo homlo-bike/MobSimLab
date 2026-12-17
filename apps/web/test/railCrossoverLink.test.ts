@@ -46,6 +46,23 @@ describe("a crossover between two separate tracks", () => {
     });
   });
 
+  it("goes on two tracks side by side on a slight curve, as on the whole of both (Damascus airport)", () => {
+    // Concentric arcs of 600 m and 605 m radius over 400 m: no straight part at all.
+    const arc = (r: number): XY[] =>
+      Array.from({ length: 81 }, (_, i) => {
+        const a = (i / 80) * (400 / 600);
+        return [r * Math.sin(a), 600 - r * Math.cos(a)];
+      });
+    const lineA = arc(600);
+    const lineB = arc(605);
+    const p = crossoverBetween(lineA, 200, [0, 400], lineB, [0, 403], ew300);
+    if (!p.ok) throw new Error(p.why);
+    const len = 2 * ew300.a + p.spacing * ew300.n;
+    expect(p.spacing).toBeCloseTo(5, 1);
+    expect(p.a.s).toBeCloseTo(200 - len / 2, 6);
+    expect(p.b.s).toBeGreaterThan(200);
+  });
+
   it("refuses tracks out of parallel or too close for the turnouts' branches", () => {
     const skew: XY[] = [
       [0, 5],

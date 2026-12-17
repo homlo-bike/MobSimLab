@@ -556,6 +556,7 @@
   "rail.switch.built_with_legs": "{switch}: zbudowany z elementem {built}, ponieważ odgałęzienia elementu {chosen} nie mogą się spotkać przy rozstawie osi torów {spacing}.",
   "rail.switch.built_with_scissors": "{switch}: zbudowany z elementem {built}, ponieważ dwa kolejne przejazdy międzytorowe z elementem {chosen} nie mieszczą się tu na torze prostym.",
   "rail.switch.crossover_needs_double": "Przejazdy międzytorowe łączą dwa tory linii dwutorowej.",
+  "rail.switch.crossover_on_curve": "{name} leży na łuku o promieniu {radius}, ciaśniejszym niż {limit}, jakie powinien mieć przejazd międzytorowy w łuku. Przejazd z katalogu go zastępuje; przesuń go na łagodniejszy łuk lub sprawdź według przepisów krajowych.",
   "rail.switch.in_spread": "{name} leży tam, gdzie tory rozchodzą się w stronę peronów. Przesuń go na tor równoległy.",
   "rail.switch.incomplete_geometry": "{element} nie jest rozjazdem z pełną geometrią.",
   "rail.switch.junction_needs_double": "Rozgałęzienie dwutorowe wymaga linii dwutorowej.",

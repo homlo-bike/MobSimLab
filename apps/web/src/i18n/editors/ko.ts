@@ -420,7 +420,6 @@ export const editorsKo = {
   "rail.pick.added": "{name}을(를) 추가했습니다. 다음 역을 클릭하거나 Enter로 끝내세요.",
   "rail.pick.start": "새 계통의 첫 역을 클릭하세요.",
   "rail.say.clickTrackSwitch": "선로를 클릭해 분기기를 배치하세요.",
-  "rail.say.straightOnly": "카탈로그 분기기는 직선 구간에 놓입니다. 직선 부분을 클릭하세요.",
   "rail.say.crossoverLadder":
     "건넘선을 놓았습니다. 옆의 다음 선로를 클릭하면 사다리로 이어지고, 선로를 두 번 클릭하면 새 건넘선을 시작합니다.",
   "rail.say.crossoverPickOther": "이제 건너갈 옆 선로를 클릭하세요.",
@@ -432,7 +431,7 @@ export const editorsKo = {
   "rail.swap.keep": "유지",
   "rail.swap.done": "{track}: 분기와 건넘선을 {element}(으)로 바꿨습니다.",
   "rail.say.crossoverNoRoom":
-    "이 건넘선에는 {need} m의 직선 복선이 필요합니다. 여기 직선은 {have} m입니다. 더 긴 직선 구간을 클릭하세요.",
+    "이 건넘선에는 평행한 선로 {need} m가 필요합니다. 여기는 {have} m입니다. 더 긴 구간을 클릭하세요.",
   "rail.under.track": "{station} · {a}번 선",
   "rail.under.tracks": "{station} · {a}–{b}번 선",
   "rail.under.station": "역",
