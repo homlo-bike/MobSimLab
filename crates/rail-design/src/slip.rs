@@ -143,7 +143,7 @@ pub fn check(dz: &mut Design) {
             );
             ok = false;
         }
-        if dz.track_mode(tb) != mode {
+        if !dz.track_mode(tb).shares_track_with(mode) {
             fail(
                 msg!(
                     "rail.slip.one_system",
@@ -154,6 +154,24 @@ pub fn check(dz: &mut Design) {
                 &mut iss,
             );
             ok = false;
+        } else {
+            // Modes of one system may still have different gauges set in the project's rules.
+            let (g, other) = (
+                dz.params_for(mode).gauge_mm,
+                dz.params_for(dz.track_mode(tb)).gauge_mm,
+            );
+            if (g - other).abs() > 0.5 {
+                fail(
+                    msg!(
+                        "rail.slip.one_gauge",
+                        slip = spec.label.clone(),
+                        gauge = format!("{g:.0}"),
+                        other_gauge = format!("{other:.0}")
+                    ),
+                    &mut iss,
+                );
+                ok = false;
+            }
         }
         if let Some(n) = spec.crossing_ratio_n {
             let want = (1.0 / n).atan();
@@ -418,6 +436,41 @@ mod tests {
                 track: 1,
                 ahead: true
             }
+        );
+    }
+
+    #[test]
+    fn a_slip_joins_modes_of_one_system_of_one_gauge() {
+        use crate::params::{defaults, RailMode};
+        let keys = |net: &Network| {
+            let dz = build(net, None);
+            let ok = dz.slips[0].ok;
+            let keys: Vec<String> = dz
+                .issues
+                .iter()
+                .filter(|i| i.msg.key.starts_with("rail.slip.one_"))
+                .map(|i| i.msg.key.clone())
+                .collect();
+            (ok, keys)
+        };
+        // Intercity crossing a regional track: one main-line system, so the slip joins them.
+        let mut net = with_slip(crossing(9.0), "db-dkw-190-1-9", 0);
+        net.tracks[1].mode = Some(RailMode::LongDistanceRail);
+        assert_eq!(keys(&net), (true, vec![]));
+        // Unless the project gives them different gauges.
+        let mut narrow = net.clone();
+        let mut p = defaults().mode(RailMode::RegionalRail).clone();
+        p.gauge_mm = 1000.0;
+        narrow.params = Some(p);
+        assert_eq!(
+            keys(&narrow),
+            (false, vec!["rail.slip.one_gauge".to_string()])
+        );
+        // A metro track is another system.
+        net.tracks[1].mode = Some(RailMode::Metro);
+        assert_eq!(
+            keys(&net),
+            (false, vec!["rail.slip.one_system".to_string()])
         );
     }
 

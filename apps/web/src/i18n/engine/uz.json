@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} uchun kesishmaning har ikki tomonida {length} toʻgʻri yoʻl kerak. Egriliklarni undan uzoqlashtiring.",
   "rail.slip.not_a_slip": "{element} katalogda kesishma-strelka emas.",
   "rail.slip.one_system": "{slip} bitta temir yoʻl tizimining yoʻllarini ulaydi; bu yerda {mode} {other} bilan kesishadi.",
+  "rail.slip.one_gauge": "{slip} bir xil izdagi yoʻllarni ulaydi; bu yerda {gauge} mm {other_gauge} mm bilan kesishadi.",
   "rail.slip.single": "Bir tomonlama kesishma-strelka",
   "rail.slip.single_tracks": "{slip} ikki bir yoʻlli yoʻlni ulaydi. Ikki yoʻlli yoʻllar kesishadigan joyda buning oʻrniga ikki yoʻlli tutashma yoki oʻtish yoʻlidan foydalaning.",
   "rail.slip.turn_between": "{what} ({slip}): bu yerda poyezdlar ikki yoʻl orasida burila ham oladi.",

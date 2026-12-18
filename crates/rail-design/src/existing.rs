@@ -620,16 +620,7 @@ pub fn check(dz: &mut Design) {
             ));
         }
         let theirs = r.mode();
-        let compatible = theirs == mode
-            || matches!(
-                (mode, theirs),
-                (RailMode::Tram, RailMode::LightRail) | (RailMode::LightRail, RailMode::Tram)
-            )
-            || (!mode.street_running()
-                && mode != RailMode::Metro
-                && !theirs.street_running()
-                && theirs != RailMode::Metro);
-        if !compatible {
+        if !mode.shares_track_with(theirs) {
             iss.push(Issue::warning(
                 msg!(
                     "rail.existing.other_system",

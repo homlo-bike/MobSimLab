@@ -1712,7 +1712,8 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
         }
     }
     // A track joins a station, switch or track of another railway system: on purpose at a system
-    // changeover point the planner marked, else a warning. A different gauge is an error either way.
+    // changeover point the planner marked, else a warning. Modes that share track
+    // ([`RailMode::shares_track_with`]) join freely. A different gauge is an error either way.
     for j in system_joins(dz, draft) {
         let (pt, po) = (dz.params_for(j.mode), dz.params_for(j.other));
         let (mode, other) = (j.mode.label_msg(), j.other.label_msg());
@@ -1744,6 +1745,10 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 Some(j.at),
                 j.track,
             ));
+        } else if j.mode.shares_track_with(j.other) {
+            // Modes of one railway system (intercity and regional rail) share track: each mode only
+            // sets the design rules of its own tracks (Syria: one network for every main-line service).
+            continue;
         } else if changeover_at(&net, j.at).is_some() {
             iss.push(Issue::info(
                 msg!(
@@ -2853,13 +2858,15 @@ mod tests {
                 .collect::<Vec<_>>()
         };
         assert_eq!(
-            systems(RailMode::LongDistanceRail),
+            systems(RailMode::Metro),
             vec![(
                 Severity::Warning,
                 "rail.track.joins_other_system_track".to_string()
             )]
         );
         assert_eq!(systems(RailMode::RegionalRail), vec![]);
+        // Intercity continuing a regional track is one main-line system: no warning.
+        assert_eq!(systems(RailMode::LongDistanceRail), vec![]);
     }
 
     fn join_errors(dz: &Design) -> Vec<(String, String)> {
@@ -3509,6 +3516,91 @@ mod tests {
                 off_track(end)
             );
         }
+    }
+
+    #[test]
+    fn main_line_modes_share_track_through_switches_stations_and_joints() {
+        // Syria: intercity, regional and commuter trains run on one network. A regional track
+        // continuing an intercity one, and a commuter branch off an intercity turnout, are one
+        // railway system: no warning and no changeover point needed.
+        use crate::model::Switch;
+        let joins = |dz: &Design| {
+            dz.issues
+                .iter()
+                .filter(|i| i.msg.key.starts_with("rail.track.joins_other"))
+                .map(|i| i.msg.key.clone())
+                .collect::<Vec<_>>()
+        };
+        let mut net = Network::new(RailMode::LongDistanceRail, [36.3, 33.5]);
+        net.tracks
+            .push(straight(1, (-2000.0, 0.0), (0.0, 0.0), None));
+        net.tracks.push(straight(
+            2,
+            (0.0, 0.0),
+            (2000.0, 0.0),
+            Some(RailMode::RegionalRail),
+        ));
+        net.switches.push(Switch {
+            id: 3,
+            kind: SwitchKind::Turnout,
+            track: 1,
+            s: 1000.0,
+            element: defaults()
+                .mode(RailMode::LongDistanceRail)
+                .default_turnout
+                .clone(),
+            side: 1,
+            direction: 1,
+            flip: false,
+        });
+        let mut branch = straight(
+            4,
+            (0.0, 0.0),
+            (-200.0, 2000.0),
+            Some(RailMode::CommuterRail),
+        );
+        branch.start = Anchor::Switch { switch: 3, leg: 0 };
+        net.tracks.push(branch);
+        let dz = build(&net, None);
+        assert!(joins(&dz).is_empty(), "{:?}", joins(&dz));
+        // They are still told apart, so a changeover point placed there has something to mark.
+        assert_eq!(system_joins(&dz, None).len(), 2);
+        // A different gauge is still an error.
+        let mut narrow = net.clone();
+        let mut p = defaults().mode(RailMode::LongDistanceRail).clone();
+        p.gauge_mm = 1000.0;
+        narrow.params = Some(p);
+        let dz = build(&narrow, None);
+        assert_eq!(
+            joins(&dz),
+            [
+                "rail.track.joins_other_gauge",
+                "rail.track.joins_other_gauge"
+            ]
+        );
+        // A metro branch off the intercity turnout is another system: a warning, as before.
+        net.tracks[2].mode = Some(RailMode::Metro);
+        let dz = build(&net, None);
+        assert_eq!(joins(&dz), ["rail.track.joins_other_system_switch"]);
+    }
+
+    #[test]
+    fn rail_modes_share_track_within_their_system_only() {
+        use RailMode::*;
+        let main = [CommuterRail, RegionalRail, LongDistanceRail, HighSpeedRail];
+        for a in main {
+            for b in main {
+                assert!(a.shares_track_with(b), "{a:?} {b:?}");
+            }
+            for b in [Tram, LightRail, Metro] {
+                assert!(
+                    !a.shares_track_with(b) && !b.shares_track_with(a),
+                    "{a:?} {b:?}"
+                );
+            }
+        }
+        assert!(Tram.shares_track_with(LightRail));
+        assert!(!Tram.shares_track_with(Metro) && !LightRail.shares_track_with(Metro));
     }
 
     #[test]

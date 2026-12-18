@@ -103,6 +103,23 @@ impl RailMode {
     pub fn street_running(self) -> bool {
         matches!(self, RailMode::Tram | RailMode::LightRail)
     }
+
+    /// Purpose: whether trains of the two modes can share track: one railway system whose modes only
+    /// set the design rules of each track. Commuter, regional, intercity and high-speed rail are one
+    /// main-line system (Syria: they share one network, with no money for parallel lines), and tram
+    /// and light rail are one; metro is a system of its own. Joins within one system need no system
+    /// changeover point. Inputs: the two modes. Output: true when they share track.
+    pub fn shares_track_with(self, other: RailMode) -> bool {
+        let system = |m: RailMode| match m {
+            RailMode::Tram | RailMode::LightRail => 0,
+            RailMode::Metro => 1,
+            RailMode::CommuterRail
+            | RailMode::RegionalRail
+            | RailMode::LongDistanceRail
+            | RailMode::HighSpeedRail => 2,
+        };
+        system(self) == system(other)
+    }
 }
 
 /// Design values of one rail mode. Field meanings and sources: `assumptions/DEFAULTS.md`.

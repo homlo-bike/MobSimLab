@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} inahitaji reli iliyonyooka kwa {length} kila upande wa kivuko. Sogeza kona mbali nayo.",
   "rail.slip.not_a_slip": "{element} si swichi ya kuteleza katika katalogi.",
   "rail.slip.one_system": "{slip} huunganisha reli za mfumo mmoja wa reli; hapa {mode} inavuka {other}.",
+  "rail.slip.one_gauge": "{slip} huunganisha reli za upana mmoja; hapa {gauge} mm inavuka {other_gauge} mm.",
   "rail.slip.single": "Swichi ya kuteleza moja",
   "rail.slip.single_tracks": "{slip} huunganisha reli mbili moja moja. Pale reli mbili-mbili zinapovukana, tumia makutano maradufu au kivuko cha kubadilisha reli (crossover) badala yake.",
   "rail.slip.turn_between": "{what} ({slip}): treni zinaweza pia kugeuka kati ya reli hizi mbili hapa.",

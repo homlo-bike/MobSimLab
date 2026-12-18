@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} wymaga toru prostego na długości {length} po każdej stronie skrzyżowania. Odsuń od niego łuki.",
   "rail.slip.not_a_slip": "{element} nie jest rozjazdem krzyżowym w katalogu.",
   "rail.slip.one_system": "{slip} łączy tory jednego systemu kolejowego; tutaj {mode} krzyżuje się z: {other}.",
+  "rail.slip.one_gauge": "{slip} łączy tory o jednym rozstawie; tutaj {gauge} mm krzyżuje się z {other_gauge} mm.",
   "rail.slip.single": "Rozjazd krzyżowy pojedynczy",
   "rail.slip.single_tracks": "{slip} łączy dwa tory pojedyncze. Tam, gdzie krzyżują się linie dwutorowe, użyj zamiast tego rozgałęzienia dwutorowego lub przejazdu międzytorowego.",
   "rail.slip.turn_between": "{what} ({slip}): pociągi mogą tu również przejeżdżać z jednego toru na drugi.",

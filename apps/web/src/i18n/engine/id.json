@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} memerlukan rel lurus sepanjang {length} di setiap sisi persilangan. Jauhkan lengkung darinya.",
   "rail.slip.not_a_slip": "{element} bukan wesel inggris di katalog.",
   "rail.slip.one_system": "{slip} menyambungkan rel dari satu sistem perkeretaapian; di sini {mode} menyilang {other}.",
+  "rail.slip.one_gauge": "{slip} menyambungkan rel dengan satu lebar sepur; di sini {gauge} mm menyilang {other_gauge} mm.",
   "rail.slip.single": "Wesel inggris tunggal",
   "rail.slip.single_tracks": "{slip} menyambungkan dua rel tunggal. Di tempat rel ganda bersilangan, gunakan simpang ganda atau penyeberangan rel.",
   "rail.slip.turn_between": "{what} ({slip}): kereta juga dapat berbelok di antara kedua rel di sini.",

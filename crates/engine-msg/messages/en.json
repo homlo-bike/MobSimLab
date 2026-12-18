@@ -362,6 +362,7 @@
   "rail.slip.needs_straight": "{slip} needs straight track for {length} each side of the crossing. Move the curves away from it.",
   "rail.slip.not_a_slip": "{element} is not a slip in the catalogue.",
   "rail.slip.one_system": "{slip} joins tracks of one railway system; here {mode} crosses {other}.",
+  "rail.slip.one_gauge": "{slip} joins tracks of one gauge; here {gauge} mm crosses {other_gauge} mm.",
   "rail.slip.single": "Single slip",
   "rail.slip.single_tracks": "{slip} joins two single tracks. Where double tracks cross, use a double junction or a crossover instead.",
   "rail.slip.turn_between": "{what} ({slip}): trains can also turn between the two tracks here.",

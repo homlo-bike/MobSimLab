@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} braucht auf jeder Seite der Kreuzung {length} gerades Gleis. Verschieben Sie die Bögen davon weg.",
   "rail.slip.not_a_slip": "{element} ist im Katalog keine Kreuzungsweiche.",
   "rail.slip.one_system": "{slip} verbindet Gleise eines Bahnsystems; hier kreuzt {mode} mit {other}.",
+  "rail.slip.one_gauge": "{slip} verbindet Gleise einer Spurweite; hier kreuzt {gauge} mm mit {other_gauge} mm.",
   "rail.slip.single": "Einfache Kreuzungsweiche",
   "rail.slip.single_tracks": "{slip} verbindet zwei eingleisige Strecken. Wo sich zweigleisige Strecken kreuzen, verwenden Sie stattdessen eine doppelte Abzweigung oder einen Gleiswechsel.",
   "rail.slip.turn_between": "{what} ({slip}): Züge können hier auch zwischen den beiden Gleisen abbiegen.",

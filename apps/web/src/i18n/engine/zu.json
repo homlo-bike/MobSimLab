@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} idinga ujantshi oqondile ongu-{length} ohlangothini ngalunye lwempambano. Qhelisa amajika kuyo.",
   "rail.slip.not_a_slip": "{element} ayisiyo i-slip kukhathalogi.",
   "rail.slip.one_system": "{slip} ihlanganisa ujantshi wohlelo lukajantshi olulodwa; lapha i-{mode} iwela i-{other}.",
+  "rail.slip.one_gauge": "{slip} ihlanganisa ujantshi wobubanzi obubodwa; lapha i-{gauge} mm iwela i-{other_gauge} mm.",
   "rail.slip.single": "I-single slip",
   "rail.slip.single_tracks": "{slip} ihlanganisa ujantshi ababili abangabodwa. Lapho ujantshi ophindwe kabili uwelana khona, sebenzisa i-double junction noma i-crossover esikhundleni salokho.",
   "rail.slip.turn_between": "{what} ({slip}): izitimela zingaphinda zijike phakathi kukajantshi ababili lapha.",

@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} necesita vía recta a lo largo de {length} a cada lado del cruce. Aleja las curvas de él.",
   "rail.slip.not_a_slip": "{element} no es un escape del catálogo.",
   "rail.slip.one_system": "{slip} une vías de un mismo sistema ferroviario; aquí {mode} cruza {other}.",
+  "rail.slip.one_gauge": "{slip} une vías de un mismo ancho; aquí {gauge} mm cruza {other_gauge} mm.",
   "rail.slip.single": "Escape sencillo",
   "rail.slip.single_tracks": "{slip} une dos vías sencillas. Donde se cruzan vías dobles, usa en su lugar una bifurcación doble o un escape.",
   "rail.slip.turn_between": "{what} ({slip}): aquí los trenes también pueden pasar de una vía a la otra.",

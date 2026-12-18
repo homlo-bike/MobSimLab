@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip}, kesişimin her iki yanında {length} düz hat gerektirir. Kurpları ondan uzaklaştırın.",
   "rail.slip.not_a_slip": "{element} katalogda bir İngiliz makası değil.",
   "rail.slip.one_system": "{slip} tek bir demiryolu sisteminin hatlarını bağlar; burada {mode} ile {other} kesişiyor.",
+  "rail.slip.one_gauge": "{slip} tek bir hat açıklığındaki hatları bağlar; burada {gauge} mm ile {other_gauge} mm kesişiyor.",
   "rail.slip.single": "Tek İngiliz makası",
   "rail.slip.single_tracks": "{slip} iki tek hattı bağlar. Çift hatların kesiştiği yerde bunun yerine çift kavşak veya geçiş makası kullanın.",
   "rail.slip.turn_between": "{what} ({slip}): trenler burada iki hat arasında yön de değiştirebilir.",

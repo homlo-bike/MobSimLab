@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} cần đường thẳng dài {length} ở mỗi phía của giao cắt. Hãy dời các đường cong ra xa.",
   "rail.slip.not_a_slip": "{element} không phải là ghi giao cắt trong danh mục.",
   "rail.slip.one_system": "{slip} nối các đường ray của cùng một hệ thống đường sắt; ở đây {mode} cắt {other}.",
+  "rail.slip.one_gauge": "{slip} nối các đường ray cùng khổ; ở đây {gauge} mm cắt {other_gauge} mm.",
   "rail.slip.single": "Ghi giao cắt đơn",
   "rail.slip.single_tracks": "{slip} nối hai đường đơn. Nơi các đường đôi giao nhau, hãy dùng nút rẽ đường đôi hoặc đường chuyển tuyến (crossover).",
   "rail.slip.turn_between": "{what} ({slip}): tàu cũng có thể chuyển giữa hai đường ray tại đây.",
