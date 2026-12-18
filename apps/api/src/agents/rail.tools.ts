@@ -1006,7 +1006,7 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
     {
       title: "Join rail track ends",
       description:
-        "Join the free ends of a project's tracks that meet, as the track inspector's Join track ends does: two ends " +
+        "Join the free ends of a project's tracks that meet: two ends " +
         "on one spot (the same OSM node, or within 0.5 m) of tracks of the same kind become one track; where three " +
         "or more meet, the straightest two become one track and the others leave it by a turnout (a double junction " +
         "for double track off double track); a free end on another track (at one of its OSM nodes, or within 1 m) " +

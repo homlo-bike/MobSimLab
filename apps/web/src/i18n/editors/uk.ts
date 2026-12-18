@@ -21,12 +21,7 @@ export const editorsUk = {
   "rail.multi.mixed": "Різні значення",
   "rail.multi.mixedShort": "різні",
   "rail.multi.tracks": "Вибрано колій: {count}",
-  "rail.selectConnected": "Вибрати з’єднані колії",
-  "rail.connectedSelected": "Вибрано з’єднаних колій: {count}. Змініть їх разом на бічній панелі.",
-  "rail.connectedNone": "Жодна інша колія не примикає до цієї.",
-  "rail.joinEnds": "З'єднати кінці колій",
   "rail.joinEnds.done": "З'єднано кінців колій: {joined}. Додано стрілок: {switches}.",
-  "rail.joinEnds.none": "Жоден вільний кінець цієї колії не сходиться з іншою колією.",
   "rail.multi.stations": "Вибрано станцій: {count}",
   "rail.multi.hint":
     "Налаштування показує значення, коли в усіх воно однакове. Зміна застосовується до всіх.",

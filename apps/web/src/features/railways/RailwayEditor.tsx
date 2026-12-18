@@ -91,7 +91,7 @@ import {
   showConnections,
 } from "./mapLayers";
 import { storageLabels } from "./storage";
-import { connectedTracks, freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
 import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -1601,30 +1601,6 @@ export function RailwayEditor({
       setDoc(resetSignals(doc));
       setSel(null);
       setNote(tNow("rail.signalsReset"));
-    },
-    joinEnds: (id: number) => {
-      const e = engine.current;
-      if (!doc || !e) return;
-      // The view on screen is the engine's last build of this drawing when no build is under way.
-      const known = view && !view.quick && !checking && !draft ? view : null;
-      joinEnds(doc, e, [id], known).then(
-        (j) => {
-          if (j.made.joined + j.made.switches === 0) return setNote(tNow("rail.joinEnds.none"));
-          setDoc(j.doc);
-          setSel(j.ids[0] !== undefined ? { id: j.ids[0] } : null);
-          setNote(tNow("rail.joinEnds.done", { joined: j.made.joined, switches: j.made.switches }));
-        },
-        (err: unknown) => setError(engineErrorText(err)),
-      );
-    },
-    selectConnected: (id: number) => {
-      if (!doc) return;
-      const [first, ...more] = connectedTracks(doc, id);
-      if (first === undefined) return;
-      setSel(more.length ? { id: first, more } : { id: first });
-      setNote(
-        more.length ? tNow("rail.connectedSelected", { count: more.length + 1 }) : tNow("rail.connectedNone"),
-      );
     },
     fitPlaces: (points: LonLat[]) => {
       if (!map || points.length === 0) return;
