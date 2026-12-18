@@ -165,7 +165,7 @@ export class MslabController {
   async savedContents(@Param("id") id: string, @Req() req: MslRequest) {
     const pid = uuid.safeParse(id);
     if (!pid.success) throw new BadRequestException("not a valid request");
-    return { rows: await this.contents.contents(this.actor(req), pid.data) };
+    return { rows: await this.contents.contents(this.actor(req), pid.data, true) };
   }
 
   /**

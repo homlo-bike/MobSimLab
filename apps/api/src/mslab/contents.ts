@@ -6,6 +6,12 @@ import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-his
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { factGroup } from "./fetched";
 
+/** How long a project's measured contents serve later reads, ms. */
+const CONTENTS_KEEP_MS = 30_000;
+/** Projects whose measured contents are kept at most. */
+const CONTENTS_KEPT = 200;
+/** The kinds of shared copies a project points at (project.data_use). */
+const SHARED_KINDS = ["osm", "height"] as const;
 /** How long a request waits for a project's first count of its shared data, ms. */
 const COUNT_WAIT_MS = 2_000;
 /** Time limit of one count, s: a project's million pointers take a few seconds. */
@@ -85,6 +91,8 @@ export class MslabContentsService {
   /** Counts of shared copies under way, by project (countShared), and the last one queued. */
   private readonly counting = new Map<string, Promise<void>>();
   private countQueue: Promise<void> = Promise.resolve();
+  /** The contents measured last, by project (contents). */
+  private readonly measured = new Map<string, { at: number; rows: Promise<SavedDataRow[]> }>();
   /** When a project's count last failed, ms since 1970. */
   private readonly countFailed = new Map<string, number>();
   private readonly log = new Logger("MslabContents");
@@ -98,11 +106,27 @@ export class MslabContentsService {
 
   /**
    * Purpose: the size, count, date and source of each kind of data the project holds.
-   * Inputs: the caller (must be able to read the project) and the project id. Output: one row per `SAVED_DATA_IDS`
+   * Inputs: the caller (must be able to read the project), the project id, and `fresh` (measure again). Output: one row per `SAVED_DATA_IDS`
    * entry, in that order. Side effects: counts the shared copies the first time (countShared).
    */
-  async contents(actor: ProjectActor, id: string): Promise<SavedDataRow[]> {
+  async contents(actor: ProjectActor, id: string, fresh = false): Promise<SavedDataRow[]> {
     await this.projects.get(actor, id);
+    // Agents read a project every few seconds and every read lists its contents: one measure serves them all for
+    // CONTENTS_KEEP_MS, and reads at the same time share it. A person opening the list (`fresh`) measures again.
+    const now = Date.now();
+    let hit = this.measured.get(id);
+    if (fresh || !hit || now - hit.at > CONTENTS_KEEP_MS) {
+      const p = this.measure(id);
+      hit = { at: now, rows: p };
+      this.measured.set(id, hit);
+      p.catch(() => this.measured.delete(id));
+      if (this.measured.size > CONTENTS_KEPT) this.measured.delete(this.measured.keys().next().value!);
+    }
+    return structuredClone(await hit.rows);
+  }
+
+  /** Purpose: `contents` measured now, without the access check. */
+  private async measure(id: string): Promise<SavedDataRow[]> {
     const rows = new Map<SavedDataId, SavedDataRow>(
       SAVED_DATA_IDS.map((k) => [k, { id: k, bytes: 0, items: 0, at: null, sources: [] }]),
     );
@@ -215,7 +239,8 @@ export class MslabContentsService {
   private async sharedTotals(
     id: string,
   ): Promise<{ kind: string; bytes: string; n: string; at: Date | null }[]> {
-    const counted = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(
+    const counted = await sql`
+      SELECT 1 FROM project.data_use_total WHERE project_id = ${id} AND base_n IS NOT NULL LIMIT 1`.execute(
       this.db,
     );
     if (!counted.rows.length) {
@@ -230,9 +255,9 @@ export class MslabContentsService {
       if (!waited) return [];
     }
     const totals = await sql<{ kind: string; bytes: string; n: string; at: Date | null }>`
-      SELECT kind, bytes, n, data_date AS at FROM project.data_use_total WHERE project_id = ${id} AND n > 0`.execute(
-      this.db,
-    );
+      SELECT kind, bytes + coalesce(base_bytes, 0) AS bytes, n + coalesce(base_n, 0) AS n,
+             greatest(data_date, base_date) AS at
+      FROM project.data_use_total WHERE project_id = ${id} AND n + coalesce(base_n, 0) > 0`.execute(this.db);
     return totals.rows;
   }
 
@@ -241,8 +266,7 @@ export class MslabContentsService {
    * request path; one count per project, and one at a time for the instance, so many projects opened at once do
    * not load the disk together. A count that failed (or ran past COUNT_LIMIT_S) is not tried again for that
    * project for COUNT_RETRY_MS, so it never runs in a loop. Output: the count under way, or null while it may not
-   * be tried. Side effects: writes project.data_use_total and project.data_use_counted; while it counts, new
-   * pointers of that project wait for it.
+   * be tried. Side effects: writes the counted part of project.data_use_total (0051); nothing waits for it.
    */
   private countShared(id: string): Promise<void> | null {
     let p = this.counting.get(id);
@@ -266,28 +290,42 @@ export class MslabContentsService {
 
   private async countNow(id: string): Promise<void> {
     const started = Date.now();
-    await this.db.transaction().execute(async (tx) => {
-      // A time limit, and one pointer at a time through the copies' key: only the pages of this project's copies
-      // are read, never the whole of geo.shared_data (a hash join reads all of it, 2.7 GB on the Webtop).
-      await sql`SELECT set_config('statement_timeout', ${`${COUNT_LIMIT_S}s`}, true),
-                       set_config('enable_hashjoin', 'off', true), set_config('enable_mergejoin', 'off', true)`.execute(
-        tx,
-      );
-      await sql`SELECT pg_advisory_xact_lock(hashtext('data_use:' || ${id}::uuid::text))`.execute(tx);
-      const done = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(tx);
-      if (done.rows.length) return;
+    type Sums = { kind: string; bytes: string; n: string; at: Date | null };
+    // The pointers and the changes the triggers kept, read in one snapshot: what the pointers hold beyond those
+    // changes is what was there before the triggers (0051). Nothing waits for the count.
+    const { held, kept } = await this.db
+      .transaction()
+      .setIsolationLevel("repeatable read")
+      .execute(async (tx) => {
+        // A time limit, and one pointer at a time through the copies' key: only the pages of this project's copies
+        // are read, never the whole of geo.shared_data (a hash join reads all of it, 2.7 GB on the Webtop).
+        await sql`SELECT set_config('statement_timeout', ${`${COUNT_LIMIT_S}s`}, true),
+                         set_config('enable_hashjoin', 'off', true), set_config('enable_mergejoin', 'off', true)`.execute(
+          tx,
+        );
+        const held = await sql<Sums>`
+          SELECT u.kind, sum(coalesce(u.bytes, octet_length(s.body), 0)) AS bytes, count(*) AS n,
+                 max(coalesce(u.data_date, s.data_date)) AS at
+          FROM project.data_use u LEFT JOIN geo.shared_data s ON u.bytes IS NULL AND s.id = u.shared_id
+          WHERE u.project_id = ${id}
+          GROUP BY u.kind`.execute(tx);
+        const kept = await sql<Sums>`
+          SELECT kind, bytes, n, data_date AS at FROM project.data_use_total WHERE project_id = ${id}`.execute(
+          tx,
+        );
+        return { held: held.rows, kept: kept.rows };
+      });
+    for (const kind of SHARED_KINDS) {
+      const h = held.find((r) => r.kind === kind);
+      const k = kept.find((r) => r.kind === kind);
       await sql`
-        INSERT INTO project.data_use_total (project_id, kind, bytes, n, data_date)
-        SELECT u.project_id, u.kind, sum(coalesce(u.bytes, octet_length(s.body), 0)), count(*),
-               max(coalesce(u.data_date, s.data_date))
-        FROM project.data_use u LEFT JOIN geo.shared_data s ON u.bytes IS NULL AND s.id = u.shared_id
-        WHERE u.project_id = ${id}
-        GROUP BY u.project_id, u.kind
-        ON CONFLICT (project_id, kind) DO NOTHING`.execute(tx);
-      await sql`INSERT INTO project.data_use_counted (project_id) VALUES (${id}) ON CONFLICT DO NOTHING`.execute(
-        tx,
+        INSERT INTO project.data_use_total (project_id, kind, base_bytes, base_n, base_date)
+        VALUES (${id}, ${kind}, ${num(h?.bytes) - num(k?.bytes)}, ${num(h?.n) - num(k?.n)}, ${h?.at ?? null})
+        ON CONFLICT (project_id, kind) DO UPDATE
+          SET base_bytes = EXCLUDED.base_bytes, base_n = EXCLUDED.base_n, base_date = EXCLUDED.base_date`.execute(
+        this.db,
       );
-    });
+    }
     this.log.log(`counted the shared data of project ${id} in ${Date.now() - started} ms`);
   }
 
