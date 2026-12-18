@@ -19,6 +19,7 @@ export const CHAT_RETENTION_EVERY_MS = 60 * 60 * 1000;
 export class ChatRetention implements OnApplicationBootstrap, BeforeApplicationShutdown {
   private timer: NodeJS.Timeout | null = null;
   private running: Promise<void> = Promise.resolve();
+  private busy = false;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -28,7 +29,8 @@ export class ChatRetention implements OnApplicationBootstrap, BeforeApplicationS
   onApplicationBootstrap(): void {
     this.running = this.sweep();
     this.timer = setInterval(() => {
-      this.running = this.sweep();
+      // One sweep at a time: one still under way is not joined by another.
+      if (!this.busy) this.running = this.sweep();
     }, CHAT_RETENTION_EVERY_MS).unref();
   }
 
@@ -39,6 +41,7 @@ export class ChatRetention implements OnApplicationBootstrap, BeforeApplicationS
 
   /** Purpose: delete the expired messages of every project. Never throws: a failure is logged. */
   async sweep(): Promise<void> {
+    this.busy = true;
     try {
       const n = await deleteExpiredChat(this.db);
       if (n)
@@ -49,6 +52,8 @@ export class ChatRetention implements OnApplicationBootstrap, BeforeApplicationS
       this.logger.warn(`agents chat upkeep failed: ${e instanceof Error ? e.message : String(e)}`, {
         module: "agents",
       });
+    } finally {
+      this.busy = false;
     }
   }
 }
