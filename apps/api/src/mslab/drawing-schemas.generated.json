@@ -34,17 +34,23 @@
                       "maxItems": 2
                     }
                   },
-                  "required": ["lonlat"],
+                  "required": [
+                    "lonlat"
+                  ],
                   "additionalProperties": {}
                 }
               }
             },
-            "required": ["points"],
+            "required": [
+              "points"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["lines"],
+      "required": [
+        "lines"
+      ],
       "additionalProperties": {}
     }
   },
@@ -85,7 +91,9 @@
                 "type": "number"
               }
             },
-            "required": ["id"],
+            "required": [
+              "id"
+            ],
             "additionalProperties": {}
           }
         },
@@ -99,7 +107,9 @@
                 "type": "number"
               }
             },
-            "required": ["id"],
+            "required": [
+              "id"
+            ],
             "additionalProperties": {}
           }
         },
@@ -113,12 +123,20 @@
                 "type": "number"
               }
             },
-            "required": ["id"],
+            "required": [
+              "id"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["origin", "mode", "stations", "tracks", "switches"],
+      "required": [
+        "origin",
+        "mode",
+        "stations",
+        "tracks",
+        "switches"
+      ],
       "additionalProperties": {}
     }
   },
@@ -139,7 +157,9 @@
             "maximum": 9007199254740991
           }
         },
-        "required": ["way"],
+        "required": [
+          "way"
+        ],
         "additionalProperties": {}
       }
     }
@@ -170,7 +190,12 @@
           },
           "control": {
             "type": "string",
-            "enum": ["signals", "two_way_stop", "all_way_stop", "none"]
+            "enum": [
+              "signals",
+              "two_way_stop",
+              "all_way_stop",
+              "none"
+            ]
           },
           "main": {
             "maxItems": 50,
@@ -194,14 +219,21 @@
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": ["off", "own"]
+                "enum": [
+                  "off",
+                  "own"
+                ]
               },
               "actions": {
                 "maxItems": 3,
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["extend", "early", "insert"]
+                  "enum": [
+                    "extend",
+                    "early",
+                    "insert"
+                  ]
                 }
               },
               "detect_m": {
@@ -210,7 +242,9 @@
                 "maximum": 500
               }
             },
-            "required": ["mode"],
+            "required": [
+              "mode"
+            ],
             "additionalProperties": false
           },
           "lonlat": {
@@ -236,7 +270,10 @@
             "maxLength": 300
           }
         },
-        "required": ["nodes", "lonlat"],
+        "required": [
+          "nodes",
+          "lonlat"
+        ],
         "additionalProperties": false
       }
     }
@@ -329,18 +366,30 @@
                             "maximum": 8000
                           }
                         },
-                        "required": ["way", "bearing", "lanes", "cars_h"],
+                        "required": [
+                          "way",
+                          "bearing",
+                          "lanes",
+                          "cars_h"
+                        ],
                         "additionalProperties": {}
                       }
                     }
                   },
-                  "required": ["nodes", "lonlat", "approaches"],
+                  "required": [
+                    "nodes",
+                    "lonlat",
+                    "approaches"
+                  ],
                   "additionalProperties": {}
                 }
               },
               "wave": {
                 "type": "string",
-                "enum": ["cars", "line"]
+                "enum": [
+                  "cars",
+                  "line"
+                ]
               },
               "speed_kmh": {
                 "type": "number",
@@ -360,12 +409,21 @@
                 "type": "boolean"
               }
             },
-            "required": ["id", "name", "junctions", "wave", "weight_a", "on"],
+            "required": [
+              "id",
+              "name",
+              "junctions",
+              "wave",
+              "weight_a",
+              "on"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["corridors"],
+      "required": [
+        "corridors"
+      ],
       "additionalProperties": {}
     }
   },
@@ -394,7 +452,10 @@
               },
               "kind": {
                 "type": "string",
-                "enum": ["street", "junction"]
+                "enum": [
+                  "street",
+                  "junction"
+                ]
               },
               "way": {
                 "type": "integer",
@@ -452,7 +513,16 @@
                 "maximum": 100000
               }
             },
-            "required": ["id", "name", "kind", "lonlat", "towards_deg", "from_s", "to_s", "cars"],
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "lonlat",
+              "towards_deg",
+              "from_s",
+              "to_s",
+              "cars"
+            ],
             "additionalProperties": {}
           }
         },
@@ -491,11 +561,16 @@
               }
             }
           },
-          "required": ["name", "rows"],
+          "required": [
+            "name",
+            "rows"
+          ],
           "additionalProperties": {}
         }
       },
-      "required": ["counts"],
+      "required": [
+        "counts"
+      ],
       "additionalProperties": {}
     }
   },
@@ -517,7 +592,9 @@
                 "type": "string"
               }
             },
-            "required": ["stop_id"],
+            "required": [
+              "stop_id"
+            ],
             "additionalProperties": {}
           }
         },
@@ -531,7 +608,9 @@
                 "type": "string"
               }
             },
-            "required": ["route_id"],
+            "required": [
+              "route_id"
+            ],
             "additionalProperties": {}
           }
         },
@@ -545,12 +624,18 @@
                 "type": "string"
               }
             },
-            "required": ["trip_id"],
+            "required": [
+              "trip_id"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["stops", "routes", "trips"],
+      "required": [
+        "stops",
+        "routes",
+        "trips"
+      ],
       "additionalProperties": {}
     }
   },
@@ -590,7 +675,9 @@
                           "type": "string"
                         }
                       },
-                      "required": ["stop_id"],
+                      "required": [
+                        "stop_id"
+                      ],
                       "additionalProperties": {}
                     }
                   },
@@ -604,7 +691,9 @@
                           "type": "string"
                         }
                       },
-                      "required": ["route_id"],
+                      "required": [
+                        "route_id"
+                      ],
                       "additionalProperties": {}
                     }
                   },
@@ -618,12 +707,18 @@
                           "type": "string"
                         }
                       },
-                      "required": ["trip_id"],
+                      "required": [
+                        "trip_id"
+                      ],
                       "additionalProperties": {}
                     }
                   }
                 },
-                "required": ["stops", "routes", "trips"],
+                "required": [
+                  "stops",
+                  "routes",
+                  "trips"
+                ],
                 "additionalProperties": {}
               },
               "converted": {
@@ -635,12 +730,18 @@
                 }
               }
             },
-            "required": ["id", "name", "timetable"],
+            "required": [
+              "id",
+              "name",
+              "timetable"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["feeds"],
+      "required": [
+        "feeds"
+      ],
       "additionalProperties": {}
     }
   },
@@ -676,7 +777,9 @@
           }
         }
       },
-      "required": ["values"],
+      "required": [
+        "values"
+      ],
       "additionalProperties": {}
     }
   },
@@ -821,7 +924,10 @@
               },
               "kind": {
                 "type": "string",
-                "enum": ["zone", "landmark"]
+                "enum": [
+                  "zone",
+                  "landmark"
+                ]
               },
               "color": {
                 "type": "string",
@@ -847,7 +953,13 @@
                 }
               }
             },
-            "required": ["id", "name", "kind", "color", "points"],
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "color",
+              "points"
+            ],
             "additionalProperties": {}
           }
         },
@@ -870,7 +982,11 @@
               "maximum": 1000
             }
           },
-          "required": ["src", "w", "h"],
+          "required": [
+            "src",
+            "w",
+            "h"
+          ],
           "additionalProperties": {}
         },
         "thumb": {
@@ -916,16 +1032,26 @@
                     }
                   }
                 },
-                "required": ["color", "points"],
+                "required": [
+                  "color",
+                  "points"
+                ],
                 "additionalProperties": false
               }
             }
           },
-          "required": ["w", "h", "lines"],
+          "required": [
+            "w",
+            "h",
+            "lines"
+          ],
           "additionalProperties": false
         }
       },
-      "required": ["pins", "labels"],
+      "required": [
+        "pins",
+        "labels"
+      ],
       "additionalProperties": {}
     }
   },
@@ -991,7 +1117,9 @@
                               "type": "number"
                             }
                           },
-                          "required": ["id"],
+                          "required": [
+                            "id"
+                          ],
                           "additionalProperties": {}
                         }
                       },
@@ -1005,7 +1133,9 @@
                               "type": "number"
                             }
                           },
-                          "required": ["id"],
+                          "required": [
+                            "id"
+                          ],
                           "additionalProperties": {}
                         }
                       },
@@ -1019,12 +1149,20 @@
                               "type": "number"
                             }
                           },
-                          "required": ["id"],
+                          "required": [
+                            "id"
+                          ],
                           "additionalProperties": {}
                         }
                       }
                     },
-                    "required": ["origin", "mode", "stations", "tracks", "switches"],
+                    "required": [
+                      "origin",
+                      "mode",
+                      "stations",
+                      "tracks",
+                      "switches"
+                    ],
                     "additionalProperties": {}
                   },
                   {
@@ -1064,17 +1202,23 @@
                                     "maxItems": 2
                                   }
                                 },
-                                "required": ["lonlat"],
+                                "required": [
+                                  "lonlat"
+                                ],
                                 "additionalProperties": {}
                               }
                             }
                           },
-                          "required": ["points"],
+                          "required": [
+                            "points"
+                          ],
                           "additionalProperties": {}
                         }
                       }
                     },
-                    "required": ["lines"],
+                    "required": [
+                      "lines"
+                    ],
                     "additionalProperties": {}
                   },
                   {
@@ -1083,12 +1227,20 @@
                 ]
               }
             },
-            "required": ["id", "name", "savedAt", "railway", "streetLines"],
+            "required": [
+              "id",
+              "name",
+              "savedAt",
+              "railway",
+              "streetLines"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["scenarios"],
+      "required": [
+        "scenarios"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1189,12 +1341,19 @@
                 }
               }
             },
-            "required": ["id", "name", "ring", "values"],
+            "required": [
+              "id",
+              "name",
+              "ring",
+              "values"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["regions"],
+      "required": [
+        "regions"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1295,7 +1454,10 @@
             "properties": {
               "kit": {
                 "type": "string",
-                "enum": ["straight-spans", "water-route"]
+                "enum": [
+                  "straight-spans",
+                  "water-route"
+                ]
               },
               "doc": {
                 "type": "object",
@@ -1327,12 +1489,19 @@
                 ]
               }
             },
-            "required": ["kit", "doc", "line", "noise"],
+            "required": [
+              "kit",
+              "doc",
+              "line",
+              "noise"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["tools"],
+      "required": [
+        "tools"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1364,7 +1533,12 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "enum": ["bus", "brt", "trolleybus", "intercity_bus"]
+                  "enum": [
+                    "bus",
+                    "brt",
+                    "trolleybus",
+                    "intercity_bus"
+                  ]
                 }
               },
               "boundary": {
@@ -1411,7 +1585,10 @@
                       "maxItems": 2
                     }
                   },
-                  "required": ["id", "lonlat"],
+                  "required": [
+                    "id",
+                    "lonlat"
+                  ],
                   "additionalProperties": {}
                 }
               },
@@ -1445,7 +1622,10 @@
                       }
                     }
                   },
-                  "required": ["id", "ring"],
+                  "required": [
+                    "id",
+                    "ring"
+                  ],
                   "additionalProperties": {}
                 }
               },
@@ -1473,7 +1653,10 @@
                               }
                             }
                           },
-                          "required": ["id", "slots"],
+                          "required": [
+                            "id",
+                            "slots"
+                          ],
                           "additionalProperties": {}
                         }
                       },
@@ -1488,12 +1671,17 @@
                               "minLength": 1
                             }
                           },
-                          "required": ["id"],
+                          "required": [
+                            "id"
+                          ],
                           "additionalProperties": {}
                         }
                       }
                     },
-                    "required": ["lanes", "aisles"],
+                    "required": [
+                      "lanes",
+                      "aisles"
+                    ],
                     "additionalProperties": {}
                   },
                   {
@@ -1502,12 +1690,22 @@
                 ]
               }
             },
-            "required": ["id", "name", "modes", "boundary", "gates", "zones", "layout"],
+            "required": [
+              "id",
+              "name",
+              "modes",
+              "boundary",
+              "gates",
+              "zones",
+              "layout"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["depots"],
+      "required": [
+        "depots"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1541,7 +1739,11 @@
                 "maxLength": 40
               }
             },
-            "required": ["id", "name", "mode"],
+            "required": [
+              "id",
+              "name",
+              "mode"
+            ],
             "additionalProperties": {}
           }
         },
@@ -1566,12 +1768,19 @@
                 "maxLength": 40
               }
             },
-            "required": ["id", "vehicle", "number"],
+            "required": [
+              "id",
+              "vehicle",
+              "number"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["vehicles", "units"],
+      "required": [
+        "vehicles",
+        "units"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1585,7 +1794,10 @@
       "properties": {
         "source": {
           "type": "string",
-          "enum": ["auto", "own"]
+          "enum": [
+            "auto",
+            "own"
+          ]
         },
         "gbfsUrl": {
           "type": "string",
@@ -1627,7 +1839,10 @@
                 "properties": {
                   "kind": {
                     "type": "string",
-                    "enum": ["line", "stop"]
+                    "enum": [
+                      "line",
+                      "stop"
+                    ]
                   },
                   "id": {
                     "type": "string",
@@ -1638,7 +1853,11 @@
                     "minimum": 0
                   }
                 },
-                "required": ["kind", "id", "value"],
+                "required": [
+                  "kind",
+                  "id",
+                  "value"
+                ],
                 "additionalProperties": {}
               }
             }
@@ -1691,11 +1910,19 @@
                   "maxLength": 40
                 },
                 "additionalProperties": {
-                  "type": ["number", "boolean"]
+                  "type": [
+                    "number",
+                    "boolean"
+                  ]
                 }
               }
             },
-            "required": ["id", "name", "ring", "values"],
+            "required": [
+              "id",
+              "name",
+              "ring",
+              "values"
+            ],
             "additionalProperties": {}
           }
         },
@@ -1712,7 +1939,10 @@
               "maxLength": 40
             },
             "additionalProperties": {
-              "type": ["number", "boolean"]
+              "type": [
+                "number",
+                "boolean"
+              ]
             }
           }
         },
@@ -1759,11 +1989,17 @@
               }
             }
           },
-          "required": ["name", "kinds", "points"],
+          "required": [
+            "name",
+            "kinds",
+            "points"
+          ],
           "additionalProperties": {}
         }
       },
-      "required": ["source"],
+      "required": [
+        "source"
+      ],
       "additionalProperties": {}
     }
   },
@@ -1777,7 +2013,11 @@
       "properties": {
         "structure": {
           "type": "string",
-          "enum": ["flat", "zonal", "distance"]
+          "enum": [
+            "flat",
+            "zonal",
+            "distance"
+          ]
         },
         "values": {
           "type": "object",
@@ -1834,7 +2074,13 @@
                 }
               }
             },
-            "required": ["id", "name", "weight", "higher", "scores"],
+            "required": [
+              "id",
+              "name",
+              "weight",
+              "higher",
+              "scores"
+            ],
             "additionalProperties": {}
           }
         }
@@ -1881,7 +2127,12 @@
                     "type": "boolean"
                   }
                 },
-                "required": ["lines", "stops", "depots", "tracks"],
+                "required": [
+                  "lines",
+                  "stops",
+                  "depots",
+                  "tracks"
+                ],
                 "additionalProperties": {}
               },
               "takenAt": {
@@ -1911,18 +2162,30 @@
                           "properties": {
                             "type": {
                               "type": "string",
-                              "enum": ["Point", "LineString", "MultiLineString", "Polygon"]
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
                             },
                             "coordinates": {
                               "type": "array",
                               "items": {}
                             }
                           },
-                          "required": ["type", "coordinates"],
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
                           "additionalProperties": {}
                         }
                       },
-                      "required": ["type", "properties", "geometry"],
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
                       "additionalProperties": {}
                     }
                   },
@@ -1946,18 +2209,30 @@
                           "properties": {
                             "type": {
                               "type": "string",
-                              "enum": ["Point", "LineString", "MultiLineString", "Polygon"]
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
                             },
                             "coordinates": {
                               "type": "array",
                               "items": {}
                             }
                           },
-                          "required": ["type", "coordinates"],
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
                           "additionalProperties": {}
                         }
                       },
-                      "required": ["type", "properties", "geometry"],
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
                       "additionalProperties": {}
                     }
                   },
@@ -1981,18 +2256,30 @@
                           "properties": {
                             "type": {
                               "type": "string",
-                              "enum": ["Point", "LineString", "MultiLineString", "Polygon"]
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
                             },
                             "coordinates": {
                               "type": "array",
                               "items": {}
                             }
                           },
-                          "required": ["type", "coordinates"],
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
                           "additionalProperties": {}
                         }
                       },
-                      "required": ["type", "properties", "geometry"],
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
                       "additionalProperties": {}
                     }
                   },
@@ -2016,32 +2303,57 @@
                           "properties": {
                             "type": {
                               "type": "string",
-                              "enum": ["Point", "LineString", "MultiLineString", "Polygon"]
+                              "enum": [
+                                "Point",
+                                "LineString",
+                                "MultiLineString",
+                                "Polygon"
+                              ]
                             },
                             "coordinates": {
                               "type": "array",
                               "items": {}
                             }
                           },
-                          "required": ["type", "coordinates"],
+                          "required": [
+                            "type",
+                            "coordinates"
+                          ],
                           "additionalProperties": {}
                         }
                       },
-                      "required": ["type", "properties", "geometry"],
+                      "required": [
+                        "type",
+                        "properties",
+                        "geometry"
+                      ],
                       "additionalProperties": {}
                     }
                   }
                 },
-                "required": ["lines", "stops", "depots", "tracks"],
+                "required": [
+                  "lines",
+                  "stops",
+                  "depots",
+                  "tracks"
+                ],
                 "additionalProperties": {}
               }
             },
-            "required": ["projectId", "name", "show", "takenAt", "snapshot"],
+            "required": [
+              "projectId",
+              "name",
+              "show",
+              "takenAt",
+              "snapshot"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["layers"],
+      "required": [
+        "layers"
+      ],
       "additionalProperties": {}
     }
   },
@@ -2109,7 +2421,12 @@
                     "maximum": 85
                   }
                 },
-                "required": ["center", "zoom", "bearing", "pitch"],
+                "required": [
+                  "center",
+                  "zoom",
+                  "bearing",
+                  "pitch"
+                ],
                 "additionalProperties": {}
               },
               "layers": {
@@ -2118,12 +2435,19 @@
                 "additionalProperties": {}
               }
             },
-            "required": ["id", "title", "text", "layers"],
+            "required": [
+              "id",
+              "title",
+              "text",
+              "layers"
+            ],
             "additionalProperties": {}
           }
         }
       },
-      "required": ["chapters"],
+      "required": [
+        "chapters"
+      ],
       "additionalProperties": {}
     }
   }
