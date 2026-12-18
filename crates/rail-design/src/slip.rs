@@ -143,7 +143,7 @@ pub fn check(dz: &mut Design) {
             );
             ok = false;
         }
-        if dz.track_mode(tb) != mode {
+        if !dz.track_mode(tb).shares_track_with(mode) {
             fail(
                 msg!(
                     "rail.slip.one_system",
