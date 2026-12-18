@@ -5,6 +5,7 @@
  * the replay of any time of any day of the simulation years.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useI18n } from "../../i18n/i18n";
 import { type EngineMsg, engineErrorText, useEngineText } from "../../i18n/engine";
@@ -72,6 +73,9 @@ import { withStopDwells } from "../capacity/dwells";
 import type { LineLoad } from "../capacity/loads";
 import { PeriodAdvice } from "./PeriodAdvice";
 import type { ResultsApi } from "../../projects/results";
+
+/** How often a run under way is asked for while the live connection pings each change, ms. */
+const LIVE_POLL_MS = 30_000;
 
 /** No passenger loads (one object, so the results do not draw anew). */
 const NO_LOADS: Record<string, LineLoad> = {};
@@ -276,10 +280,13 @@ export function SimLabTest({
   const followedId = moving(followed) ? followed!.id : null;
   const openId = moving(open) ? open!.id : null;
   const listMoving = saved.some(moving);
+  // Runs change on the server (simulation.run): the live connection pings each change.
+  const change = useLiveChange("runs");
+  const seenPings = useRef(change.pings);
   useEffect(() => {
     if (!api || (!followedId && !openId && !listMoving)) return;
     let live = true;
-    const timer = setInterval(() => {
+    const read = () => {
       void api.list().then(
         (l) => live && setSaved(l),
         () => undefined,
@@ -295,12 +302,18 @@ export function SimLabTest({
           () => undefined,
         );
       }
-    }, pollMs);
+    };
+    // A ping of the live connection reads at once; while it is up the timer is only a slow fallback.
+    if (seenPings.current !== change.pings) {
+      seenPings.current = change.pings;
+      read();
+    }
+    const timer = setInterval(read, change.up ? LIVE_POLL_MS : pollMs);
     return () => {
       live = false;
       clearInterval(timer);
     };
-  }, [api, followedId, openId, listMoving, pollMs]);
+  }, [api, followedId, openId, listMoving, pollMs, change.pings, change.up]);
 
   /** Purpose: put a simulation the server gave back in the list, the panel and the console. */
   const took = (r: SimulationDetail) => {
