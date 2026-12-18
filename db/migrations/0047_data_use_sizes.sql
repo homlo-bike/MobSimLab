@@ -3,17 +3,14 @@
 -- joining every copy it used (Syria: about 270,000 terrain heights, 5.3 s on the Webtop, 17 Dec). A shared copy is
 -- never changed once stored, so the size and date taken when the pointer is set stay right.
 --
--- Also an index of population features by layer, for the size of each population layer (1 s on the Webtop: the
--- only index by layer was for features with a zone).
+-- The columns start empty for the pointers set before: the API fills them a project at a time, in small batches
+-- (apps/api/src/mslab/contents.ts). Filling every pointer here, in one statement, ran for hours on a large instance
+-- and held up every start (18 Dec). Nothing here reads or rewrites a table's rows, so it takes a moment however
+-- large the instance.
 
 ALTER TABLE project.data_use
   ADD COLUMN bytes     bigint,
   ADD COLUMN data_date timestamptz;
-
-UPDATE project.data_use u
-SET bytes = octet_length(s.body), data_date = s.data_date
-FROM geo.shared_data s
-WHERE s.id = u.shared_id;
 
 -- Set by the database, so every tool that points at a copy (live tools, an opened .mslab file) keeps them.
 CREATE FUNCTION project.data_use_size() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -26,5 +23,3 @@ END $$;
 CREATE TRIGGER data_use_size
   BEFORE INSERT OR UPDATE OF shared_id ON project.data_use
   FOR EACH ROW EXECUTE FUNCTION project.data_use_size();
-
-CREATE INDEX population_feature_layer_idx ON geo.population_feature (layer_id);
