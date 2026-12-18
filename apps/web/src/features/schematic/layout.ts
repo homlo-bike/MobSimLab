@@ -226,10 +226,16 @@ function layoutNow(
   const clear = unit * 0.35;
   const cell = Math.max(minGap, clear);
   const iterations = straighten ? 400 : 120;
+  // What each step moves each station by, and by how many pulls and pushes: made once, cleared each step.
+  const mx = new Float64Array(n);
+  const my = new Float64Array(n);
+  const count = new Int32Array(n);
+  const after: number[] = [];
   for (let it = 0; it < iterations; it++) {
     const rate = 0.5 * (1 - it / iterations) + 0.05;
-    const move: Pt[] = pos.map(() => [0, 0]);
-    const count = new Array<number>(n).fill(0);
+    mx.fill(0);
+    my.fill(0);
+    count.fill(0);
     // Each edge pulls its ends towards the nearest 45° direction, at least `minEdge` long.
     for (const [a, b] of edges) {
       const pa = pos[a]!;
@@ -243,18 +249,18 @@ function layoutNow(
       const ty = Math.sin(ang) * want;
       const ex = (tx - dx) / 2;
       const ey = (ty - dy) / 2;
-      move[a]![0] -= ex;
-      move[a]![1] -= ey;
-      move[b]![0] += ex;
-      move[b]![1] += ey;
-      count[a]! += 1;
-      count[b]! += 1;
+      mx[a]! -= ex;
+      my[a]! -= ey;
+      mx[b]! += ex;
+      my[b]! += ey;
+      count[a]!++;
+      count[b]!++;
     }
     // Stations closer than `minGap` push apart (only stations in neighbouring grid cells can be that close;
     // they are taken in the same order as checking every pair, so the result is the same).
     const near = nearGrid(pos, edges, cell, clear);
     for (let i = 0; i < n; i++)
-      for (const j of near.stationsAfter(i)) {
+      for (const j of near.stationsAfter(i, after)) {
         const dx = pos[j]![0] - pos[i]![0];
         const dy = pos[j]![1] - pos[i]![1];
         const d = Math.hypot(dx, dy);
@@ -262,12 +268,12 @@ function layoutNow(
         const ux = d > 1e-6 ? dx / d : Math.cos(i + j);
         const uy = d > 1e-6 ? dy / d : Math.sin(i + j);
         const push = (minGap - d) / 2;
-        move[i]![0] -= ux * push;
-        move[i]![1] -= uy * push;
-        move[j]![0] += ux * push;
-        move[j]![1] += uy * push;
-        count[i]! += 1;
-        count[j]! += 1;
+        mx[i]! -= ux * push;
+        my[i]! -= uy * push;
+        mx[j]! += ux * push;
+        my[j]! += uy * push;
+        count[i]!++;
+        count[j]!++;
       }
     // A station must not sit on a section it does not belong to: push it off sideways (only sections whose
     // box, widened by `clear`, covers the station's grid cell can be that close; in the sections' order).
@@ -295,15 +301,15 @@ function layoutNow(
           d = Math.sqrt(l2);
         }
         const push = clear - d;
-        move[i]![0] += (dx / d) * push;
-        move[i]![1] += (dy / d) * push;
-        move[a]![0] -= (dx / d) * push * 0.5;
-        move[a]![1] -= (dy / d) * push * 0.5;
-        move[b]![0] -= (dx / d) * push * 0.5;
-        move[b]![1] -= (dy / d) * push * 0.5;
-        count[i]! += 1;
-        count[a]! += 1;
-        count[b]! += 1;
+        mx[i]! += (dx / d) * push;
+        my[i]! += (dy / d) * push;
+        mx[a]! -= (dx / d) * push * 0.5;
+        my[a]! -= (dy / d) * push * 0.5;
+        mx[b]! -= (dx / d) * push * 0.5;
+        my[b]! -= (dy / d) * push * 0.5;
+        count[i]!++;
+        count[a]!++;
+        count[b]!++;
       }
     for (let i = 0; i < n; i++) {
       if (fixed[i] || !count[i]) continue;
@@ -311,8 +317,8 @@ function layoutNow(
       const pull = straighten ? 0.004 : 0.02;
       const gx = (geo[i]![0] - pos[i]![0]) * pull;
       const gy = (geo[i]![1] - pos[i]![1]) * pull;
-      pos[i]![0] += (move[i]![0] / count[i]!) * rate * 2 + gx;
-      pos[i]![1] += (move[i]![1] / count[i]!) * rate * 2 + gy;
+      pos[i]![0] += (mx[i]! / count[i]!) * rate * 2 + gx;
+      pos[i]![1] += (my[i]! / count[i]!) * rate * 2 + gy;
     }
   }
   if (straighten) {
@@ -406,9 +412,6 @@ function placeAt(
   return { pos, unit };
 }
 
-/** Sections whose widened box covers more grid cells than this are checked against every station. */
-const MAX_SECTION_CELLS = 400;
-
 /**
  * Purpose: a grid over the stations for the layout's close-range forces, so each step looks at nearby stations
  * and sections only, not every pair (a city-wide network of ~500 stations took seconds).
@@ -416,6 +419,9 @@ const MAX_SECTION_CELLS = 400;
  * round sections. Output: for a station, the later stations in its own and the eight neighbouring cells, and
  * the sections whose box widened by `clear` touches its cell; both in increasing order.
  */
+/** A section whose widened box covers at most this many grid cells is filed in all of them. */
+const BOX_CELLS = 400;
+
 function nearGrid(pos: readonly Pt[], edges: readonly [number, number][], cell: number, clear: number) {
   const cx = (x: number) => Math.floor(x / cell);
   // A number per cell (cells within ±2^20 of the origin on each axis, far beyond any network).
@@ -436,23 +442,46 @@ function nearGrid(pos: readonly Pt[], edges: readonly [number, number][], cell: 
     const x1 = cx(Math.max(pa[0], pb[0]) + clear);
     const y0 = cx(Math.min(pa[1], pb[1]) - clear);
     const y1 = cx(Math.max(pa[1], pb[1]) + clear);
-    if (!Number.isFinite(x0 + x1 + y0 + y1) || (x1 - x0 + 1) * (y1 - y0 + 1) > MAX_SECTION_CELLS) {
+    if (!Number.isFinite(x0 + x1 + y0 + y1)) {
       everywhere.push(e);
       return;
     }
-    for (let x = x0; x <= x1; x++)
-      for (let y = y0; y <= y1; y++) {
-        const k = key(x, y);
-        const list = sections.get(k);
-        if (list) list.push(e);
-        else sections.set(k, [e]);
+    const file = (k: number) => {
+      const list = sections.get(k);
+      if (list) list.push(e);
+      else sections.set(k, [e]);
+    };
+    // A short section in every cell of its box widened by the clearance; a longer one only in the cells within
+    // the clearance of it, column by column: in each column the part of the
+    // section within the clearance of it east–west, widened by the clearance north–south. A long diagonal
+    // section (a run across open country on a national network, whose diagram unit is set by the short town
+    // sections) was filed in every cell of its box, and making these cells again in every step held the page
+    // for many seconds.
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) <= BOX_CELLS) {
+      for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) file(key(x, y));
+      return;
+    }
+    const [ax, ay, bx, by] = [pa[0], pa[1], pb[0], pb[1]];
+    for (let x = x0; x <= x1; x++) {
+      let lo = 0;
+      let hi = 1;
+      if (bx !== ax) {
+        const t0 = (x * cell - clear - ax) / (bx - ax);
+        const t1 = ((x + 1) * cell + clear - ax) / (bx - ax);
+        lo = Math.max(0, Math.min(t0, t1));
+        hi = Math.min(1, Math.max(t0, t1));
+        if (lo > hi) continue;
       }
+      const ya = ay + (by - ay) * lo;
+      const yb = ay + (by - ay) * hi;
+      for (let y = cx(Math.min(ya, yb) - clear); y <= cx(Math.max(ya, yb) + clear); y++) file(key(x, y));
+    }
   });
   const cellOf = (i: number) => [cx(pos[i]![0]), cx(pos[i]![1])] as const;
   return {
-    stationsAfter(i: number): number[] {
+    stationsAfter(i: number, out: number[] = []): number[] {
       const [x, y] = cellOf(i);
-      const out: number[] = [];
+      out.length = 0;
       for (let dx = -1; dx <= 1; dx++)
         for (let dy = -1; dy <= 1; dy++)
           for (const j of stations.get(key(x + dx, y + dy)) ?? []) if (j > i) out.push(j);
