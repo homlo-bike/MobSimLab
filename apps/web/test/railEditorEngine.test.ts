@@ -220,4 +220,16 @@ describe("the railway editor's engine in a worker", () => {
     expect((await hit)!.distance).toBeLessThan(10);
     expect(await full).not.toBeNull();
   });
+
+  // Last: it stops the engine the other tests share.
+  it("fails later calls at once once its engine on the server stopped, instead of waiting for ever", async () => {
+    expect(e.stopped?.()).toBe(false);
+    for (const w of WorkerInTest.all) w.onerror?.({ message: "the connection to the server was lost" });
+    const moved = structuredClone(sample);
+    moved.stations[0]!.x += 7;
+    posted.length = 0;
+    await expect(e.build(moved, null)).rejects.toThrow("the connection to the server was lost");
+    expect(posted).toEqual([]);
+    expect(e.stopped?.()).toBe(true);
+  });
 });

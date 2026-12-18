@@ -463,6 +463,50 @@ describe("OpenStreetMap files from another server when Geofabrik cannot give the
     }
   });
 
+  it("continues a download whose connection stays open but sends nothing, instead of waiting hours", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "gf-"));
+    try {
+      const whole = "ABCDEFGHIJ";
+      const md5 = createHash("md5").update(whole).digest("hex");
+      const asked: string[] = [];
+      const fetchImpl = (async (url: string, init?: RequestInit) => {
+        const h = new Headers(init?.headers);
+        asked.push(`${url} ${h.get("Range") ?? ""}`.trim());
+        if (url.endsWith(".md5")) return new Response(`${md5}  cyprus-latest.osm.pbf\n`, { status: 200 });
+        if (h.get("Range") === "bytes=4-")
+          return new Response(whole.slice(4), {
+            status: 206,
+            headers: { "content-range": "bytes 4-9/10", etag: '"v1"' },
+          });
+        // Four bytes, then the connection stays open without sending anything more.
+        const body = new ReadableStream<Uint8Array>({
+          start(c) {
+            c.enqueue(new TextEncoder().encode(whole.slice(0, 4)));
+          },
+        });
+        return new Response(body, { status: 200, headers: { "content-length": "10", etag: '"v1"' } });
+      }) as unknown as typeof fetch;
+      const gf = new GeofabrikClient({
+        baseUrl: GF,
+        mirrors: [],
+        dir,
+        cacheDays: 7,
+        maxBytes: 1e6,
+        timeoutMs: 1000,
+        fetchImpl,
+        stallMs: 50,
+      });
+      const got = await gf.download(cyprus);
+      expect(await readFile(got.path, "utf8")).toBe(whole);
+      expect(asked.filter((a) => a.includes(".pbf ") || a.endsWith(".pbf"))).toEqual([
+        cyprus.pbfUrl,
+        `${cyprus.pbfUrl} bytes=4-`,
+      ]);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
   it("keeps no file whose checksum does not match, and asks the next server", async () => {
     const dir = await mkdtemp(join(tmpdir(), "gf-"));
     try {
