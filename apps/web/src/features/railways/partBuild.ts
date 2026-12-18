@@ -10,6 +10,13 @@
  */
 import type { Network, Track } from "./types";
 
+/** What an edit changed: tracks and stations by id, and the stations the changed tracks reached before it. */
+export interface ChangedParts {
+  tracks: number[];
+  stations: number[];
+  left?: number[];
+}
+
 /** The drawing to build and the features it redraws: those whose `ref` is one of `refs`. */
 export interface PartBuild {
   doc: Network;
@@ -25,10 +32,7 @@ const MOST = 0.4;
  * Output: null when anything else changed (a track or station removed, a switch, the origin, the settings):
  * only a whole build draws that right.
  */
-export function changedParts(
-  before: Network,
-  after: Network,
-): { tracks: number[]; stations: number[] } | null {
+export function changedParts(before: Network, after: Network): ChangedParts | null {
   for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
     if (k === "tracks" || k === "stations") continue;
     const a = (before as unknown as Record<string, unknown>)[k];
@@ -47,7 +51,12 @@ export function changedParts(
   const tracks = changed(before.tracks, after.tracks);
   const stations = changed(before.stations, after.stations);
   if (!tracks || !stations) return null;
-  return { tracks, stations };
+  // The stations the changed tracks reached before: one a track left is drawn again without it.
+  const was = new Map(before.tracks.map((t) => [t.id, t]));
+  const left = new Set<number>();
+  for (const id of tracks)
+    for (const a of [was.get(id)?.start, was.get(id)?.end]) if (a?.type === "station") left.add(a.station);
+  return { tracks, stations, left: [...left] };
 }
 
 /**
@@ -55,7 +64,7 @@ export function changedParts(
  * Inputs: the drawing after the edit; the ids of the tracks and stations it changed.
  * Output: the part and the features it redraws, or null when the part is most of the network.
  */
-export function partOf(doc: Network, changed: { tracks: number[]; stations: number[] }): PartBuild | null {
+export function partOf(doc: Network, changed: ChangedParts): PartBuild | null {
   const tracks = new Map(doc.tracks.map((t) => [t.id, t]));
   const switches = new Map(doc.switches.map((s) => [s.id, s]));
   // The tracks hanging from each station and from each track (by a switch on it).
@@ -106,12 +115,19 @@ export function partOf(doc: Network, changed: { tracks: number[]; stations: numb
   for (const id of moved) need(id);
   // A station a moved track starts or ends at is drawn with every track there (its end walls open where the
   // tracks leave): built with all of them, and redrawn.
-  const touched = new Set<number>(changed.stations);
+  const stationIds = new Set(doc.stations.map((s) => s.id));
+  const touched = new Set<number>([
+    ...changed.stations,
+    ...(changed.left ?? []).filter((id) => stationIds.has(id)),
+  ]);
   for (const id of moved) {
     const t = tracks.get(id)!;
     for (const a of [t.start, t.end]) if (a?.type === "station") touched.add(a.station);
   }
-  for (const st of touched) for (const t of fromStation.get(st) ?? []) need(t.id);
+  for (const st of touched) {
+    stations.add(st);
+    for (const t of fromStation.get(st) ?? []) need(t.id);
+  }
   if (built.size > Math.max(8, doc.tracks.length * MOST)) return null;
   // Redrawn: the moved tracks, the switches on them and the stations they touch.
   const refs = new Set<number>([...moved, ...touched]);

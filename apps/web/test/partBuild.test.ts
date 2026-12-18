@@ -105,11 +105,25 @@ describe("building only the part an edit moves", () => {
     }
   });
 
+  it("draws a station again when a track leaves it", async () => {
+    for (const [, doc] of await docs()) {
+      for (const t of doc.tracks.filter((x) => x.end?.type === "station").slice(0, 6)) {
+        const station = (t.end as { station: number }).station;
+        const last = t.points.at(-1) ?? { x: 0, y: 0 };
+        const after = update(doc, "tracks", t.id, (x) => ({
+          ...(x as Track),
+          end: { type: "free", x: last.x + 40, y: last.y + 30 },
+        }));
+        expect(samePart(doc, after).refs).toContain(station);
+      }
+    }
+  });
+
   it("builds the whole network when something else changed", async () => {
     const doc = (await docs())[0]![1];
     expect(changedParts(doc, { ...doc, switches: doc.switches.slice(1) })).toBeNull();
     expect(changedParts(doc, { ...doc, tracks: doc.tracks.slice(1) })).toBeNull();
     expect(changedParts(doc, { ...doc, origin: [doc.origin[0] + 1, doc.origin[1]] })).toBeNull();
-    expect(changedParts(doc, { ...doc })).toEqual({ tracks: [], stations: [] });
+    expect(changedParts(doc, { ...doc })).toEqual({ tracks: [], stations: [], left: [] });
   });
 });
