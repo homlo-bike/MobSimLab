@@ -13,6 +13,7 @@ import { type LayerPatch, RailLayers } from "./editorLayers";
 import { ENGINE_VERSION, initWasm, loadRailEngine, publishInWorker } from "./engine";
 import { timeEngine } from "../../logging/timing";
 import { RestState } from "./editorRest";
+import { changedParts, partOf } from "./partBuild";
 import type { BuildAnswer, BuildLayers, EditAnswer, EditCall } from "./railEdit.worker";
 import {
   LAYER_NAMES,
@@ -45,9 +46,17 @@ export interface RailEditorEngine {
    * when a newer build was asked for before this one started (while the cursor moves with a track being drawn,
    * only the latest position is built). `must` builds it in any case (before a timetable is planned on it).
    * `quick` builds the geometry only, without the checks (while something is dragged or a track is drawn: a
-   * full build follows); a build that `must` run is always full. Its view says so (`quick`).
+   * full build follows); a build that `must` run is always full. Its view says so (`quick`). `part` (with
+   * `quick`, while a track is drawn or something is dragged) builds only the tracks and stations the edit moves
+   * since the build before when it can (partBuild.ts); the rest of the view stays that of the build before.
    */
-  build(doc: Network, draft: number | null, must?: boolean, quick?: boolean): Promise<RailView | null>;
+  build(
+    doc: Network,
+    draft: number | null,
+    must?: boolean,
+    quick?: boolean,
+    part?: boolean,
+  ): Promise<RailView | null>;
   nearestTrack(at: LonLat, maxM: number): Promise<TrackHit | null>;
   /** Chainage on a track nearest to a position (NaN when the track is unknown). */
   chainage(track: number, at: LonLat): Promise<number>;
@@ -134,6 +143,9 @@ interface Held {
   doc: string;
   draft: number;
   quick: boolean;
+  /** The drawing, for a build of only the part an edit moves (`part`). */
+  net: Network;
+  part: boolean;
   view: Promise<RailView | null>;
   done: (v: Promise<RailView | null>) => void;
 }
@@ -155,6 +167,10 @@ interface Lane {
   drawn: Promise<unknown>;
   /** The view without its layers of the build before, whose unchanged pieces are not parsed again (editorRest.ts). */
   rest: RestState;
+  /** The drawing of the last build sent, whole or in part, and on what inputs: a part build is of what changed since. */
+  shape: { net: Network; inputs: string } | null;
+  /** The view without its layers of the last whole build, which a part build keeps. */
+  lastRest: Record<string, unknown> | null;
 }
 
 /**
@@ -196,6 +212,8 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       building: 0,
       drawn: Promise.resolve(),
       rest: new RestState(),
+      shape: null,
+      lastRest: null,
     };
   };
   const geometry = start("geometry");
@@ -218,10 +236,55 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         lane.worker.postMessage({ id, ...call });
       }),
     );
-  const buildText = (doc: string, draft: number, quick: boolean) =>
-    `${inputs}\u0000build${quick ? "-quick" : ""}\u0000${draft}\u0000${doc}`;
-  const sendBuild = (lane: Lane, doc: string, draft: number, quick: boolean): Promise<RailView | null> => {
-    const what = buildText(doc, draft, quick);
+  const buildText = (doc: string, draft: number, quick: boolean, part = false) =>
+    `${inputs}\u0000build${quick ? "-quick" : ""}${part ? "-part" : ""}\u0000${draft}\u0000${doc}`;
+  /** Purpose: a quick build of only the part of the drawing an edit moved since the build before, if it can be. */
+  const sendPart = (
+    lane: Lane,
+    net: Network,
+    draft: number,
+    what: string,
+  ): Promise<RailView | null> | null => {
+    // Streets, terrain or settings changed since: they may move anything, so the whole network is built.
+    const changed =
+      lane.shape && lane.lastRest && lane.shape.inputs === inputs ? changedParts(lane.shape.net, net) : null;
+    const part = changed && (changed.tracks.length || changed.stations.length) ? partOf(net, changed) : null;
+    if (!part) return null;
+    const rest = lane.lastRest!;
+    lane.shape = { net, inputs };
+    lane.building++;
+    const answered = post(lane, {
+      method: "build_part",
+      args: [JSON.stringify(part.doc), draft, part.refs],
+    }).finally(() => {
+      lane.building--;
+      if (!lane.building) sendHeld(lane);
+    });
+    const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
+      if ("error" in a) {
+        // The next build is whole: what the worker drew of this one is not known.
+        lane.shape = null;
+        throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
+      }
+      await layers.apply((a as { part: LayerPatch[] }).part);
+      return { ...(rest as unknown as RailView), layers: layers.all(), quick: true };
+    });
+    lane.drawn = view.catch(() => undefined);
+    lane.sent = { what, view };
+    return view;
+  };
+  const sendBuild = (
+    lane: Lane,
+    doc: string,
+    draft: number,
+    quick: boolean,
+    net?: Network,
+    part = false,
+  ): Promise<RailView | null> => {
+    const what = buildText(doc, draft, quick, part);
+    const inPart = part && quick && net ? sendPart(lane, net, draft, what) : null;
+    if (inPart) return inPart;
+    lane.shape = net ? { net, inputs } : null;
     lane.building++;
     const answered = post(lane, { method: "build", args: [doc, draft, quick, lane.layers] })
       .then((a) => {
@@ -236,10 +299,15 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         if (!lane.building) sendHeld(lane);
       });
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
-      if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
+      if ("error" in a) {
+        lane.shape = null;
+        throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
+      }
       const b = (a as { built: BuildAnswer }).built;
       await layers.apply(b.patches);
-      const rest = lane.rest.apply(b.rest) as unknown as RailView;
+      const restOut = lane.rest.apply(b.rest);
+      lane.lastRest = restOut;
+      const rest = restOut as unknown as RailView;
       return { ...rest, layers: layers.all(), ...(quick ? { quick } : {}) };
     });
     lane.drawn = view.catch(() => undefined);
@@ -249,23 +317,31 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   function sendHeld(lane: Lane) {
     const h = lane.held;
     lane.held = null;
-    if (h) h.done(sendBuild(lane, h.doc, h.draft, h.quick));
+    if (h) h.done(sendBuild(lane, h.doc, h.draft, h.quick, h.net, h.part));
   }
   /** Purpose: a build in one worker: at once when it is idle or the build must run, else held as the latest. */
-  const buildIn = (lane: Lane, doc: string, draft: number, quick: boolean, must: boolean) => {
-    const what = buildText(doc, draft, quick);
+  const buildIn = (
+    lane: Lane,
+    doc: string,
+    draft: number,
+    quick: boolean,
+    must: boolean,
+    net?: Network,
+    part = false,
+  ) => {
+    const what = buildText(doc, draft, quick, part);
     // One click can ask for the same build twice (the drawing and what is shown of it change in turn).
     if (lane.held?.what === what) return lane.held.view;
     if (!lane.held && lane.sent?.what === what) return lane.sent.view;
     if (must || !lane.building) {
       sendHeld(lane);
-      return sendBuild(lane, doc, draft, quick);
+      return sendBuild(lane, doc, draft, quick, net, part);
     }
     // Only the latest of the builds that wait is built.
     lane.held?.done(Promise.resolve(null));
     let done: Held["done"] = () => undefined;
     const view = new Promise<RailView | null>((r) => (done = r));
-    lane.held = { what, doc, draft, quick, view, done };
+    lane.held = { what, doc, draft, quick, net: net!, part, view, done };
     return view;
   };
   /**
@@ -307,11 +383,11 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
 
   return {
     layers,
-    build: async (doc, draft, must, quickAsked) => {
+    build: async (doc, draft, must, quickAsked, part) => {
       const d = JSON.stringify(doc);
       const quick = !must && !!quickAsked;
       // The geometry of every build comes from the geometry worker; a full build adds the checks.
-      const shape = buildIn(geometry, d, draft ?? 0, true, !!must);
+      const shape = buildIn(geometry, d, draft ?? 0, true, !!must, doc, quick && !!part);
       if (quick) return shape;
       const [, full] = await Promise.all([shape, buildIn(checks, d, draft ?? 0, false, !!must)]);
       return full && { ...full, layers: layers.all() };

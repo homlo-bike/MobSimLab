@@ -15,6 +15,8 @@ import type { LayerName } from "./types";
 /** The engine calls of the editor, by the engine's own names. */
 export type EditCall =
   | { method: "build"; args: [doc: string, draft: number, quick?: boolean, layers?: BuildLayers] }
+  /** A quick build of part of the drawing, redrawing the features of `refs` only (partBuild.ts). */
+  | { method: "build_part"; args: [doc: string, draft: number, refs: number[]] }
   | {
       method: "nearest_track" | "existing_snap" | "signal_anchor";
       args: [lon: number, lat: number, maxM: number];
@@ -55,7 +57,7 @@ export interface BuildAnswer {
 }
 
 export type EditAnswer = { id: number } & (
-  { out: string } | { built: BuildAnswer } | { error: string; msg?: unknown }
+  { out: string } | { built: BuildAnswer } | { part: LayerPatch[] } | { error: string; msg?: unknown }
 );
 
 let designer: Promise<RailDesigner> | null = null;
@@ -88,8 +90,39 @@ function build(
   return { rest: viewPieces(`${parts[0]}{}${parts[1]}`), patches };
 }
 
+/**
+ * Purpose: a quick build of part of the drawing (partBuild.ts): only the features of `refs` in the layers of the
+ * geometry change; every other feature stays as the build before drew it.
+ */
+function buildPart(d: RailDesigner, doc: string, draft: number, refs: number[]): LayerPatch[] {
+  // Not kept: what is under the pointer is still found on the last whole build.
+  const parts = d.build_part_quick(doc, draft);
+  const want = new Set(refs);
+  const patches: LayerPatch[] = [];
+  for (let i = 2; i + 1 < parts.length; i += 2) {
+    if (!PART_LAYERS.has(parts[i]!)) continue;
+    const p = differ.replace(parts[i] as LayerName, want, parts[i + 1]!);
+    if (p) patches.push(p);
+  }
+  return patches;
+}
+
+/**
+ * The layers whose features a part build redraws: those with a `ref` to the track, station or switch drawn. Not
+ * the masts, which stand where neighbouring tracks share them: they follow when the whole network is built.
+ */
+export const PART_LAYERS: ReadonlySet<string> = new Set([
+  "tracks",
+  "rails",
+  "structures",
+  "corridors",
+  "wires",
+  "markers",
+  "platforms",
+]);
+
 /** Purpose: run one call other than a build on the engine; its answer as JSON text. */
-function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" }>): string {
+function run(d: RailDesigner, call: Exclude<EditCall, { method: "build" | "build_part" }>): string {
   switch (call.method) {
     case "nearest_track":
       return d.nearest_track(...call.args);
@@ -150,6 +183,7 @@ self.onmessage = (e: MessageEvent<{ id: number } & EditCall>) => {
       designer ??= init().then(() => new RailDesigner());
       const d = await designer;
       if (call.method === "build") answer({ id, built: build(d, ...call.args) });
+      else if (call.method === "build_part") answer({ id, part: buildPart(d, ...call.args) });
       else answer({ id, out: run(d, call) });
     } catch (err) {
       const msg = err instanceof Error ? (err as Error & { msg?: unknown }).msg : undefined;
