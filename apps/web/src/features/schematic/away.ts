@@ -19,6 +19,7 @@ import {
   type LayoutResult,
   type Pt,
 } from "./layout";
+import { routeOf } from "./corridors";
 import type { SchematicNetwork } from "./lines";
 
 const callLayout = idleEngine(
@@ -28,9 +29,18 @@ const callLayout = idleEngine(
   "schematic",
 );
 
-/** Purpose: one layout in its engine (`idleEngine`). */
+/**
+ * Purpose: one layout in its engine (`idleEngine`). Only what the layout reads goes: the stations' keys and
+ * places and the lines' routes, not their drawn paths (megabytes on a city network).
+ */
 export function layoutAway(ask: LayoutAsk): Promise<LayoutResult> {
-  return callLayout<string>("layout", JSON.stringify(ask)).then((text) => JSON.parse(text) as LayoutResult);
+  const net = {
+    stations: ask.net.stations.map((s) => ({ key: s.key, lonlat: s.lonlat })),
+    lines: ask.net.lines.map((l) => ({ stops: routeOf(l) })),
+  } as unknown as SchematicNetwork;
+  return callLayout<string>("layout", JSON.stringify({ ...ask, net })).then(
+    (text) => JSON.parse(text) as LayoutResult,
+  );
 }
 
 /** A layout to show, and whether it is the one asked for. */
@@ -87,23 +97,26 @@ export function useLayout(
       setFailed(null);
       return;
     }
+    // The same layout asked again (an equal network made anew): the call out already brings it.
+    if (latest.current?.key === key && out.current) return;
     latest.current = { key, ask };
     const send = (tries: number) => {
       const now = latest.current;
       if (!now || out.current) return;
       out.current = true;
+      setFailed(null);
       let retry = false;
       layoutAway(now.ask)
         .then(
           (laid) => {
             // Kept even when something changed meanwhile: dragging back brings it at once.
             keepLayout(now.key, laid);
-            if (!live.current || latest.current !== now) return;
+            if (!live.current || latest.current?.key !== now.key) return;
             setDone({ key: now.key, stations: stationKeys(now.ask.net), laid });
             setFailed(null);
           },
           (e: unknown) => {
-            if (!live.current || latest.current !== now) return;
+            if (!live.current || latest.current?.key !== now.key) return;
             if (tries > 0) retry = true;
             else setFailed(e);
           },
@@ -112,7 +125,7 @@ export function useLayout(
           out.current = false;
           if (!live.current) return;
           if (retry) send(tries - 1);
-          else if (latest.current && latest.current !== now) send(1);
+          else if (latest.current && latest.current.key !== now.key) send(1);
         });
     };
     send(1);

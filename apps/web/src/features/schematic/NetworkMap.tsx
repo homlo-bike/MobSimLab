@@ -77,6 +77,7 @@ export function NetworkMap({
   draft,
   onDraft,
   selectedArea,
+  onLaid,
 }: {
   svgRef: React.RefObject<SVGSVGElement | null>;
   net: SchematicNetwork;
@@ -99,6 +100,8 @@ export function NetworkMap({
   onDraft: (d: AreaDraft) => void;
   /** The area whose corners can be dragged. */
   selectedArea: string | null;
+  /** Called once a new layout is drawn (it comes from its engine after the render that asked for it). */
+  onLaid?: () => void;
 }) {
   const { t } = useI18n();
   const footer = useFooter(title);
@@ -117,6 +120,7 @@ export function NetworkMap({
   // Worked out away from the page: thousands of stations take seconds (the one before shows meanwhile).
   const layoutState = useLayout(net, origin, doc.pins, straighten, longRun, base);
   const laid = layoutState.laid;
+  useLayoutEffect(() => onLaid?.(), [laid, onLaid]);
   const unit = laid.unit;
   // Stations with the same name within walking distance are one interchange: joined, at the planner's spacing.
   const links = useMemo(() => interchangeLinks(net), [net]);

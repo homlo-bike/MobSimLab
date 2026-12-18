@@ -7,6 +7,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const calls: string[] = [];
+const sent: string[] = [];
 let answer: (() => void)[] = [];
 let fail = 0;
 vi.mock("../src/shell/awayCalls", async (original) => ({
@@ -21,6 +22,7 @@ vi.mock("../src/shell/serverWorker", () => ({
       onerror: null as ((e: ErrorEvent) => void) | null,
       postMessage(m: { id: number; method: string; args: string[] }) {
         calls.push(m.method);
+        sent.push(m.args[0]!);
         answer.push(() =>
           w.onmessage?.({
             data:
@@ -42,6 +44,7 @@ import type { SchematicLine, SchematicNetwork } from "../src/features/schematic/
 
 afterEach(() => {
   calls.length = 0;
+  sent.length = 0;
   answer = [];
   fail = 0;
 });
@@ -114,6 +117,21 @@ describe("the schematic layout away from the page", () => {
     act(() => answer.shift()!());
     await waitFor(() => expect(result.current.busy).toBe(false));
     expect(result.current.laid).toEqual(layout(net, ORIGIN, later, true, 0, null));
+  });
+
+  it("sends only what the layout reads, and asks once for an equal network made anew", async () => {
+    const { result, rerender } = renderHook(({ net }) => useLayout(net, ORIGIN, NO_PINS, true, 0, null), {
+      initialProps: { net: network(33.8) },
+    });
+    rerender({ net: network(33.8) });
+    expect(calls).toHaveLength(1);
+    const ask = JSON.parse(sent[0]!) as LayoutAsk;
+    expect(ask.net.stations[0]).toEqual({ key: "s0", lonlat: network(33.8).stations[0]!.lonlat });
+    expect(ask.net.lines).toEqual([{ stops: [0, 1, 2, 3, 4] }]);
+    act(() => answer.shift()!());
+    await waitFor(() => expect(result.current.busy).toBe(false));
+    expect(calls).toHaveLength(1);
+    expect(result.current.laid).toEqual(layout(network(33.8), ORIGIN, NO_PINS, true, 0, null));
   });
 
   it("tries a failed layout once more, then says why", async () => {
