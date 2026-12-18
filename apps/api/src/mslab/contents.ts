@@ -1,4 +1,4 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import { sql } from "kysely";
 import { projectChain } from "../audit/audit.service";
 import { DATABASE, type Database } from "../db/database";
@@ -6,6 +6,12 @@ import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-his
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { factGroup } from "./fetched";
 
+/** How long a request waits for a project's first count of its shared data, ms. */
+const COUNT_WAIT_MS = 2_000;
+/** Time limit of one count, s: a project's million pointers take a few seconds. */
+const COUNT_LIMIT_S = 120;
+/** How long a project whose count failed waits before it is tried again, ms. */
+const COUNT_RETRY_MS = 60 * 60_000;
 /** Population layer sizes kept in memory before the list is started again. */
 const LAYER_SIZES_KEPT = 5_000;
 
@@ -79,6 +85,9 @@ export class MslabContentsService {
   /** Counts of shared copies under way, by project (countShared), and the last one queued. */
   private readonly counting = new Map<string, Promise<void>>();
   private countQueue: Promise<void> = Promise.resolve();
+  /** When a project's count last failed, ms since 1970. */
+  private readonly countFailed = new Map<string, number>();
+  private readonly log = new Logger("MslabContents");
   /** Bytes of each population layer measured, by layer id and update time (populationSizes). */
   private readonly layerBytes = new Map<string, number>();
 
@@ -199,8 +208,9 @@ export class MslabContentsService {
   }
 
   /**
-   * Purpose: the project's totals of shared copies, by kind (osm: street tiles, height: terrain heights).
-   * Side effects: counts them first when they never were (countShared).
+   * Purpose: the project's totals of shared copies, by kind (osm: street tiles, height: terrain heights). Output:
+   * none while the totals are not counted yet: the first ask starts the count in the background and waits for it
+   * COUNT_WAIT_MS at most, so a request never waits long for it.
    */
   private async sharedTotals(
     id: string,
@@ -208,7 +218,17 @@ export class MslabContentsService {
     const counted = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(
       this.db,
     );
-    if (!counted.rows.length) await this.countShared(id);
+    if (!counted.rows.length) {
+      const count = this.countShared(id);
+      if (!count) return [];
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const waited = await Promise.race([
+        count.then(() => true),
+        new Promise<false>((ok) => (timer = setTimeout(() => ok(false), COUNT_WAIT_MS))),
+      ]);
+      clearTimeout(timer);
+      if (!waited) return [];
+    }
     const totals = await sql<{ kind: string; bytes: string; n: string; at: Date | null }>`
       SELECT kind, bytes, n, data_date AS at FROM project.data_use_total WHERE project_id = ${id} AND n > 0`.execute(
       this.db,
@@ -217,23 +237,42 @@ export class MslabContentsService {
   }
 
   /**
-   * Purpose: count a project's shared copies once (0050); the database keeps the totals from then on. One count
-   * per project, and one at a time for the instance, so many projects opened at once do not load the disk together.
-   * Side effects: writes project.data_use_total and project.data_use_counted; while it counts (a few seconds for a
-   * million pointers), new pointers of that project wait for it.
+   * Purpose: count a project's shared copies once (0050); the database keeps the totals from then on. Off the
+   * request path; one count per project, and one at a time for the instance, so many projects opened at once do
+   * not load the disk together. A count that failed (or ran past COUNT_LIMIT_S) is not tried again for that
+   * project for COUNT_RETRY_MS, so it never runs in a loop. Output: the count under way, or null while it may not
+   * be tried. Side effects: writes project.data_use_total and project.data_use_counted; while it counts, new
+   * pointers of that project wait for it.
    */
-  private countShared(id: string): Promise<void> {
+  private countShared(id: string): Promise<void> | null {
     let p = this.counting.get(id);
-    if (!p) {
-      p = this.countQueue.then(() => this.countNow(id)).finally(() => this.counting.delete(id));
-      this.countQueue = p.catch(() => undefined);
-      this.counting.set(id, p);
-    }
+    if (p) return p;
+    const failed = this.countFailed.get(id);
+    if (failed !== undefined && Date.now() - failed < COUNT_RETRY_MS) return null;
+    p = this.countQueue
+      .then(() => this.countNow(id))
+      .then(
+        () => void this.countFailed.delete(id),
+        (e: unknown) => {
+          this.countFailed.set(id, Date.now());
+          this.log.warn(`counting the shared data of project ${id} failed: ${(e as Error).message}`);
+        },
+      )
+      .finally(() => this.counting.delete(id));
+    this.countQueue = p;
+    this.counting.set(id, p);
     return p;
   }
 
   private async countNow(id: string): Promise<void> {
+    const started = Date.now();
     await this.db.transaction().execute(async (tx) => {
+      // A time limit, and one pointer at a time through the copies' key: only the pages of this project's copies
+      // are read, never the whole of geo.shared_data (a hash join reads all of it, 2.7 GB on the Webtop).
+      await sql`SELECT set_config('statement_timeout', ${`${COUNT_LIMIT_S}s`}, true),
+                       set_config('enable_hashjoin', 'off', true), set_config('enable_mergejoin', 'off', true)`.execute(
+        tx,
+      );
       await sql`SELECT pg_advisory_xact_lock(hashtext('data_use:' || ${id}::uuid::text))`.execute(tx);
       const done = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(tx);
       if (done.rows.length) return;
@@ -249,6 +288,7 @@ export class MslabContentsService {
         tx,
       );
     });
+    this.log.log(`counted the shared data of project ${id} in ${Date.now() - started} ms`);
   }
 
   /**
