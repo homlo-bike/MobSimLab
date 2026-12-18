@@ -20,6 +20,9 @@
 #   MOBSIMLAB_BACKUP_DIR            where database backups go (default data/backups)
 #   MOBSIMLAB_UPDATE_BUILD_MINUTES  longest a build may take before it is stopped as stuck (default 120)
 #   MOBSIMLAB_UPDATE_HEALTH_MINUTES longest the new container may take to become healthy (default 10)
+#   MOBSIMLAB_UPDATE_BACKUP_MINUTES longest the database backup may take before it is stopped as stuck (default 120)
+# Every step that waits on something else (git, the build, the backup, Docker) has a time limit, so a step that
+# hangs ends the update with a reason instead of holding it, and the next update, for good.
 set -euo pipefail
 
 # The whole script is one function that bash reads before running it: the update may change this file.
@@ -30,6 +33,7 @@ main() {
   local backup_dir="${MOBSIMLAB_BACKUP_DIR:-data/backups}"
   local build_minutes="${MOBSIMLAB_UPDATE_BUILD_MINUTES:-120}"
   local health_minutes="${MOBSIMLAB_UPDATE_HEALTH_MINUTES:-10}"
+  local backup_minutes="${MOBSIMLAB_UPDATE_BACKUP_MINUTES:-120}"
   local stamp; stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 
   mkdir -p data/updates
@@ -60,9 +64,9 @@ main() {
     || fail "the database container is not running: start the instance with docker compose up -d first"
 
   step "Fetching $ref"
-  retry 3 git fetch --prune --tags origin
+  retry 3 run_timeout 10 git fetch --prune --tags origin || fail "git could not fetch from origin"
   if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
-    retry 3 git fetch --unshallow --tags origin
+    retry 3 run_timeout 30 git fetch --unshallow --tags origin || fail "git could not fetch the history from origin"
   fi
   local sha=""
   for r in "$ref" "origin/$ref"; do
@@ -125,11 +129,14 @@ main() {
   mkdir -p "$backup_dir"
   local backup="$backup_dir/mobsimlab-before-$name-$short-$stamp.dump"
   local old_umask; old_umask="$(umask)"; umask 077
-  docker compose exec -T postgres sh -c 'pg_dump -U "$POSTGRES_USER" -Fc mobsimlab' > "$backup.partial" \
-    || fail "the database backup failed"
+  # A table locked by something else (a migration under way) stops the backup after two minutes with a reason,
+  # instead of waiting for the lock without end.
+  run_timeout "$backup_minutes" docker compose exec -T postgres \
+    sh -c 'pg_dump -U "$POSTGRES_USER" --lock-wait-timeout=120s -Fc mobsimlab' > "$backup.partial" \
+    || fail "the database backup failed or took longer than $backup_minutes min (a table may be locked: see above)"
   umask "$old_umask"
   [ -s "$backup.partial" ] || fail "the database backup is empty"
-  docker compose exec -T postgres pg_restore --list < "$backup.partial" > /dev/null \
+  run_timeout 30 docker compose exec -T postgres pg_restore --list < "$backup.partial" > /dev/null \
     || fail "the database backup cannot be read back"
   mv "$backup.partial" "$backup"
   echo "Backup: $backup ($(du -h "$backup" | cut -f1))"
@@ -147,7 +154,7 @@ main() {
   PREV_ENV="$(env_value MOBSIMLAB_IMAGE)"
   SWITCHED=1
   set_env MOBSIMLAB_IMAGE "$image"
-  MOBSIMLAB_IMAGE="$image" docker compose up -d --no-build --no-deps mobsimlab
+  MOBSIMLAB_IMAGE="$image" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab
 
   step "Waiting for $image to be healthy"
   wait_healthy "$image" "$health_minutes" || fail "the new container did not become healthy within $health_minutes min"
@@ -191,7 +198,7 @@ roll_back() {
     return
   fi
   echo "Going back to $PREV_IMAGE" >&2
-  if MOBSIMLAB_IMAGE="$PREV_IMAGE" docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
+  if MOBSIMLAB_IMAGE="$PREV_IMAGE" run_timeout 10 docker compose up -d --no-build --no-deps mobsimlab && wait_healthy "$PREV_IMAGE" 10; then
     echo "MobSimLab runs $PREV_IMAGE again. If the new version changed the database, the backup taken before the switch is in ${MOBSIMLAB_BACKUP_DIR:-data/backups}." >&2
   else
     echo "MobSimLab did not come back on $PREV_IMAGE either: see docker compose logs mobsimlab." >&2
