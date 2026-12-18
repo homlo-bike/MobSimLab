@@ -185,7 +185,7 @@ function fakeMap() {
   const view = { zoom: 16, onZoom: [] as (() => void)[], ranges: {} as Record<string, [number, number]> };
   const map = {
     getZoom: () => view.zoom,
-    on: (ev: string, f: () => void) => ev === "zoomend" && view.onZoom.push(f),
+    on: (ev: string, f: () => void) => ev === "zoom" && view.onZoom.push(f),
     off: (ev: string, f: () => void) => (view.onZoom = view.onZoom.filter((g) => g !== f)),
     setLayerZoomRange: (id: string, min: number, max: number) => (view.ranges[id] = [min, max]),
     getSource: (id: string) => sources.get(id),
@@ -200,7 +200,7 @@ function fakeMap() {
   };
   const features = (id: string) =>
     (sources.get(id)?.data as { features: { geometry: { type: string } }[] } | undefined)?.features ?? [];
-  /** Zoom the map, as a user's zoom ends. */
+  /** Zoom the map, as a user zooms. */
   const zoomTo = (z: number) => {
     view.zoom = z;
     for (const f of view.onZoom) f();
@@ -297,7 +297,7 @@ describe("other modes on the map", () => {
       pluginLines: {},
       loadRail: async () => engine,
     };
-    const { rerender, unmount } = render(<OtherModesLayer {...props} active="street" />);
+    const { unmount } = render(<OtherModesLayer {...props} active="street" />);
     expect(layers).toContain("om-rail-tracks");
     // The street tool draws its own lines; the other lines' stops, the railway and the depot show.
     expect(features("om-lines").map((f) => f.geometry.type)).toEqual(["Point", "Point"]);
@@ -307,16 +307,26 @@ describe("other modes on the map", () => {
     expect(layers).toContain("om-rails");
     expect(features("om-rails")).toHaveLength(2);
     expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
-    // Zoomed out, the rails are not loaded; the tracks are drawn as lines, also past zoom 16 until rails come.
-    act(() => zoomTo(6));
-    await waitFor(() => expect(features("om-rails")).toHaveLength(0));
-    expect(features("om-rail")).toHaveLength(1);
+    unmount();
+
+    // Opened zoomed out, the rails are not loaded, and the tracks are drawn as lines also past zoom 16 until they
+    // are; zoomed in, they come.
+    zoomTo(6);
+    const second = render(<OtherModesLayer {...props} active="street" />);
+    await waitFor(() => expect(features("om-rail")).toHaveLength(1));
+    expect(features("om-rails")).toHaveLength(0);
     expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
     act(() => zoomTo(16));
     await waitFor(() => expect(features("om-rails")).toHaveLength(2));
     expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    // Zoomed out again, they stay: not built again for the next zoom in.
+    const builds = build.mock.calls.length;
+    act(() => zoomTo(6));
+    act(() => zoomTo(16));
+    expect(features("om-rails")).toHaveLength(2);
+    expect(build.mock.calls.length).toBe(builds);
 
-    rerender(<OtherModesLayer {...props} active="rail" />);
+    second.rerender(<OtherModesLayer {...props} active="rail" />);
     // In the railway tool the street line (routed legs and its two stops) shows, not the railway.
     expect(features("om-lines").map((f) => f.geometry.type)).toEqual([
       "LineString",
@@ -326,9 +336,9 @@ describe("other modes on the map", () => {
     ]);
     await waitFor(() => expect(features("om-rail")).toHaveLength(0));
 
-    rerender(<OtherModesLayer {...props} active="depots" />);
+    second.rerender(<OtherModesLayer {...props} active="depots" />);
     expect(features("om-depots")).toHaveLength(0);
-    unmount();
+    second.unmount();
     expect(layers).toHaveLength(0);
   });
 });
