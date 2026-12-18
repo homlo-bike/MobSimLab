@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} richiede binario rettilineo per {length} su ciascun lato dell'intersezione. Allontana le curve.",
   "rail.slip.not_a_slip": "{element} non è uno scambio inglese del catalogo.",
   "rail.slip.one_system": "{slip} collega binari di un unico sistema ferroviario; qui {mode} incrocia {other}.",
+  "rail.slip.one_gauge": "{slip} collega binari di un unico scartamento; qui {gauge} mm incrocia {other_gauge} mm.",
   "rail.slip.single": "Scambio inglese semplice",
   "rail.slip.single_tracks": "{slip} collega due binari semplici. Dove si incrociano due doppi binari, usa invece un bivio a doppio binario o una comunicazione.",
   "rail.slip.turn_between": "{what} ({slip}): qui i treni possono anche passare da un binario all'altro.",

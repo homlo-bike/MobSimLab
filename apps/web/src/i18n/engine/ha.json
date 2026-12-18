@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} yana buƙatar dogo madaidaici na {length} a kowane gefen mahaɗar. Matsar da lanƙwasa nesa da ita.",
   "rail.slip.not_a_slip": "{element} ba makunnin zamewa ba ne a kundin bayani.",
   "rail.slip.one_system": "{slip} yana haɗa dogayen tsarin layin dogo ɗaya; a nan {mode} yana ketare {other}.",
+  "rail.slip.one_gauge": "{slip} yana haɗa dogaye masu faɗi ɗaya; a nan {gauge} mm yana ketare {other_gauge} mm.",
   "rail.slip.single": "Makunnin zamewa ɗaya",
   "rail.slip.single_tracks": "{slip} yana haɗa dogaye guda-guda biyu. Inda dogaye biyu-biyu ke haɗuwa, yi amfani da mahaɗa biyu ko makunnin ketarewa (crossover) maimakon haka.",
   "rail.slip.turn_between": "{what} ({slip}): jiragen ƙasa za su iya juyawa tsakanin dogayen biyu a nan ma.",

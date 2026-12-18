@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} ला क्रॉसिंगच्या प्रत्येक बाजूला {length} सरळ रूळ लागतो. वळणे त्यापासून दूर हलवा.",
   "rail.slip.not_a_slip": "{element} हा सूचीतील स्लिप नाही.",
   "rail.slip.one_system": "{slip} एकाच रेल्वे प्रणालीचे रूळ जोडतो; येथे {mode} {other} ला ओलांडते.",
+  "rail.slip.one_gauge": "{slip} एकाच गेजचे रूळ जोडतो; येथे {gauge} मिमी {other_gauge} मिमी ला ओलांडते.",
   "rail.slip.single": "सिंगल स्लिप",
   "rail.slip.single_tracks": "{slip} दोन एकेरी रूळ जोडतो. जिथे दुहेरी रूळ ओलांडतात तिथे त्याऐवजी दुहेरी जंक्शन किंवा क्रॉसओव्हर वापरा.",
   "rail.slip.turn_between": "{what} ({slip}): येथे गाड्या दोन रुळांमध्येही वळू शकतात.",

@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} heeft aan elke kant van de kruising {length} recht spoor nodig. Verplaats de bogen ervandaan.",
   "rail.slip.not_a_slip": "{element} is geen Engelse wissel in de catalogus.",
   "rail.slip.one_system": "{slip} verbindt sporen van één spoorwegsysteem; hier kruist {mode} met {other}.",
+  "rail.slip.one_gauge": "{slip} verbindt sporen van één spoorwijdte; hier kruist {gauge} mm met {other_gauge} mm.",
   "rail.slip.single": "Halve Engelse wissel",
   "rail.slip.single_tracks": "{slip} verbindt twee enkelsporen. Gebruik waar dubbelsporen kruisen een dubbele aftakking of een overloopwissel.",
   "rail.slip.turn_between": "{what} ({slip}): treinen kunnen hier ook tussen de twee sporen overstappen.",

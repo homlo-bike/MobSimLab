@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "يحتاج {slip} إلى سكة مستقيمة بطول {length} على كل جانب من التقاطع. أبعِد المنحنيات عنه.",
   "rail.slip.not_a_slip": "{element} ليس محوّلًا تقاطعيًا في الكتالوج.",
   "rail.slip.one_system": "يربط {slip} سكك نظام سكك حديدية واحد؛ وهنا يتقاطع {mode} مع {other}.",
+  "rail.slip.one_gauge": "يربط {slip} سككًا ذات عرض واحد؛ وهنا يتقاطع {gauge} مم مع {other_gauge} مم.",
   "rail.slip.single": "محوّل تقاطعي مفرد",
   "rail.slip.single_tracks": "يربط {slip} سكتين مفردتين. حيث تتقاطع السكك المزدوجة، استخدم تفرّعًا مزدوجًا أو وصلة عبور بدلًا منه.",
   "rail.slip.turn_between": "{what} ({slip}): يمكن للقطارات هنا أيضًا الانعطاف بين السكتين.",
