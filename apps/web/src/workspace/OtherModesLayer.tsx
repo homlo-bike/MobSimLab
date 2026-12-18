@@ -309,9 +309,11 @@ export function OtherModesLayer({
           if (!withRails) return l;
           if (railsFor.current === rw) railsFor.current = null;
           const geo = fc((l.rails?.features ?? []) as unknown as Feature[]);
+          // Kept even when the map zoomed out meanwhile, and only for the drawing still shown: a late build for
+          // an older drawing must not replace the rails kept for this one.
+          if (current.current !== rw) return l;
           railsOf.current = { railway: rw, geo };
-          // Kept even when the map zoomed out meanwhile; drawn only while it is still the drawing shown.
-          if (current.current === rw) setRailsGeo({ railway: rw, geo });
+          setRailsGeo({ railway: rw, geo });
           return l;
         },
         (e: unknown) => {
@@ -332,7 +334,9 @@ export function OtherModesLayer({
     const kept = railsOf.current?.railway === railway;
     setRailsGeo(kept ? railsOf.current : null);
     const names: LayerName[] =
-      nearNow.current && !kept ? ["tracks", "platforms", "rails"] : ["tracks", "platforms"];
+      nearNow.current && !kept && railsFor.current !== railway
+        ? ["tracks", "platforms", "rails"]
+        : ["tracks", "platforms"];
     buildRails(railway, names).then(
       (l) => {
         if (live)
