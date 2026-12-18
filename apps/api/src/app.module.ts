@@ -1,4 +1,5 @@
 import { type DynamicModule, Module } from "@nestjs/common";
+import { StorageUpkeep } from "./projects/upkeep";
 import { APP_GUARD, DiscoveryModule } from "@nestjs/core";
 import { AgentsModule } from "./agents/agents.module";
 import { AdminController } from "./admin/admin.controller";
@@ -142,6 +143,8 @@ export class AppModule {
         ProjectResultsService,
         AreaFactsService,
         ToolRunner,
+        // Removes projects 30 days in the bin and ended sign-in sessions, hourly.
+        StorageUpkeep,
         { provide: APP_GUARD, useClass: AccessGuard },
       ],
     };
