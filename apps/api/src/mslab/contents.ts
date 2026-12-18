@@ -6,8 +6,8 @@ import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-his
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { factGroup } from "./fetched";
 
-/** Pointers filled per statement by fillSizes: a few seconds at most on a slow disk. */
-const FILL_BATCH = 5_000;
+/** Population layer sizes kept in memory before the list is started again. */
+const LAYER_SIZES_KEPT = 5_000;
 
 /**
  * The kinds of data a project holds, as Project preferences → Saved project files lists them. `design` (what the
@@ -76,8 +76,11 @@ const num = (x: unknown): number => (typeof x === "number" ? x : Number(x ?? 0))
  */
 @Injectable()
 export class MslabContentsService {
-  /** Projects whose pointer sizes are being filled (fillSizes). */
-  private readonly filling = new Set<string>();
+  /** Counts of shared copies under way, by project (countShared), and the last one queued. */
+  private readonly counting = new Map<string, Promise<void>>();
+  private countQueue: Promise<void> = Promise.resolve();
+  /** Bytes of each population layer measured, by layer id and update time (populationSizes). */
+  private readonly layerBytes = new Map<string, number>();
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -87,7 +90,7 @@ export class MslabContentsService {
   /**
    * Purpose: the size, count, date and source of each kind of data the project holds.
    * Inputs: the caller (must be able to read the project) and the project id. Output: one row per `SAVED_DATA_IDS`
-   * entry, in that order. Side effects: none.
+   * entry, in that order. Side effects: counts the shared copies the first time (countShared).
    */
   async contents(actor: ProjectActor, id: string): Promise<SavedDataRow[]> {
     await this.projects.get(actor, id);
@@ -167,30 +170,10 @@ export class MslabContentsService {
       if (r.method === "geotiff") add("uploads", num(r.bytes), num(r.n), iso(r.at));
       else add("elevation", num(r.bytes), num(r.n), iso(r.at), DEM_SOURCES[r.method] ?? "Copernicus GLO-30");
 
-    // Street tiles and heights the tools fetched live, held once for the instance.
-    // Sizes and dates kept on the project's own pointers (0047): no join with every copy it used. Pointers set before
-    // 0047 are joined until they are filled (fillSizes, a batch at a time after this answer).
-    const shared = await sql<{ kind: string; bytes: string; n: string; at: Date | null; unfilled: string }>`
-      SELECT kind, coalesce(sum(bytes), 0) AS bytes, count(*) AS n, max(data_date) AS at,
-             count(*) FILTER (WHERE bytes IS NULL) AS unfilled
-      FROM project.data_use
-      WHERE project_id = ${id}
-      GROUP BY kind`.execute(this.db);
-    if (shared.rows.some((r) => num(r.unfilled) > 0)) {
-      const unfilled = await sql<{ kind: string; bytes: string; at: Date | null }>`
-        SELECT u.kind, coalesce(sum(octet_length(s.body)), 0) AS bytes, max(s.data_date) AS at
-        FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
-        WHERE u.project_id = ${id} AND u.bytes IS NULL
-        GROUP BY u.kind`.execute(this.db);
-      for (const u of unfilled.rows) {
-        const r = shared.rows.find((x) => x.kind === u.kind);
-        if (!r) continue;
-        r.bytes = String(num(r.bytes) + num(u.bytes));
-        r.at = u.at && (!r.at || u.at > r.at) ? u.at : r.at;
-      }
-    }
-    void this.fillSizes(id);
-    for (const r of shared.rows)
+    // Street tiles and heights the tools fetched live, held once for the instance: the project's running totals
+    // (0050), counted once and then kept by the database, instead of adding up every pointer.
+    const shared = await this.sharedTotals(id);
+    for (const r of shared)
       add(
         r.kind === "osm" ? "liveTiles" : "elevation",
         num(r.bytes),
@@ -199,15 +182,8 @@ export class MslabContentsService {
         r.kind === "osm" ? "OpenStreetMap" : "Copernicus GLO-30",
       );
 
-    const population = await sql<{ source: string; bytes: string; n: string; at: Date | null }>`
-      SELECT l.source,
-             coalesce(sum((SELECT sum(pg_column_size(f.geom) + 16) FROM geo.population_feature f
-                           WHERE f.layer_id = l.id)), 0) AS bytes,
-             count(*) AS n, max(l.updated_at) AS at
-      FROM geo.population_layer l
-      WHERE l.project_id = ${id} AND l.status = 'ready'
-      GROUP BY l.source`.execute(this.db);
-    for (const r of population.rows)
+    const population = await this.populationSizes(id);
+    for (const r of population)
       if (r.source === "upload") add("uploads", num(r.bytes), num(r.n), iso(r.at));
       else add("population", num(r.bytes), num(r.n), iso(r.at), POPULATION_SOURCES[r.source] ?? r.source);
 
@@ -223,30 +199,87 @@ export class MslabContentsService {
   }
 
   /**
-   * Purpose: fill the size and date of a project's pointers set before 0047, a batch at a time, each in a statement
-   * of its own, so no long transaction holds the table (filling every pointer in the migration ran for hours on a
-   * large instance, 18 Dec). One fill per project at a time. Side effects: updates project.data_use.
+   * Purpose: the project's totals of shared copies, by kind (osm: street tiles, height: terrain heights).
+   * Side effects: counts them first when they never were (countShared).
    */
-  async fillSizes(projectId: string): Promise<void> {
-    if (this.filling.has(projectId)) return;
-    this.filling.add(projectId);
-    try {
-      for (;;) {
-        const r = await sql`
-          UPDATE project.data_use u
-          SET bytes = octet_length(s.body), data_date = s.data_date
-          FROM geo.shared_data s,
-               (SELECT kind, key FROM project.data_use
-                WHERE project_id = ${projectId} AND bytes IS NULL LIMIT ${FILL_BATCH}) b
-          WHERE u.project_id = ${projectId} AND u.kind = b.kind AND u.key = b.key AND s.id = u.shared_id`.execute(
-          this.db,
-        );
-        if (Number(r.numAffectedRows ?? 0) < FILL_BATCH) return;
-      }
-    } catch {
-      // Tried again the next time the project's contents are asked for; until then they are joined.
-    } finally {
-      this.filling.delete(projectId);
+  private async sharedTotals(
+    id: string,
+  ): Promise<{ kind: string; bytes: string; n: string; at: Date | null }[]> {
+    const counted = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(
+      this.db,
+    );
+    if (!counted.rows.length) await this.countShared(id);
+    const totals = await sql<{ kind: string; bytes: string; n: string; at: Date | null }>`
+      SELECT kind, bytes, n, data_date AS at FROM project.data_use_total WHERE project_id = ${id} AND n > 0`.execute(
+      this.db,
+    );
+    return totals.rows;
+  }
+
+  /**
+   * Purpose: count a project's shared copies once (0050); the database keeps the totals from then on. One count
+   * per project, and one at a time for the instance, so many projects opened at once do not load the disk together.
+   * Side effects: writes project.data_use_total and project.data_use_counted; while it counts (a few seconds for a
+   * million pointers), new pointers of that project wait for it.
+   */
+  private countShared(id: string): Promise<void> {
+    let p = this.counting.get(id);
+    if (!p) {
+      p = this.countQueue.then(() => this.countNow(id)).finally(() => this.counting.delete(id));
+      this.countQueue = p.catch(() => undefined);
+      this.counting.set(id, p);
     }
+    return p;
+  }
+
+  private async countNow(id: string): Promise<void> {
+    await this.db.transaction().execute(async (tx) => {
+      await sql`SELECT pg_advisory_xact_lock(hashtext('data_use:' || ${id}::uuid::text))`.execute(tx);
+      const done = await sql`SELECT 1 FROM project.data_use_counted WHERE project_id = ${id}`.execute(tx);
+      if (done.rows.length) return;
+      await sql`
+        INSERT INTO project.data_use_total (project_id, kind, bytes, n, data_date)
+        SELECT u.project_id, u.kind, sum(coalesce(u.bytes, octet_length(s.body), 0)), count(*),
+               max(coalesce(u.data_date, s.data_date))
+        FROM project.data_use u LEFT JOIN geo.shared_data s ON u.bytes IS NULL AND s.id = u.shared_id
+        WHERE u.project_id = ${id}
+        GROUP BY u.project_id, u.kind
+        ON CONFLICT (project_id, kind) DO NOTHING`.execute(tx);
+      await sql`INSERT INTO project.data_use_counted (project_id) VALUES (${id}) ON CONFLICT DO NOTHING`.execute(
+        tx,
+      );
+    });
+  }
+
+  /**
+   * Purpose: the size of the project's ready population layers, by source. A layer's features do not change once
+   * it is ready (a new import makes it again, with a new updated_at), so each layer is measured once per process.
+   */
+  private async populationSizes(
+    id: string,
+  ): Promise<{ source: string; bytes: number; n: number; at: Date | null }[]> {
+    const layers = await sql<{ id: string; source: string; at: Date }>`
+      SELECT id, source, updated_at AS at FROM geo.population_layer
+      WHERE project_id = ${id} AND status = 'ready'`.execute(this.db);
+    const keyOf = (l: { id: string; at: Date }) => `${l.id}@${new Date(l.at).getTime()}`;
+    const missing = layers.rows.filter((l) => !this.layerBytes.has(keyOf(l)));
+    if (missing.length) {
+      const sizes = await sql<{ layer_id: string; bytes: string }>`
+        SELECT layer_id, sum(pg_column_size(geom) + 16) AS bytes FROM geo.population_feature
+        WHERE layer_id = any(${missing.map((l) => l.id)}::uuid[])
+        GROUP BY layer_id`.execute(this.db);
+      if (this.layerBytes.size > LAYER_SIZES_KEPT) this.layerBytes.clear();
+      for (const l of missing)
+        this.layerBytes.set(keyOf(l), num(sizes.rows.find((r) => r.layer_id === l.id)?.bytes ?? 0));
+    }
+    const out = new Map<string, { source: string; bytes: number; n: number; at: Date | null }>();
+    for (const l of layers.rows) {
+      const o = out.get(l.source) ?? { source: l.source, bytes: 0, n: 0, at: null };
+      o.bytes += this.layerBytes.get(keyOf(l)) ?? 0;
+      o.n += 1;
+      if (!o.at || l.at > o.at) o.at = l.at;
+      out.set(l.source, o);
+    }
+    return [...out.values()];
   }
 }
