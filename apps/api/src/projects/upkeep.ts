@@ -18,18 +18,22 @@ export const BIN_DAYS = 30;
 export const ENDED_SESSION_DAYS = 1;
 /** Projects removed in one statement: each takes its runs, results, map data and chat with it. */
 const PURGE_BATCH = 10;
+/** Longest one statement of the upkeep waits for a lock. */
+export const UPKEEP_LOCK_TIMEOUT = "30s";
 
 /**
  * Purpose: remove for good the projects that were deleted (moved to the bin) more than BIN_DAYS ago, with
  * everything that belongs to them in the database (by ON DELETE CASCADE) and their folder of OpenStreetMap
- * extracts on disk, a few at a time. Output: the ids removed. Side effects: deletes rows and files.
+ * extracts on disk, a few at a time. Output: the ids removed, and the folders that could not be removed (each
+ * is logged by the caller; the rest of the batch is still cleaned). Side effects: deletes rows and files.
  */
 export async function purgeBinnedProjects(
   db: Database,
   projectDir: (projectId: string) => string,
   days = BIN_DAYS,
-): Promise<string[]> {
+): Promise<{ removed: string[]; leftFolders: string[] }> {
   const removed: string[] = [];
+  const leftFolders: string[] = [];
   for (;;) {
     const { rows } = await sql<{ id: string }>`
       DELETE FROM project.project
@@ -43,9 +47,11 @@ export async function purgeBinnedProjects(
     for (const { id } of rows) {
       removed.push(id);
       // The id is a uuid from the database, so the path stays inside the projects folder.
-      await rm(projectDir(id), { recursive: true, force: true });
+      await rm(projectDir(id), { recursive: true, force: true }).catch(() =>
+        leftFolders.push(projectDir(id)),
+      );
     }
-    if (rows.length < PURGE_BATCH) return removed;
+    if (rows.length < PURGE_BATCH) return { removed, leftFolders };
   }
 }
 
@@ -76,6 +82,7 @@ export async function deleteEndedSessions(db: Database, days = ENDED_SESSION_DAY
 export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationShutdown {
   private timer: NodeJS.Timeout | null = null;
   private running: Promise<void> = Promise.resolve();
+  private busy = false;
 
   constructor(
     @Inject(DATABASE) private readonly db: Database,
@@ -85,7 +92,8 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
   onApplicationBootstrap(): void {
     this.running = this.sweep();
     this.timer = setInterval(() => {
-      this.running = this.sweep();
+      // One sweep at a time: one still under way is not joined by another.
+      if (!this.busy) this.running = this.sweep();
     }, UPKEEP_EVERY_MS).unref();
   }
 
@@ -96,21 +104,52 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
 
   /** Purpose: run both clean-ups. Never throws: a failure is logged, and the next hour tries again. */
   async sweep(): Promise<void> {
+    this.busy = true;
+    try {
+      // Each statement waits at most UPKEEP_LOCK_TIMEOUT for a lock, so a sweep held up by another transaction
+      // fails (and is tried the next hour) instead of waiting for good.
+      await this.db.connection().execute(async (conn) => {
+        await sql`SELECT set_config('lock_timeout', ${UPKEEP_LOCK_TIMEOUT}, false)`.execute(conn);
+        try {
+          await this.purge(conn);
+          await this.sessions(conn);
+        } finally {
+          await sql`RESET lock_timeout`.execute(conn);
+        }
+      });
+    } catch (e) {
+      this.logger.warn(`storage upkeep failed: ${e instanceof Error ? e.message : String(e)}`, {
+        module: "projects",
+      });
+    } finally {
+      this.busy = false;
+    }
+  }
+
+  private async purge(db: Database): Promise<void> {
     try {
       const dirs = geodataDirs(geodataSettings());
-      const purged = await purgeBinnedProjects(this.db, dirs.project);
-      if (purged.length)
-        this.logger.info(`removed ${purged.length} projects that were in the bin for ${BIN_DAYS} days`, {
+      const { removed, leftFolders } = await purgeBinnedProjects(db, dirs.project);
+      if (removed.length)
+        this.logger.info(`removed ${removed.length} projects that were in the bin for ${BIN_DAYS} days`, {
           module: "projects",
-          projects: purged,
+          projects: removed,
+        });
+      if (leftFolders.length)
+        this.logger.warn(`could not remove the folders of removed projects; delete them by hand`, {
+          module: "projects",
+          folders: leftFolders,
         });
     } catch (e) {
       this.logger.warn(`bin purge failed: ${e instanceof Error ? e.message : String(e)}`, {
         module: "projects",
       });
     }
+  }
+
+  private async sessions(db: Database): Promise<void> {
     try {
-      const n = await deleteEndedSessions(this.db);
+      const n = await deleteEndedSessions(db);
       if (n) this.logger.info(`deleted ${n} ended sign-in sessions`, { module: "auth" });
     } catch (e) {
       this.logger.warn(`session clean-up failed: ${e instanceof Error ? e.message : String(e)}`, {

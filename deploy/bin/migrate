@@ -12,7 +12,16 @@ if ! { mkdir -p "$data/logs" && [ -w "$data" ] && [ -w "$data/logs" ]; } 2>/dev/
     "run on the host: sudo chown -R $(id -u):$(id -g) <that folder>" >&2
   exit 78
 fi
-# Temporary files live on the data volume (TMPDIR in the Dockerfile). The API and the worker start after this, so
-# anything left there is from before a restart or a crash: start empty.
-rm -rf "$data/tmp" && mkdir -p "$data/tmp"
+# Temporary files live on the data volume (TMPDIR=/data/tmp in the Dockerfile). The API and the worker start after
+# this, so anything left in $data/tmp is from before a restart or a crash: empty it, without stopping the start when
+# a file cannot be removed. A TMPDIR set elsewhere is only created, never emptied.
+tmp="${TMPDIR:-$data/tmp}"
+if [ "$tmp" = "$data/tmp" ] && [ -d "$tmp" ]; then
+  find "$tmp" -mindepth 1 -delete 2>/dev/null || echo "could not empty $tmp completely; carrying on" >&2
+fi
+if ! { mkdir -p "$tmp" && [ -w "$tmp" ]; } 2>/dev/null; then
+  echo "TMPDIR $tmp cannot be made or written by the container's user (uid $(id -u)). With MOBSIMLAB_DATA_DIR" \
+    "set to another folder, set TMPDIR to a folder in it too (for example <that folder>/tmp)." >&2
+  exit 78
+fi
 exec /usr/local/bin/node /app/api/dist/cli/migrate.js

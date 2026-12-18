@@ -80,7 +80,7 @@ describe("storage upkeep", () => {
       [old, browser.id],
     );
     const purged = await purgeBinnedProjects(app.get<Database>(DATABASE), (id) => join(dir, id));
-    expect(purged).toEqual([old]);
+    expect(purged).toEqual({ removed: [old], leftFolders: [] });
     const { rows } = await su.query<{ id: string }>("SELECT id FROM project.project ORDER BY name");
     expect(rows.map((r) => r.id).sort()).toEqual([live, recent].sort());
     expect((await su.query("SELECT 1 FROM agent.chat_message WHERE project_id = $1", [old])).rowCount).toBe(
