@@ -1,8 +1,8 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SavedDepot } from "../features/depots/types";
 import { buildRailLayers, loadRailEngine } from "../features/railways/engine";
-import type { Network, RailEngineLoader } from "../features/railways/types";
+import type { LayerName, Network, RailEngineLoader } from "../features/railways/types";
 import { baysToGeoJson, sidedLegs } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
 import type { SavedPluginLine } from "../kits/saved";
@@ -20,6 +20,8 @@ const STREET_ZOOM = STOP_RULES.bus.shape!;
 const RECESS_COLOR = "#9ca3af";
 /** From this zoom the tracks are drawn rail by rail, as they lie in the street. */
 const RAILS_MIN_ZOOM = 16;
+/** The layer of the tracks as lines (see `railsNear`). */
+const TRACKS_LAYER = "om-rail-tracks";
 const LAYERS: LayerSpecification[] = [
   {
     id: "om-depot-fill",
@@ -44,7 +46,7 @@ const LAYERS: LayerSpecification[] = [
     paint: { "fill-color": "#d5dbe4", "fill-outline-color": "#94a3b8" },
   },
   {
-    id: "om-rail-tracks",
+    id: TRACKS_LAYER,
     type: "line",
     source: SRC.rail,
     filter: ["==", ["geometry-type"], "LineString"],
@@ -239,6 +241,9 @@ const set = (map: MapLibreMap, id: string, data: object) =>
  * Inputs: the tool in use ("street", "rail", "depots" or a plugin tool's id; null draws everything) and the saved
  * drawings (in the street tool, the street lines other than the one open: only their stops are drawn). Side effects: adds `om-` sources and layers to the map, and removes them on close.
  */
+/** Purpose: whether the map is zoomed in near enough to the zoom the rails show from to load them. */
+export const railsNear = (zoom: number) => zoom >= RAILS_MIN_ZOOM - 1;
+
 export function OtherModesLayer({
   map,
   active,
@@ -257,7 +262,8 @@ export function OtherModesLayer({
   loadRail?: RailEngineLoader;
 }) {
   const [railGeo, setRailGeo] = useState<ReturnType<typeof fc> | null>(null);
-  const [railsGeo, setRailsGeo] = useState<ReturnType<typeof fc> | null>(null);
+  // The rails on the map and the drawing they were built for: only ever the drawing shown.
+  const [railsGeo, setRailsGeo] = useState<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
   const showRail = active !== "rail" && Boolean(railway?.tracks.length || railway?.stations.length);
 
   useEffect(() => {
@@ -272,7 +278,52 @@ export function OtherModesLayer({
     };
   }, [map]);
 
-  // The railway's tracks and platforms, built by the railway engine once per change of the drawing.
+  // Whether the map is zoomed in far enough for the rails (`railsNear`).
+  const [near, setNear] = useState(() => Boolean(map && railsNear(map.getZoom())));
+  useEffect(() => {
+    if (!map) return;
+    const onZoom = () => setNear(railsNear(map.getZoom()));
+    onZoom();
+    map.on("zoom", onZoom);
+    return () => void map.off("zoom", onZoom);
+  }, [map]);
+
+  // The railway's tracks and platforms, built by the railway engine once per change of the drawing: only these
+  // layers, from the engine's geometry, not the whole view with its checks. The rails of each track are two thirds
+  // of the backdrop (Syria: 9.6 of 14.6 MB), so they are built only while the map is zoomed in far enough to draw
+  // them, not when the project opens (Homlo, 18 Dec): in the same build when the map is already near, otherwise
+  // when it first comes near. Built rails stay for their drawing while the map zooms out and in again; until a
+  // changed drawing's rails come, its tracks are drawn as lines at every zoom (never an older drawing's rails).
+  const railsOf = useRef<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
+  const railsFor = useRef<Network | null>(null); // the drawing whose rails are being built
+  const nearNow = useRef(near);
+  nearNow.current = near;
+  const current = useRef(railway);
+  current.current = railway;
+  const buildRails = useCallback(
+    (rw: Network, names: LayerName[]) => {
+      const withRails = names.includes("rails");
+      if (withRails) railsFor.current = rw;
+      return buildRailLayers(rw, names, loadRail).then(
+        (l) => {
+          if (!withRails) return l;
+          if (railsFor.current === rw) railsFor.current = null;
+          const geo = fc((l.rails?.features ?? []) as unknown as Feature[]);
+          // Kept even when the map zoomed out meanwhile, and only for the drawing still shown: a late build for
+          // an older drawing must not replace the rails kept for this one.
+          if (current.current !== rw) return l;
+          railsOf.current = { railway: rw, geo };
+          setRailsGeo({ railway: rw, geo });
+          return l;
+        },
+        (e: unknown) => {
+          if (withRails && railsFor.current === rw) railsFor.current = null;
+          throw e;
+        },
+      );
+    },
+    [loadRail],
+  );
   useEffect(() => {
     if (!showRail || !railway) {
       setRailGeo(null);
@@ -280,31 +331,43 @@ export function OtherModesLayer({
       return;
     }
     let live = true;
-    // Only the layers drawn here, from the engine's geometry: not the whole view with its checks.
-    buildRailLayers(railway, ["tracks", "platforms", "rails"], loadRail).then(
+    const kept = railsOf.current?.railway === railway;
+    setRailsGeo(kept ? railsOf.current : null);
+    const names: LayerName[] =
+      nearNow.current && !kept && railsFor.current !== railway
+        ? ["tracks", "platforms", "rails"]
+        : ["tracks", "platforms"];
+    buildRails(railway, names).then(
       (l) => {
-        if (!live) return;
-        setRailGeo(
-          fc([...(l.tracks?.features ?? []), ...(l.platforms?.features ?? [])] as unknown as Feature[]),
-        );
-        setRailsGeo(fc((l.rails?.features ?? []) as unknown as Feature[]));
+        if (live)
+          setRailGeo(
+            fc([...(l.tracks?.features ?? []), ...(l.platforms?.features ?? [])] as unknown as Feature[]),
+          );
       },
       () => {
-        if (live) {
-          setRailGeo(null);
-          setRailsGeo(null);
-        }
+        if (live) setRailGeo(null);
       },
     );
     return () => {
       live = false;
     };
-  }, [railway, showRail, loadRail]);
+  }, [railway, showRail, buildRails]);
+  // The map came near a drawing whose rails are neither built nor being built.
+  useEffect(() => {
+    if (!near || !showRail || !railway) return;
+    if (railsOf.current?.railway === railway || railsFor.current === railway) return;
+    buildRails(railway, ["rails"]).catch(() => undefined);
+  }, [near, railway, showRail, buildRails]);
+
+  // The tracks are drawn as lines up to the zoom the rails take over from, and on while no rails are drawn.
+  useEffect(() => {
+    if (map?.getLayer(TRACKS_LAYER)) map.setLayerZoomRange(TRACKS_LAYER, 0, railsGeo ? RAILS_MIN_ZOOM : 24);
+  }, [map, railsGeo]);
 
   useEffect(() => {
     if (!map) return;
     set(map, SRC.rail, showRail && railGeo ? railGeo : EMPTY);
-    set(map, SRC.rails, showRail && railsGeo ? railsGeo : EMPTY);
+    set(map, SRC.rails, showRail && railsGeo ? railsGeo.geo : EMPTY);
   }, [map, railGeo, railsGeo, showRail]);
 
   useEffect(() => {

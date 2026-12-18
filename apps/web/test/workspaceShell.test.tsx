@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -182,7 +182,12 @@ describe("checks of every mode", () => {
 function fakeMap() {
   const sources = new Map<string, { data: unknown; setData: (d: unknown) => void }>();
   const layers: string[] = [];
+  const view = { zoom: 16, onZoom: [] as (() => void)[], ranges: {} as Record<string, [number, number]> };
   const map = {
+    getZoom: () => view.zoom,
+    on: (ev: string, f: () => void) => ev === "zoom" && view.onZoom.push(f),
+    off: (ev: string, f: () => void) => (view.onZoom = view.onZoom.filter((g) => g !== f)),
+    setLayerZoomRange: (id: string, min: number, max: number) => (view.ranges[id] = [min, max]),
     getSource: (id: string) => sources.get(id),
     addSource: (id: string, s: { data: unknown }) => {
       const src = { data: s.data, setData: (d: unknown) => (src.data = d) };
@@ -195,7 +200,12 @@ function fakeMap() {
   };
   const features = (id: string) =>
     (sources.get(id)?.data as { features: { geometry: { type: string } }[] } | undefined)?.features ?? [];
-  return { map: map as unknown as MapLibreMap, layers, features };
+  /** Zoom the map, as a user zooms. */
+  const zoomTo = (z: number) => {
+    view.zoom = z;
+    for (const f of view.onZoom) f();
+  };
+  return { map: map as unknown as MapLibreMap, layers, features, zoomTo, ranges: view.ranges };
 }
 
 describe("other modes on the map", () => {
@@ -241,7 +251,7 @@ describe("other modes on the map", () => {
   } as unknown as SavedDepot;
 
   it("draws the other modes faded under the tool in use, and not the tool's own drawing", async () => {
-    const { map, layers, features } = fakeMap();
+    const { map, layers, features, zoomTo, ranges } = fakeMap();
     const build = vi.fn(() => ({
       layers: {
         tracks: {
@@ -287,7 +297,7 @@ describe("other modes on the map", () => {
       pluginLines: {},
       loadRail: async () => engine,
     };
-    const { rerender, unmount } = render(<OtherModesLayer {...props} active="street" />);
+    const { unmount } = render(<OtherModesLayer {...props} active="street" />);
     expect(layers).toContain("om-rail-tracks");
     // The street tool draws its own lines; the other lines' stops, the railway and the depot show.
     expect(features("om-lines").map((f) => f.geometry.type)).toEqual(["Point", "Point"]);
@@ -296,8 +306,47 @@ describe("other modes on the map", () => {
     // From zoom 16 the drawn tracks show rail by rail: the only rails on a street.
     expect(layers).toContain("om-rails");
     expect(features("om-rails")).toHaveLength(2);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    // Opened zoomed in: tracks, platforms and rails come from one build.
+    expect(build).toHaveBeenCalledTimes(1);
+    unmount();
 
-    rerender(<OtherModesLayer {...props} active="rail" />);
+    // Opened zoomed out, the rails are not loaded, and the tracks are drawn as lines also past zoom 16 until they
+    // are; zoomed in, they come.
+    zoomTo(6);
+    const second = render(<OtherModesLayer {...props} active="street" />);
+    await waitFor(() => expect(features("om-rail")).toHaveLength(1));
+    expect(features("om-rails")).toHaveLength(0);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
+    act(() => zoomTo(16));
+    await waitFor(() => expect(features("om-rails")).toHaveLength(2));
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    // Zoomed out and in again, they stay: not built again.
+    const builds = build.mock.calls.length;
+    act(() => zoomTo(6));
+    act(() => zoomTo(16));
+    expect(features("om-rails")).toHaveLength(2);
+    expect(build.mock.calls.length).toBe(builds);
+    // A changed drawing while zoomed in: its tracks show as lines, never the older rails, until its own rails
+    // come from the same build as its tracks.
+    const changed = { tracks: [{ id: 1 }, { id: 2 }], stations: [] } as never;
+    second.rerender(<OtherModesLayer {...props} railway={changed} active="street" />);
+    expect(features("om-rails")).toHaveLength(0);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
+    await waitFor(() => expect(features("om-rails")).toHaveLength(2));
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    expect(build.mock.calls.length).toBe(builds + 1);
+    // Changed while zoomed out: no rails until the map comes near again.
+    act(() => zoomTo(6));
+    const again = { tracks: [{ id: 3 }], stations: [] } as never;
+    second.rerender(<OtherModesLayer {...props} railway={again} active="street" />);
+    expect(features("om-rails")).toHaveLength(0);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
+    act(() => zoomTo(16));
+    await waitFor(() => expect(features("om-rails")).toHaveLength(2));
+    second.rerender(<OtherModesLayer {...props} active="street" />);
+
+    second.rerender(<OtherModesLayer {...props} active="rail" />);
     // In the railway tool the street line (routed legs and its two stops) shows, not the railway.
     expect(features("om-lines").map((f) => f.geometry.type)).toEqual([
       "LineString",
@@ -307,9 +356,9 @@ describe("other modes on the map", () => {
     ]);
     await waitFor(() => expect(features("om-rail")).toHaveLength(0));
 
-    rerender(<OtherModesLayer {...props} active="depots" />);
+    second.rerender(<OtherModesLayer {...props} active="depots" />);
     expect(features("om-depots")).toHaveLength(0);
-    unmount();
+    second.unmount();
     expect(layers).toHaveLength(0);
   });
 });
