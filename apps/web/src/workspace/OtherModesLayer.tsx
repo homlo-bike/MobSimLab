@@ -317,7 +317,7 @@ export function OtherModesLayer({
         (e: unknown) => {
           if (withRails && railsFor.current === rw) railsFor.current = null;
           // No rails for the drawing shown: none rather than an older drawing's.
-          if (withRails && current.current === rw) setRailsGeo(null);
+          if (withRails && current.current === rw && railsOf.current?.railway !== rw) setRailsGeo(null);
           throw e;
         },
       );
@@ -359,11 +359,12 @@ export function OtherModesLayer({
     buildRails(railway, ["rails"]).catch(() => undefined);
   }, [near, railway, showRail, buildRails]);
 
-  // The tracks are drawn as lines up to the zoom the rails take over from, and on until the drawing's own rails have come.
+  // The tracks are drawn as lines up to the zoom the rails take over from, and on while no rails are drawn.
   useEffect(() => {
-    const ready = railsGeo !== null && railsGeo.railway === railway;
-    if (map?.getLayer(TRACKS_LAYER)) map.setLayerZoomRange(TRACKS_LAYER, 0, ready ? RAILS_MIN_ZOOM : 24);
-  }, [map, railsGeo, railway]);
+    // An older drawing's rails stay only while zoomed in and its own are on the way (they are dropped when the
+    // drawing changes zoomed out, or its build fails), so the range does not flip on each change.
+    if (map?.getLayer(TRACKS_LAYER)) map.setLayerZoomRange(TRACKS_LAYER, 0, railsGeo ? RAILS_MIN_ZOOM : 24);
+  }, [map, railsGeo]);
 
   useEffect(() => {
     if (!map) return;

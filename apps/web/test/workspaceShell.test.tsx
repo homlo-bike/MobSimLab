@@ -331,9 +331,8 @@ describe("other modes on the map", () => {
     const changed = { tracks: [{ id: 1 }, { id: 2 }], stations: [] } as never;
     second.rerender(<OtherModesLayer {...props} railway={changed} active="street" />);
     expect(features("om-rails")).toHaveLength(2);
-    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
     await waitFor(() => expect(build.mock.calls.length).toBe(builds + 1));
-    await waitFor(() => expect(ranges["om-rail-tracks"]).toEqual([0, 16]));
     expect(features("om-rails")).toHaveLength(2);
     // Changed while zoomed out, the older rails go: they are not shown when the map comes near again.
     act(() => zoomTo(6));
