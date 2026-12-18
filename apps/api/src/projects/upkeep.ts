@@ -9,6 +9,7 @@ import { sql } from "kysely";
 import { DATABASE, type Database } from "../db/database";
 import { geodataDirs, geodataSettings } from "../geodata/settings";
 import { type AppLogger, LOGGER } from "../logging/logger";
+import { deleteExpiredVersions, KEEP_DAYS } from "./drawing-versions";
 
 /** How often the upkeep runs, ms. */
 export const UPKEEP_EVERY_MS = 60 * 60 * 1000;
@@ -76,7 +77,8 @@ export async function deleteEndedSessions(db: Database, days = ENDED_SESSION_DAY
 
 /**
  * Keeps the database and the data folder from growing without bound, once at start and then every hour: removes
- * projects that have been in the bin for BIN_DAYS, and sign-in sessions that ended a day ago.
+ * projects that have been in the bin for BIN_DAYS, versions of saved parts older than KEEP_DAYS (but a part's current
+ * one), and sign-in sessions that ended a day ago.
  */
 @Injectable()
 export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationShutdown {
@@ -102,7 +104,7 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
     await this.running;
   }
 
-  /** Purpose: run both clean-ups. Never throws: a failure is logged, and the next hour tries again. */
+  /** Purpose: run the clean-ups. Never throws: a failure is logged, and the next hour tries again. */
   async sweep(): Promise<void> {
     this.busy = true;
     try {
@@ -112,6 +114,7 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
         await sql`SELECT set_config('lock_timeout', ${UPKEEP_LOCK_TIMEOUT}, false)`.execute(conn);
         try {
           await this.purge(conn);
+          await this.versions(conn);
           await this.sessions(conn);
         } finally {
           await sql`RESET lock_timeout`.execute(conn);
@@ -142,6 +145,17 @@ export class StorageUpkeep implements OnApplicationBootstrap, BeforeApplicationS
         });
     } catch (e) {
       this.logger.warn(`bin purge failed: ${e instanceof Error ? e.message : String(e)}`, {
+        module: "projects",
+      });
+    }
+  }
+
+  private async versions(db: Database): Promise<void> {
+    try {
+      const n = await deleteExpiredVersions(db);
+      if (n) this.logger.info(`deleted ${n} versions older than ${KEEP_DAYS} days`, { module: "projects" });
+    } catch (e) {
+      this.logger.warn(`version clean-up failed: ${e instanceof Error ? e.message : String(e)}`, {
         module: "projects",
       });
     }

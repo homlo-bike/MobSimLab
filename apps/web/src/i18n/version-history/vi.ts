@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryVi = {
   "history.title": "Lịch sử phiên bản",
   "history.kept":
-    "Mỗi lần lưu đều được giữ: tất cả trong 24 giờ qua, sau đó mỗi giờ một bản trong một tuần, rồi mỗi ngày một bản.",
+    "Mỗi lần lưu đều được giữ: tất cả trong 24 giờ qua, sau đó mỗi giờ một bản trong một tuần, rồi mỗi ngày một bản trong 90 ngày.",
   "history.part": "Phần",
   "history.version": "Phiên bản {n}",
   "history.current": "Hiện tại",
@@ -27,4 +27,7 @@ export const versionHistoryVi = {
   "history.bigRemoval":
     "Thay đổi này xóa {removed} trong số {total} ga, đường ray và ghi của đường sắt. Nó chưa được lưu cho đến khi bạn chọn.",
   "history.saveAnyway": "Vẫn lưu",
+  "history.deleteOlder": "Xóa phiên bản cũ",
+  "history.deleteOlderAsk": "Xóa mọi phiên bản trừ phiên bản hiện tại? Không thể hoàn tác.",
+  "history.deletedOlder": "Đã xóa {n} phiên bản cũ.",
 } satisfies VersionHistoryMessages;

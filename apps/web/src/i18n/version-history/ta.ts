@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryTa = {
   "history.title": "பதிப்பு வரலாறு",
   "history.kept":
-    "ஒவ்வொரு சேமிப்பும் வைக்கப்படும்: கடைசி 24 மணி நேரத்தின் அனைத்தும், பின்னர் ஒரு வாரத்திற்கு மணிக்கு ஒன்று, பின்னர் நாளுக்கு ஒன்று.",
+    "ஒவ்வொரு சேமிப்பும் வைக்கப்படும்: கடைசி 24 மணி நேரத்தின் அனைத்தும், பின்னர் ஒரு வாரத்திற்கு மணிக்கு ஒன்று, பின்னர் 90 நாட்களுக்கு நாளுக்கு ஒன்று.",
   "history.part": "பகுதி",
   "history.version": "பதிப்பு {n}",
   "history.current": "தற்போதையது",
@@ -28,4 +28,7 @@ export const versionHistoryTa = {
   "history.bigRemoval":
     "இந்த மாற்றம் இருப்புப்பாதையின் {total} நிலையங்கள், தடங்கள் மற்றும் சந்திகளில் {removed} ஐ நீக்குகிறது. நீங்கள் தேர்வு செய்யும் வரை இது சேமிக்கப்படாது.",
   "history.saveAnyway": "இருந்தாலும் சேமி",
+  "history.deleteOlder": "பழைய பதிப்புகளை நீக்கு",
+  "history.deleteOlderAsk": "தற்போதையது தவிர அனைத்து பதிப்புகளையும் நீக்கவா? இதைச் செயல்தவிர்க்க முடியாது.",
+  "history.deletedOlder": "{n} பழைய பதிப்புகள் நீக்கப்பட்டன.",
 } satisfies VersionHistoryMessages;

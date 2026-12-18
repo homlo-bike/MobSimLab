@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryBn = {
   "history.title": "সংস্করণের ইতিহাস",
   "history.kept":
-    "প্রতিটি সংরক্ষণ রাখা হয়: শেষ 24 ঘণ্টার সবগুলো, তারপর এক সপ্তাহ ধরে ঘণ্টায় একটি, তারপর দিনে একটি।",
+    "প্রতিটি সংরক্ষণ রাখা হয়: শেষ 24 ঘণ্টার সবগুলো, তারপর এক সপ্তাহ ধরে ঘণ্টায় একটি, তারপর 90 দিন ধরে দিনে একটি।",
   "history.part": "অংশ",
   "history.version": "সংস্করণ {n}",
   "history.current": "বর্তমান",
@@ -27,4 +27,7 @@ export const versionHistoryBn = {
   "history.bigRemoval":
     "এই পরিবর্তন রেলপথের {total}টি স্টেশন, ট্র্যাক ও সুইচের মধ্যে {removed}টি সরিয়ে দেয়। আপনি বেছে না নেওয়া পর্যন্ত এটি সংরক্ষিত হবে না।",
   "history.saveAnyway": "তবুও সংরক্ষণ করুন",
+  "history.deleteOlder": "পুরোনো সংস্করণ মুছুন",
+  "history.deleteOlderAsk": "বর্তমানটি ছাড়া সব সংস্করণ মুছবেন? এটি ফেরানো যাবে না।",
+  "history.deletedOlder": "{n}টি পুরোনো সংস্করণ মোছা হয়েছে।",
 } satisfies VersionHistoryMessages;

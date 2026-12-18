@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryJa = {
   "history.title": "バージョン履歴",
   "history.kept":
-    "保存はすべて残ります：直近 24 時間はすべて、その後 1 週間は 1 時間ごとに 1 つ、それ以降は 1 日ごとに 1 つ。",
+    "保存はすべて残ります：直近 24 時間はすべて、その後 1 週間は 1 時間ごとに 1 つ、それ以降 90 日間は 1 日ごとに 1 つ。",
   "history.part": "部分",
   "history.version": "バージョン {n}",
   "history.current": "現在",
@@ -27,4 +27,7 @@ export const versionHistoryJa = {
   "history.bigRemoval":
     "この変更は鉄道の駅・線路・分岐器 {total} 個のうち {removed} 個を削除します。選ぶまで保存されません。",
   "history.saveAnyway": "それでも保存",
+  "history.deleteOlder": "古いバージョンを削除",
+  "history.deleteOlderAsk": "現在のバージョン以外をすべて削除しますか？元に戻せません。",
+  "history.deletedOlder": "古いバージョンを {n} 件削除しました。",
 } satisfies VersionHistoryMessages;

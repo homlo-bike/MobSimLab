@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryIg = {
   "history.title": "Akụkọ ụdị",
   "history.kept":
-    "A na-edobe nchekwa ọ bụla: niile nke awa 24 gara aga, mgbe ahụ otu kwa awa ruo otu izu, mgbe ahụ otu kwa ụbọchị.",
+    "A na-edobe nchekwa ọ bụla: niile nke awa 24 gara aga, mgbe ahụ otu kwa awa ruo otu izu, mgbe ahụ otu kwa ụbọchị ruo ụbọchị 90.",
   "history.part": "Akụkụ",
   "history.version": "Ụdị {n}",
   "history.current": "Nke ugbu a",
@@ -27,4 +27,7 @@ export const versionHistoryIg = {
   "history.bigRemoval":
     "Mgbanwe a na-ewepụ {removed} n'ime ọdụ, ụzọ na ngbanwe {total} nke ụzọ ụgbọ oloko. A gaghị echekwa ya ruo mgbe ị họọrọ.",
   "history.saveAnyway": "Chekwaa n'agbanyeghị",
+  "history.deleteOlder": "Hichapụ ụdị ochie",
+  "history.deleteOlderAsk": "Hichapụ ụdị niile ma e wezụga nke ugbu a? Enweghị ike ịgbanwe nke a.",
+  "history.deletedOlder": "E hichapụla ụdị ochie {n}.",
 } satisfies VersionHistoryMessages;

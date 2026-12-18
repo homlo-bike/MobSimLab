@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryFa = {
   "history.title": "تاریخچهٔ نسخه‌ها",
   "history.kept":
-    "هر ذخیره نگه داشته می‌شود: همهٔ ۲۴ ساعت گذشته، سپس یکی در هر ساعت تا یک هفته، سپس یکی در هر روز.",
+    "هر ذخیره نگه داشته می‌شود: همهٔ ۲۴ ساعت گذشته، سپس یکی در هر ساعت تا یک هفته، سپس یکی در هر روز تا ۹۰ روز.",
   "history.part": "بخش",
   "history.version": "نسخهٔ {n}",
   "history.current": "کنونی",
@@ -27,4 +27,7 @@ export const versionHistoryFa = {
   "history.bigRemoval":
     "این تغییر {removed} از {total} ایستگاه، خط و سوزن راه‌آهن را حذف می‌کند. تا شما انتخاب نکنید ذخیره نمی‌شود.",
   "history.saveAnyway": "با این حال ذخیره کن",
+  "history.deleteOlder": "حذف نسخه‌های قدیمی",
+  "history.deleteOlderAsk": "همهٔ نسخه‌ها جز نسخهٔ کنونی حذف شوند؟ این کار برگشت‌پذیر نیست.",
+  "history.deletedOlder": "{n} نسخهٔ قدیمی حذف شد.",
 } satisfies VersionHistoryMessages;

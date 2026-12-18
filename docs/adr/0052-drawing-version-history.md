@@ -23,15 +23,17 @@ before the history began, copied or imported has its current version added the f
 is listed at its current version until then. A part taken away and saved again goes on counting from its history.
 
 Versions are thinned when the part is saved: every version of the last 24 hours stays, then the last one of each
-hour for a week, then the last one of each day. The current version always stays. Postgres compresses the stored
-documents (TOAST).
+hour for a week, then the last one of each day for 90 days. The hourly housekeeping (`apps/api/src/projects/upkeep.ts`)
+also deletes versions older than 90 days in batches, for parts that are not saved again. The current version always
+stays. Postgres compresses the stored documents (TOAST).
 
 The workspace's History button opens the panel: for each part (the railway first), its versions newest first with
 when, who and the counts with their change from the version before. A railway version can be previewed on the map
 (its track through the corner points and its stations, drawn by the API) without changing the project. Restoring
 a version saves its document again as a new version, with the same version check as any save, so a restore can be
 undone by restoring the version before it. Anyone who can read the project sees the history; Owners and Editors
-restore.
+restore. Owners can delete a part's older versions at once, keeping only the current one (logged as
+`project.versions_deleted`).
 
 In the browser, a railway change that removes more than half of the saved railway's stations, tracks and switches
 (and at least 5 of them) is held before it is saved, with a notice in the message console to save it anyway or
@@ -48,4 +50,4 @@ undo it. Agents' saves are not held: their person can undo them (ADR-0035) or re
 ## Consequences
 
 The database grows with the number of saves of the last day (the browser saves a moment after each change), then
-by about 24 versions a part for each day of the last week and one a day after that.
+by about 24 versions a part for each day of the last week and one a day after that, up to 90 days.

@@ -3,7 +3,8 @@ import type { VersionHistoryMessages } from "./en";
 /** Version history messages (ar). */
 export const versionHistoryAr = {
   "history.title": "سجل الإصدارات",
-  "history.kept": "يُحتفظ بكل حفظ: كل ما في آخر 24 ساعة، ثم واحد لكل ساعة لمدة أسبوع، ثم واحد لكل يوم.",
+  "history.kept":
+    "يُحتفظ بكل حفظ: كل ما في آخر 24 ساعة، ثم واحد لكل ساعة لمدة أسبوع، ثم واحد لكل يوم لمدة 90 يومًا.",
   "history.part": "الجزء",
   "history.version": "الإصدار {n}",
   "history.current": "الحالي",
@@ -26,4 +27,7 @@ export const versionHistoryAr = {
   "history.bigRemoval":
     "يزيل هذا التغيير {removed} من {total} محطة ومسار وتحويلة في السكة الحديدية. لن يُحفظ حتى تختار.",
   "history.saveAnyway": "احفظ على أي حال",
+  "history.deleteOlder": "حذف الإصدارات الأقدم",
+  "history.deleteOlderAsk": "حذف كل الإصدارات عدا الحالي؟ لا يمكن التراجع عن ذلك.",
+  "history.deletedOlder": "حُذف {n} من الإصدارات الأقدم.",
 } satisfies VersionHistoryMessages;

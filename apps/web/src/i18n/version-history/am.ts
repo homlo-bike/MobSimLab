@@ -3,7 +3,7 @@ import type { VersionHistoryMessages } from "./en";
 /** Version history messages (am). */
 export const versionHistoryAm = {
   "history.title": "የስሪት ታሪክ",
-  "history.kept": "እያንዳንዱ ማስቀመጥ ይያዛል፦ ያለፉት 24 ሰዓታት ሁሉም፣ ከዚያ ለአንድ ሳምንት በሰዓት አንድ፣ ከዚያ በቀን አንድ።",
+  "history.kept": "እያንዳንዱ ማስቀመጥ ይያዛል፦ ያለፉት 24 ሰዓታት ሁሉም፣ ከዚያ ለአንድ ሳምንት በሰዓት አንድ፣ ከዚያ ለ90 ቀናት በቀን አንድ።",
   "history.part": "ክፍል",
   "history.version": "ስሪት {n}",
   "history.current": "የአሁኑ",
@@ -26,4 +26,7 @@ export const versionHistoryAm = {
   "history.bigRemoval":
     "ይህ ለውጥ ከባቡር መስመሩ {total} ጣቢያዎች፣ ሀዲዶች እና መቀየሪያዎች {removed}ቱን ያስወግዳል። እርስዎ እስኪመርጡ ድረስ አይቀመጥም።",
   "history.saveAnyway": "ቢሆንም አስቀምጥ",
+  "history.deleteOlder": "የቆዩ ስሪቶችን ሰርዝ",
+  "history.deleteOlderAsk": "ከአሁኑ በስተቀር ሁሉንም ስሪቶች ይሰረዙ? ይህ መቀልበስ አይቻልም።",
+  "history.deletedOlder": "{n} የቆዩ ስሪቶች ተሰርዘዋል።",
 } satisfies VersionHistoryMessages;

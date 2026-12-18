@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryDe = {
   "history.title": "Versionsverlauf",
   "history.kept":
-    "Jedes Speichern wird aufbewahrt: alles der letzten 24 Stunden, dann eine pro Stunde für eine Woche, dann eine pro Tag.",
+    "Jedes Speichern wird aufbewahrt: alles der letzten 24 Stunden, dann eine pro Stunde für eine Woche, dann eine pro Tag für 90 Tage.",
   "history.part": "Teil",
   "history.version": "Version {n}",
   "history.current": "Aktuell",
@@ -28,4 +28,8 @@ export const versionHistoryDe = {
   "history.bigRemoval":
     "Diese Änderung entfernt {removed} der {total} Stationen, Gleise und Weichen der Bahn. Sie wird erst gespeichert, wenn Sie wählen.",
   "history.saveAnyway": "Trotzdem speichern",
+  "history.deleteOlder": "Ältere Versionen löschen",
+  "history.deleteOlderAsk":
+    "Alle Versionen außer der aktuellen löschen? Das kann nicht rückgängig gemacht werden.",
+  "history.deletedOlder": "{n} ältere Versionen wurden gelöscht.",
 } satisfies VersionHistoryMessages;

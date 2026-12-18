@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryPt = {
   "history.title": "Histórico de versões",
   "history.kept":
-    "Cada gravação é mantida: todas das últimas 24 horas, depois uma por hora durante uma semana e depois uma por dia.",
+    "Cada gravação é mantida: todas das últimas 24 horas, depois uma por hora durante uma semana e depois uma por dia durante 90 dias.",
   "history.part": "Parte",
   "history.version": "Versão {n}",
   "history.current": "Atual",
@@ -27,4 +27,7 @@ export const versionHistoryPt = {
   "history.bigRemoval":
     "Esta alteração remove {removed} das {total} estações, vias e aparelhos de mudança de via da ferrovia. Só é gravada quando escolher.",
   "history.saveAnyway": "Gravar mesmo assim",
+  "history.deleteOlder": "Excluir versões antigas",
+  "history.deleteOlderAsk": "Excluir todas as versões, exceto a atual? Isso não pode ser desfeito.",
+  "history.deletedOlder": "{n} versões antigas foram excluídas.",
 } satisfies VersionHistoryMessages;

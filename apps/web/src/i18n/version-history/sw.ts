@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistorySw = {
   "history.title": "Historia ya matoleo",
   "history.kept":
-    "Kila uhifadhi huhifadhiwa: yote ya saa 24 zilizopita, kisha moja kwa kila saa kwa wiki moja, kisha moja kwa kila siku.",
+    "Kila uhifadhi huhifadhiwa: yote ya saa 24 zilizopita, kisha moja kwa kila saa kwa wiki moja, kisha moja kwa kila siku kwa siku 90.",
   "history.part": "Sehemu",
   "history.version": "Toleo {n}",
   "history.current": "La sasa",
@@ -27,4 +27,7 @@ export const versionHistorySw = {
   "history.bigRemoval":
     "Badiliko hili linaondoa {removed} kati ya vituo, njia na swichi {total} za reli. Halihifadhiwi hadi uchague.",
   "history.saveAnyway": "Hifadhi hata hivyo",
+  "history.deleteOlder": "Futa matoleo ya zamani",
+  "history.deleteOlderAsk": "Futa matoleo yote isipokuwa la sasa? Hili haliwezi kutenduliwa.",
+  "history.deletedOlder": "Matoleo ya zamani {n} yamefutwa.",
 } satisfies VersionHistoryMessages;

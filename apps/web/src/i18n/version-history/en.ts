@@ -6,7 +6,7 @@
 export const versionHistoryEn = {
   "history.title": "Version history",
   "history.kept":
-    "Every save is kept: all of the last 24 hours, then one an hour for a week, then one a day.",
+    "Every save is kept: all of the last 24 hours, then one an hour for a week, then one a day for 90 days.",
   "history.part": "Part",
   "history.version": "Version {n}",
   "history.current": "Current",
@@ -29,6 +29,9 @@ export const versionHistoryEn = {
   "history.bigRemoval":
     "This change removes {removed} of the railway's {total} stations, tracks and switches. It is not saved until you choose.",
   "history.saveAnyway": "Save anyway",
+  "history.deleteOlder": "Delete older versions",
+  "history.deleteOlderAsk": "Delete every version except the current one? This cannot be undone.",
+  "history.deletedOlder": "{n} older versions were deleted.",
 };
 
 /** A language's version history messages: every key of the English ones. */

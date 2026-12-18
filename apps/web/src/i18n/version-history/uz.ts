@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryUz = {
   "history.title": "Versiyalar tarixi",
   "history.kept":
-    "Har bir saqlash saqlanadi: oxirgi 24 soatdagilarning barchasi, so‘ng bir hafta davomida soatiga bittadan, keyin kuniga bittadan.",
+    "Har bir saqlash saqlanadi: oxirgi 24 soatdagilarning barchasi, so‘ng bir hafta davomida soatiga bittadan, keyin 90 kun davomida kuniga bittadan.",
   "history.part": "Qism",
   "history.version": "{n}-versiya",
   "history.current": "Joriy",
@@ -28,4 +28,7 @@ export const versionHistoryUz = {
   "history.bigRemoval":
     "Bu o‘zgarish temir yo‘lning {total} ta stansiya, yo‘l va strelkasidan {removed} tasini olib tashlaydi. Siz tanlamaguningizcha saqlanmaydi.",
   "history.saveAnyway": "Baribir saqlash",
+  "history.deleteOlder": "Eski versiyalarni o‘chirish",
+  "history.deleteOlderAsk": "Joriydan boshqa barcha versiyalar o‘chirilsinmi? Buni bekor qilib bo‘lmaydi.",
+  "history.deletedOlder": "{n} ta eski versiya o‘chirildi.",
 } satisfies VersionHistoryMessages;

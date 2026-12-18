@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryRu = {
   "history.title": "История версий",
   "history.kept":
-    "Каждое сохранение хранится: все за последние 24 часа, затем по одному в час в течение недели, затем по одному в день.",
+    "Каждое сохранение хранится: все за последние 24 часа, затем по одному в час в течение недели, затем по одному в день в течение 90 дней.",
   "history.part": "Часть",
   "history.version": "Версия {n}",
   "history.current": "Текущая",
@@ -27,4 +27,7 @@ export const versionHistoryRu = {
   "history.bigRemoval":
     "Это изменение удаляет {removed} из {total} станций, путей и стрелок железной дороги. Оно не сохранится, пока вы не выберете.",
   "history.saveAnyway": "Всё равно сохранить",
+  "history.deleteOlder": "Удалить старые версии",
+  "history.deleteOlderAsk": "Удалить все версии, кроме текущей? Это нельзя отменить.",
+  "history.deletedOlder": "Удалено старых версий: {n}.",
 } satisfies VersionHistoryMessages;

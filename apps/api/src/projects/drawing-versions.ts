@@ -12,6 +12,8 @@ import { projectTrack } from "../agents/project-track";
 export const KEEP_ALL_HOURS = 24;
 /** Older than KEEP_ALL_HOURS and newer than this, the last version of each hour is kept, days. */
 export const KEEP_HOURLY_DAYS = 7;
+/** Versions older than this are not kept at all (the part's current version always is), days. */
+export const KEEP_DAYS = 90;
 /** At most this many versions are listed at once (the next ones with `before`). */
 export const MAX_VERSIONS_LISTED = 200;
 
@@ -130,7 +132,9 @@ export async function keepVersion(
 
 /**
  * Purpose: thin a part's older versions: every version of the last KEEP_ALL_HOURS hours stays; older ones, the last
- * of each hour up to KEEP_HOURLY_DAYS days back, then the last of each day. `keep` (the current version) always stays.
+ * of each hour up to KEEP_HOURLY_DAYS days back, then the last of each day up to KEEP_DAYS days back; older ones go.
+ * `keep` (the current version) always stays, and so does the version before it, however old, so the save that
+ * replaced a part left alone for months can still be undone.
  * Side effects: deletes the other `project.drawing_version` rows of the part.
  */
 export async function thinVersions(
@@ -143,13 +147,16 @@ export async function thinVersions(
     DELETE FROM project.drawing_version v
     WHERE v.project_id = ${projectId}::uuid AND v.kind = ${kind} AND v.version <> ${keep}
       AND v.saved_at < now() - make_interval(hours => ${KEEP_ALL_HOURS})
-      AND EXISTS (
+      AND ((v.saved_at < now() - make_interval(days => ${KEEP_DAYS}) AND EXISTS (
+        SELECT 1 FROM project.drawing_version x
+        WHERE x.project_id = v.project_id AND x.kind = v.kind AND x.version > v.version AND x.version <> ${keep}
+      )) OR EXISTS (
         SELECT 1 FROM project.drawing_version w
         WHERE w.project_id = v.project_id AND w.kind = v.kind AND w.version > v.version
           AND w.saved_at < now() - make_interval(hours => ${KEEP_ALL_HOURS})
           AND date_trunc(CASE WHEN v.saved_at >= now() - make_interval(days => ${KEEP_HOURLY_DAYS}) THEN 'hour' ELSE 'day' END, w.saved_at)
             = date_trunc(CASE WHEN v.saved_at >= now() - make_interval(days => ${KEEP_HOURLY_DAYS}) THEN 'hour' ELSE 'day' END, v.saved_at)
-      )`.execute(tx);
+      ))`.execute(tx);
 }
 
 /** Purpose: the highest version a part ever had in its history (0: none), so a part saved again after it was taken away goes on counting. */
@@ -178,4 +185,39 @@ export async function hasVersion(
     .where("version", "=", version)
     .executeTakeFirst();
   return r !== undefined;
+}
+
+/** Versions deleted in one statement by the upkeep. */
+const EXPIRE_BATCH = 1000;
+
+/**
+ * Purpose: delete the versions older than KEEP_DAYS of every project's parts, a batch at a time, keeping each
+ * part's current version and its newest one (a part taken away keeps its last state, and its version numbers go on
+ * from it). thinVersions does the same for one part when it is saved; this reaches parts nobody saves any more.
+ * Output: how many were deleted.
+ */
+export async function deleteExpiredVersions(db: Database, days = KEEP_DAYS): Promise<number> {
+  let total = 0;
+  for (;;) {
+    const { rows } = await sql<{ n: number }>`
+      WITH gone AS (
+        DELETE FROM project.drawing_version
+        WHERE (project_id, kind, version) IN (
+          SELECT v.project_id, v.kind, v.version FROM project.drawing_version v
+          LEFT JOIN project.drawing d ON d.project_id = v.project_id AND d.kind = v.kind
+          WHERE v.saved_at < now() - make_interval(days => ${days})
+            AND (d.version IS NULL OR d.version <> v.version)
+            AND EXISTS (
+              SELECT 1 FROM project.drawing_version x
+              WHERE x.project_id = v.project_id AND x.kind = v.kind AND x.version > v.version
+            )
+          LIMIT ${EXPIRE_BATCH}
+        )
+        RETURNING 1
+      )
+      SELECT count(*)::int AS n FROM gone`.execute(db);
+    const n = Number(rows[0]?.n ?? 0);
+    total += n;
+    if (n < EXPIRE_BATCH) return total;
+  }
 }

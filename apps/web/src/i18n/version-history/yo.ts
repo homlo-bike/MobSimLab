@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryYo = {
   "history.title": "Ìtàn ẹ̀yà",
   "history.kept":
-    "A ń tọ́jú gbogbo ìfipamọ́: gbogbo ti wákàtí 24 tó kọjá, lẹ́yìn náà ọ̀kan ní wákàtí kọ̀ọ̀kan fún ọ̀sẹ̀ kan, lẹ́yìn náà ọ̀kan lójoojúmọ́.",
+    "A ń tọ́jú gbogbo ìfipamọ́: gbogbo ti wákàtí 24 tó kọjá, lẹ́yìn náà ọ̀kan ní wákàtí kọ̀ọ̀kan fún ọ̀sẹ̀ kan, lẹ́yìn náà ọ̀kan lójoojúmọ́ fún ọjọ́ 90.",
   "history.part": "Apá",
   "history.version": "Ẹ̀yà {n}",
   "history.current": "Lọ́wọ́lọ́wọ́",
@@ -27,4 +27,7 @@ export const versionHistoryYo = {
   "history.bigRemoval":
     "Àyípadà yìí yọ {removed} kúrò nínú àwọn ibùdókọ̀, ọ̀nà àti ìyípadà ọ̀nà {total} ti ọkọ̀ ojú irin. A kò ní fi pamọ́ títí o fi yàn.",
   "history.saveAnyway": "Fi pamọ́ bó ti wù kó rí",
+  "history.deleteOlder": "Pa àwọn ẹ̀yà àtijọ́ rẹ́",
+  "history.deleteOlderAsk": "Pa gbogbo ẹ̀yà rẹ́ àfi ti lọ́wọ́lọ́wọ́? A kò lè yí èyí padà.",
+  "history.deletedOlder": "A ti pa ẹ̀yà àtijọ́ {n} rẹ́.",
 } satisfies VersionHistoryMessages;

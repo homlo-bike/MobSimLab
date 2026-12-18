@@ -1,4 +1,4 @@
-import { get } from "../session/api";
+import { get, send } from "../session/api";
 import { withApiMsg } from "../i18n/engine";
 import { type Drawing, DrawingConflict, type DrawingKind, DrawingSaveError } from "./drawings";
 
@@ -31,6 +31,8 @@ export interface DrawingVersions {
   versions: DrawingVersion[];
   /** There are older versions: ask again with `before`. */
   more: boolean;
+  /** The caller may delete the part's older versions (Owners). */
+  canDeleteOlder?: boolean;
 }
 
 const path = (projectId: string, kind: DrawingKind) =>
@@ -89,4 +91,13 @@ export async function restoreVersion(
     throw withApiMsg(new DrawingSaveError(msg ?? `restore failed: ${res.status}`, false), body);
   }
   return body.drawing;
+}
+
+/** Purpose: delete every kept version of a part except its current one (Owners). Output: how many were deleted. */
+export async function deleteOlderVersions(
+  csrf: string,
+  projectId: string,
+  kind: DrawingKind,
+): Promise<number> {
+  return (await send<{ deleted: number }>("DELETE", path(projectId, kind), csrf)).deleted;
 }

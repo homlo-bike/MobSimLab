@@ -41,8 +41,12 @@ const list = (current: number): DrawingVersions => ({
   ],
 });
 
-function setup(restore = vi.fn(async () => ({ version: 4 }))) {
-  const api = { versions: vi.fn(async () => list(3)), restoreVersion: restore };
+function setup(restore = vi.fn(async () => ({ version: 4 })), owner = false) {
+  const api = {
+    versions: vi.fn(async () => ({ ...list(3), canDeleteOlder: owner })),
+    restoreVersion: restore,
+    deleteOlderVersions: vi.fn(async () => 2),
+  };
   const drawings = { status: "saved", flush: vi.fn(), versionOf: vi.fn(() => 3), remoteSaved: vi.fn() };
   const onPreview = vi.fn();
   render(
@@ -57,6 +61,29 @@ function setup(restore = vi.fn(async () => ({ version: 4 }))) {
   );
   return { api, drawings, onPreview, restore };
 }
+
+describe("deleting older versions", () => {
+  it("is offered to Owners only", async () => {
+    setup();
+    await screen.findByText("Version 3");
+    expect(screen.queryByRole("button", { name: "Delete older versions" })).toBeNull();
+  });
+
+  it("asks first, then deletes every version but the current one", async () => {
+    const { api } = setup(undefined, true);
+    await screen.findByText("Version 3");
+    fireEvent.click(screen.getByRole("button", { name: "Delete older versions" }));
+    expect(api.deleteOlderVersions).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(api.deleteOlderVersions).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Delete older versions" }));
+    screen.getByRole("alertdialog");
+    fireEvent.click(screen.getAllByRole("button", { name: "Delete older versions" }).at(-1)!);
+    await screen.findByText("2 older versions were deleted.");
+    expect(api.deleteOlderVersions).toHaveBeenCalledWith("p1", "railway");
+    await waitFor(() => expect(api.versions).toHaveBeenCalledTimes(2));
+  });
+});
 
 describe("version history panel", () => {
   it("lists versions newest first with who saved them and the change in tracks and km", async () => {
