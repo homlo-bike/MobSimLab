@@ -95,7 +95,7 @@ export function publishedLinePaths(
  * Purpose: the map lines of a line's published stretches over the build (stretches of missing tracks left out):
  * on a double track along the line of track the trains use, else along the centre line.
  */
-export function stretchLines(stretches: readonly Stretch[], view: RailView): LonLat[][] {
+export function stretchLines(stretches: readonly Stretch[], view: Pick<RailView, "tracks">): LonLat[][] {
   const built = new Map(view.tracks.map((t) => [t.id, t]));
   return stretches.flatMap(([track, from, to, side]) => {
     const t = built.get(track);

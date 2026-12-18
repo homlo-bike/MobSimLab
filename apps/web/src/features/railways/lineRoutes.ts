@@ -20,7 +20,7 @@ interface Edge {
 }
 
 /** Purpose: the track graph of a drawing over its build: nodes are stations, switches and free ends. */
-function graph(doc: Network, view: RailView): Map<string, Edge[]> {
+function graph(doc: Network, view: Pick<RailView, "tracks">): Map<string, Edge[]> {
   const edges = new Map<string, Edge[]>();
   const link = (a: string, b: string, path: LonLat[], length: number) => {
     if (path.length < 2) return;
@@ -98,7 +98,7 @@ function shortest(edges: Map<string, Edge[]>, from: string, to: string): LonLat[
  */
 export function lineRoutes(
   doc: Network | null | undefined,
-  view: RailView | null | undefined,
+  view: Pick<RailView, "stations" | "tracks"> | null | undefined,
   published?: LinePaths | null,
 ): Map<string, LonLat[][]> {
   const out = new Map<string, LonLat[][]>();

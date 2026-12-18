@@ -182,6 +182,7 @@ export class CachedDesigner<D extends Designer> {
 /** The engine calls a railway is built and planned with away from the page (railBuild.worker.ts). */
 export type AwayCall =
   | { method: "build"; args: [doc: string, draft: number] }
+  | { method: "build_pins"; args: [doc: string] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "missing_terrain_tiles"; args: [] }
   | { method: "publish_lines"; args: [lines: string, serviceId: string] }
@@ -269,6 +270,20 @@ export class CachedDesignerAway {
     const out = await this.run(call);
     this.built = key;
     remember(key, out);
+    return out;
+  }
+
+  /**
+   * Purpose: the stations and the tracks' lines of a quick build of the document, as JSON text (see
+   * `pinsOf` in railBuild.worker.ts): what the pinned layers draw. Not kept, and not a build the engine's other
+   * answers are worked out on.
+   */
+  async buildPins(doc: string): Promise<string> {
+    await this.catchUp();
+    const out = await this.run({ method: "build_pins", args: [doc] });
+    // The engine now holds this build: the last full build is sent again before anything asked of it.
+    this.topo = null;
+    if (this.lastBuild) this.behind.push(this.lastBuild);
     return out;
   }
 

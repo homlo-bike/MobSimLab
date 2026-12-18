@@ -132,7 +132,10 @@ export function projectElements(c: ProjectContent): Element[] {
  * points, street setups and regions. Rail service lines follow the route the published timetable picked, else
  * the drawn tracks from station to station (lineRoutes.ts), straight only between stations no track joins.
  */
-export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record<PinnedLayer, Feature[]> {
+export function pinnedFeatures(
+  c: ProjectContent,
+  view: Pick<RailView, "stations" | "tracks"> | null,
+): Record<PinnedLayer, Feature[]> {
   const routes = lineRoutes(c.railway, view, c.railPaths);
   // Lines that share a track side by side (map/sideBySide): one feature per line and slot.
   const runs = sideBySide(
@@ -185,8 +188,19 @@ export function pinnedFeatures(c: ProjectContent, view: RailView | null): Record
 
 /** What the pinned layers need of the rail engine. */
 export interface PinEngine {
-  build(doc: Network): Promise<RailView>;
+  /** The built stations, and each track's id, length, centre line and lines of track. */
+  build(doc: Network): Promise<Pick<RailView, "stations" | "tracks">>;
   dispose(): void;
+}
+
+/**
+ * Purpose: the engine the pinned layers are built on: a quick build away from the page that sends back only the
+ * stations and the tracks' lines. The full build sent back the whole view (tens of MB on a national network) after
+ * every edit and checked the whole network once more, only for these layers (Syria, 18 Dec).
+ */
+async function loadPinEngine(): Promise<PinEngine> {
+  const e = await loadRailEngineAway();
+  return { build: (doc) => e.buildPins(doc), dispose: () => e.dispose() };
 }
 
 /** Wait after the railway last changed before it is built again for the pinned layers. */
@@ -201,7 +215,7 @@ export function PinnedLayers({
   map,
   pinned,
   content,
-  loadRail = loadRailEngineAway,
+  loadRail = loadPinEngine,
 }: {
   map: MapLibreMap | null;
   pinned: ReadonlySet<PinnedLayer>;
@@ -211,7 +225,7 @@ export function PinnedLayers({
 }) {
   const needRail = pinned.has("stations") || pinned.has("serviceLines");
   const railway = content.railway;
-  const [view, setView] = useState<RailView | null>(null);
+  const [view, setView] = useState<Pick<RailView, "stations" | "tracks"> | null>(null);
   // One engine for as long as the layers are shown: starting one for each change cost a second on a large railway.
   const engine = useRef<{
     load: () => Promise<PinEngine>;

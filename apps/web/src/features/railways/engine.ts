@@ -275,6 +275,8 @@ function stationNames(topology: string): Map<string, string> {
 /** A railway engine in a Web Worker, for building with terrain and planning a day's service (railAway.ts). */
 export interface RailEngineAway {
   build(doc: unknown): Promise<RailView>;
+  /** The stations and the tracks' lines of a quick build (no checks, layers or terrain): what pinned layers draw. */
+  buildPins(doc: unknown): Promise<Pick<RailView, "stations" | "tracks">>;
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
@@ -360,6 +362,8 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   const planning = new Map<string, Promise<ServicePublication>>();
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
+    buildPins: async (doc) =>
+      JSON.parse(await c.buildPins(JSON.stringify(doc))) as Pick<RailView, "stations" | "tracks">,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),

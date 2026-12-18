@@ -128,6 +128,7 @@ describe("an engine in a worker", () => {
     const run = async (c: AwayCall) => {
       await Promise.resolve();
       if (c.method === "build") return d.build(...c.args);
+      if (c.method === "build_pins") return `pins ${d.build(c.args[0], 0)}`;
       if (c.method === "publish_lines") return d.publish_lines(...c.args);
       if (c.method === "publish_lines_with") return d.publish_lines_with(...c.args);
       if (c.method === "missing_terrain_tiles") return d.missing_terrain_tiles();
@@ -155,6 +156,17 @@ describe("an engine in a worker", () => {
     const two = away();
     expect(await buildAway(new CachedDesignerAway(two.run))).toEqual(a);
     expect(two.calls).toEqual([]);
+  });
+
+  it("builds the pinned layers' part of another railway without losing its own last build", async () => {
+    const one = away();
+    const c = new CachedDesignerAway(one.run);
+    await c.build("doc", 0);
+    const topology = await c.topology();
+    expect(await c.buildPins("other")).toBe(`pins ${JSON.stringify({ built: "|other|0" })}`);
+    // Asked of the last build, the engine is told that build again first.
+    expect(await c.topology()).toBe(topology);
+    expect(one.calls).toEqual(["build doc", "topology", "build other", "build doc", "topology"]);
   });
 
   it("tells an engine started again the tiles and the build before the next call (B108)", async () => {
