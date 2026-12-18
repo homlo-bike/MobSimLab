@@ -3,7 +3,8 @@
 #   1. fetch the commit to run (default: the latest main) and work out its version with git describe
 #   2. build the image from exactly that commit, with its version and commit stamped in (skipped when that image
 #      already exists)
-#   3. back up the database (pg_dump, checked that it can be read back)
+#   3. apply the database settings that compose.yaml starts PostgreSQL with (no restart), then back up the database
+#      (pg_dump, checked that it can be read back)
 #   4. switch the mobsimlab container to the new image and keep that choice in .env (MOBSIMLAB_IMAGE), so a later
 #      `docker compose up -d` stays on it
 #   5. wait until it is healthy and check that it runs the new commit and reports the right version
@@ -125,14 +126,22 @@ main() {
   check_build_info "$(docker run --rm --entrypoint cat "$image" /app/api/build-info.json)" "$described" \
     || fail "$image does not carry build $described"
 
+  step "Applying the database's settings"
+  # The settings compose.yaml starts PostgreSQL with, for a database container started before they were there
+  # (this script never restarts it). Each takes effect at once, without a restart.
+  apply_db_settings || fail "the database's settings could not be applied"
+
   step "Backing up the database"
   mkdir -p "$backup_dir"
   local backup="$backup_dir/mobsimlab-before-$name-$short-$stamp.dump"
   local old_umask; old_umask="$(umask)"; umask 077
   # A table locked by something else (a migration under way) stops the backup after two minutes with a reason,
   # instead of waiting for the lock without end.
-  run_timeout "$backup_minutes" docker compose exec -T postgres \
-    sh -c 'pg_dump -U "$POSTGRES_USER" --lock-wait-timeout=120s -Fc mobsimlab' > "$backup.partial" \
+  # pg_dump runs under its own limit in the database container: stopping only `docker compose exec` here would
+  # leave it running there, holding its locks.
+  run_timeout "$((backup_minutes + 2))" docker compose exec -T postgres \
+    sh -c "timeout -s KILL $((backup_minutes * 60)) pg_dump -U \"\$POSTGRES_USER\" --lock-wait-timeout=120s -Fc mobsimlab" \
+    > "$backup.partial" \
     || fail "the database backup failed or took longer than $backup_minutes min (a table may be locked: see above)"
   umask "$old_umask"
   [ -s "$backup.partial" ] || fail "the database backup is empty"
@@ -203,6 +212,25 @@ roll_back() {
   else
     echo "MobSimLab did not come back on $PREV_IMAGE either: see docker compose logs mobsimlab." >&2
   fi
+}
+
+# A statement whose client has gone stops within 10 s and lets go of its locks; a dropped network is noticed within
+# about two minutes; a transaction left open and unused for half an hour is ended (compose.yaml says why).
+DB_SETTINGS=(
+  "client_connection_check_interval=10s"
+  "tcp_keepalives_idle=60"
+  "tcp_keepalives_interval=10"
+  "tcp_keepalives_count=6"
+  "idle_in_transaction_session_timeout=30min"
+)
+
+apply_db_settings() {
+  local kv
+  # One statement per line on standard input: ALTER SYSTEM may not run inside the one transaction of psql -c.
+  for kv in "${DB_SETTINGS[@]}"; do printf "ALTER SYSTEM SET %s = '%s';\n" "${kv%%=*}" "${kv#*=}"; done \
+    | { cat; echo "SELECT pg_reload_conf();"; } \
+    | run_timeout 2 docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -q -U "$POSTGRES_USER" -d postgres' \
+    > /dev/null
 }
 
 retry() {
