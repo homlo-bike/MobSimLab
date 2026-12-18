@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} には交差点の両側にそれぞれ {length} の直線が必要です。曲線を交差点から離してください。",
   "rail.slip.not_a_slip": "{element} はカタログのスリップではありません。",
   "rail.slip.one_system": "{slip} は 1 つの鉄道システムの線路同士を接続するものです。ここでは {mode} が {other} と交差しています。",
+  "rail.slip.one_gauge": "{slip} は同じ軌間の線路同士を接続するものです。ここでは {gauge} mm が {other_gauge} mm と交差しています。",
   "rail.slip.single": "シングルスリップ",
   "rail.slip.single_tracks": "{slip} は 2 本の単線を接続します。複線同士が交差する箇所では、代わりに複線分岐か渡り線を使ってください。",
   "rail.slip.turn_between": "{what}（{slip}）：ここでは列車が 2 本の線路の間で転線することもできます。",

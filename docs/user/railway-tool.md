@@ -35,7 +35,8 @@ One drawing can hold several railway systems, for example a tram line crossing a
 - The mode at the top of the panel is the mode for **new** stations and tracks. Changing it does not change what is already drawn.
 - Select a station or track to see or change its **railway system**. Each system keeps its own gauge, track spacing, radii, switches, electrification and train length.
 - A track drawn from a station or switch takes that system automatically.
-- Joining a track to a station or switch of another system gives a warning. If the gauges differ, it is an error.
+- Commuter, regional, intercity (long-distance) and high-speed rail are one main-line system, and tram and light rail are one system. Within a system the mode only sets the design rules of each track and station: an intercity main line can have a turnout to a regional branch, or continue as a commuter track, with no warning, and trains of every mode run through. Metro is a system of its own.
+- Joining a track to a station or switch of another system (for example a tram track to a main line, or a metro track to a regional one) gives a warning. If the gauges differ, it is an error, also within one system.
 - Where two systems cross on the same level, they share one diamond crossing. The sleepers of both are under the rails of both. Only one train at a time may be on the crossing, from either line.
 - A flat crossing with a high-speed line is an error. Different gauges, and overhead lines of different supply systems, give a warning, because they need special trackwork and an insulated wire crossing.
 
@@ -238,7 +239,7 @@ Click a track's name to select it and change it as you see fit. **Checked** keep
 
 ### Split, join and make two single tracks
 
-The **Split or join track** tool (key **K**) splits the track you click, selected or not, on a straight and level stretch at least 5 m from curves, switches, single-track stretches and the track's ends. A click on a curve, a ramp or near a switch splits at the nearest place within 300 m where it can, and the message says how far from the click; where there is none, the reason shows next to the click. Bridges, viaducts and tunnels set on the track are cut at the split. The two parts stay connected, so trains still run through. Switches, signals, accepted findings, yards and the vertical profile move with the part they lie on. Click where two tracks meet end to end to join them again; both need the same number of tracks and the same mode. Tracks of different modes that meet end to end get the same warning as a track joining a station or switch of another railway system.
+The **Split or join track** tool (key **K**) splits the track you click, selected or not, on a straight and level stretch at least 5 m from curves, switches, single-track stretches and the track's ends. A click on a curve, a ramp or near a switch splits at the nearest place within 300 m where it can, and the message says how far from the click; where there is none, the reason shows next to the click. Bridges, viaducts and tunnels set on the track are cut at the split. The two parts stay connected, so trains still run through. Switches, signals, accepted findings, yards and the vertical profile move with the part they lie on. Click where two tracks meet end to end to join them again; both need the same number of tracks and the same mode. Tracks of different railway systems that meet end to end get the same warning as a track joining a station or switch of another railway system; tracks of different modes of one system (intercity and regional) meet without a warning.
 
 A double track's inspector has **Make two single tracks**: each line of the double track becomes a single track of its own, with its own curves, so they can be moved apart.
 

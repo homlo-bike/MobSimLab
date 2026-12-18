@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} precisa de via reta ao longo de {length} de cada lado do cruzamento. Afaste as curvas.",
   "rail.slip.not_a_slip": "{element} não é uma travessia do catálogo.",
   "rail.slip.one_system": "{slip} liga vias de um mesmo sistema ferroviário; aqui {mode} cruza {other}.",
+  "rail.slip.one_gauge": "{slip} liga vias de uma mesma bitola; aqui {gauge} mm cruza {other_gauge} mm.",
   "rail.slip.single": "Travessia simples",
   "rail.slip.single_tracks": "{slip} liga duas vias únicas. Onde se cruzam vias duplas, use em vez disso uma bifurcação dupla ou um travessão.",
   "rail.slip.turn_between": "{what} ({slip}): os trens também podem passar aqui de uma via para a outra.",

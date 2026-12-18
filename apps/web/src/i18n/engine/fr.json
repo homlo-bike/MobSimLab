@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} demande une voie en alignement sur {length} de chaque côté de la traversée. Éloignez-en les courbes.",
   "rail.slip.not_a_slip": "{element} n'est pas une traversée-jonction du catalogue.",
   "rail.slip.one_system": "{slip} relie des voies d'un même système ferroviaire ; ici, {mode} croise {other}.",
+  "rail.slip.one_gauge": "{slip} relie des voies d'un même écartement ; ici, {gauge} mm croise {other_gauge} mm.",
   "rail.slip.single": "Traversée-jonction simple",
   "rail.slip.single_tracks": "{slip} relie deux voies uniques. Là où des doubles voies se croisent, utilisez plutôt une bifurcation double ou une communication.",
   "rail.slip.turn_between": "{what} ({slip}) : les trains peuvent aussi passer d'une voie à l'autre ici.",

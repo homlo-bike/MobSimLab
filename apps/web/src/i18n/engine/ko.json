@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip}에는 교차부 양쪽으로 각각 {length}의 직선 선로가 필요합니다. 곡선을 교차부에서 멀리 옮기세요.",
   "rail.slip.not_a_slip": "{element}은(는) 카탈로그의 슬립이 아닙니다.",
   "rail.slip.one_system": "{slip}은(는) 같은 철도 시스템의 선로를 잇습니다. 여기서는 {mode} 선로가 {other} 선로와 교차합니다.",
+  "rail.slip.one_gauge": "{slip}은(는) 같은 궤간의 선로를 잇습니다. 여기서는 {gauge} mm 선로가 {other_gauge} mm 선로와 교차합니다.",
   "rail.slip.single": "단식 슬립",
   "rail.slip.single_tracks": "{slip}은(는) 두 단선을 잇습니다. 복선끼리 교차하는 곳에는 복선 분기점이나 건넘선을 쓰세요.",
   "rail.slip.turn_between": "{what}({slip}): 여기서 열차가 두 선로 사이를 오갈 수도 있습니다.",

@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip}在交叉两侧各需要 {length} 的直线轨道。请将曲线移离交叉。",
   "rail.slip.not_a_slip": "{element} 不是目录中的交分道岔。",
   "rail.slip.one_system": "{slip}连接同一铁路系统的轨道；此处是{mode}与{other}交叉。",
+  "rail.slip.one_gauge": "{slip}连接同一轨距的轨道；此处是{gauge} mm与{other_gauge} mm交叉。",
   "rail.slip.single": "单式交分道岔",
   "rail.slip.single_tracks": "{slip}连接两条单线。双线交叉处请改用双向分岔或渡线。",
   "rail.slip.turn_between": "{what}（{slip}）：列车也可在此处于两条轨道之间转线。",

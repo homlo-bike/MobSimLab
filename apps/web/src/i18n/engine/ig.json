@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} chọrọ ụzọ ígwè kwụ ọtọ maka {length} n'akụkụ ọ bụla nke ngafe ahụ. Bugharịa ngbanwe ndị ahụ pụọ na ya.",
   "rail.slip.not_a_slip": "{element} abụghị ihe ntụgharị ịmị amị na katalọgụ.",
   "rail.slip.one_system": "{slip} na-ejikọ ụzọ ígwè nke otu usoro ụzọ ụgbọ oloko; ebe a {mode} na-agafe {other}.",
+  "rail.slip.one_gauge": "{slip} na-ejikọ ụzọ ígwè nwere otu obosara; ebe a {gauge} mm na-agafe {other_gauge} mm.",
   "rail.slip.single": "Ihe ntụgharị ịmị amị otu",
   "rail.slip.single_tracks": "{slip} na-ejikọ ụzọ ígwè otu abụọ. Ebe ụzọ ígwè abụọ na-agafe, jiri njikọ abụọ ma ọ bụ ngafe kama.",
   "rail.slip.turn_between": "{what} ({slip}): ụgbọ oloko nwekwara ike ịtụgharị n'etiti ụzọ ígwè abụọ ahụ ebe a.",

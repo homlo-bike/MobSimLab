@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} nílò ojú irin títọ́ fún {length} ní ẹ̀gbẹ́ kọ̀ọ̀kan ìkọjá náà. Sún àwọn ìtẹ̀ kúrò lọ́dọ̀ rẹ̀.",
   "rail.slip.not_a_slip": "{element} kì í ṣe ìyípadà nínú ìkọjá nínú àkójọ.",
   "rail.slip.one_system": "{slip} ń so àwọn ojú irin ètò ojú irin kan pọ̀; níbí {mode} ń ré {other} kọjá.",
+  "rail.slip.one_gauge": "{slip} ń so àwọn ojú irin oníbùú kan pọ̀; níbí {gauge} mm ń ré {other_gauge} mm kọjá.",
   "rail.slip.single": "Ìyípadà kan nínú ìkọjá (single slip)",
   "rail.slip.single_tracks": "{slip} ń so ojú irin ẹyọ kan méjì pọ̀. Níbi tí ojú irin méjì-méjì bá ti ré ara wọn kọjá, lo ìsopọ̀ méjì (double junction) tàbí ìkọjá-ọ̀nà dípò rẹ̀.",
   "rail.slip.turn_between": "{what} ({slip}): àwọn ọkọ̀ ojú irin tún lè yí láàrin àwọn ojú irin méjèèjì níbí.",

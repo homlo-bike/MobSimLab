@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} کو کراسنگ کے ہر طرف {length} سیدھی پٹری چاہیے۔ موڑوں کو اس سے دور کریں۔",
   "rail.slip.not_a_slip": "{element} کیٹلاگ میں سلپ نہیں ہے۔",
   "rail.slip.one_system": "{slip} ایک ہی ریلوے نظام کی پٹریوں کو جوڑتا ہے؛ یہاں {mode}، {other} کو کاٹتی ہے۔",
+  "rail.slip.one_gauge": "{slip} ایک ہی گیج کی پٹریوں کو جوڑتا ہے؛ یہاں {gauge} ملی میٹر، {other_gauge} ملی میٹر کو کاٹتی ہے۔",
   "rail.slip.single": "سنگل سلپ",
   "rail.slip.single_tracks": "{slip} دو اکہری پٹریوں کو جوڑتا ہے۔ جہاں دوہری پٹریاں کراس کریں وہاں اس کے بجائے ڈبل جنکشن یا کراس اوور استعمال کریں۔",
   "rail.slip.turn_between": "{what} ({slip}): یہاں ٹرینیں دونوں پٹریوں کے درمیان مڑ بھی سکتی ہیں۔",

@@ -502,6 +502,7 @@
   "rail.slip.needs_straight": "{slip} በመሻገሪያው በእያንዳንዱ ጎን ለ{length} ቀጥታ ሐዲድ ይፈልጋል። ኩርባዎቹን ከእሱ ያርቁ።",
   "rail.slip.not_a_slip": "{element} በካታሎጉ ውስጥ slip አይደለም።",
   "rail.slip.one_system": "{slip} የአንድ የባቡር ስርዓት ሐዲዶችን ያገናኛል፤ እዚህ {mode} {other}ን ይሻገራል።",
+  "rail.slip.one_gauge": "{slip} የአንድ የሐዲድ ስፋት ሐዲዶችን ያገናኛል፤ እዚህ {gauge} ሚሜ {other_gauge} ሚሜን ይሻገራል።",
   "rail.slip.single": "ነጠላ slip",
   "rail.slip.single_tracks": "{slip} ሁለት ነጠላ ሐዲዶችን ያገናኛል። ድርብ ሐዲዶች በሚሻገሩበት በምትኩ ድርብ መጋጠሚያ ወይም መሻገሪያ (crossover) ይጠቀሙ።",
   "rail.slip.turn_between": "{what} ({slip})፡ ባቡሮች እዚህ በሁለቱ ሐዲዶች መካከልም መታጠፍ ይችላሉ።",
