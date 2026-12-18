@@ -3,6 +3,7 @@ import { Dialog } from "../shell/Dialog";
 import { formatDateTime, useI18n } from "../i18n/i18n";
 import { engineErrorText } from "../i18n/engine";
 import { usePartName } from "../agents/AgentChanges";
+import { Ask } from "../shell/Ask";
 import { DrawingConflict, type DrawingKind } from "../projects/drawings";
 import type { DrawingVersion, DrawingVersions, VersionStats } from "../projects/versions";
 
@@ -15,6 +16,7 @@ export interface VersionsApi {
     version: number,
     baseVersion: number | null,
   ): Promise<{ version: number }>;
+  deleteOlderVersions(id: string, kind: DrawingKind): Promise<number>;
 }
 
 /** What the panel needs of the project's drawings. */
@@ -41,7 +43,7 @@ function delta(now: number, before: number | undefined, digits = 0): string {
  * The project's version history (db/migrations/0046_drawing_versions.sql): for a part (the railway first), every
  * kept version, newest first, with when, who (or which agent) and its counts with the change from the version
  * before. A railway version can be previewed on the map; any older version can be restored, which saves it again
- * as a new version, so a restore can be undone the same way.
+ * as a new version, so a restore can be undone the same way. An Owner can delete every version but the current one.
  */
 export function VersionHistory({
   api,
@@ -66,6 +68,7 @@ export function VersionHistory({
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
 
   const load = useCallback(async () => {
     setError(null);
@@ -83,6 +86,7 @@ export function VersionHistory({
   }, [api, projectId, kind]);
   useEffect(() => {
     setData(null);
+    setAsking(false);
     void load();
   }, [load]);
 
@@ -112,6 +116,22 @@ export function VersionHistory({
       await load();
     } catch (e) {
       setError(e instanceof DrawingConflict ? t("history.clash") : engineErrorText(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const deleteOlder = async () => {
+    setAsking(false);
+    setError(null);
+    setStatus(null);
+    setBusy(true);
+    try {
+      const n = await api.deleteOlderVersions(projectId, kind);
+      setStatus(t("history.deletedOlder", { n }));
+      await load();
+    } catch (e) {
+      setError(engineErrorText(e));
     } finally {
       setBusy(false);
     }
@@ -205,6 +225,28 @@ export function VersionHistory({
           {t("history.more")}
         </button>
       )}
+      {data?.canDeleteOlder &&
+        data.versions.some((v) => v.version !== (data.current ?? data.versions[0]?.version)) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+            {asking ? (
+              <Ask
+                text={t("history.deleteOlderAsk")}
+                yes={t("history.deleteOlder")}
+                onYes={() => void deleteOlder()}
+                onNo={() => setAsking(false)}
+              />
+            ) : (
+              <button
+                type="button"
+                className="btn btn-danger"
+                disabled={busy}
+                onClick={() => setAsking(true)}
+              >
+                {t("history.deleteOlder")}
+              </button>
+            )}
+          </div>
+        )}
     </Dialog>
   );
 }

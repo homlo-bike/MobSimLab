@@ -2,6 +2,8 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { AppConfig } from "../src/config/env";
+import { DATABASE, type Database } from "../src/db/database";
+import { deleteExpiredVersions } from "../src/projects/drawing-versions";
 import { createApp, testConfig } from "./support/app";
 import { startDatabase, type TestDatabase } from "./support/database";
 import { cookieValue, signIn, startIdp, type TestIdp } from "./support/idp";
@@ -45,6 +47,7 @@ describe("drawing versions", () => {
       get: (path: string) => request(server).get(path).set("Cookie", b.cookie),
       post: (path: string, body: object = {}) => write(request(server).post(path)).send(body),
       put: (path: string, body: object) => write(request(server).put(path)).send(body),
+      delete: (path: string) => write(request(server).delete(path)),
     };
   };
 
@@ -203,5 +206,70 @@ describe("drawing versions", () => {
     const kept = (await versions(kind)).body.versions.map((v: { version: number }) => v.version);
     expect(kept).toEqual([9, 8, 7, 6, 5, 4, 2]);
     await su.end();
+  });
+
+  it("keeps a daily version for 90 days only, and the background clean-up never takes the current one", async () => {
+    const su = await db.superuser();
+    const own = (await as("alice").post("/api/projects", { name: "Old history", modes: ["bus"] })).body
+      .project.id;
+    const path = `/api/projects/${own}/drawings/street-lines`;
+    const list = async () =>
+      (await as("alice").get(`${path}/versions`)).body.versions.map((v: { version: number }) => v.version);
+    let base: number | null = null;
+    for (let i = 0; i < 3; i++) {
+      const r = await as("alice").put(path, { doc: { lines: [], n: i }, baseVersion: base });
+      base = r.body.drawing.version;
+    }
+    await su.query(
+      `UPDATE project.drawing_version SET saved_at = now() - interval '100 days' - (10 - version) * interval '1 day'
+        WHERE project_id = $1`,
+      [own],
+    );
+    // The clean-up keeps version 3, the current one, though it is older than 90 days.
+    expect(await deleteExpiredVersions(app.get<Database>(DATABASE))).toBeGreaterThanOrEqual(2);
+    expect(await list()).toEqual([3]);
+    // A save keeps the version it replaced, however old, so it can be undone; the next save thins it away.
+    base = (await as("alice").put(path, { doc: { lines: [] }, baseVersion: base })).body.drawing.version;
+    expect(await list()).toEqual([4, 3]);
+    await as("alice").put(path, { doc: { lines: [], n: 5 }, baseVersion: base });
+    expect(await list()).toEqual([5, 4]);
+    // A part taken away keeps its newest version, so its numbers go on from it.
+    await su.query(`DELETE FROM project.drawing WHERE project_id = $1`, [own]);
+    await su.query(
+      `UPDATE project.drawing_version SET saved_at = now() - interval '100 days' WHERE project_id = $1`,
+      [own],
+    );
+    await deleteExpiredVersions(app.get<Database>(DATABASE));
+    const left = await su.query(`SELECT version FROM project.drawing_version WHERE project_id = $1`, [own]);
+    expect(left.rows).toEqual([{ version: 5 }]);
+    await su.end();
+  });
+
+  it("lets Owners alone delete every version but the current one", async () => {
+    await login("carol");
+    await as("alice").post(`/api/projects/${project}/members`, {
+      email: "carol@example.org",
+      role: "editor",
+    });
+    const before = (await versions()).body;
+    expect(before.canDeleteOlder).toBe(true);
+    expect(before.versions.length).toBeGreaterThan(1);
+    const path = `/api/projects/${project}/drawings/railway/versions`;
+    expect((await as("carol").get(path)).body.canDeleteOlder).toBe(false);
+    expect((await as("carol").delete(path)).status).toBe(403);
+    expect((await as("bob").delete(path)).status).toBe(404);
+    const r = await as("alice").delete(path);
+    expect(r.status).toBe(200);
+    expect(r.body.deleted).toBe(before.versions.length - 1);
+    const after = (await versions()).body;
+    expect(after.versions.map((v: { version: number }) => v.version)).toEqual([before.current]);
+    expect((await as("alice").delete(path)).body.deleted).toBe(0);
+    // Saving still works and starts the history again.
+    const saved = await as("alice").put(`/api/projects/${project}/drawings/railway`, {
+      doc: railway(2),
+      baseVersion: before.current,
+    });
+    expect(saved.status).toBe(200);
+    expect((await versions()).body.versions).toHaveLength(2);
   });
 });

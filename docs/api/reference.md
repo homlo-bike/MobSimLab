@@ -2600,7 +2600,7 @@ Answer `200` (application/json): OK.
 
 The kept versions of one drawing, newest first
 
-Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day. Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).
+Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day for 90 days. `canDeleteOlder`: the caller may delete the older versions (an Owner). Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).
 
 Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
 
@@ -2611,6 +2611,21 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 | `before` | query | integer | no |  |
 
 Answer `200` (application/json): OK.
+
+### `DELETE /api/projects/{id}/drawings/{kind}/versions`
+
+Delete the older versions of one drawing
+
+Project Owners. Deletes every kept version but the current one, for good.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+| `kind` | path | string | yes |  |
+
+Answer `200` (application/json): `{ deleted }`, how many versions were deleted.
 
 ### `GET /api/projects/{id}/drawings/{kind}/versions/{version}`
 

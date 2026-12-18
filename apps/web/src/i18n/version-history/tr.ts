@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryTr = {
   "history.title": "Sürüm geçmişi",
   "history.kept":
-    "Her kayıt saklanır: son 24 saatin tümü, sonra bir hafta boyunca saatte bir, sonra günde bir.",
+    "Her kayıt saklanır: son 24 saatin tümü, sonra bir hafta boyunca saatte bir, sonra 90 gün boyunca günde bir.",
   "history.part": "Bölüm",
   "history.version": "Sürüm {n}",
   "history.current": "Güncel",
@@ -27,4 +27,7 @@ export const versionHistoryTr = {
   "history.bigRemoval":
     "Bu değişiklik demiryolunun {total} istasyon, hat ve makasından {removed} tanesini kaldırıyor. Siz seçene kadar kaydedilmez.",
   "history.saveAnyway": "Yine de kaydet",
+  "history.deleteOlder": "Eski sürümleri sil",
+  "history.deleteOlderAsk": "Geçerli sürüm dışındaki tüm sürümler silinsin mi? Bu geri alınamaz.",
+  "history.deletedOlder": "{n} eski sürüm silindi.",
 } satisfies VersionHistoryMessages;

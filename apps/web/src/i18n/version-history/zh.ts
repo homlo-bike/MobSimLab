@@ -3,7 +3,8 @@ import type { VersionHistoryMessages } from "./en";
 /** Version history messages (zh). */
 export const versionHistoryZh = {
   "history.title": "版本历史",
-  "history.kept": "每次保存都会保留：最近 24 小时的全部保留，之后一周内每小时保留一个，再之后每天保留一个。",
+  "history.kept":
+    "每次保存都会保留：最近 24 小时的全部保留，之后一周内每小时保留一个，再之后 90 天内每天保留一个。",
   "history.part": "部分",
   "history.version": "版本 {n}",
   "history.current": "当前",
@@ -26,4 +27,7 @@ export const versionHistoryZh = {
   "history.bigRemoval":
     "此更改删除了铁路 {total} 个车站、轨道和道岔中的 {removed} 个。在您选择之前不会保存。",
   "history.saveAnyway": "仍然保存",
+  "history.deleteOlder": "删除旧版本",
+  "history.deleteOlderAsk": "删除当前版本以外的所有版本？此操作无法撤销。",
+  "history.deletedOlder": "已删除 {n} 个旧版本。",
 } satisfies VersionHistoryMessages;

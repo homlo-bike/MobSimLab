@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryZu = {
   "history.title": "Umlando wezinguqulo",
   "history.kept":
-    "Konke ukulondoloza kuyagcinwa: konke kwamahora angu-24 adlule, bese okukodwa ngehora isonto lonke, bese okukodwa ngosuku.",
+    "Konke ukulondoloza kuyagcinwa: konke kwamahora angu-24 adlule, bese okukodwa ngehora isonto lonke, bese okukodwa ngosuku izinsuku ezingu-90.",
   "history.part": "Ingxenye",
   "history.version": "Inguqulo {n}",
   "history.current": "Yamanje",
@@ -27,4 +27,7 @@ export const versionHistoryZu = {
   "history.bigRemoval":
     "Lolu shintsho lususa {removed} kweziteshi, imizila neziphambuko ezingu-{total} zesitimela. Ngeke lulondolozwe uze ukhethe.",
   "history.saveAnyway": "Londoloza noma kunjalo",
+  "history.deleteOlder": "Susa izinguqulo ezindala",
+  "history.deleteOlderAsk": "Susa zonke izinguqulo ngaphandle kwamanje? Lokhu akunakuhlehliswa.",
+  "history.deletedOlder": "Izinguqulo ezindala ezingu-{n} zisusiwe.",
 } satisfies VersionHistoryMessages;

@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryUk = {
   "history.title": "Історія версій",
   "history.kept":
-    "Кожне збереження зберігається: усі за останні 24 години, потім по одному на годину протягом тижня, потім по одному на день.",
+    "Кожне збереження зберігається: усі за останні 24 години, потім по одному на годину протягом тижня, потім по одному на день протягом 90 днів.",
   "history.part": "Частина",
   "history.version": "Версія {n}",
   "history.current": "Поточна",
@@ -27,4 +27,7 @@ export const versionHistoryUk = {
   "history.bigRemoval":
     "Ця зміна видаляє {removed} з {total} станцій, колій і стрілок залізниці. Її не буде збережено, доки ви не виберете.",
   "history.saveAnyway": "Усе одно зберегти",
+  "history.deleteOlder": "Видалити старі версії",
+  "history.deleteOlderAsk": "Видалити всі версії, крім поточної? Цю дію не можна скасувати.",
+  "history.deletedOlder": "Видалено старих версій: {n}.",
 } satisfies VersionHistoryMessages;

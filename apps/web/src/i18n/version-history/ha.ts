@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryHa = {
   "history.title": "Tarihin sigogi",
   "history.kept":
-    "Ana adana kowace ajiya: duk na awanni 24 da suka wuce, sannan ɗaya a kowace awa har mako guda, sannan ɗaya a kowace rana.",
+    "Ana adana kowace ajiya: duk na awanni 24 da suka wuce, sannan ɗaya a kowace awa har mako guda, sannan ɗaya a kowace rana har kwanaki 90.",
   "history.part": "Sashe",
   "history.version": "Siga ta {n}",
   "history.current": "Na yanzu",
@@ -27,4 +27,7 @@ export const versionHistoryHa = {
   "history.bigRemoval":
     "Wannan canjin yana cire {removed} daga cikin tashoshi, hanyoyi da maɓallan dogo {total}. Ba za a ajiye ba sai ka zaɓa.",
   "history.saveAnyway": "Ajiye duk da haka",
+  "history.deleteOlder": "Share tsofaffin sigogi",
+  "history.deleteOlderAsk": "A share duk sigogi banda na yanzu? Ba za a iya mayar da wannan ba.",
+  "history.deletedOlder": "An share tsofaffin sigogi {n}.",
 } satisfies VersionHistoryMessages;

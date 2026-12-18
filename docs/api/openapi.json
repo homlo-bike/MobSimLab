@@ -7797,7 +7797,7 @@
           "Projects"
         ],
         "summary": "The kept versions of one drawing, newest first",
-        "description": "Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day. Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "description": "Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day for 90 days. `canDeleteOlder`: the caller may delete the older versions (an Owner). Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
         "x-mobsimlab-action": "projects.read",
         "parameters": [
           {
@@ -7852,6 +7852,61 @@
         "security": [
           {
             "session": []
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "Projects_deleteOlderVersions",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Delete the older versions of one drawing",
+        "description": "Project Owners. Deletes every kept version but the current one, for good.\n\nWho may call it: Owners, Admins, Users and Viewers; the project role decides the rest.",
+        "x-mobsimlab-action": "projects.read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "`{ deleted }`, how many versions were deleted.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        },
+        "security": [
+          {
+            "session": [],
+            "csrf": []
           }
         ]
       }

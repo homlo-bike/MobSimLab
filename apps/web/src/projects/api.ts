@@ -1,5 +1,5 @@
 import type { SchematicThumb } from "../features/schematic/thumb";
-import { loadVersionPreview, loadVersions, restoreVersion } from "./versions";
+import { loadVersionPreview, loadVersions, deleteOlderVersions, restoreVersion } from "./versions";
 import { areaEstimator, projectAreaApi } from "../features/area/api";
 import { setPluginRuntime } from "../plugins/code/context";
 import type { PluginLimits } from "../plugins/code/runtime";
@@ -291,6 +291,8 @@ export function projectsApi(csrf: string) {
     versionPreview: (id: string, version: number) => loadVersionPreview(id, version),
     restoreVersion: (id: string, kind: DrawingKind, version: number, baseVersion: number | null) =>
       restoreVersion(csrf, id, kind, version, baseVersion),
+    /** Delete a part's versions except the current one (Owners); resolves to how many were deleted. */
+    deleteOlderVersions: (id: string, kind: DrawingKind) => deleteOlderVersions(csrf, id, kind),
     /** The project's simulation runs on the background worker, saved with the project. */
     runs: (id: string) => projectRuns(id, csrf),
     /** The project's road simulation runs (SUMO) on the background worker, with their replays. */
