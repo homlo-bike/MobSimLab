@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Client, type ClientConfig } from "pg";
-import { migrate, readMigrations } from "../db/migrate";
+import { migrate, migrateBudgetMs, readMigrations } from "../db/migrate";
 import { type RolePasswords, setupDatabase } from "../db/setup";
 import { connectWithRetry } from "./connect";
 import { errorText } from "./error-text";
@@ -17,9 +17,11 @@ const NOT_SET_UP = new Set(["28P01", "28000", "3D000"]);
  * db_admin_password.
  * Side effects: when mobsimlab_migrator cannot sign in to the database (first start, or db_password changed),
  * connects as the superuser with db_admin_password and creates or updates the roles and the database. Then applies
- * pending migrations as mobsimlab_migrator. Exits non-zero on failure.
+ * pending migrations as mobsimlab_migrator, within MOBSIMLAB_MIGRATE_TIMEOUT_S (see migrateBudgetMs). Exits non-zero
+ * on failure.
  */
 async function main(): Promise<void> {
+  const started = Date.now();
   const secrets = process.env.MOBSIMLAB_SECRETS_DIR ?? "/run/secrets";
   // Without a host, pg falls back to localhost, which is never the database in the container.
   const host = process.env.MOBSIMLAB_DB_HOST;
@@ -37,6 +39,9 @@ async function main(): Promise<void> {
     database: dbName,
     user: "mobsimlab_migrator",
     password: passwords.mobsimlab_migrator,
+    // Named, so an operator sees in pg_stat_activity which session is the migration.
+    application_name: "mobsimlab-migrate",
+    keepAlive: true,
   };
   const where = `${dbName} at ${host}:${server.port}`;
 
@@ -51,7 +56,9 @@ async function main(): Promise<void> {
   }
   try {
     const dir = process.env.MOBSIMLAB_MIGRATIONS_DIR ?? "/app/db/migrations";
-    const applied = await migrate(db, readMigrations(dir));
+    const applied = await migrate(db, readMigrations(dir), {
+      deadline: started + migrateBudgetMs(process.env),
+    });
     process.stdout.write(`${JSON.stringify({ level: "info", msg: "migrations applied", applied })}\n`);
   } finally {
     await db.end();
