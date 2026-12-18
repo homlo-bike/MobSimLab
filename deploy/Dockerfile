@@ -166,15 +166,12 @@ RUN groupadd --system --gid 10001 mobsimlab \
  && useradd --system --uid 10001 --gid mobsimlab --home-dir /data --shell /usr/sbin/nologin mobsimlab \
  && mkdir -p /data && chown mobsimlab:mobsimlab /data
 
-# TMPDIR: temporary files (uploads and imports of up to 1 GB, the worker's scratch) go on the data volume. The /tmp
-# tmpfs counts against the container's memory limit, so two large imports at once could get the app killed.
 ENV PATH="/app/venv/bin:/command:${PATH}" \
     NODE_ENV=production \
     MOBSIMLAB_WEB_DIR=/app/web \
     MOBSIMLAB_PORT=8080 \
     MOBSIMLAB_OSM_STYLE_DIR=/app/osm \
     MOBSIMLAB_LOG_DIR=/data/logs \
-    TMPDIR=/data/tmp \
     S6_READ_ONLY_ROOT=1 \
     S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=120000
