@@ -927,6 +927,35 @@ describe("mslab project files", () => {
       expect(rows[k]!.items).toBeGreaterThanOrEqual(1);
     expect(rows.osm).toMatchObject({ bytes: 0, items: 0, at: null });
 
+    // The live tiles' totals are counted once and then kept by the database as pointers come and go (0050).
+    const liveTiles = async () =>
+      (
+        (await as("alice").get(`/api/projects/${source}/mslab/contents`)).body.rows as {
+          id: string;
+          bytes: number;
+          items: number;
+        }[]
+      ).find((r) => r.id === "liveTiles")!;
+    const before = rows.liveTiles!;
+    const su2 = await db.superuser();
+    try {
+      const copy = await su2.query(
+        "INSERT INTO geo.shared_data (kind, key, body) VALUES ('osm', 'streets/14/1/1', $1) RETURNING id",
+        [Buffer.from("12345")],
+      );
+      await su2.query(
+        "INSERT INTO project.data_use (project_id, kind, key, shared_id) VALUES ($1, 'osm', 'streets/14/1/1', $2)",
+        [source, copy.rows[0].id],
+      );
+      expect(await liveTiles()).toMatchObject({ items: before.items + 1, bytes: before.bytes + 5 });
+      await su2.query("DELETE FROM project.data_use WHERE project_id = $1 AND key = 'streets/14/1/1'", [
+        source,
+      ]);
+      expect(await liveTiles()).toMatchObject({ items: before.items, bytes: before.bytes });
+    } finally {
+      await su2.end();
+    }
+
     // Leaving out the results keeps everything else.
     const plain = await as("alice").download(`/api/projects/${source}/mslab?results=false`);
     expect(plain.status).toBe(200);

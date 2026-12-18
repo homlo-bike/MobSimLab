@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -20,6 +21,9 @@ import {
   parseHeadways,
   type Weights,
 } from "./api";
+
+/** How often a run under way is asked for while the live connection pings each change, ms. */
+const LIVE_POLL_MS = 30_000;
 
 const card = "mt-4 rounded-2xl border border-slate-200 bg-white p-4 md:p-6";
 const input = "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm";
@@ -181,11 +185,14 @@ export function LineDesign({
   }, [designs]);
 
   const viewingId = viewing?.id ?? null;
+  // Runs change on the server (simulation.run): the live connection pings each change.
+  const change = useLiveChange("runs");
+  const seenPings = useRef(change.pings);
   const viewingOpen = viewing !== null && isOpen(viewing);
   useEffect(() => {
     if (!designs || !viewingId || !viewingOpen) return;
     let live = true;
-    const timer = setInterval(() => {
+    const read = () => {
       void designs.get(viewingId).then(
         (r) => live && setViewing((v) => (v?.id === r.id ? r : v)),
         () => undefined,
@@ -194,12 +201,18 @@ export function LineDesign({
         (l) => live && setSaved(l),
         () => undefined,
       );
-    }, pollMs);
+    };
+    // A ping of the live connection reads at once; while it is up the timer is only a slow fallback.
+    if (seenPings.current !== change.pings) {
+      seenPings.current = change.pings;
+      read();
+    }
+    const timer = setInterval(read, change.up ? LIVE_POLL_MS : pollMs);
     return () => {
       live = false;
       clearInterval(timer);
     };
-  }, [designs, viewingId, viewingOpen, pollMs]);
+  }, [designs, viewingId, viewingOpen, pollMs, change.pings, change.up]);
 
   const check = useMemo(() => formParams(form), [form]);
 

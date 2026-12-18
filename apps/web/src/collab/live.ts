@@ -142,6 +142,20 @@ function setChangesUp(up: boolean) {
 }
 
 /**
+ * Purpose: call `fn` on each ping of `kind` for the open project, outside React (a loop that waits, say).
+ * Output: a function that stops listening.
+ */
+export function onLiveChange(kind: LiveChangeKind, fn: () => void): () => void {
+  const l = (k: LiveChangeKind | null) => {
+    if (k === kind) fn();
+  };
+  changeListeners.add(l);
+  return () => {
+    changeListeners.delete(l);
+  };
+}
+
+/**
  * Purpose: follow the server's pings that the open project's runs, imports or population layers changed.
  * Output: a count that grows with each ping of `kind` (an effect that depends on it reads again at once), and
  * whether the live connection is up: while it is, the page may ask on its own much less often, as the pings say

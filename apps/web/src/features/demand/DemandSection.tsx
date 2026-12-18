@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
@@ -32,6 +33,9 @@ import { TablePart } from "../tables/sections";
 import { activeZones, type DemandDoc, hexZones, linePoints } from "./zones";
 import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
+
+/** How often a run under way is asked for while the live connection pings each change, ms. */
+const LIVE_POLL_MS = 30_000;
 
 interface Props {
   /** The published network: street lines, rail service lines and plugin lines. */
@@ -263,11 +267,14 @@ export function DemandSection({
     };
   }, [runs]);
   const viewingId = viewing?.id ?? null;
+  // Runs change on the server (simulation.run): the live connection pings each change.
+  const change = useLiveChange("runs");
+  const seenPings = useRef(change.pings);
   const viewingOpen = viewing !== null && isOpen(viewing);
   useEffect(() => {
     if (!runs || !viewingId || !viewingOpen) return;
     let live = true;
-    const timer = setInterval(() => {
+    const read = () => {
       void runs.get(viewingId).then(
         (r) => live && setViewing((v) => (v?.id === r.id ? r : v)),
         () => undefined,
@@ -276,12 +283,18 @@ export function DemandSection({
         (l) => live && setSaved(l),
         () => undefined,
       );
-    }, pollMs);
+    };
+    // A ping of the live connection reads at once; while it is up the timer is only a slow fallback.
+    if (seenPings.current !== change.pings) {
+      seenPings.current = change.pings;
+      read();
+    }
+    const timer = setInterval(read, change.up ? LIVE_POLL_MS : pollMs);
     return () => {
       live = false;
       clearInterval(timer);
     };
-  }, [runs, viewingId, viewingOpen, pollMs]);
+  }, [runs, viewingId, viewingOpen, pollMs, change.pings, change.up]);
 
   const economy = useMemo(() => {
     const gdp = country.gdpPerCapita;
