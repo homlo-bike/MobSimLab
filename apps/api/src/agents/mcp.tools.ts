@@ -36,6 +36,7 @@ import { WasmMissingError } from "./wasm";
 import { HttpException } from "@nestjs/common";
 import { OTHER_PROJECT, type ProposedPart, proposedParts } from "./agent-call";
 import { BUILD_INFO, type BuildInfo } from "../config/build-info";
+import { WAITING_TOOLS, agentToolSlots } from "./tool-slots";
 
 /** Version of the tool set; tool names and schemas are a public contract (ADR-0035 Consequences). */
 export const TOOLS_VERSION = "0.66.0";
@@ -316,6 +317,22 @@ export function buildMcpServer(p: AgentPrincipal, d: ToolDeps): McpServer {
       const s = scopeOf.get(handler);
       if (s) scopeOf.set(guarded, s);
       return inner(...a.slice(0, -1), guarded);
+    };
+  }
+  // Agents take turns (tool-slots.ts), so the pages people have open keep the API's time and connections. A tool
+  // that mostly waits (for runs, for chat messages) does not take a turn.
+  {
+    const inner = server.registerTool.bind(server) as (...a: unknown[]) => unknown;
+    (server as unknown as { registerTool: (...a: unknown[]) => unknown }).registerTool = (
+      ...a: unknown[]
+    ) => {
+      const handler = a[a.length - 1];
+      if (typeof handler !== "function" || WAITING_TOOLS.has(a[0] as string)) return inner(...a);
+      const slotted = (...x: unknown[]) =>
+        agentToolSlots.run(async () => (handler as (...y: unknown[]) => unknown)(...x));
+      const s = scopeOf.get(handler);
+      if (s) scopeOf.set(slotted, s);
+      return inner(...a.slice(0, -1), slotted);
     };
   }
   // One log line per tool call, with the tool, the project it names, who called and how long it took. Outermost,
