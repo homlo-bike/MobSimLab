@@ -3,8 +3,8 @@
  * step of the pointer built the whole network again (Syria: about half a second for 270 tracks), so the track
  * being drawn, a dragged point or a rotated station followed the pointer a few times a second (Homlo, 18 Dec).
  * The part is the tracks and stations that changed, every track that hangs from them (starts or ends at a
- * station that moved, or at a switch on a track that moved), and the tracks those hang from in turn, which
- * place their switches. Built on its own it draws the moved tracks, stations and switches exactly as the whole
+ * station that moved, or at a switch on a track that moved), the tracks those hang from in turn, which place
+ * their switches, and every track at a station a moved track reaches, which shape its walls. Built on its own it draws the moved tracks, stations and switches exactly as the whole
  * network does; the rest of the map stays as the last build drew it, and the whole network is built again once
  * the edit ends.
  */
@@ -104,9 +104,17 @@ export function partOf(doc: Network, changed: { tracks: number[]; stations: numb
     }
   };
   for (const id of moved) need(id);
+  // A station a moved track starts or ends at is drawn with every track there (its end walls open where the
+  // tracks leave): built with all of them, and redrawn.
+  const touched = new Set<number>(changed.stations);
+  for (const id of moved) {
+    const t = tracks.get(id)!;
+    for (const a of [t.start, t.end]) if (a?.type === "station") touched.add(a.station);
+  }
+  for (const st of touched) for (const t of fromStation.get(st) ?? []) need(t.id);
   if (built.size > Math.max(8, doc.tracks.length * MOST)) return null;
-  // Redrawn: the moved tracks, the switches on them and the changed stations.
-  const refs = new Set<number>([...moved, ...changed.stations]);
+  // Redrawn: the moved tracks, the switches on them and the stations they touch.
+  const refs = new Set<number>([...moved, ...touched]);
   // Every switch on a moved track moves with it, also one no built track hangs from.
   for (const s of doc.switches)
     if (moved.has(s.track)) {
