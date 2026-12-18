@@ -20,7 +20,7 @@ function run(d: RailDesigner, call: AwayCall): string {
     case "build_pins":
       return pinsOf(d.build_parts_quick(call.args[0], 0));
     case "build_layers":
-      return layersOf(d.build_parts_quick(call.args[0], 0), call.args[1]);
+      return layersOf(d.build_parts_quick(call.args[0], 0), call.args[1], call.args[2] ?? 0);
     case "add_terrain_tile":
       d.add_terrain_tile(...call.args);
       return "";

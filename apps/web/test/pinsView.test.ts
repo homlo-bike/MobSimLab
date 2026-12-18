@@ -7,7 +7,8 @@ import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import * as railDesign from "../src/wasm/rail-design/rail_design_wasm.js";
 import { readZip } from "../src/features/gtfs/zip";
-import { layersOf, pinsOf } from "../src/features/railways/pinsView";
+import { layersOf, pinsOf, thinLine } from "../src/features/railways/pinsView";
+import { backdropDetail } from "../src/workspace/OtherModesLayer";
 import type { Network, RailView } from "../src/features/railways/types";
 
 const EXAMPLE = resolve(__dirname, "../../../examples/projects/damascus-tram-and-bus-network.mslab");
@@ -67,5 +68,53 @@ describe("what the pinned layers are drawn from", () => {
       expect(full.layers.tracks.features.length).toBeGreaterThan(0);
       for (const n of ["tracks", "platforms", "rails"] as const) expect(light[n]).toEqual(full.layers[n]);
     }
+  });
+
+  it("thins lines for a zoomed-out map to within the tolerance, keeping their ends", () => {
+    // A curve of 1 km radius near Damascus, a point every metre.
+    const [lon0, lat0] = [36.28, 33.51];
+    const kx = 111_195 * Math.cos((lat0 * Math.PI) / 180);
+    const pts = Array.from({ length: 1001 }, (_, i) => {
+      const a = i / 1000;
+      return [lon0 + (1000 * Math.sin(a)) / kx, lat0 + (1000 * (1 - Math.cos(a))) / 111_195];
+    });
+    const thin = thinLine(pts, 5);
+    expect(thin[0]).toEqual(pts[0]);
+    expect(thin.at(-1)).toEqual(pts.at(-1));
+    expect(thin.length).toBeLessThan(40);
+    // Every point of the curve is within 5 m of the thinned line.
+    const xy = (p: number[]) => [(p[0]! - lon0) * kx, (p[1]! - lat0) * 111_195] as const;
+    const dist = (p: number[]) =>
+      Math.min(
+        ...thin.slice(1).map((q, i) => {
+          const [ax, ay] = xy(thin[i]!);
+          const [bx, by] = xy(q);
+          const [px, py] = xy(p);
+          const [dx, dy] = [bx - ax, by - ay];
+          const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
+          return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+        }),
+      );
+    expect(Math.max(...pts.map(dist))).toBeLessThanOrEqual(5.001);
+    expect(thinLine(pts.slice(0, 2), 5)).toEqual(pts.slice(0, 2));
+    expect(thinLine(pts, 0)).toEqual(pts);
+  });
+
+  it("sends thinner tracks for a zoomed-out backdrop, the same features", async () => {
+    const parts = new railDesign.RailDesigner().build_parts_quick(JSON.stringify(await damascus()), 0);
+    const full = JSON.parse(layersOf(parts, '["tracks"]')) as RailView["layers"];
+    const thin = JSON.parse(layersOf(parts, '["tracks"]', 5)) as RailView["layers"];
+    expect(thin.tracks.features.map((f) => f.properties)).toEqual(
+      full.tracks.features.map((f) => f.properties),
+    );
+    const count = (l: RailView["layers"]) =>
+      l.tracks.features.reduce((n, f) => n + (f.geometry.coordinates as unknown[]).length, 0);
+    expect(count(thin)).toBeLessThan(count(full) / 2);
+  });
+
+  it("loads more of the railway's backdrop as the map zooms in", () => {
+    expect(backdropDetail(6)).toEqual({ layers: ["tracks"], toleranceM: 5 });
+    expect(backdropDetail(12)).toEqual({ layers: ["tracks", "platforms"], toleranceM: 0 });
+    expect(backdropDetail(15)).toEqual({ layers: ["tracks", "platforms", "rails"], toleranceM: 0 });
   });
 });
