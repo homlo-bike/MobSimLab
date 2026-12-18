@@ -7,6 +7,7 @@ import type { PinsView } from "./pinsView";
 import type {
   EngineServiceLine,
   FeatureCollection,
+  LayerName,
   LonLat,
   Network,
   PublishOptions,
@@ -278,6 +279,8 @@ export interface RailEngineAway {
   build(doc: unknown): Promise<RailView>;
   /** The stations and the tracks' lines of a quick build (no checks, layers or terrain): what pinned layers draw. */
   buildPins(doc: unknown): Promise<PinsView>;
+  /** Some layers of a quick build (no checks or terrain), by name: what a backdrop draws. */
+  buildLayers(doc: unknown, layers: readonly LayerName[]): Promise<Partial<RailView["layers"]>>;
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
@@ -364,6 +367,10 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
     buildPins: async (doc) => JSON.parse(await c.buildPins(JSON.stringify(doc))) as PinsView,
+    buildLayers: async (doc, layers) =>
+      JSON.parse(await c.buildLayers(JSON.stringify(doc), JSON.stringify(layers))) as Partial<
+        RailView["layers"]
+      >,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
@@ -461,6 +468,46 @@ export async function buildRailView(
       }
     })().finally(() => viewsBuilding.delete(key));
     viewsBuilding.set(key, p);
+  }
+  return p;
+}
+
+/** Light builds under way in a worker, by layers and document: several panels asking at once share one. */
+const layersBuilding = new Map<string, Promise<Partial<RailView["layers"]>>>();
+
+/**
+ * Purpose: some layers of the railway as the engine builds its geometry, for a backdrop that only draws them: a
+ * quick build away from the page that sends back only these layers. A whole build with its checks sent the whole
+ * view (tens of MB for Syria) to the page, which held it for over a second, and the tracks showed 14 s after the
+ * project opened (18 Dec). A given `loadRail` (tests) builds in the page.
+ * Side effects: loads the WebAssembly module; may start and end a worker.
+ */
+export async function buildRailLayers(
+  doc: Network,
+  layers: readonly LayerName[],
+  loadRail: RailEngineLoader = loadRailEngine,
+): Promise<Partial<RailView["layers"]>> {
+  if (loadRail !== loadRailEngine || !canBuildAway()) {
+    const e = await loadRail();
+    try {
+      const v = e.build(doc, null);
+      return Object.fromEntries(layers.filter((n) => v.layers[n]).map((n) => [n, v.layers[n]]));
+    } finally {
+      e.dispose();
+    }
+  }
+  const key = `${JSON.stringify(layers)}\u0000${JSON.stringify(doc)}`;
+  let p = layersBuilding.get(key);
+  if (!p) {
+    p = (async () => {
+      const e = await loadRailEngineAway();
+      try {
+        return await e.buildLayers(doc, layers);
+      } finally {
+        e.dispose();
+      }
+    })().finally(() => layersBuilding.delete(key));
+    layersBuilding.set(key, p);
   }
   return p;
 }
