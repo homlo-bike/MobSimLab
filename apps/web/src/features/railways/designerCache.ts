@@ -183,6 +183,7 @@ export class CachedDesigner<D extends Designer> {
 export type AwayCall =
   | { method: "build"; args: [doc: string, draft: number] }
   | { method: "build_pins"; args: [doc: string] }
+  | { method: "build_layers"; args: [doc: string, layers: string] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "missing_terrain_tiles"; args: [] }
   | { method: "publish_lines"; args: [lines: string, serviceId: string] }
@@ -211,8 +212,8 @@ export class CachedDesignerAway {
   /** Every setting and terrain tile sent, in order, and the last build: what a new engine is told again. */
   private history: AwayCall[] = [];
   private lastBuild: AwayCall | null = null;
-  /** The engine builds the pinned layers only (`buildPins`). */
-  private pinsOnly = false;
+  /** The engine makes light builds only (`light`). */
+  private lightOnly = false;
 
   constructor(
     private readonly run: (call: AwayCall) => Promise<string>,
@@ -278,19 +279,34 @@ export class CachedDesignerAway {
 
   /**
    * Purpose: the stations and the tracks' lines of a quick build of the document, as JSON text (see `pinsOf` in
-   * pinsView.ts): what the pinned layers draw. Kept as other answers are, by the document. An engine either draws
-   * the pinned layers or builds whole views: nothing else is worked out on a pinned build, so an engine that has
-   * done one refuses the other calls, and the other way round.
+   * pinsView.ts): what the pinned layers draw. See `light`.
    */
   buildPins(doc: string): Promise<string> {
+    return this.light(`pins\u0000${doc}`, { method: "build_pins", args: [doc] });
+  }
+
+  /**
+   * Purpose: some layers of a quick build of the document (`layers`: their names as a JSON list), as JSON text
+   * `{ name: FeatureCollection }` (see `layersOf` in pinsView.ts): what a backdrop draws. See `light`.
+   */
+  buildLayers(doc: string, layers: string): Promise<string> {
+    return this.light(`layers\u0000${layers}\u0000${doc}`, { method: "build_layers", args: [doc, layers] });
+  }
+
+  /**
+   * Purpose: a light build's answer (a part of a quick build), kept as other answers are, by its token. An engine
+   * either makes light builds or builds whole views: nothing else is worked out on a light build, so an engine
+   * that has made one refuses the other calls, and the other way round.
+   */
+  private light(token: string, call: AwayCall): Promise<string> {
     if (this.lastBuild)
-      return Promise.reject(new Error("this rail engine builds whole views, not pinned layers"));
-    this.pinsOnly = true;
-    const key = hashText(`${this.inputs}\u0000pins\u0000${doc}`);
+      return Promise.reject(new Error("this rail engine builds whole views, not light builds"));
+    this.lightOnly = true;
+    const key = hashText(`${this.inputs}\u0000${token}`);
     const v = recall(key);
     if (v !== undefined) return Promise.resolve(v);
     const before = this.catchUp();
-    const out = before.then(() => this.run({ method: "build_pins", args: [doc] }));
+    const out = before.then(() => this.run(call));
     // In the engine's order of calls: whatever is asked after this waits for it. Its own failure does not stop
     // them; a failure of the calls before it (settings, tiles) still does.
     this.caught = before.then(() =>
@@ -305,9 +321,9 @@ export class CachedDesignerAway {
     });
   }
 
-  /** Purpose: refuse a call on a whole view on an engine that builds the pinned layers (see `buildPins`). */
+  /** Purpose: refuse a call on a whole view on an engine that makes light builds (see `light`). */
   private wholeViews(): void {
-    if (this.pinsOnly) throw new Error("this rail engine builds pinned layers only");
+    if (this.lightOnly) throw new Error("this rail engine makes light builds only");
   }
 
   private async fromBuild(token: string, call: AwayCall): Promise<string> {

@@ -1,6 +1,7 @@
 /**
- * The part of a railway's build that the pinned layers draw (workspace/PinnedLayers.tsx), cut out where the build
- * runs (railBuild.worker.ts), so only that part crosses to the page.
+ * The parts of a railway's build that the pinned layers (workspace/PinnedLayers.tsx) and the railway's backdrop on
+ * other tools (workspace/OtherModesLayer.tsx) draw, cut out where the build runs (railBuild.worker.ts), so only
+ * those parts cross to the page.
  */
 import type { RailView } from "./types";
 
@@ -32,4 +33,23 @@ export function pinsOf(parts: string[]): string {
       ...(t.lines === undefined ? {} : { lines: t.lines }),
     })),
   });
+}
+
+/**
+ * Purpose: of a quick build in parts, the layers named (a JSON list of names) as JSON text
+ * `{ name: FeatureCollection }`; a layer the build does not have is left out.
+ */
+export function layersOf(parts: string[], names: string): string {
+  const want = new Set(JSON.parse(names) as string[]);
+  const out: string[] = [];
+  for (let i = 2; i + 1 < parts.length; i += 2) {
+    const name = parts[i]!;
+    if (!want.has(name)) continue;
+    // One feature per line (JSON text has no line breaks).
+    const text = parts[i + 1]!;
+    out.push(
+      `${JSON.stringify(name)}:{"type":"FeatureCollection","features":[${text ? text.split("\n").join(",") : ""}]}`,
+    );
+  }
+  return `{${out.join(",")}}`;
 }

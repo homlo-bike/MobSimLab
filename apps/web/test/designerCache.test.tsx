@@ -167,9 +167,9 @@ describe("an engine in a worker", () => {
     expect(await c.buildPins("doc")).toBe(`pins ${JSON.stringify({ built: "|doc|0" })}`);
     expect(one.calls).toEqual(["build doc", "build other"]);
     // Nothing is worked out on a pinned build.
-    await expect(c.topology()).rejects.toThrow(/pinned layers only/);
-    await expect(c.build("doc", 0)).rejects.toThrow(/pinned layers only/);
-    await expect(c.missingTerrainTiles()).rejects.toThrow(/pinned layers only/);
+    await expect(c.topology()).rejects.toThrow(/light builds only/);
+    await expect(c.build("doc", 0)).rejects.toThrow(/light builds only/);
+    await expect(c.missingTerrainTiles()).rejects.toThrow(/light builds only/);
     expect(one.calls).toEqual(["build doc", "build other"]);
     // An engine that builds whole views does not build pinned layers.
     const two = new CachedDesignerAway(away().run);

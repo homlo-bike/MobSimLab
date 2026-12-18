@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import * as railDesign from "../src/wasm/rail-design/rail_design_wasm.js";
 import { readZip } from "../src/features/gtfs/zip";
-import { pinsOf } from "../src/features/railways/pinsView";
+import { layersOf, pinsOf } from "../src/features/railways/pinsView";
 import type { Network, RailView } from "../src/features/railways/types";
 
 const EXAMPLE = resolve(__dirname, "../../../examples/projects/damascus-tram-and-bus-network.mslab");
@@ -49,5 +49,23 @@ describe("what the pinned layers are drawn from", () => {
       pinsOf(new railDesign.RailDesigner().build_parts_quick(JSON.stringify(await damascus()), 0)),
     );
     expect((d as RailView).tracks.some((t) => t.lines?.length === 2)).toBe(true);
+  });
+
+  it("has the full build's tracks, platforms and rails for the backdrop", async () => {
+    const docs = [
+      await damascus(),
+      JSON.parse(railDesign.RailDesigner.sample("regional_rail", 36.28, 33.51)),
+    ];
+    const names = ["tracks", "platforms", "rails", "no_such_layer"];
+    for (const doc of docs) {
+      const text = JSON.stringify(doc);
+      const full = JSON.parse(new railDesign.RailDesigner().build(text, 0)) as RailView;
+      const light = JSON.parse(
+        layersOf(new railDesign.RailDesigner().build_parts_quick(text, 0), JSON.stringify(names)),
+      ) as Partial<RailView["layers"]>;
+      expect(Object.keys(light).sort()).toEqual(["platforms", "rails", "tracks"]);
+      expect(full.layers.tracks.features.length).toBeGreaterThan(0);
+      for (const n of ["tracks", "platforms", "rails"] as const) expect(light[n]).toEqual(full.layers[n]);
+    }
   });
 });
