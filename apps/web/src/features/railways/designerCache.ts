@@ -286,12 +286,15 @@ export class CachedDesignerAway {
     const key = hashText(`${this.inputs}\u0000pins\u0000${doc}`);
     const v = recall(key);
     if (v !== undefined) return Promise.resolve(v);
-    this.catchUp();
-    const out = this.caught.then(() => this.run({ method: "build_pins", args: [doc] }));
-    // In the engine's order of calls: whatever is asked after this waits for it (whether or not it succeeds).
-    this.caught = out.then(
-      () => undefined,
-      () => undefined,
+    const before = this.catchUp();
+    const out = before.then(() => this.run({ method: "build_pins", args: [doc] }));
+    // In the engine's order of calls: whatever is asked after this waits for it. Its own failure does not stop
+    // them; a failure of the calls before it (settings, tiles) still does.
+    this.caught = before.then(() =>
+      out.then(
+        () => undefined,
+        () => undefined,
+      ),
     );
     this.pinsBuilt = true;
     return out.then((text) => {
