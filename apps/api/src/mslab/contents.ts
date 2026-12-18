@@ -6,6 +6,9 @@ import { VALUE_CHANGED, VALUE_OBJECT, VALUE_REASON } from "../projects/value-his
 import { type ProjectActor, ProjectsService } from "../projects/projects.service";
 import { factGroup } from "./fetched";
 
+/** Pointers filled per statement by fillSizes: a few seconds at most on a slow disk. */
+const FILL_BATCH = 5_000;
+
 /**
  * The kinds of data a project holds, as Project preferences → Saved project files lists them. `design` (what the
  * planner drew and set) is always saved; the others have a switch. `uploads` are the planner's own OpenStreetMap,
@@ -73,6 +76,9 @@ const num = (x: unknown): number => (typeof x === "number" ? x : Number(x ?? 0))
  */
 @Injectable()
 export class MslabContentsService {
+  /** Projects whose pointer sizes are being filled (fillSizes). */
+  private readonly filling = new Set<string>();
+
   constructor(
     @Inject(DATABASE) private readonly db: Database,
     private readonly projects: ProjectsService,
@@ -162,12 +168,28 @@ export class MslabContentsService {
       else add("elevation", num(r.bytes), num(r.n), iso(r.at), DEM_SOURCES[r.method] ?? "Copernicus GLO-30");
 
     // Street tiles and heights the tools fetched live, held once for the instance.
-    // Sizes and dates kept on the project's own pointers (0047): no join with every copy it used.
-    const shared = await sql<{ kind: string; bytes: string; n: string; at: Date | null }>`
-      SELECT kind, coalesce(sum(bytes), 0) AS bytes, count(*) AS n, max(data_date) AS at
+    // Sizes and dates kept on the project's own pointers (0047): no join with every copy it used. Pointers set before
+    // 0047 are joined until they are filled (fillSizes, a batch at a time after this answer).
+    const shared = await sql<{ kind: string; bytes: string; n: string; at: Date | null; unfilled: string }>`
+      SELECT kind, coalesce(sum(bytes), 0) AS bytes, count(*) AS n, max(data_date) AS at,
+             count(*) FILTER (WHERE bytes IS NULL) AS unfilled
       FROM project.data_use
       WHERE project_id = ${id}
       GROUP BY kind`.execute(this.db);
+    if (shared.rows.some((r) => num(r.unfilled) > 0)) {
+      const unfilled = await sql<{ kind: string; bytes: string; at: Date | null }>`
+        SELECT u.kind, coalesce(sum(octet_length(s.body)), 0) AS bytes, max(s.data_date) AS at
+        FROM project.data_use u JOIN geo.shared_data s ON s.id = u.shared_id
+        WHERE u.project_id = ${id} AND u.bytes IS NULL
+        GROUP BY u.kind`.execute(this.db);
+      for (const u of unfilled.rows) {
+        const r = shared.rows.find((x) => x.kind === u.kind);
+        if (!r) continue;
+        r.bytes = String(num(r.bytes) + num(u.bytes));
+        r.at = u.at && (!r.at || u.at > r.at) ? u.at : r.at;
+      }
+    }
+    void this.fillSizes(id);
     for (const r of shared.rows)
       add(
         r.kind === "osm" ? "liveTiles" : "elevation",
@@ -198,5 +220,33 @@ export class MslabContentsService {
     }
 
     return SAVED_DATA_IDS.map((k) => rows.get(k)!);
+  }
+
+  /**
+   * Purpose: fill the size and date of a project's pointers set before 0047, a batch at a time, each in a statement
+   * of its own, so no long transaction holds the table (filling every pointer in the migration ran for hours on a
+   * large instance, 18 Dec). One fill per project at a time. Side effects: updates project.data_use.
+   */
+  async fillSizes(projectId: string): Promise<void> {
+    if (this.filling.has(projectId)) return;
+    this.filling.add(projectId);
+    try {
+      for (;;) {
+        const r = await sql`
+          UPDATE project.data_use u
+          SET bytes = octet_length(s.body), data_date = s.data_date
+          FROM geo.shared_data s,
+               (SELECT kind, key FROM project.data_use
+                WHERE project_id = ${projectId} AND bytes IS NULL LIMIT ${FILL_BATCH}) b
+          WHERE u.project_id = ${projectId} AND u.kind = b.kind AND u.key = b.key AND s.id = u.shared_id`.execute(
+          this.db,
+        );
+        if (Number(r.numAffectedRows ?? 0) < FILL_BATCH) return;
+      }
+    } catch {
+      // Tried again the next time the project's contents are asked for; until then they are joined.
+    } finally {
+      this.filling.delete(projectId);
+    }
   }
 }

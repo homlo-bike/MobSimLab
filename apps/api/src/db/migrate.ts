@@ -10,6 +10,15 @@ export interface Migration {
   checksum: string;
 }
 
+/**
+ * Earlier contents of a migration that was changed after release, by name: an instance that applied them is up to
+ * date. 0047 first filled the new columns for every pointer in one statement, which ran for hours on a large
+ * instance (18 Dec); the API fills them in batches now.
+ */
+const SUPERSEDED: Readonly<Record<string, readonly string[]>> = {
+  "0047_data_use_sizes.sql": ["ee26e42d4a149b0385b4728d5b5d1e6959a8d243b9c3d4d433da849f8866d5a4"],
+};
+
 /** Arbitrary constant for pg_advisory_lock, so two containers never migrate at once. */
 const LOCK_KEY = 7_316_525_101;
 
@@ -40,13 +49,16 @@ export async function migrate(db: Client, migrations: Migration[]): Promise<stri
     await db.query(`CREATE SCHEMA IF NOT EXISTS meta;
       CREATE TABLE IF NOT EXISTS meta.migration (
         name text PRIMARY KEY, checksum text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now())`);
-    const { rows } = await db.query<{ name: string; checksum: string }>("SELECT name, checksum FROM meta.migration");
+    const { rows } = await db.query<{ name: string; checksum: string }>(
+      "SELECT name, checksum FROM meta.migration",
+    );
     const applied = new Map(rows.map((r) => [r.name, r.checksum]));
     const done: string[] = [];
     for (const m of migrations) {
       const sum = applied.get(m.name);
       if (sum !== undefined) {
-        if (sum !== m.checksum) throw new Error(`migration ${m.name} was changed after it was applied`);
+        if (sum !== m.checksum && !SUPERSEDED[m.name]?.includes(sum))
+          throw new Error(`migration ${m.name} was changed after it was applied`);
         continue;
       }
       await db.query("BEGIN");
