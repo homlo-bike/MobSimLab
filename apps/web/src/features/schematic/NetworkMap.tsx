@@ -78,6 +78,7 @@ export function NetworkMap({
   onDraft,
   selectedArea,
   onLaid,
+  onLayoutBusy,
 }: {
   svgRef: React.RefObject<SVGSVGElement | null>;
   net: SchematicNetwork;
@@ -102,6 +103,8 @@ export function NetworkMap({
   selectedArea: string | null;
   /** Called once a new layout is drawn (it comes from its engine after the render that asked for it). */
   onLaid?: () => void;
+  /** Told whether the layout asked for is still being worked out (an export waits for it). */
+  onLayoutBusy?: (busy: boolean) => void;
 }) {
   const { t } = useI18n();
   const footer = useFooter(title);
@@ -121,6 +124,7 @@ export function NetworkMap({
   const layoutState = useLayout(net, origin, doc.pins, straighten, longRun, base);
   const laid = layoutState.laid;
   useLayoutEffect(() => onLaid?.(), [laid, onLaid]);
+  useEffect(() => onLayoutBusy?.(layoutState.busy), [layoutState.busy, onLayoutBusy]);
   const unit = laid.unit;
   // Stations with the same name within walking distance are one interchange: joined, at the planner's spacing.
   const links = useMemo(() => interchangeLinks(net), [net]);

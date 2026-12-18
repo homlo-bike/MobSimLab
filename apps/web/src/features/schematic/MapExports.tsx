@@ -217,9 +217,12 @@ function ExportRun({
     const id = setTimeout(() => setTimedOut(true), READY_WAIT_MS);
     return () => clearTimeout(id);
   }, []);
+  // The network map's layout, worked out by its engine when it is not kept yet.
+  const [laying, setLaying] = useState(job.line === null);
   const ready =
     timedOut ||
     ((!hasRail || build !== null || railError !== null) &&
+      (job.line !== null || !laying) &&
       water !== null &&
       (job.line === null || line === null || line.paths.length === 0 || profile !== null));
 
@@ -285,6 +288,7 @@ function ExportRun({
           draft={null}
           onDraft={() => {}}
           selectedArea={null}
+          onLayoutBusy={setLaying}
         />
       ) : (
         line && (
