@@ -3,7 +3,7 @@ import { wasmTilePoints } from "./tilePoints";
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
-import { thinFeature, type PinsView } from "./pinsView";
+import type { PinsView } from "./pinsView";
 import type {
   EngineServiceLine,
   FeatureCollection,
@@ -280,11 +280,7 @@ export interface RailEngineAway {
   /** The stations and the tracks' lines of a quick build (no checks, layers or terrain): what pinned layers draw. */
   buildPins(doc: unknown): Promise<PinsView>;
   /** Some layers of a quick build (no checks or terrain), by name: what a backdrop draws. */
-  buildLayers(
-    doc: unknown,
-    layers: readonly LayerName[],
-    toleranceM?: number,
-  ): Promise<Partial<RailView["layers"]>>;
+  buildLayers(doc: unknown, layers: readonly LayerName[]): Promise<Partial<RailView["layers"]>>;
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
@@ -371,8 +367,8 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
     buildPins: async (doc) => JSON.parse(await c.buildPins(JSON.stringify(doc))) as PinsView,
-    buildLayers: async (doc, layers, toleranceM = 0) =>
-      JSON.parse(await c.buildLayers(JSON.stringify(doc), JSON.stringify(layers), toleranceM)) as Partial<
+    buildLayers: async (doc, layers) =>
+      JSON.parse(await c.buildLayers(JSON.stringify(doc), JSON.stringify(layers))) as Partial<
         RailView["layers"]
       >,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
@@ -490,34 +486,23 @@ export async function buildRailLayers(
   doc: Network,
   layers: readonly LayerName[],
   loadRail: RailEngineLoader = loadRailEngine,
-  toleranceM = 0,
 ): Promise<Partial<RailView["layers"]>> {
   if (loadRail !== loadRailEngine || !canBuildAway()) {
     const e = await loadRail();
     try {
       const v = e.build(doc, null);
-      return Object.fromEntries(
-        layers
-          .filter((n) => v.layers[n])
-          .map((n) => {
-            const fc = v.layers[n];
-            return [
-              n,
-              toleranceM > 0 ? { ...fc, features: fc.features.map((f) => thinFeature(f, toleranceM)) } : fc,
-            ];
-          }),
-      ) as Partial<RailView["layers"]>;
+      return Object.fromEntries(layers.filter((n) => v.layers[n]).map((n) => [n, v.layers[n]]));
     } finally {
       e.dispose();
     }
   }
-  const key = `${JSON.stringify(layers)}\u0000${toleranceM}\u0000${JSON.stringify(doc)}`;
+  const key = `${JSON.stringify(layers)}\u0000${JSON.stringify(doc)}`;
   let p = layersBuilding.get(key);
   if (!p) {
     p = (async () => {
       const e = await loadRailEngineAway();
       try {
-        return await e.buildLayers(doc, layers, toleranceM);
+        return await e.buildLayers(doc, layers);
       } finally {
         e.dispose();
       }

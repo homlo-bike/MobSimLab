@@ -183,7 +183,7 @@ export class CachedDesigner<D extends Designer> {
 export type AwayCall =
   | { method: "build"; args: [doc: string, draft: number] }
   | { method: "build_pins"; args: [doc: string] }
-  | { method: "build_layers"; args: [doc: string, layers: string, toleranceM?: number] }
+  | { method: "build_layers"; args: [doc: string, layers: string] }
   | { method: "add_terrain_tile"; args: [x: number, y: number, heights: string] }
   | { method: "missing_terrain_tiles"; args: [] }
   | { method: "publish_lines"; args: [lines: string, serviceId: string] }
@@ -287,14 +287,10 @@ export class CachedDesignerAway {
 
   /**
    * Purpose: some layers of a quick build of the document (`layers`: their names as a JSON list), as JSON text
-   * `{ name: FeatureCollection }` (see `layersOf` in pinsView.ts), lines thinned to within `toleranceM` metres
-   * (0: as built): what a backdrop draws. See `light`.
+   * `{ name: FeatureCollection }` (see `layersOf` in pinsView.ts): what a backdrop draws. See `light`.
    */
-  buildLayers(doc: string, layers: string, toleranceM = 0): Promise<string> {
-    return this.light(`layers\u0000${layers}\u0000${toleranceM}\u0000${doc}`, {
-      method: "build_layers",
-      args: [doc, layers, toleranceM],
-    });
+  buildLayers(doc: string, layers: string): Promise<string> {
+    return this.light(`layers\u0000${layers}\u0000${doc}`, { method: "build_layers", args: [doc, layers] });
   }
 
   /**

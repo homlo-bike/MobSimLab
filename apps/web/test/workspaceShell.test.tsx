@@ -182,11 +182,12 @@ describe("checks of every mode", () => {
 function fakeMap() {
   const sources = new Map<string, { data: unknown; setData: (d: unknown) => void }>();
   const layers: string[] = [];
-  const view = { zoom: 16, onZoom: [] as (() => void)[] };
+  const view = { zoom: 16, onZoom: [] as (() => void)[], ranges: {} as Record<string, [number, number]> };
   const map = {
     getZoom: () => view.zoom,
     on: (ev: string, f: () => void) => ev === "zoomend" && view.onZoom.push(f),
     off: (ev: string, f: () => void) => (view.onZoom = view.onZoom.filter((g) => g !== f)),
+    setLayerZoomRange: (id: string, min: number, max: number) => (view.ranges[id] = [min, max]),
     getSource: (id: string) => sources.get(id),
     addSource: (id: string, s: { data: unknown }) => {
       const src = { data: s.data, setData: (d: unknown) => (src.data = d) };
@@ -204,7 +205,7 @@ function fakeMap() {
     view.zoom = z;
     for (const f of view.onZoom) f();
   };
-  return { map: map as unknown as MapLibreMap, layers, features, zoomTo };
+  return { map: map as unknown as MapLibreMap, layers, features, zoomTo, ranges: view.ranges };
 }
 
 describe("other modes on the map", () => {
@@ -250,7 +251,7 @@ describe("other modes on the map", () => {
   } as unknown as SavedDepot;
 
   it("draws the other modes faded under the tool in use, and not the tool's own drawing", async () => {
-    const { map, layers, features, zoomTo } = fakeMap();
+    const { map, layers, features, zoomTo, ranges } = fakeMap();
     const build = vi.fn(() => ({
       layers: {
         tracks: {
@@ -305,12 +306,15 @@ describe("other modes on the map", () => {
     // From zoom 16 the drawn tracks show rail by rail: the only rails on a street.
     expect(layers).toContain("om-rails");
     expect(features("om-rails")).toHaveLength(2);
-    // Zoomed out to a country, the rails are not loaded, and the tracks are.
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    // Zoomed out, the rails are not loaded; the tracks are drawn as lines, also past zoom 16 until rails come.
     act(() => zoomTo(6));
     await waitFor(() => expect(features("om-rails")).toHaveLength(0));
     expect(features("om-rail")).toHaveLength(1);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
     act(() => zoomTo(16));
     await waitFor(() => expect(features("om-rails")).toHaveLength(2));
+    expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
 
     rerender(<OtherModesLayer {...props} active="rail" />);
     // In the railway tool the street line (routed legs and its two stops) shows, not the railway.
