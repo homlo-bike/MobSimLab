@@ -66,6 +66,27 @@ export const agentChatEn = {
   "agentChat.keeper.none": "None",
   "agentChat.keeper.missing": "No summary agent chosen.",
   "agentChat.keeper.choose": "Choose",
+  "agentChat.history.title": "Chat history",
+  "agentChat.keep.label": "Keep messages for",
+  "agentChat.keep.forever": "Forever",
+  "agentChat.keep.d30": "30 days",
+  "agentChat.keep.d90": "90 days",
+  "agentChat.keep.d180": "6 months",
+  "agentChat.keep.d365": "1 year",
+  "agentChat.keep.help":
+    "Older messages are deleted for good in every tab of this project, private tabs too. Only the project's Owners change this.",
+  "agentChat.keep.confirm":
+    "Keep messages for {limit}? Older messages are deleted now, for good, in every tab of this project.",
+  "agentChat.keep.apply": "Apply",
+  "agentChat.clear.own": "Delete my chat",
+  "agentChat.clear.shared": "Delete project chat",
+  "agentChat.clear.ownConfirm":
+    "Delete your chat with your agents in this project (the All tab and private tabs) and its summaries? This cannot be undone.",
+  "agentChat.clear.ownConfirmShared":
+    "Delete your private tabs with your agents in this project and their summaries? The All tab open to everyone stays.",
+  "agentChat.clear.sharedConfirm":
+    "Delete every message of the All tab, for every member and agent, and its summary? Private tabs stay.",
+  "agentChat.clear.done": "Chat history deleted.",
 };
 
 /** A language's agent chat messages: every key of the English ones. */

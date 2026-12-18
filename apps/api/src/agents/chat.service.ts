@@ -30,6 +30,13 @@ export const NO_SUCH_MESSAGE = "no such message";
 /** Refusal to edit or delete a message the reader may not change. */
 export const NOT_YOURS =
   "you can only change your own messages (an Owner can delete any in a project-wide chat)";
+/** How long a project may keep its agents chat's messages, days (migration 0048); null keeps them for good. */
+export const AGENT_CHAT_KEEP_DAYS = [30, 90, 180, 365] as const;
+/** Refusal to delete the All tab's history of a project that did not open it to everyone, or by a non-Owner. */
+export const NOT_SHARED_OWNER = "only the project's Owners delete the history of a chat open to everyone";
+/** Refusal to delete an own chat history by someone whose role has no agents chat of their own. */
+export const NO_OWN_CHAT = "your role has no agents chat of your own in this project";
+
 /** Refusal for someone who is not a member of the project. */
 export const MEMBERS_ONLY = "the agents chat is for the project's members";
 /** Refusal of the shared summary to an agent that does not keep it now. */
@@ -147,6 +154,14 @@ export interface ChatState {
   summaryFallback: string | null;
   /** The agent session keeping it now (the keeper, else the fallback), or null when neither is available. */
   summaryKeptBy: string | null;
+  /** Days the project keeps chat messages (AGENT_CHAT_KEEP_DAYS), or null: for good. Owners change it. */
+  keepDays: number | null;
+  /** When a chat history of the project was last deleted (windows then read the chat again), or null. */
+  clearedAt: string | null;
+  /** The reader may delete their own chat history: their private tabs, and their All tab while it is their own. */
+  canClearOwn: boolean;
+  /** The reader may delete the All tab the project opened to everyone (an Owner). */
+  canClearShared: boolean;
 }
 
 /**
@@ -176,7 +191,13 @@ export class AgentChatService {
     if (!member) throw new ForbiddenException(MEMBERS_ONLY);
     const p = await this.db
       .selectFrom("project.project")
-      .select(["agent_chat_shared", "agent_chat_summary_keeper", "agent_chat_summary_fallback"])
+      .select([
+        "agent_chat_shared",
+        "agent_chat_summary_keeper",
+        "agent_chat_summary_fallback",
+        "agent_chat_keep_days",
+        "agent_chat_cleared_at",
+      ])
       .where("id", "=", projectId)
       .executeTakeFirstOrThrow();
     const canUseAgents = reader.agentConnectionId !== undefined || reader.canUseAgents;
@@ -199,6 +220,8 @@ export class AgentChatService {
       teams,
       keeper: p.agent_chat_summary_keeper,
       fallback: p.agent_chat_summary_fallback,
+      keepDays: p.agent_chat_keep_days,
+      clearedAt: p.agent_chat_cleared_at,
     };
   }
 
@@ -216,6 +239,10 @@ export class AgentChatService {
       summaryKeeper: g.keeper,
       summaryFallback: g.fallback,
       summaryKeptBy: await this.summaryKeeper(actor, projectId, reader),
+      keepDays: g.keepDays,
+      clearedAt: g.clearedAt ? g.clearedAt.toISOString() : null,
+      canClearOwn: g.canUseAgents && reader.agentConnectionId === undefined,
+      canClearShared: g.shared && g.role === "owner" && reader.agentConnectionId === undefined,
     };
   }
 
@@ -837,5 +864,109 @@ export class AgentChatService {
     await this.projects.setAgentChatShared(actor, projectId, shared);
     // Who sees the All tab changed: every window reads its chat again.
     this.live?.chat(projectId, null);
+  }
+
+  /**
+   * Purpose: choose how long the project keeps its chat's messages (AGENT_CHAT_KEEP_DAYS, or null for good), in
+   * every tab. Owners only (audited). Side effects: messages older than that are deleted at once (and then hourly
+   * by ChatRetention); every window is pinged.
+   */
+  async setKeepDays(actor: ProjectActor, projectId: string, days: number | null): Promise<void> {
+    await this.projects.setAgentChatKeepDays(actor, projectId, days);
+    if (days !== null) await deleteExpiredChat(this.db, projectId);
+    this.live?.chat(projectId, null);
+  }
+
+  /**
+   * Purpose: delete a chat history for good. `own`: the person's private tabs with their agent sessions, and their
+   * All tab while the project has not opened it to everyone, with the summaries of those (their own and their
+   * sessions'). `shared`: the All tab the project opened to everyone, with its summary (Owners). Private tabs of
+   * others are never touched. Output: how many messages were deleted. Side effects: `agent_chat_cleared_at`, so
+   * open windows read the chat again; audit `project.agent_chat_cleared` (counts only, no text).
+   * Throws: 403 NO_OWN_CHAT / NOT_SHARED_OWNER; the refusals of `gate`.
+   */
+  async clear(
+    actor: ProjectActor,
+    projectId: string,
+    which: "own" | "shared",
+    reader: ChatReader,
+  ): Promise<number> {
+    const state = await this.state(actor, projectId, reader);
+    if (which === "own" && !state.canClearOwn) throw new ForbiddenException(NO_OWN_CHAT);
+    if (which === "shared") {
+      if (!state.canClearShared) throw new ForbiddenException(NOT_SHARED_OWNER);
+      // Checked again against the database's role, in case it changed since the state was read.
+      await this.projects.authorize(actor, projectId, "manage");
+    }
+    const me = actor.userId;
+    const at = new Date();
+    const deleted = await this.db.transaction().execute(async (tx) => {
+      let q = tx.deleteFrom("agent.chat_message").where("project_id", "=", projectId);
+      if (which === "shared") q = q.where("channel_id", "is", null);
+      else {
+        // The person's own rows: private tabs, and the All tab too while it is their own.
+        q = q.where("user_id", "=", me);
+        if (state.shared) q = q.where("channel_id", "is not", null);
+      }
+      const r = await q.executeTakeFirst();
+      const n = Number(r.numDeletedRows ?? 0);
+      const own = await tx.selectFrom("agent.connection").select("id").where("user_id", "=", me).execute();
+      const scopes =
+        which === "shared"
+          ? ["project"]
+          : [...(state.shared ? [] : [me]), ...own.map((c) => `agent:${c.id}`)];
+      if (scopes.length)
+        await tx
+          .deleteFrom("agent.chat_summary")
+          .where("project_id", "=", projectId)
+          .where("scope", "in", scopes)
+          .execute();
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_cleared_at: at })
+        .where("id", "=", projectId)
+        .execute();
+      await this.projects.logProject(
+        actor,
+        projectId,
+        "project.agent_chat_cleared",
+        null,
+        { chat: which, messages: n },
+        tx,
+      );
+      return n;
+    });
+    this.live?.chat(projectId, which === "shared" ? null : me);
+    return deleted;
+  }
+}
+
+/** Messages deleted at once by the chat upkeep, so one statement never holds many rows for long. */
+const EXPIRE_BATCH = 5000;
+
+/**
+ * Purpose: delete the agents chat messages older than their project keeps them (`agent_chat_keep_days`), of one
+ * project or of all, a batch at a time. Output: how many were deleted.
+ */
+export async function deleteExpiredChat(db: Database, projectId: string | null = null): Promise<number> {
+  let total = 0;
+  for (;;) {
+    const { rows } = await sql<{ n: number }>`
+      WITH gone AS (
+        DELETE FROM agent.chat_message
+        WHERE id IN (
+          SELECT m.id FROM agent.chat_message m
+          JOIN project.project p ON p.id = m.project_id
+          WHERE p.agent_chat_keep_days IS NOT NULL
+            AND m.created_at < now() - make_interval(days => p.agent_chat_keep_days)
+            ${projectId ? sql`AND m.project_id = ${projectId}` : sql``}
+          LIMIT ${EXPIRE_BATCH}
+        )
+        RETURNING 1
+      )
+      SELECT count(*)::int AS n FROM gone`.execute(db);
+    const n = Number(rows[0]?.n ?? 0);
+    total += n;
+    if (n < EXPIRE_BATCH) return total;
   }
 }

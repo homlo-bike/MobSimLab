@@ -65,4 +65,25 @@ export const agentChatPt = {
   "agentChat.keeper.none": "Nenhum",
   "agentChat.keeper.missing": "Nenhum agente de resumo escolhido.",
   "agentChat.keeper.choose": "Escolher",
+  "agentChat.history.title": "Histórico do chat",
+  "agentChat.keep.label": "Manter mensagens por",
+  "agentChat.keep.forever": "Sempre",
+  "agentChat.keep.d30": "30 dias",
+  "agentChat.keep.d90": "90 dias",
+  "agentChat.keep.d180": "6 meses",
+  "agentChat.keep.d365": "1 ano",
+  "agentChat.keep.help":
+    "As mensagens mais antigas são apagadas para sempre em todas as abas deste projeto, inclusive nas privadas. Só os proprietários do projeto alteram isto.",
+  "agentChat.keep.confirm":
+    "Manter mensagens por {limit}? As mensagens mais antigas são apagadas agora, para sempre, em todas as abas deste projeto.",
+  "agentChat.keep.apply": "Aplicar",
+  "agentChat.clear.own": "Apagar meu chat",
+  "agentChat.clear.shared": "Apagar chat comum",
+  "agentChat.clear.ownConfirm":
+    "Apagar seu chat com seus agentes neste projeto (aba Todos e abas privadas) e seus resumos? Isto não pode ser desfeito.",
+  "agentChat.clear.ownConfirmShared":
+    "Apagar suas abas privadas com seus agentes neste projeto e os resumos delas? A aba Todos aberta a todos fica.",
+  "agentChat.clear.sharedConfirm":
+    "Apagar todas as mensagens da aba Todos, para cada membro e agente, e o resumo dela? As abas privadas ficam.",
+  "agentChat.clear.done": "Histórico do chat apagado.",
 } satisfies AgentChatMessages;

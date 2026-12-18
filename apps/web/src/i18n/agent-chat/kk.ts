@@ -65,4 +65,25 @@ export const agentChatKk = {
   "agentChat.keeper.none": "Жоқ",
   "agentChat.keeper.missing": "Қорытынды агенті таңдалмаған.",
   "agentChat.keeper.choose": "Таңдау",
+  "agentChat.history.title": "Чат тарихы",
+  "agentChat.keep.label": "Хабарларды сақтау мерзімі",
+  "agentChat.keep.forever": "Әрдайым",
+  "agentChat.keep.d30": "30 күн",
+  "agentChat.keep.d90": "90 күн",
+  "agentChat.keep.d180": "6 ай",
+  "agentChat.keep.d365": "1 жыл",
+  "agentChat.keep.help":
+    "Ескі хабарлар осы жобаның барлық қойындыларынан, жеке қойындыларды қоса, біржола жойылады. Мұны тек жоба иелері өзгертеді.",
+  "agentChat.keep.confirm":
+    "Хабарлар {limit} сақталсын ба? Ескі хабарлар қазір осы жобаның барлық қойындыларынан біржола жойылады.",
+  "agentChat.keep.apply": "Қолдану",
+  "agentChat.clear.own": "Чатымды жою",
+  "agentChat.clear.shared": "Жоба чатын жою",
+  "agentChat.clear.ownConfirm":
+    "Осы жобадағы агенттеріңізбен чатыңызды («Барлығы» қойындысы мен жеке қойындылар) және оның қорытындыларын жою керек пе? Мұны қайтару мүмкін емес.",
+  "agentChat.clear.ownConfirmShared":
+    "Осы жобадағы агенттеріңізбен жеке қойындыларыңызды және олардың қорытындыларын жою керек пе? Барлығына ашық «Барлығы» қойындысы қалады.",
+  "agentChat.clear.sharedConfirm":
+    "«Барлығы» қойындысының әр хабарын барлық мүшелер мен агенттер үшін және оның қорытындысын жою керек пе? Жеке қойындылар қалады.",
+  "agentChat.clear.done": "Чат тарихы жойылды.",
 } satisfies AgentChatMessages;

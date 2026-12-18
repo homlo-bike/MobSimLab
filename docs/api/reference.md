@@ -728,6 +728,46 @@ Who may call it: Owners, Admins, Users and Viewers; the project role decides the
 
 Answer `200` (application/json): `{ deleted }`, the message id.
 
+### `POST /api/projects/{id}/agent-chat/clear`
+
+Delete a chat history
+
+`own`: the caller's private tabs with their agents, and their All tab while the project has not opened it to everyone. `shared`: the All tab the project opened to everyone (project Owners). Their summaries go too. Other people's private tabs are never touched.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `chat` | "own" \\| "shared" | yes |  |
+
+Answer `201` (application/json): `{ deleted }`, the number of messages deleted.
+
+### `PUT /api/projects/{id}/agent-chat/keep`
+
+Choose how long the project keeps its agents chat
+
+Project Owners. `days`: 30, 90, 180 or 365, or null to keep messages for good. Older messages are deleted for good in every tab, at once and then hourly; the running summaries stay.
+
+Who may call it: Owners, Admins, Users and Viewers; the project role decides the rest.
+
+| Parameter | In | Type | Required | About |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+Body (JSON):
+
+| Field | Type | Required | About |
+| --- | --- | --- | --- |
+| `days` | 30 \\| 90 \\| 180 \\| 365 \\| null | yes |  |
+
+Answer `200` (application/json): `{ keepDays }`.
+
 ### `PUT /api/projects/{id}/agent-chat/shared`
 
 Open the shared tab to every member and their agents, or close it

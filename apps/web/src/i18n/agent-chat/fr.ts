@@ -65,4 +65,25 @@ export const agentChatFr = {
   "agentChat.keeper.none": "Aucun",
   "agentChat.keeper.missing": "Aucun agent de résumé choisi.",
   "agentChat.keeper.choose": "Choisir",
+  "agentChat.history.title": "Historique du chat",
+  "agentChat.keep.label": "Conserver les messages",
+  "agentChat.keep.forever": "Toujours",
+  "agentChat.keep.d30": "30 jours",
+  "agentChat.keep.d90": "90 jours",
+  "agentChat.keep.d180": "6 mois",
+  "agentChat.keep.d365": "1 an",
+  "agentChat.keep.help":
+    "Les messages plus anciens sont supprimés définitivement dans tous les onglets de ce projet, onglets privés compris. Seuls les propriétaires du projet modifient ce réglage.",
+  "agentChat.keep.confirm":
+    "Conserver les messages {limit} ? Les messages plus anciens sont supprimés maintenant, définitivement, dans tous les onglets de ce projet.",
+  "agentChat.keep.apply": "Appliquer",
+  "agentChat.clear.own": "Supprimer mon chat",
+  "agentChat.clear.shared": "Supprimer le chat",
+  "agentChat.clear.ownConfirm":
+    "Supprimer votre chat avec vos agents dans ce projet (onglet Tous et onglets privés) et ses résumés ? Cette action est irréversible.",
+  "agentChat.clear.ownConfirmShared":
+    "Supprimer vos onglets privés avec vos agents dans ce projet et leurs résumés ? L’onglet Tous ouvert à tous reste.",
+  "agentChat.clear.sharedConfirm":
+    "Supprimer tous les messages de l’onglet Tous, pour chaque membre et agent, ainsi que son résumé ? Les onglets privés restent.",
+  "agentChat.clear.done": "Historique du chat supprimé.",
 } satisfies AgentChatMessages;

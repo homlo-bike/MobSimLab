@@ -63,7 +63,18 @@ export interface ChatInfo {
   summaryKeeper: string | null;
   summaryFallback: string | null;
   summaryKeptBy: string | null;
+  /** Days the project keeps chat messages, or null: for good. Owners (canShare) change it. */
+  keepDays: number | null;
+  /** When a chat history of the project was last deleted; a change reads the chat again from the start. */
+  clearedAt: string | null;
+  /** The person may delete their own chat history (private tabs, and the All tab while it is their own). */
+  canClearOwn: boolean;
+  /** The person may delete the All tab the project opened to everyone (an Owner). */
+  canClearShared: boolean;
 }
+
+/** How long a project may keep its chat's messages, days; null keeps them for good. */
+export const CHAT_KEEP_DAYS = [30, 90, 180, 365] as const;
 
 /** The running summary of the shared tab: a short text standing for the messages up to `throughId`. */
 export interface ChatSummary {
@@ -120,6 +131,11 @@ export function agentChatApi(projectId: string, csrf: string) {
     /** Choose the agent sessions that keep the shared summary (Owners). */
     setSummaryKeeper: (keeper: string | null, fallback: string | null) =>
       send<{ summaryKeeper: string | null }>("PUT", `${base}/summary-keeper`, csrf, { keeper, fallback }),
+    /** How long the project keeps its chat's messages (Owners); null: for good. */
+    setKeep: (days: number | null) =>
+      send<{ keepDays: number | null }>("PUT", `${base}/keep`, csrf, { days }),
+    /** Delete the person's own chat history, or (Owners) the All tab open to everyone. */
+    clear: (chat: "own" | "shared") => send<{ deleted: number }>("POST", `${base}/clear`, csrf, { chat }),
     setSummary: (text: string, agent?: string) =>
       send<{ summary: ChatSummary }>("PUT", `${base}/summary`, csrf, { text, ...(agent ? { agent } : {}) }),
   };
@@ -152,6 +168,10 @@ export interface AgentChat extends ChatInfo {
   setSummary: (text: string, agent?: string) => Promise<void>;
   /** Choose the agent sessions that keep the shared summary (Owners); the chat is read again. */
   setSummaryKeeper: (keeper: string | null, fallback: string | null) => Promise<void>;
+  /** How long the project keeps its chat's messages (Owners); the chat is read again. */
+  setKeepDays: (days: number | null) => Promise<void>;
+  /** Delete the person's own chat history, or (Owners) the All tab open to everyone; the chat is read again. */
+  clear: (chat: "own" | "shared") => Promise<void>;
   /** The tab is open (asks more often) and what is in it is seen. */
   setOpen: (open: boolean) => void;
 }
@@ -174,6 +194,10 @@ const NO_INFO: ChatInfo = {
   summaryKeeper: null,
   summaryFallback: null,
   summaryKeptBy: null,
+  keepDays: null,
+  clearedAt: null,
+  canClearOwn: false,
+  canClearShared: false,
 };
 
 const seenKey = (projectId: string) => `msl.agentChat.seen.${projectId}`;
@@ -214,10 +238,22 @@ export function useAgentChat(
   const last = useRef<string | null>(null);
   const since = useRef<string | null>(null);
   const first = useRef<string | null>(null);
+  /** The clearedAt of the last read, undefined before the first: a change means a history was deleted. */
+  const cleared = useRef<string | null | undefined>(undefined);
   const fetchNew = useCallback(async () => {
     if (!api) return;
     try {
-      const r = await api.list(last.current, since.current);
+      let r = await api.list(last.current, since.current);
+      const clearedAt = r.clearedAt ?? null;
+      if (cleared.current !== undefined && cleared.current !== clearedAt && last.current !== null) {
+        // A chat history was deleted since: what this window holds may be gone, so read it from the start.
+        last.current = null;
+        since.current = null;
+        first.current = null;
+        setMessages([]);
+        r = await api.list(null, null);
+      }
+      cleared.current = clearedAt;
       setAvailable(true);
       setInfo({
         agents: r.agents ?? [],
@@ -231,6 +267,10 @@ export function useAgentChat(
         summaryKeeper: r.summaryKeeper ?? null,
         summaryFallback: r.summaryFallback ?? null,
         summaryKeptBy: r.summaryKeptBy ?? null,
+        keepDays: r.keepDays ?? null,
+        clearedAt,
+        canClearOwn: !!r.canClearOwn,
+        canClearShared: !!r.canClearShared,
       });
       since.current = r.now ?? null;
       if (last.current === null) {
@@ -238,13 +278,22 @@ export function useAgentChat(
         first.current = r.messages[0]?.id ?? null;
       }
       if (r.messages.length) last.current = r.messages.at(-1)!.id;
-      if (r.messages.length || r.changes?.length)
-        setMessages((m) => merge(merge(m, r.changes ?? []), r.messages));
+      // Messages past the project's time limit are deleted on the server within the hour; drop them here too.
+      const from = r.keepDays ? Date.now() - r.keepDays * 86_400_000 : null;
+      setMessages((m) => {
+        const fresh = from === null ? m : m.filter((x) => Date.parse(x.at) >= from);
+        // The same array when nothing expired, so a quiet read does not draw the chat again.
+        const kept = fresh.length === m.length ? m : fresh;
+        return r.messages.length || r.changes?.length
+          ? merge(merge(kept, r.changes ?? []), r.messages)
+          : kept;
+      });
     } catch {
       // No chat for this person (403), or the server is away for a moment: try again later.
     }
   }, [api]);
   const restart = useCallback(() => {
+    cleared.current = undefined;
     last.current = null;
     since.current = null;
     first.current = null;
@@ -337,6 +386,25 @@ export function useAgentChat(
     },
     [api, fetchNew, restart],
   );
+  const setKeepDays = useCallback(
+    async (days: number | null) => {
+      if (!api) return;
+      await api.setKeep(days);
+      // Older messages may be gone: read the chat from the start.
+      restart();
+      await fetchNew();
+    },
+    [api, fetchNew, restart],
+  );
+  const clear = useCallback(
+    async (chat: "own" | "shared") => {
+      if (!api) return;
+      await api.clear(chat);
+      restart();
+      await fetchNew();
+    },
+    [api, fetchNew, restart],
+  );
   if (!api || !available) return null;
   const fresh = messages.filter(
     (m) => !m.deleted && !(m.author === "person" && m.mine) && Number(m.id) > Number(seen),
@@ -354,6 +422,8 @@ export function useAgentChat(
     setShared,
     setSummary,
     setSummaryKeeper,
+    setKeepDays,
+    clear,
     setOpen: setOpenState,
   };
 }

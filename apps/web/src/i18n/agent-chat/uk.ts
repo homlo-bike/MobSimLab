@@ -64,4 +64,25 @@ export const agentChatUk = {
   "agentChat.keeper.none": "Немає",
   "agentChat.keeper.missing": "Агента підсумку не вибрано.",
   "agentChat.keeper.choose": "Вибрати",
+  "agentChat.history.title": "Історія чату",
+  "agentChat.keep.label": "Зберігати повідомлення",
+  "agentChat.keep.forever": "Завжди",
+  "agentChat.keep.d30": "30 днів",
+  "agentChat.keep.d90": "90 днів",
+  "agentChat.keep.d180": "6 місяців",
+  "agentChat.keep.d365": "1 рік",
+  "agentChat.keep.help":
+    "Старіші повідомлення видаляються назавжди в усіх вкладках цього проєкту, зокрема в приватних. Змінювати це можуть лише власники проєкту.",
+  "agentChat.keep.confirm":
+    "Зберігати повідомлення {limit}? Старіші повідомлення буде видалено зараз і назавжди в усіх вкладках цього проєкту.",
+  "agentChat.keep.apply": "Застосувати",
+  "agentChat.clear.own": "Видалити мій чат",
+  "agentChat.clear.shared": "Видалити спільний чат",
+  "agentChat.clear.ownConfirm":
+    "Видалити ваш чат із вашими агентами в цьому проєкті (вкладка «Усі» та приватні вкладки) і його підсумки? Це неможливо скасувати.",
+  "agentChat.clear.ownConfirmShared":
+    "Видалити ваші приватні вкладки з агентами в цьому проєкті та їхні підсумки? Вкладка «Усі», відкрита для всіх, залишиться.",
+  "agentChat.clear.sharedConfirm":
+    "Видалити всі повідомлення вкладки «Усі» для всіх учасників і агентів та її підсумок? Приватні вкладки залишаться.",
+  "agentChat.clear.done": "Історію чату видалено.",
 } satisfies AgentChatMessages;

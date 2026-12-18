@@ -65,4 +65,25 @@ export const agentChatSw = {
   "agentChat.keeper.none": "Hakuna",
   "agentChat.keeper.missing": "Hakuna wakala wa muhtasari aliyechaguliwa.",
   "agentChat.keeper.choose": "Chagua",
+  "agentChat.history.title": "Historia ya gumzo",
+  "agentChat.keep.label": "Hifadhi ujumbe kwa",
+  "agentChat.keep.forever": "Daima",
+  "agentChat.keep.d30": "Siku 30",
+  "agentChat.keep.d90": "Siku 90",
+  "agentChat.keep.d180": "Miezi 6",
+  "agentChat.keep.d365": "Mwaka 1",
+  "agentChat.keep.help":
+    "Ujumbe wa zamani zaidi hufutwa kabisa katika kila kichupo cha mradi huu, pamoja na vichupo binafsi. Wamiliki wa mradi pekee hubadilisha hili.",
+  "agentChat.keep.confirm":
+    "Hifadhi ujumbe kwa {limit}? Ujumbe wa zamani zaidi utafutwa kabisa sasa katika kila kichupo cha mradi huu.",
+  "agentChat.keep.apply": "Tumia",
+  "agentChat.clear.own": "Futa gumzo langu",
+  "agentChat.clear.shared": "Futa gumzo la mradi",
+  "agentChat.clear.ownConfirm":
+    "Futa gumzo lako na mawakala wako katika mradi huu (kichupo cha Wote na vichupo binafsi) pamoja na muhtasari wake? Hili haliwezi kutenduliwa.",
+  "agentChat.clear.ownConfirmShared":
+    "Futa vichupo vyako binafsi na mawakala wako katika mradi huu pamoja na muhtasari wake? Kichupo cha Wote kilicho wazi kwa wote kinabaki.",
+  "agentChat.clear.sharedConfirm":
+    "Futa kila ujumbe wa kichupo cha Wote, kwa kila mwanachama na wakala, pamoja na muhtasari wake? Vichupo binafsi vinabaki.",
+  "agentChat.clear.done": "Historia ya gumzo imefutwa.",
 } satisfies AgentChatMessages;

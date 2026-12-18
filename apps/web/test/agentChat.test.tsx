@@ -49,6 +49,12 @@ const base = {
   summaryKeeper: null as string | null,
   summaryFallback: null as string | null,
   summaryKeptBy: null as string | null,
+  keepDays: null as number | null,
+  clearedAt: null as string | null,
+  canClearOwn: true,
+  canClearShared: false,
+  setKeepDays: vi.fn<(days: number | null) => Promise<void>>(async () => {}),
+  clear: vi.fn<(chat: "own" | "shared") => Promise<void>>(async () => {}),
   setSummaryKeeper: vi.fn(async () => {}),
   setShared: vi.fn(async () => {}),
   setSummary: vi.fn(async () => {}),
@@ -397,6 +403,68 @@ describe("Project preferences: the project chat", () => {
       ).disabled,
     ).toBe(true);
     expect(screen.getByText("Only the project's Owners change this.")).toBeTruthy();
+  });
+
+  it("asks before a shorter time limit deletes messages, and sets a longer one at once (Owners)", async () => {
+    const { AgentChatSharing } = await import("../src/features/agent-chat/AgentChatPanel");
+    const setKeepDays = vi.fn<(days: number | null) => Promise<void>>(async () => {});
+    const chat = {
+      ...base,
+      canShare: true,
+      keepDays: 90,
+      setKeepDays,
+      messages: [],
+      unseen: 0,
+      send: vi.fn(),
+      setOpen: vi.fn(),
+    };
+    const { unmount } = render(<AgentChatSharing chat={chat} />);
+    const keep = screen.getByRole("combobox", { name: "Keep messages for" }) as HTMLSelectElement;
+    expect(keep.value).toBe("90");
+    // Longer: nothing is deleted, so no question.
+    fireEvent.change(keep, { target: { value: "365" } });
+    await waitFor(() => expect(setKeepDays).toHaveBeenCalledWith(365));
+    fireEvent.change(keep, { target: { value: "" } });
+    await waitFor(() => expect(setKeepDays).toHaveBeenCalledWith(null));
+    // Shorter: asks first, and Cancel changes nothing.
+    setKeepDays.mockClear();
+    fireEvent.change(keep, { target: { value: "30" } });
+    expect(screen.getByRole("alertdialog").textContent).toContain("Keep messages for 30 days?");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(setKeepDays).not.toHaveBeenCalled();
+    fireEvent.change(keep, { target: { value: "30" } });
+    fireEvent.click(screen.getByRole("button", { name: "Apply" }));
+    await waitFor(() => expect(setKeepDays).toHaveBeenCalledWith(30));
+    unmount();
+    // Only Owners change it.
+    render(<AgentChatSharing chat={{ ...chat, canShare: false }} />);
+    expect((screen.getByRole("combobox", { name: "Keep messages for" }) as HTMLSelectElement).disabled).toBe(
+      true,
+    );
+  });
+
+  it("deletes a chat history after asking: one's own, and the All tab open to everyone for Owners", async () => {
+    const { AgentChatSharing } = await import("../src/features/agent-chat/AgentChatPanel");
+    const clear = vi.fn<(chat: "own" | "shared") => Promise<void>>(async () => {});
+    const chat = { ...base, clear, messages: [], unseen: 0, send: vi.fn(), setOpen: vi.fn() };
+    const { unmount } = render(<AgentChatSharing chat={chat} />);
+    expect(screen.queryByRole("button", { name: "Delete project chat" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Delete my chat" }));
+    expect(screen.getByRole("alertdialog").textContent).toContain("the All tab and private tabs");
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(clear).toHaveBeenCalledWith("own"));
+    expect(await screen.findByText("Chat history deleted.")).toBeTruthy();
+    unmount();
+    clear.mockClear();
+    render(<AgentChatSharing chat={{ ...chat, shared: true, canShare: true, canClearShared: true }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Delete my chat" }));
+    // While the All tab is open to everyone, one's own history is the private tabs only.
+    expect(screen.getByRole("alertdialog").textContent).toContain("The All tab open to everyone stays.");
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete project chat" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(clear).toHaveBeenCalledWith("shared"));
+    expect(clear).toHaveBeenCalledTimes(1);
   });
 });
 
