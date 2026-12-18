@@ -327,14 +327,16 @@ describe("other modes on the map", () => {
     act(() => zoomTo(16));
     expect(features("om-rails")).toHaveLength(2);
     expect(build.mock.calls.length).toBe(builds);
-    // A changed drawing while zoomed in: the last rails stay until its own come, from one build.
+    // A changed drawing while zoomed in: its tracks show as lines, never the older rails, until its own rails
+    // come from the same build as its tracks.
     const changed = { tracks: [{ id: 1 }, { id: 2 }], stations: [] } as never;
     second.rerender(<OtherModesLayer {...props} railway={changed} active="street" />);
-    expect(features("om-rails")).toHaveLength(2);
+    expect(features("om-rails")).toHaveLength(0);
+    expect(ranges["om-rail-tracks"]).toEqual([0, 24]);
+    await waitFor(() => expect(features("om-rails")).toHaveLength(2));
     expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
-    await waitFor(() => expect(build.mock.calls.length).toBe(builds + 1));
-    expect(features("om-rails")).toHaveLength(2);
-    // Changed while zoomed out, the older rails go: they are not shown when the map comes near again.
+    expect(build.mock.calls.length).toBe(builds + 1);
+    // Changed while zoomed out: no rails until the map comes near again.
     act(() => zoomTo(6));
     const again = { tracks: [{ id: 3 }], stations: [] } as never;
     second.rerender(<OtherModesLayer {...props} railway={again} active="street" />);

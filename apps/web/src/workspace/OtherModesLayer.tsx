@@ -262,7 +262,7 @@ export function OtherModesLayer({
   loadRail?: RailEngineLoader;
 }) {
   const [railGeo, setRailGeo] = useState<ReturnType<typeof fc> | null>(null);
-  // The rails on the map and the drawing they were built for (the last ones stay until a changed drawing's come).
+  // The rails on the map and the drawing they were built for: only ever the drawing shown.
   const [railsGeo, setRailsGeo] = useState<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
   const showRail = active !== "rail" && Boolean(railway?.tracks.length || railway?.stations.length);
 
@@ -293,7 +293,7 @@ export function OtherModesLayer({
   // of the backdrop (Syria: 9.6 of 14.6 MB), so they are built only while the map is zoomed in far enough to draw
   // them, not when the project opens (Homlo, 18 Dec): in the same build when the map is already near, otherwise
   // when it first comes near. Built rails stay for their drawing while the map zooms out and in again; until a
-  // changed drawing's rails come, the last ones stay on the map rather than flashing away.
+  // changed drawing's rails come, its tracks are drawn as lines at every zoom (never an older drawing's rails).
   const railsOf = useRef<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
   const railsFor = useRef<Network | null>(null); // the drawing whose rails are being built
   const nearNow = useRef(near);
@@ -316,8 +316,6 @@ export function OtherModesLayer({
         },
         (e: unknown) => {
           if (withRails && railsFor.current === rw) railsFor.current = null;
-          // No rails for the drawing shown: none rather than an older drawing's.
-          if (withRails && current.current === rw && railsOf.current?.railway !== rw) setRailsGeo(null);
           throw e;
         },
       );
@@ -332,9 +330,7 @@ export function OtherModesLayer({
     }
     let live = true;
     const kept = railsOf.current?.railway === railway;
-    if (kept) setRailsGeo(railsOf.current);
-    // Zoomed out, an older drawing's rails are not drawn; they go rather than showing when the map comes near.
-    else if (!nearNow.current) setRailsGeo(null);
+    setRailsGeo(kept ? railsOf.current : null);
     const names: LayerName[] =
       nearNow.current && !kept ? ["tracks", "platforms", "rails"] : ["tracks", "platforms"];
     buildRails(railway, names).then(
@@ -361,8 +357,6 @@ export function OtherModesLayer({
 
   // The tracks are drawn as lines up to the zoom the rails take over from, and on while no rails are drawn.
   useEffect(() => {
-    // An older drawing's rails stay only while zoomed in and its own are on the way (they are dropped when the
-    // drawing changes zoomed out, or its build fails), so the range does not flip on each change.
     if (map?.getLayer(TRACKS_LAYER)) map.setLayerZoomRange(TRACKS_LAYER, 0, railsGeo ? RAILS_MIN_ZOOM : 24);
   }, [map, railsGeo]);
 
