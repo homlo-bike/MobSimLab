@@ -129,6 +129,29 @@ describe("logging", () => {
     expect(left[0]?.t).toBeNull();
   });
 
+  it("gives up the upkeep, not the log, while a long read holds the log table", async () => {
+    const day = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10).replaceAll("-", "");
+    await su.query(`DROP TABLE IF EXISTS logs.entry_${day}`);
+    const reader = await db.superuser();
+    const upkeep = app.get(LogMaintenance);
+    try {
+      await reader.query("BEGIN; LOCK TABLE logs.entry IN ACCESS SHARE MODE");
+      upkeep.lockTimeout = "1s";
+      const started = Date.now();
+      await upkeep.maintain();
+      expect(Date.now() - started).toBeLessThan(10_000);
+      const { rows } = await su.query(`SELECT to_regclass('logs.entry_${day}') AS t`);
+      expect(rows[0]?.t).toBeNull();
+    } finally {
+      await reader.query("ROLLBACK");
+      await reader.end();
+    }
+    // The next upkeep makes the partition.
+    await upkeep.maintain();
+    const { rows } = await su.query(`SELECT to_regclass('logs.entry_${day}') AS t`);
+    expect(rows[0]?.t).not.toBeNull();
+  });
+
   it("lets the worker store entries only as origin worker", async () => {
     const worker = new Client({
       host: db.host,
