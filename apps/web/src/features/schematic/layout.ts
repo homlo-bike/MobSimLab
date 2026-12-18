@@ -162,35 +162,106 @@ export function layout(
   longRun = 0,
   base: Readonly<Record<string, LonLat>> | null = null,
 ): LayoutResult {
+  const ask: LayoutAsk = { net, origin, pins, straighten, longRun, base };
   // The same network laid out again (the Schematic opened again, or a layout saved with the project): the kept
   // result, copied.
-  const key = hashText(
+  const key = layoutKey(ask);
+  const known = knownLayout(key);
+  if (known) return known;
+  const out = layoutOf(ask);
+  keepLayout(key, out);
+  return copyLayout(out);
+}
+
+/** What a layout is worked out from (the arguments of `layout`). */
+export interface LayoutAsk {
+  net: SchematicNetwork;
+  origin: LonLat;
+  pins: Readonly<Record<string, Pt>>;
+  straighten: boolean;
+  longRun: number;
+  base: Readonly<Record<string, LonLat>> | null;
+}
+
+/** Purpose: the fingerprint of a layout's inputs, the key it is kept under. */
+export function layoutKey(a: LayoutAsk): string {
+  return hashText(
     JSON.stringify([
       LAYOUT_VERSION,
-      net.stations.map((st) => [st.key, st.lonlat]),
-      edgesOf(net),
-      origin,
-      Object.entries(pins).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
-      straighten,
-      longRun,
-      base,
+      a.net.stations.map((st) => [st.key, st.lonlat]),
+      edgesOf(a.net),
+      a.origin,
+      Object.entries(a.pins).sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0)),
+      a.straighten,
+      a.longRun,
+      a.base,
     ]),
   );
+}
+
+/**
+ * Purpose: the layout kept for the page or saved with the project under a key, copied, or null.
+ * Side effects: marks it as the most recently used.
+ */
+export function knownLayout(key: string): LayoutResult | null {
   let out = laidOut.get(key);
-  if (out) {
-    laidOut.delete(key);
-  } else {
+  if (out) laidOut.delete(key);
+  else {
     const saved = recallAnswer(key);
-    out = saved ? (JSON.parse(saved) as LayoutResult) : undefined;
-    if (!out) {
-      out = base ? placeAt(net, origin, pins, base) : layoutNow(net, origin, pins, straighten, longRun);
-      rememberAnswer(key, JSON.stringify(out));
-    }
+    if (!saved) return null;
+    out = JSON.parse(saved) as LayoutResult;
     if (laidOut.size >= KEEP_LAYOUTS) laidOut.delete(laidOut.keys().next().value!);
   }
   laidOut.set(key, out);
-  return { pos: out.pos.map((p) => [p[0], p[1]]), unit: out.unit };
+  return copyLayout(out);
 }
+
+/**
+ * Purpose: keep a layout worked out for a key (here or in a worker), for the page and with the project.
+ * Side effects: the project's kept answers are saved shortly after.
+ */
+export function keepLayout(key: string, out: LayoutResult): void {
+  rememberAnswer(key, JSON.stringify(out));
+  if (laidOut.has(key)) laidOut.delete(key);
+  else if (laidOut.size >= KEEP_LAYOUTS) laidOut.delete(laidOut.keys().next().value!);
+  laidOut.set(key, copyLayout(out));
+}
+
+/**
+ * Purpose: work out a layout, without the kept ones (what a worker runs; it takes seconds for thousands of
+ * stations). Output: as `layout`.
+ */
+export function layoutOf(a: LayoutAsk): LayoutResult {
+  return a.base
+    ? placeAt(a.net, a.origin, a.pins, a.base)
+    : layoutNow(a.net, a.origin, a.pins, a.straighten, a.longRun);
+}
+
+/**
+ * Purpose: the stations where the planner pinned them, the others at their places on the ground, with the
+ * layout's unit: what shows while the layout is worked out away from the page and no earlier one fits.
+ */
+export function groundLayout(a: LayoutAsk): LayoutResult {
+  const ground = a.net.stations.map((s) => project(a.origin, s.lonlat));
+  const unit = Math.max(
+    50,
+    median(
+      edgesOf(a.net).map(([x, y]) =>
+        Math.hypot(ground[y]![0] - ground[x]![0], ground[y]![1] - ground[x]![1]),
+      ),
+    ),
+  );
+  const pos = a.net.stations.map((s, i): Pt => {
+    const p = a.pins[s.key];
+    return p ? [p[0], p[1]] : ground[i]!;
+  });
+  return { pos, unit };
+}
+
+const copyLayout = (l: LayoutResult): LayoutResult => ({
+  pos: l.pos.map((p) => [p[0], p[1]]),
+  unit: l.unit,
+});
 
 /** The layout code's version in the fingerprint of a kept layout. */
 const LAYOUT_VERSION = codeVersion(import.meta.url);

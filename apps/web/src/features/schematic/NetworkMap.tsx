@@ -33,7 +33,10 @@ import {
   WATER_FILL,
   WATER_LINE,
 } from "./common";
-import { DEFAULT_LONG_RUN, defaultOrigin, layout, type Pt, snapToNeighbours } from "./layout";
+import { DEFAULT_LONG_RUN, defaultOrigin, type Pt, snapToNeighbours } from "./layout";
+import { useLayout } from "./away";
+import { ConsoleBusy } from "../../shell/JobProgress";
+import { engineErrorText } from "../../i18n/engine";
 import type { Layer, SchematicNetwork } from "./lines";
 import { loomPlaces } from "./loom";
 import { routeOf } from "./corridors";
@@ -111,10 +114,9 @@ export function NetworkMap({
     () => loomPlaces(net, { loom: doc.loom, straighten }, [ox, oy], longRun),
     [net, doc.loom, straighten, ox, oy, longRun],
   );
-  const laid = useMemo(
-    () => layout(net, [ox, oy], doc.pins, straighten, longRun, base),
-    [net, ox, oy, doc.pins, straighten, longRun, base],
-  );
+  // Worked out away from the page: thousands of stations take seconds (the one before shows meanwhile).
+  const layoutState = useLayout(net, origin, doc.pins, straighten, longRun, base);
+  const laid = layoutState.laid;
   const unit = laid.unit;
   // Stations with the same name within walking distance are one interchange: joined, at the planner's spacing.
   const links = useMemo(() => interchangeLinks(net), [net]);
@@ -442,6 +444,12 @@ export function NetworkMap({
 
   return (
     <div ref={wrapRef} className="relative w-fit max-w-full">
+      <ConsoleBusy label={t("schematic.title")} step={layoutState.busy ? t("results.calculating") : null} />
+      {layoutState.failed != null && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          {engineErrorText(layoutState.failed)}
+        </p>
+      )}
       <svg
         ref={svgRef}
         role="img"

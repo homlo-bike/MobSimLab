@@ -5,61 +5,27 @@
  * there are no workers (the tests) it runs on the page as before.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type AwayCalls, awayCalls, canRunAway } from "../../shell/awayCalls";
-import { startEngine } from "../../shell/serverWorker";
+import { canRunAway } from "../../shell/awayCalls";
+import { idleEngine } from "../../shell/idleEngine";
 import { type Appraisal, type AppraisalInput, appraise } from "./model";
 import { fromWire, toWire } from "./wire";
 
 /** What stopped means, for a call that was waiting. */
 const STOPPED = "the appraisal on the server stopped";
 
-let calls: AwayCalls | null = null;
-/** How long the engine is kept open after an answer, for the next change of a setting, ms. */
-export const IDLE_END_MS = 20_000;
-let idle: ReturnType<typeof setTimeout> | null = null;
-/** Calls under way: the engine is not ended while one is. */
-let under = 0;
+export { IDLE_END_MS } from "../../shell/idleEngine";
 
-/**
- * Purpose: one appraisal in its engine, kept open for `IDLE_END_MS` after an answer. When the engine stopped (the
- * connection was lost) or was ended, the next call starts another.
- */
+const callAppraisal = idleEngine(
+  "appraisal",
+  () => new Worker(new URL("./appraisal.worker.ts", import.meta.url), { type: "module" }),
+  STOPPED,
+  "appraisal",
+);
+
+/** Purpose: one appraisal in its engine (`idleEngine`). */
 export function appraiseAway(input: AppraisalInput, draws: number | undefined): Promise<Appraisal> {
-  if (!calls) {
-    const worker = startEngine(
-      "appraisal",
-      () => new Worker(new URL("./appraisal.worker.ts", import.meta.url), { type: "module" }),
-    );
-    const c = awayCalls(worker, STOPPED, "appraisal");
-    const failed = worker.onerror;
-    worker.onerror = (e) => {
-      if (calls === c) calls = null;
-      failed?.(e);
-    };
-    calls = c;
-  }
-  if (idle) clearTimeout(idle);
-  idle = null;
-  const c = calls;
-  under++;
-  // Ended once idle: a page may keep only a few engines open on the server, and the others need the places.
-  const later = () => {
-    if (--under > 0) return;
-    idle = setTimeout(() => {
-      if (calls !== c) return;
-      calls = null;
-      c.end();
-    }, IDLE_END_MS);
-  };
-  return c.call<string>("appraise", toWire({ input, draws })).then(
-    (text) => {
-      later();
-      return fromWire<Appraisal>(text);
-    },
-    (e: unknown) => {
-      later();
-      throw e;
-    },
+  return callAppraisal<string>("appraise", toWire({ input, draws })).then((text) =>
+    fromWire<Appraisal>(text),
   );
 }
 

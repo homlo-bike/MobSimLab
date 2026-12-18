@@ -50,6 +50,7 @@ export const ENGINES = [
   "engines",
   "replay",
   "appraisal",
+  "schematic",
 ] as const;
 
 const openBody = z.object({ id: z.string().min(1).max(100), worker: z.enum(ENGINES) });

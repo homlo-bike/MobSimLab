@@ -20,6 +20,7 @@ export const COMPUTE_WORKERS: Record<ComputeWorkerName, () => Promise<unknown>> 
   engines: () => import("./engines.worker"),
   replay: () => import("../features/capacity/replay.worker"),
   appraisal: () => import("../features/appraisal/appraisal.worker"),
+  schematic: () => import("../features/schematic/layout.worker"),
 };
 
 /** Purpose: load one engine into this thread. Inputs: its name. Throws for a name that is not an engine. */
