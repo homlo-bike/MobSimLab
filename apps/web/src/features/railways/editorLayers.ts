@@ -28,7 +28,8 @@ export interface LayerPatch {
  * Runs where the engine runs (the worker), so the page gets only the difference.
  */
 export class LayerDiffer {
-  private readonly last = new Map<string, { text: string; ids: Map<string, number[]> }>();
+  /** Each layer as last sent: its text (null after a part was replaced) and the ids of its features. */
+  private readonly last = new Map<string, { text: string | null; ids: Map<string, number[]> }>();
   private nextId = 1;
 
   /**
@@ -59,6 +60,49 @@ export class LayerDiffer {
     this.last.set(layer, { text, ids });
     return patch;
   }
+
+  /**
+   * Purpose: what changed in a layer when only some features were built again (a part build, partBuild.ts).
+   * Inputs: the layer's name; the ids (`ref`) of the features built again; the part's features as JSON text,
+   * one per line, of which only those with one of these refs are taken.
+   * Output: the difference from what was sent before, or null when it is the same.
+   * Side effects: remembers the layer with these features replaced, for the next build.
+   */
+  replace(layer: LayerName, refs: ReadonlySet<number>, text: string): LayerPatch | null {
+    const before = this.last.get(layer);
+    const ids = new Map(before?.ids);
+    // The features of these refs drawn before, by their text, with their ids.
+    const gone = new Map<string, number[]>();
+    for (const [line, kept] of ids)
+      if (refs.has(refOf(line))) {
+        gone.set(line, [...kept]);
+        ids.delete(line);
+      }
+    const patch: LayerPatch = { layer, reset: false, remove: [], ids: [], add: [] };
+    const add = patch.add as string[];
+    for (const line of text === "" ? [] : text.split("\n")) {
+      if (!refs.has(refOf(line))) continue;
+      let id = gone.get(line)?.pop();
+      if (id === undefined) {
+        id = this.nextId++;
+        patch.ids.push(id);
+        add.push(line);
+      }
+      const same = ids.get(line);
+      if (same) same.push(id);
+      else ids.set(line, [id]);
+    }
+    for (const left of gone.values()) patch.remove.push(...left);
+    if (!patch.remove.length && !add.length) return null;
+    this.last.set(layer, { text: null, ids });
+    return patch;
+  }
+}
+
+/** Purpose: the `ref` of a feature's JSON text (NaN without one); its properties come after its geometry. */
+function refOf(line: string): number {
+  const at = line.lastIndexOf('"ref":');
+  return at < 0 ? NaN : parseInt(line.slice(at + 6, at + 26), 10);
 }
 
 /** Purpose: wait for the browser's next task, so it can paint and answer input meanwhile. */
