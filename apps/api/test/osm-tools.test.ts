@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -52,5 +52,61 @@ describe.skipIf(!hasOsmium)("street tiles cut from a project's extract", () => {
     expect(copies).toHaveLength(1);
     expect(copies[0]!.endsWith(".osm.pbf")).toBe(true);
     expect(existsSync(join(dir, copies[0]!))).toBe(true);
+  });
+});
+
+describe.skipIf(!hasOsmium)("cutting one file to several polygon sets", () => {
+  const dir = mkdtempSync(join(tmpdir(), "msl-osm-cuts-"));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  const square = (w: number, s: number, e: number, n: number) =>
+    JSON.stringify({
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {},
+          geometry: {
+            type: "Polygon",
+            coordinates: [
+              [
+                [w, s],
+                [e, s],
+                [e, n],
+                [w, n],
+                [w, s],
+              ],
+            ],
+          },
+        },
+      ],
+    });
+  const opl = (file: string) => execFileSync("osmium", ["cat", "-f", "opl", file]).toString("utf8");
+
+  it("makes in one read the same cuts as one read per set", async () => {
+    const source = join(dir, "source.osm.pbf");
+    execFileSync("osmium", ["cat", "-o", source, join(__dirname, "fixtures", "small.osm")]);
+    const tools = new OsmTools(60_000);
+    const sets = [square(6.999, 49.999, 7.0015, 50.0015), square(7.0035, 50.0035, 7.02, 50.02)];
+    const files = sets.map((g, i) => {
+      const f = join(dir, `set-${i}.geojson`);
+      writeFileSync(f, g);
+      return f;
+    });
+    for (const [i, f] of files.entries())
+      await tools.extractPolygons(source, f, join(dir, `one-${i}.osm.pbf`));
+    const config = join(dir, "cuts.json");
+    await tools.extractPolygonsTogether(
+      source,
+      files.map((f, i) => ({ polygonFile: f, output: join(dir, `together-${i}.osm.pbf`) })),
+      config,
+    );
+    for (const i of [0, 1]) {
+      const one = opl(join(dir, `one-${i}.osm.pbf`));
+      expect(one).toMatch(/^w/m);
+      expect(opl(join(dir, `together-${i}.osm.pbf`))).toBe(one);
+    }
+    expect(opl(join(dir, "one-0.osm.pbf"))).not.toBe(opl(join(dir, "one-1.osm.pbf")));
+    // The config file is removed after the run.
+    expect(existsSync(config)).toBe(false);
   });
 });

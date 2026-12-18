@@ -551,7 +551,7 @@ export function DepotEditor({
                 }}
                 className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
               >
-                <span className="min-w-0 flex-1 truncate font-medium">{d.name}</span>
+                <span className="bidi-name min-w-0 flex-1 truncate font-medium">{d.name}</span>
                 <span className="shrink-0 text-xs text-slate-500">
                   {t("depot.slotsN", { n: (d.layout?.lanes ?? []).reduce((s, l) => s + l.slots.length, 0) })}
                 </span>

@@ -517,7 +517,7 @@ export function RegionEditor({
                     className="flex min-h-11 w-full flex-col justify-center rounded-lg bg-white px-2 text-left hover:bg-indigo-100"
                     onClick={() => choosePlace(p)}
                   >
-                    <span className="truncate font-medium">{p.name}</span>
+                    <span className="bidi-name truncate font-medium">{p.name}</span>
                     <span className="truncate text-xs text-slate-500">
                       {[p.kind, p.context].filter(Boolean).join(" · ")}
                     </span>
@@ -543,7 +543,7 @@ export function RegionEditor({
                     className="flex min-h-11 w-full items-center gap-2 rounded-lg bg-white px-2 text-left hover:bg-indigo-100"
                     onClick={() => void importArea(a)}
                   >
-                    <span className="min-w-0 flex-1 truncate font-medium">{a.name}</span>
+                    <span className="bidi-name min-w-0 flex-1 truncate font-medium">{a.name}</span>
                     <span className="shrink-0 text-xs text-slate-500">
                       {a.kind}
                       {a.adminLevel ? ` ${a.adminLevel}` : ""} ·{" "}
@@ -686,7 +686,7 @@ export function RegionEditor({
                   aria-current={r.id === selected ? "true" : undefined}
                   className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
                 >
-                  <span className="min-w-0 flex-1 truncate font-medium">{r.name}</span>
+                  <span className="bidi-name min-w-0 flex-1 truncate font-medium">{r.name}</span>
                   <span className="shrink-0 text-xs text-slate-500">
                     {tn(
                       "reg.values",

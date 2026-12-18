@@ -26,7 +26,9 @@ export type ComputeWorkerName =
   | "lanes"
   | "journey-planner"
   | "engines"
-  | "replay";
+  | "replay"
+  | "appraisal"
+  | "schematic";
 
 /** The part of a Web Worker the engines use. */
 export interface WorkerLike {

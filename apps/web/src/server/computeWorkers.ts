@@ -19,6 +19,8 @@ export const COMPUTE_WORKERS: Record<ComputeWorkerName, () => Promise<unknown>> 
   "journey-planner": () => import("../features/journey-planner/journeyPlanner.worker"),
   engines: () => import("./engines.worker"),
   replay: () => import("../features/capacity/replay.worker"),
+  appraisal: () => import("../features/appraisal/appraisal.worker"),
+  schematic: () => import("../features/schematic/layout.worker"),
 };
 
 /** Purpose: load one engine into this thread. Inputs: its name. Throws for a name that is not an engine. */

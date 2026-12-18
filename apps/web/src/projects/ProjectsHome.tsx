@@ -353,7 +353,7 @@ export function ProjectsHome({
             className="h-10 w-14 shrink-0 rounded-lg md:h-24 md:w-full md:rounded-none"
           />
           <span className="block min-w-0 md:px-3 md:pt-2.5 md:pb-3 md:pe-12">
-            <span className="block truncate font-semibold">{p.name}</span>
+            <span className="bidi-name block truncate font-semibold">{p.name}</span>
             <span id={`meta-${p.id}`} className="flex items-center gap-1 truncate text-xs text-slate-500">
               {(shelfOf(p) === "viewOnly" || shelfOf(p) === "public") && <EyeIcon size={14} />}
               {meta}
@@ -528,7 +528,7 @@ export function ProjectsHome({
             <div className="flex items-center gap-3 border-b border-slate-200 px-4 pb-2">
               <span className="avatar">{initials(menu.project.name)}</span>
               <div className="min-w-0 flex-1">
-                <div className="truncate font-semibold">{menu.project.name}</div>
+                <div className="bidi-name truncate font-semibold">{menu.project.name}</div>
                 <div className="text-xs text-slate-500">{t("home.longPress")}</div>
               </div>
             </div>
