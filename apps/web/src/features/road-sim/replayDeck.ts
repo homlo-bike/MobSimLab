@@ -96,6 +96,9 @@ export class ReplayDeck {
   private readonly overlay = new MapboxOverlay({ interleaved: false, layers: [] });
   private readonly trips: ReplayTrip[];
   private readonly lineColor: Map<number, string>;
+  /** Each line's name, mode and vehicle size, looked up once rather than for every vehicle in every frame. */
+  private readonly lineOf: Map<number, { name: string; mode: string; length: number; width: number }>;
+  private readonly colours = new Map<string, [number, number, number, number]>();
   private last: { t: number; visuals: VehicleVisuals } | null = null;
   private readonly onZoom = () => this.last && this.setTime(this.last.t, this.last.visuals);
 
@@ -105,6 +108,12 @@ export class ReplayDeck {
   ) {
     this.trips = replayTrips(replay);
     this.lineColor = new Map(replay.lines.map((l) => [l.index, l.color]));
+    this.lineOf = new Map(
+      replay.lines.map((l) => {
+        const [length, width] = replaySize(replay, l.index);
+        return [l.index, { name: l.name, mode: l.mode, length, width }];
+      }),
+    );
     map.addControl(this.overlay);
     // Dots turn into shapes, and labels show, as the map zooms past their zoom.
     map.on("zoomend", this.onZoom);
@@ -115,24 +124,24 @@ export class ReplayDeck {
     this.last = { t, visuals };
     const r = this.replay;
     const zoom = this.map.getZoom();
-    const name = new Map(r.lines.map((l) => [l.index, l.name]));
-    const mode = new Map(r.lines.map((l) => [l.index, l.mode]));
+    const toScale = zoom >= TO_SCALE_ZOOM;
+    const labels = zoom >= LABEL_ZOOM;
     const drawn: Drawn[] = vehiclesAt(r, t).map((v) => {
       const state = vehicleState(v, visuals);
       const hex = state ? visuals.colors[state] : (this.lineColor.get(v.line) ?? "#d2392c");
-      const [length, width] = replaySize(r, v.line);
+      const line = this.lineOf.get(v.line);
       return {
         id: v.id,
         lonlat: v.lonlat,
-        ring: vehicleShape(v.lonlat, v.heading, length, width, mode.get(v.line)),
+        // The outline only where it is drawn: zoomed out every vehicle is a dot.
+        ring: toScale ? this.ring(v.lonlat, v.heading, v.line) : [],
         // A parked vehicle without stop times keeps its line's colour, faded, as before.
-        color: rgb(hex, !state && v.parked ? 115 : 255),
+        color: this.colour(hex, !state && v.parked ? 115 : 255),
         parked: v.parked,
-        label: `${name.get(v.line) ?? ""} ${v.number}`.trim(),
+        label: labels ? `${line?.name ?? ""} ${v.number}`.trim() : "",
       };
     });
     const now = t - r.begin;
-    const toScale = zoom >= TO_SCALE_ZOOM;
     this.overlay.setProps({
       layers: [
         new TripsLayer<ReplayTrip>({
@@ -149,9 +158,11 @@ export class ReplayDeck {
           widthUnits: "pixels",
           getWidth: 3,
         }),
+        // The layer not shown at this zoom gets no vehicles: deck.gl rebuilds a hidden layer's buffers too, and
+        // cutting the outlines of thousands of vehicles into triangles every frame is what slowed a large replay.
         new ScatterplotLayer<Drawn>({
           id: "replay-dots",
-          data: drawn,
+          data: toScale ? [] : drawn,
           visible: !toScale,
           getPosition: (d) => d.lonlat,
           getFillColor: (d) => d.color,
@@ -166,7 +177,7 @@ export class ReplayDeck {
         }),
         new PolygonLayer<Drawn>({
           id: "replay-shapes",
-          data: drawn,
+          data: toScale ? drawn : [],
           visible: toScale,
           getPolygon: (d) => d.ring,
           getFillColor: (d) => d.color,
@@ -177,7 +188,7 @@ export class ReplayDeck {
         }),
         new TextLayer<Drawn>({
           id: "replay-labels",
-          data: zoom >= LABEL_ZOOM ? drawn.filter((d) => !d.parked) : [],
+          data: labels ? drawn.filter((d) => !d.parked) : [],
           getPosition: (d) => d.lonlat,
           getText: (d) => d.label,
           getSize: 11,
@@ -192,6 +203,21 @@ export class ReplayDeck {
         }),
       ],
     });
+  }
+
+  /** Purpose: a colour as deck.gl takes it, read once per colour instead of once per vehicle and frame. */
+  private colour(hex: string, alpha: number): [number, number, number, number] {
+    const key = `${hex}/${alpha}`;
+    let c = this.colours.get(key);
+    if (!c) this.colours.set(key, (c = rgb(hex, alpha)));
+    return c;
+  }
+
+  /** Purpose: a vehicle's outline to scale, with its line's size (its mode's usual size for a line not listed). */
+  private ring(at: LonLat, heading: number, index: number): LonLat[] {
+    const line = this.lineOf.get(index);
+    const [length, width] = line ? [line.length, line.width] : replaySize(this.replay, index);
+    return vehicleShape(at, heading, length, width, line?.mode);
   }
 
   /** Purpose: take the replay off the map. */

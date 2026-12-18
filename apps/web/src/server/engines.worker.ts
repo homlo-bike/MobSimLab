@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 /**
  * The calculations that took one call of an engine on the page (energy, depot layout, GTFS, cargo bike, the mode
- * kits), in one worker the server runs (shell/serverWorker.ts): each message is one call `"<engine>.<function>"`
+ * kits, the appraisal), in one worker the server runs (shell/serverWorker.ts): each message is one call `"<engine>.<function>"`
  * with JSON texts, answered with the engine's JSON text (see `answerCalls`). Each engine's WebAssembly module is
  * loaded the first time it is called.
  */
@@ -13,6 +13,7 @@ let depot: Module<typeof import("../wasm/depot-layout/depot_layout_wasm.js")> = 
 let gtfs: Module<typeof import("../wasm/gtfs/gtfs_wasm.js")> = null;
 let cargo: Module<typeof import("../wasm/cargo-bike/cargo_bike_wasm.js")> = null;
 let kits: Module<typeof import("../wasm/mode-kits/mode_kits_wasm.js")> = null;
+let appraisal: Module<typeof import("../features/appraisal/wire")> = null;
 
 /** Purpose: a WebAssembly module, loaded and started once. */
 function started<T extends { default: () => Promise<unknown> }>(load: () => Promise<T>): Promise<T> {
@@ -80,6 +81,11 @@ async function run(method: string, a: unknown[]): Promise<unknown> {
       if (method === "kits.buildWaterLine") return m.build_water_line(str(a[0]));
       if (method === "kits.estimateZone") return m.estimate_zone(str(a[0]));
       return m.simulate_zone(str(a[0]));
+    }
+    case "appraisal.appraise": {
+      // Plain TypeScript, no WebAssembly: loaded on the first appraisal.
+      const m = await (appraisal ??= import("../features/appraisal/wire"));
+      return m.appraiseCall(str(a[0]));
     }
   }
   throw new Error(`unknown engine call ${method}`);

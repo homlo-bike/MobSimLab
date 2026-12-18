@@ -1,5 +1,6 @@
 import { Fragment, useContext, useEffect, useMemo } from "react";
 import { ConsoleBusy } from "../../shell/JobProgress";
+import { useAppraisal } from "./away";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -48,7 +49,6 @@ import {
   type AppraisalDoc,
   type AppraisalRow,
   appraisalSettingGroups,
-  appraise,
   libraryValue,
   mca,
   newId,
@@ -214,17 +214,13 @@ export function AppraisalSection({
     () => countryFacts(facts, ownGrid, libraryRange(GRID, "bus")?.central ?? 0),
     [facts, ownGrid],
   );
-  const result = useMemo(
-    () =>
-      costs && lines.length
-        ? appraise({ lines, fares, prefs, perIntl, perUsd, income, country }, draws)
-        : null,
-    [costs, lines, fares, prefs, perIntl, perUsd, income, country, draws],
-  );
   const input = useMemo(
     () => ({ lines, fares, prefs, perIntl, perUsd, income, country }),
     [lines, fares, prefs, perIntl, perUsd, income, country],
   );
+  // Worked out away from the page: the Monte Carlo draws of many lines froze it on every change.
+  const appraisal = useAppraisal(costs && lines.length ? input : null, draws);
+  const result = appraisal.result;
   const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
   const elasticity = paramValue(EQUITY_ELASTICITY, "*", prefs)[1];
   const gains = useMemo(
@@ -317,7 +313,10 @@ export function AppraisalSection({
       <p className="mt-1 max-w-3xl text-slate-600">
         {t("apr.intro", { draws: result?.draws ?? draws ?? 200 })}
       </p>
-      <ConsoleBusy label={t("apr.title")} step={costs ? null : t("apr.waiting")} />
+      <ConsoleBusy
+        label={t("apr.title")}
+        step={!costs ? t("apr.waiting") : appraisal.busy ? t("results.calculating") : null}
+      />
       {costs && !lines.length && (
         <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("apr.noLines")}

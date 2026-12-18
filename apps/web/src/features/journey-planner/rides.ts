@@ -58,33 +58,128 @@ interface OnTrack {
   dist: number;
 }
 
-/** Purpose: the closest point on any track. */
-function onTrack(tracks: readonly (readonly LonLat[])[], p: LonLat): OnTrack | null {
-  const [kx, ky] = metres(p[1]);
-  let best: OnTrack | null = null;
+/** Size of the cells the track segments are filed in, m: a point looks only at the cells within reach. */
+const SEG_CELL_M = 500;
+
+/**
+ * What the ride paths of one railway share, built once for its tracks rather than for every ride: the track
+ * ends joined into nodes, the tracks touching each node, the tracks' lengths, and the segments filed in cells.
+ * A national network has thousands of tracks, and the crowding map asks for a path for every pair of stations.
+ */
+interface TrackGraph {
+  kx: number;
+  ky: number;
+  ends: (readonly [number, number] | null)[];
+  touching: number[][];
+  lengths: number[];
+  nodeCount: number;
+  /** Segments by cell (`x,y` of `SEG_CELL_M` cells), as track × 2^20 + segment, in track and segment order. */
+  cells: Map<string, number[]>;
+}
+
+const graphs = new WeakMap<readonly (readonly LonLat[])[], TrackGraph>();
+
+/** Purpose: the shared graph of a railway's tracks, measured at the latitude of `near` (made once per tracks). */
+function trackGraph(tracks: readonly (readonly LonLat[])[], near: LonLat): TrackGraph {
+  const kept = graphs.get(tracks);
+  if (kept) return kept;
+  const [kx, ky] = metres(near[1]);
+  // Nodes: the ends of every track, ends close together being one.
+  const nodes: LonLat[] = [];
+  // Ends in a grid of `JOIN_M` cells, so finding a near one looks at the 3×3 cells around it only.
+  const grid = new Map<string, number[]>();
+  const cell = (p: LonLat): [number, number] => [
+    Math.floor((p[0] * kx) / JOIN_M),
+    Math.floor((p[1] * ky) / JOIN_M),
+  ];
+  const nodeOf = (p: LonLat): number => {
+    const [cx, cy] = cell(p);
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++)
+        for (const i of grid.get(`${cx + dx},${cy + dy}`) ?? [])
+          if (Math.hypot((nodes[i]![0] - p[0]) * kx, (nodes[i]![1] - p[1]) * ky) <= JOIN_M) return i;
+    nodes.push(p);
+    const key = `${cx},${cy}`;
+    const at = grid.get(key);
+    if (at) at.push(nodes.length - 1);
+    else grid.set(key, [nodes.length - 1]);
+    return nodes.length - 1;
+  };
+  const ends = tracks.map((line) =>
+    line.length >= 2 ? ([nodeOf(line[0]!), nodeOf(line[line.length - 1]!)] as const) : null,
+  );
+  const touching: number[][] = nodes.map(() => []);
+  ends.forEach((e, track) => {
+    if (!e) return;
+    touching[e[0]]!.push(track);
+    if (e[1] !== e[0]) touching[e[1]]!.push(track);
+  });
+  // Each segment in every cell a point within reach of it can fall in: points along it every half cell, each
+  // with a box of the reach (a quarter more, as the scale changes with the latitude) and the quarter cell to
+  // the next point, so a long straight across open country is not filed in every cell of its whole box.
+  const cells = new Map<string, number[]>();
+  const step = SEG_CELL_M / 2;
+  const pad = MAX_TO_TRACK_M * 1.25 + step / 2;
   tracks.forEach((line, track) => {
     for (let seg = 0; seg + 1 < line.length; seg++) {
-      const [ax, ay] = [(line[seg]![0] - p[0]) * kx, (line[seg]![1] - p[1]) * ky];
-      const [bx, by] = [(line[seg + 1]![0] - p[0]) * kx, (line[seg + 1]![1] - p[1]) * ky];
-      const [dx, dy] = [bx - ax, by - ay];
-      const len2 = dx * dx + dy * dy;
-      const t = len2 > 0 ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / len2)) : 0;
-      const dist = Math.hypot(ax + dx * t, ay + dy * t);
-      if (!best || dist < best.dist)
-        best = {
-          track,
-          seg,
-          t,
-          dist,
-          point: [
-            line[seg]![0] + (line[seg + 1]![0] - line[seg]![0]) * t,
-            line[seg]![1] + (line[seg + 1]![1] - line[seg]![1]) * t,
-          ],
-        };
+      const [a, b] = [line[seg]!, line[seg + 1]!];
+      const [ax, ay, bx, by] = [a[0] * kx, a[1] * ky, b[0] * kx, b[1] * ky];
+      const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
+      const filed = new Set<string>();
+      for (let k = 0; k <= n; k++) {
+        const [x, y] = [ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n];
+        for (let cx = Math.floor((x - pad) / SEG_CELL_M); cx <= Math.floor((x + pad) / SEG_CELL_M); cx++)
+          for (let cy = Math.floor((y - pad) / SEG_CELL_M); cy <= Math.floor((y + pad) / SEG_CELL_M); cy++)
+            filed.add(`${cx},${cy}`);
+      }
+      for (const key of filed) {
+        const at = cells.get(key);
+        if (at) at.push(track * 2 ** 20 + seg);
+        else cells.set(key, [track * 2 ** 20 + seg]);
+      }
     }
   });
-  const found = best as OnTrack | null;
-  return found && found.dist <= MAX_TO_TRACK_M ? found : null;
+  const g = { kx, ky, ends, touching, lengths: tracks.map(lengthM), nodeCount: nodes.length, cells };
+  graphs.set(tracks, g);
+  return g;
+}
+
+/**
+ * Purpose: the closest point on any track within `MAX_TO_TRACK_M` of `p`. Only the segments filed in the cell
+ * of `p` are measured (every segment within reach is filed there), in track and segment order, so the first of
+ * two equally close ones is kept as when every track was measured.
+ */
+function onTrack(tracks: readonly (readonly LonLat[])[], g: TrackGraph, p: LonLat): OnTrack | null {
+  const near = g.cells.get(
+    `${Math.floor((p[0] * g.kx) / SEG_CELL_M)},${Math.floor((p[1] * g.ky) / SEG_CELL_M)}`,
+  );
+  if (!near) return null;
+  // Distances at the point's own latitude, as before.
+  const [kx, ky] = metres(p[1]);
+  let best: OnTrack | null = null;
+  for (const id of near) {
+    const track = Math.floor(id / 2 ** 20);
+    const seg = id - track * 2 ** 20;
+    const line = tracks[track]!;
+    const [ax, ay] = [(line[seg]![0] - p[0]) * kx, (line[seg]![1] - p[1]) * ky];
+    const [bx, by] = [(line[seg + 1]![0] - p[0]) * kx, (line[seg + 1]![1] - p[1]) * ky];
+    const [dx, dy] = [bx - ax, by - ay];
+    const len2 = dx * dx + dy * dy;
+    const t = len2 > 0 ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / len2)) : 0;
+    const dist = Math.hypot(ax + dx * t, ay + dy * t);
+    if (!best || dist < best.dist)
+      best = {
+        track,
+        seg,
+        t,
+        dist,
+        point: [
+          line[seg]![0] + (line[seg + 1]![0] - line[seg]![0]) * t,
+          line[seg]![1] + (line[seg + 1]![1] - line[seg]![1]) * t,
+        ],
+      };
+  }
+  return best && best.dist <= MAX_TO_TRACK_M ? best : null;
 }
 
 const lengthM = (line: readonly LonLat[]): number => {
@@ -102,12 +197,58 @@ function toTrackEnd(line: readonly LonLat[], p: OnTrack, toEnd: boolean): LonLat
 }
 
 /**
+ * A binary heap of nodes by cost, ties by the lower node: it hands out nodes in the order a scan for the
+ * cheapest would, so the paths are the same, without looking at every node each step.
+ */
+class NodeHeap {
+  private readonly items: [number, number][] = [];
+  get size() {
+    return this.items.length;
+  }
+  private less(a: [number, number], b: [number, number]) {
+    return a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+  }
+  push(cost: number, node: number) {
+    const h = this.items;
+    h.push([cost, node]);
+    let i = h.length - 1;
+    while (i > 0) {
+      const up = (i - 1) >> 1;
+      if (!this.less(h[i]!, h[up]!)) break;
+      [h[i], h[up]] = [h[up]!, h[i]!];
+      i = up;
+    }
+  }
+  pop(): [number, number] {
+    const h = this.items;
+    const top = h[0]!;
+    const last = h.pop()!;
+    if (h.length) {
+      h[0] = last;
+      let i = 0;
+      for (;;) {
+        const [l, r] = [2 * i + 1, 2 * i + 2];
+        let m = i;
+        if (l < h.length && this.less(h[l]!, h[m]!)) m = l;
+        if (r < h.length && this.less(h[r]!, h[m]!)) m = r;
+        if (m === i) break;
+        [h[i], h[m]] = [h[m]!, h[i]!];
+        i = m;
+      }
+    }
+    return top;
+  }
+}
+
+/**
  * Purpose: the shortest path along the railway's tracks between two points (two stations of a ride).
  * Tracks join where their ends meet. Output: `null` when either point is off the tracks or they are not joined.
  */
 export function trackPath(tracks: readonly (readonly LonLat[])[], from: LonLat, to: LonLat): LonLat[] | null {
-  const a = onTrack(tracks, from);
-  const b = onTrack(tracks, to);
+  if (!tracks.length) return null;
+  const g = trackGraph(tracks, from);
+  const a = onTrack(tracks, g, from);
+  const b = onTrack(tracks, g, to);
   if (!a || !b) return null;
   if (a.track === b.track) {
     const line = tracks[a.track]!;
@@ -115,49 +256,21 @@ export function trackPath(tracks: readonly (readonly LonLat[])[], from: LonLat, 
     const mid = forward ? line.slice(a.seg + 1, b.seg + 1) : line.slice(b.seg + 1, a.seg + 1).reverse();
     return [a.point, ...mid, b.point];
   }
-  // Nodes: the ends of every track, ends close together being one.
-  const [kx, ky] = metres(from[1]);
-  const nodes: LonLat[] = [];
-  // Ends in a grid of `JOIN_M` cells, so finding a near one looks at the 3×3 cells around it only.
-  const grid = new Map<string, number[]>();
-  const cell = (p: LonLat): [number, number] => [
-    Math.floor((p[0] * kx) / JOIN_M),
-    Math.floor((p[1] * ky) / JOIN_M),
-  ];
-  const nodeOf = (p: LonLat): number => {
-    const [cx, cy] = cell(p);
-    for (let dx = -1; dx <= 1; dx++)
-      for (let dy = -1; dy <= 1; dy++)
-        for (const i of grid.get(`${cx + dx},${cy + dy}`) ?? [])
-          if (Math.hypot((nodes[i]![0] - p[0]) * kx, (nodes[i]![1] - p[1]) * ky) <= JOIN_M) return i;
-    nodes.push(p);
-    const key = `${cx},${cy}`;
-    grid.set(key, [...(grid.get(key) ?? []), nodes.length - 1]);
-    return nodes.length - 1;
-  };
-  const ends = tracks.map((line) =>
-    line.length >= 2 ? ([nodeOf(line[0]!), nodeOf(line[line.length - 1]!)] as const) : null,
-  );
-  const touching: number[][] = nodes.map(() => []);
-  ends.forEach((e, track) => {
-    if (!e) return;
-    touching[e[0]]!.push(track);
-    if (e[1] !== e[0]) touching[e[1]]!.push(track);
-  });
-  const lengths = tracks.map(lengthM);
+  const { ends, touching, lengths } = g;
   // Dijkstra from the two ends of the first station's track to the two ends of the last one's.
-  const cost = new Array<number>(nodes.length).fill(Infinity);
-  const via = new Array<{ node: number; track: number } | null>(nodes.length).fill(null);
-  const done = new Array<boolean>(nodes.length).fill(false);
+  const cost = new Array<number>(g.nodeCount).fill(Infinity);
+  const via = new Array<{ node: number; track: number } | null>(g.nodeCount).fill(null);
+  const done = new Array<boolean>(g.nodeCount).fill(false);
   const startEnds = ends[a.track]!;
   const startLegs = [toTrackEnd(tracks[a.track]!, a, false), toTrackEnd(tracks[a.track]!, a, true)];
   startEnds.forEach((n, i) => {
     cost[n] = Math.min(cost[n]!, lengthM(startLegs[i]!));
   });
-  for (;;) {
-    let u = -1;
-    for (let i = 0; i < nodes.length; i++) if (!done[i] && (u < 0 || cost[i]! < cost[u]!)) u = i;
-    if (u < 0 || cost[u] === Infinity) break;
+  const heap = new NodeHeap();
+  for (const n of new Set(startEnds)) heap.push(cost[n]!, n);
+  while (heap.size) {
+    const [c0, u] = heap.pop();
+    if (done[u] || c0 !== cost[u]) continue;
     done[u] = true;
     for (const track of touching[u]!) {
       const e = ends[track]!;
@@ -166,6 +279,7 @@ export function trackPath(tracks: readonly (readonly LonLat[])[], from: LonLat, 
       if (c < cost[v]!) {
         cost[v] = c;
         via[v] = { node: u, track };
+        heap.push(c, v);
       }
     }
   }
