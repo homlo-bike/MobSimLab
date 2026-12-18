@@ -1,4 +1,5 @@
 import { Global, Module } from "@nestjs/common";
+import { LiveChanges } from "./live-changes";
 import { LiveHub } from "./live.hub";
 
 /**
@@ -7,5 +8,5 @@ import { LiveHub } from "./live.hub";
  * show agents at work, through the one hub the live gateway serves.
  */
 @Global()
-@Module({ providers: [LiveHub], exports: [LiveHub] })
+@Module({ providers: [LiveHub, LiveChanges], exports: [LiveHub] })
 export class LiveModule {}

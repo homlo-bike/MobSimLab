@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n/i18n";
 import type { MessageKey } from "../i18n/messages";
+import { useLiveChange } from "../collab/live";
 import { get } from "../session/api";
 import { useRunningJobs } from "../shell/jobs";
 import { useMessageConsole } from "../shell/messageConsole";
@@ -11,6 +12,8 @@ import { useMessageConsole } from "../shell/messageConsole";
  */
 const BUSY_MS = 3_000;
 const IDLE_MS = 60_000;
+/** How often runs under way are asked for while the live connection pings each change (useLiveChange). */
+const BUSY_LIVE_MS = 30_000;
 /** Progress is said each time a run is this much further, as a share of the whole. */
 const PROGRESS_STEP = 0.25;
 
@@ -125,8 +128,16 @@ function Watch({ projectId }: { projectId: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per answer from the server
   }, [runs]);
 
+  // The server pings each change of the project's runs: read at once then, and ask on its own only now and again.
+  const change = useLiveChange("runs");
+  const handled = useRef(change.pings);
+  // A ping not yet answered with a read (kept over effects that run again before the read starts).
+  const owed = useRef(false);
   useEffect(() => {
     let live = true;
+    if (change.pings !== handled.current) owed.current = true;
+    handled.current = change.pings;
+    const pinged = owed.current;
     const base = `/api/projects/${encodeURIComponent(projectId)}/simulation-runs`;
     const read = async () => {
       const list = (await get<{ runs?: Run[] }>(base)).runs ?? [];
@@ -147,8 +158,9 @@ function Watch({ projectId }: { projectId: string }) {
     const timer = setTimeout(
       () => {
         // In the background and nothing running: look again later, without asking the server.
-        if (runs !== null && !busy && typeof document !== "undefined" && document.hidden)
+        if (!pinged && runs !== null && !busy && typeof document !== "undefined" && document.hidden)
           return setRuns({ ...runs });
+        owed.current = false;
         read().then(
           (r) => live && setRuns(r),
           // Not allowed, or offline for a moment: keep what there was and look again later.
@@ -156,12 +168,12 @@ function Watch({ projectId }: { projectId: string }) {
             live && setRuns({ list: runs?.list ?? [], progress: runs?.progress ?? new Map(), failed: true }),
         );
       },
-      runs === null ? 0 : busy ? BUSY_MS : IDLE_MS,
+      runs === null || pinged ? 0 : busy ? (change.up ? BUSY_LIVE_MS : BUSY_MS) : IDLE_MS,
     );
     return () => {
       live = false;
       clearTimeout(timer);
     };
-  }, [projectId, runs, busy]);
+  }, [projectId, runs, busy, change.pings, change.up]);
   return null;
 }

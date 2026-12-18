@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import { createPortal } from "react-dom";
 import { useI18n } from "../../i18n/i18n";
 import { JobProgress } from "../../shell/JobProgress";
@@ -15,6 +16,8 @@ import { engineErrorText } from "../../i18n/engine";
 import { ConsoleLine } from "../../shell/messageConsole";
 
 const POLL_MS = 2_000;
+/** How often a running import is asked for while the live connection pings each change, ms. */
+const LIVE_POLL_MS = 30_000;
 
 type Method = "overpass" | "geofabrik" | "upload";
 /** The part of the panel an action belongs to; a refused action is explained there. */
@@ -159,11 +162,20 @@ export function MapDataPanel({
     importBusy(status?.osm?.latest) ||
     importBusy(status?.dem?.latest) ||
     importBusy(status?.demUpload?.latest);
+  // Read at once when the server pings a change of the project's imports; on its own every 2 s (every 30 s while
+  // the pings come).
+  const change = useLiveChange("imports");
+  const seenPings = useRef(change.pings);
+  useEffect(() => {
+    if (change.pings === seenPings.current) return;
+    seenPings.current = change.pings;
+    void load();
+  }, [change.pings, load]);
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => void load(), POLL_MS);
+    const timer = setTimeout(() => void load(), change.up ? LIVE_POLL_MS : POLL_MS);
     return () => clearTimeout(timer);
-  }, [running, status, load]);
+  }, [running, status, load, change.up]);
 
   const accuracyValue = own.accuracy.trim() === "" ? null : Number(own.accuracy);
   const ownValid = accuracyValue === null || (Number.isFinite(accuracyValue) && accuracyValue >= 0);
