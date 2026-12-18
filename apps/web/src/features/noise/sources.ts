@@ -52,7 +52,12 @@ export function streetLineSources(
     });
 }
 
-function trackRanges(t: TrackView, view: RailView, embedded: boolean): NoiseRange[] {
+function trackRanges(
+  t: TrackView,
+  view: RailView,
+  embedded: boolean,
+  switches: ReadonlyMap<number, RailView["switches"]>,
+): NoiseRange[] {
   const out: NoiseRange[] = [];
   const p = view.modes[t.mode]?.params ?? view.params;
   const deck = Number(p.elevated_level_height_m) || 6;
@@ -68,7 +73,7 @@ function trackRanges(t: TrackView, view: RailView, embedded: boolean): NoiseRang
       });
     else if (z.level === "street" && embedded) out.push({ from_m: z.from_m, to_m: z.to_m, kind: "embedded" });
   }
-  for (const s of view.switches) if (s.track === t.id) out.push({ from_m: s.s0, to_m: s.s1, kind: "switch" });
+  for (const s of switches.get(t.id) ?? []) out.push({ from_m: s.s0, to_m: s.s1, kind: "switch" });
   return out;
 }
 
@@ -78,8 +83,17 @@ function trackRanges(t: TrackView, view: RailView, embedded: boolean): NoiseRang
  * noise. Each track carries `flows` trains per hour of the network's train length.
  */
 export function railSources(doc: Network, view: RailView, flows: Flows): NoiseLine[] {
+  // Looked up by track: a national network has thousands of tracks, and each looked through them all.
+  const use = new Map<number, string | undefined>();
+  for (const d of doc.tracks) if (!use.has(d.id)) use.set(d.id, d.use);
+  const switches = new Map<number, RailView["switches"]>();
+  for (const s of view.switches) {
+    const list = switches.get(s.track);
+    if (list) list.push(s);
+    else switches.set(s.track, [s]);
+  }
   return view.tracks
-    .filter((t) => t.centre.length >= 2 && doc.tracks.find((d) => d.id === t.id)?.use !== "storage")
+    .filter((t) => t.centre.length >= 2 && use.get(t.id) !== "storage")
     .map((t) => {
       const p = view.modes[t.mode]?.params ?? view.params;
       return {
@@ -95,7 +109,7 @@ export function railSources(doc: Network, view: RailView, flows: Flows): NoiseLi
         points: t.centre,
         speed: t.speed?.profile.map(([s, , v]) => [s, Math.max(v, 5)] as [number, number]),
         speed_kmh: p.design_speed_kmh,
-        ranges: trackRanges(t, view, !!t.embedded),
+        ranges: trackRanges(t, view, !!t.embedded, switches),
       };
     });
 }

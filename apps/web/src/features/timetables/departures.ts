@@ -27,15 +27,44 @@ export interface TripTimes {
 /** Purpose: a time of day from seconds after midnight, such as 05:12 or 24:40. */
 export const clockS = (s: number) => hhmm(Math.round(s / 60));
 
+/** A timetable's stop names, and its trips by route in their order. */
+interface TimetableIndex {
+  /** The lists it was made from, and their lengths: a timetable changed since is indexed again. */
+  made: [unknown, number, unknown, number];
+  names: Map<string, string>;
+  byRoute: Map<string, Timetable["trips"]>;
+}
+
+const indexes = new WeakMap<Timetable, TimetableIndex>();
+
+/**
+ * Purpose: the index of a timetable, made once for it: the Tables tab asks for every line on every day type,
+ * and each looked through every trip of the network.
+ */
+function indexOf(tt: Timetable): TimetableIndex {
+  let ix = indexes.get(tt);
+  const made: TimetableIndex["made"] = [tt.trips, tt.trips.length, tt.stops, tt.stops.length];
+  if (ix && ix.made.every((x, i) => x === made[i])) return ix;
+  const byRoute = new Map<string, Timetable["trips"]>();
+  for (const t of tt.trips) {
+    const list = byRoute.get(t.route_id);
+    if (list) list.push(t);
+    else byRoute.set(t.route_id, [t]);
+  }
+  ix = { made, names: new Map(tt.stops.map((s) => [s.stop_id, s.stop_name])), byRoute };
+  indexes.set(tt, ix);
+  return ix;
+}
+
 /**
  * Purpose: every trip of one route of a timetable: its exact trips and its frequency patterns expanded as the
  * journey planner expands them (`<pattern_id>@<departure>`), in order of departure.
  */
 export function routeTrips(tt: Timetable, routeId: string): TripTimes[] {
-  const names = new Map(tt.stops.map((s) => [s.stop_id, s.stop_name]));
+  const { names, byRoute } = indexOf(tt);
   const name = (id: string) => names.get(id) ?? id;
-  const out: TripTimes[] = tt.trips
-    .filter((t) => t.route_id === routeId && t.stop_times.length >= 2)
+  const out: TripTimes[] = (byRoute.get(routeId) ?? [])
+    .filter((t) => t.stop_times.length >= 2)
     .map((t) => ({
       id: t.trip_id,
       direction: t.direction_id ?? 0,

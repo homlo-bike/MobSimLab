@@ -397,7 +397,7 @@ export function MapComments({
         >
           <div className="flex items-start gap-2">
             <div className="min-w-0 flex-1">
-              <h3 className="truncate font-semibold">{title}</h3>
+              <h3 className="bidi-name truncate font-semibold">{title}</h3>
               {shown && (
                 <p className="text-xs text-slate-500">
                   {t(PLACED_KIND[shown.type as keyof typeof PLACED_KIND])}

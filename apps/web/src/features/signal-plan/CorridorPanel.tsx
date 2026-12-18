@@ -53,7 +53,7 @@ export function CorridorList({
                 aria-current={open === c.id ? "true" : undefined}
                 className="flex min-h-11 w-full items-center gap-2 rounded-lg px-2 text-start hover:bg-slate-100 aria-[current=true]:bg-amber-50"
               >
-                <span className="min-w-0 flex-1 truncate font-medium">{c.name}</span>
+                <span className="bidi-name min-w-0 flex-1 truncate font-medium">{c.name}</span>
                 <span className="shrink-0 text-xs text-slate-500">
                   {t("corridor.lights", { count: c.junctions.length })}
                   {c.on ? ` · ${t("corridor.inRuns")}` : ""}
@@ -107,7 +107,7 @@ export function CorridorForm({
     <section aria-label={c.name} className="flex flex-col gap-3.5">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-base font-semibold">{c.name}</h3>
+          <h3 className="bidi-name truncate text-base font-semibold">{c.name}</h3>
           <p className="text-xs text-slate-500">{t("corridor.title")}</p>
         </div>
         <button

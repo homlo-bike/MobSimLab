@@ -1,5 +1,5 @@
 import { ColourVisionPicker, colourVisionStyle, useColourVision } from "../../map/colourVision";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import type { PluginLineInput } from "../journey-planner/network";
 import type { Network, RailEngineLoader } from "../railways/types";
@@ -321,13 +321,15 @@ export function Schematic({
     view === "network" && d.water !== false,
     waterLoader,
   );
-  // The drawing's own size, read once it is drawn: it changes with the lines, the view and the edits.
-  useLayoutEffect(() => {
+  // The drawing's own size, read once it is drawn: it changes with the lines, the view and the edits, and with
+  // the layout, which comes from its engine after the render that asked for it (`onLaid`).
+  const measureSvg = useCallback(() => {
     const svg = svgRef.current;
     const w = Number(svg?.getAttribute("width")) || 0;
     const h = Number(svg?.getAttribute("height")) || 0;
     setSvgSize((p) => (p[0] === w && p[1] === h ? p : [w, h]));
-  }, [hasLines, view, lineId, net, d, water]);
+  }, []);
+  useLayoutEffect(() => measureSvg(), [measureSvg, hasLines, view, lineId, net, d, water]);
 
   const line = net.lines.find((l) => l.id === lineId) ?? net.lines[0] ?? null;
   const profile = useLineProfile(view === "line" ? line : null, fetchHeights);
@@ -464,6 +466,7 @@ export function Schematic({
               water={water}
               draft={draft}
               onDraft={setDraft}
+              onLaid={measureSvg}
               selectedArea={areaId}
             />
           ) : (

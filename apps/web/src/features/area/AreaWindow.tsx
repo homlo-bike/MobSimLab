@@ -742,7 +742,7 @@ export function AreaWindow({
                             className="flex min-h-10 w-full items-center gap-2 rounded-md px-2 text-start hover:bg-slate-50"
                             onClick={() => addRegion(a)}
                           >
-                            <span className="min-w-0 flex-1 truncate font-medium">{a.name}</span>
+                            <span className="bidi-name min-w-0 flex-1 truncate font-medium">{a.name}</span>
                             <span className="shrink-0 text-xs text-slate-500">
                               {t("reg.km2", { v: km2(a.areaKm2) })}
                             </span>

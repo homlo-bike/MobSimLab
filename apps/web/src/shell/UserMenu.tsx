@@ -121,7 +121,7 @@ export function UserMenu({
           <div className="flex items-center gap-3 border-b border-slate-200 px-3 pt-2 pb-3">
             <Avatar name={name} picture={user.picture} className="h-11 w-11" />
             <div className="min-w-0">
-              <div className="truncate font-semibold">{name}</div>
+              <div className="bidi-name truncate font-semibold">{name}</div>
               <div className="truncate text-xs text-slate-500">
                 {user.email && user.email !== name ? `${user.email} · ` : ""}
                 {t(`role.${user.role}` as MessageKey)}

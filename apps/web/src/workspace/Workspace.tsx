@@ -1430,7 +1430,7 @@ export function Workspace({
         {project && editable ? (
           <ProjectName api={api} project={project} onRenamed={setProject} />
         ) : (
-          <span className="truncate font-medium">{project?.name ?? "…"}</span>
+          <span className="bidi-name truncate font-medium">{project?.name ?? "…"}</span>
         )}
         {project && !editable && (
           <span className="tag bg-slate-100 text-slate-700">

@@ -316,6 +316,16 @@ describe("simulated noise input", () => {
     expect(countRunLine(runLine(), replay(), [8]).hourly[0]![7]).toBe(0);
   });
 
+  it("counts only the vehicles of the line asked for", () => {
+    const r = replay();
+    // The same vehicles again as another line's: line 0's counts do not change, and line 1 gets them.
+    r.vehicles.push(...r.vehicles.map((v) => ({ ...v, id: `${v.id}-other`, line: 1 })));
+    const own = countRunLine(runLine(), r, [7, 8]);
+    expect(own).toEqual(countRunLine(runLine(), replay(), [7, 8]));
+    expect(countRunLine({ ...runLine(), index: 1 }, r, [7, 8])).toEqual(own);
+    expect(countRunLine({ ...runLine(), index: 2 }, r, [7, 8]).hourly[0]![7]).toBe(0);
+  });
+
   it("uses the run in the hours it covers and the timetable in the others", () => {
     const run = {
       scenario: { lines: [runLine()] } as never,

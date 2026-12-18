@@ -156,7 +156,7 @@ export function ConnectionSettings({
         <ul className="space-y-1" data-testid={bound ? "bound-projects" : undefined}>
           {s.projects.map((p) => (
             <li key={p.projectId} className="flex flex-wrap items-center gap-2">
-              <span className="min-w-0 flex-1 truncate">{p.name}</span>
+              <span className="bidi-name min-w-0 flex-1 truncate">{p.name}</span>
               {accessSelect(
                 p.access,
                 (a) =>

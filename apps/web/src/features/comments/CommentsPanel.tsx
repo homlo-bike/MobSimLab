@@ -111,7 +111,7 @@ export function CommentsPanel({ objects: drawn }: { objects: CommentableObject[]
                         onClick={() => setChosen(k)}
                         className="flex min-h-10 w-full items-center gap-2 rounded-lg px-2 text-left hover:bg-slate-100 aria-[current=true]:bg-amber-50"
                       >
-                        <span className="min-w-0 flex-1 truncate">{o.label}</span>
+                        <span className="bidi-name min-w-0 flex-1 truncate">{o.label}</span>
                         <span className="shrink-0 text-xs text-slate-500">
                           {t(GROUPS.find((g) => g.type === o.type)!.label)}
                         </span>

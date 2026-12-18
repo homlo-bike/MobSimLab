@@ -55,7 +55,7 @@ export function PolygonList({ polygons }: { polygons: readonly AreaPolygon[] }) 
             className="h-2.5 w-2.5 shrink-0 rounded-sm"
             style={{ background: DETAIL_COLOUR[p.detail] }}
           />
-          <span className="min-w-0 flex-1 truncate">{p.name}</span>
+          <span className="bidi-name min-w-0 flex-1 truncate">{p.name}</span>
           <span className="shrink-0 text-xs text-slate-500">
             {t("aw.polyLine", {
               detail: t(p.detail === "full" ? "aw.detail.full" : "aw.detail.main"),

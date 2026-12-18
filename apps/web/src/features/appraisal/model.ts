@@ -938,7 +938,10 @@ export function timeline(lines: AppraisalLine[], pick: Pick, prefs: AppraisalInp
 export function npv(flow: number[], r: number, decline?: Decline): number {
   let s = 0;
   if (!decline || (decline.after30 === 0 && decline.after75 === 0)) {
-    for (let t = 0; t < flow.length; t++) s += flow[t]! / (1 + r) ** t;
+    // Horner's rule in 1 / (1 + r): one multiply a year instead of a power (the rate of return calls this
+    // some 30 times for each of the Monte Carlo draws).
+    const x = 1 / (1 + r);
+    for (let t = flow.length - 1; t >= 0; t--) s = s * x + flow[t]!;
     return s;
   }
   let factor = 1;
@@ -1246,6 +1249,8 @@ export function cashFlow(
     for (let k = 1; k <= tl.period; k++) {
       const y = years[build + k - 1]!;
       const grow = (1 + l.growth + more) ** (k - 1);
+      // The value of time's growth, worked out once for the year's three benefits that grow with it.
+      const votK = (1 + vot) ** (k - 1);
       y.operating += opex;
       y.shadow += opexShadow;
       y.labourOperating += opexLabour;
@@ -1255,11 +1260,11 @@ export function cashFlow(
       if (riders && timeFromShares) {
         // Each rider's previous door-to-door time less the new line's, at the run's value of time.
         const saved = riders.personKm * hoursPerKm - riders.hours * (1 - shares!.new);
-        y.user += saved * riders.votHour * scale * (1 + vot) ** (k - 1);
-      } else if (l.userDay !== null) y.user += l.userDay * scale * (1 + vot) ** (k - 1);
+        y.user += saved * riders.votHour * scale * votK;
+      } else if (l.userDay !== null) y.user += l.userDay * scale * votK;
       y.health += healthDay * scale;
-      y.crowding += crowdDay * scale * (1 + vot) ** (k - 1);
-      y.reliability += relDay * scale * (1 + vot) ** (k - 1);
+      y.crowding += crowdDay * scale * votK;
+      y.reliability += relDay * scale * votK;
       if (riders) {
         const personKm = riders.personKm * scale;
         y.external += personKm * perPersonKm!.ext * input.perIntl;
