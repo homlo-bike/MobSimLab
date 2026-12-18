@@ -679,8 +679,9 @@ export function RailwayEditor({
         },
         () => {},
       );
+    // While drawing or dragging, only the part the pointer moves is built when it can be (partBuild.ts).
     const full = () =>
-      e.build(shown.doc, shown.draftId, false, quick).then(
+      e.build(shown.doc, shown.draftId, false, quick, quick).then(
         (v) => {
           done();
           // Null: a newer build was asked for before this one started.

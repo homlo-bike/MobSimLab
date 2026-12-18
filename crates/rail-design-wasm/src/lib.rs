@@ -94,6 +94,9 @@ pub struct RailDesigner {
     reach_model: OnceCell<Result<rail_model::Model, engine_msg::Msg>>,
     /// What the last build drew, so the next one draws only what changed.
     view_cache: rail_design::view::ViewCache,
+    /// The view cache of part builds ([`RailDesigner::build_part_quick`]): one of their own, so a part
+    /// does not make the whole build's cache forget the coordinates of every track outside it.
+    part_cache: rail_design::view::ViewCache,
 }
 
 impl Default for RailDesigner {
@@ -121,6 +124,7 @@ impl RailDesigner {
             topology_json: OnceCell::new(),
             reach_model: OnceCell::new(),
             view_cache: rail_design::view::ViewCache::default(),
+            part_cache: rail_design::view::ViewCache::default(),
         }
     }
 
@@ -156,14 +160,14 @@ impl RailDesigner {
     /// Purpose: build the design from the document (JSON) and return the view (JSON).
     /// `draft` is the id of a track still being drawn (0 for none).
     pub fn build(&mut self, doc: &str, draft: u32) -> Result<String, JsError> {
-        Ok(self.build_view(doc, draft, false)?.json())
+        Ok(self.build_view(doc, draft, false, true)?.json())
     }
 
     /// Purpose: [`RailDesigner::build`] of the geometry only, without the checks, terrain profiles,
     /// street running and level crossings (`rail_design::design::build_geometry`): what the editor
     /// shows while something is dragged or a track is drawn, followed by a full build.
     pub fn build_quick(&mut self, doc: &str, draft: u32) -> Result<String, JsError> {
-        Ok(self.build_view(doc, draft, true)?.json())
+        Ok(self.build_view(doc, draft, true, true)?.json())
     }
 
     /// Purpose: [`RailDesigner::build`] with the view in parts, for an editor that redraws only
@@ -177,27 +181,41 @@ impl RailDesigner {
     pub fn build_parts_quick(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
         self.parts(doc, draft, true)
     }
+
+    /// Purpose: [`RailDesigner::build_parts_quick`] of part of a drawing (the tracks an edit moves,
+    /// while a track is drawn or something is dragged), without keeping it: the queries go on
+    /// answering on the last whole build.
+    pub fn build_part_quick(&mut self, doc: &str, draft: u32) -> Result<Vec<String>, JsError> {
+        let v = self.build_view(doc, draft, true, false)?;
+        Ok(Self::flat(v))
+    }
 }
 
 impl RailDesigner {
     /// Purpose: the view of a build in parts (see [`RailDesigner::build_parts`]).
     fn parts(&mut self, doc: &str, draft: u32, quick: bool) -> Result<Vec<String>, JsError> {
-        let v = self.build_view(doc, draft, quick)?;
+        let v = self.build_view(doc, draft, quick, true)?;
+        Ok(Self::flat(v))
+    }
+
+    /// Purpose: a view's parts in the order [`RailDesigner::build_parts`] answers them.
+    fn flat(v: rail_design::view::ViewParts) -> Vec<String> {
         let mut out = vec![v.head, v.tail];
         for (name, features) in v.layers {
             out.push(name);
             out.push(features);
         }
-        Ok(out)
+        out
     }
 
-    /// Purpose: build the design from the document and keep it for the queries; `quick` builds
-    /// the geometry only.
+    /// Purpose: build the design from the document and, with `keep`, keep it for the queries;
+    /// `quick` builds the geometry only.
     fn build_view(
         &mut self,
         doc: &str,
         draft: u32,
         quick: bool,
+        keep: bool,
     ) -> Result<rail_design::view::ViewParts, JsError> {
         let net: Network = serde_json::from_str(doc).map_err(js)?;
         let draft = (draft != 0).then_some(draft);
@@ -221,10 +239,17 @@ impl RailDesigner {
                 &self.terrain,
             )
         };
-        let v = rail_design::view::view_parts(&d, &mut self.view_cache);
-        self.design = Some(d);
-        self.topology_json = OnceCell::new();
-        self.reach_model = OnceCell::new();
+        let cache = if keep {
+            &mut self.view_cache
+        } else {
+            &mut self.part_cache
+        };
+        let v = rail_design::view::view_parts(&d, cache);
+        if keep {
+            self.design = Some(d);
+            self.topology_json = OnceCell::new();
+            self.reach_model = OnceCell::new();
+        }
         Ok(v)
     }
 }

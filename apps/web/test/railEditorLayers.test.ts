@@ -31,6 +31,27 @@ describe("the layers of the railway being edited", () => {
     expect(third.remove).toHaveLength(2);
   });
 
+  it("replaces only the features of the refs a part build drew, and a whole build after it changes little", () => {
+    const f = (ref: number, name: string) =>
+      JSON.stringify({
+        type: "Feature",
+        geometry: { type: "LineString", coordinates: [[7, 50.9]] },
+        properties: { name, ref },
+      });
+    const d = new LayerDiffer();
+    const whole = d.diff("tracks", [f(1, "a"), f(2, "b"), f(3, "c")].join("\n"))!;
+    // A part with tracks 2 and 3 in it, of which only 2 moved: 3 is the track 2 hangs from and stays as it was.
+    const part = d.replace("tracks", new Set([2]), [f(2, "b2"), f(3, "c-in-part")].join("\n"))!;
+    expect(part.add).toEqual([f(2, "b2")]);
+    expect(part.remove).toEqual([whole.ids[1]]);
+    // The same part again changes nothing.
+    expect(d.replace("tracks", new Set([2]), f(2, "b2"))).toBeNull();
+    // The whole build after it: only what the part did not draw as the whole build does.
+    const after = d.diff("tracks", [f(1, "a"), f(2, "b2"), f(3, "c2")].join("\n"))!;
+    expect(after.add).toEqual([f(3, "c2")]);
+    expect(after.remove).toEqual([whole.ids[2]]);
+  });
+
   it("keeps every feature by its id and tells a map source what it missed", async () => {
     const d = new LayerDiffer();
     const l = new RailLayers();
