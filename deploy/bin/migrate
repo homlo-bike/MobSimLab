@@ -12,4 +12,7 @@ if ! { mkdir -p "$data/logs" && [ -w "$data" ] && [ -w "$data/logs" ]; } 2>/dev/
     "run on the host: sudo chown -R $(id -u):$(id -g) <that folder>" >&2
   exit 78
 fi
+# Temporary files live on the data volume (TMPDIR in the Dockerfile). The API and the worker start after this, so
+# anything left there is from before a restart or a crash: start empty.
+rm -rf "$data/tmp" && mkdir -p "$data/tmp"
 exec /usr/local/bin/node /app/api/dist/cli/migrate.js

@@ -50,6 +50,9 @@ Because every write is audited (04 §3.4), each object has a full history view a
 | Run outputs | `/data/projects/<projectId>/runs/<runId>/` (Parquet/Arrow + manifest) |
 | Caches (HTTP, tiles) | `/data/cache/` — disposable |
 | Logs | `/data/logs/` + DB (WARN+) |
+| Temporary files (uploads and imports being read, the worker's scratch) | `/data/tmp/` (`TMPDIR`), emptied at every start; not the `/tmp` tmpfs, which counts against the container's memory |
+
+Housekeeping (`apps/api/src/projects/upkeep.ts`, hourly): a project moved to the bin is removed for good after 30 days, with everything that belongs to it in the database and its folder of OpenStreetMap extracts; sign-in sessions that ended more than a day ago are deleted. The agents chat keeps its messages as long as the project's Owners chose (`apps/api/src/agents/chat-retention.ts`).
 
 ### 2.2 Project file format `.mslab` (ADR-0021)
 
