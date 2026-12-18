@@ -421,6 +421,8 @@ function placeAt(
  */
 /** A section whose widened box covers at most this many grid cells is filed in all of them. */
 const BOX_CELLS = 400;
+/** A section over more columns or rows than this is checked against every station instead of filed. */
+const MAX_COLUMNS = 20_000;
 
 function nearGrid(pos: readonly Pt[], edges: readonly [number, number][], cell: number, clear: number) {
   const cx = (x: number) => Math.floor(x / cell);
@@ -442,7 +444,9 @@ function nearGrid(pos: readonly Pt[], edges: readonly [number, number][], cell: 
     const x1 = cx(Math.max(pa[0], pb[0]) + clear);
     const y0 = cx(Math.min(pa[1], pb[1]) - clear);
     const y1 = cx(Math.max(pa[1], pb[1]) + clear);
-    if (!Number.isFinite(x0 + x1 + y0 + y1)) {
+    // A section across more columns than any network has (a station pinned far away by mistake) is checked
+    // against every station, as filing it would take longer than that.
+    if (!Number.isFinite(x0 + x1 + y0 + y1) || x1 - x0 > MAX_COLUMNS || y1 - y0 > MAX_COLUMNS) {
       everywhere.push(e);
       return;
     }
