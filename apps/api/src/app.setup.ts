@@ -6,7 +6,7 @@ import { SessionService } from "./auth/session.service";
 import { sameOrigin } from "./iam/access.guard";
 import { can } from "./iam/policy";
 import cookieParser from "cookie-parser";
-import { json, type NextFunction, raw, type Request, type Response } from "express";
+import { json, type NextFunction, raw, type Request, type Response, urlencoded } from "express";
 import helmet from "helmet";
 import type { AppConfig } from "./config/env";
 import { compressResponses } from "./compress";
@@ -16,6 +16,7 @@ import { ApiTokenService } from "./iam/api-token.service";
 import { LOGGER } from "./logging/logger";
 import { requestLog } from "./logging/request-log";
 import { ApiMessageFilter } from "./i18n/api-message.filter";
+import { refuseNulInBody, refuseNulInJson, refuseNulInUrl } from "./http/nul";
 
 /**
  * The only other sites the browser loads from: the basemap tile servers, including NASA GIBS for the bundled
@@ -84,6 +85,9 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
     res.setHeader("Cache-Control", "no-store");
     next();
   });
+  // Text cannot hold a NUL character in the database: an address or JSON body with one is refused with 400 rather
+  // than failing with 500 at the database (http/nul.ts).
+  app.use(["/api", "/oauth", "/mcp"], refuseNulInUrl);
   // AI agents switched off (the desktop app's local mode until the person turns them on): the MCP and OAuth
   // endpoints do not exist.
   if (config.agentsDisabled)
@@ -100,20 +104,20 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
   // of a design, a simulation run carries the topology and lines it runs; every other route keeps the
   // 100 kB default.
   // Nest adds no JSON parser of its own once one is registered, so both are registered here.
-  app.use("/api/projects/:id/drawings", json({ limit: "8mb" }));
-  app.use("/api/terrain", json({ limit: "2mb" }));
+  app.use("/api/projects/:id/drawings", json({ limit: "8mb", verify: refuseNulInJson }));
+  app.use("/api/terrain", json({ limit: "2mb", verify: refuseNulInJson }));
   // The project area: up to 50 polygons of up to 2000 corners, sent twice by the estimate (the drawn area and the
   // saved one), about 5 MB of JSON. A region imported from OpenStreetMap alone has up to 1500 corners.
-  app.use("/api/projects/:id/area", json({ limit: "8mb" }));
-  app.use("/api/area/estimate", json({ limit: "8mb" }));
+  app.use("/api/projects/:id/area", json({ limit: "8mb", verify: refuseNulInJson }));
+  app.use("/api/area/estimate", json({ limit: "8mb", verify: refuseNulInJson }));
   // The map's "Buildings near infrastructure" layer sends the drawn network (tracks, lines and stops).
-  app.use("/api/street-network/building-clashes", json({ limit: "4mb" }));
+  app.use("/api/street-network/building-clashes", json({ limit: "4mb", verify: refuseNulInJson }));
   // Station catchments for the benefit tables: up to 400 areas of up to 200 corners (about 3.5 MB of JSON).
-  app.use("/api/projects/:id/population/catchments", json({ limit: "4mb" }));
-  app.use("/api/benefits/population", json({ limit: "4mb" }));
-  app.use("/api/projects/:id/simulation-runs", json({ limit: "16mb" }));
+  app.use("/api/projects/:id/population/catchments", json({ limit: "4mb", verify: refuseNulInJson }));
+  app.use("/api/benefits/population", json({ limit: "4mb", verify: refuseNulInJson }));
+  app.use("/api/projects/:id/simulation-runs", json({ limit: "16mb", verify: refuseNulInJson }));
   // A plugin calculation on the server: its input, or the files of an import (base64).
-  app.use("/api/projects/:id/plugins/:pluginId/run", json({ limit: "32mb" }));
+  app.use("/api/projects/:id/plugins/:pluginId/run", json({ limit: "32mb", verify: refuseNulInJson }));
   // Results the project's tools worked out (noise map, walk coverage…) are saved as gzip-compressed JSON, at most
   // 64 MB each.
   app.use("/api/projects/:id/results", raw({ type: "application/octet-stream", limit: "64mb" }));
@@ -148,7 +152,11 @@ export function configureApp(app: NestExpressApplication, config: AppConfig): vo
     "/api/projects/:id/population/uploads",
     raw({ type: "application/octet-stream", limit: populationSettings().maxUploadBytes }),
   );
-  app.use(json({ limit: "100kb" }));
+  app.use(json({ limit: "100kb", verify: refuseNulInJson }));
+  // Forms (the OAuth token and revocation endpoints take them), as Nest would add them; registered here so the NUL
+  // check below sees them parsed. Nest adds no parser of its own once one of the same name is registered.
+  app.use(urlencoded({ extended: true, limit: "100kb" }));
+  app.use(refuseNulInBody);
   // After the body parsers, whose stream callbacks would lose the context: every log entry of the request
   // carries its request ID (ADR-0022).
   app.use(requestLogContext);

@@ -4,6 +4,7 @@
  * QGIS and other GIS tools.
  */
 import type { LonLat } from "./types";
+import { csvText } from "../../workspace/csv";
 
 type Ring = LonLat[];
 
@@ -185,8 +186,7 @@ export function contoursGeoJson(
 /** Purpose: one CSV field, quoted when it holds a comma, quote or line break. */
 function field(v: string | number | null): string {
   if (v === null) return "";
-  const s = String(v);
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return typeof v === "number" ? String(v) : csvText(v);
 }
 
 /** Purpose: a CSV text from a header and rows (RFC 4180, CRLF line ends). */
