@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { rename, rm } from "node:fs/promises";
+import { rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 /**
@@ -118,6 +118,30 @@ export class OsmTools {
       ["extract", "--overwrite", "-s", "smart", "-p", polygonFile, "-o", output, input],
       { timeoutMs: this.timeoutMs },
     );
+  }
+
+  /**
+   * Purpose: cut one OSM file to several sets of polygons in one read of the file, as `extractPolygons` cuts
+   * each (`smart`). A country's file is read once instead of once per set.
+   * Inputs: the file, and per cut its polygon file and output file; `config` is where the osmium config goes.
+   */
+  async extractPolygonsTogether(
+    input: string,
+    cuts: { polygonFile: string; output: string }[],
+    config: string,
+  ): Promise<void> {
+    const extracts = cuts.map((c) => ({
+      output: c.output,
+      polygon: { file_name: c.polygonFile, file_type: "geojson" },
+    }));
+    await writeFile(config, JSON.stringify({ extracts }));
+    try {
+      await runTool("osmium", ["extract", "--overwrite", "-s", "smart", "-c", config, input], {
+        timeoutMs: this.timeoutMs,
+      });
+    } finally {
+      await rm(config, { force: true });
+    }
   }
 
   /**
