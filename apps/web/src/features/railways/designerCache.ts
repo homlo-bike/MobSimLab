@@ -278,10 +278,15 @@ export class CachedDesignerAway {
    * `pinsOf` in railBuild.worker.ts): what the pinned layers draw. Not kept, and not a build the engine's other
    * answers are worked out on.
    */
-  async buildPins(doc: string): Promise<string> {
-    await this.catchUp();
-    const out = await this.run({ method: "build_pins", args: [doc] });
-    // The engine now holds this build: the last full build is sent again before anything asked of it.
+  buildPins(doc: string): Promise<string> {
+    this.catchUp();
+    const out = this.caught.then(() => this.run({ method: "build_pins", args: [doc] }));
+    // In the engine's order of calls: whatever is asked after this waits for it, and is worked out on the last
+    // full build, sent again first (whether or not this one succeeds).
+    this.caught = out.then(
+      () => undefined,
+      () => undefined,
+    );
     this.topo = null;
     if (this.lastBuild) this.behind.push(this.lastBuild);
     return out;

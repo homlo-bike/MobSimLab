@@ -4,7 +4,8 @@ import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "mapl
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Region } from "../features/benefits/regions";
 import { loadRailEngineAway } from "../features/railways/engine";
-import type { Network, RailView } from "../features/railways/types";
+import type { Network } from "../features/railways/types";
+import type { PinsView } from "../features/railways/pinsView";
 import type { SavedStreetLine } from "../features/street-lines/saved";
 import { lineRoutes } from "../features/railways/lineRoutes";
 import type { LinePaths } from "../features/railways/linePaths";
@@ -132,10 +133,7 @@ export function projectElements(c: ProjectContent): Element[] {
  * points, street setups and regions. Rail service lines follow the route the published timetable picked, else
  * the drawn tracks from station to station (lineRoutes.ts), straight only between stations no track joins.
  */
-export function pinnedFeatures(
-  c: ProjectContent,
-  view: Pick<RailView, "stations" | "tracks"> | null,
-): Record<PinnedLayer, Feature[]> {
+export function pinnedFeatures(c: ProjectContent, view: PinsView | null): Record<PinnedLayer, Feature[]> {
   const routes = lineRoutes(c.railway, view, c.railPaths);
   // Lines that share a track side by side (map/sideBySide): one feature per line and slot.
   const runs = sideBySide(
@@ -189,7 +187,7 @@ export function pinnedFeatures(
 /** What the pinned layers need of the rail engine. */
 export interface PinEngine {
   /** The built stations, and each track's id, length, centre line and lines of track. */
-  build(doc: Network): Promise<Pick<RailView, "stations" | "tracks">>;
+  build(doc: Network): Promise<PinsView>;
   dispose(): void;
 }
 
@@ -225,7 +223,7 @@ export function PinnedLayers({
 }) {
   const needRail = pinned.has("stations") || pinned.has("serviceLines");
   const railway = content.railway;
-  const [view, setView] = useState<Pick<RailView, "stations" | "tracks"> | null>(null);
+  const [view, setView] = useState<PinsView | null>(null);
   // One engine for as long as the layers are shown: starting one for each change cost a second on a large railway.
   const engine = useRef<{
     load: () => Promise<PinEngine>;

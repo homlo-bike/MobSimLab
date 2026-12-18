@@ -3,6 +3,7 @@ import type { ExpressionSpecification, GeoJSONSource, Map as MapLibreMap } from 
 import { cutPolyline, trackStretches } from "../noise/timetabled";
 import type { LonLat } from "../street-lines/types";
 import type { Network, RailView, SectionTrains } from "./types";
+import type { PinsView } from "./pinsView";
 import { sideBySide, sideOffset, type SidedInput } from "../../map/sideBySide";
 
 /** A section of the published topology: on a design track, with its chainages. */
@@ -95,7 +96,7 @@ export function publishedLinePaths(
  * Purpose: the map lines of a line's published stretches over the build (stretches of missing tracks left out):
  * on a double track along the line of track the trains use, else along the centre line.
  */
-export function stretchLines(stretches: readonly Stretch[], view: Pick<RailView, "tracks">): LonLat[][] {
+export function stretchLines(stretches: readonly Stretch[], view: Pick<PinsView, "tracks">): LonLat[][] {
   const built = new Map(view.tracks.map((t) => [t.id, t]));
   return stretches.flatMap(([track, from, to, side]) => {
     const t = built.get(track);

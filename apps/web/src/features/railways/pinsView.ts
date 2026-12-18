@@ -2,6 +2,16 @@
  * The part of a railway's build that the pinned layers draw (workspace/PinnedLayers.tsx), cut out where the build
  * runs (railBuild.worker.ts), so only that part crosses to the page.
  */
+import type { RailView } from "./types";
+
+/** What the pinned layers use of a built track. */
+export type TrackLines = Pick<RailView["tracks"][number], "id" | "length_m" | "centre" | "lines">;
+
+/** The built stations and tracks' lines (a whole view has them too). */
+export interface PinsView {
+  stations: RailView["stations"];
+  tracks: TrackLines[];
+}
 
 /**
  * Purpose: of a quick build in parts (the view's text before and after its layers, then the layers), the stations

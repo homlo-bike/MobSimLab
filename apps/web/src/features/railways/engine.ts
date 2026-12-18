@@ -3,6 +3,7 @@ import { wasmTilePoints } from "./tilePoints";
 import { tNow } from "../../i18n/i18n";
 import { type EngineMsg, errorWithMsg } from "../../i18n/engine";
 import type { TileFetcher } from "../street-lines/types";
+import type { PinsView } from "./pinsView";
 import type {
   EngineServiceLine,
   FeatureCollection,
@@ -276,7 +277,7 @@ function stationNames(topology: string): Map<string, string> {
 export interface RailEngineAway {
   build(doc: unknown): Promise<RailView>;
   /** The stations and the tracks' lines of a quick build (no checks, layers or terrain): what pinned layers draw. */
-  buildPins(doc: unknown): Promise<Pick<RailView, "stations" | "tracks">>;
+  buildPins(doc: unknown): Promise<PinsView>;
   missingTerrainTiles(): Promise<[number, number][]>;
   terrainTilePoints(x: number, y: number): LonLat[];
   addTerrainTile(x: number, y: number, heights: (number | null)[]): void;
@@ -362,8 +363,7 @@ export async function loadRailEngineAway(): Promise<RailEngineAway> {
   const planning = new Map<string, Promise<ServicePublication>>();
   return {
     build: async (doc) => JSON.parse(await c.build(JSON.stringify(doc), 0)) as RailView,
-    buildPins: async (doc) =>
-      JSON.parse(await c.buildPins(JSON.stringify(doc))) as Pick<RailView, "stations" | "tracks">,
+    buildPins: async (doc) => JSON.parse(await c.buildPins(JSON.stringify(doc))) as PinsView,
     missingTerrainTiles: async () => JSON.parse(await c.missingTerrainTiles()) as [number, number][],
     terrainTilePoints: (x, y) => wasmTilePoints(x, y, (a, b) => wasm.RailDesigner.terrain_tile_points(a, b)),
     addTerrainTile: (x, y, heights) => c.addTerrainTile(x, y, JSON.stringify(heights)),
