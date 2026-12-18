@@ -128,6 +128,17 @@ describe("where a ride is drawn", () => {
     expect(path.at(-1)![0]).toBeCloseTo(10.025, 3);
     // On one track, in either direction.
     expect(trackPath(tracks, [10.015, 50], [10.005, 50])!.map((p) => p[0])).toEqual([10.015, 10.01, 10.005]);
+    // The tracks' graph is made once and kept: asked again, from a station far north on a long line, a station
+    // 140 m east of the track is still on it (the cells are measured where a degree is shortest).
+    const long: [number, number][][] = [
+      [
+        [10, 40],
+        [10, 60],
+      ],
+    ];
+    expect(trackPath(long, [10.001, 40.5], [10, 41])).not.toBeNull();
+    const east = 140 / (111_320 * Math.cos((59.5 * Math.PI) / 180));
+    expect(trackPath(long, [10 + east, 59.5], [10, 59])).not.toBeNull();
     // A station far from every track, and tracks that do not meet.
     expect(trackPath(tracks, [11, 51], [10.01, 50])).toBeNull();
     expect(

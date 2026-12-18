@@ -67,7 +67,8 @@ const SEG_CELL_M = 500;
  * A national network has thousands of tracks, and the crowding map asks for a path for every pair of stations.
  */
 interface TrackGraph {
-  kx: number;
+  /** Metres a degree east (at the network's latitude furthest from the equator) and north, for the cells. */
+  cx: number;
   ky: number;
   ends: (readonly [number, number] | null)[];
   touching: number[][];
@@ -115,22 +116,28 @@ function trackGraph(tracks: readonly (readonly LonLat[])[], near: LonLat): Track
     if (e[1] !== e[0]) touching[e[1]]!.push(track);
   });
   // Each segment in every cell a point within reach of it can fall in: points along it every half cell, each
-  // with a box of the reach (a quarter more, as the scale changes with the latitude) and the quarter cell to
-  // the next point, so a long straight across open country is not filed in every cell of its whole box.
+  // with a box of the reach and the quarter cell to the next point, so a long straight across open country is
+  // not filed in every cell of its whole box. East–west the cells are measured at the network's latitude
+  // furthest from the equator, where a degree is shortest: no distance there is more than it is on the ground,
+  // so a track within reach of a station is filed in the station's cell wherever on the network it lies.
+  let cosMin = 1;
+  for (const line of tracks)
+    for (const p of line) cosMin = Math.min(cosMin, Math.cos((p[1] * Math.PI) / 180));
+  const cx = 111_320 * Math.max(0.01, cosMin);
   const cells = new Map<string, number[]>();
   const step = SEG_CELL_M / 2;
-  const pad = MAX_TO_TRACK_M * 1.25 + step / 2;
+  const pad = MAX_TO_TRACK_M + step / 2;
   tracks.forEach((line, track) => {
     for (let seg = 0; seg + 1 < line.length; seg++) {
       const [a, b] = [line[seg]!, line[seg + 1]!];
-      const [ax, ay, bx, by] = [a[0] * kx, a[1] * ky, b[0] * kx, b[1] * ky];
+      const [ax, ay, bx, by] = [a[0] * cx, a[1] * ky, b[0] * cx, b[1] * ky];
       const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
       const filed = new Set<string>();
       for (let k = 0; k <= n; k++) {
         const [x, y] = [ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n];
-        for (let cx = Math.floor((x - pad) / SEG_CELL_M); cx <= Math.floor((x + pad) / SEG_CELL_M); cx++)
-          for (let cy = Math.floor((y - pad) / SEG_CELL_M); cy <= Math.floor((y + pad) / SEG_CELL_M); cy++)
-            filed.add(`${cx},${cy}`);
+        for (let i = Math.floor((x - pad) / SEG_CELL_M); i <= Math.floor((x + pad) / SEG_CELL_M); i++)
+          for (let j = Math.floor((y - pad) / SEG_CELL_M); j <= Math.floor((y + pad) / SEG_CELL_M); j++)
+            filed.add(`${i},${j}`);
       }
       for (const key of filed) {
         const at = cells.get(key);
@@ -139,7 +146,7 @@ function trackGraph(tracks: readonly (readonly LonLat[])[], near: LonLat): Track
       }
     }
   });
-  const g = { kx, ky, ends, touching, lengths: tracks.map(lengthM), nodeCount: nodes.length, cells };
+  const g = { cx, ky, ends, touching, lengths: tracks.map(lengthM), nodeCount: nodes.length, cells };
   graphs.set(tracks, g);
   return g;
 }
@@ -151,7 +158,7 @@ function trackGraph(tracks: readonly (readonly LonLat[])[], near: LonLat): Track
  */
 function onTrack(tracks: readonly (readonly LonLat[])[], g: TrackGraph, p: LonLat): OnTrack | null {
   const near = g.cells.get(
-    `${Math.floor((p[0] * g.kx) / SEG_CELL_M)},${Math.floor((p[1] * g.ky) / SEG_CELL_M)}`,
+    `${Math.floor((p[0] * g.cx) / SEG_CELL_M)},${Math.floor((p[1] * g.ky) / SEG_CELL_M)}`,
   );
   if (!near) return null;
   // Distances at the point's own latitude, as before.

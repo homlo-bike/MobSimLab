@@ -288,13 +288,14 @@ export function AppraisalSection({
     if (!result) return null;
     // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
     const core = paramValue(MCA_CORE, "*", shown.prefs)[1] >= 0.5;
+    // The lines of the result, scored with the weights as set now, so a weight changed shows at once.
     const enpv = new Map(
       result.rows
         .filter((r) => r.scope === "line")
         .map((r) => [r.id, core ? r.central.enpvCore : r.central.enpv]),
     );
-    return mca(mcaLines(shown.lines, enpv, benefits), doc, shown.prefs);
-  }, [result, shown, benefits, doc]);
+    return mca(mcaLines(shown.lines, enpv, benefits), doc, prefs);
+  }, [result, shown, benefits, doc, prefs]);
 
   const currency = costs?.currency ?? null;
   const money = (v: number) => fmtMoney(v, currency);
@@ -359,7 +360,7 @@ export function AppraisalSection({
                 value={ratio(total.bcr[1])}
                 sub={[
                   `${ratio(total.bcr[0])} – ${ratio(total.bcr[2])}`,
-                  vfmLabel(t, total.bcr[1], prefs),
+                  vfmLabel(t, total.bcr[1], shown.prefs),
                   t("apr.tile.bcrCore", { bcr: ratio(total.bcrCore[1]) }),
                 ]
                   .filter(Boolean)
@@ -395,15 +396,15 @@ export function AppraisalSection({
               p={total.central}
               row={total}
               money={money}
-              prefs={prefs}
+              prefs={shown.prefs}
               timeFromShares={timeFromShares}
               baseReason={baseReason}
             />
             {prev && (
               <PreviousModes
                 rows={prev}
-                shares={prevShares(central, { country, prefs })!}
-                region={regionOf(country)!}
+                shares={prevShares(central, { country: shown.country, prefs: shown.prefs })!}
+                region={regionOf(shown.country)!}
                 money={money}
               />
             )}
@@ -413,13 +414,13 @@ export function AppraisalSection({
                 access={accessBands}
                 old={!demand.zones}
                 total={total.central}
-                weights={paramValue(EQUITY_COUNT, "*", prefs)[1] >= 0.5}
+                weights={paramValue(EQUITY_COUNT, "*", shown.prefs)[1] >= 0.5}
                 elasticity={elasticity}
                 money={money}
               />
             )}
-            <Rows rows={result.rows} money={money} prefs={prefs} />
-            <BackCheck rows={ridershipBackCheck(lines, costs?.estimate.lines ?? [], prefs)} />
+            <Rows rows={result.rows} money={money} prefs={shown.prefs} />
+            <BackCheck rows={ridershipBackCheck(shown.lines, costs?.estimate.lines ?? [], shown.prefs)} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
           <TablePart id="appraisal.uncertainty">
