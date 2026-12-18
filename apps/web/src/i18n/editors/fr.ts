@@ -20,13 +20,7 @@ export const editorsFr = {
   "rail.multi.mixed": "Valeurs différentes",
   "rail.multi.mixedShort": "mixte",
   "rail.multi.tracks": "Voies sélectionnées : {count}",
-  "rail.selectConnected": "Sélectionner les voies reliées",
-  "rail.connectedSelected":
-    "Voies reliées sélectionnées : {count}. Modifiez-les ensemble dans le panneau latéral.",
-  "rail.connectedNone": "Aucune autre voie n’est raccordée bout à bout à celle-ci.",
-  "rail.joinEnds": "Joindre les extrémités",
   "rail.joinEnds.done": "Extrémités de voie jointes : {joined}. Aiguillages ajoutés : {switches}.",
-  "rail.joinEnds.none": "Aucune extrémité libre de cette voie ne rejoint une autre voie.",
   "rail.multi.stations": "Stations sélectionnées : {count}",
   "rail.multi.hint":
     "Un réglage affiche sa valeur quand tous ont la même. Une modification s’applique à tous.",
