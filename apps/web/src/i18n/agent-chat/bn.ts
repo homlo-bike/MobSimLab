@@ -62,4 +62,25 @@ export const agentChatBn = {
   "agentChat.keeper.none": "কোনোটি নয়",
   "agentChat.keeper.missing": "কোনো সারাংশ এজেন্ট বেছে নেওয়া হয়নি।",
   "agentChat.keeper.choose": "বেছে নিন",
+  "agentChat.history.title": "চ্যাটের ইতিহাস",
+  "agentChat.keep.label": "বার্তা রাখুন",
+  "agentChat.keep.forever": "সবসময়",
+  "agentChat.keep.d30": "৩০ দিন",
+  "agentChat.keep.d90": "৯০ দিন",
+  "agentChat.keep.d180": "৬ মাস",
+  "agentChat.keep.d365": "১ বছর",
+  "agentChat.keep.help":
+    "পুরোনো বার্তা এই প্রকল্পের প্রতিটি ট্যাবে, ব্যক্তিগত ট্যাবসহ, চিরতরে মুছে যায়। শুধু প্রকল্পের মালিকরা এটি বদলান।",
+  "agentChat.keep.confirm":
+    "বার্তা {limit} রাখবেন? পুরোনো বার্তা এখনই এই প্রকল্পের প্রতিটি ট্যাবে চিরতরে মুছে যাবে।",
+  "agentChat.keep.apply": "প্রয়োগ করুন",
+  "agentChat.clear.own": "আমার চ্যাট মুছুন",
+  "agentChat.clear.shared": "প্রকল্প চ্যাট মুছুন",
+  "agentChat.clear.ownConfirm":
+    "এই প্রকল্পে আপনার এজেন্টদের সঙ্গে আপনার চ্যাট (সব ট্যাব ও ব্যক্তিগত ট্যাব) এবং এর সারাংশ মুছবেন? এটি ফেরানো যাবে না।",
+  "agentChat.clear.ownConfirmShared":
+    "এই প্রকল্পে আপনার এজেন্টদের সঙ্গে আপনার ব্যক্তিগত ট্যাব ও সেগুলোর সারাংশ মুছবেন? সবার জন্য খোলা সব ট্যাব থেকে যাবে।",
+  "agentChat.clear.sharedConfirm":
+    "সব ট্যাবের প্রতিটি বার্তা, প্রত্যেক সদস্য ও এজেন্টের জন্য, এবং এর সারাংশ মুছবেন? ব্যক্তিগত ট্যাব থেকে যাবে।",
+  "agentChat.clear.done": "চ্যাটের ইতিহাস মোছা হয়েছে।",
 } satisfies AgentChatMessages;

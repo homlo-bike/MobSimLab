@@ -16,7 +16,13 @@ import { type MslRequest, SessionService } from "../auth/session.service";
 import { Requires } from "../iam/requires";
 import { can } from "../iam/policy";
 import type { ProjectActor } from "../projects/projects.service";
-import { AgentChatService, MAX_CHAT_CHARS, MAX_MENTIONS, MAX_SUMMARY_CHARS } from "./chat.service";
+import {
+  AGENT_CHAT_KEEP_DAYS,
+  AgentChatService,
+  MAX_CHAT_CHARS,
+  MAX_MENTIONS,
+  MAX_SUMMARY_CHARS,
+} from "./chat.service";
 import { MAX_GROUP_MENTIONS } from "./chat-groups";
 import { parse } from "../http/parse";
 import { ApiDoc, ApiTag } from "../openapi/doc";
@@ -43,6 +49,10 @@ const postBody = z.object({
     .optional(),
 });
 const sharedBody = z.strictObject({ shared: z.boolean() });
+const keepBody = z.strictObject({
+  days: z.literal(AGENT_CHAT_KEEP_DAYS).nullable(),
+});
+const clearBody = z.strictObject({ chat: z.enum(["own", "shared"]) });
 const keeperBody = z.strictObject({ keeper: z.uuid().nullable(), fallback: z.uuid().nullable() });
 const summaryBody = z.strictObject({
   text: z.string().trim().min(1).max(MAX_SUMMARY_CHARS),
@@ -226,5 +236,36 @@ export class AgentChatController {
     const b = parse(sharedBody, body);
     await this.chat.setShared(this.actor(req), parse(uuid, id), b.shared);
     return { shared: b.shared };
+  }
+
+  /** Purpose: choose how long the project keeps its chat's messages. Body `{ days }` (null: for good). Owners. */
+  @ApiDoc({
+    summary: "Choose how long the project keeps its agents chat",
+    description:
+      "Project Owners. `days`: 30, 90, 180 or 365, or null to keep messages for good. Older messages are deleted for good in every tab, at once and then hourly; the running summaries stay.",
+    body: keepBody,
+    returns: "`{ keepDays }`.",
+  })
+  @Put("keep")
+  @Requires("projects.read")
+  async setKeep(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(keepBody, body);
+    await this.chat.setKeepDays(this.actor(req), parse(uuid, id), b.days);
+    return { keepDays: b.days };
+  }
+
+  /** Purpose: delete a chat history for good. Body `{ chat: "own" | "shared" }`. */
+  @ApiDoc({
+    summary: "Delete a chat history",
+    description:
+      "`own`: the caller's private tabs with their agents, and their All tab while the project has not opened it to everyone. `shared`: the All tab the project opened to everyone (project Owners). Their summaries go too. Other people's private tabs are never touched.",
+    body: clearBody,
+    returns: "`{ deleted }`, the number of messages deleted.",
+  })
+  @Post("clear")
+  @Requires("projects.read")
+  async clear(@Param("id") id: string, @Body() body: unknown, @Req() req: MslRequest) {
+    const b = parse(clearBody, body);
+    return { deleted: await this.chat.clear(this.actor(req), parse(uuid, id), b.chat, this.reader(req)) };
   }
 }

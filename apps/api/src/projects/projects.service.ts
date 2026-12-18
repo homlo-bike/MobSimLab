@@ -740,6 +740,37 @@ export class ProjectsService {
   }
 
   /**
+   * Purpose: choose how long the project's agents chat keeps its messages: `days` (AGENT_CHAT_KEEP_DAYS), or null
+   * to keep them for good (migration 0048). Owners only. Output: the setting before the change.
+   * Side effects: audit `project.agent_chat_keep_changed` when it changes.
+   */
+  async setAgentChatKeepDays(actor: ProjectActor, id: string, days: number | null): Promise<number | null> {
+    return this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const row = await tx
+        .selectFrom("project.project")
+        .select("agent_chat_keep_days")
+        .where("id", "=", id)
+        .executeTakeFirstOrThrow();
+      if (row.agent_chat_keep_days === days) return days;
+      await tx
+        .updateTable("project.project")
+        .set({ agent_chat_keep_days: days })
+        .where("id", "=", id)
+        .execute();
+      await this.log(
+        actor,
+        id,
+        "project.agent_chat_keep_changed",
+        { days: row.agent_chat_keep_days },
+        { days },
+        tx,
+      );
+      return row.agent_chat_keep_days;
+    });
+  }
+
+  /**
    * Purpose: choose the agent sessions that keep the shared summary of the project's agents chat: the keeper and
    * a fallback (each one of the project's live agent sessions, or null). Owners only.
    * Side effects: audit `project.agent_chat_summary_keeper_changed` when it changes.

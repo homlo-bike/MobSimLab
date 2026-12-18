@@ -65,4 +65,25 @@ export const agentChatIg = {
   "agentChat.keeper.none": "Ọ dịghị",
   "agentChat.keeper.missing": "Ahọrọghị onye nnọchiteanya nchịkọta.",
   "agentChat.keeper.choose": "Họrọ",
+  "agentChat.history.title": "Akụkọ mkparịta ụka",
+  "agentChat.keep.label": "Debe ozi maka",
+  "agentChat.keep.forever": "Ruo mgbe ebighị ebi",
+  "agentChat.keep.d30": "Ụbọchị 30",
+  "agentChat.keep.d90": "Ụbọchị 90",
+  "agentChat.keep.d180": "Ọnwa 6",
+  "agentChat.keep.d365": "Afọ 1",
+  "agentChat.keep.help":
+    "A na-ehichapụ ozi ochie kpamkpam na taabụ ọ bụla nke ọrụ a, gụnyere taabụ nzuzo. Naanị ndị nwe ọrụ a na-agbanwe nke a.",
+  "agentChat.keep.confirm":
+    "Debe ozi maka {limit}? A ga-ehichapụ ozi ochie kpamkpam ugbu a na taabụ ọ bụla nke ọrụ a.",
+  "agentChat.keep.apply": "Tinye",
+  "agentChat.clear.own": "Hichapụ mkparịta m",
+  "agentChat.clear.shared": "Hichapụ mkparịta ọrụ",
+  "agentChat.clear.ownConfirm":
+    "Hichapụ mkparịta ụka gị na ndị nnọchite gị n'ọrụ a (taabụ Niile na taabụ nzuzo) na nchịkọta ya? A gaghị enwe ike ịlaghachi ya.",
+  "agentChat.clear.ownConfirmShared":
+    "Hichapụ taabụ nzuzo gị na ndị nnọchite gị n'ọrụ a na nchịkọta ha? Taabụ Niile mepere emepe nye mmadụ niile ga-anọgide.",
+  "agentChat.clear.sharedConfirm":
+    "Hichapụ ozi ọ bụla nke taabụ Niile, maka onye otu na onye nnọchite ọ bụla, na nchịkọta ya? Taabụ nzuzo ga-anọgide.",
+  "agentChat.clear.done": "E hichapụla akụkọ mkparịta ụka.",
 } satisfies AgentChatMessages;

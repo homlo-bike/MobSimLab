@@ -4,7 +4,14 @@ import { engineErrorText } from "../../i18n/engine";
 import { PenIcon, TrashIcon } from "../../shell/icons";
 import { HintButton } from "../../shell/HintButton";
 import { Ask } from "../../shell/Ask";
-import type { AgentChat, AgentChatMessage, ChatMentions, ChatParticipants, ChatSummary } from "./chat";
+import {
+  type AgentChat,
+  type AgentChatMessage,
+  CHAT_KEEP_DAYS,
+  type ChatMentions,
+  type ChatParticipants,
+  type ChatSummary,
+} from "./chat";
 
 /** What the filter shows. */
 type Filter = "all" | "people" | "agents" | "toMe" | "mine";
@@ -582,6 +589,18 @@ export function AgentChatSharing({ chat }: { chat: AgentChat }) {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  /** Purpose: one change at a time, its refusal shown below. */
+  const run = async (f: () => Promise<void>) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await f();
+    } catch (x) {
+      setError(engineErrorText(x));
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <section
       aria-labelledby="pp-chat"
@@ -650,11 +669,133 @@ export function AgentChatSharing({ chat }: { chat: AgentChat }) {
           </div>
         ))}
       </div>
+      <ChatHistory chat={chat} busy={busy} run={run} />
       {error && (
         <p role="alert" className="mt-2 text-sm text-red-800">
           {error}
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * Project preferences, Project chat: how long the project keeps its chat's messages (Owners choose), and deleting
+ * a chat history: the person's own, and for Owners the All tab open to everyone (migration 0048). Both ask first.
+ */
+function ChatHistory({
+  chat,
+  busy,
+  run,
+}: {
+  chat: AgentChat;
+  busy: boolean;
+  run: (f: () => Promise<void>) => Promise<void>;
+}) {
+  const { t } = useI18n();
+  /** The question waiting for an answer: a shorter time limit, or which history to delete. */
+  const [asking, setAsking] = useState<{ keep: number } | { clear: "own" | "shared" } | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  const keepLabel = (d: number | null) =>
+    t(d === null ? "agentChat.keep.forever" : (`agentChat.keep.d${d}` as "agentChat.keep.d30"));
+  return (
+    <div className="mt-5 border-t border-slate-200 pt-4" data-testid="chat-history">
+      <h3 className="m-0 text-base font-semibold">{t("agentChat.history.title")}</h3>
+      <label className="mt-3 mb-1.5 block font-semibold" htmlFor="pp-chat-keep">
+        {t("agentChat.keep.label")}
+      </label>
+      <div className="field max-w-xs">
+        <select
+          id="pp-chat-keep"
+          disabled={!chat.canShare || busy}
+          value={chat.keepDays === null ? "" : String(chat.keepDays)}
+          onChange={(e) => {
+            const days = e.target.value ? Number(e.target.value) : null;
+            setDone(null);
+            // A shorter limit deletes messages at once: ask first. A longer one, or for good, deletes nothing.
+            if (days !== null && (chat.keepDays === null || days < chat.keepDays)) setAsking({ keep: days });
+            else void run(() => chat.setKeepDays(days));
+          }}
+        >
+          <option value="">{keepLabel(null)}</option>
+          {CHAT_KEEP_DAYS.map((d) => (
+            <option key={d} value={d}>
+              {keepLabel(d)}
+            </option>
+          ))}
+        </select>
+      </div>
+      <p className="mt-1 text-sm text-slate-600">{t("agentChat.keep.help")}</p>
+      {asking && "keep" in asking && (
+        <Ask
+          text={t("agentChat.keep.confirm", { limit: keepLabel(asking.keep) })}
+          yes={t("agentChat.keep.apply")}
+          onNo={() => setAsking(null)}
+          onYes={() => {
+            const days = asking.keep;
+            setAsking(null);
+            void run(() => chat.setKeepDays(days));
+          }}
+        />
+      )}
+      {(chat.canClearOwn || chat.canClearShared) && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {chat.canClearOwn && (
+            <button
+              type="button"
+              className="btn"
+              disabled={busy}
+              onClick={() => {
+                setDone(null);
+                setAsking({ clear: "own" });
+              }}
+            >
+              <TrashIcon />
+              {t("agentChat.clear.own")}
+            </button>
+          )}
+          {chat.canClearShared && (
+            <button
+              type="button"
+              className="btn"
+              disabled={busy}
+              onClick={() => {
+                setDone(null);
+                setAsking({ clear: "shared" });
+              }}
+            >
+              <TrashIcon />
+              {t("agentChat.clear.shared")}
+            </button>
+          )}
+        </div>
+      )}
+      {asking && "clear" in asking && (
+        <Ask
+          text={t(
+            asking.clear === "own"
+              ? chat.shared
+                ? "agentChat.clear.ownConfirmShared"
+                : "agentChat.clear.ownConfirm"
+              : "agentChat.clear.sharedConfirm",
+          )}
+          yes={t("agentChat.delete")}
+          onNo={() => setAsking(null)}
+          onYes={() => {
+            const which = asking.clear;
+            setAsking(null);
+            void run(async () => {
+              await chat.clear(which);
+              setDone(t("agentChat.clear.done"));
+            });
+          }}
+        />
+      )}
+      {done && (
+        <p role="status" className="mt-2 text-sm text-slate-600">
+          {done}
+        </p>
+      )}
+    </div>
   );
 }

@@ -31,6 +31,7 @@ import { AssignmentsController } from "./assignments.controller";
 import { AssignmentsService } from "./assignments.service";
 import { AgentChatController } from "./chat.controller";
 import { AgentChatService } from "./chat.service";
+import { ChatRetention } from "./chat-retention";
 import { AnalysisService } from "./analysis.service";
 import { McpController } from "./mcp.controller";
 import { NetworkService, TILE_SOURCE } from "./network.service";
@@ -63,6 +64,8 @@ import { ScenariosService } from "./scenarios.service";
     AssignmentsService,
     ScenariosService,
     AgentChatService,
+    // Deletes chat messages past their project's time limit, hourly.
+    ChatRetention,
     AnalysisService,
     AccessService,
     // What agents changed, with undo, and their proposals (Connected agents).
