@@ -1,3 +1,4 @@
+import { onLiveChange } from "../../collab/live";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { JobProgress } from "../../shell/JobProgress";
@@ -350,9 +351,12 @@ export function NoiseMap({
           { fraction: p?.totalBytes ? p.receivedBytes / p.totalBytes : null, canSkip: true },
         );
         await new Promise<void>((resolve) => {
-          const t = setTimeout(resolve, popPollMs);
+          // A ping of the live connection that the population changed asks again at once.
+          const stopPing = onLiveChange("population", () => go());
+          const t = setTimeout(() => go(), popPollMs);
           const go = () => {
             clearTimeout(t);
+            stopPing();
             resolve();
           };
           signal.addEventListener("abort", go, { once: true });
