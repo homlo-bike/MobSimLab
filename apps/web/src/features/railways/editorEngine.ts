@@ -239,6 +239,14 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
   const buildText = (doc: string, draft: number, quick: boolean, part = false) =>
     `${inputs}\u0000build${quick ? "-quick" : ""}${part ? "-part" : ""}\u0000${draft}\u0000${doc}`;
   /** Purpose: a quick build of only the part of the drawing an edit moved since the build before, if it can be. */
+  /**
+   * Purpose: after a build that failed, the next build is whole: what the worker drew of it is not known. Set
+   * before a build held behind it is sent.
+   */
+  const failedWhole = (lane: Lane) => (a: EditAnswer) => {
+    if ("error" in a) lane.shape = null;
+    return a;
+  };
   const sendPart = (
     lane: Lane,
     net: Network,
@@ -250,24 +258,22 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
       lane.shape && lane.lastRest && lane.shape.inputs === inputs ? changedParts(lane.shape.net, net) : null;
     const part = changed && (changed.tracks.length || changed.stations.length) ? partOf(net, changed) : null;
     if (!part) return null;
-    const rest = lane.lastRest!;
     lane.shape = { net, inputs };
     lane.building++;
     const answered = post(lane, {
       method: "build_part",
       args: [JSON.stringify(part.doc), draft, part.refs],
-    }).finally(() => {
-      lane.building--;
-      if (!lane.building) sendHeld(lane);
-    });
+    })
+      .then(failedWhole(lane))
+      .finally(() => {
+        lane.building--;
+        if (!lane.building) sendHeld(lane);
+      });
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
-      if ("error" in a) {
-        // The next build is whole: what the worker drew of this one is not known.
-        lane.shape = null;
-        throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
-      }
+      if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       await layers.apply((a as { part: LayerPatch[] }).part);
-      return { ...(rest as unknown as RailView), layers: layers.all(), quick: true };
+      // The rest of the view is that of the last whole build, also of one answered after this part was sent.
+      return { ...(lane.lastRest as unknown as RailView), layers: layers.all(), quick: true };
     });
     lane.drawn = view.catch(() => undefined);
     lane.sent = { what, view };
@@ -291,7 +297,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         // The engine's last full build from now on, also for what is asked before the page has drawn it. A
         // quick build is no build a publication is kept for.
         if (!("error" in a) && !quick) built = hashText(what);
-        return a;
+        return failedWhole(lane)(a);
       })
       .finally(() => {
         lane.building--;
@@ -299,10 +305,7 @@ export const loadEditorEngine: RailEditorEngineLoader = async () => {
         if (!lane.building) sendHeld(lane);
       });
     const view = Promise.all([answered, lane.drawn]).then(async ([a]) => {
-      if ("error" in a) {
-        lane.shape = null;
-        throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
-      }
+      if ("error" in a) throw errorWithMsg(a.error, a.msg as EngineMsg | undefined);
       const b = (a as { built: BuildAnswer }).built;
       await layers.apply(b.patches);
       const restOut = lane.rest.apply(b.rest);

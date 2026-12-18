@@ -119,6 +119,7 @@ export const PART_LAYERS: ReadonlySet<string> = new Set([
   "wires",
   "markers",
   "platforms",
+  "edges",
 ]);
 
 /** Purpose: run one call other than a build on the engine; its answer as JSON text. */

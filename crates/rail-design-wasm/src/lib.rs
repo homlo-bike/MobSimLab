@@ -94,6 +94,9 @@ pub struct RailDesigner {
     reach_model: OnceCell<Result<rail_model::Model, engine_msg::Msg>>,
     /// What the last build drew, so the next one draws only what changed.
     view_cache: rail_design::view::ViewCache,
+    /// The view cache of part builds ([`RailDesigner::build_part_quick`]): one of their own, so a part
+    /// does not make the whole build's cache forget the coordinates of every track outside it.
+    part_cache: rail_design::view::ViewCache,
 }
 
 impl Default for RailDesigner {
@@ -121,6 +124,7 @@ impl RailDesigner {
             topology_json: OnceCell::new(),
             reach_model: OnceCell::new(),
             view_cache: rail_design::view::ViewCache::default(),
+            part_cache: rail_design::view::ViewCache::default(),
         }
     }
 
@@ -235,7 +239,12 @@ impl RailDesigner {
                 &self.terrain,
             )
         };
-        let v = rail_design::view::view_parts(&d, &mut self.view_cache);
+        let cache = if keep {
+            &mut self.view_cache
+        } else {
+            &mut self.part_cache
+        };
+        let v = rail_design::view::view_parts(&d, cache);
         if keep {
             self.design = Some(d);
             self.topology_json = OnceCell::new();

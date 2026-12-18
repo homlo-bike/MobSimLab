@@ -12,7 +12,7 @@ import { changedParts, partOf } from "../src/features/railways/partBuild";
 import type { Network, Track } from "../src/features/railways/types";
 
 const EXAMPLE = resolve(__dirname, "../../../examples/projects/damascus-tram-and-bus-network.mslab");
-const GEOMETRY = ["tracks", "rails", "structures", "corridors", "wires", "markers", "platforms"];
+const GEOMETRY = ["tracks", "rails", "structures", "corridors", "wires", "markers", "platforms", "edges"];
 
 let designer: railDesign.RailDesigner;
 beforeAll(async () => {
