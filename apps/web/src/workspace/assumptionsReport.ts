@@ -18,6 +18,7 @@ import {
   vehiclesOffFrom,
 } from "./preferences";
 import { activePlugins, pluginModes, type Plugin } from "../plugins/registry";
+import { csvText } from "./csv";
 
 /** Where one library entry comes from (tools/assumptions-report/export_sources.py). */
 export interface SourceEntry {
@@ -196,10 +197,9 @@ export function otherChoices(
 /** Purpose: a number as the report shows it (up to six significant digits). */
 export const fmtNum = (v: number) => String(Number(v.toPrecision(6)));
 
-/** Purpose: one CSV field, quoted when it holds a comma, quote or line break (RFC 4180). */
+/** Purpose: one CSV field (RFC 4180): numbers as the report shows them, text made safe for a spreadsheet (csv.ts). */
 export function csvField(v: string | number): string {
-  const s = typeof v === "number" ? fmtNum(v) : v;
-  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return typeof v === "number" ? fmtNum(v) : csvText(v);
 }
 
 /** Purpose: CSV text from a header and lines, CRLF line ends (RFC 4180). */

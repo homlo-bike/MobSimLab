@@ -131,4 +131,10 @@ describe("assumptions report", () => {
       'a,"say ""hi""","x,y",0.3\r\n"line\nbreak"\r\n',
     );
   });
+
+  it("writes text a spreadsheet would run as a formula with a leading apostrophe", () => {
+    expect(
+      toCsv([['=HYPERLINK("http://x","y")', "+1", "@SUM(A1)", "-cmd", "\tx", "-12.5", "-", "a=b", -3]]),
+    ).toBe('"\'=HYPERLINK(""http://x"",""y"")",\'+1,\'@SUM(A1),\'-cmd,\'\tx,-12.5,-,a=b,-3\r\n');
+  });
 });

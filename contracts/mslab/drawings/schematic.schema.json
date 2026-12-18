@@ -153,6 +153,32 @@
         "additionalProperties": {}
       }
     },
+    "logo": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "maxLength": 2097152,
+          "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$"
+        },
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "src",
+        "w",
+        "h"
+      ],
+      "additionalProperties": {}
+    },
     "thumb": {
       "type": "object",
       "properties": {

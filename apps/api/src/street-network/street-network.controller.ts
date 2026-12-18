@@ -497,10 +497,13 @@ export class StreetNetworkController {
 
 /**
  * Purpose: a water box from `west,south,east,north`, rounded outward to 0.01° so nearby requests share the
- * cache; a 400 when it is not a valid box or larger than MAX_WATER_SPAN_DEG on a side.
+ * cache; a 400 when it is not one valid box or larger than MAX_WATER_SPAN_DEG on a side.
  */
-export function parseBbox(v: string | undefined, maxSpan = MAX_WATER_SPAN_DEG): Bbox {
-  const n = (v ?? "").split(",").map((x) => (/^-?\d+(\.\d+)?$/.test(x.trim()) ? Number(x) : NaN));
+export function parseBbox(v: unknown, maxSpan = MAX_WATER_SPAN_DEG): Bbox {
+  // A repeated `bbox=` arrives as a list, which is no box either.
+  const n = (typeof v === "string" ? v : "")
+    .split(",")
+    .map((x) => (/^-?\d+(\.\d+)?$/.test(x.trim()) ? Number(x) : NaN));
   const [w, s, e, nn] = n;
   if (
     n.length !== 4 ||

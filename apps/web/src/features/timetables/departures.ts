@@ -7,6 +7,7 @@ import type { DayTypeId } from "../../workspace/calendar";
 import type { Timetable } from "../journey-planner/types";
 import { hhmm } from "../railways/serviceLines";
 import { patternDepartures, type VehicleBlock } from "./blocks";
+import { csvText } from "../../workspace/csv";
 
 /** One stop of a trip. */
 export interface TripStop {
@@ -111,8 +112,7 @@ export interface LineDayTrips {
 
 /** Purpose: a CSV field, quoted where needed (RFC 4180). */
 function field(v: string | number): string {
-  const s = String(v);
-  return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  return typeof v === "number" ? String(v) : csvText(v);
 }
 
 /**
