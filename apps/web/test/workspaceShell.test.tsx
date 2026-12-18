@@ -319,7 +319,7 @@ describe("other modes on the map", () => {
     act(() => zoomTo(16));
     await waitFor(() => expect(features("om-rails")).toHaveLength(2));
     expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
-    // Zoomed out again, they stay: not built again for the next zoom in.
+    // Zoomed out and in again, they stay: not built again.
     const builds = build.mock.calls.length;
     act(() => zoomTo(6));
     act(() => zoomTo(16));
