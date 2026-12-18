@@ -225,22 +225,28 @@ export function VersionHistory({
           {t("history.more")}
         </button>
       )}
-      {data?.canDeleteOlder && data.versions.some((v) => v.version !== data.current) && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
-          {asking ? (
-            <Ask
-              text={t("history.deleteOlderAsk")}
-              yes={t("history.deleteOlder")}
-              onYes={() => void deleteOlder()}
-              onNo={() => setAsking(false)}
-            />
-          ) : (
-            <button type="button" className="btn btn-danger" disabled={busy} onClick={() => setAsking(true)}>
-              {t("history.deleteOlder")}
-            </button>
-          )}
-        </div>
-      )}
+      {data?.canDeleteOlder &&
+        data.versions.some((v) => v.version !== (data.current ?? data.versions[0]?.version)) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-3">
+            {asking ? (
+              <Ask
+                text={t("history.deleteOlderAsk")}
+                yes={t("history.deleteOlder")}
+                onYes={() => void deleteOlder()}
+                onNo={() => setAsking(false)}
+              />
+            ) : (
+              <button
+                type="button"
+                className="btn btn-danger"
+                disabled={busy}
+                onClick={() => setAsking(true)}
+              >
+                {t("history.deleteOlder")}
+              </button>
+            )}
+          </div>
+        )}
     </Dialog>
   );
 }

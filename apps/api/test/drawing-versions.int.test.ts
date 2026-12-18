@@ -228,9 +228,20 @@ describe("drawing versions", () => {
     // The clean-up keeps version 3, the current one, though it is older than 90 days.
     expect(await deleteExpiredVersions(app.get<Database>(DATABASE))).toBeGreaterThanOrEqual(2);
     expect(await list()).toEqual([3]);
-    // A save thins it away once it is no longer current.
-    await as("alice").put(path, { doc: { lines: [] }, baseVersion: base });
-    expect(await list()).toEqual([4]);
+    // A save keeps the version it replaced, however old, so it can be undone; the next save thins it away.
+    base = (await as("alice").put(path, { doc: { lines: [] }, baseVersion: base })).body.drawing.version;
+    expect(await list()).toEqual([4, 3]);
+    await as("alice").put(path, { doc: { lines: [], n: 5 }, baseVersion: base });
+    expect(await list()).toEqual([5, 4]);
+    // A part taken away keeps its newest version, so its numbers go on from it.
+    await su.query(`DELETE FROM project.drawing WHERE project_id = $1`, [own]);
+    await su.query(
+      `UPDATE project.drawing_version SET saved_at = now() - interval '100 days' WHERE project_id = $1`,
+      [own],
+    );
+    await deleteExpiredVersions(app.get<Database>(DATABASE));
+    const left = await su.query(`SELECT version FROM project.drawing_version WHERE project_id = $1`, [own]);
+    expect(left.rows).toEqual([{ version: 5 }]);
     await su.end();
   });
 

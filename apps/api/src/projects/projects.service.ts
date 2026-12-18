@@ -1298,7 +1298,7 @@ export class ProjectsService {
   }
 
   /**
-   * Purpose: delete every kept version of a part but its current one, for good. Owners only. Output: how many
+   * Purpose: delete every kept version of a part but its current (and newest) one, for good. Owners only. Output: how many
    * versions were deleted. Side effects: audit `project.versions_deleted` (the part and the count).
    */
   async deleteOlderVersions(actor: ProjectActor, id: string, kind: DrawingKind): Promise<number> {
@@ -1310,8 +1310,13 @@ export class ProjectsService {
         .where("project_id", "=", id)
         .where("kind", "=", kind)
         .executeTakeFirst();
-      let q = tx.deleteFrom("project.drawing_version").where("project_id", "=", id).where("kind", "=", kind);
-      if (cur) q = q.where("version", "<>", cur.version);
+      // The newest version stays too: a part taken away keeps its last state, and its numbers go on from it.
+      const keep = [await lastKeptVersion(tx, id, kind), ...(cur ? [cur.version] : [])];
+      const q = tx
+        .deleteFrom("project.drawing_version")
+        .where("project_id", "=", id)
+        .where("kind", "=", kind)
+        .where("version", "not in", keep);
       const n = Number((await q.executeTakeFirst()).numDeletedRows ?? 0);
       if (n) await this.log(actor, id, "project.versions_deleted", null, { kind, versions: n }, tx);
       return n;
