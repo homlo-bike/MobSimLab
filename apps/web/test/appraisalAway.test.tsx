@@ -11,10 +11,25 @@ vi.mock("../src/shell/awayCalls", async (original) => ({
   ...(await original<typeof import("../src/shell/awayCalls")>()),
   canRunAway: () => true,
 }));
-vi.mock("../src/shell/serverEngines", () => ({
-  serverCall: (method: string, text: string) => {
-    calls.push(method);
-    return new Promise<string>((ok) => answer.push(() => ok(appraiseCall(text))));
+// The engine: each call waits until the test answers it; `fail` makes the next answers fail instead.
+let fail = 0;
+vi.mock("../src/shell/serverWorker", () => ({
+  startEngine: () => {
+    const w = {
+      onmessage: null as ((e: MessageEvent) => void) | null,
+      onerror: null as ((e: ErrorEvent) => void) | null,
+      postMessage(m: { id: number; method: string; args: string[] }) {
+        calls.push(m.method);
+        answer.push(() =>
+          w.onmessage?.({
+            data:
+              fail > 0 && fail-- ? { id: m.id, error: "lost" } : { id: m.id, out: appraiseCall(m.args[0]!) },
+          } as MessageEvent),
+        );
+      },
+      terminate() {},
+    };
+    return w;
   },
 }));
 
@@ -25,6 +40,7 @@ import { type AppraisalInput, type AppraisalLine, appraise } from "../src/featur
 afterEach(() => {
   calls.length = 0;
   answer = [];
+  fail = 0;
 });
 
 const flat = (v: number): [number, number, number] => [v, v, v];
@@ -92,5 +108,28 @@ describe("the page's hook", () => {
       appraise(input(1000), 20).rows[0]!.central.capital,
       6,
     );
+    // The result comes with the input it was made for.
+    expect(result.current.input!.lines[0]!.spending.civil[1]).toBe(1000);
+  });
+
+  it("tries a failed call once more, then says why", async () => {
+    fail = 1;
+    const first = input(800);
+    const { result } = renderHook(() => useAppraisal(first, 20));
+    await act(async () => answer.shift()!(""));
+    await waitFor(() => expect(calls.length).toBe(2));
+    await act(async () => answer.shift()!(""));
+    await waitFor(() => expect(result.current.busy).toBe(false));
+    expect(result.current.result).not.toBeNull();
+    expect(result.current.failed).toBeNull();
+    fail = 2;
+    const second = input(900);
+    const again = renderHook(() => useAppraisal(second, 20));
+    await act(async () => answer.shift()!(""));
+    await waitFor(() => expect(answer.length).toBe(1));
+    await act(async () => answer.shift()!(""));
+    await waitFor(() => expect(again.result.current.busy).toBe(false));
+    expect(again.result.current.result).toBeNull();
+    expect(String(again.result.current.failed)).toMatch(/lost/);
   });
 });

@@ -1,6 +1,7 @@
 import { Fragment, useContext, useEffect, useMemo } from "react";
 import { ConsoleBusy } from "../../shell/JobProgress";
 import { useAppraisal } from "./away";
+import { engineErrorText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -221,7 +222,10 @@ export function AppraisalSection({
   // Worked out away from the page: the Monte Carlo draws of many lines froze it on every change.
   const appraisal = useAppraisal(costs && lines.length ? input : null, draws);
   const result = appraisal.result;
-  const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
+  // What goes with the result: the input it was worked out for, until the next one comes, so the figures built
+  // from it never mix an older appraisal with newer lines or settings.
+  const shown = appraisal.input ?? input;
+  const prev = useMemo(() => (result ? previousModes(shown, shown.lines) : null), [result, shown]);
   const elasticity = paramValue(EQUITY_ELASTICITY, "*", prefs)[1];
   const gains = useMemo(
     () =>
@@ -239,7 +243,7 @@ export function AppraisalSection({
     const total = result?.rows.find((r) => r.id === "total");
     const zs = demand?.zones;
     if (!total || !zs?.length) return null;
-    const scale = zoneScale(lines, total.user);
+    const scale = zoneScale(shown.lines, total.user);
     if (!scale) return null;
     const of = bandsOf(zoneIncomes(zs, regions ?? [], benefits?.gdpPerCapita), country.quintiles);
     const bands: Record<string, number | null> = {};
@@ -247,7 +251,7 @@ export function AppraisalSection({
       if (z.id) bands[z.id] = of[i] ?? null;
     });
     return { zones: zs, ...scale, currency: demand?.appraisal?.currency ?? null, bands };
-  }, [result, demand, lines, regions, benefits?.gdpPerCapita, country.quintiles]);
+  }, [result, demand, shown, regions, benefits?.gdpPerCapita, country.quintiles]);
   useEffect(() => onZoneMap?.(zoneMap), [onZoneMap, zoneMap]);
   const accessBands = useMemo(
     () =>
@@ -263,33 +267,34 @@ export function AppraisalSection({
         : null,
     [access, regions, benefits?.gdpPerCapita, country.quintiles],
   );
-  const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
+  const afford = useMemo(() => (result ? affordability(shown) : null), [result, shown]);
   const conf = useMemo(
-    () => (result ? confidence(result, prefs, !!demand?.appraisal) : null),
-    [result, prefs, demand?.appraisal],
+    () => (result ? confidence(result, shown.prefs, !!demand?.appraisal) : null),
+    [result, shown, demand?.appraisal],
   );
   const units = useMemo(() => {
     const tot = result?.rows.find((r) => r.id === "total");
     if (!tot) return null;
     const km = (costs?.estimate.lines ?? []).reduce((s, l) => s + Math.max(0, l.lengthKm), 0);
-    const sum = (i: number) => lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
+    const sum = (i: number) =>
+      shown.lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
     const build: Triple = [sum(0), sum(1), sum(2)];
-    const trips = lines.reduce((s, l) => s + l.annual[1], 0);
+    const trips = shown.lines.reduce((s, l) => s + l.annual[1], 0);
     const residents = demand?.zones ? demand.zones.reduce((s, z) => s + Math.max(0, z.people), 0) : null;
     return relatable(tot.central, tot.timeline, km, build, trips, residents);
-  }, [result, costs?.estimate.lines, lines, demand?.zones]);
-  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
+  }, [result, costs?.estimate.lines, shown, demand?.zones]);
+  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", shown.prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
     // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
-    const core = paramValue(MCA_CORE, "*", prefs)[1] >= 0.5;
+    const core = paramValue(MCA_CORE, "*", shown.prefs)[1] >= 0.5;
     const enpv = new Map(
       result.rows
         .filter((r) => r.scope === "line")
         .map((r) => [r.id, core ? r.central.enpvCore : r.central.enpv]),
     );
-    return mca(mcaLines(lines, enpv, benefits), doc, prefs);
-  }, [result, lines, benefits, doc, prefs]);
+    return mca(mcaLines(shown.lines, enpv, benefits), doc, shown.prefs);
+  }, [result, shown, benefits, doc]);
 
   const currency = costs?.currency ?? null;
   const money = (v: number) => fmtMoney(v, currency);
@@ -317,6 +322,11 @@ export function AppraisalSection({
         label={t("apr.title")}
         step={!costs ? t("apr.waiting") : appraisal.busy ? t("results.calculating") : null}
       />
+      {appraisal.failed != null && (
+        <p role="alert" className="mt-4 text-sm text-red-800">
+          {engineErrorText(appraisal.failed)}
+        </p>
+      )}
       {costs && !lines.length && (
         <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("apr.noLines")}
