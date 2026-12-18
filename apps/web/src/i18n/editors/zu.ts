@@ -20,12 +20,7 @@ export const editorsZu = {
   "rail.multi.mixed": "Amanani ahlukene",
   "rail.multi.mixedShort": "kuxutshiwe",
   "rail.multi.tracks": "Imizila ekhethiwe: {count}",
-  "rail.selectConnected": "Khetha imizila exhumene",
-  "rail.connectedSelected": "Imizila exhumene ekhethiwe: {count}. Yishintshe ndawonye kuphaneli eseceleni.",
-  "rail.connectedNone": "Awukho omunye umzila oxhumene nekugcineni kwalona.",
-  "rail.joinEnds": "Xhuma iziphetho zomzila",
   "rail.joinEnds.done": "Iziphetho zomzila ezixhunyiwe: {joined}. Amaswishi angeziwe: {switches}.",
-  "rail.joinEnds.none": "Asikho isiphetho esikhululekile salo mzila esihlangana nomunye umzila.",
   "rail.multi.stations": "Iziteshi ezikhethiwe: {count}",
   "rail.multi.hint":
     "Isilungiselelo sikhombisa inani laso uma zonke zinelifanayo. Ushintsho lusebenza kuzo zonke.",

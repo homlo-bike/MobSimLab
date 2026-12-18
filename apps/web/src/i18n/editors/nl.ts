@@ -20,12 +20,7 @@ export const editorsNl = {
   "rail.multi.mixed": "Verschillende waarden",
   "rail.multi.mixedShort": "gemengd",
   "rail.multi.tracks": "Geselecteerde sporen: {count}",
-  "rail.selectConnected": "Verbonden sporen selecteren",
-  "rail.connectedSelected": "Verbonden sporen geselecteerd: {count}. Wijzig ze samen in het zijpaneel.",
-  "rail.connectedNone": "Geen ander spoor sluit aan op dit spoor.",
-  "rail.joinEnds": "Spooreinden verbinden",
   "rail.joinEnds.done": "Verbonden spooreinden: {joined}. Toegevoegde wissels: {switches}.",
-  "rail.joinEnds.none": "Geen vrij einde van dit spoor raakt een ander spoor.",
   "rail.multi.stations": "Geselecteerde stations: {count}",
   "rail.multi.hint":
     "Een instelling toont haar waarde als ze allemaal dezelfde hebben. Een wijziging geldt voor allemaal.",

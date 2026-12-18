@@ -22,12 +22,7 @@ export const editorsEn = {
   "rail.multi.mixed": "Different values",
   "rail.multi.mixedShort": "mixed",
   "rail.multi.tracks": "Tracks selected: {count}",
-  "rail.selectConnected": "Select connected tracks",
-  "rail.connectedSelected": "Connected tracks selected: {count}. Change them together in the side panel.",
-  "rail.connectedNone": "No other track is joined end to end with this one.",
-  "rail.joinEnds": "Join track ends",
   "rail.joinEnds.done": "Track ends joined: {joined}. Switches added: {switches}.",
-  "rail.joinEnds.none": "No free end of this track meets another track.",
   "rail.multi.stations": "Stations selected: {count}",
   "rail.multi.hint":
     "A setting shows its value when all of them have the same one. A change applies to all of them.",
