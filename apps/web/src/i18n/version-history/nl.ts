@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryNl = {
   "history.title": "Versiegeschiedenis",
   "history.kept":
-    "Elke opslag wordt bewaard: alles van de laatste 24 uur, daarna één per uur gedurende een week, daarna één per dag.",
+    "Elke opslag wordt bewaard: alles van de laatste 24 uur, daarna één per uur gedurende een week, daarna één per dag gedurende 90 dagen.",
   "history.part": "Onderdeel",
   "history.version": "Versie {n}",
   "history.current": "Huidig",
@@ -27,4 +27,8 @@ export const versionHistoryNl = {
   "history.bigRemoval":
     "Deze wijziging verwijdert {removed} van de {total} stations, sporen en wissels van het spoor. Ze wordt pas opgeslagen als u kiest.",
   "history.saveAnyway": "Toch opslaan",
+  "history.deleteOlder": "Oudere versies verwijderen",
+  "history.deleteOlderAsk":
+    "Alle versies behalve de huidige verwijderen? Dit kan niet ongedaan worden gemaakt.",
+  "history.deletedOlder": "{n} oudere versies zijn verwijderd.",
 } satisfies VersionHistoryMessages;

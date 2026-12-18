@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryKo = {
   "history.title": "버전 기록",
   "history.kept":
-    "모든 저장이 보관됩니다: 최근 24시간은 모두, 그 후 일주일 동안은 시간마다 하나, 그 이후는 하루에 하나.",
+    "모든 저장이 보관됩니다: 최근 24시간은 모두, 그 후 일주일 동안은 시간마다 하나, 그 이후 90일 동안은 하루에 하나.",
   "history.part": "부분",
   "history.version": "버전 {n}",
   "history.current": "현재",
@@ -27,4 +27,7 @@ export const versionHistoryKo = {
   "history.bigRemoval":
     "이 변경은 철도의 역, 선로, 분기기 {total}개 중 {removed}개를 삭제합니다. 선택할 때까지 저장되지 않습니다.",
   "history.saveAnyway": "그래도 저장",
+  "history.deleteOlder": "이전 버전 삭제",
+  "history.deleteOlderAsk": "현재 버전을 제외한 모든 버전을 삭제할까요? 되돌릴 수 없습니다.",
+  "history.deletedOlder": "이전 버전 {n}개를 삭제했습니다.",
 } satisfies VersionHistoryMessages;

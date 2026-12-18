@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryUr = {
   "history.title": "ورژن کی تاریخ",
   "history.kept":
-    "ہر محفوظ کاری رکھی جاتی ہے: پچھلے 24 گھنٹوں کی سب، پھر ایک ہفتے تک ہر گھنٹے کی ایک، پھر ہر دن کی ایک۔",
+    "ہر محفوظ کاری رکھی جاتی ہے: پچھلے 24 گھنٹوں کی سب، پھر ایک ہفتے تک ہر گھنٹے کی ایک، پھر 90 دن تک ہر دن کی ایک۔",
   "history.part": "حصہ",
   "history.version": "ورژن {n}",
   "history.current": "موجودہ",
@@ -27,4 +27,7 @@ export const versionHistoryUr = {
   "history.bigRemoval":
     "یہ تبدیلی ریلوے کے {total} اسٹیشنوں، پٹریوں اور کانٹوں میں سے {removed} ہٹا دیتی ہے۔ جب تک آپ انتخاب نہ کریں یہ محفوظ نہیں ہوگی۔",
   "history.saveAnyway": "پھر بھی محفوظ کریں",
+  "history.deleteOlder": "پرانے ورژن حذف کریں",
+  "history.deleteOlderAsk": "موجودہ کے سوا تمام ورژن حذف کریں؟ اسے واپس نہیں کیا جا سکتا۔",
+  "history.deletedOlder": "{n} پرانے ورژن حذف ہو گئے۔",
 } satisfies VersionHistoryMessages;

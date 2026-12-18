@@ -316,7 +316,7 @@ export class ProjectsController {
   @ApiDoc({
     summary: "The kept versions of one drawing, newest first",
     description:
-      "Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day. Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).",
+      "Every save keeps a version: all of the last 24 hours, then the last of each hour for a week, then the last of each day for 90 days. `canDeleteOlder`: the caller may delete the older versions (an Owner). Also lists the parts that have versions and the current version. Query: `before` (a version, for the next page).",
     query: versionsQuery,
   })
   @Requires("projects.read")
@@ -329,6 +329,19 @@ export class ProjectsController {
     if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
     const q = parse(versionsQuery, query);
     return this.projects.drawingVersions(this.actor(req), parse(uuid, id), kind, q.before);
+  }
+
+  /** Purpose: delete every kept version of a drawing but its current one. Owners. */
+  @Delete(":id/drawings/:kind/versions")
+  @ApiDoc({
+    summary: "Delete the older versions of one drawing",
+    description: "Project Owners. Deletes every kept version but the current one, for good.",
+    returns: "`{ deleted }`, how many versions were deleted.",
+  })
+  @Requires("projects.read")
+  async deleteOlderVersions(@Param("id") id: string, @Param("kind") kind: string, @Req() req: MslRequest) {
+    if (!isDrawingKind(kind)) throw new BadRequestException(`unknown drawing kind "${kind.slice(0, 40)}"`);
+    return { deleted: await this.projects.deleteOlderVersions(this.actor(req), parse(uuid, id), kind) };
   }
 
   /** Purpose: one kept version of a drawing with its document. */

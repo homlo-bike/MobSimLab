@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryHi = {
   "history.title": "संस्करण इतिहास",
   "history.kept":
-    "हर सहेजना रखा जाता है: पिछले 24 घंटों के सभी, फिर एक सप्ताह तक हर घंटे का एक, फिर हर दिन का एक।",
+    "हर सहेजना रखा जाता है: पिछले 24 घंटों के सभी, फिर एक सप्ताह तक हर घंटे का एक, फिर 90 दिनों तक हर दिन का एक।",
   "history.part": "भाग",
   "history.version": "संस्करण {n}",
   "history.current": "वर्तमान",
@@ -28,4 +28,7 @@ export const versionHistoryHi = {
   "history.bigRemoval":
     "यह बदलाव रेलवे के {total} स्टेशनों, ट्रैकों और स्विचों में से {removed} हटाता है। जब तक आप न चुनें, यह सहेजा नहीं जाएगा।",
   "history.saveAnyway": "फिर भी सहेजें",
+  "history.deleteOlder": "पुराने संस्करण हटाएँ",
+  "history.deleteOlderAsk": "मौजूदा को छोड़कर सभी संस्करण हटाएँ? इसे पूर्ववत नहीं किया जा सकता।",
+  "history.deletedOlder": "{n} पुराने संस्करण हटाए गए।",
 } satisfies VersionHistoryMessages;

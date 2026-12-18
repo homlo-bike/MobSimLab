@@ -1232,8 +1232,9 @@ export class ProjectsService {
     current: number | null;
     versions: DrawingVersion[];
     more: boolean;
+    canDeleteOlder: boolean;
   }> {
-    await this.load(actor, id, "read");
+    const { role } = await this.load(actor, id, "read");
     const parts = await this.db
       .selectFrom("project.drawing_version")
       .select(["kind", (eb) => eb.fn.countAll<string>().as("n")])
@@ -1292,7 +1293,29 @@ export class ProjectsService {
       current: cur?.version ?? null,
       versions,
       more: rows.length > MAX_VERSIONS_LISTED,
+      canDeleteOlder: role === "owner",
     };
+  }
+
+  /**
+   * Purpose: delete every kept version of a part but its current one, for good. Owners only. Output: how many
+   * versions were deleted. Side effects: audit `project.versions_deleted` (the part and the count).
+   */
+  async deleteOlderVersions(actor: ProjectActor, id: string, kind: DrawingKind): Promise<number> {
+    return this.db.transaction().execute(async (tx) => {
+      await this.load(actor, id, "manage", tx, true);
+      const cur = await tx
+        .selectFrom("project.drawing")
+        .select("version")
+        .where("project_id", "=", id)
+        .where("kind", "=", kind)
+        .executeTakeFirst();
+      let q = tx.deleteFrom("project.drawing_version").where("project_id", "=", id).where("kind", "=", kind);
+      if (cur) q = q.where("version", "<>", cur.version);
+      const n = Number((await q.executeTakeFirst()).numDeletedRows ?? 0);
+      if (n) await this.log(actor, id, "project.versions_deleted", null, { kind, versions: n }, tx);
+      return n;
+    });
   }
 
   /**

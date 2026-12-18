@@ -4,7 +4,7 @@ import type { VersionHistoryMessages } from "./en";
 export const versionHistoryMr = {
   "history.title": "आवृत्ती इतिहास",
   "history.kept":
-    "प्रत्येक जतन ठेवले जाते: मागील 24 तासांतील सर्व, नंतर एक आठवडा दर तासाला एक, नंतर दररोज एक.",
+    "प्रत्येक जतन ठेवले जाते: मागील 24 तासांतील सर्व, नंतर एक आठवडा दर तासाला एक, नंतर 90 दिवस दररोज एक.",
   "history.part": "भाग",
   "history.version": "आवृत्ती {n}",
   "history.current": "सध्याची",
@@ -27,4 +27,7 @@ export const versionHistoryMr = {
   "history.bigRemoval":
     "हा बदल रेल्वेच्या {total} स्थानके, रूळमार्ग आणि सांध्यांपैकी {removed} काढून टाकतो. तुम्ही निवडेपर्यंत तो जतन होणार नाही.",
   "history.saveAnyway": "तरीही जतन करा",
+  "history.deleteOlder": "जुन्या आवृत्त्या हटवा",
+  "history.deleteOlderAsk": "सध्याची सोडून सर्व आवृत्त्या हटवायच्या? हे पूर्ववत करता येणार नाही.",
+  "history.deletedOlder": "{n} जुन्या आवृत्त्या हटवल्या.",
 } satisfies VersionHistoryMessages;
