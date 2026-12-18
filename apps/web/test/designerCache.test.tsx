@@ -164,9 +164,20 @@ describe("an engine in a worker", () => {
     await c.build("doc", 0);
     const topology = await c.topology();
     expect(await c.buildPins("other")).toBe(`pins ${JSON.stringify({ built: "|other|0" })}`);
+    await c.buildPins("third");
+    // The same railway again is answered from memory.
+    expect(await c.buildPins("other")).toBe(`pins ${JSON.stringify({ built: "|other|0" })}`);
+    expect(one.calls).toEqual(["build doc", "topology", "build other", "build third"]);
     // Asked of the last build, the engine is told that build again first.
     expect(await c.topology()).toBe(topology);
-    expect(one.calls).toEqual(["build doc", "topology", "build other", "build doc", "topology"]);
+    expect(one.calls).toEqual([
+      "build doc",
+      "topology",
+      "build other",
+      "build third",
+      "build doc",
+      "topology",
+    ]);
   });
 
   it("tells an engine started again the tiles and the build before the next call (B108)", async () => {

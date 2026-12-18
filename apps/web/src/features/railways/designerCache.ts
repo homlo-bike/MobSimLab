@@ -211,6 +211,8 @@ export class CachedDesignerAway {
   /** Every setting and terrain tile sent, in order, and the last build: what a new engine is told again. */
   private history: AwayCall[] = [];
   private lastBuild: AwayCall | null = null;
+  /** A pinned build (`buildPins`) ran since the last full build: the engine no longer holds that one. */
+  private pinsBuilt = false;
 
   constructor(
     private readonly run: (call: AwayCall) => Promise<string>,
@@ -254,12 +256,14 @@ export class CachedDesignerAway {
     this.behind = [...this.history, ...(this.lastBuild ? [this.lastBuild] : [])];
     this.caught = Promise.resolve();
     this.topo = null;
+    this.pinsBuilt = false;
   }
 
   async build(doc: string, draft: number): Promise<string> {
     const key = hashText(`${this.inputs}\u0000build\u0000${draft}\u0000${doc}`);
     const call: AwayCall = { method: "build", args: [doc, draft] };
     this.lastBuild = call;
+    this.pinsBuilt = false;
     const v = recall(key);
     if (v !== undefined) {
       this.behind.push(call);
@@ -274,22 +278,37 @@ export class CachedDesignerAway {
   }
 
   /**
-   * Purpose: the stations and the tracks' lines of a quick build of the document, as JSON text (see
-   * `pinsOf` in railBuild.worker.ts): what the pinned layers draw. Not kept, and not a build the engine's other
-   * answers are worked out on.
+   * Purpose: the stations and the tracks' lines of a quick build of the document, as JSON text (see `pinsOf` in
+   * pinsView.ts): what the pinned layers draw. Kept as other answers are, by the document; the engine's other
+   * answers are not worked out on this build.
    */
   buildPins(doc: string): Promise<string> {
+    const key = hashText(`${this.inputs}\u0000pins\u0000${doc}`);
+    const v = recall(key);
+    if (v !== undefined) return Promise.resolve(v);
     this.catchUp();
     const out = this.caught.then(() => this.run({ method: "build_pins", args: [doc] }));
-    // In the engine's order of calls: whatever is asked after this waits for it, and is worked out on the last
-    // full build, sent again first (whether or not this one succeeds).
+    // In the engine's order of calls: whatever is asked after this waits for it (whether or not it succeeds).
     this.caught = out.then(
       () => undefined,
       () => undefined,
     );
+    this.pinsBuilt = true;
+    return out.then((text) => {
+      remember(key, text);
+      return text;
+    });
+  }
+
+  /**
+   * Purpose: before a call worked out on the last full build: when a pinned build ran since, the engine holds
+   * that one, so the full build is sent again first.
+   */
+  private onLastBuild() {
+    if (!this.pinsBuilt) return;
+    this.pinsBuilt = false;
     this.topo = null;
     if (this.lastBuild) this.behind.push(this.lastBuild);
-    return out;
   }
 
   private async fromBuild(token: string, call: AwayCall): Promise<string> {
@@ -297,6 +316,7 @@ export class CachedDesignerAway {
     const key = hashText(`${built}\u0000${token}`);
     const v = built ? recall(key) : undefined;
     if (v !== undefined) return v;
+    this.onLastBuild();
     await this.catchUp();
     const out = await this.run(call);
     if (built) remember(key, out);
@@ -305,6 +325,7 @@ export class CachedDesignerAway {
 
   /** Purpose: the topology of the last build (asked of the engine once per build; not kept). */
   topology(): Promise<string> {
+    this.onLastBuild();
     if (this.topo?.built !== this.built) {
       const value = this.catchUp().then(() => this.run({ method: "topology", args: [] }));
       this.topo = { built: this.built, value };
