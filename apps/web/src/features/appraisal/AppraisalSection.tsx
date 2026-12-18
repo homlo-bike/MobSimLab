@@ -1,5 +1,7 @@
 import { Fragment, useContext, useEffect, useMemo } from "react";
 import { ConsoleBusy } from "../../shell/JobProgress";
+import { useAppraisal } from "./away";
+import { engineErrorText } from "../../i18n/engine";
 import { hasMessage, type Translate, useI18n } from "../../i18n/i18n";
 import type { MessageKey } from "../../i18n/messages";
 import { paramLabel, paramUnit } from "../../i18n/params";
@@ -48,7 +50,6 @@ import {
   type AppraisalDoc,
   type AppraisalRow,
   appraisalSettingGroups,
-  appraise,
   libraryValue,
   mca,
   newId,
@@ -214,18 +215,17 @@ export function AppraisalSection({
     () => countryFacts(facts, ownGrid, libraryRange(GRID, "bus")?.central ?? 0),
     [facts, ownGrid],
   );
-  const result = useMemo(
-    () =>
-      costs && lines.length
-        ? appraise({ lines, fares, prefs, perIntl, perUsd, income, country }, draws)
-        : null,
-    [costs, lines, fares, prefs, perIntl, perUsd, income, country, draws],
-  );
   const input = useMemo(
     () => ({ lines, fares, prefs, perIntl, perUsd, income, country }),
     [lines, fares, prefs, perIntl, perUsd, income, country],
   );
-  const prev = useMemo(() => (result ? previousModes(input, lines) : null), [result, input, lines]);
+  // Worked out away from the page: the Monte Carlo draws of many lines froze it on every change.
+  const appraisal = useAppraisal(costs && lines.length ? input : null, draws);
+  const result = appraisal.result;
+  // What goes with the result: the input it was worked out for, until the next one comes, so the figures built
+  // from it never mix an older appraisal with newer lines or settings.
+  const shown = appraisal.input ?? input;
+  const prev = useMemo(() => (result ? previousModes(shown, shown.lines) : null), [result, shown]);
   const elasticity = paramValue(EQUITY_ELASTICITY, "*", prefs)[1];
   const gains = useMemo(
     () =>
@@ -243,7 +243,7 @@ export function AppraisalSection({
     const total = result?.rows.find((r) => r.id === "total");
     const zs = demand?.zones;
     if (!total || !zs?.length) return null;
-    const scale = zoneScale(lines, total.user);
+    const scale = zoneScale(shown.lines, total.user);
     if (!scale) return null;
     const of = bandsOf(zoneIncomes(zs, regions ?? [], benefits?.gdpPerCapita), country.quintiles);
     const bands: Record<string, number | null> = {};
@@ -251,7 +251,7 @@ export function AppraisalSection({
       if (z.id) bands[z.id] = of[i] ?? null;
     });
     return { zones: zs, ...scale, currency: demand?.appraisal?.currency ?? null, bands };
-  }, [result, demand, lines, regions, benefits?.gdpPerCapita, country.quintiles]);
+  }, [result, demand, shown, regions, benefits?.gdpPerCapita, country.quintiles]);
   useEffect(() => onZoneMap?.(zoneMap), [onZoneMap, zoneMap]);
   const accessBands = useMemo(
     () =>
@@ -267,33 +267,35 @@ export function AppraisalSection({
         : null,
     [access, regions, benefits?.gdpPerCapita, country.quintiles],
   );
-  const afford = useMemo(() => (result ? affordability(input) : null), [result, input]);
+  const afford = useMemo(() => (result ? affordability(shown) : null), [result, shown]);
   const conf = useMemo(
-    () => (result ? confidence(result, prefs, !!demand?.appraisal) : null),
-    [result, prefs, demand?.appraisal],
+    () => (result ? confidence(result, shown.prefs, !!demand?.appraisal) : null),
+    [result, shown, demand?.appraisal],
   );
   const units = useMemo(() => {
     const tot = result?.rows.find((r) => r.id === "total");
     if (!tot) return null;
     const km = (costs?.estimate.lines ?? []).reduce((s, l) => s + Math.max(0, l.lengthKm), 0);
-    const sum = (i: number) => lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
+    const sum = (i: number) =>
+      shown.lines.reduce((s, l) => s + l.spending.civil[i]! + l.spending.systems[i]!, 0);
     const build: Triple = [sum(0), sum(1), sum(2)];
-    const trips = lines.reduce((s, l) => s + l.annual[1], 0);
+    const trips = shown.lines.reduce((s, l) => s + l.annual[1], 0);
     const residents = demand?.zones ? demand.zones.reduce((s, z) => s + Math.max(0, z.people), 0) : null;
     return relatable(tot.central, tot.timeline, km, build, trips, residents);
-  }, [result, costs?.estimate.lines, lines, demand?.zones]);
-  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", prefs)[1]) === 2;
+  }, [result, costs?.estimate.lines, shown, demand?.zones]);
+  const timeFromShares = !!prev && Math.round(paramValue(TIME_METHOD, "*", shown.prefs)[1]) === 2;
   const mcaResult = useMemo(() => {
     if (!result) return null;
     // The ENPV the lines are scored on: with the wider benefit, or the core one, as the project sets.
-    const core = paramValue(MCA_CORE, "*", prefs)[1] >= 0.5;
+    const core = paramValue(MCA_CORE, "*", shown.prefs)[1] >= 0.5;
+    // The lines of the result, scored with the weights as set now, so a weight changed shows at once.
     const enpv = new Map(
       result.rows
         .filter((r) => r.scope === "line")
         .map((r) => [r.id, core ? r.central.enpvCore : r.central.enpv]),
     );
-    return mca(mcaLines(lines, enpv, benefits), doc, prefs);
-  }, [result, lines, benefits, doc, prefs]);
+    return mca(mcaLines(shown.lines, enpv, benefits), doc, prefs);
+  }, [result, shown, benefits, doc, prefs]);
 
   const currency = costs?.currency ?? null;
   const money = (v: number) => fmtMoney(v, currency);
@@ -317,7 +319,15 @@ export function AppraisalSection({
       <p className="mt-1 max-w-3xl text-slate-600">
         {t("apr.intro", { draws: result?.draws ?? draws ?? 200 })}
       </p>
-      <ConsoleBusy label={t("apr.title")} step={costs ? null : t("apr.waiting")} />
+      <ConsoleBusy
+        label={t("apr.title")}
+        step={!costs ? t("apr.waiting") : appraisal.busy ? t("results.calculating") : null}
+      />
+      {appraisal.failed != null && (
+        <p role="alert" className="mt-4 text-sm text-red-800">
+          {engineErrorText(appraisal.failed)}
+        </p>
+      )}
       {costs && !lines.length && (
         <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-5 text-slate-600">
           {t("apr.noLines")}
@@ -350,7 +360,7 @@ export function AppraisalSection({
                 value={ratio(total.bcr[1])}
                 sub={[
                   `${ratio(total.bcr[0])} – ${ratio(total.bcr[2])}`,
-                  vfmLabel(t, total.bcr[1], prefs),
+                  vfmLabel(t, total.bcr[1], shown.prefs),
                   t("apr.tile.bcrCore", { bcr: ratio(total.bcrCore[1]) }),
                 ]
                   .filter(Boolean)
@@ -386,15 +396,15 @@ export function AppraisalSection({
               p={total.central}
               row={total}
               money={money}
-              prefs={prefs}
+              prefs={shown.prefs}
               timeFromShares={timeFromShares}
               baseReason={baseReason}
             />
             {prev && (
               <PreviousModes
                 rows={prev}
-                shares={prevShares(central, { country, prefs })!}
-                region={regionOf(country)!}
+                shares={prevShares(central, { country: shown.country, prefs: shown.prefs })!}
+                region={regionOf(shown.country)!}
                 money={money}
               />
             )}
@@ -404,13 +414,13 @@ export function AppraisalSection({
                 access={accessBands}
                 old={!demand.zones}
                 total={total.central}
-                weights={paramValue(EQUITY_COUNT, "*", prefs)[1] >= 0.5}
+                weights={paramValue(EQUITY_COUNT, "*", shown.prefs)[1] >= 0.5}
                 elasticity={elasticity}
                 money={money}
               />
             )}
-            <Rows rows={result.rows} money={money} prefs={prefs} />
-            <BackCheck rows={ridershipBackCheck(lines, costs?.estimate.lines ?? [], prefs)} />
+            <Rows rows={result.rows} money={money} prefs={shown.prefs} />
+            <BackCheck rows={ridershipBackCheck(shown.lines, costs?.estimate.lines ?? [], shown.prefs)} />
             <CashFlow a={result} base={total.central} money={money} />
           </TablePart>
           <TablePart id="appraisal.uncertainty">

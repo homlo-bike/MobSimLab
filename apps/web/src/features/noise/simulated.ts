@@ -43,10 +43,18 @@ function projector(origin: LonLat) {
   return (p: LonLat): [number, number] => [(p[0] - origin[0]) * kx, (p[1] - origin[1]) * 111_320];
 }
 
-/** Purpose: points every `STEP_M` along each leg, with the leg's bearing, in a grid of `MATCH_M` cells. */
+/** Cell numbers fit in 2^20 either way of zero: a line spans far less than 30,000 km from its first point. */
+const CELL_OFFSET = 2 ** 20;
+const CELL_SPAN = 2 ** 21;
+
+/**
+ * Purpose: points every `STEP_M` along each leg, with the leg's bearing, in a grid of `MATCH_M` cells.
+ * Output: the leg of the nearest point within `MATCH_M` heading within `MATCH_DEG` of a sample, or null. Points
+ * are looked at cell by cell from the west and south, each cell's in the order they were laid.
+ */
 function legIndex(line: RoadLine, local: (p: LonLat) => [number, number]) {
-  const cells = new Map<string, LegPoint[]>();
-  const key = (x: number, y: number) => `${Math.floor(x / MATCH_M)},${Math.floor(y / MATCH_M)}`;
+  const cells = new Map<number, LegPoint[]>();
+  const key = (cx: number, cy: number) => (cx + CELL_OFFSET) * CELL_SPAN + (cy + CELL_OFFSET);
   line.legs.forEach((leg, k) => {
     for (let i = 1; i < leg.coords.length; i++) {
       const [x0, y0] = local(leg.coords[i - 1]!);
@@ -56,10 +64,10 @@ function legIndex(line: RoadLine, local: (p: LonLat) => [number, number]) {
       const bearing = ((Math.atan2(x1 - x0, y1 - y0) * 180) / Math.PI + 360) % 360;
       for (let s = 0; s <= d; s += STEP_M) {
         const p = { x: x0 + ((x1 - x0) * s) / d, y: y0 + ((y1 - y0) * s) / d, bearing, leg: k };
-        const c = key(p.x, p.y);
-        const list = cells.get(c) ?? [];
-        list.push(p);
-        cells.set(c, list);
+        const c = key(Math.floor(p.x / MATCH_M), Math.floor(p.y / MATCH_M));
+        const list = cells.get(c);
+        if (list) list.push(p);
+        else cells.set(c, [p]);
       }
     }
   });
@@ -69,18 +77,42 @@ function legIndex(line: RoadLine, local: (p: LonLat) => [number, number]) {
     let best: LegPoint | null = null;
     let bestD = MATCH_M;
     for (let i = cx - 1; i <= cx + 1; i++)
-      for (let j = cy - 1; j <= cy + 1; j++)
-        for (const p of cells.get(`${i},${j}`) ?? []) {
+      for (let j = cy - 1; j <= cy + 1; j++) {
+        const list = cells.get(key(i, j));
+        if (!list) continue;
+        for (const p of list) {
+          const dx = p.x - x;
+          const dy = p.y - y;
+          // Clearly no nearer: skipped before the slower checks (the margin keeps rounding out of it).
+          if (dx * dx + dy * dy > bestD * bestD * 1.000001) continue;
           const turn = Math.abs(((heading - p.bearing + 540) % 360) - 180);
           if (turn > MATCH_DEG) continue;
-          const d = Math.hypot(p.x - x, p.y - y);
+          const d = Math.hypot(dx, dy);
           if (d < bestD) [best, bestD] = [p, d];
         }
+      }
     return best?.leg ?? null;
   };
 }
 
-/** What a run says about one of its lines. */
+/** The vehicles of each line of a replay, in replay order, made once per replay. */
+const byLine = new WeakMap<Replay, Map<number, Replay["vehicles"]>>();
+
+/** Purpose: the vehicles of one line of a replay (each line's count looked through every vehicle before). */
+function lineVehicles(replay: Replay, line: number): Replay["vehicles"] {
+  let m = byLine.get(replay);
+  if (!m) {
+    m = new Map();
+    for (const v of replay.vehicles) {
+      const list = m.get(v.line);
+      if (list) list.push(v);
+      else m.set(v.line, [v]);
+    }
+    byLine.set(replay, m);
+  }
+  return m.get(line) ?? [];
+}
+
 export interface RunLineCounts {
   /** Vehicles entering each leg in each clock hour the run covers in full. */
   hourly: Hourly[];
@@ -115,11 +147,14 @@ export function countRunLine(line: RoadLine, replay: Replay, hours: readonly num
   const local = projector(first);
   const match = legIndex(line, local);
   const counted = new Set(hours);
-  for (const v of replay.vehicles) {
-    if (v.line !== line.index || v.f0 < 0) continue;
+  const kx = Math.cos((first[1] * Math.PI) / 180) * 111_320;
+  for (const v of lineVehicles(replay, line.index)) {
+    if (v.f0 < 0) continue;
     let prev: number | null = null;
     for (let i = 0; i + 4 < v.s.length; i += 5) {
-      const [x, y] = local([v.s[i]! / 1e5, v.s[i + 1]! / 1e5]);
+      // As `local`, without a pair made for each sample.
+      const x = (v.s[i]! / 1e5 - first[0]) * kx;
+      const y = (v.s[i + 1]! / 1e5 - first[1]) * 111_320;
       const leg = match(x, y, v.s[i + 2]!);
       if (leg === null) continue;
       const speed = v.s[i + 3]!;

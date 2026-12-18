@@ -307,6 +307,8 @@ describe("other modes on the map", () => {
     expect(layers).toContain("om-rails");
     expect(features("om-rails")).toHaveLength(2);
     expect(ranges["om-rail-tracks"]).toEqual([0, 16]);
+    // Opened zoomed in: tracks, platforms and rails come from one build.
+    expect(build).toHaveBeenCalledTimes(1);
     unmount();
 
     // Opened zoomed out, the rails are not loaded, and the tracks are drawn as lines also past zoom 16 until they
@@ -325,6 +327,13 @@ describe("other modes on the map", () => {
     act(() => zoomTo(16));
     expect(features("om-rails")).toHaveLength(2);
     expect(build.mock.calls.length).toBe(builds);
+    // A changed drawing while zoomed in: the last rails stay until its own come, from one build.
+    const changed = { tracks: [{ id: 1 }, { id: 2 }], stations: [] } as never;
+    second.rerender(<OtherModesLayer {...props} railway={changed} active="street" />);
+    expect(features("om-rails")).toHaveLength(2);
+    await waitFor(() => expect(build.mock.calls.length).toBe(builds + 1));
+    expect(features("om-rails")).toHaveLength(2);
+    second.rerender(<OtherModesLayer {...props} active="street" />);
 
     second.rerender(<OtherModesLayer {...props} active="rail" />);
     // In the railway tool the street line (routed legs and its two stops) shows, not the railway.

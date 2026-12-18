@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { rename, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { rename, rm, writeFile } from "node:fs/promises";
+import { basename, dirname, join } from "node:path";
 
 /**
  * The command-line tools of the OpenStreetMap import (06-gis §2.1): osmium cuts and merges OSM files, and
@@ -118,6 +118,38 @@ export class OsmTools {
       ["extract", "--overwrite", "-s", "smart", "-p", polygonFile, "-o", output, input],
       { timeoutMs: this.timeoutMs },
     );
+  }
+
+  /**
+   * Purpose: cut one OSM file to several sets of polygons in one read of the file, as `extractPolygons` cuts
+   * each (`smart`). A country's file is read once instead of once per set.
+   * Inputs: the file, and per cut its polygon file and output file; `config` is where the osmium config goes,
+   * in the same folder as those files.
+   */
+  async extractPolygonsTogether(
+    input: string,
+    cuts: { polygonFile: string; output: string }[],
+    config: string,
+  ): Promise<void> {
+    // osmium reads a config's file names against its own folders, so every file sits in the config's folder and
+    // goes by its bare name (an absolute Windows path would otherwise be read as relative).
+    const dir = dirname(config);
+    for (const c of cuts)
+      if (dirname(c.polygonFile) !== dir || dirname(c.output) !== dir)
+        throw new Error("extractPolygonsTogether: every file must be in the config's folder");
+    const extracts = cuts.map((c) => ({
+      output: basename(c.output),
+      polygon: { file_name: basename(c.polygonFile), file_type: "geojson" },
+    }));
+    await writeFile(config, JSON.stringify({ extracts }));
+    try {
+      // The time limit of one cut for each, as when they were cut one after another.
+      await runTool("osmium", ["extract", "--overwrite", "-s", "smart", "-c", config, "-d", dir, input], {
+        timeoutMs: this.timeoutMs * Math.max(1, cuts.length),
+      });
+    } finally {
+      await rm(config, { force: true });
+    }
   }
 
   /**

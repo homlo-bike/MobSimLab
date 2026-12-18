@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { availableParallelism } from "node:os";
 import { refuseWhenProposing } from "../agents/agent-call";
 import { createWriteStream } from "node:fs";
 import { mkdir, open, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
@@ -109,6 +110,8 @@ export const OSM_SOURCE = {
 const STAGE = "geo_stage";
 /** pg_advisory_lock key: one osm2pgsql run uses the staging schema at a time, across processes. */
 const STAGE_LOCK = 7_316_525_311;
+/** Overpass tiles sorted at once: each osmium sort uses about one core, and a core is left for the rest. */
+const SORT_AT_ONCE = Math.max(1, Math.min(3, availableParallelism() - 1));
 
 /** Columns copied from each staging table into `geo.<table>`, after osm_type, osm_id and tags. */
 export const OSM_TABLES: Record<string, string[]> = {
@@ -678,12 +681,30 @@ export class GeodataService implements OnApplicationBootstrap {
       return out;
     };
     if (!main.length) return this.tools.extractPolygons(input, await writePolygons(work, full), output);
-    const mainRaw = await cut(main, "main-raw");
     const mainPart = join(work, "main.osm.pbf");
+    if (!full.length) {
+      const mainRaw = await cut(main, "main-raw");
+      await this.tools.tagsFilter(mainRaw, [...MAIN_FILTERS], mainPart);
+      await rm(mainRaw, { force: true });
+      return rename(mainPart, output);
+    }
+    // Both kinds: one read of the source file makes both cuts (a country's file takes minutes to read).
+    const mainRaw = join(work, "main-raw.osm.pbf");
+    const fullPart = join(work, "full.osm.pbf");
+    const mainFile = join(work, "main-raw.geojson");
+    const fullFile = join(work, "full.geojson");
+    await writeFile(mainFile, polygonsGeoJson(main));
+    await writeFile(fullFile, polygonsGeoJson(full));
+    await this.tools.extractPolygonsTogether(
+      input,
+      [
+        { polygonFile: mainFile, output: mainRaw },
+        { polygonFile: fullFile, output: fullPart },
+      ],
+      join(work, "cuts.json"),
+    );
     await this.tools.tagsFilter(mainRaw, [...MAIN_FILTERS], mainPart);
     await rm(mainRaw, { force: true });
-    if (!full.length) return rename(mainPart, output);
-    const fullPart = await cut(full, "full");
     await this.tools.merge([fullPart, mainPart], output);
     await rm(fullPart, { force: true });
     await rm(mainPart, { force: true });
@@ -865,14 +886,29 @@ export class GeodataService implements OnApplicationBootstrap {
         : {}),
     });
     await this.mark(run.id, { progress: { step: "merge" } });
-    const sorted: string[] = [];
-    for (const [i, f] of fetched.files.entries()) {
-      this.check(run.id);
-      const out = join(work, `sorted-${i}.osm.pbf`);
-      await this.tools.sort(f, out);
-      await rm(f, { force: true });
-      sorted.push(out);
-    }
+    // The tiles are sorted a few at a time: each osmium run uses about one core.
+    const sorted = fetched.files.map((_, i) => join(work, `sorted-${i}.osm.pbf`));
+    let next = 0;
+    let failed = false;
+    const sorter = async () => {
+      while (!failed && next < fetched.files.length) {
+        const i = next++;
+        try {
+          this.check(run.id);
+          await this.tools.sort(fetched.files[i]!, sorted[i]!);
+          await rm(fetched.files[i]!, { force: true });
+        } catch (e) {
+          failed = true;
+          throw e;
+        }
+      }
+    };
+    // Every sort has ended before the work folder can be removed.
+    const ends = await Promise.allSettled(
+      Array.from({ length: Math.min(SORT_AT_ONCE, fetched.files.length) }, sorter),
+    );
+    const failure = ends.find((e) => e.status === "rejected");
+    if (failure) throw failure.reason;
     const merged = join(work, "merged.osm.pbf");
     await this.tools.merge(sorted, merged);
     await this.mark(run.id, { progress: { step: "extract" } });

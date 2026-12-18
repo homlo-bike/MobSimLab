@@ -166,6 +166,12 @@ describe("the replay overlay", () => {
     const xs = ring.map((p) => p[0]);
     const lengthM = (Math.max(...xs) - Math.min(...xs)) * 111_320 * Math.cos((47.37 * Math.PI) / 180);
     expect(lengthM).toBeCloseTo(18, 0);
+    // The layer not shown gets no vehicles, so deck.gl does not rebuild it every frame.
+    expect((layer("replay-dots").props.data as unknown[]).length).toBe(0);
+    map.zoom = 14;
+    map.handlers.get("zoomend")!();
+    expect((layer("replay-shapes").props.data as unknown[]).length).toBe(0);
+    expect((layer("replay-dots").props.data as unknown[]).length).toBeGreaterThan(0);
     deck.remove();
     expect(map.removeControl).toHaveBeenCalled();
     expect(map.handlers.has("zoomend")).toBe(false);
@@ -189,6 +195,25 @@ describe("the player", () => {
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
     expect(slider.value).toBe(String(7 * H));
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+  });
+
+  it("stops at the end of the replay and offers Play again", async () => {
+    // Frames at 0, 0.5 s and then every second of wall time: at 60× the 4 s replay ends on the third frame.
+    let now = 0;
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => frames.push(cb));
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    render(<ReplayPlayer load={async () => REPLAY} map={null} visuals={visuals} />);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Play" })).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    for (let i = 0; i < 5 && frames.length; i++) {
+      const cb = frames.shift()!;
+      act(() => cb((now += i === 0 ? 0 : 1000)));
+    }
+    expect((screen.getByRole("slider") as HTMLInputElement).value).toBe(String(7 * H + 4));
+    expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
+    expect(frames.length).toBe(0);
+    vi.restoreAllMocks();
   });
 
   it("shows nothing when there is nothing to replay, or when it failed", async () => {

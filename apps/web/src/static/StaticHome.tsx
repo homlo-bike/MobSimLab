@@ -78,9 +78,9 @@ export function StaticHome({ onOpen }: { onOpen: (id: string) => void }) {
                     className="h-10 w-14 shrink-0 rounded-lg md:h-24 md:w-full md:rounded-none"
                   />
                   <span className="block min-w-0 md:px-3 md:pt-2.5 md:pb-3">
-                    <span className="block truncate font-semibold">{p.name}</span>
+                    <span className="bidi-name block truncate font-semibold">{p.name}</span>
                     {p.areaName && (
-                      <span className="block truncate text-sm text-slate-600">{p.areaName}</span>
+                      <span className="bidi-name block truncate text-sm text-slate-600">{p.areaName}</span>
                     )}
                     <span
                       id={`meta-${p.id}`}

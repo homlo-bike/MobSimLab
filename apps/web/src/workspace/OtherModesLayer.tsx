@@ -1,8 +1,8 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { SavedDepot } from "../features/depots/types";
 import { buildRailLayers, loadRailEngine } from "../features/railways/engine";
-import type { Network, RailEngineLoader } from "../features/railways/types";
+import type { LayerName, Network, RailEngineLoader } from "../features/railways/types";
 import { baysToGeoJson, sidedLegs } from "../features/street-lines/geojson";
 import { type SavedStreetLine, streetLineColor } from "../features/street-lines/saved";
 import type { SavedPluginLine } from "../kits/saved";
@@ -288,14 +288,51 @@ export function OtherModesLayer({
   }, [map]);
 
   // The railway's tracks and platforms, built by the railway engine once per change of the drawing: only these
-  // layers, from the engine's geometry, not the whole view with its checks.
+  // layers, from the engine's geometry, not the whole view with its checks. The rails of each track are two thirds
+  // of the backdrop (Syria: 9.6 of 14.6 MB), so they are built only while the map is zoomed in far enough to draw
+  // them, not when the project opens (Homlo, 18 Dec): in the same build when the map is already near, otherwise
+  // when it first comes near. Built rails stay for their drawing while the map zooms out and in again; until a
+  // changed drawing's rails come, the last ones stay on the map rather than flashing away.
+  const railsOf = useRef<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
+  const railsFor = useRef<Network | null>(null); // the drawing whose rails are being built
+  const nearNow = useRef(near);
+  nearNow.current = near;
+  const current = useRef(railway);
+  current.current = railway;
+  const buildRails = useCallback(
+    (rw: Network, names: LayerName[]) => {
+      const withRails = names.includes("rails");
+      if (withRails) railsFor.current = rw;
+      return buildRailLayers(rw, names, loadRail).then(
+        (l) => {
+          if (!withRails) return l;
+          if (railsFor.current === rw) railsFor.current = null;
+          const geo = fc((l.rails?.features ?? []) as unknown as Feature[]);
+          railsOf.current = { railway: rw, geo };
+          // Kept even when the map zoomed out meanwhile; drawn only while it is still the drawing shown.
+          if (current.current === rw) setRailsGeo(geo);
+          return l;
+        },
+        (e: unknown) => {
+          if (withRails && railsFor.current === rw) railsFor.current = null;
+          throw e;
+        },
+      );
+    },
+    [loadRail],
+  );
   useEffect(() => {
     if (!showRail || !railway) {
       setRailGeo(null);
+      setRailsGeo(null);
       return;
     }
     let live = true;
-    buildRailLayers(railway, ["tracks", "platforms"], loadRail).then(
+    const kept = railsOf.current?.railway === railway;
+    if (kept) setRailsGeo(railsOf.current!.geo);
+    const names: LayerName[] =
+      nearNow.current && !kept ? ["tracks", "platforms", "rails"] : ["tracks", "platforms"];
+    buildRails(railway, names).then(
       (l) => {
         if (live)
           setRailGeo(
@@ -309,37 +346,13 @@ export function OtherModesLayer({
     return () => {
       live = false;
     };
-  }, [railway, showRail, loadRail]);
-
-  // The rails of each track, two thirds of the backdrop (Syria: 9.6 of 14.6 MB), built only while the map is zoomed
-  // in far enough to draw them, not when the project opens (Homlo, 18 Dec). Once built for a drawing they stay
-  // while the map zooms out and in again; a drawing changed meanwhile has its rails built when they are next near.
-  const railsOf = useRef<{ railway: Network; geo: ReturnType<typeof fc> } | null>(null);
+  }, [railway, showRail, buildRails]);
+  // The map came near a drawing whose rails are neither built nor being built.
   useEffect(() => {
-    if (!showRail || !railway) {
-      setRailsGeo(null);
-      return;
-    }
-    if (railsOf.current?.railway === railway) {
-      setRailsGeo(railsOf.current.geo);
-      return;
-    }
-    setRailsGeo(null);
-    if (!near) return;
-    let live = true;
-    buildRailLayers(railway, ["rails"], loadRail).then(
-      (l) => {
-        if (!live) return;
-        const geo = fc((l.rails?.features ?? []) as unknown as Feature[]);
-        railsOf.current = { railway, geo };
-        setRailsGeo(geo);
-      },
-      () => undefined,
-    );
-    return () => {
-      live = false;
-    };
-  }, [railway, showRail, loadRail, near]);
+    if (!near || !showRail || !railway) return;
+    if (railsOf.current?.railway === railway || railsFor.current === railway) return;
+    buildRails(railway, ["rails"]).catch(() => undefined);
+  }, [near, railway, showRail, buildRails]);
 
   // The tracks are drawn as lines up to the zoom the rails take over from, and on until the rails have come.
   useEffect(() => {

@@ -140,6 +140,54 @@ function inRing(p: LonLat, ring: readonly LonLat[]): boolean {
   return hit;
 }
 
+/** Cells the zones' boxes are filed in, degrees. */
+const RING_CELL_DEG = 0.01;
+/** A zone over more cells than this is not filed in them. */
+const MAX_RING_CELLS = 2_500;
+
+/**
+ * Purpose: a finder of the first zone (in their order) whose ring holds a point, as a search through every zone
+ * would find it, but testing only the zones whose box takes in the point's cell: tens of thousands of uploaded
+ * destinations against thousands of zones took seconds.
+ */
+function ringFinder(zones: readonly AccessZone[]): (p: LonLat) => AccessZone | undefined {
+  const cells = new Map<string, number[]>();
+  const boxes: [number, number, number, number][] = [];
+  const big: number[] = [];
+  zones.forEach((z, i) => {
+    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const [x, y] of z.ring)
+      [w, s, e, n] = [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)];
+    boxes.push([w, s, e, n]);
+    if (z.ring.length < 4) return;
+    const [x0, x1] = [Math.floor(w / RING_CELL_DEG), Math.floor(e / RING_CELL_DEG)];
+    const [y0, y1] = [Math.floor(s / RING_CELL_DEG), Math.floor(n / RING_CELL_DEG)];
+    // A zone of many cells (a whole region) is tested for every point instead of filed in each.
+    if ((x1 - x0 + 1) * (y1 - y0 + 1) > MAX_RING_CELLS) {
+      big.push(i);
+      return;
+    }
+    for (let cx = x0; cx <= x1; cx++)
+      for (let cy = y0; cy <= y1; cy++) {
+        const key = `${cx},${cy}`;
+        const at = cells.get(key);
+        if (at) at.push(i);
+        else cells.set(key, [i]);
+      }
+  });
+  return (p) => {
+    const filed = cells.get(`${Math.floor(p[0] / RING_CELL_DEG)},${Math.floor(p[1] / RING_CELL_DEG)}`) ?? [];
+    // In the zones' order, so the first that holds the point is the one a search through them all finds.
+    const near = big.length ? [...filed, ...big].sort((a, b) => a - b) : filed;
+    for (const i of near) {
+      const [w, s, e, n] = boxes[i]!;
+      if (p[0] < w || p[0] > e || p[1] < s || p[1] > n) continue;
+      if (inRing(p, zones[i]!.ring)) return zones[i];
+    }
+    return undefined;
+  };
+}
+
 /**
  * Purpose: the zones as the measure needs them: the demand model's estimated values (jobs are retail and
  * other jobs), plus the uploaded destinations in the zone that holds each point. Points outside every zone
@@ -175,8 +223,9 @@ export function accessZones(
   });
   let outside = 0;
   if (dest) {
+    const holding = ringFinder(out);
     for (const [lon, lat, k, n] of dest.points) {
-      const z = out.find((x) => x.ring.length >= 4 && inRing([lon, lat], x.ring));
+      const z = holding([lon, lat]);
       if (!z) {
         outside++;
         continue;
@@ -292,15 +341,62 @@ export function egressOf(
   stops: readonly (LonLat | null)[],
   w: AccessWalk,
 ): Egress {
+  // The stops in cells as wide as the longest walk (east–west at the latitude furthest from the equator, where
+  // a degree is shortest), so each zone measures only the stops of the 3×3 cells round it, not every stop.
+  let cosMin = 1;
+  for (const p of stops) if (p) cosMin = Math.min(cosMin, Math.cos((p[1] * Math.PI) / 180));
+  for (const z of zones) cosMin = Math.min(cosMin, Math.cos((z.at[1] * Math.PI) / 180));
+  const reach = Math.max(1, w.maxEgressM) * 1.01;
+  const [dx, dy] = [reach / (111_320 * Math.max(0.01, cosMin)), reach / 110_574];
+  const cells = new Map<string, number[]>();
+  stops.forEach((p, k) => {
+    if (!p) return;
+    const key = `${Math.floor(p[0] / dx)},${Math.floor(p[1] / dy)}`;
+    const at = cells.get(key);
+    if (at) at.push(k);
+    else cells.set(key, [k]);
+  });
   return zones.map((z) => {
+    const [cx, cy] = [Math.floor(z.at[0] / dx), Math.floor(z.at[1] / dy)];
+    const near: number[] = [];
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++) near.push(...(cells.get(`${cx + i},${cy + j}`) ?? []));
+    // In the stops' order, as when every stop was measured.
+    near.sort((a, b) => a - b);
     const out: { stop: number; s: number }[] = [];
-    stops.forEach((p, k) => {
-      if (!p) return;
-      const m = metres(p, z.at);
+    for (const k of near) {
+      const m = metres(stops[k]!, z.at);
       if (m <= w.maxEgressM) out.push({ stop: k, s: walkS(m, w) });
-    });
+    }
     return out;
   });
+}
+
+/** The walks from stops to each zone in flat arrays: zone j's are `from[j]` to `from[j + 1]`. */
+interface FlatEgress {
+  from: Int32Array;
+  stop: Int32Array;
+  s: Float64Array;
+}
+
+const flatKept = new WeakMap<Egress, FlatEgress>();
+
+/** Purpose: `egress` in flat arrays, made once per egress (it is read for every zone at every departure). */
+function flatEgress(egress: Egress, n: number): FlatEgress {
+  const kept = flatKept.get(egress);
+  if (kept && kept.from.length === n + 1) return kept;
+  const from = new Int32Array(n + 1);
+  for (let j = 0; j < n; j++) from[j + 1] = from[j]! + (egress[j]?.length ?? 0);
+  const stop = new Int32Array(from[n]!);
+  const s = new Float64Array(from[n]!);
+  for (let j = 0; j < n; j++)
+    (egress[j] ?? []).forEach((e, x) => {
+      stop[from[j]! + x] = e.stop;
+      s[from[j]! + x] = e.s;
+    });
+  const flat = { from, stop, s };
+  flatKept.set(egress, flat);
+  return flat;
 }
 
 /** What a zone reaches: by kind, the average count within each limit (30, 45, 60 minutes). */
@@ -324,7 +420,16 @@ export function reachedFrom(
   const n = zones.length;
   const sums: Reached = Object.fromEntries(kinds.map((k) => [k, [0, 0, 0]]));
   const limits = LIMITS_MIN.map((m) => m * 60);
+  const [l0, l1, l2] = [limits[0]!, limits[1]!, limits[2]!];
   const walkTo = zones.map((z, j) => (j === i ? z.innerS : walkS(metres(zones[i]!.at, z.at), w)));
+  // The counts by zone and kind, and the sums by kind, in flat arrays: read for every zone at every departure,
+  // a lookup by name each time cost more than the rest (the sums are added in the same order, so they are the
+  // same to the last digit).
+  const nk = kinds.length;
+  const opp = new Float64Array(n * nk);
+  for (let j = 0; j < n; j++) for (let k = 0; k < nk; k++) opp[j * nk + k] = zones[j]!.opp[kinds[k]!] ?? 0;
+  const acc = kinds.map((): [number, number, number] => [0, 0, 0]);
+  const flat = flatEgress(egress, n);
   const rounds = arrivals.length ? arrivals.length : 1;
   for (let d = 0; d < rounds; d++) {
     const arr = arrivals[d];
@@ -332,25 +437,25 @@ export function reachedFrom(
     for (let j = 0; j < n; j++) {
       let t = walkTo[j]!;
       if (arr && j !== i)
-        for (const e of egress[j]!) {
-          const a = arr[e.stop]!;
+        for (let e = flat.from[j]!; e < flat.from[j + 1]!; e++) {
+          const a = arr[flat.stop[e]!]!;
           if (a >= 0) {
-            const via = a - t0 + e.s;
+            const via = a - t0 + flat.s[e]!;
             if (via < t) t = via;
           }
         }
-      if (t > limits[2]!) continue;
-      const opp = zones[j]!.opp;
-      for (const k of kinds) {
-        const v = opp[k] ?? 0;
+      if (t > l2) continue;
+      for (let k = 0; k < nk; k++) {
+        const v = opp[j * nk + k]!;
         if (!v) continue;
-        const s = sums[k]!;
-        if (t <= limits[0]!) s[0] += v;
-        if (t <= limits[1]!) s[1] += v;
+        const s = acc[k]!;
+        if (t <= l0) s[0] += v;
+        if (t <= l1) s[1] += v;
         s[2] += v;
       }
     }
   }
+  kinds.forEach((k, x) => (sums[k] = acc[x]!));
   for (const k of kinds) {
     const s = sums[k]!;
     sums[k] = [s[0] / rounds, s[1] / rounds, s[2] / rounds];

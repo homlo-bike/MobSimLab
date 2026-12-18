@@ -307,10 +307,12 @@ export function timetabledRailSources(
   }
   // The track's own sources give the geometry, speed and corrections (with any flows: replaced below).
   const base = new Map(railSources(doc, view, { day: 0, evening: 0, night: 0 }).map((s) => [s.id, s]));
+  const tracks = new Map<number, RailView["tracks"][number]>();
+  for (const x of view.tracks) if (!tracks.has(x.id)) tracks.set(x.id, x);
   const out: NoiseLine[] = [];
   for (const { track, line, parts } of per.values()) {
     const src = base.get(`track-${track}`);
-    const t = view.tracks.find((x) => x.id === track);
+    const t = tracks.get(track);
     const l = lines.get(line);
     if (!src || !t || !l) continue;
     const train = trainById(l.vehicle);
