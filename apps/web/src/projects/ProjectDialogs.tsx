@@ -510,7 +510,7 @@ export function ShareDialog({
                       {initials(p.displayName ?? p.email)}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate">{p.displayName ?? p.email}</span>
+                      <span className="bidi-name block truncate">{p.displayName ?? p.email}</span>
                       {p.displayName && (
                         <span className="block truncate text-xs font-normal text-slate-500">{p.email}</span>
                       )}
