@@ -37,4 +37,11 @@ describe("the engine kept for the next editor", () => {
     expect(c.dispose).toHaveBeenCalledOnce();
     expect(takeKeptEngine("p1")).toBeNull();
   });
+
+  it("is closed, not taken, once it stopped (the connection to the server was lost)", () => {
+    const e = Object.assign(fakeEngine(), { stopped: () => true });
+    keepEngine("p1", e, tiles());
+    expect(takeKeptEngine("p1")).toBeNull();
+    expect(e.dispose).toHaveBeenCalledOnce();
+  });
 });

@@ -285,6 +285,9 @@ impl Placed {
     }
 }
 
+/// Smallest lane pitch and band depth a zone is laid with, m: below this no lane is laid.
+const MIN_STEP_M: f64 = 0.1;
+
 /// Purpose: lay one pattern into a zone in a frame turned by `alpha`, with offsets.
 /// Output: the lanes, and each aisle strip's centreline (as a point and the frame's x direction).
 #[allow(clippy::too_many_arguments)]
@@ -304,6 +307,17 @@ fn place(
     let (lo, hi) = bbox(&local);
     let dir = V2::dir(p.theta);
     let period = p.depth + p.aisle;
+    // A lane of (almost) no width, as a vehicle given as 0 m or less wide with no spacing, would step on the spot
+    // for ever. Real lanes are metres wide and bands tens of metres deep.
+    if !(period >= MIN_STEP_M
+        && p.pitch >= MIN_STEP_M
+        && lo.x.is_finite()
+        && lo.y.is_finite()
+        && hi.x.is_finite()
+        && hi.y.is_finite())
+    {
+        return Vec::new();
+    }
     let v0 = lo.y - period + phase_v * period;
     let u0 = lo.x - p.lane_len - p.pitch + phase_u * p.pitch;
     let taken_boxes: Vec<_> = taken.iter().map(|r| bbox(r)).collect();

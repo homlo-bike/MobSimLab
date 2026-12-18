@@ -223,7 +223,16 @@ export interface GeofabrikOptions {
    */
   backoffMs?: readonly number[];
   sleep?: (ms: number) => Promise<void>;
+  /** Longest a download may go without receiving a byte before it is taken as broken off, ms; default `STALL_MS`. */
+  stallMs?: number;
 }
+
+/**
+ * A download that receives nothing for this long is taken as broken off and continued where it stopped: a
+ * connection that stays open without sending (a proxy, a server that hangs) held the import for up to the six
+ * hours a whole download may take.
+ */
+export const STALL_MS = 2 * 60_000;
 
 /**
  * A connection that failed is asked again after these waits: a short outage or a failed connection attempt (an
@@ -472,8 +481,13 @@ export class GeofabrikClient {
     await writePartInfo(part, res, url, total);
     let bytes = start;
     const max = this.o.maxBytes;
+    const stallMs = this.o.stallMs ?? STALL_MS;
+    const stall = new AbortController();
+    const quiet = setTimeout(() => stall.abort(), stallMs);
+    quiet.unref?.();
     const count = new Transform({
       transform(chunk: Buffer, _enc, cb) {
+        quiet.refresh();
         bytes += chunk.length;
         if (bytes > max) return cb(new GeofabrikError("The download is larger than the limit", 413));
         progress?.(bytes, total);
@@ -485,11 +499,15 @@ export class GeofabrikClient {
         Readable.fromWeb(res.body as WebReadableStream),
         count,
         createWriteStream(part, { flags: start ? "a" : "w" }),
-        { signal },
+        { signal: signal ? AbortSignal.any([signal, stall.signal]) : stall.signal },
       );
     } catch (e) {
       if (e instanceof GeofabrikError) throw e;
+      if (stall.signal.aborted && !signal?.aborted)
+        throw new BrokeOff(`Download stalled: nothing received for ${Math.round(stallMs / 1000)} s`);
       throw new BrokeOff(`Download broke off: ${(e as Error).message}`);
+    } finally {
+      clearTimeout(quiet);
     }
     if (total !== null && bytes !== total)
       throw new BrokeOff(`Download broke off at ${Math.round(bytes / 1e6)} of ${Math.round(total / 1e6)} MB`);
@@ -679,6 +697,9 @@ export class GeofabrikClient {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), Math.max(timeoutMs, this.o.timeoutMs));
     timer.unref();
+    // A download's long timeout covers reading its body; the answer itself comes within the usual time.
+    const answer = timeoutMs > this.o.timeoutMs ? setTimeout(() => ctrl.abort(), this.o.timeoutMs) : null;
+    answer?.unref();
     // A cancelled import also stops the request (and, through the same signal, the body being read).
     if (signal?.aborted) ctrl.abort();
     else signal?.addEventListener("abort", () => ctrl.abort(), { once: true });
@@ -708,6 +729,7 @@ export class GeofabrikClient {
       if (ctrl.signal.aborted) throw new GeofabrikError(`${who} did not answer in time`, 504);
       throw new NoConnection(`${who} is unreachable: ${reason(e)}`, 502);
     } finally {
+      if (answer) clearTimeout(answer);
       // The body of a download is read after `get` returns; keep the timer for small requests only.
       if (timeoutMs <= 120_000) clearTimeout(timer);
     }
