@@ -141,6 +141,8 @@ Results are big. One day of 1,000 vehicles at 1 Hz is 86 million position sample
 ### 3.7 Migrations and data lifecycle
 
 - SQL migrations, forward-only, reviewed. Each migration runs in a transaction with a lock timeout.
+- A migration only changes the schema and must finish in seconds: it runs before the API starts, holding the migration lock, so a slow one keeps the app down and blocks backups and updates (18 Dec 2026: a 16 M-row backfill in 0047 ran 3.5 h). Data for existing rows is filled by the API in small batches. `apps/api/test/migration-backfills.test.ts` fails on UPDATE, DELETE, INSERT ... SELECT, MERGE, CREATE TABLE ... AS and a filled materialized view in a new migration, unless the statement carries `-- migration-check: bounded <why>` (a table that stays small).
+- A migration run is bounded (`MOBSIMLAB_MIGRATE_TIMEOUT_S`; in the image it always ends 15 s before s6's `S6_CMD_WAIT_FOR_SERVICES_MAXTIME`, 120 s): it waits for another run's lock only that long and then fails naming the session that holds it, and a migration still running at the end is stopped by the database (`statement_timeout`) and rolled back. The migrator's session (`application_name` `mobsimlab-migrate`) sets `client_connection_check_interval`, so the statement of a container that was killed stops within seconds and frees the lock instead of running on.
 - Partition maintenance (logs daily, audit monthly) by a scheduled pg-boss job.
 - `VACUUM`/autovacuum tuned for high-churn job tables; job table archived after 7 days.
 - Final review phase includes an "unused table" check: any table with no reads in the code search and no rows in demo data is flagged.
