@@ -121,6 +121,47 @@ export function useProjectsFeed(enabled: boolean, onChange: () => void, connect:
   }, [enabled, connect]);
 }
 
+/** What the server pings a change of, so pages read it at once (db/migrations/0049_live_changes.sql). */
+export type LiveChangeKind = "runs" | "imports" | "population";
+const LIVE_CHANGE_KINDS: readonly LiveChangeKind[] = ["runs", "imports", "population"];
+const changeListeners = new Set<(kind: LiveChangeKind | null) => void>();
+const changeCounts: Record<LiveChangeKind, number> = { runs: 0, imports: 0, population: 0 };
+let changesUp = false;
+
+/** Purpose: pass a ping (or, with null, the connection coming up or going down) to the pages listening. */
+function announce(kind: LiveChangeKind | null) {
+  if (kind) changeCounts[kind]++;
+  for (const l of changeListeners) l(kind);
+}
+
+/** Purpose: say whether the open project's live connection is up, for the pages that may then ask less often. */
+function setChangesUp(up: boolean) {
+  if (changesUp === up) return;
+  changesUp = up;
+  announce(null);
+}
+
+/**
+ * Purpose: follow the server's pings that the open project's runs, imports or population layers changed.
+ * Output: a count that grows with each ping of `kind` (an effect that depends on it reads again at once), and
+ * whether the live connection is up: while it is, the page may ask on its own much less often, as the pings say
+ * when something changed. Side effects: none beyond listening.
+ */
+export function useLiveChange(kind: LiveChangeKind): { pings: number; up: boolean } {
+  const [state, setState] = useState(() => ({ pings: changeCounts[kind], up: changesUp }));
+  useEffect(() => {
+    const l = (k: LiveChangeKind | null) => {
+      if (k === null || k === kind) setState({ pings: changeCounts[kind], up: changesUp });
+    };
+    changeListeners.add(l);
+    l(null);
+    return () => {
+      changeListeners.delete(l);
+    };
+  }, [kind]);
+  return state;
+}
+
 /**
  * Purpose: the live connection of one open project.
  * Inputs: the project id, whether to connect at all (not in the static viewer), and what to do when someone saves
@@ -186,6 +227,7 @@ export function useLive(
       s.emit("join", projectId, (r: Joined) => {
         if (!r?.ok) return;
         setConnected(true);
+        setChangesUp(true);
         setPeers(r.peers);
         // A new connection knows nothing of where this person is.
         l.sentJson = "null";
@@ -196,6 +238,7 @@ export function useLive(
     });
     s.on("disconnect", () => {
       setConnected(false);
+      setChangesUp(false);
       setPeers([]);
     });
     s.on("peer", (p: Peer) => setPeers((ps) => [...ps.filter((x) => x.id !== p.id), p]));
@@ -203,6 +246,7 @@ export function useLive(
     s.on("saved", (x: Saved) => saved.current(x));
     s.on("chat", () => setChatPing((n) => n + 1));
     s.on("comments", () => setCommentsPing((n) => n + 1));
+    for (const kind of LIVE_CHANGE_KINDS) s.on(kind, () => announce(kind));
     const r = report.current;
     return () => {
       window.clearTimeout(l.timer);
@@ -211,6 +255,7 @@ export function useLive(
       s.disconnect();
       socket.current = null;
       setConnected(false);
+      setChangesUp(false);
       setPeers([]);
     };
   }, [projectId, enabled, connect, flush, flushReport]);

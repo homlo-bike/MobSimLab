@@ -1,5 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import { createPortal } from "react-dom";
 import { formatInt, useI18n } from "../../i18n/i18n";
 import { ConsoleBusy, JobProgress } from "../../shell/JobProgress";
@@ -59,15 +60,26 @@ export function PopulationPanel({ map, panel, api, editable, onPrimaryChange }: 
     };
   }, [api, attempt]);
 
-  // Follow imports until they end.
+  // Follow imports until they end: read at once when the server pings a change of the project's population layers,
+  // and on its own every 2 s (every 30 s while the pings come).
   const importing = overview?.layers.some((l) => l.status === "importing") ?? false;
+  const change = useLiveChange("population");
+  const seenPings = useRef(change.pings);
+  useEffect(() => {
+    if (!api || change.pings === seenPings.current) return;
+    seenPings.current = change.pings;
+    api.overview().then(setOverview, () => undefined);
+  }, [api, change.pings]);
   useEffect(() => {
     if (!api || !importing) return;
-    const timer = setInterval(() => {
-      api.overview().then(setOverview, () => undefined);
-    }, 2_000);
+    const timer = setInterval(
+      () => {
+        api.overview().then(setOverview, () => undefined);
+      },
+      change.up ? 30_000 : 2_000,
+    );
     return () => clearInterval(timer);
-  }, [api, importing]);
+  }, [api, importing, change.up]);
 
   useEffect(
     () => () => {

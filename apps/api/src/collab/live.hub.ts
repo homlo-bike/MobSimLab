@@ -73,6 +73,12 @@ function placed(a: AgentAt, before: Where | null): Where | null {
   return { ...(before ?? { tab: "gis", view: null, object: null }), shape: a.shape };
 }
 
+/** What the database announces a change of (db/migrations/0049_live_changes.sql); also the ping's event name. */
+export const LIVE_CHANGE_KINDS = ["runs", "imports", "population"] as const;
+export type LiveChangeKind = (typeof LIVE_CHANGE_KINDS)[number];
+/** Shortest time between two pings of one kind for one project, ms. */
+export const CHANGE_EVERY_MS = 300;
+
 @Injectable()
 export class LiveHub {
   server: Server | null = null;
@@ -196,6 +202,25 @@ export class LiveHub {
    */
   comments(projectId: string): void {
     this.server?.to(projectRoom(projectId)).emit("comments");
+  }
+
+  /** Pings waiting to be sent, by project and kind: a burst of changes (a run's progress) is one ping. */
+  private readonly pending = new Map<string, ReturnType<typeof setTimeout>>();
+
+  /**
+   * Purpose: tell everyone with a project open that its simulation runs, imports or population layers changed, so
+   * their pages read them at once instead of asking every few seconds (0049). The ping carries nothing: each page
+   * reads what it may. Several changes within CHANGE_EVERY_MS are one ping, sent at the end of that time.
+   */
+  changed(projectId: string, kind: LiveChangeKind): void {
+    const key = `${projectId}\u0000${kind}`;
+    if (this.pending.has(key)) return;
+    const timer = setTimeout(() => {
+      this.pending.delete(key);
+      this.server?.to(projectRoom(projectId)).emit(kind);
+    }, CHANGE_EVERY_MS);
+    timer.unref?.();
+    this.pending.set(key, timer);
   }
 
   /** Purpose: whether a person has the project open right now (a visitor of a public project, say). */

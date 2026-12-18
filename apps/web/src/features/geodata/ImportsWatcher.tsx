@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useLiveChange } from "../../collab/live";
 import { useI18n } from "../../i18n/i18n";
 import { usePublishJob, useRunningJobs } from "../../shell/jobs";
 import { ConsoleNotice, useMessageConsole } from "../../shell/messageConsole";
@@ -15,6 +16,8 @@ import { importBusy, importProgress } from "./MapDataPanel";
  */
 const BUSY_MS = 2_000;
 const IDLE_MS = 120_000;
+/** How often imports under way are asked for while the live connection pings each change (useLiveChange). */
+const BUSY_LIVE_MS = 30_000;
 
 /** One running import in the bottom bar. */
 function ImportJob({ run }: { run: ImportRun }) {
@@ -115,13 +118,26 @@ export function ImportsWatcher({
     // Once per answer from the server.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per answer from the server
   }, [status]);
+  // The server pings each change of the project's imports and population layers: read at once then, and ask on
+  // its own only now and again.
+  const imports = useLiveChange("imports");
+  const layerChanges = useLiveChange("population");
+  const pings = imports.pings + layerChanges.pings;
+  const up = imports.up;
+  const handled = useRef(pings);
+  // A ping not yet answered with a read (kept over effects that run again before the read starts).
+  const owed = useRef(false);
   useEffect(() => {
     let live = true;
+    if (pings !== handled.current) owed.current = true;
+    handled.current = pings;
+    const pinged = owed.current;
     const timer = setTimeout(
       () => {
         // In the background and nothing running: look again later, without asking the server.
-        if (status !== null && !busy && typeof document !== "undefined" && document.hidden)
+        if (!pinged && status !== null && !busy && typeof document !== "undefined" && document.hidden)
           return setStatus({ ...status });
+        owed.current = false;
         void Promise.all([
           api.status().catch(() => status?.geo ?? null),
           population
@@ -132,13 +148,13 @@ export function ImportsWatcher({
             : Promise.resolve([]),
         ]).then(([geo, pop]) => live && setStatus({ geo, population: pop }));
       },
-      status === null ? 0 : busy ? BUSY_MS : IDLE_MS,
+      status === null || pinged ? 0 : busy ? (up ? BUSY_LIVE_MS : BUSY_MS) : IDLE_MS,
     );
     return () => {
       live = false;
       clearTimeout(timer);
     };
-  }, [api, population, status, busy]);
+  }, [api, population, status, busy, pings, up]);
   /** Starts a failed population import again, then follows it. */
   const retry = (id: string) => {
     population?.retry(id).then(
