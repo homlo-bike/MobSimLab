@@ -619,13 +619,16 @@ export interface DB {
 export const DATABASE = Symbol("DATABASE");
 export type Database = Kysely<DB>;
 
+/** Longest a query waits for a free connection of the pool, ms. */
+export const POOL_WAIT_MS = 60_000;
+
 /**
  * Purpose: create the connection pool for the app role.
- * Inputs: validated config. Output: a Kysely instance; no connection is opened until the first query.
+ * Inputs: validated config, and (tests) how long a query waits for a connection. Output: a Kysely instance; no connection is opened until the first query.
  * Side effects: times every query (logging/timing.ts); logs errors of idle connections, such as the server closing them on a restart, instead of
  * letting them end the process; the pool opens a new connection for the next query.
  */
-export function createDatabase(config: AppConfig): Database {
+export function createDatabase(config: AppConfig, poolWaitMs = POOL_WAIT_MS): Database {
   const pool = new Pool({
     host: config.db.host,
     port: config.db.port,
@@ -633,6 +636,9 @@ export function createDatabase(config: AppConfig): Database {
     user: "mobsimlab_app",
     password: config.secrets.db_app_password,
     max: 10,
+    // A request waits this long for a connection when all are taken (by queries held up behind a lock, say), then
+    // fails with an error instead of waiting, and the requests behind it, for good.
+    connectionTimeoutMillis: poolWaitMs,
   });
   pool.on("error", (e) => new Logger("Database").warn(`Idle database connection closed: ${e.message}`));
   // Every query is timed for its request and slow ones are logged (logging/timing.ts).

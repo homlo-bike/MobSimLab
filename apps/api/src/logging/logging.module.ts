@@ -23,6 +23,13 @@ import { setTimingLogger, SUMMARY_EVERY_MS, watchEventLoop, writeRouteSummary } 
 const MAINTAIN_EVERY_MS = 60 * 60 * 1000;
 
 /**
+ * Longest the upkeep waits for the log table's lock. Adding or dropping a partition locks the whole table, and
+ * while it waits behind a long read every log entry waits behind it: past this it gives up until the next hour
+ * (partitions are made a week ahead).
+ */
+export const MAINTAIN_LOCK_TIMEOUT = "30s";
+
+/**
  * Connects the logger to the database once the app is up, and keeps the daily log partitions: makes the next
  * days' partitions and drops those older than 30 days (`logs.maintain`, db/migrations/0010_logs.sql).
  */
@@ -33,6 +40,9 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
   /** Writes the per-minute request times (timing.ts). */
   private summaryTimer: NodeJS.Timeout | null = null;
   private running: Promise<void> = Promise.resolve();
+  private busy = false;
+  /** Longest the upkeep waits for the log table's lock (tests shorten it). */
+  lockTimeout = MAINTAIN_LOCK_TIMEOUT;
 
   constructor(
     @Inject(LOGGER) private readonly logger: AppLogger,
@@ -48,7 +58,8 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
     this.summaryTimer = setInterval(() => writeRouteSummary(), SUMMARY_EVERY_MS).unref();
     this.running = this.maintain();
     this.timer = setInterval(() => {
-      this.running = this.maintain();
+      // One upkeep at a time: one still under way is not joined by another.
+      if (!this.busy) this.running = this.maintain();
     }, MAINTAIN_EVERY_MS).unref();
   }
 
@@ -72,7 +83,11 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
   /** Purpose: run `logs.maintain()`. Never throws: a failure is logged. */
   async maintain(): Promise<void> {
     try {
-      const { rows } = await sql<{ dropped: number }>`SELECT logs.maintain() AS dropped`.execute(this.db);
+      this.busy = true;
+      const { rows } = await this.db.transaction().execute(async (tx) => {
+        await sql`SELECT set_config('lock_timeout', ${this.lockTimeout}, true)`.execute(tx);
+        return sql<{ dropped: number }>`SELECT logs.maintain() AS dropped`.execute(tx);
+      });
       const dropped = Number(rows[0]?.dropped ?? 0);
       if (dropped)
         this.logger.info(`dropped ${dropped} log partitions older than 30 days`, { module: "logging" });
@@ -80,6 +95,8 @@ export class LogMaintenance implements OnApplicationBootstrap, BeforeApplication
       this.logger.warn(`log partition upkeep failed: ${e instanceof Error ? e.message : String(e)}`, {
         module: "logging",
       });
+    } finally {
+      this.busy = false;
     }
   }
 }
