@@ -6,6 +6,7 @@
  */
 import init, { RailDesigner } from "../../wasm/rail-design/rail_design_wasm.js";
 import type { AwayCall } from "./designerCache";
+import { pinsOf } from "./pinsView";
 
 let designer: Promise<RailDesigner> | null = null;
 /** Calls run one after the other, in the order they arrived. */
@@ -16,6 +17,8 @@ function run(d: RailDesigner, call: AwayCall): string {
   switch (call.method) {
     case "build":
       return d.build(...call.args);
+    case "build_pins":
+      return pinsOf(d.build_parts_quick(call.args[0], 0));
     case "add_terrain_tile":
       d.add_terrain_tile(...call.args);
       return "";
