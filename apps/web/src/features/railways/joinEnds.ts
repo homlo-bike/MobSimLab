@@ -46,10 +46,8 @@ export interface JoinEngine {
 export interface JoinMade {
   /** Pairs of tracks joined into one track. */
   joined: number;
-  /** Turnouts and double junctions added. */
+  /** Turnouts, double junctions and merges (where a double and a single track end met) added. */
   switches: number;
-  /** Merges added where a double and a single track end met. */
-  merges: number;
 }
 
 type End = "start" | "end";
@@ -492,5 +490,5 @@ export async function joinEnds(
     }),
   };
   const ids = tracks ? [...new Set(tracks.map(idOf))].filter((id) => d.tracks.some((t) => t.id === id)) : [];
-  return { doc: d, made: { joined, switches: added.length, merges: merged }, ids };
+  return { doc: d, made: { joined, switches: added.length + merged }, ids };
 }
