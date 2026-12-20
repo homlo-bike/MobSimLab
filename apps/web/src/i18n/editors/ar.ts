@@ -305,6 +305,7 @@ export const editorsAr = {
   "rail.switchesNone": "لا محوّلات بعد. ضع واحدًا بأداة المحوّل أو أداة الوصلة التبادلية.",
   "rail.switchItem": "{kind} على {track} عند {at}",
   "rail.kind.doubleJunction": "تفرّع مزدوج",
+  "rail.kind.merge": "دمج إلى مسار مفرد",
   "rail.positionAlong": "الموضع على السكة",
   "rail.otherSide": "الجهة الأخرى",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -567,6 +568,8 @@ export const editorsAr = {
   "rail.hint.split": "انقر على مسار لتقسيمه في ذلك الموضع، أو حيث يلتقي مساران طرفًا بطرف لوصلهما.",
   "rail.edit.splitDone": "قُسّم المسار {a} إلى قسمين: الجزء بعد التقسيم هو المسار {b}. ما زالت القطارات تمر.",
   "rail.edit.splitMoved": "قُسِّم على بعد {m} م من النقرة، عند أقرب مقطع مستقيم ومستوٍ.",
+  "rail.say.mergeNoRoom":
+    "يحتاج الخط المزدوج هنا إلى نحو {need} م من المسار المستقيم قبل جانب المسار المفرد ليندمج فيه. أضف نقطة أبعد إلى الخلف أو أنهِه أبعد.",
   "rail.say.sideTurnout": "ينتهي المسار على المسار {track} بتحويلة جديدة. حدّد التحويلة لتغييرها.",
   "rail.edit.joinDone": "وُصل المساران {a} و{b} في المسار {a}.",
   "rail.edit.singlesDone": "أصبح المسار {a} مسارين مفردين، {a} و{b}، يمكن إبعادهما عن بعض.",

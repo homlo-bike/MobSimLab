@@ -118,6 +118,57 @@ pub(crate) fn crossover_path(t: &TurnoutGeometry, e: f64) -> (Vec<P2>, f64) {
     (v, 2.0 * xm)
 }
 
+/// Purpose: half of a merge's leg, for the line on side `sg` (+1 left): from `(0, sg·e/2)` turning
+/// towards the axis on the symmetric turnout's radius by half the crossing angle, then straight, up
+/// to the middle of the reverse curve, a quarter of the track spacing from the axis. When the
+/// arcs alone would rise more than e/2, they turn by a smaller angle and meet with no straight.
+/// Output: the points and the middle.
+fn merge_half(t: &TurnoutGeometry, e: f64, sg: f64) -> (Vec<P2>, P2) {
+    let r = t.radius;
+    let half = e / 2.0;
+    let mut beta = t.alpha / 2.0;
+    if 2.0 * r * (1.0 - beta.cos()) > half {
+        beta = (1.0 - half / (2.0 * r)).clamp(-1.0, 1.0).acos();
+    }
+    let n = 16;
+    let mut v = Vec::with_capacity(n + 2);
+    for i in 0..=n {
+        let f = beta * i as f64 / n as f64;
+        v.push(P2::new(r * f.sin(), sg * (half - r * (1.0 - f.cos()))));
+    }
+    let end = *v.last().unwrap();
+    // The straight runs on at −β to the middle, a quarter of the spacing from the axis.
+    let rise = (end.y.abs() - e / 4.0).max(0.0);
+    let mid = if beta > 1e-9 {
+        P2::new(end.x + rise / beta.tan(), sg * e / 4.0)
+    } else {
+        end
+    };
+    if mid.dist(end) > 1e-6 {
+        v.push(mid);
+    }
+    (v, mid)
+}
+
+/// Purpose: a whole leg of a merge, from its line at `(0, sg·e/2)` to the axis at `(L, 0)`,
+/// point-symmetric about the middle of its reverse curve; and L.
+pub(crate) fn merge_path(t: &TurnoutGeometry, e: f64, sg: f64) -> (Vec<P2>, f64) {
+    let (half, mid) = merge_half(t, e, sg);
+    let mut v = half.clone();
+    for q in half.iter().rev() {
+        let r = mid.mul(2.0).sub(*q);
+        if v.last().is_none_or(|l| l.dist(r) > 1e-6) {
+            v.push(r);
+        }
+    }
+    (v, 2.0 * mid.x)
+}
+
+/// Purpose: the length of the merge a catalogue turnout makes at track spacing `e`, m.
+pub fn merge_length(t: &TurnoutGeometry, e: f64) -> f64 {
+    merge_path(&t.symmetric(), e, 1.0).1
+}
+
 /// Purpose: place a switch on its track.
 /// Inputs: the switch, its track's geometry, the catalogue turnout, the mode's values.
 /// Output: the geometry, or a message when the switch cannot be built there.
@@ -131,11 +182,21 @@ pub fn place(
         engine_msg::msg!("rail.switch.incomplete_geometry", element = spec.id.clone())
     })?;
     let d = if sw.direction < 0 { -1.0 } else { 1.0 };
+    // A merge stays at the end of its track that it faces, whatever chainage the drawing holds:
+    // its x = 0, where both lines start to bend, lies its length back from that end.
+    let merge = (sw.kind == SwitchKind::Merge).then(|| {
+        let end_s = if d > 0.0 { parent.length } else { 0.0 };
+        let e = parent.spacing_at(end_s);
+        let sym = t.symmetric();
+        let l = merge_path(&sym, e, 1.0).1;
+        (sym, e, l, end_s - d * l)
+    });
+    let s_at = merge.map_or(sw.s, |m| m.3);
     // The local x runs along the parent's centre line, not along the tangent at the start: on
     // a track that curves within the switch, its ends stay on the tracks they join.
     let centre = &parent.centre;
     let frame = |x: f64| -> (P2, P2, P2) {
-        let s = sw.s + d * x;
+        let s = s_at + d * x;
         let q = match (centre.first(), centre.last()) {
             (Some(f), _) if s < f.s => {
                 let mut q = *f;
@@ -161,7 +222,7 @@ pub fn place(
         ux.mul(d * l.x).add(uy.mul(l.y))
     };
     let double = parent.ntracks == 2;
-    let e = parent.spacing_at(sw.s);
+    let e = merge.map_or_else(|| parent.spacing_at(s_at), |m| m.1);
     let side = if sw.side < 0 { -1.0 } else { 1.0 };
     let (ca, sa) = (t.alpha.cos(), t.alpha.sin());
     let mut paths: Vec<Vec<P2>> = Vec::new();
@@ -238,13 +299,25 @@ pub fn place(
                 diamonds.push(P2::new(lx / 2.0, 0.0));
             }
         }
+        SwitchKind::Merge => {
+            if !double {
+                return Err(engine_msg::msg!("rail.switch.merge_needs_double"));
+            }
+            let (sym, e, l, _) = merge.expect("set for a merge");
+            // Left line first, as the track's lines are.
+            for sg in [1.0, -1.0] {
+                paths.push(merge_path(&sym, e, sg).0);
+            }
+            toes.push(P2::new(l, 0.0));
+            anchors.push((P2::new(l, 0.0), P2::new(1.0, 0.0), 0.0));
+        }
     }
     let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
     for v in paths.iter().flatten() {
         lo = lo.min(d * v.x);
         hi = hi.max(d * v.x);
     }
-    let level = parent.level_at(sw.s);
+    let level = parent.level_at(s_at);
     let label = match sw.kind {
         SwitchKind::Turnout => spec.label.clone(),
         SwitchKind::DoubleJunction => format!("Double junction with {}", spec.label),
@@ -257,6 +330,10 @@ pub fn place(
         ),
         SwitchKind::Scissors => format!(
             "Scissors crossover with {} at {:.2} m track centres",
+            spec.label, e
+        ),
+        SwitchKind::Merge => format!(
+            "Merge to single track, derived from {} at {:.2} m track centres",
             spec.label, e
         ),
     };
@@ -278,10 +355,10 @@ pub fn place(
                 level,
             })
             .collect(),
-        s0: sw.s + lo,
-        s1: sw.s + hi,
+        s0: s_at + lo,
+        s1: s_at + hi,
         diamonds: diamonds.into_iter().map(world).collect(),
-        turnout: t,
+        turnout: merge.map_or(t, |m| m.0),
         element: spec.id.clone(),
         label,
         fits,

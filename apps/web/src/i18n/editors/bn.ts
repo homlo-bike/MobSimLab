@@ -275,6 +275,7 @@ export const editorsBn = {
   "rail.switchesNone": "এখনো কোনো সুইচ নেই। টার্নআউট বা ক্রসওভার টুল দিয়ে একটি বসান।",
   "rail.switchItem": "{track}-এ {at}-এ {kind}",
   "rail.kind.doubleJunction": "ডাবল জংশন",
+  "rail.kind.merge": "একটি লাইনে একত্রীকরণ",
   "rail.positionAlong": "লাইনে অবস্থান",
   "rail.otherSide": "অন্য দিক",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -539,6 +540,8 @@ export const editorsBn = {
     "কোনো লাইনে ক্লিক করুন সেখানে ভাগ করতে, অথবা যেখানে দুটি লাইন প্রান্তে প্রান্তে মেলে সেখানে ক্লিক করে যুক্ত করুন।",
   "rail.edit.splitDone": "লাইন {a} দুই ভাগে ভাগ হয়েছে: ভাগের পরের অংশটি লাইন {b}। ট্রেন এখনও চলাচল করে।",
   "rail.edit.splitMoved": "ক্লিক থেকে {m} মি দূরে, নিকটতম সোজা ও সমতল অংশে ভাগ করা হয়েছে।",
+  "rail.say.mergeNoRoom":
+    "এখানে সিঙ্গেল লাইনে মিশতে ডাবল লাইনের তার পাশের আগে প্রায় {need} মি সোজা লাইন দরকার। আরও পিছনে একটি বিন্দু যোগ করুন বা আরও দূরে শেষ করুন।",
   "rail.say.sideTurnout":
     "ট্র্যাকটি একটি নতুন পয়েন্টের মাধ্যমে ট্র্যাক {track}-এ শেষ হয়। বদলাতে পয়েন্টটি নির্বাচন করুন।",
   "rail.edit.joinDone": "লাইন {a} ও {b} যুক্ত হয়ে লাইন {a} হয়েছে।",

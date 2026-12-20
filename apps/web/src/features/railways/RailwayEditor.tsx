@@ -92,6 +92,7 @@ import {
 } from "./mapLayers";
 import { storageLabels } from "./storage";
 import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -405,8 +406,27 @@ export function RailwayEditor({
   }, []);
   // The project's current OpenStreetMap import: once it is refreshed, what changed under taken-over tracks is listed.
   const osmImport = useSyncExternalStore((f) => watchLiveData(() => f()), osmImportNow, osmImportNow);
+  // A station stub drawn for the track being drawn from a station's two-track point (Homlo, 18 Dec 2026): it goes
+  // again when the track is not drawn after all.
+  const pendingStub = useRef<{ draft: number; track: number } | null>(null);
   const setDraft = useCallback<Dispatch<SetStateAction<Track | null>>>((next) => {
-    const value = typeof next === "function" ? next(latestRef.current?.draft ?? null) : next;
+    const before = latestRef.current?.draft ?? null;
+    const value = typeof next === "function" ? next(before) : next;
+    // The track drawn from a station's two-track point was dropped (Escape, or no point drawn): its stub goes too.
+    const stub = pendingStub.current;
+    if (stub && before?.id === stub.draft && value?.id !== stub.draft) {
+      pendingStub.current = null;
+      const d = latestRef.current?.doc ?? null;
+      if (d) {
+        const doc2: Network = {
+          ...d,
+          tracks: d.tracks.filter((t) => t.id !== stub.track),
+          switches: d.switches.filter((w) => w.track !== stub.track),
+        };
+        latestRef.current!.doc = doc2;
+        setDocState(doc2);
+      }
+    }
     if (latestRef.current) latestRef.current.draft = value;
     setDraftState(value);
   }, []);
@@ -1064,7 +1084,10 @@ export function RailwayEditor({
       if (!map) return null;
       let best: { e: TrackEnd; d: number } | null = null;
       for (const e of trackEndsRef.current) {
-        if (wantTracks !== null && e.tracks !== wantTracks) continue;
+        // A whole end of the other number of tracks too: a single track drawn to a double track's middle snap point,
+        // or a double track to a single track's end, merges into it (Homlo, 18 Dec 2026). One line of a double
+        // track's end only for a single track.
+        if (wantTracks !== null && e.line !== undefined && wantTracks !== 1) continue;
         const p = map.project(e.lonlat);
         const d = Math.hypot(p.x - pt.x, p.y - pt.y);
         // One line of a double track's end only when the click is clearly on it: zoomed out, the lines are a
@@ -1142,18 +1165,18 @@ export function RailwayEditor({
   );
 
   const finishDraft = useCallback(
-    (end: Anchor | null) => {
+    (end: Anchor | null): number | null => {
       const { draft: dr, doc: d } = latest.current;
-      if (!dr || !d) return;
+      if (!dr || !d) return null;
       // A track from a connection straight back to itself has no length: keep drawing instead (a click near a
       // new turnout ended its branch on the leg it had just started from; Syria test run, B037).
-      if (end && end.type !== "free" && dr.points.length === 0 && sameAnchor(end, dr.start)) return;
+      if (end && end.type !== "free" && dr.points.length === 0 && sameAnchor(end, dr.start)) return null;
       let t: Track = { ...dr, end };
       if (!end) {
         const last = t.points[t.points.length - 1];
         if (!last) {
           setDraft(null);
-          return;
+          return null;
         }
         t = {
           ...t,
@@ -1171,17 +1194,20 @@ export function RailwayEditor({
       // A new turnout faces the way its branch goes.
       const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
       t = autoLeads(t, startC, endC, null, minLead);
-      // Snapped to the free end of a drawn track: the two become one connected track.
-      setDoc(
-        joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
-          anchorAt: (a) => connLocal(a)?.p ?? null,
-          radiusM: lastView.current?.params.recommended_radius_m ?? 0,
-        })[0],
-      );
+      // Snapped to the free end of a drawn track: the two become one connected track, or, with the other number
+      // of tracks, meet in a merge.
+      const [joined, id] = joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
+        anchorAt: (a) => connLocal(a)?.p ?? null,
+        radiusM: lastView.current?.params.recommended_radius_m ?? 0,
+      });
+      // The track is drawn: its station stub stays.
+      pendingStub.current = null;
+      setDoc(mergeAtFreeEnds(joined, id, (x) => mergeTurnout(lastView.current, x, joined)));
       setDraft(null);
       setCursor(null);
       // Stay in the track tool, ready for the next track.
       setSel(null);
+      return id;
     },
     [connLocal, minLead, setDoc, setDraft],
   );
@@ -1217,6 +1243,7 @@ export function RailwayEditor({
     trackEndAt,
     connLocal,
     finishDraft,
+    pendingStub,
     startDraft,
     minLead,
     pxToM,

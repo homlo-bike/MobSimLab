@@ -276,6 +276,7 @@ export const editorsId = {
   "rail.switchesNone": "Belum ada wesel. Pasang dengan alat Wesel atau Crossover.",
   "rail.switchItem": "{kind} di {track} pada {at}",
   "rail.kind.doubleJunction": "Percabangan ganda",
+  "rail.kind.merge": "Penggabungan ke jalur tunggal",
   "rail.positionAlong": "Posisi di sepanjang rel",
   "rail.otherSide": "Sisi lain",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -544,6 +545,8 @@ export const editorsId = {
   "rail.edit.splitDone":
     "Jalur {a} dipisah menjadi dua: bagian setelah pemisahan adalah jalur {b}. Kereta tetap bisa lewat.",
   "rail.edit.splitMoved": "Dipisah {m} m dari klik, pada bagian lurus dan datar terdekat.",
+  "rail.say.mergeNoRoom":
+    "Jalur ganda di sini perlu sekitar {need} m jalur lurus sebelum sisi jalur tunggal untuk bergabung dengannya. Tambahkan titik lebih ke belakang, atau akhiri lebih jauh.",
   "rail.say.sideTurnout": "Jalur berakhir di jalur {track} dengan wesel baru. Pilih wesel untuk mengubahnya.",
   "rail.edit.joinDone": "Jalur {a} dan {b} disambung menjadi jalur {a}.",
   "rail.edit.singlesDone": "Jalur {a} kini menjadi dua jalur tunggal, {a} dan {b}, yang dapat dijauhkan.",

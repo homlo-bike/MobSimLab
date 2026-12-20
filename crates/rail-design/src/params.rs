@@ -462,6 +462,21 @@ impl SwitchSpec {
     }
 }
 
+impl TurnoutGeometry {
+    /// Purpose: the symmetric (Y) turnout a merge is built from, derived from this one: the same
+    /// crossing angle between the legs, each leg turning by half of it on twice the radius, so its
+    /// speed is √2 times the diverging speed (v ∝ √R at the same cant deficiency). An assumption
+    /// until the catalogue has real symmetric turnouts (`basis: mobsimlab-derivation`).
+    pub fn symmetric(&self) -> TurnoutGeometry {
+        TurnoutGeometry {
+            radius: 2.0 * self.radius,
+            lead: 0.0,
+            diverging_kmh: self.diverging_kmh * std::f64::consts::SQRT_2,
+            ..*self
+        }
+    }
+}
+
 /// An energy supply system (`assumptions/supply-systems.yaml`).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SupplySystem {

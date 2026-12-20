@@ -9,6 +9,7 @@ import { nextId } from "./doc";
 import { sameAnchor } from "./editorState";
 import { fitTurnouts } from "./takeover";
 import { joinTwo } from "./trackEnds";
+import { mergedEnd, mergeEnds } from "./merges";
 import type {
   Anchor,
   LonLat,
@@ -45,7 +46,7 @@ export interface JoinEngine {
 export interface JoinMade {
   /** Pairs of tracks joined into one track. */
   joined: number;
-  /** Turnouts and double junctions added. */
+  /** Turnouts, double junctions and merges (where a double and a single track end met) added. */
   switches: number;
 }
 
@@ -86,7 +87,9 @@ function freeEnds(doc: Network): FreeEnd[] {
   for (const t of doc.tracks)
     for (const e of ["start", "end"] as const) {
       const a = freeAnchor(t, e);
-      if (a) out.push({ track: t.id, end: e, p: [a.x, a.y], node: endNode(t, e) });
+      // An end a merge takes is no free end (its single track carries on there).
+      if (a && !mergedEnd(doc, t.id, e))
+        out.push({ track: t.id, end: e, p: [a.x, a.y], node: endNode(t, e) });
     }
   return out;
 }
@@ -224,6 +227,7 @@ export async function joinEnds(
   const wanted = tracks ? new Set(tracks) : null;
   let d = doc;
   let joined = 0;
+  let merged = 0;
   const gone = new Map<number, number>();
   const idOf = (id: number) => {
     let x = id;
@@ -291,6 +295,22 @@ export async function joinEnds(
           best = [i, j];
         }
       }
+    // A double track's end and a single track's end alone on one spot meet in a merge on the double track's
+    // centre axis (Homlo, 20 Dec 2026).
+    if (!best && ts.length === 2) {
+      const [dbl, sgl] = ts[0]!.t.tracks === 2 ? [ts[0]!, ts[1]!] : [ts[1]!, ts[0]!];
+      const r = mergeEnds(
+        d,
+        { track: dbl.t.id, end: dbl.end },
+        { track: sgl.t.id, end: sgl.end },
+        turnoutFor(dbl.t.mode ?? d.mode),
+      );
+      if (r) {
+        d = r[0];
+        merged++;
+      }
+      continue;
+    }
     if (!best) continue;
     const [i, j] = best;
     const [a, b] = [ts[i]!, ts[j]!];
@@ -470,5 +490,5 @@ export async function joinEnds(
     }),
   };
   const ids = tracks ? [...new Set(tracks.map(idOf))].filter((id) => d.tracks.some((t) => t.id === id)) : [];
-  return { doc: d, made: { joined, switches: added.length }, ids };
+  return { doc: d, made: { joined, switches: added.length + merged }, ids };
 }

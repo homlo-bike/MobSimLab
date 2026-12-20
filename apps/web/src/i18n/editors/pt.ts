@@ -278,6 +278,7 @@ export const editorsPt = {
   "rail.switchesNone": "Ainda sem aparelhos. Coloque um com a ferramenta Desvio ou Travessão.",
   "rail.switchItem": "{kind} em {track} a {at}",
   "rail.kind.doubleJunction": "Bifurcação dupla",
+  "rail.kind.merge": "Junção para via única",
   "rail.positionAlong": "Posição ao longo da via",
   "rail.otherSide": "Outro lado",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -550,6 +551,8 @@ export const editorsPt = {
   "rail.edit.splitDone":
     "Via {a} dividida em duas: a parte após a divisão é a via {b}. Os comboios continuam a passar.",
   "rail.edit.splitMoved": "Dividida a {m} m do clique, no troço reto e nivelado mais próximo.",
+  "rail.say.mergeNoRoom":
+    "Uma via dupla precisa aqui de cerca de {need} m de via reta antes do lado da via única para se juntar a ela. Adicione um ponto mais atrás ou termine mais longe.",
   "rail.say.sideTurnout":
     "A via termina na via {track} com um novo aparelho de mudança de via. Selecione-o para o alterar.",
   "rail.edit.joinDone": "Vias {a} e {b} unidas na via {a}.",

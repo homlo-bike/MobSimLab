@@ -279,6 +279,7 @@ export const editorsUz = {
   "rail.switchesNone": "Hali strelka yo‘q. Strelka yoki O‘tish vositasi bilan qo‘ying.",
   "rail.switchItem": "{track} da {at} nuqtada {kind}",
   "rail.kind.doubleJunction": "Ikki yo‘lli tarmoqlanish",
+  "rail.kind.merge": "Bitta yo'lga qo'shilish",
   "rail.positionAlong": "Yoʻldagi joylashuv",
   "rail.otherSide": "Boshqa tomon",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -550,6 +551,8 @@ export const editorsUz = {
   "rail.edit.splitDone":
     "{a}-yo'l ikkiga bo'lindi: bo'linishdan keyingi qismi {b}-yo'l. Poyezdlar hamon o'tadi.",
   "rail.edit.splitMoved": "Bosilgan joydan {m} m narida, eng yaqin toʻgʻri va tekis qismda ajratildi.",
+  "rail.say.mergeNoRoom":
+    "Bu yerda bitta yo'lga qo'shilish uchun ikki yo'lli uchastkaga uning yonidan oldin taxminan {need} m to'g'ri yo'l kerak. Nuqtani orqaroqqa qo'shing yoki uzoqroqda tugating.",
   "rail.say.sideTurnout":
     "Yoʻl yangi strelka orqali {track}-yoʻlda tugaydi. Oʻzgartirish uchun strelkani tanlang.",
   "rail.edit.joinDone": "{a} va {b} yo'llari {a}-yo'lga ulandi.",

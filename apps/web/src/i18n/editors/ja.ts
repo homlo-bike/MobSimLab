@@ -261,6 +261,7 @@ export const editorsJa = {
   "rail.switchesNone": "分岐器はまだありません。分岐器またはわたり線ツールで配置します。",
   "rail.switchItem": "{track}の{at}にある{kind}",
   "rail.kind.doubleJunction": "複線分岐",
+  "rail.kind.merge": "単線への合流",
   "rail.positionAlong": "線路上の位置",
   "rail.otherSide": "反対側",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -521,6 +522,8 @@ export const editorsJa = {
   "rail.edit.splitDone":
     "線路 {a} を2つに分割しました。分割後の部分は線路 {b} です。列車は引き続き通過できます。",
   "rail.edit.splitMoved": "クリック位置から {m} m 離れた、最も近い直線かつ平坦な区間で分割しました。",
+  "rail.say.mergeNoRoom":
+    "ここで単線に合流するには、単線の手前に約{need} mの直線の複線が必要です。もっと手前に点を追加するか、もっと離れた所で終えてください。",
   "rail.say.sideTurnout":
     "線路は新しい分岐器で線路 {track} につながります。変更するには分岐器を選択してください。",
   "rail.edit.joinDone": "線路 {a} と {b} を線路 {a} に接続しました。",

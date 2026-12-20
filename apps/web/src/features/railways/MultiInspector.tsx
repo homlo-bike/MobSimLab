@@ -1,3 +1,5 @@
+import { withoutMerges } from "./merges";
+import { withTrackCount } from "./trackEnds";
 import { useState } from "react";
 import { useI18n } from "../../i18n/i18n";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
@@ -180,7 +182,14 @@ export function MultiTrackInspector({ ids, doc, view, actions: a }: Props & { id
           { id: 1, label: t("rail.single") },
           { id: 2, label: t("rail.double") },
         ]}
-        onChange={(n) => set((x) => ({ ...x, tracks: n }))}
+        // Made single, a double track's merges go (as in the track's own inspector).
+        onChange={(n) =>
+          a.setDoc(
+            updateAll(n === 1 ? ids.reduce((d, id) => withoutMerges(d, id), doc) : doc, "tracks", ids, (x) =>
+              withTrackCount(x, n, view.connections),
+            ),
+          )
+        }
       />
       <Choice
         label={t("rail.level")}

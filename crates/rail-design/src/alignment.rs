@@ -170,6 +170,9 @@ pub struct TrackGeo {
     /// Chainage ranges where the right line (line 1) is not built: the single-track stretches
     /// with their crossovers (set once those are placed; B091).
     pub dropped: Vec<[f64; 2]>,
+    /// Chainage ranges where neither line is built: the merges at the track's ends, whose legs
+    /// take the lines' place (set once those are placed).
+    pub merged: Vec<[f64; 2]>,
 }
 
 /// Purpose: the levels of a track's two ends when its level comes from them: both ends at a
@@ -950,6 +953,7 @@ pub fn fit(inp: &FitInput) -> TrackGeo {
         end: e_anchor,
         issues,
         dropped: Vec::new(),
+        merged: Vec::new(),
     };
     geo.lines = if ntracks == 2 {
         [1.0, -1.0]

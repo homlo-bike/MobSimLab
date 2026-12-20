@@ -276,6 +276,7 @@ export const editorsSw = {
   "rail.switchesNone": "Bado hakuna swichi. Weka moja kwa zana ya Turnout au Crossover.",
   "rail.switchItem": "{kind} kwenye {track} kwa {at}",
   "rail.kind.doubleJunction": "Makutano mawili",
+  "rail.kind.merge": "Muungano kuwa njia moja",
   "rail.positionAlong": "Mahali kando ya reli",
   "rail.otherSide": "Upande mwingine",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -543,6 +544,8 @@ export const editorsSw = {
     "Njia {a} imegawanywa mara mbili: sehemu baada ya mgawanyo ni njia {b}. Treni bado zinapita.",
   "rail.edit.splitMoved":
     "Imegawanywa m {m} kutoka kwenye mbofyo, kwenye sehemu iliyonyooka na tambarare iliyo karibu zaidi.",
+  "rail.say.mergeNoRoom":
+    "Reli mbili hapa inahitaji takriban m {need} za njia iliyonyooka kabla ya upande wa njia moja ili kuungana nayo. Ongeza nukta nyuma zaidi, au maliza mbali zaidi.",
   "rail.say.sideTurnout":
     "Njia inaishia kwenye njia {track} kwa swichi mpya. Chagua swichi ili kuibadilisha.",
   "rail.edit.joinDone": "Njia {a} na {b} zimeunganishwa kuwa njia {a}.",

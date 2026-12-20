@@ -282,6 +282,7 @@ export const editorsDe = {
   "rail.switchesNone": "Noch keine Weichen. Setzen Sie eine mit dem Werkzeug Weiche oder Gleisverbindung.",
   "rail.switchItem": "{kind} auf {track} bei {at}",
   "rail.kind.doubleJunction": "Doppelte Abzweigung",
+  "rail.kind.merge": "Zusammenführung auf ein Gleis",
   "rail.positionAlong": "Lage am Gleis",
   "rail.otherSide": "Andere Seite",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -562,6 +563,8 @@ export const editorsDe = {
   "rail.edit.splitDone":
     "Gleis {a} geteilt: Der Teil nach der Teilung ist Gleis {b}. Züge fahren weiter durch.",
   "rail.edit.splitMoved": "{m} m neben dem Klick geteilt, am nächsten geraden, ebenen Abschnitt.",
+  "rail.say.mergeNoRoom":
+    "Ein zweigleisiger Abschnitt braucht hier etwa {need} m gerades Gleis vor der Seite des eingleisigen, um in ihn zusammengeführt zu werden. Einen Punkt weiter zurück setzen oder weiter entfernt enden.",
   "rail.say.sideTurnout":
     "Das Gleis endet mit einer neuen Weiche an Gleis {track}. Wähle die Weiche, um sie zu ändern.",
   "rail.edit.joinDone": "Gleise {a} und {b} zu Gleis {a} verbunden.",

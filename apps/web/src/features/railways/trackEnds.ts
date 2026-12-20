@@ -1,3 +1,4 @@
+import { mergedEnd } from "./merges";
 import type { Anchor, ConnectionView, Level, LonLat, Network, Pi, RailView, Track } from "./types";
 
 /** A free end of a drawn track: a snap point a new track can start or end at, like a station's connections. */
@@ -35,7 +36,7 @@ export function freeTrackEnds(
     if (t.id === exclude) continue;
     for (const end of ["start", "end"] as const) {
       const a = end === "start" ? t.start : t.end;
-      if (!a || a.type !== "free") continue;
+      if (!a || a.type !== "free" || mergedEnd(doc, t.id, end)) continue;
       const h = view.handles.find((x) => "track" in x && x.track === t.id && x.kind === end);
       if (!h) continue;
       const level = a.level ?? t.level;
@@ -237,13 +238,13 @@ export function joinAtFreeEnds(doc: Network, id: number, geometry?: JoinGeometry
       return b && Math.hypot(b.x - at.x, b.y - at.y) < SAME_M;
     });
     const a = mine && freeAt(t, mine);
-    if (!mine || !a) continue;
+    if (!mine || !a || mergedEnd(d, t.id, mine)) continue;
     const other = d.tracks.find(
       (o) =>
         o.id !== cur &&
         sameSettings(d, o, t) &&
         (["start", "end"] as const).some((oe) => {
-          const b = freeAt(o, oe);
+          const b = !mergedEnd(d, o.id, oe) && freeAt(o, oe);
           return b && Math.hypot(b.x - a.x, b.y - a.y) < SAME_M;
         }),
     );

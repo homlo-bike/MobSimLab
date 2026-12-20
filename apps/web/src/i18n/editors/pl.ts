@@ -309,6 +309,7 @@ export const editorsPl = {
   "rail.switchesNone": "Brak rozjazdów. Wstaw rozjazd narzędziem Rozjazd lub Połączenie torów.",
   "rail.switchItem": "{kind} na {track} w {at}",
   "rail.kind.doubleJunction": "Rozgałęzienie dwutorowe",
+  "rail.kind.merge": "Połączenie w jeden tor",
   "rail.positionAlong": "Położenie wzdłuż toru",
   "rail.otherSide": "Druga strona",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -586,6 +587,8 @@ export const editorsPl = {
   "rail.edit.splitDone":
     "Tor {a} podzielony na dwa: część za podziałem to tor {b}. Pociągi nadal przejeżdżają.",
   "rail.edit.splitMoved": "Podzielono {m} m od kliknięcia, na najbliższym prostym, poziomym odcinku.",
+  "rail.say.mergeNoRoom":
+    "Odcinek dwutorowy potrzebuje tu około {need} m prostego toru przed bokiem toru pojedynczego, aby się z nim połączyć. Dodaj punkt dalej wstecz lub zakończ dalej.",
   "rail.say.sideTurnout": "Tor kończy się na torze {track} nowym rozjazdem. Zaznacz rozjazd, aby go zmienić.",
   "rail.edit.joinDone": "Tory {a} i {b} połączone w tor {a}.",
   "rail.edit.singlesDone": "Tor {a} to teraz dwa tory pojedyncze, {a} i {b}, które można rozsunąć.",

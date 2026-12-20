@@ -280,11 +280,24 @@ const trackEnd = z
         .optional()
         .describe("which free leg of the switch; default the first free one"),
     }),
+    z.strictObject({
+      track: elementId,
+      end: z.enum(["start", "end"]),
+      line: z
+        .union([z.literal(0), z.literal(1)])
+        .optional()
+        .describe(
+          "a double track's end only: carry on one of its two lines alone (0 left, 1 right, looking along it), as a single track; the other line ends at a buffer stop",
+        ),
+    }),
   ])
   .describe(
     'one of {"station": id, "station_tracks": [n]} (the track joins the station end that faces it), {"switch": id, "leg": n} (a ' +
-      'switch\'s free leg: a branch) or {"lonlat": [longitude, latitude]} (a map point: a free track end, as for a ' +
-      "storage siding)",
+      'switch\'s free leg: a branch), {"track": id, "end": "start"|"end"} (a drawn track\'s free end: the new track ' +
+      "joins it; a single track to a double track's end, or a double track to a single track's end, meets it in a " +
+      'merge on the double track\'s centre line; with "line" a single track carries on one line of a double track) or ' +
+      '{"lonlat": [longitude, latitude]} (a map point: a free track end, as for a storage siding). A single track with ' +
+      "two station_tracks leaves the station on a short double track that merges into it.",
   );
 
 const corners = z
@@ -1011,8 +1024,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
         "or more meet, the straightest two become one track and the others leave it by a turnout (a double junction " +
         "for double track off double track); a free end on another track (at one of its OSM nodes, or within 1 m) " +
         "leaves it by a turnout there. Ends of tracks that differ (number of tracks, mode, power, construction, OSM " +
-        "status, speed or gauge) stay two tracks that meet. Owners and Editors; joined says how many pairs became " +
-        "one track and how many switches were added.",
+        "status, speed or gauge) stay two tracks that meet, except a double and a single track whose ends alone meet " +
+        "on a spot: they meet in a merge on the double track's centre line. Owners and Editors; joined says how many " +
+        "pairs became one track and how many switches and merges were added.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,
@@ -1103,7 +1117,9 @@ export function registerRailTools(h: RunToolHost, d: RailToolDeps): void {
       title: "Change rail switch",
       description:
         "Change a switch of a project's railway: its turnout element, the side it diverges to, the direction it " +
-        "faces, flip a crossover, move it along its track (along_m), or its notes. Owners and Editors.",
+        "faces, flip a crossover, move it along its track (along_m), or its notes. A merge (a double track flowing " +
+        "into a single track at its end) takes only element and note. To remove a merge use remove_rail_element; " +
+        "making its double track single (change_rail_track tracks 1) removes it too. Owners and Editors.",
       inputSchema: {
         project_id: projectId,
         base_version: baseVersion,

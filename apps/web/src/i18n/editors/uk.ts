@@ -309,6 +309,7 @@ export const editorsUk = {
   "rail.switchesNone": "Стрілок ще немає. Поставте стрілку інструментом «Стрілка» або «З’їзд».",
   "rail.switchItem": "{kind} на {track}, {at}",
   "rail.kind.doubleJunction": "Двоколійне відгалуження",
+  "rail.kind.merge": "Злиття в одну колію",
   "rail.positionAlong": "Положення вздовж колії",
   "rail.otherSide": "Інший бік",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -584,6 +585,8 @@ export const editorsUk = {
   "rail.edit.splitDone":
     "Колію {a} розділено на дві: частина після розділення — колія {b}. Поїзди й далі проходять.",
   "rail.edit.splitMoved": "Розділено за {m} м від клацання, на найближчій прямій рівній ділянці.",
+  "rail.say.mergeNoRoom":
+    "Двоколійній ділянці тут потрібно близько {need} м прямої колії до одноколійної, щоб злитися з нею. Додайте точку далі назад або завершіть далі.",
   "rail.say.sideTurnout":
     "Колія закінчується на колії {track} новою стрілкою. Виберіть стрілку, щоб змінити її.",
   "rail.edit.joinDone": "Колії {a} і {b} з'єднано в колію {a}.",

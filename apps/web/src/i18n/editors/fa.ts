@@ -261,6 +261,7 @@ export const editorsFa = {
   "rail.switchesNone": "هنوز سوزنی نیست. با ابزار سوزن یا تقاطع یکی بگذارید.",
   "rail.switchItem": "{kind} روی {track} در {at}",
   "rail.kind.doubleJunction": "انشعاب دوخطه",
+  "rail.kind.merge": "ادغام به یک خط",
   "rail.positionAlong": "موقعیت در طول ریل",
   "rail.otherSide": "سمت دیگر",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -522,6 +523,8 @@ export const editorsFa = {
   "rail.edit.splitDone":
     "خط {a} به دو بخش تقسیم شد: بخش پس از تقسیم، خط {b} است. قطارها همچنان عبور می‌کنند.",
   "rail.edit.splitMoved": "در {m} متری کلیک، روی نزدیک‌ترین بخش مستقیم و هم‌تراز تقسیم شد.",
+  "rail.say.mergeNoRoom":
+    "خط دوخطه اینجا برای ادغام در خط تک به حدود {need} متر خط مستقیم پیش از کنار خط تک نیاز دارد. نقطه‌ای عقب‌تر اضافه کنید یا دورتر تمام کنید.",
   "rail.say.sideTurnout":
     "خط با یک سوزن جدید روی خط {track} تمام می‌شود. سوزن را انتخاب کنید تا آن را تغییر دهید.",
   "rail.edit.joinDone": "خط‌های {a} و {b} به صورت خط {a} به هم وصل شدند.",

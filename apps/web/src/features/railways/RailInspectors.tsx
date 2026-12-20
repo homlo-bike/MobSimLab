@@ -333,43 +333,48 @@ export function SwitchInspector({ sw, doc, view, actions: a }: Props & { sw: Swi
           {t("rail.scissors")}
         </label>
       )}
-      <Row label={t("rail.positionAlong")}>
-        <Num
-          label={t("rail.positionAlong")}
-          unit="m"
-          value={sw.s}
-          onChange={(s) => set((x) => ({ ...x, s }))}
-        />
-      </Row>
-      {/* Which way "Other side" points, said in words: −1 and +1 were not obvious on a double track (O79). */}
-      {(sw.kind === "turnout" || sw.kind === "double_junction") && (
-        <p className="text-xs text-slate-600">{t(sideKey(sw, doc))}</p>
+      {/* A merge sits at its double track's end, where its single track carries on: no position or side to set. */}
+      {sw.kind !== "merge" && (
+        <>
+          <Row label={t("rail.positionAlong")}>
+            <Num
+              label={t("rail.positionAlong")}
+              unit="m"
+              value={sw.s}
+              onChange={(s) => set((x) => ({ ...x, s }))}
+            />
+          </Row>
+          {/* Which way "Other side" points, said in words: −1 and +1 were not obvious on a double track (O79). */}
+          {(sw.kind === "turnout" || sw.kind === "double_junction") && (
+            <p className="text-xs text-slate-600">{t(sideKey(sw, doc))}</p>
+          )}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+              onClick={() => set((x) => ({ ...x, side: x.side === 1 ? -1 : 1 }))}
+            >
+              {t("rail.otherSide")}
+            </button>
+            <button
+              type="button"
+              className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+              onClick={() => set((x) => ({ ...x, direction: x.direction === 1 ? -1 : 1 }))}
+            >
+              {t("rail.reverse")}
+            </button>
+            {sw.kind !== "turnout" && (
+              <button
+                type="button"
+                className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
+                onClick={() => set((x) => ({ ...x, flip: !x.flip }))}
+              >
+                {t("rail.mirror")}
+              </button>
+            )}
+          </div>
+        </>
       )}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
-          onClick={() => set((x) => ({ ...x, side: x.side === 1 ? -1 : 1 }))}
-        >
-          {t("rail.otherSide")}
-        </button>
-        <button
-          type="button"
-          className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
-          onClick={() => set((x) => ({ ...x, direction: x.direction === 1 ? -1 : 1 }))}
-        >
-          {t("rail.reverse")}
-        </button>
-        {sw.kind !== "turnout" && (
-          <button
-            type="button"
-            className="flex-1 rounded border border-slate-300 px-2 py-1 hover:bg-slate-100"
-            onClick={() => set((x) => ({ ...x, flip: !x.flip }))}
-          >
-            {t("rail.mirror")}
-          </button>
-        )}
-      </div>
       <Notes key={sw.id} value={sw.note} onChange={(note) => set((x) => ({ ...x, note }))} />
       <Remove what={t("rail.deleteSwitch")} onClick={() => a.remove(sw.id)} />
     </Section>

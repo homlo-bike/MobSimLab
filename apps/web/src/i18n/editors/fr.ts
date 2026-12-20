@@ -281,6 +281,7 @@ export const editorsFr = {
   "rail.switchesNone": "Pas encore d’aiguillage. Placez-en un avec l’outil Aiguillage ou Communication.",
   "rail.switchItem": "{kind} sur {track} à {at}",
   "rail.kind.doubleJunction": "Bifurcation double",
+  "rail.kind.merge": "Jonction vers voie unique",
   "rail.positionAlong": "Position le long de la voie",
   "rail.otherSide": "Autre côté",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -560,6 +561,8 @@ export const editorsFr = {
   "rail.edit.splitDone":
     "Voie {a} coupée en deux : la partie après la coupure est la voie {b}. Les trains continuent de passer.",
   "rail.edit.splitMoved": "Coupée à {m} m du clic, sur la ligne droite de niveau la plus proche.",
+  "rail.say.mergeNoRoom":
+    "Une double voie a besoin ici d'environ {need} m de voie droite avant le côté de la voie unique pour s'y réunir. Placez un point plus en arrière ou terminez plus loin.",
   "rail.say.sideTurnout":
     "La voie se termine sur la voie {track} par un nouvel aiguillage. Sélectionnez l'aiguillage pour le modifier.",
   "rail.edit.joinDone": "Voies {a} et {b} raccordées en voie {a}.",

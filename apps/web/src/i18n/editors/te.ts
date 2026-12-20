@@ -277,6 +277,7 @@ export const editorsTe = {
   "rail.switchesNone": "ఇంకా స్విచ్‌లు లేవు. టర్న్‌అవుట్ లేదా క్రాస్‌ఓవర్ సాధనంతో ఒకటి ఉంచండి.",
   "rail.switchItem": "{track} పై {at} వద్ద {kind}",
   "rail.kind.doubleJunction": "డబుల్ జంక్షన్",
+  "rail.kind.merge": "ఒకే ట్రాక్‌లోకి విలీనం",
   "rail.positionAlong": "పట్టాపై స్థానం",
   "rail.otherSide": "మరో వైపు",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
@@ -546,6 +547,8 @@ export const editorsTe = {
   "rail.edit.splitDone":
     "ట్రాక్ {a} రెండుగా విభజించబడింది: విభజన తర్వాతి భాగం ట్రాక్ {b}. రైళ్లు ఇంకా దాటి వెళ్తాయి.",
   "rail.edit.splitMoved": "క్లిక్ నుండి {m} మీ దూరంలో, సమీప నేరుగా ఉన్న సమతల భాగంలో విభజించబడింది.",
+  "rail.say.mergeNoRoom":
+    "ఇక్కడ సింగిల్ ట్రాక్‌లో విలీనం కావడానికి డబుల్ ట్రాక్‌కు దాని పక్కకు ముందు సుమారు {need} మీ నేరైన ట్రాక్ అవసరం. ఇంకా వెనుక ఒక బిందువు జోడించండి లేదా ఇంకా దూరంలో ముగించండి.",
   "rail.say.sideTurnout":
     "ట్రాక్ కొత్త టర్నౌట్ ద్వారా ట్రాక్ {track} వద్ద ముగుస్తుంది. మార్చడానికి టర్నౌట్‌ను ఎంచుకోండి.",
   "rail.edit.joinDone": "ట్రాక్‌లు {a}, {b} కలిసి ట్రాక్ {a} అయ్యాయి.",
