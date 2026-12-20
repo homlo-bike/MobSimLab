@@ -907,7 +907,12 @@ export async function railwayChange(
             doc,
             { anchor: a, ...lc },
             length,
-            { level: two.level, power: ask.power ?? "auto", use: ask.use ?? "running" },
+            {
+              level: two.level,
+              power: ask.power ?? "auto",
+              use: ask.use ?? "running",
+              ...(two.mode !== doc.mode ? { mode: two.mode } : {}),
+            },
             element,
           );
           doc = d;
