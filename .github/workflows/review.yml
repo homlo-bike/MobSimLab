@@ -1,0 +1,47 @@
+name: Review
+
+# A pull request can merge only after someone has reviewed its latest commit and added the
+# code-reviewed label. A new push takes the label off, so the review has to be done again.
+# Kept apart from ci.yml: that workflow cancels its runs when a new event comes for the same
+# branch, and adding a label would otherwise cancel the tests.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Code review done
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      ACTION: ${{ github.event.action }}
+      HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'code-reviewed') }}
+    steps:
+      - name: A new push needs a new review
+        if: github.event.action == 'synchronize'
+        run: |
+          if [ "$HAS_LABEL" = true ]; then
+            # Pull requests from forks get a read-only token: the label then stays, but this run still fails.
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/code-reviewed" >/dev/null || true
+          fi
+          echo "::error::New commits since the last review. Review the latest commit, then add the code-reviewed label."
+          exit 1
+      - name: The code-reviewed label is on the pull request
+        if: github.event.action != 'synchronize'
+        run: |
+          if [ "$HAS_LABEL" != true ]; then
+            echo "::error::Not reviewed yet. Review the latest commit, then add the code-reviewed label."
+            exit 1
+          fi
+          echo "Reviewed."

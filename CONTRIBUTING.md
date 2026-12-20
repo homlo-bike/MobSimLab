@@ -25,6 +25,10 @@ By signing off you certify the [Developer Certificate of Origin 1.1](https://dev
 - Values used in calculations need a source, or an assumption record with a range (docs/architecture/09-planning-models.md §1).
 - Never commit secrets. Use `deploy/scripts/init-secrets` for local development.
 
+## Before a pull request can merge
+
+Every required check must pass, including **Code review done**: review the latest commit, then add the `code-reviewed` label. A new push takes the label off, so review again and add it back.
+
 ## Security issues
 
 Do not open public issues for vulnerabilities. See [SECURITY.md](SECURITY.md).
