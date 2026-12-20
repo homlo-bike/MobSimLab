@@ -275,6 +275,7 @@ export const editorsBn = {
   "rail.switchesNone": "এখনো কোনো সুইচ নেই। টার্নআউট বা ক্রসওভার টুল দিয়ে একটি বসান।",
   "rail.switchItem": "{track}-এ {at}-এ {kind}",
   "rail.kind.doubleJunction": "ডাবল জংশন",
+  "rail.kind.merge": "একটি লাইনে একত্রীকরণ",
   "rail.positionAlong": "লাইনে অবস্থান",
   "rail.otherSide": "অন্য দিক",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -282,6 +282,7 @@ export const editorsDe = {
   "rail.switchesNone": "Noch keine Weichen. Setzen Sie eine mit dem Werkzeug Weiche oder Gleisverbindung.",
   "rail.switchItem": "{kind} auf {track} bei {at}",
   "rail.kind.doubleJunction": "Doppelte Abzweigung",
+  "rail.kind.merge": "Zusammenführung auf ein Gleis",
   "rail.positionAlong": "Lage am Gleis",
   "rail.otherSide": "Andere Seite",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

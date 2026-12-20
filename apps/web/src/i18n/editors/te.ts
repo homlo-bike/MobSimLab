@@ -277,6 +277,7 @@ export const editorsTe = {
   "rail.switchesNone": "ఇంకా స్విచ్‌లు లేవు. టర్న్‌అవుట్ లేదా క్రాస్‌ఓవర్ సాధనంతో ఒకటి ఉంచండి.",
   "rail.switchItem": "{track} పై {at} వద్ద {kind}",
   "rail.kind.doubleJunction": "డబుల్ జంక్షన్",
+  "rail.kind.merge": "ఒకే ట్రాక్‌లోకి విలీనం",
   "rail.positionAlong": "పట్టాపై స్థానం",
   "rail.otherSide": "మరో వైపు",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

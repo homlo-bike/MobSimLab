@@ -305,6 +305,7 @@ export const editorsAr = {
   "rail.switchesNone": "لا محوّلات بعد. ضع واحدًا بأداة المحوّل أو أداة الوصلة التبادلية.",
   "rail.switchItem": "{kind} على {track} عند {at}",
   "rail.kind.doubleJunction": "تفرّع مزدوج",
+  "rail.kind.merge": "دمج إلى مسار مفرد",
   "rail.positionAlong": "الموضع على السكة",
   "rail.otherSide": "الجهة الأخرى",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -259,6 +259,7 @@ export const editorsYo = {
   "rail.switchesNone": "Kò sí ìyípadà ọ̀nà síbẹ̀. Fi ọ̀kan sí pẹ̀lú irinṣẹ́ Turnout tàbí Crossover.",
   "rail.switchItem": "{kind} lórí {track} ní {at}",
   "rail.kind.doubleJunction": "Ìsopọ̀ méjì",
+  "rail.kind.merge": "Ìdàpọ̀ sí ọ̀nà kan",
   "rail.positionAlong": "Ipò lórí ojú irin",
   "rail.otherSide": "Ẹ̀gbẹ́ kejì",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

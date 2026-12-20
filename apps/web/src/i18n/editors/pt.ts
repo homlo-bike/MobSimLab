@@ -278,6 +278,7 @@ export const editorsPt = {
   "rail.switchesNone": "Ainda sem aparelhos. Coloque um com a ferramenta Desvio ou Travessão.",
   "rail.switchItem": "{kind} em {track} a {at}",
   "rail.kind.doubleJunction": "Bifurcação dupla",
+  "rail.kind.merge": "Junção para via única",
   "rail.positionAlong": "Posição ao longo da via",
   "rail.otherSide": "Outro lado",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

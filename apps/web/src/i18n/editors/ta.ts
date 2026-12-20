@@ -280,6 +280,7 @@ export const editorsTa = {
   "rail.switchesNone": "இன்னும் சுவிட்சுகள் இல்லை. டர்ன்அவுட் அல்லது கிராஸ்ஓவர் கருவியால் ஒன்றை வையுங்கள்.",
   "rail.switchItem": "{track} இல் {at} இல் {kind}",
   "rail.kind.doubleJunction": "இரட்டை சந்திப்பு",
+  "rail.kind.merge": "ஒற்றைத் தடத்தில் இணைப்பு",
   "rail.positionAlong": "தண்டவாளத்தில் நிலை",
   "rail.otherSide": "மறுபக்கம்",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

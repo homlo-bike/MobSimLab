@@ -249,6 +249,7 @@ export const editorsZh = {
   "rail.switchesNone": "还没有道岔。用道岔或渡线工具放置一个。",
   "rail.switchItem": "{track}上{at}处的{kind}",
   "rail.kind.doubleJunction": "双线分岔",
+  "rail.kind.merge": "汇合为单线",
   "rail.positionAlong": "沿轨道位置",
   "rail.otherSide": "另一侧",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

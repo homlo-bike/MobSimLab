@@ -276,6 +276,7 @@ export const editorsHa = {
   "rail.switchesNone": "Babu mai sauya hanya tukuna. Saka ɗaya da kayan aikin Turnout ko Crossover.",
   "rail.switchItem": "{kind} a kan {track} a {at}",
   "rail.kind.doubleJunction": "Mahaɗa biyu",
+  "rail.kind.merge": "Haɗewa zuwa layi ɗaya",
   "rail.positionAlong": "Wuri a kan dogo",
   "rail.otherSide": "Ɗayan gefe",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

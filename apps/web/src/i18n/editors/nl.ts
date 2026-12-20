@@ -278,6 +278,7 @@ export const editorsNl = {
   "rail.switchesNone": "Nog geen wissels. Plaats er een met het gereedschap Wissel of Overloopwissel.",
   "rail.switchItem": "{kind} op {track} bij {at}",
   "rail.kind.doubleJunction": "Dubbele aftakking",
+  "rail.kind.merge": "Samenvoeging naar enkelspoor",
   "rail.positionAlong": "Positie langs het spoor",
   "rail.otherSide": "Andere kant",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -5,6 +5,7 @@ import { handleElement } from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
 import { joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, Network, RailView, Track } from "./types";
 
@@ -131,18 +132,19 @@ export function useEditHandles({
           if (conn) next = autoLeads(next, connLocal(next.start), connLocal(conn.anchor), null, minLead);
           if (end) {
             setSel(null);
-            setDoc(
-              (d) =>
-                d &&
-                joinAtFreeEnds(
-                  update(d, "tracks", t.id, () => next),
-                  t.id,
-                  {
-                    anchorAt: (x) => connLocal(x)?.p ?? null,
-                    radiusM: s.view?.params.recommended_radius_m ?? 0,
-                  },
-                )[0],
-            );
+            // With the other number of tracks, the two meet in a merge.
+            setDoc((d) => {
+              if (!d) return d;
+              const [joined, id] = joinAtFreeEnds(
+                update(d, "tracks", t.id, () => next),
+                t.id,
+                {
+                  anchorAt: (x) => connLocal(x)?.p ?? null,
+                  radiusM: s.view?.params.recommended_radius_m ?? 0,
+                },
+              );
+              return mergeAtFreeEnds(joined, id, (x) => mergeTurnout(s.view, x, joined));
+            });
             return;
           }
         }

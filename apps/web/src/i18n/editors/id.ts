@@ -276,6 +276,7 @@ export const editorsId = {
   "rail.switchesNone": "Belum ada wesel. Pasang dengan alat Wesel atau Crossover.",
   "rail.switchItem": "{kind} di {track} pada {at}",
   "rail.kind.doubleJunction": "Percabangan ganda",
+  "rail.kind.merge": "Penggabungan ke jalur tunggal",
   "rail.positionAlong": "Posisi di sepanjang rel",
   "rail.otherSide": "Sisi lain",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

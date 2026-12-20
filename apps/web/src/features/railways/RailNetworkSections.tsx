@@ -34,6 +34,7 @@ const SWITCH_KIND = {
   double_junction: "rail.kind.doubleJunction",
   crossover: "rail.tool.crossover",
   scissors: "rail.scissors",
+  merge: "rail.kind.merge",
 } as const satisfies Record<SwitchKind, MessageKey>;
 
 /** Purpose: the point at a chainage (m) along a centre line of longitude and latitude; null for an empty line. */

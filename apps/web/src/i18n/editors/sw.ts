@@ -276,6 +276,7 @@ export const editorsSw = {
   "rail.switchesNone": "Bado hakuna swichi. Weka moja kwa zana ya Turnout au Crossover.",
   "rail.switchItem": "{kind} kwenye {track} kwa {at}",
   "rail.kind.doubleJunction": "Makutano mawili",
+  "rail.kind.merge": "Muungano kuwa njia moja",
   "rail.positionAlong": "Mahali kando ya reli",
   "rail.otherSide": "Upande mwingine",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

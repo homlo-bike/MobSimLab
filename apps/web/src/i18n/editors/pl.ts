@@ -309,6 +309,7 @@ export const editorsPl = {
   "rail.switchesNone": "Brak rozjazdów. Wstaw rozjazd narzędziem Rozjazd lub Połączenie torów.",
   "rail.switchItem": "{kind} na {track} w {at}",
   "rail.kind.doubleJunction": "Rozgałęzienie dwutorowe",
+  "rail.kind.merge": "Połączenie w jeden tor",
   "rail.positionAlong": "Położenie wzdłuż toru",
   "rail.otherSide": "Druga strona",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -275,6 +275,7 @@ export const editorsUr = {
   "rail.switchesNone": "ابھی کوئی سوئچ نہیں۔ ٹرن آؤٹ یا کراس اوور ٹول سے ایک لگائیں۔",
   "rail.switchItem": "{track} پر {at} پر {kind}",
   "rail.kind.doubleJunction": "ڈبل جنکشن",
+  "rail.kind.merge": "ایک پٹڑی میں انضمام",
   "rail.positionAlong": "پٹری پر مقام",
   "rail.otherSide": "دوسری طرف",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -279,6 +279,7 @@ export const editorsUz = {
   "rail.switchesNone": "Hali strelka yo‘q. Strelka yoki O‘tish vositasi bilan qo‘ying.",
   "rail.switchItem": "{track} da {at} nuqtada {kind}",
   "rail.kind.doubleJunction": "Ikki yo‘lli tarmoqlanish",
+  "rail.kind.merge": "Bitta yo'lga qo'shilish",
   "rail.positionAlong": "Yoʻldagi joylashuv",
   "rail.otherSide": "Boshqa tomon",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

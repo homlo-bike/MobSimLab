@@ -261,6 +261,7 @@ export const editorsFa = {
   "rail.switchesNone": "هنوز سوزنی نیست. با ابزار سوزن یا تقاطع یکی بگذارید.",
   "rail.switchItem": "{kind} روی {track} در {at}",
   "rail.kind.doubleJunction": "انشعاب دوخطه",
+  "rail.kind.merge": "ادغام به یک خط",
   "rail.positionAlong": "موقعیت در طول ریل",
   "rail.otherSide": "سمت دیگر",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

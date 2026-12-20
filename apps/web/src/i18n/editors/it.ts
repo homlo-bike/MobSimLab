@@ -280,6 +280,7 @@ export const editorsIt = {
   "rail.switchesNone": "Ancora nessun deviatoio. Inseriscine uno con lo strumento Deviatoio o Comunicazione.",
   "rail.switchItem": "{kind} su {track} a {at}",
   "rail.kind.doubleJunction": "Bivio doppio",
+  "rail.kind.merge": "Confluenza su binario unico",
   "rail.positionAlong": "Posizione lungo il binario",
   "rail.otherSide": "Altro lato",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

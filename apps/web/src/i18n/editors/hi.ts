@@ -276,6 +276,7 @@ export const editorsHi = {
   "rail.switchesNone": "अभी कोई स्विच नहीं। टर्नआउट या क्रॉसओवर टूल से एक लगाएँ।",
   "rail.switchItem": "{track} पर {at} पर {kind}",
   "rail.kind.doubleJunction": "डबल जंक्शन",
+  "rail.kind.merge": "एक पटरी में विलय",
   "rail.positionAlong": "पटरी पर स्थिति",
   "rail.otherSide": "दूसरी ओर",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

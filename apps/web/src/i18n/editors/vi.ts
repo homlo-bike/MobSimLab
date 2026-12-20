@@ -260,6 +260,7 @@ export const editorsVi = {
   "rail.switchesNone": "Chưa có ghi. Đặt ghi bằng công cụ Ghi rẽ hoặc Ghi chuyển tuyến.",
   "rail.switchItem": "{kind} trên {track} tại {at}",
   "rail.kind.doubleJunction": "Rẽ nhánh kép",
+  "rail.kind.merge": "Nhập vào đường đơn",
   "rail.positionAlong": "Vị trí dọc đường ray",
   "rail.otherSide": "Phía bên kia",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

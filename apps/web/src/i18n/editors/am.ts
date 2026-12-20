@@ -267,6 +267,7 @@ export const editorsAm = {
   "rail.switchesNone": "እስካሁን መቀየሪያ የለም። በመቀየሪያ ወይም በመሻገሪያ መሣሪያ ያስቀምጡ።",
   "rail.switchItem": "{kind} በ{track} ላይ በ{at}",
   "rail.kind.doubleJunction": "ድርብ መጋጠሚያ",
+  "rail.kind.merge": "ወደ አንድ ሀዲድ ውህደት",
   "rail.positionAlong": "በሐዲዱ ላይ ያለ ቦታ",
   "rail.otherSide": "ሌላኛው ጎን",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

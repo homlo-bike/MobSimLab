@@ -275,6 +275,7 @@ export const editorsMr = {
   "rail.switchesNone": "अजून स्विच नाही. टर्नआउट किंवा क्रॉसओव्हर साधनाने एक ठेवा.",
   "rail.switchItem": "{track} वर {at} येथे {kind}",
   "rail.kind.doubleJunction": "दुहेरी जंक्शन",
+  "rail.kind.merge": "एका रुळात विलीनीकरण",
   "rail.positionAlong": "रुळावरील स्थान",
   "rail.otherSide": "दुसरी बाजू",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

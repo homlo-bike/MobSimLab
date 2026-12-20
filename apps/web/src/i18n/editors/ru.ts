@@ -311,6 +311,7 @@ export const editorsRu = {
   "rail.switchesNone": "Стрелок пока нет. Поставьте стрелку инструментом «Стрелка» или «Съезд».",
   "rail.switchItem": "{kind} на {track}, {at}",
   "rail.kind.doubleJunction": "Двухпутное ответвление",
+  "rail.kind.merge": "Слияние в один путь",
   "rail.positionAlong": "Положение на пути",
   "rail.otherSide": "Другая сторона",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

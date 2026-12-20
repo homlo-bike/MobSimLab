@@ -283,6 +283,7 @@ export const editorsZu = {
   "rail.switchesNone": "Awekho amaswishi okwamanje. Faka elilodwa ngethuluzi le-Turnout noma le-Crossover.",
   "rail.switchItem": "{kind} ku-{track} ku-{at}",
   "rail.kind.doubleJunction": "Ihlanganiso eliphindwe kabili",
+  "rail.kind.merge": "Ukuhlanganisa kube ujantshi owodwa",
   "rail.positionAlong": "Indawo kujantshi",
   "rail.otherSide": "Olunye uhlangothi",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -256,6 +256,7 @@ export const editorsKo = {
   "rail.switchesNone": "아직 분기기가 없습니다. 분기기 또는 건넘선 도구로 배치하세요.",
   "rail.switchItem": "{track}의 {at} 지점 {kind}",
   "rail.kind.doubleJunction": "복선 분기",
+  "rail.kind.merge": "단선 합류",
   "rail.positionAlong": "선로상 위치",
   "rail.otherSide": "반대쪽",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

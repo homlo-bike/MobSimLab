@@ -258,6 +258,7 @@ export const editorsIg = {
   "rail.switchesNone": "Enweghị ihe ntụgharị ụzọ ka. Tinye otu site na ngwá Turnout ma ọ bụ Crossover.",
   "rail.switchItem": "{kind} na {track} na {at}",
   "rail.kind.doubleJunction": "Njikọ abụọ",
+  "rail.kind.merge": "Njikọ gaa n'otu ụzọ",
   "rail.positionAlong": "Ọnọdụ n'ụzọ ígwè",
   "rail.otherSide": "Akụkụ nke ọzọ",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -281,6 +281,7 @@ export const editorsFr = {
   "rail.switchesNone": "Pas encore d’aiguillage. Placez-en un avec l’outil Aiguillage ou Communication.",
   "rail.switchItem": "{kind} sur {track} à {at}",
   "rail.kind.doubleJunction": "Bifurcation double",
+  "rail.kind.merge": "Jonction vers voie unique",
   "rail.positionAlong": "Position le long de la voie",
   "rail.otherSide": "Autre côté",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

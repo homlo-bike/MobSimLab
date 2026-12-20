@@ -281,6 +281,7 @@ export const editorsEs = {
   "rail.switchesNone": "Aún no hay desvíos. Coloque uno con la herramienta Desvío o Escape.",
   "rail.switchItem": "{kind} en {track} a {at}",
   "rail.kind.doubleJunction": "Bifurcación doble",
+  "rail.kind.merge": "Unión a vía única",
   "rail.positionAlong": "Posición a lo largo de la vía",
   "rail.otherSide": "Otro lado",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

@@ -262,6 +262,7 @@ export const editorsTr = {
   "rail.switchesNone": "Henüz makas yok. Makas veya Makas bağlantısı aracıyla bir tane yerleştirin.",
   "rail.switchItem": "{track} üzerinde {at} noktasında {kind}",
   "rail.kind.doubleJunction": "Çift hat ayrımı",
+  "rail.kind.merge": "Tek hatta birleşme",
   "rail.positionAlong": "Ray boyunca konum",
   "rail.otherSide": "Diğer taraf",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

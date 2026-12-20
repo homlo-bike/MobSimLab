@@ -92,6 +92,7 @@ import {
 } from "./mapLayers";
 import { storageLabels } from "./storage";
 import { freeTrackEnds, joinAtFreeEnds, type TrackEnd } from "./trackEnds";
+import { mergeAtFreeEnds, mergeTurnout } from "./merges";
 import { RAIL_MODES } from "./modes";
 import { offeredModes, usePlannedModes } from "../../projects/plannedModes";
 import {
@@ -1064,7 +1065,10 @@ export function RailwayEditor({
       if (!map) return null;
       let best: { e: TrackEnd; d: number } | null = null;
       for (const e of trackEndsRef.current) {
-        if (wantTracks !== null && e.tracks !== wantTracks) continue;
+        // A whole end of the other number of tracks too: a single track drawn to a double track's middle snap point,
+        // or a double track to a single track's end, merges into it (Homlo, 18 Dec 2026). One line of a double
+        // track's end only for a single track.
+        if (wantTracks !== null && e.line !== undefined && wantTracks !== 1) continue;
         const p = map.project(e.lonlat);
         const d = Math.hypot(p.x - pt.x, p.y - pt.y);
         // One line of a double track's end only when the click is clearly on it: zoomed out, the lines are a
@@ -1171,13 +1175,13 @@ export function RailwayEditor({
       // A new turnout faces the way its branch goes.
       const [d1, startC] = turnoutFacingBranch(d, t, connLocal(t.start), endC?.p ?? null);
       t = autoLeads(t, startC, endC, null, minLead);
-      // Snapped to the free end of a drawn track: the two become one connected track.
-      setDoc(
-        joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
-          anchorAt: (a) => connLocal(a)?.p ?? null,
-          radiusM: lastView.current?.params.recommended_radius_m ?? 0,
-        })[0],
-      );
+      // Snapped to the free end of a drawn track: the two become one connected track, or, with the other number
+      // of tracks, meet in a merge.
+      const [joined, id] = joinAtFreeEnds({ ...d1, tracks: [...d1.tracks, t] }, t.id, {
+        anchorAt: (a) => connLocal(a)?.p ?? null,
+        radiusM: lastView.current?.params.recommended_radius_m ?? 0,
+      });
+      setDoc(mergeAtFreeEnds(joined, id, (x) => mergeTurnout(lastView.current, x, joined)));
       setDraft(null);
       setCursor(null);
       // Stay in the track tool, ready for the next track.

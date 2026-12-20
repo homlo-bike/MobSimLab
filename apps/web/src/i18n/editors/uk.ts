@@ -309,6 +309,7 @@ export const editorsUk = {
   "rail.switchesNone": "Стрілок ще немає. Поставте стрілку інструментом «Стрілка» або «З’їзд».",
   "rail.switchItem": "{kind} на {track}, {at}",
   "rail.kind.doubleJunction": "Двоколійне відгалуження",
+  "rail.kind.merge": "Злиття в одну колію",
   "rail.positionAlong": "Положення вздовж колії",
   "rail.otherSide": "Інший бік",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

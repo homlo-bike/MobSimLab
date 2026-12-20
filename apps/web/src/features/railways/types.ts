@@ -32,7 +32,7 @@ export type ExistingTrack = "keep" | "renew" | "upgrade" | "abandoned";
 
 /** What carries elevated stretches; auto: elevated guideway for tram, light rail and metro, else viaduct. */
 export type Structure = "auto" | "elevated" | "viaduct" | "bridge";
-export type SwitchKind = "turnout" | "double_junction" | "crossover" | "scissors";
+export type SwitchKind = "turnout" | "double_junction" | "crossover" | "scissors" | "merge";
 export type LonLat = [number, number];
 
 export interface ModeParams {

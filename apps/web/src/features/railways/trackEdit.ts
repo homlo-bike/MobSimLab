@@ -4,6 +4,7 @@
  * the track (switches, the planner's signals, single-track stretches, accepted findings, yards, vertical profile)
  * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
  */
+import { mergeEnds } from "./merges";
 import { nextId } from "./doc";
 import type {
   AcceptedFinding,
@@ -57,6 +58,8 @@ export interface EditView {
   connections?: ConnectionView[];
   /** Line track centre distance of the track's mode, m (double to two single tracks). */
   spacing?: (track: number) => number;
+  /** The catalogue turnout a merge on the track is derived from: its mode's default (Join of a double and a single track). */
+  turnout?: (track: number) => string | null;
 }
 
 /** Purpose: what of a build's view the edits need; the track spacing is that of each track's mode. */
@@ -68,6 +71,10 @@ export function editViewOf(v: RailView): EditView {
     spacing: (id) => {
       const mode = v.tracks.find((t) => t.id === id)?.mode;
       return (mode ? v.modes[mode]?.params.track_centre_m : undefined) ?? v.params.track_centre_m;
+    },
+    turnout: (id) => {
+      const mode = v.tracks.find((t) => t.id === id)?.mode;
+      return (mode ? v.modes[mode]?.params.default_turnout : undefined) || v.params.default_turnout || null;
     },
   };
 }
@@ -696,6 +703,26 @@ export function joinSelected(
       break;
     }
   }
+  // A double and a single track whose ends meet: the two tracks flow into one in a merge on the double track's
+  // centre axis (Homlo, 20 Dec 2026). With one track selected, with the tracks that meet its ends.
+  const alone = ids.length === 1 ? ids[0]! : null;
+  const ends = freeEnds(d);
+  for (const a of ends)
+    for (const b of ends) {
+      const ta = d.tracks.find((x) => x.id === a.track);
+      const tb = d.tracks.find((x) => x.id === b.track);
+      if (!ta || !tb || ta.tracks !== 2 || tb.tracks !== 1) continue;
+      if (Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) > ENDS_MEET_M) continue;
+      if (alone !== null ? a.track !== alone && b.track !== alone : !set.has(a.track) || !set.has(b.track))
+        continue;
+      const element = v.turnout?.(ta.id);
+      if (!element) continue;
+      const end = (e: 0 | 1) => (e === 0 ? ("start" as const) : ("end" as const));
+      const r = mergeEnds(d, { track: ta.id, end: end(a.end) }, { track: tb.id, end: end(b.end) }, element);
+      if (!r) continue;
+      d = r[0];
+      merged.add(ta.id);
+    }
   return merged.size ? { doc: d, ids: [...merged] } : { error };
 }
 

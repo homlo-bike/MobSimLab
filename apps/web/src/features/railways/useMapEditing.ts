@@ -509,12 +509,14 @@ export function useMapEditing({
           // From a track end the new track is at the level chosen in the panel; the end keeps its own, so a
           // different one ramps from there (it took the end's level, and a cutting drawn on from a tunnel
           // stayed a tunnel: Damascus, Qadam–Hijaz).
+          // It has the number of tracks chosen in the panel too: from an end with the other number, the two meet
+          // in a merge once it is drawn (Homlo, 20 Dec 2026). One line of a double track's end carries on alone.
           else if (te)
             startDraft(
               { type: "free", x: te.x, y: te.y, level: te.level },
               s.doc,
               s.trackOpts.level,
-              te.tracks,
+              te.line !== undefined ? 1 : s.trackOpts.tracks,
             );
           // A click just beside a station end meant it: a free start there is a track that joins nothing.
           else if (stationEndNear(ev.point, MISSED_END_PX, s.trackOpts.tracks))

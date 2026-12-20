@@ -290,6 +290,7 @@ export const editorsEn = {
   "rail.switchesNone": "No switches yet. Place one with the Turnout or Crossover tool.",
   "rail.switchItem": "{kind} on {track} at {at}",
   "rail.kind.doubleJunction": "Double junction",
+  "rail.kind.merge": "Merge to single track",
   "rail.positionAlong": "Position along track",
   "rail.otherSide": "Other side",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

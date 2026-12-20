@@ -261,6 +261,7 @@ export const editorsJa = {
   "rail.switchesNone": "分岐器はまだありません。分岐器またはわたり線ツールで配置します。",
   "rail.switchItem": "{track}の{at}にある{kind}",
   "rail.kind.doubleJunction": "複線分岐",
+  "rail.kind.merge": "単線への合流",
   "rail.positionAlong": "線路上の位置",
   "rail.otherSide": "反対側",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",

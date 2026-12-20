@@ -275,6 +275,7 @@ export const editorsKk = {
   "rail.switchesNone": "Әзірге бағыттама жоқ. Бағыттама не айқастыру құралымен орнатыңыз.",
   "rail.switchItem": "{track} бойында {at} жерде {kind}",
   "rail.kind.doubleJunction": "Қос тармақталу",
+  "rail.kind.merge": "Бір жолға қосылу",
   "rail.positionAlong": "Жолдағы орны",
   "rail.otherSide": "Екінші жақ",
   "rail.switch.side.left": "Branches off to the left, looking from the track's start towards its end.",
