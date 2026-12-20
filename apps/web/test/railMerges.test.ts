@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { emptyNetwork, newTrack } from "../src/features/railways/doc";
-import { mergeAt, mergeAtFreeEnds, mergeEnds, withoutMerges } from "../src/features/railways/merges";
+import {
+  mergeAt,
+  mergeAtFreeEnds,
+  mergeEnds,
+  mergeLengthM,
+  stationStub,
+  stubLengthM,
+  withoutMerges,
+} from "../src/features/railways/merges";
 import { joinSelected, type EditView } from "../src/features/railways/trackEdit";
 import type { Network, Track } from "../src/features/railways/types";
 
@@ -88,5 +96,40 @@ describe("merging a double track into a single track (Homlo, 18 and 20 Dec 2026)
     expect(r.ids).toEqual([1]);
     const w = mergeAt(r.doc, 1, "end")!;
     expect(r.doc.tracks.find((t) => t.id === 2)!.start).toEqual({ type: "switch", switch: w.id, leg: 0 });
+  });
+
+  it("takes as much double track for a merge as the engine does", () => {
+    const opt = (radius_m: number, crossing_ratio_n: number) => ({
+      id: "x",
+      label: "x",
+      radius_m,
+      crossing_ratio_n,
+      diverging_speed_kmh: null,
+      total_length_m: null,
+      length_a_m: null,
+    });
+    expect(mergeLengthM(opt(190, 9), 4.5)).toBeCloseTo(61.66, 1);
+    expect(mergeLengthM(opt(50, 6), 3.0)).toBeCloseTo(26.39, 1);
+    expect(mergeLengthM(undefined, 4.5)).toBe(62);
+    // A stub: the spread from the station's centres to the line's, the merge, and 10 m.
+    expect(stubLengthM(4.5, 4.5, 600, 61.66)).toBeCloseTo(71.66, 2);
+    expect(stubLengthM(8.5, 4.5, 600, 61.66)).toBeCloseTo(2 * Math.sqrt(600 * 2) + 71.66, 2);
+  });
+
+  it("draws a short double track out of a station's two tracks that merges at its far end", () => {
+    const anchor = { type: "station" as const, station: 7, end: 1, tracks: [0, 1] };
+    const [d, leg] = stationStub(
+      base,
+      { anchor, p: [100, 0], dir: [1, 0] },
+      72,
+      { level: "street", power: "auto", use: "running" },
+      "db-ew-190-1-9",
+      20,
+    );
+    const stub = d.tracks[0]!;
+    expect(stub).toMatchObject({ id: 20, tracks: 2, start: anchor, end: { type: "free", x: 172, y: 0 } });
+    const w = mergeAt(d, 20, "end")!;
+    expect(w.id).toBe(21);
+    expect(leg).toEqual({ type: "switch", switch: 21, leg: 0 });
   });
 });

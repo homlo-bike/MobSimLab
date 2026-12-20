@@ -3,8 +3,18 @@
  * on (Homlo, 18 and 20 Dec 2026). The engine places the merge at the end its direction faces; the single track starts
  * or ends at its one leg.
  */
-import { nextId, repairAnchors } from "./doc";
-import type { Anchor, Network, RailView, Switch, Track } from "./types";
+import { newTrack, nextId, repairAnchors } from "./doc";
+import type {
+  Anchor,
+  Level,
+  Network,
+  Power,
+  RailView,
+  Switch,
+  Track,
+  TrackUse,
+  TurnoutOption,
+} from "./types";
 
 type End = "start" | "end";
 
@@ -24,6 +34,31 @@ export function mergeAt(doc: Network, track: number, end: End): Switch | undefin
 }
 
 /**
+ * Purpose: put a merge at one end of a double track. Inputs: the drawing, the track and end, the catalogue turnout,
+ * and the lowest id to give it (above a track still being drawn). Output: the drawing and the merge's id.
+ */
+export function addMerge(
+  doc: Network,
+  track: number,
+  end: End,
+  element: string,
+  minId = 0,
+): [Network, number] {
+  const id = Math.max(nextId(doc), minId);
+  const w: Switch = {
+    id,
+    kind: "merge",
+    track,
+    s: 0,
+    element,
+    side: 1,
+    direction: end === "end" ? 1 : -1,
+    flip: false,
+  };
+  return [{ ...doc, switches: [...doc.switches, w] }, id];
+}
+
+/**
  * Purpose: join a double track's free end and a single track's free end by a merge at the double track's end; the
  * single track then starts or ends at the merge's leg.
  * Inputs: the drawing, the double track's end, the single track's end and the catalogue turnout the merge is derived
@@ -40,23 +75,12 @@ export function mergeEnds(
   const s = doc.tracks.find((t) => t.id === single.track);
   if (!d || !s || d.tracks !== 2 || s.tracks !== 1 || !element) return null;
   if (!freeAt(d, double.end) || !freeAt(s, single.end) || mergeAt(doc, d.id, double.end)) return null;
-  const id = nextId(doc);
-  const w: Switch = {
-    id,
-    kind: "merge",
-    track: d.id,
-    s: 0,
-    element,
-    side: 1,
-    direction: double.end === "end" ? 1 : -1,
-    flip: false,
-  };
+  const [withMerge, id] = addMerge(doc, d.id, double.end, element);
   const leg: Anchor = { type: "switch", switch: id, leg: 0 };
   return [
     {
-      ...doc,
-      switches: [...doc.switches, w],
-      tracks: doc.tracks.map((t) => (t.id === s.id ? { ...t, [single.end]: leg } : t)),
+      ...withMerge,
+      tracks: withMerge.tracks.map((t) => (t.id === s.id ? { ...t, [single.end]: leg } : t)),
     },
     id,
   ];
@@ -137,4 +161,72 @@ export function mergeTurnout(view: RailView | null, t: Track, doc: Network): str
   if (!view) return null;
   const m = t.mode ?? doc.mode;
   return view.modes[m]?.params.default_turnout || view.params.default_turnout || null;
+}
+
+/** Merge length when the catalogue turnout gives no radius or crossing, m (a 1:9 turnout at 4.5 m track centres). */
+const MERGE_FALLBACK_M = 62;
+
+/**
+ * Purpose: how much double track a merge takes, m, as the engine works it out (`merge_length`): each track turns by
+ * half the turnout's crossing angle on twice its radius towards the centre line, runs straight, and turns back.
+ * Inputs: the catalogue turnout and the track centre distance, m.
+ */
+export function mergeLengthM(t: TurnoutOption | undefined, e: number): number {
+  const r0 = t?.radius_m;
+  const n = t?.crossing_ratio_n;
+  if (!r0 || !n || !(e > 0)) return MERGE_FALLBACK_M;
+  const r = 2 * r0;
+  const half = e / 2;
+  let beta = Math.atan(1 / n) / 2;
+  if (2 * r * (1 - Math.cos(beta)) > half) beta = Math.acos(Math.min(1, Math.max(-1, 1 - half / (2 * r))));
+  const endX = r * Math.sin(beta);
+  const endY = half - r * (1 - Math.cos(beta));
+  const rise = Math.max(0, endY - e / 4);
+  return 2 * (beta > 1e-9 ? endX + rise / Math.tan(beta) : endX);
+}
+
+/** Straight double track beyond the merge on a station stub, m, so the merge stays clear of the spread. */
+const STUB_MARGIN_M = 10;
+
+/**
+ * Purpose: how long a station stub must be: the spread from the station's track centres to the line's (as the
+ * engine fits it, on a radius of at least 150 m), the merge, and a margin.
+ * Inputs: the station's and the line's track centre distances, the mode's minimum radius (m) and the merge length.
+ */
+export function stubLengthM(stationE: number, lineE: number, minRadiusM: number, mergeM: number): number {
+  const de = Math.abs(stationE - lineE);
+  const spread = de > 0.01 ? 2 * Math.sqrt((Math.max(minRadiusM, 150) * de) / 2) : 0;
+  return spread + mergeM + STUB_MARGIN_M;
+}
+
+/**
+ * Purpose: a short double track out of two station tracks that merges into one at its far end, for a single track
+ * snapped to the station's two-track connection point (Homlo, 18 Dec 2026: "Auto double stub with merge").
+ * Inputs: the drawing, the connection (anchor, local point, the way out), the stub's length, the track settings,
+ * the merge's catalogue turnout, and the lowest id to give (above a track still being drawn).
+ * Output: the drawing and the merge's leg, where the single track starts or ends.
+ */
+export function stationStub(
+  doc: Network,
+  at: { anchor: Anchor; p: [number, number]; dir: [number, number] },
+  lengthM: number,
+  opts: { level: Level; power: Power; use: TrackUse; mode?: Track["mode"] },
+  element: string,
+  minId = 0,
+): [Network, Anchor] {
+  const base = newTrack(doc, at.anchor, { tracks: 2, level: opts.level, power: opts.power, use: opts.use });
+  const id = Math.max(base.id, minId);
+  const stub: Track = {
+    ...base,
+    id,
+    ...(opts.mode ? { mode: opts.mode } : {}),
+    end: {
+      type: "free",
+      x: at.p[0] + at.dir[0] * lengthM,
+      y: at.p[1] + at.dir[1] * lengthM,
+      level: opts.level,
+    },
+  };
+  const [d, merge] = addMerge({ ...doc, tracks: [...doc.tracks, stub] }, id, "end", element, id + 1);
+  return [d, { type: "switch", switch: merge, leg: 0 }];
 }

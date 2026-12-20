@@ -37,6 +37,8 @@ import { HIT_LAYERS, ISSUE_LAYERS } from "./mapLayers";
 import type { RailTool } from "./railPanelTypes";
 import { updateLine } from "./serviceLines";
 import { facingStart } from "./connectionPick";
+import { addMerge, mergeLengthM, stationStub, stubLengthM } from "./merges";
+import { newTrack } from "./doc";
 import type { TrackEnd } from "./trackEnds";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, ExistingSnap, LonLat, Network, Track, TrackHit } from "./types";
@@ -64,6 +66,9 @@ const DOUBLE_CLICK_PX = 6;
  * placing switches and signals, picking a service line's stops, selecting and moving elements.
  * Side effects: registers handlers on the map while mounted.
  */
+/** Single track between a merge and the turnout it leads to, when a double track is finished on a single track's side, m. */
+const MERGE_LINK_M = 30;
+
 export function useMapEditing({
   map,
   engine,
@@ -343,7 +348,69 @@ export function useMapEditing({
     // Ends the track being drawn on the side of a drawn track: a turnout there, facing the way the new track comes
     // from and leaving to its side, takes the track's end (Damascus, Hijaz: a track could only end on another's
     // turnout placed beforehand, or on its ends).
-    const finishOnSide = (dr: Track, hit: SideHit) => {
+    /** The mode's values and catalogue for merges and stubs: its default turnout, the turnout, track centres. */
+    const mergeParams = (mode: string | null | undefined) => {
+      const v = latest.current.view;
+      if (!v) return null;
+      const m = mode ? v.modes[mode as keyof typeof v.modes] : undefined;
+      const params = m?.params ?? v.params;
+      const element = params.default_turnout || v.params.default_turnout;
+      const option = (m?.turnouts ?? v.turnouts).find((o) => o.id === element);
+      return { element, params, mergeM: mergeLengthM(option, params.track_centre_m) };
+    };
+    /**
+     * A station's two-track connection point for a single track, when it is nearer the click than the one-track
+     * point found: the single track then joins a short double track out of the station that merges into it
+     * (Homlo, 18 Dec 2026).
+     */
+    const twoTrackFor = (
+      pt: { x: number; y: number },
+      single: ConnectionView | null,
+      from: [number, number] | null,
+      not: Anchor | null,
+    ): ConnectionView | null => {
+      const two = connectionAt(pt, 2, from, not);
+      if (!two || two.anchor.type !== "station") return null;
+      const px = (c: ConnectionView) => {
+        const q = map.project(c.lonlat);
+        return Math.hypot(q.x - pt.x, q.y - pt.y);
+      };
+      return !single || px(two) < px(single) ? two : null;
+    };
+    /** The drawing with a station stub out of a two-track connection point, and the merge leg a single track takes. */
+    const stubOut = (doc: Network, c: ConnectionView, minId: number): [Network, Anchor] | null => {
+      const lc = connLocal(c.anchor);
+      const mp = mergeParams(c.mode);
+      if (!lc || !mp || c.anchor.type !== "station" || !mp.element) return null;
+      // The station's track centres: between its connection points for each of the two tracks.
+      const a = c.anchor;
+      const one = (k: number | undefined) =>
+        latest.current.view?.connections.find(
+          (x) =>
+            x.anchor.type === "station" &&
+            x.anchor.station === a.station &&
+            x.anchor.end === a.end &&
+            x.anchor.tracks.length === 1 &&
+            x.anchor.tracks[0] === k,
+        );
+      const [c0, c1] = [one(a.tracks[0]), one(a.tracks[1])];
+      const lineE = mp.params.track_centre_m;
+      const stationE =
+        c0 && c1
+          ? Math.hypot(local(c0.lonlat)[0] - local(c1.lonlat)[0], local(c0.lonlat)[1] - local(c1.lonlat)[1])
+          : lineE;
+      const length = stubLengthM(stationE, lineE, mp.params.min_radius_m, mp.mergeM);
+      const o = latest.current.trackOpts;
+      return stationStub(
+        doc,
+        { anchor: c.anchor, ...lc },
+        length,
+        { level: c.level, power: o.power, use: o.use },
+        mp.element,
+        minId,
+      );
+    };
+    const finishOnSide = (dr: Track, hit: SideHit, at: [number, number]) => {
       const now = latest.current;
       if (!now.doc) return;
       const from = comesFrom(dr);
@@ -354,6 +421,9 @@ export function useMapEditing({
         now.view?.modes[trackMode]?.params.default_turnout ??
         now.view?.params.default_turnout ??
         "";
+      // A double track onto the side of a single track: it merges into a short single track that leaves the
+      // single track by a turnout (Homlo, 20 Dec 2026).
+      const merging = dr.tracks === 2 && hit.tracks === 1;
       const junction = hit.tracks === 2 && dr.tracks === 2;
       const [d0, id] = addSwitch(now.doc, {
         kind: junction ? "double_junction" : "turnout",
@@ -366,7 +436,32 @@ export function useMapEditing({
       // The drawing the track is finished on.
       latest.current.doc = d;
       setDoc(d);
-      finishDraft({ type: "switch", switch: id, leg: 0 });
+      const mp = merging
+        ? mergeParams(now.view?.tracks.find((t) => t.id === dr.id)?.mode ?? now.doc.mode)
+        : null;
+      if (merging && from && mp?.element) {
+        // The double track ends short of the click by the merge's single track, which runs on to the turnout.
+        const dx = at[0] - from[0];
+        const dy = at[1] - from[1];
+        const l = Math.hypot(dx, dy) || 1;
+        const back = Math.min(MERGE_LINK_M, l / 2);
+        const level = draftLevel(dr);
+        finishDraft({ type: "free", x: at[0] - (dx / l) * back, y: at[1] - (dy / l) * back, level });
+        setDoc((x) => {
+          if (!x || !x.tracks.some((t) => t.id === dr.id)) return x;
+          const [d1, merge] = addMerge(x, dr.id, "end", mp.element);
+          const o = latest.current.trackOpts;
+          const link: Track = {
+            ...newTrack(
+              d1,
+              { type: "switch", switch: id, leg: 0 },
+              { tracks: 1, level, power: o.power, use: o.use },
+            ),
+            end: { type: "switch", switch: merge, leg: 0 },
+          };
+          return { ...d1, tracks: [...d1.tracks, link] };
+        });
+      } else finishDraft({ type: "switch", switch: id, leg: 0 });
       setNote(tNow("rail.say.sideTurnout", { track: hit.track }), "tool");
     };
     const onClick = (ev: MapMouseEvent) => {
@@ -504,6 +599,14 @@ export function useMapEditing({
           // The second click of a double-click that ended a track does not start the next one.
           if ((ev.originalEvent?.detail ?? 1) > 1) return;
           const c = connectionAt(ev.point, s.trackOpts.tracks);
+          // A single track from a station's two-track point leaves a short double track that merges into it.
+          const two = s.trackOpts.tracks === 1 ? twoTrackFor(ev.point, c, null, null) : null;
+          const stub = two && stubOut(s.doc, two, 0);
+          if (stub) {
+            latest.current.doc = stub[0];
+            setDoc(stub[0]);
+            return startDraft(stub[1], stub[0], two.level, 1);
+          }
           const te = c ? null : trackEndAt(ev.point, null);
           if (c) startDraft(c.anchor, s.doc, c.level, c.tracks === 2 ? 2 : 1);
           // From a track end the new track is at the level chosen in the panel; the end keeps its own, so a
@@ -529,6 +632,13 @@ export function useMapEditing({
         const dr = faced(s.draft, p);
         latest.current.draft = dr;
         const c = connectionAt(ev.point, dr.tracks, comesFrom(dr), dr.start);
+        const two = dr.tracks === 1 ? twoTrackFor(ev.point, c, comesFrom(dr), dr.start) : null;
+        const stub = two && stubOut(s.doc, two, dr.id + 1);
+        if (stub) {
+          latest.current.doc = stub[0];
+          setDoc(stub[0]);
+          return finishDraft(stub[1]);
+        }
         if (c) return finishDraft(c.anchor);
         const te = trackEndAt(ev.point, dr.tracks);
         if (te) return finishDraft({ type: "free", x: te.x, y: te.y, level: te.level });
@@ -536,7 +646,7 @@ export function useMapEditing({
         const start = connLocal(dr.start)?.p ?? (dr.start.type === "free" ? [dr.start.x, dr.start.y] : null);
         const nearStart = !dr.points.length && !!start && Math.hypot(at[0] - start[0], at[1] - start[1]) < 30;
         const side = snap || nearStart ? null : sideAt(at, dr.id, draftLevel(dr));
-        if (side) return finishOnSide(dr, side);
+        if (side) return finishOnSide(dr, side, at);
         // A click on the point just placed (a double click's first half, or a click while the map moved) adds
         // no second point there.
         const last = dr.points[dr.points.length - 1];
