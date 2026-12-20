@@ -44,7 +44,15 @@ import {
 } from "../features/railways/serviceLines";
 import { type NightBand, validNight } from "../features/street-lines/serviceBands";
 import { buildWithTerrain, type HeightsSource } from "../features/railways/terrainTiles";
-import { joinAtFreeEnds } from "../features/railways/trackEnds";
+import { freeTrackEnds, joinAtFreeEnds } from "../features/railways/trackEnds";
+import {
+  mergeAtFreeEnds,
+  mergeLengthM,
+  mergeTurnout,
+  stationStub,
+  stubLengthM,
+  withoutMerges,
+} from "../features/railways/merges";
 import { addCrossoverBetween, crossoverBetween, type LadderStep } from "../features/railways/crossoverLink";
 import {
   lineKey,
@@ -92,7 +100,10 @@ import { vehiclesOffFrom, type PreferencesDoc } from "../workspace/preferences";
 
 /** One end of a track an agent draws: a station (the end facing the track), or a point on the map. */
 export type TrackEndAsk =
-  { station: number; station_tracks?: number[] } | { lonlat: LonLat } | { switch: number; leg?: number };
+  | { station: number; station_tracks?: number[] }
+  | { lonlat: LonLat }
+  | { switch: number; leg?: number }
+  | { track: number; end: "start" | "end"; line?: 0 | 1 };
 
 /** The properties of a track an agent may set. */
 export interface TrackProps {
@@ -769,8 +780,27 @@ export async function railwayChange(
             );
           return { type: "switch", switch: end.switch, leg: end.leg ?? 0 };
         };
+        // A drawn track's free end, or one line of a double track's end (Homlo, 17 and 18 Dec 2026).
+        const ends = freeTrackEnds(doc, view);
+        const trackEndOf = (end: { track: number; end: "start" | "end"; line?: 0 | 1 }) => {
+          const t = track(end.track);
+          if (end.line !== undefined && t.tracks !== 2)
+            throw new Error(`line: track ${end.track} is a single track, with no lines to choose from`);
+          const te = ends.find((x) => x.track === end.track && x.end === end.end && x.line === end.line);
+          if (!te)
+            throw new Error(
+              `the ${end.end} of track ${end.track} is not a free end: it is joined to a station or switch`,
+            );
+          if (end.line !== undefined && tracks !== 1)
+            throw new Error("a track on one line of a double track's end is a single track: give tracks 1");
+          return te;
+        };
         const posOf = (end: TrackEndAsk): [number, number] => {
           if ("lonlat" in end) return local(end.lonlat);
+          if ("track" in end) {
+            const te = trackEndOf(end);
+            return [te.x, te.y];
+          }
           if ("switch" in end) {
             const c = connLocal(switchAnchor(end));
             if (!c) throw new Error(`switch ${end.switch} has no leg ${end.leg ?? 0} to join`);
@@ -818,13 +848,85 @@ export async function railwayChange(
           };
           return fit.reduce((a, b) => (d(b) < d(a) ? b : a)).anchor;
         };
+        /** The merge leg of a stub out of two station tracks, added to the drawing. */
+        const stubAt = (
+          s: { id: number; name: string },
+          wanted: number[],
+          toward: [number, number],
+        ): Anchor => {
+          const want = [...wanted].sort((a, b) => a - b).map((n) => n - 1);
+          const pick = (k: number[]) =>
+            conns
+              .filter(
+                (c) =>
+                  c.anchor.type === "station" &&
+                  c.anchor.station === s.id &&
+                  [...c.anchor.tracks].sort((a, b) => a - b).join(",") === k.join(","),
+              )
+              .map((c) => ({
+                c,
+                d: Math.hypot(local(c.lonlat)[0] - toward[0], local(c.lonlat)[1] - toward[1]),
+              }))
+              .sort((a, b) => a.d - b.d)[0]?.c;
+          const two = pick(want);
+          if (!two || two.anchor.type !== "station")
+            throw new Error(
+              `station ${s.id} ${s.name} has no pair of adjacent station tracks ${wanted.join(" and ")} to join`,
+            );
+          const a = two.anchor;
+          const at = (k: number) =>
+            conns.find(
+              (c) =>
+                c.anchor.type === "station" &&
+                c.anchor.station === a.station &&
+                c.anchor.end === a.end &&
+                c.anchor.tracks.length === 1 &&
+                c.anchor.tracks[0] === k,
+            );
+          const [c0, c1] = [at(want[0]!), at(want[1]!)];
+          const m = view.modes[two.mode]?.params ?? view.params;
+          const element = m.default_turnout || view.params.default_turnout;
+          const option = (view.modes[two.mode]?.turnouts ?? view.turnouts).find((o) => o.id === element);
+          const stationE =
+            c0 && c1
+              ? Math.hypot(
+                  local(c0.lonlat)[0] - local(c1.lonlat)[0],
+                  local(c0.lonlat)[1] - local(c1.lonlat)[1],
+                )
+              : m.track_centre_m;
+          const length = stubLengthM(
+            stationE,
+            m.track_centre_m,
+            m.min_radius_m,
+            mergeLengthM(option, m.track_centre_m),
+          );
+          const lc = connLocal(a);
+          if (!lc || !element)
+            throw new Error(`station ${s.id} ${s.name}: its station tracks could not be placed`);
+          const [d, leg] = stationStub(
+            doc,
+            { anchor: a, ...lc },
+            length,
+            { level: two.level, power: ask.power ?? "auto", use: ask.use ?? "running" },
+            element,
+          );
+          doc = d;
+          return leg;
+        };
         const anchorAt = (end: TrackEndAsk, toward: [number, number], not: Anchor | null): Anchor => {
           if ("lonlat" in end) {
             const [x, y] = local(end.lonlat);
             return { type: "free", x, y, level };
           }
           if ("switch" in end) return switchAnchor(end);
+          if ("track" in end) {
+            const te = trackEndOf(end);
+            return { type: "free", x: te.x, y: te.y, level: te.level };
+          }
           const s = station(end.station);
+          // A single track onto two station tracks: a short double track out of the station merges into it
+          // (Homlo, 18 Dec 2026).
+          if (end.station_tracks?.length === 2 && tracks === 1) return stubAt(s, end.station_tracks, toward);
           if (end.station_tracks) return chosenTracks(s, end.station_tracks, toward, not);
           const hits = conns
             .filter(
@@ -869,7 +971,8 @@ export async function railwayChange(
           anchorAt: (a) => connLocal(a)?.p ?? null,
           radiusM: view.params.recommended_radius_m,
         });
-        doc = d2;
+        // Onto an end with the other number of tracks: the two meet in a merge.
+        doc = mergeAtFreeEnds(d2, id, (x) => mergeTurnout(view, x, d2));
         made = id;
         break;
       }
@@ -923,6 +1026,8 @@ export async function railwayChange(
           }
           return fit.anchor;
         };
+        // A single track has nothing to merge: its merges go, the tracks from their legs ending where they were.
+        if (ask.tracks === 1 && old.tracks === 2) doc = withoutMerges(doc, ask.track);
         const start = rejoin(old.start, ask.start_station_tracks, "start");
         const finish = rejoin(old.end, ask.end_station_tracks, "end");
         doc = update(doc, "tracks", ask.track, (t) => ({
@@ -1071,8 +1176,18 @@ export async function railwayChange(
         break;
       }
       case "change_switch": {
-        if (!doc.switches.some((w) => w.id === ask.switch))
-          throw new Error(`the railway has no switch ${ask.switch}`);
+        const sw = doc.switches.find((w) => w.id === ask.switch);
+        if (!sw) throw new Error(`the railway has no switch ${ask.switch}`);
+        if (
+          sw.kind === "merge" &&
+          (ask.side !== undefined ||
+            ask.direction !== undefined ||
+            ask.flip !== undefined ||
+            ask.along_m !== undefined)
+        )
+          throw new Error(
+            "a merge sits at its double track's end, where its single track carries on: only its element and note change",
+          );
         doc = update(doc, "switches", ask.switch, (w) => ({
           ...w,
           ...(ask.element !== undefined ? { element: ask.element } : {}),
