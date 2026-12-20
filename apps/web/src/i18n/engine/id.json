@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: dibangun dengan {built} karena dua penyeberangan rel berturut-turut dengan {chosen} tidak muat pada rel lurus di sini.",
   "rail.switch.crossover_needs_double": "Penyeberangan rel menyambungkan dua rel dari satu rel ganda.",
   "rail.switch.crossover_on_curve": "{name} berada di lengkung berjari-jari {radius}, lebih tajam dari {limit} yang seharusnya untuk penyeberangan rel di lengkung. Penyeberangan rel katalog mewakilinya; pindahkan ke lengkung yang lebih landai atau periksa sesuai aturan nasional.",
+  "rail.switch.merge_end_joined": "{name} berada di ujung jalur ganda yang tersambung ke stasiun atau wesel, dan akan memutus jalurnya. Penggabungan ditempatkan di ujung bebas jalur ganda, tempat jalur tunggal berlanjut.",
   "rail.switch.merge_leg_free": "Tidak ada jalur yang berlanjut dari {name}: kereta yang melewatinya berakhir di jalan buntu.",
   "rail.switch.merge_needs_double": "Penggabungan menyatukan dua jalur dari jalur ganda menjadi satu jalur.",
   "rail.switch.merge_no_room": "Penggabungan ke jalur tunggal memerlukan {need} jalur ganda; jalur ganda ini panjangnya {have}.",

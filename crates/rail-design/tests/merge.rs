@@ -4,7 +4,7 @@
 use rail_design::design::{build, Design};
 use rail_design::geom::P2;
 use rail_design::issue::Severity;
-use rail_design::model::{Anchor, Level, Network, Pi, Switch, SwitchKind, Track};
+use rail_design::model::{Anchor, Level, Network, Pi, Station, Switch, SwitchKind, Track};
 use rail_design::switch::merge_length;
 use rail_design::topology::topology;
 use rail_design::{defaults, RailMode};
@@ -259,4 +259,64 @@ fn a_merge_round_trips_in_the_drawing() {
     assert_eq!(json["kind"], "merge");
     let back: Switch = serde_json::from_value(json).unwrap();
     assert_eq!(back, net.switches[0]);
+}
+
+/// A terminus at (0, 0) whose double track runs out to (1000, 0), with a merge facing `direction`.
+fn terminus(direction: i8) -> Network {
+    let p = defaults().mode(MODE).clone();
+    let mut net = Network::new(MODE, [7.0, 50.9]);
+    net.stations.push(Station {
+        id: 1,
+        name: "st1".into(),
+        x: 0.0,
+        y: 0.0,
+        rotation_deg: 0.0,
+        level: Level::Street,
+        side_platforms: 2,
+        island_platforms: 0,
+        platform_length_m: p.platform_length_m,
+        mode: None,
+    });
+    let station = Anchor::Station {
+        station: 1,
+        end: 1,
+        tracks: vec![0, 1],
+    };
+    net.tracks.push(track(1, station, free(1000.0, 0.0), 2));
+    net.switches.push(merge(3, 1, direction));
+    net.tracks.push(track(
+        2,
+        Anchor::Switch { switch: 3, leg: 0 },
+        free(1500.0, 0.0),
+        1,
+    ));
+    net
+}
+
+#[test]
+fn trains_turn_back_at_a_terminus_through_the_merge_its_double_track_runs_into() {
+    let dz = build(&terminus(1), None);
+    // No crossover is needed on the approach: the merge leads both station tracks into one.
+    assert!(errors(&dz).is_empty(), "{:?}", dz.issues);
+    // A train leaves on the track it came in on, so both lines up to the merge run both ways.
+    let t = topology(&dz);
+    let lines: Vec<_> = t
+        .sections
+        .iter()
+        .filter(|s| s.source.kind == "track" && s.source.id == 1)
+        .collect();
+    assert!(!lines.is_empty());
+    for s in lines {
+        assert_eq!(s.running, "both", "{:?}", s.source);
+    }
+}
+
+#[test]
+fn a_merge_facing_an_end_joined_to_a_station_would_cut_it_off() {
+    let dz = build(&terminus(-1), None);
+    assert!(
+        errors(&dz).contains(&"rail.switch.merge_end_joined".to_string()),
+        "{:?}",
+        dz.issues
+    );
 }

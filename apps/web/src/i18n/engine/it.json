@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: realizzato con {built} perché qui due comunicazioni consecutive con {chosen} non entrano nel binario rettilineo.",
   "rail.switch.crossover_needs_double": "Le comunicazioni collegano i due binari di un doppio binario.",
   "rail.switch.crossover_on_curve": "{name} si trova su una curva di {radius}, più stretta dei {limit} che una comunicazione in curva dovrebbe avere. La comunicazione del catalogo la rappresenta; spostarla in una curva più ampia o verificarla secondo le norme nazionali.",
+  "rail.switch.merge_end_joined": "{name} si trova a un'estremità del doppio binario collegata a una stazione o a uno scambio, di cui taglierebbe i binari. Una confluenza va a un'estremità libera del doppio binario, dove prosegue il binario unico.",
   "rail.switch.merge_leg_free": "Nessun binario prosegue da {name}: i treni che lo attraversano finiscono in un vicolo cieco.",
   "rail.switch.merge_needs_double": "Una confluenza unisce i due binari di un doppio binario in uno solo.",
   "rail.switch.merge_no_room": "Una confluenza su binario unico richiede {need} di doppio binario; questo doppio binario è lungo {have}.",

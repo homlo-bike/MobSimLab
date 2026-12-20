@@ -19,7 +19,7 @@
 use crate::design::{CrossingKind, Design};
 use crate::geom::{nearest, simplify, slice, with_headings, BBox, Sample, P2};
 use crate::issue::Severity;
-use crate::model::{Level, StorageRole, TrackUse};
+use crate::model::{Anchor, Level, Network, StorageRole, TrackUse};
 use crate::params::RailMode;
 use serde::Serialize;
 use std::collections::{BTreeMap, HashMap};
@@ -519,12 +519,29 @@ pub struct DepotGroup {
 /// Purpose: which way trains run on a section in normal working ([`Section::running`]).
 /// Inputs: the section and the document track it is a line of (none for station tracks and
 /// switch legs). Output: `up`, `down` or `both`.
-fn running_of(s: &Seg, doc: Option<&crate::model::Track>) -> &'static str {
+fn running_of(s: &Seg, doc: Option<&crate::model::Track>, net: &Network) -> &'static str {
     use crate::model::Direction;
     let Some(t) = doc.filter(|t| s.source.kind == "track" && t.usage == TrackUse::Running) else {
         return "both";
     };
     let li = s.source.index;
+    // A double track from a station that merges into one track at its other end: trains that turn
+    // back at the station leave on the track they came in on, so both tracks are run both ways.
+    if t.tracks == 2 {
+        let from_station = |end: u8| {
+            let a = if end == 0 {
+                Some(&t.start)
+            } else {
+                t.end.as_ref()
+            };
+            matches!(a, Some(Anchor::Station { .. }))
+        };
+        if (0..2u8)
+            .any(|end| from_station(end) && crate::design::merge_at(net, t.id, 1 - end).is_some())
+        {
+            return "both";
+        }
+    }
     // A single-track stretch of a double track is run both ways (B091).
     if t.tracks == 2
         && s.span.is_some_and(|[a, b]| {
@@ -1148,7 +1165,7 @@ pub fn topology(dz: &Design) -> Topology {
             storage_role: doc
                 .filter(|t| t.usage == TrackUse::Storage)
                 .and_then(|t| t.storage_role),
-            running: running_of(s, doc),
+            running: running_of(s, doc, net),
             power,
             train_protection: p.signalling_system.clone(),
             levels,

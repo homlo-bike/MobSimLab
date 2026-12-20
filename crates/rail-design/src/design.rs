@@ -871,28 +871,6 @@ fn build_used(
             }
         }
     }
-    // The right line is not built along a single-track stretch, from the crossover that leads it
-    // onto the left line to the one that leads it off again (B091).
-    for g in tracks.iter_mut() {
-        let Some(t) = net.tracks.iter().find(|t| t.id == g.id) else {
-            continue;
-        };
-        for k in 0..t.single.len() {
-            let (a, b) = narrowing_ids(t.id, k);
-            let on = switches.iter().find(|x| x.id == a);
-            let off = switches.iter().find(|x| x.id == b);
-            if let (Some(on), Some(off)) = (on, off) {
-                g.dropped.push([on.s0, off.s1]);
-            }
-        }
-        // Neither line is built over a merge: its two legs take their place.
-        for sw in switches
-            .iter()
-            .filter(|x| x.track == g.id && x.kind == SwitchKind::Merge)
-        {
-            g.merged.push([sw.s0, sw.s1]);
-        }
-    }
     // A ramp from a track's ends should not run through switches on the track: fit those tracks
     // again with the switches kept clear (their line stays the same, so the switches still fit).
     for g in tracks.iter_mut() {
@@ -935,6 +913,29 @@ fn build_used(
         });
         if again.centre.len() == g.centre.len() {
             *g = again;
+        }
+    }
+    // The right line is not built along a single-track stretch, from the crossover that leads it
+    // onto the left line to the one that leads it off again (B091). Noted after the refit above,
+    // which builds a track's geometry anew.
+    for g in tracks.iter_mut() {
+        let Some(t) = net.tracks.iter().find(|t| t.id == g.id) else {
+            continue;
+        };
+        for k in 0..t.single.len() {
+            let (a, b) = narrowing_ids(t.id, k);
+            let on = switches.iter().find(|x| x.id == a);
+            let off = switches.iter().find(|x| x.id == b);
+            if let (Some(on), Some(off)) = (on, off) {
+                g.dropped.push([on.s0, off.s1]);
+            }
+        }
+        // Neither line is built over a merge: its two legs take their place.
+        for sw in switches
+            .iter()
+            .filter(|x| x.track == g.id && x.kind == SwitchKind::Merge)
+        {
+            g.merged.push([sw.s0, sw.s1]);
         }
     }
     let train_length = net
@@ -1965,6 +1966,28 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
                 ));
                 continue;
             }
+            // The end it faces is joined: the lines it takes over led to a station or a switch,
+            // which lose their connection.
+            let joined = net
+                .switches
+                .iter()
+                .find(|w| w.id == sw.id)
+                .zip(net.tracks.iter().find(|t| t.id == sw.track))
+                .and_then(|(w, t)| {
+                    if w.direction >= 0 {
+                        t.end.as_ref()
+                    } else {
+                        Some(&t.start)
+                    }
+                })
+                .is_some_and(|a| !matches!(a, Anchor::Free { .. }));
+            if joined {
+                iss.push(Issue::error(
+                    msg!("rail.switch.merge_end_joined", name = name),
+                    at,
+                    sw.id,
+                ));
+            }
             // Nothing carries on from its leg: trains run into a dead end.
             let used = net.tracks.iter().any(|t| {
                 [Some(&t.start), t.end.as_ref()]
@@ -2395,15 +2418,22 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
             if !here.is_empty() || other.is_empty() {
                 continue;
             }
-            // A merge leads both station tracks into one track, so trains turn back without
-            // changing track, as through a crossover.
+            // A merge at the far end of a double track out of the station leads both station
+            // tracks into one track: trains turn back on the track they came in on, which is run
+            // both ways up to the merge, so it serves as a crossover does.
+            let merges = |id: &u32| {
+                net.tracks.iter().find(|t| t.id == *id).is_some_and(|t| {
+                    let far = u8::from(matches!(
+                        t.start,
+                        Anchor::Station { station, end, .. } if station == st.id && end == 1 - e
+                    ));
+                    merge_at(&net, t.id, far).is_some()
+                })
+            };
             let has_crossover = dz.switches.iter().any(|s| {
                 other.contains(&s.track)
-                    && matches!(
-                        s.kind,
-                        SwitchKind::Crossover | SwitchKind::Scissors | SwitchKind::Merge
-                    )
-            });
+                    && matches!(s.kind, SwitchKind::Crossover | SwitchKind::Scissors)
+            }) || other.iter().any(merges);
             let double = other
                 .iter()
                 .any(|id| dz.track(*id).is_some_and(|g| g.ntracks == 2));

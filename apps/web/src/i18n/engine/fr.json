@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch} : construit avec {built}, car deux communications successives avec {chosen} ne tiennent pas sur la voie en alignement à cet endroit.",
   "rail.switch.crossover_needs_double": "Les communications relient les deux voies d'une double voie.",
   "rail.switch.crossover_on_curve": "{name} est posé sur une courbe de {radius}, plus serrée que les {limit} qu'une communication en courbe devrait avoir. La communication du catalogue la représente ; la déplacer dans une courbe plus large ou la vérifier selon les règles nationales.",
+  "rail.switch.merge_end_joined": "{name} se trouve à une extrémité de la double voie reliée à une gare ou à un appareil de voie, dont elle couperait les voies. Une jonction se place à une extrémité libre de la double voie, là où la voie unique continue.",
   "rail.switch.merge_leg_free": "Aucune voie ne continue après {name} : les trains qui le traversent aboutissent à une impasse.",
   "rail.switch.merge_needs_double": "Une jonction réunit les deux voies d'une double voie en une seule.",
   "rail.switch.merge_no_room": "Une jonction vers une voie unique demande {need} de double voie ; cette double voie mesure {have}.",

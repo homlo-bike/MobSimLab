@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}：ここの直線区間には {chosen} の渡り線 2 組を続けて配置できないため、{built} で構築しました。",
   "rail.switch.crossover_needs_double": "渡り線は複線の 2 本の線路をつなぐものです。",
   "rail.switch.crossover_on_curve": "{name} は半径 {radius} の曲線上にあり、曲線内の渡り線に望ましい {limit} より急です。カタログの渡り線で代表しています。より緩い曲線へ移すか、国の基準で確認してください。",
+  "rail.switch.merge_end_joined": "{name}は駅または分岐器に接続された複線の端にあり、それらの線路を切り離してしまいます。合流は、単線が続く複線の空いている端に置きます。",
   "rail.switch.merge_leg_free": "{name}から先に続く線路がありません。通過する列車は行き止まりになります。",
   "rail.switch.merge_needs_double": "合流は複線の2本の線路を1本にまとめます。",
   "rail.switch.merge_no_room": "単線への合流には{need}の複線が必要ですが、この複線は{have}です。",

@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: gebouwd met {built} omdat twee overloopwissels achter elkaar met {chosen} hier niet op het rechte spoor passen.",
   "rail.switch.crossover_needs_double": "Overloopwissels verbinden de twee sporen van een dubbelspoor.",
   "rail.switch.crossover_on_curve": "{name} ligt in een boog van {radius}, krapper dan de {limit} die een overloopwissel in een boog zou moeten hebben. De overloopwissel uit de catalogus staat ervoor; verplaats hem naar een ruimere boog of controleer hem volgens de nationale regels.",
+  "rail.switch.merge_end_joined": "{name} ligt aan een einde van het dubbelspoor dat aansluit op een station of een wissel, waarvan het de sporen zou afsnijden. Een samenvoeging hoort aan een vrij einde van het dubbelspoor, waar het enkelspoor verder loopt.",
   "rail.switch.merge_leg_free": "Vanaf {name} loopt geen spoor verder: treinen die erdoor rijden, komen op een doodlopend spoor.",
   "rail.switch.merge_needs_double": "Een samenvoeging voegt de twee sporen van dubbelspoor samen tot één spoor.",
   "rail.switch.merge_no_room": "Een samenvoeging naar enkelspoor heeft {need} dubbelspoor nodig; dit dubbelspoor is {have} lang.",

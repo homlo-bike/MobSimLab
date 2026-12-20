@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: a kọ́ ọ pẹ̀lú {built} nítorí ìkọjá-ọ̀nà méjì tó tẹ̀lé ara wọn pẹ̀lú {chosen} kò wọ̀ sórí ojú irin títọ́ níbí.",
   "rail.switch.crossover_needs_double": "Ìkọjá-ọ̀nà ń so ojú irin méjèèjì ti ojú irin méjì pọ̀.",
   "rail.switch.crossover_on_curve": "{name} wà lórí títẹ̀ tó ní radius {radius}, tó há ju {limit} tí ìkọjá-ọ̀nà lórí títẹ̀ yẹ kó ní lọ. Ìkọjá-ọ̀nà inú àkójọ dúró fún un; gbé e lọ sí títẹ̀ tó gbòòrò síi tàbí ṣàyẹ̀wò rẹ̀ gẹ́gẹ́ bí òfin orílẹ̀-èdè.",
+  "rail.switch.merge_end_joined": "{name} wà ní òpin ojú irin oníméjì tí a so mọ́ ibùdó tàbí ìyípadà ọ̀nà, yóò sì gé ọ̀nà wọn kúrò. Ìdàpọ̀ máa ń wà ní òpin ojú irin oníméjì tí ó ṣófo, níbi tí ọ̀nà kan ti ń bá a lọ.",
   "rail.switch.merge_leg_free": "Kò sí ọ̀nà ojú irin tí ó ń bá a lọ láti {name}: àwọn ọkọ̀ ojú irin tí ó ń kọjá níbẹ̀ máa ń dé ọ̀nà tí ó dí.",
   "rail.switch.merge_needs_double": "Ìdàpọ̀ máa ń so ọ̀nà méjì ti ojú irin oníméjì pọ̀ di ọ̀nà kan.",
   "rail.switch.merge_no_room": "Ìdàpọ̀ sí ọ̀nà kan nílò {need} ti ojú irin oníméjì; ojú irin oníméjì yìí gùn ní {have}.",

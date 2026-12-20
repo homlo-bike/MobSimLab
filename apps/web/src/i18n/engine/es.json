@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: construido con {built} porque dos escapes seguidos con {chosen} no caben aquí en la vía recta.",
   "rail.switch.crossover_needs_double": "Los escapes unen las dos vías de una vía doble.",
   "rail.switch.crossover_on_curve": "{name} está en una curva de {radius}, más cerrada que los {limit} que debería tener un escape en curva. El escape del catálogo lo representa; muévalo a una curva más amplia o compruébelo según las normas nacionales.",
+  "rail.switch.merge_end_joined": "{name} está en un extremo de la vía doble unido a una estación o a un desvío, cuyas vías cortaría. Una unión va en un extremo libre de la vía doble, donde continúa la vía única.",
   "rail.switch.merge_leg_free": "Ninguna vía continúa desde {name}: los trenes que lo atraviesan acaban en un callejón sin salida.",
   "rail.switch.merge_needs_double": "Una unión junta las dos vías de una vía doble en una sola.",
   "rail.switch.merge_no_room": "Una unión a vía única necesita {need} de vía doble; esta vía doble mide {have}.",

@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: e wuru ya na {built} n'ihi na ngafe abụọ n'usoro nwere {chosen} adabaghị n'ụzọ ígwè kwụ ọtọ ebe a.",
   "rail.switch.crossover_needs_double": "Ngafe na-ejikọ ụzọ ígwè abụọ nke ụzọ ígwè abụọ.",
   "rail.switch.crossover_on_curve": "{name} dị n'ọkpụkpụ nwere radius {radius}, nke dị warara karịa {limit} ngafe n'ọkpụkpụ kwesịrị inwe. Ngafe katalọgụ na-anọchi anya ya; bugharịa ya gaa n'ọkpụkpụ sara mbara ma ọ bụ lelee ya dịka iwu mba si dị.",
+  "rail.switch.merge_end_joined": "{name} dị na njedebe ụzọ abụọ ejikọtara na ọdụ ma ọ bụ swiich, ọ ga-ebipụ ụzọ ha. A na-etinye njikọ na njedebe efu nke ụzọ abụọ, ebe otu ụzọ na-aga n'ihu.",
   "rail.switch.merge_leg_free": "Ọ dịghị ụzọ ụgbọ oloko na-aga n'ihu site na {name}: ụgbọ oloko na-agafe na ya na-erute ụzọ mechiri emechi.",
   "rail.switch.merge_needs_double": "Njikọ na-ejikọ ụzọ abụọ nke ụzọ ụgbọ oloko abụọ ka ọ bụrụ otu ụzọ.",
   "rail.switch.merge_no_room": "Njikọ gaa n'otu ụzọ chọrọ {need} nke ụzọ abụọ; ụzọ abụọ a dị {have} n'ogologo.",

@@ -558,6 +558,7 @@
   "rail.switch.built_with_scissors": "{switch}: kwakhiwe nge-{built} ngoba ama-crossover amabili alandelanayo ane-{chosen} awangeni kujantshi oqondile lapha.",
   "rail.switch.crossover_needs_double": "Ama-crossover ahlanganisa ujantshi ababili bukajantshi ophindwe kabili.",
   "rail.switch.crossover_on_curve": "{name} isejikeni elinerediyasi engu-{radius}, elincane kune-{limit} okufanele kube nayo i-crossover esejikeni. I-crossover yekhathalogu iyayimela; yihambise ejikeni elibanzi noma uyihlole ngokwemithetho kazwelonke.",
+  "rail.switch.merge_end_joined": "I-{name} isekugcineni komzila ophindiwe oxhunywe esiteshini noma kuswishi, futhi ingasika ojantshi bakho. Ukuhlanganisa kubekwa ekugcineni okukhululekile komzila ophindiwe, lapho ujantshi owodwa uqhubeka khona.",
   "rail.switch.merge_leg_free": "Akukho ujantshi oqhubekayo usuka ku-{name}: izitimela ezidlula kuwo zifika endleleni evaliwe.",
   "rail.switch.merge_needs_double": "Ukuhlanganisa kuhlanganisa ojantshi ababili bomzila ophindiwe kube ujantshi owodwa.",
   "rail.switch.merge_no_room": "Ukuhlanganisa kube ujantshi owodwa kudinga {need} womzila ophindiwe; lo mzila ophindiwe ungu-{have} ubude.",
