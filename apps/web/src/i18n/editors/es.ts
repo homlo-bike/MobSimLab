@@ -554,6 +554,8 @@ export const editorsEs = {
   "rail.edit.splitDone":
     "Vía {a} dividida en dos: la parte tras la división es la vía {b}. Los trenes siguen pasando.",
   "rail.edit.splitMoved": "Dividida a {m} m del clic, en el tramo recto y llano más cercano.",
+  "rail.say.mergeNoRoom":
+    "Una vía doble necesita aquí unos {need} m de vía recta antes del lado de la vía única para unirse a ella. Añada un punto más atrás o termine más lejos.",
   "rail.say.sideTurnout":
     "La vía termina en la vía {track} con un nuevo desvío. Selecciona el desvío para cambiarlo.",
   "rail.edit.joinDone": "Vías {a} y {b} unidas en la vía {a}.",

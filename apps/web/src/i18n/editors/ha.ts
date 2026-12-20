@@ -543,6 +543,8 @@ export const editorsHa = {
   "rail.edit.splitDone":
     "An raba layi {a} gida biyu: ɓangaren bayan rabuwa shi ne layi {b}. Jiragen ƙasa har yanzu suna wucewa.",
   "rail.edit.splitMoved": "An raba a mita {m} daga dannawa, a mafi kusa sashe madaidaici kuma mai daidai.",
+  "rail.say.mergeNoRoom":
+    "Layin dogo biyu a nan yana buƙatar kusan m {need} na layi madaidaici kafin gefen layi ɗaya don haɗewa da shi. Ƙara wuri a baya sosai, ko ka ƙare a nesa.",
   "rail.say.sideTurnout":
     "Hanyar ta ƙare a kan hanya {track} ta sabon makunnin hanya. Zaɓi makunnin don canza shi.",
   "rail.edit.joinDone": "An haɗa layi {a} da {b} su zama layi {a}.",

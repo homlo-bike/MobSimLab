@@ -526,6 +526,8 @@ export const editorsVi = {
   "rail.edit.splitDone":
     "Đã tách đường ray {a} làm hai: phần sau chỗ tách là đường ray {b}. Tàu vẫn chạy qua được.",
   "rail.edit.splitMoved": "Đã tách cách chỗ nhấp {m} m, tại đoạn thẳng và bằng gần nhất.",
+  "rail.say.mergeNoRoom":
+    "Đường đôi ở đây cần khoảng {need} m đường thẳng trước cạnh đường đơn để nhập vào. Thêm một điểm lùi xa hơn, hoặc kết thúc xa hơn.",
   "rail.say.sideTurnout": "Đường ray kết thúc trên đường ray {track} bằng một ghi mới. Chọn ghi để thay đổi.",
   "rail.edit.joinDone": "Đã nối đường ray {a} và {b} thành đường ray {a}.",
   "rail.edit.singlesDone": "Đường ray {a} giờ là hai đường đơn, {a} và {b}, có thể dời xa nhau.",

@@ -4,7 +4,7 @@
  * the track (switches, the planner's signals, single-track stretches, accepted findings, yards, vertical profile)
  * with it. A split leaves two free ends on one point; the engine treats such ends as running through.
  */
-import { mergeEnds } from "./merges";
+import { mergedEnd, mergeEnds } from "./merges";
 import { nextId } from "./doc";
 import type {
   AcceptedFinding,
@@ -250,7 +250,16 @@ export function splitTrack(
   const out: Network = {
     ...doc,
     tracks: replaceTrack(doc, id, [first, second]),
-    switches: doc.switches.map((w) => (w.track === id && w.s > s ? { ...w, track: newId, s: w.s - s } : w)),
+    // A merge sits at an end, not at a chainage: one at the track's end goes with the part that keeps it.
+    switches: doc.switches.map((w) =>
+      w.kind === "merge"
+        ? w.track === id && w.direction >= 0
+          ? { ...w, track: newId }
+          : w
+        : w.track === id && w.s > s
+          ? { ...w, track: newId, s: w.s - s }
+          : w,
+    ),
     ...(doc.signals ? { signals: doc.signals.map((g): Signal => ({ ...g, at: after(g.at) })) } : {}),
     ...(doc.signals_removed
       ? { signals_removed: doc.signals_removed.map((k): SignalKey => ({ ...k, at: after(k.at) })) }
@@ -305,9 +314,14 @@ export interface FreeEnd {
 
 /** Purpose: the free ends of the document's tracks. */
 export function freeEnds(doc: Network): FreeEnd[] {
+  // An end a merge takes is no free end (its single track carries on there).
   return doc.tracks.flatMap((t): FreeEnd[] => [
-    ...(t.start.type === "free" ? [{ track: t.id, end: 0 as const, at: [t.start.x, t.start.y] as XY }] : []),
-    ...(t.end?.type === "free" ? [{ track: t.id, end: 1 as const, at: [t.end.x, t.end.y] as XY }] : []),
+    ...(t.start.type === "free" && !mergedEnd(doc, t.id, 0)
+      ? [{ track: t.id, end: 0 as const, at: [t.start.x, t.start.y] as XY }]
+      : []),
+    ...(t.end?.type === "free" && !mergedEnd(doc, t.id, 1)
+      ? [{ track: t.id, end: 1 as const, at: [t.end.x, t.end.y] as XY }]
+      : []),
   ]);
 }
 
@@ -671,6 +685,8 @@ export function joinSelected(
   let d = doc;
   let v = view;
   let error: TrackEditError = "rail.edit.joinNoEnds";
+  // The one track selected, as the joins below renumber it.
+  let alone = ids.length === 1 ? ids[0]! : null;
   const merged = new Set<number>();
   // Join pair by pair until no two of the tracks meet end to end any more.
   for (let more = true; more;) {
@@ -696,6 +712,7 @@ export function joinSelected(
           ),
       };
       d = r.doc;
+      if (alone === b) alone = a;
       set.delete(b);
       merged.delete(b);
       merged.add(a);
@@ -705,7 +722,6 @@ export function joinSelected(
   }
   // A double and a single track whose ends meet: the two tracks flow into one in a merge on the double track's
   // centre axis (Homlo, 20 Dec 2026). With one track selected, with the tracks that meet its ends.
-  const alone = ids.length === 1 ? ids[0]! : null;
   const ends = freeEnds(d);
   for (const a of ends)
     for (const b of ends) {

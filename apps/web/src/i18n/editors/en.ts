@@ -562,6 +562,8 @@ export const editorsEn = {
   "rail.edit.splitDone":
     "Track {a} split in two: the part after the split is track {b}. Trains still run through.",
   "rail.edit.splitMoved": "Split {m} m from the click, on the nearest straight, level stretch.",
+  "rail.say.mergeNoRoom":
+    "A double track needs about {need} m of straight track before a single track's side to merge into it here. Add a point further back, or end it further away.",
   "rail.say.sideTurnout":
     "The track ends on track {track} by a new turnout. Select the turnout to change it.",
   "rail.edit.joinDone": "Tracks {a} and {b} joined into track {a}.",

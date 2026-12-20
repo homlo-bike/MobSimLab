@@ -557,6 +557,8 @@ export const editorsIt = {
   "rail.edit.splitDone":
     "Binario {a} diviso in due: la parte dopo la divisione è il binario {b}. I treni continuano a passare.",
   "rail.edit.splitMoved": "Divisa a {m} m dal clic, sul tratto rettilineo e in piano più vicino.",
+  "rail.say.mergeNoRoom":
+    "Un doppio binario ha bisogno qui di circa {need} m di binario dritto prima del lato del binario unico per confluirvi. Aggiungi un punto più indietro o termina più lontano.",
   "rail.say.sideTurnout":
     "Il binario termina sul binario {track} con un nuovo deviatoio. Seleziona il deviatoio per modificarlo.",
   "rail.edit.joinDone": "Binari {a} e {b} uniti nel binario {a}.",

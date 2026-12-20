@@ -9,7 +9,7 @@ import {
   stubLengthM,
   withoutMerges,
 } from "../src/features/railways/merges";
-import { joinSelected, type EditView } from "../src/features/railways/trackEdit";
+import { freeEnds, joinSelected, type EditView } from "../src/features/railways/trackEdit";
 import type { Network, Track } from "../src/features/railways/types";
 
 /** A track between two free points. */
@@ -131,5 +131,23 @@ describe("merging a double track into a single track (Homlo, 18 and 20 Dec 2026)
     const w = mergeAt(d, 20, "end")!;
     expect(w.id).toBe(21);
     expect(leg).toEqual({ type: "switch", switch: 21, leg: 0 });
+  });
+
+  it("no longer offers a merged end as a free end to snap to or join", () => {
+    const d: Network = {
+      ...base,
+      tracks: [track(base, 1, [0, 0], [1000, 0], 2), track(base, 2, [1000, 0], [1500, 0], 1)],
+    };
+    const merged = mergeAtFreeEnds(d, 2, turnout);
+    expect(freeEnds(merged).map((e) => [e.track, e.end])).toEqual([
+      [1, 0],
+      [2, 1],
+    ]);
+    // A third, single track drawn to the merged end gets no second merge there.
+    const third: Network = {
+      ...merged,
+      tracks: [...merged.tracks, track(base, 3, [1000, 0], [1000, 400], 1)],
+    };
+    expect(mergeAtFreeEnds(third, 3, turnout).switches).toHaveLength(1);
   });
 });

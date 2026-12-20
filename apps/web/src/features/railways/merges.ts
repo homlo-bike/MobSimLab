@@ -26,6 +26,17 @@ const freeAt = (t: Track, e: End) => {
   return a && a.type === "free" ? a : null;
 };
 
+/**
+ * Purpose: whether a track's end is taken by a merge: its single track carries on there, so it is no free end to
+ * snap to or join, though its anchor stays a free point.
+ */
+export function mergedEnd(doc: Network, track: number, end: End | 0 | 1): boolean {
+  const e = end === 0 ? "start" : end === 1 ? "end" : end;
+  return doc.switches.some(
+    (w) => w.kind === "merge" && w.track === track && w.direction >= 0 === (e === "end"),
+  );
+}
+
 /** Purpose: the merge at one end of a track, if it has one. */
 export function mergeAt(doc: Network, track: number, end: End): Switch | undefined {
   return doc.switches.find(
@@ -97,12 +108,12 @@ export function mergeAtFreeEnds(doc: Network, id: number, turnoutFor: (t: Track)
   for (const mine of ["start", "end"] as const) {
     const t = d.tracks.find((x) => x.id === id);
     const a = t && freeAt(t, mine);
-    if (!t || !a) continue;
+    if (!t || !a || mergedEnd(d, t.id, mine)) continue;
     let other: { t: Track; end: End } | null = null;
     for (const o of d.tracks) {
       if (o.id === t.id || o.tracks === t.tracks) continue;
       const end = (["start", "end"] as const).find((e) => {
-        const b = freeAt(o, e);
+        const b = !mergedEnd(d, o.id, e) && freeAt(o, e);
         return b && Math.hypot(b.x - a.x, b.y - a.y) < SAME_M;
       });
       if (end) {
@@ -126,13 +137,16 @@ export function mergeAtFreeEnds(doc: Network, id: number, turnoutFor: (t: Track)
 }
 
 /**
- * Purpose: a drawing without the merges on a track (made single, so it has nothing to merge). The single tracks that
- * left their legs end freely where the merge was, at the double track's end.
+ * Purpose: a drawing without the merges on a track (made single, so it has nothing to merge), or without the one
+ * at an end (joined to a station or switch instead). The single tracks that left their legs end freely where the
+ * merge was, at the double track's end.
  * Output: the same object when the track has no merge.
  */
-export function withoutMerges(doc: Network, track: number): Network {
+export function withoutMerges(doc: Network, track: number, only?: End): Network {
   const t = doc.tracks.find((x) => x.id === track);
-  const gone = doc.switches.filter((w) => w.kind === "merge" && w.track === track);
+  const gone = doc.switches.filter(
+    (w) => w.kind === "merge" && w.track === track && (!only || w.direction >= 0 === (only === "end")),
+  );
   if (!t || !gone.length) return doc;
   const at = (w: Switch): Anchor | null => {
     const a = w.direction >= 0 ? t.end : t.start;

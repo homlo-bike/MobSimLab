@@ -5,7 +5,7 @@ import { handleElement } from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
 import { joinAtFreeEnds, type TrackEnd } from "./trackEnds";
-import { mergeAtFreeEnds, mergeTurnout } from "./merges";
+import { mergeAt, mergeAtFreeEnds, mergeTurnout, withoutMerges } from "./merges";
 import type { RailEditorEngine } from "./editorEngine";
 import type { Anchor, ConnectionView, Network, RailView, Track } from "./types";
 
@@ -129,6 +129,12 @@ export function useEditHandles({
               ? { type: "free", x: end.x, y: end.y, level: end.level }
               : { type: "free", x: at[0], y: at[1], level: draftLevel(t) };
           next = h.kind === "end" ? { ...t, end: a } : { ...t, start: a };
+          // An end joined to a station has no room for a merge: it goes, its single track ending where it was.
+          if (final && conn && mergeAt(s.doc, t.id, h.kind === "end" ? "end" : "start")) {
+            const which = h.kind === "end" ? "end" : "start";
+            setDoc((d) => d && update(withoutMerges(d, t.id, which), "tracks", t.id, () => next));
+            return;
+          }
           if (conn) next = autoLeads(next, connLocal(next.start), connLocal(conn.anchor), null, minLead);
           if (end) {
             setSel(null);

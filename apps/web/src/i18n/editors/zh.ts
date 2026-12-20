@@ -495,6 +495,8 @@ export const editorsZh = {
   "rail.hint.split": "点击线路可在该处拆分；点击两条线路首尾相接处可将其连接。",
   "rail.edit.splitDone": "线路 {a} 已拆分为两段：拆分点之后的部分为线路 {b}。列车仍可贯通运行。",
   "rail.edit.splitMoved": "已在距点击处 {m} 米、最近的平直路段处拆分。",
+  "rail.say.mergeNoRoom":
+    "复线要在此处汇合到单线，需要在单线一侧之前有约{need}米的直线复线。请在更靠后处加一个点，或在更远处结束。",
   "rail.say.sideTurnout": "该轨道通过一个新道岔接到轨道 {track}。选择该道岔可进行修改。",
   "rail.edit.joinDone": "线路 {a} 和 {b} 已连接为线路 {a}。",
   "rail.edit.singlesDone": "线路 {a} 现在是两条单线 {a} 和 {b}，可以分开移动。",

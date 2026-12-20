@@ -551,6 +551,8 @@ export const editorsUz = {
   "rail.edit.splitDone":
     "{a}-yo'l ikkiga bo'lindi: bo'linishdan keyingi qismi {b}-yo'l. Poyezdlar hamon o'tadi.",
   "rail.edit.splitMoved": "Bosilgan joydan {m} m narida, eng yaqin toʻgʻri va tekis qismda ajratildi.",
+  "rail.say.mergeNoRoom":
+    "Bu yerda bitta yo'lga qo'shilish uchun ikki yo'lli uchastkaga uning yonidan oldin taxminan {need} m to'g'ri yo'l kerak. Nuqtani orqaroqqa qo'shing yoki uzoqroqda tugating.",
   "rail.say.sideTurnout":
     "Yoʻl yangi strelka orqali {track}-yoʻlda tugaydi. Oʻzgartirish uchun strelkani tanlang.",
   "rail.edit.joinDone": "{a} va {b} yo'llari {a}-yo'lga ulandi.",

@@ -522,6 +522,8 @@ export const editorsJa = {
   "rail.edit.splitDone":
     "線路 {a} を2つに分割しました。分割後の部分は線路 {b} です。列車は引き続き通過できます。",
   "rail.edit.splitMoved": "クリック位置から {m} m 離れた、最も近い直線かつ平坦な区間で分割しました。",
+  "rail.say.mergeNoRoom":
+    "ここで単線に合流するには、単線の手前に約{need} mの直線の複線が必要です。もっと手前に点を追加するか、もっと離れた所で終えてください。",
   "rail.say.sideTurnout":
     "線路は新しい分岐器で線路 {track} につながります。変更するには分岐器を選択してください。",
   "rail.edit.joinDone": "線路 {a} と {b} を線路 {a} に接続しました。",

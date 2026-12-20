@@ -9,7 +9,7 @@ import { nextId } from "./doc";
 import { sameAnchor } from "./editorState";
 import { fitTurnouts } from "./takeover";
 import { joinTwo } from "./trackEnds";
-import { mergeEnds } from "./merges";
+import { mergedEnd, mergeEnds } from "./merges";
 import type {
   Anchor,
   LonLat,
@@ -89,7 +89,9 @@ function freeEnds(doc: Network): FreeEnd[] {
   for (const t of doc.tracks)
     for (const e of ["start", "end"] as const) {
       const a = freeAnchor(t, e);
-      if (a) out.push({ track: t.id, end: e, p: [a.x, a.y], node: endNode(t, e) });
+      // An end a merge takes is no free end (its single track carries on there).
+      if (a && !mergedEnd(doc, t.id, e))
+        out.push({ track: t.id, end: e, p: [a.x, a.y], node: endNode(t, e) });
     }
   return out;
 }

@@ -68,6 +68,8 @@ const DOUBLE_CLICK_PX = 6;
  */
 /** Single track between a merge and the turnout it leads to, when a double track is finished on a single track's side, m. */
 const MERGE_LINK_M = 30;
+/** Double track kept before a merge where a double track is finished on a single track's side, m. */
+const MERGE_CLEAR_M = 5;
 
 export function useMapEditing({
   map,
@@ -88,6 +90,7 @@ export function useMapEditing({
   trackEndAt,
   connLocal,
   finishDraft,
+  pendingStub,
   startDraft,
   minLead,
   pxToM,
@@ -122,7 +125,9 @@ export function useMapEditing({
   stationEndNear: (pt: { x: number; y: number }, px: number, wantTracks: number) => boolean;
   trackEndAt: (pt: { x: number; y: number }, wantTracks: number | null) => TrackEnd | null;
   connLocal: (a: Anchor) => LocalConnection | null;
-  finishDraft: (end: Anchor | null) => void;
+  finishDraft: (end: Anchor | null) => number | null;
+  /** The station stub drawn for the track being drawn, which goes again if that track is dropped. */
+  pendingStub: MutableRefObject<{ draft: number; track: number } | null>;
   startDraft: (start: Anchor, d: Network, level: Track["level"], tracks: 1 | 2) => void;
   minLead: number | LeadRule;
   pxToM: (px: number) => number;
@@ -370,7 +375,18 @@ export function useMapEditing({
       not: Anchor | null,
     ): ConnectionView | null => {
       const two = connectionAt(pt, 2, from, not);
-      if (!two || two.anchor.type !== "station") return null;
+      if (!two || two.anchor.type !== "station" || two.used) return null;
+      // Only onto two station tracks no track joins at this end yet: else the single point the pick chose is meant.
+      const a = two.anchor;
+      const taken = latest.current.view?.connections.some(
+        (x) =>
+          x.used &&
+          x.anchor.type === "station" &&
+          x.anchor.station === a.station &&
+          x.anchor.end === a.end &&
+          x.anchor.tracks.some((k) => a.tracks.includes(k)),
+      );
+      if (taken) return null;
       const px = (c: ConnectionView) => {
         const q = map.project(c.lonlat);
         return Math.hypot(q.x - pt.x, q.y - pt.y);
@@ -405,7 +421,7 @@ export function useMapEditing({
         doc,
         { anchor: c.anchor, ...lc },
         length,
-        { level: c.level, power: o.power, use: o.use },
+        { level: c.level, power: o.power, use: o.use, ...(c.mode !== doc.mode ? { mode: c.mode } : {}) },
         mp.element,
         minId,
       );
@@ -424,6 +440,16 @@ export function useMapEditing({
       // A double track onto the side of a single track: it merges into a short single track that leaves the
       // single track by a turnout (Homlo, 20 Dec 2026).
       const merging = dr.tracks === 2 && hit.tracks === 1;
+      const mp = merging
+        ? mergeParams(now.view?.tracks.find((t) => t.id === dr.id)?.mode ?? dr.mode ?? now.doc.mode)
+        : null;
+      const run: [number, number] | null = from ? [at[0] - from[0], at[1] - from[1]] : null;
+      const runM = run ? Math.hypot(run[0], run[1]) : 0;
+      if (merging && mp?.element && from && runM - MERGE_LINK_M < mp.mergeM + MERGE_CLEAR_M) {
+        // Not enough double track before the click for the merge: add a point further back, or end further away.
+        say(tNow("rail.say.mergeNoRoom", { need: Math.ceil(mp.mergeM + MERGE_LINK_M + MERGE_CLEAR_M) }));
+        return;
+      }
       const junction = hit.tracks === 2 && dr.tracks === 2;
       const [d0, id] = addSwitch(now.doc, {
         kind: junction ? "double_junction" : "turnout",
@@ -436,20 +462,21 @@ export function useMapEditing({
       // The drawing the track is finished on.
       latest.current.doc = d;
       setDoc(d);
-      const mp = merging
-        ? mergeParams(now.view?.tracks.find((t) => t.id === dr.id)?.mode ?? now.doc.mode)
-        : null;
-      if (merging && from && mp?.element) {
+      if (merging && run && mp?.element) {
         // The double track ends short of the click by the merge's single track, which runs on to the turnout.
-        const dx = at[0] - from[0];
-        const dy = at[1] - from[1];
-        const l = Math.hypot(dx, dy) || 1;
-        const back = Math.min(MERGE_LINK_M, l / 2);
+        const [dx, dy] = run;
+        const l = runM || 1;
         const level = draftLevel(dr);
-        finishDraft({ type: "free", x: at[0] - (dx / l) * back, y: at[1] - (dy / l) * back, level });
+        // A join on the way may have given the track another id.
+        const made = finishDraft({
+          type: "free",
+          x: at[0] - (dx / l) * MERGE_LINK_M,
+          y: at[1] - (dy / l) * MERGE_LINK_M,
+          level,
+        });
         setDoc((x) => {
-          if (!x || !x.tracks.some((t) => t.id === dr.id)) return x;
-          const [d1, merge] = addMerge(x, dr.id, "end", mp.element);
+          if (!x || made === null || !x.tracks.some((t) => t.id === made)) return x;
+          const [d1, merge] = addMerge(x, made, "end", mp.element);
           const o = latest.current.trackOpts;
           const link: Track = {
             ...newTrack(
@@ -605,7 +632,13 @@ export function useMapEditing({
           if (stub) {
             latest.current.doc = stub[0];
             setDoc(stub[0]);
-            return startDraft(stub[1], stub[0], two.level, 1);
+            startDraft(stub[1], stub[0], two.level, 1);
+            const leg = stub[1];
+            const host =
+              leg.type === "switch" ? stub[0].switches.find((w) => w.id === leg.switch)?.track : undefined;
+            const drawn = latest.current.draft;
+            if (drawn && host !== undefined) pendingStub.current = { draft: drawn.id, track: host };
+            return;
           }
           const te = c ? null : trackEndAt(ev.point, null);
           if (c) startDraft(c.anchor, s.doc, c.level, c.tracks === 2 ? 2 : 1);
@@ -990,6 +1023,7 @@ export function useMapEditing({
     map,
     hold,
     branchOf,
+    pendingStub,
     connectionAt,
     showHint,
     stationEndNear,

@@ -562,6 +562,8 @@ export const editorsZu = {
     "Ujantshi {a} uhlukaniswe kabili: ingxenye engemva kokuhlukanisa ingujantshi {b}. Izitimela zisadlula.",
   "rail.edit.splitMoved":
     "Kuhlukaniswe ku-{m} m ukusuka lapho uchofoze khona, engxenyeni eqondile neyisicaba eseduze.",
+  "rail.say.mergeNoRoom":
+    "Umzila ophindiwe lapha udinga cishe u-m {need} kajantshi oqondile ngaphambi kohlangothi lukajantshi owodwa ukuze uhlangane nawo. Engeza iphuzu ngemuva kakhulu, noma uqede kude kakhulu.",
   "rail.say.sideTurnout":
     "Ujantshi uphela kujantshi {track} ngesiguquli esisha. Khetha isiguquli ukuze usishintshe.",
   "rail.edit.joinDone": "Ojantshi {a} no-{b} baxhunywe baba ujantshi {a}.",

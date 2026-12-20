@@ -563,6 +563,8 @@ export const editorsDe = {
   "rail.edit.splitDone":
     "Gleis {a} geteilt: Der Teil nach der Teilung ist Gleis {b}. Züge fahren weiter durch.",
   "rail.edit.splitMoved": "{m} m neben dem Klick geteilt, am nächsten geraden, ebenen Abschnitt.",
+  "rail.say.mergeNoRoom":
+    "Ein zweigleisiger Abschnitt braucht hier etwa {need} m gerades Gleis vor der Seite des eingleisigen, um in ihn zusammengeführt zu werden. Einen Punkt weiter zurück setzen oder weiter entfernt enden.",
   "rail.say.sideTurnout":
     "Das Gleis endet mit einer neuen Weiche an Gleis {track}. Wähle die Weiche, um sie zu ändern.",
   "rail.edit.joinDone": "Gleise {a} und {b} zu Gleis {a} verbunden.",

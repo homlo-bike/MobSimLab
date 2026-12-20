@@ -519,6 +519,8 @@ export const editorsIg = {
   "rail.edit.splitDone":
     "E kewaala ụzọ {a} ụzọ abụọ: akụkụ dị n'azụ nkewa bụ ụzọ {b}. Ụgbọ oloko ka na-agafe.",
   "rail.edit.splitMoved": "Ekewara ya {m} m site na ebe ịpịrị, n'akụkụ kwụ ọtọ dị larịị kacha nso.",
+  "rail.say.mergeNoRoom":
+    "Ụzọ abụọ ebe a chọrọ ihe dị ka m {need} nke ụzọ kwụ ọtọ tupu akụkụ otu ụzọ iji jikọọ na ya. Tinye ntụpọ n'azụ karịa, ma ọ bụ kwụsị ya n'ebe dị anya karịa.",
   "rail.say.sideTurnout":
     "Ụzọ ahụ na-akwụsị n'ụzọ {track} site na ihe ntụgharị ọhụrụ. Họrọ ya iji gbanwee ya.",
   "rail.edit.joinDone": "E jikọtala ụzọ {a} na {b} ka ha bụrụ ụzọ {a}.",
