@@ -27,13 +27,16 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       ACTION: ${{ github.event.action }}
       HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'code-reviewed') }}
+      FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+      ADDED_NOW: ${{ github.event.action == 'labeled' && github.event.label.name == 'code-reviewed' }}
     steps:
       - name: A new push needs a new review
         if: github.event.action == 'synchronize'
         run: |
-          if [ "$HAS_LABEL" = true ]; then
-            # Pull requests from forks get a read-only token: the label then stays, but this run still fails.
-            gh api -X DELETE "repos/$REPO/issues/$PR/labels/code-reviewed" >/dev/null || true
+          # Pull requests from forks get a read-only token, so the label stays on there; the next step
+          # then accepts only the event of adding the label itself.
+          if [ "$HAS_LABEL" = true ] && [ "$FROM_FORK" != true ]; then
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/code-reviewed" >/dev/null
           fi
           echo "::error::New commits since the last review. Review the latest commit, then add the code-reviewed label."
           exit 1
@@ -42,6 +45,10 @@ jobs:
         run: |
           if [ "$HAS_LABEL" != true ]; then
             echo "::error::Not reviewed yet. Review the latest commit, then add the code-reviewed label."
+            exit 1
+          fi
+          if [ "$FROM_FORK" = true ] && [ "$ADDED_NOW" != true ]; then
+            echo "::error::Pull request from a fork: remove and add the code-reviewed label again after reviewing the latest commit."
             exit 1
           fi
           echo "Reviewed."
