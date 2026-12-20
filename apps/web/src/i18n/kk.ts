@@ -9,6 +9,7 @@ import { cargoBikeKk } from "./cargo-bike/kk";
 import { commentsKk } from "./comments/kk";
 import { apiTokensKk } from "./api-tokens/kk";
 import { liveKk } from "./live/kk";
+import { saveStatusKk } from "./save-status/kk";
 import { agentExtrasKk } from "./agent-extras/kk";
 import { agentSessionsKk } from "./agent-sessions/kk";
 import { versionHistoryKk } from "./version-history/kk";
@@ -650,6 +651,7 @@ export const kk: Messages = {
   ...commentsKk,
   ...apiTokensKk,
   ...liveKk,
+  ...saveStatusKk,
   ...agentExtrasKk,
   ...agentSessionsKk,
   ...versionHistoryKk,

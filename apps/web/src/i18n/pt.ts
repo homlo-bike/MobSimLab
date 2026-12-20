@@ -9,6 +9,7 @@ import { cargoBikePt } from "./cargo-bike/pt";
 import { commentsPt } from "./comments/pt";
 import { apiTokensPt } from "./api-tokens/pt";
 import { livePt } from "./live/pt";
+import { saveStatusPt } from "./save-status/pt";
 import { agentExtrasPt } from "./agent-extras/pt";
 import { agentSessionsPt } from "./agent-sessions/pt";
 import { versionHistoryPt } from "./version-history/pt";
@@ -653,6 +654,7 @@ export const pt: Messages = {
   ...commentsPt,
   ...apiTokensPt,
   ...livePt,
+  ...saveStatusPt,
   ...agentExtrasPt,
   ...agentSessionsPt,
   ...versionHistoryPt,

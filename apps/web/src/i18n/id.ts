@@ -9,6 +9,7 @@ import { cargoBikeId } from "./cargo-bike/id";
 import { commentsId } from "./comments/id";
 import { apiTokensId } from "./api-tokens/id";
 import { liveId } from "./live/id";
+import { saveStatusId } from "./save-status/id";
 import { agentExtrasId } from "./agent-extras/id";
 import { agentSessionsId } from "./agent-sessions/id";
 import { versionHistoryId } from "./version-history/id";
@@ -652,6 +653,7 @@ export const id: Messages = {
   ...commentsId,
   ...apiTokensId,
   ...liveId,
+  ...saveStatusId,
   ...agentExtrasId,
   ...agentSessionsId,
   ...versionHistoryId,

@@ -9,6 +9,7 @@ import { cargoBikeUz } from "./cargo-bike/uz";
 import { commentsUz } from "./comments/uz";
 import { apiTokensUz } from "./api-tokens/uz";
 import { liveUz } from "./live/uz";
+import { saveStatusUz } from "./save-status/uz";
 import { agentExtrasUz } from "./agent-extras/uz";
 import { agentSessionsUz } from "./agent-sessions/uz";
 import { versionHistoryUz } from "./version-history/uz";
@@ -656,6 +657,7 @@ export const uz: Messages = {
   ...commentsUz,
   ...apiTokensUz,
   ...liveUz,
+  ...saveStatusUz,
   ...agentExtrasUz,
   ...agentSessionsUz,
   ...versionHistoryUz,

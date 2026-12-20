@@ -9,6 +9,7 @@ import { cargoBikeYo } from "./cargo-bike/yo";
 import { commentsYo } from "./comments/yo";
 import { apiTokensYo } from "./api-tokens/yo";
 import { liveYo } from "./live/yo";
+import { saveStatusYo } from "./save-status/yo";
 import { agentExtrasYo } from "./agent-extras/yo";
 import { agentSessionsYo } from "./agent-sessions/yo";
 import { versionHistoryYo } from "./version-history/yo";
@@ -648,6 +649,7 @@ export const yo: Messages = {
   ...commentsYo,
   ...apiTokensYo,
   ...liveYo,
+  ...saveStatusYo,
   ...agentExtrasYo,
   ...agentSessionsYo,
   ...versionHistoryYo,

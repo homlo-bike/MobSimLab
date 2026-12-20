@@ -9,6 +9,7 @@ import { cargoBikeZu } from "./cargo-bike/zu";
 import { commentsZu } from "./comments/zu";
 import { apiTokensZu } from "./api-tokens/zu";
 import { liveZu } from "./live/zu";
+import { saveStatusZu } from "./save-status/zu";
 import { agentExtrasZu } from "./agent-extras/zu";
 import { agentSessionsZu } from "./agent-sessions/zu";
 import { versionHistoryZu } from "./version-history/zu";
@@ -658,6 +659,7 @@ export const zu: Messages = {
   ...commentsZu,
   ...apiTokensZu,
   ...liveZu,
+  ...saveStatusZu,
   ...agentExtrasZu,
   ...agentSessionsZu,
   ...versionHistoryZu,

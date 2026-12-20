@@ -9,6 +9,7 @@ import { cargoBikeTa } from "./cargo-bike/ta";
 import { commentsTa } from "./comments/ta";
 import { apiTokensTa } from "./api-tokens/ta";
 import { liveTa } from "./live/ta";
+import { saveStatusTa } from "./save-status/ta";
 import { agentExtrasTa } from "./agent-extras/ta";
 import { agentSessionsTa } from "./agent-sessions/ta";
 import { versionHistoryTa } from "./version-history/ta";
@@ -658,6 +659,7 @@ export const ta: Messages = {
   ...commentsTa,
   ...apiTokensTa,
   ...liveTa,
+  ...saveStatusTa,
   ...agentExtrasTa,
   ...agentSessionsTa,
   ...versionHistoryTa,

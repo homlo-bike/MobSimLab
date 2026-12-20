@@ -12,6 +12,13 @@ import { io, type Socket } from "socket.io-client";
 const LIVE_PATH = "/api/live";
 /** Where the person is sent at most this often, ms; the last place always goes. */
 const SEND_EVERY_MS = 250;
+/**
+ * How the open project's live connection stands: still opening (or the server would not let it join), up, just
+ * dropped and coming back by itself, or not back within `LINK_GRACE_MS`.
+ */
+export type LiveLink = "connecting" | "up" | "reconnecting" | "down";
+/** A connection that is not up within this long, after opening or after a drop, counts as lost, ms. */
+export const LINK_GRACE_MS = 10_000;
 /** The page's checks and messages are sent at most this often, ms; the last report always goes. */
 const REPORT_EVERY_MS = 2000;
 /** The server takes reports up to 32 kB; the page keeps below that. */
@@ -179,7 +186,8 @@ export function useLiveChange(kind: LiveChangeKind): { pings: number; up: boolea
 /**
  * Purpose: the live connection of one open project.
  * Inputs: the project id, whether to connect at all (not in the static viewer), and what to do when someone saves
- * a drawing. Output: the others in the project, whether the connection is up, and `send` for where this person is.
+ * a drawing. Output: the others in the project, whether the connection is up, how it stands (`link`) and since
+ * when it is not up (`downSince`), and `send` for where this person is.
  * Side effects: one WebSocket while the project is open; it reconnects by itself after a drop.
  */
 export function useLive(
@@ -190,6 +198,9 @@ export function useLive(
 ) {
   const [peers, setPeers] = useState<Peer[]>([]);
   const [connected, setConnected] = useState(false);
+  const [link, setLink] = useState<LiveLink>("connecting");
+  // Since when the connection is not up (opening, or dropped), ms; null while it is up.
+  const [downSince, setDownSince] = useState<number | null>(() => Date.now());
   // Grows with each ping that the project's agents chat changed (ADR-0035): the chat then reads it at once.
   const [chatPing, setChatPing] = useState(0);
   // Grows with each ping that the project's comments changed: the comments are then read again at once.
@@ -237,9 +248,24 @@ export function useLive(
     const s = connect();
     socket.current = s;
     const l = last.current;
+    // Not up within the grace time, after opening or after a drop: the connection counts as lost.
+    let grace: number | undefined;
+    const waitForLink = () => {
+      window.clearTimeout(grace);
+      grace = window.setTimeout(() => setLink((k) => (k === "up" ? k : "down")), LINK_GRACE_MS);
+    };
+    waitForLink();
     s.on("connect", () => {
       s.emit("join", projectId, (r: Joined) => {
-        if (!r?.ok) return;
+        if (!r?.ok) {
+          // Refused (no access, say): not a lost connection, so the save symbol says nothing of it.
+          window.clearTimeout(grace);
+          setLink("connecting");
+          return;
+        }
+        window.clearTimeout(grace);
+        setLink("up");
+        setDownSince(null);
         setConnected(true);
         setChangesUp(true);
         setPeers(r.peers);
@@ -251,6 +277,9 @@ export function useLive(
       });
     });
     s.on("disconnect", () => {
+      setLink("reconnecting");
+      setDownSince(Date.now());
+      waitForLink();
       setConnected(false);
       setChangesUp(false);
       setPeers([]);
@@ -263,12 +292,14 @@ export function useLive(
     for (const kind of LIVE_CHANGE_KINDS) s.on(kind, () => announce(kind));
     const r = report.current;
     return () => {
+      window.clearTimeout(grace);
       window.clearTimeout(l.timer);
       window.clearTimeout(r.timer);
       s.removeAllListeners();
       s.disconnect();
       socket.current = null;
       setConnected(false);
+      setLink("connecting");
       setChangesUp(false);
       setPeers([]);
     };
@@ -302,7 +333,7 @@ export function useLive(
     [flushReport],
   );
 
-  return { peers, connected, send, sendReport, chatPing, commentsPing };
+  return { peers, connected, link, downSince, send, sendReport, chatPing, commentsPing };
 }
 
 /**
@@ -437,4 +468,23 @@ export function fitShape(shape: Shape, maxBytes = 40_000): Shape | null {
     };
   }
   return null;
+}
+
+/**
+ * Purpose: whether the device has a network, as the browser says (`navigator.onLine` and its online and offline
+ * events), which it knows at once, before a save or the live connection would notice.
+ */
+export function useDeviceOnline(): boolean {
+  const [online, setOnline] = useState(() => typeof navigator === "undefined" || navigator.onLine !== false);
+  useEffect(() => {
+    const up = () => setOnline(true);
+    const down = () => setOnline(false);
+    window.addEventListener("online", up);
+    window.addEventListener("offline", down);
+    return () => {
+      window.removeEventListener("online", up);
+      window.removeEventListener("offline", down);
+    };
+  }, []);
+  return online;
 }

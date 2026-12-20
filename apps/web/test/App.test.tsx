@@ -615,7 +615,7 @@ describe("project workspace", () => {
     expect(put?.body).toEqual({ doc: setups, baseVersion: null });
     expect(put?.headers["X-CSRF-Token"]).toBe("csrf-123");
     expect(window.localStorage.getItem(`mobsimlab.streetSetups.${P1}`)).toBeNull();
-    expect((await screen.findByText("Saved")).getAttribute("role")).toBe("status");
+    expect((await screen.findByText(/^Saved at /)).getAttribute("role")).toBe("status");
   });
 
   it("reopens Create on the drawn railway after a reload, not on the chooser", async () => {
@@ -659,7 +659,7 @@ describe("project workspace", () => {
       /Ana Kovač saved the street setups while you were changing it/,
     );
     expect(screen.queryByRole("button", { name: "Use theirs" })).toBeNull();
-    expect(screen.getByText("Saved")).toBeTruthy();
+    expect(screen.getByText(/^Saved at /)).toBeTruthy();
   });
 
   it("asks to reload the page once the server refuses its outdated security token", async () => {
