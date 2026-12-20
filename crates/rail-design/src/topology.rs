@@ -964,6 +964,8 @@ pub fn topology(dz: &Design) -> Topology {
         for (i, t) in st.tracks.iter().enumerate() {
             for (on, side) in [(t.platform_left, "left"), (t.platform_right, "right")] {
                 if on {
+                    // Trains stop along the usable part; tapered tips are too narrow to board from.
+                    let (a0, a1) = st.usable_span();
                     platforms.push(PlatformEdge {
                         id: format!("p{}.{i}.{}", st.id, &side[..1]),
                         station: st.id,
@@ -971,11 +973,9 @@ pub fn topology(dz: &Design) -> Topology {
                         track: i,
                         side,
                         section: format!("s{}.{i}", st.id),
-                        from_m: rd(st.track_s(i, -st.platform_half)),
-                        to_m: rd(st.track_s(i, st.platform_half)),
-                        length_m: rd(
-                            st.track_s(i, st.platform_half) - st.track_s(i, -st.platform_half)
-                        ),
+                        from_m: rd(st.track_s(i, a0)),
+                        to_m: rd(st.track_s(i, a1)),
+                        length_m: rd(st.track_s(i, a1) - st.track_s(i, a0)),
                         height_mm: p.platform_height_mm,
                         mode: dz.station_mode(doc),
                     });

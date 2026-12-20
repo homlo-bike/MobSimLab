@@ -27,9 +27,14 @@ const markers: {
 vi.mock("maplibre-gl", () => ({
   Marker: class {
     m = { draggable: false, at: { lng: 0, lat: 0 }, on: new Map<string, () => void>(), removed: false };
-    constructor(opts?: { draggable?: boolean }) {
+    el: HTMLElement;
+    constructor(opts?: { draggable?: boolean; element?: HTMLElement }) {
       this.m.draggable = !!opts?.draggable;
+      this.el = opts?.element ?? document.createElement("div");
       markers.push(this.m);
+    }
+    getElement() {
+      return this.el;
     }
     setLngLat(ll?: [number, number]) {
       if (ll) this.m.at = { lng: ll[0], lat: ll[1] };
@@ -83,6 +88,7 @@ function fakeMap() {
     off: (t: string, f?: (ev: unknown) => void) =>
       listeners.set(t, f ? (listeners.get(t) ?? []).filter((g) => g !== f) : []),
     getZoom: () => 16,
+    getBearing: () => 0,
     getCenter: () => ({ lng: ORIGIN[0], lat: ORIGIN[1] }),
     getBounds: () => ({
       getWest: () => ORIGIN[0] - 0.01,

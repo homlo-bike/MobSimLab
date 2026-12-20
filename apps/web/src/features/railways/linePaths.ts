@@ -47,6 +47,8 @@ export function trackLayoutKey(doc: Network): string {
       s.side_platforms,
       s.island_platforms,
       s.platform_length_m,
+      // Only a curved or tapered station adds these, so the keys of existing files stay as they were.
+      ...(s.curve_radius_m || s.ends ? [s.curve_radius_m ?? null, s.ends ?? null] : []),
     ]),
     doc.tracks ?? [],
     doc.switches ?? [],

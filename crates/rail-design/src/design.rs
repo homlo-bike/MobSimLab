@@ -2252,7 +2252,9 @@ fn validate(dz: &mut Design, draft: Option<u32>) {
     // near the station are looked along (every station against every point of every track took a fifth of a
     // large railway's build: Syria, 17 Dec).
     for st in &dz.stations {
-        let reach = st.ends[0].reach.max(st.ends[1].reach).hypot(st.half_w);
+        // On a curve a point `a` along and `n` across lies at most |a| + |n| from the centre (an arc is longer
+        // than its chord), so this square holds the whole box, straight or curved.
+        let reach = st.ends[0].reach.max(st.ends[1].reach) + st.half_w;
         let near = BBox {
             min: P2::new(st.centre.x - reach, st.centre.y - reach),
             max: P2::new(st.centre.x + reach, st.centre.y + reach),

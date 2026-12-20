@@ -7,6 +7,7 @@ import {
   taperRadius,
   withEnd,
 } from "../src/features/railways/stationShape";
+import type { Station } from "../src/features/railways/types";
 
 const limits = { min_radius_m: 100, inner_offset_m: 1.8 };
 
@@ -68,12 +69,12 @@ describe("taper radius", () => {
 
 describe("station ends in the file", () => {
   it("drops the ends when both go back to parallel", () => {
-    const st = withEnd({ id: 1 }, 1, { taper: true });
+    const st = withEnd<{ ends?: Station["ends"] }>({}, 1, { taper: true });
     expect(st.ends).toEqual([{}, { taper: true }]);
     expect("ends" in withEnd(st, 1, { taper: false })).toBe(false);
   });
   it("keeps a taper length set on a parallel end", () => {
-    const st = withEnd({}, 0, { taper_length_m: 40 });
+    const st = withEnd<{ ends?: Station["ends"] }>({}, 0, { taper_length_m: 40 });
     expect(st.ends).toEqual([{ taper_length_m: 40 }, {}]);
     expect(withEnd(st, 0, { taper_length_m: null }).ends).toBeUndefined();
   });

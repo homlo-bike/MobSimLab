@@ -304,6 +304,11 @@ impl StationGeo {
     }
     /// Purpose: the platform length at full width, between the tapers, m.
     pub fn usable_platform_m(&self) -> f64 {
+        let (a0, a1) = self.usable_span();
+        a1 - a0
+    }
+    /// Purpose: the part of the platforms at full width, as `a` from and to (the tapered tips left out).
+    pub fn usable_span(&self) -> (f64, f64) {
         let part = |e: &EndGeo| {
             if e.taper {
                 e.start.min(self.platform_half)
@@ -311,7 +316,7 @@ impl StationGeo {
                 self.platform_half
             }
         };
-        part(&self.ends[0]) + part(&self.ends[1])
+        (-part(&self.ends[0]), part(&self.ends[1]))
     }
     /// Purpose: the smallest radius of the track along the platforms, m (infinite when straight).
     pub fn platform_radius_m(&self) -> f64 {
@@ -443,16 +448,23 @@ pub fn layout(st: &Station, p: &ModeParams) -> StationGeo {
             });
         }
     }
-    // At a tapered end the tracks close up to the normal spacing, centred on the station.
+    // At a tapered end the tracks close up to the normal spacing, centred on the tracks. Only an island
+    // keeps tracks apart, so a station without one has nothing to close up.
     let count = tracks.len();
+    let centre = tracks.iter().map(|t| t.n).sum::<f64>() / (count.max(1) as f64);
     for (i, t) in tracks.iter_mut().enumerate() {
-        t.n_end = (i as f64 - (count as f64 - 1.0) / 2.0) * p.track_centre_m;
+        t.n_end = centre + (i as f64 - (count as f64 - 1.0) / 2.0) * p.track_centre_m;
     }
     let max_delta = tracks
         .iter()
         .map(|t| (t.n_end - t.n).abs())
         .fold(0.0, f64::max);
-    let max_delta = if max_delta < 0.01 { 0.0 } else { max_delta };
+    let has_island = platforms.iter().any(|pl| pl.island);
+    let max_delta = if !has_island || max_delta < 0.01 {
+        0.0
+    } else {
+        max_delta
+    };
     let half_w = (hi - lo) / 2.0 + 1.2;
     let rot = st.rotation_deg.to_radians();
     let u = P2::dir(rot);
@@ -683,14 +695,29 @@ mod tests {
 
     #[test]
     fn side_platform_stations_cannot_taper() {
-        let mut st = station(2, 0);
-        st.ends = [crate::model::StationEnd {
-            taper: true,
-            taper_length_m: None,
-        }; 2];
+        // Two side platforms, one side platform (a lopsided box) and the default with no platforms.
+        for (sides, islands) in [(2, 0), (1, 0), (0, 0)] {
+            let mut st = station(sides, islands);
+            st.ends = [crate::model::StationEnd {
+                taper: true,
+                taper_length_m: None,
+            }; 2];
+            let g = layout(&st, metro());
+            assert_eq!(g.max_delta, 0.0, "{sides} sides, {islands} islands");
+            assert!(!g.ends[0].taper && !g.ends[1].taper);
+        }
+    }
+
+    #[test]
+    fn an_island_beside_a_side_platform_closes_up_about_its_tracks() {
+        let mut st = station(1, 1);
+        st.ends[1].taper = true;
         let g = layout(&st, metro());
-        assert_eq!(g.max_delta, 0.0);
-        assert!(!g.ends[0].taper && !g.ends[1].taper);
+        assert!(g.max_delta > 0.0);
+        let n: Vec<f64> = g.tracks.iter().map(|t| t.n).collect();
+        let e: Vec<f64> = (0..g.tracks.len()).map(|i| g.track_n_end(i, 1)).collect();
+        let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len() as f64;
+        assert!((mean(&n) - mean(&e)).abs() < 1e-9);
     }
 
     #[test]

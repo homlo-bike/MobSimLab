@@ -48,7 +48,11 @@ export function StationShapeInspector({
             blankZero={t("rail.straight")}
             value={curved ? Math.abs(built ?? r) : 0}
             onChange={(v) =>
-              set((s) => ({ ...s, curve_radius_m: (Math.sign(s.curve_radius_m ?? 1) || 1) * Math.max(minR, v) }))
+              set((s) => {
+                // 0 or an empty field is straight.
+                if (v === 0) return { ...s, curve_radius_m: undefined };
+                return { ...s, curve_radius_m: (Math.sign(s.curve_radius_m ?? 1) || 1) * Math.max(minR, v) };
+              })
             }
           />
         </Row>

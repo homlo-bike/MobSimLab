@@ -233,8 +233,10 @@ export function useEditHandles({
         hold(true);
         moved = true;
         if ("station" in h) {
+          // From the built radius, which the engine may have clamped, so the drag starts where the grip is.
           const st = latest.current.doc?.stations.find((x) => x.id === h.station);
-          bendFrom = sagittaOf(st?.curve_radius_m, st?.platform_length_m ?? 0);
+          const built = latest.current.view?.stations.find((x) => x.id === h.station)?.shape;
+          bendFrom = sagittaOf(built ? built.curve_radius_m : st?.curve_radius_m, st?.platform_length_m ?? 0);
         }
         if (h.kind === "end" || h.kind === "start") {
           dragging.current = { kind: "end" };

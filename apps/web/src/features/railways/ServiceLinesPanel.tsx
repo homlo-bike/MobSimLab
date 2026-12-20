@@ -45,6 +45,7 @@ import type {
   Network,
   RailShortTurn,
   RailView,
+  StationView,
   ServiceLine,
   ServicePublication,
 } from "./types";
@@ -647,6 +648,7 @@ function LineEditor({
           line={l}
           train={train}
           designValues={designValues}
+          built={view.stations}
           show={(id) => show(lonlat(id), id)}
         />
       )}
@@ -839,16 +841,18 @@ function PlatformAccess({
   line,
   train,
   designValues,
+  built,
   show,
 }: {
   doc: Network;
   line: ServiceLine;
   train: CatalogueTrain;
   designValues: Readonly<Record<string, number>> | null;
+  built: readonly StationView[];
   show: (station: number) => void;
 }) {
   const { t } = useI18n();
-  const stops = lineAccess(doc, line, train, (m) => accessRules(designValues, m));
+  const stops = lineAccess(doc, line, train, (m) => accessRules(designValues, m), built);
   if (stops.length === 0) return null;
   // Stops with the same platform, floor and gap look the same: one drawing for each such group.
   const groups = new Map<string, StopAccess[]>();

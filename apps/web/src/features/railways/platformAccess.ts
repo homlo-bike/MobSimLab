@@ -7,7 +7,7 @@
  * track centre less half the train's body width, with no allowance for curve throw.
  */
 import { ruleValue } from "../../workspace/preferences";
-import type { CatalogueTrain, Network, RailMode, ServiceLine } from "./types";
+import type { CatalogueTrain, Network, RailMode, ServiceLine, StationView } from "./types";
 
 /** Level access, a step within the limits, a boarding aid needed (ramp, lift, gap filler), or a clash. */
 export type Access = "level" | "step" | "aid" | "clash";
@@ -97,6 +97,7 @@ export function lineAccess(
   line: ServiceLine,
   train: CatalogueTrain,
   rulesFor: (mode: RailMode) => AccessRules,
+  built: readonly StationView[] = [],
 ): StopAccess[] {
   const units = Math.max(1, Math.round(line.units));
   const trainLength = train.length_m * units;
@@ -107,8 +108,12 @@ export function lineAccess(
     const r = rulesFor(st.mode ?? doc.mode);
     const floor = own ?? rulesFor(train.mode).vehicle_floor_height_mm;
     const vertical = floor - r.platform_height_mm;
+    // A curved platform opens the gap at the doors; tapered tips are too narrow to board from.
+    const shape = built.find((b) => b.id === id)?.shape;
     const horizontal =
-      train.width_m === null ? null : Math.round((r.platform_edge_offset_m - train.width_m / 2) * 1000);
+      train.width_m === null
+        ? null
+        : Math.round((r.platform_edge_offset_m - train.width_m / 2) * 1000 + (shape?.door_gap_mm ?? 0));
     return [
       {
         station: id,
@@ -119,7 +124,7 @@ export function lineAccess(
         vertical_mm: Math.round(vertical),
         horizontal_mm: horizontal,
         access: judge(vertical, horizontal, r),
-        platform_length_m: st.platform_length_m,
+        platform_length_m: shape?.usable_platform_m ?? st.platform_length_m,
         needed_length_m: trainLength + r.stopping_tolerance_m,
         train_length_m: trainLength,
         stopping_tolerance_m: r.stopping_tolerance_m,
