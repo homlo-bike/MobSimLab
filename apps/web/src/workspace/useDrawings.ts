@@ -220,6 +220,8 @@ export function useDrawings(
   const live = useRef({ api, projectId, editable, drafts });
   live.current = { api, projectId, editable, drafts };
   const [restored, setRestored] = useState(0);
+  // When the server last answered a load or a save, ms.
+  const okAt = useRef(0);
   // Live changes: the newest version someone else saved, per kind, and the kinds a tool is in the middle of
   // changing (a track half drawn, a drag), which load once the tool lets go.
   const newer = useRef(new Map<DrawingKind, { version: number; by: string | null }>());
@@ -277,6 +279,7 @@ export function useDrawings(
           e.sending = null;
           e.version = d.version;
           e.savedAt = d.updatedAt ?? null;
+          okAt.current = Date.now();
           e.json = json;
           e.saved = doc;
           e.allowed = null;
@@ -464,6 +467,7 @@ export function useDrawings(
     Promise.all([live.current.api.drawings(projectId), local]).then(
       ([all, kept]) => {
         if (session.current !== mine) return;
+        okAt.current = Date.now();
         for (const [k, d] of Object.entries(all) as [DrawingKind, Drawing][]) {
           const e = entry(k);
           e.doc = d.doc;
@@ -559,6 +563,8 @@ export function useDrawings(
     pending,
     /** When the newest drawing the server has was saved, by anyone, ISO; null before anything was saved. */
     savedAt,
+    /** When the server last answered a load or a save, ms (0: not yet). */
+    okAt: okAt.current,
     /** The first save error the server gave, when it will not help to try again. */
     error: all.find(([, e]) => e.error)?.[1].error ?? null,
     clash: clashAt

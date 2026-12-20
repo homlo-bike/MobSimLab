@@ -1454,6 +1454,7 @@ export function Workspace({
         <SaveStatus
           drawings={drawings}
           link={live.link}
+          downSince={live.downSince}
           online={online}
           pulse={changedNote}
           onRetry={() => {

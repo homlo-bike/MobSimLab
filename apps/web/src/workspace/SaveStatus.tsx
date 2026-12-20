@@ -25,6 +25,16 @@ export function saveShown(status: Drawings["status"], link: LiveLink, online: bo
   return status;
 }
 
+/**
+ * Purpose: the live connection as the symbol shows it. When the server answered a load or a save after the
+ * connection went down, the server is there (a proxy that stops the live connection, say), so it counts as up:
+ * the symbol never says "No connection" while saves go through.
+ */
+export function seenLink(link: LiveLink, downSince: number | null, okAt: number): LiveLink {
+  if (link !== "down" && link !== "reconnecting") return link;
+  return downSince !== null && okAt > downSince ? "up" : link;
+}
+
 /** Purpose: when something was saved, as a time today and as a date and time before. */
 export function savedWhen(iso: string, language: string, now = new Date()): string {
   const at = new Date(iso);
@@ -39,18 +49,21 @@ export function savedWhen(iso: string, language: string, now = new Date()): stri
  * grey arrows, yellow warning, red cross), whose label is its hover label and is read out. Pressing it opens the
  * details: the connection, when the project was last saved, the changes kept on this device, and the actions a
  * clash or a failed save needs.
- * Inputs: the drawings, the live connection, whether the device has a network, `onRetry` to send refused saves
+ * Inputs: the drawings, the live connection and since when it is down, whether the device has a network, `onRetry` to send refused saves
  * again, and `pulse`, someone else's save that just loaded here (the check mark pulses in their colour).
  */
 export function SaveStatus({
   drawings,
-  link,
+  link: liveLink,
+  downSince,
   online,
   onRetry,
   pulse,
 }: {
   drawings: Drawings;
   link: LiveLink;
+  /** Since when the live connection is not up, ms; null while it is up. */
+  downSince: number | null;
   online: boolean;
   onRetry: () => void;
   pulse: { text: string; colour: string } | null;
@@ -66,6 +79,7 @@ export function SaveStatus({
     return () => clearTimeout(timer);
   }, [drawings.restored]);
 
+  const link = seenLink(liveLink, downSince, drawings.okAt);
   const shown = saveShown(drawings.status, link, online);
   const savedAt = drawings.savedAt ? savedWhen(drawings.savedAt, language) : null;
   const label =
@@ -132,7 +146,8 @@ export function SaveStatus({
           ? "text-slate-400"
           : "text-green-600";
   const pulsing = pulse && shown === "saved" && !restoredNote;
-  const canRetry = drawings.status === "failed" || (drawings.pending > 0 && away && online);
+  // Saves waiting after a failure can go now; others are on their way anyway.
+  const canRetry = drawings.status === "failed" || (drawings.status === "offline" && online);
 
   return (
     <>

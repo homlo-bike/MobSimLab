@@ -186,8 +186,8 @@ export function useLiveChange(kind: LiveChangeKind): { pings: number; up: boolea
 /**
  * Purpose: the live connection of one open project.
  * Inputs: the project id, whether to connect at all (not in the static viewer), and what to do when someone saves
- * a drawing. Output: the others in the project, whether the connection is up and how it stands (`link`), and
- * `send` for where this person is.
+ * a drawing. Output: the others in the project, whether the connection is up, how it stands (`link`) and since
+ * when it is not up (`downSince`), and `send` for where this person is.
  * Side effects: one WebSocket while the project is open; it reconnects by itself after a drop.
  */
 export function useLive(
@@ -199,6 +199,8 @@ export function useLive(
   const [peers, setPeers] = useState<Peer[]>([]);
   const [connected, setConnected] = useState(false);
   const [link, setLink] = useState<LiveLink>("connecting");
+  // Since when the connection is not up (opening, or dropped), ms; null while it is up.
+  const [downSince, setDownSince] = useState<number | null>(() => Date.now());
   // Grows with each ping that the project's agents chat changed (ADR-0035): the chat then reads it at once.
   const [chatPing, setChatPing] = useState(0);
   // Grows with each ping that the project's comments changed: the comments are then read again at once.
@@ -263,6 +265,7 @@ export function useLive(
         }
         window.clearTimeout(grace);
         setLink("up");
+        setDownSince(null);
         setConnected(true);
         setChangesUp(true);
         setPeers(r.peers);
@@ -275,6 +278,7 @@ export function useLive(
     });
     s.on("disconnect", () => {
       setLink("reconnecting");
+      setDownSince(Date.now());
       waitForLink();
       setConnected(false);
       setChangesUp(false);
@@ -329,7 +333,7 @@ export function useLive(
     [flushReport],
   );
 
-  return { peers, connected, link, send, sendReport, chatPing, commentsPing };
+  return { peers, connected, link, downSince, send, sendReport, chatPing, commentsPing };
 }
 
 /**

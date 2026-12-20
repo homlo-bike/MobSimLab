@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { LINK_GRACE_MS, useDeviceOnline, useLive } from "../src/collab/live";
 import { type Drawing, type DrawingKind, DrawingSaveError } from "../src/projects/drawings";
 import { memoryDrafts } from "../src/workspace/localDraft";
-import { SaveStatus, savedWhen, saveShown } from "../src/workspace/SaveStatus";
+import { SaveStatus, savedWhen, saveShown, seenLink } from "../src/workspace/SaveStatus";
 import { type Drawings, useDrawings } from "../src/workspace/useDrawings";
 
 afterEach(() => {
@@ -23,6 +23,15 @@ describe("what the save symbol shows", () => {
     expect(saveShown("saved", "up", true)).toBe("saved");
     // Still opening, or refused by the server: not a lost connection.
     expect(saveShown("saved", "connecting", true)).toBe("saved");
+  });
+
+  it("does not call the server gone while it answers saves", () => {
+    // Down since 1000; the server answered a save at 2000 (a proxy that stops only the live connection).
+    expect(seenLink("down", 1000, 2000)).toBe("up");
+    expect(seenLink("reconnecting", 1000, 2000)).toBe("up");
+    // The last answer came before the drop.
+    expect(seenLink("down", 1000, 500)).toBe("down");
+    expect(seenLink("up", null, 0)).toBe("up");
   });
 
   it("says a save of today by its time and an older one with its date", () => {
@@ -62,8 +71,10 @@ describe("the live connection's state", () => {
     expect(h.result.current.link).toBe("connecting");
     act(() => s.fire("connect"));
     expect(h.result.current.link).toBe("up");
+    expect(h.result.current.downSince).toBeNull();
     act(() => s.fire("disconnect"));
     expect(h.result.current.link).toBe("reconnecting");
+    expect(h.result.current.downSince).toBe(Date.now());
     act(() => vi.advanceTimersByTime(LINK_GRACE_MS - 1));
     expect(h.result.current.link).toBe("reconnecting");
     act(() => vi.advanceTimersByTime(1));
@@ -147,6 +158,7 @@ function fakeDrawings(over: Partial<Drawings> = {}): Drawings {
     status: "saved",
     pending: 0,
     savedAt: null,
+    okAt: 0,
     error: null,
     clash: null,
     restored: 0,
@@ -160,7 +172,9 @@ function fakeDrawings(over: Partial<Drawings> = {}): Drawings {
 describe("the save symbol", () => {
   it("shows a red cross when the server is gone, with the changes kept here and a way to send them", () => {
     const drawings = fakeDrawings({ status: "offline", pending: 2 });
-    render(<SaveStatus drawings={drawings} link="down" online onRetry={() => {}} pulse={null} />);
+    render(
+      <SaveStatus drawings={drawings} link="down" downSince={1} online onRetry={() => {}} pulse={null} />,
+    );
     const button = screen.getByRole("button", { name: "No connection" });
     expect(button.dataset.saveStatus).toBe("noServer");
     expect(button.className).toContain("text-red-600");
@@ -175,8 +189,41 @@ describe("the save symbol", () => {
     expect(screen.queryByTestId("save-details")).toBeNull();
   });
 
+  it("stays green while saves go through although the live connection is down", () => {
+    const drawings = fakeDrawings({ okAt: 5000 });
+    render(
+      <SaveStatus drawings={drawings} link="down" downSince={1000} online onRetry={() => {}} pulse={null} />,
+    );
+    expect(screen.getByRole("button", { name: "Saved" }).dataset.saveStatus).toBe("saved");
+  });
+
+  it("offers no Try again for changes that are only on their way", () => {
+    const drawings = fakeDrawings({ status: "saving", pending: 1 });
+    render(
+      <SaveStatus
+        drawings={drawings}
+        link="reconnecting"
+        downSince={1}
+        online
+        onRetry={() => {}}
+        pulse={null}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Reconnecting…" }));
+    expect(screen.queryByRole("menuitem", { name: "Try again" })).toBeNull();
+  });
+
   it("says when the device itself is offline", () => {
-    render(<SaveStatus drawings={fakeDrawings()} link="up" online={false} onRetry={() => {}} pulse={null} />);
+    render(
+      <SaveStatus
+        drawings={fakeDrawings()}
+        link="up"
+        downSince={null}
+        online={false}
+        onRetry={() => {}}
+        pulse={null}
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Device offline" }));
     expect(screen.getByTestId("save-connection").textContent).toBe("This device is offline.");
     // Nothing waits to be saved: nothing to send again.
@@ -185,12 +232,26 @@ describe("the save symbol", () => {
 
   it("spins while the connection comes back, and says when the project was saved once it is up", () => {
     const { rerender } = render(
-      <SaveStatus drawings={fakeDrawings()} link="reconnecting" online onRetry={() => {}} pulse={null} />,
+      <SaveStatus
+        drawings={fakeDrawings()}
+        link="reconnecting"
+        downSince={1}
+        online
+        onRetry={() => {}}
+        pulse={null}
+      />,
     );
     expect(screen.getByRole("button", { name: "Reconnecting…" }).innerHTML).toContain("animate-spin");
     const savedAt = new Date().toISOString();
     rerender(
-      <SaveStatus drawings={fakeDrawings({ savedAt })} link="up" online onRetry={() => {}} pulse={null} />,
+      <SaveStatus
+        drawings={fakeDrawings({ savedAt })}
+        link="up"
+        downSince={1}
+        online
+        onRetry={() => {}}
+        pulse={null}
+      />,
     );
     const button = screen.getByRole("button", { name: /^Saved at / });
     expect(button.className).toContain("text-green-600");
@@ -203,7 +264,7 @@ describe("the save symbol", () => {
       status: "conflict",
       clash: { kind: "railway", by: "Ana Kovač", at: null },
     });
-    render(<SaveStatus drawings={drawings} link="up" online onRetry={() => {}} pulse={null} />);
+    render(<SaveStatus drawings={drawings} link="up" downSince={1} online onRetry={() => {}} pulse={null} />);
     fireEvent.click(screen.getByRole("button", { name: "Save conflict" }));
     expect(screen.getByTestId("save-details").textContent).toContain(
       "Ana Kovač saved the railway while you were changing it.",
@@ -215,7 +276,7 @@ describe("the save symbol", () => {
   it("sends a refused save again from its details", () => {
     const onRetry = vi.fn();
     const drawings = fakeDrawings({ status: "failed", error: "session expired", pending: 1 });
-    render(<SaveStatus drawings={drawings} link="up" online onRetry={onRetry} pulse={null} />);
+    render(<SaveStatus drawings={drawings} link="up" downSince={1} online onRetry={onRetry} pulse={null} />);
     expect(screen.getByRole("status").textContent).toContain("Not saved: session expired");
     fireEvent.click(screen.getByRole("button", { name: "Not saved" }));
     fireEvent.click(screen.getByRole("menuitem", { name: "Try again" }));
