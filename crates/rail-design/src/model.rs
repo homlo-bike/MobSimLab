@@ -654,6 +654,11 @@ pub enum SwitchKind {
     Crossover,
     /// Scissors crossover: two crossovers and a diamond.
     Scissors,
+    /// Merge at a double track's end: both lines bend in symmetrically and meet on the centre axis
+    /// in a symmetric turnout, so a single track carries on along the axis from its one leg. It
+    /// always sits at the end its `direction` faces (1: the track's end, −1: its start); `s`,
+    /// `side` and `flip` are not used.
+    Merge,
 }
 
 /// A catalogue switch placed on a track at a chainage (ADR-0030 point 5).

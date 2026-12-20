@@ -822,16 +822,23 @@ pub fn topology(dz: &Design) -> Topology {
                         cuts.push((n.s, format!("w{}.{k}", sw.id)));
                     }
                 }
+                // A merge's legs leave the lines where they start to bend.
+                if sw.kind == crate::model::SwitchKind::Merge {
+                    for (k, path) in sw.paths.iter().enumerate() {
+                        let Some(q) = path.first() else { continue };
+                        if let Some(n) = nearest(line, q.p).filter(|n| n.d < JOIN_M) {
+                            cuts.push((n.s, format!("w{}.m{k}", sw.id)));
+                        }
+                    }
+                }
             }
             cuts.sort_by(|a, b| a.0.total_cmp(&b.0));
             cuts.dedup_by(|b, a| (b.0 - a.0).abs() < 0.05);
             for (k, w) in cuts.windows(2).enumerate() {
-                // The right line is not built along a single-track stretch (B091).
-                if li == 1
-                    && g.dropped
-                        .iter()
-                        .any(|d| w[0].0 >= d[0] - 0.5 && w[1].0 <= d[1] + 0.5)
-                {
+                // The right line is not built along a single-track stretch (B091), and neither
+                // line over a merge.
+                let inside = |d: &[f64; 2]| w[0].0 >= d[0] - 0.5 && w[1].0 <= d[1] + 0.5;
+                if (li == 1 && g.dropped.iter().any(inside)) || g.merged.iter().any(inside) {
                     continue;
                 }
                 let pts = slice(line, w[0].0, w[1].0);
@@ -870,7 +877,15 @@ pub fn topology(dz: &Design) -> Topology {
                 },
                 len: length(path),
                 pts: path.clone(),
-                ends: [format!("w{}.p{k}.a", sw.id), format!("w{}.p{k}.b", sw.id)],
+                // A merge's legs end at its one switch point, which names the node there.
+                ends: [
+                    format!("w{}.p{k}.a", sw.id),
+                    if sw.kind == crate::model::SwitchKind::Merge {
+                        format!("w{}.0", sw.id)
+                    } else {
+                        format!("w{}.p{k}.b", sw.id)
+                    },
+                ],
                 mode,
                 track: Some(sw.track),
                 span: None,

@@ -769,11 +769,12 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
             );
             for (li, line) in g.lines.iter().enumerate() {
                 // The right line is not built along a single-track stretch (B091).
-                let parts = if li == 1 {
-                    built_parts(z.s0, z.s1, &g.dropped)
-                } else {
-                    vec![[z.s0, z.s1]]
-                };
+                // Neither line over a merge.
+                let mut gone = g.merged.clone();
+                if li == 1 {
+                    gone.extend(g.dropped.iter().copied());
+                }
+                let parts = built_parts(z.s0, z.s1, &gone);
                 for [s0, s1] in parts {
                     let pts = slice(line, s0, s1);
                     // Third rail on the outer side, away from the other track.
@@ -804,6 +805,14 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
                 continue;
             }
             let met = dz.ends_met.contains(&(g.id, end));
+            // A merge at this end leads the lines into one track: no buffer stops.
+            let edge = if at_start { 0.0 } else { g.length };
+            if g.merged
+                .iter()
+                .any(|m| (m[0] - 0.5..=m[1] + 0.5).contains(&edge))
+            {
+                continue;
+            }
             for line in &g.lines {
                 let q = if at_start { line.first() } else { line.last() };
                 if met && q.is_some_and(|q| crate::design::line_end_met(dz, g.id, end, q.p)) {
@@ -1414,7 +1423,7 @@ pub fn view_parts(dz: &Design, cache: &mut ViewCache) -> ViewParts {
     let counts = json!({
         "errors": dz.issues.iter().filter(|i| i.severity == Severity::Error).count(),
         "warnings": dz.issues.iter().filter(|i| i.severity == Severity::Warning).count(),
-        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64 - g.dropped.iter().map(|d| d[1] - d[0]).sum::<f64>()).sum::<f64>() / 1000.0,
+        "track_km": dz.tracks.iter().map(|g| g.length * g.ntracks as f64 - g.dropped.iter().chain(&g.merged).map(|d| d[1] - d[0]).sum::<f64>() - g.merged.iter().map(|d| d[1] - d[0]).sum::<f64>()).sum::<f64>() / 1000.0,
         "route_km": dz.tracks.iter().filter(|g| dz.doc_track(g.id).is_some_and(|t| t.usage == TrackUse::Running)).map(|g| g.length).sum::<f64>() / 1000.0,
     });
 
