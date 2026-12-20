@@ -86,7 +86,8 @@ export function stationGripElement(kind: string, angle = 0): HTMLElement {
     justifyContent: "center",
     cursor: "grab",
     touchAction: "none",
-    position: "relative",
+    // No position here: MapLibre places the marker with its own absolute position, and an inline one stacks the
+    // grips in the page flow, away from their points.
   });
   const sym = document.createElement("div");
   sym.className = "grip-symbol";
@@ -158,6 +159,25 @@ export function setGripLabel(el: HTMLElement, text: string | null, warn = false)
 }
 
 /** Purpose: switch an end grip between its parallel and tapered symbol, label and hint after a tap. */
+/** How far the shape grips stand out from their point on the map, px, so they stay clear of a small station. */
+export const GRIP_PUSH_PX = 22;
+
+/**
+ * Purpose: the screen offset of a shape grip, out from the station: ahead of its end for an end grip, to the
+ * station's right for the bend grip. Input: the kind, the symbol's screen angle (degrees, clockwise from
+ * right). Output: [dx, dy] px.
+ */
+export function gripOffset(kind: string, angleDeg: number): [number, number] {
+  const a = ((kind === "bend" ? angleDeg + 90 : angleDeg) * Math.PI) / 180;
+  return [Math.round(Math.cos(a) * GRIP_PUSH_PX), Math.round(Math.sin(a) * GRIP_PUSH_PX)];
+}
+
+/** Purpose: turn a shape grip's symbol to a new screen angle (degrees, clockwise from right). */
+export function setGripAngle(el: HTMLElement, angleDeg: number) {
+  const svg = el.querySelector("svg");
+  if (svg) svg.style.transform = `rotate(${angleDeg}deg)`;
+}
+
 export function setGripKind(el: HTMLElement, kind: string) {
   if (el.dataset.grip === kind) return;
   const fresh = stationGripElement(kind);

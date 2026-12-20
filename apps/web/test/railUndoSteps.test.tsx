@@ -33,6 +33,9 @@ vi.mock("maplibre-gl", () => ({
       this.el = opts?.element ?? document.createElement("div");
       markers.push(this.m);
     }
+    setOffset() {
+      return this;
+    }
     getElement() {
       return this.el;
     }

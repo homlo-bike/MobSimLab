@@ -1,7 +1,14 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
 import { type Dispatch, type MutableRefObject, type SetStateAction, useEffect, useMemo, useRef } from "react";
 import { autoLeads, type LeadRule, type LocalConnection, update } from "./doc";
-import { handleElement, setGripKind, setGripLabel, stationGripElement } from "./editorDom";
+import {
+  gripOffset,
+  handleElement,
+  setGripAngle,
+  setGripKind,
+  setGripLabel,
+  stationGripElement,
+} from "./editorDom";
 import { type DraggingRef, draftLevel, type LatestRef, type Selection } from "./editorState";
 import { showConnections } from "./mapLayers";
 import { joinAtFreeEnds, type TrackEnd } from "./trackEnds";
@@ -68,6 +75,9 @@ export function useEditHandles({
     [view, sel],
   );
   const handleKey = handles.map(keyOf).join("|");
+  // The map, for its bearing when the shape grips turn (the grips' own effect runs on handle changes only).
+  const mapRef = useRef(map);
+  mapRef.current = map;
   const markers = useRef(new Map<string, Marker>());
   // Whether Shift is held while a handle is dragged (rotation snaps to 15°).
   const shiftHeld = useRef(false);
@@ -92,16 +102,11 @@ export function useEditHandles({
       const key = keyOf(h);
       const picked = latest.current.sel;
       let el: HTMLElement;
+      let offset: [number, number] = [0, 0];
       if ("station" in h && h.kind !== "rotate") {
-        // The end symbols point out of their end, turned with the station and the map.
-        const st = latest.current.doc?.stations.find((x) => x.id === h.station);
-        const shape = latest.current.view?.stations.find((x) => x.id === h.station)?.shape;
-        const end = "end" in h ? h.end : 1;
-        const heading = (st?.rotation_deg ?? 0) + endTurnDeg(shape, end) + (end === 0 ? 180 : 0);
-        el = stationGripElement(
-          h.kind,
-          h.kind === "bend" ? -(st?.rotation_deg ?? 0) - map.getBearing() : -heading - map.getBearing(),
-        );
+        const angle = gripAngle(h, latest.current, map.getBearing());
+        el = stationGripElement(h.kind, angle);
+        offset = gripOffset(h.kind, angle);
       } else
         el = handleElement(
           h.kind,
@@ -109,7 +114,7 @@ export function useEditHandles({
             ((h.kind === "pi" && picked?.pi === h.index) ||
               ((h.kind === "start" || h.kind === "end") && picked?.end === h.kind)),
         );
-      const m = new Marker({ element: el, draggable: true }).setLngLat(h.lonlat).addTo(map);
+      const m = new Marker({ element: el, draggable: true, offset }).setLngLat(h.lonlat).addTo(map);
       // A tap on an end grip switches the end; a drag sets the taper length instead.
       let moved = false;
       // The bend at the platform ends when a drag of the bend grip started, m.
@@ -298,8 +303,32 @@ export function useEditHandles({
       const key = keyOf(h);
       const m = markers.current.get(key);
       if (m && "end" in h) setGripKind(m.getElement(), h.kind);
+      // The shape grips turn and stand out with the station, also while it is rotated or bent.
+      if (m && "station" in h && h.kind !== "rotate") {
+        const angle = gripAngle(h, latest.current, mapRef.current?.getBearing() ?? 0);
+        setGripAngle(m.getElement(), angle);
+        m.setOffset(gripOffset(h.kind, angle));
+      }
       if (m && !m.isDraggable?.()) continue;
       if (m && !(m as unknown as { _isDragging?: boolean })._isDragging) m.setLngLat(h.lonlat);
     }
-  }, [handles]);
+  }, [handles, latest]);
+}
+
+/**
+ * Purpose: the screen angle of a shape grip's symbol (degrees, clockwise from right): an end grip points out of
+ * its end, the bend grip along the station; both turn with the station, its curve and the map.
+ * Inputs: the handle, the drawing and its view, the map's bearing.
+ */
+function gripAngle(
+  h: HandleView,
+  at: { doc: Network | null; view: RailView | null },
+  bearing: number,
+): number {
+  if (!("station" in h)) return 0;
+  const st = at.doc?.stations.find((x) => x.id === h.station);
+  const shape = at.view?.stations.find((x) => x.id === h.station)?.shape;
+  if (h.kind === "bend") return -(st?.rotation_deg ?? 0) - bearing;
+  const end = "end" in h ? h.end : 1;
+  return -((st?.rotation_deg ?? 0) + endTurnDeg(shape, end) + (end === 0 ? 180 : 0)) - bearing;
 }

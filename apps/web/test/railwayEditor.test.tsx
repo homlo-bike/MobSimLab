@@ -44,6 +44,9 @@ vi.mock("maplibre-gl", () => ({
     getLngLat() {
       return this.m.at;
     }
+    setOffset() {
+      return this;
+    }
     getElement() {
       return this.m.el ?? document.createElement("div");
     }
