@@ -98,7 +98,10 @@ export function useEditHandles({
         const shape = latest.current.view?.stations.find((x) => x.id === h.station)?.shape;
         const end = "end" in h ? h.end : 1;
         const heading = (st?.rotation_deg ?? 0) + endTurnDeg(shape, end) + (end === 0 ? 180 : 0);
-        el = stationGripElement(h.kind, h.kind === "bend" ? -(st?.rotation_deg ?? 0) - map.getBearing() : -heading - map.getBearing());
+        el = stationGripElement(
+          h.kind,
+          h.kind === "bend" ? -(st?.rotation_deg ?? 0) - map.getBearing() : -heading - map.getBearing(),
+        );
       } else
         el = handleElement(
           h.kind,
@@ -153,7 +156,11 @@ export function useEditHandles({
             const tight = r !== null && Math.abs(r) - shape.inner_offset_m < shape.platform_min_radius_m;
             setGripLabel(
               el,
-              final ? null : r === null ? tNow("rail.straight") : tNow("rail.grip.radius", { radius: Math.abs(r) }),
+              final
+                ? null
+                : r === null
+                  ? tNow("rail.straight")
+                  : tNow("rail.grip.radius", { radius: Math.abs(r) }),
               tight,
             );
             setDoc(
@@ -172,7 +179,10 @@ export function useEditHandles({
             const end = h.end;
             setDoc(
               (d) =>
-                d && update(d, "stations", h.station, (x) => withEnd(x, end, { taper: true, taper_length_m: past })),
+                d &&
+                update(d, "stations", h.station, (x) =>
+                  withEnd(x, end, { taper: true, taper_length_m: past }),
+                ),
             );
             return;
           }

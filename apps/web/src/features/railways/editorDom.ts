@@ -42,7 +42,8 @@ const STATION_GRIPS = new Set(["rotate", "bend", "end_taper", "end_parallel"]);
 
 /** Purpose: the symbol inside a station grip, as SVG markup (white on the accent, or accent on white). */
 function gripSymbol(kind: string): string {
-  if (kind === "bend") return `<path d="M-6 4 Q0 -8 6 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if (kind === "bend")
+    return `<path d="M-6 4 Q0 -8 6 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
   const c = COLORS.accent;
   if (kind === "end_parallel")
     return `<path d="M-6 -3.5 H6 M-6 3.5 H6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;

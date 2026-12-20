@@ -83,7 +83,10 @@ describe("station ends in the file", () => {
 describe("station frame", () => {
   const st = { x: 100, y: 50, rotation_deg: 30 };
   it("matches the plain rotation when straight", () => {
-    const [a, n] = stationLocal(st, null, [100 + Math.cos(Math.PI / 6) * 10, 50 + Math.sin(Math.PI / 6) * 10]);
+    const [a, n] = stationLocal(st, null, [
+      100 + Math.cos(Math.PI / 6) * 10,
+      50 + Math.sin(Math.PI / 6) * 10,
+    ]);
     expect(a).toBeCloseTo(10, 6);
     expect(n).toBeCloseTo(0, 6);
   });

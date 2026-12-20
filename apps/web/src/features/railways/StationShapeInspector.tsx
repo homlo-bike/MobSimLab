@@ -57,7 +57,10 @@ export function StationShapeInspector({
           />
         </Row>
         <Row label={t("rail.curveDirection")}>
-          <span className={curved ? "" : "pointer-events-none opacity-50"} aria-disabled={!curved || undefined}>
+          <span
+            className={curved ? "" : "pointer-events-none opacity-50"}
+            aria-disabled={!curved || undefined}
+          >
             <Segmented
               label={t("rail.curveDirection")}
               value={r !== null && r < 0 ? "right" : "left"}
@@ -67,7 +70,9 @@ export function StationShapeInspector({
               ]}
               onChange={(d) =>
                 set((s) =>
-                  s.curve_radius_m ? { ...s, curve_radius_m: Math.abs(s.curve_radius_m) * (d === "left" ? 1 : -1) } : s,
+                  s.curve_radius_m
+                    ? { ...s, curve_radius_m: Math.abs(s.curve_radius_m) * (d === "left" ? 1 : -1) }
+                    : s,
                 )
               }
             />
@@ -145,7 +150,9 @@ export function StationShapeInspector({
       )}
       <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-0.5 rounded bg-slate-50 px-2 py-1.5 text-xs">
         <dt>{t("rail.usablePlatform")}</dt>
-        <dd className="text-end font-semibold tabular-nums">{withUnit(round(shape.usable_platform_m), "m")}</dd>
+        <dd className="text-end font-semibold tabular-nums">
+          {withUnit(round(shape.usable_platform_m), "m")}
+        </dd>
         <dt>{t("rail.tightestRadius")}</dt>
         <dd className="text-end font-semibold tabular-nums">
           {shape.platform_radius_m === null ? "—" : withUnit(round(shape.platform_radius_m), "m")}

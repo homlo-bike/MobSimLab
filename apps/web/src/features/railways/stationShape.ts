@@ -68,7 +68,10 @@ export function sagittaOf(radius: number | null | undefined, platformLength: num
 }
 
 /** Purpose: the radius of the reverse curves of a taper reaching `past` metres past the platform end, m. */
-export function taperRadius(past: number, shape: Pick<StationShapeView, "max_delta_m" | "taper_min_m" | "min_radius_m">) {
+export function taperRadius(
+  past: number,
+  shape: Pick<StationShapeView, "max_delta_m" | "taper_min_m" | "min_radius_m">,
+) {
   const d = shape.max_delta_m;
   if (d <= 0) return Infinity;
   if (past < shape.taper_min_m) return shape.min_radius_m;
